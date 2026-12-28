@@ -523,7 +523,7 @@ struct CJProbeRoot: View {
 
 #if G2C_LIO_APP
 extension ShellLanguage {
-    var lio: LioLanguage { self == .chinese ? .chinese : .english }
+    var lio: LioLanguage { lioLanguage }
 }
 
 struct LioLanguagePicker: View {
@@ -532,12 +532,30 @@ struct LioLanguagePicker: View {
     var showsIcon = false
     @Environment(\.dynamicTypeSize) private var typeSize
 
+    private var labelTitle: String {
+        shell.language.pick(
+            en: "Language",
+            zh: "语言",
+            fr: "Langue",
+            ja: "言語",
+            ru: "Язык",
+            es: "Idioma",
+            ko: "언어",
+            de: "Sprache"
+        )
+    }
+
+    private var availableLanguages: [ShellLanguage] {
+        LioI18nPolicy.defaultPolicy.orderedEnabledLanguages.map(ShellLanguage.init)
+    }
+
     var body: some View {
         Menu {
-            Picker(shell.language.text("Language", "语言"),
+            Picker(labelTitle,
                    selection: Binding(get: { shell.language }, set: { shell.selectLanguage($0) })) {
-                Text("English").tag(ShellLanguage.english)
-                Text("简体中文").tag(ShellLanguage.chinese)
+                ForEach(availableLanguages, id: \.self) { option in
+                    Text(option.nativeDisplayName).tag(option)
+                }
             }
         } label: {
             let stacked = showsIcon && typeSize.isAccessibilitySize
@@ -547,11 +565,11 @@ struct LioLanguagePicker: View {
             layout {
                 HStack(spacing: 12) {
                     if showsIcon { LioMeRowIcon("globe") }
-                    RunReadableText(text: shell.language.text("Language", "语言"), color: LioTheme.ink)
+                    RunReadableText(text: labelTitle, color: LioTheme.ink)
                 }
                 if !stacked { Spacer(minLength: 8) }
                 HStack(spacing: showsIcon ? 12 : nil) {
-                    RunReadableText(text: shell.language.text("English", "简体中文"), color: LioTheme.inkSecondary)
+                    RunReadableText(text: shell.language.nativeDisplayName, color: LioTheme.inkSecondary)
                         .fixedSize(horizontal: !stacked, vertical: true)
                     if stacked { Spacer(minLength: 8) }
                     Image(systemName: "chevron.up.chevron.down").font(.caption)
@@ -563,8 +581,8 @@ struct LioLanguagePicker: View {
             .frame(maxWidth: showsIcon ? .infinity : nil, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
         }
-        .accessibilityLabel(shell.language.text("Language", "语言"))
-        .accessibilityValue(shell.language.text("English", "简体中文"))
+        .accessibilityLabel(labelTitle)
+        .accessibilityValue(shell.language.nativeDisplayName)
         .accessibilityIdentifier("lio.language")
     }
 }

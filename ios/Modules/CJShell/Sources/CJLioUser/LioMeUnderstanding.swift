@@ -140,7 +140,7 @@ public extension LioUnderstandingMemoryControlling {
     func settleClear(_ action: Data) -> Bool { interruptedClearAction == nil && confirmedDeletionAction == action }
 }
 
-/// Seven-language text bundle used across Me understanding and settings rows.
+/// Eight-language text bundle used across Me understanding and settings rows.
 struct LioMeText: Equatable, Sendable {
     let en: String
     let zh: String
@@ -149,8 +149,9 @@ struct LioMeText: Equatable, Sendable {
     let ru: String
     let es: String
     let ko: String
+    let de: String
 
-    init(_ en: String, _ zh: String, fr: String, ja: String, ru: String, es: String, ko: String) {
+    init(_ en: String, _ zh: String, fr: String, ja: String, ru: String, es: String, ko: String, de: String? = nil) {
         self.en = en
         self.zh = zh
         self.fr = fr
@@ -158,6 +159,7 @@ struct LioMeText: Equatable, Sendable {
         self.ru = ru
         self.es = es
         self.ko = ko
+        self.de = de ?? LioMeGermanCatalog.german(for: en)
     }
 
     func value(_ l: LioLanguage) -> String {
@@ -169,6 +171,7 @@ struct LioMeText: Equatable, Sendable {
         case .russian: ru
         case .spanish: es
         case .korean: ko
+        case .german: de
         }
     }
 }
@@ -186,6 +189,7 @@ enum LioMeProfileCodes {
             case .russian: "планирование поездок"
             case .spanish: "planificar viajes"
             case .korean: "여행 일정 계획"
+            case .german: "Reiseplanung"
             }
         case "translate":
             switch l {
@@ -196,6 +200,7 @@ enum LioMeProfileCodes {
             case .russian: "перевод и общение"
             case .spanish: "traducción"
             case .korean: "번역과 소통"
+            case .german: "Übersetzung"
             }
         case "pay_transport":
             switch l {
@@ -206,6 +211,7 @@ enum LioMeProfileCodes {
             case .russian: "оплату и транспорт"
             case .spanish: "pagos y transporte"
             case .korean: "결제와 교통"
+            case .german: "Bezahlen und Nahverkehr"
             }
         case "food":
             switch l {
@@ -216,6 +222,7 @@ enum LioMeProfileCodes {
             case .russian: "рекомендации по еде"
             case .spanish: "recomendaciones de comida"
             case .korean: "맛집 추천"
+            case .german: "Essensempfehlungen"
             }
         case "emergency":
             switch l {
@@ -226,6 +233,7 @@ enum LioMeProfileCodes {
             case .russian: "экстренную помощь"
             case .spanish: "ayuda de emergencia"
             case .korean: "긴급 도움"
+            case .german: "Notfallhilfe"
             }
         default: nil
         }
@@ -242,6 +250,7 @@ enum LioMeProfileCodes {
             case .russian: "Вегетарианское питание"
             case .spanish: "Vegetariano"
             case .korean: "채식"
+            case .german: "Vegetarisch"
             }
         case "halal":
             switch l {
@@ -252,6 +261,7 @@ enum LioMeProfileCodes {
             case .russian: "Халяль"
             case .spanish: "Halal"
             case .korean: "할랄"
+            case .german: "Halal"
             }
         case "allergy":
             switch l {
@@ -262,6 +272,7 @@ enum LioMeProfileCodes {
             case .russian: "Аллергии"
             case .spanish: "Alergias"
             case .korean: "알레르기"
+            case .german: "Allergien"
             }
         case "reduced_mobility":
             switch l {
@@ -272,6 +283,7 @@ enum LioMeProfileCodes {
             case .russian: "Ограниченная мобильность"
             case .spanish: "Movilidad reducida"
             case .korean: "거동이 불편함"
+            case .german: "Eingeschränkte Mobilität"
             }
         case "with_children":
             switch l {
@@ -282,6 +294,7 @@ enum LioMeProfileCodes {
             case .russian: "Поездка с детьми"
             case .spanish: "Viaje con niños"
             case .korean: "아이와 동행"
+            case .german: "Reisen mit Kindern"
             }
         case "with_seniors":
             switch l {
@@ -292,6 +305,7 @@ enum LioMeProfileCodes {
             case .russian: "Поездка с пожилыми"
             case .spanish: "Viaje con personas mayores"
             case .korean: "어르신과 동행"
+            case .german: "Reisen mit Senioren"
             }
         default: nil
         }
@@ -376,6 +390,7 @@ enum LioProfileAnswerUse: Equatable, Sendable {
             case .russian: "Указанные выше сведения хранятся только в вашем аккаунте. Lio не использует их в ответах."
             case .spanish: "Lo que completaste arriba solo se guarda en tu cuenta. Lio no lo usa al responder."
             case .korean: "위에서 입력한 내용은 계정에만 저장되며 Lio가 답변할 때 사용하지 않습니다."
+            case .german: "Deine Angaben oben werden nur in deinem Konto gespeichert. Lio nutzt sie nicht für Antworten."
             }
         }
     }
@@ -443,6 +458,7 @@ enum LioMeUnderstanding {
                 case .russian: "Имя: \(name)"
                 case .spanish: "Nombre: \(name)"
                 case .korean: "호칭: \(name)"
+                case .german: "Name: \(name)"
                 }
                 basics.append(.init(id: "profile.name", text: text, field: .name))
             }
@@ -455,6 +471,7 @@ enum LioMeUnderstanding {
                 case .russian: "Дата рождения: \(month)"
                 case .spanish: "Nacimiento: \(month)"
                 case .korean: "출생 연월: \(month)"
+                case .german: "Geboren: \(month)"
                 }
                 basics.append(.init(id: "profile.birth", text: text, field: .birth))
             }
@@ -479,6 +496,7 @@ enum LioMeUnderstanding {
                 case .russian: "Другое"
                 case .spanish: "Otro"
                 case .korean: "기타"
+                case .german: "Etwas anderes"
                 }
                 health.append(.init(id: "profile.need.other", text: otherText, field: .needsOther))
             }
@@ -565,6 +583,7 @@ enum LioMeUnderstanding {
                 case .russian: "Вас зовут \(name)."
                 case .spanish: "Te llamas \(name)."
                 case .korean: "이름은 \(name)님입니다."
+                case .german: "Du heißt \(name)."
                 }
                 result.append(line)
             case let (nil, age?):
@@ -582,6 +601,7 @@ enum LioMeUnderstanding {
                     case .russian: "Вы предпочитаете вегетарианскую еду."
                     case .spanish: "Prefieres comida vegetariana."
                     case .korean: "채식을 선호합니다."
+                    case .german: "Du bevorzugst vegetarisches Essen."
                     }
                 case .halal:
                     switch l {
@@ -592,6 +612,7 @@ enum LioMeUnderstanding {
                     case .russian: "Вы предпочитаете халяльную еду."
                     case .spanish: "Prefieres comida halal."
                     case .korean: "할랄 식사를 선호합니다."
+                    case .german: "Du bevorzugst Halal-Gerichte."
                     }
                 case .allergy:
                     switch l {
@@ -602,6 +623,7 @@ enum LioMeUnderstanding {
                     case .russian: "Вы отметили наличие аллергии."
                     case .spanish: "Indicaste que tienes alergias."
                     case .korean: "알레르기가 있다고 표시했습니다."
+                    case .german: "Du hast eine Allergie angegeben."
                     }
                 case .reducedMobility:
                     switch l {
@@ -612,6 +634,7 @@ enum LioMeUnderstanding {
                     case .russian: "Вы отметили ограниченную мобильность."
                     case .spanish: "Indicaste movilidad reducida."
                     case .korean: "거동이 불편하다고 표시했습니다."
+                    case .german: "Du hast eingeschränkte Mobilität angegeben."
                     }
                 case .withChildren:
                     switch l {
@@ -622,6 +645,7 @@ enum LioMeUnderstanding {
                     case .russian: "Вы путешествуете с детьми."
                     case .spanish: "Viajas con niños."
                     case .korean: "아이와 함께 여행합니다."
+                    case .german: "Du reist mit Kindern."
                     }
                 case .withSeniors:
                     switch l {
@@ -632,13 +656,14 @@ enum LioMeUnderstanding {
                     case .russian: "Вы путешествуете с пожилыми людьми."
                     case .spanish: "Viajas con personas mayores."
                     case .korean: "어르신과 함께 여행합니다."
+                    case .german: "Du reist mit Senioren."
                     }
                 case .other, nil: nil
                 }
             }
             let separator = switch l {
             case .chinese, .japanese: ""
-            case .english, .french, .russian, .spanish, .korean: " "
+            case .english, .french, .russian, .spanish, .korean, .german: " "
             }
             if !needs.isEmpty { result.append(needs.joined(separator: separator)) }
             if let other = nonBlank(profile.needsOther) {
@@ -650,6 +675,7 @@ enum LioMeUnderstanding {
                 case .russian: "Вы добавили: «\(other)»"
                 case .spanish: "También anotaste “\(other)”"
                 case .korean: "“\(other)”(이)라고도 적었습니다"
+                case .german: "Du hast notiert: „\(other)“"
                 }
                 result.append(line)
             }
@@ -664,6 +690,7 @@ enum LioMeUnderstanding {
                 case .russian: "Вы хотели бы получать помощь в вопросах: \(list)."
                 case .spanish: "Quieres que te ayude con \(list)."
                 case .korean: "\(list)에 대해 도움을 원합니다."
+                case .german: "Du wünschst dir meine Hilfe bei \(list)."
                 }
                 result.append(line)
             }
@@ -677,6 +704,7 @@ enum LioMeUnderstanding {
             case .russian: "Вы сказали: «\(memory.text)»"
             case .spanish: "Dijiste “\(memory.text)”"
             case .korean: "“\(memory.text)”(이)라고 말했습니다"
+            case .german: "Du hast gesagt: „\(memory.text)“"
             }
             result.append(line)
         }
@@ -701,6 +729,7 @@ enum LioMeUnderstanding {
             )
         case .spanish: "Te llamas \(name) y tienes unos \(age) años."
         case .korean: "이름은 \(name)님이며, 나이는 약 \(age)세입니다."
+        case .german: "Du heißt \(name) und bist ungefähr \(age) Jahre alt."
         }
     }
 
@@ -722,6 +751,7 @@ enum LioMeUnderstanding {
             )
         case .spanish: "Tienes unos \(age) años."
         case .korean: "나이는 약 \(age)세입니다."
+        case .german: "Du bist ungefähr \(age) Jahre alt."
         }
     }
 
@@ -750,6 +780,7 @@ enum LioMeUnderstanding {
                 case .russian: "Вы указали имя \(name)."
                 case .spanish: "Elegiste que te llamemos \(name)."
                 case .korean: "호칭을 \(name)(으)로 설정했습니다."
+                case .german: "Du möchtest \(name) genannt werden."
                 }
                 sentences.append(line)
             }
@@ -762,6 +793,7 @@ enum LioMeUnderstanding {
                 case .russian: "Дата рождения: \(month)."
                 case .spanish: "Naciste en \(month)."
                 case .korean: "\(month) 출생입니다."
+                case .german: "Du bist im \(month) geboren."
                 }
                 sentences.append(line)
             }
@@ -776,6 +808,7 @@ enum LioMeUnderstanding {
                 case .russian: "Чаще всего вам нужна помощь: \(list)."
                 case .spanish: "Sueles necesitar ayuda con \(list)."
                 case .korean: "가장 자주 도움이 필요한 항목: \(list)."
+                case .german: "Am häufigsten wünschst du dir Hilfe bei \(list)."
                 }
                 sentences.append(line)
             }
@@ -791,6 +824,7 @@ enum LioMeUnderstanding {
                 case .russian: "Указано в профиле: \(list)."
                 case .spanish: "Anotado en tu perfil: \(list)."
                 case .korean: "프로필에 기록된 내용: \(list)."
+                case .german: "In deinem Profil hinterlegt: \(list)."
                 }
                 sentences.append(line)
             }
@@ -807,6 +841,7 @@ enum LioMeUnderstanding {
             case .russian: "Lio пока ничего о вас не знает. Расскажите в чате, что вам нравится."
             case .spanish: "Lio aún no te conoce. Cuéntale lo que te gusta en el chat."
             case .korean: "Lio가 아직 회원님을 잘 몰라요. 채팅에서 취향을 알려 주세요."
+            case .german: "Lio weiß noch nichts über dich. Erzähl Lio im Chat, was dir gefällt."
             }
             return [empty]
         }
@@ -821,6 +856,7 @@ enum LioMeUnderstanding {
         case .russian: "Любую запись ниже можно изменить или удалить."
         case .spanish: "Puedes cambiar o eliminar cualquiera de estos datos abajo."
         case .korean: "아래 항목은 언제든지 수정하거나 삭제할 수 있습니다."
+        case .german: "Du kannst jeden Eintrag unten ändern oder löschen."
         }
         for category in categories where sentences.count < 5 {
             guard let first = used.first(where: { $0.category == category }) else { continue }
@@ -833,6 +869,7 @@ enum LioMeUnderstanding {
             case .russian: "\(category): «\(text)»."
             case .spanish: "\(category): “\(text)”."
             case .korean: "\(category): “\(text)”."
+            case .german: "\(category): „\(text)“."
             }
             sentences.append(line)
         }
@@ -846,6 +883,7 @@ enum LioMeUnderstanding {
             case .russian: "Lio использует это, чтобы подбирать подходящие советы."
             case .spanish: "Lio usa esto para adaptar sus sugerencias a ti."
             case .korean: "Lio가 이를 바탕으로 더 맞는 제안을 드립니다."
+            case .german: "Lio nutzt das, um Empfehlungen besser an dich anzupassen."
             }
             sentences.append(used.isEmpty ? notUsedInAnswers(l) : usesMemories)
         }
@@ -891,6 +929,10 @@ enum LioMeUnderstanding {
             )
         case .korean:
             "Lio에게 \(count)가지를 기억해 달라고 했어요."
+        case .german:
+            count == 1
+                ? "Du hast Lio gebeten, sich 1 Sache zu merken."
+                : "Du hast Lio gebeten, sich \(count) Sachen zu merken."
         }
     }
 
@@ -916,6 +958,7 @@ enum LioMeUnderstanding {
         case .russian: "Эти данные хранятся только в вашем аккаунте. Lio не использует их в ответах."
         case .spanish: "Estos datos solo se guardan en tu cuenta. Lio no los usa al responder."
         case .korean: "이 정보는 계정에만 저장되며 Lio가 답변할 때 사용하지 않습니다."
+        case .german: "Diese Angaben bleiben nur in deinem Konto gespeichert. Lio nutzt sie nicht für Antworten."
         }
     }
 
@@ -961,6 +1004,10 @@ enum LioMeUnderstanding {
             return "\(names[month - 1]) de \(year)"
         case .korean:
             return "\(year)년 \(month)월"
+        case .german:
+            let names = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
+                         "Oktober", "November", "Dezember"]
+            return "\(names[month - 1]) \(year)"
         }
     }
 
@@ -996,7 +1043,7 @@ enum LioMeUnderstanding {
             return words.dropLast().joined(separator: ", ") + " and " + last
         case .chinese:
             return words.joined(separator: "、")
-        case .french, .japanese, .russian, .spanish, .korean:
+        case .french, .japanese, .russian, .spanish, .korean, .german:
             return LioLocalizedFormat.list(words, kind: .and, language: l)
         }
     }

@@ -77,7 +77,13 @@ INTENTS = (
         r'[0-9一二三四五六七八九十两]+\s*(?:天|日)(?:游|的|行)?|第\s*[0-9一二三四五六七八九十两]+\s*天',
         r'\b(?:itinerary|plan(?:ning)?|schedule|save (?:it|this|that|the)|\d+[- ]days?|undo|(?:my|our|the) trip)\b',
         r'\bday (?:one|two|three|four|five|six|seven|\d+)\b|\b(?:one|two|three|four|five|six|seven|\d+)(?: \w+)? days? in\b',
-        r'\bput (?:a|the|my) trip together\b|\b(?:replace|swap|switch)\b[^.?!]{0,60}\b(?:with|for|to)\b'),
+        r'\bput (?:a|the|my) trip together\b|\b(?:replace|swap|switch)\b[^.?!]{0,60}\b(?:with|for|to)\b',
+        r'\b(?:reiseplan|reiseroute|tagesplan|\d+[- ]tage(?:-reise)?|tag \d+|meine reise|reise planen)\b',
+        r'\b(?:itinéraire|itineraire|planifier (?:un|mon|notre) voyage|programme de \d+ jours|jour \d+)\b',
+        r'\b(?:itinerario|planificar (?:un|mi|nuestro) viaje|ruta de \d+ d[ií]as|d[ií]a \d+)\b',
+        r'旅程|日程(?:を組|を作|案)|旅行プラン|[0-9０-９]+日(?:間|目)の?(?:旅|プラン|予定|モデルコース)',
+        r'여행\s*일정|일정\s*짜|코스\s*추천|[0-9]+박\s*[0-9]+일|[0-9]+일\s*(?:일정|여행|코스)',
+        r'(?<![а-я])(?:маршрут(?:\s+поездк\w*)?|спланиру\w*\s+поездк\w*|план\s+поездк\w*|поездк\w*\s+на\s+\d+\s+дн\w*|день\s+\d+)(?![а-я])'),
         unless=_p(
             r'计划生育',
             # P07: currency conversions (single-target "换成日元"/"帮我换成日元"/"换成人民币怎么算",
@@ -97,13 +103,25 @@ INTENTS = (
         r'怎么(?:去|到|走|坐)|地铁|公交|打车|出租车|网约车|滴滴|机场(?:到|去)|到机场|去机场|坐车|找路|司机',
         r'\bhow (?:do|can|should) (?:i|we) get (?:to|from|there|around|back|a (?:taxi|cab|ride))\b',
         r'\b(?:metro|subway|taxi|cab|didi|bus|directions)\b|\bdriver\b(?![’\']s licen)|\bget(?:ting)? around\b',
-        r'\b(?:from|to) (?:the |[A-Z]\w+ )?airport\b|\bfastest way (?:from|to)\b'),
+        r'\b(?:from|to) (?:the |[A-Z]\w+ )?airport\b|\bfastest way (?:from|to)\b',
+        r'\b(?:u-bahn|s-bahn|straßenbahn|wegbeschreibung|zum flughafen|vom flughafen|wie komme ich)\b',
+        r'\b(?:métro|comment aller [àa]|itinéraire en|depuis l[\'’]aéroport|vers l[\'’]aéroport|chauffeur)\b',
+        r'\b(?:cómo llegar|como llegar|desde el aeropuerto|al aeropuerto|autobús|autobus|taxista)\b',
+        r'地下鉄|タクシー|バス|空港から|空港まで|行き方|乗り方|アクセス',
+        r'지하철|택시|버스|공항에서|공항까지|가는\s*법|어떻게\s*가',
+        r'(?<![а-я])(?:метро|такси|автобус\w*|как\s+добраться|как\s+доехать|из\s+аэропорта|в\s+аэропорт|водител\w*)(?![а-я])'),
         tools=('place_search', 'place_detail', 'place_route', 'visitor_fact', 'convert_currency'),
         step_limit=4, contract='how_to_get_there'),
     Intent('payment', 'model', patterns=_p(
         r'支付宝|微信支付|付款|支付|现金|刷卡|信用卡|绑卡|换钱|取现',
         r'\b(?:alipay|wechat pay|pay(?:ing|ment)?|cash|credit card|debit card|bank card|atm|mastercard)\b',
-        r'\b(?:link(?:ing)?|add(?:ing)?|bind(?:ing)?) (?:a|my|the) card\b'),
+        r'\b(?:link(?:ing)?|add(?:ing)?|bind(?:ing)?) (?:a|my|the) card\b',
+        r'\b(?:bezahlen|zahlung|bargeld|kreditkarte|bankkarte|geldautomat)\b',
+        r'\b(?:payer|paiement|espèces|especes|carte bancaire|carte de crédit|distributeur)\b',
+        r'\b(?:pagar|pago|efectivo|tarjeta de cr[eé]dito|cajero autom[aá]tico)\b',
+        r'支払い|決済|クレジットカード|現金|アリペイ|ウィーチャットペイ|両替',
+        r'결제|알리페이|위챗페이|신용카드|현금|카드\s*등록|환전',
+        r'(?<![а-я])(?:оплат\w*|платить|наличн\w*|банковск\w*\s+карт\w*|кредитн\w*\s+карт\w*|банкомат\w*)(?![а-я])'),
         unless=_p(
             # P07: currency conversion mentioning 现金/cash (e.g. "把美元现金换成人民币") belongs to
             # general/convert_currency when there is no payment-method/ATM/tipping question.
@@ -115,13 +133,25 @@ INTENTS = (
         tools=('visitor_fact', 'convert_currency'), step_limit=2),
     Intent('food', 'model', patterns=_p(
         r'吃|餐厅|饭店|小吃|菜单|点菜|素食|清真|忌口|辣不辣|太辣|不辣|微辣',
-        r'\b(?:eat|food|restaurants?|menu|breakfast|lunch|dinner|vegetarian|vegan|halal|spicy|dish(?:es)?)\b'),
+        r'\b(?:eat|food|restaurants?|menu|breakfast|lunch|dinner|vegetarian|vegan|halal|spicy|dish(?:es)?)\b',
+        r'\b(?:essen|speisekarte|frühstück|mittagessen|abendessen|vegetarisch|scharf|gerichte?)\b',
+        r'\b(?:manger|nourriture|repas|petit-déjeuner|déjeuner|dîner|végétarien|épicé|plats?)\b',
+        r'\b(?:comer|comida|desayuno|almuerzo|cena|vegetariano|picante|platos?)\b',
+        r'レストラン|食事|メニュー|注文|ベジタリアン|ハラール|辛い|朝食|昼食|夕食|グルメ',
+        r'식당|맛집|음식|메뉴|주문|채식|할랄|매운|아침|점심|저녁',
+        r'(?<![а-я])(?:ресторан\w*|поесть|еда|меню|завтрак\w*|обед\w*|ужин\w*|вегетариан\w*|халяль\w*|остр\w*\s+блюд\w*)(?![а-я])'),
         unless=_p(r'吃惊|吃力|吃亏'),
         tools=('place_search', 'place_detail', 'visitor_fact', 'convert_currency'), step_limit=3),
     Intent('weather', 'model', patterns=_p(
         r'天气|下雨|气温|冷不冷|热不热',
         r'\b(?:weather|rain(?:ing|y)?|temperature|forecast)\b',
-        r'\b(?:is|will) it (?:going to )?(?:be )?(?:hot(?! pot)|cold|warm|humid|windy|snow\w*)\b'),
+        r'\b(?:is|will) it (?:going to )?(?:be )?(?:hot(?! pot)|cold|warm|humid|windy|snow\w*)\b',
+        r'\b(?:wetter|wettervorhersage|regen|regnet|temperatur)\b',
+        r'\b(?:météo|meteo|pluie|pleut|température|prévisions)\b',
+        r'\b(?:clima|tiempo|lluvia|llueve|temperatura|pron[oó]stico)\b',
+        r'天気|天気予報|気温|雨が?降|寒い|暑い',
+        r'날씨|일기예보|기온|비가?\s*오|추워|더워',
+        r'(?<![а-я])(?:погод\w*|прогноз\s+погод\w*|дожд\w*|температур\w*)(?![а-я])'),
            # "If it rains, which museum near People's Square?" routes here: places are looked up, not recalled (E2's
            # real-model run of 12-10, #2687; M4M5's routing check).
            tools=('weather', 'place_search', 'place_detail'), step_limit=2),
@@ -200,6 +230,12 @@ _TRIP_COMPARE_PATTERNS = _p(
     r'常见|一般|普通|不错|棒|赞|稳|值|值得|难忘|有意思|有趣|漂亮|好看|好吃|好玩|好住|好逛))',
     r'\b(?:compare|comparison|vs\.?|pick between|choose between|better between|'
     r'which (?:one|city|hotel|restaurant|area|stay))\b',
+    r'\b(?:vergleichen|vergleich|welches? (?:stadt|hotel|restaurant|viertel)|oder lieber)\b',
+    r'\b(?:comparer|comparaison|choisir entre|lequel|laquelle|quelle ville|quel hôtel)\b',
+    r'\b(?:comparar|comparación|elegir entre|cuál es mejor|qué ciudad|qué hotel)\b',
+    r'比較|どっちがいい|どちらがいい|どちらがおすすめ|どっちがおすすめ',
+    r'비교|어디가\s*더\s*좋|어느\s*쪽이\s*좋|둘\s*중\s*어디',
+    r'(?<![а-я])(?:сравнить|сравнение|что\s+лучше|какой\s+город\s+лучше|выбрать\s+между)(?![а-я])',
 )
 
 

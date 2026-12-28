@@ -56,6 +56,8 @@ NO_DRIVER_CARD_I18N = {
     'es': '(Esta vez no pude adjuntar la guía para el conductor. Muestra directamente al conductor el nombre y '
           'la dirección del destino.)',
     'ko': '(이번에는 기사님께 보여 줄 안내를 첨부하지 못했습니다. 목적지 이름과 주소를 기사님께 직접 보여 주고 확인해 주세요.)',
+    'de': '(Die Fahrerkarte konnte diesmal nicht angehängt werden. Zeigen Sie dem Fahrer bitte Namen und '
+          'Adresse des Ziels direkt.)',
 }
 
 

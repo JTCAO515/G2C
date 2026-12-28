@@ -29,6 +29,7 @@ const GUIDE_LOCALES = [
   { code: "fr", prefix: "fr/", htmlLang: "fr", hreflang: "fr", dir: "ltr" },
   { code: "es", prefix: "es/", htmlLang: "es", hreflang: "es", dir: "ltr" },
   { code: "ru", prefix: "ru/", htmlLang: "ru", hreflang: "ru", dir: "ltr" },
+  { code: "de", prefix: "de/", htmlLang: "de", hreflang: "de", dir: "ltr" },
   { code: "ar", prefix: "ar/", htmlLang: "ar", hreflang: "ar", dir: "rtl" },
 ];
 

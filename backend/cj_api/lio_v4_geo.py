@@ -929,12 +929,93 @@ class NeutralChannelDecision:
     commission_influence: float
     sold_out_guidance_zh: str | None = None
     sold_out_guidance_en: str | None = None
+    sold_out_guidance_i18n: Mapping[str, str] | None = None
     booking_rule_stale: bool = False
     booking_rule_checked_on: str | None = None
     booking_rule_review_due: str | None = None
     booking_rule_review_days: int | None = None
     effective_release_time: str | None = None
     effective_window_days: int | None = None
+
+    def sold_out_guidance(self, locale: str) -> str | None:
+        loc = normalize_locale(locale)
+        if self.sold_out_guidance_i18n and loc in self.sold_out_guidance_i18n:
+            return self.sold_out_guidance_i18n[loc]
+        return self.sold_out_guidance_zh if loc == 'zh' else self.sold_out_guidance_en
+
+
+def _build_official_sold_out_guidance_i18n(
+    venue: OfficialExclusiveVenue,
+    *,
+    rule_fresh: bool,
+    guidance_zh: str,
+    guidance_en: str,
+) -> dict[str, str]:
+    """Build 8-locale sold-out guidance so non-zh/en locales never silently fall back to English."""
+    if rule_fresh:
+        rel = venue.release_time or ''
+        return {
+            'zh': guidance_zh,
+            'en': guidance_en,
+            'fr': (
+                f'{venue.name_en} se réserve uniquement via le canal officiel'
+                + (f' (mise en vente quotidienne à {rel})' if rel else '')
+                + '. En cas de complet, surveillez uniquement les remises en vente officielles ou choisissez un autre lieu vérifié dans la même ville ; n’utilisez jamais de revendeurs tiers.'
+            ),
+            'ja': (
+                f'{venue.name_en}は公式チャネル限定の実名予約制です'
+                + (f'（毎日 {rel} 発売）' if rel else '')
+                + '。完売時は公式のキャンセル再販を確認するか、同市内の他の確認済みスポットをご検討ください。第三者の代行購入や転売は利用しないでください。'
+            ),
+            'ru': (
+                f'{venue.name_en} бронируется только через официальный канал'
+                + (f' (ежедневный старт продаж в {rel})' if rel else '')
+                + '. Если билеты распроданы, следите только за официальными возвратами или выберите другое проверенное место в этом городе; не пользуйтесь посредниками.'
+            ),
+            'es': (
+                f'{venue.name_en} solo admite reserva por el canal oficial'
+                + (f' (salida diaria a las {rel})' if rel else '')
+                + '. Si se agota, revisa solo devoluciones oficiales o elige otro lugar verificado en la misma ciudad; nunca uses revendedores.'
+            ),
+            'ko': (
+                f'{venue.name_en}은(는) 공식 채널 실명 예약만 지원해요'
+                + (f'(매일 {rel} 티켓 오픈)' if rel else '')
+                + '. 매진 시 공식 취소표만 확인하거나 같은 도시의 다른 확인된 명소를 선택해 주세요. 제3자 대행이나 암표는 이용하지 마세요.'
+            ),
+            'de': (
+                f'{venue.name_en} ist ausschließlich über den offiziellen Kanal buchbar'
+                + (f' (tägliche Freigabe um {rel})' if rel else '')
+                + '. Falls ausverkauft, prüfen Sie nur offizielle Rückgaben oder wählen Sie ein anderes geprüftes Ziel in derselben Stadt; nutzen Sie niemals Drittanbieter-Vermittler.'
+            ),
+        }
+    return {
+        'zh': guidance_zh,
+        'en': guidance_en,
+        'fr': (
+            f'{venue.name_en} se réserve uniquement via le canal officiel ; les horaires de mise en vente nécessitent une vérification sur la page officielle. '
+            'En cas de complet, surveillez uniquement les remises en vente officielles ou choisissez un autre lieu vérifié ; n’utilisez jamais de revendeurs tiers.'
+        ),
+        'ja': (
+            f'{venue.name_en}は公式チャネル限定予約です。発売時刻は再確認対象のため公式ページで最新条件をご確認ください。'
+            '完売時は公式のキャンセル再販か同市内の別スポットをご検討ください。第三者代行は利用しないでください。'
+        ),
+        'ru': (
+            f'{venue.name_en} бронируется только через официальный канал; актуальное время старта продаж уточняйте на официальной странице. '
+            'При отсутствии билетов следите только за официальными возвратами или выберите другое проверенное место; не пользуйтесь посредниками.'
+        ),
+        'es': (
+            f'{venue.name_en} solo admite reserva por el canal oficial; comprueba el horario vigente de salida en la página oficial. '
+            'Si está agotado, revisa solo devoluciones oficiales o elige otro lugar verificado; nunca uses revendedores.'
+        ),
+        'ko': (
+            f'{venue.name_en}은(는) 공식 채널 전용 예약이에요. 예매 오픈 시각은 공식 페이지에서 최신 안내를 확인해 주세요. '
+            '매진 시 공식 취소표만 확인하거나 같은 도시의 다른 확인된 명소를 선택해 주세요. 제3자 대행은 이용하지 마세요.'
+        ),
+        'de': (
+            f'{venue.name_en} ist nur über den offiziellen Kanal buchbar; prüfen Sie die aktuellen Freigabezeiten direkt auf der offiziellen Seite. '
+            'Falls ausverkauft, achten Sie nur auf offizielle Rückgaben oder wählen Sie ein anderes geprüftes Ziel; nutzen Sie niemals Drittanbieter.'
+        ),
+    }
 
 
 def _build_official_sold_out_guidance(
@@ -1283,8 +1364,12 @@ class OfficialExclusiveNeutralityGate:
         review_due = venue.review_due_date()
         guidance_zh: str | None = None
         guidance_en: str | None = None
+        guidance_i18n: dict[str, str] | None = None
         if sold_out:
             guidance_zh, guidance_en = _build_official_sold_out_guidance(venue, rule_fresh=rule_fresh)
+            guidance_i18n = _build_official_sold_out_guidance_i18n(
+                venue, rule_fresh=rule_fresh, guidance_zh=guidance_zh, guidance_en=guidance_en
+            )
         return NeutralChannelDecision(
             venue_id=venue.rule_id,
             official_exclusive=True,
@@ -1293,6 +1378,7 @@ class OfficialExclusiveNeutralityGate:
             commission_influence=0.0,
             sold_out_guidance_zh=guidance_zh,
             sold_out_guidance_en=guidance_en,
+            sold_out_guidance_i18n=guidance_i18n,
             booking_rule_stale=not rule_fresh,
             booking_rule_checked_on=venue.checked_on,
             booking_rule_review_due=review_due.isoformat() if review_due is not None else None,
@@ -1842,7 +1928,7 @@ def render_verified_plan(
         if decision is not None and decision.allowed_channels:
             entry_line += f' | {decision.allowed_channels[0].url}'
         guidance = (
-            (decision.sold_out_guidance_zh if locale == 'zh' else decision.sold_out_guidance_en)
+            decision.sold_out_guidance(locale)
             if (decision is not None and node.sold_out)
             else None
         )
@@ -2713,9 +2799,9 @@ def validate_plan_projection(
 
     locale = rendered.locale
     sold_out_notices = {
-        nid: (dec.sold_out_guidance_zh if locale == 'zh' else dec.sold_out_guidance_en)
+        nid: text
         for nid, dec in channel_decisions.items()
-        if (dec.sold_out_guidance_zh if locale == 'zh' else dec.sold_out_guidance_en)
+        if (text := dec.sold_out_guidance(locale))
     }
     emittable_blocks: list[dict[str, Any]] = [
         {

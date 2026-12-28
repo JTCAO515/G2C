@@ -208,18 +208,60 @@ def register_planning_needs(worker: Any, binding: Any, state: Any, details: Plan
 register = register_planning_needs
 
 
+_UNSAVED_PLAN_BODY: dict[str, tuple[str, str]] = {
+    'zh': (
+        '这次没有拿到新版本的保存确认，现有行程先保留。你想先看不保存的按天建议，还是调整安排？',
+        '这次没有拿到保存确认。你想先看不保存的按天建议，还是调整安排？',
+    ),
+    'en': (
+        'I could not confirm a new saved version. Keep the current itinerary for now. '
+        'Would you like an unsaved day-by-day suggestion or to change the plan?',
+        'I could not confirm a saved plan. '
+        'Would you like an unsaved day-by-day suggestion or to change the plan?',
+    ),
+    'fr': (
+        'Je n’ai pas pu confirmer l’enregistrement d’une nouvelle version ; votre itinéraire actuel est conservé. '
+        'Voulez-vous une suggestion jour par jour non enregistrée ou ajuster le programme ?',
+        'Je n’ai pas pu confirmer l’enregistrement du plan. '
+        'Voulez-vous une suggestion jour par jour non enregistrée ou ajuster le programme ?',
+    ),
+    'ja': (
+        '新しいバージョンの保存を確認できなかったため、現在の旅程をそのまま保持しています。'
+        '保存せずに日別の提案を見るか、予定を調整しますか？',
+        '旅程の保存を確認できませんでした。保存せずに日別の提案を見るか、予定を調整しますか？',
+    ),
+    'ru': (
+        'Не удалось подтвердить сохранение новой версии — текущий маршрут пока сохранён без изменений. '
+        'Показать несохранённый план по дням или скорректировать маршрут?',
+        'Не удалось подтвердить сохранение плана. '
+        'Показать несохранённый план по дням или скорректировать маршрут?',
+    ),
+    'es': (
+        'No pude confirmar el guardado de una nueva versión; por ahora se mantiene tu itinerario actual. '
+        '¿Quieres una sugerencia día a día sin guardar o ajustar el plan?',
+        'No pude confirmar el guardado del plan. '
+        '¿Quieres una sugerencia día a día sin guardar o ajustar el plan?',
+    ),
+    'ko': (
+        '새 버전 저장을 확인하지 못해 현재 일정을 그대로 유지했어요. '
+        '저장하지 않은 일자별 제안을 볼까요, 아니면 일정을 조정할까요?',
+        '일정 저장을 확인하지 못했어요. 저장하지 않은 일자별 제안을 볼까요, 아니면 일정을 조정할까요?',
+    ),
+    'de': (
+        'Eine neue gespeicherte Version konnte nicht bestätigt werden; Ihr aktueller Reiseplan bleibt erhalten. '
+        'Möchten Sie einen ungespeicherten Tagesvorschlag sehen oder den Plan anpassen?',
+        'Das Speichern des Plans konnte nicht bestätigt werden. '
+        'Möchten Sie einen ungespeicherten Tagesvorschlag sehen oder den Plan anpassen?',
+    ),
+}
+
+
 def unsaved_plan_answer(worker: Any, binding: Any, state: Any, locale: str, *, retained: bool) -> Any:
     """Explain the absent save confirmation without retrying a draft or write."""
-    if locale == 'zh':
-        body = '这次没有拿到新版本的保存确认，现有行程先保留。' if retained else '这次没有拿到保存确认。'
-        body += '你想先看不保存的按天建议，还是调整安排？'
-    else:
-        body = (
-            'I could not confirm a new saved version. Keep the current itinerary for now. '
-            if retained
-            else 'I could not confirm a saved plan. '
-        )
-        body += 'Would you like an unsaved day-by-day suggestion or to change the plan?'
+    from ..i18n_locales import SUPPORTED_LOCALES, normalize_locale
+    lang = normalize_locale(locale, enabled=SUPPORTED_LOCALES)
+    retained_text, fresh_text = _UNSAVED_PLAN_BODY.get(lang, _UNSAVED_PLAN_BODY['en'])
+    body = retained_text if retained else fresh_text
     state = worker._event(binding, state, 'text_delta', body)
     return worker._event(binding, state, 'effect_committed', UNSAVED_PLAN_ANSWER)
 

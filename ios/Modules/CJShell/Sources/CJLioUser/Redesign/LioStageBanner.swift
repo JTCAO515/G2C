@@ -61,7 +61,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                     ja: "Go2China は初めてですか？",
                     ru: "Впервые в Go2China?",
                     es: "¿Es tu primera vez en Go2China?",
-                    ko: "Go2China가 처음이신가요?"
+                    ko: "Go2China가 처음이신가요?",
+                    de: "Neu bei Go2China?"
                 ),
                 detail: LioTripLocaleCopy.pick(
                     language,
@@ -71,7 +72,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                     ja: "旅行の計画、滞在中のサポート、またはそのままチャットを始められます。",
                     ru: "Спланируйте поездку, получите помощь в Китае или сразу начните чат.",
                     es: "Planifica un viaje, pide ayuda en China o empieza a chatear de inmediato.",
-                    ko: "여행을 계획하거나 중국 현지 도움을 받거나 바로 대화를 시작할 수 있습니다."
+                    ko: "여행을 계획하거나 중국 현지 도움을 받거나 바로 대화를 시작할 수 있습니다.",
+                    de: "Plane deine Reise, hol dir Hilfe in China oder frag Lio direkt."
                 ),
                 note: nil,
                 dismissalKey: key,
@@ -99,7 +101,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                     ja: "\(city) · 出発前",
                     ru: "\(city) · До поездки",
                     es: "\(city) · Antes del viaje",
-                    ko: "\(city) · 출발 전"
+                    ko: "\(city) · 출발 전",
+                    de: "\(city) · Vor der Reise"
                 )
             }
             let detail: String?
@@ -113,7 +116,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                     ja: "優先事項：\(taskTitle)",
                     ru: "В первую очередь: \(taskTitle)",
                     es: "Prioridad: \(taskTitle)",
-                    ko: "우선 준비: \(taskTitle)"
+                    ko: "우선 준비: \(taskTitle)",
+                    de: "Wichtigster Punkt: \(taskTitle)"
                 )
             } else {
                 detail = LioTripLocaleCopy.pick(
@@ -124,7 +128,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                     ja: "決済・通信・入国準備をご確認ください。",
                     ru: "Проверьте оплату, связь и правила въезда.",
                     es: "Revisa pago, conectividad y reglas de entrada.",
-                    ko: "결제, 통신, 입국 준비를 확인하세요."
+                    ko: "결제, 통신, 입국 준비를 확인하세요.",
+                    de: "Zahlung, Mobilfunk und Einreiseregeln prüfen."
                 )
             }
             return LioStageBannerCopy(
@@ -139,7 +144,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                     ja: "チェックは個人の記録であり、決済や入国条件の確認完了を示すものではありません。",
                     ru: "Личные отметки не подтверждают оплату или право на въезд.",
                     es: "Tus marcas personales no verifican pagos ni requisitos de entrada.",
-                    ko: "체크 표시는 개인 기록이며 결제나 입국 자격 확인을 대신하지 않습니다."
+                    ko: "체크 표시는 개인 기록이며 결제나 입국 자격 확인을 대신하지 않습니다.",
+                    de: "Persönliche Haken bestätigen weder Zahlung noch Einreiseberechtigung."
                 ),
                 dismissalKey: .init(tripID: tripID, situation: .beforeTrip, dayKey: dayKey),
                 actionOpensTrips: true
@@ -155,7 +161,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                 ja: "到着予定日 · \(city)",
                 ru: "Плановое прибытие · \(city)",
                 es: "Llegada prevista · \(city)",
-                ko: "도착 예정일 · \(city)"
+                ko: "도착 예정일 · \(city)",
+                de: "Geplante Ankunft · \(city)"
             )
             let detail = LioTripLocaleCopy.pick(
                 language,
@@ -165,7 +172,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                 ja: "通信、乗車場所、ホテルの支店名、中国語住所をご準備ください。",
                 ru: "Подготовьте связь, точку посадки, корпус отеля и адрес на китайском.",
                 es: "Prepara datos, punto de recogida, sede del hotel y dirección en chino.",
-                ko: "데이터, 탑승 지점, 호텔 지점명, 중국어 주소를 미리 준비하세요."
+                ko: "데이터, 탑승 지점, 호텔 지점명, 중국어 주소를 미리 준비하세요.",
+                de: "Halte Internet, Abholpunkt, Hotel-Standort und chinesische Adresse bereit."
             )
             return LioStageBannerCopy(
                 situation: .arrivalDay,
@@ -179,7 +187,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                     ja: "予定日に基づく表示です。実際の到着に合わせてご確認ください。",
                     ru: "По плановой дате — подтвердите после фактического прибытия.",
                     es: "Según tu fecha prevista — confirma cuando llegues.",
-                    ko: "계획된 날짜 기준 안내입니다. 실제 도착 후 확인하세요."
+                    ko: "계획된 날짜 기준 안내입니다. 실제 도착 후 확인하세요.",
+                    de: "Basierend auf dem Plandatum — nach der Ankunft bestätigen."
                 ),
                 dismissalKey: .init(tripID: tripID, situation: .arrivalDay, dayKey: dayKey),
                 actionOpensTrips: true
@@ -197,7 +206,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                     ja: "\(day)日目 夜 · \(time)",
                     ru: "День \(day), вечер · \(time)",
                     es: "Día \(day), noche · \(time)",
-                    ko: "\(day)일차 저녁 · \(time)"
+                    ko: "\(day)일차 저녁 · \(time)",
+                    de: "Tag \(day) Abend · \(time)"
                 )
                 let detail: String
                 if case .today(_, let stop?, _) = checklist.now {
@@ -210,7 +220,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                         ja: "夜の予定：\(stopName)",
                         ru: "Далее по плану: \(stopName)",
                         es: "Siguiente en el plan: \(stopName)",
-                        ko: "저녁 일정: \(stopName)"
+                        ko: "저녁 일정: \(stopName)",
+                        de: "Als Nächstes geplant: \(stopName)"
                     )
                     detail = hotelSaved
                         ? LioTripLocaleCopy.pick(
@@ -221,7 +232,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                             ja: "\(stopText) · お帰りの際はホテルカードを提示できます",
                             ru: "\(stopText) · Карточка отеля готова к возвращению",
                             es: "\(stopText) · Tarjeta del hotel lista para volver",
-                            ko: "\(stopText) · 돌아갈 때 호텔 카드를 보여줄 수 있습니다"
+                            ko: "\(stopText) · 돌아갈 때 호텔 카드를 보여줄 수 있습니다",
+                            de: "\(stopText) · Hotelkarte für die Rückfahrt bereit"
                         )
                         : stopText
                 } else if hotelSaved {
@@ -233,7 +245,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                         ja: "必要なときにホテル住所の提示やタクシー移動ができます。",
                         ru: "По желанию: откройте карточку отеля или вызовите такси обратно.",
                         es: "Opcional: abre la tarjeta del hotel o pide un taxi para volver.",
-                        ko: "필요할 때 숙소 주소를 보여주거나 택시로 돌아갈 수 있습니다."
+                        ko: "필요할 때 숙소 주소를 보여주거나 택시로 돌아갈 수 있습니다.",
+                        de: "Optional: Hotelkarte öffnen oder Taxi zurück nehmen."
                     )
                 } else {
                     detail = LioTripLocaleCopy.pick(
@@ -244,7 +257,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                         ja: "お帰りに備えて、いつでも宿泊先の住所を登録できます。",
                         ru: "По желанию: сохраните адрес отеля для удобного возвращения.",
                         es: "Opcional: guarda la dirección del hotel para facilitar el regreso.",
-                        ko: "돌아갈 때 보여주기 편하도록 언제든 숙소 주소를 저장할 수 있습니다."
+                        ko: "돌아갈 때 보여주기 편하도록 언제든 숙소 주소를 저장할 수 있습니다.",
+                        de: "Optional: Hoteladresse speichern für eine leichtere Rückfahrt."
                     )
                 }
                 return LioStageBannerCopy(
@@ -266,7 +280,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                 ja: "\(day)日目 · \(time)",
                 ru: "День \(day) · \(time)",
                 es: "Día \(day) · \(time)",
-                ko: "\(day)일차 · \(time)"
+                ko: "\(day)일차 · \(time)",
+                de: "Tag \(day) · \(time)"
             )
             let detail: String
             if case .today(_, let stop?, _) = checklist.now {
@@ -280,7 +295,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                         ja: "次のスポット：\(stopName) · \(stopTime)",
                         ru: "Следующая точка: \(stopName) · \(stopTime)",
                         es: "Siguiente parada: \(stopName) · \(stopTime)",
-                        ko: "다음 장소: \(stopName) · \(stopTime)"
+                        ko: "다음 장소: \(stopName) · \(stopTime)",
+                        de: "Nächster Stopp: \(stopName) · \(stopTime)"
                     )
                 } else {
                     detail = LioTripLocaleCopy.pick(
@@ -291,7 +307,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                         ja: "次のスポット：\(stopName)",
                         ru: "Следующая точка: \(stopName)",
                         es: "Siguiente parada: \(stopName)",
-                        ko: "다음 장소: \(stopName)"
+                        ko: "다음 장소: \(stopName)",
+                        de: "Nächster Stopp: \(stopName)"
                     )
                 }
             } else {
@@ -303,7 +320,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                     ja: "今日の予定とアクセスを「旅行」で確認できます。",
                     ru: "Откройте «Поездки» для плана и маршрутов на сегодня.",
                     es: "Abre Viajes para ver el plan y las rutas de hoy.",
-                    ko: "오늘 일정과 이동 방법을 여행 탭에서 확인하세요."
+                    ko: "오늘 일정과 이동 방법을 여행 탭에서 확인하세요.",
+                    de: "Öffne Reisen für den Tagesplan und die Routen."
                 )
             }
             return LioStageBannerCopy(
@@ -324,7 +342,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                 ja: "\(day)日目 · 出発予定",
                 ru: "День \(day) · Плановый отъезд",
                 es: "Día \(day) · Salida prevista",
-                ko: "\(day)일차 · 출발 예정"
+                ko: "\(day)일차 · 출발 예정",
+                de: "Tag \(day) · Geplante Abreise"
             )
             let parts = [confirmedDeparture, departureHub].compactMap { raw -> String? in
                 let trimmed = raw?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
@@ -342,7 +361,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                     ja: "出発地・荷物・チェックアウト時間をご確認ください。",
                     ru: "Проверьте место отправления, багаж и время выселения.",
                     es: "Revisa el punto de salida, el equipaje y la hora de check-out.",
-                    ko: "출발 장소, 수하물, 체크아웃 시간을 확인하세요."
+                    ko: "출발 장소, 수하물, 체크아웃 시간을 확인하세요.",
+                    de: "Prüfe Abfahrtsort, Gepäck und Check-out-Zeit."
                 )
             }
             return LioStageBannerCopy(
@@ -357,7 +377,8 @@ struct LioStageBannerCopy: Equatable, Sendable {
                     ja: "予定時刻のみです。出発前に最新状況をご確認ください。",
                     ru: "Только плановое время — проверьте актуальный статус перед выездом.",
                     es: "Solo horario previsto — revisa el estado en directo antes de salir.",
-                    ko: "예정 시각 기준입니다. 출발 전 실시간 현황을 확인하세요."
+                    ko: "예정 시각 기준입니다. 출발 전 실시간 현황을 확인하세요.",
+                    de: "Nur geplanter Zeitplan — vor Abfahrt aktuellen Status prüfen."
                 ),
                 dismissalKey: .init(tripID: tripID, situation: .departure, dayKey: dayKey),
                 actionOpensTrips: true
@@ -530,7 +551,8 @@ struct LioStageBannerView: View {
                 ja: "今日は非表示にする",
                 ru: "Скрыть на сегодня",
                 es: "Ocultar por hoy",
-                ko: "오늘은 숨기기"
+                ko: "오늘은 숨기기",
+                de: "Für heute ausblenden"
             ))
             .accessibilityIdentifier("lio.stage-banner.dismiss")
         }
@@ -637,7 +659,8 @@ struct LioArrivalBannerView: View {
                             ja: "到着当日のやること",
                             ru: "День прибытия",
                             es: "Día de llegada",
-                            ko: "도착 당일 할 일"
+                            ko: "도착 당일 할 일",
+                            de: "Ankunftstag"
                         ))
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(LioTheme.ink)
@@ -649,7 +672,8 @@ struct LioArrivalBannerView: View {
                             ja: "\(doneCount)/\(totalCount) 完了 · タップして続ける",
                             ru: "Готово \(doneCount) из \(totalCount) · Нажмите, чтобы продолжить",
                             es: "\(doneCount) de \(totalCount) completado(s) · Toca para continuar",
-                            ko: "\(doneCount)/\(totalCount) 완료 · 탭하여 계속"
+                            ko: "\(doneCount)/\(totalCount) 완료 · 탭하여 계속",
+                            de: "\(doneCount) von \(totalCount) erledigt · Tippen zum Fortfahren"
                         ))
                             .font(.footnote)
                             .foregroundStyle(LioTheme.inkSecondary)
@@ -679,7 +703,8 @@ struct LioArrivalBannerView: View {
                 ja: "到着バナーを閉じる",
                 ru: "Скрыть баннер прибытия",
                 es: "Ocultar aviso de llegada",
-                ko: "도착 배너 닫기"
+                ko: "도착 배너 닫기",
+                de: "Ankunftsbanner ausblenden"
             ))
             .accessibilityIdentifier("lio.tools.arrival.dismiss")
         }

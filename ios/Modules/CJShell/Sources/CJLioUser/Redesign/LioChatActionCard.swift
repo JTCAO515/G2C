@@ -29,11 +29,38 @@ public enum LioChatActionBadge: String, CaseIterable, Equatable, Sendable {
     public func label(_ language: LioLanguage) -> String {
         switch self {
         case .foreignGuestsVerified:
-            language.text("Foreign Guests Verified", "外宾接待已核验")
+            language.pick(
+                en: "Foreign Guests Verified",
+                zh: "外宾接待已核验",
+                fr: "Accueil étranger confirmé",
+                ja: "海外ゲスト受入確認済み",
+                ru: "Приём иностранцев подтверждён",
+                es: "Huéspedes extranjeros verificados",
+                ko: "외국인 투숙 확인됨",
+                de: "Internationale Gäste bestätigt"
+            )
         case .partner:
-            language.text("Partner", "合作方")
+            language.pick(
+                en: "Partner",
+                zh: "合作方",
+                fr: "Partenaire",
+                ja: "提携先",
+                ru: "Партнёр",
+                es: "Socio",
+                ko: "제휴사",
+                de: "Partner"
+            )
         case .officialOnly:
-            language.text("Official Only", "仅官方渠道")
+            language.pick(
+                en: "Official Only",
+                zh: "仅官方渠道",
+                fr: "Canal officiel uniquement",
+                ja: "公式窓口のみ",
+                ru: "Только официальный канал",
+                es: "Solo canal oficial",
+                ko: "공식 채널 전용",
+                de: "Nur offizieller Kanal"
+            )
         }
     }
 

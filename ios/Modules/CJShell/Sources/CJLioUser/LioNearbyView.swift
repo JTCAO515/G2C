@@ -90,8 +90,27 @@ struct LioNearbyView: View {
         .lioPageCanvas()
         .foregroundStyle(LioTheme.ink)
         .tint(LioTheme.vermilion)
-        .navigationTitle(group == .essentials ? language.text("Nearby Essentials", "附近便利")
-                         : language.text("Nearby", "附近"))
+        .navigationTitle(group == .essentials
+                         ? language.pick(
+                             en: "Nearby Essentials",
+                             zh: "附近便利",
+                             fr: "Essentiels à proximité",
+                             ja: "周辺の便利スポット",
+                             ru: "Полезное рядом",
+                             es: "Básicos cerca",
+                             ko: "주변 편의시설",
+                             de: "Wichtiges in der Nähe"
+                         )
+                         : language.pick(
+                             en: "Nearby",
+                             zh: "附近",
+                             fr: "À proximité",
+                             ja: "周辺",
+                             ru: "Рядом",
+                             es: "Cerca",
+                             ko: "주변",
+                             de: "In der Nähe"
+                         ))
         .navigationBarTitleDisplayMode(.inline)
         .task { await locate() }
         .task(id: query) { await search() }
@@ -106,7 +125,16 @@ struct LioNearbyView: View {
                 .foregroundStyle(LioTheme.vermilion)
                 .accessibilityHidden(true)
             Text(previewCity.map {
-                language.text("Preview: \($0.title(language))", "体验模式：\($0.title(language))")
+                language.pick(
+                    en: "Preview: \($0.title(language))",
+                    zh: "体验模式：\($0.title(language))",
+                    fr: "Aperçu : \($0.title(language))",
+                    ja: "体験モード：\($0.title(language))",
+                    ru: "Просмотр: \($0.title(language))",
+                    es: "Prueba: \($0.title(language))",
+                    ko: "체험 모드: \($0.title(language))",
+                    de: "Vorschau: \($0.title(language))"
+                )
             } ?? phase.locationLine(address: address ?? here?.addressZH, located: here != nil, language: language))
                 .font(.subheadline)
                 .foregroundStyle(LioTheme.inkSecondary)
@@ -117,7 +145,16 @@ struct LioNearbyView: View {
             } label: {
                 Image(systemName: "arrow.clockwise").frame(width: 44, height: 44)
             }
-            .accessibilityLabel(language.text("Update location", "重新定位"))
+            .accessibilityLabel(language.pick(
+                en: "Update location",
+                zh: "重新定位",
+                fr: "Actualiser la position",
+                ja: "現在地を更新",
+                ru: "Обновить местоположение",
+                es: "Actualizar ubicación",
+                ko: "위치 새로고침",
+                de: "Standort aktualisieren"
+            ))
             .accessibilityIdentifier("lio.nearby.relocate")
         }
         .accessibilityIdentifier("lio.nearby.location")
@@ -126,10 +163,28 @@ struct LioNearbyView: View {
     private var filters: some View {
         VStack(alignment: .leading, spacing: 8) {
             if essentialsEnabled && group == .all {
-                Picker(language.text("Kind of places", "地点类型"), selection: Binding(
+                Picker(language.pick(
+                    en: "Kind of places",
+                    zh: "地点类型",
+                    fr: "Type de lieux",
+                    ja: "スポット種別",
+                    ru: "Тип мест",
+                    es: "Tipo de lugares",
+                    ko: "장소 유형",
+                    de: "Art der Orte"
+                ), selection: Binding(
                     get: { essential != nil },
                     set: { essentials in essential = essentials ? (essential ?? .atm) : nil })) {
-                    Text(language.text("Eat & explore", "吃喝玩逛")).tag(false)
+                    Text(language.pick(
+                        en: "Eat & explore",
+                        zh: "吃喝玩逛",
+                        fr: "Manger et explorer",
+                        ja: "グルメ・観光",
+                        ru: "Еда и прогулки",
+                        es: "Comer y explorar",
+                        ko: "맛집·둘러보기",
+                        de: "Essen & Entdecken"
+                    )).tag(false)
                     Text(LioNearbyPlace.convenienceTitle(language)).tag(true)
                 }
                 .pickerStyle(.segmented)
@@ -138,14 +193,68 @@ struct LioNearbyView: View {
             if LioPlaceToolsFeature.drawersInBuild {
                 let leisure = LioNearbyPlace.Category.leisure.filter { categories.contains($0) }
                 let selected = essential.map { [$0] } ?? leisure
-                let best = language.text("Best", "推荐")
-                let closest = language.text("Closest", "最近")
+                let best = language.pick(
+                    en: "Best",
+                    zh: "推荐",
+                    fr: "Recommandés",
+                    ja: "おすすめ",
+                    ru: "Лучшие",
+                    es: "Destacados",
+                    ko: "추천순",
+                    de: "Empfohlen"
+                )
+                let closest = language.pick(
+                    en: "Closest",
+                    zh: "最近",
+                    fr: "Les plus proches",
+                    ja: "近い順",
+                    ru: "Ближайшие",
+                    es: "Más cercanos",
+                    ko: "가까운순",
+                    de: "Am nächsten"
+                )
                 LioPlaceDrawers(prefix: "lio.nearby.filters", options: [
-                    (.kind, "kind", language.text("Category", "分类"),
-                     selected.isEmpty ? language.text("None", "未选择") :
+                    (.kind, "kind", language.pick(
+                        en: "Category",
+                        zh: "分类",
+                        fr: "Catégorie",
+                        ja: "カテゴリ",
+                        ru: "Категория",
+                        es: "Categoría",
+                        ko: "카테고리",
+                        de: "Kategorie"
+                    ),
+                     selected.isEmpty ? language.pick(
+                         en: "None",
+                         zh: "未选择",
+                         fr: "Aucune",
+                         ja: "未選択",
+                         ru: "Не выбрано",
+                         es: "Ninguna",
+                         ko: "선택 안 함",
+                         de: "Keine"
+                     ) :
                         selected.map { $0.title(language) }.joined(separator: " · ")),
-                    (.distance, "distance", language.text("Distance", "距离"), distanceTitle(radius)),
-                    (.sort, "sort", language.text("Sort", "排序"), nearest ? closest : best)
+                    (.distance, "distance", language.pick(
+                        en: "Distance",
+                        zh: "距离",
+                        fr: "Distance",
+                        ja: "距離",
+                        ru: "Расстояние",
+                        es: "Distancia",
+                        ko: "거리",
+                        de: "Entfernung"
+                    ), distanceTitle(radius)),
+                    (.sort, "sort", language.pick(
+                        en: "Sort",
+                        zh: "排序",
+                        fr: "Trier",
+                        ja: "並び替え",
+                        ru: "Сортировка",
+                        es: "Ordenar",
+                        ko: "정렬",
+                        de: "Sortierung"
+                    ), nearest ? closest : best)
                 ], open: $panel) { choice in
                     switch choice {
                     case .kind:
@@ -206,9 +315,27 @@ struct LioNearbyView: View {
                                           identifier: "lio.nearby.radius.\(value)") { radius = value }
                         }
                         Divider().frame(height: 24).accessibilityHidden(true)
-                        LioFilterChip(title: language.text("Best", "推荐"), selected: !nearest,
+                        LioFilterChip(title: language.pick(
+                            en: "Best",
+                            zh: "推荐",
+                            fr: "Recommandés",
+                            ja: "おすすめ",
+                            ru: "Лучшие",
+                            es: "Destacados",
+                            ko: "추천순",
+                            de: "Empfohlen"
+                        ), selected: !nearest,
                                       identifier: "lio.nearby.sort.best") { nearest = false }
-                        LioFilterChip(title: language.text("Closest", "最近"), selected: nearest,
+                        LioFilterChip(title: language.pick(
+                            en: "Closest",
+                            zh: "最近",
+                            fr: "Les plus proches",
+                            ja: "近い順",
+                            ru: "Ближайшие",
+                            es: "Más cercanos",
+                            ko: "가까운순",
+                            de: "Am nächsten"
+                        ), selected: nearest,
                                       identifier: "lio.nearby.sort.closest") { nearest = true }
                     }
                     // The selected chip's outline sits on the scroll view's edge; keep it from being clipped.
@@ -251,15 +378,43 @@ struct LioNearbyView: View {
         .frame(height: 220)
         .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
         .overlay { RoundedRectangle(cornerRadius: LioTheme.Radius.card).stroke(LioTheme.hairline).allowsHitTesting(false) }
-        .accessibilityLabel(language.text("Map of nearby places", "附近地点地图"))
+        .accessibilityLabel(language.pick(
+            en: "Map of nearby places",
+            zh: "附近地点地图",
+            fr: "Carte des lieux à proximité",
+            ja: "周辺スポットの地図",
+            ru: "Карта мест поблизости",
+            es: "Mapa de lugares cercanos",
+            ko: "주변 장소 지도",
+            de: "Karte der Orte in der Nähe"
+        ))
         .accessibilityIdentifier("lio.nearby.map")
     }
 
     @ViewBuilder private var content: some View {
         switch phase == .ready && resultQuery != query ? .searching : phase {
         case .locating, .searching:
-            ProgressView(phase == .locating ? language.text("Finding where you are…", "正在确定你的位置…")
-                                            : language.text("Looking around…", "正在查找附近…"))
+            ProgressView(phase == .locating
+                         ? language.pick(
+                             en: "Finding where you are…",
+                             zh: "正在确定你的位置…",
+                             fr: "Localisation en cours…",
+                             ja: "現在地を確認中…",
+                             ru: "Определяем ваше местоположение…",
+                             es: "Buscando dónde estás…",
+                             ko: "현재 위치를 찾는 중…",
+                             de: "Standort wird ermittelt…"
+                         )
+                         : language.pick(
+                             en: "Looking around…",
+                             zh: "正在查找附近…",
+                             fr: "Recherche aux alentours…",
+                             ja: "周辺を探しています…",
+                             ru: "Ищем места поблизости…",
+                             es: "Buscando alrededor…",
+                             ko: "주변을 찾는 중…",
+                             de: "Umgebung wird durchsucht…"
+                         ))
                 .frame(maxWidth: .infinity, minHeight: 80)
         case .failed(let failure):
             if LioStateKind.redesignEnabled {
@@ -287,8 +442,26 @@ struct LioNearbyView: View {
             }
             if places.isEmpty {
                 let message = essential == nil && categories.isEmpty
-                    ? language.text("Choose at least one kind of place.", "请至少选择一类地点。")
-                    : language.text("Nothing found in this range. Try a larger distance.", "这个范围内没有找到，试试扩大范围。")
+                    ? language.pick(
+                        en: "Choose at least one kind of place.",
+                        zh: "请至少选择一类地点。",
+                        fr: "Choisissez au moins un type de lieu.",
+                        ja: "少なくとも1つのカテゴリを選択してください。",
+                        ru: "Выберите хотя бы одну категорию мест.",
+                        es: "Elige al menos un tipo de lugar.",
+                        ko: "최소 한 가지 장소 유형을 선택하세요.",
+                        de: "Wähle mindestens eine Kategorie aus."
+                    )
+                    : language.pick(
+                        en: "Nothing found in this range. Try a larger distance.",
+                        zh: "这个范围内没有找到，试试扩大范围。",
+                        fr: "Rien trouvé dans ce rayon. Essayez une distance plus grande.",
+                        ja: "この範囲では見つかりませんでした。距離を広げてお試しください。",
+                        ru: "В этом радиусе ничего не найдено. Попробуйте увеличить расстояние.",
+                        es: "No se encontró nada en este radio. Prueba con una distancia mayor.",
+                        ko: "이 반경에서 찾지 못했습니다. 거리를 넓혀 보세요.",
+                        de: "In diesem Umkreis nichts gefunden. Probiere eine größere Entfernung."
+                    )
                 if LioStateKind.redesignEnabled {
                     LioStateView(kind: .empty, title: message, identifier: "lio.nearby.empty")
                 } else {
@@ -303,7 +476,16 @@ struct LioNearbyView: View {
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.nearby.place")
             }
-            Text(language.text("Places from Gaode (AMap)", "地点信息来自高德"))
+            Text(language.pick(
+                en: "Places from Gaode (AMap)",
+                zh: "地点信息来自高德",
+                fr: "Lieux fournis par Gaode (AMap)",
+                ja: "スポット情報提供：高徳地図（AMap）",
+                ru: "Данные о местах: Gaode (AMap)",
+                es: "Lugares de Gaode (AMap)",
+                ko: "장소 정보 제공: 가오더 지도(AMap)",
+                de: "Orte von Gaode (AMap)"
+            ))
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
         }
@@ -323,7 +505,16 @@ struct LioNearbyView: View {
                         .accessibilityIdentifier("lio.nearby.preview.\(city.rawValue)")
                     }
                 }
-                Button(language.text("Try current location again", "重新检测定位")) {
+                Button(language.pick(
+                    en: "Try current location again",
+                    zh: "重新检测定位",
+                    fr: "Réessayer la position actuelle",
+                    ja: "現在地を再確認",
+                    ru: "Проверить геолокацию снова",
+                    es: "Reintentar ubicación actual",
+                    ko: "현재 위치 다시 확인",
+                    de: "Aktuellen Standort erneut prüfen"
+                )) {
                     Task { await locate() }
                 }
                 .frame(minHeight: 44)
@@ -334,11 +525,29 @@ struct LioNearbyView: View {
             }
             HStack {
                 if failure == .locationDenied {
-                    Button(language.text("Open Settings", "打开设置")) {
+                    Button(language.pick(
+                        en: "Open Settings",
+                        zh: "打开设置",
+                        fr: "Ouvrir Réglages",
+                        ja: "設定を開く",
+                        ru: "Открыть настройки",
+                        es: "Abrir Ajustes",
+                        ko: "설정 열기",
+                        de: "Einstellungen öffnen"
+                    )) {
                         if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                     }
                 }
-                Button(language.text("Try again", "重试")) { Task { here == nil ? await locate() : await search() } }
+                Button(language.pick(
+                    en: "Try again",
+                    zh: "重试",
+                    fr: "Réessayer",
+                    ja: "もう一度試す",
+                    ru: "Повторить",
+                    es: "Reintentar",
+                    ko: "다시 시도",
+                    de: "Erneut versuchen"
+                )) { Task { here == nil ? await locate() : await search() } }
             }
             .frame(minHeight: 44)
         }
@@ -382,7 +591,18 @@ struct LioNearbyView: View {
         if let category = place.category { parts.append(category.title(language)) }
         if let meters = place.meters { parts.append(meters < 1000 ? "\(meters) m" : String(format: "%.1f km", Double(meters) / 1000)) }
         if let rating = place.rating { parts.append("★ " + rating) }
-        if let cost = place.cost { parts.append(language.text("about ", "人均") + cost) }
+        if let cost = place.cost {
+            parts.append(language.pick(
+                en: "about ",
+                zh: "人均",
+                fr: "env. ",
+                ja: "目安 ",
+                ru: "около ",
+                es: "unos ",
+                ko: "평균 ",
+                de: "ca. "
+            ) + cost)
+        }
         return parts.joined(separator: " · ")
     }
 
@@ -459,19 +679,97 @@ struct LioNearbyView: View {
 
     private func message(_ failure: LioNearbyFailure) -> String {
         switch failure {
-        case .locationDenied: language.text("Allow location access to see places near you.", "请允许使用位置，才能查看你附近的地点。")
-        case .signInRequired: language.text("Sign in again, then try again.", "请重新登录后重试。")
-        case .notEnabled: language.text("Nearby isn’t available for this account yet.", "此账号暂未开通附近。")
-        case .quotaExceeded: language.text("Nearby has reached its lookup limit for now. Try again later.", "附近的查找次数已达上限，请稍后再试。")
-        case .rateLimited: language.text("Too many lookups right now. Try again later.", "查找太频繁，请稍后再试。")
-        case .timedOut: language.text("This took too long. Try again.", "查找超时，请重试。")
+        case .locationDenied:
+            language.pick(
+                en: "Allow location access to see places near you.",
+                zh: "请允许使用位置，才能查看你附近的地点。",
+                fr: "Autorisez l’accès à la position pour voir les lieux proches.",
+                ja: "周辺のスポットを表示するには位置情報へのアクセスを許可してください。",
+                ru: "Разрешите доступ к геолокации, чтобы видеть места рядом.",
+                es: "Permite el acceso a la ubicación para ver lugares cerca de ti.",
+                ko: "주변 장소를 보려면 위치 접근을 허용해 주세요.",
+                de: "Erlaube den Standortzugriff, um Orte in deiner Nähe zu sehen."
+            )
+        case .signInRequired:
+            language.pick(
+                en: "Sign in again, then try again.",
+                zh: "请重新登录后重试。",
+                fr: "Reconnectez-vous puis réessayez.",
+                ja: "再ログインしてからもう一度お試しください。",
+                ru: "Войдите снова и повторите попытку.",
+                es: "Vuelve a iniciar sesión e inténtalo de nuevo.",
+                ko: "다시 로그인한 뒤 시도해 주세요.",
+                de: "Melde dich erneut an und versuche es noch einmal."
+            )
+        case .notEnabled:
+            language.pick(
+                en: "Nearby isn’t available for this account yet.",
+                zh: "此账号暂未开通附近。",
+                fr: "À proximité n’est pas encore disponible pour ce compte.",
+                ja: "このアカウントでは周辺検索をまだ利用できません。",
+                ru: "Раздел «Рядом» пока недоступен для этого аккаунта.",
+                es: "Cerca aún no está disponible para esta cuenta.",
+                ko: "이 계정에서는 아직 주변 기능을 이용할 수 없습니다.",
+                de: "„In der Nähe“ ist für dieses Konto noch nicht verfügbar."
+            )
+        case .quotaExceeded:
+            language.pick(
+                en: "Nearby has reached its lookup limit for now. Try again later.",
+                zh: "附近的查找次数已达上限，请稍后再试。",
+                fr: "La limite de recherches à proximité est atteinte pour le moment. Réessayez plus tard.",
+                ja: "周辺検索の上限に達しました。しばらくしてからお試しください。",
+                ru: "Достигнут лимит поиска поблизости. Попробуйте позже.",
+                es: "Se ha alcanzado el límite de búsquedas cercanas por ahora. Inténtalo más tarde.",
+                ko: "주변 검색 한도에 도달했습니다. 잠시 후 다시 시도하세요.",
+                de: "Das Suchlimit für Orte in der Nähe ist vorerst erreicht. Bitte später erneut versuchen."
+            )
+        case .rateLimited:
+            language.pick(
+                en: "Too many lookups right now. Try again later.",
+                zh: "查找太频繁，请稍后再试。",
+                fr: "Trop de recherches en ce moment. Réessayez plus tard.",
+                ja: "検索が集中しています。しばらくしてからお試しください。",
+                ru: "Слишком много поисков подряд. Попробуйте позже.",
+                es: "Demasiadas búsquedas ahora mismo. Inténtalo más tarde.",
+                ko: "검색이 너무 자주 요청되었습니다. 잠시 후 다시 시도하세요.",
+                de: "Gerade zu viele Suchen. Bitte später erneut versuchen."
+            )
+        case .timedOut:
+            language.pick(
+                en: "This took too long. Try again.",
+                zh: "查找超时，请重试。",
+                fr: "L’opération a pris trop de temps. Réessayez.",
+                ja: "処理がタイムアウトしました。もう一度お試しください。",
+                ru: "Поиск занял слишком много времени. Попробуйте ещё раз.",
+                es: "Tardó demasiado. Inténtalo de nuevo.",
+                ko: "시간이 초과되었습니다. 다시 시도하세요.",
+                de: "Das hat zu lange gedauert. Bitte erneut versuchen."
+            )
         case .unavailable:
             failureKind == .offline ? LioToolOffline.message(language)
                 : LioNearbyPlace.unavailableText(language, community: essential == .community)
-        case .consentNeeded: language.text("Use your location to see places around you.", "使用你的位置，才能显示周围的地点。")
+        case .consentNeeded:
+            language.pick(
+                en: "Use your location to see places around you.",
+                zh: "使用你的位置，才能显示周围的地点。",
+                fr: "Utilisez votre position pour afficher les lieux autour de vous.",
+                ja: "周辺のスポットを表示するには位置情報を使用してください。",
+                ru: "Используйте геолокацию, чтобы видеть места вокруг вас.",
+                es: "Usa tu ubicación para ver los lugares a tu alrededor.",
+                ko: "주변 장소를 보려면 현재 위치를 사용하세요.",
+                de: "Nutze deinen Standort, um Orte in deiner Umgebung zu sehen."
+            )
         case .outsideMainland:
-            language.text("Nearby places cover mainland China. Switch to Beijing or Shanghai below to explore.",
-                          "附近地点目前覆盖中国大陆。点击下方一键切换北京或上海体验模式。")
+            language.pick(
+                en: "Nearby places cover mainland China. Switch to Beijing or Shanghai below to explore.",
+                zh: "附近地点目前覆盖中国大陆。点击下方一键切换北京或上海体验模式。",
+                fr: "Les lieux à proximité couvrent la Chine continentale. Passez à Pékin ou Shanghai ci-dessous pour explorer.",
+                ja: "周辺スポットは中国本土に対応しています。下のボタンで北京または上海の体験モードに切り替えてお試しください。",
+                ru: "Места поблизости доступны в материковом Китае. Выберите ниже Пекин или Шанхай, чтобы посмотреть пример.",
+                es: "Los lugares cercanos cubren China continental. Cambia abajo a Pekín o Shanghái para explorar.",
+                ko: "주변 장소는 중국 본토를 지원합니다. 아래에서 베이징 또는 상하이 체험 모드로 전환해 둘러보세요.",
+                de: "Orte in der Nähe gelten für Festlandchina. Wechsle unten zum Entdecken zu Peking oder Shanghai."
+            )
         }
     }
 }
@@ -495,7 +793,18 @@ struct LioNearbyPlaceView: View {
                     }
                     HStack(spacing: 12) {
                         if let rating = place.rating { Label(rating, systemImage: "star.fill") }
-                        if let cost = place.cost { Text(language.text("About \(cost) per person", "人均约 \(cost)")) }
+                        if let cost = place.cost {
+                            Text(language.pick(
+                                en: "About \(cost) per person",
+                                zh: "人均约 \(cost)",
+                                fr: "Environ \(cost) par personne",
+                                ja: "1人あたり約 \(cost)",
+                                ru: "Около \(cost) на человека",
+                                es: "Unos \(cost) por persona",
+                                ko: "1인당 약 \(cost)",
+                                de: "Ca. \(cost) pro Person"
+                            ))
+                        }
                     }
                     .font(.subheadline)
                     .foregroundStyle(LioTheme.inkSecondary)
@@ -505,22 +814,58 @@ struct LioNearbyPlaceView: View {
                         LioTaxiView(language: language, service: taxiEntry.service, tripPlaces: taxiEntry.tripPlaces,
                                     recentStore: taxiEntry.recentStore, destination: place.taxiPlace)
                     } label: {
-                        action(language.ride("Ride here", "打车去这里"), symbol: "car.fill", prominent: true)
+                        action(language.pick(
+                            en: LioRideFeature.english("Ride here"),
+                            zh: "打车去这里",
+                            fr: "Y aller en taxi",
+                            ja: "ここへ配車",
+                            ru: "Поехать на такси",
+                            es: "Ir en taxi",
+                            ko: "택시로 이동",
+                            de: "Mit Taxi dorthin"
+                        ), symbol: "car.fill", prominent: true)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.nearby.action.taxi")
                 }
                 Button(action: directions) {
-                    action(language.text("Directions in AMap", "用高德地图导航"), symbol: "arrow.triangle.turn.up.right.diamond.fill")
+                    action(language.pick(
+                        en: "Directions in AMap",
+                        zh: "用高德地图导航",
+                        fr: "Itinéraire dans AMap",
+                        ja: "AMap で経路案内",
+                        ru: "Маршрут в AMap",
+                        es: "Cómo llegar en AMap",
+                        ko: "AMap으로 길찾기",
+                        de: "Route in AMap"
+                    ), symbol: "arrow.triangle.turn.up.right.diamond.fill")
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("lio.nearby.action.directions")
                 if directionsUnavailable {
-                    Text(language.text("Install AMap or Apple Maps to get directions.", "请安装高德地图或苹果地图后再导航。"))
+                    Text(language.pick(
+                        en: "Install AMap or Apple Maps to get directions.",
+                        zh: "请安装高德地图或苹果地图后再导航。",
+                        fr: "Installez AMap ou Plans d’Apple pour obtenir un itinéraire.",
+                        ja: "経路案内を使うには AMap または Apple マップをインストールしてください。",
+                        ru: "Установите AMap или Карты Apple, чтобы построить маршрут.",
+                        es: "Instala AMap o Mapas de Apple para obtener indicaciones.",
+                        ko: "길찾기를 사용하려면 AMap 또는 Apple 지도를 설치하세요.",
+                        de: "Installiere AMap oder Apple Karten für die Navigation."
+                    ))
                         .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                 }
                 Button { showsAddress = true } label: {
-                    action(language.text("Show the address in Chinese", "出示中文地址"), symbol: "text.bubble")
+                    action(language.pick(
+                        en: "Show the address in Chinese",
+                        zh: "出示中文地址",
+                        fr: "Afficher l’adresse en chinois",
+                        ja: "中国語の住所を表示",
+                        ru: "Показать адрес на китайском",
+                        es: "Mostrar la dirección en chino",
+                        ko: "중국어 주소 보여주기",
+                        de: "Adresse auf Chinesisch zeigen"
+                    ), symbol: "text.bubble")
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("lio.nearby.action.address")
@@ -536,7 +881,16 @@ struct LioNearbyPlaceView: View {
             LioShowCardSheet(language: language,
                              content: .driver(nameZH: place.name, nameEN: nil, addressZH: place.address,
                                               requestZH: "请带我去这里。"),
-                             title: language.text("Show the address", "出示中文地址"), identifierPrefix: "lio.nearby.address")
+                             title: language.pick(
+                                 en: "Show the address",
+                                 zh: "出示中文地址",
+                                 fr: "Afficher l’adresse",
+                                 ja: "住所を表示",
+                                 ru: "Показать адрес",
+                                 es: "Mostrar la dirección",
+                                 ko: "주소 보여주기",
+                                 de: "Adresse zeigen"
+                             ), identifierPrefix: "lio.nearby.address")
         }
     }
 

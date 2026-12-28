@@ -36,7 +36,7 @@ from cj_message import lio_memory_commands, lio_safety
 from .lio_safety_constraints import fold_latin_accents, normalize
 
 LEXICON_PATH = Path(__file__).with_name('lio_safety_lexicon.v1.json')
-LEXICON_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko')
+LEXICON_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko', 'de')
 _LEXICON_CLAUSE_END = re.compile(r'[。？！?!.;；\n]')
 _LEXICON_HARD_NEG = re.compile(r'[。？！?!;；\n]')
 

@@ -24,6 +24,7 @@ enum LioMenuSpice: Int, Sendable, CaseIterable, Comparable {
             case .russian: "Неострое"
             case .spanish: "Sin picante"
             case .korean: "안 매움"
+            case .german: "Nicht scharf"
             }
         case .mild:
             switch language {
@@ -34,6 +35,7 @@ enum LioMenuSpice: Int, Sendable, CaseIterable, Comparable {
             case .russian: "Слабоострое"
             case .spanish: "Poco picante"
             case .korean: "약간 매움"
+            case .german: "Leicht scharf"
             }
         case .medium:
             switch language {
@@ -44,6 +46,7 @@ enum LioMenuSpice: Int, Sendable, CaseIterable, Comparable {
             case .russian: "Острое"
             case .spanish: "Picante"
             case .korean: "중간 매움"
+            case .german: "Scharf"
             }
         case .hot:
             switch language {
@@ -54,6 +57,7 @@ enum LioMenuSpice: Int, Sendable, CaseIterable, Comparable {
             case .russian: "Очень острое"
             case .spanish: "Muy picante"
             case .korean: "아주 매움"
+            case .german: "Sehr scharf"
             }
         }
     }
@@ -253,6 +257,15 @@ enum LioMenuMemory {
         "매운 거 피", "매운거 피", "매운 거 어려", "매운거 어려",
         "매운맛 빼", "매운맛 없", "매운맛 금지",
         "고추 빼", "고추빼", "고추 없", "고추없",
+        // de (German)
+        "nicht scharf", "kein scharf", "keine schärfe", "keine schaerfe",
+        "ohne scharf", "ohne schärfe", "ohne schaerfe",
+        "ohne chili", "kein chili", "keine chili",
+        "nicht zu scharf", "wenig scharf", "kaum scharf",
+        "vertrage kein scharf", "vertrage keine schärfe", "vertrage keine schaerfe",
+        "esse nicht scharf", "esse kein scharf",
+        "mag nicht scharf", "mag kein scharf", "mag keine schärfe", "mag keine schaerfe",
+        "vermeide scharf", "vermeide schärfe", "vermeide schaerfe",
     ]
 
     /// Positive expressions that contain an avoid substring and must be masked out before matching.
@@ -263,6 +276,8 @@ enum LioMenuMemory {
         "辛くないと", "苦手じゃない", "苦手ではない", "甘口は苦手", "甘口苦手",
         // ko: "안 매운 건 싫어" (dislikes non-spicy food).
         "안 매운 건 싫", "안매운건 싫", "안 매운 거 싫", "안매운거 싫",
+        // de: "nicht scharf genug" (not spicy enough).
+        "nicht scharf genug",
     ]
 
     /// Any avoiding form counts, even beside a positive one ("不能吃辣" contains "能吃辣"): when unsure,
@@ -306,6 +321,7 @@ enum LioMenuFlag: Hashable, Sendable {
             case .russian: "Не подходит: \(name)"
             case .spanish: "No adecuado: \(name)"
             case .korean: "부적합: \(name)"
+            case .german: "Nicht geeignet: \(name)"
             }
         case .check(let restriction):
             let name = LioMenuCopy.dietaryNeed(restriction, language)
@@ -317,6 +333,7 @@ enum LioMenuFlag: Hashable, Sendable {
             case .russian: "Может не подойти (\(name)) — уточните у персонала"
             case .spanish: "Puede no ser adecuado para \(name): consulta con el personal"
             case .korean: "「\(name)」에 맞지 않을 수 있습니다. 직원에게 확인하세요"
+            case .german: "Möglicherweise nicht geeignet (\(name)) – bitte beim Personal nachfragen"
             }
         case .mayContain(let restriction):
             let item = LioMenuCopy.allergen(restriction, language)
@@ -328,6 +345,7 @@ enum LioMenuFlag: Hashable, Sendable {
             case .russian: "Может содержать: \(item) — уточните у персонала"
             case .spanish: "Puede contener \(item): consulta con el personal"
             case .korean: "\(item)이(가) 들어 있을 수 있습니다. 직원에게 확인하세요"
+            case .german: "Kann \(item) enthalten – bitte beim Personal nachfragen"
             }
         case .unreadable:
             return switch language {
@@ -338,6 +356,7 @@ enum LioMenuFlag: Hashable, Sendable {
             case .russian: "Неразборчиво — спросите у персонала"
             case .spanish: "No se pudo leer: pregunta al personal"
             case .korean: "잘 보이지 않습니다. 직원에게 물어보세요"
+            case .german: "Nicht lesbar – bitte das Personal fragen"
             }
         }
     }
@@ -444,7 +463,7 @@ enum LioMenuNote: Hashable, Sendable {
         switch language {
         case .chinese: return chinese
         case .english: return english
-        case .french, .japanese, .russian, .spanish, .korean:
+        case .french, .japanese, .russian, .spanish, .korean, .german:
             switch self {
             case .lessSpicy:
                 return switch language {
@@ -453,6 +472,7 @@ enum LioMenuNote: Hashable, Sendable {
                 case .russian: "Поменьше острого, пожалуйста."
                 case .spanish: "Menos picante, por favor."
                 case .korean: "덜 맵게 해 주세요."
+                case .german: "Bitte weniger scharf."
                 default: english
                 }
             case .noScallion:
@@ -462,6 +482,7 @@ enum LioMenuNote: Hashable, Sendable {
                 case .russian: "Без зелёного лука, пожалуйста."
                 case .spanish: "Sin cebollino, por favor."
                 case .korean: "파는 빼 주세요."
+                case .german: "Bitte ohne Frühlingszwiebeln."
                 default: english
                 }
             case .noMSG:
@@ -471,6 +492,7 @@ enum LioMenuNote: Hashable, Sendable {
                 case .russian: "Без глутамата натрия, пожалуйста."
                 case .spanish: "Sin glutamato (MSG), por favor."
                 case .korean: "조미료(MSG)는 빼 주세요."
+                case .german: "Bitte ohne Glutamat (MSG)."
                 default: english
                 }
             case .lessOil:
@@ -480,6 +502,7 @@ enum LioMenuNote: Hashable, Sendable {
                 case .russian: "Поменьше масла, пожалуйста."
                 case .spanish: "Menos aceite, por favor."
                 case .korean: "기름을 적게 넣어 주세요."
+                case .german: "Bitte weniger Öl."
                 default: english
                 }
             case .need(let need):
@@ -633,6 +656,7 @@ struct LioMenuSubtotal: Equatable, Sendable {
             case .russian: "Блюда не выбраны"
             case .spanish: "No hay platos seleccionados"
             case .korean: "선택한 요리가 없습니다"
+            case .german: "Keine Gerichte ausgewählt"
             }
         case (let total?, 0):
             return Self.formatCNY(total)
@@ -657,6 +681,8 @@ struct LioMenuSubtotal: Equatable, Sendable {
                 LioPluralForms(one: "{count} plato con precio por confirmar", other: "{count} platos con precio por confirmar")
             case .korean:
                 LioPluralForms(other: "가격 확인 필요 {count}개")
+            case .german:
+                LioPluralForms(one: "{count} Gericht – Preis bestätigen", other: "{count} Gerichte – Preis bestätigen")
             }
             return LioLocalizer.interpolate(
                 forms.resolve(count: count, for: language),
@@ -684,6 +710,8 @@ struct LioMenuSubtotal: Equatable, Sendable {
                 LioPluralForms(one: "{total} confirmado + {count} plato con precio por confirmar", other: "{total} confirmado + {count} platos con precio por confirmar")
             case .korean:
                 LioPluralForms(other: "확인된 금액 {total} + 가격 확인 필요 {count}개")
+            case .german:
+                LioPluralForms(one: "{total} bekannt + {count} Gericht – Preis bestätigen", other: "{total} bekannt + {count} Gerichte – Preis bestätigen")
             }
             return LioLocalizer.interpolate(
                 forms.resolve(count: count, for: language),
@@ -737,9 +765,9 @@ struct LioMenuService: Sendable {
     }
 }
 
-// MARK: - 7-language copy
+// MARK: - 8-language copy
 
-/// Seven-language UI copy for Menu Helper (`LioMenuOrderView` and `LioMenuOrder`).
+/// Eight-language UI copy for Menu Helper (`LioMenuOrderView` and `LioMenuOrder`).
 /// `zh` and `en` preserve existing copy verbatim.
 enum LioMenuCopy {
     static func navigationTitle(_ language: LioLanguage) -> String {
@@ -751,6 +779,7 @@ enum LioMenuCopy {
         case .russian: "Помощник по меню"
         case .spanish: "Ayuda con el menú"
         case .korean: "주문 도우미"
+        case .german: "Menühilfe"
         }
     }
 
@@ -763,6 +792,7 @@ enum LioMenuCopy {
         case .russian: "Другое меню"
         case .spanish: "Nuevo menú"
         case .korean: "다른 메뉴"
+        case .german: "Neue Speisekarte"
         }
     }
 
@@ -781,6 +811,7 @@ enum LioMenuCopy {
             )
         case .spanish: LioPluralForms(other: "Mostrar mi pedido ({count})")
         case .korean: LioPluralForms(other: "직원에게 보여주기 ({count}개)")
+        case .german: LioPluralForms(other: "Bestellung zeigen ({count})")
         }
         return LioLocalizer.interpolate(forms.resolve(count: count, for: language), arguments: ["count": "\(count)"])
     }
@@ -794,6 +825,7 @@ enum LioMenuCopy {
         case .russian: "Распознавание меню…"
         case .spanish: "Leyendo el menú…"
         case .korean: "메뉴 인식 중…"
+        case .german: "Speisekarte wird gelesen…"
         }
     }
 
@@ -806,6 +838,7 @@ enum LioMenuCopy {
         case .russian: "Снять меню"
         case .spanish: "Fotografiar"
         case .korean: "메뉴 촬영"
+        case .german: "Speisekarte fotografieren"
         }
     }
 
@@ -818,6 +851,7 @@ enum LioMenuCopy {
         case .russian: "Выбрать фото"
         case .spanish: "Elegir foto"
         case .korean: "사진 선택"
+        case .german: "Foto wählen"
         }
     }
 
@@ -830,6 +864,7 @@ enum LioMenuCopy {
         case .russian: "На этом устройстве нельзя сделать фото. Выберите изображение из галереи."
         case .spanish: "Este dispositivo no puede hacer fotos aquí. Elige una foto."
         case .korean: "이 기기에서는 지금 촬영할 수 없습니다. 사진 보관함에서 선택해 주세요."
+        case .german: "Dieses Gerät kann hier keine Fotos aufnehmen. Wähle stattdessen ein Foto aus."
         }
     }
 
@@ -842,6 +877,7 @@ enum LioMenuCopy {
         case .russian: "Разрешите доступ к камере в Настройках, чтобы сделать фото."
         case .spanish: "Permite el acceso a la cámara en Ajustes para hacer una foto."
         case .korean: "사진을 찍으려면 설정에서 카메라 접근을 허용해 주세요."
+        case .german: "Erlaube den Kamerazugriff in den Einstellungen, um ein Foto aufzunehmen."
         }
     }
 
@@ -856,6 +892,7 @@ enum LioMenuCopy {
             case .russian: "Войдите, чтобы распознавать меню."
             case .spanish: "Inicia sesión para leer menús."
             case .korean: "메뉴를 인식하려면 로그인해 주세요."
+            case .german: "Melde dich an, um Speisekarten zu lesen."
             }
         case .notEnabled:
             switch language {
@@ -866,6 +903,7 @@ enum LioMenuCopy {
             case .russian: "Распознавание меню пока недоступно для этого аккаунта."
             case .spanish: "La lectura de menús aún no está disponible para esta cuenta."
             case .korean: "이 계정에서는 아직 메뉴 인식을 사용할 수 없습니다."
+            case .german: "Das Lesen von Speisekarten ist für dieses Konto noch nicht verfügbar."
             }
         case .quota:
             switch language {
@@ -876,6 +914,7 @@ enum LioMenuCopy {
             case .russian: "Лимит распознавания меню временно исчерпан. Попробуйте позже."
             case .spanish: "Se alcanzó el límite de lectura de menús por ahora. Inténtalo más tarde."
             case .korean: "메뉴 인식 사용 한도에 도달했습니다. 잠시 후 다시 시도해 주세요."
+            case .german: "Das Limit für Speisekarten-Scans ist vorerst erreicht. Versuche es später erneut."
             }
         case .timedOut:
             switch language {
@@ -886,6 +925,7 @@ enum LioMenuCopy {
             case .russian: "Слишком долгое ожидание. Попробуйте снова."
             case .spanish: "Tardó demasiado. Inténtalo de nuevo."
             case .korean: "시간이 초과되었습니다. 다시 시도해 주세요."
+            case .german: "Das hat zu lange gedauert. Versuche es erneut."
             }
         case .offline:
             switch language {
@@ -896,6 +936,7 @@ enum LioMenuCopy {
             case .russian: "Нет подключения. Проверьте сеть и попробуйте снова."
             case .spanish: "Sin conexión. Comprueba tu red e inténtalo de nuevo."
             case .korean: "연결이 없습니다. 네트워크를 확인하고 다시 시도해 주세요."
+            case .german: "Keine Verbindung. Prüfe dein Netzwerk und versuche es erneut."
             }
         case .unreadablePhoto:
             switch language {
@@ -906,6 +947,7 @@ enum LioMenuCopy {
             case .russian: "Не удалось открыть это фото. Попробуйте другое."
             case .spanish: "No se pudo abrir esta foto. Prueba con otra."
             case .korean: "이 사진을 열 수 없습니다. 다른 사진으로 시도해 주세요."
+            case .german: "Dieses Foto konnte nicht geöffnet werden. Versuche ein anderes."
             }
         case .alreadyUsed, .unavailable:
             switch language {
@@ -916,6 +958,7 @@ enum LioMenuCopy {
             case .russian: "Сейчас не удалось распознать это меню. Попробуйте снова или сделайте более чёткое и ровное фото."
             case .spanish: "No se pudo leer este menú ahora. Inténtalo de nuevo o haz una foto más nítida y plana."
             case .korean: "지금은 이 메뉴를 인식할 수 없습니다. 다시 시도하거나 더 선명하고 평평하게 찍은 사진을 사용해 주세요."
+            case .german: "Diese Speisekarte konnte gerade nicht gelesen werden. Versuche es erneut oder mach ein schärferes, gerades Foto."
             }
         }
     }
@@ -929,6 +972,7 @@ enum LioMenuCopy {
         case .russian: "Сфотографируйте меню на китайском"
         case .spanish: "Fotografía un menú chino"
         case .korean: "중국어 메뉴를 촬영하세요"
+        case .german: "Chinesische Speisekarte fotografieren"
         }
     }
 
@@ -941,6 +985,7 @@ enum LioMenuCopy {
         case .russian: "Lio объяснит каждое блюдо, отметит неподходящие варианты и подготовит карточку заказа на китайском для персонала."
         case .spanish: "Lio explica cada plato, señala los que podrían no convenirte y crea una tarjeta en chino para el personal."
         case .korean: "Lio가 각 요리를 설명하고 맞지 않을 수 있는 메뉴를 표시해, 직원에게 보여줄 중국어 주문 카드를 만듭니다."
+        case .german: "Lio erklärt jedes Gericht, markiert ungeeignete Speisen und erstellt eine chinesische Bestellkarte fürs Personal."
         }
     }
 
@@ -953,6 +998,7 @@ enum LioMenuCopy {
         case .russian: "Что вы не едите?"
         case .spanish: "¿Qué evitas?"
         case .korean: "피해야 할 음식이 있나요?"
+        case .german: "Worauf verzichtest du?"
         }
     }
 
@@ -965,6 +1011,7 @@ enum LioMenuCopy {
         case .russian: "Питание"
         case .spanish: "Dieta"
         case .korean: "식단"
+        case .german: "Ernährung"
         }
     }
 
@@ -977,6 +1024,7 @@ enum LioMenuCopy {
         case .russian: "Аллергии"
         case .spanish: "Alergias"
         case .korean: "알레르기"
+        case .german: "Allergien"
         }
     }
 
@@ -989,6 +1037,7 @@ enum LioMenuCopy {
         case .russian: "«Без острого» отмечено из вашей памяти: \(spicyMemory)"
         case .spanish: "«Sin picante» se marcó desde tu memoria: \(spicyMemory)"
         case .korean: "저장된 기억을 바탕으로 「안 매운 음식」이 선택됨: \(spicyMemory)"
+        case .german: "„Nicht scharf“ wurde aus deinen Erinnerungen übernommen: \(spicyMemory)"
         }
     }
 
@@ -1001,6 +1050,7 @@ enum LioMenuCopy {
         case .russian: "Фото меню отправляется только авторизованному сервису модели для распознавания и не сохраняется. Выбранные ограничения остаются на этом телефоне."
         case .spanish: "La foto del menú se envía solo al servicio de modelo autorizado para leerla y no se guarda. Lo que marcas queda en este teléfono."
         case .korean: "메뉴 사진은 인식을 위해서만 승인된 모델 서비스로 전송되며 저장되지 않습니다. 선택한 항목은 이 기기 안에만 남습니다."
+        case .german: "Das Foto der Speisekarte wird nur zum Auslesen an unseren autorisierten Modelldienst gesendet und nicht gespeichert. Deine Auswahl bleibt auf diesem iPhone."
         }
     }
 
@@ -1013,6 +1063,7 @@ enum LioMenuCopy {
         case .russian: "Выбранные ограничения и аллергии также сохраняются на этом телефоне для карточек показа."
         case .spanish: "Las dietas y alergias marcadas también se guardan en este teléfono para tus tarjetas para mostrar."
         case .korean: "선택한 식단과 알레르기 정보는 제시 카드용으로 이 기기에 함께 저장됩니다."
+        case .german: "Ausgewählte Ernährungsformen und Allergien werden auf diesem iPhone auch für deine Zeigekarten gespeichert."
         }
     }
 
@@ -1025,6 +1076,7 @@ enum LioMenuCopy {
         case .russian: "Пример меню для теста — это не ваше фото."
         case .spanish: "Menú de ejemplo para pruebas: no es tu foto."
         case .korean: "테스트용 예시 메뉴입니다(촬영한 사진이 아닙니다)."
+        case .german: "Beispiel-Speisekarte zum Testen – nicht dein Foto."
         }
     }
 
@@ -1037,6 +1089,7 @@ enum LioMenuCopy {
         case .russian: "Меню длинное: распознана только первая часть. Сфотографируйте остальное отдельно."
         case .spanish: "Este menú es largo: solo se leyó la primera parte. Fotografía el resto por separado."
         case .korean: "메뉴가 길어 앞부분만 인식했습니다. 나머지는 나누어 촬영하세요."
+        case .german: "Diese Speisekarte ist lang: Nur der erste Teil wurde gelesen. Fotografiere den Rest separat."
         }
     }
 
@@ -1055,6 +1108,7 @@ enum LioMenuCopy {
             )
         case .spanish: LioPluralForms(one: "{count} plato. Toca + para añadirlo.", other: "{count} platos. Toca + para añadir.")
         case .korean: LioPluralForms(other: "요리 {count}개. +를 눌러 주문에 담으세요.")
+        case .german: LioPluralForms(one: "{count} Gericht. Tippe auf +, um es hinzuzufügen.", other: "{count} Gerichte. Tippe auf +, um sie hinzuzufügen.")
         }
         return LioLocalizer.interpolate(forms.resolve(count: count, for: language), arguments: ["count": "\(count)"])
     }
@@ -1068,6 +1122,7 @@ enum LioMenuCopy {
         case .russian: "Описания отражают обычный способ приготовления. В разных кухнях рецепты отличаются — при аллергии обязательно уточняйте у персонала."
         case .spanish: "Las explicaciones describen la preparación habitual. Cada cocina varía: si tienes alergias, confirma siempre con el personal."
         case .korean: "설명은 일반적인 조리법을 기준으로 합니다. 매장마다 다를 수 있으므로 알레르기는 반드시 직원에게 확인하세요."
+        case .german: "Die Beschreibungen zeigen die übliche Zubereitung. Jede Küche kocht anders: Bei Allergien bitte immer beim Personal nachfragen."
         }
     }
 
@@ -1080,6 +1135,7 @@ enum LioMenuCopy {
         case .russian: "Неразборчивое блюдо"
         case .spanish: "Plato ilegible"
         case .korean: "판독할 수 없는 요리"
+        case .german: "Unlesbares Gericht"
         }
     }
 
@@ -1092,6 +1148,7 @@ enum LioMenuCopy {
         case .russian: "Основные ингредиенты"
         case .spanish: "Ingredientes principales"
         case .korean: "주요 재료"
+        case .german: "Hauptzutaten"
         }
     }
 
@@ -1104,6 +1161,7 @@ enum LioMenuCopy {
         case .russian: "Способ"
         case .spanish: "Preparación"
         case .korean: "조리법"
+        case .german: "Zubereitung"
         }
     }
 
@@ -1116,6 +1174,7 @@ enum LioMenuCopy {
         case .russian: "Порция"
         case .spanish: "Ración"
         case .korean: "양"
+        case .german: "Portion"
         }
     }
 
@@ -1123,7 +1182,7 @@ enum LioMenuCopy {
         switch language {
         case .chinese, .japanese: "："
         case .french: "\u{00A0}: "
-        case .english, .russian, .spanish, .korean: ": "
+        case .english, .russian, .spanish, .korean, .german: ": "
         }
     }
 
@@ -1136,6 +1195,7 @@ enum LioMenuCopy {
         case .russian: "Острота неясна"
         case .spanish: "Picante no claro"
         case .korean: "맵기 불명확"
+        case .german: "Schärfegrad unklar"
         }
     }
 
@@ -1148,6 +1208,7 @@ enum LioMenuCopy {
         case .russian: "Убрать одну"
         case .spanish: "Quitar una"
         case .korean: "하나 빼기"
+        case .german: "Eins entfernen"
         }
     }
 
@@ -1160,6 +1221,7 @@ enum LioMenuCopy {
         case .russian: "Добавить одну"
         case .spanish: "Añadir una"
         case .korean: "하나 추가"
+        case .german: "Eins hinzufügen"
         }
     }
 
@@ -1172,6 +1234,7 @@ enum LioMenuCopy {
         case .russian: "Показать персоналу"
         case .spanish: "Mostrar al personal"
         case .korean: "직원에게 보여주기"
+        case .german: "Personal zeigen"
         }
     }
 
@@ -1184,6 +1247,7 @@ enum LioMenuCopy {
         case .russian: "Добавить заметку"
         case .spanish: "Añadir una nota"
         case .korean: "요청 사항 추가"
+        case .german: "Hinweis fürs Personal"
         }
     }
 
@@ -1196,6 +1260,7 @@ enum LioMenuCopy {
         case .russian: "Здравствуйте, я хочу заказать:"
         case .spanish: "Hola, quisiera pedir:"
         case .korean: "안녕하세요, 아래 메뉴를 주문하고 싶습니다:"
+        case .german: "Hallo, ich möchte Folgendes bestellen:"
         }
     }
 
@@ -1211,6 +1276,7 @@ enum LioMenuCopy {
             case .russian: "Без острого"
             case .spanish: "Sin picante"
             case .korean: "안 매운 음식"
+            case .german: "Nicht scharf"
             default: need.text(.english)
             }
         case .halal:
@@ -1220,6 +1286,7 @@ enum LioMenuCopy {
             case .russian: "Халяль"
             case .spanish: "Halal"
             case .korean: "할랄"
+            case .german: "Halal"
             default: need.text(.english)
             }
         case .vegetarian:
@@ -1229,6 +1296,7 @@ enum LioMenuCopy {
             case .russian: "Вегетарианское"
             case .spanish: "Vegetariano"
             case .korean: "채식"
+            case .german: "Vegetarisch"
             default: need.text(.english)
             }
         case .noPork:
@@ -1238,6 +1306,7 @@ enum LioMenuCopy {
             case .russian: "Без свинины"
             case .spanish: "Sin cerdo"
             case .korean: "돼지고기 제외"
+            case .german: "Kein Schweinefleisch"
             default: need.text(.english)
             }
         case .noBeef:
@@ -1247,6 +1316,7 @@ enum LioMenuCopy {
             case .russian: "Без говядины"
             case .spanish: "Sin ternera"
             case .korean: "소고기 제외"
+            case .german: "Kein Rindfleisch"
             default: need.text(.english)
             }
         case .noAlcohol:
@@ -1256,6 +1326,7 @@ enum LioMenuCopy {
             case .russian: "Без алкоголя"
             case .spanish: "Sin alcohol"
             case .korean: "술 제외"
+            case .german: "Kein Alkohol"
             default: need.text(.english)
             }
         case .noCoriander:
@@ -1265,6 +1336,7 @@ enum LioMenuCopy {
             case .russian: "Без кинзы"
             case .spanish: "Sin cilantro"
             case .korean: "고수 제외"
+            case .german: "Kein Koriander"
             default: need.text(.english)
             }
         case .peanut, .treeNut, .shellfish, .fish, .egg, .dairy, .gluten, .soy, .sesame:
@@ -1275,6 +1347,7 @@ enum LioMenuCopy {
             case .russian: "Аллергия: \(item)"
             case .spanish: "Alergia: \(item)"
             case .korean: "\(item) 알레르기"
+            case .german: "Allergie: \(item)"
             default: need.text(.english)
             }
         }
@@ -1292,6 +1365,7 @@ enum LioMenuCopy {
             case .russian: "арахис"
             case .spanish: "cacahuete"
             case .korean: "땅콩"
+            case .german: "Erdnüsse"
             default: need.allergen(.english)
             }
         case .treeNut:
@@ -1301,6 +1375,7 @@ enum LioMenuCopy {
             case .russian: "орехи"
             case .spanish: "frutos secos"
             case .korean: "견과류"
+            case .german: "Schalenfrüchte"
             default: need.allergen(.english)
             }
         case .shellfish:
@@ -1310,6 +1385,7 @@ enum LioMenuCopy {
             case .russian: "моллюски и ракообразные"
             case .spanish: "marisco"
             case .korean: "갑각류·조개류"
+            case .german: "Krusten- und Schalentiere"
             default: need.allergen(.english)
             }
         case .fish:
@@ -1319,6 +1395,7 @@ enum LioMenuCopy {
             case .russian: "рыба"
             case .spanish: "pescado"
             case .korean: "생선"
+            case .german: "Fisch"
             default: need.allergen(.english)
             }
         case .egg:
@@ -1328,6 +1405,7 @@ enum LioMenuCopy {
             case .russian: "яйцо"
             case .spanish: "huevo"
             case .korean: "달걀"
+            case .german: "Ei"
             default: need.allergen(.english)
             }
         case .dairy:
@@ -1337,6 +1415,7 @@ enum LioMenuCopy {
             case .russian: "молочные продукты"
             case .spanish: "lácteos"
             case .korean: "유제품"
+            case .german: "Milchprodukte"
             default: need.allergen(.english)
             }
         case .gluten:
@@ -1346,6 +1425,7 @@ enum LioMenuCopy {
             case .russian: "глютен"
             case .spanish: "gluten"
             case .korean: "글루텐"
+            case .german: "Gluten"
             default: need.allergen(.english)
             }
         case .soy:
@@ -1355,6 +1435,7 @@ enum LioMenuCopy {
             case .russian: "соя"
             case .spanish: "soja"
             case .korean: "대두"
+            case .german: "Soja"
             default: need.allergen(.english)
             }
         case .sesame:
@@ -1364,6 +1445,7 @@ enum LioMenuCopy {
             case .russian: "кунжут"
             case .spanish: "sésamo"
             case .korean: "참깨"
+            case .german: "Sesam"
             default: need.allergen(.english)
             }
         default:
@@ -1375,7 +1457,7 @@ enum LioMenuCopy {
         switch language {
         case .chinese: return need.staffSentenceZH
         case .english: return need.staffSentenceEN
-        case .french, .japanese, .russian, .spanish, .korean:
+        case .french, .japanese, .russian, .spanish, .korean, .german:
             switch need {
             case .noSpicy:
                 return switch language {
@@ -1384,6 +1466,7 @@ enum LioMenuCopy {
                 case .russian: "Пожалуйста, без перца чили."
                 case .spanish: "Sin chile ni picante, por favor."
                 case .korean: "고추는 넣지 말아 주세요."
+                case .german: "Bitte ohne Chili."
                 default: need.staffSentenceEN
                 }
             case .halal:
@@ -1393,6 +1476,7 @@ enum LioMenuCopy {
                 case .russian: "Я ем только халяль: пожалуйста, без свинины, свиного жира и алкоголя."
                 case .spanish: "Solo como halal: sin cerdo, manteca ni alcohol, por favor."
                 case .korean: "할랄 음식만 먹습니다. 돼지고기, 라드, 술은 빼 주세요."
+                case .german: "Ich esse nur halal: bitte ohne Schweinefleisch, Schmalz und Alkohol."
                 default: need.staffSentenceEN
                 }
             case .vegetarian:
@@ -1402,6 +1486,7 @@ enum LioMenuCopy {
                 case .russian: "Я вегетарианец: без мяса, рыбы, морепродуктов, мясного бульона и свиного жира, пожалуйста."
                 case .spanish: "Soy vegetariano: sin carne, pescado, marisco, caldo de carne ni manteca, por favor."
                 case .korean: "채식주의자입니다. 고기, 생선, 해산물, 고기 육수, 라드는 빼 주세요."
+                case .german: "Ich esse vegetarisch: bitte ohne Fleisch, Fisch, Meeresfrüchte, Fleischbrühe und Schmalz."
                 default: need.staffSentenceEN
                 }
             case .noPork:
@@ -1411,6 +1496,7 @@ enum LioMenuCopy {
                 case .russian: "Я не ем свинину."
                 case .spanish: "No como cerdo."
                 case .korean: "돼지고기는 먹지 않습니다."
+                case .german: "Ich esse kein Schweinefleisch."
                 default: need.staffSentenceEN
                 }
             case .noBeef:
@@ -1420,6 +1506,7 @@ enum LioMenuCopy {
                 case .russian: "Я не ем говядину."
                 case .spanish: "No como ternera."
                 case .korean: "소고기는 먹지 않습니다."
+                case .german: "Ich esse kein Rindfleisch."
                 default: need.staffSentenceEN
                 }
             case .noAlcohol:
@@ -1429,6 +1516,7 @@ enum LioMenuCopy {
                 case .russian: "Пожалуйста, без алкоголя в блюде."
                 case .spanish: "Sin alcohol en la comida, por favor."
                 case .korean: "음식에 술을 넣지 말아 주세요."
+                case .german: "Bitte ohne Alkohol im Gericht."
                 default: need.staffSentenceEN
                 }
             case .noCoriander:
@@ -1438,6 +1526,7 @@ enum LioMenuCopy {
                 case .russian: "Без кинзы, пожалуйста."
                 case .spanish: "Sin cilantro, por favor."
                 case .korean: "고수는 빼 주세요."
+                case .german: "Bitte ohne Koriander."
                 default: need.staffSentenceEN
                 }
             case .peanut, .treeNut, .shellfish, .fish, .egg, .dairy, .gluten, .soy, .sesame:
@@ -1453,6 +1542,8 @@ enum LioMenuCopy {
                     "Alguien en nuestra mesa es alérgico a: \(item). Por favor, exclúyelo (incluidos condimentos, salsas y caldo) y no uses wok ni aceite compartidos. Si tienes dudas, avísanos."
                 case .korean:
                     "우리 테이블에 \(item) 알레르기가 있는 사람이 있습니다. 양념, 소스, 육수를 포함해 빼 주시고 같은 팬이나 기름도 사용하지 말아 주세요. 확실하지 않으면 알려 주세요."
+                case .german:
+                    "Jemand an unserem Tisch hat eine Allergie gegen \(item). Bitte vollständig weglassen (einschließlich Gewürzen, Saucen und Brühe) und keinen gemeinsamen Wok und kein gemeinsames Öl verwenden. Im Zweifel bitte Bescheid sagen."
                 default: need.staffSentenceEN
                 }
             }
@@ -1468,6 +1559,7 @@ enum LioMenuCopy {
             case .russian: "пшеница / глютен (мука, лапша, соевый соус…)"
             case .spanish: "trigo / gluten (harina, fideos, salsa de soja…)"
             case .korean: "밀/글루텐(밀가루, 면, 간장 등)"
+            case .german: "Weizen / Gluten (Mehl, Nudeln, Sojasauce…)"
             default: allergen(need, language)
             }
         case .treeNut:
@@ -1477,6 +1569,7 @@ enum LioMenuCopy {
             case .russian: "орехи (грецкие, миндаль, кешью…)"
             case .spanish: "frutos secos (nueces, almendras, anacardos…)"
             case .korean: "견과류(호두, 아몬드, 캐슈넛 등)"
+            case .german: "Schalenfrüchte (Walnüsse, Mandeln, Cashews…)"
             default: allergen(need, language)
             }
         default:

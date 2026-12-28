@@ -28,13 +28,14 @@ struct LioPlaceI18nStoreTests {
         return LioPlaceRepository.places(in: data).first!
     }
 
-    @Test func decodesValidSidecarsForAllFiveLanguagesAndStatuses() throws {
+    @Test func decodesValidSidecarsForAllSixLanguagesAndStatuses() throws {
         let cases: [(LioPlaceI18nStore.SidecarLanguage, LioPlaceI18nStore.ReviewStatus, String, String)] = [
             (.fr, .aiDraft, "Musée du Palais", "Ancien palais impérial."),
             (.ja, .spotChecked, "故宮博物院（紫禁城）", "明・清時代の皇宮。"),
             (.ru, .nativeReviewed, "Запретный город", "Императорский дворец династий Мин и Цин."),
             (.es, .aiDraft, "Museo del Palacio", "Antiguo palacio imperial."),
             (.ko, .spotChecked, "고궁박물원(자금성)", "명·청 시대의 황궁."),
+            (.de, .aiDraft, "Verbotene Stadt (Palastmuseum)", "Kaiserpalast der Ming- und Qing-Dynastie."),
         ]
 
         for (lang, status, name, intro) in cases {
@@ -137,7 +138,7 @@ struct LioPlaceI18nStoreTests {
             try LioPlaceI18nStore.decodeSidecar(from: wrongBase)
         }
 
-        for unsupported in ["zh", "en", "ar", "de", "ja-JP"] {
+        for unsupported in ["zh", "en", "ar", "pt", "ja-JP"] {
             let badLang = Data("""
             {"schema":"g2c-places-i18n.1","base_version":"g2c-places-app.1","lang":"\(unsupported)","generated_on":"2026-12-22","entries":{}}
             """.utf8)
@@ -269,8 +270,8 @@ struct LioPlaceI18nStoreTests {
         #expect(place.name(languageCode: "ja", i18nStore: gatedStore) == "The Palace Museum")
         #expect(place.introShort(languageCode: "ja", i18nStore: gatedStore) == "The imperial palace of the Ming and Qing dynasties.")
 
-        // Unknown / unsupported languages (ar, de, zh-Hant) fall back to EN
-        for code in ["ar", "de", "zh-Hant", "zh-TW", "xx", nil, ""] {
+        // Unknown / unsupported languages (ar, pt, zh-Hant) fall back to EN
+        for code in ["ar", "pt", "zh-Hant", "zh-TW", "xx", nil, ""] {
             #expect(place.name(languageCode: code, i18nStore: store) == "The Palace Museum")
             #expect(place.introShort(languageCode: code, i18nStore: store) == "The imperial palace of the Ming and Qing dynasties.")
         }
@@ -284,7 +285,7 @@ struct LioPlaceI18nStoreTests {
         #expect(place.secondaryName(languageCode: "zh-Hans", i18nStore: store) == "The Palace Museum")
     }
 
-    @Test func normalizesSevenCanonicalLanguagesAndRejectsUnsupportedTagsToEN() {
+    @Test func normalizesEightCanonicalLanguagesAndRejectsUnsupportedTagsToEN() {
         #expect(LioPlaceI18nStore.normalizeLanguage("zh") == .zh)
         #expect(LioPlaceI18nStore.normalizeLanguage("zh-Hans") == .zh)
         #expect(LioPlaceI18nStore.normalizeLanguage("zh-CN") == .zh)
@@ -297,11 +298,13 @@ struct LioPlaceI18nStoreTests {
         #expect(LioPlaceI18nStore.normalizeLanguage("es-419") == .sidecar(.es))
         #expect(LioPlaceI18nStore.normalizeLanguage("es-ES") == .sidecar(.es))
         #expect(LioPlaceI18nStore.normalizeLanguage("ko-KR") == .sidecar(.ko))
+        #expect(LioPlaceI18nStore.normalizeLanguage("de") == .sidecar(.de))
+        #expect(LioPlaceI18nStore.normalizeLanguage("de-DE") == .sidecar(.de))
         // Unsupported tags fall back to en
         #expect(LioPlaceI18nStore.normalizeLanguage("zh-Hant") == .en)
         #expect(LioPlaceI18nStore.normalizeLanguage("zh-TW") == .en)
         #expect(LioPlaceI18nStore.normalizeLanguage("ar") == .en)
-        #expect(LioPlaceI18nStore.normalizeLanguage("de-DE") == .en)
+        #expect(LioPlaceI18nStore.normalizeLanguage("pt-BR") == .en)
         #expect(LioPlaceI18nStore.normalizeLanguage(nil) == .en)
     }
 }

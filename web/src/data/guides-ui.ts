@@ -234,6 +234,45 @@ export const GUIDE_UI: Record<GuideLocale, GuideUiStrings> = {
       safety: 'Безопасность',
     },
   },
+  de: {
+    locale: 'de',
+    guidesLabel: 'Reiseführer',
+    toolsLabel: 'Kostenlose Tools',
+    homeLabel: 'Go2China',
+    indexTitle: 'Geprüfte China-Reiseführer (8 offizielle Leitfäden) — Go2China',
+    indexDescription:
+      'Acht praxisnahe China-Reiseführer aus offiziellen Quellen: Alipay & Weixin Pay, 240-Stunden-Transit ohne Visum, Ticketbuchung mit Reisepass, 12306-Hochgeschwindigkeitszug, DiDi & U-Bahn, eSIM, Allergiekarten und Notrufnummern.',
+    indexEyebrow: 'Offizielle Quellenbibliothek',
+    indexHeading: 'Geprüfte China-Reiseführer',
+    indexLede:
+      'Jede wichtige Regel ist mit primären offiziellen Quellen verknüpft (NIA, China Railway 12306, Tenpay, Museumsportale und gov.cn), mit realem Prüfdatum versehen und klar zu offenen Punkten abgegrenzt.',
+    indexMdNote: 'Zu jedem Reiseführer gibt es zusätzlich eine reine Markdown-Version (.md) für Offline-Nutzung und KI-Assistenten.',
+    verifiedSummaryHeading: 'Geprüfte Kurzfassung (Verified Summary)',
+    lastVerifiedLabel: 'Zuletzt geprüft',
+    appliesToLabel: 'Gilt für',
+    officialSourcesLabel: 'Offizielle Quellen',
+    readGuideLabel: 'Leitfaden lesen',
+    mdMirrorLabel: 'Klartext .md',
+    relatedToolLabel: 'Kostenloses interaktives Tool',
+    faqHeading: 'Häufige Fragen',
+    backToGuides: 'Alle geprüften Reiseführer',
+    otherGuidesHeading: 'Weitere geprüfte Reiseführer',
+    earlyAccessHeading: 'Lio direkt vor Ort in China dabei haben?',
+    earlyAccessBody:
+      'Go2China vereint geprüfte Regeln, chinesische Fahrer- und Menükarten sowie Tagesplanung in einer ruhigen App für Festlandchina.',
+    earlyAccessCta: 'Frühen Zugang anfordern',
+    methodologyLinkLabel: 'Wie wir Fakten prüfen',
+    reviewNote:
+      'Diese deutsche Ausgabe wartet noch auf die abschließende muttersprachliche Prüfung. Bei wichtigen Regeln (Visum, Einreise, Zahlung, Buchung, Sicherheit und Allergien) gelten vorrangig die geprüfte englische Version und amtliche Bekanntmachungen.',
+    categories: {
+      entry: 'Einreise & Visum',
+      money: 'Bezahlen',
+      transport: 'Züge & Nahverkehr',
+      planning: 'Tickets & Buchung',
+      daily: 'Internet & Essen',
+      safety: 'Sicherheit & Notfall',
+    },
+  },
   ar: {
     locale: 'ar',
     guidesLabel: 'الأدلة',
@@ -283,16 +322,16 @@ export interface AllergyOption {
 }
 
 export const ALLERGY_OPTIONS: AllergyOption[] = [
-  { id: 'peanut', zh: '花生', pinyin: 'huāshēng', labels: { en: 'Peanuts', ja: 'ピーナッツ（落花生）', ko: '땅콩', fr: 'Arachides', es: 'Cacahuetes', ru: 'Арахис', ar: 'فول سوداني' } },
-  { id: 'tree-nut', zh: '坚果（核桃、腰果、杏仁等）', pinyin: 'jiānguǒ', labels: { en: 'Tree nuts', ja: 'ナッツ類', ko: '견과류', fr: 'Fruits à coque', es: 'Frutos secos', ru: 'Орехи', ar: 'مكسرات' } },
-  { id: 'shellfish', zh: '虾、蟹等贝壳类海鲜', pinyin: 'xiā xiè bèi lèi', labels: { en: 'Shellfish (shrimp/crab)', ja: '甲殻類（エビ・カニ等）', ko: '갑각류(새우·게 등)', fr: 'Crustacés', es: 'Mariscos', ru: 'Ракообразные', ar: 'قشريات (روبيان/سلطعون)' } },
-  { id: 'fish', zh: '鱼类及鱼露', pinyin: 'yúlèi / yúlù', labels: { en: 'Fish & fish sauce', ja: '魚・魚醤', ko: '생선·액젓', fr: 'Poisson / sauce poisson', es: 'Pescado y salsa', ru: 'Рыба и рыбный соус', ar: 'سمك وصلصة سمك' } },
-  { id: 'gluten', zh: '麸质（小麦、普通酱油）', pinyin: 'fūzhì / jiàngyóu', labels: { en: 'Gluten / soy sauce', ja: 'グルテン（小麦・醤油）', ko: '글루텐(밀·일반 간장)', fr: 'Gluten / sauce soja', es: 'Gluten / salsa de soja', ru: 'Глютен / соевый соус', ar: 'غلوتين / صلصة صويا' } },
-  { id: 'dairy', zh: '牛奶和乳制品', pinyin: 'niúnǎi / rǔzhìpǐn', labels: { en: 'Dairy / milk', ja: '乳製品・牛乳', ko: '유제품·우유', fr: 'Produits laitiers', es: 'Lácteos / leche', ru: 'Молочные продукты', ar: 'ألبان وحليب' } },
-  { id: 'egg', zh: '鸡蛋', pinyin: 'jīdàn', labels: { en: 'Eggs', ja: '卵', ko: '달걀', fr: 'Œufs', es: 'Huevos', ru: 'Яйца', ar: 'بيض' } },
-  { id: 'sesame', zh: '芝麻和香油', pinyin: 'zhīma / xiāngyóu', labels: { en: 'Sesame / sesame oil', ja: 'ごま・ごま油', ko: '참깨·참기름', fr: 'Sésame / huile', es: 'Sésamo / aceite', ru: 'Кунжут и масло', ar: 'سمسم وزيت سمسم' } },
-  { id: 'pork', zh: '猪肉和猪油（清真需求）', pinyin: 'zhūròu / zhūyóu', labels: { en: 'No pork / lard (Halal)', ja: '豚肉・ラードNG（ハラール）', ko: '돼지고기·라드 제외(할랄)', fr: 'Sans porc / saindoux (Halal)', es: 'Sin cerdo / manteca (Halal)', ru: 'Без свинины (Халяль)', ar: 'بدون لحم خنزير (حلال)' } },
-  { id: 'meat', zh: '所有肉类（素食）', pinyin: 'sùshí', labels: { en: 'Vegetarian (no meat/broth)', ja: 'ベジタリアン（肉・出汁NG）', ko: '채식(고기·육수 제외)', fr: 'Végétarien (sans viande/bouillon)', es: 'Vegetariano (sin carne/caldo)', ru: 'Вегетарианское (без мяса)', ar: 'نباتي (بدون لحم/مرق)' } },
+  { id: 'peanut', zh: '花生', pinyin: 'huāshēng', labels: { en: 'Peanuts', ja: 'ピーナッツ（落花生）', ko: '땅콩', fr: 'Arachides', es: 'Cacahuetes', ru: 'Арахис', de: 'Erdnüsse', ar: 'فول سوداني' } },
+  { id: 'tree-nut', zh: '坚果（核桃、腰果、杏仁等）', pinyin: 'jiānguǒ', labels: { en: 'Tree nuts', ja: 'ナッツ類', ko: '견과류', fr: 'Fruits à coque', es: 'Frutos secos', ru: 'Орехи', de: 'Schalenfrüchte / Nüsse', ar: 'مكسرات' } },
+  { id: 'shellfish', zh: '虾、蟹等贝壳类海鲜', pinyin: 'xiā xiè bèi lèi', labels: { en: 'Shellfish (shrimp/crab)', ja: '甲殻類（エビ・カニ等）', ko: '갑각류(새우·게 등)', fr: 'Crustacés', es: 'Mariscos', ru: 'Ракообразные', de: 'Schalentiere (Garnelen/Krabben)', ar: 'قشريات (روبيان/سلطعون)' } },
+  { id: 'fish', zh: '鱼类及鱼露', pinyin: 'yúlèi / yúlù', labels: { en: 'Fish & fish sauce', ja: '魚・魚醤', ko: '생선·액젓', fr: 'Poisson / sauce poisson', es: 'Pescado y salsa', ru: 'Рыба и рыбный соус', de: 'Fisch & Fischsauce', ar: 'سمك وصلصة سمك' } },
+  { id: 'gluten', zh: '麸质（小麦、普通酱油）', pinyin: 'fūzhì / jiàngyóu', labels: { en: 'Gluten / soy sauce', ja: 'グルテン（小麦・醤油）', ko: '글루텐(밀·일반 간장)', fr: 'Gluten / sauce soja', es: 'Gluten / salsa de soja', ru: 'Глютен / соевый соус', de: 'Gluten / Sojasauce', ar: 'غلوتين / صلصة صويا' } },
+  { id: 'dairy', zh: '牛奶和乳制品', pinyin: 'niúnǎi / rǔzhìpǐn', labels: { en: 'Dairy / milk', ja: '乳製品・牛乳', ko: '유제품·우유', fr: 'Produits laitiers', es: 'Lácteos / leche', ru: 'Молочные продукты', de: 'Milchprodukte / Milch', ar: 'ألبان وحليب' } },
+  { id: 'egg', zh: '鸡蛋', pinyin: 'jīdàn', labels: { en: 'Eggs', ja: '卵', ko: '달걀', fr: 'Œufs', es: 'Huevos', ru: 'Яйца', de: 'Eier', ar: 'بيض' } },
+  { id: 'sesame', zh: '芝麻和香油', pinyin: 'zhīma / xiāngyóu', labels: { en: 'Sesame / sesame oil', ja: 'ごま・ごま油', ko: '참깨·참기름', fr: 'Sésame / huile', es: 'Sésamo / aceite', ru: 'Кунжут и масло', de: 'Sesam / Sesamöl', ar: 'سمسم وزيت سمسم' } },
+  { id: 'pork', zh: '猪肉和猪油（清真需求）', pinyin: 'zhūròu / zhūyóu', labels: { en: 'No pork / lard (Halal)', ja: '豚肉・ラードNG（ハラール）', ko: '돼지고기·라드 제외(할랄)', fr: 'Sans porc / saindoux (Halal)', es: 'Sin cerdo / manteca (Halal)', ru: 'Без свинины (Халяль)', de: 'Kein Schweinefleisch / Schmalz (Halal)', ar: 'بدون لحم خنزير (حلال)' } },
+  { id: 'meat', zh: '所有肉类（素食）', pinyin: 'sùshí', labels: { en: 'Vegetarian (no meat/broth)', ja: 'ベジタリアン（肉・出汁NG）', ko: '채식(고기·육수 제외)', fr: 'Végétarien (sans viande/bouillon)', es: 'Vegetariano (sin carne/caldo)', ru: 'Вегетарианское (без мяса)', de: 'Vegetarisch (ohne Fleisch/Brühe)', ar: 'نباتي (بدون لحم/مرق)' } },
 ];
 
 export const ALLERGY_WIDGET_COPY: Record<
@@ -408,6 +447,22 @@ export const ALLERGY_WIDGET_COPY: Record<
     clearBtn: 'Сбросить',
     safetyDisclaimer:
       'Только языковая подсказка — не медицинская гарантия. В китайских кухнях часто бывает перекрёстное загрязнение (соевый/устричный соус, сало, общий вок): при сомнениях откажитесь от блюда.',
+  },
+  de: {
+    eyebrow: 'Integrierte chinesische Karte',
+    heading: 'Chinesische Allergie- & Ernährungskarte erstellen',
+    desc: 'Wählen Sie Ihre Allergien oder Ernährungsregeln aus und zeigen Sie den großen chinesischen Text im Vollbild dem Restaurantpersonal (funktioniert nach dem Laden offline).',
+    emptyState: 'Wählen Sie oben mindestens einen Punkt aus, um Ihre chinesische Karte zu erstellen.',
+    headerZh: '我有饮食禁忌，请帮我确认：',
+    prefixZh: '我不能吃：',
+    warningZh: '请不要放相关配料、调味汁或使用同一口锅沾染。如果不确定，请直接告诉我，谢谢！',
+    severeToggle: 'Warnhinweis für schwere Allergie hinzufügen (Notruf 120)',
+    severeZh: '非常重要：我有严重过敏，误食可能危及生命、需要马上去医院（120）。',
+    showFullBtn: 'Personal im Vollbild zeigen',
+    closeBtn: 'Schließen',
+    clearBtn: 'Auswahl löschen',
+    safetyDisclaimer:
+      'Nur eine Verständigungshilfe – keine medizinische Garantie. In chinesischen Küchen sind Kreuzkontaminationen über Soja-/Austernsauce, Schmalz und gemeinsam genutzte Woks häufig; im Zweifel ein anderes Gericht wählen.',
   },
   ar: {
     eyebrow: 'بطاقة صينية مدمجة',

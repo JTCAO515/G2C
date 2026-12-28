@@ -136,7 +136,16 @@ struct LioTripCanvasScreen: View {
     private var screenContent: some View {
         Group {
             if let model, !model.follows(journey) || (!model.isJourney && (!model.sessionIsCurrent || store?.current == false)) {
-                Text(language.text("This trip is unavailable in this session.", "当前会话无法查看这趟行程。"))
+                Text(language.pick(
+                    en: "This trip is unavailable in this session.",
+                    zh: "当前会话无法查看这趟行程。",
+                    fr: "Ce voyage est indisponible pour cette session.",
+                    ja: "このセッションではこの旅行を表示できません。",
+                    ru: "Эта поездка недоступна в текущей сессии.",
+                    es: "Este viaje no está disponible en esta sesión.",
+                    ko: "이 세션에서는 이 여행을 볼 수 없습니다.",
+                    de: "Diese Reise ist in dieser Sitzung nicht verfügbar."
+                ))
                     .onAppear { publishMapCanvas() }
             } else if let model {
                 let effectiveChanges = showsChangeSection
@@ -323,8 +332,16 @@ struct LioTripCanvasView: View {
                 LioTripChangeSection(board: changes, tripTitle: canvas.title, language: language)
             }
             if model.sourceUnavailable {
-                Label(language.text("Trip details unavailable. Previous trip locations are hidden.",
-                                    "无法查看行程详情，已隐藏之前的地点标记。"),
+                Label(language.pick(
+                    en: "Trip details unavailable. Previous trip locations are hidden.",
+                    zh: "无法查看行程详情，已隐藏之前的地点标记。",
+                    fr: "Détails du voyage indisponibles. Les anciens lieux du voyage sont masqués.",
+                    ja: "旅行の詳細を表示できないため、以前のスポット表示を隠しています。",
+                    ru: "Детали поездки недоступны. Прежние места поездки скрыты.",
+                    es: "Detalles del viaje no disponibles. Se ocultaron los lugares anteriores.",
+                    ko: "여행 상세 정보를 불러올 수 없어 이전 장소 표시를 숨겼습니다.",
+                    de: "Reisedetails nicht verfügbar. Frühere Orte der Reise sind ausgeblendet."
+                ),
                       systemImage: "exclamationmark.triangle")
                     .font(.footnote).accessibilityIdentifier("lio.trip-canvas.unavailable")
             } else if model.newerPlan != nil {
@@ -349,7 +366,16 @@ struct LioTripCanvasView: View {
                     .accessibilityIdentifier("lio.trip-canvas.stamp-failed")
             }
             if model.saveFailed {
-                Label(language.text("This change could not be saved on this phone.", "这次改动没能存到手机上。"),
+                Label(language.pick(
+                    en: "This change could not be saved on this phone.",
+                    zh: "这次改动没能存到手机上。",
+                    fr: "Cette modification n’a pas pu être enregistrée sur ce téléphone.",
+                    ja: "この変更はこの端末に保存できませんでした。",
+                    ru: "Не удалось сохранить это изменение на телефоне.",
+                    es: "No se pudo guardar este cambio en este teléfono.",
+                    ko: "이 변경 사항을 이 기기에 저장하지 못했습니다.",
+                    de: "Diese Änderung konnte nicht auf diesem iPhone gespeichert werden."
+                ),
                       systemImage: "exclamationmark.triangle")
                     .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                     .accessibilityIdentifier("lio.trip-canvas.save-failed")
@@ -379,10 +405,28 @@ struct LioTripCanvasView: View {
         .sheet(item: $replacing) { form in
             LioTemplatePlaceSheet(language: language, model: model, form: form)
         }
-        .alert(language.text("Place change", "更换地点"), isPresented: Binding(
+        .alert(language.pick(
+            en: "Place change",
+            zh: "更换地点",
+            fr: "Changement de lieu",
+            ja: "スポットの変更",
+            ru: "Замена места",
+            es: "Cambio de lugar",
+            ko: "장소 변경",
+            de: "Ort ändern"
+        ), isPresented: Binding(
             get: { replacementProblem != nil }, set: { if !$0 { replacementProblem = nil } }
         )) {
-            Button(language.text("OK", "好")) {}
+            Button(language.pick(
+                en: "OK",
+                zh: "好",
+                fr: "OK",
+                ja: "OK",
+                ru: "ОК",
+                es: "Aceptar",
+                ko: "확인",
+                de: "OK"
+            )) {}
         } message: {
             if let replacementProblem { Text(replacementProblem) }
         }
@@ -392,7 +436,16 @@ struct LioTripCanvasView: View {
                 guard let generation, model.performPresented(point, generation: generation, { id in
                     model.edit(id, name: name, in: language, time: time)
                 }) else {
-                    replacementProblem = language.text("The trip changed. Check the place before editing.", "行程有变化，请核对地点后重新修改。")
+                    replacementProblem = language.pick(
+                        en: "The trip changed. Check the place before editing.",
+                        zh: "行程有变化，请核对地点后重新修改。",
+                        fr: "Le voyage a changé. Vérifiez le lieu avant de le modifier.",
+                        ja: "旅行が変更されました。編集前に場所を確認してください。",
+                        ru: "Поездка изменилась. Проверьте место перед редактированием.",
+                        es: "El viaje ha cambiado. Comprueba el lugar antes de editarlo.",
+                        ko: "여행이 변경되었습니다. 수정하기 전에 장소를 확인해 주세요.",
+                        de: "Die Reise hat sich geändert. Prüfe den Ort vor dem Bearbeiten."
+                    )
                     return
                 }
             }
@@ -409,7 +462,18 @@ struct LioTripCanvasView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-            Text(canvas.title.isEmpty ? language.text("Your China trip", "这趟中国之行") : canvas.title)
+            Text(canvas.title.isEmpty
+                 ? language.pick(
+                     en: "Your China trip",
+                     zh: "这趟中国之行",
+                     fr: "Votre voyage en Chine",
+                     ja: "中国旅行",
+                     ru: "Ваша поездка в Китай",
+                     es: "Tu viaje a China",
+                     ko: "중국 여행",
+                     de: "Deine Chinareise"
+                 )
+                 : canvas.title)
                 .font(LioTheme.display(.title).weight(.bold))
                 .foregroundStyle(LioTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
@@ -424,16 +488,76 @@ struct LioTripCanvasView: View {
     private var summary: String {
         let days = canvas.days.count
         let placed = canvas.days.reduce(0) { $0 + $1.points.count }
-        let line = language.text("\(days) days · \(placed) places", "\(days) 天 · \(placed) 个地点")
+        let daysText = LioTripLocaleCopy.plural(
+            days,
+            language: language,
+            en: .init(other: "{count} days"),
+            zh: .init(other: "{count} 天"),
+            fr: .init(one: "{count} jour", many: "{count} jours", other: "{count} jours"),
+            ja: .init(other: "{count}日間"),
+            ru: .init(one: "{count} день", few: "{count} дня", many: "{count} дней", other: "{count} дней"),
+            es: .init(one: "{count} día", many: "{count} días", other: "{count} días"),
+            ko: .init(other: "{count}일"),
+            de: .init(one: "{count} Tag", other: "{count} Tage")
+        )
+        let placedText = LioTripLocaleCopy.plural(
+            placed,
+            language: language,
+            en: .init(other: "{count} places"),
+            zh: .init(other: "{count} 个地点"),
+            fr: .init(one: "{count} lieu", many: "{count} lieux", other: "{count} lieux"),
+            ja: .init(other: "{count}か所"),
+            ru: .init(one: "{count} место", few: "{count} места", many: "{count} мест", other: "{count} мест"),
+            es: .init(one: "{count} lugar", many: "{count} lugares", other: "{count} lugares"),
+            ko: .init(other: "{count}곳"),
+            de: .init(one: "{count} Ort", other: "{count} Orte")
+        )
+        let line = "\(daysText) · \(placedText)"
         let wishes = canvas.wishlist.count
-        return wishes == 0 ? line : line + language.text(" · \(wishes) to go", " · 想去 \(wishes) 个")
+        return wishes == 0 ? line : line + language.pick(
+            en: " · \(wishes) to go",
+            zh: " · 想去 \(wishes) 个",
+            fr: " · \(wishes) envies",
+            ja: " · 行きたい \(wishes)件",
+            ru: " · хочу посетить: \(wishes)",
+            es: " · \(wishes) por visitar",
+            ko: " · 가고 싶은 곳 \(wishes)곳",
+            de: " · \(wishes) vorgemerkt"
+        )
     }
 
     /// Timeline and map. The map is T-3's; until it is wired the tab says so instead of doing nothing.
     private var modePicker: some View {
-        Picker(language.text("View", "视图"), selection: $mode) {
-            Text(language.text("Timeline", "时间线")).tag(Mode.timeline)
-            Text(language.text("Map", "地图")).tag(Mode.map)
+        Picker(language.pick(
+            en: "View",
+            zh: "视图",
+            fr: "Vue",
+            ja: "表示",
+            ru: "Вид",
+            es: "Vista",
+            ko: "보기",
+            de: "Ansicht"
+        ), selection: $mode) {
+            Text(language.pick(
+                en: "Timeline",
+                zh: "时间线",
+                fr: "Chronologie",
+                ja: "タイムライン",
+                ru: "План по дням",
+                es: "Cronología",
+                ko: "타임라인",
+                de: "Zeitplan"
+            )).tag(Mode.timeline)
+            Text(language.pick(
+                en: "Map",
+                zh: "地图",
+                fr: "Carte",
+                ja: "地図",
+                ru: "Карта",
+                es: "Mapa",
+                ko: "지도",
+                de: "Karte"
+            )).tag(Mode.map)
         }
         .pickerStyle(.segmented)
         .accessibilityIdentifier("lio.trip-canvas.mode")
@@ -443,8 +567,16 @@ struct LioTripCanvasView: View {
         if let map {
             let display = model.mapCanvas
             if !model.sourceUnavailable, display != canvas {
-                Label(language.text("Your edits are kept. Map pins that conflict with the current trip are hidden.",
-                                    "已保留你的编辑。与当前行程不一致的地图标记已隐藏。"),
+                Label(language.pick(
+                    en: "Your edits are kept. Map pins that conflict with the current trip are hidden.",
+                    zh: "已保留你的编辑。与当前行程不一致的地图标记已隐藏。",
+                    fr: "Vos modifications sont conservées. Les repères en conflit avec le voyage actuel sont masqués.",
+                    ja: "編集内容は保持されます。現在の旅行と一致しない地図ピンは非表示です。",
+                    ru: "Ваши правки сохранены. Метки на карте, не совпадающие с текущей поездкой, скрыты.",
+                    es: "Se conservan tus cambios. Los pines que no coinciden con el viaje actual están ocultos.",
+                    ko: "편집 내용은 유지됩니다. 현재 여행과 맞지 않는 지도 핀은 숨겨집니다.",
+                    de: "Deine Änderungen bleiben erhalten. Karten-Pins, die nicht zur aktuellen Reise passen, sind ausgeblendet."
+                ),
                       systemImage: "exclamationmark.triangle")
                     .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
             }
@@ -454,7 +586,16 @@ struct LioTripCanvasView: View {
             VStack(spacing: LioTheme.Spacing.xs) {
                 Image(systemName: "map").font(.title).foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)
                 Text(LioRedesignFlags.current[.tripHome] ? LioTripCanvasCopy.mapPlaceholder(language)
-                    : language.text("The map view is coming soon.", "地图视图即将上线。"))
+                    : language.pick(
+                        en: "The map view is coming soon.",
+                        zh: "地图视图即将上线。",
+                        fr: "La vue carte arrive bientôt.",
+                        ja: "地図表示は近日公開予定です。",
+                        ru: "Режим карты скоро появится.",
+                        es: "La vista de mapa llegará pronto.",
+                        ko: "지도 보기는 곧 지원됩니다.",
+                        de: "Die Kartenansicht folgt in Kürze."
+                    ))
                     .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                     .multilineTextAlignment(.center)
             }
@@ -498,7 +639,16 @@ struct LioTripCanvasView: View {
             }
         }
         Button { model.addDay() } label: {
-            Label(language.text("Add a day", "加一天"), systemImage: "plus")
+            Label(language.pick(
+                en: "Add a day",
+                zh: "加一天",
+                fr: "Ajouter un jour",
+                ja: "日を追加",
+                ru: "Добавить день",
+                es: "Añadir un día",
+                ko: "날짜 추가",
+                de: "Tag hinzufügen"
+            ), systemImage: "plus")
         }
         .buttonStyle(LioSecondaryButtonStyle())
         .accessibilityIdentifier("lio.trip-canvas.add-day")
@@ -896,14 +1046,42 @@ struct LioTripCanvasView: View {
 
     private var emptyTrip: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Text(language.text("No days planned yet", "还没有按天的安排"))
+            Text(language.pick(
+                en: "No days planned yet",
+                zh: "还没有按天的安排",
+                fr: "Aucun jour planifié pour l’instant",
+                ja: "日別の予定はまだありません",
+                ru: "Дни пока не запланированы",
+                es: "Todavía no hay días planificados",
+                ko: "아직 일별 일정이 없습니다",
+                de: "Noch keine Tage geplant"
+            ))
                 .font(.headline).foregroundStyle(LioTheme.ink)
-            Text(language.text("Plan a trip with Lio and save it, and its days appear here. You can also add days and places yourself.",
-                               "和 Lio 聊一段行程并保存，每一天就会出现在这里。也可以自己加天数和地点。"))
+            Text(language.pick(
+                en: "Plan a trip with Lio and save it, and its days appear here. You can also add days and places yourself.",
+                zh: "和 Lio 聊一段行程并保存，每一天就会出现在这里。也可以自己加天数和地点。",
+                fr: "Planifiez un voyage avec Lio et enregistrez-le pour voir les jours ici. Vous pouvez aussi ajouter vos propres jours et lieux.",
+                ja: "Lio と旅行を計画して保存すると、日ごとの予定がここに表示されます。自分で日程や場所を追加することもできます。",
+                ru: "Составьте поездку с Lio и сохраните её — дни появятся здесь. Вы также можете добавлять дни и места вручную.",
+                es: "Planifica un viaje con Lio y guárdalo para ver sus días aquí. También puedes añadir días y lugares por tu cuenta.",
+                ko: "Lio와 여행을 계획해 저장하면 일별 일정이 여기에 표시됩니다. 직접 날짜와 장소를 추가할 수도 있습니다.",
+                de: "Plane eine Reise mit Lio und speichere sie, damit die Tage hier erscheinen. Du kannst auch selbst Tage und Orte hinzufügen."
+            ))
                 .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             if let openChat {
-                Button(action: openChat) { Text(language.text("Plan with Lio", "和 Lio 规划")) }
+                Button(action: openChat) {
+                    Text(language.pick(
+                        en: "Plan with Lio",
+                        zh: "和 Lio 规划",
+                        fr: "Planifier avec Lio",
+                        ja: "Lio と計画する",
+                        ru: "Спланировать с Lio",
+                        es: "Planificar con Lio",
+                        ko: "Lio와 계획하기",
+                        de: "Mit Lio planen"
+                    ))
+                }
                     .buttonStyle(LioPrimaryButtonStyle())
                     .accessibilityIdentifier("lio.trip-canvas.plan-with-lio")
             }
@@ -925,7 +1103,16 @@ struct LioTripCanvasView: View {
                     LioTripCanvasDayHeading(number: number, date: day.date, subtitle: sub, language: language)
                 } else {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text([language.text("Day \(number)", "第 \(number) 天"), day.date].compactMap { $0 }.joined(separator: " · "))
+                        Text([language.pick(
+                            en: "Day \(number)",
+                            zh: "第 \(number) 天",
+                            fr: "Jour \(number)",
+                            ja: "\(number)日目",
+                            ru: "День \(number)",
+                            es: "Día \(number)",
+                            ko: "\(number)일차",
+                            de: "Tag \(number)"
+                        ), day.date].compactMap { $0 }.joined(separator: " · "))
                             .font(.headline).foregroundStyle(LioTheme.ink)
                             .accessibilityAddTraits(.isHeader)
                         if !sub.isEmpty { Text(sub).font(.footnote).foregroundStyle(LioTheme.inkSecondary) }
@@ -935,7 +1122,16 @@ struct LioTripCanvasView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             if model.canAddStop {
                 Button { adding = model.stopDraft(for: day) } label: {
-                    Label(language.text("Add a stop", "添加地点"), systemImage: "plus")
+                    Label(language.pick(
+                        en: "Add a stop",
+                        zh: "添加地点",
+                        fr: "Ajouter une étape",
+                        ja: "スポットを追加",
+                        ru: "Добавить остановку",
+                        es: "Añadir parada",
+                        ko: "장소 추가",
+                        de: "Stopp hinzufügen"
+                    ), systemImage: "plus")
                         .font(.subheadline.weight(.semibold))
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(minHeight: 44)
@@ -943,7 +1139,16 @@ struct LioTripCanvasView: View {
                 .buttonStyle(.plain)
                 .layoutPriority(1)
                 .foregroundStyle(LioTheme.vermilion)
-                .accessibilityLabel(language.text("Add a stop to day \(number)", "为第 \(number) 天添加地点"))
+                .accessibilityLabel(language.pick(
+                    en: "Add a stop to day \(number)",
+                    zh: "为第 \(number) 天添加地点",
+                    fr: "Ajouter une étape au jour \(number)",
+                    ja: "\(number)日目にスポットを追加",
+                    ru: "Добавить остановку в день \(number)",
+                    es: "Añadir parada al día \(number)",
+                    ko: "\(number)일차에 장소 추가",
+                    de: "Stopp zu Tag \(number) hinzufügen"
+                ))
                 .accessibilityIdentifier("lio.trip-canvas.add-stop.\(day.id)")
             }
         }
@@ -964,7 +1169,16 @@ struct LioTripCanvasView: View {
                     .accessibilityIdentifier("lio.trip-canvas.travel-open")
             }
             if day.points.isEmpty {
-                Text(language.text("Nothing planned yet. Drag a place here.", "这一天还没有安排，把地点拖到这里。"))
+                Text(language.pick(
+                    en: "Nothing planned yet. Drag a place here.",
+                    zh: "这一天还没有安排，把地点拖到这里。",
+                    fr: "Rien de prévu pour l’instant. Glissez un lieu ici.",
+                    ja: "予定はまだありません。場所をここにドラッグできます。",
+                    ru: "Пока ничего не запланировано. Перетащите место сюда.",
+                    es: "Todavía no hay planes. Arrastra un lugar aquí.",
+                    ko: "아직 일정이 없습니다. 장소를 여기로 끌어다 놓으세요.",
+                    de: "Noch nichts geplant. Ziehe einen Ort hierher."
+                ))
                     .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             }
@@ -989,27 +1203,64 @@ struct LioTripCanvasView: View {
         let page = dragPage
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             HStack(alignment: .firstTextBaseline) {
-                Label(language.text("Want to go", "想去"), systemImage: "heart")
+                Label(language.pick(
+                    en: "Want to go",
+                    zh: "想去",
+                    fr: "Envie d’y aller",
+                    ja: "行きたい",
+                    ru: "Хочу посетить",
+                    es: "Quiero ir",
+                    ko: "가고 싶은 곳",
+                    de: "Möchte ich hin"
+                ), systemImage: "heart")
                     .font(.headline).foregroundStyle(LioTheme.ink)
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: LioTheme.Spacing.xs)
                 Text("\(canvas.wishlist.count)").font(.footnote).foregroundStyle(LioTheme.inkSecondary)
             }
-            Text(language.text("Keep places here first. Drag one to a day when you know when.",
-                               "先存在这里，想好哪天去再拖到那一天。"))
+            Text(language.pick(
+                en: "Keep places here first. Drag one to a day when you know when.",
+                zh: "先存在这里，想好哪天去再拖到那一天。",
+                fr: "Gardez vos idées ici. Glissez-en une vers un jour dès que vous savez quand.",
+                ja: "気になる場所をここに保管し、日程が決まったら各日にドラッグしましょう。",
+                ru: "Сохраняйте места здесь, а затем перетащите на нужный день.",
+                es: "Guarda aquí lugares primero y arrástralos a un día cuando lo decidas.",
+                ko: "먼저 이곳에 담아 두었다가 날짜가 정해지면 원하는 날로 끌어다 놓으세요.",
+                de: "Sammle Orte erst hier und ziehe sie auf einen Tag, sobald du weißt, wann."
+            ))
                 .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             ForEach(Array(canvas.wishlist.enumerated()), id: \.element.id) { index, point in
                 pointRow(point, position: .wishlist(index))
             }
             HStack(spacing: LioTheme.Spacing.xs) {
-                TextField(language.text("A place you want to go", "想去的地方"), text: $wish)
+                TextField(language.pick(
+                    en: "A place you want to go",
+                    zh: "想去的地方",
+                    fr: "Un lieu où vous voulez aller",
+                    ja: "行きたい場所",
+                    ru: "Место, куда хотите сходить",
+                    es: "Un lugar al que quieres ir",
+                    ko: "가고 싶은 장소",
+                    de: "Ein Ort, den du besuchen möchtest"
+                ), text: $wish)
                     .textFieldStyle(.roundedBorder)
                     .submitLabel(.done)
                     .onSubmit(addWish)
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("lio.trip-canvas.wish-field")
-                Button(action: addWish) { Text(language.text("Add", "加入")) }
+                Button(action: addWish) {
+                    Text(language.pick(
+                        en: "Add",
+                        zh: "加入",
+                        fr: "Ajouter",
+                        ja: "追加",
+                        ru: "Добавить",
+                        es: "Añadir",
+                        ko: "추가",
+                        de: "Hinzufügen"
+                    ))
+                }
                     .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                     .disabled(wish.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                     .accessibilityIdentifier("lio.trip-canvas.wish-add")
@@ -1045,7 +1296,16 @@ struct LioTripCanvasView: View {
 
     /// The existing time stays readable on its own. The adjacent pencil also gives VoiceOver a named action.
     private func timeControl(_ point: LioTripCanvas.Point) -> some View {
-        let title = point.time ?? language.text("Add time", "添加时段")
+        let title = point.time ?? language.pick(
+            en: "Add time",
+            zh: "添加时段",
+            fr: "Ajouter un horaire",
+            ja: "時間を追加",
+            ru: "Добавить время",
+            es: "Añadir hora",
+            ko: "시간 추가",
+            de: "Zeit hinzufügen"
+        )
         let name = point.name(language)
         let generation = model.templateGeneration
         func open() {
@@ -1061,7 +1321,16 @@ struct LioTripCanvasView: View {
                     .frame(minWidth: 44, minHeight: 44)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(language.text("Edit time for \(name)", "修改\(name)的时段"))
+            .accessibilityLabel(language.pick(
+                en: "Edit time for \(name)",
+                zh: "修改\(name)的时段",
+                fr: "Modifier l’horaire de \(name)",
+                ja: "\(name)の時間を編集",
+                ru: "Изменить время для «\(name)»",
+                es: "Editar hora de \(name)",
+                ko: "\(name) 시간 편집",
+                de: "Zeit für \(name) bearbeiten"
+            ))
             .accessibilityValue(title)
             .accessibilityIdentifier("lio.trip-canvas.time.\(point.id)")
         }
@@ -1143,7 +1412,7 @@ struct LioTripCanvasView: View {
                         } else {
                             legacyPointName(point)
                         }
-                        if language == .english, point.nameZH != point.nameEN, !point.nameZH.isEmpty {
+                        if language != .chinese, point.nameZH != point.nameEN, !point.nameZH.isEmpty {
                             Text(point.nameZH).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                         }
                         let kind = point.kind.title(language)
@@ -1163,7 +1432,16 @@ struct LioTripCanvasView: View {
         .outlined(targeted == point.id || touched(point), radius: LioTheme.Radius.small)
         .overlay(alignment: .topTrailing) {
             if touched(point) {
-                Text(language.text("Suggested change", "建议修改"))
+                Text(language.pick(
+                    en: "Suggested change",
+                    zh: "建议修改",
+                    fr: "Modification suggérée",
+                    ja: "変更案",
+                    ru: "Предложенная правка",
+                    es: "Cambio sugerido",
+                    ko: "변경 제안",
+                    de: "Änderungsvorschlag"
+                ))
                     .font(.caption2.weight(.semibold)).foregroundStyle(LioTheme.onVermilion)
                     .padding(.horizontal, LioTheme.Spacing.xs).padding(.vertical, 2)
                     .background(LioTheme.vermilion, in: Capsule())
@@ -1212,7 +1490,16 @@ struct LioTripCanvasView: View {
                 .font(.footnote).foregroundStyle(hasRedesignRows ? LioTheme.porcelain : LioTheme.inkSecondary)
                 .frame(width: thumbnailSize)
                 .accessibilityHidden(true)
-            let description = leg?.description(language) ?? language.text("Travel to be set", "交通待定")
+            let description = leg?.description(language) ?? language.pick(
+                en: "Travel to be set",
+                zh: "交通待定",
+                fr: "Trajet à définir",
+                ja: "移動手段は未定",
+                ru: "Способ проезда уточняется",
+                es: "Traslado por definir",
+                ko: "이동 방법 미정",
+                de: "Anfahrt noch offen"
+            )
             Group {
                 if hasRedesignRows {
                     Text(description).lioTypeface(.meta)
@@ -1234,7 +1521,16 @@ struct LioTripCanvasView: View {
     }
 
     private var changedStopMessage: String {
-        language.text("This stop changed. Open its menu again.", "地点已变化，请重新打开菜单。")
+        language.pick(
+            en: "This stop changed. Open its menu again.",
+            zh: "地点已变化，请重新打开菜单。",
+            fr: "Cette étape a changé. Rouvrez son menu.",
+            ja: "このスポットは変更されました。メニューをもう一度開いてください。",
+            ru: "Эта остановка изменилась. Откройте её меню снова.",
+            es: "Esta parada cambió. Vuelve a abrir su menú.",
+            ko: "이 장소가 변경되었습니다. 메뉴를 다시 열어 주세요.",
+            de: "Dieser Stopp hat sich geändert. Öffne das Menü erneut."
+        )
     }
 
     private func performPresented(_ point: LioTripCanvas.Point, generation: UUID, _ action: (String) -> Void) {
@@ -1295,32 +1591,87 @@ struct LioTripCanvasView: View {
                 .accessibilityIdentifier("lio.trip-canvas.share-arrival")
             }
             Button { perform { model.shift($0, by: -1) } } label: {
-                Label(language.text("Move up", "上移"), systemImage: "arrow.up")
+                Label(language.pick(
+                    en: "Move up",
+                    zh: "上移",
+                    fr: "Monter",
+                    ja: "上へ移動",
+                    ru: "Поднять выше",
+                    es: "Subir",
+                    ko: "위로 이동",
+                    de: "Nach oben"
+                ), systemImage: "arrow.up")
             }
             Button { perform { model.shift($0, by: 1) } } label: {
-                Label(language.text("Move down", "下移"), systemImage: "arrow.down")
+                Label(language.pick(
+                    en: "Move down",
+                    zh: "下移",
+                    fr: "Descendre",
+                    ja: "下へ移動",
+                    ru: "Опустить ниже",
+                    es: "Bajar",
+                    ko: "아래로 이동",
+                    de: "Nach unten"
+                ), systemImage: "arrow.down")
             }
             Menu {
                 ForEach(canvas.days) { day in
                     if !isOn(day, point) {
-                        Button(language.text("Day \(canvas.dayNumber(day.id) ?? 0)", "第 \(canvas.dayNumber(day.id) ?? 0) 天")) {
+                        let dayNum = canvas.dayNumber(day.id) ?? 0
+                        Button(language.pick(
+                            en: "Day \(dayNum)",
+                            zh: "第 \(dayNum) 天",
+                            fr: "Jour \(dayNum)",
+                            ja: "\(dayNum)日目",
+                            ru: "День \(dayNum)",
+                            es: "Día \(dayNum)",
+                            ko: "\(dayNum)일차",
+                            de: "Tag \(dayNum)"
+                        )) {
                             perform { model.moveToEnd($0, ofDay: day.id) }
                         }
                     }
                 }
             } label: {
-                Label(language.text("Move to day", "移到某一天"), systemImage: "calendar")
+                Label(language.pick(
+                    en: "Move to day",
+                    zh: "移到某一天",
+                    fr: "Déplacer vers un jour",
+                    ja: "別の日へ移動",
+                    ru: "Перенести на день",
+                    es: "Mover a un día",
+                    ko: "다른 날로 이동",
+                    de: "Auf anderen Tag verschieben"
+                ), systemImage: "calendar")
             }
             if case .day = position {
                 Button { perform { model.moveToWishlist($0) } } label: {
-                    Label(language.text("Move to Want to go", "移到想去"), systemImage: "heart")
+                    Label(language.pick(
+                        en: "Move to Want to go",
+                        zh: "移到想去",
+                        fr: "Déplacer vers Envie d’y aller",
+                        ja: "「行きたい」へ移動",
+                        ru: "В «Хочу посетить»",
+                        es: "Mover a Quiero ir",
+                        ko: "가고 싶은 곳으로 이동",
+                        de: "Zu „Möchte ich hin“ verschieben"
+                    ), systemImage: "heart")
                 }
             }
             if case .day = position, let source = replacementSource, model.canReplace(point, using: source) {
                 Button {
                     perform { _ in replacing = model.placeForm(for: point, using: source) }
                 } label: {
-                    Label(language.text("Replace place", "更换地点"), systemImage: "arrow.triangle.2.circlepath")
+                    Label(language.pick(
+                        en: "Replace place",
+                        zh: "更换地点",
+                        fr: "Remplacer le lieu",
+                        ja: "スポットを変更",
+                        ru: "Заменить место",
+                        es: "Cambiar lugar",
+                        ko: "장소 교체",
+                        de: "Ort ersetzen"
+                    ), systemImage: "arrow.triangle.2.circlepath")
                 }
                 .accessibilityIdentifier("lio.trip-canvas.replace")
             }
@@ -1330,15 +1681,43 @@ struct LioTripCanvasView: View {
                     editing = point
                 }
             } label: {
-                Label(canvas.source == .template ? language.text("Edit display name or time", "改显示名或时段")
-                      : language.text("Edit", "修改"), systemImage: "pencil")
+                Label(canvas.source == .template
+                      ? language.pick(
+                          en: "Edit display name or time",
+                          zh: "改显示名或时段",
+                          fr: "Modifier le nom ou l’horaire",
+                          ja: "表示名・時間を編集",
+                          ru: "Изменить название или время",
+                          es: "Editar nombre o tiempo",
+                          ko: "표시 이름 또는 시간 수정",
+                          de: "Anzeigename oder Zeit bearbeiten"
+                      )
+                      : language.pick(
+                          en: "Edit",
+                          zh: "修改",
+                          fr: "Modifier",
+                          ja: "編集",
+                          ru: "Изменить",
+                          es: "Editar",
+                          ko: "수정",
+                          de: "Bearbeiten"
+                      ), systemImage: "pencil")
             }
             Button(role: .destructive) {
                 if !model.removePresented(point, generation: generation) {
                     replacementProblem = changedStopMessage
                 }
             } label: {
-                Label(language.text("Delete", "删除"), systemImage: "trash")
+                Label(language.pick(
+                    en: "Delete",
+                    zh: "删除",
+                    fr: "Supprimer",
+                    ja: "削除",
+                    ru: "Удалить",
+                    es: "Eliminar",
+                    ko: "삭제",
+                    de: "Löschen"
+                ), systemImage: "trash")
             }
         } label: {
             Image(systemName: "ellipsis.circle")
@@ -1348,7 +1727,16 @@ struct LioTripCanvasView: View {
                 .contentShape(Rectangle())
         }
         .id("\(point.id)-\(generation)")
-        .accessibilityLabel(language.text("Actions for \(point.name(language))", "\(point.name(language)) 的操作"))
+        .accessibilityLabel(language.pick(
+            en: "Actions for \(point.name(language))",
+            zh: "\(point.name(language)) 的操作",
+            fr: "Actions pour \(point.name(language))",
+            ja: "\(point.name(language))の操作",
+            ru: "Действия для «\(point.name(language))»",
+            es: "Acciones para \(point.name(language))",
+            ko: "\(point.name(language)) 작업",
+            de: "Aktionen für \(point.name(language))"
+        ))
         .accessibilityIdentifier("lio.trip-canvas.menu.\(point.id)")
     }
 
@@ -1367,10 +1755,28 @@ struct LioTripCanvasView: View {
         let generation = model.templateGeneration
         if let review = model.placeUndo, let source = replacementSource {
             VStack(alignment: .leading) {
-                Text(language.text("Replaced with ", "已更换为") + review.change.after.place.displayName(language))
+                Text(language.pick(
+                    en: "Replaced with ",
+                    zh: "已更换为",
+                    fr: "Remplacé par ",
+                    ja: "変更先：",
+                    ru: "Заменено на ",
+                    es: "Reemplazado por ",
+                    ko: "교체된 장소: ",
+                    de: "Ersetzt durch "
+                ) + review.change.after.place.displayName(language))
                     .fixedSize(horizontal: false, vertical: true)
                 HStack {
-                    Button(language.text("Undo replacement", "撤销换地点")) {
+                    Button(language.pick(
+                        en: "Undo replacement",
+                        zh: "撤销换地点",
+                        fr: "Annuler le remplacement",
+                        ja: "変更を取り消す",
+                        ru: "Отменить замену",
+                        es: "Deshacer cambio",
+                        ko: "장소 교체 취소",
+                        de: "Ersetzung rückgängig"
+                    )) {
                         guard model.isCurrentPresentation(generation), model.placeUndo != nil else { return }
                         do { try model.undoReplacement(using: source) }
                         catch { replacementProblem = replacementFailure(error, language) }
@@ -1378,7 +1784,16 @@ struct LioTripCanvasView: View {
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("lio.replace.undo")
                     Spacer()
-                    Button(language.text("Dismiss", "关闭")) {
+                    Button(language.pick(
+                        en: "Dismiss",
+                        zh: "关闭",
+                        fr: "Fermer",
+                        ja: "閉じる",
+                        ru: "Скрыть",
+                        es: "Cerrar",
+                        ko: "닫기",
+                        de: "Schließen"
+                    )) {
                         if model.isCurrentPresentation(generation) { model.dismissReplacement() }
                     }
                 }
@@ -1403,7 +1818,16 @@ struct LioTripCanvasView: View {
                         guard model.isCurrentPresentation(generation), model.notice == notice else { return }
                         model.undo()
                     } label: {
-                        Text(language.text("Undo", "撤销"))
+                        Text(language.pick(
+                            en: "Undo",
+                            zh: "撤销",
+                            fr: "Annuler",
+                            ja: "元に戻す",
+                            ru: "Отменить",
+                            es: "Deshacer",
+                            ko: "실행 취소",
+                            de: "Rückgängig"
+                        ))
                             .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.vermilion)
                             .frame(minWidth: 44, minHeight: 44)
                     }
@@ -1415,7 +1839,16 @@ struct LioTripCanvasView: View {
                         Image(systemName: "xmark").font(.footnote.weight(.semibold)).foregroundStyle(LioTheme.inkSecondary)
                             .frame(minWidth: 44, minHeight: 44)
                     }
-                    .accessibilityLabel(language.text("Dismiss", "关闭"))
+                    .accessibilityLabel(language.pick(
+                        en: "Dismiss",
+                        zh: "关闭",
+                        fr: "Fermer",
+                        ja: "閉じる",
+                        ru: "Скрыть",
+                        es: "Cerrar",
+                        ko: "닫기",
+                        de: "Schließen"
+                    ))
                     .accessibilityIdentifier("lio.trip-canvas.undo-dismiss")
                 }
             }
@@ -1465,11 +1898,29 @@ private struct LioTemplatePlaceSheet: View {
                     choices
                 }
             }
-            .navigationTitle(language.text("Replace place", "更换地点"))
+            .navigationTitle(language.pick(
+                en: "Replace place",
+                zh: "更换地点",
+                fr: "Remplacer le lieu",
+                ja: "スポットを変更",
+                ru: "Заменить место",
+                es: "Cambiar lugar",
+                ko: "장소 교체",
+                de: "Ort ersetzen"
+            ))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(language.text("Cancel", "取消")) { dismiss() }
+                    Button(language.pick(
+                        en: "Cancel",
+                        zh: "取消",
+                        fr: "Annuler",
+                        ja: "キャンセル",
+                        ru: "Отмена",
+                        es: "Cancelar",
+                        ko: "취소",
+                        de: "Abbrechen"
+                    )) { dismiss() }
                         .accessibilityIdentifier("lio.replace.cancel")
                 }
             }
@@ -1481,12 +1932,39 @@ private struct LioTemplatePlaceSheet: View {
     }
 
     @ViewBuilder private var choices: some View {
-        Section(language.text("Replace", "当前地点")) {
+        Section(language.pick(
+            en: "Replace",
+            zh: "当前地点",
+            fr: "Lieu actuel",
+            ja: "現在のスポット",
+            ru: "Заменить",
+            es: "Lugar actual",
+            ko: "현재 장소",
+            de: "Ersetzen"
+        )) {
             Text(form.point.name(language))
-            TextField(language.text("Search or type a place", "搜索或输入地点"), text: $query)
+            TextField(language.pick(
+                en: "Search or type a place",
+                zh: "搜索或输入地点",
+                fr: "Rechercher ou saisir un lieu",
+                ja: "場所を検索または入力",
+                ru: "Найдите или введите место",
+                es: "Busca o escribe un lugar",
+                ko: "장소 검색 또는 입력",
+                de: "Ort suchen oder eingeben"
+            ), text: $query)
                 .accessibilityIdentifier("lio.replace.search")
             if !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                Button(language.text("Use text only · no navigation", "仅使用文字 · 不可导航")) {
+                Button(language.pick(
+                    en: "Use text only · no navigation",
+                    zh: "仅使用文字 · 不可导航",
+                    fr: "Texte uniquement · sans navigation",
+                    ja: "テキストのみ使用 · ナビ不可",
+                    ru: "Только текст · без навигации",
+                    es: "Solo texto · sin navegación",
+                    ko: "텍스트만 사용 · 길찾기 불가",
+                    de: "Nur Text verwenden · keine Navigation"
+                )) {
                     prepare(.name(query))
                 }
                 .accessibilityIdentifier("lio.replace.typed")
@@ -1517,7 +1995,16 @@ private struct LioTemplatePlaceSheet: View {
 
     private func prepare(_ destination: LioSavedPlansModel.Destination) {
         guard let source, let proposal = model.preview(form, destination: destination, using: source) else {
-            problem = language.text("Check the saved trip or choose a different place.", "请核对已保存行程，或选择其他地点。")
+            problem = language.pick(
+                en: "Check the saved trip or choose a different place.",
+                zh: "请核对已保存行程，或选择其他地点。",
+                fr: "Vérifiez le voyage enregistré ou choisissez un autre lieu.",
+                ja: "保存済みの旅行を確認するか、別の場所を選んでください。",
+                ru: "Проверьте сохранённую поездку или выберите другое место.",
+                es: "Comprueba el viaje guardado o elige otro lugar.",
+                ko: "저장된 여행을 확인하거나 다른 장소를 선택하세요.",
+                de: "Prüfe die gespeicherte Reise oder wähle einen anderen Ort."
+            )
             return
         }
         problem = nil
@@ -1525,15 +2012,59 @@ private struct LioTemplatePlaceSheet: View {
     }
 
     @ViewBuilder private func comparison(_ proposal: LioTripCanvasModel.PlaceReview) -> some View {
-        place(proposal.change.before.place, title: language.text("Before", "更换前"), id: "before")
-        place(proposal.change.after.place, title: language.text("After", "更换后"), id: "after")
+        place(proposal.change.before.place, title: language.pick(
+            en: "Before",
+            zh: "更换前",
+            fr: "Avant",
+            ja: "変更前",
+            ru: "До",
+            es: "Antes",
+            ko: "변경 전",
+            de: "Vorher"
+        ), id: "before")
+        place(proposal.change.after.place, title: language.pick(
+            en: "After",
+            zh: "更换后",
+            fr: "Après",
+            ja: "変更後",
+            ru: "После",
+            es: "Después",
+            ko: "변경 후",
+            de: "Nachher"
+        ), id: "after")
         Section {
             if let time = form.point.time {
-                Text(language.text("Time on your timeline: \(time)", "画布时段：\(time)"))
+                Text(language.pick(
+                    en: "Time on your timeline: \(time)",
+                    zh: "画布时段：\(time)",
+                    fr: "Horaire sur votre chronologie : \(time)",
+                    ja: "タイムラインの時間：\(time)",
+                    ru: "Время в плане: \(time)",
+                    es: "Hora en tu cronología: \(time)",
+                    ko: "일정 시간: \(time)",
+                    de: "Zeit im Zeitplan: \(time)"
+                ))
             }
-            Text(language.text("Your saved trip, map, roadbook and taxi choices will use this place. Old directions and tips for this stop will be removed. No rides or bookings will change.",
-                               "本机行程、地图、路书和打车列表将改用新地点。旧地点的相邻路线和提示会移除。不会叫车或改订单。"))
-            Button(language.text("Confirm replacement", "确认更换")) {
+            Text(language.pick(
+                en: "Your saved trip, map, roadbook and taxi choices will use this place. Old directions and tips for this stop will be removed. No rides or bookings will change.",
+                zh: "本机行程、地图、路书和打车列表将改用新地点。旧地点的相邻路线和提示会移除。不会叫车或改订单。",
+                fr: "Votre voyage enregistré, la carte, le carnet et la liste taxi utiliseront ce lieu. Les anciens trajets et conseils de cette étape seront supprimés. Aucune course ni réservation ne sera modifiée.",
+                ja: "保存済み旅行・地図・ロードブック・配車リストがこの場所へ更新されます。以前の経路案内やメモは削除されます。配車や予約は変更されません。",
+                ru: "Сохранённая поездка, карта, путеводитель и список такси будут использовать это место. Прежние маршруты и подсказки для остановки удалятся. Поездки и бронирования не изменятся.",
+                es: "Tu viaje guardado, mapa, guía y lista de taxi usarán este lugar. Se quitarán los trayectos y consejos anteriores de esta parada. No cambiará ningún viaje ni reserva.",
+                ko: "저장된 여행, 지도, 로드북, 택시 목록에 이 장소가 적용됩니다. 이전 장소의 이동 경로와 팁은 삭제되며 호출이나 예약은 바뀌지 않습니다.",
+                de: "Gespeicherte Reise, Karte, Reisehandbuch und Taxiliste nutzen diesen Ort. Frühere Wegbeschreibungen und Hinweise für diesen Stopp werden entfernt. Fahrten und Buchungen bleiben unverändert."
+            ))
+            Button(language.pick(
+                en: "Confirm replacement",
+                zh: "确认更换",
+                fr: "Confirmer le remplacement",
+                ja: "変更を確定",
+                ru: "Подтвердить замену",
+                es: "Confirmar cambio",
+                ko: "교체 확인",
+                de: "Ersetzung bestätigen"
+            )) {
                 guard let source else { return }
                 do {
                     try model.confirm(proposal, using: source)
@@ -1546,7 +2077,16 @@ private struct LioTemplatePlaceSheet: View {
             }
             .disabled(source?.writable != true)
             .accessibilityIdentifier("lio.replace.confirm")
-            Button(language.text("Choose again", "重新选择")) {
+            Button(language.pick(
+                en: "Choose again",
+                zh: "重新选择",
+                fr: "Choisir à nouveau",
+                ja: "選び直す",
+                ru: "Выбрать снова",
+                es: "Elegir de nuevo",
+                ko: "다시 선택",
+                de: "Neu wählen"
+            )) {
                 proposal.cancel()
                 review = nil
             }
@@ -1559,7 +2099,16 @@ private struct LioTemplatePlaceSheet: View {
             if let address = place.driverAddress, place.mapPoint != nil {
                 Text(address)
             } else {
-                Text(language.text("Unverified · no navigation or taxi destination", "位置未经确认 · 不可导航或用作打车目的地"))
+                Text(language.pick(
+                    en: "Unverified · no navigation or taxi destination",
+                    zh: "位置未经确认 · 不可导航或用作打车目的地",
+                    fr: "Non vérifié · pas de navigation ni de destination taxi",
+                    ja: "位置未確認 · ナビ・配車先には使えません",
+                    ru: "Не подтверждено · без навигации и выбора в такси",
+                    es: "Sin verificar · sin navegación ni destino de taxi",
+                    ko: "위치 미확인 · 길찾기 및 택시 목적지 불가",
+                    de: "Unbestätigt · keine Navigation oder Taxiziel"
+                ))
                     .accessibilityIdentifier("lio.replace.unverified")
             }
         }
@@ -1569,12 +2118,38 @@ private struct LioTemplatePlaceSheet: View {
 private func replacementFailure(_ error: Error, _ language: LioLanguage) -> String {
     switch error {
     case LioSavedPlansModel.PlaceChangeError.readBackRequired:
-        language.text("Save unconfirmed. Reopen the saved trip to check before editing again.",
-                      "保存结果未确认。请重新打开已保存行程核对后再操作。")
+        language.pick(
+            en: "Save unconfirmed. Reopen the saved trip to check before editing again.",
+            zh: "保存结果未确认。请重新打开已保存行程核对后再操作。",
+            fr: "Enregistrement non confirmé. Rouvrez le voyage enregistré pour vérifier avant de modifier à nouveau.",
+            ja: "保存状態を確認できませんでした。保存済みの旅行を開き直してから再度編集してください。",
+            ru: "Сохранение не подтверждено. Откройте сохранённую поездку снова и проверьте перед правкой.",
+            es: "Guardado sin confirmar. Vuelve a abrir el viaje guardado para comprobarlo antes de editar.",
+            ko: "저장 여부를 확인하지 못했습니다. 저장된 여행을 다시 열어 확인한 뒤 편집하세요.",
+            de: "Speicherung unbestätigt. Öffne die gespeicherte Reise erneut und prüfe sie vor weiteren Änderungen."
+        )
     case LioSavedPlansModel.PlaceChangeError.changed, is CancellationError:
-        language.text("Trip changed. Reopen the saved trip to review it.", "行程已变化，请重新打开已保存行程核对。")
+        language.pick(
+            en: "Trip changed. Reopen the saved trip to review it.",
+            zh: "行程已变化，请重新打开已保存行程核对。",
+            fr: "Le voyage a changé. Rouvrez le voyage enregistré pour le consulter.",
+            ja: "旅行が変更されました。保存済みの旅行を開き直して確認してください。",
+            ru: "Поездка изменилась. Откройте сохранённую поездку снова для проверки.",
+            es: "El viaje ha cambiado. Vuelve a abrir el viaje guardado para revisarlo.",
+            ko: "여행이 변경되었습니다. 저장된 여행을 다시 열어 확인해 주세요.",
+            de: "Die Reise hat sich geändert. Öffne die gespeicherte Reise erneut zur Prüfung."
+        )
     default:
-        language.text("Could not update this trip. Check the saved trip.", "未能更新，请核对已保存行程。")
+        language.pick(
+            en: "Could not update this trip. Check the saved trip.",
+            zh: "未能更新，请核对已保存行程。",
+            fr: "Impossible de mettre à jour ce voyage. Vérifiez le voyage enregistré.",
+            ja: "この旅行を更新できませんでした。保存済みの旅行を確認してください。",
+            ru: "Не удалось обновить поездку. Проверьте сохранённую поездку.",
+            es: "No se pudo actualizar este viaje. Comprueba el viaje guardado.",
+            ko: "이 여행을 업데이트하지 못했습니다. 저장된 여행을 확인해 주세요.",
+            de: "Diese Reise konnte nicht aktualisiert werden. Prüfe die gespeicherte Reise."
+        )
     }
 }
 
@@ -1602,7 +2177,16 @@ private struct LioTripCanvasTimeSheet: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField(language.text("Time or part of day", "时间或时段"), text: $time, axis: .vertical)
+                    TextField(language.pick(
+                        en: "Time or part of day",
+                        zh: "时间或时段",
+                        fr: "Heure ou moment de la journée",
+                        ja: "時刻または時間帯",
+                        ru: "Время или часть дня",
+                        es: "Hora o momento del día",
+                        ko: "시간 또는 시간대",
+                        de: "Uhrzeit oder Tageszeit"
+                    ), text: $time, axis: .vertical)
                         .focused($enteringTime)
                         .lineLimit(1...3)
                         .accessibilityIdentifier("lio.trip-canvas.time.field")
@@ -1615,7 +2199,16 @@ private struct LioTripCanvasTimeSheet: View {
                                 .accessibilityFocused($readingProblem)
                         }
                     }
-                    Button(language.text("Clear time", "清空时段")) {
+                    Button(language.pick(
+                        en: "Clear time",
+                        zh: "清空时段",
+                        fr: "Effacer l’horaire",
+                        ja: "時間をクリア",
+                        ru: "Очистить время",
+                        es: "Borrar hora",
+                        ko: "시간 지우기",
+                        de: "Zeit löschen"
+                    )) {
                         time = ""
                         problem = nil
                         enteringTime = true
@@ -1625,19 +2218,55 @@ private struct LioTripCanvasTimeSheet: View {
                 } header: {
                     Text(draft.point.name(language)).textCase(nil)
                 } footer: {
-                    Text(language.text("For example, 09:30 or afternoon.", "例如 09:30 或下午。"))
+                    Text(language.pick(
+                        en: "For example, 09:30 or afternoon.",
+                        zh: "例如 09:30 或下午。",
+                        fr: "Par exemple : 09:30 ou après-midi.",
+                        ja: "例：09:30 や午後。",
+                        ru: "Например, 09:30 или днём.",
+                        es: "Por ejemplo, 09:30 o por la tarde.",
+                        ko: "예: 09:30 또는 오후.",
+                        de: "Zum Beispiel 09:30 oder Nachmittag."
+                    ))
                 }
                 .lioRow()
             }
             .lioPage()
-            .navigationTitle(language.text("Edit time", "修改时段"))
+            .navigationTitle(language.pick(
+                en: "Edit time",
+                zh: "修改时段",
+                fr: "Modifier l’horaire",
+                ja: "時間を編集",
+                ru: "Изменить время",
+                es: "Editar hora",
+                ko: "시간 수정",
+                de: "Zeit bearbeiten"
+            ))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(language.text("Cancel", "取消")) { dismiss() }
+                    Button(language.pick(
+                        en: "Cancel",
+                        zh: "取消",
+                        fr: "Annuler",
+                        ja: "キャンセル",
+                        ru: "Отмена",
+                        es: "Cancelar",
+                        ko: "취소",
+                        de: "Abbrechen"
+                    )) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(language.text("Save", "保存"), action: submit)
+                    Button(language.pick(
+                        en: "Save",
+                        zh: "保存",
+                        fr: "Enregistrer",
+                        ja: "保存",
+                        ru: "Сохранить",
+                        es: "Guardar",
+                        ko: "저장",
+                        de: "Speichern"
+                    ), action: submit)
                         .disabled(saved)
                         .accessibilityIdentifier("lio.trip-canvas.time.save")
                 }
@@ -1657,13 +2286,49 @@ private struct LioTripCanvasTimeSheet: View {
             return
         case .tooLong:
             let limit = LioTripCanvas.maximumTimeLength
-            problem = language.text("Use up to \(limit) characters.", "时段最多 \(limit) 个字符。")
+            problem = language.pick(
+                en: "Use up to \(limit) characters.",
+                zh: "时段最多 \(limit) 个字符。",
+                fr: "Utilisez au maximum \(limit) caractères.",
+                ja: "\(limit)文字以内で入力してください。",
+                ru: "Не более \(limit) символов.",
+                es: "Usa como máximo \(limit) caracteres.",
+                ko: "최대 \(limit)자까지 입력할 수 있습니다.",
+                de: "Maximal \(limit) Zeichen verwenden."
+            )
         case .unavailable:
-            problem = language.text("This trip is no longer available.", "这趟行程暂时无法使用。")
+            problem = language.pick(
+                en: "This trip is no longer available.",
+                zh: "这趟行程暂时无法使用。",
+                fr: "Ce voyage n’est plus disponible.",
+                ja: "この旅行は利用できなくなりました。",
+                ru: "Эта поездка больше недоступна.",
+                es: "Este viaje ya no está disponible.",
+                ko: "이 여행은 더 이상 이용할 수 없습니다.",
+                de: "Diese Reise ist nicht mehr verfügbar."
+            )
         case .changed:
-            problem = language.text("The trip changed. Check the stop before editing again.", "行程有变化，请核对地点后重新修改。")
+            problem = language.pick(
+                en: "The trip changed. Check the stop before editing again.",
+                zh: "行程有变化，请核对地点后重新修改。",
+                fr: "Le voyage a changé. Vérifiez l’étape avant de la modifier.",
+                ja: "旅行が変更されました。編集前にスポットを確認してください。",
+                ru: "Поездка изменилась. Проверьте остановку перед повторной правкой.",
+                es: "El viaje ha cambiado. Comprueba la parada antes de volver a editar.",
+                ko: "여행이 변경되었습니다. 다시 수정하기 전에 장소를 확인하세요.",
+                de: "Die Reise hat sich geändert. Prüfe den Stopp, bevor du erneut bearbeitest."
+            )
         case .notSaved:
-            problem = language.text("Could not save on this phone. Your text is still here.", "未能保存到本机，已保留输入内容。")
+            problem = language.pick(
+                en: "Could not save on this phone. Your text is still here.",
+                zh: "未能保存到本机，已保留输入内容。",
+                fr: "Impossible d’enregistrer sur ce téléphone. Votre texte est conservé.",
+                ja: "この端末に保存できませんでした。入力内容は残っています。",
+                ru: "Не удалось сохранить на телефоне. Введённый текст сохранён.",
+                es: "No se pudo guardar en este teléfono. Tu texto sigue aquí.",
+                ko: "이 기기에 저장하지 못했습니다. 입력한 내용은 그대로 남아 있습니다.",
+                de: "Konnte auf diesem iPhone nicht gespeichert werden. Dein Text bleibt erhalten."
+            )
         }
         enteringTime = false
         readingProblem = true
@@ -1690,27 +2355,81 @@ private struct LioTripCanvasAddStopSheet: View {
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("lio.trip-canvas.add.problem")
                     }
-                    TextField(language.text("Place name", "地点名称"), text: $name)
+                    TextField(language.pick(
+                        en: "Place name",
+                        zh: "地点名称",
+                        fr: "Nom du lieu",
+                        ja: "場所名",
+                        ru: "Название места",
+                        es: "Nombre del lugar",
+                        ko: "장소 이름",
+                        de: "Ortsname"
+                    ), text: $name)
                         .focused($enteringName)
                         .accessibilityIdentifier("lio.trip-canvas.add.name")
-                    TextField(language.text("Time (optional)", "时段（选填）"), text: $time)
+                    TextField(language.pick(
+                        en: "Time (optional)",
+                        zh: "时段（选填）",
+                        fr: "Horaire (facultatif)",
+                        ja: "時間（任意）",
+                        ru: "Время (необязательно)",
+                        es: "Hora (opcional)",
+                        ko: "시간 (선택)",
+                        de: "Zeit (optional)"
+                    ), text: $time)
                         .accessibilityIdentifier("lio.trip-canvas.add.time")
                 } header: {
                     Text(LioTripCanvasDayCopy.title(number: draft.number, date: draft.date, language))
                 } footer: {
-                    Text(language.text("This stop will go last on this day, on this phone only.", "将加在当天最后，保存在这台手机上。"))
+                    Text(language.pick(
+                        en: "This stop will go last on this day, on this phone only.",
+                        zh: "将加在当天最后，保存在这台手机上。",
+                        fr: "Cette étape sera ajoutée en fin de journée, sur ce téléphone uniquement.",
+                        ja: "このスポットはその日の最後に追加され、この端末のみに保存されます。",
+                        ru: "Эта остановка добавится в конец дня и сохранится только на этом телефоне.",
+                        es: "Esta parada se añadirá al final del día, solo en este teléfono.",
+                        ko: "이 장소는 해당 날짜의 마지막에 추가되며 이 기기에만 저장됩니다.",
+                        de: "Dieser Stopp wird am Ende dieses Tages nur auf diesem iPhone hinzugefügt."
+                    ))
                 }
                 .lioRow()
             }
             .lioPage()
-            .navigationTitle(language.text("Add a stop", "添加地点"))
+            .navigationTitle(language.pick(
+                en: "Add a stop",
+                zh: "添加地点",
+                fr: "Ajouter une étape",
+                ja: "スポットを追加",
+                ru: "Добавить остановку",
+                es: "Añadir parada",
+                ko: "장소 추가",
+                de: "Stopp hinzufügen"
+            ))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(language.text("Cancel", "取消")) { dismiss() }
+                    Button(language.pick(
+                        en: "Cancel",
+                        zh: "取消",
+                        fr: "Annuler",
+                        ja: "キャンセル",
+                        ru: "Отмена",
+                        es: "Cancelar",
+                        ko: "취소",
+                        de: "Abbrechen"
+                    )) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(language.text("Add", "添加"), action: submit)
+                    Button(language.pick(
+                        en: "Add",
+                        zh: "添加",
+                        fr: "Ajouter",
+                        ja: "追加",
+                        ru: "Добавить",
+                        es: "Añadir",
+                        ko: "추가",
+                        de: "Hinzufügen"
+                    ), action: submit)
                         .disabled(saved || name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         .accessibilityIdentifier("lio.trip-canvas.add.save")
                 }
@@ -1727,16 +2446,51 @@ private struct LioTripCanvasAddStopSheet: View {
             saved = true
             dismiss()
         case .changed:
-            problem = language.text("This trip changed. Check the day before adding your stop.", "行程有变化，请先核对日期再添加。")
+            problem = language.pick(
+                en: "This trip changed. Check the day before adding your stop.",
+                zh: "行程有变化，请先核对日期再添加。",
+                fr: "Ce voyage a changé. Vérifiez le jour avant d’ajouter votre étape.",
+                ja: "旅行が変更されました。スポットを追加する前に日付を確認してください。",
+                ru: "Поездка изменилась. Проверьте день перед добавлением остановки.",
+                es: "Este viaje ha cambiado. Comprueba el día antes de añadir tu parada.",
+                ko: "여행이 변경되었습니다. 장소를 추가하기 전에 날짜를 확인하세요.",
+                de: "Diese Reise hat sich geändert. Prüfe den Tag, bevor du deinen Stopp hinzufügst."
+            )
         case .unavailable:
-            problem = language.text("This trip is no longer available.", "这趟行程暂时无法使用。")
+            problem = language.pick(
+                en: "This trip is no longer available.",
+                zh: "这趟行程暂时无法使用。",
+                fr: "Ce voyage n’est plus disponible.",
+                ja: "この旅行は利用できなくなりました。",
+                ru: "Эта поездка больше недоступна.",
+                es: "Este viaje ya no está disponible.",
+                ko: "이 여행은 더 이상 이용할 수 없습니다.",
+                de: "Diese Reise ist nicht mehr verfügbar."
+            )
         case .invalid:
             let maxName = LioTripCanvas.maximumNameLength
             let maxTime = LioTripCanvas.maximumTimeLength
-            problem = language.text("Use up to \(maxName) characters for the name and \(maxTime) for the time. Check that the trip has space.",
-                                    "名称最多 \(maxName) 个字符，时段最多 \(maxTime) 个字符。请确认行程还有空位。")
+            problem = language.pick(
+                en: "Use up to \(maxName) characters for the name and \(maxTime) for the time. Check that the trip has space.",
+                zh: "名称最多 \(maxName) 个字符，时段最多 \(maxTime) 个字符。请确认行程还有空位。",
+                fr: "Utilisez au plus \(maxName) caractères pour le nom et \(maxTime) pour l’horaire. Vérifiez qu’il reste de la place dans le voyage.",
+                ja: "名前は\(maxName)文字以内、時間は\(maxTime)文字以内で入力し、行程の空きもご確認ください。",
+                ru: "До \(maxName) символов для названия и до \(maxTime) для времени. Убедитесь, что в поездке есть место.",
+                es: "Usa como máximo \(maxName) caracteres para el nombre y \(maxTime) para la hora. Comprueba que haya espacio en el viaje.",
+                ko: "이름은 최대 \(maxName)자, 시간은 최대 \(maxTime)자까지 가능합니다. 일정에 여유가 있는지 확인하세요.",
+                de: "Maximal \(maxName) Zeichen für den Namen und \(maxTime) für die Zeit. Prüfe, ob noch Platz in der Reise ist."
+            )
         case .notSaved:
-            problem = language.text("Could not save on this phone. Your text is still here.", "未能保存到本机，已保留输入内容。")
+            problem = language.pick(
+                en: "Could not save on this phone. Your text is still here.",
+                zh: "未能保存到本机，已保留输入内容。",
+                fr: "Impossible d’enregistrer sur ce téléphone. Votre texte est conservé.",
+                ja: "この端末に保存できませんでした。入力内容は残っています。",
+                ru: "Не удалось сохранить на телефоне. Введённый текст сохранён.",
+                es: "No se pudo guardar en este teléfono. Tu texto sigue aquí.",
+                ko: "이 기기에 저장하지 못했습니다. 입력한 내용은 그대로 남아 있습니다.",
+                de: "Konnte auf diesem iPhone nicht gespeichert werden. Dein Text bleibt erhalten."
+            )
         }
     }
 }
@@ -1764,31 +2518,113 @@ private struct LioTripCanvasEditSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section(language.text("Name", "名称")) {
+                Section(language.pick(
+                    en: "Name",
+                    zh: "名称",
+                    fr: "Nom",
+                    ja: "名前",
+                    ru: "Название",
+                    es: "Nombre",
+                    ko: "이름",
+                    de: "Name"
+                )) {
                     if template, point.kind == .unspecified, point.coordinate == nil,
                        LioRoadbookTemplates.checked[point.id] != nil {
-                        Text(language.text("This label is temporary. Use Replace place to change the saved destination.",
-                                           "此显示名仅供本次查看。要更改已保存的地点，请使用“更换地点”。"))
+                        Text(language.pick(
+                            en: "This label is temporary. Use Replace place to change the saved destination.",
+                            zh: "此显示名仅供本次查看。要更改已保存的地点，请使用“更换地点”。",
+                            fr: "Ce libellé est temporaire. Utilisez Remplacer le lieu pour changer la destination enregistrée.",
+                            ja: "この表示名は一時的なものです。保存済みの目的地を変えるには「スポットを変更」を使ってください。",
+                            ru: "Эта подпись временная. Чтобы изменить сохранённое место, используйте «Заменить место».",
+                            es: "Esta etiqueta es temporal. Usa Cambiar lugar para cambiar el destino guardado.",
+                            ko: "이 표시 이름은 임시입니다. 저장된 목적지를 변경하려면 ‘장소 교체’를 사용하세요.",
+                            de: "Diese Beschriftung ist vorübergehend. Nutze „Ort ersetzen“, um das gespeicherte Ziel zu ändern."
+                        ))
                     }
-                    TextField(language.text("Name", "名称"), text: $name)
+                    TextField(language.pick(
+                        en: "Name",
+                        zh: "名称",
+                        fr: "Nom",
+                        ja: "名前",
+                        ru: "Название",
+                        es: "Nombre",
+                        ko: "이름",
+                        de: "Name"
+                    ), text: $name)
                         .accessibilityIdentifier("lio.trip-canvas.edit.name")
                 }
                 .lioRow()
-                Section(language.text("Time", "时段")) {
-                    TextField(language.text("For example 09:30", "例如 09:30"), text: $time)
+                Section(language.pick(
+                    en: "Time",
+                    zh: "时段",
+                    fr: "Horaire",
+                    ja: "時間",
+                    ru: "Время",
+                    es: "Hora",
+                    ko: "시간",
+                    de: "Zeit"
+                )) {
+                    TextField(language.pick(
+                        en: "For example 09:30",
+                        zh: "例如 09:30",
+                        fr: "Par exemple 09:30",
+                        ja: "例：09:30",
+                        ru: "Например 09:30",
+                        es: "Por ejemplo 09:30",
+                        ko: "예: 09:30",
+                        de: "Zum Beispiel 09:30"
+                    ), text: $time)
                         .accessibilityIdentifier("lio.trip-canvas.edit.time")
                 }
                 .lioRow()
             }
             .lioPage()
-            .navigationTitle(template ? language.text("Display name and time", "显示名和时段") : language.text("Edit place", "修改地点"))
+            .navigationTitle(template
+                             ? language.pick(
+                                 en: "Display name and time",
+                                 zh: "显示名和时段",
+                                 fr: "Nom affiché et horaire",
+                                 ja: "表示名と時間",
+                                 ru: "Название и время",
+                                 es: "Nombre y horario",
+                                 ko: "표시 이름과 시간",
+                                 de: "Anzeigename und Zeit"
+                             )
+                             : language.pick(
+                                 en: "Edit place",
+                                 zh: "修改地点",
+                                 fr: "Modifier le lieu",
+                                 ja: "スポットを編集",
+                                 ru: "Изменить место",
+                                 es: "Editar lugar",
+                                 ko: "장소 수정",
+                                 de: "Ort bearbeiten"
+                             ))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(language.text("Cancel", "取消")) { dismiss() }
+                    Button(language.pick(
+                        en: "Cancel",
+                        zh: "取消",
+                        fr: "Annuler",
+                        ja: "キャンセル",
+                        ru: "Отмена",
+                        es: "Cancelar",
+                        ko: "취소",
+                        de: "Abbrechen"
+                    )) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(language.text("Save", "保存")) {
+                    Button(language.pick(
+                        en: "Save",
+                        zh: "保存",
+                        fr: "Enregistrer",
+                        ja: "保存",
+                        ru: "Сохранить",
+                        es: "Guardar",
+                        ko: "저장",
+                        de: "Speichern"
+                    )) {
                         // Only what the traveller changed is passed on, so an untouched field never marks the point.
                         let cleanTime = time.trimmingCharacters(in: .whitespacesAndNewlines)
                         save(name == point.name(language) ? nil : name,

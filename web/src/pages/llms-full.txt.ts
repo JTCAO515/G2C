@@ -27,7 +27,7 @@ export const GET: APIRoute = () => {
   const guidesSummary = getGuides('en')
     .map(
       (g) =>
-        `### ${g.title}\n- URL: ${SITE_URL}/guides/${g.slug} (Markdown: ${SITE_URL}/guides/${g.slug}.md)\n- Localized: /ja, /ko, /fr, /es, /ru, /ar (all with .md mirrors)\n- Last verified: ${getGuideVerifiedDate(g.slug)}\n- Answer: ${g.verifiedAnswer}`,
+        `### ${g.title}\n- URL: ${SITE_URL}/guides/${g.slug} (Markdown: ${SITE_URL}/guides/${g.slug}.md)\n- Localized: /ja, /ko, /fr, /es, /ru, /de, /ar (all with .md mirrors)\n- Last verified: ${getGuideVerifiedDate(g.slug)}\n- Answer: ${g.verifiedAnswer}`,
     )
     .join('\n\n');
 
@@ -71,7 +71,7 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 ## Bilingual remote concierge
 - Remote Concierge Page: ${SITE_URL}/concierge — Transparent per-request tiers ($4.99 quick Chinese call, $7.99 popular restaurant booking assist, $19.99 high-demand fine dining coordination), fail-closed checkout (request-first confirmation unless verified Stripe Payment Links are injected via env), zero official-only venue ticket scalping, zero third-party deposit collection, full refund if unconfirmed.
 
-## Verified pillar guides (7 locales: EN / JA / KO / FR / ES / RU / AR)
+## Verified pillar guides (8 locales: EN / JA / KO / FR / ES / RU / DE / AR)
 ${guidesSummary}
 
 ## 14 China city guides (${CITIES_TOTAL_PLACES} bilingual curated places)

@@ -108,10 +108,10 @@ struct LioAIContentReportTests {
         }
     }
 
-    // MARK: - 7-Language Copy & Disclaimers
+    // MARK: - 8-Language Copy & Disclaimers
 
     @Test func allSevenLanguagesHaveNonEmptyPlaceholderFreeDisclaimersAndReasons() {
-        #expect(LioLanguage.allCases.count == 7)
+        #expect(LioLanguage.allCases.count == 8)
         #expect(Set(LioAIContentReportCopy.disclaimersByLanguage.keys) == Set(LioLanguage.allCases))
 
         for language in LioLanguage.allCases {
@@ -162,7 +162,7 @@ struct LioAIContentReportTests {
 
     @Test func unsupportedLanguageTagsFallBackToEnglish() {
         let english = LioAIContentReportCopy.disclaimer(for: .english)
-        for unsupported in ["de", "ar-SA", "zh-Hant", "zh-TW", "", "xx-INVALID"] {
+        for unsupported in ["pt-BR", "ar-SA", "zh-Hant", "zh-TW", "", "xx-INVALID"] {
             #expect(LioAIContentReportCopy.disclaimer(forTag: unsupported) == english)
             #expect(LioAIContentReportReason.inaccurateInfo.title(forTag: unsupported) == LioAIContentReportReason.inaccurateInfo.title(for: .english))
         }
@@ -172,6 +172,7 @@ struct LioAIContentReportTests {
         #expect(LioAIContentReportCopy.disclaimer(forTag: "ko-KR") == LioAIContentReportCopy.disclaimer(for: .korean))
         #expect(LioAIContentReportCopy.disclaimer(forTag: "ru") == LioAIContentReportCopy.disclaimer(for: .russian))
         #expect(LioAIContentReportCopy.disclaimer(forTag: "es-ES") == LioAIContentReportCopy.disclaimer(for: .spanish))
+        #expect(LioAIContentReportCopy.disclaimer(forTag: "de-DE") == LioAIContentReportCopy.disclaimer(for: .german))
     }
 
     // MARK: - PII Redaction & Payload Minimization

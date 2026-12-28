@@ -31,9 +31,27 @@ struct LioSafariDestination: Identifiable, Equatable, Sendable {
     func badgeText(_ language: LioLanguage) -> String {
         switch kind {
         case .official:
-            language.text("Official", "官方渠道")
+            language.pick(
+                en: "Official",
+                zh: "官方渠道",
+                fr: "Officiel",
+                ja: "公式",
+                ru: "Официально",
+                es: "Oficial",
+                ko: "공식",
+                de: "Offiziell"
+            )
         case .partner:
-            language.text("Partner", "合作")
+            language.pick(
+                en: "Partner",
+                zh: "合作",
+                fr: "Partenaire",
+                ja: "提携",
+                ru: "Партнёр",
+                es: "Socio",
+                ko: "제휴",
+                de: "Partner"
+            )
         }
     }
 
@@ -64,9 +82,15 @@ struct LioSafariDestination: Identifiable, Equatable, Sendable {
             url: url,
             channelName: name,
             kind: .official,
-            disclosureNote: language.text(
-                "Official channel · Booking and payment happen on \(name), not in Go2China.",
-                "官方渠道 · 预约和付款在\(name)完成，不在 Go2China 内进行。"
+            disclosureNote: language.pick(
+                en: "Official channel · Booking and payment happen on \(name), not in Go2China.",
+                zh: "官方渠道 · 预约和付款在\(name)完成，不在 Go2China 内进行。",
+                fr: "Canal officiel · La réservation et le paiement ont lieu sur \(name), pas dans Go2China.",
+                ja: "公式チャネル・予約と決済は Go2China 内ではなく \(name) で行われます。",
+                ru: "Официальный канал · Бронирование и оплата проходят на \(name), а не в Go2China.",
+                es: "Canal oficial · La reserva y el pago se realizan en \(name), no en Go2China.",
+                ko: "공식 채널 · 예약과 결제는 Go2China가 아닌 \(name)에서 진행됩니다.",
+                de: "Offizieller Kanal · Buchung und Zahlung erfolgen auf \(name), nicht in Go2China."
             )
         )
     }
@@ -82,14 +106,26 @@ struct LioSafariDestination: Identifiable, Equatable, Sendable {
         case true:
             LioHotelResults.disclosure(language)
         case false:
-            language.text(
-                "Partner · Opens \(name) in-app. Booking and payment happen on \(name); no commission link is active.",
-                "合作渠道 · 应用内打开 \(name)。预订和付款在 \(name) 完成，当前未启用分佣链接。"
+            language.pick(
+                en: "Partner · Opens \(name) in-app. Booking and payment happen on \(name); no commission link is active.",
+                zh: "合作渠道 · 应用内打开 \(name)。预订和付款在 \(name) 完成，当前未启用分佣链接。",
+                fr: "Partenaire · Ouvre \(name) dans l'app. La réservation et le paiement ont lieu sur \(name) ; aucun lien rémunéré actif.",
+                ja: "提携チャネル・アプリ内で \(name) を開きます。予約と決済は \(name) で行われ、紹介リンクは無効です。",
+                ru: "Партнёр · Открывает \(name) в приложении. Бронирование и оплата проходят на \(name); партнёрская ссылка не активна.",
+                es: "Socio · Abre \(name) en la app. La reserva y el pago se hacen en \(name); sin enlace de comisión activo.",
+                ko: "제휴 채널 · 앱 내에서 \(name)을(를) 엽니다. 예약과 결제는 \(name)에서 진행되며 수수료 링크가 활성화되지 않았습니다.",
+                de: "Partner · Öffnet \(name) in der App. Buchung und Zahlung erfolgen auf \(name); kein Provisionslink aktiv."
             )
         case nil:
-            language.text(
-                "Booking and payment happen on \(name). If a partner commission applies, it will be disclosed.",
-                "预订与付款在 \(name) 完成；如启用合作推广将另行明示。"
+            language.pick(
+                en: "Booking and payment happen on \(name). If a partner commission applies, it will be disclosed.",
+                zh: "预订与付款在 \(name) 完成；如启用合作推广将另行明示。",
+                fr: "La réservation et le paiement ont lieu sur \(name). Si une commission partenaire s'applique, elle sera indiquée.",
+                ja: "予約と決済は \(name) で行われます。提携プロモーションが適用される場合は別途明示します。",
+                ru: "Бронирование и оплата проходят на \(name). Если применяется партнёрское вознаграждение, это будет указано отдельно.",
+                es: "La reserva y el pago se realizan en \(name). Si aplica una comisión de socio, se indicará claramente.",
+                ko: "예약과 결제는 \(name)에서 진행됩니다. 제휴 수수료가 적용되는 경우 별도로 안내됩니다.",
+                de: "Buchung und Zahlung erfolgen auf \(name). Falls eine Partnerprovision anfällt, wird dies transparent angegeben."
             )
         }
         return LioSafariDestination(
@@ -184,10 +220,28 @@ struct LioInAppSafariPresentation: View {
                 .ignoresSafeArea(edges: .bottom)
             } else {
                 VStack(spacing: LioTheme.Spacing.md) {
-                    Text(language.text("This link cannot be opened in-app.", "此链接无法在应用内打开。"))
-                        .font(.body)
-                        .foregroundStyle(LioTheme.ink)
-                    Button(language.text("Close", "关闭")) { dismiss() }
+                    Text(language.pick(
+                        en: "This link cannot be opened in-app.",
+                        zh: "此链接无法在应用内打开。",
+                        fr: "Ce lien ne peut pas être ouvert dans l'app.",
+                        ja: "このリンクはアプリ内で開けません。",
+                        ru: "Эту ссылку нельзя открыть в приложении.",
+                        es: "Este enlace no se puede abrir en la app.",
+                        ko: "이 링크는 앱 내에서 열 수 없습니다.",
+                        de: "Dieser Link kann nicht in der App geöffnet werden."
+                    ))
+                    .font(.body)
+                    .foregroundStyle(LioTheme.ink)
+                    Button(language.pick(
+                        en: "Close",
+                        zh: "关闭",
+                        fr: "Fermer",
+                        ja: "閉じる",
+                        ru: "Закрыть",
+                        es: "Cerrar",
+                        ko: "닫기",
+                        de: "Schließen"
+                    )) { dismiss() }
                         .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                 }
                 .padding(LioTheme.Spacing.lg)
@@ -203,6 +257,9 @@ struct LioInAppSafariPresentation: View {
             Text(destination.badgeText(language))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(destination.isOfficial ? LioTheme.jade : LioTheme.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .allowsTightening(true)
                 .padding(.horizontal, 8)
                 .padding(.vertical, 3)
                 .background(LioTheme.surfaceSunken, in: Capsule())
@@ -230,7 +287,16 @@ struct LioInAppSafariPresentation: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(language.text("Close", "关闭"))
+            .accessibilityLabel(language.pick(
+                en: "Close",
+                zh: "关闭",
+                fr: "Fermer",
+                ja: "閉じる",
+                ru: "Закрыть",
+                es: "Cerrar",
+                ko: "닫기",
+                de: "Schließen"
+            ))
             .accessibilityIdentifier("lio.safari.close")
         }
         .padding(.leading, LioTheme.Spacing.sm)
@@ -253,21 +319,50 @@ struct LioChannelDisclosureBadge: View {
 
     private var label: String {
         if isOfficial {
-            return language.text("Official", "官方渠道")
+            return language.pick(
+                en: "Official",
+                zh: "官方渠道",
+                fr: "Officiel",
+                ja: "公式",
+                ru: "Официально",
+                es: "Oficial",
+                ko: "공식",
+                de: "Offiziell"
+            )
         }
         return affiliateActive == true
-            ? language.text("Partner · Affiliate", "合作 · 推广")
-            : language.text("Partner", "合作")
+            ? language.pick(
+                en: "Partner · Affiliate",
+                zh: "合作 · 推广",
+                fr: "Partenaire · Affilié",
+                ja: "提携・広告",
+                ru: "Партнёр · Реклама",
+                es: "Socio · Afiliado",
+                ko: "제휴 · 광고",
+                de: "Partner · Anzeige"
+            )
+            : language.pick(
+                en: "Partner",
+                zh: "合作",
+                fr: "Partenaire",
+                ja: "提携",
+                ru: "Партнёр",
+                es: "Socio",
+                ko: "제휴",
+                de: "Partner"
+            )
     }
 
     var body: some View {
         Text(label)
             .font(.caption2.weight(.semibold))
             .foregroundStyle(isOfficial ? LioTheme.jade : LioTheme.inkSecondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .allowsTightening(true)
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
             .background(LioTheme.surfaceSunken, in: Capsule())
-            .lineLimit(1)
     }
 }
 

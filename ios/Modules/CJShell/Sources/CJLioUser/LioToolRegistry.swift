@@ -49,14 +49,16 @@ struct LioTool: Hashable, Sendable, RawRepresentable, CaseIterable {
     func name(_ language: LioLanguage) -> String {
         switch self {
         case .arrival: return LioNaming.arrivalDay.text(language)
-        default: return entry.map { language.text($0.name.en, $0.name.zh) } ?? rawValue
+        default: return entry.map { $0.name.text(language) } ?? rawValue
         }
     }
     /// One short sentence under the name; kept to two lines at the default text size.
-    func summary(_ language: LioLanguage) -> String { entry.map { language.text($0.summary.en, $0.summary.zh) } ?? "" }
+    func summary(_ language: LioLanguage) -> String { entry.map { $0.summary.text(language) } ?? "" }
 
     func accessibilityLabel(_ language: LioLanguage) -> String {
-        name(language) + language.text(", ", "，") + summary(language)
+        name(language)
+            + language.pick(en: ", ", zh: "，", fr: ", ", ja: "、", ru: ", ", es: ", ", ko: ", ", de: ", ")
+            + summary(language)
     }
 }
 
@@ -67,6 +69,31 @@ struct LioToolEntry: Sendable {
     struct Words: Sendable {
         let en: String
         let zh: String
+        let fr: String
+        let ja: String
+        let ru: String
+        let es: String
+        let ko: String
+        let de: String
+
+        init(en: String, zh: String, fr: String, ja: String, ru: String, es: String, ko: String, de: String) {
+            self.en = en
+            self.zh = zh
+            self.fr = fr
+            self.ja = ja
+            self.ru = ru
+            self.es = es
+            self.ko = ko
+            self.de = de
+        }
+
+        init(en: String, zh: String) {
+            self.init(en: en, zh: zh, fr: en, ja: en, ru: en, es: en, ko: en, de: en)
+        }
+
+        func text(_ language: LioLanguage) -> String {
+            language.pick(en: en, zh: zh, fr: fr, ja: ja, ru: ru, es: es, ko: ko, de: de)
+        }
     }
 
     /// When the card is shown.
@@ -103,18 +130,27 @@ struct LioToolEntry: Sendable {
     let parameters: Set<String>
     let page: Page
 
-    init<Content: View>(_ tool: LioTool, symbol: String, name: (en: String, zh: String),
-                        summary: (en: String, zh: String), gate: Gate = .always, placement: Placement = .card,
+    init<Content: View>(_ tool: LioTool, symbol: String, name: Words,
+                        summary: Words, gate: Gate = .always, placement: Placement = .card,
                         parameters: Set<String> = [],
                         @ViewBuilder page: @escaping @MainActor @Sendable (LioToolContext, LioRoute) -> Content) {
         self.tool = tool
         self.symbol = symbol
-        self.name = Words(en: name.en, zh: name.zh)
-        self.summary = Words(en: summary.en, zh: summary.zh)
+        self.name = name
+        self.summary = summary
         self.gate = gate
         self.placement = placement
         self.parameters = parameters
         self.page = { context, route in AnyView(page(context, route)) }
+    }
+
+    init<Content: View>(_ tool: LioTool, symbol: String, name: (en: String, zh: String),
+                        summary: (en: String, zh: String), gate: Gate = .always, placement: Placement = .card,
+                        parameters: Set<String> = [],
+                        @ViewBuilder page: @escaping @MainActor @Sendable (LioToolContext, LioRoute) -> Content) {
+        self.init(tool, symbol: symbol, name: Words(en: name.en, zh: name.zh),
+                  summary: Words(en: summary.en, zh: summary.zh), gate: gate, placement: placement,
+                  parameters: parameters, page: page)
     }
 }
 
@@ -212,8 +248,26 @@ enum LioToolRegistry {
         // help cards are always there, the cards with the traveller's details follow `G2CShowCardEnabled`.
         // `section=business` lands on the Business section (#1765: the trip home's meeting item).
         LioToolEntry(.showCards, symbol: "person.text.rectangle",
-                     name: ("Show Cards", "出示卡"),
-                     summary: ("Phrases and help cards in large Chinese", "常用语和求助，给对方看"),
+                     name: .init(
+                        en: "Show Cards",
+                        zh: "出示卡",
+                        fr: "Cartes à montrer",
+                        ja: "提示カード",
+                        ru: "Карточки",
+                        es: "Tarjetas",
+                        ko: "제시 카드",
+                        de: "Zeigekarten"
+                     ),
+                     summary: .init(
+                        en: "Phrases and help cards in large Chinese",
+                        zh: "常用语和求助，给对方看",
+                        fr: "Phrases et cartes d’aide en grand chinois",
+                        ja: "大きな中国語のフレーズと助けカード",
+                        ru: "Фразы и карточки помощи крупным шрифтом",
+                        es: "Frases y tarjetas de ayuda en chino grande",
+                        ko: "큰 중국어 회화와 도움 카드",
+                        de: "Sätze und Hilfekarten in großem Chinesisch"
+                     ),
                      parameters: [LioShowCardSection.routeKey]) { context, route in
             #if os(iOS)
             LioShowCardTool.page(language: context.language, roadbookDirectory: context.roadbookDirectory,
@@ -222,15 +276,52 @@ enum LioToolRegistry {
             #endif
         },
         LioToolEntry(.translation, symbol: "bubble.left.and.text.bubble.right",
-                     name: ("Translation", "翻译"), summary: ("Type, speak or snap a photo", "打字、说话或拍照翻译")) { context, _ in
+                     name: .init(
+                        en: "Translation",
+                        zh: "翻译",
+                        fr: "Traduction",
+                        ja: "翻訳",
+                        ru: "Перевод",
+                        es: "Traducción",
+                        ko: "번역",
+                        de: "Übersetzung"
+                     ),
+                     summary: .init(
+                        en: "Type, speak or snap a photo",
+                        zh: "打字、说话或拍照翻译",
+                        fr: "Écrire, parler ou prendre une photo",
+                        ja: "入力・音声・写真で翻訳",
+                        ru: "Текст, голос или фото",
+                        es: "Escribe, habla o haz una foto",
+                        ko: "입력·음성·사진 번역",
+                        de: "Tippen, sprechen oder fotografieren"
+                     )) { context, _ in
             #if os(iOS)
             context.translationPage()
             #endif
         },
         // #1796: two people, one phone, each hearing the other in their own language.
         LioToolEntry(.faceToFace, symbol: "person.2.wave.2",
-                     name: ("Face to Face", "面对面翻译"),
-                     summary: ("Take turns; each hears their own language", "轮流说话，各听各的语言"),
+                     name: .init(
+                        en: "Face to Face",
+                        zh: "面对面翻译",
+                        fr: "Face à face",
+                        ja: "対面通訳",
+                        ru: "Лицом к лицу",
+                        es: "Cara a cara",
+                        ko: "대면 통역",
+                        de: "Gesprächsmodus"
+                     ),
+                     summary: .init(
+                        en: "Take turns; each hears their own language",
+                        zh: "轮流说话，各听各的语言",
+                        fr: "Chacun parle à son tour dans sa langue",
+                        ja: "交互に話して自分の言語で聞けます",
+                        ru: "Говорите по очереди на своём языке",
+                        es: "Hablad por turnos en vuestro idioma",
+                        ko: "번갈아 말하면 각자 언어로 들어요",
+                        de: "Abwechselnd sprechen in der eigenen Sprache"
+                     ),
                      gate: .build(infoKey: LioFaceToFaceFeature.infoKey, requires: { context in
             #if os(iOS)
             context.translationRelay != nil
@@ -250,7 +341,26 @@ enum LioToolRegistry {
             #endif
         },
         LioToolEntry(.taxi, symbol: "car.fill",
-                     name: (LioRideFeature.english("Ride"), "打车"), summary: ("Find a place and open DiDi", "搜地点，用滴滴打车"),
+                     name: .init(
+                        en: LioRideFeature.english("Ride"),
+                        zh: "打车",
+                        fr: "Taxi",
+                        ja: "タクシー",
+                        ru: "Такси",
+                        es: "Taxi",
+                        ko: "택시",
+                        de: "Taxi"
+                     ),
+                     summary: .init(
+                        en: "Find a place and open DiDi",
+                        zh: "搜地点，用滴滴打车",
+                        fr: "Chercher un lieu et ouvrir DiDi",
+                        ja: "行き先を探して DiDi を開く",
+                        ru: "Найдите адрес и откройте DiDi",
+                        es: "Busca un lugar y abre DiDi",
+                        ko: "장소를 찾아 DiDi 열기",
+                        de: "Ort finden und DiDi öffnen"
+                     ),
                      gate: .availability { $0.taxi }, parameters: LioTaxiPlace.routeParameters) { context, route in
             #if os(iOS)
             if let taxiEntry = context.taxiEntry {
@@ -262,14 +372,51 @@ enum LioToolRegistry {
             #endif
         },
         LioToolEntry(.metro, symbol: "tram.fill",
-                     name: ("Metro", "地铁"), summary: ("Interactive line maps by city", "各城市可交互线路图")) { context, _ in
+                     name: .init(
+                        en: "Metro",
+                        zh: "地铁",
+                        fr: "Métro",
+                        ja: "地下鉄",
+                        ru: "Метро",
+                        es: "Metro",
+                        ko: "지하철",
+                        de: "U-Bahn"
+                     ),
+                     summary: .init(
+                        en: "Interactive line maps by city",
+                        zh: "各城市可交互线路图",
+                        fr: "Plans interactifs par ville",
+                        ja: "都市別のインタラクティブ路線図",
+                        ru: "Интерактивные схемы по городам",
+                        es: "Mapas interactivos por ciudad",
+                        ko: "도시별 인터랙티브 노선도",
+                        de: "Interaktive Linienpläne nach Stadt"
+                     )) { context, _ in
             #if os(iOS)
             LioMetroGuideView(language: context.language, defaultCity: context.defaultCity)
             #endif
         },
         LioToolEntry(.transport, symbol: "train.side.front.car",
-                     name: ("Transport", "大交通"),
-                     summary: ("Flights, trains, airports and stations", "航班车次、机场车站"),
+                     name: .init(
+                        en: "Transport",
+                        zh: "大交通",
+                        fr: "Transport",
+                        ja: "長距離移動",
+                        ru: "Транспорт",
+                        es: "Transporte",
+                        ko: "교통",
+                        de: "Fernverkehr"
+                     ),
+                     summary: .init(
+                        en: "Flights, trains, airports and stations",
+                        zh: "航班车次、机场车站",
+                        fr: "Vols, trains, aéroports et gares",
+                        ja: "航空便・鉄道・空港・駅",
+                        ru: "Рейсы, поезда, аэропорты и вокзалы",
+                        es: "Vuelos, trenes, aeropuertos y estaciones",
+                        ko: "항공편·열차·공항·기차역",
+                        de: "Flüge, Züge, Flughäfen und Bahnhöfe"
+                     ),
                      gate: .availability { $0.transport },
                      parameters: ["from", "to", "tab", "flight", "train"]) { context, route in
             #if os(iOS)
@@ -285,7 +432,26 @@ enum LioToolRegistry {
         },
         // DEC-01: Stay lives inside `Lio's Picks → Hotels`; keep `hotels` registered as `.routeOnly` for legacy deep links.
         LioToolEntry(.hotels, symbol: "bed.double",
-                     name: ("Stay", "住"), summary: ("Find hotels by city and dates", "按城市和日期找酒店"),
+                     name: .init(
+                        en: "Stay",
+                        zh: "住",
+                        fr: "Séjour",
+                        ja: "宿泊",
+                        ru: "Отели",
+                        es: "Alojamiento",
+                        ko: "숙소",
+                        de: "Übernachten"
+                     ),
+                     summary: .init(
+                        en: "Find hotels by city and dates",
+                        zh: "按城市和日期找酒店",
+                        fr: "Trouver un hôtel par ville et dates",
+                        ja: "都市と日程でホテルを探す",
+                        ru: "Поиск отелей по городу и датам",
+                        es: "Busca hoteles por ciudad y fechas",
+                        ko: "도시와 날짜로 호텔 찾기",
+                        de: "Hotels nach Stadt und Datum finden"
+                     ),
                      gate: .availability { $0.hotels }, placement: .routeOnly, parameters: ["city"]) { context, route in
             #if os(iOS)
             context.hotelPage(route: route)
@@ -293,8 +459,26 @@ enum LioToolRegistry {
         },
         // #1980: eat, drink and play in one card: nearby places, sight bookings and the menu helper.
         LioToolEntry(.eatPlay, symbol: "fork.knife.circle",
-                     name: ("Eat & Play", "吃喝玩"),
-                     summary: ("Nearby spots, sight bookings, menus", "身边去处、预约、点餐"),
+                     name: .init(
+                        en: "Eat & Play",
+                        zh: "吃喝玩",
+                        fr: "Sorties & repas",
+                        ja: "グルメ・観光",
+                        ru: "Еда и досуг",
+                        es: "Comer y visitar",
+                        ko: "맛집·관광",
+                        de: "Essen & Erleben"
+                     ),
+                     summary: .init(
+                        en: "Nearby spots, sight bookings, menus",
+                        zh: "身边去处、预约、点餐",
+                        fr: "Lieux proches, billets et menus",
+                        ja: "周辺スポット・予約・メニュー",
+                        ru: "Места рядом, билеты и меню",
+                        es: "Lugares cercanos, reservas y menús",
+                        ko: "주변 장소·명소 예약·메뉴",
+                        de: "Orte in der Nähe, Tickets und Menüs"
+                     ),
                      gate: .anyOf([.nearby, .attractionBooking, .menuOrder])) { context, _ in
             #if os(iOS)
             LioToolHubView(language: context.language, title: LioTool.eatPlay.name(context.language),
@@ -303,8 +487,26 @@ enum LioToolRegistry {
         },
         // #1980: "Nearby Essentials" renamed; the same search, essentials only (ATM, pharmacy, toilet, luggage).
         LioToolEntry(.convenience, symbol: "cross.case",
-                     name: ("Nearby Essentials", "附近便利"),
-                     summary: ("ATM, pharmacy, toilets, luggage", "取款、药房、厕所、寄存"),
+                     name: .init(
+                        en: "Nearby Essentials",
+                        zh: "附近便利",
+                        fr: "Services proches",
+                        ja: "周辺の便利施設",
+                        ru: "Важное рядом",
+                        es: "Esenciales cerca",
+                        ko: "주변 편의시설",
+                        de: "Wichtiges in der Nähe"
+                     ),
+                     summary: .init(
+                        en: "ATM, pharmacy, toilets, luggage",
+                        zh: "取款、药房、厕所、寄存",
+                        fr: "Distributeur, pharmacie, toilettes, bagages",
+                        ja: "ATM・薬局・トイレ・荷物預かり",
+                        ru: "Банкомат, аптека, туалет, багаж",
+                        es: "Cajero, farmacia, aseos y equipaje",
+                        ko: "ATM·약국·화장실·짐 보관",
+                        de: "Geldautomat, Apotheke, WC, Gepäck"
+                     ),
                      gate: .availability { $0.convenience }) { context, _ in
             #if os(iOS)
             if let nearbyService = context.nearbyService {
@@ -314,8 +516,26 @@ enum LioToolRegistry {
         },
         // #1980: money in one card: the payment setup guide and the currency converter.
         LioToolEntry(.money, symbol: "yensign.circle",
-                     name: ("Money", "钱"),
-                     summary: ("Pay with Alipay, convert yuan", "支付开通、汇率换算"),
+                     name: .init(
+                        en: "Money",
+                        zh: "钱",
+                        fr: "Argent",
+                        ja: "お金・決済",
+                        ru: "Деньги",
+                        es: "Dinero",
+                        ko: "결제·환율",
+                        de: "Geld"
+                     ),
+                     summary: .init(
+                        en: "Pay with Alipay, convert yuan",
+                        zh: "支付开通、汇率换算",
+                        fr: "Payer avec Alipay, convertir en yuans",
+                        ja: "Alipay 設定と人民元換算",
+                        ru: "Оплата через Alipay и курс юаня",
+                        es: "Paga con Alipay y convierte yuanes",
+                        ko: "Alipay 설정 및 위안화 환산",
+                        de: "Mit Alipay zahlen, Yuan umrechnen"
+                     ),
                      gate: .anyOf([.payment, .currency])) { context, _ in
             #if os(iOS)
             LioToolHubView(language: context.language, title: LioTool.money.name(context.language),
@@ -324,15 +544,52 @@ enum LioToolRegistry {
         },
         // Route-only (#1980): not cards. A hub, the trip tab, an answer button or a link opens them.
         LioToolEntry(.nearby, symbol: "mappin.and.ellipse",
-                     name: ("Nearby", "附近"), summary: ("Food, sights and shops around you", "身边的美食和景点"),
+                     name: .init(
+                        en: "Nearby",
+                        zh: "附近",
+                        fr: "À proximité",
+                        ja: "周辺",
+                        ru: "Рядом",
+                        es: "Cerca",
+                        ko: "주변",
+                        de: "In der Nähe"
+                     ),
+                     summary: .init(
+                        en: "Food, sights and shops around you",
+                        zh: "身边的美食和景点",
+                        fr: "Restaurants, visites et boutiques autour",
+                        ja: "周辺のグルメ・名所・お店",
+                        ru: "Еда, места и магазины вокруг",
+                        es: "Comida, visitas y tiendas cercanas",
+                        ko: "주변 맛집·명소·상점",
+                        de: "Essen, Sehenswertes und Läden"
+                     ),
                      gate: .availability { $0.nearby }, placement: .routeOnly) { context, _ in
             #if os(iOS)
             context.nearbyCatalogPage()
             #endif
         },
         LioToolEntry(.attractionBooking, symbol: "ticket",
-                     name: ("Sight Bookings", "景点预约"),
-                     summary: ("When tickets open, with reminders", "预约规则与放票提醒"),
+                     name: .init(
+                        en: "Sight Bookings",
+                        zh: "景点预约",
+                        fr: "Billets & visites",
+                        ja: "名所予約",
+                        ru: "Бронь билетов",
+                        es: "Reservas",
+                        ko: "명소 예약",
+                        de: "Ticketbuchung"
+                     ),
+                     summary: .init(
+                        en: "When tickets open, with reminders",
+                        zh: "预约规则与放票提醒",
+                        fr: "Ouverture des billets et rappels",
+                        ja: "予約開始ルールとリマインダー",
+                        ru: "Время старта продаж и напоминания",
+                        es: "Cuándo abren las entradas y avisos",
+                        ko: "예약 규정 및 티켓 오픈 알림",
+                        de: "Ticketstart-Zeiten mit Erinnerungen"
+                     ),
                      gate: .availability { $0.attractionBooking }, placement: .routeOnly, parameters: ["sight"]) { context, route in
             #if os(iOS)
             // A trip place (#1740) opens its sight's rule; otherwise the list, with this trip's city first (#1739).
@@ -346,7 +603,26 @@ enum LioToolRegistry {
             #endif
         },
         LioToolEntry(.menuOrder, symbol: "fork.knife",
-                     name: ("Menu Helper", "点餐"), summary: ("Snap a menu, order in Chinese", "拍菜单，用中文点菜"),
+                     name: .init(
+                        en: "Menu Helper",
+                        zh: "点餐",
+                        fr: "Aide menu",
+                        ja: "メニュー注文",
+                        ru: "Меню",
+                        es: "Ayuda de menú",
+                        ko: "메뉴 주문",
+                        de: "Menü-Hilfe"
+                     ),
+                     summary: .init(
+                        en: "Snap a menu, order in Chinese",
+                        zh: "拍菜单，用中文点菜",
+                        fr: "Photographiez le menu et commandez en chinois",
+                        ja: "メニューを撮って中国語で注文",
+                        ru: "Сфотографируйте меню и закажите на китайском",
+                        es: "Fotografía el menú y pide en chino",
+                        ko: "메뉴판을 찍고 중국어로 주문",
+                        de: "Menü fotografieren, auf Chinesisch bestellen"
+                     ),
                      gate: .availability { $0.menuOrder }, placement: .routeOnly) { context, _ in
             #if os(iOS)
             if !context.aiProcessingAllowed {
@@ -357,15 +633,51 @@ enum LioToolRegistry {
             #endif
         },
         LioToolEntry(.payment, symbol: "wallet.pass",
-                     name: ("Payment setup guide", "支付开通指南"),
-                     summary: ("Set up Alipay and Weixin Pay", "开通支付宝和微信支付"), placement: .routeOnly) { context, _ in
+                     name: .init(
+                        en: "Payment setup guide",
+                        zh: "支付开通指南",
+                        fr: "Guide de paiement",
+                        ja: "決済設定ガイド",
+                        ru: "Настройка оплаты",
+                        es: "Guía de pagos",
+                        ko: "결제 설정 가이드",
+                        de: "Zahlungs-Leitfaden"
+                     ),
+                     summary: .init(
+                        en: "Set up Alipay and Weixin Pay",
+                        zh: "开通支付宝和微信支付",
+                        fr: "Configurer Alipay et Weixin Pay",
+                        ja: "Alipay と Weixin Pay を設定",
+                        ru: "Настройте Alipay и Weixin Pay",
+                        es: "Configura Alipay y Weixin Pay",
+                        ko: "Alipay와 Weixin Pay 설정",
+                        de: "Alipay und Weixin Pay einrichten"
+                     ), placement: .routeOnly) { context, _ in
             #if os(iOS)
             LioPaymentGuideView(language: context.language)
             #endif
         },
         LioToolEntry(.currency, symbol: "yensign.circle",
-                     name: ("Currency Converter", "汇率换算"),
-                     summary: ("Convert yuan at ECB reference rates", "人民币外币参考换算"),
+                     name: .init(
+                        en: "Currency Converter",
+                        zh: "汇率换算",
+                        fr: "Convertisseur",
+                        ja: "通貨換算",
+                        ru: "Конвертер валют",
+                        es: "Conversor",
+                        ko: "환율 계산기",
+                        de: "Währungsrechner"
+                     ),
+                     summary: .init(
+                        en: "Convert yuan at ECB reference rates",
+                        zh: "人民币外币参考换算",
+                        fr: "Convertir le yuan aux taux BCE",
+                        ja: "ECB 参考レートで人民元を換算",
+                        ru: "Перевод юаней по курсу ЕЦБ",
+                        es: "Convierte yuanes con tasas del BCE",
+                        ko: "ECB 기준 환율로 위안화 계산",
+                        de: "Yuan zu EZB-Referenzkursen umrechnen"
+                     ),
                      gate: .availability { $0.currency }, placement: .routeOnly) { context, _ in
             #if os(iOS)
             if let currencyRelay = context.currencyRelay {
@@ -374,7 +686,26 @@ enum LioToolRegistry {
             #endif
         },
         LioToolEntry(.returnHotel, symbol: "house.and.flag",
-                     name: ("Back to Hotel", "回酒店"), summary: (LioRideFeature.english("Ride back, show cards for locals"), "打车回酒店、出示卡"),
+                     name: .init(
+                        en: "Back to Hotel",
+                        zh: "回酒店",
+                        fr: "Retour hôtel",
+                        ja: "ホテルへ戻る",
+                        ru: "В отель",
+                        es: "Volver al hotel",
+                        ko: "호텔 복귀",
+                        de: "Zurück zum Hotel"
+                     ),
+                     summary: .init(
+                        en: LioRideFeature.english("Ride back, show cards for locals"),
+                        zh: "打车回酒店、出示卡",
+                        fr: "Taxi retour et cartes à montrer",
+                        ja: "タクシーで戻る・提示カード",
+                        ru: "Такси обратно и карточки показа",
+                        es: "Vuelve en taxi con tarjetas locales",
+                        ko: "택시로 복귀 및 현지 제시 카드",
+                        de: "Rückfahrt und Zeigekarten vor Ort"
+                     ),
                      gate: .availability { $0.returnHotel }, placement: .routeOnly) { context, _ in
             #if os(iOS)
             LioReturnHotelTools.page(language: context.language, roadbookDirectory: context.roadbookDirectory,
@@ -383,8 +714,26 @@ enum LioToolRegistry {
             #endif
         },
         LioToolEntry(.arrival, symbol: "airplane.arrival",
-                     name: ("Arrival Mode", "落地模式"),
-                     summary: ("Your first hours in China, step by step", "落地首日要做的事"),
+                     name: .init(
+                        en: "Arrival Mode",
+                        zh: "落地模式",
+                        fr: "Jour d’arrivée",
+                        ja: "到着日モード",
+                        ru: "День прибытия",
+                        es: "Modo llegada",
+                        ko: "도착일 모드",
+                        de: "Ankunftsmodus"
+                     ),
+                     summary: .init(
+                        en: "Your first hours in China, step by step",
+                        zh: "落地首日要做的事",
+                        fr: "Vos premières heures en Chine, étape par étape",
+                        ja: "到着直後の手順をステップごとに案内",
+                        ru: "Первые часы в Китае шаг за шагом",
+                        es: "Tus primeras horas en China paso a paso",
+                        ko: "중국 도착 첫날 할 일을 단계별로",
+                        de: "Deine ersten Stunden in China Schritt für Schritt"
+                     ),
                      gate: .availability { $0.arrival }, placement: .routeOnly) { context, _ in
             #if os(iOS)
             let trip = context.arrivalTrip
@@ -397,8 +746,26 @@ enum LioToolRegistry {
             #endif
         },
         LioToolEntry(.reminders, symbol: "bell.badge",
-                     name: ("Reminders", "提醒"),
-                     summary: ("Time to leave, visa-free days", "该出发了、免签天数"),
+                     name: .init(
+                        en: "Reminders",
+                        zh: "提醒",
+                        fr: "Rappels",
+                        ja: "リマインダー",
+                        ru: "Напоминания",
+                        es: "Avisos",
+                        ko: "알림",
+                        de: "Erinnerungen"
+                     ),
+                     summary: .init(
+                        en: "Time to leave, visa-free days",
+                        zh: "该出发了、免签天数",
+                        fr: "Heure de départ et jours sans visa",
+                        ja: "出発時刻とビザ免除の日数",
+                        ru: "Время выезда и дни без визы",
+                        es: "Hora de salir y días sin visado",
+                        ko: "출발 시각과 무비자 체류 일수",
+                        de: "Abfahrtszeit und visafreie Tage"
+                     ),
                      gate: .build(infoKey: LioReminderFeature.infoKey)) { context, _ in
             #if os(iOS)
             #if DEBUG
@@ -413,7 +780,26 @@ enum LioToolRegistry {
             #endif
         },
         LioToolEntry(.roadbook, symbol: "book.closed",
-                     name: ("Roadbook", "路书"), summary: ("Your trip day by day, offline", "按天离线看的旅行手册"),
+                     name: .init(
+                        en: "Roadbook",
+                        zh: "路书",
+                        fr: "Carnet de route",
+                        ja: "旅のしおり",
+                        ru: "Путеводитель",
+                        es: "Cuaderno de viaje",
+                        ko: "여행 로드북",
+                        de: "Reisehandbuch"
+                     ),
+                     summary: .init(
+                        en: "Your trip day by day, offline",
+                        zh: "按天离线看的旅行手册",
+                        fr: "Votre voyage jour par jour, hors ligne",
+                        ja: "日ごとの旅程をオフラインで確認",
+                        ru: "Ваш маршрут по дням без сети",
+                        es: "Tu viaje día a día sin conexión",
+                        ko: "날짜별 여행 일정을 오프라인으로",
+                        de: "Deine Reise Tag für Tag offline"
+                     ),
                      gate: .availability { $0.roadbook }, placement: .routeOnly) { context, _ in
             #if os(iOS)
             LioRoadbookLibraryView(language: context.language, store: context.roadbookStore,
@@ -422,24 +808,78 @@ enum LioToolRegistry {
             #endif
         },
         LioToolEntry(.localSupport, symbol: "lifepreserver",
-                     name: ("Local Support", "本地协助"),
-                     summary: ("Emergency numbers, embassies, help cards", "急救、使领馆和求助卡"), placement: .routeOnly) { context, _ in
+                     name: .init(
+                        en: "Local Support",
+                        zh: "本地协助",
+                        fr: "Aide locale",
+                        ja: "現地サポート",
+                        ru: "Помощь на месте",
+                        es: "Ayuda local",
+                        ko: "현지 지원",
+                        de: "Hilfe vor Ort"
+                     ),
+                     summary: .init(
+                        en: "Emergency numbers, embassies, help cards",
+                        zh: "急救、使领馆和求助卡",
+                        fr: "Numéros d’urgence, ambassades et cartes d’aide",
+                        ja: "緊急連絡先・大使館・助けカード",
+                        ru: "Экстренные номера, посольства и карточки",
+                        es: "Emergencias, embajadas y tarjetas de ayuda",
+                        ko: "긴급 번호·대사관·도움 카드",
+                        de: "Notrufe, Botschaften und Hilfekarten"
+                     ), placement: .routeOnly) { context, _ in
             #if os(iOS)
             LioLocalSupportView(language: context.language, directory: try? LocalSupportDirectory.bundled())
             #endif
         },
         // Wave 1 (W1-INTEGRATE): dedicated screens for unified Scan and Lio's Picks.
         LioToolEntry(.scan, symbol: "viewfinder",
-                     name: ("Scan", "扫一扫"),
-                     summary: ("Ask, read menus, or check items", "拍菜单、识商品或提问"),
+                     name: .init(
+                        en: "Scan",
+                        zh: "扫一扫",
+                        fr: "Scanner",
+                        ja: "スキャン",
+                        ru: "Скан",
+                        es: "Escanear",
+                        ko: "스캔",
+                        de: "Scannen"
+                     ),
+                     summary: .init(
+                        en: "Ask, read menus, or check items",
+                        zh: "拍菜单、识商品或提问",
+                        fr: "Demander, lire un menu ou vérifier un article",
+                        ja: "メニュー読み取り・商品確認・質問",
+                        ru: "Спросить, прочесть меню или товар",
+                        es: "Pregunta, lee menús o revisa artículos",
+                        ko: "메뉴 읽기·상품 확인·질문하기",
+                        de: "Fragen, Menüs lesen oder Artikel prüfen"
+                     ),
                      placement: .routeOnly, parameters: ["mode"]) { context, route in
             #if os(iOS)
             context.scanPage(route: route)
             #endif
         },
         LioToolEntry(.picks, symbol: "sparkles",
-                     name: ("Lio's Picks", "Lio 精选"),
-                     summary: ("Curated hotels, food and sights", "精选酒店、美食与景点"),
+                     name: .init(
+                        en: "Lio's Picks",
+                        zh: "Lio 精选",
+                        fr: "Sélection Lio",
+                        ja: "Lio おすすめ",
+                        ru: "Выбор Lio",
+                        es: "Selección Lio",
+                        ko: "Lio 추천",
+                        de: "Lios Tipps"
+                     ),
+                     summary: .init(
+                        en: "Curated hotels, food and sights",
+                        zh: "精选酒店、美食与景点",
+                        fr: "Hôtels, tables et visites choisis",
+                        ja: "厳選ホテル・グルメ・名所",
+                        ru: "Отели, еда и интересные места",
+                        es: "Hoteles, comida y visitas elegidas",
+                        ko: "엄선한 호텔·맛집·명소",
+                        de: "Ausgewählte Hotels, Essen und Orte"
+                     ),
                      placement: .routeOnly, parameters: ["category", "city"]) { context, route in
             #if os(iOS)
             context.picksPage(route: route)

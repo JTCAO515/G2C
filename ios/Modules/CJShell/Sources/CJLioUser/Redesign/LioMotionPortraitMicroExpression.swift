@@ -107,7 +107,7 @@ public nonisolated enum LioPortraitMicroExpressionPalette {
     }
 }
 
-/// Complete 7-language accessibility announcements for static Lio micro-expressions.
+/// Complete 8-language accessibility announcements for static Lio micro-expressions.
 public nonisolated enum LioPortraitMicroExpressionCopy {
     public static func accessibilityLabel(
         _ expression: LioPortraitMicroExpression,
@@ -123,6 +123,7 @@ public nonisolated enum LioPortraitMicroExpressionCopy {
             case .russian: "Lio готов к работе"
             case .spanish: "Lio está listo"
             case .korean: "Lio 준비 완료"
+            case .german: "Lio ist bereit"
             }
         case .confirmed:
             switch language {
@@ -133,6 +134,7 @@ public nonisolated enum LioPortraitMicroExpressionCopy {
             case .russian: "Подтверждено"
             case .spanish: "Confirmado"
             case .korean: "확인 완료"
+            case .german: "Bestätigt"
             }
         case .cautious:
             switch language {
@@ -143,6 +145,7 @@ public nonisolated enum LioPortraitMicroExpressionCopy {
             case .russian: "Есть важное уведомление по поездке"
             case .spanish: "Aviso de viaje que requiere atención"
             case .korean: "확인이 필요한 여행 알림이 있습니다"
+            case .german: "Reisehinweis prüfen"
             }
         }
     }

@@ -4,6 +4,7 @@ import { GUIDES_KO } from './guides-ko';
 import { GUIDES_FR } from './guides-fr';
 import { GUIDES_ES } from './guides-es';
 import { GUIDES_RU } from './guides-ru';
+import { GUIDES_DE } from './guides-de';
 import { GUIDES_AR } from './guides-ar';
 import { GUIDE_LAST_VERIFIED } from './guides-fact-meta';
 import type { GuideEntry, GuideLocale, GuideSlug } from './guides-types';
@@ -15,6 +16,7 @@ const BY_LOCALE: Record<GuideLocale, GuideEntry[]> = {
   fr: GUIDES_FR,
   es: GUIDES_ES,
   ru: GUIDES_RU,
+  de: GUIDES_DE,
   ar: GUIDES_AR,
 };
 

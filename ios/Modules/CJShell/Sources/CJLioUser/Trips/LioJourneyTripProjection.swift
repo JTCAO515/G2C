@@ -87,7 +87,7 @@ enum LioTripsCityResolver {
             return metro.name(in: language)
         }
         if let cityID, let picksCity = LioPicksCatalog.city(id: cityID) {
-            return language.text(picksCity.en, picksCity.zh)
+            return language == .chinese ? picksCity.zh : picksCity.en
         }
         guard let trimmed = fallback?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty else {
             return nil
@@ -152,7 +152,8 @@ enum LioTripsDistanceEstimate {
                 ja: "ホテルのすぐ近く",
                 ru: "Рядом с отелем",
                 es: "Cerca de tu hotel",
-                ko: "호텔 바로 근처"
+                ko: "호텔 바로 근처",
+                de: "In Hotelnähe"
             )
         }
         let rounded: String
@@ -169,7 +170,8 @@ enum LioTripsDistanceEstimate {
             ja: "ホテルから直線で約 \(rounded) km",
             ru: "~\(rounded) км по прямой от отеля",
             es: "~\(rounded) km en línea recta de tu hotel",
-            ko: "호텔에서 직선 약 \(rounded)km"
+            ko: "호텔에서 직선 약 \(rounded)km",
+            de: "ca. \(rounded) km Luftlinie vom Hotel"
         )
     }
 }
@@ -769,7 +771,7 @@ enum LioJourneyDeviceImportBuilder {
     }
 }
 
-/// Complete 7-language copy helpers for Trips Phase 2 (`Today` + `Itinerary`).
+/// Complete 8-language copy helpers for Trips Phase 2 (`Today` + `Itinerary`).
 enum LioTripsPhase2Copy {
     static func upNext(_ language: LioLanguage, time: String?) -> String {
         let base = LioTripLocaleCopy.pick(
@@ -780,7 +782,8 @@ enum LioTripsPhase2Copy {
             ja: "次はここ",
             ru: "ДАЛЕЕ",
             es: "SIGUIENTE",
-            ko: "다음 일정"
+            ko: "다음 일정",
+            de: "ALS NÄCHSTES"
         )
         guard let time = time?.trimmingCharacters(in: .whitespacesAndNewlines), !time.isEmpty else {
             return base
@@ -797,7 +800,8 @@ enum LioTripsPhase2Copy {
             ja: "出発する",
             ru: "Поехали",
             es: "Vamos",
-            ko: "출발하기"
+            ko: "출발하기",
+            de: "Los geht’s"
         )
     }
 
@@ -810,7 +814,8 @@ enum LioTripsPhase2Copy {
             ja: "今すぐ使える",
             ru: "Полезно сейчас",
             es: "Útil ahora",
-            ko: "지금 유용한 도구"
+            ko: "지금 유용한 도구",
+            de: "Jetzt hilfreich"
         )
     }
 
@@ -823,7 +828,8 @@ enum LioTripsPhase2Copy {
             ja: "すべてのツール",
             ru: "Все инструменты",
             es: "Todas las herramientas",
-            ko: "모든 도구"
+            ko: "모든 도구",
+            de: "Alle Tools"
         )
     }
 
@@ -836,7 +842,8 @@ enum LioTripsPhase2Copy {
             ja: "この後の予定",
             ru: "Позже сегодня",
             es: "Más tarde hoy",
-            ko: "오늘 이후 일정"
+            ko: "오늘 이후 일정",
+            de: "Später heute"
         )
     }
 
@@ -852,7 +859,8 @@ enum LioTripsPhase2Copy {
             ja: "\(city)の Lio おすすめ",
             ru: "Выбор Lio: \(city)",
             es: "Selección de Lio en \(city)",
-            ko: "\(city) Lio의 추천"
+            ko: "\(city) Lio의 추천",
+            de: "Lios Tipps in \(city)"
         )
     }
 
@@ -865,7 +873,8 @@ enum LioTripsPhase2Copy {
             ja: "Lio と調整する",
             ru: "Скорректировать с Lio",
             es: "Ajustar con Lio",
-            ko: "Lio와 일정 조정"
+            ko: "Lio와 일정 조정",
+            de: "Mit Lio anpassen"
         )
     }
 
@@ -879,7 +888,8 @@ enum LioTripsPhase2Copy {
                 ja: "\(city)の旅程を調整したい：",
                 ru: "Скорректируй маршрут по \(city): ",
                 es: "Ajustar mi itinerario en \(city): ",
-                ko: "\(city) 일정을 조정해줘: "
+                ko: "\(city) 일정을 조정해줘: ",
+                de: "Meinen Reiseplan für \(city) anpassen: "
             )
         }
         return LioTripLocaleCopy.pick(
@@ -890,7 +900,8 @@ enum LioTripsPhase2Copy {
             ja: "旅程を調整したい：",
             ru: "Скорректируй мой маршрут: ",
             es: "Ajustar mi itinerario: ",
-            ko: "내 일정을 조정해줘: "
+            ko: "내 일정을 조정해줘: ",
+            de: "Meinen Reiseplan anpassen: "
         )
     }
 
@@ -906,7 +917,8 @@ enum LioTripsPhase2Copy {
             ja: LioPluralForms(other: "{count}都市"),
             ru: LioPluralForms(one: "{count} город", few: "{count} города", many: "{count} городов", other: "{count} города"),
             es: LioPluralForms(one: "{count} ciudad", other: "{count} ciudades"),
-            ko: LioPluralForms(other: "{count}개 도시")
+            ko: LioPluralForms(other: "{count}개 도시"),
+            de: LioPluralForms(one: "{count} Stadt", other: "{count} Städte")
         )
         return "\(dayPart) · \(cityPart)"
     }
@@ -920,7 +932,8 @@ enum LioTripsPhase2Copy {
             ja: "最優先の準備",
             ru: "ГЛАВНЫЙ ПРИОРИТЕТ",
             es: "PRIORIDAD PRINCIPAL",
-            ko: "가장 먼저 준비"
+            ko: "가장 먼저 준비",
+            de: "TOP-PRIORITÄT"
         )
     }
 
@@ -933,7 +946,8 @@ enum LioTripsPhase2Copy {
             ja: "チェックは自分用の記録で、入国資格や決済可否の確認にはなりません。",
             ru: "Отметки нужны только для себя и не подтверждают правила въезда или оплату.",
             es: "Las marcas son solo recordatorios y no verifican requisitos de entrada ni pagos.",
-            ko: "체크는 개인 기록용이며 입국 자격이나 결제 가능 여부를 인증하지 않습니다."
+            ko: "체크는 개인 기록용이며 입국 자격이나 결제 가능 여부를 인증하지 않습니다.",
+            de: "Häkchen dienen nur als eigene Erinnerung und bestätigen keine Einreise- oder Zahlungsberechtigung."
         )
     }
 
@@ -946,7 +960,8 @@ enum LioTripsPhase2Copy {
             ja: "\(city)の宿泊先はまだ未登録です",
             ru: "Жильё в \(city) пока не сохранено",
             es: "Aún no hay alojamiento guardado en \(city)",
-            ko: "아직 저장된 \(city) 숙소가 없습니다"
+            ko: "아직 저장된 \(city) 숙소가 없습니다",
+            de: "Noch keine Unterkunft für \(city) gespeichert"
         )
     }
 
@@ -959,7 +974,8 @@ enum LioTripsPhase2Copy {
             ja: "おすすめを見る",
             ru: "Смотреть подборку",
             es: "Ver selección",
-            ko: "추천 보기"
+            ko: "추천 보기",
+            de: "Tipps ansehen"
         )
     }
 
@@ -972,7 +988,8 @@ enum LioTripsPhase2Copy {
             ja: "候補",
             ru: "Рекомендация",
             es: "Sugerido",
-            ko: "추천"
+            ko: "추천",
+            de: "Vorschlag"
         )
     }
 
@@ -985,7 +1002,8 @@ enum LioTripsPhase2Copy {
             ja: "保存済み",
             ru: "Сохранено",
             es: "Guardado",
-            ko: "저장됨"
+            ko: "저장됨",
+            de: "Gespeichert"
         )
     }
 
@@ -998,32 +1016,33 @@ enum LioTripsPhase2Copy {
             ja: "今日の予定はこれだけです。",
             ru: "Больше на сегодня ничего не запланировано.",
             es: "No hay nada más programado hoy.",
-            ko: "오늘 남은 일정이 없습니다."
+            ko: "오늘 남은 일정이 없습니다.",
+            de: "Für heute ist nichts Weiteres geplant."
         )
     }
 
     static func toolRide(_ language: LioLanguage) -> String {
-        LioTripLocaleCopy.pick(language, en: "Ride", zh: "打车", fr: "Trajet", ja: "配車", ru: "Такси", es: "Coche", ko: "택시")
+        LioTripLocaleCopy.pick(language, en: "Ride", zh: "打车", fr: "Trajet", ja: "配車", ru: "Такси", es: "Coche", ko: "택시", de: "Taxi")
     }
 
     static func toolMetro(_ language: LioLanguage) -> String {
-        LioTripLocaleCopy.pick(language, en: "Metro", zh: "地铁", fr: "Métro", ja: "地下鉄", ru: "Метро", es: "Metro", ko: "지하철")
+        LioTripLocaleCopy.pick(language, en: "Metro", zh: "地铁", fr: "Métro", ja: "地下鉄", ru: "Метро", es: "Metro", ko: "지하철", de: "U-Bahn")
     }
 
     static func toolShowCard(_ language: LioLanguage) -> String {
-        LioTripLocaleCopy.pick(language, en: "Show card", zh: "出示卡", fr: "Carte", ja: "見せるカード", ru: "Карточка", es: "Tarjeta", ko: "보여주기")
+        LioTripLocaleCopy.pick(language, en: "Show card", zh: "出示卡", fr: "Carte", ja: "見せるカード", ru: "Карточка", es: "Tarjeta", ko: "보여주기", de: "Zeigekarte")
     }
 
     static func toolTalk(_ language: LioLanguage) -> String {
-        LioTripLocaleCopy.pick(language, en: "Translate", zh: "翻译", fr: "Traduire", ja: "翻訳", ru: "Перевод", es: "Traducir", ko: "번역")
+        LioTripLocaleCopy.pick(language, en: "Translate", zh: "翻译", fr: "Traduire", ja: "翻訳", ru: "Перевод", es: "Traducir", ko: "번역", de: "Übersetzen")
     }
 
     static func todayBadge(_ language: LioLanguage) -> String {
-        LioTripLocaleCopy.pick(language, en: "Today", zh: "今天", fr: "Aujourd’hui", ja: "今日", ru: "Сегодня", es: "Hoy", ko: "오늘")
+        LioTripLocaleCopy.pick(language, en: "Today", zh: "今天", fr: "Aujourd’hui", ja: "今日", ru: "Сегодня", es: "Hoy", ko: "오늘", de: "Heute")
     }
 
     static func yourTrip(_ language: LioLanguage) -> String {
-        LioTripLocaleCopy.pick(language, en: "My China trip", zh: "我的中国行程", fr: "Mon voyage en Chine", ja: "中国旅行", ru: "Моя поездка в Китай", es: "Mi viaje a China", ko: "내 중국 여행")
+        LioTripLocaleCopy.pick(language, en: "My China trip", zh: "我的中国行程", fr: "Mon voyage en Chine", ja: "中国旅行", ru: "Моя поездка в Китай", es: "Mi viaje a China", ko: "내 중국 여행", de: "Meine Chinareise")
     }
 
     static func noFullPlanYet(_ language: LioLanguage) -> String {
@@ -1035,7 +1054,8 @@ enum LioTripsPhase2Copy {
             ja: "詳しい旅程がなくても、日常のツールをすぐ使えます。",
             ru: "Повседневные инструменты доступны сразу, даже без готового маршрута.",
             es: "Puedes usar las herramientas diarias de inmediato, incluso sin un itinerario completo.",
-            ko: "전체 일정이 없어도 일상 도구를 바로 사용할 수 있습니다."
+            ko: "전체 일정이 없어도 일상 도구를 바로 사용할 수 있습니다.",
+            de: "Du kannst die Alltagstools sofort nutzen – auch ohne vollständigen Reiseplan."
         )
     }
 
@@ -1048,7 +1068,8 @@ enum LioTripsPhase2Copy {
             ja: "\(city)について Lio に聞く",
             ru: "Спросить Lio о \(city)",
             es: "Preguntar a Lio sobre \(city)",
-            ko: "\(city)에 대해 Lio에게 묻기"
+            ko: "\(city)에 대해 Lio에게 묻기",
+            de: "Lio zu \(city) fragen"
         )
     }
 
@@ -1061,15 +1082,16 @@ enum LioTripsPhase2Copy {
             ja: "地図を拡大",
             ru: "Открыть карту",
             es: "Ampliar mapa",
-            ko: "지도 크게 보기"
+            ko: "지도 크게 보기",
+            de: "Karte öffnen"
         )
     }
 
     static func dayRowHint(expanded: Bool, _ language: LioLanguage) -> String {
         if expanded {
-            return LioTripLocaleCopy.pick(language, en: "Expanded", zh: "已展开", fr: "Déplié", ja: "展開中", ru: "Развёрнуто", es: "Desplegado", ko: "펼쳐짐")
+            return LioTripLocaleCopy.pick(language, en: "Expanded", zh: "已展开", fr: "Déplié", ja: "展開中", ru: "Развёрнуто", es: "Desplegado", ko: "펼쳐짐", de: "Ausgeklappt")
         }
-        return LioTripLocaleCopy.pick(language, en: "Collapsed", zh: "已收起", fr: "Replié", ja: "折りたたみ中", ru: "Свёрнуто", es: "Contraído", ko: "접힘")
+        return LioTripLocaleCopy.pick(language, en: "Collapsed", zh: "已收起", fr: "Replié", ja: "折りたたみ中", ru: "Свёрнуто", es: "Contraído", ko: "접힘", de: "Eingeklappt")
     }
 
     static func wantToGoCount(_ count: Int, _ language: LioLanguage) -> String {
@@ -1082,7 +1104,8 @@ enum LioTripsPhase2Copy {
             ja: LioPluralForms(other: "行きたい {count}件"),
             ru: LioPluralForms(one: "{count} желание", few: "{count} желания", many: "{count} желаний", other: "{count} желания"),
             es: LioPluralForms(one: "{count} lugar deseado", other: "{count} lugares deseados"),
-            ko: LioPluralForms(other: "가고 싶은 곳 {count}개")
+            ko: LioPluralForms(other: "가고 싶은 곳 {count}개"),
+            de: LioPluralForms(one: "{count} Wunschziel", other: "{count} Wunschziele")
         )
     }
 
@@ -1096,7 +1119,8 @@ enum LioTripsPhase2Copy {
             ja: LioPluralForms(other: "予約済み {count}件"),
             ru: LioPluralForms(one: "{count} бронь", few: "{count} брони", many: "{count} броней", other: "{count} брони"),
             es: LioPluralForms(one: "{count} reservado", other: "{count} reservados"),
-            ko: LioPluralForms(other: "예약됨 {count}건")
+            ko: LioPluralForms(other: "예약됨 {count}건"),
+            de: LioPluralForms(other: "{count} gebucht")
         )
     }
 
@@ -1109,7 +1133,8 @@ enum LioTripsPhase2Copy {
             ja: "出発前チェックが完了",
             ru: "Список подготовки отмечен",
             es: "Lista de salida marcada",
-            ko: "출발 전 체크리스트 완료"
+            ko: "출발 전 체크리스트 완료",
+            de: "Abflug-Checkliste abgehakt"
         )
     }
 
@@ -1122,7 +1147,8 @@ enum LioTripsPhase2Copy {
             ja: "この旅行から削除しました。",
             ru: "Удалено из этой поездки.",
             es: "Eliminado de este viaje.",
-            ko: "이 여행에서 삭제했습니다."
+            ko: "이 여행에서 삭제했습니다.",
+            de: "Aus dieser Reise entfernt."
         )
     }
 
@@ -1135,7 +1161,8 @@ enum LioTripsPhase2Copy {
             ja: "更新中です。まもなく反映されます。",
             ru: "Ещё обновляется. Скоро данные обновятся.",
             es: "Actualizando. Se refrescará en breve.",
-            ko: "업데이트 중입니다. 곧 새로 고쳐집니다."
+            ko: "업데이트 중입니다. 곧 새로 고쳐집니다.",
+            de: "Wird noch aktualisiert und gleich neu geladen."
         )
     }
 
@@ -1148,7 +1175,8 @@ enum LioTripsPhase2Copy {
             ja: "現在は削除できません。もう一度お試しください。",
             ru: "Сейчас не удалось удалить. Попробуйте снова.",
             es: "No se pudo eliminar ahora. Inténtalo de nuevo.",
-            ko: "지금은 삭제할 수 없습니다. 다시 시도해 주세요."
+            ko: "지금은 삭제할 수 없습니다. 다시 시도해 주세요.",
+            de: "Konnte gerade nicht entfernt werden. Bitte erneut versuchen."
         )
     }
 
@@ -1161,7 +1189,8 @@ enum LioTripsPhase2Copy {
             ja: "スポットを追加",
             ru: "Добавить остановку",
             es: "Añadir parada",
-            ko: "장소 추가"
+            ko: "장소 추가",
+            de: "Stopp hinzufügen"
         )
     }
 
@@ -1174,7 +1203,8 @@ enum LioTripsPhase2Copy {
             ja: "\(day)日目にスポットを追加",
             ru: "Добавить остановку на день \(day)",
             es: "Añadir parada al día \(day)",
-            ko: "\(day)일차에 장소 추가"
+            ko: "\(day)일차에 장소 추가",
+            de: "Stopp zu Tag \(day) hinzufügen"
         )
     }
 
@@ -1187,7 +1217,8 @@ enum LioTripsPhase2Copy {
             ja: "まだ予定がありません。ここに場所をドラッグできます。",
             ru: "Пока ничего не запланировано. Перетащите сюда место.",
             es: "Aún no hay nada planeado. Arrastra un lugar aquí.",
-            ko: "아직 일정이 없습니다. 장소를 여기로 끌어 놓으세요."
+            ko: "아직 일정이 없습니다. 장소를 여기로 끌어 놓으세요.",
+            de: "Noch nichts geplant. Ziehe einen Ort hierher."
         )
     }
 
@@ -1200,7 +1231,8 @@ enum LioTripsPhase2Copy {
             ja: "自由行動",
             ru: "Свободный день",
             es: "Día libre",
-            ko: "자유 일정"
+            ko: "자유 일정",
+            de: "Freier Tag"
         )
     }
 
@@ -1213,7 +1245,8 @@ enum LioTripsPhase2Copy {
             ja: "状況を確認",
             ru: "Проверить статус",
             es: "Comprobar estado",
-            ko: "상태 확인"
+            ko: "상태 확인",
+            de: "Status prüfen"
         )
     }
 }

@@ -11,6 +11,7 @@ enum ShellBetaInformation {
         case .russian: "Во время закрытого бета-тестирования Go2China бесплатен. Участники листа ожидания получают статус Early Access и пользуются платными возможностями бесплатно. Цены будут объявлены позже. В этой версии нет покупок и списаний."
         case .spanish: "Go2China es gratis durante la beta por invitación. Quienes estén en la lista de espera se unen como usuarios Early Access y reciben sin coste las ventajas del plan de pago. Los precios se anunciarán más adelante. No hay compras ni cobros en esta versión."
         case .korean: "초대 기반 베타 기간 동안 Go2China는 무료입니다. 대기자 명단 회원은 Early Access 사용자로 합류해 유료 플랜 혜택을 무료로 이용할 수 있습니다. 요금은 추후 안내됩니다. 이 버전에는 결제나 청구가 없습니다."
+        case .german: "Während der geschlossenen Beta ist Go2China kostenlos. Mitglieder der Warteliste erhalten als Early-Access-Nutzer die Vorteile der bezahlten Tarife kostenlos. Preise werden später bekannt gegeben. In dieser Version gibt es keine Käufe oder Abrechnungen."
         }
     }
 }
@@ -35,6 +36,7 @@ enum ShellContact: CaseIterable {
             case .russian: "Поддержка по эл. почте"
             case .spanish: "Soporte por correo"
             case .korean: "이메일 지원"
+            case .german: "E-Mail-Support"
             }
         }
     }
@@ -50,6 +52,7 @@ enum ShellPublicInfoCopy {
         case .russian: "Тарифы"
         case .spanish: "Planes"
         case .korean: "플랜"
+        case .german: "Tarife"
         }
     }
     static func mailHint(_ l: ShellLanguage) -> String {
@@ -61,6 +64,7 @@ enum ShellPublicInfoCopy {
         case .russian: "Открывает почтовое приложение. Проверьте и отправьте письмо там."
         case .spanish: "Abre tu app de correo. Revisa y envía el mensaje allí."
         case .korean: "메일 앱을 엽니다. 내용을 확인한 뒤 거기에서 전송하세요."
+        case .german: "Öffnet deine Mail-App. Prüfe und sende die Nachricht dort."
         }
     }
     static func mailUnavailable(_ l: ShellLanguage) -> String {
@@ -72,6 +76,7 @@ enum ShellPublicInfoCopy {
         case .russian: "Ссылка на почту недоступна"
         case .spanish: "Enlace de correo no disponible"
         case .korean: "이메일 링크를 사용할 수 없습니다"
+        case .german: "E-Mail-Link nicht verfügbar"
         }
     }
     static func supportIntro(_ l: ShellLanguage) -> String {
@@ -83,6 +88,7 @@ enum ShellPublicInfoCopy {
         case .russian: "Напишите на admin@go2china.space. Ссылка откроет черновик в почтовом приложении; проверьте и отправьте письмо там. Этот экран не подтверждает доставку или ответ."
         case .spanish: "Escribe a admin@go2china.space. El enlace abre un borrador en tu app de correo; revísalo y envíalo allí. Esta pantalla no confirma entrega ni respuesta."
         case .korean: "admin@go2china.space로 이메일을 보내 주세요. 링크를 열면 메일 앱에 초안이 생성되며, 확인 후 직접 전송하면 됩니다. 이 화면은 수신이나 회신을 확인하지 않습니다."
+        case .german: "Schreibe an admin@go2china.space. Der Link erstellt einen Entwurf in deiner Mail-App; prüfe und sende ihn dort. Diese Ansicht bestätigt weder Zustellung noch Antwort."
         }
     }
     static func supportSection(_ l: ShellLanguage) -> String {
@@ -94,6 +100,7 @@ enum ShellPublicInfoCopy {
         case .russian: "Поддержка и контакты"
         case .spanish: "Soporte y contacto"
         case .korean: "지원 및 연락처"
+        case .german: "Support & Kontakt"
         }
     }
     static func help(_ l: ShellLanguage) -> String {
@@ -105,6 +112,7 @@ enum ShellPublicInfoCopy {
         case .russian: "Помощь"
         case .spanish: "Ayuda"
         case .korean: "도움말"
+        case .german: "Hilfe"
         }
     }
     static func support(_ l: ShellLanguage) -> String {
@@ -116,6 +124,7 @@ enum ShellPublicInfoCopy {
         case .russian: "Поддержка"
         case .spanish: "Soporte"
         case .korean: "지원"
+        case .german: "Support"
         }
     }
     static func amapSection(_ l: ShellLanguage) -> String {
@@ -127,6 +136,7 @@ enum ShellPublicInfoCopy {
         case .russian: "AMap в этой сборке"
         case .spanish: "AMap en esta compilación"
         case .korean: "이 빌드의 AMap"
+        case .german: "AMap in dieser Version"
         }
     }
     static func amapDetail(_ l: ShellLanguage) -> String {
@@ -138,6 +148,7 @@ enum ShellPublicInfoCopy {
         case .russian: "AMap (北京高德图强科技有限公司) самостоятельно обрабатывает просматриваемую область карты, а также данные устройства и сети для отображения и безопасности. Необязательная аналитика отключена, геолокация не запрашивается. Для загрузки карты требуется отдельное явное согласие; текстовый маршрут доступен и без карты."
         case .spanish: "AMap (北京高德图强科技有限公司) procesa de forma independiente la zona del mapa visible e información del dispositivo y red para mostrar el mapa y garantizar la seguridad. La analítica opcional está desactivada y no se solicita tu ubicación. Cargar el mapa requiere consentimiento explícito aparte; el itinerario en texto sigue disponible sin mapa."
         case .korean: "AMap(北京高德图强科技有限公司)은 지도 표시 및 보안을 위해 조회 중인 지도 영역과 기기·네트워크 정보를 독립적으로 처리합니다. 선택적 분석은 비활성화되어 있으며 위치를 요청하지 않습니다. 지도 불러오기는 별도의 명시적 동의가 필요하며, 지도 없이도 텍스트 일정을 모두 볼 수 있습니다."
+        case .german: "AMap (北京高德图强科技有限公司) verarbeitet den angezeigten Kartenausschnitt sowie Geräte- und Netzwerkinformationen eigenständig für Kartendarstellung und Sicherheit. Optionale Analysen sind deaktiviert; dein Standort wird nicht abgefragt. Das Laden erfordert eine separate ausdrückliche Einwilligung; der Text-Reiseplan bleibt auch ohne Karte vollständig nutzbar."
         }
     }
     static func amapPolicy(_ l: ShellLanguage) -> String {
@@ -149,6 +160,7 @@ enum ShellPublicInfoCopy {
         case .russian: "Политика конфиденциальности SDK AMap"
         case .spanish: "Política de privacidad del SDK de AMap"
         case .korean: "AMap SDK 개인정보 처리방침"
+        case .german: "Datenschutzerklärung des AMap-SDK"
         }
     }
 }

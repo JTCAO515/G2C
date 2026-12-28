@@ -64,6 +64,7 @@ ALL_LANGUAGES = {
     'ru': 'Russian',
     'es': 'Spanish',
     'ko': 'Korean',
+    'de': 'German',
 }
 # Cloud TTS (qwen3-tts-flash) remains restricted to live-verified locales until supplier smoke signs off.
 TTS_VERIFIED_LANGUAGES = frozenset({'zh', 'en'})

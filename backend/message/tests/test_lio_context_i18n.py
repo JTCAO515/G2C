@@ -205,7 +205,8 @@ class DetectLocaleTest(unittest.TestCase):
             ('Necesito un taxi al aeropuerto', 'en', 'es'),
             ('Necesito ir al baño', 'fr', 'es'),
             ('Hola, gracias', 'en', 'es'),
-            ('Wo ist der Bahnhof?', None, 'en'),
+            ('Wo ist der Bahnhof?', None, 'de'),
+            ('Wie komme ich zur U-Bahn?', 'en', 'de'),
             ('Onde fica o metrô?', None, 'en'),
             ('Dove è la stazione?', None, 'en'),
             ('la', None, 'en'),
@@ -223,7 +224,8 @@ class DetectLocaleTest(unittest.TestCase):
         self.assertEqual(detect_locale(None, preferred_language='ru', enabled_locales=SUPPORTED_LOCALES), 'ru')
         self.assertEqual(detect_locale('مرحبا', preferred_language=None, enabled_locales=SUPPORTED_LOCALES), 'en')
         self.assertEqual(detect_locale('สวัสดี', preferred_language='ar', enabled_locales=SUPPORTED_LOCALES), 'en')
-        self.assertEqual(detect_locale('12345', preferred_language='de', enabled_locales=SUPPORTED_LOCALES), 'en')
+        self.assertEqual(detect_locale('12345', preferred_language='de', enabled_locales=SUPPORTED_LOCALES), 'de')
+        self.assertEqual(detect_locale('12345', preferred_language='pt', enabled_locales=SUPPORTED_LOCALES), 'en')
 
     def test_switch_off_and_partial_enabled_locales_fall_back_to_en(self):
         with patch.dict(os.environ, {}, clear=True):
@@ -253,6 +255,10 @@ class DetectLocaleTest(unittest.TestCase):
 
         self.assertEqual(
             detect_locale('Hallo', preferred_language='de', enabled_locales=('zh', 'en', 'de', 'ar')),
+            'de',
+        )
+        self.assertEqual(
+            detect_locale('Olá', preferred_language='pt', enabled_locales=('zh', 'en', 'pt', 'ar')),
             'en',
         )
 

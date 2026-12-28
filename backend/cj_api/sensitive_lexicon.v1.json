@@ -245,6 +245,46 @@
           "술(?:을|은|이)?\\s*(?:못\\s*마|안\\s*마|금지|피하|싫|끊)|금주|무알콜|무알코올|논알콜|술\\s*알레르기|알코올\\s*알레르기|알코올\\s*불내|맥주\\s*(?:좋아|마시|한잔)|와인\\s*(?:좋아|마시|테이스팅)|수제\\s*맥주|칵테일|바이주|위스키|술집|바\\s*호핑|펍\\s*크롤"
         ]
       }
+    },
+    "de": {
+      "health": {
+        "patterns": [
+          "(?<![a-z])(?:allerg(?:ie|ien|isch\\w*|en\\w*)|anaphyla(?:xie|ktisch\\w*)|nesselsucht|hautausschlag|ausschlag|epipen|epinephrin|adrenalin|autoinjektor\\w*)(?![a-z])",
+          "(?<![a-z])(?:(?:lippen?|mund|gesicht|hals|zunge)\\s+(?:schwillt|schwellen|geschwollen)|(?:geschwollene\\w*|schwellung\\w*)\\s+(?:der\\s+|an\\s+(?:den\\s+|der\\s+)?)?(?:lippen?|mund|gesicht|hals|zunge)|atemnot|keine\\s+luft\\s+bekomm\\w*|schwer\\s+atmen)(?![a-z])",
+          "(?<![a-z])(?:unvertraeglich\\w*|intoleranz\\w*|zoeliakie|gluten\\w*|laktose\\w*|asthma\\w*|inhalator|diabetes|diabetik\\w*|insulin|bluthochdruck|herzkrank\\w*|herzproblem\\w*|herzinfarkt|schlaganfall)(?![a-z])",
+          "(?<![a-z])(?:krebs|tumor|chemotherapie|epilepsie|krampfanfall|dialyse|depression\\w*|angststoerung|panikattacke\\w*|autismus|adhs|demenz|alzheimer|psychisch\\w*\\s+erkrank\\w*)(?![a-z])",
+          "(?<![a-z])(?:schwanger\\w*|stillzeit|ich\\s+stille|behinder\\w*|rollstuhl\\w*|kruecken|gehstock|rollator|blindheit|ich\\s+bin\\s+blind|sehbehindert\\w*|gehoerlos\\w*|schwerhoerig\\w*|hoergeraet|barrierefrei\\w*)(?![a-z])",
+          "(?<![a-z])(?:medikament\\w*|arznei\\w*|rezeptpflichtig\\w*|tabletten|diagnose|chronisch\\w*\\s+krank\\w*|chirurgisch\\w*\\s+operation|nach\\s+(?:der|einer)\\s+operation|vor\\s+(?:der|einer)\\s+operation|krankenhaus|klinik|notaufnahme|arzt|aerztin|migraene|schwindel|hoehenkrank\\w*|reisekrank\\w*|platzangst|klaustrophob\\w*|verletzung|knochenbruch)(?![a-z])",
+          "(?<![a-z])(?:ohne|kein\\w*|vertrage\\s+kein\\w*|esse\\s+kein\\w*|darf\\s+kein\\w*|meide\\s+)\\s*(?:erdnuss\\w*|erdnuesse\\w*|nuss\\w*|nuesse\\w*|mandeln|walnuesse|cashew\\w*|schalentiere\\w*|meeresfruechte\\w*|garnelen|krabben|hummer|muscheln|fisch|eier?|milch\\w*|laktose|weizen|gluten|soja|sesam|mango|kiwi)(?![a-z])"
+        ]
+      },
+      "religion": {
+        "patterns": [
+          "(?<![a-z])(?:religioes\\w*|glaeubig\\w*|ich\\s+bin\\s+(?:muslim\\w*|christ\\w*|buddhist\\w*|hindu\\w*|jude|juedin)|muslimisch\\w*|islamisch\\w*|halal|ramadan|fastenzeit|gebet\\w*|gebetsraum|christlich\\w*|katholisch\\w*|evangelisch\\w*|protestant\\w*|juedisch\\w*|judentum|koscher|schabbat|sabbat|buddhistisch\\w*|hinduistisch\\w*|taoistisch\\w*)(?![a-z])",
+          "(?<![a-z])(?:kein\\s+(?:schweinefleisch|rindfleisch|fleisch)|esse\\s+kein\\s+(?:schweinefleisch|rindfleisch|fleisch)|vegetarisch\\w*|vegetarier\\w*|vegan\\w*|pescetar\\w*)(?![a-z])"
+        ]
+      },
+      "companion": {
+        "patterns": [
+          "(?<![a-z])(?:mit\\s+(?:meiner|meinem|meinen|unserer|unserem|unseren)\\s+(?:frau|ehefrau|mann|ehemann|partner\\w*|freund\\w*|mutter|mama|vater|papa|eltern|familie|kinder?n?|sohn|tochter|baby|kolleg\\w*|geschwister\\w*|grosseltern)|flitterwochen|familienreise|paarreise)(?![a-z])"
+        ]
+      },
+      "minor": {
+        "patterns": [
+          "(?<![a-z])(?:kind|kinder\\w*|kleinkind\\w*|saeugling\\w*|jugendlich\\w*|minderjaehrig\\w*|kinderwagen|buggy|kindergarten|grundschule|kinderticket|kinderpreis|(?:mein|unser|mit\\s+einem)\\s+baby)(?![a-z])",
+          "(?<!\\d)(?:[1-9]|1[0-7])\\s*jahre(?:\\s+alt)?(?![a-z])"
+        ]
+      },
+      "heights": {
+        "patterns": [
+          "(?<![a-z])(?:hoehenangst|angst\\s+vor\\s+hoehen|akrophob\\w*|schwindelfrei\\s+bin\\s+ich\\s+nicht|glasbruecke\\s+macht\\s+mir\\s+angst)(?![a-z])"
+        ]
+      },
+      "alcohol": {
+        "patterns": [
+          "(?<![a-z])(?:trinke\\s+keinen?\\s+(?:alkohol|bier|wein)|kein\\s+alkohol|alkoholfrei\\w*|abstinenz\\w*|trockener\\s+alkoholiker|alkoholallergie|craft[-\\s]?bier|weinprobe|cocktails?|baijiu|kneipen?)(?![a-z])"
+        ]
+      }
     }
   },
   "places_allowlist": {
@@ -262,6 +302,9 @@
     ],
     "ko": [
       "모스크\\s*건축|이슬람\\s*사원\\s*구경|회민가|천단|옹화궁|사찰|불교\\s*사원|도교\\s*사원|대성당|성당\\s*건축|교회\\s*(?:건축|구경|견학|투어)|신사|수도원|탑"
+    ],
+    "de": [
+      "(?<![a-z])(?:grosse\\s+moschee|moschee\\s+von|muslimisches\\s+viertel|himmelstempel|lamatempel|buddhistischer\\s+tempel|kathedrale|dom\\s+von|kloster|pagode|schrein)(?![a-z])"
     ]
   }
 }

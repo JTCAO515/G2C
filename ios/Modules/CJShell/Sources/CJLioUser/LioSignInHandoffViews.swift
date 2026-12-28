@@ -267,7 +267,18 @@ enum LioSignInABusy {
     static let arc = 100.0
     static let turns = 1.25
 
-    static func title(_ l: LioLanguage) -> String { l.text("Signing in…", "登录中…") }
+    static func title(_ l: LioLanguage) -> String {
+        l.pick(
+            en: "Signing in…",
+            zh: "登录中…",
+            fr: "Connexion…",
+            ja: "サインイン中…",
+            ru: "Вход…",
+            es: "Iniciando sesión…",
+            ko: "로그인 중…",
+            de: "Anmeldung läuft…"
+        )
+    }
 }
 
 extension EnvironmentValues {

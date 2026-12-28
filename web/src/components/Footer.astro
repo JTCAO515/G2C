@@ -1,5 +1,5 @@
 ---
-import { ICP_FILING_URL, LOCALES, LOCALE_CODES, WEB_ICP_FILING_NUMBER } from '../data/seo';
+import { ICP_FILING_URL, LOCALES, LOCALE_CODES, WEB_ICP_FILING_NUMBER, type PageLocaleCode } from '../data/seo';
 import type { ChromeCopy } from '../data/tools-chrome';
 
 interface Props {
@@ -7,8 +7,135 @@ interface Props {
 }
 
 const { copy } = Astro.props;
-const guidePrefix = ['ja', 'ko', 'fr', 'es', 'ru', 'ar'].includes(copy.code) ? `/${copy.code}` : '';
+const guidePrefix = ['ja', 'ko', 'fr', 'es', 'ru', 'de', 'ar'].includes(copy.code) ? `/${copy.code}` : '';
 const toolPrefix = copy.code === 'en' ? '' : `/${copy.code}`;
+
+const FOOTER_CHROME: Record<
+  PageLocaleCode,
+  {
+    supportLabel: string;
+    partnershipsLabel: string;
+    icpLabel: string;
+    concierge: string;
+    cities: string;
+    tickets: string;
+    compare: string;
+    terms: string;
+    refundPolicy: string;
+    supportLink: string;
+  }
+> = {
+  en: {
+    supportLabel: 'Support',
+    partnershipsLabel: 'Partnerships',
+    icpLabel: 'ICP Filing',
+    concierge: 'Concierge',
+    cities: 'Cities',
+    tickets: 'Tickets',
+    compare: 'Compare',
+    terms: 'Terms',
+    refundPolicy: 'Refund Policy',
+    supportLink: 'Support',
+  },
+  zh: {
+    supportLabel: '客服支持',
+    partnershipsLabel: '商务合作',
+    icpLabel: 'ICP 备案',
+    concierge: '双语礼宾',
+    cities: '城市指南',
+    tickets: '门票攻略',
+    compare: '城市对比',
+    terms: '服务条款',
+    refundPolicy: '退款政策',
+    supportLink: '支持与联系',
+  },
+  ja: {
+    supportLabel: 'サポート',
+    partnershipsLabel: '提携・お問い合わせ',
+    icpLabel: 'ICP 届出',
+    concierge: 'コンシェルジュ',
+    cities: '都市ガイド',
+    tickets: 'チケット',
+    compare: '都市比較',
+    terms: '利用規約',
+    refundPolicy: '返金ポリシー',
+    supportLink: 'サポート',
+  },
+  ko: {
+    supportLabel: '고객 지원',
+    partnershipsLabel: '제휴 문의',
+    icpLabel: 'ICP 등록',
+    concierge: '컨시어지',
+    cities: '도시 가이드',
+    tickets: '티켓 안내',
+    compare: '도시 비교',
+    terms: '이용약관',
+    refundPolicy: '환불 정책',
+    supportLink: '지원·문의',
+  },
+  fr: {
+    supportLabel: 'Assistance',
+    partnershipsLabel: 'Partenariats',
+    icpLabel: 'Déclaration ICP',
+    concierge: 'Conciergerie',
+    cities: 'Villes',
+    tickets: 'Billets',
+    compare: 'Comparer',
+    terms: 'Conditions',
+    refundPolicy: 'Remboursement',
+    supportLink: 'Assistance',
+  },
+  es: {
+    supportLabel: 'Soporte',
+    partnershipsLabel: 'Alianzas',
+    icpLabel: 'Registro ICP',
+    concierge: 'Conserjería',
+    cities: 'Ciudades',
+    tickets: 'Entradas',
+    compare: 'Comparar',
+    terms: 'Términos',
+    refundPolicy: 'Reembolsos',
+    supportLink: 'Soporte',
+  },
+  ru: {
+    supportLabel: 'Поддержка',
+    partnershipsLabel: 'Партнёрство',
+    icpLabel: 'Регистрация ICP',
+    concierge: 'Консьерж',
+    cities: 'Города',
+    tickets: 'Билеты',
+    compare: 'Сравнение',
+    terms: 'Условия',
+    refundPolicy: 'Возвраты',
+    supportLink: 'Поддержка',
+  },
+  de: {
+    supportLabel: 'Support',
+    partnershipsLabel: 'Partnerschaften',
+    icpLabel: 'ICP-Registrierung',
+    concierge: 'Concierge',
+    cities: 'Städte',
+    tickets: 'Tickets',
+    compare: 'Vergleich',
+    terms: 'Nutzungsbedingungen',
+    refundPolicy: 'Erstattungen',
+    supportLink: 'Support',
+  },
+  ar: {
+    supportLabel: 'الدعم',
+    partnershipsLabel: 'الشراكات',
+    icpLabel: 'تسجيل ICP',
+    concierge: 'الكونسيرج',
+    cities: 'المدن',
+    tickets: 'التذاكر',
+    compare: 'المقارنة',
+    terms: 'الشروط',
+    refundPolicy: 'سياسة الاسترداد',
+    supportLink: 'الدعم',
+  },
+};
+
+const fc = FOOTER_CHROME[copy.code];
 ---
 <footer class="foot">
   <div class="foot-in">
@@ -22,9 +149,9 @@ const toolPrefix = copy.code === 'en' ? '' : `/${copy.code}`;
     <address>
       <strong data-i18n="companyName">{copy.footer.companyName}</strong>
       <span data-i18n="companyAddress">{copy.footer.companyAddress}</span>
-      <span>Support: <a href="mailto:admin@go2china.space"><bdi dir="ltr">admin@go2china.space</bdi></a></span>
-      <span>Partnerships: <a href="mailto:hello@go2china.space"><bdi dir="ltr">hello@go2china.space</bdi></a></span>
-      <span>ICP Filing: <a href={ICP_FILING_URL} target="_blank" rel="noopener noreferrer"><bdi dir="ltr">{WEB_ICP_FILING_NUMBER}</bdi></a></span>
+      <span>{fc.supportLabel}: <a href="mailto:admin@go2china.space"><bdi dir="ltr">admin@go2china.space</bdi></a></span>
+      <span>{fc.partnershipsLabel}: <a href="mailto:hello@go2china.space"><bdi dir="ltr">hello@go2china.space</bdi></a></span>
+      <span>{fc.icpLabel}: <a href={ICP_FILING_URL} target="_blank" rel="noopener noreferrer"><bdi dir="ltr">{WEB_ICP_FILING_NUMBER}</bdi></a></span>
     </address>
     <nav class="foot-langs" aria-label={copy.footer.langsLabel}>
       {LOCALE_CODES.map((code) => (
@@ -38,7 +165,7 @@ const toolPrefix = copy.code === 'en' ? '' : `/${copy.code}`;
         </a>
       ))}
     </nav>
-    <p class="copy">© <span id="year">2026</span> <span data-i18n="companyName">{copy.footer.companyName}</span> · <a href={`${guidePrefix}/guides`}>{copy.nav.guides}</a> · <a href={`${toolPrefix}/tools`}>{copy.nav.tools}</a> · <a href="/concierge">Concierge</a> · <a href="/cities">Cities</a> · <a href="/tickets">Tickets</a> · <a href="/compare">Compare</a> · <a href="/methodology">{copy.footer.methodology}</a> · <a href="/credits">{copy.footer.credits}</a> · <a href="/terms">Terms</a> · <a href="/refund-policy">Refund Policy</a> · <a href="/support">Support</a> · <a href="/privacy" data-i18n="privacyLink">{copy.footer.privacy}</a></p>
+    <p class="copy">© <span id="year">2026</span> <span data-i18n="companyName">{copy.footer.companyName}</span> · <a href={`${guidePrefix}/guides`}>{copy.nav.guides}</a> · <a href={`${toolPrefix}/tools`}>{copy.nav.tools}</a> · <a href="/concierge">{fc.concierge}</a> · <a href="/cities">{fc.cities}</a> · <a href="/tickets">{fc.tickets}</a> · <a href="/compare">{fc.compare}</a> · <a href="/methodology">{copy.footer.methodology}</a> · <a href="/credits">{copy.footer.credits}</a> · <a href="/terms">{fc.terms}</a> · <a href="/refund-policy">{fc.refundPolicy}</a> · <a href="/support">{fc.supportLink}</a> · <a href="/privacy" data-i18n="privacyLink">{copy.footer.privacy}</a></p>
     <p class="foot-colophon">
       <span>Crafted by <a href="https://contextjump.tech" rel="noopener">ContextJump Tech</a></span>
     </p>

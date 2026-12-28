@@ -36,7 +36,8 @@ enum LioTransportMode: String, CaseIterable, Identifiable, Sendable {
                 ja: "列車",
                 ru: "Поезд",
                 es: "Tren",
-                ko: "기차"
+                ko: "기차",
+                de: "Zug"
             )
         case .flight:
             LioTripLocaleCopy.pick(
@@ -47,7 +48,8 @@ enum LioTransportMode: String, CaseIterable, Identifiable, Sendable {
                 ja: "飛行機",
                 ru: "Авиарейс",
                 es: "Vuelo",
-                ko: "항공"
+                ko: "항공",
+                de: "Flug"
             )
         case .bus:
             LioTripLocaleCopy.pick(
@@ -58,7 +60,8 @@ enum LioTransportMode: String, CaseIterable, Identifiable, Sendable {
                 ja: "長距離バス",
                 ru: "Автобус",
                 es: "Autobús",
-                ko: "버스"
+                ko: "버스",
+                de: "Bus"
             )
         }
     }
@@ -75,7 +78,8 @@ enum LioTransportMode: String, CaseIterable, Identifiable, Sendable {
                 ja: "一部列車のみの表示です。空席と全時刻表は 12306 で確認してください",
                 ru: "Показаны не все поезда. Места и полное расписание: проверяйте на 12306",
                 es: "Solo algunos trenes. Plazas y horarios completos: consulta 12306",
-                ko: "일부 열차만 표시됩니다. 잔여석과 전체 시간표는 12306에서 확인하세요"
+                ko: "일부 열차만 표시됩니다. 잔여석과 전체 시간표는 12306에서 확인하세요",
+                de: "Nur ausgewählte Züge. Sitzplätze und den vollständigen Fahrplan findest du auf 12306"
             )
         case .flight:
             LioTripLocaleCopy.pick(
@@ -86,7 +90,8 @@ enum LioTransportMode: String, CaseIterable, Identifiable, Sendable {
                 ja: "運賃は変動します。予約画面で最終金額を確認してください",
                 ru: "Цены часто меняются; проверяйте итоговую стоимость при бронировании",
                 es: "Los precios cambian con frecuencia; confirma el importe final al reservar",
-                ko: "운임은 수시로 변동되므로 예약 페이지에서 최종 금액을 확인하세요"
+                ko: "운임은 수시로 변동되므로 예약 페이지에서 최종 금액을 확인하세요",
+                de: "Preise ändern sich häufig; prüfe den Endpreis bei der Buchung"
             )
         case .bus:
             LioTripLocaleCopy.pick(
@@ -97,7 +102,8 @@ enum LioTransportMode: String, CaseIterable, Identifiable, Sendable {
                 ja: "時刻と運賃はバスターミナルで確認してください",
                 ru: "Расписание и цены уточняйте на автовокзале",
                 es: "Horarios y tarifas: consulta en la estación de autobuses",
-                ko: "운행 시간과 요금은 터미널에서 확인하세요"
+                ko: "운행 시간과 요금은 터미널에서 확인하세요",
+                de: "Zeiten und Preise bitte direkt am Busbahnhof prüfen"
             )
         }
     }
@@ -289,7 +295,8 @@ struct LioTransportQuery: Equatable, Sendable {
                     ja: "リストから出発都市を選んでください（例：上海）。",
                     ru: "Выберите город отправления из списка, например Шанхай.",
                     es: "Elige una ciudad de salida de la lista, p. ej., Shanghái.",
-                    ko: "목록에서 출발 도시를 선택하세요(예: 상하이)."
+                    ko: "목록에서 출발 도시를 선택하세요(예: 상하이).",
+                    de: "Wähle eine Abfahrtsstadt aus der Liste, z. B. Shanghai."
                 )
             case .unknownTo:
                 LioTripLocaleCopy.pick(
@@ -300,7 +307,8 @@ struct LioTransportQuery: Equatable, Sendable {
                     ja: "リストから到着都市を選んでください（例：北京）。",
                     ru: "Выберите город назначения из списка, например Пекин.",
                     es: "Elige una ciudad de destino de la lista, p. ej., Pekín.",
-                    ko: "목록에서 도착 도시를 선택하세요(예: 베이징)."
+                    ko: "목록에서 도착 도시를 선택하세요(예: 베이징).",
+                    de: "Wähle eine Zielstadt aus der Liste, z. B. Peking."
                 )
             case .sameCity:
                 LioTripLocaleCopy.pick(
@@ -311,7 +319,8 @@ struct LioTransportQuery: Equatable, Sendable {
                     ja: "出発都市と到着都市が同じです。",
                     ru: "Город отправления и город назначения совпадают.",
                     es: "La salida y el destino son la misma ciudad.",
-                    ko: "출발 도시와 도착 도시가 같습니다."
+                    ko: "출발 도시와 도착 도시가 같습니다.",
+                    de: "Abfahrts- und Zielstadt sind identisch."
                 )
             case .pastDate:
                 LioTripLocaleCopy.pick(
@@ -322,7 +331,8 @@ struct LioTransportQuery: Equatable, Sendable {
                     ja: "本日以降の日付を選んでください。",
                     ru: "Выберите сегодняшнюю или более позднюю дату.",
                     es: "Elige hoy o una fecha posterior.",
-                    ko: "오늘 이후 날짜를 선택하세요."
+                    ko: "오늘 이후 날짜를 선택하세요.",
+                    de: "Wähle heute oder ein späteres Datum."
                 )
             case .tooFarAhead:
                 LioTripLocaleCopy.pick(
@@ -333,7 +343,8 @@ struct LioTransportQuery: Equatable, Sendable {
                     ja: "60日以内の日付を選んでください。",
                     ru: "Выберите дату в ближайшие 60 дней.",
                     es: "Elige una fecha dentro de los próximos 60 días.",
-                    ko: "60일 이내의 날짜를 선택하세요."
+                    ko: "60일 이내의 날짜를 선택하세요.",
+                    de: "Wähle ein Datum innerhalb der nächsten 60 Tage."
                 )
             }
         }
@@ -501,7 +512,8 @@ struct LioTransportBookingLink: Equatable, Sendable {
                     ja: "12306（中国鉄道公式）",
                     ru: "12306 (Железные дороги Китая)",
                     es: "12306 (Ferrocarriles de China)",
-                    ko: "12306(중국 철도 공식)"
+                    ko: "12306(중국 철도 공식)",
+                    de: "12306 (China Railway)"
                 )
             case .tripCom: "Trip.com"
             }
@@ -532,7 +544,8 @@ enum LioTransportCopy {
             ja: "一部のリンクは提携リンクです。経由して予約された場合、追加料金なしで Go2China が手数料を受け取ることがあります。",
             ru: "Некоторые ссылки — партнёрские. Если вы бронируете через них, Go2China может получить комиссию без доплаты для вас.",
             es: "Algunos enlaces son de afiliados. Si reservas a través de ellos, Go2China puede recibir una comisión sin coste adicional para ti.",
-            ko: "일부 링크는 제휴 링크입니다. 해당 링크로 예약하시면 추가 비용 없이 Go2China가 수수료를 받을 수 있습니다."
+            ko: "일부 링크는 제휴 링크입니다. 해당 링크로 예약하시면 추가 비용 없이 Go2China가 수수료를 받을 수 있습니다.",
+            de: "Einige Links sind Partnerlinks. Wenn du darüber buchst, erhält Go2China möglicherweise eine Provision – ohne Mehrkosten für dich."
         )
     }
 
@@ -553,7 +566,8 @@ enum LioTransportCopy {
                 ja: "予約と支払いは 12306 または Trip.com で行います（Go2China 内では行いません）。",
                 ru: "Бронирование и оплата проходят на 12306 или Trip.com, не в Go2China.",
                 es: "La reserva y el pago se realizan en 12306 o Trip.com, no en Go2China.",
-                ko: "예약과 결제는 Go2China가 아닌 12306 또는 Trip.com에서 진행됩니다."
+                ko: "예약과 결제는 Go2China가 아닌 12306 또는 Trip.com에서 진행됩니다.",
+                de: "Buchung und Zahlung erfolgen auf 12306 oder Trip.com, nicht in Go2China."
             )
         case .flight:
             LioTripLocaleCopy.pick(
@@ -564,7 +578,8 @@ enum LioTransportCopy {
                 ja: "予約と支払いは Trip.com で行います（Go2China 内では行いません）。",
                 ru: "Бронирование и оплата проходят на Trip.com, не в Go2China.",
                 es: "La reserva y el pago se realizan en Trip.com, no en Go2China.",
-                ko: "예약과 결제는 Go2China가 아닌 Trip.com에서 진행됩니다."
+                ko: "예약과 결제는 Go2China가 아닌 Trip.com에서 진행됩니다.",
+                de: "Buchung und Zahlung erfolgen auf Trip.com, nicht in Go2China."
             )
         case .bus:
             LioTripLocaleCopy.pick(
@@ -575,7 +590,8 @@ enum LioTransportCopy {
                 ja: "乗車券の購入と支払いはバスターミナルで行います（Go2China 内では行いません）。",
                 ru: "Билеты покупаются и оплачиваются на автовокзале, не в Go2China.",
                 es: "Los billetes se compran y se pagan en la estación de autobuses, no en Go2China.",
-                ko: "승차권 구매와 결제는 Go2China가 아닌 버스 터미널에서 진행됩니다."
+                ko: "승차권 구매와 결제는 Go2China가 아닌 버스 터미널에서 진행됩니다.",
+                de: "Tickets werden am Busbahnhof gekauft und bezahlt, nicht in Go2China."
             )
         case nil:
             LioTripLocaleCopy.pick(
@@ -586,7 +602,8 @@ enum LioTransportCopy {
                 ja: "予約と支払いは 12306・Trip.com または駅で行います（Go2China 内では行いません）。",
                 ru: "Бронирование и оплата проходят на 12306, Trip.com или на вокзале, не в Go2China.",
                 es: "La reserva y el pago se realizan en 12306, Trip.com o en la estación, no en Go2China.",
-                ko: "예약과 결제는 Go2China가 아닌 12306, Trip.com 또는 역에서 진행됩니다."
+                ko: "예약과 결제는 Go2China가 아닌 12306, Trip.com 또는 역에서 진행됩니다.",
+                de: "Buchung und Zahlung erfolgen auf 12306, Trip.com oder am Bahnhof, nicht in Go2China."
             )
         }
     }
@@ -649,7 +666,8 @@ enum LioTransportFormat {
                 ja: "\(rest)分",
                 ru: "\(rest) мин",
                 es: "\(rest) min",
-                ko: "\(rest)분"
+                ko: "\(rest)분",
+                de: "\(rest) Min."
             )
         case (_, 0):
             return LioTripLocaleCopy.pick(
@@ -660,7 +678,8 @@ enum LioTransportFormat {
                 ja: "\(hours)時間",
                 ru: "\(hours) ч",
                 es: "\(hours) h",
-                ko: "\(hours)시간"
+                ko: "\(hours)시간",
+                de: "\(hours) Std."
             )
         default:
             return LioTripLocaleCopy.pick(
@@ -671,7 +690,8 @@ enum LioTransportFormat {
                 ja: "\(hours)時間\(rest)分",
                 ru: "\(hours) ч \(rest) мин",
                 es: "\(hours) h \(rest) min",
-                ko: "\(hours)시간 \(rest)분"
+                ko: "\(hours)시간 \(rest)분",
+                de: "\(hours) Std. \(rest) Min."
             )
         }
     }
@@ -702,7 +722,8 @@ enum LioTransportFormat {
                 ja: "\(time) 着",
                 ru: "Прибытие в \(time)",
                 es: "Llega a las \(time)",
-                ko: "\(time) 도착"
+                ko: "\(time) 도착",
+                de: "Ankunft \(time) Uhr"
             )
         case 1:
             return LioTripLocaleCopy.pick(
@@ -713,7 +734,8 @@ enum LioTransportFormat {
                 ja: "翌日 \(time) 着",
                 ru: "Прибытие в \(time) на следующий день",
                 es: "Llega a las \(time) del día siguiente",
-                ko: "다음 날 \(time) 도착"
+                ko: "다음 날 \(time) 도착",
+                de: "Ankunft \(time) Uhr am nächsten Tag"
             )
         case let days:
             let span = LioTripLocaleCopy.days(days, language)
@@ -725,7 +747,8 @@ enum LioTransportFormat {
                 ja: "\(span)後 \(time) 着",
                 ru: "Прибытие в \(time), через \(span)",
                 es: "Llega a las \(time), \(span) después",
-                ko: "\(span) 뒤 \(time) 도착"
+                ko: "\(span) 뒤 \(time) 도착",
+                de: "Ankunft \(time) Uhr, \(span) später"
             )
         }
     }
@@ -740,7 +763,8 @@ enum LioTransportFormat {
             ja: "\(formatted)〜",
             ru: "от \(formatted)",
             es: "desde \(formatted)",
-            ko: "\(formatted)부터"
+            ko: "\(formatted)부터",
+            de: "ab \(formatted)"
         )
     }
 }

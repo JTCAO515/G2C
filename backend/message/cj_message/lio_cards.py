@@ -33,6 +33,7 @@ LABELS_I18N = {
         'ru': 'Такси туда',
         'es': 'Taxi hasta aquí',
         'ko': '여기까지 택시',
+        'de': 'Taxi dorthin',
     },
     'metro': {
         'fr': 'Plan du métro',
@@ -40,6 +41,7 @@ LABELS_I18N = {
         'ru': 'Схема метро',
         'es': 'Mapa del metro',
         'ko': '지하철 노선도',
+        'de': 'U-Bahn-Plan',
     },
     'transport': {
         'fr': 'Trains et vols',
@@ -47,6 +49,7 @@ LABELS_I18N = {
         'ru': 'Поезда и рейсы',
         'es': 'Trenes y vuelos',
         'ko': '기차 및 항공편',
+        'de': 'Züge & Flüge',
     },
     'currency': {
         'fr': 'Convertir devises',
@@ -54,6 +57,7 @@ LABELS_I18N = {
         'ru': 'Конвертер валют',
         'es': 'Cambiar divisas',
         'ko': '환율 계산',
+        'de': 'Währungsrechner',
     },
 }
 

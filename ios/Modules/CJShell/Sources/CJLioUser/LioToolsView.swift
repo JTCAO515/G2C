@@ -144,8 +144,16 @@ struct LioToolsView: View {
                         Image(systemName: "airplane.arrival")
                             .font(.footnote.weight(.semibold))
                             .accessibilityHidden(true)
-                        Text(language.text("Show arrival checklist (\(progress.doneCount)/\(LioArrivalStep.allCases.count))",
-                                           "展开落地清单（\(progress.doneCount)/\(LioArrivalStep.allCases.count)）"))
+                        Text(language.pick(
+                            en: "Show arrival checklist (\(progress.doneCount)/\(LioArrivalStep.allCases.count))",
+                            zh: "展开落地清单（\(progress.doneCount)/\(LioArrivalStep.allCases.count)）",
+                            fr: "Afficher la liste d’arrivée (\(progress.doneCount)/\(LioArrivalStep.allCases.count))",
+                            ja: "到着チェックリストを表示（\(progress.doneCount)/\(LioArrivalStep.allCases.count)）",
+                            ru: "Показать список прибытия (\(progress.doneCount)/\(LioArrivalStep.allCases.count))",
+                            es: "Mostrar lista de llegada (\(progress.doneCount)/\(LioArrivalStep.allCases.count))",
+                            ko: "도착 체크리스트 보기 (\(progress.doneCount)/\(LioArrivalStep.allCases.count))",
+                            de: "Ankunfts-Checkliste zeigen (\(progress.doneCount)/\(LioArrivalStep.allCases.count))"
+                        ))
                             .font(.footnote.weight(.medium))
                             .lioNumericStyle(value: progress.doneCount)
                     }
@@ -281,7 +289,16 @@ struct LioToolsView: View {
             Array(slots[$0..<min($0 + columns, slots.count)])
         }
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            heading(language.text("Quick access", "快捷工具"))
+            heading(language.pick(
+                en: "Quick access",
+                zh: "快捷工具",
+                fr: "Accès rapide",
+                ja: "クイックツール",
+                ru: "Быстрый доступ",
+                es: "Acceso rápido",
+                ko: "빠른 도구",
+                de: "Schnellzugriff"
+            ))
                 .accessibilityIdentifier("lio.tools.quick.title")
             Grid(horizontalSpacing: LioTheme.Spacing.xs, verticalSpacing: LioTheme.Spacing.xs) {
                 ForEach(rows, id: \.first?.id) { row in
@@ -303,7 +320,16 @@ struct LioToolsView: View {
             let subtitle = slot.subtitle(language)
             let hint = isAvailable
                 ? subtitle
-                : language.text("Not available in this version", "当前版本暂未开启")
+                : language.pick(
+                    en: "Not available in this version",
+                    zh: "当前版本暂未开启",
+                    fr: "Indisponible dans cette version",
+                    ja: "このバージョンでは利用できません",
+                    ru: "Недоступно в этой версии",
+                    es: "No disponible en esta versión",
+                    ko: "이 버전에서는 사용할 수 없어요",
+                    de: "In dieser Version nicht verfügbar"
+                )
             routeLink(route,
                       identifier: slot.identifier(visible: visible),
                       accessibilityLabel: "\(label), \(hint)") {
@@ -318,6 +344,7 @@ struct LioToolsView: View {
                         .foregroundStyle(isAvailable ? LioTheme.ink : LioTheme.inkSecondary)
                         .multilineTextAlignment(.center)
                         .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+                        .minimumScaleFactor(0.82)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.horizontal, 6)
@@ -551,15 +578,51 @@ struct LioToolsView: View {
 
     private var travelEssentialsSection: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            heading(language.text("Travel essentials", "出行实用工具"))
+            heading(language.pick(
+                en: "Travel essentials",
+                zh: "出行实用工具",
+                fr: "Essentiels de voyage",
+                ja: "旅の必須ツール",
+                ru: "Важное в поездке",
+                es: "Esenciales de viaje",
+                ko: "여행 필수 도구",
+                de: "Wichtig für die Reise"
+            ))
                 .accessibilityIdentifier("lio.tools.essentials.title")
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: LioTheme.Spacing.xs), count: columnCount), spacing: LioTheme.Spacing.xs) {
                 if LioAppStoreReleaseFeature.showsESIMToolkitEntry() {
                     essentialLink(
-                        title: language.text("eSIM", "上网卡"),
+                        title: language.pick(
+                            en: "eSIM",
+                            zh: "上网卡",
+                            fr: "eSIM",
+                            ja: "eSIM",
+                            ru: "eSIM",
+                            es: "eSIM",
+                            ko: "eSIM",
+                            de: "eSIM"
+                        ),
                         subtitle: LioCommercePreviewModeFeature.isEnabled()
-                            ? language.text("Preview plans & setup", "演示套餐与安装预览")
-                            : language.text("Check & install guide", "兼容性自检与安装"),
+                            ? language.pick(
+                                en: "Preview plans & setup",
+                                zh: "演示套餐与安装预览",
+                                fr: "Aperçu forfaits et installation",
+                                ja: "プランと設定のプレビュー",
+                                ru: "Просмотр тарифов и настройки",
+                                es: "Vista previa de planes",
+                                ko: "요금제 및 설정 미리보기",
+                                de: "Tarife & Einrichtung prüfen"
+                            )
+                            : language.pick(
+                                en: "Check & install guide",
+                                zh: "兼容性自检与安装",
+                                fr: "Compatibilité et guide",
+                                ja: "対応確認と設定ガイド",
+                                ru: "Совместимость и установка",
+                                es: "Compatibilidad e instalación",
+                                ko: "호환성 확인 및 설치 안내",
+                                de: "Kompatibilität & Einrichtung"
+                            ),
                         symbol: "esim",
                         id: "lio.tools.essential.esim"
                     ) {
@@ -567,24 +630,78 @@ struct LioToolsView: View {
                     }
                 }
                 essentialLink(
-                    title: language.text("Payment check", "支付体检"),
-                    subtitle: language.text("Card setup & ATM tips", "外卡绑卡与取现"),
+                    title: language.pick(
+                        en: "Payment check",
+                        zh: "支付体检",
+                        fr: "Vérif. paiement",
+                        ja: "決済チェック",
+                        ru: "Проверка оплаты",
+                        es: "Revisión de pagos",
+                        ko: "결제 점검",
+                        de: "Zahlungs-Check"
+                    ),
+                    subtitle: language.pick(
+                        en: "Card setup & ATM tips",
+                        zh: "外卡绑卡与取现",
+                        fr: "Cartes et retraits DAB",
+                        ja: "カード登録と ATM のコツ",
+                        ru: "Карты и советы по банкоматам",
+                        es: "Tarjetas y cajeros ATM",
+                        ko: "해외 카드 등록 및 ATM 팁",
+                        de: "Karten-Setup & Geldautomat"
+                    ),
                     symbol: "checkmark.shield",
                     id: "lio.tools.essential.payment-check"
                 ) {
                     LioPaymentReadinessView(language: language)
                 }
                 essentialLink(
-                    title: language.text("Anti-scam & 110", "防骗与拒绝卡"),
-                    subtitle: language.text("Offline alerts & help", "离线预警与 110 卡"),
+                    title: language.pick(
+                        en: "Anti-scam & 110",
+                        zh: "防骗与拒绝卡",
+                        fr: "Anti-arnaque & 110",
+                        ja: "詐欺対策・110番",
+                        ru: "Защита и 110",
+                        es: "Antiestafas y 110",
+                        ko: "사기 예방·110",
+                        de: "Betrugsschutz & 110"
+                    ),
+                    subtitle: language.pick(
+                        en: "Offline alerts & help",
+                        zh: "离线预警与 110 卡",
+                        fr: "Alertes hors ligne et aide",
+                        ja: "オフライン警告と 110 カード",
+                        ru: "Офлайн-предупреждения и помощь",
+                        es: "Alertas offline y ayuda",
+                        ko: "오프라인 경보 및 110 카드",
+                        de: "Offline-Hinweise & Hilfe"
+                    ),
                     symbol: "shield.lefthalf.filled",
                     id: "lio.tools.essential.antiscam"
                 ) {
                     LioAntiScamGuideView(language: language)
                 }
                 essentialLink(
-                    title: language.text("Tax refund", "离境退税"),
-                    subtitle: language.text("11% (~9% net) tool", "即买即退估算"),
+                    title: language.pick(
+                        en: "Tax refund",
+                        zh: "离境退税",
+                        fr: "Détaxe",
+                        ja: "免税還付",
+                        ru: "Такс-фри",
+                        es: "Reembolso IVA",
+                        ko: "출국 세금 환급",
+                        de: "Steuererstattung"
+                    ),
+                    subtitle: language.pick(
+                        en: "11% (~9% net) tool",
+                        zh: "即买即退估算",
+                        fr: "Estimation 11 % (~9 % net)",
+                        ja: "11%（実質約 9%）試算",
+                        ru: "Расчёт 11% (~9% чистыми)",
+                        es: "Cálculo 11 % (~9 % neto)",
+                        ko: "11%(순 약 9%) 환급 계산",
+                        de: "11 % (~9 % netto) Rechner"
+                    ),
                     symbol: "percent",
                     id: "lio.tools.essential.tax-refund"
                 ) {
@@ -600,7 +717,7 @@ struct LioToolsView: View {
                 }
                 essentialLink(
                     title: LioPowerBank3CCopy.title(language),
-                    subtitle: LioShowCardI18n.text(language, en: "CAAC 3C & Wh check", zh: "国内航班 3C 秒检", fr: "Contrôle 3C & Wh", ja: "3C・Wh 判定", ru: "Проверка 3C и Вт·ч", es: "Revisión 3C y Wh", ko: "3C·Wh 검사"),
+                    subtitle: LioShowCardI18n.text(language, en: "CAAC 3C & Wh check", zh: "国内航班 3C 秒检", fr: "Contrôle 3C & Wh", ja: "3C・Wh 判定", ru: "Проверка 3C и Вт·ч", es: "Revisión 3C y Wh", ko: "3C·Wh 검사", de: "CAAC 3C & Wh prüfen"),
                     symbol: "battery.100percent.bolt",
                     id: "lio.tools.essential.powerbank-3c"
                 ) {
@@ -608,7 +725,7 @@ struct LioToolsView: View {
                 }
                 essentialLink(
                     title: LioExpensePackCopy.title(language),
-                    subtitle: LioShowCardI18n.text(language, en: "In-app order CSV", zh: "站内订单报销 CSV", fr: "CSV commandes app", ja: "アプリ内注文 CSV", ru: "CSV заказов в app", es: "CSV pedidos en app", ko: "앱 내 주문 CSV"),
+                    subtitle: LioShowCardI18n.text(language, en: "In-app order CSV", zh: "站内订单报销 CSV", fr: "CSV commandes app", ja: "アプリ内注文 CSV", ru: "CSV заказов в app", es: "CSV pedidos en app", ko: "앱 내 주문 CSV", de: "In-App-Bestellungen CSV"),
                     symbol: "doc.plaintext",
                     id: "lio.tools.essential.expense-pack"
                 ) {
@@ -751,7 +868,16 @@ struct LioToolUnavailableView: View {
     let language: LioLanguage
 
     var body: some View {
-        Text(language.text("This tool isn’t available in this version.", "这个版本还没有这个工具。"))
+        Text(language.pick(
+            en: "This tool isn’t available in this version.",
+            zh: "这个版本还没有这个工具。",
+            fr: "Cet outil n’est pas disponible dans cette version.",
+            ja: "このツールはこのバージョンでは利用できません。",
+            ru: "Этот инструмент недоступен в данной версии.",
+            es: "Esta herramienta no está disponible en esta versión.",
+            ko: "이 도구는 이 버전에서 사용할 수 없어요.",
+            de: "Dieses Tool ist in dieser Version nicht verfügbar."
+        ))
             .font(.body)
             .foregroundStyle(LioTheme.inkSecondary)
             .multilineTextAlignment(.center)

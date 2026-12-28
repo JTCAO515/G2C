@@ -16,7 +16,8 @@ enum LioPicksSort: String, CaseIterable, Sendable {
                 ja: "おすすめ順",
                 ru: "Умная сортировка",
                 es: "Orden inteligente",
-                ko: "추천순"
+                ko: "추천순",
+                de: "Empfohlen"
             )
         case .name:
             LioTripLocaleCopy.pick(
@@ -27,7 +28,8 @@ enum LioPicksSort: String, CaseIterable, Sendable {
                 ja: "名前順",
                 ru: "По названию",
                 es: "Nombre",
-                ko: "이름순"
+                ko: "이름순",
+                de: "Name"
             )
         }
     }

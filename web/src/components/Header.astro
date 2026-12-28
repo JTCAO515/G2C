@@ -15,7 +15,7 @@ const {
   langOptions = SELECT_LOCALE_ORDER,
 } = Astro.props;
 const anchorBase = homeHref === '/' ? '/' : homeHref;
-const guidePrefix = ['ja', 'ko', 'fr', 'es', 'ru', 'ar'].includes(copy.code) ? `/${copy.code}` : '';
+const guidePrefix = ['ja', 'ko', 'fr', 'es', 'ru', 'de', 'ar'].includes(copy.code) ? `/${copy.code}` : '';
 const toolPrefix = copy.code === 'en' ? '' : `/${copy.code}`;
 const guidesHref = `${guidePrefix}/guides`;
 const toolsHref = `${toolPrefix}/tools`;

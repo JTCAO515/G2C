@@ -17,14 +17,68 @@ enum LioChatHomePose: CaseIterable, Sendable {
     }
 
     /// What Lio says above the picture in this pose.
-    var line: LioTripText {
+    func line(_ language: LioLanguage) -> String {
         switch self {
-        case .hello: .init(en: "Hi, I'm Lio. Where are you headed?", zh: "你好，我是 Lio。这次想去哪儿？")
-        case .eat: .init(en: "Hungry? Tell me the city and what you like.", zh: "饿了吗？告诉我城市和口味。")
-        case .walk: .init(en: "Where to? I'll work out the way.", zh: "要去哪儿？我帮你想怎么走。")
-        case .photo: .init(en: "What would you like to see?", zh: "想去看点什么？")
-        case .night: .init(en: "Which area are you staying in?", zh: "想住在哪一片？")
+        case .hello:
+            language.pick(
+                en: "Hi, I'm Lio. Where are you headed?",
+                zh: "你好，我是 Lio。这次想去哪儿？",
+                fr: "Bonjour, je suis Lio. Où allez-vous ?",
+                ja: "こんにちは、Lio です。どちらへ行かれますか？",
+                ru: "Привет, я Lio. Куда вы направляетесь?",
+                es: "Hola, soy Lio. ¿Adónde vas?",
+                ko: "안녕하세요, Lio예요. 어디로 가시나요?",
+                de: "Hi, ich bin Lio. Wohin geht es?"
+            )
+        case .eat:
+            language.pick(
+                en: "Hungry? Tell me the city and what you like.",
+                zh: "饿了吗？告诉我城市和口味。",
+                fr: "Une petite faim ? Dites-moi la ville et vos envies.",
+                ja: "お腹がすきましたか？都市とお好みの料理を教えてください。",
+                ru: "Проголодались? Назовите город и что вы любите.",
+                es: "¿Tienes hambre? Dime la ciudad y qué te apetece.",
+                ko: "배고프신가요? 도시와 원하시는 음식을 알려주세요.",
+                de: "Hunger? Sag mir die Stadt und worauf du Lust hast."
+            )
+        case .walk:
+            language.pick(
+                en: "Where to? I'll work out the way.",
+                zh: "要去哪儿？我帮你想怎么走。",
+                fr: "Où allez-vous ? Je calcule l’itinéraire.",
+                ja: "どこへ向かいますか？行き方を調べます。",
+                ru: "Куда едем? Я подскажу маршрут.",
+                es: "¿Adónde vas? Te ayudo con la ruta.",
+                ko: "어디로 가시나요? 가는 길을 찾아드릴게요.",
+                de: "Wohin soll es gehen? Ich finde den Weg."
+            )
+        case .photo:
+            language.pick(
+                en: "What would you like to see?",
+                zh: "想去看点什么？",
+                fr: "Qu’aimeriez-vous voir ?",
+                ja: "何を見てみたいですか？",
+                ru: "Что вы хотите посмотреть?",
+                es: "¿Qué te gustaría ver?",
+                ko: "무엇을 보고 싶으신가요?",
+                de: "Was möchtest du sehen?"
+            )
+        case .night:
+            language.pick(
+                en: "Which area are you staying in?",
+                zh: "想住在哪一片？",
+                fr: "Dans quel quartier séjournez-vous ?",
+                ja: "どのエリアに泊まる予定ですか？",
+                ru: "В каком районе вы останавливаетесь?",
+                es: "¿En qué zona te alojas?",
+                ko: "어느 지역에 머무실 예정인가요?",
+                de: "In welchem Viertel übernachtest du?"
+            )
         }
+    }
+
+    var line: LioTripText {
+        .init(en: line(.english), zh: line(.chinese))
     }
 }
 
@@ -45,7 +99,7 @@ struct LioChatHomeLion: View {
 
     var body: some View {
         VStack(spacing: LioTheme.Spacing.sm) {
-            Text(pose.line.text(language))
+            Text(pose.line(language))
                 .lioTypeface(.secondary)
                 .foregroundStyle(LioTheme.ink)
                 .multilineTextAlignment(.center)
@@ -118,7 +172,16 @@ struct LioIdeaLine: View {
         }
         .buttonStyle(.lioHapticPressableCard)
         .accessibilityLabel(idea.title.text(language) + ", " + hook)
-        .accessibilityHint(language.text("Adds to your draft.", "填入草稿。"))
+        .accessibilityHint(language.pick(
+            en: "Adds to your draft.",
+            zh: "填入草稿。",
+            fr: "Ajoute à votre brouillon.",
+            ja: "下書きに入力します。",
+            ru: "Добавляет в черновик.",
+            es: "Se añade a tu borrador.",
+            ko: "입력창에 채워집니다.",
+            de: "Wird in deinen Entwurf eingefügt."
+        ))
         .accessibilityIdentifier("lio.chat-home." + idea.id)
     }
 }

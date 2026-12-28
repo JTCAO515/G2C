@@ -375,7 +375,8 @@ enum LioStayHotelSafetyCopy {
             ja: "前回保存",
             ru: "Ранее сохранённый",
             es: "Último guardado",
-            ko: "이전 저장"
+            ko: "이전 저장",
+            de: "Zuletzt gespeichert"
         )
     }
 
@@ -388,7 +389,8 @@ enum LioStayHotelSafetyCopy {
             ja: "ホテルを選び直す",
             ru: "Выбрать отель",
             es: "Elegir hotel",
-            ko: "호텔 다시 선택"
+            ko: "호텔 다시 선택",
+            de: "Hotel wählen"
         )
     }
 
@@ -401,7 +403,8 @@ enum LioStayHotelSafetyCopy {
             ja: "今回の宿泊先に確定",
             ru: "Подтвердить для этой поездки",
             es: "Confirmar para esta estancia",
-            ko: "이번 숙소로 확정"
+            ko: "이번 숙소로 확정",
+            de: "Für diesen Aufenthalt bestätigen"
         )
     }
 
@@ -423,7 +426,8 @@ enum LioStayHotelSafetyCopy {
                     ja: "前回保存した「\(hotelName)」は\(savedCity)にあり、現在の滞在先は\(currentCity)です。運転手カードや配車に使う前に\(currentCity)のホテルを選び直してください。",
                     ru: "Ранее сохранённый отель «\(hotelName)» находится в городе \(savedCity), а сейчас вы в городе \(currentCity). Выберите отель в городе \(currentCity) перед показом водителю или вызовом такси.",
                     es: "El último hotel guardado «\(hotelName)» está en \(savedCity), pero ahora estás en \(currentCity). Elige tu hotel en \(currentCity) antes de mostrar la tarjeta al conductor o pedir un coche.",
-                    ko: "이전에 저장한 ‘\(hotelName)’은(는) \(savedCity)에 있으며 현재 일정은 \(currentCity)입니다. 기사님 카드나 택시 호출에 사용하기 전에 \(currentCity) 호텔을 다시 선택해 주세요."
+                    ko: "이전에 저장한 ‘\(hotelName)’은(는) \(savedCity)에 있으며 현재 일정은 \(currentCity)입니다. 기사님 카드나 택시 호출에 사용하기 전에 \(currentCity) 호텔을 다시 선택해 주세요.",
+                    de: "Dein zuletzt gespeichertes Hotel „\(hotelName)“ liegt in \(savedCity), du bist aber in \(currentCity). Wähle dein Hotel in \(currentCity), bevor du eine Fahrerkarte zeigst oder ein Taxi buchst."
                 )
             }
             return LioTripLocaleCopy.pick(
@@ -434,7 +438,8 @@ enum LioStayHotelSafetyCopy {
                 ja: "前回保存した「\(hotelName)」は別の都市のホテルです。運転手カードや配車に使う前に現在の都市のホテルを選び直してください。",
                 ru: "Ранее сохранённый отель «\(hotelName)» относится к другому городу. Выберите текущий отель перед показом водителю или вызовом такси.",
                 es: "El último hotel guardado «\(hotelName)» pertenece a otra ciudad. Elige tu hotel actual antes de mostrar la tarjeta al conductor o pedir un coche.",
-                ko: "이전에 저장한 ‘\(hotelName)’은(는) 다른 도시의 호텔입니다. 기사님 카드나 택시 호출 전에 현재 도시의 호텔을 다시 선택해 주세요."
+                ko: "이전에 저장한 ‘\(hotelName)’은(는) 다른 도시의 호텔입니다. 기사님 카드나 택시 호출 전에 현재 도시의 호텔을 다시 선택해 주세요.",
+                de: "Dein zuletzt gespeichertes Hotel „\(hotelName)“ liegt in einer anderen Stadt. Wähle dein aktuelles Hotel, bevor du eine Fahrerkarte zeigst oder ein Taxi buchst."
             )
         case .differentJourney:
             return LioTripLocaleCopy.pick(
@@ -445,7 +450,8 @@ enum LioStayHotelSafetyCopy {
                 ja: "前回保存した「\(hotelName)」は別の旅行の記録です。運転手カードや配車に使う前に、今回の宿泊先を確認または選び直してください。",
                 ru: "Ранее сохранённый отель «\(hotelName)» относится к другой поездке. Подтвердите или выберите отель для этой поездки перед использованием.",
                 es: "El último hotel guardado «\(hotelName)» pertenece a otro viaje. Confirma o elige tu hotel para este viaje antes de usarlo.",
-                ko: "이전에 저장한 ‘\(hotelName)’은(는) 다른 여행의 기록입니다. 사용하기 전에 이번 여행의 호텔을 확인하거나 다시 선택해 주세요."
+                ko: "이전에 저장한 ‘\(hotelName)’은(는) 다른 여행의 기록입니다. 사용하기 전에 이번 여행의 호텔을 확인하거나 다시 선택해 주세요.",
+                de: "Dein zuletzt gespeichertes Hotel „\(hotelName)“ stammt aus einer anderen Reise. Bestätige oder wähle dein Hotel für diese Reise, bevor du es für Fahrten oder Fahrerkarten nutzt."
             )
         case .outsideStayDates:
             return LioTripLocaleCopy.pick(
@@ -456,7 +462,8 @@ enum LioStayHotelSafetyCopy {
                 ja: "前回保存した「\(hotelName)」は本日の宿泊日程と一致しません。運転手カードや配車に使う前に、本日のホテルを確認または選び直してください。",
                 ru: "Ранее сохранённый отель «\(hotelName)» не совпадает с датами проживания на сегодня. Подтвердите или выберите сегодняшний отель перед использованием.",
                 es: "El último hotel guardado «\(hotelName)» no coincide con las fechas de hoy. Confirma o elige el hotel de hoy antes de usarlo.",
-                ko: "이전에 저장한 ‘\(hotelName)’은(는) 오늘 숙박 일정과 일치하지 않습니다. 사용하기 전에 오늘 머무는 호텔을 확인하거나 다시 선택해 주세요."
+                ko: "이전에 저장한 ‘\(hotelName)’은(는) 오늘 숙박 일정과 일치하지 않습니다. 사용하기 전에 오늘 머무는 호텔을 확인하거나 다시 선택해 주세요.",
+                de: "Dein zuletzt gespeichertes Hotel „\(hotelName)“ passt nicht zu den heutigen Reisedaten. Bestätige oder wähle dein heutiges Hotel, bevor du eine Fahrerkarte zeigst oder ein Taxi buchst."
             )
         case .unconfirmedBinding:
             return LioTripLocaleCopy.pick(
@@ -467,7 +474,8 @@ enum LioStayHotelSafetyCopy {
                 ja: "前回保存した「\(hotelName)」は現在の旅行・都市への紐づけが未確認です。運転手カードや配車に使う前に確認または選び直してください。",
                 ru: "Ранее сохранённый отель «\(hotelName)» ещё не подтверждён для этой поездки и города. Подтвердите или выберите отель перед использованием.",
                 es: "El último hotel guardado «\(hotelName)» aún no está confirmado para este viaje y ciudad. Confirma o elige tu hotel antes de usarlo.",
-                ko: "이전에 저장한 ‘\(hotelName)’은(는) 현재 여행 및 도시와의 연결이 아직 확인되지 않았습니다. 사용하기 전에 확인하거나 다시 선택해 주세요."
+                ko: "이전에 저장한 ‘\(hotelName)’은(는) 현재 여행 및 도시와의 연결이 아직 확인되지 않았습니다. 사용하기 전에 확인하거나 다시 선택해 주세요.",
+                de: "Dein zuletzt gespeichertes Hotel „\(hotelName)“ ist für diese Reise und Stadt noch nicht bestätigt. Bestätige oder wähle dein Hotel, bevor du eine Fahrerkarte zeigst oder ein Taxi buchst."
             )
         }
     }
@@ -907,7 +915,8 @@ enum LioTripTransitSafetyCopy {
                 ja: "往路・到着",
                 ru: "Прибытие",
                 es: "Llegada",
-                ko: "입국편"
+                ko: "입국편",
+                de: "Anreise"
             )
         case .intercity:
             LioTripLocaleCopy.pick(
@@ -918,7 +927,8 @@ enum LioTripTransitSafetyCopy {
                 ja: "都市間移動",
                 ru: "Межгород",
                 es: "Interurbano",
-                ko: "도시간 이동"
+                ko: "도시간 이동",
+                de: "Fernverkehr"
             )
         case .departure:
             LioTripLocaleCopy.pick(
@@ -929,7 +939,8 @@ enum LioTripTransitSafetyCopy {
                 ja: "復路・出国",
                 ru: "Вылет обратно",
                 es: "Salida",
-                ko: "출국편"
+                ko: "출국편",
+                de: "Rückreise"
             )
         }
     }
@@ -943,7 +954,8 @@ enum LioTripTransitSafetyCopy {
             ja: "帰国便・列車は未確認",
             ru: "Обратный рейс требует подтверждения",
             es: "Vuelo o tren de regreso por confirmar",
-            ko: "귀국편 확인 필요"
+            ko: "귀국편 확인 필요",
+            de: "Rückflug/-zug noch offen"
         )
     }
 
@@ -956,7 +968,8 @@ enum LioTripTransitSafetyCopy {
             ja: "帰国便・列車がまだ登録されていません。予約控えをご確認ください。往路の便名や列車番号は流用しません。",
             ru: "Обратный рейс или поезд ещё не сохранён. Проверьте бронирование; номер рейса прибытия здесь не подставляется.",
             es: "Aún no hay ningún vuelo o tren de salida guardado. Comprueba tu reserva; aquí no se reutiliza el número del viaje de llegada.",
-            ko: "출국편 항공편 또는 열차가 아직 저장되지 않았습니다. 예약 확인서를 확인해 주세요. 입국편 번호는 이곳에 재사용하지 않습니다."
+            ko: "출국편 항공편 또는 열차가 아직 저장되지 않았습니다. 예약 확인서를 확인해 주세요. 입국편 번호는 이곳에 재사용하지 않습니다.",
+            de: "Noch kein Rückflug oder Rückzug gespeichert. Prüfe deine Buchungsbestätigung; deine Hinflugnummer wird hier nicht übernommen."
         )
     }
 }
@@ -1027,7 +1040,8 @@ enum LioTripEndCopy {
             ja: "この旅行を終了しますか？",
             ru: "Завершить эту поездку?",
             es: "¿Finalizar este viaje?",
-            ko: "이 여행을 종료할까요?"
+            ko: "이 여행을 종료할까요?",
+            de: "Diese Reise beenden?"
         )
     }
 
@@ -1041,7 +1055,8 @@ enum LioTripEndCopy {
                 ja: "この端末の日程・都市・チェックのみを消去するか、アカウントのクラウド旅行を終了（閲覧専用の履歴へ移動）するか選んでください。保存済みの旅程とツール内のデータは残ります。",
                 ru: "Выберите: очистить только даты, город и отметки на этом телефоне или завершить облачную поездку в аккаунте (она станет доступной только для просмотра в истории). Сохранённые планы и данные инструментов останутся.",
                 es: "Elige si solo quieres borrar las fechas, la ciudad y las marcas en este teléfono, o finalizar el viaje en la nube de esta cuenta (pasará a historial de solo lectura). Tus planes guardados y herramientas se conservan.",
-                ko: "이 기기의 날짜·도시·체크만 지울지, 계정의 클라우드 여행을 종료(읽기 전용 지난 여행으로 보관)할지 선택하세요. 저장된 일정과 도구 데이터는 유지됩니다."
+                ko: "이 기기의 날짜·도시·체크만 지울지, 계정의 클라우드 여행을 종료(읽기 전용 지난 여행으로 보관)할지 선택하세요. 저장된 일정과 도구 데이터는 유지됩니다.",
+                de: "Wähle, ob du nur Daten, Stadt und Häkchen auf diesem iPhone löschst oder die Cloud-Reise in diesem Konto beendest (sie wird als schreibgeschützter Rückblick archiviert). Gespeicherte Pläne und Tooldaten bleiben erhalten."
             )
         }
         return LioTripLocaleCopy.pick(
@@ -1052,7 +1067,8 @@ enum LioTripEndCopy {
             ja: "この端末上の日程・都市・チェックのみを消去します。保存済みの旅程とツール内のデータは残ります。",
             ru: "Это очистит только даты, город и отметки на этом телефоне. Сохранённые планы и данные в инструментах останутся.",
             es: "Esto borra solo las fechas, la ciudad y las marcas en este teléfono. Los planes guardados y tus herramientas se conservan.",
-            ko: "이 기기의 여행 날짜, 도시, 체크 표시만 지워집니다. 저장된 일정과 도구 안의 내용은 그대로 유지됩니다."
+            ko: "이 기기의 여행 날짜, 도시, 체크 표시만 지워집니다. 저장된 일정과 도구 안의 내용은 그대로 유지됩니다.",
+            de: "Dadurch werden nur Reisedaten, Stadt und Häkchen auf diesem iPhone gelöscht. Gespeicherte Pläne und Inhalte in den Tools bleiben erhalten."
         )
     }
 
@@ -1065,7 +1081,8 @@ enum LioTripEndCopy {
             ja: "この端末の進捗のみ消去",
             ru: "Очистить только на этом телефоне",
             es: "Borrar solo en este teléfono",
-            ko: "이 기기 진행 상태만 지우기"
+            ko: "이 기기 진행 상태만 지우기",
+            de: "Nur Fortschritt auf diesem iPhone löschen"
         )
     }
 
@@ -1078,7 +1095,8 @@ enum LioTripEndCopy {
             ja: "クラウド旅行を終了（閲覧専用）",
             ru: "Завершить облачную поездку (только просмотр)",
             es: "Finalizar viaje en la nube (solo lectura)",
-            ko: "클라우드 여행 종료 (읽기 전용)"
+            ko: "클라우드 여행 종료 (읽기 전용)",
+            de: "Cloud-Reise beenden (nur Ansicht)"
         )
     }
 
@@ -1091,7 +1109,8 @@ enum LioTripEndCopy {
             ja: "キャンセル",
             ru: "Отмена",
             es: "Cancelar",
-            ko: "취소"
+            ko: "취소",
+            de: "Abbrechen"
         )
     }
 
@@ -1104,7 +1123,8 @@ enum LioTripEndCopy {
             ja: "クラウド旅行を終了できませんでした",
             ru: "Не удалось завершить облачную поездку",
             es: "No se pudo finalizar el viaje en la nube",
-            ko: "클라우드 여행을 종료하지 못했습니다"
+            ko: "클라우드 여행을 종료하지 못했습니다",
+            de: "Cloud-Reise konnte nicht beendet werden"
         )
     }
 
@@ -1123,7 +1143,8 @@ enum LioTripEndCopy {
                     ja: "サーバーが混雑しています。旅行はそのまま残っています。しばらくしてから再試行してください。",
                     ru: "Сервер сейчас занят. Ваша поездка осталась активной, ничего не удалено. Попробуйте позже.",
                     es: "El servidor está ocupado ahora. Tu viaje sigue activo y no se borró nada. Inténtalo de nuevo pronto.",
-                    ko: "서버가 혼잡합니다. 여행 상태는 그대로 유지되었으며 아무것도 지워지지 않았습니다. 잠시 후 다시 시도해 주세요."
+                    ko: "서버가 혼잡합니다. 여행 상태는 그대로 유지되었으며 아무것도 지워지지 않았습니다. 잠시 후 다시 시도해 주세요.",
+                    de: "Der Server ist gerade ausgelastet. Deine Reise bleibt aktiv und nichts wurde gelöscht. Versuche es gleich noch einmal."
                 )
             default:
                 return LioTripLocaleCopy.pick(
@@ -1134,7 +1155,8 @@ enum LioTripEndCopy {
                     ja: "終了処理の前にクラウド旅行が更新されました。現在の状態は保持されています。更新後に再試行してください。",
                     ru: "Облачная поездка изменилась до завершения. Текущее состояние сохранено — обновите и повторите попытку.",
                     es: "Tu viaje en la nube cambió antes de finalizarlo. Se conservó el estado actual; actualiza e inténtalo otra vez.",
-                    ko: "종료하기 전에 클라우드 여행 상태가 변경되었습니다. 현재 상태는 유지되었으니 새로고침 후 다시 시도해 주세요."
+                    ko: "종료하기 전에 클라우드 여행 상태가 변경되었습니다. 현재 상태는 유지되었으니 새로고침 후 다시 시도해 주세요.",
+                    de: "Deine Cloud-Reise wurde geändert, bevor sie beendet werden konnte. Der aktuelle Stand blieb erhalten – lade neu und versuche es erneut."
                 )
             }
         case .failed(let failure):
@@ -1148,7 +1170,8 @@ enum LioTripEndCopy {
                     ja: "クラウド旅行を終了するには再ログイン確認が必要です。現在の旅行状態は保持されています。",
                     ru: "Для завершения облачной поездки требуется повторный вход. Текущее состояние поездки сохранено.",
                     es: "Se necesita verificar el inicio de sesión para finalizar el viaje en la nube. Se conservó tu viaje actual.",
-                    ko: "클라우드 여행을 종료하려면 다시 로그인해야 합니다. 현재 여행 상태는 유지되었습니다."
+                    ko: "클라우드 여행을 종료하려면 다시 로그인해야 합니다. 현재 여행 상태는 유지되었습니다.",
+                    de: "Zum Beenden der Cloud-Reise ist eine erneute Anmeldung erforderlich. Dein aktueller Reisestand blieb erhalten."
                 )
             case .busy:
                 return LioTripLocaleCopy.pick(
@@ -1159,7 +1182,8 @@ enum LioTripEndCopy {
                     ja: "サービスが一時的に混雑しています。旅行はそのまま残っています。少し待ってから再試行してください。",
                     ru: "Сервис временно занят. Ваша поездка осталась активной, ничего не удалено. Попробуйте чуть позже.",
                     es: "El servicio está ocupado temporalmente. Tu viaje sigue activo y no se borró nada. Inténtalo en un momento.",
-                    ko: "서비스가 일시적으로 혼잡합니다. 여행 상태는 그대로 유지되었습니다. 잠시 후 다시 시도해 주세요."
+                    ko: "서비스가 일시적으로 혼잡합니다. 여행 상태는 그대로 유지되었습니다. 잠시 후 다시 시도해 주세요.",
+                    de: "Der Dienst ist vorübergehend ausgelastet. Deine Reise bleibt aktiv und nichts wurde gelöscht. Bitte versuche es gleich erneut."
                 )
             default:
                 return LioTripLocaleCopy.pick(
@@ -1170,7 +1194,8 @@ enum LioTripEndCopy {
                     ja: "サーバーに接続できずクラウド旅行を終了できませんでした。現在の旅行と端末の進捗は保持されています。",
                     ru: "Не удалось связаться с сервером для завершения поездки. Текущая поездка и локальный прогресс сохранены.",
                     es: "No se pudo conectar con el servidor para finalizar tu viaje en la nube. Se conservaron tu viaje y el progreso local.",
-                    ko: "서버에 연결하지 못해 클라우드 여행을 종료할 수 없었습니다. 현재 여행과 기기 진행 상태는 그대로 유지되었습니다."
+                    ko: "서버에 연결하지 못해 클라우드 여행을 종료할 수 없었습니다. 현재 여행과 기기 진행 상태는 그대로 유지되었습니다.",
+                    de: "Der Server war zum Beenden der Cloud-Reise nicht erreichbar. Deine Reise und dein lokaler Fortschritt blieben erhalten."
                 )
             }
         }
@@ -1185,7 +1210,8 @@ enum LioTripEndCopy {
             ja: "終了した旅行",
             ru: "Завершённые поездки",
             es: "Viajes finalizados",
-            ko: "종료된 여행 목록"
+            ko: "종료된 여행 목록",
+            de: "Vergangene Reisen"
         )
     }
 
@@ -1204,7 +1230,8 @@ enum LioTripEndCopy {
             ja: "このアカウントで終了したクラウド旅行は、閲覧専用としてここに表示されます。",
             ru: "Завершённые облачные поездки этого аккаунта появятся здесь для просмотра.",
             es: "Los viajes en la nube finalizados de esta cuenta aparecerán aquí en modo solo lectura.",
-            ko: "이 계정에서 종료한 클라우드 여행이 읽기 전용으로 이곳에 표시됩니다."
+            ko: "이 계정에서 종료한 클라우드 여행이 읽기 전용으로 이곳에 표시됩니다.",
+            de: "Beendete Cloud-Reisen dieses Kontos erscheinen hier zur schreibgeschützten Ansicht."
         )
     }
 
@@ -1219,7 +1246,8 @@ enum LioTripEndCopy {
             ja: "\(formatted) に終了",
             ru: "Завершено \(formatted)",
             es: "Finalizado el \(formatted)",
-            ko: "\(formatted) 종료"
+            ko: "\(formatted) 종료",
+            de: "Beendet am \(formatted)"
         )
     }
 }

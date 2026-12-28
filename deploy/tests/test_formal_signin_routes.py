@@ -168,11 +168,11 @@ def test_nonce_and_email_challenge_shapes(world):
                dict(version='ACCOUNT-email-challenge.1',email='Ünïcode@Example.com',language='zh'))
     assert email.status_code==202 and email.json()['challenge_id']==CHALLENGE
     assert ('email','Ünïcode@Example.com','zh') in world.core.calls
-    for lang in ('en','zh','fr','ja','ru','es','ko'):
+    for lang in ('en','zh','fr','ja','ru','es','ko','de'):
         res=post(world.api,'/v2/account-email-challenges',
                  dict(version='ACCOUNT-email-challenge.1',email='traveller@example.com',language=lang))
         assert res.status_code==202 and ('email','traveller@example.com',lang) in world.core.calls
-    for raw_lang,expected_lang in (('zh-Hans','zh'),('fr-FR','fr'),('ja-JP','ja'),('de','en'),('pt-BR','en'),('zh-Hant','en')):
+    for raw_lang,expected_lang in (('zh-Hans','zh'),('fr-FR','fr'),('ja-JP','ja'),('de-DE','de'),('pt-BR','en'),('zh-Hant','en'),('ar','en')):
         res=post(world.api,'/v2/account-email-challenges',
                  dict(version='ACCOUNT-email-challenge.1',email='fallback@example.com',language=raw_lang))
         assert res.status_code==202 and world.core.calls[-1]==('email','fallback@example.com',expected_lang)

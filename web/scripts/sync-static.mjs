@@ -41,7 +41,7 @@ const GUIDE_SLUGS = [
   'china-emergency-numbers-embassies',
 ];
 
-const GUIDE_PREFIXES = ['', 'ja/', 'ko/', 'fr/', 'es/', 'ru/', 'ar/'];
+const GUIDE_PREFIXES = ['', 'ja/', 'ko/', 'fr/', 'es/', 'ru/', 'de/', 'ar/'];
 const TOOL_PREFIXES = ['', 'zh/', 'ja/', 'ko/', 'fr/', 'es/', 'ru/', 'de/', 'ar/'];
 const TOOL_SLUGS = [
   'visa-free-checker',
@@ -78,6 +78,7 @@ const MIRRORED_FILES = [
   'fr/index.html',
   'es/index.html',
   'ru/index.html',
+  'de/index.html',
   'ar/index.html',
   'concierge/index.html',
   'methodology/index.html',

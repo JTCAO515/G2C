@@ -161,8 +161,8 @@ struct PrivacySummaryTests {
             canDeleteMemory: true,
             canDeleteAccount: true
         )
-        let fiveNew: [ShellLanguage] = [.french, .japanese, .russian, .spanish, .korean]
-        for language in fiveNew {
+        let sixNew: [ShellLanguage] = [.french, .japanese, .russian, .spanish, .korean, .german]
+        for language in sixNew {
             let choices = try #require(
                 PrivacySummary.paragraphs(language, lioPaths: paths).first { $0.id == "choices" }?.text
             )

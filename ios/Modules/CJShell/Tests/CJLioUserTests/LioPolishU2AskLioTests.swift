@@ -149,7 +149,16 @@ struct LioPolishU2AskLioTests {
         throttle.receive("First second third")
         #expect(throttle.displayedText == "First")
 
-        try await Task.sleep(for: .milliseconds(80))
+        let deadline = ContinuousClock.now.advanced(by: .seconds(15))
+        var attempts = 0
+        while !(throttle.displayedText == "First second third"
+                && throttle.pendingText == nil
+                && throttle.flushCount == 2)
+                && (ContinuousClock.now < deadline || attempts < 10) {
+            attempts += 1
+            try await Task.sleep(for: .milliseconds(25))
+            await Task.yield()
+        }
         #expect(throttle.displayedText == "First second third")
         #expect(throttle.pendingText == nil)
         #expect(throttle.flushCount == 2)

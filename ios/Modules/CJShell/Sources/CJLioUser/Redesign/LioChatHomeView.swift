@@ -182,7 +182,16 @@ struct LioChatHomeView: View {
             reminderScope: trip.tools.reminders?.scope ?? LioAttractionReminderScope(account: nil),
             business: trip.tools.business, routableTools: routableTools))
         let city = profile?.cityID.flatMap(LioMetroCity.named)
-        let label = city?.name(in: language) ?? checklist.plan?.title ?? language.text("Your China trip", "这趟中国之行")
+        let label = city?.name(in: language) ?? checklist.plan?.title ?? language.pick(
+            en: "Your China trip",
+            zh: "这趟中国之行",
+            fr: "Votre voyage en Chine",
+            ja: "中国旅行",
+            ru: "Ваша поездка в Китай",
+            es: "Tu viaje a China",
+            ko: "중국 여행",
+            de: "Deine Chinareise"
+        )
         let banner = LioStageBannerCopy.resolve(
             hasRestoredHistory: hasRestoredHistory,
             checklist: checklist,
@@ -223,12 +232,12 @@ struct LioChatHomeView: View {
     }
 
     private func shortcutTile(_ shortcut: Shortcut) -> some View {
-        let label = shortcut.label.text(language)
+        let label = shortcut.label(language)
         let selected = pose == shortcut.pose
         return Button {
             pose = shortcut.pose
             hops += 1
-            useDraft(shortcut.prefix.text(language))
+            useDraft(shortcut.prefix(language))
         } label: {
             VStack(spacing: LioTheme.Spacing.xxs) {
                 shortcutFigure(shortcut)
@@ -252,8 +261,16 @@ struct LioChatHomeView: View {
         }
         .buttonStyle(.lioHapticPressableCard)
         .accessibilityLabel(label)
-        .accessibilityHint(language.text("Adds a starter. Finish your question, then send it.",
-                                         "填入开头，补充问题后自行发送。"))
+        .accessibilityHint(language.pick(
+            en: "Adds a starter. Finish your question, then send it.",
+            zh: "填入开头，补充问题后自行发送。",
+            fr: "Ajoute un début de phrase. Complétez votre question puis envoyez-la.",
+            ja: "質問の書き出しを入力します。続きを入力して送信してください。",
+            ru: "Подставляет начало фразы. Допишите вопрос и отправьте.",
+            es: "Añade un inicio de pregunta. Complétala y envíala.",
+            ko: "질문 시작 문구를 채워줘요. 내용을 이어서 보낼 수 있어요.",
+            de: "Fügt einen Satzanfang ein. Ergänze deine Frage und sende sie ab."
+        ))
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityIdentifier("lio.example.\(shortcut.rawValue)")
     }
@@ -288,21 +305,21 @@ struct LioChatHomeView: View {
             }
         }
 
-        var label: LioTripText {
+        func label(_ language: LioLanguage) -> String {
             switch self {
-            case .eat: .init(en: "Eat", zh: "美食")
-            case .go: .init(en: "Go", zh: "出行")
-            case .see: .init(en: "See", zh: "游览")
-            case .stay: .init(en: "Stay", zh: "住宿")
+            case .eat: language.pick(en: "Eat", zh: "美食", fr: "Repas", ja: "グルメ", ru: "Еда", es: "Comer", ko: "맛집", de: "Essen")
+            case .go: language.pick(en: "Go", zh: "出行", fr: "Trajet", ja: "移動", ru: "Дорога", es: "Moverse", ko: "이동", de: "Unterwegs")
+            case .see: language.pick(en: "See", zh: "游览", fr: "Visiter", ja: "観光", ru: "Места", es: "Visitar", ko: "관광", de: "Sehen")
+            case .stay: language.pick(en: "Stay", zh: "住宿", fr: "Hôtel", ja: "宿泊", ru: "Отель", es: "Dormir", ko: "숙소", de: "Wohnen")
             }
         }
 
-        var prefix: LioTripText {
+        func prefix(_ language: LioLanguage) -> String {
             switch self {
-            case .eat: .init(en: "Food: ", zh: "美食：")
-            case .go: .init(en: "Getting around: ", zh: "出行：")
-            case .see: .init(en: "Sights: ", zh: "景点：")
-            case .stay: .init(en: "Where to stay: ", zh: "住宿：")
+            case .eat: language.pick(en: "Food: ", zh: "美食：", fr: "Repas : ", ja: "グルメ：", ru: "Еда: ", es: "Comida: ", ko: "맛집: ", de: "Essen: ")
+            case .go: language.pick(en: "Getting around: ", zh: "出行：", fr: "Se déplacer : ", ja: "移動：", ru: "Как добраться: ", es: "Cómo moverse: ", ko: "이동: ", de: "Unterwegs: ")
+            case .see: language.pick(en: "Sights: ", zh: "景点：", fr: "Visites : ", ja: "観光：", ru: "Достопримечательности: ", es: "Lugares: ", ko: "명소: ", de: "Sehenswertes: ")
+            case .stay: language.pick(en: "Where to stay: ", zh: "住宿：", fr: "Où séjourner : ", ja: "宿泊：", ru: "Где остановиться: ", es: "Dónde alojarse: ", ko: "숙소: ", de: "Unterkunft: ")
             }
         }
     }

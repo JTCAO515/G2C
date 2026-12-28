@@ -85,6 +85,7 @@ FALLBACK_REVIEW_STATUS = {
     'ru': 'ai_draft',
     'es': 'ai_draft',
     'ko': 'ai_draft',
+    'de': 'ai_draft',
 }
 CONSERVATIVE_I18N = {
     'fr': 'Je ne peux pas vous donner de réponse fiable pour le moment. Essayez de reformuler la question ou '
@@ -95,6 +96,8 @@ CONSERVATIVE_I18N = {
     'es': 'No puedo darte una respuesta fiable en este momento. Intenta plantearlo de otra manera o dime qué '
           'paso quieres resolver primero.',
     'ko': '지금은 이 질문에 신뢰할 수 있는 답변을 드릴 수 없습니다. 다른 표현으로 다시 묻거나 먼저 해결하고 싶은 단계를 알려 주세요.',
+    'de': 'Dazu kann ich gerade keine verlässliche Antwort geben. Formulieren Sie die Frage anders oder nennen '
+          'Sie den Schritt, den Sie zuerst lösen möchten.',
 }
 TRIMMED_NOTE_I18N = {
     'fr': 'J’ai omis certains détails que je n’ai pas pu vérifier.',
@@ -102,6 +105,7 @@ TRIMMED_NOTE_I18N = {
     'ru': 'Я опустил некоторые детали, которые не удалось подтвердить.',
     'es': 'Omití algunos detalles que no pude confirmar.',
     'ko': '확인할 수 없는 일부 세부 정보는 생략했습니다.',
+    'de': 'Einige nicht bestätigte Details habe ich weggelassen.',
 }
 ASK_LEAD_I18N = {
     'fr': 'Je ne peux pas vous donner de réponse fiable pour le moment. Le plus simple est de demander au personnel '
@@ -114,6 +118,8 @@ ASK_LEAD_I18N = {
           'di el lugar o lo que necesitas; unas palabras sencillas, gestos o señalar funcionan.',
     'ko': '지금은 이 질문에 신뢰할 수 있는 답변을 드릴 수 없습니다. 가까운 직원이나 주변 사람에게 직접 물어보는 것이 가장 좋습니다. '
           '가려는 곳이나 필요한 것을 말하면 간단한 단어, 몸짓, 가리키기로도 충분합니다.',
+    'de': 'Dazu kann ich gerade keine verlässliche Antwort geben. Am besten fragen Sie das Personal oder jemanden '
+          'in der Nähe: Nennen Sie den Ort oder Ihr Anliegen; einfache Worte, Gesten oder Zeigen helfen weiter.',
 }
 OFFICIAL_LEAD_I18N = {
     'fr': 'Je ne peux pas vous donner de réponse fiable pour le moment. Veuillez consulter la source officielle :',
@@ -121,6 +127,7 @@ OFFICIAL_LEAD_I18N = {
     'ru': 'Сейчас я не могу дать надёжный ответ на этот вопрос. Пожалуйста, проверьте официальный канал:',
     'es': 'No puedo darte una respuesta fiable en este momento. Por favor, consulta el canal oficial:',
     'ko': '지금은 이 질문에 신뢰할 수 있는 답변을 드릴 수 없습니다. 공식 채널을 확인해 주세요:',
+    'de': 'Dazu kann ich gerade keine verlässliche Antwort geben. Bitte prüfen Sie den offiziellen Kanal:',
 }
 CARD_GLOSS_I18N = {
     'fr': 'Montrez ceci au personnel ou à quelqu’un à proximité. Le texte en chinois demande de l’aide pour votre question.',
@@ -128,6 +135,7 @@ CARD_GLOSS_I18N = {
     'ru': 'Покажите это сотрудникам или людям рядом. Текст на китайском просит помочь с вашим вопросом.',
     'es': 'Muestra esto al personal o a alguien cercano. Pide en chino ayuda con tu pregunta.',
     'ko': '이 내용을 직원이나 주변 사람에게 보여 주세요. 질문에 대해 중국어로 도움을 요청하는 안내입니다.',
+    'de': 'Zeigen Sie diese Karte dem Personal oder jemandem in der Nähe. Der chinesische Text bittet um Hilfe bei Ihrer Frage.',
 }
 
 

@@ -98,38 +98,150 @@ struct LioFlightyTransitModel: Equatable, Sendable {
     func statusLabel(_ language: LioLanguage) -> String {
         switch status {
         case .scheduled:
-            language.text("Scheduled", "待出发")
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Scheduled",
+                zh: "待出发",
+                fr: "Prévu",
+                ja: "出発前",
+                ru: "По расписанию",
+                es: "Programado",
+                ko: "출발 예정",
+                de: "Geplant"
+            )
         case .boarding:
-            language.text("Boarding", "登机/检票中")
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Boarding",
+                zh: "登机/检票中",
+                fr: "Embarquement",
+                ja: "搭乗・改札中",
+                ru: "Посадка",
+                es: "Embarque",
+                ko: "탑승/개찰 중",
+                de: "Boarding"
+            )
         case .inTransit:
-            language.text("En route", "行程中")
+            LioTripLocaleCopy.pick(
+                language,
+                en: "En route",
+                zh: "行程中",
+                fr: "En route",
+                ja: "移動中",
+                ru: "В пути",
+                es: "En camino",
+                ko: "이동 중",
+                de: "Unterwegs"
+            )
         case .delayed(let minutes):
-            language.text("Delayed \(max(0, minutes))m", "延误 \(max(0, minutes)) 分钟")
+            {
+                let mins = max(0, minutes)
+                return LioTripLocaleCopy.pick(
+                    language,
+                    en: "Delayed \(mins)m",
+                    zh: "延误 \(mins) 分钟",
+                    fr: "Retard \(mins) min",
+                    ja: "\(mins)分遅延",
+                    ru: "Задержка \(mins) мин",
+                    es: "Retraso \(mins) min",
+                    ko: "\(mins)분 지연",
+                    de: "\(mins) Min. Verspätung"
+                )
+            }()
         case .crossDay(let offset):
             offset > 0
-                ? language.text("+\(offset) day arrival", "+\(offset) 天到达")
-                : language.text("Schedule alert", "跨日提醒")
+                ? LioTripLocaleCopy.plural(
+                    offset,
+                    language: language,
+                    en: LioPluralForms(other: "+{count} day arrival"),
+                    zh: LioPluralForms(other: "+{count} 天到达"),
+                    fr: LioPluralForms(other: "Arrivée J+{count}"),
+                    ja: LioPluralForms(other: "+{count}日到着"),
+                    ru: LioPluralForms(
+                        one: "Прибытие +{count} день",
+                        few: "Прибытие +{count} дня",
+                        many: "Прибытие +{count} дней",
+                        other: "Прибытие +{count} дня"
+                    ),
+                    es: LioPluralForms(one: "Llegada +{count} día", other: "Llegada +{count} días"),
+                    ko: LioPluralForms(other: "+{count}일 도착"),
+                    de: LioPluralForms(one: "Ankunft +{count} Tag", other: "Ankunft +{count} Tage")
+                )
+                : LioTripLocaleCopy.pick(
+                    language,
+                    en: "Schedule alert",
+                    zh: "跨日提醒",
+                    fr: "Alerte horaire",
+                    ja: "日付変更の注意",
+                    ru: "Смена даты",
+                    es: "Aviso de horario",
+                    ko: "날짜 변경 알림",
+                    de: "Datumswechsel"
+                )
         case .arrived:
-            language.text("Arrived", "已到达")
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Arrived",
+                zh: "已到达",
+                fr: "Arrivé",
+                ja: "到着済み",
+                ru: "Прибыл",
+                es: "Llegado",
+                ko: "도착함",
+                de: "Angekommen"
+            )
         }
     }
 
     func alertMessage(_ language: LioLanguage) -> String? {
         switch status {
         case .delayed(let minutes) where minutes > 0:
-            return language.text(
-                "Delayed \(minutes) min · Check transfer & hotel check-in time",
-                "预计延误 \(minutes) 分钟 · 请留意接驳与入住时间"
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Delayed \(minutes) min · Check transfer & hotel check-in time",
+                zh: "预计延误 \(minutes) 分钟 · 请留意接驳与入住时间",
+                fr: "Retard de \(minutes) min · Vérifiez la correspondance et l’enregistrement à l’hôtel",
+                ja: "\(minutes)分遅延 · 乗り継ぎとホテルのチェックイン時刻を確認してください",
+                ru: "Задержка \(minutes) мин · Проверьте пересадку и время заселения в отель",
+                es: "Retraso de \(minutes) min · Comprueba el traslado y la hora de check-in",
+                ko: "\(minutes)분 지연 · 환승 및 호텔 체크인 시간을 확인하세요",
+                de: "\(minutes) Min. Verspätung · Transfer und Hotel-Check-in prüfen"
             )
         case .crossDay(let offset) where offset > 0:
-            return language.text(
-                "Arrives +\(offset) day later · Confirm late check-in with your hotel",
-                "次日到达 (+\(offset) 天) · 建议与酒店确认晚入住"
+            return LioTripLocaleCopy.plural(
+                offset,
+                language: language,
+                en: LioPluralForms(other: "Arrives +{count} day later · Confirm late check-in with your hotel"),
+                zh: LioPluralForms(other: "次日到达 (+{count} 天) · 建议与酒店确认晚入住"),
+                fr: LioPluralForms(other: "Arrivée à J+{count} · Confirmez l’arrivée tardive auprès de l’hôtel"),
+                ja: LioPluralForms(other: "+{count}日到着 · ホテルへレイトチェックインを事前に確認しましょう"),
+                ru: LioPluralForms(
+                    one: "Прибытие через {count} день · Уточните позднее заселение в отеле",
+                    few: "Прибытие через {count} дня · Уточните позднее заселение в отеле",
+                    many: "Прибытие через {count} дней · Уточните позднее заселение в отеле",
+                    other: "Прибытие через {count} дня · Уточните позднее заселение в отеле"
+                ),
+                es: LioPluralForms(
+                    one: "Llega +{count} día después · Confirma el check-in tardío con tu hotel",
+                    other: "Llega +{count} días después · Confirma el check-in tardío con tu hotel"
+                ),
+                ko: LioPluralForms(other: "+{count}일 도착 · 호텔에 늦은 체크인을 미리 확인하세요"),
+                de: LioPluralForms(
+                    one: "Ankunft +{count} Tag später · Späten Check-in im Hotel bestätigen",
+                    other: "Ankunft +{count} Tage später · Späten Check-in im Hotel bestätigen"
+                )
             )
         case .crossDay(let offset) where offset < 0:
-            return language.text(
-                "Date shift across time zones · Double-check arrival date",
-                "跨时区日期变化 · 请核对实际到达日期"
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Date shift across time zones · Double-check arrival date",
+                zh: "跨时区日期变化 · 请核对实际到达日期",
+                fr: "Décalage de date entre fuseaux · Vérifiez la date d’arrivée",
+                ja: "時差による日付変更 · 実際の到着日を再度ご確認ください",
+                ru: "Сдвиг даты из-за часовых поясов · Перепроверьте дату прибытия",
+                es: "Cambio de fecha por huso horario · Revisa la fecha de llegada",
+                ko: "시차로 날짜가 바뀝니다 · 실제 도착일을 다시 확인하세요",
+                de: "Datumswechsel durch Zeitzonen · Ankunftsdatum nochmals prüfen"
             )
         default:
             return nil
@@ -371,7 +483,17 @@ struct LioFlightyTransitBar: View {
                 }
                 .frame(height: 18)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(language.text("Transit progress", "行程进度"))
+                .accessibilityLabel(LioTripLocaleCopy.pick(
+                    language,
+                    en: "Transit progress",
+                    zh: "行程进度",
+                    fr: "Progression du trajet",
+                    ja: "移動の進捗",
+                    ru: "Прогресс маршрута",
+                    es: "Progreso del trayecto",
+                    ko: "이동 진행률",
+                    de: "Fahrtfortschritt"
+                ))
                 .accessibilityValue("\(Int((model.clampedProgress * 100).rounded()))%")
 
                 Text(verbatim: model.destinationCode)
@@ -405,7 +527,17 @@ struct LioFlightyTransitBar: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let onAdjust {
-                Button(language.text("Adjust", "调整"), action: onAdjust)
+                Button(LioTripLocaleCopy.pick(
+                    language,
+                    en: "Adjust",
+                    zh: "调整",
+                    fr: "Ajuster",
+                    ja: "調整",
+                    ru: "Изменить",
+                    es: "Ajustar",
+                    ko: "조정",
+                    de: "Anpassen"
+                ), action: onAdjust)
                     .font(.caption.weight(.bold))
                     .foregroundStyle(ink)
                     .frame(minHeight: 44)

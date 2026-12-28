@@ -418,7 +418,7 @@ public final class PrivacyPolicyVersionStore {
     }
 }
 
-/// Complete 7-language copy for the privacy policy update prompt and reconsent sheet (#2947).
+/// Complete 8-language copy for the privacy policy update prompt and reconsent sheet (#2947).
 public enum PrivacyPolicyVersionCopy {
     public static func bannerTitle(_ language: ShellLanguage, release: PrivacyPolicyRelease) -> String {
         switch language {
@@ -429,6 +429,7 @@ public enum PrivacyPolicyVersionCopy {
         case .russian: "Политика конфиденциальности обновлена (\(release.version))"
         case .spanish: "Política de privacidad actualizada (\(release.version))"
         case .korean: "개인정보 처리방침 업데이트(\(release.version))"
+        case .german: "Datenschutzerklärung aktualisiert (\(release.version))"
         }
     }
 
@@ -441,6 +442,7 @@ public enum PrivacyPolicyVersionCopy {
         case .russian: "Открыть"
         case .spanish: "Revisar"
         case .korean: "확인"
+        case .german: "Prüfen"
         }
     }
 
@@ -453,6 +455,7 @@ public enum PrivacyPolicyVersionCopy {
         case .russian: "Политика конфиденциальности обновлена"
         case .spanish: "Política de privacidad actualizada"
         case .korean: "개인정보 처리방침이 업데이트되었습니다"
+        case .german: "Datenschutzerklärung aktualisiert"
         }
     }
 
@@ -465,6 +468,7 @@ public enum PrivacyPolicyVersionCopy {
         case .russian: "Дата вступления в силу: \(date)"
         case .spanish: "Fecha de entrada en vigor: \(date)"
         case .korean: "시행일: \(date)"
+        case .german: "Gültig ab: \(date)"
         }
     }
 
@@ -478,6 +482,7 @@ public enum PrivacyPolicyVersionCopy {
             case .russian: "Версия \(release.version) содержит существенные изменения целей обработки, получателей или трансграничной передачи данных. Ознакомьтесь с обзором и решите, соглашаться ли на новые цели."
             case .spanish: "La versión \(release.version) incluye cambios sustanciales en las finalidades, destinatarios o transferencias internacionales. Revisa el resumen de privacidad y decide si aceptas las nuevas finalidades."
             case .korean: "버전 \(release.version)에는 처리 목적, 수신자 또는 국외 이전에 관한 중요한 변경 사항이 포함됩니다. 개인정보 요약을 확인한 뒤 새 목적 적용에 동의할지 선택하세요."
+            case .german: "Version \(release.version) enthält wesentliche Änderungen zu Verarbeitungszwecken, Empfängern oder grenzüberschreitenden Übermittlungen. Prüfe die Datenschutzübersicht und entscheide, ob du den neuen Zwecken zustimmst."
             }
         }
         return switch language {
@@ -488,6 +493,7 @@ public enum PrivacyPolicyVersionCopy {
         case .russian: "Версия \(release.version) содержит важные обновления политики конфиденциальности. Ознакомьтесь с кратким обзором. Просмотр или подтверждение этого уведомления не включает дополнительные разрешения."
         case .spanish: "La versión \(release.version) incluye actualizaciones importantes en nuestra política de privacidad. Revisa el resumen para ver los cambios. Ver o confirmar este aviso no activa ningún permiso opcional."
         case .korean: "버전 \(release.version)에 개인정보 처리방침의 중요한 변경 사항이 포함되었습니다. 요약에서 변경 내용을 확인하세요. 이 안내를 확인해도 선택 권한은 켜지지 않습니다."
+        case .german: "Version \(release.version) enthält wesentliche Aktualisierungen unserer Datenschutzerklärung. Prüfe die Datenschutzübersicht, um die Änderungen zu sehen. Das Lesen oder Bestätigen aktiviert keine optionalen Berechtigungen."
         }
     }
 
@@ -500,6 +506,7 @@ public enum PrivacyPolicyVersionCopy {
         case .russian: "При отказе новые цели этой версии останутся отключены, а ваш выбор сохранится на устройстве."
         case .spanish: "Si rechazas, las nuevas finalidades de esta versión permanecerán desactivadas y tu elección se guardará localmente."
         case .korean: "거부하면 이 버전의 새 목적은 비활성 상태로 유지되며 선택 내용은 기기에 기록됩니다."
+        case .german: "Wenn du ablehnst, bleiben neue Zwecke dieser Version deaktiviert und deine Auswahl wird lokal gespeichert."
         }
     }
 
@@ -512,6 +519,7 @@ public enum PrivacyPolicyVersionCopy {
         case .russian: "Открыть обзор конфиденциальности"
         case .spanish: "Ver resumen de privacidad"
         case .korean: "개인정보 요약 보기"
+        case .german: "Datenschutzübersicht ansehen"
         }
     }
 
@@ -524,6 +532,7 @@ public enum PrivacyPolicyVersionCopy {
         case .russian: "Ознакомлен(а)"
         case .spanish: "Lo he leído"
         case .korean: "확인했습니다"
+        case .german: "Gelesen"
         }
     }
 
@@ -536,6 +545,7 @@ public enum PrivacyPolicyVersionCopy {
         case .russian: "Согласиться"
         case .spanish: "Aceptar"
         case .korean: "동의"
+        case .german: "Zustimmen"
         }
     }
 
@@ -548,6 +558,7 @@ public enum PrivacyPolicyVersionCopy {
         case .russian: "Отказаться"
         case .spanish: "Rechazar"
         case .korean: "거부"
+        case .german: "Ablehnen"
         }
     }
 
@@ -560,6 +571,7 @@ public enum PrivacyPolicyVersionCopy {
         case .russian: "Скрыть уведомление"
         case .spanish: "Cerrar aviso"
         case .korean: "알림 닫기"
+        case .german: "Hinweis schließen"
         }
     }
 
@@ -572,6 +584,7 @@ public enum PrivacyPolicyVersionCopy {
         case .russian: "Не удалось сохранить ваш выбор. Повторите попытку."
         case .spanish: "No se pudo guardar tu elección. Inténtalo de nuevo."
         case .korean: "선택을 저장하지 못했습니다. 다시 시도해 주세요."
+        case .german: "Deine Auswahl konnte nicht gespeichert werden. Bitte versuche es erneut."
         }
     }
 
@@ -584,6 +597,7 @@ public enum PrivacyPolicyVersionCopy {
         case .russian: "ОК"
         case .spanish: "OK"
         case .korean: "확인"
+        case .german: "OK"
         }
     }
 }

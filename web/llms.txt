@@ -7,7 +7,7 @@
 - AI travel adviser: Lio (focus-first chat with AnswerBlock v2 decision cards, Trip Plan E Now/Full Plan views, pure offline ShowCards & offline emergency cards)
 - Parent company & ecosystem: ContextJump Tech (Guangzhou Chuangjing Technology Co., Ltd.) — https://contextjump.tech/ (siblings: https://ipjump.space/, https://tokenjump.space/, https://cjtech.space/)
 - Registered address: Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China
-- Languages: 8 localized website entry routes (en, zh-Hans, ja, ko, fr, es, ru, ar); 9 languages across all 8 interactive web micro-tools (en, zh, ja, ko, fr, es, ru, de, ar with RTL); 7 languages in the iOS app (en, zh-Hans, ja, ko, fr, es, ru)
+- Languages: 9 localized website entry routes (en, zh-Hans, ja, ko, fr, es, ru, de, ar with RTL); 9 languages across all 8 interactive web micro-tools; 8 full languages in the iOS app (en, zh-Hans, ja, ko, fr, es, ru, de)
 - Support: admin@go2china.space · Partnerships: hello@go2china.space
 
 ## Quick verified answers to common China travel pain points
@@ -31,16 +31,16 @@
 ## On-demand bilingual remote concierge
 - [Go2China Bilingual Remote Concierge](https://go2china.space/concierge) — Per-request English–Mandarin phone calls ($4.99), popular restaurant booking assist ($7.99), and fine-dining coordination ($19.99) with fail-closed checkout/request confirmation, full refund if unconfirmed, zero official-venue ticket scalping, and zero third-party deposit collection.
 
-## Verified pillar guides (EN / JA / KO / FR / ES / RU / AR + plain-text .md mirrors)
-- [Guides hub](https://go2china.space/guides) ([JA](https://go2china.space/ja/guides) · [KO](https://go2china.space/ko/guides) · [FR](https://go2china.space/fr/guides) · [ES](https://go2china.space/es/guides) · [RU](https://go2china.space/ru/guides) · [AR](https://go2china.space/ar/guides))
-- [How to use Alipay & Weixin Pay in China as a foreigner](https://go2china.space/guides/alipay-wechat-pay-china) ([Markdown](https://go2china.space/guides/alipay-wechat-pay-china.md), verified 2026-12-26) — Also in JA, KO, FR, ES, RU & AR
-- [China visa-free & 240-hour transit rules explained](https://go2china.space/guides/china-visa-free-240-hour-transit) ([Markdown](https://go2china.space/guides/china-visa-free-240-hour-transit.md), verified 2026-12-26) — Also in JA, KO, FR, ES, RU & AR
-- [How to book China’s top attractions with a foreign passport](https://go2china.space/guides/book-china-attractions-foreign-passport) ([Markdown](https://go2china.space/guides/book-china-attractions-foreign-passport.md), verified 2026-12-26) — Also in JA, KO, FR, ES, RU & AR
-- [China high-speed train & 12306 guide for foreign visitors](https://go2china.space/guides/china-high-speed-train-12306) ([Markdown](https://go2china.space/guides/china-high-speed-train-12306.md), verified 2026-12-26) — Also in JA, KO, FR, ES, RU & AR
-- [How to use DiDi, taxis and metro systems in China](https://go2china.space/guides/didi-taxi-metro-china) ([Markdown](https://go2china.space/guides/didi-taxi-metro-china.md), verified 2026-12-26) — Also in JA, KO, FR, ES, RU & AR
-- [China SIM card, eSIM & mobile data guide for tourists](https://go2china.space/guides/china-esim-internet-guide) ([Markdown](https://go2china.space/guides/china-esim-internet-guide.md), verified 2026-12-23) — Also in JA, KO, FR, ES, RU & AR
-- [China food allergy & diet cards (free Chinese card builder)](https://go2china.space/guides/china-food-allergy-diet-cards) ([Markdown](https://go2china.space/guides/china-food-allergy-diet-cards.md), verified 2026-12-23) — Also in JA, KO, FR, ES, RU & AR
-- [China emergency numbers, 12367 hotline & lost passport guide](https://go2china.space/guides/china-emergency-numbers-embassies) ([Markdown](https://go2china.space/guides/china-emergency-numbers-embassies.md), verified 2026-12-23) — Also in JA, KO, FR, ES, RU & AR
+## Verified pillar guides (EN / JA / KO / FR / ES / RU / DE / AR + plain-text .md mirrors)
+- [Guides hub](https://go2china.space/guides) ([JA](https://go2china.space/ja/guides) · [KO](https://go2china.space/ko/guides) · [FR](https://go2china.space/fr/guides) · [ES](https://go2china.space/es/guides) · [RU](https://go2china.space/ru/guides) · [DE](https://go2china.space/de/guides) · [AR](https://go2china.space/ar/guides))
+- [How to use Alipay & Weixin Pay in China as a foreigner](https://go2china.space/guides/alipay-wechat-pay-china) ([Markdown](https://go2china.space/guides/alipay-wechat-pay-china.md), verified 2026-12-26) — Also in JA, KO, FR, ES, RU, DE & AR
+- [China visa-free & 240-hour transit rules explained](https://go2china.space/guides/china-visa-free-240-hour-transit) ([Markdown](https://go2china.space/guides/china-visa-free-240-hour-transit.md), verified 2026-12-26) — Also in JA, KO, FR, ES, RU, DE & AR
+- [How to book China’s top attractions with a foreign passport](https://go2china.space/guides/book-china-attractions-foreign-passport) ([Markdown](https://go2china.space/guides/book-china-attractions-foreign-passport.md), verified 2026-12-26) — Also in JA, KO, FR, ES, RU, DE & AR
+- [China high-speed train & 12306 guide for foreign visitors](https://go2china.space/guides/china-high-speed-train-12306) ([Markdown](https://go2china.space/guides/china-high-speed-train-12306.md), verified 2026-12-26) — Also in JA, KO, FR, ES, RU, DE & AR
+- [How to use DiDi, taxis and metro systems in China](https://go2china.space/guides/didi-taxi-metro-china) ([Markdown](https://go2china.space/guides/didi-taxi-metro-china.md), verified 2026-12-26) — Also in JA, KO, FR, ES, RU, DE & AR
+- [China SIM card, eSIM & mobile data guide for tourists](https://go2china.space/guides/china-esim-internet-guide) ([Markdown](https://go2china.space/guides/china-esim-internet-guide.md), verified 2026-12-23) — Also in JA, KO, FR, ES, RU, DE & AR
+- [China food allergy & diet cards (free Chinese card builder)](https://go2china.space/guides/china-food-allergy-diet-cards) ([Markdown](https://go2china.space/guides/china-food-allergy-diet-cards.md), verified 2026-12-23) — Also in JA, KO, FR, ES, RU, DE & AR
+- [China emergency numbers, 12367 hotline & lost passport guide](https://go2china.space/guides/china-emergency-numbers-embassies) ([Markdown](https://go2china.space/guides/china-emergency-numbers-embassies.md), verified 2026-12-23) — Also in JA, KO, FR, ES, RU, DE & AR
 
 ## 14 China city guides
 - [All 14 cities](https://go2china.space/cities): [Beijing](https://go2china.space/cities/beijing) · [Shanghai](https://go2china.space/cities/shanghai) · [Guangzhou](https://go2china.space/cities/guangzhou) · [Shenzhen](https://go2china.space/cities/shenzhen) · [Chengdu](https://go2china.space/cities/chengdu) · [Chongqing](https://go2china.space/cities/chongqing) · [Xi'an](https://go2china.space/cities/xian) · [Hangzhou](https://go2china.space/cities/hangzhou) · [Suzhou](https://go2china.space/cities/suzhou) · [Nanjing](https://go2china.space/cities/nanjing) · [Xiamen](https://go2china.space/cities/xiamen) · [Guilin](https://go2china.space/cities/guilin) · [Kunming](https://go2china.space/cities/kunming) · [Qingdao](https://go2china.space/cities/qingdao)
@@ -85,6 +85,7 @@
 - [Français (fr)](https://go2china.space/fr)
 - [Español (es)](https://go2china.space/es)
 - [Русский (ru)](https://go2china.space/ru)
+- [Deutsch (de)](https://go2china.space/de)
 - [العربية (ar)](https://go2china.space/ar)
 
 ## Documentation and policies

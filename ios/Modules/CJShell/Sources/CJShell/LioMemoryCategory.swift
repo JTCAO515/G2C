@@ -50,6 +50,7 @@ enum LioMemoryCategory: String, CaseIterable, Hashable, Sendable {
             case .russian: "Предпочтения в еде"
             case .spanish: "Preferencias de comida"
             case .korean: "음식 취향"
+            case .german: "Essensvorlieben"
             }
         case .pace:
             switch language {
@@ -60,6 +61,7 @@ enum LioMemoryCategory: String, CaseIterable, Hashable, Sendable {
             case .russian: "Темп поездок"
             case .spanish: "Ritmo de viaje"
             case .korean: "여행 속도"
+            case .german: "Reisetempo"
             }
         case .budget:
             switch language {
@@ -70,6 +72,7 @@ enum LioMemoryCategory: String, CaseIterable, Hashable, Sendable {
             case .russian: "Бюджет"
             case .spanish: "Presupuesto"
             case .korean: "예산"
+            case .german: "Budget"
             }
         case .lodging:
             switch language {
@@ -80,6 +83,7 @@ enum LioMemoryCategory: String, CaseIterable, Hashable, Sendable {
             case .russian: "Жильё"
             case .spanish: "Alojamiento"
             case .korean: "숙소"
+            case .german: "Unterkunft"
             }
         case .interests:
             switch language {
@@ -90,6 +94,7 @@ enum LioMemoryCategory: String, CaseIterable, Hashable, Sendable {
             case .russian: "Интересы"
             case .spanish: "Intereses"
             case .korean: "관심사"
+            case .german: "Interessen"
             }
         case .companions:
             switch language {
@@ -100,6 +105,7 @@ enum LioMemoryCategory: String, CaseIterable, Hashable, Sendable {
             case .russian: "Попутчики"
             case .spanish: "Acompañantes"
             case .korean: "동행인"
+            case .german: "Reisebegleitung"
             }
         case .transport:
             switch language {
@@ -110,6 +116,7 @@ enum LioMemoryCategory: String, CaseIterable, Hashable, Sendable {
             case .russian: "Предпочтения в транспорте"
             case .spanish: "Preferencias de transporte"
             case .korean: "이동 수단"
+            case .german: "Verkehrsmittel"
             }
         case .language:
             switch language {
@@ -120,6 +127,7 @@ enum LioMemoryCategory: String, CaseIterable, Hashable, Sendable {
             case .russian: "Язык"
             case .spanish: "Idioma"
             case .korean: "언어"
+            case .german: "Sprache"
             }
         case .other:
             switch language {
@@ -130,6 +138,7 @@ enum LioMemoryCategory: String, CaseIterable, Hashable, Sendable {
             case .russian: "Другое"
             case .spanish: "Otros"
             case .korean: "기타"
+            case .german: "Sonstiges"
             }
         }
     }
@@ -179,6 +188,7 @@ enum LioMemoryCopy {
         case .russian: "Моя память"
         case .spanish: "Mis recuerdos"
         case .korean: "내 기억"
+        case .german: "Meine Erinnerungen"
         }
     }
 
@@ -191,6 +201,7 @@ enum LioMemoryCopy {
         case .russian: "Любую запись можно изменить, поставить на паузу или удалить в любой момент."
         case .spanish: "Edita, pausa o elimina un recuerdo cuando quieras."
         case .korean: "언제든지 기억을 수정, 일시중지 또는 삭제할 수 있습니다."
+        case .german: "Du kannst jede Erinnerung jederzeit bearbeiten, pausieren oder löschen."
         }
     }
 
@@ -204,6 +215,7 @@ enum LioMemoryCopy {
         case .russian: "Когда Lio использует запись памяти в ответе, он помечает это: «По вашему сохранённому предпочтению…»."
         case .spanish: "Cuando Lio usa un recuerdo en una respuesta, lo indica: «Según tu preferencia guardada…»."
         case .korean: "Lio가 답변에 기억을 활용하면 ‘저장된 선호에 따라…’라고 표시합니다."
+        case .german: "Wenn Lio eine Erinnerung in einer Antwort nutzt, steht dort: „Gemäß deiner gespeicherten Vorliebe…“."
         }
     }
 
@@ -216,6 +228,7 @@ enum LioMemoryCopy {
         case .russian: "Записей пока нет"
         case .spanish: "Aún no hay recuerdos"
         case .korean: "아직 기억이 없습니다"
+        case .german: "Noch keine Erinnerungen"
         }
     }
 
@@ -228,6 +241,7 @@ enum LioMemoryCopy {
         case .russian: "Поделитесь предпочтением в чате и нажмите «Запомнить», когда Lio это предложит."
         case .spanish: "Comparte una preferencia en el chat y toca Recordar cuando Lio lo sugiera."
         case .korean: "채팅에서 선호를 말한 뒤 Lio가 제안하면 ‘기억하기’를 탭하세요."
+        case .german: "Teile im Chat eine Vorliebe und tippe auf „Merken“, wenn Lio es vorschlägt."
         }
     }
 
@@ -240,6 +254,7 @@ enum LioMemoryCopy {
         case .russian: "Что Lio может запомнить"
         case .spanish: "Qué puede recordar Lio"
         case .korean: "Lio가 기억할 수 있는 항목"
+        case .german: "Was Lio sich merken kann"
         }
     }
 
@@ -252,6 +267,7 @@ enum LioMemoryCopy {
         case .russian: "Темп поездок, бюджет, тип жилья, интересы и вкусы в еде."
         case .spanish: "Ritmo de viaje, presupuesto, tipo de alojamiento, intereses y gustos de comida."
         case .korean: "여행 속도, 예산, 숙소 스타일, 관심사, 음식 취향."
+        case .german: "Reisetempo, Budget, Unterkunftsstil, Interessen und Essensvorlieben."
         }
     }
 
@@ -264,6 +280,7 @@ enum LioMemoryCopy {
         case .russian: "Попробуйте сказать Lio"
         case .spanish: "Prueba a decirle a Lio"
         case .korean: "Lio에게 이렇게 말해 보세요"
+        case .german: "Sag Lio zum Beispiel"
         }
     }
 
@@ -274,7 +291,7 @@ enum LioMemoryCopy {
         switch language {
         case .english: ["Remember I like museums", "Remember I prefer slow-paced trips", "Remember I avoid spicy food"]
         case .chinese: ["记住我不吃辣", "记住我喜欢慢节奏的旅行", "记住我喜欢博物馆"]
-        case .french, .japanese, .russian, .spanish, .korean:
+        case .french, .japanese, .russian, .spanish, .korean, .german:
             ["Remember I like museums", "Remember I prefer slow-paced trips", "Remember I avoid spicy food"]
         }
     }
@@ -288,6 +305,7 @@ enum LioMemoryCopy {
         case .russian: "Отправьте это отдельным сообщением, без вопроса. Ничего не сохранится, пока вы не нажмёте «Запомнить»."
         case .spanish: "Envíalo en un mensaje aparte, sin mezclarlo con preguntas. No se guarda nada hasta que toques Recordar."
         case .korean: "질문과 섞지 말고 따로 보내세요. ‘기억하기’를 탭하기 전까지는 저장되지 않습니다."
+        case .german: "Sende den Satz als eigene Nachricht, ohne Frage. Gespeichert wird erst, wenn du auf „Merken“ tippst."
         }
     }
 
@@ -308,6 +326,7 @@ enum LioMemoryCopy {
             case .russian: "Источник: вы попросили Lio запомнить"
             case .spanish: "Fuente: le pediste a Lio que lo recordara"
             case .korean: "출처: Lio에게 기억 요청"
+            case .german: "Quelle: auf deinen Wunsch gemerkt"
             }
         }
         return switch language {
@@ -318,6 +337,7 @@ enum LioMemoryCopy {
         case .russian: "Источник: чат этой поездки"
         case .spanish: "Fuente: chat de este viaje"
         case .korean: "출처: 이번 여행 채팅"
+        case .german: "Quelle: Chat dieser Reise"
         }
     }
 
@@ -336,6 +356,7 @@ enum LioMemoryCopy {
         case .russian: "Сохранено \(text)"
         case .spanish: "Guardado el \(text)"
         case .korean: "\(text) 저장"
+        case .german: "Gespeichert am \(text)"
         }
     }
 }

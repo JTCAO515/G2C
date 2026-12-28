@@ -203,7 +203,7 @@ enum LioAnswerBlockV2ToolRouter {
     }
 }
 
-// MARK: - Pure Presentation Copy & Display Helpers (7 Languages, Zero Technical Jargon)
+// MARK: - Pure Presentation Copy & Display Helpers (8 Languages, Zero Technical Jargon)
 
 enum LioAnswerBlockV2Copy {
     static func mediaBadge(_ label: LioV4AnswerBlockV2MediaLabel, _ language: LioLanguage) -> String {
@@ -217,7 +217,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "イラスト",
                 ru: "Иллюстрация",
                 es: "Ilustración",
-                ko: "일러스트"
+                ko: "일러스트",
+                de: "Illustration"
             )
         case .licensedPhoto:
             return LioTripLocaleCopy.pick(
@@ -228,7 +229,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "許諾済み実景写真",
                 ru: "Лицензионное фото",
                 es: "Foto con licencia",
-                ko: "정식 실사 사진"
+                ko: "정식 실사 사진",
+                de: "Lizenziertes Foto"
             )
         }
     }
@@ -244,7 +246,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "詳細",
                 ru: "Подробнее",
                 es: "Detalles",
-                ko: "상세 보기"
+                ko: "상세 보기",
+                de: "Details"
             )
         case .navigate:
             return LioTripLocaleCopy.pick(
@@ -255,7 +258,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "ルート案内",
                 ru: "Маршрут",
                 es: "Cómo llegar",
-                ko: "길찾기"
+                ko: "길찾기",
+                de: "Route"
             )
         case .proposeStop:
             return LioTripLocaleCopy.pick(
@@ -266,7 +270,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "予定に追加提案",
                 ru: "Предложить точку",
                 es: "Sugerir parada",
-                ko: "일정 추가 제안"
+                ko: "일정 추가 제안",
+                de: "Stopp vorschlagen"
             )
         case .proposeWish:
             return LioTripLocaleCopy.pick(
@@ -277,7 +282,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "行きたいリストへ",
                 ru: "В избранное",
                 es: "Guardar en favoritos",
-                ko: "위시리스트 저장"
+                ko: "위시리스트 저장",
+                de: "Merken"
             )
         case .showDriver:
             return LioTripLocaleCopy.pick(
@@ -288,7 +294,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "運転手に見せる",
                 ru: "Показать водителю",
                 es: "Mostrar al conductor",
-                ko: "기사님께 보여주기"
+                ko: "기사님께 보여주기",
+                de: "Fahrer zeigen"
             )
         }
     }
@@ -312,20 +319,27 @@ enum LioAnswerBlockV2Copy {
             ja: "\(day)日目",
             ru: "День \(day)",
             es: "Día \(day)",
-            ko: "\(day)일차"
+            ko: "\(day)일차",
+            de: "Tag \(day)"
         )
     }
 
     static func tripDraftTitle(dayCount: Int, _ language: LioLanguage) -> String {
-        LioTripLocaleCopy.pick(
+        let ruTitle: String = switch LioPluralCategory.integer(dayCount, for: .russian) {
+        case .one: "Черновик маршрута на \(dayCount) день"
+        case .few: "Черновик маршрута на \(dayCount) дня"
+        case .zero, .two, .many, .other: "Черновик маршрута на \(dayCount) дней"
+        }
+        return LioTripLocaleCopy.pick(
             language,
             en: "\(dayCount)-day itinerary draft",
             zh: "\(dayCount) 天行程草案",
-            fr: "Ébauche d'itinéraire sur \(dayCount) j",
+            fr: dayCount == 1 ? "Ébauche d’itinéraire sur 1 jour" : "Ébauche d’itinéraire sur \(dayCount) jours",
             ja: "\(dayCount)日間の旅程案",
-            ru: "Черновик маршрута на \(dayCount) дн.",
-            es: "Borrador de itinerario de \(dayCount) días",
-            ko: "\(dayCount)일 일정 초안"
+            ru: ruTitle,
+            es: dayCount == 1 ? "Borrador de itinerario de 1 día" : "Borrador de itinerario de \(dayCount) días",
+            ko: "\(dayCount)일 일정 초안",
+            de: dayCount == 1 ? "1-Tages-Reiseentwurf" : "\(dayCount)-Tage-Reiseentwurf"
         )
     }
 
@@ -338,20 +352,27 @@ enum LioAnswerBlockV2Copy {
             ja: "プランを確認",
             ru: "Открыть план",
             es: "Revisar plan",
-            ko: "일정 검토"
+            ko: "일정 검토",
+            de: "Plan ansehen"
         )
     }
 
     static func tripDiffTitle(changeCount: Int, _ language: LioLanguage) -> String {
-        LioTripLocaleCopy.pick(
+        let ruTitle: String = switch LioPluralCategory.integer(changeCount, for: .russian) {
+        case .one: "\(changeCount) предложенное изменение"
+        case .few: "\(changeCount) предложенных изменения"
+        case .zero, .two, .many, .other: "\(changeCount) предложенных изменений"
+        }
+        return LioTripLocaleCopy.pick(
             language,
-            en: "\(changeCount) suggested changes",
+            en: changeCount == 1 ? "1 suggested change" : "\(changeCount) suggested changes",
             zh: "共 \(changeCount) 处行程调整",
-            fr: "\(changeCount) ajustements proposés",
+            fr: changeCount == 1 ? "1 ajustement proposé" : "\(changeCount) ajustements proposés",
             ja: "\(changeCount)件の変更案",
-            ru: "Предложено изменений: \(changeCount)",
-            es: "\(changeCount) cambios sugeridos",
-            ko: "일정 변경 제안 \(changeCount)건"
+            ru: ruTitle,
+            es: changeCount == 1 ? "1 cambio sugerido" : "\(changeCount) cambios sugeridos",
+            ko: "일정 변경 제안 \(changeCount)건",
+            de: changeCount == 1 ? "1 Änderungsvorschlag" : "\(changeCount) Änderungsvorschläge"
         )
     }
 
@@ -364,7 +385,8 @@ enum LioAnswerBlockV2Copy {
             ja: "変更点を確認",
             ru: "Проверить изменения",
             es: "Revisar cambios",
-            ko: "변경 사항 검토"
+            ko: "변경 사항 검토",
+            de: "Änderungen prüfen"
         )
     }
 
@@ -379,7 +401,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "観光",
                 ru: "Прогулка",
                 es: "Visita",
-                ko: "관광"
+                ko: "관광",
+                de: "Besichtigung"
             )
         case .transfer:
             return LioTripLocaleCopy.pick(
@@ -390,7 +413,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "都市間移動",
                 ru: "Переезд",
                 es: "Traslado",
-                ko: "도시 간 이동"
+                ko: "도시 간 이동",
+                de: "Transfer"
             )
         case .rest:
             return LioTripLocaleCopy.pick(
@@ -401,7 +425,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "休憩",
                 ru: "Отдых",
                 es: "Descanso",
-                ko: "휴식"
+                ko: "휴식",
+                de: "Ruhezeit"
             )
         case .arrival:
             return LioTripLocaleCopy.pick(
@@ -412,7 +437,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "到着",
                 ru: "Прибытие",
                 es: "Llegada",
-                ko: "도착"
+                ko: "도착",
+                de: "Ankunft"
             )
         case .departure:
             return LioTripLocaleCopy.pick(
@@ -423,7 +449,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "出発",
                 ru: "Выезд",
                 es: "Salida",
-                ko: "출발"
+                ko: "출발",
+                de: "Abreise"
             )
         }
     }
@@ -439,7 +466,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "天気",
                 ru: "Погода",
                 es: "Clima",
-                ko: "날씨"
+                ko: "날씨",
+                de: "Wetter"
             )
         case .fx:
             return LioTripLocaleCopy.pick(
@@ -450,7 +478,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "参考為替レート",
                 ru: "Курс валют",
                 es: "Tipo de cambio",
-                ko: "참고 환율"
+                ko: "참고 환율",
+                de: "Wechselkurs"
             )
         case .route:
             return LioTripLocaleCopy.pick(
@@ -461,7 +490,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "ルート概要",
                 ru: "Обзор маршрута",
                 es: "Resumen de ruta",
-                ko: "경로 안내"
+                ko: "경로 안내",
+                de: "Routenübersicht"
             )
         case .reminder:
             return LioTripLocaleCopy.pick(
@@ -472,7 +502,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "リマインダー",
                 ru: "Напоминание",
                 es: "Recordatorio",
-                ko: "알림"
+                ko: "알림",
+                de: "Erinnerung"
             )
         }
     }
@@ -497,7 +528,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "公式窓口のみ",
                 ru: "Только официальный канал",
                 es: "Solo canal oficial",
-                ko: "공식 채널 전용"
+                ko: "공식 채널 전용",
+                de: "Nur offizieller Kanal"
             )
         case .source:
             return LioTripLocaleCopy.pick(
@@ -508,7 +540,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "公式情報源",
                 ru: "Проверенный источник",
                 es: "Fuente oficial",
-                ko: "공신력 있는 출처"
+                ko: "공신력 있는 출처",
+                de: "Offizielle Quelle"
             )
         }
     }
@@ -522,7 +555,8 @@ enum LioAnswerBlockV2Copy {
             ja: "出典を確認",
             ru: "Открыть источник",
             es: "Ver fuente",
-            ko: "출처 확인"
+            ko: "출처 확인",
+            de: "Quelle prüfen"
         )
     }
 
@@ -535,7 +569,8 @@ enum LioAnswerBlockV2Copy {
             ja: "提携先",
             ru: "Партнёр",
             es: "Socio",
-            ko: "제휴사"
+            ko: "제휴사",
+            de: "Partner"
         )
     }
 
@@ -550,7 +585,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "ホテル",
                 ru: "Отель",
                 es: "Hotel",
-                ko: "호텔"
+                ko: "호텔",
+                de: "Hotel"
             )
         case .flight:
             return LioTripLocaleCopy.pick(
@@ -561,7 +597,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "航空券",
                 ru: "Авиабилет",
                 es: "Vuelo",
-                ko: "항공편"
+                ko: "항공편",
+                de: "Flug"
             )
         case .pickup:
             return LioTripLocaleCopy.pick(
@@ -572,7 +609,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "空港送迎",
                 ru: "Трансфер из аэропорта",
                 es: "Traslado al aeropuerto",
-                ko: "공항 픽업"
+                ko: "공항 픽업",
+                de: "Flughafentransfer"
             )
         case .connectivity:
             return LioTripLocaleCopy.pick(
@@ -583,7 +621,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "通信・eSIM",
                 ru: "Связь и eSIM",
                 es: "Conectividad",
-                ko: "데이터·eSIM"
+                ko: "데이터·eSIM",
+                de: "Mobilfunk & eSIM"
             )
         case .localService:
             return LioTripLocaleCopy.pick(
@@ -594,7 +633,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "現地サービス",
                 ru: "Местный сервис",
                 es: "Servicio local",
-                ko: "현지 서비스"
+                ko: "현지 서비스",
+                de: "Vor-Ort-Service"
             )
         }
     }
@@ -610,7 +650,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "利用条件を確認済み",
                 ru: "Условия подтверждены",
                 es: "Condiciones confirmadas",
-                ko: "이용 조건 확인됨"
+                ko: "이용 조건 확인됨",
+                de: "Voraussetzungen bestätigt"
             )
         case .unknown:
             return LioTripLocaleCopy.pick(
@@ -621,7 +662,8 @@ enum LioAnswerBlockV2Copy {
                 ja: "提携先ページでご確認ください",
                 ru: "Уточните на странице партнёра",
                 es: "Confirmar en la página del socio",
-                ko: "제휴사 페이지에서 확인"
+                ko: "제휴사 페이지에서 확인",
+                de: "Auf der Partnerseite prüfen"
             )
         }
     }
@@ -635,7 +677,8 @@ enum LioAnswerBlockV2Copy {
             ja: "提供元：\(seller) · 請求元：\(mor)",
             ru: "Поставщик: \(seller) · Получатель платежа: \(mor)",
             es: "Proveedor: \(seller) · Facturado por: \(mor)",
-            ko: "제공사: \(seller) · 결제 청구: \(mor)"
+            ko: "제공사: \(seller) · 결제 청구: \(mor)",
+            de: "Anbieter: \(seller) · Abrechnung: \(mor)"
         )
     }
 
@@ -648,7 +691,8 @@ enum LioAnswerBlockV2Copy {
             ja: "提携先の詳細を見る",
             ru: "Подробнее о партнёре",
             es: "Ver detalles del socio",
-            ko: "제휴 상세 보기"
+            ko: "제휴 상세 보기",
+            de: "Partnerdetails ansehen"
         )
     }
 
@@ -661,20 +705,27 @@ enum LioAnswerBlockV2Copy {
             ja: "更新：\(observedAt)",
             ru: "Обновлено: \(observedAt)",
             es: "Actualizado: \(observedAt)",
-            ko: "업데이트: \(observedAt)"
+            ko: "업데이트: \(observedAt)",
+            de: "Aktualisiert: \(observedAt)"
         )
     }
 
     static func stopsCountCaption(_ count: Int, _ language: LioLanguage) -> String {
-        LioTripLocaleCopy.pick(
+        let ruStops: String = switch LioPluralCategory.integer(count, for: .russian) {
+        case .one: "\(count) остановка"
+        case .few: "\(count) остановки"
+        case .zero, .two, .many, .other: "\(count) остановок"
+        }
+        return LioTripLocaleCopy.pick(
             language,
-            en: "\(count) stops",
+            en: count == 1 ? "1 stop" : "\(count) stops",
             zh: "\(count) 站",
-            fr: "\(count) étapes",
+            fr: count == 1 ? "1 étape" : "\(count) étapes",
             ja: "\(count)か所",
-            ru: "Остановок: \(count)",
-            es: "\(count) paradas",
-            ko: "\(count)곳"
+            ru: ruStops,
+            es: count == 1 ? "1 parada" : "\(count) paradas",
+            ko: "\(count)곳",
+            de: count == 1 ? "1 Stopp" : "\(count) Stopps"
         )
     }
 
@@ -687,7 +738,8 @@ enum LioAnswerBlockV2Copy {
             ja: "この回答に関連するツール",
             ru: "Инструменты для этого ответа",
             es: "Herramientas para esta respuesta",
-            ko: "이 답변의 도구"
+            ko: "이 답변의 도구",
+            de: "Tools für diese Antwort"
         )
     }
 }
@@ -853,7 +905,8 @@ enum LioAnswerBlockV2ActionResolver {
             ja: "「\(place.name)」を旅程に追加する案を提案してください。",
             ru: "Предложите добавить «\(place.name)» в мой маршрут.",
             es: "Sugiere añadir \(place.name) a mi itinerario.",
-            ko: "'\(place.name)'을(를) 내 일정에 추가하는 안을 제안해 주세요."
+            ko: "'\(place.name)'을(를) 내 일정에 추가하는 안을 제안해 주세요.",
+            de: "Bitte schlage vor, \(place.name) zu meiner Route hinzuzufügen."
         )
     }
 

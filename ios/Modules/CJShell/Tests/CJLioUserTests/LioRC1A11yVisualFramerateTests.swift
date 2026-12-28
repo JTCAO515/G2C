@@ -452,8 +452,8 @@ struct LioRC1A11yVisualFramerateTests {
     // MARK: - 4. VoiceOver 7-Language Accessibility Labels, Hints & >= 44pt Hit Targets
 
     @Test func voiceOverSevenLanguageLabelsHintsAnd44ptHitTargetsCoverFocusV4SOSTabsAndLiveActivity() throws {
-        // 4A. Exhaustive 7-language verification of every new & existing VoiceOver label/hint in LioV4FocusCopy.
-        #expect(LioLanguage.allCases.count == 7)
+        // 4A. Exhaustive 8-language verification of every new & existing VoiceOver label/hint in LioV4FocusCopy.
+        #expect(LioLanguage.allCases.count == 8)
         #expect(LioV4FocusCopy.emergencyHelpAccessibilityLabel(.english) == "Emergency help")
         #expect(LioV4FocusCopy.emergencyHelpAccessibilityLabel(.chinese) == "紧急求助")
 

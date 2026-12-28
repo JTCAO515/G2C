@@ -41,6 +41,7 @@ enum LioScanMode: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Спросить Lio"
             case .spanish: "Preguntar a Lio"
             case .korean: "Lio에게 묻기"
+            case .german: "Lio fragen"
             }
         case .menu:
             switch language {
@@ -51,6 +52,7 @@ enum LioScanMode: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Меню"
             case .spanish: "Menú"
             case .korean: "메뉴"
+            case .german: "Speisekarte"
             }
         case .shop:
             switch language {
@@ -61,6 +63,7 @@ enum LioScanMode: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Покупки"
             case .spanish: "Compras"
             case .korean: "쇼핑"
+            case .german: "Einkaufen"
             }
         }
     }
@@ -91,6 +94,8 @@ enum LioScanMode: String, CaseIterable, Identifiable, Sendable {
                 "Fotografía carteles, edificios, productos o pantallas en chino. Lio explica lo que seleccionas y nunca introduce contraseñas ni confirma pagos."
             case .korean:
                 "표지판, 건물, 상품, 중국어 화면을 촬영하세요. Lio는 선택한 내용만 설명하며 비밀번호를 입력하거나 결제를 확정하지 않습니다."
+            case .german:
+                "Fotografiere Schilder, Gebäude, Produkte oder chinesische Bildschirme. Lio erklärt deine Auswahl, gibt aber niemals Passwörter ein und bestätigt keine Zahlungen."
             }
         case .menu:
             switch language {
@@ -108,6 +113,8 @@ enum LioScanMode: String, CaseIterable, Identifiable, Sendable {
                 "Encuadra bien los nombres de los platos y los precios para traducir, elegir platos y revisar el subtotal confirmable."
             case .korean:
                 "요리 이름과 가격이 잘 보이도록 찍으면 번역, 메뉴 선택, 확인 가능한 소계 점검이 쉬워집니다."
+            case .german:
+                "Erfasse Gerichtnamen und Preise deutlich, damit du übersetzen, Gerichte wählen und die bestätigte Zwischensumme prüfen kannst."
             }
         case .shop:
             switch language {
@@ -125,6 +132,8 @@ enum LioScanMode: String, CaseIterable, Identifiable, Sendable {
                 "Apunta al artículo, al envase, a la etiqueta del modelo o al código de barras. Añade el precio de la tienda para guardar una nota local clara."
             case .korean:
                 "상품, 포장, 모델 라벨 또는 바코드를 비추세요. 매장 가격을 입력하면 이 기기에 비교 메모를 깔끔하게 정리할 수 있습니다."
+            case .german:
+                "Richte die Kamera auf den Artikel, die Verpackung, das Modelletikett oder den Barcode. Gib den Ladenpreis ein, um eine übersichtliche lokale Vergleichsnotiz zu führen."
             }
         }
     }
@@ -140,6 +149,7 @@ enum LioScanMode: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Спросить Lio"
             case .spanish: "Preguntar a Lio"
             case .korean: "Lio에게 묻기"
+            case .german: "Lio fragen"
             }
         case .menu:
             switch language {
@@ -150,6 +160,7 @@ enum LioScanMode: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Распознать меню"
             case .spanish: "Leer menú"
             case .korean: "메뉴 인식"
+            case .german: "Speisekarte lesen"
             }
         case .shop:
             switch language {
@@ -160,6 +171,7 @@ enum LioScanMode: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Сохранить заметку"
             case .spanish: "Guardar nota local"
             case .korean: "기기 메모 저장"
+            case .german: "Lokale Notiz speichern"
             }
         }
     }
@@ -247,6 +259,8 @@ enum LioScanPermissionState: Equatable, Sendable {
                 "El acceso a la cámara está desactivado. Elige una foto de la galería o permítelo en Ajustes."
             case .korean:
                 "카메라 접근이 꺼져 있습니다. 사진 보관함에서 선택하거나 설정에서 허용해 주세요."
+            case .german:
+                "Der Kamerazugriff ist aus. Wähle stattdessen ein Foto aus deiner Mediathek oder erlaube den Zugriff in den Einstellungen."
             }
         case .cameraRestricted:
             return switch language {
@@ -264,6 +278,8 @@ enum LioScanPermissionState: Equatable, Sendable {
                 "El acceso a la cámara está restringido en este dispositivo y no se puede cambiar en Ajustes. Elige una foto de la galería."
             case .korean:
                 "이 기기에서는 카메라 사용이 제한되어 설정에서 변경할 수 없습니다. 사진 보관함에서 선택해 주세요."
+            case .german:
+                "Der Kamerazugriff ist auf diesem Gerät eingeschränkt und lässt sich in den Einstellungen nicht ändern. Wähle stattdessen ein Foto aus deiner Mediathek."
             }
         case .hardwareUnavailable:
             return switch language {
@@ -281,6 +297,8 @@ enum LioScanPermissionState: Equatable, Sendable {
                 "No hay una cámara disponible en este dispositivo ahora. Elige una foto de la galería."
             case .korean:
                 "이 기기에서는 현재 카메라를 사용할 수 없습니다. 사진 보관함에서 선택해 주세요."
+            case .german:
+                "Auf diesem Gerät steht hier keine Kamera zur Verfügung. Wähle stattdessen ein Foto aus deiner Mediathek."
             }
         }
     }
@@ -522,6 +540,7 @@ enum LioScanFailure: Error, Equatable, Sendable {
             case .russian: "Сначала сделайте или выберите фото."
             case .spanish: "Primero haz o elige una foto."
             case .korean: "먼저 사진을 찍거나 보관함에서 선택해 주세요."
+            case .german: "Mach zuerst ein Foto oder wähle eines aus."
             }
         case .aiProcessingNotAllowed:
             switch language {
@@ -532,6 +551,7 @@ enum LioScanFailure: Error, Equatable, Sendable {
             case .russian: "Обработка ИИ выключена в Настройках."
             case .spanish: "El procesamiento de IA está desactivado en Ajustes."
             case .korean: "설정에서 AI 처리가 꺼져 있습니다."
+            case .german: "Die KI-Verarbeitung ist in den Einstellungen ausgeschaltet."
             }
         case .serviceUnavailable:
             switch language {
@@ -542,6 +562,7 @@ enum LioScanFailure: Error, Equatable, Sendable {
             case .russian: "Служба сканирования временно недоступна. Попробуйте снова."
             case .spanish: "El servicio de escaneo no está disponible por ahora. Inténtalo de nuevo."
             case .korean: "스캔 서비스를 일시적으로 이용할 수 없습니다. 다시 시도해 주세요."
+            case .german: "Der Scan-Dienst ist vorübergehend nicht verfügbar. Versuche es erneut."
             }
         case .offline:
             switch language {
@@ -552,6 +573,7 @@ enum LioScanFailure: Error, Equatable, Sendable {
             case .russian: "Нет подключения к сети. Подключитесь к интернету и попробуйте снова."
             case .spanish: "No hay conexión. Conéctate a internet e inténtalo de nuevo."
             case .korean: "오프라인 상태입니다. 인터넷에 연결한 후 다시 시도해 주세요."
+            case .german: "Du bist offline. Verbinde dich mit dem Internet und versuche es erneut."
             }
         case .timedOut:
             switch language {
@@ -562,6 +584,7 @@ enum LioScanFailure: Error, Equatable, Sendable {
             case .russian: "Запрос занял слишком много времени. Попробуйте снова."
             case .spanish: "Tardó demasiado. Inténtalo de nuevo."
             case .korean: "시간이 초과되었습니다. 다시 시도해 주세요."
+            case .german: "Das hat zu lange gedauert. Bitte versuche es erneut."
             }
         case .quota:
             switch language {
@@ -572,6 +595,7 @@ enum LioScanFailure: Error, Equatable, Sendable {
             case .russian: "Достигнут лимит использования. Попробуйте позже."
             case .spanish: "Se alcanzó el límite de uso. Inténtalo más tarde."
             case .korean: "사용 한도에 도달했습니다. 잠시 후 다시 시도해 주세요."
+            case .german: "Nutzungslimit erreicht. Versuche es später erneut."
             }
         case .signInRequired:
             switch language {
@@ -582,6 +606,7 @@ enum LioScanFailure: Error, Equatable, Sendable {
             case .russian: "Войдите снова, чтобы продолжить."
             case .spanish: "Vuelve a iniciar sesión para continuar."
             case .korean: "계속하려면 다시 로그인해 주세요."
+            case .german: "Melde dich erneut an, um fortzufahren."
             }
         case .unreadableImage:
             switch language {
@@ -592,6 +617,7 @@ enum LioScanFailure: Error, Equatable, Sendable {
             case .russian: "Не удалось распознать это фото. Попробуйте другое изображение."
             case .spanish: "No se pudo interpretar esta foto. Prueba con otra imagen."
             case .korean: "이 사진을 인식할 수 없습니다. 다른 이미지로 시도해 주세요."
+            case .german: "Dieses Foto konnte nicht erkannt werden. Versuche ein anderes Bild."
             }
         case .noText:
             switch language {
@@ -602,12 +628,13 @@ enum LioScanFailure: Error, Equatable, Sendable {
             case .russian: "В выбранной области не найден текст. Попробуйте другой ракурс."
             case .spanish: "No se encontró texto en esta selección. Prueba desde otro ángulo."
             case .korean: "선택 영역에서 텍스트를 찾지 못했습니다. 각도를 조정해 다시 시도해 주세요."
+            case .german: "In dieser Auswahl wurde kein Text gefunden. Versuche einen anderen Winkel."
             }
         }
     }
 }
 
-/// Seven-language UI copy for `LioScanView` (kept in models so non-iOS unit tests verify every language).
+/// Eight-language UI copy for `LioScanView` (kept in models so non-iOS unit tests verify every language).
 enum LioScanCopy {
     static func navigationTitle(_ language: LioLanguage) -> String {
         switch language {
@@ -618,6 +645,7 @@ enum LioScanCopy {
         case .russian: "Скан"
         case .spanish: "Escanear"
         case .korean: "스캔"
+        case .german: "Scannen"
         }
     }
 
@@ -630,6 +658,7 @@ enum LioScanCopy {
         case .russian: "Режим сканирования"
         case .spanish: "Modo de escaneo"
         case .korean: "스캔 모드"
+        case .german: "Scan-Modus"
         }
     }
 
@@ -642,6 +671,7 @@ enum LioScanCopy {
         case .russian: "Карточка заказа"
         case .spanish: "Tarjeta de pedido"
         case .korean: "주문 카드"
+        case .german: "Bestellkarte"
         }
     }
 
@@ -654,6 +684,7 @@ enum LioScanCopy {
         case .russian: "Сделать фото"
         case .spanish: "Hacer foto"
         case .korean: "사진 찍기"
+        case .german: "Foto aufnehmen"
         }
     }
 
@@ -666,6 +697,7 @@ enum LioScanCopy {
         case .russian: "Выбрать из галереи"
         case .spanish: "Elegir de la galería"
         case .korean: "보관함에서 선택"
+        case .german: "Aus Mediathek wählen"
         }
     }
 
@@ -678,6 +710,7 @@ enum LioScanCopy {
         case .russian: "Выбрать центр"
         case .spanish: "Seleccionar centro"
         case .korean: "중앙 선택"
+        case .german: "Mitte auswählen"
         }
     }
 
@@ -690,6 +723,7 @@ enum LioScanCopy {
         case .russian: "Всё фото"
         case .spanish: "Usar foto completa"
         case .korean: "전체 사진 사용"
+        case .german: "Ganzes Foto nutzen"
         }
     }
 
@@ -702,6 +736,7 @@ enum LioScanCopy {
         case .russian: "Заменить"
         case .spanish: "Cambiar"
         case .korean: "다시 선택"
+        case .german: "Ersetzen"
         }
     }
 
@@ -714,6 +749,7 @@ enum LioScanCopy {
         case .russian: "Вопрос (необязательно)"
         case .spanish: "Pregunta (opcional)"
         case .korean: "질문 (선택)"
+        case .german: "Frage (optional)"
         }
     }
 
@@ -726,6 +762,7 @@ enum LioScanCopy {
         case .russian: "Объясните вывеску или переведите выбранный текст"
         case .spanish: "Explica este cartel o traduce la selección"
         case .korean: "이 표지판을 설명하거나 선택한 글자를 번역해 줘"
+        case .german: "Dieses Schild erklären oder Auswahl übersetzen"
         }
     }
 
@@ -738,6 +775,7 @@ enum LioScanCopy {
         case .russian: "Нажмите «Распознать меню», чтобы извлечь блюда. Переключение режима ничего не отправляет автоматически."
         case .spanish: "Toca «Leer menú» para extraer los platos. Cambiar de modo nunca sube la foto automáticamente."
         case .korean: "「메뉴 인식」을 눌러야 사진이 전송됩니다. 모드를 바꿔도 자동으로 업로드되지 않습니다."
+        case .german: "Tippe auf „Speisekarte lesen“, um Gerichte auszulesen. Ein Moduswechsel lädt niemals automatisch hoch."
         }
     }
 
@@ -750,6 +788,7 @@ enum LioScanCopy {
         case .russian: "Инструменты покупок"
         case .spanish: "Herramientas de compra"
         case .korean: "쇼핑 도구"
+        case .german: "Einkaufshilfen"
         }
     }
 
@@ -762,6 +801,7 @@ enum LioScanCopy {
         case .russian: "Записанная цена: \(amount)"
         case .spanish: "Precio anotado: \(amount)"
         case .korean: "기록된 가격: \(amount)"
+        case .german: "Notierter Preis: \(amount)"
         }
     }
 
@@ -774,6 +814,7 @@ enum LioScanCopy {
         case .russian: "Штрихкоды: \(joined)"
         case .spanish: "Códigos de barras: \(joined)"
         case .korean: "바코드: \(joined)"
+        case .german: "Barcodes: \(joined)"
         }
     }
 
@@ -786,6 +827,7 @@ enum LioScanCopy {
         case .russian: "Только локальная заметка — живые цены сторонних площадок не подключены."
         case .spanish: "Solo nota local: no hay precios en directo de tiendas de terceros conectados."
         case .korean: "이 기기에만 저장되는 메모이며, 외부 실시간 상품 가격 비교는 연결되어 있지 않습니다."
+        case .german: "Nur lokale Notiz – keine Live-Preise von Drittanbietern verbunden."
         }
     }
 
@@ -798,6 +840,7 @@ enum LioScanCopy {
         case .russian: "Неразборчивое блюдо"
         case .spanish: "Plato ilegible"
         case .korean: "판독할 수 없는 요리"
+        case .german: "Unlesbares Gericht"
         }
     }
 
@@ -810,6 +853,7 @@ enum LioScanCopy {
         case .russian: "Цену уточнить"
         case .spanish: "Precio por confirmar"
         case .korean: "가격 확인 필요"
+        case .german: "Preis bestätigen"
         }
     }
 
@@ -822,6 +866,7 @@ enum LioScanCopy {
         case .russian: "Подтверждаемый подытог"
         case .spanish: "Subtotal confirmable"
         case .korean: "확인 가능한 소계"
+        case .german: "Bestätigte Zwischensumme"
         }
     }
 
@@ -834,6 +879,7 @@ enum LioScanCopy {
         case .russian: "Показать персоналу"
         case .spanish: "Mostrar al personal"
         case .korean: "직원에게 보여주기"
+        case .german: "Personal zeigen"
         }
     }
 
@@ -846,6 +892,7 @@ enum LioScanCopy {
         case .russian: "Открыть Настройки"
         case .spanish: "Abrir Ajustes"
         case .korean: "설정 열기"
+        case .german: "Einstellungen öffnen"
         }
     }
 }

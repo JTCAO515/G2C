@@ -478,7 +478,7 @@ struct LioLiveActivityTests {
           "remainingStayDays": -3,
           "isStayOverdue": true,
           "overdueDays": 3,
-          "languageCode": "de-DE",
+          "languageCode": "pt-BR",
           "deepLinkPath": "https://evil.example/?x=1",
           "updatedAtEpoch": 1700000000
         }
@@ -497,11 +497,11 @@ struct LioLiveActivityTests {
         #expect(decoded.deepLinkURL == LioLiveActivityDeepLink.visaStayCountdown)
     }
 
-    // MARK: - 5. 7-Language Copy Completeness (Zero Placeholders)
+    // MARK: - 5. 8-Language Copy Completeness (Zero Placeholders)
 
-    @Test func allSevenLanguagesHaveCompleteNonPlaceholderCopy() throws {
+    @Test func allEightLanguagesHaveCompleteNonPlaceholderCopy() throws {
         let forbiddenTokens = ["TODO", "TBD", "FIXME", "%@", "%d", "{", "}"]
-        #expect(LioLanguage.allCases.count == 7)
+        #expect(LioLanguage.allCases.count == 8)
 
         for lang in LioLanguage.allCases {
             var samples: [String] = [

@@ -76,10 +76,21 @@ public enum LioHarnessStatusPresentation {
     public static let transitionDamping: Double = 0.80
 
     public static func sourceCountLabel(count: Int, language: LioLanguage) -> String {
-        if count == 1 {
-            return language.text("1 verified source", "1 条已核验来源")
+        let ruLabel: String = switch LioPluralCategory.integer(count, for: .russian) {
+        case .one: "\(count) проверенный источник"
+        case .few: "\(count) проверенных источника"
+        case .zero, .two, .many, .other: "\(count) проверенных источников"
         }
-        return language.text("\(count) verified sources", "\(count) 条已核验来源")
+        return language.pick(
+            en: count == 1 ? "1 verified source" : "\(count) verified sources",
+            zh: "\(count) 条已核验来源",
+            fr: count == 1 ? "1 source vérifiée" : "\(count) sources vérifiées",
+            ja: "確認済みの情報源 \(count) 件",
+            ru: ruLabel,
+            es: count == 1 ? "1 fuente verificada" : "\(count) fuentes verificadas",
+            ko: "확인된 출처 \(count)개",
+            de: count == 1 ? "1 geprüfte Quelle" : "\(count) geprüfte Quellen"
+        )
     }
 
     public static func usesVariableColorSymbol(reduceMotion: Bool, isAppActive: Bool) -> Bool {
@@ -233,11 +244,11 @@ struct LioHarnessSourcesBadge: View {
                 .buttonStyle(.lioPressableCard)
                 .accessibilityLabel(LioHarnessStatusPresentation.sourceCountLabel(count: sources.count, language: language))
                 .accessibilityValue(expanded
-                    ? language.text("Expanded", "已展开")
-                    : language.text("Collapsed", "已收起"))
+                    ? language.pick(en: "Expanded", zh: "已展开", fr: "Déplié", ja: "展開済み", ru: "Развёрнуто", es: "Desplegado", ko: "펼쳐짐", de: "Geöffnet")
+                    : language.pick(en: "Collapsed", zh: "已收起", fr: "Replié", ja: "折りたたみ済み", ru: "Свёрнуто", es: "Contraído", ko: "접힘", de: "Geschlossen"))
                 .accessibilityHint(expanded
-                    ? language.text("Double tap to hide sources", "轻点两下收起来源")
-                    : language.text("Double tap to view verified sources", "轻点两下查看已核验来源"))
+                    ? language.pick(en: "Double tap to hide sources", zh: "轻点两下收起来源", fr: "Touchez deux fois pour masquer les sources", ja: "ダブルタップで情報源を隠す", ru: "Двойное касание, чтобы скрыть источники", es: "Toca dos veces para ocultar las fuentes", ko: "두 번 탭하여 출처 숨기기", de: "Doppeltippen, um Quellen auszublenden")
+                    : language.pick(en: "Double tap to view verified sources", zh: "轻点两下查看已核验来源", fr: "Touchez deux fois pour voir les sources vérifiées", ja: "ダブルタップで確認済みの情報源を表示", ru: "Двойное касание, чтобы открыть проверенные источники", es: "Toca dos veces para ver las fuentes verificadas", ko: "두 번 탭하여 확인된 출처 보기", de: "Doppeltippen, um geprüfte Quellen anzuzeigen"))
                 .accessibilityIdentifier(LioHarnessStatusPresentation.sourcesToggleIdentifier)
 
                 if expanded {

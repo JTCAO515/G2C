@@ -154,7 +154,7 @@ class SearchRequest(WireModel):
     query: Annotated[str, Field(min_length=1, max_length=100)]
     city: Annotated[str, Field(min_length=1, max_length=50)]
     near: Point | None = None
-    locale: Literal['zh', 'en'] = 'zh'
+    locale: Literal['zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko', 'de'] = 'zh'
 
     @field_validator('city')
     @classmethod

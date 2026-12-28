@@ -19,7 +19,7 @@ from .lio_safety_said import _ALLERGY_THING, _NOT_FOOD as _NON_FOOD
 from .lio_harness.data import OfferShow
 
 ALLERGY_LEXICON_PATH = Path(__file__).with_name('lio_allergy_lexicon.v1.json')
-I18N_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko')
+I18N_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko', 'de')
 
 # The App's nine (LioFoodAllergen raw values), in the order the page lists them. They are the interface: never changed.
 KEYS = ('peanut', 'treeNuts', 'shellfish', 'fish', 'egg', 'milk', 'wheat', 'soy', 'sesame')
@@ -69,6 +69,8 @@ _I18N_ALL_CLEAR_CLAUSE = re.compile(
     r'|^(?:en realidad[ ,]+)?(?:ya )?no tengo (?:ninguna )?alergias?(?: alimentarias?)?$'
     r'|^(?:en realidad[ ,]+)?(?:ya )?no soy alergic[oa]$'
     r'|^(?:사실[ ,]+)?(?:저는|나는)? ?(?:식품 )?알레르기가? ?(?:없어요|없습니다|없어|아니에요|아닙니다|나았어요)$'
+    r'|^(?:eigentlich[ ,]+)?(?:ich habe )?(?:keine|nicht mehr) (?:lebensmittel)?allergien?$'
+    r'|^(?:eigentlich[ ,]+)?(?:ich bin )?(?:nicht|nicht mehr) allergisch$'
 )
 _I18N_FR_SPECIFIC = re.compile(
     r"\b(?:je suis|nous sommes|mon [\w-]+ est|ma [\w-]+ est) (?:aussi |tres |severement )?allergique\b"
@@ -80,12 +82,19 @@ _I18N_FR_SPECIFIC = re.compile(
     r"|\baucune allergie\b|\bplus d['’]?allergie\b"
 )
 _I18N_ES_SPECIFIC = re.compile(r'\balerg\w*|\banafilax\w*|\banafilact\w*|\bceliac\w*')
+_I18N_DE_SPECIFIC = re.compile(
+    r'\b(?:ich bin|wir sind|mein [\w-]+ ist|meine [\w-]+ ist) (?:auch |sehr |stark |schwer )?allergisch\b'
+    r'|\bich habe (?:eine |starke |schwere )?(?:starke |schwere )?[a-z]*allergien?\b'
+    r'|\b[a-z]+allergien?\b|\ballergisch gegen\b|\bkeine allergien?\b|\bnicht(?: mehr)? allergisch\b'
+    r'|\bzoliakie\b|\bunvertraglichkeit\w*'
+)
 _I18N_QUESTION_DOUBT = re.compile(
     r"\bqu['’]?est-ce qu['’]?une allergie\b|\best-ce que je suis allergique\b|\bque es una alergia\b|\bsoy alergic[oa]\s*\?"
+    r'|\bwas ist eine allergie\b|\bbin ich allergisch\s*\?'
     r'|アレルギーとは|アレルギーですか|что такое аллергия|есть ли у меня аллергия|알레르기가? ?뭐예요|알레르기인가요'
 )
 _I18N_CLAUSE_SPLIT = re.compile(
-    r'([,，;；]+|\b(?:mais|pero|но)\b|しかし|でも|ですが|ますが|けれど|けど|ものの|하지만|지만|는데|그런데)|(、+)'
+    r'([,，;；]+|\b(?:mais|pero|aber|но)\b|しかし|でも|ですが|ますが|けれど|けど|ものの|하지만|지만|는데|그런데)|(、+)'
 )
 _I18N_EXCEPTION = {
     'fr': re.compile(r"\b(?:sauf|hormis|excepte|a l['’]?exception|a part)\b|\bhors\b(?!\s*d['’]?oeuvre)"),
@@ -93,6 +102,7 @@ _I18N_EXCEPTION = {
     'ru': re.compile(r'(?<![а-я])(?:кроме|за исключением|помимо|исключая)(?![а-я])'),
     'es': re.compile(r'\b(?:excepto|aparte del?|con excepcion del?)\b|(?<!\ba )\bsalvo\b'),
     'ko': re.compile(r'외(?:에|의)|제외|빼고|(?<![가-힣])외(?![가-힣])'),
+    'de': re.compile(r'\b(?:ausser|außer|abgesehen von|mit ausnahme von)\b'),
 }
 
 
@@ -155,6 +165,8 @@ def _i18n_detect_locales(folded):
         out.append('fr')
     elif _I18N_ES_SPECIFIC.search(folded):
         out.append('es')
+    elif _I18N_DE_SPECIFIC.search(folded):
+        out.append('de')
     for locale in ('ja', 'ru', 'ko'):
         if any(pat.search(folded) for pat in lex['triggers'][locale]) or any(pat.search(folded) for pat in lex['reactions'][locale]):
             out.append(locale)

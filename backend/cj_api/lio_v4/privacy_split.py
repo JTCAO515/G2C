@@ -156,18 +156,42 @@ DEFAULT_ALIAS_GROUPS: tuple[tuple[str, ...], ...] = (
 _HONEST_CONFIRMATION_MEMORY_ERASED = {
     'zh': '好的，已停用并清除相关记忆记录，不会再提及或使用。',
     'en': 'Done — I have stopped and queued erasure of those saved memory items and will not mention or use them again.',
+    'fr': 'C’est fait — j’ai désactivé et lancé la suppression de ces éléments de mémoire et ne les mentionnerai plus.',
+    'ja': '完了しました。該当する保存済み記憶を停止し削除手続きを行いました。今後は言及・使用しません。',
+    'ru': 'Готово — я отключил и поставил в очередь на удаление эти записи памяти и больше не буду их упоминать или использовать.',
+    'es': 'Listo — he desactivado y programado el borrado de esos recuerdos guardados y no volveré a mencionarlos ni usarlos.',
+    'ko': '완료했어요 — 해당 저장된 기억을 중지하고 삭제 처리했으며 앞으로 다시 언급하거나 사용하지 않을게요.',
+    'de': 'Erledigt — ich habe diese gespeicherten Einträge deaktiviert, zur Löschung vorgemerkt und werde sie nicht mehr verwenden.',
 }
 _HONEST_CONFIRMATION_STOP_CITING_ONLY = {
     'zh': '好的，这些内容原本并未存进记忆库；我已停止引用相关来源，后续不会再提及或使用。',
     'en': 'Done — those details were not stored in your saved memory; I have stopped referencing those sources and will not mention or use them again.',
+    'fr': 'C’est fait — ces détails n’étaient pas enregistrés en mémoire ; j’ai cessé de citer ces sources et ne les mentionnerai plus.',
+    'ja': '完了しました。これらの内容は記憶に保存されていませんでした。該当出典の参照を停止し、今後は使用しません。',
+    'ru': 'Готово — эти сведения не хранились в вашей памяти; я перестал ссылаться на эти источники и больше не буду их упоминать.',
+    'es': 'Listo — esos datos no estaban guardados en tu memoria; dejé de citar esas fuentes y no volveré a mencionarlos.',
+    'ko': '완료했어요 — 이 내용은 원래 기억에 저장되지 않았으며, 관련 출처 인용을 중단해 앞으로 언급하거나 사용하지 않을게요.',
+    'de': 'Erledigt — diese Angaben waren nicht im Speicher abgelegt; ich zitiere diese Quellen nicht mehr und verwende sie nicht weiter.',
 }
 _HONEST_CONFIRMATION_MIXED = {
     'zh': '好的，已停用并清除其中已保存的记忆，对其余未入库内容也已停止引用来源，后续均不会再提及或使用。',
     'en': 'Done — I have stopped and queued erasure of the saved memory items, and stopped referencing the remaining unsaved sources; none will be mentioned or used again.',
+    'fr': 'C’est fait — j’ai désactivé et lancé la suppression des éléments enregistrés et cessé de citer les autres sources ; aucun ne sera réutilisé.',
+    'ja': '完了しました。保存済みの記憶を停止・削除し、未保存の出典参照も停止しました。今後は一切使用しません。',
+    'ru': 'Готово — сохранённые записи памяти отключены и поставлены на удаление, а ссылки на остальные источники остановлены.',
+    'es': 'Listo — desactivé y programé el borrado de los recuerdos guardados y dejé de citar las fuentes restantes; no se volverán a usar.',
+    'ko': '완료했어요 — 저장된 기억은 중지·삭제했고, 저장되지 않은 출처 인용도 중단해 앞으로 사용하지 않을게요.',
+    'de': 'Erledigt — gespeicherte Einträge wurden deaktiviert und zur Löschung vorgemerkt; die übrigen Quellen werden nicht mehr zitiert.',
 }
 _HONEST_CONFIRMATION_WHOLE_MEMORY = {
     'zh': '好的，已停用并提交全部已保存记忆的清理请求，后续不会再引用。',
     'en': 'Done — I have stopped and queued cleanup of all saved memory entries and will not reference them going forward.',
+    'fr': 'C’est fait — j’ai désactivé et demandé la suppression de toute la mémoire enregistrée ; je ne m’y référerai plus.',
+    'ja': '完了しました。保存されているすべての記憶を停止し削除を依頼しました。今後は参照しません。',
+    'ru': 'Готово — вся сохранённая память отключена и поставлена в очередь на очистку; далее она использоваться не будет.',
+    'es': 'Listo — he desactivado y programado el borrado de toda la memoria guardada y no volveré a consultarla.',
+    'ko': '완료했어요 — 저장된 모든 기억을 중지하고 정리 요청을 접수했으며 앞으로 참고하지 않을게요.',
+    'de': 'Erledigt — alle gespeicherten Einträge wurden deaktiviert und zur Bereinigung vorgemerkt; sie werden nicht mehr herangezogen.',
 }
 
 _ZH_CHAR_RE = re.compile(r'[\u3400-\u9fff]')
@@ -1132,16 +1156,17 @@ def _deterministic_cleanup_intent_id(account_scope: str, turn_id: str, target_di
 
 def _honest_confirmation(locale: str, actions: tuple[RevocationTargetAction, ...]) -> str:
     """Return a compile-time static zero-echo confirmation matching the real revocation actions."""
-    lang = 'zh' if locale == 'zh' else 'en'
+    from ..i18n_locales import SUPPORTED_LOCALES, normalize_locale
+    lang = normalize_locale(locale, enabled=SUPPORTED_LOCALES)
     if any(a.action_kind is RevocationActionKind.ERASE_ALL_MEMORY for a in actions):
-        return _HONEST_CONFIRMATION_WHOLE_MEMORY[lang]
+        return _HONEST_CONFIRMATION_WHOLE_MEMORY.get(lang, _HONEST_CONFIRMATION_WHOLE_MEMORY['en'])
     has_mem = any(a.action_kind is RevocationActionKind.ERASE_MEMORY_ITEM for a in actions)
     has_src = any(a.action_kind is RevocationActionKind.STOP_CITING_SOURCE for a in actions)
     if has_mem and has_src:
-        return _HONEST_CONFIRMATION_MIXED[lang]
+        return _HONEST_CONFIRMATION_MIXED.get(lang, _HONEST_CONFIRMATION_MIXED['en'])
     if has_mem:
-        return _HONEST_CONFIRMATION_MEMORY_ERASED[lang]
-    return _HONEST_CONFIRMATION_STOP_CITING_ONLY[lang]
+        return _HONEST_CONFIRMATION_MEMORY_ERASED.get(lang, _HONEST_CONFIRMATION_MEMORY_ERASED['en'])
+    return _HONEST_CONFIRMATION_STOP_CITING_ONLY.get(lang, _HONEST_CONFIRMATION_STOP_CITING_ONLY['en'])
 
 
 def _has_embedded_ocr_envelope(text: str) -> bool:

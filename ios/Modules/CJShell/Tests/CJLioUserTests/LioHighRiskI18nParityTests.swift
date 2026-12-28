@@ -2,12 +2,12 @@ import Foundation
 import Testing
 @testable import CJLioUser
 
-/// Issue #3645 (I18N-03): High-risk 7-language parity tests across all three domains
+/// Issue #3645 (I18N-03 / B110-7): High-risk 8-language parity tests across all three domains
 /// (Domain 1: Allergy / Diet / Emergency; Domain 2: Visa / 240h Transit / Safety / AI Disclaimers;
 /// Domain 3: Privacy Paths & I18N-03 Fail-Closed Gates).
 struct LioHighRiskI18nParityTests {
     private let allLanguages = LioLanguage.allCases
-    private let fiveNewLanguages: [LioLanguage] = [.french, .japanese, .russian, .spanish, .korean]
+    private let sixNewLanguages: [LioLanguage] = [.french, .japanese, .russian, .spanish, .korean, .german]
 
     // MARK: - Domain 1: Emergency, Anti-Scam, Local Support & Medical Card
 
@@ -35,7 +35,7 @@ struct LioHighRiskI18nParityTests {
             #expect(header.contains("110"), "\(language.bcp47) police header missing 110")
             #expect(subtitle.contains("110"), "\(language.bcp47) police subtitle missing 110")
 
-            if fiveNewLanguages.contains(language) {
+            if sixNewLanguages.contains(language) {
                 #expect(nav != LioAntiScamCopy.navigationTitle(.english), "\(language.bcp47) nav fell back to EN")
                 #expect(footnote != LioAntiScamCopy.offlineFootnote(.english), "\(language.bcp47) footnote fell back to EN")
                 #expect(footnote != LioAntiScamCopy.offlineFootnote(.chinese), "\(language.bcp47) footnote fell back to ZH")
@@ -53,7 +53,7 @@ struct LioHighRiskI18nParityTests {
             #expect(policeCard.travelerGloss.joined(separator: " ").contains("110"), "\(language.bcp47) police gloss missing 110")
             #expect(policeCard.travelerNote?.contains("12315") == true, "\(language.bcp47) police note missing 12315")
             #expect(policeCard.travelerNote?.contains("120") == true, "\(language.bcp47) police note missing 120")
-            if fiveNewLanguages.contains(language) {
+            if sixNewLanguages.contains(language) {
                 #expect(policeCard.glossLanguage == language)
                 #expect(policeCard.travelerGloss != policeCard.english, "\(language.bcp47) police gloss untranslated")
                 #expect(policeCard.travelerNote != policeCard.noteEN, "\(language.bcp47) police note untranslated")
@@ -68,7 +68,7 @@ struct LioHighRiskI18nParityTests {
                 #expect(card.mainZH == scenario.refusalZH)
                 #expect(card.leadZH == "您好：")
                 #expect(card.noteZH == "请勿拉扯或强行带离，谢谢。")
-                if fiveNewLanguages.contains(language) {
+                if sixNewLanguages.contains(language) {
                     #expect(scenario.title(language) != scenario.titleEN, "\(scenario.id) title EN leak in \(language.bcp47)")
                     #expect(scenario.redFlags(language) != scenario.redFlagsEN, "\(scenario.id) redFlags EN leak in \(language.bcp47)")
                     #expect(scenario.tips(language) != scenario.tipsEN, "\(scenario.id) tips EN leak in \(language.bcp47)")
@@ -91,12 +91,12 @@ struct LioHighRiskI18nParityTests {
                 if let detail = contact.detail {
                     let detailText = detail.localized(language)
                     #expect(!detailText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, "\(contact.id) detail \(language.bcp47)")
-                    if fiveNewLanguages.contains(language) {
+                    if sixNewLanguages.contains(language) {
                         #expect(detailText != detail.en, "\(contact.id) detail fell back to EN in \(language.bcp47)")
                         #expect(detailText != detail.zh, "\(contact.id) detail fell back to ZH in \(language.bcp47)")
                     }
                 }
-                if fiveNewLanguages.contains(language) {
+                if sixNewLanguages.contains(language) {
                     // French "Police" and "Ambulance" are genuine cognates with English; all other entries differ.
                     let isFrenchCognate = (language == .french && (contact.id == "police" || contact.id == "ambulance"))
                     if !isFrenchCognate {
@@ -138,7 +138,7 @@ struct LioHighRiskI18nParityTests {
                 LioLocalSupportCopy.searchCountries(language),
             ]
             #expect(labels.allSatisfy { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })
-            if fiveNewLanguages.contains(language) {
+            if sixNewLanguages.contains(language) {
                 #expect(LioLocalSupportCopy.title(language) != LioLocalSupportCopy.title(.english))
                 #expect(LioLocalSupportCopy.emergencyNumbers(language) != LioLocalSupportCopy.emergencyNumbers(.english))
                 #expect(LioLocalSupportCopy.availabilityMayChange(language) != LioLocalSupportCopy.availabilityMayChange(.english))
@@ -151,7 +151,7 @@ struct LioHighRiskI18nParityTests {
             for field in LocalMedicalCard.Field.allCases {
                 let label = field.title(language)
                 #expect(!label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, "\(field.rawValue) \(language.bcp47)")
-                if fiveNewLanguages.contains(language) {
+                if sixNewLanguages.contains(language) {
                     #expect(label != field.title(.english), "\(field.rawValue) fell back to EN in \(language.bcp47)")
                     let isJapaneseKanjiMatch = (language == .japanese && (field == .bloodType || field == .insurer))
                     if !isJapaneseKanjiMatch {
@@ -161,7 +161,7 @@ struct LioHighRiskI18nParityTests {
             }
             let disclosure = LioMedicalCardCopy.onDeviceDisclosure(language)
             #expect(!disclosure.isEmpty)
-            if fiveNewLanguages.contains(language) {
+            if sixNewLanguages.contains(language) {
                 #expect(disclosure != LioMedicalCardCopy.onDeviceDisclosure(.english))
                 #expect(disclosure != LioMedicalCardCopy.onDeviceDisclosure(.chinese))
                 #expect(LioMedicalCardCopy.title(language) != LioMedicalCardCopy.title(.english))
@@ -210,7 +210,7 @@ struct LioHighRiskI18nParityTests {
                     #expect(title.contains("240"), "\(language.bcp47) transit title missing 240")
                     #expect(detail.contains("10"), "\(language.bcp47) transit detail missing 10")
                 }
-                if fiveNewLanguages.contains(language) {
+                if sixNewLanguages.contains(language) {
                     #expect(title != policy.title(.english), "\(policy.rawValue) title EN leak in \(language.bcp47)")
                     #expect(detail != policy.detail(.english), "\(policy.rawValue) detail EN leak in \(language.bcp47)")
                 }
@@ -219,7 +219,7 @@ struct LioHighRiskI18nParityTests {
             for state in states {
                 let headline = state.headline(language)
                 #expect(!headline.isEmpty)
-                if fiveNewLanguages.contains(language) {
+                if sixNewLanguages.contains(language) {
                     #expect(headline != state.headline(.english), "headline EN leak in \(language.bcp47): \(headline)")
                     #expect(headline != state.headline(.chinese), "headline ZH leak in \(language.bcp47): \(headline)")
                 }
@@ -227,7 +227,7 @@ struct LioHighRiskI18nParityTests {
 
             let disclaimer = LioVisaStayCopy.onDeviceDisclaimer(language)
             #expect(!disclaimer.isEmpty)
-            if fiveNewLanguages.contains(language) {
+            if sixNewLanguages.contains(language) {
                 #expect(disclaimer != LioVisaStayCopy.onDeviceDisclaimer(.english))
                 #expect(LioVisaStayCopy.cardTitle(language) != LioVisaStayCopy.cardTitle(.english))
                 #expect(LioVisaStayCopy.latestAllowedExit(language) != LioVisaStayCopy.latestAllowedExit(.english))
@@ -241,7 +241,7 @@ struct LioHighRiskI18nParityTests {
                     #expect(step.summary(language).contains("110"), "\(language.bcp47) arrival emergency missing 110")
                     #expect(step.summary(language).contains("120"), "\(language.bcp47) arrival emergency missing 120")
                 }
-                if fiveNewLanguages.contains(language) {
+                if sixNewLanguages.contains(language) {
                     #expect(step.title(language) != step.title(.english), "arrival step \(step) title EN leak in \(language.bcp47)")
                     #expect(step.summary(language) != step.summary(.english), "arrival step \(step) summary EN leak in \(language.bcp47)")
                 }
@@ -255,11 +255,11 @@ struct LioHighRiskI18nParityTests {
             for reason in reasons {
                 let text = LioArrivalCopy.reasonText(reason, language)
                 #expect(!text.isEmpty)
-                if fiveNewLanguages.contains(language) {
+                if sixNewLanguages.contains(language) {
                     #expect(text != LioArrivalCopy.reasonText(reason, .english), "reason \(reason) EN leak in \(language.bcp47)")
                 }
             }
-            if fiveNewLanguages.contains(language) {
+            if sixNewLanguages.contains(language) {
                 #expect(wins != LioArrivalCopy.officialNoticeAlwaysWins(.english))
                 #expect(LioArrivalCopy.headlineVisaFree(maxDays: 30, language) != LioArrivalCopy.headlineVisaFree(maxDays: 30, .english))
                 #expect(LioArrivalCopy.headlineTransit(maxDays: 10, language) != LioArrivalCopy.headlineTransit(maxDays: 10, .english))
@@ -272,14 +272,14 @@ struct LioHighRiskI18nParityTests {
                 #expect(!title.isEmpty && !detail.isEmpty)
                 #expect(!title.localizedCaseInsensitiveContains("http") && !detail.localizedCaseInsensitiveContains("http"))
                 #expect(!title.contains("www.") && !detail.contains("www."))
-                if fiveNewLanguages.contains(language) {
+                if sixNewLanguages.contains(language) {
                     #expect(title != option.title(.english), "internet \(option) title EN leak in \(language.bcp47)")
                     #expect(detail != option.detail(.english), "internet \(option) detail EN leak in \(language.bcp47)")
                 }
             }
             let internetFoot = LioArrivalInternetOption.footnote(language)
             #expect(!internetFoot.isEmpty && !internetFoot.localizedCaseInsensitiveContains("http"))
-            if fiveNewLanguages.contains(language) {
+            if sixNewLanguages.contains(language) {
                 #expect(internetFoot != LioArrivalInternetOption.footnote(.english))
             }
 
@@ -289,14 +289,14 @@ struct LioHighRiskI18nParityTests {
                 #expect(!title.isEmpty && !detail.isEmpty)
                 #expect(!title.localizedCaseInsensitiveContains("http") && !detail.localizedCaseInsensitiveContains("http"))
                 #expect(!title.contains("www.") && !detail.contains("www."))
-                if fiveNewLanguages.contains(language) {
+                if sixNewLanguages.contains(language) {
                     #expect(title != option.title(.english), "transfer \(option) title EN leak in \(language.bcp47)")
                     #expect(detail != option.detail(.english), "transfer \(option) detail EN leak in \(language.bcp47)")
                 }
             }
             let transferFoot = LioArrivalTransferOption.footnote(language)
             #expect(!transferFoot.isEmpty && !transferFoot.localizedCaseInsensitiveContains("http"))
-            if fiveNewLanguages.contains(language) {
+            if sixNewLanguages.contains(language) {
                 #expect(transferFoot != LioArrivalTransferOption.footnote(.english))
             }
 
@@ -311,7 +311,7 @@ struct LioHighRiskI18nParityTests {
             ]
             for (value, enValue) in taxiLabels {
                 #expect(!value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                if fiveNewLanguages.contains(language) {
+                if sixNewLanguages.contains(language) {
                     #expect(value != enValue, "arrival taxi EN leak in \(language.bcp47): \(value)")
                 }
             }
@@ -336,7 +336,7 @@ struct LioHighRiskI18nParityTests {
             canDeleteAccount: true
         )
 
-        for language in fiveNewLanguages {
+        for language in sixNewLanguages {
             let aiAndMem = try #require(paths.aiChoices(language))
             let aiOnly = try #require(aiOnlyPaths.aiChoices(language))
             let loc = paths.location(language)
@@ -361,7 +361,7 @@ struct LioHighRiskI18nParityTests {
     }
 
     @Test func i18n03FailClosedSafetyAndConsentGatesStayEnforcedUntilNativeSignoff() {
-        for language in fiveNewLanguages {
+        for language in sixNewLanguages {
             #expect(!LioAllergyOfferCopy.outsideTheListDraft(language).nativeReviewed)
             #expect(LioAllergyOfferCopy.outsideTheList(language) == LioAllergyOfferCopy.outsideTheList(.english))
             #expect(!LioAllergyStaffCard.travelerTemplateDraft(language).nativeReviewed)

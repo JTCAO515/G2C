@@ -258,9 +258,9 @@ test('v4_i18n covers all 7 App languages + website German (de) with 100% key, pl
     }
   }
 
-  // Legacy wire fallback maps website German -> en while keeping all 7 App languages verbatim
-  assert.equal(toLegacyWireLocale('de'), 'en');
-  for (const appLoc of ['en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko']) {
+  // All 8 App & Web languages (including German de) pass through verbatim on wire
+  assert.equal(toLegacyWireLocale('de'), 'de');
+  for (const appLoc of ['en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko', 'de']) {
     assert.equal(toLegacyWireLocale(appLoc), appLoc);
   }
 });

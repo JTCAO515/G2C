@@ -37,7 +37,8 @@ enum LioAllergyOfferCopy {
             ja: "レストランの店員に見せるアレルギーカードを作りますか？",
             ru: "Создать карточку аллергии для показа персоналу ресторана?",
             es: "¿Crear una tarjeta de alergias para mostrar al personal del restaurante?",
-            ko: "식당 직원에게 보여줄 알레르기 카드를 만들까요?"
+            ko: "식당 직원에게 보여줄 알레르기 카드를 만들까요?",
+            de: "Allergiekarte für das Restaurantpersonal erstellen?"
         )
     }
 
@@ -50,33 +51,34 @@ enum LioAllergyOfferCopy {
             ja: "アレルギーカードを作る",
             ru: "Создать карточку аллергии",
             es: "Crear la tarjeta de alergias",
-            ko: "알레르기 카드 만들기"
+            ko: "알레르기 카드 만들기",
+            de: "Allergiekarte erstellen"
         )
     }
 
     static func pageTitle(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Allergy card", zh: "过敏卡", fr: "Carte d'allergies", ja: "アレルギーカード", ru: "Карточка аллергии", es: "Tarjeta de alergias", ko: "알레르기 카드")
+        LioShowCardI18n.text(language, en: "Allergy card", zh: "过敏卡", fr: "Carte d'allergies", ja: "アレルギーカード", ru: "Карточка аллергии", es: "Tarjeta de alergias", ko: "알레르기 카드", de: "Allergiekarte")
     }
     static func listTitle(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Allergic to", zh: "过敏的食物", fr: "Allergique à", ja: "アレルギー食材", ru: "Аллергия на", es: "Alergia a", ko: "알레르기 항목")
+        LioShowCardI18n.text(language, en: "Allergic to", zh: "过敏的食物", fr: "Allergique à", ja: "アレルギー食材", ru: "Аллергия на", es: "Alergia a", ko: "알레르기 항목", de: "Allergisch gegen")
     }
     static func confirm(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Confirm", zh: "确认", fr: "Confirmer", ja: "確認", ru: "Подтвердить", es: "Confirmar", ko: "확인")
+        LioShowCardI18n.text(language, en: "Confirm", zh: "确认", fr: "Confirmer", ja: "確認", ru: "Подтвердить", es: "Confirmar", ko: "확인", de: "Bestätigen")
     }
     static func close(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Close", zh: "关闭", fr: "Fermer", ja: "閉じる", ru: "Закрыть", es: "Cerrar", ko: "닫기")
+        LioShowCardI18n.text(language, en: "Close", zh: "关闭", fr: "Fermer", ja: "閉じる", ru: "Закрыть", es: "Cerrar", ko: "닫기", de: "Schließen")
     }
     static func showFull(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Show full screen", zh: "全屏出示", fr: "Afficher en plein écran", ja: "全画面で表示", ru: "Показать на весь экран", es: "Mostrar en pantalla completa", ko: "전체 화면으로 보기")
+        LioShowCardI18n.text(language, en: "Show full screen", zh: "全屏出示", fr: "Afficher en plein écran", ja: "全画面で表示", ru: "Показать на весь экран", es: "Mostrar en pantalla completa", ko: "전체 화면으로 보기", de: "Im Vollbild zeigen")
     }
     static func selected(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Selected", zh: "已选", fr: "Sélectionné", ja: "選択済み", ru: "Выбрано", es: "Seleccionado", ko: "선택됨")
+        LioShowCardI18n.text(language, en: "Selected", zh: "已选", fr: "Sélectionné", ja: "選択済み", ru: "Выбрано", es: "Seleccionado", ko: "선택됨", de: "Ausgewählt")
     }
     static func notSelected(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Not selected", zh: "未选", fr: "Non sélectionné", ja: "未選択", ru: "Не выбрано", es: "No seleccionado", ko: "선택 안 됨")
+        LioShowCardI18n.text(language, en: "Not selected", zh: "未选", fr: "Non sélectionné", ja: "未選択", ru: "Не выбрано", es: "No seleccionado", ko: "선택 안 됨", de: "Nicht ausgewählt")
     }
 
-    /// I18N-03 draft disclaimer record: new 5 languages carry `nativeReviewed = false`.
+    /// I18N-03 draft disclaimer record: non-baseline languages carry `nativeReviewed = false`.
     static func outsideTheListDraft(_ language: LioLanguage) -> LioLocalizedSafetyCopy {
         let text = LioShowCardI18n.text(
             language,
@@ -85,14 +87,15 @@ enum LioAllergyOfferCopy {
             fr: "Pour toute allergie ne figurant pas dans cette liste, veuillez le signaler directement au personnel.",
             ja: "この一覧にないアレルギーについては、店員に直接お伝えください。",
             ru: "О любой аллергии, не указанной в этом списке, сообщите персоналу напрямую.",
-            es: "Para cualquier alergia que no esté en esta lista, avise directamente al personal.",
-            ko: "이 목록에 없는 알레르기는 직원에게 직접 말씀해 주세요."
+            es: "Para cualquier alergia que no esté en esta lista, avisa directamente al personal.",
+            ko: "이 목록에 없는 알레르기는 직원에게 직접 말씀해 주세요.",
+            de: "Bitte teile Allergien, die nicht auf dieser Liste stehen, dem Personal direkt mit."
         )
         return LioLocalizedSafetyCopy(language: language, text: text, nativeReviewed: isNativeReviewed(language))
     }
 
     /// Shown to the traveller under the list only, never on the card. Chinese wording approved 2026-12-18.
-    /// I18N-03: defaults to reviewed English for unreviewed `fr/ja/ru/es/ko` unless `allowUnreviewed` is explicitly true.
+    /// I18N-03: defaults to reviewed English for unreviewed `fr/ja/ru/es/ko/de` unless `allowUnreviewed` is explicitly true.
     static func outsideTheList(_ language: LioLanguage, allowUnreviewed: Bool = false) -> String {
         let draft = outsideTheListDraft(language)
         if draft.nativeReviewed || allowUnreviewed { return draft.text }
@@ -107,8 +110,9 @@ enum LioAllergyOfferCopy {
             fr: "La carte ne change qu'après avoir appuyé sur Confirmer.",
             ja: "「確認」をタップするとカードが更新されます。",
             ru: "Карточка обновится только после нажатия «Подтвердить».",
-            es: "La tarjeta solo cambia cuando pulsa Confirmar.",
-            ko: "「확인」을 눌러야 카드가 업데이트됩니다."
+            es: "La tarjeta solo cambia cuando pulsas Confirmar.",
+            ko: "「확인」을 눌러야 카드가 업데이트돼요.",
+            de: "Die Karte ändert sich erst, wenn du auf „Bestätigen“ tippst."
         )
     }
 
@@ -120,8 +124,9 @@ enum LioAllergyOfferCopy {
             fr: "Sélectionnez au moins un élément pour créer la carte.",
             ja: "カードを作るには少なくとも1つ選択してください。",
             ru: "Выберите хотя бы один пункт, чтобы создать карточку.",
-            es: "Elija al menos una opción para crear la tarjeta.",
-            ko: "카드를 만들려면 최소 한 가지를 선택하세요."
+            es: "Elige al menos una opción para crear la tarjeta.",
+            ko: "카드를 만들려면 최소 한 가지를 선택하세요.",
+            de: "Wähle mindestens einen Eintrag aus, um die Karte zu erstellen."
         )
     }
 
@@ -133,8 +138,9 @@ enum LioAllergyOfferCopy {
             fr: "Impossible d'enregistrer sur ce téléphone, mais vous pouvez toujours montrer la carte.",
             ja: "この端末に保存できませんでしたが、カードはそのまま表示できます。",
             ru: "Не удалось сохранить на этом телефоне, но карточку всё равно можно показать.",
-            es: "No se pudo guardar en este teléfono, pero aún puede mostrar la tarjeta.",
-            ko: "이 휴대폰에 저장하지 못했지만 카드는 계속 보여줄 수 있습니다."
+            es: "No se pudo guardar en este teléfono, pero aún puedes mostrar la tarjeta.",
+            ko: "이 휴대폰에 저장하지 못했지만 카드는 계속 보여줄 수 있어요.",
+            de: "Das konnte nicht auf diesem Handy gespeichert werden, aber du kannst die Karte trotzdem zeigen."
         )
     }
 
@@ -146,8 +152,9 @@ enum LioAllergyOfferCopy {
             fr: "Vos informations enregistrées sont indisponibles. Vous pouvez montrer cette carte, mais les modifications ne seront pas enregistrées. Rouvrez la liste pour réessayer.",
             ja: "保存済みの情報を開けません。カードは表示できますが、今回の変更は保存されません。一覧を開き直してお試しください。",
             ru: "Сохранённые данные недоступны. Карточку можно показать, но изменения не сохранятся. Откройте список заново, чтобы повторить.",
-            es: "Sus datos guardados no están disponibles. Puede mostrar esta tarjeta, pero los cambios no se guardarán. Vuelva a abrir la lista para intentarlo de nuevo.",
-            ko: "저장된 정보를 열 수 없습니다. 카드는 보여줄 수 있지만 이번 변경 사항은 저장되지 않습니다. 목록을 다시 열어 시도해 주세요."
+            es: "Tus datos guardados no están disponibles. Puedes mostrar esta tarjeta, pero los cambios no se guardarán. Vuelve a abrir la lista para intentarlo de nuevo.",
+            ko: "저장된 정보를 열 수 없어요. 카드는 보여줄 수 있지만 이번 변경 사항은 저장되지 않아요. 목록을 다시 열어 시도해 주세요.",
+            de: "Deine gespeicherten Angaben sind nicht verfügbar. Du kannst diese Karte zeigen, aber Änderungen werden nicht gespeichert. Öffne die Liste erneut, um es noch einmal zu versuchen."
         )
     }
 }
@@ -189,7 +196,7 @@ enum LioAllergyStaffCard {
         return localizedNames(list.map { $0.title(language) }, language: language)
     }
 
-    /// I18N-03 draft traveler-side template; new 5 languages carry `nativeReviewed = false`.
+    /// I18N-03 draft traveler-side template; non-baseline languages carry `nativeReviewed = false`.
     static func travelerTemplateDraft(_ language: LioLanguage) -> LioLocalizedSafetyCopy {
         let text = LioShowCardI18n.text(
             language,
@@ -199,7 +206,8 @@ enum LioAllergyStaffCard {
             ja: "私たちのテーブルに{}アレルギーの人がいます。調味料・ソース・だしを含めて使わず、同じ鍋や油での調理も避けてください。不明な場合は教えてください。",
             ru: "У кого-то за нашим столиком аллергия на {}. Пожалуйста, исключите это, включая приправы, соусы и бульоны, и не готовьте нашу еду в общей посуде или на общем масле. Если вы не уверены, сообщите нам.",
             es: "Alguien en nuestra mesa es alérgico a {}. Por favor, evítelo, incluidos condimentos, salsas y caldos, y no cocine nuestra comida en el mismo wok ni aceite compartido. Si no está seguro, díganoslo.",
-            ko: "저희 테이블에 {} 알레르기가 있는 사람이 있습니다. 양념, 소스, 육수를 포함해 빼 주시고, 같은 팬이나 기름으로 조리하지 말아 주세요. 확실하지 않으면 말씀해 주세요."
+            ko: "저희 테이블에 {} 알레르기가 있는 사람이 있어요. 양념, 소스, 육수를 포함해 빼 주시고, 같은 팬이나 기름으로 조리하지 말아 주세요. 확실하지 않으면 말씀해 주세요.",
+            de: "Jemand an unserem Tisch ist allergisch gegen {}. Bitte weglassen – auch in Gewürzen, Soßen und Brühen – und bitte kein gemeinsames Kochgeschirr oder Öl verwenden. Wenn Sie unsicher sind, sagen Sie uns bitte Bescheid."
         )
         return LioLocalizedSafetyCopy(language: language, text: text, nativeReviewed: isNativeReviewed(language))
     }

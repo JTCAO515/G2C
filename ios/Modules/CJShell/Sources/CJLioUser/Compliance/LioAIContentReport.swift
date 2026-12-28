@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-// MARK: - Report Reason (7 languages, exhaustive)
+// MARK: - Report Reason (8 languages, exhaustive)
 
 /// Closed set of user-selectable reasons for reporting a generative AI response
 /// (App Store Review Guidelines 1.2 & 5.1).
@@ -25,7 +25,8 @@ public enum LioAIContentReportReason: String, CaseIterable, Codable, Hashable, I
                 ja: "情報が不正確または古い",
                 ko: "부정확하거나 오래된 정보",
                 ru: "Неточная или устаревшая информация",
-                es: "Información inexacta o desactualizada"
+                es: "Información inexacta o desactualizada",
+                de: "Ungenaue oder veraltete Angaben"
             )
         case .unsafeOrHarmful:
             LioAIContentReportCopy.pick(
@@ -36,7 +37,8 @@ public enum LioAIContentReportReason: String, CaseIterable, Codable, Hashable, I
                 ja: "危険・有害または不適切な内容",
                 ko: "위험하거나 유해하거나 부적절한 내용",
                 ru: "Небезопасный, вредный или неуместный контент",
-                es: "Contenido inseguro, dañino o inapropiado"
+                es: "Contenido inseguro, dañino o inapropiado",
+                de: "Unsicher, schädlich oder unangemessen"
             )
         case .medicalOrLegalOverreach:
             LioAIContentReportCopy.pick(
@@ -47,7 +49,8 @@ public enum LioAIContentReportReason: String, CaseIterable, Codable, Hashable, I
                 ja: "医療診断や法的助言に踏み込んでいる",
                 ko: "의료 진단 또는 법률 자문 제공",
                 ru: "Медицинский диагноз или юридический совет",
-                es: "Diagnóstico médico o asesoramiento legal"
+                es: "Diagnóstico médico o asesoramiento legal",
+                de: "Medizinische Diagnose oder Rechtsberatung"
             )
         case .privacyConcern:
             LioAIContentReportCopy.pick(
@@ -58,7 +61,8 @@ public enum LioAIContentReportReason: String, CaseIterable, Codable, Hashable, I
                 ja: "プライバシーや個人情報に関する懸念",
                 ko: "개인정보 또는 프라이버시 우려",
                 ru: "Вопрос конфиденциальности или личных данных",
-                es: "Preocupación por privacidad o datos personales"
+                es: "Preocupación por privacidad o datos personales",
+                de: "Datenschutz oder persönliche Daten"
             )
         case .other:
             LioAIContentReportCopy.pick(
@@ -69,7 +73,8 @@ public enum LioAIContentReportReason: String, CaseIterable, Codable, Hashable, I
                 ja: "その他の問題",
                 ko: "기타 문제",
                 ru: "Другая проблема",
-                es: "Otro problema"
+                es: "Otro problema",
+                de: "Anderes Problem"
             )
         }
     }
@@ -85,7 +90,8 @@ public enum LioAIContentReportReason: String, CaseIterable, Codable, Hashable, I
                 ja: "営業時間、料金、経路、チケット規定、ビザ情報の誤り。",
                 ko: "운영 시간, 요금, 경로, 티켓 규정 또는 비자 정보 오류.",
                 ru: "Ошибки в часах работы, ценах, маршрутах, правилах билетов или виз.",
-                es: "Horarios, precios, rutas, normas de entradas o visados erróneos."
+                es: "Horarios, precios, rutas, normas de entradas o visados erróneos.",
+                de: "Falsche Öffnungszeiten, Preise, Routen, Ticketregeln oder Visa-Angaben."
             )
         case .unsafeOrHarmful:
             LioAIContentReportCopy.pick(
@@ -96,7 +102,8 @@ public enum LioAIContentReportReason: String, CaseIterable, Codable, Hashable, I
                 ja: "危険な指示、不快な表現、誤解を招く緊急案内。",
                 ko: "위험한 안내, 불쾌한 표현 또는 잘못된 긴급 대처 정보.",
                 ru: "Опасные советы, оскорбительный текст или неверные экстренные инструкции.",
-                es: "Instrucciones peligrosas, texto ofensivo o guía de emergencia errónea."
+                es: "Instrucciones peligrosas, texto ofensivo o guía de emergencia errónea.",
+                de: "Riskante Hinweise, anstößige Formulierungen oder irreführende Notfalltipps."
             )
         case .medicalOrLegalOverreach:
             LioAIContentReportCopy.pick(
@@ -107,7 +114,8 @@ public enum LioAIContentReportReason: String, CaseIterable, Codable, Hashable, I
                 ja: "病名の診断、服薬の指示、法的な断定をしている。",
                 ko: "질병 진단, 약물 처방 안내 또는 법적 단정을 내림.",
                 ru: "Ставит диагноз, назначает лекарства или даёт правовые заключения.",
-                es: "Diagnostica enfermedades, indica medicación o da conclusiones legales."
+                es: "Diagnostica enfermedades, indica medicación o da conclusiones legales.",
+                de: "Stellt Diagnosen, empfiehlt Arzneimittel oder gibt verbindliche Rechtsauskünfte."
             )
         case .privacyConcern:
             LioAIContentReportCopy.pick(
@@ -118,7 +126,8 @@ public enum LioAIContentReportReason: String, CaseIterable, Codable, Hashable, I
                 ja: "個人情報や連絡先などの意図しない表示・要求。",
                 ko: "개인정보나 연락처 등의 의도치 않은 노출 또는 요청.",
                 ru: "Неожиданное раскрытие или запрос личных и контактных данных.",
-                es: "Exposición o solicitud inesperada de datos personales o de contacto."
+                es: "Exposición o solicitud inesperada de datos personales o de contacto.",
+                de: "Unerwartete Anzeige oder Abfrage persönlicher Daten oder Kontaktdaten."
             )
         case .other:
             LioAIContentReportCopy.pick(
@@ -129,7 +138,8 @@ public enum LioAIContentReportReason: String, CaseIterable, Codable, Hashable, I
                 ja: "この AI 生成回答にその他の確認が必要な点があります。",
                 ko: "이 AI 생성 답변에 다른 검토 필요 사항이 있습니다.",
                 ru: "Другая причина для проверки этого ответа ИИ.",
-                es: "Otro aspecto de esta respuesta generada por IA requiere revisión."
+                es: "Otro aspecto de esta respuesta generada por IA requiere revisión.",
+                de: "Ein anderer Punkt dieser KI-Antwort sollte geprüft werden."
             )
         }
     }
@@ -143,10 +153,10 @@ public enum LioAIContentReportReason: String, CaseIterable, Codable, Hashable, I
     }
 }
 
-// MARK: - 7-Language Compliance Copy & AI Disclaimer Constants
+// MARK: - 8-Language Compliance Copy & AI Disclaimer Constants
 
 public enum LioAIContentReportCopy {
-    /// Canonical generative AI disclaimers in all 7 supported languages.
+    /// Canonical generative AI disclaimers in all 8 supported languages.
     /// Explicitly informs travellers that content is AI-assisted, official sources govern travel/safety/medical/ticketing
     /// matters, and the app does not provide medical diagnosis or legal advice.
     public static let disclaimersByLanguage: [LioLanguage: String] = [
@@ -156,10 +166,11 @@ public enum LioAIContentReportCopy {
         .japanese: "生成 AI の補助により作成された内容のため、誤りがある場合があります。移動・安全・医療・チケットに関する情報は必ず公式情報をご確認ください。本内容は医療診断や法的助言ではありません。",
         .korean: "생성형 AI의 도움으로 작성되어 오류가 있을 수 있습니다. 이동·안전·의료·티켓 정보는 반드시 공식 안내를 확인하세요. 이 내용은 의료 진단이나 법률 자문이 아닙니다.",
         .russian: "Ответ создан с помощью генеративного ИИ и может содержать ошибки. Всегда проверяйте сведения о поездках, безопасности, медицине и билетах по официальным источникам. Это не медицинский диагноз и не юридическая консультация.",
-        .spanish: "Generado con ayuda de IA y puede contener errores. Confirma siempre los datos de viaje, seguridad, salud y entradas en fuentes oficiales. No constituye diagnóstico médico ni asesoramiento legal."
+        .spanish: "Generado con ayuda de IA y puede contener errores. Confirma siempre los datos de viaje, seguridad, salud y entradas en fuentes oficiales. No constituye diagnóstico médico ni asesoramiento legal.",
+        .german: "Mit KI-Unterstützung erstellt und möglicherweise ungenau. Prüfe Reise-, Sicherheits-, Gesundheits- und Ticketangaben stets anhand offizieller Quellen. Dies stellt keine medizinische Diagnose und keine Rechtsberatung dar."
     ]
 
-    /// Resolves any raw BCP-47/POSIX/short tag into the closed 7-language set, falling back to `.english`.
+    /// Resolves any raw BCP-47/POSIX/short tag into the closed 8-language set, falling back to `.english`.
     public static func resolveLanguage(_ rawTag: String) -> LioLanguage {
         LioLanguage(normalizing: rawTag)
     }
@@ -180,7 +191,8 @@ public enum LioAIContentReportCopy {
         ja: String,
         ko: String,
         ru: String,
-        es: String
+        es: String,
+        de: String
     ) -> String {
         switch language {
         case .english: en
@@ -190,6 +202,7 @@ public enum LioAIContentReportCopy {
         case .korean: ko
         case .russian: ru
         case .spanish: es
+        case .german: de
         }
     }
 
@@ -201,7 +214,8 @@ public enum LioAIContentReportCopy {
              ja: "報告",
              ko: "신고",
              ru: "Сообщить",
-             es: "Informar")
+             es: "Informar",
+             de: "Melden")
     }
 
     public static func reportAccessibilityLabel(_ l: LioLanguage) -> String {
@@ -212,7 +226,8 @@ public enum LioAIContentReportCopy {
              ja: "この AI 回答を報告",
              ko: "이 AI 답변 신고",
              ru: "Сообщить об этом ответе ИИ",
-             es: "Informar sobre esta respuesta de IA")
+             es: "Informar sobre esta respuesta de IA",
+             de: "Diese KI-Antwort melden")
     }
 
     public static func sheetTitle(_ l: LioLanguage) -> String {
@@ -223,7 +238,8 @@ public enum LioAIContentReportCopy {
              ja: "AI 回答を報告",
              ko: "AI 답변 신고",
              ru: "Жалоба на ответ ИИ",
-             es: "Informar sobre respuesta IA")
+             es: "Informar sobre respuesta IA",
+             de: "KI-Antwort melden")
     }
 
     public static func sheetSubtitle(_ l: LioLanguage) -> String {
@@ -234,7 +250,8 @@ public enum LioAIContentReportCopy {
              ja: "不正確または不適切な回答の確認にご協力ください。送信されるのはメッセージ ID、理由、任意の説明のみです。",
              ko: "부정확하거나 위험한 답변을 검토할 수 있도록 도와주세요. 메시지 ID, 사유, 선택 메모만 전송됩니다.",
              ru: "Помогите нам проверить неточные или опасные ответы. Отправляются только ID сообщения, причина и ваш необязательный комментарий.",
-             es: "Ayúdanos a revisar respuestas inexactas o inseguras. Solo se envían el ID del mensaje, el motivo y tu nota opcional.")
+             es: "Ayúdanos a revisar respuestas inexactas o inseguras. Solo se envían el ID del mensaje, el motivo y tu nota opcional.",
+             de: "Hilf uns, ungenaue oder unsichere Antworten zu prüfen. Es werden nur die Nachrichten-ID, der Grund und deine optionale Notiz gesendet.")
     }
 
     public static func reasonSectionTitle(_ l: LioLanguage) -> String {
@@ -245,7 +262,8 @@ public enum LioAIContentReportCopy {
              ja: "報告の理由",
              ko: "신고 사유",
              ru: "Причина",
-             es: "Motivo")
+             es: "Motivo",
+             de: "Grund")
     }
 
     public static func noteSectionTitle(_ l: LioLanguage) -> String {
@@ -256,7 +274,8 @@ public enum LioAIContentReportCopy {
              ja: "補足説明（任意）",
              ko: "추가 설명(선택 사항)",
              ru: "Дополнительно (необязательно)",
-             es: "Detalles adicionales (opcional)")
+             es: "Detalles adicionales (opcional)",
+             de: "Weitere Angaben (optional)")
     }
 
     public static func notePlaceholder(_ l: LioLanguage) -> String {
@@ -267,7 +286,8 @@ public enum LioAIContentReportCopy {
              ja: "パスポート番号・カード番号・メール・電話番号を除いて記載してください。",
              ko: "여권·카드 번호, 이메일, 전화번호 없이 문제를 설명해 주세요.",
              ru: "Опишите проблему без паспорта, карты, почты и телефона.",
-             es: "Describe el problema sin pasaporte, tarjeta, correo ni teléfono.")
+             es: "Describe el problema sin pasaporte, tarjeta, correo ni teléfono.",
+             de: "Beschreibe das Problem ohne Reisepass-, Karten-, E-Mail- oder Telefonnummern.")
     }
 
     public static func privacyHint(_ l: LioLanguage) -> String {
@@ -278,7 +298,8 @@ public enum LioAIContentReportCopy {
              ja: "メール、電話番号、身分証・カード番号などの個人情報は送信前に自動で除去されます。",
              ko: "이메일, 전화번호, 신분증 및 카드 번호는 전송 전 자동으로 제거됩니다.",
              ru: "Почта, телефоны, номера документов и карт удаляются автоматически перед отправкой.",
-             es: "Los correos, teléfonos, documentos y tarjetas se eliminan automáticamente antes del envío.")
+             es: "Los correos, teléfonos, documentos y tarjetas se eliminan automáticamente antes del envío.",
+             de: "Persönliche Angaben wie E-Mail, Telefon-, Ausweis- und Kartennummern werden vor dem Senden automatisch entfernt.")
     }
 
     public static func sensitiveDetectedNotice(_ l: LioLanguage) -> String {
@@ -289,7 +310,8 @@ public enum LioAIContentReportCopy {
              ja: "個人情報の可能性がある内容を検出しました。送信前に自動で伏せ字化されます。",
              ko: "개인정보로 보이는 내용이 감지되었습니다. 전송 전 자동으로 마스킹됩니다.",
              ru: "Обнаружены возможные личные данные. Они будут автоматически скрыты перед отправкой.",
-             es: "Se detectaron posibles datos personales. Se ocultarán automáticamente antes del envío.")
+             es: "Se detectaron posibles datos personales. Se ocultarán automáticamente antes del envío.",
+             de: "Mögliche persönliche Daten erkannt. Sie werden vor dem Senden automatisch geschwärzt.")
     }
 
     public static func submitButton(_ l: LioLanguage) -> String {
@@ -300,7 +322,8 @@ public enum LioAIContentReportCopy {
              ja: "報告を送信",
              ko: "신고 제출",
              ru: "Отправить жалобу",
-             es: "Enviar informe")
+             es: "Enviar informe",
+             de: "Meldung senden")
     }
 
     public static func submittingLabel(_ l: LioLanguage) -> String {
@@ -311,7 +334,8 @@ public enum LioAIContentReportCopy {
              ja: "送信中…",
              ko: "제출 중…",
              ru: "Отправка…",
-             es: "Enviando…")
+             es: "Enviando…",
+             de: "Wird gesendet…")
     }
 
     public static func cancelButton(_ l: LioLanguage) -> String {
@@ -322,7 +346,8 @@ public enum LioAIContentReportCopy {
              ja: "キャンセル",
              ko: "취소",
              ru: "Отмена",
-             es: "Cancelar")
+             es: "Cancelar",
+             de: "Abbrechen")
     }
 
     public static func doneButton(_ l: LioLanguage) -> String {
@@ -333,7 +358,8 @@ public enum LioAIContentReportCopy {
              ja: "完了",
              ko: "완료",
              ru: "Готово",
-             es: "Listo")
+             es: "Listo",
+             de: "Fertig")
     }
 
     public static func retryButton(_ l: LioLanguage) -> String {
@@ -344,7 +370,8 @@ public enum LioAIContentReportCopy {
              ja: "今すぐ再試行",
              ko: "지금 다시 시도",
              ru: "Повторить сейчас",
-             es: "Reintentar ahora")
+             es: "Reintentar ahora",
+             de: "Jetzt erneut versuchen")
     }
 
     public static func receiptTitle(_ l: LioLanguage) -> String {
@@ -355,7 +382,8 @@ public enum LioAIContentReportCopy {
              ja: "報告を受け付けました",
              ko: "신고가 접수되었습니다",
              ru: "Жалоба получена",
-             es: "Informe recibido")
+             es: "Informe recibido",
+             de: "Meldung erhalten")
     }
 
     public static func receiptBody(_ l: LioLanguage) -> String {
@@ -366,7 +394,8 @@ public enum LioAIContentReportCopy {
              ja: "ありがとうございます。安全チームが確認し、Lio の改善に役立てます。",
              ko: "감사합니다. 안전 검토 팀이 내용을 확인해 Lio 개선에 반영하겠습니다.",
              ru: "Спасибо. Команда безопасности проверит обращение и использует его для улучшения Lio.",
-             es: "Gracias. Nuestro equipo de seguridad revisará el informe para mejorar Lio.")
+             es: "Gracias. Nuestro equipo de seguridad revisará el informe para mejorar Lio.",
+             de: "Vielen Dank. Unser Sicherheitsteam prüft deine Meldung, um Lio weiter zu verbessern.")
     }
 
     public static func receiptIDLabel(_ l: LioLanguage) -> String {
@@ -377,7 +406,8 @@ public enum LioAIContentReportCopy {
              ja: "受付番号",
              ko: "접수 번호",
              ru: "Номер квитанции",
-             es: "ID de recibo")
+             es: "ID de recibo",
+             de: "Referenznummer")
     }
 
     public static func offlineTitle(_ l: LioLanguage) -> String {
@@ -388,7 +418,8 @@ public enum LioAIContentReportCopy {
              ja: "オフライン保存済み",
              ko: "오프라인 저장됨",
              ru: "Сохранено офлайн",
-             es: "Guardado sin conexión")
+             es: "Guardado sin conexión",
+             de: "Offline gespeichert")
     }
 
     public static func offlineBody(_ l: LioLanguage) -> String {
@@ -399,7 +430,8 @@ public enum LioAIContentReportCopy {
              ja: "現在オフラインです。個人情報除去済みの報告はこの端末に保存されており、オンライン時に再試行できます。",
              ko: "현재 오프라인 상태입니다. 개인정보가 제거된 신고 내용이 기기에 저장되었으며 연결 후 다시 보낼 수 있습니다.",
              ru: "Нет сети. Обезличенная жалоба сохранена на устройстве и готова к повторной отправке при подключении.",
-             es: "Sin conexión ahora mismo. Tu informe anonimizado se guardó en este dispositivo para reintentarlo al volver en línea.")
+             es: "Sin conexión ahora mismo. Tu informe anonimizado se guardó en este dispositivo para reintentarlo al volver en línea.",
+             de: "Derzeit keine Verbindung. Deine geschwärzte Meldung wurde auf diesem Gerät gespeichert und kann gesendet werden, sobald du wieder online bist.")
     }
 
     public static func failedRetryableBody(_ l: LioLanguage) -> String {
@@ -410,7 +442,8 @@ public enum LioAIContentReportCopy {
              ja: "現在送信できませんでした。報告は端末に保存されているため、後で再試行できます。",
              ko: "지금 전송하지 못했습니다. 기기에 안전하게 보관되어 다시 시도할 수 있습니다.",
              ru: "Не удалось отправить сейчас. Жалоба сохранена локально для повторной попытки.",
-             es: "No se pudo enviar ahora mismo. El informe quedó guardado en el dispositivo para reintentarlo.")
+             es: "No se pudo enviar ahora mismo. El informe quedó guardado en el dispositivo para reintentarlo.",
+             de: "Konnte gerade nicht gesendet werden. Deine geschwärzte Meldung bleibt lokal gespeichert, damit du es erneut versuchen kannst.")
     }
 
     public static func rejectedBody(_ l: LioLanguage) -> String {
@@ -421,7 +454,8 @@ public enum LioAIContentReportCopy {
              ja: "この報告は受け付けられませんでした。後ほど再試行するか、admin@go2china.space へご連絡ください。",
              ko: "이 신고는 접수할 수 없었습니다. 잠시 후 다시 시도하거나 admin@go2china.space로 문의해 주세요.",
              ru: "Не удалось принять жалобу. Повторите позже или напишите на admin@go2china.space.",
-             es: "No se pudo aceptar este informe. Inténtalo más tarde o escribe a admin@go2china.space.")
+             es: "No se pudo aceptar este informe. Inténtalo más tarde o escribe a admin@go2china.space.",
+             de: "Diese Meldung konnte nicht angenommen werden. Bitte versuche es später erneut oder schreib an admin@go2china.space.")
     }
 
     public static func duplicateBody(_ l: LioLanguage) -> String {
@@ -432,7 +466,8 @@ public enum LioAIContentReportCopy {
              ja: "この回答は同じ理由ですでに報告済みです。",
              ko: "같은 사유로 이미 신고한 답변입니다.",
              ru: "Вы уже жаловались на это сообщение по той же причине.",
-             es: "Ya informaste sobre este mensaje por el mismo motivo.")
+             es: "Ya informaste sobre este mensaje por el mismo motivo.",
+             de: "Du hast diese Nachricht bereits aus demselben Grund gemeldet.")
     }
 
     public static func cooldownBody(_ l: LioLanguage) -> String {
@@ -443,7 +478,8 @@ public enum LioAIContentReportCopy {
              ja: "少し待ってから、この回答への別の報告を送信してください。",
              ko: "잠시 기다린 후 이 답변에 대한 다른 신고를 제출해 주세요.",
              ru: "Подождите немного перед отправкой ещё одной жалобы на это сообщение.",
-             es: "Espera un momento antes de enviar otro informe sobre este mensaje.")
+             es: "Espera un momento antes de enviar otro informe sobre este mensaje.",
+             de: "Bitte warte einen Moment, bevor du eine weitere Meldung zu dieser Nachricht sendest.")
     }
 
     public static func invalidMessageBody(_ l: LioLanguage) -> String {
@@ -454,7 +490,8 @@ public enum LioAIContentReportCopy {
              ja: "メッセージ ID がないため、現在報告できません。",
              ko: "메시지 ID가 없어 지금은 신고할 수 없습니다.",
              ru: "Невозможно отправить жалобу: отсутствует ID сообщения.",
-             es: "No se puede informar ahora mismo porque falta el ID del mensaje.")
+             es: "No se puede informar ahora mismo porque falta el ID del mensaje.",
+             de: "Diese Nachricht kann derzeit nicht gemeldet werden, da ihre Kennung fehlt.")
     }
 
     public static func persistenceFailedTitle(_ l: LioLanguage) -> String {
@@ -465,7 +502,8 @@ public enum LioAIContentReportCopy {
              ja: "報告を保存できませんでした",
              ko: "신고를 저장할 수 없음",
              ru: "Не удалось сохранить жалобу",
-             es: "No se pudo guardar el informe")
+             es: "No se pudo guardar el informe",
+             de: "Meldung konnte nicht gespeichert werden")
     }
 
     public static func persistenceFailedBody(_ l: LioLanguage) -> String {
@@ -476,7 +514,8 @@ public enum LioAIContentReportCopy {
              ja: "この報告は送信も端末への保存もできませんでした。空き容量を確認して再試行してください。",
              ko: "이 신고를 전송하거나 기기에 저장하지 못했습니다. 저장 공간을 확인한 뒤 다시 시도해 주세요.",
              ru: "Не удалось отправить или сохранить жалобу на устройстве. Проверьте свободную память и повторите попытку.",
-             es: "No se pudo enviar ni guardar el informe en tu dispositivo. Revisa el espacio disponible e inténtalo de nuevo.")
+             es: "No se pudo enviar ni guardar el informe en tu dispositivo. Revisa el espacio disponible e inténtalo de nuevo.",
+             de: "Diese Meldung konnte weder gesendet noch auf deinem Gerät gespeichert werden. Prüfe den freien Speicher und versuche es erneut.")
     }
 
     public static func cancelledBody(_ l: LioLanguage) -> String {
@@ -487,7 +526,8 @@ public enum LioAIContentReportCopy {
              ja: "端末の報告データが消去されたため、送信はキャンセルされました。",
              ko: "기기의 신고 기록이 지워져 제출이 취소되었습니다.",
              ru: "Отправка отменена, так как локальные данные жалоб были очищены.",
-             es: "El envío se canceló porque se borraron los datos locales de informes.")
+             es: "El envío se canceló porque se borraron los datos locales de informes.",
+             de: "Das Senden wurde abgebrochen, weil die lokalen Meldedaten gelöscht wurden.")
     }
 
     public static func noteByteLimitHint(_ l: LioLanguage) -> String {
@@ -498,7 +538,8 @@ public enum LioAIContentReportCopy {
              ja: "マルチバイト文字または絵文字が 2,000 バイトの上限に近づいています。",
              ko: "멀티바이트 문자 또는 이모지가 2,000바이트 한도에 가까워졌습니다.",
              ru: "Приближение к лимиту 2 000 байт для многобайтовых символов и эмодзи.",
-             es: "Cerca del límite de 2.000 bytes para caracteres multibyte o emojis.")
+             es: "Cerca del límite de 2.000 bytes para caracteres multibyte o emojis.",
+             de: "Das Limit von 2.000 Byte für Mehrbyte-Zeichen oder Emojis ist fast erreicht.")
     }
 
     public static func noteByteTruncatedHint(_ l: LioLanguage) -> String {
@@ -509,7 +550,8 @@ public enum LioAIContentReportCopy {
              ja: "2,000 バイトの上限に合わせて短縮しました。",
              ko: "2,000바이트 한도에 맞춰 자동으로 줄였습니다.",
              ru: "Сокращено до лимита 2 000 байт.",
-             es: "Recortado para ajustarse al límite de 2.000 bytes.")
+             es: "Recortado para ajustarse al límite de 2.000 bytes.",
+             de: "Auf das Limit von 2.000 Byte gekürzt.")
     }
 }
 

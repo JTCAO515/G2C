@@ -29,38 +29,80 @@ enum LioCommercePreviewModeFeature {
 /// Shared copy for Preview Mode banners and controls.
 enum LioCommercePreviewCopy {
     static func bannerTitle(_ language: LioLanguage) -> String {
-        language.text(
-            "Preview Mode · Simulated UI only, no real charge",
-            "预览演示模式 · 仅展示界面与交互，不产生真实扣款"
+        language.pick(
+            en: "Preview Mode · Simulated UI only, no real charge",
+            zh: "预览演示模式 · 仅展示界面与交互，不产生真实扣款",
+            fr: "Mode aperçu · Interface simulée uniquement, sans frais",
+            ja: "プレビューモード・操作イメージのみ（課金なし）",
+            ru: "Режим предпросмотра · Только демо-интерфейс, без списаний",
+            es: "Modo vista previa · Solo interfaz simulada, sin cargos",
+            ko: "미리보기 모드 · 시뮬레이션 화면 전용, 실제 청구 없음",
+            de: "Vorschaumodus · Nur simulierte Oberfläche, keine Abbuchung"
         )
     }
 
     static func servicePreviewSubtitle(_ language: LioLanguage) -> String {
-        language.text(
-            "API integration in progress · Interactive UI preview only",
-            "API 接入中 · 界面预览，不发起真实订单或扣款"
+        language.pick(
+            en: "API integration in progress · Interactive UI preview only",
+            zh: "API 接入中 · 界面预览，不发起真实订单或扣款",
+            fr: "Intégration API en cours · Aperçu interactif uniquement",
+            ja: "API 連携準備中・インタラクティブ画面プレビューのみ",
+            ru: "Идёт интеграция API · Только интерактивный предпросмотр",
+            es: "Integración de API en curso · Solo vista previa interactiva",
+            ko: "API 연동 진행 중 · 인터랙티브 UI 미리보기 전용",
+            de: "API-Anbindung in Arbeit · Nur interaktive Vorschau"
         )
     }
 
     static func demoPlanBadge(_ language: LioLanguage) -> String {
-        language.text("Preview plan", "演示套餐")
+        language.pick(
+            en: "Preview plan",
+            zh: "演示套餐",
+            fr: "Forfait aperçu",
+            ja: "デモプラン",
+            ru: "Демо-тариф",
+            es: "Plan de muestra",
+            ko: "미리보기 요금제",
+            de: "Vorschautarif"
+        )
     }
 
     static func servicesSectionTitle(_ language: LioLanguage) -> String {
-        language.text("China travel services (Preview)", "旅华增值服务（预览）")
+        language.pick(
+            en: "China travel services (Preview)",
+            zh: "旅华增值服务（预览）",
+            fr: "Services voyage en Chine (Aperçu)",
+            ja: "中国旅行サービス（プレビュー）",
+            ru: "Туристические сервисы Китая (Предпросмотр)",
+            es: "Servicios de viaje en China (Vista previa)",
+            ko: "중국 여행 서비스 (미리보기)",
+            de: "Reiseservices für China (Vorschau)"
+        )
     }
 
     static func servicesSectionNote(_ language: LioLanguage) -> String {
-        language.text(
-            "Planned services with interactive previews. API integration is in progress and no real orders are placed.",
-            "已规划的商业化服务交互占位预览。API 接入中，不产生真实下单或扣款。"
+        language.pick(
+            en: "Planned services with interactive previews. API integration is in progress and no real orders are placed.",
+            zh: "已规划的商业化服务交互占位预览。API 接入中，不产生真实下单或扣款。",
+            fr: "Services prévus avec aperçus interactifs. L'intégration API est en cours et aucune commande réelle n'est passée.",
+            ja: "提供予定サービスのインタラクティブプレビューです。API連携準備中のため実際の注文は発生しません。",
+            ru: "Запланированные сервисы с интерактивным предпросмотром. Интеграция API в процессе, реальные заказы не оформляются.",
+            es: "Servicios planificados con vistas previas interactivas. La integración API está en curso y no se realizan pedidos reales.",
+            ko: "예정된 서비스의 인터랙티브 미리보기입니다. API 연동 중이며 실제 주문은 진행되지 않습니다.",
+            de: "Geplante Services mit interaktiver Vorschau. Die API-Anbindung läuft noch und es werden keine echten Bestellungen ausgelöst."
         )
     }
 
     static func simulatedNotice(_ language: LioLanguage) -> String {
-        language.text(
-            "Simulated confirmation only — no real booking or payment was made.",
-            "仅为本地模拟确认，未发起真实预订或扣款。"
+        language.pick(
+            en: "Simulated confirmation only — no real booking or payment was made.",
+            zh: "仅为本地模拟确认，未发起真实预订或扣款。",
+            fr: "Confirmation simulée uniquement — aucune réservation ni paiement réel effectué.",
+            ja: "シミュレーション確認のみです。実際の予約・決済は行われていません。",
+            ru: "Только тестовое подтверждение — реальное бронирование и оплата не выполнялись.",
+            es: "Solo confirmación simulada: no se realizó ninguna reserva ni pago real.",
+            ko: "시뮬레이션 확인 화면이며 실제 예약이나 결제는 이루어지지 않았습니다.",
+            de: "Nur simulierte Bestätigung – es erfolgte keine echte Buchung oder Zahlung."
         )
     }
 }
@@ -139,21 +181,31 @@ enum LioPreviewServiceKind: String, CaseIterable, Identifiable, Sendable {
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .airportTransfer: language.text("Airport transfer", "机场接送机")
-        case .luggageExpress: language.text("Luggage express", "顺丰行李寄送")
-        case .travelInsurance: language.text("Travel insurance", "旅行保障险")
-        case .pharmacyCard: language.text("Bilingual pharmacy card", "双语用药安全卡")
-        case .diningDeposit: language.text("Dining & experience deposit", "门店预约定金")
+        case .airportTransfer:
+            language.pick(en: "Airport transfer", zh: "机场接送机", fr: "Transfert aéroport", ja: "空港送迎", ru: "Трансфер из аэропорта", es: "Traslado al aeropuerto", ko: "공항 픽업·샌딩", de: "Flughafentransfer")
+        case .luggageExpress:
+            language.pick(en: "Luggage express", zh: "顺丰行李寄送", fr: "Transport de bagages", ja: "手荷物配送", ru: "Экспресс-доставка багажа", es: "Envío de equipaje", ko: "수하물 특송", de: "Gepäck-Express")
+        case .travelInsurance:
+            language.pick(en: "Travel insurance", zh: "旅行保障险", fr: "Assurance voyage", ja: "旅行保険", ru: "Туристическая страховка", es: "Seguro de viaje", ko: "여행자 보험", de: "Reiseversicherung")
+        case .pharmacyCard:
+            language.pick(en: "Bilingual pharmacy card", zh: "双语用药安全卡", fr: "Carte pharmacie bilingue", ja: "二言語・薬局相談カード", ru: "Двуязычная карточка для аптеки", es: "Tarjeta bilingüe de farmacia", ko: "이중언어 약국 소통 카드", de: "Zweisprachige Apothekenkarte")
+        case .diningDeposit:
+            language.pick(en: "Dining & experience deposit", zh: "门店预约定金", fr: "Acompte restaurant & expérience", ja: "飲食・体験デポジット予約", ru: "Депозит на рестораны и впечатления", es: "Depósito en restaurantes y actividades", ko: "식당·체험 예약금", de: "Anzahlung für Restaurants & Erlebnisse")
         }
     }
 
     func subtitle(_ language: LioLanguage) -> String {
         switch self {
-        case .airportTransfer: language.text("Pickup sign & cars (Preview)", "车型对比与举牌卡预览")
-        case .luggageExpress: language.text("Bag estimate & handoff", "寄送估算与交接卡预览")
-        case .travelInsurance: language.text("Plan tiers & coverage", "保障档位与英文说明")
-        case .pharmacyCard: language.text("Symptom & allergy card", "症状过敏双语出示卡")
-        case .diningDeposit: language.text("Slots & demo code", "时段选择与核销券预览")
+        case .airportTransfer:
+            language.pick(en: "Pickup sign & cars (Preview)", zh: "车型对比与举牌卡预览", fr: "Pancarte et véhicules (Aperçu)", ja: "車種比較とお迎えボード", ru: "Табличка и авто (Предпросмотр)", es: "Cartel y vehículos (Vista previa)", ko: "차량 비교 및 픽업 피켓", de: "Abholschild & Fahrzeuge (Vorschau)")
+        case .luggageExpress:
+            language.pick(en: "Bag estimate & handoff", zh: "寄送估算与交接卡预览", fr: "Estimation bagages et remise", ja: "料金目安とフロント引継カード", ru: "Расчёт и карточка передачи", es: "Estimación y entrega en hotel", ko: "요금 예상 및 전달 카드", de: "Preisübersicht & Übergabekarte")
+        case .travelInsurance:
+            language.pick(en: "Plan tiers & coverage", zh: "保障档位与英文说明", fr: "Formules et garanties", ja: "プラン比較と補償内容", ru: "Тарифы и покрытие", es: "Planes y coberturas", ko: "플랜 및 보장 내역", de: "Tarife & Deckung")
+        case .pharmacyCard:
+            language.pick(en: "Symptom & allergy card", zh: "症状过敏双语出示卡", fr: "Carte symptômes et allergies", ja: "症状・アレルギー提示カード", ru: "Карточка симптомов и аллергий", es: "Tarjeta de síntomas y alergias", ko: "증상·알레르기 제시 카드", de: "Symptom- & Allergiekarte")
+        case .diningDeposit:
+            language.pick(en: "Slots & demo code", zh: "时段选择与核销券预览", fr: "Créneaux et code démo", ja: "時間帯選択とデモコード", ru: "Слоты и демо-код", es: "Horarios y código de muestra", ko: "시간대 선택 및 데모 코드", de: "Zeitfenster & Demo-Code")
         }
     }
 }
@@ -181,11 +233,11 @@ enum LioPreviewAirport: String, CaseIterable, Identifiable, Sendable {
 
     func label(_ language: LioLanguage) -> String {
         switch self {
-        case .pvg: language.text("PVG · Shanghai Pudong", "PVG · 上海浦东")
-        case .pek: language.text("PEK · Beijing Capital", "PEK · 北京首都")
-        case .pkx: language.text("PKX · Beijing Daxing", "PKX · 北京大兴")
-        case .can: language.text("CAN · Guangzhou Baiyun", "CAN · 广州白云")
-        case .szx: language.text("SZX · Shenzhen Bao'an", "SZX · 深圳宝安")
+        case .pvg: language.pick(en: "PVG · Shanghai Pudong", zh: "PVG · 上海浦东", fr: "PVG · Shanghai Pudong", ja: "PVG · 上海浦東", ru: "PVG · Шанхай Пудун", es: "PVG · Shanghái Pudong", ko: "PVG · 상하이 푸둥", de: "PVG · Shanghai Pudong")
+        case .pek: language.pick(en: "PEK · Beijing Capital", zh: "PEK · 北京首都", fr: "PEK · Pékin Capitale", ja: "PEK · 北京首都", ru: "PEK · Пекин Шоуду", es: "PEK · Pekín Capital", ko: "PEK · 베이징 서우두", de: "PEK · Peking Capital")
+        case .pkx: language.pick(en: "PKX · Beijing Daxing", zh: "PKX · 北京大兴", fr: "PKX · Pékin Daxing", ja: "PKX · 北京大興", ru: "PKX · Пекин Дасин", es: "PKX · Pekín Daxing", ko: "PKX · 베이징 다싱", de: "PKX · Peking Daxing")
+        case .can: language.pick(en: "CAN · Guangzhou Baiyun", zh: "CAN · 广州白云", fr: "CAN · Guangzhou Baiyun", ja: "CAN · 広州白雲", ru: "CAN · Гуанчжоу Байюнь", es: "CAN · Cantón Baiyun", ko: "CAN · 광저우 바이윈", de: "CAN · Guangzhou Baiyun")
+        case .szx: language.pick(en: "SZX · Shenzhen Bao'an", zh: "SZX · 深圳宝安", fr: "SZX · Shenzhen Bao'an", ja: "SZX · 深セン宝安", ru: "SZX · Шэньчжэнь Баоань", es: "SZX · Shenzhen Bao'an", ko: "SZX · 선전 바오안", de: "SZX · Shenzhen Bao'an")
         }
     }
 }
@@ -200,8 +252,31 @@ struct LioPreviewTransferVehicle: Identifiable, Equatable, Sendable {
     let noteEN: String
     let noteZH: String
 
-    func name(_ language: LioLanguage) -> String { language.text(nameEN, nameZH) }
-    func note(_ language: LioLanguage) -> String { language.text(noteEN, noteZH) }
+    func name(_ language: LioLanguage) -> String {
+        switch id {
+        case "sedan":
+            language.pick(en: nameEN, zh: nameZH, fr: "Berline confort", ja: "コンフォートセダン", ru: "Комфорт-седан", es: "Sedán confort", ko: "컴포트 세단", de: "Komfort-Limousine")
+        case "mpv":
+            language.pick(en: nameEN, zh: nameZH, fr: "Monospace affaires", ja: "ビジネス MPV（7人乗り）", ru: "Бизнес-минивэн", es: "Monovolumen ejecutivo", ko: "비즈니스 7인승 MPV", de: "Business-MPV")
+        case "van":
+            language.pick(en: nameEN, zh: nameZH, fr: "Grand van", ja: "大型バン", ru: "Большой микроавтобус", es: "Furgoneta grande", ko: "대형 밴", de: "Großer Van")
+        default:
+            language.pick(en: nameEN, zh: nameZH, fr: nameEN, ja: nameEN, ru: nameEN, es: nameEN, ko: nameEN, de: nameEN)
+        }
+    }
+
+    func note(_ language: LioLanguage) -> String {
+        switch id {
+        case "sedan":
+            language.pick(en: noteEN, zh: noteZH, fr: "Idéal pour 1 à 2 voyageurs avec bagages cabine.", ja: "機内持ち込み荷物のある1〜2名様に最適。", ru: "Оптимально для 1–2 путешественников с ручной кладью.", es: "Ideal para 1–2 viajeros con equipaje de mano.", ko: "기내 수하물을 가진 1~2인 여행객에게 적합합니다.", de: "Ideal für 1–2 Reisende mit Handgepäck.")
+        case "mpv":
+            language.pick(en: noteEN, zh: noteZH, fr: "Habitacle spacieux pour familles ou valises en soute.", ja: "ご家族や大型スーツケース複数個にゆとりのある車内。", ru: "Просторный салон для семьи или нескольких чемоданов.", es: "Cabina amplia para familias o maletas facturadas.", ko: "가족 여행이나 대형 수하물이 여러 개인 경우에 넉넉합니다.", de: "Geräumig für Familien oder mehrere große Koffer.")
+        case "van":
+            language.pick(en: noteEN, zh: noteZH, fr: "Volume supplémentaire pour groupes et bagages encombrants.", ja: "小グループやかさばる荷物に余裕の室内空間。", ru: "Дополнительное место для групп и крупного багажа.", es: "Espacio extra para grupos y equipaje voluminoso.", ko: "소규모 그룹과 부피가 큰 짐에 여유로운 공간입니다.", de: "Extra Platz für Gruppen und sperriges Gepäck.")
+        default:
+            language.pick(en: noteEN, zh: noteZH, fr: noteEN, ja: noteEN, ru: noteEN, es: noteEN, ko: noteEN, de: noteEN)
+        }
+    }
 }
 
 // MARK: - Luggage Express Preview Models
@@ -215,9 +290,12 @@ enum LioPreviewLuggageRoute: String, CaseIterable, Identifiable, Sendable {
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .airportToHotel: language.text("Airport → Hotel", "机场 → 酒店")
-        case .hotelToAirport: language.text("Hotel → Airport", "酒店 → 机场")
-        case .hotelToStation: language.text("Hotel → High-speed station", "酒店 → 高铁站")
+        case .airportToHotel:
+            language.pick(en: "Airport → Hotel", zh: "机场 → 酒店", fr: "Aéroport → Hôtel", ja: "空港 → ホテル", ru: "Аэропорт → Отель", es: "Aeropuerto → Hotel", ko: "공항 → 호텔", de: "Flughafen → Hotel")
+        case .hotelToAirport:
+            language.pick(en: "Hotel → Airport", zh: "酒店 → 机场", fr: "Hôtel → Aéroport", ja: "ホテル → 空港", ru: "Отель → Аэропорт", es: "Hotel → Aeropuerto", ko: "호텔 → 공항", de: "Hotel → Flughafen")
+        case .hotelToStation:
+            language.pick(en: "Hotel → High-speed station", zh: "酒店 → 高铁站", fr: "Hôtel → Gare TGV", ja: "ホテル → 高速鉄道駅", ru: "Отель → Вокзал ВСМ", es: "Hotel → Estación de tren", ko: "호텔 → 고속철도역", de: "Hotel → Hochgeschwindigkeitsbahnhof")
         }
     }
 
@@ -246,9 +324,12 @@ enum LioPreviewLuggageSize: String, CaseIterable, Identifiable, Sendable {
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .cabin: language.text("Cabin (<=20\")", "登机箱（20寸及以内）")
-        case .checked: language.text("Checked (24\"–28\")", "托运箱（24–28寸）")
-        case .oversized: language.text("Oversized (>28\")", "大件行李（28寸以上）")
+        case .cabin:
+            language.pick(en: "Cabin (<=20\")", zh: "登机箱（20寸及以内）", fr: "Cabine (≤ 20\")", ja: "機内持込（20インチ以下）", ru: "Ручная кладь (≤ 20\")", es: "Cabina (≤ 20\")", ko: "기내용 (20인치 이하)", de: "Handgepäck (≤ 20\")")
+        case .checked:
+            language.pick(en: "Checked (24\"–28\")", zh: "托运箱（24–28寸）", fr: "Soute (24\"–28\")", ja: "預け入れ（24〜28インチ）", ru: "Багаж (24\"–28\")", es: "Facturada (24\"–28\")", ko: "위탁용 (24~28인치)", de: "Aufgabegepäck (24\"–28\")")
+        case .oversized:
+            language.pick(en: "Oversized (>28\")", zh: "大件行李（28寸以上）", fr: "Hors format (> 28\")", ja: "大型（28インチ超）", ru: "Негабаритный (> 28\")", es: "Sobredimensionada (> 28\")", ko: "대형 수하물 (28인치 초과)", de: "Übergröße (> 28\")")
         }
     }
 
@@ -275,10 +356,70 @@ struct LioPreviewInsuranceTier: Identifiable, Equatable, Sendable {
     let highlightsEN: [String]
     let highlightsZH: [String]
 
-    func name(_ language: LioLanguage) -> String { language.text(nameEN, nameZH) }
-    func medicalLimit(_ language: LioLanguage) -> String { language.text(medicalLimitEN, medicalLimitZH) }
-    func evacuation(_ language: LioLanguage) -> String { language.text(evacuationEN, evacuationZH) }
-    func highlights(_ language: LioLanguage) -> [String] { language == .chinese ? highlightsZH : highlightsEN }
+    func name(_ language: LioLanguage) -> String {
+        switch id {
+        case "essential":
+            language.pick(en: nameEN, zh: nameZH, fr: "Essentiel", ja: "ベーシック", ru: "Базовый", es: "Esencial", ko: "기본형", de: "Basis")
+        case "plus":
+            language.pick(en: nameEN, zh: nameZH, fr: "Plus", ja: "プラス", ru: "Плюс", es: "Plus", ko: "플러스", de: "Plus")
+        case "family":
+            language.pick(en: nameEN, zh: nameZH, fr: "Famille", ja: "ファミリー", ru: "Семейный", es: "Familiar", ko: "패밀리", de: "Familie")
+        default:
+            language.pick(en: nameEN, zh: nameZH, fr: nameEN, ja: nameEN, ru: nameEN, es: nameEN, ko: nameEN, de: nameEN)
+        }
+    }
+
+    func medicalLimit(_ language: LioLanguage) -> String {
+        switch id {
+        case "essential":
+            language.pick(en: medicalLimitEN, zh: medicalLimitZH, fr: "50 000 USD soins d'urgence", ja: "緊急医療 USD 50,000", ru: "USD 50 000 экстренная медицина", es: "USD 50.000 urgencias médicas", ko: "응급 의료 USD 50,000", de: "50.000 USD Notfallmedizin")
+        case "plus":
+            language.pick(en: medicalLimitEN, zh: medicalLimitZH, fr: "150 000 USD soins d'urgence", ja: "緊急医療 USD 150,000", ru: "USD 150 000 экстренная медицина", es: "USD 150.000 urgencias médicas", ko: "응급 의료 USD 150,000", de: "150.000 USD Notfallmedizin")
+        case "family":
+            language.pick(en: medicalLimitEN, zh: medicalLimitZH, fr: "100 000 USD par voyageur", ja: "1名あたり USD 100,000", ru: "USD 100 000 на человека", es: "USD 100.000 por viajero", ko: "1인당 USD 100,000", de: "100.000 USD pro Reisendem")
+        default:
+            language.pick(en: medicalLimitEN, zh: medicalLimitZH, fr: medicalLimitEN, ja: medicalLimitEN, ru: medicalLimitEN, es: medicalLimitEN, ko: medicalLimitEN, de: medicalLimitEN)
+        }
+    }
+
+    func evacuation(_ language: LioLanguage) -> String {
+        switch id {
+        case "essential":
+            language.pick(en: evacuationEN, zh: evacuationZH, fr: "100 000 USD évacuation", ja: "緊急移送 USD 100,000", ru: "USD 100 000 эвакуация", es: "USD 100.000 evacuación", ko: "긴급 이송 USD 100,000", de: "100.000 USD Rücktransport")
+        case "plus":
+            language.pick(en: evacuationEN, zh: evacuationZH, fr: "300 000 USD évacuation", ja: "緊急移送 USD 300,000", ru: "USD 300 000 эвакуация", es: "USD 300.000 evacuación", ko: "긴급 이송 USD 300,000", de: "300.000 USD Rücktransport")
+        case "family":
+            language.pick(en: evacuationEN, zh: evacuationZH, fr: "250 000 USD évacuation", ja: "緊急移送 USD 250,000", ru: "USD 250 000 эвакуация", es: "USD 250.000 evacuación", ko: "긴급 이송 USD 250,000", de: "250.000 USD Rücktransport")
+        default:
+            language.pick(en: evacuationEN, zh: evacuationZH, fr: evacuationEN, ja: evacuationEN, ru: evacuationEN, es: evacuationEN, ko: evacuationEN, de: evacuationEN)
+        }
+    }
+
+    func highlights(_ language: LioLanguage) -> [String] {
+        switch (id, language) {
+        case (_, .english): highlightsEN
+        case (_, .chinese): highlightsZH
+        case ("essential", .french): ["Prise en charge clinique et hôpital d'urgence", "Indemnité retard de voyage et bagages perdus", "Résumé de police en anglais inclus"]
+        case ("essential", .japanese): ["救急外来・入院医療費を補償", "旅行遅延・手荷物紛失補償付き", "英語保険サマリー付き"]
+        case ("essential", .russian): ["Экстренная клиника и госпитализация", "Компенсация задержки рейса и потери багажа", "Сводка полиса на английском"]
+        case ("essential", .spanish): ["Cobertura de urgencias y hospitalización", "Compensación por retraso y pérdida de equipaje", "Resumen de póliza en inglés incluido"]
+        case ("essential", .korean): ["응급 외래 및 입원 의료비 보장", "여행 지연 및 수하물 분실 보상", "영문 약관 요약서 포함"]
+        case ("essential", .german): ["Notfallambulanz & Krankenhaus abgedeckt", "Erstattung bei Verspätung & Gepäckverlust", "Englische Policenübersicht inklusive"]
+        case ("plus", .french): ["Assistance médicale multilingue 24h/24", "Protection annulation et interruption de voyage", "Guide des hôpitaux à facturation directe"]
+        case ("plus", .japanese): ["24時間多言語医療サポート窓口", "旅行キャンセル・中断補償", "キャッシュレス対応病院ガイド"]
+        case ("plus", .russian): ["Круглосуточная многоязычная медподдержка", "Защита от отмены и прерывания поездки", "Справочник клиник с прямой оплатой"]
+        case ("plus", .spanish): ["Asistencia médica multilingüe 24/7", "Protección por cancelación e interrupción", "Guía de hospitales con facturación directa"]
+        case ("plus", .korean): ["24/7 다국어 긴급 의료 지원", "여행 취소 및 중단 손실 보장", "직접 청구 가능 병원 안내"]
+        case ("plus", .german): ["Mehrsprachige 24/7-Notfallhilfe", "Schutz bei Reiseabbruch & Stornierung", "Übersicht direkt abrechnender Kliniken"]
+        case ("family", .french): ["Assistance pédiatrique et notes en anglais", "Indemnité achats de première nécessité bagages retardés", "Tarif journalier de démonstration flexible"]
+        case ("family", .japanese): ["小児科受診サポート・英語メモ付き", "手荷物遅延時の必需品手当", "日数・人数に応じた柔軟な試算"]
+        case ("family", .russian): ["Педиатрическая помощь и памятки на английском", "Компенсация при задержке багажа", "Гибкий расчёт по дням и участникам"]
+        case ("family", .spanish): ["Asistencia pediátrica y notas en inglés", "Ayuda para artículos esenciales por equipaje retrasado", "Cálculo flexible por días y viajeros"]
+        case ("family", .korean): ["소아 진료 지원 및 영문 안내", "수하물 지연 시 생필품 지원", "일수·인원별 유연한 데모 요금"]
+        case ("family", .german): ["Kinderärztliche Hilfe & englische Hinweise", "Zuschuss bei verspätetem Gepäck", "Flexible Tagesberechnung pro Person"]
+        default: highlightsEN
+        }
+    }
 
     func estimatedTotalMinorUSD(days: Int, travelers: Int) -> Int {
         dailyRateMinorUSD * max(1, days) * max(1, travelers)
@@ -314,12 +455,18 @@ enum LioPreviewPharmacySymptom: String, CaseIterable, Identifiable, Sendable {
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .cold: language.text("Cold / congestion", "感冒 / 鼻塞 / 咳嗽")
-        case .stomach: language.text("Stomach / diarrhea", "肠胃不适 / 腹泻")
-        case .allergy: language.text("Allergy", "皮肤或呼吸道过敏")
-        case .fever: language.text("Fever", "发烧")
-        case .motionSickness: language.text("Motion sickness", "晕车 / 晕机")
-        case .pain: language.text("Headache / pain", "头痛 / 肌肉酸痛")
+        case .cold:
+            language.pick(en: "Cold / congestion", zh: "感冒 / 鼻塞 / 咳嗽", fr: "Rhume / congestion", ja: "風邪・鼻づまり・咳", ru: "Простуда / заложенность", es: "Resfriado / congestión", ko: "감기 / 코막힘 / 기침", de: "Erkältung / verstopfte Nase")
+        case .stomach:
+            language.pick(en: "Stomach / diarrhea", zh: "肠胃不适 / 腹泻", fr: "Estomac / diarrhée", ja: "胃腸の不調・下痢", ru: "Желудок / диарея", es: "Estómago / diarrea", ko: "배탈 / 설사", de: "Magen / Durchfall")
+        case .allergy:
+            language.pick(en: "Allergy", zh: "皮肤或呼吸道过敏", fr: "Allergie", ja: "皮膚・呼吸器アレルギー", ru: "Аллергия", es: "Alergia", ko: "알레르기", de: "Allergie")
+        case .fever:
+            language.pick(en: "Fever", zh: "发烧", fr: "Fièvre", ja: "発熱", ru: "Температура", es: "Fiebre", ko: "발열", de: "Fieber")
+        case .motionSickness:
+            language.pick(en: "Motion sickness", zh: "晕车 / 晕机", fr: "Mal des transports", ja: "乗り物酔い", ru: "Укачивание", es: "Mareo en viaje", ko: "멀미", de: "Reiseübelkeit")
+        case .pain:
+            language.pick(en: "Headache / pain", zh: "头痛 / 肌肉酸痛", fr: "Maux de tête / douleurs", ja: "頭痛・筋肉痛", ru: "Головная или мышечная боль", es: "Dolor de cabeza / muscular", ko: "두통 / 근육통", de: "Kopf- / Muskelschmerzen")
         }
     }
 }
@@ -343,10 +490,14 @@ enum LioPreviewPharmacyAllergy: String, CaseIterable, Identifiable, Sendable {
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .penicillin: language.text("Penicillin", "青霉素类")
-        case .sulfa: language.text("Sulfa antibiotics", "磺胺类")
-        case .aspirin: language.text("Aspirin", "阿司匹林")
-        case .nsaids: language.text("Ibuprofen / NSAIDs", "布洛芬等非甾体抗炎药")
+        case .penicillin:
+            language.pick(en: "Penicillin", zh: "青霉素类", fr: "Pénicilline", ja: "ペニシリン系", ru: "Пенициллин", es: "Penicilina", ko: "페니실린 계열", de: "Penicillin")
+        case .sulfa:
+            language.pick(en: "Sulfa antibiotics", zh: "磺胺类", fr: "Sulfamides", ja: "サルファ剤", ru: "Сульфаниламиды", es: "Sulfamidas", ko: "설파제", de: "Sulfonamide")
+        case .aspirin:
+            language.pick(en: "Aspirin", zh: "阿司匹林", fr: "Aspirine", ja: "アスピリン", ru: "Аспирин", es: "Aspirina", ko: "아스피린", de: "Aspirin")
+        case .nsaids:
+            language.pick(en: "Ibuprofen / NSAIDs", zh: "布洛芬等非甾体抗炎药", fr: "Ibuprofène / AINS", ja: "イブプロフェン等 NSAIDs", ru: "Ибупрофен / НПВП", es: "Ibuprofeno / AINE", ko: "이부프로펜 등 소염진통제", de: "Ibuprofen / NSAR")
         }
     }
 }
@@ -365,9 +516,44 @@ struct LioPreviewDiningVenue: Identifiable, Equatable, Sendable {
     let timeSlots: [String]
     let sampleVoucherCode: String
 
-    func name(_ language: LioLanguage) -> String { language.text(nameEN, nameZH) }
-    func city(_ language: LioLanguage) -> String { language.text(cityEN, cityZH) }
-    func category(_ language: LioLanguage) -> String { language.text(categoryEN, categoryZH) }
+    func name(_ language: LioLanguage) -> String {
+        switch id {
+        case "SAMPLE-VENUE-TEA":
+            language.pick(en: nameEN, zh: nameZH, fr: "Maison de thé traditionnelle (Exemple)", ja: "老舗茶館（サンプル）", ru: "Традиционная чайная (Пример)", es: "Casa de té tradicional (Muestra)", ko: "전통 찻집 (샘플)", de: "Traditionelles Teehaus (Beispiel)")
+        case "SAMPLE-VENUE-DUCK":
+            language.pick(en: nameEN, zh: nameZH, fr: "Canard laqué en cour (Exemple)", ja: "四合院の北京ダック店（サンプル）", ru: "Утка по-пекински во дворике (Пример)", es: "Pato laqueado en patio (Muestra)", ko: "사합원 베이징덕 (샘플)", de: "Hofhaus Pekingente (Beispiel)")
+        case "SAMPLE-VENUE-CRAFT":
+            language.pick(en: nameEN, zh: nameZH, fr: "Atelier soie & artisanat (Exemple)", ja: "絹・伝統工芸工房（サンプル）", ru: "Мастерская шёлка и ремёсел (Пример)", es: "Taller de seda y artesanía (Muestra)", ko: "실크·전통 공예 공방 (샘플)", de: "Seiden- & Kunsthandwerk-Workshop (Beispiel)")
+        default:
+            language.pick(en: nameEN, zh: nameZH, fr: nameEN, ja: nameEN, ru: nameEN, es: nameEN, ko: nameEN, de: nameEN)
+        }
+    }
+
+    func city(_ language: LioLanguage) -> String {
+        switch id {
+        case "SAMPLE-VENUE-TEA":
+            language.pick(en: cityEN, zh: cityZH, fr: "Shanghai", ja: "上海", ru: "Шанхай", es: "Shanghái", ko: "상하이", de: "Shanghai")
+        case "SAMPLE-VENUE-DUCK":
+            language.pick(en: cityEN, zh: cityZH, fr: "Pékin", ja: "北京", ru: "Пекин", es: "Pekín", ko: "베이징", de: "Peking")
+        case "SAMPLE-VENUE-CRAFT":
+            language.pick(en: cityEN, zh: cityZH, fr: "Hangzhou", ja: "杭州", ru: "Ханчжоу", es: "Hangzhou", ko: "항저우", de: "Hangzhou")
+        default:
+            language.pick(en: cityEN, zh: cityZH, fr: cityEN, ja: cityEN, ru: cityEN, es: cityEN, ko: cityEN, de: cityEN)
+        }
+    }
+
+    func category(_ language: LioLanguage) -> String {
+        switch id {
+        case "SAMPLE-VENUE-TEA":
+            language.pick(en: categoryEN, zh: categoryZH, fr: "Cérémonie du thé", ja: "茶芸体験", ru: "Чайная церемония", es: "Ceremonia del té", ko: "다도 체험", de: "Teezeremonie")
+        case "SAMPLE-VENUE-DUCK":
+            language.pick(en: categoryEN, zh: categoryZH, fr: "Gastronomie locale", ja: "名物料理", ru: "Фирменная кухня", es: "Gastronomía destacada", ko: "대표 미식", de: "Spezialitätenküche")
+        case "SAMPLE-VENUE-CRAFT":
+            language.pick(en: categoryEN, zh: categoryZH, fr: "Atelier local", ja: "文化ワークショップ", ru: "Ремесленный мастер-класс", es: "Taller cultural", ko: "로컬 공방 체험", de: "Kultur-Workshop")
+        default:
+            language.pick(en: categoryEN, zh: categoryZH, fr: categoryEN, ja: categoryEN, ru: categoryEN, es: categoryEN, ko: categoryEN, de: categoryEN)
+        }
+    }
 
     func formattedDeposit(guests: Int) -> String {
         LioWalletReceiptRecord.formatMoney(minor: depositPerGuestMinorUSD * max(1, guests), currency: "USD")
@@ -862,6 +1048,48 @@ enum LioCommercePreviewData {
         let allergyEN = orderedAllergies.isEmpty
             ? "No known drug allergies"
             : "Allergies: \(orderedAllergies.map { $0.title(.english) }.joined(separator: ", "))"
+        let symptomLocalized: String = orderedSymptoms.isEmpty
+            ? language.pick(
+                en: "Looking for common travel pharmacy options",
+                zh: "请帮我看看常见的旅行常备药",
+                fr: "Je recherche des médicaments courants sans ordonnance pour le voyage",
+                ja: "一般的な旅行用常備薬を探しています",
+                ru: "Ищу обычные безрецептурные средства для поездки",
+                es: "Busco medicamentos habituales sin receta para viaje",
+                ko: "일반적인 여행 상비약을 찾고 있습니다",
+                de: "Ich suche gängige rezeptfreie Reisemedikamente"
+            )
+            : language.pick(
+                en: "Symptoms: \(orderedSymptoms.map { $0.title(.english) }.joined(separator: ", "))",
+                zh: symptomZH,
+                fr: "Symptômes : \(orderedSymptoms.map { $0.title(.french) }.joined(separator: ", "))",
+                ja: "症状：\(orderedSymptoms.map { $0.title(.japanese) }.joined(separator: "、"))",
+                ru: "Симптомы: \(orderedSymptoms.map { $0.title(.russian) }.joined(separator: ", "))",
+                es: "Síntomas: \(orderedSymptoms.map { $0.title(.spanish) }.joined(separator: ", "))",
+                ko: "증상: \(orderedSymptoms.map { $0.title(.korean) }.joined(separator: ", "))",
+                de: "Symptome: \(orderedSymptoms.map { $0.title(.german) }.joined(separator: ", "))"
+            )
+        let allergyLocalized: String = orderedAllergies.isEmpty
+            ? language.pick(
+                en: "No known drug allergies",
+                zh: "目前无已知药物过敏",
+                fr: "Aucune allergie médicamenteuse connue",
+                ja: "既知の薬物アレルギーなし",
+                ru: "Известных лекарственных аллергий нет",
+                es: "Sin alergias medicamentosas conocidas",
+                ko: "알려진 약물 알레르기 없음",
+                de: "Keine bekannten Arzneimittelallergien"
+            )
+            : language.pick(
+                en: "Allergies: \(orderedAllergies.map { $0.title(.english) }.joined(separator: ", "))",
+                zh: allergyZH,
+                fr: "Allergies : \(orderedAllergies.map { $0.title(.french) }.joined(separator: ", "))",
+                ja: "薬物アレルギー：\(orderedAllergies.map { $0.title(.japanese) }.joined(separator: "、"))",
+                ru: "Аллергии: \(orderedAllergies.map { $0.title(.russian) }.joined(separator: ", "))",
+                es: "Alergias: \(orderedAllergies.map { $0.title(.spanish) }.joined(separator: ", "))",
+                ko: "약물 알레르기: \(orderedAllergies.map { $0.title(.korean) }.joined(separator: ", "))",
+                de: "Allergien: \(orderedAllergies.map { $0.title(.german) }.joined(separator: ", "))"
+            )
         return LioShowCardContent(
             leadZH: "药房沟通卡",
             mainZH: "您好，我想买非处方药",
@@ -870,7 +1098,7 @@ enum LioCommercePreviewData {
             noteZH: LioShowCardContent.pharmacyNote(for: .chinese),
             noteEN: LioShowCardContent.pharmacyNote(for: .english),
             presentation: .general,
-            gloss: [symptomEN, allergyEN],
+            gloss: [symptomLocalized, allergyLocalized],
             glossLanguage: language,
             noteLocalized: LioShowCardContent.pharmacyNote(for: language)
         )

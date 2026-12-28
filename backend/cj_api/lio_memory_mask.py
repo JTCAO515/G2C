@@ -67,6 +67,7 @@ PLACEHOLDER = {
     'ru': '(Это сообщение содержало отключённую или удалённую память; оно здесь не отображается.)',
     'es': '(Este mensaje contenía una memoria que desactivaste o eliminaste; no se muestra aquí.)',
     'ko': '(이 메시지에는 중지하거나 삭제한 기억 내용이 포함되어 있어 표시되지 않습니다.)',
+    'de': '(Diese Nachricht enthielt einen deaktivierten oder gelöschten Eintrag und wird hier nicht angezeigt.)',
 }
 _audit = logging.getLogger('cj_usage.audit')
 

@@ -9,6 +9,7 @@ enum LioTranslationLanguage: String, CaseIterable, Codable, Sendable {
     case russian = "ru-RU"
     case spanish = "es"
     case korean = "ko-KR"
+    case german = "de-DE"
 
     init(appLanguage: LioLanguage) {
         switch appLanguage {
@@ -19,6 +20,7 @@ enum LioTranslationLanguage: String, CaseIterable, Codable, Sendable {
         case .russian: self = .russian
         case .spanish: self = .spanish
         case .korean: self = .korean
+        case .german: self = .german
         }
     }
 
@@ -51,13 +53,14 @@ enum LioTranslationLanguage: String, CaseIterable, Codable, Sendable {
         case .russian: .russian
         case .spanish: .spanish
         case .korean: .korean
+        case .german: .german
         }
     }
 
     /// Canonical BCP-47 tag reused from `LioLanguage`.
     var bcp47: String { appLanguage.bcp47 }
 
-    /// Short wire code shared with backend APIs (`en`, `zh`, `fr`, `ja`, `ru`, `es`, `ko`).
+    /// Short wire code shared with backend APIs (`en`, `zh`, `fr`, `ja`, `ru`, `es`, `ko`, `de`).
     var wireCode: String { appLanguage.wireCode }
 
     /// BCP-47 tag passed to `AVSpeechSynthesisVoice(language:)`.
@@ -76,6 +79,7 @@ enum LioTranslationLanguage: String, CaseIterable, Codable, Sendable {
         case .russian: "ru-RU"
         case .spanish: "es-ES"
         case .korean: "ko-KR"
+        case .german: "de-DE"
         }
     }
 
@@ -104,7 +108,7 @@ enum LioTranslationLanguage: String, CaseIterable, Codable, Sendable {
         defaultPair(for: policy.effectiveLanguage(for: appLanguage))
     }
 
-    /// Localized name of this translation language in each of the 7 app languages.
+    /// Localized name of this translation language in each of the 8 app languages.
     func displayName(in language: LioLanguage) -> String {
         switch language {
         case .english:
@@ -116,6 +120,7 @@ enum LioTranslationLanguage: String, CaseIterable, Codable, Sendable {
             case .russian: "Russian"
             case .spanish: "Spanish"
             case .korean: "Korean"
+            case .german: "German"
             }
         case .chinese:
             switch self {
@@ -126,6 +131,7 @@ enum LioTranslationLanguage: String, CaseIterable, Codable, Sendable {
             case .russian: "俄文"
             case .spanish: "西班牙文"
             case .korean: "韩文"
+            case .german: "德文"
             }
         case .french:
             switch self {
@@ -136,6 +142,7 @@ enum LioTranslationLanguage: String, CaseIterable, Codable, Sendable {
             case .russian: "Russe"
             case .spanish: "Espagnol"
             case .korean: "Coréen"
+            case .german: "Allemand"
             }
         case .japanese:
             switch self {
@@ -146,6 +153,7 @@ enum LioTranslationLanguage: String, CaseIterable, Codable, Sendable {
             case .russian: "ロシア語"
             case .spanish: "スペイン語"
             case .korean: "韓国語"
+            case .german: "ドイツ語"
             }
         case .russian:
             switch self {
@@ -156,6 +164,7 @@ enum LioTranslationLanguage: String, CaseIterable, Codable, Sendable {
             case .russian: "Русский"
             case .spanish: "Испанский"
             case .korean: "Корейский"
+            case .german: "Немецкий"
             }
         case .spanish:
             switch self {
@@ -166,6 +175,7 @@ enum LioTranslationLanguage: String, CaseIterable, Codable, Sendable {
             case .russian: "Ruso"
             case .spanish: "Español"
             case .korean: "Coreano"
+            case .german: "Alemán"
             }
         case .korean:
             switch self {
@@ -176,6 +186,18 @@ enum LioTranslationLanguage: String, CaseIterable, Codable, Sendable {
             case .russian: "러시아어"
             case .spanish: "스페인어"
             case .korean: "한국어"
+            case .german: "독일어"
+            }
+        case .german:
+            switch self {
+            case .english: "Englisch"
+            case .chinese: "Chinesisch"
+            case .french: "Französisch"
+            case .japanese: "Japanisch"
+            case .russian: "Russisch"
+            case .spanish: "Spanisch"
+            case .korean: "Koreanisch"
+            case .german: "Deutsch"
             }
         }
     }
@@ -196,8 +218,9 @@ enum LioTranslationLanguage: String, CaseIterable, Codable, Sendable {
             case .russian: "по-русски"
             case .spanish: "по-испански"
             case .korean: "по-корейски"
+            case .german: "по-немецки"
             }
-        case .english, .chinese, .japanese, .korean:
+        case .english, .chinese, .japanese, .korean, .german:
             displayName(in: language)
         }
     }
@@ -261,6 +284,7 @@ enum LioEmptyTranslationMedia: Equatable, Sendable {
             case .russian: "Не расслышали. Пожалуйста, попробуйте ещё раз."
             case .spanish: "No se entendió. Intenta de nuevo."
             case .korean: "잘 듣지 못했어요. 다시 말씀해 주세요."
+            case .german: "Das habe ich nicht verstanden. Bitte versuche es noch einmal."
             }
         case .photo:
             switch language {
@@ -271,6 +295,7 @@ enum LioEmptyTranslationMedia: Equatable, Sendable {
             case .russian: "Текст не найден. Попробуйте другой ракурс."
             case .spanish: "No se encontró texto. Prueba desde otro ángulo."
             case .korean: "텍스트를 찾지 못했어요. 다른 각도에서 다시 찍어 주세요."
+            case .german: "Kein Text gefunden. Versuche einen anderen Winkel."
             }
         }
     }
@@ -403,6 +428,7 @@ enum LioHoldToTalk {
         case .russian: "Удерживайте, чтобы говорить, отпустите для перевода"
         case .spanish: "Mantén presionado para hablar y suelta para traducir"
         case .korean: "길게 눌러 말하고 떼면 번역돼요"
+        case .german: "Zum Sprechen halten, zum Übersetzen loslassen"
         }
     }
 
@@ -416,6 +442,7 @@ enum LioHoldToTalk {
             case .russian: "Отпустите для отмены"
             case .spanish: "Suelta para cancelar"
             case .korean: "떼어서 취소"
+            case .german: "Loslassen zum Abbrechen"
             }
         }
         return switch language {
@@ -426,11 +453,12 @@ enum LioHoldToTalk {
         case .russian: "Отпустите для перевода, проведите вверх для отмены"
         case .spanish: "Suelta para traducir, desliza hacia arriba para cancelar"
         case .korean: "떼면 번역, 위로 밀어 취소"
+        case .german: "Loslassen zum Übersetzen, nach oben wischen zum Abbrechen"
         }
     }
 }
 
-/// 7-language UI copy shared by `LioTextTranslationView` and `LioFaceToFaceCopy` (Foundation-only for host tests).
+/// 8-language UI copy shared by `LioTextTranslationView` and `LioFaceToFaceCopy` (Foundation-only for host tests).
 enum LioTranslationCopy {
     static func title(_ language: LioLanguage) -> String {
         switch language {
@@ -441,6 +469,7 @@ enum LioTranslationCopy {
         case .russian: "Перевод"
         case .spanish: "Traducción"
         case .korean: "번역"
+        case .german: "Übersetzung"
         }
     }
 
@@ -453,6 +482,7 @@ enum LioTranslationCopy {
         case .russian: "Недавние переводы"
         case .spanish: "Traducciones recientes"
         case .korean: "최근 번역"
+        case .german: "Letzte Übersetzungen"
         }
     }
 
@@ -465,6 +495,7 @@ enum LioTranslationCopy {
         case .russian: "Готово"
         case .spanish: "Listo"
         case .korean: "완료"
+        case .german: "Fertig"
         }
     }
 
@@ -477,6 +508,7 @@ enum LioTranslationCopy {
         case .russian: "Режим перевода"
         case .spanish: "Modo de traducción"
         case .korean: "번역 모드"
+        case .german: "Übersetzungsmodus"
         }
     }
 
@@ -489,6 +521,7 @@ enum LioTranslationCopy {
         case .russian: "Перевод"
         case .spanish: "Traducir"
         case .korean: "번역"
+        case .german: "Übersetzen"
         }
     }
 
@@ -501,6 +534,7 @@ enum LioTranslationCopy {
         case .russian: "Скан"
         case .spanish: "Escanear"
         case .korean: "스캔"
+        case .german: "Scannen"
         }
     }
 
@@ -513,6 +547,7 @@ enum LioTranslationCopy {
         case .russian: "Фото"
         case .spanish: "Foto"
         case .korean: "사진"
+        case .german: "Foto"
         }
     }
 
@@ -525,6 +560,7 @@ enum LioTranslationCopy {
         case .russian: "Галерея"
         case .spanish: "Galería"
         case .korean: "앨범"
+        case .german: "Mediathek"
         }
     }
 
@@ -537,6 +573,7 @@ enum LioTranslationCopy {
         case .russian: "Меню"
         case .spanish: "Menú"
         case .korean: "메뉴"
+        case .german: "Speisekarte"
         }
     }
 
@@ -549,6 +586,7 @@ enum LioTranslationCopy {
         case .russian: "Снимайте вывески, этикетки или меню"
         case .spanish: "Escanea carteles, etiquetas o menús"
         case .korean: "표지판·라벨·메뉴를 찍어 번역"
+        case .german: "Schilder, Etiketten oder Speisekarten scannen"
         }
     }
 
@@ -561,6 +599,7 @@ enum LioTranslationCopy {
         case .russian: "Об этом переводе: "
         case .spanish: "Sobre esta traducción: "
         case .korean: "이 번역에 대해: "
+        case .german: "Zu dieser Übersetzung: "
         }
     }
 
@@ -573,6 +612,7 @@ enum LioTranslationCopy {
         case .russian: "С языка"
         case .spanish: "De"
         case .korean: "출발 언어"
+        case .german: "Von"
         }
     }
 
@@ -585,6 +625,7 @@ enum LioTranslationCopy {
         case .russian: "На язык"
         case .spanish: "A"
         case .korean: "도착 언어"
+        case .german: "Nach"
         }
     }
 
@@ -597,6 +638,7 @@ enum LioTranslationCopy {
         case .russian: "Поменять языки местами"
         case .spanish: "Intercambiar idiomas"
         case .korean: "언어 바꾸기"
+        case .german: "Sprachen tauschen"
         }
     }
 
@@ -609,6 +651,7 @@ enum LioTranslationCopy {
         case .russian: "Открыть настройки"
         case .spanish: "Abrir Ajustes"
         case .korean: "설정 열기"
+        case .german: "Einstellungen öffnen"
         }
     }
 
@@ -621,6 +664,7 @@ enum LioTranslationCopy {
         case .russian: "Введите текст или удерживайте микрофон"
         case .spanish: "Escribe o mantén el micrófono para hablar"
         case .korean: "입력하거나 마이크를 길게 눌러 말하세요"
+        case .german: "Tippen oder Mikrofon zum Sprechen halten"
         }
     }
 
@@ -633,6 +677,7 @@ enum LioTranslationCopy {
         case .russian: "Текст для перевода"
         case .spanish: "Texto para traducir"
         case .korean: "번역할 텍스트"
+        case .german: "Zu übersetzender Text"
         }
     }
 
@@ -645,6 +690,7 @@ enum LioTranslationCopy {
         case .russian: "Вы сказали: "
         case .spanish: "Dijiste: "
         case .korean: "말한 내용: "
+        case .german: "Du hast gesagt: "
         }
     }
 
@@ -657,6 +703,7 @@ enum LioTranslationCopy {
         case .russian: "Нет сети: текст и фото переводятся на этом устройстве."
         case .spanish: "Sin conexión: el texto y las fotos se traducen en este teléfono."
         case .korean: "오프라인: 텍스트와 사진 번역이 이 기기에서 처리됩니다."
+        case .german: "Keine Verbindung: Text und Fotos werden auf diesem iPhone übersetzt."
         }
     }
 
@@ -669,6 +716,7 @@ enum LioTranslationCopy {
         case .russian: "Повторить"
         case .spanish: "Reintentar"
         case .korean: "다시 시도"
+        case .german: "Erneut versuchen"
         }
     }
 
@@ -681,6 +729,7 @@ enum LioTranslationCopy {
         case .russian: "Здесь появится перевод"
         case .spanish: "Las traducciones aparecen aquí"
         case .korean: "번역 결과가 여기에 표시됩니다"
+        case .german: "Übersetzungen erscheinen hier"
         }
     }
 
@@ -693,6 +742,7 @@ enum LioTranslationCopy {
         case .russian: "Введите текст ниже и нажмите стрелку"
         case .spanish: "Escribe abajo y toca la flecha"
         case .korean: "아래에 입력하고 화살표를 탭하세요"
+        case .german: "Unten tippen und auf den Pfeil tippen"
         }
     }
 
@@ -705,6 +755,7 @@ enum LioTranslationCopy {
         case .russian: "Удерживайте микрофон, говорите и отпустите"
         case .spanish: "Mantén el micrófono, habla y suelta"
         case .korean: "마이크를 길게 눌러 말하고 떼세요"
+        case .german: "Mikrofon halten, sprechen und loslassen"
         }
     }
 
@@ -717,6 +768,7 @@ enum LioTranslationCopy {
         case .russian: "Нажмите камеру, чтобы снять или выбрать фото"
         case .spanish: "Toca la cámara para tomar o elegir una foto"
         case .korean: "카메라를 탭해 촬영하거나 사진을 선택하세요"
+        case .german: "Auf die Kamera tippen, um ein Foto aufzunehmen oder auszuwählen"
         }
     }
 
@@ -729,6 +781,7 @@ enum LioTranslationCopy {
         case .russian: "История переводов временно недоступна."
         case .spanish: "El historial de traducciones no está disponible por ahora."
         case .korean: "번역 기록을 일시적으로 불러올 수 없습니다."
+        case .german: "Der Übersetzungsverlauf ist vorübergehend nicht verfügbar."
         }
     }
 
@@ -741,6 +794,7 @@ enum LioTranslationCopy {
         case .russian: "Пока нет недавних переводов."
         case .spanish: "No hay traducciones recientes."
         case .korean: "최근 번역이 없습니다."
+        case .german: "Keine letzten Übersetzungen."
         }
     }
 
@@ -753,6 +807,7 @@ enum LioTranslationCopy {
         case .russian: "Закрыть историю"
         case .spanish: "Cerrar historial"
         case .korean: "기록 닫기"
+        case .german: "Verlauf schließen"
         }
     }
 
@@ -765,6 +820,7 @@ enum LioTranslationCopy {
         case .russian: "Очистить недавние переводы?"
         case .spanish: "¿Borrar traducciones recientes?"
         case .korean: "최근 번역을 지울까요?"
+        case .german: "Letzte Übersetzungen löschen?"
         }
     }
 
@@ -777,6 +833,7 @@ enum LioTranslationCopy {
         case .russian: "Очистить историю"
         case .spanish: "Borrar historial"
         case .korean: "기록 지우기"
+        case .german: "Verlauf löschen"
         }
     }
 
@@ -789,6 +846,7 @@ enum LioTranslationCopy {
         case .russian: "Перевод"
         case .spanish: "Traducido"
         case .korean: "번역"
+        case .german: "Übersetzt"
         }
     }
 
@@ -801,6 +859,7 @@ enum LioTranslationCopy {
         case .russian: "Фото"
         case .spanish: "Foto"
         case .korean: "사진"
+        case .german: "Foto"
         }
     }
 
@@ -813,6 +872,7 @@ enum LioTranslationCopy {
         case .russian: "Строки"
         case .spanish: "Líneas"
         case .korean: "줄별"
+        case .german: "Zeilen"
         }
     }
 
@@ -825,6 +885,7 @@ enum LioTranslationCopy {
         case .russian: "Копировать"
         case .spanish: "Copiar"
         case .korean: "복사"
+        case .german: "Kopieren"
         }
     }
 
@@ -837,6 +898,7 @@ enum LioTranslationCopy {
         case .russian: "Озвучить"
         case .spanish: "Escuchar"
         case .korean: "듣기"
+        case .german: "Anhören"
         }
     }
 
@@ -849,6 +911,7 @@ enum LioTranslationCopy {
         case .russian: "Построчно"
         case .spanish: "Línea por línea"
         case .korean: "줄별 대조"
+        case .german: "Zeile für Zeile"
         }
     }
 
@@ -861,6 +924,7 @@ enum LioTranslationCopy {
         case .russian: "Переводим…"
         case .spanish: "Traduciendo…"
         case .korean: "번역 중…"
+        case .german: "Wird übersetzt…"
         }
     }
 
@@ -875,6 +939,7 @@ enum LioTranslationCopy {
             case .russian: "Войдите снова, чтобы пользоваться онлайн-переводом."
             case .spanish: "Inicia sesión de nuevo para usar la traducción en línea."
             case .korean: "온라인 번역을 사용하려면 다시 로그인해 주세요."
+            case .german: "Melde dich erneut an, um die Online-Übersetzung zu nutzen."
             }
         case .accessDenied:
             switch language {
@@ -885,6 +950,7 @@ enum LioTranslationCopy {
             case .russian: "Онлайн-перевод недоступен для этого аккаунта."
             case .spanish: "La traducción en línea no está disponible para esta cuenta."
             case .korean: "이 계정에서는 온라인 번역을 사용할 수 없습니다."
+            case .german: "Die Online-Übersetzung ist für dieses Konto nicht verfügbar."
             }
         case .alreadyAccepted:
             switch language {
@@ -895,6 +961,7 @@ enum LioTranslationCopy {
             case .russian: "Этот перевод уже был отправлен."
             case .spanish: "Esta traducción ya se envió."
             case .korean: "이 번역은 이미 전송되었습니다."
+            case .german: "Diese Übersetzung wurde bereits gesendet."
             }
         case .noRecognizedText(let media):
             media.recoveryText(language)
@@ -907,6 +974,7 @@ enum LioTranslationCopy {
             case .russian: "Не удалось использовать эту запись. Попробуйте записать снова."
             case .spanish: "No se pudo usar esta grabación. Intenta grabar de nuevo."
             case .korean: "이 녹음을 사용할 수 없어요. 다시 녹음해 주세요."
+            case .german: "Diese Aufnahme konnte nicht verwendet werden. Nimm bitte erneut auf."
             }
         case .unreadableImage:
             switch language {
@@ -917,6 +985,7 @@ enum LioTranslationCopy {
             case .russian: "Не удалось распознать это фото. Попробуйте другое изображение."
             case .spanish: "No se pudo leer esta foto. Prueba con otra imagen."
             case .korean: "이 사진을 읽을 수 없어요. 다른 이미지를 시도해 주세요."
+            case .german: "Dieses Foto konnte nicht erkannt werden. Versuche ein anderes Bild."
             }
         case .tooLong:
             switch language {
@@ -927,6 +996,7 @@ enum LioTranslationCopy {
             case .russian: "За раз можно перевести до 4 000 символов."
             case .spanish: "Usa hasta 4000 caracteres cada vez."
             case .korean: "한 번에 최대 4,000자까지 번역할 수 있습니다."
+            case .german: "Maximal 4.000 Zeichen pro Übersetzung."
             }
         case .service:
             switch language {
@@ -937,6 +1007,7 @@ enum LioTranslationCopy {
             case .russian: "Перевод временно недоступен. Попробуйте ещё раз."
             case .spanish: "La traducción no está disponible por ahora. Intenta de nuevo."
             case .korean: "번역을 일시적으로 사용할 수 없습니다. 다시 시도해 주세요."
+            case .german: "Die Übersetzung ist vorübergehend nicht verfügbar. Versuche es erneut."
             }
         case .network:
             switch language {
@@ -947,6 +1018,7 @@ enum LioTranslationCopy {
             case .russian: "Нет подключения к сети. Подключитесь к интернету для перевода."
             case .spanish: "Estás sin conexión. Conéctate a internet para traducir."
             case .korean: "오프라인 상태입니다. 번역하려면 인터넷에 연결하세요."
+            case .german: "Du bist offline. Verbinde dich zum Übersetzen mit dem Internet."
             }
         case .quota:
             switch language {
@@ -957,6 +1029,7 @@ enum LioTranslationCopy {
             case .russian: "Лимит переводов исчерпан. Попробуйте позже."
             case .spanish: "Se alcanzó el límite de traducciones. Intenta más tarde."
             case .korean: "번역 한도에 도달했습니다. 나중에 다시 시도해 주세요."
+            case .german: "Übersetzungslimit erreicht. Versuche es später erneut."
             }
         case .timedOut:
             switch language {
@@ -967,12 +1040,13 @@ enum LioTranslationCopy {
             case .russian: "Время ожидания перевода истекло. Попробуйте ещё раз."
             case .spanish: "La traducción tardó demasiado. Intenta de nuevo."
             case .korean: "번역 시간이 초과되었습니다. 다시 시도해 주세요."
+            case .german: "Zeitüberschreitung bei der Übersetzung. Versuche es erneut."
             }
         }
     }
 }
 
-/// 7-language copy for voice input controls (`LioRelayVoiceInput`).
+/// 8-language copy for voice input controls (`LioRelayVoiceInput`).
 enum LioVoiceInputCopy {
     static func stopAndTranslate(_ language: LioLanguage) -> String {
         switch language {
@@ -983,6 +1057,7 @@ enum LioVoiceInputCopy {
         case .russian: "Остановить и перевести"
         case .spanish: "Detener y traducir"
         case .korean: "중지하고 번역"
+        case .german: "Stoppen und übersetzen"
         }
     }
 
@@ -995,6 +1070,7 @@ enum LioVoiceInputCopy {
         case .russian: "Отпустите для перевода."
         case .spanish: "Suelta para traducir."
         case .korean: "떼면 번역합니다."
+        case .german: "Loslassen zum Übersetzen."
         }
     }
 
@@ -1007,6 +1083,7 @@ enum LioVoiceInputCopy {
         case .russian: "Не удалось записать речь. Попробуйте ещё раз."
         case .spanish: "No se pudo grabar el audio. Intenta de nuevo."
         case .korean: "녹음하지 못했어요. 다시 시도해 주세요."
+        case .german: "Sprache konnte nicht aufgenommen werden. Versuche es erneut."
         }
     }
 
@@ -1019,6 +1096,7 @@ enum LioVoiceInputCopy {
         case .russian: "Удерживайте, чтобы говорить"
         case .spanish: "Mantén presionado para hablar"
         case .korean: "길게 눌러 말하기"
+        case .german: "Zum Sprechen halten"
         }
     }
 
@@ -1031,6 +1109,7 @@ enum LioVoiceInputCopy {
         case .russian: "Разрешите доступ к микрофону в настройках для голосового ввода."
         case .spanish: "Permite el acceso al micrófono en Ajustes para usar la voz."
         case .korean: "음성 입력을 사용하려면 설정에서 마이크 접근을 허용하세요."
+        case .german: "Erlaube den Mikrofonzugriff in den Einstellungen, um Spracheingabe zu nutzen."
         }
     }
 }

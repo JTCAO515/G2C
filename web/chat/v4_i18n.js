@@ -1,8 +1,8 @@
-// Go2China v4 Focus-First UI internationalization — 7 App languages (en/zh/fr/ja/ru/es/ko) + website de.
+// Go2China v4 Focus-First UI internationalization — all 8 App & Web languages (en/zh/fr/ja/ru/es/ko/de).
 // Pure, zero-dependency browser/Node ES module. Every visible string must pass permitsText().
 
 export const V4_SUPPORTED_LOCALES = Object.freeze(['en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko', 'de']);
-export const LEGACY_WIRE_LOCALES = Object.freeze(['en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko']);
+export const LEGACY_WIRE_LOCALES = Object.freeze(['en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko', 'de']);
 
 export const HTML_LANG_MAP = Object.freeze({
   en: 'en',
@@ -21,7 +21,7 @@ export function normalizeV4Locale(raw) {
   return V4_SUPPORTED_LOCALES.includes(base) ? base : 'en';
 }
 
-// Legacy LIO-message.4 (web/api/chat.js op=send) accepts the 7 App languages; website German falls back to en on legacy wire only.
+// All 8 App & Web languages (en/zh/fr/ja/ru/es/ko/de) are supported directly on /api/chat and /v2/turns.
 export function toLegacyWireLocale(raw) {
   const loc = normalizeV4Locale(raw);
   return LEGACY_WIRE_LOCALES.includes(loc) ? loc : 'en';
@@ -727,8 +727,20 @@ export const V4_COPY = Object.freeze({
 export function v4t(locale, key, params = null) {
   const loc = normalizeV4Locale(locale);
   const dict = V4_COPY[loc] || V4_COPY.en;
-  const val = Object.hasOwn(dict, key) ? dict[key] : V4_COPY.en[key];
+  let val = Object.hasOwn(dict, key) ? dict[key] : V4_COPY.en[key];
   if (typeof val !== 'string' || !params) return val;
+  if (loc === 'ru' && key === 'justViewedVenueDishes' && params.count != null) {
+    const n = Math.abs(Number(params.count));
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    const noun =
+      mod10 === 1 && mod100 !== 11
+        ? 'блюдо'
+        : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)
+          ? 'блюда'
+          : 'блюд';
+    val = `Только что смотрели: {venue} · {count} ${noun}`;
+  }
   return val.replace(/\{([a-zA-Z0-9_]+)\}/g, (_, name) =>
     Object.hasOwn(params, name) && params[name] != null ? String(params[name]) : `{${name}}`,
   );

@@ -28,7 +28,8 @@ enum LioPicksCategory: String, CaseIterable, Identifiable, Sendable {
                 ja: "おすすめ",
                 ru: "Для вас",
                 es: "Para ti",
-                ko: "추천"
+                ko: "추천",
+                de: "Für dich"
             )
         case .hotels:
             LioTripLocaleCopy.pick(
@@ -39,7 +40,8 @@ enum LioPicksCategory: String, CaseIterable, Identifiable, Sendable {
                 ja: "ホテル",
                 ru: "Отели",
                 es: "Hoteles",
-                ko: "호텔"
+                ko: "호텔",
+                de: "Unterkünfte"
             )
         case .food:
             LioTripLocaleCopy.pick(
@@ -50,7 +52,8 @@ enum LioPicksCategory: String, CaseIterable, Identifiable, Sendable {
                 ja: "グルメ",
                 ru: "Еда",
                 es: "Gastronomía",
-                ko: "맛집"
+                ko: "맛집",
+                de: "Essen"
             )
         case .sights:
             LioTripLocaleCopy.pick(
@@ -61,7 +64,8 @@ enum LioPicksCategory: String, CaseIterable, Identifiable, Sendable {
                 ja: "観光地",
                 ru: "Места",
                 es: "Lugares",
-                ko: "명소"
+                ko: "명소",
+                de: "Sehenswertes"
             )
         }
     }
@@ -187,7 +191,8 @@ enum LioPickFactKey: String, CaseIterable, Identifiable, Sendable {
                 ja: "英語対応フロント",
                 ru: "Англоязычная стойка",
                 es: "Recepción en inglés",
-                ko: "영어 가능 프런트"
+                ko: "영어 가능 프런트",
+                de: "Englischsprachige Rezeption"
             )
         case .englishMenu:
             LioTripLocaleCopy.pick(
@@ -198,7 +203,8 @@ enum LioPickFactKey: String, CaseIterable, Identifiable, Sendable {
                 ja: "外国語・写真付きメニュー",
                 ru: "Меню на английском / с фото",
                 es: "Menú en inglés / con fotos",
-                ko: "외국어 또는 사진 메뉴"
+                ko: "외국어 또는 사진 메뉴",
+                de: "Englische / bebilderte Speisekarte"
             )
         case .humanOrdering:
             LioTripLocaleCopy.pick(
@@ -209,7 +215,8 @@ enum LioPickFactKey: String, CaseIterable, Identifiable, Sendable {
                 ja: "店員による注文対応",
                 ru: "Заказ через персонал",
                 es: "Pedido con el personal",
-                ko: "직원 주문 가능"
+                ko: "직원 주문 가능",
+                de: "Bestellung beim Personal"
             )
         case .localPhoneRequired:
             LioTripLocaleCopy.pick(
@@ -220,7 +227,8 @@ enum LioPickFactKey: String, CaseIterable, Identifiable, Sendable {
                 ja: "現地電話番号の要否",
                 ru: "Нужен местный номер",
                 es: "Requiere teléfono local",
-                ko: "현지 전화번호 필요 여부"
+                ko: "현지 전화번호 필요 여부",
+                de: "Lokale Nummer erforderlich"
             )
         case .bookingRule:
             LioTripLocaleCopy.pick(
@@ -231,7 +239,8 @@ enum LioPickFactKey: String, CaseIterable, Identifiable, Sendable {
                 ja: "予約ルール",
                 ru: "Правила бронирования",
                 es: "Regla de reserva",
-                ko: "예약 규정"
+                ko: "예약 규정",
+                de: "Reservierungsregel"
             )
         case .noiseLevel:
             LioTripLocaleCopy.pick(
@@ -242,7 +251,8 @@ enum LioPickFactKey: String, CaseIterable, Identifiable, Sendable {
                 ja: "客室の静かさ",
                 ru: "Уровень шума в номере",
                 es: "Ruido en la habitación",
-                ko: "객실 소음"
+                ko: "객실 소음",
+                de: "Zimmerruhe"
             )
         }
     }
@@ -357,7 +367,7 @@ struct LioPersonalMatch: Equatable, Sendable {
     }
 
     func summary(_ language: LioLanguage) -> String {
-        language.text(summaryEN, summaryZH)
+        language == .chinese ? summaryZH : summaryEN
     }
 }
 

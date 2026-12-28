@@ -26,7 +26,16 @@ struct LioAskLioBar: View {
                 HStack(spacing: LioTheme.Spacing.xs) {
                     LioPortrait(size: 28)
                         .accessibilityHidden(true)
-                    Text(language.text("Ask Lio…", "问 Lio…"))
+                    Text(language.pick(
+                        en: "Ask Lio…",
+                        zh: "问 Lio…",
+                        fr: "Demander à Lio…",
+                        ja: "Lio に聞く…",
+                        ru: "Спросить Lio…",
+                        es: "Pregunta a Lio…",
+                        ko: "Lio에게 물어보기…",
+                        de: "Frag Lio…"
+                    ))
                         .lioTypeface(.secondary)
                         .foregroundStyle(LioTheme.ink)
                     Spacer(minLength: 0)

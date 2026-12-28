@@ -210,7 +210,7 @@ struct LioWakeCeremonyView: View {
             Text(LioWakeCopy.title.zh)
                 .lioTypeface(.hanziTitle)
                 .foregroundStyle(LioTheme.ink)
-            Text(LioWakeCopy.title.en)
+            Text(language == .chinese ? LioWakeCopy.title.en : LioWakeCopy.title(language))
                 .lioTypeface(.secondary)
                 .foregroundStyle(LioTheme.inkSecondary)
             Text(LioWakeCopy.guidance(language))
@@ -289,7 +289,7 @@ struct LioWakeCeremonyView: View {
     private var greeting: some View {
         VStack(spacing: LioTheme.Spacing.sm) {
             LioPortrait(size: Style.portraitSize).padding(.bottom, LioTheme.Spacing.sm)
-            Text(LioWakeCopy.greeting.en)
+            Text(language == .chinese ? LioWakeCopy.greeting.en : LioWakeCopy.greeting(language))
                 .lioTypeface(.displayEN)
             Text(LioWakeCopy.greeting.zh)
                 .lioTypeface(.hanziTitle)
@@ -298,7 +298,7 @@ struct LioWakeCeremonyView: View {
         .foregroundStyle(LioTheme.ink)
         .padding(LioTheme.Spacing.lg)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(language.text(LioWakeCopy.greeting.en, LioWakeCopy.greeting.zh))
+        .accessibilityLabel(LioWakeCopy.greeting(language))
         .accessibilityIdentifier("lio.wake.greeting")
     }
 

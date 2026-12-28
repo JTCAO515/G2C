@@ -751,7 +751,7 @@ def test_search_english_without_translator_or_results_never_calls_translation(tm
     assert 'name_en' not in item
 
 
-@pytest.mark.parametrize('locale', ['EN', 'fr', '', None, 1])
+@pytest.mark.parametrize('locale', ['EN', 'pt', 'ar', '', None, 1])
 def test_search_rejects_unknown_locale_before_dispatch(tmp_path, locale):
     seen = []
     client, path = search_client(tmp_path, lambda tool, params: seen.append(tool))

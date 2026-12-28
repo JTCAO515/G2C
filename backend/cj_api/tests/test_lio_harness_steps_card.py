@@ -19,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 SCHEMA = json.loads((HERE / 'lio_card_catalog.schema.v1.json').read_text(encoding='utf-8'))
 DAY = date(2026, 12, 22)
 ALL_7LANG = {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: ','.join(SUPPORTED_LOCALES)}
-EXTRA_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko')
+EXTRA_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko', 'de')
 
 RIDE = {'line': '地铁2号线', 'board': '积水潭', 'alight': '前门', 'exit': 'C口'}
 PLACES = {'Yu Garden (1)': '豫园', 'The Bund (2)': '外滩'}
@@ -328,14 +328,18 @@ class StepsForbiddenContentTest(unittest.TestCase):
 
     def test_seven_locale_fallback_uses_english_never_zh(self):
         with patch.dict(os.environ, ALL_7LANG, clear=True):
+            en_card = cards.steps_from_route(_place_route_result(), locale='en', places=PLACES)
+            zh_card = cards.steps_from_route(_place_route_result(), locale='zh-Hans', places=PLACES)
+            self.assertEqual(zh_card.steps[0], '从豫园出发，步行约2.4公里、约30分钟')
             for locale in EXTRA_LOCALES:
                 card = cards.steps_from_route(_place_route_result(), locale=locale, places=PLACES)
-                self.assertEqual(card.steps[0], 'Start from 豫园, walk about 2.4 km (about 30 min)', locale)
-                self.assertEqual(card.steps[1], 'Head to 外滩 (estimate at query time)', locale)
-            self.assertEqual(
-                cards.steps_from_route(_place_route_result(), locale='zh-Hans', places=PLACES).steps[0],
-                '从豫园出发，步行约2.4公里、约30分钟',
-            )
+                self.assertIsNotNone(card, locale)
+                self.assertEqual(len(card.steps), 2, locale)
+                self.assertNotEqual(card.steps[0], en_card.steps[0], f'{locale} silently fell back to English')
+                self.assertNotEqual(card.steps[0], zh_card.steps[0], f'{locale} leaked Chinese')
+                self.assertNotEqual(card.steps[1], en_card.steps[1], f'{locale} silently fell back to English')
+                self.assertIn('豫园', card.steps[0], locale)
+                self.assertIn('外滩', card.steps[1], locale)
 
 
 class StepsTurnIntegrationTest(unittest.TestCase):

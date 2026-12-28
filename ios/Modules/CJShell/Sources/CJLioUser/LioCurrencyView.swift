@@ -21,19 +21,45 @@ struct LioCurrencyView: View {
             VStack(alignment: .leading, spacing: 16) {
                 if let snapshot {
                     converter(snapshot)
-                    Text(language.text("Rate source", "汇率来源") + " · " + snapshot.source + " · " + snapshot.date)
+                    Text(language.pick(
+                        en: "Rate source",
+                        zh: "汇率来源",
+                        fr: "Source du taux",
+                        ja: "レート提供元",
+                        ru: "Источник курса",
+                        es: "Fuente del cambio",
+                        ko: "환율 출처",
+                        de: "Kursquelle"
+                    ) + " · " + snapshot.source + " · " + snapshot.date)
                         .font(.footnote)
                         .foregroundStyle(LioTheme.inkSecondary)
                         .accessibilityIdentifier("lio.currency.source")
-                    Text(language.text("For reference. Your bank or payment provider sets the actual rate.",
-                                       "仅供参考，以银行或支付机构的实际汇率为准。"))
+                    Text(language.pick(
+                        en: "For reference. Your bank or payment provider sets the actual rate.",
+                        zh: "仅供参考，以银行或支付机构的实际汇率为准。",
+                        fr: "À titre indicatif. Votre banque ou prestataire de paiement applique le taux réel.",
+                        ja: "参考レートです。実際の換算レートは銀行または決済事業者により決まります。",
+                        ru: "Справочно. Фактический курс устанавливает ваш банк или платёжный сервис.",
+                        es: "Solo como referencia. Tu banco o proveedor de pagos fija el tipo real.",
+                        ko: "참고용입니다. 실제 환율은 은행이나 결제 기관이 결정합니다.",
+                        de: "Nur als Richtwert. Deine Bank oder dein Zahlungsanbieter legt den tatsächlichen Kurs fest."
+                    ))
                         .font(.footnote)
                         .foregroundStyle(LioTheme.inkSecondary)
                         .accessibilityIdentifier("lio.currency.disclaimer")
                 }
 
                 if isLoading {
-                    ProgressView(language.text("Getting exchange rates…", "正在获取汇率…"))
+                    ProgressView(language.pick(
+                        en: "Getting exchange rates…",
+                        zh: "正在获取汇率…",
+                        fr: "Chargement des taux de change…",
+                        ja: "為替レートを取得中…",
+                        ru: "Загрузка курсов валют…",
+                        es: "Obteniendo tipos de cambio…",
+                        ko: "환율 불러오는 중…",
+                        de: "Wechselkurse werden geladen…"
+                    ))
                 } else if let loadProblem {
                     let title = message(loadProblem)
                     if LioStateKind.redesignEnabled {
@@ -54,19 +80,46 @@ struct LioCurrencyView: View {
         .scrollDismissesKeyboard(.interactively)
         .foregroundStyle(LioTheme.ink)
         .lioPageCanvas()
-        .navigationTitle(language.text("Currency Converter", "汇率换算"))
+        .navigationTitle(language.pick(
+            en: "Currency Converter",
+            zh: "汇率换算",
+            fr: "Convertisseur de devises",
+            ja: "通貨換算",
+            ru: "Конвертер валют",
+            es: "Conversor de divisas",
+            ko: "환율 계산기",
+            de: "Währungsrechner"
+        ))
         .navigationBarTitleDisplayMode(.inline)
         .lioNavigationBarBackground()
         .toolbarColorScheme(colorScheme, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                RunReadableText(text: language.text("Currency Converter", "汇率换算"), style: .headline, color: LioTheme.ink)
+                RunReadableText(text: language.pick(
+                    en: "Currency Converter",
+                    zh: "汇率换算",
+                    fr: "Convertisseur de devises",
+                    ja: "通貨換算",
+                    ru: "Конвертер валют",
+                    es: "Conversor de divisas",
+                    ko: "환율 계산기",
+                    de: "Währungsrechner"
+                ), style: .headline, color: LioTheme.ink)
                     .fixedSize()
                     .accessibilityAddTraits(.isHeader)
             }
             ToolbarItemGroup(placement: .keyboard) {
                 Spacer()
-                Button(language.text("Done", "完成")) { focus = nil }
+                Button(language.pick(
+                    en: "Done",
+                    zh: "完成",
+                    fr: "OK",
+                    ja: "完了",
+                    ru: "Готово",
+                    es: "Listo",
+                    ko: "완료",
+                    de: "Fertig"
+                )) { focus = nil }
                     .accessibilityIdentifier("lio.currency.keyboardDone")
             }
         }
@@ -91,13 +144,31 @@ struct LioCurrencyView: View {
 
     @ViewBuilder private func lastRates() -> some View {
         if snapshot != nil {
-            Text(language.text("Showing the last available rates.", "正在显示上次获取的汇率。"))
+            Text(language.pick(
+                en: "Showing the last available rates.",
+                zh: "正在显示上次获取的汇率。",
+                fr: "Affichage des derniers taux disponibles.",
+                ja: "前回取得したレートを表示しています。",
+                ru: "Показаны последние доступные курсы.",
+                es: "Mostrando los últimos tipos disponibles.",
+                ko: "마지막으로 불러온 환율을 표시합니다.",
+                de: "Zuletzt verfügbare Kurse werden angezeigt."
+            ))
         }
     }
 
     private func refreshButton() -> some View {
         Button { refresh += 1 } label: {
-            Label(language.text("Refresh rates", "更新汇率"), systemImage: "arrow.clockwise")
+            Label(language.pick(
+                en: "Refresh rates",
+                zh: "更新汇率",
+                fr: "Actualiser les taux",
+                ja: "レートを更新",
+                ru: "Обновить курсы",
+                es: "Actualizar tipos",
+                ko: "환율 새로고침",
+                de: "Kurse aktualisieren"
+            ), systemImage: "arrow.clockwise")
         }
         .buttonStyle(LioSecondaryButtonStyle())
         .accessibilityIdentifier("lio.currency.refresh")
@@ -106,15 +177,60 @@ struct LioCurrencyView: View {
     private func message(_ failure: LioCurrencyRelayFailure) -> String {
         switch failure {
         case .signInRequired:
-            language.text("Sign in again to get exchange rates.", "请重新登录后获取汇率。")
+            language.pick(
+                en: "Sign in again to get exchange rates.",
+                zh: "请重新登录后获取汇率。",
+                fr: "Reconnectez-vous pour obtenir les taux de change.",
+                ja: "為替レートを取得するには再ログインしてください。",
+                ru: "Войдите снова, чтобы получить курсы валют.",
+                es: "Vuelve a iniciar sesión para ver los tipos de cambio.",
+                ko: "환율을 불러오려면 다시 로그인하세요.",
+                de: "Melde dich erneut an, um Wechselkurse abzurufen."
+            )
         case .unavailableForAccount:
-            language.text("Exchange rates aren’t available for this account.", "此账号暂时无法使用汇率换算。")
+            language.pick(
+                en: "Exchange rates aren’t available for this account.",
+                zh: "此账号暂时无法使用汇率换算。",
+                fr: "Les taux de change ne sont pas disponibles pour ce compte.",
+                ja: "このアカウントでは為替レートを利用できません。",
+                ru: "Курсы валют недоступны для этого аккаунта.",
+                es: "Los tipos de cambio no están disponibles para esta cuenta.",
+                ko: "이 계정에서는 환율 기능을 이용할 수 없습니다.",
+                de: "Wechselkurse sind für dieses Konto nicht verfügbar."
+            )
         case .offline:
-            language.text("Connect to the internet to get exchange rates.", "请联网后获取汇率。")
+            language.pick(
+                en: "Connect to the internet to get exchange rates.",
+                zh: "请联网后获取汇率。",
+                fr: "Connectez-vous à internet pour obtenir les taux de change.",
+                ja: "為替レートを取得するにはインターネットに接続してください。",
+                ru: "Подключитесь к интернету, чтобы получить курсы валют.",
+                es: "Conéctate a internet para obtener los tipos de cambio.",
+                ko: "환율을 불러오려면 인터넷에 연결하세요.",
+                de: "Stelle eine Internetverbindung her, um Wechselkurse abzurufen."
+            )
         case .timedOut:
-            language.text("Getting exchange rates took too long. Try again.", "汇率获取超时，请重试。")
+            language.pick(
+                en: "Getting exchange rates took too long. Try again.",
+                zh: "汇率获取超时，请重试。",
+                fr: "Le chargement des taux de change a pris trop de temps. Réessayez.",
+                ja: "為替レートの取得がタイムアウトしました。もう一度お試しください。",
+                ru: "Загрузка курсов заняла слишком много времени. Попробуйте ещё раз.",
+                es: "Obtener los tipos de cambio tardó demasiado. Inténtalo de nuevo.",
+                ko: "환율 조회 시간이 초과되었습니다. 다시 시도하세요.",
+                de: "Das Abrufen der Wechselkurse hat zu lange gedauert. Bitte erneut versuchen."
+            )
         case .unavailable:
-            language.text("Exchange rates are unavailable. Try again.", "暂时无法获取汇率，请重试。")
+            language.pick(
+                en: "Exchange rates are unavailable. Try again.",
+                zh: "暂时无法获取汇率，请重试。",
+                fr: "Les taux de change sont indisponibles. Réessayez.",
+                ja: "為替レートを取得できません。もう一度お試しください。",
+                ru: "Курсы валют недоступны. Попробуйте ещё раз.",
+                es: "Los tipos de cambio no están disponibles. Inténtalo de nuevo.",
+                ko: "환율을 불러올 수 없습니다. 다시 시도하세요.",
+                de: "Wechselkurse sind derzeit nicht verfügbar. Bitte erneut versuchen."
+            )
         }
     }
 
@@ -137,7 +253,16 @@ struct LioCurrencyView: View {
                     .accessibilityIdentifier("lio.currency.unitRate")
             }
             if invalidEntry(rates) {
-                Text(language.text("Enter a valid amount.", "请输入有效金额。"))
+                Text(language.pick(
+                    en: "Enter a valid amount.",
+                    zh: "请输入有效金额。",
+                    fr: "Saisissez un montant valide.",
+                    ja: "有効な金額を入力してください。",
+                    ru: "Введите корректную сумму.",
+                    es: "Introduce un importe válido.",
+                    ko: "올바른 금액을 입력하세요.",
+                    de: "Gib einen gültigen Betrag ein."
+                ))
                     .font(.subheadline)
                     .foregroundStyle(LioTheme.vermilion)
                     .accessibilityIdentifier("lio.currency.invalid")
@@ -161,7 +286,16 @@ struct LioCurrencyView: View {
                 .overlay(Circle().stroke(LioTheme.paper, lineWidth: 4))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(language.text("Swap currencies", "互换货币"))
+        .accessibilityLabel(language.pick(
+            en: "Swap currencies",
+            zh: "互换货币",
+            fr: "Inverser les devises",
+            ja: "通貨を入れ替える",
+            ru: "Поменять валюты местами",
+            es: "Intercambiar divisas",
+            ko: "통화 바꾸기",
+            de: "Währungen tauschen"
+        ))
         .accessibilityIdentifier("lio.currency.swap")
     }
 
@@ -169,7 +303,9 @@ struct LioCurrencyView: View {
         let currency = field == .origin ? origin : destination
         return HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
-                currencyMenu(field == .origin ? language.text("From", "从") : language.text("To", "到"),
+                currencyMenu(field == .origin
+                             ? language.pick(en: "From", zh: "从", fr: "De", ja: "換算元", ru: "Из", es: "De", ko: "기준", de: "Von")
+                             : language.pick(en: "To", zh: "到", fr: "Vers", ja: "換算先", ru: "В", es: "A", ko: "변환", de: "Nach"),
                              selection: field == .origin ? $origin : $destination,
                              options: rates.currencies)
                 Text(currency.name(language))
@@ -186,7 +322,16 @@ struct LioCurrencyView: View {
                 .minimumScaleFactor(0.5)
                 .foregroundStyle(entry.active == field ? LioTheme.ink : LioTheme.ink.opacity(0.85))
                 .frame(maxWidth: .infinity, alignment: .trailing)
-                .accessibilityLabel(language.text("Amount in", "金额，币种") + " " + currency.rawValue)
+                .accessibilityLabel(language.pick(
+                    en: "Amount in",
+                    zh: "金额，币种",
+                    fr: "Montant en",
+                    ja: "金額の通貨",
+                    ru: "Сумма в",
+                    es: "Importe en",
+                    ko: "금액 통화",
+                    de: "Betrag in"
+                ) + " " + currency.rawValue)
                 .accessibilityIdentifier(field == .origin ? "lio.currency.amount" : "lio.currency.result")
         }
         .padding(.horizontal, 16)

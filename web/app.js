@@ -2,7 +2,7 @@
   "use strict";
 
   const { T, PLACES } = window.G2C;
-  const LANGUAGES = ["en", "zh", "ru", "es", "ar", "fr", "ja", "ko"];
+  const LANGUAGES = ["en", "zh", "ru", "es", "ar", "fr", "de", "ja", "ko"];
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Values exactly as the Jotform early access form stores them (the server checks the same lists).
@@ -16,7 +16,7 @@
   const BACKUP_FORM = "https://form.jotform.com/263094082842055";
   const HERO_PLACE = {
     en: "Jinshanling Great Wall, Hebei", zh: "金山岭长城，河北", ru: "Великая стена, Цзиньшаньлин, Хэбэй",
-    es: "Gran Muralla en Jinshanling, Hebei", fr: "Grande Muraille à Jinshanling, Hebei", ar: "سور الصين العظيم في جينشانلينغ، خبي",
+    es: "Gran Muralla en Jinshanling, Hebei", fr: "Grande Muraille à Jinshanling, Hebei", de: "Große Mauer bei Jinshanling, Hebei", ar: "سور الصين العظيم في جينشانلينغ، خبي",
     ja: "金山嶺長城（河北省）", ko: "진산링 만리장성, 허베이"
   };
 

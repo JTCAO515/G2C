@@ -26,7 +26,8 @@ enum LioTransportRelayFailure: Error, Equatable {
                 ja: "列車と飛行機を比較するには再度サインインしてください。",
                 ru: "Войдите снова, чтобы сравнить поезда и рейсы.",
                 es: "Vuelve a iniciar sesión para comparar trenes y vuelos.",
-                ko: "기차와 항공편을 비교하려면 다시 로그인해 주세요."
+                ko: "기차와 항공편을 비교하려면 다시 로그인해 주세요.",
+                de: "Melde dich erneut an, um Züge und Flüge zu vergleichen."
             )
         case .unavailableForAccount:
             LioTripLocaleCopy.pick(
@@ -37,7 +38,8 @@ enum LioTransportRelayFailure: Error, Equatable {
                 ja: "このアカウントでは都市間交通の検索をまだ利用できません。",
                 ru: "Междугородний поиск пока недоступен для этого аккаунта.",
                 es: "La búsqueda interurbana aún no está disponible para esta cuenta.",
-                ko: "이 계정에서는 아직 도시 간 교통 검색을 이용할 수 없습니다."
+                ko: "이 계정에서는 아직 도시 간 교통 검색을 이용할 수 없습니다.",
+                de: "Die Fernverkehrssuche ist für dieses Konto noch nicht verfügbar."
             )
         case .quotaExceeded:
             LioTripLocaleCopy.pick(
@@ -48,7 +50,8 @@ enum LioTransportRelayFailure: Error, Equatable {
                 ja: "本日の検索上限に達しました。明日お試しいただくか、12306・Trip.com をご確認ください。",
                 ru: "Лимит поиска на сегодня исчерпан. Повторите завтра или проверьте на 12306 и Trip.com.",
                 es: "Has alcanzado el límite de búsqueda de hoy. Inténtalo mañana o revisa 12306 y Trip.com.",
-                ko: "오늘 검색 한도에 도달했습니다. 내일 다시 시도하거나 12306과 Trip.com에서 확인하세요."
+                ko: "오늘 검색 한도에 도달했습니다. 내일 다시 시도하거나 12306과 Trip.com에서 확인하세요.",
+                de: "Du hast das heutige Suchlimit erreicht. Versuche es morgen erneut oder prüfe direkt auf 12306 und Trip.com."
             )
         case .offline:
             LioTripLocaleCopy.pick(
@@ -59,7 +62,8 @@ enum LioTransportRelayFailure: Error, Equatable {
                 ja: "オフラインです。インターネットに接続してからお試しください。",
                 ru: "Нет подключения к сети. Подключитесь к интернету и повторите попытку.",
                 es: "Estás sin conexión. Conéctate a internet e inténtalo de nuevo.",
-                ko: "오프라인 상태입니다. 인터넷에 연결한 뒤 다시 시도해 주세요."
+                ko: "오프라인 상태입니다. 인터넷에 연결한 뒤 다시 시도해 주세요.",
+                de: "Du bist offline. Stelle eine Internetverbindung her und versuche es erneut."
             )
         case .timedOut:
             LioTripLocaleCopy.pick(
@@ -70,7 +74,8 @@ enum LioTransportRelayFailure: Error, Equatable {
                 ja: "応答に時間がかかりました。もう一度お試しください。",
                 ru: "Время ожидания истекло. Повторите попытку.",
                 es: "La solicitud tardó demasiado. Inténtalo de nuevo.",
-                ko: "응답 시간이 초과되었습니다. 다시 시도해 주세요."
+                ko: "응답 시간이 초과되었습니다. 다시 시도해 주세요.",
+                de: "Das hat zu lange gedauert. Bitte erneut versuchen."
             )
         case .unavailable:
             LioTripLocaleCopy.pick(
@@ -81,7 +86,8 @@ enum LioTransportRelayFailure: Error, Equatable {
                 ja: "現在比較できません。再試行するか、12306・Trip.com をご確認ください。",
                 ru: "Не удалось выполнить сравнение. Повторите попытку или проверьте на 12306 и Trip.com.",
                 es: "No se pudo comparar ahora mismo. Inténtalo de nuevo o revisa 12306 y Trip.com.",
-                ko: "지금 비교할 수 없습니다. 다시 시도하거나 12306과 Trip.com에서 확인하세요."
+                ko: "지금 비교할 수 없습니다. 다시 시도하거나 12306과 Trip.com에서 확인하세요.",
+                de: "Vergleich gerade nicht möglich. Versuche es erneut oder schau auf 12306 und Trip.com nach."
             )
         case .lookupUnavailable:
             LioTripLocaleCopy.pick(
@@ -92,7 +98,8 @@ enum LioTransportRelayFailure: Error, Equatable {
                 ja: "現在この便を確認できません。時間をおいて試すか、航空会社のアプリまたは公式サイトをご確認ください。",
                 ru: "Не удалось найти этот рейс сейчас. Повторите позже или проверьте в приложении или на сайте авиакомпании.",
                 es: "No se pudo consultar este vuelo ahora mismo. Inténtalo más tarde o revisa la app o web de la aerolínea.",
-                ko: "지금 이 항공편을 확인할 수 없습니다. 잠시 후 다시 시도하거나 항공사 앱·웹사이트에서 확인하세요."
+                ko: "지금 이 항공편을 확인할 수 없습니다. 잠시 후 다시 시도하거나 항공사 앱·웹사이트에서 확인하세요.",
+                de: "Dieser Flug lässt sich gerade nicht abrufen. Versuche es später erneut oder prüfe in der App bzw. auf der Website der Airline."
             )
         }
     }

@@ -1,11 +1,10 @@
 import Foundation
 
-/// Build/runtime rollout policy for the 7-language architecture.
+/// Build/runtime rollout policy for the 8-language architecture (`zh-Hans / en / fr / ja / ru / es / ko / de`).
 ///
-/// Defaults strictly to `[.english, .chinese]` with the 7-language gate off.
-/// This type intentionally accepts explicit values instead of reading unregistered
-/// `Info.plist` keys; flag registration will be wired after the in-flight release
-/// flag PR merges.
+/// Defaults to all 8 supported languages unlocked (`eightLanguageEnabled = true`).
+/// Callers may still construct an explicit restricted policy (`sevenLanguageEnabled: false`)
+/// for gated fallback tests or emergency kill-switch verification.
 public struct LioI18nPolicy: Equatable, Sendable {
     /// Always-enabled languages across all builds.
     public static let baselineLanguages: Set<LioLanguage> = [.english, .chinese]
@@ -14,13 +13,17 @@ public struct LioI18nPolicy: Equatable, Sendable {
     /// to local Chinese staff or drivers is permanently locked to Simplified Chinese.
     public static let showCardFaceLanguage: LioLanguage = .chinese
 
-    /// Safe default policy: 7-language switch closed, only English and Simplified Chinese enabled.
+    /// Default policy: full 8-language experience unlocked.
     public static let defaultPolicy = LioI18nPolicy()
 
     public let sevenLanguageEnabled: Bool
+    public var eightLanguageEnabled: Bool { sevenLanguageEnabled }
     public let enabledLanguages: Set<LioLanguage>
 
-    public init(sevenLanguageEnabled: Bool = false, enabledLanguages: Set<LioLanguage> = LioI18nPolicy.baselineLanguages) {
+    public init(
+        sevenLanguageEnabled: Bool = true,
+        enabledLanguages: Set<LioLanguage> = Set(LioLanguage.allCases)
+    ) {
         self.sevenLanguageEnabled = sevenLanguageEnabled
         if sevenLanguageEnabled {
             self.enabledLanguages = enabledLanguages.union(Self.baselineLanguages)
@@ -29,8 +32,8 @@ public struct LioI18nPolicy: Equatable, Sendable {
         }
     }
 
-    /// Builds a policy from a comma-separated tag list (e.g. `"ja,ko"`).
-    /// Unsupported entries (such as `"ar"`, `"de"`, or `"zh-Hant"`) are ignored rather than
+    /// Builds a policy from a comma-separated tag list (e.g. `"ja,ko,de"`).
+    /// Unsupported entries (such as `"ar"` or `"zh-Hant"`) are ignored rather than
     /// coerced to `.english`.
     public init(sevenLanguageEnabled: Bool, enabledLanguageList: String) {
         let parsed = Set(
@@ -75,7 +78,7 @@ public enum LioPluralCategory: String, CaseIterable, Codable, Hashable, Sendable
         switch language {
         case .chinese, .japanese, .korean:
             return .other
-        case .english:
+        case .english, .german:
             return i == 1 ? .one : .other
         case .french:
             if i == 0 || i == 1 { return .one }
@@ -109,7 +112,7 @@ public enum LioPluralCategory: String, CaseIterable, Codable, Hashable, Sendable
         }
         let i = UInt64(integerPart.magnitude)
         switch language {
-        case .chinese, .japanese, .korean, .english, .russian:
+        case .chinese, .japanese, .korean, .english, .russian, .german:
             return .other
         case .french:
             return (i == 0 || i == 1) ? .one : .other
@@ -273,9 +276,7 @@ public struct LioLocalizer: Sendable {
     public let tables: [LioLanguage: LioStringTable]
     public let policy: LioI18nPolicy
 
-    /// Built-in Phase 1 baseline tables (`en` and `zh-Hans`).
-    /// The other 5 languages remain absent until reviewed tables land in later phases,
-    /// so lookups safely fall back to English.
+    /// Built-in 8-language foundation tables (`en`, `zh-Hans`, `fr`, `ja`, `ru`, `es`, `ko`, `de`).
     public static let foundationTables: [LioLanguage: LioStringTable] = [
         .english: LioStringTable(
             language: .english,
@@ -301,6 +302,89 @@ public struct LioLocalizer: Sendable {
             ],
             pluralEntries: [
                 .tripDayCount: LioPluralForms(other: "{count} 天"),
+            ]
+        ),
+        .french: LioStringTable(
+            language: .french,
+            entries: [
+                .commonCancel: "Annuler",
+                .commonDone: "Terminé",
+                .commonRetry: "Réessayer",
+                .commonBack: "Retour",
+                .languagePickerTitle: "Langue",
+            ],
+            pluralEntries: [
+                .tripDayCount: LioPluralForms(one: "{count} jour", other: "{count} jours"),
+            ]
+        ),
+        .japanese: LioStringTable(
+            language: .japanese,
+            entries: [
+                .commonCancel: "キャンセル",
+                .commonDone: "完了",
+                .commonRetry: "再試行",
+                .commonBack: "戻る",
+                .languagePickerTitle: "言語",
+            ],
+            pluralEntries: [
+                .tripDayCount: LioPluralForms(other: "{count}日"),
+            ]
+        ),
+        .russian: LioStringTable(
+            language: .russian,
+            entries: [
+                .commonCancel: "Отмена",
+                .commonDone: "Готово",
+                .commonRetry: "Повторить",
+                .commonBack: "Назад",
+                .languagePickerTitle: "Язык",
+            ],
+            pluralEntries: [
+                .tripDayCount: LioPluralForms(
+                    one: "{count} день",
+                    few: "{count} дня",
+                    many: "{count} дней",
+                    other: "{count} дня"
+                ),
+            ]
+        ),
+        .spanish: LioStringTable(
+            language: .spanish,
+            entries: [
+                .commonCancel: "Cancelar",
+                .commonDone: "Listo",
+                .commonRetry: "Reintentar",
+                .commonBack: "Atrás",
+                .languagePickerTitle: "Idioma",
+            ],
+            pluralEntries: [
+                .tripDayCount: LioPluralForms(one: "{count} día", other: "{count} días"),
+            ]
+        ),
+        .korean: LioStringTable(
+            language: .korean,
+            entries: [
+                .commonCancel: "취소",
+                .commonDone: "완료",
+                .commonRetry: "다시 시도",
+                .commonBack: "뒤로",
+                .languagePickerTitle: "언어",
+            ],
+            pluralEntries: [
+                .tripDayCount: LioPluralForms(other: "{count}일"),
+            ]
+        ),
+        .german: LioStringTable(
+            language: .german,
+            entries: [
+                .commonCancel: "Abbrechen",
+                .commonDone: "Fertig",
+                .commonRetry: "Erneut versuchen",
+                .commonBack: "Zurück",
+                .languagePickerTitle: "Sprache",
+            ],
+            pluralEntries: [
+                .tripDayCount: LioPluralForms(one: "{count} Tag", other: "{count} Tage"),
             ]
         ),
     ]

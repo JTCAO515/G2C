@@ -136,7 +136,7 @@ public nonisolated enum LioCriticalAlarmValidationError: Error, Equatable, Senda
     case containsSensitiveContent(field: String)
 }
 
-/// Complete 7-language copy (`en`, `zh-Hans`, `fr-FR`, `ja-JP`, `ru-RU`, `es`, `ko-KR`)
+/// Complete 8-language copy (`en`, `zh-Hans`, `fr-FR`, `ja-JP`, `ru-RU`, `es`, `ko-KR`, `de-DE`)
 /// for critical travel alarms (AlarmKit & local notification fallback).
 public nonisolated enum LioCriticalAlarmCopy {
     public static func palaceMuseumVenueName(_ language: LioLanguage) -> String {
@@ -148,6 +148,7 @@ public nonisolated enum LioCriticalAlarmCopy {
         case .russian: "Гугун"
         case .spanish: "Ciudad Prohibida"
         case .korean: "고궁박물원"
+        case .german: "Verbotene Stadt"
         }
     }
 
@@ -160,6 +161,7 @@ public nonisolated enum LioCriticalAlarmCopy {
         case .russian: "Билеты в Гугун через 3 мин"
         case .spanish: "Entradas Ciudad Prohibida en 3 min"
         case .korean: "고궁 티켓 예매 3분 전"
+        case .german: "Tickets für die Verbotene Stadt in 3 Min."
         }
     }
 
@@ -172,6 +174,7 @@ public nonisolated enum LioCriticalAlarmCopy {
         case .russian: "Официальная продажа на \(visitDay) откроется в \(releaseClock) по пекинскому времени. Бронируйте на официальном сайте."
         case .spanish: "Venta oficial a las \(releaseClock) (hora de Pekín) para el \(visitDay). Reserva en el canal oficial."
         case .korean: "\(visitDay) 관람 티켓이 베이징 시간 \(releaseClock)에 공식 오픈됩니다. 공식 채널에서 예매하세요."
+        case .german: "Offizieller Verkaufsstart um \(releaseClock) Uhr (Pekinger Zeit) für den \(visitDay). Bitte über den offiziellen Kanal buchen."
         }
     }
 
@@ -184,6 +187,7 @@ public nonisolated enum LioCriticalAlarmCopy {
         case .russian: "Билеты \(venue) через \(leadMinutes) мин"
         case .spanish: "Entradas \(venue) en \(leadMinutes) min"
         case .korean: "\(venue) 티켓 오픈 \(leadMinutes)분 전"
+        case .german: "Tickets für \(venue) in \(leadMinutes) Min."
         }
     }
 
@@ -196,6 +200,7 @@ public nonisolated enum LioCriticalAlarmCopy {
         case .russian: "Поезд \(trainCode) отправляется через \(leadMinutes) мин"
         case .spanish: "Tren \(trainCode) sale en \(leadMinutes) min"
         case .korean: "고속열차 \(trainCode) 출발 \(leadMinutes)분 전"
+        case .german: "Zug \(trainCode) fährt in \(leadMinutes) Min. ab"
         }
     }
 
@@ -210,6 +215,7 @@ public nonisolated enum LioCriticalAlarmCopy {
             case .russian: "Отправление в \(departureClock) по пекинскому времени. Пройдите к гейту с документом."
             case .spanish: "Salida a las \(departureClock) (hora de Pekín). Dirígete ya a la puerta con tu documento."
             case .korean: "베이징 시간 \(departureClock) 출발입니다. 신분증을 지참해 지금 개찰구로 이동하세요."
+            case .german: "Abfahrt um \(departureClock) Uhr (Pekinger Zeit). Geh mit deinem Reisedokument zum Bahnsteig-Gate."
             }
         }
         return switch language {
@@ -220,6 +226,7 @@ public nonisolated enum LioCriticalAlarmCopy {
         case .russian: "\(place) · \(departureClock) по пекинскому времени. Пройдите к гейту с документом."
         case .spanish: "\(place) · \(departureClock) (hora de Pekín). Dirígete a la puerta con tu documento."
         case .korean: "\(place) · 베이징 시간 \(departureClock) 출발. 신분증을 지참해 개찰구로 이동하세요."
+        case .german: "\(place) · \(departureClock) Uhr (Pekinger Zeit). Geh mit deinem Reisedokument zum Bahnsteig-Gate."
         }
     }
 
@@ -232,6 +239,7 @@ public nonisolated enum LioCriticalAlarmCopy {
         case .russian: "Понятно"
         case .spanish: "Entendido"
         case .korean: "확인"
+        case .german: "Verstanden"
         }
     }
 }

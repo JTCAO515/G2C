@@ -222,69 +222,69 @@ public struct LioCaptivePortalBreaker: Equatable, Sendable {
     }
 }
 
-/// 7-language copy for the 1.8s Captive Portal / Offline Survival banner.
+/// 8-language copy for the 1.8s Captive Portal / Offline Survival banner.
 enum LioCaptivePortalCopy {
     static func bannerTitle(_ state: LioConnectivityState, _ language: LioLanguage) -> String {
         switch state {
         case .online:
-            LioShowCardI18n.text(
-                language,
+            language.pick(
                 en: "Connection verified",
                 zh: "网络连通正常",
                 fr: "Connexion vérifiée",
                 ja: "通信を確認済み",
                 ru: "Подключение подтверждено",
                 es: "Conexión verificada",
-                ko: "네트워크 연결 확인됨"
+                ko: "네트워크 연결 확인됨",
+                de: "Verbindung bestätigt"
             )
         case .captiveOrDegraded:
-            LioShowCardI18n.text(
-                language,
+            language.pick(
                 en: "Captive Wi-Fi or slow network (1.8s breaker) · Offline Survival active",
                 zh: "机场/酒店假在线或弱网（1.8 秒熔断）· 已切换离线生存模式",
                 fr: "Wi-Fi captif ou réseau lent (coupure 1,8 s) · Mode survie hors ligne actif",
                 ja: "認証待ちWi-Fi・低速回線（1.8秒遮断）· オフライン生存モード稼働中",
                 ru: "Wi-Fi с авторизацией или слабая сеть (1,8 с) · Включён офлайн-режим выживания",
                 es: "Wi-Fi cautivo o red lenta (corte 1,8 s) · Modo supervivencia sin conexión activo",
-                ko: "인증 필요 Wi-Fi 또는 지연 네트워크(1.8초 차단) · 오프라인 생존 모드 활성"
+                ko: "인증 필요 Wi-Fi 또는 지연 네트워크(1.8초 차단) · 오프라인 생존 모드 활성",
+                de: "Anmelde-WLAN oder langsames Netz (1,8-s-Schutz) · Offline-Modus aktiv"
             )
         case .offline:
-            LioShowCardI18n.text(
-                language,
+            language.pick(
                 en: "Offline Survival Mode active · Cached trip, eSIM QR & cards ready",
                 zh: "离线生存模式已开启 · 本机行程、eSIM 二维码与出示卡均可秒开",
                 fr: "Mode survie hors ligne actif · Voyage, QR eSIM et cartes prêts",
                 ja: "オフライン生存モード · 旅程・eSIM QR・見せるカードは利用可能",
                 ru: "Офлайн-режим выживания · Маршрут, QR eSIM и карточки готовы",
                 es: "Modo supervivencia sin conexión · Viaje, QR eSIM y tarjetas listos",
-                ko: "오프라인 생존 모드 활성 · 일정, eSIM QR, 보여주기 카드 사용 가능"
+                ko: "오프라인 생존 모드 활성 · 일정, eSIM QR, 보여주기 카드 사용 가능",
+                de: "Offline-Modus aktiv · Gespeicherte Reise, eSIM-QR & Karten bereit"
             )
         }
     }
 
     static func captiveTip(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            language,
+        language.pick(
             en: "Airport or hotel Wi-Fi may require browser login or +86 SMS. Switch to your travel eSIM with Data Roaming ON, or keep using offline cards below.",
             zh: "中国机场或酒店免费 Wi-Fi 往往需要网页认证或 +86 短信验证码。可切换旅行 eSIM 并开启数据漫游，或直接使用下方离线生存工具。",
             fr: "Le Wi-Fi d'aéroport ou d'hôtel peut exiger un portail ou un SMS +86. Passez sur votre eSIM (données en itinérance activées) ou utilisez les cartes hors ligne ci-dessous.",
             ja: "空港やホテルのWi-Fiはブラウザ認証や+86 SMSが必要な場合があります。旅行用eSIM（データローミングON）へ切り替えるか、下のオフラインカードをご利用ください。",
             ru: "Wi-Fi в аэропорту или отеле может требовать вход в браузере или SMS +86. Переключитесь на туристическую eSIM (роуминг данных ВКЛ) или используйте офлайн-карточки ниже.",
             es: "El Wi-Fi de aeropuerto u hotel puede pedir inicio de sesión o SMS +86. Cambia a tu eSIM de viaje (datos en itinerancia activados) o usa las tarjetas sin conexión.",
-            ko: "공항이나 호텔 Wi-Fi는 브라우저 인증이나 +86 SMS가 필요할 수 있습니다. 여행용 eSIM(데이터 로밍 켜기)으로 전환하거나 아래 오프라인 카드를 사용하세요."
+            ko: "공항이나 호텔 Wi-Fi는 브라우저 인증이나 +86 SMS가 필요할 수 있습니다. 여행용 eSIM(데이터 로밍 켜기)으로 전환하거나 아래 오프라인 카드를 사용하세요.",
+            de: "Flughafen- oder Hotel-WLAN erfordert oft eine Browser-Anmeldung oder +86-SMS. Wechsle auf deine Reise-eSIM (Datenroaming EIN) oder nutze unten die Offline-Karten."
         )
     }
 
     static func recheckButton(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            language,
+        language.pick(
             en: "Start 1.8s Landing Pulse Check",
             zh: "启动 1.8 秒落地连通首测",
             fr: "Lancer le test réseau 1,8 s",
             ja: "1.8秒 到着回線チェックを実行",
             ru: "Проверить связь за 1,8 с",
             es: "Ejecutar prueba de red de 1,8 s",
-            ko: "1.8초 도착 네트워크 점검 실행"
+            ko: "1.8초 도착 네트워크 점검 실행",
+            de: "1,8-s-Verbindungstest starten"
         )
     }
 }

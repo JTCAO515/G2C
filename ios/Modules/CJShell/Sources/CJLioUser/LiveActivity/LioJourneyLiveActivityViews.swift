@@ -425,13 +425,14 @@ public struct LioJourneyLockScreenBannerView: View {
                     HStack(spacing: 4) {
                         Text(LioLiveActivityCopy.primaryActionLabel(for: state.kind, language: state.language))
                             .lineLimit(1)
-                            .minimumScaleFactor(0.8)
+                            .minimumScaleFactor(0.75)
                         Image(systemName: "arrow.up.right")
                             .font(.system(size: 10, weight: .bold))
                     }
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(accent)
                 }
+                .layoutPriority(1)
                 .accessibilityIdentifier("lio.live-activity.action-link")
             }
         }
@@ -595,6 +596,7 @@ public struct LioDynamicIslandExpandedContentView: View {
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(state.isStayOverdue ? accent : inkSecondary)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.75)
                 if state.kind != .visaStayCountdown && (state.remainingStayDays > 0 || state.isStayOverdue) {
                     Text(verbatim: "·")
                         .font(.caption2)
@@ -604,13 +606,15 @@ public struct LioDynamicIslandExpandedContentView: View {
                         .monospacedDigit()
                         .foregroundStyle(state.isStayOverdue ? accent : inkSecondary)
                         .lineLimit(1)
-                        .minimumScaleFactor(0.8)
+                        .minimumScaleFactor(0.75)
                 }
                 Spacer(minLength: 8)
                 Text(LioLiveActivityCopy.primaryActionLabel(for: state.kind, language: state.language))
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(accent)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                    .layoutPriority(1)
             }
 
             #if canImport(AppIntents)
@@ -695,6 +699,7 @@ public struct LioJourneyLiveActivityWidget: Widget {
                                     LioLiveActivityColorPalette.color(LioLiveActivityColorPalette.darkInkSecondary)
                                 )
                                 .lineLimit(1)
+                                .minimumScaleFactor(0.75)
                         }
                     }
                 }

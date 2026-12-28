@@ -12,7 +12,7 @@ export const GET: APIRoute = () => {
   const guideLines = getGuides('en')
     .map(
       (g) =>
-        `- [${g.title}](${SITE_URL}/guides/${g.slug}) ([Markdown](${SITE_URL}/guides/${g.slug}.md), verified ${getGuideVerifiedDate(g.slug)}) — Also in JA, KO, FR, ES, RU & AR`,
+        `- [${g.title}](${SITE_URL}/guides/${g.slug}) ([Markdown](${SITE_URL}/guides/${g.slug}.md), verified ${getGuideVerifiedDate(g.slug)}) — Also in JA, KO, FR, ES, RU, DE & AR`,
     )
     .join('\n');
 
@@ -37,7 +37,7 @@ export const GET: APIRoute = () => {
 - AI travel adviser: Lio (focus-first chat with AnswerBlock v2 decision cards, Trip Plan E Now/Full Plan views, pure offline ShowCards & offline emergency cards)
 - Parent company & ecosystem: ContextJump Tech (Guangzhou Chuangjing Technology Co., Ltd.) — https://contextjump.tech/ (siblings: https://ipjump.space/, https://tokenjump.space/, https://cjtech.space/)
 - Registered address: Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China
-- Languages: 8 localized website entry routes (en, zh-Hans, ja, ko, fr, es, ru, ar); 9 languages across all 8 interactive web micro-tools (en, zh, ja, ko, fr, es, ru, de, ar with RTL); 7 languages in the iOS app (en, zh-Hans, ja, ko, fr, es, ru)
+- Languages: 9 localized website entry routes (en, zh-Hans, ja, ko, fr, es, ru, de, ar with RTL); 9 languages across all 8 interactive web micro-tools; 8 full languages in the iOS app (en, zh-Hans, ja, ko, fr, es, ru, de)
 - Support: admin@go2china.space · Partnerships: hello@go2china.space
 
 ## Quick verified answers to common China travel pain points
@@ -61,8 +61,8 @@ export const GET: APIRoute = () => {
 ## On-demand bilingual remote concierge
 - [Go2China Bilingual Remote Concierge](${SITE_URL}/concierge) — Per-request English–Mandarin phone calls ($4.99), popular restaurant booking assist ($7.99), and fine-dining coordination ($19.99) with fail-closed checkout/request confirmation, full refund if unconfirmed, zero official-venue ticket scalping, and zero third-party deposit collection.
 
-## Verified pillar guides (EN / JA / KO / FR / ES / RU / AR + plain-text .md mirrors)
-- [Guides hub](${SITE_URL}/guides) ([JA](${SITE_URL}/ja/guides) · [KO](${SITE_URL}/ko/guides) · [FR](${SITE_URL}/fr/guides) · [ES](${SITE_URL}/es/guides) · [RU](${SITE_URL}/ru/guides) · [AR](${SITE_URL}/ar/guides))
+## Verified pillar guides (EN / JA / KO / FR / ES / RU / DE / AR + plain-text .md mirrors)
+- [Guides hub](${SITE_URL}/guides) ([JA](${SITE_URL}/ja/guides) · [KO](${SITE_URL}/ko/guides) · [FR](${SITE_URL}/fr/guides) · [ES](${SITE_URL}/es/guides) · [RU](${SITE_URL}/ru/guides) · [DE](${SITE_URL}/de/guides) · [AR](${SITE_URL}/ar/guides))
 ${guideLines}
 
 ## 14 China city guides

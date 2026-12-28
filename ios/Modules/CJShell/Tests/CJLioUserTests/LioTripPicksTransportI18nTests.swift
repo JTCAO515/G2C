@@ -12,8 +12,8 @@ struct LioTripPicksTransportI18nTests {
     // MARK: - Language closed set
 
     @Test func supportsExactlySevenApprovedLanguages() {
-        #expect(allLanguages.count == 7)
-        #expect(allLanguages.map(\.bcp47) == ["en", "zh-Hans", "fr-FR", "ja-JP", "ru-RU", "es", "ko-KR"])
+        #expect(allLanguages.count == 8)
+        #expect(allLanguages.map(\.bcp47) == ["en", "zh-Hans", "fr-FR", "ja-JP", "ru-RU", "es", "ko-KR", "de-DE"])
         #expect(!allLanguages.map(\.bcp47).contains("zh-Hant"))
         #expect(!allLanguages.map(\.bcp47).contains("ar"))
     }
@@ -311,6 +311,7 @@ struct LioTripPicksTransportI18nTests {
             .russian: "Путевой маршрут",
             .spanish: "Guía de viaje",
             .korean: "여행 로드북",
+            .german: "Reisehandbuch",
         ]
         for language in allLanguages {
             let cascade = LioRoadbookPDF.fontCascadeNames(for: language, bold: false)

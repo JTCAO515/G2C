@@ -20,7 +20,16 @@ struct LioToolSuggestionRow: View {
         let tools = LioToolSuggestions.pick(stage: stage, hour: hour, available: available)
         if !tools.isEmpty {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                Text(language.text("Useful right now", "此刻用得上"))
+                Text(language.pick(
+                    en: "Useful right now",
+                    zh: "此刻用得上",
+                    fr: "Utile maintenant",
+                    ja: "今役立つツール",
+                    ru: "Полезно сейчас",
+                    es: "Útil ahora mismo",
+                    ko: "지금 유용한 도구",
+                    de: "Gerade nützlich"
+                ))
                     .lioTypeface(.section)
                     .foregroundStyle(LioTheme.ink)
                     .accessibilityAddTraits(.isHeader)
@@ -78,9 +87,12 @@ struct LioToolSuggestionRow: View {
 
     private func tileTitle(_ tool: LioTool) -> String {
         switch tool {
-        case .payment: language.text("Payment guide", "支付指南")
-        case .translation: language.text("Translate", "翻译")
-        case .currency: language.text("Exchange rates", "汇率")
+        case .payment:
+            language.pick(en: "Payment guide", zh: "支付指南", fr: "Paiement", ja: "決済ガイド", ru: "Оплата", es: "Pagos", ko: "결제 가이드", de: "Zahlung")
+        case .translation:
+            language.pick(en: "Translate", zh: "翻译", fr: "Traduire", ja: "翻訳", ru: "Перевод", es: "Traducir", ko: "번역", de: "Übersetzen")
+        case .currency:
+            language.pick(en: "Exchange rates", zh: "汇率", fr: "Devises", ja: "為替レート", ru: "Курс валют", es: "Divisas", ko: "환율", de: "Wechselkurs")
         default: tool.name(language)
         }
     }

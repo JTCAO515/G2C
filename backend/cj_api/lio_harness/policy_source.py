@@ -16,6 +16,7 @@ CHECK_OFFICIAL_NOTE_I18N = {
     'ru': 'Пожалуйста, проверьте официальный источник.',
     'es': 'Por favor, consulta la fuente oficial.',
     'ko': '공식 출처를 확인해 주세요.',
+    'de': 'Bitte prüfen Sie die offizielle Quelle.',
 }
 REVIEW_OVERDUE_NOTE = {
     'zh': '核实日期已超复核期，请以官方为准。',
@@ -27,6 +28,7 @@ REVIEW_OVERDUE_NOTE_I18N = {
     'ru': 'Дата проверки превысила срок пересмотра. Пожалуйста, проверьте официальный источник.',
     'es': 'Esta fecha de verificación superó el periodo de revisión. Por favor, consulta la fuente oficial.',
     'ko': '확인 날짜가 재검토 기한을 지났습니다. 공식 출처를 확인해 주세요.',
+    'de': 'Dieses Prüfdatum liegt nach dem Überprüfungszeitraum. Bitte prüfen Sie die offizielle Quelle.',
 }
 REQUIRED_SOURCE_FIELDS = ('publisher', 'published_on', 'observed_at', 'url')
 NON_ENTRY_POLICY_DOMAINS = frozenset({

@@ -19,9 +19,10 @@ struct LioNIAFieldGuideItem: Identifiable, Equatable, Sendable {
         let ru: String
         let es: String
         let ko: String
+        let de: String
 
         func text(_ l: LioLanguage) -> String {
-            LioShowCardI18n.text(l, en: en, zh: zh, fr: fr, ja: ja, ru: ru, es: es, ko: ko)
+            l.pick(en: en, zh: zh, fr: fr, ja: ja, ru: ru, es: es, ko: ko, de: de)
         }
     }
 
@@ -37,7 +38,8 @@ struct LioNIAFieldGuideItem: Identifiable, Equatable, Sendable {
                 ja: "必ず公式 s.nia.gov.cn ページに直接入力してください。第三者サイトには絶対に入力しないでください。",
                 ru: "Вводите только напрямую на официальном сайте s.nia.gov.cn. Не вводите номер паспорта на сторонних сайтах.",
                 es: "Introdúcelo únicamente en la página oficial s.nia.gov.cn. Nunca escribas tu pasaporte en sitios de terceros.",
-                ko: "반드시 공식 s.nia.gov.cn 페이지에서만 직접 입력하세요. 제3자 사이트에는 절대 입력하지 마세요."
+                ko: "반드시 공식 s.nia.gov.cn 페이지에서만 직접 입력하세요. 제3자 사이트에는 절대 입력하지 마세요.",
+                de: "Nur direkt auf der offiziellen Seite s.nia.gov.cn eingeben. Gib deine Passnummer niemals auf Drittanbieter-Websites oder in Apps ein."
             ),
             requiresLocalOnlySensitiveInput: true
         ),
@@ -52,7 +54,8 @@ struct LioNIAFieldGuideItem: Identifiable, Equatable, Sendable {
                 ja: "中国本土に到着する国際線の便名を入力します。",
                 ru: "Укажите номер рейса, которым вы прилетаете в материковый Китай.",
                 es: "Usa el número del vuelo que aterriza en China continental.",
-                ko: "중국 본토에 도착하는 입국 항공편 번호를 입력하세요."
+                ko: "중국 본토에 도착하는 입국 항공편 번호를 입력하세요.",
+                de: "Gib die Flugnummer des Fluges an, der direkt auf dem chinesischen Festland landet (nicht den innerstaatlichen Anschlussflug)."
             ),
             requiresLocalOnlySensitiveInput: false
         ),
@@ -67,7 +70,8 @@ struct LioNIAFieldGuideItem: Identifiable, Equatable, Sendable {
                 ja: "観光はTourism、出張はBusiness、240時間トランジット免除はTransitを選びます。",
                 ru: "Выберите Туризм, Бизнес или Транзит (для 240-часового безвизового транзита).",
                 es: "Elige Turismo, Negocios o Tránsito (para el tránsito sin visado de 240 h).",
-                ko: "관광은 Tourism, 출장은 Business, 240시간 환승 무비자는 Transit를 선택하세요."
+                ko: "관광은 Tourism, 출장은 Business, 240시간 환승 무비자는 Transit를 선택하세요.",
+                de: "Wähle Tourismus für Urlaub, Geschäftlich für Termine oder Transit bei Einreise unter der 240-Std.-Transitregelung."
             ),
             requiresLocalOnlySensitiveInput: false
         ),
@@ -82,7 +86,8 @@ struct LioNIAFieldGuideItem: Identifiable, Equatable, Sendable {
                 ja: "下の初泊ホテル名・住所をコピーして貼り付けてください（部屋番号は不要です）。",
                 ru: "Скопируйте название и адрес первого отеля ниже (номер комнаты не нужен).",
                 es: "Copia abajo el nombre y dirección de tu primer hotel (no hace falta el número de habitación).",
-                ko: "아래 첫날 호텔 이름과 주소를 복사해 붙여 넣으세요(객실 번호 불필요)."
+                ko: "아래 첫날 호텔 이름과 주소를 복사해 붙여 넣으세요(객실 번호 불필요).",
+                de: "Kopiere unten Namen und Adresse deines Hotels für die erste Nacht (Zimmernummer ist nicht erforderlich)."
             ),
             requiresLocalOnlySensitiveInput: false
         ),
@@ -97,7 +102,8 @@ struct LioNIAFieldGuideItem: Identifiable, Equatable, Sendable {
                 ja: "240時間トランジット免除では必須：出発地と異なる第三国・地域（香港・マカオ・台湾可）の確定航空券が必要です。",
                 ru: "Обязательно для транзита 240 ч: пункт назначения должен отличаться от страны вылета (Гонконг/Макао/Тайвань подходят).",
                 es: "Obligatorio para tránsito 240 h: destino distinto al país de origen (HK/MO/TW válidos).",
-                ko: "240시간 환승 무비자 필수: 출발지와 다른 제3국/지역(홍콩·마카오·대만 가능) 확정 항공권이 필요합니다."
+                ko: "240시간 환승 무비자 필수: 출발지와 다른 제3국/지역(홍콩·마카오·대만 가능) 확정 항공권이 필요합니다.",
+                de: "Pflicht für 240-Std.-Transit: Weiterreiseziel muss sich vom Abflugland unterscheiden (Hongkong/Macau/Taiwan gelten als Drittregion)."
             ),
             requiresLocalOnlySensitiveInput: false
         ),
@@ -196,285 +202,294 @@ enum LioCaptivePortalLiveProbe {
     }
 }
 
-/// Complete 7-language copy for T-72h China Customs Battle Pack + Landing Pulse Check + Offline Prep.
+/// Complete 8-language copy for T-72h China Customs Battle Pack + Landing Pulse Check + Offline Prep.
 enum LioChinaReadyT72Copy {
     static func title(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            l,
+        l.pick(
             en: "T-72h China Entry & Landing Kit",
             zh: "T-72h 中国通关作战包",
             fr: "Kit arrivée Chine T-72 h",
             ja: "出発72時間前 中国入国サバイバルパック",
             ru: "Набор въезда в Китай (за 72 ч)",
             es: "Kit de entrada a China T-72 h",
-            ko: "출발 72시간 전 중국 입국 생존 키트"
+            ko: "출발 72시간 전 중국 입국 생존 키트",
+            de: "T-72h Einreise- & Landungspaket China"
         )
     }
 
     static func transitSectionTitle(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            l,
+        l.pick(
             en: "240h Transit Visa-Free Route Check (A → China → B)",
             zh: "240 小时过境免签路线校验（防 A→中国→A 拒载）",
             fr: "Vérification transit sans visa 240 h (A → Chine → B)",
             ja: "240時間トランジットビザ免除 経路チェック（A→中国→B）",
             ru: "Проверка 240-часового транзита (A → Китай → B)",
             es: "Verificador de tránsito sin visado 240 h (A → China → B)",
-            ko: "240시간 환승 무비자 노선 검증 (A→중국→B)"
+            ko: "240시간 환승 무비자 노선 검증 (A→중국→B)",
+            de: "240-Std.-Transit-Routenprüfung (A → China → B)"
         )
     }
 
     static func originLabel(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(l, en: "Flying FROM (Origin)", zh: "来华出发地（A）", fr: "Départ DE (A)", ja: "出発地（A）", ru: "Вылет ИЗ (A)", es: "Origen (A)", ko: "출발 국가/지역 (A)")
+        l.pick(en: "Flying FROM (Origin)", zh: "来华出发地（A）", fr: "Départ DE (A)", ja: "出発地（A）", ru: "Вылет ИЗ (A)", es: "Origen (A)", ko: "출발 국가/지역 (A)", de: "Abflug AUS (A)")
     }
 
     static func nextLabel(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(l, en: "Flying ONWARD TO (B)", zh: "离境前往地（B）", fr: "Destination SUIVANTE (B)", ja: "次の目的地（B）", ru: "Вылет В (B)", es: "Destino siguiente (B)", ko: "다음 목적지 (B)")
+        l.pick(en: "Flying ONWARD TO (B)", zh: "离境前往地（B）", fr: "Destination SUIVANTE (B)", ja: "次の目的地（B）", ru: "Вылет В (B)", es: "Destino siguiente (B)", ko: "다음 목적지 (B)", de: "Weiterflug NACH (B)")
     }
 
     static func transitVerdictHeadline(_ eval: Transit240hRouteEvaluation, _ l: LioLanguage) -> String {
         switch eval.verdict {
         case .validThirdRegion:
             if eval.usesHKMOTWThirdRegion {
-                return LioShowCardI18n.text(
-                    l,
+                return l.pick(
                     en: "Valid A → China → B pattern (HK / Macao / Taiwan counts as a third region)",
                     zh: "符合 A → 中国 → B 过境结构（香港/澳门/台湾属于合规第三地区）",
                     fr: "Trajet A → Chine → B conforme (HK / Macao / Taïwan compte comme région tierce)",
                     ja: "A → 中国 → B の第三国・地域条件に合致（香港・マカオ・台湾は有効）",
                     ru: "Маршрут A → Китай → B подходит (Гонконг/Макао/Тайвань — третья сторона)",
                     es: "Ruta A → China → B válida (HK / Macao / Taiwán cuenta como tercera región)",
-                    ko: "A → 중국 → B 조건 충족 (홍콩·마카오·대만은 제3지역으로 인정)"
+                    ko: "A → 중국 → B 조건 충족 (홍콩·마카오·대만은 제3지역으로 인정)",
+                    de: "Gültiges Muster A → China → B (Hongkong / Macau / Taiwan gilt als Drittregion)"
                 )
             }
-            return LioShowCardI18n.text(
-                l,
+            return l.pick(
                 en: "Valid A → China → B third-country transit pattern",
                 zh: "符合 A → 中国 → B 第三国过境免签路线要求",
                 fr: "Trajet A → Chine → B vers un pays tiers valide",
                 ja: "A → 中国 → B の第三国トランジット条件に合致",
                 ru: "Маршрут A → Китай → B соответствует условию третьей страны",
                 es: "Patrón de tránsito a tercer país A → China → B válido",
-                ko: "A → 중국 → B 제3국 환승 조건 충족"
+                ko: "A → 중국 → B 제3국 환승 조건 충족",
+                de: "Gültiges Drittland-Transitmuster A → China → B"
             )
         case .blockedSameOriginReturn:
-            return LioShowCardI18n.text(
-                l,
+            return l.pick(
                 en: "BOARDING DENIAL RISK: A → China → A round trip does NOT qualify for 240h transit visa-free",
                 zh: "高危防拒载预警：A → 中国 → A 同国往返不符合 240 小时过境免签！",
                 fr: "RISQUE DE REFUS D'EMBARQUEMENT : un aller-retour A → Chine → A n'est PAS éligible au transit 240 h",
                 ja: "搭乗拒否リスク：A → 中国 → A の同一国往復は240時間トランジット免除の対象外です",
                 ru: "РИСК ОТКАЗА В ПОСАДКЕ: маршрут A → Китай → A туда-обратно НЕ подходит для 240-часового транзита",
                 es: "RIESGO DE DENEGACIÓN DE EMBARQUE: ida y vuelta A → China → A NO califica para tránsito 240 h",
-                ko: "탑승 거부 위험: A → 중국 → A 동일 국가 왕복은 240시간 환승 무비자 대상이 아닙니다"
+                ko: "탑승 거부 위험: A → 중국 → A 동일 국가 왕복은 240시간 환승 무비자 대상이 아닙니다",
+                de: "RISIKO DER BEFÖRDERUNGSVERWEIGERUNG: Hin- und Rückflug A → China → A erfüllt den 240-Std.-Transit NICHT"
             )
         case .invalidMainlandEndpoint:
-            return LioShowCardI18n.text(
-                l,
+            return l.pick(
                 en: "Both origin and onward destination must be outside Mainland China",
                 zh: "出发地和离境目的地均须为中国大陆以外的国家或地区（港澳台可作为第三地区）",
                 fr: "Le départ et la destination doivent être hors de Chine continentale",
                 ja: "出発地と次の目的地はどちらも中国本土外である必要があります",
                 ru: "Пункты вылета и прилёта должны быть за пределами материкового Китая",
                 es: "Origen y destino deben estar fuera de China continental",
-                ko: "출발지와 다음 목적지는 모두 중국 본토 외 국가·지역이어야 합니다"
+                ko: "출발지와 다음 목적지는 모두 중국 본토 외 국가·지역이어야 합니다",
+                de: "Abflugort und Weiterreiseziel müssen außerhalb Festlandchinas liegen"
             )
         case .incomplete:
-            return LioShowCardI18n.text(
-                l,
+            return l.pick(
                 en: "Enter both inbound origin (A) and onward destination (B) to verify",
                 zh: "填写来华出发地（A）与离境目的地（B）即可自动校验",
                 fr: "Saisissez le pays de départ (A) et la destination suivante (B)",
                 ja: "出発地（A）と次の目的地（B）を入力して確認してください",
                 ru: "Укажите страну вылета (A) и следующий пункт назначения (B)",
                 es: "Introduce el origen (A) y el destino siguiente (B) para verificar",
-                ko: "출발지(A)와 다음 목적지(B)를 모두 입력해 확인하세요"
+                ko: "출발지(A)와 다음 목적지(B)를 모두 입력해 확인하세요",
+                de: "Gib sowohl Abflugland (A) als auch Weiterreiseziel (B) zum Prüfen ein"
             )
         }
     }
 
     static func niaSectionTitle(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            l,
+        l.pick(
             en: "NIA 24h Online Arrival Card Anti-Phishing Helper",
             zh: "NIA 24 小时在线入境卡逐栏对照防假站助手",
             fr: "Assistant officiel carte d'arrivée NIA 24 h (anti-hameçonnage)",
             ja: "NIA 24時間オンライン入国カード 偽サイト防止ガイド",
             ru: "Помощник по онлайн-карте прибытия NIA 24 ч (защита от фишинга)",
             es: "Asistente oficial tarjeta de llegada NIA 24 h (antifraude)",
-            ko: "NIA 24시간 온라인 입국신고서 피싱 방지 도우미"
+            ko: "NIA 24시간 온라인 입국신고서 피싱 방지 도우미",
+            de: "NIA-24h-Online-Einreisekarte · Phishing-Schutz"
         )
     }
 
     static func niaAntiPhishingWarning(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            l,
+        l.pick(
             en: "100% FREE on the ONLY official domain: s.nia.gov.cn. Any site asking for payment is fake. Go2China NEVER collects or uploads your passport number.",
             zh: "唯一官方免费域名：s.nia.gov.cn（任何收费代填网页均为假站）。Go2China 绝不收集或上传您的护照号码。",
             fr: "100 % GRATUIT sur l'unique domaine officiel : s.nia.gov.cn. Tout site payant est frauduleux. Go2China ne collecte jamais votre numéro de passeport.",
             ja: "唯一の公式無料ドメインは s.nia.gov.cn です。料金を請求するサイトは偽サイトです。Go2Chinaがパスポート番号を収集・送信することはありません。",
             ru: "100% БЕСПЛАТНО только на официальном домене s.nia.gov.cn. Платные сайты — мошенники. Go2China никогда не собирает и не отправляет номер паспорта.",
             es: "100 % GRATIS solo en el dominio oficial s.nia.gov.cn. Cualquier sitio de pago es falso. Go2China nunca recopila ni sube tu número de pasaporte.",
-            ko: "유일한 공식 무료 도메인은 s.nia.gov.cn 입니다. 수수료를 요구하는 사이트는 사기입니다. Go2China는 여권 번호를 절대 수집하거나 전송하지 않습니다."
+            ko: "유일한 공식 무료 도메인은 s.nia.gov.cn 입니다. 수수료를 요구하는 사이트는 사기입니다. Go2China는 여권 번호를 절대 수집하거나 전송하지 않습니다.",
+            de: "100 % KOSTENLOS nur unter der einzigen offiziellen Domain s.nia.gov.cn. Jede kostenpflichtige Seite ist gefälscht. Go2China erfasst oder überträgt niemals deine Passnummer."
         )
     }
 
     static func openOfficialNIA(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            l,
+        l.pick(
             en: "Open Official s.nia.gov.cn (Free)",
             zh: "直达官方 s.nia.gov.cn（免费）",
             fr: "Ouvrir s.nia.gov.cn officiel (Gratuit)",
             ja: "公式 s.nia.gov.cn を開く（無料）",
             ru: "Открыть официальный s.nia.gov.cn (Бесплатно)",
             es: "Abrir s.nia.gov.cn oficial (Gratis)",
-            ko: "공식 s.nia.gov.cn 열기 (무료)"
+            ko: "공식 s.nia.gov.cn 열기 (무료)",
+            de: "Offizielle Seite s.nia.gov.cn öffnen (Kostenlos)"
         )
     }
 
     static func landingPulseTitle(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            l,
+        l.pick(
             en: "Landing Pulse Check & 1.8s Fake-Online Breaker",
             zh: "落地首测仪与 1.8 秒假联网熔断器",
             fr: "Test réseau à l'arrivée & coupure Wi-Fi captif 1,8 s",
             ja: "到着回線チェック & 1.8秒 偽オンライン遮断",
             ru: "Проверка связи по прилёте и защита 1,8 с от ложного Wi-Fi",
             es: "Prueba al aterrizar y corte de Wi-Fi cautivo en 1,8 s",
-            ko: "도착 네트워크 점검 및 1.8초 가짜 온라인 차단기"
+            ko: "도착 네트워크 점검 및 1.8초 가짜 온라인 차단기",
+            de: "Landungs-Netzcheck & 1,8-s-Schutz vor Schein-WLAN"
         )
     }
 
     static func landingSteps(_ l: LioLanguage) -> [String] {
         [
-            LioShowCardI18n.text(
-                l,
+            l.pick(
                 en: "1. Turn ON Travel eSIM line and enable Data Roaming ON (disable roaming on home SIM).",
                 zh: "1. 开启旅行 eSIM 线路并打开「数据漫游」（关闭主卡漫游以防扣费）。",
                 fr: "1. Activez l'eSIM de voyage et l'itinérance des données (coupez l'itinérance de la SIM principale).",
                 ja: "1. 旅行用eSIMをオンにし「データローミング」を有効化（主回線のローミングはオフ）。",
                 ru: "1. Включите туристическую eSIM и «Роуминг данных» (отключите роуминг на домашней SIM).",
                 es: "1. Activa la eSIM de viaje y la itinerancia de datos (desactiva el roaming en tu SIM habitual).",
-                ko: "1. 여행용 eSIM을 켜고 '데이터 로밍'을 활성화하세요(기존 유심 로밍은 끄기)."
+                ko: "1. 여행용 eSIM을 켜고 '데이터 로밍'을 활성화하세요(기존 유심 로밍은 끄기).",
+                de: "1. Aktiviere deine Reise-eSIM samt Datenroaming (deaktiviere Roaming auf deiner Heim-SIM)."
             ),
-            LioShowCardI18n.text(
-                l,
+            l.pick(
                 en: "2. If airport Wi-Fi stalls >1.8s or pops a +86 login portal, Go2China auto-switches to Offline Survival Mode.",
                 zh: "2. 机场 Wi-Fi 若超 1.8 秒无响应或弹出 +86 认证门户，系统自动熔断并切入离线生存模式。",
                 fr: "2. Si le Wi-Fi bloque >1,8 s ou demande un SMS +86, Go2China bascule en mode survie hors ligne.",
                 ja: "2. 空港Wi-Fiが1.8秒超で応答しない・+86認証が出る場合、自動でオフライン生存モードへ切替。",
                 ru: "2. Если Wi-Fi в аэропорту зависает >1,8 с или требует SMS +86, сработает офлайн-режим выживания.",
                 es: "2. Si el Wi-Fi tarda >1,8 s o pide SMS +86, Go2China activa el modo supervivencia sin conexión.",
-                ko: "2. 공항 Wi-Fi가 1.8초 이상 지연되거나 +86 인증을 요구하면 자동으로 오프라인 생존 모드로 전환됩니다."
+                ko: "2. 공항 Wi-Fi가 1.8초 이상 지연되거나 +86 인증을 요구하면 자동으로 오프라인 생존 모드로 전환됩니다.",
+                de: "2. Blockiert das Flughafen-WLAN >1,8 s oder verlangt eine +86-Anmeldung, wechselt Go2China automatisch in den Offline-Modus."
             ),
-            LioShowCardI18n.text(
-                l,
+            l.pick(
                 en: "3. Try a ¥2 water/vending machine payment test at arrivals before heading to metro or taxi.",
                 zh: "3. 出关后建议先在到达厅自动售货机/便利店花 ¥2 买瓶水完成首笔外卡支付实测。",
                 fr: "3. Testez votre carte étrangère avec un achat de ¥2 (eau/distributeur) avant le métro ou le taxi.",
                 ja: "3. 地下鉄やタクシーの前に、到着ロビーの売店や自販機で¥2程度の水を買って決済テストをしましょう。",
                 ru: "3. Перед метро или такси сделайте тестовую покупку воды за ¥2 в автомате, чтобы проверить оплату.",
                 es: "3. Haz una compra de prueba de ¥2 (agua/máquina) al llegar antes de tomar metro o taxi.",
-                ko: "3. 지하철이나 택시 타기 전 공항 편의점·자판기에서 ¥2 생수로 첫 결제 테스트를 해보세요."
+                ko: "3. 지하철이나 택시 타기 전 공항 편의점·자판기에서 ¥2 생수로 첫 결제 테스트를 해보세요.",
+                de: "3. Teste deine Zahlungs-App direkt nach der Ankunft mit einem ¥2-Wasser am Automaten, bevor du zu U-Bahn oder Taxi gehst."
             ),
         ]
     }
 
     static func offlinePrepTitle(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            l,
+        l.pick(
             en: "Offline Language Pack & Encrypted Credential Mirror",
             zh: "iOS 26 离线语言包预缓与端侧加密凭证镜像",
             fr: "Pack de langue hors ligne & coffre-fort chiffré local",
             ja: "iOS 26 オフライン言語パック事前準備 & 端末暗号化ミラー",
             ru: "Офлайн-пакет языков и зашифрованная локальная копия билетов",
             es: "Idiomas sin conexión y copia cifrada local de credenciales",
-            ko: "iOS 26 오프라인 언어팩 사전 준비 및 암호화 로컬 보관함"
+            ko: "iOS 26 오프라인 언어팩 사전 준비 및 암호화 로컬 보관함",
+            de: "Offline-Sprachpaket & verschlüsselter Nachweis-Tresor"
         )
     }
 
     static func languagePackInstalled(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            l,
+        l.pick(
             en: "On-device Chinese offline translation pack is installed and ready.",
             zh: "本机中文离线翻译语言包已就绪，无网也可本地翻译。",
             fr: "Le pack de traduction hors ligne chinois est installé et prêt.",
             ja: "中国語オフライン翻訳パックはインストール済みです。",
             ru: "Офлайн-пакет перевода для китайского установлен и готов.",
             es: "El paquete sin conexión de chino está instalado y listo.",
-            ko: "중국어 오프라인 번역 언어팩이 설치되어 준비되었습니다."
+            ko: "중국어 오프라인 번역 언어팩이 설치되어 준비되었습니다.",
+            de: "Das lokale Offline-Übersetzungspaket für Chinesisch ist installiert und bereit."
         )
     }
 
     static func downloadLanguagePackCTA(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            l,
+        l.pick(
             en: "Download Offline Translation Pack",
             zh: "一键预下载离线翻译语言包",
             fr: "Télécharger le pack hors ligne",
             ja: "オフライン言語パックをダウンロード",
             ru: "Скачать офлайн-пакет перевода",
             es: "Descargar paquete sin conexión",
-            ko: "오프라인 번역 언어팩 다운로드"
+            ko: "오프라인 번역 언어팩 다운로드",
+            de: "Offline-Übersetzungspaket herunterladen"
         )
     }
 
     static func mirrorCredentialsCTA(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            l,
+        l.pick(
             en: "Seal Encrypted Offline Mirror (AES-GCM)",
             zh: "生成端侧加密离线凭证镜像（AES-GCM）",
             fr: "Créer une copie locale chiffrée (AES-GCM)",
             ja: "端末内暗号化オフラインミラーを作成（AES-GCM）",
             ru: "Сохранить зашифрованную копию (AES-GCM)",
             es: "Crear copia cifrada sin conexión (AES-GCM)",
-            ko: "암호화 오프라인 보관함 생성 (AES-GCM)"
+            ko: "암호화 오프라인 보관함 생성 (AES-GCM)",
+            de: "Verschlüsselten Offline-Spiegel sichern (AES-GCM)"
         )
     }
 
     static func clearMirrorCTA(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            l,
+        l.pick(
             en: "Erase Local Mirror",
             zh: "清除本地加密镜像",
             fr: "Effacer la copie locale",
             ja: "ローカルミラーを消去",
             ru: "Удалить локальную копию",
             es: "Borrar copia local",
-            ko: "로컬 보관함 삭제"
+            ko: "로컬 보관함 삭제",
+            de: "Lokalen Spiegel löschen"
         )
+    }
+
+    private static func russianRecords(_ count: Int) -> String {
+        switch LioPluralCategory.integer(count, for: .russian) {
+        case .one: "\(count) запись"
+        case .few: "\(count) записи"
+        default: "\(count) записей"
+        }
     }
 
     static func mirrorSavedStatus(count: Int, _ l: LioLanguage) -> String {
         switch l {
-        case .english: "Encrypted mirror sealed (\(count) non-PII items · Keychain AES-256-GCM · zero plaintext on disk)."
+        case .english: "Encrypted mirror sealed (\(count) non-PII \(count == 1 ? "item" : "items") · Keychain AES-256-GCM · zero plaintext on disk)."
         case .chinese: "端侧加密镜像已封存（\(count) 项脱敏凭证 · Keychain AES-256-GCM · 零明文落盘）。"
-        case .french: "Coffre local chiffré (\(count) éléments sans PII · Keychain AES-256-GCM · zéro texte en clair)."
+        case .french: "Coffre local chiffré (\(count) \(count <= 1 ? "élément" : "éléments") sans PII · Keychain AES-256-GCM · zéro texte en clair)."
         case .japanese: "暗号化ミラー保存済み（\(count)件・PII除外・Keychain AES-256-GCM・平文保存なし）。"
-        case .russian: "Зашифрованная копия сохранена (\(count) записей без PII · Keychain AES-256-GCM)."
-        case .spanish: "Copia cifrada guardada (\(count) elementos sin PII · Keychain AES-256-GCM · sin texto plano)."
+        case .russian: "Зашифрованная копия сохранена (\(russianRecords(count)) без PII · Keychain AES-256-GCM)."
+        case .spanish: "Copia cifrada guardada (\(count) \(count == 1 ? "elemento" : "elementos") sin PII · Keychain AES-256-GCM · sin texto plano)."
         case .korean: "암호화 보관함 저장 완료 (\(count)건 비식별 항목 · Keychain AES-256-GCM · 평문 저장 없음)."
+        case .german: "Verschlüsselter Spiegel gesichert (\(count) \(count == 1 ? "Eintrag" : "Einträge") ohne PII · Keychain AES-256-GCM · kein Klartext)."
         }
     }
 
     static func copyHotelAddressCTA(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(l, en: "Copy Hotel Address", zh: "复制酒店地址", fr: "Copier l'adresse", ja: "ホテル住所をコピー", ru: "Копировать адрес", es: "Copiar dirección", ko: "호텔 주소 복사")
+        l.pick(en: "Copy Hotel Address", zh: "复制酒店地址", fr: "Copier l'adresse", ja: "ホテル住所をコピー", ru: "Копировать адрес", es: "Copiar dirección", ko: "호텔 주소 복사", de: "Hoteladresse kopieren")
     }
 
     static func copiedBadge(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(l, en: "Copied", zh: "已复制", fr: "Copié", ja: "コピー済み", ru: "Скопировано", es: "Copiado", ko: "복사됨")
+        l.pick(en: "Copied", zh: "已复制", fr: "Copié", ja: "コピー済み", ru: "Скопировано", es: "Copiado", ko: "복사됨", de: "Kopiert")
     }
 
     static func mirrorSignInRequired(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            l,
+        l.pick(
             en: "Sign in to your account to seal an account-isolated encrypted offline mirror (guest mode never writes credentials to disk).",
             zh: "请先登录账号后再封存端侧加密离线凭证镜像（访客态严禁向磁盘持久化凭证）。",
             fr: "Connectez-vous pour créer une copie locale chiffrée isolée par compte (le mode invité n'écrit rien sur le disque).",
             ja: "アカウント別の暗号化オフラインミラーを保存するにはサインインしてください（ゲスト状態では保存されません）。",
             ru: "Войдите в аккаунт для создания зашифрованной локальной копии (в гостевом режиме запись на диск запрещена).",
             es: "Inicia sesión para crear una copia cifrada aislada por cuenta (el modo invitado nunca guarda credenciales en disco).",
-            ko: "계정별로 격리된 암호화 오프라인 보관함을 저장하려면 로그인하세요(게스트 모드에서는 디스크에 저장하지 않습니다)."
+            ko: "계정별로 격리된 암호화 오프라인 보관함을 저장하려면 로그인하세요(게스트 모드에서는 디스크에 저장하지 않습니다).",
+            de: "Melde dich an, um einen kontogetrennten verschlüsselten Offline-Spiegel zu speichern (im Gastmodus wird nichts lokal gespeichert)."
         )
     }
 
@@ -482,15 +497,15 @@ enum LioChinaReadyT72Copy {
         if let vaultError = error as? LioEncryptedVaultError {
             switch vaultError {
             case .forbiddenPIIDetected:
-                return LioShowCardI18n.text(
-                    l,
+                return l.pick(
                     en: "Blocked: sensitive personal information (passport, phone, ID, email, or room number) was detected and cannot be stored in the offline mirror.",
                     zh: "已拦截：检测到敏感个人信息（护照号、手机号、身份证、邮箱或房号），严禁写入离线镜像。",
                     fr: "Bloqué : données sensibles détectées (passeport, téléphone, pièce d'identité, e-mail ou chambre).",
                     ja: "ブロック：個人情報（パスポート・電話番号・ID・メール・部屋番号）が含まれるため保存できません。",
                     ru: "Заблокировано: обнаружены персональные данные (паспорт, телефон, email или номер комнаты).",
                     es: "Bloqueado: se detectaron datos sensibles (pasaporte, teléfono, ID, correo o habitación).",
-                    ko: "차단됨: 민감한 개인정보(여권, 전화번호, 신분증, 이메일, 객실 번호)가 감지되어 저장할 수 없습니다."
+                    ko: "차단됨: 민감한 개인정보(여권, 전화번호, 신분증, 이메일, 객실 번호)가 감지되어 저장할 수 없습니다.",
+                    de: "Blockiert: Sensible persönliche Daten (Pass, Telefon, Ausweis, E-Mail oder Zimmernummer) wurden erkannt und werden nicht gespeichert."
                 )
             case .invalidAccountScope:
                 return mirrorSignInRequired(l)
@@ -498,15 +513,15 @@ enum LioChinaReadyT72Copy {
                 break
             }
         }
-        return LioShowCardI18n.text(
-            l,
+        return l.pick(
             en: "Could not seal encrypted offline mirror securely (Keychain or backup-exclusion protection unavailable). Nothing was written in plaintext.",
             zh: "无法安全封存端侧加密镜像（Keychain 或防备份保护不可用），未写入任何明文数据。",
             fr: "Impossible de sceller le coffre chiffré (Keychain ou exclusion de sauvegarde indisponible). Aucun texte en clair écrit.",
             ja: "暗号化オフラインミラーを安全に保存できませんでした（Keychainまたはバックアップ除外設定エラー）。平文は書き込まれていません。",
             ru: "Не удалось безопасно сохранить зашифрованную копию (ошибка Keychain или исключения из резервной копии). Открытый текст не записан.",
             es: "No se pudo guardar la copia cifrada (error de Keychain o exclusión de respaldo). No se escribió texto plano.",
-            ko: "암호화 오프라인 보관함을 안전하게 저장할 수 없습니다(키체인 또는 백업 제외 보호 오류). 평문은 저장되지 않았습니다."
+            ko: "암호화 오프라인 보관함을 안전하게 저장할 수 없습니다(키체인 또는 백업 제외 보호 오류). 평문은 저장되지 않았습니다.",
+            de: "Der verschlüsselte Offline-Spiegel konnte nicht sicher gespeichert werden (Keychain oder Backup-Ausschluss nicht verfügbar). Es wurde kein Klartext geschrieben."
         )
     }
 }

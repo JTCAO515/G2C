@@ -41,10 +41,14 @@ enum LioToolCatalog {
 
         func title(_ language: LioLanguage) -> String {
             switch self {
-            case .transit: language.text("Getting around", "出行")
-            case .eatStay: language.text("Eat & stay", "吃住")
-            case .talkPay: language.text("Talk & pay", "沟通与支付")
-            case .help: language.text("Help", "求助")
+            case .transit:
+                language.pick(en: "Getting around", zh: "出行", fr: "Se déplacer", ja: "移動", ru: "Передвижение", es: "Moverse", ko: "이동", de: "Unterwegs")
+            case .eatStay:
+                language.pick(en: "Eat & stay", zh: "吃住", fr: "Repas et séjour", ja: "食事と宿泊", ru: "Еда и жильё", es: "Comida y estancia", ko: "식사 및 숙소", de: "Essen & Wohnen")
+            case .talkPay:
+                language.pick(en: "Talk & pay", zh: "沟通与支付", fr: "Parler et payer", ja: "会話と決済", ru: "Общение и оплата", es: "Hablar y pagar", ko: "소통 및 결제", de: "Sprechen & Zahlen")
+            case .help:
+                language.pick(en: "Help", zh: "求助", fr: "Aide", ja: "サポート", ru: "Помощь", es: "Ayuda", ko: "도움", de: "Hilfe")
             }
         }
     }
@@ -126,7 +130,7 @@ enum LioToolCatalog {
     }
 
     static func title(_ language: LioLanguage) -> String {
-        language.text("Tools", "工具")
+        language.pick(en: "Tools", zh: "工具", fr: "Outils", ja: "ツール", ru: "Инструменты", es: "Herramientas", ko: "도구", de: "Tools")
     }
 
     /// The tools this build has, in registry order (#1724): every tool whose gate is open, cards or not. A route

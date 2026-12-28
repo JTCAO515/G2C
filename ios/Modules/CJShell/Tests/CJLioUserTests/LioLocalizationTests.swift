@@ -3,12 +3,12 @@ import Testing
 @testable import CJLioUser
 
 struct LioLocalizationTests {
-    @Test func languageMetadataAndRoundTripCoverAllSevenLanguages() {
-        #expect(LioLanguage.allCases == [.english, .chinese, .french, .japanese, .russian, .spanish, .korean])
-        #expect(LioLanguage.allCases.map(\.bcp47) == ["en", "zh-Hans", "fr-FR", "ja-JP", "ru-RU", "es", "ko-KR"])
-        #expect(LioLanguage.allCases.map(\.wireCode) == ["en", "zh", "fr", "ja", "ru", "es", "ko"])
+    @Test func languageMetadataAndRoundTripCoverAllEightLanguages() {
+        #expect(LioLanguage.allCases == [.english, .chinese, .french, .japanese, .russian, .spanish, .korean, .german])
+        #expect(LioLanguage.allCases.map(\.bcp47) == ["en", "zh-Hans", "fr-FR", "ja-JP", "ru-RU", "es", "ko-KR", "de-DE"])
+        #expect(LioLanguage.allCases.map(\.wireCode) == ["en", "zh", "fr", "ja", "ru", "es", "ko", "de"])
         #expect(LioLanguage.allCases.map(\.nativeDisplayName) == [
-            "English", "简体中文", "Français", "日本語", "Русский", "Español", "한국어",
+            "English", "简体中文", "Français", "日本語", "Русский", "Español", "한국어", "Deutsch",
         ])
         #expect(LioLanguage.allCases.filter(\.isHanScript) == [.chinese])
         for language in LioLanguage.allCases {
@@ -34,12 +34,13 @@ struct LioLocalizationTests {
             ("ru", .russian), ("ru-RU", .russian), ("ru-KZ", .russian),
             ("es", .spanish), ("es-ES", .spanish), ("es-419", .spanish), ("es_MX", .spanish),
             ("ko", .korean), ("ko-KR", .korean), ("ko_kr", .korean),
+            ("de", .german), ("de-DE", .german), ("de_AT", .german), ("de-CH", .german),
         ]
         for (raw, expected) in valid {
             #expect(LioLanguage(normalizing: raw) == expected, "\(raw)")
         }
         let fallback: [String] = [
-            "", "   ", "ar", "ar-SA", "de", "de-DE", "pt-BR", "xx", "zh-Hant",
+            "", "   ", "ar", "ar-SA", "pt-BR", "xx", "zh-Hant",
             "zh-Hant-TW", "zh-Hant-CN", "zh-TW", "zh-HK", "zh-MO", "zh-Latn",
             "fr-", "-fr", "fr--FR", "en123",
         ]
@@ -55,28 +56,31 @@ struct LioLocalizationTests {
         }
     }
 
-    @Test func policyDefaultsToEnglishAndChineseAndLocksShowCardFaceToChinese() {
+    @Test func policyUnlocksAllEightLanguagesByDefaultAndLocksShowCardFaceToChinese() {
         let policy = LioI18nPolicy.defaultPolicy
-        #expect(!policy.sevenLanguageEnabled)
-        #expect(policy.enabledLanguages == [.english, .chinese])
-        #expect(policy.orderedEnabledLanguages == [.english, .chinese])
+        #expect(policy.sevenLanguageEnabled)
+        #expect(policy.eightLanguageEnabled)
+        #expect(policy.enabledLanguages == Set(LioLanguage.allCases))
+        #expect(policy.orderedEnabledLanguages == LioLanguage.allCases)
         #expect(LioI18nPolicy.showCardFaceLanguage == .chinese)
 
-        for disabled in [LioLanguage.french, .japanese, .russian, .spanish, .korean] {
-            #expect(!policy.isEnabled(disabled))
-            #expect(policy.effectiveLanguage(for: disabled) == .english)
-            #expect(policy.effectiveLanguage(forTag: disabled.wireCode) == .english)
+        for enabled in LioLanguage.allCases {
+            #expect(policy.isEnabled(enabled))
+            #expect(policy.effectiveLanguage(for: enabled) == enabled)
+            #expect(policy.effectiveLanguage(forTag: enabled.wireCode) == enabled)
         }
-        #expect(policy.effectiveLanguage(for: .chinese) == .chinese)
         #expect(policy.effectiveLanguage(forTag: "ar") == .english)
+        #expect(policy.effectiveLanguage(forTag: "zh-Hant") == .english)
 
-        let gatedOff = LioI18nPolicy(sevenLanguageEnabled: false, enabledLanguageList: "ja,ko,ru")
+        let gatedOff = LioI18nPolicy(sevenLanguageEnabled: false, enabledLanguageList: "ja,ko,ru,de")
         #expect(gatedOff.enabledLanguages == [.english, .chinese])
+        #expect(gatedOff.effectiveLanguage(for: .german) == .english)
 
-        let pilot = LioI18nPolicy(sevenLanguageEnabled: true, enabledLanguageList: " ja , ko, ar, de, zh-Hant, bad ")
-        #expect(pilot.enabledLanguages == [.english, .chinese, .japanese, .korean])
-        #expect(pilot.orderedEnabledLanguages == [.english, .chinese, .japanese, .korean])
+        let pilot = LioI18nPolicy(sevenLanguageEnabled: true, enabledLanguageList: " ja , ko, de, ar, zh-Hant, bad ")
+        #expect(pilot.enabledLanguages == [.english, .chinese, .japanese, .korean, .german])
+        #expect(pilot.orderedEnabledLanguages == [.english, .chinese, .japanese, .korean, .german])
         #expect(pilot.effectiveLanguage(for: .japanese) == .japanese)
+        #expect(pilot.effectiveLanguage(for: .german) == .german)
         #expect(pilot.effectiveLanguage(for: .russian) == .english)
     }
 
@@ -109,6 +113,10 @@ struct LioLocalizationTests {
         #expect(LioPluralCategory.decimal(integerPart: 1, fractionDigits: 1, hasNonZeroFraction: false, for: .spanish) == .one)
         #expect(LioPluralCategory.decimal(integerPart: 1, fractionDigits: 1, hasNonZeroFraction: true, for: .spanish) == .other)
 
+        #expect(LioPluralCategory.integer(0, for: .german) == .other)
+        #expect(LioPluralCategory.integer(1, for: .german) == .one)
+        #expect(LioPluralCategory.integer(2, for: .german) == .other)
+
         for language in [LioLanguage.chinese, .japanese, .korean] {
             for n in [0, 1, 2, 5, 11, 21] {
                 #expect(LioPluralCategory.integer(n, for: language) == .other, "\(language.bcp47) \(n)")
@@ -139,18 +147,22 @@ struct LioLocalizationTests {
                 ),
             ]
         )
+        tables[.french] = LioStringTable(language: .french, entries: [:], pluralEntries: [:])
 
-        let closed = LioLocalizer(tables: tables, policy: .defaultPolicy)
+        let closed = LioLocalizer(tables: tables, policy: LioI18nPolicy(sevenLanguageEnabled: false))
         #expect(closed.string(.commonCancel, for: .russian) == "Cancel")
         #expect(closed.plural(.tripDayCount, count: 5, for: .russian) == "5 days")
 
         let enabled = LioLocalizer(
             tables: tables,
-            policy: LioI18nPolicy(sevenLanguageEnabled: true, enabledLanguages: [.russian, .french])
+            policy: LioI18nPolicy(sevenLanguageEnabled: true, enabledLanguages: [.russian, .french, .german])
         )
         #expect(enabled.string(.commonCancel, for: .russian) == "Отмена")
         #expect(enabled.string(.commonDone, for: .russian) == "Done")
         #expect(enabled.string(.commonCancel, for: .french) == "Cancel")
+        #expect(enabled.string(.commonCancel, for: .german) == "Abbrechen")
+        #expect(enabled.plural(.tripDayCount, count: 1, for: .german) == "1 Tag")
+        #expect(enabled.plural(.tripDayCount, count: 3, for: .german) == "3 Tage")
         #expect(enabled.plural(.tripDayCount, count: 1, for: .russian) == "1 день")
         #expect(enabled.plural(.tripDayCount, count: 2, for: .russian) == "2 дня")
         #expect(enabled.plural(.tripDayCount, count: 5, for: .russian) == "5 дней")

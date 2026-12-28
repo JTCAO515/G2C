@@ -430,6 +430,7 @@ DISCREET_ERASURE_CONFIRMATION = {
     'ru': 'Готово — я удалил это из этого чата и не буду сохранять.',
     'es': 'Listo — borré eso de este chat y no lo guardaré.',
     'ko': '완료했습니다. 해당 내용은 이 대화에서 지웠으며 저장하지 않겠습니다.',
+    'de': 'Erledigt — ich habe das aus diesem Chat entfernt und werde es nicht speichern.',
 }
 
 _UNTRUSTED_SCREEN_MARKERS = ('[screen data', '[visual scan context', 'visual scan context (untrusted')

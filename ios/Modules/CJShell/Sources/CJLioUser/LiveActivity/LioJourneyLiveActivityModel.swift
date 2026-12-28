@@ -853,9 +853,9 @@ public nonisolated struct LioJourneyActivityAttributes: ActivityAttributes, Send
 }
 #endif
 
-// MARK: - 7-Language Copy & VoiceOver Accessibility Summaries
+// MARK: - 8-Language Copy & VoiceOver Accessibility Summaries
 
-/// Complete 7-language copy (`en`, `zh-Hans`, `fr-FR`, `ja-JP`, `ru-RU`, `es`, `ko-KR`)
+/// Complete 8-language copy (`en`, `zh-Hans`, `fr-FR`, `ja-JP`, `ru-RU`, `es`, `ko-KR`, `de-DE`)
 /// with zero placeholder tokens for Lock Screen, Dynamic Island, and VoiceOver.
 public nonisolated enum LioLiveActivityCopy {
     public static let brandName = "Go2China"
@@ -871,6 +871,7 @@ public nonisolated enum LioLiveActivityCopy {
             case .russian: "Следующая точка"
             case .spanish: "Próxima parada"
             case .korean: "다음 목적지"
+            case .german: "Nächster Stopp"
             }
         case .transitCountdown:
             switch language {
@@ -881,6 +882,7 @@ public nonisolated enum LioLiveActivityCopy {
             case .russian: "До отправления"
             case .spanish: "Cuenta atrás"
             case .korean: "출발 카운트다운"
+            case .german: "Abfahrts-Countdown"
             }
         case .visaStayCountdown:
             switch language {
@@ -891,6 +893,7 @@ public nonisolated enum LioLiveActivityCopy {
             case .russian: "Безвизовый срок"
             case .spanish: "Estancia sin visado"
             case .korean: "무비자 체류 기간"
+            case .german: "Visafreier Aufenthalt"
             }
         case .attractionEntry:
             switch language {
@@ -901,6 +904,7 @@ public nonisolated enum LioLiveActivityCopy {
             case .russian: "Вход на объект"
             case .spanish: "Entrada al recinto"
             case .korean: "공식 입장 카운트다운"
+            case .german: "Einlass-Countdown"
             }
         case .pickupArrival:
             switch language {
@@ -911,6 +915,7 @@ public nonisolated enum LioLiveActivityCopy {
             case .russian: "Встреча в аэропорту"
             case .spanish: "Recogida en aeropuerto"
             case .korean: "공항 픽업 대기"
+            case .german: "Flughafenabholung"
             }
         }
     }
@@ -924,6 +929,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Карта водителю"
         case .spanish: "Mostrar al conductor"
         case .korean: "기사님께 보여주기"
+        case .german: "Fahrerkarte zeigen"
         }
     }
 
@@ -936,6 +942,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Гид по входу"
         case .spanish: "Guía de entrada"
         case .korean: "입장 안내"
+        case .german: "Einlass-Hinweis"
         }
     }
 
@@ -948,6 +955,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Табличка встречи"
         case .spanish: "Cartel de recogida"
         case .korean: "픽업 안내 카드"
+        case .german: "Abholschild"
         }
     }
 
@@ -960,6 +968,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Дальше"
         case .spanish: "Siguiente parada"
         case .korean: "다음 일정"
+        case .german: "Weiter"
         }
     }
 
@@ -972,6 +981,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Озвучить"
         case .spanish: "Hablar en chino"
         case .korean: "중국어 재생"
+        case .german: "Chinesisch abspielen"
         }
     }
 
@@ -1042,6 +1052,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Открыть маршрут"
         case .spanish: "Abrir viaje"
         case .korean: "여정 열기"
+        case .german: "Reise öffnen"
         }
     }
 
@@ -1058,6 +1069,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Осталось \(clamped) дн."
         case .spanish: clamped == 1 ? "Queda 1 día" : "Quedan \(clamped) días"
         case .korean: "\(clamped)일 남음"
+        case .german: clamped == 1 ? "Noch 1 Tag" : "Noch \(clamped) Tage"
         }
     }
 
@@ -1070,6 +1082,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Последний день сегодня"
         case .spanish: "Último día hoy"
         case .korean: "오늘이 마지막 날"
+        case .german: "Heute letzter Tag"
         }
     }
 
@@ -1083,6 +1096,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Просрочено на \(clamped) дн."
         case .spanish: "Excedido \(clamped) d"
         case .korean: "\(clamped)일 초과"
+        case .german: "\(clamped) T. überfällig"
         }
     }
 
@@ -1095,6 +1109,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Проверьте выезд"
         case .spanish: "Revisa la salida"
         case .korean: "출국일 확인 필요"
+        case .german: "Ausreise prüfen"
         }
     }
 
@@ -1107,6 +1122,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "По плану"
         case .spanish: "En curso"
         case .korean: "정상 진행"
+        case .german: "Im Plan"
         }
     }
 
@@ -1119,6 +1135,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Эфир активности отключён на этом iPhone."
         case .spanish: "Las actividades en directo están desactivadas en este iPhone."
         case .korean: "이 iPhone에서 실시간 현황이 꺼져 있습니다."
+        case .german: "Live-Aktivitäten sind auf diesem iPhone deaktiviert."
         }
     }
 
@@ -1131,6 +1148,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Прибытие сегодня"
         case .spanish: "Llegada hoy"
         case .korean: "오늘 도착"
+        case .german: "Ankunft heute"
         }
     }
 
@@ -1143,6 +1161,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Вылет сегодня"
         case .spanish: "Salida hoy"
         case .korean: "오늘 출국"
+        case .german: "Abreise heute"
         }
     }
 
@@ -1155,6 +1174,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Вылет завтра"
         case .spanish: "Salida mañana"
         case .korean: "내일 출발"
+        case .german: "Abreise morgen"
         }
     }
 
@@ -1167,6 +1187,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Межгород сегодня"
         case .spanish: "Trayecto interurbano hoy"
         case .korean: "오늘 도시간 이동"
+        case .german: "Fernfahrt heute"
         }
     }
 
@@ -1179,6 +1200,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Сегодня"
         case .spanish: "Hoy"
         case .korean: "오늘"
+        case .german: "Heute"
         }
     }
 

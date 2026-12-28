@@ -39,6 +39,7 @@ struct LioComposerContextChip: Equatable, Identifiable, Sendable {
                 case .russian: "Место"
                 case .spanish: "Lugar"
                 case .korean: "장소"
+                case .german: "Ort"
                 }
             case .hotel:
                 switch language {
@@ -49,6 +50,7 @@ struct LioComposerContextChip: Equatable, Identifiable, Sendable {
                 case .russian: "Отель"
                 case .spanish: "Hotel"
                 case .korean: "호텔"
+                case .german: "Hotel"
                 }
             case .tripStop:
                 switch language {
@@ -59,6 +61,7 @@ struct LioComposerContextChip: Equatable, Identifiable, Sendable {
                 case .russian: "Пункт маршрута"
                 case .spanish: "Parada"
                 case .korean: "경유지"
+                case .german: "Reisestopp"
                 }
             case .scanAsset:
                 switch language {
@@ -69,6 +72,7 @@ struct LioComposerContextChip: Equatable, Identifiable, Sendable {
                 case .russian: "Скан"
                 case .spanish: "Escaneo"
                 case .korean: "스캔"
+                case .german: "Scan"
                 }
             case .city:
                 LioTripLocaleCopy.pick(
@@ -79,7 +83,8 @@ struct LioComposerContextChip: Equatable, Identifiable, Sendable {
                     ja: "都市",
                     ru: "Город",
                     es: "Ciudad",
-                    ko: "도시"
+                    ko: "도시",
+                    de: "Stadt"
                 )
             case .trip:
                 LioTripLocaleCopy.pick(
@@ -90,7 +95,8 @@ struct LioComposerContextChip: Equatable, Identifiable, Sendable {
                     ja: "旅行",
                     ru: "Поездка",
                     es: "Viaje",
-                    ko: "여행"
+                    ko: "여행",
+                    de: "Reise"
                 )
             }
         }
@@ -232,6 +238,7 @@ struct LioComposerContextChip: Equatable, Identifiable, Sendable {
         case .russian: "[Тема · \(kindTitle(.russian)): \(label(.russian))]"
         case .spanish: "[Sobre · \(kindTitle(.spanish)): \(label(.spanish))]"
         case .korean: "[관련 \(kindTitle(.korean)): \(label(.korean))]"
+        case .german: "[Bezug · \(kindTitle(.german)): \(label(.german))]"
         }
     }
 
@@ -244,6 +251,7 @@ struct LioComposerContextChip: Equatable, Identifiable, Sendable {
         case .russian: "Отправляется только с этим сообщением. Не сохраняется в памяти."
         case .spanish: "Se envía solo con este mensaje. Nunca se guarda en la memoria."
         case .korean: "이 메시지와 함께만 전송되며 장기 기억에 저장되지 않습니다."
+        case .german: "Wird nur mit dieser Nachricht gesendet. Nicht im Speicher abgelegt."
         }
     }
 
@@ -256,6 +264,7 @@ struct LioComposerContextChip: Equatable, Identifiable, Sendable {
         case .russian: "Удалить прикреплённую ссылку"
         case .spanish: "Eliminar referencia adjunta"
         case .korean: "첨부된 참조 제거"
+        case .german: "Angehängten Bezug entfernen"
         }
     }
 

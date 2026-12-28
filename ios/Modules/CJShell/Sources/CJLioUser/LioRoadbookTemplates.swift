@@ -1,7 +1,7 @@
 import Foundation
 
 /// Popular routes (JT 2026-11-25): Beijing 3 days and Shanghai 2 days first; Xi'an and Chengdu follow.
-/// Written by hand across all 7 supported languages: well-known public places, suggested times, general reminders only.
+/// Written by hand across all 8 supported languages: well-known public places, suggested times, general reminders only.
 /// No prices, no live information and no travel times. Every place carries the Chinese address and GCJ-02
 /// point G2C - S checked with Gaode (M4 item 18, ids bj-001…, sh-001…), so taxi and the driver card work.
 enum LioRoadbookTemplates {
@@ -43,9 +43,10 @@ enum LioRoadbookTemplates {
         let ru: String
         let es: String
         let ko: String
+        let de: String
 
         func resolve(_ language: LioLanguage) -> String {
-            LioTripLocaleCopy.pick(language, en: en, zh: zh, fr: fr, ja: ja, ru: ru, es: es, ko: ko)
+            LioTripLocaleCopy.pick(language, en: en, zh: zh, fr: fr, ja: ja, ru: ru, es: es, ko: ko, de: de)
         }
     }
 
@@ -127,7 +128,8 @@ enum LioRoadbookTemplates {
             ja: "パスポートで事前実名予約が必要です。入場時に保安検査があります。",
             ru: "Бронируйте заранее по паспорту; на входе действует досмотр.",
             es: "Reserva con antelación usando tu pasaporte; hay control de seguridad en la entrada.",
-            ko: "여권으로 사전 실명 예약이 필요하며 입장 시 보안 검색이 있습니다."
+            ko: "여권으로 사전 실명 예약이 필요하며 입장 시 보안 검색이 있습니다.",
+            de: "Vorab mit Reisepass reservieren; am Eingang gibt es eine Sicherheitskontrolle."
         )
         return book(
             "template.beijing-3d",
@@ -139,7 +141,8 @@ enum LioRoadbookTemplates {
                 ja: "北京 定番3日間コース",
                 ru: "Три классических дня в Пекине",
                 es: "Tres días clásicos en Pekín",
-                ko: "베이징 클래식 3일 코스"
+                ko: "베이징 클래식 3일 코스",
+                de: "Drei klassische Tage in Peking"
             ),
             days: [
                 (
@@ -150,7 +153,8 @@ enum LioRoadbookTemplates {
                         ja: "皇城の中軸線",
                         ru: "Императорская ось",
                         es: "El eje imperial",
-                        ko: "황성 중축선"
+                        ko: "황성 중축선",
+                        de: "Die Kaiserachse"
                     ),
                     area: Copy(
                         zh: "东城区",
@@ -159,7 +163,8 @@ enum LioRoadbookTemplates {
                         ja: "東城区",
                         ru: "Дунчэн",
                         es: "Dongcheng",
-                        ko: "둥청구"
+                        ko: "둥청구",
+                        de: "Dongcheng"
                     ),
                     spots: [
                         Spot(
@@ -171,7 +176,8 @@ enum LioRoadbookTemplates {
                                 ja: "広場から天安門楼前まで歩きます。",
                                 ru: "Пройдите по площади к воротам Тяньаньмэнь.",
                                 es: "Camina por la plaza hasta la Puerta de Tiananmén.",
-                                ko: "광장에서 톈안먼 성루 앞까지 걸어갑니다."
+                                ko: "광장에서 톈안먼 성루 앞까지 걸어갑니다.",
+                                de: "Über den Platz bis zum Tian’anmen-Tor spazieren."
                             ),
                             note: Copy(
                                 zh: "约 1 小时",
@@ -180,7 +186,8 @@ enum LioRoadbookTemplates {
                                 ja: "約1時間",
                                 ru: "Около 1 часа",
                                 es: "Unos 60 minutos",
-                                ko: "약 1시간"
+                                ko: "약 1시간",
+                                de: "Etwa 1 Stunde"
                             ),
                             tip: security
                         ),
@@ -193,7 +200,8 @@ enum LioRoadbookTemplates {
                                 ja: "南から北へ大殿・中庭・御花園をめぐります。",
                                 ru: "Павильоны, дворы и императорский сад с юга на север.",
                                 es: "Salones, patios y jardín imperial, de sur a norte.",
-                                ko: "남쪽에서 북쪽으로 전각과 중정, 어화원을 둘러봅니다."
+                                ko: "남쪽에서 북쪽으로 전각과 중정, 어화원을 둘러봅니다.",
+                                de: "Hallen, Höfe und der kaiserliche Garten von Süden nach Norden."
                             ),
                             note: Copy(
                                 zh: "约 3 小时",
@@ -202,7 +210,8 @@ enum LioRoadbookTemplates {
                                 ja: "約3時間",
                                 ru: "Около 3 часов",
                                 es: "Unas 3 horas",
-                                ko: "약 3시간"
+                                ko: "약 3시간",
+                                de: "Etwa 3 Stunden"
                             ),
                             tip: Copy(
                                 zh: "需提前实名预约，通常周一闭馆。",
@@ -211,7 +220,8 @@ enum LioRoadbookTemplates {
                                 ja: "パスポートで事前実名予約が必要です。通常は月曜休館です。",
                                 ru: "Бронируйте заранее по паспорту; обычно закрыто по понедельникам.",
                                 es: "Reserva con antelación usando tu pasaporte; suele cerrar los lunes.",
-                                ko: "여권으로 사전 실명 예약이 필요하며 보통 월요일 휴관입니다."
+                                ko: "여권으로 사전 실명 예약이 필요하며 보통 월요일 휴관입니다.",
+                                de: "Vorab mit Reisepass reservieren; montags meist geschlossen."
                             )
                         ),
                         Spot(
@@ -223,7 +233,8 @@ enum LioRoadbookTemplates {
                                 ja: "万春亭に上り、故宮の全景を一望します。",
                                 ru: "Поднимитесь к павильону Ваньчунь ради панорамы Запретного города.",
                                 es: "Sube al pabellón Wanchun para contemplar la Ciudad Prohibida.",
-                                ko: "만춘정에 올라 자금성 전경을 내려다봅니다."
+                                ko: "만춘정에 올라 자금성 전경을 내려다봅니다.",
+                                de: "Zum Wanchun-Pavillon hinaufsteigen für den Blick über die Verbotene Stadt."
                             ),
                             note: Copy(
                                 zh: "约 1 小时",
@@ -232,7 +243,8 @@ enum LioRoadbookTemplates {
                                 ja: "約1時間",
                                 ru: "Около 1 часа",
                                 es: "Unos 60 minutos",
-                                ko: "약 1시간"
+                                ko: "약 1시간",
+                                de: "Etwa 1 Stunde"
                             ),
                             tip: nil
                         ),
@@ -245,7 +257,8 @@ enum LioRoadbookTemplates {
                                 ja: "夕食と夜の散策。",
                                 ru: "Ужин и вечерняя прогулка.",
                                 es: "Cena y paseo nocturno.",
-                                ko: "저녁 식사와 야간 산책."
+                                ko: "저녁 식사와 야간 산책.",
+                                de: "Abendessen und Abendspaziergang."
                             ),
                             note: Copy(
                                 zh: "约 2 小时",
@@ -254,7 +267,8 @@ enum LioRoadbookTemplates {
                                 ja: "約2時間",
                                 ru: "Около 2 часов",
                                 es: "Unas 2 horas",
-                                ko: "약 2시간"
+                                ko: "약 2시간",
+                                de: "Etwa 2 Stunden"
                             ),
                             tip: nil
                         ),
@@ -268,7 +282,8 @@ enum LioRoadbookTemplates {
                         ja: "万里の長城 一日コース",
                         ru: "День на Великой стене",
                         es: "Un día en la Gran Muralla",
-                        ko: "만리장성 하루 코스"
+                        ko: "만리장성 하루 코스",
+                        de: "Ein Tag an der Großen Mauer"
                     ),
                     area: Copy(
                         zh: "怀柔区",
@@ -277,7 +292,8 @@ enum LioRoadbookTemplates {
                         ja: "懐柔区",
                         ru: "Хуайжоу",
                         es: "Huairou",
-                        ko: "화이러우구"
+                        ko: "화이러우구",
+                        de: "Huairou"
                     ),
                     spots: [
                         Spot(
@@ -289,7 +305,8 @@ enum LioRoadbookTemplates {
                                 ja: "よく整備された区間で、ロープウェイで往復できます。",
                                 ru: "Отреставрированный участок; вверх и вниз ходит канатная дорога.",
                                 es: "Una sección restaurada; hay teleférico de subida y bajada.",
-                                ko: "잘 복원된 구간으로 케이블카를 타고 오르내릴 수 있습니다."
+                                ko: "잘 복원된 구간으로 케이블카를 타고 오르내릴 수 있습니다.",
+                                de: "Ein gut restaurierter Abschnitt mit Seilbahn für Hin- und Rückfahrt."
                             ),
                             note: Copy(
                                 zh: "约 4 小时，不含往返市区",
@@ -298,7 +315,8 @@ enum LioRoadbookTemplates {
                                 ja: "約4時間（市内からの往復時間は別）",
                                 ru: "Около 4 часов без учёта дороги из города",
                                 es: "Unas 4 horas, sin contar el trayecto desde la ciudad",
-                                ko: "약 4시간(시내 왕복 이동 시간 별도)"
+                                ko: "약 4시간(시내 왕복 이동 시간 별도)",
+                                de: "Etwa 4 Stunden zuzüglich Fahrt aus der Stadt"
                             ),
                             tip: Copy(
                                 zh: "出发前确认往返交通和缆车开放情况。",
@@ -307,7 +325,8 @@ enum LioRoadbookTemplates {
                                 ja: "出発前に往復の交通手段とロープウェイの営業状況を確認してください。",
                                 ru: "Заранее продумайте обратную дорогу и проверьте работу канатной дороги.",
                                 es: "Organiza el regreso y revisa el estado del teleférico antes de salir.",
-                                ko: "출발 전 왕복 교통편과 케이블카 운영 여부를 확인하세요."
+                                ko: "출발 전 왕복 교통편과 케이블카 운영 여부를 확인하세요.",
+                                de: "Rückfahrt vorab planen und Seilbahnbetrieb vor der Abfahrt prüfen."
                             )
                         ),
                         Spot(
@@ -319,7 +338,8 @@ enum LioRoadbookTemplates {
                                 ja: "市内へ戻り、提灯の並ぶグルメ通りで夕食。",
                                 ru: "Ужин после возвращения в город на улице с фонарями и ресторанами.",
                                 es: "Cena al volver a la ciudad en la calle gastronómica iluminada con farolillos.",
-                                ko: "시내로 돌아와 홍등이 빛나는 먹자골목에서 저녁 식사."
+                                ko: "시내로 돌아와 홍등이 빛나는 먹자골목에서 저녁 식사.",
+                                de: "Zurück in der Stadt Abendessen in der laternengesäumten Restaurantstraße."
                             ),
                             note: Copy(
                                 zh: "约 1.5 小时",
@@ -328,7 +348,8 @@ enum LioRoadbookTemplates {
                                 ja: "約1.5時間",
                                 ru: "Около 1,5 часа",
                                 es: "Alrededor de 1,5 horas",
-                                ko: "약 1.5시간"
+                                ko: "약 1.5시간",
+                                de: "Etwa 1,5 Stunden"
                             ),
                             tip: nil
                         ),
@@ -342,7 +363,8 @@ enum LioRoadbookTemplates {
                         ja: "天壇と胡同さんぽ",
                         ru: "Храмы и хутуны",
                         es: "Templos y hutongs",
-                        ko: "천단과 후통 산책"
+                        ko: "천단과 후통 산책",
+                        de: "Tempel und Hutongs"
                     ),
                     area: Copy(
                         zh: "东城区、西城区",
@@ -351,7 +373,8 @@ enum LioRoadbookTemplates {
                         ja: "東城区・西城区",
                         ru: "Дунчэн и Сичэн",
                         es: "Dongcheng y Xicheng",
-                        ko: "둥청구·시청구"
+                        ko: "둥청구·시청구",
+                        de: "Dongcheng und Xicheng"
                     ),
                     spots: [
                         Spot(
@@ -363,7 +386,8 @@ enum LioRoadbookTemplates {
                                 ja: "公園での朝の運動と祈年殿を見学します。",
                                 ru: "Утренняя гимнастика в парке и Зал молитвы о хорошем урожае.",
                                 es: "Ejercicios matinales en el parque y el Salón de la Oración.",
-                                ko: "공원 아침 풍경과 기년전을 둘러봅니다."
+                                ko: "공원 아침 풍경과 기년전을 둘러봅니다.",
+                                de: "Morgengymnastik im Park und die Halle des Erntegebets."
                             ),
                             note: Copy(
                                 zh: "约 2 小时",
@@ -372,7 +396,8 @@ enum LioRoadbookTemplates {
                                 ja: "約2時間",
                                 ru: "Около 2 часов",
                                 es: "Unas 2 horas",
-                                ko: "약 2시간"
+                                ko: "약 2시간",
+                                de: "Etwa 2 Stunden"
                             ),
                             tip: nil
                         ),
@@ -385,7 +410,8 @@ enum LioRoadbookTemplates {
                                 ja: "胡同を散策しながら昼食。",
                                 ru: "Прогулка по хутунам и обед.",
                                 es: "Callejones de hutongs y almuerzo.",
-                                ko: "후통 골목 산책과 점심 식사."
+                                ko: "후통 골목 산책과 점심 식사.",
+                                de: "Hutong-Gassen und Mittagessen."
                             ),
                             note: Copy(
                                 zh: "约 1.5 小时",
@@ -394,7 +420,8 @@ enum LioRoadbookTemplates {
                                 ja: "約1.5時間",
                                 ru: "Около 1,5 часа",
                                 es: "Alrededor de 1,5 horas",
-                                ko: "약 1.5시간"
+                                ko: "약 1.5시간",
+                                de: "Etwa 1,5 Stunden"
                             ),
                             tip: nil
                         ),
@@ -407,7 +434,8 @@ enum LioRoadbookTemplates {
                                 ja: "楼上から旧市街の屋根並みを望みます。",
                                 ru: "Поднимитесь, чтобы увидеть крыши старого города.",
                                 es: "Sube para ver los tejados del casco antiguo.",
-                                ko: "누각에 올라 옛 시가지의 지붕 풍경을 봅니다."
+                                ko: "누각에 올라 옛 시가지의 지붕 풍경을 봅니다.",
+                                de: "Hinaufsteigen für den Blick über die Dächer der Altstadt."
                             ),
                             note: Copy(
                                 zh: "约 1 小时",
@@ -416,7 +444,8 @@ enum LioRoadbookTemplates {
                                 ja: "約1時間",
                                 ru: "Около 1 часа",
                                 es: "Unos 60 minutos",
-                                ko: "약 1시간"
+                                ko: "약 1시간",
+                                de: "Etwa 1 Stunde"
                             ),
                             tip: Copy(
                                 zh: "登楼可能要预约，傍晚前停止售票。",
@@ -425,7 +454,8 @@ enum LioRoadbookTemplates {
                                 ja: "登楼には予約が必要な場合があり、夕方前に受付が終了します。",
                                 ru: "Для подъёма может потребоваться бронь; билеты перестают продавать до вечера.",
                                 es: "Subir puede requerir reserva; la venta termina antes del anochecer.",
-                                ko: "입장에 예약이 필요할 수 있으며 해 질 녘 전에 매표가 마감됩니다."
+                                ko: "입장에 예약이 필요할 수 있으며 해 질 녘 전에 매표가 마감됩니다.",
+                                de: "Für den Aufstieg kann eine Reservierung nötig sein; die Kasse schließt vor dem Abend."
                             )
                         ),
                         Spot(
@@ -437,7 +467,8 @@ enum LioRoadbookTemplates {
                                 ja: "後海沿いを歩き、古い四合院の街並みを楽しみます。",
                                 ru: "Прогулка вокруг озера Хоухай мимо старых дворов-сыхэюань.",
                                 es: "Paseo junto al lago Houhai entre antiguas casas con patio.",
-                                ko: "허우하이 호수를 따라 걸으며 오래된 골목과 사합원을 봅니다."
+                                ko: "허우하이 호수를 따라 걸으며 오래된 골목과 사합원을 봅니다.",
+                                de: "Spaziergang am Houhai-See vorbei an historischen Hofhäusern."
                             ),
                             note: Copy(
                                 zh: "约 1.5 小时",
@@ -446,7 +477,8 @@ enum LioRoadbookTemplates {
                                 ja: "約1.5時間",
                                 ru: "Около 1,5 часа",
                                 es: "Alrededor de 1,5 horas",
-                                ko: "약 1.5시간"
+                                ko: "약 1.5시간",
+                                de: "Etwa 1,5 Stunden"
                             ),
                             tip: nil
                         ),
@@ -460,7 +492,8 @@ enum LioRoadbookTemplates {
                 ja: "王府井や東四エリアが便利です。地下鉄が使いやすく、故宮や胡同にも歩いて行けます。",
                 ru: "Удобно остановиться у Ванфуцзин или Дунсы: рядом метро, пешком до дворца и хутунов.",
                 es: "Alójate cerca de Wangfujing o Dongsi: buen metro y paseo a pie hasta el palacio y los hutongs.",
-                ko: "왕푸징이나 둥쓰 일대가 편리합니다. 지하철 이용이 쉽고 자금성과 후통까지 걸어갈 수 있습니다."
+                ko: "왕푸징이나 둥쓰 일대가 편리합니다. 지하철 이용이 쉽고 자금성과 후통까지 걸어갈 수 있습니다.",
+                de: "Rund um Wangfujing oder Dongsi übernachten: gute U-Bahn-Anbindung und zu Fuß zum Palast und in die Hutongs."
             ),
             hotels: [("bj-011", "王府井", "Wangfujing area"), ("bj-012", "东四", "Dongsi area")],
             language
@@ -478,7 +511,8 @@ enum LioRoadbookTemplates {
                 ja: "上海 定番2日間コース",
                 ru: "Два классических дня в Шанхае",
                 es: "Dos días clásicos en Shanghái",
-                ko: "상하이 클래식 2일 코스"
+                ko: "상하이 클래식 2일 코스",
+                de: "Zwei klassische Tage in Shanghai"
             ),
             days: [
                 (
@@ -489,7 +523,8 @@ enum LioRoadbookTemplates {
                         ja: "旧市街と外灘",
                         ru: "Старый город и набережная Вайтань",
                         es: "Casco antiguo y el Bund",
-                        ko: "옛 시가지와 와이탄"
+                        ko: "옛 시가지와 와이탄",
+                        de: "Altstadt und Bund"
                     ),
                     area: Copy(
                         zh: "黄浦区",
@@ -498,7 +533,8 @@ enum LioRoadbookTemplates {
                         ja: "黄浦区",
                         ru: "Хуанпу",
                         es: "Huangpu",
-                        ko: "황푸구"
+                        ko: "황푸구",
+                        de: "Huangpu"
                     ),
                     spots: [
                         Spot(
@@ -510,7 +546,8 @@ enum LioRoadbookTemplates {
                                 ja: "東屋と築山が美しい明代の古典庭園。",
                                 ru: "Сад эпохи Мин с павильонами и искусственными скалами.",
                                 es: "Un jardín de la dinastía Ming con pabellones y rocallas.",
-                                ko: "정자와 가산이 어우러진 명나라 시대 정원."
+                                ko: "정자와 가산이 어우러진 명나라 시대 정원.",
+                                de: "Ein Garten aus der Ming-Zeit mit Pavillons und Felslandschaften."
                             ),
                             note: Copy(
                                 zh: "约 1.5 小时",
@@ -519,7 +556,8 @@ enum LioRoadbookTemplates {
                                 ja: "約1.5時間",
                                 ru: "Около 1,5 часа",
                                 es: "Alrededor de 1,5 horas",
-                                ko: "약 1.5시간"
+                                ko: "약 1.5시간",
+                                de: "Etwa 1,5 Stunden"
                             ),
                             tip: Copy(
                                 zh: "周末和节假日人多，建议早到；除节假日外通常周一闭园。",
@@ -528,7 +566,8 @@ enum LioRoadbookTemplates {
                                 ja: "週末や祝日は混み合うため早めの来園がおすすめです。祝日を除き通常は月曜休園です。",
                                 ru: "Много людей по выходным и праздникам — приходите пораньше. Обычно закрыт по понедельникам, кроме праздников.",
                                 es: "Mucha afluencia fines de semana y festivos; llega temprano. Suele cerrar los lunes salvo festivos.",
-                                ko: "주말과 공휴일에는 붐비므로 일찍 도착하세요. 공휴일을 제외하고 보통 월요일 휴원입니다."
+                                ko: "주말과 공휴일에는 붐비므로 일찍 도착하세요. 공휴일을 제외하고 보통 월요일 휴원입니다.",
+                                de: "An Wochenenden und Feiertagen viel Betrieb – früh kommen. Außer an Feiertagen montags meist geschlossen."
                             )
                         ),
                         Spot(
@@ -540,7 +579,8 @@ enum LioRoadbookTemplates {
                                 ja: "旧市街で小籠包などの食べ歩き。",
                                 ru: "Сяолунбао и уличные закуски в старых переулках.",
                                 es: "Dumplings con caldo y bocados en las calles antiguas.",
-                                ko: "옛 거리에서 샤오룽바오와 현지 간식 즐기기."
+                                ko: "옛 거리에서 샤오룽바오와 현지 간식 즐기기.",
+                                de: "Suppendumplings und Snacks in den Altstadtgassen."
                             ),
                             note: Copy(
                                 zh: "约 1 小时",
@@ -549,7 +589,8 @@ enum LioRoadbookTemplates {
                                 ja: "約1時間",
                                 ru: "Около 1 часа",
                                 es: "Unos 60 minutos",
-                                ko: "약 1시간"
+                                ko: "약 1시간",
+                                de: "Etwa 1 Stunde"
                             ),
                             tip: nil
                         ),
@@ -562,7 +603,8 @@ enum LioRoadbookTemplates {
                                 ja: "老舗や百貨店をぶらり散策。",
                                 ru: "Старинные магазины и универмаги.",
                                 es: "Tiendas tradicionales y grandes almacenes.",
-                                ko: "오래된 상점과 백화점 구경."
+                                ko: "오래된 상점과 백화점 구경.",
+                                de: "Traditionsgeschäfte und Kaufhäuser."
                             ),
                             note: Copy(
                                 zh: "约 2 小时",
@@ -571,7 +613,8 @@ enum LioRoadbookTemplates {
                                 ja: "約2時間",
                                 ru: "Около 2 часов",
                                 es: "Unas 2 horas",
-                                ko: "약 2시간"
+                                ko: "약 2시간",
+                                de: "Etwa 2 Stunden"
                             ),
                             tip: nil
                         ),
@@ -584,7 +627,8 @@ enum LioRoadbookTemplates {
                                 ja: "川沿いを歩き、対岸の陸家嘴の夜景を眺めます。",
                                 ru: "Прогулка вдоль реки с видом на огни Луцзяцзуй на другом берегу.",
                                 es: "Paseo por la ribera contemplando las luces de Lujiazui al otro lado.",
-                                ko: "강변을 따라 걸으며 건너편 루자쭈이 야경을 감상합니다."
+                                ko: "강변을 따라 걸으며 건너편 루자쭈이 야경을 감상합니다.",
+                                de: "Am Flussufer entlangspazieren und die beleuchtete Skyline von Lujiazui betrachten."
                             ),
                             note: Copy(
                                 zh: "约 1.5 小时",
@@ -593,7 +637,8 @@ enum LioRoadbookTemplates {
                                 ja: "約1.5時間",
                                 ru: "Около 1,5 часа",
                                 es: "Alrededor de 1,5 horas",
-                                ko: "약 1.5시간"
+                                ko: "약 1.5시간",
+                                de: "Etwa 1,5 Stunden"
                             ),
                             tip: nil
                         ),
@@ -607,7 +652,8 @@ enum LioRoadbookTemplates {
                         ja: "博物館とプラタナスの街並み",
                         ru: "Музеи и тенистые улицы",
                         es: "Museos y calles arboladas",
-                        ko: "박물관과 가로수 거리"
+                        ko: "박물관과 가로수 거리",
+                        de: "Museen und Platanenalleen"
                     ),
                     area: Copy(
                         zh: "黄浦区、徐汇区、浦东新区",
@@ -616,7 +662,8 @@ enum LioRoadbookTemplates {
                         ja: "黄浦区・徐匯区・浦東新区",
                         ru: "Хуанпу, Сюйхуэй и Пудун",
                         es: "Huangpu, Xuhui y Pudong",
-                        ko: "황푸구·쉬후이구·푸둥신구"
+                        ko: "황푸구·쉬후이구·푸둥신구",
+                        de: "Huangpu, Xuhui und Pudong"
                     ),
                     spots: [
                         Spot(
@@ -628,7 +675,8 @@ enum LioRoadbookTemplates {
                                 ja: "青銅器・陶磁器・書画の展示。",
                                 ru: "Бронза, керамика и живопись.",
                                 es: "Bronces, cerámica y pintura.",
-                                ko: "청동기, 도자기, 서화 전시."
+                                ko: "청동기, 도자기, 서화 전시.",
+                                de: "Bronzen, Keramik und Malerei."
                             ),
                             note: Copy(
                                 zh: "约 2.5 小时",
@@ -637,7 +685,8 @@ enum LioRoadbookTemplates {
                                 ja: "約2.5時間",
                                 ru: "Около 2,5 часа",
                                 es: "Unas 2,5 horas",
-                                ko: "약 2.5시간"
+                                ko: "약 2.5시간",
+                                de: "Etwa 2,5 Stunden"
                             ),
                             tip: Copy(
                                 zh: "节假日和特展期间通常要预约，周一闭馆。",
@@ -646,7 +695,8 @@ enum LioRoadbookTemplates {
                                 ja: "祝日や特別展は予約が必要な場合が多く、月曜は休館です。",
                                 ru: "В праздники и на спецвыставки обычно нужна бронь; закрыто по понедельникам.",
                                 es: "Suele requerir reserva en festivos y exposiciones especiales; cierra los lunes.",
-                                ko: "공휴일이나 특별전은 보통 예약이 필요하며 월요일 휴관입니다."
+                                ko: "공휴일이나 특별전은 보통 예약이 필요하며 월요일 휴관입니다.",
+                                de: "An Feiertagen und für Sonderausstellungen meist Reservierung nötig; montags geschlossen."
                             )
                         ),
                         Spot(
@@ -658,7 +708,8 @@ enum LioRoadbookTemplates {
                                 ja: "プラタナス並木の下、洋館が並ぶ通りを歩きます。",
                                 ru: "Платаны и старинные виллы бывшей французской концессии.",
                                 es: "Plátanos de sombra y villas antiguas en la antigua concesión francesa.",
-                                ko: "플라타너스 가로수 아래 옛 양옥 거리를 걷습니다."
+                                ko: "플라타너스 가로수 아래 옛 양옥 거리를 걷습니다.",
+                                de: "Platanen und historische Villen in der ehemaligen Französischen Konzession."
                             ),
                             note: Copy(
                                 zh: "约 2 小时",
@@ -667,7 +718,8 @@ enum LioRoadbookTemplates {
                                 ja: "約2時間",
                                 ru: "Около 2 часов",
                                 es: "Unas 2 horas",
-                                ko: "약 2시간"
+                                ko: "약 2시간",
+                                de: "Etwa 2 Stunden"
                             ),
                             tip: nil
                         ),
@@ -680,7 +732,8 @@ enum LioRoadbookTemplates {
                                 ja: "修復された石庫門の路地で夕食。",
                                 ru: "Ужин среди отреставрированных домов шикумэнь.",
                                 es: "Cena entre casas shikumen restauradas.",
-                                ko: "복원된 스쿠먼 골목에서 저녁 식사."
+                                ko: "복원된 스쿠먼 골목에서 저녁 식사.",
+                                de: "Abendessen zwischen restaurierten Shikumen-Gassenhäusern."
                             ),
                             note: Copy(
                                 zh: "约 1.5 小时",
@@ -689,7 +742,8 @@ enum LioRoadbookTemplates {
                                 ja: "約1.5時間",
                                 ru: "Около 1,5 часа",
                                 es: "Alrededor de 1,5 horas",
-                                ko: "약 1.5시간"
+                                ko: "약 1.5시간",
+                                de: "Etwa 1,5 Stunden"
                             ),
                             tip: nil
                         ),
@@ -702,7 +756,8 @@ enum LioRoadbookTemplates {
                                 ja: "高層ビル群と夜の川景色。",
                                 ru: "Небоскрёбы и ночная панорама реки.",
                                 es: "Rascacielos y vista nocturna del río.",
-                                ko: "마천루와 강변 야경 감상."
+                                ko: "마천루와 강변 야경 감상.",
+                                de: "Wolkenkratzer und Flussblick bei Nacht."
                             ),
                             note: Copy(
                                 zh: "约 1.5 小时",
@@ -711,7 +766,8 @@ enum LioRoadbookTemplates {
                                 ja: "約1.5時間",
                                 ru: "Около 1,5 часа",
                                 es: "Alrededor de 1,5 horas",
-                                ko: "약 1.5시간"
+                                ko: "약 1.5시간",
+                                de: "Etwa 1,5 Stunden"
                             ),
                             tip: Copy(
                                 zh: "观光厅要另外购票。",
@@ -720,7 +776,8 @@ enum LioRoadbookTemplates {
                                 ja: "展望台は別途チケットが必要です。",
                                 ru: "На смотровые площадки нужен отдельный билет.",
                                 es: "Los miradores requieren entrada aparte.",
-                                ko: "전망대는 별도 티켓이 필요합니다."
+                                ko: "전망대는 별도 티켓이 필요합니다.",
+                                de: "Für Aussichtsplattformen ist ein separates Ticket erforderlich."
                             )
                         ),
                     ]
@@ -733,7 +790,8 @@ enum LioRoadbookTemplates {
                 ja: "地下鉄1・2・8号線が使える人民広場付近が便利です。",
                 ru: "Удобно жить у Народной площади рядом с линиями метро 1, 2 и 8.",
                 es: "Alójate cerca de la Plaza del Pueblo para las líneas 1, 2 y 8 de metro.",
-                ko: "지하철 1·2·8호선이 지나는 인민광장 근처가 편리합니다."
+                ko: "지하철 1·2·8호선이 지나는 인민광장 근처가 편리합니다.",
+                de: "In der Nähe des Volksplatzes übernachten – bequem für die U-Bahn-Linien 1, 2 und 8."
             ),
             hotels: [("sh-009", "人民广场", "People's Square area")],
             language

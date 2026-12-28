@@ -15,6 +15,7 @@ public struct LioPrivacyPaths: Sendable {
         case .russian: "Спросить Lio"
         case .spanish: "Preguntar a Lio"
         case .korean: "Lio에게 물어보기"
+        case .german: "Lio fragen"
         }
     }
 
@@ -74,7 +75,7 @@ public struct LioPrivacyPaths: Sendable {
             switch language {
             case .english: return "Me → What Lio knows about you"
             case .chinese: return "「我的」→「Lio 对你的了解」"
-            case .french, .japanese, .russian, .spanish, .korean:
+            case .french, .japanese, .russian, .spanish, .korean, .german:
                 return join(language, [LioMePagesCopy.me(language), LioMePagesCopy.understandingTitle.value(language)])
             }
         }
@@ -86,6 +87,7 @@ public struct LioPrivacyPaths: Sendable {
         case .russian: return "Профиль → Моя память"
         case .spanish: return "Yo → Mi memoria"
         case .korean: return "내 정보 → 내 기억"
+        case .german: return "Ich → Meine Erinnerungen"
         }
     }
 

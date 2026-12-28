@@ -27,7 +27,8 @@ struct LioNowStripCopy: Equatable {
                 ja: "到着予定日 · \(city)",
                 ru: "Плановое прибытие · \(city)",
                 es: "Llegada prevista · \(city)",
-                ko: "도착 예정일 · \(city)"
+                ko: "도착 예정일 · \(city)",
+                de: "Geplante Ankunft · \(city)"
             )
             note = LioTripLocaleCopy.pick(
                 language,
@@ -37,7 +38,8 @@ struct LioNowStripCopy: Equatable {
                 ja: "実際の到着に合わせてご確認ください",
                 ru: "Подтвердите после прибытия",
                 es: "Confirma al llegar",
-                ko: "실제 도착 후 확인해 주세요"
+                ko: "실제 도착 후 확인해 주세요",
+                de: "Nach der Ankunft bestätigen"
             )
         case .inChina(let day):
             let time = LioTripLocaleCopy.shortTime(now, language: language, timeZone: timeZone)
@@ -49,7 +51,8 @@ struct LioNowStripCopy: Equatable {
                 ja: "\(day)日目 · \(time)",
                 ru: "День \(day) · \(time)",
                 es: "Día \(day) · \(time)",
-                ko: "\(day)일차 · \(time)"
+                ko: "\(day)일차 · \(time)",
+                de: "Tag \(day) · \(time)"
             )
             note = nil
         case .departureDay(let day):
@@ -62,7 +65,8 @@ struct LioNowStripCopy: Equatable {
                 ja: "\(day)日目 · \(time)",
                 ru: "День \(day) · \(time)",
                 es: "Día \(day) · \(time)",
-                ko: "\(day)일차 · \(time)"
+                ko: "\(day)일차 · \(time)",
+                de: "Tag \(day) · \(time)"
             )
             note = LioTripLocaleCopy.pick(
                 language,
@@ -72,7 +76,8 @@ struct LioNowStripCopy: Equatable {
                 ja: "予定時刻です。最新状況をご確認ください",
                 ru: "Плановое время — проверьте актуальный статус",
                 es: "Horario previsto — revisa el estado en directo",
-                ko: "예정 시각입니다. 실시간 현황을 확인하세요"
+                ko: "예정 시각입니다. 실시간 현황을 확인하세요",
+                de: "Geplanter Zeitplan — aktuellen Status prüfen"
             )
         }
 
@@ -88,7 +93,8 @@ struct LioNowStripCopy: Equatable {
                     ja: "次へ：\(title)",
                     ru: "Далее: \(title)",
                     es: "Siguiente: \(title)",
-                    ko: "다음: \(title)"
+                    ko: "다음: \(title)",
+                    de: "Als Nächstes: \(title)"
                 )
             }
         case .landing:
@@ -100,7 +106,8 @@ struct LioNowStripCopy: Equatable {
                 ja: "次へ：到着チェックリスト",
                 ru: "Далее: список прибытия",
                 es: "Siguiente: lista de llegada",
-                ko: "다음: 도착 체크리스트"
+                ko: "다음: 도착 체크리스트",
+                de: "Als Nächstes: Ankunfts-Checkliste"
             )
         case .today(_, let stop, _):
             next = stop.map {
@@ -113,7 +120,8 @@ struct LioNowStripCopy: Equatable {
                     ja: "次のスポット：\(stopName)",
                     ru: "Следующая точка: \(stopName)",
                     es: "Siguiente parada: \(stopName)",
-                    ko: "다음 장소: \(stopName)"
+                    ko: "다음 장소: \(stopName)",
+                    de: "Nächster Stopp: \(stopName)"
                 )
             }
         case .backToHotel:
@@ -125,7 +133,8 @@ struct LioNowStripCopy: Equatable {
                 ja: "必要時：ホテルカード",
                 ru: "По желанию: карточка отеля",
                 es: "Opcional: tarjeta del hotel",
-                ko: "선택: 호텔 카드"
+                ko: "선택: 호텔 카드",
+                de: "Optional: Hotelkarte"
             )
         case .ready, .ended, nil:
             next = nil

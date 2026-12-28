@@ -106,8 +106,9 @@ struct LioShowCardHelpView: View {
                     fr: "Choisissez la carte nécessaire, puis tournez l'écran vers votre interlocuteur.",
                     ja: "必要なカードを選び、画面を相手に見せてください。",
                     ru: "Выберите нужную карточку и поверните экран к собеседнику.",
-                    es: "Elija lo que necesite y gire la pantalla hacia la otra persona.",
-                    ko: "필요한 카드를 선택한 뒤 화면을 상대방에게 보여주세요."
+                    es: "Elige lo que necesites y gira la pantalla hacia la otra persona.",
+                    ko: "필요한 카드를 선택한 뒤 화면을 상대방에게 보여주세요.",
+                    de: "Wähle die passende Karte und zeige den Bildschirm deinem Gegenüber."
                 ))
                     .font(.subheadline)
                     .foregroundStyle(LioTheme.inkSecondary)
@@ -115,7 +116,7 @@ struct LioShowCardHelpView: View {
                     Button {
                         showsMedicalCard = true
                     } label: {
-                        Label(LioShowCardI18n.text(language, en: "Medical card", zh: "医疗卡", fr: "Carte médicale", ja: "医療カード", ru: "Медицинская карта", es: "Tarjeta médica", ko: "의료 카드"), systemImage: "cross.case")
+                        Label(LioShowCardI18n.text(language, en: "Medical card", zh: "医疗卡", fr: "Carte médicale", ja: "医療カード", ru: "Медицинская карта", es: "Tarjeta médica", ko: "의료 카드", de: "Medizinische Karte"), systemImage: "cross.case")
                             .frame(minHeight: 44)
                     }
                     .buttonStyle(.plain)
@@ -142,7 +143,7 @@ struct LioShowCardHelpView: View {
         }
         .foregroundStyle(LioTheme.ink)
         .background(LioTheme.paper)
-        .navigationTitle(LioShowCardI18n.text(language, en: "Show a Local", zh: "给当地人看", fr: "Montrer à un habitant", ja: "現地の人に見せる", ru: "Показать местным", es: "Mostrar a alguien local", ko: "현지인에게 보여주기"))
+        .navigationTitle(LioShowCardI18n.text(language, en: "Show a Local", zh: "给当地人看", fr: "Montrer à un habitant", ja: "現地の人に見せる", ru: "Показать местным", es: "Mostrar a alguien local", ko: "현지인에게 보여주기", de: "Vor Ort zeigen"))
         .navigationBarTitleDisplayMode(.inline)
         .lioHidesTabBar()
         .fullScreenCover(item: $showing) { help in

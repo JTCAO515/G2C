@@ -59,30 +59,52 @@ enum LioCommerceOrderStatus: String, CaseIterable, Codable, Identifiable, Sendab
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .quoted: language.text("Quoted", "已报价")
-        case .paymentPending: language.text("Payment pending", "支付处理中")
-        case .paid: language.text("Paid (awaiting booking)", "已支付（待供应商确认）")
-        case .booking: language.text("Confirming booking", "正在向供应商下单")
-        case .confirmed: language.text("Confirmed", "已确认")
-        case .unknown: language.text("Verifying booking", "确认预订中")
-        case .failed: language.text("Failed", "未成功")
-        case .refunding: language.text("Refunding", "退款中")
-        case .refunded: language.text("Refunded", "已退款")
-        case .partiallyRefunded: language.text("Partially refunded", "部分退款")
+        case .quoted:
+            language.pick(en: "Quoted", zh: "已报价", fr: "Tarifé", ja: "見積済み", ru: "Рассчитано", es: "Cotizado", ko: "견적 완료", de: "Angeboten")
+        case .paymentPending:
+            language.pick(en: "Payment pending", zh: "支付处理中", fr: "Paiement en cours", ja: "決済処理中", ru: "Оплата в обработке", es: "Pago pendiente", ko: "결제 처리 중", de: "Zahlung ausstehend")
+        case .paid:
+            language.pick(en: "Paid (awaiting booking)", zh: "已支付（待供应商确认）", fr: "Payé (confirmation en attente)", ja: "支払済み（手配待ち）", ru: "Оплачено (ожидание брони)", es: "Pagado (esperando confirmación)", ko: "결제 완료 (예약 확정 대기)", de: "Bezahlt (Buchung ausstehend)")
+        case .booking:
+            language.pick(en: "Confirming booking", zh: "正在向供应商下单", fr: "Confirmation en cours", ja: "手配確認中", ru: "Подтверждение брони", es: "Confirmando reserva", ko: "예약 확정 중", de: "Buchung wird bestätigt")
+        case .confirmed:
+            language.pick(en: "Confirmed", zh: "已确认", fr: "Confirmé", ja: "確定済み", ru: "Подтверждено", es: "Confirmado", ko: "확정됨", de: "Bestätigt")
+        case .unknown:
+            language.pick(en: "Verifying booking", zh: "确认预订中", fr: "Vérification en cours", ja: "予約確認中", ru: "Проверка бронирования", es: "Verificando reserva", ko: "예약 확인 중", de: "Buchung wird geprüft")
+        case .failed:
+            language.pick(en: "Failed", zh: "未成功", fr: "Échoué", ja: "失敗", ru: "Не удалось", es: "Fallido", ko: "실패", de: "Fehlgeschlagen")
+        case .refunding:
+            language.pick(en: "Refunding", zh: "退款中", fr: "Remboursement en cours", ja: "返金処理中", ru: "Возврат в обработке", es: "Reembolsando", ko: "환불 진행 중", de: "Erstattung läuft")
+        case .refunded:
+            language.pick(en: "Refunded", zh: "已退款", fr: "Remboursé", ja: "返金済み", ru: "Возвращено", es: "Reembolsado", ko: "환불 완료", de: "Erstattet")
+        case .partiallyRefunded:
+            language.pick(en: "Partially refunded", zh: "部分退款", fr: "Partiellement remboursé", ja: "一部返金済み", ru: "Частичный возврат", es: "Reembolsado parcialmente", ko: "부분 환불", de: "Teilweise erstattet")
         }
     }
 
     static func unknownHoldMessage(_ language: LioLanguage) -> String {
-        language.text(
-            "Payment received. Verifying your booking — please do not purchase again.",
-            "已收到支付结果，正在等待供应商确认，请勿重复购买。"
+        language.pick(
+            en: "Payment received. Verifying your booking — please do not purchase again.",
+            zh: "已收到支付结果，正在等待供应商确认，请勿重复购买。",
+            fr: "Paiement reçu. Vérification de la réservation en cours — ne rachetez pas.",
+            ja: "決済を受領しました。予約を確認中ですので重複購入しないでください。",
+            ru: "Оплата получена. Идёт проверка бронирования — пожалуйста, не покупайте повторно.",
+            es: "Pago recibido. Verificando tu reserva; por favor, no compres de nuevo.",
+            ko: "결제가 접수되었습니다. 예약을 확인 중이니 중복 결제하지 마세요.",
+            de: "Zahlung eingegangen. Buchung wird geprüft – bitte nicht erneut kaufen."
         )
     }
 
     static func paidNotConfirmedNote(_ language: LioLanguage) -> String {
-        language.text(
-            "Payment is complete, but the supplier has not confirmed this booking yet.",
-            "已完成支付，但供应商尚未最终确认出单。"
+        language.pick(
+            en: "Payment is complete, but the supplier has not confirmed this booking yet.",
+            zh: "已完成支付，但供应商尚未最终确认出单。",
+            fr: "Le paiement est effectué, mais le fournisseur n'a pas encore confirmé cette réservation.",
+            ja: "決済は完了していますが、提携先からの最終予約確定待ちです。",
+            ru: "Оплата завершена, но поставщик ещё не подтвердил это бронирование.",
+            es: "El pago está completo, pero el proveedor aún no ha confirmado la reserva.",
+            ko: "결제는 완료되었으나 공급사가 아직 예약을 최종 확정하지 않았습니다.",
+            de: "Die Zahlung ist abgeschlossen, aber der Anbieter hat die Buchung noch nicht bestätigt."
         )
     }
 }
@@ -96,9 +118,15 @@ enum LioTravelWalletAccessPolicy {
     static func canViewReceipts(subscriptionActive: Bool) -> Bool { true }
 
     static func independenceNotice(_ language: LioLanguage) -> String {
-        language.text(
-            "Your orders, vouchers, receipts, and refund tracking remain available even if you cancel your membership.",
-            "查单、履约凭证、收据与退款追踪不依赖会员订阅，退订后仍 100% 持续可用。"
+        language.pick(
+            en: "Your orders, vouchers, receipts, and refund tracking remain available even if you cancel your membership.",
+            zh: "查单、履约凭证、收据与退款追踪不依赖会员订阅，退订后仍 100% 持续可用。",
+            fr: "Vos commandes, bons, reçus et suivis de remboursement restent accessibles même si vous annulez votre abonnement.",
+            ja: "注文履歴・バウチャー・領収書・返金状況はメンバーシップ解約後も引き続き利用できます。",
+            ru: "Ваши заказы, ваучеры, квитанции и отслеживание возвратов остаются доступными даже после отмены подписки.",
+            es: "Tus pedidos, vales, comprobantes y seguimiento de reembolsos siguen disponibles aunque canceles tu suscripción.",
+            ko: "주문 내역, 바우처, 영수증 및 환불 추적은 멤버십을 해지해도 계속 이용할 수 있습니다.",
+            de: "Deine Bestellungen, Gutscheine, Belege und Erstattungsstatus bleiben auch nach einer Kündigung der Mitgliedschaft verfügbar."
         )
     }
 }
@@ -200,38 +228,80 @@ enum LioWalletPIIGuard {
 /// Shared copy constants for Travel Wallet & Orders.
 enum LioTravelWalletCopy {
     static func title(_ language: LioLanguage) -> String {
-        language.text("Travel Wallet & Orders", "旅行卡包与订单")
+        language.pick(
+            en: "Travel Wallet & Orders",
+            zh: "旅行卡包与订单",
+            fr: "Portefeuille voyage et commandes",
+            ja: "トラベルウォレット・注文",
+            ru: "Кошелёк поездок и заказы",
+            es: "Cartera de viaje y pedidos",
+            ko: "트래블 월렛 및 주문",
+            de: "Reise-Wallet & Bestellungen"
+        )
     }
 
     static func entrySubtitle(_ language: LioLanguage) -> String {
-        language.text(
-            "eSIM, hotel, pickup, luggage, codes & refunds",
-            "上网卡、酒店、接机、行李、核销码与退款"
+        language.pick(
+            en: "eSIM, hotel, pickup, luggage, codes & refunds",
+            zh: "上网卡、酒店、接机、行李、核销码与退款",
+            fr: "eSIM, hôtel, transfert, bagages, codes et remboursements",
+            ja: "eSIM・ホテル・送迎・荷物・コード・返金",
+            ru: "eSIM, отель, трансфер, багаж, коды и возвраты",
+            es: "eSIM, hotel, traslado, equipaje, códigos y reembolsos",
+            ko: "eSIM, 호텔, 픽업, 수하물, 코드 및 환불",
+            de: "eSIM, Hotel, Transfer, Gepäck, Codes & Erstattungen"
         )
     }
 
     static func emptyTitle(_ language: LioLanguage) -> String {
-        language.text("No real orders yet", "暂无真实订单")
+        language.pick(
+            en: "No real orders yet",
+            zh: "暂无真实订单",
+            fr: "Aucune commande réelle pour l'instant",
+            ja: "注文履歴はまだありません",
+            ru: "Реальных заказов пока нет",
+            es: "Aún no hay pedidos reales",
+            ko: "아직 실제 주문이 없습니다",
+            de: "Noch keine echten Bestellungen"
+        )
     }
 
     static func emptyBody(_ language: LioLanguage) -> String {
-        language.text(
-            "Confirmed eSIMs, hotel driver cards, pickup signs, SF Express waybills, merchant codes, and receipts will appear here after you book.",
-            "下单后，你的 eSIM 安装卡、酒店确认单、接机举牌卡、顺丰行李运单、6 位核销码与收据退款记录会统一保存在这里。"
+        language.pick(
+            en: "Confirmed eSIMs, hotel driver cards, pickup signs, SF Express waybills, merchant codes, and receipts will appear here after you book.",
+            zh: "下单后，你的 eSIM 安装卡、酒店确认单、接机举牌卡、顺丰行李运单、6 位核销码与收据退款记录会统一保存在这里。",
+            fr: "Vos eSIM confirmées, cartes chauffeur d'hôtel, pancartes de prise en charge, bordereaux SF Express, codes commerçants et reçus apparaîtront ici après réservation.",
+            ja: "予約後、確定した eSIM、ホテル送迎カード、お迎えボード、SF Express 伝票、店舗コード、領収書がここにまとまります。",
+            ru: "После бронирования здесь появятся eSIM, карточки отеля для водителя, таблички встречи, накладные SF Express, коды и квитанции.",
+            es: "Tras reservar, aquí aparecerán tus eSIM, tarjetas de hotel para conductor, carteles de recogida, guías SF Express, códigos y comprobantes.",
+            ko: "예약 후 확정된 eSIM, 호텔 기사님 카드, 픽업 피켓, SF Express 운송장, 가맹점 코드 및 영수증이 여기에 표시됩니다.",
+            de: "Nach einer Buchung erscheinen hier deine bestätigten eSIMs, Hotel-Fahrerkarten, Abholschilder, SF-Express-Frachtbriefe, Händlercodes und Belege."
         )
     }
 
     static func sfPrivacyNotice(_ language: LioLanguage) -> String {
-        language.text(
-            "Privacy note: waybills never include hotel room numbers or passport PII.",
-            "安全提示：顺丰行李运单不含房号或护照等个人敏感信息（PII）。"
+        language.pick(
+            en: "Privacy note: waybills never include hotel room numbers or passport PII.",
+            zh: "安全提示：顺丰行李运单不含房号或护照等个人敏感信息（PII）。",
+            fr: "Confidentialité : les bordereaux n'incluent jamais de numéro de chambre ni de données de passeport.",
+            ja: "プライバシー保護：荷物伝票には客室番号やパスポート情報は一切含まれません。",
+            ru: "Конфиденциальность: накладные никогда не содержат номер комнаты или данные паспорта.",
+            es: "Privacidad: las guías nunca incluyen número de habitación ni datos del pasaporte.",
+            ko: "개인정보 보호: 운송장에는 호텔 객실 번호나 여권 정보가 포함되지 않습니다.",
+            de: "Datenschutz: Frachtbriefe enthalten niemals Hotelzimmernummern oder Reisepassdaten."
         )
     }
 
     static func redemptionConflictNotice(_ language: LioLanguage) -> String {
-        language.text(
-            "Redemption and refund are in conflict. The issuer's final status governs; commission settlement is frozen.",
-            "核销与退款状态存在冲突，以发行方最终状态为准，对应佣金结算已冻结。"
+        language.pick(
+            en: "Redemption and refund are in conflict. The issuer's final status governs; commission settlement is frozen.",
+            zh: "核销与退款状态存在冲突，以发行方最终状态为准，对应佣金结算已冻结。",
+            fr: "Conflit entre utilisation et remboursement. Le statut final de l'émetteur prévaut ; le règlement de commission est gelé.",
+            ja: "利用済みと返金の状態が競合しています。発行元の最終ステータスが優先され、手数料精算は一時停止されます。",
+            ru: "Конфликт между погашением и возвратом. Приоритет у финального статуса эмитента; расчёт комиссии заморожен.",
+            es: "Hay un conflicto entre canje y reembolso. Prevalece el estado final del emisor; la liquidación de comisión está congelada.",
+            ko: "사용 처리와 환불 상태가 충돌합니다. 발급사의 최종 상태가 우선하며 수수료 정산이 보류됩니다.",
+            de: "Konflikt zwischen Einlösung und Erstattung. Der endgültige Status des Ausstellers gilt; die Provisionsabrechnung ist pausiert."
         )
     }
 }
@@ -311,9 +381,15 @@ struct LioWalletHotelConfirmation: Identifiable, Equatable, Sendable {
     }
 
     func sellerDisclosure(_ language: LioLanguage) -> String {
-        language.text(
-            "Merchant of Record: \(merchantOfRecord) · Seller: \(sellerName)",
-            "实际收款方（MoR）：\(merchantOfRecord) · 卖家：\(sellerName)"
+        language.pick(
+            en: "Merchant of Record: \(merchantOfRecord) · Seller: \(sellerName)",
+            zh: "实际收款方（MoR）：\(merchantOfRecord) · 卖家：\(sellerName)",
+            fr: "Commerçant officiel (MoR) : \(merchantOfRecord) · Vendeur : \(sellerName)",
+            ja: "決済事業者（MoR）：\(merchantOfRecord)・販売者：\(sellerName)",
+            ru: "Получатель платежа (MoR): \(merchantOfRecord) · Продавец: \(sellerName)",
+            es: "Comercio registrado (MoR): \(merchantOfRecord) · Vendedor: \(sellerName)",
+            ko: "결제 주체(MoR): \(merchantOfRecord) · 판매자: \(sellerName)",
+            de: "Zahlungsempfänger (MoR): \(merchantOfRecord) · Anbieter: \(sellerName)"
         )
     }
 
@@ -354,9 +430,15 @@ struct LioWalletPickupCard: Identifiable, Equatable, Sendable {
     }
 
     func noLocalPhoneSummary(_ language: LioLanguage) -> String {
-        language.text(
-            "Contact without +86: \(nonCNContactMethod) (\(nonCNContactDetail))",
-            "无需 +86 联系承运方：\(nonCNContactMethod)（\(nonCNContactDetail)）"
+        language.pick(
+            en: "Contact without +86: \(nonCNContactMethod) (\(nonCNContactDetail))",
+            zh: "无需 +86 联系承运方：\(nonCNContactMethod)（\(nonCNContactDetail)）",
+            fr: "Contact sans +86 : \(nonCNContactMethod) (\(nonCNContactDetail))",
+            ja: "+86 番号不要の連絡手段：\(nonCNContactMethod)（\(nonCNContactDetail)）",
+            ru: "Связь без номера +86: \(nonCNContactMethod) (\(nonCNContactDetail))",
+            es: "Contacto sin +86: \(nonCNContactMethod) (\(nonCNContactDetail))",
+            ko: "+86 번호 없이 연락: \(nonCNContactMethod) (\(nonCNContactDetail))",
+            de: "Kontakt ohne +86: \(nonCNContactMethod) (\(nonCNContactDetail))"
         )
     }
 
@@ -410,9 +492,12 @@ struct LioWalletMerchantVoucher: Identifiable, Equatable, Sendable {
 
         func label(_ language: LioLanguage) -> String {
             switch self {
-            case .payAtVenue: language.text("Pay at venue", "到店付")
-            case .depositPaid: language.text("Deposit paid", "已付订金")
-            case .prepaid: language.text("Prepaid", "已预付")
+            case .payAtVenue:
+                language.pick(en: "Pay at venue", zh: "到店付", fr: "Sur place", ja: "現地払い", ru: "Оплата на месте", es: "Pago en el local", ko: "현장 결제", de: "Vor Ort zahlen")
+            case .depositPaid:
+                language.pick(en: "Deposit paid", zh: "已付订金", fr: "Acompte payé", ja: "デポジット支払済み", ru: "Депозит оплачен", es: "Depósito pagado", ko: "예약금 결제 완료", de: "Anzahlung geleistet")
+            case .prepaid:
+                language.pick(en: "Prepaid", zh: "已预付", fr: "Prépayé", ja: "事前決済済み", ru: "Предоплачено", es: "Prepagado", ko: "선결제 완료", de: "Vorausbezahlt")
             }
         }
     }

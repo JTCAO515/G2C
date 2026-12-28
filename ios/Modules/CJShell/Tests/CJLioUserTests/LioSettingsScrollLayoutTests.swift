@@ -49,8 +49,10 @@ struct LioSettingsScrollLayoutTests {
         #expect(settings.contains("menu"))
         #expect(settings.contains("LioChatArchiveLink(archive: archive, language: language)"))
         #expect(settings.contains(".labelStyle(LioSettingsArchiveLabelStyle())"))
-        #expect(settings.contains(#"language.text("Sample replies only", "仅提供演示回答")"#))
-        #expect(settings.contains(#".navigationTitle(language.text("Settings", "设置"))"#))
+        #expect(settings.contains(#"en: "Sample replies only""#))
+        #expect(settings.contains(#"zh: "仅提供演示回答""#))
+        #expect(settings.contains(#".navigationTitle(language.pick("#))
+        #expect(settings.contains(#"de: "Einstellungen""#))
         #expect(settings.contains(".navigationBarTitleDisplayMode(.inline)"))
 
         // #3522 review: `.buttonStyle(.plain)` must be row-scoped, never card-wide over Menu/Picker controls.

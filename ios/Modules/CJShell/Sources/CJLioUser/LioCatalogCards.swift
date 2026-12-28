@@ -750,7 +750,7 @@ struct LioPickChoicePresentation: Equatable, Sendable {
         }
         return PlaceDisplay(
             id: id,
-            title: LioShowCardI18n.text(language, en: "Recommended place", zh: "推荐地点", fr: "Lieu recommandé", ja: "おすすめスポット", ru: "Рекомендуемое место", es: "Lugar recomendado", ko: "추천 장소"),
+            title: LioShowCardI18n.text(language, en: "Recommended place", zh: "推荐地点", fr: "Lieu recommandé", ja: "おすすめスポット", ru: "Рекомендуемое место", es: "Lugar recomendado", ko: "추천 장소", de: "Empfohlener Ort"),
             subtitle: LioShowCardI18n.text(
                 language,
                 en: "Place details unavailable in this version",
@@ -759,7 +759,8 @@ struct LioPickChoicePresentation: Equatable, Sendable {
                 ja: "このバージョンでは詳細を利用できません",
                 ru: "Подробности недоступны в этой версии",
                 es: "Detalles no disponibles en esta versión",
-                ko: "이 버전에서는 상세 정보를 볼 수 없습니다"
+                ko: "이 버전에서는 상세 정보를 볼 수 없어요",
+                de: "Ortsdetails in dieser Version nicht verfügbar"
             ),
             isResolved: false
         )
@@ -771,7 +772,7 @@ struct LioPickChoicePresentation: Equatable, Sendable {
         case .verified:
             Badge(
                 status: .verified,
-                label: LioShowCardI18n.text(language, en: "Verified", zh: "已核对", fr: "Vérifié", ja: "確認済み", ru: "Проверено", es: "Verificado", ko: "확인됨"),
+                label: LioShowCardI18n.text(language, en: "Verified", zh: "已核对", fr: "Vérifié", ja: "確認済み", ru: "Проверено", es: "Verificado", ko: "확인됨", de: "Geprüft"),
                 symbol: "checkmark.seal.fill",
                 isVerified: true,
                 needsReview: false
@@ -779,7 +780,7 @@ struct LioPickChoicePresentation: Equatable, Sendable {
         case .stale:
             Badge(
                 status: .stale,
-                label: LioShowCardI18n.text(language, en: "Due for recheck", zh: "需复核", fr: "À revérifier", ja: "再確認が必要", ru: "Нужна перепроверка", es: "Por revisar", ko: "재확인 필요"),
+                label: LioShowCardI18n.text(language, en: "Due for recheck", zh: "需复核", fr: "À revérifier", ja: "再確認が必要", ru: "Нужна перепроверка", es: "Por revisar", ko: "재확인 필요", de: "Erneut prüfen"),
                 symbol: "exclamationmark.triangle",
                 isVerified: false,
                 needsReview: true
@@ -787,7 +788,7 @@ struct LioPickChoicePresentation: Equatable, Sendable {
         case .unknown:
             Badge(
                 status: .unknown,
-                label: LioShowCardI18n.text(language, en: "Unverified", zh: "未核对", fr: "Non vérifié", ja: "未確認", ru: "Не проверено", es: "Sin verificar", ko: "미확인"),
+                label: LioShowCardI18n.text(language, en: "Unverified", zh: "未核对", fr: "Non vérifié", ja: "未確認", ru: "Не проверено", es: "Sin verificar", ko: "미확인", de: "Ungeprüft"),
                 symbol: "questionmark.circle",
                 isVerified: false,
                 needsReview: false
@@ -807,14 +808,15 @@ enum LioCatalogCardCopy {
             ja: "\(number) に発信",
             ru: "Позвонить \(number)",
             es: "Llamar al \(number)",
-            ko: "\(number) 전화 걸기"
+            ko: "\(number) 전화 걸기",
+            de: "\(number) anrufen"
         )
     }
 
     /// Multi-script language detection for VoiceOver (#3303).
-    /// Precomposes NFC so decomposed French/Spanish diacritics and Hangul Jamo are recognized accurately.
+    /// Precomposes NFC so decomposed French/Spanish/German diacritics and Hangul Jamo are recognized accurately.
     /// Priority: Kana (`ja-JP`) → Hangul (`ko-KR`) → Cyrillic (`ru-RU`) → Han (`zh-Hans`) →
-    /// Spanish/French diacritics (`es-ES` / `fr-FR`) → Latin fallback (follows `fallback` for `fr`/`es`, else `en`) →
+    /// Spanish/German/French diacritics (`es-ES` / `de-DE` / `fr-FR`) → Latin fallback (follows `fallback` for `fr`/`es`/`de`, else `en`) →
     /// digits/symbols-only (`en` when fallback is `.english`, otherwise the fallback language's locale).
     /// Han keeps `zh-Hans` to match the existing `LioCatalogCardsTests` contract and `LioLanguage.chinese.rawValue`.
     static func spokenLocale(of sentence: String, fallback: LioLanguage = .english) -> Locale {
@@ -855,6 +857,9 @@ enum LioCatalogCardCopy {
         let spanishUnique: Set<Unicode.Scalar> = ["ñ", "Ñ", "¿", "¡"]
         if scalars.contains(where: spanishUnique.contains) { return Locale(identifier: "es-ES") }
 
+        let germanUnique: Set<Unicode.Scalar> = ["ß", "ẞ", "ä", "Ä", "ö", "Ö"]
+        if scalars.contains(where: germanUnique.contains) { return Locale(identifier: "de-DE") }
+
         let frenchUnique: Set<Unicode.Scalar> = [
             "œ", "Œ", "ç", "Ç", "à", "À", "â", "Â", "æ", "Æ",
             "è", "È", "ê", "Ê", "ë", "Ë", "î", "Î", "ï", "Ï",
@@ -870,7 +875,9 @@ enum LioCatalogCardCopy {
         if hasSharedSpanish || hasSharedFrench || hasDiaeresisU {
             if fallback == .french { return Locale(identifier: "fr-FR") }
             if fallback == .spanish { return Locale(identifier: "es-ES") }
+            if fallback == .german { return Locale(identifier: "de-DE") }
             if hasSharedSpanish && !hasSharedFrench { return Locale(identifier: "es-ES") }
+            if hasDiaeresisU && !hasSharedFrench { return Locale(identifier: "de-DE") }
             return Locale(identifier: "fr-FR")
         }
 
@@ -882,6 +889,7 @@ enum LioCatalogCardCopy {
             switch fallback {
             case .french: return Locale(identifier: "fr-FR")
             case .spanish: return Locale(identifier: "es-ES")
+            case .german: return Locale(identifier: "de-DE")
             case .english, .chinese, .japanese, .russian, .korean:
                 return Locale(identifier: "en")
             }
@@ -895,55 +903,56 @@ enum LioCatalogCardCopy {
         case .russian: return Locale(identifier: "ru-RU")
         case .spanish: return Locale(identifier: "es-ES")
         case .korean: return Locale(identifier: "ko-KR")
+        case .german: return Locale(identifier: "de-DE")
         }
     }
 
     static func askTitle(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Ask someone nearby", zh: "问问身边的人", fr: "Demander à proximité", ja: "近くの人に聞く", ru: "Спросить рядом", es: "Preguntar cerca", ko: "주변에 물어보기")
+        LioShowCardI18n.text(language, en: "Ask someone nearby", zh: "问问身边的人", fr: "Demander à proximité", ja: "近くの人に聞く", ru: "Спросить рядом", es: "Preguntar cerca", ko: "주변에 물어보기", de: "Jemanden in der Nähe fragen")
     }
     static func showFull(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Show full screen", zh: "全屏出示", fr: "Afficher en plein écran", ja: "全画面で表示", ru: "Показать на весь экран", es: "Mostrar en pantalla completa", ko: "전체 화면으로 보기")
+        LioShowCardI18n.text(language, en: "Show full screen", zh: "全屏出示", fr: "Afficher en plein écran", ja: "全画面で表示", ru: "Показать на весь экран", es: "Mostrar en pantalla completa", ko: "전체 화면으로 보기", de: "Im Vollbild zeigen")
     }
     static func yourWords(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "What you asked", zh: "你问的是", fr: "Votre question", ja: "質問内容", ru: "Ваш вопрос", es: "Lo que preguntó", ko: "질문한 내용")
+        LioShowCardI18n.text(language, en: "What you asked", zh: "你问的是", fr: "Votre question", ja: "質問内容", ru: "Ваш вопрос", es: "Lo que preguntaste", ko: "질문한 내용", de: "Deine Frage")
     }
     static func driverTitle(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Show the driver", zh: "给司机看", fr: "Montrer au chauffeur", ja: "運転手に見せる", ru: "Показать водителю", es: "Mostrar al conductor", ko: "기사님께 보여주기")
+        LioShowCardI18n.text(language, en: "Show the driver", zh: "给司机看", fr: "Montrer au chauffeur", ja: "運転手に見せる", ru: "Показать водителю", es: "Mostrar al conductor", ko: "기사님께 보여주기", de: "Dem Fahrer zeigen")
     }
     static func stepsTitle(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "How to get there", zh: "怎么去", fr: "Comment y aller", ja: "行き方", ru: "Как добраться", es: "Cómo llegar", ko: "가는 방법")
+        LioShowCardI18n.text(language, en: "How to get there", zh: "怎么去", fr: "Comment y aller", ja: "行き方", ru: "Как добраться", es: "Cómo llegar", ko: "가는 방법", de: "Anfahrt")
     }
     static func sourceKicker(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Official source", zh: "官方来源", fr: "Source officielle", ja: "公式情報源", ru: "Официальный источник", es: "Fuente oficial", ko: "공식 출처")
+        LioShowCardI18n.text(language, en: "Official source", zh: "官方来源", fr: "Source officielle", ja: "公式情報源", ru: "Официальный источник", es: "Fuente oficial", ko: "공식 출처", de: "Offizielle Quelle")
     }
     static func localHelpTitle(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Local help", zh: "当地求助", fr: "Aide locale", ja: "現地の相談窓口", ru: "Местная помощь", es: "Ayuda local", ko: "현지 도움처")
+        LioShowCardI18n.text(language, en: "Local help", zh: "当地求助", fr: "Aide locale", ja: "現地の相談窓口", ru: "Местная помощь", es: "Ayuda local", ko: "현지 도움처", de: "Hilfe vor Ort")
     }
     static func pickChoiceTitle(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Top pick", zh: "首选推荐", fr: "Meilleur choix", ja: "おすすめ", ru: "Лучший вариант", es: "Opción principal", ko: "추천 선택")
+        LioShowCardI18n.text(language, en: "Top pick", zh: "首选推荐", fr: "Meilleur choix", ja: "おすすめ", ru: "Лучший вариант", es: "Opción principal", ko: "추천 선택", de: "Erste Wahl")
     }
     static func pickTradeoffTitle(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Keep in mind", zh: "短板提示", fr: "À noter", ja: "注意点", ru: "Учтите", es: "A tener en cuenta", ko: "유의 사항")
+        LioShowCardI18n.text(language, en: "Keep in mind", zh: "短板提示", fr: "À noter", ja: "注意点", ru: "Учтите", es: "A tener en cuenta", ko: "유의 사항", de: "Hinweis")
     }
     static func pickAltTitle(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Alternative", zh: "备选", fr: "Alternative", ja: "別の候補", ru: "Альтернатива", es: "Alternativa", ko: "대안")
+        LioShowCardI18n.text(language, en: "Alternative", zh: "备选", fr: "Alternative", ja: "別の候補", ru: "Альтернатива", es: "Alternativa", ko: "대안", de: "Alternative")
     }
     static func phraseTitle(_ kind: LioCatalogCard.PhraseKind, _ language: LioLanguage) -> String {
         switch kind {
         case .customPhrase:
-            LioShowCardI18n.text(language, en: "Useful phrase", zh: "常用短句", fr: "Phrase utile", ja: "便利なフレーズ", ru: "Полезная фраза", es: "Frase útil", ko: "유용한 표현")
+            LioShowCardI18n.text(language, en: "Useful phrase", zh: "常用短句", fr: "Phrase utile", ja: "便利なフレーズ", ru: "Полезная фраза", es: "Frase útil", ko: "유용한 표현", de: "Nützlicher Satz")
         case .inquiry:
-            LioShowCardI18n.text(language, en: "Question to ask", zh: "询问短句", fr: "Question à poser", ja: "質問フレーズ", ru: "Вопрос", es: "Pregunta", ko: "질문 표현")
+            LioShowCardI18n.text(language, en: "Question to ask", zh: "询问短句", fr: "Question à poser", ja: "質問フレーズ", ru: "Вопрос", es: "Pregunta", ko: "질문 표현", de: "Frage zum Zeigen")
         }
     }
     static func showAction(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Show", zh: "出示", fr: "Montrer", ja: "見せる", ru: "Показать", es: "Mostrar", ko: "보여주기")
+        LioShowCardI18n.text(language, en: "Show", zh: "出示", fr: "Montrer", ja: "見せる", ru: "Показать", es: "Mostrar", ko: "보여주기", de: "Zeigen")
     }
     static func saveToMyCards(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Save to Chinese Cards", zh: "存到中文出示卡", fr: "Enregistrer dans Cartes en chinois", ja: "提示用中国語カードに保存", ru: "Сохранить в «Карточки на китайском»", es: "Guardar en Tarjetas en chino", ko: "중국어 제시 카드에 저장")
+        LioShowCardI18n.text(language, en: "Save to Chinese Cards", zh: "存到中文出示卡", fr: "Enregistrer dans Cartes en chinois", ja: "提示用中国語カードに保存", ru: "Сохранить в «Карточки на китайском»", es: "Guardar en Tarjetas en chino", ko: "중국어 제시 카드에 저장", de: "In Chinesische Karten speichern")
     }
     static func savedToMyCards(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Saved to Chinese Cards", zh: "已存到中文出示卡", fr: "Enregistré dans Cartes en chinois", ja: "提示用中国語カードに保存済み", ru: "Сохранено в «Карточки на китайском»", es: "Guardado en Tarjetas en chino", ko: "중국어 제시 카드에 저장됨")
+        LioShowCardI18n.text(language, en: "Saved to Chinese Cards", zh: "已存到中文出示卡", fr: "Enregistré dans Cartes en chinois", ja: "提示用中国語カードに保存済み", ru: "Сохранено в «Карточки на китайском»", es: "Guardado en Tarjetas en chino", ko: "중국어 제시 카드에 저장됨", de: "In Chinesische Karten gespeichert")
     }
     static func savePhraseFailedNotice(_ language: LioLanguage) -> String {
         LioShowCardI18n.text(
@@ -953,12 +962,13 @@ enum LioCatalogCardCopy {
             fr: "Non enregistré dans Cartes en chinois. Veuillez réessayer.",
             ja: "提示用中国語カードに保存できませんでした。もう一度お試しください。",
             ru: "Не сохранено в «Карточки на китайском». Попробуйте ещё раз.",
-            es: "No se guardó en Tarjetas en chino. Inténtelo de nuevo.",
-            ko: "중국어 제시 카드에 저장되지 않았습니다. 다시 시도해 주세요."
+            es: "No se guardó en Tarjetas en chino. Inténtalo de nuevo.",
+            ko: "중국어 제시 카드에 저장되지 않았어요. 다시 시도해 주세요.",
+            de: "Nicht in Chinesische Karten gespeichert. Bitte versuche es erneut."
         )
     }
     static func savePhraseConfirmTitle(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Save to Chinese Cards?", zh: "存到「中文出示卡」？", fr: "Enregistrer dans Cartes en chinois ?", ja: "提示用中国語カードに保存しますか？", ru: "Сохранить в «Карточки на китайском»?", es: "¿Guardar en Tarjetas en chino?", ko: "중국어 제시 카드에 저장할까요?")
+        LioShowCardI18n.text(language, en: "Save to Chinese Cards?", zh: "存到「中文出示卡」？", fr: "Enregistrer dans Cartes en chinois ?", ja: "提示用中国語カードに保存しますか？", ru: "Сохранить в «Карточки на китайском»?", es: "¿Guardar en Tarjetas en chino?", ko: "중국어 제시 카드에 저장할까요?", de: "In Chinesische Karten speichern?")
     }
     static func savePhraseConfirmMessage(_ language: LioLanguage) -> String {
         LioShowCardI18n.text(
@@ -969,14 +979,15 @@ enum LioCatalogCardCopy {
             ja: "このフレーズはこの端末にのみ保存され、Lioの記憶には追加されません。",
             ru: "Сохраняет фразу только на этом устройстве. Она не добавляется в память Lio.",
             es: "Guarda esta frase solo en este dispositivo. No se añadirá a la memoria de Lio.",
-            ko: "이 표현은 이 기기에만 저장되며 Lio의 기억에는 추가되지 않습니다."
+            ko: "이 표현은 이 기기에만 저장되며 Lio의 기억에는 추가되지 않아요.",
+            de: "Speichert diesen Satz nur auf diesem Gerät. Er wird nicht in Lios Gedächtnis übernommen."
         )
     }
     static func savePhraseConfirmAction(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Save", zh: "确认保存", fr: "Enregistrer", ja: "保存", ru: "Сохранить", es: "Guardar", ko: "저장")
+        LioShowCardI18n.text(language, en: "Save", zh: "确认保存", fr: "Enregistrer", ja: "保存", ru: "Сохранить", es: "Guardar", ko: "저장", de: "Speichern")
     }
     static func cancel(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Cancel", zh: "取消", fr: "Annuler", ja: "キャンセル", ru: "Отмена", es: "Cancelar", ko: "취소")
+        LioShowCardI18n.text(language, en: "Cancel", zh: "取消", fr: "Annuler", ja: "キャンセル", ru: "Отмена", es: "Cancelar", ko: "취소", de: "Abbrechen")
     }
 
     struct StatusBadge: Equatable, Sendable {
@@ -985,53 +996,53 @@ enum LioCatalogCardCopy {
     }
 
     static func shopAssistTitle(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Shopping check", zh: "购物核对", fr: "Vérification d'achat", ja: "買い物チェック", ru: "Проверка покупки", es: "Revisión de compra", ko: "쇼핑 확인")
+        LioShowCardI18n.text(language, en: "Shopping check", zh: "购物核对", fr: "Vérification d'achat", ja: "買い物チェック", ru: "Проверка покупки", es: "Revisión de compra", ko: "쇼핑 확인", de: "Einkaufsprüfung")
     }
 
     static func shopPriceBasisBadge(_ basis: LioCatalogCard.PriceVerdictScope, _ language: LioLanguage) -> StatusBadge {
         switch basis {
         case .localOnly:
             StatusBadge(
-                label: LioShowCardI18n.text(language, en: "Local price only", zh: "仅店内报价", fr: "Prix en boutique seul", ja: "店頭価格のみ", ru: "Только цена в магазине", es: "Solo precio local", ko: "매장 가격만 표시"),
+                label: LioShowCardI18n.text(language, en: "Local price only", zh: "仅店内报价", fr: "Prix en boutique seul", ja: "店頭価格のみ", ru: "Только цена в магазине", es: "Solo precio local", ko: "매장 가격만 표시", de: "Nur Ladenpreis"),
                 symbol: "storefront"
             )
         case .sampleCompared:
             StatusBadge(
-                label: LioShowCardI18n.text(language, en: "Sample compared", zh: "已作样本对照", fr: "Comparé à un échantillon", ja: "参考例と比較", ru: "Сравнено с образцами", es: "Comparado con muestra", ko: "샘플 비교됨"),
+                label: LioShowCardI18n.text(language, en: "Sample compared", zh: "已作样本对照", fr: "Comparé à un échantillon", ja: "参考例と比較", ru: "Сравнено с образцами", es: "Comparado con muestra", ko: "샘플 비교됨", de: "Stichprobe verglichen"),
                 symbol: "arrow.left.arrow.right"
             )
         case .unverified:
             StatusBadge(
-                label: LioShowCardI18n.text(language, en: "Price unchecked", zh: "价格未核对", fr: "Prix non vérifié", ja: "価格未確認", ru: "Цена не проверена", es: "Precio sin revisar", ko: "가격 미확인"),
+                label: LioShowCardI18n.text(language, en: "Price unchecked", zh: "价格未核对", fr: "Prix non vérifié", ja: "価格未確認", ru: "Цена не проверена", es: "Precio sin revisar", ko: "가격 미확인", de: "Preis ungeprüft"),
                 symbol: "questionmark.circle"
             )
         }
     }
 
     static func shopQuotedPriceTitle(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Quoted price", zh: "店内报价", fr: "Prix indiqué", ja: "提示価格", ru: "Указанная цена", es: "Precio indicado", ko: "제시 가격")
+        LioShowCardI18n.text(language, en: "Quoted price", zh: "店内报价", fr: "Prix indiqué", ja: "提示価格", ru: "Указанная цена", es: "Precio indicado", ko: "제시 가격", de: "Angegebener Preis")
     }
 
     static func shopBarcodeTitle(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Barcode", zh: "条码", fr: "Code-barres", ja: "バーコード", ru: "Штрихкод", es: "Código de barras", ko: "바코드")
+        LioShowCardI18n.text(language, en: "Barcode", zh: "条码", fr: "Code-barres", ja: "バーコード", ru: "Штрихкод", es: "Código de barras", ko: "바코드", de: "Strichcode")
     }
 
     static func shopSpecChecksTitle(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Specs to check", zh: "规格核对", fr: "Caractéristiques à vérifier", ja: "確認する仕様", ru: "Характеристики для проверки", es: "Datos a revisar", ko: "확인할 사양")
+        LioShowCardI18n.text(language, en: "Specs to check", zh: "规格核对", fr: "Caractéristiques à vérifier", ja: "確認する仕様", ru: "Характеристики для проверки", es: "Datos a revisar", ko: "확인할 사양", de: "Angaben zum Prüfen")
     }
 
     static func shopSpecKeyLabel(_ key: LioCatalogCard.SpecCheckKey, _ language: LioLanguage) -> String {
         switch key {
         case .brand:
-            LioShowCardI18n.text(language, en: "Brand", zh: "品牌", fr: "Marque", ja: "ブランド", ru: "Бренд", es: "Marca", ko: "브랜드")
+            LioShowCardI18n.text(language, en: "Brand", zh: "品牌", fr: "Marque", ja: "ブランド", ru: "Бренд", es: "Marca", ko: "브랜드", de: "Marke")
         case .model:
-            LioShowCardI18n.text(language, en: "Model", zh: "型号", fr: "Modèle", ja: "型番", ru: "Модель", es: "Modelo", ko: "모델")
+            LioShowCardI18n.text(language, en: "Model", zh: "型号", fr: "Modèle", ja: "型番", ru: "Модель", es: "Modelo", ko: "모델", de: "Modell")
         case .variant:
-            LioShowCardI18n.text(language, en: "Variant", zh: "规格", fr: "Variante", ja: "仕様", ru: "Вариант", es: "Variante", ko: "옵션/규격")
+            LioShowCardI18n.text(language, en: "Variant", zh: "规格", fr: "Variante", ja: "仕様", ru: "Вариант", es: "Variante", ko: "옵션/규격", de: "Variante")
         case .qty:
-            LioShowCardI18n.text(language, en: "Quantity", zh: "数量", fr: "Quantité", ja: "数量", ru: "Количество", es: "Cantidad", ko: "수량")
+            LioShowCardI18n.text(language, en: "Quantity", zh: "数量", fr: "Quantité", ja: "数量", ru: "Количество", es: "Cantidad", ko: "수량", de: "Menge")
         case .warranty:
-            LioShowCardI18n.text(language, en: "Warranty", zh: "保修", fr: "Garantie", ja: "保証", ru: "Гарантия", es: "Garantía", ko: "보증")
+            LioShowCardI18n.text(language, en: "Warranty", zh: "保修", fr: "Garantie", ja: "保証", ru: "Гарантия", es: "Garantía", ko: "보증", de: "Garantie")
         }
     }
 
@@ -1039,32 +1050,32 @@ enum LioCatalogCardCopy {
         switch status {
         case .match:
             StatusBadge(
-                label: LioShowCardI18n.text(language, en: "Matches", zh: "一致", fr: "Correspond", ja: "一致", ru: "Совпадает", es: "Coincide", ko: "일치"),
+                label: LioShowCardI18n.text(language, en: "Matches", zh: "一致", fr: "Correspond", ja: "一致", ru: "Совпадает", es: "Coincide", ko: "일치", de: "Passt"),
                 symbol: "checkmark.circle"
             )
         case .mismatch:
             StatusBadge(
-                label: LioShowCardI18n.text(language, en: "Differs", zh: "不一致", fr: "Diffère", ja: "相違あり", ru: "Отличается", es: "Difiere", ko: "다름"),
+                label: LioShowCardI18n.text(language, en: "Differs", zh: "不一致", fr: "Diffère", ja: "相違あり", ru: "Отличается", es: "Difiere", ko: "다름", de: "Weicht ab"),
                 symbol: "exclamationmark.circle"
             )
         case .unknown:
             StatusBadge(
-                label: LioShowCardI18n.text(language, en: "Not confirmed", zh: "未确认", fr: "Non confirmé", ja: "未確認", ru: "Не подтверждено", es: "Sin confirmar", ko: "미확인"),
+                label: LioShowCardI18n.text(language, en: "Not confirmed", zh: "未确认", fr: "Non confirmé", ja: "未確認", ru: "Не подтверждено", es: "Sin confirmar", ko: "미확인", de: "Nicht bestätigt"),
                 symbol: "questionmark.circle"
             )
         }
     }
 
     static func shopKeywordsTitle(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Search terms", zh: "检索词", fr: "Termes de recherche", ja: "検索語", ru: "Запросы для поиска", es: "Términos de búsqueda", ko: "검색어")
+        LioShowCardI18n.text(language, en: "Search terms", zh: "检索词", fr: "Termes de recherche", ja: "検索語", ru: "Запросы для поиска", es: "Términos de búsqueda", ko: "검색어", de: "Suchbegriffe")
     }
 
     static func shopInquiryTitle(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Question for staff", zh: "询价用语", fr: "Question au personnel", ja: "店員への質問", ru: "Вопрос персоналу", es: "Pregunta al personal", ko: "직원 문의 문구")
+        LioShowCardI18n.text(language, en: "Question for staff", zh: "询价用语", fr: "Question au personnel", ja: "店員への質問", ru: "Вопрос персоналу", es: "Pregunta al personal", ko: "직원 문의 문구", de: "Frage ans Personal")
     }
 
     static func shopShowInquiryAction(_ language: LioLanguage) -> String {
-        LioShowCardI18n.text(language, en: "Show inquiry", zh: "出示询价", fr: "Montrer la question", ja: "質問を見せる", ru: "Показать вопрос", es: "Mostrar consulta", ko: "문의 보여주기")
+        LioShowCardI18n.text(language, en: "Show inquiry", zh: "出示询价", fr: "Montrer la question", ja: "質問を見せる", ru: "Показать вопрос", es: "Mostrar consulta", ko: "문의 보여주기", de: "Frage zeigen")
     }
 
     static func shopNeutralNote(_ language: LioLanguage) -> String {
@@ -1076,22 +1087,23 @@ enum LioCatalogCardCopy {
             ja: "仕様と価格の確認専用であり、真贋の判定は行いません。",
             ru: "Только для проверки характеристик и цен. Не определяет подлинность.",
             es: "Solo para comprobar especificaciones y precios. No evalúa la procedencia.",
-            ko: "사양 및 가격 비교용이며 진위 여부는 판단하지 않습니다."
+            ko: "사양 및 가격 비교용이며 진위 여부는 판단하지 않아요.",
+            de: "Nur zum Prüfen von Angaben und Preisen. Bewertet keine Echtheit."
         )
     }
 
     /// Formats a `pick_choice` reason key without inventing claims.
-    /// Known structured keys get concise 7-language labels; other snake_case keys are humanized in English only.
+    /// Known structured keys get concise 8-language labels; other snake_case keys are humanized in English only.
     static func reasonLabel(_ key: String, _ language: LioLanguage) -> String {
         switch key {
         case "english_front_desk":
-            return LioShowCardI18n.text(language, en: "English front desk", zh: "英语前台", fr: "Réception anglophone", ja: "英語対応フロント", ru: "Стойка с английским", es: "Recepción en inglés", ko: "영어 가능 프런트")
+            return LioShowCardI18n.text(language, en: "English front desk", zh: "英语前台", fr: "Réception anglophone", ja: "英語対応フロント", ru: "Стойка с английским", es: "Recepción en inglés", ko: "영어 가능 프런트", de: "Englischsprachige Rezeption")
         case "english_menu":
-            return LioShowCardI18n.text(language, en: "English menu", zh: "英文菜单", fr: "Menu en anglais", ja: "英語メニュー", ru: "Меню на английском", es: "Menú en inglés", ko: "영어 메뉴")
+            return LioShowCardI18n.text(language, en: "English menu", zh: "英文菜单", fr: "Menu en anglais", ja: "英語メニュー", ru: "Меню на английском", es: "Menú en inglés", ko: "영어 메뉴", de: "Englische Speisekarte")
         case "step_free_entry":
-            return LioShowCardI18n.text(language, en: "Step-free entry", zh: "无障碍入口", fr: "Accès sans marche", ja: "段差なし入口", ru: "Вход без ступеней", es: "Entrada sin escalones", ko: "단차 없는 입구")
+            return LioShowCardI18n.text(language, en: "Step-free entry", zh: "无障碍入口", fr: "Accès sans marche", ja: "段差なし入口", ru: "Вход без ступеней", es: "Entrada sin escalones", ko: "단차 없는 입구", de: "Stufenloser Eingang")
         case "near_metro":
-            return LioShowCardI18n.text(language, en: "Near metro", zh: "近地铁", fr: "Près du métro", ja: "駅近", ru: "Рядом с метро", es: "Cerca del metro", ko: "지하철역 인근")
+            return LioShowCardI18n.text(language, en: "Near metro", zh: "近地铁", fr: "Près du métro", ja: "駅近", ru: "Рядом с метро", es: "Cerca del metro", ko: "지하철역 인근", de: "Nahe U-Bahn")
         default:
             guard language == .english,
                   !key.contains(" "),
@@ -1128,8 +1140,9 @@ enum LioCatalogCardCopy {
             fr: "Cette vérification date d'au moins \(days) jours. Veuillez confirmer sur la page officielle.",
             ja: "この確認から\(days)日以上経過しています。公式ページで再確認してください。",
             ru: "Эта проверка старше \(days) дн. Пожалуйста, перепроверьте на официальной странице.",
-            es: "Esta revisión tiene \(days) días o más. Confirme en la página oficial.",
-            ko: "확인한 지 \(days)일 이상 지났습니다. 공식 페이지에서 다시 확인하세요."
+            es: "Esta revisión tiene \(days) días o más. Confirma en la página oficial.",
+            ko: "확인한 지 \(days)일 이상 지났어요. 공식 페이지에서 다시 확인하세요.",
+            de: "Diese Prüfung liegt mindestens \(days) Tage zurück. Bitte auf der offiziellen Seite bestätigen."
         )
     }
 
@@ -1144,7 +1157,8 @@ enum LioCatalogCardCopy {
             ja: "確認日：\(day)",
             ru: "Проверено \(day)",
             es: "Revisado el \(day)",
-            ko: "확인일: \(day)"
+            ko: "확인일: \(day)",
+            de: "Geprüft am \(day)"
         )
     }
 
@@ -1159,7 +1173,8 @@ enum LioCatalogCardCopy {
             ja: "\(publisher) · \(day)公開",
             ru: "\(publisher) · опубликовано \(day)",
             es: "\(publisher) · publicado el \(day)",
-            ko: "\(publisher) · \(day) 발행"
+            ko: "\(publisher) · \(day) 발행",
+            de: "\(publisher) · veröffentlicht am \(day)"
         )
     }
 
@@ -1175,7 +1190,7 @@ enum LioCatalogCardCopy {
             return "\(date) \(months[month - 1])" + (thisYear ? "" : " \(year)")
         case .chinese:
             return (thisYear ? "" : "\(year)年") + "\(month)月\(date)日"
-        case .french, .japanese, .russian, .spanish, .korean:
+        case .french, .japanese, .russian, .spanish, .korean, .german:
             guard let value = calendar.date(from: DateComponents(year: year, month: month, day: date, hour: 12)) else {
                 return text
             }

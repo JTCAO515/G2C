@@ -1,4 +1,4 @@
-/* Copy for go2china.space in eight languages. Edit here; app.js only renders it. */
+/* Copy for go2china.space in nine languages (8 core + Arabic RTL). Edit here; app.js only renders it. */
 window.G2C = {
  "T": {
   "en": {
@@ -2128,6 +2128,272 @@ window.G2C = {
     "original": "원본 보기",
     "rights": "G2C 마스코트와 로고의 권리는 Guangzhou Chuangjing Technology Co., Ltd.에 있습니다."
    }
+  },
+  "de": {
+   "sceneError": "Das Foto konnte nicht geladen werden.",
+   "nav": {
+    "chat": "Mit Lio planen",
+    "how": "App-Tour",
+    "places": "China entdecken",
+    "privacy": "Datenschutz"
+   },
+   "heroTitle": "Deine China-Reise beginnt mit einer Frage.",
+   "heroLede": "Sag Lio, wohin du reist und in welchem Tempo du unterwegs bist. Erhalte einen Tagesplan und frag unterwegs nach Zügen, Tickets oder gutem Essen.",
+   "login": "Anmelden",
+   "ideas": "Wo möchtest du anfangen?",
+   "try": "Wähle eine Frage, melde dich an und passe sie an deine Reise an. Lio chattet in acht Sprachen.",
+   "preferences": "Erzähl uns von deiner Reise (optional)",
+   "trips": {
+    "hangzhou": {
+     "title": "Ein Tag in Hangzhou",
+     "question": "Wie besuche ich den Westsee als Tagesausflug mit dem Zug ab Shanghai?"
+    },
+    "shanghai": {
+     "title": "Shanghai, entspannt",
+     "question": "Plane drei Tage in Shanghai mit weniger Fußweg."
+    },
+    "chengdu": {
+     "title": "Pandas in Chengdu",
+     "question": "Wann ist die beste Tageszeit für Pandas in Chengdu?"
+    }
+   },
+   "howTitle": "Von der ersten Idee bis zum letzten Zug",
+   "howLede": "Frag Lio im Browser. Melde dich mit demselben Konto in der Go2China-App an, um unterwegs genau dort weiterzumachen.",
+   "cjRole": "So hilft Ask Lio",
+   "cjList": [
+    "Erstelle eine Route rund um deine Daten, Interessen und dein Gehtempo.",
+    "Sieh direkt, was vorab gebucht werden muss und wo offizielle Regeln stehen.",
+    "Plan geändert? Bitte um eine neue Variante und prüfe jede Änderung vor dem Speichern."
+   ],
+   "rules": [
+    [
+     "Tempo bestimmen",
+     "Sag Lio, ob du nach dem Mittagessen eine Pause brauchst oder nicht früh starten willst."
+    ],
+    [
+     "Details prüfen",
+     "Folge Quellenlinks für Öffnungszeiten und offizielle Buchungsregeln."
+    ],
+    [
+     "Selbst entscheiden",
+     "Prüfe vorgeschlagene Reiseplan-Änderungen, bevor du sie bestätigst."
+    ]
+   ],
+   "placesTitle": "Was weckt deine Neugier?",
+   "placesLede": "Ein Morgen mit Dim Sum in Guangzhou oder ein Abend am Fluss in Fenghuang? Frag Lio, wie es in deine Route passt.",
+   "privTitle": "Was passiert mit deinen Nachrichten?",
+   "eaTitle": "Go2China auf dem iPhone testen",
+   "eaLede": "Möchtest du Lio unterwegs dabeihaben? Bewirb dich für den frühen Zugang zur App. Wir schreiben dir, sobald ein Platz frei wird.",
+   "f": {
+    "name": "Wie dürfen wir dich nennen?",
+    "email": "E-Mail für deine Einladung",
+    "source": "Wie bist du auf Go2China aufmerksam geworden?",
+    "sourcePh": "Quelle auswählen",
+    "country": "Land oder Region",
+    "optional": "optional",
+    "when": "Wann planst du deine Reise?",
+    "dest": "Welche Orte stehen auf deiner Liste?",
+    "other": "Anderes Reiseziel",
+    "otherPh": "Stadt oder Region",
+    "needs": "Wobei wünschst du dir Hilfe?",
+    "note": "Noch etwas Wichtiges zu deiner Reise?"
+   },
+   "sending": "Anfrage wird gesendet…",
+   "ok": "Danke für deine Anfrage. Schau für die Einladung in dein E-Mail-Postfach.",
+   "bad": "Bitte gib deinen Namen und eine gültige E-Mail ein und wähle aus, wie du uns gefunden hast.",
+   "fail": "Die Anfrage konnte nicht gesendet werden. Versuch es später noch einmal oder schreib an hello@go2china.space.",
+   "failAlt": "Ersatzformular öffnen",
+   "opt": {
+    "source": [
+     "Freunde oder Familie",
+     "Websuche",
+     "Instagram",
+     "TikTok",
+     "YouTube",
+     "Xiaohongshu (RED)",
+     "Reddit",
+     "Auf einer Veranstaltung",
+     "Anderswo"
+    ],
+    "when": [
+     "In den nächsten 3 Monaten",
+     "In 3–6 Monaten",
+     "In 6–12 Monaten",
+     "Datum noch offen",
+     "Ich bin schon in China"
+    ],
+    "dest": [
+     "Peking",
+     "Shanghai",
+     "Xi’an",
+     "Chengdu",
+     "Guangzhou & Shenzhen",
+     "Noch unentschlossen"
+    ],
+    "needs": [
+     "Bezahlen vor Ort",
+     "Orientierung & Nahverkehr",
+     "Tagesplanung",
+     "Reservierungen & Tickets",
+     "Essen & Restaurants",
+     "Verständigung auf Chinesisch",
+     "Visum & Einreiseregeln"
+    ]
+   },
+   "credits": "Bildnachweise",
+   "privacyLink": "Datenschutzerklärung",
+   "privacyPage": {
+    "title": "Datenschutzerklärung",
+    "back": "Zurück zur Go2China-Startseite",
+    "fallback": "Die Datenschutzerklärung ist auf Englisch und Chinesisch veröffentlicht. Unten wird die geprüfte englische Fassung angezeigt."
+   },
+   "eaPolicy": {
+    "before": "Mit deiner Anfrage bestätigst du, dass du unsere ",
+    "link": "Datenschutzerklärung",
+    "after": " gelesen hast. Deine Anfrage wird von Jotform in den Vereinigten Staaten verarbeitet."
+   },
+   "eaAbroad": "Ich stimme zu, dass meine Angaben außerhalb Festlandchinas (in Hongkong, China, und den Vereinigten Staaten) verarbeitet werden.",
+   "eaAbroadBad": "Bitte setze das Häkchen, um der Verarbeitung außerhalb Festlandchinas (Hongkong, China, und Vereinigte Staaten) zuzustimmen.",
+   "online": "Beispiel-Gespräch",
+   "inputHint": "Frag Lio zu deiner Reise…",
+   "suggest": [
+    "Peking zu zweit",
+    "3 Tage Peking",
+    "Lokales Essen"
+   ],
+   "chat": [
+    {
+     "t": "hello",
+     "text": "Wohin möchtest du reisen?"
+    },
+    {
+     "t": "user",
+     "q": 0,
+     "draft": "Wir haben eine Woche",
+     "text": "Drei Tage Peking mit meiner Mutter. Sie liebt lokales Essen."
+    },
+    {
+     "t": "bot",
+     "text": "Wie wäre ein Hutong-Frühstücksspaziergang? Wie viel Fußweg ist für sie angenehm?"
+    },
+    {
+     "t": "user",
+     "q": 1,
+     "draft": "Eine Stunde oder",
+     "text": "Jeweils eine halbe Stunde. Die Nachmittage lassen wir gern frei."
+    },
+    {
+     "t": "bot",
+     "text": "Ich halte die Wege kurz und plane jeden Vormittag einen Programmpunkt."
+    },
+    {
+     "t": "mem",
+     "text": "Kurze Wege · freie Nachmittage"
+    },
+    {
+     "t": "plan",
+     "title": "Peking gemeinsam",
+     "tag": "Entwurf",
+     "rows": [
+      [
+       "Fr",
+       "Hutong-Frühstück und Teepause"
+      ],
+      [
+       "Sa",
+       "Himmelstempel-Park und Nudeln"
+      ],
+      [
+       "So",
+       "Teigtaschen-Kurs nahe dem Hotel"
+      ]
+     ],
+     "foot": "Prüfe den Plan vor dem Speichern."
+    }
+   ],
+   "privLede": "Unser KI-Anbieter verarbeitet deine Nachrichten, um dir zu antworten. Teile nur das, was für deine Reise nötig ist.",
+   "priv1": "Wir verkaufen keine personenbezogenen Daten.",
+   "priv2": "Du kannst gespeicherte Erinnerungen ansehen, korrigieren oder löschen.",
+   "priv3": "Du kannst dein Konto jederzeit in der App löschen.",
+   "footTag": "Plane deine China-Reise mit Lio.",
+   "companyName": "Guangzhou Chuangjing Technology Co., Ltd.",
+   "companyAddress": "Room 410A, Tower A, R&F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China",
+   "toolsName": "Reise-Tools",
+   "sr": {
+    "nav": "Geschäftsreisen in Guangzhou",
+    "entry": "Geschäftstermine in Guangzhou? Frag nach einer Begleitung auf Englisch und Chinesisch.",
+    "title": "Geschäftstermine in Guangzhou",
+    "lede": "Wenn du Lieferanten besuchst oder Geschäftspartner triffst, kannst du eine englisch-chinesische Begleitung anfragen. Unser Team liest jede Anfrage persönlich. Das Absenden bucht und kostet noch nichts.",
+    "rows": [
+     [
+      "Service",
+      "Englisch-chinesische Geschäftsbegleitung"
+     ],
+     [
+      "Stadt",
+      "Guangzhou"
+     ],
+     [
+      "Antwort",
+      "Wir antworten meist innerhalb von 1 Werktag (Pekinger Zeit) per E-Mail von hello@go2china.space."
+     ]
+    ],
+    "f": {
+     "name": "Wie dürfen wir dich nennen?",
+     "email": "E-Mail",
+     "date": "Datum",
+     "note": "Wobei brauchst du Hilfe?",
+     "optional": "optional",
+     "noteHint": "Beschreib kurz deinen Bedarf. Zeit und Ort bestätigen wir per E-Mail. Bitte keine Ausweisnummern oder Gesundheitsdaten eintragen.",
+     "consentBefore": "Ich habe die ",
+     "consentLink": "Datenschutzerklärung",
+     "consentAfter": " gelesen.",
+     "consents": [
+      {
+       "text": "Ich stimme zu, Datum, Ort und weitere Angaben für die Organisation der Begleitung bereitzustellen.",
+       "link": "Wie wir sie nutzen"
+      },
+      {
+       "text": "Ich stimme zu, dass die für den Einsatz nötigen Angaben mit der Begleitperson geteilt werden.",
+       "link": "Was die Begleitperson sieht"
+      },
+      {
+       "text": "Ich stimme zu, dass meine Angaben außerhalb Festlandchinas (Hongkong, China, und Vereinigte Staaten) verarbeitet werden.",
+       "link": "Wo Daten gespeichert werden"
+      }
+     ]
+    },
+    "submit": "Anfrage senden",
+    "sending": "Wird gesendet…",
+    "ok": "Danke, deine Anfrage ist eingegangen. Wir antworten meist innerhalb von 1 Werktag (Pekinger Zeit) von hello@go2china.space.",
+    "bad": "Bitte gib Namen, gültige E-Mail und Datum an und hake alle vier Kästchen an.",
+    "fail": "Die Anfrage konnte gerade nicht gesendet werden. Versuch es gleich noch einmal oder schreib an hello@go2china.space."
+   },
+   "menu": "Menü",
+   "tripNav": "Reiseideen",
+   "resume": "Chat fortsetzen",
+   "faq": {
+    "nav": "Hilfe",
+    "title": "Bevor du startest",
+    "accountQ": "Wie führe ich einen Chat aus der App im Browser fort?",
+    "accountA": "Melde dich im Browser bei deinem Go2China-Konto an, öffne App-Chats und wähle ein Gespräch. Neu bei Go2China? Registriere dich direkt im Web. Bitte nutze in dieser Vorschau fiktive Reisedaten.",
+    "planQ": "Speichert Lio Änderungen oder bucht Tickets automatisch für mich?",
+    "planA": "Prüfe Lios Vorschläge zuerst selbst. Änderungen werden erst nach deiner Bestätigung gespeichert. Lio bucht niemals automatisch Tickets.",
+    "appQ": "Brauche ich eine iPhone-Einladung für die Website?",
+    "appA": "Webzugang und iPhone-Einladungen sind getrennt. Melde dich an oder erstelle ein Konto für den Webzugang. Die iPhone-App kannst du unten anfragen."
+   },
+   "photoGuide": {
+    "intro": "Diese Fotos stammen von Wikimedia Commons. Über die Quellenlinks gelangst du zu den Originalen. Wir haben sie unter den unten genannten Lizenzen skaliert und als WebP konvertiert.",
+    "columns": [
+     "Bildgröße",
+     "Titel",
+     "Fotograf",
+     "Lizenz",
+     "Quelle"
+    ],
+    "original": "Original",
+    "rights": "Das G2C-Maskottchen und das Logo gehören der Guangzhou Chuangjing Technology Co., Ltd."
+   }
   }
  },
  "PLACES": [
@@ -2164,6 +2430,10 @@ window.G2C = {
    "ko": [
     "자금성",
     "베이징"
+   ],
+   "de": [
+    "Verbotene Stadt",
+    "Peking"
    ]
   },
   {
@@ -2199,6 +2469,10 @@ window.G2C = {
    "ko": [
     "리강",
     "구이린"
+   ],
+   "de": [
+    "Li-Fluss",
+    "Guilin"
    ]
   },
   {
@@ -2234,6 +2508,10 @@ window.G2C = {
    "ko": [
     "와이탄",
     "상하이"
+   ],
+   "de": [
+    "The Bund",
+    "Shanghai"
    ]
   },
   {
@@ -2269,6 +2547,10 @@ window.G2C = {
    "ko": [
     "병마용",
     "시안"
+   ],
+   "de": [
+    "Terrakotta-Armee",
+    "Xi’an"
    ]
   },
   {
@@ -2304,6 +2586,10 @@ window.G2C = {
    "ko": [
     "장자제",
     "후난"
+   ],
+   "de": [
+    "Zhangjiajie",
+    "Hunan"
    ]
   },
   {
@@ -2339,6 +2625,10 @@ window.G2C = {
    "ko": [
     "서호",
     "항저우"
+   ],
+   "de": [
+    "Westsee",
+    "Hangzhou"
    ]
   },
   {
@@ -2374,6 +2664,10 @@ window.G2C = {
    "ko": [
     "자이언트 판다",
     "청두"
+   ],
+   "de": [
+    "Große Pandas",
+    "Chengdu"
    ]
   },
   {
@@ -2409,6 +2703,10 @@ window.G2C = {
    "ko": [
     "빅토리아 하버",
     "홍콩"
+   ],
+   "de": [
+    "Victoria Harbour",
+    "Hongkong"
    ]
   },
   {
@@ -2444,6 +2742,10 @@ window.G2C = {
    "ko": [
     "천단",
     "베이징"
+   ],
+   "de": [
+    "Himmelstempel",
+    "Peking"
    ]
   },
   {
@@ -2479,6 +2781,10 @@ window.G2C = {
    "ko": [
     "주자이거우",
     "쓰촨"
+   ],
+   "de": [
+    "Jiuzhaigou",
+    "Sichuan"
    ]
   },
   {
@@ -2514,6 +2820,10 @@ window.G2C = {
    "ko": [
     "딤섬",
     "광저우"
+   ],
+   "de": [
+    "Dim Sum",
+    "Guangzhou"
    ]
   },
   {
@@ -2549,6 +2859,10 @@ window.G2C = {
    "ko": [
     "포탈라궁",
     "라싸"
+   ],
+   "de": [
+    "Potala-Palast",
+    "Lhasa"
    ]
   },
   {
@@ -2584,6 +2898,10 @@ window.G2C = {
    "ko": [
     "쑤저우 고전 정원",
     "쑤저우"
+   ],
+   "de": [
+    "Klassische Gärten",
+    "Suzhou"
    ]
   },
   {
@@ -2619,6 +2937,10 @@ window.G2C = {
    "ko": [
     "충칭 야경",
     "충칭"
+   ],
+   "de": [
+    "Chongqing bei Nacht",
+    "Chongqing"
    ]
   },
   {
@@ -2654,6 +2976,10 @@ window.G2C = {
    "ko": [
     "룽지 계단식 논",
     "광시"
+   ],
+   "de": [
+    "Longji-Reisterrassen",
+    "Guangxi"
    ]
   },
   {
@@ -2689,6 +3015,10 @@ window.G2C = {
    "ko": [
     "시안 성벽",
     "시안"
+   ],
+   "de": [
+    "Stadtmauer",
+    "Xi’an"
    ]
   },
   {
@@ -2724,6 +3054,10 @@ window.G2C = {
    "ko": [
     "하얼빈 빙설대세계",
     "하얼빈"
+   ],
+   "de": [
+    "Eis- und Schneewelt",
+    "Harbin"
    ]
   },
   {
@@ -2759,6 +3093,10 @@ window.G2C = {
    "ko": [
     "이화원",
     "베이징"
+   ],
+   "de": [
+    "Sommerpalast",
+    "Peking"
    ]
   },
   {
@@ -2794,6 +3132,10 @@ window.G2C = {
    "ko": [
     "훠궈",
     "쓰촨"
+   ],
+   "de": [
+    "Feuertopf (Hotpot)",
+    "Sichuan"
    ]
   },
   {
@@ -2829,6 +3171,10 @@ window.G2C = {
    "ko": [
     "러산 대불",
     "쓰촨"
+   ],
+   "de": [
+    "Großer Buddha von Leshan",
+    "Sichuan"
    ]
   },
   {
@@ -2864,6 +3210,10 @@ window.G2C = {
    "ko": [
     "핑야오 고성",
     "산시"
+   ],
+   "de": [
+    "Altstadt Pingyao",
+    "Shanxi"
    ]
   },
   {
@@ -2899,6 +3249,10 @@ window.G2C = {
    "ko": [
     "양숴",
     "광시"
+   ],
+   "de": [
+    "Yangshuo",
+    "Guangxi"
    ]
   },
   {
@@ -2934,6 +3288,10 @@ window.G2C = {
    "ko": [
     "광저우 타워",
     "광저우"
+   ],
+   "de": [
+    "Canton Tower",
+    "Guangzhou"
    ]
   },
   {
@@ -2969,6 +3327,10 @@ window.G2C = {
    "ko": [
     "황산",
     "안후이"
+   ],
+   "de": [
+    "Huangshan-Gebirge",
+    "Anhui"
    ]
   },
   {
@@ -3004,6 +3366,10 @@ window.G2C = {
    "ko": [
     "예원",
     "상하이"
+   ],
+   "de": [
+    "Yu-Garten",
+    "Shanghai"
    ]
   },
   {
@@ -3039,6 +3405,10 @@ window.G2C = {
    "ko": [
     "장예 단샤",
     "간쑤"
+   ],
+   "de": [
+    "Zhangye Danxia",
+    "Gansu"
    ]
   },
   {
@@ -3074,6 +3444,10 @@ window.G2C = {
    "ko": [
     "리장",
     "윈난"
+   ],
+   "de": [
+    "Lijiang",
+    "Yunnan"
    ]
   },
   {
@@ -3109,6 +3483,10 @@ window.G2C = {
    "ko": [
     "고속열차",
     "중국 전역"
+   ],
+   "de": [
+    "Hochgeschwindigkeitszug",
+    "Ganz China"
    ]
   },
   {
@@ -3144,6 +3522,10 @@ window.G2C = {
    "ko": [
     "펑황 고성",
     "후난"
+   ],
+   "de": [
+    "Altstadt Fenghuang",
+    "Hunan"
    ]
   },
   {
@@ -3179,6 +3561,10 @@ window.G2C = {
    "ko": [
     "룽징 차밭",
     "항저우"
+   ],
+   "de": [
+    "Longjing-Teefelder",
+    "Hangzhou"
    ]
   },
   {
@@ -3214,6 +3600,10 @@ window.G2C = {
    "ko": [
     "세나도 광장",
     "마카오"
+   ],
+   "de": [
+    "Senado-Platz",
+    "Macau"
    ]
   },
   {
@@ -3249,6 +3639,10 @@ window.G2C = {
    "ko": [
     "호도협",
     "윈난"
+   ],
+   "de": [
+    "Tigersprung-Schlucht",
+    "Yunnan"
    ]
   },
   {
@@ -3284,6 +3678,10 @@ window.G2C = {
    "ko": [
     "카슈가르 고성",
     "신장"
+   ],
+   "de": [
+    "Altstadt Kaschgar",
+    "Xinjiang"
    ]
   },
   {
@@ -3319,6 +3717,10 @@ window.G2C = {
    "ko": [
     "후퉁",
     "베이징"
+   ],
+   "de": [
+    "Hutongs",
+    "Peking"
    ]
   },
   {
@@ -3354,6 +3756,10 @@ window.G2C = {
    "ko": [
     "붉은 등불",
     "춘절"
+   ],
+   "de": [
+    "Rote Laternen",
+    "Chinesisches Neujahr"
    ]
   }
  ]

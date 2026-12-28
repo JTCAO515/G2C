@@ -679,7 +679,7 @@ enum LioTripPlanEUpgradeGuard {
     }
 }
 
-// MARK: - 7-Language Copy (Verified 0 Banned Terms)
+// MARK: - 8-Language Copy (Verified 0 Banned Terms)
 
 enum LioTripPlanEPassCopy {
     static func hotelVoucherChip(_ language: LioLanguage) -> String {
@@ -691,7 +691,8 @@ enum LioTripPlanEPassCopy {
             ja: "ホテル控え",
             ru: "Отель",
             es: "Hotel",
-            ko: "호텔 확인서"
+            ko: "호텔 확인서",
+            de: "Hotelpass"
         )
     }
 
@@ -704,7 +705,8 @@ enum LioTripPlanEPassCopy {
             ja: "チケット",
             ru: "Билет",
             es: "Entrada",
-            ko: "입장권"
+            ko: "입장권",
+            de: "Ticket"
         )
     }
 
@@ -717,7 +719,8 @@ enum LioTripPlanEPassCopy {
             ja: "便・列車",
             ru: "Рейс",
             es: "Transporte",
-            ko: "교통편"
+            ko: "교통편",
+            de: "Fahrt"
         )
     }
 
@@ -730,7 +733,8 @@ enum LioTripPlanEPassCopy {
             ja: "運転手へ",
             ru: "Водителю",
             es: "Conductor",
-            ko: "기사님 카드"
+            ko: "기사님 카드",
+            de: "Für Fahrer"
         )
     }
 
@@ -743,7 +747,8 @@ enum LioTripPlanEPassCopy {
             ja: "ご本人確認用",
             ru: "Только для вас",
             es: "Solo para ti",
-            ko: "본인 확인용"
+            ko: "본인 확인용",
+            de: "Nur für dich"
         )
     }
 
@@ -756,7 +761,8 @@ enum LioTripPlanEPassCopy {
             ja: "運転手に見せる（住所のみ）",
             ru: "Показать водителю (только адрес)",
             es: "Mostrar al conductor (solo dirección)",
-            ko: "기사님께 보여주기 (주소만)"
+            ko: "기사님께 보여주기 (주소만)",
+            de: "Dem Taxifahrer zeigen (nur Adresse)"
         )
     }
 
@@ -769,7 +775,8 @@ enum LioTripPlanEPassCopy {
             ja: "運転手カードにはパスポート・電話・予約番号・部屋番号・個人メモは表示されません。",
             ru: "Карточка для водителя скрывает паспорт, телефон, коды брони, номер комнаты и личные заметки.",
             es: "La tarjeta para conductor oculta pasaporte, teléfono, códigos, habitación y notas personales.",
-            ko: "기사님 카드에는 여권, 전화번호, 예약 코드, 객실 번호, 개인 메모가 표시되지 않습니다."
+            ko: "기사님 카드에는 여권, 전화번호, 예약 코드, 객실 번호, 개인 메모가 표시되지 않습니다.",
+            de: "Fahrerkarten blenden Reisepass, Telefon, Buchungscodes, Zimmernummer und persönliche Notizen aus."
         )
     }
 
@@ -782,7 +789,8 @@ enum LioTripPlanEPassCopy {
             ja: "部屋番号 \(room)",
             ru: "Номер \(room)",
             es: "Habitación \(room)",
-            ko: "객실 \(room)"
+            ko: "객실 \(room)",
+            de: "Zimmer \(room)"
         )
     }
 
@@ -795,7 +803,8 @@ enum LioTripPlanEPassCopy {
             ja: "全日程を見る",
             ru: "Смотреть весь план",
             es: "Ver plan completo",
-            ko: "전체 일정 보기"
+            ko: "전체 일정 보기",
+            de: "Gesamtplan ansehen"
         )
     }
 
@@ -808,7 +817,8 @@ enum LioTripPlanEPassCopy {
             ja: "過去の旅行",
             ru: "Прошлая поездка",
             es: "Viaje anterior",
-            ko: "지난 여행"
+            ko: "지난 여행",
+            de: "Vergangene Reise"
         )
     }
 
@@ -821,7 +831,8 @@ enum LioTripPlanEPassCopy {
             ja: "終了済み・閲覧専用",
             ru: "Завершено · Только просмотр",
             es: "Finalizado · Solo vista",
-            ko: "종료됨 · 보기 전용"
+            ko: "종료됨 · 보기 전용",
+            de: "Beendet · Nur Ansicht"
         )
     }
 
@@ -834,7 +845,8 @@ enum LioTripPlanEPassCopy {
             ja: "この終了済み旅行を開けませんでした。",
             ru: "Не удалось открыть эту завершённую поездку.",
             es: "No se pudo cargar este viaje finalizado.",
-            ko: "종료된 여행 기록을 불러올 수 없습니다."
+            ko: "종료된 여행 기록을 불러올 수 없습니다.",
+            de: "Dieser Rückblick konnte nicht geladen werden."
         )
     }
 
@@ -847,7 +859,8 @@ enum LioTripPlanEPassCopy {
             ja: "前の旅行の終了処理中です。タップして状態を確認してください。",
             ru: "Предыдущая поездка ещё завершается. Нажмите для проверки.",
             es: "Finalizando el viaje anterior. Toca para comprobar.",
-            ko: "이전 여행 종료를 마무리 중입니다. 탭하여 상태를 확인하세요."
+            ko: "이전 여행 종료를 마무리 중입니다. 탭하여 상태를 확인하세요.",
+            de: "Die vorherige Reise wird noch abgeschlossen. Tippen zum Prüfen."
         )
     }
 
@@ -860,7 +873,8 @@ enum LioTripPlanEPassCopy {
             ja: "運転手カードを表示できません",
             ru: "Карточка для водителя недоступна",
             es: "Tarjeta para conductor no disponible",
-            ko: "기사님 카드를 표시할 수 없습니다"
+            ko: "기사님 카드를 표시할 수 없습니다",
+            de: "Fahrerkarte nicht verfügbar"
         )
     }
 
@@ -873,7 +887,8 @@ enum LioTripPlanEPassCopy {
             ja: "安全に表示できる公開地名・住所がありません。個人情報は引き続き非表示です。",
             ru: "Нет публичного названия или адреса для безопасного показа. Личные данные скрыты.",
             es: "No hay un lugar o dirección pública segura para mostrar. Tus datos privados siguen ocultos.",
-            ko: "안전하게 보여줄 공개 장소명이나 주소가 없습니다. 개인정보는 계속 숨겨집니다."
+            ko: "안전하게 보여줄 공개 장소명이나 주소가 없습니다. 개인정보는 계속 숨겨집니다.",
+            de: "Kein öffentlicher Ortsname oder Straßenname zum sicheren Zeigen vorhanden. Private Angaben bleiben verborgen."
         )
     }
 
@@ -886,7 +901,8 @@ enum LioTripPlanEPassCopy {
             ja: "閉じる",
             ru: "Закрыть",
             es: "Cerrar",
-            ko: "닫기"
+            ko: "닫기",
+            de: "Schließen"
         )
     }
 }
@@ -1117,7 +1133,17 @@ struct LioHistoricalJourneySheet: View {
                         }
                         if !snapshot.wishes.isEmpty {
                             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                                Text(language.text("Want to go", "想去"))
+                                Text(LioTripLocaleCopy.pick(
+                                    language,
+                                    en: "Want to go",
+                                    zh: "想去",
+                                    fr: "Envies",
+                                    ja: "行きたい場所",
+                                    ru: "Хочу посетить",
+                                    es: "Quiero ir",
+                                    ko: "가고 싶은 곳",
+                                    de: "Möchte ich hin"
+                                ))
                                     .font(.headline)
                                     .foregroundStyle(LioTheme.ink)
                                 ForEach(snapshot.wishes, id: \.wishID) { wish in

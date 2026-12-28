@@ -25,8 +25,8 @@ import UserNotifications
 
     // MARK: - 1. 7-Language Exhaustive Localization & Zero Raw City Codes / Hardcoded English (Case #27, P1-2)
 
-    @Test func allSevenLanguagesCoverFocusBarDisambiguationOptionsCityCodesArchiveShowCardAndEmergency() throws {
-        #expect(LioLanguage.allCases.count == 7)
+    @Test func allEightLanguagesCoverFocusBarDisambiguationOptionsCityCodesArchiveShowCardAndEmergency() throws {
+        #expect(LioLanguage.allCases.count == 8)
 
         let controller = LioV4FocusController(deviceAlias: "ios", accountScope: "acct:u", initialMemoryEpoch: 1)
         let previewFrame = try controller.focusPreviewCity(

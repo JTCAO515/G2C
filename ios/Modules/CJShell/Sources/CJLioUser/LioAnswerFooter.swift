@@ -24,7 +24,8 @@ enum LioAIDisclosureFeature {
         case .japanese: "AI が生成した内容のため誤りがある可能性があります。重要な情報はご自身で確かめてください。"
         case .russian: "Ответ создан ИИ и может содержать ошибки. Проверяйте важную информацию."
         case .spanish: "Generado por IA y puede contener errores. Comprueba cualquier dato importante."
-        case .korean: "AI가 생성한 내용으로 오류가 있을 수 있습니다. 중요한 정보는 직접 다시 확인해 주세요."
+        case .korean: "AI가 생성한 내용이라 오류가 있을 수 있어요. 중요한 정보는 직접 다시 확인해 주세요."
+        case .german: "Von KI erstellt und möglicherweise fehlerhaft. Wichtige Angaben bitte selbst prüfen."
         }
     }
 }
@@ -67,6 +68,7 @@ enum LioAnswerFeedbackFeature {
         case .russian: "Этот ответ не помог."
         case .spanish: "Esta respuesta no me ayudó."
         case .korean: "이 답변은 도움이 되지 않았어요."
+        case .german: "Diese Antwort hat nicht geholfen."
         }
     }
 
@@ -98,6 +100,7 @@ enum LioAnswerFeedbackFeature {
             case .russian: "Не помогло"
             case .spanish: "No fue útil"
             case .korean: "도움 안 됨"
+            case .german: "Nicht hilfreich"
             }
         }
         static func thanks(_ language: LioLanguage) -> String {
@@ -108,7 +111,8 @@ enum LioAnswerFeedbackFeature {
             case .japanese: "受け取りました。ありがとうございます。"
             case .russian: "Спасибо, мы получили отзыв."
             case .spanish: "Gracias, lo hemos recibido."
-            case .korean: "잘 받았습니다. 감사합니다."
+            case .korean: "잘 받았어요. 감사해요."
+            case .german: "Danke, wir haben es erhalten."
             }
         }
         static func addDetails(_ language: LioLanguage) -> String {
@@ -120,6 +124,7 @@ enum LioAnswerFeedbackFeature {
             case .russian: "Добавить детали"
             case .spanish: "Añadir detalles"
             case .korean: "상세 내용 추가"
+            case .german: "Details ergänzen"
             }
         }
         static func detailsPrompt(_ language: LioLanguage) -> String {
@@ -131,6 +136,7 @@ enum LioAnswerFeedbackFeature {
             case .russian: "Что пошло не так? Не указывайте личные данные."
             case .spanish: "¿Qué salió mal? No incluyas datos personales."
             case .korean: "무엇이 잘못됐나요? 개인정보는 입력하지 마세요."
+            case .german: "Was hat nicht gestimmt? Bitte keine persönlichen Angaben eintragen."
             }
         }
         static func notSent(_ language: LioLanguage) -> String {
@@ -138,10 +144,11 @@ enum LioAnswerFeedbackFeature {
             case .english: "Not sent. Tap to try again."
             case .chinese: "没发出去，点此重试。"
             case .french: "Non envoyé. Touchez pour réessayer."
-            case .japanese: "送信できませんでした。タップしてやり直す。"
+            case .japanese: "送信できませんでした。タップしてやり直してください。"
             case .russian: "Не отправлено. Нажмите, чтобы повторить."
             case .spanish: "No enviado. Toca para reintentar."
-            case .korean: "전송되지 않았습니다. 탭하여 다시 시도하세요."
+            case .korean: "전송되지 않았어요. 탭해서 다시 시도해 주세요."
+            case .german: "Nicht gesendet. Zum erneuten Versuch tippen."
             }
         }
         static func full(_ language: LioLanguage) -> String {
@@ -152,7 +159,8 @@ enum LioAnswerFeedbackFeature {
             case .japanese: "現在フィードバックを受け付けられません。"
             case .russian: "Лимит отзывов временно заполнен."
             case .spanish: "Por ahora no se pueden enviar más comentarios."
-            case .korean: "현재 의견을 더 받을 수 없습니다."
+            case .korean: "현재는 의견을 더 받을 수 없어요."
+            case .german: "Das Feedback-Limit ist derzeit erreicht."
             }
         }
         static func confirmTitle(_ language: LioLanguage) -> String {
@@ -164,6 +172,7 @@ enum LioAnswerFeedbackFeature {
             case .russian: "Отправить этот отзыв?"
             case .spanish: "¿Enviar este comentario?"
             case .korean: "이 의견을 보낼까요?"
+            case .german: "Dieses Feedback senden?"
             }
         }
         static func confirmAgree(_ language: LioLanguage) -> String {
@@ -175,6 +184,7 @@ enum LioAnswerFeedbackFeature {
             case .russian: "Согласиться и отправить"
             case .spanish: "Aceptar y enviar"
             case .korean: "동의하고 보내기"
+            case .german: "Zustimmen und senden"
             }
         }
         static func confirmDecline(_ language: LioLanguage) -> String {
@@ -186,6 +196,7 @@ enum LioAnswerFeedbackFeature {
             case .russian: "Не отправлять"
             case .spanish: "No enviar"
             case .korean: "보내지 않기"
+            case .german: "Nicht senden"
             }
         }
         static func confirmMessage(_ language: LioLanguage) -> String {
@@ -196,7 +207,8 @@ enum LioAnswerFeedbackFeature {
             case .japanese: "「役に立たない」の報告、別で送った詳細、関連する質問 ID を、問題調査のためアカウントとともに香港に保存し、アカウント削除時に削除します。個人情報は記入しないでください。送らなくても Lio を続けられます。"
             case .russian: "Мы сохраним отметку «Не помогло», отдельные пояснения и ID вопроса вместе с вашим аккаунтом в Гонконге, чтобы разобраться с проблемой. Они удаляются при удалении аккаунта. Не указывайте личные данные. Пользоваться Lio можно и без отправки отзыва."
             case .spanish: "Guardaremos tu aviso «No fue útil», los detalles que envíes aparte y el ID de la pregunta con tu cuenta en Hong Kong para investigar el problema. Se eliminan cuando borras tu cuenta. No incluyas datos personales. Puedes seguir usando Lio sin enviar comentarios."
-            case .korean: "문제 확인을 위해 ‘도움 안 됨’ 신고, 별도로 보낸 상세 내용, 관련 질문 ID를 계정과 함께 홍콩에 저장하며 계정 삭제 시 함께 삭제합니다. 개인정보는 입력하지 마세요. 의견을 보내지 않아도 Lio를 계속 사용할 수 있습니다."
+            case .korean: "문제 확인을 위해 ‘도움 안 됨’ 신고, 별도로 보낸 상세 내용, 관련 질문 ID를 계정과 함께 홍콩에 저장하며 계정 삭제 시 함께 삭제해요. 개인정보는 입력하지 마세요. 의견을 보내지 않아도 Lio를 계속 사용할 수 있어요."
+            case .german: "Wir speichern deine Meldung „Nicht hilfreich“, separat gesendete Details und die zugehörige Frage-ID mit deinem Konto in Hongkong, um das Problem zu prüfen. Beim Löschen deines Kontos werden sie entfernt. Bitte gib keine persönlichen Daten an. Du kannst Lio auch ohne Feedback weiter nutzen."
             }
         }
         static func reviewPending(_ language: LioLanguage) -> String {
@@ -208,6 +220,7 @@ enum LioAnswerFeedbackFeature {
             case .russian: "Проверить неотправленные отзывы"
             case .spanish: "Revisar comentarios pendientes"
             case .korean: "보류 중인 의견 확인"
+            case .german: "Ausstehendes Feedback prüfen"
             }
         }
         static func pendingIntro(_ language: LioLanguage) -> String {
@@ -218,7 +231,8 @@ enum LioAnswerFeedbackFeature {
             case .japanese: "下のフィードバック内容を確認してください。同意すると届いているか調べ、届いていない場合だけこの 1 件を再送します。"
             case .russian: "Проверьте текст отзыва ниже. С вашего согласия мы посмотрим, дошёл ли он, и отправим повторно только эту запись, если она не получена."
             case .spanish: "Revisa el comentario de abajo. Si aceptas, comprobaremos si llegó y solo reenviaremos esa entrada si no se recibió."
-            case .korean: "아래 의견 내용을 확인해 주세요. 동의하시면 도착 여부를 확인한 뒤, 받지 못한 경우에만 선택한 항목을 다시 보냅니다."
+            case .korean: "아래 의견 내용을 확인해 주세요. 동의하시면 도착 여부를 확인한 뒤, 받지 못한 경우에만 선택한 항목을 다시 보내요."
+            case .german: "Prüfe dein Feedback unten. Mit deiner Zustimmung schauen wir nach, ob es angekommen ist, und senden nur diesen Eintrag erneut, falls er nicht eingegangen ist."
             }
         }
         static func pendingUnconfirmed(_ language: LioLanguage) -> String {
@@ -229,7 +243,8 @@ enum LioAnswerFeedbackFeature {
             case .japanese: "届いたか確かめられませんでした。内容を見てからもう一度試してください。"
             case .russian: "Не удалось подтвердить получение. Проверьте этот отзыв перед повторной попыткой."
             case .spanish: "No pudimos confirmar que llegara. Revisa este comentario antes de reintentarlo."
-            case .korean: "전달 여부를 확인하지 못했습니다. 다시 시도하기 전에 이 의견을 확인해 주세요."
+            case .korean: "전달 여부를 확인하지 못했어요. 다시 시도하기 전에 이 의견을 확인해 주세요."
+            case .german: "Wir konnten den Eingang nicht bestätigen. Prüfe dieses Feedback vor dem nächsten Versuch."
             }
         }
         static func questionID(_ language: LioLanguage) -> String {
@@ -241,6 +256,7 @@ enum LioAnswerFeedbackFeature {
             case .russian: "ID вопроса"
             case .spanish: "ID de pregunta"
             case .korean: "질문 ID"
+            case .german: "Frage-ID"
             }
         }
         static func feedbackID(_ language: LioLanguage) -> String {
@@ -252,6 +268,7 @@ enum LioAnswerFeedbackFeature {
             case .russian: "ID отзыва"
             case .spanish: "ID de comentario"
             case .korean: "의견 ID"
+            case .german: "Feedback-ID"
             }
         }
         static func checkAndResend(_ language: LioLanguage) -> String {
@@ -263,6 +280,7 @@ enum LioAnswerFeedbackFeature {
             case .russian: "Проверить и отправить при необходимости"
             case .spanish: "Comprobar y reenviar si hace falta"
             case .korean: "확인 후 필요 시 다시 보내기"
+            case .german: "Prüfen und bei Bedarf erneut senden"
             }
         }
         static func cannotReadSaved(_ language: LioLanguage) -> String {
@@ -273,7 +291,8 @@ enum LioAnswerFeedbackFeature {
             case .japanese: "保存されたフィードバックを今開けません。"
             case .russian: "Сейчас не удаётся открыть сохранённые отзывы."
             case .spanish: "No se pueden abrir los comentarios guardados ahora."
-            case .korean: "지금은 저장된 의견을 열 수 없습니다."
+            case .korean: "지금은 저장된 의견을 열 수 없어요."
+            case .german: "Gespeichertes Feedback lässt sich gerade nicht öffnen."
             }
         }
         static func pendingTitle(_ language: LioLanguage) -> String {
@@ -285,6 +304,7 @@ enum LioAnswerFeedbackFeature {
             case .russian: "Отзывы в ожидании"
             case .spanish: "Comentarios pendientes"
             case .korean: "확인 대기 중인 의견"
+            case .german: "Ausstehendes Feedback"
             }
         }
         static func close(_ language: LioLanguage) -> String {
@@ -296,6 +316,7 @@ enum LioAnswerFeedbackFeature {
             case .russian: "Закрыть"
             case .spanish: "Cerrar"
             case .korean: "닫기"
+            case .german: "Schließen"
             }
         }
         static func cancel(_ language: LioLanguage) -> String {
@@ -307,6 +328,7 @@ enum LioAnswerFeedbackFeature {
             case .russian: "Отмена"
             case .spanish: "Cancelar"
             case .korean: "취소"
+            case .german: "Abbrechen"
             }
         }
         static func send(_ language: LioLanguage) -> String {
@@ -318,6 +340,7 @@ enum LioAnswerFeedbackFeature {
             case .russian: "Отправить"
             case .spanish: "Enviar"
             case .korean: "보내기"
+            case .german: "Senden"
             }
         }
     }

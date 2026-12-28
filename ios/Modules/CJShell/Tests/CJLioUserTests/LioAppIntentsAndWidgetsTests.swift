@@ -372,7 +372,8 @@ struct LioAppIntentsAndWidgetsTests {
             }
         }
         #expect(LioQuickActionCopy.currentSystemLanguage(preferredLanguages: ["ja-JP", "en-US"]) == .japanese)
-        #expect(LioQuickActionCopy.currentSystemLanguage(preferredLanguages: ["de-DE", "ko-KR"]) == .korean)
+        #expect(LioQuickActionCopy.currentSystemLanguage(preferredLanguages: ["de-DE", "ko-KR"]) == .german)
+        #expect(LioQuickActionCopy.currentSystemLanguage(preferredLanguages: ["pt-BR", "ko-KR"]) == .korean)
         #expect(LioQuickActionCopy.currentSystemLanguage(preferredLanguages: ["ar-SA"]) == .english)
     }
 

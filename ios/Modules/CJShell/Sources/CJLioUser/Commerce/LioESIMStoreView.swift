@@ -184,9 +184,21 @@ struct LioESIMStoreView: View {
 
     private var noQuotesBanner: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Label(language.text("Live quotes unavailable", "暂无实时报价"), systemImage: "clock.badge.exclamationmark")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(LioTheme.ink)
+            Label(
+                language.pick(
+                    en: "Live quotes unavailable",
+                    zh: "暂无实时报价",
+                    fr: "Tarifs en direct indisponibles",
+                    ja: "リアルタイム見積もりなし",
+                    ru: "Актуальные цены недоступны",
+                    es: "Tarifas en vivo no disponibles",
+                    ko: "실시간 요금 없음",
+                    de: "Live-Preise nicht verfügbar"
+                ),
+                systemImage: "clock.badge.exclamationmark"
+            )
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(LioTheme.ink)
             Text(LioESIMCopy.noLiveQuotesBody(language))
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
@@ -236,7 +248,16 @@ struct LioESIMStoreView: View {
 
             if checklist.canProceedToCheckout {
                 Label(
-                    language.text("Ready for eSIM installation.", "已通过基础兼容性自检。"),
+                    language.pick(
+                        en: "Ready for eSIM installation.",
+                        zh: "已通过基础兼容性自检。",
+                        fr: "Prêt pour l'installation de l'eSIM.",
+                        ja: "eSIMインストールの基本チェックが完了しました。",
+                        ru: "Устройство готово к установке eSIM.",
+                        es: "Listo para instalar la eSIM.",
+                        ko: "기본 eSIM 호환성 점검을 완료했습니다.",
+                        de: "Bereit für die eSIM-Installation."
+                    ),
                     systemImage: "checkmark.seal.fill"
                 )
                 .font(.footnote.weight(.semibold))
@@ -251,21 +272,30 @@ struct LioESIMStoreView: View {
                         declaredIncompatibility = .carrierLocked
                     }
                     if declaredIncompatibility != nil {
-                        Button(LioShowCardI18n.text(language, en: "My phone supports eSIM (hide fallback)", zh: "我的手机支持 eSIM（收起实体卡方案）", fr: "Mon téléphone supporte l'eSIM", ja: "eSIM対応端末です（閉じる）", ru: "Мой телефон поддерживает eSIM", es: "Mi móvil admite eSIM", ko: "내 기기는 eSIM을 지원합니다")) {
+                        Button(language.pick(
+                            en: "My phone supports eSIM (hide fallback)",
+                            zh: "我的手机支持 eSIM（收起实体卡方案）",
+                            fr: "Mon téléphone supporte l'eSIM",
+                            ja: "eSIM対応端末です（閉じる）",
+                            ru: "Мой телефон поддерживает eSIM",
+                            es: "Mi móvil admite eSIM",
+                            ko: "내 기기는 eSIM을 지원합니다",
+                            de: "Mein iPhone unterstützt eSIM (ausblenden)"
+                        )) {
                             declaredIncompatibility = nil
                         }
                     }
                 } label: {
                     Label(
-                        LioShowCardI18n.text(
-                            language,
+                        language.pick(
                             en: "Using a Mainland China (CH/A) or carrier-locked iPhone? See physical SIM & +86 options",
                             zh: "使用国行双卡（CH/A）或锁网机？查看机场实体卡与 +86 方案",
                             fr: "iPhone Chine continentale (CH/A) ou verrouillé ? Voir les options SIM physique & +86",
                             ja: "中国本土モデル（CH/A）やSIMロック端末ですか？物理SIM・+86案内を見る",
                             ru: "У вас iPhone из материкового Китая (CH/A) или с SIM-локом? Варианты с физической SIM и +86",
                             es: "¿Usas iPhone de China continental (CH/A) o bloqueado? Ver opciones SIM física y +86",
-                            ko: "중국 본토(CH/A) 또는 통신사 잠금 아이폰인가요? 물리 SIM·+86 대안 보기"
+                            ko: "중국 본토(CH/A) 또는 통신사 잠금 아이폰인가요? 물리 SIM·+86 대안 보기",
+                            de: "iPhone aus Festlandchina (CH/A) oder mit SIM-Lock? Physische SIM- & +86-Optionen ansehen"
                         ),
                         systemImage: "simcard.2"
                     )
@@ -327,7 +357,16 @@ struct LioESIMStoreView: View {
             .accessibilityIdentifier("lio.esim.coverage")
 
             Stepper(
-                language.text("Travel days · \(tripDays)", "旅行天数 · \(tripDays) 天"),
+                language.pick(
+                    en: "Travel days · \(tripDays)",
+                    zh: "旅行天数 · \(tripDays) 天",
+                    fr: "Jours de voyage · \(tripDays)",
+                    ja: "旅行日数 · \(tripDays)日",
+                    ru: "Дней поездки · \(LioVisaStayCopy.russianDays(tripDays))",
+                    es: "Días de viaje · \(tripDays)",
+                    ko: "여행 일수 · \(tripDays)일",
+                    de: "Reisetage · \(tripDays)"
+                ),
                 value: $tripDays,
                 in: 1...60
             )
@@ -351,22 +390,44 @@ struct LioESIMStoreView: View {
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
     }
 
+    private func localizedPlanDays(_ days: Int) -> String {
+        switch language {
+        case .english: days == 1 ? "1 day" : "\(days) days"
+        case .chinese: "\(days) 天"
+        case .french: days <= 1 ? "\(days) jour" : "\(days) jours"
+        case .japanese: "\(days)日間"
+        case .russian: LioVisaStayCopy.russianDays(days)
+        case .spanish: days == 1 ? "1 día" : "\(days) días"
+        case .korean: "\(days)일"
+        case .german: days == 1 ? "1 Tag" : "\(days) Tage"
+        }
+    }
+
     private var planCards: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             ForEach(matchingPlans) { plan in
                 let isRecommended = plan.id == recommendedID
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                     HStack(alignment: .firstTextBaseline) {
-                        Text(language.text("\(plan.days) days · \(plan.gigabytes) GB", "\(plan.days) 天 · \(plan.gigabytes) GB"))
+                        Text("\(localizedPlanDays(plan.days)) · \(plan.gigabytes) GB")
                             .font(.headline)
                         Spacer(minLength: 8)
                         Text(plan.formattedPriceUSD)
                             .font(.headline.monospacedDigit())
                     }
                     HStack(spacing: LioTheme.Spacing.xs) {
-                        Text(language.text("Supplier: \(plan.supplierName)", "供应商：\(plan.supplierName)"))
-                            .font(.caption)
-                            .foregroundStyle(LioTheme.inkSecondary)
+                        Text(language.pick(
+                            en: "Supplier: \(plan.supplierName)",
+                            zh: "供应商：\(plan.supplierName)",
+                            fr: "Fournisseur : \(plan.supplierName)",
+                            ja: "提供元：\(plan.supplierName)",
+                            ru: "Поставщик: \(plan.supplierName)",
+                            es: "Proveedor: \(plan.supplierName)",
+                            ko: "공급사: \(plan.supplierName)",
+                            de: "Anbieter: \(plan.supplierName)"
+                        ))
+                        .font(.caption)
+                        .foregroundStyle(LioTheme.inkSecondary)
                         if isUsingPreviewPlans {
                             Text(verbatim: LioCommercePreviewCopy.demoPlanBadge(language))
                                 .font(.caption2.weight(.semibold))
@@ -376,12 +437,21 @@ struct LioESIMStoreView: View {
                                 .background(LioTheme.surfaceSunken, in: Capsule())
                         }
                         if isRecommended {
-                            Text(language.text("Matches your trip", "按行程天数推荐"))
-                                .font(.caption2.weight(.semibold))
-                                .foregroundStyle(LioTheme.jade)
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 2)
-                                .background(LioTheme.surfaceSunken, in: Capsule())
+                            Text(language.pick(
+                                en: "Matches your trip",
+                                zh: "按行程天数推荐",
+                                fr: "Adapté à votre séjour",
+                                ja: "旅行日数におすすめ",
+                                ru: "Подходит под поездку",
+                                es: "Ideal para tu viaje",
+                                ko: "일정에 맞는 추천",
+                                de: "Passend zur Reisedauer"
+                            ))
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(LioTheme.jade)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 2)
+                            .background(LioTheme.surfaceSunken, in: Capsule())
                         }
                     }
                     if let region = plan.egressRegion, !region.isEmpty {
@@ -407,11 +477,35 @@ struct LioESIMStoreView: View {
                         Text(
                             checklist.canProceedToCheckout
                                 ? (isUsingPreviewPlans
-                                    ? language.text("Preview checkout (no charge)", "模拟下单预览（不扣款）")
-                                    : language.text("Continue to checkout", "继续下单"))
-                                : language.text(
-                                    "Confirm all 3 checks first (\(checklist.completedCount)/3)",
-                                    "请先完成 3 项购前确认（\(checklist.completedCount)/3）"
+                                    ? language.pick(
+                                        en: "Preview checkout (no charge)",
+                                        zh: "模拟下单预览（不扣款）",
+                                        fr: "Aperçu de commande (sans frais)",
+                                        ja: "購入プレビュー（課金なし）",
+                                        ru: "Предпросмотр заказа (без списания)",
+                                        es: "Vista previa del pago (sin cargo)",
+                                        ko: "결제 미리보기 (청구 없음)",
+                                        de: "Bestellvorschau (ohne Abbuchung)"
+                                    )
+                                    : language.pick(
+                                        en: "Continue to checkout",
+                                        zh: "继续下单",
+                                        fr: "Continuer vers le paiement",
+                                        ja: "購入手続きへ進む",
+                                        ru: "Перейти к оплате",
+                                        es: "Continuar al pago",
+                                        ko: "결제 계속하기",
+                                        de: "Weiter zur Kasse"
+                                    ))
+                                : language.pick(
+                                    en: "Confirm all 3 checks first (\(checklist.completedCount)/3)",
+                                    zh: "请先完成 3 项购前确认（\(checklist.completedCount)/3）",
+                                    fr: "Confirmez d'abord les 3 vérifications (\(checklist.completedCount)/3)",
+                                    ja: "先に3項目を確認してください（\(checklist.completedCount)/3）",
+                                    ru: "Сначала подтвердите все 3 пункта (\(checklist.completedCount)/3)",
+                                    es: "Confirma primero las 3 comprobaciones (\(checklist.completedCount)/3)",
+                                    ko: "먼저 3가지 항목을 모두 확인하세요 (\(checklist.completedCount)/3)",
+                                    de: "Zuerst alle 3 Prüfungen bestätigen (\(checklist.completedCount)/3)"
                                 )
                         )
                         .frame(maxWidth: .infinity)
@@ -434,9 +528,15 @@ struct LioESIMStoreView: View {
             Label(LioESIMCopy.installHeading(language), systemImage: "qrcode")
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
-            Text(language.text(
-                "Paste an LPA activation string (LPA:1$SM-DP+$Code) to launch Apple's one-tap installer, display an offline QR code, or copy parameters manually.",
-                "粘贴 LPA 激活串（LPA:1$SM-DP+$激活码），即可使用 iOS 17.4+ 一键安装、展示离线二维码或复制手工参数。"
+            Text(language.pick(
+                en: "Paste an LPA activation string (LPA:1$SM-DP+$Code) to launch Apple's one-tap installer, display an offline QR code, or copy parameters manually.",
+                zh: "粘贴 LPA 激活串（LPA:1$SM-DP+$激活码），即可使用 iOS 17.4+ 一键安装、展示离线二维码或复制手工参数。",
+                fr: "Collez une chaîne LPA (LPA:1$SM-DP+$Code) pour lancer l'installation Apple en un geste, afficher un QR hors ligne ou copier les paramètres.",
+                ja: "LPA文字列（LPA:1$SM-DP+$Code）を貼り付けると、iOS 17.4+ ワンタップ起動、オフラインQR表示、または手動コピーが使えます。",
+                ru: "Вставьте строку LPA (LPA:1$SM-DP+$Code), чтобы открыть установку Apple в одно касание, показать офлайн QR-код или скопировать параметры.",
+                es: "Pega una cadena LPA (LPA:1$SM-DP+$Code) para iniciar la instalación en un toque de Apple, mostrar el QR sin conexión o copiar los datos.",
+                ko: "LPA 문자열(LPA:1$SM-DP+$Code)을 붙여넣으면 iOS 17.4+ 원탭 설치, 오프라인 QR 표시 또는 수동 복사를 사용할 수 있습니다.",
+                de: "Füge eine LPA-Zeichenfolge (LPA:1$SM-DP+$Code) ein, um Apples Ein-Tipp-Installation zu starten, einen Offline-QR-Code anzuzeigen oder Daten manuell zu kopieren."
             ))
             .font(.caption)
             .foregroundStyle(LioTheme.inkSecondary)
@@ -471,7 +571,16 @@ struct LioESIMStoreView: View {
                         .padding(LioTheme.Spacing.sm)
                         .background(Color.white, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
                         .frame(maxWidth: .infinity, alignment: .center)
-                        .accessibilityLabel(language.text("Offline eSIM QR code", "离线 eSIM 二维码"))
+                        .accessibilityLabel(language.pick(
+                            en: "Offline eSIM QR code",
+                            zh: "离线 eSIM 二维码",
+                            fr: "Code QR eSIM hors ligne",
+                            ja: "オフラインeSIM QRコード",
+                            ru: "Офлайн QR-код eSIM",
+                            es: "Código QR eSIM sin conexión",
+                            ko: "오프라인 eSIM QR 코드",
+                            de: "Offline-eSIM-QR-Code"
+                        ))
                         .accessibilityIdentifier("lio.esim.qr")
                 }
 
@@ -479,18 +588,45 @@ struct LioESIMStoreView: View {
                     Text(LioESIMCopy.manualFallbackHeading(language))
                         .font(.subheadline.weight(.semibold))
                     copyRow(
-                        label: "SM-DP+ Address",
+                        label: language.pick(
+                            en: "SM-DP+ Address",
+                            zh: "SM-DP+ 地址",
+                            fr: "Adresse SM-DP+",
+                            ja: "SM-DP+ アドレス",
+                            ru: "Адрес SM-DP+",
+                            es: "Dirección SM-DP+",
+                            ko: "SM-DP+ 주소",
+                            de: "SM-DP+-Adresse"
+                        ),
                         value: payload.smdpAddress,
                         id: "smdp"
                     )
                     copyRow(
-                        label: language.text("Activation Code", "激活码"),
+                        label: language.pick(
+                            en: "Activation Code",
+                            zh: "激活码",
+                            fr: "Code d'activation",
+                            ja: "アクティベーションコード",
+                            ru: "Код активации",
+                            es: "Código de activación",
+                            ko: "활성화 코드",
+                            de: "Aktivierungscode"
+                        ),
                         value: payload.activationCode,
                         id: "activation"
                     )
                     if let confirmation = payload.confirmationCode {
                         copyRow(
-                            label: language.text("Confirmation Code", "确认码"),
+                            label: language.pick(
+                                en: "Confirmation Code",
+                                zh: "确认码",
+                                fr: "Code de confirmation",
+                                ja: "確認コード",
+                                ru: "Код подтверждения",
+                                es: "Código de confirmación",
+                                ko: "확인 코드",
+                                de: "Bestätigungscode"
+                            ),
                             value: confirmation,
                             id: "confirmation"
                         )
@@ -498,9 +634,15 @@ struct LioESIMStoreView: View {
                 }
             } else if !manualLPAInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                 Label(
-                    language.text(
-                        "Invalid format. Expected LPA:1$<SM-DP+ host>$<ActivationCode>.",
-                        "格式无效，应为 LPA:1$<SM-DP+ 域名>$<激活码>。"
+                    language.pick(
+                        en: "Invalid format. Expected LPA:1$<SM-DP+ host>$<ActivationCode>.",
+                        zh: "格式无效，应为 LPA:1$<SM-DP+ 域名>$<激活码>。",
+                        fr: "Format invalide. Attendu : LPA:1$<hôte SM-DP+>$<CodeActivation>.",
+                        ja: "形式が無効です。LPA:1$<SM-DP+ ホスト>$<アクティベーションコード> の形式で入力してください。",
+                        ru: "Неверный формат. Ожидается LPA:1$<хост SM-DP+>$<КодАктивации>.",
+                        es: "Formato no válido. Se espera LPA:1$<host SM-DP+>$<CódigoActivación>.",
+                        ko: "형식이 올바르지 않습니다. LPA:1$<SM-DP+ 호스트>$<활성화코드> 형식이어야 합니다.",
+                        de: "Ungültiges Format. Erwartet: LPA:1$<SM-DP+-Host>$<Aktivierungscode>."
                     ),
                     systemImage: "exclamationmark.triangle"
                 )
@@ -542,7 +684,9 @@ struct LioESIMStoreView: View {
                 copiedField = id
             } label: {
                 Label(
-                    copiedField == id ? language.text("Copied", "已复制") : language.text("Copy", "复制"),
+                    copiedField == id
+                        ? language.pick(en: "Copied", zh: "已复制", fr: "Copié", ja: "コピー済み", ru: "Скопировано", es: "Copiado", ko: "복사됨", de: "Kopiert")
+                        : language.pick(en: "Copy", zh: "复制", fr: "Copier", ja: "コピー", ru: "Копировать", es: "Copiar", ko: "복사", de: "Kopieren"),
                     systemImage: copiedField == id ? "checkmark" : "doc.on.doc"
                 )
                 .font(.caption.weight(.semibold))
@@ -558,9 +702,18 @@ struct LioESIMStoreView: View {
 
     private var guideCard: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            Text(language.text("Setup checklist", "安装与切换步骤"))
-                .font(.headline)
-                .accessibilityAddTraits(.isHeader)
+            Text(language.pick(
+                en: "Setup checklist",
+                zh: "安装与切换步骤",
+                fr: "Étapes d'installation",
+                ja: "設定チェックリスト",
+                ru: "Пошаговая настройка",
+                es: "Pasos de configuración",
+                ko: "설치 및 전환 단계",
+                de: "Einrichtungsschritte"
+            ))
+            .font(.headline)
+            .accessibilityAddTraits(.isHeader)
             ForEach(Array(LioESIMCopy.guideSteps(language).enumerated()), id: \.offset) { index, step in
                 if index > 0 { Rectangle().fill(LioTheme.hairline).frame(height: LioTheme.outlineWidth) }
                 HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
@@ -597,12 +750,21 @@ struct LioESIMStoreView: View {
 
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                         Label(
-                            language.text("Simulated order confirmed", "模拟下单确认（演示）"),
+                            language.pick(
+                                en: "Simulated order confirmed",
+                                zh: "模拟下单确认（演示）",
+                                fr: "Commande simulée confirmée",
+                                ja: "デモ注文が確定しました",
+                                ru: "Тестовый заказ подтверждён",
+                                es: "Pedido simulado confirmado",
+                                ko: "시뮬레이션 주문 완료",
+                                de: "Testbestellung bestätigt"
+                            ),
                             systemImage: "checkmark.seal.fill"
                         )
                         .font(.headline)
                         .foregroundStyle(LioTheme.jade)
-                        Text(verbatim: "\(plan.coverage.title(language)) · \(plan.days)d · \(plan.gigabytes) GB · \(plan.formattedPriceUSD)")
+                        Text(verbatim: "\(plan.coverage.title(language)) · \(localizedPlanDays(plan.days)) · \(plan.gigabytes) GB · \(plan.formattedPriceUSD)")
                             .font(.subheadline.monospacedDigit())
                         Text(verbatim: LioCommercePreviewCopy.simulatedNotice(language))
                             .font(.footnote)
@@ -614,8 +776,17 @@ struct LioESIMStoreView: View {
                     .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
 
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                        Text(language.text("Sample LPA QR & manual setup", "演示 LPA 二维码与手工参数"))
-                            .font(.headline)
+                        Text(language.pick(
+                            en: "Sample LPA QR & manual setup",
+                            zh: "演示 LPA 二维码与手工参数",
+                            fr: "Exemple de QR LPA et saisie manuelle",
+                            ja: "サンプルLPA QRと手動設定",
+                            ru: "Пример QR-кода LPA и ручной настройки",
+                            es: "QR LPA de muestra y ajuste manual",
+                            ko: "샘플 LPA QR 및 수동 설정",
+                            de: "Beispiel-LPA-QR & manuelle Einrichtung"
+                        ))
+                        .font(.headline)
                         if let demoQR {
                             Image(uiImage: demoQR)
                                 .interpolation(.none)
@@ -625,13 +796,44 @@ struct LioESIMStoreView: View {
                                 .padding(LioTheme.Spacing.sm)
                                 .background(Color.white, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
                                 .frame(maxWidth: .infinity, alignment: .center)
-                                .accessibilityLabel(language.text("Sample preview eSIM QR code", "演示预览 eSIM 二维码"))
+                                .accessibilityLabel(language.pick(
+                                    en: "Sample preview eSIM QR code",
+                                    zh: "演示预览 eSIM 二维码",
+                                    fr: "Exemple de code QR eSIM",
+                                    ja: "デモ用eSIM QRコード",
+                                    ru: "Тестовый QR-код eSIM",
+                                    es: "Código QR eSIM de muestra",
+                                    ko: "샘플 eSIM QR 코드",
+                                    de: "Beispiel-eSIM-QR-Code"
+                                ))
                                 .accessibilityIdentifier("lio.esim.preview-sheet.qr")
                         }
                         if let demoParsed {
-                            copyRow(label: "SM-DP+ Address", value: demoParsed.smdpAddress, id: "preview-smdp")
                             copyRow(
-                                label: language.text("Activation Code", "激活码"),
+                                label: language.pick(
+                                    en: "SM-DP+ Address",
+                                    zh: "SM-DP+ 地址",
+                                    fr: "Adresse SM-DP+",
+                                    ja: "SM-DP+ アドレス",
+                                    ru: "Адрес SM-DP+",
+                                    es: "Dirección SM-DP+",
+                                    ko: "SM-DP+ 주소",
+                                    de: "SM-DP+-Adresse"
+                                ),
+                                value: demoParsed.smdpAddress,
+                                id: "preview-smdp"
+                            )
+                            copyRow(
+                                label: language.pick(
+                                    en: "Activation Code",
+                                    zh: "激活码",
+                                    fr: "Code d'activation",
+                                    ja: "アクティベーションコード",
+                                    ru: "Код активации",
+                                    es: "Código de activación",
+                                    ko: "활성화 코드",
+                                    de: "Aktivierungscode"
+                                ),
                                 value: demoParsed.activationCode,
                                 id: "preview-activation"
                             )
@@ -641,7 +843,16 @@ struct LioESIMStoreView: View {
                             previewOrderPlan = nil
                         } label: {
                             Label(
-                                language.text("Load sample LPA into install helper", "填入安装工具预览"),
+                                language.pick(
+                                    en: "Load sample LPA into install helper",
+                                    zh: "填入安装工具预览",
+                                    fr: "Charger l'exemple LPA dans l'assistant",
+                                    ja: "サンプルLPAを補助ツールに読み込む",
+                                    ru: "Подставить пример LPA в помощник",
+                                    es: "Cargar LPA de muestra en el asistente",
+                                    ko: "설치 도우미에 샘플 LPA 불러오기",
+                                    de: "Beispiel-LPA in Installationshilfe laden"
+                                ),
                                 systemImage: "arrow.down.doc"
                             )
                             .frame(maxWidth: .infinity)
@@ -657,11 +868,29 @@ struct LioESIMStoreView: View {
             .foregroundStyle(LioTheme.ink)
             .tint(LioTheme.vermilion)
             .lioPageCanvas()
-            .navigationTitle(language.text("Preview checkout", "模拟下单预览"))
+            .navigationTitle(language.pick(
+                en: "Preview checkout",
+                zh: "模拟下单预览",
+                fr: "Aperçu de commande",
+                ja: "購入プレビュー",
+                ru: "Предпросмотр заказа",
+                es: "Vista previa del pago",
+                ko: "결제 미리보기",
+                de: "Bestellvorschau"
+            ))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(language.text("Close", "关闭")) { previewOrderPlan = nil }
+                    Button(language.pick(
+                        en: "Close",
+                        zh: "关闭",
+                        fr: "Fermer",
+                        ja: "閉じる",
+                        ru: "Закрыть",
+                        es: "Cerrar",
+                        ko: "닫기",
+                        de: "Schließen"
+                    )) { previewOrderPlan = nil }
                         .frame(minHeight: 44)
                 }
             }

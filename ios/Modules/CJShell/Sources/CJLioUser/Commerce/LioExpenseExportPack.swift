@@ -89,13 +89,13 @@ public enum LioExpensePaymentRail: String, CaseIterable, Identifiable, Codable, 
     func label(_ l: LioLanguage) -> String {
         switch self {
         case .alipayForeignCard:
-            LioShowCardI18n.text(l, en: "Alipay (Foreign Card)", zh: "支付宝（外卡）", fr: "Alipay (Carte étrangère)", ja: "Alipay（海外カード）", ru: "Alipay (иностр. карта)", es: "Alipay (Tarjeta extranjera)", ko: "알리페이 (해외카드)")
+            l.pick(en: "Alipay (Foreign Card)", zh: "支付宝（外卡）", fr: "Alipay (Carte étrangère)", ja: "Alipay（海外カード）", ru: "Alipay (иностр. карта)", es: "Alipay (Tarjeta extranjera)", ko: "알리페이 (해외카드)", de: "Alipay (Auslandskarte)")
         case .wechatForeignCard:
-            LioShowCardI18n.text(l, en: "WeChat Pay (Foreign Card)", zh: "微信支付（外卡）", fr: "WeChat Pay (Carte étrangère)", ja: "WeChat Pay（海外カード）", ru: "WeChat Pay (иностр. карта)", es: "WeChat Pay (Tarjeta extranjera)", ko: "위챗페이 (해외카드)")
+            l.pick(en: "WeChat Pay (Foreign Card)", zh: "微信支付（外卡）", fr: "WeChat Pay (Carte étrangère)", ja: "WeChat Pay（海外カード）", ru: "WeChat Pay (иностр. карта)", es: "WeChat Pay (Tarjeta extranjera)", ko: "위챗페이 (해외카드)", de: "WeChat Pay (Auslandskarte)")
         case .hotelOrAirDirect:
-            LioShowCardI18n.text(l, en: "Direct Card", zh: "实体外卡直刷", fr: "Carte directe", ja: "カード直接決済", ru: "Прямая оплата картой", es: "Tarjeta directa", ko: "카드 직접 결제")
+            l.pick(en: "Direct Card", zh: "实体外卡直刷", fr: "Carte directe", ja: "カード直接決済", ru: "Прямая оплата картой", es: "Tarjeta directa", ko: "카드 직접 결제", de: "Direkte Kartenzahlung")
         case .rmbCash:
-            LioShowCardI18n.text(l, en: "RMB Cash", zh: "人民币现金", fr: "Espèces RMB", ja: "人民元現金", ru: "Наличные юани", es: "Efectivo RMB", ko: "위안화 현금")
+            l.pick(en: "RMB Cash", zh: "人民币现金", fr: "Espèces RMB", ja: "人民元現金", ru: "Наличные юани", es: "Efectivo RMB", ko: "위안화 현금", de: "RMB-Bargeld")
         }
     }
 }
@@ -421,99 +421,108 @@ public enum LioBusinessExpensePackGenerator {
     }
 }
 
-/// Complete 7-language copy for the `$9.99` Go2China In-App Order Business Expense Export Pack.
+/// Complete 8-language copy for the `$9.99` Go2China In-App Order Business Expense Export Pack.
 enum LioExpensePackCopy {
     static func title(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            l,
+        l.pick(
             en: "In-App Order Expense Pack (Concur / Expensify)",
             zh: "站内订单英文报销单（Concur / Expensify）",
             fr: "Pack frais commandes intégrées (Concur / Expensify)",
             ja: "アプリ内注文 英語精算パック（Concur / Expensify）",
             ru: "Отчёт по заказам в приложении (Concur / Expensify)",
             es: "Pack de gastos de pedidos en la app (Concur / Expensify)",
-            ko: "앱 내 주문 영문 정산팩 (Concur / Expensify)"
+            ko: "앱 내 주문 영문 정산팩 (Concur / Expensify)",
+            de: "In-App-Spesenpaket (Concur / Expensify)"
         )
     }
 
     static func subtitle(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            l,
+        l.pick(
             en: "Exports paid Go2China in-app orders to English Concur/Expensify CSV + summary. Does not auto-import personal Alipay or WeChat Pay statements.",
             zh: "仅导出 Go2China 站内已支付合规订单凭证为 Concur / Expensify 英文报销 CSV 与汇总表，不自动同步或导入个人支付宝/微信账单流水。",
             fr: "Exporte uniquement vos commandes payées dans Go2China en CSV Concur/Expensify. N'importe pas automatiquement vos relevés personnels Alipay/WeChat.",
             ja: "Go2Chinaアプリ内の支払済み注文領収書のみを英語Concur/Expensify用CSVに変換します。個人のAlipay・WeChat明細は自動取込しません。",
             ru: "Экспортирует только оплаченные заказы Go2China в CSV Concur/Expensify. Личные выписки Alipay и WeChat Pay автоматически не импортируются.",
             es: "Exporta solo recibos de pedidos pagados dentro de Go2China a CSV Concur/Expensify. No importa automáticamente extractos personales de Alipay o WeChat.",
-            ko: "Go2China 앱 내 결제 완료 주문 영수증만 영문 Concur/Expensify CSV로 내보냅니다. 개인 알리페이·위챗페이 거래 내역은 자동 연동되지 않습니다."
+            ko: "Go2China 앱 내 결제 완료 주문 영수증만 영문 Concur/Expensify CSV로 내보냅니다. 개인 알리페이·위챗페이 거래 내역은 자동 연동되지 않습니다.",
+            de: "Exportiert bezahlte Go2China-In-App-Bestellungen als englische Concur-/Expensify-CSV samt Übersicht. Keine automatische Übernahme privater Alipay- oder WeChat-Pay-Auszüge."
         )
     }
 
     static func disabledNotice(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            l,
+        l.pick(
             en: "$9.99 Business Expense Pack checkout is currently closed in this build (fail-closed). You can preview sanitized exports of your in-app orders below.",
             zh: "$9.99 站内订单商旅报销单付费导出开关当前默认关闭（fail-closed）。您仍可在下方本地预览脱敏后的站内订单报销结构。",
             fr: "L'achat du pack à 9,99 $ est actuellement fermé (fail-closed). Vous pouvez prévisualiser l'export local de vos commandes ci-dessous.",
             ja: "$9.99 精算パックの決済機能は現在オフ（fail-closed）です。下でアプリ内注文のローカルプレビューを確認できます。",
             ru: "Покупка пакета за $9.99 отключена по умолчанию (fail-closed). Локальный предпросмотр заказов доступен ниже.",
             es: "La compra del pack de 9,99 $ está desactivada por defecto (fail-closed). Puedes previsualizar tus pedidos localmente abajo.",
-            ko: "$9.99 정산팩 결제는 현재 기본 비활성화(fail-closed) 상태입니다. 아래에서 앱 내 주문 로컬 미리보기를 확인할 수 있습니다."
+            ko: "$9.99 정산팩 결제는 현재 기본 비활성화(fail-closed) 상태입니다. 아래에서 앱 내 주문 로컬 미리보기를 확인할 수 있습니다.",
+            de: "Der Kauf des Spesenpakets (9,99 $) ist in diesem Build deaktiviert. Unten kannst du eine bereinigte lokale Vorschau deiner In-App-Bestellungen prüfen."
         )
     }
 
     static func nonTaxBanner(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            l,
+        l.pick(
             en: "Non-Tax-Invoice Summary · In-app paid Go2China orders only (no personal Alipay/WeChat sync). Missing tax fields display Not itemized. Zero personal ID data.",
             zh: "非税务发票凭证（Non-Tax-Invoice Summary）· 仅导出站内已支付合规订单（不同步个人支付宝/微信流水），缺税费项标注未单列，绝不含个人证件隐私。",
             fr: "Résumé hors facture fiscale · Commandes Go2China payées uniquement (sans synchro Alipay/WeChat). Taxes non détaillées si absentes. Zéro donnée personnelle.",
             ja: "非税務発票サマリー · アプリ内支払済み注文のみ対象（個人Alipay/WeChat連携なし）。税額未記載時は未記載表示・個人情報ゼロ。",
             ru: "Не налоговый счёт · Только оплаченные заказы Go2China (без импорта личных выписок Alipay/WeChat). Если налог не указан, поле не детализировано. Без личных данных.",
             es: "Resumen sin validez fiscal · Solo pedidos pagados en Go2China (sin importar Alipay/WeChat). Impuestos faltantes: sin desglose. Cero datos personales.",
-            ko: "비세무 영수증 요약 · 앱 내 결제 완료 주문 전용(개인 알리페이/위챗 자동 연동 없음). 세액 미표기 시 별도 미기재 · 개인정보 제로."
+            ko: "비세무 영수증 요약 · 앱 내 결제 완료 주문 전용(개인 알리페이/위챗 자동 연동 없음). 세액 미표기 시 별도 미기재 · 개인정보 제로.",
+            de: "Keine Steuerrechnung · Nur bezahlte Go2China-In-App-Bestellungen (keine Alipay-/WeChat-Synchronisierung). Fehlende Steuerangaben erscheinen als nicht aufgeschlüsselt. Keine Ausweisdaten."
         )
     }
 
     static func addItemCTA(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(l, en: "Add Self-Entered Trip Note (Optional)", zh: "手动补充一条行程费用备注（选填）", fr: "Ajouter une note de dépense manuelle (optionnel)", ja: "手入力の経費メモを追加（任意）", ru: "Добавить заметку о расходе вручную (необязательно)", es: "Añadir nota manual de gasto (opcional)", ko: "수동 경비 메모 추가 (선택)")
+        l.pick(
+            en: "Add Self-Entered Trip Note (Optional)",
+            zh: "手动补充一条行程费用备注（选填）",
+            fr: "Ajouter une note de dépense manuelle (optionnel)",
+            ja: "手入力の経費メモを追加（任意）",
+            ru: "Добавить заметку о расходе вручную (необязательно)",
+            es: "Añadir nota manual de gasto (opcional)",
+            ko: "수동 경비 메모 추가 (선택)",
+            de: "Eigene Spesennotiz hinzufügen (optional)"
+        )
     }
 
     static func generatePackCTA(_ enabled: Bool, _ l: LioLanguage) -> String {
         if enabled {
-            return LioShowCardI18n.text(
-                l,
+            return l.pick(
                 en: "Generate Expense Pack ($9.99)",
                 zh: "生成商旅报销单包（$9.99）",
                 fr: "Générer le pack ($9,99)",
                 ja: "精算パックを作成（$9.99）",
                 ru: "Сформировать пакет ($9.99)",
                 es: "Generar pack de gastos ($9,99)",
-                ko: "경비 정산팩 생성 ($9.99)"
+                ko: "경비 정산팩 생성 ($9.99)",
+                de: "Spesenpaket erstellen (9,99 $)"
             )
         }
-        return LioShowCardI18n.text(
-            l,
+        return l.pick(
             en: "Preview Sanitized CSV (Local)",
             zh: "本地预览脱敏 CSV 报销单",
             fr: "Aperçu CSV local sans PII",
             ja: "ローカルCSVプレビューを生成",
             ru: "Локальный предпросмотр CSV",
             es: "Vista previa CSV local",
-            ko: "로컬 CSV 미리보기 생성"
+            ko: "로컬 CSV 미리보기 생성",
+            de: "Bereinigte CSV-Vorschau (lokal)"
         )
     }
 
     static func piiRejectedMessage(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(
-            l,
+        l.pick(
             en: "Blocked: remove passport numbers, card numbers, CVV, or hotel room numbers before exporting.",
             zh: "已拦截：请移除护照号、银行卡号、安全码或酒店房号后再导出。",
             fr: "Bloqué : supprimez tout numéro de passeport, carte, CVV ou chambre avant l'export.",
             ja: "ブロック：パスポート番号・カード番号・CVV・部屋番号を削除してから書き出してください。",
             ru: "Заблокировано: удалите номер паспорта, карты, CVV или комнаты перед экспортом.",
             es: "Bloqueado: elimina pasaporte, tarjeta, CVV o número de habitación antes de exportar.",
-            ko: "차단됨: 여권번호, 카드번호, CVV 또는 객실 번호를 제거한 후 내보내세요."
+            ko: "차단됨: 여권번호, 카드번호, CVV 또는 객실 번호를 제거한 후 내보내세요.",
+            de: "Blockiert: Entferne vor dem Export Passnummern, Kartennummern, CVV oder Zimmernummern."
         )
     }
 }
@@ -599,17 +608,53 @@ struct LioExpenseExportPackView: View {
                 .foregroundStyle(LioTheme.inkSecondary)
                 .fixedSize(horizontal: false, vertical: true)
 
-            TextField("Trip label (e.g. Shanghai Client Visit)", text: $tripLabel)
-                .textFieldStyle(.roundedBorder)
-                .accessibilityIdentifier("lio.expense-pack.trip-label")
+            TextField(
+                language.pick(
+                    en: "Trip label (e.g. Shanghai Client Visit)",
+                    zh: "行程标签（如：上海出差）",
+                    fr: "Libellé du voyage (ex. Visite client Shanghai)",
+                    ja: "出張ラベル（例：上海クライアント訪問）",
+                    ru: "Название поездки (напр. Командировка в Шанхай)",
+                    es: "Etiqueta del viaje (ej. Visita cliente Shanghái)",
+                    ko: "출장 라벨 (예: 상하이 고객 방문)",
+                    de: "Reisebezeichnung (z. B. Kundenbesuch Shanghai)"
+                ),
+                text: $tripLabel
+            )
+            .textFieldStyle(.roundedBorder)
+            .accessibilityIdentifier("lio.expense-pack.trip-label")
 
-            TextField("Merchant EN (e.g. DiDi Ride / Din Tai Fung)", text: $merchantEN)
-                .textFieldStyle(.roundedBorder)
-                .accessibilityIdentifier("lio.expense-pack.merchant-en")
+            TextField(
+                language.pick(
+                    en: "Merchant EN (e.g. DiDi Ride / Din Tai Fung)",
+                    zh: "商户英文名（如：DiDi Ride / Din Tai Fung）",
+                    fr: "Commerçant EN (ex. DiDi Ride / Din Tai Fung)",
+                    ja: "店舗英語名（例：DiDi Ride / Din Tai Fung）",
+                    ru: "Продавец EN (напр. DiDi Ride / Din Tai Fung)",
+                    es: "Comercio EN (ej. DiDi Ride / Din Tai Fung)",
+                    ko: "가맹점 영문명 (예: DiDi Ride / Din Tai Fung)",
+                    de: "Händler EN (z. B. DiDi Ride / Din Tai Fung)"
+                ),
+                text: $merchantEN
+            )
+            .textFieldStyle(.roundedBorder)
+            .accessibilityIdentifier("lio.expense-pack.merchant-en")
 
             HStack(spacing: LioTheme.Spacing.xs) {
-                TextField("商户中文名", text: $merchantZH)
-                    .textFieldStyle(.roundedBorder)
+                TextField(
+                    language.pick(
+                        en: "Merchant ZH (optional)",
+                        zh: "商户中文名",
+                        fr: "Commerçant ZH (optionnel)",
+                        ja: "店舗中国語名（任意）",
+                        ru: "Продавец ZH (необязательно)",
+                        es: "Comercio ZH (opcional)",
+                        ko: "가맹점 중문명 (선택)",
+                        de: "Händler ZH (optional)"
+                    ),
+                    text: $merchantZH
+                )
+                .textFieldStyle(.roundedBorder)
                 TextField("¥ CNY", text: $amountCNYText)
                     .keyboardType(.decimalPad)
                     .textFieldStyle(.roundedBorder)
@@ -618,14 +663,38 @@ struct LioExpenseExportPackView: View {
             }
 
             HStack(spacing: LioTheme.Spacing.xs) {
-                Picker("Category", selection: $selectedCategory) {
+                Picker(
+                    language.pick(
+                        en: "Category",
+                        zh: "类别",
+                        fr: "Catégorie",
+                        ja: "カテゴリ",
+                        ru: "Категория",
+                        es: "Categoría",
+                        ko: "분류",
+                        de: "Kategorie"
+                    ),
+                    selection: $selectedCategory
+                ) {
                     ForEach(LioExpenseCategory.allCases) { cat in
                         Text(cat.rawValue).tag(cat)
                     }
                 }
                 .pickerStyle(.menu)
                 Spacer()
-                Picker("Rail", selection: $selectedRail) {
+                Picker(
+                    language.pick(
+                        en: "Payment rail",
+                        zh: "支付方式",
+                        fr: "Moyen de paiement",
+                        ja: "決済手段",
+                        ru: "Способ оплаты",
+                        es: "Medio de pago",
+                        ko: "결제 수단",
+                        de: "Zahlungsweg"
+                    ),
+                    selection: $selectedRail
+                ) {
                     ForEach(LioExpensePaymentRail.allCases) { rail in
                         Text(rail.label(language)).tag(rail)
                     }

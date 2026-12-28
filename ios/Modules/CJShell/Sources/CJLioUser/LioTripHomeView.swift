@@ -389,12 +389,39 @@ struct LioTripHome: View {
             .sheet(isPresented: $asksMapLocationConsent) { locationConsentSheet }
             .sheet(item: $mapDriver) { item in mapDriverSheet(item) }
             .alert(LioTripsMapScopeCopy.locationUnavailableTitle(language), isPresented: $showsMapLocationAlert) {
-                Button(language.text("OK", "好"), role: .cancel) {}
+                Button(language.pick(
+                    en: "OK",
+                    zh: "好",
+                    fr: "OK",
+                    ja: "OK",
+                    ru: "ОК",
+                    es: "Aceptar",
+                    ko: "확인",
+                    de: "OK"
+                ), role: .cancel) {}
             } message: {
                 Text(LioTripsMapScopeCopy.locationUnavailableMessage(language))
             }
-            .alert(language.text("Maps could not be opened", "无法打开地图"), isPresented: $showsMapNavigationAlert) {
-                Button(language.text("OK", "好"), role: .cancel) {}
+            .alert(language.pick(
+                en: "Maps could not be opened",
+                zh: "无法打开地图",
+                fr: "Impossible d’ouvrir Plans",
+                ja: "マップを開けませんでした",
+                ru: "Не удалось открыть карты",
+                es: "No se pudo abrir Mapas",
+                ko: "지도를 열 수 없습니다",
+                de: "Karten konnten nicht geöffnet werden"
+            ), isPresented: $showsMapNavigationAlert) {
+                Button(language.pick(
+                    en: "OK",
+                    zh: "好",
+                    fr: "OK",
+                    ja: "OK",
+                    ru: "ОК",
+                    es: "Aceptar",
+                    ko: "확인",
+                    de: "OK"
+                ), role: .cancel) {}
             }
     }
 
@@ -413,7 +440,16 @@ struct LioTripHome: View {
                         itineraryContent(list: list, nowDate: nowDate)
                     }
                     if model.saveFailed {
-                        Label(language.text("This change could not be saved on this phone.", "这次改动没能存到手机上。"),
+                        Label(language.pick(
+                            en: "This change could not be saved on this phone.",
+                            zh: "这次改动没能存到手机上。",
+                            fr: "Cette modification n’a pas pu être enregistrée sur ce téléphone.",
+                            ja: "この変更はこの端末に保存できませんでした。",
+                            ru: "Не удалось сохранить это изменение на телефоне.",
+                            es: "No se pudo guardar este cambio en este teléfono.",
+                            ko: "이 변경 사항을 이 기기에 저장하지 못했습니다.",
+                            de: "Diese Änderung konnte nicht auf diesem iPhone gespeichert werden."
+                        ),
                               systemImage: "exclamationmark.triangle")
                             .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                             .accessibilityIdentifier("lio.trip-home.save-failed")
@@ -430,9 +466,18 @@ struct LioTripHome: View {
             }
             .lioSealCelebration(
                 trigger: sealTrigger,
-                text: language.text("已办", "已办"),
+                text: "已办",
                 sub: "DONE",
-                accessibilityLabel: language.text("Done", "已完成")
+                accessibilityLabel: language.pick(
+                    en: "Done",
+                    zh: "已完成",
+                    fr: "Terminé",
+                    ja: "完了",
+                    ru: "Готово",
+                    es: "Hecho",
+                    ko: "완료",
+                    de: "Erledigt"
+                )
             )
             .accessibilityIdentifier("lio.trip-home")
             .task(id: ReminderOpening(pending: LioReminderRoute.shared.pending, settled: reminderBoard?.settled ?? true,
@@ -713,7 +758,16 @@ struct LioTripHome: View {
                     set: { if !$0 { endTripErrorMessage = nil } }
                 )
             ) {
-                Button(language.text("OK", "好"), role: .cancel) {}
+                Button(language.pick(
+                    en: "OK",
+                    zh: "好",
+                    fr: "OK",
+                    ja: "OK",
+                    ru: "ОК",
+                    es: "Aceptar",
+                    ko: "확인",
+                    de: "OK"
+                ), role: .cancel) {}
             } message: {
                 if let message = endTripErrorMessage {
                     Text(message)
@@ -1882,7 +1936,16 @@ struct LioTripHome: View {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                 Button { showsLaterStages.toggle() } label: {
                     HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xs) {
-                        Text(language.text("Later stages", "后续阶段"))
+                        Text(language.pick(
+                            en: "Later stages",
+                            zh: "后续阶段",
+                            fr: "Étapes suivantes",
+                            ja: "今後のステップ",
+                            ru: "Следующие этапы",
+                            es: "Siguientes etapas",
+                            ko: "다음 단계",
+                            de: "Spätere Phasen"
+                        ))
                             .font(.headline).foregroundStyle(LioTheme.ink)
                         Spacer(minLength: LioTheme.Spacing.xs)
                         Image(systemName: showsLaterStages ? "chevron.up" : "chevron.down")
@@ -1896,7 +1959,27 @@ struct LioTripHome: View {
                     .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
                 }
                 .buttonStyle(.plain)
-                .accessibilityValue(showsLaterStages ? language.text("Expanded", "已展开") : language.text("Collapsed", "已收起"))
+                .accessibilityValue(showsLaterStages
+                                    ? language.pick(
+                                        en: "Expanded",
+                                        zh: "已展开",
+                                        fr: "Déplié",
+                                        ja: "展開中",
+                                        ru: "Развёрнуто",
+                                        es: "Desplegado",
+                                        ko: "펼쳐짐",
+                                        de: "Ausgeklappt"
+                                    )
+                                    : language.pick(
+                                        en: "Collapsed",
+                                        zh: "已收起",
+                                        fr: "Replié",
+                                        ja: "折りたたみ中",
+                                        ru: "Свёрнуто",
+                                        es: "Contraído",
+                                        ko: "접힘",
+                                        de: "Eingeklappt"
+                                    ))
                 .accessibilityIdentifier("lio.trip-home.later")
                 if showsLaterStages {
                     ForEach(later, id: \.self) { stage in
@@ -2248,7 +2331,16 @@ struct LioTripHome: View {
 
     private func fixedItemsSection(_ items: [LioTripsFixedItemStatus]) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Text(language.text("Bookings you noted", "你标记的预订"))
+            Text(language.pick(
+                en: "Bookings you noted",
+                zh: "你标记的预订",
+                fr: "Réservations notées",
+                ja: "記録した予約",
+                ru: "Отмеченные брони",
+                es: "Reservas anotadas",
+                ko: "기록한 예약",
+                de: "Notierte Buchungen"
+            ))
                 .font(.headline).foregroundStyle(LioTheme.ink)
                 .accessibilityAddTraits(.isHeader)
             Text(LioStatusCopy.detail(.ticketPending, language))
@@ -2298,7 +2390,16 @@ struct LioTripHome: View {
                 ForEach(plan.itinerary.days) { day in
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                         let headingParts = [
-                            language.text("Day \(day.number)", "第 \(day.number) 天"),
+                            language.pick(
+                                en: "Day \(day.number)",
+                                zh: "第 \(day.number) 天",
+                                fr: "Jour \(day.number)",
+                                ja: "\(day.number)日目",
+                                ru: "День \(day.number)",
+                                es: "Día \(day.number)",
+                                ko: "\(day.number)일차",
+                                de: "Tag \(day.number)"
+                            ),
                             day.date.flatMap(LioTripDay.init).map { LioTripHomeCopy.dayText($0, language) },
                             day.area.isEmpty ? nil : day.area,
                         ].compactMap { $0 }
@@ -2309,7 +2410,16 @@ struct LioTripHome: View {
                             Text(day.theme).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                         }
                         if day.stops.isEmpty {
-                            Text(language.text("Nothing planned yet.", "这一天还没有安排。"))
+                            Text(language.pick(
+                                en: "Nothing planned yet.",
+                                zh: "这一天还没有安排。",
+                                fr: "Rien de prévu pour l’instant.",
+                                ja: "予定はまだありません。",
+                                ru: "Пока ничего не запланировано.",
+                                es: "Todavía no hay planes.",
+                                ko: "아직 일정이 없습니다.",
+                                de: "Noch nichts geplant."
+                            ))
                                 .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                         } else {
                             ForEach(day.stops) { stop in
@@ -2342,13 +2452,39 @@ struct LioTripHome: View {
             .accessibilityIdentifier("lio.trips.itinerary.timeline")
         } else {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                Text(language.text("No itinerary yet", "还没有行程安排"))
+                Text(language.pick(
+                    en: "No itinerary yet",
+                    zh: "还没有行程安排",
+                    fr: "Pas encore d’itinéraire",
+                    ja: "行程はまだありません",
+                    ru: "Маршрута пока нет",
+                    es: "Todavía no hay itinerario",
+                    ko: "아직 여행 일정이 없습니다",
+                    de: "Noch kein Reiseplan"
+                ))
                     .font(.headline).foregroundStyle(LioTheme.ink)
-                Text(language.text("Plan a trip with Lio and save it to see your days here.",
-                                   "和 Lio 规划行程并保存后，每一天都会显示在这里。"))
+                Text(language.pick(
+                    en: "Plan a trip with Lio and save it to see your days here.",
+                    zh: "和 Lio 规划行程并保存后，每一天都会显示在这里。",
+                    fr: "Planifiez un voyage avec Lio et enregistrez-le pour voir vos journées ici.",
+                    ja: "Lio と旅行を計画して保存すると、日ごとの予定がここに表示されます。",
+                    ru: "Составьте поездку с Lio и сохраните её, чтобы увидеть дни маршрута здесь.",
+                    es: "Planifica un viaje con Lio y guárdalo para ver tus días aquí.",
+                    ko: "Lio와 여행을 계획하고 저장하면 일별 일정이 여기에 표시됩니다.",
+                    de: "Plane eine Reise mit Lio und speichere sie, um deine Tage hier zu sehen."
+                ))
                     .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
-                primary(language.text("Plan with Lio", "和 Lio 规划"), "lio.trips.itinerary.chat") { openChat() }
+                primary(language.pick(
+                    en: "Plan with Lio",
+                    zh: "和 Lio 规划",
+                    fr: "Planifier avec Lio",
+                    ja: "Lio と計画する",
+                    ru: "Спланировать с Lio",
+                    es: "Planificar con Lio",
+                    ko: "Lio와 계획하기",
+                    de: "Mit Lio planen"
+                ), "lio.trips.itinerary.chat") { openChat() }
             }
             .padding(LioTheme.Spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -2373,7 +2509,16 @@ struct LioTripHome: View {
         )
         if !unifiedWishes.isEmpty {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                Label(language.text("Want to go", "想去"), systemImage: "heart")
+                Label(language.pick(
+                    en: "Want to go",
+                    zh: "想去",
+                    fr: "Envie d’y aller",
+                    ja: "行きたい",
+                    ru: "Хочу посетить",
+                    es: "Quiero ir",
+                    ko: "가고 싶은 곳",
+                    de: "Möchte ich hin"
+                ), systemImage: "heart")
                     .font(.headline).foregroundStyle(LioTheme.ink)
                     .accessibilityAddTraits(.isHeader)
                 ForEach(unifiedWishes) { wish in
@@ -2660,7 +2805,16 @@ struct LioTripHome: View {
                     .tracking(0.6)
                     .foregroundStyle(LioGlassPalette.muted)
                     if destination == .unavailable {
-                        Text(language.text("This stop is unavailable.", "这个地点暂时不可用。"))
+                        Text(language.pick(
+                            en: "This stop is unavailable.",
+                            zh: "这个地点暂时不可用。",
+                            fr: "Cette étape est indisponible.",
+                            ja: "このスポットは現在利用できません。",
+                            ru: "Эта остановка недоступна.",
+                            es: "Esta parada no está disponible.",
+                            ko: "이 장소는 현재 이용할 수 없습니다.",
+                            de: "Dieser Stopp ist nicht verfügbar."
+                        ))
                             .font(.headline)
                             .foregroundStyle(LioTheme.ink)
                     } else {
@@ -2690,16 +2844,31 @@ struct LioTripHome: View {
                 }
 
                 if destination.allowsDirections {
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: LioTheme.Spacing.sm) {
-                            mapStopActions(place: place, templateID: templateID, destination: destination, whole: true)
-                        }
+                    if typeSize.isAccessibilitySize {
                         VStack(spacing: LioTheme.Spacing.xs) {
                             mapStopActions(place: place, templateID: templateID, destination: destination, whole: false)
                         }
+                    } else {
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: LioTheme.Spacing.sm) {
+                                mapStopActions(place: place, templateID: templateID, destination: destination, whole: true)
+                            }
+                            VStack(spacing: LioTheme.Spacing.xs) {
+                                mapStopActions(place: place, templateID: templateID, destination: destination, whole: false)
+                            }
+                        }
                     }
                 } else if destination != .unavailable {
-                    Text(language.text("Unverified location. Directions unavailable.", "位置未经确认，无法导航。"))
+                    Text(language.pick(
+                        en: "Unverified location. Directions unavailable.",
+                        zh: "位置未经确认，无法导航。",
+                        fr: "Position non vérifiée. Itinéraire indisponible.",
+                        ja: "位置未確認のため経路案内を利用できません。",
+                        ru: "Местоположение не подтверждено. Маршрут недоступен.",
+                        es: "Ubicación sin verificar. Indicaciones no disponibles.",
+                        ko: "위치가 확인되지 않아 길찾기를 사용할 수 없습니다.",
+                        de: "Standort nicht bestätigt. Navigation nicht verfügbar."
+                    ))
                         .font(.footnote)
                         .foregroundStyle(LioTheme.inkSecondary)
                     mapShowCardButton(place: place, templateID: templateID, whole: false)
@@ -2774,11 +2943,14 @@ struct LioTripHome: View {
         } label: {
             Label(LioTripsMapScopeCopy.directions(language), systemImage: "location.fill")
                 .font(.subheadline.weight(.semibold))
-                .lineLimit(1)
+                .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
+                .minimumScaleFactor(0.75)
+                .multilineTextAlignment(.center)
                 .fixedSize(horizontal: whole, vertical: false)
                 .foregroundStyle(LioTripsGlassPalette.onPlum)
                 .frame(maxWidth: .infinity, minHeight: 48)
                 .padding(.horizontal, LioTheme.Spacing.sm)
+                .padding(.vertical, typeSize.isAccessibilitySize ? 8 : 0)
                 .background(LioTripsGlassPalette.plumFill, in: Capsule())
                 .contentShape(Capsule())
         }
@@ -2800,11 +2972,14 @@ struct LioTripHome: View {
         } label: {
             Label(LioTripsMapScopeCopy.showCard(language), systemImage: "person.text.rectangle")
                 .font(.subheadline.weight(.semibold))
-                .lineLimit(1)
+                .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
+                .minimumScaleFactor(0.75)
+                .multilineTextAlignment(.center)
                 .fixedSize(horizontal: whole, vertical: false)
                 .foregroundStyle(LioGlassPalette.selected)
                 .frame(maxWidth: .infinity, minHeight: 48)
                 .padding(.horizontal, LioTheme.Spacing.sm)
+                .padding(.vertical, typeSize.isAccessibilitySize ? 8 : 0)
                 .background(LioTripsGlassPalette.plumSoft, in: Capsule())
                 .contentShape(Capsule())
         }
@@ -2836,8 +3011,16 @@ struct LioTripHome: View {
 
     /// The saved trips need a newer app; they stay on this phone untouched.
     private var newerPlansNotice: some View {
-        Label(language.text("Your saved trips were saved by a newer version of the app. Update the app to see them; they stay on this phone.",
-                            "已保存的行程来自更新版本的 App。请更新 App 后查看；行程仍保存在手机上。"),
+        Label(language.pick(
+            en: "Your saved trips were saved by a newer version of the app. Update the app to see them; they stay on this phone.",
+            zh: "已保存的行程来自更新版本的 App。请更新 App 后查看；行程仍保存在手机上。",
+            fr: "Vos voyages enregistrés proviennent d’une version plus récente de l’app. Mettez l’app à jour pour les afficher ; ils restent sur ce téléphone.",
+            ja: "保存済みの旅行はより新しいバージョンのアプリで保存されました。表示するにはアプリを更新してください。データは端末に残っています。",
+            ru: "Сохранённые поездки созданы в более новой версии приложения. Обновите приложение, чтобы открыть их — данные останутся на телефоне.",
+            es: "Tus viajes guardados se crearon con una versión más reciente de la app. Actualiza la app para verlos; siguen en este teléfono.",
+            ko: "저장된 여행은 더 최신 버전의 앱에서 저장되었습니다. 앱을 업데이트하면 확인할 수 있으며 데이터는 이 기기에 유지됩니다.",
+            de: "Deine gespeicherten Reisen stammen aus einer neueren App-Version. Aktualisiere die App, um sie anzuzeigen; sie bleiben auf diesem iPhone."
+        ),
               systemImage: "arrow.down.app")
             .font(.subheadline).foregroundStyle(LioTheme.ink)
             .accessibilityIdentifier("lio.trip-home.plans-newer-version")
@@ -3104,7 +3287,16 @@ struct LioTripHome: View {
     private func title(_ list: LioTripChecklist) -> String {
         if let city = model.profile?.cityID.flatMap(LioMetroCity.named) { return city.name(in: language) }
         if let plan = list.plan, !plan.title.isEmpty { return plan.title }
-        return language.text("Your China trip", "这趟中国之行")
+        return language.pick(
+            en: "Your China trip",
+            zh: "这趟中国之行",
+            fr: "Votre voyage en Chine",
+            ja: "中国旅行",
+            ru: "Ваша поездка в Китай",
+            es: "Tu viaje a China",
+            ko: "중국 여행",
+            de: "Deine Chinareise"
+        )
     }
 
     private func header(_ list: LioTripChecklist) -> some View {
@@ -3150,10 +3342,28 @@ struct LioTripHome: View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             if redesign && !now.hasNextStop {
                 // #2692: the same kicker as the next-stop state, without the old sparkle.
-                Text(language.text("Now", "现在")).lioTypeface(.kicker).foregroundStyle(LioTheme.inkSecondary)
+                Text(language.pick(
+                    en: "Now",
+                    zh: "现在",
+                    fr: "Maintenant",
+                    ja: "今",
+                    ru: "Сейчас",
+                    es: "Ahora",
+                    ko: "지금",
+                    de: "Jetzt"
+                )).lioTypeface(.kicker).foregroundStyle(LioTheme.inkSecondary)
                     .accessibilityAddTraits(.isHeader)
             } else if !redesign {
-                Label(language.text("Now", "现在"), systemImage: "sparkle")
+                Label(language.pick(
+                    en: "Now",
+                    zh: "现在",
+                    fr: "Maintenant",
+                    ja: "今",
+                    ru: "Сейчас",
+                    es: "Ahora",
+                    ko: "지금",
+                    de: "Jetzt"
+                ), systemImage: "sparkle")
                     .font(.caption.weight(.semibold)).foregroundStyle(LioTheme.vermilion).accessibilityAddTraits(.isHeader)
             }
             if list.phase == .arrivalDay, tools.hotelStore != nil {
@@ -3174,22 +3384,91 @@ struct LioTripHome: View {
             }
             switch now {
             case .prepare(let done, let total, let next):
-                nowText(language.text("\(done) of \(total) ready", "准备进度 \(done)/\(total)"),
-                        next.map { language.text("Next: \(LioTripHomeCopy.title($0, language))", "下一件：\(LioTripHomeCopy.title($0, language))") })
+                nowText(language.pick(
+                    en: "\(done) of \(total) ready",
+                    zh: "准备进度 \(done)/\(total)",
+                    fr: "\(done) sur \(total) prêts",
+                    ja: "準備完了 \(done)/\(total)",
+                    ru: "Готово \(done) из \(total)",
+                    es: "\(done) de \(total) listos",
+                    ko: "준비 완료 \(done)/\(total)",
+                    de: "\(done) von \(total) bereit"
+                ),
+                        next.map {
+                            let nextTitle = LioTripHomeCopy.title($0, language)
+                            return language.pick(
+                                en: "Next: \(nextTitle)",
+                                zh: "下一件：\(nextTitle)",
+                                fr: "Suivant : \(nextTitle)",
+                                ja: "次：\(nextTitle)",
+                                ru: "Далее: \(nextTitle)",
+                                es: "Siguiente: \(nextTitle)",
+                                ko: "다음: \(nextTitle)",
+                                de: "Als Nächstes: \(nextTitle)"
+                            )
+                        })
                 progress(done, total)
                 if let next, next.hasGo { primary(LioTripHomeCopy.go(language), "lio.trip-home.now.go") { open(next) } }
             case .ready:
-                nowText(language.text("All set before you fly", "出发前的事都办好了"),
+                nowText(language.pick(
+                    en: "All set before you fly",
+                    zh: "出发前的事都办好了",
+                    fr: "Tout est prêt avant votre vol",
+                    ja: "出発前の準備が整いました",
+                    ru: "Всё готово к вылету",
+                    es: "Todo listo antes de volar",
+                    ko: "출발 전 준비가 모두 끝났습니다",
+                    de: "Alles bereit vor dem Abflug"
+                ),
                         LioTripHomeCopy.phase(list.phase, language))
                 if list.plan != nil { secondary(LioNaming.seePlan.text(language), "lio.trip-home.now.plan") { path.append(.schedule) } }
             case .landing(let done, let total):
-                nowText(language.text("Arrival checklist: \(done) of \(total)", "落地清单 \(done)/\(total)"),
-                        language.text("Passport control, data and the ride to your hotel, step by step.", "过关、上网、去酒店，一步步来。"))
+                nowText(language.pick(
+                    en: "Arrival checklist: \(done) of \(total)",
+                    zh: "落地清单 \(done)/\(total)",
+                    fr: "Liste d’arrivée : \(done) sur \(total)",
+                    ja: "到着チェックリスト \(done)/\(total)",
+                    ru: "Чек-лист по прилёте: \(done) из \(total)",
+                    es: "Lista de llegada: \(done) de \(total)",
+                    ko: "도착 체크리스트 \(done)/\(total)",
+                    de: "Ankunfts-Checkliste: \(done) von \(total)"
+                ),
+                        language.pick(
+                            en: "Passport control, data and the ride to your hotel, step by step.",
+                            zh: "过关、上网、去酒店，一步步来。",
+                            fr: "Contrôle des passeports, données mobiles et trajet vers l’hôtel, étape par étape.",
+                            ja: "入国審査・通信・ホテルへの移動まで順にご案内します。",
+                            ru: "Паспортный контроль, связь и дорога в отель — шаг за шагом.",
+                            es: "Control de pasaportes, datos y traslado al hotel, paso a paso.",
+                            ko: "입국 심사, 데이터 연결, 호텔 이동까지 단계별로 도와드립니다.",
+                            de: "Passkontrolle, mobile Daten und Fahrt zum Hotel – Schritt für Schritt."
+                        ))
                 progress(done, total)
                 primary(LioNaming.openArrival.text(language), "lio.trip-home.now.arrival") { path.append(.arrival) }
             case .landingTasks(let done, let total, let next):
-                nowText(language.text("Today: \(done) of \(total) done", "今天要办 \(done)/\(total)"),
-                        next.map { language.text("Next: \(LioTripHomeCopy.title($0, language))", "下一件：\(LioTripHomeCopy.title($0, language))") })
+                nowText(language.pick(
+                    en: "Today: \(done) of \(total) done",
+                    zh: "今天要办 \(done)/\(total)",
+                    fr: "Aujourd’hui : \(done) sur \(total) terminés",
+                    ja: "今日の完了 \(done)/\(total)",
+                    ru: "Сегодня выполнено: \(done) из \(total)",
+                    es: "Hoy: \(done) de \(total) hechos",
+                    ko: "오늘 완료 \(done)/\(total)",
+                    de: "Heute: \(done) von \(total) erledigt"
+                ),
+                        next.map {
+                            let nextTitle = LioTripHomeCopy.title($0, language)
+                            return language.pick(
+                                en: "Next: \(nextTitle)",
+                                zh: "下一件：\(nextTitle)",
+                                fr: "Suivant : \(nextTitle)",
+                                ja: "次：\(nextTitle)",
+                                ru: "Далее: \(nextTitle)",
+                                es: "Siguiente: \(nextTitle)",
+                                ko: "다음: \(nextTitle)",
+                                de: "Als Nächstes: \(nextTitle)"
+                            )
+                        })
                 progress(done, total)
                 if let next, next.hasGo { primary(LioTripHomeCopy.go(language), "lio.trip-home.now.go") { open(next) } }
             case .today(let day, let next, let remaining):
@@ -3202,8 +3481,30 @@ struct LioTripHome: View {
             case .backToHotel(let saved):
                 backToHotelCard(saved: saved, list: list)
             case .ended(let days):
-                nowText(language.text("Your trip has ended", "这趟旅行结束了"),
-                        days.map { language.text("\($0) days in China. Start a new trip when you plan the next one.", "在中国的 \($0) 天结束了。下次出发前再开始新的旅行。") })
+                nowText(language.pick(
+                    en: "Your trip has ended",
+                    zh: "这趟旅行结束了",
+                    fr: "Votre voyage est terminé",
+                    ja: "この旅行は終了しました",
+                    ru: "Ваша поездка завершилась",
+                    es: "Tu viaje ha terminado",
+                    ko: "이번 여행이 끝났습니다",
+                    de: "Deine Reise ist beendet"
+                ),
+                        days.map { count in
+                            LioTripLocaleCopy.plural(
+                                count,
+                                language: language,
+                                en: .init(other: "{count} days in China. Start a new trip when you plan the next one."),
+                                zh: .init(other: "在中国的 {count} 天结束了。下次出发前再开始新的旅行。"),
+                                fr: .init(one: "{count} jour en Chine. Lancez un nouveau voyage pour le prochain.", many: "{count} jours en Chine. Lancez un nouveau voyage pour le prochain.", other: "{count} jours en Chine. Lancez un nouveau voyage pour le prochain."),
+                                ja: .init(other: "中国での{count}日間が終了しました。次の予定ができたら新しい旅行を始めましょう。"),
+                                ru: .init(one: "{count} день в Китае. Начните новую поездку, когда соберётесь снова.", few: "{count} дня в Китае. Начните новую поездку, когда соберётесь снова.", many: "{count} дней в Китае. Начните новую поездку, когда соберётесь снова.", other: "{count} дней в Китае. Начните новую поездку, когда соберётесь снова."),
+                                es: .init(one: "{count} día en China. Empieza un nuevo viaje cuando planees el próximo.", many: "{count} días en China. Empieza un nuevo viaje cuando planees el próximo.", other: "{count} días en China. Empieza un nuevo viaje cuando planees el próximo."),
+                                ko: .init(other: "중국에서의 {count}일이 끝났습니다. 다음 여행을 계획할 때 새 여행을 시작하세요."),
+                                de: .init(one: "{count} Tag in China. Starte eine neue Reise, wenn du die nächste planst.", other: "{count} Tage in China. Starte eine neue Reise, wenn du die nächste planst.")
+                            )
+                        })
                 let endedRecords = visibleEndedJourneys()
                 if !endedRecords.isEmpty {
                     secondary(
@@ -3213,11 +3514,21 @@ struct LioTripHome: View {
                         showsEndedJourneyList = true
                     }
                 }
+                let startNewTrip = language.pick(
+                    en: "Start a new trip",
+                    zh: "开始新的旅行",
+                    fr: "Commencer un nouveau voyage",
+                    ja: "新しい旅行を始める",
+                    ru: "Начать новую поездку",
+                    es: "Empezar un nuevo viaje",
+                    ko: "새 여행 시작하기",
+                    de: "Neue Reise starten"
+                )
                 if LioRedesignFlags.current[.recap] {
                     LioTripRecapEntry(language: language, checklist: list, timeZone: timeZone, ticks: model.ticks)
-                    secondary(language.text("Start a new trip", "开始新的旅行"), "lio.trip-home.now.new-trip") { confirmsEnd = true }
+                    secondary(startNewTrip, "lio.trip-home.now.new-trip") { confirmsEnd = true }
                 } else {
-                    primary(language.text("Start a new trip", "开始新的旅行"), "lio.trip-home.now.new-trip") { confirmsEnd = true }
+                    primary(startNewTrip, "lio.trip-home.now.new-trip") { confirmsEnd = true }
                 }
             }
         }
@@ -3231,32 +3542,115 @@ struct LioTripHome: View {
 
     @ViewBuilder private func todayCard(day: Int, next: LioTripStopRef?, remaining: Int, list: LioTripChecklist) -> some View {
         let todayStops = list.schedule.first { $0.isToday }?.stops ?? []
+        let todayDayLabel = language.pick(
+            en: "Today · Day \(day)",
+            zh: "今天 · 第 \(day) 天",
+            fr: "Aujourd’hui · Jour \(day)",
+            ja: "今日 · \(day)日目",
+            ru: "Сегодня · День \(day)",
+            es: "Hoy · Día \(day)",
+            ko: "오늘 · \(day)일차",
+            de: "Heute · Tag \(day)"
+        )
+        let seeTodayLabel = language.pick(
+            en: "See today",
+            zh: "查看今天",
+            fr: "Voir aujourd’hui",
+            ja: "今日を見る",
+            ru: "План на сегодня",
+            es: "Ver hoy",
+            ko: "오늘 일정 보기",
+            de: "Heute ansehen"
+        )
         if let next {
             nowText([next.time, next.name(language)].compactMap { $0 }.joined(separator: " "),
-                    language.text("Today · Day \(day) · \(remaining) more \(remaining == 1 ? "place" : "places")",
-                                  "今天 · 第 \(day) 天 · 还有 \(remaining) 个地点"))
-            primary(language.text("See today", "查看今天"), "lio.trip-home.now.today") { path.append(.schedule) }
+                    LioTripLocaleCopy.plural(
+                        remaining,
+                        language: language,
+                        en: .init(one: "Today · Day \(day) · {count} more place", other: "Today · Day \(day) · {count} more places"),
+                        zh: .init(other: "今天 · 第 \(day) 天 · 还有 {count} 个地点"),
+                        fr: .init(one: "Aujourd’hui · Jour \(day) · {count} lieu de plus", many: "Aujourd’hui · Jour \(day) · {count} lieux de plus", other: "Aujourd’hui · Jour \(day) · {count} lieux de plus"),
+                        ja: .init(other: "今日 · \(day)日目 · あと{count}か所"),
+                        ru: .init(one: "Сегодня · День \(day) · ещё {count} место", few: "Сегодня · День \(day) · ещё {count} места", many: "Сегодня · День \(day) · ещё {count} мест", other: "Сегодня · День \(day) · ещё {count} мест"),
+                        es: .init(one: "Hoy · Día \(day) · {count} lugar más", many: "Hoy · Día \(day) · {count} lugares más", other: "Hoy · Día \(day) · {count} lugares más"),
+                        ko: .init(other: "오늘 · \(day)일차 · {count}곳 남음"),
+                        de: .init(one: "Heute · Tag \(day) · noch {count} Ort", other: "Heute · Tag \(day) · noch {count} Orte")
+                    ))
+            primary(seeTodayLabel, "lio.trip-home.now.today") { path.append(.schedule) }
         } else if todayStops.isEmpty {
-            nowText(language.text("Nothing planned for today", "今天还没有安排"),
-                    language.text("Today · Day \(day)", "今天 · 第 \(day) 天"))
-            primary(language.text("Ask Lio about today", "和 Lio 聊聊今天去哪"), "lio.trip-home.now.chat") { openChat() }
+            nowText(language.pick(
+                en: "Nothing planned for today",
+                zh: "今天还没有安排",
+                fr: "Rien de prévu aujourd’hui",
+                ja: "今日の予定はまだありません",
+                ru: "На сегодня ничего не запланировано",
+                es: "Nada planeado para hoy",
+                ko: "오늘 예정된 일정이 없습니다",
+                de: "Für heute ist nichts geplant"
+            ), todayDayLabel)
+            primary(language.pick(
+                en: "Ask Lio about today",
+                zh: "和 Lio 聊聊今天去哪",
+                fr: "Demander à Lio pour aujourd’hui",
+                ja: "今日のおすすめを Lio に聞く",
+                ru: "Спросить у Lio о планах на сегодня",
+                es: "Preguntar a Lio sobre hoy",
+                ko: "오늘 일정을 Lio에게 물어보기",
+                de: "Lio zu heute fragen"
+            ), "lio.trip-home.now.chat") { openChat() }
         } else {
-            nowText(language.text("That’s everything for today", "今天的安排都走完了"),
-                    language.text("Today · Day \(day)", "今天 · 第 \(day) 天"))
-            secondary(language.text("See today", "查看今天"), "lio.trip-home.now.today") { path.append(.schedule) }
+            nowText(language.pick(
+                en: "That’s everything for today",
+                zh: "今天的安排都走完了",
+                fr: "C’est tout pour aujourd’hui",
+                ja: "今日の予定はすべて完了しました",
+                ru: "На сегодня всё выполнено",
+                es: "Eso es todo por hoy",
+                ko: "오늘 일정을 모두 마쳤습니다",
+                de: "Das war alles für heute"
+            ), todayDayLabel)
+            secondary(seeTodayLabel, "lio.trip-home.now.today") { path.append(.schedule) }
         }
     }
 
     @ViewBuilder private func backToHotelCard(saved: Bool, list: LioTripChecklist) -> some View {
+        let backToHotelTitle = language.pick(
+            en: "Back to your hotel",
+            zh: "回酒店",
+            fr: "Retour à l’hôtel",
+            ja: "ホテルへ戻る",
+            ru: "Обратно в отель",
+            es: "Volver al hotel",
+            ko: "호텔로 돌아가기",
+            de: "Zurück zum Hotel"
+        )
         let resolution = hotelResolution(for: list)
         switch resolution {
         case .confirmed(let confirmedHotel) where saved:
-            nowText(language.text("Back to your hotel", "回酒店"),
-                    language.text("\(confirmedHotel.place.nameEN) · \(confirmedHotel.place.nameZH)", confirmedHotel.place.nameZH))
+            nowText(backToHotelTitle,
+                    language == .chinese ? confirmedHotel.place.nameZH : "\(confirmedHotel.place.nameEN) · \(confirmedHotel.place.nameZH)")
             if taxiEntry != nil {
-                primary(language.ride("Ride back", "打车回酒店"), "lio.trip-home.now.taxi") { sheet = .taxi }
+                primary(language.pick(
+                    en: LioRideFeature.english("Ride back"),
+                    zh: "打车回酒店",
+                    fr: "Retour en taxi",
+                    ja: "ホテルへ配車",
+                    ru: "Такси до отеля",
+                    es: "Volver en taxi",
+                    ko: "택시로 돌아가기",
+                    de: "Zurück per Taxi"
+                ), "lio.trip-home.now.taxi") { sheet = .taxi }
             }
-            secondary(language.text("Show the driver", "给司机看"), "lio.trip-home.now.driver") { sheet = .driver }
+            secondary(language.pick(
+                en: "Show the driver",
+                zh: "给司机看",
+                fr: "Montrer au chauffeur",
+                ja: "運転手に見せる",
+                ru: "Показать водителю",
+                es: "Mostrar al conductor",
+                ko: "기사님께 보여주기",
+                de: "Fahrer zeigen"
+            ), "lio.trip-home.now.driver") { sheet = .driver }
         case .lastSavedNeedsConfirmation(let lastSaved, let reason):
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                 Text(LioStayHotelSafetyCopy.lastSavedBadge(language))
@@ -3267,7 +3661,7 @@ struct LioTripHome: View {
                     .background(LioTheme.surfaceSunken, in: Capsule())
                     .accessibilityIdentifier("lio.trip-home.now.hotel.last-saved.badge")
                 nowText(
-                    language.text("Back to your hotel", "回酒店"),
+                    backToHotelTitle,
                     LioStayHotelSafetyCopy.mismatchNotice(
                         reason: reason,
                         hotelName: lastSaved.place.name(in: language),
@@ -3284,9 +3678,27 @@ struct LioTripHome: View {
                 }
             }
         default:
-            nowText(language.text("Back to your hotel", "回酒店"),
-                    language.text("Set your hotel once, then get back with one tap.", "设好住的酒店，以后一键回去。"))
-            primary(language.text("Set my hotel", "设置我的酒店"), "lio.trip-home.now.set-hotel") { path.append(.hotel) }
+            nowText(backToHotelTitle,
+                    language.pick(
+                        en: "Set your hotel once, then get back with one tap.",
+                        zh: "设好住的酒店，以后一键回去。",
+                        fr: "Enregistrez votre hôtel une fois, puis rentrez en un toucher.",
+                        ja: "ホテルを一度登録すれば、ワンタップで戻れます。",
+                        ru: "Укажите отель один раз, чтобы возвращаться в одно касание.",
+                        es: "Configura tu hotel una vez y vuelve con un toque.",
+                        ko: "호텔을 한 번 설정해 두면 한 번의 탭으로 돌아갈 수 있습니다.",
+                        de: "Lege dein Hotel einmal fest und finde mit einem Tipp zurück."
+                    ))
+            primary(language.pick(
+                en: "Set my hotel",
+                zh: "设置我的酒店",
+                fr: "Définir mon hôtel",
+                ja: "ホテルを設定",
+                ru: "Указать отель",
+                es: "Configurar mi hotel",
+                ko: "내 호텔 설정",
+                de: "Mein Hotel festlegen"
+            ), "lio.trip-home.now.set-hotel") { path.append(.hotel) }
         }
     }
 
@@ -3307,8 +3719,26 @@ struct LioTripHome: View {
     private func progress(_ done: Int, _ total: Int) -> some View {
         ProgressView(value: Double(done), total: Double(max(total, 1)))
             .tint(LioTheme.jade)
-            .accessibilityLabel(language.text("Progress", "进度"))
-            .accessibilityValue(language.text("\(done) of \(total)", "\(done)/\(total)"))
+            .accessibilityLabel(language.pick(
+                en: "Progress",
+                zh: "进度",
+                fr: "Progression",
+                ja: "進捗",
+                ru: "Прогресс",
+                es: "Progreso",
+                ko: "진행률",
+                de: "Fortschritt"
+            ))
+            .accessibilityValue(language.pick(
+                en: "\(done) of \(total)",
+                zh: "\(done)/\(total)",
+                fr: "\(done) sur \(total)",
+                ja: "\(done)/\(total)",
+                ru: "\(done) из \(total)",
+                es: "\(done) de \(total)",
+                ko: "\(done)/\(total)",
+                de: "\(done) von \(total)"
+            ))
     }
 
     private func primary(_ title: String, _ identifier: String, _ action: @escaping () -> Void) -> some View {
@@ -3351,7 +3781,16 @@ struct LioTripHome: View {
                 if stage != .beforeTrip, !done.isEmpty {
                     if shownDone.contains(stage) {
                         ForEach(done) { task in taskRow(task) }
-                        foldButton(language.text("Hide done", "收起已完成"), "lio.trip-home.done.\(stage.rawValue)") {
+                        foldButton(language.pick(
+                            en: "Hide done",
+                            zh: "收起已完成",
+                            fr: "Masquer les terminés",
+                            ja: "完了済みを隠す",
+                            ru: "Скрыть выполненные",
+                            es: "Ocultar hechos",
+                            ko: "완료 항목 숨기기",
+                            de: "Erledigte ausblenden"
+                        ), "lio.trip-home.done.\(stage.rawValue)") {
                             shownDone.remove(stage)
                         }
                     } else {
@@ -3374,7 +3813,16 @@ struct LioTripHome: View {
                 Button { showsPast.toggle() } label: {
                     HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xs) {
                         VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-                            Text(language.text("Earlier stages", "之前的阶段"))
+                            Text(language.pick(
+                                en: "Earlier stages",
+                                zh: "之前的阶段",
+                                fr: "Étapes précédentes",
+                                ja: "これまでのステップ",
+                                ru: "Предыдущие этапы",
+                                es: "Etapas anteriores",
+                                ko: "이전 단계",
+                                de: "Frühere Phasen"
+                            ))
                                 .font(.headline).foregroundStyle(LioTheme.ink)
                             Text(LioTripHomeCopy.pastSummary(open: open, done: tasks.count - open, language))
                                 .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
@@ -3392,7 +3840,27 @@ struct LioTripHome: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityElement(children: .combine)
-                .accessibilityValue(showsPast ? language.text("Expanded", "已展开") : language.text("Collapsed", "已收起"))
+                .accessibilityValue(showsPast
+                                    ? language.pick(
+                                        en: "Expanded",
+                                        zh: "已展开",
+                                        fr: "Déplié",
+                                        ja: "展開中",
+                                        ru: "Развёрнуто",
+                                        es: "Desplegado",
+                                        ko: "펼쳐짐",
+                                        de: "Ausgeklappt"
+                                    )
+                                    : language.pick(
+                                        en: "Collapsed",
+                                        zh: "已收起",
+                                        fr: "Replié",
+                                        ja: "折りたたみ中",
+                                        ru: "Свёрнуто",
+                                        es: "Contraído",
+                                        ko: "접힘",
+                                        de: "Eingeklappt"
+                                    ))
                 .accessibilityIdentifier("lio.trip-home.past")
                 if showsPast {
                     ForEach(LioTripStage.allCases.filter { $0 < list.phase.stage }, id: \.self) { stage in
@@ -3427,7 +3895,18 @@ struct LioTripHome: View {
                 if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
                 if task.hasGo {
                     Button { open(task) } label: {
-                        Text(task.isDone ? language.text("View", "查看") : LioTripHomeCopy.go(language))
+                        Text(task.isDone
+                             ? language.pick(
+                                 en: "View",
+                                 zh: "查看",
+                                 fr: "Voir",
+                                 ja: "見る",
+                                 ru: "Открыть",
+                                 es: "Ver",
+                                 ko: "보기",
+                                 de: "Ansehen"
+                             )
+                             : LioTripHomeCopy.go(language))
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(task.isDone ? LioTheme.inkSecondary : LioTheme.vermilion)
                             .padding(.horizontal, LioTheme.Spacing.sm)
@@ -3435,7 +3914,27 @@ struct LioTripHome: View {
                             .background(LioTheme.surfaceSunken, in: Capsule())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel((task.isDone ? language.text("View: ", "查看：") : language.text("Go: ", "去办："))
+                    .accessibilityLabel((task.isDone
+                                         ? language.pick(
+                                             en: "View: ",
+                                             zh: "查看：",
+                                             fr: "Voir : ",
+                                             ja: "見る：",
+                                             ru: "Открыть: ",
+                                             es: "Ver: ",
+                                             ko: "보기: ",
+                                             de: "Ansehen: "
+                                         )
+                                         : language.pick(
+                                             en: "Go: ",
+                                             zh: "去办：",
+                                             fr: "Aller : ",
+                                             ja: "進む：",
+                                             ru: "Перейти: ",
+                                             es: "Ir: ",
+                                             ko: "진행: ",
+                                             de: "Starten: "
+                                         ))
                                         + LioTripHomeCopy.title(task, language))
                     .accessibilityIdentifier("lio.trip-home.go.\(task.key)")
                 }
@@ -3461,14 +3960,33 @@ struct LioTripHome: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(LioTripHomeCopy.title(task, language))
                 .accessibilityValue(LioTripHomeCopy.status(task, language))
-                .accessibilityHint(language.text("Double-tap to tick or untick.", "轻点两下勾选或取消。"))
+                .accessibilityHint(language.pick(
+                    en: "Double-tap to tick or untick.",
+                    zh: "轻点两下勾选或取消。",
+                    fr: "Touchez deux fois pour cocher ou décocher.",
+                    ja: "ダブルタップでチェックを切り替えられます。",
+                    ru: "Нажмите дважды, чтобы отметить или снять отметку.",
+                    es: "Toca dos veces para marcar o desmarcar.",
+                    ko: "두 번 탭해 체크하거나 해제할 수 있습니다.",
+                    de: "Doppeltippen zum Abhaken oder Aufheben."
+                ))
                 .accessibilityIdentifier("lio.trip-home.tick.\(task.key)")
         case .statusOnly:
             image
                 .accessibilityElement()
                 .accessibilityLabel(LioTripHomeCopy.title(task, language))
-                .accessibilityValue(task.isDone ? LioTripHomeCopy.status(task, language)
-                                    : language.text("Done once it is saved in the tool", "在工具里存好后自动完成"))
+                .accessibilityValue(task.isDone
+                                    ? LioTripHomeCopy.status(task, language)
+                                    : language.pick(
+                                        en: "Done once it is saved in the tool",
+                                        zh: "在工具里存好后自动完成",
+                                        fr: "Terminé dès qu’il est enregistré dans l’outil",
+                                        ja: "ツールに保存すると自動で完了します",
+                                        ru: "Отмечается автоматически после сохранения в инструменте",
+                                        es: "Se completa automáticamente al guardarlo en la herramienta",
+                                        ko: "도구에 저장되면 자동으로 완료됩니다",
+                                        de: "Automatisch erledigt, sobald im Tool gespeichert"
+                                    ))
                 .accessibilityIdentifier("lio.trip-home.tick.\(task.key)")
         }
     }
@@ -3564,7 +4082,27 @@ struct LioTripHome: View {
                 Button {
                     if open { expandedSteps.remove(task.key) } else { expandedSteps.insert(task.key) }
                 } label: {
-                    Label(open ? language.text("Hide details", "收起详情") : language.text("Details", "详情"),
+                    Label(open
+                          ? language.pick(
+                              en: "Hide details",
+                              zh: "收起详情",
+                              fr: "Masquer les détails",
+                              ja: "詳細を隠す",
+                              ru: "Скрыть детали",
+                              es: "Ocultar detalles",
+                              ko: "상세 숨기기",
+                              de: "Details ausblenden"
+                          )
+                          : language.pick(
+                              en: "Details",
+                              zh: "详情",
+                              fr: "Détails",
+                              ja: "詳細",
+                              ru: "Подробнее",
+                              es: "Detalles",
+                              ko: "상세",
+                              de: "Details"
+                          ),
                           systemImage: open ? "chevron.up" : "chevron.down")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(LioTheme.inkSecondary)
@@ -3572,8 +4110,37 @@ struct LioTripHome: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(language.text("Details: ", "详情：") + LioTripHomeCopy.title(task, language))
-                .accessibilityValue(open ? language.text("Expanded", "已展开") : language.text("Collapsed", "已收起"))
+                .accessibilityLabel(language.pick(
+                    en: "Details: ",
+                    zh: "详情：",
+                    fr: "Détails : ",
+                    ja: "詳細：",
+                    ru: "Подробнее: ",
+                    es: "Detalles: ",
+                    ko: "상세: ",
+                    de: "Details: "
+                ) + LioTripHomeCopy.title(task, language))
+                .accessibilityValue(open
+                                    ? language.pick(
+                                        en: "Expanded",
+                                        zh: "已展开",
+                                        fr: "Déplié",
+                                        ja: "展開中",
+                                        ru: "Развёрнуто",
+                                        es: "Desplegado",
+                                        ko: "펼쳐짐",
+                                        de: "Ausgeklappt"
+                                    )
+                                    : language.pick(
+                                        en: "Collapsed",
+                                        zh: "已收起",
+                                        fr: "Replié",
+                                        ja: "折りたたみ中",
+                                        ru: "Свёрнуто",
+                                        es: "Contraído",
+                                        ko: "접힘",
+                                        de: "Eingeklappt"
+                                    ))
                 .accessibilityIdentifier("lio.trip-home.steps.toggle.\(task.key)")
                 if open {
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
@@ -3678,7 +4245,16 @@ struct LioTripHome: View {
             case "arrival":
                 Shortcut(id: "arrival", symbol: "airplane.arrival", title: LioNaming.arrivalDay.text(language), page: .arrival)
             default:
-                Shortcut(id: "roadbook", symbol: "book.closed", title: language.text("Offline & export", "离线与导出"), page: .roadbook)
+                Shortcut(id: "roadbook", symbol: "book.closed", title: language.pick(
+                    en: "Offline & export",
+                    zh: "离线与导出",
+                    fr: "Hors ligne et export",
+                    ja: "オフライン・書き出し",
+                    ru: "Офлайн и экспорт",
+                    es: "Sin conexión y exportar",
+                    ko: "오프라인·내보내기",
+                    de: "Offline & Export"
+                ), page: .roadbook)
             }
         }
     }
@@ -3687,7 +4263,16 @@ struct LioTripHome: View {
         let items = shortcutItems
         if !items.isEmpty {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                Text(language.text("For this trip", "这趟旅行用得上"))
+                Text(language.pick(
+                    en: "For this trip",
+                    zh: "这趟旅行用得上",
+                    fr: "Pour ce voyage",
+                    ja: "この旅行に役立つツール",
+                    ru: "Для этой поездки",
+                    es: "Para este viaje",
+                    ko: "이 여행에 유용한 도구",
+                    de: "Für diese Reise"
+                ))
                     .font(LioTheme.display(.title3).weight(.semibold))
                     .foregroundStyle(LioTheme.ink)
                     .accessibilityAddTraits(.isHeader)
@@ -3742,7 +4327,16 @@ struct LioTripHome: View {
                     hotelContext: hotelContext(for: activeList)
                 )
             } else {
-                ContentUnavailableView(language.text("This is no longer on your list", "这件事已经不在清单上了"),
+                ContentUnavailableView(language.pick(
+                    en: "This is no longer on your list",
+                    zh: "这件事已经不在清单上了",
+                    fr: "Cet élément ne figure plus dans votre liste",
+                    ja: "この項目はリストから外れています",
+                    ru: "Этого пункта больше нет в списке",
+                    es: "Esto ya no está en tu lista",
+                    ko: "이 항목은 더 이상 목록에 없습니다",
+                    de: "Dieser Punkt ist nicht mehr auf deiner Liste"
+                ),
                                        systemImage: "checklist")
             }
         case .schedule where canvasEnabled:
@@ -3770,7 +4364,16 @@ struct LioTripHome: View {
             if let plan = (savedPlans?.plans ?? plans).first(where: { $0.tripID == tripID }) {
                 canvasScreen(plan)
             } else {
-                ContentUnavailableView(language.text("This is no longer on your list", "这件事已经不在清单上了"),
+                ContentUnavailableView(language.pick(
+                    en: "This is no longer on your list",
+                    zh: "这件事已经不在清单上了",
+                    fr: "Cet élément ne figure plus dans votre liste",
+                    ja: "この項目はリストから外れています",
+                    ru: "Этого пункта больше нет в списке",
+                    es: "Esto ya no está en tu lista",
+                    ko: "이 항목은 더 이상 목록에 없습니다",
+                    de: "Dieser Punkt ist nicht mehr auf deiner Liste"
+                ),
                                        systemImage: "calendar")
             }
         case .roadbook:
@@ -3818,10 +4421,28 @@ struct LioTripHome: View {
         case .passport:
             NavigationStack {
                 LioTripNationalityPicker(language: language, selection: nationality,
-                                         question: language.text("Which passport do you travel on?", "用哪国护照？"))
+                                         question: language.pick(
+                                             en: "Which passport do you travel on?",
+                                             zh: "用哪国护照？",
+                                             fr: "Avec quel passeport voyagez-vous ?",
+                                             ja: "どの国のパスポートで渡航しますか？",
+                                             ru: "По какому паспорту вы путешествуете?",
+                                             es: "¿Con qué pasaporte viajas?",
+                                             ko: "어느 나라 여권으로 여행하나요?",
+                                             de: "Mit welchem Reisepass reist du?"
+                                         ))
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            Button(language.text("Cancel", "取消")) { self.sheet = nil }
+                            Button(language.pick(
+                                en: "Cancel",
+                                zh: "取消",
+                                fr: "Annuler",
+                                ja: "キャンセル",
+                                ru: "Отмена",
+                                es: "Cancelar",
+                                ko: "취소",
+                                de: "Abbrechen"
+                            )) { self.sheet = nil }
                         }
                     }
             }

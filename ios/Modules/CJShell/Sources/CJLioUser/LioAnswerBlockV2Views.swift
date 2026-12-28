@@ -224,6 +224,8 @@ struct LioAnswerBlockV2BatchView: View {
                                     )
                                     .font(.footnote.weight(.semibold))
                                     .foregroundStyle(action.isReadOnly ? LioTheme.ink : LioTheme.vermilion)
+                                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                                    .minimumScaleFactor(0.85)
                                     .padding(.horizontal, LioTheme.Spacing.sm)
                                     .frame(minHeight: 44)
                                     .background(LioTheme.surfaceSunken, in: Capsule())
@@ -293,6 +295,9 @@ struct LioAnswerBlockV2BatchView: View {
                 Text(LioAnswerBlockV2Copy.tripDraftAction(language))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(LioTheme.onVermilion)
+                    .multilineTextAlignment(.center)
+                    .minimumScaleFactor(0.85)
+                    .padding(.horizontal, LioTheme.Spacing.sm)
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .background(LioTheme.vermilion, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
             }
@@ -308,7 +313,7 @@ struct LioAnswerBlockV2BatchView: View {
 
     private func tripDiffCardView(_ diff: LioV4AnswerBlockV2TripDiffCardBlock) -> some View {
         let shape = RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous)
-        return HStack(spacing: LioTheme.Spacing.sm) {
+        let titleContent = HStack(spacing: LioTheme.Spacing.sm) {
             Image(systemName: "arrow.triangle.2.circlepath")
                 .font(.title3)
                 .foregroundStyle(LioTheme.vermilion)
@@ -319,19 +324,33 @@ struct LioAnswerBlockV2BatchView: View {
                     .foregroundStyle(LioTheme.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Spacer(minLength: LioTheme.Spacing.xs)
-            Button {
-                onReviewDiff(diff)
-            } label: {
-                Text(LioAnswerBlockV2Copy.tripDiffAction(language))
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(LioTheme.onVermilion)
-                    .padding(.horizontal, LioTheme.Spacing.md)
-                    .frame(minHeight: 44)
-                    .background(LioTheme.vermilion, in: Capsule())
+        }
+        let reviewButton = Button {
+            onReviewDiff(diff)
+        } label: {
+            Text(LioAnswerBlockV2Copy.tripDiffAction(language))
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(LioTheme.onVermilion)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                .minimumScaleFactor(0.85)
+                .padding(.horizontal, LioTheme.Spacing.md)
+                .frame(minHeight: 44)
+                .background(LioTheme.vermilion, in: Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("lio.answer.v2.trip_diff.review")
+
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: LioTheme.Spacing.sm) {
+                titleContent
+                Spacer(minLength: LioTheme.Spacing.xs)
+                reviewButton
             }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("lio.answer.v2.trip_diff.review")
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                titleContent
+                reviewButton
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(LioTheme.Spacing.md)
         .lioElevatedCard(shape)
@@ -416,24 +435,38 @@ struct LioAnswerBlockV2BatchView: View {
             )
             .font(.caption.weight(.semibold))
             .foregroundStyle(badgeColor)
-            HStack(spacing: LioTheme.Spacing.sm) {
-                Text(card.label)
-                    .font(.headline)
-                    .foregroundStyle(LioTheme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: LioTheme.Spacing.xs)
-                Button {
-                    onReviewSource(card)
-                } label: {
-                    Text(LioAnswerBlockV2Copy.linkAction(language))
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(badgeColor)
-                        .padding(.horizontal, LioTheme.Spacing.sm)
-                        .frame(minHeight: 44)
-                        .background(LioTheme.surfaceSunken, in: Capsule())
+            let reviewButton = Button {
+                onReviewSource(card)
+            } label: {
+                Text(LioAnswerBlockV2Copy.linkAction(language))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(badgeColor)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                    .minimumScaleFactor(0.85)
+                    .padding(.horizontal, LioTheme.Spacing.sm)
+                    .frame(minHeight: 44)
+                    .background(LioTheme.surfaceSunken, in: Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("lio.answer.v2.link.review")
+
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: LioTheme.Spacing.sm) {
+                    Text(card.label)
+                        .font(.headline)
+                        .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: LioTheme.Spacing.xs)
+                    reviewButton
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("lio.answer.v2.link.review")
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                    Text(card.label)
+                        .font(.headline)
+                        .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                    reviewButton
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .padding(LioTheme.Spacing.md)
@@ -471,6 +504,9 @@ struct LioAnswerBlockV2BatchView: View {
                 Text(LioAnswerBlockV2Copy.commerceAction(language))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(LioTheme.ink)
+                    .multilineTextAlignment(.center)
+                    .minimumScaleFactor(0.85)
+                    .padding(.horizontal, LioTheme.Spacing.sm)
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
             }

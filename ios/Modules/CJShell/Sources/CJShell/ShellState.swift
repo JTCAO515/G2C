@@ -10,6 +10,7 @@ public enum ShellLanguage: String, CaseIterable, Codable, Hashable, Sendable {
     case russian = "ru-RU"
     case spanish = "es"
     case korean = "ko-KR"
+    case german = "de-DE"
 
     public var bcp47: String { lioLanguage.bcp47 }
     public var wireCode: String { lioLanguage.wireCode }
@@ -26,6 +27,7 @@ public enum ShellLanguage: String, CaseIterable, Codable, Hashable, Sendable {
         case .russian: .russian
         case .spanish: .spanish
         case .korean: .korean
+        case .german: .german
         }
     }
 
@@ -38,11 +40,25 @@ public enum ShellLanguage: String, CaseIterable, Codable, Hashable, Sendable {
         case .russian: self = .russian
         case .spanish: self = .spanish
         case .korean: self = .korean
+        case .german: self = .german
         }
     }
 
     public init(normalizing raw: String) {
         self.init(LioLanguage(normalizing: raw))
+    }
+
+    public func pick(
+        en: String,
+        zh: String,
+        fr: String,
+        ja: String,
+        ru: String,
+        es: String,
+        ko: String,
+        de: String
+    ) -> String {
+        lioLanguage.pick(en: en, zh: zh, fr: fr, ja: ja, ru: ru, es: es, ko: ko, de: de)
     }
 
     /// Legacy binary helper kept for compatibility; non-Chinese languages always fall back to `english`.
@@ -66,10 +82,14 @@ public enum ShellTab: String, CaseIterable, Codable, Sendable {
 
     public func title(_ language: ShellLanguage) -> String {
         switch self {
-        case .assistant: language.text("Assistant", "助手")
-        case .trips: language.text("Trips", "行程")
-        case .plugins: language.text("Plugins", "插件")
-        case .memory: language.text("Memory", "记忆")
+        case .assistant:
+            language.pick(en: "Assistant", zh: "助手", fr: "Assistant", ja: "アシスタント", ru: "Помощник", es: "Asistente", ko: "어시스턴트", de: "Assistent")
+        case .trips:
+            language.pick(en: "Trips", zh: "行程", fr: "Voyages", ja: "旅程", ru: "Поездки", es: "Viajes", ko: "여행", de: "Reisen")
+        case .plugins:
+            language.pick(en: "Plugins", zh: "插件", fr: "Modules", ja: "プラグイン", ru: "Модули", es: "Complementos", ko: "플러그인", de: "Module")
+        case .memory:
+            language.pick(en: "Memory", zh: "记忆", fr: "Mémoire", ja: "メモリ", ru: "Память", es: "Memoria", ko: "메모리", de: "Speicher")
         }
     }
 }
@@ -84,9 +104,12 @@ public enum MemoryGroup: String, CaseIterable, Codable, Sendable {
 
     public func title(_ language: ShellLanguage) -> String {
         switch self {
-        case .facts: language.text("Facts", "事实")
-        case .experiences: language.text("Experiences", "经历")
-        case .preferences: language.text("Preferences", "偏好")
+        case .facts:
+            language.pick(en: "Facts", zh: "事实", fr: "Faits", ja: "基本情報", ru: "Факты", es: "Datos", ko: "기본 정보", de: "Fakten")
+        case .experiences:
+            language.pick(en: "Experiences", zh: "经历", fr: "Expériences", ja: "体験", ru: "Опыт", es: "Experiencias", ko: "경험", de: "Erlebnisse")
+        case .preferences:
+            language.pick(en: "Preferences", zh: "偏好", fr: "Préférences", ja: "好み", ru: "Предпочтения", es: "Preferencias", ko: "선호", de: "Vorlieben")
         }
     }
 }
