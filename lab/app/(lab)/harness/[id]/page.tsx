@@ -81,7 +81,7 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
       {comparisonIds.length > 0 && (
         <section className="card" aria-labelledby="variants-by-question">
           <h2 id="variants-by-question">逐种问法的证据与改进方向</h2>
-          <p className="small muted">同轮由 DeepSeek Flash 作答，至少两位评委都完成两份回答的盲评才算一组（现为 Opus 和 Astra，之前有千问和 Opus）。质量按整段对话评，准确性按 1–4 分计，耗时单列。每种问法目标 {COMPARISON_REPEATS} 组，重复作答用于观察波动。</p>
+          <p className="small muted">同轮由 DeepSeek Flash 作答，至少两位评委都完成两份回答的盲评才算一组（按 5 家白名单顺位挑前两位跨家族主裁判：首选 GPT-6.3 Astra 与 Gemini 4 Argon，按需顺延 Qwen 4 Max / HY4；历史记录只读兼容）。质量按整段对话评，准确性按 1–4 分计，耗时单列。每种问法目标 {COMPARISON_REPEATS} 组，重复作答用于观察波动。</p>
           {comparisonIds.map((questionId, index) => {
             const question = comparisonQuestions.find((row) => row.id === questionId);
             const round = items[0].test_result?.by_question?.[questionId]?.sample_round;

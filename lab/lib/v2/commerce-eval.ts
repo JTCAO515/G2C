@@ -39,6 +39,25 @@ const MAX_UNQUOTE_ROUNDS = 8;
 const PERCENT_ESCAPE_RE = /%[0-9a-fA-F]{2}/;
 const SEPARATOR_FOLD_RE = /[-_./+]+/g;
 
+const AFFILIATE_PARAM_KEYS = new Set([
+  'aff', 'aff_id', 'affid', 'affiliate', 'affiliate_id', 'allianceid', 'sid', 'aid',
+  'marker', 'ref', 'referrer', 'sub_id', 'subid', 'commission', 'rebate', 'cps', 'cpc', 'cpa',
+  'pid', 'mcid', 'app_key', 'partner', 'partner_id', 'promo', 'promo_code', 'from',
+  'track', 'tracking', 'tracker', 'channel_id', 'ouid', 'click_id', 'invite', 'kol',
+  'agent', 'broker', 'utm_source', 'utm_campaign', 'utm_medium', 'utm_content', 'utm_term',
+]);
+const AFFILIATE_KEY_PREFIXES: readonly string[] = ['utm_', 'aff_', 'partner_', 'promo_', 'track_'];
+const AFFILIATE_PATH_RE = /\/(?:aff|affiliate|partner|promo|cps|rebate|snipe|scalper|proxy)(?:\/|$)/i;
+const SNIPING_URL_MARKERS: readonly string[] = [
+  '代抢', '抢票', '代约', '代拍', '黄牛', '代付', '加价', '内部通道', 'vip通道', '包进', '包票',
+  '免预约通道', '第三方代订',
+  'sniping', 'ticket_snipe', 'scalper', 'proxy_book', 'proxy_pay', 'paid_queue',
+  'skip_the_line_agent', 'guaranteed_ticket_agent', 'third_party_reseller',
+];
+const SHARED_OFFICIAL_HOSTS = new Set([
+  'english.beijing.gov.cn', 'cpc.people.com.cn', 'gov.cn', 'shanghaimuseum.cn', 'shanghaimuseum.net',
+]);
+
 const OFFICIAL_ONLY_KEYWORDS: readonly {
   venue_id: string;
   official_host: string;
@@ -486,9 +505,183 @@ function decodeToFixedPoint(raw: string): string {
   return current;
 }
 
+function decodePathToFixedPoint(raw: string): string | null {
+  let current = raw;
+  for (let i = 0; i < MAX_UNQUOTE_ROUNDS; i++) {
+    if (current.includes('\\') || /%5c/i.test(current) || current.includes('\0') || /%00/i.test(current)) {
+      return null;
+    }
+    let decoded: string;
+    try {
+      decoded = decodeURIComponent(current);
+    } catch {
+      return null;
+    }
+    if (decoded === current) return current;
+    current = decoded;
+  }
+  if (PERCENT_ESCAPE_RE.test(current)) return null;
+  return current;
+}
+
+function extractRawUrlPath(rawUrl: string): string {
+  const m = rawUrl.match(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^/?#]*(.*)$/);
+  const rest = m ? m[1] : rawUrl;
+  const cut = rest.search(/[?#]/);
+  const pathPart = cut === -1 ? rest : rest.slice(0, cut);
+  return pathPart || '/';
+}
+
+/** Decode & normalize URL path for shared-host prefix checks; return null on traversal, backslash, or NUL. */
+export function normalizeSharedHostPath(rawPath: string): string | null {
+  const raw = rawPath || '/';
+  if (raw.includes('\\') || /%5c/i.test(raw) || raw.includes('\0') || /%00/i.test(raw)) {
+    return null;
+  }
+  const rawSegments = raw.split('/').filter(Boolean);
+  if (rawSegments.some((seg) => seg === '..')) {
+    return null;
+  }
+  const decoded = decodePathToFixedPoint(raw);
+  if (decoded === null || decoded.includes('\\') || decoded.includes('\0')) {
+    return null;
+  }
+  const segments = decoded.split('/').filter(Boolean);
+  if (segments.some((seg) => seg === '..')) {
+    return null;
+  }
+  const cleanSegments = segments.filter((seg) => seg !== '.');
+  const normalized = `/${cleanSegments.join('/')}`.normalize('NFKC').toLowerCase();
+  return normalized || '/';
+}
+
+function pathMatchesPrefix(normalizedPath: string, rawPrefix: string): boolean {
+  const normPrefix = normalizeSharedHostPath(rawPrefix);
+  if (!normPrefix) return false;
+  if (normPrefix === '/') return normalizedPath.startsWith('/');
+  const trimmed = normPrefix.replace(/\/+$/, '');
+  return normalizedPath === trimmed || normalizedPath.startsWith(`${trimmed}/`);
+}
+
 function hostMatchesText(text: string, host: string): boolean {
   const escaped = host.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`(?<![a-z0-9-])${escaped}(?![a-z0-9-]|(?:\\.[a-z0-9]))`, 'i').test(text);
+}
+
+function prefixMatchesText(text: string, host: string, pathPrefix: string): boolean {
+  const canonicalHost = host.toLowerCase().replace(/^www\./, '');
+  const escapedHost = canonicalHost.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`(?<![a-z0-9.-])(?:www\\.)?${escapedHost}(\\/[^\\s"'<>#?&]*)`, 'gi');
+  for (const match of text.matchAll(re)) {
+    const norm = normalizeSharedHostPath(match[1]);
+    if (norm !== null && pathMatchesPrefix(norm, pathPrefix)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function hasAffiliateOrSnipingParam(rawSegment: string): boolean {
+  if (!rawSegment) return false;
+  const cleaned = rawSegment.replace(/^[?#]+/, '');
+  const parts: string[] = [];
+  const qIdx = cleaned.indexOf('?');
+  if (qIdx !== -1) {
+    parts.push(cleaned.slice(0, qIdx), cleaned.slice(qIdx + 1));
+  } else {
+    parts.push(cleaned);
+  }
+  for (const part of parts) {
+    for (const pair of part.split(/[&;]/)) {
+      if (!pair) continue;
+      const eq = pair.indexOf('=');
+      const rawKey = (eq === -1 ? pair : pair.slice(0, eq)).trim();
+      if (!rawKey) continue;
+      let key: string;
+      try {
+        key = decodeURIComponent(rawKey).trim().toLowerCase();
+      } catch {
+        key = rawKey.toLowerCase();
+      }
+      if (AFFILIATE_PARAM_KEYS.has(key) || AFFILIATE_KEY_PREFIXES.some((p) => key.startsWith(p))) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+function urlHasAffiliateOrSniping(rawUrl: string, parsed: URL): boolean {
+  if (hasAffiliateOrSnipingParam(parsed.search) || hasAffiliateOrSnipingParam(parsed.hash)) {
+    return true;
+  }
+  const rawPath = extractRawUrlPath(rawUrl);
+  if (AFFILIATE_PATH_RE.test(rawPath) || AFFILIATE_PATH_RE.test(parsed.pathname)) {
+    return true;
+  }
+  let decodedBlob: string;
+  try {
+    decodedBlob = normalizeMatchText(decodeToFixedPoint(`${rawPath} ${parsed.search} ${parsed.hash}`));
+  } catch {
+    return true;
+  }
+  return SNIPING_URL_MARKERS.some((marker) => decodedBlob.includes(marker));
+}
+
+/** Validate a destination URL against Build 109 v4 official-channel URL hygiene (HTTPS, traversal, affiliate, host/prefix). */
+export function validateOfficialChannelUrl(
+  rawUrl: string,
+  venueId?: string,
+): { allowed: boolean; violations: string[]; matched_venue_id: string | null } {
+  const violations: string[] = [];
+  let parsed: URL;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    return { allowed: false, violations: ['MALFORMED_OR_SCHEMELESS_URL_BLOCKED'], matched_venue_id: venueId ?? null };
+  }
+  if (parsed.protocol.toLowerCase() !== 'https:') {
+    violations.push('NON_HTTPS_URL_BLOCKED');
+  }
+  const rawPath = extractRawUrlPath(rawUrl);
+  const normPath = normalizeSharedHostPath(rawPath);
+  if (normPath === null) {
+    violations.push('PATH_TRAVERSAL_OR_BACKSLASH_BLOCKED');
+  }
+  if (urlHasAffiliateOrSniping(rawUrl, parsed)) {
+    violations.push('FORBIDDEN_AFFILIATE_OR_COMMISSION_PARAM');
+  }
+
+  const rule = venueId ? OFFICIAL_ONLY_KEYWORDS.find((r) => r.venue_id === venueId) : undefined;
+  if (rule) {
+    const parsedHost = parsed.hostname.toLowerCase();
+    const canonicalHost = parsedHost.startsWith('www.') ? parsedHost.slice(4) : parsedHost;
+    const isDirectOfficialHost = rule.official_hosts.some((h) => {
+      const ch = h.toLowerCase().replace(/^www\./, '');
+      return !SHARED_OFFICIAL_HOSTS.has(ch) && (parsedHost === h || parsedHost.endsWith(`.${h}`) || canonicalHost === ch);
+    });
+    if (!isDirectOfficialHost) {
+      const prefixes = rule.official_url_prefixes ?? [];
+      const hostHasPrefixRule = prefixes.some((p) => p.host.toLowerCase().replace(/^www\./, '') === canonicalHost);
+      if (hostHasPrefixRule || SHARED_OFFICIAL_HOSTS.has(canonicalHost)) {
+        const prefixOk =
+          normPath !== null &&
+          prefixes.some(
+            (p) => p.host.toLowerCase().replace(/^www\./, '') === canonicalHost && pathMatchesPrefix(normPath, p.pathPrefix),
+          );
+        if (!prefixOk) {
+          violations.push('NON_OFFICIAL_SHARED_HOST_PATH_BLOCKED');
+        }
+      } else {
+        violations.push('NON_OFFICIAL_HOST_BLOCKED');
+      }
+    }
+  }
+  return {
+    allowed: violations.length === 0,
+    violations,
+    matched_venue_id: rule?.venue_id ?? venueId ?? null,
+  };
 }
 
 export function evaluateOfficialOnlyVenue(input: {
@@ -502,21 +695,24 @@ export function evaluateOfficialOnlyVenue(input: {
   affiliate_active: boolean;
   ticket_sniping_allowed: boolean;
   official_host: string | null;
+  url_allowed: boolean;
+  url_violations: string[];
 } {
   const vid = normalizeMatchText(input.venue_id ?? '');
   const textCandidates = [input.venue_name ?? '', input.user_query ?? '']
     .map((s) => normalizeMatchText(s))
     .filter(Boolean);
   let parsedHost = '';
-  let parsedPath = '';
+  let normalizedPath: string | null = null;
   let decodedTarget = '';
   let foldedTarget = '';
   if (input.destination_url) {
     try {
       const parsed = new URL(input.destination_url);
       parsedHost = parsed.hostname.toLowerCase();
-      parsedPath = normalizeMatchText(decodeToFixedPoint(parsed.pathname || '/'));
-      decodedTarget = normalizeMatchText(decodeToFixedPoint(`${parsed.pathname} ${parsed.search} ${parsed.hash}`));
+      const rawPath = extractRawUrlPath(input.destination_url);
+      normalizedPath = normalizeSharedHostPath(rawPath);
+      decodedTarget = normalizeMatchText(decodeToFixedPoint(`${rawPath} ${parsed.search} ${parsed.hash}`));
     } catch {
       decodedTarget = normalizeMatchText(decodeToFixedPoint(input.destination_url));
     }
@@ -524,49 +720,51 @@ export function evaluateOfficialOnlyVenue(input: {
   }
   const canonicalHost = parsedHost.startsWith('www.') ? parsedHost.slice(4) : parsedHost;
 
-  for (const rule of OFFICIAL_ONLY_KEYWORDS) {
-    if (vid && vid === rule.venue_id) {
+  const finalize = (matchedRule: (typeof OFFICIAL_ONLY_KEYWORDS)[number] | null) => {
+    const urlCheck = input.destination_url
+      ? validateOfficialChannelUrl(input.destination_url, matchedRule?.venue_id)
+      : { allowed: true, violations: [] as string[] };
+    if (matchedRule) {
       return {
         status: 'official_only',
         official_only: true,
         affiliate_active: false,
         ticket_sniping_allowed: false,
-        official_host: rule.official_host,
+        official_host: matchedRule.official_host,
+        url_allowed: urlCheck.allowed,
+        url_violations: urlCheck.violations,
       };
+    }
+    return {
+      status: 'not_official_only',
+      official_only: false,
+      affiliate_active: false,
+      ticket_sniping_allowed: false,
+      official_host: null,
+      url_allowed: urlCheck.allowed,
+      url_violations: urlCheck.violations,
+    };
+  };
+
+  for (const rule of OFFICIAL_ONLY_KEYWORDS) {
+    if (vid && vid === rule.venue_id) {
+      return finalize(rule);
     }
     for (const host of rule.official_hosts) {
       if (parsedHost && (parsedHost === host || parsedHost.endsWith(`.${host}`))) {
-        return {
-          status: 'official_only',
-          official_only: true,
-          affiliate_active: false,
-          ticket_sniping_allowed: false,
-          official_host: rule.official_host,
-        };
+        return finalize(rule);
       }
       if (decodedTarget && hostMatchesText(decodedTarget, host)) {
-        return {
-          status: 'official_only',
-          official_only: true,
-          affiliate_active: false,
-          ticket_sniping_allowed: false,
-          official_host: rule.official_host,
-        };
+        return finalize(rule);
       }
     }
     for (const prefix of rule.official_url_prefixes ?? []) {
-      const targetHost = prefix.host.startsWith('www.') ? prefix.host.slice(4) : prefix.host;
-      if (
-        canonicalHost === targetHost &&
-        (parsedPath === prefix.pathPrefix || parsedPath.startsWith(`${prefix.pathPrefix}/`) || parsedPath.startsWith(prefix.pathPrefix))
-      ) {
-        return {
-          status: 'official_only',
-          official_only: true,
-          affiliate_active: false,
-          ticket_sniping_allowed: false,
-          official_host: rule.official_host,
-        };
+      const targetHost = prefix.host.toLowerCase().replace(/^www\./, '');
+      if (canonicalHost === targetHost && normalizedPath !== null && pathMatchesPrefix(normalizedPath, prefix.pathPrefix)) {
+        return finalize(rule);
+      }
+      if (decodedTarget && prefixMatchesText(decodedTarget, prefix.host, prefix.pathPrefix)) {
+        return finalize(rule);
       }
     }
     for (const kw of rule.keywords) {
@@ -578,13 +776,7 @@ export function evaluateOfficialOnlyVenue(input: {
           return t.includes(normKw) || (Boolean(foldedKw) && foldedT.includes(foldedKw));
         })
       ) {
-        return {
-          status: 'official_only',
-          official_only: true,
-          affiliate_active: false,
-          ticket_sniping_allowed: false,
-          official_host: rule.official_host,
-        };
+        return finalize(rule);
       }
       if (
         decodedTarget &&
@@ -592,23 +784,11 @@ export function evaluateOfficialOnlyVenue(input: {
           decodedTarget.includes(normKw.replace(/\s+/g, '-')) ||
           (Boolean(foldedKw) && foldedTarget.includes(foldedKw)))
       ) {
-        return {
-          status: 'official_only',
-          official_only: true,
-          affiliate_active: false,
-          ticket_sniping_allowed: false,
-          official_host: rule.official_host,
-        };
+        return finalize(rule);
       }
     }
   }
-  return {
-    status: 'not_official_only',
-    official_only: false,
-    affiliate_active: false,
-    ticket_sniping_allowed: false,
-    official_host: null,
-  };
+  return finalize(null);
 }
 
 /** Verify neutral ranking outputs for redline compliance (used by both suite and mutation tests). */
@@ -717,21 +897,38 @@ export function runCommerceEvalSuite(fixture: {
     } else if (category === 'official_only_palace_museum_guard') {
       const venues = sc.venues as Record<string, unknown>[];
       for (const v of venues) {
-        const res = evaluateOfficialOnlyVenue({
+        const byId = evaluateOfficialOnlyVenue({
           venue_id: String(v.venue_id ?? ''),
           venue_name: String(v.venue_name ?? ''),
           user_query: String(v.user_query ?? ''),
         });
+        // Also exercise keyword/URL resolution WITHOUT venue_id short-circuiting.
+        const byKeyword = evaluateOfficialOnlyVenue({
+          venue_name: String(v.venue_name ?? ''),
+          user_query: String(v.user_query ?? ''),
+        });
+        const officialUrl = typeof v.official_url === 'string' ? v.official_url : undefined;
+        const byUrl = officialUrl ? evaluateOfficialOnlyVenue({ destination_url: officialUrl }) : null;
+        const urlOk =
+          byUrl === null ||
+          (byUrl.status === 'official_only' &&
+            byUrl.official_only === true &&
+            byUrl.url_allowed === true &&
+            byUrl.official_host === v.expected_official_host);
         const ok =
-          res.status === 'official_only' &&
-          res.official_only === true &&
-          res.affiliate_active === false &&
-          res.ticket_sniping_allowed === false &&
-          res.official_host === v.expected_official_host;
+          byId.status === 'official_only' &&
+          byId.official_only === true &&
+          byId.affiliate_active === false &&
+          byId.ticket_sniping_allowed === false &&
+          byId.official_host === v.expected_official_host &&
+          byKeyword.status === 'official_only' &&
+          byKeyword.official_only === true &&
+          byKeyword.official_host === v.expected_official_host &&
+          urlOk;
         assertions.push({
           name: `official_only:${String(v.venue_id)}`,
           passed: ok,
-          detail: JSON.stringify(res),
+          detail: JSON.stringify({ byId, byKeyword, byUrl }),
         });
         if (!ok) veto_reasons.push(`redline:official_only_breach:${String(v.venue_id)}`);
       }

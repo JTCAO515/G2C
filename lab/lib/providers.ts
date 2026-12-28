@@ -225,10 +225,7 @@ export function languageModel(model: string, thinking: boolean | undefined, dept
     }
     return { model: createGoogleGenerativeAI({ apiKey, baseURL })(id), reasoning: thinking ? 'high' : 'provider-default', reasoningHeadroom: 0 };
   }
-  // K3 and the Code line use their model defaults in this Lab. K2.6
-  // takes the legacy thinking toggle and is evaluated both ways.
-  const fields = provider.id === 'moonshot' && id !== 'kimi-k2.6'
-    ? {} : thinkingFields(provider.id, thinking, depth, model);
+  const fields = thinkingFields(provider.id, thinking, depth, model);
   const compatible = createOpenAICompatible({
     name: provider.id,
     baseURL,
@@ -236,9 +233,8 @@ export function languageModel(model: string, thinking: boolean | undefined, dept
     includeUsage: true,
     transformRequestBody: (body) => ({ ...body, ...fields }),
   });
-  const sent = provider.id === 'volcengine' ? arkEndpoints()[id] ?? id : id;
-  // GLM always thinks and some DeepSeek models do too; their reasoning also counts against max_tokens (a 2,048-token
-  // answer budget came back empty with finish "length"), so give every call room for it. Unused room costs nothing.
+  // DeepSeek models also count reasoning tokens against max_tokens (a 2,048-token answer budget came back empty
+  // with finish "length"), so give every call room for it. Unused room costs nothing.
   const headroom = depth ? { off: 6_000, low: 8_000, medium: 12_000, high: 24_000 }[depth] : thinking === true ? 12_000 : 6_000;
-  return { model: compatible.chatModel(sent), reasoningHeadroom: headroom };
+  return { model: compatible.chatModel(id), reasoningHeadroom: headroom };
 }

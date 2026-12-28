@@ -1,6 +1,19 @@
 import { readFile } from 'node:fs/promises';
+import { registerHooks } from 'node:module';
+import { extname } from 'node:path';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+
+const libRoot = new URL('../lib/', import.meta.url).href;
+registerHooks({
+  resolve(specifier, context, next) {
+    if (context.parentURL?.startsWith(libRoot) && specifier.startsWith('.')) {
+      if (!extname(specifier)) return next(specifier + '.ts', context);
+      if (specifier.endsWith('.json')) return { ...next(specifier, context), importAttributes: { type: 'json' } };
+    }
+    return next(specifier, context);
+  },
+});
 import {
   ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, CLAUDE_SONNET, COMPARISON_JURY,
   DEEPSEEK_FLASH, DEEPSEEK_PRO, EVALUATOR_POLICY, FOCUS_SCREEN_JUDGE, FOCUS_SCREEN_JUDGES,
@@ -121,4 +134,43 @@ test('5-provider whitelist audit: all 10 active models priced, env example clean
 
   const classifiersSrc = await readFile(new URL('../lib/decision/classifiers.ts', import.meta.url), 'utf8');
   assert.match(classifiersSrc, /answerModel:\s*DEEPSEEK_FLASH/);
+  assert.match(classifiersSrc, /classifiers:\s*\[\]/);
+  assert.match(classifiersSrc, /const TYPESAFE_DISABLED\s*=\s*true/);
+  assert.match(classifiersSrc, /const ALIYUN_DISABLED\s*=\s*true/);
+
+  const harnessPageSrc = await readFile(new URL('../app/(lab)/harness/[id]/page.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(harnessPageSrc, /现为\s*Opus|之前有千问和\s*Opus/);
+
+  const contestantsPageSrc = await readFile(new URL('../app/(lab)/contestants/page.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(contestantsPageSrc, /volcengine\/|zhipu\/|anthropic\/|deepseek\/deepseek-v4-pro/);
+});
+
+test('runJev and runTongyi refuse calls at function level even when API keys are set', async () => {
+  const { classifier, DEFAULT_DECISION_SETTINGS } = await import('../lib/decision/classifiers.ts');
+  assert.deepEqual(DEFAULT_DECISION_SETTINGS.classifiers, []);
+  const prevTypesafe = process.env.TYPESAFE_API_KEY;
+  const prevDash = process.env.DASHSCOPE_API_KEY;
+  process.env.TYPESAFE_API_KEY = 'fake-test-key';
+  process.env.DASHSCOPE_API_KEY = 'fake-test-key';
+  try {
+    const jev = classifier('jev');
+    assert.ok(jev);
+    assert.equal(jev.ready(), false);
+    await assert.rejects(
+      () => jev.run([], 'Plan a 3-day trip to Beijing', DEFAULT_DECISION_SETTINGS),
+      /已停用 TypeSafe Jev/,
+    );
+    const tongyi = classifier('tongyi-intent');
+    assert.ok(tongyi);
+    assert.equal(tongyi.ready(), false);
+    await assert.rejects(
+      () => tongyi.run([], 'Plan a 3-day trip to Beijing', DEFAULT_DECISION_SETTINGS),
+      /已停用阿里云/,
+    );
+  } finally {
+    if (prevTypesafe === undefined) delete process.env.TYPESAFE_API_KEY;
+    else process.env.TYPESAFE_API_KEY = prevTypesafe;
+    if (prevDash === undefined) delete process.env.DASHSCOPE_API_KEY;
+    else process.env.DASHSCOPE_API_KEY = prevDash;
+  }
 });

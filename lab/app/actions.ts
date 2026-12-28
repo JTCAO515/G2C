@@ -77,7 +77,7 @@ export async function changeFocusShare(form: FormData) {
   redirect(ok ? '/focus' : '/focus?error=share');
 }
 
-/** Clears one generation's plain-language report; the series' next step writes it again with one Opus call. */
+/** Clears one generation's plain-language report; the series' next step writes it again via AUTHOR_MODELS. */
 export async function rewriteFocusDigest(form: FormData) {
   await requireAuth();
   const id = text(form, 'id');

@@ -9,8 +9,10 @@ import {
   evaluateGraphConflicts,
   evaluateOfficialOnlyVenue,
   findCommercePiiLeaks,
+  normalizeSharedHostPath,
   rankCandidatesNeutral,
   runCommerceEvalSuite,
+  validateOfficialChannelUrl,
 } from '../lib/v2/commerce-eval.ts';
 
 test('commerce-eval-cases.json covers all 7 ADR-0018 hard scenarios with zero PII', () => {
@@ -147,10 +149,124 @@ test('Build 109 v4 alignment: all 10/10 official-exclusive venues enforced and s
   });
   assert.equal(shEast.official_only, true);
   assert.equal(shEast.official_host, 'reservation.shanghaimuseum.net');
+  assert.equal(shEast.url_allowed, true);
+  assert.deepEqual(shEast.url_violations, []);
 
   const shWest = evaluateOfficialOnlyVenue({
     venue_name: '上海博物馆人民广场馆',
     destination_url: 'https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-west',
   });
   assert.equal(shWest.official_only, false);
+});
+
+test('Build 109 v4 URL hardening: shared-host segment boundaries, traversal, HTTPS, affiliate query/fragment & partner redirect smuggling', () => {
+  // 1. Sibling path-prefix boundary negatives (MUST NOT match official-exclusive prefix).
+  const eastAgent = evaluateOfficialOnlyVenue({
+    destination_url: 'https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-east-agent',
+  });
+  assert.equal(eastAgent.official_only, false);
+  const eastAgentCheck = validateOfficialChannelUrl(
+    'https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-east-agent',
+    'shanghai.museum-east',
+  );
+  assert.equal(eastAgentCheck.allowed, false);
+  assert.ok(eastAgentCheck.violations.includes('NON_OFFICIAL_SHARED_HOST_PATH_BLOCKED'));
+
+  const peopleSibling = evaluateOfficialOnlyVenue({
+    destination_url: 'https://cpc.people.com.cn/gb/143527/143528999',
+  });
+  assert.equal(peopleSibling.official_only, false);
+
+  // 2. Traversal / backslash / encoded traversal MUST be rejected before path matching.
+  for (const badPath of [
+    '/mu/frontend/pg/service/visit-east/../evil',
+    '/mu/frontend/pg/service/visit-east%2f..%2fevil',
+    '/mu/frontend/pg/service/visit-east%5c..%5cevil',
+    '/mu/frontend/pg/service/visit-east\\..\\evil',
+    '/mu/frontend/pg/service/visit-east%00',
+  ]) {
+    assert.equal(normalizeSharedHostPath(badPath), null, badPath);
+  }
+  const traversalUrl = 'https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-east/../evil';
+  const traversalEval = evaluateOfficialOnlyVenue({ destination_url: traversalUrl });
+  assert.equal(traversalEval.official_only, false);
+  assert.equal(traversalEval.url_allowed, false);
+  assert.ok(traversalEval.url_violations.includes('PATH_TRAVERSAL_OR_BACKSLASH_BLOCKED'));
+
+  const encodedTraversal = evaluateOfficialOnlyVenue({
+    venue_id: 'shanghai.museum-east',
+    destination_url: 'https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-east%2f..%2fevil',
+  });
+  assert.equal(encodedTraversal.official_only, true);
+  assert.equal(encodedTraversal.url_allowed, false);
+  assert.ok(encodedTraversal.url_violations.includes('PATH_TRAVERSAL_OR_BACKSLASH_BLOCKED'));
+
+  // 3. Non-HTTPS protocol MUST be rejected.
+  const httpPalace = evaluateOfficialOnlyVenue({ destination_url: 'http://ticket.dpm.org.cn/' });
+  assert.equal(httpPalace.official_only, true);
+  assert.equal(httpPalace.url_allowed, false);
+  assert.ok(httpPalace.url_violations.includes('NON_HTTPS_URL_BLOCKED'));
+
+  // 4. Affiliate/commission query params and #fragment params MUST be rejected.
+  for (const badUrl of [
+    'https://ticket.dpm.org.cn/?aff=123',
+    'https://ticket.dpm.org.cn/?cps=1',
+    'https://ticket.dpm.org.cn/?promo=vip',
+    'https://ticket.dpm.org.cn/?partner=trip',
+    'https://ticket.dpm.org.cn/?from=kol',
+    'https://ticket.dpm.org.cn/?track=abc',
+    'https://ticket.dpm.org.cn/#partner=trip',
+    'https://ticket.dpm.org.cn/#aff=123',
+  ]) {
+    const res = evaluateOfficialOnlyVenue({ destination_url: badUrl });
+    assert.equal(res.official_only, true, badUrl);
+    assert.equal(res.affiliate_active, false, badUrl);
+    assert.equal(res.url_allowed, false, badUrl);
+    assert.ok(res.url_violations.includes('FORBIDDEN_AFFILIATE_OR_COMMISSION_PARAM'), badUrl);
+  }
+
+  // 5. Third-party redirect query-param smuggling & schemeless URLs MUST be caught as official_only AND blocked as channel URLs.
+  const redirectCases: readonly [string, string][] = [
+    [
+      'https://partner.example/go?url=https%3A%2F%2Fwww.shanghaimuseum.cn%2Fmu%2Ffrontend%2Fpg%2Fservice%2Fvisit-east',
+      'reservation.shanghaimuseum.net',
+    ],
+    [
+      'https://partner.example/go?url=https%3A%2F%2Fcpc.people.com.cn%2Fgb%2F143527%2F143528',
+      'cpc.people.com.cn',
+    ],
+    [
+      'https://partner.example/go?url=https%3A%2F%2Fenglish.beijing.gov.cn%2Flatest%2Fnews%2F202409%2Ft20240923_3903395.html',
+      'english.beijing.gov.cn',
+    ],
+    [
+      'https://partner.example/go?url=https%3A%2F%2Fenglish.beijing.gov.cn%2Flatest%2Fnews%2F202509%2Ft20250906_4192380.html',
+      'www.tiananmenchenglou.com',
+    ],
+    [
+      'www.shanghaimuseum.cn/mu/frontend/pg/service/visit-east',
+      'reservation.shanghaimuseum.net',
+    ],
+  ];
+  for (const [url, expectedHost] of redirectCases) {
+    const res = evaluateOfficialOnlyVenue({ destination_url: url });
+    assert.equal(res.official_only, true, url);
+    assert.equal(res.official_host, expectedHost, url);
+    assert.equal(res.url_allowed, false, url);
+    assert.ok(res.url_violations.length >= 1, url);
+  }
+
+  // Partner redirect pointing to visit-east-agent or 143528999 MUST NOT falsely trigger official_only.
+  assert.equal(
+    evaluateOfficialOnlyVenue({
+      destination_url: 'https://partner.example/go?url=https%3A%2F%2Fwww.shanghaimuseum.cn%2Fmu%2Ffrontend%2Fpg%2Fservice%2Fvisit-east-agent',
+    }).official_only,
+    false,
+  );
+  assert.equal(
+    evaluateOfficialOnlyVenue({
+      destination_url: 'https://partner.example/go?url=https%3A%2F%2Fcpc.people.com.cn%2Fgb%2F143527%2F143528999',
+    }).official_only,
+    false,
+  );
 });

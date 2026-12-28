@@ -42,7 +42,7 @@ export default async function Contestants({ searchParams }: { searchParams: Prom
 
       <form action={addContestant} className="card grid" style={{ gap: 10, marginTop: 16 }}>
         <b>加一个选手</b>
-        {error === 'model' && <span className="small" style={{ color: 'var(--bad)' }}>模型名要写成“供应商/模型”，例如 deepseek/deepseek-v4-pro</span>}
+        {error === 'model' && <span className="small" style={{ color: 'var(--bad)' }}>模型名要写成“供应商/模型”，例如 deepseek/deepseek-flash</span>}
         <div className="row">
           <label className="field">模型（5 家白名单：openai/、google/、dashscope/、deepseek/、hunyuan/ 开头，后面写该家控制台里的模型名）<input type="text" name="model" placeholder="deepseek/deepseek-flash" required /></label>
           <label className="field">显示名<input type="text" name="label" placeholder="DeepSeek Flash" /></label>

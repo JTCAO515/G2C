@@ -62,7 +62,7 @@ export const DEFAULT_DECISION_SETTINGS: DecisionSettings = {
   dailyClassifyCap: 400,
   dailyE2ECap: 24,
   answerModel: DEEPSEEK_FLASH,
-  classifiers: ['jev', 'tongyi-intent', 'qwen4-max', 'qwen-flash'],
+  classifiers: [],
 };
 
 const SECRET = /(sk-|Bearer\s+)[\w.*-]{6,}/g;
@@ -83,7 +83,10 @@ async function recordUsage(model: string, ok: boolean, inputTokens: number, outp
 }
 
 // ---------- TypeSafe Jev ----------
+const TYPESAFE_DISABLED = true;
 async function runJev(history: Turn[], message: string, settings: DecisionSettings): Promise<Decision> {
+  // Strictly locked 5-provider whitelist: TypeSafe is outside ACTIVE_PROVIDERS. Refuse directly here as well.
+  if (TYPESAFE_DISABLED) throw new Error('Lab 已停用 TypeSafe Jev，不再调用非 5 家白名单供应商');
   const key = process.env.TYPESAFE_API_KEY;
   if (!key) throw new Error('没有 TYPESAFE_API_KEY');
   const usageKey = `typesafe/${settings.jevModel}`;
