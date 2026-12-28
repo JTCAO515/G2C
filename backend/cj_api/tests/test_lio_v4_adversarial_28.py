@@ -1674,7 +1674,9 @@ class Build109Adversarial28Tests(unittest.TestCase):
             res = validate_plan_projection(plan, world.registry, official_gate=world.official_gate)
             self.assertTrue(res.verified)
             assert res.rendered is not None
-            self.assertIn(f'pace={copied_pace_only}', res.rendered.body_markdown)
+            from cj_api.lio_v4_geo import _PACE_LABELS
+            self.assertIn(_PACE_LABELS[loc][copied_pace_only], res.rendered.body_markdown)
+            self.assertNotIn('pace=', res.rendered.body_markdown)
             for cid in res.rendered.verified_entity_ids:
                 ent = world.registry.get(cid)
                 assert ent is not None

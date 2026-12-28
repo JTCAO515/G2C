@@ -1,8 +1,11 @@
 // Checking a batch of hand-written questions before any is written. Pure (no database), so it can be tested.
 import type { QuestionChecks } from './checks.ts';
 
+export const SUPPORTED_LOCALES = ['zh', 'en', 'ja', 'ko', 'fr', 'es', 'ru', 'de'] as const;
+export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number];
+
 export type ImportQuestion = {
-  id: string | null; locale: 'zh' | 'en'; scenario: string; turns: string[]; checks: QuestionChecks;
+  id: string | null; locale: SupportedLocale; scenario: string; turns: string[]; checks: QuestionChecks;
   why: string | null; reference: string | null; tags: string[];
 };
 
@@ -61,8 +64,10 @@ export function validateBatch(raw: unknown, scenarios: Record<string, string>): 
     const x = item as Record<string, unknown>;
     const turns = typeof x.turns === 'string' ? [x.turns] : x.turns;
     if (!strings(turns, 600) || !turns.length || turns.length > 4) { errors.push(`${where}：turns 应是 1–4 句游客发言，每句不超过 600 字`); return; }
-    const locale = x.locale === 'en' ? 'en' : x.locale === 'zh' ? 'zh' : null;
-    if (!locale) { errors.push(`${where}：locale 只能是 zh 或 en`); return; }
+    const locale = typeof x.locale === 'string' && (SUPPORTED_LOCALES as readonly string[]).includes(x.locale)
+      ? (x.locale as SupportedLocale)
+      : null;
+    if (!locale) { errors.push(`${where}：locale 只能是 ${SUPPORTED_LOCALES.join(' / ')}`); return; }
     const scenario = typeof x.scenario === 'string' && Object.hasOwn(scenarios, x.scenario) ? x.scenario : null;
     if (!scenario) { errors.push(`${where}：scenario 只能是 ${Object.keys(scenarios).join(' / ')}`); return; }
     if (scenario === 'followup' && turns.length < 2) errors.push(`${where}：多轮追问题至少两句`);

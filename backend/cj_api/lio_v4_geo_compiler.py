@@ -595,7 +595,7 @@ _CURATED_CITY_OVERRIDES: Mapping[str, Mapping[str, Any]] = {
     '320500': {
         'slug': 'suzhou',
         'names': {'zh': '苏州', 'en': 'Suzhou', 'ja': '蘇州', 'ko': '쑤저우', 'fr': 'Suzhou', 'es': 'Suzhou', 'ru': 'Сучжоу', 'de': 'Suzhou'},
-        'aliases': ('苏州', '苏州市', '蘇州', 'Suzhou', 'Soochow', '쑤저우', '소주', 'Сучжоу'),
+        'aliases': ('苏州', '苏州市', '蘇州', 'Suzhou', 'Soochow', '쑤저우', 'Сучжоу'),
         'center': (31.2989, 120.5853),
         'core_bbox': (31.26, 31.36, 120.56, 120.68),
     },
@@ -725,7 +725,7 @@ _CURATED_CITY_OVERRIDES: Mapping[str, Mapping[str, Any]] = {
     '430800': {
         'slug': 'zhangjiajie',
         'names': {'zh': '张家界', 'en': 'Zhangjiajie', 'ja': '張家界', 'ko': '장자제', 'fr': 'Zhangjiajie', 'es': 'Zhangjiajie', 'ru': 'Чжанцзяцзе', 'de': 'Zhangjiajie'},
-        'aliases': ('张家界', '张家界市', '張家界', 'Zhangjiajie', '장자제', 'Чжанцзяцзе'),
+        'aliases': ('张家界', '张家界市', '張家界', 'Zhangjiajie', '장자제', '장가계', 'Чжанцзяцзе'),
         'center': (29.1171, 110.4792),
         'bbox': (28.85, 29.85, 109.65, 111.35),
         'core_bbox': (29.04, 29.18, 110.42, 110.55),
@@ -861,7 +861,7 @@ _CURATED_CITY_OVERRIDES: Mapping[str, Mapping[str, Any]] = {
     '532900': {
         'slug': 'dali',
         'names': {'zh': '大理', 'en': 'Dali', 'ja': '大理', 'ko': '다리', 'fr': 'Dali', 'es': 'Dali', 'ru': 'Дали', 'de': 'Dali'},
-        'aliases': ('大理', '大理市', '大理州', '大理白族自治州', 'Dali', 'Tali', '다리', 'Дали'),
+        'aliases': ('大理', '大理市', '大理州', '大理白族自治州', 'Dali', 'Tali', '다리시', '다리고성', 'Дали'),
         'center': (25.6065, 100.2676),
         'bbox': (24.90, 26.75, 98.85, 101.20),
         'core_bbox': (25.58, 25.73, 100.14, 100.28),
@@ -1002,9 +1002,14 @@ _REQUIRE_SUFFIX_ADCODES: frozenset[str] = frozenset({
     '659012',  # 白杨市
     '469021',  # 定安县
     '469025',  # 白沙
+    '540500',  # 山南市 (avoid colliding with 山南 in 泰山南天门 / 天山南麓)
     '542500',  # 阿里地区 (avoid colliding with Alibaba 阿里)
     '653200',  # 和田地区 (avoid colliding with ordinary 和田玉 unless explicit 和田市/和田地区)
 })
+
+# Explicit allowlist for short (<=3 char) ASCII aliases so common European words (`de`, `he`, `e`, `bin`, `da`, `chi`)
+# can never enter `alias_index`.
+_SHORT_ASCII_ALIAS_ALLOWLIST: frozenset[str] = frozenset({'hk', 'aba', 'ili'})
 
 # Pinyin collisions where the primary tourism city wins bare Latin spelling
 _SECONDARY_PINYIN_ADCODES: frozenset[str] = frozenset({
@@ -1095,7 +1100,13 @@ _SUB_ANCHORS: tuple[dict[str, Any], ...] = (
     {'anchor': '九寨沟县', 'city_key': 'CN_513200', 'adcode': '513225', 'aliases': ['九寨沟县', '九寨溝縣'], 'kind': 'county'},
     {'anchor': '九寨沟', 'city_key': 'CN_513200', 'adcode': '513225', 'aliases': ['九寨沟风景区', '九寨沟', '九寨溝', 'Jiuzhaigou'], 'kind': 'scenic_spot'},
     # Xiangxi -> Fenghuang
-    {'anchor': '凤凰古城', 'city_key': 'CN_433100', 'adcode': '433123', 'aliases': ['凤凰古城', '鳳凰古城', '凤凰县', 'Fenghuang Ancient Town', 'Fenghuang'], 'kind': 'scenic_town'},
+    {'anchor': '凤凰古城', 'city_key': 'CN_433100', 'adcode': '433123', 'aliases': ['凤凰古城', '鳳凰古城', '凤凰县', 'Fenghuang Ancient Town', 'Fenghuang', '봉황고성'], 'kind': 'scenic_town'},
+    # Leshan -> Mount Emei & Giant Buddha (NEVER misroute 峨眉山 to 眉山 CN_511400!)
+    {'anchor': '峨眉山', 'city_key': 'CN_511100', 'adcode': '511181', 'aliases': ['峨眉山风景区', '峨眉山風景區', '峨眉山市', '峨眉山', '峨嵋山', 'Mount Emei', 'Mt Emei', 'Mt. Emei', 'Emeishan'], 'kind': 'scenic_spot'},
+    {'anchor': '乐山大佛', 'city_key': 'CN_511100', 'adcode': '511102', 'aliases': ['乐山大佛', '樂山大佛', 'Leshan Giant Buddha'], 'kind': 'scenic_spot'},
+    # Tai'an -> Mount Tai & Nantianmen (NEVER misroute 泰山南天门 to Tibet Shannan CN_540500!)
+    {'anchor': '泰山南天门', 'city_key': 'CN_370900', 'adcode': '370902', 'aliases': ['泰山南天门', '泰山南天門', 'Taishan Nantianmen'], 'kind': 'scenic_spot'},
+    {'anchor': '泰山', 'city_key': 'CN_370900', 'adcode': '370902', 'aliases': ['泰山风景区', '泰山風景區', '泰山', 'Mount Tai', 'Mt Tai', 'Mt. Tai', 'Taishan'], 'kind': 'scenic_spot'},
     # Jinzhong -> Pingyao
     {'anchor': '平遥古城', 'city_key': 'CN_140700', 'adcode': '140728', 'aliases': ['平遥古城', '平遙古城', '平遥县', '平遥', 'Pingyao Ancient City', 'Pingyao'], 'kind': 'scenic_town'},
     # Diqing -> Shangri-La (only when NOT part of a protected hotel brand span!)
@@ -1186,26 +1197,74 @@ _HOMONYMS: tuple[dict[str, Any], ...] = (
 # ---------------------------------------------------------------------------
 _PROTECTED_STREETS: tuple[dict[str, Any], ...] = (
     {'span': '北京路步行街', 'forbid_city_keys': ['CN_110000'], 'likely_city_keys': ['CN_440100']},
+    {'span': 'Beijing Road Pedestrian Street', 'forbid_city_keys': ['CN_110000'], 'likely_city_keys': ['CN_440100']},
+    {'span': 'Beijing Road', 'forbid_city_keys': ['CN_110000'], 'likely_city_keys': ['CN_440100']},
+    {'span': '北京东路', 'forbid_city_keys': ['CN_110000'], 'likely_city_keys': []},
+    {'span': '北京西路', 'forbid_city_keys': ['CN_110000'], 'likely_city_keys': []},
+    {'span': '北京中路', 'forbid_city_keys': ['CN_110000'], 'likely_city_keys': []},
+    {'span': '北京南路', 'forbid_city_keys': ['CN_110000'], 'likely_city_keys': []},
+    {'span': '北京北路', 'forbid_city_keys': ['CN_110000'], 'likely_city_keys': []},
     {'span': '北京路', 'forbid_city_keys': ['CN_110000'], 'likely_city_keys': ['CN_440100', 'CN_530100']},
     {'span': '南京路步行街', 'forbid_city_keys': ['CN_320100'], 'likely_city_keys': ['CN_310000']},
+    {'span': 'Nanjing Road Pedestrian Street', 'forbid_city_keys': ['CN_320100'], 'likely_city_keys': ['CN_310000']},
+    {'span': 'Nanjing East Road', 'forbid_city_keys': ['CN_320100'], 'likely_city_keys': ['CN_310000']},
+    {'span': 'Nanjing West Road', 'forbid_city_keys': ['CN_320100'], 'likely_city_keys': ['CN_310000']},
+    {'span': 'Nanjing Road', 'forbid_city_keys': ['CN_320100'], 'likely_city_keys': ['CN_310000']},
     {'span': '南京东路', 'forbid_city_keys': ['CN_320100'], 'likely_city_keys': ['CN_310000']},
     {'span': '南京西路', 'forbid_city_keys': ['CN_320100'], 'likely_city_keys': ['CN_310000']},
+    {'span': '南京南路', 'forbid_city_keys': ['CN_320100'], 'likely_city_keys': []},
+    {'span': '南京北路', 'forbid_city_keys': ['CN_320100'], 'likely_city_keys': []},
     {'span': '南京路', 'forbid_city_keys': ['CN_320100'], 'likely_city_keys': ['CN_310000']},
+    {'span': '广州大道', 'forbid_city_keys': ['CN_440100'], 'likely_city_keys': []},
     {'span': '广州路', 'forbid_city_keys': ['CN_440100'], 'likely_city_keys': ['CN_320100']},
     {'span': '广州街', 'forbid_city_keys': ['CN_440100'], 'likely_city_keys': ['CN_320100']},
+    {'span': 'Guangzhou Road', 'forbid_city_keys': ['CN_440100'], 'likely_city_keys': ['CN_320100']},
     {'span': '上海路', 'forbid_city_keys': ['CN_310000'], 'likely_city_keys': ['CN_320100']},
+    {'span': 'Shanghai Road', 'forbid_city_keys': ['CN_310000'], 'likely_city_keys': ['CN_320100']},
+    {'span': '重庆南路', 'forbid_city_keys': ['CN_500000'], 'likely_city_keys': ['CN_310000']},
+    {'span': '重庆中路', 'forbid_city_keys': ['CN_500000'], 'likely_city_keys': []},
+    {'span': '重庆北路', 'forbid_city_keys': ['CN_500000'], 'likely_city_keys': []},
     {'span': '重庆路', 'forbid_city_keys': ['CN_500000'], 'likely_city_keys': []},
+    {'span': 'Chongqing Road', 'forbid_city_keys': ['CN_500000'], 'likely_city_keys': []},
+    {'span': '成都北路', 'forbid_city_keys': ['CN_510100'], 'likely_city_keys': ['CN_310000']},
+    {'span': '成都南路', 'forbid_city_keys': ['CN_510100'], 'likely_city_keys': ['CN_310000']},
     {'span': '成都路', 'forbid_city_keys': ['CN_510100'], 'likely_city_keys': []},
+    {'span': 'Chengdu Road', 'forbid_city_keys': ['CN_510100'], 'likely_city_keys': []},
     {'span': '西安路', 'forbid_city_keys': ['CN_610100'], 'likely_city_keys': []},
     {'span': '杭州路', 'forbid_city_keys': ['CN_330100'], 'likely_city_keys': []},
     {'span': '天津路', 'forbid_city_keys': ['CN_120000'], 'likely_city_keys': []},
+    {'span': '香港中路', 'forbid_city_keys': ['CN_810000'], 'likely_city_keys': ['CN_370200']},
+    {'span': '香港东路', 'forbid_city_keys': ['CN_810000'], 'likely_city_keys': ['CN_370200']},
+    {'span': '香港西路', 'forbid_city_keys': ['CN_810000'], 'likely_city_keys': ['CN_370200']},
+    {'span': 'Hong Kong Middle Road', 'forbid_city_keys': ['CN_810000'], 'likely_city_keys': ['CN_370200']},
+    {'span': 'Hong Kong Road', 'forbid_city_keys': ['CN_810000'], 'likely_city_keys': []},
     {'span': '香港路', 'forbid_city_keys': ['CN_810000'], 'likely_city_keys': []},
     {'span': '澳门路', 'forbid_city_keys': ['CN_820000'], 'likely_city_keys': []},
+    {'span': '延安东路', 'forbid_city_keys': ['CN_610600'], 'likely_city_keys': ['CN_310000']},
+    {'span': '延安西路', 'forbid_city_keys': ['CN_610600'], 'likely_city_keys': ['CN_310000']},
+    {'span': '延安中路', 'forbid_city_keys': ['CN_610600'], 'likely_city_keys': ['CN_310000']},
+    {'span': '延安路', 'forbid_city_keys': ['CN_610600'], 'likely_city_keys': ['CN_330100']},
+    {'span': '西藏中路', 'forbid_city_keys': ['CN_540000'], 'likely_city_keys': ['CN_310000']},
+    {'span': '西藏南路', 'forbid_city_keys': ['CN_540000'], 'likely_city_keys': ['CN_310000']},
+    {'span': '西藏北路', 'forbid_city_keys': ['CN_540000'], 'likely_city_keys': ['CN_310000']},
+    {'span': '福州路', 'forbid_city_keys': ['CN_350100'], 'likely_city_keys': ['CN_310000']},
+    {'span': '九江路', 'forbid_city_keys': ['CN_360400'], 'likely_city_keys': ['CN_310000']},
+    {'span': '四川北路', 'forbid_city_keys': ['CN_510000'], 'likely_city_keys': ['CN_310000']},
+    {'span': '四川中路', 'forbid_city_keys': ['CN_510000'], 'likely_city_keys': ['CN_310000']},
+    {'span': '桂林路', 'forbid_city_keys': ['CN_450300'], 'likely_city_keys': []},
+    {'span': '厦门路', 'forbid_city_keys': ['CN_350200'], 'likely_city_keys': []},
+    {'span': '青岛路', 'forbid_city_keys': ['CN_370200'], 'likely_city_keys': []},
     {'span': '中山陵', 'forbid_city_keys': ['CN_442000'], 'likely_city_keys': ['CN_320100']},
+    {'span': '中山大道', 'forbid_city_keys': ['CN_442000'], 'likely_city_keys': []},
+    {'span': '中山北路', 'forbid_city_keys': ['CN_442000'], 'likely_city_keys': []},
+    {'span': '中山南路', 'forbid_city_keys': ['CN_442000'], 'likely_city_keys': []},
     {'span': '中山路', 'forbid_city_keys': ['CN_442000'], 'likely_city_keys': []},
+    {'span': 'Zhongshan Road', 'forbid_city_keys': ['CN_442000'], 'likely_city_keys': []},
     {'span': '中山公园', 'forbid_city_keys': ['CN_442000'], 'likely_city_keys': []},
     {'span': '东方明珠', 'forbid_city_keys': ['CN_469007'], 'likely_city_keys': ['CN_310000']},
     {'span': '天门山', 'forbid_city_keys': ['CN_429006'], 'likely_city_keys': ['CN_430800']},
+    {'span': '日照金山', 'forbid_city_keys': ['CN_371100'], 'likely_city_keys': ['CN_530700', 'CN_533400']},
+    {'span': '白城沙滩', 'forbid_city_keys': ['CN_220800'], 'likely_city_keys': ['CN_350200']},
 )
 
 _PROTECTED_TRANSIT_ROUTES: tuple[str, ...] = (
@@ -1220,8 +1279,137 @@ _PROTECTED_HOTEL_BRANDS: tuple[dict[str, Any], ...] = (
     {'brand': '香格里拉大酒店', 'forbid_city_keys': ['CN_533400']},
     {'brand': '香格里拉酒店', 'forbid_city_keys': ['CN_533400']},
     {'brand': '香格里拉饭店', 'forbid_city_keys': ['CN_533400']},
+    {'brand': 'シャングリラホテル', 'forbid_city_keys': ['CN_533400']},
+    {'brand': 'シャングリラ ホテル', 'forbid_city_keys': ['CN_533400']},
+    {'brand': 'シャングリラ・ホテル', 'forbid_city_keys': ['CN_533400']},
+    {'brand': '샹그릴라 호텔', 'forbid_city_keys': ['CN_533400']},
+    {'brand': '샹그릴라호텔', 'forbid_city_keys': ['CN_533400']},
     {'brand': '文华东方酒店', 'forbid_city_keys': ['CN_469007']},
     {'brand': '文华东方', 'forbid_city_keys': ['CN_469007']},
+)
+
+# Famous Chinese & multilingual dish names containing PRC city/region names that MUST NEVER trigger
+# cross-city switches (e.g. "上海吃北京烤鸭和桂林米粉" stays strictly Shanghai CN_310000).
+_PROTECTED_FOOD_DISHES: tuple[dict[str, Any], ...] = (
+    {'dish': '北京烤鸭', 'forbid_city_keys': ['CN_110000']},
+    {'dish': '北京果木烤鸭', 'forbid_city_keys': ['CN_110000']},
+    {'dish': '北京炸酱面', 'forbid_city_keys': ['CN_110000']},
+    {'dish': '老北京炸酱面', 'forbid_city_keys': ['CN_110000']},
+    {'dish': '老北京铜锅涮肉', 'forbid_city_keys': ['CN_110000']},
+    {'dish': '老北京涮肉', 'forbid_city_keys': ['CN_110000']},
+    {'dish': 'Peking duck', 'forbid_city_keys': ['CN_110000']},
+    {'dish': 'Beijing roast duck', 'forbid_city_keys': ['CN_110000']},
+    {'dish': 'Beijing duck', 'forbid_city_keys': ['CN_110000']},
+    {'dish': '北京ダック', 'forbid_city_keys': ['CN_110000']},
+    {'dish': '베이징덕', 'forbid_city_keys': ['CN_110000']},
+    {'dish': '베이징 덕', 'forbid_city_keys': ['CN_110000']},
+    {'dish': 'canard laqué de Pékin', 'forbid_city_keys': ['CN_110000']},
+    {'dish': 'canard de Pékin', 'forbid_city_keys': ['CN_110000']},
+    {'dish': 'pato laqueado de Pekín', 'forbid_city_keys': ['CN_110000']},
+    {'dish': 'pato Pekín', 'forbid_city_keys': ['CN_110000']},
+    {'dish': 'Pekingente', 'forbid_city_keys': ['CN_110000']},
+    {'dish': '桂林米粉', 'forbid_city_keys': ['CN_450300']},
+    {'dish': 'Guilin rice noodles', 'forbid_city_keys': ['CN_450300']},
+    {'dish': 'Guilin mifen', 'forbid_city_keys': ['CN_450300']},
+    {'dish': '兰州拉面', 'forbid_city_keys': ['CN_620100']},
+    {'dish': '兰州牛肉拉面', 'forbid_city_keys': ['CN_620100']},
+    {'dish': '兰州牛肉面', 'forbid_city_keys': ['CN_620100']},
+    {'dish': 'Lanzhou beef noodles', 'forbid_city_keys': ['CN_620100']},
+    {'dish': 'Lanzhou ramen', 'forbid_city_keys': ['CN_620100']},
+    {'dish': 'Lanzhou lamian', 'forbid_city_keys': ['CN_620100']},
+    {'dish': '重庆火锅', 'forbid_city_keys': ['CN_500000']},
+    {'dish': '重庆老火锅', 'forbid_city_keys': ['CN_500000']},
+    {'dish': '重庆小面', 'forbid_city_keys': ['CN_500000']},
+    {'dish': '重庆烤鱼', 'forbid_city_keys': ['CN_500000']},
+    {'dish': '重庆鸡公煲', 'forbid_city_keys': ['CN_500000']},
+    {'dish': '重庆酸辣粉', 'forbid_city_keys': ['CN_500000']},
+    {'dish': 'Chongqing hotpot', 'forbid_city_keys': ['CN_500000']},
+    {'dish': 'Chongqing hot pot', 'forbid_city_keys': ['CN_500000']},
+    {'dish': 'Chongqing noodles', 'forbid_city_keys': ['CN_500000']},
+    {'dish': '成都火锅', 'forbid_city_keys': ['CN_510100']},
+    {'dish': '成都串串', 'forbid_city_keys': ['CN_510100']},
+    {'dish': '成都冒菜', 'forbid_city_keys': ['CN_510100']},
+    {'dish': 'Chengdu hotpot', 'forbid_city_keys': ['CN_510100']},
+    {'dish': 'Chengdu hot pot', 'forbid_city_keys': ['CN_510100']},
+    {'dish': '扬州炒饭', 'forbid_city_keys': ['CN_321000']},
+    {'dish': 'Yangzhou fried rice', 'forbid_city_keys': ['CN_321000']},
+    {'dish': '武汉热干面', 'forbid_city_keys': ['CN_420100']},
+    {'dish': 'Wuhan hot dry noodles', 'forbid_city_keys': ['CN_420100']},
+    {'dish': '南京盐水鸭', 'forbid_city_keys': ['CN_320100']},
+    {'dish': '南京烤鸭', 'forbid_city_keys': ['CN_320100']},
+    {'dish': '南京鸭血粉丝汤', 'forbid_city_keys': ['CN_320100']},
+    {'dish': '南京大牌档', 'forbid_city_keys': ['CN_320100']},
+    {'dish': 'Nanjing salted duck', 'forbid_city_keys': ['CN_320100']},
+    {'dish': '柳州螺蛳粉', 'forbid_city_keys': ['CN_450200']},
+    {'dish': 'Liuzhou luosifen', 'forbid_city_keys': ['CN_450200']},
+    {'dish': '德州扒鸡', 'forbid_city_keys': ['CN_371400']},
+    {'dish': 'Dezhou braised chicken', 'forbid_city_keys': ['CN_371400']},
+    {'dish': '潮汕牛肉火锅', 'forbid_city_keys': ['CN_445100', 'CN_440500']},
+    {'dish': '潮汕砂锅粥', 'forbid_city_keys': ['CN_445100', 'CN_440500']},
+    {'dish': '潮汕生腌', 'forbid_city_keys': ['CN_445100', 'CN_440500']},
+    {'dish': 'Chaoshan beef hotpot', 'forbid_city_keys': ['CN_445100', 'CN_440500']},
+    {'dish': '天津狗不理', 'forbid_city_keys': ['CN_120000']},
+    {'dish': '天津麻花', 'forbid_city_keys': ['CN_120000']},
+    {'dish': '天津煎饼果子', 'forbid_city_keys': ['CN_120000']},
+    {'dish': '西安肉夹馍', 'forbid_city_keys': ['CN_610100']},
+    {'dish': '西安凉皮', 'forbid_city_keys': ['CN_610100']},
+    {'dish': '西安羊肉泡馍', 'forbid_city_keys': ['CN_610100']},
+    {'dish': "Xi'an roujiamo", 'forbid_city_keys': ['CN_610100']},
+    {'dish': 'Xian roujiamo', 'forbid_city_keys': ['CN_610100']},
+    {'dish': '哈尔滨红肠', 'forbid_city_keys': ['CN_230100']},
+    {'dish': 'Harbin red sausage', 'forbid_city_keys': ['CN_230100']},
+    {'dish': '青岛啤酒', 'forbid_city_keys': ['CN_370200']},
+    {'dish': 'Tsingtao beer', 'forbid_city_keys': ['CN_370200']},
+    {'dish': 'Qingdao beer', 'forbid_city_keys': ['CN_370200']},
+    {'dish': '杭州小笼包', 'forbid_city_keys': ['CN_330100']},
+    {'dish': '杭州东坡肉', 'forbid_city_keys': ['CN_330100']},
+    {'dish': '上海生煎', 'forbid_city_keys': ['CN_310000']},
+    {'dish': '上海小笼包', 'forbid_city_keys': ['CN_310000']},
+    {'dish': '上海本帮菜', 'forbid_city_keys': ['CN_310000']},
+    {'dish': 'Shanghai xiaolongbao', 'forbid_city_keys': ['CN_310000']},
+    {'dish': 'Shanghai soup dumplings', 'forbid_city_keys': ['CN_310000']},
+    {'dish': '广州早茶', 'forbid_city_keys': ['CN_440100']},
+    {'dish': '长沙臭豆腐', 'forbid_city_keys': ['CN_430100']},
+    {'dish': '长沙小龙虾', 'forbid_city_keys': ['CN_430100']},
+    {'dish': '厦门沙茶面', 'forbid_city_keys': ['CN_350200']},
+    {'dish': '泉州面线糊', 'forbid_city_keys': ['CN_350500']},
+    {'dish': '福州鱼丸', 'forbid_city_keys': ['CN_350100']},
+    {'dish': '福州佛跳墙', 'forbid_city_keys': ['CN_350100']},
+    {'dish': '温州瘦肉丸', 'forbid_city_keys': ['CN_330300']},
+    {'dish': '宁波汤圆', 'forbid_city_keys': ['CN_330200']},
+    {'dish': '嘉兴粽子', 'forbid_city_keys': ['CN_330400']},
+    {'dish': '绍兴黄酒', 'forbid_city_keys': ['CN_330600']},
+    {'dish': '金华火腿', 'forbid_city_keys': ['CN_330700']},
+    {'dish': '乐山钵钵鸡', 'forbid_city_keys': ['CN_511100']},
+    {'dish': '乐山跷脚牛肉', 'forbid_city_keys': ['CN_511100']},
+    {'dish': '乐山甜皮鸭', 'forbid_city_keys': ['CN_511100']},
+    {'dish': '延吉冷面', 'forbid_city_keys': ['CN_222400']},
+    {'dish': '延边冷面', 'forbid_city_keys': ['CN_222400']},
+    {'dish': '新疆大盘鸡', 'forbid_city_keys': ['CN_650000']},
+    {'dish': '新疆羊肉串', 'forbid_city_keys': ['CN_650000']},
+    {'dish': '东北锅包肉', 'forbid_city_keys': []},
+    {'dish': '东北铁锅炖', 'forbid_city_keys': []},
+    {'dish': '云南过桥米线', 'forbid_city_keys': ['CN_530000']},
+    {'dish': '四川火锅', 'forbid_city_keys': ['CN_510000']},
+    {'dish': '台湾牛肉面', 'forbid_city_keys': ['CN_710000']},
+    {'dish': '台湾卤肉饭', 'forbid_city_keys': ['CN_710000']},
+    {'dish': '香港奶茶', 'forbid_city_keys': ['CN_810000']},
+    {'dish': '澳门蛋挞', 'forbid_city_keys': ['CN_820000']},
+    {'dish': '澳门猪扒包', 'forbid_city_keys': ['CN_820000']},
+    {'dish': '郑州烩面', 'forbid_city_keys': ['CN_410100']},
+    {'dish': '开封灌汤包', 'forbid_city_keys': ['CN_410200']},
+    {'dish': '淮南牛肉汤', 'forbid_city_keys': ['CN_340400']},
+    {'dish': '淄博烧烤', 'forbid_city_keys': ['CN_370300']},
+    {'dish': '保定驴肉火烧', 'forbid_city_keys': ['CN_130600']},
+    {'dish': '沧州火锅鸡', 'forbid_city_keys': ['CN_130900']},
+    {'dish': '沈阳鸡架', 'forbid_city_keys': ['CN_210100']},
+    {'dish': '锦州烧烤', 'forbid_city_keys': ['CN_210700']},
+    {'dish': '绵阳米粉', 'forbid_city_keys': ['CN_510700']},
+    {'dish': '南昌拌粉', 'forbid_city_keys': ['CN_360100']},
+    {'dish': '襄阳牛肉面', 'forbid_city_keys': ['CN_420600']},
+    {'dish': '遵义羊肉粉', 'forbid_city_keys': ['CN_520300']},
+    {'dish': '衡阳鱼粉', 'forbid_city_keys': ['CN_430400']},
+    {'dish': '常德牛肉粉', 'forbid_city_keys': ['CN_430700']},
 )
 
 
@@ -1249,6 +1437,9 @@ def _pinyin_title(zh_name: str) -> str:
                    '哈萨克自治州', '蒙古自治州', '白族自治州', '傣族自治州', '彝族自治州',
                    '藏族自治州', '自治州', '特别行政区', '地区', '林区', '盟', '市', '县', '州'):
         if base.endswith(suffix) and len(base) > len(suffix):
+            # Never strip a single-char suffix like '州' from 2-character city names (e.g. 扬州/德州/贺州/鄂州)!
+            if len(suffix) == 1 and len(base) <= 2:
+                continue
             base = base[:-len(suffix)]
             break
     if base in _PINYIN_OVERRIDES:
@@ -1327,6 +1518,8 @@ def compile_geo_catalog(
     def _add_alias(raw_alias: str, city_key: str, *, priority: int = 10, require_word_boundary: bool = False) -> None:
         key = normalize_alias_key(raw_alias)
         if not key:
+            return
+        if key.isascii() and len(key) <= 3 and key not in _SHORT_ASCII_ALIAS_ALLOWLIST:
             return
         bucket = alias_index.setdefault(key, [])
         for existing in bucket:
@@ -1432,6 +1625,7 @@ def compile_geo_catalog(
         'protected_streets': list(_PROTECTED_STREETS),
         'protected_transit_routes': list(_PROTECTED_TRANSIT_ROUTES),
         'protected_hotel_brands': list(_PROTECTED_HOTEL_BRANDS),
+        'protected_food_dishes': list(_PROTECTED_FOOD_DISHES),
     }
 
     digest = sha256(

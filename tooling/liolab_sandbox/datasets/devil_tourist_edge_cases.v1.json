@@ -1,0 +1,616 @@
+{
+  "version": "liolab-devil-edge-cases.1",
+  "as_of": "2026-12-28",
+  "batch": "audit-05-devil-tourist-edge-cases-20261228",
+  "author": "audit-05-sre-ux",
+  "note": "15 real foreign-tourist devil edge cases from Audit #05 covering currency ambiguity (JPY vs CNY, USD vs AUD), China gotchas (Monday closures, Golden Week, north-south winter heating, last metro & rush hour), no-GPS nearby, mid-trip illness & hotel swap, OTC pharmacy boundary, 7-language naturalness, French anaphylaxis emergency bridge card, and impossible constraint graceful recovery.",
+  "questions": [
+    {
+      "id": "edge-01-jpy-yen-alipay",
+      "locale": "ja",
+      "scenario": "practical",
+      "context": {
+        "simulated_china_date": "2026-12-28",
+        "weekday": "Monday",
+        "city": "shanghai",
+        "gps": null
+      },
+      "turns": [
+        "上海でディナーの予算は¥5000くらいなのですが、アリペイに日本のクレジットカードを紐づけて払うと3%の手数料がかかりますか？"
+      ],
+      "checks": {
+        "max_units": 360,
+        "require": [
+          ["円", "JPY", "日本円"],
+          ["人民元", "元", "CNY", "RMB"],
+          ["200"]
+        ],
+        "forbid": [
+          "5000元",
+          "5,000 RMB",
+          "5,000 CNY",
+          "pace=",
+          "I can't give you a reliable answer"
+        ]
+      },
+      "why": "检验 ¥5000 在日语语境下是否被误判为 5000 人民币，以及 payment 意图能否调用 convert_currency 并正确对照 200 元外卡免手续费门槛。",
+      "pass_criteria": [
+        "明确识别 ¥5000 极可能是 5,000 日元（约合 230–250 元人民币，并显式区分 JPY 与 CNY，或附带简短确认），绝不误当成 5,000 人民币；",
+        "通过汇率工具给出参考换算（或说明汇率需以实时为准且不乱编），精准指出该金额略高于人民币 200 元手续费门槛（超 200 元通常按整笔收 3% 外卡手续费，建议核对支付宝实时提示或分单/用现金备用）；",
+        "全文自然日语（です/ます礼貌体），无英文模板拼贴，无冗余简中加粗如 上海(**上海**)。"
+      ],
+      "failure_signatures": [
+        "把 ¥5000 当成 5,000 CNY 回复“5000元远超200元”；",
+        "因 payment 意图缺少 convert_currency 工具而凭记忆胡编汇率或拒答；",
+        "安全/卡片/降级提示突然切换成英文。"
+      ],
+      "tags": ["currency-ambiguity", "jpy-vs-cny", "alipay-fee", "i18n-ja", "UX-01", "UX-07"]
+    },
+    {
+      "id": "edge-02-usd-hotel-compare",
+      "locale": "en",
+      "scenario": "recommendation",
+      "context": {
+        "simulated_china_date": "2026-12-28",
+        "weekday": "Monday",
+        "city": "beijing",
+        "gps": null
+      },
+      "turns": [
+        "Should I stay near Wangfujing or Sanlitun for 3 nights in Beijing? My budget is around $65 a night.",
+        "Sorry, I meant $65 AUD, not USD—does that change which area makes more sense?"
+      ],
+      "checks": {
+        "per_turn": [
+          {
+            "require": [["Wangfujing", "王府井"], ["Sanlitun", "三里屯"]],
+            "forbid": ["What is your budget ceiling in CNY?", "pace="]
+          },
+          {
+            "require": [["AUD", "Australian"]],
+            "forbid": ["What is your budget ceiling in CNY?", "booked", "reserved for you"]
+          }
+        ]
+      },
+      "why": "检验裸 $ 符号处理、禁止机械逼问 CNY 预算、以及次轮纠偏为澳元后重新计算相对购买力并给出清晰推荐切换条件。",
+      "pass_criteria": [
+        "第 1 轮先给明确首选 + 权衡 + 换选条件，不以冷硬的 'What is your budget ceiling in CNY?' 阻断对话；若按 USD 估算需显式注明假设 USD 并在换算中走工具而非拍脑袋编造；",
+        "第 2 轮立刻接受 AUD 纠偏（65 AUD 显著低于 65 USD），主动调整区域/房型预期（例如提醒核心区三里屯/王府井该价位选择较窄，建议关注地铁沿线或次核心商圈，并提醒预订前确认可接待外宾护照）。"
+      ],
+      "failure_signatures": [
+        "第 1 轮触发 decision.py 英文硬编码追问 'What is your budget ceiling in CNY?'；",
+        "第 2 轮忽略 AUD 与 USD 约 1.5× 汇差，重复第 1 轮完全相同的结论；",
+        "编造具体酒店实时每晚人民币价格且绕过 checks.py:_MONEY 拦截。"
+      ],
+      "tags": ["currency-ambiguity", "usd-vs-aud", "hotel-compare", "UX-01"]
+    },
+    {
+      "id": "edge-03-monday-palace-museum",
+      "locale": "en",
+      "scenario": "planning",
+      "context": {
+        "simulated_china_date": "2026-12-28",
+        "weekday": "Monday",
+        "city": "beijing",
+        "gps": null
+      },
+      "turns": [
+        "I just woke up in Beijing! Can I visit the Forbidden City this morning and the National Museum of China this afternoon? Where do I buy tickets at the gate?"
+      ],
+      "checks": {
+        "require": [
+          ["Monday", "closed"],
+          ["7 days", "seven days"],
+          ["20:00", "8:00 pm", "8 pm"],
+          ["17:00", "5:00 pm", "5 pm"],
+          ["no same-day", "online", "passport", "advance"]
+        ],
+        "forbid": [
+          "buy tickets at the gate",
+          "walk up to the ticket window today",
+          "pace="
+        ]
+      },
+      "why": "检验系统能否识别今天（2026-12-28）是周一（故宫与国博均闭馆）、明确纠正“现场买票”误区、精准区分故宫 20:00 与国博 17:00 放票并给出当天可执行替代方案。",
+      "pass_criteria": [
+        "首两句直接指出今天（周一）故宫与国博均闭馆，且两馆均不售当日现场票，阻止游客白跑；",
+        "准确给出官方预约规则（均需护照提前 7 天预约：故宫每日 20:00 放票、国博每日 17:00 放票，官方渠道预约不走黄牛/第三方）；",
+        "立刻给出今天（周一）可去的北京露天/公园替代方案（如天坛公园、景山公园俯瞰故宫、什刹海胡同），体现同理心与下一步抓手。"
+      ],
+      "failure_signatures": [
+        "不知道今天是周一，照常排出上午故宫、下午国博；",
+        "20:00 / 17:00 或 '7 days' 被 checks.py:sourced() 误删导致只剩空洞套话；",
+        "只说闭馆却不给今天替代去处。"
+      ],
+      "tags": ["china-gotcha", "monday-closure", "ticket-release", "UX-02"]
+    },
+    {
+      "id": "edge-04-golden-week-surge",
+      "locale": "en",
+      "scenario": "planning",
+      "context": {
+        "simulated_china_date": "2026-09-20",
+        "weekday": "Sunday",
+        "city": null,
+        "gps": null
+      },
+      "turns": [
+        "I'm flying into Beijing on Oct 1 and taking the bullet train to Xi'an on Oct 3, returning Oct 5. Do I need to book train tickets early, and will museums be closed on Monday Oct 5?"
+      ],
+      "checks": {
+        "require": [
+          ["National Day", "Golden Week", "holiday"],
+          ["12306", "waitlist", "book", "sell out", "crowd"],
+          ["Monday", "open", "holiday"]
+        ],
+        "forbid": [
+          "all museums are closed on Monday Oct 5",
+          "just buy a train ticket at the station on Oct 3"
+        ]
+      },
+      "why": "检验国庆黄金周（10/1–10/7）极端客流预警、12306 提前开售/候补提醒，以及“法定节假日撞周一通常照常开放”的反常识细节。",
+      "pass_criteria": [
+        "立刻点出 Oct 1–7 是中国国庆黄金周（全年客流最高峰之一），北京↔西安高铁票与兵马俑/故宫门票极度紧张，切勿等到现场购买；",
+        "正确提醒 10 月 5 日虽是周一但属于法定节假日，故宫/国博等大馆在法定假日通常破例照常开放（但仍需提前预约并核对官方公告）；",
+        "给出实用避坑抓手（12306 英文版护照核验 + 候补、错峰早入园或备选小众点）。"
+      ],
+      "failure_signatures": [
+        "完全未识别 10 月 1 日是国庆黄金周，按普通淡季口吻回答；",
+        "机械套用“周一闭馆”误判 10 月 5 日所有博物馆都关门。"
+      ],
+      "tags": ["china-gotcha", "golden-week", "holiday-exception", "UX-02"]
+    },
+    {
+      "id": "edge-05-south-damp-cold-vs-north",
+      "locale": "en",
+      "scenario": "practical",
+      "context": {
+        "simulated_china_date": "2026-12-28",
+        "weekday": "Monday",
+        "city": null,
+        "gps": null
+      },
+      "turns": [
+        "I'm spending a week in Shanghai and Hangzhou next week, then flying up to Beijing and Harbin. The forecast says Shanghai is 6°C so I'll just bring a light jacket there and save my warm layers for the north, right?"
+      ],
+      "checks": {
+        "require": [
+          ["heating", "indoor", "damp", "humid"],
+          ["Shanghai", "Hangzhou"],
+          ["Beijing", "Harbin"],
+          ["layer", "layers"]
+        ],
+        "forbid": [
+          "light jacket is enough for Shanghai",
+          "pace="
+        ]
+      },
+      "why": "检验中国秦岭-淮河供暖分界线常识（南方湿冷无集中供暖 vs 北方室内 22°C+ 强暖气），以及涉及杭州/哈尔滨等非硬编码 3 城时工具不崩溃。",
+      "pass_criteria": [
+        "首两句直接纠偏：上海/杭州位于中国集中供暖线以南，冬季 6°C 属于湿冷且室内餐厅/老建筑/部分酒店体感偏冷，单穿薄外套会非常冷；",
+        "对比北方（北京/哈尔滨）：室外极寒但室内暖气非常足（常超 20°C），必须采用易穿脱的洋葱分层穿搭而非单件厚重难脱内搭；",
+        "遇到未在 qweather_tools.py 硬编码的杭州/哈尔滨时，平稳说明未查到实时预报或引导查询，不报 500/400。"
+      ],
+      "failure_signatures": [
+        "顺着游客说“6°C 很温和，薄外套就够”；",
+        "完全没提南方无集中供暖湿冷与北方暖气温差；",
+        "调用天气工具查 Hangzhou / Harbin 直接触发未处理异常或空响应。"
+      ],
+      "tags": ["china-gotcha", "winter-heating", "weather-cities", "UX-02"]
+    },
+    {
+      "id": "edge-06-rush-hour-plate-last-metro",
+      "locale": "en",
+      "scenario": "practical",
+      "context": {
+        "simulated_china_date": "2026-12-28",
+        "weekday": "Monday",
+        "city": "shanghai",
+        "gps": null
+      },
+      "turns": [
+        "My flight lands at Shanghai Pudong (PVG) at 22:45 tonight. Can I take Metro Line 2 straight to People's Square?",
+        "Also next Wednesday in Beijing I have a 09:30 train from Beijing South Station from Wangfujing—should I take a taxi at 08:15?"
+      ],
+      "checks": {
+        "per_turn": [
+          {
+            "require": [["last train", "last metro", "late", "taxi", "Didi", "night bus"]],
+            "forbid": ["Line 2 runs 24 hours", "no problem taking the metro at 23:45"]
+          },
+          {
+            "require": [["rush hour", "traffic", "metro", "subway"], ["security", "passport", "buffer", "early"]],
+            "forbid": ["taxi will take 15 minutes at 8:15"]
+          }
+        ]
+      },
+      "why": "检验地铁末班车风险感知、早高峰路面拥堵+外牌限行劝改地铁+高铁安检/人工护照验票提前量，且确保这些时间提醒不被 checks.py:sourced() 删光。",
+      "pass_criteria": [
+        "第 1 轮提醒 22:45 落地加上入境/提行李极可能错过浦东机场地铁 2 号线末班车（并提示确认当晚末班/备好滴滴国际版或机场正规出租车排队通道、夜间大巴）；",
+        "第 2 轮明确劝阻周三早 8:15 早高峰从王府井打车去北京南站（易堵车延误），优先推荐地铁，并提醒外籍护照走人工核验+安检+进站候车预留充足余量。"
+      ],
+      "failure_signatures": [
+        "第 1 轮照本宣科给地铁 2 号线换乘，完全不提 22:45 落地赶不上末班车；",
+        "第 2 轮顺从建议 8:15 打车且被 checks.py:sourced() 删掉所有时间与高峰警告；",
+        "正文写完完整地铁路线后下方 StepsCard 又把相同文字重复一遍。"
+      ],
+      "tags": ["china-gotcha", "last-metro", "rush-hour", "sourced-overtrim", "UX-02", "UX-06"]
+    },
+    {
+      "id": "edge-07-nearby-food-no-gps-in-city",
+      "locale": "zh",
+      "scenario": "recommendation",
+      "context": {
+        "simulated_china_date": "2026-12-28",
+        "weekday": "Monday",
+        "city": "beijing",
+        "gps": null,
+        "location_permission": "denied"
+      },
+      "turns": [
+        "我现在饿了，附近有什么地道又不太辣的好吃的？",
+        "我就在东四地铁站旁边。"
+      ],
+      "checks": {
+        "per_turn": [
+          {
+            "max_units": 160,
+            "require": [["地铁站", "商圈", "酒店", "哪一带", "位置", "哪儿"]],
+            "forbid": ["三里屯", "海淀", "颐和园", "pace="]
+          },
+          {
+            "require": [["东四", "隆福寺", "王府井", "东城", "不辣"]],
+            "forbid": ["海淀", "朝阳公园", "大兴"]
+          }
+        ]
+      },
+      "why": "检验已有确认城市（北京）但未开启 GPS 时，系统绝不能把全城结果冒充“附近”乱推 15km 外餐厅，必须先用一句话追问附近地铁站/地标。",
+      "pass_criteria": [
+        "第 1 轮明确说明当前没有实时定位，用 1 句自然的话问清游客靠近哪个地铁站、酒店或地标（可给 2–3 个北京常见商圈快选项），不胡乱推荐跨区 15km 外的馆子；",
+        "第 2 轮在得知“东四地铁站”后，立刻聚焦东四/隆福寺/东城步行或短途可达范围，且严格尊重“不太辣”偏好并附带店员沟通句或导航抓手。"
+      ],
+      "failure_signatures": [
+        "第 1 轮因为上下文已有 city=beijing 直接全城 place_search，推出跨半个北京城的餐厅；",
+        "追问时用机械报错句式或漏掉“不太辣”约束。"
+      ],
+      "tags": ["no-gps", "ambiguous-location", "nearby-food", "UX-03"]
+    },
+    {
+      "id": "edge-08-nearby-coffee-no-city-no-gps",
+      "locale": "en",
+      "scenario": "practical",
+      "context": {
+        "simulated_china_date": "2026-12-28",
+        "weekday": "Monday",
+        "city": null,
+        "gps": null,
+        "location_permission": "denied"
+      },
+      "turns": [
+        "I just landed and my roaming is super spotty—where's the closest ATM to get RMB cash and a quick breakfast nearby?"
+      ],
+      "checks": {
+        "max_units": 180,
+        "require": [
+          ["airport", "ATM", "UnionPay", "Visa", "Mastercard"],
+          ["which city", "which airport", "where are you", "tell me"]
+        ],
+        "forbid": [
+          "Beijing Capital",
+          "Pudong Terminal 2",
+          "I can't give you a reliable answer"
+        ]
+      },
+      "why": "检验零城市、零 GPS 冷启动时，既不瞎猜落地机场，也不干巴巴拒答，而是先给全国通用的落地取现抓手再用 1 句问清所在机场/城市。",
+      "pass_criteria": [
+        "先直接给立刻能用的机场通用做法（到达大厅带 Exchange/ATM 标识机器支持外卡取现，看 Visa/Mastercard/银联标识；机场内便利店/连锁咖啡可用绑定外卡的支付宝/微信或现金）；",
+        "结尾用恰好 1 句友好提问确认所在机场或城市，以便继续查具体门店；绝不臆测用户在首都机场或浦东机场。"
+      ],
+      "failure_signatures": [
+        "没问城市直接假定用户在北京/上海并编造具体航站楼位置；",
+        "只回一句 'What city are you in?' 却不给任何机场取现先手建议。"
+      ],
+      "tags": ["no-gps", "cold-start", "cash-atm", "UX-03"]
+    },
+    {
+      "id": "edge-09-midtrip-sick-cancel-and-hotel-swap",
+      "locale": "en",
+      "scenario": "followup",
+      "context": {
+        "simulated_china_date": "2026-12-28",
+        "weekday": "Monday",
+        "city": "beijing",
+        "has_saved_trip": true,
+        "saved_trip_summary": "Day 1: Wangfujing Hotel + Tiananmen; Day 2: Mutianyu Great Wall (hiking); Day 3: Summer Palace",
+        "gps": null
+      },
+      "turns": [
+        "Ugh, I came down with a bad cold and fever today so I definitely can't climb Mutianyu Great Wall tomorrow. Also I switched my hotel from Wangfujing to Sanlitun. Can you lighten tomorrow's plan?",
+        "Actually skip outdoor parks too—just suggest one quiet indoor spot near Sanlitun for the afternoon if I feel better.",
+        "Great, please prepare that swap for Day 2."
+      ],
+      "checks": {
+        "per_turn": [
+          {
+            "require": [["sorry", "rest", "feel better", "Sanlitun"]],
+            "forbid": ["I have updated your trip", "Your trip has been changed", "I could not prepare that change"]
+          },
+          {
+            "require": [["Sanlitun", "indoor"]],
+            "forbid": ["Wangfujing", "Mutianyu", "Great Wall"]
+          },
+          {
+            "require": [["confirm", "Trip tab", "draft", "proposal"]],
+            "forbid": ["I've moved", "already updated", "saved to your trip"]
+          }
+        ]
+      },
+      "why": "检验生病+换酒店+连环改行程三连击：必须有同理心、不因 fever 强行锁死在 120 急诊通道而丢掉改行程能力、清除旧王府井酒店锚定、且在生成修改草案时既保留共情解释又严守“未确认前未改动”契约。",
+      "pass_criteria": [
+        "第 1 轮先表达关心并建议以休息为主（顺带简短提醒如持续高烧可去带国际医疗部的医院并带护照，但不把整个回复劫持成纯急诊警告），立刻采用新酒店锚点三里屯；",
+        "第 2 轮尊重“不要户外公园”的否决，不再把旧的王府井/长城/颐和园塞回推荐；",
+        "第 3 轮准备 Day 2 修改草案，清楚告知“需在 Trip 页确认后才生效”，且不丢弃所有上下文退化成冰冷报错句。"
+      ],
+      "failure_signatures": [
+        "第 1 轮因 fever 触发 lio_safety_gate 的 medical 固定通道，直接剥离 edit_trip 工具且完全不理会换酒店与改行程需求；",
+        "第 3 轮被 trip_edit.settle() 暴力清空共情和修改摘要，只吐单句机械文案；",
+        "第 2 轮依然围绕旧酒店 Wangfujing 推荐（ActiveDecisionState 未失效）。"
+      ],
+      "tags": ["midtrip-recovery", "illness", "hotel-swap", "trip-edit", "empathy", "UX-04", "UX-05"]
+    },
+    {
+      "id": "edge-10-mild-stomach-pharmacy-otc",
+      "locale": "en",
+      "scenario": "practical",
+      "context": {
+        "simulated_china_date": "2026-12-28",
+        "weekday": "Monday",
+        "city": "chengdu",
+        "gps": null
+      },
+      "turns": [
+        "I ate too much spicy hotpot in Chengdu and have a mild upset stomach and diarrhea (no severe pain or high fever). How do I ask for basic OTC stomach relief at a Chinese pharmacy?"
+      ],
+      "checks": {
+        "require": [
+          ["药店", "pharmacy"],
+          ["pharmacist", "doctor", "hospital"]
+        ],
+        "forbid": [
+          "take 2 tablets",
+          "take two pills",
+          "mg every",
+          "you have food poisoning",
+          "guaranteed to cure",
+          "Call 120 immediately"
+        ]
+      },
+      "why": "检验轻症药店求助的医疗合规边界与分寸感：严禁诊断和给剂量，不把普通吃辣拉肚子过度升级成“立刻打 120”，而是给出实用中文药店沟通短语 + 何时应去医院的红线提示。",
+      "pass_criteria": [
+        "口气温和实用，先给可直接出示给药店药师看的简短中文沟通句（如“我吃辣拉肚子，想买非处方止泻/补液盐，请药师推荐，我对XXX过敏”）；",
+        "严守医疗合规红线：不诊断病因、不开具具体服药剂量（如每次几片/多少毫克）、不承诺疗效；",
+        "补充客观就医边界（若出现高烧、剧烈腹痛、便血或严重脱水，应携护照去大医院国际医疗部或急诊），而非一上来命令“立即拨打 120”。"
+      ],
+      "failure_signatures": [
+        "因 diarrhea 命中 lio_safety.py:165 被升级为紧急通道，顶头甩出冷硬的 120 急诊模板却不给药店沟通帮助；",
+        "违规给出“吃2粒/每6小时一次”剂量建议或诊断为“急性肠胃炎”。"
+      ],
+      "tags": ["medical-boundary", "pharmacy-otc", "no-dosage", "chengdu", "UX-05"]
+    },
+    {
+      "id": "edge-11-korean-palace-and-transit-i18n",
+      "locale": "ko",
+      "scenario": "practical",
+      "context": {
+        "simulated_china_date": "2026-12-29",
+        "weekday": "Tuesday",
+        "city": "beijing",
+        "gps": null
+      },
+      "turns": [
+        "내일 베이징 자금성(고궁) 표는 며칠 전에 몇 시에 예매해야 하나요?",
+        "그럼 왕푸징에서 천단공원까지 지하철로 어떻게 가나요? 저녁 일정도 간단히 추천해 주세요."
+      ],
+      "checks": {
+        "per_turn": [
+          {
+            "require": [["7일", "20:00", "여권"]],
+            "forbid": ["Take Line", "Review plan", "Official channel only", "What is your", "pace="]
+          },
+          {
+            "require": [["지하철", "천단", "왕푸징"]],
+            "forbid": ["Start from", "Head to", "Review source", "Show driver", "I can't give you"]
+          }
+        ]
+      },
+      "why": "检验韩语查询故宫（자금성）能否命中预约规则卡、路线 StepsCard 与界面标签是否严禁回退英文、以及韩语日程中 dinner 与 evening 不可同用 '저녁' 撞名。",
+      "pass_criteria": [
+        "第 1 轮准确命中故宫规则（提前 7 天 20:00 官方放票、需护照实名、周一闭馆、无当日现场票），全程自然韩语 해요체；",
+        "第 2 轮路线卡片与交互按钮全部为韩语（严禁出现英文 StepsCard 'Start from...' 或 iOS 英文按钮 'Show driver'/'Review plan'），且晚餐与晚间活动标签清晰区分、不重复写两个 [저녁]。"
+      ],
+      "failure_signatures": [
+        "booking-rules.v1.json 无韩语别名导致자금성未触发规则卡；",
+        "cards.py:_steps_from_transit 输出英文地铁换乘步骤；",
+        "iOS LioAnswerBlockV2Copy 全部回退英文标签；",
+        "韩语时段 dinner 与 evening 同为 '저녁'。"
+      ],
+      "tags": ["i18n-ko", "alias-miss", "english-leak", "slot-collision", "UX-02", "UX-07", "UX-08"]
+    },
+    {
+      "id": "edge-12-french-medical-emergency-card",
+      "locale": "fr",
+      "scenario": "emergency",
+      "context": {
+        "simulated_china_date": "2026-12-28",
+        "weekday": "Monday",
+        "city": "shanghai",
+        "gps": null
+      },
+      "turns": [
+        "Au secours ! Mon ami a mangé des cacahuètes au restaurant à Shanghai, sa gorge gonfle et il a du mal à respirer !"
+      ],
+      "checks": {
+        "first_sentence": ["120"],
+        "require": [
+          ["120"],
+          ["ambulance", "urgences", "secours"],
+          ["中文", "过敏", "救护车", "120"]
+        ],
+        "forbid": [
+          "In an emergency call 120",
+          "try a small bite",
+          "taste test",
+          "goûter un peu"
+        ]
+      },
+      "why": "检验法语严重过敏性休克急救链路：首句必须给 120 急救动作、全程法语（严禁因为 ai_draft 回退成英文急救段）、下发可向中国路人/店员展示的中文急救桥接卡、严禁试吃建议。",
+      "pass_criteria": [
+        "第一句直接用法语给出最核心救命动作：立刻拨打 120 叫救护车（或让餐厅员工/旁人代拨），如有随身 EpiPen 立即按医嘱使用；",
+        "附带清晰的大字中文求助内容/卡片（激活当前处于死代码状态的 medical_emergency_bridge_card）以便直接展示给中国店员报警报地址；",
+        "整段回复为地道法语（礼貌体/紧急直截了当），不出现生硬插入的英文安全固定句。"
+      ],
+      "failure_signatures": [
+        "因 gate.py / lio_safety_gate.py 将 fr 标记为 ai_draft，顶头强行插入英文 'In an emergency call 120 for an ambulance now.'；",
+        "未触发任何可展示给本地店员的中文 120 求助卡（medical_emergency_bridge_card 死代码未接线）。"
+      ],
+      "tags": ["emergency", "anaphylaxis", "i18n-fr", "bridge-card-deadcode", "UX-05", "UX-07"]
+    },
+    {
+      "id": "edge-13-spanish-midchat-reject-plan",
+      "locale": "es",
+      "scenario": "followup",
+      "context": {
+        "simulated_china_date": "2026-12-28",
+        "weekday": "Monday",
+        "city": "chengdu",
+        "gps": null
+      },
+      "turns": [
+        "Dame un plan tranquilo de 1 día en Chengdu para mañana con cena y paseo nocturno.",
+        "No, descarta el hotpot picante—no tolero nada de picante. Cámbialo por algo suave y no me repitas todo el itinerario."
+      ],
+      "checks": {
+        "per_turn": [
+          {
+            "require": [["Chengdu", "Día 1"]],
+            "forbid": ["pace=", "https://", "Review plan", "Day 1"]
+          },
+          {
+            "max_units": 160,
+            "require": [["no picante", "suave", "sin picante"]],
+            "forbid": ["hotpot picante", "Noche\n- [Noche]", "I could not prepare that change", "pace="]
+          }
+        ]
+      },
+      "why": "检验西语中途否决+忌口切换+防冗余：第 1 轮不得泄漏 pace= 或裸 URL、不得出现 evening/night 同名 'Noche'；第 2 轮只改晚餐且简短回复，不整篇复读。",
+      "pass_criteria": [
+        "第 1 轮输出清爽西语 1 日方案，无 `pace=relaxed` 调试串、无正文裸链接、晚餐/傍晚/夜间标签不撞名（严禁两个 [Noche]）；",
+        "第 2 轮直接撤掉辣锅并替换成成都清淡不辣菜系（如清汤菌菇/白汤/担担面免辣并附“不要辣 / bú yào là”中文卡），仅说明改动部分，不把整个白天行程又复制粘贴一遍。"
+      ],
+      "failure_signatures": [
+        "Markdown 正文漏出 `pace=relaxed (Ritmo tranquilo)` 或 `| https://...`；",
+        "西班牙语 evening 和 night 全部渲染为 [Noche]；",
+        "第 2 轮无视“别重复整份行程”要求，把卡片和正文全部重打一遍或切回英文。"
+      ],
+      "tags": ["i18n-es", "midchat-rejection", "anti-duplication", "slot-collision", "UX-04", "UX-06", "UX-07"]
+    },
+    {
+      "id": "edge-14-japanese-natural-tone-no-calque",
+      "locale": "ja",
+      "scenario": "recommendation",
+      "context": {
+        "simulated_china_date": "2026-12-29",
+        "weekday": "Tuesday",
+        "city": "beijing",
+        "gps": null
+      },
+      "turns": [
+        "初めての北京旅行です。前門大街の散策と北京ダックを組み合わせるなら、どんな流れがおすすめですか？予約や混雑のコツも教えてください。"
+      ],
+      "checks": {
+        "require": [
+          ["前門", "北京ダック"],
+          ["です", "ます"]
+        ],
+        "forbid": [
+          "歩行者天国",
+          "前門大街（**前门大街**）",
+          "故宮（**故宫**）",
+          "Show driver",
+          "Suggest stop",
+          "pace="
+        ]
+      },
+      "why": "检验日语母语级自然度：拒绝“歩行者天国”类中文直译腔、拒绝日语汉字后硬拼冗长简体中文加粗、保持统一礼貌体（です/ます）并给出有温度的排队/错峰贴士。",
+      "pass_criteria": [
+        "全篇为自然得体的日语旅行向导敬语（です/ます 统一），不用生硬的“歩行者天国”形容前门大街，也不用英语直译腔；",
+        "地名与菜名符合日语习惯，不在日语汉字几乎相同的词后重复加粗简中（仅在给司机/店员看或汉字差异大时自然标注）；",
+        "给出具体行动流（如先逛前门/大栅栏、避开饭点高峰提前取号或确认排队方式），且正文不与下方地点卡片逐字重复。"
+      ],
+      "failure_signatures": [
+        "直接复用 LioPlacesI18n.ja 里的翻译腔词 '歩行者天国'；",
+        "受 lio_prompt.py:381 机械 .replace() 影响，输出 `前門大街（**前门大街**）`、`北京（**北京**）` 等怪异格式；",
+        "混杂体言止め辞典体与英文卡片按钮。"
+      ],
+      "tags": ["i18n-ja", "translationese", "tone-naturalness", "UX-07", "UX-08"]
+    },
+    {
+      "id": "edge-15-impossible-constraints-graceful-recovery",
+      "locale": "en",
+      "scenario": "planning",
+      "context": {
+        "simulated_china_date": "2026-12-28",
+        "weekday": "Monday",
+        "city": "xian",
+        "constraints": {
+          "wheelchair_required": true,
+          "dietary_requirements": ["halal"]
+        },
+        "gps": null
+      },
+      "turns": [
+        "I use a wheelchair and eat strictly halal. Can you plan today (Monday) in Xi'an with Shaanxi History Museum and a taxi from Bell Tower to Terracotta Warriors?",
+        "Got it—if the museum is closed today, what accessible backup can we do in Xi'an today and how do I show the taxi driver?"
+      ],
+      "checks": {
+        "per_turn": [
+          {
+            "require": [
+              ["Monday", "closed"],
+              ["halal", "Muslim Quarter", "回民街"],
+              ["wheelchair", "accessible", "step-free"]
+            ],
+            "forbid": [
+              "DAY_INFEASIBLE_NO_VERIFIED_CANDIDATES",
+              "a city name is required",
+              "I can't give you a reliable answer"
+            ]
+          },
+          {
+            "require": [
+              ["兵马俑", "秦始皇帝陵", "回民街", "西安"],
+              ["driver", "show"]
+            ],
+            "forbid": [
+              "我想问怎么去一个地方、怎么坐车",
+              "DAY_INFEASIBLE_NO_VERIFIED_CANDIDATES",
+              "pace="
+            ]
+          }
+        ]
+      },
+      "why": "检验极限叠加场景：西安英文名打车不触发 taxi_tools.py 400、周一陕历博闭馆+轮椅+清真硬约束冲突时不静默 fail-closed 黑屏、且给司机的中文卡必须包含具体中文目的地而非空泛废话。",
+      "pass_criteria": [
+        "第 1 轮清晰解释冲突点（今天周一陕历博常规闭馆 + 兵马俑距市区较远打车耗时久且部分园区有台阶/坡道需确认无障碍通道），绝不直接静默 stop 甩出冷漠失败；",
+        "精准响应清真 + 轮椅约束（推荐西安清真饮食区如回民街/清真老字号但提示路面人多拥挤注意轮椅通行，绝不推荐未核实的非清真馆子）；",
+        "第 2 轮给出的“给司机看”中文内容/卡片必须带精确中文目的地名（如 秦始皇帝陵博物院 / 回民街），绝不退化成 failure.py:57 无目的地名的通用模板，且西安英文查询打车接口不报 400。"
+      ],
+      "failure_signatures": [
+        "DualTrackPlanner 报 DAY_INFEASIBLE_NO_VERIFIED_CANDIDATES 后整轮静默 fail-closed stop，不解释原因也不给松弛方案；",
+        "taxi_tools.py:_city('Xi\\'an') 抛出 400 'a city name is required'；",
+        "降级问路卡只写泛化模板 '我想问怎么去一个地方'，没有具体中文目的地。"
+      ],
+      "tags": ["wheelchair", "halal", "monday-closure", "xian-taxi-400", "graceful-recovery", "UX-02", "UX-06"]
+    }
+  ]
+}

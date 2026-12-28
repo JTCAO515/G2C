@@ -61,7 +61,13 @@ def classify_sourced_kind(kind):
 # --- sourced: facts shaped like numbers ---------------------------------------------------------------------------
 _TIME = re.compile(r'(?<![\d.])([01]?\d|2[0-4])\s*[:：]\s*([0-5]\d)(?:\s*([ap])\.?\s*m\b\.?)?|'
                    r'(?<![\d.:])(1[0-2]|0?[1-9])\s*([ap])\.?\s*m\b\.?', _I)
-_MONEY = re.compile(r'(?:¥|￥|\bRMB|\bCNY)\s*(\d+(?:[.,]\d+)?)|(?<![\d.,])(\d+(?:[.,]\d+)?)\s*(?:元|块|yuan\b|RMB\b|CNY\b)', _I)
+_MONEY = re.compile(
+    r'(?:¥|￥|(?:US|AU|CA|SG|HK|NZ|[ACSU])?\$|€|£|₩|\b(?:RMB|CNY|USD|AUD|CAD|SGD|HKD|NZD|JPY|EUR|GBP|KRW)\b)\s*'
+    r'(\d+(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?)|'
+    r'(?<![\d.,])(\d+(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?)\s*'
+    r'(?:元|块|円|원|(?:yuan|RMB|CNY|USD|AUD|CAD|SGD|HKD|NZD|JPY|EUR|GBP|KRW|yen|dollars?|euros?|pounds?|won)\b)',
+    _I,
+)
 _PERCENT = re.compile(r'(?<![\d.])(\d+(?:\.\d+)?)\s*(?:%|％|percent\b)', _I)
 _DAYS_AHEAD = re.compile(r'提前\s*(\d+)\s*(?:天|日)|(?<!\d)(\d+)\s*(?:天|日)\s*(?:前|内)|'
                          r'(?<!\d)(\d+)\s*days?\s*(?:in advance|ahead|before)', _I)

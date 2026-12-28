@@ -903,6 +903,348 @@ class Ws1TransactionGraphExactBindingTests(unittest.TestCase):
         ]
         self.assertEqual(analyze_transaction_graph(timeless_rev_events).conflicts, ())
 
+    def test_p0_fix_4_cancelled_flight_no_resurrection_orphan_transfer_pickup_window_and_cross_city(self) -> None:
+        # 1. Cancelled flight key-split: rev=1 dated DELAYED + rev=2 timestamp-less CANCELLED
+        #    MUST NOT resurrect rev=1 delay, and MUST emit FLIGHT_CANCELLED_ORPHAN_TRANSFER!
+        cancel_split_events = [
+            GraphEvent(
+                event_id='flt_cz_rev1_delayed',
+                trip_id='trip_cancel_split',
+                kind='flight',
+                status='DELAYED',
+                city='Guangzhou',
+                flight_number='CZ3102',
+                revision=1,
+                scheduled_arrival_at=datetime(2026, 12, 28, 22, 30, tzinfo=TZ_CST),
+                estimated_arrival_at=datetime(2026, 12, 29, 1, 30, tzinfo=TZ_CST),
+                delay_minutes=180,
+            ),
+            GraphEvent(
+                event_id='flt_cz_rev2_cancelled',
+                trip_id='trip_cancel_split',
+                kind='flight',
+                status='CANCELLED',
+                city='Guangzhou',
+                flight_number='CZ3102',
+                revision=2,
+            ),
+            GraphEvent(
+                event_id='trf_cz_orphan',
+                trip_id='trip_cancel_split',
+                kind='transfer',
+                status='CONFIRMED',
+                city='Guangzhou',
+                flight_number='CZ3102',
+                pickup_scheduled_at=datetime(2026, 12, 28, 22, 30, tzinfo=TZ_CST),
+                free_wait_minutes=60,
+            ),
+            GraphEvent(
+                event_id='htl_cz',
+                trip_id='trip_cancel_split',
+                kind='hotel',
+                status='CONFIRMED',
+                city='Guangzhou',
+                hotel_name='White Swan Hotel',
+                hotel_address='1 Shamian South St',
+                checkin_date=date(2026, 12, 28),
+                checkout_date=date(2026, 12, 30),
+            ),
+        ]
+        rep_split = analyze_transaction_graph(cancel_split_events)
+        codes_split = {c.code for c in rep_split.conflicts}
+        self.assertNotIn('FLIGHT_DELAY_TRANSFER_WAIT_EXCEEDED', codes_split)
+        self.assertNotIn('FLIGHT_DELAY_HOTEL_MIDNIGHT_RISK', codes_split)
+        self.assertEqual(codes_split, {'FLIGHT_CANCELLED_ORPHAN_TRANSFER'})
+
+        # 2. Same-revision cancellation tie-break ('flt_delay' > 'flt_cancel' lexicographically):
+        #    terminal CANCELLED MUST win over DELAYED at equal revision!
+        same_rev_cancel = [
+            GraphEvent(
+                event_id='flt_cancel',
+                trip_id='trip_same_rev_cancel',
+                kind='flight',
+                status='CANCELLED',
+                city='Shanghai',
+                flight_instance_id='MU5101:2026-12-28',
+                flight_number='MU5101',
+                revision=1,
+                scheduled_arrival_at=datetime(2026, 12, 28, 22, 0, tzinfo=TZ_CST),
+            ),
+            GraphEvent(
+                event_id='flt_delay',
+                trip_id='trip_same_rev_cancel',
+                kind='flight',
+                status='DELAYED',
+                city='Shanghai',
+                flight_instance_id='MU5101:2026-12-28',
+                flight_number='MU5101',
+                revision=1,
+                scheduled_arrival_at=datetime(2026, 12, 28, 22, 0, tzinfo=TZ_CST),
+                estimated_arrival_at=datetime(2026, 12, 29, 0, 30, tzinfo=TZ_CST),
+                delay_minutes=150,
+            ),
+            GraphEvent(
+                event_id='trf_mu',
+                trip_id='trip_same_rev_cancel',
+                kind='transfer',
+                status='CONFIRMED',
+                city='Shanghai',
+                bound_flight_instance_id='MU5101:2026-12-28',
+                pickup_scheduled_at=datetime(2026, 12, 28, 22, 0, tzinfo=TZ_CST),
+                free_wait_minutes=60,
+            ),
+        ]
+        codes_same_rev = {c.code for c in analyze_transaction_graph(same_rev_cancel).conflicts}
+        self.assertNotIn('FLIGHT_DELAY_TRANSFER_WAIT_EXCEEDED', codes_same_rev)
+        self.assertEqual(codes_same_rev, {'FLIGHT_CANCELLED_ORPHAN_TRANSFER'})
+
+        # 3. Morning 09:00 transfer + Evening 20:00 delayed flight in same city -> ZERO false 660-min timeout!
+        morning_evening_events = [
+            GraphEvent(
+                event_id='trf_morning_0900',
+                trip_id='trip_am_pm',
+                kind='transfer',
+                status='CONFIRMED',
+                city='Shanghai',
+                pickup_scheduled_at=datetime(2026, 12, 28, 9, 0, tzinfo=TZ_CST),
+                free_wait_minutes=60,
+            ),
+            GraphEvent(
+                event_id='flt_evening_2000',
+                trip_id='trip_am_pm',
+                kind='flight',
+                status='DELAYED',
+                city='Shanghai',
+                flight_number='MU5199',
+                scheduled_arrival_at=datetime(2026, 12, 28, 20, 0, tzinfo=TZ_CST),
+                estimated_arrival_at=datetime(2026, 12, 28, 21, 0, tzinfo=TZ_CST),
+                delay_minutes=60,
+            ),
+        ]
+        self.assertEqual(analyze_transaction_graph(morning_evening_events).conflicts, ())
+
+        # 4. Flight with estimated_arrival_at + delay_minutes only (scheduled_arrival_at=None) vs transfer 9 days earlier
+        #    MUST NOT emit 12,900-min false overrun!
+        cross_week_events = [
+            GraphEvent(
+                event_id='trf_day1',
+                trip_id='trip_cross_week',
+                kind='transfer',
+                status='CONFIRMED',
+                city='Beijing',
+                pickup_scheduled_at=datetime(2026, 12, 19, 10, 0, tzinfo=TZ_CST),
+                free_wait_minutes=60,
+            ),
+            GraphEvent(
+                event_id='flt_day10_est_only',
+                trip_id='trip_cross_week',
+                kind='flight',
+                status='DELAYED',
+                city='Beijing',
+                estimated_arrival_at=datetime(2026, 12, 28, 12, 0, tzinfo=TZ_CST),
+                delay_minutes=90,
+            ),
+        ]
+        self.assertEqual(analyze_transaction_graph(cross_week_events).conflicts, ())
+
+        # 5. Sub-anchor parent canonicalization: Yangshuo hotel matches Guilin flight (CN_450300)
+        sub_anchor_events = [
+            GraphEvent(
+                event_id='flt_gl',
+                trip_id='trip_sub_anchor',
+                kind='flight',
+                status='DELAYED',
+                city='Guilin',
+                scheduled_arrival_at=datetime(2026, 12, 28, 22, 30, tzinfo=TZ_CST),
+                estimated_arrival_at=datetime(2026, 12, 29, 0, 30, tzinfo=TZ_CST),
+                delay_minutes=120,
+            ),
+            GraphEvent(
+                event_id='htl_yangshuo',
+                trip_id='trip_sub_anchor',
+                kind='hotel',
+                status='CONFIRMED',
+                city='阳朔',
+                hotel_name='Yangshuo West Street Inn',
+                hotel_address='8 West St, Yangshuo',
+                checkin_date=date(2026, 12, 28),
+                checkout_date=date(2026, 12, 30),
+            ),
+        ]
+        sub_conflicts = analyze_transaction_graph(sub_anchor_events).conflicts
+        self.assertEqual([c.code for c in sub_conflicts], ['FLIGHT_DELAY_HOTEL_MIDNIGHT_RISK'])
+        self.assertEqual(sub_conflicts[0].suggestion_card.get('destination_city_key'), 'CN_450300')
+
+        # 6. Early-AM landing with prior-night hotel already covering Dec 28->29 exempts Dec 29 hotel from date trap
+        prior_night_events = [
+            GraphEvent(
+                event_id='flt_0130',
+                trip_id='trip_prior_night',
+                kind='flight',
+                status='CONFIRMED',
+                city='Shanghai',
+                scheduled_arrival_at=datetime(2026, 12, 29, 1, 30, tzinfo=TZ_CST),
+            ),
+            GraphEvent(
+                event_id='htl_dec28_bridge',
+                trip_id='trip_prior_night',
+                kind='hotel',
+                status='CONFIRMED',
+                city='Shanghai',
+                hotel_name='Pudong Airport Transit Hotel',
+                hotel_address='1 Terminal Rd',
+                checkin_date=date(2026, 12, 28),
+                checkout_date=date(2026, 12, 29),
+                late_arrival_note_present=True,
+            ),
+            GraphEvent(
+                event_id='htl_dec29_main',
+                trip_id='trip_prior_night',
+                kind='hotel',
+                status='CONFIRMED',
+                city='Shanghai',
+                hotel_name='Bund Heritage Hotel',
+                hotel_address='10 Bund Rd',
+                checkin_date=date(2026, 12, 29),
+                checkout_date=date(2026, 12, 31),
+            ),
+        ]
+        self.assertEqual(analyze_transaction_graph(prior_night_events).conflicts, ())
+
+        # 7. Rule 2 cross-city guard + date-only hotel modification + modified-hotel stale luggage
+        r2_cross_city = [
+            GraphEvent(
+                event_id='htl_bj_cancel',
+                trip_id='trip_r2_city',
+                kind='hotel',
+                status='CANCELLED',
+                city='Beijing',
+                hotel_name='Atour Hotel',
+                hotel_address='1 Wangfujing St',
+                checkin_date=date(2026, 12, 28),
+                checkout_date=date(2026, 12, 30),
+            ),
+            GraphEvent(
+                event_id='trf_sh_atour',
+                trip_id='trip_r2_city',
+                kind='transfer',
+                status='CONFIRMED',
+                city='Shanghai',
+                dropoff_hotel_name='Atour Hotel',
+                dropoff_date=date(2026, 12, 28),
+            ),
+            GraphEvent(
+                event_id='lug_sh_atour',
+                trip_id='trip_r2_city',
+                kind='luggage_delivery',
+                status='CONFIRMED',
+                city='Shanghai',
+                receiver_hotel_name='Atour Hotel',
+            ),
+        ]
+        self.assertEqual(analyze_transaction_graph(r2_cross_city).conflicts, ())
+
+        r2_date_and_lug = [
+            GraphEvent(
+                event_id='htl_mod_date',
+                trip_id='trip_r2_mod',
+                kind='hotel',
+                status='MODIFIED',
+                city='Shanghai',
+                hotel_name='New Bund Hotel',
+                hotel_address='88 Bund Rd',
+                checkin_date=date(2026, 12, 29),
+                checkout_date=date(2026, 12, 31),
+                previous_hotel_name='Old JingAn Hotel',
+                previous_hotel_address='10 JingAn Rd',
+                previous_checkin_date=date(2026, 12, 28),
+            ),
+            GraphEvent(
+                event_id='trf_old_date',
+                trip_id='trip_r2_mod',
+                kind='transfer',
+                status='CONFIRMED',
+                city='Shanghai',
+                dropoff_hotel_name='New Bund Hotel',
+                dropoff_hotel_address='88 Bund Rd',
+                dropoff_date=date(2026, 12, 28),
+            ),
+            GraphEvent(
+                event_id='lug_old_hotel',
+                trip_id='trip_r2_mod',
+                kind='luggage_delivery',
+                status='CONFIRMED',
+                city='Shanghai',
+                receiver_hotel_name='Old JingAn Hotel',
+                receiver_hotel_address='10 JingAn Rd',
+            ),
+        ]
+        mod_codes = {c.code for c in analyze_transaction_graph(r2_date_and_lug).conflicts}
+        self.assertIn('HOTEL_CHANGE_STALE_TRANSFER', mod_codes)
+        self.assertIn('HOTEL_CHANGE_STALE_LUGGAGE', mod_codes)
+
+        # 8. Rule 4a Chinese chain-hotel parenthetical branch conflict + Rule 4b cross-city/non-overlapping UNKNOWN guard
+        chain_and_r4b = [
+            GraphEvent(
+                event_id='h_ji_1',
+                trip_id='trip_r4',
+                kind='hotel',
+                status='CONFIRMED',
+                city='Shanghai',
+                hotel_name='全季酒店(上海南京东路店)',
+                hotel_address='上海市黄浦区南京东路100号',
+                checkin_date=date(2026, 12, 28),
+                checkout_date=date(2026, 12, 30),
+            ),
+            GraphEvent(
+                event_id='h_ji_2',
+                trip_id='trip_r4',
+                kind='hotel',
+                status='CONFIRMED',
+                city='Shanghai',
+                hotel_name='全季酒店(上海人民广场店)',
+                hotel_address='上海市黄浦区人民大道200号',
+                checkin_date=date(2026, 12, 28),
+                checkout_date=date(2026, 12, 30),
+            ),
+            GraphEvent(
+                event_id='h_bj_unk',
+                trip_id='trip_r4',
+                kind='hotel',
+                status='UNKNOWN',
+                city='Beijing',
+                supplier_id='nuitee_liteapi',
+                client_request_id='req-bj-1',
+                hotel_name='Beijing Hotel',
+                hotel_address='33 East ChangAn Ave',
+                checkin_date=date(2026, 12, 28),
+                checkout_date=date(2026, 12, 30),
+            ),
+            GraphEvent(
+                event_id='h_sh_confirmed_same_supplier',
+                trip_id='trip_r4',
+                kind='hotel',
+                status='CONFIRMED',
+                city='Shanghai',
+                supplier_id='nuitee_liteapi',
+                client_request_id='req-sh-2',
+                hotel_name='Shanghai Distinct Hotel',
+                hotel_address='99 Century Ave',
+                checkin_date=date(2027, 1, 2),
+                checkout_date=date(2027, 1, 4),
+            ),
+        ]
+        rep_r4 = analyze_transaction_graph(chain_and_r4b)
+        r4_codes = {c.code for c in rep_r4.conflicts}
+        self.assertIn('SIMILAR_HOTEL_NAME_ADDRESS_CONFLICT', r4_codes)
+        self.assertIn('UNKNOWN_ORDER_RECONCILE_REQUIRED', r4_codes)
+        self.assertNotIn('UNKNOWN_ORDER_DUPLICATE_RISK', r4_codes)
+
+        # 9. Verify ko dinner/evening and es evening/night slot labels are strictly distinct
+        from cj_api.lio_v4_geo import _SLOT_LABELS
+        self.assertNotEqual(_SLOT_LABELS['ko']['dinner'], _SLOT_LABELS['ko']['evening'])
+        self.assertNotEqual(_SLOT_LABELS['es']['evening'], _SLOT_LABELS['es']['night'])
+
 
 if __name__ == '__main__':
     unittest.main()

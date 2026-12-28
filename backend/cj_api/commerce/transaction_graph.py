@@ -54,13 +54,18 @@ _CANCELLED_STATUSES = frozenset(('CANCELLED', 'CANCELED', 'REFUNDED', 'FAILED'))
 _HOTEL_SUFFIX_RE = re.compile(
     r'(?i)(?:大酒店|酒店|宾馆|饭店|公寓|民宿|旅馆|分店|店|\bhotels?\b|\binns?\b|\bsuites?\b|\bresorts?\b|\bbranch\b)'
 )
+_PAREN_BRANCH_RE = re.compile(r'\s*[（(][^）)]*[）)]\s*$')
 _PUNCT_SPACE_RE = re.compile(r'[\s\-_.,，。、()（）/\\]+')
 _CITY_KEY_RE = re.compile(r'^CN_[0-9]{6}$')
+_ISO_DATE_TAIL_RE = re.compile(r':\d{4}-\d{2}-\d{2}$')
 _CITY_NAME_TRAILING_SUFFIX_RE = re.compile(
     r'(?i)(?:,\s*(?:p\.?r\.?c\.?|china|mainland\s+china)|\s+(?:p\.?r\.?c\.?|china|municipality|city|prefecture|sar|shi))$'
 )
 _DEFAULT_CHECKOUT_HOUR = 12
-_MAX_TRANSFER_PICKUP_WINDOW_SECONDS = 12 * 3600
+_MIN_UNBOUND_TRANSFER_PICKUP_OFFSET_SECONDS = -30 * 60
+_MAX_UNBOUND_TRANSFER_PICKUP_OFFSET_SECONDS = 4 * 3600
+_MAX_NUMBERED_TRANSFER_PICKUP_WINDOW_SECONDS = 6 * 3600
+_SUB_ANCHOR_CITY_INDEX: dict[str, str] | None = None
 
 
 @dataclass(frozen=True)
@@ -258,6 +263,13 @@ def _hotels_similar(name_a: str | None, name_b: str | None) -> bool:
         return False
     if norm_a == norm_b:
         return True
+    # Detect same-brand Chinese / international chain hotel branches differing only in parenthetical branch suffix
+    # (e.g. "全季酒店(上海南京东路店)" vs "全季酒店(上海人民广场店)" or "Hilton Hotel (Pudong)" vs "Hilton Hotel (Hongqiao)").
+    if name_a and name_b and (_PAREN_BRANCH_RE.search(name_a) or _PAREN_BRANCH_RE.search(name_b)):
+        brand_a = _norm_hotel_core(_PAREN_BRANCH_RE.sub('', name_a))
+        brand_b = _norm_hotel_core(_PAREN_BRANCH_RE.sub('', name_b))
+        if len(brand_a) >= 2 and brand_a == brand_b:
+            return True
     core_a = _norm_hotel_core(name_a)
     core_b = _norm_hotel_core(name_b)
     if not core_a or not core_b:
@@ -301,6 +313,28 @@ def _is_cancelled(event: GraphEvent) -> bool:
     return event.status in _CANCELLED_STATUSES
 
 
+def _get_sub_anchor_city_index() -> dict[str, str]:
+    """Lazily map canonical sub-anchors (e.g. 阳朔/Yangshuo -> CN_450300, 顺德 -> CN_440600, 峨眉山 -> CN_511100)."""
+    global _SUB_ANCHOR_CITY_INDEX
+    if _SUB_ANCHOR_CITY_INDEX is not None:
+        return _SUB_ANCHOR_CITY_INDEX
+    cat = get_geo_catalog()
+    index: dict[str, str] = {}
+    for entry in cat.get('sub_anchors', ()):
+        ck = str(entry.get('city_key') or '').strip().upper()
+        if not _CITY_KEY_RE.fullmatch(ck):
+            continue
+        names = [entry.get('name_zh'), *(entry.get('aliases') or ())]
+        for alias in names:
+            if not isinstance(alias, str) or not alias.strip():
+                continue
+            key = normalize_alias_key(alias)
+            if key and key not in index:
+                index[key] = ck
+    _SUB_ANCHOR_CITY_INDEX = index
+    return index
+
+
 def _canonical_city_token(city_key: str | None, city_name: str | None) -> str | None:
     """Resolve an event's city identifier to canonical GB/T 2260 `CN_XXXXXX` when possible."""
     if city_key:
@@ -314,8 +348,9 @@ def _canonical_city_token(city_key: str | None, city_name: str | None) -> str | 
         return raw.upper()
     cat = get_geo_catalog()
     alias_index = cat['alias_index']
-    # P1-4: Try direct alias lookup first, then strip common English/romanized administrative
-    # suffixes (`, china`, ` city`, ` municipality`, ` prefecture`, ` sar`, ` shi`) iteratively.
+    sub_anchor_index = _get_sub_anchor_city_index()
+    # P1-4: Try direct alias lookup (and sub-anchor parent lookup), then strip common English/romanized
+    # administrative suffixes (`, china`, ` city`, ` municipality`, ` prefecture`, ` sar`, ` shi`) iteratively.
     candidate = raw
     for _ in range(4):
         alias_key = normalize_alias_key(candidate)
@@ -323,6 +358,9 @@ def _canonical_city_token(city_key: str | None, city_name: str | None) -> str | 
             entries = alias_index.get(alias_key)
             if entries:
                 return str(entries[0]['city_key'])
+            sub_ck = sub_anchor_index.get(alias_key)
+            if sub_ck:
+                return sub_ck
         stripped = _CITY_NAME_TRAILING_SUFFIX_RE.sub('', candidate).strip()
         if not stripped or stripped == candidate:
             break
@@ -360,24 +398,131 @@ def _flight_instance_key(flight: GraphEvent) -> str:
     return f'ev:{flight.event_id}'
 
 
-def _select_latest_active_flights(trip_events: Sequence[GraphEvent]) -> list[GraphEvent]:
-    """Keep ONLY the highest-revision event per flight instance so stale revisions never override newer ones."""
+def _resolve_latest_flights(
+    trip_events: Sequence[GraphEvent],
+) -> tuple[list[GraphEvent], list[tuple[str, GraphEvent, tuple[GraphEvent, ...]]]]:
+    """Resolve flight events per flight instance, preventing cancelled-flight ghost resurrection.
+
+    Fixes:
+    - Reconciles timestamp-less flight updates (no `flight_instance_id` and `scheduled_arrival_at is None`,
+      e.g. a cancellation webhook carrying only `flight_number`) into existing dated groups in the same trip.
+    - At `max_rev`, terminal cancelled statuses (`_is_cancelled`) ALWAYS win over active statuses regardless
+      of lexicographical `event_id` order.
+    - Returns `(active_flights, cancelled_flight_groups)` so Rule 1a can emit orphan-transfer warnings.
+    """
     grouped: dict[str, list[GraphEvent]] = {}
+    timeless_numbered: list[GraphEvent] = []
     for ev in trip_events:
-        if ev.kind == 'flight':
+        if ev.kind != 'flight':
+            continue
+        if (
+            not (ev.flight_instance_id and ev.flight_instance_id.strip())
+            and ev.scheduled_arrival_at is None
+            and (ev.flight_number and ev.flight_number.strip())
+        ):
+            timeless_numbered.append(ev)
+        else:
+            grouped.setdefault(_flight_instance_key(ev), []).append(ev)
+
+    # Reconcile timestamp-less numbered updates into matching dated groups of the same flight_number + compatible city.
+    for ev in timeless_numbered:
+        fn_norm = _norm_text(ev.flight_number)
+        matching_keys: list[str] = []
+        for gkey, members in sorted(grouped.items()):
+            if not any(m.flight_number and _norm_text(m.flight_number) == fn_norm for m in members):
+                continue
+            if all(_cities_compatible(ev, m) for m in members):
+                matching_keys.append(gkey)
+        if len(matching_keys) == 1:
+            grouped[matching_keys[0]].append(ev)
+        elif len(matching_keys) > 1 and ev.estimated_arrival_at is not None:
+            best_key = None
+            best_diff = 24 * 3600 + 1
+            for gkey in matching_keys:
+                scheds = [m.scheduled_arrival_at for m in grouped[gkey] if m.scheduled_arrival_at is not None]
+                if not scheds:
+                    continue
+                diff = min(abs((ev.estimated_arrival_at - s).total_seconds()) for s in scheds)
+                if diff < best_diff:
+                    best_diff = diff
+                    best_key = gkey
+            if best_key is not None:
+                grouped[best_key].append(ev)
+            else:
+                grouped.setdefault(_flight_instance_key(ev), []).append(ev)
+        elif len(matching_keys) > 1 and (_is_cancelled(ev) or ev.revision > 0):
+            merged_any = False
+            for gkey in matching_keys:
+                if max(m.revision for m in grouped[gkey]) <= ev.revision:
+                    grouped[gkey].append(ev)
+                    merged_any = True
+            if not merged_any:
+                grouped.setdefault(_flight_instance_key(ev), []).append(ev)
+        else:
             grouped.setdefault(_flight_instance_key(ev), []).append(ev)
 
     active_latest: list[GraphEvent] = []
-    for _inst_key, group in sorted(grouped.items()):
+    cancelled_groups: list[tuple[str, GraphEvent, tuple[GraphEvent, ...]]] = []
+    for inst_key, group in sorted(grouped.items()):
         max_rev = max(e.revision for e in group)
         winners = [e for e in group if e.revision == max_rev]
-        # If multiple revisions share the same explicit instance key, take the deterministic latest active winner.
-        if len(winners) > 1 and any(e.flight_instance_id for e in winners):
+        cancelled_winners = [e for e in winners if _is_cancelled(e)]
+        if cancelled_winners:
+            rep = sorted(cancelled_winners, key=lambda e: e.event_id)[-1]
+            cancelled_groups.append((inst_key, rep, tuple(group)))
+            continue
+        if len(winners) > 1:
             winners = [sorted(winners, key=lambda e: e.event_id)[-1]]
         for w in winners:
             if _is_active(w):
                 active_latest.append(w)
-    return active_latest
+    return active_latest, cancelled_groups
+
+
+def _select_latest_active_flights(trip_events: Sequence[GraphEvent]) -> list[GraphEvent]:
+    """Keep ONLY the highest-revision active event per flight instance."""
+    active, _cancelled = _resolve_latest_flights(trip_events)
+    return active
+
+
+def _flight_reference_scheduled_arrival(flight: GraphEvent, delay_min: int) -> datetime | None:
+    if flight.scheduled_arrival_at is not None:
+        return flight.scheduled_arrival_at
+    if flight.estimated_arrival_at is not None:
+        return flight.estimated_arrival_at - timedelta(minutes=max(0, delay_min))
+    return None
+
+
+def _transfer_explicitly_bound_to_flight(trf: GraphEvent) -> bool:
+    return bool(trf.bound_flight_event_id or trf.bound_flight_instance_id)
+
+
+def _transfer_matches_flight_window(flight: GraphEvent, trf: GraphEvent, ref_sched_arr: datetime | None) -> tuple[bool, float]:
+    """Check whether `trf` can plausibly pair with `flight` and return `(matches, abs_offset_seconds)`.
+
+    - Explicitly bound transfers (`bound_flight_event_id` / `bound_flight_instance_id`) are always paired to their
+      target flight (after `_flight_binding_matches` and `_cities_compatible`).
+    - Flight-number-matched transfers allow `abs(pickup - ref_sched_arr) <= 6h` when timestamps are known.
+    - Unbound transfers (no explicit binding and no flight_number) enforce the asymmetric pickup window
+      `[-30 min, +4 hours]` relative to `ref_sched_arr` (and never blindly match timestamp-less flights when
+      `pickup_scheduled_at` is set), preventing morning/evening 660-min and cross-week 12,900-min false alarms.
+    """
+    explicit = _transfer_explicitly_bound_to_flight(trf)
+    number_matched = bool(
+        flight.flight_number and trf.flight_number and _norm_text(flight.flight_number) == _norm_text(trf.flight_number)
+    )
+    if trf.pickup_scheduled_at is not None and ref_sched_arr is not None:
+        offset_s = (trf.pickup_scheduled_at - ref_sched_arr).total_seconds()
+        if explicit:
+            return True, abs(offset_s)
+        if number_matched:
+            return (abs(offset_s) <= _MAX_NUMBERED_TRANSFER_PICKUP_WINDOW_SECONDS), abs(offset_s)
+        in_window = _MIN_UNBOUND_TRANSFER_PICKUP_OFFSET_SECONDS <= offset_s <= _MAX_UNBOUND_TRANSFER_PICKUP_OFFSET_SECONDS
+        return in_window, abs(offset_s)
+    if trf.pickup_scheduled_at is not None and ref_sched_arr is None:
+        # Never blindly pair a timed unbound transfer against a timestamp-less flight.
+        return (explicit or number_matched), 0.0
+    return True, 0.0
 
 
 def _flight_binding_matches(flight: GraphEvent, target: GraphEvent) -> bool:
@@ -404,10 +549,12 @@ def _flight_delay_minutes(flight: GraphEvent) -> int:
 
 def _check_rule_1_flight_delays_and_midnight(trip_events: Sequence[GraphEvent]) -> list[GraphConflict]:
     conflicts: list[GraphConflict] = []
-    flights = _select_latest_active_flights(trip_events)
+    flights, cancelled_flight_groups = _resolve_latest_flights(trip_events)
     transfers = [e for e in trip_events if e.kind == 'transfer' and _is_active(e)]
     hotels = [e for e in trip_events if e.kind == 'hotel' and _is_active(e)]
 
+    # Precompute flight timing metadata so unbound transfers pair ONLY to the single closest compatible active flight.
+    flight_meta: list[tuple[GraphEvent, int, datetime | None, datetime | None]] = []
     for flight in flights:
         delay_min = _flight_delay_minutes(flight)
         effective_arr = (
@@ -419,13 +566,35 @@ def _check_rule_1_flight_delays_and_midnight(trip_events: Sequence[GraphEvent]) 
                 else None
             )
         )
+        ref_sched_arr = _flight_reference_scheduled_arrival(flight, delay_min)
+        flight_meta.append((flight, delay_min, effective_arr, ref_sched_arr))
+
+    # For each unbound transfer, determine its single closest compatible active flight (if any).
+    best_unbound_flight_for_trf: dict[str, str] = {}
+    for trf in transfers:
+        if _transfer_explicitly_bound_to_flight(trf) or trf.flight_number:
+            continue
+        candidates: list[tuple[float, str]] = []
+        for flight, _delay_min, _eff, ref_sched_arr in flight_meta:
+            if not _flight_binding_matches(flight, trf):
+                continue
+            if not _cities_compatible(flight, trf):
+                continue
+            ok, dist = _transfer_matches_flight_window(flight, trf, ref_sched_arr)
+            if ok:
+                candidates.append((dist, flight.event_id))
+        if candidates:
+            candidates.sort(key=lambda item: (item[0], item[1]))
+            best_unbound_flight_for_trf[trf.event_id] = candidates[0][1]
+
+    for flight, delay_min, effective_arr, ref_sched_arr in flight_meta:
         if effective_arr is None and delay_min <= 0:
             continue
 
         flight_city = _event_city_token(flight)
         flight_inst = _flight_instance_key(flight)
 
-        # 1a. Flight delay -> transfer free wait overrun (bound to flight instance, destination city & pickup window)
+        # 1a. Flight delay -> transfer free wait overrun (bound to flight instance, destination city & asymmetric window)
         for trf in transfers:
             if not _flight_binding_matches(flight, trf):
                 continue
@@ -434,8 +603,12 @@ def _check_rule_1_flight_delays_and_midnight(trip_events: Sequence[GraphEvent]) 
             if flight.flight_number and trf.flight_number:
                 if _norm_text(flight.flight_number) != _norm_text(trf.flight_number):
                     continue
-            if trf.pickup_scheduled_at is not None and flight.scheduled_arrival_at is not None:
-                if abs((trf.pickup_scheduled_at - flight.scheduled_arrival_at).total_seconds()) > _MAX_TRANSFER_PICKUP_WINDOW_SECONDS:
+            if not _transfer_explicitly_bound_to_flight(trf) and not trf.flight_number:
+                if best_unbound_flight_for_trf.get(trf.event_id) != flight.event_id:
+                    continue
+            else:
+                ok, _dist = _transfer_matches_flight_window(flight, trf, ref_sched_arr)
+                if not ok:
                     continue
             free_wait = trf.free_wait_minutes
             if free_wait is None:
@@ -498,6 +671,7 @@ def _check_rule_1_flight_delays_and_midnight(trip_events: Sequence[GraphEvent]) 
         sched_local = flight.scheduled_arrival_at.astimezone(tz) if flight.scheduled_arrival_at else None
         pushed_past_midnight = sched_local is not None and eff_local.date() > sched_local.date()
         is_late_window = eff_local.hour >= 23 or eff_local.hour < 6
+        prev_night_date = eff_local.date() - timedelta(days=1)
 
         for hotel in hotels:
             if hotel.checkin_date is None:
@@ -518,10 +692,29 @@ def _check_rule_1_flight_delays_and_midnight(trip_events: Sequence[GraphEvent]) 
             early_am_same_day_trap = (
                 hotel.checkin_date == eff_local.date() and eff_local.hour < 6
             )
+            # Exempt early-AM same-day trap if the traveler ALREADY holds another active compatible-city hotel
+            # covering the prior night (prev_night_date -> eff_local.date()).
+            if early_am_same_day_trap:
+                has_prior_night_cover = any(
+                    other_h.event_id != hotel.event_id
+                    and other_h.checkin_date is not None
+                    and other_h.checkin_date <= prev_night_date
+                    and (other_h.checkout_date is None or other_h.checkout_date >= eff_local.date())
+                    and _cities_compatible(flight, other_h)
+                    and _cities_compatible(hotel, other_h)
+                    and (
+                        _effective_checkout_at(other_h) is None
+                        or effective_arr.astimezone(timezone.utc) < _effective_checkout_at(other_h)
+                    )
+                    for other_h in hotels
+                )
+                if has_prior_night_cover:
+                    early_am_same_day_trap = False
+
             cross_midnight_hold_risk = (
                 (pushed_past_midnight and sched_local is not None and hotel.checkin_date == sched_local.date())
                 or (
-                    hotel.checkin_date == eff_local.date() - timedelta(days=1)
+                    hotel.checkin_date == prev_night_date
                     and eff_local.hour < 6
                     and not hotel.late_arrival_note_present
                 )
@@ -533,7 +726,7 @@ def _check_rule_1_flight_delays_and_midnight(trip_events: Sequence[GraphEvent]) 
             )
 
             if early_am_same_day_trap:
-                prev_night = (eff_local.date() - timedelta(days=1)).isoformat()
+                prev_night = prev_night_date.isoformat()
                 ids = (flight.event_id, hotel.event_id)
                 early_card: dict[str, object] = {
                     'title_en': 'Early-AM landing hotel date trap',
@@ -621,6 +814,81 @@ def _check_rule_1_flight_delays_and_midnight(trip_events: Sequence[GraphEvent]) 
                         suggestion_card=midnight_card,
                     )
                 )
+
+    # 1c. Cancelled flight -> active airport transfer orphan warning (never silently drop orphaned pickups)
+    for inst_key, cancelled_flt, group in cancelled_flight_groups:
+        group_event_ids = {e.event_id for e in group}
+        group_flight_numbers = {_norm_text(e.flight_number) for e in group if e.flight_number}
+        ref_scheds = [e.scheduled_arrival_at for e in group if e.scheduled_arrival_at is not None]
+        ref_sched = ref_scheds[-1] if ref_scheds else None
+        flt_city = next((_event_city_token(e) for e in (cancelled_flt, *group) if _event_city_token(e) is not None), None)
+
+        for trf in transfers:
+            if not all(_cities_compatible(m, trf) for m in group):
+                continue
+            explicit_match = (
+                (trf.bound_flight_event_id in group_event_ids)
+                or (
+                    bool(trf.bound_flight_instance_id)
+                    and any(_flight_binding_matches(m, trf) for m in group)
+                )
+            )
+            if _transfer_explicitly_bound_to_flight(trf) and not explicit_match:
+                continue
+            number_match = bool(trf.flight_number and _norm_text(trf.flight_number) in group_flight_numbers)
+            if trf.flight_number and group_flight_numbers and not number_match and not explicit_match:
+                continue
+            if not explicit_match:
+                if number_match:
+                    if trf.pickup_scheduled_at is not None and ref_sched is not None:
+                        if abs((trf.pickup_scheduled_at - ref_sched).total_seconds()) > _MAX_NUMBERED_TRANSFER_PICKUP_WINDOW_SECONDS:
+                            continue
+                else:
+                    # Unbound transfer: only flag if it falls in the cancelled flight's arrival window and is not
+                    # paired to another active flight in this trip.
+                    if trf.event_id in best_unbound_flight_for_trf:
+                        continue
+                    if trf.pickup_scheduled_at is None or ref_sched is None:
+                        continue
+                    offset_s = (trf.pickup_scheduled_at - ref_sched).total_seconds()
+                    if not (_MIN_UNBOUND_TRANSFER_PICKUP_OFFSET_SECONDS <= offset_s <= _MAX_UNBOUND_TRANSFER_PICKUP_OFFSET_SECONDS):
+                        continue
+
+            ids = (cancelled_flt.event_id, trf.event_id)
+            fallback_note = trf.non_cn_contact_channel or 'in_app_or_dispatch_email'
+            orphan_card: dict[str, object] = {
+                'title_en': 'Cancel or reschedule orphaned airport transfer',
+                'title_zh': '取消或改期受航班取消影响的接机订单',
+                'flight_instance_id': inst_key,
+                'flight_status': cancelled_flt.status,
+                'recommended_actions': [
+                    'Cancel or reschedule the active airport transfer tied to the cancelled flight.',
+                    'Update transfer dispatch once your replacement flight number and arrival time are confirmed.',
+                ],
+                'fallback_channels': [fallback_note],
+                'block_new_order': False,
+                'must_reconcile_first': False,
+            }
+            if flt_city and flt_city.startswith('CN_'):
+                orphan_card['destination_city_key'] = flt_city
+            conflicts.append(
+                GraphConflict(
+                    conflict_id=_conflict_id('RULE_1_FLIGHT_CANCELLED_TRANSFER', 'FLIGHT_CANCELLED_ORPHAN_TRANSFER', ids),
+                    rule_id='RULE_1_FLIGHT_CANCELLED_TRANSFER',
+                    code='FLIGHT_CANCELLED_ORPHAN_TRANSFER',
+                    severity='high',
+                    affected_event_ids=ids,
+                    summary_en=(
+                        f'Flight {cancelled_flt.flight_number or inst_key} is {cancelled_flt.status}, '
+                        'leaving an active airport transfer orphaned.'
+                    ),
+                    summary_zh=(
+                        f'关联航班 {cancelled_flt.flight_number or inst_key} 状态为 {cancelled_flt.status}，'
+                        '当前接机订单已成孤儿订单，请及时取消或改期。'
+                    ),
+                    suggestion_card=orphan_card,
+                )
+            )
     return conflicts
 
 
@@ -647,6 +915,8 @@ def _check_rule_2_hotel_changes(trip_events: Sequence[GraphEvent]) -> list[Graph
             target_checkout = hotel.checkout_date if cancelled else None
 
             for trf in transfers:
+                if not _cities_compatible(hotel, trf):
+                    continue
                 name_or_addr_match = _hotel_matches(
                     trf.dropoff_hotel_name,
                     trf.dropoff_hotel_address,
@@ -659,7 +929,22 @@ def _check_rule_2_hotel_changes(trip_events: Sequence[GraphEvent]) -> list[Graph
                         date_match = target_checkin <= trf.dropoff_date < target_checkout
                     elif trf.dropoff_date == target_checkin:
                         date_match = True
-                if name_or_addr_match or (cancelled and date_match and not trf.dropoff_hotel_name):
+                date_only_modified_match = (
+                    not cancelled
+                    and hotel.previous_checkin_date is not None
+                    and hotel.checkin_date != hotel.previous_checkin_date
+                    and trf.dropoff_date == hotel.previous_checkin_date
+                    and (
+                        not trf.dropoff_hotel_name
+                        or _hotel_matches(
+                            trf.dropoff_hotel_name,
+                            trf.dropoff_hotel_address,
+                            hotel.hotel_name,
+                            hotel.hotel_address,
+                        )
+                    )
+                )
+                if name_or_addr_match or (cancelled and date_match and not trf.dropoff_hotel_name) or date_only_modified_match:
                     ids = (hotel.event_id, trf.event_id)
                     reason = 'cancelled hotel' if cancelled else 'previous hotel/date before modification'
                     conflicts.append(
@@ -687,11 +972,30 @@ def _check_rule_2_hotel_changes(trip_events: Sequence[GraphEvent]) -> list[Graph
 
         # SF Express luggage delivery conflicts
         for lug in luggage_orders:
+            if not _cities_compatible(hotel, lug):
+                continue
             matches_hotel = (
                 _hotel_matches(lug.receiver_hotel_name, lug.receiver_hotel_address, hotel.hotel_name, hotel.hotel_address)
                 or (
                     not lug.receiver_hotel_name
                     and (_event_city_token(lug) is not None and _event_city_token(lug) == _event_city_token(hotel))
+                )
+            )
+            matches_previous_hotel = (
+                not cancelled
+                and modified
+                and bool(hotel.previous_hotel_name or hotel.previous_hotel_address)
+                and _hotel_matches(
+                    lug.receiver_hotel_name,
+                    lug.receiver_hotel_address,
+                    hotel.previous_hotel_name,
+                    hotel.previous_hotel_address,
+                )
+                and not _hotel_matches(
+                    lug.receiver_hotel_name,
+                    lug.receiver_hotel_address,
+                    hotel.hotel_name,
+                    hotel.hotel_address,
                 )
             )
             if cancelled and matches_hotel:
@@ -711,6 +1015,29 @@ def _check_rule_2_hotel_changes(trip_events: Sequence[GraphEvent]) -> list[Graph
                             'recommended_actions': [
                                 'Stop or reroute the SF luggage waybill before courier dispatch.',
                                 'Confirm the new hotel front desk handover note (no room number).',
+                            ],
+                            'fallback_channels': [],
+                            'block_new_order': True,
+                            'must_reconcile_first': False,
+                        },
+                    )
+                )
+            elif matches_previous_hotel:
+                ids = (hotel.event_id, lug.event_id)
+                conflicts.append(
+                    GraphConflict(
+                        conflict_id=_conflict_id('RULE_2_HOTEL_CHANGE_LOGISTICS', 'HOTEL_CHANGE_STALE_LUGGAGE', ids),
+                        rule_id='RULE_2_HOTEL_CHANGE_LOGISTICS',
+                        code='HOTEL_CHANGE_STALE_LUGGAGE',
+                        severity='critical',
+                        affected_event_ids=ids,
+                        summary_en='SF luggage delivery still targets the previous hotel before modification.',
+                        summary_zh='顺丰行李直送收件酒店仍为修改前的旧酒店，请立即改派至新酒店准确地址。',
+                        suggestion_card={
+                            'title_en': 'Update luggage delivery hotel',
+                            'title_zh': '更新顺丰行李直送收件酒店',
+                            'recommended_actions': [
+                                'Reroute the SF luggage waybill to the updated hotel address immediately.',
                             ],
                             'fallback_channels': [],
                             'block_new_order': True,
@@ -978,11 +1305,21 @@ def _check_rule_4_similar_hotels_and_unknown_orders(trip_events: Sequence[GraphE
             if other.event_id == unk.event_id or _is_cancelled(other):
                 continue
             same_group = bool(unk.idempotency_group and unk.idempotency_group == other.idempotency_group)
+            dates_overlap = True
+            if (
+                unk.checkin_date is not None
+                and unk.checkout_date is not None
+                and other.checkin_date is not None
+                and other.checkout_date is not None
+            ):
+                dates_overlap = unk.checkin_date < other.checkout_date and other.checkin_date < unk.checkout_date
             same_supplier_kind = (
                 other.kind == unk.kind
                 and bool(unk.supplier_id)
                 and other.supplier_id == unk.supplier_id
                 and other.status in ('QUOTED', 'PAYMENT_PENDING', 'PAID', 'BOOKING', 'CONFIRMED')
+                and _cities_compatible(unk, other)
+                and dates_overlap
             )
             if same_group or same_supplier_kind:
                 pair_ids = (unk.event_id, other.event_id)

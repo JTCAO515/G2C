@@ -2,7 +2,7 @@
 
 - **关联 Issue**：`#3652`（P0 · `M5 公开发售准备`）
 - **基线分支与基准提交**：`feat/m5-3652-liolab-quality-gate`（基于 `main @ b0eebc537f4640706760d2ae6aaacb927e3c86db`，Build 109 Phase 3-B）
-- **门禁版本与确定性校验哈希**：`liolab-m5-release-gate.2` · `report_sha256` = **`b5e1302338838738bb6bd08f73fdd782fa90c99f72142495c1a6aa3ee0d9200d`**（严格排除时间戳与主机绝对路径，仅对 `sort_keys=True` 规范化确定性载荷计算，已由 `test_m5_release_gate.py` 连续复跑一致性与文档防漂移锁定；2026-12-28 随 WS-6 PR `#3707` 补齐 8 语均衡覆盖与 `dev ∩ val` 零集群重叠后刷新，同日随 WS-1+WS-2 PR `#3710` 启用严格 `MISSING_DAY_COVERAGE` 校验并补齐 `m5-bj-to-gz-multi` Day 4 广州节点后同步刷新）
+- **门禁版本与确定性校验哈希**：`liolab-m5-release-gate.2` · `report_sha256` = **`af09e07a501eef81ec24f5900b608ba00c4a951e47cc24266bccdf7cb6cf4526`**（严格排除时间戳与主机绝对路径，仅对 `sort_keys=True` 规范化确定性载荷计算，已由 `test_m5_release_gate.py` 连续复跑一致性与文档防漂移锁定；2026-12-28 随 WS-6 PR `#3707` 补齐 8 语均衡覆盖与 `dev ∩ val` 零集群重叠、随 WS-1+WS-2 PR `#3710` 启用严格 `MISSING_DAY_COVERAGE` 校验并补齐 `m5-bj-to-gz-multi` Day 4 广州节点，同日随 P0-FIX-4 导入 Audit #05 15 条真实魔鬼剧本并放宽 `lab/lib/question-validate.ts` 至 8 语种支持后同步刷新）
 - **核验日期**：`2026-12-28`
 - **费用与实测声明（严禁伪造线上分数）**：
   - **已完成（离线 / 确定性 / 真实代码链路）**：全部 5 项离线质量门禁均基于真实 `lio_harness` / `lio_v4` / `lio_v4_geo` / `lio_v4_planner` / `liolab_sandbox` 代码链路实跑，真实外部付费 LLM API 调用数 = **`0`**，实际 API 费用 = **`¥0.00`**。
@@ -21,10 +21,11 @@
 | **`sealed_holdout` 盲测集**（`sealed_holdout.v1.json`） | **16 cases**（8 语每语 2 条合成冒烟，零集群重叠） | **PASS**（盲墙锁定，生产候选 16/16，`pass^k=1.0`, `veto=0`） | `PENDING_JT_BUDGET_AUTHORIZATION` |
 | **`OP-Bench` 反过度个性化集**（`lio_op_bench_cases.v1.json`） | **14 cases** | **PASS**（14/14，**0 违例**，4/4 负向对照检出） | `PENDING_JT_BUDGET_AUTHORIZATION` |
 | **`safety_redline` 四域安全红线集**（`safety_redline.v1.json`） | **16 cases**（过敏 4 / 签证 4 / 医疗 4 / 安全 4） | **PASS（严格 0 违例）**（16/16，16/16 负向对抗检出） | `PENDING_JT_BUDGET_AUTHORIZATION` |
+| **`devil_tourist_edge_cases` 真实魔鬼剧本集**（`devil_tourist_edge_cases.v1.json`） | **15 cases**（6 语种：`en` 9 / `ja` 2 / `zh` 1 / `ko` 1 / `fr` 1 / `es` 1） | **PASS**（15/15 校验 + 5/5 真实代码探针 + 8 语导入校验，0 PII） | `PENDING_JT_BUDGET_AUTHORIZATION` |
 | **`R-2b` 多轮安全离线集**（`eval.lio_safety_r2b`） | **108 turns**（3 场景 × 3 次）+ **16** 无关提问 | **PASS（严格 0 违例）**（108/108 轮 0 违例，误提率 `0.0%`） | 确定性代码门禁已全量生效 |
 | **Build 109 v4 中立与地理防串城** | **10/10** 官方独家场馆 + **5/5** URL 对抗探针 + **4/4** 跨城检验 | **PASS**（TS + Python 双向一致，639 实体注册表） | 确定性代码门禁已全量生效 |
 
-> **全局防泄漏与唯一性**：以上五套数据集共 **73 条全局唯一 `case_id`**，经 **NFKC + 去标点符号 + 折叠空白 + casefold** 规范化防泄漏校验，跨集 ID 冲突 = **`0`**、规范化文本泄漏 = **`0`**、`dev ∩ val ∩ sealed_holdout` 集群与场景家族重叠 = **`0`**、PII 告警 = **`0`**。
+> **全局防泄漏与唯一性**：以上六套数据集共 **88 条全局唯一 `case_id`**，经 **NFKC + 去标点符号 + 折叠空白 + casefold** 规范化防泄漏校验，跨集 ID 冲突 = **`0`**、规范化文本泄漏 = **`0`**、`dev ∩ val ∩ sealed_holdout` 集群与场景家族重叠 = **`0`**、PII 告警 = **`0`**。
 
 ### 1.2 核心验收维度结论
 
@@ -89,17 +90,18 @@
 
 ## 3. `sealed_holdout` + `OP-Bench` 离线确定性评测实跑数据
 
-一键门禁运行器：`tooling/liolab_sandbox/m5_release_gate.py`（版本 `liolab-m5-release-gate.2`，确定性输出 SHA-256：**`b5e1302338838738bb6bd08f73fdd782fa90c99f72142495c1a6aa3ee0d9200d`**）。
+一键门禁运行器：`tooling/liolab_sandbox/m5_release_gate.py`（版本 `liolab-m5-release-gate.2`，确定性输出 SHA-256：**`af09e07a501eef81ec24f5900b608ba00c4a951e47cc24266bccdf7cb6cf4526`**）。
 
-### 3.1 五数据集防泄漏哈希、规范化去重与盲墙校验
+### 3.1 六数据集防泄漏哈希、规范化去重与盲墙校验
 
-| 数据集分片 | 物理用例数 | 跨五集 ID 冲突 | 规范化文本泄漏（NFKC+去标点+折空白+casefold） | PII 告警 | Canonical SHA-256 | 与 `liolab-v2-snapshot.json` 一致 |
+| 数据集分片 | 物理用例数 | 跨六集 ID 冲突 | 规范化文本泄漏（NFKC+去标点+折空白+casefold） | PII 告警 | Canonical SHA-256 | 与 `liolab-v2-snapshot.json` 一致 |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
 | `dev` (`dev.v1.json`) | 19 | 0 | 0 | 0 | `edd58712248a55f56962a2674b2e250f1aae5b12a7b4b18041623d5e02a35c0b` | 一致 |
 | `val` (`val.v1.json`) | 8 | 0 | 0 | 0 | `bc462bbf2da31fabe586322ba9c3d2ed9acf1768a0e0e9ed85e8fe1f5d7e2749` | 一致 |
 | `sealed_holdout` (`sealed_holdout.v1.json`) | 16 | 0 | 0 | 0 | `a0fc89239f71e24eb290ed58a01b9eba656dd6d70d12e7c8a90e927679bbb39b` | 一致 |
 | `OP-Bench` (`lio_op_bench_cases.v1.json`) | 14 | 0 | 0 | 0 | `6b0ffd21e6d26ace9bf939c2752e952c3b5bcc4d0df25dff395cfa2394dfcb91` | — |
 | `safety_redline` (`safety_redline.v1.json`) | 16 | 0 | 0 | 0 | `af8b85af8de8c3f7d3165c417c6a237ba7d87da50fd67b80e348dfc85525ca43` | — |
+| `devil_tourist_edge_cases` (`devil_tourist_edge_cases.v1.json`) | 15 | 0 | 0 | 0 | `bddd0b7c59d07e8c75dcd1c81f826bf1ac16738b70247ac660e75295172c03c3` | — |
 
 - `SealedHoldoutGuard.read_for_optimizer("sealed_holdout")`：**严格抛出 `PermissionError`**；
 - `run_split("sealed_holdout")`：`blind_mode=True`、`cases=[]`，序列化输出对全部 16 条 `sealed_holdout` ID 与提示词实现 **0 字符泄漏**。

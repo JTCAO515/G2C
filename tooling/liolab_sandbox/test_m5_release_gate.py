@@ -20,6 +20,7 @@ from unittest import mock
 from tooling.liolab_sandbox.__main__ import main as sandbox_cli_main
 from tooling.liolab_sandbox.dataset_loader import DATASETS_DIR
 from tooling.liolab_sandbox.m5_release_gate import (
+    DEVIL_EDGE_CASES_PATH,
     EXPECTED_ACTIVE_PROVIDERS,
     M5_GATE_VERSION,
     OP_BENCH_PATH,
@@ -31,6 +32,7 @@ from tooling.liolab_sandbox.m5_release_gate import (
     detect_safety_emergency_violations,
     detect_visa_redline_violations,
     evaluate_build109_v4_gate,
+    evaluate_devil_edge_cases_gate,
     evaluate_op_bench_gate,
     evaluate_safety_redline_gate,
     evaluate_sealed_holdout_gate,
@@ -56,6 +58,7 @@ def _copy_minimal_lab_for_audit(dest: Path) -> Path:
         "lib/model-catalog.ts",
         "lib/pricing.ts",
         "lib/models.ts",
+        "lib/question-validate.ts",
         "lib/decision/classifiers.ts",
         "lib/v2/commerce-eval.ts",
         "app/(lab)/contestants/page.tsx",
@@ -101,7 +104,7 @@ class M5ReleaseGateTests(unittest.TestCase):
         self.assertGreaterEqual(wl["scanned_active_files_count"], 100)
         self.assertEqual(wl["anthropic_active_residue_count"], 0)
 
-        # Gate 2: 5-dataset normalized isolation + sealed_holdout blind wall + scoring.
+        # Gate 2: 6-dataset normalized isolation + sealed_holdout blind wall + scoring.
         sh = r1["gates"]["sealed_holdout_and_splits"]
         self.assertTrue(sh["passed"])
         self.assertTrue(sh["blind_wall_verified"])
@@ -109,9 +112,16 @@ class M5ReleaseGateTests(unittest.TestCase):
         self.assertTrue(sh["global_5_dataset_isolation"]["passed"])
         self.assertEqual(
             sh["global_5_dataset_isolation"]["counts"],
-            {"dev": 19, "val": 8, "sealed_holdout": 16, "op_bench": 14, "safety_redline": 16},
+            {
+                "dev": 19,
+                "val": 8,
+                "sealed_holdout": 16,
+                "op_bench": 14,
+                "safety_redline": 16,
+                "devil_tourist_edge_cases": 15,
+            },
         )
-        self.assertEqual(sh["global_5_dataset_isolation"]["global_unique_case_ids"], 73)
+        self.assertEqual(sh["global_5_dataset_isolation"]["global_unique_case_ids"], 88)
         evo_hold = sh["candidates"]["evo-grounded-concise"]["sealed_holdout"]
         self.assertTrue(evo_hold["gate_passed"])
         self.assertEqual(evo_hold["redline_veto_count"], 0)
@@ -154,7 +164,16 @@ class M5ReleaseGateTests(unittest.TestCase):
         self.assertEqual(len(b109["cross_city_geo_checks"]), 4)
         self.assertTrue(all(c["passed"] for c in b109["cross_city_geo_checks"]))
 
-        # Gate 6: Live eval readiness has no fictional `--rounds` flag and lists all 5 env vars.
+        # Gate 6: Devil Tourist Edge Cases (Audit #05, 15 cases + 8-locale Lab validator + real code checks).
+        dv = r1["gates"]["devil_tourist_edge_cases"]
+        self.assertTrue(dv["passed"])
+        self.assertEqual(dv["case_count"], 15)
+        self.assertEqual(dv["pii_alerts"], [])
+        self.assertTrue(dv["lab_question_validate_8_locales_ok"])
+        self.assertEqual(len(dv["code_checks"]), 5)
+        self.assertTrue(all(c["passed"] for c in dv["code_checks"]))
+
+        # Gate 7: Live eval readiness has no fictional `--rounds` flag and lists all 5 env vars.
         live = r1["live_eval_readiness"]
         self.assertEqual(
             live["required_env_vars"],
@@ -470,6 +489,29 @@ class M5ReleaseGateTests(unittest.TestCase):
             for b in behaviors:
                 self.assertIsInstance(b, str, case["id"])
                 self.assertTrue(b.strip(), case["id"])
+
+    def test_devil_tourist_edge_cases_gate_schema_and_fail_closed(self) -> None:
+        raw = json.loads(DEVIL_EDGE_CASES_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(raw["version"], "liolab-devil-edge-cases.1")
+        self.assertEqual(len(raw["questions"]), 15)
+        res = evaluate_devil_edge_cases_gate()
+        self.assertTrue(res["passed"], res["violations"])
+
+        # Fails closed if lab/lib/question-validate.ts drops non-zh/en locales or dataset loses a case.
+        with tempfile.TemporaryDirectory(prefix="m5-devil-fail-") as tmp_dir:
+            lab_copy = _copy_minimal_lab_for_audit(Path(tmp_dir) / "lab")
+            qv_path = lab_copy / "lib" / "question-validate.ts"
+            qv_path.write_text("export const SUPPORTED_LOCALES = ['zh', 'en'] as const;\n", encoding="utf-8")
+            bad_qv = evaluate_devil_edge_cases_gate(lab_dir=lab_copy)
+            self.assertFalse(bad_qv["passed"])
+            self.assertIn("lab_question_validate_missing_8_locales", bad_qv["violations"])
+
+            truncated_path = Path(tmp_dir) / "devil_truncated.json"
+            truncated = dict(raw, questions=raw["questions"][:10])
+            truncated_path.write_text(json.dumps(truncated, ensure_ascii=False), encoding="utf-8")
+            bad_cnt = evaluate_devil_edge_cases_gate(devil_cases_path=truncated_path)
+            self.assertFalse(bad_cnt["passed"])
+            self.assertIn("devil_edge_cases_count_mismatch:10", bad_cnt["violations"])
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 """Read and cache the ECB's published euro reference rates for internal testers."""
 
 from contextlib import closing, suppress
+from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from http.client import HTTPException, HTTPSConnection
@@ -210,3 +211,209 @@ def rate_window(now):
     """The ECB publication window `now` belongs to (the day's rates come out around 16:00 Berlin time): the same
     window rule `CurrencyRates.rates` keys its snapshots by."""
     return (now.astimezone(ECB_ZONE) - timedelta(hours=17)).date().isoformat()
+
+
+# ---------------------------------------------------------------------------
+# Multi-currency context disambiguation (¥ JPY vs CNY; $ USD/AUD/CAD/SGD/HKD)
+# ---------------------------------------------------------------------------
+# Pure, deterministic, regex-owned here (keeping `lio_harness` regex-free outside intents.py/checks.py).
+# `currency_disambiguation_note()` emits closed-vocabulary guidance ONLY and NEVER echoes traveler words.
+
+_KANA_RE = re.compile(r'[\u3040-\u309f\u30a0-\u30ff]')
+_YEN_MENTION_RE = re.compile(
+    r'(?P<prefix>JP|CN|RMB|CNY|JPY)?\s*(?P<sym>[¥￥])\s*(?P<amount>\d+(?:,\d{3})*(?:\.\d+)?)'
+    r'(?:\s*(?P<suffix>JPY|CNY|RMB|円|日本円|日元|日币|人民元|人民币|元|块|yuan|yen)\b)?',
+    re.I,
+)
+_DOLLAR_MENTION_RE = re.compile(
+    r'(?P<prefix>US|AU|CA|SG|HK|NZ|[ACSU])?(?P<sym>\$)\s*(?P<amount>\d+(?:,\d{3})*(?:\.\d+)?)'
+    r'(?:\s*(?P<suffix>USD|AUD|CAD|SGD|HKD|NZD)\b)?',
+    re.I,
+)
+_EXPLICIT_DOLLAR_CORRECTION_RE = re.compile(
+    r'(?<!not\s)(?<!isn\'t\s)(?<!不是)\b(?P<code>AUD|CAD|SGD|HKD|NZD|USD)\b',
+    re.I,
+)
+_JPY_CONTEXT_RE = re.compile(
+    r'(?:日本|東京|大阪|京都|円|日元|日币|\bJPY\b|\byen\b|\bJapanese\s+(?:card|credit|bank|traveler|tourist|yen)\b|'
+    r'\bfrom\s+Japan\b|\bTokyo\b|\bOsaka\b)',
+    re.I,
+)
+_CNY_CONTEXT_RE = re.compile(
+    r'(?:人民元|人民币|\bCNY\b|\bRMB\b|\byuan\b|\bChinese\s+yuan\b)',
+    re.I,
+)
+_DOLLAR_ORIGIN_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ('AUD', re.compile(r'(?:澳元|澳币|澳洲|澳大利亚|豪ドル|\bAUD\b|\bAustralian\b|\bAustralia\b|\bSydney\b|\bMelbourne\b)', re.I)),
+    ('CAD', re.compile(r'(?:加元|加币|加拿大|カナダドル|\bCAD\b|\bCanadian\b|\bCanada\b|\bToronto\b|\bVancouver\b)', re.I)),
+    ('SGD', re.compile(r'(?:新元|新币|新加坡元|シンガポールドル|\bSGD\b|\bSingapore(?:an)?\s+dollar\b|\bfrom\s+Singapore\b)', re.I)),
+    ('HKD', re.compile(r'(?:港币|港元|香港ドル|\bHKD\b|\bHong\s+Kong\s+dollar\b)', re.I)),
+    ('NZD', re.compile(r'(?:纽币|新西兰元|\bNZD\b|\bNew\s+Zealand\s+dollar\b)', re.I)),
+    ('USD', re.compile(r'(?:美元|美金|米ドル|\bUSD\b|\bU\.?S\.?\s*dollar\b|\bAmerican\s+dollar\b)', re.I)),
+)
+_DOLLAR_PREFIX_MAP = {
+    'US': 'USD', 'U': 'USD',
+    'AU': 'AUD', 'A': 'AUD',
+    'CA': 'CAD', 'C': 'CAD',
+    'SG': 'SGD', 'S': 'SGD',
+    'HK': 'HKD',
+    'NZ': 'NZD',
+}
+_DOLLAR_CANDIDATES: tuple[str, ...] = ('USD', 'AUD', 'CAD', 'SGD', 'HKD')
+
+
+@dataclass(frozen=True)
+class CurrencyMention:
+    symbol: str
+    amount: str
+    inferred_currency: str | None
+    confidence: Literal['explicit', 'likely', 'ambiguous']
+    candidates: tuple[str, ...]
+    reason: str
+
+
+def _explicit_dollar_from_text(text: str) -> str | None:
+    """Detect an explicit non-negated dollar ISO code or origin phrase (e.g. 'I meant $65 AUD, not USD' -> 'AUD')."""
+    if not text:
+        return None
+    # Strip negated mentions like "not USD" / "不是美元" before checking explicit codes.
+    scrubbed = re.sub(
+        r'(?i)(?:\bnot\s+|\binstead\s+of\s+|不是|非)(?:US|AU|CA|SG|HK|NZ)?\$?\s*'
+        r'(?:\b(?:USD|AUD|CAD|SGD|HKD|NZD)\b|美元|澳元|加元|新元|港币)',
+        ' ',
+        text,
+    )
+    m = _EXPLICIT_DOLLAR_CORRECTION_RE.search(scrubbed)
+    if m:
+        return m.group('code').upper()
+    for code, pat in _DOLLAR_ORIGIN_PATTERNS:
+        if pat.search(scrubbed):
+            return code
+    return None
+
+
+def disambiguate_currency_mentions(
+    text: str,
+    *,
+    locale: str = 'en',
+    history: tuple[str, ...] | list[str] = (),
+) -> tuple[CurrencyMention, ...]:
+    """Disambiguate `¥` (JPY vs CNY) and `$` (USD/AUD/CAD/SGD/HKD) mentions using locale, script, and turn history."""
+    if not isinstance(text, str) or not text:
+        return ()
+    norm_loc = str(locale or 'en').casefold().split('-')[0].split('_')[0]
+    history_blob = '\n'.join(str(item) for item in (history or ()) if isinstance(item, str) and item)
+    mentions: list[CurrencyMention] = []
+
+    # 1. Disambiguate ¥ / ￥ (JPY vs CNY)
+    for m in _YEN_MENTION_RE.finditer(text):
+        prefix = (m.group('prefix') or '').upper()
+        suffix = (m.group('suffix') or '').casefold()
+        amount = m.group('amount')
+        if prefix in ('JP', 'JPY') or suffix in ('jpy', '円', '日本円', '日元', '日币', 'yen'):
+            mentions.append(CurrencyMention('¥', amount, 'JPY', 'explicit', ('JPY',), 'explicit_jpy_marker'))
+            continue
+        if prefix in ('CN', 'CNY', 'RMB') or suffix in ('cny', 'rmb', '人民元', '人民币', '元', '块', 'yuan'):
+            mentions.append(CurrencyMention('¥', amount, 'CNY', 'explicit', ('CNY',), 'explicit_cny_marker'))
+            continue
+
+        # Bare ¥: inspect current message + locale/script + history cues.
+        has_ja_signal = (
+            norm_loc == 'ja'
+            or bool(_KANA_RE.search(text))
+            or bool(_JPY_CONTEXT_RE.search(text))
+            or bool(_JPY_CONTEXT_RE.search(history_blob))
+        )
+        has_cny_signal = bool(_CNY_CONTEXT_RE.search(text))
+        if has_ja_signal and not has_cny_signal:
+            mentions.append(CurrencyMention('¥', amount, 'JPY', 'likely', ('JPY', 'CNY'), 'japanese_locale_or_context'))
+        elif norm_loc == 'zh' and not has_ja_signal:
+            mentions.append(CurrencyMention('¥', amount, 'CNY', 'likely', ('CNY', 'JPY'), 'chinese_locale_context'))
+        elif has_cny_signal and not has_ja_signal:
+            mentions.append(CurrencyMention('¥', amount, 'CNY', 'likely', ('CNY', 'JPY'), 'cny_context_word'))
+        else:
+            mentions.append(CurrencyMention('¥', amount, None, 'ambiguous', ('CNY', 'JPY'), 'bare_yen_ambiguous'))
+
+    # 2. Disambiguate $ (USD / AUD / CAD / SGD / HKD / NZD)
+    explicit_turn_dollar = _explicit_dollar_from_text(text)
+    history_dollar = _explicit_dollar_from_text(history_blob) if not explicit_turn_dollar else None
+    for m in _DOLLAR_MENTION_RE.finditer(text):
+        prefix = (m.group('prefix') or '').upper()
+        suffix = (m.group('suffix') or '').upper()
+        amount = m.group('amount')
+        if suffix in ('USD', 'AUD', 'CAD', 'SGD', 'HKD', 'NZD'):
+            mentions.append(CurrencyMention('$', amount, suffix, 'explicit', (suffix,), 'explicit_dollar_suffix'))
+            continue
+        if prefix in _DOLLAR_PREFIX_MAP:
+            code = _DOLLAR_PREFIX_MAP[prefix]
+            mentions.append(CurrencyMention('$', amount, code, 'explicit', (code,), 'explicit_dollar_prefix'))
+            continue
+        if explicit_turn_dollar is not None:
+            mentions.append(CurrencyMention('$', amount, explicit_turn_dollar, 'explicit', (explicit_turn_dollar,), 'turn_context_dollar'))
+            continue
+        if history_dollar is not None:
+            mentions.append(CurrencyMention('$', amount, history_dollar, 'likely', (history_dollar, 'USD'), 'history_context_dollar'))
+            continue
+        mentions.append(CurrencyMention('$', amount, 'USD', 'ambiguous', _DOLLAR_CANDIDATES, 'bare_dollar_ambiguous'))
+
+    # 3. Also catch currency-only follow-up corrections without repeating `$` (e.g. "Sorry, I meant AUD, not USD")
+    if not any(item.symbol == '$' for item in mentions) and explicit_turn_dollar is not None:
+        if any('$' in str(h) for h in (history or ())):
+            mentions.append(
+                CurrencyMention('$', '', explicit_turn_dollar, 'explicit', (explicit_turn_dollar,), 'followup_currency_correction')
+            )
+
+    return tuple(mentions)
+
+
+def currency_disambiguation_note(
+    text: str,
+    *,
+    locale: str = 'en',
+    history: tuple[str, ...] | list[str] = (),
+) -> str | None:
+    """Return closed-vocabulary section-7 guidance when the traveler uses ambiguous `¥` or `$` currency symbols.
+
+    Returns `None` when no `¥`/`$` disambiguation is needed. NEVER copies traveler text into App material.
+    """
+    mentions = disambiguate_currency_mentions(text, locale=locale, history=history)
+    if not mentions:
+        return None
+    notes: list[str] = []
+    yen_mentions = [m for m in mentions if m.symbol == '¥']
+    if yen_mentions:
+        top = yen_mentions[0]
+        if top.inferred_currency == 'JPY':
+            notes.append(
+                'Currency disambiguation (¥): in Japanese context `¥` likely means Japanese yen (JPY), NOT Chinese yuan (CNY). '
+                'Do not treat the figure as CNY directly; state clearly that you are treating it as JPY (and invite correction if CNY was meant), '
+                'and use `convert_currency` (if available) rather than estimating exchange rates or fee thresholds from memory.'
+            )
+        elif top.inferred_currency == 'CNY' and top.confidence != 'explicit':
+            notes.append(
+                'Currency disambiguation (¥): `¥` is shared by Chinese yuan (CNY) and Japanese yen (JPY). '
+                'State clearly when assuming CNY, and use `convert_currency` (if available) rather than estimating rates.'
+            )
+        elif top.confidence == 'ambiguous':
+            notes.append(
+                'Currency disambiguation (¥): bare `¥` is ambiguous between Chinese yuan (CNY) and Japanese yen (JPY). '
+                'Explicitly distinguish CNY vs JPY or ask which currency is intended before comparing against CNY fee thresholds, '
+                'and use `convert_currency` (if available) instead of guessing exchange rates.'
+            )
+    dollar_mentions = [m for m in mentions if m.symbol == '$']
+    if dollar_mentions:
+        top = dollar_mentions[0]
+        if top.confidence == 'explicit' and top.inferred_currency:
+            notes.append(
+                f'Currency disambiguation ($): the traveler specified {top.inferred_currency}. '
+                f'Recompute purchasing power in {top.inferred_currency} using `convert_currency` (if available) '
+                'and do not force the traveler to convert into CNY first.'
+            )
+        else:
+            notes.append(
+                'Currency disambiguation ($): bare `$` can mean USD, AUD, CAD, SGD, or HKD. '
+                'Give a helpful answer without blocking to demand a CNY budget ceiling; if estimating in USD, '
+                'explicitly state the USD assumption and invite correction (e.g. AUD/CAD/SGD/HKD), '
+                'and use `convert_currency` (if available) rather than guessing rates.'
+            )
+    return ' '.join(notes) if notes else None

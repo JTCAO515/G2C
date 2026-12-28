@@ -339,6 +339,14 @@ def task_text(request, state, route, safety_lead=False, *, has_memory_prose=Fals
     answer_lang = _answer_language_note(request.locale)
     if answer_lang:
         lines.append(answer_lang)
+    from ..currency_tools import currency_disambiguation_note
+    currency_note = currency_disambiguation_note(
+        getattr(request, 'text', ''),
+        locale=getattr(request, 'locale', 'en'),
+        history=tuple(turn.text for turn in getattr(state, 'history', ()) if getattr(turn, 'role', None) == 'traveler'),
+    )
+    if currency_note:
+        lines.append(currency_note)
     from .safety_profile import profile as safety_profile_for, safety_line
     prof = getattr(state, 'safety_profile', None)
     if prof is None:

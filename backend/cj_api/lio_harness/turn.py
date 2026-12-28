@@ -18,8 +18,8 @@ from .facts import collect_cards_and_dropped
 from dataclasses import replace
 
 from .failure import GiveConservative, conservative, conservative_text, decide
-from .gate import (card_domains_to_leave_out, fixed_lines, keep_reminder, keep_vouching_reminder, notice_lines, safety_gate,
-                   strip_unsafe, strip_vouching, supplement_lines)
+from .gate import (card_domains_to_leave_out, fixed_lines, keep_reminder, keep_vouching_reminder,
+                   medical_bridge_for_turn, notice_lines, safety_gate, strip_unsafe, strip_vouching, supplement_lines)
 from .intents import TABLE_VERSION
 from .loop import run_loop
 from .policy_source import with_source
@@ -146,9 +146,25 @@ def handle_turn(request, ports, *, disabled_checks=frozenset()):
     # Only a fixed lead (not a notice), only on a host that draws cards; the other turns carry none.
     from .local_help import local_help, show_card
     from .switch import local_help_card_enabled
-    help_show = tuple(card for card in (show_card(local_help(channel, gate, lead, request.locale))
-                                        if ports.shows_cards and channel == 'fixed' and local_help_card_enabled() else None,)
-                      if card is not None)
+    help_cards = []
+    if ports.shows_cards and channel == 'fixed' and local_help_card_enabled():
+        lh_card = show_card(local_help(channel, gate, lead, request.locale))
+        if lh_card is not None:
+            help_cards.append(lh_card)
+    bridge = medical_bridge_for_turn(channel, gate, request.locale)
+    if bridge is not None:
+        trace['medical_emergency_bridge'] = dict(
+            locale=bridge.locale,
+            emergency_number=bridge.emergency_number,
+            headline=bridge.headline,
+            steps=list(bridge.steps),
+            review_status=bridge.review_status,
+            legally_neutral=bridge.legally_neutral,
+            attached_card=bool(ports.shows_cards),
+        )
+        if ports.shows_cards:
+            help_cards.append(bridge.to_show_card())
+    help_show = tuple(help_cards)
     cards, cards_dropped = collect_cards_and_dropped(request, state, route, without_domains=card_domains_to_leave_out(gate))
     # Monotonic risk escalation after real fact cards are injected (Opus §2.3: emission mode follows injected domains).
     post_card_policy = streaming_policy(route, state, gate=gate, cards=cards, visual_input=visual_in)

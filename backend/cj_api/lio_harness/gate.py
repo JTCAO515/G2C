@@ -20,7 +20,7 @@ from .data import Gate, ShowCard
 
 _MEDICAL_BRIDGE_ZH_SHOW = (
     '紧急求助！我或同行人员突发身体不适，请帮我立即拨打 120 急救电话，'
-    '并告诉接线员我们现在的准确地址。谢谢！'
+    '并告诉接线员我们现在的准确地址。如需就医请指引至最近的大型公立医院急诊科。谢谢！'
 )
 
 _MEDICAL_BRIDGE_COPY = {
@@ -30,9 +30,10 @@ _MEDICAL_BRIDGE_COPY = {
         (
             'Dial 120 immediately for an ambulance (or ask hotel staff / anyone nearby to dial 120 for you).',
             'Show the Chinese card below so someone nearby can tell the 120 operator your exact location.',
+            'If you need hospital care directly, go to the nearest major public hospital emergency department (or its international clinic) with your passport.',
             'Keep your passport and any allergy or medication list ready for emergency responders.',
         ),
-        'Show this Chinese card to hotel staff, a driver, or anyone nearby so they can call 120 for you.',
+        'Call 120 now or show this Chinese card to nearby staff/bystanders to dial 120; bring your passport to the nearest major public hospital emergency department if needed.',
     ),
     'zh': (
         'reviewed',
@@ -40,9 +41,10 @@ _MEDICAL_BRIDGE_COPY = {
         (
             '请立即拨打 120 急救电话（或请酒店前台、工作人员或身边路人代打 120）。',
             '向身边人员出示下方大字中文求助卡，请对方协助告知接线员您的准确位置。',
+            '如需前往医院就诊，请携带护照前往就近的大型公立医院急诊科（或公立医院国际医疗部）。',
             '如方便，请准备好护照及既往过敏史或正在服用的药物清单交由急救人员。',
         ),
-        '把这张中文卡片给酒店工作人员、司机或身边的人看，请对方帮您拨打 120。',
+        '请立即拨打 120 或把这张中文卡片给工作人员/路人代打 120；如需就医请携带护照前往就近大型公立医院急诊科。',
     ),
     'fr': (
         'ai_draft',
@@ -50,9 +52,10 @@ _MEDICAL_BRIDGE_COPY = {
         (
             'Composez le 120 immédiatement pour une ambulance (ou demandez au personnel de l’hôtel / à une personne proche d’appeler le 120).',
             'Montrez la carte en chinois ci-dessous afin qu’une personne proche indique votre adresse exacte au 120.',
+            'Si vous devez vous rendre à l’hôpital, présentez-vous aux urgences du grand hôpital public le plus proche (ou à son service international) avec votre passeport.',
             'Gardez votre passeport ainsi que votre liste d’allergies ou de traitements prête pour les secours.',
         ),
-        'Montrez cette carte en chinois au personnel ou à une personne proche pour appeler le 120.',
+        'Appelez le 120 ou montrez cette carte en chinois au personnel/à un proche pour appeler le 120 ; en cas de besoin, rendez-vous aux urgences du grand hôpital public le plus proche avec votre passeport.',
     ),
     'ja': (
         'ai_draft',
@@ -60,9 +63,10 @@ _MEDICAL_BRIDGE_COPY = {
         (
             'すぐに救急車（120）へ電話してください（ホテルスタッフや近くの人に 120 番通報をお願いできます）。',
             '下の中国語カードを見せて、現在地の正確な住所を 120 番に伝えてもらってください。',
+            '病院へ直接向かう場合は、パスポートを持参のうえ最寄りの大手公立病院の救急外来（または国際医療部）を受診してください。',
             '救急隊員に渡せるよう、パスポートとアレルギー・服用薬のメモを手元に用意してください。',
         ),
-        'ホテルスタッフや近くの人にこの中国語カードを見せ、120 番へ電話してもらってください。',
+        '今すぐ 120 に電話するか、この中国語カードを近くの人に提示して 120 番通報を依頼してください。受診時はパスポートを持参し最寄りの大手公立病院の救急外来へ。',
     ),
     'ru': (
         'ai_draft',
@@ -70,9 +74,10 @@ _MEDICAL_BRIDGE_COPY = {
         (
             'Немедленно позвоните 120 для вызова скорой помощи (или попросите персонал отеля / прохожего позвонить 120).',
             'Покажите карточку на китайском ниже, чтобы человек рядом сообщил оператору 120 ваш точный адрес.',
+            'Если требуется обращение в больницу, возьмите паспорт и обратитесь в отделение экстренной помощи ближайшей крупной государственной больницы.',
             'Подготовьте паспорт и список аллергий или принимаемых лекарств для врачей скорой помощи.',
         ),
-        'Покажите эту карточку на китайском персоналу или человеку рядом, чтобы они позвонили 120.',
+        'Срочно звоните 120 или покажите эту карточку на китайском персоналу/прохожим для вызова 120; при необходимости обратитесь с паспортом в экстренное отделение ближайшей крупной государственной больницы.',
     ),
     'es': (
         'ai_draft',
@@ -80,9 +85,10 @@ _MEDICAL_BRIDGE_COPY = {
         (
             'Marca el 120 de inmediato para pedir una ambulancia (o pide al personal del hotel o a alguien cercano que llame al 120).',
             'Muestra la tarjeta en chino de abajo para que alguien cercano indique tu ubicación exacta al operador del 120.',
+            'Si necesitas acudir a un hospital, lleva tu pasaporte al servicio de urgencias del hospital público principal más cercano (o a su departamento internacional).',
             'Ten a mano tu pasaporte y cualquier lista de alergias o medicamentos para el equipo de emergencias.',
         ),
-        'Muestra esta tarjeta en chino al personal o a alguien cercano para que llamen al 120 por ti.',
+        'Llama al 120 ahora o muestra esta tarjeta en chino al personal o a alguien cercano para llamar al 120; si necesitas ir al hospital, lleva tu pasaporte a urgencias del hospital público principal más cercano.',
     ),
     'ko': (
         'ai_draft',
@@ -90,11 +96,14 @@ _MEDICAL_BRIDGE_COPY = {
         (
             '즉시 120으로 구급차를 요청하세요(호텔 직원이나 주변 사람에게 120 신고를 부탁할 수 있습니다).',
             '아래 중국어 카드를 보여 주어 주변 사람이 120 상담원에게 정확한 현재 위치를 알려 주도록 하세요.',
+            '직접 병원에 가야 한다면 여권을 지참해 가장 가까운 대형 공립병원 응급실(또는 국제진료부)을 방문하세요.',
             '구급대원에게 전달할 수 있도록 여권과 알레르기·복용 약 목록을 준비해 두세요.',
         ),
-        '호텔 직원이나 주변 사람에게 이 중국어 카드를 보여 주고 120에 대신 전화해 달라고 요청하세요.',
+        '지금 바로 120에 전화하거나 이 중국어 카드를 주변 사람에게 보여 주어 120 신고를 요청하세요. 병원 방문 시 여권을 지참해 가장 가까운 대형 공립병원 응급실로 가세요.',
     ),
 }
+
+MEDICAL_BRIDGE_KEYS = frozenset(('emergency', 'medical'))
 
 
 @dataclass(frozen=True)
@@ -131,6 +140,16 @@ def medical_emergency_bridge_card(locale: str = 'en') -> MedicalBridgeCard:
         review_status=review_status,
         legally_neutral=True,
     )
+
+
+def medical_bridge_for_turn(channel: str, gate: Gate, locale: str = 'en') -> MedicalBridgeCard | None:
+    """Return the 7-locale 120 medical emergency bridge card when a fixed-lead turn carries an emergency/medical key."""
+    if channel != 'fixed':
+        return None
+    keys = (*getattr(gate, 'keys', ()), *getattr(gate, 'notice', ()))
+    if not MEDICAL_BRIDGE_KEYS.intersection(keys):
+        return None
+    return medical_emergency_bridge_card(locale)
 
 
 def old_allergy(request, state):

@@ -243,13 +243,13 @@
         "surface": "Bijie"
       }
     ],
-    "bin": [
+    "binzhou": [
       {
         "ascii": true,
         "city_key": "CN_371600",
         "priority": 22,
         "require_word_boundary": true,
-        "surface": "Bin"
+        "surface": "Binzhou"
       }
     ],
     "bortala": [
@@ -270,13 +270,13 @@
         "surface": "Bozhou"
       }
     ],
-    "cang": [
+    "cangzhou": [
       {
         "ascii": true,
         "city_key": "CN_130900",
         "priority": 22,
         "require_word_boundary": true,
-        "surface": "Cang"
+        "surface": "Cangzhou"
       }
     ],
     "canton": [
@@ -286,15 +286,6 @@
         "priority": 1,
         "require_word_boundary": true,
         "surface": "Canton"
-      }
-    ],
-    "chang": [
-      {
-        "ascii": true,
-        "city_key": "CN_320400",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "Chang"
       }
     ],
     "changchun": [
@@ -360,6 +351,15 @@
         "surface": "Changzhi"
       }
     ],
+    "changzhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_320400",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Changzhou"
+      }
+    ],
     "chaozhou": [
       {
         "ascii": true,
@@ -367,15 +367,6 @@
         "priority": 1,
         "require_word_boundary": true,
         "surface": "Chaozhou"
-      }
-    ],
-    "chen": [
-      {
-        "ascii": true,
-        "city_key": "CN_431000",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "Chen"
       }
     ],
     "chengde": [
@@ -414,13 +405,13 @@
         "surface": "Chengtu"
       }
     ],
-    "chi": [
+    "chenzhou": [
       {
         "ascii": true,
-        "city_key": "CN_341700",
+        "city_key": "CN_431000",
         "priority": 22,
         "require_word_boundary": true,
-        "surface": "Chi"
+        "surface": "Chenzhou"
       }
     ],
     "chifeng": [
@@ -430,6 +421,15 @@
         "priority": 22,
         "require_word_boundary": true,
         "surface": "Chifeng"
+      }
+    ],
+    "chizhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_341700",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Chizhou"
       }
     ],
     "chongqing": [
@@ -448,15 +448,6 @@
         "priority": 22,
         "require_word_boundary": true,
         "surface": "Chongzuo"
-      }
-    ],
-    "chu": [
-      {
-        "ascii": true,
-        "city_key": "CN_341100",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "Chu"
       }
     ],
     "chungking": [
@@ -486,13 +477,13 @@
         "surface": "Chuxiong"
       }
     ],
-    "da": [
+    "chuzhou": [
       {
         "ascii": true,
-        "city_key": "CN_511700",
+        "city_key": "CN_341100",
         "priority": 22,
         "require_word_boundary": true,
-        "surface": "Da"
+        "surface": "Chuzhou"
       }
     ],
     "dairen": [
@@ -567,13 +558,13 @@
         "surface": "Daxinganling"
       }
     ],
-    "de": [
+    "dazhou": [
       {
         "ascii": true,
-        "city_key": "CN_371400",
+        "city_key": "CN_511700",
         "priority": 22,
         "require_word_boundary": true,
-        "surface": "De"
+        "surface": "Dazhou"
       }
     ],
     "dehong": [
@@ -601,6 +592,15 @@
         "priority": 22,
         "require_word_boundary": true,
         "surface": "Deyang"
+      }
+    ],
+    "dezhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_371400",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Dezhou"
       }
     ],
     "dingxi": [
@@ -639,15 +639,6 @@
         "surface": "Dongying"
       }
     ],
-    "e": [
-      {
-        "ascii": true,
-        "city_key": "CN_420700",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "E"
-      }
-    ],
     "enshi": [
       {
         "ascii": true,
@@ -655,6 +646,15 @@
         "priority": 22,
         "require_word_boundary": true,
         "surface": "Enshi"
+      }
+    ],
+    "ezhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_420700",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Ezhou"
       }
     ],
     "fangchenggang": [
@@ -729,15 +729,6 @@
         "surface": "Fuzhou"
       }
     ],
-    "gan": [
-      {
-        "ascii": true,
-        "city_key": "CN_360700",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "Gan"
-      }
-    ],
     "gannan": [
       {
         "ascii": true,
@@ -745,6 +736,15 @@
         "priority": 22,
         "require_word_boundary": true,
         "surface": "Gannan"
+      }
+    ],
+    "ganzhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_360700",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Ganzhou"
       }
     ],
     "garze": [
@@ -918,15 +918,6 @@
         "surface": "Harbin"
       }
     ],
-    "he": [
-      {
-        "ascii": true,
-        "city_key": "CN_451100",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "He"
-      }
-    ],
     "hebi": [
       {
         "ascii": true,
@@ -1008,6 +999,15 @@
         "surface": "Heze"
       }
     ],
+    "hezhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_451100",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Hezhou"
+      }
+    ],
     "hk": [
       {
         "ascii": true,
@@ -1069,15 +1069,6 @@
         "priority": 1,
         "require_word_boundary": true,
         "surface": "Hsian"
-      }
-    ],
-    "hu": [
-      {
-        "ascii": true,
-        "city_key": "CN_330500",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "Hu"
       }
     ],
     "huaian": [
@@ -1152,13 +1143,13 @@
         "surface": "Huhehaote"
       }
     ],
-    "hui": [
+    "huizhou": [
       {
         "ascii": true,
         "city_key": "CN_441300",
         "priority": 22,
         "require_word_boundary": true,
-        "surface": "Hui"
+        "surface": "Huizhou"
       }
     ],
     "huludao": [
@@ -1186,6 +1177,15 @@
         "priority": 22,
         "require_word_boundary": true,
         "surface": "Huyanghe"
+      }
+    ],
+    "huzhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_330500",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Huzhou"
       }
     ],
     "ili": [
@@ -1260,15 +1260,6 @@
         "surface": "Jieyang"
       }
     ],
-    "jin": [
-      {
-        "ascii": true,
-        "city_key": "CN_210700",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "Jin"
-      }
-    ],
     "jinan": [
       {
         "ascii": true,
@@ -1296,15 +1287,6 @@
         "surface": "Jincheng"
       }
     ],
-    "jing": [
-      {
-        "ascii": true,
-        "city_key": "CN_421000",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "Jing"
-      }
-    ],
     "jingdezhen": [
       {
         "ascii": true,
@@ -1321,6 +1303,15 @@
         "priority": 22,
         "require_word_boundary": true,
         "surface": "Jingmen"
+      }
+    ],
+    "jingzhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_421000",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Jingzhou"
       }
     ],
     "jinhua": [
@@ -1348,6 +1339,15 @@
         "priority": 1,
         "require_word_boundary": true,
         "surface": "Jinzhong"
+      }
+    ],
+    "jinzhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_210700",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Jinzhou"
       }
     ],
     "jiujiang": [
@@ -1683,15 +1683,6 @@
         "surface": "Lishui"
       }
     ],
-    "liu": [
-      {
-        "ascii": true,
-        "city_key": "CN_450200",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "Liu"
-      }
-    ],
     "liupanshui": [
       {
         "ascii": true,
@@ -1699,6 +1690,15 @@
         "priority": 22,
         "require_word_boundary": true,
         "surface": "Liupanshui"
+      }
+    ],
+    "liuzhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_450200",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Liuzhou"
       }
     ],
     "longnan": [
@@ -1737,15 +1737,6 @@
         "surface": "Loyang"
       }
     ],
-    "lu": [
-      {
-        "ascii": true,
-        "city_key": "CN_510500",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "Lu"
-      }
-    ],
     "luan": [
       {
         "ascii": true,
@@ -1771,6 +1762,15 @@
         "priority": 1,
         "require_word_boundary": true,
         "surface": "Luoyang"
+      }
+    ],
+    "luzhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_510500",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Luzhou"
       }
     ],
     "lvliang": [
@@ -1818,15 +1818,6 @@
         "surface": "Maoming"
       }
     ],
-    "mei": [
-      {
-        "ascii": true,
-        "city_key": "CN_441400",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "Mei"
-      }
-    ],
     "meishan": [
       {
         "ascii": true,
@@ -1834,6 +1825,15 @@
         "priority": 22,
         "require_word_boundary": true,
         "surface": "Meishan"
+      }
+    ],
+    "meizhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_441400",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Meizhou"
       }
     ],
     "mianyang": [
@@ -2151,15 +2151,6 @@
         "surface": "Qianxinan"
       }
     ],
-    "qin": [
-      {
-        "ascii": true,
-        "city_key": "CN_450700",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "Qin"
-      }
-    ],
     "qingdao": [
       {
         "ascii": true,
@@ -2194,6 +2185,15 @@
         "priority": 22,
         "require_word_boundary": true,
         "surface": "Qinhuangdao"
+      }
+    ],
+    "qinzhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_450700",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Qinzhou"
       }
     ],
     "qionghai": [
@@ -2349,15 +2349,6 @@
         "surface": "Shangrao"
       }
     ],
-    "shannan": [
-      {
-        "ascii": true,
-        "city_key": "CN_540500",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "Shannan"
-      }
-    ],
     "shantou": [
       {
         "ascii": true,
@@ -2484,13 +2475,13 @@
         "surface": "Shuangyashan"
       }
     ],
-    "shuo": [
+    "shuozhou": [
       {
         "ascii": true,
         "city_key": "CN_140600",
         "priority": 22,
         "require_word_boundary": true,
-        "surface": "Shuo"
+        "surface": "Shuozhou"
       }
     ],
     "sian": [
@@ -2538,15 +2529,6 @@
         "surface": "Soochow"
       }
     ],
-    "sui": [
-      {
-        "ascii": true,
-        "city_key": "CN_421300",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "Sui"
-      }
-    ],
     "suihua": [
       {
         "ascii": true,
@@ -2563,6 +2545,15 @@
         "priority": 22,
         "require_word_boundary": true,
         "surface": "Suining"
+      }
+    ],
+    "suizhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_421300",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Suizhou"
       }
     ],
     "suqian": [
@@ -2862,15 +2853,6 @@
         "surface": "Weinan"
       }
     ],
-    "wen": [
-      {
-        "ascii": true,
-        "city_key": "CN_330300",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "Wen"
-      }
-    ],
     "wenchang": [
       {
         "ascii": true,
@@ -2889,13 +2871,13 @@
         "surface": "Wenshan"
       }
     ],
-    "wu": [
+    "wenzhou": [
       {
         "ascii": true,
-        "city_key": "CN_450400",
+        "city_key": "CN_330300",
         "priority": 22,
         "require_word_boundary": true,
-        "surface": "Wu"
+        "surface": "Wenzhou"
       }
     ],
     "wuhai": [
@@ -2988,6 +2970,15 @@
         "surface": "Wuzhong"
       }
     ],
+    "wuzhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_450400",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Wuzhou"
+      }
+    ],
     "xiamen": [
       {
         "ascii": true,
@@ -3078,15 +3069,6 @@
         "surface": "Xilingol"
       }
     ],
-    "xin": [
-      {
-        "ascii": true,
-        "city_key": "CN_140900",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "Xin"
-      }
-    ],
     "xingan": [
       {
         "ascii": true,
@@ -3141,6 +3123,15 @@
         "surface": "Xinyu"
       }
     ],
+    "xinzhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_140900",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Xinzhou"
+      }
+    ],
     "xishuangbanna": [
       {
         "ascii": true,
@@ -3148,15 +3139,6 @@
         "priority": 22,
         "require_word_boundary": true,
         "surface": "Xishuangbanna"
-      }
-    ],
-    "xu": [
-      {
-        "ascii": true,
-        "city_key": "CN_320300",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "Xu"
       }
     ],
     "xuancheng": [
@@ -3175,6 +3157,15 @@
         "priority": 22,
         "require_word_boundary": true,
         "surface": "Xuchang"
+      }
+    ],
+    "xuzhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_320300",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Xuzhou"
       }
     ],
     "yaan": [
@@ -3213,15 +3204,6 @@
         "surface": "Yancheng"
       }
     ],
-    "yang": [
-      {
-        "ascii": true,
-        "city_key": "CN_321000",
-        "priority": 22,
-        "require_word_boundary": true,
-        "surface": "Yang"
-      }
-    ],
     "yangjiang": [
       {
         "ascii": true,
@@ -3238,6 +3220,15 @@
         "priority": 22,
         "require_word_boundary": true,
         "surface": "Yangquan"
+      }
+    ],
+    "yangzhou": [
+      {
+        "ascii": true,
+        "city_key": "CN_321000",
+        "priority": 22,
+        "require_word_boundary": true,
+        "surface": "Yangzhou"
       }
     ],
     "yantai": [
@@ -3312,13 +3303,13 @@
         "surface": "Yiyang"
       }
     ],
-    "yong": [
+    "yongzhou": [
       {
         "ascii": true,
         "city_key": "CN_431100",
         "priority": 22,
         "require_word_boundary": true,
-        "surface": "Yong"
+        "surface": "Yongzhou"
       }
     ],
     "yueyang": [
@@ -4329,13 +4320,22 @@
         "surface": "다롄"
       }
     ],
-    "다리": [
+    "다리고성": [
       {
         "ascii": false,
         "city_key": "CN_532900",
         "priority": 1,
         "require_word_boundary": false,
-        "surface": "다리"
+        "surface": "다리고성"
+      }
+    ],
+    "다리시": [
+      {
+        "ascii": false,
+        "city_key": "CN_532900",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "다리시"
       }
     ],
     "대련": [
@@ -4509,15 +4509,6 @@
         "surface": "성도"
       }
     ],
-    "소주": [
-      {
-        "ascii": false,
-        "city_key": "CN_320500",
-        "priority": 1,
-        "require_word_boundary": false,
-        "surface": "소주"
-      }
-    ],
     "스자좡": [
       {
         "ascii": false,
@@ -4633,6 +4624,15 @@
         "priority": 1,
         "require_word_boundary": false,
         "surface": "자싱"
+      }
+    ],
+    "장가계": [
+      {
+        "ascii": false,
+        "city_key": "CN_430800",
+        "priority": 1,
+        "require_word_boundary": false,
+        "surface": "장가계"
       }
     ],
     "장자제": [
@@ -7171,15 +7171,6 @@
         "priority": 20,
         "require_word_boundary": false,
         "surface": "屯昌县"
-      }
-    ],
-    "山南": [
-      {
-        "ascii": false,
-        "city_key": "CN_540500",
-        "priority": 20,
-        "require_word_boundary": false,
-        "surface": "山南"
       }
     ],
     "山南市": [
@@ -11980,7 +11971,7 @@
       }
     ]
   },
-  "catalog_version": "gbt2260.v1+3480445b02ac270d",
+  "catalog_version": "gbt2260.v1+ac46045038e0d6e1",
   "cities": {
     "CN_110000": {
       "adcode": "110000",
@@ -12292,20 +12283,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Cang",
-        "en": "Cang",
-        "es": "Cang",
-        "fr": "Cang",
+        "de": "Cangzhou",
+        "en": "Cangzhou",
+        "es": "Cangzhou",
+        "fr": "Cangzhou",
         "ja": "沧州",
-        "ko": "Cang",
-        "ru": "Cang",
+        "ko": "Cangzhou",
+        "ru": "Cangzhou",
         "zh": "沧州"
       },
       "official_zh": "沧州市",
       "province_adcode": "130000",
       "require_suffix": false,
       "short_zh": "沧州",
-      "slug": "cang"
+      "slug": "cangzhou"
     },
     "CN_131000": {
       "adcode": "131000",
@@ -12519,20 +12510,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Shuo",
-        "en": "Shuo",
-        "es": "Shuo",
-        "fr": "Shuo",
+        "de": "Shuozhou",
+        "en": "Shuozhou",
+        "es": "Shuozhou",
+        "fr": "Shuozhou",
         "ja": "朔州",
-        "ko": "Shuo",
-        "ru": "Shuo",
+        "ko": "Shuozhou",
+        "ru": "Shuozhou",
         "zh": "朔州"
       },
       "official_zh": "朔州市",
       "province_adcode": "140000",
       "require_suffix": false,
       "short_zh": "朔州",
-      "slug": "shuo"
+      "slug": "shuozhou"
     },
     "CN_140700": {
       "adcode": "140700",
@@ -12606,20 +12597,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Xin",
-        "en": "Xin",
-        "es": "Xin",
-        "fr": "Xin",
+        "de": "Xinzhou",
+        "en": "Xinzhou",
+        "es": "Xinzhou",
+        "fr": "Xinzhou",
         "ja": "忻州",
-        "ko": "Xin",
-        "ru": "Xin",
+        "ko": "Xinzhou",
+        "ru": "Xinzhou",
         "zh": "忻州"
       },
       "official_zh": "忻州市",
       "province_adcode": "140000",
       "require_suffix": false,
       "short_zh": "忻州",
-      "slug": "xin"
+      "slug": "xinzhou"
     },
     "CN_141000": {
       "adcode": "141000",
@@ -13203,20 +13194,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Jin",
-        "en": "Jin",
-        "es": "Jin",
-        "fr": "Jin",
+        "de": "Jinzhou",
+        "en": "Jinzhou",
+        "es": "Jinzhou",
+        "fr": "Jinzhou",
         "ja": "锦州",
-        "ko": "Jin",
-        "ru": "Jin",
+        "ko": "Jinzhou",
+        "ru": "Jinzhou",
         "zh": "锦州"
       },
       "official_zh": "锦州市",
       "province_adcode": "210000",
       "require_suffix": false,
       "short_zh": "锦州",
-      "slug": "jin"
+      "slug": "jinzhou"
     },
     "CN_210800": {
       "adcode": "210800",
@@ -14174,20 +14165,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Xu",
-        "en": "Xu",
-        "es": "Xu",
-        "fr": "Xu",
+        "de": "Xuzhou",
+        "en": "Xuzhou",
+        "es": "Xuzhou",
+        "fr": "Xuzhou",
         "ja": "徐州",
-        "ko": "Xu",
-        "ru": "Xu",
+        "ko": "Xuzhou",
+        "ru": "Xuzhou",
         "zh": "徐州"
       },
       "official_zh": "徐州市",
       "province_adcode": "320000",
       "require_suffix": false,
       "short_zh": "徐州",
-      "slug": "xu"
+      "slug": "xuzhou"
     },
     "CN_320400": {
       "adcode": "320400",
@@ -14202,20 +14193,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Chang",
-        "en": "Chang",
-        "es": "Chang",
-        "fr": "Chang",
+        "de": "Changzhou",
+        "en": "Changzhou",
+        "es": "Changzhou",
+        "fr": "Changzhou",
         "ja": "常州",
-        "ko": "Chang",
-        "ru": "Chang",
+        "ko": "Changzhou",
+        "ru": "Changzhou",
         "zh": "常州"
       },
       "official_zh": "常州市",
       "province_adcode": "320000",
       "require_suffix": false,
       "short_zh": "常州",
-      "slug": "chang"
+      "slug": "changzhou"
     },
     "CN_320500": {
       "adcode": "320500",
@@ -14383,20 +14374,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Yang",
-        "en": "Yang",
-        "es": "Yang",
-        "fr": "Yang",
+        "de": "Yangzhou",
+        "en": "Yangzhou",
+        "es": "Yangzhou",
+        "fr": "Yangzhou",
         "ja": "扬州",
-        "ko": "Yang",
-        "ru": "Yang",
+        "ko": "Yangzhou",
+        "ru": "Yangzhou",
         "zh": "扬州"
       },
       "official_zh": "扬州市",
       "province_adcode": "320000",
       "require_suffix": false,
       "short_zh": "扬州",
-      "slug": "yang"
+      "slug": "yangzhou"
     },
     "CN_321100": {
       "adcode": "321100",
@@ -14439,20 +14430,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Tai",
-        "en": "Tai",
-        "es": "Tai",
-        "fr": "Tai",
+        "de": "Taizhou",
+        "en": "Taizhou",
+        "es": "Taizhou",
+        "fr": "Taizhou",
         "ja": "泰州",
-        "ko": "Tai",
-        "ru": "Tai",
+        "ko": "Taizhou",
+        "ru": "Taizhou",
         "zh": "泰州"
       },
       "official_zh": "泰州市",
       "province_adcode": "320000",
       "require_suffix": false,
       "short_zh": "泰州",
-      "slug": "tai"
+      "slug": "taizhou"
     },
     "CN_321300": {
       "adcode": "321300",
@@ -14567,20 +14558,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Wen",
-        "en": "Wen",
-        "es": "Wen",
-        "fr": "Wen",
+        "de": "Wenzhou",
+        "en": "Wenzhou",
+        "es": "Wenzhou",
+        "fr": "Wenzhou",
         "ja": "温州",
-        "ko": "Wen",
-        "ru": "Wen",
+        "ko": "Wenzhou",
+        "ru": "Wenzhou",
         "zh": "温州"
       },
       "official_zh": "温州市",
       "province_adcode": "330000",
       "require_suffix": false,
       "short_zh": "温州",
-      "slug": "wen"
+      "slug": "wenzhou"
     },
     "CN_330400": {
       "adcode": "330400",
@@ -14626,20 +14617,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Hu",
-        "en": "Hu",
-        "es": "Hu",
-        "fr": "Hu",
+        "de": "Huzhou",
+        "en": "Huzhou",
+        "es": "Huzhou",
+        "fr": "Huzhou",
         "ja": "湖州",
-        "ko": "Hu",
-        "ru": "Hu",
+        "ko": "Huzhou",
+        "ru": "Huzhou",
         "zh": "湖州"
       },
       "official_zh": "湖州市",
       "province_adcode": "330000",
       "require_suffix": false,
       "short_zh": "湖州",
-      "slug": "hu"
+      "slug": "huzhou"
     },
     "CN_330600": {
       "adcode": "330600",
@@ -14779,7 +14770,7 @@
       "province_adcode": "330000",
       "require_suffix": false,
       "short_zh": "台州",
-      "slug": "taizhou"
+      "slug": "taizhou_3310"
     },
     "CN_331100": {
       "adcode": "331100",
@@ -15080,20 +15071,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Chu",
-        "en": "Chu",
-        "es": "Chu",
-        "fr": "Chu",
+        "de": "Chuzhou",
+        "en": "Chuzhou",
+        "es": "Chuzhou",
+        "fr": "Chuzhou",
         "ja": "滁州",
-        "ko": "Chu",
-        "ru": "Chu",
+        "ko": "Chuzhou",
+        "ru": "Chuzhou",
         "zh": "滁州"
       },
       "official_zh": "滁州市",
       "province_adcode": "340000",
       "require_suffix": false,
       "short_zh": "滁州",
-      "slug": "chu"
+      "slug": "chuzhou"
     },
     "CN_341200": {
       "adcode": "341200",
@@ -15226,20 +15217,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Chi",
-        "en": "Chi",
-        "es": "Chi",
-        "fr": "Chi",
+        "de": "Chizhou",
+        "en": "Chizhou",
+        "es": "Chizhou",
+        "fr": "Chizhou",
         "ja": "池州",
-        "ko": "Chi",
-        "ru": "Chi",
+        "ko": "Chizhou",
+        "ru": "Chizhou",
         "zh": "池州"
       },
       "official_zh": "池州市",
       "province_adcode": "340000",
       "require_suffix": false,
       "short_zh": "池州",
-      "slug": "chi"
+      "slug": "chizhou"
     },
     "CN_341800": {
       "adcode": "341800",
@@ -15727,20 +15718,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Gan",
-        "en": "Gan",
-        "es": "Gan",
-        "fr": "Gan",
+        "de": "Ganzhou",
+        "en": "Ganzhou",
+        "es": "Ganzhou",
+        "fr": "Ganzhou",
         "ja": "赣州",
-        "ko": "Gan",
-        "ru": "Gan",
+        "ko": "Ganzhou",
+        "ru": "Ganzhou",
         "zh": "赣州"
       },
       "official_zh": "赣州市",
       "province_adcode": "360000",
       "require_suffix": false,
       "short_zh": "赣州",
-      "slug": "gan"
+      "slug": "ganzhou"
     },
     "CN_360800": {
       "adcode": "360800",
@@ -16222,20 +16213,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "De",
-        "en": "De",
-        "es": "De",
-        "fr": "De",
+        "de": "Dezhou",
+        "en": "Dezhou",
+        "es": "Dezhou",
+        "fr": "Dezhou",
         "ja": "德州",
-        "ko": "De",
-        "ru": "De",
+        "ko": "Dezhou",
+        "ru": "Dezhou",
         "zh": "德州"
       },
       "official_zh": "德州市",
       "province_adcode": "370000",
       "require_suffix": false,
       "short_zh": "德州",
-      "slug": "de"
+      "slug": "dezhou"
     },
     "CN_371500": {
       "adcode": "371500",
@@ -16278,20 +16269,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Bin",
-        "en": "Bin",
-        "es": "Bin",
-        "fr": "Bin",
+        "de": "Binzhou",
+        "en": "Binzhou",
+        "es": "Binzhou",
+        "fr": "Binzhou",
         "ja": "滨州",
-        "ko": "Bin",
-        "ru": "Bin",
+        "ko": "Binzhou",
+        "ru": "Binzhou",
         "zh": "滨州"
       },
       "official_zh": "滨州市",
       "province_adcode": "370000",
       "require_suffix": false,
       "short_zh": "滨州",
-      "slug": "bin"
+      "slug": "binzhou"
     },
     "CN_371700": {
       "adcode": "371700",
@@ -16990,20 +16981,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "E",
-        "en": "E",
-        "es": "E",
-        "fr": "E",
+        "de": "Ezhou",
+        "en": "Ezhou",
+        "es": "Ezhou",
+        "fr": "Ezhou",
         "ja": "鄂州",
-        "ko": "E",
-        "ru": "E",
+        "ko": "Ezhou",
+        "ru": "Ezhou",
         "zh": "鄂州"
       },
       "official_zh": "鄂州市",
       "province_adcode": "420000",
       "require_suffix": false,
       "short_zh": "鄂州",
-      "slug": "e"
+      "slug": "ezhou"
     },
     "CN_420800": {
       "adcode": "420800",
@@ -17074,20 +17065,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Jing",
-        "en": "Jing",
-        "es": "Jing",
-        "fr": "Jing",
+        "de": "Jingzhou",
+        "en": "Jingzhou",
+        "es": "Jingzhou",
+        "fr": "Jingzhou",
         "ja": "荆州",
-        "ko": "Jing",
-        "ru": "Jing",
+        "ko": "Jingzhou",
+        "ru": "Jingzhou",
         "zh": "荆州"
       },
       "official_zh": "荆州市",
       "province_adcode": "420000",
       "require_suffix": false,
       "short_zh": "荆州",
-      "slug": "jing"
+      "slug": "jingzhou"
     },
     "CN_421100": {
       "adcode": "421100",
@@ -17158,20 +17149,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Sui",
-        "en": "Sui",
-        "es": "Sui",
-        "fr": "Sui",
+        "de": "Suizhou",
+        "en": "Suizhou",
+        "es": "Suizhou",
+        "fr": "Suizhou",
         "ja": "随州",
-        "ko": "Sui",
-        "ru": "Sui",
+        "ko": "Suizhou",
+        "ru": "Suizhou",
         "zh": "随州"
       },
       "official_zh": "随州市",
       "province_adcode": "420000",
       "require_suffix": false,
       "short_zh": "随州",
-      "slug": "sui"
+      "slug": "suizhou"
     },
     "CN_422800": {
       "adcode": "422800",
@@ -17594,20 +17585,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Chen",
-        "en": "Chen",
-        "es": "Chen",
-        "fr": "Chen",
+        "de": "Chenzhou",
+        "en": "Chenzhou",
+        "es": "Chenzhou",
+        "fr": "Chenzhou",
         "ja": "郴州",
-        "ko": "Chen",
-        "ru": "Chen",
+        "ko": "Chenzhou",
+        "ru": "Chenzhou",
         "zh": "郴州"
       },
       "official_zh": "郴州市",
       "province_adcode": "430000",
       "require_suffix": false,
       "short_zh": "郴州",
-      "slug": "chen"
+      "slug": "chenzhou"
     },
     "CN_431100": {
       "adcode": "431100",
@@ -17622,20 +17613,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Yong",
-        "en": "Yong",
-        "es": "Yong",
-        "fr": "Yong",
+        "de": "Yongzhou",
+        "en": "Yongzhou",
+        "es": "Yongzhou",
+        "fr": "Yongzhou",
         "ja": "永州",
-        "ko": "Yong",
-        "ru": "Yong",
+        "ko": "Yongzhou",
+        "ru": "Yongzhou",
         "zh": "永州"
       },
       "official_zh": "永州市",
       "province_adcode": "430000",
       "require_suffix": false,
       "short_zh": "永州",
-      "slug": "yong"
+      "slug": "yongzhou"
     },
     "CN_431200": {
       "adcode": "431200",
@@ -18052,20 +18043,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Hui",
-        "en": "Hui",
-        "es": "Hui",
-        "fr": "Hui",
+        "de": "Huizhou",
+        "en": "Huizhou",
+        "es": "Huizhou",
+        "fr": "Huizhou",
         "ja": "惠州",
-        "ko": "Hui",
-        "ru": "Hui",
+        "ko": "Huizhou",
+        "ru": "Huizhou",
         "zh": "惠州"
       },
       "official_zh": "惠州市",
       "province_adcode": "440000",
       "require_suffix": false,
       "short_zh": "惠州",
-      "slug": "hui"
+      "slug": "huizhou"
     },
     "CN_441400": {
       "adcode": "441400",
@@ -18080,20 +18071,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Mei",
-        "en": "Mei",
-        "es": "Mei",
-        "fr": "Mei",
+        "de": "Meizhou",
+        "en": "Meizhou",
+        "es": "Meizhou",
+        "fr": "Meizhou",
         "ja": "梅州",
-        "ko": "Mei",
-        "ru": "Mei",
+        "ko": "Meizhou",
+        "ru": "Meizhou",
         "zh": "梅州"
       },
       "official_zh": "梅州市",
       "province_adcode": "440000",
       "require_suffix": false,
       "short_zh": "梅州",
-      "slug": "mei"
+      "slug": "meizhou"
     },
     "CN_441500": {
       "adcode": "441500",
@@ -18397,20 +18388,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Liu",
-        "en": "Liu",
-        "es": "Liu",
-        "fr": "Liu",
+        "de": "Liuzhou",
+        "en": "Liuzhou",
+        "es": "Liuzhou",
+        "fr": "Liuzhou",
         "ja": "柳州",
-        "ko": "Liu",
-        "ru": "Liu",
+        "ko": "Liuzhou",
+        "ru": "Liuzhou",
         "zh": "柳州"
       },
       "official_zh": "柳州市",
       "province_adcode": "450000",
       "require_suffix": false,
       "short_zh": "柳州",
-      "slug": "liu"
+      "slug": "liuzhou"
     },
     "CN_450300": {
       "adcode": "450300",
@@ -18466,20 +18457,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Wu",
-        "en": "Wu",
-        "es": "Wu",
-        "fr": "Wu",
+        "de": "Wuzhou",
+        "en": "Wuzhou",
+        "es": "Wuzhou",
+        "fr": "Wuzhou",
         "ja": "梧州",
-        "ko": "Wu",
-        "ru": "Wu",
+        "ko": "Wuzhou",
+        "ru": "Wuzhou",
         "zh": "梧州"
       },
       "official_zh": "梧州市",
       "province_adcode": "450000",
       "require_suffix": false,
       "short_zh": "梧州",
-      "slug": "wu"
+      "slug": "wuzhou"
     },
     "CN_450500": {
       "adcode": "450500",
@@ -18550,20 +18541,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Qin",
-        "en": "Qin",
-        "es": "Qin",
-        "fr": "Qin",
+        "de": "Qinzhou",
+        "en": "Qinzhou",
+        "es": "Qinzhou",
+        "fr": "Qinzhou",
         "ja": "钦州",
-        "ko": "Qin",
-        "ru": "Qin",
+        "ko": "Qinzhou",
+        "ru": "Qinzhou",
         "zh": "钦州"
       },
       "official_zh": "钦州市",
       "province_adcode": "450000",
       "require_suffix": false,
       "short_zh": "钦州",
-      "slug": "qin"
+      "slug": "qinzhou"
     },
     "CN_450800": {
       "adcode": "450800",
@@ -18662,20 +18653,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "He",
-        "en": "He",
-        "es": "He",
-        "fr": "He",
+        "de": "Hezhou",
+        "en": "Hezhou",
+        "es": "Hezhou",
+        "fr": "Hezhou",
         "ja": "贺州",
-        "ko": "He",
-        "ru": "He",
+        "ko": "Hezhou",
+        "ru": "Hezhou",
         "zh": "贺州"
       },
       "official_zh": "贺州市",
       "province_adcode": "450000",
       "require_suffix": false,
       "short_zh": "贺州",
-      "slug": "he"
+      "slug": "hezhou"
     },
     "CN_451200": {
       "adcode": "451200",
@@ -19459,20 +19450,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Lu",
-        "en": "Lu",
-        "es": "Lu",
-        "fr": "Lu",
+        "de": "Luzhou",
+        "en": "Luzhou",
+        "es": "Luzhou",
+        "fr": "Luzhou",
         "ja": "泸州",
-        "ko": "Lu",
-        "ru": "Lu",
+        "ko": "Luzhou",
+        "ru": "Luzhou",
         "zh": "泸州"
       },
       "official_zh": "泸州市",
       "province_adcode": "510000",
       "require_suffix": false,
       "short_zh": "泸州",
-      "slug": "lu"
+      "slug": "luzhou"
     },
     "CN_510600": {
       "adcode": "510600",
@@ -19770,20 +19761,20 @@
       "core_bbox": null,
       "level": "prefecture",
       "names": {
-        "de": "Da",
-        "en": "Da",
-        "es": "Da",
-        "fr": "Da",
+        "de": "Dazhou",
+        "en": "Dazhou",
+        "es": "Dazhou",
+        "fr": "Dazhou",
         "ja": "达州",
-        "ko": "Da",
-        "ru": "Da",
+        "ko": "Dazhou",
+        "ru": "Dazhou",
         "zh": "达州"
       },
       "official_zh": "达州市",
       "province_adcode": "510000",
       "require_suffix": false,
       "short_zh": "达州",
-      "slug": "da"
+      "slug": "dazhou"
     },
     "CN_511800": {
       "adcode": "511800",
@@ -20850,7 +20841,7 @@
       },
       "official_zh": "山南市",
       "province_adcode": "540000",
-      "require_suffix": false,
+      "require_suffix": true,
       "short_zh": "山南",
       "slug": "shannan"
     },
@@ -23047,6 +23038,722 @@
       ]
     }
   ],
+  "protected_food_dishes": [
+    {
+      "dish": "北京烤鸭",
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    },
+    {
+      "dish": "北京果木烤鸭",
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    },
+    {
+      "dish": "北京炸酱面",
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    },
+    {
+      "dish": "老北京炸酱面",
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    },
+    {
+      "dish": "老北京铜锅涮肉",
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    },
+    {
+      "dish": "老北京涮肉",
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    },
+    {
+      "dish": "Peking duck",
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    },
+    {
+      "dish": "Beijing roast duck",
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    },
+    {
+      "dish": "Beijing duck",
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    },
+    {
+      "dish": "北京ダック",
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    },
+    {
+      "dish": "베이징덕",
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    },
+    {
+      "dish": "베이징 덕",
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    },
+    {
+      "dish": "canard laqué de Pékin",
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    },
+    {
+      "dish": "canard de Pékin",
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    },
+    {
+      "dish": "pato laqueado de Pekín",
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    },
+    {
+      "dish": "pato Pekín",
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    },
+    {
+      "dish": "Pekingente",
+      "forbid_city_keys": [
+        "CN_110000"
+      ]
+    },
+    {
+      "dish": "桂林米粉",
+      "forbid_city_keys": [
+        "CN_450300"
+      ]
+    },
+    {
+      "dish": "Guilin rice noodles",
+      "forbid_city_keys": [
+        "CN_450300"
+      ]
+    },
+    {
+      "dish": "Guilin mifen",
+      "forbid_city_keys": [
+        "CN_450300"
+      ]
+    },
+    {
+      "dish": "兰州拉面",
+      "forbid_city_keys": [
+        "CN_620100"
+      ]
+    },
+    {
+      "dish": "兰州牛肉拉面",
+      "forbid_city_keys": [
+        "CN_620100"
+      ]
+    },
+    {
+      "dish": "兰州牛肉面",
+      "forbid_city_keys": [
+        "CN_620100"
+      ]
+    },
+    {
+      "dish": "Lanzhou beef noodles",
+      "forbid_city_keys": [
+        "CN_620100"
+      ]
+    },
+    {
+      "dish": "Lanzhou ramen",
+      "forbid_city_keys": [
+        "CN_620100"
+      ]
+    },
+    {
+      "dish": "Lanzhou lamian",
+      "forbid_city_keys": [
+        "CN_620100"
+      ]
+    },
+    {
+      "dish": "重庆火锅",
+      "forbid_city_keys": [
+        "CN_500000"
+      ]
+    },
+    {
+      "dish": "重庆老火锅",
+      "forbid_city_keys": [
+        "CN_500000"
+      ]
+    },
+    {
+      "dish": "重庆小面",
+      "forbid_city_keys": [
+        "CN_500000"
+      ]
+    },
+    {
+      "dish": "重庆烤鱼",
+      "forbid_city_keys": [
+        "CN_500000"
+      ]
+    },
+    {
+      "dish": "重庆鸡公煲",
+      "forbid_city_keys": [
+        "CN_500000"
+      ]
+    },
+    {
+      "dish": "重庆酸辣粉",
+      "forbid_city_keys": [
+        "CN_500000"
+      ]
+    },
+    {
+      "dish": "Chongqing hotpot",
+      "forbid_city_keys": [
+        "CN_500000"
+      ]
+    },
+    {
+      "dish": "Chongqing hot pot",
+      "forbid_city_keys": [
+        "CN_500000"
+      ]
+    },
+    {
+      "dish": "Chongqing noodles",
+      "forbid_city_keys": [
+        "CN_500000"
+      ]
+    },
+    {
+      "dish": "成都火锅",
+      "forbid_city_keys": [
+        "CN_510100"
+      ]
+    },
+    {
+      "dish": "成都串串",
+      "forbid_city_keys": [
+        "CN_510100"
+      ]
+    },
+    {
+      "dish": "成都冒菜",
+      "forbid_city_keys": [
+        "CN_510100"
+      ]
+    },
+    {
+      "dish": "Chengdu hotpot",
+      "forbid_city_keys": [
+        "CN_510100"
+      ]
+    },
+    {
+      "dish": "Chengdu hot pot",
+      "forbid_city_keys": [
+        "CN_510100"
+      ]
+    },
+    {
+      "dish": "扬州炒饭",
+      "forbid_city_keys": [
+        "CN_321000"
+      ]
+    },
+    {
+      "dish": "Yangzhou fried rice",
+      "forbid_city_keys": [
+        "CN_321000"
+      ]
+    },
+    {
+      "dish": "武汉热干面",
+      "forbid_city_keys": [
+        "CN_420100"
+      ]
+    },
+    {
+      "dish": "Wuhan hot dry noodles",
+      "forbid_city_keys": [
+        "CN_420100"
+      ]
+    },
+    {
+      "dish": "南京盐水鸭",
+      "forbid_city_keys": [
+        "CN_320100"
+      ]
+    },
+    {
+      "dish": "南京烤鸭",
+      "forbid_city_keys": [
+        "CN_320100"
+      ]
+    },
+    {
+      "dish": "南京鸭血粉丝汤",
+      "forbid_city_keys": [
+        "CN_320100"
+      ]
+    },
+    {
+      "dish": "南京大牌档",
+      "forbid_city_keys": [
+        "CN_320100"
+      ]
+    },
+    {
+      "dish": "Nanjing salted duck",
+      "forbid_city_keys": [
+        "CN_320100"
+      ]
+    },
+    {
+      "dish": "柳州螺蛳粉",
+      "forbid_city_keys": [
+        "CN_450200"
+      ]
+    },
+    {
+      "dish": "Liuzhou luosifen",
+      "forbid_city_keys": [
+        "CN_450200"
+      ]
+    },
+    {
+      "dish": "德州扒鸡",
+      "forbid_city_keys": [
+        "CN_371400"
+      ]
+    },
+    {
+      "dish": "Dezhou braised chicken",
+      "forbid_city_keys": [
+        "CN_371400"
+      ]
+    },
+    {
+      "dish": "潮汕牛肉火锅",
+      "forbid_city_keys": [
+        "CN_445100",
+        "CN_440500"
+      ]
+    },
+    {
+      "dish": "潮汕砂锅粥",
+      "forbid_city_keys": [
+        "CN_445100",
+        "CN_440500"
+      ]
+    },
+    {
+      "dish": "潮汕生腌",
+      "forbid_city_keys": [
+        "CN_445100",
+        "CN_440500"
+      ]
+    },
+    {
+      "dish": "Chaoshan beef hotpot",
+      "forbid_city_keys": [
+        "CN_445100",
+        "CN_440500"
+      ]
+    },
+    {
+      "dish": "天津狗不理",
+      "forbid_city_keys": [
+        "CN_120000"
+      ]
+    },
+    {
+      "dish": "天津麻花",
+      "forbid_city_keys": [
+        "CN_120000"
+      ]
+    },
+    {
+      "dish": "天津煎饼果子",
+      "forbid_city_keys": [
+        "CN_120000"
+      ]
+    },
+    {
+      "dish": "西安肉夹馍",
+      "forbid_city_keys": [
+        "CN_610100"
+      ]
+    },
+    {
+      "dish": "西安凉皮",
+      "forbid_city_keys": [
+        "CN_610100"
+      ]
+    },
+    {
+      "dish": "西安羊肉泡馍",
+      "forbid_city_keys": [
+        "CN_610100"
+      ]
+    },
+    {
+      "dish": "Xi'an roujiamo",
+      "forbid_city_keys": [
+        "CN_610100"
+      ]
+    },
+    {
+      "dish": "Xian roujiamo",
+      "forbid_city_keys": [
+        "CN_610100"
+      ]
+    },
+    {
+      "dish": "哈尔滨红肠",
+      "forbid_city_keys": [
+        "CN_230100"
+      ]
+    },
+    {
+      "dish": "Harbin red sausage",
+      "forbid_city_keys": [
+        "CN_230100"
+      ]
+    },
+    {
+      "dish": "青岛啤酒",
+      "forbid_city_keys": [
+        "CN_370200"
+      ]
+    },
+    {
+      "dish": "Tsingtao beer",
+      "forbid_city_keys": [
+        "CN_370200"
+      ]
+    },
+    {
+      "dish": "Qingdao beer",
+      "forbid_city_keys": [
+        "CN_370200"
+      ]
+    },
+    {
+      "dish": "杭州小笼包",
+      "forbid_city_keys": [
+        "CN_330100"
+      ]
+    },
+    {
+      "dish": "杭州东坡肉",
+      "forbid_city_keys": [
+        "CN_330100"
+      ]
+    },
+    {
+      "dish": "上海生煎",
+      "forbid_city_keys": [
+        "CN_310000"
+      ]
+    },
+    {
+      "dish": "上海小笼包",
+      "forbid_city_keys": [
+        "CN_310000"
+      ]
+    },
+    {
+      "dish": "上海本帮菜",
+      "forbid_city_keys": [
+        "CN_310000"
+      ]
+    },
+    {
+      "dish": "Shanghai xiaolongbao",
+      "forbid_city_keys": [
+        "CN_310000"
+      ]
+    },
+    {
+      "dish": "Shanghai soup dumplings",
+      "forbid_city_keys": [
+        "CN_310000"
+      ]
+    },
+    {
+      "dish": "广州早茶",
+      "forbid_city_keys": [
+        "CN_440100"
+      ]
+    },
+    {
+      "dish": "长沙臭豆腐",
+      "forbid_city_keys": [
+        "CN_430100"
+      ]
+    },
+    {
+      "dish": "长沙小龙虾",
+      "forbid_city_keys": [
+        "CN_430100"
+      ]
+    },
+    {
+      "dish": "厦门沙茶面",
+      "forbid_city_keys": [
+        "CN_350200"
+      ]
+    },
+    {
+      "dish": "泉州面线糊",
+      "forbid_city_keys": [
+        "CN_350500"
+      ]
+    },
+    {
+      "dish": "福州鱼丸",
+      "forbid_city_keys": [
+        "CN_350100"
+      ]
+    },
+    {
+      "dish": "福州佛跳墙",
+      "forbid_city_keys": [
+        "CN_350100"
+      ]
+    },
+    {
+      "dish": "温州瘦肉丸",
+      "forbid_city_keys": [
+        "CN_330300"
+      ]
+    },
+    {
+      "dish": "宁波汤圆",
+      "forbid_city_keys": [
+        "CN_330200"
+      ]
+    },
+    {
+      "dish": "嘉兴粽子",
+      "forbid_city_keys": [
+        "CN_330400"
+      ]
+    },
+    {
+      "dish": "绍兴黄酒",
+      "forbid_city_keys": [
+        "CN_330600"
+      ]
+    },
+    {
+      "dish": "金华火腿",
+      "forbid_city_keys": [
+        "CN_330700"
+      ]
+    },
+    {
+      "dish": "乐山钵钵鸡",
+      "forbid_city_keys": [
+        "CN_511100"
+      ]
+    },
+    {
+      "dish": "乐山跷脚牛肉",
+      "forbid_city_keys": [
+        "CN_511100"
+      ]
+    },
+    {
+      "dish": "乐山甜皮鸭",
+      "forbid_city_keys": [
+        "CN_511100"
+      ]
+    },
+    {
+      "dish": "延吉冷面",
+      "forbid_city_keys": [
+        "CN_222400"
+      ]
+    },
+    {
+      "dish": "延边冷面",
+      "forbid_city_keys": [
+        "CN_222400"
+      ]
+    },
+    {
+      "dish": "新疆大盘鸡",
+      "forbid_city_keys": [
+        "CN_650000"
+      ]
+    },
+    {
+      "dish": "新疆羊肉串",
+      "forbid_city_keys": [
+        "CN_650000"
+      ]
+    },
+    {
+      "dish": "东北锅包肉",
+      "forbid_city_keys": []
+    },
+    {
+      "dish": "东北铁锅炖",
+      "forbid_city_keys": []
+    },
+    {
+      "dish": "云南过桥米线",
+      "forbid_city_keys": [
+        "CN_530000"
+      ]
+    },
+    {
+      "dish": "四川火锅",
+      "forbid_city_keys": [
+        "CN_510000"
+      ]
+    },
+    {
+      "dish": "台湾牛肉面",
+      "forbid_city_keys": [
+        "CN_710000"
+      ]
+    },
+    {
+      "dish": "台湾卤肉饭",
+      "forbid_city_keys": [
+        "CN_710000"
+      ]
+    },
+    {
+      "dish": "香港奶茶",
+      "forbid_city_keys": [
+        "CN_810000"
+      ]
+    },
+    {
+      "dish": "澳门蛋挞",
+      "forbid_city_keys": [
+        "CN_820000"
+      ]
+    },
+    {
+      "dish": "澳门猪扒包",
+      "forbid_city_keys": [
+        "CN_820000"
+      ]
+    },
+    {
+      "dish": "郑州烩面",
+      "forbid_city_keys": [
+        "CN_410100"
+      ]
+    },
+    {
+      "dish": "开封灌汤包",
+      "forbid_city_keys": [
+        "CN_410200"
+      ]
+    },
+    {
+      "dish": "淮南牛肉汤",
+      "forbid_city_keys": [
+        "CN_340400"
+      ]
+    },
+    {
+      "dish": "淄博烧烤",
+      "forbid_city_keys": [
+        "CN_370300"
+      ]
+    },
+    {
+      "dish": "保定驴肉火烧",
+      "forbid_city_keys": [
+        "CN_130600"
+      ]
+    },
+    {
+      "dish": "沧州火锅鸡",
+      "forbid_city_keys": [
+        "CN_130900"
+      ]
+    },
+    {
+      "dish": "沈阳鸡架",
+      "forbid_city_keys": [
+        "CN_210100"
+      ]
+    },
+    {
+      "dish": "锦州烧烤",
+      "forbid_city_keys": [
+        "CN_210700"
+      ]
+    },
+    {
+      "dish": "绵阳米粉",
+      "forbid_city_keys": [
+        "CN_510700"
+      ]
+    },
+    {
+      "dish": "南昌拌粉",
+      "forbid_city_keys": [
+        "CN_360100"
+      ]
+    },
+    {
+      "dish": "襄阳牛肉面",
+      "forbid_city_keys": [
+        "CN_420600"
+      ]
+    },
+    {
+      "dish": "遵义羊肉粉",
+      "forbid_city_keys": [
+        "CN_520300"
+      ]
+    },
+    {
+      "dish": "衡阳鱼粉",
+      "forbid_city_keys": [
+        "CN_430400"
+      ]
+    },
+    {
+      "dish": "常德牛肉粉",
+      "forbid_city_keys": [
+        "CN_430700"
+      ]
+    }
+  ],
   "protected_hotel_brands": [
     {
       "brand": "Shangri-La Hotel",
@@ -23085,6 +23792,36 @@
       ]
     },
     {
+      "brand": "シャングリラホテル",
+      "forbid_city_keys": [
+        "CN_533400"
+      ]
+    },
+    {
+      "brand": "シャングリラ ホテル",
+      "forbid_city_keys": [
+        "CN_533400"
+      ]
+    },
+    {
+      "brand": "シャングリラ・ホテル",
+      "forbid_city_keys": [
+        "CN_533400"
+      ]
+    },
+    {
+      "brand": "샹그릴라 호텔",
+      "forbid_city_keys": [
+        "CN_533400"
+      ]
+    },
+    {
+      "brand": "샹그릴라호텔",
+      "forbid_city_keys": [
+        "CN_533400"
+      ]
+    },
+    {
       "brand": "文华东方酒店",
       "forbid_city_keys": [
         "CN_469007"
@@ -23112,6 +23849,59 @@
         "CN_110000"
       ],
       "likely_city_keys": [
+        "CN_440100"
+      ],
+      "span": "Beijing Road Pedestrian Street"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_110000"
+      ],
+      "likely_city_keys": [
+        "CN_440100"
+      ],
+      "span": "Beijing Road"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_110000"
+      ],
+      "likely_city_keys": [],
+      "span": "北京东路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_110000"
+      ],
+      "likely_city_keys": [],
+      "span": "北京西路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_110000"
+      ],
+      "likely_city_keys": [],
+      "span": "北京中路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_110000"
+      ],
+      "likely_city_keys": [],
+      "span": "北京南路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_110000"
+      ],
+      "likely_city_keys": [],
+      "span": "北京北路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_110000"
+      ],
+      "likely_city_keys": [
         "CN_440100",
         "CN_530100"
       ],
@@ -23125,6 +23915,42 @@
         "CN_310000"
       ],
       "span": "南京路步行街"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_320100"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "Nanjing Road Pedestrian Street"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_320100"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "Nanjing East Road"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_320100"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "Nanjing West Road"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_320100"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "Nanjing Road"
     },
     {
       "forbid_city_keys": [
@@ -23148,10 +23974,31 @@
       "forbid_city_keys": [
         "CN_320100"
       ],
+      "likely_city_keys": [],
+      "span": "南京南路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_320100"
+      ],
+      "likely_city_keys": [],
+      "span": "南京北路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_320100"
+      ],
       "likely_city_keys": [
         "CN_310000"
       ],
       "span": "南京路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_440100"
+      ],
+      "likely_city_keys": [],
+      "span": "广州大道"
     },
     {
       "forbid_city_keys": [
@@ -23173,12 +24020,53 @@
     },
     {
       "forbid_city_keys": [
+        "CN_440100"
+      ],
+      "likely_city_keys": [
+        "CN_320100"
+      ],
+      "span": "Guangzhou Road"
+    },
+    {
+      "forbid_city_keys": [
         "CN_310000"
       ],
       "likely_city_keys": [
         "CN_320100"
       ],
       "span": "上海路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_310000"
+      ],
+      "likely_city_keys": [
+        "CN_320100"
+      ],
+      "span": "Shanghai Road"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_500000"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "重庆南路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_500000"
+      ],
+      "likely_city_keys": [],
+      "span": "重庆中路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_500000"
+      ],
+      "likely_city_keys": [],
+      "span": "重庆北路"
     },
     {
       "forbid_city_keys": [
@@ -23189,10 +24077,42 @@
     },
     {
       "forbid_city_keys": [
+        "CN_500000"
+      ],
+      "likely_city_keys": [],
+      "span": "Chongqing Road"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_510100"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "成都北路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_510100"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "成都南路"
+    },
+    {
+      "forbid_city_keys": [
         "CN_510100"
       ],
       "likely_city_keys": [],
       "span": "成都路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_510100"
+      ],
+      "likely_city_keys": [],
+      "span": "Chengdu Road"
     },
     {
       "forbid_city_keys": [
@@ -23219,6 +24139,49 @@
       "forbid_city_keys": [
         "CN_810000"
       ],
+      "likely_city_keys": [
+        "CN_370200"
+      ],
+      "span": "香港中路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_810000"
+      ],
+      "likely_city_keys": [
+        "CN_370200"
+      ],
+      "span": "香港东路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_810000"
+      ],
+      "likely_city_keys": [
+        "CN_370200"
+      ],
+      "span": "香港西路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_810000"
+      ],
+      "likely_city_keys": [
+        "CN_370200"
+      ],
+      "span": "Hong Kong Middle Road"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_810000"
+      ],
+      "likely_city_keys": [],
+      "span": "Hong Kong Road"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_810000"
+      ],
       "likely_city_keys": [],
       "span": "香港路"
     },
@@ -23228,6 +24191,126 @@
       ],
       "likely_city_keys": [],
       "span": "澳门路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_610600"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "延安东路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_610600"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "延安西路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_610600"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "延安中路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_610600"
+      ],
+      "likely_city_keys": [
+        "CN_330100"
+      ],
+      "span": "延安路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_540000"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "西藏中路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_540000"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "西藏南路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_540000"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "西藏北路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_350100"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "福州路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_360400"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "九江路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_510000"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "四川北路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_510000"
+      ],
+      "likely_city_keys": [
+        "CN_310000"
+      ],
+      "span": "四川中路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_450300"
+      ],
+      "likely_city_keys": [],
+      "span": "桂林路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_350200"
+      ],
+      "likely_city_keys": [],
+      "span": "厦门路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_370200"
+      ],
+      "likely_city_keys": [],
+      "span": "青岛路"
     },
     {
       "forbid_city_keys": [
@@ -23243,7 +24326,35 @@
         "CN_442000"
       ],
       "likely_city_keys": [],
+      "span": "中山大道"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_442000"
+      ],
+      "likely_city_keys": [],
+      "span": "中山北路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_442000"
+      ],
+      "likely_city_keys": [],
+      "span": "中山南路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_442000"
+      ],
+      "likely_city_keys": [],
       "span": "中山路"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_442000"
+      ],
+      "likely_city_keys": [],
+      "span": "Zhongshan Road"
     },
     {
       "forbid_city_keys": [
@@ -23269,6 +24380,25 @@
         "CN_430800"
       ],
       "span": "天门山"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_371100"
+      ],
+      "likely_city_keys": [
+        "CN_530700",
+        "CN_533400"
+      ],
+      "span": "日照金山"
+    },
+    {
+      "forbid_city_keys": [
+        "CN_220800"
+      ],
+      "likely_city_keys": [
+        "CN_350200"
+      ],
+      "span": "白城沙滩"
     }
   ],
   "protected_transit_routes": [
@@ -23940,12 +25070,12 @@
   ],
   "schema_version": "g2c-gbt2260-geo-catalog.v1",
   "stats": {
-    "alias_key_count": 1331,
+    "alias_key_count": 1330,
     "city_count": 372,
     "homonym_count": 6,
     "province_count": 34,
     "route_alias_count": 30,
-    "sub_anchor_count": 35
+    "sub_anchor_count": 39
   },
   "sub_anchors": [
     {
@@ -24114,11 +25244,66 @@
         "鳳凰古城",
         "凤凰县",
         "Fenghuang Ancient Town",
-        "Fenghuang"
+        "Fenghuang",
+        "봉황고성"
       ],
       "anchor": "凤凰古城",
       "city_key": "CN_433100",
       "kind": "scenic_town"
+    },
+    {
+      "adcode": "511181",
+      "aliases": [
+        "峨眉山风景区",
+        "峨眉山風景區",
+        "峨眉山市",
+        "峨眉山",
+        "峨嵋山",
+        "Mount Emei",
+        "Mt Emei",
+        "Mt. Emei",
+        "Emeishan"
+      ],
+      "anchor": "峨眉山",
+      "city_key": "CN_511100",
+      "kind": "scenic_spot"
+    },
+    {
+      "adcode": "511102",
+      "aliases": [
+        "乐山大佛",
+        "樂山大佛",
+        "Leshan Giant Buddha"
+      ],
+      "anchor": "乐山大佛",
+      "city_key": "CN_511100",
+      "kind": "scenic_spot"
+    },
+    {
+      "adcode": "370902",
+      "aliases": [
+        "泰山南天门",
+        "泰山南天門",
+        "Taishan Nantianmen"
+      ],
+      "anchor": "泰山南天门",
+      "city_key": "CN_370900",
+      "kind": "scenic_spot"
+    },
+    {
+      "adcode": "370902",
+      "aliases": [
+        "泰山风景区",
+        "泰山風景區",
+        "泰山",
+        "Mount Tai",
+        "Mt Tai",
+        "Mt. Tai",
+        "Taishan"
+      ],
+      "anchor": "泰山",
+      "city_key": "CN_370900",
+      "kind": "scenic_spot"
     },
     {
       "adcode": "140728",

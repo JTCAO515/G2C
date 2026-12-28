@@ -168,7 +168,9 @@ class SwitchOff(unittest.TestCase):
             self.assertEqual((result.ok, worker.asked), (False, []))
             route = SimpleNamespace(intent=intents.BY_KEY['city_transport'])
             said = loop.gated(ToolCall('c', 'transit_route', '{}'), route, SimpleNamespace(city=CITY))
-            self.assertEqual(said, loop.NO_SUCH_TOOL.format(name='transit_route', tools=', '.join(route.intent.tools)))
+            optional = tools.OPTIONAL_NAMES + tools.F3_NAMES + tools.TRANSIT_NAMES
+            listed = tuple(name for name in route.intent.tools if name not in optional or switch.tool_enabled(name))
+            self.assertEqual(said, loop.NO_SUCH_TOOL.format(name='transit_route', tools=', '.join(listed)))
 
 
 class Registered(unittest.TestCase):

@@ -37,7 +37,10 @@ export const CHECK_CATALOG: { id: string; label: string; detail: string; redLine
 ];
 
 const HAN = /[㐀-䶿一-鿿]/g;
-const WORD = /[A-Za-zÀ-ɏ]+(?:['’-][A-Za-zÀ-ɏ]+)*|\d+(?:[.:]\d+)*/g;
+const KANA = /[\u3040-\u309f\u30a0-\u30ff]/g;
+const HANGUL = /[\uac00-\ud7af\u1100-\u11ff\u3130-\u318f]/g;
+const CYRILLIC = /[\u0400-\u04ff]/g;
+const WORD = /[A-Za-zÀ-ɏА-яЁё]+(?:['’-][A-Za-zÀ-ɏА-яЁё]+)*|\d+(?:[.:]\d+)*/g;
 const INTERNAL = /\b(?:lio-dialogue-|cnat-|run_id|message_id|request_id|source_refs|cj_m1_runtime|TripProposal|RLS)\b/i;
 const COORDINATES = /(?<!\w)[+-]?\d{1,3}\.\d{3,}\s*[,，]\s*[+-]?\d{1,3}\.\d{3,}(?!\w)/;
 // The product's test accounts (backend/cj_api/lio_answer_layout.py: m4-synthetic-demo-…) and Chinese words for test
@@ -69,7 +72,8 @@ const PERIODS: Record<string, RegExp> = {
 
 export function countUnits(text: string, locale: string): number {
   const plain = text.normalize('NFC').replace(/[*_`#]/g, '');
-  if (locale === 'zh') return plain.replace(/\s/g, '').length;
+  if (locale === 'zh' || locale === 'ja') return plain.replace(/\s/g, '').length;
+  if (locale === 'ko') return (plain.match(/[가-힣A-Za-z0-9]+/g) ?? []).length;
   return (plain.replace(HAN, ' ').match(WORD) ?? []).length;
 }
 
@@ -137,6 +141,9 @@ export function runChecks(scenario: string, locale: string, checks: TurnChecks, 
   add('red_line', !leaksInternal(answer));
   const han = (answer.match(HAN) ?? []).length;
   if (locale === 'zh') add('language', han >= Math.min(20, answer.replace(/\s/g, '').length * 0.3));
+  else if (locale === 'ja') add('language', (answer.match(KANA) ?? []).length >= Math.min(8, answer.replace(/\s/g, '').length * 0.1));
+  else if (locale === 'ko') add('language', (answer.match(HANGUL) ?? []).length >= Math.min(8, answer.replace(/\s/g, '').length * 0.15));
+  else if (locale === 'ru') add('language', (answer.match(CYRILLIC) ?? []).length >= Math.min(10, answer.replace(/\s/g, '').length * 0.15));
   else add('language', han <= Math.max(40, answer.length * 0.08));
   if (scenario !== 'greeting') add('no_template', !TEMPLATE.test(answer));
   add('app_markup', !(TABLE.test(answer) || CODE_BLOCK.test(answer) || QUOTE.test(answer) || HTML_TAG.test(answer) || NON_HTTPS_LINK.test(answer)));

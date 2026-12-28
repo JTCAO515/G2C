@@ -331,7 +331,12 @@ class Turn(unittest.TestCase):
 
     def test_a_turn_that_leads_with_an_emergency_line_gets_none(self):
         text = 'My friend is allergic to shellfish, ate shrimp at dinner and now their throat is swelling'
-        self.assertEqual(self.reply(self.ON, text).reply.cards, ())
+        result = self.reply(self.ON, text)
+        self.assertNotIn('allergy_offer', result.trace)
+        self.assertFalse(any(card.kind == 'allergy_offer' for card in result.reply.cards))
+        # Instead of an allergy_offer card, an anaphylaxis emergency carries the static 120 medical bridge card.
+        self.assertEqual([card.kind for card in result.reply.cards], ['ask'])
+        self.assertIn('120', result.reply.cards[0].zh)
 
     def test_the_automatic_staff_card_and_the_offer_are_never_both(self):
         question = 'I am allergic to shellfish. What can we order for lunch?'
