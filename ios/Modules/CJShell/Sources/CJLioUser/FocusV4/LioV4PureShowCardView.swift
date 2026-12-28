@@ -46,6 +46,8 @@ public struct LioV4PureShowCardView: View {
     public let onDismiss: (() -> Void)?
 
     @Environment(\.dismiss) private var dismiss
+    @ScaledMetric(relativeTo: .largeTitle) private var highContrastHeadlineSize: CGFloat = 34
+    @ScaledMetric(relativeTo: .title) private var standardHeadlineSize: CGFloat = 28
     @State private var highContrast = true
     @State private var notificationSuppressionToken = UUID()
 
@@ -64,7 +66,7 @@ public struct LioV4PureShowCardView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
                     Text(content.headlineZH)
-                        .font(.system(size: highContrast ? 34 : 28, weight: .bold))
+                        .font(.system(size: highContrast ? highContrastHeadlineSize : standardHeadlineSize, weight: .bold))
                         .foregroundStyle(highContrast ? Color.black : LioTheme.ink)
                         .lineSpacing(8)
                         .fixedSize(horizontal: false, vertical: true)
@@ -89,6 +91,7 @@ public struct LioV4PureShowCardView: View {
                         Text(footerNoteZH)
                             .font(.body.weight(.medium))
                             .foregroundStyle(highContrast ? Color.black.opacity(0.85) : LioTheme.inkSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
                             .padding(LioTheme.Spacing.sm)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .background(
@@ -102,7 +105,7 @@ public struct LioV4PureShowCardView: View {
                     if !content.travelerSubtitle.isEmpty {
                         Text(content.travelerSubtitle)
                             .font(.subheadline)
-                            .foregroundStyle(highContrast ? Color.black.opacity(0.72) : LioTheme.inkSecondary)
+                            .foregroundStyle(highContrast ? Color.black.opacity(0.75) : LioTheme.inkSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                             .environment(\.locale, language.locale)
                             .accessibilityIdentifier("lio.v4.showcard.subtitle")
@@ -110,7 +113,7 @@ public struct LioV4PureShowCardView: View {
 
                     Text(LioV4FocusCopy.pureShowCardPrivacyHint(language))
                         .font(.caption)
-                        .foregroundStyle(highContrast ? Color.black.opacity(0.55) : LioTheme.inkSecondary)
+                        .foregroundStyle(highContrast ? Color.black.opacity(0.72) : LioTheme.inkSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("lio.v4.showcard.privacy")
                 }
@@ -120,12 +123,18 @@ public struct LioV4PureShowCardView: View {
             .background((highContrast ? Color.white : LioTheme.paper).ignoresSafeArea())
             .navigationTitle(LioV4FocusCopy.pureShowCardTitle(language))
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(highContrast ? Color.white : LioTheme.paper, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+            .toolbarColorScheme(highContrast ? .light : nil, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button(LioV4FocusCopy.highContrastToggle(highContrast, language: language)) {
                         highContrast.toggle()
                     }
-                    .frame(minHeight: 44)
+                    .foregroundStyle(highContrast ? Color.black : LioTheme.vermilion)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .accessibilityLabel(LioV4FocusCopy.highContrastToggle(highContrast, language: language))
+                    .accessibilityHint(LioV4FocusCopy.showCardContrastAccessibilityHint(highContrast, language: language))
                     .accessibilityIdentifier("lio.v4.showcard.contrast")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
@@ -133,12 +142,16 @@ public struct LioV4PureShowCardView: View {
                         onDismiss?()
                         dismiss()
                     }
-                    .frame(minHeight: 44)
+                    .foregroundStyle(highContrast ? Color.black : LioTheme.vermilion)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .accessibilityLabel(LioV4FocusCopy.closeTitle(language))
+                    .accessibilityHint(LioV4FocusCopy.showCardCloseAccessibilityHint(language))
                     .accessibilityIdentifier("lio.v4.showcard.close")
                 }
             }
             .accessibilityIdentifier("lio.v4.showcard.pure")
         }
+        .tint(highContrast ? Color.black : LioTheme.vermilion)
         .lioV4BackgroundOcclusion()
         .onAppear {
             LioReminderPresentation.shared.beginPureShowCardSuppression(notificationSuppressionToken)

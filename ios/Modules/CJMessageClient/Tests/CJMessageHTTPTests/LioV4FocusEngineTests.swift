@@ -1054,15 +1054,20 @@ import Testing
 
     // MARK: - R1 P0-1: Real `URLProtocol` Integration Test (Streaming Before EOF, Last-Event-ID, 409, 410)
 
+    private struct MockV4URLProtocolContext: @unchecked Sendable {
+        let proto: MockV4URLProtocol
+        let client: any URLProtocolClient
+    }
+
     private final class MockV4URLProtocol: URLProtocol, @unchecked Sendable {
-        nonisolated(unsafe) static var handler: (@Sendable (URLRequest, URLProtocol, any URLProtocolClient) -> Void)?
+        nonisolated(unsafe) static var handler: (@Sendable (URLRequest, MockV4URLProtocolContext) -> Void)?
 
         override class func canInit(with request: URLRequest) -> Bool { true }
         override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
 
         override func startLoading() {
             guard let client, let handler = Self.handler else { return }
-            handler(request, self, client)
+            handler(request, MockV4URLProtocolContext(proto: self, client: client))
         }
 
         override func stopLoading() {}
@@ -1103,7 +1108,9 @@ import Testing
         let deliveredSeqs = LockedSeqCollector()
         let firstTwoArrivedBeforeEOF = LockedFlag()
 
-        MockV4URLProtocol.handler = { req, proto, client in
+        MockV4URLProtocol.handler = { req, ctx in
+            let proto = ctx.proto
+            let client = ctx.client
             let path = req.url?.path ?? ""
             let url = req.url ?? baseURL
 
@@ -1131,11 +1138,11 @@ import Testing
                     DispatchQueue.global().async {
                         let f1 = "event: verified_block\nid: seq:1\ndata: {\"turn_id\":\"t_real\",\"seq\":1,\"event_type\":\"verified_block\",\"cursor\":\"seq:1\",\"tombstone\":false,\"redacted\":false,\"payload\":{\"text\":\"Live chunk 1\"}}\n\n"
                         let f2 = "event: verified_block\r\nid: seq:2\r\ndata: {\"turn_id\":\"t_real\",\"seq\":2,\"event_type\":\"verified_block\",\"cursor\":\"seq:2\",\"tombstone\":false,\"redacted\":false,\"payload\":{\"text\":\"Live chunk 2\"}}\r\n\r\n"
-                        client.urlProtocol(proto, didLoad: Data(f1.utf8))
-                        client.urlProtocol(proto, didLoad: Data(f2.utf8))
+                        ctx.client.urlProtocol(ctx.proto, didLoad: Data(f1.utf8))
+                        ctx.client.urlProtocol(ctx.proto, didLoad: Data(f2.utf8))
                         _ = log.eofGate.wait(timeout: .now() + 5)
                         // Close stream early without terminal event to force reconnect with Last-Event-ID: seq:2!
-                        client.urlProtocolDidFinishLoading(proto)
+                        ctx.client.urlProtocolDidFinishLoading(ctx.proto)
                     }
                     return
                 } else {
@@ -1200,12 +1207,12 @@ import Testing
         #expect(result.appliedEvents[2].eventType == .end)
 
         // Verify real HTTP 409 FOCUS_REVISION_CONFLICT over URLSession transport
-        MockV4URLProtocol.handler = { req, proto, client in
+        MockV4URLProtocol.handler = { req, ctx in
             let url = req.url ?? baseURL
             let resp = HTTPURLResponse(url: url, statusCode: 409, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "application/json"])!
-            client.urlProtocol(proto, didReceive: resp, cacheStoragePolicy: .notAllowed)
-            client.urlProtocol(proto, didLoad: Data(#"{"error":{"code":"FOCUS_REVISION_CONFLICT"}}"#.utf8))
-            client.urlProtocolDidFinishLoading(proto)
+            ctx.client.urlProtocol(ctx.proto, didReceive: resp, cacheStoragePolicy: .notAllowed)
+            ctx.client.urlProtocol(ctx.proto, didLoad: Data(#"{"error":{"code":"FOCUS_REVISION_CONFLICT"}}"#.utf8))
+            ctx.client.urlProtocolDidFinishLoading(ctx.proto)
         }
         await #expect(throws: LioV4ServerError.focusRevisionConflict) {
             _ = try await transport.createTurn(req)
@@ -1285,6 +1292,65 @@ import Testing
         #expect(postTTL.capsuleKind == .previewCity(cityName: "广州"))
         #expect(postTTL.basis.objectLabel == "广州")
         #expect(!postTTL.basis.preferenceCategories.contains(.allergenCheckNeeded))
+
+        // 3. R2 P2 symmetric revocation for decision-list `selection` (even when `subject == nil`):
+        //    revoking the item root of a selected list venue MUST clear `focusRefs.selection`,
+        //    scrub the revoked venue name from `capsuleKind` & `basis.objectLabel`, and preserve city fallback!
+        _ = try controller.focusPreviewCity(episodeId: "ep_gz_sel", cityKey: "CN_440100", cityName: "广州")
+        _ = controller.publishDecisionList(
+            listId: "L_gz_secret",
+            items: [
+                LioV4DecisionSlotInput(
+                    itemRef: "i_secret",
+                    venueId: "v_secret_club",
+                    venueName: "Hidden Tea Club",
+                    cityKey: "CN_440100",
+                    itemRootIDs: ["root_secret_club"]
+                ),
+                LioV4DecisionSlotInput(
+                    itemRef: "i_public",
+                    venueId: "v_public_dimsum",
+                    venueName: "Public Dim Sum",
+                    cityKey: "CN_440100",
+                    itemRootIDs: ["root_public_dimsum"]
+                ),
+            ],
+            now: now
+        )
+        let listChoice = LioV4DisambiguationOption(
+            id: "pick_secret",
+            title: .listItem(ordinal: 1, venueName: "Hidden Tea Club"),
+            venueId: "v_secret_club",
+            listId: "L_gz_secret",
+            ordinal: 1
+        )
+        controller.selectDisambiguationOption(listChoice, now: now)
+        #expect(controller.activeFrame?.focusRefs.selection == "v_secret_club")
+        #expect(controller.activeFrame?.focusRefs.subject == nil)
+        #expect(controller.activeFrame?.capsuleKind == .custom(label: "Hidden Tea Club"))
+        #expect(controller.activeFrame?.basis.objectLabel == "Hidden Tea Club")
+
+        controller.applyPrivacyRevocation(deniedRootIDs: ["root_secret_club"], newMemoryEpoch: 3)
+        let postSelectionRevoke = try #require(controller.activeFrame)
+        #expect(postSelectionRevoke.focusRefs.selection == nil)
+        #expect(postSelectionRevoke.memoryEpoch == 3)
+        #expect(postSelectionRevoke.capsuleKind == .previewCity(cityName: "广州"))
+        #expect(postSelectionRevoke.basis.objectLabel == "广州")
+        #expect(postSelectionRevoke.capsuleKind != .custom(label: "Hidden Tea Club"))
+
+        // Non-revoked selection remains intact when an unrelated root is revoked.
+        let publicChoice = LioV4DisambiguationOption(
+            id: "pick_public",
+            title: .listItem(ordinal: 2, venueName: "Public Dim Sum"),
+            venueId: "v_public_dimsum",
+            listId: "L_gz_secret",
+            ordinal: 2
+        )
+        controller.selectDisambiguationOption(publicChoice, now: now)
+        #expect(controller.activeFrame?.focusRefs.selection == "v_public_dimsum")
+        controller.applyPrivacyRevocation(deniedRootIDs: ["root_unrelated"], newMemoryEpoch: 4)
+        #expect(controller.activeFrame?.focusRefs.selection == "v_public_dimsum")
+        #expect(controller.activeFrame?.memoryEpoch == 4)
     }
 
     // MARK: - R1 P0-3: Forged Future Revision Rejection & Post-Switch/Detach In-Place Revocation Overwrite

@@ -37,6 +37,7 @@ public struct LioV4OfflineEmergencyCardView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var selectedShowCard: LioV4PureShowCardContent?
 
     public init(
@@ -70,7 +71,8 @@ public struct LioV4OfflineEmergencyCardView: View {
                         onDismiss?()
                         dismiss()
                     }
-                    .frame(minHeight: 44)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .accessibilityLabel(LioV4FocusCopy.closeTitle(language))
                     .accessibilityIdentifier("lio.v4.emergency.close")
                 }
                 if let moreDirectoryAction {
@@ -78,7 +80,8 @@ public struct LioV4OfflineEmergencyCardView: View {
                         Button(LioV4FocusCopy.emergencyMoreDirectoryTitle(language)) {
                             moreDirectoryAction()
                         }
-                        .frame(minHeight: 44)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .accessibilityLabel(LioV4FocusCopy.emergencyMoreDirectoryTitle(language))
                         .accessibilityIdentifier("lio.v4.emergency.more-directory")
                     }
                 }
@@ -115,13 +118,17 @@ public struct LioV4OfflineEmergencyCardView: View {
     }
 
     private var hotlinesSection: some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+        let columns = typeSize.isAccessibilitySize
+            ? [GridItem(.flexible())]
+            : [GridItem(.flexible()), GridItem(.flexible())]
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             Text(LioV4FocusCopy.emergencyNumbersSection(language))
                 .font(.headline)
                 .foregroundStyle(LioTheme.ink)
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
 
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: LioTheme.Spacing.xs) {
+            LazyVGrid(columns: columns, spacing: LioTheme.Spacing.xs) {
                 ForEach(LioV4OfflineEmergencyCatalog.hotlines) { hotline in
                     Button {
                         openURL(hotline.telURL)
@@ -135,16 +142,20 @@ public struct LioV4OfflineEmergencyCardView: View {
                                 Text(hotline.number)
                                     .font(.title2.weight(.bold).monospacedDigit())
                                     .foregroundStyle(LioTheme.ink)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.85)
                             }
                             Text(hotline.titleZH)
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(LioTheme.ink)
+                                .fixedSize(horizontal: false, vertical: true)
                                 .environment(\.locale, Locale(identifier: "zh-Hans"))
                             if language != .chinese {
                                 Text(hotline.localizedTitle(language))
                                     .font(.caption)
                                     .foregroundStyle(LioTheme.inkSecondary)
-                                    .lineLimit(2)
+                                    .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+                                    .fixedSize(horizontal: false, vertical: true)
                                     .environment(\.locale, language.locale)
                             }
                         }
@@ -160,7 +171,8 @@ public struct LioV4OfflineEmergencyCardView: View {
                         .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(LioV4FocusCopy.emergencyCallButton(hotline.number, language: language))
+                    .accessibilityLabel("\(LioV4FocusCopy.emergencyCallButton(hotline.number, language: language)), \(hotline.localizedTitle(language))")
+                    .accessibilityHint(LioV4FocusCopy.emergencyHotlineAccessibilityHint(hotline.number, language: language))
                     .accessibilityIdentifier("lio.v4.emergency.hotline.\(hotline.number)")
                 }
             }
@@ -210,6 +222,8 @@ public struct LioV4OfflineEmergencyCardView: View {
                         .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel("\(phrase.localizedLabel(language)), \(phrase.headlineZH)")
+                    .accessibilityHint(LioV4FocusCopy.emergencyPhraseAccessibilityHint(language))
                     .accessibilityIdentifier("lio.v4.emergency.phrase.\(phrase.id)")
                 }
             }

@@ -313,6 +313,33 @@ public struct LioV4DecisionListStore: Equatable, Sendable {
         return .valid(slot)
     }
 
+    /// Checks whether a previously selected `venueId` (from `listId` or any tracked decision list)
+    /// has been revoked/tombstoned under `deniedRoots` or incomplete provenance.
+    public func isVenueRevoked(venueId: String, listId: String?, deniedRoots: Set<String>) -> Bool {
+        func isSlotRevoked(_ slot: LioV4DecisionSlot) -> Bool {
+            slot.tombstoned
+                || !slot.provenanceComplete
+                || !slot.itemRootIDs.isDisjoint(with: deniedRoots)
+                || !slot.rankRootIDs.isDisjoint(with: deniedRoots)
+        }
+
+        if let listId, let snap = snapshotsById[listId] {
+            let matching = snap.slots.filter { $0.venueId == venueId }
+            if !matching.isEmpty {
+                return matching.allSatisfy(isSlotRevoked)
+            }
+        }
+        for id in orderedListIds {
+            guard let snap = snapshotsById[id] else { continue }
+            for slot in snap.slots where slot.venueId == venueId {
+                if isSlotRevoked(slot) {
+                    return true
+                }
+            }
+        }
+        return false
+    }
+
     /// Returns all currently active (non-expired, account-owned) list IDs.
     public func validListIds(for accountScope: String, now: Date = Date()) -> [String] {
         orderedListIds.filter { id in

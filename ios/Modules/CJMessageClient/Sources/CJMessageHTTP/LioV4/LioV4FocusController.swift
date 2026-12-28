@@ -583,23 +583,57 @@ public final class LioV4FocusController {
         from current: LioV4FocusFrame,
         memoryEpoch: Int?
     ) -> Bool {
-        let strippedCategories = current.basis.preferenceCategories.filter { !menuDerivedCategories.contains($0) }
-        menuDerivedCategories.removeAll()
-        if let strippedRefs = try? current.focusRefs.updating(subject: .some(nil)),
-           let fallbackLeg = current.legs.first {
+        transitionAfterFocusTargetCleared(
+            from: current,
+            clearSubject: true,
+            clearSelection: false,
+            memoryEpoch: memoryEpoch
+        )
+    }
+
+    @discardableResult
+    private func transitionAfterFocusTargetCleared(
+        from current: LioV4FocusFrame,
+        clearSubject: Bool,
+        clearSelection: Bool,
+        memoryEpoch: Int?
+    ) -> Bool {
+        let strippedCategories: [LioV4PreferenceCategory]
+        if clearSubject {
+            strippedCategories = current.basis.preferenceCategories.filter { !menuDerivedCategories.contains($0) }
+            menuDerivedCategories.removeAll()
+        } else {
+            strippedCategories = current.basis.preferenceCategories
+        }
+
+        let updatedRefs = try? current.focusRefs.updating(
+            subject: clearSubject ? .some(nil) : nil,
+            selection: clearSelection ? .some(nil) : nil
+        )
+        let nextMode: LioV4FocusMode = (clearSubject && current.mode == .inspect) ? .preview : current.mode
+        let nextExpiresAt: Date? = clearSubject ? nil : current.expiresAt
+
+        if let updatedRefs, let fallbackLeg = current.legs.first {
             let safeCity = fallbackLeg.displayName
+            let keepExistingSubjectCapsule = !clearSubject && updatedRefs.subject != nil
+            let nextCapsule: LioV4FocusCapsuleKind = keepExistingSubjectCapsule
+                ? current.capsuleKind
+                : .previewCity(cityName: safeCity ?? fallbackLeg.cityKey)
+            let nextObjectLabel: String? = keepExistingSubjectCapsule
+                ? current.basis.objectLabel
+                : safeCity
             _ = try? transitionFocus(
                 episodeId: current.episodeId,
                 journeyId: current.journeyId,
-                mode: current.mode == .inspect ? .preview : current.mode,
+                mode: nextMode,
                 legs: current.legs,
-                focusRefs: strippedRefs,
+                focusRefs: updatedRefs,
                 memoryEpoch: .some(memoryEpoch),
-                expiresAt: nil,
-                capsuleKind: .previewCity(cityName: safeCity ?? fallbackLeg.cityKey),
+                expiresAt: nextExpiresAt,
+                capsuleKind: nextCapsule,
                 basis: LioV4FocusBasis(
                     tripDateLabel: current.basis.tripDateLabel,
-                    objectLabel: safeCity,
+                    objectLabel: nextObjectLabel,
                     preferenceCategories: strippedCategories,
                     copiedPaceOnly: current.basis.copiedPaceOnly
                 )
@@ -908,10 +942,26 @@ public final class LioV4FocusController {
         decisionLists.applyDeniedRoots(deniedRoots)
         let invalidatedR = menuHandles.invalidateOnRevocation(deniedRoots: deniedRoots)
         if let current = activeFrame {
-            if let invalidatedR, current.focusRefs.subject == invalidatedR {
-                // P0-2: Cleanly drop mode `.inspect` -> `.preview`, clear `expiresAt`, strip revoked
-                // venueName/branchLabel from `capsuleKind` & `basis.objectLabel`, and remove menu-derived categories!
-                _ = transitionAfterMenuDetached(from: current, memoryEpoch: newMemoryEpoch)
+            let subjectRevoked = invalidatedR != nil && current.focusRefs.subject == invalidatedR
+            let selectionRevoked: Bool = {
+                guard let selectedVenue = current.focusRefs.selection else { return false }
+                return decisionLists.isVenueRevoked(
+                    venueId: selectedVenue,
+                    listId: current.focusRefs.list,
+                    deniedRoots: deniedRoots
+                )
+            }()
+
+            if subjectRevoked || selectionRevoked {
+                // P0-2 + R2 P2: Symmetrically strip revoked menu `subject` AND/OR revoked list `selection`,
+                // dropping `.inspect` -> `.preview`, clearing `expiresAt`, and scrubbing revoked venue labels
+                // from `capsuleKind` & `basis.objectLabel`!
+                _ = transitionAfterFocusTargetCleared(
+                    from: current,
+                    clearSubject: subjectRevoked,
+                    clearSelection: selectionRevoked,
+                    memoryEpoch: newMemoryEpoch
+                )
             } else {
                 _ = try? transitionFocus(
                     episodeId: current.episodeId,

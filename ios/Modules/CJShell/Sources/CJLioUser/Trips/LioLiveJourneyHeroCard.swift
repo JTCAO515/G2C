@@ -204,6 +204,7 @@ struct LioLiveJourneyHeroCard: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .caption2) private var ringCaptionSize: CGFloat = 10
 
     var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
@@ -221,14 +222,21 @@ struct LioLiveJourneyHeroCard: View {
             }
 
             if let staySummary = model.staySummaryLine {
-                HStack(spacing: LioTheme.Spacing.xs) {
+                let stayLayout = typeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xxs))
+                    : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.xs))
+                stayLayout {
                     if let policyTag = model.stayPolicyTag {
                         Text(policyTag)
                             .font(.caption2.weight(.semibold))
                             .foregroundStyle(ringTintColor)
+                            .fixedSize(horizontal: false, vertical: true)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 3)
-                            .background(ringTintColor.opacity(colorScheme == .dark ? 0.18 : 0.10), in: Capsule())
+                            .background(
+                                ringTintColor.opacity(colorScheme == .dark ? 0.18 : 0.10),
+                                in: RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous)
+                            )
                     }
                     Text(staySummary)
                         .font(.caption.weight(.medium))
@@ -292,8 +300,9 @@ struct LioLiveJourneyHeroCard: View {
     }
 
     private var stayRing: some View {
-        let ringSize: CGFloat = typeSize.isAccessibilitySize ? 84 : 74
+        let ringSize: CGFloat = typeSize.isAccessibilitySize ? 104 : 74
         let track = LioLiveJourneyHeroPalette.color(LioLiveJourneyHeroPalette.ringTrackHex(for: colorScheme))
+        let captionFontSize = min(ringCaptionSize, typeSize.isAccessibilitySize ? 14 : 12)
         return ZStack {
             Circle()
                 .stroke(track, lineWidth: 6)
@@ -313,7 +322,7 @@ struct LioLiveJourneyHeroCard: View {
                     .minimumScaleFactor(0.7)
                     .lineLimit(1)
                 Text(model.ringCaption)
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: captionFontSize, weight: .semibold))
                     .foregroundStyle(LioTheme.inkSecondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -324,40 +333,47 @@ struct LioLiveJourneyHeroCard: View {
     }
 
     private func nextStopRow(title: String) -> some View {
-        HStack(alignment: .center, spacing: LioTheme.Spacing.sm) {
-            Image(systemName: "mappin.and.ellipse")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(LioGlassPalette.selected)
-                .frame(width: 28, height: 28)
-                .background(
-                    LioLiveJourneyHeroPalette.color(LioLiveJourneyHeroPalette.secondaryFillHex(for: colorScheme)),
-                    in: Circle()
-                )
-                .accessibilityHidden(true)
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text(language.text("Next stop", "下一站"))
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(LioTheme.inkSecondary)
-                Text(title)
+        let rowLayout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: LioTheme.Spacing.xs))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: LioTheme.Spacing.sm))
+        return rowLayout {
+            HStack(alignment: .center, spacing: LioTheme.Spacing.sm) {
+                Image(systemName: "mappin.and.ellipse")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(LioTheme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
+                    .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                    .foregroundStyle(LioGlassPalette.selected)
+                    .frame(width: 28, height: 28)
+                    .background(
+                        LioLiveJourneyHeroPalette.color(LioLiveJourneyHeroPalette.secondaryFillHex(for: colorScheme)),
+                        in: Circle()
+                    )
+                    .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(language.text("Next stop", "下一站"))
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(title)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
 
             if let countdown = model.nextStopCountdown {
                 Text(countdown)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(LioLiveJourneyHeroPalette.color(LioLiveJourneyHeroPalette.secondaryInkHex(for: colorScheme)))
                     .lioNumericStyle(value: countdown, countsDown: true)
+                    .fixedSize(horizontal: !typeSize.isAccessibilitySize, vertical: true)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
                     .background(
                         LioLiveJourneyHeroPalette.color(LioLiveJourneyHeroPalette.secondaryFillHex(for: colorScheme)),
-                        in: Capsule()
+                        in: RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous)
                     )
-                    .fixedSize(horizontal: true, vertical: false)
                     .accessibilityIdentifier("lio.trips.hero.countdown")
             }
         }
