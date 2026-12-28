@@ -22,6 +22,9 @@ from . import checkpoint
 from .configuration import authorization
 
 GIB=1024**3
+# Codex T02: proactive read-only dual-package recovery download headroom reserve (never mutates signed counters).
+DUAL_RECOVERY_RESERVED_REQUESTS=8
+DUAL_RECOVERY_RESERVED_BYTES=130*1024*1024
 # Request kinds a signed intent may carry. Object kinds name one backup object; the bucket kind names only the fixed
 # bucket (#659 GetBucketVersioning). An image without 'versioning' refuses a ledger that holds one, so the daily
 # backup image (backup.image) must carry this code before the first bucket-level request is made.
@@ -111,11 +114,54 @@ def private(path,mode):
         raise ValueError('private_original_OSS_budget_record_required')
 
 
+def recovery_headroom_status(root=ROOT,*,min_requests=DUAL_RECOVERY_RESERVED_REQUESTS,min_bytes=DUAL_RECOVERY_RESERVED_BYTES):
+    """Codex T02: strictly read-only check that remaining OSS quota preserves dual-package recovery headroom.
+
+    NEVER modifies or resets signed usage.json or intents/. Checks remaining request count,
+    reserved byte allowance (2 GiB cap), and paid_capped hold_limit_fen (1,300 fen) against
+    the `8 req + 130 MiB` dual-package recovery download reserve.
+    """
+    root=Path(root)
+    if root.is_symlink():raise ValueError('original_OSS_quota_directory_required')
+    allowed,_,lineage=policy()
+    private(root/'usage.json',0o600)
+    state=checkpoint.verified(root/'usage.json')
+    if (set(state)!={'version','authorization_sha256','requests','reserved_bytes','tip'}
+            or state['version']!='g2c-beta-oss-usage.1' or state['authorization_sha256'] not in lineage):
+        raise ValueError('original_OSS_usage_required')
+    req_used=state['requests'];bytes_used=state['reserved_bytes']
+    req_rem=allowed['request_limit']-req_used
+    bytes_rem=allowed['byte_limit']-bytes_used
+    paid=allowed['mode']=='paid_capped'
+    cur_hold=2*req_used+(bytes_used*200+GIB-1)//GIB if paid else 0
+    proj_req=req_used+min_requests;proj_bytes=bytes_used+min_bytes
+    proj_hold=2*proj_req+(proj_bytes*200+GIB-1)//GIB if paid else 0
+    reasons=[]
+    if req_rem<min_requests:reasons.append('requests')
+    if bytes_rem<min_bytes:reasons.append('bytes')
+    if paid and proj_hold>allowed['hold_limit_fen']:reasons.append('hold_fen')
+    return dict(
+        recovery_headroom_ok=not reasons,
+        reasons=tuple(reasons),
+        requests_used=req_used,
+        request_limit=allowed['request_limit'],
+        remaining_requests=req_rem,
+        reserved_bytes_used=bytes_used,
+        byte_limit=allowed['byte_limit'],
+        remaining_bytes=bytes_rem,
+        current_hold_fen=cur_hold,
+        projected_hold_fen=proj_hold,
+        hold_limit_fen=allowed['hold_limit_fen'],
+        required_requests=min_requests,
+        required_bytes=min_bytes,
+    )
+
+
 class Client:
     def __init__(self,wrapped,*,root=ROOT):self.wrapped=wrapped;self.root=Path(root)
 
     def reserve(self,request,kind,*,byte_count=0):
-        from .oss_backup import BUCKET,object_limit
+        from .oss_backup import BUCKET,DUMP_OBJECT_LIMIT,object_limit
         authorization()
         if request.bucket!=BUCKET:raise ValueError('fixed_backup_bucket_required')
         if kind not in KINDS:raise ValueError('known_OSS_request_kind_required')
@@ -150,7 +196,7 @@ class Client:
                         or intent['version']!='g2c-beta-oss-intent.1' or intent['authorization_sha256'] not in lineage
                         or intent['sequence']!=index or intent['previous']!=tip or intent['kind'] not in KINDS
                         or type(intent['object_sha256']) is not str or re.fullmatch('[0-9a-f]{64}',intent['object_sha256']) is None
-                        or type(intent['bytes']) is not int or not 0<=intent['bytes']<=67108864):raise ValueError('HOLD_original_OSS_intent_invalid')
+                        or type(intent['bytes']) is not int or not 0<=intent['bytes']<=DUMP_OBJECT_LIMIT):raise ValueError('HOLD_original_OSS_intent_invalid')
                 total+=intent['bytes'];tip=hashlib.sha256(checkpoint.canonical(intent)).hexdigest()
             if total!=state['reserved_bytes'] or tip!=state['tip']:raise ValueError('HOLD_original_OSS_counter_regressed')
             count=state['requests']+1;size=total+byte_count

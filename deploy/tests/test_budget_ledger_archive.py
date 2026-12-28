@@ -637,3 +637,58 @@ def test_cli_plan_rotate_verify_roundtrip(tmp_path, monkeypatch, capsys):
     ver_out = json.loads(capsys.readouterr().out)
     assert ver_out['result'] == 'BUDGET_ARCHIVE_VERIFY_OK'
     assert ver_out['limits_tightening_verified'] is True
+
+
+def test_sre08_auto_archive_threshold_and_old_archive_retention_prune(tmp_path, monkeypatch, capsys):
+    """#A05 SRE-08: auto_archive_if_needed checks threshold read-only, rotates when --apply, and prunes expired archives."""
+    from datetime import date
+    from cj_usage import authorization_budget as budget_mod
+    assert budget_mod._ROW_CACHE_MAXSIZE == 65_536
+    assert budget_mod._PRICE_CACHE_MAXSIZE == 65_536
+
+    root, anchor, _, _ = _build_realistic_hk_ledger(tmp_path, monkeypatch, n_old_lio=1000)
+    archives_parent = tmp_path / 'archives'
+    archives_parent.mkdir()
+    # Create one old archive (>90d) and one recent archive (<=90d)
+    old_arch = archives_parent / 'old-2026-08-01'
+    old_arch.mkdir()
+    (old_arch / 'archive-manifest.json').write_text(json.dumps({
+        'version': arch.MANIFEST_VERSION, 'today_beijing': '2026-08-01',
+    }))
+    recent_arch = archives_parent / 'recent-2026-12-01'
+    recent_arch.mkdir()
+    (recent_arch / 'archive-manifest.json').write_text(json.dumps({
+        'version': arch.MANIFEST_VERSION, 'today_beijing': '2026-12-01',
+    }))
+
+    # 1. Below threshold -> BELOW_THRESHOLD without touching live journal
+    out_below = arch.auto_archive_if_needed(
+        root, anchor, archives_parent,
+        threshold_rows=5000, today_beijing=date(2026, 12, 28),
+        current_limits_raw='{}', apply=False,
+    )
+    assert out_below['status'] == 'BELOW_THRESHOLD'
+    assert out_below['prune']['candidates'] == ['old-2026-08-01']
+    assert old_arch.exists()  # dry-run never deletes!
+
+    # 2. Above threshold dry-run -> ROTATION_RECOMMENDED
+    out_rec = arch.auto_archive_if_needed(
+        root, anchor, archives_parent,
+        threshold_rows=500, target_max_rows=800, today_beijing=date(2026, 12, 28),
+        current_limits_raw='{}', apply=False,
+    )
+    assert out_rec['status'] == 'ROTATION_RECOMMENDED'
+    assert out_rec['archive_count'] > 0
+
+    # 3. Above threshold with apply=True -> rotates into new dir AND prunes expired archive (>90d) while keeping recent!
+    assert arch.main([
+        'auto', '--journal-root', str(root), '--anchor', str(anchor),
+        '--archives-parent', str(archives_parent),
+        '--threshold-rows', '500', '--target-max-rows', '800',
+        '--today', '2026-12-28', '--current-limits-json', '{}', '--apply',
+    ]) == 0
+    out_rot = json.loads(capsys.readouterr().out)
+    assert out_rot['status'] == 'ROTATED'
+    assert not old_arch.exists()
+    assert recent_arch.exists()
+    assert arch.Path(out_rot['archive_dir']).is_dir()

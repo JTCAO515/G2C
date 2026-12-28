@@ -3,28 +3,30 @@
 Gated behind ``CJ_PUBLIC_LAUNCH_GUARD_ENABLED`` (default ``off``; invalid values fail closed
 as ``on``). When ``off``, middleware passes straight through with zero I/O or behavioral change.
 
-Cross-process daily LLM cost sharing (zero new DB migration, zero new Docker volume):
+Cross-process state sharing (zero new DB migration, zero new Docker volume):
   - ``worker`` holds ``/srv/g2c-beta/control/budget:/control/budget`` (read-write) and records
     every settled ``kind='model'`` receipt into ``/control/budget/public-launch-daily-llm-cost.json``
     using ``fcntl.flock`` + ``os.fsync`` + atomic ``os.replace``.
   - ``api`` already mounts ``/srv/g2c-beta/control:/control:ro`` (read-only) and reads that file
     without creating any lock file. Missing file before the first call reads as 0 spent; any
     corrupt, oversized, symlinked, or unreadable existing file fails closed (``tripped=True``).
+  - ``api`` runs multiple processes (``CJ_API_PROCESSES=4``) sharing ``/plugin-state`` (rw).
+    ``FileDailyQuotaStore`` and ``FileSlidingWindowStore`` persist RPM burst windows, daily
+    free-tier turn counters, and signup anti-abuse windows in atomic ``fcntl.flock``-serialized
+    JSON files under ``shared_state_dir`` so all 4 processes enforce exact combined limits.
   - ``adoption.json`` and ``adoption.lock`` are never touched.
-
-Note on scope: ``RegistrationAbuseGuard`` and ``FreeTierQuotaGuard`` keep bounded per-process
-in-memory sliding windows (matching ``deploy/hk/login_throttle.py`` and ``deploy/hk/admission.py``);
-``GlobalDailyCostBreaker`` shares exact daily micro-USD spend across worker and API via the
-atomic JSON ledger file.
 """
 from __future__ import annotations
 
+import bisect
+from collections import OrderedDict
 from collections.abc import Callable, Mapping
 from datetime import datetime
 from decimal import Decimal
 import fcntl
 import json
 import logging
+import math
 import os
 from pathlib import Path
 import re
@@ -41,14 +43,21 @@ from .public_launch_guard import (
     CostAlertEvent,
     CostLedgerStore,
     CostLedgerUpdate,
+    DAY_SECONDS,
+    DEFAULT_MAX_BUCKETS,
     DEFAULT_MAX_COST_DAYS,
+    DEFAULT_MAX_EVENTS_PER_BUCKET,
     DailyCostState,
+    DailyQuotaStore,
     FreeTierQuotaGuard,
     GlobalDailyCostBreaker,
     GuardDecision,
     InMemoryCostLedgerStore,
+    MINUTE_SECONDS,
     RegistrationAbuseGuard,
     SUSPENSION_EXEMPT_PATH_PREFIXES,
+    SlidingWindowCheckResult,
+    SlidingWindowStore,
     _is_exempt_path,
     normalize_email,
     normalize_ip,
@@ -56,8 +65,14 @@ from .public_launch_guard import (
 )
 
 DEFAULT_COST_LEDGER_PATH = Path('/control/budget/public-launch-daily-llm-cost.json')
+DEFAULT_SHARED_STATE_DIR = Path('/plugin-state/public-launch-guard')
+FALLBACK_SHARED_STATE_DIR = Path('/tmp/g2c-public-launch-guard')
 COST_LEDGER_VERSION = 'public-launch-cost-ledger.1'
+DAILY_QUOTA_STORE_VERSION = 'public-launch-daily-quota.1'
+SLIDING_WINDOW_STORE_VERSION = 'public-launch-sliding-window.1'
 MAX_COST_LEDGER_BYTES = 262_144
+MAX_QUOTA_STORE_BYTES = 2 * 1024 * 1024
+MAX_WINDOW_STORE_BYTES = 4 * 1024 * 1024
 DEFAULT_DAY_TIMEZONE = 'UTC'
 # Conservative FX floor (7.0 CNY = 1.0 USD) so CNY-priced model receipts never under-count USD spend.
 # AuthorizationBudget stores CNY fixed-point in 10^-7 CNY; 1 micro-USD = 10^-6 USD = 7 * 10^-6 CNY = 70 units.
@@ -88,6 +103,7 @@ LLM_GUARDED_ROUTES: frozenset[tuple[str, str]] = frozenset((
     ('POST', '/v2/messages'),
     ('POST', '/v3/messages'),
     ('POST', '/v4/messages'),
+    ('POST', '/v2/turns'),
     ('POST', '/v1/demo-dialogue/messages'),
     ('POST', '/v1/lio/messages'),
     ('POST', '/v2/lio/messages'),
@@ -408,6 +424,499 @@ class FileCostLedgerStore:
                 os.close(lock_fd)
 
 
+def _write_json_atomic(path: Path, payload: Mapping[str, Any], *, max_bytes: int) -> None:
+    encoded = compact(payload)
+    if len(encoded) > max_bytes:
+        raise ValueError('encoded guard state exceeds size bound')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_name = f'.{path.name}.{os.getpid()}.{threading.get_ident()}.tmp'
+    tmp_path = path.with_name(tmp_name)
+    flags = os.O_CREAT | os.O_EXCL | os.O_WRONLY | getattr(os, 'O_NOFOLLOW', 0)
+    try:
+        fd = os.open(tmp_path, flags, 0o600)
+    except FileExistsError:
+        tmp_path.unlink(missing_ok=True)
+        fd = os.open(tmp_path, flags, 0o600)
+    try:
+        with os.fdopen(fd, 'wb') as output:
+            output.write(encoded)
+            output.flush()
+            os.fsync(output.fileno())
+        os.replace(tmp_path, path)
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        raise
+    _fsync_dir(path.parent)
+
+
+def _read_regular_bytes(path: Path, *, max_bytes: int) -> tuple[bytes | None, bool]:
+    """Return ``(raw_or_None_if_missing, corrupt)``. Never follows symlinks or blocks on FIFOs."""
+    flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+    try:
+        fd = os.open(path, flags)
+    except FileNotFoundError:
+        return None, False
+    except OSError:
+        return None, True
+    try:
+        with os.fdopen(fd, 'rb') as source:
+            metadata = os.fstat(source.fileno())
+            if not stat.S_ISREG(metadata.st_mode) or metadata.st_size > max_bytes:
+                return None, True
+            raw = source.read(max_bytes + 1)
+            if len(raw) > max_bytes:
+                return None, True
+            return raw, False
+    except OSError:
+        return None, True
+
+
+class FileDailyQuotaStore:
+    """Atomic cross-process per-day counter store serialized via ``fcntl.flock`` + ``os.replace``.
+
+    Fail-closed on corrupt/oversized/symlinked files without overwriting evidence.
+    """
+
+    def __init__(self, path: str | Path, *, max_buckets: int = DEFAULT_MAX_BUCKETS) -> None:
+        if type(max_buckets) is not int or max_buckets < 1:
+            raise ValueError('max_buckets must be a positive int')
+        self.path = Path(path)
+        self._lock_path = self.path.with_name(self.path.name + '.lock')
+        self._max_buckets = max_buckets
+        self._thread_lock = threading.Lock()
+
+    def _open_lock_fd(self) -> int:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        flags = os.O_CREAT | os.O_RDWR | getattr(os, 'O_NOFOLLOW', 0)
+        return os.open(self._lock_path, flags, 0o600)
+
+    def _read_days(self) -> tuple[dict[str, OrderedDict[str, int]] | None, bool]:
+        raw, corrupt = _read_regular_bytes(self.path, max_bytes=MAX_QUOTA_STORE_BYTES)
+        if corrupt:
+            return None, True
+        if raw is None:
+            return {}, False
+        try:
+            parsed = json.loads(
+                raw.decode('utf-8'),
+                object_pairs_hook=reject_duplicates(ValueError, 'duplicate quota key'),
+            )
+            if (
+                type(parsed) is not dict
+                or set(parsed) != {'version', 'days'}
+                or parsed['version'] != DAILY_QUOTA_STORE_VERSION
+                or type(parsed['days']) is not dict
+                or len(parsed['days']) > 4
+            ):
+                return None, True
+            out: dict[str, OrderedDict[str, int]] = {}
+            for day_key, buckets in parsed['days'].items():
+                if type(day_key) is not str or _DAY_KEY_RE.fullmatch(day_key) is None or type(buckets) is not dict:
+                    return None, True
+                day_map: OrderedDict[str, int] = OrderedDict()
+                for subj, count in buckets.items():
+                    if type(subj) is not str or not subj or type(count) is not int or count < 0:
+                        return None, True
+                    day_map[subj] = count
+                out[day_key] = day_map
+            return out, False
+        except (ValueError, UnicodeError, RecursionError):
+            return None, True
+
+    def _write_days(self, days: Mapping[str, OrderedDict[str, int]]) -> None:
+        kept_keys = sorted(days.keys())[-2:]
+        payload = {
+            'version': DAILY_QUOTA_STORE_VERSION,
+            'days': {key: dict(days[key]) for key in kept_keys},
+        }
+        _write_json_atomic(self.path, payload, max_bytes=MAX_QUOTA_STORE_BYTES)
+
+    def get_count(self, day_key: str, subject_hash: str) -> int:
+        days, corrupt = self._read_days()
+        if corrupt or days is None:
+            _audit.warning('PUBLIC_QUOTA_STORE_CORRUPT mode=fail_closed')
+            return 10**9
+        day = days.get(day_key)
+        return 0 if day is None else day.get(subject_hash, 0)
+
+    def increment(self, day_key: str, subject_hash: str) -> int:
+        if _DAY_KEY_RE.fullmatch(day_key) is None:
+            raise ValueError('invalid day_key')
+        with self._thread_lock:
+            lock_fd = self._open_lock_fd()
+            try:
+                fcntl.flock(lock_fd, fcntl.LOCK_EX)
+                days, corrupt = self._read_days()
+                if corrupt or days is None:
+                    _audit.warning('PUBLIC_QUOTA_STORE_CORRUPT mode=fail_closed_preserve')
+                    raise RuntimeError('public_quota_store_corrupt')
+                day = days.get(day_key)
+                if day is None:
+                    day = OrderedDict()
+                    days[day_key] = day
+                if subject_hash in day:
+                    day.move_to_end(subject_hash)
+                    day[subject_hash] += 1
+                else:
+                    while len(day) >= self._max_buckets:
+                        day.popitem(last=False)
+                    day[subject_hash] = 1
+                new_count = day[subject_hash]
+                self._write_days(days)
+                return new_count
+            finally:
+                os.close(lock_fd)
+
+    def check_and_increment(self, day_key: str, subject_hash: str, limit: int) -> tuple[bool, int]:
+        if _DAY_KEY_RE.fullmatch(day_key) is None:
+            raise ValueError('invalid day_key')
+        if type(limit) is not int or limit < 0:
+            raise ValueError('limit must be a non-negative int')
+        with self._thread_lock:
+            lock_fd = self._open_lock_fd()
+            try:
+                fcntl.flock(lock_fd, fcntl.LOCK_EX)
+                days, corrupt = self._read_days()
+                if corrupt or days is None:
+                    _audit.warning('PUBLIC_QUOTA_STORE_CORRUPT mode=fail_closed_preserve')
+                    return False, limit
+                day = days.get(day_key)
+                if day is not None and subject_hash in day:
+                    day.move_to_end(subject_hash)
+                    current = day[subject_hash]
+                    if current >= limit:
+                        return False, current
+                    day[subject_hash] = current + 1
+                    self._write_days(days)
+                    return True, current + 1
+                if limit == 0:
+                    return False, 0
+                if day is None:
+                    day = OrderedDict()
+                    days[day_key] = day
+                while len(day) >= self._max_buckets:
+                    day.popitem(last=False)
+                day[subject_hash] = 1
+                self._write_days(days)
+                return True, 1
+            finally:
+                os.close(lock_fd)
+
+    def prune_other_days(self, current_day_key: str) -> int:
+        if _DAY_KEY_RE.fullmatch(current_day_key) is None:
+            return 0
+        with self._thread_lock:
+            if not self.path.exists():
+                return 0
+            lock_fd = self._open_lock_fd()
+            try:
+                fcntl.flock(lock_fd, fcntl.LOCK_EX)
+                days, corrupt = self._read_days()
+                if corrupt or days is None:
+                    return 0
+                removed = 0
+                for key in list(days.keys()):
+                    if key != current_day_key:
+                        removed += len(days.pop(key))
+                if removed:
+                    self._write_days(days)
+                return removed
+            finally:
+                os.close(lock_fd)
+
+    def bucket_count(self) -> int:
+        days, corrupt = self._read_days()
+        if corrupt or days is None:
+            return 0
+        return sum(len(day) for day in days.values())
+
+
+class FileSlidingWindowStore:
+    """Atomic cross-process sliding-window store serialized via ``fcntl.flock`` + ``os.replace``.
+
+    Fail-closed on corrupt/oversized/symlinked files without overwriting evidence.
+    """
+
+    def __init__(
+        self,
+        path: str | Path,
+        *,
+        max_buckets: int = DEFAULT_MAX_BUCKETS,
+        default_ttl: float = DAY_SECONDS,
+        max_events_per_bucket: int = DEFAULT_MAX_EVENTS_PER_BUCKET,
+    ) -> None:
+        if type(max_buckets) is not int or max_buckets < 1:
+            raise ValueError('max_buckets must be a positive int')
+        if default_ttl <= 0 or not math.isfinite(default_ttl):
+            raise ValueError('default_ttl must be a positive finite number')
+        if type(max_events_per_bucket) is not int or max_events_per_bucket < 1:
+            raise ValueError('max_events_per_bucket must be a positive int')
+        self.path = Path(path)
+        self._lock_path = self.path.with_name(self.path.name + '.lock')
+        self._max_buckets = max_buckets
+        self._max_ttl = float(default_ttl)
+        self._max_events_per_bucket = max_events_per_bucket
+        self._thread_lock = threading.Lock()
+
+    def _open_lock_fd(self) -> int:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        flags = os.O_CREAT | os.O_RDWR | getattr(os, 'O_NOFOLLOW', 0)
+        return os.open(self._lock_path, flags, 0o600)
+
+    def _read_buckets(self) -> tuple[OrderedDict[str, list[float]] | None, bool]:
+        raw, corrupt = _read_regular_bytes(self.path, max_bytes=MAX_WINDOW_STORE_BYTES)
+        if corrupt:
+            return None, True
+        if raw is None:
+            return OrderedDict(), False
+        try:
+            parsed = json.loads(
+                raw.decode('utf-8'),
+                object_pairs_hook=reject_duplicates(ValueError, 'duplicate window key'),
+            )
+            if (
+                type(parsed) is not dict
+                or set(parsed) != {'version', 'buckets'}
+                or parsed['version'] != SLIDING_WINDOW_STORE_VERSION
+                or type(parsed['buckets']) is not dict
+            ):
+                return None, True
+            out: OrderedDict[str, list[float]] = OrderedDict()
+            for key, items in parsed['buckets'].items():
+                if type(key) is not str or not key or type(items) is not list:
+                    return None, True
+                stamps: list[float] = []
+                for ts in items:
+                    if isinstance(ts, bool) or not isinstance(ts, (int, float)) or not math.isfinite(ts):
+                        return None, True
+                    stamps.append(float(ts))
+                if stamps:
+                    out[key] = stamps[-self._max_events_per_bucket:]
+            return out, False
+        except (ValueError, UnicodeError, RecursionError):
+            return None, True
+
+    def _write_buckets(self, buckets: OrderedDict[str, list[float]]) -> None:
+        payload = {
+            'version': SLIDING_WINDOW_STORE_VERSION,
+            'buckets': {k: v for k, v in buckets.items() if v},
+        }
+        _write_json_atomic(self.path, payload, max_bytes=MAX_WINDOW_STORE_BYTES)
+
+    @staticmethod
+    def _trim(stamps: list[float], cutoff: float) -> list[float]:
+        idx = bisect.bisect_right(stamps, cutoff)
+        return stamps[idx:] if idx else stamps
+
+    def _prune_map(self, buckets: OrderedDict[str, list[float]], now: float) -> int:
+        cutoff = now - self._max_ttl
+        removed = 0
+        for key in list(buckets.keys()):
+            trimmed = self._trim(buckets[key], cutoff)
+            if trimmed:
+                buckets[key] = trimmed
+            else:
+                del buckets[key]
+                removed += 1
+        return removed
+
+    def count_since(self, bucket_key: str, cutoff: float) -> int:
+        buckets, corrupt = self._read_buckets()
+        if corrupt or buckets is None:
+            _audit.warning('PUBLIC_WINDOW_STORE_CORRUPT mode=fail_closed')
+            return 10**9
+        stamps = buckets.get(bucket_key)
+        if not stamps:
+            return 0
+        idx = bisect.bisect_right(stamps, cutoff)
+        return len(stamps) - idx
+
+    def oldest_since(self, bucket_key: str, cutoff: float) -> float | None:
+        buckets, corrupt = self._read_buckets()
+        if corrupt or buckets is None:
+            return None
+        stamps = buckets.get(bucket_key)
+        if not stamps:
+            return None
+        idx = bisect.bisect_right(stamps, cutoff)
+        return stamps[idx] if idx < len(stamps) else None
+
+    def latest(self, bucket_key: str) -> float | None:
+        buckets, corrupt = self._read_buckets()
+        if corrupt or buckets is None:
+            return None
+        stamps = buckets.get(bucket_key)
+        return stamps[-1] if stamps else None
+
+    def record(self, bucket_key: str, timestamp: float, *, max_window: float) -> None:
+        with self._thread_lock:
+            lock_fd = self._open_lock_fd()
+            try:
+                fcntl.flock(lock_fd, fcntl.LOCK_EX)
+                buckets, corrupt = self._read_buckets()
+                if corrupt or buckets is None:
+                    _audit.warning('PUBLIC_WINDOW_STORE_CORRUPT mode=fail_closed_preserve')
+                    raise RuntimeError('public_window_store_corrupt')
+                if max_window > self._max_ttl and math.isfinite(max_window):
+                    self._max_ttl = float(max_window)
+                self._prune_map(buckets, timestamp)
+                stamps = buckets.get(bucket_key, [])
+                bisect.insort(stamps, float(timestamp))
+                if len(stamps) > self._max_events_per_bucket:
+                    stamps = stamps[-self._max_events_per_bucket:]
+                if bucket_key in buckets:
+                    buckets.move_to_end(bucket_key)
+                else:
+                    while len(buckets) >= self._max_buckets:
+                        buckets.popitem(last=False)
+                buckets[bucket_key] = stamps
+                self._write_buckets(buckets)
+            finally:
+                os.close(lock_fd)
+
+    def check_and_record(
+        self,
+        bucket_key: str,
+        timestamp: float,
+        *,
+        windows: tuple[tuple[float, int], ...],
+        cooldown_seconds: float = 0.0,
+        max_window: float | None = None,
+    ) -> SlidingWindowCheckResult:
+        if not math.isfinite(cooldown_seconds) or cooldown_seconds < 0:
+            raise ValueError('cooldown_seconds must be a non-negative finite number')
+        effective_max_window = float(cooldown_seconds) if max_window is None else float(max_window)
+        if not math.isfinite(effective_max_window) or effective_max_window < 0:
+            raise ValueError('max_window must be a non-negative finite number')
+        for window_seconds, limit in windows:
+            if not math.isfinite(window_seconds) or window_seconds <= 0:
+                raise ValueError('window_seconds must be a positive finite number')
+            if type(limit) is not int or limit < 0:
+                raise ValueError('window limit must be a non-negative int')
+            if window_seconds > effective_max_window:
+                effective_max_window = float(window_seconds)
+        if cooldown_seconds > effective_max_window:
+            effective_max_window = float(cooldown_seconds)
+
+        with self._thread_lock:
+            lock_fd = self._open_lock_fd()
+            try:
+                fcntl.flock(lock_fd, fcntl.LOCK_EX)
+                buckets, corrupt = self._read_buckets()
+                if corrupt or buckets is None:
+                    _audit.warning('PUBLIC_WINDOW_STORE_CORRUPT mode=fail_closed_preserve')
+                    return SlidingWindowCheckResult(
+                        allowed=False,
+                        cooldown_violated=bool(cooldown_seconds > 0),
+                        violated_window_seconds=(windows[0][0] if windows else None),
+                        retry_after_seconds=60,
+                    )
+                if effective_max_window > self._max_ttl and math.isfinite(effective_max_window):
+                    self._max_ttl = effective_max_window
+                self._prune_map(buckets, timestamp)
+                stamps = buckets.get(bucket_key)
+                if stamps and cooldown_seconds > 0:
+                    elapsed = max(0.0, timestamp - stamps[-1])
+                    if elapsed < cooldown_seconds:
+                        retry_after = max(1, int(math.ceil(cooldown_seconds - elapsed)))
+                        return SlidingWindowCheckResult(
+                            allowed=False,
+                            cooldown_violated=True,
+                            retry_after_seconds=retry_after,
+                        )
+                counts: list[int] = []
+                for window_seconds, limit in windows:
+                    if limit == 0:
+                        return SlidingWindowCheckResult(
+                            allowed=False,
+                            violated_window_seconds=window_seconds,
+                            retry_after_seconds=max(1, int(math.ceil(window_seconds))),
+                        )
+                    cutoff = timestamp - window_seconds
+                    if stamps:
+                        idx = bisect.bisect_right(stamps, cutoff)
+                        count = len(stamps) - idx
+                        oldest = stamps[idx] if idx < len(stamps) else None
+                    else:
+                        count = 0
+                        oldest = None
+                    if count >= limit:
+                        elapsed = 0.0 if oldest is None else max(0.0, timestamp - oldest)
+                        retry_after = max(1, int(math.ceil(window_seconds - elapsed)))
+                        return SlidingWindowCheckResult(
+                            allowed=False,
+                            violated_window_seconds=window_seconds,
+                            retry_after_seconds=retry_after,
+                        )
+                    counts.append(count)
+                updated = list(stamps) if stamps else []
+                bisect.insort(updated, float(timestamp))
+                if len(updated) > self._max_events_per_bucket:
+                    updated = updated[-self._max_events_per_bucket:]
+                if bucket_key in buckets:
+                    buckets.move_to_end(bucket_key)
+                else:
+                    while len(buckets) >= self._max_buckets:
+                        buckets.popitem(last=False)
+                buckets[bucket_key] = updated
+                self._write_buckets(buckets)
+                return SlidingWindowCheckResult(allowed=True, counts=tuple(c + 1 for c in counts))
+            finally:
+                os.close(lock_fd)
+
+    def prune_expired(self, now: float) -> int:
+        with self._thread_lock:
+            if not self.path.exists():
+                return 0
+            lock_fd = self._open_lock_fd()
+            try:
+                fcntl.flock(lock_fd, fcntl.LOCK_EX)
+                buckets, corrupt = self._read_buckets()
+                if corrupt or buckets is None:
+                    return 0
+                removed = self._prune_map(buckets, now)
+                if removed:
+                    self._write_buckets(buckets)
+                return removed
+            finally:
+                os.close(lock_fd)
+
+    def bucket_count(self) -> int:
+        buckets, corrupt = self._read_buckets()
+        if corrupt or buckets is None:
+            return 0
+        return len(buckets)
+
+
+def _resolve_shared_state_dir(
+    env: Mapping[str, str],
+    *,
+    live_process: bool,
+    cost_ledger_path: str | Path | None,
+) -> Path | None:
+    explicit = env.get('CJ_PUBLIC_LAUNCH_STATE_DIR')
+    if type(explicit) is str and explicit.strip():
+        return Path(explicit.strip())
+    if not live_process:
+        return None
+    raw_procs = env.get('CJ_API_PROCESSES', '1')
+    try:
+        processes = int(str(raw_procs).strip())
+    except ValueError:
+        processes = 1
+    wants_shared = (
+        env.get('CJ_DEPLOY_TARGET') == 'hk-beta'
+        or processes > 1
+        or (cost_ledger_path is not None and Path(cost_ledger_path) == DEFAULT_COST_LEDGER_PATH)
+    )
+    if not wants_shared:
+        return None
+    parent = DEFAULT_SHARED_STATE_DIR.parent
+    if parent.is_dir() and os.access(parent, os.W_OK | os.X_OK):
+        return DEFAULT_SHARED_STATE_DIR
+    return FALLBACK_SHARED_STATE_DIR
+
+
 def extract_client_ip(headers: Mapping[str, Any] | list[tuple[bytes, bytes]], client_host: str | None = None) -> str:
     """Extract a canonical client IP without trusting attacker-spoofed multi-hop headers.
 
@@ -512,18 +1021,60 @@ class PublicLaunchGuardRuntime:
         env: Mapping[str, str] | None = None,
         cost_ledger_path: str | Path | None = None,
         cost_store: CostLedgerStore | None = None,
+        shared_state_dir: str | Path | None = None,
+        daily_store: DailyQuotaStore | None = None,
+        rpm_store: SlidingWindowStore | None = None,
+        ip_store: SlidingWindowStore | None = None,
+        email_store: SlidingWindowStore | None = None,
         day_timezone: str = DEFAULT_DAY_TIMEZONE,
-        clock: Callable[[], float] = time.monotonic,
+        clock: Callable[[], float] | None = None,
         wall_clock: Callable[[], datetime] | None = None,
         on_alert: Callable[[CostAlertEvent], None] | None = None,
         hash_salt: str = '',
     ) -> None:
         self._env = env
         self._day_timezone = day_timezone
-        self._clock = clock
         self._wall_clock = wall_clock
         self._on_alert = on_alert
         self._hash_salt = hash_salt
+        source = os.environ if env is None else env
+        resolved_state_dir: Path | None = (
+            Path(shared_state_dir)
+            if shared_state_dir is not None
+            else _resolve_shared_state_dir(source, live_process=(env is None), cost_ledger_path=cost_ledger_path)
+        )
+        self.shared_state_dir = resolved_state_dir
+        if resolved_state_dir is not None:
+            self._daily_store: DailyQuotaStore | None = (
+                daily_store if daily_store is not None else FileDailyQuotaStore(resolved_state_dir / 'free-daily-quota.json')
+            )
+            self._rpm_store: SlidingWindowStore | None = (
+                rpm_store
+                if rpm_store is not None
+                else FileSlidingWindowStore(resolved_state_dir / 'free-rpm.json', default_ttl=MINUTE_SECONDS)
+            )
+            self._ip_store: SlidingWindowStore | None = (
+                ip_store
+                if ip_store is not None
+                else FileSlidingWindowStore(resolved_state_dir / 'signup-ip.json', default_ttl=DAY_SECONDS)
+            )
+            self._email_store: SlidingWindowStore | None = (
+                email_store
+                if email_store is not None
+                else FileSlidingWindowStore(resolved_state_dir / 'signup-email.json', default_ttl=DAY_SECONDS)
+            )
+        else:
+            self._daily_store = daily_store
+            self._rpm_store = rpm_store
+            self._ip_store = ip_store
+            self._email_store = email_store
+        # Shared cross-process sliding windows need a cross-process epoch clock (time.time) unless injected.
+        if clock is not None:
+            self._clock = clock
+        elif any(s is not None for s in (self._rpm_store, self._ip_store, self._email_store)):
+            self._clock = time.time
+        else:
+            self._clock = time.monotonic
         if cost_store is not None:
             self.cost_store: CostLedgerStore = cost_store
         elif cost_ledger_path is not None:
@@ -556,6 +1107,8 @@ class PublicLaunchGuardRuntime:
                     'day_timezone': self._day_timezone,
                     'clock': self._clock,
                     'hash_salt': self._hash_salt,
+                    'daily_store': self._daily_store,
+                    'rpm_store': self._rpm_store,
                 }
                 cost_kwargs: dict[str, Any] = {
                     'day_timezone': self._day_timezone,
@@ -566,7 +1119,11 @@ class PublicLaunchGuardRuntime:
                     quota_kwargs['wall_clock'] = self._wall_clock
                     cost_kwargs['wall_clock'] = self._wall_clock
                 self._reg_guard = RegistrationAbuseGuard.from_env(
-                    source, clock=self._clock, hash_salt=self._hash_salt,
+                    source,
+                    ip_store=self._ip_store,
+                    email_store=self._email_store,
+                    clock=self._clock,
+                    hash_salt=self._hash_salt,
                 )
                 self._quota_guard = FreeTierQuotaGuard.from_env(source, **quota_kwargs)
                 self._cost_breaker = GlobalDailyCostBreaker.from_env(source, **cost_kwargs)

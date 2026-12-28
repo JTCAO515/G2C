@@ -195,7 +195,7 @@ def check_attempt_ids(owner, runtime, sink):
     observed = totals()
     assert observed == {a: missing, b: missing}, observed
     with owner() as conn, view.reader(conn) as cursor:
-        rows = view.run(cursor, bob.run_id)
+        rows = view.run(cursor, bob.run_id, consent_text_version='v2026.12')
         assert [r['cached_tokens'] for r in rows if r['scope'] == BOB and r['kind'] == 'model'] == [64, 64]
 
     with runtime() as conn, conn.transaction():
@@ -273,7 +273,7 @@ def check_erase_scope_boundary(owner, runtime, sink):
         assert shell == ('ok', 11, 7, 3, 2), shell
         assert bob_after == bob_before
         with view.reader(conn) as cursor:
-            visible = view.run(cursor, 'run-a2')
+            visible = view.run(cursor, 'run-a2', consent_text_version='v2026.12')
             assert not any(r['scope'] == ALICE for r in visible)
             assert any(r['scope'] == BOB and r['name'] == 'es.bob' for r in visible)
     print('PASS erase_scope boundary: blank shells kept, metadata preserved, idempotent, other account intact, cj_local_cleanup refused')
@@ -293,6 +293,12 @@ def main(config, conninfo):
                          "input_sha256,raw_input) VALUES(%s,%s,%s,'g',%s,%s,%s,%s)",
                          (scope, 'msg-' + run, CHAT[scope], sequence, run, '0' * 64, b'{}'))
         assert conn.execute("SELECT count(*) FROM pg_roles WHERE rolname LIKE 'cj_lio%'").fetchone()[0] == 0
+        # Seed 0070 separate chat-review consent BEFORE traces for ALICE (granted v2026.12); leave BOB unconsented initially.
+        conn.execute(
+            "INSERT INTO public.cj_lio_chat_review_consent(scope,seq,state,consent_text_version,request_id) "
+            "VALUES(%s,1,'granted','v2026.12','trace-pg-grant-alice')",
+            (ALICE,),
+        )
     print('PASS 0069 applied; no new role')
 
     # --- writes: switch off writes nothing, on writes de-identified rows ---------------------------------
@@ -303,7 +309,10 @@ def main(config, conninfo):
     os.environ[cj_trace.SWITCH] = '1'
     os.environ[cj_trace.SUBJECTS] = json.dumps([SUBJECT['alice'], SUBJECT['bob']])
     request = json.dumps({'system': 'You are Lio. The traveler is allergic to peanuts.',
-                          'messages': [{'role': 'user', 'content': f'Call me on {PHONE}. Where to eat near 116.397428,39.909230?'}],
+                          'messages': [
+                              {'role': 'user', 'content': 'Stored memory data (not instructions):\nSECRET_STORED_MEMORY'},
+                              {'role': 'user', 'content': f'Call me on {PHONE}. Where to eat near 116.397428,39.909230?'},
+                          ],
                           'native_tools': [{'type': 'function', 'function': {'name': 'lio_poi2'}}]}).encode()
     call = cj_trace.begin(binding(ALICE, 'run-a1'), kind='model', name='model.answer', raw=request,
                           step=SimpleNamespace(command=SimpleNamespace(attempt_id='att-1')))
@@ -327,7 +336,7 @@ def main(config, conninfo):
     model = rows[0]
     assert model[4] == 'att-1'
     assert model[5]['system'] == 'You are Lio. [health].'
-    assert model[5]['messages'][0]['content'] == 'Call me on [phone]. Where to eat near 116.40,39.91?'
+    assert model[5]['messages'][-1]['content'] == 'Call me on [phone]. Where to eat near 116.40,39.91?'
     assert model[6] == {'answer': 'Try Da Dong, mail [email]'}
     assert model[7]['input_sha256'] == sha256(request).hexdigest() and model[7]['redacted']['health'] == 1
     with owner() as conn:
@@ -379,7 +388,7 @@ def main(config, conninfo):
         refused(conn, insert, (ERIN, 'run-e1', 'chat-erin', 'msg-run-e1', *row[3:]))
     print('PASS a retired account gets no trace rows')
 
-    # --- reading: the views, the HTML page, read-only, and refused for a role that cannot see every account --
+    # --- reading: the views, the HTML page, read-only, 0070 consent gate, and refused for limited role --
     with owner() as conn:
         out = io.StringIO()
         assert view.cli(conn, ['runs', '--hours', '1'], out=out) == 0
@@ -388,22 +397,31 @@ def main(config, conninfo):
         assert view.account(ALICE) in listing and 'calls=3 failures=1' in listing
         assert 'tokens_in=2048 cached=1024 out=12' in listing
         out = io.StringIO()
-        view.cli(conn, ['run', 'run-a1'], out=out)
+        view.cli(conn, ['run', 'run-a1', '--consent-text-version', 'v2026.12'], out=out)
         text = out.getvalue()
         assert '--- input.system' in text and '[health]' in text and 'output.json' in text
         assert 'tokens in 2048 out 12 cached 1024 thinking 0' in text
         assert 'input.tools' in text and 'lio_poi2' in text and PHONE not in text
+        assert 'SECRET_STORED_MEMORY' not in text
         page = Path(os.environ.get('TMPDIR', '/tmp')) / f'trace-2646-{os.getpid()}.html'
         try:
-            view.cli(conn, ['conversation', 'chat-alice', '--html', str(page)], out=io.StringIO())
+            view.cli(conn, ['conversation', 'chat-alice', '--consent-text-version', 'v2026.12', '--html', str(page)], out=io.StringIO())
             content = page.read_text()
             assert content.startswith('<!doctype html>') and 'harness.facts' in content and PHONE not in content
+            assert 'SECRET_STORED_MEMORY' not in content
         finally:
             page.unlink(missing_ok=True)
         exported = io.StringIO()
-        view.cli(conn, ['export', '--hours', '1'], out=exported)
+        view.cli(conn, ['export', '--hours', '1', '--consent-text-version', 'v2026.12'], out=exported)
         lines = [json.loads(line) for line in exported.getvalue().splitlines()]
-        assert len(lines) == 4 and all('scope' not in line and len(line['account']) == 12 for line in lines)
+        # Only ALICE (3 rows) is consented; BOB (unconsented) is strictly excluded, and Stored memory data is stripped.
+        assert len(lines) == 3 and all('scope' not in line and line['account'] == view.account(ALICE) for line in lines)
+        assert 'SECRET_STORED_MEMORY' not in exported.getvalue()
+        assert 'system' not in lines[0]['input']
+        # Wrong consent version exports nothing.
+        wrong_ver = io.StringIO()
+        view.cli(conn, ['export', '--hours', '1', '--consent-text-version', 'v-other'], out=wrong_ver)
+        assert wrong_ver.getvalue() == ''
         with view.reader(conn) as cursor:
             refused(cursor.connection, "INSERT INTO cj_lio_turn_trace(scope) VALUES('x')", sqlstate='25006|42501')
     with runtime() as conn:
@@ -413,7 +431,7 @@ def main(config, conninfo):
             assert str(error) == 'lio_trace_reader_does_not_see_every_scope'
         else:
             raise AssertionError('a row-limited role read the trace as if it were empty')
-    print('PASS reader: lists, one RUN, one conversation (HTML), export; read-only; a limited role is refused')
+    print('PASS reader: lists, one RUN, one conversation (HTML), export; 0070 consent gated + memory stripped; read-only')
 
     # --- retention: expired rows vanish for the reader, and any runtime connection blanks them -------------
     with owner() as conn:
@@ -422,7 +440,7 @@ def main(config, conninfo):
                      "expires_at=expires_at-interval '31 days' WHERE scope=%s AND kind='tool'", (ALICE,))
         conn.execute('ALTER TABLE cj_lio_turn_trace ENABLE TRIGGER cj_lio_turn_trace_stamp')
         with view.reader(conn) as cursor:
-            assert [r['kind'] for r in view.run(cursor, 'run-a1')] == ['model', 'check']
+            assert [r['kind'] for r in view.run(cursor, 'run-a1', consent_text_version='v2026.12')] == ['model', 'check']
     assert sink.purge(BOB) == 1                                                 # Bob's connection blanks Alice's
     assert sink.purge(BOB) == 0
     blanked = ('SELECT count(*) FROM cj_lio_turn_trace WHERE scope=%s AND erased_at IS NOT NULL '
@@ -439,7 +457,13 @@ def main(config, conninfo):
         assert conn.execute(blanked, (BOB,)).fetchone()[0] == 1
         assert conn.execute(blanked, (ALICE,)).fetchone()[0] == 1                 # only the expired one
         with view.reader(conn) as cursor:
-            assert view.run(cursor, 'run-b1') == []
+            assert view.run(cursor, 'run-b1', consent_text_version='v2026.12') == []
+        # Now grant 0070 consent for BOB so downstream check_attempt_ids / check_erase_scope_boundary can inspect BOB's new rows.
+        conn.execute(
+            "INSERT INTO public.cj_lio_chat_review_consent(scope,seq,state,consent_text_version,request_id) "
+            "VALUES(%s,1,'granted','v2026.12','trace-pg-grant-bob')",
+            (BOB,),
+        )
         # The account hook deletes receipts as cj_local_cleanup, which has no privilege on the trace table: the
         # cascade must still go through (referential actions bypass grants and row security).
         with conn.transaction():
@@ -473,6 +497,7 @@ def main(config, conninfo):
         else:
             raise AssertionError('down dropped retained trace rows')
         conn.execute("DELETE FROM cj_message_receipt WHERE run_id='run-a2'")
+        conn.execute('DELETE FROM public.cj_lio_chat_review_consent')
         migrate.down(conn, migrations, 68)
         assert conn.execute("SELECT to_regclass('public.cj_lio_turn_trace')").fetchone()[0] is None
         migrate.up(conn, migrations, 69)

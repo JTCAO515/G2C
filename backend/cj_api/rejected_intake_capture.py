@@ -17,14 +17,40 @@ from cj_usage.core import checked_clock_value
 from cj_usage.metered_exit import BudgetUnknown
 from .runtime_private import private_directory,read_private
 
-TTL_SECONDS=7*86400
+SUMMARY_TTL_SECONDS=86400
+LEGACY_PLAINTEXT_TTL_SECONDS=7*86400
+TTL_SECONDS=SUMMARY_TTL_SECONDS
 MAX_OUTPUT_BYTES=48000
 MAX_ARTIFACT_BYTES=65536
 REGISTRATION='model.lio_intake.9'
 OPERATION_KEY='model.lio_intake.0'
+SUMMARY_VERSION='G2C-rejected-intake.2'
+LEGACY_RAW_VERSION='G2C-rejected-intake.1'
+SUMMARY_REDACTION='zero-pii-summary.1'
+MODES=('zero_pii_summary','raw_verified')
+_SAFE_KEY_RE=re.compile(r'^[A-Za-z0-9_.-]{1,64}$')
 _current=ContextVar('rejected_intake_current',default=None)
 _sink=ContextVar('rejected_intake_sink',default=None)
 _LIFETIME_FACTORY=object()
+
+
+def build_zero_pii_summary(raw: bytes) -> dict:
+    """Extract strictly non-PII structural diagnostic metadata from rejected model bytes.
+
+    Never stores prose, field values, user quotes, emails, phones, or raw UTF-8 strings.
+    """
+    text = raw.decode('utf-8')
+    line_count = text.count('\n') + (1 if text else 0)
+    try:
+        parsed = json.loads(text)
+    except (ValueError, RecursionError):
+        return dict(json_valid=False, top_level_type='invalid', top_level_keys=[], line_count=line_count)
+    if type(parsed) is dict:
+        safe_keys = sorted(k for k in parsed.keys() if type(k) is str and _SAFE_KEY_RE.fullmatch(k) is not None)[:32]
+        return dict(json_valid=True, top_level_type='object', top_level_keys=safe_keys, line_count=line_count)
+    if type(parsed) is list:
+        return dict(json_valid=True, top_level_type='array', top_level_keys=[], line_count=line_count)
+    return dict(json_valid=True, top_level_type=type(parsed).__name__, top_level_keys=[], line_count=line_count)
 
 
 class CaptureUnavailable(BudgetUnknown,ValueError):
@@ -42,9 +68,13 @@ class CaptureReceipt:
 
 
 class RejectedIntakeSink:
-    def __init__(self,directory,*,clock=time.time):
-        self.directory=Path(directory);self.clock=clock;self.next_prune=0
+    def __init__(self,directory,*,clock=time.time,mode='zero_pii_summary'):
+        if mode not in MODES:raise CaptureUnavailable('invalid rejected intake sink mode')
+        self.directory=Path(directory);self.clock=clock;self.mode=mode;self.next_prune=0
         with private_directory(self.directory,CaptureUnavailable('private rejection directory required')):pass
+
+    def _ttl_for_mode(self):
+        return LEGACY_PLAINTEXT_TTL_SECONDS if self.mode=='raw_verified' else SUMMARY_TTL_SECONDS
 
     def remove(self,reference):
         if re.fullmatch(r'[0-9a-f]{64}',reference)is None:raise CaptureUnavailable('private reference required')
@@ -55,27 +85,59 @@ class RejectedIntakeSink:
         try:
             data=json.loads(read_private(name,MAX_ARTIFACT_BYTES,directory_fd=fd),
                 object_pairs_hook=reject_duplicates(CaptureUnavailable,'duplicate rejection field'))
-            fields={'version','reference','registration_id','operation_key','scope_sha256','message_id','run_id',
-                'attempt_id','operation_id','input_sha256','output_sha256','output_bytes','result_utf8','receipt','code',
-                'memory','kernel_sha256','captured_at','expires_at'}
-            strings=fields-{'output_bytes','receipt','memory'}
-            if type(data)is not dict or data.keys()!=fields or any(type(data[key])is not str for key in strings):
+            if type(data)is not dict or type(data.get('version'))is not str:
                 raise CaptureUnavailable('typed rejection fields required')
-            if type(data['output_bytes'])is not int or not 0<=data['output_bytes']<=MAX_OUTPUT_BYTES or type(data['receipt'])is not dict:
-                raise CaptureUnavailable('typed rejection count/receipt required')
-            memory=data['memory']
-            if memory is not None and(type(memory)is not dict or memory.keys()!={'epoch','payload_sha256'}or
-                    type(memory['epoch'])is not int or memory['epoch']<0 or type(memory['payload_sha256'])is not str):
-                raise CaptureUnavailable('typed rejection Memory association required')
-            if data['version']!='G2C-rejected-intake.1'or data['reference']+'.json'!=name:
-                raise CaptureUnavailable('original rejection artifact differs')
-            raw=data['result_utf8'].encode('utf-8')
-            if len(raw)!=data['output_bytes']or sha256(raw).hexdigest()!=data['output_sha256']:
-                raise CaptureUnavailable('original rejection bytes differ')
-            created=datetime.fromisoformat(data['captured_at']);end=datetime.fromisoformat(data['expires_at'])
-            if created.tzinfo is None or end.tzinfo is None or(end-created).total_seconds()!=TTL_SECONDS:
-                raise CaptureUnavailable('original bounded rejection retention required')
-            return data,end.timestamp()
+            version=data['version']
+            if version==SUMMARY_VERSION:
+                fields={'version','redaction','reference','registration_id','operation_key','scope_sha256',
+                    'message_id','run_id','attempt_id','operation_id','input_sha256','output_sha256',
+                    'output_bytes','diagnostic_summary','receipt','code','memory','kernel_sha256',
+                    'captured_at','expires_at'}
+                strings=fields-{'output_bytes','diagnostic_summary','receipt','memory'}
+                if data.keys()!=fields or any(type(data[key])is not str for key in strings):
+                    raise CaptureUnavailable('typed rejection fields required')
+                if data['redaction']!=SUMMARY_REDACTION or data['reference']+'.json'!=name:
+                    raise CaptureUnavailable('original rejection artifact differs')
+                if type(data['output_bytes'])is not int or not 0<=data['output_bytes']<=MAX_OUTPUT_BYTES or type(data['receipt'])is not dict:
+                    raise CaptureUnavailable('typed rejection count/receipt required')
+                summary=data['diagnostic_summary']
+                if (type(summary)is not dict or summary.keys()!={'json_valid','top_level_type','top_level_keys','line_count'}
+                        or type(summary['json_valid'])is not bool or type(summary['top_level_type'])is not str
+                        or type(summary['top_level_keys'])is not list
+                        or any(type(k)is not str or _SAFE_KEY_RE.fullmatch(k)is None for k in summary['top_level_keys'])
+                        or type(summary['line_count'])is not int or summary['line_count']<0):
+                    raise CaptureUnavailable('typed rejection summary required')
+                memory=data['memory']
+                if memory is not None and(type(memory)is not dict or memory.keys()!={'epoch','payload_sha256'}or
+                        type(memory['epoch'])is not int or memory['epoch']<0 or type(memory['payload_sha256'])is not str):
+                    raise CaptureUnavailable('typed rejection Memory association required')
+                created=datetime.fromisoformat(data['captured_at']);end=datetime.fromisoformat(data['expires_at'])
+                if created.tzinfo is None or end.tzinfo is None or not 0<(end-created).total_seconds()<=SUMMARY_TTL_SECONDS:
+                    raise CaptureUnavailable('original bounded rejection retention required')
+                return data,end.timestamp()
+            if version==LEGACY_RAW_VERSION:
+                fields={'version','reference','registration_id','operation_key','scope_sha256','message_id','run_id',
+                    'attempt_id','operation_id','input_sha256','output_sha256','output_bytes','result_utf8','receipt','code',
+                    'memory','kernel_sha256','captured_at','expires_at'}
+                strings=fields-{'output_bytes','receipt','memory'}
+                if data.keys()!=fields or any(type(data[key])is not str for key in strings):
+                    raise CaptureUnavailable('typed rejection fields required')
+                if type(data['output_bytes'])is not int or not 0<=data['output_bytes']<=MAX_OUTPUT_BYTES or type(data['receipt'])is not dict:
+                    raise CaptureUnavailable('typed rejection count/receipt required')
+                memory=data['memory']
+                if memory is not None and(type(memory)is not dict or memory.keys()!={'epoch','payload_sha256'}or
+                        type(memory['epoch'])is not int or memory['epoch']<0 or type(memory['payload_sha256'])is not str):
+                    raise CaptureUnavailable('typed rejection Memory association required')
+                if data['reference']+'.json'!=name:
+                    raise CaptureUnavailable('original rejection artifact differs')
+                raw=data['result_utf8'].encode('utf-8')
+                if len(raw)!=data['output_bytes']or sha256(raw).hexdigest()!=data['output_sha256']:
+                    raise CaptureUnavailable('original rejection bytes differ')
+                created=datetime.fromisoformat(data['captured_at']);end=datetime.fromisoformat(data['expires_at'])
+                if created.tzinfo is None or end.tzinfo is None or(end-created).total_seconds()!=LEGACY_PLAINTEXT_TTL_SECONDS:
+                    raise CaptureUnavailable('original bounded rejection retention required')
+                return data,end.timestamp()
+            raise CaptureUnavailable('original rejection artifact differs')
         except (KeyError,TypeError,ValueError,UnicodeError)as error:
             raise CaptureUnavailable('original rejection artifact invalid')from error
 
@@ -84,13 +146,68 @@ class RejectedIntakeSink:
         if re.fullmatch(r'[0-9a-f]{64}',reference)is None:raise CaptureUnavailable('private reference required')
         with private_directory(self.directory,CaptureUnavailable('private rejection directory required'))as fd:
             data,expires=self._load(fd,reference+'.json')
+        if self.mode!='raw_verified' and data.get('version')==LEGACY_RAW_VERSION:
+            raise CaptureUnavailable('legacy plaintext rejected intake refused')
         if checked_clock_value(self.clock())>=expires:raise CaptureUnavailable('rejected output retention expired')
         return data
+
+    def purge_scope(self,scope_or_sha256: str) -> int:
+        """Immediately unlink all rejected-intake files belonging to a scope (for account erasure)."""
+        if type(scope_or_sha256)is not str or not scope_or_sha256:
+            raise CaptureUnavailable('scope identifier required')
+        target_sha = (scope_or_sha256 if re.fullmatch(r'[0-9a-f]{64}', scope_or_sha256)
+                      else sha256(scope_or_sha256.encode('utf-8')).hexdigest())
+        removed = 0
+        with private_directory(self.directory,CaptureUnavailable('private rejection directory required'))as fd:
+            for name in os.listdir(fd):
+                if re.fullmatch(r'[0-9a-f]{64}\.json', name) is None:
+                    continue
+                try:
+                    info = os.stat(name, dir_fd=fd, follow_symlinks=False)
+                except FileNotFoundError:
+                    continue
+                if not (stat.S_ISREG(info.st_mode) and info.st_uid == os.getuid()):
+                    continue
+                try:
+                    raw = read_private(name, MAX_ARTIFACT_BYTES, directory_fd=fd)
+                    doc = json.loads(raw)
+                except (OSError, ValueError, CaptureUnavailable):
+                    continue
+                if isinstance(doc, dict) and doc.get('scope_sha256') == target_sha:
+                    try:
+                        os.unlink(name, dir_fd=fd)
+                        removed += 1
+                    except FileNotFoundError:
+                        pass
+            os.fsync(fd)
+        return removed
+
+    def purge_all(self) -> int:
+        """Immediately unlink every owned rejected-intake artifact and partial temp file."""
+        removed = 0
+        with private_directory(self.directory,CaptureUnavailable('private rejection directory required'))as fd:
+            for name in os.listdir(fd):
+                try:
+                    info = os.stat(name, dir_fd=fd, follow_symlinks=False)
+                except FileNotFoundError:
+                    continue
+                owned = stat.S_ISREG(info.st_mode) and info.st_uid == os.getuid()
+                partial = re.fullmatch(r'\.[0-9a-f]{64}\.[0-9a-f]{32}\.tmp', name) is not None
+                final = re.fullmatch(r'[0-9a-f]{64}\.json', name) is not None
+                if owned and (partial or final):
+                    try:
+                        os.unlink(name, dir_fd=fd)
+                        removed += 1
+                    except FileNotFoundError:
+                        pass
+            os.fsync(fd)
+        return removed
 
     def prune(self):
         now=checked_clock_value(self.clock())
         if now<self.next_prune:return
         next_prune=now+60
+        ttl=self._ttl_for_mode()
         with private_directory(self.directory,CaptureUnavailable('private rejection directory required'))as fd:
             for name in os.listdir(fd):
                 try:info=os.stat(name,dir_fd=fd,follow_symlinks=False)
@@ -101,10 +218,18 @@ class RejectedIntakeSink:
                 if partial and owned:
                     expiry=info.st_mtime+60
                 elif final and owned:
-                    try:_,expiry=self._load(fd,name)
+                    try:data,expiry=self._load(fd,name)
                     except (OSError,ValueError,CaptureUnavailable):
                         logging.getLogger('cj_usage.audit').warning('REJECTED_INTAKE_ARTIFACT_INVALID name_sha256=%s',sha256(name.encode()).hexdigest())
-                        expiry=info.st_mtime+TTL_SECONDS
+                        expiry=info.st_mtime+ttl
+                    else:
+                        if self.mode!='raw_verified' and data.get('version')==LEGACY_RAW_VERSION:
+                            # #A01 P1-12(c): immediately purge legacy 7-day plaintext files on prune.
+                            logging.getLogger('cj_usage.audit').warning(
+                                'REJECTED_INTAKE_LEGACY_PLAINTEXT_PURGED name_sha256=%s',
+                                sha256(name.encode()).hexdigest(),
+                            )
+                            expiry=now
                 else:
                     logging.getLogger('cj_usage.audit').warning('REJECTED_INTAKE_UNKNOWN_ENTRY name_sha256=%s',sha256(name.encode()).hexdigest())
                     continue
@@ -115,17 +240,29 @@ class RejectedIntakeSink:
         self.next_prune=next_prune
 
     def persist(self,operation,raw,metadata,memory,code,check):
-        self.prune();now=checked_clock_value(self.clock());expires=datetime.fromtimestamp(now+TTL_SECONDS,timezone.utc).isoformat()
+        self.prune();now=checked_clock_value(self.clock())
+        ttl=self._ttl_for_mode()
+        expires=datetime.fromtimestamp(now+ttl,timezone.utc).isoformat()
         ref=sha256(canonical([operation.binding.scope,operation.binding.run_id,
             operation.operation_key,operation.command.attempt_id])).hexdigest()
-        value=dict(version='G2C-rejected-intake.1',reference=ref,registration_id=REGISTRATION,
-            operation_key=OPERATION_KEY,scope_sha256=sha256(operation.binding.scope.encode()).hexdigest(),
-            message_id=operation.binding.message_id,run_id=operation.binding.run_id,
-            attempt_id=operation.command.attempt_id,operation_id=operation.command.operation_id,
-            input_sha256=operation.command.input_digest,output_sha256=sha256(raw).hexdigest(),
-            output_bytes=len(raw),result_utf8=raw.decode('utf-8'),receipt=dict(metadata),code=code,
-            memory=memory,kernel_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
-            captured_at=datetime.fromtimestamp(now,timezone.utc).isoformat(),expires_at=expires)
+        if self.mode=='raw_verified':
+            value=dict(version=LEGACY_RAW_VERSION,reference=ref,registration_id=REGISTRATION,
+                operation_key=OPERATION_KEY,scope_sha256=sha256(operation.binding.scope.encode()).hexdigest(),
+                message_id=operation.binding.message_id,run_id=operation.binding.run_id,
+                attempt_id=operation.command.attempt_id,operation_id=operation.command.operation_id,
+                input_sha256=operation.command.input_digest,output_sha256=sha256(raw).hexdigest(),
+                output_bytes=len(raw),result_utf8=raw.decode('utf-8'),receipt=dict(metadata),code=code,
+                memory=memory,kernel_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+                captured_at=datetime.fromtimestamp(now,timezone.utc).isoformat(),expires_at=expires)
+        else:
+            value=dict(version=SUMMARY_VERSION,redaction=SUMMARY_REDACTION,reference=ref,registration_id=REGISTRATION,
+                operation_key=OPERATION_KEY,scope_sha256=sha256(operation.binding.scope.encode()).hexdigest(),
+                message_id=operation.binding.message_id,run_id=operation.binding.run_id,
+                attempt_id=operation.command.attempt_id,operation_id=operation.command.operation_id,
+                input_sha256=operation.command.input_digest,output_sha256=sha256(raw).hexdigest(),
+                output_bytes=len(raw),diagnostic_summary=build_zero_pii_summary(raw),receipt=dict(metadata),code=code,
+                memory=memory,kernel_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
+                captured_at=datetime.fromtimestamp(now,timezone.utc).isoformat(),expires_at=expires)
         encoded=canonical(value)
         if len(encoded)>MAX_ARTIFACT_BYTES:raise CaptureUnavailable('rejection artifact bound exceeded')
         with private_directory(self.directory,CaptureUnavailable('private rejection directory required'))as fd:
@@ -295,11 +432,22 @@ def observe_stream(operation,stream,metadata,lifetime,memory=None):
 
 def main():
     import argparse
-    parser=argparse.ArgumentParser(description='Prune only expired private rejected outputs; no provider/database access.')
-    parser.add_argument('--prune',type=Path,required=True)
+    parser=argparse.ArgumentParser(description='Prune/purge private rejected outputs; no provider/database access.')
+    group=parser.add_mutually_exclusive_group(required=True)
+    group.add_argument('--prune',type=Path)
+    group.add_argument('--purge-all',type=Path)
+    group.add_argument('--purge-scope',nargs=2,metavar=('DIR','SCOPE_OR_SHA256'))
     args=parser.parse_args()
-    RejectedIntakeSink(args.prune).prune()
-    print('REJECTED_INTAKE_PRUNE_COMPLETE')
+    if args.prune is not None:
+        RejectedIntakeSink(args.prune).prune()
+        print('REJECTED_INTAKE_PRUNE_COMPLETE')
+    elif args.purge_all is not None:
+        removed=RejectedIntakeSink(args.purge_all).purge_all()
+        print(f'REJECTED_INTAKE_PURGE_ALL_COMPLETE removed={removed}')
+    else:
+        directory,scope=args.purge_scope
+        removed=RejectedIntakeSink(Path(directory)).purge_scope(scope)
+        print(f'REJECTED_INTAKE_PURGE_SCOPE_COMPLETE removed={removed}')
 
 
 if __name__=='__main__':main()

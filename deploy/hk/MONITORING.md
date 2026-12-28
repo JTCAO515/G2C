@@ -27,7 +27,7 @@ A job may run at any hour before authorization expires under the
 [JT timing decision](https://github.com/JTCAO515/G2C/issues/495#issuecomment-7042305501).
 It checks expiry at actual start and immediately before each GET. Crossing
 expiry preserves completed metadata and skips the remaining GET. The hard
-expiry is 2027-01-01 00:00 Beijing. If M4 ends sooner, B disables the variable
+expiry is 2027-05-01 00:00 Beijing. If M4 ends sooner, B disables the variable
 immediately. GitHub may delay or drop scheduled jobs, so the cadence provides
 no availability SLA.
 

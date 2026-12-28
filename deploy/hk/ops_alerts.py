@@ -41,6 +41,13 @@ CONFIG = os.path.join(OPS, 'alert.env')
 HEARTBEAT = os.path.join(OPS, 'backup-heartbeat.json')
 STATE = os.path.join(OPS, 'alert-state.json')
 CHECK_LOG = os.path.join(OPS, 'check-log.jsonl')
+DEADLINES_PATH = os.path.join(ROOT, 'backend', 'usage', 'cj_usage', 'authorization_deadlines.json')
+ADOPTION_PATH = os.path.join(ROOT, 'control', 'adoption.json')
+OSS_USAGE_PATH = os.path.join(ROOT, 'control', 'oss-quota', 'usage.json')
+OSS_AUTHORITY_PATH = os.path.join(ROOT, 'authorizations', 'oss.json')
+OSS_GIB = 1024 * 1024 * 1024
+OSS_RECOVERY_RESERVED_REQUESTS = 8
+OSS_RECOVERY_RESERVED_BYTES = 130 * 1024 * 1024
 CHECK_LOG_MAX_BYTES = 1024 * 1024
 CONTAINERS = (('api', 'g2c-beta-api-1'), ('worker', 'g2c-beta-worker-1'))
 CONTAINER_CONSECUTIVE = 2
@@ -50,7 +57,7 @@ HOST = 'api-beta'
 FORMATS = ('text', 'wecom', 'feishu', 'dingtalk')
 DEFAULTS = dict(ALERT_CHANNEL='none', ALERT_WEBHOOK_URL='', ALERT_WEBHOOK_FORMAT='text',
                 ALERT_BACKUP_MAX_HOURS='27', ALERT_DISK_PERCENT='85', ALERT_DISK_PATHS='/',
-                ALERT_REMIND_HOURS='6')
+                ALERT_REMIND_HOURS='6', ALERT_DEADLINE_LEAD_DAYS='14', ALERT_OUTFLOWS_MAX_ATTEMPTS='8000')
 MAX_MESSAGE = 1000
 # ADR-0017: fixed worker log words of formal sign-in (cj_auth.formal_signin), counted over the last hour. Only the
 # word and a count leave the host; a log line itself is never read into a message.
@@ -95,13 +102,18 @@ def load_config(path=CONFIG, environ=None):
         backup = float(values['ALERT_BACKUP_MAX_HOURS'])
         disk = float(values['ALERT_DISK_PERCENT'])
         remind = float(values['ALERT_REMIND_HOURS'])
+        deadline_lead_days = int(values['ALERT_DEADLINE_LEAD_DAYS'])
+        outflows_max_attempts = int(values['ALERT_OUTFLOWS_MAX_ATTEMPTS'])
     except ValueError:
         raise ConfigError('numeric_alert_thresholds_required') from None
     paths = [p for p in values['ALERT_DISK_PATHS'].split(',') if p]
     if not 1 <= backup <= 24 * 7 or not 50 <= disk <= 99 or not 1 <= remind <= 48 or not paths \
-            or any(not p.startswith('/') for p in paths):
+            or any(not p.startswith('/') for p in paths) \
+            or not 1 <= deadline_lead_days <= 90 or not 100 <= outflows_max_attempts <= 1000000:
         raise ConfigError('bounded_alert_thresholds_required')
-    values.update(backup_max_seconds=backup * 3600, disk_percent=disk, remind_seconds=remind * 3600, disk_paths=paths)
+    values.update(backup_max_seconds=backup * 3600, disk_percent=disk, remind_seconds=remind * 3600,
+                  disk_paths=paths, deadline_lead_days=deadline_lead_days,
+                  outflows_max_attempts=outflows_max_attempts)
     return values
 
 
@@ -254,8 +266,134 @@ def container_conditions(counts, inspect, backup_active, info=None):
     return found
 
 
+def _days_from_civil(year, month, day):
+    """Exact Gregorian civil date to days since 1970-01-01 (Python 3.6 stdlib only)."""
+    if month <= 2:
+        year -= 1
+    era = year // 400
+    yoe = year - era * 400
+    doy = (153 * (month + (9 if month <= 2 else -3)) + 2) // 5 + day - 1
+    doe = yoe * 365 + yoe // 4 - yoe // 100 + doy
+    return era * 146097 + doe - 719468
+
+
+def _parse_iso_deadline_epoch(value):
+    """Parse YYYY-MM-DDTHH:MM:SS(+/-HH:MM|Z) to UTC epoch seconds using pure Python 3.6 integer math."""
+    if not isinstance(value, str) or len(value) not in (20, 25):
+        return None
+    if value[4] != '-' or value[7] != '-' or value[10] != 'T' or value[13] != ':' or value[16] != ':':
+        return None
+    try:
+        year = int(value[0:4])
+        month = int(value[5:7])
+        day = int(value[8:10])
+        hour = int(value[11:13])
+        minute = int(value[14:16])
+        second = int(value[17:19])
+        tz = value[19:]
+        if tz == 'Z':
+            offset = 0
+        else:
+            if len(tz) != 6 or tz[0] not in ('+', '-') or tz[3] != ':':
+                return None
+            off_h = int(tz[1:3])
+            off_m = int(tz[4:6])
+            if not (0 <= off_h <= 23 and 0 <= off_m <= 59):
+                return None
+            offset = (off_h * 3600 + off_m * 60) * (1 if tz[0] == '+' else -1)
+    except ValueError:
+        return None
+    if not (1970 <= year <= 2999 and 1 <= month <= 12 and 1 <= day <= 31
+            and 0 <= hour <= 23 and 0 <= minute <= 59 and 0 <= second <= 59):
+        return None
+    return _days_from_civil(year, month, day) * 86400 + hour * 3600 + minute * 60 + second - offset
+
+
+def deadline_conditions(now, lead_days, path=DEADLINES_PATH, require_exists=False):
+    """Alert lead_days (default 14) ahead of any authorization_deadlines.json expiry."""
+    if not path or (not require_exists and not os.path.lexists(path)):
+        return {}
+    data = _read_json(path)
+    deadlines = data.get('deadlines') if isinstance(data, dict) else None
+    if not isinstance(deadlines, dict) or not deadlines:
+        return {'deadline:config': 'Authorization deadlines config unreadable'}
+    found = {}
+    lead_seconds = lead_days * 86400
+    for name, raw in sorted(deadlines.items()):
+        epoch = _parse_iso_deadline_epoch(raw)
+        if epoch is None:
+            found['deadline:' + str(name)] = 'Authorization deadline %s: unreadable timestamp' % name
+            continue
+        remaining = epoch - now
+        if remaining <= 0:
+            found['deadline:' + str(name)] = 'Authorization deadline %s EXPIRED %.1f days ago' % (
+                name, abs(remaining) / 86400.0)
+        elif remaining <= lead_seconds:
+            found['deadline:' + str(name)] = 'Authorization deadline %s expires in %.1f days (lead %dd)' % (
+                name, remaining / 86400.0, lead_days)
+    return found
+
+
+def outflows_conditions(max_attempts, path=ADOPTION_PATH, require_exists=False):
+    """Alert when m4-outflows.sqlite attempt_count (from adoption.json) approaches cache cliff (#A05 SRE-08)."""
+    if not path or (not require_exists and not os.path.lexists(path)):
+        return {}
+    data = _read_json(path)
+    if not isinstance(data, dict):
+        return {'budget_ledger:outflows_rows': 'Budget ledger adoption metadata unreadable'}
+    inner = data.get('value') if isinstance(data.get('value'), dict) and 'signature' in data else data
+    count = inner.get('attempt_count')
+    if isinstance(count, bool) or not isinstance(count, int) or count < 0:
+        return {}
+    if count >= max_attempts:
+        return {'budget_ledger:outflows_rows': 'm4-outflows.sqlite attempt_count=%d (threshold %d); archive required' % (
+            count, max_attempts)}
+    return {}
+
+
+def oss_headroom_conditions(usage_path=OSS_USAGE_PATH, authority_path=OSS_AUTHORITY_PATH,
+                            min_requests=OSS_RECOVERY_RESERVED_REQUESTS,
+                            min_bytes=OSS_RECOVERY_RESERVED_BYTES, require_exists=False):
+    """Codex T02: strictly read-only alert when remaining OSS allowance drops below dual-package recovery headroom
+    (8 req + 130 MiB margin before request_limit / 2 GiB / paid_capped hold_limit_fen). Never mutates counters."""
+    if not usage_path or not authority_path:
+        return {}
+    if not require_exists and (not os.path.lexists(usage_path) or not os.path.lexists(authority_path)):
+        return {}
+    usage_doc = _read_json(usage_path)
+    auth_doc = _read_json(authority_path)
+    if not isinstance(usage_doc, dict) or not isinstance(auth_doc, dict):
+        return {'oss_backup:recovery_headroom': 'OSS quota metadata unreadable'}
+    usage = usage_doc.get('value') if isinstance(usage_doc.get('value'), dict) and 'signature' in usage_doc else usage_doc
+    req_used = usage.get('requests')
+    bytes_used = usage.get('reserved_bytes')
+    req_limit = auth_doc.get('request_limit')
+    byte_limit = auth_doc.get('byte_limit')
+    hold_limit = auth_doc.get('hold_limit_fen')
+    mode = auth_doc.get('mode')
+    ints = (req_used, bytes_used, req_limit, byte_limit, hold_limit)
+    if any(isinstance(v, bool) or not isinstance(v, int) or v < 0 for v in ints) or mode not in ('paid_capped', 'free_confirmed'):
+        return {'oss_backup:recovery_headroom': 'OSS quota fields invalid'}
+    req_rem = req_limit - req_used
+    bytes_rem = byte_limit - bytes_used
+    proj_req = req_used + min_requests
+    proj_bytes = bytes_used + min_bytes
+    proj_hold = 2 * proj_req + (proj_bytes * 200 + OSS_GIB - 1) // OSS_GIB if mode == 'paid_capped' else 0
+    breaches = []
+    if req_rem < min_requests:
+        breaches.append('requests_remaining=%d<%d' % (req_rem, min_requests))
+    if bytes_rem < min_bytes:
+        breaches.append('bytes_remaining_mib=%.1f<%.1f' % (bytes_rem / (1024.0 * 1024.0), min_bytes / (1024.0 * 1024.0)))
+    if mode == 'paid_capped' and proj_hold > hold_limit:
+        breaches.append('projected_hold_fen=%d>%d' % (proj_hold, hold_limit))
+    if breaches:
+        return {'oss_backup:recovery_headroom': 'OSS dual-package recovery headroom low (%s)' % ', '.join(breaches)}
+    return {}
+
+
 def conditions(config, now, heartbeat_path=HEARTBEAT, usage=shutil.disk_usage,
-               inspect=None, backup_active=None, counts=None, info=None, signin_counts=None):
+               inspect=None, backup_active=None, counts=None, info=None, signin_counts=None,
+               deadlines_path=None, adoption_path=None, oss_usage_path=None, oss_authority_path=None):
     """Current alert conditions as {key: message}; an empty dict means all clear.
 
     ``counts`` ({'api': n, 'worker': n}) carries consecutive unhealthy checks
@@ -284,6 +422,18 @@ def conditions(config, now, heartbeat_path=HEARTBEAT, usage=shutil.disk_usage,
         percent = 100.0 * used / total if total else 100.0
         if percent >= config['disk_percent']:
             found['disk:' + path] = 'Disk %s: %.0f%% used (threshold %.0f%%)' % (path, percent, config['disk_percent'])
+    found.update(deadline_conditions(
+        now, config['deadline_lead_days'],
+        path=DEADLINES_PATH if deadlines_path is None else deadlines_path,
+        require_exists=deadlines_path is not None))
+    found.update(outflows_conditions(
+        config['outflows_max_attempts'],
+        path=ADOPTION_PATH if adoption_path is None else adoption_path,
+        require_exists=adoption_path is not None))
+    found.update(oss_headroom_conditions(
+        usage_path=OSS_USAGE_PATH if oss_usage_path is None else oss_usage_path,
+        authority_path=OSS_AUTHORITY_PATH if oss_authority_path is None else oss_authority_path,
+        require_exists=(oss_usage_path is not None or oss_authority_path is not None)))
     return found
 
 

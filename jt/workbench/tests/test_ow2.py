@@ -124,6 +124,8 @@ def _fake_db_handler(sql, params=None):
             ("claude-sonnet-4-5", 10, 50_000, 10_000, 20_000, 40, 200_000, 40_000, 80_000),
             ("gemini-2.5-flash", 20, 100_000, 25_000, 0, 80, 400_000, 100_000, 0),
         ]
+    if "from public.cj_lio_turn_trace" in low and "count(distinct scope)" in low:
+        return [(4,)]
     if "from public.cj_lio_turn_trace" in low and "where scope =" in low:
         return [(12_345, 54_321)]
     if "from public.cj_lio_chat_review_consent" in low:
@@ -263,6 +265,60 @@ def test_ops_metrics_socket_protocol_privacy_pricing_and_health(tmp_path):
     assert ans["outcome"] == "ok"
     assert ans["snapshot"]["llm_usage"]["pricing_configured"] is False
     assert ans["snapshot"]["llm_usage"]["total_estimated_cost_usd_24h"] is None
+
+    # #A05 SRE-10: signed daily.json envelope (`{"value": {...}, "signature": "<128-hex>"}`) unwraps & verifies!
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from cryptography.hazmat.primitives import serialization
+    key = Ed25519PrivateKey.generate()
+    pub_b64 = base64.b64encode(
+        key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    ).decode()
+    inner_daily = {"version": "g2c-beta-daily.1", "day": "20261228", "state": "COMPLETE"}
+    canonical_daily = json.dumps(inner_daily, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    sig_hex = key.sign(canonical_daily).hex()
+    signed_bkp = tmp_path / "daily-signed.json"
+    signed_bkp.write_text(json.dumps({"value": inner_daily, "signature": sig_hex}))
+    os.utime(signed_bkp, (NOW.timestamp(), NOW.timestamp()))
+    old_pub = os.environ.get("CJ_BETA_RECOVERY_PUBLIC_B64")
+    try:
+        os.environ["CJ_BETA_RECOVERY_PUBLIC_B64"] = pub_b64
+        ok_health = ops_metrics_socket._read_backup_health(signed_bkp, NOW)
+        assert ok_health["status"] == "ok" and ok_health["last_day"] == "2026-12-28" and ok_health["state"] == "COMPLETE"
+        # Tampered signature fails closed to unknown!
+        tampered_bkp = tmp_path / "daily-tampered.json"
+        tampered_bkp.write_text(json.dumps({"value": inner_daily, "signature": "00" * 64}))
+        os.utime(tampered_bkp, (NOW.timestamp(), NOW.timestamp()))
+        assert ops_metrics_socket._read_backup_health(tampered_bkp, NOW)["status"] == "unknown"
+    finally:
+        if old_pub is None:
+            os.environ.pop("CJ_BETA_RECOVERY_PUBLIC_B64", None)
+        else:
+            os.environ["CJ_BETA_RECOVERY_PUBLIC_B64"] = old_pub
+
+    # Codex G07: rolling-24h model cohort matches cost numerator even when Beijing-day dau_24h=0,
+    # and missing model pricing marks total & per-active cost as None (Unknown), NEVER 0!
+    def _g07_db(sql, params=None):
+        low = " ".join(sql.lower().split())
+        if "from public.cj_message_receipt" in low and "count(distinct scope)" in low:
+            return [(0, 12, 0, 140, 19)]  # Beijing calendar-day DAU is 0 right after midnight
+        if "from public.cj_lio_turn_trace" in low and "count(distinct scope)" in low:
+            return [(5,)]  # 5 model-active users in the exact same rolling 24h window
+        return _fake_db_handler(sql, params)
+
+    g07_reader = ops_metrics_socket.OpsMetricsReader(lambda: _FakeConn(_g07_db), pricing=pricing, clock=lambda: NOW)
+    g07_snap = g07_reader.overview("u-admin")
+    assert g07_snap["active_users"]["dau_24h"] == 0
+    assert g07_snap["llm_usage"]["cost_per_active_user_usd_24h"] == pytest.approx(0.3385 / 5, abs=1e-6)
+
+    partial_pricing = ops_metrics_socket.parse_pricing(json.dumps({
+        "claude-sonnet-4-5": {"input_per_1m_usd": 3.0, "output_per_1m_usd": 15.0, "cached_per_1m_usd": 0.3},
+    }))
+    partial_reader = ops_metrics_socket.OpsMetricsReader(lambda: _FakeConn(_g07_db), pricing=partial_pricing, clock=lambda: NOW)
+    partial_snap = partial_reader.overview("u-admin")
+    assert partial_snap["llm_usage"]["total_estimated_cost_usd_24h"] is None
+    assert partial_snap["llm_usage"]["cost_per_active_user_usd_24h"] is None
+    with pytest.raises(ValueError, match="explicit input_per_1m_usd"):
+        ops_metrics_socket.parse_pricing(json.dumps({"m1": {"input_per_1m_usd": 1.0}}))
     assert ans["snapshot"]["api_health"] is None
     assert ans["snapshot"]["backup_health"]["status"] == "unknown"
 

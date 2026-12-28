@@ -281,8 +281,9 @@ def register_demo_login(app,*,throttle=None):
         throttle.release(ticket)
         return JSONResponse(result,headers={'Cache-Control':'no-store'})
 
-    # Its own failure budget: formal sign-in traffic never spends the invitation sign-in budget (P2 review P2-3).
-    formal_signin.register_formal_signin(app,throttle=Throttle(),failure=failure,read_command=command)
+    # Its own failure budget: formal sign-in traffic never spends the invitation sign-in budget (P2 review P2-3),
+    # and uses Throttle.for_formal_signin() (#A01 P1-01) so 60 bad attempts cannot globally DoS formal sign-in.
+    formal_signin.register_formal_signin(app,throttle=Throttle.for_formal_signin(),failure=failure,read_command=command)
 
     @app.post('/v1/demo-invite-sessions')
     async def login(request:Request):

@@ -945,6 +945,97 @@ class LioV4TurnsEngineAndRouterTests(unittest.TestCase):
         with self.assertRaises(PrivacySentinelViolation):
             sentinel.assert_clean(cap)
 
+    def test_v2_turns_sse_tails_live_events_and_emits_keepalive_heartbeat(self) -> None:
+        """#A05 SRE-01: SSE endpoint tails asynchronously until terminal and emits keepalive comments instead of 200 EOF spin."""
+        import threading
+        import time as _time
+        from fastapi import FastAPI
+        from fastapi.testclient import TestClient
+
+        engine = V4TurnEngine()
+        app = FastAPI()
+        app.include_router(
+            create_v2_turns_router(
+                engine,
+                scope_resolver=lambda r: r.headers.get('X-Test-Scope'),
+                sse_heartbeat_interval_seconds=0.03,
+                sse_poll_interval_seconds=0.01,
+                sse_max_stream_seconds=5.0,
+            )
+        )
+        client = TestClient(app)
+        headers = {'X-Test-Scope': 'acct:sse'}
+        body = {
+            'request_id': 'sse-tail-req-1',
+            'episode_id': 'ep-sse-tail',
+            'mode': 'preview',
+            'view': {'device_alias': 'ios_1', 'view_id': 'v1', 'revision': 1},
+            'legs': [{'leg_no': 1, 'city_key': 'CN_110000'}],
+            'locale': 'zh',
+            'input_ref': 'in_sse_tail',
+        }
+        r = client.post('/v2/turns', json=body, headers=headers)
+        self.assertEqual(r.status_code, 200)
+        tid = r.json()['turn_id']
+
+        def producer() -> None:
+            _time.sleep(0.08)  # allow at least one keepalive heartbeat while waiting
+            engine.append_event('acct:sse', tid, 'verified_block', {'text': '天坛公园'}, item_root_ids=('r1',))
+            _time.sleep(0.03)
+            engine.append_event('acct:sse', tid, 'end', {'outcome': 'done'})
+
+        t = threading.Thread(target=producer, daemon=True)
+        t.start()
+        try:
+            r_sse = client.get(
+                f'/v2/turns/{tid}/events?after_seq=0',
+                headers={**headers, 'Accept': 'text/event-stream'},
+            )
+        finally:
+            t.join(timeout=2.0)
+
+        self.assertEqual(r_sse.status_code, 200)
+        self.assertIn(': keepalive\n\n', r_sse.text)
+        self.assertIn('event: verified_block\nid: seq:1\n', r_sse.text)
+        self.assertIn('event: end\nid: seq:2\n', r_sse.text)
+
+    def test_v2_turns_preserves_user_busy_503_classification(self) -> None:
+        """Codex S05: UserBusy raised during /v2/turns returns 503 USER_BUSY with Retry-After & X-G2C-Busy."""
+        from fastapi import FastAPI
+        from fastapi.testclient import TestClient
+        from cj_message.auth_boundary import UserBusy
+
+        class BusyEngine:
+            def create_turn(self, scope: str, body: Any) -> Any:
+                raise UserBusy(5)
+
+        app = FastAPI()
+        app.include_router(
+            create_v2_turns_router(
+                BusyEngine(),
+                scope_resolver=lambda r: r.headers.get('X-Test-Scope'),
+            )
+        )
+        client = TestClient(app)
+        resp = client.post(
+            '/v2/turns',
+            json={
+                'request_id': 'req-busy-1',
+                'episode_id': 'ep-busy',
+                'mode': 'preview',
+                'view': {'device_alias': 'ios_1', 'view_id': 'v1', 'revision': 1},
+                'legs': [{'leg_no': 1, 'city_key': 'CN_110000'}],
+                'locale': 'zh',
+                'input_ref': 'in_busy',
+            },
+            headers={'X-Test-Scope': 'acct:busy'},
+        )
+        self.assertEqual(resp.status_code, 503)
+        self.assertEqual(resp.headers.get('retry-after'), '5')
+        self.assertEqual(resp.headers.get('x-g2c-busy'), 'user')
+        self.assertEqual(resp.json()['error']['code'], 'USER_BUSY')
+        self.assertEqual(resp.json()['error']['busy'], 'user')
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -36,7 +36,7 @@ import os
 from pathlib import Path
 import re
 import signal
-from socketserver import StreamRequestHandler, UnixStreamServer
+from socketserver import StreamRequestHandler, ThreadingUnixStreamServer
 import stat
 import threading
 
@@ -44,6 +44,16 @@ from cj_strict_json import reject_duplicates
 
 ENABLED_ENV = 'CJ_OPS_FEEDBACK_ENABLED'
 DATABASE_ENV = 'CJ_OPS_FEEDBACK_URI'
+CONSENT_VERSION_ENV = 'CJ_OPS_FEEDBACK_CONSENT_TEXT_VERSION'
+CONSENT_TEXT_VERSION_RE = re.compile(r'^[A-Za-z0-9._:-]{1,64}$')
+_MEMORY_OR_PRIVILEGED_PREFIXES = (
+    'Stored memory data',
+    '[Stored memory',
+    '[Traveler file',
+    '[This turn —',
+    '[App check',
+    '[Screen data',
+)
 
 VERSION = 'OPS-FEEDBACK.1'
 BADCASE_SCHEMA_VERSION = 'g2c-liolab-badcase.1'  # legacy raw export — strictly disabled on export endpoints
@@ -445,20 +455,39 @@ def _parse_source_ref(raw: object) -> tuple[str | None, str | None]:
     return clean_run, clean_status
 
 
-def _extract_trace_summary(cur, scope: str, run_id: str) -> tuple[list[dict], str | None, str | None]:
-    """Read ONLY unexpired, unerased redacted trace rows for a CONSENTED scope."""
+def _is_memory_or_privileged_message(text: str) -> bool:
+    stripped = text.lstrip()
+    if any(stripped.startswith(prefix) for prefix in _MEMORY_OR_PRIVILEGED_PREFIXES):
+        return True
+    return 'stored memory data' in stripped.lower()
+
+
+def _extract_trace_summary(
+    cur,
+    scope: str,
+    run_id: str,
+    *,
+    consent_changed_at: datetime | None,
+) -> tuple[list[dict], str | None, str | None]:
+    """Read ONLY unexpired, unerased, post-consent (created_at >= consent_changed_at) non-memory trace rows."""
+    if consent_changed_at is None:
+        return [], None, None
     rows = cur.execute("""
         SELECT kind, name, status, duration_ms, input_tokens, output_tokens, input, output
         FROM public.cj_lio_turn_trace
         WHERE scope = %s AND run_id = %s
+          AND kind <> 'memory'
+          AND created_at >= %s
           AND expires_at > clock_timestamp() AND erased_at IS NULL
         ORDER BY started_at, id
         LIMIT %s
-    """, (scope, run_id, MAX_TRACE_CALLS)).fetchall()
+    """, (scope, run_id, consent_changed_at, MAX_TRACE_CALLS)).fetchall()
     calls: list[dict] = []
     question: str | None = None
     assistant_excerpt: str | None = None
     for kind, name, status, duration_ms, inp_tok, out_tok, inp_json, out_json in rows:
+        if str(kind) == 'memory':
+            continue
         calls.append({
             'kind': str(kind),
             'name': str(name)[:128],
@@ -472,6 +501,8 @@ def _extract_trace_summary(cur, scope: str, run_id: str) -> tuple[list[dict], st
             if type(msgs) is list:
                 for msg in reversed(msgs):
                     if type(msg) is dict and msg.get('role') == 'user' and type(msg.get('content')) is str:
+                        if _is_memory_or_privileged_message(msg['content']):
+                            continue
                         cleaned = sanitize_text(msg['content'], max_chars=MAX_EXCERPT)
                         if cleaned:
                             question = cleaned
@@ -488,18 +519,47 @@ def _extract_trace_summary(cur, scope: str, run_id: str) -> tuple[list[dict], st
     return calls, question, assistant_excerpt
 
 
-def _latest_consent(cur, scope: str, has_consent_table: bool) -> tuple[bool, str | None]:
-    """Fail-closed 0070 consent check: True ONLY when the latest row has state == 'granted'."""
-    if not has_consent_table:
-        return False, None
+def _latest_consent(
+    cur,
+    scope: str,
+    has_consent_table: bool,
+    *,
+    required_consent_version: str | None,
+) -> tuple[bool, str | None, datetime | None]:
+    """Fail-closed 0070 consent check: True ONLY when latest state == 'granted', exact version matches,
+    and changed_at is a non-null datetime."""
+    if not has_consent_table or not _valid_consent_version(required_consent_version):
+        return False, None, None
     row = cur.execute("""
-        SELECT state, consent_text_version FROM public.cj_lio_chat_review_consent
+        SELECT state, consent_text_version, changed_at FROM public.cj_lio_chat_review_consent
         WHERE scope = %s ORDER BY seq DESC LIMIT 1
     """, (scope,)).fetchone()
-    if row is None or row[0] != 'granted':
-        return False, None
-    ver = row[1] if type(row[1]) is str and re.fullmatch(r'[A-Za-z0-9._:-]{1,64}', row[1]) else None
-    return True, ver
+    if row is None or row[0] != 'granted' or row[1] != required_consent_version or not isinstance(row[2], datetime):
+        return False, None, None
+    return True, row[1], row[2]
+
+
+def _valid_consent_version(value: object) -> bool:
+    return type(value) is str and CONSENT_TEXT_VERSION_RE.fullmatch(value) is not None
+
+
+def _consent_covers_submission(
+    *,
+    consented: bool,
+    consent_version: object,
+    consent_changed_at: object,
+    required_consent_version: str | None,
+    submitted_at: datetime,
+) -> tuple[bool, str | None, datetime | None]:
+    if (
+        consented is not True
+        or not _valid_consent_version(required_consent_version)
+        or consent_version != required_consent_version
+        or not isinstance(consent_changed_at, datetime)
+        or submitted_at < consent_changed_at
+    ):
+        return False, None, None
+    return True, consent_version, consent_changed_at
 
 
 def _build_item(
@@ -514,7 +574,8 @@ def _build_item(
     has_consent_table: bool,
     has_trace_table: bool,
     include_trace: bool,
-    prechecked_consent: tuple[bool, str | None] | None = None,
+    required_consent_version: str | None,
+    prechecked_consent: tuple[bool, str | None, datetime | None] | None = None,
 ) -> tuple[dict, str | None, str | None, list[str]]:
     _require_redactor()
     fid = feedback_id_for(scope, action_id)
@@ -529,15 +590,20 @@ def _build_item(
         'ai_training_allowed': AI_TRAINING_ALLOWED,
     }
     if prechecked_consent is not None:
-        consented, consent_ver = prechecked_consent
-        if consented is not True:
-            consented, consent_ver = False, None
-        elif not (type(consent_ver) is str and re.fullmatch(r'[A-Za-z0-9._:-]{1,64}', consent_ver)):
-            consent_ver = None
+        raw_granted, raw_ver, raw_changed_at = prechecked_consent
     else:
-        consented, consent_ver = _latest_consent(cur, scope, has_consent_table)
+        raw_granted, raw_ver, raw_changed_at = _latest_consent(
+            cur, scope, has_consent_table, required_consent_version=required_consent_version,
+        )
+    consented, consent_ver, consent_changed_at = _consent_covers_submission(
+        consented=raw_granted,
+        consent_version=raw_ver,
+        consent_changed_at=raw_changed_at,
+        required_consent_version=required_consent_version,
+        submitted_at=submitted_at,
+    )
     if is_expired or not consented or original_input is None:
-        # P0 fail-closed: expired (>30d) or unconsented items NEVER decode original_input or query trace.
+        # P0 fail-closed: expired (>30d), unconsented, wrong-version, or pre-consent items NEVER decode original_input or query trace.
         return ({
             'feedback_id': fid,
             'account_digest': acct,
@@ -565,7 +631,9 @@ def _build_item(
     question: str | None = None
     assistant_excerpt: str | None = None
     if include_trace and has_trace_table and run_id is not None:
-        trace_calls, question, assistant_excerpt = _extract_trace_summary(cur, scope, run_id)
+        trace_calls, question, assistant_excerpt = _extract_trace_summary(
+            cur, scope, run_id, consent_changed_at=consent_changed_at,
+        )
     source_texts = [t for t in (raw_problem, raw_expectation, problem_clean, expectation_clean, question or '', assistant_excerpt or '') if t]
     return ({
         'feedback_id': fid,
@@ -586,8 +654,11 @@ def _build_item(
 
 
 class OpsFeedbackReader:
-    def __init__(self, connect, *, clock=None, on_expired=None) -> None:
+    def __init__(self, connect, *, required_consent_version: str | None = None, clock=None, on_expired=None) -> None:
+        if required_consent_version is not None and not _valid_consent_version(required_consent_version):
+            raise ValueError('invalid required_consent_version')
         self._connect = connect
+        self._required_consent_version = required_consent_version
         self._clock = clock or (lambda: datetime.now(timezone.utc))
         self._on_expired = on_expired
 
@@ -626,23 +697,33 @@ class OpsFeedbackReader:
             has_trace = _table_exists(cur, 'cj_lio_turn_trace')
             cutoff = now - timedelta(days=REVIEW_RETENTION_MAX_DAYS)
             fetch_limit = min(limit * 3, 300)
-            if has_consent:
+            req_ver = self._required_consent_version
+            if has_consent and _valid_consent_version(req_ver):
+                consent_pred = (
+                    "c.state = 'granted' AND c.consent_text_version = %s "
+                    "AND c.changed_at IS NOT NULL AND f.submitted_at >= c.changed_at"
+                )
                 consent_clause = ''
+                sql_params: list = [req_ver, cutoff, req_ver, req_ver]
                 if consent == 'consented':
-                    consent_clause = "AND c.state = 'granted'"
+                    consent_clause = f'AND ({consent_pred})'
+                    sql_params.append(req_ver)
                 elif consent == 'unconsented':
-                    consent_clause = "AND COALESCE(c.state = 'granted', false) = false"
+                    consent_clause = f'AND NOT COALESCE({consent_pred}, false)'
+                    sql_params.append(req_ver)
+                sql_params.append(fetch_limit)
                 rows = cur.execute(f"""
                     SELECT f.scope,
                            f.action_id,
-                           CASE WHEN c.state = 'granted' AND f.submitted_at > %s THEN f.original_input END AS original_input,
+                           CASE WHEN {consent_pred} AND f.submitted_at > %s THEN f.original_input END AS original_input,
                            f.source_reference,
                            f.submitted_at,
-                           COALESCE(c.state = 'granted', false) AS consented,
-                           CASE WHEN c.state = 'granted' THEN c.consent_text_version END AS consent_text_version
+                           COALESCE({consent_pred}, false) AS consented,
+                           CASE WHEN {consent_pred} THEN c.consent_text_version END AS consent_text_version,
+                           c.changed_at AS consent_changed_at
                     FROM public.cj_feedback_action AS f
                     LEFT JOIN LATERAL (
-                        SELECT state, consent_text_version
+                        SELECT state, consent_text_version, changed_at
                         FROM public.cj_lio_chat_review_consent
                         WHERE scope = f.scope
                         ORDER BY seq DESC
@@ -652,7 +733,7 @@ class OpsFeedbackReader:
                       {consent_clause}
                     ORDER BY f.submitted_at DESC
                     LIMIT %s
-                """, (cutoff, fetch_limit)).fetchall()
+                """, tuple(sql_params)).fetchall()
             else:
                 if consent == 'consented':
                     return {
@@ -671,7 +752,8 @@ class OpsFeedbackReader:
                            f.source_reference,
                            f.submitted_at,
                            false AS consented,
-                           NULL::text AS consent_text_version
+                           NULL::text AS consent_text_version,
+                           NULL::timestamptz AS consent_changed_at
                     FROM public.cj_feedback_action AS f
                     WHERE f.operation = 'submit'
                     ORDER BY f.submitted_at DESC
@@ -679,13 +761,14 @@ class OpsFeedbackReader:
                 """, (fetch_limit,)).fetchall()
             items: list[dict] = []
             expired_count = 0
-            for scope, action_id, original_input, source_ref, submitted_at, row_consented, row_cver in rows:
+            for scope, action_id, original_input, source_ref, submitted_at, row_consented, row_cver, row_changed_at in rows:
                 is_granted = row_consented is True
                 item, _q, _a, _src = _build_item(
                     cur, scope=scope, action_id=action_id, original_input=original_input,
                     source_reference=source_ref, submitted_at=submitted_at, now=now,
                     has_consent_table=has_consent, has_trace_table=has_trace, include_trace=False,
-                    prechecked_consent=(is_granted, row_cver if is_granted else None),
+                    required_consent_version=req_ver,
+                    prechecked_consent=(is_granted, row_cver if is_granted else None, row_changed_at if is_granted else None),
                 )
                 if consent == 'consented' and not item['consented']:
                     continue
@@ -711,18 +794,24 @@ class OpsFeedbackReader:
         return self._run_ro(read)
 
     def _find_row(self, cur, feedback_id: str, *, has_consent: bool, cutoff: datetime):
-        if has_consent:
-            return cur.execute("""
+        req_ver = self._required_consent_version
+        if has_consent and _valid_consent_version(req_ver):
+            consent_pred = (
+                "c.state = 'granted' AND c.consent_text_version = %s "
+                "AND c.changed_at IS NOT NULL AND f.submitted_at >= c.changed_at"
+            )
+            return cur.execute(f"""
                 SELECT f.scope,
                        f.action_id,
-                       CASE WHEN c.state = 'granted' AND f.submitted_at > %s THEN f.original_input END AS original_input,
+                       CASE WHEN {consent_pred} AND f.submitted_at > %s THEN f.original_input END AS original_input,
                        f.source_reference,
                        f.submitted_at,
-                       COALESCE(c.state = 'granted', false) AS consented,
-                       CASE WHEN c.state = 'granted' THEN c.consent_text_version END AS consent_text_version
+                       COALESCE({consent_pred}, false) AS consented,
+                       CASE WHEN {consent_pred} THEN c.consent_text_version END AS consent_text_version,
+                       c.changed_at AS consent_changed_at
                 FROM public.cj_feedback_action AS f
                 LEFT JOIN LATERAL (
-                    SELECT state, consent_text_version
+                    SELECT state, consent_text_version, changed_at
                     FROM public.cj_lio_chat_review_consent
                     WHERE scope = f.scope
                     ORDER BY seq DESC
@@ -731,7 +820,7 @@ class OpsFeedbackReader:
                 WHERE f.operation = 'submit'
                   AND substring(encode(sha256(convert_to(f.scope || ':' || f.action_id, 'UTF8')), 'hex'), 1, 32) = %s
                 LIMIT 1
-            """, (cutoff, feedback_id)).fetchone()
+            """, (req_ver, cutoff, req_ver, req_ver, feedback_id)).fetchone()
         return cur.execute("""
             SELECT f.scope,
                    f.action_id,
@@ -739,7 +828,8 @@ class OpsFeedbackReader:
                    f.source_reference,
                    f.submitted_at,
                    false AS consented,
-                   NULL::text AS consent_text_version
+                   NULL::text AS consent_text_version,
+                   NULL::timestamptz AS consent_changed_at
             FROM public.cj_feedback_action AS f
             WHERE f.operation = 'submit'
               AND substring(encode(sha256(convert_to(f.scope || ':' || f.action_id, 'UTF8')), 'hex'), 1, 32) = %s
@@ -762,13 +852,14 @@ class OpsFeedbackReader:
             if row is None:
                 return None
             has_trace = _table_exists(cur, 'cj_lio_turn_trace')
-            scope, action_id, original_input, source_ref, submitted_at, row_consented, row_cver = row
+            scope, action_id, original_input, source_ref, submitted_at, row_consented, row_cver, row_changed_at = row
             is_granted = row_consented is True
             item, _q, _a, _src = _build_item(
                 cur, scope=scope, action_id=action_id, original_input=original_input,
                 source_reference=source_ref, submitted_at=submitted_at, now=now,
                 has_consent_table=has_consent, has_trace_table=has_trace, include_trace=True,
-                prechecked_consent=(is_granted, row_cver if is_granted else None),
+                required_consent_version=self._required_consent_version,
+                prechecked_consent=(is_granted, row_cver if is_granted else None, row_changed_at if is_granted else None),
             )
             return item
 
@@ -849,8 +940,15 @@ class OpsFeedbackReader:
             row = self._find_row(cur, feedback_id, has_consent=has_consent, cutoff=cutoff)
             if row is None:
                 return {'outcome': 'not_found'}
-            _scope, _action_id, _original_input, _source_ref, submitted_at, row_consented, _row_cver = row
-            if row_consented is not True:
+            _scope, _action_id, _original_input, _source_ref, submitted_at, row_consented, row_cver, row_changed_at = row
+            consented, _ver, _chg = _consent_covers_submission(
+                consented=(row_consented is True),
+                consent_version=row_cver,
+                consent_changed_at=row_changed_at,
+                required_consent_version=self._required_consent_version,
+                submitted_at=submitted_at,
+            )
+            if not consented:
                 return {'outcome': 'consent_required'}
             _exp, is_expired = _review_expiry(submitted_at, now)
             if is_expired:
@@ -876,8 +974,15 @@ class OpsFeedbackReader:
             if row is None:
                 return {'outcome': 'not_found'}
             has_trace = _table_exists(cur, 'cj_lio_turn_trace')
-            scope, action_id, original_input, source_ref, submitted_at, row_consented, row_cver = row
-            if row_consented is not True:
+            scope, action_id, original_input, source_ref, submitted_at, row_consented, row_cver, row_changed_at = row
+            consented, valid_ver, valid_changed_at = _consent_covers_submission(
+                consented=(row_consented is True),
+                consent_version=row_cver,
+                consent_changed_at=row_changed_at,
+                required_consent_version=self._required_consent_version,
+                submitted_at=submitted_at,
+            )
+            if not consented:
                 return {'outcome': 'consent_required'}
             expires_at, is_expired = _review_expiry(submitted_at, now)
             if is_expired:
@@ -886,7 +991,8 @@ class OpsFeedbackReader:
                 cur, scope=scope, action_id=action_id, original_input=original_input,
                 source_reference=source_ref, submitted_at=submitted_at, now=now,
                 has_consent_table=has_consent, has_trace_table=has_trace, include_trace=True,
-                prechecked_consent=(True, row_cver),
+                required_consent_version=self._required_consent_version,
+                prechecked_consent=(True, valid_ver, valid_changed_at),
             )
             if item['consented'] is not True:
                 return {'outcome': 'consent_required'}
@@ -911,6 +1017,7 @@ class OpsFeedbackReader:
 def load_reader(environ=os.environ, *, connect=None) -> OpsFeedbackReader | None:
     """None while the switch is off; otherwise the configured OpsFeedbackReader, or fail closed.
 
+    Requires explicit `CJ_OPS_FEEDBACK_CONSENT_TEXT_VERSION` (PIPL Art. 39 version pin).
     Note: no `on_expired` callback is wired by default here, so `cleanup_expired` runs in
     `report_only` mode (scan report only; does not mutate `cj_feedback_action`, which follows
     account-lifetime retention per privacy policy §7).
@@ -919,6 +1026,9 @@ def load_reader(environ=os.environ, *, connect=None) -> OpsFeedbackReader | None
         return None
     if not callable(_REDACT_FN):
         raise RuntimeError('cj_trace.redact unavailable')
+    consent_version = environ.get(CONSENT_VERSION_ENV, '')
+    if not _valid_consent_version(consent_version):
+        raise ValueError('explicit ops feedback consent_text_version required')
     if connect is None:
         import psycopg
         uri = environ.get(DATABASE_ENV, '')
@@ -926,7 +1036,7 @@ def load_reader(environ=os.environ, *, connect=None) -> OpsFeedbackReader | None
             raise ValueError('explicit ops feedback database required')
         connect = lambda: psycopg.connect(uri, autocommit=False, connect_timeout=3,  # noqa: E731
                                           application_name='g2c-ops-feedback')
-    return OpsFeedbackReader(connect)
+    return OpsFeedbackReader(connect, required_consent_version=consent_version)
 
 
 def answer(reader: OpsFeedbackReader, raw: bytes) -> dict:
@@ -1014,7 +1124,7 @@ def _serve(path: Path, group: int, reader: OpsFeedbackReader):
             except OSError:
                 pass
 
-    with UnixStreamServer(str(path), Handler) as server:
+    with ThreadingUnixStreamServer(str(path), Handler) as server:
         os.chown(path, -1, group)
         path.chmod(0o660)
         thread = threading.Thread(target=server.serve_forever, name='g2c-ops-feedback', daemon=True)

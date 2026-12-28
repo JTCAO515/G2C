@@ -456,7 +456,8 @@ def run_all_drills(
     os.environ['CJ_ENV'] = 'local'
     pg_bin = _pg_bin()
     migrations = migrate.load()
-    assert [m['version'] for m in migrations[-3:]] == [82, 83, 84], migrations[-3:]
+    versions = [m['version'] for m in migrations]
+    assert {82, 83, 84}.issubset(versions) and versions[-1] >= 84, versions[-5:]
     registry_sha = load_repo_storage_registry_sha256()
 
     scratch = Path(tempfile.mkdtemp(prefix='cj-m5-3653-drill-'))

@@ -1,0 +1,12 @@
+[Unit]
+Description=Go2China m4-outflows.sqlite threshold archive check & retention prune (#A05 SRE-08)
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=g2c-beta
+Group=g2c-beta
+WorkingDirectory=/srv/g2c-beta
+ExecStart=/srv/g2c-beta/deploy/hk/m4-budget-archive.sh
+Nice=10
+IOSchedulingClass=idle

@@ -17,7 +17,7 @@ logged or returned; a restart starts empty, which only ever lowers the count):
 - all clients: ``GLOBAL`` failures in ``GLOBAL_WINDOW`` seconds stop new
   invite exchanges for everyone. Renewal of an existing session is not throttled.
 """
-from collections import deque
+from collections import OrderedDict,deque
 import ipaddress
 import threading
 import time
@@ -40,10 +40,34 @@ def client_key(headers):
     except ValueError:return UNATTRIBUTED
 
 
+def _bucket_key(key):
+    """#A01 P1-01: bucket IPv6 addresses to /64 subnet so rotating within one /64 allocation
+    cannot evade per-client limits or exhaust MAX_CLIENTS, while leaving IPv4 and custom keys exact."""
+    if not isinstance(key,str):
+        return key
+    try:
+        addr=ipaddress.ip_address(key)
+    except ValueError:
+        return key
+    if isinstance(addr,ipaddress.IPv6Address):
+        if addr.ipv4_mapped is not None:
+            return addr.ipv4_mapped.compressed
+        return str(ipaddress.IPv6Network((addr,64),strict=False))
+    return addr.compressed
+
+
 class Throttle:
-    def __init__(self,*,clock=time.monotonic):
+    def __init__(self,*,clock=time.monotonic,global_limit=GLOBAL,evict_oldest_client=False):
         self.clock=clock;self.lock=threading.Lock()
-        self.clients={};self.short=deque();self.all=deque()
+        self.global_limit=global_limit
+        self.evict_oldest_client=bool(evict_oldest_client)
+        self.clients=OrderedDict();self.short=deque();self.all=deque()
+
+    @classmethod
+    def for_formal_signin(cls,*,clock=time.monotonic):
+        """#A01 P1-01: formal sign-in & password throttle without global 60/hr single-point DoS lockout
+        and with bounded LRU client-table eviction so IP-spray floods cannot lock out legitimate travelers."""
+        return cls(clock=clock,global_limit=None,evict_oldest_client=True)
 
     def _prune(self,now):
         for window,entries in ((SHORT_WINDOW,self.short),(GLOBAL_WINDOW,self.all)):
@@ -55,21 +79,36 @@ class Throttle:
 
     def reserve(self,key,*,short):
         """Count one failure now; return a release ticket, or None when refused."""
+        bucket=_bucket_key(key)
         with self.lock:
             now=self.clock();self._prune(now)
-            entries=self.clients.get(key)
-            if (len(self.all)>=GLOBAL or (short and len(self.short)>=SHORT_GLOBAL)
-                    or entries is not None and len(entries)>=PER_CLIENT
-                    or entries is None and len(self.clients)>=MAX_CLIENTS):
+            entries=self.clients.get(bucket)
+            if (
+                (self.global_limit is not None and len(self.all)>=self.global_limit)
+                or (short and len(self.short)>=SHORT_GLOBAL)
+                or (entries is not None and len(entries)>=PER_CLIENT)
+                or (entries is None and not self.evict_oldest_client and len(self.clients)>=MAX_CLIENTS)
+            ):
                 return None
-            if entries is None:entries=self.clients[key]=deque()
-            entries.append(now);self.all.append(now)
-            if short:self.short.append(now)
-            return (key,now,short)
+            if entries is None:
+                while len(self.clients)>=MAX_CLIENTS:
+                    self.clients.popitem(last=False)
+                entries=self.clients[bucket]=deque()
+            else:
+                self.clients.move_to_end(bucket)
+            entries.append(now)
+            if self.global_limit is not None:
+                self.all.append(now)
+            if short:
+                self.short.append(now)
+            return (bucket,now,short)
 
     def release(self,ticket):
         """A granted session is not a failure: drop exactly the reserved entries."""
-        key,stamp,short=ticket
+        bucket,stamp,short=ticket
         with self.lock:
-            for entries in (self.clients.get(key),self.all,self.short if short else None):
-                if entries is not None and stamp in entries:entries.remove(stamp)
+            entries=self.clients.get(bucket)
+            for target in (entries,self.all if self.global_limit is not None else None,self.short if short else None):
+                if target is not None and stamp in target:target.remove(stamp)
+            if entries is not None and not entries:
+                self.clients.pop(bucket,None)

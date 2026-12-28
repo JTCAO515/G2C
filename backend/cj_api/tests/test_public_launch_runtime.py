@@ -164,6 +164,10 @@ def _build_test_app(runtime: PublicLaunchGuardRuntime, verify_subject):
     async def v2_lio_messages():
         return JSONResponse({'sent': 'v2-lio'})
 
+    @app.post('/v2/turns')
+    async def v2_turns():
+        return JSONResponse({'turn_id': 't-1', 'status': 'accepted'}, status_code=202)
+
     @app.post('/v1/tools/translate')
     async def translate():
         return JSONResponse({'translated': True})
@@ -722,6 +726,110 @@ class TestPublicLaunchRuntime(unittest.TestCase):
             with self.assertLogs('cj_usage.audit', level='WARNING'):
                 state = FileCostLedgerStore(fifo_path).get_state('2026-12-25')
             self.assertTrue(state.tripped)
+
+    def test_v2_turns_is_llm_guarded_for_budget_rpm_daily_and_suspension(self) -> None:
+        """#A05 SRE-03: POST /v2/turns must enforce daily LLM budget, RPM, free daily quota, and suspension."""
+        from cj_api.public_launch_runtime import LLM_GUARDED_ROUTES
+
+        self.assertIn(('POST', '/v2/turns'), LLM_GUARDED_ROUTES)
+        env = {
+            SWITCH_GUARD_ENABLED: 'on',
+            SWITCH_FREE_RPM_LIMIT: '2',
+            SWITCH_FREE_DAILY_TURNS_LIMIT: '3',
+            SWITCH_LLM_DAILY_BUDGET_USD: '20',
+            SWITCH_BLOCKED_SUBJECTS_JSON: json.dumps(['banned-v4-user']),
+        }
+        runtime = PublicLaunchGuardRuntime(env=env, clock=self.clock, wall_clock=self.wall)
+        client = TestClient(_build_test_app(runtime, self.verify_subject))
+        headers = {'Authorization': f'Bearer {self.sign("v4-user-1")}'}
+        banned_headers = {'Authorization': f'Bearer {self.sign("banned-v4-user")}'}
+
+        self.assertEqual(client.post('/v2/turns', headers=banned_headers).status_code, 403)
+        self.assertEqual(client.post('/v2/turns', headers=headers).status_code, 202)
+        self.assertEqual(client.post('/v2/turns', headers=headers).status_code, 202)
+        rpm = client.post('/v2/turns', headers=headers)
+        self.assertEqual(rpm.status_code, 429)
+        self.assertEqual(rpm.json()['error']['code'], 'free_rpm_limit_exceeded')
+
+        self.clock.advance(61)
+        self.assertEqual(client.post('/v2/turns', headers=headers).status_code, 202)
+        self.clock.advance(61)
+        daily = client.post('/v2/turns', headers=headers)
+        self.assertEqual(daily.status_code, 429)
+        self.assertEqual(daily.json()['error']['code'], 'free_daily_quota_exceeded')
+
+        # Global LLM budget force-open / zero budget immediately blocks POST /v2/turns with 503.
+        env[SWITCH_LLM_COST_BREAKER_FORCE_OPEN] = 'on'
+        fresh_headers = {'Authorization': f'Bearer {self.sign("v4-user-2")}'}
+        paused = client.post('/v2/turns', headers=fresh_headers)
+        self.assertEqual(paused.status_code, 503)
+        self.assertEqual(paused.json()['error']['code'], 'service_budget_paused')
+
+    def test_multi_process_shared_quota_and_rpm_across_four_workers(self) -> None:
+        """#A05 SRE-03: 4 concurrent worker processes sharing shared_state_dir enforce exact combined limits."""
+        with tempfile.TemporaryDirectory() as tmp:
+            state_dir = Path(tmp) / 'guard-state'
+            ledger_path = Path(tmp) / 'cost.json'
+            repo_root = Path(__file__).resolve().parents[3]
+            env = dict(os.environ)
+            pkg_paths = [str(p) for p in (repo_root / 'backend').iterdir() if p.is_dir()]
+            env['PYTHONPATH'] = ':'.join([*pkg_paths, str(repo_root / 'backend'), str(repo_root)])
+            script = (
+                'from datetime import datetime, timezone\n'
+                'import json, sys\n'
+                'from cj_api.public_launch_runtime import PublicLaunchGuardRuntime\n'
+                'rt = PublicLaunchGuardRuntime(\n'
+                '    env={\n'
+                '        "CJ_PUBLIC_LAUNCH_GUARD_ENABLED": "on",\n'
+                '        "CJ_PUBLIC_FREE_RPM_LIMIT": "100",\n'
+                '        "CJ_PUBLIC_FREE_DAILY_TURNS_LIMIT": "5",\n'
+                '        "CJ_LLM_DAILY_BUDGET_USD": "20",\n'
+                '    },\n'
+                '    cost_ledger_path=sys.argv[1],\n'
+                '    shared_state_dir=sys.argv[2],\n'
+                '    wall_clock=lambda: datetime(2026, 12, 28, 12, 0, tzinfo=timezone.utc),\n'
+                ')\n'
+                'results = [rt.check_request("shared-user", path="/v2/turns", is_llm_route=True).code for _ in range(4)]\n'
+                'print(json.dumps(results))\n'
+            )
+
+            def run_worker(_):
+                done = subprocess.run(
+                    [sys.executable, '-c', script, str(ledger_path), str(state_dir)],
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
+                return json.loads(done.stdout)
+
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                all_codes = [code for batch in pool.map(run_worker, range(4)) for code in batch]
+
+            # 4 processes x 4 requests = 16 total attempts; exact shared daily cap = 5 allowed, 11 denied!
+            self.assertEqual(len(all_codes), 16)
+            self.assertEqual(all_codes.count('allowed'), 5, all_codes)
+            self.assertEqual(all_codes.count('free_daily_quota_exceeded'), 11, all_codes)
+
+            # Corrupt shared daily quota file fails closed without overwriting evidence.
+            quota_file = state_dir / 'free-daily-quota.json'
+            quota_file.write_text('{corrupt', encoding='utf-8')
+            rt = PublicLaunchGuardRuntime(
+                env={
+                    SWITCH_GUARD_ENABLED: 'on',
+                    SWITCH_FREE_RPM_LIMIT: '100',
+                    SWITCH_FREE_DAILY_TURNS_LIMIT: '5',
+                    SWITCH_LLM_DAILY_BUDGET_USD: '20',
+                },
+                cost_ledger_path=ledger_path,
+                shared_state_dir=state_dir,
+                wall_clock=self.wall,
+            )
+            with self.assertLogs('cj_usage.audit', level='WARNING'):
+                decision = rt.check_request('another-user', path='/v2/turns', is_llm_route=True)
+            self.assertFalse(decision.allowed)
+            self.assertEqual(decision.status_code, 429)
+            self.assertEqual(quota_file.read_text(encoding='utf-8'), '{corrupt')
 
 
 if __name__ == '__main__':

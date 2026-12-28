@@ -59,6 +59,8 @@ BEIJING = ZoneInfo('Asia/Shanghai')
 DEFAULT_TARGET_MAX_ROWS = 800
 DEFAULT_MIN_KEEP_RECENT = 200
 DEFAULT_KEEP_DAYS = 7
+DEFAULT_AUTO_ARCHIVE_THRESHOLD_ROWS = 8000
+DEFAULT_ARCHIVE_RETENTION_DAYS = 90
 
 _DAY_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 _TRAILING_DAY_RE = re.compile(r':(\d{4}-\d{2}-\d{2})$')
@@ -1123,6 +1125,156 @@ def verify(
     }
 
 
+def prune_old_archives(
+    archives_parent: Path,
+    *,
+    today_beijing: date | None = None,
+    retention_days: int = DEFAULT_ARCHIVE_RETENTION_DAYS,
+    apply: bool = False,
+) -> dict:
+    """#A05 SRE-08: identify (and when apply=True, prune) completed rotation archives older than retention_days.
+
+    Only considers directories containing a verified `archive-manifest.json` (`MANIFEST_VERSION`)
+    whose `today_beijing` is strictly older than `today - retention_days`. Never follows symlinks.
+    """
+    if type(retention_days) is not int or not 7 <= retention_days <= 3650:
+        raise ValueError('retention_days_out_of_bounds')
+    root = Path(archives_parent)
+    today = today_beijing or datetime.now(BEIJING).date()
+    cutoff = today - timedelta(days=retention_days)
+    if not root.exists():
+        return {'cutoff_beijing': cutoff.isoformat(), 'candidates': [], 'pruned': [], 'applied': bool(apply)}
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError('archives_parent_must_be_real_directory')
+    import shutil
+    candidates: list[str] = []
+    pruned: list[str] = []
+    for child in sorted(root.iterdir()):
+        if child.is_symlink() or not child.is_dir():
+            continue
+        manifest_path = child / 'archive-manifest.json'
+        if not manifest_path.is_file() or manifest_path.is_symlink():
+            continue
+        try:
+            doc = json.loads(
+                manifest_path.read_bytes(),
+                object_pairs_hook=reject_duplicates(ValueError, 'duplicate_manifest_key'),
+            )
+            day_str = doc.get('today_beijing') if isinstance(doc, dict) and doc.get('version') == MANIFEST_VERSION else None
+            if type(day_str) is not str or not _DAY_RE.fullmatch(day_str):
+                continue
+            arch_day = date.fromisoformat(day_str)
+        except (OSError, ValueError):
+            continue
+        if arch_day < cutoff:
+            candidates.append(child.name)
+            if apply:
+                shutil.rmtree(child)
+                pruned.append(child.name)
+    return {
+        'cutoff_beijing': cutoff.isoformat(),
+        'candidates': candidates,
+        'pruned': pruned,
+        'applied': bool(apply),
+    }
+
+
+def auto_archive_if_needed(
+    journal_root: Path,
+    anchor_path: Path,
+    archives_parent: Path,
+    *,
+    threshold_rows: int = DEFAULT_AUTO_ARCHIVE_THRESHOLD_ROWS,
+    target_max_rows: int = DEFAULT_TARGET_MAX_ROWS,
+    min_keep_recent: int = DEFAULT_MIN_KEEP_RECENT,
+    keep_days: int = DEFAULT_KEEP_DAYS,
+    retention_days: int = DEFAULT_ARCHIVE_RETENTION_DAYS,
+    current_limits_raw: str | None = None,
+    approval_ref: str = 'auto-maintenance-sre-08',
+    apply: bool = False,
+    today_beijing: date | None = None,
+) -> dict:
+    """#A05 SRE-08: threshold-gated maintenance check/rotation for `m4-outflows.sqlite`.
+
+    Runs read-only `plan()` first; if `attempt_count < threshold_rows` (or nothing archivable),
+    returns `status='BELOW_THRESHOLD'` / `'NOOP'` without touching the live journal. When
+    `attempt_count >= threshold_rows` and `apply=True`, creates a timestamped immutable archive
+    directory under `archives_parent`, runs backup-first `rotate()`, and prunes expired archives.
+    """
+    if type(threshold_rows) is not int or not 10 <= threshold_rows <= 1_000_000:
+        raise ValueError('threshold_rows_out_of_bounds')
+    today = today_beijing or datetime.now(BEIJING).date()
+    preview = plan(
+        journal_root,
+        anchor_path,
+        today_beijing=today,
+        keep_days=keep_days,
+        target_max_rows=target_max_rows,
+        min_keep_recent=min_keep_recent,
+        current_limits_raw=current_limits_raw,
+    )
+    total_rows = int(preview['pre_anchor']['attempt_count'])
+    prune_info = prune_old_archives(
+        archives_parent,
+        today_beijing=today,
+        retention_days=retention_days,
+        apply=apply,
+    )
+    if total_rows < threshold_rows:
+        return {
+            'version': MANIFEST_VERSION,
+            'status': 'BELOW_THRESHOLD',
+            'attempt_count': total_rows,
+            'threshold_rows': threshold_rows,
+            'prune': prune_info,
+        }
+    if int(preview['archive_preview']['archived_count']) == 0:
+        return {
+            'version': MANIFEST_VERSION,
+            'status': 'NO_ARCHIVABLE_ROWS',
+            'attempt_count': total_rows,
+            'threshold_rows': threshold_rows,
+            'prune': prune_info,
+        }
+    if not apply:
+        return {
+            'version': MANIFEST_VERSION,
+            'status': 'ROTATION_RECOMMENDED',
+            'attempt_count': total_rows,
+            'threshold_rows': threshold_rows,
+            'archive_count': preview['archive_preview']['archived_count'],
+            'recommended_m4_limits_json': preview['accounting']['recommended_m4_limits_json'],
+            'prune': prune_info,
+        }
+    if current_limits_raw is None:
+        raise ValueError('current_limits_required_for_auto_archive_apply')
+    archives_parent = Path(archives_parent)
+    archives_parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+    archive_dir = archives_parent / f'm4-archive-{today.isoformat()}-{stamp}-{uuid.uuid4().hex[:8]}'
+    rotated = rotate(
+        journal_root,
+        anchor_path,
+        archive_dir,
+        approval_ref=approval_ref,
+        apply=True,
+        today_beijing=today,
+        keep_days=keep_days,
+        target_max_rows=target_max_rows,
+        min_keep_recent=min_keep_recent,
+        current_limits_raw=current_limits_raw,
+    )
+    return {
+        'version': MANIFEST_VERSION,
+        'status': 'ROTATED',
+        'attempt_count_before': total_rows,
+        'threshold_rows': threshold_rows,
+        'archive_dir': str(archive_dir),
+        'rotation': rotated,
+        'prune': prune_info,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -1164,6 +1316,18 @@ def main(argv: list[str] | None = None) -> int:
     add_common(p_ver, require_limits=False)
     p_ver.add_argument('--archive-dir', type=Path, required=True)
 
+    p_auto = sub.add_parser('auto', help='Threshold-gated periodic archive check/rotation & retention prune (#A05 SRE-08)')
+    add_common(p_auto, require_limits=False)
+    p_auto.add_argument('--archives-parent', type=Path, required=True)
+    p_auto.add_argument('--threshold-rows', type=int, default=DEFAULT_AUTO_ARCHIVE_THRESHOLD_ROWS)
+    p_auto.add_argument('--target-max-rows', type=int, default=DEFAULT_TARGET_MAX_ROWS)
+    p_auto.add_argument('--min-keep-recent', type=int, default=DEFAULT_MIN_KEEP_RECENT)
+    p_auto.add_argument('--keep-days', type=int, default=DEFAULT_KEEP_DAYS)
+    p_auto.add_argument('--retention-days', type=int, default=DEFAULT_ARCHIVE_RETENTION_DAYS)
+    p_auto.add_argument('--approval-ref', default='auto-maintenance-sre-08')
+    p_auto.add_argument('--apply', action='store_true')
+    p_auto.add_argument('--today', default=None)
+
     args = parser.parse_args(argv)
     resolved_limits = (
         read_limits_from_common_env(args.common_env)
@@ -1194,6 +1358,22 @@ def main(argv: list[str] | None = None) -> int:
             target_max_rows=args.target_max_rows,
             min_keep_recent=args.min_keep_recent,
             current_limits_raw=resolved_limits,
+        )
+    elif args.command == 'auto':
+        today = date.fromisoformat(args.today) if args.today else None
+        out = auto_archive_if_needed(
+            args.journal_root,
+            args.anchor,
+            args.archives_parent,
+            threshold_rows=args.threshold_rows,
+            target_max_rows=args.target_max_rows,
+            min_keep_recent=args.min_keep_recent,
+            keep_days=args.keep_days,
+            retention_days=args.retention_days,
+            current_limits_raw=resolved_limits,
+            approval_ref=args.approval_ref,
+            apply=args.apply,
+            today_beijing=today,
         )
     else:
         out = verify(

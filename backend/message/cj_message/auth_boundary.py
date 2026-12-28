@@ -449,16 +449,34 @@ class Boundary:
     def receive_lio(self, token, raw, *, prepare_scope, version, muted=()):
         from .demo_dialogue import receive_lio
         service = self._service(token)
+        # #2196 / Codex S05: validate pending limit up front, then enforce it atomically INSIDE
+        # demo_dialogue._receive()'s transaction AFTER `tx.lock_scope()` (`SELECT ... FOR UPDATE`),
+        # via the `prepare_scope(tx.cur, tx.scope)` hook — zero TOCTOU race and zero edits to pinned demo_dialogue.py!
         limit = user_pending_limit()
+        effective_prepare = prepare_scope
         if limit is not None:
-            # #2196: one traveler cannot queue more than `limit` unanswered Lio messages (a replay of an already
-            # accepted original is never refused, so the App's reconcile-and-retry keeps working).
             mid = _original_message_id(raw)
-            with service.repository.transaction() as tx:
-                pending, known = tx.pending_and_known(mid)
-            if pending >= limit and not known:
-                raise UserBusy(pending)
-        return receive_lio(service, raw, prepare_scope=prepare_scope, version=version, muted=muted)
+
+            def _locked_prepare_and_pending_cap(cur, scope):
+                if prepare_scope is not None:
+                    prepare_scope(cur, scope)
+                cur.execute(
+                    'SELECT count(*) FILTER (WHERE NOT acknowledged), coalesce(bool_or(message_id = %s), false) '
+                    'FROM cj_message_delivery WHERE scope = %s',
+                    (mid, scope),
+                )
+                pending, known = cur.fetchone()
+                if int(pending) >= limit and not bool(known):
+                    raise UserBusy(int(pending))
+
+            effective_prepare = _locked_prepare_and_pending_cap
+        return receive_lio(
+            service,
+            raw,
+            prepare_scope=effective_prepare,
+            version=version,
+            muted=muted,
+        )
 
     def query_dialogue(self, token, message_id):
         from .demo_dialogue import query

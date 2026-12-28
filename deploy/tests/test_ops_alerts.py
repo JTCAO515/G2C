@@ -33,6 +33,8 @@ def isolated_host(tmp_path,monkeypatch):
     monkeypatch.setattr(ops_alerts,'backup_unit_active',lambda:False)
     monkeypatch.setattr(ops_alerts,'worker_signin_counts',lambda:{})
     monkeypatch.setattr(ops_alerts,'CHECK_LOG',str(tmp_path/'check-log.jsonl'))
+    monkeypatch.setattr(ops_alerts,'DEADLINES_PATH',str(tmp_path/'absent-deadlines.json'))
+    monkeypatch.setattr(ops_alerts,'ADOPTION_PATH',str(tmp_path/'absent-adoption.json'))
 
 
 class Inbox:
@@ -407,3 +409,95 @@ def test_worker_signin_counts_reads_only_the_last_hour_and_maps_failures_to_none
     def boom(argv,**kw):raise subprocess.TimeoutExpired(argv,10)
     monkeypatch.setattr(ops_alerts.subprocess,'run',boom)
     assert REAL_SIGNIN_COUNTS() is None
+
+
+def test_authorization_deadline_14_day_advance_alert_and_expiry(tmp_path):
+    """#A05 SRE-11: ops_alerts alerts 14 days ahead of authorization_deadlines.json expiry (Python 3.6 pure math)."""
+    assert ops_alerts._parse_iso_deadline_epoch('2027-05-01T00:00:00+08:00') == 1809100800
+    assert ops_alerts._parse_iso_deadline_epoch('2027-01-01T00:00:00+08:00') == 1798732800
+    assert ops_alerts._parse_iso_deadline_epoch('2027-04-30T16:00:00Z') == 1809100800
+    assert ops_alerts._parse_iso_deadline_epoch('bad-date') is None
+    beat = tmp_path / 'beat.json'
+    deadlines = tmp_path / 'deadlines.json'
+    deadlines.write_text(json.dumps({
+        'deadlines': {
+            'hk_demo': '2027-05-01T00:00:00+08:00',
+            'mac_provider_acceptance': '2027-01-01T00:00:00+08:00',
+        }
+    }))
+    # 15 days before 2027-01-01 00:00+08:00 -> quiet
+    t_safe = 1798732800 - 15 * 86400
+    ops_alerts.backup_succeeded(now=t_safe, path=str(beat))
+    assert ops_alerts.conditions(config(), t_safe, heartbeat_path=str(beat), usage=usage(10),
+                                 deadlines_path=str(deadlines)) == {}
+    # 14 days before -> alerts on mac_provider_acceptance only
+    t_lead = 1798732800 - 14 * 86400
+    ops_alerts.backup_succeeded(now=t_lead, path=str(beat))
+    found = ops_alerts.conditions(config(), t_lead, heartbeat_path=str(beat), usage=usage(10),
+                                  deadlines_path=str(deadlines))
+    assert set(found) == {'deadline:mac_provider_acceptance'}
+    assert 'expires in 14.0 days' in found['deadline:mac_provider_acceptance']
+    # Past deadline -> EXPIRED alert
+    t_past = 1798732800 + 86400
+    ops_alerts.backup_succeeded(now=t_past, path=str(beat))
+    found = ops_alerts.conditions(config(), t_past, heartbeat_path=str(beat), usage=usage(10),
+                                  deadlines_path=str(deadlines))
+    assert set(found) == {'deadline:mac_provider_acceptance'}
+    assert 'EXPIRED 1.0 days ago' in found['deadline:mac_provider_acceptance']
+    # Real repo deadlines file is safe as of 2026-12-28
+    t_today = ops_alerts._parse_iso_deadline_epoch('2026-12-28T12:00:00+08:00')
+    ops_alerts.backup_succeeded(now=t_today, path=str(beat))
+    assert ops_alerts.conditions(config(), t_today, heartbeat_path=str(beat), usage=usage(10),
+                                 deadlines_path=str(ROOT / 'backend/usage/cj_usage/authorization_deadlines.json')) == {}
+
+
+def test_outflows_attempt_count_alert_threshold(tmp_path):
+    """#A05 SRE-08: alert when m4-outflows.sqlite attempt_count reaches threshold in adoption.json."""
+    beat = tmp_path / 'beat.json'
+    ops_alerts.backup_succeeded(now=1000, path=str(beat))
+    adoption = tmp_path / 'adoption.json'
+    adoption.write_text(json.dumps({'value': {'attempt_count': 7999}, 'signature': 'ab' * 64}))
+    assert ops_alerts.conditions(config(), 1000, heartbeat_path=str(beat), usage=usage(10),
+                                 adoption_path=str(adoption)) == {}
+    adoption.write_text(json.dumps({'value': {'attempt_count': 8000}, 'signature': 'ab' * 64}))
+    found = ops_alerts.conditions(config(), 1000, heartbeat_path=str(beat), usage=usage(10),
+                                  adoption_path=str(adoption))
+    assert set(found) == {'budget_ledger:outflows_rows'}
+    assert 'attempt_count=8000' in found['budget_ledger:outflows_rows']
+
+
+def test_codex_t02_oss_recovery_headroom_alert(tmp_path):
+    """Codex T02: ops_alerts alerts before OSS quota loses 8 req + 130 MiB dual-package recovery headroom."""
+    beat = tmp_path / 'beat.json'
+    ops_alerts.backup_succeeded(now=1000, path=str(beat))
+    auth = tmp_path / 'oss.json'
+    auth.write_text(json.dumps({
+        'mode': 'paid_capped', 'request_limit': 600, 'byte_limit': 2 * 1024**3, 'hold_limit_fen': 1300
+    }))
+    usage_file = tmp_path / 'usage.json'
+    # Safe headroom: 100 req, 500 MiB -> quiet
+    usage_file.write_text(json.dumps({'value': {'requests': 100, 'reserved_bytes': 500 * 1024 * 1024}, 'signature': 'ab' * 64}))
+    raw_before = usage_file.read_bytes()
+    assert ops_alerts.conditions(
+        config(), 1000, heartbeat_path=str(beat), usage=usage(10),
+        oss_usage_path=str(usage_file), oss_authority_path=str(auth),
+    ) == {}
+    assert usage_file.read_bytes() == raw_before  # never mutates signed usage counter
+
+    # Low request headroom: 595/600 (only 5 left < 8 reserved) -> alerts
+    usage_file.write_text(json.dumps({'value': {'requests': 595, 'reserved_bytes': 10 * 1024 * 1024}, 'signature': 'ab' * 64}))
+    found = ops_alerts.conditions(
+        config(), 1000, heartbeat_path=str(beat), usage=usage(10),
+        oss_usage_path=str(usage_file), oss_authority_path=str(auth),
+    )
+    assert set(found) == {'oss_backup:recovery_headroom'}
+    assert 'requests_remaining=5<8' in found['oss_backup:recovery_headroom']
+
+    # Low hold_fen headroom: 445 req + 1.85 GiB -> projected hold exceeds 1300 fen -> alerts
+    usage_file.write_text(json.dumps({'value': {'requests': 445, 'reserved_bytes': int(1.85 * 1024**3)}, 'signature': 'ab' * 64}))
+    found2 = ops_alerts.conditions(
+        config(), 1000, heartbeat_path=str(beat), usage=usage(10),
+        oss_usage_path=str(usage_file), oss_authority_path=str(auth),
+    )
+    assert set(found2) == {'oss_backup:recovery_headroom'}
+    assert 'projected_hold_fen=' in found2['oss_backup:recovery_headroom']

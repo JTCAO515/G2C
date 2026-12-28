@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily check and retention pruning for m4-outflows.sqlite budget ledger (#A05 SRE-08)
+
+[Timer]
+OnCalendar=*-*-* 04:15:00 Asia/Shanghai
+RandomizedDelaySec=10m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

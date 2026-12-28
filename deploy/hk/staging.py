@@ -35,11 +35,18 @@ def environment(config=None):
 
 
 @contextmanager
-def cluster(*,root=None,resume=False):
+def cluster(*,root=None,resume=False,base_dir=None):
     if os.getuid()==0:raise ValueError('private_staging_requires_unprivileged_operator')
     durable=root is not None
     if durable and Path(root).is_symlink():raise ValueError('original_cluster_directory_symlink_refused')
-    directory=nullcontext(str(Path(root).resolve())) if durable else tempfile.TemporaryDirectory(prefix='g2c-stage-')
+    # #A05 SRE-06: place non-durable PG17 staging cluster on disk-backed staging directory (never 768m /tmp tmpfs)
+    # when base_dir or CJ_BACKUP_STAGING_DIR is provided; Unix socket stays in /tmp (0-byte inode, avoids 107-byte path cap).
+    stage_parent=base_dir if base_dir is not None else os.environ.get('CJ_BACKUP_STAGING_DIR')
+    if not durable and stage_parent:
+        stage_parent=str(Path(stage_parent).resolve())
+        Path(stage_parent).mkdir(mode=0o700,parents=True,exist_ok=True)
+    directory=(nullcontext(str(Path(root).resolve())) if durable
+               else tempfile.TemporaryDirectory(prefix='g2c-stage-',dir=stage_parent or None))
     with directory as directory_name:
         root=Path(directory_name)
         if durable and not resume:root.mkdir(mode=0o700)
@@ -136,12 +143,17 @@ def sequence_state(connection,names):
 
 
 def state(connection,tables):
-    """Canonical UTC row multiset hashes; no row text enters a manifest or log."""
+    """Canonical UTC row multiset hashes; streamed incrementally to bound RAM (no row text enters manifest/log)."""
     result={}
     for table in business_tables(tables):
-        rows=connection.execute(sql.SQL("SELECT encode(sha256(convert_to(row_to_json(t)::text,'UTF8')),'hex') FROM {} t ORDER BY 1").format(
-            sql.Identifier(*table.split('.')))).fetchall()
-        result[table]=dict(count=len(rows),sha256=hashlib.sha256(''.join(row[0] for row in rows).encode('ascii')).hexdigest())
+        hasher=hashlib.sha256();count=0
+        with connection.cursor() as cur:
+            cur.execute(sql.SQL("SELECT encode(sha256(convert_to(row_to_json(t)::text,'UTF8')),'hex') FROM {} t ORDER BY 1").format(
+                sql.Identifier(*table.split('.'))))
+            for row in cur:
+                count+=1
+                hasher.update(row[0].encode('ascii'))
+        result[table]=dict(count=count,sha256=hasher.hexdigest())
     return result
 
 
@@ -168,7 +180,8 @@ def dump(source,tables,destination,schema_root,*,prepared=None):
     names=sequence_names(source)
     if names!=profile['sequences']:raise ValueError('exact_staging_sequence_inventory_required')
     sequences=sequence_state(source,names)
-    with cluster() if prepared is None else nullcontext(prepared) as config:
+    stage_base=os.environ.get('CJ_BACKUP_STAGING_DIR') or str(Path(destination).resolve().parent)
+    with cluster(base_dir=stage_base) if prepared is None else nullcontext(prepared) as config:
         def apply(*files):apply_files(config,schema_root,*files)
         if prepared is None:apply('roles.sql','pre-data.sql')
         else:

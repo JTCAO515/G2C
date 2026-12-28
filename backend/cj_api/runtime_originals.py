@@ -214,7 +214,7 @@ class RuntimeOriginals:
             scope=context.scope
             row,usage=self._operation(scope,source,operation_id)
             require(row[1]=='model.lio_intake.9'and row[0]=='model.lio_intake.0','ORIGINAL_REJECTED_INTAKE_REQUIRED')
-            try:data=RejectedIntakeSink(directory).read(reference)
+            try:data=RejectedIntakeSink(directory,mode='raw_verified').read(reference)
             except (OSError,ValueError,CaptureUnavailable):raise Unavailable('ORIGINAL_REJECTED_INTAKE_UNAVAILABLE')from None
             expected=sha256(canonical([scope,source[0][1],row[0],usage.command.attempt_id])).hexdigest()
             require(reference==expected and data['reference']==expected and

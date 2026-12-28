@@ -536,7 +536,9 @@ class M52505LocalV4EndToEndRegressionTests(unittest.TestCase):
             self.assertEqual(fault_audit['evaluation']['counts']['timeout'], 1)
             self.assertEqual(fault_audit['evaluation']['counts']['missing_metric'], 1)
 
-            # Round-trip the exported JSONL directly into `--mode evaluate-jsonl`
+            # Round-trip the exported synthetic JSONL directly into `--mode evaluate-jsonl`:
+            # Codex S06: MUST refuse L2 PASS (rc=3, verdict=SYNTHETIC_NOT_L2, evidence_tier=local_synthetic)
+            # while still preserving exact sample counts & p95 latency diagnostics.
             buf2 = io.StringIO()
             with contextlib.redirect_stdout(buf2):
                 rc_eval = bench.main([
@@ -545,9 +547,11 @@ class M52505LocalV4EndToEndRegressionTests(unittest.TestCase):
                     '--candidate-version', 'Build 109-roundtrip',
                     '--json-out', str(eval_json_path),
                 ])
-            self.assertEqual(rc_eval, 0)
+            self.assertEqual(rc_eval, 3)
             rt = json.loads(eval_json_path.read_text(encoding='utf-8'))
-            self.assertEqual(rt['verdict'], 'PASS')
+            self.assertEqual(rt['verdict'], 'SYNTHETIC_NOT_L2')
+            self.assertEqual(rt['evidence_tier'], 'local_synthetic')
+            self.assertFalse(rt['l2_eligible'])
             self.assertEqual(rt['counts']['valid'], len(bundle['scenarios']))
             self.assertAlmostEqual(
                 rt['first_text_complete_denominator']['p95_ms'],
@@ -903,6 +907,46 @@ class M52505R1HardeningRegressionTests(unittest.TestCase):
         rec = tracker.finalize(outcome='verified')
         self.assertAlmostEqual(rec.queue_ms or 0.0, 33.0, places=3)
         self.assertEqual(rec.segments['queue'].count, 1)
+
+    def test_codex_s06_offline_synthetic_jsonl_never_labelled_l2_pass(self) -> None:
+        """Codex S06: exporting local-v4 JSONL and feeding it to --mode evaluate-jsonl MUST refuse L2 PASS."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            jsonl_path = Path(td) / 'local_synth.jsonl'
+            rc_local = bench.main(['--mode', 'local-v4', '--jsonl-out', str(jsonl_path)])
+            self.assertEqual(rc_local, 0)
+            self.assertTrue(jsonl_path.is_file())
+
+            # Evaluate that exported synthetic JSONL via evaluate-jsonl -> MUST NOT pass as L2!
+            json_out = Path(td) / 'eval.json'
+            md_out = Path(td) / 'eval.md'
+            rc_eval = bench.main([
+                '--mode', 'evaluate-jsonl',
+                '--input', str(jsonl_path),
+                '--json-out', str(json_out),
+                '--md-out', str(md_out),
+            ])
+            self.assertEqual(rc_eval, 3)
+            report = json.loads(json_out.read_text(encoding='utf-8'))
+            self.assertEqual(report['evidence_tier'], 'local_synthetic')
+            self.assertFalse(report['l2_eligible'])
+            self.assertEqual(report['verdict'], 'SYNTHETIC_NOT_L2')
+            self.assertGreaterEqual(report['synthetic_sample_count'], 10)
+            md = md_out.read_text(encoding='utf-8')
+            self.assertNotIn('# Issue #2505 L2 规划类首段正文延迟评分报告（`PASS`）', md)
+            self.assertIn('非 L2', md)
+
+            # Even if someone strips `synthetic: true` and `source_format`, `simulated_stub_ms` still blocks L2!
+            stripped_lines = []
+            for raw in jsonl_path.read_text(encoding='utf-8').splitlines():
+                obj = json.loads(raw)
+                obj.pop('synthetic', None)
+                obj.pop('source_format', None)
+                stripped_lines.append(json.dumps(obj))
+            parsed = bench.parse_jsonl_lines_detailed(stripped_lines)
+            rep_stripped = bench.evaluate_planning_samples(parsed.samples, evaluation_scope='l2_jsonl')
+            self.assertEqual(rep_stripped['evidence_tier'], 'local_synthetic')
+            self.assertEqual(rep_stripped['verdict'], 'SYNTHETIC_NOT_L2')
 
 
 if __name__ == '__main__':

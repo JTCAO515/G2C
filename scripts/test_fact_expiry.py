@@ -28,6 +28,8 @@ class Fixture:
             shutil.copytree(ROOT / folder, self.root / folder)
         (self.root / fact_expiry.ARRIVAL_RULES).parent.mkdir(parents=True)
         shutil.copy(ROOT / fact_expiry.ARRIVAL_RULES, self.root / fact_expiry.ARRIVAL_RULES)
+        (self.root / fact_expiry.AUTHORIZATION_DEADLINES).parent.mkdir(parents=True)
+        shutil.copy(ROOT / fact_expiry.AUTHORIZATION_DEADLINES, self.root / fact_expiry.AUTHORIZATION_DEADLINES)
         self.far_future()
 
     def edit(self, rel, change):
@@ -49,6 +51,8 @@ class Fixture:
                 if policy.get('valid_until') is not None:
                     policy['valid_until'] = '2099-01-01'
         self.edit(fact_expiry.ARRIVAL_RULES, arrival)
+        self.edit(fact_expiry.AUTHORIZATION_DEADLINES,
+                  lambda d: d['deadlines'].update({k: '2099-01-01T00:00:00+08:00' for k in d['deadlines']}))
 
     def first_entry_file(self):
         return next((self.root / 'knowledge/visitor/entries').glob('*.json')).relative_to(self.root)
@@ -191,6 +195,69 @@ class FactExpiryTests(unittest.TestCase):
             if path.parent.name not in not_served and '"expires_on"' in path.read_text(encoding='utf-8'):
                 served.add(path.parent.relative_to(ROOT).as_posix())
         self.assertEqual(served - set(fact_expiry.VISITOR_DIRS), set())
+
+    def test_authorization_deadlines_warn_14_days_ahead_and_gate_fails_closed(self):
+        items = fact_expiry.collect()
+        auth_ids = {i.id for i in items if i.kind == 'authorization'}
+        self.assertEqual(auth_ids, {'authorization.hk_demo', 'authorization.mac_provider_acceptance',
+                                    'authorization.oss_backup', 'authorization.supabase_test'})
+        # Real repository as of 2026-12-28: technical authorization deadlines have 0 expired and 0 within 14 days!
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = fact_expiry.main([
+                '--as-of', '2026-12-28', '--scope', 'authorization', '--strict', '--fail-within-days', '14', '--json'
+            ])
+        self.assertEqual(code, 0, out.getvalue())
+        report = json.loads(out.getvalue())
+        self.assertEqual(report['expired'], [])
+        self.assertEqual(report['gate_hits'], [])
+
+        # Real repository as of 2026-12-28 (scope=all): JT-approved naturally expired `pazhou-transport`
+        # is surfaced honestly in `deferred_natural_expiries` (never whitewashed, separated from actionable expired).
+        out_all = io.StringIO()
+        with redirect_stdout(out_all):
+            code_all = fact_expiry.main(['--as-of', '2026-12-28', '--json'])
+        self.assertEqual(code_all, 0, out_all.getvalue())
+        report_all = json.loads(out_all.getvalue())
+        self.assertNotIn('business.guangzhou.pazhou-transport', [e['id'] for e in report_all['expired']])
+        self.assertEqual(
+            [d['id'] for d in report_all['deferred_natural_expiries']],
+            ['business.guangzhou.pazhou-transport'],
+        )
+        # In fixture with ONLY a deferred natural expiry, --strict & --fail-within-days 14 do NOT block CI!
+        self.fixture.root.joinpath('knowledge/business').mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / 'knowledge/business/guangzhou.v1.json', self.fixture.root / 'knowledge/business/guangzhou.v1.json')
+        code_def, out_def = self.fixture.run('--strict', '--fail-within-days', '14', '--json')
+        self.assertEqual(code_def, 0, out_def)
+        # And 14 days before 2027-05-01 (e.g. 2027-04-20), authorization gate fails closed!
+        out_apr = io.StringIO()
+        with redirect_stdout(out_apr):
+            code_apr = fact_expiry.main([
+                '--as-of', '2027-04-20', '--scope', 'authorization', '--strict', '--fail-within-days', '14', '--json'
+            ])
+        self.assertEqual(code_apr, 2, out_apr.getvalue())
+
+        # Fixture: moving mac_provider_acceptance to 14 days ahead warns and trips --fail-within-days 14.
+        due_14 = (AS_OF + timedelta(days=14)).isoformat() + 'T00:00:00+08:00'
+        self.fixture.edit(fact_expiry.AUTHORIZATION_DEADLINES,
+                          lambda d: d['deadlines'].update(mac_provider_acceptance=due_14))
+        code, text = self.fixture.run()
+        self.assertEqual(code, 0)
+        self.assertIn('授权到期', text)
+        self.assertIn('authorization.mac_provider_acceptance', text)
+        self.assertIn('还剩 14 天', text)
+        code, text = self.fixture.run('--fail-within-days', '14', '--json')
+        self.assertEqual(code, 2)
+        self.assertEqual([h['id'] for h in json.loads(text)['gate_hits']], ['authorization.mac_provider_acceptance'])
+        # 15 days ahead does not trip --fail-within-days 14.
+        due_15 = (AS_OF + timedelta(days=15)).isoformat() + 'T00:00:00+08:00'
+        self.fixture.edit(fact_expiry.AUTHORIZATION_DEADLINES,
+                          lambda d: d['deadlines'].update(mac_provider_acceptance=due_15))
+        self.assertEqual(self.fixture.run('--fail-within-days', '14')[0], 0)
+        # Malformed timestamp fails closed with exit code 1.
+        self.fixture.edit(fact_expiry.AUTHORIZATION_DEADLINES,
+                          lambda d: d['deadlines'].update(mac_provider_acceptance='2027-01-01'))
+        self.assertEqual(self.fixture.run()[0], 1)
 
 
 if __name__ == '__main__':

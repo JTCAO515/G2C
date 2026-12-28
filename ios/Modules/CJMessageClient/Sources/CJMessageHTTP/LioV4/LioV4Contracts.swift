@@ -1032,6 +1032,8 @@ public enum LioV4ServerError: Error, Equatable, Sendable {
     case focusRevisionConflict
     case staleSession
     case cursorExpired(minRetainedSeq: Int, snapshotURL: String?)
+    case rateLimited(retryAfterSeconds: TimeInterval?)
+    case serviceUnavailable(retryAfterSeconds: TimeInterval?)
     case permitTimeout
     case serviceFailClosed
     case invalidCursor

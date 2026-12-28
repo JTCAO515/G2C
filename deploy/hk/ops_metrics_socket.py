@@ -33,7 +33,7 @@ import math
 import os
 from pathlib import Path
 import re
-from socketserver import StreamRequestHandler, UnixStreamServer
+from socketserver import StreamRequestHandler, ThreadingUnixStreamServer, UnixStreamServer
 import stat
 import threading
 
@@ -98,8 +98,11 @@ def parse_pricing(raw: str | None) -> dict[str, dict[str, float]]:
         if type(model) is not str or not MODEL_NAME_RE.fullmatch(model) or type(rates) is not dict:
             raise ValueError('invalid pricing entry')
         parsed: dict[str, float] = {}
+        # Codex G07: never silently default missing input/output rates to 0.0 (fail closed).
+        if 'input_per_1m_usd' not in rates or 'output_per_1m_usd' not in rates:
+            raise ValueError('explicit input_per_1m_usd and output_per_1m_usd required')
         for key in ('input_per_1m_usd', 'output_per_1m_usd', 'cached_per_1m_usd'):
-            val = rates.get(key, 0.0)
+            val = rates[key] if key in rates else rates['input_per_1m_usd']
             if type(val) not in (int, float) or not math.isfinite(val) or val < 0 or val > 10000:
                 raise ValueError('invalid pricing rate')
             parsed[key] = float(val)
@@ -199,6 +202,32 @@ def _read_api_health(directory: Path | None, now: datetime) -> dict | None:
         os.close(dir_fd)
 
 
+def _unwrap_backup_doc(doc: dict) -> dict | None:
+    """#A05 SRE-10: unwrap signed checkpoint envelope `{"value": {...}, "signature": "<128-hex>"}`.
+
+    Verifies Ed25519 signature fail-closed when `CJ_BETA_RECOVERY_PUBLIC_B64` is configured;
+    otherwise enforces canonical 64-byte hex signature shape before reading inner `value`.
+    Plain unsigned backup status dicts remain accepted for offline fixtures.
+    """
+    if set(doc) == {'value', 'signature'}:
+        inner = doc.get('value')
+        sig = doc.get('signature')
+        if type(inner) is not dict or type(sig) is not str or re.fullmatch(r'[0-9a-f]{128}', sig) is None:
+            return None
+        pub_b64 = os.environ.get('CJ_BETA_RECOVERY_PUBLIC_B64', '').strip()
+        if pub_b64:
+            try:
+                import base64
+                from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+                public = Ed25519PublicKey.from_public_bytes(base64.b64decode(pub_b64, validate=True))
+                canonical = json.dumps(inner, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
+                public.verify(bytes.fromhex(sig), canonical)
+            except Exception:
+                return None
+        return inner
+    return doc
+
+
 def _read_backup_health(path: Path | None, now: datetime) -> dict:
     """Read backup status JSON (e.g. deploy/hk/backup.py daily.json) without modifying anything."""
     unknown = {'status': 'unknown', 'last_day': None, 'last_updated_at': None, 'state': None}
@@ -215,6 +244,9 @@ def _read_backup_health(path: Path | None, now: datetime) -> dict:
         if len(raw) > MAX_BACKUP_BYTES:
             return unknown
         doc = json.loads(raw.decode('utf-8'), object_pairs_hook=reject_duplicates(ValueError, 'duplicate backup key'))
+        if type(doc) is not dict:
+            return unknown
+        doc = _unwrap_backup_doc(doc)
         if type(doc) is not dict:
             return unknown
         day = doc.get('day') if type(doc.get('day')) is str and re.fullmatch(r'[0-9]{8}', doc['day']) else None
@@ -432,10 +464,17 @@ class OpsMetricsReader:
                     })
                 total_cost_24h = round(cost_sum_24h, 6) if (self._pricing and (not rows or all_priced)) else None
                 total_cost_7d = round(cost_sum_7d, 6) if (self._pricing and (not rows or all_priced)) else None
-                dau_val = active_users['dau_24h']
+                # Codex G07: numerator & denominator MUST share the exact same rolling 24h window and
+                # model-active user cohort (never mix rolling 24h trace cost with Beijing calendar-day DAU).
+                cohort_row = cur.execute("""
+                    SELECT count(DISTINCT scope)
+                    FROM public.cj_lio_turn_trace
+                    WHERE kind = 'model' AND created_at >= %s
+                """, (now - timedelta(hours=24),)).fetchone()
+                active_model_users_24h = int(cohort_row[0]) if (cohort_row and cohort_row[0] is not None) else None
                 per_active = (
-                    round(total_cost_24h / dau_val, 6)
-                    if (total_cost_24h is not None and dau_val is not None and dau_val > 0)
+                    round(total_cost_24h / active_model_users_24h, 6)
+                    if (total_cost_24h is not None and active_model_users_24h is not None and active_model_users_24h > 0)
                     else None
                 )
                 llm_usage = {
@@ -623,7 +662,7 @@ def _serve(path: Path, group: int, reader: OpsMetricsReader):
             except OSError:
                 pass
 
-    with UnixStreamServer(str(path), Handler) as server:
+    with ThreadingUnixStreamServer(str(path), Handler) as server:
         os.chown(path, -1, group)
         path.chmod(0o660)
         thread = threading.Thread(target=server.serve_forever, name='g2c-ops-metrics', daemon=True)

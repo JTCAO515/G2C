@@ -77,7 +77,7 @@ def exercise(root,conninfo):
     services=RealServices(model,'fixture-no-live-key',frozenset({subject}),demo_subjects=frozenset({subject}),national_subjects=frozenset({subject}))
     tools=RealTools(services,buffered_streaming_subjects=frozenset({subject}))
     checker=checker_for(auth);boundary=Boundary(checker,lambda principal:database.message_repository(scope_for(principal.issuer,principal.subject)),lambda:str(uuid.uuid4()))
-    directory=root/'rejected';directory.mkdir(mode=0o700);sink=RejectedIntakeSink(directory)
+    directory=root/'rejected';directory.mkdir(mode=0o700);sink=RejectedIntakeSink(directory,mode='raw_verified')
     actual_reject=IntakeCapture.reject;captures=[]
     def rejected(capture,code,raw):
         receipt=actual_reject(capture,code,raw)
