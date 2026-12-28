@@ -2920,3 +2920,218 @@ test('formatChinaLocalDate renders explicit absolute dates across all 8 locales 
   assert.equal(formatChinaLocalDate('not-a-date', 'en', 'dinner'), null);
   assert.doesNotMatch(formatChinaLocalDate('2026-12-27', 'zh', null), /18:00/);
 });
+
+// ---------------------------------------------------------------------------
+// 14. P0-FIX-5 Regressions: Web 410 Snapshot Tombstone Dispatch, Null Epoch, 409 Refresh & Clarify Episode
+// ---------------------------------------------------------------------------
+
+test('P0-FIX-5: V4SseClient.recoverFromSnapshot dispatches updatedInPlace tombstones & redacted receipts to onEvent and metrics', async () => {
+  const sentinel = 'SYNTHETIC_WEB_P05 Rosewood Suite #7721';
+  let callIndex = 0;
+  const delivered = [];
+  const tombstones = [];
+  const redactedReceipts = [];
+  const reconnectNotices = [];
+  const sleeps = [];
+
+  const sseStream = new ReadableStream({
+    start(controller) {
+      const enc = new TextEncoder();
+      const ev1 = {
+        turn_id: 't_p05_web',
+        seq: 1,
+        event_type: 'verified_block',
+        cursor: 'seq:1',
+        tombstone: false,
+        redacted: false,
+        payload: { text: sentinel },
+      };
+      const ev2 = {
+        turn_id: 't_p05_web',
+        seq: 2,
+        event_type: 'receipt',
+        cursor: 'seq:2',
+        tombstone: false,
+        redacted: false,
+        payload: { action_id: 'act_web_p05', outcome: 'SAVED', display_summary: sentinel },
+      };
+      controller.enqueue(enc.encode(`event: verified_block\nid: seq:1\ndata: ${JSON.stringify(ev1)}\n\n`));
+      controller.enqueue(enc.encode(`event: receipt\nid: seq:2\ndata: ${JSON.stringify(ev2)}\n\n`));
+      controller.close(); // Drop before terminal -> triggers reconnect
+    },
+  });
+
+  const client = new V4SseClient({
+    fetchImpl: async (url) => {
+      callIndex += 1;
+      if (callIndex === 1) {
+        return new Response(sseStream, { status: 200, headers: { 'Content-Type': 'text/event-stream' } });
+      }
+      if (callIndex === 2) {
+        // Reconnect returns 410 Gone after memory_epoch drift / prior slot erasure
+        return Response.json(
+          { error: { code: 'CURSOR_EXPIRED', min_retained_seq: 1, memory_epoch: 2 } },
+          { status: 410 },
+        );
+      }
+      if (callIndex === 3) {
+        // Snapshot recovery returns seq=1 tombstoned, seq=2 redacted receipt (still running -> triggers backoff + reconnect)
+        assert.ok(url.includes('snapshot'), `expected snapshot URL, got ${url}`);
+        return Response.json({
+          turn_id: 't_p05_web',
+          status: 'running',
+          last_seq: 2,
+          memory_epoch: 2,
+          events: [
+            { turn_id: 't_p05_web', seq: 1, event_type: 'verified_block', cursor: 'seq:1', tombstone: true, payload: null },
+            {
+              turn_id: 't_p05_web',
+              seq: 2,
+              event_type: 'receipt',
+              cursor: 'seq:2',
+              tombstone: false,
+              redacted: true,
+              payload: { action_id: 'act_web_p05', outcome: 'SAVED', display_summary: sentinel },
+            },
+          ],
+        });
+      }
+      // Next events leg delivers terminal seq=3
+      return Response.json({
+        turn_id: 't_p05_web',
+        events: [{ turn_id: 't_p05_web', seq: 3, event_type: 'end', cursor: 'seq:3', payload: { outcome: 'saved' } }],
+      });
+    },
+    sleep: async (ms) => {
+      sleeps.push(ms);
+    },
+    retryDelayMs: 50,
+    locale: () => 'en',
+  });
+
+  const res = await client.consumeTurn({
+    turnId: 't_p05_web',
+    initialMemoryEpoch: 1,
+    buildEventsUrl: (tid, after) => `/api/chat?op=v2-events&turn_id=${tid}&after_seq=${after}`,
+    buildSnapshotUrl: (tid) => `/api/chat?op=v2-snapshot&turn_id=${tid}`,
+    onEvent: (ev) => delivered.push(ev),
+    onTombstone: (ev) => tombstones.push(ev),
+    onRedactedReceipt: (ev) => redactedReceipts.push(ev),
+    onReconnect: (info) => reconnectNotices.push(info),
+  });
+
+  assert.equal(res.terminalReached, true);
+  assert.equal(res.reconciler.lastKnownMemoryEpoch, 2);
+  // Both seq=1 tombstone and seq=2 redacted receipt MUST be dispatched to onEvent & specialized callbacks!
+  assert.equal(tombstones.length, 1);
+  assert.equal(tombstones[0].seq, 1);
+  assert.equal(tombstones[0].payload, null);
+  assert.equal(redactedReceipts.length, 1);
+  assert.equal(redactedReceipts[0].seq, 2);
+  assert.equal(redactedReceipts[0].payload.outcome, 'SAVED');
+  assert.ok(!JSON.stringify(redactedReceipts[0]).includes(sentinel));
+  const updatedSeq1 = delivered.filter((e) => e.seq === 1).at(-1);
+  const updatedSeq2 = delivered.filter((e) => e.seq === 2).at(-1);
+  assert.equal(updatedSeq1.tombstone, true);
+  assert.equal(updatedSeq2.redacted, true);
+  assert.ok(reconnectNotices.some((n) => n.reason === 'cursor_expired_410' && n.memoryEpoch === 2));
+  assert.ok(sleeps.length >= 1);
+});
+
+test('P0-FIX-5: CursorStreamReconciler with null initialMemoryEpoch fail-closed tombstones pre-window events on 410 truncation', () => {
+  const rec = new CursorStreamReconciler({ initialMemoryEpoch: null, locale: 'en' });
+  rec.ingest({
+    turn_id: 't_null_ep',
+    seq: 1,
+    event_type: 'verified_block',
+    cursor: 'seq:1',
+    payload: { text: 'SECRET_PRE_WINDOW_NULL_EPOCH' },
+  });
+  const res = rec.applySnapshot(
+    {
+      turn_id: 't_null_ep',
+      status: 'completed',
+      last_seq: 3,
+      min_retained_seq: 3,
+      memory_epoch: null,
+      events: [
+        { turn_id: 't_null_ep', seq: 3, event_type: 'end', cursor: 'seq:3', payload: { outcome: 'done' } },
+      ],
+    },
+    { authorizedMinRetainedSeq: 3 },
+  );
+  assert.equal(res.updatedInPlace.length, 1);
+  assert.equal(res.updatedInPlace[0].seq, 1);
+  assert.equal(res.updatedInPlace[0].tombstone, true);
+  assert.equal(res.updatedInPlace[0].payload, null);
+  assert.ok(!JSON.stringify(rec.appliedEvents).includes('SECRET_PRE_WINDOW_NULL_EPOCH'));
+});
+
+test('P0-FIX-5: V4SseClient snapshot recovery parses 409 stale_session into err.data and invokes onAuthRefresh', async () => {
+  let refreshCalled = 0;
+  let snapAttempts = 0;
+  const client = new V4SseClient({
+    fetchImpl: async (url) => {
+      if (url.includes('v2-events')) {
+        return Response.json({ error: { code: 'CURSOR_EXPIRED', min_retained_seq: 1 } }, { status: 410 });
+      }
+      snapAttempts += 1;
+      if (snapAttempts === 1) {
+        return Response.json({ error: 'stale_session' }, { status: 409 });
+      }
+      return Response.json({
+        turn_id: 't_409',
+        status: 'completed',
+        last_seq: 1,
+        memory_epoch: 1,
+        events: [{ turn_id: 't_409', seq: 1, event_type: 'end', cursor: 'seq:1', payload: { outcome: 'done' } }],
+      });
+    },
+    sleep: async () => {},
+    locale: () => 'en',
+  });
+
+  const snapRes = await client.consumeTurn({
+    turnId: 't_409',
+    initialMemoryEpoch: 1,
+    buildEventsUrl: (tid, after) => `/api/chat?op=v2-events&turn_id=${tid}&after_seq=${after}`,
+    buildSnapshotUrl: (tid) => `/api/chat?op=v2-snapshot&turn_id=${tid}`,
+    onAuthRefresh: async (status, errBody) => {
+      refreshCalled += 1;
+      assert.equal(status, 409);
+      assert.equal(errBody?.error, 'stale_session');
+      return true;
+    },
+  });
+  assert.equal(refreshCalled, 1);
+  assert.equal(snapAttempts, 2);
+  assert.equal(snapRes.terminalReached, true);
+});
+
+test('P0-FIX-5: Clarify branch choice from preview->inspect resolves fresh object episodeId without revision conflict', () => {
+  const ctrl = new ViewGenerationController({ deviceAlias: 'web_p05', viewId: 'tab_p05' });
+  const f1 = ctrl.transitionFocus({
+    episodeId: 'ep_explore_p05',
+    journeyId: null,
+    mode: 'preview',
+    legs: [{ leg_no: 1, city_key: 'CN_110000' }],
+    memoryEpoch: 1,
+  });
+  const nextEp = ctrl.resolveEpisodeId({
+    preferredEpisodeId: f1.episodeId,
+    mode: 'inspect',
+    journeyId: null,
+  });
+  assert.notEqual(nextEp, f1.episodeId);
+  const f2 = ctrl.transitionFocus({
+    episodeId: nextEp,
+    journeyId: null,
+    mode: 'inspect',
+    legs: [{ leg_no: 1, city_key: 'CN_110000' }],
+    focusRefs: { subject: 'venue_sanlitun' },
+    memoryEpoch: 1,
+  });
+  assert.equal(f2.revision, 2);
+  assert.equal(f2.mode, 'inspect');
+  assert.equal(f2.focusRefs.subject, 'venue_sanlitun');
+});

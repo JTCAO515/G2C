@@ -1816,10 +1816,40 @@ class V4TurnEngine:
                         rt.min_retained_seq,
                         memory_epoch=snap.memory_epoch,
                     )
+                prior = [ev for ev in rt.events if ev.seq <= after_seq] if after_seq > 0 else []
                 selected = [ev for ev in rt.events if ev.seq > after_seq]
                 last_seq = rt.events[-1].seq if rt.events else 0
                 terminal = rt.terminal_emitted
                 timing = rt.build_timing()
+
+            if after_seq > 0:
+                # WS0-P0-1: reconnect with after_seq > 0 MUST fail closed with 410 Gone whenever
+                # memory_epoch drifted or any previously delivered event (seq <= after_seq) turned
+                # tombstone / redacted under the live fence, forcing /snapshot recovery.
+                if prior:
+                    for prior_ev in prior:
+                        if not _epochs_equal(snap.memory_epoch, prior_ev.source_memory_epoch):
+                            raise CursorExpiredError(
+                                turn_id,
+                                after_seq,
+                                rt.min_retained_seq,
+                                memory_epoch=snap.memory_epoch,
+                            )
+                        prior_we = self._project_event_under_fence(scope, prior_ev, snap)
+                        if prior_we.tombstone or prior_we.redacted:
+                            raise CursorExpiredError(
+                                turn_id,
+                                after_seq,
+                                rt.min_retained_seq,
+                                memory_epoch=snap.memory_epoch,
+                            )
+                elif not _epochs_equal(snap.memory_epoch, rt.binding.memory_epoch):
+                    raise CursorExpiredError(
+                        turn_id,
+                        after_seq,
+                        rt.min_retained_seq,
+                        memory_epoch=snap.memory_epoch,
+                    )
 
             wire_events = [self._project_event_under_fence(scope, ev, snap) for ev in selected]
             return TurnEventsReplayResponse(
@@ -2053,7 +2083,9 @@ def _mount_v2_turn_handlers(
                 wait_fn(scope, created.run_ref)
             try:
                 snap = engine.authorized_snapshot(scope, created.turn_id)
-                return created.model_copy(update={'status': snap.status, 'timing': snap.timing})
+                return created.model_copy(
+                    update={'status': snap.status, 'timing': snap.timing, 'memory_epoch': snap.memory_epoch}
+                )
             except Exception:
                 return created
         plan_req = plan_request_factory(scope, body, created)
@@ -2070,7 +2102,9 @@ def _mount_v2_turn_handlers(
             expected_epoch=body.memory_epoch,
         )
         snap = engine.authorized_snapshot(scope, created.turn_id)
-        return created.model_copy(update={'status': snap.status, 'timing': snap.timing})
+        return created.model_copy(
+            update={'status': snap.status, 'timing': snap.timing, 'memory_epoch': snap.memory_epoch}
+        )
 
     @target.post(f'{path_prefix}/turns', response_model=TurnCreateResponse)
     async def post_v2_turns(request: Request) -> Any:
@@ -2117,6 +2151,10 @@ def _mount_v2_turn_handlers(
             resp = await run_in_threadpool(engine.create_turn, scope, body)
             if plan_request_factory is not None:
                 resp = await run_in_threadpool(_run_optional_bridge, scope, body, resp)
+            if resp.memory_epoch is None:
+                snap = await run_in_threadpool(engine.authorized_snapshot, scope, resp.turn_id)
+                if snap.memory_epoch is not None:
+                    resp = resp.model_copy(update={'memory_epoch': snap.memory_epoch})
         except UserBusy:
             # Codex S05: preserve explicit UserBusy 503 classification in v4 (aligned with /v2/lio-messages).
             return JSONResponse(

@@ -170,11 +170,54 @@ final class LocalSupportDraft {
         }
     }
 
-    /// Flushes any debounced draft immediately onto the serial background queue (e.g. on disappear or backgrounding).
+    /// Flushes any debounced draft immediately onto the serial background queue.
     func flush() {
         guard storage.usesAsyncPersistence, let value = pendingSaveText else { return }
         cancelDebouncedSave()
         enqueueAsync(.save(value))
+    }
+
+    /// Synchronously persists any pending debounced edit or queued clear operation on backgrounding
+    /// (`scenePhase != .active` / `willResignActive`) or view dismissal so emergency drafts typed within
+    /// the 400ms debounce window are never silently dropped if `self` deinits before an async Task runs.
+    /// Runs through `storage.save`/`storage.clear` which enforce `LocalSupportDraftSerialQueue.sync` + `clearEpoch`.
+    func flushSynchronously() {
+        let pendingOp: PendingAsyncOp?
+        if let value = pendingSaveText {
+            cancelDebouncedSave()
+            pendingOp = .save(value)
+        } else if let queued = queuedOperation {
+            queuedOperation = nil
+            pendingOp = queued
+        } else if activeIOTask != nil {
+            pendingOp = text.isEmpty ? .clear : .save(text)
+        } else {
+            return
+        }
+        guard let op = pendingOp else { return }
+        ioGeneration &+= 1
+        activeIOTask?.cancel()
+        activeIOTask = nil
+        queuedOperation = nil
+        switch op {
+        case .save(let value):
+            do {
+                try storage.save(value)
+                clearFailed = false
+                problem = nil
+            } catch {
+                problem = .cannotSave
+            }
+        case .clear:
+            do {
+                try storage.clear()
+                clearFailed = false
+                problem = nil
+            } catch {
+                clearFailed = true
+                problem = .cannotClear
+            }
+        }
     }
 
     /// Deterministic test hook: awaits any pending debounce timer and queued off-main-actor I/O.
@@ -229,48 +272,58 @@ final class LocalSupportDraft {
 
     private func enqueueAsync(_ op: PendingAsyncOp) {
         ioGeneration &+= 1
+        let initialGeneration = ioGeneration
         queuedOperation = op
         guard activeIOTask == nil else { return }
+        // Capture `storage` and the first queued operation by value so an immediate view teardown / deinit
+        // after `flush()` or `clear()` still completes persistence while honoring the storage's `clearEpoch` fence.
+        let storage = self.storage
+        let firstOp = op
+        queuedOperation = nil
         activeIOTask = Task { @MainActor [weak self] in
             defer {
                 self?.activeIOTask = nil
             }
-            while let self, !Task.isCancelled, let next = self.queuedOperation {
-                self.queuedOperation = nil
-                let generation = self.ioGeneration
+            var currentOp: PendingAsyncOp? = firstOp
+            var currentGen = initialGeneration
+            while !Task.isCancelled, let next = currentOp {
                 switch next {
                 case .save(let value):
-                    guard let saveAsync = self.storage.saveAsync else { continue }
+                    guard let saveAsync = storage.saveAsync else { break }
                     do {
                         try await saveAsync(value)
-                        if self.ioGeneration == generation {
+                        if let self, self.ioGeneration == currentGen {
                             self.clearFailed = false
                             self.problem = nil
                         }
                     } catch is CancellationError {
                         return
                     } catch {
-                        if self.ioGeneration == generation {
+                        if let self, self.ioGeneration == currentGen {
                             self.problem = .cannotSave
                         }
                     }
                 case .clear:
-                    guard let clearAsync = self.storage.clearAsync else { continue }
+                    guard let clearAsync = storage.clearAsync else { break }
                     do {
                         try await clearAsync()
-                        if self.ioGeneration == generation {
+                        if let self, self.ioGeneration == currentGen {
                             self.clearFailed = false
                             self.problem = nil
                         }
                     } catch is CancellationError {
                         return
                     } catch {
-                        if self.ioGeneration == generation {
+                        if let self, self.ioGeneration == currentGen {
                             self.clearFailed = true
                             self.problem = .cannotClear
                         }
                     }
                 }
+                guard let self, let queued = self.queuedOperation else { break }
+                self.queuedOperation = nil
+                currentOp = queued
+                currentGen = self.ioGeneration
             }
         }
     }

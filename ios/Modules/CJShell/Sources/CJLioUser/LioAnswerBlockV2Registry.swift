@@ -203,25 +203,93 @@ enum LioAnswerBlockV2ToolRouter {
     }
 }
 
-// MARK: - Pure Presentation Copy & Display Helpers (Zero Technical Jargon)
+// MARK: - Pure Presentation Copy & Display Helpers (7 Languages, Zero Technical Jargon)
 
 enum LioAnswerBlockV2Copy {
     static func mediaBadge(_ label: LioV4AnswerBlockV2MediaLabel, _ language: LioLanguage) -> String {
         switch label {
         case .illustration:
-            return language.text("Illustration", "示意图")
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Illustration",
+                zh: "示意图",
+                fr: "Illustration",
+                ja: "イラスト",
+                ru: "Иллюстрация",
+                es: "Ilustración",
+                ko: "일러스트"
+            )
         case .licensedPhoto:
-            return language.text("Licensed photo", "授权实景")
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Licensed photo",
+                zh: "授权实景",
+                fr: "Photo sous licence",
+                ja: "許諾済み実景写真",
+                ru: "Лицензионное фото",
+                es: "Foto con licencia",
+                ko: "정식 실사 사진"
+            )
         }
     }
 
     static func placeActionTitle(_ action: LioV4AnswerBlockV2PlaceAction, _ language: LioLanguage) -> String {
         switch action {
-        case .focus: return language.text("Details", "查看")
-        case .navigate: return language.text("Directions", "导航")
-        case .proposeStop: return language.text("Suggest stop", "建议加入")
-        case .proposeWish: return language.text("Save to wishlist", "收藏想去")
-        case .showDriver: return language.text("Show driver", "给司机看")
+        case .focus:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Details",
+                zh: "查看",
+                fr: "Détails",
+                ja: "詳細",
+                ru: "Подробнее",
+                es: "Detalles",
+                ko: "상세 보기"
+            )
+        case .navigate:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Directions",
+                zh: "导航",
+                fr: "Itinéraire",
+                ja: "ルート案内",
+                ru: "Маршрут",
+                es: "Cómo llegar",
+                ko: "길찾기"
+            )
+        case .proposeStop:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Suggest stop",
+                zh: "建议加入",
+                fr: "Proposer l'étape",
+                ja: "予定に追加提案",
+                ru: "Предложить точку",
+                es: "Sugerir parada",
+                ko: "일정 추가 제안"
+            )
+        case .proposeWish:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Save to wishlist",
+                zh: "收藏想去",
+                fr: "Enregistrer",
+                ja: "行きたいリストへ",
+                ru: "В избранное",
+                es: "Guardar en favoritos",
+                ko: "위시리스트 저장"
+            )
+        case .showDriver:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Show driver",
+                zh: "给司机看",
+                fr: "Montrer au chauffeur",
+                ja: "運転手に見せる",
+                ru: "Показать водителю",
+                es: "Mostrar al conductor",
+                ko: "기사님께 보여주기"
+            )
         }
     }
 
@@ -236,41 +304,176 @@ enum LioAnswerBlockV2Copy {
     }
 
     static func dayLabel(_ day: Int, _ language: LioLanguage) -> String {
-        language.text("Day \(day)", "第 \(day) 天")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Day \(day)",
+            zh: "第 \(day) 天",
+            fr: "Jour \(day)",
+            ja: "\(day)日目",
+            ru: "День \(day)",
+            es: "Día \(day)",
+            ko: "\(day)일차"
+        )
     }
 
     static func tripDraftTitle(dayCount: Int, _ language: LioLanguage) -> String {
-        language.text("\(dayCount)-day itinerary draft", "\(dayCount) 天行程草案")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "\(dayCount)-day itinerary draft",
+            zh: "\(dayCount) 天行程草案",
+            fr: "Ébauche d'itinéraire sur \(dayCount) j",
+            ja: "\(dayCount)日間の旅程案",
+            ru: "Черновик маршрута на \(dayCount) дн.",
+            es: "Borrador de itinerario de \(dayCount) días",
+            ko: "\(dayCount)일 일정 초안"
+        )
     }
 
     static func tripDraftAction(_ language: LioLanguage) -> String {
-        language.text("Review plan", "查看方案")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Review plan",
+            zh: "查看方案",
+            fr: "Voir le plan",
+            ja: "プランを確認",
+            ru: "Открыть план",
+            es: "Revisar plan",
+            ko: "일정 검토"
+        )
     }
 
     static func tripDiffTitle(changeCount: Int, _ language: LioLanguage) -> String {
-        language.text("\(changeCount) suggested changes", "共 \(changeCount) 处行程调整")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "\(changeCount) suggested changes",
+            zh: "共 \(changeCount) 处行程调整",
+            fr: "\(changeCount) ajustements proposés",
+            ja: "\(changeCount)件の変更案",
+            ru: "Предложено изменений: \(changeCount)",
+            es: "\(changeCount) cambios sugeridos",
+            ko: "일정 변경 제안 \(changeCount)건"
+        )
     }
 
     static func tripDiffAction(_ language: LioLanguage) -> String {
-        language.text("Review changes", "查看调整")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Review changes",
+            zh: "查看调整",
+            fr: "Voir les changements",
+            ja: "変更点を確認",
+            ru: "Проверить изменения",
+            es: "Revisar cambios",
+            ko: "변경 사항 검토"
+        )
     }
 
     static func segmentPurpose(_ purpose: LioV4AnswerBlockV2SegmentPurpose, _ language: LioLanguage) -> String {
         switch purpose {
-        case .visit: return language.text("Visit", "游览")
-        case .transfer: return language.text("Transfer", "城际换乘")
-        case .rest: return language.text("Rest", "休整")
-        case .arrival: return language.text("Arrival", "抵达")
-        case .departure: return language.text("Departure", "返程")
+        case .visit:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Visit",
+                zh: "游览",
+                fr: "Visite",
+                ja: "観光",
+                ru: "Прогулка",
+                es: "Visita",
+                ko: "관광"
+            )
+        case .transfer:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Transfer",
+                zh: "城际换乘",
+                fr: "Transfert",
+                ja: "都市間移動",
+                ru: "Переезд",
+                es: "Traslado",
+                ko: "도시 간 이동"
+            )
+        case .rest:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Rest",
+                zh: "休整",
+                fr: "Repos",
+                ja: "休憩",
+                ru: "Отдых",
+                es: "Descanso",
+                ko: "휴식"
+            )
+        case .arrival:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Arrival",
+                zh: "抵达",
+                fr: "Arrivée",
+                ja: "到着",
+                ru: "Прибытие",
+                es: "Llegada",
+                ko: "도착"
+            )
+        case .departure:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Departure",
+                zh: "返程",
+                fr: "Départ",
+                ja: "出発",
+                ru: "Выезд",
+                es: "Salida",
+                ko: "출발"
+            )
         }
     }
 
     static func widgetTitle(_ widget: LioV4AnswerBlockV2WidgetKind, _ language: LioLanguage) -> String {
         switch widget {
-        case .weather: return language.text("Weather", "实时天气")
-        case .fx: return language.text("Exchange rate", "参考汇率")
-        case .route: return language.text("Route overview", "路线参考")
-        case .reminder: return language.text("Reminder", "出行提醒")
+        case .weather:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Weather",
+                zh: "实时天气",
+                fr: "Météo",
+                ja: "天気",
+                ru: "Погода",
+                es: "Clima",
+                ko: "날씨"
+            )
+        case .fx:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Exchange rate",
+                zh: "参考汇率",
+                fr: "Taux de change",
+                ja: "参考為替レート",
+                ru: "Курс валют",
+                es: "Tipo de cambio",
+                ko: "참고 환율"
+            )
+        case .route:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Route overview",
+                zh: "路线参考",
+                fr: "Aperçu du trajet",
+                ja: "ルート概要",
+                ru: "Обзор маршрута",
+                es: "Resumen de ruta",
+                ko: "경로 안내"
+            )
+        case .reminder:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Reminder",
+                zh: "出行提醒",
+                fr: "Rappel",
+                ja: "リマインダー",
+                ru: "Напоминание",
+                es: "Recordatorio",
+                ko: "알림"
+            )
         }
     }
 
@@ -285,54 +488,389 @@ enum LioAnswerBlockV2Copy {
 
     static func linkBadge(_ linkScope: LioV4AnswerBlockV2LinkScope, _ language: LioLanguage) -> String {
         switch linkScope {
-        case .officialOnly: return language.text("Official channel only", "仅限官方渠道")
-        case .source: return language.text("Authoritative source", "权威信息")
+        case .officialOnly:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Official channel only",
+                zh: "仅限官方渠道",
+                fr: "Canal officiel uniquement",
+                ja: "公式窓口のみ",
+                ru: "Только официальный канал",
+                es: "Solo canal oficial",
+                ko: "공식 채널 전용"
+            )
+        case .source:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Authoritative source",
+                zh: "权威信息",
+                fr: "Source vérifiée",
+                ja: "公式情報源",
+                ru: "Проверенный источник",
+                es: "Fuente oficial",
+                ko: "공신력 있는 출처"
+            )
         }
     }
 
     static func linkAction(_ language: LioLanguage) -> String {
-        language.text("Review source", "查看来源")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Review source",
+            zh: "查看来源",
+            fr: "Voir la source",
+            ja: "出典を確認",
+            ru: "Открыть источник",
+            es: "Ver fuente",
+            ko: "출처 확인"
+        )
     }
 
     static func partnerBadge(_ language: LioLanguage) -> String {
-        language.text("Partner", "合作方")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Partner",
+            zh: "合作方",
+            fr: "Partenaire",
+            ja: "提携先",
+            ru: "Партнёр",
+            es: "Socio",
+            ko: "제휴사"
+        )
     }
 
     static func commerceCategory(_ category: LioV4AnswerBlockV2CommerceCategory, _ language: LioLanguage) -> String {
         switch category {
-        case .hotel: return language.text("Hotel", "酒店")
-        case .flight: return language.text("Flight", "机票")
-        case .pickup: return language.text("Airport pickup", "接送机")
-        case .connectivity: return language.text("Connectivity", "上网服务")
-        case .localService: return language.text("Local service", "当地服务")
+        case .hotel:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Hotel",
+                zh: "酒店",
+                fr: "Hôtel",
+                ja: "ホテル",
+                ru: "Отель",
+                es: "Hotel",
+                ko: "호텔"
+            )
+        case .flight:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Flight",
+                zh: "机票",
+                fr: "Vol",
+                ja: "航空券",
+                ru: "Авиабилет",
+                es: "Vuelo",
+                ko: "항공편"
+            )
+        case .pickup:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Airport pickup",
+                zh: "接送机",
+                fr: "Transfert aéroport",
+                ja: "空港送迎",
+                ru: "Трансфер из аэропорта",
+                es: "Traslado al aeropuerto",
+                ko: "공항 픽업"
+            )
+        case .connectivity:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Connectivity",
+                zh: "上网服务",
+                fr: "Connexion mobile",
+                ja: "通信・eSIM",
+                ru: "Связь и eSIM",
+                es: "Conectividad",
+                ko: "데이터·eSIM"
+            )
+        case .localService:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Local service",
+                zh: "当地服务",
+                fr: "Service local",
+                ja: "現地サービス",
+                ru: "Местный сервис",
+                es: "Servicio local",
+                ko: "현지 서비스"
+            )
         }
     }
 
     static func suitabilityLabel(_ suitability: LioV4AnswerBlockV2Suitability, _ language: LioLanguage) -> String {
         switch suitability {
-        case .verified: return language.text("Eligibility confirmed", "接待政策已确认")
-        case .unknown: return language.text("Confirm on partner page", "请以合作方页面为准")
+        case .verified:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Eligibility confirmed",
+                zh: "接待政策已确认",
+                fr: "Accueil confirmé",
+                ja: "利用条件を確認済み",
+                ru: "Условия подтверждены",
+                es: "Condiciones confirmadas",
+                ko: "이용 조건 확인됨"
+            )
+        case .unknown:
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "Confirm on partner page",
+                zh: "请以合作方页面为准",
+                fr: "À vérifier chez le partenaire",
+                ja: "提携先ページでご確認ください",
+                ru: "Уточните на странице партнёра",
+                es: "Confirmar en la página del socio",
+                ko: "제휴사 페이지에서 확인"
+            )
         }
     }
 
     static func sellerCaption(seller: String, mor: String, _ language: LioLanguage) -> String {
-        language.text("Provider: \(seller) · Billed by: \(mor)", "服务方：\(seller) · 收款方：\(mor)")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Provider: \(seller) · Billed by: \(mor)",
+            zh: "服务方：\(seller) · 收款方：\(mor)",
+            fr: "Fournisseur : \(seller) · Facturé par : \(mor)",
+            ja: "提供元：\(seller) · 請求元：\(mor)",
+            ru: "Поставщик: \(seller) · Получатель платежа: \(mor)",
+            es: "Proveedor: \(seller) · Facturado por: \(mor)",
+            ko: "제공사: \(seller) · 결제 청구: \(mor)"
+        )
     }
 
     static func commerceAction(_ language: LioLanguage) -> String {
-        language.text("Review partner", "查看合作详情")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Review partner",
+            zh: "查看合作详情",
+            fr: "Voir le partenaire",
+            ja: "提携先の詳細を見る",
+            ru: "Подробнее о партнёре",
+            es: "Ver detalles del socio",
+            ko: "제휴 상세 보기"
+        )
     }
 
     static func observedCaption(_ observedAt: String, _ language: LioLanguage) -> String {
-        language.text("Updated \(observedAt)", "更新于 \(observedAt)")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Updated \(observedAt)",
+            zh: "更新于 \(observedAt)",
+            fr: "Mis à jour : \(observedAt)",
+            ja: "更新：\(observedAt)",
+            ru: "Обновлено: \(observedAt)",
+            es: "Actualizado: \(observedAt)",
+            ko: "업데이트: \(observedAt)"
+        )
     }
 
     static func stopsCountCaption(_ count: Int, _ language: LioLanguage) -> String {
-        language.text("\(count) stops", "\(count) 站")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "\(count) stops",
+            zh: "\(count) 站",
+            fr: "\(count) étapes",
+            ja: "\(count)か所",
+            ru: "Остановок: \(count)",
+            es: "\(count) paradas",
+            ko: "\(count)곳"
+        )
     }
 
     static func toolStripAccessibility(_ language: LioLanguage) -> String {
-        language.text("Tools for this reply", "这条回答的工具")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Tools for this reply",
+            zh: "这条回答的工具",
+            fr: "Outils pour cette réponse",
+            ja: "この回答に関連するツール",
+            ru: "Инструменты для этого ответа",
+            es: "Herramientas para esta respuesta",
+            ko: "이 답변의 도구"
+        )
+    }
+}
+
+// MARK: - AnswerBlock.v2 7-Route Action Resolver (WS3-P1-1)
+
+/// Pure, unit-testable route resolver for all 7 `AnswerBlock.v2` interactive actions in `LioHome`.
+enum LioAnswerBlockV2ActionResolver {
+    enum PartnerDestination: Equatable, Sendable {
+        case toolRoute(LioRoute)
+        case openESIMStore
+        case unavailable
+    }
+
+    /// 1. `.navigate` -> `.taxi` route carrying full coordinates (`lat`, `lng`, `destination`, `destinationEN`, `address`)
+    /// so `LioTaxiPlace(route:)` succeeds instead of falling back to the user's hotel.
+    static func taxiRoute(
+        for place: LioV4AnswerBlockV2Place,
+        authorized: Set<LioV4AnswerBlockV2Tool>,
+        registry: LioPlaceThumbAssetRegistry = .bundled
+    ) -> LioRoute? {
+        guard authorized.contains(.taxi) else { return nil }
+        var params: [String: String] = ["destination": place.name]
+        if let matched = registry.entry(forPlaceRef: place.placeRef)?.place {
+            params["destination"] = matched.nameZH
+            if !matched.nameEN.isEmpty { params["destinationEN"] = matched.nameEN }
+            if let addr = matched.addressZH, !addr.isEmpty { params["address"] = addr }
+            if let point = matched.point {
+                params["lat"] = String(point.latitude)
+                params["lng"] = String(point.longitude)
+            }
+        }
+        return LioAnswerBlockV2ToolRouter.route(
+            for: .init(tool: .taxi, parametersRef: nil),
+            authorized: authorized,
+            parameters: params
+        )
+    }
+
+    /// 2. `.focus` / fallback `.picks` route preserving city & category parameters instead of opening generic Picks home.
+    static func picksRoute(
+        for place: LioV4AnswerBlockV2Place,
+        authorized: Set<LioV4AnswerBlockV2Tool>,
+        registry: LioPlaceThumbAssetRegistry = .bundled
+    ) -> LioRoute? {
+        guard authorized.contains(.picks) else { return nil }
+        var params: [String: String] = [:]
+        if let matched = registry.entry(forPlaceRef: place.placeRef)?.place {
+            if let city = matched.city, !city.isEmpty { params["city"] = city }
+            switch matched.category {
+            case .hotel: params["category"] = "hotels"
+            case .food: params["category"] = "food"
+            case .attraction, .shopping, .hub, .other: params["category"] = "sights"
+            }
+        }
+        return LioAnswerBlockV2ToolRouter.route(
+            for: .init(tool: .picks, parametersRef: nil),
+            authorized: authorized,
+            parameters: params
+        )
+    }
+
+    /// 3. `verified_link_card` (`.officialOnly`) -> `.attractionBooking` with resolved `"sight"` rule ID.
+    static func officialBookingRoute(
+        for card: LioV4AnswerBlockV2VerifiedLinkCardBlock,
+        authorized: Set<LioV4AnswerBlockV2Tool>
+    ) -> LioRoute? {
+        guard card.linkScope == .officialOnly, authorized.contains(.attractionBooking) else { return nil }
+        var params: [String: String] = [:]
+        if let rule = LioAttractionBookingRule.all.first(where: {
+            LioV4AnswerBlockV2Identity.officialVenueTargetRef(venueID: $0.id) == card.targetRef
+        }) ?? LioAttractionBookingRule.match(nameZH: card.label, nameEN: card.label) {
+            params["sight"] = rule.id
+        } else if !card.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            params["sight"] = card.label
+        }
+        return LioAnswerBlockV2ToolRouter.route(
+            for: .init(tool: .attractionBooking, parametersRef: nil),
+            authorized: authorized,
+            parameters: params
+        )
+    }
+
+    /// 4. `commerce_action_card` -> real partner destination.
+    /// Critically: `.connectivity` opens the native eSIM store (NEVER `.localSupport` emergency hotlines!),
+    /// and `.localService` routes to `.eatPlay`/`.picks` (NEVER `.localSupport`!).
+    static func partnerDestination(
+        for card: LioV4AnswerBlockV2CommerceActionCardBlock,
+        authorized: Set<LioV4AnswerBlockV2Tool>
+    ) -> PartnerDestination {
+        switch card.category {
+        case .connectivity:
+            return .openESIMStore
+        case .hotel:
+            if let route = LioAnswerBlockV2ToolRouter.route(
+                for: .init(tool: .hotels, parametersRef: nil),
+                authorized: authorized
+            ) {
+                return .toolRoute(route)
+            }
+            return .unavailable
+        case .flight, .pickup:
+            if let route = LioAnswerBlockV2ToolRouter.route(
+                for: .init(tool: .transport, parametersRef: nil),
+                authorized: authorized
+            ) {
+                return .toolRoute(route)
+            }
+            return .unavailable
+        case .localService:
+            if let route = LioAnswerBlockV2ToolRouter.route(
+                for: .init(tool: .eatPlay, parametersRef: nil),
+                authorized: authorized
+            ) ?? LioAnswerBlockV2ToolRouter.route(
+                for: .init(tool: .picks, parametersRef: nil),
+                authorized: authorized
+            ) {
+                return .toolRoute(route)
+            }
+            return .unavailable
+        }
+    }
+
+    /// 5. Resolves an inline prose entity tap `(label, slot)` back to its matching bundled `LioPlace` in the batch.
+    static func entityPlace(
+        forLabel label: String,
+        slot: LioV4AnswerBlockV2Slot,
+        in batch: LioV4AnswerBlockV2Batch,
+        registry: LioPlaceThumbAssetRegistry = .bundled
+    ) -> LioPlace? {
+        for block in batch.blocks {
+            switch block {
+            case .placeCard(let card):
+                if card.place.slot.itemRef == slot.itemRef || card.place.slot == slot,
+                   let entry = registry.entry(forPlaceRef: card.place.placeRef) {
+                    return entry.place
+                }
+            case .placeCarousel(let carousel):
+                for place in carousel.places {
+                    if place.slot.itemRef == slot.itemRef || place.slot == slot,
+                       let entry = registry.entry(forPlaceRef: place.placeRef) {
+                        return entry.place
+                    }
+                }
+            default:
+                continue
+            }
+        }
+        let cleanLabel = label.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !cleanLabel.isEmpty else { return nil }
+        return registry.entries.first(where: {
+            $0.place.nameZH == cleanLabel || $0.place.nameEN.caseInsensitiveCompare(cleanLabel) == .orderedSame
+        })?.place
+    }
+
+    /// 6. Builds a localized concrete stop-proposal prompt for `.proposeStop`.
+    static func proposeStopDraft(for place: LioV4AnswerBlockV2Place, language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Please suggest adding \(place.name) to my itinerary.",
+            zh: "请建议把「\(place.name)」加入我的行程。",
+            fr: "Proposez d'ajouter \(place.name) à mon itinéraire.",
+            ja: "「\(place.name)」を旅程に追加する案を提案してください。",
+            ru: "Предложите добавить «\(place.name)» в мой маршрут.",
+            es: "Sugiere añadir \(place.name) a mi itinerario.",
+            ko: "'\(place.name)'을(를) 내 일정에 추가하는 안을 제안해 주세요."
+        )
+    }
+
+    /// 7. Matches a `verified_link_card` (`.source`) against server-verified `turn.sources` URLs.
+    static func verifiedSourceURL(
+        for card: LioV4AnswerBlockV2VerifiedLinkCardBlock,
+        turnSources: [LioSource]
+    ) -> URL? {
+        let label = card.label.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let exact = turnSources.first(where: {
+            $0.title.localizedCaseInsensitiveContains(label) || label.localizedCaseInsensitiveContains($0.title)
+        }), let url = exact.url, LioExternalLinkGate.isAllowedMarkdownLink(url, allowedSourceURLs: nil) {
+            return url
+        }
+        return turnSources.compactMap(\.url).first { url in
+            LioExternalLinkGate.isAllowedMarkdownLink(url, allowedSourceURLs: nil)
+        }
     }
 }
 
@@ -359,7 +897,10 @@ struct LioAnswerBlockV2Presentation: Equatable, Sendable {
 
     var blocks: [LioV4AnswerBlockV2Block] { effectiveBatch.blocks }
 
-    func executableRoute(for entry: LioV4AnswerBlockV2ToolEntry) -> LioRoute? {
-        LioAnswerBlockV2ToolRouter.route(for: entry, authorized: authorizedTools)
+    func executableRoute(
+        for entry: LioV4AnswerBlockV2ToolEntry,
+        parameters: [String: String] = [:]
+    ) -> LioRoute? {
+        LioAnswerBlockV2ToolRouter.route(for: entry, authorized: authorizedTools, parameters: parameters)
     }
 }

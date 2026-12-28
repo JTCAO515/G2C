@@ -773,16 +773,16 @@ class PgV4TurnStore:
         _assert_not_in_running_event_loop('_shared_gate')
         _assert_no_db_locks_held()
         timeout = self._permit_gate._resolve_timeout(timeout_seconds)
-        slot = self._permit_gate._slot(message_scope)
-        with self._track_thread_permit(message_scope):
-            try:
-                slot.acquire_shared_sync(timeout)
-            except DispatchPermitTimeoutError as exc:
-                raise PermitTimeoutError('dispatch permit busy; retry shortly') from exc
-            try:
-                yield slot
-            finally:
-                slot.release_shared()
+        with self._permit_gate.checkout_slot(message_scope) as slot:
+            with self._track_thread_permit(message_scope):
+                try:
+                    slot.acquire_shared_sync(timeout)
+                except DispatchPermitTimeoutError as exc:
+                    raise PermitTimeoutError('dispatch permit busy; retry shortly') from exc
+                try:
+                    yield slot
+                finally:
+                    slot.release_shared()
 
     def _read_memory_epoch_under_barrier(
         self,
@@ -2921,6 +2921,35 @@ class PgV4TurnStore:
                         min_retained,
                         memory_epoch=mem_state.epoch,
                     )
+                if after_seq > 0:
+                    # WS0-P0-1: reconnect with after_seq > 0 MUST force 410 Gone snapshot recovery on
+                    # memory_epoch drift or any revocation installed since turn binding creation.
+                    f_epoch_row = cur.execute(
+                        'SELECT f.memory_epoch '
+                        '  FROM public.cj_turn_binding b '
+                        '  JOIN public.cj_focus_frame f ON (f.scope, f.fid) = (b.scope, b.fid) '
+                        ' WHERE b.scope = %s AND b.turn_id = %s',
+                        (trip_sc, turn_uuid),
+                    ).fetchone()
+                    if f_epoch_row is not None and not epochs_match(mem_state.epoch, f_epoch_row[0]):
+                        raise CursorExpiredError(
+                            turn_id_str,
+                            after_seq,
+                            min_retained,
+                            memory_epoch=mem_state.epoch,
+                        )
+                    revoked_since = cur.execute(
+                        'SELECT 1 FROM public.cj_v4_revoked_root '
+                        ' WHERE scope = %s AND revoked_at >= %s LIMIT 1',
+                        (trip_sc, binding_created_at),
+                    ).fetchone()
+                    if revoked_since is not None:
+                        raise CursorExpiredError(
+                            turn_id_str,
+                            after_seq,
+                            min_retained,
+                            memory_epoch=mem_state.epoch,
+                        )
 
                 ev_rows = cur.execute(
                     'SELECT e.seq, e.event_type, e.payload_ref, e.created_at, '
@@ -2945,13 +2974,37 @@ class PgV4TurnStore:
                 fence_epoch = (int(rev_cnt_row[0]) if rev_cnt_row else 0) + (mem_state.epoch or 0)
                 replay_locale = self._read_turn_locale(cur, trip_sc, b_row[0])
 
+            replay_eval_now = self._wall_clock() if self._wall_clock is not None else db_now
+            if after_seq > 0:
+                # WS0-P0-1: if any already-delivered slot (seq <= after_seq) turned tombstone or
+                # redacted (e.g. 0044 erasure fence, single-item blanking, or token redaction),
+                # refuse incremental replay with 410 Gone so the client refetches /snapshot.
+                for prior_row in ev_rows:
+                    if prior_row[0] > after_seq:
+                        break
+                    prior_we, _, _ = self._project_db_event_with_provenance(
+                        scope,
+                        turn_id_str,
+                        prior_row,
+                        display_map=display_map,
+                        scope_redact_tokens=scope_redact_tokens,
+                        now=replay_eval_now,
+                        locale=replay_locale,
+                    )
+                    if prior_we.tombstone or prior_we.redacted:
+                        raise CursorExpiredError(
+                            turn_id_str,
+                            after_seq,
+                            min_retained,
+                            memory_epoch=mem_state.epoch,
+                        )
+
             timing, _status, terminal, last_seq = self._build_timing_from_db(
                 trip_sc, turn_id_str, binding_created_at, ev_rows
             )
             wire_events: list[TurnWireEvent] = []
             emitted_items: set[str] = set()
             emitted_ranks: set[str] = set()
-            replay_eval_now = self._wall_clock() if self._wall_clock is not None else db_now
             for row in ev_rows:
                 if row[0] <= after_seq:
                     continue

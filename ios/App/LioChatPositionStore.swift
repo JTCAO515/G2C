@@ -224,13 +224,16 @@ private nonisolated struct PositionIOContext: Sendable {
 
     func writeAtomically(_ sealed: Data) throws {
         try validateDirectory()
-        let path = directory.appendingPathComponent(LioChatPositionStore.filename)
+        var path = directory.appendingPathComponent(LioChatPositionStore.filename)
         #if os(iOS)
         try sealed.write(to: path, options: [.atomic, .completeFileProtection])
         #else
         try sealed.write(to: path, options: .atomic)
         #endif
         try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: path.path)
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try? path.setResourceValues(values)
         try validateDirectory()
     }
 }

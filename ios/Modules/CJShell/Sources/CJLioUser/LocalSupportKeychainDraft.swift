@@ -100,11 +100,23 @@ import Security
         LocalSupportDraftStorage(
             load: {
                 guard isCurrent() else { throw Failure.inactiveScope }
-                return try queue.sync { try makeIO().load() }
+                let capturedEpoch = queue.currentEpoch(for: epochKey)
+                return try queue.sync {
+                    guard queue.currentEpoch(for: epochKey) == capturedEpoch else {
+                        throw Failure.inactiveScope
+                    }
+                    return try makeIO().load()
+                }
             },
             save: { value in
                 guard isCurrent() else { throw Failure.inactiveScope }
-                try queue.sync { try makeIO().save(value) }
+                let capturedEpoch = queue.currentEpoch(for: epochKey)
+                try queue.sync {
+                    guard queue.currentEpoch(for: epochKey) == capturedEpoch else {
+                        throw Failure.inactiveScope
+                    }
+                    try makeIO().save(value)
+                }
             },
             clear: {
                 guard isCurrent() else { throw Failure.inactiveScope }

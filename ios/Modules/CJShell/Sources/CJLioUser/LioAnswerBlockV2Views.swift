@@ -275,7 +275,7 @@ struct LioAnswerBlockV2BatchView: View {
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(LioTheme.vermilion)
                         VStack(alignment: .leading, spacing: 2) {
-                            ForEach(day.segments, id: \.legRef) { segment in
+                            ForEach(Array(day.segments.enumerated()), id: \.offset) { _, segment in
                                 let stopText = LioAnswerBlockV2Copy.stopsCountCaption(segment.stops.count, language)
                                 let purposeText = LioAnswerBlockV2Copy.segmentPurpose(segment.purpose, language)
                                 Text("\(segment.cityLabel) · \(purposeText) · \(stopText)")
@@ -352,7 +352,7 @@ struct LioAnswerBlockV2BatchView: View {
             if !authorizedEntries.isEmpty {
                 ScrollView(.horizontal) {
                     HStack(spacing: LioTheme.Spacing.xs) {
-                        ForEach(authorizedEntries, id: \.0.tool) { item in
+                        ForEach(Array(authorizedEntries.enumerated()), id: \.offset) { _, item in
                             let tool = LioAnswerBlockV2ToolRouter.lioTool(for: item.0.tool)
                             Button {
                                 onOpenTool(item.1)

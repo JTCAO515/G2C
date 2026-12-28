@@ -1,7 +1,7 @@
 """Finish the 5 Hong Kong memory erasures stuck at business/message (R lane #3029; plan
 coord/notes/r-recovery-5-erasures-plan.md, approved by the coordinator 1024). B segment.
 
-Runs inside the live g2c-beta-api-1 container on the pinned image (S27.16, Refs #2969 Build 109 Phase 3-B; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
+Runs inside the live g2c-beta-api-1 container on the pinned image (S27.17, Refs #3651 P0-FIX-5; PINNED_SOURCES): deploy/release-tools/memory-erasure-recover.py sends
 it on stdin to `python -B -` behind a prelude of three assignments built on the host:
 
   API_IMAGE  the image id of g2c-beta-api-1 (printed back, never trusted)
@@ -389,7 +389,15 @@ S27_18_SOURCES = {
     **S27_17_SOURCES,
     'deploy/hk/configuration.py': 'ab032dd8f1808dc1c903217e1783402c8f634b87f203488da0e4a9cbc08fef81',
 }
-PINNED_SOURCES = S27_18_SOURCES
+# #3304: S27.19 (Refs #3651, P0-FIX-5): backend/memory_withdrawal/cj_memory_withdrawal/item_cleanup.py wires
+# TripDerivedItemHook.erase() to invoke public.cj_v4_cleanup_erase_roots(text, uuid[], text) for single-item
+# memory erasure of v4 payload bytes under cj-v4-scope-barrier (storage-registry.json stays S27_15_REGISTRY_SHA256).
+S27_19_SOURCES = {
+    **S27_18_SOURCES,
+    'backend/memory_withdrawal/cj_memory_withdrawal/item_cleanup.py':
+        '387640c67c009a6010a5bee86a265a8464eaa76c7bfce529bc4b28069a9f1845',
+}
+PINNED_SOURCES = S27_19_SOURCES
 
 
 class Refused(Exception):

@@ -235,14 +235,19 @@ struct LioPlaceMentionHost<Content: View>: View {
     var repository: LioPlaceRepository = .bundled
     /// Saves a place locally; nil hides "Save to wishlist".
     var addToTrip: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)?
+    /// Server-verified URLs for this turn (`turn.sources`), enforced by `LioExternalLinkGate`.
+    var allowedSourceURLs: Set<URL>?
     private let content: (@escaping (String) -> Void) -> Content
 
     init(spans: [LioPlaceSpan], language: LioLanguage, repository: LioPlaceRepository = .bundled,
-         addToTrip: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)? = nil, @ViewBuilder content: () -> Content) {
+         addToTrip: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)? = nil,
+         allowedSourceURLs: Set<URL>? = nil,
+         @ViewBuilder content: () -> Content) {
         self.spans = spans
         self.language = language
         self.repository = repository
         self.addToTrip = addToTrip
+        self.allowedSourceURLs = allowedSourceURLs
         let original = content()
         self.content = { _ in original }
     }
@@ -250,11 +255,13 @@ struct LioPlaceMentionHost<Content: View>: View {
     /// Image-card buttons use the same place actions as inline mentions.
     init(language: LioLanguage, repository: LioPlaceRepository,
          addToTrip: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)?,
+         allowedSourceURLs: Set<URL>? = nil,
          @ViewBuilder cardButtons: @escaping (@escaping (String) -> Void) -> Content) {
         self.spans = []
         self.language = language
         self.repository = repository
         self.addToTrip = addToTrip
+        self.allowedSourceURLs = allowedSourceURLs
         self.content = cardButtons
     }
 
@@ -265,6 +272,11 @@ struct LioPlaceMentionHost<Content: View>: View {
     }
 
     private struct PageItem: Identifiable { let id: String }
+    private struct PendingExternalLink: Identifiable {
+        let id = UUID()
+        let url: URL
+        let host: String
+    }
 
     @Environment(LioRouter.self) private var router: LioRouter?
     @Environment(\.lioTaxiEntry) private var taxiEntry
@@ -275,17 +287,28 @@ struct LioPlaceMentionHost<Content: View>: View {
     @State private var showingDriver = false
     @State private var page: PageItem?
     @State private var mapsUnavailable = false
+    @State private var pendingExternalLink: PendingExternalLink?
+    @State private var safariDestination: LioSafariDestination?
 
     var body: some View {
         content(choose)
             .environment(\.openURL, OpenURLAction { url in
-                guard !spans.isEmpty else { return .systemAction }
-                if let id = LioPlaceLinkMarker.placeID(in: url) {
+                if !spans.isEmpty, let id = LioPlaceLinkMarker.placeID(in: url) {
                     choose(id)
                     return .handled
                 }
-                // Any other link in the `g2c-place` family is not ours: it does nothing.
-                return LioPlaceLinkMarker.isPlaceLink(url) ? .handled : .systemAction
+                if LioPlaceLinkMarker.isPlaceLink(url) {
+                    return .handled
+                }
+                // P1-07: NEVER jump directly to external Safari via `.systemAction` from chat Markdown.
+                // Enforce `LioExternalLinkGate` + explicit domain confirmation -> in-app Safari sheet.
+                switch LioExternalLinkGate.openDecision(for: url, allowedSourceURLs: allowedSourceURLs) {
+                case .blocked:
+                    return .handled
+                case .confirmInApp(let safeURL, let host):
+                    pendingExternalLink = PendingExternalLink(url: safeURL, host: host)
+                    return .handled
+                }
             })
             .simultaneousGesture(SpatialTapGesture().onEnded { lastTap = $0.location },
                                  including: spans.isEmpty ? .none : .all)
@@ -309,6 +332,57 @@ struct LioPlaceMentionHost<Content: View>: View {
             .alert(LioPlaceCopy.mapsUnavailable.text(language), isPresented: $mapsUnavailable) {
                 Button(LioPlaceCopy.ok.text(language), role: .cancel) {}
             }
+            .alert(
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "Open external site?",
+                    zh: "打开外部网站？",
+                    fr: "Ouvrir un site externe ?",
+                    ja: "外部サイトを開きますか？",
+                    ru: "Открыть внешний сайт?",
+                    es: "¿Abrir sitio externo?",
+                    ko: "외부 사이트를 여시겠습니까?"
+                ),
+                isPresented: Binding(
+                    get: { pendingExternalLink != nil },
+                    set: { if !$0 { pendingExternalLink = nil } }
+                ),
+                presenting: pendingExternalLink
+            ) { pending in
+                Button(LioTripLocaleCopy.pick(
+                    language,
+                    en: "Open in app",
+                    zh: "在应用内打开",
+                    fr: "Ouvrir dans l'app",
+                    ja: "アプリ内で開く",
+                    ru: "Открыть в приложении",
+                    es: "Abrir en la app",
+                    ko: "앱 내에서 열기"
+                )) {
+                    let target = pending
+                    pendingExternalLink = nil
+                    safariDestination = LioSafariDestination.official(
+                        url: target.url,
+                        name: target.host,
+                        language: language
+                    )
+                }
+                Button(LioTripPlanEPassCopy.closeButton(language), role: .cancel) {
+                    pendingExternalLink = nil
+                }
+            } message: { pending in
+                Text(LioTripLocaleCopy.pick(
+                    language,
+                    en: "This link opens \(pending.host) outside Go2China.",
+                    zh: "此链接将在应用内打开外部站点 \(pending.host)。",
+                    fr: "Ce lien ouvrira \(pending.host) en dehors de Go2China.",
+                    ja: "このリンクは Go2China 外部の \(pending.host) を開きます。",
+                    ru: "Эта ссылка откроет внешний сайт \(pending.host).",
+                    es: "Este enlace abrirá \(pending.host) fuera de Go2China.",
+                    ko: "이 링크는 Go2China 외부 사이트(\(pending.host))를 엽니다."
+                ))
+            }
+            .lioInAppSafari(item: $safariDestination, language: language)
     }
 
     private var anchor: PopoverAttachmentAnchor {

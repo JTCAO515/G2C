@@ -300,14 +300,14 @@ struct LioWalletHotelConfirmation: Identifiable, Equatable, Sendable {
 
     var id: String { orderID }
 
-    /// Full-screen big-text driver card strictly omitting confirmation secrets, room numbers, and PII.
+    /// Full-screen big-text driver card strictly omitting confirmation secrets, room numbers, and PII (R12).
     var driverShowCardContent: LioShowCardContent {
-        LioShowCardContent.driver(
+        LioDriverSignSanitizer.content(
             nameZH: hotelNameZH,
             nameEN: hotelNameEN,
             addressZH: addressZH,
             requestZH: LioStayHotel.driverRequestZH
-        )
+        ) ?? .noFace
     }
 
     func sellerDisclosure(_ language: LioLanguage) -> String {

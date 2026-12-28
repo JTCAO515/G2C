@@ -69,6 +69,7 @@ enum LioPaymentReadinessStep: String, CaseIterable, Identifiable, Sendable {
 /// Pure progress state for the Payment Readiness self-check checklist (stored locally only).
 struct LioPaymentReadinessState: Equatable, Sendable {
     static let storageKey = "lio.paymentReadiness.completed"
+    static let filename = "payment-readiness.json"
 
     private(set) var completed: Set<LioPaymentReadinessStep>
 
@@ -114,6 +115,45 @@ struct LioPaymentReadinessState: Equatable, Sendable {
         let values = completed.map(\.rawValue).sorted()
         defaults.set(values, forKey: Self.storageKey)
     }
+
+    /// Account-scoped persistence with `.completeFileProtection` and `isExcludedFromBackup = true` (zero iCloud backup / zero cross-account leak).
+    static func load(from directory: URL) -> LioPaymentReadinessState {
+        let url = directory.appendingPathComponent(filename, isDirectory: false)
+        guard let data = try? Data(contentsOf: url),
+              let saved = try? JSONDecoder().decode([String].self, from: data) else {
+            return LioPaymentReadinessState()
+        }
+        return LioPaymentReadinessState(completed: Set(saved.compactMap(LioPaymentReadinessStep.init(rawValue:))))
+    }
+
+    func save(in directory: URL) throws {
+        try FileManager.default.createDirectory(
+            at: directory,
+            withIntermediateDirectories: true,
+            attributes: [.posixPermissions: 0o700]
+        )
+        var folder = directory
+        var dirValues = URLResourceValues()
+        dirValues.isExcludedFromBackup = true
+        try folder.setResourceValues(dirValues)
+
+        let values = completed.map(\.rawValue).sorted()
+        let data = try JSONEncoder().encode(values)
+        var url = directory.appendingPathComponent(Self.filename, isDirectory: false)
+        #if os(iOS)
+        try data.write(to: url, options: [.atomic, .completeFileProtection])
+        #else
+        try data.write(to: url, options: [.atomic])
+        #endif
+        try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
+        var fileValues = URLResourceValues()
+        fileValues.isExcludedFromBackup = true
+        try url.setResourceValues(fileValues)
+    }
+
+    static func clear(in directory: URL) {
+        try? FileManager.default.removeItem(at: directory.appendingPathComponent(filename, isDirectory: false))
+    }
 }
 
 #if os(iOS)
@@ -125,6 +165,7 @@ struct LioPaymentReadinessView: View {
     var affiliateConfig: LioAffiliateConfig = .fromBundle()
     var defaults: UserDefaults = .standard
 
+    @Environment(\.lioRoadbookDirectory) private var accountDirectory
     @State private var state = LioPaymentReadinessState()
     @State private var safariTarget: LioSafariDestination?
 
@@ -149,8 +190,25 @@ struct LioPaymentReadinessView: View {
         .lioNavigationBarBackground()
         .navigationTitle(language.text("Payment readiness", "支付开通体检"))
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { state = LioPaymentReadinessState.load(defaults: defaults) }
+        .onAppear { reloadState() }
+        .onChange(of: accountDirectory) { _, _ in reloadState() }
         .lioInAppSafari(item: $safariTarget, language: language)
+    }
+
+    private func reloadState() {
+        if let accountDirectory {
+            state = LioPaymentReadinessState.load(from: accountDirectory)
+        } else {
+            state = LioPaymentReadinessState.load(defaults: defaults)
+        }
+    }
+
+    private func persistState() {
+        if let accountDirectory {
+            try? state.save(in: accountDirectory)
+        } else {
+            state.save(defaults: defaults)
+        }
     }
 
     private var progressCard: some View {
@@ -198,7 +256,7 @@ struct LioPaymentReadinessView: View {
                 let checked = state.isCompleted(step)
                 Button {
                     state.toggle(step)
-                    state.save(defaults: defaults)
+                    persistState()
                 } label: {
                     HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
                         Image(systemName: checked ? "checkmark.circle.fill" : "circle")

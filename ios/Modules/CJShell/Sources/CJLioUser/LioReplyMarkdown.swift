@@ -2,6 +2,105 @@ import CJMessageHTTP
 import Foundation
 import SwiftUI
 
+/// Centralized external link safety gate for chat Markdown rendering (P1-07).
+/// Prevents arbitrary or prompt-injected Markdown URLs from rendering as tappable links or
+/// jumping directly to external Safari via `.systemAction`.
+enum LioExternalLinkGate {
+    enum OpenDecision: Equatable, Sendable {
+        case blocked
+        case confirmInApp(url: URL, host: String)
+    }
+
+    /// Official mainland China travel, weather, transit, immigration, and attraction domains.
+    private static let baseTrustedOfficialDomains: Set<String> = [
+        "weather.com.cn",
+        "dpm.org.cn",
+        "chnmuseum.cn",
+        "12306.cn",
+        "nia.gov.cn",
+        "shanghaimuseum.net",
+        "pgm.org.cn",
+        "sxhm.com",
+        "bmy.com.cn",
+        "cdmuseum.com",
+        "beilin-museum.com",
+        "go2china.space",
+    ]
+
+    private static let trustedOfficialDomains: Set<String> = {
+        var domains = baseTrustedOfficialDomains
+        for rule in LioAttractionBookingRule.all {
+            if let host = normalizedHost(rule.officialChannel.url) {
+                domains.insert(host)
+            }
+            for url in rule.sources {
+                if let host = normalizedHost(url) {
+                    domains.insert(host)
+                }
+            }
+        }
+        return domains
+    }()
+
+    static func normalizedHost(_ url: URL) -> String? {
+        guard let raw = url.host?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else {
+            return nil
+        }
+        let host = raw.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "."))
+        return host.isEmpty ? nil : host
+    }
+
+    static func normalizedURLString(_ url: URL) -> String? {
+        guard let scheme = url.scheme?.lowercased(), scheme == "https",
+              url.user == nil, url.password == nil,
+              LioInAppSafariValidation.isAllowedURL(url),
+              LioPublicDisplay.permitsSource(url),
+              let host = normalizedHost(url) else {
+            return nil
+        }
+        var components = URLComponents(url: url, resolvingAgainstBaseURL: false)
+        components?.scheme = "https"
+        components?.host = host
+        components?.fragment = nil
+        return components?.url?.absoluteString
+    }
+
+    static func isTrustedOfficialHost(_ host: String) -> Bool {
+        let lower = host.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "."))
+        guard !lower.isEmpty else { return false }
+        for domain in trustedOfficialDomains {
+            if lower == domain || lower.hasSuffix("." + domain) {
+                return true
+            }
+        }
+        return false
+    }
+
+    /// Returns true ONLY when `url` is a safe HTTPS URL passing `LioPublicDisplay.permitsSource` AND:
+    /// - if `allowedSourceURLs` is supplied: exact normalized match against server-verified `turn.sources`;
+    /// - otherwise: host strictly matches `trustedOfficialDomains`.
+    static func isAllowedMarkdownLink(_ url: URL, allowedSourceURLs: Set<URL>? = nil) -> Bool {
+        guard let normalized = normalizedURLString(url), let host = normalizedHost(url) else {
+            return false
+        }
+        if let allowedSourceURLs {
+            let normalizedAllowed = Set(allowedSourceURLs.compactMap(normalizedURLString))
+            return normalizedAllowed.contains(normalized)
+        }
+        return isTrustedOfficialHost(host)
+    }
+
+    /// Evaluates a tapped URL in chat Markdown: never returns `.systemAction`; either blocks or requires
+    /// explicit domain confirmation before opening inside `LioInAppSafariPresentation`.
+    static func openDecision(for url: URL, allowedSourceURLs: Set<URL>? = nil) -> OpenDecision {
+        guard isAllowedMarkdownLink(url, allowedSourceURLs: allowedSourceURLs),
+              let host = normalizedHost(url) else {
+            return .blocked
+        }
+        return .confirmInApp(url: url, host: host)
+    }
+}
+
 enum LioReplyMarkdown {
     private static let dayHeadingRegex = try! NSRegularExpression(
         pattern: #"^(?:Day [0-9]{1,2}|第[0-9一二三四五六七八九十]{1,3}天)[ \t]*[:：–—]"#,
@@ -10,8 +109,8 @@ enum LioReplyMarkdown {
 
     /// `places` (LIO-answer-rich.1, #1991) are words of `source` the server named as places: each becomes a link that
     /// only this call can make (a fresh nonce in its scheme; see `LioPlaceLinkMarker`). Every other `g2c-place` link,
-    /// such as one the model wrote, is removed with the other links that are not plain https.
-    static func render(_ source: String, places: [LioPlaceSpan] = []) -> AttributedString? {
+    /// such as one the model wrote, is removed along with any external URL failing `LioExternalLinkGate`.
+    static func render(_ source: String, places: [LioPlaceSpan] = [], allowedSourceURLs: Set<URL>? = nil) -> AttributedString? {
         guard LioPublicDisplay.permitsText(source) else { return nil }
         let marker = places.isEmpty ? nil : LioPlaceLinkMarker()
         let marked = marker?.mark(source, spans: places)
@@ -60,8 +159,7 @@ enum LioReplyMarkdown {
                 text.font = Font.title3.weight(.semibold)
             }
             if let url = run.link,
-               url.scheme?.lowercased() != "https" || url.user != nil || url.password != nil
-                || !LioPublicDisplay.permitsSource(url) {
+               !LioExternalLinkGate.isAllowedMarkdownLink(url, allowedSourceURLs: allowedSourceURLs) {
                 text.link = nil
             }
             answer += text

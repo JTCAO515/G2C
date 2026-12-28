@@ -2253,6 +2253,73 @@ import Testing
         func snapshot() -> [TimeInterval] { lock.lock(); defer { lock.unlock() }; return delays }
     }
 
+    @Test("WS0-P0-4: attachRenderedMenuHandle fails closed for cross-account, revoked, and expired handles")
+    @MainActor
+    func p0Fix5AttachRenderedMenuHandleRejectsCrossAccountRevokedAndExpired() throws {
+        let now = Date(timeIntervalSince1970: 1_766_728_800)
+        let ctrl = LioV4FocusController(deviceAlias: "ios_p05", accountScope: "acct:u", initialMemoryEpoch: 1)
+        let dish = LioV4MenuDishRef(dishId: "d1", nameZH: "烤鸭", nameLocalized: "Roast Duck")
+
+        // 1. Cross-account handle rejected
+        let foreignHandle = try #require(LioV4MenuHandle(
+            handleId: "r_foreign_1",
+            venueId: "v_foreign",
+            venueName: "Foreign Store",
+            branchLabel: nil,
+            cityKey: "CN_110000",
+            menuVersion: "M1",
+            dishes: [dish],
+            evidenceSource: .verifiedScan,
+            verificationStatus: .verified,
+            ownerAccountScope: "acct:v",
+            renderedToUser: true,
+            createdAt: now
+        ))
+        #expect(try ctrl.attachRenderedMenuHandle(foreignHandle, now: now) == nil)
+        #expect(ctrl.activeFrame == nil)
+
+        // 2. Revoked root handle rejected
+        ctrl.applyPrivacyRevocation(deniedRootIDs: ["root_revoked_menu"], newMemoryEpoch: 2)
+        let revokedHandle = try #require(LioV4MenuHandle(
+            handleId: "r_revoked_1",
+            venueId: "v_revoked",
+            venueName: "Revoked Store",
+            branchLabel: nil,
+            cityKey: "CN_110000",
+            menuVersion: "M1",
+            dishes: [dish],
+            evidenceSource: .verifiedScan,
+            verificationStatus: .verified,
+            rootIDs: ["root_revoked_menu"],
+            ownerAccountScope: "acct:u",
+            renderedToUser: true,
+            createdAt: now
+        ))
+        #expect(try ctrl.attachRenderedMenuHandle(revokedHandle, now: now) == nil)
+
+        // 3. Expired handle rejected when evaluated at `now > expiresAt`
+        let validHandle = try #require(LioV4MenuHandle(
+            handleId: "r_exp_1",
+            venueId: "v_exp",
+            venueName: "Expired Store",
+            branchLabel: nil,
+            cityKey: "CN_110000",
+            menuVersion: "M2",
+            dishes: [dish],
+            evidenceSource: .verifiedScan,
+            verificationStatus: .verified,
+            ownerAccountScope: "acct:u",
+            renderedToUser: true,
+            createdAt: now,
+            ttl: 600
+        ))
+        #expect(try ctrl.attachRenderedMenuHandle(validHandle, now: now.addingTimeInterval(601)) == nil)
+
+        // 4. Valid same-account, unrevoked, unexpired handle attaches cleanly
+        let attached = try ctrl.attachRenderedMenuHandle(validHandle, now: now.addingTimeInterval(10))
+        #expect(attached?.focusRefs.subject == "r_exp_1")
+    }
+
     private final class LockedSeqCollector: @unchecked Sendable {
         private let lock = NSLock()
         private var seqs: [Int] = []

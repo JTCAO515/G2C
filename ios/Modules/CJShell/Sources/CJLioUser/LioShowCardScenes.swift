@@ -225,9 +225,15 @@ struct LioShowCardContent: Equatable, Sendable {
     }
 
     static func driver(nameZH: String, nameEN: String?, addressZH: String?, requestZH: String?) -> Self {
-        Self(leadZH: requestZH.flatMap(\.nonEmpty), mainZH: nameZH,
-             detailsZH: [addressZH?.nonEmpty].compactMap { $0 },
-             english: [nameEN?.nonEmpty].compactMap { $0 }.filter { $0 != nameZH }, presentation: .driver)
+        if let sanitized = LioDriverSignSanitizer.content(
+            nameZH: nameZH,
+            nameEN: nameEN,
+            addressZH: addressZH,
+            requestZH: requestZH
+        ) {
+            return sanitized
+        }
+        return Self(leadZH: nil, mainZH: "", detailsZH: [], english: [], presentation: .driver)
     }
 
     /// A phrase card (#1742, formerly the Phrase Cards tool): the Chinese sentence large, the English under it.

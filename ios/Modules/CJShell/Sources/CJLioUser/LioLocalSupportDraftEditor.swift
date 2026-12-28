@@ -1,5 +1,6 @@
 #if os(iOS)
 import SwiftUI
+import UIKit
 
 struct LioLocalSupportDraftEditor: View {
     let language: LioLanguage
@@ -51,10 +52,18 @@ struct LioLocalSupportDraftEditor: View {
             editorText = draft.text
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase != .active { draft.flush() }
+            if phase == .inactive {
+                draft.flush()
+                draft.flushSynchronously()
+            } else if phase == .background {
+                draft.flushSynchronously()
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
+            draft.flushSynchronously()
         }
         .onDisappear {
-            draft.flush()
+            draft.flushSynchronously()
         }
     }
 

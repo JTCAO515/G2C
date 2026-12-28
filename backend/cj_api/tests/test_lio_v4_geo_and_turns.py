@@ -853,10 +853,44 @@ class LioV4TurnsEngineAndRouterTests(unittest.TestCase):
         with self.assertRaises(TurnAccessDeniedError):
             engine.replay_events('acct:v:other', tid, after_seq=0)
 
+        # WS0-P0-1: after `revoke_roots` drifted `memory_epoch` & tombstoned `seq=2`, `after_seq=2`
+        # MUST raise `CursorExpiredError` (410 Gone -> `/snapshot`) so old plaintext is never left in UI!
+        with self.assertRaises(CursorExpiredError):
+            engine.replay_events(scope, tid, after_seq=2)
+
         engine.expire_cursor(scope, tid, new_min_retained_seq=3)
         with self.assertRaises(CursorExpiredError):
             engine.replay_events(scope, tid, after_seq=0)
-        self.assertEqual([e.seq for e in engine.replay_events(scope, tid, after_seq=2).events], [3, 4])
+        with self.assertRaises(CursorExpiredError):
+            engine.replay_events(scope, tid, after_seq=2)
+
+        # On a clean un-revoked turn (matching `memory_epoch` & zero prior tombstones),
+        # `expire_cursor(new_min_retained_seq=3)` rejects `after_seq=0` while resuming `after_seq=2` cleanly.
+        clean_epoch = fence.snapshot(scope).memory_epoch
+        clean_created = engine.create_turn(
+            scope,
+            TurnCreateRequest(
+                request_id='req-clean-window',
+                episode_id='ep-clean-window',
+                journey_id=None,
+                mode='preview',
+                view=ViewGenerationInput(device_alias='ios_u', view_id='v_win', revision=1),
+                legs=(FocusLegInput(leg_no=1, city_key='CN_440100'),),
+                focus_refs={},
+                memory_epoch=clean_epoch,
+                locale='zh',
+                input_ref='in-clean-window',
+            ),
+        )
+        tid_clean = clean_created.turn_id
+        engine.append_event(scope, tid_clean, 'status', {'label': 'step1'})
+        engine.append_event(scope, tid_clean, 'verified_block', {'text': 'Part A'})
+        engine.append_event(scope, tid_clean, 'verified_block', {'text': 'Part B'})
+        engine.append_event(scope, tid_clean, 'end', {'outcome': 'done'})
+        engine.expire_cursor(scope, tid_clean, new_min_retained_seq=3)
+        with self.assertRaises(CursorExpiredError):
+            engine.replay_events(scope, tid_clean, after_seq=0)
+        self.assertEqual([e.seq for e in engine.replay_events(scope, tid_clean, after_seq=2).events], [3, 4])
 
     def test_fastapi_v2_turns_router_http_contract_sse_409_410_and_tenant_isolation(self) -> None:
         clock = _ManualClock(2000.0)

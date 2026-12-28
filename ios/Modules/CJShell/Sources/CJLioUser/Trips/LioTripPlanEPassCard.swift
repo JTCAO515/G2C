@@ -60,15 +60,20 @@ enum LioTripPublicShowCardSanitizer {
         try! NSRegularExpression(pattern: #"\+\d{1,3}[\s\-]?\(?\d{2,4}\)?[\s\-]?\d{3,4}[\s\-]?\d{3,4}"#),
         try! NSRegularExpression(pattern: #"(?<!\d)(?:\(\d{3}\)\s*|\d{3}[\-\.])\d{3}[\-\.]\d{4}(?!\d)"#),
         try! NSRegularExpression(pattern: #"(?<!\d)(?:0\d{2,3}[\-\s]\d{7,8}|\(0\d{2,3}\)\s*\d{7,8})(?!\d)"#),
-        // Booking confirmation / PNR / reservation / order codes
+        // Booking confirmation / PNR / reservation / order codes (including pure-alpha 5-8 char PNRs & space-delimited Conf/Ref/Order)
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])pnr\s*[:#：]?\s*[A-Za-z0-9-]{5,8}(?![A-Za-z0-9])"#),
         try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:pnr|conf(?:irmation)?|booking|reservation|ref|order|voucher)\s*(?:no\.?|number|id|ref|code|#)?\s*[:#：]+\s*[A-Za-z0-9-]{3,}"#),
         try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:pnr|conf(?:irmation)?|booking|reservation|ref|order|voucher)\s+(?:no\.?|number|id|ref|code|#)\s*[A-Za-z0-9-]{3,}"#),
-        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:pnr|confirmation|booking|reservation|pin|password)\s+(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]{4,}"#),
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:conf(?:irmation)?|booking|reservation|ref|order|voucher|pin|password)\s+(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]{4,}"#),
         try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:pin|password)\s*[:#：]\s*\S{3,}"#),
         try! NSRegularExpression(pattern: #"(?:预订号|预定号|预约码|确认码|确认号|订单编号|订单号|取票码|验证码|密码)\s*[:#：]?\s*[A-Za-z0-9-]{3,}"#),
-        // Room numbers (colon / No. / compact / CJK floor+room)
-        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:room|rm|suite)\.?\s*(?:no\.?|#)?\s*[:#：]?\s*\d{2,5}[A-Za-z]?(?![A-Za-z0-9])"#),
-        try! NSRegularExpression(pattern: #"(?:房间号?|房号)\s*[:#：]?\s*\d{2,5}[A-Za-z]?|(?<!\d)\d{2,5}[A-Za-z]?\s*[室房]|(?<!\d)\d{1,2}楼\d{3,4}(?!\d)"#),
+        // Room numbers (colon / No. / compact / letter-prefixed B-1208 / A802 / CJK floor+room)
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:room|rm|suite)\.?\s*(?:no\.?|#)?\s*[:#：]?\s*(?:[A-Za-z]{1,2}[\-\s]?)?\d{2,5}[A-Za-z]?(?![A-Za-z0-9])"#),
+        try! NSRegularExpression(pattern: #"(?:房间号?|房号)\s*[:#：]?\s*[A-Za-z]{0,2}[\-\s]?\d{2,5}[A-Za-z]?|(?<!\d)\d{2,5}[A-Za-z]?\s*[室房]|(?<!\d)\d{1,2}楼\d{3,4}(?!\d)"#),
+        // Personal messaging handles (WeChat / WhatsApp / Telegram)
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:wechat|weixin|whatsapp|telegram)\s*(?:id|#)?\s*[:#：]\s*\S{3,}"#),
+        try! NSRegularExpression(pattern: #"(?:微信号?|微信)\s*[:#：]\s*[A-Za-z0-9_\-]{3,}"#),
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z0-9])wxid_[A-Za-z0-9_\-]{3,}"#),
         // Legal names, emails, personal/private notes
         try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:(?:guest|passenger|full|legal)\s+name|guest|passenger|legal\s*name|full\s*name|name)\s*[:：]"#),
         try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:(?:personal|private)\s+notes?|notes?|secret|remarks?)\s*[:：]"#),

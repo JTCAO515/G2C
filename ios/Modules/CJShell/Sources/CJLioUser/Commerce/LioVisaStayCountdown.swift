@@ -341,9 +341,61 @@ struct LioVisaStayCountdownState: Equatable, Sendable {
 }
 
 /// On-device-only persistence for the stay countdown card (zero uploads, zero PII).
+/// When an account-scoped directory is supplied, stores into an account-isolated file with
+/// `.completeFileProtection` and `isExcludedFromBackup = true` (never enters iCloud backup or bleeds across accounts).
 public enum LioVisaStayCountdownStore {
     public static let arrivalKey = "lio.visaStay.arrivalDay"
     public static let policyKey = "lio.visaStay.policy"
+    static let filename = "visa-stay-countdown.json"
+
+    private struct Record: Codable {
+        let arrivalDay: String?
+        let policy: String
+    }
+
+    private static func fileURL(in directory: URL) -> URL {
+        directory.appendingPathComponent(filename, isDirectory: false)
+    }
+
+    static func load(from directory: URL) -> (arrival: LioArrivalDay?, policy: LioVisaStayPolicy)? {
+        let url = fileURL(in: directory)
+        guard let data = try? Data(contentsOf: url),
+              let record = try? JSONDecoder().decode(Record.self, from: data) else {
+            return nil
+        }
+        let arrival = record.arrivalDay.flatMap(LioArrivalDay.init)
+        let policy = LioVisaStayPolicy(rawValue: record.policy) ?? .visaFree30
+        return (arrival, policy)
+    }
+
+    static func save(arrival: LioArrivalDay?, policy: LioVisaStayPolicy, in directory: URL) throws {
+        try FileManager.default.createDirectory(
+            at: directory,
+            withIntermediateDirectories: true,
+            attributes: [.posixPermissions: 0o700]
+        )
+        var folder = directory
+        var dirValues = URLResourceValues()
+        dirValues.isExcludedFromBackup = true
+        try folder.setResourceValues(dirValues)
+
+        let record = Record(arrivalDay: arrival?.description, policy: policy.rawValue)
+        let data = try JSONEncoder().encode(record)
+        var url = fileURL(in: directory)
+        #if os(iOS)
+        try data.write(to: url, options: [.atomic, .completeFileProtection])
+        #else
+        try data.write(to: url, options: [.atomic])
+        #endif
+        try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
+        var fileValues = URLResourceValues()
+        fileValues.isExcludedFromBackup = true
+        try url.setResourceValues(fileValues)
+    }
+
+    static func clear(in directory: URL) {
+        try? FileManager.default.removeItem(at: fileURL(in: directory))
+    }
 
     static func load(defaults: UserDefaults = .standard) -> (arrival: LioArrivalDay?, policy: LioVisaStayPolicy) {
         let rawArrival = defaults.string(forKey: arrivalKey)
@@ -383,10 +435,11 @@ struct LioVisaStayCountdownCard: View {
     var defaults: UserDefaults = .standard
     var expandTrigger: Int = 0
 
+    @Environment(\.lioRoadbookDirectory) private var accountDirectory
     @State private var arrivalDay: LioArrivalDay?
     @State private var policy: LioVisaStayPolicy = .visaFree30
     @State private var expanded = false
-    @State private var loaded = false
+    @State private var loadedScopeKey: String?
 
     private var today: LioArrivalDay {
         LioArrivalDay(date: fixedNow ?? .now)
@@ -428,6 +481,10 @@ struct LioVisaStayCountdownCard: View {
         }
         .accessibilityIdentifier("lio.visa-stay.card")
         .onAppear(perform: loadInitial)
+        .onChange(of: accountDirectory) { _, _ in
+            loadedScopeKey = nil
+            loadInitial()
+        }
         .onChange(of: expandTrigger) { _, trigger in
             if trigger > 0 { expanded = true }
         }
@@ -469,7 +526,7 @@ struct LioVisaStayCountdownCard: View {
             }
             .pickerStyle(.menu)
             .onChange(of: policy) { _, next in
-                LioVisaStayCountdownStore.save(arrival: arrivalDay, policy: next, defaults: defaults)
+                persist(arrival: arrivalDay, policy: next)
             }
             .accessibilityIdentifier("lio.visa-stay.policy")
 
@@ -480,7 +537,7 @@ struct LioVisaStayCountdownCard: View {
                     set: { picked in
                         let day = LioArrivalDay(picked: picked)
                         arrivalDay = day
-                        LioVisaStayCountdownStore.save(arrival: day, policy: policy, defaults: defaults)
+                        persist(arrival: day, policy: policy)
                     }
                 ),
                 displayedComponents: .date
@@ -511,7 +568,7 @@ struct LioVisaStayCountdownCard: View {
 
                 Button(role: .destructive) {
                     arrivalDay = nil
-                    LioVisaStayCountdownStore.save(arrival: nil, policy: policy, defaults: defaults)
+                    persist(arrival: nil, policy: policy)
                 } label: {
                     Text(LioVisaStayCopy.clearSavedEntryDate(language))
                         .font(.caption.weight(.semibold))
@@ -527,10 +584,26 @@ struct LioVisaStayCountdownCard: View {
         }
     }
 
+    private func persist(arrival: LioArrivalDay?, policy: LioVisaStayPolicy) {
+        if let accountDirectory {
+            try? LioVisaStayCountdownStore.save(arrival: arrival, policy: policy, in: accountDirectory)
+        } else {
+            LioVisaStayCountdownStore.save(arrival: arrival, policy: policy, defaults: defaults)
+        }
+    }
+
     private func loadInitial() {
-        guard !loaded else { return }
-        loaded = true
-        let saved = LioVisaStayCountdownStore.load(defaults: defaults)
+        let scopeKey = accountDirectory?.path ?? "__defaults__"
+        guard loadedScopeKey != scopeKey else { return }
+        loadedScopeKey = scopeKey
+        let saved: (arrival: LioArrivalDay?, policy: LioVisaStayPolicy)
+        if let accountDirectory, let scoped = LioVisaStayCountdownStore.load(from: accountDirectory) {
+            saved = scoped
+        } else if accountDirectory != nil {
+            saved = (nil, .visaFree30)
+        } else {
+            saved = LioVisaStayCountdownStore.load(defaults: defaults)
+        }
         policy = saved.policy
         arrivalDay = saved.arrival ?? defaultArrival
         if let countdown, countdown.isWarningOrOverdue {

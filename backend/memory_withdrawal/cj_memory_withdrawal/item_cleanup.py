@@ -1,6 +1,7 @@
 """Candidate C item hooks; explicit immutable-intent binding, no account wipe."""
 from hashlib import sha256
 import json
+from uuid import NAMESPACE_URL, UUID, uuid5
 from cj_cleanup.core import Denied
 from cj_cleanup.postgres import CommitUnknown
 from cj_cleanup.store import original_result,require_intent,record_result,receipt_for
@@ -125,6 +126,17 @@ class AuthorityItemHook(_ItemHook):
         if cursor.fetchone() is not None:raise Denied('selected authoritative bytes retained')
 
 
+_V4_UUID_NAMESPACE = uuid5(NAMESPACE_URL, 'https://go2china.space/ns/v4-focus-first')
+
+
+def _coerce_v4_root_uuid(raw):
+    text = str(raw).strip()
+    try:
+        return UUID(text)
+    except ValueError:
+        return uuid5(_V4_UUID_NAMESPACE, text)
+
+
 class TripDerivedItemHook(_ItemHook):
     target='business/trip-authoritative';trip=True
     def require_empty_scope(self,cursor):
@@ -147,6 +159,27 @@ class TripDerivedItemHook(_ItemHook):
                       'cj_trip_needs_plan_context','cj_trip_scoped_basis','cj_trip_manual_basis','cj_trip_needs_basis','cj_trip_receipt'):
             cursor.execute(f'DELETE FROM {table} WHERE scope=%s AND proposal_id=ANY(%s)',(scope,proposals))
         cursor.execute('DELETE FROM cj_trip_proposal WHERE scope=%s AND proposal_id=ANY(%s)',(scope,proposals))
+        # P1-12(b) / 0083: revoke matching roots and physically blank v4 payload bytes under cj-v4-scope-barrier.
+        cursor.execute("SELECT to_regprocedure('public.cj_v4_cleanup_erase_roots(text,uuid[],text)') IS NOT NULL")
+        has_v4_erase = cursor.fetchone()
+        if has_v4_erase and has_v4_erase[0]:
+            raw_roots = [association['selection']['item_id']] + [
+                r['source_id'] for r in association.get('source_refs', ())
+            ]
+            seen, root_uuids = set(), []
+            for raw in raw_roots:
+                if raw is None or not str(raw).strip():
+                    continue
+                uid = _coerce_v4_root_uuid(raw)
+                if uid not in seen:
+                    seen.add(uid)
+                    root_uuids.append(uid)
+            for offset in range(0, len(root_uuids), 512):
+                cursor.execute(
+                    'SELECT public.cj_v4_cleanup_erase_roots(%s, %s::uuid[], %s)',
+                    (scope, root_uuids[offset:offset + 512], 'memory_erasure'),
+                )
+                cursor.fetchone()
 
 
 class _PurposeHook:

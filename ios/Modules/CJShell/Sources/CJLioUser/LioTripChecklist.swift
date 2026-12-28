@@ -185,7 +185,7 @@ enum LioTripNow: Equatable, Sendable {
 /// needs an unavailable tool is left out rather than shown without a way to do it.
 struct LioTripChecklistInput: Sendable {
     var now: Date
-    var timeZone: TimeZone = .current
+    var timeZone: TimeZone = LioTripChecklist.beijing
     var profile: LioTripProfile?
     /// Plans saved on this device (#1453), newest first.
     var plans: [LioPlanSummary] = []
@@ -469,9 +469,12 @@ struct LioTripChecklist: Equatable, Sendable {
             let beforeDawn = hotel != nil && hour < nightEndHour
             let dawn = String(format: "%02d:00", nightEndHour)
             // Fixed and flexible stops keep their plan order. Times are HH:mm[:ss].
+            // Keep an ongoing stop visible while its explicit endTime has not yet passed.
             let upcoming = stops.drop(while: { item in
-                guard let time = item.startTime?.prefix(5) else { return beforeDawn }
-                return time < clock || (beforeDawn && time >= dawn)
+                guard let start = item.startTime?.prefix(5) else { return beforeDawn }
+                if beforeDawn && start >= dawn { return true }
+                let cutoff = item.endTime?.prefix(5) ?? start
+                return cutoff < clock
             })
             if let saved = hotel, upcoming.isEmpty, !stops.isEmpty || hour >= eveningHour || beforeDawn {
                 return .backToHotel(saved: saved)

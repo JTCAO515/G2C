@@ -840,6 +840,7 @@ class _AccountPermitSlot:
         self._reader_waiters: deque[_Waiter] = deque()
         self._writer_waiters: deque[_Waiter] = deque()
         self._dispatched_ledger: deque[DispatchedBoundaryEntry] = deque(maxlen=ledger_size)
+        self._checkout_refcount = 0
         self.last_used_mono = time.monotonic()
 
     def _prune_dead_writers_locked(self) -> None:
@@ -1186,7 +1187,7 @@ class AccountDispatchPermitGate:
         with self._mu:
             for scope in list(self._slots):
                 slot = self._slots[scope]
-                if slot.last_used_mono <= cutoff and slot.is_idle():
+                if slot._checkout_refcount == 0 and slot.last_used_mono <= cutoff and slot.is_idle():
                     del self._slots[scope]
                     removed += 1
         return removed
@@ -1197,7 +1198,7 @@ class AccountDispatchPermitGate:
         idle_candidates = [
             (slot.last_used_mono, scope)
             for scope, slot in self._slots.items()
-            if slot.is_idle()
+            if slot._checkout_refcount == 0 and slot.is_idle()
         ]
         idle_candidates.sort()
         excess = len(self._slots) - self._max_account_slots + 1
@@ -1212,14 +1213,35 @@ class AccountDispatchPermitGate:
                 self._evict_overflow_locked()
                 slot = _AccountPermitSlot(account_scope, ledger_size=self._ledger_size)
                 self._slots[account_scope] = slot
+            slot.last_used_mono = time.monotonic()
             return slot
+
+    @contextmanager
+    def checkout_slot(self, account_scope: str) -> Iterator[_AccountPermitSlot]:
+        """Pin an account slot with ``_checkout_refcount`` under ``self._mu`` so concurrent eviction cannot split-brain it."""
+        validate_scope(account_scope, field_name='account_scope')
+        with self._mu:
+            slot = self._slots.get(account_scope)
+            if slot is None:
+                self._evict_overflow_locked()
+                slot = _AccountPermitSlot(account_scope, ledger_size=self._ledger_size)
+                self._slots[account_scope] = slot
+            slot._checkout_refcount += 1
+            slot.last_used_mono = time.monotonic()
+        try:
+            yield slot
+        finally:
+            with self._mu:
+                slot._checkout_refcount -= 1
+                slot.last_used_mono = time.monotonic()
 
     def slot_count(self) -> int:
         with self._mu:
             return len(self._slots)
 
     def account_stats(self, account_scope: str) -> dict[str, Any]:
-        return self._slot(account_scope).stats()
+        with self.checkout_slot(account_scope) as slot:
+            return slot.stats()
 
     def assess_already_dispatched(
         self,
@@ -1229,11 +1251,12 @@ class AccountDispatchPermitGate:
         target_dispatch_ids: Iterable[str] = (),
         since_mono: float | None = None,
     ) -> AlreadyDispatchedBoundary:
-        return self._slot(account_scope).assess_already_dispatched(
-            revoked_root_ids=revoked_root_ids,
-            target_dispatch_ids=target_dispatch_ids,
-            since_mono=since_mono,
-        )
+        with self.checkout_slot(account_scope) as slot:
+            return slot.assess_already_dispatched(
+                revoked_root_ids=revoked_root_ids,
+                target_dispatch_ids=target_dispatch_ids,
+                since_mono=since_mono,
+            )
 
     def _resolve_timeout(self, timeout_seconds: float | None) -> float:
         if timeout_seconds is None:
@@ -1265,23 +1288,23 @@ class AccountDispatchPermitGate:
         self._validate_shared_request(account_scope, channel, snapshot)
         timeout = self._resolve_timeout(timeout_seconds)
         _assert_no_db_locks_held()
-        slot = self._slot(account_scope)
-        slot.acquire_shared_sync(timeout)
-        lease: SharedPermitLease | None = None
-        try:
-            current = fetch_current_state()
-            _assert_no_db_locks_held()
-            if not isinstance(current, CurrentAccountFenceState):
-                raise DispatchDeniedError('fence_state_unavailable', channel=channel)
-            result = self._verifier.verify(snapshot, current, channel)
-            if not result.allowed:
-                raise DispatchDeniedError(result.reason or 'fence_denied', channel=channel)
-            lease = SharedPermitLease(slot, channel, snapshot, result)
-            yield lease
-        finally:
-            if lease is not None:
-                lease._close()
-            slot.release_shared()
+        with self.checkout_slot(account_scope) as slot:
+            slot.acquire_shared_sync(timeout)
+            lease: SharedPermitLease | None = None
+            try:
+                current = fetch_current_state()
+                _assert_no_db_locks_held()
+                if not isinstance(current, CurrentAccountFenceState):
+                    raise DispatchDeniedError('fence_state_unavailable', channel=channel)
+                result = self._verifier.verify(snapshot, current, channel)
+                if not result.allowed:
+                    raise DispatchDeniedError(result.reason or 'fence_denied', channel=channel)
+                lease = SharedPermitLease(slot, channel, snapshot, result)
+                yield lease
+            finally:
+                if lease is not None:
+                    lease._close()
+                slot.release_shared()
 
     @asynccontextmanager
     async def async_shared_permit(
@@ -1297,24 +1320,24 @@ class AccountDispatchPermitGate:
         self._validate_shared_request(account_scope, channel, snapshot)
         timeout = self._resolve_timeout(timeout_seconds)
         _assert_no_db_locks_held()
-        slot = self._slot(account_scope)
-        await slot.acquire_shared_async(timeout)
-        lease: SharedPermitLease | None = None
-        try:
-            fetched = fetch_current_state()
-            current = await fetched if inspect.isawaitable(fetched) else fetched
-            _assert_no_db_locks_held()
-            if not isinstance(current, CurrentAccountFenceState):
-                raise DispatchDeniedError('fence_state_unavailable', channel=channel)
-            result = self._verifier.verify(snapshot, current, channel)
-            if not result.allowed:
-                raise DispatchDeniedError(result.reason or 'fence_denied', channel=channel)
-            lease = SharedPermitLease(slot, channel, snapshot, result)
-            yield lease
-        finally:
-            if lease is not None:
-                lease._close()
-            slot.release_shared()
+        with self.checkout_slot(account_scope) as slot:
+            await slot.acquire_shared_async(timeout)
+            lease: SharedPermitLease | None = None
+            try:
+                fetched = fetch_current_state()
+                current = await fetched if inspect.isawaitable(fetched) else fetched
+                _assert_no_db_locks_held()
+                if not isinstance(current, CurrentAccountFenceState):
+                    raise DispatchDeniedError('fence_state_unavailable', channel=channel)
+                result = self._verifier.verify(snapshot, current, channel)
+                if not result.allowed:
+                    raise DispatchDeniedError(result.reason or 'fence_denied', channel=channel)
+                lease = SharedPermitLease(slot, channel, snapshot, result)
+                yield lease
+            finally:
+                if lease is not None:
+                    lease._close()
+                slot.release_shared()
 
     @contextmanager
     def exclusive_permit(
@@ -1328,14 +1351,14 @@ class AccountDispatchPermitGate:
         _assert_not_in_running_event_loop('exclusive_permit')
         timeout = self._resolve_timeout(timeout_seconds)
         _assert_no_db_locks_held()
-        slot = self._slot(account_scope)
-        generation = slot.acquire_exclusive_sync(timeout)
-        lease = ExclusivePermitLease(slot, reason=reason, generation=generation)
-        try:
-            yield lease
-        finally:
-            lease._close()
-            slot.release_exclusive()
+        with self.checkout_slot(account_scope) as slot:
+            generation = slot.acquire_exclusive_sync(timeout)
+            lease = ExclusivePermitLease(slot, reason=reason, generation=generation)
+            try:
+                yield lease
+            finally:
+                lease._close()
+                slot.release_exclusive()
 
     @asynccontextmanager
     async def async_exclusive_permit(
@@ -1348,14 +1371,14 @@ class AccountDispatchPermitGate:
         """Acquire a writer-preferring async exclusive permit for privacy revocation / erasure."""
         timeout = self._resolve_timeout(timeout_seconds)
         _assert_no_db_locks_held()
-        slot = self._slot(account_scope)
-        generation = await slot.acquire_exclusive_async(timeout)
-        lease = ExclusivePermitLease(slot, reason=reason, generation=generation)
-        try:
-            yield lease
-        finally:
-            lease._close()
-            slot.release_exclusive()
+        with self.checkout_slot(account_scope) as slot:
+            generation = await slot.acquire_exclusive_async(timeout)
+            lease = ExclusivePermitLease(slot, reason=reason, generation=generation)
+            try:
+                yield lease
+            finally:
+                lease._close()
+                slot.release_exclusive()
 
     @staticmethod
     def _validate_enqueue_preconditions(ref: ExtractEnqueueRef, snapshot: DispatchSnapshot) -> None:

@@ -581,8 +581,8 @@ export class CursorStreamReconciler {
           : 1;
 
     const epochChangedOrUnknown =
-      this.lastKnownMemoryEpoch === undefined ||
-      snapEpoch === undefined ||
+      this.lastKnownMemoryEpoch == null ||
+      snapEpoch == null ||
       !epochsEqual(snapEpoch, this.lastKnownMemoryEpoch);
 
     // 2. Pre-window fail-closed purge on retention eviction with unknown or advanced epoch
@@ -1321,30 +1321,62 @@ export class V4SseClient {
 
     const recoverFromSnapshot = async (snapshotUrl, { authorizedMinRetainedSeq = null } = {}) => {
       const safeUrl = validateSameOriginRelativeUrl(snapshotUrl);
-      const headers = { Accept: 'application/json', ...(await getHeaders()) };
-      const snapRes = await this._fetch(safeUrl, {
-        method: 'GET',
-        headers,
-        cache: 'no-store',
-        signal,
-      });
-      if (!snapRes.ok) {
-        const err = new Error(`Snapshot recovery failed with HTTP ${snapRes.status}`);
-        err.status = snapRes.status;
-        throw err;
+      while (true) {
+        const headers = { Accept: 'application/json', ...(await getHeaders()) };
+        const snapRes = await this._fetch(safeUrl, {
+          method: 'GET',
+          headers,
+          cache: 'no-store',
+          signal,
+        });
+        if (snapRes.status === 401 || snapRes.status === 409) {
+          let errBody = null;
+          try {
+            errBody = await snapRes.json();
+          } catch {
+            errBody = null;
+          }
+          const isStaleSession = snapRes.status === 409 && errBody?.error === 'stale_session';
+          if (snapRes.status === 409 && !isStaleSession) {
+            const err = new Error('Conflict returned on snapshot recovery (HTTP 409)');
+            err.status = 409;
+            err.data = errBody;
+            throw err;
+          }
+          if (typeof onAuthRefresh === 'function' && authRefreshes < 2) {
+            authRefreshes += 1;
+            const refreshed = await onAuthRefresh(snapRes.status, errBody);
+            if (refreshed) continue;
+          }
+          const err = new Error(`Authentication required on snapshot recovery (HTTP ${snapRes.status})`);
+          err.status = snapRes.status;
+          err.data = errBody;
+          throw err;
+        }
+        if (!snapRes.ok) {
+          let errBody = null;
+          try {
+            errBody = await snapRes.json();
+          } catch {
+            errBody = null;
+          }
+          const err = new Error(`Snapshot recovery failed with HTTP ${snapRes.status}`);
+          err.status = snapRes.status;
+          err.data = errBody;
+          throw err;
+        }
+        const snapJson = await snapRes.json();
+        const applied = reconciler.applySnapshot(snapJson, { authorizedMinRetainedSeq });
+        snapshotRecoveries += 1;
+        for (const ev of applied.updatedInPlace) {
+          dispatchApplied(ev);
+        }
+        for (const ev of applied.newlyApplied) {
+          dispatchApplied(ev);
+        }
+        onSnapshotRecovered?.(snapJson, applied, reconciler, metrics);
+        return applied;
       }
-      const snapJson = await snapRes.json();
-      const applied = reconciler.applySnapshot(snapJson, { authorizedMinRetainedSeq });
-      snapshotRecoveries += 1;
-      for (const ev of applied.updatedInPlace) {
-        if (ev.tombstone) onTombstone?.(ev);
-        if (ev.event_type === 'receipt' && ev.redacted) onRedactedReceipt?.(ev);
-      }
-      for (const ev of applied.newlyApplied) {
-        dispatchApplied(ev);
-      }
-      onSnapshotRecovered?.(snapJson, applied, reconciler, metrics);
-      return applied;
     };
 
     while (!reconciler.terminalReached) {
@@ -1405,7 +1437,7 @@ export class V4SseClient {
         throw err;
       }
 
-      // 410 Gone -> cursor expired; automatically refetch authorized snapshot (Case #16)
+      // 410 Gone -> cursor expired or memory_epoch drifted; automatically refetch authorized snapshot (Case #16 / WS0-P0-1)
       if (response.status === 410) {
         let body = null;
         try {
@@ -1426,6 +1458,13 @@ export class V4SseClient {
         attempts += 1;
         if (attempts > maxRetries) break;
         reconciler.clearBuffer();
+        onReconnect?.({
+          attempt: attempts,
+          afterSeq: reconciler.resumeAfterSeq,
+          reason: 'cursor_expired_410',
+          memoryEpoch: body?.error?.memory_epoch ?? null,
+        });
+        await this._sleep(retryDelayMs * attempts);
         continue;
       }
 
