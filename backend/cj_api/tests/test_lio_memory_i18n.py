@@ -30,8 +30,8 @@ class SensitiveLexiconAndFilterTest(unittest.TestCase):
         path = Path(__file__).resolve().parents[1] / 'sensitive_lexicon.v1.json'
         data = json.loads(path.read_text(encoding='utf-8'))
         self.assertEqual(data['schema'], 'g2c-sensitive-lexicon.1')
-        self.assertEqual(set(data['locales']), {'fr', 'ru', 'ja', 'es', 'ko'})
-        for loc in ('fr', 'ru', 'ja', 'es', 'ko'):
+        self.assertEqual(set(data['locales']), {'fr', 'ru', 'ja', 'es', 'ko', 'de'})
+        for loc in ('fr', 'ru', 'ja', 'es', 'ko', 'de'):
             self.assertEqual(
                 set(data['locales'][loc]),
                 {'health', 'religion', 'companion', 'minor', 'heights', 'alcohol'},
@@ -654,7 +654,7 @@ class MaskAndCommandsI18nTest(unittest.TestCase):
         refs = (dict(conversation_id='c', generation='g', message_id='m1', sequence=1, input_sha256='0' * 64),)
         for raw, expected in (
             ('zh', 'zh'), ('en', 'en'), ('fr-FR', 'fr'), ('ja-JP', 'ja'),
-            ('ru-RU', 'ru'), ('es-MX', 'es'), ('ko-KR', 'ko'), ('de', 'en'), ('ar', 'en'),
+            ('ru-RU', 'ru'), ('es-MX', 'es'), ('ko-KR', 'ko'), ('de', 'de'), ('de-DE', 'de'), ('pt', 'en'), ('ar', 'en'),
         ):
             with self.subTest(raw=raw):
                 texts, _ = mask_mod.apply_to_originals(mask, ('secret', 'now'), refs, raw)

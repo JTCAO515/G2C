@@ -22,7 +22,7 @@ export const ICP_FILING_NUMBER = APP_ICP_FILING_NUMBER;
 export const SUPPORT_EMAIL = 'admin@go2china.space';
 export const PARTNERSHIP_EMAIL = 'hello@go2china.space';
 
-export const LOCALE_CODES = ['en', 'zh', 'ja', 'ko', 'fr', 'es', 'ru', 'ar'] as const;
+export const LOCALE_CODES = ['en', 'zh', 'ja', 'ko', 'fr', 'es', 'ru', 'de', 'ar'] as const;
 export type LocaleCode = (typeof LOCALE_CODES)[number];
 
 export const TOOL_LOCALES = ['en', 'zh', 'ja', 'ko', 'fr', 'es', 'ru', 'de', 'ar'] as const;
@@ -103,6 +103,15 @@ export const LOCALES: Record<LocaleCode, LocaleMeta> = {
     path: '/ru',
     dir: 'ltr',
   },
+  de: {
+    code: 'de',
+    htmlLang: 'de',
+    hreflang: 'de',
+    ogLocale: 'de_DE',
+    nativeLabel: 'Deutsch',
+    path: '/de',
+    dir: 'ltr',
+  },
   ar: {
     code: 'ar',
     htmlLang: 'ar',
@@ -114,10 +123,10 @@ export const LOCALES: Record<LocaleCode, LocaleMeta> = {
   },
 };
 
-// Keep homepage select option order aligned with the existing web/i18n.js test expectations.
-export const SELECT_LOCALE_ORDER: LocaleCode[] = ['en', 'zh', 'ru', 'es', 'ar', 'fr', 'ja', 'ko'];
+// Keep homepage select option order aligned with the web/i18n.js selector (8 core languages + Arabic RTL).
+export const SELECT_LOCALE_ORDER: LocaleCode[] = ['en', 'zh', 'ru', 'es', 'ar', 'fr', 'de', 'ja', 'ko'];
 
-// 9-language tool hub selector order (adds German de alongside the 8 site languages).
+// 9-language tool hub selector order (all 8 core languages + Arabic RTL).
 export const TOOL_SELECT_LOCALE_ORDER: ToolLocaleCode[] = [
   'en',
   'zh',
@@ -132,15 +141,6 @@ export const TOOL_SELECT_LOCALE_ORDER: ToolLocaleCode[] = [
 
 export const PAGE_LOCALES: Record<PageLocaleCode, LocaleMeta> = {
   ...LOCALES,
-  de: {
-    code: 'de',
-    htmlLang: 'de',
-    hreflang: 'de',
-    ogLocale: 'de_DE',
-    nativeLabel: 'Deutsch',
-    path: '/',
-    dir: 'ltr',
-  },
 };
 
 // Consistent entity disambiguation sentence used across HTML, JSON-LD and llms.txt.
@@ -163,7 +163,7 @@ export function alternateLinksForHome() {
   ];
 }
 
-export const GUIDE_LOCALES = ['en', 'ja', 'ko', 'fr', 'es', 'ru', 'ar'] as const;
+export const GUIDE_LOCALES = ['en', 'ja', 'ko', 'fr', 'es', 'ru', 'de', 'ar'] as const;
 export type GuideLocaleCode = (typeof GUIDE_LOCALES)[number];
 
 export function localizedSubpath(locale: PageLocaleCode, subpath: string): string {
@@ -278,9 +278,9 @@ export function buildHomeJsonLd(params: {
         url: `${SITE_URL}/`,
         image: `${SITE_URL}/assets/og.jpg`,
         description: ENTITY_DEFINITION_EN,
-        // The iOS App currently ships 7 languages (en, zh-Hans, ja, ko, fr, es, ru);
-        // the website includes Arabic (ar) as an 8th localized landing route.
-        inLanguage: ['en', 'zh-Hans', 'ja', 'ko', 'fr', 'es', 'ru'],
+        // The iOS App ships all 8 core languages (en, zh-Hans, ja, ko, fr, es, ru, de);
+        // the website additionally includes Arabic (ar) as a 9th localized landing & tools route.
+        inLanguage: ['en', 'zh-Hans', 'ja', 'ko', 'fr', 'es', 'ru', 'de'],
         creator: {
           '@type': 'Organization',
           '@id': PARENT_ORG_ID,

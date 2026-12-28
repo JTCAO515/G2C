@@ -131,6 +131,12 @@ def main():
     results.append(run('contracts/message calendar2', ['-B', 'contracts/message/check_trip_v2.py']))
     for script in CONTRACT_SCRIPTS:
         results.append(run(script, ['-B', script]))
+    results.append(run('i18n high-risk parity gate',
+                       ['-B', 'scripts/check_i18n_high_risk_parity.py', '--strict']))
+    results.append(run('8-lang parity gate tests',
+                       ['-B', '-m', 'unittest', '-v', 'scripts.test_check_8lang_parity']))
+    results.append(run('8-lang parity gate',
+                       ['-B', 'scripts/check_8lang_parity.py']))
     results.append(run('openapi', ['-m', 'openapi_spec_validator', 'contracts/api/openapi.json']))
     failed = [label for label, code in results if code]
     print(f'{len(results) - len(failed)}/{len(results)} passed' + (f'; FAILED: {", ".join(failed)}' if failed else ''))

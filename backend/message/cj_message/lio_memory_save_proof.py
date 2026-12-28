@@ -77,6 +77,10 @@ _STOP_FR = frozenset('''votre vos mon ma mes cette ces cela dans pour avec sans 
     aux pas plus jamais deteste evite'''.split())
 _STOP_ES = frozenset('''tus sus esto eso esta este para con sin por las los una estan sido ahora tambien
     preferencia preferencias memoria memorias recuerdo lista vacia gusta gustan prefiero del al odio detesto evito'''.split())
+_STOP_DE = frozenset('''ihr ihre ihren ihrem dein deine deinen deinem dies diese dieser das der die den dem ein eine einen
+    fur fuer mit ohne auf aus bei von und oder ist sind war waren wurde wurden jetzt schon bereits auch gut
+    vorliebe vorlieben praferenz praferenzen praeferenz praeferenzen erinnerung erinnerungen merkzettel liste leer
+    mag mogen moegen mochte moechte mochten moechten liebe bevorzuge nicht kein keine niemals meide'''.split())
 _STOP_JA = frozenset('メモリ メモリー リスト プリファレンス'.split())
 _TRIP_JA = re.compile(r'旅行|行程|日程|旅程|プラン|予定|スケジュール|[0-9０-９一二三四五六七八九十]+日目')
 _TRIP_KO = re.compile(r'여행|일정|계획|스케줄|[0-9]+일\s*차|첫째\s*날|둘째\s*날|셋째\s*날')
@@ -95,6 +99,12 @@ _ES_CUE = re.compile(
     r"se\s+(?:(?:ya\s+)?(?:guardo|registro|actualizo|memorizo)|(?:ha|han)\s+(?:guardado|registrado|actualizado|memorizado))|"
     r"he\s+(?:ya\s+)?(?:guardado|registrado|recordado|memorizado|anotado|anadido|agregado|actualizado|leido|encontrado|consultado|revisado)|"
     r"veo\s+(?:tu|tus)|(?:tu|tus|su|sus)\s+[^.,;:!?\n]{0,36}(?:preferencias?|memorias?)|vacia)(?![a-z])|[¿]", re.I)
+_DE_CUE = re.compile(
+    r"(?<![a-z])(?:vorlieben?|prae?ferenz(?:en)?|gespeichert\w*|gemerkt|notiert\w*|hinzugefue?gt|aktualisiert\w*|"
+    r"ich\s+habe\s+(?:das\s+|es\s+|mir\s+)?(?:schon\s+|bereits\s+|gerade\s+)?(?:gespeichert|gemerkt|notiert|hinzugefue?gt|aktualisiert|gelesen|gefunden|geprue?ft)|"
+    r"(?:ist|sind|wurde|wurden)\s+(?:jetzt\s+|nun\s+|schon\s+|bereits\s+)?(?:gespeichert|gemerkt|notiert|hinzugefue?gt|aktualisiert)|"
+    r"(?:dein\w*|ihr\w*)\s+[^.,;:!?\n]{0,36}(?:vorlieben?|prae?ferenz(?:en)?|erinnerungen?)|"
+    r"in\s+(?:deinen|ihren)\s+(?:vorlieben|prae?ferenzen|erinnerungen)|ist\s+(?:derzeit\s+|aktuell\s+)?leer)(?![a-z])", re.I)
 
 _JA = (
     ('empty', re.compile(r'(?:好み|嗜好|メモリ|メモリー|記憶)(?:リスト)?は(?:現在|今のところ)?空(?:です|になっています)')),
@@ -143,6 +153,19 @@ _ES = (
     ('saved', re.compile(r"^(?P<what>[^.,;:!?\n]{0,48}?)\s+(?:estan?|ha(?:n)?\s+sido)\s+(?:ahora\s+|ya\s+)?(?:guardad[oa]s?|anadid[oa]s?|agregad[oa]s?|actualizad[oa]s?)\s+en\s+(?:tus|tu)\s+(?:preferencias|memoria)(?![a-z])", re.I)),
     ('saved', re.compile(r"(?<![a-z])(?:he\s+(?:ya\s+)?(?:guardado|recordado|memorizado|registrado|actualizado)\s+(?P<what>eso|esto)|(?:lo\s+|la\s+)?memorice)(?![a-z])", re.I)),
 )
+_DE = (
+    ('empty', re.compile(r"(?<![a-z])(?:deine|ihre)?\s*(?:liste\s+der\s+)?(?:vorlieben|prae?ferenzen|erinnerungen)\s+(?:ist|sind)\s+(?:derzeit\s+|aktuell\s+)?leer(?![a-z])", re.I)),
+    ('read', re.compile(r"(?<![a-z])(?:ich\s+sehe|ich\s+habe\s+(?:gelesen|gefunden|geprue?ft|geladen))\s+(?:dein\w*|ihr\w*)\s+(?:gespeichert\w*\s+)?(?:vorlieben?|prae?ferenz(?:en)?)\s+(?:fue?r|zu)\s+(?P<what>[^.,;:!?\n]{1,48})", re.I)),
+    ('read', re.compile(r"(?<![a-z])ich\s+habe\s+(?:dein\w*|ihr\w*)\s+(?:gespeichert\w*\s+)?(?:vorlieben?|prae?ferenz(?:en)?)\s+(?:fue?r|zu)\s+(?P<what>[^.,;:!?\n]{1,48}?)\s+(?:gelesen|gefunden|geprue?ft|geladen)(?![a-z])", re.I)),
+    ('read', re.compile(r"(?<![a-z])(?:ich\s+sehe|ich\s+habe\s+(?:gelesen|gefunden|geprue?ft|geladen))\s+(?:dein\w*|ihr\w*)\s+(?:gespeichert\w*\s+)?(?P<what>[^.,;:!?\n]{0,48}?)(?:vorlieben?|prae?ferenz(?:en)?|erinnerungen?)(?![a-z])", re.I)),
+    ('read', re.compile(r"(?<![a-z])ich\s+habe\s+(?:dein\w*|ihr\w*)\s+(?:gespeichert\w*\s+)?(?P<what>[^.,;:!?\n]{0,48}?)(?:vorlieben?|prae?ferenz(?:en)?|erinnerungen?)\s+(?:gelesen|gefunden|geprue?ft|geladen)(?![a-z])", re.I)),
+    ('saved', re.compile(r"(?<![a-z])ich\s+habe\s+(?:mir\s+)?(?:dein\w*|ihr\w*)\s+(?:vorlieben?|prae?ferenz(?:en)?)\s+(?:fue?r|zu)\s+(?P<what>[^.,;:!?\n]{1,48}?)\s+(?:schon\s+|bereits\s+|gerade\s+|jetzt\s+)?(?:gespeichert|gemerkt|notiert|hinzugefue?gt|aktualisiert)(?![a-z])", re.I)),
+    ('saved', re.compile(r"(?<![a-z])(?:dein\w*|ihr\w*)\s+(?:vorlieben?|prae?ferenz(?:en)?)\s+(?:fue?r|zu)\s+(?P<what>[^.,;:!?\n]{1,48}?)\s+(?:ist|sind|wurde|wurden)\s+(?:jetzt\s+|nun\s+|schon\s+|bereits\s+)?(?:gespeichert|gemerkt|notiert|hinzugefue?gt|aktualisiert)(?![a-z])", re.I)),
+    ('saved', re.compile(r"(?<![a-z])ich\s+habe\s+(?:mir\s+)?(?:dein\w*\s+|ihr\w*\s+|das\s+|es\s+)?(?P<what>[^.,;:!?\n]{0,48}?)(?:vorlieben?|prae?ferenz(?:en)?|erinnerungen?|in\s+(?:deinen|ihren)\s+(?:vorlieben|prae?ferenzen|erinnerungen))[^.,;:!?\n]{0,24}?(?:gespeichert|gemerkt|notiert|hinzugefue?gt|aktualisiert)(?![a-z])", re.I)),
+    ('saved', re.compile(r"(?<![a-z])(?:dein\w*|ihr\w*)\s+(?P<what>[^.,;:!?\n]{0,48}?)\s*(?:vorlieben?|prae?ferenz(?:en)?|erinnerungen?)\s+(?:ist|sind|wurde|wurden)\s+(?:jetzt\s+|nun\s+|schon\s+|bereits\s+)?(?:gespeichert|gemerkt|notiert|hinzugefue?gt|aktualisiert)(?![a-z])", re.I)),
+    ('saved', re.compile(r"^(?P<what>[^.,;:!?\n]{0,48}?)\s+(?:ist|sind|wurde|wurden)\s+(?:jetzt\s+|nun\s+|schon\s+|bereits\s+)?in\s+(?:deinen|ihren)\s+(?:vorlieben|prae?ferenzen|erinnerungen)\s+(?:gespeichert|hinzugefue?gt|notiert|aktualisiert)(?![a-z])", re.I)),
+    ('saved', re.compile(r"(?<![a-z])(?:ich\s+habe\s+(?:mir\s+)?(?P<what>das|es)\s+(?:schon\s+|bereits\s+|gerade\s+|jetzt\s+)?(?:gespeichert|gemerkt|notiert|aktualisiert)|(?:das|es)\s+(?:ist|wurde)\s+(?:jetzt\s+|nun\s+|schon\s+|bereits\s+)?(?:gespeichert|gemerkt|notiert|aktualisiert))(?![a-z])", re.I)),
+)
 _I18N_OPEN_PARTS = {
     'ja': (
         re.compile(r'ません|ていない|ていません|なかった|せずに|ないで|できない|できません|ではない|じゃありません'),
@@ -169,6 +192,11 @@ _I18N_OPEN_PARTS = {
         re.compile(r"(?<![a-z])(?:si|despues|cuando|una\s+vez|antes|hasta|toca\w*|pulsa\w*|confirm\w*|estara|sera)(?![a-z])", re.I),
         re.compile(r"^\s*(?:si\s+(?:toca\w*|pulsa\w*|confirm\w*|lo\s+confirm\w*|tu|usted|quieres|necesitas)|despues\s+de|una\s+vez|cuando\s+(?:toca|pulsa|confirm))|[¿?]\s*$", re.I),
     ),
+    'de': (
+        re.compile(r"(?<![a-z])(?:nicht|kein\w*|nie|niemals|nichts|kann\w*|koe?nn\w*|wird|werden|wuerde\w*)(?![a-z])", re.I),
+        re.compile(r"(?<![a-z])(?:wenn|falls|sobald|nachdem|bevor|bis|tipp\w*|klick\w*|bestae?tig\w*|wird|werden)(?![a-z])", re.I),
+        re.compile(r"^\s*(?:wenn\s+(?:du|sie|wir)|sobald|nachdem|falls|bevor|bis)|\?\s*$", re.I),
+    ),
 }
 _I18N_SUBCLAUSE_SPLIT = {
     'ja': re.compile(r'[、,，;；—]'),
@@ -176,6 +204,7 @@ _I18N_SUBCLAUSE_SPLIT = {
     'ru': re.compile(r'[,;—]|(?<![а-я])(?:и|но|а)\s+(?=(?:я|мы|вы|он|она|они|не|нет|если|можно|можете|при|после|когда)(?![а-я]))', re.I),
     'fr': re.compile(r"[,;—]|(?<![a-z])(?:et|mais|ou)\s+(?=(?:vous|on|nous|je|tu|il|elle|ils|elles|ne|n[' ]|pas|si|c[' ]est|ce\s+n|pour)(?![a-z]))", re.I),
     'es': re.compile(r'[,;—]|(?<![a-z])(?:y|pero|o)\s+(?=(?:tu|usted|nosotros|yo|el|ella|no|nunca|si|puedes|puede|ya\s+puedes|para|es)(?![a-z]))', re.I),
+    'de': re.compile(r'[,;—]|(?<![a-z])(?:und|aber|oder)\s+(?=(?:du|sie|wir|ich|es|nicht|kein\w*|wenn|falls|kann\w*|fue?r)(?![a-z]))', re.I),
 }
 _NEG_PREF_I18N_PREFIX = re.compile(
     r"(?P<negative>"
@@ -183,10 +212,11 @@ _NEG_PREF_I18N_PREFIX = re.compile(
     r"ne\s+(?:pas|jamais|plus)\s+(?:manger|boire|aller|aimer|visiter)|"
     r"ne\s+(?:mange|bois|veux|prefere|aime)\w*\s+(?:pas|jamais|plus)|deteste\w*|evit(?:e\w*|er|ons|ez)|pas\s+fan\s+de|"
     r"no\s+(?:comer|beber|ir|visitar)|"
-    r"no\s+(?:me\s+)?(?:gusta\w*|encanta\w*|interesa\w*|prefiero|quiero|como|bebo|tomo)|odio|detesto|evit(?:o|ar|a[sn]?|amos|ando))(?![a-z])|"
+    r"no\s+(?:me\s+)?(?:gusta\w*|encanta\w*|interesa\w*|prefiero|quiero|como|bebo|tomo)|odio|detesto|evit(?:o|ar|a[sn]?|amos|ando)|"
+    r"(?:mag|esse|trinke|will|moe?chte)\s+(?:kein\w*|nicht\s+gern\w*)|meide\w*|vermeide\w*|hasse\w*|ohne\s+)(?![a-z])|"
     r"(?<![а-я])(?:не\s+(?:люблю|любить|нрав\w*|хочу|ем|есть|пью|пить|посещать|ходить|ездить|предпочитаю)|избег(?:ать|аю|ает|аем|ают|ая)|ненавижу|без(?!\s+проблем(?![а-я])))(?![а-я])"
     r")|(?P<positive>"
-    r"(?<![a-z])(?:mais|cependant|toutefois|pero|aunque|j[' ]aime|j[' ]adore|je\s+prefere|me\s+gusta\w*|me\s+encanta\w*|prefiero)(?![a-z])|"
+    r"(?<![a-z])(?:mais|cependant|toutefois|pero|aunque|j[' ]aime|j[' ]adore|je\s+prefere|me\s+gusta\w*|me\s+encanta\w*|prefiero|aber|jedoch|ich\s+(?:mag|liebe|bevorzuge))(?![a-z])|"
     r"(?<![а-я])(?:но|однако|мне\s+нрав\w*|люблю|предпочитаю)(?![а-я])"
     r")", re.I)
 _NEG_PREF_I18N_SUFFIX = re.compile(
@@ -201,6 +231,8 @@ def _fold_latin_i18n(text):
     if _CF_RE.search(text) is not None:
         text = ''.join(ch for ch in text if unicodedata.category(ch) != 'Cf' and ch not in ('\u180e', '\u034f'))
     text = unicodedata.normalize('NFKC', text)
+    if 'würde' in text or 'Würde' in text:
+        text = text.replace('würde', 'wuerde').replace('Würde', 'Wuerde')
     if _NEEDS_FOLD_RE.search(text) is None:
         return text
     out = []
@@ -240,6 +272,8 @@ def _clause_lang(clause):
         return 'fr'
     if _ES_CUE.search(folded):
         return 'es'
+    if _DE_CUE.search(folded):
+        return 'de'
     return 'en'
 
 
@@ -357,9 +391,9 @@ def _claims(sentence):
     for number, (statement, start, end) in enumerate(spans):
         clause = text[start:end]
         lang = _clause_lang(clause)
-        if question and number == len(spans) - 1 and lang not in ('ja', 'ru', 'ko', 'fr', 'es'):
+        if question and number == len(spans) - 1 and lang not in ('ja', 'ru', 'ko', 'fr', 'es', 'de'):
             continue   # the question itself asserts nothing; a claim before it, joined by a comma, still does
-        if lang in ('ja', 'ru', 'ko', 'fr', 'es'):
+        if lang in ('ja', 'ru', 'ko', 'fr', 'es', 'de'):
             if lang == 'ja':
                 i18n_clause, i18n_patterns = unicodedata.normalize('NFKC', clause), _JA
                 trip_pat, mem_pat = _TRIP_JA, _MEM_JA
@@ -372,8 +406,11 @@ def _claims(sentence):
             elif lang == 'fr':
                 i18n_clause, i18n_patterns = _fold_latin_i18n(clause.casefold()), _FR
                 trip_pat, mem_pat = None, None
-            else:
+            elif lang == 'es':
                 i18n_clause, i18n_patterns = _fold_latin_i18n(clause.casefold()), _ES
+                trip_pat, mem_pat = None, None
+            else:
+                i18n_clause, i18n_patterns = _fold_latin_i18n(clause.casefold()), _DE
                 trip_pat, mem_pat = None, None
             neg_pat, cond_before_pat, after_pat = _I18N_OPEN_PARTS[lang]
             sub_split = _I18N_SUBCLAUSE_SPLIT[lang]
@@ -391,7 +428,7 @@ def _claims(sentence):
                 prior_raw = text[statement:start]
                 if lang == 'ru':
                     prior_head = unicodedata.normalize('NFKC', prior_raw).casefold().replace('ё', 'е')
-                elif lang in ('fr', 'es'):
+                elif lang in ('fr', 'es', 'de'):
                     prior_head = _fold_latin_i18n(prior_raw.casefold())
                 else:
                     prior_head = unicodedata.normalize('NFKC', prior_raw)
@@ -509,7 +546,7 @@ def _supported(what, evidence):
     cleaned = _topic(what)
     extra = _extra_tokens(cleaned)
     latin, han, negative = _words(_fold_latin_i18n(cleaned))
-    latin -= (_STOP_FR | _STOP_ES)
+    latin -= (_STOP_FR | _STOP_ES | _STOP_DE)
     if not latin and not han and not extra:
         return True   # "your preference is saved": names nothing, and something is saved
     # A shared adjective, or words spread across unrelated items, cannot prove a claim.
@@ -530,7 +567,7 @@ def _i18n_tokens(text):
     topics = _NEG_PREF_I18N_SUFFIX.sub(' ', _NEG_PREF_I18N_PREFIX.sub(' ', folded))
     extra = _extra_tokens(topics)
     latin, han, _ = _words(topics)
-    latin -= (_STOP_FR | _STOP_ES)
+    latin -= (_STOP_FR | _STOP_ES | _STOP_DE)
     return extra, latin, han
 
 
@@ -597,7 +634,7 @@ def unproved(text, texts, *, known_empty=False):
                 supported = known_empty
             elif known_empty and kind == 'read' and _names_nothing(target):
                 supported = True   # "I checked your saved preferences" when the list really is empty
-            elif lang in ('ja', 'ru', 'ko', 'fr', 'es'):
+            elif lang in ('ja', 'ru', 'ko', 'fr', 'es', 'de'):
                 cleaned = _topic(target)
                 folded_target = _fold_latin_i18n(cleaned.casefold().replace('’', "'")).replace('ё', 'е')
                 target_neg = bool(

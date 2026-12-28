@@ -1410,55 +1410,140 @@ def validate_answer_block_v2_batch(
 # ---------------------------------------------------------------------------
 
 
+def _canonical_ab2_locale(locale: str) -> str:
+    from ..i18n_locales import SUPPORTED_LOCALES, normalize_locale
+    return normalize_locale(locale, enabled=SUPPORTED_LOCALES)
+
+
+def _ru_plural_changes(count: int) -> str:
+    mod10 = count % 10
+    mod100 = count % 100
+    if mod10 == 1 and mod100 != 11:
+        return f'{count} изменение'
+    if 2 <= mod10 <= 4 and not (12 <= mod100 <= 14):
+        return f'{count} изменения'
+    return f'{count} изменений'
+
+
+_EXPIRY_COMMERCE_I18N: dict[str, str] = {
+    'zh': '该合作报价已过期，暂不展示旧价格，请重新获取最新报价。',
+    'en': 'This partner quote has expired. Outdated prices are hidden; request a fresh quote.',
+    'fr': 'Ce tarif partenaire a expiré. Les anciens prix sont masqués ; demandez un nouveau devis.',
+    'ja': 'この提携料金は期限切れのため旧価格を非表示にしています。最新料金を再取得してください。',
+    'ru': 'Это предложение партнёра устарело. Старые цены скрыты; запросите актуальный расчёт.',
+    'es': 'Esta oferta de socio ha caducado. Los precios antiguos están ocultos; solicita un nuevo precio.',
+    'ko': '이 제휴 견적은 만료되어 이전 가격을 숨겼어요. 최신 견적을 다시 확인해 주세요.',
+    'de': 'Dieses Partnerangebot ist abgelaufen. Veraltete Preise werden ausgeblendet; bitte neues Angebot anfordern.',
+}
+
+_EXPIRY_OFFICIAL_LINK_I18N: dict[str, str] = {
+    'zh': '{prefix}该官方渠道核验快照已过期，请直接通过官方渠道核对最新预约与开放信息（本景点仅支持官方渠道，不提供第三方代理链接）。',
+    'en': '{prefix}This verified official-channel snapshot has expired. Please check the official channel directly for current booking and opening details (official channel only; no third-party resale links).',
+    'fr': '{prefix}Cet instantané vérifié du canal officiel a expiré. Consultez directement le canal officiel pour les réservations et horaires actuels (canal officiel uniquement ; aucun lien de revente tiers).',
+    'ja': '{prefix}この公式チャネル確認スナップショットは期限切れです。最新の予約・開館情報は公式チャネルで直接ご確認ください（公式限定・第三者代理リンクなし）。',
+    'ru': '{prefix}Этот проверенный снимок официального канала устарел. Проверьте актуальные правила бронирования и часы работы напрямую на официальном канале (только официальный канал, без посредников).',
+    'es': '{prefix}Esta instantánea verificada del canal oficial ha caducado. Comprueba directamente en el canal oficial las reservas y horarios actuales (solo canal oficial; sin enlaces de reventa).',
+    'ko': '{prefix}이 공식 채널 확인 정보는 만료되었어요. 최신 예약 및 운영 정보는 공식 채널에서 직접 확인해 주세요(공식 채널 전용·제3자 대행 링크 없음).',
+    'de': '{prefix}Diese geprüfte Momentaufnahme des offiziellen Kanals ist abgelaufen. Bitte prüfen Sie aktuelle Buchungs- und Öffnungszeiten direkt über den offiziellen Kanal (nur offizieller Kanal; keine Drittanbieter-Links).',
+}
+
+_EXPIRY_SOURCE_LINK_I18N: dict[str, str] = {
+    'zh': '{prefix}该核验来源链接已过期，请重新查询以获取最新官方来源信息。',
+    'en': '{prefix}This verified source link has expired. Refresh or ask again to view the latest verified source.',
+    'fr': '{prefix}Ce lien de source vérifiée a expiré. Actualisez ou redemandez pour voir la dernière source vérifiée.',
+    'ja': '{prefix}この確認済み出典リンクは期限切れです。更新するか再度質問して最新の出典をご確認ください。',
+    'ru': '{prefix}Эта проверенная ссылка на источник устарела. Обновите или спросите снова, чтобы получить актуальный источник.',
+    'es': '{prefix}Este enlace de fuente verificada ha caducado. Actualiza o pregunta de nuevo para ver la fuente más reciente.',
+    'ko': '{prefix}이 확인된 출처 링크는 만료되었어요. 새로고침하거나 다시 질문해 최신 출처를 확인해 주세요.',
+    'de': '{prefix}Dieser geprüfte Quellenlink ist abgelaufen. Aktualisieren Sie die Ansicht oder fragen Sie erneut nach der neuesten Quelle.',
+}
+
+_EXPIRY_LIVE_CARD_I18N: dict[str, str] = {
+    'zh': '该实时卡片数据已过期，请刷新获取最新信息。',
+    'en': 'This live card has expired. Refresh to view current information.',
+    'fr': 'Cette carte en direct a expiré. Actualisez pour voir les informations à jour.',
+    'ja': 'このリアルタイムカードの情報は期限切れです。更新して最新情報をご確認ください。',
+    'ru': 'Срок действия этой карточки истёк. Обновите, чтобы увидеть актуальные данные.',
+    'es': 'Esta tarjeta en vivo ha caducado. Actualiza para ver la información vigente.',
+    'ko': '이 실시간 카드 정보가 만료되었어요. 새로고침해서 최신 정보를 확인해 주세요.',
+    'de': 'Diese Live-Karte ist abgelaufen. Aktualisieren Sie, um aktuelle Angaben zu sehen.',
+}
+
+_OFFICIAL_CHANNEL_SUFFIX_I18N: dict[str, str] = {
+    'zh': '{name}官方渠道',
+    'en': '{name} Official Channel',
+    'fr': '{name} — Canal officiel',
+    'ja': '{name} 公式チャネル',
+    'ru': '{name} — Официальный канал',
+    'es': '{name} — Canal oficial',
+    'ko': '{name} 공식 채널',
+    'de': '{name} — Offizieller Kanal',
+}
+
+
+def _expiry_trip_diff_text(lang: str, count: int | None) -> str:
+    if lang == 'zh':
+        detail = f'（{count} 项变更）' if count is not None else ''
+        return f'该行程调整方案{detail}已过期，原行程保持不变，请重新发起确认以生成最新方案。'
+    if lang == 'fr':
+        if count is not None:
+            noun = 'modification' if count <= 1 else 'modifications'
+            return f'Cette proposition de modification du voyage ({count} {noun}) a expiré. Votre itinéraire reste inchangé ; demandez à nouveau pour générer une nouvelle proposition.'
+        return 'Cette proposition de modification du voyage a expiré. Votre itinéraire reste inchangé ; demandez à nouveau pour générer une nouvelle proposition.'
+    if lang == 'ja':
+        detail = f'（{count}件の変更）' if count is not None else ''
+        return f'この旅程変更案{detail}は期限切れです。現在の旅程はそのまま維持されています。再度依頼して最新案を作成してください。'
+    if lang == 'ru':
+        detail = f' ({_ru_plural_changes(count)})' if count is not None else ''
+        return f'Это предложение по изменению маршрута{detail} устарело. Ваш маршрут не изменён; запросите снова, чтобы создать актуальный вариант.'
+    if lang == 'es':
+        if count is not None:
+            noun = 'cambio' if count == 1 else 'cambios'
+            return f'Esta propuesta de cambio de viaje ({count} {noun}) ha caducado. Tu itinerario no ha cambiado; vuelve a pedirlo para generar una nueva propuesta.'
+        return 'Esta propuesta de cambio de viaje ha caducado. Tu itinerario no ha cambiado; vuelve a pedirlo para generar una nueva propuesta.'
+    if lang == 'ko':
+        detail = f'({count}개 변경)' if count is not None else ''
+        return f'이 일정 변경 제안{detail}은 만료되었어요. 기존 일정은 그대로 유지되니 다시 요청해 새 제안을 받아 주세요.'
+    if lang == 'de':
+        if count is not None:
+            noun = 'Änderung' if count == 1 else 'Änderungen'
+            return f'Dieser Reiseänderungsvorschlag ({count} {noun}) ist abgelaufen. Ihr Reiseplan bleibt unverändert; fragen Sie erneut für einen aktuellen Vorschlag.'
+        return 'Dieser Reiseänderungsvorschlag ist abgelaufen. Ihr Reiseplan bleibt unverändert; fragen Sie erneut für einen aktuellen Vorschlag.'
+    if count is not None:
+        noun = 'change' if count == 1 else 'changes'
+        return (
+            f'This trip change proposal ({count} {noun}) has expired. '
+            'Your itinerary remains unchanged; ask again to generate a fresh proposal.'
+        )
+    return (
+        'This trip change proposal has expired. '
+        'Your itinerary remains unchanged; ask again to generate a fresh proposal.'
+    )
+
+
 def _expiry_notice_text(
     kind: Literal['commerce_action_card', 'inline_widget', 'verified_link_card', 'trip_diff_card'],
     locale: str,
     block: Mapping[str, Any] | None = None,
 ) -> str:
-    is_zh = str(locale or '').lower().startswith('zh')
+    lang = _canonical_ab2_locale(locale)
     if kind == 'commerce_action_card':
-        return (
-            '该合作报价已过期，暂不展示旧价格，请重新获取最新报价。'
-            if is_zh
-            else 'This partner quote has expired. Outdated prices are hidden; request a fresh quote.'
-        )
+        return _EXPIRY_COMMERCE_I18N.get(lang, _EXPIRY_COMMERCE_I18N['en'])
     if kind == 'verified_link_card':
         label = str((block or {}).get('label') or '').strip()
         scope = str((block or {}).get('scope') or '')
         # Never join label with ASCII ':' (e.g. "Beijing Hotel:" creates "tel:" and triggers RAW_URL_RE!).
-        prefix = f'{label}：' if (is_zh and label) else (f'{label} — ' if label else '')
+        prefix = f'{label}：' if (lang in ('zh', 'ja') and label) else (f'{label} — ' if label else '')
         if scope == 'official_only':
-            return (
-                f'{prefix}该官方渠道核验快照已过期，请直接通过官方渠道核对最新预约与开放信息（本景点仅支持官方渠道，不提供第三方代理链接）。'
-                if is_zh
-                else f'{prefix}This verified official-channel snapshot has expired. Please check the official channel directly for current booking and opening details (official channel only; no third-party resale links).'
-            )
-        return (
-            f'{prefix}该核验来源链接已过期，请重新查询以获取最新官方来源信息。'
-            if is_zh
-            else f'{prefix}This verified source link has expired. Refresh or ask again to view the latest verified source.'
-        )
+            tpl = _EXPIRY_OFFICIAL_LINK_I18N.get(lang, _EXPIRY_OFFICIAL_LINK_I18N['en'])
+            return tpl.format(prefix=prefix)
+        tpl = _EXPIRY_SOURCE_LINK_I18N.get(lang, _EXPIRY_SOURCE_LINK_I18N['en'])
+        return tpl.format(prefix=prefix)
     if kind == 'trip_diff_card':
         change_count = (block or {}).get('change_count')
         count = change_count if type(change_count) is int and change_count >= 1 else None
-        if is_zh:
-            detail = f'（{count} 项变更）' if count is not None else ''
-            return f'该行程调整方案{detail}已过期，原行程保持不变，请重新发起确认以生成最新方案。'
-        if count is not None:
-            noun = 'change' if count == 1 else 'changes'
-            return (
-                f'This trip change proposal ({count} {noun}) has expired. '
-                'Your itinerary remains unchanged; ask again to generate a fresh proposal.'
-            )
-        return (
-            'This trip change proposal has expired. '
-            'Your itinerary remains unchanged; ask again to generate a fresh proposal.'
-        )
-    return (
-        '该实时卡片数据已过期，请刷新获取最新信息。'
-        if is_zh
-        else 'This live card has expired. Refresh to view current information.'
-    )
+        return _expiry_trip_diff_text(lang, count)
+    return _EXPIRY_LIVE_CARD_I18N.get(lang, _EXPIRY_LIVE_CARD_I18N['en'])
 
 
 _EXPIRING_BLOCK_KINDS: frozenset[str] = frozenset({
@@ -1768,8 +1853,9 @@ def build_official_only_link_card_for_venue(
     venue = guard.gate.match(rule_id=venue_id)
     if venue is None:
         raise AnswerBlockV2ValidationError('schema_violation', f'unknown official-exclusive venue_id {venue_id!r}')
-    is_zh = str(locale or '').lower().startswith('zh')
-    label = f'{venue.name_zh}官方渠道' if is_zh else f'{venue.name_en} Official Channel'
+    lang = _canonical_ab2_locale(locale)
+    venue_name = venue.name_zh if lang == 'zh' else venue.name_en
+    label = _OFFICIAL_CHANNEL_SUFFIX_I18N.get(lang, _OFFICIAL_CHANNEL_SUFFIX_I18N['en']).format(name=venue_name)
     return build_verified_link_card_block(
         block_id=block_id,
         evidence_ref=evidence_ref,

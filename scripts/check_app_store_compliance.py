@@ -1145,7 +1145,7 @@ def check_symbols_links_and_review_notes(root: Path) -> list[Violation]:
             "SUPPORT_EMAIL = 'admin@go2china.space'",
             "BRAND_DISPLAY_NAME = 'Go To China'",
             'Guangzhou Chuangjing Technology Co., Ltd.',
-            "SUPPORTED_LANGUAGES = ('en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko')",
+            "SUPPORTED_LANGUAGES = ('en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko', 'de')",
         ),
     }
 

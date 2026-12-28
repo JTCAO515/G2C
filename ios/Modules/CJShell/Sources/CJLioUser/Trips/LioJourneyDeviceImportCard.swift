@@ -45,15 +45,15 @@ struct LioJourneyDeviceImportSummary: Equatable, Sendable {
     /// The categories listed on the consent card, matching privacy policy 1.2 `#trip-sync`.
     func disclosedCategories(_ language: LioLanguage) -> [String] {
         [
-            language.text("Arrival date", "抵达日"),
-            language.text("Flight", "航班"),
-            language.text("Hotel", "酒店"),
-            language.text("Number of travelers", "人数")
+            LioTripLocaleCopy.pick(language, en: "Arrival date", zh: "抵达日", fr: "Date d’arrivée", ja: "到着日", ru: "Дата прибытия", es: "Fecha de llegada", ko: "도착일", de: "Ankunftsdatum"),
+            LioTripLocaleCopy.pick(language, en: "Flight", zh: "航班", fr: "Vol", ja: "フライト", ru: "Рейс", es: "Vuelo", ko: "항공편", de: "Flug"),
+            LioTripLocaleCopy.pick(language, en: "Hotel", zh: "酒店", fr: "Hôtel", ja: "ホテル", ru: "Отель", es: "Hotel", ko: "호텔", de: "Hotel"),
+            LioTripLocaleCopy.pick(language, en: "Number of travelers", zh: "人数", fr: "Nombre de voyageurs", ja: "人数", ru: "Число путешественников", es: "Número de viajeros", ko: "여행 인원", de: "Anzahl der Reisenden"),
         ]
     }
 }
 
-/// Bilingual copy for the phone-data sync consent card (ADR-0014 §8, privacy policy `#trip-sync`).
+/// 8-language copy for the phone-data sync consent card (ADR-0014 §8, privacy policy `#trip-sync`).
 enum LioJourneyDeviceImportCopy {
     enum Status: Equatable, Sendable {
         case idle
@@ -65,93 +65,281 @@ enum LioJourneyDeviceImportCopy {
     }
 
     static func title(_ language: LioLanguage) -> String {
-        language.text("Sync trip details from this phone?", "把手机上的行程信息同步到账号？")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Sync trip details from this phone?",
+            zh: "把手机上的行程信息同步到账号？",
+            fr: "Synchroniser les infos de voyage de ce téléphone ?",
+            ja: "この端末の旅程情報をアカウントに同期しますか？",
+            ru: "Синхронизировать данные поездки с этого телефона?",
+            es: "¿Sincronizar los datos del viaje desde este teléfono?",
+            ko: "이 기기의 여행 정보를 계정에 동기화할까요?",
+            de: "Reisedaten von diesem iPhone synchronisieren?"
+        )
     }
 
     static func body(_ language: LioLanguage) -> String {
-        language.text(
-            "If you agree, Lio uploads your arrival date, flight, hotel and number of travelers to your account so your trip stays in sync across Lio.",
-            "同意后，我们会把你的抵达日、航班、酒店和人数同步到账号，方便 Lio 结合这些信息安排行程。"
+        LioTripLocaleCopy.pick(
+            language,
+            en: "If you agree, Lio uploads your arrival date, flight, hotel and number of travelers to your account so your trip stays in sync across Lio.",
+            zh: "同意后，我们会把你的抵达日、航班、酒店和人数同步到账号，方便 Lio 结合这些信息安排行程。",
+            fr: "Si vous acceptez, Lio enregistre votre date d’arrivée, vol, hôtel et nombre de voyageurs sur votre compte pour garder votre voyage synchronisé.",
+            ja: "同意すると、到着日・フライト・ホテル・人数がアカウントに保存され、Lio 全体で旅程が同期されます。",
+            ru: "Если вы согласитесь, Lio сохранит дату прибытия, рейс, отель и число путешественников в вашем аккаунте для синхронизации поездки.",
+            es: "Si aceptas, Lio subirá tu fecha de llegada, vuelo, hotel y número de viajeros a tu cuenta para mantener tu viaje sincronizado.",
+            ko: "동의하시면 도착일, 항공편, 호텔, 인원 정보가 계정에 동기화되어 Lio에서 일정을 맞춰 안내할 수 있습니다.",
+            de: "Wenn du zustimmst, überträgt Lio Ankunftsdatum, Flug, Hotel und Personenzahl in dein Konto, damit deine Reise überall synchron bleibt."
         )
     }
 
     static func editAndRetention(_ language: LioLanguage) -> String {
-        language.text(
-            "You can edit or delete these details anytime on the trip page. Earlier revisions and change history stay with your account until you close your account.",
-            "你可以随时在行程页修改或删除这些信息。之前的修订和修改记录会随你的账号保存，直到注销账号时删除。"
+        LioTripLocaleCopy.pick(
+            language,
+            en: "You can edit or delete these details anytime on the trip page. Earlier revisions and change history stay with your account until you close your account.",
+            zh: "你可以随时在行程页修改或删除这些信息。之前的修订和修改记录会随你的账号保存，直到注销账号时删除。",
+            fr: "Vous pouvez modifier ou supprimer ces informations à tout moment sur la page du voyage. L’historique des modifications reste associé à votre compte jusqu’à sa suppression.",
+            ja: "これらの情報は旅程ページからいつでも編集・削除できます。過去の変更履歴はアカウントを削除するまで保持されます。",
+            ru: "Вы можете изменить или удалить эти данные в любой момент на странице поездки. История изменений хранится в аккаунте до его удаления.",
+            es: "Puedes editar o borrar estos datos en cualquier momento en la página del viaje. El historial de cambios se conserva en tu cuenta hasta que la cierres.",
+            ko: "이 정보는 여행 페이지에서 언제든 수정하거나 삭제할 수 있습니다. 이전 수정 기록은 계정을 탈퇴할 때까지 계정에 보관됩니다.",
+            de: "Du kannst diese Angaben jederzeit auf der Reiseseite ändern oder löschen. Frühere Änderungen bleiben in deinem Konto, bis du es schließt."
         )
     }
 
     static func declineGuarantee(_ language: LioLanguage) -> String {
-        language.text(
-            "If you do not agree, the details already on this phone will not be uploaded.",
-            "如果不同意，手机上已有的这些信息绝不会上传。"
+        LioTripLocaleCopy.pick(
+            language,
+            en: "If you do not agree, the details already on this phone will not be uploaded.",
+            zh: "如果不同意，手机上已有的这些信息绝不会上传。",
+            fr: "Si vous refusez, les informations déjà présentes sur ce téléphone ne seront pas envoyées.",
+            ja: "同意しない場合、この端末にある情報は一切アップロードされません。",
+            ru: "Если вы откажетесь, данные с этого телефона не будут загружены.",
+            es: "Si no aceptas, los datos guardados en este teléfono no se subirán.",
+            ko: "동의하지 않으면 이 기기에 저장된 정보는 업로드되지 않습니다.",
+            de: "Wenn du ablehnst, werden die Angaben auf diesem iPhone nicht hochgeladen."
         )
     }
 
     static func agreeButton(_ language: LioLanguage) -> String {
-        language.text("Agree and sync", "同意并同步")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Agree and sync",
+            zh: "同意并同步",
+            fr: "Accepter et synchroniser",
+            ja: "同意して同期",
+            ru: "Согласиться и синхронизировать",
+            es: "Aceptar y sincronizar",
+            ko: "동의하고 동기화",
+            de: "Zustimmen & synchronisieren"
+        )
     }
 
     static func declineButton(_ language: LioLanguage) -> String {
-        language.text("Not now", "不同意，先不上传")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Not now",
+            zh: "不同意，先不上传",
+            fr: "Pas maintenant",
+            ja: "今はしない",
+            ru: "Не сейчас",
+            es: "Ahora no",
+            ko: "나중에 하기",
+            de: "Nicht jetzt"
+        )
     }
 
     static func statusText(_ status: Status, _ language: LioLanguage) -> String? {
         switch status {
-        case .idle: nil
-        case .saved: language.text("Synced to your account.", "已同步到账号。")
-        case .alreadyImported: language.text("Phone details were already synced for this trip.", "这趟行程已经同步过手机信息。")
-        case .declined: language.text("Kept on this phone only. Nothing was uploaded.", "仅留在这台手机，没有上传。")
-        case .waiting: language.text("Still updating. It will refresh shortly.", "还在保存中，稍后会自动更新。")
-        case .failed: language.text("Could not sync right now. Nothing was uploaded.", "暂时没能同步，没有上传。")
+        case .idle:
+            nil
+        case .saved:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Synced to your account.",
+                zh: "已同步到账号。",
+                fr: "Synchronisé sur votre compte.",
+                ja: "アカウントに同期しました。",
+                ru: "Синхронизировано с аккаунтом.",
+                es: "Sincronizado con tu cuenta.",
+                ko: "계정에 동기화되었습니다.",
+                de: "Mit deinem Konto synchronisiert."
+            )
+        case .alreadyImported:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Phone details were already synced for this trip.",
+                zh: "这趟行程已经同步过手机信息。",
+                fr: "Les informations du téléphone sont déjà synchronisées pour ce voyage.",
+                ja: "この旅行の端末情報はすでに同期済みです。",
+                ru: "Данные с телефона для этой поездки уже синхронизированы.",
+                es: "Los datos del teléfono ya estaban sincronizados para este viaje.",
+                ko: "이 여행은 이미 기기 정보가 동기화되었습니다.",
+                de: "Die Daten von diesem iPhone wurden für diese Reise bereits synchronisiert."
+            )
+        case .declined:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Kept on this phone only. Nothing was uploaded.",
+                zh: "仅留在这台手机，没有上传。",
+                fr: "Conservé uniquement sur ce téléphone. Rien n’a été envoyé.",
+                ja: "この端末にのみ保持されます。アップロードは行われませんでした。",
+                ru: "Оставлено только на этом телефоне. Ничего не загружено.",
+                es: "Guardado solo en este teléfono. No se subió nada.",
+                ko: "이 기기에만 보관되며 업로드되지 않았습니다.",
+                de: "Bleibt nur auf diesem iPhone. Es wurde nichts hochgeladen."
+            )
+        case .waiting:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Still updating. It will refresh shortly.",
+                zh: "还在保存中，稍后会自动更新。",
+                fr: "Mise à jour en cours. Actualisation imminente.",
+                ja: "保存中です。まもなく自動で更新されます。",
+                ru: "Ещё сохраняется. Данные скоро обновятся.",
+                es: "Aún actualizando. Se refrescará en breve.",
+                ko: "저장 중입니다. 잠시 후 자동으로 업데이트됩니다.",
+                de: "Wird noch aktualisiert und gleich neu geladen."
+            )
+        case .failed:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Could not sync right now. Nothing was uploaded.",
+                zh: "暂时没能同步，没有上传。",
+                fr: "Synchronisation impossible pour le moment. Rien n’a été envoyé.",
+                ja: "今は同期できませんでした。アップロードは行われませんでした。",
+                ru: "Сейчас не удалось синхронизировать. Ничего не загружено.",
+                es: "No se pudo sincronizar ahora. No se subió nada.",
+                ko: "지금은 동기화할 수 없습니다. 업로드되지 않았습니다.",
+                de: "Synchronisierung derzeit nicht möglich. Es wurde nichts hochgeladen."
+            )
         }
     }
 }
 
-/// Bilingual copy for clearing saved trip details or removing a wish on the Itinerary page (ADR-0014 §8).
+/// 8-language copy for clearing saved trip details or removing a wish on the Itinerary page (ADR-0014 §8).
 enum LioJourneyFieldDeleteCopy {
     static func sectionTitle(_ language: LioLanguage) -> String {
-        language.text("Saved trip details", "已保存的行程信息")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Saved trip details",
+            zh: "已保存的行程信息",
+            fr: "Informations enregistrées",
+            ja: "保存済みの旅程情報",
+            ru: "Сохранённые данные поездки",
+            es: "Datos guardados del viaje",
+            ko: "저장된 여행 정보",
+            de: "Gespeicherte Reisedaten"
+        )
     }
 
     static func retentionNote(_ language: LioLanguage) -> String {
-        language.text(
-            "Removing this hides it from your current trip and Lio right away. Earlier revisions and change history stay with your account until you close your account.",
-            "清除后，当前行程和 Lio 都不会再显示这项内容。之前的修订和修改记录仍随你的账号保存，直到注销账号时删除。"
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Removing this hides it from your current trip and Lio right away. Earlier revisions and change history stay with your account until you close your account.",
+            zh: "清除后，当前行程和 Lio 都不会再显示这项内容。之前的修订和修改记录仍随你的账号保存，直到注销账号时删除。",
+            fr: "La suppression masque aussitôt cet élément de votre voyage et de Lio. L’historique des modifications reste dans votre compte jusqu’à sa fermeture.",
+            ja: "削除すると、現在の旅行と Lio からすぐに非表示になります。過去の変更履歴はアカウント削除まで保持されます。",
+            ru: "Удаление сразу скроет это из текущей поездки и Lio. История изменений останется в аккаунте до его закрытия.",
+            es: "Al quitarlo se oculta de inmediato de tu viaje actual y de Lio. El historial de cambios permanece en tu cuenta hasta que la cierres.",
+            ko: "삭제하면 현재 여행과 Lio에서 즉시 숨겨집니다. 이전 수정 기록은 계정 탈퇴 시까지 보관됩니다.",
+            de: "Beim Entfernen wird der Eintrag sofort aus deiner Reise und bei Lio ausgeblendet. Frühere Änderungen bleiben im Konto, bis du es schließt."
         )
     }
 
     static func clearButton(_ language: LioLanguage) -> String {
-        language.text("Clear", "清除")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Clear",
+            zh: "清除",
+            fr: "Effacer",
+            ja: "クリア",
+            ru: "Очистить",
+            es: "Borrar",
+            ko: "지우기",
+            de: "Leeren"
+        )
     }
 
     static func removeButton(_ language: LioLanguage) -> String {
-        language.text("Remove", "移除")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Remove",
+            zh: "移除",
+            fr: "Retirer",
+            ja: "削除",
+            ru: "Удалить",
+            es: "Quitar",
+            ko: "제거",
+            de: "Entfernen"
+        )
     }
 
     static func confirmClear(_ label: String, _ language: LioLanguage) -> String {
-        language.text("Clear \(label)?", "清除\(label)？")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Clear \(label)?",
+            zh: "清除\(label)？",
+            fr: "Effacer \(label) ?",
+            ja: "\(label)をクリアしますか？",
+            ru: "Очистить «\(label)»?",
+            es: "¿Borrar \(label)?",
+            ko: "\(label)을(를) 지울까요?",
+            de: "\(label) leeren?"
+        )
     }
 
     static func confirmRemove(_ label: String, _ language: LioLanguage) -> String {
-        language.text("Remove \(label)?", "移除\(label)？")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Remove \(label)?",
+            zh: "移除\(label)？",
+            fr: "Retirer \(label) ?",
+            ja: "\(label)を削除しますか？",
+            ru: "Удалить «\(label)»?",
+            es: "¿Quitar \(label)?",
+            ko: "\(label)을(를) 제거할까요?",
+            de: "\(label) entfernen?"
+        )
     }
 
     static func cancel(_ language: LioLanguage) -> String {
-        language.text("Cancel", "取消")
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Cancel",
+            zh: "取消",
+            fr: "Annuler",
+            ja: "キャンセル",
+            ru: "Отмена",
+            es: "Cancelar",
+            ko: "취소",
+            de: "Abbrechen"
+        )
     }
 
     static func versionChangedNotice(label: String, newDetail: String?, _ language: LioLanguage) -> String {
         if let newDetail, !newDetail.isEmpty {
-            return language.text(
-                "\(label) updated while you were confirming (\(newDetail)). Please review the latest details and tap again to confirm.",
-                "「\(label)」在确认前已更新为新版本（\(newDetail)）。请核对最新内容后再点一次确认。"
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "\(label) updated while you were confirming (\(newDetail)). Please review the latest details and tap again to confirm.",
+                zh: "「\(label)」在确认前已更新为新版本（\(newDetail)）。请核对最新内容后再点一次确认。",
+                fr: "\(label) a été mis à jour pendant votre confirmation (\(newDetail)). Vérifiez les dernières infos puis confirmez de nouveau.",
+                ja: "確認中に「\(label)」が更新されました（\(newDetail)）。最新の内容を確認してもう一度タップしてください。",
+                ru: "Данные «\(label)» обновились во время подтверждения (\(newDetail)). Проверьте актуальные сведения и нажмите ещё раз.",
+                es: "\(label) se actualizó mientras confirmabas (\(newDetail)). Revisa los datos más recientes y toca de nuevo para confirmar.",
+                ko: "확인하는 동안 ‘\(label)’ 정보가 업데이트되었습니다(\(newDetail)). 최신 내용을 확인한 뒤 다시 눌러 주세요.",
+                de: "\(label) wurde während deiner Bestätigung aktualisiert (\(newDetail)). Prüfe die neuesten Angaben und tippe erneut."
             )
         }
-        return language.text(
-            "Your trip updated while you were confirming. Please review the latest details before making changes.",
-            "你的行程在确认前已更新为新版本，旧确认弹窗已作废，请核对最新内容后再操作。"
+        return LioTripLocaleCopy.pick(
+            language,
+            en: "Your trip updated while you were confirming. Please review the latest details before making changes.",
+            zh: "你的行程在确认前已更新为新版本，旧确认弹窗已作废，请核对最新内容后再操作。",
+            fr: "Votre voyage a été mis à jour pendant votre confirmation. Vérifiez les dernières infos avant de modifier.",
+            ja: "確認中に旅程が更新されました。変更する前に最新の内容をご確認ください。",
+            ru: "Поездка обновилась во время подтверждения. Проверьте актуальные данные перед изменением.",
+            es: "Tu viaje se actualizó mientras confirmabas. Revisa los datos más recientes antes de hacer cambios.",
+            ko: "확인하는 동안 여행 정보가 업데이트되었습니다. 변경하기 전에 최신 내용을 확인해 주세요.",
+            de: "Deine Reise wurde während deiner Bestätigung aktualisiert. Prüfe vor Änderungen die neuesten Angaben."
         )
     }
 }
@@ -176,7 +364,30 @@ struct LioJourneyDeletableEntry: Identifiable, Equatable, Sendable {
     let titleZH: String
     let detail: String
 
-    func title(_ language: LioLanguage) -> String { language.text(titleEN, titleZH) }
+    func title(_ language: LioLanguage) -> String {
+        switch titleEN {
+        case "Arrival date":
+            return LioTripLocaleCopy.pick(language, en: titleEN, zh: titleZH, fr: "Date d’arrivée", ja: "到着日", ru: "Дата прибытия", es: "Fecha de llegada", ko: "도착일", de: "Ankunftsdatum")
+        case "Departure":
+            return LioTripLocaleCopy.pick(language, en: titleEN, zh: titleZH, fr: "Départ", ja: "出発日", ru: "Отъезд", es: "Salida", ko: "출발일", de: "Abreise")
+        case "Number of travelers":
+            return LioTripLocaleCopy.pick(language, en: titleEN, zh: titleZH, fr: "Nombre de voyageurs", ja: "人数", ru: "Число путешественников", es: "Número de viajeros", ko: "여행 인원", de: "Anzahl der Reisenden")
+        case "Pace":
+            return LioTripLocaleCopy.pick(language, en: titleEN, zh: titleZH, fr: "Rythme", ja: "ペース", ru: "Темп", es: "Ritmo", ko: "일정 속도", de: "Reisetempo")
+        case "Hotel":
+            return LioTripLocaleCopy.pick(language, en: titleEN, zh: titleZH, fr: "Hôtel", ja: "ホテル", ru: "Отель", es: "Hotel", ko: "호텔", de: "Hotel")
+        case "Flight":
+            return LioTripLocaleCopy.pick(language, en: titleEN, zh: titleZH, fr: "Vol", ja: "フライト", ru: "Рейс", es: "Vuelo", ko: "항공편", de: "Flug")
+        case "Booking":
+            return LioTripLocaleCopy.pick(language, en: titleEN, zh: titleZH, fr: "Réservation", ja: "予約", ru: "Бронирование", es: "Reserva", ko: "예약", de: "Buchung")
+        case "Saved plan":
+            return LioTripLocaleCopy.pick(language, en: titleEN, zh: titleZH, fr: "Plan enregistré", ja: "保存済みの予定", ru: "Сохранённый план", es: "Plan guardado", ko: "저장된 일정", de: "Gespeicherter Plan")
+        case "Want to go":
+            return LioTripLocaleCopy.pick(language, en: titleEN, zh: titleZH, fr: "Envies", ja: "行きたい場所", ru: "Хочу посетить", es: "Quiero ir", ko: "가고 싶은 곳", de: "Möchte ich hin")
+        default:
+            return language == .chinese ? titleZH : titleEN
+        }
+    }
 
     /// Extracts currently filled fields, fixed items, and wishes from a journey snapshot; cleared (`missing`) values
     /// are omitted.

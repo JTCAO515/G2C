@@ -64,6 +64,7 @@ LABELS_I18N = {
         'ru': 'Гид по оплате',
         'es': 'Guía de pagos',
         'ko': '결제 설정 안내',
+        'de': 'Zahlungs-Guide',
     },
     'taxi_to': {
         'fr': 'Taxi vers ce lieu',
@@ -71,6 +72,7 @@ LABELS_I18N = {
         'ru': 'Такси туда',
         'es': 'Taxi hasta aquí',
         'ko': '여기까지 택시',
+        'de': 'Taxi dorthin',
     },
     'taxi': {
         'fr': 'Prendre un taxi',
@@ -78,6 +80,7 @@ LABELS_I18N = {
         'ru': 'Вызвать такси',
         'es': 'Pedir un taxi',
         'ko': '택시 타기',
+        'de': 'Taxi nehmen',
     },
     'arrival': {
         'fr': 'Mode arrivée',
@@ -85,6 +88,7 @@ LABELS_I18N = {
         'ru': 'Режим прибытия',
         'es': 'Modo llegada',
         'ko': '도착 모드',
+        'de': 'Ankunftsmodus',
     },
 }
 
@@ -284,14 +288,14 @@ CHIP_TABLE = {
 }
 CHIP_TABLE_I18N = {
     'payment': (
-        {'fr': 'Si ça ne passe pas ?', 'ja': '決済できない時は？', 'ru': 'Если оплата не прошла?', 'es': '¿Si falla el pago?', 'ko': '결제가 안 되면?'},
-        {'fr': 'Où est-ce refusé ?', 'ja': '使えない場所は？', 'ru': 'Где не принимают?', 'es': '¿Dónde no funciona?', 'ko': '안 되는 곳은?'},
-        {'fr': 'Payer le métro ?', 'ja': '地下鉄の乗車方法は？', 'ru': 'Как оплатить метро?', 'es': '¿Cómo uso el metro?', 'ko': '지하철 타는 법?'},
+        {'fr': 'Si ça ne passe pas ?', 'ja': '決済できない時は？', 'ru': 'Если оплата не прошла?', 'es': '¿Si falla el pago?', 'ko': '결제가 안 되면?', 'de': 'Was bei Zahlungsfehler?'},
+        {'fr': 'Où est-ce refusé ?', 'ja': '使えない場所は？', 'ru': 'Где не принимают?', 'es': '¿Dónde no funciona?', 'ko': '안 되는 곳은?', 'de': 'Wo klappt es nicht?'},
+        {'fr': 'Payer le métro ?', 'ja': '地下鉄の乗車方法は？', 'ru': 'Как оплатить метро?', 'es': '¿Cómo uso el metro?', 'ko': '지하철 타는 법?', 'de': 'Wie zahle ich U-Bahn?'},
     ),
     'taxi': (
-        {'fr': 'Comment payer un taxi ?', 'ja': 'タクシーの払い方は？', 'ru': 'Как платить в такси?', 'es': '¿Cómo pago el taxi?', 'ko': '택시비 결제 방법?'},
-        {'fr': 'Indiquer la destination', 'ja': '行き先の伝え方は？', 'ru': 'Как сказать куда ехать?', 'es': 'Cómo indicar el destino', 'ko': '목적지 말하는 법?'},
-        {'fr': 'Taxi à l’aéroport', 'ja': '空港タクシーの注意', 'ru': 'Такси из аэропорта', 'es': 'Consejos en aeropuerto', 'ko': '공항 택시 팁'},
+        {'fr': 'Comment payer un taxi ?', 'ja': 'タクシーの払い方は？', 'ru': 'Как платить в такси?', 'es': '¿Cómo pago el taxi?', 'ko': '택시비 결제 방법?', 'de': 'Wie zahle ich das Taxi?'},
+        {'fr': 'Indiquer la destination', 'ja': '行き先の伝え方は？', 'ru': 'Как сказать куда ехать?', 'es': 'Cómo indicar el destino', 'ko': '목적지 말하는 법?', 'de': 'Ziel dem Fahrer zeigen'},
+        {'fr': 'Taxi à l’aéroport', 'ja': '空港タクシーの注意', 'ru': 'Такси из аэропорта', 'es': 'Consejos en aeropuerto', 'ko': '공항 택시 팁', 'de': 'Tipps fürs Flughafentaxi'},
     ),
 }
 
@@ -299,13 +303,14 @@ CHIP_TABLE_I18N = {
 # asking to save (`SAVE_ASSENT`); it is offered only after an answer that suggests a plan. The label must
 # stay one that `SAVE_ASSENT` accepts in both languages (a test pins it).
 SAVE_CHIP = ('保存到行程', 'Save to my trips')
-# Staged draft only — NOT emitted by chips_for() until SAVE_ASSENT accepts these 5 locales.
+# Staged draft only — NOT emitted by chips_for() until SAVE_ASSENT accepts these 6 locales.
 SAVE_CHIP_I18N = {
     'fr': 'Enregistrer le voyage',
     'ja': '旅程に保存',
     'ru': 'Сохранить поездку',
     'es': 'Guardar en mis viajes',
     'ko': '여행에 저장',
+    'de': 'Zur Reise speichern',
 }
 
 _PLAN_REQUEST = re.compile(r'规划|安排[^。？！?!]{0,6}(?:行程|几天)|行程|玩\s*[0-9一二三四五六七八九十两]+\s*天|[0-9一二三四五六七八九十两]+\s*天(?:游|行程)|'

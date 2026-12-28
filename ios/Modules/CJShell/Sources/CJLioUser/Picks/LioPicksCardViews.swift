@@ -431,25 +431,42 @@ private struct LioPicksPreviewBody: View {
 
 private struct LioPicksPreviewBadges: View {
     let model: LioPicksCardModel
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         if model.hasVerifiedBadge || model.personalMatch != nil {
-            HStack(spacing: 4) {
-                if model.hasVerifiedBadge {
-                    miniPill(
-                        text: LioPicksCopy.verifiedShort(model.language),
-                        symbol: "checkmark.seal.fill",
-                        tint: LioTheme.jade
-                    )
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 4) {
+                    badgePills
                 }
-                if model.personalMatch != nil {
-                    miniPill(
-                        text: LioPicksCopy.bestMatchShort(model.language),
-                        symbol: "sparkles",
-                        tint: LioTheme.porcelain
-                    )
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 4) {
+                        badgePills
+                    }
+                    VStack(alignment: .leading, spacing: 4) {
+                        badgePills
+                    }
                 }
             }
+        }
+    }
+
+    @ViewBuilder
+    private var badgePills: some View {
+        if model.hasVerifiedBadge {
+            miniPill(
+                text: LioPicksCopy.verifiedShort(model.language),
+                symbol: "checkmark.seal.fill",
+                tint: LioTheme.jade
+            )
+        }
+        if model.personalMatch != nil {
+            miniPill(
+                text: LioPicksCopy.bestMatchShort(model.language),
+                symbol: "sparkles",
+                tint: LioTheme.porcelain
+            )
         }
     }
 
@@ -460,7 +477,8 @@ private struct LioPicksPreviewBadges: View {
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
             .background(tint.opacity(0.11), in: Capsule())
-            .lineLimit(1)
+            .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+            .minimumScaleFactor(0.8)
     }
 }
 
@@ -842,6 +860,7 @@ struct LioPicksAlternativeRow: View {
     let onOpen: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let place = model.item.place
@@ -898,21 +917,18 @@ struct LioPicksAlternativeRow: View {
                         }
                     }
                     if model.hasEditorialBadge || model.hasVerifiedBadge || model.personalMatch != nil {
-                        HStack(spacing: 6) {
-                            if model.hasEditorialBadge {
-                                Text(LioPicksCopy.lioRecommended(model.language))
-                                    .font(.caption2.weight(.semibold))
-                                    .foregroundStyle(colorScheme == .dark ? LioTheme.seal : LioPicksEditorialPalette.stampLightInk)
+                        if typeSize.isAccessibilitySize {
+                            VStack(alignment: .leading, spacing: 4) {
+                                alternativeBadges
                             }
-                            if model.hasVerifiedBadge {
-                                Label(LioPicksCopy.verifiedShort(model.language), systemImage: "checkmark.seal.fill")
-                                    .font(.caption2.weight(.semibold))
-                                    .foregroundStyle(LioTheme.jade)
-                            }
-                            if model.personalMatch != nil {
-                                Text(LioPicksCopy.bestMatchShort(model.language))
-                                    .font(.caption2.weight(.semibold))
-                                    .foregroundStyle(LioTheme.porcelain)
+                        } else {
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: 6) {
+                                    alternativeBadges
+                                }
+                                VStack(alignment: .leading, spacing: 4) {
+                                    alternativeBadges
+                                }
                             }
                         }
                     }
@@ -930,6 +946,31 @@ struct LioPicksAlternativeRow: View {
         }
         .buttonStyle(LioPressableCardStyle(haptic: .lightTap))
         .accessibilityIdentifier("lio.picks.open." + model.item.id)
+    }
+
+    @ViewBuilder
+    private var alternativeBadges: some View {
+        if model.hasEditorialBadge {
+            Text(LioPicksCopy.lioRecommended(model.language))
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(colorScheme == .dark ? LioTheme.seal : LioPicksEditorialPalette.stampLightInk)
+                .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                .minimumScaleFactor(0.8)
+        }
+        if model.hasVerifiedBadge {
+            Label(LioPicksCopy.verifiedShort(model.language), systemImage: "checkmark.seal.fill")
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(LioTheme.jade)
+                .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                .minimumScaleFactor(0.8)
+        }
+        if model.personalMatch != nil {
+            Text(LioPicksCopy.bestMatchShort(model.language))
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(LioTheme.porcelain)
+                .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                .minimumScaleFactor(0.8)
+        }
     }
 }
 

@@ -22,7 +22,7 @@ private struct TypedMemoryText: View {
 private func typedMemoryLanguage(_ language: ShellLanguage) -> MemoryLanguage {
     switch language {
     case .chinese: .chinese
-    case .english, .french, .japanese, .russian, .spanish, .korean: .english
+    case .english, .french, .japanese, .russian, .spanish, .korean, .german: .english
     }
 }
 private func typedMemoryStatus(_ status: String,_ language: ShellLanguage) -> String {
@@ -36,6 +36,7 @@ private func typedMemoryStatus(_ status: String,_ language: ShellLanguage) -> St
         case .russian: "Активно"
         case .spanish: "Activo"
         case .korean: "활성"
+        case .german: "Aktiv"
         }
     case "candidate":
         switch language {
@@ -46,6 +47,7 @@ private func typedMemoryStatus(_ status: String,_ language: ShellLanguage) -> St
         case .russian: "Черновик · не подтверждено"
         case .spanish: "Propuesta · sin confirmar"
         case .korean: "후보 · 미확인"
+        case .german: "Vorschlag · unbestätigt"
         }
     case "disabled":
         switch language {
@@ -56,6 +58,7 @@ private func typedMemoryStatus(_ status: String,_ language: ShellLanguage) -> St
         case .russian: "Отключено"
         case .spanish: "Desactivado"
         case .korean: "비활성화됨"
+        case .german: "Deaktiviert"
         }
     case "withdrawn":
         switch language {
@@ -66,6 +69,7 @@ private func typedMemoryStatus(_ status: String,_ language: ShellLanguage) -> St
         case .russian: "Остановлено · история сохранена"
         case .spanish: "En pausa definitiva · historial conservado"
         case .korean: "사용 중지됨 · 기록 유지"
+        case .german: "Nutzung beendet · Verlauf erhalten"
         }
     default:
         switch language {
@@ -76,6 +80,7 @@ private func typedMemoryStatus(_ status: String,_ language: ShellLanguage) -> St
         case .russian: "Неизвестно"
         case .spanish: "Desconocido"
         case .korean: "알 수 없음"
+        case .german: "Unbekannt"
         }
     }
 }
@@ -90,6 +95,7 @@ private func typedMemoryScope(_ scope: TypedMemoryScope,_ language: ShellLanguag
         case .russian: "Долгосрочная память"
         case .spanish: "Memoria a largo plazo"
         case .korean: "장기 기억"
+        case .german: "Langzeiterinnerung"
         }
     case .legacyConversation(let id):
         let prefix = switch language {
@@ -100,6 +106,7 @@ private func typedMemoryScope(_ scope: TypedMemoryScope,_ language: ShellLanguag
         case .russian: "Только исходный диалог: "
         case .spanish: "Solo conversación original: "
         case .korean: "원래 대화에만 적용: "
+        case .german: "Nur ursprünglicher Chat: "
         }
         return prefix + id
     case .travel(let travel):
@@ -111,6 +118,7 @@ private func typedMemoryScope(_ scope: TypedMemoryScope,_ language: ShellLanguag
         case .russian: "Поездка: "
         case .spanish: "Viaje: "
         case .korean: "여행: "
+        case .german: "Reise: "
         }
         let versionPrefix = switch language {
         case .english: "version "
@@ -120,6 +128,7 @@ private func typedMemoryScope(_ scope: TypedMemoryScope,_ language: ShellLanguag
         case .russian: "версия "
         case .spanish: "versión "
         case .korean: "버전 "
+        case .german: "Version "
         }
         return travelPrefix + travel.id + " · " + versionPrefix + String(travel.expectedVersion)
     }
@@ -138,6 +147,7 @@ private func typedMemoryKind(_ kind: String,_ language: ShellLanguage) -> String
         case .russian: "Вывод · не подтверждено"
         case .spanish: "Inferencia · sin confirmar"
         case .korean: "추론 · 미확인"
+        case .german: "Ableitung · unbestätigt"
         }
     default:
         switch language {
@@ -148,10 +158,11 @@ private func typedMemoryKind(_ kind: String,_ language: ShellLanguage) -> String
         case .russian: "Неизвестный тип"
         case .spanish: "Tipo desconocido"
         case .korean: "알 수 없는 유형"
+        case .german: "Unbekannte Art"
         }
     }
 }
-private func tm(_ language: ShellLanguage, _ en: String, _ zh: String, fr: String, ja: String, ru: String, es: String, ko: String) -> String {
+private func tm(_ language: ShellLanguage, _ en: String, _ zh: String, fr: String, ja: String, ru: String, es: String, ko: String, de: String? = nil) -> String {
     switch language {
     case .english: en
     case .chinese: zh
@@ -160,8 +171,92 @@ private func tm(_ language: ShellLanguage, _ en: String, _ zh: String, fr: Strin
     case .russian: ru
     case .spanish: es
     case .korean: ko
+    case .german: de ?? tmGerman[en] ?? en
     }
 }
+private let tmGerman: [String: String] = [
+    "Read saved memories": "Gespeicherte Erinnerungen laden",
+    "Read memories to see their current status.": "Lade Erinnerungen, um ihren aktuellen Stand zu sehen.",
+    "Reading…": "Wird geladen…",
+    "Memories could not be read. No empty or successful result is assumed.": "Erinnerungen konnten nicht geladen werden. Es wird weder ein leeres noch ein erfolgreiches Ergebnis angenommen.",
+    "No memories found.": "Keine Erinnerungen gefunden.",
+    "Grouped from the pages read so far. These are not account-wide totals; read the next page to continue.": "Gruppiert nach den bisher geladenen Seiten. Keine Gesamtsumme für das Konto; lade die nächste Seite zum Fortfahren.",
+    "No entries of this kind in the pages read so far.": "Keine Einträge dieser Art auf den bisher geladenen Seiten.",
+    "Read next page": "Nächste Seite laden",
+    "Saved memories": "Gespeicherte Erinnerungen",
+    "Questions are optional. Browsing and skipping save nothing; review the exact subject, field and scope before each submission.": "Fragen sind optional. Durchsehen oder Überspringen speichert nichts; prüfe Thema, Feld und Geltungsbereich vor jedem Absenden.",
+    "Next question (optional)": "Nächste Frage (optional)",
+    "Skip for now and chat": "Überspringen und chatten",
+    "If saving is unknown, check its original operation. Skipping does not cancel or resend it.": "Wenn der Speicherstatus unklar ist, prüfe den ursprünglichen Vorgang. Überspringen bricht ihn nicht ab und sendet ihn nicht erneut.",
+    "No subject or scope is available for saving.": "Kein Thema oder Geltungsbereich zum Speichern verfügbar.",
+    "Subject and scope": "Thema und Geltungsbereich",
+    "Choose explicitly": "Ausdrücklich auswählen",
+    "Choose travel context": "Reisebezug wählen",
+    "Memory": "Erinnerung",
+    "Approximate time; state if unknown": "Ungefährer Zeitraum; falls unklar angeben",
+    "Only the subject, field and scope you review will be submitted. Inference remains an unconfirmed candidate.": "Nur das geprüfte Thema, Feld und der Bereich werden gesendet. Ableitungen bleiben unbestätigt.",
+    "Review before saving": "Vor dem Speichern prüfen",
+    "The input, selected context or earlier originals could not be verified. Nothing new was submitted.": "Eingabe, Auswahl oder frühere Vorgänge konnten nicht geprüft werden. Nichts Neues wurde gesendet.",
+    "Confirm save": "Speichern bestätigen",
+    "Review exact input": "Genaue Eingabe prüfen",
+    "Previous operations": "Frühere Vorgänge",
+    "Add memory": "Erinnerung hinzufügen",
+    "Optional questions": "Optionale Fragen",
+    "Done": "Fertig",
+    "Read current detail": "Aktuelles Detail laden",
+    "Read the current record before reviewing a change.": "Lade zuerst den aktuellen Eintrag, bevor du eine Änderung prüfst.",
+    "Current detail unavailable.": "Aktuelles Detail nicht verfügbar.",
+    "Source: ": "Quelle: ",
+    "Recorded: ": "Erfasst: ",
+    "Item version: ": "Eintragsversion: ",
+    "The original conversation scope is retained. Editing that scope is unavailable in this entry.": "Der ursprüngliche Chat-Bereich bleibt erhalten und kann hier nicht bearbeitet werden.",
+    "Replacement text": "Neuer Text",
+    "Verify travel context": "Reisebezug prüfen",
+    "Review text change": "Textänderung prüfen",
+    "Review pause": "Pause prüfen",
+    "Review resume": "Fortsetzen prüfen",
+    "Review stop using": "Nutzungsende prüfen",
+    "Delete this whole memory": "Diese Erinnerung vollständig löschen",
+    "Memory not found.": "Erinnerung nicht gefunden.",
+    "A current record, matching travel or earlier original still needs verification. No new action was submitted.": "Aktueller Eintrag, passende Reise oder früherer Vorgang muss noch geprüft werden. Keine neue Aktion gesendet.",
+    "Travel version for this action: ": "Reiseversion für diese Aktion: ",
+    "Item/source versions: ": "Eintrags-/Quellversionen: ",
+    "Only this original action is submitted. Stopping use retains history and sources.": "Nur diese Aktion wird gesendet. Beim Beenden der Nutzung bleiben Verlauf und Quellen erhalten.",
+    "Confirm this action": "Diese Aktion bestätigen",
+    "Review change": "Änderung prüfen",
+    "Pause": "Pausieren",
+    "Resume": "Fortsetzen",
+    "Edit text": "Text bearbeiten",
+    "Stop using": "Nicht mehr verwenden",
+    "Deletion is unavailable in this account session. Nothing was submitted.": "Löschen ist in dieser Sitzung nicht verfügbar. Nichts wurde gesendet.",
+    "This device's item copies have not been cleared or verified.": "Lokale Kopien dieses Eintrags wurden auf diesem Gerät noch nicht gelöscht oder geprüft.",
+    "Clearing and verifying this device's matching item journals…": "Lokale Protokolle dieses Eintrags werden gelöscht und geprüft…",
+    "Matching memory save/edit journals on this device were physically cleared and verified.": "Zugehörige lokale Speicher- und Bearbeitungsprotokolle wurden gelöscht und geprüft.",
+    "This device's cleanup is unconfirmed. Keep the original deletion and explicitly check again.": "Die lokale Bereinigung ist unbestätigt. Behalte die Löschung bei und prüfe erneut.",
+    "Checking the original action…": "Ursprüngliche Aktion wird geprüft…",
+    "Result unknown. Read the original action; do not resend.": "Ergebnis unklar. Prüfe die ursprüngliche Aktion und sende sie nicht erneut.",
+    "Original receipt not observed. This does not permit resubmission.": "Keine ursprüngliche Bestätigung gefunden. Ein erneutes Senden ist dadurch nicht erlaubt.",
+    "The original action was rejected. Read current detail before reviewing another action.": "Die ursprüngliche Aktion wurde abgelehnt. Lade zuerst das aktuelle Detail.",
+    "Query the earlier original first. No new action was submitted.": "Prüfe zuerst den früheren Vorgang. Keine neue Aktion wurde gesendet.",
+    "Earlier receipt not observed; keep the original action.": "Frühere Bestätigung nicht gefunden; behalte die ursprüngliche Aktion bei.",
+    "The earlier original was rejected; it is never resent here.": "Der frühere Vorgang wurde abgelehnt und wird hier nicht erneut gesendet.",
+    "Original receipt verified: ": "Ursprüngliche Bestätigung geprüft: ",
+    ". Read current detail to verify current use.": ". Lade das aktuelle Detail, um die Nutzung zu prüfen.",
+    "Read original journals": "Ursprüngliche Protokolle laden",
+    "Earlier originals need verification before any new save.": "Frühere Vorgänge müssen vor jedem neuen Speichern geprüft werden.",
+    "Earlier journals cannot be verified; new writes remain unavailable.": "Frühere Protokolle können nicht geprüft werden; neues Speichern bleibt deaktiviert.",
+    "Earlier journal outcomes are reconciled. New actions still require current authorization.": "Frühere Protokollergebnisse sind geklärt. Neue Aktionen erfordern weiterhin eine aktuelle Freigabe.",
+    "Earlier-format recovery is not connected.": "Wiederherstellung des früheren Formats ist nicht verbunden.",
+    "Current save originals": "Aktuelle Speichervorgänge",
+    "Current lifecycle originals": "Aktuelle Verwaltungsvorgänge",
+    "Earlier save originals": "Frühere Speichervorgänge",
+    "Earlier lifecycle originals": "Frühere Verwaltungsvorgänge",
+    "Original: ": "Ursprünglicher Vorgang: ",
+    "Original action: ": "Ursprüngliche Aktion: ",
+    "This journal could not be read. Other originals can still be queried.": "Dieses Protokoll konnte nicht gelesen werden. Andere Vorgänge bleiben abrufbar.",
+    "No original operations found in this journal.": "Keine ursprünglichen Vorgänge in diesem Protokoll gefunden.",
+    "Query original: ": "Vorgang prüfen: ",
+]
 private struct TypedMemoryButton: View {
     let title: String
     let id: String

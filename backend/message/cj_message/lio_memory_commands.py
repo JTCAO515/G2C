@@ -138,7 +138,7 @@ _HAN = re.compile(r'[㐀-鿿]')
 _KANA_CORE_CMD = re.compile(r'[\u3041-\u3096\u309d-\u309f\u30a1-\u30fa\u30fd-\u30ff\u31f0-\u31ff]')
 _CYRILLIC_CMD = re.compile(r'[\u0400-\u04ff\u0500-\u052f]')
 _HANGUL_CMD = re.compile(r'[\u1100-\u11ff\u3130-\u318f\ua960-\ua97f\uac00-\ud7af\ud7b0-\ud7ff]')
-_EXTRA_LOCALES = frozenset(('fr', 'ja', 'ru', 'es', 'ko'))
+_EXTRA_LOCALES = frozenset(('fr', 'ja', 'ru', 'es', 'ko', 'de'))
 _LIO_I18N = r'(?:lio[,\s、，:]*)?'
 _END_I18N = r'[.!?。！？～~\s]*'
 _I18N_COMMANDS = (
@@ -221,6 +221,20 @@ _I18N_COMMANDS = (
             re.compile(_LIO_I18N + r'나에 대한 (?:모든 )?(?:기억|것)(?:을|를)? ?(?:잊어|삭제해|지워)(?:줘|주세요|요)?' + _END_I18N),
         )),
     )),
+    ('de', (
+        ('pause', (
+            re.compile(_LIO_I18N + r'(?:bitte[,\s]+)?(?:merk(?:e)? dir (?:das|dies|nichts)(?: (?:bitte|erstmal|vorerst|jetzt|in diesem chat))* nicht|speicher(?:e)? (?:das|dies|nichts)(?: (?:bitte|erstmal|vorerst|in diesem chat))* nicht|nichts merken|(?:erinnerung|erinnerungen|ged[äa]chtnis) pausieren|pausier(?:e)? (?:die )?(?:erinnerung|erinnerungen|das ged[äa]chtnis))' + _END_I18N, re.I),
+        )),
+        ('resume', (
+            re.compile(_LIO_I18N + r'(?:(?:erinnerung|erinnerungen|ged[äa]chtnis) fortsetzen|du kannst dir wieder(?: dinge| sachen)? merken|wieder merken)' + _END_I18N, re.I),
+        )),
+        ('list', (
+            re.compile(_LIO_I18N + r'(?:was (?:wei(?:ß|ss)t du|merkst du dir|hast du(?: dir)? gemerkt|hast du gespeichert) (?:[üu]ber|zu) mich|zeig(?:e)?(?: mir)? meine (?:gespeicherten )?(?:vorlieben|pr[äa]ferenzen|erinnerungen)|was steht in meinen (?:vorlieben|erinnerungen)|liste meine (?:vorlieben|pr[äa]ferenzen|erinnerungen)(?: auf)?)' + _END_I18N, re.I),
+        )),
+        ('forget', (
+            re.compile(_LIO_I18N + r'(?:(?:vergiss|l[öo]sch(?:e)?|entfern(?:e)?) (?:alle )?(?:meine )?(?:gespeicherten )?(?:vorlieben|pr[äa]ferenzen|erinnerungen|alles(?:,? was du (?:[üu]ber mich )?(?:wei(?:ß|ss)t|gespeichert hast|dir gemerkt hast)| [üu]ber mich))|nutz(?:e)? meine (?:vorlieben|pr[äa]ferenzen|erinnerungen) nicht mehr|verwende meine (?:vorlieben|pr[äa]ferenzen|erinnerungen) nicht mehr)' + _END_I18N, re.I),
+        )),
+    )),
 )
 
 
@@ -235,7 +249,7 @@ def _locale(text, fallback):
 
 
 def _reply_lang(locale):
-    return 'en' if locale == 'en' or locale in _EXTRA_LOCALES else 'zh'
+    return 'zh' if locale == 'zh' else 'en'
 
 
 def _whole_statement(body):
@@ -430,6 +444,7 @@ DISCREET_ERASURE_CONFIRMATION = {
     'ru': 'Готово — я удалил это из этого чата и не буду сохранять.',
     'es': 'Listo — borré eso de este chat y no lo guardaré.',
     'ko': '완료했습니다. 해당 내용은 이 대화에서 지웠으며 저장하지 않겠습니다.',
+    'de': 'Erledigt — ich habe das aus diesem Chat entfernt und werde es nicht speichern.',
 }
 
 _UNTRUSTED_SCREEN_MARKERS = ('[screen data', '[visual scan context', 'visual scan context (untrusted')

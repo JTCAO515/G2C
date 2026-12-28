@@ -421,11 +421,13 @@ def _steps_problems(values):
     return problems
 
 
+def _cards_locale(locale):
+    from ..i18n_locales import SUPPORTED_LOCALES, normalize_locale
+    return normalize_locale(locale, enabled=SUPPORTED_LOCALES)
+
+
 def _is_chinese(locale):
-    if locale == 'zh':
-        return True
-    from ..i18n_locales import i18n_7lang_enabled, normalize_locale
-    return i18n_7lang_enabled() and normalize_locale(locale) == 'zh'
+    return _cards_locale(locale) == 'zh'
 
 
 def _read_observed_quantity(observed, unit):
@@ -462,29 +464,53 @@ def _read_observed_quantity(observed, unit):
     return amount
 
 
-def _format_distance(meters, chinese):
+_UNIT_METERS = {
+    'zh': '{n}米', 'en': '{n} m', 'fr': '{n} m', 'ja': '{n}m', 'ru': '{n} м', 'es': '{n} m', 'ko': '{n}m', 'de': '{n} m',
+}
+_UNIT_KM = {
+    'zh': '{n}公里', 'en': '{n} km', 'fr': '{n} km', 'ja': '{n}km', 'ru': '{n} км', 'es': '{n} km', 'ko': '{n}km', 'de': '{n} km',
+}
+_UNIT_MIN = {
+    'zh': '{m}分钟', 'en': '{m} min', 'fr': '{m} min', 'ja': '{m}分', 'ru': '{m} мин', 'es': '{m} min', 'ko': '{m}분', 'de': '{m} Min.',
+}
+_UNIT_HR = {
+    'zh': ('{h}小时{m}分钟', '{h}小时'),
+    'en': ('{h} hr {m} min', '{h} hr'),
+    'fr': ('{h} h {m} min', '{h} h'),
+    'ja': ('{h}時間{m}分', '{h}時間'),
+    'ru': ('{h} ч {m} мин', '{h} ч'),
+    'es': ('{h} h {m} min', '{h} h'),
+    'ko': ('{h}시간 {m}분', '{h}시간'),
+    'de': ('{h} Std. {m} Min.', '{h} Std.'),
+}
+
+
+def _format_distance(meters, lang):
+    if isinstance(lang, bool):
+        lang = 'zh' if lang else 'en'
     if meters is None or meters == 0:
         return None
     if meters < 1000:
         whole = int(meters.to_integral_value(rounding=ROUND_HALF_UP))
         if whole < 1000:
-            return f'{whole}米' if chinese else f'{whole} m'
-        return '1.0公里' if chinese else '1.0 km'
+            return _UNIT_METERS.get(lang, _UNIT_METERS['en']).format(n=whole)
+        return _UNIT_KM.get(lang, _UNIT_KM['en']).format(n='1.0')
     km = (meters / Decimal('1000')).quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
     km_text = str(km)[:-2] if str(km).endswith('.0') else str(km)
-    return f'{km_text}公里' if chinese else f'{km_text} km'
+    return _UNIT_KM.get(lang, _UNIT_KM['en']).format(n=km_text)
 
 
-def _format_duration(seconds, chinese):
+def _format_duration(seconds, lang):
+    if isinstance(lang, bool):
+        lang = 'zh' if lang else 'en'
     if seconds is None or seconds == 0:
         return None
     total_mins = max(1, int(((seconds + Decimal('30')) // Decimal('60'))))
     if total_mins < 60:
-        return f'{total_mins}分钟' if chinese else f'{total_mins} min'
+        return _UNIT_MIN.get(lang, _UNIT_MIN['en']).format(m=total_mins)
     hours, mins = divmod(total_mins, 60)
-    if chinese:
-        return f'{hours}小时{mins}分钟' if mins else f'{hours}小时'
-    return f'{hours} hr {mins} min' if mins else f'{hours} hr'
+    both_tpl, hr_tpl = _UNIT_HR.get(lang, _UNIT_HR['en'])
+    return both_tpl.format(h=hours, m=mins) if mins else hr_tpl.format(h=hours)
 
 
 def _place_name_from_map(provider_id, places):
@@ -507,7 +533,39 @@ def _checked_steps_card(lines, destination_zh):
     return card if check(card.kind, values_of(card)) == () else None
 
 
-def _steps_from_transit(result, chinese, destination_zh):
+_TRANSIT_RIDE_TPL = {
+    'zh': '在{board}乘{line}，到{alight}下车',
+    'en': 'Take {line} from {board} to {alight}',
+    'fr': 'Prendre {line} de {board} à {alight}',
+    'ja': '{board}から{line}に乗り、{alight}で下車',
+    'ru': 'Сесть на {line} на {board} до {alight}',
+    'es': 'Toma {line} desde {board} hasta {alight}',
+    'ko': '{board}에서 {line} 탑승 후 {alight} 하차',
+    'de': '{line} ab {board} bis {alight} nehmen',
+}
+_TRANSIT_EXIT_DEST_TPL = {
+    'zh': ('从{exit}出站，前往{dest}', '在{alight}下车后，前往{dest}'),
+    'en': ('Leave by {exit} and walk to {dest}', 'From {alight} and walk to {dest}'),
+    'fr': ('Sortir par {exit} puis marcher vers {dest}', 'Depuis {alight}, marcher vers {dest}'),
+    'ja': ('{exit}から出て{dest}へ歩く', '{alight}で降りて{dest}へ歩く'),
+    'ru': ('Выйти через {exit} и пройти к {dest}', 'От {alight} пройти пешком к {dest}'),
+    'es': ('Sal por {exit} y camina hasta {dest}', 'Desde {alight} camina hasta {dest}'),
+    'ko': ('{exit}로 나와 {dest}까지 도보 이동', '{alight}에서 내려 {dest}까지 도보 이동'),
+    'de': ('Über {exit} verlassen und zu {dest} gehen', 'Ab {alight} zu Fuß nach {dest}'),
+}
+_TRANSIT_EXIT_ONLY_TPL = {
+    'zh': '从{exit}出站',
+    'en': 'Leave by {exit}',
+    'fr': 'Sortir par {exit}',
+    'ja': '{exit}から出る',
+    'ru': 'Выйти через {exit}',
+    'es': 'Sal por {exit}',
+    'ko': '{exit}로 나가기',
+    'de': 'Über {exit} verlassen',
+}
+
+
+def _steps_from_transit(result, lang, destination_zh):
     if 'outcome' in result and result['outcome'] != 'ok':
         return None
     rides = result.get('rides')
@@ -518,6 +576,7 @@ def _steps_from_transit(result, chinese, destination_zh):
     lines = []
     last_exit = None
     last_alight = None
+    ride_tpl = _TRANSIT_RIDE_TPL.get(lang, _TRANSIT_RIDE_TPL['en'])
     for ride in rides:
         if not isinstance(ride, dict):
             return None
@@ -530,20 +589,51 @@ def _steps_from_transit(result, chinese, destination_zh):
                 return None
         else:
             exit_name = None
-        lines.append(f'在{board}乘{line}，到{alight}下车' if chinese else f'Take {line} from {board} to {alight}')
+        lines.append(ride_tpl.format(line=line, board=board, alight=alight))
         last_exit, last_alight = exit_name, alight
     if destination_zh is not None:
-        if chinese:
-            tail = (f'从{last_exit}出站，' if last_exit else f'在{last_alight}下车后，') + f'前往{destination_zh}'
-        else:
-            tail = (f'Leave by {last_exit}' if last_exit else f'From {last_alight}') + f' and walk to {destination_zh}'
+        with_exit, from_alight = _TRANSIT_EXIT_DEST_TPL.get(lang, _TRANSIT_EXIT_DEST_TPL['en'])
+        tail = (
+            with_exit.format(exit=last_exit, dest=destination_zh)
+            if last_exit
+            else from_alight.format(alight=last_alight, dest=destination_zh)
+        )
         lines.append(tail)
     elif last_exit is not None:
-        lines.append(f'从{last_exit}出站' if chinese else f'Leave by {last_exit}')
+        lines.append(_TRANSIT_EXIT_ONLY_TPL.get(lang, _TRANSIT_EXIT_ONLY_TPL['en']).format(exit=last_exit))
     return _checked_steps_card(lines, destination_zh)
 
 
-def _steps_from_place_route(result, chinese, origin_name, destination_zh, places):
+_PLACE_ROUTE_TEMPLATES = {
+    'zh': ('步行', '驾车', '从{origin}出发，{mode}{metric}', '前往{dest}（查询时估算）'),
+    'en': ('walk', 'drive', 'Start from {origin}, {mode}{metric}', 'Head to {dest} (estimate at query time)'),
+    'fr': ('marcher', 'rouler', 'Départ de {origin}, {mode}{metric}', 'Vers {dest} (estimation au moment de la recherche)'),
+    'ja': ('徒歩', '車', '{origin}から{mode}{metric}', '{dest}へ向かう（検索時点の目安）'),
+    'ru': ('пешком', 'на авто', 'От {origin} {mode}{metric}', 'К {dest} (оценка на момент запроса)'),
+    'es': ('caminar', 'en coche', 'Desde {origin}, {mode}{metric}', 'Hacia {dest} (estimación al consultar)'),
+    'ko': ('도보', '차량', '{origin}에서 {mode}{metric}', '{dest}로 이동(조회 시점 기준)'),
+    'de': ('zu Fuß', 'per Auto', 'Ab {origin} {mode}{metric}', 'Richtung {dest} (Schätzung bei Abfrage)'),
+}
+
+
+def _format_route_metric(parts, lang):
+    if not parts:
+        return ''
+    if lang == 'zh':
+        return '约' + '、约'.join(parts)
+    if lang == 'ja':
+        return '約' + '・約'.join(parts)
+    if lang == 'ko':
+        return ' 약 ' + ' / 약 '.join(parts)
+    approx = {
+        'en': 'about', 'fr': 'env.', 'ru': 'ок.', 'es': 'unos', 'de': 'ca.',
+    }.get(lang, 'about')
+    if len(parts) == 2:
+        return f' {approx} {parts[0]} ({approx} {parts[1]})'
+    return f' {approx} {parts[0]}'
+
+
+def _steps_from_place_route(result, lang, origin_name, destination_zh, places):
     if result.get('outcome') != 'ok':
         return None
     routes = result.get('routes')
@@ -591,22 +681,16 @@ def _steps_from_place_route(result, chinese, origin_name, destination_zh, places
     seconds = _read_observed_quantity(routes[0].get('duration'), 's')
     if meters is False or seconds is False:
         return None
-    dist_text = _format_distance(meters, chinese)
-    dur_text = _format_duration(seconds, chinese)
+    dist_text = _format_distance(meters, lang)
+    dur_text = _format_duration(seconds, lang)
     parts = [part for part in (dist_text, dur_text) if part is not None]
-    if chinese:
-        mode_text = '步行' if mode == 'walking' else '驾车'
-        metric = ('约' + '、约'.join(parts)) if parts else ''
-        lines = [f'从{origin_label}出发，{mode_text}{metric}', f'前往{dest_label}（查询时估算）']
-    else:
-        mode_text = 'walk' if mode == 'walking' else 'drive'
-        if len(parts) == 2:
-            metric = f' about {parts[0]} (about {parts[1]})'
-        elif len(parts) == 1:
-            metric = f' about {parts[0]}'
-        else:
-            metric = ''
-        lines = [f'Start from {origin_label}, {mode_text}{metric}', f'Head to {dest_label} (estimate at query time)']
+    walk_w, drive_w, line1_tpl, line2_tpl = _PLACE_ROUTE_TEMPLATES.get(lang, _PLACE_ROUTE_TEMPLATES['en'])
+    mode_text = walk_w if mode == 'walking' else drive_w
+    metric = _format_route_metric(parts, lang)
+    lines = [
+        line1_tpl.format(origin=origin_label, mode=mode_text, metric=metric),
+        line2_tpl.format(dest=dest_label),
+    ]
     return _checked_steps_card(lines, dest_label)
 
 
@@ -619,7 +703,7 @@ def steps_from_route(route, *, locale='zh', origin_name=None, destination_zh=Non
     """
     if not isinstance(route, dict):
         return None
-    chinese = _is_chinese(locale)
+    lang = _cards_locale(locale)
     if 'results' in route and isinstance(route['results'], list):
         latest_transit = None
         latest_place = None
@@ -631,21 +715,21 @@ def steps_from_route(route, *, locale='zh', origin_name=None, destination_zh=Non
             if not isinstance(payload, dict):
                 continue
             if name == 'transit_route' and tool in (None, 'transit.1'):
-                card = _steps_from_transit(payload, chinese, destination_zh)
+                card = _steps_from_transit(payload, lang, destination_zh)
                 if card is not None:
                     latest_transit = card
             elif name == 'place_route' and tool in (None, 'place'):
                 if payload.get('outcome') == 'binding_mismatch':
                     latest_place = None
                 else:
-                    card = _steps_from_place_route(payload, chinese, origin_name, destination_zh, places)
+                    card = _steps_from_place_route(payload, lang, origin_name, destination_zh, places)
                     if card is not None:
                         latest_place = card
         return latest_transit if latest_transit is not None else latest_place
     if 'rides' in route:
-        return _steps_from_transit(route, chinese, destination_zh)
+        return _steps_from_transit(route, lang, destination_zh)
     if 'routes' in route:
-        return _steps_from_place_route(route, chinese, origin_name, destination_zh, places)
+        return _steps_from_place_route(route, lang, origin_name, destination_zh, places)
     return None
 
 
@@ -693,18 +777,18 @@ def steps_from_evidence(evidence, *, locale='zh'):
                 parsed.append((name, result))
     for label in conflicting:
         places.pop(label, None)
-    chinese = _is_chinese(locale)
+    lang = _cards_locale(locale)
     latest_transit = None
     latest_place = None
     for name, result in parsed:
         if name == 'transit_route':
-            card = _steps_from_transit(result, chinese, None)
+            card = _steps_from_transit(result, lang, None)
             if card is not None:
                 latest_transit = card
         elif result.get('outcome') == 'binding_mismatch':
             latest_place = None
         else:
-            card = _steps_from_place_route(result, chinese, None, None, places)
+            card = _steps_from_place_route(result, lang, None, None, places)
             if card is not None:
                 latest_place = card
     return latest_transit if latest_transit is not None else latest_place
@@ -1126,6 +1210,70 @@ _INQUIRY_TEMPLATES = {
 }
 
 
+_INQUIRY_GLOSS_I18N = {
+    'english_front_desk': {
+        'zh': '询问晚点到店时是否有会英语的前台。',
+        'en': 'Ask if English-speaking front desk staff are available for late check-in.',
+        'fr': 'Demander si la réception parle anglais pour une arrivée tardive.',
+        'ja': '深夜チェックイン時に英語対応のフロントがいるか尋ねる。',
+        'ru': 'Уточнить, есть ли англоговорящий администратор при позднем заезде.',
+        'es': 'Preguntar si hay personal de recepción que hable inglés para llegar tarde.',
+        'ko': '늦은 체크인 시 영어 가능한 프런트 직원이 있는지 묻기.',
+        'de': 'Fragen, ob beim späten Check-in englischsprachiges Personal an der Rezeption ist.',
+    },
+    'step_free_entry': {
+        'zh': '询问这里是否有无障碍电梯或坡道。',
+        'en': 'Ask whether there is step-free access, an elevator, or a ramp.',
+        'fr': 'Demander s’il existe un accès sans marches, un ascenseur ou une rampe.',
+        'ja': 'バリアフリーのエレベーターやスロープがあるか尋ねる。',
+        'ru': 'Уточнить, есть ли безбарьерный вход, лифт или пандус.',
+        'es': 'Preguntar si hay acceso sin escalones, ascensor o rampa.',
+        'ko': '무장애 엘리베이터나 경사로가 있는지 묻기.',
+        'de': 'Fragen, ob es stufenlosen Zugang, einen Aufzug oder eine Rampe gibt.',
+    },
+    'price_cny': {
+        'zh': '询问含税和手续费在内的总价。',
+        'en': 'Ask the total price including taxes and any fees.',
+        'fr': 'Demander le prix total, taxes et frais compris.',
+        'ja': '税・手数料込みの合計金額を尋ねる。',
+        'ru': 'Уточнить итоговую стоимость с учётом налогов и сборов.',
+        'es': 'Preguntar el precio total con impuestos y cargos incluidos.',
+        'ko': '세금과 수수료를 포함한 총 금액 묻기.',
+        'de': 'Nach dem Gesamtpreis inklusive Steuern und Gebühren fragen.',
+    },
+    'allergen_safe': {
+        'zh': '询问这道菜是否含有花生、坚果或海鲜。',
+        'en': 'Ask whether this dish contains peanuts, nuts, or shellfish.',
+        'fr': 'Demander si ce plat contient des arachides, des noix ou des crustacés.',
+        'ja': 'この料理にピーナッツ、ナッツ類、甲殻類が含まれるか尋ねる。',
+        'ru': 'Уточнить, содержит ли блюдо арахис, орехи или морепродукты.',
+        'es': 'Preguntar si este plato contiene cacahuetes, frutos secos o marisco.',
+        'ko': '이 요리에 땅콩, 견과류 또는 해산물이 들어 있는지 묻기.',
+        'de': 'Fragen, ob dieses Gericht Erdnüsse, Nüsse oder Schalentiere enthält.',
+    },
+    'halal': {
+        'zh': '询问这家餐厅是否为清真餐厅。',
+        'en': 'Ask whether this restaurant is halal.',
+        'fr': 'Demander si ce restaurant est halal.',
+        'ja': 'このレストランがハラル対応か尋ねる。',
+        'ru': 'Уточнить, является ли этот ресторан халяльным.',
+        'es': 'Preguntar si este restaurante es halal.',
+        'ko': '이 식당이 할랄 식당인지 묻기.',
+        'de': 'Fragen, ob dieses Restaurant halal ist.',
+    },
+    'default': {
+        'zh': '请工作人员确认这项信息目前是否仍然准确。',
+        'en': 'Ask staff to confirm whether this detail is still current.',
+        'fr': 'Demander au personnel de confirmer si cette information est toujours à jour.',
+        'ja': 'この情報が現在も最新かどうかスタッフに確認する。',
+        'ru': 'Попросить персонал подтвердить, актуальна ли эта информация сейчас.',
+        'es': 'Pedir al personal que confirme si este dato sigue vigente.',
+        'ko': '이 정보가 현재도 정확한지 직원에게 확인하기.',
+        'de': 'Das Personal bitten zu bestätigen, ob diese Angabe noch aktuell ist.',
+    },
+}
+
+
 def save_phrase_hint_from_evidence(evidence=(), *, outcome=None, phrase_kind='inquiry', locale='en',
                                    zh=None, gloss=None, topic=None):
     """Build a validated `SavePhraseHintCard` deterministically (local My Cards only; never written to memory).
@@ -1151,9 +1299,13 @@ def save_phrase_hint_from_evidence(evidence=(), *, outcome=None, phrase_kind='in
                         if unknown_key in _INQUIRY_TEMPLATES:
                             key = unknown_key
                             break
-        pair = _INQUIRY_TEMPLATES.get(key) or _INQUIRY_TEMPLATES['default']
+        resolved_key = key if key in _INQUIRY_TEMPLATES else 'default'
+        pair = _INQUIRY_TEMPLATES[resolved_key]
         zh = pair[0] if zh is None else zh
-        gloss = pair[1] if gloss is None else gloss
+        if gloss is None:
+            lang = _cards_locale(locale)
+            gloss_map = _INQUIRY_GLOSS_I18N.get(resolved_key, _INQUIRY_GLOSS_I18N['default'])
+            gloss = gloss_map.get(lang, pair[1])
     if not isinstance(zh, str) or not isinstance(gloss, str):
         return None
     card_values = {'zh': zh.strip(), 'gloss': gloss.strip(), 'phrase_kind': phrase_kind}

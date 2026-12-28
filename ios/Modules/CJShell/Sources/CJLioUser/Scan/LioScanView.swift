@@ -189,7 +189,18 @@ struct LioScanView: View {
                 LioTaxRefundCalculatorView(language: language)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            Button(language.text("Done", "完成")) { showsTaxRefundSheet = false }
+                            Button(
+                                language.pick(
+                                    en: "Done",
+                                    zh: "完成",
+                                    fr: "Terminé",
+                                    ja: "完了",
+                                    ru: "Готово",
+                                    es: "Listo",
+                                    ko: "완료",
+                                    de: "Fertig"
+                                )
+                            ) { showsTaxRefundSheet = false }
                         }
                     }
             }
@@ -202,7 +213,7 @@ struct LioScanView: View {
                 )
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button(LioShowCardI18n.text(language, en: "Done", zh: "完成", fr: "Terminé", ja: "完了", ru: "Готово", es: "Listo", ko: "완료")) {
+                        Button(LioShowCardI18n.text(language, en: "Done", zh: "完成", fr: "Terminé", ja: "完了", ru: "Готово", es: "Listo", ko: "완료", de: "Fertig")) {
                             showsPowerBank3CSheet = false
                         }
                     }
@@ -679,7 +690,16 @@ struct LioScanView: View {
         } label: {
             HStack(spacing: LioTheme.Spacing.xs) {
                 Label(
-                    language.text("11% Departure tax refund calculator", "11% 离境即买即退计算器"),
+                    language.pick(
+                        en: "11% Departure tax refund calculator",
+                        zh: "11% 离境即买即退计算器",
+                        fr: "Calculateur de détaxe 11 % au départ",
+                        ja: "出国時 11% 免税還付計算",
+                        ru: "Калькулятор возврата 11% налога при вылете",
+                        es: "Calculadora de devolución de impuestos del 11 %",
+                        ko: "출국 시 11% 세금 환급 계산기",
+                        de: "11 %-Steuerrückerstattungsrechner bei Ausreise"
+                    ),
                     systemImage: "percent"
                 )
                 .font(.subheadline.weight(.semibold))

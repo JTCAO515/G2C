@@ -1706,19 +1706,46 @@ private struct LioHomeBody<MenuContent: View>: View {
                             .fixedSize(horizontal: false, vertical: true)
                         // Same accessible actions as the saved sign-in recovery page.
                         Button { restoreChatRequest += 1 } label: {
-                            Text(language.text("Try again", "重试")).frame(minHeight: 44)
+                            Text(language.pick(
+                                en: "Try again",
+                                zh: "重试",
+                                fr: "Réessayer",
+                                ja: "再試行",
+                                ru: "Повторить",
+                                es: "Reintentar",
+                                ko: "다시 시도",
+                                de: "Erneut versuchen"
+                            )).frame(minHeight: 44)
                         }
                         .buttonStyle(.borderedProminent)
                         .foregroundStyle(LioTheme.onVermilion)
                         Button { showsProblemNotes = true } label: {
-                            Text(language.text("View problem notes", "查看问题记录"))
+                            Text(language.pick(
+                                en: "View problem notes",
+                                zh: "查看问题记录",
+                                fr: "Voir les notes d’incident",
+                                ja: "問題メモを見る",
+                                ru: "Посмотреть заметки о проблеме",
+                                es: "Ver notas de incidencias",
+                                ko: "문제 기록 보기",
+                                de: "Problemhinweise ansehen"
+                            ))
                                 .foregroundStyle(LioTheme.inkSecondary)
                                 .fixedSize(horizontal: false, vertical: true)
                                 .frame(minHeight: 44)
                         }
                         .buttonStyle(.plain)
                     } else {
-                        ProgressView(language.text("Opening your conversation…", "正在打开你的对话…"))
+                        ProgressView(language.pick(
+                            en: "Opening your conversation…",
+                            zh: "正在打开你的对话…",
+                            fr: "Ouverture de votre conversation…",
+                            ja: "会話を開いています…",
+                            ru: "Открываем ваш диалог…",
+                            es: "Abriendo tu conversación…",
+                            ko: "대화를 여는 중…",
+                            de: "Unterhaltung wird geöffnet…"
+                        ))
                     }
                 }
                 .multilineTextAlignment(.center)
@@ -1925,7 +1952,7 @@ private struct LioHomeBody<MenuContent: View>: View {
             }
         }
         .alert(LioAnswerLayoutFeature.unavailableText(language), isPresented: $followupUnavailable) {
-            Button(language.text("OK", "好")) {}
+            Button(language.pick(en: "OK", zh: "好", fr: "OK", ja: "OK", ru: "ОК", es: "Aceptar", ko: "확인", de: "OK")) {}
         }
         .task(id: feedbackRefresh) { await refreshPendingFeedback() }
         .sheet(isPresented: $showsPendingFeedback) {
@@ -2001,7 +2028,8 @@ private struct LioHomeBody<MenuContent: View>: View {
                 ja: "外部サイトを開きますか？",
                 ru: "Открыть внешний сайт?",
                 es: "¿Abrir sitio externo?",
-                ko: "외부 사이트를 여시겠습니까?"
+                ko: "외부 사이트를 여시겠습니까?",
+                de: "Externe Website öffnen?"
             ),
             isPresented: Binding(
                 get: { pendingAnswerV2Source != nil },
@@ -2017,7 +2045,8 @@ private struct LioHomeBody<MenuContent: View>: View {
                 ja: "アプリ内で開く",
                 ru: "Открыть в приложении",
                 es: "Abrir en la app",
-                ko: "앱 내에서 열기"
+                ko: "앱 내에서 열기",
+                de: "In der App öffnen"
             )) {
                 let target = pending
                 pendingAnswerV2Source = nil
@@ -2039,7 +2068,8 @@ private struct LioHomeBody<MenuContent: View>: View {
                 ja: "このリンクは Go2China 外部の \(pending.host) を開きます。",
                 ru: "Эта ссылка откроет внешний сайт \(pending.host).",
                 es: "Este enlace abrirá \(pending.host) fuera de Go2China.",
-                ko: "이 링크는 Go2China 외부 사이트(\(pending.host))를 엽니다."
+                ko: "이 링크는 Go2China 외부 사이트(\(pending.host))를 엽니다.",
+                de: "Dieser Link öffnet \(pending.host) außerhalb von Go2China."
             ))
         }
         .lioInAppSafari(item: $answerV2SafariDestination, language: language)
@@ -2210,7 +2240,16 @@ private struct LioHomeBody<MenuContent: View>: View {
             turn.exploration?.trip.map { LioPlanSummary($0).tripID } == plan.tripID
         }) else { return actions }
         actions.adjustDay = { day in
-            planFollowUp = language.text("Change day \(day) of “\(plan.title)”: ", "调整「\(plan.title)」第 \(day) 天：")
+            planFollowUp = language.pick(
+                en: "Change day \(day) of “\(plan.title)”: ",
+                zh: "调整「\(plan.title)」第 \(day) 天：",
+                fr: "Modifier le jour \(day) de « \(plan.title) » : ",
+                ja: "「\(plan.title)」の\(day)日目を変更：",
+                ru: "Изменить день \(day) в «\(plan.title)»: ",
+                es: "Cambiar el día \(day) de «\(plan.title)»: ",
+                ko: "'\(plan.title)' \(day)일차 변경: ",
+                de: "Tag \(day) von „\(plan.title)“ ändern: "
+            )
             planSheet = nil
         }
         actions.askLio = {
@@ -2249,7 +2288,16 @@ private struct LioHomeBody<MenuContent: View>: View {
         if let chatID, let retained = chatLibrary?.continuity?.retainedUnsent[chatID] {
             ForEach(Array(retained.enumerated()), id: \.offset) { _, question in
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(language.text("Unsent message", "未发送的内容"))
+                    Text(language.pick(
+                        en: "Unsent message",
+                        zh: "未发送的内容",
+                        fr: "Message non envoyé",
+                        ja: "未送信のメッセージ",
+                        ru: "Неотправленное сообщение",
+                        es: "Mensaje sin enviar",
+                        ko: "전송되지 않은 메시지",
+                        de: "Nicht gesendete Nachricht"
+                    ))
                         .font(.headline)
                     RunSelectableText(text: question.text, color: LioTheme.ink)
                 }
@@ -2263,11 +2311,28 @@ private struct LioHomeBody<MenuContent: View>: View {
             readFailureMessage(failure)
         }
         if selectedBlank {
-            Text(language.text("This draft has no confirmed conversation. Sending is paused. You can read past chats in Settings.",
-                               "这份草稿没有已确认的对话，暂时无法发送。可在设置里只读查看旧对话。"))
+            Text(language.pick(
+                en: "This draft has no confirmed conversation. Sending is paused. You can read past chats in Settings.",
+                zh: "这份草稿没有已确认的对话，暂时无法发送。可在设置里只读查看旧对话。",
+                fr: "Ce brouillon n’a pas de conversation confirmée. L’envoi est en pause. Vous pouvez lire vos anciens échanges dans Réglages.",
+                ja: "この下書きには確定した会話がないため送信を一時停止しています。過去の会話は設定から閲覧できます。",
+                ru: "У этого черновика нет подтверждённого диалога. Отправка приостановлена. Прошлые чаты можно прочитать в Настройках.",
+                es: "Este borrador no tiene una conversación confirmada. El envío está en pausa. Puedes leer chats anteriores en Ajustes.",
+                ko: "이 초안에는 확인된 대화가 없어 전송이 일시 중지되었습니다. 이전 대화는 설정에서 볼 수 있습니다.",
+                de: "Dieser Entwurf hat noch keine bestätigte Unterhaltung. Das Senden ist pausiert. Frühere Chats findest du in den Einstellungen."
+            ))
                 .accessibilityIdentifier("lio.chat.unconfirmed-draft")
             if canRecoverBlank {
-                Button(language.text("Continue an existing chat", "继续已有对话")) {
+                Button(language.pick(
+                    en: "Continue an existing chat",
+                    zh: "继续已有对话",
+                    fr: "Continuer un échange existant",
+                    ja: "既存の会話を続ける",
+                    ru: "Продолжить существующий чат",
+                    es: "Continuar un chat existente",
+                    ko: "기존 대화 이어가기",
+                    de: "Bestehenden Chat fortsetzen"
+                )) {
                     composerState.dismissKeyboard()
                     blankRecovery = chatLibrary?.blankRecovery(session: session, bound: boundRuntime, active: chatID,
                                                               isCurrent: toolsSessionIsCurrent)
@@ -2297,15 +2362,42 @@ private struct LioHomeBody<MenuContent: View>: View {
                     if opening == .beforeNext { openingMessage }
                 }
             } else if conversation.timelineUnavailable {
-                Text(language.text("Couldn’t show earlier messages. Try again.", "暂时看不到更早的消息，请再试一次。"))
+                Text(language.pick(
+                    en: "Couldn’t show earlier messages. Try again.",
+                    zh: "暂时看不到更早的消息，请再试一次。",
+                    fr: "Impossible d’afficher les messages précédents. Réessayez.",
+                    ja: "以前のメッセージを表示できませんでした。もう一度お試しください。",
+                    ru: "Не удалось показать ранние сообщения. Попробуйте ещё раз.",
+                    es: "No se pudieron mostrar los mensajes anteriores. Inténtalo de nuevo.",
+                    ko: "이전 메시지를 불러오지 못했습니다. 다시 시도해 주세요.",
+                    de: "Frühere Nachrichten konnten nicht geladen werden. Bitte erneut versuchen."
+                ))
                 Button { refreshRequest += 1 } label: {
-                    Text(language.text("Try reading again", "再次查看"))
+                    Text(language.pick(
+                        en: "Try reading again",
+                        zh: "再次查看",
+                        fr: "Réessayer",
+                        ja: "もう一度読み込む",
+                        ru: "Попробовать снова",
+                        es: "Intentar de nuevo",
+                        ko: "다시 불러오기",
+                        de: "Erneut laden"
+                    ))
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                         .contentShape(Rectangle())
                 }
                 .accessibilityIdentifier("lio.read.retry")
             } else {
-                ProgressView().accessibilityLabel(language.text("Opening your conversation…", "正在打开你的对话…"))
+                ProgressView().accessibilityLabel(language.pick(
+                    en: "Opening your conversation…",
+                    zh: "正在打开你的对话…",
+                    fr: "Ouverture de votre conversation…",
+                    ja: "会話を開いています…",
+                    ru: "Открываем ваш диалог…",
+                    es: "Abriendo tu conversación…",
+                    ko: "대화를 여는 중…",
+                    de: "Unterhaltung wird geöffnet…"
+                ))
             }
         }
         let lastTurnID = conversation.latestTurnID
@@ -2375,7 +2467,16 @@ private struct LioHomeBody<MenuContent: View>: View {
         }
         if let memoryNotice { Text(memoryNotice).font(.footnote) }
         if memoryPending, activeMemoryTurn == nil {
-            Text(language.text("Waiting to save your choice…", "正在等待保存你的选择…"))
+            Text(language.pick(
+                en: "Waiting to save your choice…",
+                zh: "正在等待保存你的选择…",
+                fr: "Enregistrement de votre choix…",
+                ja: "選択を保存しています…",
+                ru: "Сохраняем ваш выбор…",
+                es: "Guardando tu elección…",
+                ko: "선택을 저장하는 중…",
+                de: "Auswahl wird gespeichert…"
+            ))
                 .font(.footnote)
                 .accessibilityIdentifier("lio.memory.waiting")
         }
@@ -2534,7 +2635,7 @@ private struct LioHomeBody<MenuContent: View>: View {
             }
         }
         .alert(LioChatReviewConsentCopy.failed(language), isPresented: $chatReviewFailed) {
-            Button(language.text("OK", "好")) {}
+            Button(language.pick(en: "OK", zh: "好", fr: "OK", ja: "OK", ru: "ОК", es: "Aceptar", ko: "확인", de: "OK")) {}
         }
     }
 
@@ -2592,7 +2693,16 @@ private struct LioHomeBody<MenuContent: View>: View {
             LioSettingsScrollPage {
                 if isDemo {
                     LioSettingsGroupCard {
-                        Text(language.text("Sample replies only", "仅提供演示回答"))
+                        Text(language.pick(
+                            en: "Sample replies only",
+                            zh: "仅提供演示回答",
+                            fr: "Réponses d’exemple uniquement",
+                            ja: "サンプル回答のみ",
+                            ru: "Только демонстрационные ответы",
+                            es: "Solo respuestas de ejemplo",
+                            ko: "예시 답변만 제공",
+                            de: "Nur Beispielantworten"
+                        ))
                             .foregroundStyle(LioTheme.ink)
                             .multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
@@ -2624,7 +2734,16 @@ private struct LioHomeBody<MenuContent: View>: View {
                     }
                 }
             }
-            .navigationTitle(language.text("Settings", "设置"))
+            .navigationTitle(language.pick(
+                en: "Settings",
+                zh: "设置",
+                fr: "Réglages",
+                ja: "設定",
+                ru: "Настройки",
+                es: "Ajustes",
+                ko: "설정",
+                de: "Einstellungen"
+            ))
             .navigationBarTitleDisplayMode(.inline)
         }
     }
@@ -2634,21 +2753,39 @@ private struct LioHomeBody<MenuContent: View>: View {
             if let failure = restoreChatFailure {
                 RunReadableText(text: failure.message(language), color: LioTheme.ink)
                     .accessibilityIdentifier("lio.session.notice")
-                Button(language.text("Try again", "重试")) { restoreChatRequest += 1 }
+                Button(language.pick(en: "Try again", zh: "重试", fr: "Réessayer", ja: "再試行", ru: "Повторить", es: "Reintentar", ko: "다시 시도", de: "Erneut versuchen")) { restoreChatRequest += 1 }
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("lio.session.retry")
             } else if session?.showsRetry == true {
                 RunReadableText(text: session?.problem?.message(language)
-                    ?? language.text("Couldn’t connect. Your sign-in is still saved.", "暂时连接不上，登录信息仍已保留。"), color: LioTheme.ink)
+                    ?? language.pick(
+                        en: "Couldn’t connect. Your sign-in is still saved.",
+                        zh: "暂时连接不上，登录信息仍已保留。",
+                        fr: "Connexion impossible. Votre session reste enregistrée.",
+                        ja: "接続できませんでした。サインイン状態は保持されています。",
+                        ru: "Не удалось подключиться. Ваш вход сохранён.",
+                        es: "No se pudo conectar. Tu sesión sigue guardada.",
+                        ko: "연결하지 못했습니다. 로그인 정보는 그대로 유지됩니다.",
+                        de: "Verbindung fehlgeschlagen. Deine Anmeldung bleibt gespeichert."
+                    ), color: LioTheme.ink)
                     .accessibilityIdentifier("lio.session.notice")
                 if let reconnect {
-                    Button(language.text("Try again", "重试"), action: reconnect)
+                    Button(language.pick(en: "Try again", zh: "重试", fr: "Réessayer", ja: "再試行", ru: "Повторить", es: "Reintentar", ko: "다시 시도", de: "Erneut versuchen"), action: reconnect)
                         .frame(minHeight: 44)
                         .accessibilityIdentifier("lio.session.retry")
                 }
             } else {
                 ProgressView()
-                RunReadableText(text: language.text("Restoring your chat…", "正在恢复对话…"), color: LioTheme.ink)
+                RunReadableText(text: language.pick(
+                    en: "Restoring your chat…",
+                    zh: "正在恢复对话…",
+                    fr: "Restauration de votre discussion…",
+                    ja: "会話を復元しています…",
+                    ru: "Восстанавливаем чат…",
+                    es: "Restaurando tu chat…",
+                    ko: "대화를 복원하는 중…",
+                    de: "Chat wird wiederhergestellt…"
+                ), color: LioTheme.ink)
                     .accessibilityIdentifier("lio.session.progress")
             }
         }
@@ -2672,7 +2809,16 @@ private struct LioHomeBody<MenuContent: View>: View {
 
     private func earlierMessages(_ scroll: ScrollViewProxy) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Button(language.text("Earlier messages", "更早的消息")) {
+            Button(language.pick(
+                en: "Earlier messages",
+                zh: "更早的消息",
+                fr: "Messages précédents",
+                ja: "以前のメッセージ",
+                ru: "Ранние сообщения",
+                es: "Mensajes anteriores",
+                ko: "이전 메시지",
+                de: "Frühere Nachrichten"
+            )) {
                 scrollThrottle.cancel()
                 scrollFollowState.userScrolledUp()
                 Task {
@@ -2685,7 +2831,16 @@ private struct LioHomeBody<MenuContent: View>: View {
             .accessibilityIdentifier("lio.earlier")
             if conversation.loadingEarlier { ProgressView() }
             if conversation.earlierUnavailable {
-                Text(language.text("Couldn’t show earlier messages. Try again.", "暂时看不到更早的消息，请再试一次。"))
+                Text(language.pick(
+                    en: "Couldn’t show earlier messages. Try again.",
+                    zh: "暂时看不到更早的消息，请再试一次。",
+                    fr: "Impossible d’afficher les messages précédents. Réessayez.",
+                    ja: "以前のメッセージを表示できませんでした。もう一度お試しください。",
+                    ru: "Не удалось показать ранние сообщения. Попробуйте ещё раз.",
+                    es: "No se pudieron mostrar los mensajes anteriores. Inténtalo de nuevo.",
+                    ko: "이전 메시지를 불러오지 못했습니다. 다시 시도해 주세요.",
+                    de: "Frühere Nachrichten konnten nicht geladen werden. Bitte erneut versuchen."
+                ))
                     .font(.footnote)
             }
         }
@@ -2738,10 +2893,28 @@ private struct LioHomeBody<MenuContent: View>: View {
                 }
                 .buttonStyle(.plain)
                 .lioFloatingSurface(Circle(), interactive: true, style: .clear)
-                .accessibilityLabel(language.text("Settings", "设置"))
+                .accessibilityLabel(language.pick(
+                    en: "Settings",
+                    zh: "设置",
+                    fr: "Réglages",
+                    ja: "設定",
+                    ru: "Настройки",
+                    es: "Ajustes",
+                    ko: "설정",
+                    de: "Einstellungen"
+                ))
                 // Settings replaced the old menu, which said "busy" while the chat could not respond. Keep that
                 // value: a pending memory choice or trip update can show only a waiting line, with no spinner.
-                .accessibilityValue(canRespondToChat ? "" : language.text("Busy", "处理中"))
+                .accessibilityValue(canRespondToChat ? "" : language.pick(
+                    en: "Busy",
+                    zh: "处理中",
+                    fr: "Occupé",
+                    ja: "処理中",
+                    ru: "Занято",
+                    es: "Ocupado",
+                    ko: "처리 중",
+                    de: "Beschäftigt"
+                ))
                 .accessibilityIdentifier("lio.chat.settings")
                 .lioHandoffEntrance(.controls)
                 Spacer(minLength: 0)
@@ -2782,8 +2955,16 @@ private struct LioHomeBody<MenuContent: View>: View {
     }
 
     private var openingText: String {
-        language.text("Hi, I'm Lio. Tell me the city, how many days you have and what you enjoy, and I'll plan where to go and how to get around each day. Where are you headed?",
-                      "你好，我是 Lio。告诉我城市、天数和喜好，我帮你排好每天去哪、怎么走。这次想去哪儿？")
+        language.pick(
+            en: "Hi, I'm Lio. Tell me the city, how many days you have and what you enjoy, and I'll plan where to go and how to get around each day. Where are you headed?",
+            zh: "你好，我是 Lio。告诉我城市、天数和喜好，我帮你排好每天去哪、怎么走。这次想去哪儿？",
+            fr: "Bonjour, je suis Lio. Indiquez-moi la ville, le nombre de jours et ce que vous aimez : je préparerai vos étapes et trajets chaque jour. Où allez-vous ?",
+            ja: "こんにちは、Lio です。行きたい都市、日数、好みを教えていただければ、毎日のスポットと移動ルートをご提案します。どちらへ行かれますか？",
+            ru: "Привет, я Lio. Назовите город, количество дней и ваши интересы — я составлю маршрут по дням и подскажу дорогу. Куда вы направляетесь?",
+            es: "Hola, soy Lio. Dime la ciudad, cuántos días tienes y qué te gusta, y planificaré adónde ir y cómo moverte cada día. ¿Adónde vas?",
+            ko: "안녕하세요, Lio예요. 여행할 도시, 일정 기간, 취향을 알려주시면 매일 갈 곳과 이동 방법을 짜드릴게요. 어디로 가시나요?",
+            de: "Hi, ich bin Lio. Nenn mir die Stadt, wie viele Tage du hast und was dir gefällt — ich plane für jeden Tag Orte und Wege. Wohin geht es?"
+        )
     }
 
     private var openingMessage: some View {
@@ -2799,7 +2980,16 @@ private struct LioHomeBody<MenuContent: View>: View {
                     Button {
                         UIPasteboard.general.string = openingText
                     } label: {
-                        Label(language.text("Copy", "复制"), systemImage: "doc.on.doc")
+                        Label(language.pick(
+                            en: "Copy",
+                            zh: "复制",
+                            fr: "Copier",
+                            ja: "コピー",
+                            ru: "Копировать",
+                            es: "Copiar",
+                            ko: "복사",
+                            de: "Kopieren"
+                        ), systemImage: "doc.on.doc")
                     }
                     .accessibilityIdentifier("lio.copy.opening")
                 }
@@ -2912,11 +3102,20 @@ private struct LioHomeBody<MenuContent: View>: View {
 
     private func positionSaveNotice(_ position: LioChatContinuity) -> some View {
         HStack(alignment: .center, spacing: 12) {
-            RunReadableText(text: language.text("Draft isn’t saved on this device yet.", "草稿暂未保留在本机。"), color: LioTheme.ink)
+            RunReadableText(text: language.pick(
+                en: "Draft isn’t saved on this device yet.",
+                zh: "草稿暂未保留在本机。",
+                fr: "Le brouillon n’est pas encore enregistré sur cet appareil.",
+                ja: "下書きはまだこの端末に保存されていません。",
+                ru: "Черновик ещё не сохранён на этом устройстве.",
+                es: "El borrador aún no está guardado en este dispositivo.",
+                ko: "초안이 아직 이 기기에 저장되지 않았습니다.",
+                de: "Der Entwurf ist noch nicht auf diesem Gerät gespeichert."
+            ), color: LioTheme.ink)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityIdentifier("lio.position.notice")
             Button { position.retryKeepingPosition() } label: {
-                Text(language.text("Retry", "重试"))
+                Text(language.pick(en: "Retry", zh: "重试", fr: "Réessayer", ja: "再試行", ru: "Повторить", es: "Reintentar", ko: "다시 시도", de: "Wiederholen"))
                     .foregroundStyle(LioTheme.ink)
                     .frame(minWidth: 60, minHeight: 44)
                     .contentShape(Rectangle())
@@ -3477,7 +3676,7 @@ private struct LioHomeBody<MenuContent: View>: View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
                 Button { showsProblemNotes = false } label: {
-                    Text(language.text("Done", "完成"))
+                    Text(language.pick(en: "Done", zh: "完成", fr: "Terminé", ja: "完了", ru: "Готово", es: "Listo", ko: "완료", de: "Fertig"))
                         .foregroundStyle(LioTheme.ink)
                         .frame(minWidth: 44, minHeight: 44)
                 }
@@ -3503,14 +3702,25 @@ private struct LioHomeBody<MenuContent: View>: View {
                 if canReconnect { reconnect?() }
                 else { refreshRequest += 1 }
             } label: {
-                Text(canReconnect ? language.text("Reconnect", "重新连接") : language.text("Try reading again", "再次查看"))
+                Text(canReconnect
+                    ? language.pick(en: "Reconnect", zh: "重新连接", fr: "Reconnecter", ja: "再接続", ru: "Подключиться снова", es: "Reconectar", ko: "다시 연결", de: "Erneut verbinden")
+                    : language.pick(en: "Try reading again", zh: "再次查看", fr: "Réessayer", ja: "もう一度読み込む", ru: "Попробовать снова", es: "Intentar de nuevo", ko: "다시 불러오기", de: "Erneut laden"))
                     .foregroundStyle(LioTheme.ink)
                     .frame(minHeight: 44)
             }
             .disabled(scenePhase != .active || (conversation.pending != nil && !canReconnect))
             .accessibilityIdentifier("lio.read.retry")
             Button { showsProblemNotes = true } label: {
-                Text(language.text("View problem notes", "查看问题记录"))
+                Text(language.pick(
+                    en: "View problem notes",
+                    zh: "查看问题记录",
+                    fr: "Voir les notes d’incident",
+                    ja: "問題メモを見る",
+                    ru: "Посмотреть заметки о проблеме",
+                    es: "Ver notas de incidencias",
+                    ko: "문제 기록 보기",
+                    de: "Problemhinweise ansehen"
+                ))
                     .foregroundStyle(LioTheme.inkSecondary)
                     .frame(minHeight: 44)
             }
@@ -4195,34 +4405,88 @@ struct LioComposerView: View {
         var items: [(id: String, title: String, symbol: String, action: () -> Void)] = [
             (
                 id: "plan",
-                title: language.text("Plan my day", "帮我排一天行程"),
+                title: language.pick(
+                    en: "Plan my day",
+                    zh: "帮我排一天行程",
+                    fr: "Planifier ma journée",
+                    ja: "1日の予定を組む",
+                    ru: "Спланировать день",
+                    es: "Planificar mi día",
+                    ko: "하루 일정 짜기",
+                    de: "Meinen Tag planen"
+                ),
                 symbol: "calendar.badge.plus",
                 action: {
-                    setDraftFromMenu(language.text("Plan a relaxed day in ", "帮我安排一天轻松的行程："))
+                    setDraftFromMenu(language.pick(
+                        en: "Plan a relaxed day in ",
+                        zh: "帮我安排一天轻松的行程：",
+                        fr: "Planifie une journée tranquille à ",
+                        ja: "ゆったりした1日の予定を組んでください：",
+                        ru: "Спланируй спокойный день в ",
+                        es: "Planifica un día tranquilo en ",
+                        ko: "여유로운 하루 일정을 짜주세요: ",
+                        de: "Plane einen entspannten Tag in "
+                    ))
                 }
             ),
             (
                 id: "food",
-                title: language.text("Find food nearby", "找附近美食"),
+                title: language.pick(
+                    en: "Find food nearby",
+                    zh: "找附近美食",
+                    fr: "Trouver à manger près d’ici",
+                    ja: "近くのグルメを探す",
+                    ru: "Найти еду рядом",
+                    es: "Buscar comida cerca",
+                    ko: "주변 맛집 찾기",
+                    de: "Essen in der Nähe finden"
+                ),
                 symbol: "fork.knife",
                 action: {
-                    setDraftFromMenu(language.text("Good food near ", "附近有什么好吃的："))
+                    setDraftFromMenu(language.pick(
+                        en: "Good food near ",
+                        zh: "附近有什么好吃的：",
+                        fr: "Bonnes adresses près de ",
+                        ja: "近くのおすすめグルメ：",
+                        ru: "Вкусная еда рядом с ",
+                        es: "Buena comida cerca de ",
+                        ko: "근처 맛집 추천해 주세요: ",
+                        de: "Gutes Essen in der Nähe von "
+                    ))
                 }
             ),
             (
                 id: "phrase",
-                title: language.text("Phrase for locals", "翻译给当地人看"),
+                title: language.pick(
+                    en: "Phrase for locals",
+                    zh: "翻译给当地人看",
+                    fr: "Phrase à montrer sur place",
+                    ja: "現地の人に見せる表現",
+                    ru: "Фраза для местных",
+                    es: "Frase para locales",
+                    ko: "현지인에게 보여줄 표현",
+                    de: "Satz für Einheimische"
+                ),
                 symbol: "text.bubble",
                 action: {
-                    setDraftFromMenu(language.text("How do I ask a local in Chinese: ", "用中文怎么问当地人："))
+                    setDraftFromMenu(language.pick(
+                        en: "How do I ask a local in Chinese: ",
+                        zh: "用中文怎么问当地人：",
+                        fr: "Comment demander en chinois : ",
+                        ja: "中国語で現地の人にどう聞けばいいですか：",
+                        ru: "Как спросить по-китайски: ",
+                        es: "Cómo preguntar en chino: ",
+                        ko: "중국어로 현지인에게 어떻게 물어보나요: ",
+                        de: "Wie frage ich auf Chinesisch: "
+                    ))
                 }
             )
         ]
         let quickTools: [(LioTool, String, String)] = [
-            (.translation, language.text("Translate", "翻译"), "bubble.left.and.text.bubble.right"),
-            (.currency, language.text("Currency", "汇率"), "yensign.circle"),
-            (.metro, language.text("Metro", "地铁"), "tram.fill"),
-            (.taxi, language.ride("Ride there", "打车"), "car.fill")
+            (.translation, language.pick(en: "Translate", zh: "翻译", fr: "Traduire", ja: "翻訳", ru: "Перевод", es: "Traducir", ko: "번역", de: "Übersetzen"), "bubble.left.and.text.bubble.right"),
+            (.currency, language.pick(en: "Currency", zh: "汇率", fr: "Devises", ja: "通貨", ru: "Валюта", es: "Divisas", ko: "환율", de: "Währung"), "yensign.circle"),
+            (.metro, language.pick(en: "Metro", zh: "地铁", fr: "Métro", ja: "地下鉄", ru: "Метро", es: "Metro", ko: "지하철", de: "U-Bahn"), "tram.fill"),
+            (.taxi, language.pick(en: LioRideFeature.english("Ride there"), zh: "打车", fr: "Taxi", ja: "タクシー", ru: "Такси", es: "Taxi", ko: "택시", de: "Taxi"), "car.fill")
         ]
         let routable = routableTools()
         for (tool, title, symbol) in quickTools where routable.contains(tool) {
@@ -4368,7 +4632,16 @@ private struct LioComposerInputRow: View {
     private var isChatTab: Bool { router.tab == .chat }
 
     var body: some View {
-        let placeholder = language.text("Ask Lio…", "问 Lio…")
+        let placeholder = language.pick(
+            en: "Ask Lio…",
+            zh: "问 Lio…",
+            fr: "Demander à Lio…",
+            ja: "Lio に聞く…",
+            ru: "Спросить Lio…",
+            es: "Pregunta a Lio…",
+            ko: "Lio에게 물어보기…",
+            de: "Frag Lio…"
+        )
         let empty = draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         let canSend = !selectedBlank && !empty && !hasPending && !settingsOpen && allowsAIProcessing
         let showsAttachments = state.showsAttachments
@@ -4424,7 +4697,16 @@ private struct LioComposerInputRow: View {
                 .disabled(!canSend)
                 .buttonStyle(ComposerSendStyle())
                 .animation(sendAnimation, value: canSend)
-                .accessibilityLabel(language.text("Send", "发送"))
+                .accessibilityLabel(language.pick(
+                    en: "Send",
+                    zh: "发送",
+                    fr: "Envoyer",
+                    ja: "送信",
+                    ru: "Отправить",
+                    es: "Enviar",
+                    ko: "보내기",
+                    de: "Senden"
+                ))
                 .accessibilityIdentifier("lio.send")
             }
         }
@@ -4540,8 +4822,19 @@ private struct LioComposerInputRow: View {
         }
         .buttonStyle(.plain)
         .disabled(!allowsAIProcessing || settingsOpen)
-        .accessibilityLabel(language.text("Quick actions", "快捷操作"))
-        .accessibilityValue(showsAttachments ? language.text("Expanded", "已展开") : language.text("Collapsed", "已收起"))
+        .accessibilityLabel(language.pick(
+            en: "Quick actions",
+            zh: "快捷操作",
+            fr: "Actions rapides",
+            ja: "クイック操作",
+            ru: "Быстрые действия",
+            es: "Acciones rápidas",
+            ko: "빠른 작업",
+            de: "Schnellaktionen"
+        ))
+        .accessibilityValue(showsAttachments
+            ? language.pick(en: "Expanded", zh: "已展开", fr: "Ouvert", ja: "展開済み", ru: "Развёрнуто", es: "Desplegado", ko: "펼쳐짐", de: "Geöffnet")
+            : language.pick(en: "Collapsed", zh: "已收起", fr: "Fermé", ja: "折りたたみ済み", ru: "Свёрнуто", es: "Contraído", ko: "접힘", de: "Geschlossen"))
         .accessibilityIdentifier("lio.chat.attachments")
     }
 
@@ -4557,9 +4850,26 @@ private struct LioComposerInputRow: View {
         }
         .buttonStyle(.plain)
         .disabled(!allowsAIProcessing || settingsOpen)
-        .accessibilityLabel(language.text("Open keyboard", "打开键盘"))
-        .accessibilityHint(language.text("To dictate, use the dictation key on your keyboard if available.",
-                                         "如键盘上有听写键，轻点即可听写。"))
+        .accessibilityLabel(language.pick(
+            en: "Open keyboard",
+            zh: "打开键盘",
+            fr: "Ouvrir le clavier",
+            ja: "キーボードを開く",
+            ru: "Открыть клавиатуру",
+            es: "Abrir teclado",
+            ko: "키보드 열기",
+            de: "Tastatur öffnen"
+        ))
+        .accessibilityHint(language.pick(
+            en: "To dictate, use the dictation key on your keyboard if available.",
+            zh: "如键盘上有听写键，轻点即可听写。",
+            fr: "Pour dicter, utilisez la touche dictée de votre clavier si elle est disponible.",
+            ja: "音声入力する場合は、キーボードの音声入力キーをお使いください。",
+            ru: "Для диктовки используйте клавишу диктовки на клавиатуре, если она доступна.",
+            es: "Para dictar, usa la tecla de dictado de tu teclado si está disponible.",
+            ko: "받아쓰기를 하려면 키보드의 받아쓰기 키를 사용해 주세요.",
+            de: "Nutze zum Diktieren die Diktiertaste auf deiner Tastatur, falls verfügbar."
+        ))
         .accessibilityIdentifier("lio.voice")
     }
 }
@@ -4631,7 +4941,16 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
                     }
                     .buttonStyle(.plain)
                     .disabled(core.hasPending)
-                    .accessibilityLabel(language.text("Send again", "重新发送"))
+                    .accessibilityLabel(language.pick(
+                        en: "Send again",
+                        zh: "重新发送",
+                        fr: "Renvoyer",
+                        ja: "再送信",
+                        ru: "Отправить снова",
+                        es: "Volver a enviar",
+                        ko: "다시 보내기",
+                        de: "Erneut senden"
+                    ))
                     .accessibilityIdentifier("lio.resend")
                 }
                 RunSelectableText(text: turn.question.text, color: LioTheme.ink, fitsContentWidth: true)
@@ -4934,7 +5253,16 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
                         } actions: {
                             if core.isLatestTripCard {
                                 if core.latestTripCanUndo {
-                                    Button(language.text("Undo", "撤销")) {
+                                    Button(language.pick(
+                                        en: "Undo",
+                                        zh: "撤销",
+                                        fr: "Annuler",
+                                        ja: "元に戻す",
+                                        ru: "Отменить",
+                                        es: "Deshacer",
+                                        ko: "실행 취소",
+                                        de: "Rückgängig"
+                                    )) {
                                         router.onUndoItinerary?(card)
                                     }
                                     .buttonStyle(.bordered)
@@ -4942,7 +5270,16 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
                                     .accessibilityIdentifier("lio.chat.trip.undo")
                                 }
                                 if core.latestTripPending {
-                                    Text(language.text("Waiting for the trip to update…", "正在等行程更新…"))
+                                    Text(language.pick(
+                                        en: "Waiting for the trip to update…",
+                                        zh: "正在等行程更新…",
+                                        fr: "Mise à jour du voyage en cours…",
+                                        ja: "旅程の更新を待っています…",
+                                        ru: "Ожидаем обновления поездки…",
+                                        es: "Esperando a que se actualice el viaje…",
+                                        ko: "여행 일정 업데이트를 기다리는 중…",
+                                        de: "Reise wird aktualisiert…"
+                                    ))
                                         .font(.footnote)
                                 }
                                 if let notice = core.latestTripNotice {
@@ -5046,11 +5383,29 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
 
     private var pausedReadsRow: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Text(language.text("No progress for a while. Auto-refresh paused.", "很久没有新进展，已暂停自动刷新。"))
+            Text(language.pick(
+                en: "No progress for a while. Auto-refresh paused.",
+                zh: "很久没有新进展，已暂停自动刷新。",
+                fr: "Aucun changement depuis un moment. Actualisation automatique en pause.",
+                ja: "しばらく更新がないため、自動更新を一時停止しました。",
+                ru: "Давно нет обновлений. Автообновление приостановлено.",
+                es: "Sin cambios desde hace un rato. Actualización automática en pausa.",
+                ko: "잠시 진행이 없어 자동 새로고침을 멈췄습니다.",
+                de: "Schon länger keine Änderung. Automatische Aktualisierung pausiert."
+            ))
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
             Button { router.onResumePausedReads?() } label: {
-                Text(language.text("Tap to refresh", "点此刷新"))
+                Text(language.pick(
+                    en: "Tap to refresh",
+                    zh: "点此刷新",
+                    fr: "Touchez pour actualiser",
+                    ja: "タップして更新",
+                    ru: "Нажмите, чтобы обновить",
+                    es: "Toca para actualizar",
+                    ko: "탭하여 새로고침",
+                    de: "Zum Aktualisieren tippen"
+                ))
                     .foregroundStyle(LioTheme.ink)
                     .frame(minHeight: 44, alignment: .leading)
                     .contentShape(Rectangle())
@@ -5071,14 +5426,25 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
             Button {
                 router.onRetryReadFailure?(canReconnect)
             } label: {
-                Text(canReconnect ? language.text("Reconnect", "重新连接") : language.text("Try reading again", "再次查看"))
+                Text(canReconnect
+                    ? language.pick(en: "Reconnect", zh: "重新连接", fr: "Reconnecter", ja: "再接続", ru: "Подключиться снова", es: "Reconectar", ko: "다시 연결", de: "Erneut verbinden")
+                    : language.pick(en: "Try reading again", zh: "再次查看", fr: "Réessayer", ja: "もう一度読み込む", ru: "Попробовать снова", es: "Intentar de nuevo", ko: "다시 불러오기", de: "Erneut laden"))
                     .foregroundStyle(LioTheme.ink)
                     .frame(minHeight: 44)
             }
             .disabled(!core.isSceneActive || (core.hasPending && !canReconnect))
             .accessibilityIdentifier("lio.read.retry")
             Button { router.onShowProblemNotes?() } label: {
-                Text(language.text("View problem notes", "查看问题记录"))
+                Text(language.pick(
+                    en: "View problem notes",
+                    zh: "查看问题记录",
+                    fr: "Voir les notes d’incident",
+                    ja: "問題メモを見る",
+                    ru: "Посмотреть заметки о проблеме",
+                    es: "Ver notas de incidencias",
+                    ko: "문제 기록 보기",
+                    de: "Problemhinweise ansehen"
+                ))
                     .foregroundStyle(LioTheme.inkSecondary)
                     .frame(minHeight: 44)
             }
@@ -5090,7 +5456,16 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
     private var messageStatus: some View {
         switch turn.status {
         case .working(.queued):
-            Text(language.text("It’s busy right now. You’re in the queue.", "人有点多，正在排队"))
+            Text(language.pick(
+                en: "It’s busy right now. You’re in the queue.",
+                zh: "人有点多，正在排队",
+                fr: "Beaucoup de demandes en ce moment. Vous êtes dans la file.",
+                ja: "ただいま混み合っています。順番にお答えします。",
+                ru: "Сейчас много обращений. Вы в очереди.",
+                es: "Hay mucha actividad ahora mismo. Estás en la cola.",
+                ko: "지금 이용자가 많아 차례를 기다리고 있어요.",
+                de: "Gerade ist viel los. Du bist in der Warteschlange."
+            ))
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .accessibilityIdentifier("lio.queued")
@@ -5104,20 +5479,95 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
                 readFailureMessage(readFailure)
             } else {
                 let message = switch failure {
-                case .notSent: language.text("Message couldn’t be sent. Check your connection and tap to try again.",
-                                             "消息没发出去。检查网络后，点感叹号重发。")
-                case .busy: language.text("It’s still busy. The message wasn’t sent; tap to try again.",
-                                          "人还是有点多，消息没发出去。点感叹号再试一次。")
-                case .invalidInput: language.text("This message couldn’t be sent. Please try a different message.",
-                                                  "这条消息没发出去，请换个说法再试。")
-                case .dailyLimit: language.text("You’ve used all your questions for today. Try again tomorrow.",
-                                                "今天的问题额度已用完，明天再来聊吧。")
-                case .serviceLimit: language.text("Lio couldn’t finish this request within the current limit.",
-                                                  "这次没能在限额内答完。")
-                case .unfinished: language.text("I couldn’t finish this one.", "这次没答完。")
-                case .waiting: language.text("I don’t have an answer for this yet.", "这条消息暂时还没有回答。")
+                case .notSent:
+                    language.pick(
+                        en: "Message couldn’t be sent. Check your connection and tap to try again.",
+                        zh: "消息没发出去。检查网络后，点感叹号重发。",
+                        fr: "Le message n’a pas pu être envoyé. Vérifiez votre réseau puis touchez pour réessayer.",
+                        ja: "メッセージを送信できませんでした。通信状況を確認してもう一度タップしてください。",
+                        ru: "Сообщение не удалось отправить. Проверьте связь и нажмите, чтобы повторить.",
+                        es: "No se pudo enviar el mensaje. Comprueba tu conexión y toca para reintentar.",
+                        ko: "메시지를 보내지 못했습니다. 연결을 확인한 뒤 탭해서 다시 시도해 주세요.",
+                        de: "Nachricht konnte nicht gesendet werden. Prüfe deine Verbindung und tippe zum Wiederholen."
+                    )
+                case .busy:
+                    language.pick(
+                        en: "It’s still busy. The message wasn’t sent; tap to try again.",
+                        zh: "人还是有点多，消息没发出去。点感叹号再试一次。",
+                        fr: "C’est encore très demandé. Le message n’a pas été envoyé ; touchez pour réessayer.",
+                        ja: "まだ混み合っているため送信できませんでした。もう一度タップしてお試しください。",
+                        ru: "Сервис всё ещё занят. Сообщение не отправлено — нажмите, чтобы повторить.",
+                        es: "Sigue habiendo mucha actividad. El mensaje no se envió; toca para reintentar.",
+                        ko: "아직 혼잡해서 메시지가 전송되지 않았습니다. 탭해서 다시 시도해 주세요.",
+                        de: "Es ist weiterhin viel los. Die Nachricht wurde nicht gesendet — tippe zum Wiederholen."
+                    )
+                case .invalidInput:
+                    language.pick(
+                        en: "This message couldn’t be sent. Please try a different message.",
+                        zh: "这条消息没发出去，请换个说法再试。",
+                        fr: "Ce message n’a pas pu être envoyé. Essayez une autre formulation.",
+                        ja: "このメッセージは送信できませんでした。別の表現でお試しください。",
+                        ru: "Это сообщение не удалось отправить. Попробуйте написать иначе.",
+                        es: "No se pudo enviar este mensaje. Prueba con otro texto.",
+                        ko: "이 메시지는 보낼 수 없습니다. 다른 표현으로 다시 시도해 주세요.",
+                        de: "Diese Nachricht konnte nicht gesendet werden. Bitte formuliere sie anders."
+                    )
+                case .dailyLimit:
+                    language.pick(
+                        en: "You’ve used all your questions for today. Try again tomorrow.",
+                        zh: "今天的问题额度已用完，明天再来聊吧。",
+                        fr: "Vous avez utilisé toutes vos questions pour aujourd’hui. Réessayez demain.",
+                        ja: "本日の質問回数を使い切りました。明日またご利用ください。",
+                        ru: "Вы исчерпали лимит вопросов на сегодня. Попробуйте снова завтра.",
+                        es: "Has usado todas tus preguntas de hoy. Vuelve a intentarlo mañana.",
+                        ko: "오늘 질문 횟수를 모두 사용했습니다. 내일 다시 이용해 주세요.",
+                        de: "Du hast dein heutiges Fragenkontingent aufgebraucht. Versuch es morgen erneut."
+                    )
+                case .serviceLimit:
+                    language.pick(
+                        en: "Lio couldn’t finish this request within the current limit.",
+                        zh: "这次没能在限额内答完。",
+                        fr: "Lio n’a pas pu terminer cette réponse dans la limite actuelle.",
+                        ja: "現在の上限内でこの回答を完了できませんでした。",
+                        ru: "Lio не смог завершить этот ответ в пределах текущего лимита.",
+                        es: "Lio no pudo terminar esta respuesta dentro del límite actual.",
+                        ko: "현재 한도 내에서 이 답변을 완료하지 못했습니다.",
+                        de: "Lio konnte diese Antwort im aktuellen Limit nicht fertigstellen."
+                    )
+                case .unfinished:
+                    language.pick(
+                        en: "I couldn’t finish this one.",
+                        zh: "这次没答完。",
+                        fr: "Je n’ai pas pu terminer cette réponse.",
+                        ja: "この回答を最後まで終えられませんでした。",
+                        ru: "Не удалось завершить этот ответ.",
+                        es: "No pude terminar esta respuesta.",
+                        ko: "이 답변을 끝까지 마치지 못했습니다.",
+                        de: "Ich konnte diese Antwort nicht abschließen."
+                    )
+                case .waiting:
+                    language.pick(
+                        en: "I don’t have an answer for this yet.",
+                        zh: "这条消息暂时还没有回答。",
+                        fr: "Je n’ai pas encore de réponse pour ceci.",
+                        ja: "このメッセージへの回答はまだありません。",
+                        ru: "Ответа на это сообщение пока нет.",
+                        es: "Todavía no tengo una respuesta para esto.",
+                        ko: "이 메시지에 대한 답변이 아직 없습니다.",
+                        de: "Hierzu gibt es noch keine Antwort."
+                    )
                 case .unavailable where turn.fromTimeline: LioAskAgainDraft.message(language)
-                case .unavailable: language.text("Chat isn’t available right now.", "现在暂时不能聊天。")
+                case .unavailable:
+                    language.pick(
+                        en: "Chat isn’t available right now.",
+                        zh: "现在暂时不能聊天。",
+                        fr: "Le chat n’est pas disponible pour le moment.",
+                        ja: "現在チャットは利用できません。",
+                        ru: "Чат сейчас недоступен.",
+                        es: "El chat no está disponible en este momento.",
+                        ko: "지금은 채팅을 이용할 수 없습니다.",
+                        de: "Der Chat ist gerade nicht verfügbar."
+                    )
                 }
                 Text(message)
                     .font(.footnote)
@@ -5135,14 +5585,30 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
                     .accessibilityIdentifier("lio.failure.ask-again")
                 }
                 if failure == .serviceLimit || (failure == .unavailable && turn.fromTimeline) {
-                    Text(language.text(
-                        "If this keeps happening, view problem notes and email admin@go2china.space.",
-                        "如果持续失败，请查看问题记录并发送邮件至 admin@go2china.space。"))
+                    Text(language.pick(
+                        en: "If this keeps happening, view problem notes and email admin@go2china.space.",
+                        zh: "如果持续失败，请查看问题记录并发送邮件至 admin@go2china.space。",
+                        fr: "Si cela se reproduit, consultez les notes d’incident et écrivez à admin@go2china.space.",
+                        ja: "繰り返し発生する場合は、問題メモをご確認のうえ admin@go2china.space までご連絡ください。",
+                        ru: "Если ошибка повторяется, откройте заметки о проблеме и напишите на admin@go2china.space.",
+                        es: "Si sigue ocurriendo, revisa las notas de incidencias y escribe a admin@go2china.space.",
+                        ko: "문제가 계속되면 문제 기록을 확인한 뒤 admin@go2china.space로 문의해 주세요.",
+                        de: "Wenn dies weiterhin passiert, öffne die Problemhinweise und schreib an admin@go2china.space."
+                    ))
                         .font(.caption)
                         .foregroundStyle(LioTheme.inkSecondary)
                         .accessibilityIdentifier("lio.failure.next-step")
                     Button { router.onShowProblemNotes?() } label: {
-                        RunReadableText(text: language.text("View problem notes", "查看问题记录"), color: LioTheme.ink)
+                        RunReadableText(text: language.pick(
+                            en: "View problem notes",
+                            zh: "查看问题记录",
+                            fr: "Voir les notes d’incident",
+                            ja: "問題メモを見る",
+                            ru: "Посмотреть заметки о проблеме",
+                            es: "Ver notas de incidencias",
+                            ko: "문제 기록 보기",
+                            de: "Problemhinweise ansehen"
+                        ), color: LioTheme.ink)
                             .frame(minHeight: 44, alignment: .leading)
                             .contentShape(Rectangle())
                     }
@@ -5150,7 +5616,16 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
                     .accessibilityIdentifier("lio.failure.problems")
                 }
                 if !core.selectedBlank, failure == .unfinished, core.allowsAIProcessing {
-                    Button(language.text("Ask again", "重新问")) {
+                    Button(language.pick(
+                        en: "Ask again",
+                        zh: "重新问",
+                        fr: "Redemander",
+                        ja: "もう一度聞く",
+                        ru: "Спросить снова",
+                        es: "Preguntar de nuevo",
+                        ko: "다시 물어보기",
+                        de: "Erneut fragen"
+                    )) {
                         router.onAskAgainUnfinished?(turn.id)
                     }
                     .buttonStyle(.borderedProminent)

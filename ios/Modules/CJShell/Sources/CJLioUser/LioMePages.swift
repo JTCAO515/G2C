@@ -30,6 +30,7 @@ enum LioIcpFiling {
         case .russian: "Рег. номер ICP: "
         case .spanish: "N.º de registro ICP: "
         case .korean: "ICP 등록 번호: "
+        case .german: "ICP-Registrierungsnr.: "
         }
         return prefix + number
     }
@@ -55,6 +56,7 @@ public enum LioMeLanguagePickerModel {
         case .russian: "Язык"
         case .spanish: "Idioma"
         case .korean: "언어"
+        case .german: "Sprache"
         }
     }
 
@@ -67,6 +69,7 @@ public enum LioMeLanguagePickerModel {
         case .russian: "RU"
         case .spanish: "ES"
         case .korean: "한국어"
+        case .german: "DE"
         }
     }
 
@@ -77,7 +80,7 @@ public enum LioMeLanguagePickerModel {
 
 /// Pure display resolution for `LioMeBilingual`.
 /// Preserves the settled English+Chinese stacked look for `en` and `zh-Hans` (zero regression),
-/// while displaying a single target-language line for `fr`/`ja`/`ru`/`es`/`ko` with no EN+ZH stack.
+/// while displaying a single target-language line for `fr`/`ja`/`ru`/`es`/`ko`/`de` with no EN+ZH stack.
 struct LioMeBilingualDisplay: Equatable, Sendable {
     let primary: String
     let secondary: String?
@@ -89,7 +92,7 @@ struct LioMeBilingualDisplay: Equatable, Sendable {
             return Self(primary: en, secondary: zh, accessibilityLabel: en)
         case .chinese:
             return Self(primary: en, secondary: zh, accessibilityLabel: zh)
-        case .french, .japanese, .russian, .spanish, .korean:
+        case .french, .japanese, .russian, .spanish, .korean, .german:
             let single = localized ?? en
             return Self(primary: single, secondary: nil, accessibilityLabel: single)
         }
@@ -277,6 +280,7 @@ enum LioMePagesCopy {
         case .russian: "Удалить эту запись?"
         case .spanish: "¿Eliminar esto?"
         case .korean: "이 항목을 삭제할까요?"
+        case .german: "Diesen Eintrag löschen?"
         }
     }
     static func delete(_ l: LioLanguage) -> String {
@@ -288,6 +292,7 @@ enum LioMePagesCopy {
         case .russian: "Удалить"
         case .spanish: "Eliminar"
         case .korean: "삭제"
+        case .german: "Löschen"
         }
     }
     static func deleteItemLabel(_ item: String, _ l: LioLanguage) -> String {
@@ -299,6 +304,7 @@ enum LioMePagesCopy {
         case .russian: "Удалить \(item)"
         case .spanish: "Eliminar \(item)"
         case .korean: "\(item) 삭제"
+        case .german: "\(item) löschen"
         }
     }
     static func cancel(_ l: LioLanguage) -> String {
@@ -310,6 +316,7 @@ enum LioMePagesCopy {
         case .russian: "Отмена"
         case .spanish: "Cancelar"
         case .korean: "취소"
+        case .german: "Abbrechen"
         }
     }
     static func deleteAllTitle(_ l: LioLanguage) -> String {
@@ -321,6 +328,7 @@ enum LioMePagesCopy {
         case .russian: "Удалить все сохранённые воспоминания?"
         case .spanish: "¿Eliminar todos los recuerdos guardados?"
         case .korean: "저장된 기억을 모두 삭제할까요?"
+        case .german: "Alle gespeicherten Erinnerungen löschen?"
         }
     }
     static func deleteAll(_ l: LioLanguage) -> String {
@@ -332,6 +340,7 @@ enum LioMePagesCopy {
         case .russian: "Удалить всё"
         case .spanish: "Eliminar todo"
         case .korean: "모두 삭제"
+        case .german: "Alle löschen"
         }
     }
     static func ok(_ l: LioLanguage) -> String {
@@ -343,6 +352,7 @@ enum LioMePagesCopy {
         case .russian: "ОК"
         case .spanish: "OK"
         case .korean: "확인"
+        case .german: "OK"
         }
     }
     static func me(_ l: LioLanguage) -> String {
@@ -354,6 +364,7 @@ enum LioMePagesCopy {
         case .russian: "Профиль"
         case .spanish: "Yo"
         case .korean: "내 정보"
+        case .german: "Ich"
         }
     }
     static func changeNameLabel(_ l: LioLanguage) -> String {
@@ -365,6 +376,7 @@ enum LioMePagesCopy {
         case .russian: "Изменить, как Lio к вам обращается"
         case .spanish: "Cambiar cómo te llama Lio"
         case .korean: "Lio가 부르는 호칭 변경"
+        case .german: "Ändern, wie Lio dich nennt"
         }
     }
     static func profileRefreshFailed(_ l: LioLanguage) -> String {
@@ -376,6 +388,7 @@ enum LioMePagesCopy {
         case .russian: "Не удалось обновить профиль."
         case .spanish: "No se pudo actualizar tu perfil."
         case .korean: "프로필을 새로고침하지 못했습니다."
+        case .german: "Dein Profil konnte nicht aktualisiert werden."
         }
     }
     static func deletionUnconfirmed(_ l: LioLanguage) -> String {
@@ -387,6 +400,7 @@ enum LioMePagesCopy {
         case .russian: "Удаление не подтверждено. Проверьте раздел удалений в меню «Изменить»."
         case .spanish: "La eliminación no está confirmada. Revisa el historial en Editar."
         case .korean: "삭제가 아직 확정되지 않았습니다. ‘편집’에서 삭제 내역을 확인하세요."
+        case .german: "Die Löschung wurde nicht bestätigt. Prüfe die Löschübersicht unter Bearbeiten."
         }
     }
     static func memoryPausedStory(_ l: LioLanguage) -> String {
@@ -398,6 +412,7 @@ enum LioMePagesCopy {
         case .russian: "Пока память выключена, отображается только профиль."
         case .spanish: "Solo se muestra tu perfil hasta que actives la memoria."
         case .korean: "기억을 켜기 전까지는 프로필만 표시됩니다."
+        case .german: "Bis die Erinnerung aktiviert ist, wird nur dein Profil angezeigt."
         }
     }
     static func edit(_ l: LioLanguage) -> String {
@@ -409,6 +424,7 @@ enum LioMePagesCopy {
         case .russian: "Изменить"
         case .spanish: "Editar"
         case .korean: "편집"
+        case .german: "Bearbeiten"
         }
     }
     static func manageMemory(_ l: LioLanguage) -> String {
@@ -420,6 +436,7 @@ enum LioMePagesCopy {
         case .russian: "Управление памятью"
         case .spanish: "Gestionar memoria"
         case .korean: "기억 관리"
+        case .german: "Erinnerungen verwalten"
         }
     }
     static func manageMemoryAndPrivacy(_ l: LioLanguage) -> String {
@@ -431,6 +448,7 @@ enum LioMePagesCopy {
         case .russian: "Память и конфиденциальность"
         case .spanish: "Gestionar memoria y privacidad"
         case .korean: "기억 및 개인정보 관리"
+        case .german: "Erinnerungen & Datenschutz verwalten"
         }
     }
     static func memoriesUnavailable(_ l: LioLanguage) -> String {
@@ -442,6 +460,7 @@ enum LioMePagesCopy {
         case .russian: "Сейчас не удаётся показать ваши записи памяти."
         case .spanish: "No se pueden mostrar tus recuerdos ahora mismo."
         case .korean: "지금은 기억을 표시할 수 없습니다."
+        case .german: "Deine Erinnerungen können gerade nicht angezeigt werden."
         }
     }
     static func tryAgain(_ l: LioLanguage) -> String {
@@ -453,6 +472,7 @@ enum LioMePagesCopy {
         case .russian: "Повторить"
         case .spanish: "Reintentar"
         case .korean: "다시 시도"
+        case .german: "Erneut versuchen"
         }
     }
     static func nothingRememberedYet(_ l: LioLanguage) -> String {
@@ -464,6 +484,7 @@ enum LioMePagesCopy {
         case .russian: "Пока ничего не запомнено. Расскажите Lio в чате, что вам нравится."
         case .spanish: "Aún no hay recuerdos guardados. Cuéntale a Lio lo que te gusta en el chat."
         case .korean: "아직 기억된 내용이 없습니다. 채팅에서 좋아하는 것을 Lio에게 알려 주세요."
+        case .german: "Noch nichts gemerkt. Erzähl Lio im Chat, was dir gefällt."
         }
     }
     static func opensEditPage(_ l: LioLanguage) -> String {
@@ -475,6 +496,7 @@ enum LioMePagesCopy {
         case .russian: "Открывает страницу редактирования"
         case .spanish: "Abre la página de edición"
         case .korean: "편집 페이지를 엽니다"
+        case .german: "Öffnet die Bearbeitungsseite"
         }
     }
     static func youFilledThisIn(_ l: LioLanguage) -> String {
@@ -486,6 +508,7 @@ enum LioMePagesCopy {
         case .russian: "Указано вами"
         case .spanish: "Completado por ti"
         case .korean: "직접 입력함"
+        case .german: "Von dir angegeben"
         }
     }
     static func deactivated(_ l: LioLanguage) -> String {
@@ -497,6 +520,7 @@ enum LioMePagesCopy {
         case .russian: "Отключено"
         case .spanish: "Desactivado"
         case .korean: "비활성화됨"
+        case .german: "Deaktiviert"
         }
     }
     static func detailChangedConflict(_ l: LioLanguage) -> String {
@@ -508,6 +532,7 @@ enum LioMePagesCopy {
         case .russian: "Эта запись изменилась в другом месте. Ничего не удалено. Проверьте её перед удалением."
         case .spanish: "Este dato cambió en otro sitio. No se eliminó nada. Revísalo antes de borrarlo."
         case .korean: "이 항목이 다른 곳에서 변경되어 삭제되지 않았습니다. 확인 후 다시 삭제하세요."
+        case .german: "Dieser Eintrag wurde anderswo geändert. Nichts wurde gelöscht. Prüfe ihn vor dem Löschen."
         }
     }
     static func openMemoryDeletionFailed(_ l: LioLanguage) -> String {
@@ -519,6 +544,7 @@ enum LioMePagesCopy {
         case .russian: "Не удалось открыть удаление записи. Повторите попытку."
         case .spanish: "No se pudo abrir la eliminación. Inténtalo de nuevo."
         case .korean: "삭제 화면을 열지 못했습니다. 다시 시도해 주세요."
+        case .german: "Löschen konnte nicht geöffnet werden. Bitte erneut versuchen."
         }
     }
     static func removalMessage(text: String, asksAgain: Bool, _ l: LioLanguage) -> String {
@@ -530,6 +556,7 @@ enum LioMePagesCopy {
         case .russian: "«\(text)» будет удалено из профиля. Память, чаты и поездки сохранятся."
         case .spanish: "“\(text)” se eliminará de tu perfil. Tus recuerdos, chats y viajes se conservan."
         case .korean: "“\(text)”이(가) 프로필에서 삭제됩니다. 기억, 채팅, 여행은 그대로 유지됩니다."
+        case .german: "„\(text)“ wird aus deinem Profil entfernt. Deine Erinnerungen, Chats und Reisen bleiben erhalten."
         }
         guard asksAgain else { return base }
         let suffix = switch l {
@@ -540,6 +567,7 @@ enum LioMePagesCopy {
         case .russian: " Мы спросим снова при следующем открытии приложения."
         case .spanish: " Te lo volveremos a preguntar la próxima vez que abras la app."
         case .korean: " 다음에 앱을 열 때 다시 여쭤보겠습니다."
+        case .german: " Beim nächsten Öffnen der App fragen wir noch einmal."
         }
         return base + suffix
     }
@@ -552,6 +580,7 @@ enum LioMePagesCopy {
         case .russian: "Каждая запись памяти этого аккаунта, включая отключённые, удаляется по очереди. Вместе с ней очищаются предложения поездок и несохранённые черновики аккаунта. Аккаунт, профиль, чаты и сохранённые поездки остаются. Резервные копии удаляются через 30 дней; сторонние сервисы могут хранить собственные копии. Действие необратимо."
         case .spanish: "Cada recuerdo guardado en esta cuenta se elimina uno por uno, incluidos los desactivados. Esto también borra sugerencias de viaje y borradores sin guardar de esta cuenta. Tu cuenta, perfil, chats y viajes guardados se conservan. Las copias de seguridad se eliminan tras 30 días y otros servicios pueden conservar las suyas. No se puede deshacer."
         case .korean: "비활성화된 항목을 포함해 이 계정에 저장된 모든 기억을 하나씩 삭제합니다. 삭제 시 이 계정의 여행 제안과 저장되지 않은 초안도 함께 지워집니다. 계정, 프로필, 채팅, 저장된 여행은 유지됩니다. 백업은 30일 후 순차 삭제되며 다른 서비스는 별도의 사본을 보유할 수 있습니다. 이 작업은 되돌릴 수 없습니다."
+        case .german: "Jede gespeicherte Erinnerung dieses Kontos wird einzeln gelöscht, einschließlich deaktivierter Einträge. Dabei werden auch Reisevorschläge und ungespeicherte Entwürfe dieses Kontos entfernt. Konto, Profil, Chats und gespeicherte Reisen bleiben erhalten. Backups laufen nach 30 Tagen aus; andere Dienste verwalten eigene Kopien. Dies kann nicht rückgängig gemacht werden."
         }
     }
     static func clearDone(_ l: LioLanguage) -> String {
@@ -563,6 +592,7 @@ enum LioMePagesCopy {
         case .russian: "Сохранённые записи памяти удалены."
         case .spanish: "Se eliminaron tus recuerdos guardados."
         case .korean: "저장된 기억이 삭제되었습니다."
+        case .german: "Deine gespeicherten Erinnerungen wurden gelöscht."
         }
     }
     static func clearStoppedRemaining(_ remaining: Int, _ l: LioLanguage) -> String {
@@ -607,6 +637,14 @@ enum LioMePagesCopy {
             )
         case .korean:
             "삭제가 중단되었습니다. \(remaining)건이 아직 삭제되지 않았을 수 있습니다. ‘편집’에서 확인한 뒤 다시 시도해 주세요."
+        case .german:
+            LioLocalizer.interpolate(
+                LioPluralForms(
+                    one: "Löschen angehalten. {count} Erinnerung wurde möglicherweise noch nicht gelöscht. Tippe auf Bearbeiten zum Prüfen und versuche es erneut.",
+                    other: "Löschen angehalten. {count} Erinnerungen wurden möglicherweise noch nicht gelöscht. Tippe auf Bearbeiten zum Prüfen und versuche es erneut."
+                ).resolve(count: remaining, for: .german),
+                arguments: ["count": String(remaining)]
+            )
         }
     }
     static func clearStoppedUnknown(_ l: LioLanguage) -> String {
@@ -618,6 +656,7 @@ enum LioMePagesCopy {
         case .russian: "Удаление прервано. Часть записей, возможно, ещё не удалена."
         case .spanish: "Se detuvo la eliminación. Puede que algunos recuerdos aún no se hayan borrado."
         case .korean: "삭제가 중단되었습니다. 일부 기억이 아직 삭제되지 않았을 수 있습니다."
+        case .german: "Löschen angehalten. Einige Erinnerungen wurden möglicherweise noch nicht gelöscht."
         }
     }
     static func done(_ l: LioLanguage) -> String {
@@ -629,6 +668,7 @@ enum LioMePagesCopy {
         case .russian: "Готово"
         case .spanish: "Listo"
         case .korean: "완료"
+        case .german: "Fertig"
         }
     }
     static func yourNamePlaceholder(_ l: LioLanguage) -> String {
@@ -640,6 +680,7 @@ enum LioMePagesCopy {
         case .russian: "Ваше имя"
         case .spanish: "Tu nombre"
         case .korean: "이름 또는 호칭"
+        case .german: "Dein Name"
         }
     }
     static func nameLengthHint(_ l: LioLanguage) -> String {
@@ -651,6 +692,7 @@ enum LioMePagesCopy {
         case .russian: "От 1 до 30 символов."
         case .spanish: "De 1 a 30 caracteres."
         case .korean: "1~30자."
+        case .german: "1 bis 30 Zeichen."
         }
     }
     static func save(_ l: LioLanguage) -> String {
@@ -662,6 +704,7 @@ enum LioMePagesCopy {
         case .russian: "Сохранить"
         case .spanish: "Guardar"
         case .korean: "저장"
+        case .german: "Speichern"
         }
     }
     static func year(_ l: LioLanguage) -> String {
@@ -673,6 +716,7 @@ enum LioMePagesCopy {
         case .russian: "Год"
         case .spanish: "Año"
         case .korean: "연도"
+        case .german: "Jahr"
         }
     }
     static func month(_ l: LioLanguage) -> String {
@@ -684,6 +728,7 @@ enum LioMePagesCopy {
         case .russian: "Месяц"
         case .spanish: "Mes"
         case .korean: "월"
+        case .german: "Monat"
         }
     }
     static func birthPrivacyNote(_ l: LioLanguage) -> String {
@@ -695,6 +740,7 @@ enum LioMePagesCopy {
         case .russian: "Сохраняются только месяц и год. Другим пользователям они не показываются."
         case .spanish: "Solo se guardan el mes y el año. No se muestran a nadie más."
         case .korean: "연도와 월만 저장되며 다른 사람에게는 표시되지 않습니다."
+        case .german: "Es werden nur Monat und Jahr gespeichert und niemandem sonst angezeigt."
         }
     }
     static func exportBody(_ l: LioLanguage) -> String {
@@ -706,6 +752,7 @@ enum LioMePagesCopy {
         case .russian: "Другие запросы (включая удаление заявки на ранний доступ или переписки): напишите на admin@go2china.space. Сначала мы убедимся, что вы обращаетесь с той же почты или аккаунта, ответим в течение 15 рабочих дней и выполним запрос не позднее 30 дней."
         case .spanish: "Otras solicitudes (incluida la eliminación de una solicitud de acceso anticipado o de correos con nosotros): escribe a admin@go2china.space. Primero confirmamos que usas el mismo correo o cuenta, respondemos en 15 días hábiles y completamos la solicitud en un máximo de 30 días."
         case .korean: "기타 요청(사전 체험 신청 또는 이메일 내역 삭제 포함): admin@go2china.space로 이메일을 보내 주세요. 정보를 제출할 때 사용한 동일한 이메일 또는 계정인지 먼저 확인한 뒤 영업일 기준 15일 이내에 답변하고 늦어도 30일 이내에 처리합니다."
+        case .german: "Weitere Anfragen (einschließlich Löschung einer Early-Access-Anfrage oder unseres E-Mail-Verkehrs): schreibe an admin@go2china.space. Wir prüfen zunächst, dass du dieselbe E-Mail-Adresse oder dasselbe Konto nutzt, antworten innerhalb von 15 Werktagen und schließen die Anfrage spätestens binnen 30 Tagen ab."
         }
     }
     static func demoRepliesOnly(_ l: LioLanguage) -> String {
@@ -717,6 +764,7 @@ enum LioMePagesCopy {
         case .russian: "Только тестовые ответы"
         case .spanish: "Solo respuestas de ejemplo"
         case .korean: "예시 답변만 제공"
+        case .german: "Nur Beispielantworten"
         }
     }
     static func reviewLocationSettings(_ l: LioLanguage) -> String {
@@ -728,6 +776,7 @@ enum LioMePagesCopy {
         case .russian: "Проверьте настройки геолокации"
         case .spanish: "Revisa los ajustes de ubicación"
         case .korean: "위치 설정을 확인하세요"
+        case .german: "Standorteinstellungen prüfen"
         }
     }
     static func reportProblemNote(_ l: LioLanguage) -> String {
@@ -739,6 +788,7 @@ enum LioMePagesCopy {
         case .russian: "Отправьте скриншот, скопированную запись проблемы и время на admin@go2china.space."
         case .spanish: "Envía una captura, el registro copiado y la hora a admin@go2china.space."
         case .korean: "스크린샷, 복사한 문제 기록, 발생 시각을 admin@go2china.space로 보내 주세요."
+        case .german: "Sende einen Screenshot, den kopierten Problembericht und die Uhrzeit per E-Mail an admin@go2china.space."
         }
     }
     static func copied(_ l: LioLanguage) -> String {
@@ -750,6 +800,7 @@ enum LioMePagesCopy {
         case .russian: "Скопировано"
         case .spanish: "Copiado"
         case .korean: "복사됨"
+        case .german: "Kopiert"
         }
     }
     static func copyIssueRecord(_ l: LioLanguage) -> String {
@@ -761,6 +812,7 @@ enum LioMePagesCopy {
         case .russian: "Скопировать запись проблемы"
         case .spanish: "Copiar registro del problema"
         case .korean: "문제 기록 복사"
+        case .german: "Problembericht kopieren"
         }
     }
     static func settings(_ l: LioLanguage) -> String {
@@ -772,6 +824,7 @@ enum LioMePagesCopy {
         case .russian: "Настройки"
         case .spanish: "Ajustes"
         case .korean: "설정"
+        case .german: "Einstellungen"
         }
     }
     static func notSet(_ l: LioLanguage) -> String {
@@ -783,6 +836,7 @@ enum LioMePagesCopy {
         case .russian: "Не указано"
         case .spanish: "Sin definir"
         case .korean: "미설정"
+        case .german: "Nicht festgelegt"
         }
     }
     static func signOutNote(_ l: LioLanguage) -> String {
@@ -794,6 +848,7 @@ enum LioMePagesCopy {
         case .russian: "При выходе аккаунт сохраняется. Вы сможете войти снова позже."
         case .spanish: "Cerrar sesión conserva tu cuenta. Podrás volver a iniciar sesión más tarde."
         case .korean: "로그아웃해도 계정은 유지됩니다. 나중에 다시 로그인할 수 있습니다."
+        case .german: "Beim Abmelden bleibt dein Konto erhalten. Du kannst dich später wieder anmelden."
         }
     }
     static func deleteAccountNote(_ l: LioLanguage) -> String {
@@ -805,6 +860,7 @@ enum LioMePagesCopy {
         case .russian: "Удаление начнётся после подтверждения на следующей странице. Очистка занимает время, её ход отображается там же. Она охватывает чаты, поездки, память и отзывы этого аккаунта. В резервных копиях удалённые данные хранятся до 30 дней; сторонние сервисы управляют своими копиями отдельно."
         case .spanish: "La eliminación empieza tras confirmar en la página siguiente. La limpieza tarda un poco y su progreso se muestra ahí. Incluye los chats, viajes, recuerdos y comentarios de esta cuenta. Las copias de seguridad guardan los datos eliminados hasta 30 días y otros servicios gestionan sus propias copias."
         case .korean: "다음 페이지에서 확인한 뒤에 삭제가 시작됩니다. 정리에는 시간이 걸리며 진행 상황이 해당 페이지에 표시됩니다. 이 계정의 채팅, 여행, 기억, 의견이 포함됩니다. 백업에는 삭제된 데이터가 최대 30일간 보관되며 다른 서비스는 별도의 사본을 관리합니다."
+        case .german: "Die Löschung beginnt erst nach deiner Bestätigung auf der nächsten Seite. Die Bereinigung dauert etwas und zeigt dort ihren Fortschritt. Sie umfasst Chats, Reisen, Erinnerungen und Feedback dieses Kontos. Backups bewahren gelöschte Daten bis zu 30 Tage auf; andere Dienste verwalten ihre eigenen Kopien."
         }
     }
     static func signOutConfirm(_ l: LioLanguage) -> String {
@@ -816,6 +872,7 @@ enum LioMePagesCopy {
         case .russian: "Выйти из аккаунта?"
         case .spanish: "¿Cerrar sesión?"
         case .korean: "로그아웃할까요?"
+        case .german: "Abmelden?"
         }
     }
     static func previewTerms(_ l: LioLanguage) -> String {
@@ -827,6 +884,7 @@ enum LioMePagesCopy {
         case .russian: "Условия и сведения о демо"
         case .spanish: "Términos e información de demo"
         case .korean: "약관 및 데모 안내"
+        case .german: "Bedingungen und Demo-Hinweise"
         }
     }
 }

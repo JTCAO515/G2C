@@ -52,6 +52,7 @@ CANONICAL_SAMPLES = {
     'ru': ('Пекин', 'Пекинский метрополитен', 'Линия 1 и линия Батун'),
     'es': ('Pekín', 'Metro de Pekín', 'Línea 1 y línea Batong'),
     'ko': ('베이징', '베이징 지하철', '1호선·바퉁선'),
+    'de': ('Peking', 'U-Bahn Peking', 'Linie 1 & Batong-Linie'),
 }
 
 
@@ -68,7 +69,7 @@ class MetroLinesI18nSidecarsTest(unittest.TestCase):
 
     def test_all_five_sidecars_contract_coverage_and_size(self):
         all_docs = mod.validate_all_sidecars()
-        self.assertEqual(tuple(all_docs.keys()), ('fr', 'ja', 'ru', 'es', 'ko'))
+        self.assertEqual(tuple(all_docs.keys()), ('fr', 'ja', 'ru', 'es', 'ko', 'de'))
         for lang in mod.SIDECAR_LANGS:
             with self.subTest(lang=lang):
                 path = mod.sidecar_path(lang)
@@ -85,7 +86,8 @@ class MetroLinesI18nSidecarsTest(unittest.TestCase):
                 self.assertEqual(raw, expected_compact)
                 self.assertEqual(doc['schema'], 'g2c-metro-lines-i18n.1')
                 self.assertEqual(doc['lang'], lang)
-                self.assertEqual(doc['generated_on'], EXPECTED_GENERATED_ON)
+                expected_date = '2026-12-29' if lang == 'de' else EXPECTED_GENERATED_ON
+                self.assertEqual(doc['generated_on'], expected_date)
                 self.assertEqual(doc['review_status'], 'ai_draft')
                 self.assertEqual(set(doc['cities'].keys()), set(self.base.keys()))
                 self.assertEqual(len(doc['cities']), EXPECTED_CITY_COUNT)
@@ -107,7 +109,7 @@ class MetroLinesI18nSidecarsTest(unittest.TestCase):
                 with self.subTest(lang=lang, city_id=city_id):
                     self._assert_clean_text(lang, city_txt, base_city['name_en'], is_operator=False)
                     self._assert_clean_text(lang, op_txt, base_city['source']['operator_en'], is_operator=True)
-                    if lang in ('fr', 'es'):
+                    if lang in ('fr', 'es', 'de'):
                         self.assertNotEqual(op_txt.casefold(), base_city['source']['operator_en'].casefold())
                     if lang == 'ja':
                         self.assertNotEqual(op_txt, base_city['source']['operator_zh'])
@@ -144,7 +146,7 @@ class MetroLinesI18nSidecarsTest(unittest.TestCase):
             self.assertIsNone(RE_HANZI.search(text), f'{lang} leaks Hanzi: {text!r}')
             self.assertIsNone(RE_EN_LINE_PLACEHOLDER.search(text), f'{lang} English Line placeholder: {text!r}')
             if is_line:
-                prefix = 'Ligne' if lang == 'fr' else 'Línea'
+                prefix = {'fr': 'Ligne', 'es': 'Línea', 'de': 'Linie'}[lang]
                 if base_en.startswith('Line '):
                     self.assertIn(prefix.lower(), text.lower(), f'{lang} line {base_en!r} -> {text!r}')
 
@@ -166,9 +168,10 @@ class MetroLinesI18nSidecarsTest(unittest.TestCase):
         self.assertEqual(mod.city_name('beijing', 'es-MX'), 'Pekín')
         self.assertEqual(mod.city_name('beijing', 'ko-KR'), '베이징')
         self.assertEqual(mod.city_name('beijing', 'ru-RU'), 'Пекин')
+        self.assertEqual(mod.city_name('beijing', 'de-DE'), 'Peking')
         self.assertEqual(mod.operator_name('beijing', 'zh-Hans'), '北京地铁')
         self.assertEqual(mod.operator_name('beijing', 'zh-CN'), '北京地铁')
-        for bad_locale in ('zh-Hant', 'zh-TW', 'de', 'ar', 'pt-BR', 'xx', '', None, 42):
+        for bad_locale in ('zh-Hant', 'zh-TW', 'it', 'ar', 'pt-BR', 'xx', '', None, 42):
             with self.subTest(bad_locale=bad_locale):
                 self.assertEqual(mod.city_name('beijing', bad_locale), 'Beijing')
                 self.assertEqual(mod.operator_name('beijing', bad_locale), 'Beijing Subway')

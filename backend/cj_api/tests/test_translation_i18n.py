@@ -101,6 +101,7 @@ class TranslationConstantsTest(unittest.TestCase):
             'ru': 'Russian',
             'es': 'Spanish',
             'ko': 'Korean',
+            'de': 'German',
         })
         self.assertEqual(mod.TTS_VERIFIED_LANGUAGES, frozenset({'zh', 'en'}))
         self.assertEqual(mod.TTS_VOICE_BY_LANGUAGE, {'zh': 'Cherry', 'en': 'Cherry'})
@@ -158,7 +159,7 @@ class TranslationSwitchGatingTest(unittest.TestCase):
             self.assertEqual((ctx.exception.status, ctx.exception.code), (400, 'invalid_request'))
 
     def test_all_seven_enabled_accepts_every_distinct_pair_and_rejects_unknown(self):
-        full_env = {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: 'zh,en,fr,ja,ru,es,ko'}
+        full_env = {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: 'zh,en,fr,ja,ru,es,ko,de'}
         with patch.dict(os.environ, full_env, clear=True):
             self.assertEqual(mod.accepted_languages(), mod.ALL_LANGUAGES)
             codes = tuple(mod.ALL_LANGUAGES)
@@ -168,7 +169,7 @@ class TranslationSwitchGatingTest(unittest.TestCase):
                         continue
                     item = mod.TranslationInput.read(_translate_payload(source, target))
                     self.assertEqual((item.source_lang, item.target_lang), (source, target))
-            for bad in ('ar', 'de', 'pt', 'zh-Hant', 'fr-FR'):
+            for bad in ('ar', 'it', 'pt', 'zh-Hant', 'fr-FR'):
                 with self.assertRaises(mod.TranslationError) as ctx:
                     mod.TranslationInput.read(_translate_payload('en', bad))
                 self.assertEqual((ctx.exception.status, ctx.exception.code), (400, 'invalid_request'))
@@ -253,7 +254,7 @@ class TtsSafetyGateTest(unittest.TestCase):
 
 class DashScopeWireLanguagesTest(unittest.TestCase):
     def test_mt_and_asr_use_all_languages_for_all_7_locales(self):
-        for source, target in (('zh', 'fr'), ('ja', 'zh'), ('ru', 'es'), ('ko', 'zh')):
+        for source, target in (('zh', 'fr'), ('ja', 'zh'), ('ru', 'es'), ('ko', 'zh'), ('de', 'zh'), ('zh', 'de')):
             captured = {}
             reply = {
                 'model': TEXT_MODEL,
@@ -282,7 +283,7 @@ class DashScopeWireLanguagesTest(unittest.TestCase):
     def test_provider_rejects_unknown_language_codes(self):
         provider = mod.DashScopeTranslation('fixture-key', connection=_mock_connection({}, {}))
         for model, source, target in (
-            (TEXT_MODEL, 'zh', 'de'),
+            (TEXT_MODEL, 'zh', 'it'),
             (TEXT_MODEL, 'ar', 'zh'),
             (TEXT_MODEL, 'ja', 'ja'),
             (SPEECH_MODEL, 'pt', 'zh'),

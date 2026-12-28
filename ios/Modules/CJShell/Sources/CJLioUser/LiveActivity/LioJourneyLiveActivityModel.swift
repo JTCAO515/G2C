@@ -135,11 +135,11 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
         }
 
         return [
-            // Passport numbers: explicit labels (7 languages, incl. spaced digits and Pass No)
+            // Passport numbers: explicit labels (8 languages, incl. spaced digits, Pass No, Reisepass)
             // or 1-2 letters + optional hyphen + 6-9 ASCII digits (distinct from flight/HSR codes).
             PatternRule(
                 category: .passportNumber,
-                regex: compile(#"(?:\b(?:passport|passeport|pasaporte)\b|\bpass\.|\bpass\s+(?:no\.?|num(?:ber)?|#)|护照(?:号码?|号)?|パスポート|여권|паспорт)\s*(?:no\.?|num(?:ber)?|#|号(?:码)?|番号|번호|номер)?\s*[:：#=\-]?\s*[A-Z0-9](?:[A-Z0-9 \-]{3,}[A-Z0-9])"#)
+                regex: compile(#"(?:\b(?:passport|passeport|pasaporte|reisepass|passnummer)\b|\bpass\.|\bpass\s+(?:no\.?|num(?:ber)?|nr\.?|#)|护照(?:号码?|号)?|パスポート|여권|паспорт)\s*(?:no\.?|num(?:ber)?|nr\.?|#|号(?:码)?|番号|번호|номер)?\s*[:：#=\-]?\s*[A-Z0-9](?:[A-Z0-9 \-]{3,}[A-Z0-9])"#)
             ),
             PatternRule(
                 category: .passportNumber,
@@ -180,12 +180,12 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
             ),
             PatternRule(
                 category: .phoneNumber,
-                regex: compile(#"(?:\b(?:tel|phone|mobile|call)\b|手机|电话|联系电话|携帯|전화|телефон)\s*[:：#=\-]?\s*\+?\(?[0-9][0-9\s().\-]{5,}"#)
+                regex: compile(#"(?:\b(?:tel|phone|mobile|call|telefon|handy|mobil(?:nummer)?|rufnummer)\b|手机|电话|联系电话|携帯|전화|телефон)\s*[:：#=\-]?\s*\+?\(?[0-9][0-9\s().\-]{5,}"#)
             ),
             // Hotel room / suite / apartment / unit numbers (7 languages + numero sign + floor+room + #room).
             PatternRule(
                 category: .hotelRoom,
-                regex: compile(#"(?:\b(?:room|rm|suite|ste|apt|apartment|unit|chambre|habitaci[oó]n|hab|cuarto)\b|房间(?:号(?:码)?)?|房号|客室(?:番号)?|号室|객실\s*(?:번호)?|호실|комната|номер)\s*(?:no\.?|num(?:ber)?|#|号(?:码)?|番号|번호|номер)?\s*(?:为|是)?\s*[:：#.=\-]?\s*[A-Z]?-?[0-9]{1,5}(?:-[0-9]{1,4})?[A-Z]?"#)
+                regex: compile(#"(?:\b(?:room|rm|suite|ste|apt|apartment|unit|chambre|habitaci[oó]n|hab|cuarto|zimmer(?:nummer|nr\.?)?)\b|房间(?:号(?:码)?)?|房号|客室(?:番号)?|号室|객실\s*(?:번호)?|호실|комната|номер)\s*(?:no\.?|num(?:ber)?|nr\.?|#|号(?:码)?|番号|번호|номер)?\s*(?:为|是)?\s*[:：#.=\-]?\s*[A-Z]?-?[0-9]{1,5}(?:-[0-9]{1,4})?[A-Z]?"#)
             ),
             PatternRule(
                 category: .hotelRoom,
@@ -193,7 +193,7 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
             ),
             PatternRule(
                 category: .hotelRoom,
-                regex: compile(#"(?<![0-9])[0-9]{3,5}\s*(?:房(?:间)?|室|号(?:房|室)?|호실?|\b(?:room|rm)\b)"#)
+                regex: compile(#"(?<![0-9])[0-9]{3,5}\s*(?:房(?:间)?|室|号(?:房|室)?|호실?|\b(?:room|rm|zimmer)\b)"#)
             ),
             // Chinese floor+room (e.g. `12楼805`, `8楼1203`) and standalone hash room (`#1208`, `#805A`).
             PatternRule(
@@ -219,20 +219,20 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
             ),
             PatternRule(
                 category: .confirmationCode,
-                regex: compile(#"(?:\b(?:booking|reservation|res|order|ref(?:erence)?|ticket|locator|voucher|record|r[eé]servation|confirmaci[oó]n)\b\.?|бронирование|подтверждение)(?:\s+(?:number|num|no\.?|code|ref(?:erence)?|id|#)|[:：#=]|(?:\s+#))\s*[:：#.=\-]?\s*[A-Z0-9\-]{4,}"#)
+                regex: compile(#"(?:\b(?:booking|reservation|res|order|ref(?:erence)?|ticket|locator|voucher|record|r[eé]servation|confirmaci[oó]n|buchung(?:snummer|scode|snr\.?)?|reservierung(?:snummer|scode|snr\.?)?|best[äa]tigung(?:scode|snummer|snr\.?)?)\b\.?|бронирование|подтверждение)(?:\s+(?:number|num|no\.?|nr\.?|code|ref(?:erence)?|id|#)|[:：#=]|(?:\s+#))\s*[:：#.=\-]?\s*[A-Z0-9\-]{4,}"#)
             ),
             PatternRule(
                 category: .confirmationCode,
-                regex: compile(#"(?:\b(?:booking|reservation|res|order|ref(?:erence)?|ticket|locator|voucher|record|r[eé]servation|confirmaci[oó]n)\b\.?|бронирование|подтверждение)\s+(?=[A-Z0-9\-]*[0-9])[A-Z0-9\-]{4,}"#)
+                regex: compile(#"(?:\b(?:booking|reservation|res|order|ref(?:erence)?|ticket|locator|voucher|record|r[eé]servation|confirmaci[oó]n|buchung(?:snummer|scode|snr\.?)?|reservierung(?:snummer|scode|snr\.?)?|best[äa]tigung(?:scode|snummer|snr\.?)?)\b\.?|бронирование|подтверждение)\s+(?=[A-Z0-9\-]*[0-9])[A-Z0-9\-]{4,}"#)
             ),
             // Labeled full name / passenger / guest / booker fields (aligned with R12).
             PatternRule(
                 category: .personNameLabel,
-                regex: compile(#"(?:\b(?:guest|passenger|pax|traveler|traveller|holder|full\s*name|legal\s*name|name)\b|旅客姓名|真实姓名|姓名|旅客|乘客|入住人|住客|预订人|氏名|성명|пассажир|гость|hu[eé]sped|passager)\s*[:：=\-]\s*\S*"#)
+                regex: compile(#"(?:\b(?:guest|passenger|pax|traveler|traveller|holder|full\s*name|legal\s*name|name)\b|旅客姓名|真实姓名|姓名|旅客|乘客|入住人|住客|预订人|氏名|성명|пассажир|гость|hu[eé]sped|passager|gast|passagier|reisender?)\s*[:：=\-]\s*\S*"#)
             ),
             PatternRule(
                 category: .personNameLabel,
-                regex: compile(#"(?:\b(?:guest|passenger|pax|traveler|traveller|full\s*name|legal\s*name)\b|旅客姓名|真实姓名|姓名|旅客|乘客|入住人|住客|预订人|氏名|성명|пассажир|гость|hu[eé]sped|passager)\s+\S+"#)
+                regex: compile(#"(?:\b(?:guest|passenger|pax|traveler|traveller|full\s*name|legal\s*name)\b|旅客姓名|真实姓名|姓名|旅客|乘客|入住人|住客|预订人|氏名|성명|пассажир|гость|hu[eé]sped|passager|gast|passagier|reisender?)\s+\S+"#)
             ),
             // Email addresses.
             PatternRule(
@@ -242,12 +242,12 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
             // Personal allergy / medical disclosures must never appear on the Lock Screen (aligned with R12).
             PatternRule(
                 category: .allergyOrMedical,
-                regex: compile(#"\b(?:allerg(?:y|ic|ies)|anaphyla\w*|peanuts?|tree\s*nuts?|shellfish|gluten|lactose|co?eliac|epipen|diabet(?:es|ic)|insulin|asthma|penicillin|heart\s*disease|cardiac|blood\s*type|medication|prescription|medical)\b|过敏|食物禁忌|花生|海鲜过敏|麸质|乳糖|糖尿病|哮喘|青霉素|心脏病|胰岛素|急救药|病史|血型|用药|allergie|アレルギー|알레르기|аллерги[яиюей]|alergia"#)
+                regex: compile(#"\b(?:allerg(?:y|ic|ies|ie|ien|isch)|anaphyla\w*|peanuts?|tree\s*nuts?|shellfish|gluten|lactose|laktose|co?eliac|z[öo]liakie|epipen|diabet(?:es|ic)|insulin|asthma|penicillin|heart\s*disease|cardiac|blood\s*type|blutgruppe|medication|medikament\w*|prescription|rezept|medical|erdn[üu]ss\w*|erdnuess\w*|schalentiere?\w*|meeresfr[üu]chte?\w*|meeresfruechte?\w*|nussallergie|sesamallergie)\b|过敏|食物禁忌|花生|海鲜过敏|麸质|乳糖|糖尿病|哮喘|青霉素|心脏病|胰岛素|急救药|病史|血型|用药|allergie|アレルギー|알레르기|аллерги[яиюей]|alergia"#)
             ),
             // Private / personal notes & remarks must never leak onto Lock Screen or spoken audio (aligned with R12).
             PatternRule(
                 category: .privateNote,
-                regex: compile(#"(?:\b(?:(?:personal|private)\s+notes?|notes?|remarks?|secret)\b|私密备注|私人备注|备注)\s*[:：]|私密备注|私人备注"#)
+                regex: compile(#"(?:\b(?:(?:personal|private)\s+notes?|notes?|remarks?|secret|(?:pers[öo]nliche|private)\s+notiz(?:en)?|notiz(?:en)?)\b|私密备注|私人备注|备注)\s*[:：]|私密备注|私人备注"#)
             )
         ]
     }()
@@ -853,9 +853,9 @@ public nonisolated struct LioJourneyActivityAttributes: ActivityAttributes, Send
 }
 #endif
 
-// MARK: - 7-Language Copy & VoiceOver Accessibility Summaries
+// MARK: - 8-Language Copy & VoiceOver Accessibility Summaries
 
-/// Complete 7-language copy (`en`, `zh-Hans`, `fr-FR`, `ja-JP`, `ru-RU`, `es`, `ko-KR`)
+/// Complete 8-language copy (`en`, `zh-Hans`, `fr-FR`, `ja-JP`, `ru-RU`, `es`, `ko-KR`, `de-DE`)
 /// with zero placeholder tokens for Lock Screen, Dynamic Island, and VoiceOver.
 public nonisolated enum LioLiveActivityCopy {
     public static let brandName = "Go2China"
@@ -871,6 +871,7 @@ public nonisolated enum LioLiveActivityCopy {
             case .russian: "Следующая точка"
             case .spanish: "Próxima parada"
             case .korean: "다음 목적지"
+            case .german: "Nächster Stopp"
             }
         case .transitCountdown:
             switch language {
@@ -881,6 +882,7 @@ public nonisolated enum LioLiveActivityCopy {
             case .russian: "До отправления"
             case .spanish: "Cuenta atrás"
             case .korean: "출발 카운트다운"
+            case .german: "Abfahrts-Countdown"
             }
         case .visaStayCountdown:
             switch language {
@@ -891,6 +893,7 @@ public nonisolated enum LioLiveActivityCopy {
             case .russian: "Безвизовый срок"
             case .spanish: "Estancia sin visado"
             case .korean: "무비자 체류 기간"
+            case .german: "Visafreier Aufenthalt"
             }
         case .attractionEntry:
             switch language {
@@ -901,6 +904,7 @@ public nonisolated enum LioLiveActivityCopy {
             case .russian: "Вход на объект"
             case .spanish: "Entrada al recinto"
             case .korean: "공식 입장 카운트다운"
+            case .german: "Einlass-Countdown"
             }
         case .pickupArrival:
             switch language {
@@ -911,6 +915,7 @@ public nonisolated enum LioLiveActivityCopy {
             case .russian: "Встреча в аэропорту"
             case .spanish: "Recogida en aeropuerto"
             case .korean: "공항 픽업 대기"
+            case .german: "Flughafenabholung"
             }
         }
     }
@@ -924,6 +929,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Карта водителю"
         case .spanish: "Mostrar al conductor"
         case .korean: "기사님께 보여주기"
+        case .german: "Fahrerkarte zeigen"
         }
     }
 
@@ -936,6 +942,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Гид по входу"
         case .spanish: "Guía de entrada"
         case .korean: "입장 안내"
+        case .german: "Einlass-Hinweis"
         }
     }
 
@@ -948,6 +955,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Табличка встречи"
         case .spanish: "Cartel de recogida"
         case .korean: "픽업 안내 카드"
+        case .german: "Abholschild"
         }
     }
 
@@ -960,6 +968,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Дальше"
         case .spanish: "Siguiente parada"
         case .korean: "다음 일정"
+        case .german: "Weiter"
         }
     }
 
@@ -972,6 +981,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Озвучить"
         case .spanish: "Hablar en chino"
         case .korean: "중국어 재생"
+        case .german: "Chinesisch abspielen"
         }
     }
 
@@ -1042,6 +1052,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Открыть маршрут"
         case .spanish: "Abrir viaje"
         case .korean: "여정 열기"
+        case .german: "Reise öffnen"
         }
     }
 
@@ -1058,6 +1069,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Осталось \(clamped) дн."
         case .spanish: clamped == 1 ? "Queda 1 día" : "Quedan \(clamped) días"
         case .korean: "\(clamped)일 남음"
+        case .german: clamped == 1 ? "Noch 1 Tag" : "Noch \(clamped) Tage"
         }
     }
 
@@ -1070,6 +1082,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Последний день сегодня"
         case .spanish: "Último día hoy"
         case .korean: "오늘이 마지막 날"
+        case .german: "Heute letzter Tag"
         }
     }
 
@@ -1083,6 +1096,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Просрочено на \(clamped) дн."
         case .spanish: "Excedido \(clamped) d"
         case .korean: "\(clamped)일 초과"
+        case .german: "\(clamped) T. überfällig"
         }
     }
 
@@ -1095,6 +1109,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Проверьте выезд"
         case .spanish: "Revisa la salida"
         case .korean: "출국일 확인 필요"
+        case .german: "Ausreise prüfen"
         }
     }
 
@@ -1107,6 +1122,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "По плану"
         case .spanish: "En curso"
         case .korean: "정상 진행"
+        case .german: "Im Plan"
         }
     }
 
@@ -1119,6 +1135,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Эфир активности отключён на этом iPhone."
         case .spanish: "Las actividades en directo están desactivadas en este iPhone."
         case .korean: "이 iPhone에서 실시간 현황이 꺼져 있습니다."
+        case .german: "Live-Aktivitäten sind auf diesem iPhone deaktiviert."
         }
     }
 
@@ -1131,6 +1148,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Прибытие сегодня"
         case .spanish: "Llegada hoy"
         case .korean: "오늘 도착"
+        case .german: "Ankunft heute"
         }
     }
 
@@ -1143,6 +1161,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Вылет сегодня"
         case .spanish: "Salida hoy"
         case .korean: "오늘 출국"
+        case .german: "Abreise heute"
         }
     }
 
@@ -1155,6 +1174,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Вылет завтра"
         case .spanish: "Salida mañana"
         case .korean: "내일 출발"
+        case .german: "Abreise morgen"
         }
     }
 
@@ -1167,6 +1187,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Межгород сегодня"
         case .spanish: "Trayecto interurbano hoy"
         case .korean: "오늘 도시간 이동"
+        case .german: "Fernfahrt heute"
         }
     }
 
@@ -1179,6 +1200,7 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Сегодня"
         case .spanish: "Hoy"
         case .korean: "오늘"
+        case .german: "Heute"
         }
     }
 

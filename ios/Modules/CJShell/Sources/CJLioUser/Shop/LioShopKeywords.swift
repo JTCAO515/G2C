@@ -117,6 +117,8 @@ enum LioShopKeywords {
             "Copia una frase y busca manualmente en tu aplicación de compras o mapas preferida. Lio nunca abre tiendas externas ni carga anuncios."
         case .korean:
             "검색어를 복사해 자주 쓰는 쇼핑 앱이나 지도 앱에서 직접 검색하세요. Lio는 외부 쇼핑몰을 자동으로 열거나 상품 정보를 불러오지 않습니다."
+        case .german:
+            "Kopiere einen Suchbegriff und suche manuell in deiner bevorzugten Shopping- oder Karten-App. Lio öffnet niemals externe Shops und ruft keine Angebote ab."
         }
     }
 }

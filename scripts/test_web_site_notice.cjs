@@ -31,7 +31,7 @@ test("SITE_NOTICE defaults to null and built pages render no notice markup", asy
   assert.equal(mod.SITE_NOTICE, null);
   assert.equal(mod.getActiveSiteNotice(), null);
 
-  for (const rel of ["index.html", "zh/index.html", "ja/index.html", "ko/index.html", "fr/index.html", "es/index.html", "ru/index.html", "ar/index.html"]) {
+  for (const rel of ["index.html", "zh/index.html", "ja/index.html", "ko/index.html", "fr/index.html", "es/index.html", "ru/index.html", "de/index.html", "ar/index.html"]) {
     const html = fs.readFileSync(path.join(WEB, rel), "utf8");
     assert.ok(!html.includes("data-site-notice-id"), `${rel} should not render notice while SITE_NOTICE is null`);
     assert.ok(!html.includes("site-notice--warning"), `${rel} should not include warning banner styles while empty`);
@@ -95,7 +95,7 @@ test("resolveSiteNoticeCopy picks Chinese for zh and falls back to English for a
     body: VALID_NOTICE.body_zh,
     lang: "zh-CN",
   });
-  for (const locale of ["en", "ja", "ko", "fr", "es", "ru", "ar"]) {
+  for (const locale of ["en", "ja", "ko", "fr", "es", "ru", "de", "ar"]) {
     assert.deepEqual(resolveSiteNoticeCopy(VALID_NOTICE, locale), {
       title: VALID_NOTICE.title_en,
       body: VALID_NOTICE.body_en,

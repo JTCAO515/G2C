@@ -4,33 +4,35 @@ import Foundation
 import Observation
 import SwiftUI
 
-/// Seven-language display copy for the Chinese Cards wallet (formerly "My Cards").
+/// Eight-language display copy for the Chinese Cards wallet (formerly "My Cards").
 /// Keeps storage keys, routes, and accessibility identifiers unchanged for backward compatibility.
 enum LioMyCardsCopy {
-    static let titleCopy = LioMeText(
-        "Chinese Cards", "中文出示卡",
-        fr: "Cartes en chinois",
-        ja: "提示用中国語カード",
-        ru: "Карточки на китайском",
-        es: "Tarjetas en chino",
-        ko: "중국어 제시 카드"
-    )
-
-    static let subtitleCopy = LioMeText(
-        "Hotel address, allergies & phrases", "酒店地址、过敏与常用语",
-        fr: "Adresse d’hôtel, allergies et phrases",
-        ja: "ホテル住所・アレルギー・定型フレーズ",
-        ru: "Адрес отеля, аллергии и фразы",
-        es: "Dirección del hotel, alergias y frases",
-        ko: "호텔 주소, 알레르기 및 자주 쓰는 표현"
-    )
-
     static func title(_ language: LioLanguage) -> String {
-        titleCopy.value(language)
+        LioShowCardI18n.text(
+            language,
+            en: "Chinese Cards",
+            zh: "中文出示卡",
+            fr: "Cartes en chinois",
+            ja: "提示用中国語カード",
+            ru: "Карточки на китайском",
+            es: "Tarjetas en chino",
+            ko: "중국어 제시 카드",
+            de: "Chinesische Karten"
+        )
     }
 
     static func subtitle(_ language: LioLanguage) -> String {
-        subtitleCopy.value(language)
+        LioShowCardI18n.text(
+            language,
+            en: "Hotel address, allergies & phrases",
+            zh: "酒店地址、过敏与常用语",
+            fr: "Adresse d’hôtel, allergies et phrases",
+            ja: "ホテル住所・アレルギー・定型フレーズ",
+            ru: "Адрес отеля, аллергии и фразы",
+            es: "Dirección del hotel, alergias y frases",
+            ko: "호텔 주소, 알레르기 및 자주 쓰는 표현",
+            de: "Hoteladresse, Allergien & Sätze"
+        )
     }
 }
 
@@ -62,13 +64,20 @@ enum LioMyCardFoodAvoidance: String, CaseIterable, Codable, Identifiable, Sendab
 
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .halal: language.text("Halal", "清真")
-        case .vegetarian: language.text("Vegetarian", "素食")
-        case .noPork: language.text("No pork", "不吃猪肉")
-        case .noBeef: language.text("No beef", "不吃牛肉")
-        case .noAlcohol: language.text("No alcohol", "不含酒")
-        case .noSpicy: language.text("No spicy food", "不吃辣")
-        case .noCoriander: language.text("No coriander", "不吃香菜")
+        case .halal:
+            LioShowCardI18n.text(language, en: "Halal", zh: "清真", fr: "Halal", ja: "ハラール", ru: "Халяль", es: "Halal", ko: "할랄", de: "Halal")
+        case .vegetarian:
+            LioShowCardI18n.text(language, en: "Vegetarian", zh: "素食", fr: "Végétarien", ja: "ベジタリアン", ru: "Вегетарианское", es: "Vegetariano", ko: "채식", de: "Vegetarisch")
+        case .noPork:
+            LioShowCardI18n.text(language, en: "No pork", zh: "不吃猪肉", fr: "Sans porc", ja: "豚肉なし", ru: "Без свинины", es: "Sin cerdo", ko: "돼지고기 제외", de: "Kein Schweinefleisch")
+        case .noBeef:
+            LioShowCardI18n.text(language, en: "No beef", zh: "不吃牛肉", fr: "Sans bœuf", ja: "牛肉なし", ru: "Без говядины", es: "Sin ternera", ko: "소고기 제외", de: "Kein Rindfleisch")
+        case .noAlcohol:
+            LioShowCardI18n.text(language, en: "No alcohol", zh: "不含酒", fr: "Sans alcool", ja: "アルコールなし", ru: "Без алкоголя", es: "Sin alcohol", ko: "술 제외", de: "Kein Alkohol")
+        case .noSpicy:
+            LioShowCardI18n.text(language, en: "No spicy food", zh: "不吃辣", fr: "Sans piment", ja: "辛いものなし", ru: "Не острое", es: "Sin picante", ko: "매운 음식 제외", de: "Nicht scharf")
+        case .noCoriander:
+            LioShowCardI18n.text(language, en: "No coriander", zh: "不吃香菜", fr: "Sans coriandre", ja: "パクチーなし", ru: "Без кинзы", es: "Sin cilantro", ko: "고수 제외", de: "Kein Koriander")
         }
     }
 
@@ -228,20 +237,64 @@ struct LioMyAllergyCard: Codable, Equatable, Identifiable, Sendable {
         self = validated
     }
 
+    static func safetyNote(_ language: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            language,
+            en: safetyNoteEN,
+            zh: safetyNoteZH,
+            fr: "Veuillez confirmer directement les ingrédients et la préparation avec le personnel. Cette carte ne garantit pas la sécurité alimentaire.",
+            ja: "食材や調理方法はご自身で直接店員にご確認ください。本カードは食品の安全を保証するものではありません。",
+            ru: "Пожалуйста, уточняйте состав и способ приготовления напрямую у персонала. Эта карточка не гарантирует безопасность пищи.",
+            es: "Confirma directamente los ingredientes y la preparación con el personal. Esta tarjeta no garantiza la seguridad alimentaria.",
+            ko: "재료와 조리 방법은 직원에게 직접 확인해 주세요. 이 카드는 식품 안전을 보장하지 않아요.",
+            de: "Bitte prüfe Zutaten und Zubereitung direkt mit dem Personal. Diese Karte garantiert keine Lebensmittelsicherheit."
+        )
+    }
+
     func displayTitle(_ language: LioLanguage) -> String {
         if !label.isEmpty { return label }
         if !allergens.isEmpty && !avoidances.isEmpty {
-            return language.text("Allergies & food limits", "过敏与忌口")
+            return LioShowCardI18n.text(
+                language,
+                en: "Allergies & food limits",
+                zh: "过敏与忌口",
+                fr: "Allergies et restrictions",
+                ja: "アレルギー・食事制限",
+                ru: "Аллергии и ограничения",
+                es: "Alergias y restricciones",
+                ko: "알레르기 및 식단 제한",
+                de: "Allergien & Einschränkungen"
+            )
         }
         if !allergens.isEmpty {
-            return language.text("Food allergies", "食物过敏")
+            return LioShowCardI18n.text(
+                language,
+                en: "Food allergies",
+                zh: "食物过敏",
+                fr: "Allergies alimentaires",
+                ja: "食物アレルギー",
+                ru: "Пищевая аллергия",
+                es: "Alergias alimentarias",
+                ko: "음식 알레르기",
+                de: "Lebensmittelallergien"
+            )
         }
-        return language.text("Food preferences", "饮食忌口")
+        return LioShowCardI18n.text(
+            language,
+            en: "Food preferences",
+            zh: "饮食忌口",
+            fr: "Préférences alimentaires",
+            ja: "食事の配慮",
+            ru: "Пищевые ограничения",
+            es: "Preferencias alimentarias",
+            ko: "식단 제한",
+            de: "Essenswünsche"
+        )
     }
 
     func summary(_ language: LioLanguage) -> String {
-        let sep = language == .chinese ? "、" : ", "
-        let parts = allergens.map { language == .chinese ? $0.chinese : $0.english }
+        let sep = language == .chinese ? "、" : (language == .japanese ? "・" : ", ")
+        let parts = allergens.map { $0.title(language) }
             + avoidances.map { $0.title(language) }
         return parts.joined(separator: sep)
     }
@@ -856,7 +909,26 @@ extension EnvironmentValues {
     /// Count-only summary for the Me home entry row; never exposes card contents.
     static func badgeText(count: Int, available: Bool, language: LioLanguage) -> String? {
         guard available else { return nil }
-        return language.text(count == 1 ? "1 card" : "\(count) cards", "\(count) 张")
+        let n = LioLocalizedFormat.integer(count, language: language)
+        let frCards = LioPluralCategory.integer(count, for: .french) == .one ? "\(n) carte" : "\(n) cartes"
+        let ruCards: String = switch LioPluralCategory.integer(count, for: .russian) {
+        case .one: "\(n) карточка"
+        case .few: "\(n) карточки"
+        case .zero, .two, .many, .other: "\(n) карточек"
+        }
+        let esCards = LioPluralCategory.integer(count, for: .spanish) == .one ? "\(n) tarjeta" : "\(n) tarjetas"
+        let deCards = LioPluralCategory.integer(count, for: .german) == .one ? "\(n) Karte" : "\(n) Karten"
+        return LioShowCardI18n.text(
+            language,
+            en: count == 1 ? "1 card" : "\(count) cards",
+            zh: "\(count) 张",
+            fr: frCards,
+            ja: "\(n)枚",
+            ru: ruCards,
+            es: esCards,
+            ko: "\(n)장",
+            de: deCards
+        )
     }
 
     func bind(sources: LioMyCardsSources?) {

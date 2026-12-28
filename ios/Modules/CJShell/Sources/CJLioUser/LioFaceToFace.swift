@@ -95,6 +95,7 @@ enum LioFaceToFaceCopy {
         case .russian: "Лицом к лицу"
         case .spanish: "Cara a cara"
         case .korean: "대면 번역"
+        case .german: "Gespräch"
         }
     }
 
@@ -107,6 +108,7 @@ enum LioFaceToFaceCopy {
         case .russian: "Говорите по очереди на своём языке"
         case .spanish: "Hablen por turnos; cada uno escucha su idioma"
         case .korean: "번갈아 말하고 각자의 언어로 들으세요"
+        case .german: "Abwechselnd sprechen – jeder hört seine eigene Sprache"
         }
     }
 
@@ -121,6 +123,7 @@ enum LioFaceToFaceCopy {
         case .russian: "Удерживайте, чтобы говорить \(name)"
         case .spanish: "Mantén presionado para hablar \(name)"
         case .korean: "길게 눌러 \(name)로 말하기"
+        case .german: "Halten, um \(name) zu sprechen"
         }
     }
 
@@ -144,6 +147,7 @@ enum LioFaceToFaceCopy {
         case .russian: "Удерживайте кнопку и говорите \(name). Здесь появится перевод слов собеседника."
         case .spanish: "Mantén presionado el botón y habla \(name). Lo que diga la otra persona aparecerá aquí."
         case .korean: "버튼을 길게 누르고 \(name)로 말하세요. 상대방의 말이 여기에 표시됩니다."
+        case .german: "Halte die Taste gedrückt und sprich \(name). Was dein Gegenüber sagt, erscheint hier."
         }
     }
 
@@ -164,6 +168,7 @@ enum LioFaceToFaceCopy {
         case .russian: "Удерживайте кнопку и говорите. Здесь появится перевод слов собеседника."
         case .spanish: "Mantén presionado el botón y habla. Lo que diga la otra persona aparecerá aquí."
         case .korean: "버튼을 길게 누르고 말하세요. 상대방의 말이 여기에 표시됩니다."
+        case .german: "Halte die Taste gedrückt und sprich. Was dein Gegenüber sagt, erscheint hier."
         }
     }
 
@@ -176,6 +181,7 @@ enum LioFaceToFaceCopy {
         case .russian: "В одну сторону"
         case .spanish: "Misma dirección"
         case .korean: "같은 방향"
+        case .german: "Gleiche Richtung"
         }
     }
 
@@ -188,6 +194,7 @@ enum LioFaceToFaceCopy {
         case .russian: "Лицом к лицу"
         case .spanish: "Frente a frente"
         case .korean: "마주 보기"
+        case .german: "Gegenüber"
         }
     }
 
@@ -200,6 +207,7 @@ enum LioFaceToFaceCopy {
         case .russian: "Озвучивание включено"
         case .spanish: "Lectura en voz alta activada"
         case .korean: "읽어주기 켜짐"
+        case .german: "Vorlesen ist ein"
         }
     }
 
@@ -212,6 +220,7 @@ enum LioFaceToFaceCopy {
         case .russian: "Озвучивание выключено"
         case .spanish: "Lectura en voz alta desactivada"
         case .korean: "읽어주기 꺼짐"
+        case .german: "Vorlesen ist aus"
         }
     }
 
@@ -224,6 +233,7 @@ enum LioFaceToFaceCopy {
         case .russian: "История диалога"
         case .spanish: "Transcripción"
         case .korean: "대화 기록"
+        case .german: "Gesprächsverlauf"
         }
     }
 
@@ -236,6 +246,7 @@ enum LioFaceToFaceCopy {
         case .russian: "Введите сообщение"
         case .spanish: "Escribe tu mensaje"
         case .korean: "메시지를 입력하세요"
+        case .german: "Nachricht eingeben"
         }
     }
 
@@ -248,6 +259,7 @@ enum LioFaceToFaceCopy {
         case .russian: "Отмена"
         case .spanish: "Cancelar"
         case .korean: "취소"
+        case .german: "Abbrechen"
         }
     }
 
@@ -260,6 +272,7 @@ enum LioFaceToFaceCopy {
         case .russian: "Поменять языки местами"
         case .spanish: "Intercambiar idiomas"
         case .korean: "언어 바꾸기"
+        case .german: "Sprachen tauschen"
         }
     }
 
@@ -272,6 +285,7 @@ enum LioFaceToFaceCopy {
         case .russian: "Ввести текстом"
         case .spanish: "Escribir en su lugar"
         case .korean: "직접 입력"
+        case .german: "Stattdessen tippen"
         }
     }
 
@@ -284,6 +298,7 @@ enum LioFaceToFaceCopy {
         case .russian: "Диалог пока пуст."
         case .spanish: "Aún no hay conversación."
         case .korean: "아직 대화가 없습니다."
+        case .german: "Noch nichts gesprochen."
         }
     }
 
@@ -296,6 +311,7 @@ enum LioFaceToFaceCopy {
         case .russian: "Вы"
         case .spanish: "Tú"
         case .korean: "나"
+        case .german: "Du"
         }
     }
 
@@ -308,6 +324,7 @@ enum LioFaceToFaceCopy {
         case .russian: "Собеседник"
         case .spanish: "Otra persona"
         case .korean: "상대방"
+        case .german: "Gegenüber"
         }
     }
 
@@ -320,6 +337,7 @@ enum LioFaceToFaceCopy {
         case .russian: "Очистить"
         case .spanish: "Borrar"
         case .korean: "지우기"
+        case .german: "Leeren"
         }
     }
 

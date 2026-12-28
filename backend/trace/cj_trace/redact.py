@@ -16,10 +16,10 @@ Rules (version VERSION; changing a rule bumps it so stored rows say which rules 
    (longer runs: each space-separated number on its own, else [number]), except calendar dates (2026-12-09,
    20261209) and year/hour ranges (2025-2026, 0900-1730).
 4. Sensitive sentences. A sentence (ended by '. ', ; ! ? newline or their full-width forms) that names a health
-   matter (allergy, illness, medication, pregnancy, disability ...) in zh/en/fr/ja/ru/es/ko becomes [health]. This
+   matter (allergy, illness, medication, pregnancy, disability ...) in zh/en/fr/ja/ru/es/ko/de becomes [health]. This
    is deliberately broad: public facts such as "wheelchair accessible" or "free for pregnant women" are masked
    too. A sentence in which someone says what they believe ("I am Muslim", "我们是穆斯林") or keeps a religious
-   diet ("only eat halal", "keep kosher") in zh/en/fr/ja/ru/es/ko becomes [religion]; places such as the Muslim
+   diet ("only eat halal", "keep kosher") in zh/en/fr/ja/ru/es/ko/de becomes [religion]; places such as the Muslim
    Quarter, a mosque or a cathedral are kept. Whole sentences go, not just the word, so a list such as "peanuts,
    shellfish" after "allergic to" does not survive.
 
@@ -80,7 +80,7 @@ _RELIGION = re.compile(
     r"|only\s{1,2}eat\s{1,2}halal|halal\s{1,2}only|(?:i|we)\s{1,2}(?:only\s{1,2})?eat\s{1,2}halal|keep\s{1,2}kosher"
     r'|eat\s{1,2}kosher|kosher\s{1,2}only|fasting\s{1,2}for\s{1,2}ramadan|(?:i|we)\s{1,2}(?:am|are)\s{1,2}fasting'
     r'|只吃清真|(?:我|我们)(?:只)?吃清真|斋戒|封斋|把斋')
-# Multi-script normalization and 5-locale (fr/ru/ja/es/ko) health and personal-religion matchers.
+# Multi-script normalization and 6-locale (fr/ru/ja/es/ko/de) health and personal-religion matchers.
 # Kept self-contained so cj_trace never imports cj_api (erasure_service imports cj_trace).
 _FORMAT_CHARS_RE = re.compile(r'[\u00ad\u034f\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\ufe0e\ufe0f\ufeff]')
 _LATIN_EXT_RE = re.compile(r'[\u00c0-\u024f\u1e00-\u1eff\u0300-\u036fœæ]')
@@ -268,6 +268,29 @@ _I18N_HEALTH = {
             re.IGNORECASE,
         ),
     ),
+    'de': (
+        None,
+        re.compile(
+            r'(?<![a-z])(?:allerg(?:ie|ien|isch\w*|en\w*)|anaphyla(?:xie|ktisch\w*)|nesselsucht|hautausschlag|ausschlag'
+            r'|epi[-\s]?pen|epinephrin|adrenalin|autoinjektor\w*|unvertrae?glich\w*|intoleranz\w*|zoe?liakie'
+            r'|gluten\w*|laktose\w*|asthma\w*|inhalator|diabetes|diabetik\w*|insulin|bluthochdruck|blutzucker'
+            r'|herzkrank\w*|herzproblem\w*|herzinfarkt|schlaganfall|herzschrittmacher|krebs|tumor|chemotherapie'
+            r'|epilepsie|krampfanfall|dialyse|niereninsuffizienz|hiv|aids|depression\w*|angststoe?rung\w*'
+            r'|panikattacke\w*|bipolar|schizophrenie|ptbs|anorexie|bulimie|autismus|adhs|demenz|alzheimer'
+            r'|psychisch\w*\s{1,2}erkrank\w*|schwanger\w*|stillzeit|ich\s{1,2}stille|behinder\w*|rollstuhl\w*'
+            r'|krue?cken|gehstock|rollator|blindheit|ich\s{1,2}bin\s{1,2}blind|sehbehindert\w*|gehoe?rlos\w*'
+            r'|schwerhoe?rig\w*|hoe?rgerae?t\w*|prothese|barrierefrei\w*|medikament\w*|arznei\w*|rezeptpflichtig\w*'
+            r'|tabletten|diagnose|chronisch\w*\s{1,2}krank\w*|chirurgisch\w*\s{1,2}operation'
+            r'|(?:nach|vor)\s{1,2}(?:der|einer)\s{1,2}operation|krankenhaus|notaufnahme|migrae?ne|schwindel'
+            r'|hoe?henkrank\w*|reisekrank\w*|klaustrophob\w*|atemnot|keine\s{1,2}luft\s{1,2}bekomm\w*'
+            r'|schwer\s{1,2}atmen|(?:lippen?|mund|gesicht|hals|zunge)\s{1,2}(?:schwillt|schwellen|geschwollen)'
+            r'|(?:ohne|kein\w*|vertrage\s{1,2}kein\w*|esse\s{1,2}kein\w*|darf\s{1,2}kein\w*|meide)\s{1,2}'
+            r'(?:erdnue?ss\w*|nue?ss\w*|mandeln|walnue?ss\w*|haselnue?ss\w*|cashew\w*|schalentiere?\w*'
+            r'|schalenfrue?chte?\w*|meeresfrue?chte?\w*|garnelen|krabben|hummer|muscheln|fisch|eier?|milch\w*'
+            r'|laktose|weizen|gluten|soja|sesam|mango|kiwi))(?![a-z])',
+            re.IGNORECASE,
+        ),
+    ),
 }
 
 # Personal belief or religious diet only (keeps places like Grande Mosquée, quartier musulman, 清真寺, 回民街,
@@ -348,6 +371,25 @@ _I18N_RELIGION = {
             r'|(?:금식|단식)(?:합니다|해요|중)|매주\s{0,2}(?:교회|성당|사찰|모스크)에\s{0,2}가요'
             r'|돼지고기\s{0,2}(?:를|을|는|가)?\s{0,2}(?:안\s{0,2}먹|못\s{0,2}먹|피하|금지|빼|없이)'
             r'|소고기\s{0,2}(?:를|을|는|가)?\s{0,2}(?:안\s{0,2}먹|못\s{0,2}먹|피하|금지))',
+            re.IGNORECASE,
+        ),
+    ),
+    'de': (
+        None,
+        re.compile(
+            r'(?<![a-z])(?:(?:ich\s{1,2}bin|wir\s{1,2}sind|(?:mein\w*|unser\w*)\s{1,2}[a-z]{2,14}\s{1,2}(?:ist|sind))'
+            r'\s{1,2}(?:(?:ein|eine|streng|glae?ubig\w*|praktizierend\w*|sehr)\s{1,2}){0,2}'
+            r'(?:muslim\w*|christ\w*|katholi\w*|evangelisch\w*|protestant\w*|orthodox\w*|jude|jue?din|jue?disch\w*'
+            r'|buddhist\w*|hindu\w*|sikh\w*|taoist\w*|vegetarier\w*|vegetarisch\w*|vegan\w*|pescetar\w*)'
+            r'|(?:ich|wir)\s{1,2}(?:esse|essen)\s{1,2}(?:nur\s{1,2}|ausschliesslich\s{1,2})?(?:halal|koscher)'
+            r'|(?:nur\s{1,2})?(?:halal|koscher)\s{1,2}(?:essen|kost|ernaehrung|ernahrung)'
+            r'|(?:ich|wir)\s{1,2}(?:faste|fasten)\s{1,2}(?:im|fue?r|wae?hrend\s{1,2}(?:des\s{1,2})?)?ramadan'
+            r'|(?:ich|wir)\s{1,2}halte(?:n)?\s{1,2}(?:den\s{1,2})?(?:schabbat|sabbat)'
+            r'|(?:ich|wir)\s{1,2}(?:esse|essen)\s{1,2}kein\w*\s{1,2}(?:schweinefleisch|rindfleisch|fleisch|speck|schinken)'
+            r'|kein\s{1,2}(?:schweinefleisch|rindfleisch|speck|schinken)'
+            r'|ohne\s{1,2}(?:schweinefleisch|rindfleisch|speck|schinken)'
+            r'|gehe\s{1,2}jeden\s{1,2}(?:sonntag|freitag|samstag)\s{1,2}in\s{1,2}die\s{1,2}(?:kirche|moschee|synagoge))'
+            r'(?![a-z])',
             re.IGNORECASE,
         ),
     ),

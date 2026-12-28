@@ -191,7 +191,8 @@ enum LioWishlistCopy {
             ja: "「行きたい」で見る",
             ru: "Открыть «Хочу посетить»",
             es: "Ver en «Quiero ir»",
-            ko: "‘가고 싶은 곳’에서 보기"
+            ko: "‘가고 싶은 곳’에서 보기",
+            de: "In der Wunschliste ansehen"
         )
     }
 }

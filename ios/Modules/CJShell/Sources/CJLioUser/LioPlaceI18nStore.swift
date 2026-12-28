@@ -12,16 +12,17 @@ struct LioPlaceI18nStore: Equatable, Sendable {
     static let maxAliasesPerEntry = 32
     static let empty = LioPlaceI18nStore(sidecars: [:])
 
-    /// The five non-ZH/EN sidecar languages supported by the 7-language architecture.
+    /// The six non-ZH/EN sidecar languages supported by the 8-language architecture.
     enum SidecarLanguage: String, CaseIterable, Equatable, Hashable, Sendable {
         case fr
         case ja
         case ru
         case es
         case ko
+        case de
     }
 
-    /// Canonical 7-language target codes (`zh`, `en`, `fr`, `ja`, `ru`, `es`, `ko`).
+    /// Canonical 8-language target codes (`zh`, `en`, `fr`, `ja`, `ru`, `es`, `ko`, `de`).
     enum CanonicalLanguage: Equatable, Hashable, Sendable {
         case zh
         case en
@@ -87,7 +88,7 @@ struct LioPlaceI18nStore: Equatable, Sendable {
 
     // MARK: - Language Normalization
 
-    /// Normalizes any BCP-47 / locale tag into one of the 7 canonical languages.
+    /// Normalizes any BCP-47 / locale tag into one of the 8 canonical languages.
     /// Unsupported languages (including `zh-Hant` and `ar`) safely fall back to `.en`.
     static func normalizeLanguage(_ raw: String?) -> CanonicalLanguage {
         guard let raw else { return .en }
@@ -122,6 +123,8 @@ struct LioPlaceI18nStore: Equatable, Sendable {
             return .sidecar(.es)
         case "ko":
             return .sidecar(.ko)
+        case "de":
+            return .sidecar(.de)
         default:
             return .en
         }

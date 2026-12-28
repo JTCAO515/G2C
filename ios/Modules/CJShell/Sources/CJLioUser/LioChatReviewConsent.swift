@@ -261,14 +261,14 @@ enum LioChatReviewConsentCopy {
     static func reviewStatus(for l: LioLanguage) -> ReviewStatus {
         switch l {
         case .english, .chinese: .reviewed
-        case .french, .japanese, .russian, .spanish, .korean: .fallbackToEnglish
+        case .french, .japanese, .russian, .spanish, .korean, .german: .fallbackToEnglish
         }
     }
 
     static func isNativeReviewed(_ l: LioLanguage) -> Bool {
         switch l {
         case .english, .chinese: true
-        case .french, .japanese, .russian, .spanish, .korean: false
+        case .french, .japanese, .russian, .spanish, .korean, .german: false
         }
     }
 
@@ -286,6 +286,7 @@ enum LioChatReviewConsentCopy {
         case .russian: "Это уведомление о согласии пока отображается в проверенной английской версии."
         case .spanish: "Este aviso de consentimiento se muestra actualmente en su versión revisada en inglés."
         case .korean: "이 동의 안내문은 현재 검토된 영어 버전으로 표시됩니다."
+        case .german: "Dieser Einwilligungshinweis wird derzeit in der geprüften englischen Fassung angezeigt."
         }
     }
 
@@ -350,6 +351,7 @@ enum LioChatReviewConsentCopy {
         case .russian: "ОК"
         case .spanish: "OK"
         case .korean: "확인"
+        case .german: "OK"
         }
     }
 }

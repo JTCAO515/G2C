@@ -13,7 +13,7 @@ struct LioMetroNearbyPlace: Identifiable, Hashable, Sendable {
     let meters: Int?
     let rating: String?
 
-    func name(in language: LioLanguage) -> String { language == .english ? (nameEN ?? nameZH) : nameZH }
+    func name(in language: LioLanguage) -> String { language == .chinese ? nameZH : (nameEN ?? nameZH) }
 
     /// About 80 metres a minute on foot; never under one minute.
     var walkingMinutes: Int? { meters.map { max(1, Int(($0 + 79) / 80)) } }
@@ -73,7 +73,7 @@ enum LioMetroNearbyWire {
         encoder.outputFormatting = .sortedKeys
         return try encoder.encode(Request(version: version, requestID: requestID.uuidString.lowercased(),
                                           cityID: city, stationID: station, categories: ordered,
-                                          language: language == .english ? "en" : "zh"))
+                                          language: language == .chinese ? "zh" : "en"))
     }
 
     static func read(_ data: Data, city: String, station: String) throws -> [LioMetroNearbyPlace] {

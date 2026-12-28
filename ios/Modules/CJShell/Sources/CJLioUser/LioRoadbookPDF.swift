@@ -88,7 +88,8 @@ enum LioRoadbookPDF {
                 ja: "旅行",
                 ru: "Поездка",
                 es: "Viaje",
-                ko: "여행"
+                ko: "여행",
+                de: "Reise"
             )
         }
         let suffix = LioTripLocaleCopy.pick(
@@ -99,7 +100,8 @@ enum LioRoadbookPDF {
             ja: "-ロードブック.pdf",
             ru: "-маршрут.pdf",
             es: "-guia.pdf",
-            ko: "-로드북.pdf"
+            ko: "-로드북.pdf",
+            de: "-reisehandbuch.pdf"
         )
         return name + suffix
     }
@@ -153,7 +155,8 @@ enum LioRoadbookPDF {
             ja: "旅のロードブック",
             ru: "Путевой маршрут",
             es: "Guía de viaje",
-            ko: "여행 로드북"
+            ko: "여행 로드북",
+            de: "Reisehandbuch"
         ), .accent)
         text.add(roadbook.coverTitle(language), .cover)
         if roadbook.city != nil { text.add(roadbook.itinerary.title, .subheading) }
@@ -172,7 +175,8 @@ enum LioRoadbookPDF {
             ja: "Go2China によりこの端末で作成されました。オフラインで閲覧できます。",
             ru: "Создано на этом телефоне в Go2China. Работает без сети.",
             es: "Generado en este teléfono por Go2China. Funciona sin conexión.",
-            ko: "Go2China에서 이 기기에 생성했으며 오프라인으로 볼 수 있습니다."
+            ko: "Go2China에서 이 기기에 생성했으며 오프라인으로 볼 수 있습니다.",
+            de: "Auf diesem iPhone mit Go2China erstellt. Funktioniert offline."
         ), .caption)
         return text.value
     }
@@ -193,7 +197,8 @@ enum LioRoadbookPDF {
                 ja: "この日の予定はまだありません。",
                 ru: "На этот день пока ничего не запланировано.",
                 es: "Todavía no hay actividades previstas para este día.",
-                ko: "아직 이 날짜의 일정이 없습니다."
+                ko: "아직 이 날짜의 일정이 없습니다.",
+                de: "Für diesen Tag sind noch keine Aktivitäten geplant."
             ), .body)
         }
         for segment in segments {
@@ -214,7 +219,8 @@ enum LioRoadbookPDF {
                         ja: "住所：",
                         ru: "Адрес: ",
                         es: "Dirección: ",
-                        ko: "주소: "
+                        ko: "주소: ",
+                        de: "Adresse: "
                     )
                     text.add(label + address, .body)
                 } else {
@@ -226,7 +232,8 @@ enum LioRoadbookPDF {
                         ja: "候補スポットです。出発前に住所をご確認ください。",
                         ru: "Рекомендуемое место — уточните адрес перед выездом.",
                         es: "Lugar sugerido — comprueba la dirección antes de salir.",
-                        ko: "추천 장소입니다. 출발 전 주소를 다시 확인하세요."
+                        ko: "추천 장소입니다. 출발 전 주소를 다시 확인하세요.",
+                        de: "Vorgeschlagener Ort – prüfe die Adresse vor der Abfahrt."
                     ), .caption)
                 }
                 if let tip = stop.tip, !tip.isEmpty {
@@ -238,7 +245,8 @@ enum LioRoadbookPDF {
                         ja: "メモ：",
                         ru: "Напоминание: ",
                         es: "Recordatorio: ",
-                        ko: "참고: "
+                        ko: "참고: ",
+                        de: "Hinweis: "
                     )
                     let official = LioTripLocaleCopy.pick(
                         language,
@@ -248,7 +256,8 @@ enum LioRoadbookPDF {
                         ja: "（公式情報をご確認ください）",
                         ru: " (проверьте официальные источники)",
                         es: " (consulta fuentes oficiales)",
-                        ko: " (공식 정보 기준)"
+                        ko: " (공식 정보 기준)",
+                        de: " (offizielle Quellen prüfen)"
                     )
                     text.add(prefix + tip + official, .accentBody)
                 }
@@ -257,7 +266,7 @@ enum LioRoadbookPDF {
                     text.add(line, .accentBody)
                 }
                 if let detail = roadbook.details[stop.id] {
-                    let colon = LioTripLocaleCopy.pick(language, en: ": ", zh: "：", fr: " : ", ja: "：", ru: ": ", es: ": ", ko: ": ")
+                    let colon = LioTripLocaleCopy.pick(language, en: ": ", zh: "：", fr: " : ", ja: "：", ru: ": ", es: ": ", ko: ": ", de: ": ")
                     for field in LioRoadbookDetail.Field.allCases {
                         text.add(field.title(language) + colon + detail.field(field, language), .body)
                     }
@@ -270,9 +279,10 @@ enum LioRoadbookPDF {
                             ja: "最寄り地下鉄：",
                             ru: "Метро рядом: ",
                             es: "Metro cercano: ",
-                            ko: "인근 지하철: "
+                            ko: "인근 지하철: ",
+                            de: "U-Bahn in der Nähe: "
                         )
-                        let sep = LioTripLocaleCopy.pick(language, en: "; ", zh: "；", fr: " ; ", ja: "、", ru: "; ", es: "; ", ko: "; ")
+                        let sep = LioTripLocaleCopy.pick(language, en: "; ", zh: "；", fr: " ; ", ja: "、", ru: "; ", es: "; ", ko: "; ", de: "; ")
                         text.add(metroLabel + detail.metro.map { $0.text(language) }.joined(separator: sep), .secondary)
                     }
                     for restaurant in detail.restaurants {
@@ -297,7 +307,8 @@ enum LioRoadbookPDF {
                 ja: "宿泊エリア",
                 ru: "Где остановиться",
                 es: "Dónde alojarse",
-                ko: "숙박 지역"
+                ko: "숙박 지역",
+                de: "Übernachten"
             ), .title)
             if !itinerary.lodgingArea.isEmpty { text.add(itinerary.lodgingArea, .body) }
             for hotel in itinerary.hotels {
@@ -364,7 +375,7 @@ enum LioRoadbookPDF {
             return [bold ? "HiraginoSans-W6" : "HiraginoSans-W3", chinese]
         case .korean:
             return [bold ? "AppleSDGothicNeo-SemiBold" : "AppleSDGothicNeo-Regular", chinese]
-        case .russian, .english, .french, .spanish:
+        case .russian, .english, .french, .spanish, .german:
             return [latin, chinese]
         }
     }
@@ -388,7 +399,7 @@ enum LioRoadbookPDF {
                 [kCTFontCascadeListAttribute: [fallback]] as CFDictionary
             )
             return CTFontCreateWithFontDescriptor(descriptor, size, nil)
-        case .chinese, .russian, .english, .french, .spanish:
+        case .chinese, .russian, .english, .french, .spanish, .german:
             if let uiFont = CTFontCreateUIFontForLanguage(bold ? .emphasizedSystem : .system, size, language.bcp47 as CFString) {
                 return uiFont
             }

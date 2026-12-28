@@ -19,6 +19,7 @@ const HOME_PAGES = [
   { file: "fr/index.html", path: "/fr", htmlLang: "fr", hreflang: "fr", dir: "ltr" },
   { file: "es/index.html", path: "/es", htmlLang: "es", hreflang: "es", dir: "ltr" },
   { file: "ru/index.html", path: "/ru", htmlLang: "ru", hreflang: "ru", dir: "ltr" },
+  { file: "de/index.html", path: "/de", htmlLang: "de", hreflang: "de", dir: "ltr" },
   { file: "ar/index.html", path: "/ar", htmlLang: "ar", hreflang: "ar", dir: "rtl" },
 ];
 
@@ -119,7 +120,7 @@ function assertNoBrokenAnchors(html, fileLabel) {
   assert.equal(depth, 0, `${fileLabel}: unclosed <a> tag(s) remaining (${depth})`);
 }
 
-test("all 8 localized homepages, /methodology and compliance pages have unique title/description, single H1, valid JSON-LD and no broken links", () => {
+test("all 9 localized homepages, /methodology and compliance pages have unique title/description, single H1, valid JSON-LD and no broken links", () => {
   const titles = new Map();
   const descriptions = new Map();
 

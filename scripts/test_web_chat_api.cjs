@@ -369,12 +369,12 @@ test("explicit Lio chat read and send retain its owner check and original reques
       400,
     );
   }
-  for (const loc of ["en", "zh", "fr", "ja", "ru", "es", "ko"]) {
+  for (const loc of ["en", "zh", "fr", "ja", "ru", "es", "ko", "de"]) {
     const localized = JSON.stringify({ ...JSON.parse(raw), message_id: "web-" + loc, locale: loc });
     reply({ version: "LIO-message-receipt.4", message_id: "web-" + loc, conversation_id: cid });
     assert.equal((await request("send", { ...write, value: localized })).statusCode, 200);
   }
-  for (const badLoc of ["de", "ar", "zh-Hant", ""]) {
+  for (const badLoc of ["ar", "zh-Hant", ""]) {
     assert.equal(
       (
         await request("send", {

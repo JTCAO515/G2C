@@ -247,10 +247,21 @@ public enum LioScrollToBottomMetrics {
 
     public static func accessibilityValue(unreadCount: Int, language: LioLanguage) -> String {
         guard unreadCount > 0 else { return "" }
-        if unreadCount == 1 {
-            return language.text("1 new message", "1 条新消息")
+        let ruLabel: String = switch LioPluralCategory.integer(unreadCount, for: .russian) {
+        case .one: "\(unreadCount) новое сообщение"
+        case .few: "\(unreadCount) новых сообщения"
+        case .zero, .two, .many, .other: "\(unreadCount) новых сообщений"
         }
-        return language.text("\(unreadCount) new messages", "\(unreadCount) 条新消息")
+        return language.pick(
+            en: unreadCount == 1 ? "1 new message" : "\(unreadCount) new messages",
+            zh: "\(unreadCount) 条新消息",
+            fr: unreadCount == 1 ? "1 nouveau message" : "\(unreadCount) nouveaux messages",
+            ja: "新着メッセージ \(unreadCount) 件",
+            ru: ruLabel,
+            es: unreadCount == 1 ? "1 mensaje nuevo" : "\(unreadCount) mensajes nuevos",
+            ko: "새 메시지 \(unreadCount)개",
+            de: unreadCount == 1 ? "1 neue Nachricht" : "\(unreadCount) neue Nachrichten"
+        )
     }
 }
 
@@ -314,7 +325,16 @@ struct LioScrollToBottomPill: View {
                     .accessibilityHidden(true)
             }
         }
-        .accessibilityLabel(language.text("Jump to latest", "回到最新"))
+        .accessibilityLabel(language.pick(
+            en: "Jump to latest",
+            zh: "回到最新",
+            fr: "Aller au dernier message",
+            ja: "最新へ移動",
+            ru: "К последнему сообщению",
+            es: "Ir al último mensaje",
+            ko: "최신 메시지로 이동",
+            de: "Zum Neuesten springen"
+        ))
         .accessibilityValue(LioScrollToBottomMetrics.accessibilityValue(unreadCount: unreadCount, language: language))
         .accessibilityIdentifier(accessibilityIdentifier)
         .onAppear { syncPulse(active: pulseActive) }

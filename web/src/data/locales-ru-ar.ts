@@ -25,7 +25,7 @@ export const RU_AR: Record<'ru' | 'ar', LocaleCopy> = {
       badge: 'Привет с открытки',
       textBefore: 'Вы перешли по открытке Go2China (код ',
       textAfter: '). Оставьте заявку на ранний доступ ниже. Эта ссылка не даёт права входа.',
-      cta: 'Get Early Access',
+      cta: 'Получить ранний доступ',
     },
     hero: {
       eyebrow: 'Бета iOS · Веб-компаньон',
@@ -254,7 +254,7 @@ export const RU_AR: Record<'ru' | 'ar', LocaleCopy> = {
       badge: 'أهلًا بك',
       textBefore: 'وصلت عبر بطاقة Go2China البريدية (الرمز ',
       textAfter: '). قدّم طلب الوصول المبكر أدناه للانضمام إلى تجربة iOS. هذا الرابط لا يمنح صلاحية تسجيل الدخول.',
-      cta: 'Get Early Access',
+      cta: 'احصل على وصول مبكر',
     },
     hero: {
       eyebrow: 'نسخة iOS التجريبية · رفيق الويب',

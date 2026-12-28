@@ -10,7 +10,7 @@ const { test } = require("node:test");
 
 const ROOT = path.join(__dirname, "..");
 const WEB = path.join(ROOT, "web");
-const EXPECTED_LANGS = ["ar", "en", "es", "fr", "ja", "ko", "ru", "zh"];
+const EXPECTED_LANGS = ["ar", "de", "en", "es", "fr", "ja", "ko", "ru", "zh"];
 
 function loadG2C() {
   const w = {};
@@ -61,7 +61,7 @@ function extractIds(html) {
   return [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
 }
 
-test("web/i18n.js exposes all 8 languages with 100% key and shape parity", () => {
+test("web/i18n.js exposes all 9 languages with 100% key and shape parity", () => {
   const { T } = loadG2C();
   assert.deepEqual(Object.keys(T).sort(), EXPECTED_LANGS);
   const enShape = shapeOf(T.en);
@@ -98,7 +98,7 @@ test("web/i18n.js ja/ko have no leaked backend terminology", () => {
   }
 });
 
-test("web/i18n.js PLACES covers all 8 languages for every place", () => {
+test("web/i18n.js PLACES covers all 9 languages for every place", () => {
   const { PLACES } = loadG2C();
   assert.ok(PLACES.length >= 35);
   for (const place of PLACES) {
@@ -109,7 +109,7 @@ test("web/i18n.js PLACES covers all 8 languages for every place", () => {
   }
 });
 
-test("index.html and privacy.html have 8-language selectors with lang attributes and no duplicate ids", () => {
+test("index.html and privacy.html have 9-language selectors with lang attributes and no duplicate ids", () => {
   for (const file of ["index.html", "privacy.html"]) {
     const html = fs.readFileSync(path.join(WEB, file), "utf8");
     const ids = extractIds(html);
@@ -121,6 +121,7 @@ test("index.html and privacy.html have 8-language selectors with lang attributes
       assert.ok(opt.lang.length > 0, `${file} option ${opt.value} missing lang attribute`);
     }
     assert.equal(options.find((o) => o.value === "ar").lang, "ar");
+    assert.equal(options.find((o) => o.value === "de").lang, "de");
     assert.equal(options.find((o) => o.value === "ja").lang, "ja");
     assert.equal(options.find((o) => o.value === "ko").lang, "ko");
     assert.equal(options.find((o) => o.value === "zh").lang, "zh-CN");

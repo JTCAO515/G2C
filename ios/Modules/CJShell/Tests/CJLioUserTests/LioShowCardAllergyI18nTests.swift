@@ -6,7 +6,7 @@ import Testing
 /// Catalog Cards (including `shopAssist` & multi-script `spokenLocale`), Business Cards,
 /// and Speech Plan BCP-47 mapping.
 struct LioShowCardAllergyI18nTests {
-    private let newLanguages: [LioLanguage] = [.french, .japanese, .russian, .spanish, .korean]
+    private let newLanguages: [LioLanguage] = [.french, .japanese, .russian, .spanish, .korean, .german]
 
     private func filledInput() -> LioShowCardInput {
         var input = LioShowCardInput(
@@ -61,7 +61,7 @@ struct LioShowCardAllergyI18nTests {
             for scene in LioShowCardScene.allCases {
                 let title = scene.title(language)
                 #expect(!title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                if newLanguages.contains(language), !(scene == .restaurant && language == .french) {
+                if newLanguages.contains(language), !(scene == .restaurant && (language == .french || language == .german)) {
                     #expect(title != scene.title(.english) && title != scene.title(.chinese), "\(scene) \(language)")
                 }
             }

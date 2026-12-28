@@ -31,6 +31,7 @@ enum LioLocalTranslationFailure: Error, Equatable, Sendable {
             case .russian: "Офлайн-перевод работает на iOS 26 и выше. Подключитесь к сети для перевода."
             case .spanish: "La traducción sin conexión funciona en iOS 26 o posterior. Conéctate para traducir."
             case .korean: "오프라인 번역은 iOS 26 이상에서 사용할 수 있습니다. 번역하려면 인터넷에 연결하세요."
+            case .german: "Offline-Übersetzung funktioniert ab iOS 26. Verbinde dich zum Übersetzen mit dem Internet."
             }
         case .languageNotInstalled:
             if let source, let target {
@@ -44,6 +45,7 @@ enum LioLocalTranslationFailure: Error, Equatable, Sendable {
                 case .russian: "Для офлайн-перевода сначала скачайте языковые пакеты (\(first) и \(second)): Настройки > Приложения > Перевод > Загруженные языки. Затем повторите."
                 case .spanish: "Para traducir sin conexión, descarga primero \(first) y \(second): Ajustes > Apps > Traducir > Idiomas descargados. Luego intenta de nuevo."
                 case .korean: "오프라인 번역을 사용하려면 먼저 \(first) 및 \(second) 언어를 다운로드하세요: 설정 > 앱 > 번역 > 다운로드된 언어."
+                case .german: "Für die Offline-Übersetzung lade zuerst \(first) und \(second) herunter: Einstellungen > Apps > Übersetzen > Geladene Sprachen. Versuche es dann erneut."
                 }
             }
             return switch language {
@@ -54,6 +56,7 @@ enum LioLocalTranslationFailure: Error, Equatable, Sendable {
             case .russian: "Для офлайн-перевода сначала скачайте китайский и русский языки: Настройки > Приложения > Перевод > Загруженные языки. Затем повторите."
             case .spanish: "Para traducir sin conexión, descarga primero chino y español: Ajustes > Apps > Traducir > Idiomas descargados. Luego intenta de nuevo."
             case .korean: "오프라인 번역을 사용하려면 먼저 중국어와 한국어를 다운로드하세요: 설정 > 앱 > 번역 > 다운로드된 언어."
+            case .german: "Für die Offline-Übersetzung lade zuerst Chinesisch und Deutsch herunter: Einstellungen > Apps > Übersetzen > Geladene Sprachen. Versuche es dann erneut."
             }
         case .voiceNeedsConnection:
             return switch language {
@@ -64,6 +67,7 @@ enum LioLocalTranslationFailure: Error, Equatable, Sendable {
             case .russian: "Голосовой перевод работает только с интернетом. Введите текст или сфотографируйте."
             case .spanish: "La traducción por voz solo funciona con conexión. Escribe o toma una foto."
             case .korean: "음성 번역은 인터넷 연결이 필요합니다. 대신 입력하거나 사진으로 번역하세요."
+            case .german: "Sprachübersetzung funktioniert nur mit Internetverbindung. Tippe stattdessen oder mach ein Foto."
             }
         case .noText:
             return LioEmptyTranslationMedia.photo.recoveryText(language)
@@ -76,6 +80,7 @@ enum LioLocalTranslationFailure: Error, Equatable, Sendable {
             case .russian: "Офлайн-перевод не удался. Попробуйте снова или подключитесь к сети."
             case .spanish: "La traducción sin conexión no funcionó. Intenta de nuevo o conéctate a internet."
             case .korean: "오프라인 번역에 실패했어요. 다시 시도하거나 인터넷에 연결하세요."
+            case .german: "Offline-Übersetzung hat nicht funktioniert. Versuche es erneut oder verbinde dich mit dem Internet."
             }
         }
     }
@@ -104,6 +109,7 @@ enum LioLocalTranslationAvailability: Equatable, Sendable {
             case .russian: "Офлайн-перевод для пары \(first) — \(second) недоступен на этом устройстве. Подключитесь к сети."
             case .spanish: "La traducción sin conexión no está disponible para \(first) y \(second) en este dispositivo. Conéctate para traducir."
             case .korean: "이 기기에서는 \(first)와 \(second) 오프라인 번역을 사용할 수 없습니다. 인터넷에 연결하세요."
+            case .german: "Offline-Übersetzung ist für \(first) und \(second) auf diesem Gerät nicht verfügbar. Verbinde dich zum Übersetzen mit dem Internet."
             }
         case .unavailable:
             return LioLocalTranslationFailure.unsupportedSystem.message(language)

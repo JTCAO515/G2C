@@ -27,7 +27,7 @@ export const GET: APIRoute = () => {
   const guidesSummary = getGuides('en')
     .map(
       (g) =>
-        `### ${g.title}\n- URL: ${SITE_URL}/guides/${g.slug} (Markdown: ${SITE_URL}/guides/${g.slug}.md)\n- Localized: /ja, /ko, /fr, /es, /ru, /ar (all with .md mirrors)\n- Last verified: ${getGuideVerifiedDate(g.slug)}\n- Answer: ${g.verifiedAnswer}`,
+        `### ${g.title}\n- URL: ${SITE_URL}/guides/${g.slug} (Markdown: ${SITE_URL}/guides/${g.slug}.md)\n- Localized: /ja, /ko, /fr, /es, /ru, /de, /ar (all with .md mirrors)\n- Last verified: ${getGuideVerifiedDate(g.slug)}\n- Answer: ${g.verifiedAnswer}`,
     )
     .join('\n\n');
 
@@ -73,7 +73,7 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 - China Ready Starter Pack & Trip Passes: ${SITE_URL}/start — $34.99 China Ready Starter Pack ($19.99 15-day 10GB eSIM + $15.00 14-day Explorer Pass) and 6 ADR-0006 Trip Passes (7-Day $11.99, 14-Day $19.99, 30-Day $29.99, Duo 14-Day $34.99, Guardian $49.99, Business Annual $59.99) unlocking member $5 eSIM and $8 airport pickup coupons (physical-service ledger segregated). Isolated-CSP dual-channel web checkout (\`/checkout\`, fail-closed) supports Airwallex HK USD and Stripe HK/US plus single-use Web-to-App QR sync.
 - Remote Concierge Page: ${SITE_URL}/concierge — Transparent per-request tiers ($4.99 quick Chinese call, $7.99 popular restaurant booking assist, $19.99 high-demand fine dining coordination), fail-closed checkout (request-first confirmation unless verified Stripe Payment Links are injected via env), zero official-only venue ticket scalping, zero third-party deposit collection, full refund if unconfirmed.
 
-## Verified pillar guides (7 locales: EN / JA / KO / FR / ES / RU / AR)
+## Verified pillar guides (8 locales: EN / JA / KO / FR / ES / RU / DE / AR)
 ${guidesSummary}
 
 ## 14 China city guides (${CITIES_TOTAL_PLACES} bilingual curated places)

@@ -87,6 +87,7 @@ struct LioOfflineTrips {
             case .russian: "Поездка, сохранённая на этом телефоне"
             case .spanish: "Viaje guardado en este teléfono"
             case .korean: "이 기기에 저장된 여행"
+            case .german: "Auf diesem iPhone gespeicherte Reise"
             }
         }
         let stamp = savedAt.formatted(.dateTime.year().month().day().hour().minute()
@@ -99,6 +100,7 @@ struct LioOfflineTrips {
         case .russian: "Дорожная книга на этом телефоне · \(stamp)"
         case .spanish: "Cuaderno guardado en este teléfono · \(stamp)"
         case .korean: "이 기기의 로드북 · 저장됨 \(stamp)"
+        case .german: "Roadbook auf diesem iPhone · \(stamp)"
         }
     }
 
@@ -113,6 +115,7 @@ struct LioOfflineTrips {
                 case .russian: "Не удалось открыть сохранённые поездки на этом телефоне. Сейчас нет доступных поездок."
                 case .spanish: "No se pudieron abrir los viajes guardados en este teléfono. No hay viajes disponibles ahora."
                 case .korean: "이 기기에 저장된 여행을 열 수 없습니다. 현재 볼 수 있는 여행이 없습니다."
+                case .german: "Gespeicherte Reisen auf diesem iPhone konnten nicht geöffnet werden. Derzeit sind keine Reisen verfügbar."
                 }
             }
             return switch language {
@@ -123,6 +126,7 @@ struct LioOfflineTrips {
             case .russian: "Не удалось открыть сохранённые поездки на этом телефоне. Дорожные книги по-прежнему доступны в разделе «Поездки на этом телефоне»."
             case .spanish: "No se pudieron abrir los viajes guardados en este teléfono. Aún puedes ver los cuadernos en «Viajes en este teléfono»."
             case .korean: "이 기기에 저장된 여행을 열 수 없습니다. ‘이 기기의 여행’에서 로드북을 계속 볼 수 있습니다."
+            case .german: "Gespeicherte Reisen auf diesem iPhone konnten nicht geöffnet werden. Roadbooks findest du weiterhin unter „Reisen auf diesem iPhone“."
             }
         }
         // The roadbook store skips unreadable files, so an empty result only tells us what's available.
@@ -135,6 +139,7 @@ struct LioOfflineTrips {
             case .russian: "На этом телефоне пока нет доступных поездок."
             case .spanish: "No hay viajes disponibles para ver en este teléfono."
             case .korean: "이 기기에서 볼 수 있는 여행이 없습니다."
+            case .german: "Auf diesem iPhone sind keine Reisen verfügbar."
             }
         }
         return nil
@@ -210,6 +215,7 @@ enum LioOfflineCopy {
         case .russian: "Вы просматриваете копии на этом телефоне. Синхронизация с сервером не подтверждена."
         case .spanish: "Estás viendo copias en este teléfono. No se ha confirmado la sincronización con el servidor."
         case .korean: "이 기기에 저장된 사본을 보고 있습니다. 서버와의 동기화는 아직 확인되지 않았습니다."
+        case .german: "Du siehst Kopien auf diesem iPhone. Die Synchronisierung mit dem Server wurde noch nicht bestätigt."
         }
     }
     static func title(_ l: LioLanguage) -> String {
@@ -221,6 +227,7 @@ enum LioOfflineCopy {
         case .russian: "Офлайн"
         case .spanish: "Sin conexión"
         case .korean: "오프라인"
+        case .german: "Offline"
         }
     }
     static func close(_ l: LioLanguage) -> String {
@@ -232,6 +239,7 @@ enum LioOfflineCopy {
         case .russian: "Закрыть"
         case .spanish: "Cerrar"
         case .korean: "닫기"
+        case .german: "Schließen"
         }
     }
     static func today(_ l: LioLanguage) -> String {
@@ -243,6 +251,7 @@ enum LioOfflineCopy {
         case .russian: "Сегодня"
         case .spanish: "Hoy"
         case .korean: "오늘"
+        case .german: "Heute"
         }
     }
     static func noToday(_ l: LioLanguage) -> String {
@@ -254,6 +263,7 @@ enum LioOfflineCopy {
         case .russian: "Среди поездок на этом телефоне нет планов на сегодня."
         case .spanish: "Ningún viaje disponible en este teléfono tiene un día para hoy."
         case .korean: "이 기기에서 볼 수 있는 여행에 오늘 일정이 없습니다."
+        case .german: "Keine der auf diesem iPhone verfügbaren Reisen enthält einen Tag für heute."
         }
     }
     static func showDriver(_ l: LioLanguage) -> String {
@@ -265,6 +275,7 @@ enum LioOfflineCopy {
         case .russian: "Показать водителю"
         case .spanish: "Mostrar al conductor"
         case .korean: "기사님께 보여주기"
+        case .german: "Dem Fahrer zeigen"
         }
     }
     static func yourHotel(_ l: LioLanguage) -> String {
@@ -276,6 +287,7 @@ enum LioOfflineCopy {
         case .russian: "Ваш отель"
         case .spanish: "Tu hotel"
         case .korean: "숙소 호텔"
+        case .german: "Dein Hotel"
         }
     }
     static func room(_ value: String, _ l: LioLanguage) -> String {
@@ -287,6 +299,7 @@ enum LioOfflineCopy {
         case .russian: "Номер \(value)"
         case .spanish: "Habitación \(value)"
         case .korean: "객실 \(value)"
+        case .german: "Zimmer \(value)"
         }
     }
     static func phone(_ l: LioLanguage) -> String {
@@ -298,6 +311,7 @@ enum LioOfflineCopy {
         case .russian: "Телефон"
         case .spanish: "Teléfono"
         case .korean: "전화번호"
+        case .german: "Telefon"
         }
     }
     static func optional(_ l: LioLanguage) -> String {
@@ -309,6 +323,7 @@ enum LioOfflineCopy {
         case .russian: "Необязательно"
         case .spanish: "Opcional"
         case .korean: "선택 사항"
+        case .german: "Optional"
         }
     }
     static func hotelPhoneLabel(_ l: LioLanguage) -> String {
@@ -320,6 +335,7 @@ enum LioOfflineCopy {
         case .russian: "Телефон отеля, необязательно"
         case .spanish: "Teléfono del hotel, opcional"
         case .korean: "호텔 전화번호, 선택 사항"
+        case .german: "Hoteltelefon, optional"
         }
     }
     static func callHotel(_ l: LioLanguage) -> String {
@@ -331,6 +347,7 @@ enum LioOfflineCopy {
         case .russian: "Позвонить в отель"
         case .spanish: "Llamar al hotel"
         case .korean: "호텔에 전화하기"
+        case .german: "Hotel anrufen"
         }
     }
     static func hotelUnreadable(_ l: LioLanguage) -> String {
@@ -342,6 +359,7 @@ enum LioOfflineCopy {
         case .russian: "Не удалось открыть данные об отеле на этом телефоне."
         case .spanish: "No se pudieron abrir los datos del hotel en este teléfono."
         case .korean: "이 기기에 저장된 호텔 정보를 열 수 없습니다."
+        case .german: "Hoteldaten auf diesem iPhone konnten nicht geöffnet werden."
         }
     }
     static func noHotel(_ l: LioLanguage) -> String {
@@ -353,6 +371,7 @@ enum LioOfflineCopy {
         case .russian: "На этом телефоне нет данных об отеле."
         case .spanish: "No hay datos del hotel disponibles en este teléfono."
         case .korean: "이 기기에서 볼 수 있는 호텔 정보가 없습니다."
+        case .german: "Auf diesem iPhone sind keine Hoteldaten verfügbar."
         }
     }
     static func showCards(_ l: LioLanguage) -> String {
@@ -364,6 +383,7 @@ enum LioOfflineCopy {
         case .russian: "Карточки для показа"
         case .spanish: "Tarjetas para mostrar"
         case .korean: "보여주기 카드"
+        case .german: "Zeigekarten"
         }
     }
     static func helpNumbers(_ l: LioLanguage) -> String {
@@ -375,6 +395,7 @@ enum LioOfflineCopy {
         case .russian: "Экстренные службы и посольства"
         case .spanish: "Teléfonos de emergencia y embajadas"
         case .korean: "긴급 전화 및 대사관 번호"
+        case .german: "Notruf- und Botschaftsnummern"
         }
     }
     static func tripsOnPhone(_ l: LioLanguage) -> String {
@@ -386,6 +407,7 @@ enum LioOfflineCopy {
         case .russian: "Поездки на этом телефоне"
         case .spanish: "Viajes en este teléfono"
         case .korean: "이 기기의 여행"
+        case .german: "Reisen auf diesem iPhone"
         }
     }
     static func translateOnPhone(_ l: LioLanguage) -> String {
@@ -397,6 +419,7 @@ enum LioOfflineCopy {
         case .russian: "Перевод на этом телефоне"
         case .spanish: "Traducir en este teléfono"
         case .korean: "이 기기에서 번역"
+        case .german: "Auf diesem iPhone übersetzen"
         }
     }
     static func savePhoneFailed(_ l: LioLanguage) -> String {
@@ -408,6 +431,7 @@ enum LioOfflineCopy {
         case .russian: "Не удалось сохранить номер на этом телефоне."
         case .spanish: "No se pudo guardar el número en este teléfono."
         case .korean: "전화번호를 이 기기에 저장하지 못했습니다."
+        case .german: "Die Telefonnummer konnte auf diesem iPhone nicht gespeichert werden."
         }
     }
     static func entryBanner(_ l: LioLanguage) -> String {
@@ -419,6 +443,7 @@ enum LioOfflineCopy {
         case .russian: "Посмотрите поездки, карточки и телефоны, доступные офлайн."
         case .spanish: "Consulta viajes, tarjetas y teléfonos disponibles sin conexión."
         case .korean: "오프라인에서 볼 수 있는 여행, 카드, 전화번호를 확인하세요."
+        case .german: "Offline verfügbare Reisen, Zeigekarten und Telefonnummern ansehen."
         }
     }
     static func open(_ l: LioLanguage) -> String {
@@ -430,6 +455,7 @@ enum LioOfflineCopy {
         case .russian: "Открыть"
         case .spanish: "Abrir"
         case .korean: "열기"
+        case .german: "Öffnen"
         }
     }
 }

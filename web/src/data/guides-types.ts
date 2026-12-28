@@ -10,7 +10,7 @@ export const GUIDE_SLUGS = [
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
-export type GuideLocale = 'en' | 'ja' | 'ko' | 'fr' | 'es' | 'ru' | 'ar';
+export type GuideLocale = 'en' | 'ja' | 'ko' | 'fr' | 'es' | 'ru' | 'de' | 'ar';
 export type ToolLocale = 'en' | 'zh' | 'ja' | 'ko' | 'fr' | 'es' | 'ru' | 'de' | 'ar';
 
 export interface GuideTable {

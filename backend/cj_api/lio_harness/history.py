@@ -33,6 +33,7 @@ TRUNCATED_I18N = {
     'ru': ' (сокращено)',
     'es': ' (truncado)',
     'ko': ' (생략됨)',
+    'de': ' (gekürzt)',
 }
 NO_ANSWER = {'zh': '（这一轮没有给出回答）', 'en': '(No answer was given for this message.)'}
 NO_ANSWER_I18N = {
@@ -41,6 +42,7 @@ NO_ANSWER_I18N = {
     'ru': '(На это сообщение не было дано ответа.)',
     'es': '(No se dio respuesta a este mensaje.)',
     'ko': '(이 메시지에 대한 답변이 없습니다.)',
+    'de': '(Auf diese Nachricht wurde keine Antwort gegeben.)',
 }
 ALL_NO_ANSWER = frozenset((*NO_ANSWER.values(), *NO_ANSWER_I18N.values()))
 NOT_SHOWN = {'zh': '（这一轮已经回答过，回答内容不在这里显示）', 'en': '(This message was answered; the answer is not shown here.)'}
@@ -50,6 +52,7 @@ NOT_SHOWN_I18N = {
     'ru': '(На это сообщение уже был дан ответ; он здесь не отображается.)',
     'es': '(Este mensaje ya recibió respuesta; no se muestra aquí.)',
     'ko': '(이 메시지는 이미 답변되었으며, 답변 내용은 여기에 표시되지 않습니다.)',
+    'de': '(Diese Nachricht wurde beantwortet; die Antwort wird hier nicht angezeigt.)',
 }
 ALL_NOT_SHOWN = frozenset((*NOT_SHOWN.values(), *NOT_SHOWN_I18N.values()))
 

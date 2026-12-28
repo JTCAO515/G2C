@@ -167,8 +167,8 @@ struct LioMeAccessibilityTests {
         #expect(appLangPicker.contains("showsIcon && typeSize.isAccessibilitySize"))
         #expect(appLangPicker.contains(".padding(.vertical, showsIcon ? 4 : 0)"))
         #expect(appLangPicker.contains(".frame(maxWidth: showsIcon ? .infinity : nil, minHeight: 44, alignment: .leading)"))
-        #expect(appLangPicker.contains("RunReadableText(text: shell.language.text(\"Language\", \"语言\"), color: LioTheme.ink)"))
-        #expect(appLangPicker.contains("RunReadableText(text: shell.language.text(\"English\", \"简体中文\"), color: LioTheme.inkSecondary)"))
+        #expect(appLangPicker.contains("RunReadableText(text: labelTitle, color: LioTheme.ink)"))
+        #expect(appLangPicker.contains("RunReadableText(text: shell.language.nativeDisplayName, color: LioTheme.inkSecondary)"))
     }
 
     @Test func legacyMeViewUsesEagerScrollCardsAndPlainRows() throws {

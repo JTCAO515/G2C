@@ -23,7 +23,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-SUPPORTED_LOCALES: tuple[str, ...] = ('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko')
+SUPPORTED_LOCALES: tuple[str, ...] = ('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko', 'de')
+SIX_TARGET_LOCALES: tuple[str, ...] = ('fr', 'ja', 'ru', 'es', 'ko', 'de')
 FIVE_TARGET_LOCALES: tuple[str, ...] = ('fr', 'ja', 'ru', 'es', 'ko')
 ASC_LOCALE_MAP: dict[str, str] = {
     'en-US': 'en',
@@ -94,6 +95,7 @@ OVERSTAY_ENGLISH_SERVICE_CUES: dict[str, tuple[str, ...]] = {
     'ru': ('английск',),
     'es': ('inglés', 'ingles'),
     'ko': ('영어',),
+    'de': ('englisch',),
 }
 
 CLOSED_ALLERGENS: tuple[str, ...] = (
@@ -196,10 +198,14 @@ def _check_script_sanity(
         errors.append(f'{label}: ja text lacks Japanese characters: {text!r}')
     if lang == 'zh' and not _has_han(text):
         errors.append(f'{label}: zh text lacks Hanzi characters: {text!r}')
-    if not allow_han and lang in ('fr', 'ru', 'es', 'ko') and _has_han(text):
+    if not allow_han and lang in ('fr', 'ru', 'es', 'ko', 'de') and _has_han(text):
         errors.append(f'{label}: unexpected Hanzi leaked into {lang}: {text!r}')
     if check_english_leak and lang in ('fr', 'es') and _looks_like_english_sentence(text):
         errors.append(f'{label}: untranslated English sentence detected in {lang}: {text!r}')
+    if check_english_leak and lang == 'de':
+        hits = {m.group(0).lower() for m in ENGLISH_ONLY_WORDS_RE.finditer(text)} - {'not', 'in', 'an'}
+        if len(hits) >= 2:
+            errors.append(f'{label}: untranslated English sentence detected in de: {text!r}')
 
 
 def _check_review_status_consistency(entry: dict[str, Any], label: str, errors: list[str]) -> None:
@@ -233,8 +239,8 @@ def check_backend_locale_registry(repo_root: Path) -> CheckResult:
     if src is None:
         return res
 
-    if "SUPPORTED_LOCALES = ('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko')" not in src:
-        res.errors.append('backend/cj_api/i18n_locales.py: SUPPORTED_LOCALES drifted from canonical 7-lang tuple')
+    if "SUPPORTED_LOCALES = ('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko', 'de')" not in src:
+        res.errors.append('backend/cj_api/i18n_locales.py: SUPPORTED_LOCALES drifted from canonical 8-lang tuple')
     if "DEFAULT_LOCALES = ('zh', 'en')" not in src:
         res.errors.append('backend/cj_api/i18n_locales.py: DEFAULT_LOCALES must remain (zh, en)')
     if "os.environ.get(SWITCH_7LANG, 'off')" not in src:
@@ -307,7 +313,7 @@ def check_backend_safety_lexicon(repo_root: Path, strict: bool = True) -> CheckR
         en_baseline = gate_en_lines.get(key)
         seen_texts: dict[str, str] = {}
 
-        for lang in FIVE_TARGET_LOCALES:
+        for lang in SIX_TARGET_LOCALES:
             if lang not in bucket:
                 res.errors.append(f'lio_safety_lexicon.v1.json: missing lines.{key}.{lang}')
                 continue
@@ -396,7 +402,7 @@ def check_backend_allergy_lexicon(repo_root: Path, strict: bool = True) -> Check
             res.errors.append(f'lio_allergy_lexicon.v1.json: missing disclaimer_drafts.{key}')
             continue
         seen_texts: dict[str, str] = {}
-        for lang in FIVE_TARGET_LOCALES:
+        for lang in SIX_TARGET_LOCALES:
             entry = drafts[key].get(lang)
             if not isinstance(entry, dict) or not isinstance(entry.get('text'), str):
                 res.errors.append(f'lio_allergy_lexicon.v1.json: missing disclaimer_drafts.{key}.{lang}')
@@ -490,7 +496,7 @@ def check_backend_harness_fallbacks(repo_root: Path) -> CheckResult:
             label = f'failure.py:{base_name}.{lang}'
             _check_script_sanity(lang, val, f'failure.py:{base_name}', res.errors)
             _check_no_foreign_emergency(val, label, res.errors)
-            if lang in FIVE_TARGET_LOCALES and val.strip().lower() == en_val.strip().lower():
+            if lang in SIX_TARGET_LOCALES and val.strip().lower() == en_val.strip().lower():
                 res.errors.append(f'{label}: untranslated copy of en baseline')
             if _extract_placeholders(val) != en_ph:
                 res.errors.append(f'{label}: placeholder mismatch vs en')
@@ -615,18 +621,28 @@ def _extract_paren_calls(src: str, call_prefix: str) -> list[str]:
 
 
 def _extract_first_i18n_after(src: str, anchor: str) -> str | None:
-    """Return the first balanced `LioShowCardI18n.text(...)` argument block after `anchor`."""
+    """Return the first balanced multi-language helper argument block after `anchor`."""
     idx = src.find(anchor)
     if idx == -1:
         return None
-    calls = _extract_paren_calls(src[idx:], 'LioShowCardI18n.text(')
+    tail = src[idx:]
+    best_pos: int | None = None
+    best_prefix: str | None = None
+    for prefix in ('LioShowCardI18n.text(', 'language.pick(', 'l.pick(', 'LioTripLocaleCopy.pick(', 'LioV4FocusCopy.pick('):
+        pos = tail.find(prefix)
+        if pos != -1 and (best_pos is None or pos < best_pos):
+            best_pos = pos
+            best_prefix = prefix
+    if best_prefix is None:
+        return None
+    calls = _extract_paren_calls(tail[best_pos:], best_prefix)
     return calls[0] if calls else None
 
 
 def _parse_i18n_text_args(block: str) -> dict[str, str]:
-    """Extract labeled `en: "..."`, `zh: "..."`, ..., `ko: "..."` string arguments from a Swift block."""
+    """Extract labeled `en: "..."`, `zh: "..."`, ..., `de: "..."` string arguments from a Swift block."""
     out: dict[str, str] = {}
-    for m in re.finditer(r'\b(en|zh|fr|ja|ru|es|ko)\s*:\s*"((?:\\.|[^"\\\n])*)"', block):
+    for m in re.finditer(r'\b(en|zh|fr|ja|ru|es|ko|de)\s*:\s*"((?:\\.|[^"\\\n])*)"', block):
         out[m.group(1)] = _unescape_swift_string(m.group(2))
     return out
 
@@ -655,7 +671,7 @@ def _check_swift_7lang_block(
         branch_label = f'{label}.{lang}'
         _check_script_sanity(lang, val, label, errors, allow_han=allow_han)
         _check_no_foreign_emergency(val, branch_label, errors)
-        if lang in FIVE_TARGET_LOCALES and en_text and val.strip().lower() == en_text.strip().lower():
+        if lang in SIX_TARGET_LOCALES and en_text and val.strip().lower() == en_text.strip().lower():
             errors.append(f'{branch_label}: untranslated copy of en branch')
         if required_hotlines is not None:
             found = _extract_hotlines(val)
@@ -742,7 +758,7 @@ def check_ios_high_risk_sources(repo_root: Path) -> CheckResult:
         res.errors.append('LioAllergyOffer.swift: missing travelerTemplateDraft')
     else:
         parsed_tr = _parse_i18n_text_args(traveler_block)
-        for lang in FIVE_TARGET_LOCALES:
+        for lang in SIX_TARGET_LOCALES:
             val = parsed_tr.get(lang)
             if val is None:
                 res.errors.append(f'LioAllergyOffer.travelerTemplateDraft: missing {lang}: branch')
@@ -752,7 +768,7 @@ def check_ios_high_risk_sources(repo_root: Path) -> CheckResult:
                 if _extract_placeholders(val) != ['{}']:
                     res.errors.append(f'LioAllergyOffer.travelerTemplateDraft.{lang}: missing {{}} placeholder')
 
-    # Domain 1: FocusV4 Offline Emergency hotlines — verify all 6 hotlines carry all 7 language titles.
+    # Domain 1: FocusV4 Offline Emergency hotlines — verify all 6 hotlines carry all 8 language titles.
     v4_copy_src = contents.get('ios/Modules/CJShell/Sources/CJLioUser/FocusV4/LioV4FocusCopy.swift', '')
     hotline_blocks = _extract_paren_calls(v4_copy_src, 'LioV4EmergencyHotline(')
     v4_nums_found: list[str] = []
@@ -764,7 +780,7 @@ def check_ios_high_risk_sources(repo_root: Path) -> CheckResult:
         v4_nums_found.append(num)
         for field_lang, code in (
             ('titleZH', 'zh'), ('titleEN', 'en'), ('titleFR', 'fr'),
-            ('titleJA', 'ja'), ('titleRU', 'ru'), ('titleES', 'es'), ('titleKO', 'ko'),
+            ('titleJA', 'ja'), ('titleRU', 'ru'), ('titleES', 'es'), ('titleKO', 'ko'), ('titleDE', 'de'),
         ):
             fm = re.search(rf'{field_lang}:\s*"((?:\\.|[^"\\\n])*)"', hb)
             if not fm:
@@ -803,7 +819,7 @@ def check_ios_high_risk_sources(repo_root: Path) -> CheckResult:
         res.errors.append('LioAntiScamGuideView.swift: missing police110Card(for:)')
     else:
         for swift_case, code in (
-            ('french', 'fr'), ('japanese', 'ja'), ('russian', 'ru'), ('spanish', 'es'), ('korean', 'ko')
+            ('french', 'fr'), ('japanese', 'ja'), ('russian', 'ru'), ('spanish', 'es'), ('korean', 'ko'), ('german', 'de')
         ):
             m_lines = re.search(rf'case \.{swift_case}:\s*\[(.*?)\]', police_fn, re.DOTALL)
             if not m_lines:
@@ -888,7 +904,7 @@ def check_ios_high_risk_sources(repo_root: Path) -> CheckResult:
         res.errors,
     )
 
-    # Domain 2: AI disclosure 7 languages.
+    # Domain 2: AI disclosure 8 languages.
     footer_src = contents.get('ios/Modules/CJShell/Sources/CJLioUser/LioAnswerFooter.swift', '')
     ai_disc_block = _extract_func_block(footer_src, 'static func text(_ language: LioLanguage)')
     if ai_disc_block is None:
@@ -896,7 +912,7 @@ def check_ios_high_risk_sources(repo_root: Path) -> CheckResult:
     else:
         for case_name, code in (
             ('english', 'en'), ('chinese', 'zh'), ('french', 'fr'),
-            ('japanese', 'ja'), ('russian', 'ru'), ('spanish', 'es'), ('korean', 'ko'),
+            ('japanese', 'ja'), ('russian', 'ru'), ('spanish', 'es'), ('korean', 'ko'), ('german', 'de'),
         ):
             cm = re.search(rf'case \.{case_name}:\s*"((?:\\.|[^"\\\n])*)"', ai_disc_block)
             if not cm:
@@ -905,12 +921,12 @@ def check_ios_high_risk_sources(repo_root: Path) -> CheckResult:
                 branches_checked += 1
                 _check_script_sanity(code, _unescape_swift_string(cm.group(1)), 'LioAIDisclosureFeature.text', res.errors)
 
-    # Domain 3: PrivacySummary 7 languages + anchors.
+    # Domain 3: PrivacySummary 8 languages + anchors.
     priv_src = contents.get('ios/Modules/CJShell/Sources/CJShell/PrivacySummary.swift', '')
     for anchor in ('https://go2china.space/privacy', 'admin@go2china.space', 'currentVersion = "2.0"'):
         if anchor not in priv_src:
             res.errors.append(f'PrivacySummary.swift: missing anchor {anchor!r}')
-    for case in ('.english:', '.chinese:', '.french:', '.japanese:', '.russian:', '.spanish:', '.korean:'):
+    for case in ('.english:', '.chinese:', '.french:', '.japanese:', '.russian:', '.spanish:', '.korean:', '.german:'):
         if case not in priv_src:
             res.errors.append(f'PrivacySummary.swift: missing {case} branch')
 
@@ -994,7 +1010,7 @@ def check_web_v4_i18n(repo_root: Path) -> CheckResult:
                 if k == 'emergencyBystanderZh':
                     if lv != EXPECTED_V4_BYSTANDER_ZH:
                         res.errors.append(f'web/chat/v4_i18n.js:{lang}.emergencyBystanderZh altered from Chinese bystander text')
-                elif lang in FIVE_TARGET_LOCALES and k not in V4_ALLOWED_EN_IDENTICAL_KEYS:
+                elif lang in SIX_TARGET_LOCALES and k not in V4_ALLOWED_EN_IDENTICAL_KEYS:
                     if lv.strip() == ev.strip() and ev.strip() not in V4_ALLOWED_BRAND_VALUES:
                         res.errors.append(f'web/chat/v4_i18n.js:{lang}.{k}: untranslated English copy {lv!r}')
             elif k == 'emergencyNumbers' and isinstance(lv, list):
@@ -1017,7 +1033,7 @@ def check_web_v4_i18n(repo_root: Path) -> CheckResult:
                     _check_no_foreign_emergency(f'{title} {note}', item_label, res.errors)
                     _check_script_sanity(lang, title, f'{item_label}.title', res.errors, check_english_leak=False)
                     _check_script_sanity(lang, note, f'{item_label}.note', res.errors)
-                    if lang in FIVE_TARGET_LOCALES and num in en_emerg_by_num:
+                    if lang in SIX_TARGET_LOCALES and num in en_emerg_by_num:
                         en_item = en_emerg_by_num[num]
                         allowed_titles = V4_ALLOWED_EMERGENCY_TITLE_COGNATES.get((lang, num), frozenset())
                         if title.strip() == str(en_item.get('title', '')).strip() and title.strip() not in allowed_titles:
@@ -1037,7 +1053,7 @@ def check_web_v4_i18n(repo_root: Path) -> CheckResult:
 
 def check_web_high_risk_guides(repo_root: Path) -> CheckResult:
     res = CheckResult('web_high_risk_guides')
-    guide_langs = ('en', 'fr', 'ja', 'ru', 'es', 'ko')
+    guide_langs = ('en', 'fr', 'ja', 'ru', 'es', 'ko', 'de')
     expected_slugs = {
         'china-emergency-numbers-embassies': {'110', '119', '120', '12367'},
         'china-food-allergy-diet-cards': {'120'},

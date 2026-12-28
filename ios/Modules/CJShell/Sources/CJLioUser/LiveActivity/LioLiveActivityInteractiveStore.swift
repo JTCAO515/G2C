@@ -46,7 +46,7 @@ public nonisolated enum LioQuickActionKind: String, CaseIterable, Codable, Hasha
     }
 }
 
-/// Complete 7-language copy (`en`, `zh-Hans`, `fr-FR`, `ja-JP`, `ru-RU`, `es`, `ko-KR`)
+/// Complete 8-language copy (`en`, `zh-Hans`, `fr-FR`, `ja-JP`, `ru-RU`, `es`, `ko-KR`, `de-DE`)
 /// for Go2China quick-action intents, ControlWidgets, and Lock/Home Screen Widgets.
 public nonisolated enum LioQuickActionCopy {
     public static func title(_ action: LioQuickActionKind, language: LioLanguage) -> String {
@@ -60,6 +60,7 @@ public nonisolated enum LioQuickActionCopy {
             case .russian: "Скан меню"
             case .spanish: "Escanear menú"
             case .korean: "메뉴판 번역"
+            case .german: "Menü scannen"
             }
         case .faceToFace:
             switch language {
@@ -70,6 +71,7 @@ public nonisolated enum LioQuickActionCopy {
             case .russian: "Переводчик речи"
             case .spanish: "Intérprete directo"
             case .korean: "대면 동시통역"
+            case .german: "Gesprächsmodus"
             }
         case .returnHotelDriverCard:
             switch language {
@@ -80,6 +82,7 @@ public nonisolated enum LioQuickActionCopy {
             case .russian: "Карта отеля"
             case .spanish: "Tarjeta del hotel"
             case .korean: "호텔 기사님 카드"
+            case .german: "Hotel-Fahrerkarte"
             }
         }
     }
@@ -95,6 +98,7 @@ public nonisolated enum LioQuickActionCopy {
             case .russian: "Меню"
             case .spanish: "Menú"
             case .korean: "메뉴"
+            case .german: "Menü"
             }
         case .faceToFace:
             switch language {
@@ -105,6 +109,7 @@ public nonisolated enum LioQuickActionCopy {
             case .russian: "Речь"
             case .spanish: "Hablar"
             case .korean: "통역"
+            case .german: "Dolmetschen"
             }
         case .returnHotelDriverCard:
             switch language {
@@ -115,6 +120,7 @@ public nonisolated enum LioQuickActionCopy {
             case .russian: "Отель"
             case .spanish: "Hotel"
             case .korean: "호텔 카드"
+            case .german: "Hotelkarte"
             }
         }
     }
@@ -130,6 +136,7 @@ public nonisolated enum LioQuickActionCopy {
             case .russian: "Фотоперевод китайского меню"
             case .spanish: "Traduce menús chinos al instante"
             case .korean: "중국어 메뉴판 촬영 즉시 번역"
+            case .german: "Chinesische Speisekarten fotografieren und übersetzen"
             }
         case .faceToFace:
             switch language {
@@ -140,6 +147,7 @@ public nonisolated enum LioQuickActionCopy {
             case .russian: "Двусторонний голосовой перевод"
             case .spanish: "Traducción bilingüe cara a cara"
             case .korean: "실시간 양방향 대면 통역"
+            case .german: "Zweisprachiges Live-Dolmetschen"
             }
         case .returnHotelDriverCard:
             switch language {
@@ -150,6 +158,7 @@ public nonisolated enum LioQuickActionCopy {
             case .russian: "Крупная карточка адреса для такси"
             case .spanish: "Dirección en chino grande para el taxi"
             case .korean: "택시 기사님께 보여줄 큰 중국어 카드"
+            case .german: "Große chinesische Taxikarte zum Hotel"
             }
         }
     }
@@ -171,6 +180,7 @@ public nonisolated enum LioQuickActionCopy {
         case .russian: "Быстрый старт Go2China"
         case .spanish: "Acceso rápido Go2China"
         case .korean: "Go2China 빠른 실행"
+        case .german: "Go2China Schnellstart"
         }
     }
 
@@ -183,6 +193,7 @@ public nonisolated enum LioQuickActionCopy {
         case .russian: "Следующая точка, срок визы и быстрый доступ к меню, речи и отелю."
         case .spanish: "Próxima parada, visa y acceso directo a menú, voz y tarjeta de hotel."
         case .korean: "다음 일정, 체류 일수 및 메뉴 번역·통역·호텔 카드 원탭 실행."
+        case .german: "Nächster Stopp, Visatage sowie Schnellzugriff auf Menü, Sprache und Hotelkarte."
         }
     }
 
@@ -195,6 +206,7 @@ public nonisolated enum LioQuickActionCopy {
         case .russian: "Готово к поездке"
         case .spanish: "Listo en China"
         case .korean: "중국 여행 준비 완료"
+        case .german: "Bereit für China"
         }
     }
 

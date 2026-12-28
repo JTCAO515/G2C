@@ -1,6 +1,6 @@
 import Foundation
 
-/// Seven-language labels and official-policy disclaimers for Arrival Mode & entry rules (cross-platform testable).
+/// Eight-language labels and official-policy disclaimers for Arrival Mode & entry rules (cross-platform testable).
 enum LioArrivalCopy {
     static func progress(_ done: Int, of total: Int, _ l: LioLanguage) -> String {
         switch l {
@@ -11,31 +11,32 @@ enum LioArrivalCopy {
         case .russian: "Выполнено \(done) из \(total)"
         case .spanish: "\(done) de \(total) completados"
         case .korean: "\(total)개 중 \(done)개 완료"
+        case .german: "\(done) von \(total) erledigt"
         }
     }
 
     static func done(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(l, en: "Done", zh: "已完成", fr: "Terminé", ja: "完了", ru: "Готово", es: "Completado", ko: "완료")
+        LioShowCardI18n.text(l, en: "Done", zh: "已完成", fr: "Terminé", ja: "完了", ru: "Готово", es: "Completado", ko: "완료", de: "Erledigt")
     }
 
     static func notDone(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(l, en: "Not done", zh: "未完成", fr: "Non terminé", ja: "未完了", ru: "Не выполнено", es: "Pendiente", ko: "미완료")
+        LioShowCardI18n.text(l, en: "Not done", zh: "未完成", fr: "Non terminé", ja: "未完了", ru: "Не выполнено", es: "Pendiente", ko: "미완료", de: "Offen")
     }
 
     static func passport(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(l, en: "Passport", zh: "护照国籍", fr: "Passeport", ja: "パスポート国籍", ru: "Паспорт", es: "Pasaporte", ko: "여권 국적")
+        LioShowCardI18n.text(l, en: "Passport", zh: "护照国籍", fr: "Passeport", ja: "パスポート国籍", ru: "Паспорт", es: "Pasaporte", ko: "여권 국적", de: "Reisepass")
     }
 
     static func choose(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(l, en: "Choose", zh: "请选择", fr: "Choisir", ja: "選択", ru: "Выбрать", es: "Elegir", ko: "선택")
+        LioShowCardI18n.text(l, en: "Choose", zh: "请选择", fr: "Choisir", ja: "選択", ru: "Выбрать", es: "Elegir", ko: "선택", de: "Auswählen")
     }
 
     static func otherPassport(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(l, en: "Other", zh: "其他国籍", fr: "Autre", ja: "その他の国籍", ru: "Другое гражданство", es: "Otro", ko: "기타 국적")
+        LioShowCardI18n.text(l, en: "Other", zh: "其他国籍", fr: "Autre", ja: "その他の国籍", ru: "Другое гражданство", es: "Otro", ko: "기타 국적", de: "Andere")
     }
 
     static func arrivalDay(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(l, en: "Arrival day", zh: "入境日期", fr: "Date d'arrivée", ja: "入国日", ru: "Дата прибытия", es: "Fecha de llegada", ko: "입국일")
+        LioShowCardI18n.text(l, en: "Arrival day", zh: "入境日期", fr: "Date d'arrivée", ja: "入国日", ru: "Дата прибытия", es: "Fecha de llegada", ko: "입국일", de: "Einreisetag")
     }
 
     static func daysInChina(_ days: Int, _ l: LioLanguage) -> String {
@@ -47,6 +48,7 @@ enum LioArrivalCopy {
         case .russian: "Дней в Китае: \(days)"
         case .spanish: "Días en China: \(days)"
         case .korean: "중국 체류 일수: \(days)일"
+        case .german: "Tage in China: \(days)"
         }
     }
 
@@ -59,12 +61,13 @@ enum LioArrivalCopy {
             ja: "第三国・地域へ出国する（出発地へ戻らない）",
             ru: "Вылет в третью страну или регион (не обратно в страну вылета)",
             es: "Vuelo posterior a un tercer país o región (sin regresar al origen)",
-            ko: "제3국 또는 지역으로 출국(출발지로 돌아가지 않음)"
+            ko: "제3국 또는 지역으로 출국(출발지로 돌아가지 않음)",
+            de: "Weiterflug in ein Drittland oder eine andere Region (nicht zurück zum Abflugort)"
         )
     }
 
     static func arrivalCard(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(l, en: "Arrival card", zh: "入境卡", fr: "Carte d'arrivée", ja: "入国カード", ru: "Карта прибытия", es: "Tarjeta de llegada", ko: "입국신고서")
+        LioShowCardI18n.text(l, en: "Arrival card", zh: "入境卡", fr: "Carte d'arrivée", ja: "入国カード", ru: "Карта прибытия", es: "Tarjeta de llegada", ko: "입국신고서", de: "Einreisekarte")
     }
 
     static func fillOnNIA(_ l: LioLanguage) -> String {
@@ -76,7 +79,8 @@ enum LioArrivalCopy {
             ja: "国家移民管理局の公式ページで入力する",
             ru: "Заполнить на официальной странице NIA",
             es: "Rellenar en la página oficial de la NIA",
-            ko: "국가이민관리국(NIA) 공식 페이지에서 작성"
+            ko: "국가이민관리국(NIA) 공식 페이지에서 작성",
+            de: "Auf der offiziellen NIA-Seite ausfüllen"
         )
     }
 
@@ -89,7 +93,8 @@ enum LioArrivalCopy {
             ja: "制度は変更されることがあります。常に公式発表が優先されます。",
             ru: "Правила могут меняться. Официальное уведомление всегда имеет приоритет.",
             es: "Las normas cambian. El aviso oficial siempre prevalece.",
-            ko: "규정은 변경될 수 있으며 항상 공식 공지가 우선합니다."
+            ko: "규정은 변경될 수 있으며 항상 공식 공지가 우선해요.",
+            de: "Regeln können sich ändern. Maßgeblich ist immer die offizielle Bekanntmachung."
         )
     }
 
@@ -102,6 +107,7 @@ enum LioArrivalCopy {
         case .russian: "Безвизовый въезд, до \(LioVisaStayCopy.russianDaysGenitive(maxDays))"
         case .spanish: "Entrada sin visado, hasta \(maxDays) días"
         case .korean: "무비자 입국 가능(최대 \(maxDays)일)"
+        case .german: "Visumfreie Einreise, bis zu \(maxDays) \(maxDays == 1 ? "Tag" : "Tage")"
         }
     }
 
@@ -114,6 +120,7 @@ enum LioArrivalCopy {
         case .russian: "Безвизовый транзит, до \(LioVisaStayCopy.russianDaysGenitive(maxDays))"
         case .spanish: "Tránsito sin visado, hasta \(maxDays) días"
         case .korean: "환승 무비자 가능(최대 \(maxDays)일)"
+        case .german: "Visumfreier Transit, bis zu \(maxDays) \(maxDays == 1 ? "Tag" : "Tage")"
         }
     }
 
@@ -126,7 +133,8 @@ enum LioArrivalCopy {
             ja: "これらのビザ免除制度の対象外です",
             ru: "Не подпадает под эти правила безвизового въезда",
             es: "No cubierto por estas normas de exención de visado",
-            ko: "이 무비자 규정에 해당하지 않습니다"
+            ko: "이 무비자 규정에 해당하지 않아요",
+            de: "Nicht von diesen visumfreien Regeln abgedeckt"
         )
     }
 
@@ -138,8 +146,9 @@ enum LioArrivalCopy {
             fr: "Vérifiez les sources officielles",
             ja: "公式情報をご確認ください",
             ru: "Проверьте официальные источники",
-            es: "Consulte las fuentes oficiales",
-            ko: "공식 안내를 확인하세요"
+            es: "Consulta las fuentes oficiales",
+            ko: "공식 안내를 확인하세요",
+            de: "Offizielle Quellen prüfen"
         )
     }
 
@@ -151,7 +160,8 @@ enum LioArrivalCopy {
         case .japanese: "この制度の公表期限は \(until) 北京時間 24:00 までです。"
         case .russian: "Эта мера действует согласно публикации до \(until), 24:00 по пекинскому времени."
         case .spanish: "Esta política está publicada hasta el \(until) a las 24:00, hora de Pekín."
-        case .korean: "이 정책의 공고 종료일은 베이징 시간 \(until) 24:00까지입니다."
+        case .korean: "이 정책의 공고 종료일은 베이징 시간 \(until) 24:00까지예요."
+        case .german: "Diese Regelung gilt laut Veröffentlichung bis \(until), 24:00 Uhr Pekinger Zeit."
         }
     }
 
@@ -163,8 +173,9 @@ enum LioArrivalCopy {
             fr: "Selon les avis officiels vérifiés, votre voyage ne relève pas de ces règles d'exemption : un visa préalable est généralement requis. Les règles régionales (comme Hainan) ne sont pas incluses ici.",
             ja: "確認済みの公式発表に基づくと、この行程はこれらのビザ免除の対象外のため、通常は渡航前にビザが必要です。海南など地域限定制度は含まれていません。",
             ru: "По проверенным официальным уведомлениям ваша поездка не подпадает под эти правила, поэтому обычно требуется виза заранее. Региональные правила (например, Хайнань) здесь не учитываются.",
-            es: "Según los avisos oficiales comprobados, su viaje queda fuera de estas normas y normalmente requiere visado previo. Las políticas regionales (como Hainan) no se incluyen aquí.",
-            ko: "확인된 공식 공지에 따르면 이 일정은 해당 무비자 규정에 포함되지 않으므로 보통 출발 전 비자가 필요합니다. 하이난 등 지역별 정책은 포함되어 있지 않습니다."
+            es: "Según los avisos oficiales comprobados, tu viaje queda fuera de estas normas y normalmente requiere visado previo. Las políticas regionales (como Hainan) no se incluyen aquí.",
+            ko: "확인된 공식 공지에 따르면 이 일정은 해당 무비자 규정에 포함되지 않으므로 보통 출발 전 비자가 필요해요. 하이난 등 지역별 정책은 포함되어 있지 않아요.",
+            de: "Nach den von uns geprüften offiziellen Hinweisen fällt deine Reise nicht unter diese visumfreien Regeln; in der Regel brauchst du vorab ein Visum. Regionale Sonderregeln (z. B. Hainan) sind hier nicht enthalten."
         )
     }
 
@@ -179,7 +190,8 @@ enum LioArrivalCopy {
                 ja: "このパスポート国籍の制度はまだ確認していません。",
                 ru: "Мы ещё не проверили правила для этого паспорта.",
                 es: "Aún no hemos comprobado las normas para este pasaporte.",
-                ko: "이 여권 국적의 규정은 아직 확인하지 않았습니다."
+                ko: "이 여권 국적의 규정은 아직 확인하지 않았어요.",
+                de: "Die Regeln für diesen Reisepass haben wir noch nicht geprüft."
             )
         case .notVerified:
             LioShowCardI18n.text(
@@ -189,8 +201,9 @@ enum LioArrivalCopy {
                 fr: "Nous n'avons pas encore confirmé d'avis officiel d'exemption directe pour ce passeport. Le transit sans visa peut s'appliquer en cas de vol vers un pays tiers.",
                 ja: "この国籍の直接ビザ免除に関する公式発表は未確認です。第三国・地域へ出国する場合はトランジットビザ免除の対象となる可能性があります。",
                 ru: "Мы ещё не подтвердили официальное уведомление о прямом безвизовом въезде для этого паспорта. При вылете в третью страну может действовать безвизовый транзит.",
-                es: "Aún no hemos confirmado un aviso oficial de entrada directa sin visado para este pasaporte. Puede aplicarse el tránsito sin visado si vuela a un tercer país.",
-                ko: "이 국적의 직접 무비자 입국에 대한 공식 공지는 아직 확인되지 않았습니다. 제3국으로 출국하는 경우 환승 무비자가 적용될 수 있습니다."
+                es: "Aún no hemos confirmado un aviso oficial de entrada directa sin visado para este pasaporte. Puede aplicarse el tránsito sin visado si vuelas a un tercer país.",
+                ko: "이 국적의 직접 무비자 입국에 대한 공식 공지는 아직 확인되지 않았어요. 제3국으로 출국하는 경우 환승 무비자가 적용될 수 있어요.",
+                de: "Für diesen Pass liegt uns noch keine geprüfte offizielle Mitteilung zur direkten visumfreien Einreise vor. Bei Weiterflug in ein Drittland gilt eventuell visumfreier Transit."
             )
         case .policyEnded:
             LioShowCardI18n.text(
@@ -198,10 +211,11 @@ enum LioArrivalCopy {
                 en: "The published end date of the visa-free policy is before your arrival.",
                 zh: "免签政策公布的截止日期早于你的入境日期。",
                 fr: "La date de fin publiée pour l'exemption de visa est antérieure à votre arrivée.",
-                ja: "ビザ免除制度の公表終了日があなたの入国日より前です。",
+                ja: "ビザ免除制度の公表終了日が入国日より前です。",
                 ru: "Опубликованная дата окончания безвизовой меры наступает раньше вашего прибытия.",
-                es: "La fecha de finalización publicada de la exención de visado es anterior a su llegada.",
-                ko: "무비자 정책의 공고 종료일이 입국일보다 이전입니다."
+                es: "La fecha de finalización publicada de la exención de visado es anterior a tu llegada.",
+                ko: "무비자 정책의 공고 종료일이 입국일보다 이전이에요.",
+                de: "Das veröffentlichte Enddatum der Visumfreiheit liegt vor deiner Einreise."
             )
         case .policyMayEndDuringTrip:
             LioShowCardI18n.text(
@@ -211,8 +225,9 @@ enum LioArrivalCopy {
                 fr: "Votre séjour dépasse la date de fin publiée pour l'exemption de visa.",
                 ja: "滞在期間がビザ免除制度の公表終了日をまたいでいます。",
                 ru: "Ваша поездка выходит за опубликованную дату окончания безвизовой меры.",
-                es: "Su estancia supera la fecha de finalización publicada de la exención de visado.",
-                ko: "체류 일정이 무비자 정책의 공고 종료일을 지나갑니다."
+                es: "Tu estancia supera la fecha de finalización publicada de la exención de visado.",
+                ko: "체류 일정이 무비자 정책의 공고 종료일을 지나가요.",
+                de: "Deine Reise dauert länger als das veröffentlichte Enddatum der Visumfreiheit."
             )
         case .stayAtLimit:
             LioShowCardI18n.text(
@@ -222,8 +237,9 @@ enum LioArrivalCopy {
                 fr: "Selon notre décompte (jours d'arrivée et de départ inclus), votre séjour dépasse la limite d'un jour. Certains avis officiels comptent à partir de 00 h 00 le lendemain : vérifiez vos dates sur l'avis officiel.",
                 ja: "当アプリの計算（入国日・出国日を含む）では上限を1日超えています。公式発表によっては入国翌日 00:00 から起算する場合があるため、公式案内で日程をご確認ください。",
                 ru: "По нашему расчёту (включая дни въезда и выезда) срок превышает лимит на один день. Некоторые официальные правила считают с 00:00 следующего дня — сверьте даты по официальному уведомлению.",
-                es: "Según nuestro cálculo (incluidos llegada y salida), su estancia supera el límite por un día. Algunos avisos oficiales cuentan desde las 00:00 del día siguiente: compruebe sus fechas en el aviso oficial.",
-                ko: "당사 계산(입국일과 출국일 포함) 기준 체류 기간이 상한보다 하루 초과합니다. 일부 공식 공지는 입국 다음 날 00:00부터 계산하므로 공식 공지에서 일정을 확인하세요."
+                es: "Según nuestro cálculo (incluidos llegada y salida), tu estancia supera el límite por un día. Algunos avisos oficiales cuentan desde las 00:00 del día siguiente: comprueba tus fechas en el aviso oficial.",
+                ko: "당사 계산(입국일과 출국일 포함) 기준 체류 기간이 상한보다 하루 초과해요. 일부 공식 공지는 입국 다음 날 00:00부터 계산하므로 공식 공지에서 일정을 확인하세요.",
+                de: "Nach unserer Zählung (einschließlich An- und Abreisetag) liegt dein Aufenthalt einen Tag über dem Limit. Manche offiziellen Hinweise zählen ab 00:00 Uhr am Folgetag — prüfe deine Daten in der offiziellen Mitteilung."
             )
         case .overdueForReview:
             LioShowCardI18n.text(
@@ -234,7 +250,8 @@ enum LioArrivalCopy {
                 ja: "これらの制度は再確認時期を過ぎているため、これに基づく判定は表示しません。",
                 ru: "Эти правила требуют повторной проверки, поэтому мы не делаем выводов на их основе.",
                 es: "Estas normas requieren una nueva revisión, por lo que no mostramos una conclusión basada en ellas.",
-                ko: "이 규정들은 재확인 기한이 지나 이를 바탕으로 안내하지 않습니다."
+                ko: "이 규정들은 재확인 기한이 지나 이를 바탕으로 안내하지 않아요.",
+                de: "Diese Regeln müssen neu geprüft werden, daher zeigen wir daraus kein Ergebnis an."
             )
         }
     }
@@ -248,15 +265,16 @@ enum LioArrivalCopy {
         case .russian: "Официальные источники · проверено \(date)"
         case .spanish: "Fuentes oficiales · comprobado \(date)"
         case .korean: "공식 출처 · \(date) 확인"
+        case .german: "Offizielle Quellen · geprüft am \(date)"
         }
     }
 
     static func myHotel(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(l, en: "My hotel", zh: "我的酒店", fr: "Mon hôtel", ja: "マイホテル", ru: "Мой отель", es: "Mi hotel", ko: "내 호텔")
+        LioShowCardI18n.text(l, en: "My hotel", zh: "我的酒店", fr: "Mon hôtel", ja: "マイホテル", ru: "Мой отель", es: "Mi hotel", ko: "내 호텔", de: "Mein Hotel")
     }
 
     static func fromYourTrip(_ l: LioLanguage) -> String {
-        LioShowCardI18n.text(l, en: "From your trip", zh: "来自你的行程", fr: "Issu de votre voyage", ja: "旅程から取得", ru: "Из вашей поездки", es: "De tu viaje", ko: "내 일정에서 가져옴")
+        LioShowCardI18n.text(l, en: "From your trip", zh: "来自你的行程", fr: "Issu de votre voyage", ja: "旅程から取得", ru: "Из вашей поездки", es: "De tu viaje", ko: "내 일정에서 가져옴", de: "Aus deiner Reise")
     }
 
     static func noHotelAddressYet(_ l: LioLanguage) -> String {
@@ -268,7 +286,8 @@ enum LioArrivalCopy {
             ja: "旅程にホテルの住所がまだありません。中国語名や住所があればここに入力してください。",
             ru: "В поездке пока нет адреса отеля. Если он у вас есть, введите его на китайском.",
             es: "Aún no hay dirección de hotel en tu viaje. Escríbela en chino si la tienes.",
-            ko: "일정에 아직 호텔 주소가 없습니다. 중국어 이름과 주소가 있다면 여기에 입력하세요."
+            ko: "일정에 아직 호텔 주소가 없어요. 중국어 이름과 주소가 있다면 여기에 입력하세요.",
+            de: "Noch keine Hoteladresse in deiner Reise. Gib sie auf Chinesisch ein, falls du sie hast."
         )
     }
 
@@ -281,7 +300,8 @@ enum LioArrivalCopy {
             ja: "ホテルの中国語名",
             ru: "Название отеля на китайском",
             es: "Nombre del hotel en chino",
-            ko: "호텔 중국어 이름"
+            ko: "호텔 중국어 이름",
+            de: "Hotelname auf Chinesisch"
         )
     }
 
@@ -294,7 +314,8 @@ enum LioArrivalCopy {
             ja: "中国語の住所（任意）",
             ru: "Адрес на китайском (необязательно)",
             es: "Dirección en chino (opcional)",
-            ko: "중국어 주소(선택)"
+            ko: "중국어 주소(선택)",
+            de: "Adresse auf Chinesisch (optional)"
         )
     }
 
@@ -307,7 +328,8 @@ enum LioArrivalCopy {
             ja: "運転手に見せる",
             ru: "Показать водителю",
             es: "Mostrar al conductor",
-            ko: "기사님께 보여주기"
+            ko: "기사님께 보여주기",
+            de: "Dem Fahrer zeigen"
         )
     }
 
@@ -320,7 +342,8 @@ enum LioArrivalCopy {
             ja: "場所を探して DiDi を開く",
             ru: "Найти место и открыть DiDi",
             es: "Buscar el lugar y abrir DiDi",
-            ko: "장소 검색 후 DiDi 열기"
+            ko: "장소 검색 후 DiDi 열기",
+            de: "Suchen und DiDi öffnen"
         )
     }
 }

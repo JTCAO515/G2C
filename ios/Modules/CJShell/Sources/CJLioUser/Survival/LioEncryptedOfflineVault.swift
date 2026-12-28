@@ -14,8 +14,8 @@ public enum LioStrictPIIScanner {
             try! NSRegularExpression(pattern: pattern, options: [.caseInsensitive])
         }
         return [
-            // 7-language room / suite / apt / unit labels (EN, ZH, JA, KO, FR, ES, RU).
-            compile(#"(?:\b(?:room|rm|suite|ste|apt|apartment|unit|chambre|habitaci[oó]n|hab|cuarto)\b|房间(?:号(?:码)?)?|房号|客房号?|客室(?:番号)?|号室|객실\s*(?:번호)?|호실|комната|номер)\s*(?:no\.?|num(?:ber)?|#|号(?:码)?|番号|번호|номер)?\s*(?:为|是)?\s*[:：#.=\-]?\s*[A-Z]?-?[0-9]{1,5}(?:-[0-9]{1,4})?[A-Z]?"#),
+            // 8-language room / suite / apt / unit labels (EN, ZH, JA, KO, FR, ES, RU, DE).
+            compile(#"(?:\b(?:room|rm|suite|ste|apt|apartment|unit|chambre|habitaci[oó]n|hab|cuarto|zimmer|wohnung)\b|房间(?:号(?:码)?)?|房号|客房号?|客室(?:番号)?|号室|객실\s*(?:번호)?|호실|комната|номер)\s*(?:no\.?|nr\.?|num(?:ber)?|#|号(?:码)?|番号|번호|номер)?\s*(?:为|是)?\s*[:：#.=\-]?\s*[A-Z]?-?[0-9]{1,5}(?:-[0-9]{1,4})?[A-Z]?"#),
             // Chinese floor + room combinations: "12楼808", "12层808室", "12F 808", "B1层203"
             compile(#"(?:[A-Z]?\d{1,3})\s*(?:楼|层|F)\s*[-#]?\s*\d{2,5}[A-Z]?(?:\s*(?:室|房|号房|号室))?"#),
             // Alphanumeric room suffix (explicit room/unit suffixes; never matches street "延安中路1218号"):

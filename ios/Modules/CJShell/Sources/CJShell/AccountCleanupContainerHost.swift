@@ -35,11 +35,23 @@ public struct AccountCleanupPresentation: Sendable {
 /// The choice after the fresh Apple authorization before confirming (#2408, CLEANUP-API@1.1) was cancelled or failed.
 public enum AccountCleanupAppleCopy {
     public static func notice(_ l: ShellLanguage) -> String {
-        l.text("Apple didn’t confirm. If you delete anyway, your Go2China account and its data are deleted as usual, but this app’s Sign in with Apple permission isn’t revoked. You can stop it yourself in Settings › your name › Sign-In & Security › Sign in with Apple.",
-               "没能向 Apple 确认。仍然注销的话，Go2China 账号和数据照常删除，但不会撤销本 App 的「通过 Apple 登录」授权。你可以之后在「设置 › 你的名字 › 登录与安全 › 通过 Apple 登录」里自己停用。")
+        l.pick(
+            en: "Apple didn’t confirm. If you delete anyway, your Go2China account and its data are deleted as usual, but this app’s Sign in with Apple permission isn’t revoked. You can stop it yourself in Settings › your name › Sign-In & Security › Sign in with Apple.",
+            zh: "没能向 Apple 确认。仍然注销的话，Go2China 账号和数据照常删除，但不会撤销本 App 的「通过 Apple 登录」授权。你可以之后在「设置 › 你的名字 › 登录与安全 › 通过 Apple 登录」里自己停用。",
+            fr: "Apple n’a pas confirmé. Si vous supprimez quand même, votre compte Go2China et ses données seront supprimés normalement, mais l’autorisation Connexion avec Apple de cette app ne sera pas révoquée. Vous pouvez la désactiver dans Réglages › votre nom › Connexion et sécurité › Connexion avec Apple.",
+            ja: "Apple での確認ができませんでした。このまま削除すると Go2China アカウントとデータは通常どおり削除されますが、このアプリの「Apple でサインイン」許可は取り消されません。あとで「設定 › 自分の名前 › サインインとセキュリティ › Apple でサインイン」から停止できます。",
+            ru: "Apple не подтвердила запрос. Если удалить аккаунт сейчас, аккаунт Go2China и его данные будут удалены как обычно, но разрешение «Вход с Apple» для этого приложения не отзовётся. Его можно отключить в «Настройки › ваше имя › Вход и безопасность › Вход с Apple».",
+            es: "Apple no lo confirmó. Si eliminas de todos modos, tu cuenta de Go2China y sus datos se borrarán con normalidad, pero el permiso de Iniciar sesión con Apple de esta app no se revocará. Puedes desactivarlo en Ajustes › tu nombre › Inicio de sesión y seguridad › Iniciar sesión con Apple.",
+            ko: "Apple 확인이 완료되지 않았어요. 그대로 삭제하면 Go2China 계정과 데이터는 정상 삭제되지만 이 앱의 ‘Apple로 로그인’ 권한은 해제되지 않습니다. 나중에 설정 › 내 이름 › 로그인 및 보안 › Apple로 로그인에서 직접 중단할 수 있어요.",
+            de: "Apple konnte nicht bestätigen. Wenn du trotzdem löschst, werden dein Go2China-Konto und deine Daten regulär gelöscht, die Berechtigung „Mit Apple anmelden“ für diese App wird jedoch nicht widerrufen. Du kannst sie unter Einstellungen › Dein Name › Anmeldung & Sicherheit › Mit Apple anmelden selbst beenden."
+        )
     }
-    public static func deleteAnyway(_ l: ShellLanguage) -> String { l.text("Delete anyway", "仍然注销") }
-    public static func back(_ l: ShellLanguage) -> String { l.text("Back", "返回") }
+    public static func deleteAnyway(_ l: ShellLanguage) -> String {
+        l.pick(en: "Delete anyway", zh: "仍然注销", fr: "Supprimer quand même", ja: "このまま削除", ru: "Удалить всё равно", es: "Eliminar de todos modos", ko: "그대로 삭제", de: "Trotzdem löschen")
+    }
+    public static func back(_ l: ShellLanguage) -> String {
+        l.pick(en: "Back", zh: "返回", fr: "Retour", ja: "戻る", ru: "Назад", es: "Atrás", ko: "뒤로", de: "Zurück")
+    }
 }
 
 /// Safe UI projection only. Credentials, native paths and original wire bytes

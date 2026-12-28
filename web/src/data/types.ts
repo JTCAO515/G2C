@@ -44,7 +44,7 @@ export interface PickItem {
 }
 
 export interface LocaleCopy {
-  code: 'en' | 'zh' | 'ja' | 'ko' | 'fr' | 'es' | 'ru' | 'ar';
+  code: 'en' | 'zh' | 'ja' | 'ko' | 'fr' | 'es' | 'ru' | 'de' | 'ar';
   seo: {
     title: string;
     description: string;

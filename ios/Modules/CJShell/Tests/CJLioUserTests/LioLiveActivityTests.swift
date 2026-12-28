@@ -478,7 +478,7 @@ struct LioLiveActivityTests {
           "remainingStayDays": -3,
           "isStayOverdue": true,
           "overdueDays": 3,
-          "languageCode": "de-DE",
+          "languageCode": "pt-BR",
           "deepLinkPath": "https://evil.example/?x=1",
           "updatedAtEpoch": 1700000000
         }
@@ -497,11 +497,11 @@ struct LioLiveActivityTests {
         #expect(decoded.deepLinkURL == LioLiveActivityDeepLink.visaStayCountdown)
     }
 
-    // MARK: - 5. 7-Language Copy Completeness (Zero Placeholders)
+    // MARK: - 5. 8-Language Copy Completeness (Zero Placeholders)
 
-    @Test func allSevenLanguagesHaveCompleteNonPlaceholderCopy() throws {
+    @Test func allEightLanguagesHaveCompleteNonPlaceholderCopy() throws {
         let forbiddenTokens = ["TODO", "TBD", "FIXME", "%@", "%d", "{", "}"]
-        #expect(LioLanguage.allCases.count == 7)
+        #expect(LioLanguage.allCases.count == 8)
 
         for lang in LioLanguage.allCases {
             var samples: [String] = [
@@ -1171,5 +1171,40 @@ struct LioLiveActivityTests {
         #expect(route.pendingURL == LioLiveActivityDeepLink.pickupArrival)
         #expect(route.take() == .driverCard)
         #expect(route.pendingURL == nil)
+    }
+
+    @Test @MainActor func germanLockScreenPIILabelsAreStrictlyRedacted() throws {
+        let germanPIISamples = [
+            "Reisepass: C01X00T47",
+            "Zimmer 1208",
+            "Zimmernummer: 805A",
+            "Buchung #BK884920",
+            "Reservierung REF99120",
+            "Bestätigung: CONF7731",
+            "Gast: Max Mustermann",
+            "Passagier: Anna Schmidt",
+            "Telefon: 030 1234567",
+            "Handy: 0176 9876543",
+            "Starke Erdnussallergie",
+            "Keine Schalentiere oder Meeresfrüchte",
+            "Notiz: Privatadresse im Anhang",
+        ]
+        for sample in germanPIISamples {
+            #expect(
+                LioLiveActivityPrivacyGuard.containsForbiddenPII(sample),
+                "German PII sample escaped lock-screen guard: \(sample)"
+            )
+            #expect(throws: LioLiveActivityValidationError.self) {
+                _ = try LioJourneyLiveActivitySnapshot(kind: .nextStop, primaryTitle: sample)
+            }
+            let redacted = LioJourneyLiveActivitySnapshot.redacted(
+                kind: .nextStop,
+                primaryTitle: sample,
+                secondarySubtitle: sample,
+                countdownLabel: sample
+            )
+            #expect(!LioLiveActivityPrivacyGuard.containsForbiddenPII(redacted.primaryTitle))
+            #expect(redacted.secondarySubtitle == nil)
+        }
     }
 }

@@ -7,7 +7,7 @@ from unittest.mock import patch
 from cj_api.i18n_locales import SUPPORTED_LOCALES, SWITCH_7LANG, SWITCH_ENABLED_LOCALES
 from cj_message import lio_cards, lio_chip_table, lio_followups as followups
 
-EXTRA_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko')
+EXTRA_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko', 'de')
 ALL_ENV = {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: ','.join(SUPPORTED_LOCALES)}
 PARTIAL_ENV = {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: 'zh,en,ja,ko'}
 PALACE = followups.Destination('故宫博物院', '116.397026,39.918058', '景山前街4号', 'The Palace Museum')
@@ -85,7 +85,7 @@ class FollowupsI18nTest(unittest.TestCase):
                     self.assertTrue(requests_save(expected_save))
                     self.assertFalse(planning_withdrawn(expected_save))
             self.assertEqual(
-                followups.allowed_actions('How do I pay with Alipay?', 'de')[0].label,
+                followups.allowed_actions('How do I pay with Alipay?', 'pt')[0].label,
                 followups.LABELS['payment_setup'][1],
             )
 

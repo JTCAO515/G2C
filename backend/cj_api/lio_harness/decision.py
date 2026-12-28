@@ -50,6 +50,50 @@ _TROUBLESHOOT_EN = (
     "can't pay", 'cannot pay', 'locked out', 'troubleshoot', 'went wrong',
     'fix this',
 )
+_TROUBLESHOOT_I18N = (
+    # German
+    'funktioniert nicht', 'geht nicht', 'fehlgeschlagen', 'fehler', 'abgelehnt', 'gesperrt',
+    'verloren', 'kann nicht bezahlen', 'kann mich nicht anmelden', 'problem beheben',
+    # French
+    'ne fonctionne pas', 'ne marche pas', 'échec', 'erreur', 'refusé', 'bloqué',
+    'perdu', 'impossible de payer', 'impossible de me connecter', 'dépanner',
+    # Spanish
+    'no funciona', 'falló', 'error', 'rechazado', 'bloqueado', 'perdido',
+    'no puedo pagar', 'no puedo iniciar sesión', 'solucionar',
+    # Japanese
+    '使えない', '開けない', 'ログインできない', '支払えない', 'エラー', '失敗', '拒否された', '紛失', '動かない',
+    # Korean
+    '안 돼요', '안돼요', '작동하지 않', '결제 실패', '로그인 안', '오류', '에러', '거절', '잃어버렸', '분실',
+    # Russian
+    'не работает', 'ошибка', 'отклонено', 'заблокировано', 'не проходит оплата',
+    'не могу войти', 'не могу оплатить', 'потерял', 'потеряла', 'сломалось',
+)
+_DE_NEGATED_VERBS = ('funktioniert', 'klappt', 'geht')
+
+
+def _has_de_negated_verb(text_lower):
+    """Pure-string check for German verb-second negations ('funktioniert ... nicht') without regex."""
+    for verb in _DE_NEGATED_VERBS:
+        start = 0
+        while True:
+            idx = text_lower.find(verb, start)
+            if idx == -1:
+                break
+            before_ok = idx == 0 or text_lower[idx - 1] not in _ASCII_TOKEN_CHARS
+            after_pos = idx + len(verb)
+            after_ok = after_pos >= len(text_lower) or text_lower[after_pos] not in _ASCII_TOKEN_CHARS
+            if before_ok and after_ok:
+                window = text_lower[after_pos:after_pos + 40]
+                for sep in ('.', '?', '!'):
+                    cut = window.find(sep)
+                    if cut != -1:
+                        window = window[:cut]
+                if _contains_phrase(window, 'nicht'):
+                    return True
+            start = idx + 1
+    return False
+
+
 _DECIDE_ZH = (
     '哪个好', '哪家好', '选哪个', '选哪家', '推荐哪', '对比', '比较', '二选一',
     '哪一个', '还是选', '更合适', '更好住', '更推荐',
@@ -58,6 +102,23 @@ _DECIDE_EN = (
     'which is better', 'which one', 'should i choose', 'should i pick',
     'should i stay', 'compare', 'comparison', 'vs', 'vs.', 'pick between',
     'choose between', 'better option', 'which hotel', 'which restaurant',
+)
+_DECIDE_I18N = (
+    # German
+    'was ist besser', 'welche stadt', 'welches hotel', 'welches restaurant', 'welches viertel',
+    'vergleichen', 'vergleich', 'entscheiden zwischen', 'bessere wahl', 'lohnt sich eher',
+    # French
+    'lequel est mieux', 'laquelle est mieux', 'comparer', 'comparaison', 'choisir entre',
+    'quel hôtel', 'quelle ville', 'quel restaurant',
+    # Spanish
+    'cuál es mejor', 'cual es mejor', 'comparar', 'comparación', 'elegir entre',
+    'qué hotel', 'qué ciudad', 'qué restaurante',
+    # Japanese
+    'どっちがいい', 'どちらがいい', '比較', 'どちらがおすすめ', 'どっちがおすすめ', 'どのホテル', 'どのエリア',
+    # Korean
+    '어디가 더 좋', '어느 쪽이', '비교', '어떤 호텔', '어느 도시', '둘 중',
+    # Russian
+    'что лучше', 'какой лучше', 'сравнить', 'сравнение', 'выбрать между', 'какой отель', 'какой город',
 )
 _ASCII_TOKEN_CHARS = frozenset('abcdefghijklmnopqrstuvwxyz0123456789_')
 
@@ -96,7 +157,10 @@ def classify_posture(request, route, gate):
     text = (getattr(request, 'text', '') or '').casefold()
     if getattr(gate, 'risk', None) is not None or getattr(gate, 'notice', ()):
         return 'troubleshoot'
-    if any(term in text for term in _TROUBLESHOOT_ZH) or any(_contains_phrase(text, term) for term in _TROUBLESHOOT_EN):
+    if (any(term in text for term in _TROUBLESHOOT_ZH)
+            or any(_contains_phrase(text, term) for term in _TROUBLESHOOT_EN)
+            or any(_contains_phrase(text, term) for term in _TROUBLESHOOT_I18N)
+            or _has_de_negated_verb(text)):
         return 'troubleshoot'
     intent_key = route.intent.key
     entry = getattr(request, 'entry', None)
@@ -106,7 +170,9 @@ def classify_posture(request, route, gate):
         return 'decide'
     if intent_key in ('trip_plan', 'trip_draft_plan'):
         return 'plan'
-    if any(term in text for term in _DECIDE_ZH) or any(_contains_phrase(text, term) for term in _DECIDE_EN):
+    if (any(term in text for term in _DECIDE_ZH)
+            or any(_contains_phrase(text, term) for term in _DECIDE_EN)
+            or any(_contains_phrase(text, term) for term in _DECIDE_I18N)):
         return 'decide'
     return 'explain'
 
@@ -681,34 +747,80 @@ QUESTION_TEMPLATES = {
     'arrival_time': {
         'zh': '你预计几点到店或入住？',
         'en': 'What time do you expect to arrive or check in?',
+        'fr': 'À quelle heure prévoyez-vous d’arriver ou de faire le check-in ?',
+        'ja': '何時ごろ到着・チェックインの予定ですか？',
+        'ru': 'Во сколько вы планируете прибыть или заселиться?',
+        'es': '¿A qué hora esperas llegar o hacer el check-in?',
+        'ko': '몇 시쯤 도착하거나 체크인하실 예정인가요?',
+        'de': 'Um wie viel Uhr planen Sie anzukommen oder einzuchecken?',
     },
     'budget_cny': {
         'zh': '你这次的大致预算上限是多少（人民币或你常用的币种都可以）？',
         'en': 'What is your approximate budget ceiling (in your preferred currency or CNY)?',
+        'fr': 'Quel est votre budget maximal approximatif (dans votre devise ou en CNY) ?',
+        'ja': 'おおよその予算上限はどのくらいですか（普段お使いの通貨でも人民元でも構いません）？',
+        'ru': 'Каков ваш примерный верхний предел бюджета (в удобной валюте или в юанях)?',
+        'es': '¿Cuál es tu presupuesto máximo aproximado (en tu moneda habitual o en CNY)?',
+        'ko': '대략적인 예산 상한은 얼마인가요(편한 통화나 위안화 모두 괜찮아요)?',
+        'de': 'Wo liegt Ihre ungefähre Budgetobergrenze (in Ihrer Wunschwährung oder CNY)?',
     },
     'step_free_entry': {
         'zh': '这次是否需要全程无障碍通行？',
         'en': 'Do you need step-free access throughout?',
+        'fr': 'Avez-vous besoin d’un accès entièrement sans marches ?',
+        'ja': '全行程でバリアフリー（段差なし）が必要ですか？',
+        'ru': 'Нужен ли безбарьерный доступ без ступеней на всём маршруте?',
+        'es': '¿Necesitas acceso sin escalones durante todo el recorrido?',
+        'ko': '전 구간에 계단 없는 무장애 이동이 필요하신가요?',
+        'de': 'Benötigen Sie durchgehend barrierefreien Zugang ohne Stufen?',
     },
     'allergen_safe': {
         'zh': '有没有需要严格避开的过敏原？',
         'en': 'Are there specific allergens that must be avoided?',
+        'fr': 'Y a-t-il des allergènes précis à éviter absolument ?',
+        'ja': '厳密に避けるべきアレルゲンはありますか？',
+        'ru': 'Есть ли конкретные аллергены, которых нужно строго избегать?',
+        'es': '¿Hay alérgenos específicos que debas evitar estrictamente?',
+        'ko': '반드시 피해야 할 특정 알레르기 유발 식품이 있나요?',
+        'de': 'Gibt es bestimmte Allergene, die strikt vermieden werden müssen?',
     },
     'halal': {
         'zh': '是否必须是清真认证的餐厅？',
         'en': 'Does the restaurant need to be verified halal?',
+        'fr': 'Le restaurant doit-il obligatoirement être certifié halal ?',
+        'ja': 'ハラル認証済みのレストランである必要がありますか？',
+        'ru': 'Ресторан обязательно должен быть сертифицирован как халяльный?',
+        'es': '¿El restaurante tiene que ser obligatoriamente halal certificado?',
+        'ko': '반드시 할랄 인증 식당이어야 하나요?',
+        'de': 'Muss das Restaurant zwingend halal-zertifiziert sein?',
     },
 }
 
+_GENERIC_QUESTION_TEMPLATES = {
+    'zh': '请先确认一下“{label}”的具体要求？',
+    'en': 'Could you confirm your requirement for {label}?',
+    'fr': 'Pouvez-vous confirmer votre exigence concernant « {label} » ?',
+    'ja': '「{label}」についての具体的なご希望を教えていただけますか？',
+    'ru': 'Уточните, пожалуйста, ваше требование по пункту «{label}»?',
+    'es': '¿Puedes confirmar tu requisito sobre «{label}»?',
+    'ko': '‘{label}’에 대한 구체적인 조건을 확인해 주실 수 있나요?',
+    'de': 'Könnten Sie Ihre Anforderung für „{label}“ kurz bestätigen?',
+}
+
+
+def _resolve_8lang(locale):
+    from ..i18n_locales import SUPPORTED_LOCALES, normalize_locale
+    return normalize_locale(locale, enabled=SUPPORTED_LOCALES)
+
 
 def discriminating_question_text(question_key, *, locale='zh'):
-    """Return one crisp clarifying question for `question_key` (never bundles multiple questions)."""
-    zh = locale == 'zh'
+    """Return one crisp clarifying question for `question_key` in any of the 8 supported locales."""
+    lang = _resolve_8lang(locale)
     template = QUESTION_TEMPLATES.get(question_key)
     if template is not None:
-        return template['zh' if zh else 'en']
+        return template.get(lang, template['en'])
     label = ' '.join(str(question_key or 'preference').replace('_', ' ').split())
-    return f'请先确认一下“{label}”的具体要求？' if zh else f'Could you confirm your requirement for {label}?'
+    return _GENERIC_QUESTION_TEMPLATES.get(lang, _GENERIC_QUESTION_TEMPLATES['en']).format(label=label)
 
 
 def _is_valid_place_id(value):

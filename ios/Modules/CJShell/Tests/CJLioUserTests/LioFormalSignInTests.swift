@@ -63,7 +63,7 @@ struct LioFormalSignInTests {
         let button = String(text[start.lowerBound..<end.lowerBound])
         #expect(button.components(separatedBy: ".accessibilityHint(hint)").count - 1 == 2, "Apple and drawn branches")
         #expect(button.components(separatedBy: ".accessibilityHint(").count - 1 == 2)
-        #expect(button.contains(#"private var hint: String { placeholder ? language.text("Coming soon", "即将开放") : "" }"#))
+        #expect(button.contains(#"private var hint: String { placeholder ? LioSignInACopy.comingSoonTitle(language) : "" }"#))
     }
 
     /// While a sign-in runs the channels are disabled. SwiftUI's .disabled does not reach Apple's UIKit button, so the

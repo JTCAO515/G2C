@@ -28,6 +28,7 @@ enum LioShopCategory: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Обычный товар"
             case .spanish: "Artículo general"
             case .korean: "일반 상품"
+            case .german: "Allgemeiner Artikel"
             }
         case .electronics:
             switch language {
@@ -38,6 +39,7 @@ enum LioShopCategory: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Электроника"
             case .spanish: "Electrónica"
             case .korean: "전자제품"
+            case .german: "Elektronik"
             }
         case .craftTeaJade:
             switch language {
@@ -48,6 +50,7 @@ enum LioShopCategory: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Ремёсла, чай и нефрит"
             case .spanish: "Artesanía, té y jade"
             case .korean: "공예품·차·옥"
+            case .german: "Kunsthandwerk, Tee & Jade"
             }
         case .luxury:
             switch language {
@@ -58,6 +61,7 @@ enum LioShopCategory: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Люксовые товары"
             case .spanish: "Artículos de lujo"
             case .korean: "명품"
+            case .german: "Luxusartikel"
             }
         }
     }
@@ -117,6 +121,13 @@ enum LioShopCategory: String, CaseIterable, Identifiable, Sendable {
                     "공식 영수증이나 세금계산서, 세금 안내, 서면 반품 규정이 제공되는지 확인하세요.",
                     "Lio는 사진만으로 진위 여부를 판별하거나 가치를 산정할 수 없습니다.",
                 ]
+            case .german:
+                return [
+                    "Lass dir Material-, Qualitäts- und Herkunftsangaben auf der Verpackung zeigen.",
+                    "Prüfe bei Tee oder verpackten Waren Nettogewicht, Herstellungsdatum und Chargenangaben.",
+                    "Frage nach einer offiziellen Rechnung, Steuerhinweisen und schriftlichen Rückgaberegeln.",
+                    "Lio kann Artikel anhand von Fotos weder auf Echtheit prüfen noch bewerten.",
+                ]
             }
         case .luxury:
             switch language {
@@ -169,6 +180,13 @@ enum LioShopCategory: String, CaseIterable, Identifiable, Sendable {
                     "결제 전에 취급 라벨, 봉인 태그, 서면 교환·환불 조건을 확인하세요.",
                     "Lio는 사진만으로 명품의 진위 여부를 판별하거나 가치를 산정할 수 없습니다.",
                 ]
+            case .german:
+                return [
+                    "Prüfe im Geschäft den genauen Modellcode, die Größe, das Materialetikett und das mitgelieferte Zubehör.",
+                    "Frage, ob ein offizieller Kaufbeleg, ein Steuerrückerstattungsformular und eine internationale Garantiekarte enthalten sind.",
+                    "Prüfe vor dem Bezahlen Pflegeetiketten, Siegel und schriftliche Rückgabe- oder Umtauschfristen.",
+                    "Lio kann Luxusartikel anhand von Fotos weder auf Echtheit prüfen noch bewerten.",
+                ]
             }
         case .electronics:
             switch language {
@@ -207,6 +225,11 @@ enum LioShopCategory: String, CaseIterable, Identifiable, Sendable {
                     "지역 버전, 전압 및 플러그 규격, 용량, 동봉 케이블·어댑터를 확인하세요.",
                     "거주 국가나 지역에서 국제 보증이 적용되는지 문의하세요.",
                 ]
+            case .german:
+                return [
+                    "Prüfe Regionalversion, Spannung bzw. Steckertyp, Speicherkapazität sowie mitgelieferte Kabel oder Adapter.",
+                    "Frage nach, ob die internationale Garantie in deinem Heimatland gilt.",
+                ]
             }
         case .general:
             return []
@@ -237,6 +260,7 @@ enum LioShopSpecKey: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Бренд"
             case .spanish: "Marca"
             case .korean: "브랜드"
+            case .german: "Marke"
             }
         case .model:
             switch language {
@@ -247,6 +271,7 @@ enum LioShopSpecKey: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Модель / артикул"
             case .spanish: "Modelo / SKU"
             case .korean: "모델 / 품번"
+            case .german: "Modell / Art.-Nr."
             }
         case .variant:
             switch language {
@@ -257,6 +282,7 @@ enum LioShopSpecKey: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Версия / регион"
             case .spanish: "Versión / región"
             case .korean: "버전 / 지역"
+            case .german: "Variante / Region"
             }
         case .capacity:
             switch language {
@@ -267,6 +293,7 @@ enum LioShopSpecKey: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Объём / количество"
             case .spanish: "Capacidad / cantidad"
             case .korean: "용량 / 수량"
+            case .german: "Kapazität / Menge"
             }
         case .accessories:
             switch language {
@@ -277,6 +304,7 @@ enum LioShopSpecKey: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Аксессуары"
             case .spanish: "Accesorios"
             case .korean: "구성품"
+            case .german: "Zubehör"
             }
         }
     }
@@ -292,6 +320,7 @@ enum LioShopSpecKey: String, CaseIterable, Identifiable, Sendable {
             case .russian: "напр., Sony"
             case .spanish: "p. ej., Sony"
             case .korean: "예: Sony"
+            case .german: "z. B. Sony"
             }
         case .model:
             switch language {
@@ -302,6 +331,7 @@ enum LioShopSpecKey: String, CaseIterable, Identifiable, Sendable {
             case .russian: "напр., WH-1000XM5"
             case .spanish: "p. ej., WH-1000XM5"
             case .korean: "예: WH-1000XM5"
+            case .german: "z. B. WH-1000XM5"
             }
         case .variant:
             switch language {
@@ -312,6 +342,7 @@ enum LioShopSpecKey: String, CaseIterable, Identifiable, Sendable {
             case .russian: "напр., версия для материкового Китая"
             case .spanish: "p. ej., edición China continental"
             case .korean: "예: 중국 내수판"
+            case .german: "z. B. Festlandchina-Version"
             }
         case .capacity:
             switch language {
@@ -322,6 +353,7 @@ enum LioShopSpecKey: String, CaseIterable, Identifiable, Sendable {
             case .russian: "напр., 256 ГБ или 100 г"
             case .spanish: "p. ej., 256 GB o 100 g"
             case .korean: "예: 256GB 또는 100g"
+            case .german: "z. B. 256 GB oder 100 g"
             }
         case .accessories:
             switch language {
@@ -332,6 +364,7 @@ enum LioShopSpecKey: String, CaseIterable, Identifiable, Sendable {
             case .russian: "напр., зарядка, футляр"
             case .spanish: "p. ej., cargador, estuche"
             case .korean: "예: 충전기, 케이스"
+            case .german: "z. B. Ladegerät, Etui"
             }
         }
     }
@@ -355,6 +388,7 @@ enum LioShopSpecMatch: Equatable, Sendable, CaseIterable, Identifiable {
             case .russian: "Совпадает"
             case .spanish: "Coincide"
             case .korean: "일치"
+            case .german: "Stimmt überein"
             }
         case .mismatched:
             switch language {
@@ -365,6 +399,7 @@ enum LioShopSpecMatch: Equatable, Sendable, CaseIterable, Identifiable {
             case .russian: "Отличается"
             case .spanish: "Diferente"
             case .korean: "불일치"
+            case .german: "Abweichend"
             }
         case .unknown:
             switch language {
@@ -375,6 +410,7 @@ enum LioShopSpecMatch: Equatable, Sendable, CaseIterable, Identifiable {
             case .russian: "Не подтверждено"
             case .spanish: "Sin confirmar"
             case .korean: "미확인"
+            case .german: "Unbestätigt"
             }
         }
     }
@@ -398,6 +434,7 @@ enum LioShopTriState: Equatable, Sendable, CaseIterable, Identifiable {
             case .russian: "Да"
             case .spanish: "Sí"
             case .korean: "예"
+            case .german: "Ja"
             }
         case .no:
             switch language {
@@ -408,6 +445,7 @@ enum LioShopTriState: Equatable, Sendable, CaseIterable, Identifiable {
             case .russian: "Нет"
             case .spanish: "No"
             case .korean: "아니요"
+            case .german: "Nein"
             }
         case .unknown:
             switch language {
@@ -418,6 +456,7 @@ enum LioShopTriState: Equatable, Sendable, CaseIterable, Identifiable {
             case .russian: "Не подтверждено"
             case .spanish: "Sin confirmar"
             case .korean: "미확인"
+            case .german: "Unbestätigt"
             }
         }
     }
@@ -441,6 +480,7 @@ enum LioShopSubpanel: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Детали"
             case .spanish: "Detalles"
             case .korean: "사양"
+            case .german: "Daten"
             }
         case .compare:
             switch language {
@@ -451,6 +491,7 @@ enum LioShopSubpanel: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Сравнить"
             case .spanish: "Comparar"
             case .korean: "비교"
+            case .german: "Vergleichen"
             }
         case .gift:
             switch language {
@@ -461,6 +502,7 @@ enum LioShopSubpanel: String, CaseIterable, Identifiable, Sendable {
             case .russian: "Подарки"
             case .spanish: "Regalos"
             case .korean: "선물"
+            case .german: "Geschenke"
             }
         }
     }
@@ -531,6 +573,11 @@ enum LioShopDepartureCheck: Equatable, Sendable {
                 )
             case .korean:
                 LioPluralForms(other: "예상 도착일이 출국 {count}일 전입니다.")
+            case .german:
+                LioPluralForms(
+                    one: "Die voraussichtliche Ankunft liegt {count} Tag vor deiner Abreise.",
+                    other: "Die voraussichtliche Ankunft liegt {count} Tage vor deiner Abreise."
+                )
             }
             return LioLocalizer.interpolate(forms.resolve(count: days, for: language), arguments: ["count": "\(days)"])
         case .arrivesOnDepartureDay:
@@ -549,6 +596,8 @@ enum LioShopDepartureCheck: Equatable, Sendable {
                 "La llegada estimada coincide con tu día de salida: deja margen o compra en la tienda."
             case .korean:
                 "예상 도착일이 출국 당일입니다. 여유를 두거나 매장에서 직접 구매하세요."
+            case .german:
+                "Die voraussichtliche Ankunft fällt auf deinen Abreisetag – plane Puffer ein oder kaufe im Geschäft."
             }
         case .afterDeparture(let daysLate):
             let forms: LioPluralForms = switch language {
@@ -577,6 +626,11 @@ enum LioShopDepartureCheck: Equatable, Sendable {
                 )
             case .korean:
                 LioPluralForms(other: "예상 도착일이 출국 {count}일 후입니다.")
+            case .german:
+                LioPluralForms(
+                    one: "Die voraussichtliche Ankunft liegt {count} Tag nach deiner Abreise.",
+                    other: "Die voraussichtliche Ankunft liegt {count} Tage nach deiner Abreise."
+                )
             }
             return LioLocalizer.interpolate(forms.resolve(count: daysLate, for: language), arguments: ["count": "\(daysLate)"])
         case .arrivalDatePassed:
@@ -595,6 +649,8 @@ enum LioShopDepartureCheck: Equatable, Sendable {
                 "Esa fecha de llegada estimada ya pasó. Actualízala antes de decidir."
             case .korean:
                 "선택한 예상 도착일이 이미 지났습니다. 결정하기 전에 날짜를 수정해 주세요."
+            case .german:
+                "Dieses voraussichtliche Ankunftsdatum liegt in der Vergangenheit. Bitte aktualisiere es vor deiner Entscheidung."
             }
         case .missingDepartureDate:
             return switch language {
@@ -612,6 +668,8 @@ enum LioShopDepartureCheck: Equatable, Sendable {
                 "La fecha de salida aún no está configurada: confirma el plazo manualmente antes de pedir por internet."
             case .korean:
                 "출국 날짜가 설정되지 않았습니다. 온라인 주문 전에 도착 일정을 직접 확인하세요."
+            case .german:
+                "Kein Abreisedatum festgelegt – prüfe die Lieferzeit vor einer Online-Bestellung selbst."
             }
         case .missingArrivalDate:
             return switch language {
@@ -622,6 +680,7 @@ enum LioShopDepartureCheck: Equatable, Sendable {
             case .russian: "Ожидаемая дата доставки пока не указана."
             case .spanish: "Aún no se ha indicado una fecha estimada de llegada."
             case .korean: "예상 도착일이 아직 입력되지 않았습니다."
+            case .german: "Noch kein voraussichtliches Ankunftsdatum eingegeben."
             }
         }
     }
@@ -784,6 +843,8 @@ struct LioShopCompareOutcome: Equatable, Sendable {
                     "El precio en tienda (\(storeText)) es \(diff) mayor que tu referencia (\(refText)). Revisa versión, garantía, impuestos y plazo antes de tu salida."
                 case .korean:
                     "매장 가격(\(storeText))이 참고 샘플(\(refText))보다 \(diff) 높습니다. 버전, 보증, 세금, 출국 전 도착 일정을 먼저 확인하세요."
+                case .german:
+                    "Der Ladenpreis (\(storeText)) liegt \(diff) über deinem Referenzbeispiel (\(refText)). Prüfe vor deiner Entscheidung Variante, Garantie, Steuern und Lieferzeit vor der Abreise."
                 }
             case .lower:
                 let diff = LioMenuSubtotal.formatCNY(-deltaCNY)
@@ -802,6 +863,8 @@ struct LioShopCompareOutcome: Equatable, Sendable {
                     "El precio en tienda (\(storeText)) es \(diff) menor que tu referencia (\(refText)). Revisa bien especificaciones, accesorios, impuestos y factura."
                 case .korean:
                     "매장 가격(\(storeText))이 참고 샘플(\(refText))보다 \(diff) 낮습니다. 사양, 구성품, 세금, 영수증 조건을 다시 확인하세요."
+                case .german:
+                    "Der Ladenpreis (\(storeText)) liegt \(diff) unter deinem Referenzbeispiel (\(refText)). Prüfe genaue Daten, Zubehör, Steuern und Rechnungsbedingungen doppelt."
                 }
             case .equal:
                 return switch language {
@@ -819,6 +882,8 @@ struct LioShopCompareOutcome: Equatable, Sendable {
                     "El precio en tienda coincide con tu referencia (\(storeText)). Revisa garantía, impuestos y condiciones de devolución."
                 case .korean:
                     "매장 가격이 참고 샘플(\(storeText))과 같습니다. 보증, 세금, 반품 규정을 확인하세요."
+                case .german:
+                    "Der Ladenpreis entspricht deinem Referenzbeispiel (\(storeText)). Prüfe Garantie, Steuern und Rückgaberegeln."
                 }
             }
         }
@@ -899,6 +964,7 @@ struct LioShopCompareOutcome: Equatable, Sendable {
             case .russian: "Совпадающие характеристики (проверьте условия)"
             case .spanish: "Mismas especificaciones (revisa detalles)"
             case .korean: "동일 사양 참고(세부 조건 확인)"
+            case .german: "Gleiche Daten (Details prüfen)"
             }
         case .similarOnly:
             switch language {
@@ -909,6 +975,7 @@ struct LioShopCompareOutcome: Equatable, Sendable {
             case .russian: "Только похожий товар — характеристики отличаются"
             case .spanish: "Solo artículo similar: las especificaciones difieren"
             case .korean: "유사 상품 참고만 가능(사양 차이 있음)"
+            case .german: "Nur ähnlicher Artikel – Daten weichen ab"
             }
         case .insufficientInfo:
             switch language {
@@ -919,6 +986,7 @@ struct LioShopCompareOutcome: Equatable, Sendable {
             case .russian: "Недостаточно данных — не отмечено как тот же товар"
             case .spanish: "Faltan detalles: no se marca como el mismo artículo"
             case .korean: "정보 부족으로 동일 상품으로 표시하지 않음"
+            case .german: "Weitere Angaben nötig – nicht als derselbe Artikel markiert"
             }
         }
     }
@@ -941,11 +1009,13 @@ struct LioShopCompareOutcome: Equatable, Sendable {
                 "Las cuatro especificaciones clave están completas y marcadas como coincidentes con tu captura de referencia. Aun así confirma impuestos, garantía, factura y devoluciones en tienda."
             case .korean:
                 "브랜드·모델·버전·용량 4가지 핵심 사양이 입력되고 참고 스크린샷과 일치합니다. 매장에서 세금·보증·영수증·반품 조건도 꼭 확인하세요."
+            case .german:
+                "Alle vier Kerndaten sind ausgefüllt und stimmen laut Prüfung mit deinem Referenz-Screenshot überein. Bestätige im Geschäft trotzdem Steuern, Garantie, Rechnung und Rückgaberegeln."
             }
         case .similarOnly:
             let titles = mismatchedSpecs.map { $0.title(language) }
             let names = (language == .english || language == .chinese)
-                ? titles.joined(separator: language.text(", ", "、"))
+                ? titles.joined(separator: language == .chinese ? "、" : ", ")
                 : LioLocalizedFormat.list(titles, kind: .and, width: .standard, language: language)
             return switch language {
             case .english:
@@ -962,11 +1032,13 @@ struct LioShopCompareOutcome: Equatable, Sendable {
                 "Hay diferencias en: \(names). Compara especificaciones y accesorios por separado en lugar de tratarlos como el mismo artículo."
             case .korean:
                 "다음 항목에 차이가 있습니다: \(names). 동일 상품으로 가격을 비교하지 말고 사양과 구성품을 따로 확인하세요."
+            case .german:
+                "Unterschiede bei: \(names). Vergleiche Daten und Zubehör getrennt, statt beide als denselben Artikel zu werten."
             }
         case .insufficientInfo:
             let titles = missingOrUnconfirmedSpecs.map { $0.title(language) }
             let names = (language == .english || language == .chinese)
-                ? titles.joined(separator: language.text(", ", "、"))
+                ? titles.joined(separator: language == .chinese ? "、" : ", ")
                 : LioLocalizedFormat.list(titles, kind: .and, width: .standard, language: language)
             return switch language {
             case .english:
@@ -983,6 +1055,8 @@ struct LioShopCompareOutcome: Equatable, Sendable {
                 "Falta o no está confirmado: \(names). Los artículos con datos incompletos nunca se marcan como el mismo modelo."
             case .korean:
                 "비어 있거나 미확인인 항목: \(names). 핵심 사양이 부족하면 동일 모델로 표시하지 않습니다."
+            case .german:
+                "Noch offen oder unbestätigt: \(names). Artikel mit unvollständigen Daten werden nie als dasselbe Modell markiert."
             }
         }
     }
@@ -1085,6 +1159,13 @@ enum LioShopInquiryCard {
                 "3. 국제 보증 또는 공식 보증이 지원되나요?",
                 "4. 교환·환불 기한과 조건은 어떻게 되나요?",
             ]
+        case .german:
+            [
+                "1. Gibt es einen offiziellen Kaufbeleg oder eine reguläre Rechnung?",
+                "2. Enthält dieser Preis die Steuern und ist eine Steuerrückerstattung möglich?",
+                "3. Gilt eine internationale oder offizielle Garantie?",
+                "4. Wie lauten Fristen und Bedingungen für Rückgabe oder Umtausch?",
+            ]
         }
         let travellerNote: String = switch language {
         case .english, .chinese:
@@ -1099,6 +1180,8 @@ enum LioShopInquiryCard {
             "Solo para preguntas en la tienda: sin afirmaciones de autenticidad ni tasación."
         case .korean:
             "매장 문의용이며 진위 판별이나 가치 산정 내용은 포함되지 않습니다."
+        case .german:
+            "Nur für Fragen im Geschäft – keine Aussagen zu Echtheit oder Wert."
         }
 
         return LioShowCardContent(
@@ -1151,6 +1234,7 @@ struct LioShopGiftRequest: Equatable, Sendable {
                 case .russian: "Родители"
                 case .spanish: "Padres"
                 case .korean: "부모님"
+                case .german: "Eltern"
                 }
             case .partner:
                 switch language {
@@ -1161,6 +1245,7 @@ struct LioShopGiftRequest: Equatable, Sendable {
                 case .russian: "Партнёр"
                 case .spanish: "Pareja"
                 case .korean: "연인·배우자"
+                case .german: "Partner:in"
                 }
             case .friend:
                 switch language {
@@ -1171,6 +1256,7 @@ struct LioShopGiftRequest: Equatable, Sendable {
                 case .russian: "Друг"
                 case .spanish: "Amistad"
                 case .korean: "친구"
+                case .german: "Freund:in"
                 }
             case .colleague:
                 switch language {
@@ -1181,6 +1267,7 @@ struct LioShopGiftRequest: Equatable, Sendable {
                 case .russian: "Коллега"
                 case .spanish: "Colega"
                 case .korean: "동료"
+                case .german: "Kolleg:in"
                 }
             case .child:
                 switch language {
@@ -1191,6 +1278,7 @@ struct LioShopGiftRequest: Equatable, Sendable {
                 case .russian: "Ребёнок"
                 case .spanish: "Niño/a"
                 case .korean: "아이"
+                case .german: "Kind"
                 }
             case .host:
                 switch language {
@@ -1201,6 +1289,7 @@ struct LioShopGiftRequest: Equatable, Sendable {
                 case .russian: "Хозяин / старший"
                 case .spanish: "Anfitrión"
                 case .korean: "호스트·어른"
+                case .german: "Gastgeber:in"
                 }
             }
         }
@@ -1225,6 +1314,7 @@ struct LioShopGiftRequest: Equatable, Sendable {
                 case .russian: "До ¥100"
                 case .spanish: "Menos de ¥100"
                 case .korean: "¥100 미만"
+                case .german: "Unter ¥100"
                 }
             case .from100To300: "¥100–¥300"
             case .from300To800: "¥300–¥800"
@@ -1237,6 +1327,7 @@ struct LioShopGiftRequest: Equatable, Sendable {
                 case .russian: "От ¥800"
                 case .spanish: "Más de ¥800"
                 case .korean: "¥800 이상"
+                case .german: "Über ¥800"
                 }
             }
         }
@@ -1262,6 +1353,7 @@ struct LioShopGiftRequest: Equatable, Sendable {
                 case .russian: "Только ручная кладь"
                 case .spanish: "Solo equipaje de mano"
                 case .korean: "기내 반입만"
+                case .german: "Nur Handgepäck"
                 }
             case .checkedBagAllowed:
                 switch language {
@@ -1272,6 +1364,7 @@ struct LioShopGiftRequest: Equatable, Sendable {
                 case .russian: "Можно в багаж"
                 case .spanish: "Apto para facturar"
                 case .korean: "위탁 수하물 가능"
+                case .german: "Aufgabegepäck OK"
                 }
             case .fragileSensitive:
                 switch language {
@@ -1282,6 +1375,7 @@ struct LioShopGiftRequest: Equatable, Sendable {
                 case .russian: "Без хрупкого"
                 case .spanish: "Evitar frágiles"
                 case .korean: "파손 주의 제외"
+                case .german: "Nichts Zerbrechliches"
                 }
             case .noLiquids:
                 switch language {
@@ -1292,6 +1386,7 @@ struct LioShopGiftRequest: Equatable, Sendable {
                 case .russian: "Без жидкостей"
                 case .spanish: "Sin líquidos"
                 case .korean: "액체 제외"
+                case .german: "Keine Flüssigkeiten"
                 }
             case .lightweightOnly:
                 switch language {
@@ -1302,6 +1397,7 @@ struct LioShopGiftRequest: Equatable, Sendable {
                 case .russian: "Лёгкий вес"
                 case .spanish: "Ligero"
                 case .korean: "가벼운 선물"
+                case .german: "Leichtgewicht"
                 }
             }
         }
@@ -1408,6 +1504,8 @@ struct LioShopGiftPlan: Equatable, Sendable {
             "Solo para esta sesión: no se guarda en la memoria de Lio ni en tus notas alimentarias."
         case .korean:
             "이번 세션에서만 참고하며 Lio 기억이나 식단·알레르기 메모에 저장되지 않습니다."
+        case .german:
+            "Nur für diese Sitzung – wird nicht in Lios Erinnerungen oder Ernährungsnotizen gespeichert."
         }
     }
 }
@@ -1471,6 +1569,12 @@ enum LioShopGiftRecommender {
                             tradeoff: "큰 선물 세트에 비해 포장이 다소 소박합니다.",
                             packingNote: "건조 고체라 기내·위탁 모두 무난합니다. 순중량 라벨을 확인하세요."
                         ),
+                        .german: LioShopGiftLocalizedText(
+                            title: "Loser Tee in der Metalldose (trocken)",
+                            why: "Leicht zu teilen, mit klar angegebenem Herstellungsdatum und Nettogewicht.",
+                            tradeoff: "Die kompakte Dose wirkt schlichter als große Geschenksets.",
+                            packingNote: "Trockenes Gut – geeignet für Hand- und Aufgabegepäck. Gewicht auf dem Etikett prüfen."
+                        ),
                     ]
                 )
             }
@@ -1518,6 +1622,12 @@ enum LioShopGiftRecommender {
                         why: "가볍고 액체가 없으며 소재·세탁 라벨이 명확해 격식 있는 선물로 어울립니다.",
                         tradeoff: "색상 취향이 다를 수 있어 무난한 톤을 고르고 교환 조건을 확인하세요.",
                         packingNote: "부드럽고 깨지지 않아 기내 가방에 납작하게 접어 넣기 좋습니다."
+                    ),
+                    .german: LioShopGiftLocalizedText(
+                        title: "Seidenmisch-Schal (mit Pflegeetikett)",
+                        why: "Leicht, flüssigkeitsfrei und bei klarer Materialangabe ideal als gepflegtes Geschenk.",
+                        tradeoff: "Farbvorlieben variieren – wähle neutrale Töne und frag nach Umtauschregeln.",
+                        packingNote: "Weich, unzerbrechlich und flach im Handgepäck verstaubar."
                     ),
                 ]
             )
@@ -1567,6 +1677,12 @@ enum LioShopGiftRecommender {
                         tradeoff: "나눠 먹는 다과보다 개인 취향을 더 타는 편입니다.",
                         packingNote: "납작하고 깨지지 않아 기내 수하물에 잘 들어갑니다."
                     ),
+                    .german: LioShopGiftLocalizedText(
+                        title: "Besticktes Seidenetui oder Seidentuch",
+                        why: "Kompaktes Andenken mit klarem Textiletikett und ohne Flüssigkeitsbeschränkung.",
+                        tradeoff: "Stärker vom persönlichen Geschmack abhängig als gemeinsamer Genuss.",
+                        packingNote: "Flach, unzerbrechlich, passt mühelos ins Handgepäck."
+                    ),
                 ]
             )
         case .colleague:
@@ -1614,6 +1730,12 @@ enum LioShopGiftRecommender {
                         why: "사무실에서 나누기 쉽고 성분표와 유통기한 표시가 명확한 제품을 고를 수 있습니다.",
                         tradeoff: "작은 문구 세트보다 가방 부피를 더 차지합니다.",
                         packingNote: "건조 식품이며 천 가방에 넣을 때는 얇은 상자가 눌리지 않게 주의하세요."
+                    ),
+                    .german: LioShopGiftLocalizedText(
+                        title: "Einzeln verpackte Teebeutel oder trockenes Gebäck",
+                        why: "Im Büro leicht zu teilen; wähle Packungen mit klaren Zutaten- und Datumsangaben.",
+                        tradeoff: "Nimmt mehr Platz ein als ein kleines Schreibwarenset.",
+                        packingNote: "Trockenes Gut – dünne Gebäckschachteln in weichen Taschen vor Druck schützen."
                     ),
                 ]
             )
@@ -1663,6 +1785,12 @@ enum LioShopGiftRecommender {
                         tradeoff: "아주 어린 아이에게는 인형보다 내구성이 떨어집니다.",
                         packingNote: "납작하고 깨지지 않아 배낭이나 기내 가방에 넣기 좋습니다."
                     ),
+                    .german: LioShopGiftLocalizedText(
+                        title: "Illustriertes Museums-Schreibwaren- & Stickerset",
+                        why: "Verspielt, leicht, flüssigkeitsfrei und gut anhand der Altersangabe prüfbar.",
+                        tradeoff: "Für sehr kleine Kinder weniger robust als ein Plüschtier.",
+                        packingNote: "Flach und unzerbrechlich für Rucksack oder Handgepäck."
+                    ),
                 ]
             )
         case .friend:
@@ -1710,6 +1838,12 @@ enum LioShopGiftRecommender {
                         why: "가볍고 튼튼하며 도시 테마에 맞춰 고르기 쉽습니다.",
                         tradeoff: "일상적으로 소모하는 다과보다 기념·소장 성격이 강합니다.",
                         packingNote: "고체·무액체·비파손 품목이라 기내에서 자리를 거의 차지하지 않습니다."
+                    ),
+                    .german: LioShopGiftLocalizedText(
+                        title: "Emaille-Pin oder Metall-Lesezeichen-Set",
+                        why: "Leicht, langlebig und passend zum Stadtmotiv wählbar.",
+                        tradeoff: "Eher ein Andenken zum Aufbewahren als etwas zum Verbrauchen.",
+                        packingNote: "Fest, flüssigkeitsfrei, unzerbrechlich – sehr kompakt im Handgepäck."
                     ),
                 ]
             )
@@ -1769,6 +1903,12 @@ enum LioShopGiftRecommender {
                         tradeoff: "무겁고 깨지기 쉬워 꼼꼼한 완충 포장이 필요합니다.",
                         packingNote: "파손 주의 품목: 완충 박스 포장을 요청하고 캐리어 모서리에서 떨어뜨려 넣으세요."
                     ),
+                    .german: LioShopGiftLocalizedText(
+                        title: "Handbemalte Keramik-Teetasse (Geschenkbox)",
+                        why: "Eindrucksvolles Handwerk, wenn du Platz im Aufgabegepäck und Polsterung hast.",
+                        tradeoff: "Schwerer und zerbrechlich – gut gepolstert im Aufgabegepäck verstauen.",
+                        packingNote: "Zerbrechlich: Um Schaumstoffbox bitten und von harten Kofferwänden fernhalten."
+                    ),
                 ]
             )
             if ceramic.titleZH != avoidingTitle { return ceramic }
@@ -1820,6 +1960,12 @@ enum LioShopGiftRecommender {
                         tradeoff: "납작한 스티커 세트보다 부피가 조금 더 있습니다.",
                         packingNote: "부드럽고 깨지지 않으며 액체가 없어 기내 휴대에 무난합니다."
                     ),
+                    .german: LioShopGiftLocalizedText(
+                        title: "Weicher Panda- oder Tierkreis-Plüschanhänger",
+                        why: "Robust zum Spielen und einfach am Rucksack zu befestigen.",
+                        tradeoff: "Etwas voluminöser als flache Stickersets.",
+                        packingNote: "Weich, unzerbrechlich, flüssigkeitsfrei – problemlos fürs Handgepäck."
+                    ),
                 ]
             )
         }
@@ -1868,6 +2014,12 @@ enum LioShopGiftRecommender {
                     why: "일상에서 실용적이고 접을 수 있어 어떤 수하물에도 잘 맞습니다.",
                     tradeoff: "상자 차나 실크 선물보다 캐주얼한 느낌입니다.",
                     packingNote: "세탁 라벨을 확인하기 쉽고 납작하고 가벼워 휴대가 편합니다."
+                ),
+                .german: LioShopGiftLocalizedText(
+                    title: "Museums-Stoffbeutel aus Canvas",
+                    why: "Praktisch für den Alltag, faltbar und unzerbrechlich für jedes Gepäck.",
+                    tradeoff: "Legerer als Tee in der Geschenkbox oder Seidenaccessoires.",
+                    packingNote: "Stoff mit Waschetikett, flach und leicht fürs Handgepäck."
                 ),
             ]
         )
@@ -1918,6 +2070,12 @@ enum LioShopGiftRecommender {
                     tradeoff: "받는 사람의 카페인 취향을 먼저 확인하세요.",
                     packingNote: "건조 고체·무액체·경량으로 기내 휴대에 적합합니다."
                 ),
+                .german: LioShopGiftLocalizedText(
+                    title: "Versiegelter Beutel Blüten- oder Oolong-Tee (trocken)",
+                    why: "Verbrauchbares Geschenk ohne Deko-Ballast, trocken und klar beschriftet.",
+                    tradeoff: "Prüfe vorab, ob die beschenkte Person Koffein verträgt.",
+                    packingNote: "Trockenes Gut, flüssigkeitsfrei und leicht fürs Handgepäck."
+                ),
             ]
         )
     }
@@ -1950,8 +2108,8 @@ struct LioShopDraft: Equatable, Sendable {
     }
 }
 
-/// Seven-language UI copy for `LioShopCompareView`, `LioShopInquirySheet`, and `LioShopGiftView`.
-/// Kept in models so macOS unit tests verify all 7 languages. `zh` and `en` preserve existing copy verbatim.
+/// Eight-language UI copy for `LioShopCompareView`, `LioShopInquirySheet`, and `LioShopGiftView`.
+/// Kept in models so macOS unit tests verify all 8 languages. `zh` and `en` preserve existing copy verbatim.
 enum LioShopCopy {
     static func detectedBarcodesTitle(_ language: LioLanguage) -> String {
         switch language {
@@ -1962,6 +2120,7 @@ enum LioShopCopy {
         case .russian: "Найденные штрихкоды (на устройстве)"
         case .spanish: "Códigos de barras detectados (en el dispositivo)"
         case .korean: "감지된 바코드(기기 내)"
+        case .german: "Erkannte Barcodes (auf dem Gerät)"
         }
     }
 
@@ -1974,6 +2133,7 @@ enum LioShopCopy {
         case .russian: "Штрихкод не найден. Вы всё равно можете ввести характеристики и цену ниже."
         case .spanish: "No se detectó código de barras en el dispositivo. Igualmente puedes añadir detalles y precio abajo."
         case .korean: "기기에서 바코드를 찾지 못했습니다. 아래에 사양과 매장 가격을 직접 입력할 수 있습니다."
+        case .german: "Auf dem Gerät wurde kein Barcode erkannt. Du kannst Daten und Ladenpreis trotzdem unten eingeben."
         }
     }
 
@@ -1986,6 +2146,7 @@ enum LioShopCopy {
         case .russian: "Распознанный текст (не подтверждён)"
         case .spanish: "Texto detectado (sin confirmar)"
         case .korean: "인식된 텍스트(미확인)"
+        case .german: "Erkannte Textzeilen (unbestätigt)"
         }
     }
 
@@ -1998,6 +2159,7 @@ enum LioShopCopy {
         case .russian: "Сканировать снова"
         case .spanish: "Releer texto"
         case .korean: "다시 인식"
+        case .german: "Text erneut scannen"
         }
     }
 
@@ -2010,6 +2172,7 @@ enum LioShopCopy {
         case .russian: "Сканировать область"
         case .spanish: "Leer selección"
         case .korean: "선택 영역 인식"
+        case .german: "Auswahl scannen"
         }
     }
 
@@ -2022,6 +2185,7 @@ enum LioShopCopy {
         case .russian: "Строки текста пока не найдены. Вы можете ввести характеристики вручную ниже."
         case .spanish: "Aún no se detectaron líneas de texto. Puedes escribir los detalles directamente abajo."
         case .korean: "아직 인식된 텍스트가 없습니다. 아래에 사양을 직접 입력할 수 있습니다."
+        case .german: "Noch keine Textzeilen erkannt. Du kannst die Daten direkt unten eintippen."
         }
     }
 
@@ -2034,6 +2198,7 @@ enum LioShopCopy {
         case .russian: "Нажмите на строку, чтобы заполнить поле и при необходимости поправить. Текст не подтверждается автоматически."
         case .spanish: "Toca una línea para rellenar un campo y corrige si hace falta. El texto reconocido no se confirma solo."
         case .korean: "행을 눌러 항목에 넣은 뒤 필요하면 수정하세요. 인식된 글자는 자동으로 확정되지 않습니다."
+        case .german: "Tippe auf eine Zeile, um ein Feld zu füllen, und passe sie bei Bedarf an. Erkannter Text gilt nicht automatisch als bestätigt."
         }
     }
 
@@ -2046,6 +2211,7 @@ enum LioShopCopy {
         case .russian: "Добавлено"
         case .spanish: "Aplicado"
         case .korean: "입력됨"
+        case .german: "Übernommen"
         }
     }
 
@@ -2058,6 +2224,7 @@ enum LioShopCopy {
         case .russian: "Категория товара"
         case .spanish: "Categoría"
         case .korean: "상품 분류"
+        case .german: "Artikelkategorie"
         }
     }
 
@@ -2070,6 +2237,7 @@ enum LioShopCopy {
         case .russian: "Цена в магазине (CNY)"
         case .spanish: "Precio en tienda (CNY)"
         case .korean: "매장 가격(위안)"
+        case .german: "Ladenpreis (CNY)"
         }
     }
 
@@ -2082,6 +2250,7 @@ enum LioShopCopy {
         case .russian: "Цена в CNY (напр., ¥128)"
         case .spanish: "Precio en CNY (p. ej., ¥128)"
         case .korean: "매장 가격(위안, 예: ¥128)"
+        case .german: "Ladenpreis in CNY (z. B. ¥128)"
         }
     }
 
@@ -2094,6 +2263,7 @@ enum LioShopCopy {
         case .russian: "Валюта пересчёта"
         case .spanish: "Moneda de referencia"
         case .korean: "환산 통화"
+        case .german: "Referenzwährung"
         }
     }
 
@@ -2106,6 +2276,7 @@ enum LioShopCopy {
         case .russian: "≈ \(converted) (ЕЦБ \(date), справочно)"
         case .spanish: "≈ \(converted) (BCE \(date), solo referencia)"
         case .korean: "≈ \(converted) (ECB 참고 환율 \(date))"
+        case .german: "≈ \(converted) (EZB \(date), nur Richtwert)"
         }
     }
 
@@ -2118,6 +2289,7 @@ enum LioShopCopy {
         case .russian: "Офлайн-снимок курса не загружен. Откройте конвертер валют в сети для справочного курса."
         case .spanish: "No hay tasas de cambio cargadas sin conexión. Abre el conversor con internet para ver tasas de referencia."
         case .korean: "오프라인 상태라 환율 정보가 없습니다. 온라인에서 환율 계산기를 열어 참고 환율을 확인하세요."
+        case .german: "Offline sind keine Wechselkurse geladen. Öffne den Währungsrechner online für Richtkurse."
         }
     }
 
@@ -2130,6 +2302,7 @@ enum LioShopCopy {
         case .russian: "Фразы для поиска на китайском"
         case .spanish: "Frases de búsqueda en chino"
         case .korean: "중국어 검색어"
+        case .german: "Chinesische Suchbegriffe"
         }
     }
 
@@ -2142,6 +2315,7 @@ enum LioShopCopy {
         case .russian: "Укажите бренд, модель или штрихкод выше, чтобы получить фразы на китайском для копирования."
         case .spanish: "Completa marca, modelo o código de barras arriba para crear frases chinas copiables."
         case .korean: "위에서 브랜드, 모델 또는 바코드를 입력하면 복사할 수 있는 중국어 검색어가 만들어집니다."
+        case .german: "Gib oben Marke, Modell oder Barcode ein, um kopierbare chinesische Suchbegriffe zu erstellen."
         }
     }
 
@@ -2154,6 +2328,7 @@ enum LioShopCopy {
         case .russian: "Скопировано"
         case .spanish: "Copiado"
         case .korean: "복사됨"
+        case .german: "Kopiert"
         }
     }
 
@@ -2166,6 +2341,7 @@ enum LioShopCopy {
         case .russian: "Копировать"
         case .spanish: "Copiar"
         case .korean: "복사"
+        case .german: "Kopieren"
         }
     }
 
@@ -2178,6 +2354,7 @@ enum LioShopCopy {
         case .russian: "Заметки (модель, объём, аксессуары)"
         case .spanish: "Notas (modelo, tamaño, accesorios)"
         case .korean: "메모(모델, 용량, 구성품)"
+        case .german: "Notizen (Modell, Größe, Zubehör)"
         }
     }
 
@@ -2190,6 +2367,7 @@ enum LioShopCopy {
         case .russian: "Скриншот для сравнения рядом"
         case .spanish: "Captura de referencia en paralelo"
         case .korean: "참고 스크린샷 나란히 비교(기기 내)"
+        case .german: "Referenz-Screenshot im Direktvergleich"
         }
     }
 
@@ -2202,6 +2380,7 @@ enum LioShopCopy {
         case .russian: "Выберите 2-й онлайн-скриншот для локального сравнения рядом. Он хранится только в памяти и не загружается."
         case .spanish: "Elige una 2.ª captura para comparar localmente en paralelo. Solo queda en memoria y nunca se sube."
         case .korean: "두 번째 참고 스크린샷을 골라 기기 안에서 나란히 비교하세요. 메모리에만 유지되며 업로드되지 않습니다."
+        case .german: "Wähle einen zweiten Online-Screenshot für den lokalen Vergleich nebeneinander. Er bleibt nur im Arbeitsspeicher und wird nie hochgeladen."
         }
     }
 
@@ -2214,6 +2393,7 @@ enum LioShopCopy {
         case .russian: "В магазине"
         case .spanish: "En tienda"
         case .korean: "매장 사진"
+        case .german: "Im Geschäft"
         }
     }
 
@@ -2226,6 +2406,7 @@ enum LioShopCopy {
         case .russian: "Образец"
         case .spanish: "Referencia"
         case .korean: "참고 이미지"
+        case .german: "Referenz"
         }
     }
 
@@ -2238,6 +2419,7 @@ enum LioShopCopy {
         case .russian: "Добавить скриншот"
         case .spanish: "Añadir captura"
         case .korean: "참고 이미지 추가"
+        case .german: "Referenz-Screenshot hinzufügen"
         }
     }
 
@@ -2250,6 +2432,7 @@ enum LioShopCopy {
         case .russian: "Заменить скриншот"
         case .spanish: "Cambiar captura"
         case .korean: "참고 이미지 변경"
+        case .german: "Screenshot ändern"
         }
     }
 
@@ -2262,6 +2445,7 @@ enum LioShopCopy {
         case .russian: "Удалить"
         case .spanish: "Quitar"
         case .korean: "제거"
+        case .german: "Entfernen"
         }
     }
 
@@ -2274,6 +2458,7 @@ enum LioShopCopy {
         case .russian: "Цена образца в CNY (необязательно)"
         case .spanish: "Precio de referencia en CNY (opcional)"
         case .korean: "참고 샘플 가격(위안, 선택)"
+        case .german: "Referenzpreis in CNY (optional)"
         }
     }
 
@@ -2286,6 +2471,7 @@ enum LioShopCopy {
         case .russian: "Нет"
         case .spanish: "Ninguna"
         case .korean: "없음"
+        case .german: "Keine"
         }
     }
 
@@ -2298,6 +2484,7 @@ enum LioShopCopy {
         case .russian: "Сверьте каждую характеристику со 2-м скриншотом"
         case .spanish: "Compara cada detalle con la captura 2"
         case .korean: "두 번째 이미지와 사양별 비교"
+        case .german: "Jede Angabe mit Screenshot 2 prüfen"
         }
     }
 
@@ -2310,6 +2497,7 @@ enum LioShopCopy {
         case .russian: "Условия магазина и дата отъезда"
         case .spanish: "Condiciones y fecha de salida"
         case .korean: "매장 조건 및 출국 일정"
+        case .german: "Ladenbedingungen & Abreisezeitpunkt"
         }
     }
 
@@ -2322,6 +2510,7 @@ enum LioShopCopy {
         case .russian: "Налог включён"
         case .spanish: "Impuestos incluidos"
         case .korean: "세금 포함"
+        case .german: "Inkl. Steuern"
         }
     }
 
@@ -2334,6 +2523,7 @@ enum LioShopCopy {
         case .russian: "Международная гарантия"
         case .spanish: "Garantía internacional"
         case .korean: "국제 보증"
+        case .german: "Internationale Garantie"
         }
     }
 
@@ -2346,6 +2536,7 @@ enum LioShopCopy {
         case .russian: "Официальный счёт"
         case .spanish: "Factura oficial"
         case .korean: "공식 영수증·세금계산서"
+        case .german: "Offizielle Rechnung"
         }
     }
 
@@ -2358,6 +2549,7 @@ enum LioShopCopy {
         case .russian: "Дата отъезда (только чтение)"
         case .spanish: "Fecha de salida (solo lectura)"
         case .korean: "출국일(읽기 전용)"
+        case .german: "Abreisedatum (schreibgeschützt)"
         }
     }
 
@@ -2370,6 +2562,7 @@ enum LioShopCopy {
         case .russian: "Не задано"
         case .spanish: "Sin definir"
         case .korean: "미설정"
+        case .german: "Nicht festgelegt"
         }
     }
 
@@ -2382,6 +2575,7 @@ enum LioShopCopy {
         case .russian: "Проверить дату доставки"
         case .spanish: "Revisar una fecha estimada de llegada"
         case .korean: "예상 도착일 확인하기"
+        case .german: "Voraussichtliches Ankunftsdatum prüfen"
         }
     }
 
@@ -2394,6 +2588,7 @@ enum LioShopCopy {
         case .russian: "Ожидаемая доставка"
         case .spanish: "Llegada estimada"
         case .korean: "예상 도착일"
+        case .german: "Voraussichtliche Ankunft"
         }
     }
 
@@ -2406,6 +2601,7 @@ enum LioShopCopy {
         case .russian: "Объективные пункты проверки"
         case .spanish: "Puntos de revisión objetivos"
         case .korean: "객관적 확인 항목"
+        case .german: "Objektive Prüfpunkte"
         }
     }
 
@@ -2418,6 +2614,7 @@ enum LioShopCopy {
         case .russian: "Показать карточку для продавца"
         case .spanish: "Mostrar tarjeta para el vendedor"
         case .korean: "직원 문의 카드 보기"
+        case .german: "Fragekarte fürs Personal zeigen"
         }
     }
 
@@ -2430,6 +2627,7 @@ enum LioShopCopy {
         case .russian: "Не удалось загрузить этот скриншот."
         case .spanish: "No se pudo cargar esa captura."
         case .korean: "해당 스크린샷을 불러오지 못했습니다."
+        case .german: "Dieser Screenshot konnte nicht geladen werden."
         }
     }
 
@@ -2442,6 +2640,7 @@ enum LioShopCopy {
         case .russian: "Спросить продавца"
         case .spanish: "Preguntar al vendedor"
         case .korean: "직원에게 문의"
+        case .german: "Verkaufspersonal fragen"
         }
     }
 
@@ -2454,6 +2653,7 @@ enum LioShopCopy {
         case .russian: "Открыть диалог"
         case .spanish: "Abrir cara a cara"
         case .korean: "대면 번역 열기"
+        case .german: "Gesprächsmodus öffnen"
         }
     }
 
@@ -2466,6 +2666,7 @@ enum LioShopCopy {
         case .russian: "Режим диалога недоступен в этой сборке."
         case .spanish: "La traducción cara a cara no está disponible en esta versión."
         case .korean: "이 버전에서는 대면 번역을 사용할 수 없습니다."
+        case .german: "Der Gesprächsmodus ist in dieser Version nicht verfügbar."
         }
     }
 
@@ -2478,6 +2679,7 @@ enum LioShopCopy {
         case .russian: "Для кого?"
         case .spanish: "¿Para quién es?"
         case .korean: "누구에게 선물하나요?"
+        case .german: "Für wen ist es?"
         }
     }
 
@@ -2490,6 +2692,7 @@ enum LioShopCopy {
         case .russian: "Бюджет"
         case .spanish: "Presupuesto"
         case .korean: "예산"
+        case .german: "Budget"
         }
     }
 
@@ -2502,6 +2705,7 @@ enum LioShopCopy {
         case .russian: "Ограничения багажа"
         case .spanish: "Límites de equipaje"
         case .korean: "수하물 조건"
+        case .german: "Gepäckvorgaben"
         }
     }
 
@@ -2514,6 +2718,7 @@ enum LioShopCopy {
         case .russian: "Предложить 2 варианта"
         case .spanish: "Sugerir 2 opciones"
         case .korean: "2가지 추천 보기"
+        case .german: "2 Optionen vorschlagen"
         }
     }
 
@@ -2526,6 +2731,7 @@ enum LioShopCopy {
         case .russian: "Очистить"
         case .spanish: "Borrar"
         case .korean: "지우기"
+        case .german: "Leeren"
         }
     }
 
@@ -2538,6 +2744,7 @@ enum LioShopCopy {
         case .russian: "Основной вариант"
         case .spanish: "Opción principal"
         case .korean: "추천 1안"
+        case .german: "Erste Wahl"
         }
     }
 
@@ -2550,6 +2757,7 @@ enum LioShopCopy {
         case .russian: "Альтернатива (иной компромисс)"
         case .spanish: "Alternativa (otro enfoque)"
         case .korean: "대안(다른 선택 기준)"
+        case .german: "Alternative (anderer Schwerpunkt)"
         }
     }
 
@@ -2562,6 +2770,7 @@ enum LioShopCopy {
         case .russian: "Компромисс: \(value)"
         case .spanish: "Contrapartida: \(value)"
         case .korean: "고려할 점: \(value)"
+        case .german: "Abwägung: \(value)"
         }
     }
 
@@ -2574,6 +2783,7 @@ enum LioShopCopy {
         case .russian: "Перевозка: \(value)"
         case .spanish: "Equipaje: \(value)"
         case .korean: "휴대 팁: \(value)"
+        case .german: "Transport: \(value)"
         }
     }
 }

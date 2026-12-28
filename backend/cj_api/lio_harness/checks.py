@@ -717,6 +717,19 @@ _I18N_CLAIM_SPECS = {
             ('save', re.compile(r"(?<![a-z])(?:(?:he|hemos)\s+(?:ya\s+)?(?:guardado|registrado|anadido|agregado|actualizado|modificado|cambiado)|(?:ha|han)\s+sido\s+(?:guardad[oa]s?|registrad[oa]s?|anadid[oa]s?|agregad[oa]s?|actualizad[oa]s?|modificad[oa]s?|cambiad[oa]s?)|(?:esta|estan)\s+(?:guardad[oa]s?|actualizad[oa]s?|modificad[oa]s?)|se\s+(?:(?:ya\s+)?(?:guardo|registro|actualizo|modifico)|(?:ha|han)\s+(?:guardado|registrado|actualizado|modificado))|(?:lo\s+)?guarde)(?![a-z])", _I)),
         ),
     },
+    'de': {
+        'neg': re.compile(r"(?<![a-z])(?:nicht|kein\w*|nie|niemals|nichts|kann\w*|koe?nn\w*|wird|werden|wuerde\w*)(?![a-z])", _I),
+        'cond_before': re.compile(r"(?<![a-z])(?:wenn|falls|sobald|nachdem|bevor|bis|tipp\w*|klick\w*|bestae?tig\w*|wird|werden)(?![a-z])", _I),
+        'after': re.compile(r"^[^,;\n]{0,40}?(?<![a-z])(?:wenn\s+(?:du|sie|wir)|sobald|nachdem|falls|bevor|bis)|\?\s*$", _I),
+        'split': re.compile(r'[,;—]|(?<![a-z])(?:und|aber|oder)\s+(?=(?:du|sie|wir|ich|es|nicht|kein\w*|wenn|falls|kann\w*|fue?r)(?![a-z]))', _I),
+        'trip': re.compile(r"(?<![a-z])(?:reise|reiseplan|route|plan|tag\s*\d+)(?![a-z])", _I),
+        'memory': re.compile(r"(?<![a-z])(?:vorlieben?|prae?ferenz(?:en)?|erinnerungen?|merkzettel|gemerkt|notiert)(?![a-z])", _I),
+        'verbs': (
+            ('delete', re.compile(r"(?<![a-z])(?:(?:ich\s+habe|wir\s+haben)\s+[^.,;!?]{0,40}?(?:geloe?scht|entfernt|vergessen)|(?:wurde|wurden|ist|sind)\s+(?:jetzt\s+|schon\s+|bereits\s+)?(?:geloe?scht|entfernt|vergessen))(?![a-z])", _I)),
+            ('note', re.compile(r"(?<![a-z])(?:(?:ich\s+habe|wir\s+haben)\s+[^.,;!?]{0,40}?(?:gemerkt|notiert)|(?:wurde|wurden|ist|sind)\s+(?:jetzt\s+|schon\s+|bereits\s+)?(?:gemerkt|notiert))(?![a-z])", _I)),
+            ('save', re.compile(r"(?<![a-z])(?:(?:ich\s+habe|wir\s+haben)\s+[^.,;!?]{0,40}?(?:gespeichert|hinzugefue?gt|aktualisiert|geae?ndert|angepasst)|(?:wurde|wurden|ist|sind)\s+(?:jetzt\s+|schon\s+|bereits\s+)?(?:gespeichert|hinzugefue?gt|aktualisiert|geae?ndert|angepasst))(?![a-z])", _I)),
+        ),
+    },
 }
 
 _CHECK_CF_RE = re.compile(r'[\u00ad\u034f\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]')
@@ -758,11 +771,13 @@ def _i18n_unbacked(sentence, done, trip_labels):
     elif _HANGUL_CHECK.search(sentence):
         lang, text = 'ko', unicodedata.normalize('NFKC', sentence)
     else:
-        folded = _fold_latin_check(sentence.casefold().replace('’', "'"))
+        folded = _fold_latin_check(sentence.casefold().replace('’', "'").replace('würde', 'wuerde'))
         if any(pattern.search(folded) for _, pattern in _I18N_CLAIM_SPECS['fr']['verbs']):
             lang, text = 'fr', folded
         elif any(pattern.search(folded) for _, pattern in _I18N_CLAIM_SPECS['es']['verbs']):
             lang, text = 'es', folded
+        elif any(pattern.search(folded) for _, pattern in _I18N_CLAIM_SPECS['de']['verbs']):
+            lang, text = 'de', folded
         else:
             return False
     spec = _I18N_CLAIM_SPECS[lang]

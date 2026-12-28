@@ -27,8 +27,28 @@ enum LioAffiliatePartner: String, CaseIterable, Sendable {
         case .twelveGo: "12Go"
         case .wise: "Wise"
         case .bounce: "Bounce"
-        case .official12306: language.text("12306 (China Railway)", "12306 铁路官网")
-        case .officialVenue: language.text("Official channel", "官方渠道")
+        case .official12306:
+            language.pick(
+                en: "12306 (China Railway)",
+                zh: "12306 铁路官网",
+                fr: "12306 (China Railway)",
+                ja: "12306（中国鉄路公式）",
+                ru: "12306 (Китайские ж/д)",
+                es: "12306 (Ferrocarriles de China)",
+                ko: "12306 (중국철도 공식)",
+                de: "12306 (China Railway)"
+            )
+        case .officialVenue:
+            language.pick(
+                en: "Official channel",
+                zh: "官方渠道",
+                fr: "Canal officiel",
+                ja: "公式チャネル",
+                ru: "Официальный канал",
+                es: "Canal oficial",
+                ko: "공식 채널",
+                de: "Offizieller Kanal"
+            )
         }
     }
 }
@@ -130,32 +150,77 @@ struct LioAffiliateLinkResult: Equatable, Sendable {
 
     func badgeText(_ language: LioLanguage) -> String {
         if isOfficial {
-            return language.text("Official", "官方渠道")
+            return language.pick(
+                en: "Official",
+                zh: "官方渠道",
+                fr: "Officiel",
+                ja: "公式",
+                ru: "Официально",
+                es: "Oficial",
+                ko: "공식",
+                de: "Offiziell"
+            )
         }
         return affiliateActive
-            ? language.text("Partner · Affiliate", "合作 · 推广")
-            : language.text("Partner", "合作")
+            ? language.pick(
+                en: "Partner · Affiliate",
+                zh: "合作 · 推广",
+                fr: "Partenaire · Affilié",
+                ja: "提携・広告",
+                ru: "Партнёр · Реклама",
+                es: "Socio · Afiliado",
+                ko: "제휴 · 광고",
+                de: "Partner · Anzeige"
+            )
+            : language.pick(
+                en: "Partner",
+                zh: "合作",
+                fr: "Partenaire",
+                ja: "提携",
+                ru: "Партнёр",
+                es: "Socio",
+                ko: "제휴",
+                de: "Partner"
+            )
     }
 
     func disclosure(_ language: LioLanguage) -> String {
         let name = partner.displayName(language)
         switch disclosureKind {
         case .official:
-            return language.text(
-                "Official channel · Booking and payment happen directly on the official website.",
-                "官方渠道 · 预约和付款均在官方网站直接完成。"
+            return language.pick(
+                en: "Official channel · Booking and payment happen directly on the official website.",
+                zh: "官方渠道 · 预约和付款均在官方网站直接完成。",
+                fr: "Canal officiel · La réservation et le paiement ont lieu directement sur le site officiel.",
+                ja: "公式チャネル・予約と決済は公式サイト上で直接行われます。",
+                ru: "Официальный канал · Бронирование и оплата проходят напрямую на официальном сайте.",
+                es: "Canal oficial · La reserva y el pago se realizan directamente en el sitio web oficial.",
+                ko: "공식 채널 · 예약과 결제는 공식 웹사이트에서 직접 진행됩니다.",
+                de: "Offizieller Kanal · Buchung und Zahlung erfolgen direkt auf der offiziellen Website."
             )
         case .affiliateActive:
             return LioHotelResults.disclosure(language)
         case .affiliateInactive:
-            return language.text(
-                "Partner · Opens \(name) in-app. No affiliate commission link is active yet.",
-                "合作渠道 · 应用内打开 \(name)。当前未启用分佣链接。"
+            return language.pick(
+                en: "Partner · Opens \(name) in-app. No affiliate commission link is active yet.",
+                zh: "合作渠道 · 应用内打开 \(name)。当前未启用分佣链接。",
+                fr: "Partenaire · Ouvre \(name) dans l'app. Aucun lien de commission affilié actif.",
+                ja: "提携チャネル・アプリ内で \(name) を開きます。紹介手数料リンクは有効ではありません。",
+                ru: "Партнёр · Открывает \(name) в приложении. Партнёрская ссылка с комиссией не активна.",
+                es: "Socio · Abre \(name) en la app. Aún no hay enlace de comisión de afiliado activo.",
+                ko: "제휴 채널 · 앱 내에서 \(name)을(를) 엽니다. 제휴 수수료 링크는 활성화되지 않았습니다.",
+                de: "Partner · Öffnet \(name) in der App. Derzeit ist kein Provisionslink aktiv."
             )
         case .serverRelayUnknown:
-            return language.text(
-                "Booking and payment happen on \(name). If a partner commission applies, it will be disclosed.",
-                "预订与付款在 \(name) 完成；如启用合作推广将另行明示。"
+            return language.pick(
+                en: "Booking and payment happen on \(name). If a partner commission applies, it will be disclosed.",
+                zh: "预订与付款在 \(name) 完成；如启用合作推广将另行明示。",
+                fr: "La réservation et le paiement ont lieu sur \(name). Si une commission partenaire s'applique, elle sera indiquée.",
+                ja: "予約と決済は \(name) で行われます。提携プロモーションが適用される場合は別途明示します。",
+                ru: "Бронирование и оплата проходят на \(name). Если применяется партнёрское вознаграждение, это будет указано отдельно.",
+                es: "La reserva y el pago se realizan en \(name). Si aplica una comisión de socio, se indicará claramente.",
+                ko: "예약과 결제는 \(name)에서 진행됩니다. 제휴 수수료가 적용되는 경우 별도로 안내됩니다.",
+                de: "Buchung und Zahlung erfolgen auf \(name). Falls eine Partnerprovision anfällt, wird dies transparent angegeben."
             )
         }
     }

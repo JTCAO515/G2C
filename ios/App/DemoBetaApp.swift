@@ -69,10 +69,28 @@ struct DemoBetaRootView: View {
                 }, answerFeedback: trip.feedback?.lioAnswer, leaveToSignIn: signOut,
                    chatTripPlaces: trip.messages.lioChatTripPlaces) {
                     LioMenuSettings(shell: shell)
-                    NavigationLink(shell.language.text("Delete account", "注销账号")) {
+                    NavigationLink(shell.language.pick(
+                        en: "Delete account",
+                        zh: "注销账号",
+                        fr: "Supprimer le compte",
+                        ja: "アカウントを削除",
+                        ru: "Удалить аккаунт",
+                        es: "Eliminar cuenta",
+                        ko: "계정 삭제",
+                        de: "Konto löschen"
+                    )) {
                         LioAccountDeletion(shell: shell, root: root)
                     }
-                    Button(shell.language.text("Sign out", "退出登录"), action: signOut)
+                    Button(shell.language.pick(
+                        en: "Sign out",
+                        zh: "退出登录",
+                        fr: "Se déconnecter",
+                        ja: "サインアウト",
+                        ru: "Выйти",
+                        es: "Cerrar sesión",
+                        ko: "로그아웃",
+                        de: "Abmelden"
+                    ), action: signOut)
                 }
                 .lioAvatar(trip.lioAvatar)
                 // #2672: the rebuilt Me page arranges these same rows; it shows behind G2CMeUnderstandingEnabled.
@@ -169,15 +187,24 @@ struct DemoBetaRootView: View {
                                      enabled: root.lioRetainedTrip == nil || handoff.holdsSignIn || root.finishingDemoCleanup
                                         || showsProfileSetup,
                                      draftStorage: root.localSupportDraftStorage())
-        .alert(shell.language.text("Couldn’t clear the help draft.", "暂时无法清空求助草稿。"),
+        .alert(shell.language.pick(
+            en: "Couldn’t clear the help draft.",
+            zh: "暂时无法清空求助草稿。",
+            fr: "Impossible d’effacer le brouillon d’aide.",
+            ja: "ヘルプの下書きを消去できませんでした。",
+            ru: "Не удалось очистить черновик обращения.",
+            es: "No se pudo borrar el borrador de ayuda.",
+            ko: "도움 초안을 지우지 못했습니다.",
+            de: "Der Hilfe-Entwurf konnte nicht gelöscht werden."
+        ),
                isPresented: $draftClearFailed) {
-            Button(shell.language.text("OK", "好"), role: .cancel) {}
+            Button(shell.language.pick(en: "OK", zh: "好", fr: "OK", ja: "OK", ru: "ОК", es: "Aceptar", ko: "확인", de: "OK"), role: .cancel) {}
         }
         .alert(medicalCardCleanupMessage, isPresented: Binding(
             get: { medicalCardCleanupFailure != nil },
             set: { if !$0 { medicalCardCleanupFailure = nil } }
         )) {
-            Button(shell.language.text("OK", "好"), role: .cancel) {}
+            Button(shell.language.pick(en: "OK", zh: "好", fr: "OK", ja: "OK", ru: "ОК", es: "Aceptar", ko: "확인", de: "OK"), role: .cancel) {}
         }
         .fullScreenCover(isPresented: $showsOffline) {
             if let account = root.lioOfflineAccount() {
@@ -260,11 +287,27 @@ struct DemoBetaRootView: View {
     private var medicalCardCleanupMessage: String {
         switch medicalCardCleanupFailure {
         case .medicalCardAndHelpDraft:
-            shell.language.text("Couldn’t clear the medical card and help draft.",
-                                "暂时无法清空医疗卡和求助草稿。")
+            shell.language.pick(
+                en: "Couldn’t clear the medical card and help draft.",
+                zh: "暂时无法清空医疗卡和求助草稿。",
+                fr: "Impossible d’effacer la fiche médicale et le brouillon d’aide.",
+                ja: "医療カードとヘルプの下書きを消去できませんでした。",
+                ru: "Не удалось очистить медицинскую карту и черновик обращения.",
+                es: "No se pudieron borrar la tarjeta médica y el borrador de ayuda.",
+                ko: "의료 카드와 도움 초안을 지우지 못했습니다.",
+                de: "Die medizinische Karte und der Hilfe-Entwurf konnten nicht gelöscht werden."
+            )
         case .medicalCard, nil:
-            shell.language.text("Couldn’t clear the medical card.",
-                                "暂时无法清空医疗卡。")
+            shell.language.pick(
+                en: "Couldn’t clear the medical card.",
+                zh: "暂时无法清空医疗卡。",
+                fr: "Impossible d’effacer la fiche médicale.",
+                ja: "医療カードを消去できませんでした。",
+                ru: "Не удалось очистить медицинскую карту.",
+                es: "No se pudo borrar la tarjeta médica.",
+                ko: "의료 카드를 지우지 못했습니다.",
+                de: "Die medizinische Karte konnte nicht gelöscht werden."
+            )
         }
     }
 
@@ -320,7 +363,16 @@ private struct PrivacyUpdateNotice: View {
                 Button { dismissed = true } label: {
                     Image(systemName: "xmark").frame(width: 44, height: 44)
                 }
-                .accessibilityLabel(language.text("Dismiss notice", "关闭提示"))
+                .accessibilityLabel(language.pick(
+                    en: "Dismiss notice",
+                    zh: "关闭提示",
+                    fr: "Fermer l’avis",
+                    ja: "お知らせを閉じる",
+                    ru: "Скрыть уведомление",
+                    es: "Cerrar aviso",
+                    ko: "알림 닫기",
+                    de: "Hinweis schließen"
+                ))
                 .accessibilityIdentifier("lio.privacy.update.dismiss")
             }
             .padding(.horizontal)
@@ -346,16 +398,41 @@ private struct LioAccountDeletion: View {
 
     var body: some View {
         Form {
-            Text(language.text(
-                "This requests deletion of your Go2China account and its data. Saved content may still be visible on other devices while they’re offline. Backups roll off after 30 days. Other services manage their own copies.",
-                "注销会申请删除你的 Go2China 账号及其数据。其他设备离线时可能仍能看到已保存的内容。备份按 30 天滚动保留，其他服务的副本由各自管理。"))
+            Text(language.pick(
+                en: "This requests deletion of your Go2China account and its data. Saved content may still be visible on other devices while they’re offline. Backups roll off after 30 days. Other services manage their own copies.",
+                zh: "注销会申请删除你的 Go2China 账号及其数据。其他设备离线时可能仍能看到已保存的内容。备份按 30 天滚动保留，其他服务的副本由各自管理。",
+                fr: "Cette action demande la suppression de votre compte Go2China et de ses données. Le contenu enregistré peut rester visible sur d’autres appareils hors ligne. Les sauvegardes expirent au bout de 30 jours. Les autres services gèrent leurs propres copies.",
+                ja: "Go2China アカウントと関連データの削除を申請します。オフラインの他端末では保存済み内容が表示される場合があります。バックアップは 30 日で順次削除され、外部サービスの控えは各社が管理します。",
+                ru: "Это запрос на удаление вашего аккаунта Go2China и его данных. Сохранённые материалы могут оставаться видны на других устройствах в офлайне. Резервные копии удаляются через 30 дней. Сторонние сервисы управляют своими копиями отдельно.",
+                es: "Esto solicita la eliminación de tu cuenta de Go2China y sus datos. El contenido guardado puede seguir visible en otros dispositivos sin conexión. Las copias de seguridad caducan a los 30 días. Otros servicios gestionan sus propias copias.",
+                ko: "Go2China 계정과 데이터 삭제를 요청합니다. 오프라인 상태의 다른 기기에서는 저장된 내용이 계속 보일 수 있습니다. 백업은 30일 후 순차 삭제되며, 다른 서비스의 사본은 각 서비스에서 관리합니다.",
+                de: "Hiermit beantragst du die Löschung deines Go2China-Kontos und seiner Daten. Gespeicherte Inhalte können auf anderen Geräten offline sichtbar bleiben. Backups laufen nach 30 Tagen aus. Andere Dienste verwalten ihre eigenen Kopien."
+            ))
             if let host = root.cleanup {
                 controls(host)
             } else {
-                Text(language.text("Account deletion is temporarily unavailable.", "暂时无法注销账号。"))
+                Text(language.pick(
+                    en: "Account deletion is temporarily unavailable.",
+                    zh: "暂时无法注销账号。",
+                    fr: "La suppression du compte est temporairement indisponible.",
+                    ja: "現在アカウント削除は利用できません。",
+                    ru: "Удаление аккаунта временно недоступно.",
+                    es: "La eliminación de cuenta no está disponible temporalmente.",
+                    ko: "지금은 계정 삭제를 이용할 수 없습니다.",
+                    de: "Die Kontolöschung ist vorübergehend nicht verfügbar."
+                ))
             }
         }
-        .navigationTitle(language.text("Delete account", "注销账号"))
+        .navigationTitle(language.pick(
+            en: "Delete account",
+            zh: "注销账号",
+            fr: "Supprimer le compte",
+            ja: "アカウントを削除",
+            ru: "Удалить аккаунт",
+            es: "Eliminar cuenta",
+            ko: "계정 삭제",
+            de: "Konto löschen"
+        ))
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -363,8 +440,17 @@ private struct LioAccountDeletion: View {
     private func controls(_ host: AccountCleanupContainerHost) -> some View {
         let value = host.presentation
         if value.controlsFinalized {
-            Text(language.text("Your account was deleted and data on this device was cleared.", "账号已注销，本机数据已清理。"))
-            Button(language.text("Done", "完成")) {
+            Text(language.pick(
+                en: "Your account was deleted and data on this device was cleared.",
+                zh: "账号已注销，本机数据已清理。",
+                fr: "Votre compte a été supprimé et les données sur cet appareil ont été effacées.",
+                ja: "アカウントは削除され、この端末のデータは消去されました。",
+                ru: "Ваш аккаунт удалён, а данные на этом устройстве очищены.",
+                es: "Tu cuenta se eliminó y se borraron los datos de este dispositivo.",
+                ko: "계정이 삭제되었고 이 기기의 데이터가 정리되었습니다.",
+                de: "Dein Konto wurde gelöscht und die Daten auf diesem Gerät wurden entfernt."
+            ))
+            Button(language.pick(en: "Done", zh: "完成", fr: "Terminé", ja: "完了", ru: "Готово", es: "Listo", ko: "완료", de: "Fertig")) {
                 LioLiveActivityRoute.shared.clear()
                 LioVisaStayCountdownStore.clear()
                 liveActivityController?.invalidateAndCancelPending()
@@ -381,11 +467,27 @@ private struct LioAccountDeletion: View {
                     await liveActivityController?.handleAccountDeletion()
                 }
         } else if value.unavailable || value.unknown {
-            Text(language.text("Account deletion information is temporarily unavailable. Keep this device connected.",
-                               "暂时无法显示注销信息，请保持联网。"))
+            Text(language.pick(
+                en: "Account deletion information is temporarily unavailable. Keep this device connected.",
+                zh: "暂时无法显示注销信息，请保持联网。",
+                fr: "Les informations de suppression sont temporairement indisponibles. Gardez cet appareil connecté.",
+                ja: "削除状況を一時的に取得できません。この端末をオンラインのままにしてください。",
+                ru: "Сведения об удалении аккаунта временно недоступны. Не отключайте устройство от сети.",
+                es: "La información de eliminación no está disponible ahora. Mantén este dispositivo conectado.",
+                ko: "계정 삭제 정보를 잠시 불러올 수 없습니다. 이 기기의 네트워크 연결을 유지해 주세요.",
+                de: "Informationen zur Kontolöschung sind vorübergehend nicht verfügbar. Bitte bleib online."
+            ))
         } else if value.businessStopped {
-            Text(language.text("You can’t use this account on this device while cleanup continues.",
-                               "清理期间，暂时无法在本机使用此账号。"))
+            Text(language.pick(
+                en: "You can’t use this account on this device while cleanup continues.",
+                zh: "清理期间，暂时无法在本机使用此账号。",
+                fr: "Vous ne pouvez pas utiliser ce compte sur cet appareil pendant le nettoyage.",
+                ja: "データ整理が完了するまで、この端末でアカウントは利用できません。",
+                ru: "Пока идёт очистка, использовать этот аккаунт на этом устройстве нельзя.",
+                es: "No puedes usar esta cuenta en este dispositivo mientras continúa la limpieza.",
+                ko: "데이터 정리가 진행되는 동안 이 기기에서 이 계정을 사용할 수 없습니다.",
+                de: "Während der Bereinigung kannst du dieses Konto auf diesem Gerät nicht nutzen."
+            ))
                 .task(id: value.businessStopped) {
                     LioLiveActivityRoute.shared.clear()
                     LioVisaStayCountdownStore.clear()
@@ -395,13 +497,30 @@ private struct LioAccountDeletion: View {
         }
         if host.busy || value.preparing { ProgressView() }
         if value.canReview {
-            Button(language.text("Continue", "继续")) { host.perform(.review) }
+            Button(language.pick(en: "Continue", zh: "继续", fr: "Continuer", ja: "続ける", ru: "Продолжить", es: "Continuar", ko: "계속", de: "Weiter")) { host.perform(.review) }
                 .disabled(host.busy)
         }
         if value.canConfirm {
-            Toggle(language.text("I understand that this deletes my account and its data.",
-                                 "我已了解，注销会删除我的账号和数据。"), isOn: $confirmed)
-            Button(language.text("Delete my account", "注销我的账号"), role: .destructive) {
+            Toggle(language.pick(
+                en: "I understand that this deletes my account and its data.",
+                zh: "我已了解，注销会删除我的账号和数据。",
+                fr: "Je comprends que cela supprime mon compte et ses données.",
+                ja: "アカウントとデータが削除されることを理解しました。",
+                ru: "Я понимаю, что это удалит мой аккаунт и его данные.",
+                es: "Entiendo que esto elimina mi cuenta y sus datos.",
+                ko: "계정과 데이터가 삭제된다는 점을 이해했습니다.",
+                de: "Mir ist bewusst, dass mein Konto und seine Daten gelöscht werden."
+            ), isOn: $confirmed)
+            Button(language.pick(
+                en: "Delete my account",
+                zh: "注销我的账号",
+                fr: "Supprimer mon compte",
+                ja: "アカウントを削除する",
+                ru: "Удалить мой аккаунт",
+                es: "Eliminar mi cuenta",
+                ko: "내 계정 삭제",
+                de: "Mein Konto löschen"
+            ), role: .destructive) {
                 confirmed = false
                 host.perform(.confirm)
             }
@@ -420,13 +539,31 @@ private struct LioAccountDeletion: View {
             }
         }
         if value.canCleanDevice {
-            Button(language.text("Clear data on this device", "清除本机数据"), role: .destructive) {
+            Button(language.pick(
+                en: "Clear data on this device",
+                zh: "清除本机数据",
+                fr: "Effacer les données de cet appareil",
+                ja: "この端末のデータを消去",
+                ru: "Очистить данные на устройстве",
+                es: "Borrar datos en este dispositivo",
+                ko: "이 기기의 데이터 지우기",
+                de: "Daten auf diesem Gerät löschen"
+            ), role: .destructive) {
                 host.perform(.cleanDevice)
             }
             .disabled(host.busy)
         }
         if value.canFinalizeControls {
-            Button(language.text("Finish clearing this device", "清理本机剩余数据"), role: .destructive) {
+            Button(language.pick(
+                en: "Finish clearing this device",
+                zh: "清理本机剩余数据",
+                fr: "Terminer le nettoyage de l’appareil",
+                ja: "端末の残りデータを消去完了",
+                ru: "Завершить очистку устройства",
+                es: "Finalizar limpieza del dispositivo",
+                ko: "기기 잔여 데이터 정리 완료",
+                de: "Gerätebereinigung abschließen"
+            ), role: .destructive) {
                 host.perform(.finalizeControls)
             }
             .disabled(host.busy)
@@ -472,7 +609,7 @@ private struct DemoInviteView: View {
     var body: some View {
         LioInvitationView(language: language.lio, isBusy: accounts.state == .checking, notice: notice,
                           onInvite: signIn, onRestore: restore, formal: formalActions,
-                          selectLanguage: { shell.selectLanguage($0 == .chinese ? .chinese : .english) }) {
+                          selectLanguage: { shell.selectLanguage($0.shellLanguage) }) {
             LioLanguagePicker(shell: shell)
         }
     }
@@ -501,30 +638,42 @@ private struct DemoInviteView: View {
     private var notice: String? {
         #if G2C_APP_STORE_RELEASE
         switch accounts.state {
-        case .checking: language.text("Signing you in…", "正在登录…")
-        case .expired: language.text("Your sign-in expired. Please sign in again.", "登录已过期，请重新登录。")
-        case .rejected: language.text("We couldn’t sign you in. Please try again or email admin@go2china.space.", "暂时无法登录，请重试或发邮件至 admin@go2china.space。")
-        case .networkUnknown: language.text("We couldn’t sign you in. Check your connection and try again.", "暂时无法登录，请检查网络后重试。")
-        case .responseUnavailable: language.text("Sign-in could not be completed. Please try again or email admin@go2china.space.", "登录暂未完成，请重试或发邮件至 admin@go2china.space。")
+        case .checking:
+            language.pick(en: "Signing you in…", zh: "正在登录…", fr: "Connexion…", ja: "サインイン中…", ru: "Выполняется вход…", es: "Iniciando sesión…", ko: "로그인 중…", de: "Anmeldung läuft…")
+        case .expired:
+            language.pick(en: "Your sign-in expired. Please sign in again.", zh: "登录已过期，请重新登录。", fr: "Votre session a expiré. Veuillez vous reconnecter.", ja: "サインインの有効期限が切れました。もう一度サインインしてください。", ru: "Сеанс входа истёк. Пожалуйста, войдите снова.", es: "Tu sesión caducó. Vuelve a iniciar sesión.", ko: "로그인이 만료되었습니다. 다시 로그인해 주세요.", de: "Deine Anmeldung ist abgelaufen. Bitte melde dich erneut an.")
+        case .rejected:
+            language.pick(en: "We couldn’t sign you in. Please try again or email admin@go2china.space.", zh: "暂时无法登录，请重试或发邮件至 admin@go2china.space。", fr: "Connexion impossible. Réessayez ou écrivez à admin@go2china.space.", ja: "サインインできませんでした。もう一度お試しいただくか、admin@go2china.space までご連絡ください。", ru: "Не удалось войти. Попробуйте снова или напишите на admin@go2china.space.", es: "No pudimos iniciar sesión. Inténtalo de nuevo o escribe a admin@go2china.space.", ko: "로그인할 수 없습니다. 다시 시도하거나 admin@go2china.space로 문의해 주세요.", de: "Anmeldung fehlgeschlagen. Versuche es erneut oder schreib an admin@go2china.space.")
+        case .networkUnknown:
+            language.pick(en: "We couldn’t sign you in. Check your connection and try again.", zh: "暂时无法登录，请检查网络后重试。", fr: "Connexion impossible. Vérifiez votre réseau et réessayez.", ja: "サインインできませんでした。通信環境をご確認のうえ再試行してください。", ru: "Не удалось войти. Проверьте соединение и попробуйте снова.", es: "No pudimos iniciar sesión. Comprueba tu conexión e inténtalo de nuevo.", ko: "로그인할 수 없습니다. 네트워크 연결을 확인한 뒤 다시 시도해 주세요.", de: "Anmeldung fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.")
+        case .responseUnavailable:
+            language.pick(en: "Sign-in could not be completed. Please try again or email admin@go2china.space.", zh: "登录暂未完成，请重试或发邮件至 admin@go2china.space。", fr: "La connexion n’a pas pu aboutir. Réessayez ou écrivez à admin@go2china.space.", ja: "サインインを完了できませんでした。再試行するか、admin@go2china.space までご連絡ください。", ru: "Не удалось завершить вход. Попробуйте снова или напишите на admin@go2china.space.", es: "No se pudo completar el inicio de sesión. Inténtalo de nuevo o escribe a admin@go2china.space.", ko: "로그인을 완료하지 못했습니다. 다시 시도하거나 admin@go2china.space로 문의해 주세요.", de: "Die Anmeldung konnte nicht abgeschlossen werden. Versuche es erneut oder schreib an admin@go2china.space.")
         case .storageUnavailable where accounts.savedSignInUnreadable:
-            language.text("Your saved sign-in couldn’t be opened on this phone. Please sign in again.", "这台手机上保存的登录打不开了，请重新登录。")
-        case .storageUnavailable: language.text("Sign-in is temporarily unavailable.", "暂时无法登录。")
+            language.pick(en: "Your saved sign-in couldn’t be opened on this phone. Please sign in again.", zh: "这台手机上保存的登录打不开了，请重新登录。", fr: "Votre connexion enregistrée n’a pas pu être ouverte sur ce téléphone. Veuillez vous reconnecter.", ja: "この端末に保存されたサインイン情報を開けませんでした。もう一度サインインしてください。", ru: "Сохранённый вход не удалось открыть на этом телефоне. Пожалуйста, войдите снова.", es: "No se pudo abrir tu sesión guardada en este teléfono. Vuelve a iniciar sesión.", ko: "이 기기에 저장된 로그인 정보를 열 수 없습니다. 다시 로그인해 주세요.", de: "Deine gespeicherte Anmeldung konnte auf diesem Telefon nicht geöffnet werden. Bitte melde dich erneut an.")
+        case .storageUnavailable:
+            language.pick(en: "Sign-in is temporarily unavailable.", zh: "暂时无法登录。", fr: "La connexion est temporairement indisponible.", ja: "現在サインインは利用できません。", ru: "Вход временно недоступен.", es: "El inicio de sesión no está disponible temporalmente.", ko: "지금은 로그인할 수 없습니다.", de: "Die Anmeldung ist vorübergehend nicht verfügbar.")
         case .signedOut where triedRestore:
-            language.text("Please sign in to continue.", "请先登录以继续。")
+            language.pick(en: "Please sign in to continue.", zh: "请先登录以继续。", fr: "Veuillez vous connecter pour continuer.", ja: "続けるにはサインインしてください。", ru: "Пожалуйста, войдите, чтобы продолжить.", es: "Inicia sesión para continuar.", ko: "계속하려면 로그인해 주세요.", de: "Bitte melde dich an, um fortzufahren.")
         case .paused, .signedOut, .signedIn: nil
         }
         #else
         switch accounts.state {
-        case .checking: language.text("Signing you in…", "正在登录…")
-        case .expired: language.text("Your sign-in expired. Use an invitation code to sign in again.", "登录已过期，请使用邀请码重新登录。")
-        case .rejected: language.text("We couldn’t sign you in. Ask your demo organizer for access.", "暂时无法登录，请联系演示组织者。")
-        case .networkUnknown: language.text("We couldn’t sign you in. Check your connection and try again.", "暂时无法登录，请检查网络后重试。")
-        case .responseUnavailable: language.text("Sign-in could not be completed. Share the problem notes from the information page with your demo organizer.", "登录暂未完成。请把说明页中的问题记录提供给演示组织者。")
+        case .checking:
+            language.pick(en: "Signing you in…", zh: "正在登录…", fr: "Connexion…", ja: "サインイン中…", ru: "Выполняется вход…", es: "Iniciando sesión…", ko: "로그인 중…", de: "Anmeldung läuft…")
+        case .expired:
+            language.pick(en: "Your sign-in expired. Use an invitation code to sign in again.", zh: "登录已过期，请使用邀请码重新登录。", fr: "Votre session a expiré. Utilisez un code d’invitation pour vous reconnecter.", ja: "サインインの有効期限が切れました。招待コードでもう一度サインインしてください。", ru: "Сеанс входа истёк. Используйте код приглашения для повторного входа.", es: "Tu sesión caducó. Usa un código de invitación para volver a entrar.", ko: "로그인이 만료되었습니다. 초대 코드로 다시 로그인해 주세요.", de: "Deine Anmeldung ist abgelaufen. Melde dich mit einem Einladungscode erneut an.")
+        case .rejected:
+            language.pick(en: "We couldn’t sign you in. Ask your demo organizer for access.", zh: "暂时无法登录，请联系演示组织者。", fr: "Connexion impossible. Demandez l’accès à votre organisateur.", ja: "サインインできませんでした。デモ担当者にお問い合わせください。", ru: "Не удалось войти. Обратитесь к организатору демо.", es: "No pudimos iniciar sesión. Pide acceso al organizador de la demo.", ko: "로그인할 수 없습니다. 데모 담당자에게 문의해 주세요.", de: "Anmeldung fehlgeschlagen. Bitte wende dich an die Demo-Organisation.")
+        case .networkUnknown:
+            language.pick(en: "We couldn’t sign you in. Check your connection and try again.", zh: "暂时无法登录，请检查网络后重试。", fr: "Connexion impossible. Vérifiez votre réseau et réessayez.", ja: "サインインできませんでした。通信環境をご確認のうえ再試行してください。", ru: "Не удалось войти. Проверьте соединение и попробуйте снова.", es: "No pudimos iniciar sesión. Comprueba tu conexión e inténtalo de nuevo.", ko: "로그인할 수 없습니다. 네트워크 연결을 확인한 뒤 다시 시도해 주세요.", de: "Anmeldung fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.")
+        case .responseUnavailable:
+            language.pick(en: "Sign-in could not be completed. Share the problem notes from the information page with your demo organizer.", zh: "登录暂未完成。请把说明页中的问题记录提供给演示组织者。", fr: "La connexion n’a pas pu aboutir. Partagez les notes d’incident de la page d’informations avec votre organisateur.", ja: "サインインを完了できませんでした。案内ページの問題メモをデモ担当者へ共有してください。", ru: "Не удалось завершить вход. Передайте заметки о проблеме со страницы информации организатору.", es: "No se pudo completar el inicio de sesión. Comparte las notas de incidencias de la página de información con el organizador.", ko: "로그인을 완료하지 못했습니다. 안내 페이지의 문제 기록을 데모 담당자에게 공유해 주세요.", de: "Die Anmeldung konnte nicht abgeschlossen werden. Teile die Problemhinweise der Infoseite mit der Demo-Organisation.")
         case .storageUnavailable where accounts.savedSignInUnreadable:
-            language.text("Your saved sign-in couldn’t be opened on this phone. Please sign in again.", "这台手机上保存的登录打不开了，请重新登录。")
-        case .storageUnavailable: language.text("Sign-in is temporarily unavailable.", "暂时无法登录。")
+            language.pick(en: "Your saved sign-in couldn’t be opened on this phone. Please sign in again.", zh: "这台手机上保存的登录打不开了，请重新登录。", fr: "Votre connexion enregistrée n’a pas pu être ouverte sur ce téléphone. Veuillez vous reconnecter.", ja: "この端末に保存されたサインイン情報を開けませんでした。もう一度サインインしてください。", ru: "Сохранённый вход не удалось открыть на этом телефоне. Пожалуйста, войдите снова.", es: "No se pudo abrir tu sesión guardada en este teléfono. Vuelve a iniciar sesión.", ko: "이 기기에 저장된 로그인 정보를 열 수 없습니다. 다시 로그인해 주세요.", de: "Deine gespeicherte Anmeldung konnte auf diesem Telefon nicht geöffnet werden. Bitte melde dich erneut an.")
+        case .storageUnavailable:
+            language.pick(en: "Sign-in is temporarily unavailable.", zh: "暂时无法登录。", fr: "La connexion est temporairement indisponible.", ja: "現在サインインは利用できません。", ru: "Вход временно недоступен.", es: "El inicio de sesión no está disponible temporalmente.", ko: "지금은 로그인할 수 없습니다.", de: "Die Anmeldung ist vorübergehend nicht verfügbar.")
         case .signedOut where triedRestore:
-            language.text("Enter an invitation code to sign in.", "请输入邀请码登录。")
+            language.pick(en: "Enter an invitation code to sign in.", zh: "请输入邀请码登录。", fr: "Saisissez un code d’invitation pour vous connecter.", ja: "招待コードを入力してサインインしてください。", ru: "Введите код приглашения для входа.", es: "Introduce un código de invitación para iniciar sesión.", ko: "초대 코드를 입력해 로그인해 주세요.", de: "Gib zum Anmelden einen Einladungscode ein.")
         case .paused, .signedOut, .signedIn: nil
         }
         #endif

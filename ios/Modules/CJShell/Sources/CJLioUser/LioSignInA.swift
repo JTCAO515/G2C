@@ -237,6 +237,7 @@ enum LioSignInACopy {
         case .russian: "Ваш местный помощник в Китае"
         case .spanish: "Tu asistente local en China"
         case .korean: "중국에서의 현지 도우미"
+        case .german: "Dein lokaler Helfer in China"
         }
     }
     static func email(_ l: LioLanguage) -> String {
@@ -248,6 +249,7 @@ enum LioSignInACopy {
         case .russian: "Эл. почта"
         case .spanish: "Correo electrónico"
         case .korean: "이메일"
+        case .german: "E-Mail"
         }
     }
     static func password(_ l: LioLanguage) -> String {
@@ -259,6 +261,7 @@ enum LioSignInACopy {
         case .russian: "Пароль"
         case .spanish: "Contraseña"
         case .korean: "비밀번호"
+        case .german: "Passwort"
         }
     }
     static func newPassword(_ l: LioLanguage) -> String {
@@ -270,6 +273,7 @@ enum LioSignInACopy {
         case .russian: "Новый пароль"
         case .spanish: "Nueva contraseña"
         case .korean: "새 비밀번호"
+        case .german: "Neues Passwort"
         }
     }
     static func forgot(_ l: LioLanguage) -> String {
@@ -281,6 +285,7 @@ enum LioSignInACopy {
         case .russian: "Забыли пароль?"
         case .spanish: "¿Olvidaste tu contraseña?"
         case .korean: "비밀번호를 잊으셨나요?"
+        case .german: "Passwort vergessen?"
         }
     }
     static func newHere(_ l: LioLanguage) -> String {
@@ -292,6 +297,7 @@ enum LioSignInACopy {
         case .russian: "Впервые здесь?"
         case .spanish: "¿Nuevo aquí?"
         case .korean: "처음이신가요?"
+        case .german: "Neu hier?"
         }
     }
     static func register(_ l: LioLanguage) -> String {
@@ -303,6 +309,7 @@ enum LioSignInACopy {
         case .russian: "Регистрация"
         case .spanish: "Registrarse"
         case .korean: "회원가입"
+        case .german: "Registrieren"
         }
     }
     static func invite(_ l: LioLanguage) -> String {
@@ -314,6 +321,7 @@ enum LioSignInACopy {
         case .russian: "Войти по коду приглашения"
         case .spanish: "Usar un código de invitación"
         case .korean: "초대 코드 사용하기"
+        case .german: "Einladungscode verwenden"
         }
     }
     static func signIn(_ l: LioLanguage) -> String {
@@ -325,6 +333,7 @@ enum LioSignInACopy {
         case .russian: "Войти"
         case .spanish: "Iniciar sesión"
         case .korean: "로그인"
+        case .german: "Anmelden"
         }
     }
     static func divider(_ l: LioLanguage) -> String {
@@ -336,6 +345,7 @@ enum LioSignInACopy {
         case .russian: "или продолжить через"
         case .spanish: "o continúa con"
         case .korean: "또는 다음으로 계속"
+        case .german: "oder weiter mit"
         }
     }
     static func legalLead(_ l: LioLanguage) -> String {
@@ -347,6 +357,7 @@ enum LioSignInACopy {
         case .russian: "Продолжая, вы принимаете "
         case .spanish: "Al continuar, aceptas los "
         case .korean: "계속하면 다음 약관에 동의하게 됩니다: "
+        case .german: "Mit dem Fortfahren stimmst du den "
         }
     }
     static func terms(_ l: LioLanguage) -> String {
@@ -358,6 +369,7 @@ enum LioSignInACopy {
         case .russian: "Условия использования"
         case .spanish: "Términos del servicio"
         case .korean: "서비스 이용약관"
+        case .german: "Nutzungsbedingungen"
         }
     }
     static func legalJoin(_ l: LioLanguage) -> String {
@@ -369,6 +381,7 @@ enum LioSignInACopy {
         case .russian: " и "
         case .spanish: " y la "
         case .korean: " 및 "
+        case .german: " und der "
         }
     }
     static func privacy(_ l: LioLanguage) -> String {
@@ -380,6 +393,7 @@ enum LioSignInACopy {
         case .russian: "Политику конфиденциальности"
         case .spanish: "Política de privacidad"
         case .korean: "개인정보 처리방침"
+        case .german: "Datenschutzerklärung"
         }
     }
     static func legalEnd(_ l: LioLanguage) -> String {
@@ -391,6 +405,7 @@ enum LioSignInACopy {
         case .russian: "."
         case .spanish: "."
         case .korean: "."
+        case .german: " zu."
         }
     }
     static func showPassword(_ l: LioLanguage) -> String {
@@ -402,6 +417,7 @@ enum LioSignInACopy {
         case .russian: "Показать пароль"
         case .spanish: "Mostrar contraseña"
         case .korean: "비밀번호 보기"
+        case .german: "Passwort anzeigen"
         }
     }
     static func hidePassword(_ l: LioLanguage) -> String {
@@ -413,6 +429,7 @@ enum LioSignInACopy {
         case .russian: "Скрыть пароль"
         case .spanish: "Ocultar contraseña"
         case .korean: "비밀번호 숨기기"
+        case .german: "Passwort ausblenden"
         }
     }
     static func photoCredits(_ l: LioLanguage) -> String {
@@ -424,6 +441,7 @@ enum LioSignInACopy {
         case .russian: "Источники фото"
         case .spanish: "Créditos de fotos"
         case .korean: "사진 출처"
+        case .german: "Bildnachweise"
         }
     }
     static func language(_ l: LioLanguage) -> String {
@@ -435,6 +453,7 @@ enum LioSignInACopy {
         case .russian: "Язык"
         case .spanish: "Idioma"
         case .korean: "언어"
+        case .german: "Sprache"
         }
     }
     static func comingSoonPassword(_ l: LioLanguage) -> String {
@@ -446,6 +465,7 @@ enum LioSignInACopy {
         case .russian: "Вход по почте и паролю скоро появится. Пока используйте код приглашения для теста."
         case .spanish: "El inicio con correo y contraseña llegará pronto. Por ahora, usa tu código de invitación."
         case .korean: "이메일과 비밀번호 로그인은 곧 지원됩니다. 지금은 초대 코드를 사용해 주세요."
+        case .german: "Die Anmeldung mit E-Mail und Passwort kommt bald. Nutze vorerst deinen internen Test-Einladungscode."
         }
     }
     static func comingSoonTitle(_ l: LioLanguage) -> String {
@@ -457,6 +477,7 @@ enum LioSignInACopy {
         case .russian: "Скоро"
         case .spanish: "Próximamente"
         case .korean: "곧 제공"
+        case .german: "Demnächst"
         }
     }
     static func useInviteCode(_ l: LioLanguage) -> String {
@@ -468,6 +489,7 @@ enum LioSignInACopy {
         case .russian: "Использовать код приглашения"
         case .spanish: "Usar código de invitación"
         case .korean: "초대 코드 사용"
+        case .german: "Einladungscode nutzen"
         }
     }
     static func ok(_ l: LioLanguage) -> String {
@@ -479,6 +501,7 @@ enum LioSignInACopy {
         case .russian: "ОК"
         case .spanish: "OK"
         case .korean: "확인"
+        case .german: "OK"
         }
     }
     static func close(_ l: LioLanguage) -> String {
@@ -490,6 +513,7 @@ enum LioSignInACopy {
         case .russian: "Закрыть"
         case .spanish: "Cerrar"
         case .korean: "닫기"
+        case .german: "Schließen"
         }
     }
     static func done(_ l: LioLanguage) -> String {
@@ -501,6 +525,7 @@ enum LioSignInACopy {
         case .russian: "Готово"
         case .spanish: "Listo"
         case .korean: "완료"
+        case .german: "Fertig"
         }
     }
     static func creditsIntro(_ l: LioLanguage) -> String {
@@ -512,6 +537,7 @@ enum LioSignInACopy {
         case .russian: "Фотографии на экране входа изменены только по размеру и кадрированию."
         case .spanish: "Fotos de la pantalla de inicio, redimensionadas y recortadas; sin otros cambios."
         case .korean: "로그인 화면 사진은 크기 조정과 자르기만 했으며 그 외에는 변경하지 않았습니다."
+        case .german: "Fotos auf dem Anmeldebildschirm, nur skaliert und zugeschnitten; ansonsten unverändert."
         }
     }
     static func source(_ l: LioLanguage) -> String {
@@ -523,6 +549,7 @@ enum LioSignInACopy {
         case .russian: "Источник"
         case .spanish: "Fuente"
         case .korean: "출처"
+        case .german: "Quelle"
         }
     }
     static func rulePending(_ l: LioLanguage) -> String {
@@ -534,6 +561,7 @@ enum LioSignInACopy {
         case .russian: "Пока нет"
         case .spanish: "Aún no"
         case .korean: "미충족"
+        case .german: "Noch offen"
         }
     }
     static func ruleMet(_ l: LioLanguage) -> String {
@@ -545,6 +573,7 @@ enum LioSignInACopy {
         case .russian: "Выполнено"
         case .spanish: "Cumplido"
         case .korean: "충족"
+        case .german: "Erfüllt"
         }
     }
     static func ruleFailed(_ l: LioLanguage) -> String {
@@ -556,6 +585,7 @@ enum LioSignInACopy {
         case .russian: "Не соответствует"
         case .spanish: "No cumple"
         case .korean: "조건 불충족"
+        case .german: "Nicht erfüllt"
         }
     }
     static func languageShortTag(_ l: LioLanguage) -> String {
@@ -567,6 +597,7 @@ enum LioSignInACopy {
         case .russian: "RU"
         case .spanish: "ES"
         case .korean: "한국어"
+        case .german: "DE"
         }
     }
 
@@ -580,6 +611,7 @@ enum LioSignInACopy {
         case .russian: "Создайте аккаунт"
         case .spanish: "Crea tu cuenta"
         case .korean: "계정 만들기"
+        case .german: "Konto erstellen"
         }
     }
     static func resetTitle(_ l: LioLanguage) -> String {
@@ -591,6 +623,7 @@ enum LioSignInACopy {
         case .russian: "Сбросьте пароль"
         case .spanish: "Restablece tu contraseña"
         case .korean: "비밀번호 재설정"
+        case .german: "Passwort zurücksetzen"
         }
     }
     static func registerLead(_ l: LioLanguage) -> String {
@@ -602,6 +635,7 @@ enum LioSignInACopy {
         case .russian: "Зарегистрируйтесь по почте. Мы отправим код для подтверждения."
         case .spanish: "Regístrate con tu correo. Te enviaremos un código para confirmar que eres tú."
         case .korean: "이메일로 가입하세요. 본인 확인을 위해 인증 코드를 보내드립니다."
+        case .german: "Registriere dich per E-Mail. Wir senden dir einen Code zur Bestätigung."
         }
     }
     static func resetLead(_ l: LioLanguage) -> String {
@@ -613,6 +647,7 @@ enum LioSignInACopy {
         case .russian: "Введите почту и новый пароль. Он вступит в силу после подтверждения и выйдет из аккаунта на других устройствах."
         case .spanish: "Introduce tu correo y una nueva contraseña. Se aplicará al confirmar y cerrará sesión en otros dispositivos."
         case .korean: "이메일과 새 비밀번호를 입력하세요. 인증 후 적용되며 다른 기기에서는 로그아웃됩니다."
+        case .german: "Gib deine E-Mail-Adresse und ein neues Passwort ein. Es gilt nach der Bestätigung und meldet dich auf anderen Geräten ab."
         }
     }
     static func createPassword(_ l: LioLanguage) -> String {
@@ -624,6 +659,7 @@ enum LioSignInACopy {
         case .russian: "Придумайте пароль"
         case .spanish: "Crea una contraseña"
         case .korean: "비밀번호 설정"
+        case .german: "Passwort erstellen"
         }
     }
     static func rule(_ rule: LioPasswordRule, _ l: LioLanguage) -> String {
@@ -637,6 +673,7 @@ enum LioSignInACopy {
             case .russian: "Не менее 8 символов"
             case .spanish: "Al menos 8 caracteres"
             case .korean: "8자 이상"
+            case .german: "Mindestens 8 Zeichen"
             }
         case .email:
             switch l {
@@ -647,6 +684,7 @@ enum LioSignInACopy {
             case .russian: "Не совпадает с эл. почтой"
             case .spanish: "Distinta de tu correo"
             case .korean: "이메일과 같지 않음"
+            case .german: "Nicht identisch mit deiner E-Mail"
             }
         case .common:
             switch l {
@@ -657,6 +695,7 @@ enum LioSignInACopy {
             case .russian: "Не распространённый пароль"
             case .spanish: "No es una contraseña común"
             case .korean: "흔한 비밀번호가 아님"
+            case .german: "Kein gebräuchliches Passwort"
             }
         }
     }
@@ -669,6 +708,7 @@ enum LioSignInACopy {
         case .russian: "Отправить код"
         case .spanish: "Enviar código"
         case .korean: "코드 보내기"
+        case .german: "Code senden"
         }
     }
     static func haveAccount(_ l: LioLanguage) -> (lead: String, action: String) {
@@ -680,6 +720,7 @@ enum LioSignInACopy {
         case .russian: ("Уже есть аккаунт?", "Войти")
         case .spanish: ("¿Ya tienes cuenta?", "Iniciar sesión")
         case .korean: ("이미 계정이 있으신가요?", "로그인")
+        case .german: ("Schon ein Konto?", "Anmelden")
         }
     }
     static func remembered(_ l: LioLanguage) -> (lead: String, action: String) {
@@ -691,6 +732,7 @@ enum LioSignInACopy {
         case .russian: ("Вспомнили?", "Вернуться ко входу")
         case .spanish: ("¿La recordaste?", "Volver a iniciar sesión")
         case .korean: ("기억나셨나요?", "로그인으로 돌아가기")
+        case .german: ("Wieder eingefallen?", "Zurück zur Anmeldung")
         }
     }
     static func codeTitle(_ l: LioLanguage) -> String {
@@ -702,6 +744,7 @@ enum LioSignInACopy {
         case .russian: "Введите код"
         case .spanish: "Introduce el código"
         case .korean: "인증 코드 입력"
+        case .german: "Code eingeben"
         }
     }
     static func codeSentTo(_ l: LioLanguage) -> String {
@@ -713,6 +756,7 @@ enum LioSignInACopy {
         case .russian: "Отправлено на "
         case .spanish: "Enviado a "
         case .korean: "전송 대상: "
+        case .german: "Gesendet an "
         }
     }
     static func codeExpiry(_ l: LioLanguage) -> String {
@@ -724,6 +768,7 @@ enum LioSignInACopy {
         case .russian: "Действует 10 минут"
         case .spanish: "Caduca en 10 minutos"
         case .korean: "10분 동안 유효합니다"
+        case .german: "Gültig für 10 Minuten"
         }
     }
     static func code(_ l: LioLanguage) -> String {
@@ -735,6 +780,7 @@ enum LioSignInACopy {
         case .russian: "6-значный код"
         case .spanish: "Código de 6 dígitos"
         case .korean: "6자리 코드"
+        case .german: "6-stelliger Code"
         }
     }
     static func paste(_ l: LioLanguage) -> String {
@@ -746,6 +792,7 @@ enum LioSignInACopy {
         case .russian: "Вставить"
         case .spanish: "Pegar"
         case .korean: "붙여넣기"
+        case .german: "Einfügen"
         }
     }
     static func resend(_ l: LioLanguage) -> String {
@@ -757,6 +804,7 @@ enum LioSignInACopy {
         case .russian: "Отправить снова"
         case .spanish: "Reenviar"
         case .korean: "다시 보내기"
+        case .german: "Erneut senden"
         }
     }
     static func resendIn(_ l: LioLanguage, seconds: Int) -> String {
@@ -768,6 +816,7 @@ enum LioSignInACopy {
         case .russian: "Повторно через \(seconds) с"
         case .spanish: "Reenviar en \(seconds) s"
         case .korean: "\(seconds)초 후 다시 보내기"
+        case .german: "Erneut senden in \(seconds) s"
         }
     }
     static func verify(_ l: LioLanguage) -> String {
@@ -779,6 +828,7 @@ enum LioSignInACopy {
         case .russian: "Подтвердить и войти"
         case .spanish: "Confirmar e iniciar sesión"
         case .korean: "확인 후 로그인"
+        case .german: "Bestätigen und anmelden"
         }
     }
     static func signingIn(_ l: LioLanguage) -> String {
@@ -790,6 +840,7 @@ enum LioSignInACopy {
         case .russian: "Вход…"
         case .spanish: "Iniciando sesión…"
         case .korean: "로그인 중…"
+        case .german: "Anmeldung läuft…"
         }
     }
     static func otherEmail(_ l: LioLanguage) -> String {
@@ -801,6 +852,7 @@ enum LioSignInACopy {
         case .russian: "Другая эл. почта"
         case .spanish: "Usar otro correo"
         case .korean: "다른 이메일 사용"
+        case .german: "Andere E-Mail verwenden"
         }
     }
     static func spamHint(_ l: LioLanguage) -> String {
@@ -812,6 +864,7 @@ enum LioSignInACopy {
         case .russian: "Не пришло? Проверьте папку «Спам»."
         case .spanish: "¿No lo recibiste? Revisa la carpeta de spam."
         case .korean: "받지 못하셨나요? 스팸함을 확인해 주세요."
+        case .german: "Nichts erhalten? Schau in deinen Spam-Ordner."
         }
     }
     /// A wrong code (the server's one 401 for wrong, expired or spent): tries left out of the code's 5
@@ -826,6 +879,7 @@ enum LioSignInACopy {
             case .russian: "Этот код больше не действует. Отправьте новый."
             case .spanish: "Ese código ya no sirve. Envía uno nuevo."
             case .korean: "이 코드는 더 이상 유효하지 않습니다. 새 코드를 보내 주세요."
+            case .german: "Dieser Code ist nicht mehr gültig. Fordere einen neuen an."
             }
         }
         return switch l {
@@ -869,6 +923,14 @@ enum LioSignInACopy {
             )
         case .korean:
             "코드가 맞지 않습니다. \(left)회 더 시도할 수 있습니다."
+        case .german:
+            LioLocalizer.interpolate(
+                LioPluralForms(
+                    one: "Dieser Code stimmt nicht. Noch {count} Versuch.",
+                    other: "Dieser Code stimmt nicht. Noch {count} Versuche."
+                ).resolve(count: left, for: .german),
+                arguments: ["count": String(left)]
+            )
         }
     }
 }

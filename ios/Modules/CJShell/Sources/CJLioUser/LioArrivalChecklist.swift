@@ -29,7 +29,8 @@ enum LioArrivalStep: String, CaseIterable, Sendable, Identifiable {
                 ja: "到着前の準備",
                 ru: "Перед прилётом",
                 es: "Antes de aterrizar",
-                ko: "입국 전 준비"
+                ko: "입국 전 준비",
+                de: "Vor der Landung"
             )
         case .payment:
             LioShowCardI18n.text(
@@ -40,7 +41,8 @@ enum LioArrivalStep: String, CaseIterable, Sendable, Identifiable {
                 ja: "モバイル決済を設定",
                 ru: "Настроить мобильную оплату",
                 es: "Configurar pago móvil",
-                ko: "모바일 결제 설정"
+                ko: "모바일 결제 설정",
+                de: "Mobiles Bezahlen einrichten"
             )
         case .internet:
             LioShowCardI18n.text(
@@ -51,7 +53,8 @@ enum LioArrivalStep: String, CaseIterable, Sendable, Identifiable {
                 ja: "通信手段を確保",
                 ru: "Подключиться к интернету",
                 es: "Conectarse a internet",
-                ko: "인터넷 연결"
+                ko: "인터넷 연결",
+                de: "Online gehen"
             )
         case .transfer:
             LioShowCardI18n.text(
@@ -62,7 +65,8 @@ enum LioArrivalStep: String, CaseIterable, Sendable, Identifiable {
                 ja: "空港からの移動",
                 ru: "Выезд из аэропорта",
                 es: "Salir del aeropuerto",
-                ko: "공항 이동"
+                ko: "공항 이동",
+                de: "Vom Flughafen weg"
             )
         case .taxi:
             switch language {
@@ -72,6 +76,7 @@ enum LioArrivalStep: String, CaseIterable, Sendable, Identifiable {
             case .russian: "Поездка в отель"
             case .spanish: "Traslado al hotel"
             case .korean: "호텔로 이동"
+            case .german: "Fahrt zum Hotel"
             }
         case .emergency:
             LioShowCardI18n.text(
@@ -82,7 +87,8 @@ enum LioArrivalStep: String, CaseIterable, Sendable, Identifiable {
                 ja: "緊急サポート",
                 ru: "Экстренная помощь",
                 es: "Ayuda de emergencia",
-                ko: "긴급 도움"
+                ko: "긴급 도움",
+                de: "Notfallhilfe"
             )
         }
     }
@@ -98,7 +104,8 @@ enum LioArrivalStep: String, CaseIterable, Sendable, Identifiable {
                 ja: "ビザ要否と公式入国カード",
                 ru: "Безвизовый въезд или виза и официальная карта прибытия",
                 es: "Exención o visado y tarjeta oficial de llegada",
-                ko: "무비자·비자 여부 및 공식 입국신고서"
+                ko: "무비자·비자 여부 및 공식 입국신고서",
+                de: "Visumfrei oder Visum sowie offizielle Einreisekarte"
             )
         case .payment:
             LioShowCardI18n.text(
@@ -108,8 +115,9 @@ enum LioArrivalStep: String, CaseIterable, Sendable, Identifiable {
                 fr: "Associez votre carte à Alipay ou Weixin Pay",
                 ja: "Alipay・Weixin Pay に海外カードを登録",
                 ru: "Привяжите карту к Alipay или Weixin Pay",
-                es: "Vincule su tarjeta a Alipay o Weixin Pay",
-                ko: "Alipay 또는 Weixin Pay에 해외 카드 연결"
+                es: "Vincula tu tarjeta a Alipay o Weixin Pay",
+                ko: "Alipay 또는 Weixin Pay에 해외 카드 연결",
+                de: "Karte mit Alipay oder Weixin Pay verknüpfen"
             )
         case .internet:
             LioShowCardI18n.text(
@@ -120,7 +128,8 @@ enum LioArrivalStep: String, CaseIterable, Sendable, Identifiable {
                 ja: "ローミング、eSIM、または現地 SIM",
                 ru: "Роуминг, eSIM или местная SIM-карта",
                 es: "Itinerancia, eSIM o SIM local",
-                ko: "로밍, eSIM 또는 현지 SIM"
+                ko: "로밍, eSIM 또는 현지 SIM",
+                de: "Roaming, eSIM oder lokale SIM-Karte"
             )
         case .transfer:
             LioShowCardI18n.text(
@@ -131,7 +140,8 @@ enum LioArrivalStep: String, CaseIterable, Sendable, Identifiable {
                 ja: "予約送迎、タクシー、バス、地下鉄",
                 ru: "Заранее заказанный трансфер, такси, автобус или метро",
                 es: "Traslado reservado, taxi, autobús o metro",
-                ko: "사전 예약 픽업, 택시, 버스 또는 지하철"
+                ko: "사전 예약 픽업, 택시, 버스 또는 지하철",
+                de: "Vorgebuchter Transfer, Taxi, Bus oder U-Bahn"
             )
         case .taxi:
             LioShowCardI18n.text(
@@ -141,8 +151,9 @@ enum LioArrivalStep: String, CaseIterable, Sendable, Identifiable {
                 fr: "Montrez l'hôtel au chauffeur ou ouvrez DiDi",
                 ja: "運転手にホテルを見せるか DiDi を開く",
                 ru: "Покажите водителю адрес отеля или откройте DiDi",
-                es: "Muestre el hotel al conductor o abra DiDi",
-                ko: "기사님께 호텔 주소를 보여주거나 DiDi 열기"
+                es: "Muestra el hotel al conductor o abre DiDi",
+                ko: "기사님께 호텔 주소를 보여주거나 DiDi 열기",
+                de: "Hotel dem Fahrer zeigen oder DiDi öffnen"
             )
         case .emergency:
             LioShowCardI18n.text(
@@ -152,8 +163,9 @@ enum LioArrivalStep: String, CaseIterable, Sendable, Identifiable {
                 fr: "110, 120, votre ambassade, fiche médicale",
                 ja: "110、120、大使館、医療カード",
                 ru: "110, 120, ваше посольство, медкарта",
-                es: "110, 120, su embajada, ficha médica",
-                ko: "110, 120, 대사관, 의료 카드"
+                es: "110, 120, tu embajada, ficha médica",
+                ko: "110, 120, 대사관, 의료 카드",
+                de: "110, 120, deine Botschaft, medizinische Karte"
             )
         }
     }
@@ -263,8 +275,9 @@ enum LioArrivalInternetOption: String, CaseIterable, Sendable, Identifiable {
                 fr: "Itinérance avec votre numéro",
                 ja: "ご自身の番号でローミング",
                 ru: "Роуминг со своим номером",
-                es: "Itinerancia con su propio número",
-                ko: "기존 번호 로밍 사용"
+                es: "Itinerancia con tu propio número",
+                ko: "기존 번호 로밍 사용",
+                de: "Roaming mit eigener Nummer"
             )
         case .esim:
             LioShowCardI18n.text(
@@ -275,7 +288,8 @@ enum LioArrivalInternetOption: String, CaseIterable, Sendable, Identifiable {
                 ja: "旅行用 eSIM",
                 ru: "Туристическая eSIM",
                 es: "eSIM de viaje",
-                ko: "여행용 eSIM"
+                ko: "여행용 eSIM",
+                de: "Reise-eSIM"
             )
         case .localSIM:
             LioShowCardI18n.text(
@@ -286,7 +300,8 @@ enum LioArrivalInternetOption: String, CaseIterable, Sendable, Identifiable {
                 ja: "中国現地の SIM カード",
                 ru: "Китайская SIM-карта",
                 es: "Tarjeta SIM local china",
-                ko: "중국 현지 SIM 카드"
+                ko: "중국 현지 SIM 카드",
+                de: "Chinesische SIM-Karte"
             )
         }
     }
@@ -301,8 +316,9 @@ enum LioArrivalInternetOption: String, CaseIterable, Sendable, Identifiable {
                 fr: "Le plus simple : rien à installer et vous gardez votre numéro pour les codes bancaires et d'applications. Vérifiez les tarifs d'itinérance en Chine auprès de votre opérateur avant le départ.",
                 ja: "最も手軽です。設定不要で、銀行やアプリの認証コードをそのまま受け取れます。出発前に通信会社へ中国ローミング料金を確認してください。",
                 ru: "Самый простой вариант: ничего не нужно устанавливать, а ваш номер продолжит принимать коды от банков и приложений. Перед вылетом уточните у оператора тарифы на роуминг в Китае.",
-                es: "Lo más sencillo: no hace falta instalar nada y conserva su número para códigos bancarios y de aplicaciones. Consulte a su operador las tarifas de itinerancia en China antes de volar.",
-                ko: "가장 간편합니다. 별도 설치 없이 기존 번호로 은행 및 앱 인증 문자를 받을 수 있습니다. 출발 전 통신사에 중국 로밍 요금을 확인하세요."
+                es: "Lo más sencillo: no hace falta instalar nada y conservas tu número para códigos bancarios y de aplicaciones. Consulta a tu operador las tarifas de itinerancia en China antes de volar.",
+                ko: "가장 간편해요. 별도 설치 없이 기존 번호로 은행 및 앱 인증 문자를 받을 수 있어요. 출발 전 통신사에 중국 로밍 요금을 확인하세요.",
+                de: "Am einfachsten: nichts zu installieren und du behältst deine Nummer für Bank- und App-Codes. Frage vor dem Abflug deinen Anbieter nach den Roaming-Tarifen für China."
             )
         case .esim:
             LioShowCardI18n.text(
@@ -312,8 +328,9 @@ enum LioArrivalInternetOption: String, CaseIterable, Sendable, Identifiable {
                 fr: "Vérifiez que votre téléphone prend en charge l'eSIM et n'est pas bloqué par un opérateur. Achetez auprès d'un fournisseur fiable et installez-la en Wi-Fi avant le départ.",
                 ja: "端末が eSIM に対応し、SIM ロックされていないことを確認してください。信頼できる販売元から購入し、出発前に Wi-Fi 環境で設定を済ませておきましょう。",
                 ru: "Убедитесь, что телефон поддерживает eSIM и не заблокирован под одного оператора. Покупайте у проверенного провайдера и установите профиль по Wi-Fi до вылета.",
-                es: "Compruebe que su teléfono admite eSIM y está libre de operador. Cómprela a un proveedor de confianza e instálela con Wi-Fi antes de viajar.",
-                ko: "휴대폰이 eSIM을 지원하고 통신사 잠금이 해제되어 있는지 확인하세요. 신뢰할 수 있는 판매처에서 구매한 뒤 출발 전 Wi-Fi 환경에서 설치하세요."
+                es: "Comprueba que tu teléfono admite eSIM y está libre de operador. Cómprala a un proveedor de confianza e instálala con Wi-Fi antes de viajar.",
+                ko: "휴대폰이 eSIM을 지원하고 통신사 잠금이 해제되어 있는지 확인하세요. 신뢰할 수 있는 판매처에서 구매한 뒤 출발 전 Wi-Fi 환경에서 설치하세요.",
+                de: "Prüfe, ob dein Handy eSIM unterstützt und keinen SIM-Lock hat. Kaufe bei einem vertrauenswürdigen Anbieter und installiere sie vor dem Abflug im WLAN."
             )
         case .localSIM:
             LioShowCardI18n.text(
@@ -323,8 +340,9 @@ enum LioArrivalInternetOption: String, CaseIterable, Sendable, Identifiable {
                 fr: "Vendue dans les boutiques des opérateurs en Chine. Apportez votre passeport : l'enregistrement nominatif est obligatoire. Un numéro local peut faciliter l'usage de certaines applications chinoises.",
                 ja: "中国国内の通信会社店舗で購入できます。実名登録のためパスポートをご持参ください。現地番号があると一部の中国アプリで便利です。",
                 ru: "Продаётся в салонах связи в Китае. Возьмите паспорт: SIM-карты оформляются по реальному имени. Местный номер удобен для ряда китайских приложений.",
-                es: "Se vende en tiendas de operadores en China. Lleve su pasaporte: el registro nominal es obligatorio. Un número local puede facilitar algunas aplicaciones chinas.",
-                ko: "중국 내 통신사 매장에서 개통할 수 있습니다. 실명 등록을 위해 여권을 지참하세요. 현지 번호가 있으면 일부 중국 앱 이용에 편리합니다."
+                es: "Se vende en tiendas de operadores en China. Lleva tu pasaporte: el registro nominal es obligatorio. Un número local puede facilitar algunas aplicaciones chinas.",
+                ko: "중국 내 통신사 매장에서 개통할 수 있어요. 실명 등록을 위해 여권을 지참하세요. 현지 번호가 있으면 일부 중국 앱 이용에 편리해요.",
+                de: "In Mobilfunkshops in China erhältlich. Nimm deinen Reisepass mit: SIM-Karten müssen auf den echten Namen registriert werden. Eine lokale Nummer hilft bei manchen chinesischen Apps."
             )
         }
     }
@@ -337,8 +355,9 @@ enum LioArrivalInternetOption: String, CaseIterable, Sendable, Identifiable {
             fr: "Gardez votre numéro habituel capable de recevoir des SMS : banques et applications de paiement peuvent y envoyer des codes.",
             ja: "ご自身の番号で SMS を受信できる状態にしておきましょう。決済アプリや銀行から認証コードが届くことがあります。",
             ru: "Сохраните возможность получать SMS на домашний номер: банки и платёжные приложения могут отправлять туда коды.",
-            es: "Mantenga su número habitual activo para recibir SMS: bancos y aplicaciones de pago pueden enviar códigos allí.",
-            ko: "결제 앱이나 은행에서 인증 문자를 보낼 수 있으므로 기존 번호의 SMS 수신 기능을 유지하세요."
+            es: "Mantén tu número habitual activo para recibir SMS: bancos y aplicaciones de pago pueden enviar códigos allí.",
+            ko: "결제 앱이나 은행에서 인증 문자를 보낼 수 있으므로 기존 번호의 SMS 수신 기능을 유지하세요.",
+            de: "Halte deine gewohnte Nummer für SMS erreichbar: Zahlungs-Apps und Banken senden oft Codes dorthin."
         )
     }
 }
@@ -369,7 +388,8 @@ enum LioArrivalTransferOption: String, CaseIterable, Sendable, Identifiable {
                 ja: "出発前に送迎を予約",
                 ru: "Заказать трансфер до вылета",
                 es: "Reservar traslado antes de volar",
-                ko: "출발 전 공항 픽업 예약"
+                ko: "출발 전 공항 픽업 예약",
+                de: "Abholung vor dem Flug buchen"
             )
         case .taxi:
             LioShowCardI18n.text(
@@ -380,7 +400,8 @@ enum LioArrivalTransferOption: String, CaseIterable, Sendable, Identifiable {
                 ja: "空港でタクシーまたは DiDi",
                 ru: "Такси или DiDi в аэропорту",
                 es: "Taxi o DiDi en el aeropuerto",
-                ko: "공항에서 택시 또는 DiDi 이용"
+                ko: "공항에서 택시 또는 DiDi 이용",
+                de: "Taxi oder DiDi am Flughafen"
             )
         case .busOrMetro:
             LioShowCardI18n.text(
@@ -391,7 +412,8 @@ enum LioArrivalTransferOption: String, CaseIterable, Sendable, Identifiable {
                 ja: "空港バスまたは地下鉄",
                 ru: "Аэроэкспресс, автобус или метро",
                 es: "Autobús del aeropuerto o metro",
-                ko: "공항버스 또는 지하철"
+                ko: "공항버스 또는 지하철",
+                de: "Flughafenbus oder U-Bahn"
             )
         }
     }
@@ -406,8 +428,9 @@ enum LioArrivalTransferOption: String, CaseIterable, Sendable, Identifiable {
                 fr: "Le plus simple après un long vol, avec des bagages ou des enfants. Réservez sur une plateforme fiable, indiquez votre numéro de vol pour le suivi des retards, et vérifiez le point de rendez-vous, le temps d'attente et ce que couvre le tarif.",
                 ja: "長距離フライト後や荷物・お子様連れに最も安心です。信頼できる旅行サイトで予約し、遅延対応のため便名を伝え、待ち合わせ場所・待機時間・料金に含まれる内容を確認しておきましょう。",
                 ru: "Самый удобный вариант после долгого перелёта, с багажом или детьми. Бронируйте на проверенной платформе, укажите номер рейса на случай задержки и уточните место встречи, время ожидания и состав цены.",
-                es: "Lo más cómodo tras un vuelo largo o con equipaje y niños. Reserve en una plataforma de confianza, indique su número de vuelo por si hay retrasos y confirme punto de encuentro, tiempo de espera y qué incluye el precio.",
-                ko: "장거리 비행 후나 짐·아이가 있을 때 가장 편리합니다. 신뢰할 수 있는 여행 플랫폼에서 예약하고 지연 확인용 항공편명을 남기며, 미팅 장소·대기 시간·포함 내역을 미리 확인하세요."
+                es: "Lo más cómodo tras un vuelo largo o con equipaje y niños. Reserva en una plataforma de confianza, indica tu número de vuelo por si hay retrasos y confirma punto de encuentro, tiempo de espera y qué incluye el precio.",
+                ko: "장거리 비행 후나 짐·아이가 있을 때 가장 편리해요. 신뢰할 수 있는 여행 플랫폼에서 예약하고 지연 확인용 항공편명을 남기며, 미팅 장소·대기 시간·포함 내역을 미리 확인하세요.",
+                de: "Am entspanntesten nach einem langen Flug oder mit Gepäck und Kindern. Buche über eine vertrauenswürdige Plattform, gib deine Flugnummer bei Verspätungen an und prüfe Treffpunkt, Wartezeit und Leistungsumfang."
             )
         case .taxi:
             LioShowCardI18n.text(
@@ -417,8 +440,9 @@ enum LioArrivalTransferOption: String, CaseIterable, Sendable, Identifiable {
                 fr: "Suivez les panneaux vers la file officielle des taxis ou la zone VTC si vous utilisez DiDi. Refusez les personnes qui proposent un trajet dans le hall des arrivées. Montrez au chauffeur le nom et l'adresse de votre hôtel en chinois.",
                 ja: "案内表示に従って公式タクシー乗り場、または DiDi 用の配車アプリ乗降場へ進んでください。到着ロビー内で声をかけてくる客引きには応じないでください。運転手にはホテルの中国語名と住所を見せましょう。",
                 ru: "Следуйте указателям к официальной очереди такси или зоне посадки онлайн-такси для DiDi. Отказывайтесь от тех, кто предлагает поездки в зале прилёта. Покажите водителю название и адрес отеля на китайском.",
-                es: "Siga las señales hacia la parada oficial de taxis o la zona de recogida VTC si usa DiDi. Rechace a quienes ofrezcan transporte dentro de la sala de llegadas. Muestre al conductor el nombre y la dirección del hotel en chino.",
-                ko: "안내 표지판을 따라 공식 택시 승강장이나 DiDi 호출차량 승차구역으로 이동하세요. 도착 로비 안에서 말을 거는 불법 호객은 거절하고, 기사님께 호텔의 중국어 이름과 주소를 보여주세요."
+                es: "Sigue las señales hacia la parada oficial de taxis o la zona de recogida VTC si usas DiDi. Rechaza a quienes ofrezcan transporte dentro de la sala de llegadas. Muestra al conductor el nombre y la dirección del hotel en chino.",
+                ko: "안내 표지판을 따라 공식 택시 승강장이나 DiDi 호출차량 승차구역으로 이동하세요. 도착 로비 안에서 말을 거는 불법 호객은 거절하고, 기사님께 호텔의 중국어 이름과 주소를 보여주세요.",
+                de: "Folge den Schildern zum offiziellen Taxistand oder zum Abholbereich für Fahrdienste wie DiDi. Lehne Angebote von Personen in der Ankunftshalle ab. Zeige dem Fahrer Namen und Adresse deines Hotels auf Chinesisch."
             )
         case .busOrMetro:
             LioShowCardI18n.text(
@@ -428,8 +452,9 @@ enum LioArrivalTransferOption: String, CaseIterable, Sendable, Identifiable {
                 fr: "L'option la plus économique : de nombreux grands aéroports disposent d'un métro ou d'une ligne express. Consultez le site officiel de l'aéroport avant le départ pour les itinéraires et derniers départs en cas d'arrivée tardive.",
                 ja: "最も経済的で、多くの主要空港に地下鉄や空港快速があります。深夜到着では終電に間に合わない場合があるため、出発前に空港の公式サイトで路線と最終時刻を確認してください。",
                 ru: "Самый бюджетный вариант: во многих крупных аэропортах есть метро или экспресс. Перед вылетом проверьте маршруты и время последнего отправления на сайте аэропорта на случай позднего прилёта.",
-                es: "La opción más económica; muchos aeropuertos grandes tienen metro o tren exprés. Consulte las rutas y los últimos horarios en la web oficial del aeropuerto antes de volar por si llega tarde.",
-                ko: "가장 저렴하며 많은 대형 공항에 지하철이나 공항철도가 연결되어 있습니다. 늦게 도착하면 막차를 놓칠 수 있으므로 출발 전 공항 공식 안내에서 노선과 막차 시간을 확인하세요."
+                es: "La opción más económica; muchos aeropuertos grandes tienen metro o tren exprés. Consulta las rutas y los últimos horarios en la web oficial del aeropuerto antes de volar por si llegas tarde.",
+                ko: "가장 저렴하며 많은 대형 공항에 지하철이나 공항철도가 연결되어 있어요. 늦게 도착하면 막차를 놓칠 수 있으므로 출발 전 공항 공식 안내에서 노선과 막차 시간을 확인하세요.",
+                de: "Am günstigsten, und viele große Flughäfen haben eine U-Bahn oder Expresslinie. Prüfe vor dem Abflug auf der Website des Flughafens Strecken und letzte Abfahrten, falls du spät landest."
             )
         }
     }
@@ -443,7 +468,8 @@ enum LioArrivalTransferOption: String, CaseIterable, Sendable, Identifiable {
             ja: "Lio では送迎の手配を行わず、予約リンクも掲載していません。",
             ru: "Lio не бронирует трансферы и не размещает здесь ссылки на бронирование.",
             es: "Lio no reserva traslados ni muestra enlaces de reserva aquí.",
-            ko: "Lio는 공항 픽업을 대행하지 않으며 이곳에 예약 링크도 표시하지 않습니다."
+            ko: "Lio는 공항 픽업을 대행하지 않으며 이곳에 예약 링크도 표시하지 않아요.",
+            de: "Lio bucht keine Transfers und zeigt hier keine Buchungslinks."
         )
     }
 }

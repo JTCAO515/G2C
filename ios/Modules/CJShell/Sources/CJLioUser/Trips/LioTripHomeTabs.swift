@@ -20,7 +20,8 @@ enum LioTripsSegment: String, CaseIterable, Hashable, Identifiable, Sendable {
                 ja: "いま",
                 ru: "Сейчас",
                 es: "Ahora",
-                ko: "지금"
+                ko: "지금",
+                de: "Jetzt"
             )
         case .fullPlan:
             LioTripLocaleCopy.pick(
@@ -31,7 +32,8 @@ enum LioTripsSegment: String, CaseIterable, Hashable, Identifiable, Sendable {
                 ja: "全日程",
                 ru: "Весь план",
                 es: "Plan completo",
-                ko: "전체 일정"
+                ko: "전체 일정",
+                de: "Gesamtplan"
             )
         }
     }
@@ -326,9 +328,42 @@ enum LioTripsBookingClaim: Equatable, Sendable {
 
     func label(_ language: LioLanguage) -> String {
         switch self {
-        case .booked: language.text("Booked", "已预订")
-        case .intended: language.text("Planned", "计划中")
-        case .cancelled: language.text("Cancelled", "已取消")
+        case .booked:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Booked",
+                zh: "已预订",
+                fr: "Réservé",
+                ja: "予約済み",
+                ru: "Забронировано",
+                es: "Reservado",
+                ko: "예약됨",
+                de: "Gebucht"
+            )
+        case .intended:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Planned",
+                zh: "计划中",
+                fr: "Prévu",
+                ja: "予定中",
+                ru: "В планах",
+                es: "Previsto",
+                ko: "계획 중",
+                de: "Geplant"
+            )
+        case .cancelled:
+            LioTripLocaleCopy.pick(
+                language,
+                en: "Cancelled",
+                zh: "已取消",
+                fr: "Annulé",
+                ja: "キャンセル済み",
+                ru: "Отменено",
+                es: "Cancelado",
+                ko: "취소됨",
+                de: "Storniert"
+            )
         }
     }
 }
@@ -621,19 +656,46 @@ struct LioTripsOverviewSummary: Equatable, Sendable {
     func summaryLine(_ language: LioLanguage) -> String {
         var parts: [String] = []
         if !cities.isEmpty {
-            parts.append(cities.joined(separator: language.text(", ", " · ")))
+            let separator = LioTripLocaleCopy.pick(
+                language,
+                en: ", ",
+                zh: " · ",
+                fr: ", ",
+                ja: "・",
+                ru: ", ",
+                es: ", ",
+                ko: " · ",
+                de: ", "
+            )
+            parts.append(cities.joined(separator: separator))
         }
         if dayCount > 0 || stopCount > 0 {
-            let dayText = language.text(dayCount == 1 ? "1 day" : "\(dayCount) days", "\(dayCount) 天")
-            let stopText = language.text(stopCount == 1 ? "1 stop" : "\(stopCount) stops", "\(stopCount) 项")
+            let dayText = LioTripLocaleCopy.days(dayCount, language)
+            let stopText = LioTripLocaleCopy.plural(
+                stopCount,
+                language: language,
+                en: LioPluralForms(one: "{count} stop", other: "{count} stops"),
+                zh: LioPluralForms(other: "{count} 项"),
+                fr: LioPluralForms(one: "{count} étape", many: "{count} étapes", other: "{count} étapes"),
+                ja: LioPluralForms(other: "{count}件"),
+                ru: LioPluralForms(
+                    one: "{count} остановка",
+                    few: "{count} остановки",
+                    many: "{count} остановок",
+                    other: "{count} остановки"
+                ),
+                es: LioPluralForms(one: "{count} parada", many: "{count} paradas", other: "{count} paradas"),
+                ko: LioPluralForms(other: "{count}곳"),
+                de: LioPluralForms(one: "{count} Stopp", other: "{count} Stopps")
+            )
             parts.append(dayText)
             parts.append(stopText)
         }
         if wishCount > 0 {
-            parts.append(language.text("\(wishCount) want to go", "想去 \(wishCount) 个"))
+            parts.append(LioTripsPhase2Copy.wantToGoCount(wishCount, language))
         }
         if bookedCount > 0 {
-            parts.append(language.text("\(bookedCount) booked", "已预订 \(bookedCount) 项"))
+            parts.append(LioTripsPhase2Copy.bookedCount(bookedCount, language))
         }
         return parts.joined(separator: " · ")
     }
@@ -692,7 +754,8 @@ enum LioTripsHeaderCopy {
             ja: "旅行のオプション",
             ru: "Параметры поездки",
             es: "Opciones del viaje",
-            ko: "여행 옵션"
+            ko: "여행 옵션",
+            de: "Reiseoptionen"
         )
     }
 
@@ -705,7 +768,8 @@ enum LioTripsHeaderCopy {
             ja: "すべての旅行",
             ru: "Все поездки",
             es: "Todos los viajes",
-            ko: "모든 여행"
+            ko: "모든 여행",
+            de: "Alle Reisen"
         )
     }
 
@@ -718,7 +782,8 @@ enum LioTripsHeaderCopy {
             ja: "日程と都市を変更",
             ru: "Изменить даты и город",
             es: "Editar fechas y ciudad",
-            ko: "날짜 및 도시 수정"
+            ko: "날짜 및 도시 수정",
+            de: "Reisedaten & Stadt ändern"
         )
     }
 
@@ -731,7 +796,8 @@ enum LioTripsHeaderCopy {
             ja: "この旅行を終了",
             ru: "Завершить поездку",
             es: "Finalizar este viaje",
-            ko: "이 여행 종료"
+            ko: "이 여행 종료",
+            de: "Reise beenden"
         )
     }
 
@@ -744,7 +810,8 @@ enum LioTripsHeaderCopy {
             ja: "終了した旅行の記録",
             ru: "Завершённая поездка",
             es: "Viaje finalizado",
-            ko: "종료된 여행 기록"
+            ko: "종료된 여행 기록",
+            de: "Rückblick auf vergangene Reise"
         )
     }
 
@@ -769,7 +836,8 @@ enum LioTripsHeaderCopy {
             ja: "\(day)/\(total)日目",
             ru: "День \(day) из \(total)",
             es: "Día \(day) de \(total)",
-            ko: "\(total)일 중 \(day)일차"
+            ko: "\(total)일 중 \(day)일차",
+            de: "Tag \(day) von \(total)"
         )
     }
 
@@ -794,7 +862,8 @@ enum LioTripsMapScopeCopy {
                 ja: "全日程",
                 ru: "Вся поездка",
                 es: "Todo el viaje",
-                ko: "전체 일정"
+                ko: "전체 일정",
+                de: "Gesamte Reise"
             )
         case .city(let name):
             name
@@ -807,7 +876,8 @@ enum LioTripsMapScopeCopy {
                 ja: "\(day)日目のルート",
                 ru: "Маршрут дня \(day)",
                 es: "Ruta del día \(day)",
-                ko: "\(day)일차 경로"
+                ko: "\(day)일차 경로",
+                de: "Route für Tag \(day)"
             )
         }
     }
@@ -821,7 +891,8 @@ enum LioTripsMapScopeCopy {
             ja: "\(day)日目",
             ru: "День \(day)",
             es: "Día \(day)",
-            ko: "\(day)일차"
+            ko: "\(day)일차",
+            de: "Tag \(day)"
         )
     }
 
@@ -834,7 +905,8 @@ enum LioTripsMapScopeCopy {
             ja: "都市",
             ru: "Города",
             es: "Ciudades",
-            ko: "도시"
+            ko: "도시",
+            de: "Städte"
         )
     }
 
@@ -847,7 +919,8 @@ enum LioTripsMapScopeCopy {
             ja: "日程",
             ru: "Дни",
             es: "Días",
-            ko: "일자"
+            ko: "일자",
+            de: "Tage"
         )
     }
 
@@ -860,7 +933,8 @@ enum LioTripsMapScopeCopy {
             ja: "地図の表示範囲",
             ru: "Область карты",
             es: "Rango del mapa",
-            ko: "지도 범위"
+            ko: "지도 범위",
+            de: "Kartenbereich"
         )
     }
 
@@ -873,7 +947,8 @@ enum LioTripsMapScopeCopy {
             ja: "スポット \(index)/\(total)",
             ru: "ОСТАНОВКА \(index) ИЗ \(total)",
             es: "PARADA \(index) DE \(total)",
-            ko: "\(total)곳 중 \(index)번째"
+            ko: "\(total)곳 중 \(index)번째",
+            de: "STOPP \(index) VON \(total)"
         )
         guard let time = time?.trimmingCharacters(in: .whitespacesAndNewlines), !time.isEmpty else {
             return position
@@ -890,7 +965,8 @@ enum LioTripsMapScopeCopy {
             ja: "経路案内",
             ru: "Маршрут",
             es: "Cómo llegar",
-            ko: "길찾기"
+            ko: "길찾기",
+            de: "Route"
         )
     }
 
@@ -903,7 +979,8 @@ enum LioTripsMapScopeCopy {
             ja: "見せるカード",
             ru: "Показать карточку",
             es: "Mostrar tarjeta",
-            ko: "카드 보여주기"
+            ko: "카드 보여주기",
+            de: "Zeigekarte"
         )
     }
 
@@ -916,7 +993,8 @@ enum LioTripsMapScopeCopy {
             ja: "現在地へ移動",
             ru: "Моё местоположение",
             es: "Mi ubicación",
-            ko: "내 위치"
+            ko: "내 위치",
+            de: "Mein Standort"
         )
     }
 
@@ -929,7 +1007,8 @@ enum LioTripsMapScopeCopy {
             ja: "ルート地図",
             ru: "Карта маршрута",
             es: "Mapa de ruta",
-            ko: "경로 지도"
+            ko: "경로 지도",
+            de: "Routenkarte"
         )
     }
 
@@ -942,7 +1021,8 @@ enum LioTripsMapScopeCopy {
             ja: "ルート地図を全画面で開きます。",
             ru: "Открывает карту маршрута на весь экран.",
             es: "Abre el mapa de ruta a pantalla completa.",
-            ko: "경로 지도를 전체 화면으로 엽니다."
+            ko: "경로 지도를 전체 화면으로 엽니다.",
+            de: "Öffnet die Routenkarte im Vollbild."
         )
     }
 
@@ -955,7 +1035,8 @@ enum LioTripsMapScopeCopy {
             ja: "地図を閉じる",
             ru: "Закрыть карту",
             es: "Cerrar mapa",
-            ko: "지도 닫기"
+            ko: "지도 닫기",
+            de: "Karte schließen"
         )
     }
 
@@ -968,7 +1049,8 @@ enum LioTripsMapScopeCopy {
             ja: "旅程画面に戻ります。",
             ru: "Возвращает к плану поездки.",
             es: "Vuelve a tu plan de viaje.",
-            ko: "여행 일정 화면으로 돌아갑니다."
+            ko: "여행 일정 화면으로 돌아갑니다.",
+            de: "Kehrt zu deinem Reiseplan zurück."
         )
     }
 
@@ -981,7 +1063,8 @@ enum LioTripsMapScopeCopy {
             ja: "位置情報がオフです",
             ru: "Геолокация выключена",
             es: "Ubicación desactivada",
-            ko: "위치 서비스가 꺼져 있습니다"
+            ko: "위치 서비스가 꺼져 있습니다",
+            de: "Standort deaktiviert"
         )
     }
 
@@ -994,7 +1077,8 @@ enum LioTripsMapScopeCopy {
             ja: "現在地を表示するには設定で位置情報を許可してください。旅程のスポットはそのまま表示されます。",
             ru: "Разрешите доступ к геолокации в настройках, чтобы видеть своё положение на карте. Остановки поездки останутся видны.",
             es: "Permite el acceso a la ubicación en Ajustes para ver tu posición en el mapa. Las paradas de tu viaje siguen visibles.",
-            ko: "지도에 현재 위치를 표시하려면 설정에서 위치 접근을 허용해 주세요. 여행 일정 장소는 그대로 표시됩니다."
+            ko: "지도에 현재 위치를 표시하려면 설정에서 위치 접근을 허용해 주세요. 여행 일정 장소는 그대로 표시됩니다.",
+            de: "Erlaube den Standortzugriff in den Einstellungen, um deine Position auf der Karte zu sehen. Deine Stopps bleiben sichtbar."
         )
     }
 
@@ -1008,7 +1092,8 @@ enum LioTripsMapScopeCopy {
             ja: LioPluralForms(other: "座標のないスポット {count}件"),
             ru: LioPluralForms(one: "{count} точка без координат", few: "{count} точки без координат", many: "{count} точек без координат", other: "{count} точки без координат"),
             es: LioPluralForms(one: "{count} parada sin coordenadas", other: "{count} paradas sin coordenadas"),
-            ko: LioPluralForms(other: "좌표 없는 장소 {count}곳")
+            ko: LioPluralForms(other: "좌표 없는 장소 {count}곳"),
+            de: LioPluralForms(one: "{count} Stopp ohne Koordinaten", other: "{count} Stopps ohne Koordinaten")
         )
     }
 
@@ -1022,7 +1107,8 @@ enum LioTripsMapScopeCopy {
                 ja: "スポット一覧を閉じる",
                 ru: "Скрыть список остановок",
                 es: "Ocultar lista de paradas",
-                ko: "장소 목록 접기"
+                ko: "장소 목록 접기",
+                de: "Stoppliste ausblenden"
             )
         }
         return LioTripLocaleCopy.pick(
@@ -1033,7 +1119,8 @@ enum LioTripsMapScopeCopy {
             ja: "スポット一覧を表示",
             ru: "Показать список остановок",
             es: "Mostrar lista de paradas",
-            ko: "장소 목록 보기"
+            ko: "장소 목록 보기",
+            de: "Stoppliste anzeigen"
         )
     }
 

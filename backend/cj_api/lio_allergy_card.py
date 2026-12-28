@@ -13,11 +13,11 @@ from .lio_harness.data import ShowCard
 from .lio_safety_constraints import normalize_safety_forms
 
 _ALLERGY_LEXICON_PATH = Path(__file__).with_name('lio_allergy_lexicon.v1.json')
-_I18N_CARD_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko')
+_I18N_CARD_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko', 'de')
 
 
 _SHARED_ZH_EN_COGNATES = frozenset((
-    r'\bsesame\b', r'\bgluten\b', r'\btofu\b', r'\bsoya\b',
+    r'\bsesame\b', r'\bgluten\b', r'\btofu\b', r'\bsoya\b', r'\btahini\b',
     '蟹', '卵', '大豆', '小麦', '牛乳', '乳製品', '貝類', '貝(?![塚島])', '魚(?!座|沼)', '魚類',
     '海老', '玉子', '胡麻', '胡桃', '鶏卵', '甲殻類', '牡蠣',
 ))
@@ -35,10 +35,10 @@ def _i18n_card_blockers():
         r'\ballergie\b', r'\ballergique\b', r'\bcoeliaque\b', r'\bceliaque\b',
         r'\banaphylaxie\b', r'\bchoc anaphylactique\b',
     ]
-    for locale in ('es', 'ja', 'ru', 'ko'):
+    for locale in ('es', 'ja', 'ru', 'ko', 'de'):
         for group in ('triggers', 'reactions'):
             for pat in raw.get(group, {}).get(locale, ()):
-                if locale == 'es' and pat in (r'\bepi-?pens?\b', r'\bintoleran\w*'):
+                if locale in ('es', 'de') and pat in (r'\bepi-?pens?\b', r'\bintoleran\w*', r'\banaphylax\w*'):
                     continue
                 patterns.append(pat)
     for pat in raw.get('reactions', {}).get('fr', ()):
@@ -54,7 +54,7 @@ def _i18n_card_blockers():
 
 def _has_i18n_allergy_blocker(text):
     _, folded = normalize_safety_forms(text)
-    if folded.isascii() and not any(w in folded for w in ('allergie', 'allergique', 'coeliaque', 'celiaque', 'anaphylaxie', 'oedeme', 'urticaire', 'alerg', 'anafil', 'arachid', 'cacahu', 'noix', 'crustac', 'crevett', 'poisson', 'oeuf', 'lait', 'soja', 'mani', 'marisc', 'pescad', 'huevo', 'leche', 'trigo', 'sesamo', 'camaron', 'beurre', 'queso', 'celiac', 'epi-pen')):
+    if folded.isascii() and not any(w in folded for w in ('allergie', 'allergique', 'allergisch', 'coeliaque', 'celiaque', 'zoliakie', 'anaphylaxie', 'oedeme', 'urticaire', 'alerg', 'anafil', 'arachid', 'cacahu', 'noix', 'crustac', 'crevett', 'poisson', 'oeuf', 'lait', 'soja', 'mani', 'marisc', 'pescad', 'huevo', 'leche', 'trigo', 'sesamo', 'camaron', 'beurre', 'queso', 'celiac', 'epi-pen', 'erdnuss', 'schalentiere', 'meeresfruchte', 'milch', 'weizen', 'sesamol', 'fisch', 'nuss', 'schwellung', 'atemnot')):
         return False
     return any(pat.search(folded) for pat in _i18n_card_blockers())
 

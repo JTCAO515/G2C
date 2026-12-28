@@ -55,10 +55,31 @@ private struct LioPreviewTransferView: View {
                 )
 
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                    Text(language.text("Flight & airport", "机场与航班信息"))
-                        .font(.headline)
-                        .accessibilityAddTraits(.isHeader)
-                    Picker(language.text("Airport", "机场"), selection: $airport) {
+                    Text(language.pick(
+                        en: "Flight & airport",
+                        zh: "机场与航班信息",
+                        fr: "Vol et aéroport",
+                        ja: "空港・フライト情報",
+                        ru: "Рейс и аэропорт",
+                        es: "Vuelo y aeropuerto",
+                        ko: "공항 및 항공편 정보",
+                        de: "Flug & Flughafen"
+                    ))
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                    Picker(
+                        language.pick(
+                            en: "Airport",
+                            zh: "机场",
+                            fr: "Aéroport",
+                            ja: "空港",
+                            ru: "Аэропорт",
+                            es: "Aeropuerto",
+                            ko: "공항",
+                            de: "Flughafen"
+                        ),
+                        selection: $airport
+                    ) {
                         ForEach(LioPreviewAirport.allCases) { item in
                             Text(verbatim: item.label(language)).tag(item)
                         }
@@ -67,27 +88,60 @@ private struct LioPreviewTransferView: View {
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("lio.preview.transfer.airport")
 
-                    TextField(language.text("Sample flight number", "示例航班号"), text: $flightNumber)
-                        .textInputAutocapitalization(.characters)
-                        .autocorrectionDisabled()
-                        .font(.subheadline.monospaced())
-                        .padding(.horizontal, LioTheme.Spacing.sm)
-                        .frame(minHeight: 44)
-                        .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                    TextField(
+                        language.pick(
+                            en: "Sample flight number",
+                            zh: "示例航班号",
+                            fr: "Numéro de vol (exemple)",
+                            ja: "サンプル便名",
+                            ru: "Пример номера рейса",
+                            es: "Número de vuelo (muestra)",
+                            ko: "샘플 항공편명",
+                            de: "Beispiel-Flugnummer"
+                        ),
+                        text: $flightNumber
+                    )
+                    .textInputAutocapitalization(.characters)
+                    .autocorrectionDisabled()
+                    .font(.subheadline.monospaced())
+                    .padding(.horizontal, LioTheme.Spacing.sm)
+                    .frame(minHeight: 44)
+                    .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
 
-                    TextField(language.text("Name on pickup sign (sample)", "举牌展示姓名（示例）"), text: $travelerName)
-                        .padding(.horizontal, LioTheme.Spacing.sm)
-                        .frame(minHeight: 44)
-                        .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                    TextField(
+                        language.pick(
+                            en: "Name on pickup sign (sample)",
+                            zh: "举牌展示姓名（示例）",
+                            fr: "Nom sur la pancarte (exemple)",
+                            ja: "お迎えボード表記名（サンプル）",
+                            ru: "Имя на табличке (пример)",
+                            es: "Nombre en el cartel (muestra)",
+                            ko: "픽업 피켓 이름 (샘플)",
+                            de: "Name auf Abholschild (Beispiel)"
+                        ),
+                        text: $travelerName
+                    )
+                    .padding(.horizontal, LioTheme.Spacing.sm)
+                    .frame(minHeight: 44)
+                    .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
                 }
                 .padding(LioTheme.Spacing.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
 
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                    Text(language.text("Compare vehicles (Sample rates)", "车型对比（演示参考价）"))
-                        .font(.headline)
-                        .accessibilityAddTraits(.isHeader)
+                    Text(language.pick(
+                        en: "Compare vehicles (Sample rates)",
+                        zh: "车型对比（演示参考价）",
+                        fr: "Comparer les véhicules (tarifs exemple)",
+                        ja: "車種比較（デモ参考料金）",
+                        ru: "Сравнение авто (примерные цены)",
+                        es: "Comparar vehículos (tarifas de muestra)",
+                        ko: "차량 비교 (데모 참고 요금)",
+                        de: "Fahrzeuge vergleichen (Beispielpreise)"
+                    ))
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                     ForEach(LioCommercePreviewData.transferVehicles) { vehicle in
                         let selected = vehicle.id == selectedVehicle.id
                         Button {
@@ -101,9 +155,15 @@ private struct LioPreviewTransferView: View {
                                     Text(verbatim: vehicle.name(language))
                                         .font(.subheadline.weight(.semibold))
                                         .foregroundStyle(LioTheme.ink)
-                                    Text(language.text(
-                                        "\(vehicle.seats) seats · \(vehicle.bags) bags",
-                                        "\(vehicle.seats) 座 · \(vehicle.bags) 件行李"
+                                    Text(language.pick(
+                                        en: "\(vehicle.seats) seats · \(vehicle.bags) bags",
+                                        zh: "\(vehicle.seats) 座 · \(vehicle.bags) 件行李",
+                                        fr: "\(vehicle.seats) places · \(vehicle.bags) bagages",
+                                        ja: "\(vehicle.seats)席・荷物\(vehicle.bags)個",
+                                        ru: "\(vehicle.seats) мест · \(vehicle.bags) баг.",
+                                        es: "\(vehicle.seats) plazas · \(vehicle.bags) maletas",
+                                        ko: "\(vehicle.seats)인승 · 수하물 \(vehicle.bags)개",
+                                        de: "\(vehicle.seats) Sitze · \(vehicle.bags) Koffer"
                                     ))
                                     .font(.caption)
                                     .foregroundStyle(LioTheme.inkSecondary)
@@ -135,8 +195,20 @@ private struct LioPreviewTransferView: View {
                 Button {
                     showPickupCard = true
                 } label: {
-                    Label(language.text("Preview pickup sign", "预览全屏接机举牌卡"), systemImage: "rectangle.portrait.and.arrow.right")
-                        .frame(maxWidth: .infinity, minHeight: 44)
+                    Label(
+                        language.pick(
+                            en: "Preview pickup sign",
+                            zh: "预览全屏接机举牌卡",
+                            fr: "Aperçu de la pancarte d'accueil",
+                            ja: "お迎えボードをプレビュー",
+                            ru: "Предпросмотр таблички встречи",
+                            es: "Vista previa del cartel de recogida",
+                            ko: "픽업 피켓 미리보기",
+                            de: "Abholschild-Vorschau"
+                        ),
+                        systemImage: "rectangle.portrait.and.arrow.right"
+                    )
+                    .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(LioPrimaryButtonStyle())
                 .accessibilityIdentifier("lio.preview.transfer.sign-button")
@@ -152,7 +224,16 @@ private struct LioPreviewTransferView: View {
                     travelerName: travelerName,
                     vehicle: selectedVehicle
                 ),
-                title: language.text("Pickup sign (Preview)", "接机举牌卡（预览）"),
+                title: language.pick(
+                    en: "Pickup sign (Preview)",
+                    zh: "接机举牌卡（预览）",
+                    fr: "Pancarte d'accueil (Aperçu)",
+                    ja: "お迎えボード（プレビュー）",
+                    ru: "Табличка встречи (Предпросмотр)",
+                    es: "Cartel de recogida (Vista previa)",
+                    ko: "픽업 피켓 (미리보기)",
+                    de: "Abholschild (Vorschau)"
+                ),
                 identifierPrefix: "lio.preview.transfer.sheet"
             )
         }
@@ -181,10 +262,31 @@ private struct LioPreviewLuggageView: View {
                 )
 
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                    Text(language.text("Route & bags", "路线与件数估算"))
-                        .font(.headline)
-                        .accessibilityAddTraits(.isHeader)
-                    Picker(language.text("Route", "路线"), selection: $route) {
+                    Text(language.pick(
+                        en: "Route & bags",
+                        zh: "路线与件数估算",
+                        fr: "Trajet et bagages",
+                        ja: "区間と個数の目安",
+                        ru: "Маршрут и багаж",
+                        es: "Ruta y maletas",
+                        ko: "경로 및 수하물 수량",
+                        de: "Route & Gepäckstücke"
+                    ))
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
+                    Picker(
+                        language.pick(
+                            en: "Route",
+                            zh: "路线",
+                            fr: "Trajet",
+                            ja: "区間",
+                            ru: "Маршрут",
+                            es: "Ruta",
+                            ko: "경로",
+                            de: "Route"
+                        ),
+                        selection: $route
+                    ) {
                         ForEach(LioPreviewLuggageRoute.allCases) { item in
                             Text(verbatim: item.title(language)).tag(item)
                         }
@@ -192,7 +294,19 @@ private struct LioPreviewLuggageView: View {
                     .pickerStyle(.menu)
                     .frame(minHeight: 44)
 
-                    Picker(language.text("Bag size", "尺寸"), selection: $size) {
+                    Picker(
+                        language.pick(
+                            en: "Bag size",
+                            zh: "尺寸",
+                            fr: "Taille du bagage",
+                            ja: "サイズ",
+                            ru: "Размер багажа",
+                            es: "Tamaño",
+                            ko: "크기",
+                            de: "Gepäckgröße"
+                        ),
+                        selection: $size
+                    ) {
                         ForEach(LioPreviewLuggageSize.allCases) { item in
                             Text(verbatim: item.title(language)).tag(item)
                         }
@@ -201,7 +315,16 @@ private struct LioPreviewLuggageView: View {
                     .frame(minHeight: 44)
 
                     Stepper(
-                        language.text("Bags: \(bags)", "行李件数：\(bags) 件"),
+                        language.pick(
+                            en: "Bags: \(bags)",
+                            zh: "行李件数：\(bags) 件",
+                            fr: "Bagages : \(bags)",
+                            ja: "荷物個数：\(bags)個",
+                            ru: "Мест багажа: \(bags)",
+                            es: "Maletas: \(bags)",
+                            ko: "수하물 수량: \(bags)개",
+                            de: "Gepäckstücke: \(bags)"
+                        ),
                         value: $bags,
                         in: 1...6
                     )
@@ -209,16 +332,31 @@ private struct LioPreviewLuggageView: View {
 
                     Rectangle().fill(LioTheme.hairline).frame(height: LioTheme.outlineWidth)
                     HStack {
-                        Text(language.text("Estimated sample fee", "演示参考费用"))
-                            .font(.subheadline.weight(.semibold))
+                        Text(language.pick(
+                            en: "Estimated sample fee",
+                            zh: "演示参考费用",
+                            fr: "Tarif exemple estimé",
+                            ja: "デモ参考料金",
+                            ru: "Примерная стоимость",
+                            es: "Tarifa de muestra estimada",
+                            ko: "예상 데모 요금",
+                            de: "Geschätzter Beispielpreis"
+                        ))
+                        .font(.subheadline.weight(.semibold))
                         Spacer()
                         Text(verbatim: "USD \(estimateUSD)")
                             .font(.title3.weight(.bold).monospacedDigit())
                             .foregroundStyle(LioTheme.vermilion)
                     }
-                    Text(language.text(
-                        "Bags are dropped at the hotel concierge desk only — no private info or ID numbers are shared.",
-                        "行李统一交接至酒店前台礼宾处，不传递证件号码等个人敏感信息。"
+                    Text(language.pick(
+                        en: "Bags are dropped at the hotel concierge desk only — no private info or ID numbers are shared.",
+                        zh: "行李统一交接至酒店前台礼宾处，不传递证件号码等个人敏感信息。",
+                        fr: "Les bagages sont déposés uniquement à la conciergerie de l'hôtel — aucune donnée personnelle ni numéro de pièce n'est partagé.",
+                        ja: "荷物はホテルのコンシェルジュでのみ受け渡し、身分証番号などの個人情報は共有しません。",
+                        ru: "Багаж передаётся только на стойку консьержа отеля — личные данные и номера документов не передаются.",
+                        es: "El equipaje se entrega solo en conserjería del hotel; no se comparten datos privados ni documentos.",
+                        ko: "수하물은 호텔 컨시어지 데스크에서만 전달되며 신분증 번호 등 개인정보는 공유되지 않습니다.",
+                        de: "Gepäck wird ausschließlich beim Hotel-Concierge abgegeben – keine Ausweisnummern oder privaten Daten werden geteilt."
                     ))
                     .font(.caption)
                     .foregroundStyle(LioTheme.inkSecondary)
@@ -232,7 +370,16 @@ private struct LioPreviewLuggageView: View {
                     showHandoverCard = true
                 } label: {
                     Label(
-                        language.text("Preview front desk handover card", "预览双语前台交接卡"),
+                        language.pick(
+                            en: "Preview front desk handover card",
+                            zh: "预览双语前台交接卡",
+                            fr: "Aperçu de la carte de remise réception",
+                            ja: "フロント引継カードをプレビュー",
+                            ru: "Предпросмотр карточки для ресепшена",
+                            es: "Vista previa de tarjeta de entrega",
+                            ko: "프런트 전달 카드 미리보기",
+                            de: "Rezeptions-Übergabekarte ansehen"
+                        ),
                         systemImage: "person.text.rectangle"
                     )
                     .frame(maxWidth: .infinity, minHeight: 44)
@@ -246,7 +393,16 @@ private struct LioPreviewLuggageView: View {
             LioShowCardSheet(
                 language: language,
                 content: LioCommercePreviewData.luggageHandoverCard(route: route, size: size, bags: bags),
-                title: language.text("Front desk handover (Preview)", "前台交接卡（预览）"),
+                title: language.pick(
+                    en: "Front desk handover (Preview)",
+                    zh: "前台交接卡（预览）",
+                    fr: "Remise à la réception (Aperçu)",
+                    ja: "フロント引継カード（プレビュー）",
+                    ru: "Передача на ресепшене (Предпросмотр)",
+                    es: "Entrega en recepción (Vista previa)",
+                    ko: "프런트 전달 카드 (미리보기)",
+                    de: "Übergabe an der Rezeption (Vorschau)"
+                ),
                 identifierPrefix: "lio.preview.luggage.sheet"
             )
         }
@@ -270,17 +426,44 @@ private struct LioPreviewInsuranceView: View {
                 )
 
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                    Text(language.text("Trip estimate", "保障方案试算"))
-                        .font(.headline)
-                        .accessibilityAddTraits(.isHeader)
+                    Text(language.pick(
+                        en: "Trip estimate",
+                        zh: "保障方案试算",
+                        fr: "Estimation du voyage",
+                        ja: "補償プラン試算",
+                        ru: "Расчёт поездки",
+                        es: "Estimación del viaje",
+                        ko: "보장 플랜 계산",
+                        de: "Reiseschätzung"
+                    ))
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                     Stepper(
-                        language.text("Days: \(tripDays)", "行程天数：\(tripDays) 天"),
+                        language.pick(
+                            en: "Days: \(tripDays)",
+                            zh: "行程天数：\(tripDays) 天",
+                            fr: "Jours : \(tripDays)",
+                            ja: "旅行日数：\(tripDays)日",
+                            ru: "Дней: \(tripDays)",
+                            es: "Días: \(tripDays)",
+                            ko: "일정 일수: \(tripDays)일",
+                            de: "Tage: \(tripDays)"
+                        ),
                         value: $tripDays,
                         in: 1...30
                     )
                     .frame(minHeight: 44)
                     Stepper(
-                        language.text("Travelers: \(travelers)", "投保人数：\(travelers) 位"),
+                        language.pick(
+                            en: "Travelers: \(travelers)",
+                            zh: "投保人数：\(travelers) 位",
+                            fr: "Voyageurs : \(travelers)",
+                            ja: "人数：\(travelers)名",
+                            ru: "Путешественников: \(travelers)",
+                            es: "Viajeros: \(travelers)",
+                            ko: "인원: \(travelers)명",
+                            de: "Reisende: \(travelers)"
+                        ),
                         value: $travelers,
                         in: 1...6
                     )
@@ -330,13 +513,28 @@ private struct LioPreviewInsuranceView: View {
 
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                     Label(
-                        language.text("Emergency rescue & English policy guide", "紧急救援与英文保单说明"),
+                        language.pick(
+                            en: "Emergency rescue & English policy guide",
+                            zh: "紧急救援与英文保单说明",
+                            fr: "Assistance d'urgence et guide de police en anglais",
+                            ja: "緊急救援・英語保険約款ガイド",
+                            ru: "Экстренная помощь и полис на английском",
+                            es: "Asistencia de emergencia y guía de póliza en inglés",
+                            ko: "긴급 구호 및 영문 약관 안내",
+                            de: "Notfallhilfe & englische Policenübersicht"
+                        ),
                         systemImage: "doc.text.fill"
                     )
                     .font(.subheadline.weight(.semibold))
-                    Text(language.text(
-                        "Sample preview only. Licensed coverage terms, waiting periods, exclusions, and official policy PDFs will appear once the partner API is enabled.",
-                        "仅作界面预览。接入持牌合作伙伴 API 后，将在此展示正式保障条款、等待期、免责说明与英文保单文档。"
+                    Text(language.pick(
+                        en: "Sample preview only. Licensed coverage terms, waiting periods, exclusions, and official policy PDFs will appear once the partner API is enabled.",
+                        zh: "仅作界面预览。接入持牌合作伙伴 API 后，将在此展示正式保障条款、等待期、免责说明与英文保单文档。",
+                        fr: "Aperçu uniquement. Les conditions officielles, délais de carence, exclusions et PDF de police apparaîtront dès l'activation de l'API partenaire.",
+                        ja: "画面プレビューのみです。認可パートナーAPIの連携後、正式な補償規約・待機期間・免責事項および英語約款PDFが表示されます。",
+                        ru: "Только предпросмотр. Официальные условия, сроки ожидания, исключения и PDF полиса появятся после подключения API партнёра.",
+                        es: "Solo vista previa. Las condiciones oficiales, carencias, exclusiones y pólizas en PDF aparecerán al activar la API del socio.",
+                        ko: "화면 미리보기 전용입니다. 정식 파트너 API 연동 후 공식 보장 약관, 대기 기간, 면책 사항 및 영문 증권 PDF가 표시됩니다.",
+                        de: "Nur Vorschau. Offizielle Deckungsbedingungen, Wartezeiten, Ausschlüsse und Policen-PDFs erscheinen nach Aktivierung der Partner-API."
                     ))
                     .font(.caption)
                     .foregroundStyle(LioTheme.inkSecondary)
@@ -376,9 +574,18 @@ private struct LioPreviewPharmacyCardView: View {
                 )
 
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                    Text(language.text("Common symptoms", "常见症状"))
-                        .font(.headline)
-                        .accessibilityAddTraits(.isHeader)
+                    Text(language.pick(
+                        en: "Common symptoms",
+                        zh: "常见症状",
+                        fr: "Symptômes courants",
+                        ja: "よくある症状",
+                        ru: "Частые симптомы",
+                        es: "Síntomas comunes",
+                        ko: "자주 나타나는 증상",
+                        de: "Häufige Symptome"
+                    ))
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                     ForEach(LioPreviewPharmacySymptom.allCases) { symptom in
                         Toggle(isOn: binding(for: symptom, in: $symptoms)) {
                             Text(verbatim: symptom.title(language))
@@ -392,9 +599,18 @@ private struct LioPreviewPharmacyCardView: View {
                 .lioElevatedCard(cornerRadius: LioTheme.Radius.card)
 
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                    Text(language.text("Drug allergies", "药物过敏史勾选"))
-                        .font(.headline)
-                        .accessibilityAddTraits(.isHeader)
+                    Text(language.pick(
+                        en: "Drug allergies",
+                        zh: "药物过敏史勾选",
+                        fr: "Allergies médicamenteuses",
+                        ja: "薬物アレルギー",
+                        ru: "Лекарственные аллергии",
+                        es: "Alergias a medicamentos",
+                        ko: "약물 알레르기",
+                        de: "Arzneimittelallergien"
+                    ))
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                     ForEach(LioPreviewPharmacyAllergy.allCases) { allergy in
                         Toggle(isOn: binding(for: allergy, in: $allergies)) {
                             Text(verbatim: allergy.title(language))
@@ -419,7 +635,16 @@ private struct LioPreviewPharmacyCardView: View {
                     showFullCard = true
                 } label: {
                     Label(
-                        language.text("Show full screen to pharmacist", "全屏出示给药师"),
+                        language.pick(
+                            en: "Show full screen to pharmacist",
+                            zh: "全屏出示给药师",
+                            fr: "Afficher en plein écran au pharmacien",
+                            ja: "薬剤師に全画面で見せる",
+                            ru: "Показать фармацевту на весь экран",
+                            es: "Mostrar a pantalla completa al farmacéutico",
+                            ko: "약사에게 전체 화면으로 보여주기",
+                            de: "Vollbild für Apotheker zeigen"
+                        ),
                         systemImage: "arrow.up.left.and.arrow.down.right"
                     )
                     .frame(maxWidth: .infinity, minHeight: 44)
@@ -433,7 +658,16 @@ private struct LioPreviewPharmacyCardView: View {
             LioShowCardSheet(
                 language: language,
                 content: cardContent,
-                title: language.text("Pharmacy card", "药房沟通卡"),
+                title: language.pick(
+                    en: "Pharmacy card",
+                    zh: "药房沟通卡",
+                    fr: "Carte pharmacie",
+                    ja: "薬局相談カード",
+                    ru: "Карточка для аптеки",
+                    es: "Tarjeta de farmacia",
+                    ko: "약국 소통 카드",
+                    de: "Apothekenkarte"
+                ),
                 identifierPrefix: "lio.preview.pharmacy.sheet"
             )
         }
@@ -482,9 +716,18 @@ private struct LioPreviewDiningDepositView: View {
                 )
 
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                    Text(language.text("Featured venues (Sample)", "热门门店与体验示例"))
-                        .font(.headline)
-                        .accessibilityAddTraits(.isHeader)
+                    Text(language.pick(
+                        en: "Featured venues (Sample)",
+                        zh: "热门门店与体验示例",
+                        fr: "Lieux mis en avant (Exemple)",
+                        ja: "注目スポット・体験（サンプル）",
+                        ru: "Популярные места (Пример)",
+                        es: "Lugares destacados (Muestra)",
+                        ko: "추천 매장 및 체험 (샘플)",
+                        de: "Ausgewählte Orte (Beispiel)"
+                    ))
+                    .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                     ForEach(LioCommercePreviewData.diningVenues) { item in
                         let selected = item.id == venue.id
                         Button {
@@ -522,14 +765,32 @@ private struct LioPreviewDiningDepositView: View {
 
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                     Stepper(
-                        language.text("Guests: \(partySize)", "人数：\(partySize) 位"),
+                        language.pick(
+                            en: "Guests: \(partySize)",
+                            zh: "人数：\(partySize) 位",
+                            fr: "Personnes : \(partySize)",
+                            ja: "人数：\(partySize)名",
+                            ru: "Гостей: \(partySize)",
+                            es: "Personas: \(partySize)",
+                            ko: "인원: \(partySize)명",
+                            de: "Gäste: \(partySize)"
+                        ),
                         value: $partySize,
                         in: 1...8
                     )
                     .frame(minHeight: 44)
 
-                    Text(language.text("Time slot", "时段选择"))
-                        .font(.subheadline.weight(.semibold))
+                    Text(language.pick(
+                        en: "Time slot",
+                        zh: "时段选择",
+                        fr: "Créneau horaire",
+                        ja: "時間帯",
+                        ru: "Время",
+                        es: "Franja horaria",
+                        ko: "시간대 선택",
+                        de: "Zeitfenster"
+                    ))
+                    .font(.subheadline.weight(.semibold))
                     HStack(spacing: LioTheme.Spacing.xs) {
                         ForEach(Array(venue.timeSlots.enumerated()), id: \.offset) { index, slot in
                             let isSelected = index == selectedSlotIndex
@@ -549,8 +810,17 @@ private struct LioPreviewDiningDepositView: View {
 
                     Rectangle().fill(LioTheme.hairline).frame(height: LioTheme.outlineWidth)
                     HStack {
-                        Text(language.text("Sample deposit total", "演示定金合计"))
-                            .font(.subheadline.weight(.semibold))
+                        Text(language.pick(
+                            en: "Sample deposit total",
+                            zh: "演示定金合计",
+                            fr: "Total acompte exemple",
+                            ja: "デモ予約金合計",
+                            ru: "Итоговый демо-депозит",
+                            es: "Total de depósito de muestra",
+                            ko: "데모 예약금 합계",
+                            de: "Beispiel-Anzahlung gesamt"
+                        ))
+                        .font(.subheadline.weight(.semibold))
                         Spacer()
                         Text(verbatim: venue.formattedDeposit(guests: partySize))
                             .font(.title3.weight(.bold).monospacedDigit())
@@ -565,7 +835,16 @@ private struct LioPreviewDiningDepositView: View {
                     let formattedCode = "\(venue.sampleVoucherCode.prefix(3)) \(venue.sampleVoucherCode.suffix(3))"
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                         Label(
-                            language.text("Sample deposit voucher", "演示定金核销凭证"),
+                            language.pick(
+                                en: "Sample deposit voucher",
+                                zh: "演示定金核销凭证",
+                                fr: "Bon d'acompte exemple",
+                                ja: "デモ予約金バウチャー",
+                                ru: "Демо-ваучер депозита",
+                                es: "Vale de depósito de muestra",
+                                ko: "데모 예약금 바우처",
+                                de: "Beispiel-Anzahlungsgutschein"
+                            ),
                             systemImage: "checkmark.seal.fill"
                         )
                         .font(.subheadline.weight(.semibold))
@@ -593,7 +872,16 @@ private struct LioPreviewDiningDepositView: View {
                     showVoucherPreview = true
                 } label: {
                     Label(
-                        language.text("Preview deposit voucher (no charge)", "预览定金核销凭证（不扣款）"),
+                        language.pick(
+                            en: "Preview deposit voucher (no charge)",
+                            zh: "预览定金核销凭证（不扣款）",
+                            fr: "Aperçu du bon d'acompte (sans frais)",
+                            ja: "予約金バウチャーをプレビュー（課金なし）",
+                            ru: "Предпросмотр ваучера (без списания)",
+                            es: "Vista previa del vale (sin cargo)",
+                            ko: "예약금 바우처 미리보기 (청구 없음)",
+                            de: "Anzahlungsgutschein-Vorschau (kostenlos)"
+                        ),
                         systemImage: "ticket.fill"
                     )
                     .frame(maxWidth: .infinity, minHeight: 44)

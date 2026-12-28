@@ -1,8 +1,9 @@
+import CJMessageHTTP
 import Foundation
 import Testing
 @testable import CJLioUser
 
-/// Final CI gate suite for the 7-language architecture (`zh-Hans / en / fr-FR / ja-JP / ru-RU / es / ko-KR`, Refs #1702).
+/// Final CI gate suite for the 8-language architecture (`zh-Hans / en / fr-FR / ja-JP / ru-RU / es / ko-KR / de-DE`, Refs #3645).
 struct LioI18nGatesTests {
     // MARK: - Paths
 
@@ -28,8 +29,8 @@ struct LioI18nGatesTests {
     /// Core ZH/EN technical-term ban (aligned with `LioCopyTests`).
     private static let bannedZHENPattern = #"原|运行|投递|上下文|回执|候选|版本号|核实|对账|读取|查询|确认结果|待\s*#\d+|(?<![A-Za-z])(?:run|needs|unknown|scope|receipt|delivery|context|candidate|query|reconcil(?:e|iation)|backend|payload|idempotenc(?:y|e)|(?:version|request)\s+(?:number|id)|original\s+(?:request|action|operation)|(?:check|read|verify)\s+(?:the\s+)?result|pending\s+#\d+)(?![A-Za-z])"#
 
-    /// Additional technical-term ban for the five newly added languages (`fr/ja/ru/es/ko`).
-    private static let bannedFiveLangPattern = #"バックエンド|ペイロード|冪等|リコンシリエーション|リクエスト\s*ID|オリジナルリクエスト|백엔드|페이로드|멱등|요청\s*ID|재조정|бэкенд|пейлоад|идемпотент|id\s+запроса|исходный\s+запрос|requête\s+originale|id\s+de\s+requête|charge\s+utile|idempotence|réconciliation|solicitud\s+original|id\s+de\s+solicitud|carga\s+útil|idempotencia|reconciliación"#
+    /// Additional technical-term ban for the six non-ZH/EN languages (`fr/ja/ru/es/ko/de`).
+    private static let bannedSixLangPattern = #"バックエンド|ペイロード|冪等|リコンシリエーション|リクエスト\s*ID|オリジナルリクエスト|백엔드|페이로드|멱등|요청\s*ID|재조정|бэкенд|пейлоад|идемпотент|id\s+запроса|исходный\s+запрос|requête\s+originale|id\s+de\s+requête|charge\s+utile|idempotence|réconciliation|solicitud\s+original|id\s+de\s+solicitud|carga\s+útil|idempotencia|reconciliación|(?<![A-Za-z])(?:idempotenz|anfrage-id|originalanfrage)(?![A-Za-z])"#
 
     private static let bareURLLiteral = try! NSRegularExpression(
         pattern: ##"^"https://[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]+"$"##
@@ -111,11 +112,11 @@ struct LioI18nGatesTests {
         return result
     }
 
-    // MARK: - Gate 1: Seven-Language Banned Technical Terms
+    // MARK: - Gate 1: Eight-Language Banned Technical Terms
 
-    @Test func sevenLanguageBannedRegexCatchesTechnicalTermsAndExemptsOnlyProperNouns() throws {
+    @Test func eightLanguageBannedRegexCatchesTechnicalTermsAndExemptsOnlyProperNouns() throws {
         let zhen = try NSRegularExpression(pattern: Self.bannedZHENPattern, options: [.caseInsensitive])
-        let fiveLang = try NSRegularExpression(pattern: Self.bannedFiveLangPattern, options: [.caseInsensitive])
+        let sixLang = try NSRegularExpression(pattern: Self.bannedSixLangPattern, options: [.caseInsensitive])
 
         for sample in ["查看原操作", "查询结果", "backend", "payload", "idempotency", "pending #225"] {
             #expect(zhen.firstMatch(in: sample, range: NSRange(sample.startIndex..., in: sample)) != nil, "\(sample)")
@@ -126,37 +127,38 @@ struct LioI18nGatesTests {
             "ошибка бэкенд", "пейлоад", "идемпотентность", "id запроса",
             "requête originale", "id de requête", "charge utile", "réconciliation",
             "solicitud original", "id de solicitud", "carga útil", "reconciliación",
+            "Idempotenz-Fehler", "Anfrage-ID fehlt", "Originalanfrage",
         ] {
-            #expect(fiveLang.firstMatch(in: sample, range: NSRange(sample.startIndex..., in: sample)) != nil, "\(sample)")
+            #expect(sixLang.firstMatch(in: sample, range: NSRange(sample.startIndex..., in: sample)) != nil, "\(sample)")
         }
         for clean in [
             "故宮博物院（紫禁城）", "고궁박물원(자금성)", "Запретный город",
-            "Cité interdite", "Ciudad Prohibida", "Open your saved trip",
+            "Cité interdite", "Ciudad Prohibida", "Verbotene Stadt", "Open your saved trip",
         ] {
             #expect(zhen.firstMatch(in: clean, range: NSRange(clean.startIndex..., in: clean)) == nil, "\(clean)")
-            #expect(fiveLang.firstMatch(in: clean, range: NSRange(clean.startIndex..., in: clean)) == nil, "\(clean)")
+            #expect(sixLang.firstMatch(in: clean, range: NSRange(clean.startIndex..., in: clean)) == nil, "\(clean)")
         }
     }
 
-    @Test func placesMetroAndSevenLanguageSwiftTablesHaveZeroBannedTerms() throws {
+    @Test func placesMetroAndEightLanguageSwiftTablesHaveZeroBannedTerms() throws {
         let zhen = try NSRegularExpression(pattern: Self.bannedZHENPattern, options: [.caseInsensitive])
-        let fiveLang = try NSRegularExpression(pattern: Self.bannedFiveLangPattern, options: [.caseInsensitive])
+        let sixLang = try NSRegularExpression(pattern: Self.bannedSixLangPattern, options: [.caseInsensitive])
 
         func check(_ text: String, fileName: String) -> Bool {
             let shown = Self.sanitizeForBanCheck(text, fileName: fileName)
             let range = NSRange(shown.startIndex..., in: shown)
             return zhen.firstMatch(in: shown, range: range) != nil
-                || fiveLang.firstMatch(in: shown, range: range) != nil
+                || sixLang.firstMatch(in: shown, range: range) != nil
         }
 
         var hits: [String] = []
 
-        // 1) Bundled Resources/I18n/*.json (5 × 474 places)
+        // 1) Bundled Resources/I18n/*.json (6 × 474 places)
         let i18nDir = Self.shellRoot.appendingPathComponent("Sources/CJLioUser/Resources/I18n")
         let placeFiles = try FileManager.default.contentsOfDirectory(at: i18nDir, includingPropertiesForKeys: nil)
             .filter { $0.pathExtension == "json" }
             .sorted { $0.lastPathComponent < $1.lastPathComponent }
-        #expect(placeFiles.count == 5)
+        #expect(placeFiles.count == 6)
         for file in placeFiles {
             let obj = try JSONSerialization.jsonObject(with: Data(contentsOf: file))
             for text in Self.jsonStrings(obj) where check(text, fileName: file.lastPathComponent) {
@@ -210,17 +212,17 @@ struct LioI18nGatesTests {
         #expect(hits.isEmpty, "Forbidden 7-lang technical copy:\n\(hits.joined(separator: "\n"))")
     }
 
-    // MARK: - Gate 2: Seven-Language Copy Key Symmetry & Placeholders
+    // MARK: - Gate 2: Eight-Language Copy Key Symmetry & Placeholders
 
-    @Test func sevenLanguageCopyTablesAreSymmetricNonEmptyAndPlaceholderFree() {
+    @Test func eightLanguageCopyTablesAreSymmetricNonEmptyAndPlaceholderFree() {
         let all = LioLanguage.allCases
-        #expect(all.count == 7)
-        #expect(all.map(\.bcp47) == ["en", "zh-Hans", "fr-FR", "ja-JP", "ru-RU", "es", "ko-KR"])
-        #expect(all.map(\.wireCode) == ["en", "zh", "fr", "ja", "ru", "es", "ko"])
-        #expect(Set(all.map(\.nativeDisplayName)).count == 7)
-        #expect(Set(all.map(LioMeLanguagePickerModel.shortLabel)).count == 7)
-        #expect(Set(all.map(LioMeLanguagePickerModel.accessibilityValue)).count == 7)
-        #expect(Set(all.map(LioSignInACopy.languageShortTag)).count == 7)
+        #expect(all.count == 8)
+        #expect(all.map(\.bcp47) == ["en", "zh-Hans", "fr-FR", "ja-JP", "ru-RU", "es", "ko-KR", "de-DE"])
+        #expect(all.map(\.wireCode) == ["en", "zh", "fr", "ja", "ru", "es", "ko", "de"])
+        #expect(Set(all.map(\.nativeDisplayName)).count == 8)
+        #expect(Set(all.map(LioMeLanguagePickerModel.shortLabel)).count == 8)
+        #expect(Set(all.map(LioMeLanguagePickerModel.accessibilityValue)).count == 8)
+        #expect(Set(all.map(LioSignInACopy.languageShortTag)).count == 8)
 
         for language in all {
             let samples: [String] = [
@@ -294,9 +296,9 @@ struct LioI18nGatesTests {
             }
         }
 
-        // Baseline foundation catalog symmetry for en/zh.
+        // Foundation catalog symmetry across all 8 languages.
         for key in LioCopyKey.allCases {
-            for language in [LioLanguage.english, .chinese] {
+            for language in LioLanguage.allCases {
                 let table = LioLocalizer.foundationTables[language]
                 let hasEntry = table?.entries[key].map { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty } ?? false
                 let hasPlural = table?.pluralEntries[key].map { !$0.other.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty } ?? false
@@ -550,29 +552,35 @@ struct LioI18nGatesTests {
         }
     }
 
-    // MARK: - Gate 6: Default-Off Switch & Forbidden Locales Guard
+    // MARK: - Gate 6: Unlocked 8-Language Policy & Unsupported Locale Guard
 
-    @Test func defaultOffSwitchesStayClosedAndRejectArabicAndTraditionalChinese() throws {
-        // iOS runtime policy defaults strictly to en + zh-Hans with 7-language gate off.
+    @Test func eightLanguagesUnlockedByDefaultAndRejectArabicAndTraditionalChineseOnAppRuntime() throws {
+        // iOS runtime policy unlocks all 8 supported languages by default (`B110-7`).
         let defaultPolicy = LioI18nPolicy.defaultPolicy
-        #expect(!defaultPolicy.sevenLanguageEnabled)
-        #expect(defaultPolicy.enabledLanguages == [.english, .chinese])
-        #expect(defaultPolicy.orderedEnabledLanguages == [.english, .chinese])
-        #expect(LioMeLanguagePickerModel.availableLanguages() == [.english, .chinese])
+        #expect(defaultPolicy.sevenLanguageEnabled)
+        #expect(defaultPolicy.eightLanguageEnabled)
+        #expect(defaultPolicy.enabledLanguages == Set(LioLanguage.allCases))
+        #expect(defaultPolicy.orderedEnabledLanguages == LioLanguage.allCases)
+        #expect(LioMeLanguagePickerModel.availableLanguages() == LioLanguage.allCases)
 
-        let gateOff = LioI18nPolicy(sevenLanguageEnabled: false, enabledLanguageList: "fr,ja,ru,es,ko,ar,zh-Hant")
+        let gateOff = LioI18nPolicy(sevenLanguageEnabled: false, enabledLanguageList: "fr,ja,ru,es,ko,de,ar,zh-Hant")
         #expect(gateOff.enabledLanguages == [.english, .chinese])
 
-        let forbiddenOnly = LioI18nPolicy(sevenLanguageEnabled: true, enabledLanguageList: "ar,ar-SA,zh-Hant,zh-TW,zh-HK,zh-MO,de")
+        let forbiddenOnly = LioI18nPolicy(sevenLanguageEnabled: true, enabledLanguageList: "ar,ar-SA,zh-Hant,zh-TW,zh-HK,zh-MO,pt-BR")
         #expect(forbiddenOnly.enabledLanguages == [.english, .chinese])
 
-        for rejected in ["ar", "ar-SA", "zh-Hant", "zh-TW", "zh-HK", "zh-MO", "de-DE", ""] {
+        for rejected in ["ar", "ar-SA", "zh-Hant", "zh-TW", "zh-HK", "zh-MO", "pt-BR", ""] {
             #expect(LioLanguage.parseSupported(rejected) == nil, "\(rejected) must not be accepted")
             #expect(LioLanguage(normalizing: rejected) == .english, "\(rejected) must fall back to English")
             #expect(LioPlaceI18nStore.normalizeLanguage(rejected) == .en, "\(rejected) must fall back to .en")
         }
 
-        for rejectedSidecarLang in ["ar", "zh-Hant", "zh-TW", "zh", "en"] {
+        #expect(LioLanguage.parseSupported("de") == .german)
+        #expect(LioLanguage.parseSupported("de-DE") == .german)
+        #expect(LioLanguage(normalizing: "de-AT") == .german)
+        #expect(LioPlaceI18nStore.normalizeLanguage("de-DE") == .sidecar(.de))
+
+        for rejectedSidecarLang in ["ar", "zh-Hant", "zh-TW", "zh", "en", "pt"] {
             let payload = Data("""
             {"schema":"g2c-places-i18n.1","base_version":"g2c-places-app.1","lang":"\(rejectedSidecarLang)","generated_on":"2026-12-22","entries":{}}
             """.utf8)
@@ -585,15 +593,170 @@ struct LioI18nGatesTests {
         let plist = try String(contentsOf: Self.iosRoot.appendingPathComponent("App/Info.plist"), encoding: .utf8)
         #expect(!plist.contains("G2CI18nLangEnabledList"))
 
-        // Backend single source of truth must stay default-off and exclude ar / zh-Hant.
+        // Backend single source of truth must include all 8 languages (including de) and exclude ar / zh-Hant.
         let backendLocales = try String(
             contentsOf: Self.repoRoot.appendingPathComponent("backend/cj_api/i18n_locales.py"),
             encoding: .utf8
         )
-        #expect(backendLocales.contains("SUPPORTED_LOCALES = ('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko')"))
+        #expect(backendLocales.contains("SUPPORTED_LOCALES = ('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko', 'de')"))
         #expect(backendLocales.contains("DEFAULT_LOCALES = ('zh', 'en')"))
         #expect(backendLocales.contains("os.environ.get(SWITCH_7LANG, 'off')"))
         #expect(!backendLocales.contains("'ar'"))
         #expect(!backendLocales.contains("'zh-Hant'"))
+    }
+
+    // MARK: - Gate 7: Permanent Zero-Binary `.text(` Anti-Regression Gate on Swept Core Files
+
+    @Test func sweptCoreSwiftFilesHaveZeroBinaryTextFallbacks() throws {
+        let sweptCoreFiles = [
+            "Redesign/LioNamingCopy.swift",
+            "Redesign/LioChatHomeView.swift",
+            "Redesign/LioAskLioBar.swift",
+            "Redesign/LioChatActionCard.swift",
+            "Redesign/LioChatHomeLion.swift",
+            "Redesign/LioChatTripCard.swift",
+            "Redesign/LioHarnessStatusPill.swift",
+            "Redesign/LioScrollToBottomPill.swift",
+            "Redesign/LioStatusCopy.swift",
+            "Redesign/LioThinkingCopy.swift",
+            "Redesign/LioWakeCopy.swift",
+            "Redesign/LioWakeCeremonyView.swift",
+            "Redesign/LioToolSuggestionRow.swift",
+            "Redesign/LioAnswerPlaceCards.swift",
+            "Redesign/LioArrivalInviteCopy.swift",
+            "Redesign/LioTripCanvasCopy.swift",
+            "Redesign/LioTripHeroCopy.swift",
+            "Redesign/LioTripNowCopy.swift",
+            "LioToolCatalog.swift",
+            "LioToolRegistry.swift",
+            "LioToolsView.swift",
+            "LioAnswerBlockV2Registry.swift",
+            "LioAnswerBlockV2Views.swift",
+            "LioHome.swift",
+            "LioSignInScreen.swift",
+            "LioFormalSignIn.swift",
+            "LioSignInA.swift",
+            "LioConsentCopy.swift",
+            "LioLocationConsentCopy.swift",
+            "Commerce/LioESIMStore.swift",
+            "Commerce/LioESIMStoreView.swift",
+            "Commerce/LioInAppSafariSheet.swift",
+            "Commerce/LioAntiScamGuideView.swift",
+            "Commerce/LioVisaStayCountdown.swift",
+            "LioPaymentGuide.swift",
+            "MyCards/LioMyCardsStore.swift",
+            "MyCards/LioMyCardsView.swift",
+            "Trips/LioTripPlanEPassCard.swift",
+            "Trips/LioTripHomeTabs.swift",
+            "Trips/LioLiveJourneyHeroCard.swift",
+        ]
+        let binaryCallRegex = try NSRegularExpression(pattern: #"\b(?:language|lang|appLanguage|uiLanguage|l)\.text\s*\("#)
+        let userSources = Self.shellRoot.appendingPathComponent("Sources/CJLioUser")
+        var leaks: [String] = []
+        for rel in sweptCoreFiles {
+            let fileURL = userSources.appendingPathComponent(rel)
+            let source = try String(contentsOf: fileURL, encoding: .utf8)
+            var debugDepth = 0
+            for (idx, line) in source.components(separatedBy: .newlines).enumerated() {
+                let trimmed = line.trimmingCharacters(in: .whitespaces)
+                if trimmed.hasPrefix("#if DEBUG") {
+                    debugDepth += 1
+                    continue
+                }
+                if debugDepth > 0 {
+                    if trimmed.hasPrefix("#if ") { debugDepth += 1 }
+                    else if trimmed.hasPrefix("#endif") { debugDepth -= 1 }
+                    continue
+                }
+                let range = NSRange(line.startIndex..., in: line)
+                if binaryCallRegex.firstMatch(in: line, range: range) != nil {
+                    leaks.append("\(rel):\(idx + 1): \(trimmed)")
+                }
+            }
+        }
+        #expect(leaks.isEmpty, "Binary .text(en, zh) regression in swept core files:\n\(leaks.joined(separator: "\n"))")
+    }
+
+    // MARK: - Gate 8: #A03 Grammar (RU Plurals, ES tú), eSIM Compliance & DE/RU AX5 Layout Protection
+
+    @Test func auditA03GrammarComplianceAndLongWordProtectionsHold() throws {
+        // 1. Russian CLDR plurals (1/2/5/10/21) — regression guard against "10 блюда" etc.
+        let ruMenu1 = LioV4FocusCopy.capsuleTitle(
+            for: try LioV4FocusFrame(deviceAlias: "ios", viewId: "v1", revision: 1, episodeId: "e1", mode: .inspect, capsuleKind: .viewedMenu(venueName: "A", dishCount: 1)),
+            language: .russian
+        )
+        let ruMenu2 = LioV4FocusCopy.capsuleTitle(
+            for: try LioV4FocusFrame(deviceAlias: "ios", viewId: "v1", revision: 2, episodeId: "e2", mode: .inspect, capsuleKind: .viewedMenu(venueName: "A", dishCount: 2)),
+            language: .russian
+        )
+        let ruMenu10 = LioV4FocusCopy.capsuleTitle(
+            for: try LioV4FocusFrame(deviceAlias: "ios", viewId: "v1", revision: 3, episodeId: "e3", mode: .inspect, capsuleKind: .viewedMenu(venueName: "A", dishCount: 10)),
+            language: .russian
+        )
+        let ruMenu21 = LioV4FocusCopy.capsuleTitle(
+            for: try LioV4FocusFrame(deviceAlias: "ios", viewId: "v1", revision: 4, episodeId: "e4", mode: .inspect, capsuleKind: .viewedMenu(venueName: "A", dishCount: 21)),
+            language: .russian
+        )
+        #expect(ruMenu1.contains("1 блюдо"))
+        #expect(ruMenu2.contains("2 блюда"))
+        #expect(ruMenu10.contains("10 блюд") && !ruMenu10.contains("10 блюда"))
+        #expect(ruMenu21.contains("21 блюдо"))
+
+        #expect(LioAnswerBlockV2Copy.stopsCountCaption(1, .russian) == "1 остановка")
+        #expect(LioAnswerBlockV2Copy.stopsCountCaption(2, .russian) == "2 остановки")
+        #expect(LioAnswerBlockV2Copy.stopsCountCaption(5, .russian) == "5 остановок")
+        #expect(LioAnswerBlockV2Copy.stopsCountCaption(10, .russian) == "10 остановок")
+        #expect(LioAnswerBlockV2Copy.stopsCountCaption(21, .russian) == "21 остановка")
+        #expect(LioAnswerBlockV2Copy.stopsCountCaption(1, .german) == "1 Stopp")
+        #expect(LioAnswerBlockV2Copy.stopsCountCaption(3, .german) == "3 Stopps")
+
+        #expect(LioNaming.showAllDays(1, .russian).contains("1 день"))
+        #expect(LioNaming.showAllDays(2, .russian).contains("2 дня"))
+        #expect(LioNaming.showAllDays(5, .russian).contains("5 дней"))
+        #expect(LioNaming.showAllDays(10, .russian).contains("10 дней"))
+
+        // 2. Spanish tú consistency (no formal usted pronouns in Medical Card / Allergy Offer traveler UI).
+        let esMedical = LioMedicalCardCopy.onDeviceDisclosure(.spanish).lowercased()
+        #expect(!esMedical.contains("su ficha") && !esMedical.contains("guarde"))
+        let esAllergy = LioAllergyOfferCopy.outsideTheListDraft(.spanish).text.lowercased()
+        #expect(!esAllergy.contains("usted") && !esAllergy.contains("elija"))
+
+        // 3. 8-language eSIM zero forbidden compliance terms & softened roaming note.
+        let esimAudit = LioESIMCopy.allComplianceAuditStrings
+        #expect(!esimAudit.isEmpty)
+        for text in esimAudit {
+            let lower = text.lowercased()
+            for term in LioESIMCopy.forbiddenComplianceTerms {
+                #expect(!lower.contains(term), "Forbidden eSIM term '\(term)' found in: \(text)")
+            }
+            #expect(!lower.contains("data routing region"), "Unsuitable routing phrase leaked: \(text)")
+        }
+        for language in LioLanguage.allCases {
+            let note = LioESIMCopy.egressNote(region: "HK", language)
+            #expect(!note.isEmpty && !note.localizedCaseInsensitiveContains("data routing region"))
+        }
+
+        // 4. DE/RU long-word AX5 / Dynamic Type anti-truncation & tab conciseness checks.
+        for language in [LioLanguage.german, .russian] {
+            for tab in [LioTab.chat, .trips, .tools, .me] {
+                let title = LioTabCopy.title(tab, language: language)
+                #expect(!title.isEmpty && title.count <= 14, "Tab title too long for \(language.wireCode): \(title)")
+            }
+            for tool in LioTool.allCases {
+                #expect(!tool.name(language).isEmpty && !tool.summary(language).isEmpty, "Missing tool copy for \(tool.rawValue) in \(language.wireCode)")
+                #expect(tool.name(language) != tool.name(.chinese), "Chinese leaked into \(language.wireCode) for \(tool.rawValue)")
+            }
+        }
+        let userSources = Self.shellRoot.appendingPathComponent("Sources/CJLioUser")
+        for (rel, requiredModifier) in [
+            ("FocusV4/LioV4FocusBarView.swift", "minimumScaleFactor"),
+            ("LioAnswerBlockV2Views.swift", "ViewThatFits"),
+            ("Commerce/LioInAppSafariSheet.swift", "minimumScaleFactor"),
+            ("LiveActivity/LioJourneyLiveActivityViews.swift", "minimumScaleFactor"),
+            ("LioToolsView.swift", "minimumScaleFactor"),
+        ] {
+            let src = try String(contentsOf: userSources.appendingPathComponent(rel), encoding: .utf8)
+            #expect(src.contains(requiredModifier), "\(rel) missing \(requiredModifier) for DE/RU long-word AX5 protection")
+        }
     }
 }

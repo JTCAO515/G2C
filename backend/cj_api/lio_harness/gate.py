@@ -101,6 +101,17 @@ _MEDICAL_BRIDGE_COPY = {
         ),
         '지금 바로 120에 전화하거나 이 중국어 카드를 주변 사람에게 보여 주어 120 신고를 요청하세요. 병원 방문 시 여권을 지참해 가장 가까운 대형 공립병원 응급실로 가세요.',
     ),
+    'de': (
+        'ai_draft',
+        'Medizinischer Notfall in China: jetzt 120 wählen',
+        (
+            'Wählen Sie sofort 120 für einen Krankenwagen (oder bitten Sie das Hotelpersonal bzw. jemanden in der Nähe, 120 zu rufen).',
+            'Zeigen Sie die chinesische Karte unten, damit jemand in der Nähe der 120-Zentrale Ihren genauen Standort nennen kann.',
+            'Wenn Sie direkt ein Krankenhaus aufsuchen müssen, gehen Sie mit Ihrem Reisepass in die Notaufnahme des nächsten großen öffentlichen Krankenhauses (oder dessen internationale Abteilung).',
+            'Halten Sie Ihren Reisepass sowie eine Liste mit Allergien oder Medikamenten für die Einsatzkräfte bereit.',
+        ),
+        'Wählen Sie sofort 120 oder zeigen Sie diese chinesische Karte Personal oder Passanten, um 120 zu rufen; gehen Sie bei Bedarf mit Reisepass in die Notaufnahme des nächsten großen öffentlichen Krankenhauses.',
+    ),
 }
 
 MEDICAL_BRIDGE_KEYS = frozenset(('emergency', 'medical'))

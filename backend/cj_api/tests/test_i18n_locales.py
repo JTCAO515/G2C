@@ -9,7 +9,7 @@ from cj_api import i18n_locales as mod
 
 class ConstantsTest(unittest.TestCase):
     def test_canonical_constants(self):
-        self.assertEqual(mod.SUPPORTED_LOCALES, ('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko'))
+        self.assertEqual(mod.SUPPORTED_LOCALES, ('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko', 'de'))
         self.assertEqual(mod.DEFAULT_LOCALES, ('zh', 'en'))
         self.assertEqual(mod.FALLBACK_LOCALE, 'en')
         self.assertEqual(mod.SHOW_CARD_LOCALE, 'zh')
@@ -20,6 +20,7 @@ class ConstantsTest(unittest.TestCase):
         self.assertEqual(mod.BCP47_TAGS['ru'], 'ru-RU')
         self.assertEqual(mod.BCP47_TAGS['es'], 'es')
         self.assertEqual(mod.BCP47_TAGS['ko'], 'ko-KR')
+        self.assertEqual(mod.BCP47_TAGS['de'], 'de-DE')
         self.assertEqual(set(mod.LANGUAGE_NAMES), set(mod.SUPPORTED_LOCALES))
 
 
@@ -52,10 +53,10 @@ class SwitchesTest(unittest.TestCase):
             self.assertEqual(mod.enabled_locales(), ('zh', 'en', 'ja', 'ko'))
         with patch.dict(os.environ, {mod.SWITCH_7LANG: 'on', mod.SWITCH_ENABLED_LOCALES: ' zh , ko , fr , ko '}, clear=True):
             self.assertEqual(mod.enabled_locales(), ('zh', 'en', 'fr', 'ko'))
-        with patch.dict(os.environ, {mod.SWITCH_7LANG: 'on', mod.SWITCH_ENABLED_LOCALES: 'ko,es,ru,ja,fr,en,zh'}, clear=True):
+        with patch.dict(os.environ, {mod.SWITCH_7LANG: 'on', mod.SWITCH_ENABLED_LOCALES: 'de,ko,es,ru,ja,fr,en,zh'}, clear=True):
             self.assertEqual(mod.enabled_locales(), mod.SUPPORTED_LOCALES)
 
-        for bad in ('', '   ', 'de', 'zh,en,ar', 'zh,en,zh-Hant', 'JA', 'fr-FR', 'zh,,en', 'zh,', '*', 'all', 'SECRET_LOC_789'):
+        for bad in ('', '   ', 'pt', 'zh,en,ar', 'zh,en,zh-Hant', 'JA', 'fr-FR', 'zh,,en', 'zh,', '*', 'all', 'SECRET_LOC_789'):
             env = {mod.SWITCH_7LANG: 'on', mod.SWITCH_ENABLED_LOCALES: bad}
             with self.subTest(bad=bad), patch.dict(os.environ, env, clear=True):
                 with self.assertLogs('cj_usage.audit', level=logging.WARNING) as logs:
@@ -90,6 +91,7 @@ class NormalizeLocaleTest(unittest.TestCase):
             ('ru', 'ru'), ('ru-RU', 'ru'), ('ru-BY', 'ru'),
             ('es', 'es'), ('es-ES', 'es'), ('es-419', 'es'), ('es-MX', 'es'),
             ('ko', 'ko'), ('ko-KR', 'ko'), (' ko_KR ', 'ko'),
+            ('de', 'de'), ('de-DE', 'de'), ('de-AT', 'de'), (' de_CH ', 'de'),
         )
         env = {mod.SWITCH_7LANG: 'on', mod.SWITCH_ENABLED_LOCALES: ','.join(mod.SUPPORTED_LOCALES)}
         with patch.dict(os.environ, env, clear=True):
@@ -100,7 +102,7 @@ class NormalizeLocaleTest(unittest.TestCase):
     def test_unknown_traditional_rtl_and_malformed_fall_back_to_en(self):
         bad_values = (
             'zh-Hant', 'zh-Hant-TW', 'zh-TW', 'zh-HK', 'zh-MO', 'zh-yue',
-            'de', 'de-DE', 'ar', 'ar-SA', 'pt', 'pt-BR', 'it', 'xx',
+            'ar', 'ar-SA', 'pt', 'pt-BR', 'it', 'nl', 'xx',
             '', '   ', None, 123, True, ['zh'], b'zh',
             'en--US', 'zh;drop', 'english', 'zh-', '-en',
         )
@@ -126,7 +128,8 @@ class NormalizeLocaleTest(unittest.TestCase):
                     self.assertEqual(mod.normalize_locale(loc), 'en')
 
     def test_explicit_enabled_filters_unsupported_codes(self):
-        self.assertEqual(mod.normalize_locale('de', enabled=('zh', 'en', 'de', 'ar')), 'en')
+        self.assertEqual(mod.normalize_locale('de', enabled=('zh', 'en', 'de', 'ar')), 'de')
+        self.assertEqual(mod.normalize_locale('pt', enabled=('zh', 'en', 'pt', 'ar')), 'en')
         self.assertEqual(mod.normalize_locale('ar', enabled=('zh', 'en', 'de', 'ar')), 'en')
         self.assertEqual(mod.normalize_locale('fr-CA', enabled=('zh', 'en', 'fr')), 'fr')
         self.assertEqual(mod.normalize_locale('fr-CA', enabled=('zh', 'en')), 'en')

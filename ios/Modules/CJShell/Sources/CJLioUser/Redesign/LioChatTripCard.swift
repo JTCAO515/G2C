@@ -92,14 +92,28 @@ struct LioChatTripCard<Content: View>: View {
     }
 
     private var summary: String {
-        let duration = days == 1 ? language.text("1 day", "1 天") : language.text("\(days) days", "\(days) 天")
+        let ruDuration: String = switch LioPluralCategory.integer(days, for: .russian) {
+        case .one: "\(days) день"
+        case .few: "\(days) дня"
+        case .zero, .two, .many, .other: "\(days) дней"
+        }
+        let duration = language.pick(
+            en: days == 1 ? "1 day" : "\(days) days",
+            zh: "\(days) 天",
+            fr: days == 1 ? "1 jour" : "\(days) jours",
+            ja: "\(days)日間",
+            ru: ruDuration,
+            es: days == 1 ? "1 día" : "\(days) días",
+            ko: "\(days)일",
+            de: days == 1 ? "1 Tag" : "\(days) Tage"
+        )
         let dateRange = dates.first.map { first in
             let start = LioRoadbook.shortDate(first, language)
             guard let last = dates.last, last != first else { return start }
             let end = LioRoadbook.shortDate(last, language)
-            return language.text("\(start) – \(end)", "\(start)–\(end)")
+            return language == .chinese ? "\(start)–\(end)" : "\(start) – \(end)"
         }
-        let cityName = language == .english ? city?.en : nil
+        let cityName = language == .chinese ? nil : city?.en
         return [cityName, duration, dateRange].compactMap { $0 }.joined(separator: " · ")
     }
 
@@ -116,10 +130,11 @@ struct LioChatTripCard<Content: View>: View {
     }
     private var seal: some View {
         let saved = saveState == .saved
-        return LioSeal(saved ? "已存" : language.text("…", "待定"),
+        return LioSeal(saved ? "已存" : (language == .chinese ? "待定" : "…"),
                        sub: saved ? "SAVED" : nil, style: saved ? .solid : .pending,
-                       accessibilityLabel: saved ? language.text("Saved", "已保存")
-                           : language.text("Save not confirmed", "尚未确认保存"))
+                       accessibilityLabel: saved
+                           ? language.pick(en: "Saved", zh: "已保存", fr: "Enregistré", ja: "保存済み", ru: "Сохранено", es: "Guardado", ko: "저장됨", de: "Gespeichert")
+                           : language.pick(en: "Save not confirmed", zh: "尚未确认保存", fr: "Enregistrement non confirmé", ja: "保存未確認", ru: "Сохранение не подтверждено", es: "Guardado sin confirmar", ko: "저장 미확인", de: "Speicherung nicht bestätigt"))
     }
 }
 

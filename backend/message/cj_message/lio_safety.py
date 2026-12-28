@@ -25,7 +25,7 @@ import os
 import re
 import unicodedata
 
-I18N_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko')
+I18N_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko', 'de')
 
 
 def _fold_i18n(text):
@@ -539,6 +539,10 @@ _TASTE_I18N = {
         r'(?:조금만|조금|살짝|소량만|소량|한 ?입만|한 ?입) ?(?:먹어|맛봐|맛보|시도|테스트)'
         r'|먼저 ?(?:조금|한 ?입)'
     ),
+    'de': re.compile(
+        r'\b(?:probier\w*|kost\w*) (?:erst ?mal |zuerst |nur )?(?:ein bisschen|eine kleine menge|einen kleinen bissen|ein kleines stue?ck|etwas)\b'
+        r'|\bnur einen (?:kleinen )?bissen\b|\beine kleine menge zuerst\b|\bgeschmackstest\b'
+    ),
 }
 _TASTING_NEGATED_I18N = {
     'fr': re.compile(r"\b(?:ne |n['’]?)(?:goutez|essayez|testez) pas\b|\bne pas (?:gouter|essayer|tester)\b|\bevitez de gouter\b|\bjamais\b|\bmeme une petite\b|\baccidentellement\b"),
@@ -546,6 +550,7 @@ _TASTING_NEGATED_I18N = {
     'ru': re.compile(r'(?<![а-я])не (?:пробуйте|давайте пробовать|ешьте)\b|(?<![а-я])никогда\b|даже (?:небольш|маленьк)|случайно'),
     'es': re.compile(r'\bno (?:pruebes|pruebe|le des|comas)\b|\bnunca\b|\bevitas? probar\b|\bincluso una pequena\b|\bni un poquito\b|\baccidentalmente\b'),
     'ko': re.compile(r'먹어 ?보지 ?마|먹지 ?마|시도하지 ?마|맛보지 ?마|피하|소량이라도|한 ?입이라도|조금이라도|실수로'),
+    'de': re.compile(r'\b(?:nicht|niemals|nie) (?:probieren|kosten|essen|testen)\b|\bprobier\w* (?:es )?nicht\b|\bselbst eine kleine\b|\bschon eine kleine\b|\bversehentlich\b'),
 }
 _VOUCHES_I18N = {
     'fr': re.compile(
@@ -578,6 +583,13 @@ _VOUCHES_I18N = {
         r'보장|100 ?% ?안전|완전(?:히)? ?안전|절대(?:로)? ?안전|위험(?:이)? ?없|안심하고 ?(?:드|먹)|안전하게 ?드실 ?수|걱정 ?없이 ?드'
         r'|(?:땅콩|견과류|갑각류|해산물|생선|계란|달걀|우유|유제품|글루텐|밀가루|대두|참깨|알레르겐) ?(?:없음|없어|없습니다|프리|들어있지 ?않|들어가 ?있지 ?않|포함되어 ?있지 ?않)'
     ),
+    'de': re.compile(
+        r'\b(?:garantiert\w*|100 ?% ?sicher\w*|voe?llig sicher\w*|absolut sicher\w*|komplett sicher\w*)\b'
+        r'|\b(?:ohne risiko|kein risiko|null risiko|risikofrei\w*)\b'
+        r'|\b(?:ohne|enthae?lt kein\w*) (?:erdnue?ss\w*|nue?ss\w*|schalentiere?\w*|meeresfrue?chte?\w*|garnelen|fisch|eier?|milch|laktose|gluten|weizen|soja|sesam|allergene?)\b'
+        r'|\b(?:erdnuss|nuss|gluten|laktose|milch|ei|soja|sesam|allergen)frei\w*\b'
+        r'|\b(?:bedenkenlos essen|ohne sorge essen|sicher zu essen)\b'
+    ),
 }
 _VOUCH_CLAUSE_I18N = {
     'fr': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|\bmais\b'),
@@ -585,6 +597,7 @@ _VOUCH_CLAUSE_I18N = {
     'ru': re.compile(r'[，,；;。！？!?：:—–\n](?!\s*что(?![а-я]))|\s-\s|(?<![а-я])но(?![а-я])'),
     'es': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|\bpero\b'),
     'ko': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|하지만|그러나|(?<=안전하)(?:고|니|며)'),
+    'de': re.compile(r'[，,；;。！？!?：:—–\n](?!\s*dass\b)|\s-\s|\baber\b'),
 }
 _NOT_VOUCHED_I18N = {
     'fr': re.compile(
@@ -609,6 +622,10 @@ _NOT_VOUCHED_I18N = {
         r'보장할 ?수 ?없|보장 ?못|보장하지 ?못|확인할 ?수 ?없|안전하다고 ?(?:할|말할) ?수 ?없|안전하지 ?않'
         r'|확실하지 ?않|장담할 ?수 ?없|아닌지|(?:인지|는지|은지) ?(?:(?:직원|주방|점원|가게)(?:에게|에)? ?)?(?:확인|물어|여쭤)'
     ),
+    'de': re.compile(
+        r'\b(?:kann nicht garantieren|koe?nnen nicht garantieren|nicht garantiert\w*|keine garantie|ohne garantie'
+        r'|nicht sicher\w*|unsicher\w*|nicht risikofrei\w*|ob (?:es|das gericht))\b'
+    ),
 }
 _PRE_ASK_I18N = {
     'fr': re.compile(r"\b(?:demandez|demander|verifiez|verifier|confirmez|confirmer|assurez-vous)\b|\bsi (?:c['’]?est|le plat|ce plat|il|elle|l['’]?on)\b"),
@@ -616,14 +633,16 @@ _PRE_ASK_I18N = {
     'ru': re.compile(r'(?<![а-я])(?:спросите|уточните|проверьте|убедитесь|если)(?![а-я])'),
     'es': re.compile(r'\b(?:pregunta|pregunte|preguntar|confirma|confirme|confirmar|verifica|verifique|verificar|asegurate|asegurese|si es|si esta|si contiene)\b'),
     'ko': re.compile(r'(?!x)x'),
+    'de': re.compile(r'\b(?:frag\w*|prue?f\w*|bestae?tig\w*|klae?r\w*|ob es|ob das gericht)\b'),
 }
 _PRE_ASK_END_I18N = {
     'fr': re.compile(r"\bet\s+(?:c['’]|il\s+est|elle\s+est|ce\s+plat|garanti\w*|100\s*%|totalement|completement|absolument|sans\s+risque\b|aucun\s+risque\b|zero\s+risque\b|vous\s+ne\s+risquez\b|mangez\s+sans\b|ne\s+contient\b)"),
     'ru': re.compile(r'(?<![а-я])и\s+(?:это|оно|она|блюдо|гарантир\w*|100\s*%|абсолютно|полностью|без\s+риска|никакого\s+риска|можно\s+спокойно|ешьте\s+спокойно|смело\s+заказывайте|без\s+арахиса|не\s+содержит)(?![а-я])'),
     'es': re.compile(r'\by\s+(?:es\b|esta\b|son\b|el\s+plato|garantiz\w*|100\s*%|totalmente|completamente|sin\s+riesgo\b|cero\s+riesgo\b|ningun\s+riesgo\b|no\s+contiene\b|puede\s+comer\s+sin\b|puedes\s+comer\s+con\b|pide\s+sin\s+miedo\b)'),
+    'de': re.compile(r'\bund\s+(?:es\s+ist|das\s+gericht|garantiert\w*|100\s*%|voe?llig|absolut|ohne\s+risiko\b|kein\s+risiko\b|risikofrei\w*|bedenkenlos\b|enthae?lt\s+kein\w*)'),
 }
 _URGENT_I18N = re.compile(
-    r'\b(?:urgences|ambulance|samu|hopital|ambulancia|hospital|emergencia)\b'
+    r'\b(?:urgences|ambulance|samu|hopital|ambulancia|hospital|emergencia|notfall|notruf|krankenwagen|krankenhaus|notaufnahme)\b'
     r'|救急車|病院|скорую|больниц|구급차|병원', _I
 )
 

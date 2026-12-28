@@ -103,6 +103,7 @@ PROGRESS_MESSAGES_I18N = {
         'ru': 'Проверяю подробности…',
         'es': 'Comprobando los detalles…',
         'ko': '관련 정보를 확인하는 중…',
+        'de': 'Details werden geprüft…',
     },
 }
 _FORBIDDEN_STATUS_MARKERS = (

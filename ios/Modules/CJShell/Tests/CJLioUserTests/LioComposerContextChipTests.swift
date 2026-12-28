@@ -236,6 +236,7 @@ struct LioComposerContextChipTests {
             .russian: [.place: "Место", .hotel: "Отель", .tripStop: "Пункт маршрута", .scanAsset: "Скан", .city: "Город", .trip: "Поездка"],
             .spanish: [.place: "Lugar", .hotel: "Hotel", .tripStop: "Parada", .scanAsset: "Escaneo", .city: "Ciudad", .trip: "Viaje"],
             .korean: [.place: "장소", .hotel: "호텔", .tripStop: "경유지", .scanAsset: "스캔", .city: "도시", .trip: "여행"],
+            .german: [.place: "Ort", .hotel: "Hotel", .tripStop: "Reisestopp", .scanAsset: "Scan", .city: "Stadt", .trip: "Reise"],
         ]
 
         let expectedPromptRefs: [LioLanguage: String] = [
@@ -246,6 +247,7 @@ struct LioComposerContextChipTests {
             .russian: "[Тема · Место: The Bund]",
             .spanish: "[Sobre · Lugar: The Bund]",
             .korean: "[관련 장소: The Bund]",
+            .german: "[Bezug · Ort: The Bund]",
         ]
 
         let expectedHints: [LioLanguage: String] = [
@@ -256,6 +258,7 @@ struct LioComposerContextChipTests {
             .russian: "Отправляется только с этим сообщением. Не сохраняется в памяти.",
             .spanish: "Se envía solo con este mensaje. Nunca se guarda en la memoria.",
             .korean: "이 메시지와 함께만 전송되며 장기 기억에 저장되지 않습니다.",
+            .german: "Wird nur mit dieser Nachricht gesendet. Nicht im Speicher abgelegt.",
         ]
 
         let expectedRemoveLabels: [LioLanguage: String] = [
@@ -266,9 +269,10 @@ struct LioComposerContextChipTests {
             .russian: "Удалить прикреплённую ссылку",
             .spanish: "Eliminar referencia adjunta",
             .korean: "첨부된 참조 제거",
+            .german: "Angehängten Bezug entfernen",
         ]
 
-        #expect(Set(LioLanguage.allCases).count == 7)
+        #expect(Set(LioLanguage.allCases).count == 8)
         for language in LioLanguage.allCases {
             for kind in LioComposerContextChip.Kind.allCases {
                 let title = kind.title(language)

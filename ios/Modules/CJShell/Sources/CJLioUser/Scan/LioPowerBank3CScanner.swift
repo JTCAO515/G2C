@@ -161,7 +161,8 @@ public enum LioPowerBank3CEvaluator {
             ja: "すみません、中国国内線に持ち込める鮮明な3C（CCC）マーク付き・100Wh以下のモバイルバッテリーをください。",
             ru: "Здравствуйте, мне нужен пауэрбанк с чёткой маркировкой 3C (CCC) и ёмкостью до 100 Вт·ч для внутреннего рейса по Китаю.",
             es: "Hola, necesito una batería externa con marca 3C (CCC) legible y capacidad ≤ 100 Wh para vuelos nacionales en China.",
-            ko: "안녕하세요, 중국 국내선 기내 반입용으로 선명한 3C(CCC) 마크가 있고 100Wh 이하인 보조배터리를 사고 싶습니다."
+            ko: "안녕하세요, 중국 국내선 기내 반입용으로 선명한 3C(CCC) 마크가 있고 100Wh 이하인 보조배터리를 사고 싶습니다.",
+            de: "Hallo, ich brauche eine Powerbank mit deutlich lesbarem China-3C-(CCC)-Zeichen und ≤ 100 Wh für chinesische Inlandsflüge."
         )
         return LioShowCardContent(
             leadZH: "您好，我想买充电宝：",
@@ -248,7 +249,7 @@ public enum LioPowerBank3CEvaluator {
     }
 }
 
-/// Complete 7-language copy for the CAAC 3C Power Bank Security Scanner.
+/// Complete 8-language copy for the CAAC 3C Power Bank Security Scanner.
 enum LioPowerBank3CCopy {
     static func title(_ l: LioLanguage) -> String {
         LioShowCardI18n.text(
@@ -259,7 +260,8 @@ enum LioPowerBank3CCopy {
             ja: "中国国内線 3C モバイルバッテリー判定",
             ru: "Проверка пауэрбанка 3C (авиа)",
             es: "Escáner 3C de batería externa",
-            ko: "중국 국내선 3C 보조배터리 검사기"
+            ko: "중국 국내선 3C 보조배터리 검사기",
+            de: "3C-Powerbank-Flugcheck"
         )
     }
 
@@ -272,7 +274,8 @@ enum LioPowerBank3CCopy {
             ja: "中国民用航空局規則（2025-06-28施行）：国内線は鮮明な3C（CCC）マークと100Wh以下が必須です。",
             ru: "Правило CAAC (с 28.06.2025): для внутренних рейсов по Китаю нужна чёткая метка 3C (CCC) и ≤ 100 Вт·ч.",
             es: "Norma CAAC (desde 28/06/2025): vuelos internos en China requieren marca 3C (CCC) legible y ≤ 100 Wh.",
-            ko: "중국 민항국 규정(2025-06-28 시행): 중국 국내선은 선명한 3C(CCC) 마크와 100Wh 이하가 필수입니다."
+            ko: "중국 민항국 규정(2025-06-28 시행): 중국 국내선은 선명한 3C(CCC) 마크와 100Wh 이하가 필수입니다.",
+            de: "CAAC-Regel (seit 28.06.2025): Für chinesische Inlandsflüge sind ein klares China-3C-(CCC)-Zeichen und ≤ 100 Wh Pflicht."
         )
     }
 
@@ -287,7 +290,8 @@ enum LioPowerBank3CCopy {
                 ja: "基準適合の見込み · 機内持ち込みのみ（3Cマーク・100Wh以下）",
                 ru: "СООТВЕТСТВУЕТ БАЗОВОЙ НОРМЕ · Только ручная кладь (3C и ≤ 100 Вт·ч)",
                 es: "CUMPLE REQUISITO BASE · Solo equipaje de mano (3C y ≤ 100 Wh)",
-                ko: "국내선 기준 충족 예상 · 기내 수하물 전용 (3C 마크 · 100Wh 이하)"
+                ko: "국내선 기준 충족 예상 · 기내 수하물 전용 (3C 마크 · 100Wh 이하)",
+                de: "VORAUSSICHTLICH ZULÄSSIG · Nur Handgepäck (3C-Zeichen + ≤ 100 Wh)"
             )
         case .airlineApprovalRequired:
             LioShowCardI18n.text(
@@ -298,7 +302,8 @@ enum LioPowerBank3CCopy {
                 ja: "航空会社の事前承認が必要 · 100〜160Wh（3Cあり・最大2個）",
                 ru: "НУЖНО СОГЛАСОВАНИЕ АВИАКОМПАНИИ · 100–160 Вт·ч с 3C (макс. 2)",
                 es: "REQUIERE APROBACIÓN AEROLÍNEA · 100–160 Wh con 3C (máx. 2)",
-                ko: "항공사 사전 승인 필요 · 100~160Wh 3C 인증 (최대 2개)"
+                ko: "항공사 사전 승인 필요 · 100~160Wh 3C 인증 (최대 2개)",
+                de: "GENEHMIGUNG DER AIRLINE ERFORDERLICH · 100–160 Wh mit 3C (max. 2 Stück)"
             )
         case .highRiskConfiscation(let reason):
             switch reason {
@@ -311,7 +316,8 @@ enum LioPowerBank3CCopy {
                     ja: "没収の高リスク · 中国3C（CCC）マークが確認できません",
                     ru: "ВЫСОКИЙ РИСК ИЗЪЯТИЯ · Нет маркировки 3C (CCC)",
                     es: "ALTO RIESGO DE CONFISCACIÓN · Sin marca 3C (CCC) detectada",
-                    ko: "압수 고위험 · 중국 3C(CCC) 인증 마크가 확인되지 않음"
+                    ko: "압수 고위험 · 중국 3C(CCC) 인증 마크가 확인되지 않음",
+                    de: "HOHES EINZIEHUNGSRISIKO · Kein China-3C-(CCC)-Zeichen erkannt"
                 )
             case .fadedOrIllegibleLabel:
                 LioShowCardI18n.text(
@@ -322,7 +328,8 @@ enum LioPowerBank3CCopy {
                     ja: "没収の高リスク · 仕様表示または3Cマークが擦れて判読不可",
                     ru: "ВЫСОКИЙ РИСК · Маркировка или знак 3C стёрты и нечитаемы",
                     es: "ALTO RIESGO · Etiqueta o marca 3C borrosa o ilegible",
-                    ko: "압수 고위험 · 용량 표기 또는 3C 마크가 흐릿해 판독 불가"
+                    ko: "압수 고위험 · 용량 표기 또는 3C 마크가 흐릿해 판독 불가",
+                    de: "HOHES EINZIEHUNGSRISIKO · Typenschild oder 3C-Zeichen verblasst/unlesbar"
                 )
             case .exceeds160WhLimit:
                 LioShowCardI18n.text(
@@ -333,7 +340,8 @@ enum LioPowerBank3CCopy {
                     ja: "機内持ち込み不可 · 上限160Whを超過しています",
                     ru: "ЗАПРЕЩЕНО К ПЕРЕВОЗКЕ · Превышен предел 160 Вт·ч",
                     es: "PROHIBIDO EN VUELOS · Supera el límite máximo de 160 Wh",
-                    ko: "기내 반입 금지 · 최대 한도 160Wh 초과"
+                    ko: "기내 반입 금지 · 최대 한도 160Wh 초과",
+                    de: "IM FLUGZEUG VERBOTEN · Überschreitet das Maximum von 160 Wh"
                 )
             case .recalledBatch:
                 LioShowCardI18n.text(
@@ -344,7 +352,8 @@ enum LioPowerBank3CCopy {
                     ja: "機内持ち込み不可 · リコール対象ロットです",
                     ru: "ЗАПРЕЩЕНО К ПЕРЕВОЗКЕ · Отозванная партия",
                     es: "PROHIBIDO EN VUELOS · Modelo/lote retirado del mercado",
-                    ko: "기내 반입 금지 · 리콜 대상 배터리 모델"
+                    ko: "기내 반입 금지 · 리콜 대상 배터리 모델",
+                    de: "IM FLUGZEUG VERBOTEN · Rückruf-Charge von der CAAC gesperrt"
                 )
             }
         case .uncertain:
@@ -356,7 +365,8 @@ enum LioPowerBank3CCopy {
                 ja: "判定保留 · 容量（Wh/mAh）を入力し本体の3C表示を確認してください",
                 ru: "НЕ ОПРЕДЕЛЕНО · Укажите ёмкость (Вт·ч / мА·ч) и проверьте знак 3C",
                 es: "INCIERTO · Introduce capacidad (Wh / mAh) y verifica el sello 3C",
-                ko: "확인 필요 · 용량(Wh/mAh)을 입력하고 본체의 3C 로고를 직접 확인하세요"
+                ko: "확인 필요 · 용량(Wh/mAh)을 입력하고 본체의 3C 로고를 직접 확인하세요",
+                de: "UNKLAR · Kapazität (Wh / mAh) eingeben und das 3C-Zeichen am Gehäuse prüfen"
             )
         }
     }
@@ -370,7 +380,8 @@ enum LioPowerBank3CCopy {
             ja: "保安検査前の対策：空港の順豊（SF Express）カウンターで次のホテルへの陸送可否を確認するか、現地で3C認証品（約69〜129元）を購入できます。",
             ru: "До досмотра: уточните на стойке SF Express (顺丰) возможность наземной пересылки в отель (по правилам перевозки батарей) или купите сертифицированный 3C (~69–129 ¥).",
             es: "Antes del control: consulta en SF Express (顺丰) si permiten envío terrestre a tu hotel (según normas de litio), o compra una batería con sello 3C (~69–129 ¥).",
-            ko: "보안검색 전 대안: 공항 순펑(SF Express) 카운터에서 다음 호텔 육상 배송 가능 여부를 확인하거나 현지에서 3C 인증 제품(약 ¥69~129)을 구매하세요."
+            ko: "보안검색 전 대안: 공항 순펑(SF Express) 카운터에서 다음 호텔 육상 배송 가능 여부를 확인하거나 현지에서 3C 인증 제품(약 ¥69~129)을 구매하세요.",
+            de: "Vor der Sicherheitskontrolle: Frag am SF-Express-(顺丰)-Schalter am Flughafen nach Landversand an dein nächstes Hotel in China (abhängig von den Lithium-Akku-Regeln) oder kaufe vor Ort eine 3C-zertifizierte Powerbank (~69–129 ¥)."
         )
     }
 
@@ -383,7 +394,8 @@ enum LioPowerBank3CCopy {
             ja: "高速鉄道を利用する場合：中国鉄道では100Wh以下であれば航空3C義務は通常対象外です（駅の最新案内をご確認ください）。",
             ru: "Поедете на скоростном поезде? На ж/д Китая допускаются батареи ≤ 100 Вт·ч без авиационного требования 3C (проверьте правила станции).",
             es: "¿Viajas en tren de alta velocidad? El ferrocarril chino permite baterías ≤ 100 Wh sin el requisito aéreo 3C (verifica avisos en estación).",
-            ko: "고속열차(HSR) 이용 시: 중국 철도는 100Wh 이하 보조배터리에 항공 3C 의무를 적용하지 않습니다(역 안내 확인 필수)."
+            ko: "고속열차(HSR) 이용 시: 중국 철도는 100Wh 이하 보조배터리에 항공 3C 의무를 적용하지 않습니다(역 안내 확인 필수).",
+            de: "Lieber mit dem Hochgeschwindigkeitszug? China Railway erlaubt derzeit Powerbanks bis ≤ 100 Wh ohne die CAAC-Inlandsflug-3C-Pflicht (beachte stets die Aushänge am Bahnhof)."
         )
     }
 
@@ -396,7 +408,8 @@ enum LioPowerBank3CCopy {
             ja: "最終判断は空港保安検査および航空会社によります。預け入れ厳禁・機内持ち込みのみです。",
             ru: "Окончательное решение принимает досмотр аэропорта и авиакомпания. Только ручная кладь, сдавать в багаж запрещено.",
             es: "La decisión final corresponde a la seguridad del aeropuerto y la aerolínea. Solo equipaje de mano, nunca facturado.",
-            ko: "최종 반입 여부는 공항 보안검색대와 항공사 판단이 우선합니다. 위탁 수하물 금지, 반드시 기내 휴대하세요."
+            ko: "최종 반입 여부는 공항 보안검색대와 항공사 판단이 우선합니다. 위탁 수하물 금지, 반드시 기내 휴대하세요.",
+            de: "Die endgültige Entscheidung liegt immer bei der Flughafensicherheit und deiner Airline. Nur im Handgepäck – Powerbanks gehören niemals ins Aufgabegepäck."
         )
     }
 
@@ -410,6 +423,7 @@ enum LioPowerBank3CCopy {
         case .russian: "Найдены зарубежные знаки (\(joined)), но CE / FCC / UL / PSE не заменяют 3C (CCC) на внутренних рейсах."
         case .spanish: "Se detectaron marcas extranjeras (\(joined)), pero CE / FCC / UL / PSE no sustituyen al sello 3C (CCC) en vuelos internos."
         case .korean: "해외 인증(\(joined))이 확인되었으나 CE·FCC·UL·PSE는 중국 국내선 3C(CCC) 마크를 대체할 수 없습니다."
+        case .german: "Ausländische Kennzeichnung(en) gefunden (\(joined)), aber CE / FCC / UL / PSE ersetzen auf chinesischen Inlandsflügen NICHT das China-3C-(CCC)-Zeichen."
         }
     }
 
@@ -422,7 +436,8 @@ enum LioPowerBank3CCopy {
             ja: "3C充電池を買う中国語カードを表示",
             ru: "Показать карточку покупки 3C пауэрбанка",
             es: "Mostrar tarjeta para comprar batería 3C",
-            ko: "3C 보조배터리 구매 중국어 카드 보기"
+            ko: "3C 보조배터리 구매 중국어 카드 보기",
+            de: "Chinesische Kaufkarte für 3C-Powerbank zeigen"
         )
     }
 
@@ -435,7 +450,8 @@ enum LioPowerBank3CCopy {
             ja: "3Cルール注意カードをシェア",
             ru: "Поделиться памяткой о правиле 3C",
             es: "Compartir tarjeta de aviso 3C",
-            ko: "3C 규정 안내 카드 공유하기"
+            ko: "3C 규정 안내 카드 공유하기",
+            de: "3C-Regel-Hinweiskarte teilen"
         )
     }
 }
@@ -634,9 +650,9 @@ struct LioPowerBank3CScannerView: View {
     private var inputCard: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             Picker("3C", selection: $markSelection) {
-                Text(LioShowCardI18n.text(language, en: "Auto", zh: "自动识别", fr: "Auto", ja: "自動", ru: "Авто", es: "Auto", ko: "자동")).tag(MarkSelection.autoDetect)
-                Text(LioShowCardI18n.text(language, en: "Has 3C (CCC)", zh: "有清晰 3C 标", fr: "Logo 3C", ja: "3Cあり", ru: "Есть 3C", es: "Tiene 3C", ko: "3C 있음")).tag(MarkSelection.has3C)
-                Text(LioShowCardI18n.text(language, en: "No 3C", zh: "无 3C 标", fr: "Sans 3C", ja: "3Cなし", ru: "Нет 3C", es: "Sin 3C", ko: "3C 없음")).tag(MarkSelection.no3C)
+                Text(LioShowCardI18n.text(language, en: "Auto", zh: "自动识别", fr: "Auto", ja: "自動", ru: "Авто", es: "Auto", ko: "자동", de: "Auto")).tag(MarkSelection.autoDetect)
+                Text(LioShowCardI18n.text(language, en: "Has 3C (CCC)", zh: "有清晰 3C 标", fr: "Logo 3C", ja: "3Cあり", ru: "Есть 3C", es: "Tiene 3C", ko: "3C 있음", de: "Mit 3C (CCC)")).tag(MarkSelection.has3C)
+                Text(LioShowCardI18n.text(language, en: "No 3C", zh: "无 3C 标", fr: "Sans 3C", ja: "3Cなし", ru: "Нет 3C", es: "Sin 3C", ko: "3C 없음", de: "Ohne 3C")).tag(MarkSelection.no3C)
             }
             .pickerStyle(.segmented)
             .accessibilityIdentifier("lio.3c.mark-picker")
@@ -666,7 +682,8 @@ struct LioPowerBank3CScannerView: View {
                     ja: "仕様表示テキスト（例：10000mAh 3.7V 37Wh CE）",
                     ru: "Текст с корпуса (напр. 10000mAh 3.7V 37Wh CE)",
                     es: "Texto de etiqueta (ej. 10000mAh 3.7V 37Wh CE)",
-                    ko: "보조배터리 표기 텍스트 (예: 10000mAh 3.7V 37Wh CE)"
+                    ko: "보조배터리 표기 텍스트 (예: 10000mAh 3.7V 37Wh CE)",
+                    de: "Typenschild-Text einfügen/scannen (z. B. 10000mAh 3.7V 37Wh CE)"
                 ),
                 text: $ocrText,
                 axis: .vertical
@@ -684,7 +701,8 @@ struct LioPowerBank3CScannerView: View {
                     ja: "仕様または3Cロゴが擦れて読めない",
                     ru: "Маркировка или знак 3C стёрты",
                     es: "Etiqueta o sello 3C borroso o dañado",
-                    ko: "표기나 3C 마크가 지워져 판독 불가"
+                    ko: "표기나 3C 마크가 지워져 판독 불가",
+                    de: "Etikett oder 3C-Logo ist verblasst / zerkratzt"
                 ),
                 isOn: $isFaded
             )
@@ -699,7 +717,8 @@ struct LioPowerBank3CScannerView: View {
                     ja: "メーカーのリコール対象ロット",
                     ru: "Отозванная партия производителя",
                     es: "Lote retirado por el fabricante",
-                    ko: "제조사 리콜 대상 제품"
+                    ko: "제조사 리콜 대상 제품",
+                    de: "Hersteller-Rückrufcharge"
                 ),
                 isOn: $isRecalled
             )

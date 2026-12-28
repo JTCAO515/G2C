@@ -1,6 +1,6 @@
-"""Single source of truth for the 7-locale i18n rollout and its default-off switches.
+"""Single source of truth for the 8-locale i18n rollout and its switches.
 
-Target locales (I18N-01..05): zh (zh-Hans), en, fr (fr-FR), ja (ja-JP), ru (ru-RU), es, ko (ko-KR).
+Target locales (I18N-01..05, B110-7): zh (zh-Hans), en, fr (fr-FR), ja (ja-JP), ru (ru-RU), es, ko (ko-KR), de (de-DE).
 No zh-Hant UI locale and no ar RTL locale are supported here. Unknown or disabled locales always
 fall back safely to 'en'. Show-card primary faces remain locked to 'zh'.
 """
@@ -8,7 +8,7 @@ import logging
 import os
 import re
 
-SUPPORTED_LOCALES = ('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko')
+SUPPORTED_LOCALES = ('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko', 'de')
 DEFAULT_LOCALES = ('zh', 'en')
 FALLBACK_LOCALE = 'en'
 SHOW_CARD_LOCALE = 'zh'
@@ -21,6 +21,7 @@ BCP47_TAGS = {
     'ru': 'ru-RU',
     'es': 'es',
     'ko': 'ko-KR',
+    'de': 'de-DE',
 }
 LANGUAGE_NAMES = {
     'zh': 'Simplified Chinese',
@@ -30,6 +31,7 @@ LANGUAGE_NAMES = {
     'ru': 'Russian',
     'es': 'Spanish',
     'ko': 'Korean',
+    'de': 'German',
 }
 
 SWITCH_7LANG = 'CJ_I18N_7LANG'

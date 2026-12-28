@@ -32,13 +32,13 @@ extension LioShowCardContent {
     }
 
     /// Dual-track meeting card (#1766): Chinese fields stay untouched for reception/security/driver while `gloss`
-    /// carries the traveler's language for `fr/ja/ru/es/ko`.
+    /// carries the traveler's language for `fr/ja/ru/es/ko/de`.
     static func meeting(_ input: LioMeetingCardInput, language: LioLanguage) -> Self {
         let base = meeting(input)
         switch language {
         case .english, .chinese:
             return base
-        case .french, .japanese, .russian, .spanish, .korean:
+        case .french, .japanese, .russian, .spanish, .korean, .german:
             func clean(_ text: String) -> String? {
                 let value = text.trimmingCharacters(in: .whitespacesAndNewlines)
                 return value.isEmpty ? nil : value
@@ -53,7 +53,8 @@ extension LioShowCardContent {
                 ja: "上記の方または会社と約束があります。案内していただくか、連絡していただけますか？",
                 ru: "Я пришёл на встречу с указанным выше человеком или компанией. Помогите, пожалуйста, найти их или позвонить им.",
                 es: "Vengo a reunirme con la persona o empresa indicada arriba. ¿Podría ayudarme a encontrarla o llamarla?",
-                ko: "위에 적힌 분 또는 회사와 약속이 있습니다. 위치를 안내해 주시거나 연락해 주실 수 있나요?"
+                ko: "위에 적힌 분 또는 회사와 약속이 있어요. 위치를 안내해 주시거나 연락해 주실 수 있나요?",
+                de: "Ich habe einen Termin mit der oben genannten Person oder Firma. Könnten Sie mir den Weg zeigen oder sie für mich anrufen?"
             )]
             if let time {
                 gloss.append(LioShowCardI18n.text(
@@ -64,7 +65,8 @@ extension LioShowCardContent {
                     ja: "時間：\(time)",
                     ru: "Время: \(time)",
                     es: "Hora: \(time)",
-                    ko: "시간: \(time)"
+                    ko: "시간: \(time)",
+                    de: "Uhrzeit: \(time)"
                 ))
             }
             if let address {
@@ -76,7 +78,8 @@ extension LioShowCardContent {
                     ja: "場所：\(address)",
                     ru: "Место: \(address)",
                     es: "Lugar: \(address)",
-                    ko: "장소: \(address)"
+                    ko: "장소: \(address)",
+                    de: "Ort: \(address)"
                 ))
             }
             var card = base
@@ -99,7 +102,7 @@ struct LioMeetingCardView: View {
     @State private var showing = false
 
     var body: some View {
-        let pageTitle = LioShowCardI18n.text(language, en: "Meeting card", zh: "会面卡", fr: "Carte de rendez-vous", ja: "面会カード", ru: "Карточка встречи", es: "Tarjeta de reunión", ko: "미팅 카드")
+        let pageTitle = LioShowCardI18n.text(language, en: "Meeting card", zh: "会面卡", fr: "Carte de rendez-vous", ja: "面会カード", ru: "Карточка встречи", es: "Tarjeta de reunión", ko: "미팅 카드", de: "Terminkarte")
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
                 Text(LioShowCardI18n.text(
@@ -109,8 +112,9 @@ struct LioMeetingCardView: View {
                     fr: "Copiez le nom, l'entreprise et l'adresse depuis leur carte de visite. Le chinois fonctionne le mieux.",
                     ja: "名刺から名前・会社名・住所を写してください。中国語表記が最も伝わります。",
                     ru: "Скопируйте имя, компанию и адрес с визитки. Лучше всего на китайском.",
-                    es: "Copie el nombre, la empresa y la dirección de su tarjeta de visita. En chino funciona mejor.",
-                    ko: "명함의 이름, 회사, 주소를 복사하세요. 중국어로 적는 것이 가장 정확합니다."
+                    es: "Copia el nombre, la empresa y la dirección de tu tarjeta de visita. En chino funciona mejor.",
+                    ko: "명함의 이름, 회사, 주소를 복사하세요. 중국어로 적는 것이 가장 정확해요.",
+                    de: "Übertrage Name, Firma und Adresse von der Visitenkarte. Auf Chinesisch funktioniert es am besten."
                 ))
                     .font(.subheadline)
                     .foregroundStyle(LioTheme.inkSecondary)
@@ -122,16 +126,16 @@ struct LioMeetingCardView: View {
                 Button {
                     showing = true
                 } label: {
-                    Label(LioShowCardI18n.text(language, en: "Show full screen", zh: "全屏出示", fr: "Afficher en plein écran", ja: "全画面で表示", ru: "Показать на весь экран", es: "Mostrar en pantalla completa", ko: "전체 화면으로 보기"), systemImage: "arrow.up.left.and.arrow.down.right")
+                    Label(LioShowCardI18n.text(language, en: "Show full screen", zh: "全屏出示", fr: "Afficher en plein écran", ja: "全画面で表示", ru: "Показать на весь экран", es: "Mostrar en pantalla completa", ko: "전체 화면으로 보기", de: "Im Vollbild zeigen"), systemImage: "arrow.up.left.and.arrow.down.right")
                 }
                 .buttonStyle(LioPrimaryButtonStyle())
                 .disabled(!input.isReady)
                 .accessibilityIdentifier("lio.business.meeting.show")
-                field(LioShowCardI18n.text(language, en: "Who you are meeting (name, company)", zh: "约见的人（姓名、公司）", fr: "Personne rencontrée (nom, entreprise)", ja: "会う相手（氏名・会社名）", ru: "С кем встреча (имя, компания)", es: "Con quién se reúne (nombre, empresa)", ko: "만날 사람(이름, 회사)"), $input.contact,
+                field(LioShowCardI18n.text(language, en: "Who you are meeting (name, company)", zh: "约见的人（姓名、公司）", fr: "Personne rencontrée (nom, entreprise)", ja: "会う相手（氏名・会社名）", ru: "С кем встреча (имя, компания)", es: "Con quién te reúnes (nombre, empresa)", ko: "만날 사람(이름, 회사)", de: "Wen du triffst (Name, Firma)"), $input.contact,
                       identifier: "lio.business.meeting.contact")
-                field(LioShowCardI18n.text(language, en: "Time (e.g. 14:00)", zh: "时间（如 14:00）", fr: "Heure (ex. 14:00)", ja: "時間（例：14:00）", ru: "Время (напр. 14:00)", es: "Hora (ej. 14:00)", ko: "시간(예: 14:00)"), $input.time,
+                field(LioShowCardI18n.text(language, en: "Time (e.g. 14:00)", zh: "时间（如 14:00）", fr: "Heure (ex. 14:00)", ja: "時間（例：14:00）", ru: "Время (напр. 14:00)", es: "Hora (ej. 14:00)", ko: "시간(예: 14:00)", de: "Uhrzeit (z. B. 14:00)"), $input.time,
                       identifier: "lio.business.meeting.time", keyboard: .numbersAndPunctuation)
-                field(LioShowCardI18n.text(language, en: "Address (optional)", zh: "地址（选填）", fr: "Adresse (facultatif)", ja: "住所（任意）", ru: "Адрес (необязательно)", es: "Dirección (opcional)", ko: "주소(선택)"), $input.address,
+                field(LioShowCardI18n.text(language, en: "Address (optional)", zh: "地址（选填）", fr: "Adresse (facultatif)", ja: "住所（任意）", ru: "Адрес (необязательно)", es: "Dirección (opcional)", ko: "주소(선택)", de: "Adresse (optional)"), $input.address,
                       identifier: "lio.business.meeting.address")
                 if let taxiEntry {
                     NavigationLink {
@@ -148,7 +152,8 @@ struct LioMeetingCardView: View {
                                 ja: "会場へ車で行く",
                                 ru: "Поехать к месту встречи",
                                 es: "Ir al lugar de reunión en taxi",
-                                ko: "미팅 장소로 차량 이동"
+                                ko: "미팅 장소로 차량 이동",
+                                de: "Zum Treffpunkt fahren"
                             ),
                             systemImage: "car"
                         )

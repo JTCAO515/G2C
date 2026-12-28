@@ -3,21 +3,21 @@ import Testing
 @testable import CJLioUser
 
 struct LioTranslationVoiceI18nTests {
-    @Test func translationLanguageCoversExactlySevenSupportedLanguages() {
+    @Test func translationLanguageCoversExactlyEightSupportedLanguages() {
         #expect(LioTranslationLanguage.allCases == [
-            .english, .chinese, .french, .japanese, .russian, .spanish, .korean,
+            .english, .chinese, .french, .japanese, .russian, .spanish, .korean, .german,
         ])
         #expect(LioTranslationLanguage.allCases.map(\.rawValue) == [
-            "en-US", "zh-CN", "fr-FR", "ja-JP", "ru-RU", "es", "ko-KR",
+            "en-US", "zh-CN", "fr-FR", "ja-JP", "ru-RU", "es", "ko-KR", "de-DE",
         ])
         #expect(LioTranslationLanguage.allCases.map(\.bcp47) == [
-            "en", "zh-Hans", "fr-FR", "ja-JP", "ru-RU", "es", "ko-KR",
+            "en", "zh-Hans", "fr-FR", "ja-JP", "ru-RU", "es", "ko-KR", "de-DE",
         ])
         #expect(LioTranslationLanguage.allCases.map(\.wireCode) == [
-            "en", "zh", "fr", "ja", "ru", "es", "ko",
+            "en", "zh", "fr", "ja", "ru", "es", "ko", "de",
         ])
         #expect(LioTranslationLanguage.allCases.map(\.visionRecognitionLanguage) == [
-            "en-US", "zh-Hans", "fr-FR", "ja-JP", "ru-RU", "es-ES", "ko-KR",
+            "en-US", "zh-Hans", "fr-FR", "ja-JP", "ru-RU", "es-ES", "ko-KR", "de-DE",
         ])
         for lang in LioLanguage.allCases {
             let translationLang = LioTranslationLanguage(appLanguage: lang)
@@ -39,33 +39,34 @@ struct LioTranslationVoiceI18nTests {
     }
 
     @Test func enabledCasesRespectI18nPolicyGateAndExcludeUnsupportedLanguages() {
-        #expect(LioTranslationLanguage.enabledCases() == [.english, .chinese])
-        #expect(LioTranslationLanguage.enabledCases(for: .defaultPolicy) == [.english, .chinese])
+        #expect(LioTranslationLanguage.enabledCases() == LioTranslationLanguage.allCases)
+        #expect(LioTranslationLanguage.enabledCases(for: .defaultPolicy) == LioTranslationLanguage.allCases)
 
         let gateOffWithAll = LioI18nPolicy(sevenLanguageEnabled: false, enabledLanguages: Set(LioLanguage.allCases))
         #expect(LioTranslationLanguage.enabledCases(for: gateOffWithAll) == [.english, .chinese])
         for lang in LioLanguage.allCases {
-            #expect(LioTranslationLanguage.defaultPair(for: lang, policy: .defaultPolicy) == (.english, .chinese))
+            #expect(LioTranslationLanguage.defaultPair(for: lang, policy: gateOffWithAll) == (.english, .chinese))
         }
 
-        let allSevenPolicy = LioI18nPolicy(sevenLanguageEnabled: true, enabledLanguages: Set(LioLanguage.allCases))
-        let allSeven = LioTranslationLanguage.enabledCases(for: allSevenPolicy)
-        #expect(allSeven == LioTranslationLanguage.allCases)
-        #expect(allSeven.count == 7)
-        #expect(!allSeven.map(\.bcp47).contains("zh-Hant"))
-        #expect(!allSeven.map(\.bcp47).contains("ar"))
-        #expect(!allSeven.map(\.rawValue).contains("zh-Hant"))
-        #expect(!allSeven.map(\.rawValue).contains("ar"))
-        #expect(!allSeven.map(\.wireCode).contains("zh-Hant"))
-        #expect(!allSeven.map(\.wireCode).contains("ar"))
+        let allEightPolicy = LioI18nPolicy(sevenLanguageEnabled: true, enabledLanguages: Set(LioLanguage.allCases))
+        let allEight = LioTranslationLanguage.enabledCases(for: allEightPolicy)
+        #expect(allEight == LioTranslationLanguage.allCases)
+        #expect(allEight.count == 8)
+        #expect(!allEight.map(\.bcp47).contains("zh-Hant"))
+        #expect(!allEight.map(\.bcp47).contains("ar"))
+        #expect(!allEight.map(\.rawValue).contains("zh-Hant"))
+        #expect(!allEight.map(\.rawValue).contains("ar"))
+        #expect(!allEight.map(\.wireCode).contains("zh-Hant"))
+        #expect(!allEight.map(\.wireCode).contains("ar"))
         for lang in LioLanguage.allCases {
             let expectedSource: LioTranslationLanguage = lang == .chinese ? .english : LioTranslationLanguage(appLanguage: lang)
-            #expect(LioTranslationLanguage.defaultPair(for: lang, policy: allSevenPolicy) == (expectedSource, .chinese))
+            #expect(LioTranslationLanguage.defaultPair(for: lang, policy: allEightPolicy) == (expectedSource, .chinese))
         }
 
-        let pilotPolicy = LioI18nPolicy(sevenLanguageEnabled: true, enabledLanguageList: "ja, ko, zh-Hant, ar")
-        #expect(LioTranslationLanguage.enabledCases(for: pilotPolicy) == [.english, .chinese, .japanese, .korean])
+        let pilotPolicy = LioI18nPolicy(sevenLanguageEnabled: true, enabledLanguageList: "ja, ko, de, zh-Hant, ar")
+        #expect(LioTranslationLanguage.enabledCases(for: pilotPolicy) == [.english, .chinese, .japanese, .korean, .german])
         #expect(LioTranslationLanguage.defaultPair(for: .japanese, policy: pilotPolicy) == (.japanese, .chinese))
+        #expect(LioTranslationLanguage.defaultPair(for: .german, policy: pilotPolicy) == (.german, .chinese))
         #expect(LioTranslationLanguage.defaultPair(for: .french, policy: pilotPolicy) == (.english, .chinese))
     }
 
@@ -95,13 +96,14 @@ struct LioTranslationVoiceI18nTests {
             ("ru", .russian), ("ru-RU", .russian),
             ("es", .spanish), ("es-419", .spanish), ("es-ES", .spanish),
             ("ko", .korean), ("ko-KR", .korean),
+            ("de", .german), ("de-DE", .german),
         ]
         for (raw, expected) in aliasCases {
             let decoded = try JSONDecoder().decode(LioTranslationLanguage.self, from: Data("\"\(raw)\"".utf8))
             #expect(decoded == expected, "\(raw)")
         }
 
-        for unsupported in ["ar", "ar-SA", "de", "zh-Hant", "zh-TW", "xx"] {
+        for unsupported in ["ar", "ar-SA", "pt-BR", "zh-Hant", "zh-TW", "xx"] {
             #expect(throws: DecodingError.self) {
                 try JSONDecoder().decode(LioTranslationLanguage.self, from: Data("\"\(unsupported)\"".utf8))
             }

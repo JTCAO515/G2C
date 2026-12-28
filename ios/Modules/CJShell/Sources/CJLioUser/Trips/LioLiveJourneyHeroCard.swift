@@ -78,7 +78,17 @@ struct LioLiveJourneyHeroModel: Equatable, Sendable {
         let resolvedCity = cityName?
             .trimmingCharacters(in: .whitespacesAndNewlines)
             .nilIfEmpty
-            ?? language.text("Your China trip", "中国之行")
+            ?? LioTripLocaleCopy.pick(
+                language,
+                en: "Your China trip",
+                zh: "中国之行",
+                fr: "Votre voyage en Chine",
+                ja: "中国旅行",
+                ru: "Поездка в Китай",
+                es: "Tu viaje a China",
+                ko: "중국 여행",
+                de: "Deine Chinareise"
+            )
 
         let ringProgress: Double
         let ringCenterValue: String
@@ -92,27 +102,100 @@ struct LioLiveJourneyHeroModel: Equatable, Sendable {
             case .upcoming:
                 ringProgress = 1.0
                 ringCenterValue = "\(maxDays)"
-                ringCaption = language.text("days limit", "最长可停")
+                ringCaption = LioTripLocaleCopy.pick(
+                    language,
+                    en: "days limit",
+                    zh: "最长可停",
+                    fr: "jours max",
+                    ja: "最大日数",
+                    ru: "лимит дн.",
+                    es: "días máx.",
+                    ko: "최대 체류",
+                    de: "Tage max."
+                )
             case .overdue:
                 ringProgress = 0.0
                 ringCenterValue = "\(abs(stayCountdown.remainingDays))"
-                ringCaption = language.text("days over", "已超期天")
+                ringCaption = LioTripLocaleCopy.pick(
+                    language,
+                    en: "days over",
+                    zh: "已超期天",
+                    fr: "j. dépassés",
+                    ja: "超過日数",
+                    ru: "просроч. дн.",
+                    es: "días extra",
+                    ko: "초과 일수",
+                    de: "Tage über"
+                )
             case .comfortable, .warning, .critical:
                 let clampedRemaining = max(0, stayCountdown.remainingDays)
                 ringProgress = min(max(Double(clampedRemaining) / Double(maxDays), 0), 1)
                 ringCenterValue = "\(clampedRemaining)"
-                ringCaption = language.text("days left", "剩余天数")
+                ringCaption = LioTripLocaleCopy.pick(
+                    language,
+                    en: "days left",
+                    zh: "剩余天数",
+                    fr: "j. restants",
+                    ja: "残り日数",
+                    ru: "осталось дн.",
+                    es: "días rest.",
+                    ko: "남은 일수",
+                    de: "Tage übrig"
+                )
             }
             staySummaryLine = stayCountdown.headline(language)
             stayPolicyTag = switch stayCountdown.policy {
-            case .transit240h: language.text("240h Transit", "240h 过境")
-            case .visaFree30: language.text("30d Visa-free", "30天免签")
-            case .visaFree15: language.text("15d Visa-free", "15天免签")
+            case .transit240h:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "240h Transit",
+                    zh: "240h 过境",
+                    fr: "Transit 240h",
+                    ja: "240時間トランジット",
+                    ru: "Транзит 240 ч",
+                    es: "Tránsito 240 h",
+                    ko: "240시간 경유",
+                    de: "240h Transit"
+                )
+            case .visaFree30:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "30d Visa-free",
+                    zh: "30天免签",
+                    fr: "30 j sans visa",
+                    ja: "30日ビザ免除",
+                    ru: "30 дн. без визы",
+                    es: "30 d sin visa",
+                    ko: "30일 무비자",
+                    de: "30 T. visumfrei"
+                )
+            case .visaFree15:
+                LioTripLocaleCopy.pick(
+                    language,
+                    en: "15d Visa-free",
+                    zh: "15天免签",
+                    fr: "15 j sans visa",
+                    ja: "15日ビザ免除",
+                    ru: "15 дн. без визы",
+                    es: "15 d sin visa",
+                    ko: "15일 무비자",
+                    de: "15 T. visumfrei"
+                )
             }
         } else {
             ringProgress = 0
             ringCenterValue = "—"
-            ringCaption = language.text("Stay timer", "停留计时")
+            ringCaption = LioTripLocaleCopy.pick(
+                language,
+                en: "Stay timer",
+                zh: "停留计时",
+                fr: "Séjour",
+                ja: "滞在タイマー",
+                ru: "Срок визы",
+                es: "Estancia",
+                ko: "체류 타이머",
+                de: "Aufenthalt"
+            )
             staySummaryLine = nil
             stayPolicyTag = nil
         }
@@ -167,17 +250,57 @@ struct LioLiveJourneyHeroModel: Equatable, Sendable {
         if let minutesAway {
             let clamped = max(0, minutesAway)
             if clamped == 0 {
-                return language.text("Now", "就是现在")
+                return LioTripLocaleCopy.pick(
+                    language,
+                    en: "Now",
+                    zh: "就是现在",
+                    fr: "Maintenant",
+                    ja: "今すぐ",
+                    ru: "Сейчас",
+                    es: "Ahora",
+                    ko: "지금 바로",
+                    de: "Jetzt"
+                )
             }
             if clamped < 60 {
-                return language.text("In \(clamped) min", "\(clamped) 分钟后")
+                return LioTripLocaleCopy.pick(
+                    language,
+                    en: "In \(clamped) min",
+                    zh: "\(clamped) 分钟后",
+                    fr: "Dans \(clamped) min",
+                    ja: "\(clamped)分後",
+                    ru: "Через \(clamped) мин",
+                    es: "En \(clamped) min",
+                    ko: "\(clamped)분 후",
+                    de: "In \(clamped) Min."
+                )
             }
             let hours = clamped / 60
             let mins = clamped % 60
             if mins == 0 {
-                return language.text("In \(hours)h", "\(hours) 小时后")
+                return LioTripLocaleCopy.pick(
+                    language,
+                    en: "In \(hours)h",
+                    zh: "\(hours) 小时后",
+                    fr: "Dans \(hours) h",
+                    ja: "\(hours)時間後",
+                    ru: "Через \(hours) ч",
+                    es: "En \(hours) h",
+                    ko: "\(hours)시간 후",
+                    de: "In \(hours) Std."
+                )
             }
-            return language.text("In \(hours)h \(mins)m", "\(hours) 小时 \(mins) 分后")
+            return LioTripLocaleCopy.pick(
+                language,
+                en: "In \(hours)h \(mins)m",
+                zh: "\(hours) 小时 \(mins) 分后",
+                fr: "Dans \(hours) h \(mins)",
+                ja: "\(hours)時間\(mins)分後",
+                ru: "Через \(hours) ч \(mins) мин",
+                es: "En \(hours) h \(mins) min",
+                ko: "\(hours)시간 \(mins)분 후",
+                de: "In \(hours) Std. \(mins) Min."
+            )
         }
         if let time = time?.trimmingCharacters(in: .whitespacesAndNewlines), !time.isEmpty {
             return time
@@ -350,7 +473,17 @@ struct LioLiveJourneyHeroCard: View {
                     .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(language.text("Next stop", "下一站"))
+                    Text(LioTripLocaleCopy.pick(
+                        language,
+                        en: "Next stop",
+                        zh: "下一站",
+                        fr: "Prochaine étape",
+                        ja: "次のスポット",
+                        ru: "Следующая точка",
+                        es: "Siguiente parada",
+                        ko: "다음 장소",
+                        de: "Nächster Stopp"
+                    ))
                         .font(.caption.weight(.medium))
                         .foregroundStyle(LioTheme.inkSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -387,7 +520,17 @@ struct LioLiveJourneyHeroCard: View {
         layout {
             if let onShowDriver {
                 Button(action: onShowDriver) {
-                    Label(language.text("Show driver", "给司机看"), systemImage: "person.text.rectangle")
+                    Label(LioTripLocaleCopy.pick(
+                        language,
+                        en: "Show driver",
+                        zh: "给司机看",
+                        fr: "Montrer au chauffeur",
+                        ja: "運転手に見せる",
+                        ru: "Показать водителю",
+                        es: "Mostrar al conductor",
+                        ko: "기사님께 보여주기",
+                        de: "Dem Fahrer zeigen"
+                    ), systemImage: "person.text.rectangle")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(LioLiveJourneyHeroPalette.color(LioLiveJourneyHeroPalette.primaryInkHex(for: colorScheme)))
                         .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
@@ -406,7 +549,17 @@ struct LioLiveJourneyHeroCard: View {
 
             if let onNavigate {
                 Button(action: onNavigate) {
-                    Label(language.text("Navigate", "导航"), systemImage: "location.fill")
+                    Label(LioTripLocaleCopy.pick(
+                        language,
+                        en: "Navigate",
+                        zh: "导航",
+                        fr: "Itinéraire",
+                        ja: "ナビ",
+                        ru: "Маршрут",
+                        es: "Navegar",
+                        ko: "길찾기",
+                        de: "Navigieren"
+                    ), systemImage: "location.fill")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(LioLiveJourneyHeroPalette.color(LioLiveJourneyHeroPalette.secondaryInkHex(for: colorScheme)))
                         .lineLimit(typeSize.isAccessibilitySize ? nil : 1)

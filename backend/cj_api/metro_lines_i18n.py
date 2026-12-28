@@ -15,7 +15,7 @@ from cj_api.i18n_locales import FALLBACK_LOCALE, SUPPORTED_LOCALES, normalize_lo
 from cj_strict_json import reject_duplicates
 
 SCHEMA_VERSION = 'g2c-metro-lines-i18n.1'
-SIDECAR_LANGS = ('fr', 'ja', 'ru', 'es', 'ko')
+SIDECAR_LANGS = ('fr', 'ja', 'ru', 'es', 'ko', 'de')
 REVIEW_STATUSES = frozenset({'ai_draft', 'spot_checked', 'native_reviewed'})
 MAX_BYTES = 80_000
 MAX_TEXT_LEN = 240

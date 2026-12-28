@@ -26,20 +26,77 @@ public enum LioSignInChannel: String, CaseIterable, Identifiable, Sendable {
     /// Titles follow Apple's and Google's own button wording.
     func title(_ language: LioLanguage) -> String {
         switch self {
-        case .apple: language.text("Sign in with Apple", "通过 Apple 登录")
-        case .google: language.text("Sign in with Google", "使用 Google 账号登录")
-        case .email: language.text("Sign in with email", "使用邮箱登录")
+        case .apple:
+            language.pick(
+                en: "Sign in with Apple",
+                zh: "通过 Apple 登录",
+                fr: "Se connecter avec Apple",
+                ja: "Apple でサインイン",
+                ru: "Войти с Apple",
+                es: "Iniciar sesión con Apple",
+                ko: "Apple로 로그인",
+                de: "Mit Apple anmelden"
+            )
+        case .google:
+            language.pick(
+                en: "Sign in with Google",
+                zh: "使用 Google 账号登录",
+                fr: "Se connecter avec Google",
+                ja: "Google でサインイン",
+                ru: "Войти через Google",
+                es: "Iniciar sesión con Google",
+                ko: "Google로 로그인",
+                de: "Mit Google anmelden"
+            )
+        case .email:
+            language.pick(
+                en: "Sign in with email",
+                zh: "使用邮箱登录",
+                fr: "Se connecter par e-mail",
+                ja: "メールでサインイン",
+                ru: "Войти по эл. почте",
+                es: "Iniciar sesión con correo",
+                ko: "이메일로 로그인",
+                de: "Mit E-Mail anmelden"
+            )
         }
     }
 
     func comingSoon(_ language: LioLanguage) -> String {
         switch self {
-        case .apple: language.text("Sign in with Apple is coming soon. For now, please use your internal test invitation code.",
-                                   "Apple 登录即将开放，请先使用内部测试邀请码。")
-        case .google: language.text("Sign in with Google is coming soon. For now, please use your internal test invitation code.",
-                                    "Google 登录即将开放，请先使用内部测试邀请码。")
-        case .email: language.text("Email sign-in is coming soon. For now, please use your internal test invitation code.",
-                                   "邮箱登录即将开放，请先使用内部测试邀请码。")
+        case .apple:
+            language.pick(
+                en: "Sign in with Apple is coming soon. For now, please use your internal test invitation code.",
+                zh: "Apple 登录即将开放，请先使用内部测试邀请码。",
+                fr: "La connexion avec Apple arrive bientôt. Pour l’instant, utilisez votre code d’invitation de test interne.",
+                ja: "Apple でのサインインは近日公開です。現在は内部テスト用の招待コードをご利用ください。",
+                ru: "Вход через Apple скоро появится. Пока используйте код приглашения для внутреннего теста.",
+                es: "El inicio de sesión con Apple llegará pronto. Por ahora, usa tu código de invitación de prueba interna.",
+                ko: "Apple 로그인은 곧 지원됩니다. 지금은 내부 테스트 초대 코드를 사용해 주세요.",
+                de: "Die Anmeldung mit Apple kommt bald. Nutze vorerst deinen internen Test-Einladungscode."
+            )
+        case .google:
+            language.pick(
+                en: "Sign in with Google is coming soon. For now, please use your internal test invitation code.",
+                zh: "Google 登录即将开放，请先使用内部测试邀请码。",
+                fr: "La connexion avec Google arrive bientôt. Pour l’instant, utilisez votre code d’invitation de test interne.",
+                ja: "Google でのサインインは近日公開です。現在は内部テスト用の招待コードをご利用ください。",
+                ru: "Вход через Google скоро появится. Пока используйте код приглашения для внутреннего теста.",
+                es: "El inicio de sesión con Google llegará pronto. Por ahora, usa tu código de invitación de prueba interna.",
+                ko: "Google 로그인은 곧 지원됩니다. 지금은 내부 테스트 초대 코드를 사용해 주세요.",
+                de: "Die Anmeldung mit Google kommt bald. Nutze vorerst deinen internen Test-Einladungscode."
+            )
+        case .email:
+            language.pick(
+                en: "Email sign-in is coming soon. For now, please use your internal test invitation code.",
+                zh: "邮箱登录即将开放，请先使用内部测试邀请码。",
+                fr: "La connexion par e-mail arrive bientôt. Pour l’instant, utilisez votre code d’invitation de test interne.",
+                ja: "メールでのサインインは近日公開です。現在は内部テスト用の招待コードをご利用ください。",
+                ru: "Вход по эл. почте скоро появится. Пока используйте код приглашения для внутреннего теста.",
+                es: "El inicio de sesión por correo llegará pronto. Por ahora, usa tu código de invitación de prueba interna.",
+                ko: "이메일 로그인은 곧 지원됩니다. 지금은 내부 테스트 초대 코드를 사용해 주세요.",
+                de: "Die Anmeldung per E-Mail kommt bald. Nutze vorerst deinen internen Test-Einladungscode."
+            )
         }
     }
 }
@@ -52,7 +109,18 @@ enum LioSignInChannelLayout {
 
 /// #1934: the spoken name of the sign-in pages' back button, in the App language (not the device language).
 enum LioSignInBack {
-    static func label(_ language: LioLanguage) -> String { language.text("Back", "返回") }
+    static func label(_ language: LioLanguage) -> String {
+        language.pick(
+            en: "Back",
+            zh: "返回",
+            fr: "Retour",
+            ja: "戻る",
+            ru: "Назад",
+            es: "Atrás",
+            ko: "뒤로",
+            de: "Zurück"
+        )
+    }
 }
 
 /// Colours of the sign-in screen as numbers, so a host test can check contrast in both appearances. Apple's and
@@ -314,7 +382,7 @@ struct LioSignInChannelButton: View {
     }
 
     /// "Coming soon" only while the channels are placeholders; a working channel needs no hint (#1883).
-    private var hint: String { placeholder ? language.text("Coming soon", "即将开放") : "" }
+    private var hint: String { placeholder ? LioSignInACopy.comingSoonTitle(language) : "" }
 
     /// Google: Roboto Medium (its branding), scaled with Dynamic Type like the others. Everyone else: the system font.
     private var titleFont: Font {
@@ -428,12 +496,12 @@ struct LioSignInWelcome<Settings: View>: View {
         }
         .background(LioSignInBackdrop())
         .toolbar(.hidden, for: .navigationBar)
-        .alert(language.text("Coming soon", "即将开放"),
+        .alert(LioSignInACopy.comingSoonTitle(language),
                isPresented: Binding(get: { comingSoon != nil }, set: { if !$0 { comingSoon = nil } }),
                presenting: comingSoon) { _ in
-            Button(language.text("Use invitation code", "使用邀请码")) { onInvite() }
+            Button(LioSignInACopy.useInviteCode(language)) { onInvite() }
                 .accessibilityIdentifier("lio.signin.soon.invite")
-            Button(language.text("OK", "好"), role: .cancel) {}
+            Button(LioSignInACopy.ok(language), role: .cancel) {}
         } message: { channel in
             Text(channel.comingSoon(language))
         }
@@ -452,16 +520,26 @@ struct LioSignInWelcome<Settings: View>: View {
                     if LioAppStoreReleaseFeature.showsBetaChrome() { betaTag }
                 }
             }
-            Text(language.text("Your local helper in China", "你在中国的本地助手"))
+            Text(LioSignInACopy.tagline(language))
                 .font(.system(.largeTitle, design: .default, weight: .bold))
                 .foregroundStyle(LioSignInPalette.ink)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("lio.signin.heading")
-            LioSignInCenteredText(text: language.text("Plans, transport, translation and everyday errands — just ask Lio.",
-                                                      "行程、交通、翻译和日常小事，随时问 Lio。"),
-                                  color: LioSignInPalette.inkSecondary)
+            LioSignInCenteredText(
+                text: language.pick(
+                    en: "Plans, transport, translation and everyday errands — just ask Lio.",
+                    zh: "行程、交通、翻译和日常小事，随时问 Lio。",
+                    fr: "Itinéraires, transports, traduction et petits tracas du quotidien : demandez simplement à Lio.",
+                    ja: "旅程、移動、翻訳、日々のちょっとした用事まで、いつでも Lio に聞いてください。",
+                    ru: "Маршруты, транспорт, перевод и повседневные мелочи — просто спросите Lio.",
+                    es: "Planes, transporte, traducción y gestiones del día a día: solo pregúntale a Lio.",
+                    ko: "일정, 교통, 번역, 일상 속 소소한 일까지 언제든 Lio에게 물어보세요.",
+                    de: "Pläne, Nahverkehr, Übersetzung und Alltagserledigungen – frag einfach Lio."
+                ),
+                color: LioSignInPalette.inkSecondary
+            )
         }
     }
 
@@ -493,7 +571,18 @@ struct LioSignInWelcome<Settings: View>: View {
             if LioAppStoreReleaseFeature.showsBetaChrome() {
                 HStack(spacing: LioTheme.Spacing.sm) {
                     rule
-                    Text(language.text("or", "或")).font(.footnote).foregroundStyle(LioSignInPalette.inkSecondary)
+                    Text(
+                        language.pick(
+                            en: "or",
+                            zh: "或",
+                            fr: "ou",
+                            ja: "または",
+                            ru: "или",
+                            es: "o",
+                            ko: "또는",
+                            de: "oder"
+                        )
+                    ).font(.footnote).foregroundStyle(LioSignInPalette.inkSecondary)
                     rule
                 }
                 .padding(.vertical, LioTheme.Spacing.xxs)
@@ -501,7 +590,18 @@ struct LioSignInWelcome<Settings: View>: View {
                 Button(action: onInvite) {
                     HStack(spacing: LioTheme.Spacing.xs) {
                         Image(systemName: "ticket").accessibilityHidden(true)
-                        Text(language.text("Use an internal test invitation code", "使用内部测试邀请码"))
+                        Text(
+                            language.pick(
+                                en: "Use an internal test invitation code",
+                                zh: "使用内部测试邀请码",
+                                fr: "Utiliser un code d’invitation de test interne",
+                                ja: "内部テスト用の招待コードを使う",
+                                ru: "Использовать код приглашения для теста",
+                                es: "Usar un código de invitación de prueba interna",
+                                ko: "내부 테스트 초대 코드 사용하기",
+                                de: "Internen Test-Einladungscode verwenden"
+                            )
+                        )
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)
                         Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).accessibilityHidden(true)
@@ -589,7 +689,7 @@ struct LioInternalTestPage<Settings: View>: View {
         .scrollDismissesKeyboard(.interactively)
         .scrollBounceBehavior(.basedOnSize)
         .background(LioSignInBackdrop(quiet: true))
-        .navigationTitle(language.text("Internal testing", "内部测试"))
+        .navigationTitle(internalTestingTitle)
         .navigationBarTitleDisplayMode(.inline)
         // A chevron-only back button whose spoken name follows the App language (#1934); the system one follows
         // the device language.
@@ -601,7 +701,7 @@ struct LioInternalTestPage<Settings: View>: View {
         .toolbarColorScheme(colorScheme, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                RunReadableText(text: language.text("Internal testing", "内部测试"), style: .headline,
+                RunReadableText(text: internalTestingTitle, style: .headline,
                                 color: LioSignInPalette.ink)
                     .fixedSize()
                     .accessibilityAddTraits(.isHeader)
@@ -609,11 +709,37 @@ struct LioInternalTestPage<Settings: View>: View {
             }
             if enteringCode.wrappedValue {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button(language.text("Done", "完成")) { enteringCode.wrappedValue = false }
+                    Button(LioSignInACopy.done(language)) { enteringCode.wrappedValue = false }
                         .accessibilityIdentifier("lio.invite.keyboard-done")
                 }
             }
         }
+    }
+
+    private var internalTestingTitle: String {
+        language.pick(
+            en: "Internal testing",
+            zh: "内部测试",
+            fr: "Test interne",
+            ja: "内部テスト",
+            ru: "Внутренний тест",
+            es: "Prueba interna",
+            ko: "내부 테스트",
+            de: "Interner Test"
+        )
+    }
+
+    private var enterInviteCodeTitle: String {
+        language.pick(
+            en: "Enter your invitation code",
+            zh: "输入邀请码",
+            fr: "Saisissez votre code d’invitation",
+            ja: "招待コードを入力",
+            ru: "Введите код приглашения",
+            es: "Introduce tu código de invitación",
+            ko: "초대 코드를 입력하세요",
+            de: "Gib deinen Einladungscode ein"
+        )
     }
 
     private var header: some View {
@@ -621,31 +747,76 @@ struct LioInternalTestPage<Settings: View>: View {
             HStack(spacing: LioTheme.Spacing.xs) {
                 Image(systemName: "sparkles").font(.caption.weight(.bold)).foregroundStyle(LioTheme.vermilion)
                     .accessibilityHidden(true)
-                RunReadableText(text: language.text("Invite only", "仅限受邀测试者"), style: .subheadlineSemibold,
-                                color: LioSignInPalette.ink)
+                RunReadableText(
+                    text: language.pick(
+                        en: "Invite only",
+                        zh: "仅限受邀测试者",
+                        fr: "Sur invitation uniquement",
+                        ja: "招待制",
+                        ru: "Только по приглашению",
+                        es: "Solo con invitación",
+                        ko: "초대 전용",
+                        de: "Nur auf Einladung"
+                    ),
+                    style: .subheadlineSemibold,
+                    color: LioSignInPalette.ink
+                )
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, LioTheme.Spacing.sm).padding(.vertical, LioTheme.Spacing.xxs)
             .background(LioSignInPalette.field, in: Capsule())
             .overlay { Capsule().stroke(LioSignInPalette.line, lineWidth: LioTheme.outlineWidth).accessibilityHidden(true) }
             // #2685: the page title in the display face, like the other Lio pages.
-            Text(language.text("Enter your invitation code", "输入邀请码"))
+            Text(enterInviteCodeTitle)
                 .lioTypeface(language == .chinese ? .hanziTitle : .displayEN,
-                             text: language.text("Enter your invitation code", "输入邀请码"))
+                             text: enterInviteCodeTitle)
                 .foregroundStyle(LioSignInPalette.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            RunReadableText(text: language.text("Use the code the Go2China team sent you to start chatting with Lio.",
-                                                "输入 Go2China 团队发给你的邀请码，开始和 Lio 聊你的旅行。"),
-                            color: LioSignInPalette.inkSecondary)
+            RunReadableText(
+                text: language.pick(
+                    en: "Use the code the Go2China team sent you to start chatting with Lio.",
+                    zh: "输入 Go2China 团队发给你的邀请码，开始和 Lio 聊你的旅行。",
+                    fr: "Utilisez le code envoyé par l’équipe Go2China pour commencer à discuter avec Lio.",
+                    ja: "Go2China チームから届いたコードを入力して、Lio とのチャットを始めましょう。",
+                    ru: "Введите код от команды Go2China, чтобы начать общаться с Lio.",
+                    es: "Usa el código que te envió el equipo de Go2China para empezar a hablar con Lio.",
+                    ko: "Go2China 팀이 보낸 코드를 입력하고 Lio와 대화를 시작해 보세요.",
+                    de: "Gib den Code vom Go2China-Team ein, um mit Lio zu chatten."
+                ),
+                color: LioSignInPalette.inkSecondary
+            )
         }
     }
 
     private var field: some View {
         HStack(spacing: LioTheme.Spacing.sm) {
             Image(systemName: "key.fill").foregroundStyle(LioSignInPalette.inkSecondary).accessibilityHidden(true)
-            SecureField(language.text("Invitation code", "邀请码"), text: $code,
-                        prompt: Text(language.text("Code", "邀请码")).foregroundColor(LioSignInPalette.inkSecondary))
+            SecureField(
+                language.pick(
+                    en: "Invitation code",
+                    zh: "邀请码",
+                    fr: "Code d’invitation",
+                    ja: "招待コード",
+                    ru: "Код приглашения",
+                    es: "Código de invitación",
+                    ko: "초대 코드",
+                    de: "Einladungscode"
+                ),
+                text: $code,
+                prompt: Text(
+                    language.pick(
+                        en: "Code",
+                        zh: "邀请码",
+                        fr: "Code",
+                        ja: "コード",
+                        ru: "Код",
+                        es: "Código",
+                        ko: "코드",
+                        de: "Code"
+                    )
+                ).foregroundColor(LioSignInPalette.inkSecondary)
+            )
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .keyboardType(.asciiCapable)
@@ -675,7 +846,18 @@ struct LioInternalTestPage<Settings: View>: View {
         Button(action: onContinue) {
             HStack(spacing: LioTheme.Spacing.xs) {
                 if isBusy { ProgressView().tint(LioTheme.onVermilion).accessibilityHidden(true) }
-                Text(language.text("Continue", "继续"))
+                Text(
+                    language.pick(
+                        en: "Continue",
+                        zh: "继续",
+                        fr: "Continuer",
+                        ja: "続ける",
+                        ru: "Продолжить",
+                        es: "Continuar",
+                        ko: "계속",
+                        de: "Weiter"
+                    )
+                )
                     .font(.body.weight(.semibold))
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
@@ -694,7 +876,18 @@ struct LioInternalTestPage<Settings: View>: View {
     private var restore: some View {
         Button(action: onRestore) {
             // #2685: an outlined capsule under the primary button, so it reads as a button and not as plain text.
-            Text(language.text("Continue with your account", "继续使用账号"))
+            Text(
+                language.pick(
+                    en: "Continue with your account",
+                    zh: "继续使用账号",
+                    fr: "Continuer avec votre compte",
+                    ja: "アカウントで続ける",
+                    ru: "Продолжить с аккаунтом",
+                    es: "Continuar con tu cuenta",
+                    ko: "내 계정으로 계속",
+                    de: "Mit deinem Konto fortfahren"
+                )
+            )
                 .font(.body.weight(.semibold))
                 .foregroundStyle(isBusy ? LioSignInPalette.inkSecondary : LioSignInPalette.ink)
                 .multilineTextAlignment(.center)

@@ -94,7 +94,16 @@ struct LioRoadbookLibraryView: View {
     var body: some View {
         Group {
             if store?.isCurrent() == false {
-                Text(language.text("Roadbooks unavailable for this session.", "当前会话无法查看路书。"))
+                Text(language.pick(
+                    en: "Roadbooks unavailable for this session.",
+                    zh: "当前会话无法查看路书。",
+                    fr: "Carnets indisponibles pour cette session.",
+                    ja: "このセッションではロードブックを表示できません。",
+                    ru: "Маршрутные книги недоступны в этой сессии.",
+                    es: "Las guías no están disponibles en esta sesión.",
+                    ko: "이 세션에서는 로드북을 볼 수 없습니다.",
+                    de: "Reisehandbücher sind in dieser Sitzung nicht verfügbar."
+                ))
             } else {
                 content
             }
@@ -115,8 +124,16 @@ struct LioRoadbookLibraryView: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                    Text(language.text("Only marked roadbooks are saved on this phone. Exporting a PDF doesn’t save an offline copy in the app.",
-                                       "带有离线保存标记的路书已存到本机。导出 PDF 不会在 App 内保存离线路书。"))
+                    Text(language.pick(
+                        en: "Only marked roadbooks are saved on this phone. Exporting a PDF doesn’t save an offline copy in the app.",
+                        zh: "带有离线保存标记的路书已存到本机。导出 PDF 不会在 App 内保存离线路书。",
+                        fr: "Seuls les carnets marqués sont enregistrés sur ce téléphone. Exporter un PDF n’enregistre pas de copie hors ligne dans l’app.",
+                        ja: "マーク付きのロードブックのみ端末に保存されます。PDF の書き出しではアプリ内にオフライン版は保存されません。",
+                        ru: "На телефоне сохраняются только отмеченные маршруты. Экспорт PDF не сохраняет офлайн-копию в приложении.",
+                        es: "Solo las guías marcadas se guardan en este teléfono. Exportar un PDF no guarda una copia sin conexión en la app.",
+                        ko: "표시된 로드북만 이 기기에 저장됩니다. PDF 내보내기만으로는 앱에 오프라인 사본이 저장되지 않습니다.",
+                        de: "Nur markierte Reisehandbücher sind auf diesem iPhone gespeichert. Der PDF-Export speichert keine Offline-Kopie in der App."
+                    ))
                     Text(LioRoadbookOfflineCopy.coldLaunchBoundary(language))
                         .font(.footnote)
                         .accessibilityIdentifier("lio.roadbook.library.cold-launch-boundary")
@@ -127,17 +144,43 @@ struct LioRoadbookLibraryView: View {
                     NavigationLink {
                         LioRoadbookView(roadbook: copy, language: language, store: store, archiveOnly: true)
                     } label: {
-                        Label(language.text("View earlier offline copy", "查看旧离线副本") + " · " + copy.coverTitle(language),
+                        Label(language.pick(
+                            en: "View earlier offline copy",
+                            zh: "查看旧离线副本",
+                            fr: "Voir l’ancienne copie hors ligne",
+                            ja: "以前のオフラインコピーを見る",
+                            ru: "Открыть прежнюю офлайн-копию",
+                            es: "Ver copia sin conexión anterior",
+                            ko: "이전 오프라인 사본 보기",
+                            de: "Frühere Offline-Kopie ansehen"
+                        ) + " · " + copy.coverTitle(language),
                               systemImage: "clock.arrow.circlepath")
                     }
                     .accessibilityIdentifier("lio.roadbook.withdrawn.\(copy.id)")
                 }
                 if readFailed {
-                    Label(language.text("Some offline copies couldn’t be read.", "部分本机路书暂时打不开。"),
+                    Label(language.pick(
+                        en: "Some offline copies couldn’t be read.",
+                        zh: "部分本机路书暂时打不开。",
+                        fr: "Certaines copies hors ligne n’ont pas pu être ouvertes.",
+                        ja: "一部のオフラインコピーを開けませんでした。",
+                        ru: "Некоторые офлайн-копии не удалось открыть.",
+                        es: "No se pudieron abrir algunas copias sin conexión.",
+                        ko: "일부 오프라인 사본을 열 수 없습니다.",
+                        de: "Einige Offline-Kopien konnten nicht geöffnet werden."
+                    ),
                           systemImage: "exclamationmark.triangle")
                 } else if books.isEmpty {
-                    Text(language.text("No roadbooks yet. Ask Lio to plan a trip in Chat, then make a roadbook from it.",
-                                       "还没有路书。先在聊天里让 Lio 规划行程，再生成路书。"))
+                    Text(language.pick(
+                        en: "No roadbooks yet. Ask Lio to plan a trip in Chat, then make a roadbook from it.",
+                        zh: "还没有路书。先在聊天里让 Lio 规划行程，再生成路书。",
+                        fr: "Aucun carnet pour l’instant. Demandez à Lio de planifier un voyage dans le chat, puis créez un carnet.",
+                        ja: "ロードブックはまだありません。チャットで Lio に旅行プランを作成してもらってからロードブックを作りましょう。",
+                        ru: "Маршрутных книг пока нет. Попросите Lio составить поездку в чате, а затем создайте путеводитель.",
+                        es: "Todavía no hay guías. Pídele a Lio que planifique un viaje en el chat y crea una guía a partir de él.",
+                        ko: "아직 로드북이 없습니다. 채팅에서 Lio에게 여행 일정을 계획해 달라고 요청한 뒤 로드북을 만들어 보세요.",
+                        de: "Noch keine Reisehandbücher. Lass Lio im Chat eine Reise planen und erstelle daraus ein Reisehandbuch."
+                    ))
                         .padding(LioTheme.Spacing.md)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
@@ -251,7 +294,16 @@ private struct LioRoadbookCard: View {
                 .foregroundStyle(LioTheme.inkSecondary)
                 .lineLimit(2)
             if kept {
-                Label(language.text("On this phone", "已离线保存"), systemImage: "checkmark.circle.fill")
+                Label(language.pick(
+                    en: "On this phone",
+                    zh: "已离线保存",
+                    fr: "Sur ce téléphone",
+                    ja: "端末に保存済み",
+                    ru: "На этом телефоне",
+                    es: "En este teléfono",
+                    ko: "이 기기에 저장됨",
+                    de: "Auf diesem iPhone"
+                ), systemImage: "checkmark.circle.fill")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(LioTheme.jade)
                     .lineLimit(2)
@@ -306,8 +358,28 @@ struct LioRoadbookView: View {
     private var pageTitle: String {
         switch presentation {
         case .current: book.coverTitle(language)
-        case .savedCopy: language.text("Earlier offline copy", "旧离线副本")
-        case .unavailable: language.text("Preview unavailable", "预览不可用")
+        case .savedCopy:
+            language.pick(
+                en: "Earlier offline copy",
+                zh: "旧离线副本",
+                fr: "Ancienne copie hors ligne",
+                ja: "以前のオフラインコピー",
+                ru: "Прежняя офлайн-копия",
+                es: "Copia sin conexión anterior",
+                ko: "이전 오프라인 사본",
+                de: "Frühere Offline-Kopie"
+            )
+        case .unavailable:
+            language.pick(
+                en: "Preview unavailable",
+                zh: "预览不可用",
+                fr: "Aperçu indisponible",
+                ja: "プレビュー不可",
+                ru: "Предпросмотр недоступен",
+                es: "Vista previa no disponible",
+                ko: "미리보기 불가",
+                de: "Vorschau nicht verfügbar"
+            )
         }
     }
     @State private var replacement: LioRoadbook?
@@ -366,7 +438,16 @@ struct LioRoadbookView: View {
     var body: some View {
         Group {
             if (!archiveOnly && selectionAccess == .expired) || store?.isCurrent() == false {
-                Text(language.text("Roadbooks unavailable for this session.", "当前会话无法查看路书。"))
+                Text(language.pick(
+                    en: "Roadbooks unavailable for this session.",
+                    zh: "当前会话无法查看路书。",
+                    fr: "Carnets indisponibles pour cette session.",
+                    ja: "このセッションではロードブックを表示できません。",
+                    ru: "Маршрутные книги недоступны в этой сессии.",
+                    es: "Las guías no están disponibles en esta sesión.",
+                    ko: "이 세션에서는 로드북을 볼 수 없습니다.",
+                    de: "Reisehandbücher sind in dieser Sitzung nicht verfügbar."
+                ))
             } else {
                 content
             }
@@ -386,7 +467,16 @@ struct LioRoadbookView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
                 if presentation == .unavailable {
-                    Label(language.text("Check Trips for the latest itinerary.", "请前往行程页查看最新安排。"),
+                    Label(language.pick(
+                        en: "Check Trips for the latest itinerary.",
+                        zh: "请前往行程页查看最新安排。",
+                        fr: "Consultez Voyages pour le dernier itinéraire.",
+                        ja: "最新の予定は「旅行」タブでご確認ください。",
+                        ru: "Проверьте раздел «Поездки» для актуального маршрута.",
+                        es: "Consulta Viajes para ver el último itinerario.",
+                        ko: "최신 일정은 여행 탭에서 확인하세요.",
+                        de: "Prüfe unter Reisen den aktuellen Reiseplan."
+                    ),
                           systemImage: "info.circle")
                         .accessibilityIdentifier("lio.roadbook.preview.unavailable")
                     if !offline.isSaved { Text(offline.title(language)).font(.footnote) }
@@ -404,7 +494,16 @@ struct LioRoadbookView: View {
                         Text(offline.title(language)).font(.footnote)
                     }
                     if filling {
-                        Text(language.text("New details are online only until saved.", "新补充的详情在保存前仅供在线预览。"))
+                        Text(language.pick(
+                            en: "New details are online only until saved.",
+                            zh: "新补充的详情在保存前仅供在线预览。",
+                            fr: "Les nouveaux détails restent en ligne uniquement tant qu’ils ne sont pas enregistrés.",
+                            ja: "新しく追加された詳細は保存するまでオンライン専用です。",
+                            ru: "Новые детали доступны только онлайн до сохранения.",
+                            es: "Los nuevos detalles solo estarán disponibles en línea hasta que los guardes.",
+                            ko: "새로 추가된 상세 정보는 저장 전까지 온라인에서만 볼 수 있습니다.",
+                            de: "Neue Details sind bis zum Speichern nur online verfügbar."
+                        ))
                             .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                     }
                     if let notice {
@@ -430,21 +529,65 @@ struct LioRoadbookView: View {
             if !readingArchive {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { export() } label: {
-                        Label(language.text("Export PDF", "导出 PDF"), systemImage: "square.and.arrow.up")
+                        Label(language.pick(
+                            en: "Export PDF",
+                            zh: "导出 PDF",
+                            fr: "Exporter PDF",
+                            ja: "PDF を書き出す",
+                            ru: "Экспорт PDF",
+                            es: "Exportar PDF",
+                            ko: "PDF 내보내기",
+                            de: "PDF exportieren"
+                        ), systemImage: "square.and.arrow.up")
                     }
                     .disabled(sharing.exporting)
                     .accessibilityIdentifier("lio.roadbook.export")
                 }
             }
         }
-        .confirmationDialog(language.text("Replace the earlier offline copy?", "替换旧离线副本？"),
+        .confirmationDialog(language.pick(
+            en: "Replace the earlier offline copy?",
+            zh: "替换旧离线副本？",
+            fr: "Remplacer l’ancienne copie hors ligne ?",
+            ja: "以前のオフラインコピーを置き換えますか？",
+            ru: "Заменить прежнюю офлайн-копию?",
+            es: "¿Reemplazar la copia sin conexión anterior?",
+            ko: "이전 오프라인 사본을 교체할까요?",
+            de: "Frühere Offline-Kopie ersetzen?"
+        ),
                             isPresented: Binding(get: { replacement != nil }, set: { if !$0 { replacement = nil } }),
                             titleVisibility: .visible, presenting: replacement) { previous in
-            Button(language.text("Replace copy", "替换副本"), role: .destructive) { keep(replacing: previous) }
-            Button(language.text("Cancel", "取消"), role: .cancel) {}
+            Button(language.pick(
+                en: "Replace copy",
+                zh: "替换副本",
+                fr: "Remplacer la copie",
+                ja: "コピーを置き換える",
+                ru: "Заменить копию",
+                es: "Reemplazar copia",
+                ko: "사본 교체",
+                de: "Kopie ersetzen"
+            ), role: .destructive) { keep(replacing: previous) }
+            Button(language.pick(
+                en: "Cancel",
+                zh: "取消",
+                fr: "Annuler",
+                ja: "キャンセル",
+                ru: "Отмена",
+                es: "Cancelar",
+                ko: "취소",
+                de: "Abbrechen"
+            ), role: .cancel) {}
         } message: { _ in
-            Text(language.text("The earlier copy and its saved details will be replaced by this roadbook.",
-                               "这份路书会替换旧离线副本和其中保存的详情。"))
+            Text(language.pick(
+                en: "The earlier copy and its saved details will be replaced by this roadbook.",
+                zh: "这份路书会替换旧离线副本和其中保存的详情。",
+                fr: "L’ancienne copie et ses détails enregistrés seront remplacés par ce carnet.",
+                ja: "以前のコピーと保存済み詳細はこのロードブックで置き換えられます。",
+                ru: "Прежняя копия и её сохранённые детали будут заменены этим маршрутом.",
+                es: "La copia anterior y sus detalles guardados serán reemplazados por esta guía.",
+                ko: "이전 사본과 저장된 상세 정보가 이 로드북으로 교체됩니다.",
+                de: "Die frühere Kopie und ihre gespeicherten Details werden durch dieses Reisehandbuch ersetzt."
+            ))
         }
         .navigationDestination(isPresented: Binding(
             get: { sharing.showsPoster(for: shareSource) },
@@ -496,8 +639,16 @@ struct LioRoadbookView: View {
 
     @ViewBuilder private var routeHeader: some View {
         if readingArchive {
-            Label(language.text("Earlier offline copy. Addresses may have changed. Use the current trip for directions and rides.",
-                                "这是旧离线副本，地址可能已变。请从当前行程导航或打车。"),
+            Label(language.pick(
+                en: "Earlier offline copy. Addresses may have changed. Use the current trip for directions and rides.",
+                zh: "这是旧离线副本，地址可能已变。请从当前行程导航或打车。",
+                fr: "Ancienne copie hors ligne. Les adresses ont peut-être changé. Utilisez le voyage actuel pour les trajets et itinéraires.",
+                ja: "以前のオフラインコピーです。住所が変わっている場合があります。経路案内や配車には現在の旅行をご利用ください。",
+                ru: "Прежняя офлайн-копия. Адреса могли измениться. Используйте актуальную поездку для маршрутов и такси.",
+                es: "Copia sin conexión anterior. Las direcciones pueden haber cambiado. Usa el viaje actual para indicaciones y trayectos.",
+                ko: "이전 오프라인 사본입니다. 주소가 변경되었을 수 있으니 길찾기와 택시는 현재 일정을 이용하세요.",
+                de: "Frühere Offline-Kopie. Adressen können sich geändert haben. Nutze für Navigation und Fahrten die aktuelle Reise."
+            ),
                   systemImage: "clock.arrow.circlepath")
                 .font(.headline).accessibilityIdentifier("lio.roadbook.archive")
             Text(book.coverTitle(language)).font(.title2.bold())
@@ -507,7 +658,16 @@ struct LioRoadbookView: View {
                 NavigationLink {
                     LioRoadbookView(roadbook: earlierCopy, language: language, store: store, archiveOnly: true)
                 } label: {
-                    Label(language.text("View earlier offline copy", "查看旧离线副本"), systemImage: "clock.arrow.circlepath")
+                    Label(language.pick(
+                        en: "View earlier offline copy",
+                        zh: "查看旧离线副本",
+                        fr: "Voir l’ancienne copie hors ligne",
+                        ja: "以前のオフラインコピーを見る",
+                        ru: "Открыть прежнюю офлайн-копию",
+                        es: "Ver copia sin conexión anterior",
+                        ko: "이전 오프라인 사본 보기",
+                        de: "Frühere Offline-Kopie ansehen"
+                    ), systemImage: "clock.arrow.circlepath")
                 }
                 .accessibilityIdentifier("lio.roadbook.earlier-copy")
             }
@@ -516,7 +676,16 @@ struct LioRoadbookView: View {
 
     private var cover: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Text(language.text("Travel roadbook", "自由行路书"))
+            Text(language.pick(
+                en: "Travel roadbook",
+                zh: "自由行路书",
+                fr: "Carnet de voyage",
+                ja: "旅のロードブック",
+                ru: "Путевой маршрут",
+                es: "Guía de viaje",
+                ko: "여행 로드북",
+                de: "Reisehandbuch"
+            ))
                 .font(.footnote.weight(.semibold)).foregroundStyle(LioTheme.vermilion)
             Text(book.coverTitle(language))
                 .font(LioTheme.display(.largeTitle).weight(.bold))
@@ -528,7 +697,16 @@ struct LioRoadbookView: View {
             HStack(spacing: LioTheme.Spacing.xs) {
                 keepAction
                 Button { export() } label: {
-                    Label(language.text("PDF", "导出 PDF"), systemImage: "doc.richtext")
+                    Label(language.pick(
+                        en: "PDF",
+                        zh: "导出 PDF",
+                        fr: "PDF",
+                        ja: "PDF",
+                        ru: "PDF",
+                        es: "PDF",
+                        ko: "PDF",
+                        de: "PDF"
+                    ), systemImage: "doc.richtext")
                 }
                 .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                 .disabled(sharing.exporting)
@@ -546,13 +724,41 @@ struct LioRoadbookView: View {
             #if os(iOS)
             if enricher != nil, !book.placesToFillIn().isEmpty {
                 Button { fill() } label: {
-                    Label(filling ? language.text("Filling in…", "正在补充…")
-                                  : language.text("Add place details", "补充景点信息"), systemImage: "sparkles")
+                    Label(filling
+                          ? language.pick(
+                              en: "Filling in…",
+                              zh: "正在补充…",
+                              fr: "Enrichissement…",
+                              ja: "詳細を追加中…",
+                              ru: "Загрузка деталей…",
+                              es: "Completando…",
+                              ko: "상세 정보 추가 중…",
+                              de: "Wird ergänzt…"
+                          )
+                          : language.pick(
+                              en: "Add place details",
+                              zh: "补充景点信息",
+                              fr: "Ajouter les détails des lieux",
+                              ja: "スポット詳細を追加",
+                              ru: "Добавить детали мест",
+                              es: "Añadir detalles de lugares",
+                              ko: "장소 상세 정보 추가",
+                              de: "Ortsdetails ergänzen"
+                          ), systemImage: "sparkles")
                 }
                 .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                 .disabled(filling)
                 .accessibilityIdentifier("lio.roadbook.fill")
-                Text(language.text("Sends only place names and the city.", "只发送地点名和城市。"))
+                Text(language.pick(
+                    en: "Sends only place names and the city.",
+                    zh: "只发送地点名和城市。",
+                    fr: "Envoie uniquement les noms des lieux et la ville.",
+                    ja: "場所名と都市名のみを送信します。",
+                    ru: "Отправляются только названия мест и город.",
+                    es: "Solo envía los nombres de los lugares y la ciudad.",
+                    ko: "장소 이름과 도시만 전송합니다.",
+                    de: "Sendet nur Ortsnamen und Stadt."
+                ))
                     .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
             }
             #endif
@@ -603,13 +809,31 @@ struct LioRoadbookView: View {
 
     @ViewBuilder private var keepAction: some View {
         if offline.isSaved {
-            Label(language.text("On this phone", "已离线保存"), systemImage: "checkmark.circle.fill")
+            Label(language.pick(
+                en: "On this phone",
+                zh: "已离线保存",
+                fr: "Sur ce téléphone",
+                ja: "端末に保存済み",
+                ru: "На этом телефоне",
+                es: "En este teléfono",
+                ko: "이 기기에 저장됨",
+                de: "Auf diesem iPhone"
+            ), systemImage: "checkmark.circle.fill")
                 .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.jade)
                 .frame(minHeight: 44)
                 .accessibilityIdentifier("lio.roadbook.kept")
         } else if store != nil {
             Button { keep() } label: {
-                Label(language.text("Keep offline", "离线保存"), systemImage: "arrow.down.circle")
+                Label(language.pick(
+                    en: "Keep offline",
+                    zh: "离线保存",
+                    fr: "Garder hors ligne",
+                    ja: "オフライン保存",
+                    ru: "Сохранить офлайн",
+                    es: "Guardar sin conexión",
+                    ko: "오프라인 저장",
+                    de: "Offline speichern"
+                ), systemImage: "arrow.down.circle")
             }
             .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
             .accessibilityIdentifier("lio.roadbook.keep")
@@ -629,15 +853,52 @@ struct LioRoadbookView: View {
                 }
                 if canFill {
                     Button { fill() } label: {
-                        Text(filling ? language.text("Filling in…", "正在补充…")
-                                     : language.text("Add place details", "补充景点信息"))
-                        Text(language.text("Sends only place names and the city.", "只发送地点名和城市。"))
+                        Text(filling
+                             ? language.pick(
+                                 en: "Filling in…",
+                                 zh: "正在补充…",
+                                 fr: "Enrichissement…",
+                                 ja: "詳細を追加中…",
+                                 ru: "Загрузка деталей…",
+                                 es: "Completando…",
+                                 ko: "상세 정보 추가 중…",
+                                 de: "Wird ergänzt…"
+                             )
+                             : language.pick(
+                                 en: "Add place details",
+                                 zh: "补充景点信息",
+                                 fr: "Ajouter les détails des lieux",
+                                 ja: "スポット詳細を追加",
+                                 ru: "Добавить детали мест",
+                                 es: "Añadir detalles de lugares",
+                                 ko: "장소 상세 정보 추가",
+                                 de: "Ortsdetails ergänzen"
+                             ))
+                        Text(language.pick(
+                            en: "Sends only place names and the city.",
+                            zh: "只发送地点名和城市。",
+                            fr: "Envoie uniquement les noms des lieux et la ville.",
+                            ja: "場所名と都市名のみを送信します。",
+                            ru: "Отправляются только названия мест и город.",
+                            es: "Solo envía los nombres de los lugares y la ciudad.",
+                            ko: "장소 이름과 도시만 전송합니다.",
+                            de: "Sendet nur Ortsnamen und Stadt."
+                        ))
                     }
                     .disabled(filling)
                     .accessibilityIdentifier("lio.roadbook.fill")
                 }
             } label: {
-                Label(language.text("More", "更多"), systemImage: "ellipsis.circle")
+                Label(language.pick(
+                    en: "More",
+                    zh: "更多",
+                    fr: "Plus",
+                    ja: "その他",
+                    ru: "Ещё",
+                    es: "Más",
+                    ko: "더보기",
+                    de: "Mehr"
+                ), systemImage: "ellipsis.circle")
             }
             .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
             .accessibilityIdentifier("lio.roadbook.more")
@@ -655,7 +916,16 @@ struct LioRoadbookView: View {
                         }
                     } label: {
                         VStack(spacing: 2) {
-                            Text(language.text("Day \(item.number)", "第 \(item.number) 天")).font(.subheadline.weight(.semibold))
+                            Text(language.pick(
+                                en: "Day \(item.number)",
+                                zh: "第 \(item.number) 天",
+                                fr: "Jour \(item.number)",
+                                ja: "\(item.number)日目",
+                                ru: "День \(item.number)",
+                                es: "Día \(item.number)",
+                                ko: "\(item.number)일차",
+                                de: "Tag \(item.number)"
+                            )).font(.subheadline.weight(.semibold))
                             if !item.area.isEmpty { Text(item.area).font(.caption).lineLimit(1) }
                         }
                         .foregroundStyle(selected && !redesigned ? LioTheme.onVermilion : LioTheme.ink)
@@ -700,7 +970,16 @@ struct LioRoadbookView: View {
             }
             let segments = LioRoadbook.segments(day)
             if segments.isEmpty {
-                Text(language.text("No activities planned for this day yet.", "这一天还没有安排。"))
+                Text(language.pick(
+                    en: "No activities planned for this day yet.",
+                    zh: "这一天还没有安排。",
+                    fr: "Aucune activité prévue pour cette journée.",
+                    ja: "この日の予定はまだありません。",
+                    ru: "На этот день пока ничего не запланировано.",
+                    es: "Todavía no hay actividades previstas para este día.",
+                    ko: "아직 이 날짜의 일정이 없습니다.",
+                    de: "Für diesen Tag sind noch keine Aktivitäten geplant."
+                ))
                     .foregroundStyle(LioTheme.inkSecondary)
             }
             ForEach(segments) { segment in
@@ -738,7 +1017,7 @@ struct LioRoadbookView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     if redesigned { stopName(stop.place) } else {
                         Text(stop.place.displayName(language)).font(.headline)
-                        if language == .english, stop.place.nameEN != stop.place.nameZH {
+                        if language != .chinese, stop.place.nameEN != stop.place.nameZH {
                             Text(stop.place.nameZH).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                         }
                     }
@@ -750,13 +1029,31 @@ struct LioRoadbookView: View {
             if let address {
                 Label(address, systemImage: "mappin").font(.subheadline).textSelection(.enabled)
             } else {
-                Text(language.text("Suggested place — check the address before you go.", "地点建议，出发前请再确认地址。"))
+                Text(language.pick(
+                    en: "Suggested place — check the address before you go.",
+                    zh: "地点建议，出发前请再确认地址。",
+                    fr: "Lieu suggéré — vérifiez l’adresse avant de partir.",
+                    ja: "おすすめスポットです。出発前に住所をご確認ください。",
+                    ru: "Рекомендуемое место — уточните адрес перед выездом.",
+                    es: "Lugar sugerido — comprueba la dirección antes de salir.",
+                    ko: "추천 장소입니다. 출발 전 주소를 다시 확인하세요.",
+                    de: "Vorgeschlagener Ort – prüfe die Adresse vor der Abfahrt."
+                ))
                     .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
             }
             if let tip = stop.tip, !tip.isEmpty {
                 VStack(alignment: .leading, spacing: 2) {
                     Label(tip, systemImage: "exclamationmark.circle").font(.subheadline)
-                    Text(language.text("Check official sources", "以官方为准")).font(.caption).foregroundStyle(LioTheme.inkSecondary)
+                    Text(language.pick(
+                        en: "Check official sources",
+                        zh: "以官方为准",
+                        fr: "Vérifiez les sources officielles",
+                        ja: "公式情報をご確認ください",
+                        ru: "Проверяйте официальные источники",
+                        es: "Consulta fuentes oficiales",
+                        ko: "공식 정보를 확인하세요",
+                        de: "Offizielle Quellen prüfen"
+                    )).font(.caption).foregroundStyle(LioTheme.inkSecondary)
                 }
                 .padding(LioTheme.Spacing.xs)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -791,7 +1088,7 @@ struct LioRoadbookView: View {
     @ViewBuilder private func stopName(_ place: LioRichItinerary.Place) -> some View {
         let chinese = place.nameZH.isEmpty ? place.displayName(language) : place.nameZH
         Text(chinese).lioTypeface(.hanziStop, text: chinese).fixedSize(horizontal: false, vertical: true)
-        if language == .english, !place.nameEN.isEmpty, place.nameEN != chinese {
+        if language != .chinese, !place.nameEN.isEmpty, place.nameEN != chinese {
             Text(place.nameEN).lioTypeface(.secondary).foregroundStyle(LioTheme.inkSecondary)
         }
     }
@@ -810,7 +1107,8 @@ struct LioRoadbookView: View {
                     .fixedSize(horizontal: false, vertical: true)
                 }
                 if !detail.metro.isEmpty {
-                    Label(detail.metro.map { $0.text(language) }.joined(separator: language.text("; ", "；")),
+                    let sep = language.pick(en: "; ", zh: "；", fr: " ; ", ja: "、", ru: "; ", es: "; ", ko: "; ", de: "; ")
+                    Label(detail.metro.map { $0.text(language) }.joined(separator: sep),
                           systemImage: "tram").font(.subheadline)
                 }
                 ForEach(detail.restaurants) { restaurant in
@@ -824,13 +1122,31 @@ struct LioRoadbookView: View {
                             Button { taxiPlace = restaurant.taxiPlace } label: {
                                 Image(systemName: "car.fill").frame(width: 44, height: 44)
                             }
-                            .accessibilityLabel(language.text(LioRideFeature.enabledInBuild ? "Ride to \(restaurant.nameZH)" : "Taxi to \(restaurant.nameZH)", "打车去\(restaurant.nameZH)"))
+                            .accessibilityLabel(language.pick(
+                                en: LioRideFeature.enabledInBuild ? "Ride to \(restaurant.nameZH)" : "Taxi to \(restaurant.nameZH)",
+                                zh: "打车去\(restaurant.nameZH)",
+                                fr: "Taxi vers \(restaurant.nameZH)",
+                                ja: "\(restaurant.nameZH)へ配車",
+                                ru: "Такси до \(restaurant.nameZH)",
+                                es: "Taxi a \(restaurant.nameZH)",
+                                ko: "\(restaurant.nameZH)(으)로 택시",
+                                de: "Taxi nach \(restaurant.nameZH)"
+                            ))
                         }
                         if !readingArchive {
                             Button { driverPlace = restaurant.place } label: {
                                 Image(systemName: "person.text.rectangle").frame(width: 44, height: 44)
                             }
-                            .accessibilityLabel(language.text("Show the driver", "给司机看"))
+                            .accessibilityLabel(language.pick(
+                                en: "Show the driver",
+                                zh: "给司机看",
+                                fr: "Montrer au chauffeur",
+                                ja: "運転手に見せる",
+                                ru: "Показать водителю",
+                                es: "Mostrar al conductor",
+                                ko: "기사님께 보여주기",
+                                de: "Fahrer zeigen"
+                            ))
                         }
                     }
                 }
@@ -838,7 +1154,16 @@ struct LioRoadbookView: View {
             }
             .padding(.top, LioTheme.Spacing.xs)
         } label: {
-            Label(language.text("Place details", "景点详情"), systemImage: "text.book.closed").font(.subheadline.weight(.semibold))
+            Label(language.pick(
+                en: "Place details",
+                zh: "景点详情",
+                fr: "Détails du lieu",
+                ja: "スポット詳細",
+                ru: "О месте",
+                es: "Detalles del lugar",
+                ko: "장소 상세",
+                de: "Ortsdetails"
+            ), systemImage: "text.book.closed").font(.subheadline.weight(.semibold))
         }
         .accessibilityIdentifier("lio.roadbook.detail.\(stopID)")
     }
@@ -849,7 +1174,16 @@ struct LioRoadbookView: View {
         let itinerary = book.itinerary
         if !itinerary.lodgingArea.isEmpty || !itinerary.hotels.isEmpty {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                Label(language.text("Where to stay", "住宿区域"), systemImage: "bed.double")
+                Label(language.pick(
+                    en: "Where to stay",
+                    zh: "住宿区域",
+                    fr: "Où séjourner",
+                    ja: "宿泊エリア",
+                    ru: "Где остановиться",
+                    es: "Dónde alojarse",
+                    ko: "숙박 지역",
+                    de: "Übernachten"
+                ), systemImage: "bed.double")
                     .font(.headline).accessibilityAddTraits(.isHeader)
                 if !itinerary.lodgingArea.isEmpty { Text(itinerary.lodgingArea) }
                 ForEach(itinerary.hotels) { hotel in
@@ -875,7 +1209,16 @@ struct LioRoadbookView: View {
                             NavigationLink {
                                 LioLocalSupportView(language: language, directory: try? LocalSupportDirectory.bundled())
                             } label: {
-                                Label(language.text("Open Local Support", "打开本地协助"), systemImage: "lifepreserver")
+                                Label(language.pick(
+                                    en: "Open Local Support",
+                                    zh: "打开本地协助",
+                                    fr: "Ouvrir l’aide locale",
+                                    ja: "現地サポートを開く",
+                                    ru: "Открыть местную помощь",
+                                    es: "Abrir asistencia local",
+                                    ko: "현지 지원 열기",
+                                    de: "Hilfe vor Ort öffnen"
+                                ), systemImage: "lifepreserver")
                                     .frame(minHeight: 44)
                             }
                             .accessibilityIdentifier("lio.roadbook.local-support")
@@ -903,7 +1246,7 @@ struct LioRoadbookView: View {
             } else {
                 Text(item.title).font(.subheadline.weight(.semibold))
             }
-            if language == .english, let chinese = item.chinese, chinese != item.title {
+            if language != .chinese, let chinese = item.chinese, chinese != item.title {
                 Text(chinese).font(.title3)
             }
             if let detail = item.detail { Text(detail).font(.footnote).foregroundStyle(LioTheme.inkSecondary) }
@@ -918,7 +1261,16 @@ struct LioRoadbookView: View {
         if roadbook.source == .template, let savedPlans, savedPlans.writable {
             if savedPlans.isSavedTemplate(roadbook) {
                 HStack(spacing: LioTheme.Spacing.xs) {
-                    Label(language.text("Saved as my trip", "已用作我的行程"), systemImage: "checkmark.circle.fill")
+                    Label(language.pick(
+                        en: "Saved as my trip",
+                        zh: "已用作我的行程",
+                        fr: "Enregistré dans mes voyages",
+                        ja: "マイ旅行として保存済み",
+                        ru: "Сохранено как моя поездка",
+                        es: "Guardado como mi viaje",
+                        ko: "내 여행으로 저장됨",
+                        de: "Als meine Reise gespeichert"
+                    ), systemImage: "checkmark.circle.fill")
                         .font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.jade)
                         .frame(minHeight: 44)
                         .accessibilityIdentifier("lio.roadbook.template-saved")
@@ -927,14 +1279,32 @@ struct LioRoadbookView: View {
                             .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                             .accessibilityIdentifier("lio.roadbook.template-open-canvas")
                     } else if let router {
-                        Button(language.text("Open Trips", "查看行程")) { router.tab = .trips }
+                        Button(language.pick(
+                            en: "Open Trips",
+                            zh: "查看行程",
+                            fr: "Ouvrir Voyages",
+                            ja: "旅行を開く",
+                            ru: "Открыть поездки",
+                            es: "Abrir Viajes",
+                            ko: "여행 열기",
+                            de: "Reisen öffnen"
+                        )) { router.tab = .trips }
                             .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                             .accessibilityIdentifier("lio.roadbook.template-open-trips")
                     }
                 }
             } else {
                 Button { useTemplate(savedPlans) } label: {
-                    Label(language.text("Use as my trip", "用作我的行程"), systemImage: "calendar.badge.plus")
+                    Label(language.pick(
+                        en: "Use as my trip",
+                        zh: "用作我的行程",
+                        fr: "Utiliser comme mon voyage",
+                        ja: "マイ旅行に使う",
+                        ru: "Использовать как мою поездку",
+                        es: "Usar como mi viaje",
+                        ko: "내 여행으로 사용",
+                        de: "Als meine Reise nutzen"
+                    ), systemImage: "calendar.badge.plus")
                 }
                 .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                 .accessibilityIdentifier("lio.roadbook.use-template")
@@ -947,7 +1317,16 @@ struct LioRoadbookView: View {
             notice = nil
             if let canvasUse { openCanvas(canvasUse) }
         } else {
-            notice = language.text("Couldn’t save this route as your trip. Try again.", "暂时无法用作我的行程，请重试。")
+            notice = language.pick(
+                en: "Couldn’t save this route as your trip. Try again.",
+                zh: "暂时无法用作我的行程，请重试。",
+                fr: "Impossible d’enregistrer cet itinéraire comme votre voyage. Réessayez.",
+                ja: "このルートをマイ旅行として保存できませんでした。もう一度お試しください。",
+                ru: "Не удалось сохранить этот маршрут как вашу поездку. Попробуйте ещё раз.",
+                es: "No se pudo guardar esta ruta como tu viaje. Inténtalo de nuevo.",
+                ko: "이 경로를 내 여행으로 저장하지 못했습니다. 다시 시도해 주세요.",
+                de: "Diese Route konnte nicht als deine Reise gespeichert werden. Bitte erneut versuchen."
+            )
         }
     }
 
@@ -972,15 +1351,32 @@ struct LioRoadbookView: View {
                 replacement = copy
                 return
             case .changed:
-                notice = language.text("The offline copy changed or couldn’t be read. Nothing was replaced.",
-                                       "离线副本已更改或暂时打不开，因此未替换。")
+                notice = language.pick(
+                    en: "The offline copy changed or couldn’t be read. Nothing was replaced.",
+                    zh: "离线副本已更改或暂时打不开，因此未替换。",
+                    fr: "La copie hors ligne a changé ou est illisible. Rien n’a été remplacé.",
+                    ja: "オフラインコピーが変更されたか開けなかったため、置き換えませんでした。",
+                    ru: "Офлайн-копия изменилась или не открывается. Замена не выполнена.",
+                    es: "La copia sin conexión cambió o no pudo abrirse. No se reemplazó nada.",
+                    ko: "오프라인 사본이 변경되었거나 열 수 없어 교체하지 않았습니다.",
+                    de: "Die Offline-Kopie hat sich geändert oder ist nicht lesbar. Es wurde nichts ersetzt."
+                )
             case .saved:
                 notice = nil
             }
             refreshOffline()
             onChange()
         } catch {
-            notice = language.text("Couldn’t keep this roadbook on your phone. Try again.", "暂时无法离线保存，请重试。")
+            notice = language.pick(
+                en: "Couldn’t keep this roadbook on your phone. Try again.",
+                zh: "暂时无法离线保存，请重试。",
+                fr: "Impossible d’enregistrer ce carnet sur votre téléphone. Réessayez.",
+                ja: "このロードブックを端末に保存できませんでした。もう一度お試しください。",
+                ru: "Не удалось сохранить этот маршрут на телефоне. Попробуйте ещё раз.",
+                es: "No se pudo guardar esta guía en tu teléfono. Inténtalo de nuevo.",
+                ko: "이 로드북을 기기에 저장하지 못했습니다. 다시 시도해 주세요.",
+                de: "Dieses Reisehandbuch konnte nicht auf deinem iPhone gespeichert werden. Bitte erneut versuchen."
+            )
         }
     }
 
@@ -1037,7 +1433,16 @@ struct LioRoadbookView: View {
         guard !Task.isCancelled else { return }
         if notice == nil, limited { notice = LioRoadbookFailure.limited.message(language) }
         else if notice == nil, missing {
-            notice = language.text("Some places couldn’t be filled in.", "部分地点暂时无法补充。")
+            notice = language.pick(
+                en: "Some places couldn’t be filled in.",
+                zh: "部分地点暂时无法补充。",
+                fr: "Certains lieux n’ont pas pu être complétés.",
+                ja: "一部のスポットは詳細を追加できませんでした。",
+                ru: "Не удалось загрузить детали для некоторых мест.",
+                es: "No se pudieron completar algunos lugares.",
+                ko: "일부 장소의 상세 정보를 추가하지 못했습니다.",
+                de: "Für einige Orte konnten keine Details ergänzt werden."
+            )
         }
         if let notice { state.notice.wrappedValue = notice }
         if state.kept.wrappedValue, let store {
@@ -1048,8 +1453,16 @@ struct LioRoadbookView: View {
                 try store.save(update)
             } catch {
                 // Same notice as a failed first keep: the copy on the phone still lacks these places.
-                state.notice.wrappedValue = language.text("Couldn’t keep this roadbook on your phone. Try again.",
-                                                          "暂时无法离线保存，请重试。")
+                state.notice.wrappedValue = language.pick(
+                    en: "Couldn’t keep this roadbook on your phone. Try again.",
+                    zh: "暂时无法离线保存，请重试。",
+                    fr: "Impossible d’enregistrer ce carnet sur votre téléphone. Réessayez.",
+                    ja: "このロードブックを端末に保存できませんでした。もう一度お試しください。",
+                    ru: "Не удалось сохранить этот маршрут на телефоне. Попробуйте ещё раз.",
+                    es: "No se pudo guardar esta guía en tu teléfono. Inténtalo de nuevo.",
+                    ko: "이 로드북을 기기에 저장하지 못했습니다. 다시 시도해 주세요.",
+                    de: "Dieses Reisehandbuch konnte nicht auf deinem iPhone gespeichert werden. Bitte erneut versuchen."
+                )
             }
         }
     }
@@ -1065,7 +1478,16 @@ struct LioRoadbookView: View {
                 try LioRoadbookPDF.writeVerified(exportBook, canvas: confirmedCanvas, language: language, to: folder)
             }.value
         } failed: {
-            notice = language.text("Couldn’t make the PDF. Try again.", "暂时无法生成 PDF，请重试。")
+            notice = language.pick(
+                en: "Couldn’t make the PDF. Try again.",
+                zh: "暂时无法生成 PDF，请重试。",
+                fr: "Impossible de générer le PDF. Réessayez.",
+                ja: "PDF を作成できませんでした。もう一度お試しください。",
+                ru: "Не удалось создать PDF. Попробуйте ещё раз.",
+                es: "No se pudo generar el PDF. Inténtalo de nuevo.",
+                ko: "PDF를 생성하지 못했습니다. 다시 시도해 주세요.",
+                de: "PDF konnte nicht erstellt werden. Bitte erneut versuchen."
+            )
         }
     }
 }

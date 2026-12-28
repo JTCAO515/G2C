@@ -117,7 +117,8 @@ public struct LioOnboardingValueCard: Identifiable, Equatable, Hashable, Sendabl
                 ja: "オフライン対応",
                 ru: "Без интернета",
                 es: "Sin conexión",
-                ko: "오프라인 지원"
+                ko: "오프라인 지원",
+                de: "Offline nutzbar"
             )
         case .tripAndTransit:
             LioTripLocaleCopy.pick(
@@ -128,7 +129,8 @@ public struct LioOnboardingValueCard: Identifiable, Equatable, Hashable, Sendabl
                 ja: "到着してすぐ",
                 ru: "С первых минут",
                 es: "Listo al llegar",
-                ko: "도착 즉시 사용"
+                ko: "도착 즉시 사용",
+                de: "Sofort nach Ankunft"
             )
         case .contextAwareGuide:
             LioTripLocaleCopy.pick(
@@ -139,7 +141,8 @@ public struct LioOnboardingValueCard: Identifiable, Equatable, Hashable, Sendabl
                 ja: "必要な時だけ",
                 ru: "Только по запросу",
                 es: "A tu ritmo",
-                ko: "필요할 때만"
+                ko: "필요할 때만",
+                de: "Dein Tempo, deine Daten"
             )
         }
     }
@@ -155,7 +158,8 @@ public struct LioOnboardingValueCard: Identifiable, Equatable, Hashable, Sendabl
                 ja: "電波がなくても使える安心カード",
                 ru: "Главные карточки даже без связи",
                 es: "Tarjetas clave incluso sin señal",
-                ko: "신호가 끊겨도 바로 쓰는 필수 카드"
+                ko: "신호가 끊겨도 바로 쓰는 필수 카드",
+                de: "Wichtige Karten auch ohne Netz"
             )
         case .tripAndTransit:
             LioTripLocaleCopy.pick(
@@ -166,7 +170,8 @@ public struct LioOnboardingValueCard: Identifiable, Equatable, Hashable, Sendabl
                 ja: "地下鉄マップ・決済案内・240時間滞在確認",
                 ru: "Метро, оплата и отсчёт 240 часов",
                 es: "Metro, pagos y control de 240h",
-                ko: "지하철 노선도·결제 안내·240시간 체류 확인"
+                ko: "지하철 노선도·결제 안내·240시간 체류 확인",
+                de: "U-Bahn-Pläne, Zahlungen & 240-Std.-Check"
             )
         case .contextAwareGuide:
             LioTripLocaleCopy.pick(
@@ -177,7 +182,8 @@ public struct LioOnboardingValueCard: Identifiable, Equatable, Hashable, Sendabl
                 ja: "位置情報や通知は使う時だけ確認します",
                 ru: "Доступы запрашиваются только по делу",
                 es: "Solo pedimos permisos cuando los necesitas",
-                ko: "위치와 알림은 필요할 때만 요청해요"
+                ko: "위치와 알림은 필요할 때만 요청해요",
+                de: "Freigaben erst, wenn du sie brauchst"
             )
         }
     }
@@ -193,7 +199,8 @@ public struct LioOnboardingValueCard: Identifiable, Equatable, Hashable, Sendabl
                 ja: "運転手・ホテルカード、アレルギー確認、トラブル回避フレーズは端末に保存され、招待コードなしで使えます。",
                 ru: "Карточки для водителя и отеля, памятки об аллергии и защита от навязчивых предложений сохраняются на телефоне без кода приглашения.",
                 es: "Tarjetas para taxistas y hoteles, alergias y mensajes contra estafas quedan guardados en tu teléfono, sin código de invitación.",
-                ko: "기사·호텔 카드, 알레르기 안내, 바가지 방지 카드는 초대 코드 없이 기기에 저장되어 오프라인에서도 보여줄 수 있어요."
+                ko: "기사·호텔 카드, 알레르기 안내, 바가지 방지 카드는 초대 코드 없이 기기에 저장되어 오프라인에서도 보여줄 수 있어요.",
+                de: "Fahrer- und Hotelkarten, Allergiehinweise sowie höfliche Ablehnungskarten bleiben auf deinem Handy gespeichert — ganz ohne Einladungscode."
             )
         case .tripAndTransit:
             LioTripLocaleCopy.pick(
@@ -204,7 +211,8 @@ public struct LioOnboardingValueCard: Identifiable, Equatable, Hashable, Sendabl
                 ja: "主要都市の地下鉄路線を確認し、支払いアプリを事前に準備。240時間トランジットなどの滞在日数も保守的に確認できます。",
                 ru: "Смотрите схемы метро, заранее настройте оплату и отслеживайте консервативный срок пребывания по правилу 240 часов.",
                 es: "Consulta mapas de metro, prepara tus pagos antes de comprar y lleva una cuenta conservadora de tu estancia de 240h.",
-                ko: "주요 도시 지하철 노선을 확인하고 결제 앱을 미리 준비하며, 240시간 경유·무비자 체류 기한을 보수적으로 관리할 수 있어요."
+                ko: "주요 도시 지하철 노선을 확인하고 결제 앱을 미리 준비하며, 240시간 경유·무비자 체류 기한을 보수적으로 관리할 수 있어요.",
+                de: "Sieh dir U-Bahn-Linien großer Städte an, richte Zahlungs-Apps rechtzeitig ein und behalte dein 240-Std.-Transit- oder visafreies Datum im Blick."
             )
         case .contextAwareGuide:
             LioTripLocaleCopy.pick(
@@ -215,7 +223,8 @@ public struct LioOnboardingValueCard: Identifiable, Equatable, Hashable, Sendabl
                 ja: "起動直後に突然許可を求めることはありません。周辺検索やリマインダーを使う前に理由をご説明し、ご自身で選べます。",
                 ru: "Никаких внезапных окон при первом запуске. Мы заранее объясняем пользу геолокации и уведомлений — решение всегда за вами.",
                 es: "Explora primero sin ventanas invasivas. Te explicamos para qué sirve la ubicación o los avisos antes de que decidas activarlos.",
-                ko: "첫 화면에서 바로 권한을 묻지 않아요. 주변 검색이나 일정 알림을 쓸 때 먼저 이유를 안내하고 직접 선택할 수 있어요."
+                ko: "첫 화면에서 바로 권한을 묻지 않아요. 주변 검색이나 일정 알림을 쓸 때 먼저 이유를 안내하고 직접 선택할 수 있어요.",
+                de: "Erkunde die App zuerst ohne Pop-ups. Wir erklären dir vorab, wofür Standort oder Erinnerungen helfen, bevor du entscheidest."
             )
         }
     }
@@ -230,7 +239,8 @@ public struct LioOnboardingValueCard: Identifiable, Equatable, Hashable, Sendabl
                 ja: "はじめる",
                 ru: "Начать",
                 es: "Empezar",
-                ko: "시작하기"
+                ko: "시작하기",
+                de: "Jetzt starten"
             )
         }
         return LioTripLocaleCopy.pick(
@@ -241,7 +251,8 @@ public struct LioOnboardingValueCard: Identifiable, Equatable, Hashable, Sendabl
             ja: "次へ",
             ru: "Далее",
             es: "Siguiente",
-            ko: "다음"
+            ko: "다음",
+            de: "Weiter"
         )
     }
 
@@ -254,7 +265,8 @@ public struct LioOnboardingValueCard: Identifiable, Equatable, Hashable, Sendabl
             ja: "スキップ",
             ru: "Пропустить",
             es: "Omitir",
-            ko: "건너뛰기"
+            ko: "건너뛰기",
+            de: "Überspringen"
         )
     }
 }
@@ -341,7 +353,8 @@ public struct LioPermissionPrePromptCopy: Equatable, Hashable, Sendable {
                 ja: "必要な時だけ位置情報を使いますか？",
                 ru: "Использовать геолокацию только по делу?",
                 es: "¿Usar tu ubicación solo cuando la necesites?",
-                ko: "필요할 때만 위치를 사용할까요?"
+                ko: "필요할 때만 위치를 사용할까요?",
+                de: "Standort nur bei Bedarf nutzen?"
             )
         case .notifications:
             LioTripLocaleCopy.pick(
@@ -352,7 +365,8 @@ public struct LioPermissionPrePromptCopy: Equatable, Hashable, Sendable {
                 ja: "旅行に役立つリマインダーを有効にしますか？",
                 ru: "Включить полезные напоминания о поездке?",
                 es: "¿Activar avisos útiles para tu viaje?",
-                ko: "여행에 도움이 되는 알림을 켤까요?"
+                ko: "여행에 도움이 되는 알림을 켤까요?",
+                de: "Hilfreiche Reise-Erinnerungen aktivieren?"
             )
         }
     }
@@ -368,7 +382,8 @@ public struct LioPermissionPrePromptCopy: Equatable, Hashable, Sendable {
                 ja: "タクシー案内を開いた時、乗車地点を正確に指定するのに役立ちます。",
                 ru: "Поможет точно отметить точку посадки при заказе такси.",
                 es: "Ayuda a marcar con precisión tu punto de recogida para el taxi.",
-                ko: "택시 안내를 열 때 탑승 위치를 정확하게 표시하는 데 도움이 돼요."
+                ko: "택시 안내를 열 때 탑승 위치를 정확하게 표시하는 데 도움이 돼요.",
+                de: "Hilft, deinen Abholort beim Öffnen der Taxi-Hinweise genau zu setzen."
             )
         case .tripStopNavigation:
             LioTripLocaleCopy.pick(
@@ -379,7 +394,8 @@ public struct LioPermissionPrePromptCopy: Equatable, Hashable, Sendable {
                 ja: "次の目的地への方角と距離を確認しやすくなります。",
                 ru: "Подскажет направление и расстояние до следующей точки маршрута.",
                 es: "Muestra hacia dónde ir para llegar a tu siguiente parada.",
-                ko: "다음 일정 장소로 가는 방향과 거리를 쉽게 확인할 수 있어요."
+                ko: "다음 일정 장소로 가는 방향과 거리를 쉽게 확인할 수 있어요.",
+                de: "Zeigt dir die Richtung zu deinem nächsten gespeicherten Stopp."
             )
         case .nearbyPlaceLookup, .coldLaunchFirstScreen, .onboardingValueShowcase:
             switch permission {
@@ -392,7 +408,8 @@ public struct LioPermissionPrePromptCopy: Equatable, Hashable, Sendable {
                     ja: "アプリを開いている間、近くの地下鉄出口や施設を探しやすくなります。",
                     ru: "Помогает находить ближайшие выходы метро и сервисы, пока приложение открыто.",
                     es: "Ayuda a mostrar estaciones de metro y servicios cercanos mientras usas la app.",
-                    ko: "앱을 열고 있을 때 가까운 지하철 출구와 편의시설을 찾는 데 도움이 돼요."
+                    ko: "앱을 열고 있을 때 가까운 지하철 출구와 편의시설을 찾는 데 도움이 돼요.",
+                    de: "Hilft, nahe U-Bahn-Ausgänge, Apotheken und wichtige Orte anzuzeigen, solange die App geöffnet ist."
                 )
             case .notifications:
                 LioTripLocaleCopy.pick(
@@ -403,7 +420,8 @@ public struct LioPermissionPrePromptCopy: Equatable, Hashable, Sendable {
                     ja: "ご自身で選んだ旅行リマインダーのみを通知します。広告は送りません。",
                     ru: "Приходят только выбранные вами напоминания — без рекламы.",
                     es: "Solo envía los recordatorios que elijas, sin mensajes promocionales.",
-                    ko: "직접 선택한 여행 알림만 보내며 광고 알림은 보내지 않아요."
+                    ko: "직접 선택한 여행 알림만 보내며 광고 알림은 보내지 않아요.",
+                    de: "Sendet nur die von dir gewählten Reisehinweise — niemals Werbung."
                 )
             }
         case .attractionBookingReminder:
@@ -415,7 +433,8 @@ public struct LioPermissionPrePromptCopy: Equatable, Hashable, Sendable {
                 ja: "保存した観光地の公式予約開始前にそっとお知らせします。",
                 ru: "Напомнит перед открытием официальной записи в выбранные места.",
                 es: "Te avisa antes de que abran las reservas oficiales de tus visitas.",
-                ko: "저장한 명소의 공식 예약이 열리기 전에 미리 알려줘요."
+                ko: "저장한 명소의 공식 예약이 열리기 전에 미리 알려줘요.",
+                de: "Erinnert dich rechtzeitig vor dem offiziellen Buchungsstart gespeicherter Orte."
             )
         case .arrivalChecklistReminder:
             LioTripLocaleCopy.pick(
@@ -426,7 +445,8 @@ public struct LioPermissionPrePromptCopy: Equatable, Hashable, Sendable {
                 ja: "決済準備やホテル住所の保存など、到着時の確認をお手伝いします。",
                 ru: "Мягко напомнит о шагах по прибытии: оплате и адресе отеля.",
                 es: "Te recuerda pasos clave al llegar, como pagos o la dirección del hotel.",
-                ko: "결제 준비나 호텔 주소 저장 같은 도착 체크리스트를 알려줘요."
+                ko: "결제 준비나 호텔 주소 저장 같은 도착 체크리스트를 알려줘요.",
+                de: "Erinnert dich sanft an Ankunftsschritte wie Zahlungseinrichtung oder Hoteladresse."
             )
         case .visaStayExpiryReminder:
             LioTripLocaleCopy.pick(
@@ -437,7 +457,8 @@ public struct LioPermissionPrePromptCopy: Equatable, Hashable, Sendable {
                 ja: "予定している240時間滞在やビザ免除の出発日前に余裕をもって通知します。",
                 ru: "Предупредит заранее до плановой даты выезда по сроку 240 часов.",
                 es: "Te avisa con antelación antes de la fecha límite de tu estancia de 240h.",
-                ko: "설정한 240시간 경유·무비자 출국 기한 전에 미리 알려줘요."
+                ko: "설정한 240시간 경유·무비자 출국 기한 전에 미리 알려줘요.",
+                de: "Warnt dich rechtzeitig vor deinem geplanten 240-Std.-Transit- oder visafreien Ausreisedatum."
             )
         }
     }
@@ -453,7 +474,8 @@ public struct LioPermissionPrePromptCopy: Equatable, Hashable, Sendable {
                 ja: "アプリ使用中のみ利用します。今はしないを選んでもオフラインカードは使えます。",
                 ru: "Только во время использования. Офлайн-карточки работают и без этого доступа.",
                 es: "Solo mientras usas la app. Las tarjetas sin conexión funcionan aunque elijas Ahora no.",
-                ko: "앱 사용 중에만 확인해요. 지금 안 함을 선택해도 오프라인 카드는 계속 쓸 수 있어요."
+                ko: "앱 사용 중에만 확인해요. 지금 안 함을 선택해도 오프라인 카드는 계속 쓸 수 있어요.",
+                de: "Nur während der App-Nutzung. Alle Offline-Karten funktionieren auch bei „Später“."
             )
         case .notifications:
             LioTripLocaleCopy.pick(
@@ -464,7 +486,8 @@ public struct LioPermissionPrePromptCopy: Equatable, Hashable, Sendable {
                 ja: "いつでも設定でオフにできます。許可しなくてもオフラインツールはすべて使えます。",
                 ru: "Можно отключить в настройках в любой момент. Офлайн-инструменты доступны всегда.",
                 es: "Puedes desactivarlos cuando quieras en Ajustes. Todo lo offline sigue disponible.",
-                ko: "언제든 설정에서 끌 수 있고, 끄더라도 오프라인 도구는 모두 그대로 사용할 수 있어요."
+                ko: "언제든 설정에서 끌 수 있고, 끄더라도 오프라인 도구는 모두 그대로 사용할 수 있어요.",
+                de: "Du kannst Erinnerungen jederzeit in den Einstellungen ausschalten. Alle Offline-Tools bleiben verfügbar."
             )
         }
     }
@@ -478,7 +501,8 @@ public struct LioPermissionPrePromptCopy: Equatable, Hashable, Sendable {
             ja: "次へ進む",
             ru: "Продолжить",
             es: "Continuar",
-            ko: "계속하기"
+            ko: "계속하기",
+            de: "Weiter zur Freigabe"
         )
     }
 
@@ -491,7 +515,8 @@ public struct LioPermissionPrePromptCopy: Equatable, Hashable, Sendable {
             ja: "今はしない",
             ru: "Не сейчас",
             es: "Ahora no",
-            ko: "지금 안 함"
+            ko: "지금 안 함",
+            de: "Später"
         )
     }
 }
@@ -712,7 +737,8 @@ public enum LioOfflineFallbackTool: String, CaseIterable, Codable, Hashable, Ide
                 ja: "運転手・ホテルカード",
                 ru: "Карточка для водителя",
                 es: "Tarjeta para el taxista",
-                ko: "기사·호텔 카드"
+                ko: "기사·호텔 카드",
+                de: "Fahrer- & Hotelkarte"
             )
         case .allergyCard:
             LioTripLocaleCopy.pick(
@@ -723,7 +749,8 @@ public enum LioOfflineFallbackTool: String, CaseIterable, Codable, Hashable, Ide
                 ja: "アレルギー・食事制限カード",
                 ru: "Карточка об аллергии",
                 es: "Tarjeta de alergias",
-                ko: "알레르기·식이 카드"
+                ko: "알레르기·식이 카드",
+                de: "Allergie- & Ernährungskarte"
             )
         case .antiScamGuide:
             LioTripLocaleCopy.pick(
@@ -734,7 +761,8 @@ public enum LioOfflineFallbackTool: String, CaseIterable, Codable, Hashable, Ide
                 ja: "トラブル防止ガイド",
                 ru: "Памятка по безопасности",
                 es: "Avisos contra estafas",
-                ko: "바가지·사기 방지 가이드"
+                ko: "바가지·사기 방지 가이드",
+                de: "Betrugsschutz-Hinweise"
             )
         case .visaStay240h:
             LioTripLocaleCopy.pick(
@@ -745,7 +773,8 @@ public enum LioOfflineFallbackTool: String, CaseIterable, Codable, Hashable, Ide
                 ja: "240時間滞在カウントダウン",
                 ru: "Отсчёт пребывания 240ч",
                 es: "Cuenta de estancia 240h",
-                ko: "240시간 체류 카운트다운"
+                ko: "240시간 체류 카운트다운",
+                de: "240-Std.-Aufenthalts-Countdown"
             )
         case .offlineMetroMap:
             LioTripLocaleCopy.pick(
@@ -756,7 +785,8 @@ public enum LioOfflineFallbackTool: String, CaseIterable, Codable, Hashable, Ide
                 ja: "オフライン地下鉄マップ",
                 ru: "Офлайн-схемы метро",
                 es: "Mapas de metro offline",
-                ko: "오프라인 지하철 노선도"
+                ko: "오프라인 지하철 노선도",
+                de: "Offline-U-Bahn-Pläne"
             )
         }
     }
@@ -772,7 +802,8 @@ public enum LioOfflineFallbackTool: String, CaseIterable, Codable, Hashable, Ide
                 ja: "大きな中国語住所をそのまま提示",
                 ru: "Крупный адрес на китайском для показа",
                 es: "Dirección en chino a pantalla completa",
-                ko: "큰 글씨 중국어 주소를 바로 보여줘요"
+                ko: "큰 글씨 중국어 주소를 바로 보여줘요",
+                de: "Chinesische Adresse im Vollbild zum Vorzeigen"
             )
         case .allergyCard:
             LioTripLocaleCopy.pick(
@@ -783,7 +814,8 @@ public enum LioOfflineFallbackTool: String, CaseIterable, Codable, Hashable, Ide
                 ja: "端末に保存された食事の注意点",
                 ru: "Важные пометки о еде прямо на телефоне",
                 es: "Indicaciones de comida guardadas en local",
-                ko: "기기에 저장된 식사 주의사항 안내"
+                ko: "기기에 저장된 식사 주의사항 안내",
+                de: "Klare Essenshinweise auf deinem Handy gespeichert"
             )
         case .antiScamGuide:
             LioTripLocaleCopy.pick(
@@ -794,7 +826,8 @@ public enum LioOfflineFallbackTool: String, CaseIterable, Codable, Hashable, Ide
                 ja: "丁寧な断りカードと現地の相談先",
                 ru: "Вежливые отказы и полезные контакты",
                 es: "Tarjetas para rechazar con calma y ayuda local",
-                ko: "정중한 거절 카드와 현지 도움 정보"
+                ko: "정중한 거절 카드와 현지 도움 정보",
+                de: "Höfliche Ablehnungskarten & Hilfe vor Ort"
             )
         case .visaStay240h:
             LioTripLocaleCopy.pick(
@@ -805,7 +838,8 @@ public enum LioOfflineFallbackTool: String, CaseIterable, Codable, Hashable, Ide
                 ja: "残りの滞在日数を保守的に確認",
                 ru: "Консервативный подсчёт оставшихся дней",
                 es: "Revisa los días restantes con margen",
-                ko: "남은 체류 일수를 보수적으로 확인"
+                ko: "남은 체류 일수를 보수적으로 확인",
+                de: "Verbleibende Tage mit Sicherheitsmarge prüfen"
             )
         case .offlineMetroMap:
             LioTripLocaleCopy.pick(
@@ -816,7 +850,8 @@ public enum LioOfflineFallbackTool: String, CaseIterable, Codable, Hashable, Ide
                 ja: "通信なしで路線と乗換を確認",
                 ru: "Линии и пересадки без мобильного интернета",
                 es: "Consulta líneas y transbordos sin datos",
-                ko: "데이터 없이 노선과 환승을 확인"
+                ko: "데이터 없이 노선과 환승을 확인",
+                de: "Linien und Umstiege ohne mobile Daten ansehen"
             )
         }
     }
@@ -941,7 +976,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "オフライン",
                 ru: "Нет связи",
                 es: "Sin conexión",
-                ko: "오프라인"
+                ko: "오프라인",
+                de: "Offline"
             )
         case .rateLimited:
             LioTripLocaleCopy.pick(
@@ -952,7 +988,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "少し休憩中",
                 ru: "Короткая пауза",
                 es: "Breve pausa",
-                ko: "잠시 쉬는 중"
+                ko: "잠시 쉬는 중",
+                de: "Kurze Pause"
             )
         case .freeQuotaExhausted:
             LioTripLocaleCopy.pick(
@@ -963,7 +1000,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "本日の無料分を利用済み",
                 ru: "Бесплатный лимит исчерпан",
                 es: "Consultas gratuitas usadas",
-                ko: "오늘 무료 횟수 소진"
+                ko: "오늘 무료 횟수 소진",
+                de: "Heutiges Freikontingent aufgebraucht"
             )
         case .serviceDegraded:
             LioTripLocaleCopy.pick(
@@ -974,7 +1012,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "ただいま混雑中",
                 ru: "Сервис перегружен",
                 es: "Servicio muy ocupado",
-                ko: "서비스가 붐비고 있어요"
+                ko: "서비스가 붐비고 있어요",
+                de: "Dienst stark ausgelastet"
             )
         case .budgetPaused:
             LioTripLocaleCopy.pick(
@@ -985,7 +1024,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "一時お休み中",
                 ru: "Временная пауза",
                 es: "En pausa temporal",
-                ko: "잠시 중단 중"
+                ko: "잠시 중단 중",
+                de: "Vorübergehend pausiert"
             )
         }
     }
@@ -1001,7 +1041,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "オフラインですが、必須ツールはすぐ使えます",
                 ru: "Связи нет, но главные инструменты под рукой",
                 es: "Sin conexión, pero tu kit de viaje sigue listo",
-                ko: "오프라인이지만 필수 여행 도구는 그대로 쓸 수 있어요"
+                ko: "오프라인이지만 필수 여행 도구는 그대로 쓸 수 있어요",
+                de: "Du bist offline — dein Reise-Kit ist startklar"
             )
         case .rateLimited:
             LioTripLocaleCopy.pick(
@@ -1012,7 +1053,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "ただいま質問が集中しています",
                 ru: "Подождите немного перед новым запросом",
                 es: "Espera un momento antes de volver a preguntar",
-                ko: "지금 요청이 많아 잠시 쉬고 있어요"
+                ko: "지금 요청이 많아 잠시 쉬고 있어요",
+                de: "Gerade fragen viele Reisende gleichzeitig"
             )
         case .freeQuotaExhausted:
             LioTripLocaleCopy.pick(
@@ -1023,7 +1065,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "本日の無料ガイド枠を使い切りました",
                 ru: "Вы использовали сегодняшние бесплатные ответы",
                 es: "Has usado las respuestas gratuitas de hoy",
-                ko: "오늘의 무료 안내 횟수를 모두 사용했어요"
+                ko: "오늘의 무료 안내 횟수를 모두 사용했어요",
+                de: "Du hast die heutigen kostenlosen Antworten aufgebraucht"
             )
         case .serviceDegraded:
             LioTripLocaleCopy.pick(
@@ -1034,7 +1077,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "Lio は少し混み合っています",
                 ru: "Lio ненадолго притормозил",
                 es: "Lio se toma un breve respiro",
-                ko: "Lio가 잠시 숨을 고르고 있어요"
+                ko: "Lio가 잠시 숨을 고르고 있어요",
+                de: "Lio holt kurz Luft"
             )
         case .budgetPaused:
             LioTripLocaleCopy.pick(
@@ -1045,7 +1089,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "リアルタイム案内は本日一時休止中です",
                 ru: "Живые ответы временно приостановлены на сегодня",
                 es: "Las respuestas en directo están en pausa hoy",
-                ko: "실시간 답변은 오늘 잠시 쉬어가고 있어요"
+                ko: "실시간 답변은 오늘 잠시 쉬어가고 있어요",
+                de: "Live-Antworten sind für heute pausiert"
             )
         }
     }
@@ -1061,7 +1106,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "Wi-Fi やモバイル通信をご確認のうえ再試行してください。下書きとオフラインカードは端末に安全に残っています。",
                 ru: "Проверьте Wi-Fi или мобильную сеть и попробуйте снова. Черновики и карточки остаются на этом устройстве.",
                 es: "Comprueba tu Wi-Fi o datos móviles y reintenta. Tus borradores y tarjetas siguen a salvo en este dispositivo.",
-                ko: "Wi-Fi나 모바일 데이터를 확인한 뒤 다시 시도해 주세요. 작성한 내용과 오프라인 카드는 기기에 안전하게 남아 있어요."
+                ko: "Wi-Fi나 모바일 데이터를 확인한 뒤 다시 시도해 주세요. 작성한 내용과 오프라인 카드는 기기에 안전하게 남아 있어요.",
+                de: "Prüfe WLAN oder mobile Daten und versuche es erneut. Deine Entwürfe und Offline-Karten bleiben sicher auf diesem Gerät."
             )
         case .rateLimited:
             LioTripLocaleCopy.pick(
@@ -1072,7 +1118,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "短いカウントダウンが終わると続けて質問できます。待っている間もオフラインカードはいつでも使えます。",
                 ru: "Подождите, пока закончится короткий отсчёт, чтобы Lio ответил без задержек. Офлайн-карточки доступны сразу.",
                 es: "Espera a que termine esta breve cuenta para volver a preguntar con fluidez. Tus tarjetas offline siguen disponibles.",
-                ko: "짧은 카운트다운이 끝나면 바로 다시 질문할 수 있어요. 기다리는 동안에도 오프라인 카드는 언제든 열 수 있어요."
+                ko: "짧은 카운트다운이 끝나면 바로 다시 질문할 수 있어요. 기다리는 동안에도 오프라인 카드는 언제든 열 수 있어요.",
+                de: "Bitte warte den kurzen Countdown ab, damit Lio reibungslos antworten kann. Deine Offline-Karten funktionieren jederzeit."
             )
         case .freeQuotaExhausted:
             LioTripLocaleCopy.pick(
@@ -1083,7 +1130,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "リアルタイム案内は次回の回復タイミングで再開します。それまでの間も、端末に保存された安心カードは無料でずっと使えます。",
                 ru: "Живые ответы снова станут доступны в следующем периоде. Пока что все локальные карточки полностью бесплатны и работают офлайн.",
                 es: "Las respuestas en directo volverán en el próximo periodo. Mientras tanto, todas tus tarjetas locales siguen gratis y sin conexión.",
-                ko: "실시간 답변은 다음 충전 시점에 다시 열려요. 그동안에도 기기에 저장된 안전 카드는 무료로 계속 사용할 수 있어요."
+                ko: "실시간 답변은 다음 충전 시점에 다시 열려요. 그동안에도 기기에 저장된 안전 카드는 무료로 계속 사용할 수 있어요.",
+                de: "Live-Antworten werden im nächsten Zeitraum wieder aufgefüllt. Bis dahin bleiben alle lokalen Sicherheitskarten und Guides kostenlos offline nutzbar."
             )
         case .serviceDegraded:
             LioTripLocaleCopy.pick(
@@ -1094,7 +1142,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "お客様の通信環境の問題ではなく、こちら側が一時的に混み合っています。少し待ってから再試行するか、下のオフラインカードをご利用ください。",
                 ru: "Дело не в вашем интернете — наш сервис временно загружен. Попробуйте чуть позже или откройте офлайн-карточки ниже.",
                 es: "No es problema de tu conexión: nuestro servicio está momentáneamente ocupado. Reintenta en unos instantes o abre tus tarjetas abajo.",
-                ko: "네트워크 문제가 아니라 안내 서비스가 잠시 붐비고 있어요. 잠시 후 다시 시도하거나 아래 오프라인 도구를 열어 보세요."
+                ko: "네트워크 문제가 아니라 안내 서비스가 잠시 붐비고 있어요. 잠시 후 다시 시도하거나 아래 오프라인 도구를 열어 보세요.",
+                de: "Es liegt nicht an deiner Verbindung — unser Dienst ist kurzzeitig stark ausgelastet. Versuche es gleich erneut oder nutze deine Offline-Karten unten."
             )
         case .budgetPaused:
             LioTripLocaleCopy.pick(
@@ -1105,7 +1154,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "サービスの安定を守るため、リアルタイム案内を一時的に止めています。運転手カード・安全ガイド・地下鉄マップは引き続き使えます。",
                 ru: "Чтобы сохранить стабильность сервиса, живые ответы временно на паузе. Все карточки, памятки и схемы метро продолжают работать.",
                 es: "Para mantener la estabilidad del servicio, las respuestas en directo están en pausa temporal. Tus tarjetas, guías y mapas siguen listos.",
-                ko: "안정적인 서비스를 위해 실시간 답변을 잠시 멈춰 두었어요. 기사 카드, 안전 가이드, 지하철 노선도는 지금도 그대로 쓸 수 있어요."
+                ko: "안정적인 서비스를 위해 실시간 답변을 잠시 멈춰 두었어요. 기사 카드, 안전 가이드, 지하철 노선도는 지금도 그대로 쓸 수 있어요.",
+                de: "Damit der Dienst für alle zuverlässig bleibt, sind Live-Antworten kurz pausiert. Alle Offline-Karten, Sicherheitshinweise und U-Bahn-Pläne funktionieren weiter."
             )
         }
     }
@@ -1119,7 +1169,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
             ja: "オフラインで使える機能",
             ru: "Продолжить без интернета",
             es: "Sigue usando sin conexión",
-            ko: "오프라인으로 계속 이용하기"
+            ko: "오프라인으로 계속 이용하기",
+            de: "Offline weiter nutzen"
         )
     }
 
@@ -1135,7 +1186,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "\(clock) 後に再試行",
                 ru: "Повторить через \(clock)",
                 es: "Reintentar en \(clock)",
-                ko: "\(clock) 후 다시 시도"
+                ko: "\(clock) 후 다시 시도",
+                de: "In \(clock) erneut versuchen"
             )
         }
         switch state {
@@ -1148,7 +1200,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "再試行",
                 ru: "Повторить",
                 es: "Reintentar",
-                ko: "다시 시도"
+                ko: "다시 시도",
+                de: "Erneut versuchen"
             )
         case .freeQuotaExhausted, .budgetPaused:
             return LioTripLocaleCopy.pick(
@@ -1159,7 +1212,8 @@ public struct LioRecoveryDescriptor: Equatable, Hashable, Sendable {
                 ja: "もう一度確認",
                 ru: "Проверить снова",
                 es: "Comprobar de nuevo",
-                ko: "다시 확인"
+                ko: "다시 확인",
+                de: "Erneut prüfen"
             )
         }
     }

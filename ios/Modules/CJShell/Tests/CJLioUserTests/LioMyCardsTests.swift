@@ -618,8 +618,8 @@ import Testing
             #expect(!LioMyCardsCopy.title(language).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             #expect(!LioMyCardsCopy.subtitle(language).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         }
-        #expect(Set(LioLanguage.allCases.map(LioMyCardsCopy.title)).count == 7)
-        #expect(Set(LioLanguage.allCases.map(LioMyCardsCopy.subtitle)).count == 7)
+        #expect(Set(LioLanguage.allCases.map(LioMyCardsCopy.title)).count == 8)
+        #expect(Set(LioLanguage.allCases.map(LioMyCardsCopy.subtitle)).count == 8)
     }
 
     @Test func accountFoldersRegistersMyCardsDirectoryName() {

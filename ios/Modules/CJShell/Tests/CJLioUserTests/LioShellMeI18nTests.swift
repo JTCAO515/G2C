@@ -3,11 +3,11 @@ import Testing
 @testable import CJLioUser
 
 struct LioShellMeI18nTests {
-    private let newLanguages: [LioLanguage] = [.french, .japanese, .russian, .spanish, .korean]
+    private let newLanguages: [LioLanguage] = [.french, .japanese, .russian, .spanish, .korean, .german]
     private let allLanguages = LioLanguage.allCases
     private let allEnabledPolicy = LioI18nPolicy(sevenLanguageEnabled: true, enabledLanguages: Set(LioLanguage.allCases))
 
-    @Test func icpFilingTranslatesOnlyLabelAcrossSevenLanguages() {
+    @Test func icpFilingTranslatesOnlyLabelAcrossEightLanguages() {
         var labels = Set<String>()
         for language in allLanguages {
             let label = LioIcpFiling.label(language)
@@ -17,34 +17,38 @@ struct LioShellMeI18nTests {
             #expect(line.hasSuffix(LioIcpFiling.number), "\(language.bcp47): \(line)")
             labels.insert(label)
         }
-        #expect(labels.count == 7)
+        #expect(labels.count == 8)
         #expect(LioIcpFiling.number == "粤ICP备2026210160号-2A")
     }
 
     @Test func languagePickerModelEnforcesDefaultPolicyAndPilotSubsets() {
-        // Default policy exposes strictly English and Simplified Chinese.
-        #expect(LioMeLanguagePickerModel.availableLanguages() == [.english, .chinese])
-        #expect(LioMeLanguagePickerModel.availableLanguages(policy: .defaultPolicy) == [.english, .chinese])
-        for language in newLanguages {
-            #expect(LioMeLanguagePickerModel.select(language, policy: .defaultPolicy) == .english)
+        // Default policy unlocks all 8 languages.
+        #expect(LioMeLanguagePickerModel.availableLanguages() == allLanguages)
+        #expect(LioMeLanguagePickerModel.availableLanguages(policy: .defaultPolicy) == allLanguages)
+        for language in allLanguages {
+            #expect(LioMeLanguagePickerModel.select(language, policy: .defaultPolicy) == language)
         }
 
-        // Gate off ignores enabled list.
-        let gateOff = LioI18nPolicy(sevenLanguageEnabled: false, enabledLanguageList: "ja,ko,fr")
+        // Gate off ignores enabled list and clamps to en/zh.
+        let gateOff = LioI18nPolicy(sevenLanguageEnabled: false, enabledLanguageList: "ja,ko,fr,de")
         #expect(LioMeLanguagePickerModel.availableLanguages(policy: gateOff) == [.english, .chinese])
+        for language in newLanguages {
+            #expect(LioMeLanguagePickerModel.select(language, policy: gateOff) == .english)
+        }
 
         // Pilot subset enables only the requested languages plus baseline en/zh.
-        let pilot = LioI18nPolicy(sevenLanguageEnabled: true, enabledLanguageList: "ja,ko")
-        #expect(LioMeLanguagePickerModel.availableLanguages(policy: pilot) == [.english, .chinese, .japanese, .korean])
+        let pilot = LioI18nPolicy(sevenLanguageEnabled: true, enabledLanguageList: "ja,ko,de")
+        #expect(LioMeLanguagePickerModel.availableLanguages(policy: pilot) == [.english, .chinese, .japanese, .korean, .german])
         #expect(LioMeLanguagePickerModel.select(.japanese, policy: pilot) == .japanese)
         #expect(LioMeLanguagePickerModel.select(.korean, policy: pilot) == .korean)
+        #expect(LioMeLanguagePickerModel.select(.german, policy: pilot) == .german)
         #expect(LioMeLanguagePickerModel.select(.french, policy: pilot) == .english)
         #expect(LioMeLanguagePickerModel.select(.russian, policy: pilot) == .english)
 
-        // All-enabled policy exposes all 7 in canonical order with unique autonyms and short tags.
+        // All-enabled policy exposes all 8 in canonical order with unique autonyms and short tags.
         #expect(LioMeLanguagePickerModel.availableLanguages(policy: allEnabledPolicy) == allLanguages)
-        #expect(Set(allLanguages.map(LioMeLanguagePickerModel.accessibilityValue)).count == 7)
-        #expect(Set(allLanguages.map(LioMeLanguagePickerModel.shortLabel)).count == 7)
+        #expect(Set(allLanguages.map(LioMeLanguagePickerModel.accessibilityValue)).count == 8)
+        #expect(Set(allLanguages.map(LioMeLanguagePickerModel.shortLabel)).count == 8)
         for language in allLanguages {
             #expect(LioMeLanguagePickerModel.select(language, policy: allEnabledPolicy) == language)
             #expect(!LioMeLanguagePickerModel.title(language).isEmpty)
@@ -242,7 +246,9 @@ struct LioShellMeI18nTests {
                 #expect(!LioSignInACopy.rule(rule, language).isEmpty)
             }
         }
-        #expect(Set(allLanguages.map(LioSignInACopy.languageShortTag)).count == 7)
+        #expect(Set(allLanguages.map(LioSignInACopy.languageShortTag)).count == 8)
+        #expect(LioSignInACopy.wrongCode(.german, left: 1).contains("1 Versuch"))
+        #expect(LioSignInACopy.wrongCode(.german, left: 3).contains("3 Versuche"))
         #expect(LioSignInACopy.wrongCode(.russian, left: 1).contains("1 попытка"))
         #expect(LioSignInACopy.wrongCode(.russian, left: 2).contains("2 попытки"))
         #expect(LioSignInACopy.wrongCode(.russian, left: 5).contains("5 попыток"))
@@ -336,7 +342,10 @@ struct LioShellMeI18nTests {
         for language in newLanguages {
             #expect(LioAIDisclosureFeature.text(language) != LioAIDisclosureFeature.text(.english))
             #expect(LioAIDisclosureFeature.text(language) != LioAIDisclosureFeature.text(.chinese))
-            #expect(LioOfflineCopy.title(language) != LioOfflineCopy.title(.english))
+            if language != .german { // German uses the standard loanword "Offline".
+                #expect(LioOfflineCopy.title(language) != LioOfflineCopy.title(.english))
+            }
+            #expect(LioOfflineCopy.intro(language) != LioOfflineCopy.intro(.english))
             #expect(LioOfflineCopy.title(language) != LioOfflineCopy.title(.chinese))
         }
     }

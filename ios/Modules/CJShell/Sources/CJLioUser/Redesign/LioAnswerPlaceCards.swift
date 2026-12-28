@@ -67,7 +67,16 @@ struct LioAnswerPlaceCards: View {
             }
             .scrollIndicators(.hidden)
             .accessibilityElement(children: .contain)
-            .accessibilityLabel(language.text("Places in this answer", "这条回答里的地点"))
+            .accessibilityLabel(language.pick(
+                en: "Places in this answer",
+                zh: "这条回答里的地点",
+                fr: "Lieux de cette réponse",
+                ja: "この回答に含まれる場所",
+                ru: "Места в этом ответе",
+                es: "Lugares en esta respuesta",
+                ko: "이 답변의 장소",
+                de: "Orte in dieser Antwort"
+            ))
         }
     }
 
@@ -81,7 +90,7 @@ struct LioAnswerPlaceCards: View {
             .frame(height: LioTheme.PlaceImage.artworkHeight)
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
                 Text(place.nameZH).lioTypeface(.hanziStop).lineLimit(typeSize.isAccessibilitySize ? nil : 1)
-                if language == .english, place.nameEN != place.nameZH {
+                if language != .chinese, place.nameEN != place.nameZH {
                     meta(place.nameEN)
                 }
                 if let duration = duration(place) { meta(duration) }
@@ -104,12 +113,24 @@ struct LioAnswerPlaceCards: View {
     }
 
     private func duration(_ place: LioPlace) -> String? {
-        place.visitMinutes.map { language.text("\($0) min", "\($0) 分钟") }
+        place.visitMinutes.map { minutes in
+            language.pick(
+                en: "\(minutes) min",
+                zh: "\(minutes) 分钟",
+                fr: "\(minutes) min",
+                ja: "\(minutes)分",
+                ru: "\(minutes) мин",
+                es: "\(minutes) min",
+                ko: "\(minutes)분",
+                de: "\(minutes) Min."
+            )
+        }
     }
 
     private func spoken(_ place: LioPlace) -> String {
-        [place.nameZH, language == .english && place.nameEN != place.nameZH ? place.nameEN : nil, duration(place)]
-            .compactMap { $0 }.joined(separator: language.text(", ", "，"))
+        let separator = language.pick(en: ", ", zh: "，", fr: ", ", ja: "、", ru: ", ", es: ", ", ko: ", ", de: ", ")
+        return [place.nameZH, language != .chinese && place.nameEN != place.nameZH ? place.nameEN : nil, duration(place)]
+            .compactMap { $0 }.joined(separator: separator)
     }
 
     private func glyph(_ category: LioPlace.Category) -> Character {

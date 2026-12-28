@@ -16,10 +16,10 @@ struct LioColdStartRecoveryTests {
             .appendingPathComponent("Sources/CJLioUser")
     }
 
-    // MARK: - 1. 7-Language Coverage & Copy Hygiene
+    // MARK: - 1. 8-Language Coverage & Copy Hygiene
 
     @Test func onboardingValueDeckCoversAllSevenLanguagesCleanly() {
-        #expect(LioLanguage.allCases.count == 7)
+        #expect(LioLanguage.allCases.count == 8)
         #expect(LioOnboardingValueDeck.cards.count == 3)
 
         for card in LioOnboardingValueDeck.cards {
@@ -127,7 +127,7 @@ struct LioColdStartRecoveryTests {
     }
 
     @Test func unsupportedLanguageTagsFallBackToEnglishNotChinese() {
-        let unsupported = ["ar", "de", "zh-Hant", "zh-TW", "zh-HK", "", "xx-YY"]
+        let unsupported = ["ar", "pt-BR", "zh-Hant", "zh-TW", "zh-HK", "", "xx-YY"]
         let state = LioRecoveryState.budgetPaused.descriptor(for: .english)
         for tag in unsupported {
             let normalized = LioLanguage(normalizing: tag)
@@ -135,6 +135,7 @@ struct LioColdStartRecoveryTests {
             #expect(state.title(for: normalized) == state.title(for: .english))
             #expect(state.title(for: normalized) != state.title(for: .chinese))
         }
+        #expect(LioLanguage(normalizing: "de-DE") == .german)
         #expect(LioColdStartCopySafety.violations(in: "Todo lo offline sigue disponible.").isEmpty)
         #expect(LioColdStartCopySafety.violations(in: "TODO: replace copy").contains("TODO"))
         #expect(LioColdStartCopySafety.violations(in: "Error 503 service_budget_paused").contains("503"))

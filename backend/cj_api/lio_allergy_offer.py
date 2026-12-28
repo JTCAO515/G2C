@@ -19,7 +19,7 @@ from .lio_safety_said import _ALLERGY_THING, _NOT_FOOD as _NON_FOOD
 from .lio_harness.data import OfferShow
 
 ALLERGY_LEXICON_PATH = Path(__file__).with_name('lio_allergy_lexicon.v1.json')
-I18N_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko')
+I18N_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko', 'de')
 
 # The App's nine (LioFoodAllergen raw values), in the order the page lists them. They are the interface: never changed.
 KEYS = ('peanut', 'treeNuts', 'shellfish', 'fish', 'egg', 'milk', 'wheat', 'soy', 'sesame')
@@ -69,6 +69,8 @@ _I18N_ALL_CLEAR_CLAUSE = re.compile(
     r'|^(?:en realidad[ ,]+)?(?:ya )?no tengo (?:ninguna )?alergias?(?: alimentarias?)?$'
     r'|^(?:en realidad[ ,]+)?(?:ya )?no soy alergic[oa]$'
     r'|^(?:사실[ ,]+)?(?:저는|나는)? ?(?:식품 )?알레르기가? ?(?:없어요|없습니다|없어|아니에요|아닙니다|나았어요)$'
+    r'|^(?:eigentlich[ ,]+)?(?:ich habe )?(?:keine|nicht mehr) (?:lebensmittel)?allergien?$'
+    r'|^(?:eigentlich[ ,]+)?(?:ich bin )?(?:nicht|nicht mehr) allergisch$'
 )
 _I18N_FR_SPECIFIC = re.compile(
     r"\b(?:je suis|nous sommes|mon [\w-]+ est|ma [\w-]+ est) (?:aussi |tres |severement )?allergique\b"
@@ -80,12 +82,26 @@ _I18N_FR_SPECIFIC = re.compile(
     r"|\baucune allergie\b|\bplus d['’]?allergie\b"
 )
 _I18N_ES_SPECIFIC = re.compile(r'\balerg\w*|\banafilax\w*|\banafilact\w*|\bceliac\w*')
+_I18N_DE_SPECIFIC = re.compile(
+    r'\b(?:ich bin|wir sind|mein [\w-]+ ist|meine [\w-]+ ist) (?:auch |sehr |stark |schwer )?allergisch\b'
+    r'|\bich habe (?:eine |starke |schwere )?(?:starke |schwere )?[a-z]*allergien?\b'
+    r'|\b[a-z]+allergien?\b|\ballergisch gegen\b'
+    r'|\bgegen\s+[^.;!?\n]{1,64}\s+allergisch\b'
+    r'|\bkeine allergien?\b|\bnicht(?: mehr)? allergisch\b'
+    r'|\bzoe?liakie\b|\bunvertrae?glichkeit\w*'
+)
+_I18N_LIST_NEGATION = re.compile(
+    r'\b(?:nicht|kein\w*|pas|jamais|no|nunca|not|never|sin|sans|ohne)\b'
+    r'|(?<![а-я])(?:не|нет|без)(?![а-я])'
+    r'|不是|没有|なし|ない|없'
+)
 _I18N_QUESTION_DOUBT = re.compile(
     r"\bqu['’]?est-ce qu['’]?une allergie\b|\best-ce que je suis allergique\b|\bque es una alergia\b|\bsoy alergic[oa]\s*\?"
+    r'|\bwas ist eine allergie\b|\bbin ich allergisch\s*\?'
     r'|アレルギーとは|アレルギーですか|что такое аллергия|есть ли у меня аллергия|알레르기가? ?뭐예요|알레르기인가요'
 )
 _I18N_CLAUSE_SPLIT = re.compile(
-    r'([,，;；]+|\b(?:mais|pero|но)\b|しかし|でも|ですが|ますが|けれど|けど|ものの|하지만|지만|는데|그런데)|(、+)'
+    r'([,，;；]+|\b(?:mais|pero|aber|но)\b|しかし|でも|ですが|ますが|けれど|けど|ものの|하지만|지만|는데|그런데)|(、+)'
 )
 _I18N_EXCEPTION = {
     'fr': re.compile(r"\b(?:sauf|hormis|excepte|a l['’]?exception|a part)\b|\bhors\b(?!\s*d['’]?oeuvre)"),
@@ -93,6 +109,7 @@ _I18N_EXCEPTION = {
     'ru': re.compile(r'(?<![а-я])(?:кроме|за исключением|помимо|исключая)(?![а-я])'),
     'es': re.compile(r'\b(?:excepto|aparte del?|con excepcion del?)\b|(?<!\ba )\bsalvo\b'),
     'ko': re.compile(r'외(?:에|의)|제외|빼고|(?<![가-힣])외(?![가-힣])'),
+    'de': re.compile(r'\b(?:ausser|außer|abgesehen von|mit ausnahme von)\b'),
 }
 
 
@@ -155,6 +172,8 @@ def _i18n_detect_locales(folded):
         out.append('fr')
     elif _I18N_ES_SPECIFIC.search(folded):
         out.append('es')
+    elif _I18N_DE_SPECIFIC.search(folded):
+        out.append('de')
     for locale in ('ja', 'ru', 'ko'):
         if any(pat.search(folded) for pat in lex['triggers'][locale]) or any(pat.search(folded) for pat in lex['reactions'][locale]):
             out.append(locale)
@@ -178,15 +197,23 @@ def _i18n_read_sentence(raw_sentence):
             continue
         has_exception = bool(_I18N_EXCEPTION[locale].search(folded))
         pending_parts = []
+        list_active = False
         pos = 0
         for edge in (*_I18N_CLAUSE_SPLIT.finditer(folded), None):
             end = edge.start() if edge is not None else len(folded)
             part = folded[pos:end].strip()
             pos = edge.end() if edge is not None else len(folded)
             is_ja_comma = edge is not None and edge.group(2) is not None
+            is_plain_comma = (
+                edge is not None
+                and edge.group(1) is not None
+                and set(edge.group(1)).issubset({',', '，'})
+            )
             if not part:
                 if not is_ja_comma:
                     pending_parts.clear()
+                if not is_plain_comma:
+                    list_active = False
                 continue
             has_trigger = (
                 any(pat.search(part) for pat in lex['triggers'][locale])
@@ -197,17 +224,31 @@ def _i18n_read_sentence(raw_sentence):
             has_affirm = any(pat.search(part) for pat in lex['affirmations'][locale])
             has_retract = any(pat.search(part) for pat in lex['retractions'][locale])
             if not (has_trigger or has_reaction or has_affirm or has_retract):
+                if list_active and not _I18N_LIST_NEGATION.search(part):
+                    cont_names = _i18n_named(part, locale)
+                    if cont_names:
+                        mentioned = True
+                        added |= cont_names
+                        list_active = is_plain_comma
+                        continue
+                list_active = False
                 if is_ja_comma:
+                    pending_parts.append(part)
+                elif is_plain_comma and locale == 'de' and (
+                    re.search(r'\bgegen\b', part) or bool(pending_parts)
+                ):
                     pending_parts.append(part)
                 else:
                     pending_parts.clear()
                 continue
-            clause = '、'.join((*pending_parts, part)) if pending_parts else part
+            clause = ('、' if locale == 'ja' else ', ').join((*pending_parts, part)) if pending_parts else part
             pending_parts.clear()
             names = _i18n_named(clause, locale)
             if not names and any(pat.search(clause) for pat in lex['non_food'][locale]):
+                list_active = False
                 continue
             if has_retract:
+                list_active = False
                 if not has_exception:
                     if names:
                         strong |= names
@@ -217,6 +258,9 @@ def _i18n_read_sentence(raw_sentence):
             if has_trigger or has_affirm or (has_reaction and names):
                 mentioned = True
                 added |= names
+                list_active = is_plain_comma
+            else:
+                list_active = False
         if has_exception:
             exception_names = _i18n_named(folded, locale)
             if exception_names:

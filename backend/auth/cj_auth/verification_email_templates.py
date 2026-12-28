@@ -20,7 +20,7 @@ SUPPORT_EMAIL = 'admin@go2china.space'
 # ASCII-only, and digit-free.
 REPLY_TO_ALIAS = BRAND_DISPLAY_NAME
 LEGAL_ENTITY_FOOTER = 'Guangzhou Chuangjing Technology Co., Ltd. · go2china.space'
-SUPPORTED_LANGUAGES = ('en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko')
+SUPPORTED_LANGUAGES = ('en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko', 'de')
 FALLBACK_LANGUAGE = 'en'
 CODE = re.compile(r'[0-9]{6}')
 _ZH_SIMPLIFIED_SUBTAGS = frozenset(('hans', 'cn', 'sg'))
@@ -156,6 +156,23 @@ TEMPLATES = {
         ),
         safety_note='본인이 요청하지 않은 경우 이 이메일을 무시하셔도 됩니다. 인증 코드는 누구와도 공유하지 마세요.',
         support_label='고객 지원: ',
+    ),
+    'de': EmailTemplate(
+        bcp47='de-DE',
+        subject='Go To China — Ihr Bestätigungscode',
+        heading='Bestätigungscode',
+        code_prefix='Bestätigungscode: ',
+        validity_badge='Gültig für 10 Minuten · Einmalige Nutzung',
+        validity_line='Gültig für 10 Minuten. Kann nur einmal verwendet werden.',
+        instruction=(
+            'Geben Sie diesen Code in der Go2China-App ein, um fortzufahren: um sich anzumelden, '
+            'ein Konto zu erstellen, Ihr Passwort zurückzusetzen oder eine neue Anmeldemethode zu bestätigen.'
+        ),
+        safety_note=(
+            'Sie haben diesen Code nicht angefordert? Dann können Sie diese E-Mail ignorieren. '
+            'Geben Sie den Code niemals an andere weiter.'
+        ),
+        support_label='Support: ',
     ),
 }
 SUBJECTS = {lang: tpl.subject for lang, tpl in TEMPLATES.items()}

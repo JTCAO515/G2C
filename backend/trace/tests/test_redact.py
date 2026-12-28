@@ -428,3 +428,23 @@ def test_extended_i18n_hostile_inputs_stay_fast(text):
     started = time.monotonic()
     redact_text(text)
     assert time.monotonic() - started < 1.0
+
+
+@pytest.mark.parametrize('text,expected_tag', [
+    ('Ich brauche einen Rollstuhl am Bahnhof.', '[health]'),
+    ('Ich nehme täglich Medikamente gegen Bluthochdruck.', '[health]'),
+    ('Ich habe Zöliakie und eine Laktoseintoleranz.', '[health]'),
+    ('Ich bin allergisch gegen Erdnüsse und Meeresfrüchte.', '[health]'),
+    ('Ich gehe auf Krücken und trage ein Hörgerät.', '[health]'),
+    ('Ich bin Muslim und esse nur halal.', '[religion]'),
+    ('Wir essen kein Schweinefleisch.', '[religion]'),
+    ('Ich bin jüdisch und halte den Schabbat.', '[religion]'),
+])
+def test_german_health_and_religion_sentences_are_redacted_with_umlauts(text, expected_tag):
+    out = redact_text(text)
+    assert out == expected_tag + '.', (text, out)
+
+
+def test_german_religious_landmarks_are_preserved():
+    text = 'Wir möchten morgen die Große Moschee und den Himmelstempel besichtigen.'
+    assert redact_text(text) == text

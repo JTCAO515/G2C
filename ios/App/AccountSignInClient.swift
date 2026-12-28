@@ -118,7 +118,7 @@ final class AccountSignInClient: NSObject {
 
     private func email(_ address: String) async -> LioFormalOutcome {
         do {
-            let request = try AccountSignIn.challengeRequest(email: address, language: language() == .chinese ? "zh" : "en")
+            let request = try AccountSignIn.challengeRequest(email: address, language: language().wireCode)
             let attempt = accounts.beginFormalSignInAttempt()
             let (body, http) = try await read(request)
             try accounts.checkFormalSignIn(attempt)

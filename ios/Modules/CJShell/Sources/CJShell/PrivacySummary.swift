@@ -25,6 +25,7 @@ public enum PrivacySummary {
         case .russian: "Кратко о конфиденциальности"
         case .spanish: "Resumen de privacidad"
         case .korean: "개인정보 요약"
+        case .german: "Datenschutzübersicht"
         }
     }
 
@@ -37,6 +38,7 @@ public enum PrivacySummary {
         case .russian: "Конфиденциальность 2.0 · Зарубежный релиз App Store v1.0, единая поддержка admin@go2china.space, права GDPR/CCPA/PDPO и категории отключённых напоминаний при согласии. Подробнее."
         case .spanish: "Privacidad 2.0 · Lanzamiento internacional App Store v1.0, soporte unificado admin@go2china.space, derechos RGPD/CCPA/PDPO y categorías de recordatorios silenciados si se activan. Más información."
         case .korean: "개인정보 2.0 · App Store v1.0 해외 출시, 통합 지원 admin@go2china.space, GDPR/CCPA/PDPO 권리 및 공유 선택 시 음소거 알림 카테고리 안내가 업데이트되었습니다. 자세히 보기."
+        case .german: "Datenschutz 2.0 · Internationale App-Store-Version v1.0, einheitlicher Support unter admin@go2china.space, DSGVO/CCPA/PDPO-Rechte und stummgeschaltete Erinnerungskategorien bei Freigabe. Mehr erfahren."
         }
     }
 
@@ -54,6 +56,7 @@ public enum PrivacySummary {
         case .russian: "Политика конфиденциальности обновлена до версии \(release.version) (вступает в силу \(release.effectiveDate)). Откройте краткий обзор."
         case .spanish: "Política de privacidad actualizada a la versión \(release.version) (vigente desde el \(release.effectiveDate)). Consulta el resumen."
         case .korean: "개인정보 처리방침이 \(release.version) 버전으로 업데이트되었습니다(시행일: \(release.effectiveDate)). 요약에서 자세히 확인하세요."
+        case .german: "Datenschutzerklärung auf Version \(release.version) aktualisiert (gültig ab \(release.effectiveDate)). Details stehen in der Übersicht."
         }
     }
 
@@ -66,6 +69,7 @@ public enum PrivacySummary {
         case .russian: "Версия политики \(release.version) · С \(release.effectiveDate)"
         case .spanish: "Versión \(release.version) · Vigente desde \(release.effectiveDate)"
         case .korean: "정책 버전 \(release.version) · 시행일 \(release.effectiveDate)"
+        case .german: "Richtlinienversion \(release.version) · Gültig ab \(release.effectiveDate)"
         }
     }
 
@@ -89,6 +93,7 @@ public enum PrivacySummary {
         case .russian: "Версия \(release.version) новее встроенного обзора (\(currentVersion)). Полный текст доступен на \(policyURL)."
         case .spanish: "La versión \(release.version) es más reciente que el resumen integrado (\(currentVersion)). Consulta la política completa en \(policyURL)."
         case .korean: "버전 \(release.version)은 앱 내장 요약(\(currentVersion))보다 최신입니다. 전체 방침은 \(policyURL)에서 확인하세요."
+        case .german: "Version \(release.version) ist neuer als die in dieser App hinterlegte Übersicht (\(currentVersion)). Die vollständige Erklärung findest du unter \(policyURL)."
         }
     }
 
@@ -101,6 +106,7 @@ public enum PrivacySummary {
         case .russian: "Оператор Go2China — Guangzhou Chuangjing Technology Co., Ltd."
         case .spanish: "Go2China está operado por Guangzhou Chuangjing Technology Co., Ltd."
         case .korean: "Go2China는 Guangzhou Chuangjing Technology Co., Ltd.에서 운영합니다."
+        case .german: "Go2China wird von Guangzhou Chuangjing Technology Co., Ltd. betrieben."
         }
     }
 
@@ -113,6 +119,7 @@ public enum PrivacySummary {
         case .russian: "Политика конфиденциальности Go2China 2.0 действует с 28 декабря 2026 года. Доступность функций зависит от версии приложения и аккаунта. Полный текст: \(policyURL) ."
         case .spanish: "La Política de privacidad 2.0 de Go2China se aplica desde el 28 de diciembre de 2026. Las funciones dependen de tu versión y cuenta. Política completa: \(policyURL) ."
         case .korean: "Go2China 개인정보 처리방침 2.0은 2026년 12월 28일부터 적용됩니다. 기능은 앱 버전과 계정에 따라 달라질 수 있습니다. 전체 정책: \(policyURL) ."
+        case .german: "Die Go2China-Datenschutzerklärung 2.0 gilt ab dem 28. Dezember 2026. Der Funktionsumfang hängt von deiner App-Version und deinem Konto ab. Vollständige Erklärung: \(policyURL) ."
         }
     }
 
@@ -129,6 +136,7 @@ public enum PrivacySummary {
                     case .russian: "Какие данные мы обрабатываем"
                     case .spanish: "Qué datos tratamos"
                     case .korean: "처리하는 정보"
+                    case .german: "Welche Daten wir verarbeiten"
                     }
                 }(),
                 text: {
@@ -140,6 +148,7 @@ public enum PrivacySummary {
                     case .russian: "Вы входите через Apple, Google или почту; данные входа хранятся в связке ключей устройства. Мы обрабатываем сообщения для Lio, сохранённые поездки, согласованные записи памяти, ввод в инструментах и счётчики использования. «Такси», «Рядом» и «Где я?» обращаются к геолокации только с вашего разрешения в приложении и системном окне. Сервис в Гонконге передаёт точку подачи в DiDi и снижает точность примерно до 100 м для поиска AMap в материковом Китае; координаты за его пределами в AMap не отправляются. Геолокация не хранится с аккаунтом. Карточки показа, медицинская карточка и карточка возвращения в отель остаются только на телефоне и не загружаются; при заказе такси в отель его название и координаты отправляются как пункт назначения. После входа мы просим заполнить профиль: как к вам обращаться, месяц и год рождения (без дня) для обращения и проверки возраста 18+. Также можно выбрать темы помощи и отметить потребности (вегетарианство, халяль, аллергии, ограниченная мобильность, дети, пожилые или своя заметка); пункт сохраняется только если отмечен. Профиль хранится на сервере с аккаунтом, доступен для просмотра, изменения и удаления; сейчас он только хранится и не передаётся моделям ИИ. Необязательный аватар сохраняет только ID набора без загрузки фото, его можно сменить или убрать в разделе «Профиль». Время обновления отражает правки профиля или памяти, но не использование в ответах."
                     case .spanish: "Inicias sesión con Apple, Google o correo, y tus credenciales se guardan en el llavero de este dispositivo. Tratamos lo que envías a Lio, los viajes guardados, los recuerdos que aceptas conservar, lo que escribes en las herramientas y los recuentos de uso. Taxi, Cerca y ¿Dónde estoy? acceden a tu ubicación solo con tu permiso en la app y en el aviso del sistema. Nuestro servicio en Hong Kong envía la recogida a DiDi y reduce la precisión a unos 100 m en China continental para búsquedas en AMap; las coordenadas fuera de China continental no se envían a AMap. No guardamos tu ubicación con tu cuenta. Las tarjetas para mostrar, la tarjeta médica y la de regreso al hotel permanecen solo en este teléfono y no se suben; al pedir un taxi al hotel, su nombre y ubicación se envían como destino. Al iniciar sesión pedimos completar tu perfil: cómo llamarte y tu mes y año de nacimiento (sin día) para dirigirnos a ti y confirmar que tienes 18 años o más. También puedes indicar en qué quieres ayuda y marcar necesidades (vegetariano, halal, alergias, movilidad reducida, viaje con niños o mayores, o una línea propia); solo se guarda lo que marcas. El perfil se conserva con tu cuenta en el servidor para verlo, cambiarlo y eliminarlo; por ahora solo se almacena y no se envía a modelos de IA. Un avatar opcional guarda solo un ID predefinido sin subir fotos y se cambia en Yo. Las fechas de actualización reflejan cambios del perfil o recuerdos, no lo que usó Lio."
                     case .korean: "Apple, Google 또는 이메일로 로그인하며 로그인 정보는 기기 키체인에 보관됩니다. Lio에 보낸 내용, 저장한 여행, 저장에 동의한 기억, 도구 입력 내용, 사용 횟수를 처리합니다. 택시, 주변, ‘여기가 어디지?’는 앱과 시스템 권한 허용 시에만 위치를 읽습니다. 홍콩 서비스는 출발지를 DiDi로 보내며 중국 본토의 AMap 주소·주변 검색에는 약 100m 정확도로 낮춰 전송하고 중국 본토 밖 좌표는 AMap으로 보내지 않습니다. 위치는 계정과 함께 저장하지 않습니다. 보여주기 카드, 의료 카드, 호텔 복귀 카드 등 기기에 입력한 정보는 이 휴대전화에만 남고 업로드되지 않으며, 호텔로 택시를 부를 때는 호텔 이름과 위치가 목적지로 전송됩니다. 로그인 후 호칭과 출생 연월(일 제외)을 요청해 호칭과 만 18세 이상 확인에 사용합니다. 도움이 필요한 분야와 항목(채식, 할랄, 알레르기, 거동 불편, 아이·어르신 동행, 직접 입력)도 선택할 수 있으며 체크한 항목만 저장됩니다. 프로필은 서버 계정에 저장되어 조회·수정·삭제할 수 있으며 현재는 저장 및 표시용으로 AI 모델에 전송되지 않습니다. 선택형 아바타는 사진 업로드 없이 프리셋 ID만 저장하며 ‘내 정보’에서 변경하거나 삭제할 수 있습니다. 업데이트 시각은 프로필이나 기억 변경을 나타내며 답변에 사용된 항목을 뜻하지 않습니다."
+                    case .german: "Du meldest dich mit Apple, Google oder per E-Mail an; deine Anmeldedaten bleiben im Schlüsselbund dieses Geräts. Wir verarbeiten deine Nachrichten an Lio, gespeicherte Reisen, bestätigte Erinnerungen, Eingaben in den Tools und Nutzungszähler. Taxi, In der Nähe und Wo bin ich? nutzen deinen Standort nur nach deiner Freigabe in der App und im Systemdialog. Unser Dienst in Hongkong sendet den Abholpunkt an DiDi und vergröbert Koordinaten in Festlandchina für AMap-Suchen auf etwa 100 m; Koordinaten außerhalb Festlandchinas werden nicht an AMap übermittelt. Dein Standort wird nicht in deinem Konto gespeichert. Lokal ausgefüllte Karten (Zeigekarten, medizinische Karte, Hotel-Rückfahrkarte) bleiben nur auf diesem Gerät; bei einer Taxifahrt zum Hotel werden Name und Standort des Hotels als Ziel übermittelt. Nach der Anmeldung fragen wir nach deinem Profil: Anrede sowie Geburtsmonat und -jahr (ohne Tag) zur Altersprüfung ab 18 Jahren. Optionale Themen und Hinweise (vegetarisch, halal, Allergien, eingeschränkte Mobilität, Reisen mit Kindern oder Senioren oder eine eigene Zeile) werden nur gespeichert, wenn du sie auswählst; sie bleiben zur Ansicht und Löschung in deinem Konto und werden derzeit nicht an KI-Modelle gesendet. Ein optionaler Avatar speichert nur eine Vorlagen-ID ohne Foto-Upload. Zeitstempel zeigen nur Profil- oder Erinnerungsänderungen."
                     }
                 }()
             ),
@@ -154,6 +163,7 @@ public enum PrivacySummary {
                     case .russian: "Где хранятся данные и кто их получает"
                     case .spanish: "Dónde se guarda y quién lo recibe"
                     case .korean: "저장 위치 및 수신자"
+                    case .german: "Speicherort und Empfänger"
                     }
                 }(),
                 text: {
@@ -165,6 +175,7 @@ public enum PrivacySummary {
                     case .russian: "Ваши данные хранятся в Гонконге, Китай (Alibaba Cloud). Для ответов, перевода и распознавания меню контент отправляется в Alibaba Cloud Model Studio в Пекине; часть ответов Lio формируется DeepSeek в материковом Китае. Мы не обучаем модели ИИ на ваших данных, а в релизе App Store v1.0 выборка чатов отключена. Если включить обмен в «Напоминаниях», модель получает отключённые категории (включая значения по умолчанию), чтобы не присылать лишние напоминания. При включении DeepSeek также может готовить подсказки по ограниченным фактам без вашего аккаунта и названий пунктов. Запросы инструментов уходят в AMap, DiDi и VariFlight в материковом Китае без привязки к аккаунту."
                     case .spanish: "Tus datos se almacenan en Hong Kong, China (Alibaba Cloud). Para responder, traducir y leer menús, el contenido se envía a Alibaba Cloud Model Studio en Pekín; algunas respuestas del chat de Lio las genera DeepSeek en China continental. No usamos tus entradas para entrenar modelos de IA y la versión App Store v1.0 desactiva el muestreo de revisión de chats. Si activas compartir en Recordatorios, el modelo recibe las categorías silenciadas, incluidas las predeterminadas, para evitar avisos no deseados. Si está habilitado, DeepSeek también puede redactar sugerencias con datos limitados sin tu cuenta ni nombres de actividades. Las búsquedas de herramientas van a AMap, DiDi y VariFlight en China continental sin tu cuenta."
                     case .korean: "데이터는 중국 홍콩(Alibaba Cloud)에 저장됩니다. 답변, 번역, 메뉴 인식을 위해 내용이 베이징의 Alibaba Cloud Model Studio로 전송되며, 일부 Lio 채팅 답변은 중국 본토의 DeepSeek이 생성합니다. 입력 내용은 AI 모델 학습에 사용하지 않으며 App Store v1.0에서는 대화 샘플 검토 기능이 꺼져 있습니다. 알림에서 공유를 켜면 원치 않는 알림을 줄이기 위해 기본 꺼짐 항목을 포함한 음소거 카테고리가 응답 모델에 전달됩니다. 기능 활성화 시 DeepSeek은 계정이나 일정 항목명 없이 제한된 사실만으로 알림 제안을 작성할 수 있습니다. 도구 검색은 계정 정보 없이 중국 본토의 AMap, DiDi, VariFlight로 전송됩니다."
+                    case .german: "Deine Daten werden in Hongkong, China (Alibaba Cloud) gespeichert. Für Antworten, Übersetzungen und Speisekarten-Scans werden Inhalte an Alibaba Cloud Model Studio in Peking gesendet; einige Lio-Chatantworten erstellt DeepSeek in Festlandchina. Wir nutzen deine Eingaben nicht zum Training von KI-Modellen, und in App Store v1.0 ist die Chat-Stichprobenprüfung deaktiviert. Wenn du die Freigabe unter Erinnerungen aktivierst, erhält das Antwortmodell stummgeschaltete Kategorien (inkl. Standardwerte), um unerwünschte Hinweise zu vermeiden. Bei Aktivierung kann DeepSeek zudem Erinnerungsvorschläge aus begrenzten Fakten ohne Konto- oder Programmpunktnamen entwerfen. Tool-Suchen gehen ohne Kontoangaben an AMap, DiDi und VariFlight in Festlandchina."
                     }
                 }()
             ),
@@ -179,6 +190,7 @@ public enum PrivacySummary {
                     case .russian: "Чего мы не делаем"
                     case .spanish: "Qué no hacemos"
                     case .korean: "하지 않는 일"
+                    case .german: "Was wir nicht tun"
                     }
                 }(),
                 text: {
@@ -190,6 +202,7 @@ public enum PrivacySummary {
                     case .russian: "Мы не продаём ваши данные и не используем их для рекламы. Мы не собираем номера паспортов, удостоверений, банковских карт и ваши контакты."
                     case .spanish: "No vendemos tu información ni la usamos para publicidad. No recopilamos números de pasaporte o documento, tarjetas de pago ni tus contactos."
                     case .korean: "개인정보를 판매하거나 광고에 사용하지 않습니다. 여권·신분증 번호, 결제 카드 번호, 연락처를 수집하지 않습니다."
+                    case .german: "Wir verkaufen deine Daten nicht und nutzen sie nicht für Werbung. Wir erfassen keine Pass- oder Ausweisnummern, Zahlungskartennummern und keine Kontakte."
                     }
                 }()
             ),
@@ -204,6 +217,7 @@ public enum PrivacySummary {
                     case .russian: "Срок хранения"
                     case .spanish: "Cuánto tiempo lo guardamos"
                     case .korean: "보관 기간"
+                    case .german: "Speicherdauer"
                     }
                 }(),
                 text: {
@@ -215,6 +229,7 @@ public enum PrivacySummary {
                     case .russian: "Чаты, поездки и память хранятся до удаления вами или закрытия аккаунта. Отправленные с сообщениями отключённые категории остаются в записях сообщений до удаления аккаунта, даже после очистки чата. Отправленные отзывы и ID вопроса также хранятся до удаления аккаунта. Удаление аккаунта сразу отзывает сеансы и завершается на сервере не позднее 7 календарных дней. Резервные копии обновляются через 30 дней."
                     case .spanish: "Chats, viajes y recuerdos se conservan hasta que los borres o cierres tu cuenta. Las categorías silenciadas enviadas con mensajes permanecen en los registros hasta borrar la cuenta, aunque limpies el historial. Los comentarios enviados y el ID de pregunta también quedan hasta borrar la cuenta. Eliminar la cuenta revoca las sesiones al instante y completa el borrado en servidor en un máximo de 7 días naturales. Las copias de seguridad rotan cada 30 días."
                     case .korean: "채팅, 여행, 기억은 직접 삭제하거나 계정을 닫을 때까지 보관됩니다. 메시지와 함께 전송된 음소거 카테고리는 대화 내역을 지워도 계정 삭제 시까지 메시지 기록에 남습니다. 제출한 의견과 관련 질문 ID도 계정 삭제 시까지 보관됩니다. 계정 삭제를 확인하면 세션이 즉시 해제되며 서버 영구 삭제는 늦어도 7일 이내에 완료됩니다. 백업은 30일 주기로 교체됩니다."
+                    case .german: "Chats, Reisen und Erinnerungen bleiben gespeichert, bis du sie löschst oder dein Konto schließt. Mit Nachrichten übermittelte stummgeschaltete Kategorien verbleiben bis zur Kontolöschung in den Nachrichtenprotokollen, auch wenn du den Chatverlauf leerst. Gesendetes Feedback und die zugehörige Frage-ID bleiben bis zur Kontolöschung erhalten. Eine Kontolöschung widerruft Sitzungen sofort und löscht Serverdaten spätestens innerhalb von 7 Kalendertagen. Backups laufen nach 30 Tagen aus."
                     }
                 }()
             ),
@@ -229,6 +244,7 @@ public enum PrivacySummary {
                     case .russian: "Ваш выбор"
                     case .spanish: "Tus opciones"
                     case .korean: "선택 권한"
+                    case .german: "Deine Wahlmöglichkeiten"
                     }
                 }(),
                 text: {
@@ -240,6 +256,7 @@ public enum PrivacySummary {
                     case .russian: "Обработка ИИ включена по умолчанию для новых входов без сохранённого выбора. Предложения памяти и геолокация запрашиваются отдельно. При доступности каждый отзыв требует вашего согласия. Только при предпросмотре автомаршрута приложение отправляет обе координаты в Карты Apple, даже для точек, выбранных вручную. "
                     case .spanish: "El procesamiento de IA empieza activado en nuevos inicios sin elección guardada. Las sugerencias de memoria y la ubicación piden permiso por separado. Si está disponible, cada envío de comentario requiere tu acuerdo. Solo al previsualizar una ruta en coche la app envía ambas coordenadas a Mapas de Apple, incluso para puntos manuales. "
                     case .korean: "저장된 선택이 없는 신규 로그인 시 AI 처리는 기본적으로 켜져 있습니다. 기억 제안과 위치는 각각 먼저 동의를 구합니다. 지원 시 의견 제출마다 동의를 받습니다. 운전 경로 미리보기를 선택한 경우에만 수동 선택 지점을 포함한 양쪽 좌표를 Apple 지도로 전송합니다. "
+                    case .german: "Die KI-Verarbeitung ist bei neuen Anmeldungen ohne gespeicherte Auswahl zunächst aktiv. Erinnerungsvorschläge und Standort fragen jeweils vorher um Erlaubnis. Sofern verfügbar, erfordert jedes Feedback deine Zustimmung. Nur wenn du eine Fahrroute in der Vorschau öffnest, sendet die App beide Koordinaten an Apple Karten – auch bei manuell gewählten Punkten. "
                     }
                     return base + choices(language, lioPaths: lioPaths)
                 }()
@@ -255,6 +272,7 @@ public enum PrivacySummary {
                     case .russian: "Только для взрослых"
                     case .spanish: "Solo para adultos"
                     case .korean: "성인 전용"
+                    case .german: "Nur für Erwachsene"
                     }
                 }(),
                 text: {
@@ -266,6 +284,7 @@ public enum PrivacySummary {
                     case .russian: "Go2China предназначен для совершеннолетних от 18 лет."
                     case .spanish: "Go2China es para adultos mayores de 18 años."
                     case .korean: "Go2China는 만 18세 이상 성인을 위한 서비스입니다."
+                    case .german: "Go2China richtet sich an Erwachsene ab 18 Jahren."
                     }
                 }()
             ),
@@ -282,6 +301,7 @@ public enum PrivacySummary {
             case .russian: "Удалить память и закрыть аккаунт можно в разделе «Профиль». Геолокацию для Go2China можно отключить в системных настройках. По другим вопросам пишите на admin@go2china.space."
             case .spanish: "Puedes borrar recuerdos y cerrar tu cuenta en Yo. Puedes desactivar la ubicación de Go2China en Ajustes del sistema. Para cualquier otra consulta, escribe a admin@go2china.space."
             case .korean: "‘내 정보’에서 기억 삭제 및 계정 삭제를 할 수 있으며 시스템 설정에서 Go2China 위치 권한을 끌 수 있습니다. 기타 요청은 admin@go2china.space로 문의해 주세요."
+            case .german: "Du kannst Erinnerungen löschen und dein Konto unter „Ich“ schließen. Den Standortzugriff für Go2China kannst du in den Systemeinstellungen deaktivieren. Für weitere Anfragen schreibe an admin@go2china.space."
             }
         }
         let lioLanguage = language.lioLanguage
@@ -295,6 +315,7 @@ public enum PrivacySummary {
             case .russian: "Управление обработкой ИИ: \(path)."
             case .spanish: "Gestiona el procesamiento de IA en \(path)."
             case .korean: "AI 처리는 \(path)에서 관리할 수 있습니다."
+            case .german: "Verwalte die KI-Verarbeitung unter \(path)."
             }
             instructions.append(line)
         }
@@ -307,6 +328,7 @@ public enum PrivacySummary {
             case .russian: "Управление геолокацией: \(path)."
             case .spanish: "Gestiona la ubicación en \(path)."
             case .korean: "위치는 \(path)에서 관리할 수 있습니다."
+            case .german: "Verwalte den Standort unter \(path)."
             }
             instructions.append(line)
         }
@@ -319,6 +341,7 @@ public enum PrivacySummary {
             case .russian: "Удалить память можно в \(path)."
             case .spanish: "Puedes borrar recuerdos en \(path)."
             case .korean: "기억은 \(path)에서 삭제할 수 있습니다."
+            case .german: "Erinnerungen kannst du unter \(path) löschen."
             }
             instructions.append(line)
         }
@@ -331,6 +354,7 @@ public enum PrivacySummary {
             case .russian: "Закрыть аккаунт можно в \(path)."
             case .spanish: "Puedes cerrar tu cuenta en \(path)."
             case .korean: "계정은 \(path)에서 삭제할 수 있습니다."
+            case .german: "Dein Konto kannst du unter \(path) schließen."
             }
             instructions.append(line)
         }
@@ -342,11 +366,12 @@ public enum PrivacySummary {
         case .russian: "Геолокацию для Go2China можно отключить в системных настройках. По другим вопросам пишите на admin@go2china.space."
         case .spanish: "Puedes desactivar la ubicación de Go2China en Ajustes del sistema. Para cualquier otra consulta, escribe a admin@go2china.space."
         case .korean: "시스템 설정에서 Go2China 위치 권한을 끌 수 있습니다. 기타 요청은 admin@go2china.space로 문의해 주세요."
+        case .german: "Den Standortzugriff für Go2China kannst du in den Systemeinstellungen deaktivieren. Für weitere Anfragen schreibe an admin@go2china.space."
         }
         instructions.append(closing)
         let separator = switch language {
         case .chinese, .japanese: ""
-        case .english, .french, .russian, .spanish, .korean: " "
+        case .english, .french, .russian, .spanish, .korean, .german: " "
         }
         return instructions.joined(separator: separator)
     }

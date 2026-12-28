@@ -187,9 +187,9 @@ def test_skip_and_directmail_failure_logs_are_redacted_and_preserve_anti_enumera
 
 
 @pytest.mark.parametrize('raw_language,expected', [
-    ('en', 'en'), ('zh', 'zh'), ('fr', 'fr'), ('ja', 'ja'), ('ru', 'ru'), ('es', 'es'), ('ko', 'ko'),
-    ('zh-Hans', 'zh'), ('fr-FR', 'fr'), ('ko-KR', 'ko'),
-    ('de', 'en'), ('pt-BR', 'en'), ('zh-Hant', 'en'), ('unknown', 'en'),
+    ('en', 'en'), ('zh', 'zh'), ('fr', 'fr'), ('ja', 'ja'), ('ru', 'ru'), ('es', 'es'), ('ko', 'ko'), ('de', 'de'),
+    ('zh-Hans', 'zh'), ('fr-FR', 'fr'), ('ko-KR', 'ko'), ('de-DE', 'de'),
+    ('pt-BR', 'en'), ('zh-Hant', 'en'), ('unknown', 'en'),
 ])
 def test_email_challenge_supports_7_languages_and_falls_back_unknown_to_en(raw_language, expected):
     svc, mail, log = service(Database(), admission='open')

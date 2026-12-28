@@ -48,7 +48,8 @@ enum LioHotelPriceBand: String, CaseIterable, Identifiable, Sendable {
                 ja: "指定なし",
                 ru: "Любая цена",
                 es: "Cualquier precio",
-                ko: "전체 가격"
+                ko: "전체 가격",
+                de: "Jeder Preis"
             )
         case .under300:
             LioTripLocaleCopy.pick(
@@ -59,7 +60,8 @@ enum LioHotelPriceBand: String, CaseIterable, Identifiable, Sendable {
                 ja: "¥300 未満",
                 ru: "До ¥300",
                 es: "Menos de ¥300",
-                ko: "¥300 미만"
+                ko: "¥300 미만",
+                de: "Unter ¥300"
             )
         case .from300to600: "¥300–600"
         case .from600to1000: "¥600–1,000"
@@ -72,7 +74,8 @@ enum LioHotelPriceBand: String, CaseIterable, Identifiable, Sendable {
                 ja: "¥1,000 以上",
                 ru: "От ¥1,000",
                 es: "Más de ¥1,000",
-                ko: "¥1,000 이상"
+                ko: "¥1,000 이상",
+                de: "Über ¥1.000"
             )
         }
     }
@@ -94,7 +97,8 @@ struct LioHotelQuery: Equatable, Sendable {
                     ja: "ホテルを探す都市を入力してください。",
                     ru: "Введите город для поиска отелей.",
                     es: "Introduce una ciudad para buscar hoteles.",
-                    ko: "호텔을 검색할 도시를 입력하세요."
+                    ko: "호텔을 검색할 도시를 입력하세요.",
+                    de: "Gib eine Stadt ein, um nach Hotels zu suchen."
                 )
             case .search(.invalidCity):
                 LioTripLocaleCopy.pick(
@@ -105,7 +109,8 @@ struct LioHotelQuery: Equatable, Sendable {
                     ja: "都市名は100文字以内で入力してください。",
                     ru: "Введите название города длиной до 100 символов.",
                     es: "Introduce un nombre de ciudad de hasta 100 caracteres.",
-                    ko: "도시 이름은 100자 이내로 입력하세요."
+                    ko: "도시 이름은 100자 이내로 입력하세요.",
+                    de: "Gib einen Stadtnamen mit maximal 100 Zeichen ein."
                 )
             case .search(.checkoutMustFollowCheckin):
                 LioTripLocaleCopy.pick(
@@ -116,7 +121,8 @@ struct LioHotelQuery: Equatable, Sendable {
                     ja: "チェックアウト日はチェックイン日より後にしてください。",
                     ru: "Дата выезда должна быть позже даты заезда.",
                     es: "La salida debe ser posterior a la entrada.",
-                    ko: "체크아웃 날짜는 체크인 날짜 이후여야 합니다."
+                    ko: "체크아웃 날짜는 체크인 날짜 이후여야 합니다.",
+                    de: "Die Abreise muss nach der Anreise liegen."
                 )
             case .search(.invalidGuestCount):
                 LioTripLocaleCopy.pick(
@@ -127,7 +133,8 @@ struct LioHotelQuery: Equatable, Sendable {
                     ja: "宿泊人数は1名以上を選んでください。",
                     ru: "Укажите хотя бы одного гостя.",
                     es: "Indica al menos un huésped.",
-                    ko: "투숙객을 1명 이상 선택하세요."
+                    ko: "투숙객을 1명 이상 선택하세요.",
+                    de: "Wähle mindestens einen Gast aus."
                 )
             case .invalidLandmark:
                 LioTripLocaleCopy.pick(
@@ -138,7 +145,8 @@ struct LioHotelQuery: Equatable, Sendable {
                     ja: "エリアや目印は100文字以内で入力してください。",
                     ru: "Введите район или ориентир длиной до 100 символов.",
                     es: "Introduce una zona o punto de referencia de hasta 100 caracteres.",
-                    ko: "지역이나 랜드마크는 100자 이내로 입력하세요."
+                    ko: "지역이나 랜드마크는 100자 이내로 입력하세요.",
+                    de: "Gib ein Viertel oder Wahrzeichen mit maximal 100 Zeichen ein."
                 )
             case .stayTooLong:
                 LioTripLocaleCopy.pick(
@@ -149,7 +157,8 @@ struct LioHotelQuery: Equatable, Sendable {
                     ja: "1回の検索は最大30泊までです。",
                     ru: "Можно искать проживание не более чем на 30 ночей.",
                     es: "Busca estancias de hasta 30 noches.",
-                    ko: "한 번에 최대 30박까지 검색할 수 있습니다."
+                    ko: "한 번에 최대 30박까지 검색할 수 있습니다.",
+                    de: "Du kannst Aufenthalte bis zu 30 Nächte suchen."
                 )
             case .tooManyGuests:
                 LioTripLocaleCopy.pick(
@@ -160,7 +169,8 @@ struct LioHotelQuery: Equatable, Sendable {
                     ja: "1回の検索は最大10名までです。",
                     ru: "Можно искать не более чем для 10 гостей.",
                     es: "Busca para un máximo de 10 huéspedes.",
-                    ko: "한 번에 최대 10명까지 검색할 수 있습니다."
+                    ko: "한 번에 최대 10명까지 검색할 수 있습니다.",
+                    de: "Du kannst für bis zu 10 Gäste suchen."
                 )
             case .checkInPast:
                 LioTripLocaleCopy.pick(
@@ -171,7 +181,8 @@ struct LioHotelQuery: Equatable, Sendable {
                     ja: "チェックイン日は本日以降にしてください。",
                     ru: "Дата заезда не может быть раньше сегодняшнего дня.",
                     es: "La entrada no puede ser anterior a hoy.",
-                    ko: "체크인 날짜는 오늘 이전일 수 없습니다."
+                    ko: "체크인 날짜는 오늘 이전일 수 없습니다.",
+                    de: "Die Anreise kann nicht vor heute liegen."
                 )
             }
         }
@@ -240,7 +251,8 @@ struct LioHotelOffer: Identifiable, Hashable, Sendable {
                     ja: "外国人宿泊可",
                     ru: "Принимает иностранных гостей",
                     es: "Acepta huéspedes internacionales",
-                    ko: "외국인 투숙 가능"
+                    ko: "외국인 투숙 가능",
+                    de: "Nimmt internationale Gäste auf"
                 )
             case .notAccepted:
                 LioTripLocaleCopy.pick(
@@ -251,7 +263,8 @@ struct LioHotelOffer: Identifiable, Hashable, Sendable {
                     ja: "外国人宿泊不可",
                     ru: "Не принимает иностранных гостей",
                     es: "No acepta huéspedes internacionales",
-                    ko: "외국인 투숙 불가"
+                    ko: "외국인 투숙 불가",
+                    de: "Keine internationalen Gäste"
                 )
             case .unknown:
                 LioTripLocaleCopy.pick(
@@ -262,7 +275,8 @@ struct LioHotelOffer: Identifiable, Hashable, Sendable {
                     ja: "外国人受入可否：Trip.com で確認",
                     ru: "Иностранные гости: уточните на Trip.com",
                     es: "Huéspedes internacionales: confirma en Trip.com",
-                    ko: "외국인 투숙 여부: Trip.com에서 확인"
+                    ko: "외국인 투숙 여부: Trip.com에서 확인",
+                    de: "Internationale Gäste: auf Trip.com prüfen"
                 )
             }
         }
@@ -288,7 +302,8 @@ struct LioHotelOffer: Identifiable, Hashable, Sendable {
                     ja: "1泊 \(range)",
                     ru: "\(range) за ночь",
                     es: "\(range) por noche",
-                    ko: "1박 \(range)"
+                    ko: "1박 \(range)",
+                    de: "\(range) pro Nacht"
                 )
             case .reference:
                 return LioTripLocaleCopy.pick(
@@ -299,7 +314,8 @@ struct LioHotelOffer: Identifiable, Hashable, Sendable {
                     ja: "参考価格 1泊 \(range)",
                     ru: "\(range) за ночь · ориентир",
                     es: "\(range) por noche · referencia",
-                    ko: "참고가 1박 \(range)"
+                    ko: "참고가 1박 \(range)",
+                    de: "\(range) pro Nacht · Richtwert"
                 )
             }
         }
@@ -328,7 +344,8 @@ struct LioHotelOffer: Identifiable, Hashable, Sendable {
                     ja: "\(name)まで \(meters) m",
                     ru: "\(meters) м до \(name)",
                     es: "A \(meters) m de \(name)",
-                    ko: "\(name)까지 \(meters) m"
+                    ko: "\(name)까지 \(meters) m",
+                    de: "\(meters) m bis \(name)"
                 )
             }
             let kmValue = (Double(meters) / 100).rounded() / 10
@@ -343,7 +360,8 @@ struct LioHotelOffer: Identifiable, Hashable, Sendable {
                 ja: "\(name)まで \(km) km",
                 ru: "\(km) км до \(name)",
                 es: "A \(km) km de \(name)",
-                ko: "\(name)까지 \(km) km"
+                ko: "\(name)까지 \(km) km",
+                de: "\(km) km bis \(name)"
             )
         }
     }
@@ -442,7 +460,8 @@ struct LioHotelResults: Sendable {
                     ja: "ホテル一覧提供：Gaode（高徳地図）",
                     ru: "Список отелей: Gaode (AMap)",
                     es: "Lista de hoteles de Gaode (AMap)",
-                    ko: "호텔 목록 제공: Gaode(고덕지도)"
+                    ko: "호텔 목록 제공: Gaode(고덕지도)",
+                    de: "Hotelliste von Gaode (AMap)"
                 )
             case .tripCom:
                 LioTripLocaleCopy.pick(
@@ -453,7 +472,8 @@ struct LioHotelResults: Sendable {
                     ja: "ホテル一覧提供：Trip.com",
                     ru: "Список отелей: Trip.com",
                     es: "Lista de hoteles de Trip.com",
-                    ko: "호텔 목록 제공: Trip.com"
+                    ko: "호텔 목록 제공: Trip.com",
+                    de: "Hotelliste von Trip.com"
                 )
             }
         }
@@ -474,7 +494,8 @@ struct LioHotelResults: Sendable {
                     ja: "エリア",
                     ru: "район",
                     es: "la zona",
-                    ko: "지역"
+                    ko: "지역",
+                    de: "die Gegend"
                 )
             case .checkIn:
                 LioTripLocaleCopy.pick(
@@ -485,7 +506,8 @@ struct LioHotelResults: Sendable {
                     ja: "チェックイン日",
                     ru: "дату заезда",
                     es: "la fecha de entrada",
-                    ko: "체크인 날짜"
+                    ko: "체크인 날짜",
+                    de: "das Anreisedatum"
                 )
             case .checkOut:
                 LioTripLocaleCopy.pick(
@@ -496,7 +518,8 @@ struct LioHotelResults: Sendable {
                     ja: "チェックアウト日",
                     ru: "дату выезда",
                     es: "la fecha de salida",
-                    ko: "체크아웃 날짜"
+                    ko: "체크아웃 날짜",
+                    de: "das Abreisedatum"
                 )
             case .guests:
                 LioTripLocaleCopy.pick(
@@ -507,7 +530,8 @@ struct LioHotelResults: Sendable {
                     ja: "宿泊人数",
                     ru: "число гостей",
                     es: "el número de huéspedes",
-                    ko: "투숙 인원"
+                    ko: "투숙 인원",
+                    de: "die Gästezahl"
                 )
             case .price:
                 LioTripLocaleCopy.pick(
@@ -518,7 +542,8 @@ struct LioHotelResults: Sendable {
                     ja: "価格帯",
                     ru: "диапазон цен",
                     es: "el rango de precios",
-                    ko: "가격대"
+                    ko: "가격대",
+                    de: "die Preisspanne"
                 )
             }
         }
@@ -544,7 +569,8 @@ struct LioHotelResults: Sendable {
             ja: "この一覧は\(list)で絞り込まれていません。予約前に Trip.com でご確認ください。",
             ru: "Этот список пока не учитывает \(list). Проверьте их на Trip.com перед бронированием.",
             es: "Esta lista aún no tiene en cuenta \(list). Confírmalo en Trip.com antes de reservar.",
-            ko: "이 목록에는 아직 \(list) 조건이 반영되지 않았습니다. 예약 전 Trip.com에서 확인하세요."
+            ko: "이 목록에는 아직 \(list) 조건이 반영되지 않았습니다. 예약 전 Trip.com에서 확인하세요.",
+            de: "Diese Liste berücksichtigt \(list) noch nicht. Prüfe diese Angaben vor der Buchung auf Trip.com."
         )
     }
 
@@ -564,7 +590,8 @@ struct LioHotelResults: Sendable {
             ja: "一部のリンクは提携リンクです。経由して予約された場合、追加料金なしで Go2China が手数料を受け取ることがあります。",
             ru: "Некоторые ссылки — партнёрские. Если вы бронируете через них, Go2China может получить комиссию без доплаты для вас.",
             es: "Algunos enlaces son de afiliados. Si reservas a través de ellos, Go2China puede recibir una comisión sin coste adicional para ti.",
-            ko: "일부 링크는 제휴 링크입니다. 해당 링크로 예약하시면 추가 비용 없이 Go2China가 수수료를 받을 수 있습니다."
+            ko: "일부 링크는 제휴 링크입니다. 해당 링크로 예약하시면 추가 비용 없이 Go2China가 수수료를 받을 수 있습니다.",
+            de: "Einige Links sind Partnerlinks. Wenn du darüber buchst, erhält Go2China möglicherweise eine Provision – ohne Mehrkosten für dich."
         )
     }
 }
@@ -583,7 +610,8 @@ enum LioHotelFailure: Error, Equatable {
                 ja: "再度サインインしてからお試しください。",
                 ru: "Войдите снова и повторите попытку.",
                 es: "Vuelve a iniciar sesión e inténtalo de nuevo.",
-                ko: "다시 로그인한 뒤 시도해 주세요."
+                ko: "다시 로그인한 뒤 시도해 주세요.",
+                de: "Melde dich erneut an und versuche es noch einmal."
             )
         case .notEnabled:
             LioTripLocaleCopy.pick(
@@ -594,7 +622,8 @@ enum LioHotelFailure: Error, Equatable {
                 ja: "このアカウントではホテル検索をまだ利用できません。",
                 ru: "Поиск отелей пока недоступен для этого аккаунта.",
                 es: "La búsqueda de hoteles aún no está disponible para esta cuenta.",
-                ko: "이 계정에서는 아직 호텔 검색을 이용할 수 없습니다."
+                ko: "이 계정에서는 아직 호텔 검색을 이용할 수 없습니다.",
+                de: "Die Hotelsuche ist für dieses Konto noch nicht verfügbar."
             )
         case .quotaExceeded:
             LioTripLocaleCopy.pick(
@@ -605,7 +634,8 @@ enum LioHotelFailure: Error, Equatable {
                 ja: "本日のホテル検索回数の上限に達しました。明日お試しください。",
                 ru: "Лимит поиска отелей на сегодня исчерпан. Повторите завтра.",
                 es: "Has alcanzado el límite diario de búsquedas de hoteles. Inténtalo mañana.",
-                ko: "오늘 호텔 검색 한도에 도달했습니다. 내일 다시 시도해 주세요."
+                ko: "오늘 호텔 검색 한도에 도달했습니다. 내일 다시 시도해 주세요.",
+                de: "Das heutige Limit für die Hotelsuche ist erreicht. Versuche es morgen erneut."
             )
         case .rateLimited:
             LioTripLocaleCopy.pick(
@@ -616,7 +646,8 @@ enum LioHotelFailure: Error, Equatable {
                 ja: "検索が集中しています。しばらくしてからお試しください。",
                 ru: "Слишком много запросов. Повторите позже.",
                 es: "Demasiadas búsquedas seguidas. Inténtalo más tarde.",
-                ko: "검색 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요."
+                ko: "검색 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+                de: "Gerade zu viele Suchanfragen. Versuche es später erneut."
             )
         case .timedOut:
             LioTripLocaleCopy.pick(
@@ -627,7 +658,8 @@ enum LioHotelFailure: Error, Equatable {
                 ja: "応答に時間がかかりました。もう一度お試しください。",
                 ru: "Время ожидания истекло. Повторите попытку.",
                 es: "La búsqueda tardó demasiado. Inténtalo de nuevo.",
-                ko: "검색 시간이 초과되었습니다. 다시 시도해 주세요."
+                ko: "검색 시간이 초과되었습니다. 다시 시도해 주세요.",
+                de: "Das hat zu lange gedauert. Bitte erneut versuchen."
             )
         case .unavailable:
             LioTripLocaleCopy.pick(
@@ -638,7 +670,8 @@ enum LioHotelFailure: Error, Equatable {
                 ja: "現在ホテル検索を利用できません。もう一度お試しください。",
                 ru: "Поиск отелей сейчас недоступен. Повторите попытку.",
                 es: "La búsqueda de hoteles no está disponible ahora. Inténtalo de nuevo.",
-                ko: "현재 호텔 검색을 이용할 수 없습니다. 다시 시도해 주세요."
+                ko: "현재 호텔 검색을 이용할 수 없습니다. 다시 시도해 주세요.",
+                de: "Die Hotelsuche ist derzeit nicht verfügbar. Bitte erneut versuchen."
             )
         }
     }

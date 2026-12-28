@@ -34,7 +34,7 @@ SECRET = 'fixtureSecretValue0000000000001'
 SENDER = 'no-reply@mail.example.test'
 EMAIL = 'traveller@example.com'
 CODE = '048213'
-ALL_LANGUAGES = ('en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko')
+ALL_LANGUAGES = ('en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko', 'de')
 EXPECTED_SUBJECTS = {
     'en': 'Go To China — Your verification code',
     'zh': 'Go To China 验证码',
@@ -43,6 +43,7 @@ EXPECTED_SUBJECTS = {
     'ru': 'Go To China — Ваш код подтверждения',
     'es': 'Go To China — Tu código de verificación',
     'ko': 'Go To China 인증 코드 안내',
+    'de': 'Go To China — Ihr Bestätigungscode',
 }
 ALIYUN_REPLY_ADDRESS_RE = re.compile(r'^[A-Za-z0-9_.-]+@[A-Za-z0-9_.-]+$')
 
@@ -202,6 +203,7 @@ def test_one_wording_covers_sign_in_password_setup_and_link(language):
         'es': ('iniciar sesión', 'crear tu cuenta', 'restablecer tu contraseña',
                'nuevo método de acceso', 'ignorar'),
         'ko': ('로그인', '계정 생성', '비밀번호 재설정', '새 로그인 방법 확인', '무시'),
+        'de': ('anzumelden', 'Konto zu erstellen', 'Passwort zurückzusetzen', 'neue Anmeldemethode', 'ignorieren'),
     }[language]
     for surface in (text_body, html_text):
         assert all(word in surface for word in words)
@@ -254,7 +256,8 @@ def test_verification_email_templates_are_pure_immutable_and_decoupled_from_tran
     ('ru', 'ru'), ('ru-RU', 'ru'),
     ('es', 'es'), ('es-ES', 'es'), ('es-MX', 'es'),
     ('ko', 'ko'), ('ko-KR', 'ko'),
-    ('de', 'en'), ('de-DE', 'en'), ('pt', 'en'), ('pt-BR', 'en'), ('it', 'en'),
+    ('de', 'de'), ('de-DE', 'de'), ('de-AT', 'de'),
+    ('pt', 'en'), ('pt-BR', 'en'), ('it', 'en'),
     ('ar', 'en'), ('zh-Hant', 'en'), ('zh-TW', 'en'), ('unknown', 'en'),
 ])
 def test_language_normalization_and_unknown_fallback_to_en(raw_language, expected):

@@ -22,23 +22,29 @@ enum LioPlaceBubbleCopy: String, CaseIterable, Sendable {
         }
     }
 
-    private var words: (en: String, zh: String) {
+    func text(_ language: LioLanguage) -> String {
         switch self {
-        case .more: ("See more", "更多")
-        case .saveFailed: ("Couldn’t save your changes.", "未能保存。")
-        case .placeKind: ("place", "地点")
-        case .mentionHint: ("Opens a card for this place", "打开这个地点的卡片")
-        case .added: ("Saved to wishlist on this device", "已加到本机的「想去」")
-        case .alreadyAdded: ("Already saved on this device", "本机已保存过这个地点")
-        case .close: ("Close", "关闭")
+        case .more:
+            LioTripLocaleCopy.pick(language, en: "See more", zh: "更多", fr: "Voir plus", ja: "もっと見る", ru: "Подробнее", es: "Ver más", ko: "더 보기", de: "Mehr anzeigen")
+        case .saveFailed:
+            LioTripLocaleCopy.pick(language, en: "Couldn’t save your changes.", zh: "未能保存。", fr: "Impossible d’enregistrer vos modifications.", ja: "変更を保存できませんでした。", ru: "Не удалось сохранить изменения.", es: "No se pudieron guardar los cambios.", ko: "변경 사항을 저장하지 못했습니다.", de: "Änderungen konnten nicht gespeichert werden.")
+        case .placeKind:
+            LioTripLocaleCopy.pick(language, en: "place", zh: "地点", fr: "lieu", ja: "場所", ru: "место", es: "lugar", ko: "장소", de: "Ort")
+        case .mentionHint:
+            LioTripLocaleCopy.pick(language, en: "Opens a card for this place", zh: "打开这个地点的卡片", fr: "Ouvre une fiche pour ce lieu", ja: "この場所のカードを開きます", ru: "Открывает карточку этого места", es: "Abre una tarjeta de este lugar", ko: "이 장소의 카드를 엽니다", de: "Öffnet eine Karte für diesen Ort")
+        case .added:
+            LioTripLocaleCopy.pick(language, en: "Saved to wishlist on this device", zh: "已加到本机的「想去」", fr: "Enregistré dans vos envies sur cet appareil", ja: "この端末の「行きたい」に保存しました", ru: "Сохранено в «Хочу посетить» на этом устройстве", es: "Guardado en «Quiero ir» en este dispositivo", ko: "이 기기의 ‘가고 싶은 곳’에 저장했습니다", de: "Auf diesem Gerät in der Wunschliste gespeichert")
+        case .alreadyAdded:
+            LioTripLocaleCopy.pick(language, en: "Already saved on this device", zh: "本机已保存过这个地点", fr: "Déjà enregistré sur cet appareil", ja: "この端末に保存済みです", ru: "Уже сохранено на этом устройстве", es: "Ya está guardado en este dispositivo", ko: "이 기기에 이미 저장되어 있습니다", de: "Bereits auf diesem Gerät gespeichert")
+        case .close:
+            LioTripLocaleCopy.pick(language, en: "Close", zh: "关闭", fr: "Fermer", ja: "閉じる", ru: "Закрыть", es: "Cerrar", ko: "닫기", de: "Schließen")
         }
     }
 
-    func text(_ language: LioLanguage) -> String { language == .chinese ? words.zh : words.en }
-
     /// What VoiceOver says for a place word: its name, then "place" (「故宫博物院，地点」).
     static func spoken(_ name: String, _ language: LioLanguage) -> String {
-        name + language.text(", ", "，") + LioPlaceBubbleCopy.placeKind.text(language)
+        let separator = LioTripLocaleCopy.pick(language, en: ", ", zh: "，", fr: ", ", ja: "、", ru: ", ", es: ", ", ko: ", ", de: ", ")
+        return name + separator + LioPlaceBubbleCopy.placeKind.text(language)
     }
 }
 
@@ -349,7 +355,8 @@ struct LioPlaceMentionHost<Content: View>: View {
                     ja: "外部サイトを開きますか？",
                     ru: "Открыть внешний сайт?",
                     es: "¿Abrir sitio externo?",
-                    ko: "외부 사이트를 여시겠습니까?"
+                    ko: "외부 사이트를 여시겠습니까?",
+                    de: "Externe Website öffnen?"
                 ),
                 isPresented: Binding(
                     get: { pendingExternalLink != nil },
@@ -365,7 +372,8 @@ struct LioPlaceMentionHost<Content: View>: View {
                     ja: "アプリ内で開く",
                     ru: "Открыть в приложении",
                     es: "Abrir en la app",
-                    ko: "앱 내에서 열기"
+                    ko: "앱 내에서 열기",
+                    de: "In der App öffnen"
                 )) {
                     let target = pending
                     pendingExternalLink = nil
@@ -387,7 +395,8 @@ struct LioPlaceMentionHost<Content: View>: View {
                     ja: "このリンクは Go2China 外部の \(pending.host) を開きます。",
                     ru: "Эта ссылка откроет внешний сайт \(pending.host).",
                     es: "Este enlace abrirá \(pending.host) fuera de Go2China.",
-                    ko: "이 링크는 Go2China 외부 사이트(\(pending.host))를 엽니다."
+                    ko: "이 링크는 Go2China 외부 사이트(\(pending.host))를 엽니다.",
+                    de: "Dieser Link öffnet \(pending.host) außerhalb von Go2China."
                 ))
             }
             .lioInAppSafari(item: $safariDestination, language: language)

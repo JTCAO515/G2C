@@ -73,6 +73,7 @@ WEATHER_REF_TITLE_I18N = {
     'ru': 'Weather China · Текущий прогноз: {name} (справка)',
     'es': 'Weather China · Pronóstico actual de {name} (referencia)',
     'ko': '중국기상망 · {name} 현재 예보(참고)',
+    'de': 'Weather China · Aktuelle Vorhersage für {name} (Referenz)',
 }
 
 

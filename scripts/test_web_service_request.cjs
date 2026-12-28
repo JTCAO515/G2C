@@ -416,7 +416,7 @@ test("every language has the full form copy and says only what the form does", (
   const w = {};
   new Function("window", fs.readFileSync(path.join(WEB, "i18n.js"), "utf8"))(w);
   const languages = Object.keys(w.G2C.T);
-  assert.deepEqual(languages.sort(), ["ar", "en", "es", "fr", "ja", "ko", "ru", "zh"]);
+  assert.deepEqual(languages.sort(), ["ar", "de", "en", "es", "fr", "ja", "ko", "ru", "zh"]);
   const shape = (o) => (Array.isArray(o) ? o.map(shape) : typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, shape(v)])) : typeof o);
   const strings = (o) => (typeof o === "string" ? [o] : Object.values(o).flatMap(strings));
   const en = w.G2C.T.en.sr;

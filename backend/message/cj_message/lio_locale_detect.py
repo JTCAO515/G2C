@@ -57,6 +57,15 @@ _EN_STRONG_WORDS = re.compile(
 )
 _EN_WEAK_WORDS = re.compile(r'\b(?:can|do|is|are|was|were|you|my|we|to|for|of|and)\b')
 
+_DE_STRONG_WORDS = re.compile(
+    r'\b(?:hallo|guten|danke|bitte|wie|wo|wann|warum|welche|welcher|welches|können|kann|möchte|'
+    r'brauche|hilfe|reise|reiseplan|flughafen|bahnhof|u-bahn|bezahlen|karte|bargeld|essen|speisekarte|'
+    r'wetter|morgen|heute|nicht|ich|wir|sie|mein|meine|unser|unsere|nach|von|mit|für|über|oder|aber|'
+    r'auch|sehr|hier|dort|gibt|haben|sind|ist|zum|zur|beim|vom|ins|ans|bitte|entschuldigung|tschüss)\b'
+)
+_DE_WEAK_WORDS = re.compile(r'\b(?:der|die|das|ein|eine|einen|einem|einer|und|zu|im|am|auf|aus|bei|bis)\b')
+_DE_DIACRITICS = re.compile(r'[äöüß]')
+
 
 def _latin_scores(lowered):
     text = lowered.replace('’', "'")
@@ -66,18 +75,22 @@ def _latin_scores(lowered):
     fr_strong = len(_FR_CONTRACTIONS.findall(text)) * 2 + len(_FR_STRONG_WORDS.findall(text)) * 2
     fr_total = fr_strong + len(_FR_WEAK_WORDS.findall(text)) + min(2, len(_FR_DIACRITICS.findall(text)))
 
+    de_strong = len(_DE_STRONG_WORDS.findall(text)) * 2
+    de_total = de_strong + len(_DE_WEAK_WORDS.findall(text)) + min(2, len(_DE_DIACRITICS.findall(text)))
+
     en_strong = len(_EN_STRONG_WORDS.findall(text)) * 2
     en_total = en_strong + len(_EN_WEAK_WORDS.findall(text))
     return {
         'en': (en_strong, en_total),
         'fr': (fr_strong, fr_total),
         'es': (es_strong, es_total),
+        'de': (de_strong, de_total),
     }
 
 
 def _detect_latin(normalized, preferred, allowed, default_locale):
     scores = _latin_scores(normalized.lower())
-    base = preferred if preferred in ('en', 'fr', 'es') and preferred in allowed else default_locale
+    base = preferred if preferred in ('en', 'fr', 'es', 'de') and preferred in allowed else default_locale
     if base in scores:
         base_score = scores[base][1]
         rivals = [
@@ -200,7 +213,7 @@ def _score_multi_script(normalized, cy, ko, ja, han, latin, raw_preferred):
             + 1.5 * max(0, lat_tok - 1)
             + min(8, lat_total)
             + ((3 + (4 if lat_strong >= 2 else 0)) if first_script == 'latin' else 0)
-            + (2 if raw_preferred in ('en', 'fr', 'es') else 0)
+            + (2 if raw_preferred in ('en', 'fr', 'es', 'de') else 0)
         )
     return max(scores, key=lambda key: (scores[key], -starts[key]))
 

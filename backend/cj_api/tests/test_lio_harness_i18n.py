@@ -18,7 +18,7 @@ from cj_fact.arrival import load_rules
 from cj_run.tool_turn import ToolTurn, parse_turn
 
 DAY = date(2026, 12, 22)
-EXTRA_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko')
+EXTRA_LOCALES = ('fr', 'ja', 'ru', 'es', 'ko', 'de')
 ALL_ENV = {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: ','.join(SUPPORTED_LOCALES)}
 PARTIAL_ENV = {SWITCH_7LANG: 'on', SWITCH_ENABLED_LOCALES: 'zh,en,ja,ko'}
 
@@ -43,7 +43,7 @@ class PromptCacheAndAnchorTest(unittest.TestCase):
 
         for env in ({}, {SWITCH_7LANG: 'off'}, ALL_ENV, PARTIAL_ENV):
             with self.subTest(env=env), patch.dict(os.environ, env, clear=True):
-                for locale in (*SUPPORTED_LOCALES, 'fr-CA', 'ja-JP', 'zh-Hans', 'de', 'ar', 'zh-Hant'):
+                for locale in (*SUPPORTED_LOCALES, 'fr-CA', 'ja-JP', 'zh-Hans', 'de-DE', 'pt', 'ar', 'zh-Hant'):
                     built = _build_context(locale)
                     s1_sha = hashlib.sha256(built.sections[0].text.encode()).hexdigest()
                     self.assertEqual(s1_sha, baseline_s1_sha, (env, locale))
@@ -61,11 +61,13 @@ class PromptCacheAndAnchorTest(unittest.TestCase):
                 ('ru', 'Russian (ru)'),
                 ('es', 'Spanish (es)'),
                 ('ko', 'Korean (ko)'),
+                ('de', 'German (de)'),
+                ('de-DE', 'German (de)'),
             ):
                 s7 = _build_context(locale).sections[-1].text
                 self.assertIn(f'Answer language: {label}.', s7)
                 self.assertIn('local Chinese place/dish/phrase names', s7)
-            for locale in ('zh', 'en', 'zh-Hans', 'de', 'ar', 'zh-Hant'):
+            for locale in ('zh', 'en', 'zh-Hans', 'pt', 'ar', 'zh-Hant'):
                 s7 = _build_context(locale).sections[-1].text
                 self.assertNotIn('Answer language:', s7)
 
@@ -99,7 +101,7 @@ class FailureTemplatesTest(unittest.TestCase):
                 failure.conservative_text(TurnRequest('r', 's', 'm', 'q', 'zh', DAY), high_risk=True),
                 failure.CONSERVATIVE['zh'],
             )
-            for bad in ('de', 'ar', 'zh-Hant'):
+            for bad in ('pt', 'ar', 'zh-Hant'):
                 self.assertEqual(failure.conservative_text(TurnRequest('r', 's', 'm', 'q', bad, DAY)),
                                  failure.CONSERVATIVE['en'])
 
@@ -320,6 +322,7 @@ class HostAndRoutesTest(unittest.TestCase):
             self.assertEqual(host._effective_locale('알리페이 어떻게 써요?', 'en'), 'ko')
             self.assertEqual(host._effective_locale('Bonjour, comment aller à la gare ?', 'en'), 'fr')
             self.assertEqual(host._effective_locale('¿Dónde está el metro?', 'en'), 'es')
+            self.assertEqual(host._effective_locale('Wo ist der Bahnhof?', 'en'), 'de')
             self.assertEqual(host._effective_locale('Beijing', 'fr'), 'fr')
         with patch.dict(os.environ, PARTIAL_ENV, clear=True):
             self.assertEqual(host._effective_locale('東京駅でSuicaを買えますか？', 'en'), 'ja')
@@ -330,7 +333,7 @@ class HostAndRoutesTest(unittest.TestCase):
             self.assertEqual(routes._message_locale('Привет', 'en'), 'en')
             self.assertTrue(routes._send_locale_allowed(json.dumps({'locale': 'zh'}).encode()))
             self.assertTrue(routes._send_locale_allowed(json.dumps({'locale': 'en'}).encode()))
-            for locale in (*EXTRA_LOCALES, 'de', 'ar', 'zh-Hant'):
+            for locale in (*EXTRA_LOCALES, 'pt', 'ar', 'zh-Hant'):
                 self.assertFalse(routes._send_locale_allowed(json.dumps({'locale': locale}).encode()), locale)
             self.assertEqual(routes._weather_ref_title('Beijing', 'fr'), 'Weather China · Current Beijing forecast (reference)')
 
@@ -339,7 +342,7 @@ class HostAndRoutesTest(unittest.TestCase):
             self.assertEqual(routes._message_locale('こんにちは', 'en'), 'ja')
             for locale in SUPPORTED_LOCALES:
                 self.assertTrue(routes._send_locale_allowed(json.dumps({'locale': locale}).encode()), locale)
-            for bad in ('de', 'ar', 'zh-Hant'):
+            for bad in ('pt', 'ar', 'zh-Hant'):
                 self.assertFalse(routes._send_locale_allowed(json.dumps({'locale': bad}).encode()), bad)
             self.assertTrue(routes._send_locale_allowed(b'not-json'))
             self.assertEqual(routes._weather_ref_title('Beijing', 'ja'), '中国天気網・Beijingの現在の予報（参考）')
@@ -390,7 +393,7 @@ class HostAndRoutesTest(unittest.TestCase):
 
         headers = {'Authorization': 'Bearer tok-1', 'Content-Type': 'application/octet-stream'}
         fr_body = json.dumps({'version': 'LIO-message.1', 'message_id': 'm1', 'text': 'hi', 'locale': 'fr'}).encode()
-        de_body = json.dumps({'version': 'LIO-message.1', 'message_id': 'm1', 'text': 'hi', 'locale': 'de'}).encode()
+        pt_body = json.dumps({'version': 'LIO-message.1', 'message_id': 'm1', 'text': 'hi', 'locale': 'pt'}).encode()
         dup_body_1 = b'{"version":"LIO-message.1","message_id":"m1","text":"hi","locale":"fr","locale":"en"}'
         dup_body_2 = b'{"version":"LIO-message.1","message_id":"m1","text":"hi","locale":"en","locale":"fr"}'
 
@@ -416,13 +419,13 @@ class HostAndRoutesTest(unittest.TestCase):
         # On mode: auth runs ahead of locale/duplicate-key rejection; duplicate keys fail closed with 400.
         with patch.dict(os.environ, ALL_ENV, clear=True):
             b_auth = FakeBoundary(auth_exc=blocked_401_exc)
-            r_auth = make_client(b_auth).post('/v1/lio/messages', content=de_body, headers=headers)
+            r_auth = make_client(b_auth).post('/v1/lio/messages', content=pt_body, headers=headers)
             self.assertEqual(r_auth.status_code, 401)
             self.assertEqual(b_auth.calls, ['service'])
 
             b_dup = FakeBoundary()
             client_dup = make_client(b_dup)
-            for payload in (dup_body_1, dup_body_2, de_body):
+            for payload in (dup_body_1, dup_body_2, pt_body):
                 r = client_dup.post('/v1/lio/messages', content=payload, headers=headers)
                 self.assertEqual(r.status_code, 400)
                 self.assertEqual(r.json(), {'failure': 'unavailable'})
@@ -494,7 +497,7 @@ class HostAndRoutesTest(unittest.TestCase):
             for ver in (LIO_VERSION, LIO_VERSION_V2, LIO_VERSION_V3, LIO_VERSION_V4):
                 for ok_loc in SUPPORTED_LOCALES:
                     self.assertEqual(DialogueMessage.parse(body(ver, ok_loc), version=ver).locale, ok_loc)
-                for bad_loc in ('de', 'ar', 'zh-Hant', ['fr'], 123, None):
+                for bad_loc in ('pt', 'ar', 'zh-Hant', ['fr'], 123, None):
                     with self.assertRaises(InvalidInput, msg=(ver, bad_loc)):
                         DialogueMessage.parse(body(ver, bad_loc), version=ver)
 
@@ -506,7 +509,7 @@ class HostAndRoutesTest(unittest.TestCase):
                 self.assertEqual(client.post(path, content=body(ver, 'en'), headers=headers).status_code, 200)
                 self.assertEqual(client.post(path, content=body(ver, 'fr'), headers=headers).status_code, 400)
 
-        # On mode (all 7 locales): /v2 and /v4 accept all 7, reject unsupported/duplicate keys, keep 401 first.
+        # On mode (all 8 locales): /v2 and /v4 accept all 8, reject unsupported/duplicate keys, keep 401 first.
         with patch.dict(os.environ, ALL_ENV, clear=True):
             boundary_obj = RealParseBoundary()
             client = make_client(boundary_obj)
@@ -514,18 +517,18 @@ class HostAndRoutesTest(unittest.TestCase):
                 for loc in SUPPORTED_LOCALES:
                     resp = client.post(path, content=body(ver, loc, f'm-{loc}'), headers=headers)
                     self.assertEqual(resp.status_code, 200, (path, loc, resp.text))
-                for bad_loc in ('de', 'ar', 'zh-Hant', ['fr']):
+                for bad_loc in ('pt', 'ar', 'zh-Hant', ['fr']):
                     resp = client.post(path, content=body(ver, bad_loc), headers=headers)
                     self.assertEqual(resp.status_code, 400, (path, bad_loc))
                 dup = (f'{{"version":"{ver}","message_id":"m-dup","text":"hi",'
                        '"locale":"en","locale":"fr"}').encode()
                 self.assertEqual(client.post(path, content=dup, headers=headers).status_code, 400)
-            self.assertEqual(len(boundary_obj.parsed), 14)
+            self.assertEqual(len(boundary_obj.parsed), 16)
 
             blocked_401 = AccessBlocked(AdmissionDecision(AdmissionStatus.DENIED, AdmissionReason.IDENTITY_INVALID), 'entry')
             auth_client = make_client(RealParseBoundary(auth_exc=blocked_401))
             for path, ver in (('/v2/lio/messages', LIO_VERSION_V2), ('/v4/lio/messages', LIO_VERSION_V4)):
-                self.assertEqual(auth_client.post(path, content=body(ver, 'de'), headers=headers).status_code, 401)
+                self.assertEqual(auth_client.post(path, content=body(ver, 'pt'), headers=headers).status_code, 401)
 
         # Partial enabled subset: ja allowed, fr rejected on /v2 and /v4.
         with patch.dict(os.environ, PARTIAL_ENV, clear=True):
@@ -621,7 +624,7 @@ class HostAndRoutesTest(unittest.TestCase):
                 self.assertEqual(fn_schema['required'], [loc])
                 compact_schema = _m4_compact_turn_function(tools, True, loc)['function']['parameters']['properties']['answer']
                 self.assertEqual(compact_schema['required'], [loc])
-            self.assertEqual(_m4_native_answer_format('de')['json_schema']['schema']['required'], ['zh', 'en'])
+            self.assertEqual(_m4_native_answer_format('pt')['json_schema']['schema']['required'], ['zh', 'en'])
 
             # LocalTools forwards locale= to parse_turn and emits localized answer text.
             local = LocalTools()

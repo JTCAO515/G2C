@@ -258,9 +258,9 @@ test('v4_i18n covers all 7 App languages + website German (de) with 100% key, pl
     }
   }
 
-  // Legacy wire fallback maps website German -> en while keeping all 7 App languages verbatim
-  assert.equal(toLegacyWireLocale('de'), 'en');
-  for (const appLoc of ['en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko']) {
+  // All 8 App & Web languages (including German de) pass through verbatim on wire
+  assert.equal(toLegacyWireLocale('de'), 'de');
+  for (const appLoc of ['en', 'zh', 'fr', 'ja', 'ru', 'es', 'ko', 'de']) {
     assert.equal(toLegacyWireLocale(appLoc), appLoc);
   }
 });
@@ -2911,7 +2911,7 @@ test('web/api/chat.js v2-turns, v2-events (SSE + 410) and v2-snapshot enforce st
 test('formatChinaLocalDate renders explicit absolute dates across all 8 locales without fabricating clock times', () => {
   assert.equal(formatChinaLocalDate('2026-12-27', 'zh', 'dinner'), '12月27日晚餐');
   assert.equal(formatChinaLocalDate('2026-12-27', 'en', 'dinner'), 'Dec 27 · dinner');
-  assert.equal(formatChinaLocalDate('2026-12-27', 'de', 'dinner'), '27 Dez. · Abendessen');
+  assert.equal(formatChinaLocalDate('2026-12-27', 'de', 'dinner'), '27. Dez. · Abendessen');
   assert.equal(formatChinaLocalDate('2026-12-27', 'ja', 'dinner'), '12月27日 夕食');
   assert.equal(formatChinaLocalDate('2026-12-27', 'ko', 'dinner'), '12월 27일 저녁');
   assert.equal(formatChinaLocalDate('2026-12-27', 'fr', 'dinner'), '27 déc. · dîner');

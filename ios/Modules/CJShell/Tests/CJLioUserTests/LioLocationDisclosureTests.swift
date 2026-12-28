@@ -45,6 +45,40 @@ struct LioLocationDisclosureTests {
         }
     }
 
+    @Test func allEightLanguagesProvideLocalizedInfoPlistPermissionStrings() throws {
+        let requiredKeys = [
+            "NSLocationWhenInUseUsageDescription",
+            "NSMicrophoneUsageDescription",
+            "NSCameraUsageDescription",
+            "NSPhotoLibraryUsageDescription",
+            "NSPhotoLibraryAddUsageDescription",
+        ]
+        let locales = ["en", "zh-Hans", "fr", "ja", "ru", "es", "ko", "de"]
+        let enStrings = try Self.localizedInfoPlistStrings(locale: "en")
+        for locale in locales {
+            let strings = try Self.localizedInfoPlistStrings(locale: locale)
+            for key in requiredKeys {
+                let value = try #require(strings[key], "\(locale).lproj/InfoPlist.strings missing \(key)")
+                let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
+                #expect(!trimmed.isEmpty, "\(locale).lproj \(key) must not be empty")
+                if locale != "en" {
+                    #expect(trimmed != enStrings[key], "\(locale).lproj \(key) fell back to English")
+                }
+            }
+            let location = try #require(strings["NSLocationWhenInUseUsageDescription"])
+            if locale == "zh-Hans" {
+                #expect(location.contains("高德") && location.contains("滴滴"))
+            } else {
+                #expect(location.contains("Amap") && location.contains("DiDi"), "\(locale).lproj location disclosure missing Amap/DiDi")
+            }
+            if locale == "de" {
+                #expect(location.contains("Standort"), "de.lproj location description should be German")
+                #expect(strings["NSCameraUsageDescription"]?.contains("Kamera") == true)
+                #expect(strings["NSMicrophoneUsageDescription"]?.contains("Mikrofon") == true)
+            }
+        }
+    }
+
     @Test func privacyManifestDeclaresBothLocationsForAppFunctionalityOnly() throws {
         let data = try Data(contentsOf: Self.app.appendingPathComponent("PrivacyInfo.xcprivacy"))
         let manifest = try #require(try PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
