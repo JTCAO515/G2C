@@ -71,10 +71,14 @@ from cj_api.lio_v4_geo import (
     Tier2AmapPoiInput,
     VenueChannelCandidate,
     VerifiedPlanRender,
+    _build_official_sold_out_guidance,
+    booking_rule_review_due,
+    build_exact_taxi_destination,
     city_center_coords,
     city_key_for_slug,
     derive_admin_parent_chain,
     find_raw_city_codes,
+    is_booking_rule_fresh,
     localized_city_name,
     normalize_locale,
     validate_plan_projection,
@@ -488,6 +492,7 @@ class HardenedOfficialNeutralityGate(OfficialExclusiveNeutralityGate):
         urls: Sequence[str | None] = (),
         candidates: Sequence[VenueChannelCandidate] = (),
         sold_out: bool = False,
+        reference_date: date | None = None,
     ) -> NeutralChannelDecision:
         # Match entity identity (id + names + entity official urls) FIRST; only fall back to candidate URLs if unresolved!
         venue = self.match(
@@ -563,19 +568,12 @@ class HardenedOfficialNeutralityGate(OfficialExclusiveNeutralityGate):
             offers_proxy_pay=False,
             base_rank_score=1.0,
         )
+        rule_fresh = venue.is_rule_fresh(reference_date)
+        review_due = venue.review_due_date()
         guidance_zh: str | None = None
         guidance_en: str | None = None
         if sold_out:
-            release_hint_zh = f'（每日 {venue.release_time} 放票）' if venue.release_time else ''
-            release_hint_en = f' (daily release at {venue.release_time})' if venue.release_time else ''
-            guidance_zh = (
-                f'{venue.name_zh}仅限官方渠道实名预约{release_hint_zh}，售罄时请仅关注官方退票回流或改选同城其他已核场馆，'
-                '切勿使用第三方代抢、代付或黄牛渠道。'
-            )
-            guidance_en = (
-                f'{venue.name_en} is official-channel only{release_hint_en}. If sold out, watch only official '
-                'returns or choose another verified venue in the same city; never use third-party sniping or proxy pay.'
-            )
+            guidance_zh, guidance_en = _build_official_sold_out_guidance(venue, rule_fresh=rule_fresh)
         return NeutralChannelDecision(
             venue_id=venue.rule_id,
             official_exclusive=True,
@@ -584,6 +582,12 @@ class HardenedOfficialNeutralityGate(OfficialExclusiveNeutralityGate):
             commission_influence=0.0,
             sold_out_guidance_zh=guidance_zh,
             sold_out_guidance_en=guidance_en,
+            booking_rule_stale=not rule_fresh,
+            booking_rule_checked_on=venue.checked_on,
+            booking_rule_review_due=review_due.isoformat() if review_due is not None else None,
+            booking_rule_review_days=venue.review_days,
+            effective_release_time=venue.release_time if rule_fresh else None,
+            effective_window_days=venue.window_days if rule_fresh else None,
         )
 
 # Closed localized safety & dietary notices (never raw untrusted user/model text!)
@@ -616,6 +620,18 @@ _WHEELCHAIR_ACCESS_NOTICES: Mapping[str, str] = {
     'es': 'Se excluyeron lugares con escaleras empinadas por accesibilidad en silla de ruedas; confirme el acceso sin escalones el día de la visita.',
     'ru': 'Места с крутыми лестницами и подъёмами исключены для доступности на коляске; уточните безбарьерный вход в день визита.',
     'de': 'Orte mit steilen Treppen wurden für Rollstuhlzugänglichkeit ausgeschlossen; prüfen Sie am Besuchstag den stufenfreien Eingang.',
+}
+
+
+_BOOKING_STALENESS_NOTICES: Mapping[str, str] = {
+    'zh': '部分景点的预约放票规则已超过 30 天复核期，已隐去旧放票时刻与窗口，请以官方页面实时公布为准。',
+    'en': 'Booking rules for one or more venues are past the 30-day review period; prior release times and windows were withheld—confirm on the official page.',
+    'ja': '一部施設の予約ルールが30日の再確認期限を超過しているため、旧発売時刻の掲載を控えています。公式ページで最新情報をご確認ください。',
+    'ko': '일부 명소의 예약 규칙이 30일 재확인 기한을 초과해 기존 티켓 오픈 시각을 생략했습니다. 공식 페이지에서 최신 규칙을 확인하세요.',
+    'fr': 'Les règles de réservation de certains sites dépassent la période de révision de 30 jours ; les anciens horaires de mise en vente ont été omis. Vérifiez sur le canal officiel.',
+    'es': 'Las reglas de reserva de algunos lugares superan el periodo de revisión de 30 días; se omitieron los horarios previos. Confirme en el canal oficial.',
+    'ru': 'Правила бронирования для некоторых объектов старше 30-дневного срока проверки; прежние часы открытия продаж скрыты. Уточните на официальном сайте.',
+    'de': 'Buchungsregeln für mindestens einen Ort überschreiten die 30-Tage-Prüffrist; frühere Freigabezeiten wurden weggelassen. Bitte auf der offiziellen Seite prüfen.',
 }
 
 
@@ -795,6 +811,20 @@ class OfficialBookingMeta:
     release_time: str | None = None
     passport_accepted: str | None = None
     needs_passport: bool = False
+    checked_on: str | None = None
+    review_days: int = 30
+    has_place_booking_fact: bool = False
+
+    def is_fresh(self, reference_date: date | None = None) -> bool:
+        if self.rule_id is None:
+            return True
+        return is_booking_rule_fresh(self.checked_on, self.review_days, reference_date)
+
+    def effective_release_time(self, reference_date: date | None = None) -> str | None:
+        return self.release_time if self.is_fresh(reference_date) else None
+
+    def effective_window_days(self, reference_date: date | None = None) -> int | None:
+        return self.window_days if self.is_fresh(reference_date) else None
 
 
 @dataclass(frozen=True)
@@ -919,7 +949,40 @@ def _files_fingerprint(places_dir: Path, city_boxes_path: Path, booking_rules_pa
 
 def _load_booking_rules_by_id(booking_rules_path: Path) -> dict[str, dict[str, Any]]:
     raw = json.loads(booking_rules_path.read_text(encoding='utf-8'))
-    return {str(r['id']).strip(): r for r in raw.get('rules') or ()}
+    review_days = int(raw.get('review_days', 30))
+    out: dict[str, dict[str, Any]] = {}
+    for r in raw.get('rules') or ():
+        rid = str(r['id']).strip()
+        row = dict(r)
+        row['_review_days'] = review_days
+        out[rid] = row
+    return out
+
+
+def _norm_booking_name(value: str) -> str:
+    text = unicodedata.normalize('NFKC', value).strip().casefold()
+    if text.startswith('the '):
+        text = text[4:]
+    return text.replace('’', "'")
+
+
+def _match_any_booking_rule(
+    rules_by_id: Mapping[str, Mapping[str, Any]],
+    names: Sequence[str | None],
+) -> Mapping[str, Any] | None:
+    """Exact name/alias match across ALL 15 booking-rules.v1.json entries (same semantics as cj_fact.attraction)."""
+    norm_keys = {_norm_booking_name(n) for n in names if isinstance(n, str) and n.strip()}
+    if not norm_keys:
+        return None
+    for rule in rules_by_id.values():
+        rule_names = {
+            _norm_booking_name(str(rule['name']['zh'])),
+            _norm_booking_name(str(rule['name']['en'])),
+            *(_norm_booking_name(str(a)) for a in (rule.get('aliases') or ())),
+        }
+        if norm_keys & rule_names:
+            return rule
+    return None
 
 
 def get_tier1_catalog(
@@ -977,6 +1040,17 @@ def get_tier1_catalog(
                 names=(entity.name_zh, entity.name_en, *entity.aliases),
                 urls=(entity.official_url,) if entity.official_url else (),
             )
+            matched_rule: Mapping[str, Any] | None = (
+                rules_by_id.get(matched_excl.rule_id)
+                if matched_excl is not None
+                else _match_any_booking_rule(
+                    rules_by_id,
+                    (entity.name_zh, entity.name_en, *entity.aliases),
+                )
+            )
+            has_place_booking_fact = bool(
+                ticket.get('booking') is not None or raw.get('booking') is not None
+            )
             booking_required = bool(
                 ticket.get('booking') in ('required', True)
                 or raw.get('booking') == 'required'
@@ -985,27 +1059,35 @@ def get_tier1_catalog(
                 ticket.get('passport_required') is True
                 or raw.get('needs_passport') is True
             )
+            rule_id: str | None = None
             window_days: int | None = None
             release_time: str | None = None
+            checked_on: str | None = None
+            review_days = 30
             passport_accepted: str | None = (
                 'accepted' if needs_passport else None
             )
             official_url = entity.official_url or (
                 str(ticket.get('booking_url')).strip() if ticket.get('booking_url') else None
             )
-            if matched_excl is not None:
-                rule = rules_by_id.get(matched_excl.rule_id, {})
-                for wd_name in (rule.get('closed_weekdays') or ()):
+            if matched_rule is not None:
+                rule_id = str(matched_rule['id']).strip()
+                checked_on = str(matched_rule.get('checked_on')).strip() if matched_rule.get('checked_on') else None
+                review_days = int(matched_rule.get('_review_days') or 30)
+                for wd_name in (matched_rule.get('closed_weekdays') or ()):
                     iso_d = _WEEKDAY_NAME_TO_ISO.get(str(wd_name).casefold())
                     if iso_d is not None:
                         closed.add(iso_d)
-                booking_required = rule.get('requirement') == 'required'
-                window_days = matched_excl.window_days
-                release_time = matched_excl.release_time
-                passport_accepted = rule.get('passport')
+                booking_required = matched_rule.get('requirement') == 'required'
+                window_days = matched_rule.get('window_days')
+                release_time = matched_rule.get('release_time')
+                passport_accepted = matched_rule.get('passport')
                 if passport_accepted == 'accepted':
                     needs_passport = True
-                official_url = matched_excl.official_url
+                if matched_excl is not None:
+                    official_url = matched_excl.official_url
+                elif isinstance(matched_rule.get('official_channel'), Mapping):
+                    official_url = str(matched_rule['official_channel'].get('url') or official_url or '').strip() or None
 
             mobility_level, wheelchair_ok = _classify_mobility_barrier(
                 category=category,
@@ -1077,13 +1159,16 @@ def get_tier1_catalog(
                 allergen_verified_free=frozenset(),
                 official_booking=OfficialBookingMeta(
                     official_exclusive=matched_excl is not None,
-                    rule_id=matched_excl.rule_id if matched_excl is not None else None,
+                    rule_id=rule_id,
                     official_url=official_url,
                     booking_required=booking_required,
                     window_days=window_days,
                     release_time=release_time,
                     passport_accepted=passport_accepted,
                     needs_passport=needs_passport,
+                    checked_on=checked_on,
+                    review_days=review_days,
+                    has_place_booking_fact=has_place_booking_fact,
                 ),
                 quality_score=_compute_intrinsic_quality_score(raw, entity),
                 search_tags=frozenset(tags),
@@ -1946,18 +2031,35 @@ class Tier2MeteredAmapClient:
                 names=(ent.name_zh, ent.name_en, *ent.aliases),
                 urls=(ent.official_url,) if ent.official_url else (),
             )
+            matched_rule: Mapping[str, Any] | None = (
+                rules_map.get(matched_excl.rule_id)
+                if matched_excl is not None
+                else _match_any_booking_rule(
+                    rules_map,
+                    (ent.name_zh, ent.name_en, *ent.aliases),
+                )
+            )
             booking_req = matched_excl is not None
             passport_acc: str | None = None
             needs_passport = False
-            if matched_excl is not None:
+            t2_rule_id: str | None = None
+            t2_window_days: int | None = None
+            t2_release_time: str | None = None
+            t2_checked_on: str | None = None
+            t2_review_days = 30
+            if matched_rule is not None:
                 # P1-2: Merge authoritative booking-rules.v1.json closed_weekdays/passport/requirement for Tier 2!
-                rule = rules_map.get(matched_excl.rule_id, {})
-                for wd_name in (rule.get('closed_weekdays') or ()):
+                t2_rule_id = str(matched_rule['id']).strip()
+                t2_checked_on = str(matched_rule.get('checked_on')).strip() if matched_rule.get('checked_on') else None
+                t2_review_days = int(matched_rule.get('_review_days') or 30)
+                t2_window_days = matched_rule.get('window_days')
+                t2_release_time = matched_rule.get('release_time')
+                for wd_name in (matched_rule.get('closed_weekdays') or ()):
                     iso_d = _WEEKDAY_NAME_TO_ISO.get(str(wd_name).casefold())
                     if iso_d is not None:
                         closed.add(iso_d)
-                booking_req = rule.get('requirement') == 'required'
-                passport_acc = rule.get('passport')
+                booking_req = matched_rule.get('requirement') == 'required'
+                passport_acc = matched_rule.get('passport')
                 needs_passport = passport_acc == 'accepted'
             if poi.wheelchair_accessible is False:
                 mob_level: MobilityBarrierLevel = 'high_steps_or_climb'
@@ -1999,13 +2101,16 @@ class Tier2MeteredAmapClient:
                 allergen_verified_free=frozenset(),
                 official_booking=OfficialBookingMeta(
                     official_exclusive=matched_excl is not None,
-                    rule_id=matched_excl.rule_id if matched_excl is not None else None,
+                    rule_id=t2_rule_id,
                     official_url=matched_excl.official_url if matched_excl is not None else ent.official_url,
                     booking_required=booking_req,
-                    window_days=matched_excl.window_days if matched_excl is not None else None,
-                    release_time=matched_excl.release_time if matched_excl is not None else None,
+                    window_days=t2_window_days,
+                    release_time=t2_release_time,
                     passport_accepted=passport_acc,
                     needs_passport=needs_passport,
+                    checked_on=t2_checked_on,
+                    review_days=t2_review_days,
+                    has_place_booking_fact=False,
                 ),
                 quality_score=82.0,
                 search_tags=frozenset(
@@ -2060,6 +2165,8 @@ class DualTrackPlanRequest:
     declared_gap_days: Mapping[int, Literal['rest', 'transfer']] = field(default_factory=dict)
     allow_fragment: bool = False
     allow_same_day_transfer: bool = False
+    # Optional Beijing-calendar reference date for deterministic 30-day booking-rule staleness evaluation
+    reference_date: date | None = None
 
 
 @dataclass(frozen=True)
@@ -2083,6 +2190,7 @@ class DualTrackPlanResult:
     safety_notices: tuple[str, ...]
     budget_receipts: tuple[BudgetReceipt, ...]
     telemetry: TurnTelemetryRecord
+    evidence_summary: Mapping[str, Any] = field(default_factory=dict)
 
 
 def _haversine_km(lat1: float | None, lng1: float | None, lat2: float | None, lng2: float | None) -> float | None:
@@ -2212,6 +2320,7 @@ class DualTrackPlanner:
         injected_candidates: Sequence[VenueChannelCandidate] = (),
         commission_rates: Mapping[str, float] | None = None,
         sold_out: bool = False,
+        reference_date: date | None = None,
     ) -> NeutralChannelDecision:
         """Audit neutrality for any of the 10 official-exclusive venues under commission injection."""
         gate = self._catalog.official_gate
@@ -2221,6 +2330,7 @@ class DualTrackPlanner:
                 rule_id=matched_by_rule.rule_id,
                 candidates=injected_candidates,
                 sold_out=sold_out,
+                reference_date=reference_date,
             )
         ent = self._catalog.registry.get(venue_rule_or_id)
         if ent is not None:
@@ -2230,12 +2340,14 @@ class DualTrackPlanner:
                 urls=(ent.official_url,) if ent.official_url else (),
                 candidates=injected_candidates,
                 sold_out=sold_out,
+                reference_date=reference_date,
             )
         _ = commission_rates
         return gate.evaluate_channels(
             name=venue_rule_or_id,
             candidates=injected_candidates,
             sold_out=sold_out,
+            reference_date=reference_date,
         )
 
     def rank_venues_neutrally(
@@ -3442,6 +3554,16 @@ class DualTrackPlanner:
                 record_pool=record_pool,
                 scoped_registry=scoped_registry,
             )
+            booking_meta_by_id = {
+                cid: {
+                    'rule_id': rec.official_booking.rule_id,
+                    'checked_on': rec.official_booking.checked_on,
+                    'review_days': rec.official_booking.review_days,
+                    'has_place_booking_fact': rec.official_booking.has_place_booking_fact,
+                }
+                for cid, rec in record_pool.items()
+            }
+            hours_by_id = {cid: rec.hours_zh for cid, rec in record_pool.items()}
             proposal = PlanProjectionRequest(
                 plan_id=request.plan_id,
                 mode=request.mode,
@@ -3453,12 +3575,24 @@ class DualTrackPlanner:
                 locale=normalize_locale(request.locale),
                 declared_gap_days=request.declared_gap_days,
                 allow_fragment=request.allow_fragment,
+                reference_date=request.reference_date,
             )
             geo_validation: PlanValidationResult = validate_plan_projection(
                 proposal,
                 render_registry,
                 official_gate=self._catalog.official_gate,
+                reference_date=request.reference_date,
+                booking_meta_by_id=booking_meta_by_id,
+                hours_by_id=hours_by_id,
             )
+            if (
+                geo_validation.verified
+                and geo_validation.rendered is not None
+                and geo_validation.rendered.evidence_summary.get('dimensions', {}).get('booking') == 'stale'
+            ):
+                stale_notice = _BOOKING_STALENESS_NOTICES[geo_validation.rendered.locale]
+                if stale_notice not in safety_notices:
+                    safety_notices = (*safety_notices, stale_notice)
             planner_violations = self._verify_cross_day_and_safety_invariants(
                 request=request,
                 legs=legs,
@@ -3535,6 +3669,7 @@ class DualTrackPlanner:
             safety_notices=safety_notices,
             budget_receipts=tuple(budget_receipts),
             telemetry=record,
+            evidence_summary=dict(geo_validation.rendered.evidence_summary),
         )
 
     def execute_and_emit_to_turn(

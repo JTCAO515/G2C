@@ -40,6 +40,7 @@ Implements spec §2.1, §2.2, and §8 (#01, #03, #21, #24, #27):
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
+from datetime import date, datetime, timedelta
 from hashlib import sha256
 import json
 import math
@@ -48,6 +49,7 @@ import re
 import unicodedata
 from typing import Any, Literal, Mapping, Sequence
 from urllib.parse import parse_qsl, unquote_plus, urlparse
+from zoneinfo import ZoneInfo
 
 from cj_api.lio_v4_geo_resolver import (
     GEO_CATALOG_PATH,
@@ -454,6 +456,10 @@ class CanonicalGeoEntity:
     official_url: str | None = None
     aliases: tuple[str, ...] = ()
     leg_no: int | None = None
+    coord_status: Literal['verified', 'unverified'] | None = None
+    coord_source: str | None = None
+    verified_at: str | None = None
+    hours_zh: str | None = None
 
     def __post_init__(self) -> None:
         if not self.canonical_id or not isinstance(self.canonical_id, str):
@@ -468,6 +474,29 @@ class CanonicalGeoEntity:
             raise ValueError(f'city_key {self.city_key!r} missing from admin_parent_chain {self.admin_parent_chain!r}')
         if self.leg_no is not None and (type(self.leg_no) is not int or self.leg_no < 1):
             raise ValueError(f'leg_no must be int >= 1 or None, got {self.leg_no!r}')
+        has_coords = (
+            self.lat is not None
+            and self.lng is not None
+            and math.isfinite(self.lat)
+            and math.isfinite(self.lng)
+        )
+        if self.coord_status is None:
+            object.__setattr__(self, 'coord_status', 'verified' if has_coords else 'unverified')
+        elif self.coord_status not in ('verified', 'unverified'):
+            raise ValueError(f'invalid coord_status: {self.coord_status!r}')
+        elif self.coord_status == 'verified' and not has_coords:
+            raise ValueError('coord_status="verified" requires finite lat and lng')
+
+    @property
+    def taxi_destination_allowed(self) -> bool:
+        """Exact taxi endpoints are strictly forbidden for places with unverified coordinates."""
+        return (
+            self.coord_status == 'verified'
+            and self.lat is not None
+            and self.lng is not None
+            and math.isfinite(self.lat)
+            and math.isfinite(self.lng)
+        )
 
     def with_leg(self, leg_no: int) -> 'CanonicalGeoEntity':
         return replace(self, leg_no=leg_no)
@@ -481,6 +510,23 @@ class CanonicalGeoEntity:
         if norm == 'zh':
             return self.name_zh
         return self.name_en or self.name_zh
+
+
+def build_exact_taxi_destination(entity: CanonicalGeoEntity) -> dict[str, Any] | None:
+    """Build an exact GCJ-02 taxi destination payload, or None when coordinates are unverified."""
+    if not entity.taxi_destination_allowed:
+        return None
+    return {
+        'canonical_id': entity.canonical_id,
+        'name_zh': entity.name_zh,
+        'name_en': entity.name_en,
+        'address_zh': entity.address_zh,
+        'gcj02': {'lat': entity.lat, 'lng': entity.lng},
+        'amap_id': entity.amap_id,
+        'coord_status': entity.coord_status,
+        'coord_source': entity.coord_source,
+        'verified_at': entity.verified_at,
+    }
 
 
 @dataclass(frozen=True)
@@ -579,10 +625,15 @@ class CanonicalGeoRegistry:
                     raise ValueError(
                         f'Place {pid} adcode {adcode} resolved to {derived_city_key}, expected {meta.city_key}'
                     )
-                loc = (place.get('location') or {}).get('gcj02') or {}
+                loc_obj = place.get('location') if isinstance(place.get('location'), Mapping) else {}
+                loc = loc_obj.get('gcj02') if isinstance(loc_obj.get('gcj02'), Mapping) else {}
                 lat = float(loc['lat']) if 'lat' in loc and loc['lat'] is not None else None
                 lng = float(loc['lng']) if 'lng' in loc and loc['lng'] is not None else None
-                amap_id = (place.get('location') or {}).get('amap_id')
+                amap_id = loc_obj.get('amap_id')
+                coord_source_raw = loc_obj.get('coord_source') or loc_obj.get('method')
+                verified_at_raw = loc_obj.get('verified_at') or loc_obj.get('geocoded_on')
+                hours_raw = place.get('hours_zh')
+                hours_zh = hours_raw.strip() if isinstance(hours_raw, str) and hours_raw.strip() else None
                 aliases: list[str] = []
                 for field_name in ('aliases_zh', 'aliases_en'):
                     for a in place.get(field_name) or ():
@@ -608,6 +659,10 @@ class CanonicalGeoRegistry:
                     amap_id=str(amap_id).strip() if amap_id else None,
                     official_url=place.get('official_url'),
                     aliases=tuple(aliases),
+                    coord_status='verified' if (lat is not None and lng is not None) else 'unverified',
+                    coord_source=str(coord_source_raw).strip() if coord_source_raw else None,
+                    verified_at=str(verified_at_raw).strip() if verified_at_raw else None,
+                    hours_zh=hours_zh,
                 )
                 if pid in entities:
                     raise ValueError(f'Duplicate canonical_id {pid!r} across place packs')
@@ -787,6 +842,44 @@ _GATE_OR_TICKET_SUFFIXES: tuple[str, ...] = (
 )
 
 
+_CHINA_TZ = ZoneInfo('Asia/Shanghai')
+
+
+def _china_today(reference_date: date | None = None) -> date:
+    return reference_date if reference_date is not None else datetime.now(_CHINA_TZ).date()
+
+
+def booking_rule_review_due(checked_on: str | None, review_days: int = 30) -> date | None:
+    """First Beijing-calendar day on which a booking rule counts as stale (exact parity with cj_fact.attraction)."""
+    if not isinstance(checked_on, str) or not checked_on.strip():
+        return None
+    try:
+        checked = date.fromisoformat(checked_on.strip())
+    except ValueError:
+        return None
+    if type(review_days) is not int or review_days < 1:
+        return None
+    return checked + timedelta(days=review_days)
+
+
+def is_booking_rule_fresh(
+    checked_on: str | None,
+    review_days: int = 30,
+    reference_date: date | None = None,
+) -> bool:
+    """True iff checked_on <= ref < checked_on + review_days (30-day staleness guard across fact & planner)."""
+    if not isinstance(checked_on, str) or not checked_on.strip():
+        return False
+    try:
+        checked = date.fromisoformat(checked_on.strip())
+    except ValueError:
+        return False
+    if type(review_days) is not int or review_days < 1:
+        return False
+    ref = _china_today(reference_date)
+    return checked <= ref < checked + timedelta(days=review_days)
+
+
 @dataclass(frozen=True)
 class OfficialExclusiveVenue:
     rule_id: str
@@ -804,6 +897,14 @@ class OfficialExclusiveVenue:
     canonical_place_ids: tuple[str, ...] = ()
     window_days: int | None = None
     release_time: str | None = None
+    checked_on: str | None = None
+    review_days: int = 30
+
+    def review_due_date(self) -> date | None:
+        return booking_rule_review_due(self.checked_on, self.review_days)
+
+    def is_rule_fresh(self, reference_date: date | None = None) -> bool:
+        return is_booking_rule_fresh(self.checked_on, self.review_days, reference_date)
 
 
 @dataclass(frozen=True)
@@ -828,6 +929,53 @@ class NeutralChannelDecision:
     commission_influence: float
     sold_out_guidance_zh: str | None = None
     sold_out_guidance_en: str | None = None
+    booking_rule_stale: bool = False
+    booking_rule_checked_on: str | None = None
+    booking_rule_review_due: str | None = None
+    booking_rule_review_days: int | None = None
+    effective_release_time: str | None = None
+    effective_window_days: int | None = None
+
+
+def _build_official_sold_out_guidance(
+    venue: OfficialExclusiveVenue,
+    *,
+    rule_fresh: bool,
+) -> tuple[str, str]:
+    """Build bilingual sold-out guidance, withholding stale release times past the 30-day review window."""
+    if rule_fresh:
+        release_hint_zh = f'（每日 {venue.release_time} 放票）' if venue.release_time else ''
+        release_hint_en = f' (daily release at {venue.release_time})' if venue.release_time else ''
+        guidance_zh = (
+            f'{venue.name_zh}仅限官方渠道实名预约{release_hint_zh}，售罄时请仅关注官方退票回流或改选同城其他已核场馆，'
+            '切勿使用第三方代抢、代付或黄牛渠道。'
+        )
+        guidance_en = (
+            f'{venue.name_en} is official-channel only{release_hint_en}. If sold out, watch only official '
+            'returns or choose another verified venue in the same city; never use third-party sniping or proxy pay.'
+        )
+        return guidance_zh, guidance_en
+
+    checked_note_zh = (
+        f'（上次核对：{venue.checked_on}，已超过 {venue.review_days} 天复核期）'
+        if venue.checked_on
+        else '（规则核对日期未确认）'
+    )
+    checked_note_en = (
+        f' (last checked {venue.checked_on}, past the {venue.review_days}-day review window)'
+        if venue.checked_on
+        else ' (rule check date unverified)'
+    )
+    guidance_zh = (
+        f'{venue.name_zh}仅限官方渠道实名预约；预约放票规则待复核{checked_note_zh}，暂不援引旧放票时刻，'
+        '请以官方页面实时公布为准；售罄时请仅关注官方退票回流或改选同城其他已核场馆，切勿使用第三方代抢、代付或黄牛渠道。'
+    )
+    guidance_en = (
+        f'{venue.name_en} is official-channel only; booking release times are due for review{checked_note_en} '
+        'and prior release schedules are withheld—confirm live terms on the official page. If sold out, '
+        'watch only official returns or choose another verified venue in the same city; never use third-party sniping or proxy pay.'
+    )
+    return guidance_zh, guidance_en
 
 
 def _canon_host(url: str) -> str:
@@ -903,6 +1051,7 @@ class OfficialExclusiveNeutralityGate:
     ) -> 'OfficialExclusiveNeutralityGate':
         raw = json.loads(booking_rules_path.read_text(encoding='utf-8'))
         rules = raw.get('rules') or []
+        doc_review_days = int(raw.get('review_days', 30))
 
         # Pass 1: identify hosts shared across >1 booking rule (including partner_links=true rules!).
         host_rule_owners: dict[str, set[str]] = {}
@@ -985,6 +1134,8 @@ class OfficialExclusiveNeutralityGate:
                     canonical_place_ids=tuple(sorted(matched_place_ids)),
                     window_days=rule.get('window_days'),
                     release_time=rule.get('release_time'),
+                    checked_on=str(rule.get('checked_on')).strip() if rule.get('checked_on') else None,
+                    review_days=doc_review_days,
                 )
             )
         if len(venues) != _EXPECTED_OFFICIAL_EXCLUSIVE_COUNT:
@@ -1076,6 +1227,7 @@ class OfficialExclusiveNeutralityGate:
         urls: Sequence[str | None] = (),
         candidates: Sequence[VenueChannelCandidate] = (),
         sold_out: bool = False,
+        reference_date: date | None = None,
     ) -> NeutralChannelDecision:
         """Filter & rank channels neutrally; for the 10 official-exclusive venues ONLY official survives."""
         all_urls = [*(u for u in urls if u), *(c.url for c in candidates if c.url)]
@@ -1127,19 +1279,12 @@ class OfficialExclusiveNeutralityGate:
             offers_proxy_pay=False,
             base_rank_score=1.0,
         )
+        rule_fresh = venue.is_rule_fresh(reference_date)
+        review_due = venue.review_due_date()
         guidance_zh: str | None = None
         guidance_en: str | None = None
         if sold_out:
-            release_hint_zh = f'（每日 {venue.release_time} 放票）' if venue.release_time else ''
-            release_hint_en = f' (daily release at {venue.release_time})' if venue.release_time else ''
-            guidance_zh = (
-                f'{venue.name_zh}仅限官方渠道实名预约{release_hint_zh}，售罄时请仅关注官方退票回流或改选同城其他已核场馆，'
-                '切勿使用第三方代抢、代付或黄牛渠道。'
-            )
-            guidance_en = (
-                f'{venue.name_en} is official-channel only{release_hint_en}. If sold out, watch only official '
-                'returns or choose another verified venue in the same city; never use third-party sniping or proxy pay.'
-            )
+            guidance_zh, guidance_en = _build_official_sold_out_guidance(venue, rule_fresh=rule_fresh)
         return NeutralChannelDecision(
             venue_id=venue.rule_id,
             official_exclusive=True,
@@ -1148,6 +1293,12 @@ class OfficialExclusiveNeutralityGate:
             commission_influence=0.0,
             sold_out_guidance_zh=guidance_zh,
             sold_out_guidance_en=guidance_en,
+            booking_rule_stale=not rule_fresh,
+            booking_rule_checked_on=venue.checked_on,
+            booking_rule_review_due=review_due.isoformat() if review_due is not None else None,
+            booking_rule_review_days=venue.review_days,
+            effective_release_time=venue.release_time if rule_fresh else None,
+            effective_window_days=venue.window_days if rule_fresh else None,
         )
 
     def rank_venues_neutrally(
@@ -1230,6 +1381,7 @@ class PlanProjectionRequest:
     locale: str = 'zh'
     declared_gap_days: Mapping[int, Literal['rest', 'transfer']] = field(default_factory=dict)
     allow_fragment: bool = False
+    reference_date: date | None = None
 
 
 @dataclass(frozen=True)
@@ -1257,6 +1409,7 @@ class VerifiedPlanRender:
     offline_card: Mapping[str, Any]
     compare_panels: tuple[Mapping[str, Any], ...] = ()
     channel_decisions: Mapping[str, NeutralChannelDecision] = field(default_factory=dict)
+    evidence_summary: Mapping[str, Any] = field(default_factory=dict)
 
     def all_rendered_text_surfaces(self) -> tuple[str, ...]:
         """Return every text-bearing surface for cross-channel leak auditing."""
@@ -1445,11 +1598,62 @@ def _localized_city_name(city_key: str, locale: str) -> str:
     return localized_city_name(city_key, locale)
 
 
+_UNVERIFIED_TRAIN_LABELS: Mapping[str, str] = {
+    'zh': '（待核车次）',
+    'en': ' (train schedule unverified)',
+    'ja': '（列車番号未確認）',
+    'ko': ' (열차편 미확인)',
+    'fr': ' (horaires de train à vérifier)',
+    'es': ' (horario de tren sin verificar)',
+    'ru': ' (рейс поезда требует проверки)',
+    'de': ' (Zugverbindung ungeprüft)',
+}
+_UNVERIFIED_HOURS_LABELS: Mapping[str, str] = {
+    'zh': '（开放时间待核实）',
+    'en': ' (hours unverified)',
+    'ja': '（営業時間要確認）',
+    'ko': ' (운영시간 미확인)',
+    'fr': ' (horaires à vérifier)',
+    'es': ' (horario sin verificar)',
+    'ru': ' (часы работы требуют проверки)',
+    'de': ' (Öffnungszeiten ungeprüft)',
+}
+_STALE_BOOKING_LABELS: Mapping[str, str] = {
+    'zh': '（预约规则已超复核期，请查官方实时放票）',
+    'en': ' (booking rule due for review; check official channel)',
+    'ja': '（予約ルール要再確認・公式窓口でご確認ください）',
+    'ko': ' (예약 규칙 재확인 필요·공식 채널 확인)',
+    'fr': ' (règles de réservation à vérifier sur le canal officiel)',
+    'es': ' (reglas de reserva pendientes de revisión; consulte el canal oficial)',
+    'ru': ' (правила бронирования требуют проверки на официальном сайте)',
+    'de': ' (Buchungsregeln prüfbedürftig; offizielle Seite prüfen)',
+}
+
+
+def _aggregate_dimension(grades: Sequence[str], *, verified_val: str = 'verified') -> str:
+    if not grades:
+        return 'not_applicable'
+    uniq = set(grades)
+    if uniq == {verified_val}:
+        return verified_val
+    if 'stale' in uniq:
+        return 'stale'
+    if verified_val in uniq:
+        return 'partial_unverified'
+    if len(uniq) == 1:
+        return next(iter(uniq))
+    return 'partial_unverified'
+
+
 def render_verified_plan(
     proposal: PlanProjectionRequest,
     verified_node_entities: Sequence[tuple[PlanNodeSpec, tuple[CanonicalGeoEntity, ...]]],
     registry: CanonicalGeoRegistry,
     channel_decisions: Mapping[str, NeutralChannelDecision],
+    *,
+    reference_date: date | None = None,
+    booking_meta_by_id: Mapping[str, Mapping[str, Any]] | None = None,
+    hours_by_id: Mapping[str, str | None] | None = None,
 ) -> VerifiedPlanRender:
     """Single-Source Verified Render: produce title/body/map/alternatives/share/offline solely from verified entities.
 
@@ -1460,6 +1664,9 @@ def render_verified_plan(
     locale = normalize_locale(proposal.locale)
     slot_table = _SLOT_LABELS[locale]
     pace_table = _PACE_LABELS[locale]
+    ref_day = _china_today(reference_date if reference_date is not None else proposal.reference_date)
+    booking_lookup = booking_meta_by_id or {}
+    hours_lookup = hours_by_id or {}
 
     if proposal.pace is not None and proposal.pace not in ALLOWED_PACES:
         raise ValueError(f'unallowed pace value in render_verified_plan: {proposal.pace!r}')
@@ -1490,6 +1697,11 @@ def render_verified_plan(
     compare_panels: list[dict[str, Any]] = []
     seen_marker_keys: set[tuple[str, int | None]] = set()
     legs_by_no = {leg.leg_no: leg for leg in proposal.legs}
+    node_evidence: dict[str, dict[str, Any]] = {}
+    place_grades: list[str] = []
+    hours_grades: list[str] = []
+    booking_grades: list[str] = []
+    transit_grades: list[str] = []
 
     for seq_idx, (node, ents) in enumerate(verified_node_entities):
         if node.slot not in ALLOWED_SLOTS:
@@ -1513,6 +1725,10 @@ def render_verified_plan(
                 ],
                 'playable': False,
             })
+            node_evidence[node.node_id] = {
+                'kind': 'compare',
+                'place': 'verified',
+            }
             continue
         if node.kind == 'transit' and len(ents) == 2:
             src, dst = ents
@@ -1526,6 +1742,24 @@ def render_verified_plan(
                 if not TRAIN_NO_PATTERN.fullmatch(node.train_no):
                     raise ValueError(f'invalid train_no in render_verified_plan: {node.train_no!r}')
                 line += f' [{node.train_no}]'
+                transit_grade = 'verified'
+            else:
+                # Hub endpoints are verified, but train schedule / number is NOT verified: never claim verified timetable!
+                line += _UNVERIFIED_TRAIN_LABELS[locale]
+                transit_grade = 'hub_only_unverified_train'
+            transit_grades.append(transit_grade)
+            hub_place_grade = (
+                'verified'
+                if (src.coord_status == 'verified' and dst.coord_status == 'verified')
+                else 'place_verified_coords_unverified'
+            )
+            place_grades.append(hub_place_grade)
+            node_evidence[node.node_id] = {
+                'kind': 'transit',
+                'place': hub_place_grade,
+                'intercity_transit': transit_grade,
+                'train_no': node.train_no if transit_grade == 'verified' else None,
+            }
             # Place transit strictly at the seam between from_leg_no and to_leg_no!
             # - Same-day or end-of-src-leg: sort key (from_leg_no, 1, 99, seq_idx) sits right AFTER
             #   from_leg_no's visits (from_leg_no, 0, ...) and BEFORE to_leg_no's visits (to_leg_no, 0, ...).
@@ -1548,6 +1782,8 @@ def render_verified_plan(
                         'name': ep.localized_name(locale),
                         'lat': ep.lat,
                         'lng': ep.lng,
+                        'coord_status': ep.coord_status,
+                        'taxi_destination_allowed': ep.taxi_destination_allowed,
                         'kind': 'transit',
                     })
             continue
@@ -1555,16 +1791,65 @@ def render_verified_plan(
         # visit / dining / lodging
         ent = ents[0]
         decision = channel_decisions.get(node.node_id)
+        bmeta = booking_lookup.get(ent.canonical_id)
+        hours_val = hours_lookup.get(ent.canonical_id, ent.hours_zh)
+        has_hours = isinstance(hours_val, str) and bool(hours_val.strip())
+        hours_grade = 'verified' if has_hours else 'unverified'
+        hours_grades.append(hours_grade)
+
+        place_grade = 'verified' if ent.coord_status == 'verified' else 'place_verified_coords_unverified'
+        place_grades.append(place_grade)
+
+        booking_rule_id: str | None = None
+        booking_rule_stale = False
+        booking_rule_checked_on: str | None = None
+        if decision is not None and decision.official_exclusive:
+            booking_rule_id = decision.venue_id
+            booking_rule_stale = decision.booking_rule_stale
+            booking_rule_checked_on = decision.booking_rule_checked_on
+            booking_grade = 'stale' if booking_rule_stale else 'verified'
+        elif bmeta is not None and bmeta.get('rule_id'):
+            booking_rule_id = str(bmeta['rule_id'])
+            booking_rule_checked_on = bmeta.get('checked_on')
+            review_days = int(bmeta.get('review_days') or 30)
+            booking_rule_stale = not is_booking_rule_fresh(booking_rule_checked_on, review_days, ref_day)
+            booking_grade = 'stale' if booking_rule_stale else 'verified'
+        elif bmeta is not None and bmeta.get('has_place_booking_fact'):
+            booking_grade = 'verified'
+        else:
+            booking_grade = 'unverified'
+        booking_grades.append(booking_grade)
+
+        node_evidence[node.node_id] = {
+            'kind': node.kind,
+            'canonical_id': ent.canonical_id,
+            'place': place_grade,
+            'coord_status': ent.coord_status,
+            'taxi_destination_allowed': ent.taxi_destination_allowed,
+            'hours': hours_grade,
+            'booking': booking_grade,
+            'booking_rule_id': booking_rule_id,
+            'booking_rule_stale': booking_rule_stale,
+            'booking_rule_checked_on': booking_rule_checked_on,
+        }
+
         entry_line = f'- [{slot_label}] {ent.localized_name(locale)}'
         # Only append Chinese district suffix on zh locale (P2-2: keep non-zh prose clean)
         if locale == 'zh' and ent.district_zh:
             entry_line += f' ({ent.district_zh})'
+        if hours_grade == 'unverified' and node.kind in ('visit', 'dining'):
+            entry_line += _UNVERIFIED_HOURS_LABELS[locale]
         if decision is not None and decision.allowed_channels:
             entry_line += f' | {decision.allowed_channels[0].url}'
-        if decision is not None and node.sold_out:
-            guidance = decision.sold_out_guidance_zh if locale == 'zh' else decision.sold_out_guidance_en
-            if guidance:
-                entry_line += f' — {guidance}'
+        guidance = (
+            (decision.sold_out_guidance_zh if locale == 'zh' else decision.sold_out_guidance_en)
+            if (decision is not None and node.sold_out)
+            else None
+        )
+        if guidance:
+            entry_line += f' — {guidance}'
+        elif booking_grade == 'stale':
+            entry_line += _STALE_BOOKING_LABELS[locale]
         slot_rank = _SLOT_CHRONO_RANK.get(node.slot, 50)
         day_line_items.setdefault(node.day, []).append(((node.leg_no or 0, 0, slot_rank, seq_idx), entry_line))
         mkey = (ent.canonical_id, ent.leg_no)
@@ -1578,6 +1863,8 @@ def render_verified_plan(
                 'name': ent.localized_name(locale),
                 'lat': ent.lat,
                 'lng': ent.lng,
+                'coord_status': ent.coord_status,
+                'taxi_destination_allowed': ent.taxi_destination_allowed,
                 'kind': node.kind,
             })
 
@@ -1647,11 +1934,38 @@ def render_verified_plan(
             'name_local': ent.localized_name(locale),
             'address_zh': ent.address_zh,
             'district_zh': ent.district_zh,
+            'coord_status': ent.coord_status,
+            'taxi_destination_allowed': ent.taxi_destination_allowed,
         })
     offline_card = {
         'title': title,
         'locale': locale,
         'stops': offline_stops,
+    }
+
+    place_dim = (
+        'not_applicable'
+        if not place_grades
+        else ('verified' if all(g == 'verified' for g in place_grades) else 'partial_unverified_coords')
+    )
+    if not transit_grades:
+        transit_dim = 'not_applicable'
+    elif all(g == 'verified' for g in transit_grades):
+        transit_dim = 'verified'
+    elif all(g == 'hub_only_unverified_train' for g in transit_grades):
+        transit_dim = 'hub_only_unverified_train'
+    else:
+        transit_dim = 'partial_unverified_train'
+
+    evidence_summary = {
+        'reference_date': ref_day.isoformat(),
+        'dimensions': {
+            'place': place_dim,
+            'hours': _aggregate_dimension(hours_grades),
+            'booking': _aggregate_dimension(booking_grades),
+            'intercity_transit': transit_dim,
+        },
+        'nodes': node_evidence,
     }
 
     return VerifiedPlanRender(
@@ -1667,6 +1981,7 @@ def render_verified_plan(
         offline_card=offline_card,
         compare_panels=tuple(compare_panels),
         channel_decisions=dict(channel_decisions),
+        evidence_summary=evidence_summary,
     )
 
 
@@ -1675,10 +1990,14 @@ def validate_plan_projection(
     registry: CanonicalGeoRegistry,
     *,
     official_gate: OfficialExclusiveNeutralityGate | None = None,
+    reference_date: date | None = None,
+    booking_meta_by_id: Mapping[str, Mapping[str, Any]] | None = None,
+    hours_by_id: Mapping[str, str | None] | None = None,
 ) -> PlanValidationResult:
     """Validate an entire plan atomically under VERIFY_BEFORE_EMIT before rendering a single block."""
     violations: list[GeoViolation] = []
     gate = official_gate if official_gate is not None else OfficialExclusiveNeutralityGate.load_default(registry=registry)
+    effective_ref_date = reference_date if reference_date is not None else proposal.reference_date
 
     # 1. Supplier / tool stream health gate (Case #24)
     if proposal.supplier_stream_broken:
@@ -2194,6 +2513,7 @@ def validate_plan_projection(
                 urls=entity_urls,
                 candidates=node.channels,
                 sold_out=node.sold_out,
+                reference_date=effective_ref_date,
             )
             channel_decisions[node.node_id] = decision
 
@@ -2349,7 +2669,15 @@ def validate_plan_projection(
             emittable_blocks=(),
         )
 
-    rendered = render_verified_plan(proposal, verified_node_entities, registry, channel_decisions)
+    rendered = render_verified_plan(
+        proposal,
+        verified_node_entities,
+        registry,
+        channel_decisions,
+        reference_date=effective_ref_date,
+        booking_meta_by_id=booking_meta_by_id,
+        hours_by_id=hours_by_id,
+    )
 
     # Defense-in-depth post-render single-source invariant
     allowed_cities = {leg.city_key for leg in proposal.legs}
@@ -2403,6 +2731,7 @@ def validate_plan_projection(
             'verified_entity_ids': sorted(rendered.verified_entity_ids),
             'geo_version': rendered.geo_version,
             'sold_out_notices': sold_out_notices,
+            'evidence_summary': dict(rendered.evidence_summary),
         }
     ]
     return PlanValidationResult(

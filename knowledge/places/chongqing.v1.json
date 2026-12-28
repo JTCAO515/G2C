@@ -2842,7 +2842,18 @@
       "halal": null,
       "vegetarian_friendly": true,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.575714,
+          "lng": 106.57343
+        },
+        "amap_id": null,
+        "amap_name": "重庆IFS国金中心(庆云路1号)",
+        "method": "manual",
+        "geocoded_on": "2026-12-28",
+        "coord_source": "repo-same-building:pl_cq_ifs_chongqing_retail+wikidata:Q18413966",
+        "verified_at": "2026-12-28"
+      },
       "rank": null,
       "review": {
         "status": "approved",

@@ -13,6 +13,7 @@ Nothing here reads a clock or the network: calendar-day expiry is `scripts/fact_
 """
 from datetime import date
 import json
+import math
 from pathlib import Path
 import re
 import unicodedata
@@ -293,8 +294,14 @@ def terminals(value, where):
             text(item['note_en'], f'{where}[{i}].note_en', nullable=True)
 
 
+LOCATION_BASE_KEYS = ('gcj02', 'amap_id', 'amap_name', 'method', 'geocoded_on')
+LOCATION_PROVENANCE_KEYS = ('coord_source', 'verified_at')
+
+
 def location(value, where, city):
-    _object(value, ('gcj02', 'amap_id', 'amap_name', 'method', 'geocoded_on'), where)
+    has_provenance = type(value) is dict and any(k in value for k in LOCATION_PROVENANCE_KEYS)
+    keys = (*LOCATION_BASE_KEYS, *LOCATION_PROVENANCE_KEYS) if has_provenance else LOCATION_BASE_KEYS
+    _object(value, keys, where)
     point = value['gcj02']
     _object(point, ('lat', 'lng'), f'{where}.gcj02')
     for key in ('lat', 'lng'):
@@ -315,6 +322,31 @@ def location(value, where, city):
         _require(value['amap_id'] is None or type(value['amap_id']) is str, f'{where}.amap_id')
         text(value['amap_name'], f'{where}.amap_name', nullable=True)
     day(value['geocoded_on'], f'{where}.geocoded_on')
+    if has_provenance:
+        text(value['coord_source'], f'{where}.coord_source')
+        day(value['verified_at'], f'{where}.verified_at')
+
+
+def coord_status(entry):
+    """Explicit coordinate verification status ('verified' or 'unverified')."""
+    loc = entry.get('location') if isinstance(entry, dict) else None
+    point = loc.get('gcj02') if isinstance(loc, dict) else None
+    if (
+        isinstance(point, dict)
+        and type(point.get('lat')) in (int, float)
+        and not isinstance(point.get('lat'), bool)
+        and math.isfinite(point['lat'])
+        and type(point.get('lng')) in (int, float)
+        and not isinstance(point.get('lng'), bool)
+        and math.isfinite(point['lng'])
+    ):
+        return 'verified'
+    return 'unverified'
+
+
+def can_generate_exact_taxi_destination(entry):
+    """Only verified coordinates may produce an exact taxi destination endpoint."""
+    return coord_status(entry) == 'verified'
 
 
 def review(value, where):

@@ -100,3 +100,33 @@ def test_new_city_copy_can_be_loaded_and_selects_new_categories(tmp_path):
     copy = places.load_city(city, path)
     assert places.by_category(copy, 'experience') == [experience]
     assert places.by_category(copy, 'service') == [service]
+
+
+def test_exact_taxi_destination_blocks_unverified_coords_and_preserves_provenance():
+    beijing = places.load_city('beijing')
+    tiantan = places.by_id(beijing, 'pl_bj_tiantan')
+    badachu = places.by_id(beijing, 'pl_bj_badachu')
+    huanghuacheng = places.by_id(beijing, 'pl_bj_huanghuacheng')
+    assert tiantan is not None and badachu is not None and huanghuacheng is not None
+
+    assert places.coord_status(tiantan) == 'verified'
+    taxi = places.exact_taxi_destination(tiantan)
+    assert taxi is not None
+    assert taxi['coord_status'] == 'verified'
+    assert taxi['gcj02'] == tiantan['location']['gcj02']
+    assert taxi['coord_source'] == tiantan['location']['coord_source']
+    assert taxi['verified_at'] == '2026-12-28'
+
+    shanghai = places.load_city('shanghai')
+    chenshan = places.by_id(shanghai, 'pl_sh_chenshan')
+    assert chenshan is not None
+
+    for unverified in (badachu, huanghuacheng, chenshan):
+        assert places.coord_status(unverified) == 'unverified'
+        assert places.exact_taxi_destination(unverified) is None
+
+    # Non-finite floats (NaN / Inf) fail closed as unverified and never build a taxi destination.
+    for bad_lat, bad_lng in ((float('nan'), 116.4), (39.9, float('inf')), (float('-inf'), 116.4)):
+        corrupt = {'id': 'pl_bj_corrupt', 'location': {'gcj02': {'lat': bad_lat, 'lng': bad_lng}}}
+        assert places.coord_status(corrupt) == 'unverified'
+        assert places.exact_taxi_destination(corrupt) is None

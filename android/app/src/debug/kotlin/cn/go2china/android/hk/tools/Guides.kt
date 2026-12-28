@@ -216,7 +216,11 @@ private fun Toolkit.Directory(hubs: Boolean, initialExpandedId: String? = null, 
     }
     OutlinedTextField(query, { query = it; expanded = null }, Modifier.fillMaxWidth(), singleLine = true,
         shape = RoundedCornerShape(18.dp), label = { Text(t("搜索城市或名称", "Search city or name")) })
-    Bundled(path, { data -> data.asJsonObject.rows(key, 64) }) { rows ->
+    Bundled(path, { data ->
+        val root = data.asJsonObject
+        val reviewDays = if (hubs) DEFAULT_REVIEW_DAYS else root.int("review_days", 1..90).toLong()
+        reviewDays to root.rows(key, 64)
+    }) { (reviewDays, rows) ->
         val entries = rows.filter { row ->
             val typeOk = !hubs || when (hubFilter) {
                 1 -> row.optional("hub_type") == "airport"
@@ -242,7 +246,7 @@ private fun Toolkit.Directory(hubs: Boolean, initialExpandedId: String? = null, 
                     }
                     Note(t("核对日期 ", "Checked ") + row.text("checked_on"))
                 } else {
-                    Sight(row, if (id == initialExpandedId) initialVisitDay else null)
+                    Sight(row, reviewDays, if (id == initialExpandedId) initialVisitDay else null)
                     TextButton(onClick = { expanded = null }) { Text(t("关闭预约指引", "Close booking guide")) }
                 }
             }
@@ -251,10 +255,10 @@ private fun Toolkit.Directory(hubs: Boolean, initialExpandedId: String? = null, 
 }
 
 @Composable
-private fun Toolkit.Sight(row: JsonObject, initialVisitDay: String? = null) {
+private fun Toolkit.Sight(row: JsonObject, reviewDays: Long = DEFAULT_REVIEW_DAYS, initialVisitDay: String? = null) {
     Note(t("仅供核对规则与设置放票提醒，未预约或付款。", "Guide & local release alert only. No reservation or payment has been made."))
     val checked = LocalDate.parse(row.text("checked_on"))
-    if (freshRule(checked, today())) {
+    if (freshRule(checked, today(), reviewDays)) {
         Text(when (row.text("requirement")) {
             "required" -> t("需要预约", "Booking required")
             "not_required" -> t("无需提前预约", "No advance booking required")
@@ -266,7 +270,7 @@ private fun Toolkit.Sight(row: JsonObject, initialVisitDay: String? = null) {
         row.optional("release_time")?.let { Text(t("放票时间 ", "Ticket release ") + it + t("（北京时间）", " (China time)")) }
         val window = row.field("window_days").takeUnless { it.isJsonNull }?.asLong
         if (window != null && row.text("requirement") != "not_required") {
-            key(row.text("id")) { ReleaseGuide(row, checked, window, initialVisitDay) }
+            key(row.text("id")) { ReleaseGuide(row, checked, window, reviewDays, initialVisitDay) }
         }
         for (key in listOf("limits", "notes")) row.block(key).field(wireLanguage).asJsonArray.forEach { Note(it.asString) }
     } else {
@@ -278,7 +282,13 @@ private fun Toolkit.Sight(row: JsonObject, initialVisitDay: String? = null) {
 }
 
 @Composable
-private fun Toolkit.ReleaseGuide(row: JsonObject, checked: LocalDate, window: Long, initialVisitDay: String? = null) {
+private fun Toolkit.ReleaseGuide(
+    row: JsonObject,
+    checked: LocalDate,
+    window: Long,
+    reviewDays: Long = DEFAULT_REVIEW_DAYS,
+    initialVisitDay: String? = null,
+) {
     val sightId = row.text("id")
     val sightName = row.block("name").text(wireLanguage)
     val appContext = LocalContext.current.applicationContext
@@ -303,7 +313,7 @@ private fun Toolkit.ReleaseGuide(row: JsonObject, checked: LocalDate, window: Lo
         if (closed?.any { it.asString == date.dayOfWeek.name.lowercase() } == true) {
             Note(t("通常为闭馆日，请向官方确认节假日安排。", "Usually closed that day. Check the official holiday schedule."))
         }
-        val release = releasePreview(checked, date, window, row.optional("release_time")?.let(LocalTime::parse), now)
+        val release = releasePreview(checked, date, window, row.optional("release_time")?.let(LocalTime::parse), now, reviewDays)
         val message = when {
             date < now.toLocalDate() -> t("参观日已过，请重新选日期。", "This visit date has passed. Pick a new date.")
             release == null -> t("该日期的规则待复核，请查看官方渠道。", "Check the official channel for the rule on this date.")

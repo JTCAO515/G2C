@@ -57,3 +57,78 @@ def test_a_changed_fact_without_regeneration_is_detected(tmp_path):
     doc = copy.deepcopy(rules.load())
     doc['rules'][0]['window_days'] += 1
     assert rules.render(doc) != rules.SWIFT.read_text(encoding='utf-8')
+
+
+def test_d05_cross_platform_booking_rules_are_in_sync_across_server_ios_android_web():
+    """D05: canonical booking-rules.v1.json matches server, iOS Swift, Android sights.json, and Web snapshot."""
+    canonical = rules.load()
+    server_doc = json.loads(rules.SERVER_COPY.read_text(encoding='utf-8'))
+    android_doc = json.loads(rules.ANDROID_COPY.read_text(encoding='utf-8'))
+    web_snapshot = json.loads(
+        (ROOT / 'web/src/data/facts/attraction_booking_rules.snapshot.json').read_text(encoding='utf-8')
+    )
+
+    assert server_doc == canonical
+    assert android_doc == canonical
+    assert web_snapshot == canonical
+    assert rules.ANDROID_COPY.read_text(encoding='utf-8').strip() == rules.render_android(canonical)
+    assert rules.main(['--check']) == 0
+
+    # Specifically confirm previously lagging Android rule (chengdu.panda-base) is synced to canonical.
+    panda = next(r for r in android_doc['rules'] if r['id'] == 'chengdu.panda-base')
+    assert panda['checked_on'] == '2026-12-26'
+    assert any('80,000' in line for line in panda['limits']['en'])
+    assert not any('85,000' in line for line in panda['limits']['en'])
+    assert any('8 万人次' in line for line in panda['limits']['zh'])
+
+    # Confirm Android Guides.kt reads review_days from sights.json and forwards it to freshRule/releasePreview.
+    guides_kt = (ROOT / 'android/app/src/debug/kotlin/cn/go2china/android/hk/tools/Guides.kt').read_text(encoding='utf-8')
+    logic_kt = (ROOT / 'android/app/src/main/kotlin/cn/go2china/android/hk/tools/ToolkitLogic.kt').read_text(encoding='utf-8')
+    assert 'root.int("review_days"' in guides_kt
+    assert 'freshRule(checked, today(), reviewDays)' in guides_kt
+    assert 'releasePreview(checked, date, window,' in guides_kt and 'reviewDays)' in guides_kt
+    assert 'DEFAULT_REVIEW_DAYS = 30L' in logic_kt
+    assert 'now < checked.plusDays(reviewDays)' in logic_kt
+
+
+def test_d05_thirty_day_expiry_boundary_parity_between_fact_lookup_and_planner():
+    """D05: cj_fact.attraction and DualTrackPlanner share the exact same 30-day review_due boundary."""
+    from datetime import date, timedelta
+    import sys
+
+    sys.path.insert(0, str(ROOT / 'backend'))
+    sys.path.insert(0, str(ROOT / 'backend/fact'))
+    from cj_fact import attraction
+    from cj_api.lio_v4_planner import DualTrackPlanner
+
+    doc = attraction.load_rules()
+    planner = DualTrackPlanner()
+
+    for rule in doc['rules']:
+        if rule['partner_links'] is not False:
+            continue
+        checked = date.fromisoformat(rule['checked_on'])
+        due = checked + timedelta(days=doc['review_days'])
+        day_29 = due - timedelta(days=1)
+
+        # Day 29: fresh in BOTH regular fact lookup and planner neutrality gate.
+        assert attraction.match(doc, rule['name']['zh'], today=day_29) is not None
+        fresh_dec = planner.verify_official_venue_neutrality(rule['id'], sold_out=True, reference_date=day_29)
+        assert fresh_dec.booking_rule_stale is False
+        assert fresh_dec.effective_release_time == rule['release_time']
+        if rule['release_time']:
+            assert rule['release_time'] in (fresh_dec.sold_out_guidance_zh or '')
+            assert rule['release_time'] in (fresh_dec.sold_out_guidance_en or '')
+
+        # Day 30 (exact review_due): withheld in BOTH regular fact lookup AND planner sold-out guidance!
+        assert attraction.match(doc, rule['name']['zh'], today=due) is None
+        stale_dec = planner.verify_official_venue_neutrality(rule['id'], sold_out=True, reference_date=due)
+        assert stale_dec.official_exclusive is True
+        assert stale_dec.booking_rule_stale is True
+        assert stale_dec.effective_release_time is None
+        assert stale_dec.effective_window_days is None
+        if rule['release_time']:
+            assert rule['release_time'] not in (stale_dec.sold_out_guidance_zh or '')
+            assert rule['release_time'] not in (stale_dec.sold_out_guidance_en or '')
+        assert '复核期' in (stale_dec.sold_out_guidance_zh or '')
+        assert 'due for review' in (stale_dec.sold_out_guidance_en or '')

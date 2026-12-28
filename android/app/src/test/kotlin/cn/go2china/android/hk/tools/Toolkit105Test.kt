@@ -55,14 +55,25 @@ class Toolkit105Test {
 
     @Test fun offlineGuidesAndExpiry() {
         val rules = resource("sights").asJsonObject
-        assertEquals(30, rules.int("review_days", 1..365))
+        val reviewDays = rules.int("review_days", 1..90).toLong()
+        assertEquals(30L, reviewDays)
         val sights = rules.rows("rules", 64)
         assertEquals(15, sights.size)
         for (rule in sights) {
             val checked = LocalDate.parse(rule.text("checked_on"))
-            assertTrue(freshRule(checked, checked.plusDays(29)))
-            assertFalse(freshRule(checked, checked.plusDays(30)))
-            assertFalse(freshRule(checked, checked.minusDays(1)))
+            assertTrue(freshRule(checked, checked.plusDays(reviewDays - 1), reviewDays))
+            assertFalse(freshRule(checked, checked.plusDays(reviewDays), reviewDays))
+            assertFalse(freshRule(checked, checked.minusDays(1), reviewDays))
+            assertNull(
+                releasePreview(
+                    checked,
+                    checked.plusDays(reviewDays + 5),
+                    7L,
+                    java.time.LocalTime.of(20, 0),
+                    checked.plusDays(reviewDays).atTime(9, 0),
+                    reviewDays,
+                )
+            )
             val link = URI(rule.block("official_channel").text("url"))
             assertTrue(link.scheme == "https" && link.host != null && link.rawUserInfo == null && link.port == -1)
             for (lang in listOf("zh", "en")) {
@@ -71,6 +82,11 @@ class Toolkit105Test {
                 assertTrue(rule.block("notes").field(lang).isJsonArray)
             }
         }
+        val panda = sights.single { it.text("id") == "chengdu.panda-base" }
+        assertEquals("2026-12-26", panda.text("checked_on"))
+        val pandaLimitsEn = panda.block("limits").field("en").asJsonArray.map { it.asString }
+        assertTrue(pandaLimitsEn.any { it.contains("80,000") })
+        assertTrue(pandaLimitsEn.none { it.contains("85,000") })
         val hubs = resource("hubs").asJsonObject
         hubs.expect("status", "approved")
         assertEquals(45, hubs.rows("places", 64).size)
