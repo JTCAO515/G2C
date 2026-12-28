@@ -105,11 +105,21 @@ def hooks(database, mask=None, *, enabled=trip_read_enabled, ops=_ops):
         if not enabled():
             return None
         try:
-            saved, preview, version = ops(database, scope).prompt_file(as_of=as_of)
+            journeys = ops(database, scope)
+            if hasattr(journeys, 'prompt_basis'):
+                saved, preview, version, effective_as_of = journeys.prompt_basis(as_of=as_of)
+            else:
+                saved, preview, version = journeys.prompt_file(as_of=as_of)
+                effective_as_of = as_of
         except Exception as error:
             _failed('snapshot', error)
             return None
-        return TripFile(masked(saved), masked(preview), None if version is None else str(version))
+        return TripFile(
+            masked(saved),
+            masked(preview),
+            None if version is None else str(version),
+            as_of=effective_as_of,
+        )
 
     def changes(scope, since, locale):
         if not enabled():
@@ -160,6 +170,14 @@ def _parse_edit_call(raw):
     return parse_arguments({'ops': value['ops']}), ask_replace
 
 
+def _handles_as_of(state):
+    """P08: return the concrete DB snapshot timestamp paired with the handles rendered in section 4/6."""
+    trip_as_of = getattr(getattr(state, 'trip', None), 'as_of', None)
+    if trip_as_of is not None:
+        return trip_as_of
+    return state.stretch.started_at if state.stretch is not None else None
+
+
 def _unnamed_user_items(journeys, ops, request, state):
     """#2426: distinct origin='user' item ids that this proposal would remove or replace without being named in the
     traveler's message. Empty when fewer than two remove/replace ops exist or no snapshot is available."""
@@ -167,7 +185,7 @@ def _unnamed_user_items(journeys, ops, request, state):
     if len(handles_of) < 2:
         return ()
     from cj_trip.journey import handles
-    snapshot = journeys.store.read_snapshot(as_of=state.stretch.started_at)
+    snapshot = journeys.store.read_snapshot(as_of=_handles_as_of(state))
     if snapshot is None or snapshot.document is None:
         return ()
     mapping, items = handles(snapshot), {item['id']: item for item in snapshot.document['items']}
@@ -248,7 +266,7 @@ def edit_trip(database, run, call, request, state, *, ops=_ops, mask=None):
             journeys = _ops(database, request.account, observed_records=observed, today=getattr(request, 'today', None))
         else:
             journeys = ops(database, request.account)
-        port = TripSavePort(request, journeys, n=1, handles_as_of=state.stretch.started_at)
+        port = TripSavePort(request, journeys, n=1, handles_as_of=_handles_as_of(state))
         action = write_action(request, 'trip_save', _LABEL, EDIT_TARGET, {'ops': proposed})
         unnamed = _unnamed_user_items(journeys, proposed, request, state)
         if len(unnamed) >= 2 and not ask_replace:

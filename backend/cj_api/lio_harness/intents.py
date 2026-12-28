@@ -78,7 +78,20 @@ INTENTS = (
         r'\b(?:itinerary|plan(?:ning)?|schedule|save (?:it|this|that|the)|\d+[- ]days?|undo|(?:my|our|the) trip)\b',
         r'\bday (?:one|two|three|four|five|six|seven|\d+)\b|\b(?:one|two|three|four|five|six|seven|\d+)(?: \w+)? days? in\b',
         r'\bput (?:a|the|my) trip together\b|\b(?:replace|swap|switch)\b[^.?!]{0,60}\b(?:with|for|to)\b'),
-        unless=_p(r'计划生育')),
+        unless=_p(
+            r'计划生育',
+            # P07: currency-pair conversion ("把美元换成人民币", "Swap 100 dollars for yuan", "Change USD to CNY")
+            # without explicit itinerary/planning cues belongs to general/convert_currency, never trip_plan.
+            r'^(?!.*(?:规划|行程|攻略|计划|安排|日程|第\s*[0-9一二三四五六七八九十两]+\s*天|'
+            r'\bitinerary\b|\bplan(?:ning)?\b|\bschedule\b|\bday\s+\d+\b|\btrip\b))'
+            r'.*(?:(?:人民币|美元|美金|美刀|欧元|英镑|日元|日币|港币|港元|韩元|韩币|台币|新台币|澳元|加元|新币|瑞郎|泰铢|卢布|外币|外汇|'
+            r'(?<![a-z])(?:us\s+dollars?|dollars?|bucks?|usd|chinese\s+yuan|yuan|rmb|cny|renminbi|'
+            r'euros?|eur|pounds?(?:\s+sterling)?|gbp|yen|jpy|hkd|twd|krw|won|sgd|aud|cad|chf|thb|myr|rub|nzd|mop)(?![a-z]))'
+            r'\s*(?:换成|换为|兑换成?|折合|等于|转成|改为|for|to|into|in|with)\s*'
+            r'(?:人民币|美元|美金|美刀|欧元|英镑|日元|日币|港币|港元|韩元|韩币|台币|新台币|澳元|加元|新币|瑞郎|泰铢|卢布|外币|外汇|'
+            r'(?<![a-z])(?:us\s+dollars?|dollars?|bucks?|usd|chinese\s+yuan|yuan|rmb|cny|renminbi|'
+            r'euros?|eur|pounds?(?:\s+sterling)?|gbp|yen|jpy|hkd|twd|krw|won|sgd|aud|cad|chf|thb|myr|rub|nzd|mop)(?![a-z])))',
+        )),
     Intent('city_transport', 'model', patterns=_p(
         r'怎么(?:去|到|走|坐)|地铁|公交|打车|出租车|网约车|滴滴|机场(?:到|去)|到机场|去机场|坐车|找路|司机',
         r'\bhow (?:do|can|should) (?:i|we) get (?:to|from|there|around|back|a (?:taxi|cab|ride))\b',

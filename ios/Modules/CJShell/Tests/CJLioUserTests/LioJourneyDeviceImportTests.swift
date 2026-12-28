@@ -189,4 +189,233 @@ import Testing
         #expect(LioJourneyFieldDeleteCopy.retentionNote(.english).contains("until you close your account"))
         #expect(LioJourneyFieldDeleteCopy.retentionNote(.chinese).contains("注销账号"))
     }
+
+    // MARK: - T04: Subfield delta merge & single shared change model
+
+    private static func validTripJSON(tripID: String = "trip-1", version: Int) throws -> String {
+        var root = URL(fileURLWithPath: #filePath)
+        for _ in 0..<6 { root.deleteLastPathComponent() }
+        let data = try Data(contentsOf: root.appendingPathComponent("contracts/trip/structured-examples.4.json"))
+        let file = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let cases = try #require(file["cases"] as? [String: [String: Any]])
+        let content = try #require(cases["matched"]?["content"] as? [String: Any])
+        let contentData = try JSONSerialization.data(withJSONObject: content, options: [.sortedKeys, .withoutEscapingSlashes])
+        let hash = try RichStructuredTripDocument.decode(contentData).contentSHA256
+        let contentText = String(decoding: contentData, as: UTF8.self)
+        return #"{"trip_id":"\#(tripID)","version":\#(version),"content_sha256":"\#(hash)","content":\#(contentText),"origins":{}}"#
+    }
+
+    @Test func deviceImportPlanUsesSubfieldDeltaPreservingTimeTimezonePlaceAndSharesPreviewWithBody() throws {
+        let profile = LioTripProfile(
+            arrival: LioTripDay("2027-03-01"),
+            stayDays: 5,
+            cityID: "shanghai",
+            arrivalNumber: "CA1234",
+            startedAt: .now
+        )
+        let existingFields = """
+        {"arrival":{"date":{"state":"missing"},"time":{"state":"known","value":"14:30"},"timezone":{"state":"known","value":"Asia/Shanghai"},"place":{"state":"known","value":"PVG"}}}
+        """
+        let tripJSON = try Self.validTripJSON(tripID: "trip-1", version: 2)
+        let snapJSON = #"{"version":"journey.1","journey":{"journey_id":"j-1","state":"active","origin":"user","created_at":"2026-12-22T08:00:00Z","last_active_at":"2026-12-22T08:00:00Z"},"trip":\#(tripJSON),"facts":{"needs_version":3,"fields":\#(existingFields)},"wishes":[],"proposals":[]}"#
+        let snapshot = try JourneyV1.snapshot(Data(snapJSON.utf8))
+
+        let plan = LioJourneyDeviceImportBuilder.plan(profile: profile, hotel: nil, snapshot: snapshot)
+        #expect(plan.journeyID == "j-1")
+        #expect(plan.shownVersion == LioJourneyShownVersion(tripVersion: 2, needsVersion: 3))
+        #expect(plan.summary == LioJourneyDeviceImportBuilder.summary(profile: profile, hotel: nil, snapshot: snapshot))
+        #expect(plan.ops == LioJourneyDeviceImportBuilder.ops(profile: profile, hotel: nil, snapshot: snapshot))
+        #expect(plan.summary.hasArrivalDate)
+        #expect(plan.summary.hasFlight)
+        #expect(plan.preservedArrivalSubfields == ["time", "timezone", "place"])
+
+        // Wire body must emit ONLY arrival.date and NEVER wipe time/timezone/place to missing.
+        let bodyData = try LioJourneyStore.deviceImportBody(
+            actionID: "app-t04-1", journeyID: "j-1",
+            expectedNeedsVersion: plan.shownVersion?.needsVersion,
+            ops: plan.ops
+        )
+        let body = try #require(try JSONSerialization.jsonObject(with: bodyData) as? [String: Any])
+        let ops = try #require(body["ops"] as? [[String: Any]])
+        let arrivalOp = try #require(ops.first(where: { ($0["op"] as? String) == "set_fact" && ($0["field"] as? String) == "arrival" }))
+        let arrivalValue = try #require(arrivalOp["value"] as? [String: Any])
+        #expect(Set(arrivalValue.keys) == ["date"])
+        #expect((arrivalValue["date"] as? [String: Any])?["state"] as? String == "known")
+        #expect((arrivalValue["date"] as? [String: Any])?["value"] as? String == "2027-03-01")
+        #expect(arrivalValue["time"] == nil)
+        #expect(arrivalValue["timezone"] == nil)
+        #expect(arrivalValue["place"] == nil)
+
+        // Explicitly unknown or uncertain arrival.date must NOT be treated as missing or overwritten.
+        for stateJSON in [#"{"state":"unknown"}"#, #"{"state":"uncertain","note":"maybe March"}"#] {
+            let fields = #"{"arrival":{"date":\#(stateJSON),"time":{"state":"known","value":"14:30"},"timezone":{"state":"known","value":"Asia/Shanghai"},"place":{"state":"known","value":"PVG"}}}"#
+            let snap = try JourneyV1.snapshot(Data(Self.journey(needs: 3, fields: fields).utf8))
+            let unchanged = LioJourneyDeviceImportBuilder.plan(profile: profile, hotel: nil, snapshot: snap)
+            #expect(!unchanged.summary.hasArrivalDate, "state=\(stateJSON)")
+            #expect(!unchanged.ops.contains(where: { $0.name == "set_fact" }))
+        }
+    }
+
+    // MARK: - T05: Dialog version binding + stale invalidation + strict clientActionID reuse
+
+    private static func versionedJourney(
+        journeyID: String = "j-1",
+        tripVersion: Int,
+        needsVersion: Int,
+        fields: String,
+        wishes: String = "[]"
+    ) throws -> String {
+        let tripJSON = try Self.validTripJSON(tripID: "trip-1", version: tripVersion)
+        return #"{"version":"journey.1","journey":{"journey_id":"\#(journeyID)","state":"active","origin":"user","created_at":"2026-12-22T08:00:00Z","last_active_at":"2026-12-22T08:00:00Z"},"trip":\#(tripJSON),"facts":{"needs_version":\#(needsVersion),"fields":\#(fields)},"wishes":\#(wishes),"proposals":[]}"#
+    }
+
+    @Test func deleteConfirmationBindsVersionInvalidatesStaleV2DialogOnV3AndBlocksStaleSubmit() async throws {
+        let v2Fields = #"{"arrival":{"date":{"state":"known","value":"2027-03-01"},"time":{"state":"missing"},"timezone":{"state":"missing"},"place":{"state":"missing"}}}"#
+        let v3Fields = #"{"arrival":{"date":{"state":"known","value":"2027-03-05"},"time":{"state":"known","value":"16:45"},"timezone":{"state":"known","value":"Asia/Shanghai"},"place":{"state":"known","value":"PEK"}}}"#
+        let v2JSON = try Self.versionedJourney(tripVersion: 2, needsVersion: 2, fields: v2Fields)
+        let v3JSON = try Self.versionedJourney(tripVersion: 3, needsVersion: 3, fields: v3Fields)
+        let v2Snap = try JourneyV1.snapshot(Data(v2JSON.utf8))
+        let v3Snap = try JourneyV1.snapshot(Data(v3JSON.utf8))
+        let v2Entry = try #require(LioJourneyDeletableEntry.entries(from: v2Snap).first)
+
+        var minted = ["app-v2-act-1", "app-v2-act-2"]
+        let coordinator = LioJourneyDeleteCoordinator(newActionID: { minted.removeFirst() })
+        let bound = try #require(coordinator.begin(entry: v2Entry, snapshot: v2Snap))
+        #expect(bound.journeyID == "j-1")
+        #expect(bound.target == .field(.arrival))
+        #expect(bound.shownVersion == LioJourneyShownVersion(tripVersion: 2, needsVersion: 2))
+        #expect(bound.clientActionID == "app-v2-act-1")
+
+        // When v3 arrives while the v2 confirmation dialog is open, the old dialog is invalidated immediately
+        // and the refreshed v3 diff is surfaced for fresh review.
+        #expect(coordinator.reconcileSnapshot(v3Snap, language: .chinese) == true)
+        #expect(coordinator.pending == nil)
+        #expect(coordinator.staleInvalidationCount == 1)
+        #expect(coordinator.refreshedDiffEntry?.detail == "2027-03-05 · 16:45 · PEK")
+        #expect(coordinator.refreshedDiffNotice?.contains("2027-03-05 · 16:45 · PEK") == true)
+
+        // Even if the user taps Confirm on a captured v2 dialog right after the store moved to v3,
+        // zero POSTs are sent and the store returns .notSaved(.version) while surfacing the v3 diff.
+        let server = Server()
+        server.script = [.json(v3JSON)]
+        let store = makeStore(server)
+        await store.refresh(owner: UUID())
+        let staleOutcome = await coordinator.confirm(bound, on: store, language: .english)
+        guard case .notSaved(let staleResult) = staleOutcome else {
+            Issue.record("expected .notSaved(.version), got \(String(describing: staleOutcome))"); return
+        }
+        #expect(staleResult.reason == .version)
+        #expect(server.routes == ["GET /v1/journey"])
+        #expect(!server.routes.contains(where: { $0.hasPrefix("POST ") }))
+        #expect(coordinator.staleInvalidationCount == 2)
+        #expect(coordinator.refreshedDiffEntry?.detail == "2027-03-05 · 16:45 · PEK")
+
+        // Stale deviceImport preview bound to needs_version=2 against live v3 also sends 0 POSTs.
+        let staleImport = await store.deviceImport(
+            consent: true,
+            ops: [Self.partyOp(2)],
+            expectedJourneyID: "j-1",
+            expectedNeedsVersion: 2,
+            actionID: "app-stale-imp-1"
+        )
+        guard case .notSaved(let impResult) = staleImport else {
+            Issue.record("expected .notSaved(.version) on stale import, got \(staleImport)"); return
+        }
+        #expect(impResult.reason == .version)
+        #expect(server.routes == ["GET /v1/journey"])
+    }
+
+    @Test func unknownRetryStrictlyReusesOriginalClientActionIDWithoutDuplicatePost() async throws {
+        let fields = #"{"arrival":{"date":{"state":"known","value":"2027-03-01"},"time":{"state":"missing"},"timezone":{"state":"missing"},"place":{"state":"missing"}}}"#
+        let wishes = #"[{"wish_id":"w-1","text":"颐和园","place":null,"note":null,"origin":"user","added_at":"2026-12-22T08:00:00Z"}]"#
+        let v2JSON = try Self.versionedJourney(tripVersion: 2, needsVersion: 2, fields: fields, wishes: wishes)
+        let v3JSON = try Self.versionedJourney(tripVersion: 2, needsVersion: 3, fields: "{}", wishes: wishes)
+        let v2Snap = try JourneyV1.snapshot(Data(v2JSON.utf8))
+        let arrivalEntry = try #require(LioJourneyDeletableEntry.entries(from: v2Snap).first(where: { $0.target == .field(.arrival) }))
+
+        let server = Server()
+        let clock = Clock()
+        // Initial refresh -> v2; first delete POST drops offline -> lookup offline -> .unknown("app-del-1").
+        // Retry must NOT POST again: it looks up GET /v1/journey/actions?id=app-del-1 -> saved -> GET /v1/journey.
+        server.script = [
+            .json(v2JSON),
+            .offline,
+            .offline,
+            .json(Self.saved("app-del-1", needs: 3)),
+            .json(v3JSON)
+        ]
+        let store = makeStore(server, clock: clock)
+        await store.refresh(owner: UUID())
+
+        var minted = ["app-del-1", "app-SHOULD-NEVER-MINT"]
+        let coordinator = LioJourneyDeleteCoordinator(newActionID: { minted.removeFirst() })
+        let firstBound = try #require(coordinator.begin(entry: arrivalEntry, snapshot: store.visibleSnapshot))
+        #expect(firstBound.clientActionID == "app-del-1")
+        let firstOutcome = await coordinator.confirm(firstBound, on: store, language: .english)
+        #expect(firstOutcome == .unknown(actionID: "app-del-1"))
+        #expect(store.unresolved == ["app-del-1"])
+
+        // Retry same target via coordinator: MUST reuse "app-del-1", never mint "app-SHOULD-NEVER-MINT".
+        let retryBound = try #require(coordinator.begin(entry: arrivalEntry, snapshot: store.visibleSnapshot))
+        #expect(retryBound.clientActionID == "app-del-1")
+        #expect(minted == ["app-SHOULD-NEVER-MINT"])
+        let retryOutcome = await coordinator.confirm(retryBound, on: store, language: .english)
+        guard case .saved(let savedResult) = retryOutcome else {
+            Issue.record("expected reconciled .saved, got \(String(describing: retryOutcome))"); return
+        }
+        #expect(savedResult.actionID == "app-del-1")
+        #expect(server.routes.filter { $0.hasPrefix("POST ") }.count == 1)
+        #expect(server.routes == [
+            "GET /v1/journey",
+            "POST /v1/journey/ops",
+            "GET /v1/journey/actions?id=app-del-1",
+            "GET /v1/journey/actions?id=app-del-1",
+            "GET /v1/journey"
+        ])
+        #expect(!server.routes.joined(separator: " ").contains("app-SHOULD-NEVER-MINT"))
+        coordinator.syncSettled(on: store)
+        #expect(coordinator.unresolvedActionIDs.isEmpty)
+
+        // Direct store retry on removeWish with a different caller-provided actionID STILL reuses the original ID.
+        server.script = [
+            .offline,
+            .offline,
+            .json(Self.saved("app-wish-orig")),
+            .json(try Self.versionedJourney(tripVersion: 2, needsVersion: 3, fields: "{}", wishes: "[]"))
+        ]
+        #expect(await store.removeWish("w-1", actionID: "app-wish-orig") == .unknown(actionID: "app-wish-orig"))
+        let wishRetry = await store.removeWish("w-1", actionID: "app-wish-DIFFERENT-FORBIDDEN")
+        guard case .saved(let wishSaved) = wishRetry else {
+            Issue.record("expected wish retry reconciled .saved, got \(wishRetry)"); return
+        }
+        #expect(wishSaved.actionID == "app-wish-orig")
+        #expect(server.routes.suffix(4) == [
+            "POST /v1/journey/ops",
+            "GET /v1/journey/actions?id=app-wish-orig",
+            "GET /v1/journey/actions?id=app-wish-orig",
+            "GET /v1/journey"
+        ])
+        #expect(!server.bodies.joined(separator: " ").contains("app-wish-DIFFERENT-FORBIDDEN"))
+
+        // Direct store retry on deviceImport with a different caller-provided actionID STILL reuses original ID.
+        server.script = [
+            .offline,
+            .offline,
+            .json(Self.saved("app-imp-orig", needs: 4)),
+            .json(try Self.versionedJourney(tripVersion: 2, needsVersion: 4, fields: "{}", wishes: "[]"))
+        ]
+        #expect(await store.deviceImport(consent: true, ops: [Self.partyOp(2)], actionID: "app-imp-orig") == .unknown(actionID: "app-imp-orig"))
+        let impRetry = await store.deviceImport(consent: true, ops: [Self.partyOp(2)], actionID: "app-imp-DIFFERENT-FORBIDDEN")
+        guard case .saved(let impSaved) = impRetry else {
+            Issue.record("expected import retry reconciled .saved, got \(impRetry)"); return
+        }
+        #expect(impSaved.actionID == "app-imp-orig")
+        #expect(server.routes.suffix(4) == [
+            "POST /v1/journey/device-import",
+            "GET /v1/journey/actions?id=app-imp-orig",
+            "GET /v1/journey/actions?id=app-imp-orig",
+            "GET /v1/journey"
+        ])
+        #expect(!server.bodies.joined(separator: " ").contains("app-imp-DIFFERENT-FORBIDDEN"))
+    }
 }

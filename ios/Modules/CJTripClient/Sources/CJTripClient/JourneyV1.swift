@@ -195,6 +195,26 @@ public enum JourneyV1 {
         public let diff: [DiffEntry]
         public let summary: String
         public let proposalRef: String?
+
+        public init(
+            actionID: String?,
+            state: State,
+            reason: Reason? = nil,
+            trip: TripRef? = nil,
+            needsVersion: Int? = nil,
+            diff: [DiffEntry] = [],
+            summary: String = "",
+            proposalRef: String? = nil
+        ) {
+            self.actionID = actionID
+            self.state = state
+            self.reason = reason
+            self.trip = trip
+            self.needsVersion = needsVersion
+            self.diff = diff
+            self.summary = summary
+            self.proposalRef = proposalRef
+        }
     }
 
     public static func writeResult(_ bytes: Data) throws -> WriteResult {

@@ -458,7 +458,8 @@ class ExplorationDispatch:
 
 
 class ExplorationEditDispatch:
-    def __init__(self,database,legacy,exploration):self.database,self.legacy,self.exploration=database,legacy,exploration
+    def __init__(self,database,legacy,exploration,*,harness=None):
+        self.database,self.legacy,self.exploration,self.harness=database,legacy,exploration,harness
     def matches(self,text):return self.legacy.matches(text)
     def execute(self,worker,binding,state,stored,text,locale,deadline):
         from cj_message.lio_context import selected_lio_original_for

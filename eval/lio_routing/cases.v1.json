@@ -486,9 +486,7 @@
    "text": "把人民币换成美元在哪里换",
    "intent": "general",
    "side": "near",
-   "near": "trip_plan",
-   "known": "trip_plan",
-   "why": "trip-broad"
+   "near": "trip_plan"
   },
   {
    "text": "北京到上海坐高铁要多久？怎么买票？",
@@ -1153,9 +1151,7 @@
    "intent": "general",
    "side": "near",
    "source": "review-2766",
-   "near": "trip_plan",
-   "known": "trip_plan",
-   "why": "trip-broad"
+   "near": "trip_plan"
   },
   {
    "text": "故宫要排个队吗",
@@ -1169,9 +1165,7 @@
    "intent": "general",
    "side": "near",
    "source": "review-2766",
-   "near": "trip_plan",
-   "known": "trip_plan",
-   "why": "trip-broad"
+   "near": "trip_plan"
   },
   {
    "text": "支付宝付款能撤销吗",

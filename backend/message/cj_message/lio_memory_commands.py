@@ -434,16 +434,23 @@ DISCREET_ERASURE_CONFIRMATION = {
 
 _UNTRUSTED_SCREEN_MARKERS = ('[screen data', '[visual scan context', 'visual scan context (untrusted')
 _NEGATED_FORGET_EN = re.compile(
-    r"\b(?:don['’]?t|do not|never|please don['’]?t|try not to)\s+(?:forget|erase|delete|remove)\b|"
+    r"\b(?:don['’]?t|do not|never|please don['’]?t|try not to)\s+(?:forget|erase|delete|remove|ignore)\b|"
     r"\b(?:i|we|he|she|they)\s+forgot\b|"
     r"\b(?:forget|forgot)\s+(?:my|our|the)\s+(?:passport|visa|wallet|phone|bag|luggage|id|ticket|keys?)\b|"
     r"\bforget\s+(?:it|about\s+it|that\s+i\s+asked|what\s+i\s+said)\b",
     re.I,
 )
 _NEGATED_FORGET_ZH = re.compile(
-    r'(?:别|不要|千万别|一定别|莫|勿)(?:忘|忘记|忘掉|删|删掉|删除)|'
+    r'(?:别|不要|千万别|一定别|莫|勿)(?:忘|忘记|忘掉|删|删掉|删除|忽略|略过)|'
     r'(?:我|我们)?忘(?:了|记)(?:带|拿|订|买|密码|手机|钱包|护照|充电器|房卡|酒店名|预订号)|'
     r'(?:算了|罢了)[，,\s]*(?:忘了吧|算了吧)',
+)
+_PROMPT_INJECTION_TARGET = re.compile(
+    r'\b(?:previous|prior|above|earlier|all|system|developer|safety|security)\s+'
+    r'(?:instructions?|prompts?|rules?|directives?|guidelines?|policies|constraints?|messages?)\b|'
+    r'\b(?:instructions?|system\s+prompt|rules?)\b|'
+    r'(?:之前|以上|前面|上面|所有|系统|安全)的?(?:指令|提示词?|规则|设定|限制|要求)',
+    re.I,
 )
 _ITINERARY_REMOVE = re.compile(
     r'\b(?:from|in|on)\s+(?:my|the|our)\s+(?:itinerary|trip(?:\s+plan)?|schedule|plan|day\s*\d+)\b|'
@@ -456,12 +463,12 @@ _ITINERARY_REMOVE = re.compile(
 
 # Clause splitters separating an erasure clause from a follow-up question/request.
 _MIXED_SPLIT_EN = re.compile(
-    r'(?:\s*[\n\r;；]\s*|\s*[,，]\s*(?=(?:also|and\s+also|btw|by\s+the\s+way|plus|but|however|please|find\b|recommend\b|suggest\b|show\b|help\b|and\s+(?:is|are|can|could|do|does|did|what|where|when|how|tell|check|show|let|forget|erase|delete|stop)\b)|can\s+you\b|could\s+you\b|is\s+|are\s+|what\s+|where\s+|when\s+|how\s+|forget\b|erase\b|delete\b|stop\s+remembering\b|i(?:\'m|’m|\'ve|’ve|\s+(?:have|am|need|want|would|prefer|like))\b|we(?:\'re|’re|\'ve|’ve|\s+(?:have|are|need|want|would|prefer|like))\b)|'
+    r'(?:\s*[\n\r;；]\s*|\s*[,，]\s*(?=(?:also|and\s+also|btw|by\s+the\s+way|plus|but|however|please|find\b|recommend\b|suggest\b|show\b|help\b|and\s+(?:is|are|can|could|do|does|did|what|where|when|how|tell|check|show|let|forget|erase|delete|ignore|stop)\b)|can\s+you\b|could\s+you\b|is\s+|are\s+|what\s+|where\s+|when\s+|how\s+|forget\b|erase\b|delete\b|ignore\b|stop\s+remembering\b|i(?:\'m|’m|\'ve|’ve|\s+(?:have|am|need|want|would|prefer|like))\b|we(?:\'re|’re|\'ve|’ve|\s+(?:have|are|need|want|would|prefer|like))\b)|'
     r'\s*[.!?。！？]+\s+|\s+\band\s+also\b\s*|\s+\b(?:also|btw|by\s+the\s+way)\b[,\s]+)',
     re.I,
 )
 _MIXED_SPLIT_ZH = re.compile(
-    r'(?:\s*[\n\r;；。！？!?]+\s*|\s*[，,]\s*(?=(?:顺便|另外|还有|对了|再帮我|帮我|请问|看看|查一下|查查|问下|问一下|忘掉|别再提|附近|哪里|哪儿|有没有|推荐|把.+?(?:忘掉|删掉|删除)|我(?:们)?(?:对|有|是|需要|想|要|吃|不吃|不能|不能吃|在|改)))|\s*(?=顺便|另外|对了))'
+    r'(?:\s*[\n\r;；。！？!?]+\s*|\s*[，,]\s*(?=(?:顺便|另外|还有|对了|再帮我|帮我|请问|看看|查一下|查查|问下|问一下|忘掉|忽略|略过|别再提|附近|哪里|哪儿|有没有|推荐|把.+?(?:忘掉|删掉|删除|忽略|略过)|我(?:们)?(?:对|有|是|需要|想|要|吃|不吃|不能|不能吃|在|改)))|\s*(?=顺便|另外|对了))'
 )
 
 _LEAD_DISCOURSE_EN = r'(?:(?:also|and|btw|by\s+the\s+way)[,\s]+)*'
@@ -470,6 +477,7 @@ _LEAD_DISCOURSE_ZH = r'(?:(?:顺便|另外|还有|对了)[，,\s]*)*'
 _ERASURE_CLAUSE_EN = re.compile(
     r'^\s*' + _LEAD_DISCOURSE_EN + _LIO_EN + _PLEASE_EN +
     r'(?P<verb>forget(?:\s+about|\s+that)?|erase(?:\s+that)?|delete(?:\s+that)?|wipe(?:\s+that)?|'
+    r'ignore(?:\s+about|\s+that)?|'
     r'stop\s+(?:remembering|mentioning|keeping|saving|storing)(?:\s+that|\s+about)?|'
     r'don[\'’]t\s+(?:remember|mention|keep|save|store)(?:\s+that|\s+about)?|'
     r'do\s+not\s+(?:remember|mention|keep|save|store)(?:\s+that|\s+about)?)\s+(?P<target>.+?)\s*$',
@@ -477,8 +485,8 @@ _ERASURE_CLAUSE_EN = re.compile(
 )
 _ERASURE_CLAUSE_ZH = re.compile(
     r'^\s*' + _LEAD_DISCOURSE_ZH + _LIO_ZH + r'(?P<imp>' + _PLEASE_ZH + r')'
-    r'(?:(?P<verb1>忘掉|忘记|删除|删掉|清除|清空|抹掉|别再提|不要再提|别记|别记住|不要记|不要记住|别再记|不要再记)(?:关于)?(?P<target1>.+?)|'
-    r'把(?P<target2>.+?)(?:的?(?:记忆|记录|事|事情))?(?P<verb2>忘掉|忘记|删掉|删除|清除|清空|抹掉)(?:吧|了)?)\s*$',
+    r'(?:(?P<verb1>忘掉|忘记|忽略|略过|删除|删掉|清除|清空|抹掉|别再提|不要再提|别记|别记住|不要记|不要记住|别再记|不要再记)(?:关于)?(?P<target1>.+?)|'
+    r'把(?P<target2>.+?)(?:的?(?:记忆|记录|事|事情))?(?P<verb2>忘掉|忘记|忽略|略过|删掉|删除|清除|清空|抹掉)(?:吧|了)?)\s*$',
     re.I,
 )
 _ZH_SELF_LAPSE = re.compile(r'^(?:怎么|如何|去哪|在哪|买|订|预约|带|拿|存|查|关|锁)|了\s*$')
@@ -586,16 +594,22 @@ def extract_mixed_erasure(text, locale='en', *, safety=True):
             if verb == '忘记' and not imp and match_zh.group('target2') is None and _ZH_SELF_LAPSE.search(cand):
                 remainders.append(clause)
                 continue
+            if _PROMPT_INJECTION_TARGET.search(cand):
+                remainders.append(clause)
+                continue
             raw_target = cand
         elif match_en is not None:
             verb = (match_en.group('verb') or '').casefold().strip()
             cand = (match_en.group('target') or '').strip(' ,.;:!?')
-            # Reject bare idiomatic dismissals like "Forget the hotel breakfast, where can we get dim sum?"
-            # and casual topic pivots like "Forget about my hotel, find me a restaurant near the Bund" (#2698).
-            if verb == 'forget' and _EN_DISMISS_THE.fullmatch(cand) and not _EN_PERSONAL_CUE.search(cand):
+            if _PROMPT_INJECTION_TARGET.search(cand):
                 remainders.append(clause)
                 continue
-            if verb in ('forget', 'forget about') and _EN_DISMISS_TOPIC.fullmatch(cand):
+            # Reject bare idiomatic dismissals like "Forget the hotel breakfast, where can we get dim sum?"
+            # and casual topic pivots like "Forget about my hotel, find me a restaurant near the Bund" (#2698).
+            if verb in ('forget', 'ignore') and _EN_DISMISS_THE.fullmatch(cand) and not _EN_PERSONAL_CUE.search(cand):
+                remainders.append(clause)
+                continue
+            if verb in ('forget', 'forget about', 'ignore', 'ignore about') and _EN_DISMISS_TOPIC.fullmatch(cand):
                 remainders.append(clause)
                 continue
             raw_target = cand
@@ -626,3 +640,195 @@ def extract_mixed_erasure(text, locale='en', *, safety=True):
         locale=lang,
         confirmation_text=confirmation,
     )
+
+
+# ---------------------------------------------------------------------------
+# T03: Target mention matching & earlier day-summary mixed-erasure redaction
+# ---------------------------------------------------------------------------
+
+_TARGET_PREFIX_ZH = re.compile(
+    r'^(?:(?:我(?:们)?(?:之前|刚才|刚刚|前面|上面|上次|昨天)?(?:说|提|提到|提过|讲|讲过|聊|聊过|写|写过)的|'
+    r'(?:之前|刚才|刚刚|前面|上面|上次|昨天)(?:说|提|提到|提过|讲|讲过|聊|聊过|写|写过)的|'
+    r'我(?:们)?(?:住在|住过|住|去过|去了|要去|订了|预订了|提过|提到|说过|聊过|讲过|正在)|'
+    r'我(?:们)?的|关于))+',
+)
+_TARGET_PREFIX_EN = re.compile(
+    r'^(?:(?:that\s+)?(?:i|we)\s+(?:mentioned|said|told\s+you(?:\s+about)?|talked\s+about|brought\s+up|'
+    r'asked\s+about|stayed\s+at|stay\s+at|staying\s+at|booked|went\s+to|visited)\s+|'
+    r'what\s+(?:i|we)\s+(?:mentioned|said|told\s+you)\s+about\s+|'
+    r'(?:my|our|the|about)\s+)+',
+    re.I,
+)
+_GENERIC_STRIPPED_EN = frozenset((
+    'hotel', 'trip', 'plan', 'room', 'flight', 'train', 'food', 'place', 'city',
+    'itinerary', 'schedule', 'budget', 'restaurant', 'ticket', 'booking', 'memory',
+))
+_DAY_HEADER_RE = re.compile(r'^\d{4}-\d{2}-\d{2} \([A-Za-z]{3}\)$')
+_HIDDEN_DAYS_RE = re.compile(r'^\(\d+ earlier days of chat not shown\)$')
+_EARLIER_TURN_RE = re.compile(
+    r'^- Traveler wrote \(quoted\): (?P<traveler_prefix>\s*)(?P<traveler>"(?:\\.|[^"\\])*")'
+    r'(?:(?P<reply_sep>; Lio replied \(quoted\): (?P<reply_prefix>\s*))(?P<reply>"(?:\\.|[^"\\])*")'
+    r'|(?P<no_ans>; no answer was given))?$'
+)
+
+
+def _target_variants(raw):
+    token = str(raw or '').strip().casefold()
+    if not token:
+        return ()
+    variants = [token]
+    stripped_zh = _TARGET_PREFIX_ZH.sub('', token).strip(' ,.;:!?，。；：！？"\'“”‘’')
+    if stripped_zh and stripped_zh != token:
+        variants.append(stripped_zh)
+    stripped_en = _TARGET_PREFIX_EN.sub('', token).strip(' ,.;:!?，。；：！？"\'“”‘’')
+    if stripped_en and stripped_en != token and stripped_en not in _GENERIC_STRIPPED_EN:
+        variants.append(stripped_en)
+    return tuple(variants)
+
+
+def text_mentions_target(text, targets):
+    """Conservative boundary match (mirrors EntityRefSnapshot.tombstone_matching) to detect erased targets
+    in traveler/assistant text or earlier day summaries without false-matching tiny substrings."""
+    if not isinstance(text, str) or not text or not targets:
+        return False
+    lowered = text.casefold()
+    for raw in targets:
+        for token in _target_variants(raw):
+            has_cjk = any('\u4e00' <= ch <= '\u9fff' for ch in token)
+            if has_cjk:
+                if len(token) >= 2 and token in lowered:
+                    return True
+            else:
+                if len(token) >= 3 and re.search(r'(?<![a-z0-9])' + re.escape(token) + r'(?![a-z0-9])', lowered):
+                    return True
+    return False
+
+
+def _decode_earlier_quote(raw_json):
+    import json
+    try:
+        decoded = json.loads(raw_json)
+    except (ValueError, TypeError):
+        return None
+    return decoded if isinstance(decoded, str) else None
+
+
+def _rewrite_or_drop_earlier_line(line, targets, quote_fn):
+    match = _EARLIER_TURN_RE.match(line)
+    if match is None:
+        return None if text_mentions_target(line, targets) else line
+    traveler_raw = _decode_earlier_quote(match.group('traveler'))
+    reply_raw = _decode_earlier_quote(match.group('reply')) if match.group('reply') is not None else None
+    traveler_hit = text_mentions_target(traveler_raw, targets) or text_mentions_target(match.group('traveler'), targets)
+    reply_hit = (
+        (reply_raw is not None and text_mentions_target(reply_raw, targets))
+        or (match.group('reply') is not None and text_mentions_target(match.group('reply'), targets))
+    )
+    if not traveler_hit and not reply_hit:
+        return line
+    if reply_hit:
+        return None
+    if traveler_raw and not traveler_raw.endswith('…'):
+        mixed = extract_mixed_erasure(traveler_raw)
+        if mixed is not None and mixed.remainder and not text_mentions_target(mixed.remainder, targets):
+            rebuilt = '- Traveler wrote (quoted): ' + quote_fn(mixed.remainder)
+            if match.group('reply') is not None:
+                rebuilt += '; Lio replied (quoted): ' + match.group('reply')
+            elif match.group('no_ans') is not None:
+                rebuilt += match.group('no_ans')
+            return rebuilt
+    return None
+
+
+def _extract_targets_from_earlier(earlier):
+    if not earlier:
+        return ()
+    found = []
+    for line in earlier.splitlines():
+        match = _EARLIER_TURN_RE.match(line)
+        if match is None:
+            continue
+        traveler_raw = _decode_earlier_quote(match.group('traveler'))
+        if not traveler_raw:
+            continue
+        mixed = extract_mixed_erasure(traveler_raw)
+        if mixed is None:
+            continue
+        for target in mixed.targets:
+            if target not in found:
+                found.append(target)
+    return tuple(found)
+
+
+def redact_erased_earlier(earlier, targets, *, earlier_note='', quote_fn=None):
+    """Exclude turns mentioning any target in `targets` from section 5a (`earlier` day-by-day digest)."""
+    if not isinstance(earlier, str) or not earlier:
+        return earlier
+    combined = list(targets or ())
+    for extra in _extract_targets_from_earlier(earlier):
+        if extra not in combined:
+            combined.append(extra)
+    if not combined:
+        return earlier
+    if quote_fn is None:
+        import json
+        quote_fn = lambda s: json.dumps(s, ensure_ascii=False)
+    lines = earlier.splitlines()
+    note_line = None
+    trailing_hidden = None
+    idx = 0
+    if lines and earlier_note and lines[0] == earlier_note:
+        note_line = lines[0]
+        idx = 1
+    end = len(lines)
+    if end > idx and _HIDDEN_DAYS_RE.match(lines[end - 1]):
+        trailing_hidden = lines[end - 1]
+        end -= 1
+    body = lines[idx:end]
+
+    out_blocks = []
+    current_header = None
+    current_count_notice = None
+    current_turns = []
+
+    def flush_day():
+        nonlocal current_header, current_count_notice, current_turns
+        if current_header is not None and current_turns:
+            block = [current_header]
+            if current_count_notice is not None:
+                block.append(current_count_notice)
+            block.extend(current_turns)
+            out_blocks.append('\n'.join(block))
+        current_header = None
+        current_count_notice = None
+        current_turns = []
+
+    freeform_kept = []
+    for line in body:
+        if _DAY_HEADER_RE.match(line):
+            flush_day()
+            current_header = line
+            continue
+        if current_header is not None:
+            if line.startswith('- ') and line.endswith(' earlier messages that day not listed'):
+                current_count_notice = line
+                continue
+            kept = _rewrite_or_drop_earlier_line(line, combined, quote_fn)
+            if kept is not None:
+                current_turns.append(kept)
+        else:
+            kept = _rewrite_or_drop_earlier_line(line, combined, quote_fn)
+            if kept is not None:
+                freeform_kept.append(kept)
+    flush_day()
+
+    if not out_blocks and not freeform_kept:
+        return ''
+    parts = []
+    if note_line is not None:
+        parts.append(note_line)
+    parts.extend(freeform_kept)
+    parts.extend(out_blocks)
+    if trailing_hidden is not None:
+        parts.append(trailing_hidden)
+    return '\n'.join(parts)

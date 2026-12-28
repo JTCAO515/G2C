@@ -69,6 +69,7 @@ from .lio_v4.answer_block_v2 import (
 from .lio_v4_geo_resolver import get_geo_catalog, resolve_geo_intent
 from .lio_harness.blocks import effect as blocks_effect, needs_blocks_effect
 from .lio_harness.cards import effect as show_effect
+from .lio_harness.context import redact_erased_earlier, text_mentions_target
 from .lio_harness.gate import safety_gate
 from .lio_harness.router import route_intent
 from .lio_harness.turn import BUILT_IN_PROGRAMS
@@ -836,23 +837,8 @@ _OMITTED_HISTORY_PLACEHOLDER = {
 
 
 def _text_mentions_target(text, targets):
-    """Conservative boundary match (mirrors EntityRefSnapshot.tombstone_matching) to redact erased targets
-    from current-turn history/memory without false-matching tiny substrings."""
-    if not isinstance(text, str) or not text or not targets:
-        return False
-    lowered = text.casefold()
-    for raw in targets:
-        token = str(raw or '').strip().casefold()
-        if not token:
-            continue
-        has_cjk = any('\u4e00' <= ch <= '\u9fff' for ch in token)
-        if has_cjk:
-            if len(token) >= 2 and token in lowered:
-                return True
-        else:
-            if len(token) >= 3 and re.search(r'(?<![a-z0-9])' + re.escape(token) + r'(?![a-z0-9])', lowered):
-                return True
-    return False
+    """Conservative boundary match (shared with context.text_mentions_target)."""
+    return text_mentions_target(text, targets)
 
 
 def _redact_erased_history(history, targets, locale):
@@ -1373,6 +1359,49 @@ class HarnessDispatch:
         self._log(run.binding, 'fail_closed:' + reason, None)
         return run.state
 
+    def is_enabled_for(self, scope):
+        """True when the new harness chain is active (or fail-closed no-legacy mode is on) for `scope`."""
+        return bool(self._enabled(scope)) or self._no_legacy_fallback_active()
+
+    def try_harness(self, worker, binding, state, text, original):
+        """P07: run ONLY the new Harness/intent chain before legacy `lio_edit` replacement matching.
+
+        Returns the completed RUN state when Harness answered (or failed closed under no-legacy mode),
+        or None when Harness is off (with legacy allowed) or declined before any metered call so the
+        worker can fall through to memory commands / narrowed legacy edit / legacy planning.
+        """
+        no_legacy = self._no_legacy_fallback_active()
+        lock = getattr(self, '_counters_lock', None)
+        if not self._enabled(binding.scope):
+            if no_legacy:
+                if lock is not None:
+                    with lock:
+                        self._v4_harness_entry_count += 1
+                return self._fail_closed_no_legacy(
+                    _Run(worker, binding, state), text, original, reason='harness_disabled_no_legacy_fallback'
+                )
+            return None
+        if lock is not None:
+            with lock:
+                self._v4_harness_entry_count += 1
+        run, result = self._new_chain(worker, binding, state, text, original)
+        if result is None:
+            if no_legacy:
+                return self._fail_closed_no_legacy(run, text, original, reason='no_legacy_fallback')
+            return None
+        return run.state
+
+    def execute_legacy(self, worker, binding, state, text, original):
+        """Run the wrapped legacy planning object after Harness declined (only when legacy fallback is allowed)."""
+        lock = getattr(self, '_counters_lock', None)
+        if lock is not None:
+            with lock:
+                self._legacy_planning_entry_count += 1
+        answered = self._old.execute(worker, binding, state, text, original)
+        if answered is None:
+            _audit.info('LIO_LEGACY_PATH run_id=%s path=ordinary', binding.run_id)
+        return answered
+
     def execute(self, worker, binding, state, text, original):
         no_legacy = self._no_legacy_fallback_active()
         lock = getattr(self, '_counters_lock', None)
@@ -1395,16 +1424,7 @@ class HarnessDispatch:
         if result is None:
             if no_legacy:
                 return self._fail_closed_no_legacy(run, text, original, reason='no_legacy_fallback')
-            if lock is not None:
-                with lock:
-                    self._legacy_planning_entry_count += 1
-            answered = self._old.execute(worker, binding, state, text, original)
-            if answered is None:
-                # The old planning object did not take it either, so the worker's old ordinary answer path answers. Its own
-                # line (not LIO_HARNESS_TURN, whose one line per turn is already written): retirement batch 1 (#2657) waits
-                # until no turn is answered this way.
-                _audit.info('LIO_LEGACY_PATH run_id=%s path=ordinary', binding.run_id)
-            return answered
+            return self.execute_legacy(worker, binding, state, text, original)
         return run.state
 
     def _log(self, binding, outcome, intent):
@@ -1526,13 +1546,22 @@ class HarnessDispatch:
                 )
                 self._set_entity_refs(stretch_key, entity_refs)
             redacted_history = _redact_erased_history(getattr(state, 'history', ()), mixed_erasure.targets, locale)
-            state_updates = {}
+            raw_earlier = getattr(state, 'earlier', '')
+            redacted_earlier = redact_erased_earlier(raw_earlier, mixed_erasure.targets)
+            raw_updates = getattr(state, 'updates', ())
+            redacted_updates = tuple(
+                line for line in raw_updates if not _text_mentions_target(line, mixed_erasure.targets)
+            )
+            state_updates = {'erased_targets': mixed_erasure.targets}
             if entity_refs is not None:
                 state_updates['entity_refs'] = entity_refs
             if redacted_history is not getattr(state, 'history', ()):
                 state_updates['history'] = redacted_history
-            if state_updates:
-                state = replace(state, **state_updates)
+            if redacted_earlier != raw_earlier:
+                state_updates['earlier'] = redacted_earlier
+            if len(redacted_updates) != len(raw_updates):
+                state_updates['updates'] = redacted_updates
+            state = replace(state, **state_updates)
             if not mixed_erasure.remainder:
                 # Pure concrete-entity erasure with no follow-up question: zero model calls, zero memory
                 # extraction, honest zero-echo reply (discreet confirmation ONLY if durable_erased is True),

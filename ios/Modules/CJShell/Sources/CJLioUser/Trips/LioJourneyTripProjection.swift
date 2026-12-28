@@ -560,47 +560,56 @@ enum LioTripsCityExpansion {
     }
 }
 
-/// Constructs gentle device-import summary and `JourneyV1.Op` list from local phone stores (ADR-0014 §8).
-/// Never runs automatically; only invoked when the traveler explicitly taps Agree on `LioJourneyDeviceImportCard`.
-enum LioJourneyDeviceImportBuilder {
-    static func summary(
-        profile: LioTripProfile?,
-        hotel: LioStayHotel?,
-        snapshot: JourneyV1.Snapshot?
-    ) -> LioJourneyDeviceImportSummary {
-        let existing = existingKeys(from: snapshot)
-        let hasArrival = profile?.arrival != nil && !existing.contains("arrival")
-        let hasFlight = profile?.arrivalNumber != nil && !existing.contains("flight")
-        let hasHotel = hotel != nil && !existing.contains("hotel")
-        return LioJourneyDeviceImportSummary(
-            hasArrivalDate: hasArrival,
-            hasFlight: hasFlight,
-            hasHotel: hasHotel,
-            hasPartySize: false
-        )
-    }
+/// Single shared change model for device-import preview and submission (`T04` + `T05`).
+/// Preview card and submission body always derive from this exact value so they never diverge.
+struct LioJourneyDeviceImportPlan: Equatable, Sendable {
+    let journeyID: String?
+    let shownVersion: LioJourneyShownVersion?
+    let summary: LioJourneyDeviceImportSummary
+    let ops: [JourneyV1.Op]
+    /// Non-missing arrival subfields (`time`, `timezone`, `place`) preserved untouched when filling
+    /// only a missing arrival date via subfield delta merge.
+    let preservedArrivalSubfields: [String]
 
-    static func ops(
+    var isEmpty: Bool { summary.isEmpty && ops.isEmpty }
+}
+
+/// Constructs gentle device-import change plan, preview summary, and `JourneyV1.Op` list from local phone
+/// stores (ADR-0014 §8, `T04`). Never runs automatically; only invoked when the traveler explicitly taps Agree
+/// on `LioJourneyDeviceImportCard`.
+enum LioJourneyDeviceImportBuilder {
+    /// Builds one canonical change model shared by both the consent preview card and submission body (`T04`).
+    /// Strictly distinguishes "not provided" (omitted subfield key), "explicitly cleared" (`missing`), and
+    /// "explicitly unknown" (`unknown`): only fills a missing arrival date and leaves existing `time`,
+    /// `timezone`, and `place` untouched.
+    static func plan(
         profile: LioTripProfile?,
         hotel: LioStayHotel?,
         snapshot: JourneyV1.Snapshot?
-    ) -> [JourneyV1.Op] {
-        let existing = existingKeys(from: snapshot)
-        var result: [JourneyV1.Op] = []
+    ) -> LioJourneyDeviceImportPlan {
+        let inspected = inspect(snapshot: snapshot)
+        var ops: [JourneyV1.Op] = []
+        var preservedArrivalSubfields: [String] = []
+
+        let hasArrival = profile?.arrival != nil && inspected.arrivalDateIsMissing
+        if let arrival = profile?.arrival, hasArrival {
+            // T04: send ONLY the missing `date` subfield (omitting `time`/`timezone`/`place` as "not provided")
+            // so the server's subfield delta merge keeps any existing time/timezone/airport/place intact.
+            let delta = JourneyV1.Value.object([
+                "date": .object(["state": .string("known"), "value": .string(arrival.description)]),
+            ])
+            ops.append(.setFact("arrival", delta))
+            preservedArrivalSubfields = inspected.preservedArrivalSubfields
+        }
+
         let missing = JourneyV1.Value.object(["state": .string("missing")])
         let emptyEvent = JourneyV1.Value.object([
             "date": missing, "time": missing, "timezone": missing, "place": missing,
         ])
-        if let arrival = profile?.arrival, !existing.contains("arrival") {
-            let event = JourneyV1.Value.object([
-                "date": .object(["state": .string("known"), "value": .string(arrival.description)]),
-                "time": missing,
-                "timezone": missing,
-                "place": missing,
-            ])
-            result.append(.setFact("arrival", event))
-        }
-        if let flight = profile?.arrivalNumber, !flight.isEmpty, !existing.contains("flight") {
+
+        let flightValue = profile?.arrivalNumber.flatMap { $0.isEmpty ? nil : $0 }
+        let hasFlight = flightValue != nil && !inspected.existingKinds.contains("flight")
+        if let flight = flightValue, hasFlight {
             let item: JourneyV1.Value = .object([
                 "item_id": .string("device-flight-\(flight.lowercased())"),
                 "kind": .string("transport"),
@@ -611,9 +620,11 @@ enum LioJourneyDeviceImportBuilder {
                 "start": emptyEvent,
                 "end": emptyEvent,
             ])
-            result.append(.fixedItemUpsert(item))
+            ops.append(.fixedItemUpsert(item))
         }
-        if let hotel, !existing.contains("hotel") {
+
+        let hasHotel = hotel != nil && !inspected.existingKinds.contains("hotel")
+        if let hotel, hasHotel {
             let cleanID = hotel.placeID.map { id in
                 String(id.filter { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "_" || $0 == "-") }.prefix(64))
             }.flatMap { $0.isEmpty ? nil : $0 }
@@ -629,31 +640,82 @@ enum LioJourneyDeviceImportBuilder {
                 "start": emptyEvent,
                 "end": emptyEvent,
             ])
-            result.append(.fixedItemUpsert(item))
+            ops.append(.fixedItemUpsert(item))
         }
-        return result
+
+        let summary = LioJourneyDeviceImportSummary(
+            hasArrivalDate: hasArrival,
+            hasFlight: hasFlight,
+            hasHotel: hasHotel,
+            hasPartySize: false
+        )
+        return LioJourneyDeviceImportPlan(
+            journeyID: snapshot?.journey?.journeyID,
+            shownVersion: LioJourneyShownVersion.from(snapshot),
+            summary: summary,
+            ops: ops,
+            preservedArrivalSubfields: preservedArrivalSubfields
+        )
     }
 
-    private static func existingKeys(from snapshot: JourneyV1.Snapshot?) -> Set<String> {
-        var keys = Set<String>()
+    static func summary(
+        profile: LioTripProfile?,
+        hotel: LioStayHotel?,
+        snapshot: JourneyV1.Snapshot?
+    ) -> LioJourneyDeviceImportSummary {
+        plan(profile: profile, hotel: hotel, snapshot: snapshot).summary
+    }
+
+    static func ops(
+        profile: LioTripProfile?,
+        hotel: LioStayHotel?,
+        snapshot: JourneyV1.Snapshot?
+    ) -> [JourneyV1.Op] {
+        plan(profile: profile, hotel: hotel, snapshot: snapshot).ops
+    }
+
+    private struct SnapshotInspection {
+        var arrivalDateIsMissing: Bool
+        var preservedArrivalSubfields: [String]
+        var existingKinds: Set<String>
+    }
+
+    private static func inspect(snapshot: JourneyV1.Snapshot?) -> SnapshotInspection {
+        var existingKinds = Set<String>()
+        var arrivalDateIsMissing = true
+        var preserved: [String] = []
         guard let data = snapshot?.facts?.fieldsJSON,
               case .object(let root)? = try? JourneyV1.Value.json(data) else {
-            return keys
+            return SnapshotInspection(arrivalDateIsMissing: true, preservedArrivalSubfields: [], existingKinds: [])
         }
-        if case .object(let arrival)? = root["arrival"],
-           case .object(let date)? = arrival["date"],
-           case .string("known")? = date["state"] {
-            keys.insert("arrival")
+        if case .object(let arrival)? = root["arrival"] {
+            if case .object(let date)? = arrival["date"],
+               case .string(let state)? = date["state"],
+               state != "missing" {
+                // Do not overwrite an already known, explicitly unknown, or uncertain arrival date.
+                arrivalDateIsMissing = false
+            }
+            for key in ["time", "timezone", "place"] {
+                if case .object(let sub)? = arrival[key],
+                   case .string(let state)? = sub["state"],
+                   state != "missing" {
+                    preserved.append(key)
+                }
+            }
         }
         if case .array(let items)? = root["fixed_items"] {
             for entry in items {
                 guard case .object(let item) = entry,
                       case .string(let kind)? = item["kind"] else { continue }
-                if kind == "transport" { keys.insert("flight") }
-                if kind == "hotel" { keys.insert("hotel") }
+                if kind == "transport" { existingKinds.insert("flight") }
+                if kind == "hotel" { existingKinds.insert("hotel") }
             }
         }
-        return keys
+        return SnapshotInspection(
+            arrivalDateIsMissing: arrivalDateIsMissing,
+            preservedArrivalSubfields: preserved,
+            existingKinds: existingKinds
+        )
     }
 }
 

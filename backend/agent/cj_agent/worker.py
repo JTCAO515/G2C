@@ -746,8 +746,19 @@ class RunWorker:
             if safety_first_on:
                 safety_kinds = safety_first_kinds(said) if isinstance(said, str) else ()
             notice_kinds = noticed(said) if isinstance(said, str) and not safety_kinds else ()
-        lio_replacement = (not safety_kinds and lio_original is not None
-                           and self.lio_edit.matches(json.loads(lio_original.raw)['text']))
+        harness_first = (
+            not safety_kinds
+            and locale is not None
+            and self.lio_planning is not None
+            and callable(getattr(self.lio_planning, 'try_harness', None))
+            and bool(getattr(self.lio_planning, 'is_enabled_for', lambda _s: False)(binding.scope))
+        )
+        lio_replacement = (
+            not safety_kinds
+            and lio_original is not None
+            and (not harness_first or (self.budget_exit is not None and not self.edit_results))
+            and self.lio_edit.matches(json.loads(lio_original.raw)['text'])
+        )
         result_deadline = (self.budget_exit.prepare_result_publication(self.runs, binding)
                            if self.edit_results or lio_replacement else None)
         try:
@@ -827,10 +838,6 @@ class RunWorker:
             from cj_message.lio_context import LioCitation, LioDestination, LioDestinationUnclear, LioFollowups, LioLayout, LioToolProgress, answer_prompt
             from cj_message.lio_followups import FollowupHint
 
-            if lio_replacement:
-                phase='lio_edit'
-                edited = self.lio_edit.execute(self, binding, state, stored, text, locale, result_deadline)
-                return self._finish(receipt, edited)
             memory_commands=False
             if locale is not None and self.lio_memory is not None and not safety_kinds:
                 from cj_message.lio_memory_commands import enabled as memory_commands_enabled
@@ -843,6 +850,21 @@ class RunWorker:
                 commanded = memory_command(self, binding, state, text, locale)
                 if commanded is not None:
                     return self._finish(receipt, commanded)
+            if harness_first:
+                # P07: run Harness/intent routing BEFORE legacy `lio_edit` replacement matching so
+                # non-itinerary requests (e.g. currency conversion "把美元换成人民币" / "Change dollars to yuan")
+                # and Harness-owned trip edits never enter the legacy calendar editor.
+                phase='lio_planning'
+                harness_done = self.lio_planning.try_harness(self, binding, state, text, original)
+                if harness_done is not None:
+                    return self._finish(receipt, harness_done)
+                state = self.runs.snapshot(binding)
+                if not lio_replacement and not safety_kinds and lio_original is not None:
+                    lio_replacement = bool(self.lio_edit.matches(text))
+            if lio_replacement:
+                phase='lio_edit'
+                edited = self.lio_edit.execute(self, binding, state, stored, text, locale, result_deadline)
+                return self._finish(receipt, edited)
             if locale is not None and self.lio_planning is not None:
                 phase='lio_planning'
                 if safety_kinds:
@@ -851,6 +873,8 @@ class RunWorker:
                     first_answer = getattr(type(self.lio_planning), 'safety_first', None)
                     planning = (first_answer(self.lio_planning, self, binding, state, text, original)
                                 if first_answer is not None else None)
+                elif harness_first:
+                    planning = self.lio_planning.execute_legacy(self, binding, state, text, original)
                 else:
                     planning = self.lio_planning.execute(self, binding, state, text, original)
                 if planning is not None:
