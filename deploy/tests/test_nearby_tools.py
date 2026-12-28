@@ -388,3 +388,69 @@ def test_nearby_positions_within_100m_share_one_coarse_request_and_cache_entry(l
     assert len(supplier.calls) == 2
     assert all('116.4001' not in str(params) and '39.9104' not in str(params) for _, params in supplier.calls)
     assert all(re.fullmatch(r'-?[0-9]+\.[0-9]{3},-?[0-9]+\.[0-9]{3}', key[2]) for key in service.cache)
+
+
+@pytest.mark.parametrize('lat,lng,crs', [
+    (37.3346, -122.0090, 'WGS-84'),  # Apple Park, Cupertino, CA
+    (37.3346, -122.0090, 'GCJ-02'),
+    (35.6762, 139.6503, 'WGS-84'),   # Tokyo
+    (22.3193, 114.1694, 'WGS-84'),   # Hong Kong (outside mainland polygon)
+])
+def test_nearby_outside_mainland_returns_guidance_without_502_or_gaode_call(ledger, lat, lng, crs):
+    supplier = Supplier()
+    service = NearbyService(supplier, NearbyBudget(ledger))
+    search_req = NearbySearchRequest.model_validate(dict(
+        version='NEARBY.1',
+        request_id=str(uuid4()),
+        center=dict(lat=lat, lng=lng, coordinate_system=crs),
+        categories=['food', 'coffee'],
+        radius_m=1000,
+        sort='distance',
+    ))
+    search_res = service.search('reviewer-cupertino', search_req, lambda: None)
+    assert search_res['status'] == 'outside_mainland'
+    assert search_res['error'] == 'outside_mainland'
+    assert search_res['items'] == []
+    assert [c['id'] for c in search_res['suggested_cities']] == ['beijing', 'shanghai']
+
+    reverse_req = NearbyLocationRequest.model_validate(dict(
+        version='NEARBY.1',
+        request_id=str(uuid4()),
+        center=dict(lat=lat, lng=lng, coordinate_system=crs),
+    ))
+    reverse_res = service.reverse('reviewer-cupertino', reverse_req, lambda: None)
+    assert reverse_res['status'] == 'outside_mainland'
+    assert reverse_res['error'] == 'outside_mainland'
+    assert reverse_res['address_zh'] is None
+    assert [c['id'] for c in reverse_res['suggested_cities']] == ['beijing', 'shanghai']
+    assert supplier.calls == []
+    assert ledger.inspect() == []
+
+
+def test_nearby_http_relay_returns_200_outside_mainland_for_cupertino(ledger):
+    supplier = Supplier()
+    service = NearbyService(supplier, NearbyBudget(ledger))
+    accepted = AdmissionDecision(AdmissionStatus.ALLOWED, AdmissionReason.ACCEPTED,
+                                 SimpleNamespace(issuer='internal-issuer', subject='internal'))
+    checker = SimpleNamespace(check=lambda token: accepted)
+    with TemporaryDirectory(prefix='g2c-nearby-', dir='/tmp') as directory:
+        path = Path(directory) / 'area.sock'
+        with nearby_socket(service, checker, {'internal'}, path=path):
+            app = FastAPI()
+            register_nearby_routes(app, send=lambda action, token, raw: nearby_request(action, token, raw, path=path))
+            with TestClient(app) as browser:
+                headers = {'Authorization': 'Bearer synthetic'}
+                cupertino = dict(lat=37.3346, lng=-122.0090, coordinate_system='WGS-84')
+                rev = browser.post(REVERSE, json=dict(version='NEARBY.1', request_id=str(uuid4()), center=cupertino),
+                                   headers=headers)
+                assert rev.status_code == 200
+                assert rev.json()['status'] == 'outside_mainland'
+                assert rev.json()['address_zh'] is None
+
+                srch = browser.post(SEARCH, json=dict(version='NEARBY.1', request_id=str(uuid4()), center=cupertino,
+                                                      categories=['food'], radius_m=1000, sort='distance'),
+                                    headers=headers)
+                assert srch.status_code == 200
+                assert srch.json()['status'] == 'outside_mainland'
+                assert srch.json()['items'] == []
+    assert supplier.calls == []

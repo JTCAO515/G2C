@@ -8,7 +8,7 @@ public struct LioBetaContentRow: View {
     public init(language: LioLanguage) { self.language = language }
 
     public var body: some View {
-        if let updates {
+        if !LioAppStoreReleaseFeature.isAppStoreRelease(), let updates {
             NavigationLink {
                 LioBetaContentDetails(language: language, updates: updates)
             } label: {
@@ -55,7 +55,10 @@ private struct LioBetaContentDetails: View {
         let snapshot = updates.client?.snapshot(for: "beijing")
         List {
             Section {
-                LabeledContent(language.text("Build", "构建"), value: "103 · HK Beta")
+                LabeledContent(
+                    language.text("Build", "构建"),
+                    value: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—"
+                )
                 if let snapshot {
                     let manifest = snapshot.manifest
                     LabeledContent(language.text("In use", "当前采用"), value: "v\(manifest.revision)")

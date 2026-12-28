@@ -1,5 +1,5 @@
 ---
-import { LOCALES, LOCALE_CODES } from '../data/seo';
+import { ICP_FILING_URL, LOCALES, LOCALE_CODES, WEB_ICP_FILING_NUMBER } from '../data/seo';
 import type { ChromeCopy } from '../data/tools-chrome';
 
 interface Props {
@@ -24,7 +24,7 @@ const toolPrefix = copy.code === 'en' ? '' : `/${copy.code}`;
       <span data-i18n="companyAddress">{copy.footer.companyAddress}</span>
       <span>Support: <a href="mailto:admin@go2china.space"><bdi dir="ltr">admin@go2china.space</bdi></a></span>
       <span>Partnerships: <a href="mailto:hello@go2china.space"><bdi dir="ltr">hello@go2china.space</bdi></a></span>
-      <span>ICP Filing: <bdi dir="ltr">粤ICP备2026210160号-2A</bdi></span>
+      <span>ICP Filing: <a href={ICP_FILING_URL} target="_blank" rel="noopener noreferrer"><bdi dir="ltr">{WEB_ICP_FILING_NUMBER}</bdi></a></span>
     </address>
     <nav class="foot-langs" aria-label={copy.footer.langsLabel}>
       {LOCALE_CODES.map((code) => (

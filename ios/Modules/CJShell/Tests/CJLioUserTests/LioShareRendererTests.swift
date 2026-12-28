@@ -35,4 +35,45 @@ struct LioShareRendererTests {
         try VNImageRequestHandler(cgImage: #require(context.makeImage())).perform([request])
         #expect(request.results?.map(\.payloadStringValue) == ["https://go2china.space"])
     }
+
+    @Test @MainActor func pngExportEmbedsValidCRCAigcTextAndItxtMetadataChunks() throws {
+        let image = try #require(LioShareRenderer.render(Color.red, pixels: CGSize(width: 64, height: 64), colorScheme: .light))
+        let png = try #require(LioShareRenderer.pngData(from: image, contentID: "share-card-42"))
+        #expect(Array(png.prefix(8)) == LioSharePNGMetadata.pngSignature)
+
+        let chunks = LioSharePNGMetadata.parseMetadataChunks(from: png)
+        #expect(!chunks.isEmpty)
+        let allValid = chunks.allSatisfy { $0.crcValid }
+        #expect(allValid, "every PNG chunk must carry a valid IEEE 802.3 CRC32")
+        #expect(chunks.last?.type == "IEND")
+
+        let aigc = try #require(chunks.first { $0.type == "tEXt" && $0.keyword == "AIGC" })
+        let aigcRaw = try #require(aigc.value)
+        let parsedJSON = try #require(JSONSerialization.jsonObject(with: Data(aigcRaw.utf8)) as? [String: Any])
+        #expect(parsedJSON["Label"] as? String == "1")
+        #expect(parsedJSON["ContentProducer"] as? String == "Go2China")
+        #expect(parsedJSON["ProduceID"] as? String == "share-card-42")
+        #expect(parsedJSON["ReservedCode1"] as? String == "EU-AI-ACT-ART50-2")
+        #expect(parsedJSON["ai_generated"] as? Bool == true)
+
+        let software = try #require(chunks.first { $0.type == "tEXt" && $0.keyword == "Software" })
+        #expect(software.value == "Go2China iOS")
+
+        let desc = try #require(chunks.first { $0.type == "iTXt" && $0.keyword == "Description" })
+        #expect(desc.value?.contains("GB 45438-2025") == true)
+        #expect(desc.value?.contains("EU AI Act Art. 50(2)") == true)
+
+        // Idempotent re-injection replaces prior managed chunks without duplicating them.
+        let restamped = try #require(LioSharePNGMetadata.injectMetadataChunks(into: png, contentID: "share-card-99"))
+        let restampedChunks = LioSharePNGMetadata.parseMetadataChunks(from: restamped)
+        #expect(restampedChunks.filter { $0.keyword == "AIGC" }.count == 1)
+        let restampedValid = restampedChunks.allSatisfy { $0.crcValid }
+        #expect(restampedValid)
+        #expect(restampedChunks.first { $0.keyword == "AIGC" }?.value?.contains("share-card-99") == true)
+
+        // Resulting PNG still decodes cleanly via CoreGraphics / ImageIO.
+        let source = try #require(CGImageSourceCreateWithData(restamped as CFData, nil))
+        let decoded = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
+        #expect(decoded.width == 64 && decoded.height == 64)
+    }
 }

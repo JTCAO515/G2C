@@ -16,9 +16,9 @@ struct PrivacyPolicyVersionGateTests {
 
     @Test func defaultReleaseAlignsWithPolicyDocument() throws {
         let release = PrivacyPolicyVersionPolicy.defaultRelease
-        #expect(release.version == "1.8")
+        #expect(release.version == "2.0")
         #expect(release.version == PrivacySummary.currentVersion)
-        #expect(release.effectiveDate == "2026-12-21")
+        #expect(release.effectiveDate == "2026-12-28")
         #expect(release.effectiveDate == PrivacySummary.currentEffectiveDate)
         #expect(!release.isMajorChange)
         #expect(!release.requiresReconsent)
@@ -126,43 +126,43 @@ struct PrivacyPolicyVersionGateTests {
         defer { defaults.removePersistentDomain(forName: suite) }
 
         let t0 = Date(timeIntervalSince1970: 1_800_000_000)
-        let majorV20 = PrivacyPolicyRelease(version: "2.0", isMajorChange: true, requiresReconsent: false, effectiveDate: "2027-02-01")
-        let store = PrivacyPolicyVersionStore(defaults: defaults, release: majorV20)
+        let majorV30 = PrivacyPolicyRelease(version: "3.0", isMajorChange: true, requiresReconsent: false, effectiveDate: "2027-02-01")
+        let store = PrivacyPolicyVersionStore(defaults: defaults, release: majorV30)
 
         #expect(store.shouldPresentUpdate(for: "acct-a"))
         #expect(store.allowsNewPurposes(for: "acct-a"))
 
         // Summary helpers carry matching release metadata for the opened view.
         for language in allLanguages {
-            let notice = PrivacySummary.updateNotice(language, release: majorV20)
-            let heading = PrivacySummary.releaseHeading(language, release: majorV20)
-            let mismatch = PrivacySummary.releaseMismatchNote(language, release: majorV20)
-            #expect(notice.contains("2.0") && notice.contains("2027-02-01"))
-            #expect(heading.contains("2.0") && heading.contains("2027-02-01"))
-            #expect(mismatch.contains("2.0") && mismatch.contains(PrivacySummary.currentVersion) && mismatch.contains(PrivacySummary.policyURL))
+            let notice = PrivacySummary.updateNotice(language, release: majorV30)
+            let heading = PrivacySummary.releaseHeading(language, release: majorV30)
+            let mismatch = PrivacySummary.releaseMismatchNote(language, release: majorV30)
+            #expect(notice.contains("3.0") && notice.contains("2027-02-01"))
+            #expect(heading.contains("3.0") && heading.contains("2027-02-01"))
+            #expect(mismatch.contains("3.0") && mismatch.contains(PrivacySummary.currentVersion) && mismatch.contains(PrivacySummary.policyURL))
         }
 
         // Confirm reading -> same version does not prompt again, including across store recreation.
         #expect(store.recordAcknowledged(for: "acct-a", at: t0))
         #expect(!store.shouldPresentUpdate(for: "acct-a"))
-        let reloaded = PrivacyPolicyVersionStore(defaults: defaults, release: majorV20)
+        let reloaded = PrivacyPolicyVersionStore(defaults: defaults, release: majorV30)
         #expect(!reloaded.shouldPresentUpdate(for: "acct-a"))
         let record = try #require(reloaded.record(for: "acct-a"))
-        #expect(record.acknowledgedVersion == "2.0")
+        #expect(record.acknowledgedVersion == "3.0")
         #expect(record.evidence == [
-            PrivacyPolicyEvidence(version: "2.0", decision: .acknowledged, recordedAt: t0,
+            PrivacyPolicyEvidence(version: "3.0", decision: .acknowledged, recordedAt: t0,
                                   effectiveDate: "2027-02-01", requiresReconsent: false)
         ])
 
-        // Minor 2.1 does not re-prompt; older major 1.9 does not re-prompt; major 2.2 does prompt once.
+        // Minor 3.1 does not re-prompt; older major 2.9 does not re-prompt; major 3.2 does prompt once.
         reloaded.setPolicy(PrivacyPolicyVersionPolicy(activeRelease:
-            PrivacyPolicyRelease(version: "2.1", isMajorChange: false, requiresReconsent: false, effectiveDate: "2027-03-01")))
+            PrivacyPolicyRelease(version: "3.1", isMajorChange: false, requiresReconsent: false, effectiveDate: "2027-03-01")))
         #expect(!reloaded.shouldPresentUpdate(for: "acct-a"))
         reloaded.setPolicy(PrivacyPolicyVersionPolicy(activeRelease:
-            PrivacyPolicyRelease(version: "1.9", isMajorChange: true, requiresReconsent: false, effectiveDate: "2027-01-20")))
+            PrivacyPolicyRelease(version: "2.9", isMajorChange: true, requiresReconsent: false, effectiveDate: "2027-01-20")))
         #expect(!reloaded.shouldPresentUpdate(for: "acct-a"))
         reloaded.setPolicy(PrivacyPolicyVersionPolicy(activeRelease:
-            PrivacyPolicyRelease(version: "2.2", isMajorChange: true, requiresReconsent: false, effectiveDate: "2027-04-01")))
+            PrivacyPolicyRelease(version: "3.2", isMajorChange: true, requiresReconsent: false, effectiveDate: "2027-04-01")))
         #expect(reloaded.shouldPresentUpdate(for: "acct-a"))
     }
 
@@ -317,8 +317,8 @@ struct PrivacyPolicyVersionGateTests {
     }
 
     @Test func copyCoversAllSevenLanguagesWithoutMisFallback() {
-        let reconsentRelease = PrivacyPolicyRelease(version: "2.0", isMajorChange: true, requiresReconsent: true, effectiveDate: "2027-02-01")
-        let noticeRelease = PrivacyPolicyRelease(version: "2.0", isMajorChange: true, requiresReconsent: false, effectiveDate: "2027-02-01")
+        let reconsentRelease = PrivacyPolicyRelease(version: "3.0", isMajorChange: true, requiresReconsent: true, effectiveDate: "2027-02-01")
+        let noticeRelease = PrivacyPolicyRelease(version: "3.0", isMajorChange: true, requiresReconsent: false, effectiveDate: "2027-02-01")
         let chineseMarkers = ["隐私", "拒绝", "生效", "确认", "查看", "关闭", "重试", "本机"]
 
         for language in allLanguages {
@@ -345,10 +345,10 @@ struct PrivacyPolicyVersionGateTests {
                 PrivacySummary.releaseMismatchNote(language, release: noticeRelease),
             ]
             #expect(values.allSatisfy { !$0.isEmpty }, "\(language.bcp47)")
-            #expect(PrivacyPolicyVersionCopy.bannerTitle(language, release: reconsentRelease).contains("2.0"))
+            #expect(PrivacyPolicyVersionCopy.bannerTitle(language, release: reconsentRelease).contains("3.0"))
             #expect(PrivacyPolicyVersionCopy.effectiveDateLine(language, date: "2027-02-01").contains("2027-02-01"))
-            #expect(PrivacyPolicyVersionCopy.sheetMessage(language, release: reconsentRelease).contains("2.0"))
-            #expect(PrivacyPolicyVersionCopy.sheetMessage(language, release: noticeRelease).contains("2.0"))
+            #expect(PrivacyPolicyVersionCopy.sheetMessage(language, release: reconsentRelease).contains("3.0"))
+            #expect(PrivacyPolicyVersionCopy.sheetMessage(language, release: noticeRelease).contains("3.0"))
         }
 
         for language in newLanguages {
@@ -392,22 +392,22 @@ struct PrivacyPolicyVersionGateTests {
     }
 
     @Test func summaryVersionComparisonUsesSemanticOrder() {
+        let v20 = PrivacyPolicyRelease(version: "2.0", isMajorChange: false, requiresReconsent: false, effectiveDate: "2026-12-28")
+        let v200 = PrivacyPolicyRelease(version: "2.0.0", isMajorChange: false, requiresReconsent: false, effectiveDate: "2026-12-28")
+        let v20Spaced = PrivacyPolicyRelease(version: " 2.0 ", isMajorChange: false, requiresReconsent: false, effectiveDate: "2026-12-28")
         let v18 = PrivacyPolicyRelease(version: "1.8", isMajorChange: false, requiresReconsent: false, effectiveDate: "2026-12-21")
-        let v180 = PrivacyPolicyRelease(version: "1.8.0", isMajorChange: false, requiresReconsent: false, effectiveDate: "2026-12-21")
-        let v18Spaced = PrivacyPolicyRelease(version: " 1.8 ", isMajorChange: false, requiresReconsent: false, effectiveDate: "2026-12-21")
-        let v17 = PrivacyPolicyRelease(version: "1.7", isMajorChange: false, requiresReconsent: false, effectiveDate: "2026-12-15")
-        let v20 = PrivacyPolicyRelease(version: "2.0", isMajorChange: true, requiresReconsent: false, effectiveDate: "2027-02-01")
+        let v30 = PrivacyPolicyRelease(version: "3.0", isMajorChange: true, requiresReconsent: false, effectiveDate: "2027-02-01")
         let malformed = PrivacyPolicyRelease(version: "next", isMajorChange: true, requiresReconsent: true, effectiveDate: "2027-02-01")
 
         for language in allLanguages {
-            #expect(PrivacySummary.updateNotice(language, release: v180) == PrivacySummary.updateNotice(language))
-            #expect(PrivacySummary.updateNotice(language, release: v18Spaced) == PrivacySummary.updateNotice(language))
+            #expect(PrivacySummary.updateNotice(language, release: v200) == PrivacySummary.updateNotice(language))
+            #expect(PrivacySummary.updateNotice(language, release: v20Spaced) == PrivacySummary.updateNotice(language))
         }
+        #expect(!PrivacySummary.shouldShowReleaseMismatchNote(for: v20))
+        #expect(!PrivacySummary.shouldShowReleaseMismatchNote(for: v200))
+        #expect(!PrivacySummary.shouldShowReleaseMismatchNote(for: v20Spaced))
         #expect(!PrivacySummary.shouldShowReleaseMismatchNote(for: v18))
-        #expect(!PrivacySummary.shouldShowReleaseMismatchNote(for: v180))
-        #expect(!PrivacySummary.shouldShowReleaseMismatchNote(for: v18Spaced))
-        #expect(!PrivacySummary.shouldShowReleaseMismatchNote(for: v17))
-        #expect(PrivacySummary.shouldShowReleaseMismatchNote(for: v20))
+        #expect(PrivacySummary.shouldShowReleaseMismatchNote(for: v30))
         #expect(PrivacySummary.shouldShowReleaseMismatchNote(for: malformed))
     }
 }

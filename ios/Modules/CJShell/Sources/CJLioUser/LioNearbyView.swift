@@ -46,6 +46,7 @@ struct LioNearbyView: View {
     @Environment(\.lioTaxiEntry) private var taxiEntry
     @State private var here: LioTaxiPlace?
     @State private var address: String?
+    @State private var previewCity: LioMainlandPreviewCity?
     @State private var categories = Set(LioNearbyPlace.Category.leisure)
     /// Essentials are searched one kind at a time (luggage storage only on its own).
     @State private var essential: LioNearbyPlace.Category?
@@ -101,8 +102,12 @@ struct LioNearbyView: View {
 
     private var locationRow: some View {
         HStack(spacing: 8) {
-            Image(systemName: "location.fill").foregroundStyle(LioTheme.vermilion).accessibilityHidden(true)
-            Text(phase.locationLine(address: address ?? here?.addressZH, located: here != nil, language: language))
+            Image(systemName: previewCity == nil ? "location.fill" : "map.fill")
+                .foregroundStyle(LioTheme.vermilion)
+                .accessibilityHidden(true)
+            Text(previewCity.map {
+                language.text("Preview: \($0.title(language))", "体验模式：\($0.title(language))")
+            } ?? phase.locationLine(address: address ?? here?.addressZH, located: here != nil, language: language))
                 .font(.subheadline)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .lineLimit(2)
@@ -218,12 +223,21 @@ struct LioNearbyView: View {
     }
 
     private var map: some View {
-        Map(position: $camera) {
-            UserAnnotation()
+        let useWGS84 = LioMainlandCoordinates.shouldDisplayWGS84()
+        return Map(position: $camera) {
+            if previewCity == nil {
+                UserAnnotation()
+            }
             ForEach(places) { place in
+                let display = LioMainlandCoordinates.displayCoordinate(
+                    latitude: place.coordinate.latitude,
+                    longitude: place.coordinate.longitude,
+                    isGCJ02: place.coordinate.referenceSystem == .gcj02,
+                    useWGS84: useWGS84
+                )
                 Marker(place.name, systemImage: symbol(place.category),
-                       coordinate: CLLocationCoordinate2D(latitude: place.coordinate.latitude,
-                                                          longitude: place.coordinate.longitude))
+                       coordinate: CLLocationCoordinate2D(latitude: display.latitude,
+                                                          longitude: display.longitude))
                 .tint(LioTheme.vermilion)
             }
         }
@@ -289,18 +303,47 @@ struct LioNearbyView: View {
     }
 
     @ViewBuilder private func nearbyRecovery(_ failure: LioNearbyFailure) -> some View {
-        if failure == .consentNeeded {
-            LioLocationConsentButton(language: language) { Task { await locate() } }
-        }
-        HStack {
-            if failure == .locationDenied {
-                Button(language.text("Open Settings", "打开设置")) {
-                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+        if failure == .outsideMainland {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 8) {
+                    ForEach(LioMainlandPreviewCity.allCases) { city in
+                        Button(city.buttonTitle(language)) {
+                            switchToPreviewCity(city)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(LioTheme.vermilion)
+                        .frame(minHeight: 44)
+                        .accessibilityIdentifier("lio.nearby.preview.\(city.rawValue)")
+                    }
                 }
+                Button(language.text("Try current location again", "重新检测定位")) {
+                    Task { await locate() }
+                }
+                .frame(minHeight: 44)
             }
-            Button(language.text("Try again", "重试")) { Task { here == nil ? await locate() : await search() } }
+        } else {
+            if failure == .consentNeeded {
+                LioLocationConsentButton(language: language) { Task { await locate() } }
+            }
+            HStack {
+                if failure == .locationDenied {
+                    Button(language.text("Open Settings", "打开设置")) {
+                        if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                    }
+                }
+                Button(language.text("Try again", "重试")) { Task { here == nil ? await locate() : await search() } }
+            }
+            .frame(minHeight: 44)
         }
-        .frame(minHeight: 44)
+    }
+
+    private func switchToPreviewCity(_ city: LioMainlandPreviewCity) {
+        previewCity = city
+        here = city.pickupPlace
+        address = city.addressZH
+        matches = []
+        resultQuery = nil
+        phase = .searching
     }
 
     private func row(_ place: LioNearbyPOI) -> some View {
@@ -354,10 +397,19 @@ struct LioNearbyView: View {
     private func locate() async {
         let previous = here
         let previousPhase = phase
+        previewCity = nil
         phase = .locating
         do {
             let location = try await service.currentLocation()
             try Task.checkCancellation()
+            guard LioMainlandCoordinates.isLikelyInMainlandChina(location.coordinate) else {
+                here = nil
+                address = nil
+                matches = []
+                failureKind = .empty
+                phase = .failed(.outsideMainland)
+                return
+            }
             here = location
             if location.coordinate == previous?.coordinate {
                 // Same spot: the search task keyed by the query does not rerun, and the address is unchanged.
@@ -410,6 +462,9 @@ struct LioNearbyView: View {
             failureKind == .offline ? LioToolOffline.message(language)
                 : LioNearbyPlace.unavailableText(language, community: essential == .community)
         case .consentNeeded: language.text("Use your location to see places around you.", "使用你的位置，才能显示周围的地点。")
+        case .outsideMainland:
+            language.text("Nearby places cover mainland China. Switch to Beijing or Shanghai below to explore.",
+                          "附近地点目前覆盖中国大陆。点击下方一键切换北京或上海体验模式。")
         }
     }
 }

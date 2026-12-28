@@ -244,6 +244,8 @@ class CheckTests(unittest.TestCase):
                     'NSMicrophoneUsageDescription': 'mic',
                     'NSCameraUsageDescription': 'cam',
                     'NSLocationWhenInUseUsageDescription': 'loc',
+                    'NSPhotoLibraryUsageDescription': 'photos',
+                    'NSPhotoLibraryAddUsageDescription': 'save photos',
                     **flags}
             if family is not None:
                 info['UIDeviceFamily'] = family
@@ -365,6 +367,264 @@ class CheckTests(unittest.TestCase):
                                        'release': self.manifest['release'], 'flags': {}})
             self.assertEqual(build_app.main(['upload', '--record-dir', str(record.path)]), 1)
             self.assertFalse((record.path / 'upload-result.json').exists())
+
+
+class AppStoreReleaseTests(unittest.TestCase):
+    def setUp(self):
+        self.manifest = build_app.load_manifest()
+
+    def test_appstore_section_excludes_forbidden_flags_and_mainland_storefront(self):
+        appstore = self.manifest['appstore']
+        self.assertEqual(appstore['marketing_version'], '1.0.0')
+        self.assertEqual(appstore['storefront_policy'], 'overseas_excluding_mainland_china')
+        self.assertIn('CHN', appstore['excluded_storefronts'])
+        for forbidden in build_app.APPSTORE_FORBIDDEN_FLAGS:
+            self.assertNotIn(forbidden, appstore['on'])
+        # TestFlight Beta keeps preview mode enabled per JT decision.
+        self.assertIn('G2C_COMMERCE_PREVIEW_MODE_ENABLED', self.manifest['release']['on'])
+
+    def test_appstore_manifest_rejects_forbidden_flag(self):
+        for forbidden in sorted(build_app.APPSTORE_FORBIDDEN_FLAGS):
+            m = copy.deepcopy(self.manifest)
+            m['appstore']['on'].append(forbidden)
+            tmp = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False)
+            json.dump(m, tmp)
+            tmp.close()
+            self.addCleanup(Path(tmp.name).unlink)
+            with self.subTest(flag=forbidden), self.assertRaises(build_app.ReleaseError):
+                build_app.load_manifest(tmp.name)
+
+    def test_appstore_configuration_scheme_xcconfig_and_info_plist_permissions(self):
+        pbx = PBXPROJ.read_text(encoding='utf-8')
+        self.assertIn('name = AppStore;', pbx)
+        self.assertIn('App/AppStore.xcconfig', pbx)
+        self.assertIn('G2C_APP_STORE_PLIST=1', pbx)
+        self.assertIn('G2C_APP_STORE_RELEASE', pbx)
+        self.assertIn('MARKETING_VERSION = 1.0.0;', pbx)
+        scheme = ROOT / 'ios/CJProbeApp.xcodeproj/xcshareddata/xcschemes/G2CAppStore.xcscheme'
+        self.assertTrue(scheme.is_file())
+        self.assertIn('buildConfiguration="AppStore"', scheme.read_text(encoding='utf-8'))
+        xcconfig = ROOT / 'ios/App/AppStore.xcconfig'
+        self.assertTrue(xcconfig.is_file())
+        xc_text = xcconfig.read_text(encoding='utf-8')
+        self.assertIn('MARKETING_VERSION = 1.0.0', xc_text)
+        self.assertIn('G2C_COMMERCE_PREVIEW_MODE_ENABLED = NO', xc_text)
+        self.assertIn('G2C_CHAT_REVIEW_CONSENT_ENABLED = NO', xc_text)
+        self.assertIn('G2C_COMMERCE_ESIM_ENABLED = NO', xc_text)
+        xc_flags = dict(re.findall(r'^(G2C_[A-Z0-9_]+_ENABLED)\s*=\s*(YES|NO)\s*$', xc_text, re.M))
+        expected_xc_flags = {
+            f['setting']: ('YES' if f['setting'] in set(self.manifest['appstore']['on']) else 'NO')
+            for f in self.manifest['flags']
+        }
+        self.assertEqual(xc_flags, expected_xc_flags,
+                         'AppStore.xcconfig flags must stay in 1:1 lockstep with app_flags.json appstore.on')
+
+        plist_text = INFO_PLIST.read_text(encoding='utf-8')
+        # All 5 permission strings must live outside #if G2C_DEMO_BETA_PLIST.
+        after_beta_else = plist_text.split('#else', 1)[1]
+        for key in build_app.REQUIRED_USAGE_KEYS:
+            self.assertIn(f'<key>{key}</key>', after_beta_else, f'{key} must be unconditional in Info.plist')
+        for locale in ('en', 'zh-Hans', 'fr', 'ja', 'ru', 'es', 'ko', 'de'):
+            strings_path = ROOT / 'ios/App' / f'{locale}.lproj' / 'InfoPlist.strings'
+            self.assertTrue(strings_path.is_file(), f'missing {strings_path}')
+            body = strings_path.read_text(encoding='utf-8')
+            for key in build_app.REQUIRED_USAGE_KEYS:
+                self.assertIn(f'"{key}"', body, f'{locale}.lproj/InfoPlist.strings missing {key}')
+
+    def test_inspect_appstore_app_enforces_clean_v1_invariants(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = Path(tmp) / 'CJProbeApp.app'
+            app.mkdir()
+            info = {
+                'CFBundleIdentifier': build_app.BUNDLE_ID,
+                'CFBundleShortVersionString': '1.0.0',
+                'CFBundleVersion': '1',
+                'CFBundleDisplayName': 'Go2China',
+                'CFBundleExecutable': 'CJProbeApp',
+                'G2CAppStoreRelease': True,
+                'G2CDemoBeta': False,
+                'G2CStorefrontPolicy': 'overseas_excluding_mainland_china',
+                'UIDeviceFamily': [1],
+                **{k: 'usage' for k in build_app.REQUIRED_USAGE_KEYS},
+                **build_app.appstore_expected_flags(self.manifest),
+            }
+            (app / 'Info.plist').write_bytes(plistlib.dumps(info))
+            (app / 'CJProbeApp').write_bytes(b'\0' + build_app.APPSTORE_API + b'\0')
+            _, res = build_app.inspect_appstore_app(app, self.manifest)
+            self.assertTrue(res['app_store_release'])
+            self.assertFalse(res['demo_beta'])
+
+            # Reject missing production API host, DemoBeta=True, forbidden flags, or missing NSPhotoLibraryAddUsageDescription.
+            (app / 'CJProbeApp').write_bytes(b'\0' + build_app.BETA_API + b'\0')
+            with self.assertRaises(build_app.ReleaseError):
+                build_app.inspect_appstore_app(app, self.manifest)
+            (app / 'CJProbeApp').write_bytes(b'\0' + build_app.APPSTORE_API + b'\0')
+
+            for mutate in (
+                lambda d: d.update(G2CDemoBeta=True),
+                lambda d: d.update(G2CCommercePreviewModeEnabled='YES'),
+                lambda d: d.update(G2CChatReviewConsentEnabled='YES'),
+                lambda d: d.pop('NSPhotoLibraryAddUsageDescription'),
+            ):
+                bad = dict(info)
+                mutate(bad)
+                (app / 'Info.plist').write_bytes(plistlib.dumps(bad))
+                with self.assertRaises(build_app.ReleaseError):
+                    build_app.inspect_appstore_app(app, self.manifest)
+
+
+class R01ReleaseIntegrityTests(unittest.TestCase):
+    def setUp(self):
+        self.manifest = build_app.load_manifest()
+
+    def test_archive_reads_app_flags_from_target_sha_not_dirty_working_tree(self):
+        """R01: archive must ignore local working-tree app_flags.json and read from the checked-out target SHA."""
+        sha = 'a' * 40
+        sha_manifest = copy.deepcopy(self.manifest)
+        sha_manifest['release']['build'] = 205
+        sha_manifest['release']['previous'] = 204
+        sha_manifest['release']['on'] = [sha_manifest['flags'][0]['setting']]
+        sha_manifest_bytes = (json.dumps(sha_manifest, indent=2) + '\n').encode('utf-8')
+
+        dirty_manifest = copy.deepcopy(self.manifest)
+        dirty_manifest['release']['build'] = 999
+        dirty_manifest['release']['previous'] = 998
+        dirty_manifest['release']['on'] = [f['setting'] for f in dirty_manifest['flags']]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            work = tmp_path / 'work'
+            record = build_app.Record(tmp_path / 'record')
+            captured_cmds = []
+
+            def fake_out(*argv, cwd=None):
+                if argv[:2] == ('git', 'show'):
+                    self.assertEqual(argv[2], f'{sha}:{build_app.MANIFEST_REL}')
+                    return sha_manifest_bytes.decode('utf-8')
+                if argv[:2] == ('git', 'rev-parse'):
+                    return sha
+                if argv[:2] == ('git', 'status'):
+                    return ''
+                raise AssertionError(f'unexpected out call: {argv}')
+
+            def fake_run(cmd, **kwargs):
+                if cmd[:2] == ['git', 'fetch']:
+                    return subprocess.CompletedProcess(cmd, 0)
+                if cmd[:3] == ['git', 'worktree', 'add']:
+                    src = Path(cmd[5])
+                    manifest_dst = src / build_app.MANIFEST_REL
+                    manifest_dst.parent.mkdir(parents=True, exist_ok=True)
+                    manifest_dst.write_bytes(sha_manifest_bytes)
+                    return subprocess.CompletedProcess(cmd, 0)
+                if cmd[0] == 'xcodebuild':
+                    captured_cmds.append(cmd)
+                    return subprocess.CompletedProcess(cmd, 0)
+                raise AssertionError(f'unexpected run call: {cmd}')
+
+            with mock.patch.object(build_app, 'source_ci_passed', return_value={'sha': sha}), \
+                 mock.patch.object(build_app, 'out', side_effect=fake_out), \
+                 mock.patch.object(build_app.subprocess, 'run', side_effect=fake_run), \
+                 mock.patch.object(build_app, 'MANIFEST', tmp_path / 'dirty_app_flags.json'):
+                (tmp_path / 'dirty_app_flags.json').write_text(json.dumps(dirty_manifest), encoding='utf-8')
+                build_app.archive(sha, record, work, rehearsal=True)
+
+            state = record.load('state.json')
+            self.assertEqual(state['release']['build'], 205)
+            self.assertEqual(state['manifest_source'], f'{sha}:{build_app.MANIFEST_REL}')
+            self.assertEqual(len(state['manifest_sha256']), 64)
+            self.assertEqual(len(captured_cmds), 1)
+            self.assertIn('CURRENT_PROJECT_VERSION=205', captured_cmds[0])
+            self.assertNotIn('CURRENT_PROJECT_VERSION=999', captured_cmds[0])
+
+    def test_export_records_ipa_sha256_and_upload_rejects_tampered_ipa_or_archive(self):
+        """R01: export records IPA SHA-256; upload fails closed on export/disk/upload/archive SHA-256 drift."""
+        release = self.manifest['release']
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            work = tmp_path / 'work'
+            archive_path = work / 'Go2China.xcarchive'
+            app_bin = archive_path / 'Products/Applications/CJProbeApp.app/CJProbeApp'
+            app_bin.parent.mkdir(parents=True)
+            app_bin.write_bytes(b'original-app-binary')
+            record = build_app.Record(tmp_path / 'record')
+            record.save('state.json', {
+                'sha': 'b' * 40,
+                'work': str(work),
+                'archive': str(archive_path),
+                'rehearsal': False,
+                'release': release,
+                'flags': {},
+            })
+            initial_archive_sha = build_app.archive_app_digest(archive_path)
+            record.save('archive-verification.json', {'archive_app_sha256': initial_archive_sha})
+
+            ipa_bytes = b'PK\x03\x04fake-signed-ipa-payload'
+            expected_ipa_sha = build_app.hashlib.sha256(ipa_bytes).hexdigest()
+
+            def fake_export_run(cmd, **kwargs):
+                export_dir = Path(cmd[cmd.index('-exportPath') + 1])
+                export_dir.mkdir(parents=True, exist_ok=True)
+                (export_dir / 'Go2China.ipa').write_bytes(ipa_bytes)
+                return subprocess.CompletedProcess(cmd, 0)
+
+            with mock.patch.object(build_app.subprocess, 'run', side_effect=fake_export_run):
+                build_app.export('export', record)
+
+            export_res = record.load('export-result.json')
+            self.assertEqual(export_res['ipa_sha256'], expected_ipa_sha)
+            record.save('ipa-verification.json', {
+                'build': str(release['build']),
+                'ipa_sha256': expected_ipa_sha,
+            })
+
+            # 1. Tamper Export IPA on disk -> upload must refuse before invoking xcodebuild.
+            exported_ipa = work / 'Export/Go2China.ipa'
+            exported_ipa.write_bytes(b'tampered-ipa-bytes')
+            with mock.patch.object(build_app.subprocess, 'run') as run_mock:
+                with self.assertRaises(build_app.ReleaseError):
+                    build_app.export('upload', record)
+                run_mock.assert_not_called()
+
+            # Restore Export IPA, tamper archive binary -> upload must refuse before invoking xcodebuild.
+            exported_ipa.write_bytes(ipa_bytes)
+            app_bin.write_bytes(b'tampered-app-binary')
+            with mock.patch.object(build_app.subprocess, 'run') as run_mock:
+                with self.assertRaises(build_app.ReleaseError):
+                    build_app.export('upload', record)
+                run_mock.assert_not_called()
+
+            # Restore archive binary, simulate Upload producing mismatched .ipa -> must fail closed.
+            app_bin.write_bytes(b'original-app-binary')
+
+            def fake_mismatched_upload(cmd, **kwargs):
+                upload_dir = Path(cmd[cmd.index('-exportPath') + 1])
+                upload_dir.mkdir(parents=True, exist_ok=True)
+                (upload_dir / 'Go2China.ipa').write_bytes(b'different-uploaded-ipa')
+                return subprocess.CompletedProcess(cmd, 0)
+
+            with mock.patch.object(build_app.subprocess, 'run', side_effect=fake_mismatched_upload):
+                with self.assertRaises(build_app.ReleaseError):
+                    build_app.export('upload', record)
+            self.assertEqual(record.load('upload-result.json')['returncode'], 1)
+
+            # Clean retry with matching uploaded IPA succeeds and records verified SHA-256.
+            (record.path / 'upload-result.json').unlink()
+            for child in (work / 'Upload').iterdir():
+                child.unlink()
+            (work / 'Upload').rmdir()
+
+            def fake_matching_upload(cmd, **kwargs):
+                upload_dir = Path(cmd[cmd.index('-exportPath') + 1])
+                upload_dir.mkdir(parents=True, exist_ok=True)
+                (upload_dir / 'Go2China.ipa').write_bytes(ipa_bytes)
+                return subprocess.CompletedProcess(cmd, 0)
+
+            with mock.patch.object(build_app.subprocess, 'run', side_effect=fake_matching_upload):
+                build_app.export('upload', record)
+            upload_res = record.load('upload-result.json')
+            self.assertEqual(upload_res['returncode'], 0)
+            self.assertEqual(upload_res['ipa_sha256'], expected_ipa_sha)
+            self.assertEqual(upload_res['uploaded_ipa_sha256'], expected_ipa_sha)
 
 
 if __name__ == '__main__':

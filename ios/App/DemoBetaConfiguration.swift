@@ -6,9 +6,13 @@ private enum DemoCredentialJSONPolicy: StrictJSONPolicy {
     static let requiresObjectRoot = true
 }
 
-/// The signed Beta has one origin. Invite responses never choose an endpoint.
+/// Signed builds have one fixed origin. Responses never choose an endpoint.
 enum DemoBetaConfiguration {
+    #if G2C_APP_STORE_RELEASE
+    static let endpoint = URL(string: "https://api.go2china.space")!
+    #else
     static let endpoint = URL(string: "https://api-beta.go2china.space")!
+    #endif
     static let bundleID = "space.go2china.app"
     static let inviteVersion = "DEMO-invite-session.2"
     static let invitePath = "/v2/demo-invite-sessions"
@@ -289,7 +293,7 @@ struct DemoInviteSession: Codable, CustomStringConvertible, CustomDebugStringCon
     }
 }
 
-#if G2C_DEMO_BETA
+#if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
 extension DevelopmentBetaComposition {
     static func lio() -> Self {
         let endpoint = DemoBetaConfiguration.endpoint

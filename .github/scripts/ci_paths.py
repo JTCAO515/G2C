@@ -27,10 +27,12 @@ still runs (fail open). A C-quoted path is treated as unknown and also runs ever
 import re
 import sys
 
-DOCS = re.compile(r'^(docs/|HANDOFF\.md$)')
-IOS_OR_DOCS = re.compile(r'^(ios/|docs/|HANDOFF\.md$)')
+# R03: Never classify docs/privacy/ or docs/release/ as doc-only skip paths; edits to privacy policy,
+# consent copy, or App Store compliance/release docs must run compliance & SHA-256 parity gates + Swift tests.
+DOCS = re.compile(r'^(docs/(?!privacy/|release/)|HANDOFF\.md$)')
+IOS_OR_DOCS = re.compile(r'^(ios/|docs/(?!privacy/|release/)|HANDOFF\.md$)')
 WEB = re.compile(r'^(web/|scripts/test_web_[^/]+$)')
-WEB_OR_DOCS = re.compile(r'^(web/|scripts/test_web_[^/]+$|docs/|HANDOFF\.md$)')
+WEB_OR_DOCS = re.compile(r'^(web/|scripts/test_web_[^/]+$|docs/(?!privacy/|release/)|HANDOFF\.md$)')
 APP = re.compile(
     r'^(ios/|contracts/|digital-assets/|\.github/|tooling/release/|\.gitattributes$'
     r'|knowledge/(places/(picks|i18n|dev|candidates)|business)/'
@@ -39,7 +41,7 @@ APP = re.compile(
     r'|metro_lines_i18n\.[^/]+\.v1\.json|scene_packs/business\.json|lio_harness/data\.py)$'
     r'|backend/tests/fixtures/picks_pilot_test_vectors\.v1\.json$'
     r'|deploy/tests/fixtures/variflight-2850/'
-    r'|docs/(privacy/consent-screens\.md|design/redesign/assets\.md)$'
+    r'|docs/(privacy/|release/|design/redesign/assets\.md$)'
     r'|web/assets/sights/)'
 )
 

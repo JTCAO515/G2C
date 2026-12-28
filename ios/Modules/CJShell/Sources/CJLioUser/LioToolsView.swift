@@ -552,15 +552,17 @@ struct LioToolsView: View {
             heading(language.text("Travel essentials", "出行实用工具"))
                 .accessibilityIdentifier("lio.tools.essentials.title")
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: LioTheme.Spacing.xs), count: columnCount), spacing: LioTheme.Spacing.xs) {
-                essentialLink(
-                    title: language.text("eSIM", "上网卡"),
-                    subtitle: LioCommercePreviewModeFeature.isEnabled()
-                        ? language.text("Preview plans & setup", "演示套餐与安装预览")
-                        : language.text("Check & install guide", "兼容性自检与安装"),
-                    symbol: "esim",
-                    id: "lio.tools.essential.esim"
-                ) {
-                    LioESIMStoreView(language: language)
+                if LioAppStoreReleaseFeature.showsESIMToolkitEntry() {
+                    essentialLink(
+                        title: language.text("eSIM", "上网卡"),
+                        subtitle: LioCommercePreviewModeFeature.isEnabled()
+                            ? language.text("Preview plans & setup", "演示套餐与安装预览")
+                            : language.text("Check & install guide", "兼容性自检与安装"),
+                        symbol: "esim",
+                        id: "lio.tools.essential.esim"
+                    ) {
+                        LioESIMStoreView(language: language)
+                    }
                 }
                 essentialLink(
                     title: language.text("Payment check", "支付体检"),

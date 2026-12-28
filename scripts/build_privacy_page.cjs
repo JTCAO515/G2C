@@ -239,11 +239,12 @@ ${render(page.zh, "zh")}
         <div><strong>go2china.space</strong><span data-i18n="footTag">Your personal agent for China.</span></div>
       </div>
       <address>
-        <strong data-i18n="companyName">Guangzhou Chuangjing Technology Co., Ltd</strong>
-        <span data-i18n="companyAddress">Room 410, Tower A, R&amp;F Yingtai Plaza, No. 100 Huangpu Avenue, Tianhe District, Guangzhou, China</span>
-        <a href="mailto:hello@go2china.space">hello@go2china.space</a>
+        <strong data-i18n="companyName">Guangzhou Chuangjing Technology Co., Ltd.</strong>
+        <span data-i18n="companyAddress">Room 410A, Tower A, R&amp;F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China</span>
+        <a href="mailto:admin@go2china.space">admin@go2china.space</a>
+        <span>ICP Filing: <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2026210160号</a></span>
       </address>
-      <p class="copy">© 2026 <span data-i18n="companyName">Guangzhou Chuangjing Technology Co., Ltd</span> · <a href="credits.html" data-i18n="credits">Photo credits</a> · <a href="/privacy" data-i18n="privacyLink">Privacy policy</a></p>
+      <p class="copy">© 2026 <span data-i18n="companyName">Guangzhou Chuangjing Technology Co., Ltd.</span> · <a href="credits.html" data-i18n="credits">Photo credits</a> · <a href="/terms">Terms</a> · <a href="/privacy" data-i18n="privacyLink">Privacy policy</a></p>
     </div>
   </footer>
 

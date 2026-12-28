@@ -26,6 +26,8 @@ struct LioTaxiView: View {
     @State private var requests = LioTaxiRequestState()
     @State private var sheet: Sheet?
     @State private var driverPlace: LioTaxiPlace?
+    @State private var outsideMainlandNotice = false
+    @State private var activePreviewCity: LioMainlandPreviewCity?
     @AppStorage("lio.taxi.seen-guide.v1") private var seenGuide = false
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -71,6 +73,9 @@ struct LioTaxiView: View {
                     Text(message(LioTaxiFailure.signInRequired))
                         .foregroundStyle(LioTheme.inkSecondary)
                         .accessibilityIdentifier("lio.taxi.pickup.session-expired")
+                }
+                if outsideMainlandNotice || activePreviewCity != nil {
+                    mainlandPreviewBanner
                 }
                 if let recentNotice { Text(recentNotice).foregroundStyle(LioTheme.inkSecondary) }
                 estimateCard
@@ -118,7 +123,20 @@ struct LioTaxiView: View {
             do { result = .success(try await service.currentPickup()) }
             catch { result = .failure(error) }
             guard !Task.isCancelled else { return }
-            pickup.finish(read, result: result, candidates: tripPlaces)
+            if case .success(let located) = result,
+               !LioMainlandCoordinates.isLikelyInMainlandChina(located.coordinate) {
+                pickup.finish(read, result: .failure(LioTaxiFailure.outOfService), candidates: tripPlaces)
+                if pickup.place.map({ !LioMainlandCoordinates.isLikelyInMainlandChina($0.coordinate) }) == true {
+                    pickup.clearSelection()
+                }
+                outsideMainlandNotice = true
+            } else {
+                if case .success = result {
+                    outsideMainlandNotice = false
+                    activePreviewCity = nil
+                }
+                pickup.finish(read, result: result, candidates: tripPlaces)
+            }
             if pickup.needsNewDestination {
                 destination = nil
                 driverPlace = nil
@@ -177,6 +195,8 @@ struct LioTaxiView: View {
                             record(place.independent)
                         } else {
                             retireRouteRequest()
+                            outsideMainlandNotice = false
+                            activePreviewCity = nil
                             pickup.choose(place)
                         }
                         sheet = nil
@@ -491,6 +511,51 @@ struct LioTaxiView: View {
         }
     }
 
+    private var mainlandPreviewBanner: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            if let city = activePreviewCity {
+                Text(language.text(
+                    "Preview mode: \(city.title(language)). Switch cities or pick any address in China.",
+                    "体验模式：\(city.title(language))。可切换城市或手动选择中国大陆地点。"))
+                    .font(.subheadline)
+                    .foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.taxi.preview.active")
+            } else {
+                Text(language.text(
+                    "DiDi rides cover mainland China. Switch to Beijing or Shanghai below to try fare estimates and the driver card.",
+                    "滴滴打车覆盖中国大陆。点击下方一键切换北京或上海体验模式，即可查看车费预估和司机出示卡。"))
+                    .font(.subheadline)
+                    .foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.taxi.outside-mainland")
+            }
+            HStack(spacing: 8) {
+                ForEach(LioMainlandPreviewCity.allCases) { city in
+                    Button(city.buttonTitle(language)) {
+                        applyPreviewCity(city)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(LioTheme.vermilion)
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("lio.taxi.preview.\(city.rawValue)")
+                }
+            }
+        }
+        .padding(LioTheme.Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+    }
+
+    private func applyPreviewCity(_ city: LioMainlandPreviewCity) {
+        retireRouteRequest()
+        pickup.choose(city.pickupPlace)
+        pickup.chooseDestination()
+        destination = city.sampleDestination
+        activePreviewCity = city
+        outsideMainlandNotice = false
+    }
+
     private func useCurrentLocation() {
         guard scenePhase != .background,
               pickup.begin(consent: locationConsent, isCurrent: sessionIsCurrent) else { return }
@@ -542,6 +607,9 @@ struct LioTaxiView: View {
             return
         } catch {
             guard isCurrent(operation) else { return }
+            if (error as? LioTaxiFailure) == .outOfService {
+                outsideMainlandNotice = true
+            }
             failure = RequestFailure(action: operation.action, message: message(error), kind: .init(failure: error))
         }
         requests.retire()

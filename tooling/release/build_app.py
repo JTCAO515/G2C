@@ -35,6 +35,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
+MANIFEST_REL = 'tooling/release/app_flags.json'
 MANIFEST = Path(__file__).resolve().with_name('app_flags.json')
 NOTES = 'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioBuildUpdates.v1.json'
 REPO = 'JTCAO515/G2C'
@@ -42,6 +43,19 @@ TEAM = 'NLD68762GG'
 BUNDLE_ID = 'space.go2china.app'
 WIDGET_BUNDLE_ID = 'space.go2china.app.widgets'
 BETA_API = b'https://api-beta.go2china.space'
+APPSTORE_API = b'https://api.go2china.space'
+APPSTORE_FORBIDDEN_FLAGS = frozenset({
+    'G2C_COMMERCE_PREVIEW_MODE_ENABLED',
+    'G2C_CHAT_REVIEW_CONSENT_ENABLED',
+    'G2C_COMMERCE_ESIM_ENABLED',
+})
+REQUIRED_USAGE_KEYS = (
+    'NSMicrophoneUsageDescription',
+    'NSCameraUsageDescription',
+    'NSLocationWhenInUseUsageDescription',
+    'NSPhotoLibraryUsageDescription',
+    'NSPhotoLibraryAddUsageDescription',
+)
 # RS-1 (#2161): Info.plist's UILaunchScreen reads its image from this build setting. A build that turns
 # the launch flag on also names the seal, so the system launch screen and the first SwiftUI frame match.
 LAUNCH_FLAG, LAUNCH_SETTING, LAUNCH_IMAGE = 'G2C_RD_LAUNCH_ENABLED', 'G2C_RD_LAUNCH_IMAGE', 'LaunchSeal'
@@ -56,8 +70,36 @@ def require(condition, message):
         raise ReleaseError(message)
 
 
-def load_manifest(path=MANIFEST):
-    manifest = json.loads(Path(path).read_text(encoding='utf-8'))
+def file_sha256(path):
+    """Stream-compute lowercase hex SHA-256 of a file."""
+    digest = hashlib.sha256()
+    with Path(path).open('rb') as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def single_ipa(directory):
+    """Return the unique .ipa inside directory, failing closed on 0 or >1 matches."""
+    ipas = sorted(Path(directory).glob('*.ipa'))
+    require(len(ipas) == 1, f'expected exactly one .ipa in {directory}, found {len(ipas)}')
+    return ipas[0]
+
+
+def archive_app_digest(archive_path):
+    """Deterministic SHA-256 over the archived .app bundle contents to detect archive tampering."""
+    apps_dir = Path(archive_path) / 'Products/Applications'
+    require(apps_dir.is_dir(), f'archived Applications directory missing: {apps_dir}')
+    files = sorted(p for p in apps_dir.rglob('*') if p.is_file())
+    require(files, f'no files found inside archived app under {apps_dir}')
+    digest = hashlib.sha256()
+    for path in files:
+        rel = path.relative_to(apps_dir).as_posix().encode('utf-8')
+        digest.update(rel + b'\0' + file_sha256(path).encode('ascii') + b'\n')
+    return digest.hexdigest()
+
+
+def validate_manifest(manifest):
     flags = manifest['flags']
     settings = [f['setting'] for f in flags]
     keys = [f['plist'] for f in flags]
@@ -69,7 +111,91 @@ def load_manifest(path=MANIFEST):
     require(len(set(on)) == len(on) and set(on) <= set(settings), 'release.on names flags that are not listed')
     require(isinstance(release['build'], int) and isinstance(release['previous'], int)
             and release['previous'] < release['build'], 'release.previous must be below release.build')
+    if 'appstore' in manifest:
+        appstore = manifest['appstore']
+        appstore_on = appstore['on']
+        require(len(set(appstore_on)) == len(appstore_on) and set(appstore_on) <= set(settings),
+                'appstore.on names flags that are not listed')
+        forbidden_present = sorted(set(appstore_on) & APPSTORE_FORBIDDEN_FLAGS)
+        require(not forbidden_present,
+                f'appstore.on contains forbidden App Store flags: {forbidden_present}')
+        require(appstore.get('marketing_version') == '1.0.0',
+                f"appstore.marketing_version must be '1.0.0', got {appstore.get('marketing_version')!r}")
+        require(appstore.get('storefront_policy') == 'overseas_excluding_mainland_china',
+                'appstore.storefront_policy must be overseas_excluding_mainland_china')
+        require('CHN' in (appstore.get('excluded_storefronts') or []),
+                'appstore.excluded_storefronts must exclude CHN (Mainland China)')
     return manifest
+
+
+def load_manifest(path=MANIFEST):
+    return validate_manifest(json.loads(Path(path).read_text(encoding='utf-8')))
+
+
+def load_manifest_from_sha(sha, cwd=ROOT):
+    """Load and validate app_flags.json directly from the target commit SHA (never dirty working tree)."""
+    require(re.fullmatch(r'[0-9a-f]{40}', sha), 'give the full 40-character source SHA')
+    try:
+        raw = out('git', 'show', f'{sha}:{MANIFEST_REL}', cwd=cwd)
+    except subprocess.CalledProcessError as exc:
+        raise ReleaseError(f'failed to read {MANIFEST_REL} from commit {sha}: {exc}') from exc
+    return validate_manifest(json.loads(raw))
+
+
+def appstore_expected_flags(manifest):
+    """Info.plist key -> expected value for App Store v1.0 release."""
+    on = set(manifest['appstore']['on'])
+    return {f['plist']: 'YES' if f['setting'] in on else '' for f in manifest['flags']}
+
+
+def appstore_flag_build_settings(manifest):
+    """xcodebuild arguments for every flag in the App Store v1.0 release."""
+    on = set(manifest['appstore']['on'])
+    return [f"{f['setting']}={'YES' if f['setting'] in on else 'NO'}" for f in manifest['flags']]
+
+
+def appstore_archive_command(manifest, archive, derived, packages):
+    appstore = manifest['appstore']
+    return ['xcodebuild', 'archive', '-project', 'ios/CJProbeApp.xcodeproj', '-scheme', 'G2CAppStore',
+            '-configuration', 'AppStore', '-destination', 'generic/platform=iOS', '-derivedDataPath', str(derived),
+            '-clonedSourcePackagesDirPath', str(packages), '-onlyUsePackageVersionsFromResolvedFile',
+            '-archivePath', str(archive), f"CURRENT_PROJECT_VERSION={appstore['build']}",
+            f"MARKETING_VERSION={appstore['marketing_version']}", f'DEVELOPMENT_TEAM={TEAM}',
+            'CODE_SIGN_STYLE=Automatic', 'CODE_SIGN_IDENTITY=Apple Development',
+            *appstore_flag_build_settings(manifest),
+            f"{LAUNCH_SETTING}={LAUNCH_IMAGE if LAUNCH_FLAG in appstore['on'] else ''}"]
+
+
+def inspect_appstore_app(app, manifest):
+    """Fail-closed checks for a built G2CAppStore v1.0 .app bundle."""
+    info = plistlib.loads((app / 'Info.plist').read_bytes())
+    expected = appstore_expected_flags(manifest)
+    result = {
+        'bundle_id': info.get('CFBundleIdentifier'),
+        'version': info.get('CFBundleShortVersionString'),
+        'build': info.get('CFBundleVersion'),
+        'display_name': info.get('CFBundleDisplayName'),
+        'app_store_release': info.get('G2CAppStoreRelease'),
+        'demo_beta': info.get('G2CDemoBeta'),
+        'storefront_policy': info.get('G2CStorefrontPolicy'),
+        'device_family': check_device_family(info),
+        'flags': check_flags(info, expected),
+        'usage_descriptions': {k: bool(info.get(k)) for k in REQUIRED_USAGE_KEYS},
+    }
+    require(result['app_store_release'] is True, 'G2CAppStoreRelease is not true')
+    require(result['demo_beta'] is False, 'G2CDemoBeta must be false in AppStore release')
+    require(result['version'] == manifest['appstore']['marketing_version'],
+            f"version is {result['version']}, not {manifest['appstore']['marketing_version']}")
+    require(result['display_name'] == 'Go2China', f"display name is {result['display_name']}")
+    require(result['storefront_policy'] == 'overseas_excluding_mainland_china',
+            f"storefront policy is {result['storefront_policy']!r}")
+    require(all(result['usage_descriptions'].values()),
+            f"missing usage descriptions: {result['usage_descriptions']}")
+    plist_raw = (app / 'Info.plist').read_bytes()
+    require(BETA_API not in plist_raw, 'AppStore Info.plist must not reference Beta API host')
+    exe = (app / info['CFBundleExecutable']).read_bytes()
+    require(APPSTORE_API in exe, 'AppStore executable must carry production API host')
+    return info, result
 
 
 def expected_flags(manifest, all_flags=False):
@@ -154,21 +280,34 @@ def source_ci_passed(sha):
 
 
 def archive(sha, record, work, rehearsal):
-    manifest = load_manifest()
     require(re.fullmatch(r'[0-9a-f]{40}', sha), 'give the full 40-character source SHA')
     require(not (record.path / 'state.json').exists(), 'this record directory already holds a build')
     record.save('source-ci-pass.json', source_ci_passed(sha))
-    source, archive_path = work / 'source', work / f"Go2China{manifest['release']['build']}.xcarchive"
+    subprocess.run(['git', 'fetch', '-q', 'origin'], cwd=ROOT, check=True)
+    # R01: ALWAYS read app_flags.json from the target commit SHA (and verified checkout), never the
+    # operator's potentially dirty or drifted working-tree copy.
+    sha_manifest = load_manifest_from_sha(sha, cwd=ROOT)
+    if work is None:
+        work = (Path(tempfile.gettempdir()) / f"g2c-app-build{sha_manifest['release']['build']}").resolve()
+    else:
+        work = Path(work).resolve()
+    source = work / 'source'
+    archive_path = work / f"Go2China{sha_manifest['release']['build']}.xcarchive"
     require(not archive_path.exists(), f'{archive_path} already exists')
     work.mkdir(parents=True, exist_ok=True)
-    subprocess.run(['git', 'fetch', '-q', 'origin'], cwd=ROOT, check=True)
     if not source.exists():
         subprocess.run(['git', 'worktree', 'add', '-q', '--detach', str(source), sha], cwd=ROOT, check=True)
     require(out('git', 'rev-parse', 'HEAD', cwd=source) == sha, f'{source} is not at {sha}')
     require(not out('git', 'status', '--porcelain', cwd=source), f'{source} has local changes')
+    checked_out_manifest_path = source / MANIFEST_REL
+    require(checked_out_manifest_path.is_file(), f'{MANIFEST_REL} is missing from checkout at {sha}')
+    manifest = load_manifest(checked_out_manifest_path)
+    require(manifest == sha_manifest, f'checked-out {MANIFEST_REL} at {sha} differs from git object {sha}:{MANIFEST_REL}')
+    manifest_sha256 = file_sha256(checked_out_manifest_path)
     cmd = archive_command(manifest, archive_path, work / 'Derived', work / 'SourcePackages')
     state = {'sha': sha, 'work': str(work), 'archive': str(archive_path), 'rehearsal': rehearsal,
-             'release': manifest['release'], 'flags': expected_flags(manifest), 'launch_image': launch_image(manifest)}
+             'release': manifest['release'], 'flags': expected_flags(manifest), 'launch_image': launch_image(manifest),
+             'manifest_source': f'{sha}:{MANIFEST_REL}', 'manifest_sha256': manifest_sha256}
     record.save('archive-command.json', cmd)
     record.save('state.json', state)
     with (record.path / 'archive.log').open('w') as log:
@@ -266,7 +405,13 @@ def verify(kind, record):
     if kind == 'archive':
         app = next((Path(state['archive']) / 'Products/Applications').glob('*.app'))
     else:
-        ipa = next((work / 'Export').glob('*.ipa'))
+        ipa = single_ipa(work / 'Export')
+        actual_ipa_sha256 = file_sha256(ipa)
+        if (record.path / 'export-result.json').exists():
+            export_res = record.load('export-result.json')
+            expected_export_sha = export_res.get('ipa_sha256')
+            require(expected_export_sha == actual_ipa_sha256,
+                    f'Export IPA SHA-256 drifted since export: {actual_ipa_sha256} != {expected_export_sha}')
         with zipfile.ZipFile(ipa) as z:
             require(not [n for n in z.namelist() if n.startswith('__MACOSX/') or '/._' in n], 'stray files in IPA')
         extract = work / 'ipa-verify'
@@ -290,7 +435,9 @@ def verify(kind, record):
               'nonexempt_encryption': info.get('ITSAppUsesNonExemptEncryption'),
               'mic_usage': bool(info.get('NSMicrophoneUsageDescription')),
               'camera_usage': bool(info.get('NSCameraUsageDescription')),
-              'location_usage': bool(info.get('NSLocationWhenInUseUsageDescription'))})
+              'location_usage': bool(info.get('NSLocationWhenInUseUsageDescription')),
+              'photo_usage': bool(info.get('NSPhotoLibraryUsageDescription')),
+              'photo_add_usage': bool(info.get('NSPhotoLibraryAddUsageDescription'))})
     require(r['bundle_id'] == BUNDLE_ID and r['version'] == release['marketing_version']
             and r['build'] == str(release['build']), f"identity is {r['bundle_id']} {r['version']} ({r['build']})")
     r['extensions'] = inspect_embedded_extensions(
@@ -319,7 +466,8 @@ def verify(kind, record):
         ext['team'] = ext_ent['com.apple.developer.team-identifier']
     require(r['team'] == TEAM and r['minimum_os'] == '17.0', f"team {r['team']}, minimum iOS {r['minimum_os']}")
     require(r['amap_linkage'] == 0 and r['amap_symbols'] == 0 and r['mapkit_linked'], 'map linkage changed')
-    require(r['nonexempt_encryption'] is False and r['mic_usage'] and r['camera_usage'] and r['location_usage'],
+    require(r['nonexempt_encryption'] is False and r['mic_usage'] and r['camera_usage']
+            and r['location_usage'] and r['photo_usage'] and r['photo_add_usage'],
             'export compliance or a usage description is missing')
     notes = list(app.rglob(Path(NOTES).name))
     require(len(notes) == 1, f'expected one {Path(NOTES).name} in the App, found {len(notes)}')
@@ -332,6 +480,8 @@ def verify(kind, record):
         if not state['rehearsal']:
             raise
         r['release_notes'] = f'REHEARSAL, not enforced: {error}'
+    if kind == 'archive':
+        r['archive_app_sha256'] = archive_app_digest(Path(state['archive']))
     if kind == 'ipa':
         sig = subprocess.run(['codesign', '-dvv', str(app)], capture_output=True, text=True, check=True)
         require('Authority=Apple Distribution:' in sig.stderr, 'the IPA is not signed for distribution')
@@ -339,19 +489,53 @@ def verify(kind, record):
         require(r['get_task_allow'] is False, 'get-task-allow is set')
         r['internal_only'] = plistlib.loads((work / 'Export/ExportOptions.plist').read_bytes())['testFlightInternalTestingOnly']
         require(r['internal_only'] is True, 'the export is not limited to internal testing')
-        r['ipa_sha256'] = hashlib.sha256(ipa.read_bytes()).hexdigest()
+        r['ipa_path'] = str(ipa)
+        r['ipa_sha256'] = actual_ipa_sha256
     r['rehearsal'] = state['rehearsal']
     record.save(f'{kind}-verification.json', r)
     print(json.dumps(r, indent=2, ensure_ascii=False))
 
 
+def _verify_archive_digest_if_recorded(state, record):
+    if (record.path / 'archive-verification.json').exists():
+        archive_verified = record.load('archive-verification.json')
+        expected_archive_sha = archive_verified.get('archive_app_sha256')
+        if expected_archive_sha:
+            actual_archive_sha = archive_app_digest(Path(state['archive']))
+            require(actual_archive_sha == expected_archive_sha,
+                    f'archive contents changed since verify-archive: {actual_archive_sha} != {expected_archive_sha}')
+            return actual_archive_sha
+    return None
+
+
+def verify_ipa_sha256_consistency(state, record):
+    """Fail-closed SHA-256 consistency check across export-result.json, ipa-verification.json, and disk IPA."""
+    work = Path(state['work'])
+    verified = record.load('ipa-verification.json')
+    require(verified.get('build') == str(state['release']['build']), 'verify-ipa first')
+    verified_sha = verified.get('ipa_sha256')
+    require(isinstance(verified_sha, str) and re.fullmatch(r'[0-9a-f]{64}', verified_sha),
+            'ipa-verification.json missing valid 64-hex ipa_sha256')
+    export_res = record.load('export-result.json')
+    export_sha = export_res.get('ipa_sha256')
+    require(export_sha == verified_sha,
+            f'export-result.json ipa_sha256 ({export_sha}) != ipa-verification.json ({verified_sha})')
+    exported_ipa = single_ipa(work / 'Export')
+    actual_sha = file_sha256(exported_ipa)
+    require(actual_sha == verified_sha,
+            f'exported IPA SHA-256 mismatch on disk: {actual_sha} != {verified_sha}')
+    return exported_ipa, verified_sha
+
+
 def export(destination, record):
     state = record.load('state.json')
     work = Path(state['work'])
+    verified_sha = None
+    exported_ipa = None
+    archive_sha = _verify_archive_digest_if_recorded(state, record)
     if destination == 'upload':
         require(not state['rehearsal'], 'a rehearsal build is never uploaded')
-        verified = record.load('ipa-verification.json')
-        require(verified['build'] == str(state['release']['build']), 'verify-ipa first')
+        exported_ipa, verified_sha = verify_ipa_sha256_consistency(state, record)
     options = record.path / f'{destination}-options.plist'
     options.write_bytes(plistlib.dumps(export_options(destination)))
     target = work / ('Export' if destination == 'export' else 'Upload')
@@ -362,7 +546,35 @@ def export(destination, record):
            '-exportOptionsPlist', str(options), '-allowProvisioningUpdates']
     with (record.path / f'{destination}.log').open('w') as log:
         r = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, timeout=3600)
-    record.save(result.name, {'returncode': r.returncode, 'build': state['release']['build']})
+    payload = {'returncode': r.returncode, 'build': state['release']['build']}
+    if archive_sha:
+        payload['archive_app_sha256'] = archive_sha
+    if r.returncode == 0 and destination == 'export':
+        exported = single_ipa(target)
+        payload['ipa'] = str(exported)
+        payload['ipa_sha256'] = file_sha256(exported)
+    elif r.returncode == 0 and destination == 'upload':
+        # Re-verify the exported IPA did not change during upload, and if Xcode wrote an .ipa in Upload/,
+        # enforce exact SHA-256 equality with the verified IPA.
+        post_export_sha = file_sha256(exported_ipa)
+        if post_export_sha != verified_sha:
+            payload['returncode'] = 1
+            payload['error'] = f'exported IPA SHA-256 drifted during upload: {post_export_sha} != {verified_sha}'
+            record.save(result.name, payload)
+            raise ReleaseError(payload['error'])
+        uploaded_ipas = sorted(target.glob('*.ipa')) if target.is_dir() else []
+        if uploaded_ipas:
+            require(len(uploaded_ipas) == 1, f'expected at most one .ipa in {target}, found {len(uploaded_ipas)}')
+            uploaded_sha = file_sha256(uploaded_ipas[0])
+            if uploaded_sha != verified_sha:
+                payload['returncode'] = 1
+                payload['error'] = f'uploaded IPA SHA-256 mismatch: {uploaded_sha} != {verified_sha}'
+                record.save(result.name, payload)
+                raise ReleaseError(payload['error'])
+            payload['uploaded_ipa_sha256'] = uploaded_sha
+        payload['ipa'] = str(exported_ipa)
+        payload['ipa_sha256'] = verified_sha
+    record.save(result.name, payload)
     require(r.returncode == 0, f'{destination} failed, see {destination}.log')
     print(f"{destination.upper()} SUCCEEDED for build {state['release']['build']}")
 
@@ -408,9 +620,8 @@ def main(argv=None):
         record = Record(args.record_dir)
         if args.step == 'archive':
             require(args.target, 'give the source SHA')
-            build = load_manifest()['release']['build']
-            work = Path(args.work_dir) if args.work_dir else Path(tempfile.gettempdir()) / f'g2c-app-build{build}'
-            archive(args.target, record, work.resolve(), args.rehearsal)
+            work = Path(args.work_dir).resolve() if args.work_dir else None
+            archive(args.target, record, work, args.rehearsal)
         elif args.step in ('verify-archive', 'verify-ipa'):
             verify(args.step.split('-')[1], record)
         else:

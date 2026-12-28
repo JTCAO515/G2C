@@ -20,7 +20,7 @@ import pytest
 
 from cj_api.translation import (
     DashScopeTranslation, IMAGE_LAYOUT_ROUTE, IMAGE_LAYOUT_VERSION, ROUTE, TTS_RESULT_HOST, TTS_ROUTE, TTS_VERSION,
-    TranslationError, TranslationRelay, VERSION,
+    TranslationError, TranslationRelay, VERSION, embed_wav_aigc_metadata, read_wav_info_metadata,
 )
 from cj_auth.interfaces import AdmissionDecision, AdmissionReason, AdmissionStatus, TrustedPrincipal
 from cj_usage.authorization_budget import (
@@ -349,7 +349,9 @@ def test_tts_uses_private_worker_audio_and_original_receipt_once(budget, enabled
                 reply = client.post(TTS_ROUTE, json=body)
                 if enabled:
                     assert reply.status_code == 200
-                    assert reply.headers['content-type'] == 'audio/wav' and reply.content == audio
+                    assert reply.headers['content-type'] == 'audio/wav'
+                    assert reply.content == embed_wav_aigc_metadata(audio, content_id=body['request_id'])
+                    assert '"ContentProducer":"Go2China"' in read_wav_info_metadata(reply.content)['ICMT']
                     assert client.post(TTS_ROUTE, json=body).status_code == 409
                 else:
                     assert reply.json() == {'version': TTS_VERSION, 'error': 'not_enabled'}
@@ -372,7 +374,9 @@ def test_tts_official_http_envelope_retains_original_settlement(interface, statu
     reply = client.post(TTS_ROUTE, json=body, headers=auth)
     assert reply.status_code == status
     if status == 200:
-        assert reply.headers['Content-Type'] == 'audio/wav' and reply.content == b64decode(_wav())
+        assert reply.headers['Content-Type'] == 'audio/wav'
+        assert reply.content == embed_wav_aigc_metadata(b64decode(_wav()), content_id=body['request_id'])
+        assert '"Label":"1"' in read_wav_info_metadata(reply.content)['AIGC']
     assert client.post(TTS_ROUTE, json=body, headers=auth).status_code == 409
     assert calls == [TTS_MODEL, *assets]
     row, = ledger.inspect()
@@ -405,7 +409,9 @@ def test_tts_repairs_observed_supplier_placeholder_only_when_complete_pcm(interf
     response = client.post(TTS_ROUTE, json=body, headers={'Authorization': 'Bearer internal-fixture'})
     assert response.status_code == expected
     if expected == 200:
-        assert response.content == b64decode(_wav(rate=24_000, frames=36_480))
+        assert response.content == embed_wav_aigc_metadata(
+            b64decode(_wav(rate=24_000, frames=36_480)), content_id=body['request_id']
+        )
     assert calls == [TTS_MODEL, 'download']
     assert [row['state'] for row in ledger.inspect()] == ['RECEIVED']
 
@@ -495,7 +501,11 @@ def test_tts_download_connects_to_beijing_asset_over_tls_without_api_key():
 
     provider = DashScopeTranslation('fixture-api-key', connection=Connection)
     deadline = time.monotonic() + 15
-    assert provider.fetch_audio('http://' + TTS_RESULT_HOST + '/one.wav?signature=fake', deadline) == data
+    fetched = provider.fetch_audio('http://' + TTS_RESULT_HOST + '/one.wav?signature=fake', deadline)
+    assert fetched == embed_wav_aigc_metadata(data)
+    info = read_wav_info_metadata(fetched)
+    assert '"ContentProducer":"Go2China"' in info['ICMT']
+    assert 'EU-AI-ACT-ART50-2' in info['AIGC']
     with pytest.raises(TranslationError, match='provider_unavailable'):
         provider.fetch_audio('https://other.invalid/one.wav?signature=fake', deadline)
     assert calls == [TTS_RESULT_HOST]

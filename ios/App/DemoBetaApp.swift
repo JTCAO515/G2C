@@ -1,4 +1,4 @@
-#if G2C_DEMO_BETA && os(iOS)
+#if (G2C_DEMO_BETA || G2C_APP_STORE_RELEASE) && os(iOS)
 import SwiftUI
 import CJShell
 import CJLioUser
@@ -82,7 +82,9 @@ struct DemoBetaRootView: View {
                             general: { LioMenuSettings(shell: shell, part: .general) },
                             about: {
                                 LioMenuSettings(shell: shell, part: .about)
+                                #if !G2C_APP_STORE_RELEASE
                                 LioBetaContentRow(language: shell.language.lio)
+                                #endif
                             })
                 .lioCanvasSession(root: trip.messages.lioMessageDirectory, home: trip.messages.lioTripHomeStore,
                                   plans: trip.messages.lioSavedPlans, isCurrent: {
@@ -186,6 +188,7 @@ struct DemoBetaRootView: View {
             // Back online and checked, refused, or signed out: the offline view closes.
             if gone { showsOffline = false }
         }
+        #if !G2C_APP_STORE_RELEASE
         .lioBetaContent(contentUpdates)
         .task(id: phase) {
             guard phase == .active, Bundle.main.bundleIdentifier == DemoBetaConfiguration.bundleID,
@@ -195,6 +198,7 @@ struct DemoBetaRootView: View {
             }
             await contentUpdates?.check()
         }
+        #endif
         .lioScenePrivacy()
         // SPEC §9: splash E plays only when the process opens on the sign-in page; after any other first screen a
         // later sign-out lands there without it.
@@ -495,6 +499,21 @@ private struct DemoInviteView: View {
     }
 
     private var notice: String? {
+        #if G2C_APP_STORE_RELEASE
+        switch accounts.state {
+        case .checking: language.text("Signing you in…", "正在登录…")
+        case .expired: language.text("Your sign-in expired. Please sign in again.", "登录已过期，请重新登录。")
+        case .rejected: language.text("We couldn’t sign you in. Please try again or email admin@go2china.space.", "暂时无法登录，请重试或发邮件至 admin@go2china.space。")
+        case .networkUnknown: language.text("We couldn’t sign you in. Check your connection and try again.", "暂时无法登录，请检查网络后重试。")
+        case .responseUnavailable: language.text("Sign-in could not be completed. Please try again or email admin@go2china.space.", "登录暂未完成，请重试或发邮件至 admin@go2china.space。")
+        case .storageUnavailable where accounts.savedSignInUnreadable:
+            language.text("Your saved sign-in couldn’t be opened on this phone. Please sign in again.", "这台手机上保存的登录打不开了，请重新登录。")
+        case .storageUnavailable: language.text("Sign-in is temporarily unavailable.", "暂时无法登录。")
+        case .signedOut where triedRestore:
+            language.text("Please sign in to continue.", "请先登录以继续。")
+        case .paused, .signedOut, .signedIn: nil
+        }
+        #else
         switch accounts.state {
         case .checking: language.text("Signing you in…", "正在登录…")
         case .expired: language.text("Your sign-in expired. Use an invitation code to sign in again.", "登录已过期，请使用邀请码重新登录。")
@@ -508,6 +527,7 @@ private struct DemoInviteView: View {
             language.text("Enter an invitation code to sign in.", "请输入邀请码登录。")
         case .paused, .signedOut, .signedIn: nil
         }
+        #endif
     }
 }
 #if DEBUG

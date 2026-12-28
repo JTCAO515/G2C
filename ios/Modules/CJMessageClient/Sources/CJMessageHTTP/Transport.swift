@@ -46,6 +46,9 @@ public struct MessageEndpoint: Sendable {
         allowsDemoBetaActivation = Self.isDemoBetaEndpoint(url,
             bundleIdentifier: Bundle.main.bundleIdentifier,
             signedMarker: Bundle.main.object(forInfoDictionaryKey: "G2CDemoBeta") as? Bool == true)
+            || Self.isAppStoreEndpoint(url,
+                bundleIdentifier: Bundle.main.bundleIdentifier,
+                appStoreMarker: Bundle.main.object(forInfoDictionaryKey: "G2CAppStoreRelease") as? Bool == true)
         #else
         allowsDemoBetaActivation = false
         #endif
@@ -56,6 +59,12 @@ public struct MessageEndpoint: Sendable {
     static func isDemoBetaEndpoint(_ url: URL, bundleIdentifier: String?, signedMarker: Bool) -> Bool {
         signedMarker && bundleIdentifier == "space.go2china.app"
             && url.absoluteString == "https://api-beta.go2china.space"
+    }
+
+    // Admit the production App Store origin only from a signed App Store bundle.
+    static func isAppStoreEndpoint(_ url: URL, bundleIdentifier: String?, appStoreMarker: Bool) -> Bool {
+        appStoreMarker && bundleIdentifier == "space.go2china.app"
+            && url.absoluteString == "https://api.go2china.space"
     }
 
     /// M4 local test traffic is limited to one explicitly supplied private IPv4

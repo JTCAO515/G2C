@@ -19,6 +19,7 @@ from cj_strict_json import reject_duplicates
 from cj_usage.nearby_budget import OPERATIONS, NearbyDuplicate, NearbyLimit
 
 from .plugin_tools import PluginError
+from .taxi_geography import gcj_to_wgs, in_mainland
 from .taxi_tools import WireModel
 
 
@@ -43,6 +44,69 @@ CACHE_CAPACITY = 32
 _LOGGER = logging.getLogger(__name__)
 # #1833 (coordinator 2026-11-26 under JT pre-authorization): Nearby never needs more than ~100 m.
 COARSE_DECIMALS = 3
+OUTSIDE_MAINLAND_CODE = 'outside_mainland'
+OUTSIDE_MAINLAND_SUGGESTED_CITIES = (
+    {
+        'id': 'beijing',
+        'name_en': 'Beijing · Wangfujing',
+        'name_zh': '北京 · 王府井',
+        'address_zh': '北京市东城区王府井大街',
+        'lat': 39.9142,
+        'lng': 116.4109,
+        'coordinate_system': 'GCJ-02',
+    },
+    {
+        'id': 'shanghai',
+        'name_en': 'Shanghai · The Bund',
+        'name_zh': '上海 · 外滩',
+        'address_zh': '上海市黄浦区中山东一路',
+        'lat': 31.2397,
+        'lng': 121.4906,
+        'coordinate_system': 'GCJ-02',
+    },
+)
+
+
+def _in_mainland_position(center: Position) -> bool:
+    """Return True only when the requested center falls inside mainland China."""
+    if not 72 < center.lng < 136 or not 17 < center.lat < 55:
+        return False
+    wgs_lng, wgs_lat = (
+        (center.lng, center.lat)
+        if center.coordinate_system == 'WGS-84'
+        else gcj_to_wgs(center.lng, center.lat)
+    )
+    return in_mainland(wgs_lng, wgs_lat)
+
+
+def _outside_mainland_search_reply(version: str) -> dict:
+    return {
+        'version': version,
+        'source': 'Gaode',
+        'status': OUTSIDE_MAINLAND_CODE,
+        'error': OUTSIDE_MAINLAND_CODE,
+        'items': [],
+        'message': (
+            'Nearby places cover mainland China. '
+            'Switch to a sample city (Beijing or Shanghai) to preview.'
+        ),
+        'suggested_cities': [dict(city) for city in OUTSIDE_MAINLAND_SUGGESTED_CITIES],
+    }
+
+
+def _outside_mainland_reverse_reply() -> dict:
+    return {
+        'version': VERSION,
+        'source': 'Gaode',
+        'status': OUTSIDE_MAINLAND_CODE,
+        'error': OUTSIDE_MAINLAND_CODE,
+        'address_zh': None,
+        'message': (
+            'Address lookup covers mainland China. '
+            'Switch to a sample city (Beijing or Shanghai) to preview.'
+        ),
+        'suggested_cities': [dict(city) for city in OUTSIDE_MAINLAND_SUGGESTED_CITIES],
+    }
 
 
 class Position(WireModel):
@@ -222,6 +286,8 @@ class NearbyService:
 
     def search(self, scope, request, authorize):
         authorize()
+        if not _in_mainland_position(request.center):
+            return _outside_mainland_search_reply(request.version)
         coords = _coarse(request.center.lng, request.center.lat)
         if len(request.categories) == 1 and request.categories[0] in KEYWORD_CATEGORIES:
             what = dict(keywords=KEYWORD_CATEGORIES[request.categories[0]])
@@ -274,6 +340,9 @@ class NearbyService:
         return result
 
     def reverse(self, scope, request, authorize):
+        authorize()
+        if not _in_mainland_position(request.center):
+            return _outside_mainland_reverse_reply()
         coords = _coarse(request.center.lng, request.center.lat)
         try:
             location = self._point(scope, request, coords, authorize)

@@ -77,6 +77,19 @@ struct LioLocalAddressView: View {
                 if outcome == .consentNeeded {
                     LioLocationConsentButton(language: language, allowed: start)
                 }
+                if outcome == .outsideMainland {
+                    HStack(spacing: 8) {
+                        ForEach(LioMainlandPreviewCity.allCases) { city in
+                            Button(city.buttonTitle(language)) {
+                                self.outcome = .address(city.addressZH)
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .tint(LioTheme.vermilion)
+                            .frame(minHeight: 44)
+                            .accessibilityIdentifier("lio.support.location.preview.\(city.rawValue)")
+                        }
+                    }
+                }
                 if outcome == .noPosition, let url = URL(string: UIApplication.openSettingsURLString) {
                     Button(language.text("Open Settings", "打开设置")) { openURL(url) }
                         .frame(minHeight: 44)

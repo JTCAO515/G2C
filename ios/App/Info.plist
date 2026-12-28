@@ -6,10 +6,17 @@
 <key>CFBundleName</key><string>Go2China</string>
 <key>CFBundleDisplayName</key><string>Go2China</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-#if G2C_DEMO_BETA_PLIST
+#if G2C_DEMO_BETA_PLIST || G2C_APP_STORE_PLIST
 <key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
 <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
+#if G2C_DEMO_BETA_PLIST && !G2C_APP_STORE_PLIST
 <key>G2CDemoBeta</key><true/>
+#endif
+#if G2C_APP_STORE_PLIST
+<key>G2CAppStoreRelease</key><true/>
+<key>G2CDemoBeta</key><false/>
+<key>G2CStorefrontPolicy</key><string>overseas_excluding_mainland_china</string>
+#endif
 <key>G2CGoogleIOSClientID</key><string>$(G2C_GOOGLE_IOS_CLIENT).apps.googleusercontent.com</string>
 <key>CFBundleURLTypes</key>
 <array>
@@ -127,7 +134,7 @@
 <key>CFBundleShortVersionString</key><string>0.1</string>
 <key>CFBundleVersion</key><string>1</string>
 #endif
-#if !G2C_DEMO_BETA_PLIST
+#if !G2C_DEMO_BETA_PLIST && !G2C_APP_STORE_PLIST
 <key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict>
 <key>CFBundleIconFiles</key><array><string>AppIcon60x60</string></array>
 </dict></dict>
@@ -136,22 +143,19 @@
 </dict></dict>
 #endif
 <key>UILaunchScreen</key><dict><key>UIColorName</key><string>LaunchPaper</string><key>UIImageName</key><string>$(G2C_RD_LAUNCH_IMAGE)</string><key>UIImageRespectsSafeAreaInsets</key><false/></dict>
-#if G2C_DEBUG_LOCAL_NETWORK || G2C_DEBUG_SIGNING_IDENTITY || G2C_DEMO_BETA_PLIST
+#if G2C_DEBUG_LOCAL_NETWORK || G2C_DEBUG_SIGNING_IDENTITY || G2C_DEMO_BETA_PLIST || G2C_APP_STORE_PLIST
 <key>G2CDevelopmentApplicationIdentifier</key><string>$(AppIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 #endif
 #if G2C_DEBUG_LOCAL_NETWORK
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
 <key>NSLocalNetworkUsageDescription</key><string>Connect to the development Mac for synthetic-data testing. / 连接开发机执行合成数据测试。</string>
 #endif
-#if G2C_DEMO_BETA_PLIST
-<key>NSLocationWhenInUseUsageDescription</key><string>Go2China uses your location while you use the app, to set your pickup point in Taxi and to find places near you in Nearby. When you use these, your location is sent to our service and to the map and taxi providers (Amap, DiDi). / Go2China 在你使用 App 时读取位置，用于设置打车起点和查找附近的地点。使用这两项时，位置会发送到我们的服务，以及地图和打车服务商（高德、滴滴）。</string>
-#endif
-#if G2C_DEMO_BETA_PLIST || G2C_TOOLS_PREVIEW_PLIST
-<key>NSMicrophoneUsageDescription</key><string>Record what you want to translate. / 录下需要翻译的语音。</string>
-<key>NSCameraUsageDescription</key><string>Take a photo of text you want to translate. / 拍摄需要翻译的文字。</string>
-<key>NSPhotoLibraryUsageDescription</key><string>Choose a photo with text to translate. / 选择含有待翻译文字的图片。</string>
-#endif
-#if G2C_OFFLINE_CLOCK || G2C_DEMO_BETA_PLIST
+<key>NSLocationWhenInUseUsageDescription</key><string>Go2China uses your location while the app is open to set your pickup point in Taxi, find Nearby places, show your current Chinese address in Where Am I?, and center your Trips map. When you use Taxi, Nearby, or Where Am I?, your location is sent to our service and to map and taxi providers (Amap, DiDi).</string>
+<key>NSMicrophoneUsageDescription</key><string>Go2China uses your microphone to record speech for voice translation and voice input when asking Lio.</string>
+<key>NSCameraUsageDescription</key><string>Go2China uses your camera to photograph signs, menus, and text you want to translate or explain.</string>
+<key>NSPhotoLibraryUsageDescription</key><string>Go2China accesses photos you choose so you can translate text, scan menus, or compare items from your photo library.</string>
+<key>NSPhotoLibraryAddUsageDescription</key><string>Go2China saves travel cards and trip postcards you choose to export to your Photos library.</string>
+#if G2C_OFFLINE_CLOCK || G2C_DEMO_BETA_PLIST || G2C_APP_STORE_PLIST
 <key>G2COfflineClockGroup</key><string>group.g2c.offline</string>
 #endif
 </dict></plist>

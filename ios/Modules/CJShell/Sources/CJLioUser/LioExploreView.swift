@@ -400,6 +400,9 @@ struct LioExploreView: View {
         case .timedOut: language.text("This took too long. Try again.", "查找超时，请重试。")
         case .unavailable: language.text("Nearby isn’t available right now. Try again.", "附近暂时不可用，请重试。")
         case .consentNeeded: language.text("Use your location to see places around you.", "使用你的位置，才能显示周围的地点。")
+        case .outsideMainland:
+            language.text("Explore near me covers mainland China. Try Beijing or Shanghai in Nearby.",
+                          "附近探索目前覆盖中国大陆，可在「附近」一键体验北京或上海。")
         }
     }
 }

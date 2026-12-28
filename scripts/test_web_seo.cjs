@@ -238,13 +238,19 @@ test("all 8 localized homepages, /methodology and compliance pages have unique t
         assert.ok(footer.includes(`href="${href}"`), `${page.file}: footer missing link to ${href}`);
       }
       assert.ok(footer.includes("admin@go2china.space"), `${page.file}: footer missing admin@go2china.space`);
+      assert.ok(footer.includes('href="https://beian.miit.gov.cn/"'), `${page.file}: footer missing clickable MIIT ICP link`);
+      assert.ok(footer.includes("粤ICP备2026210160号"), `${page.file}: footer missing website ICP filing number`);
+      assert.ok(!footer.includes("粤ICP备2026210160号-2A"), `${page.file}: web footer must not misapply mobile App -2A ICP suffix`);
     }
     if (["/terms", "/refund-policy", "/support"].includes(page.path)) {
       assert.ok(html.includes("admin@go2china.space"), `${page.file}: missing admin@go2china.space`);
       assert.ok(html.includes("Guangzhou Chuangjing Technology Co., Ltd."), `${page.file}: missing legal entity name`);
       assert.ok(html.includes("Room 410A, Tower A, R&amp;F Yingtai Plaza, No. 100 Huangpu Avenue West, Tianhe District, Guangzhou, China"), `${page.file}: missing physical address`);
-      assert.ok(html.includes("粤ICP备2026210160号-2A"), `${page.file}: missing ICP filing number`);
-      assert.ok(html.includes("2026-12-24"), `${page.file}: missing last updated date 2026-12-24`);
+      assert.ok(html.includes('href="https://beian.miit.gov.cn/"'), `${page.file}: missing clickable MIIT ICP link`);
+      assert.ok(html.includes("粤ICP备2026210160号"), `${page.file}: missing website ICP filing number`);
+      assert.ok(html.includes("粤ICP备2026210160号-2A"), `${page.file}: missing iOS App ICP filing number`);
+      assert.ok(html.includes("2026-12-28"), `${page.file}: missing last updated date 2026-12-28`);
+      assert.ok(!/Hong Kong entity (?:currently )?in registration/i.test(html), `${page.file}: stale Hong Kong entity in registration claim found`);
     }
   }
 });

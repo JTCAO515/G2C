@@ -1,15 +1,14 @@
 #if os(iOS)
 import SwiftUI
 
-/// JT 12-15: no consent page stands in front of signing in. The page says what signing in means and links the terms
-/// (the in-App notice) and the privacy policy (the website). Used by the pages that are not design A, which has its own
-/// line (`LioSignInALegal`).
+/// JT 12-15: no consent page stands in front of signing in. The page says what signing in means and links the
+/// published Terms of Service and Privacy Policy on the website. Used by the pages that are not design A, which has
+/// its own line (`LioSignInALegal`).
 struct LioSignInLegalNote: View {
     let language: LioLanguage
-    @State private var showingTerms = false
 
-    private static let privacyURL = URL(string: "https://go2china.space/privacy")!
-    private static let termsLink = URL(string: "lio-signin://terms")!
+    private static let privacyURL = LioAppStoreReleaseFeature.privacyURL
+    private static let termsURL = LioAppStoreReleaseFeature.termsURL
 
     var body: some View {
         Text(text)
@@ -20,28 +19,13 @@ struct LioSignInLegalNote: View {
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity)
             .accessibilityIdentifier("lio.signin.legal")
-            .environment(\.openURL, OpenURLAction { url in
-                if url == Self.termsLink { showingTerms = true; return .handled }
-                return .systemAction(url)
-            })
-            .sheet(isPresented: $showingTerms) {
-                NavigationStack {
-                    LioDemoNoticePage(language: language) {
-                        Button { showingTerms = false } label: {
-                            Text(language.text("Close", "关闭")).frame(minHeight: 44)
-                        }
-                        .buttonStyle(.bordered)
-                        .accessibilityIdentifier("lio.signin.terms.close")
-                    }
-                }
-            }
     }
 
     private var text: AttributedString {
         var text = AttributedString(LioSignInACopy.legalLead(language))
         var terms = AttributedString(LioSignInACopy.terms(language))
         terms.inlinePresentationIntent = .stronglyEmphasized
-        terms.link = Self.termsLink
+        terms.link = Self.termsURL
         var privacy = AttributedString(LioSignInACopy.privacy(language))
         privacy.inlinePresentationIntent = .stronglyEmphasized
         privacy.link = Self.privacyURL

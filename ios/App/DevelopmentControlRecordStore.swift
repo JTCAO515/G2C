@@ -1,4 +1,4 @@
-#if G2C_DEMO_BETA || (DEBUG && (targetEnvironment(simulator) || (os(iOS) && G2C_M4_DEVICE_ACCEPTANCE)))
+#if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE || (DEBUG && (targetEnvironment(simulator) || (os(iOS) && G2C_M4_DEVICE_ACCEPTANCE)))
 import Foundation
 import CJCleanupClient
 import CJSession

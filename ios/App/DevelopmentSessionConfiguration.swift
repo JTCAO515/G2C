@@ -13,7 +13,7 @@ enum DevelopmentKeychainIdentity {
         return signedIdentifier
     }
     static func read() throws -> String {
-        #if os(iOS) && !targetEnvironment(simulator) && (G2C_DEMO_BETA || (DEBUG && G2C_M4_DEVICE_ACCEPTANCE))
+        #if os(iOS) && !targetEnvironment(simulator) && (G2C_DEMO_BETA || G2C_APP_STORE_RELEASE || (DEBUG && G2C_M4_DEVICE_ACCEPTANCE))
         return try validated(bundleIdentifier:Bundle.main.bundleIdentifier,
             signedIdentifier:Bundle.main.object(forInfoDictionaryKey:"G2CDevelopmentApplicationIdentifier") as? String)
         #else
@@ -66,7 +66,7 @@ enum DevelopmentAccountInput {
         return try decode(raw)
     }
 }
-#if DEBUG || G2C_DEMO_BETA
+#if DEBUG || G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
 import CryptoKit
 #endif
 
@@ -267,7 +267,7 @@ struct DevelopmentSessionConfiguration: CustomStringConvertible, CustomReflectab
     var description: String { "<redacted development configuration>" }
     var customMirror: Mirror { Mirror(self, children: [:]) }
 
-    #if DEBUG || G2C_DEMO_BETA
+    #if DEBUG || G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
     static func restoring(endpoint: URL, token: String, proposalID: String?, approvedLocalHost: String?, approvedBetaAPI: Bool = false) -> Self? {
         var environment=["G2C_DEV_API_BASE_URL":endpoint.absoluteString,"G2C_DEV_TOKEN":token]
         if let proposalID { environment["G2C_DEV_PROPOSAL_ID"]=proposalID }
@@ -284,7 +284,7 @@ struct DevelopmentSessionConfiguration: CustomStringConvertible, CustomReflectab
     let expiresAt: Double?
 
     static func readEndpoint(_ environment: [String: String], key: String = "G2C_DEV_API_BASE_URL") -> URL? {
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         return nil
         #else
         guard let rawURL = environment[key],
@@ -356,7 +356,9 @@ struct DevelopmentSessionConfiguration: CustomStringConvertible, CustomReflectab
     enum DevelopmentToolsFailure: Error { case invalidProfile }
 
     static func environmentNamespace(_ endpoint: URL) -> UUID {
-        #if G2C_DEMO_BETA
+        #if G2C_APP_STORE_RELEASE
+        namespace("G2C.APPSTORE.TRIP.environment|" + endpoint.absoluteString)
+        #elseif G2C_DEMO_BETA
         namespace("G2C.DEMO.TRIP.environment|" + endpoint.absoluteString)
         #else
         namespace("G2C.DEBUG.TRIP.environment|" + endpoint.absoluteString)
@@ -364,7 +366,7 @@ struct DevelopmentSessionConfiguration: CustomStringConvertible, CustomReflectab
     }
 
     static func read(_ environment: [String: String]) -> Self? {
-        #if G2C_DEMO_BETA
+        #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         return nil
         #else
         guard let endpoint = readEndpoint(environment),
@@ -379,7 +381,7 @@ struct DevelopmentSessionConfiguration: CustomStringConvertible, CustomReflectab
         #endif
     }
 
-    #if G2C_DEMO_BETA
+    #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
     static func demo(_ invite: DemoInviteSession) -> Self {
         let endpoint = DemoBetaConfiguration.endpoint
         return Self(endpoint: endpoint, token: invite.grant.access_token, proposalID: nil,
@@ -398,7 +400,7 @@ struct DevelopmentSessionConfiguration: CustomStringConvertible, CustomReflectab
     #endif
 }
 
-#if DEBUG || G2C_DEMO_BETA
+#if DEBUG || G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
 /// Same operator-owned profile schema as local-memory-policy.1. These values
 /// describe choices only; the signed API remains the consent/owner authority.
 struct DevelopmentMemoryProfile: Decodable {

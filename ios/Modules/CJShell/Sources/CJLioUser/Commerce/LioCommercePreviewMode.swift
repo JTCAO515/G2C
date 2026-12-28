@@ -14,6 +14,9 @@ enum LioCommercePreviewModeFeature {
         defaults: UserDefaults = .standard,
         info: [String: Any]? = Bundle.main.infoDictionary
     ) -> Bool {
+        if LioAppStoreReleaseFeature.isAppStoreRelease(info: info) {
+            return false
+        }
         #if DEBUG
         if let override = defaults.object(forKey: defaultsKey) as? Bool {
             return override

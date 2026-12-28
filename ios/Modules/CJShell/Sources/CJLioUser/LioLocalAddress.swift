@@ -23,6 +23,8 @@ enum LioLocalAddressResult: Equatable {
     case noPosition
     /// #1748: the in-app location choice has not been made.
     case consentNeeded
+    /// Device position is outside mainland China.
+    case outsideMainland
     case offline, signInRequired, notEnabled, limitReached, unavailable
 
     init(failure: Error) {
@@ -34,6 +36,7 @@ enum LioLocalAddressResult: Equatable {
         switch failure as? LioNearbyFailure {
         case .locationDenied: self = .noPosition
         case .consentNeeded: self = .consentNeeded
+        case .outsideMainland: self = .outsideMainland
         case .signInRequired: self = .signInRequired
         case .notEnabled: self = .notEnabled
         case .quotaExceeded, .rateLimited: self = .limitReached
@@ -48,6 +51,9 @@ enum LioLocalAddressResult: Equatable {
     ) async -> Self {
         do {
             let here = try await position()
+            guard LioMainlandCoordinates.isLikelyInMainlandChina(here) else {
+                return .outsideMainland
+            }
             guard let address = try await reverse(here), !address.isEmpty else { return .unavailable }
             return .address(address)
         } catch {
@@ -64,6 +70,9 @@ enum LioLocalAddressResult: Equatable {
                           "没有取得位置。请确认已允许定位，再试一次。")
         case .consentNeeded:
             language.text("Use your location to look up the address.", "使用你的位置，才能找到地址。")
+        case .outsideMainland:
+            language.text("Chinese street address lookup covers mainland China. Tap below to preview Beijing or Shanghai.",
+                          "中文地址功能目前覆盖中国大陆。点击下方体验北京或上海示例地址。")
         case .offline:
             language.text("Connect to the internet to look up your address.", "联网后可查看当前位置的中文地址。")
         case .signInRequired:

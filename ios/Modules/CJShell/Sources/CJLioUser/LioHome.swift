@@ -5136,8 +5136,8 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
                 }
                 if failure == .serviceLimit || (failure == .unavailable && turn.fromTimeline) {
                     Text(language.text(
-                        "If this keeps happening, view problem notes and contact the demo organiser.",
-                        "如果持续失败，请查看问题记录并联系内测负责人。"))
+                        "If this keeps happening, view problem notes and email admin@go2china.space.",
+                        "如果持续失败，请查看问题记录并发送邮件至 admin@go2china.space。"))
                         .font(.caption)
                         .foregroundStyle(LioTheme.inkSecondary)
                         .accessibilityIdentifier("lio.failure.next-step")

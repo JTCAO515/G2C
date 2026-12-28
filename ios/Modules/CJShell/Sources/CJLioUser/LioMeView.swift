@@ -122,8 +122,8 @@ struct LioMeView: View {
                             .foregroundStyle(LioTheme.ink)
                             .multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
-                        Text(language.text("Share a screenshot, the copied issue record and the time in the internal testing group.",
-                                           "在内部测试群发截图、问题记录和发生时间。"))
+                        Text(language.text("Share a screenshot, the copied issue record and the time by email to admin@go2china.space.",
+                                           "请将截图、复制的问题记录和发生时间发送邮件至 admin@go2china.space。"))
                             .font(.subheadline)
                             .foregroundStyle(LioTheme.inkSecondary)
                             .multilineTextAlignment(.leading)
@@ -153,7 +153,9 @@ struct LioMeView: View {
                     .padding(.vertical, 4)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                previews
+                if LioAppStoreReleaseFeature.showsPlaceholderSubscription() {
+                    previews
+                }
             }
             .navigationTitle(language.text("Me", "我的"))
             .lioNavigationBarBackground(alwaysVisible: false)
@@ -247,18 +249,20 @@ struct LioMeView: View {
                     .font(LioTheme.display(.title2).weight(.semibold))
                     .foregroundStyle(LioTheme.ink)
                     .fixedSize(horizontal: false, vertical: true)
-                Text(language.text("Internal tester", "内部测试账号"))
-                    .font(.footnote.weight(.medium))
-                    .foregroundStyle(LioTheme.jade)
-                    .padding(.horizontal, 10).padding(.vertical, 4)
-                    // Jade text on the plain surface keeps WCAG AA contrast; a tinted fill fell just short.
-                    // A continuous rounded card keeps capsule styling at default sizes without clipping wrapped AX5 lines.
-                    .background(LioTheme.surface, in: RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous)
-                            .stroke(LioTheme.jade.opacity(0.5), lineWidth: 1)
-                    }
-                    .fixedSize(horizontal: false, vertical: true)
+                if LioAppStoreReleaseFeature.showsBetaChrome() {
+                    Text(language.text("Internal tester", "内部测试账号"))
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(LioTheme.jade)
+                        .padding(.horizontal, 10).padding(.vertical, 4)
+                        // Jade text on the plain surface keeps WCAG AA contrast; a tinted fill fell just short.
+                        // A continuous rounded card keeps capsule styling at default sizes without clipping wrapped AX5 lines.
+                        .background(LioTheme.surface, in: RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous)
+                                .stroke(LioTheme.jade.opacity(0.5), lineWidth: 1)
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             Spacer(minLength: 0)
             if let openOfflineEmergencyCard {

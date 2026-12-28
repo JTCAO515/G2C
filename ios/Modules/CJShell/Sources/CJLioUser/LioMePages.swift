@@ -218,6 +218,11 @@ enum LioMePagesCopy {
         fr: "Politique de confidentialité", ja: "プライバシーポリシー",
         ru: "Политика конфиденциальности", es: "Política de privacidad", ko: "개인정보 처리방침"
     )
+    static let termsOfService = LioMeText(
+        "Terms of Service", "服务条款",
+        fr: "Conditions d’utilisation", ja: "利用規約",
+        ru: "Условия использования", es: "Términos de servicio", ko: "이용약관"
+    )
     static let plans = LioMeText(
         "Go2China plans", "Go2China 会员",
         fr: "Offres Go2China", ja: "Go2China プラン", ru: "Тарифы Go2China",
@@ -694,13 +699,13 @@ enum LioMePagesCopy {
     }
     static func exportBody(_ l: LioLanguage) -> String {
         switch l {
-        case .english: "Other requests (including deleting an early access application or emails with us): email hello@go2china.space. We first check that you are using the same email address or account you used when you gave us the information, reply within 15 business days, and complete the request within 30 days at the latest."
-        case .chinese: "其他请求（包括删除抢先体验申请、邮件往来）：发邮件到 hello@go2china.space。我们会先核对你就是当时提交信息时使用的邮箱或账号，在 15 个工作日内答复，最迟 30 天内处理完。"
-        case .french: "Autres demandes (y compris la suppression d’une demande d’accès anticipé ou de nos échanges par e-mail) : écrivez à hello@go2china.space. Nous confirmons d’abord que vous utilisez la même adresse e-mail ou le même compte, nous répondons sous 15 jours ouvrables et nous traitons la demande sous 30 jours au plus tard."
-        case .japanese: "その他のご依頼（先行利用の申込やメール履歴の削除を含む）：hello@go2china.space までメールでご連絡ください。ご登録時のメールまたはアカウントと同一であることを確認のうえ、15 営業日以内に回答し、遅くとも 30 日以内に対応します。"
-        case .russian: "Другие запросы (включая удаление заявки на ранний доступ или переписки): напишите на hello@go2china.space. Сначала мы убедимся, что вы обращаетесь с той же почты или аккаунта, ответим в течение 15 рабочих дней и выполним запрос не позднее 30 дней."
-        case .spanish: "Otras solicitudes (incluida la eliminación de una solicitud de acceso anticipado o de correos con nosotros): escribe a hello@go2china.space. Primero confirmamos que usas el mismo correo o cuenta, respondemos en 15 días hábiles y completamos la solicitud en un máximo de 30 días."
-        case .korean: "기타 요청(사전 체험 신청 또는 이메일 내역 삭제 포함): hello@go2china.space로 이메일을 보내 주세요. 정보를 제출할 때 사용한 동일한 이메일 또는 계정인지 먼저 확인한 뒤 영업일 기준 15일 이내에 답변하고 늦어도 30일 이내에 처리합니다."
+        case .english: "Other requests (including deleting an early access application or emails with us): email admin@go2china.space. We first check that you are using the same email address or account you used when you gave us the information, reply within 15 business days, and complete the request within 30 days at the latest."
+        case .chinese: "其他请求（包括删除抢先体验申请、邮件往来）：发邮件到 admin@go2china.space。我们会先核对你就是当时提交信息时使用的邮箱或账号，在 15 个工作日内答复，最迟 30 天内处理完。"
+        case .french: "Autres demandes (y compris la suppression d’une demande d’accès anticipé ou de nos échanges par e-mail) : écrivez à admin@go2china.space. Nous confirmons d’abord que vous utilisez la même adresse e-mail ou le même compte, nous répondons sous 15 jours ouvrables et nous traitons la demande sous 30 jours au plus tard."
+        case .japanese: "その他のご依頼（先行利用の申込やメール履歴の削除を含む）：admin@go2china.space までメールでご連絡ください。ご登録時のメールまたはアカウントと同一であることを確認のうえ、15 営業日以内に回答し、遅くとも 30 日以内に対応します。"
+        case .russian: "Другие запросы (включая удаление заявки на ранний доступ или переписки): напишите на admin@go2china.space. Сначала мы убедимся, что вы обращаетесь с той же почты или аккаунта, ответим в течение 15 рабочих дней и выполним запрос не позднее 30 дней."
+        case .spanish: "Otras solicitudes (incluida la eliminación de una solicitud de acceso anticipado o de correos con nosotros): escribe a admin@go2china.space. Primero confirmamos que usas el mismo correo o cuenta, respondemos en 15 días hábiles y completamos la solicitud en un máximo de 30 días."
+        case .korean: "기타 요청(사전 체험 신청 또는 이메일 내역 삭제 포함): admin@go2china.space로 이메일을 보내 주세요. 정보를 제출할 때 사용한 동일한 이메일 또는 계정인지 먼저 확인한 뒤 영업일 기준 15일 이내에 답변하고 늦어도 30일 이내에 처리합니다."
         }
     }
     static func demoRepliesOnly(_ l: LioLanguage) -> String {
@@ -727,13 +732,13 @@ enum LioMePagesCopy {
     }
     static func reportProblemNote(_ l: LioLanguage) -> String {
         switch l {
-        case .english: "Share a screenshot, the copied issue record and the time in the internal testing group."
-        case .chinese: "在内部测试群发截图、问题记录和发生时间。"
-        case .french: "Partagez une capture d’écran, le journal copié et l’heure dans le groupe de test interne."
-        case .japanese: "スクリーンショット、コピーした問題記録、発生時刻を内部テストグループで共有してください。"
-        case .russian: "Отправьте скриншот, скопированную запись проблемы и время в группу внутреннего тестирования."
-        case .spanish: "Comparte una captura, el registro copiado y la hora en el grupo interno de pruebas."
-        case .korean: "스크린샷, 복사한 문제 기록, 발생 시각을 내부 테스트 그룹에 공유해 주세요."
+        case .english: "Email a screenshot, the copied issue record and the time to admin@go2china.space."
+        case .chinese: "请将截图、复制的问题记录和发生时间发送邮件至 admin@go2china.space。"
+        case .french: "Envoyez une capture d’écran, le journal copié et l’heure à admin@go2china.space."
+        case .japanese: "スクリーンショット、コピーした問題記録、発生時刻を admin@go2china.space までメールでお送りください。"
+        case .russian: "Отправьте скриншот, скопированную запись проблемы и время на admin@go2china.space."
+        case .spanish: "Envía una captura, el registro copiado y la hora a admin@go2china.space."
+        case .korean: "스크린샷, 복사한 문제 기록, 발생 시각을 admin@go2china.space로 보내 주세요."
         }
     }
     static func copied(_ l: LioLanguage) -> String {
@@ -2123,6 +2128,7 @@ private struct LioMeBirthEditor: View {
 
 private enum LioMeLinks {
     static let privacyPolicy = URL(string: "https://go2china.space/privacy")!
+    static let termsOfService = URL(string: "https://go2china.space/terms")!
     static let website = URL(string: "https://go2china.space")!
 }
 
@@ -2316,21 +2322,30 @@ struct LioMeSettingsPage: View {
             } content: {
                 pages.about
                 LioSettingsRowDivider()
+                Link(destination: LioMeLinks.termsOfService) {
+                    LioMeRowLabel(language: language, symbol: "doc.plaintext", copy: LioMePagesCopy.termsOfService,
+                                  trailingSymbol: "arrow.up.right.square")
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("lio.me.terms-of-service")
+                LioSettingsRowDivider()
                 Link(destination: LioMeLinks.privacyPolicy) {
                     LioMeRowLabel(language: language, symbol: "doc.text", copy: LioMePagesCopy.privacyPolicy,
                                   trailingSymbol: "arrow.up.right.square")
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("lio.me.privacy-policy")
-                LioSettingsRowDivider()
-                NavigationLink {
-                    LioSubscriptionView(language: language)
-                } label: {
-                    LioMeRowLabel(language: language, symbol: "sparkles", copy: LioMePagesCopy.plans,
-                                  trailingSymbol: "chevron.forward")
+                if LioAppStoreReleaseFeature.showsPlaceholderSubscription() {
+                    LioSettingsRowDivider()
+                    NavigationLink {
+                        LioSubscriptionView(language: language)
+                    } label: {
+                        LioMeRowLabel(language: language, symbol: "sparkles", copy: LioMePagesCopy.plans,
+                                      trailingSymbol: "chevron.forward")
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("lio.me.subscription")
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("lio.me.subscription")
                 LioSettingsRowDivider()
                 HStack(spacing: 12) {
                     LioMeRowIcon("info")
