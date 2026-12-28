@@ -26,8 +26,17 @@ const request = {
 };
 
 async function submit(fn, { body, chunks = [], headers = {}, method = "POST" }) {
+  const mergedHeaders = {
+    host: "go2china.space",
+    origin: "https://go2china.space",
+    "content-type": "application/json",
+    ...headers
+  };
+  for (const [k, v] of Object.entries(mergedHeaders)) {
+    if (v === undefined) delete mergedHeaders[k];
+  }
   const req = Object.assign(Readable.from(chunks), {
-    method, headers: { "content-type": "application/json", ...headers }, body
+    method, headers: mergedHeaders, body
   });
   const responseHeaders = {};
   let result;
@@ -416,6 +425,25 @@ test("an invalid email never reaches the service destination under another addre
     const { status, result } = await submit(handler, { body: { ...request, email } });
     assert.equal(status, 422);
     assert.equal(result.field, "email");
+  }
+  assert.equal(delivered.length, 0);
+});
+
+test("rejects missing or cross-origin Host/Origin/Fetch-Metadata fail-closed with 403", async () => {
+  const { delivered, destination } = recorder();
+  const fn = createHandler({ enabled: true, destination, now: () => NOW });
+  for (const badHeaders of [
+    { host: undefined },
+    { origin: undefined },
+    { origin: "" },
+    { host: "evil.example", origin: "https://evil.example" },
+    { origin: "https://evil.example" },
+    { "sec-fetch-site": "cross-site" },
+    { "sec-fetch-mode": "navigate" },
+    { referer: "https://evil.example/form" }
+  ]) {
+    const { status, result } = await submit(fn, { body: request, headers: badHeaders });
+    assert.deepEqual({ status, result }, { status: 403, result: { ok: false, error: "origin_denied" } }, JSON.stringify(badHeaders));
   }
   assert.equal(delivered.length, 0);
 });

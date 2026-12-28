@@ -473,8 +473,9 @@ export function createJourney({ root, request, locale, onUnauthorized, getConver
       return refresh();
     }
     loading = false;
-    if ([history, account].some((r) => r.status === 'rejected' && expiredSession(r.reason))) {
-      onUnauthorized();
+    const authFailure = [history, account].find((r) => r.status === 'rejected' && expiredSession(r.reason));
+    if (authFailure) {
+      onUnauthorized(authFailure.reason);
       return;
     }
     page = history.status === 'fulfilled' ? history.value : null;
@@ -518,7 +519,7 @@ export function createJourney({ root, request, locale, onUnauthorized, getConver
     } catch (e) {
       if (closed || current !== revision) return;
       if (expiredSession(e)) {
-        onUnauthorized();
+        onUnauthorized(e);
         return;
       }
       notice = 'historyError';
@@ -548,7 +549,7 @@ export function createJourney({ root, request, locale, onUnauthorized, getConver
     } catch (e) {
       if (closed) return;
       if (expiredSession(e)) {
-        onUnauthorized();
+        onUnauthorized(e);
         return;
       }
       notice = 'invalid';
@@ -583,7 +584,7 @@ export function createJourney({ root, request, locale, onUnauthorized, getConver
       const reply = await request('action', { query: { id: pending } });
       if (!closed) settle(reply);
     } catch (e) {
-      if (!closed && expiredSession(e)) onUnauthorized();
+      if (!closed && expiredSession(e)) onUnauthorized(e);
     } finally {
       if (!closed) {
         busy = false;
@@ -627,7 +628,7 @@ export function createJourney({ root, request, locale, onUnauthorized, getConver
       const reply = await request(operation, { method: 'POST', body });
       if (!closed) settle(reply, operation);
     } catch (e) {
-      if (!closed && expiredSession(e)) onUnauthorized();
+      if (!closed && expiredSession(e)) onUnauthorized(e);
       // The request may already have committed. Preserve its exact ID for lookup.
     } finally {
       if (!closed) {

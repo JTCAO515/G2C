@@ -583,6 +583,7 @@ function resetAccount({ clearActionHistory = false, purgeStorage = false, keepCl
   $('welcome-footer').hidden = false;
   $('logout').hidden = true;
   if ($('account-delete-open')) $('account-delete-open').hidden = true;
+  notify();
   paintAuth();
 }
 const destinations = ['fenghuang', 'heaven', 'huangshan', 'danxia'];
@@ -694,16 +695,6 @@ function paintAuth() {
       methods,
       providers,
       locale: () => locale,
-      request,
-      onSession: (s) => {
-        if (current(n)) startSession(s);
-      },
-      onError: (err) => {
-        if (current(n)) {
-          authError = errorText(err);
-          paintAuth();
-        }
-      },
       onLink: (ch) => {
         if (current(n)) {
           mode = 'link';
@@ -817,9 +808,7 @@ function startSession(value) {
       (priorStoredSid && priorStoredSid !== value.session_id),
   );
   resetAccount({ clearActionHistory: switchedSession, purgeStorage: false });
-  if (switchedSession) {
-    purgeAccountStorage(sessionStore, { keepSessionId: value.session_id });
-  }
+  purgeAccountStorage(sessionStore, { keepSessionId: value.session_id });
   session = value;
   sessionAccountTag = value._accountTag || null;
   activeActionSessionId = value.session_id;
@@ -883,7 +872,7 @@ function mountJourney(n) {
     locale: () => locale,
     accountKey: session.session_id,
     getConversation: () => conversation,
-    onUnauthorized: () => sessionLost(new ApiError(401, {}), n),
+    onUnauthorized: (err) => sessionLost(err || new ApiError(401, {}), n),
   });
 }
 function setTrip(open) {
@@ -1178,11 +1167,7 @@ async function refresh() {
       if (!current(n) || seq !== requestSerial || pending !== original) return;
       if (result.version !== 'LIO-message-lookup.4' || !('receipt' in result)) throw new ApiError(502, {});
       if (
-        result.receipt?.message_id === original.id &&
-        result.receipt.version === 'LIO-message-receipt.4' &&
-        typeof result.receipt.conversation_id === 'string' &&
-        /^lio-dialogue-[a-f0-9]{32}$/.test(result.receipt.conversation_id) &&
-        (!original.cid || result.receipt.conversation_id === original.cid) &&
+        validateMessageReceipt(result.receipt, original.id, original.cid) &&
         (!conversation || result.receipt.conversation_id === conversation)
       ) {
         // The matching receipt resolves acceptance even when the latest page
@@ -1463,7 +1448,8 @@ $('replay').addEventListener('click', async () => {
     if (current(n)) {
       sending = false;
       paintChat();
-      if (statusKey !== 'mismatch') refresh();
+      if (pending && statusKey !== 'mismatch') refresh();
+      else if (statusKey !== 'mismatch') schedule(14000);
     }
   }
 });

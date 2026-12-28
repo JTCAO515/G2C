@@ -607,7 +607,7 @@ function message(value) {
 const CLEANUP_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$/;
 const CLEANUP_ACTION_RE = /^[A-Za-z0-9][A-Za-z0-9_.-]{7,95}$/;
 const HEX64_RE = /^[a-f0-9]{64}$/;
-const CLEANUP_TARGET_RE = /^[A-Za-z0-9][A-Za-z0-9_./:-]{0,127}$/;
+const CLEANUP_TARGET_RE = /^[A-Za-z0-9][A-Za-z0-9_./:-]{0,191}$/;
 const CLEANUP_TOKEN_RE = /^[A-Za-z0-9._~+/-]{16,2048}={0,2}$/;
 const CLEANUP_ALLOWED_STATES = new Set([
   "pending",
@@ -618,6 +618,7 @@ const CLEANUP_ALLOWED_STATES = new Set([
   "blocked",
   "complete",
   "awaiting_confirmation",
+  "awaiting_revocation",
 ]);
 const CLEANUP_ALLOWED_PHASES = new Set(["prepared", "confirmed", "revoked", "in_progress", "complete"]);
 const CLEANUP_ALLOWED_REASON_RE = /^[a-z0-9_]{1,64}$/;
@@ -639,10 +640,11 @@ function cleanupError(res, result, { clearSessionOn401 = false } = {}) {
   }
   const rawCode = result.data?.error?.code || result.data?.code;
   const code = /^[A-Z][A-Z0-9_]{0,79}$/.test(rawCode || "") ? rawCode : "CLEANUP_UNAVAILABLE";
-  const retry = result.data?.retry;
+  const retry = result.data?.error?.recovery || result.data?.retry;
   const safe = { error: { code } };
   if (["reconcile_original", "retry_safe_read", "do_not_retry"].includes(retry)) {
     safe.retry = retry;
+    safe.error.recovery = retry;
   }
   return relay(res, { response: result.response, data: safe });
 }
@@ -928,19 +930,49 @@ async function handleCleanupProgress(req, res, session, key, url) {
     });
     if (!result.response.ok) return cleanupError(res, result);
     const projected = projectCleanupProgress(result.data);
-    if (session && (projected.business_access === "revoked" || (projected.phase && projected.phase !== "prepared"))) {
-      res.setHeader("Set-Cookie", [clearCookie(SESSION), clearCookie(OAUTH)]);
+    if (!safeEqual(projected.operation_id, operationId)) {
+      throw new Problem(502, "invalid_upstream_response");
+    }
+    if (projected.business_access === "revoked" || (projected.phase && projected.phase !== "prepared")) {
+      const cookies = [];
+      if (session) cookies.push(clearCookie(SESSION), clearCookie(OAUTH));
+      if (held.mode !== "progress") {
+        cookies.push(
+          seal(
+            CLEANUP,
+            {
+              mode: "progress",
+              subject: held.subject,
+              operation_id: projected.operation_id,
+              progress_token: held.progress_token,
+              until: Date.now() + 24 * 3600 * 1000,
+            },
+            key,
+          ),
+        );
+      }
+      if (cookies.length) res.setHeader("Set-Cookie", cookies);
     }
     return respond(res, 200, projected);
   }
   // Cross-device progress lookup while still authenticated (e.g. deletion started in the iOS App).
+  // Matches HK CurrentAccountCleanupProgressResponse: { request_id, progress: { operation_id, revision, status, steps, reasons } }.
   requireSessionBinding(req, session);
   const result = await upstream("/v1/account-cleanup-progress?operation_id=" + encodeURIComponent(operationId), {
     token: session.token,
     authScheme: "Bearer",
   });
   if (!result.response.ok) return cleanupError(res, result, { clearSessionOn401: true });
-  return respond(res, 200, projectCleanupProgress(result.data));
+  const inner = result.data?.progress;
+  if (
+    !inner ||
+    typeof inner !== "object" ||
+    Array.isArray(inner) ||
+    !safeEqual(inner.operation_id, operationId)
+  ) {
+    throw new Problem(502, "invalid_upstream_response");
+  }
+  return respond(res, 200, projectCleanupProgress(inner));
 }
 
 async function handle(req, res) {
@@ -967,7 +999,7 @@ async function handle(req, res) {
     (secFetchMode && !["cors", "same-origin"].includes(String(secFetchMode).toLowerCase())) ||
     (secFetchDest && String(secFetchDest).toLowerCase() !== "empty") ||
     (req.method === "POST" && req.headers.origin !== expectedOrigin) ||
-    (req.headers.origin && req.headers.origin !== expectedOrigin)
+    (req.headers.origin !== undefined && req.headers.origin !== expectedOrigin)
   )
     throw new Problem(403, "origin_denied");
   if (req.headers.referer) {

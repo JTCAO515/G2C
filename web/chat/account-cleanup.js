@@ -50,6 +50,8 @@ export const CLEANUP_COPY = Object.freeze({
     statusHeading: 'Account deletion status',
     refLabel: 'Reference',
     stateAwaiting: 'Prepared and awaiting final confirmation. Nothing has been deleted yet.',
+    stateAwaitingRevocation:
+      'Deletion is waiting for account access revocation to finish before online cleanup proceeds.',
     stateBlocked: 'Deletion could not start yet because a required cleanup check is paused. Your access has not changed.',
     stateInProgress:
       'Deletion request accepted and in progress. Your account access has been revoked; online cleanup is still running and is not finished yet.',
@@ -58,7 +60,10 @@ export const CLEANUP_COPY = Object.freeze({
     stateUnknown: 'Deletion outcome is not yet confirmed. Check status again later.',
     stateFailed: 'A cleanup step reported an issue. Check status again or email hello@go2china.space.',
     accessRevoked: 'Account access: revoked (signed out)',
+    accessAwaitingRevocation: 'Account access: revocation pending',
     accessUnchanged: 'Account access: unchanged',
+    backToOverview: 'Back',
+    progressReloadHint: 'Reload the latest deletion status from Go2China, or go back.',
     stepsHeading: 'Cleanup steps',
     obligationsHeading: 'Remaining obligations',
     obBackups: 'Rolling 30-day backups: expire on their scheduled retention window (not erased immediately).',
@@ -106,6 +111,7 @@ export const CLEANUP_COPY = Object.freeze({
     statusHeading: '账号注销进度',
     refLabel: '注销编号',
     stateAwaiting: '已完成注销准备，等待最终确认。目前尚未删除任何数据。',
+    stateAwaitingRevocation: '注销申请正在等待终止账号访问权限，随后将继续清理线上数据。',
     stateBlocked: '因必要清理项暂未就绪，注销尚未启动，当前账号权限未变化。',
     stateInProgress: '注销申请已受理，正在清理线上数据。账号业务访问已停止，尚未全部删完。',
     stateOnlineComplete:
@@ -113,7 +119,10 @@ export const CLEANUP_COPY = Object.freeze({
     stateUnknown: '当前注销状态尚未完全确认，请稍后再次查询进度。',
     stateFailed: '部分清理步骤出现异常，请稍后复查或联系 hello@go2china.space。',
     accessRevoked: '账号访问权限：已停止（已退出登录）',
+    accessAwaitingRevocation: '账号访问权限：等待终止',
     accessUnchanged: '账号访问权限：未变更',
+    backToOverview: '返回',
+    progressReloadHint: '请重新查询最新注销进度，或返回上一页。',
     stepsHeading: '各清理项进度',
     obligationsHeading: '尚未清零的后续清理义务',
     obBackups: '滚动 30 天备份：按既定备份保留期自然过期，并非提交即刻清零。',
@@ -167,10 +176,14 @@ export function describeCleanupProgress(progress, locale = 'en') {
     summaryKey = 'stateBlocked';
   } else if (phase === 'prepared' || status === 'awaiting_confirmation') {
     summaryKey = 'stateAwaiting';
+  } else if (status === 'awaiting_revocation') {
+    summaryKey = 'stateAwaitingRevocation';
   } else if (status === 'failed') {
     summaryKey = 'stateFailed';
   } else if (status === 'blocked') {
     summaryKey = 'stateBlocked';
+  } else if (status === 'unknown') {
+    summaryKey = 'stateUnknown';
   } else if (onlineStatus === 'complete' || status === 'complete') {
     summaryKey = 'stateOnlineComplete';
   } else if (status === 'in_progress') {
@@ -178,13 +191,27 @@ export function describeCleanupProgress(progress, locale = 'en') {
   }
 
   const obligations = [];
-  if (businessRevoked) {
+  const needsObligations =
+    businessRevoked ||
+    summaryKey === 'stateInProgress' ||
+    summaryKey === 'stateOnlineComplete' ||
+    summaryKey === 'stateAwaitingRevocation';
+  if (needsObligations) {
     if (progress?.obligations?.backups) obligations.push(t.obBackups);
     if (progress?.obligations?.other_devices) obligations.push(t.obDevices);
     if (progress?.obligations?.external) obligations.push(t.obExternal);
-    if (!obligations.length && (summaryKey === 'stateInProgress' || summaryKey === 'stateOnlineComplete')) {
-      obligations.push(t.obBackups, t.obDevices);
+    if (!obligations.length) {
+      obligations.push(t.obBackups, t.obDevices, t.obExternal);
     }
+  }
+
+  let accessText = '';
+  if (businessRevoked) {
+    accessText = t.accessRevoked;
+  } else if (status === 'awaiting_revocation') {
+    accessText = t.accessAwaitingRevocation;
+  } else if (phase === 'prepared' || progress?.business_access === 'unchanged') {
+    accessText = t.accessUnchanged;
   }
 
   const stepStateLabel = (st) =>
@@ -193,6 +220,7 @@ export function describeCleanupProgress(progress, locale = 'en') {
       complete: t.stepConfirmed,
       in_progress: t.stepInProgress,
       pending: t.stepPending,
+      awaiting_revocation: t.stepPending,
       unknown: t.stepUnknown,
       failed: t.stepFailed,
       blocked: t.stepBlocked,
@@ -203,9 +231,9 @@ export function describeCleanupProgress(progress, locale = 'en') {
     summaryKey,
     fullyErased: false, // Never falsely claims instant full erasure across backups/offline devices.
     businessRevoked,
-    accessText: businessRevoked ? t.accessRevoked : t.accessUnchanged,
+    accessText,
     obligations: Object.freeze(obligations),
-    scopeNote: progress?.complete_scope ? t.scopeNote : '',
+    scopeNote: progress?.complete_scope || summaryKey === 'stateOnlineComplete' ? t.scopeNote : '',
     steps: Object.freeze(
       Array.isArray(progress?.steps)
         ? progress.steps.map((s) =>
@@ -290,8 +318,11 @@ export function createAccountCleanupController({
         actionId = typeof saved.actionId === 'string' ? saved.actionId : null;
         operationId = typeof saved.operationId === 'string' ? saved.operationId : null;
         registryDigest = typeof saved.registryDigest === 'string' ? saved.registryDigest : null;
-        if (['prepare_unknown', 'confirm_unknown', 'confirm', 'progress'].includes(saved.stage)) {
+        if (['prepare_unknown', 'confirm_unknown', 'confirm'].includes(saved.stage)) {
           stage = saved.stage;
+        } else if (saved.stage === 'progress') {
+          // Never restore stage='progress' without an in-memory progress snapshot (prevents blank deadlock after reload).
+          stage = operationId ? 'confirm_unknown' : 'overview';
         }
       }
     }
@@ -336,7 +367,8 @@ export function createAccountCleanupController({
       render();
       return;
     }
-    if (unknownStage && (!err?.status || err.status >= 500 || err.data?.retry === 'reconcile_original')) {
+    const recovery = err?.data?.error?.recovery || err?.data?.retry;
+    if (unknownStage && (!err?.status || err.status >= 500 || recovery === 'reconcile_original')) {
       stage = unknownStage;
       errorKey = unknownStage === 'prepare_unknown' ? 'prepareUnknown' : 'confirmUnknown';
       persistCurrent();
@@ -516,12 +548,34 @@ export function createAccountCleanupController({
     }
   }
 
+  function returnToOverview() {
+    stage = 'overview';
+    progress = null;
+    errorKey = '';
+    ackChecked = false;
+    confirmText = '';
+    if (!actionId) {
+      operationId = null;
+      registryDigest = null;
+    }
+    persistCurrent();
+    render();
+  }
+
   function cancelAndClose() {
-    // Cancel NEVER submits confirmation; if we haven't confirmed yet, return to overview cleanly.
+    // Cancel NEVER submits confirmation; if we haven't confirmed/revoked yet, return to overview cleanly.
     if (stage === 'confirm') {
       ackChecked = false;
       confirmText = '';
       stage = 'overview';
+      persistCurrent();
+    } else if (stage === 'progress' && (!progress || !describeCleanupProgress(progress, getLocale()).businessRevoked)) {
+      stage = 'overview';
+      progress = null;
+      if (!actionId) {
+        operationId = null;
+        registryDigest = null;
+      }
       persistCurrent();
     }
     errorKey = '';
@@ -686,6 +740,27 @@ export function createAccountCleanupController({
       checkBtn.addEventListener('click', () => checkProgress(operationId));
       actions.append(checkBtn);
       shell.append(actions);
+    } else if (stage === 'progress' && !progress) {
+      // Defensive fallback if stage ever enters progress without a loaded snapshot.
+      shell.append(el(doc, 'p', 'account-delete-copy', copy.progressReloadHint));
+      const actions = el(doc, 'div', 'account-delete-actions');
+      if (operationId) {
+        const reloadBtn = el(doc, 'button', 'primary', busy ? copy.checkingStatus : copy.checkStatusBtn);
+        reloadBtn.type = 'button';
+        reloadBtn.id = 'account-delete-reload-progress';
+        reloadBtn.disabled = busy;
+        reloadBtn.addEventListener('click', () => checkProgress(operationId));
+        actions.append(reloadBtn);
+      }
+      if (getSession?.()) {
+        const backBtn = el(doc, 'button', 'quiet', copy.backToOverview);
+        backBtn.type = 'button';
+        backBtn.id = 'account-delete-back-overview';
+        backBtn.disabled = busy;
+        backBtn.addEventListener('click', returnToOverview);
+        actions.append(backBtn);
+      }
+      shell.append(actions);
     } else if (stage === 'progress' && progress) {
       const info = describeCleanupProgress(progress, getLocale());
       shell.append(el(doc, 'h3', '', copy.statusHeading));
@@ -693,7 +768,9 @@ export function createAccountCleanupController({
         shell.append(el(doc, 'p', 'small muted', `${copy.refLabel}: ${operationId}`));
       }
       shell.append(el(doc, 'p', 'account-delete-status-summary', info.summaryText));
-      shell.append(el(doc, 'p', 'small muted', info.accessText));
+      if (info.accessText) {
+        shell.append(el(doc, 'p', 'small muted', info.accessText));
+      }
       if (info.scopeNote) {
         shell.append(el(doc, 'p', 'small muted', info.scopeNote));
       }
@@ -735,6 +812,14 @@ export function createAccountCleanupController({
       refreshBtn.disabled = busy;
       refreshBtn.addEventListener('click', () => checkProgress(operationId));
       actions.append(refreshBtn);
+      if (!info.businessRevoked && getSession?.()) {
+        const backBtn = el(doc, 'button', 'quiet', copy.backToOverview);
+        backBtn.type = 'button';
+        backBtn.id = 'account-delete-back-overview';
+        backBtn.disabled = busy;
+        backBtn.addEventListener('click', returnToOverview);
+        actions.append(backBtn);
+      }
       shell.append(actions);
     }
 

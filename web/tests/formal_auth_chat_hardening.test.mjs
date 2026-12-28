@@ -495,6 +495,12 @@ test(
     // Zero upstream calls leaked across every rejected CSRF attempt!
     assert.equal(calls.length, callsAfterSignIn);
 
+    // 2c-bis) GET with empty Origin: "" is also rejected fail-closed with 403 origin_denied (P2-3)
+    const emptyOriginGet = await callApi('timeline', { ...a, origin: '' });
+    assert.equal(emptyOriginGet.statusCode, 403);
+    assert.equal(emptyOriginGet.json.error, 'origin_denied');
+    assert.equal(calls.length, callsAfterSignIn);
+
     // 2d) Legitimate same-origin request with full Fetch Metadata + matching Referer + X-Chat-Session succeeds
     reply({ version: 'LIO-timeline.4', conversation_id: null, next_before: null, messages: [] });
     const ok = await callApi('timeline', {
@@ -527,12 +533,16 @@ test(
     delete process.env.VERCEL_ENV;
     delete process.env.VERCEL_URL;
 
-    // 2f) Form endpoint (_form.js / early-access.js) blocks cross-origin CSRF too
+    // 2f) Form endpoint (_form.js / early-access.js) blocks missing/empty/cross-origin Host & Origin fail-closed (P1-2)
     for (const formHeaders of [
+      { 'content-type': 'application/json' },
+      { host: 'go2china.space', 'content-type': 'application/json' },
+      { origin: 'https://go2china.space', 'content-type': 'application/json' },
+      { host: 'go2china.space', origin: '', 'content-type': 'application/json' },
       { host: 'go2china.space', origin: 'https://evil.example', 'content-type': 'application/json' },
-      { host: 'go2china.space', 'sec-fetch-site': 'cross-site', 'content-type': 'application/json' },
-      { host: 'go2china.space', 'sec-fetch-mode': 'navigate', 'content-type': 'application/json' },
-      { host: 'go2china.space', referer: 'https://evil.example/form', 'content-type': 'application/json' },
+      { host: 'go2china.space', origin: 'https://go2china.space', 'sec-fetch-site': 'cross-site', 'content-type': 'application/json' },
+      { host: 'go2china.space', origin: 'https://go2china.space', 'sec-fetch-mode': 'navigate', 'content-type': 'application/json' },
+      { host: 'go2china.space', origin: 'https://go2china.space', referer: 'https://evil.example/form', 'content-type': 'application/json' },
     ]) {
       const req = { method: 'POST', headers: formHeaders, body: { name: 'A', email: 'a@b.co', source: 'Search', consentAbroad: true } };
       let out;
@@ -1026,6 +1036,57 @@ test(
       `{"confirmation":"DELETE_ACCOUNT","registry_digest":"${regDigest}","version":"CLEANUP-API@1"}`,
     );
 
+    // Cleanup 503 ErrorResponse with HK error.recovery='reconcile_original' relays recovery & retry cleanly (P2-1)
+    reply(
+      {
+        request_id: 'req-hk-503',
+        error: {
+          code: 'CLEANUP_OUTCOME_UNKNOWN',
+          category: 'dependency',
+          outcome: 'unknown',
+          recovery: 'reconcile_original',
+          message_en: 'Unavailable',
+          message_zh: '暂不可用',
+        },
+      },
+      503,
+    );
+    const err503 = await callApi('cleanup-confirm', {
+      ...alice,
+      cookie: `${alice.cookie}; ${cleanupCookieA}`,
+      method: 'POST',
+      value: { operation_id: opId, registry_digest: regDigest, confirmation: DELETE_CONFIRMATION_LITERAL },
+    });
+    assert.equal(err503.statusCode, 503);
+    assert.equal(err503.json.error.code, 'CLEANUP_OUTCOME_UNKNOWN');
+    assert.equal(err503.json.error.recovery, 'reconcile_original');
+    assert.equal(err503.json.retry, 'reconcile_original');
+
+    // Reconciling after confirm 503 via prepared cleanup cookie: when HK reports revoked, clears chat cookies AND upgrades cleanup cookie to 24h progress mode (P2-3)
+    reply({
+      version: 'CLEANUP-API@1',
+      operation_id: opId,
+      phase: 'confirmed',
+      status: 'in_progress',
+      online_status: 'in_progress',
+      revision: 1,
+      steps: [{ target: 'business/message', state: 'in_progress' }],
+      obligations: { backups: 'unverified_30_day_rolling', other_devices: 'pending_actual_receipts', external: 'unverified' },
+      complete_scope: 'frozen_online_domains_only',
+      business_access: 'revoked',
+    });
+    const upgradedProg = await callApi('cleanup-progress', {
+      ...alice,
+      cookie: `${alice.cookie}; ${cleanupCookieA}`,
+      query: '&operation_id=' + opId,
+    });
+    assert.equal(upgradedProg.statusCode, 200);
+    const upgradedCookies = extractCookies(upgradedProg.headers['set-cookie']);
+    assert.ok(upgradedCookies.get('__Host-g2c-chat').full.includes('Max-Age=0'));
+    assert.ok(upgradedCookies.get('__Host-g2c-login').full.includes('Max-Age=0'));
+    const maxAgeMatch = upgradedCookies.get('__Host-g2c-cleanup').full.match(/Max-Age=(\d+)/);
+    assert.ok(maxAgeMatch && Number(maxAgeMatch[1]) > 70000, 'cleanup cookie should upgrade to 24h progress window');
+
     // Confirmed deletion clears __Host-g2c-chat + __Host-g2c-login and retains restricted __Host-g2c-cleanup for progress reads
     reply({
       version: 'CLEANUP-API@1',
@@ -1091,21 +1152,73 @@ test(
     assert.equal(postProg.json.status, 'in_progress'); // never falsely reported as overall complete!
 
     // Cross-device progress lookup (started on iOS App -> queried from Web with Bearer JWT)
+    // Real HK wire envelope: { request_id, progress: { operation_id, revision, status, steps, reasons } } (P0-1)
+    const longTarget192 = 'business/' + 'a'.repeat(183);
+    assert.equal(longTarget192.length, 192);
     reply({
-      version: 'CJ-CLEANUP-PROGRESS-READ@0.1.0-rc.2',
-      operation_id: 'op-ios-app-999',
-      revision: 3,
-      status: 'in_progress',
-      steps: [{ target: 'business/trip-authoritative', state: 'in_progress' }],
-      reasons: ['original_call_in_progress'],
+      request_id: 'req-cross-1',
+      progress: {
+        operation_id: 'op-ios-app-999',
+        revision: 3,
+        status: 'awaiting_revocation',
+        steps: [
+          {
+            target: longTarget192,
+            state: 'pending',
+            reason: 'revocation_unconfirmed',
+          },
+        ],
+        reasons: ['coverage_incomplete'],
+      },
     });
-    const crossDevice = await callApi('cleanup-progress', {
+    const crossDeviceAwait = await callApi('cleanup-progress', {
       ...bob,
       query: '&operation_id=op-ios-app-999',
     });
-    assert.equal(crossDevice.statusCode, 200);
+    assert.equal(crossDeviceAwait.statusCode, 200);
     assert.equal(calls.at(-1).url, `${HK}/v1/account-cleanup-progress?operation_id=op-ios-app-999`);
     assert.equal(calls.at(-1).init.headers.Authorization, 'Bearer ' + bob.grant.access_token);
+    assert.equal(crossDeviceAwait.json.status, 'awaiting_revocation');
+    assert.equal(crossDeviceAwait.json.steps[0].target, longTarget192);
+
+    // Cross-device status='complete' unwrapped from HK { request_id, progress } envelope
+    reply({
+      request_id: 'req-cross-2',
+      progress: {
+        operation_id: 'op-ios-app-999',
+        revision: 5,
+        status: 'complete',
+        steps: [{ target: 'business/trip-authoritative', state: 'confirmed', reason: 'original_result_confirmed' }],
+        reasons: [],
+      },
+    });
+    const crossDeviceDone = await callApi('cleanup-progress', {
+      ...bob,
+      query: '&operation_id=op-ios-app-999',
+    });
+    assert.equal(crossDeviceDone.statusCode, 200);
+    assert.equal(crossDeviceDone.json.status, 'complete');
+
+    // Cross-device rejects unwrapped/mismatched HK responses fail-closed with 502
+    reply({ operation_id: 'op-ios-app-999', revision: 1, status: 'in_progress', steps: [], reasons: [] });
+    assert.equal(
+      (await callApi('cleanup-progress', { ...bob, query: '&operation_id=op-ios-app-999' })).statusCode,
+      502,
+    );
+    reply({
+      request_id: 'req-cross-wrong',
+      progress: {
+        operation_id: 'op-different-999',
+        revision: 1,
+        status: 'in_progress',
+        steps: [{ target: 'business/message', state: 'in_progress', reason: 'original_call_in_progress' }],
+        reasons: [],
+      },
+    });
+    assert.equal(
+      (await callApi('cleanup-progress', { ...bob, query: '&operation_id=op-ios-app-999' })).statusCode,
+      502,
+    );
 
     // --- 6b) Account Cleanup UI Controller full behavioral proof ---
     const doc = createFakeDoc();
@@ -1140,12 +1253,12 @@ test(
     assert.equal(dialog.open, false);
     assert.equal(uiCalls.length, 0);
 
-    // Prepare fails with 503 unknown -> enters prepare_unknown -> reconciles strictly with SAME action_id!
+    // Prepare fails with 503 unknown (HK ErrorResponse error.recovery='reconcile_original') -> reconciles with SAME action_id!
     ctrl.open();
     nextHandlers.push(async () => {
       const err = new Error('timeout');
       err.status = 503;
-      err.data = { error: { code: 'CLEANUP_OUTCOME_UNKNOWN' }, retry: 'reconcile_original' };
+      err.data = { error: { code: 'CLEANUP_OUTCOME_UNKNOWN', recovery: 'reconcile_original' } };
       throw err;
     });
     await ctrl.startPrepare();
@@ -1216,7 +1329,7 @@ test(
     nextHandlers.push(async () => {
       const err = new Error('network drop');
       err.status = 503;
-      err.data = { retry: 'reconcile_original' };
+      err.data = { error: { code: 'CLEANUP_OUTCOME_UNKNOWN', recovery: 'reconcile_original' } };
       throw err;
     });
     await ctrl.submitConfirmation();
@@ -1279,6 +1392,34 @@ test(
       );
       assert.equal(descOnlineDone.fullyErased, false);
       assert.ok(descOnlineDone.scopeNote.length > 0);
+
+      // P0-1: Cross-device 'awaiting_revocation' & 'complete' (without phase/business_access) still show obligations & honest scope, never misleading "unchanged"!
+      const descCrossAwait = describeCleanupProgress(
+        { operation_id: 'op-ios-1', revision: 1, status: 'awaiting_revocation', steps: [], reasons: [] },
+        loc,
+      );
+      assert.equal(descCrossAwait.summaryKey, 'stateAwaitingRevocation');
+      assert.equal(descCrossAwait.fullyErased, false);
+      assert.equal(descCrossAwait.obligations.length, 3);
+      assert.ok(descCrossAwait.accessText.length > 0);
+
+      const descCrossComplete = describeCleanupProgress(
+        { operation_id: 'op-ios-1', revision: 5, status: 'complete', steps: [], reasons: [] },
+        loc,
+      );
+      assert.equal(descCrossComplete.summaryKey, 'stateOnlineComplete');
+      assert.equal(descCrossComplete.fullyErased, false);
+      assert.equal(descCrossComplete.obligations.length, 3);
+      assert.ok(descCrossComplete.scopeNote.length > 0);
+      assert.equal(descCrossComplete.accessText, ''); // never fabricates "unchanged" on cross-device complete!
+
+      // P2-3: status='unknown' takes precedence over online_status='complete'
+      const descUnknownWins = describeCleanupProgress(
+        { phase: 'confirmed', status: 'unknown', online_status: 'complete', business_access: 'revoked' },
+        loc,
+      );
+      assert.equal(descUnknownWins.summaryKey, 'stateUnknown');
+      assert.equal(descUnknownWins.fullyErased, false);
     }
 
     // --- 6c) Strict CSP, ask-lio.html landmarks & permitsText() audit across all new copy ---
@@ -1459,6 +1600,131 @@ test('Journey preserves original client_action_id across network drop, distingui
     returnBtn.click();
     assert.equal(cleanupCtrl.state.stage, 'confirm');
     assert.equal(cleanupCtrl.state.operationId, 'op-same-1');
+
+    // 7e) P1-1: status='blocked' followed by page reload MUST NOT deadlock on blank progress modal!
+    const blockedStorage = createMemoryStorage();
+    const blockedDialog1 = doc.createElement('dialog');
+    const blockedCtrl1 = createAccountCleanupController({
+      doc,
+      dialogEl: blockedDialog1,
+      getSession: () => ({ authenticated: true, session_id: 'sid-blocked-1' }),
+      getLocale: () => 'en',
+      storage: blockedStorage,
+      request: async (op) => {
+        if (op === 'cleanup-prepare') {
+          return {
+            version: 'CLEANUP-API@1',
+            operation_id: 'op-blocked-1',
+            phase: 'prepared',
+            registry_digest: regDigest,
+            revision: 0,
+            confirmation: DELETE_CONFIRMATION_LITERAL,
+          };
+        }
+        if (op === 'cleanup-confirm') {
+          return {
+            version: 'CLEANUP-API@1',
+            operation_id: 'op-blocked-1',
+            phase: 'prepared',
+            status: 'blocked',
+            revision: 0,
+            steps: [{ target: 'business/message', state: 'blocked' }],
+            business_access: 'unchanged',
+          };
+        }
+        throw new Error('unexpected ' + op);
+      },
+    });
+    blockedCtrl1.open();
+    await blockedCtrl1.startPrepare();
+    const bAck = blockedDialog1.findById('account-delete-ack');
+    const bInp = blockedDialog1.findById('account-delete-confirm-input');
+    bAck.checked = true;
+    bAck.dispatchEvent({ type: 'change', target: bAck });
+    bInp.value = DELETE_CONFIRMATION_LITERAL;
+    bInp.dispatchEvent({ type: 'input', target: bInp });
+    await blockedCtrl1.submitConfirmation();
+    assert.equal(blockedCtrl1.state.stage, 'progress');
+    // Non-revoked progress exposes Back button to overview (P2-3)
+    assert.ok(blockedDialog1.findById('account-delete-back-overview'));
+
+    // Simulate full browser reload with the persisted storage (in-memory progress is now null!)
+    const blockedDialog2 = doc.createElement('dialog');
+    const blockedCtrl2 = createAccountCleanupController({
+      doc,
+      dialogEl: blockedDialog2,
+      getSession: () => ({ authenticated: true, session_id: 'sid-blocked-1' }),
+      getLocale: () => 'en',
+      storage: blockedStorage,
+      request: async () => {
+        throw new Error('should not auto-fetch on open');
+      },
+    });
+    blockedCtrl2.open();
+    assert.equal(blockedCtrl2.state.stage, 'confirm_unknown');
+    assert.ok(
+      blockedDialog2.findById('account-delete-reconcile-confirm'),
+      'reloaded modal after blocked status must render recovery action, never blank dialog',
+    );
+
+    // 7f) P2-3: Cross-device lookup (non-revoked) exposes Back to overview and closing resets to overview
+    const crossDialog = doc.createElement('dialog');
+    const crossCtrl = createAccountCleanupController({
+      doc,
+      dialogEl: crossDialog,
+      getSession: () => ({ authenticated: true, session_id: 'sid-cross-ui' }),
+      getLocale: () => 'zh',
+      storage: createMemoryStorage(),
+      request: async (op) => {
+        assert.equal(op, 'cleanup-progress');
+        return {
+          version: 'CLEANUP-API@1',
+          operation_id: 'op-app-cross-1',
+          status: 'awaiting_revocation',
+          revision: 1,
+          steps: [{ target: 'business/message', state: 'pending' }],
+        };
+      },
+    });
+    crossCtrl.open();
+    await crossCtrl.checkProgress('op-app-cross-1');
+    assert.equal(crossCtrl.state.stage, 'progress');
+    assert.match(crossDialog.textContent, /等待终止账号访问权限/);
+    assert.match(crossDialog.textContent, /滚动 30 天备份/);
+    assert.ok(crossDialog.findById('account-delete-back-overview'));
+    crossCtrl.cancelAndClose();
+    crossCtrl.open();
+    assert.equal(crossCtrl.state.stage, 'overview');
+
+    // 7g) P1-3: journey.js forwards exact 409 stale_session & 403 ACCOUNT_RETIRED error objects to onUnauthorized(err)
+    const unauthErrors = [];
+    for (const [status, data] of [
+      [409, { error: 'stale_session' }],
+      [403, { error: { code: 'ACCOUNT_RETIRED' } }],
+      [401, { error: 'session_required' }],
+    ]) {
+      const j = createJourney({
+        root,
+        locale: () => 'en',
+        accountKey: 'sid-err-' + status,
+        getConversation: () => 'lio-dialogue-' + '4'.repeat(32),
+        onUnauthorized: (err) => unauthErrors.push(err),
+        request: async () => {
+          const e = new Error('auth error');
+          e.status = status;
+          e.data = data;
+          throw e;
+        },
+      });
+      await j.refresh();
+      j.destroy({ clearPending: true });
+    }
+    assert.equal(unauthErrors.length, 3);
+    assert.equal(unauthErrors[0].status, 409);
+    assert.equal(unauthErrors[0].data.error, 'stale_session');
+    assert.equal(unauthErrors[1].status, 403);
+    assert.equal(unauthErrors[1].data.error.code, 'ACCOUNT_RETIRED');
+    assert.equal(unauthErrors[2].status, 401);
   } finally {
     delete globalThis.document;
     delete globalThis.sessionStorage;
@@ -1481,6 +1747,8 @@ test('chat.js and provider-login.js wire isolation, draft recovery, receipt vali
     'createAccountCleanupController',
     'x-chat-account-tag',
     'toLegacyWireLocale(locale)',
+    'onUnauthorized: (err) => sessionLost(err || new ApiError(401, {}), n)',
+    "if (pending && statusKey !== 'mismatch') refresh();",
   ]) {
     assert.ok(chatSrc.includes(symbol), `web/chat/chat.js missing required hardening symbol: ${symbol}`);
   }

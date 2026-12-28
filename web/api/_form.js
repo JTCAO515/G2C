@@ -60,6 +60,14 @@ async function readJson(req) {
 
 function isSameOriginFormRequest(req) {
   const headers = req.headers || {};
+  const preview =
+    process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL
+      ? String(process.env.VERCEL_URL).toLowerCase()
+      : null;
+  const host = typeof headers.host === "string" ? headers.host.toLowerCase() : "";
+  if (!host || (host !== "go2china.space" && (!preview || host !== preview))) return false;
+  const expectedOrigin = "https://" + host;
+  if (headers.origin !== expectedOrigin) return false;
   const secFetchSite = headers["sec-fetch-site"];
   if (typeof secFetchSite === "string" && secFetchSite.toLowerCase() !== "same-origin") return false;
   const secFetchMode = headers["sec-fetch-mode"];
@@ -70,15 +78,6 @@ function isSameOriginFormRequest(req) {
     return false;
   const secFetchDest = headers["sec-fetch-dest"];
   if (typeof secFetchDest === "string" && secFetchDest.toLowerCase() !== "empty") return false;
-  const preview =
-    process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL
-      ? String(process.env.VERCEL_URL).toLowerCase()
-      : null;
-  const rawHost = typeof headers.host === "string" ? headers.host.toLowerCase() : "";
-  const allowedHost = rawHost ? rawHost === "go2china.space" || (preview && rawHost === preview) : true;
-  if (!allowedHost) return false;
-  const expectedOrigin = "https://" + (rawHost || "go2china.space");
-  if (headers.origin !== undefined && headers.origin !== expectedOrigin) return false;
   if (typeof headers.referer === "string" && headers.referer) {
     try {
       if (new URL(headers.referer).origin !== expectedOrigin) return false;
