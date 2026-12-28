@@ -590,6 +590,14 @@ struct LioToolsView: View {
             ))
                 .accessibilityIdentifier("lio.tools.essentials.title")
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: LioTheme.Spacing.xs), count: columnCount), spacing: LioTheme.Spacing.xs) {
+                essentialLink(
+                    title: LioTool.chinaSim.name(language),
+                    subtitle: LioTool.chinaSim.summary(language),
+                    symbol: LioTool.chinaSim.symbol,
+                    id: LioTool.chinaSim.identifier
+                ) {
+                    LioChinaSimView(language: language)
+                }
                 if LioAppStoreReleaseFeature.showsESIMToolkitEntry() {
                     essentialLink(
                         title: language.pick(

@@ -17,6 +17,7 @@ const FOOTER_CHROME: Record<
     partnershipsLabel: string;
     icpLabel: string;
     concierge: string;
+    sim: string;
     cities: string;
     tickets: string;
     compare: string;
@@ -30,6 +31,7 @@ const FOOTER_CHROME: Record<
     partnershipsLabel: 'Partnerships',
     icpLabel: 'ICP Filing',
     concierge: 'Concierge',
+    sim: 'China Sim',
     cities: 'Cities',
     tickets: 'Tickets',
     compare: 'Compare',
@@ -42,6 +44,7 @@ const FOOTER_CHROME: Record<
     partnershipsLabel: '商务合作',
     icpLabel: 'ICP 备案',
     concierge: '双语礼宾',
+    sim: '5分钟模拟器',
     cities: '城市指南',
     tickets: '门票攻略',
     compare: '城市对比',
@@ -54,6 +57,7 @@ const FOOTER_CHROME: Record<
     partnershipsLabel: '提携・お問い合わせ',
     icpLabel: 'ICP 届出',
     concierge: 'コンシェルジュ',
+    sim: '5分シミュレーター',
     cities: '都市ガイド',
     tickets: 'チケット',
     compare: '都市比較',
@@ -66,6 +70,7 @@ const FOOTER_CHROME: Record<
     partnershipsLabel: '제휴 문의',
     icpLabel: 'ICP 등록',
     concierge: '컨시어지',
+    sim: '5분 시뮬레이터',
     cities: '도시 가이드',
     tickets: '티켓 안내',
     compare: '도시 비교',
@@ -78,6 +83,7 @@ const FOOTER_CHROME: Record<
     partnershipsLabel: 'Partenariats',
     icpLabel: 'Déclaration ICP',
     concierge: 'Conciergerie',
+    sim: 'Simulateur',
     cities: 'Villes',
     tickets: 'Billets',
     compare: 'Comparer',
@@ -90,6 +96,7 @@ const FOOTER_CHROME: Record<
     partnershipsLabel: 'Alianzas',
     icpLabel: 'Registro ICP',
     concierge: 'Conserjería',
+    sim: 'Simulador',
     cities: 'Ciudades',
     tickets: 'Entradas',
     compare: 'Comparar',
@@ -102,6 +109,7 @@ const FOOTER_CHROME: Record<
     partnershipsLabel: 'Партнёрство',
     icpLabel: 'Регистрация ICP',
     concierge: 'Консьерж',
+    sim: 'Симулятор',
     cities: 'Города',
     tickets: 'Билеты',
     compare: 'Сравнение',
@@ -114,6 +122,7 @@ const FOOTER_CHROME: Record<
     partnershipsLabel: 'Partnerschaften',
     icpLabel: 'ICP-Registrierung',
     concierge: 'Concierge',
+    sim: 'China-Simulator',
     cities: 'Städte',
     tickets: 'Tickets',
     compare: 'Vergleich',
@@ -126,6 +135,7 @@ const FOOTER_CHROME: Record<
     partnershipsLabel: 'الشراكات',
     icpLabel: 'تسجيل ICP',
     concierge: 'الكونسيرج',
+    sim: 'محاكي الصين',
     cities: 'المدن',
     tickets: 'التذاكر',
     compare: 'المقارنة',
@@ -165,7 +175,7 @@ const fc = FOOTER_CHROME[copy.code];
         </a>
       ))}
     </nav>
-    <p class="copy">© <span id="year">2026</span> <span data-i18n="companyName">{copy.footer.companyName}</span> · <a href={`${guidePrefix}/guides`}>{copy.nav.guides}</a> · <a href={`${toolPrefix}/tools`}>{copy.nav.tools}</a> · <a href="/concierge">{fc.concierge}</a> · <a href="/cities">{fc.cities}</a> · <a href="/tickets">{fc.tickets}</a> · <a href="/compare">{fc.compare}</a> · <a href="/methodology">{copy.footer.methodology}</a> · <a href="/credits">{copy.footer.credits}</a> · <a href="/terms">{fc.terms}</a> · <a href="/refund-policy">{fc.refundPolicy}</a> · <a href="/support">{fc.supportLink}</a> · <a href="/privacy" data-i18n="privacyLink">{copy.footer.privacy}</a></p>
+    <p class="copy">© <span id="year">2026</span> <span data-i18n="companyName">{copy.footer.companyName}</span> · <a href={`${guidePrefix}/guides`}>{copy.nav.guides}</a> · <a href={`${toolPrefix}/tools`}>{copy.nav.tools}</a> · <a href={`${toolPrefix}/sim`}>{fc.sim}</a> · <a href="/concierge">{fc.concierge}</a> · <a href="/cities">{fc.cities}</a> · <a href="/tickets">{fc.tickets}</a> · <a href="/compare">{fc.compare}</a> · <a href="/methodology">{copy.footer.methodology}</a> · <a href="/credits">{copy.footer.credits}</a> · <a href="/terms">{fc.terms}</a> · <a href="/refund-policy">{fc.refundPolicy}</a> · <a href="/support">{fc.supportLink}</a> · <a href="/privacy" data-i18n="privacyLink">{copy.footer.privacy}</a></p>
     <p class="foot-colophon">
       <span>Crafted by <a href="https://contextjump.tech" rel="noopener">ContextJump Tech</a></span>
     </p>

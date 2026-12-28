@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import { getToolChromeCopy } from '../data/tools-chrome';
+import { CHINA_SIM_UI } from '../data/china-sim-i18n';
 import { TOOLS_UI } from '../data/tools-ui';
 import { TOOLS_W3_UI } from '../data/tools-w3-ui';
 import { TOOLS_B110_UI } from '../data/tools-b110-ui';
@@ -34,6 +35,8 @@ const canonical = canonicalUrl(localizedSubpath(locale, '/tools'));
 const alternates = alternateLinksForSubpath('/tools', TOOL_LOCALES);
 const langRoutes = toolLangRoutesFor('/tools');
 
+const simCopy = CHINA_SIM_UI[locale];
+const simHref = localizedSubpath(locale, '/sim');
 const visaHref = localizedSubpath(locale, '/tools/visa-free-checker');
 const ticketHref = localizedSubpath(locale, '/tools/china-ticket-release-calculator');
 const feeHref = localizedSubpath(locale, '/tools/alipay-wechat-fee-calculator');
@@ -44,6 +47,7 @@ const esimHref = localizedSubpath(locale, '/tools/china-esim-compatibility-check
 const allergyHref = localizedSubpath(locale, '/tools/chinese-allergy-halal-card');
 
 const cards = [
+  { href: simHref, eyebrow: simCopy.eyebrow, heading: simCopy.heading, desc: simCopy.seoDesc },
   { href: visaHref, eyebrow: ui.visa.eyebrow, heading: ui.visa.heading, desc: ui.visa.seoDesc },
   { href: ticketHref, eyebrow: ui.ticket.eyebrow, heading: ui.ticket.heading, desc: ui.ticket.seoDesc },
   { href: feeHref, eyebrow: w3.fee.eyebrow, heading: w3.fee.heading, desc: w3.fee.seoDesc },

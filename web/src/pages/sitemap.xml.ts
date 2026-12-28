@@ -23,7 +23,7 @@ import {
   getAllCities,
 } from '../lib/city-data';
 
-const LASTMOD = '2026-12-28';
+const LASTMOD = '2026-12-29';
 
 function renderLocalizedGroup(
   subpath: string,
@@ -68,6 +68,7 @@ ${homeAlternates.join('\n')}
     renderLocalizedGroup(`/guides/${slug}`, GUIDE_LAST_VERIFIED[slug], GUIDE_LOCALES),
   );
 
+  const simUrls = renderLocalizedGroup('/sim', LASTMOD, TOOL_LOCALES);
   const toolIndexUrls = renderLocalizedGroup('/tools', LASTMOD, TOOL_LOCALES);
   const visaToolUrls = renderLocalizedGroup('/tools/visa-free-checker', ARRIVAL_RULES_CHECKED_AT, TOOL_LOCALES);
   const ticketToolUrls = renderLocalizedGroup(
@@ -119,6 +120,7 @@ ${homeAlternates.join('\n')}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${homeUrls.join('\n')}
+${simUrls.join('\n')}
 ${guideIndexUrls.join('\n')}
 ${guideDetailUrls.join('\n')}
 ${toolIndexUrls.join('\n')}
