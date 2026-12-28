@@ -1,4 +1,5 @@
 import { linkStorage, tripStarter } from './providers.js';
+import { purgeAccountStorage } from './session-isolation.js';
 
 const params = new URLSearchParams(location.search);
 const provider = params.get('method');
@@ -61,6 +62,11 @@ async function start() {
       if (!identityToken) throw new Error('Missing identity token');
       const grant = await exchange('provider', { method: provider, state, id_token: identityToken });
       if (!grant.authenticated || !grant.session_id) throw new Error('No session');
+      try {
+        purgeAccountStorage(sessionStorage);
+      } catch {
+        /* Storage clearing is best-effort in privacy-locked browsers. */
+      }
       if (typeof BroadcastChannel === 'function') {
         const channel = new BroadcastChannel('g2c-account-events');
         channel.postMessage('session changed');

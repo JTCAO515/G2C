@@ -1,14 +1,18 @@
 // Same-origin browser transport for the signed G2C account and Ask Lio APIs.
 "use strict";
 
-const { createHash } = require("node:crypto");
+const { createHash, createHmac } = require("node:crypto");
 const {
   SESSION,
   OAUTH,
+  CLEANUP,
   JWT,
   cookie,
+  clearCookie,
   sessionKey,
   newId,
+  safeEqual,
+  accountTag,
   seal,
   unseal,
   fromGrant,
@@ -28,6 +32,8 @@ const GET = new Set([
   "preview",
   "v2-events",
   "v2-snapshot",
+  "cleanup-preparation",
+  "cleanup-progress",
 ]);
 const POST = new Set([
   "nonce",
@@ -45,6 +51,8 @@ const POST = new Set([
   "decline",
   "undo",
   "v2-turns",
+  "cleanup-prepare",
+  "cleanup-confirm",
 ]);
 const ACCOUNT = new Set(["nonce", "provider", "link", "login", "setup", "email-code", "challenge"]);
 const TRIP_WRITES = {
@@ -143,9 +151,12 @@ function providerId(service) {
 }
 
 // Never forward arbitrary browser headers, cookies, origins or targets.
-async function upstream(path, { token, bytes, media = "application/json" } = {}) {
+async function upstream(path, { token, bytes, media = "application/json", authScheme = "Bearer" } = {}) {
   const headers = { Accept: "application/json" };
-  if (token) headers.Authorization = "Bearer " + token;
+  if (token) {
+    if (authScheme !== "Bearer" && authScheme !== "Cleanup") throw new Problem(500, "invalid_auth_scheme");
+    headers.Authorization = authScheme + " " + token;
+  }
   if (bytes) headers["Content-Type"] = media;
   const response = await fetch(HK + path, {
     headers,
@@ -161,7 +172,13 @@ async function upstream(path, { token, bytes, media = "application/json" } = {})
     if (!response.ok) return { response, data: { error: "upstream_unavailable" } };
     throw new Problem(502, "invalid_upstream_response");
   }
-  const limit = path.startsWith("/v2/account-") || path === "/v2/demo-session-renewals" ? 65536 : 4_500_000;
+  const limit =
+    path.startsWith("/v2/account-") ||
+    path === "/v2/demo-session-renewals" ||
+    path.startsWith("/v1/account-cleanup-") ||
+    path.startsWith("/v4/cleanup-")
+      ? 65536
+      : 4_500_000;
   if (Number(response.headers.get("content-length")) > limit)
     throw new Problem(502, "invalid_upstream_response");
   const parts = [];
@@ -177,7 +194,10 @@ async function upstream(path, { token, bytes, media = "application/json" } = {})
   };
 }
 
-function relay(res, result) {
+function relay(res, result, { clearSessionOn401 = false } = {}) {
+  if (clearSessionOn401 && result.response.status === 401) {
+    res.setHeader("Set-Cookie", [clearCookie(SESSION)]);
+  }
   const retry = result.response.headers.get("retry-after");
   if (retry && /^\d{1,6}$/.test(retry)) res.setHeader("Retry-After", retry);
   return respond(res, result.response.status, result.data);
@@ -222,11 +242,23 @@ function readOptions(data) {
   };
 }
 
+function setAccountTagHeader(res, session, key) {
+  const tag = session ? accountTag(session.subject, key) : null;
+  if (tag) res.setHeader("X-Chat-Account-Tag", tag);
+}
+
 function grantReply(res, result, key, prior = null, moreCookies = []) {
-  if (!result.response.ok) return authError(res, result);
+  if (!result.response.ok) {
+    if (prior && result.response.status === 401) {
+      res.setHeader("Set-Cookie", [clearCookie(SESSION)]);
+    }
+    return authError(res, result);
+  }
   const session = fromGrant(result.data, prior);
   if (!session) throw new Problem(502, "invalid_account_grant");
-  res.setHeader("Set-Cookie", [seal(SESSION, session, key), ...moreCookies]);
+  setAccountTagHeader(res, session, key);
+  const cookies = [seal(SESSION, session, key), ...(prior ? [] : [clearCookie(CLEANUP)]), ...moreCookies];
+  res.setHeader("Set-Cookie", cookies);
   return respond(res, 200, status(session));
 }
 
@@ -283,12 +315,12 @@ async function account(req, res, op, key) {
       !intent ||
       intent.method !== asked ||
       typeof value.state !== "string" ||
-      value.state !== intent.state ||
+      !safeEqual(value.state, intent.state) ||
       typeof value.id_token !== "string" ||
       !JWT.test(value.id_token)
     )
       throw new Problem(403, "login_state_invalid");
-    const clear = cookie(OAUTH, "", 0);
+    const clear = clearCookie(OAUTH);
     res.setHeader("Set-Cookie", clear);
     const result = await sign({
       method: asked,
@@ -307,6 +339,15 @@ async function account(req, res, op, key) {
   }
   if (op === "challenge") {
     exact(value, ["email", "language"]);
+    if (
+      typeof value.email !== "string" ||
+      !value.email.trim() ||
+      value.email.length > 254 ||
+      typeof value.language !== "string" ||
+      !/^[a-z]{2}(?:-[A-Za-z0-9]{2,8})?$/.test(value.language)
+    ) {
+      invalid();
+    }
     const result = await post("/v2/account-email-challenges", {
       version: "ACCOUNT-email-challenge.1",
       ...value,
@@ -326,9 +367,9 @@ async function account(req, res, op, key) {
   if (op === "link") {
     exact(value, ["challenge_id", "code"]);
     const intent = unseal(req, OAUTH, key);
-    if (!intent || intent.method !== "link" || intent.challenge !== value.challenge_id)
+    if (!intent || intent.method !== "link" || !safeEqual(intent.challenge, value.challenge_id))
       throw new Problem(403, "login_state_invalid");
-    return grantReply(res, await sign({ method: "link", ...value }), key, null, [cookie(OAUTH, "", 0)]);
+    return grantReply(res, await sign({ method: "link", ...value }), key, null, [clearCookie(OAUTH)]);
   }
   exact(
     value,
@@ -563,6 +604,345 @@ function message(value) {
     invalid();
 }
 
+const CLEANUP_ID_RE = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$/;
+const CLEANUP_ACTION_RE = /^[A-Za-z0-9][A-Za-z0-9_.-]{7,95}$/;
+const HEX64_RE = /^[a-f0-9]{64}$/;
+const CLEANUP_TARGET_RE = /^[A-Za-z0-9][A-Za-z0-9_./:-]{0,127}$/;
+const CLEANUP_TOKEN_RE = /^[A-Za-z0-9._~+/-]{16,2048}={0,2}$/;
+const CLEANUP_ALLOWED_STATES = new Set([
+  "pending",
+  "in_progress",
+  "unknown",
+  "failed",
+  "confirmed",
+  "blocked",
+  "complete",
+  "awaiting_confirmation",
+]);
+const CLEANUP_ALLOWED_PHASES = new Set(["prepared", "confirmed", "revoked", "in_progress", "complete"]);
+const CLEANUP_ALLOWED_REASON_RE = /^[a-z0-9_]{1,64}$/;
+
+function validCleanupId(value) {
+  return typeof value === "string" && CLEANUP_ID_RE.test(value) && !value.includes("..");
+}
+
+function requireSessionBinding(req, session) {
+  if (!session) throw new Problem(401, "session_required");
+  const header = req.headers["x-chat-session"];
+  if (typeof header !== "string" || !header) throw new Problem(403, "csrf_required");
+  if (!safeEqual(header, session.id)) throw new Problem(409, "stale_session");
+}
+
+function cleanupError(res, result, { clearSessionOn401 = false } = {}) {
+  if (clearSessionOn401 && result.response.status === 401) {
+    res.setHeader("Set-Cookie", [clearCookie(SESSION)]);
+  }
+  const rawCode = result.data?.error?.code || result.data?.code;
+  const code = /^[A-Z][A-Z0-9_]{0,79}$/.test(rawCode || "") ? rawCode : "CLEANUP_UNAVAILABLE";
+  const retry = result.data?.retry;
+  const safe = { error: { code } };
+  if (["reconcile_original", "retry_safe_read", "do_not_retry"].includes(retry)) {
+    safe.retry = retry;
+  }
+  return relay(res, { response: result.response, data: safe });
+}
+
+function projectCleanupProgress(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    throw new Problem(502, "invalid_upstream_response");
+  }
+  const opId = raw.operation_id;
+  if (!validCleanupId(opId)) throw new Problem(502, "invalid_upstream_response");
+  if (typeof raw.status !== "string" || !CLEANUP_ALLOWED_STATES.has(raw.status)) {
+    throw new Problem(502, "invalid_upstream_response");
+  }
+  const out = {
+    version: typeof raw.version === "string" ? raw.version : "CLEANUP-API@1",
+    operation_id: opId,
+    status: raw.status,
+  };
+  if (typeof raw.phase === "string" && CLEANUP_ALLOWED_PHASES.has(raw.phase)) {
+    out.phase = raw.phase;
+  }
+  if (typeof raw.online_status === "string" && CLEANUP_ALLOWED_STATES.has(raw.online_status)) {
+    out.online_status = raw.online_status;
+  }
+  if (Number.isSafeInteger(raw.revision) && raw.revision >= 0) {
+    out.revision = raw.revision;
+  }
+  if (Array.isArray(raw.steps)) {
+    out.steps = raw.steps
+      .slice(0, 128)
+      .filter(
+        (s) =>
+          s &&
+          typeof s === "object" &&
+          typeof s.target === "string" &&
+          CLEANUP_TARGET_RE.test(s.target) &&
+          typeof s.state === "string" &&
+          CLEANUP_ALLOWED_STATES.has(s.state),
+      )
+      .map((s) => {
+        const step = { target: s.target, state: s.state };
+        if (typeof s.reason === "string" && CLEANUP_ALLOWED_REASON_RE.test(s.reason)) {
+          step.reason = s.reason;
+        }
+        return step;
+      });
+  } else {
+    out.steps = [];
+  }
+  if (Array.isArray(raw.reasons)) {
+    out.reasons = raw.reasons.filter((r) => typeof r === "string" && CLEANUP_ALLOWED_REASON_RE.test(r)).slice(0, 32);
+  }
+  if (raw.obligations && typeof raw.obligations === "object" && !Array.isArray(raw.obligations)) {
+    const obs = {};
+    for (const k of ["backups", "other_devices", "external"]) {
+      const v = raw.obligations[k];
+      if (typeof v === "string" && CLEANUP_ALLOWED_REASON_RE.test(v)) obs[k] = v;
+    }
+    if (Object.keys(obs).length) out.obligations = obs;
+  }
+  if (typeof raw.complete_scope === "string" && CLEANUP_ALLOWED_REASON_RE.test(raw.complete_scope)) {
+    out.complete_scope = raw.complete_scope;
+  }
+  if (raw.business_access === "revoked" || raw.business_access === "unchanged" || raw.business_access === "not_granted") {
+    out.business_access = raw.business_access;
+  }
+  if (typeof raw.reason === "string" && CLEANUP_ALLOWED_REASON_RE.test(raw.reason)) {
+    out.reason = raw.reason;
+  }
+  return out;
+}
+
+async function handleCleanupPrepare(req, res, session, key) {
+  const { value } = await body(req, "application/json", 1024);
+  exact(value, ["action_id"]);
+  const actionId = value.action_id;
+  if (typeof actionId !== "string" || !CLEANUP_ACTION_RE.test(actionId) || actionId.includes("..")) invalid();
+
+  const deviceId =
+    "web-" + createHmac("sha256", key).update("g2c-web-device:" + session.subject).digest("hex").slice(0, 24);
+  const stateRef = createHash("sha256")
+    .update("web-cleanup-state:" + session.id + ":" + actionId)
+    .digest("hex");
+  const devPayload = Buffer.from(
+    JSON.stringify({
+      action_id: "dev-" + actionId,
+      device_id: deviceId,
+      state_ref: stateRef,
+      version: "CLEANUP-DEVICE@4",
+    }),
+  );
+  const devRes = await upstream("/v4/cleanup-devices", {
+    token: session.token,
+    bytes: devPayload,
+    media: "application/octet-stream",
+  });
+  if (!devRes.response.ok) return cleanupError(res, devRes, { clearSessionOn401: true });
+  const bindingId = devRes.data?.binding_id;
+  if (!validCleanupId(bindingId)) throw new Problem(502, "invalid_upstream_response");
+
+  const prepPayload = Buffer.from(
+    JSON.stringify({
+      action_id: actionId,
+      binding_id: bindingId,
+      version: "CLEANUP-API@1",
+    }),
+  );
+  const prepRes = await upstream("/v1/account-cleanup-operations", {
+    token: session.token,
+    bytes: prepPayload,
+    media: "application/octet-stream",
+  });
+  if (!prepRes.response.ok) return cleanupError(res, prepRes, { clearSessionOn401: true });
+
+  const d = prepRes.data;
+  if (
+    d?.version !== "CLEANUP-API@1" ||
+    !validCleanupId(d.operation_id) ||
+    !HEX64_RE.test(d.registry_digest || "") ||
+    !validCleanupId(d.binding_id) ||
+    typeof d.progress_token !== "string" ||
+    !CLEANUP_TOKEN_RE.test(d.progress_token) ||
+    !Number.isSafeInteger(d.revision) ||
+    d.revision < 0 ||
+    d.confirmation !== "DELETE_ACCOUNT"
+  ) {
+    throw new Problem(502, "invalid_upstream_response");
+  }
+  const sealed = seal(
+    CLEANUP,
+    {
+      mode: "prepared",
+      subject: session.subject,
+      session_id: session.id,
+      action_id: actionId,
+      binding_id: d.binding_id,
+      operation_id: d.operation_id,
+      registry_digest: d.registry_digest,
+      progress_token: d.progress_token,
+      until: Date.now() + 3600 * 1000,
+    },
+    key,
+  );
+  res.setHeader("Set-Cookie", [sealed]);
+  return respond(res, 200, {
+    version: "CLEANUP-API@1",
+    operation_id: d.operation_id,
+    phase: typeof d.phase === "string" && CLEANUP_ALLOWED_PHASES.has(d.phase) ? d.phase : "prepared",
+    registry_digest: d.registry_digest,
+    revision: d.revision,
+    confirmation: "DELETE_ACCOUNT",
+  });
+}
+
+async function handleCleanupPreparation(req, res, session, key, url) {
+  const q = query(url, ["action_id"]);
+  const actionId = q.get("action_id");
+  if (!CLEANUP_ACTION_RE.test(actionId) || actionId.includes("..")) invalid();
+  const result = await upstream("/v1/account-cleanup-preparations?action_id=" + encodeURIComponent(actionId), {
+    token: session.token,
+  });
+  if (!result.response.ok) return cleanupError(res, result, { clearSessionOn401: true });
+  const data = result.data;
+  if (data?.version !== "CLEANUP-API@1" || !("preparation" in data)) {
+    throw new Problem(502, "invalid_upstream_response");
+  }
+  if (data.preparation === null) {
+    return respond(res, 200, { version: "CLEANUP-API@1", preparation: null });
+  }
+  const p = data.preparation;
+  if (
+    !p ||
+    typeof p !== "object" ||
+    !validCleanupId(p.operation_id) ||
+    !HEX64_RE.test(p.registry_digest || "") ||
+    !validCleanupId(p.binding_id) ||
+    typeof p.progress_token !== "string" ||
+    !CLEANUP_TOKEN_RE.test(p.progress_token) ||
+    !Number.isSafeInteger(p.revision) ||
+    p.revision < 0
+  ) {
+    throw new Problem(502, "invalid_upstream_response");
+  }
+  const sealed = seal(
+    CLEANUP,
+    {
+      mode: "prepared",
+      subject: session.subject,
+      session_id: session.id,
+      action_id: actionId,
+      binding_id: p.binding_id,
+      operation_id: p.operation_id,
+      registry_digest: p.registry_digest,
+      progress_token: p.progress_token,
+      until: Date.now() + 3600 * 1000,
+    },
+    key,
+  );
+  res.setHeader("Set-Cookie", [sealed]);
+  return respond(res, 200, {
+    version: "CLEANUP-API@1",
+    preparation: {
+      operation_id: p.operation_id,
+      phase: typeof p.phase === "string" && CLEANUP_ALLOWED_PHASES.has(p.phase) ? p.phase : "prepared",
+      registry_digest: p.registry_digest,
+      revision: p.revision,
+      confirmation: "DELETE_ACCOUNT",
+    },
+  });
+}
+
+async function handleCleanupConfirm(req, res, session, key) {
+  const { value } = await body(req, "application/json", 2048);
+  exact(value, ["operation_id", "registry_digest", "confirmation"]);
+  if (
+    !validCleanupId(value.operation_id) ||
+    !HEX64_RE.test(value.registry_digest || "") ||
+    value.confirmation !== "DELETE_ACCOUNT"
+  ) {
+    invalid();
+  }
+  const held = unseal(req, CLEANUP, key);
+  if (
+    !held ||
+    held.mode !== "prepared" ||
+    !safeEqual(held.subject, session.subject) ||
+    !safeEqual(held.session_id, session.id) ||
+    !safeEqual(held.operation_id, value.operation_id) ||
+    !safeEqual(held.registry_digest, value.registry_digest)
+  ) {
+    throw new Problem(403, "cleanup_account_mismatch");
+  }
+  // Exact canonical @1 bytes (sorted keys, compact JSON); Web never uses @1.1 Apple authorization codes.
+  const confirmBytes = Buffer.from(
+    JSON.stringify({
+      confirmation: "DELETE_ACCOUNT",
+      registry_digest: value.registry_digest,
+      version: "CLEANUP-API@1",
+    }),
+  );
+  const result = await upstream(
+    "/v1/account-cleanup-operations/" + encodeURIComponent(value.operation_id) + "/confirmation",
+    {
+      token: session.token,
+      bytes: confirmBytes,
+      media: "application/octet-stream",
+    },
+  );
+  if (!result.response.ok) return cleanupError(res, result, { clearSessionOn401: true });
+  const projected = projectCleanupProgress(result.data);
+  if (projected.business_access === "revoked" || (projected.phase && projected.phase !== "prepared")) {
+    const progressCookie = seal(
+      CLEANUP,
+      {
+        mode: "progress",
+        subject: session.subject,
+        operation_id: projected.operation_id,
+        progress_token: held.progress_token,
+        until: Date.now() + 24 * 3600 * 1000,
+      },
+      key,
+    );
+    res.setHeader("Set-Cookie", [clearCookie(SESSION), clearCookie(OAUTH), progressCookie]);
+  }
+  return respond(res, 200, projected);
+}
+
+async function handleCleanupProgress(req, res, session, key, url) {
+  const q = query(url, ["operation_id"]);
+  const operationId = q.get("operation_id");
+  if (!validCleanupId(operationId)) invalid();
+  const held = unseal(req, CLEANUP, key);
+  if (held && safeEqual(held.operation_id, operationId)) {
+    if (session) {
+      requireSessionBinding(req, session);
+      if (!safeEqual(held.subject, session.subject)) {
+        throw new Problem(403, "cleanup_account_mismatch");
+      }
+    }
+    const result = await upstream("/v1/account-cleanup-operations/" + encodeURIComponent(operationId), {
+      token: held.progress_token,
+      authScheme: "Cleanup",
+    });
+    if (!result.response.ok) return cleanupError(res, result);
+    const projected = projectCleanupProgress(result.data);
+    if (session && (projected.business_access === "revoked" || (projected.phase && projected.phase !== "prepared"))) {
+      res.setHeader("Set-Cookie", [clearCookie(SESSION), clearCookie(OAUTH)]);
+    }
+    return respond(res, 200, projected);
+  }
+  // Cross-device progress lookup while still authenticated (e.g. deletion started in the iOS App).
+  requireSessionBinding(req, session);
+  const result = await upstream("/v1/account-cleanup-progress?operation_id=" + encodeURIComponent(operationId), {
+    token: session.token,
+    authScheme: "Bearer",
+  });
+  if (!result.response.ok) return cleanupError(res, result, { clearSessionOn401: true });
+  return respond(res, 200, projectCleanupProgress(result.data));
+}
+
 async function handle(req, res) {
   if (process.env.G2C_WEB_CHAT_ENABLED !== "1") throw new Problem(404, "chat_disabled");
   const key = sessionKey();
@@ -571,18 +951,47 @@ async function handle(req, res) {
     op = url.searchParams.get("op");
   if (!GET.has(op) && !POST.has(op)) throw new Problem(404, "operation_unavailable");
   if (req.method !== (GET.has(op) ? "GET" : "POST")) throw new Problem(405, "method_not_allowed");
-  // POST must prove exact HTTPS origin. Fetch Metadata also protects reads from sibling origins.
-  const preview = process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL;
+  // POST must prove exact HTTPS origin. Fetch Metadata & Referer also protect reads and block form/nav CSRF.
+  const preview =
+    process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL
+      ? String(process.env.VERCEL_URL).toLowerCase()
+      : null;
   const host = String(req.headers.host || "").toLowerCase();
   if (host !== "go2china.space" && (!preview || host !== preview)) throw new Problem(403, "origin_denied");
+  const expectedOrigin = "https://" + host;
+  const secFetchSite = req.headers["sec-fetch-site"];
+  const secFetchMode = req.headers["sec-fetch-mode"];
+  const secFetchDest = req.headers["sec-fetch-dest"];
   if (
-    (req.headers["sec-fetch-site"] && req.headers["sec-fetch-site"] !== "same-origin") ||
-    (req.method === "POST" && req.headers.origin !== "https://" + host) ||
-    (req.headers.origin && req.headers.origin !== "https://" + host)
+    (secFetchSite && String(secFetchSite).toLowerCase() !== "same-origin") ||
+    (secFetchMode && !["cors", "same-origin"].includes(String(secFetchMode).toLowerCase())) ||
+    (secFetchDest && String(secFetchDest).toLowerCase() !== "empty") ||
+    (req.method === "POST" && req.headers.origin !== expectedOrigin) ||
+    (req.headers.origin && req.headers.origin !== expectedOrigin)
   )
     throw new Problem(403, "origin_denied");
+  if (req.headers.referer) {
+    let refOrigin = null;
+    try {
+      refOrigin = new URL(String(req.headers.referer)).origin;
+    } catch {
+      throw new Problem(403, "origin_denied");
+    }
+    if (refOrigin !== expectedOrigin) throw new Problem(403, "origin_denied");
+  }
   if (
-    !["conversations", "timeline", "lookup", "trip", "preview", "action", "v2-events", "v2-snapshot"].includes(op)
+    ![
+      "conversations",
+      "timeline",
+      "lookup",
+      "trip",
+      "preview",
+      "action",
+      "v2-events",
+      "v2-snapshot",
+      "cleanup-preparation",
+      "cleanup-progress",
+    ].includes(op)
   )
     query(url);
   if (op === "options") {
@@ -591,14 +1000,17 @@ async function handle(req, res) {
     return respond(res, 200, readOptions(r.data));
   }
   const session = unseal(req, SESSION, key);
-  if (op === "status") return respond(res, 200, status(session));
+  if (op === "status") {
+    setAccountTagHeader(res, session, key);
+    return respond(res, 200, status(session));
+  }
   if (ACCOUNT.has(op)) return account(req, res, op, key);
-  if (!session) throw new Problem(401, "session_required");
-  if (req.headers["x-chat-session"] !== session.id) throw new Problem(409, "stale_session");
+  if (op === "cleanup-progress") return handleCleanupProgress(req, res, session, key, url);
+  requireSessionBinding(req, session);
   if (op === "logout" || op === "renew") {
     exact((await body(req, "application/json", 256)).value, []);
     if (op === "logout") {
-      res.setHeader("Set-Cookie", [cookie(SESSION, "", 0), cookie(OAUTH, "", 0)]);
+      res.setHeader("Set-Cookie", [clearCookie(SESSION), clearCookie(OAUTH), clearCookie(CLEANUP)]);
       return respond(res, 200, status(null));
     }
     return grantReply(
@@ -611,6 +1023,9 @@ async function handle(req, res) {
       session,
     );
   }
+  if (op === "cleanup-prepare") return handleCleanupPrepare(req, res, session, key);
+  if (op === "cleanup-preparation") return handleCleanupPreparation(req, res, session, key, url);
+  if (op === "cleanup-confirm") return handleCleanupConfirm(req, res, session, key);
   let path, bytes, media;
   if (op === "conversations") {
     const q = query(url, [], ["cursor"]);
@@ -618,7 +1033,7 @@ async function handle(req, res) {
       invalid();
     q.set("limit", "20");
     const result = await upstream("/v1/conversations?" + q, { token: session.token });
-    if (!result.response.ok) return relay(res, result);
+    if (!result.response.ok) return relay(res, result, { clearSessionOn401: true });
     const { conversations, next_cursor } = result.data ?? {};
     if (
       !Array.isArray(conversations) ||
@@ -705,7 +1120,9 @@ async function handle(req, res) {
     media = "application/octet-stream";
     bytes = input.bytes;
   }
-  return relay(res, await upstream(path, { token: session.token, bytes, media }));
+  return relay(res, await upstream(path, { token: session.token, bytes, media }), {
+    clearSessionOn401: true,
+  });
 }
 
 module.exports = async function handler(req, res) {

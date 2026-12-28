@@ -1,6 +1,7 @@
 // A conversation's saved trip comes from Lio history. Account-wide proposals, when
 // enabled for this traveler, are reviewed and decided through JOURNEY@1.
 import { permitsText } from './public-display.js';
+import { isAuthRevocationError } from './session-isolation.js';
 
 const labels = {
   en: {
@@ -328,7 +329,7 @@ export function createJourney({ root, request, locale, onUnauthorized, getConver
     journeyError = '',
     notice = '',
     pending = null;
-  const expiredSession = (e) => e?.status === 401 || e?.data?.error === 'stale_session';
+  const expiredSession = (e) => isAuthRevocationError(e);
   const lang = () => resolveLang(locale());
   try {
     pending = sessionStorage.getItem(pendingKey);
@@ -642,9 +643,20 @@ export function createJourney({ root, request, locale, onUnauthorized, getConver
     render,
     refresh,
     canSwitchConversation: () => !busy && !pending,
-    destroy() {
+    destroy({ clearPending = false } = {}) {
       closed = true;
       ++revision;
+      page = null;
+      journey = null;
+      review = null;
+      if (clearPending) {
+        pending = null;
+        try {
+          sessionStorage.removeItem(pendingKey);
+        } catch {
+          /* Storage optional */
+        }
+      }
       root.replaceChildren();
     },
   };

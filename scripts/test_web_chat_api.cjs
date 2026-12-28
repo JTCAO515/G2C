@@ -306,7 +306,10 @@ test("upstream failures preserve status, do not re-send and do not expose transp
   assert.equal(r.headers["retry-after"], "5");
   const out = await request("logout", { ...s, method: "POST", value: {} });
   assert.equal(out.json.authenticated, false);
-  assert.equal(out.headers["set-cookie"].length, 2);
+  assert.equal(out.headers["set-cookie"].length, 3);
+  assert.ok(out.headers["set-cookie"].some((c) => c.startsWith("__Host-g2c-chat=;")));
+  assert.ok(out.headers["set-cookie"].some((c) => c.startsWith("__Host-g2c-login=;")));
+  assert.ok(out.headers["set-cookie"].some((c) => c.startsWith("__Host-g2c-cleanup=;")));
   assert.equal(calls.length, 4);
 });
 
@@ -382,4 +385,68 @@ test("explicit Lio chat read and send retain its owner check and original reques
       400,
     );
   }
+});
+
+test("CSRF fetch metadata, missing session header, upstream 401 cookie clearing and cleanup relay isolation", async () => {
+  const a = await signIn("m4-synthetic-demo-aaaaaaaaaaaa");
+  const b = await signIn("m4-synthetic-demo-bbbbbbbbbbbb");
+  const statusA = await request("status", a);
+  const statusB = await request("status", b);
+  assert.ok(statusA.headers["x-chat-account-tag"]);
+  assert.ok(statusB.headers["x-chat-account-tag"]);
+  assert.notEqual(statusA.headers["x-chat-account-tag"], statusB.headers["x-chat-account-tag"]);
+
+  // Missing X-Chat-Session is 403 csrf_required; mismatched is 409 stale_session.
+  assert.equal((await request("timeline", { cookie: a.cookie })).statusCode, 403);
+  assert.equal((await request("timeline", { cookie: b.cookie, sid: a.sid })).statusCode, 409);
+  for (const badHdrs of [
+    { "sec-fetch-mode": "navigate" },
+    { "sec-fetch-dest": "document" },
+    { referer: "https://evil.example/phish" },
+  ]) {
+    assert.equal(
+      (await request("logout", { ...a, method: "POST", value: {}, headers: badHdrs })).statusCode,
+      403,
+    );
+  }
+
+  // Upstream 401 clears dead __Host-g2c-chat cookie.
+  reply({ error: "unauthorized" }, 401);
+  const expired = await request("timeline", a);
+  assert.equal(expired.statusCode, 401);
+  assert.ok(expired.headers["set-cookie"]?.[0].startsWith("__Host-g2c-chat=;"));
+
+  // Account A prepares cleanup; Account B cannot confirm it even with the sealed cleanup cookie.
+  const digest = "a".repeat(64);
+  reply({ binding_id: "bind-web-1", device_token: "DEV.SECRET.TOKEN", business_access: "not_granted" });
+  reply({
+    version: "CLEANUP-API@1",
+    operation_id: "op-web-1",
+    phase: "prepared",
+    registry_digest: digest,
+    plan_digest: "b".repeat(64),
+    binding_id: "bind-web-1",
+    revision: 0,
+    confirmation: "DELETE_ACCOUNT",
+    progress_token: "PROGRESS.SECRET.CAPABILITY",
+  });
+  const prep = await request("cleanup-prepare", {
+    ...a,
+    method: "POST",
+    value: { action_id: "web-del-action-001" },
+  });
+  assert.equal(prep.statusCode, 200);
+  assert.equal(prep.json.operation_id, "op-web-1");
+  assert.equal(prep.json.progress_token, undefined);
+  assert.ok(!JSON.stringify(prep.json).includes("SECRET"));
+  const cleanupCookie = prep.headers["set-cookie"][0].split(";")[0];
+
+  const hijack = await request("cleanup-confirm", {
+    ...b,
+    cookie: `${b.cookie}; ${cleanupCookie}`,
+    method: "POST",
+    value: { operation_id: "op-web-1", registry_digest: digest, confirmation: "DELETE_ACCOUNT" },
+  });
+  assert.equal(hijack.statusCode, 403);
+  assert.equal(hijack.json.error, "cleanup_account_mismatch");
 });

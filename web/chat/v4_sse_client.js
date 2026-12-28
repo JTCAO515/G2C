@@ -717,6 +717,14 @@ export class ActionReconciler {
 
   clear() {
     this._actions.clear();
+    try {
+      if (typeof this._storage?.removeItem === 'function') {
+        this._storage.removeItem(this._storageKey);
+        return;
+      }
+    } catch {
+      /* optional storage */
+    }
     this._persist();
   }
 }
@@ -902,10 +910,17 @@ export class V4SseClient {
       }
 
       if (!response.ok) {
+        let errBody = null;
+        try {
+          errBody = await response.json();
+        } catch {
+          errBody = null;
+        }
         attempts += 1;
-        if (attempts > maxRetries || response.status === 404 || response.status === 400) {
+        if (attempts > maxRetries || response.status === 404 || response.status === 400 || response.status === 403) {
           const err = new Error(`Turn events request failed with HTTP ${response.status}`);
           err.status = response.status;
+          err.data = errBody;
           throw err;
         }
         reconciler.clearBuffer();

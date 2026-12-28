@@ -44,6 +44,9 @@
           </svg>
           <span id="emergency-open-label">Emergency</span>
         </button>
+        <button type="button" id="account-delete-open" class="quiet account-delete-trigger" hidden aria-haspopup="dialog">
+          <span id="account-delete-open-label">Delete account</span>
+        </button>
         <button type="button" id="logout" class="quiet" hidden data-copy="logout">Sign out</button>
       </div>
     </header>
@@ -260,6 +263,12 @@
       class="v4-emergency-dialog"
       aria-modal="true"
       aria-labelledby="emergency-title"
+    ></dialog>
+    <dialog
+      id="account-delete-dialog"
+      class="account-delete-dialog"
+      aria-modal="true"
+      aria-labelledby="account-delete-title"
     ></dialog>
     <footer id="welcome-footer">
       <a href="/privacy" data-copy="privacy">Privacy policy</a
