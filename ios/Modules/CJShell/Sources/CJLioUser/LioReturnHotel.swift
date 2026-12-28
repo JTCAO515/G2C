@@ -9,6 +9,33 @@ struct LioStayHotel: Codable, Equatable, Sendable {
         case manual, hotelSearch, trip
     }
 
+    /// Explicit trip/city/stay-window ownership metadata (P02).
+    /// Absent in older v1 files (decoded cleanly via `decodeIfPresent`).
+    struct StayBinding: Codable, Equatable, Sendable {
+        let journeyID: String?
+        let cityKey: String?
+        let checkIn: LioTripDay?
+        let checkOut: LioTripDay?
+
+        init(journeyID: String? = nil, cityKey: String? = nil, checkIn: LioTripDay? = nil, checkOut: LioTripDay? = nil) {
+            let cleanJourney = journeyID?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            self.journeyID = cleanJourney.isEmpty || cleanJourney.utf8.count > 256 ? nil : cleanJourney
+            let cleanCity = cityKey?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            if cleanCity.isEmpty || cleanCity.utf8.count > 64 {
+                self.cityKey = nil
+            } else {
+                self.cityKey = LioTripsCityResolver.cityID(from: cleanCity) ?? cleanCity.lowercased()
+            }
+            if let checkIn, let checkOut, checkOut < checkIn {
+                self.checkIn = checkIn
+                self.checkOut = checkIn
+            } else {
+                self.checkIn = checkIn
+                self.checkOut = checkOut
+            }
+        }
+    }
+
     static let maximumRoomNumberLength = 12
     static let maximumPhoneLength = 24
 
@@ -19,19 +46,23 @@ struct LioStayHotel: Codable, Equatable, Sendable {
     /// Optional stable place-library identifier (`place_id`) linking Itinerary, Today, Ride, and Me show cards.
     /// Absent in older v1 files, decoded cleanly via `decodeIfPresent`.
     let placeID: String?
+    /// Explicit `(journeyID, cityKey, checkIn..checkOut)` binding preventing cross-city / cross-trip bleed (P02).
+    let stayBinding: StayBinding?
     let source: Source
 
-    init(place: LioTaxiPlace, roomNumber: String?, phone: String? = nil, placeID: String? = nil, source: Source) {
+    init(place: LioTaxiPlace, roomNumber: String?, phone: String? = nil, placeID: String? = nil,
+         stayBinding: StayBinding? = nil, source: Source) {
         self.place = place
         let room = roomNumber?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         self.roomNumber = room.isEmpty ? nil : String(room.prefix(Self.maximumRoomNumberLength))
         self.phone = Self.cleanPhone(phone)
         let cleanedPlaceID = placeID?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         self.placeID = cleanedPlaceID.isEmpty || cleanedPlaceID.utf8.count > 128 ? nil : cleanedPlaceID
+        self.stayBinding = stayBinding
         self.source = source
     }
 
-    private enum CodingKeys: String, CodingKey { case place, roomNumber, phone, placeID, source }
+    private enum CodingKeys: String, CodingKey { case place, roomNumber, phone, placeID, stayBinding, source }
 
     /// A file written by hand or by an older build goes through the same cleaning as a new hotel.
     init(from decoder: Decoder) throws {
@@ -40,6 +71,7 @@ struct LioStayHotel: Codable, Equatable, Sendable {
                   roomNumber: try container.decodeIfPresent(String.self, forKey: .roomNumber),
                   phone: try container.decodeIfPresent(String.self, forKey: .phone),
                   placeID: try container.decodeIfPresent(String.self, forKey: .placeID),
+                  stayBinding: try container.decodeIfPresent(StayBinding.self, forKey: .stayBinding),
                   source: try container.decode(Source.self, forKey: .source))
     }
 
@@ -58,14 +90,31 @@ struct LioStayHotel: Codable, Equatable, Sendable {
         return URL(string: "tel:" + (phone.hasPrefix("+") ? "+" : "") + digits)
     }
 
-    /// The same hotel with another room or phone; place, placeID and source stay.
+    /// Canonical city key for this stay hotel: explicit binding city first, else parsed from address/name.
+    var resolvedCityKey: String? {
+        if let bound = stayBinding?.cityKey, !bound.isEmpty { return bound }
+        return LioTripsCityResolver.cityID(from: place.addressZH)
+            ?? LioTripsCityResolver.cityID(from: place.addressEN)
+            ?? LioTripsCityResolver.cityID(from: place.nameZH)
+            ?? LioTripsCityResolver.cityID(from: place.nameEN)
+    }
+
+    /// The same hotel with another room or phone; place, placeID, stayBinding and source stay.
     func with(roomNumber: String?, phone: String?) -> LioStayHotel {
-        LioStayHotel(place: place, roomNumber: roomNumber, phone: phone, placeID: placeID, source: source)
+        LioStayHotel(place: place, roomNumber: roomNumber, phone: phone, placeID: placeID,
+                     stayBinding: stayBinding, source: source)
     }
 
     /// The same hotel with a stable library `place_id`.
     func with(placeID: String?) -> LioStayHotel {
-        LioStayHotel(place: place, roomNumber: roomNumber, phone: phone, placeID: placeID, source: source)
+        LioStayHotel(place: place, roomNumber: roomNumber, phone: phone, placeID: placeID,
+                     stayBinding: stayBinding, source: source)
+    }
+
+    /// The same hotel bound explicitly to `(journeyID, cityKey, checkIn..checkOut)`.
+    func with(stayBinding: StayBinding?) -> LioStayHotel {
+        LioStayHotel(place: place, roomNumber: roomNumber, phone: phone, placeID: placeID,
+                     stayBinding: stayBinding, source: source)
     }
 
     /// The request above the hotel's name on the driver sign.
@@ -79,11 +128,14 @@ struct LioStayHotel: Codable, Equatable, Sendable {
 extension LioStayHotel {
     /// "Set as my hotel" on a hotel search result (#1573): its GCJ-02 point and Chinese address, no room yet.
     /// Setting the hotel that is already saved keeps the room typed on Back to Hotel (#1685 review).
-    init(hotelSearchOffer offer: LioHotelOffer, replacing current: LioStayHotel? = nil) {
+    init(hotelSearchOffer offer: LioHotelOffer, replacing current: LioStayHotel? = nil,
+         stayBinding: StayBinding? = nil) {
         let place = offer.taxiPlace
         let same = current?.place.id == place.id
         self.init(place: place, roomNumber: same ? current?.roomNumber : nil, phone: same ? current?.phone : nil,
-                  placeID: same ? current?.placeID : nil, source: .hotelSearch)
+                  placeID: same ? current?.placeID : nil,
+                  stayBinding: stayBinding ?? (same ? current?.stayBinding : nil),
+                  source: .hotelSearch)
     }
 }
 

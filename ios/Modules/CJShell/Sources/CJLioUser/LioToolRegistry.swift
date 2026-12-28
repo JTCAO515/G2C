@@ -413,7 +413,8 @@ enum LioToolRegistry {
                      gate: .availability { $0.roadbook }, placement: .routeOnly) { context, _ in
             #if os(iOS)
             LioRoadbookLibraryView(language: context.language, store: context.roadbookStore,
-                                   candidates: context.roadbookCandidates, savedPlans: context.savedPlans)
+                                   candidates: context.roadbookCandidates, savedPlans: context.savedPlans,
+                                   canvasStore: context.roadbookCanvasStore)
             #endif
         },
         LioToolEntry(.localSupport, symbol: "lifepreserver",
@@ -501,13 +502,31 @@ extension LioToolContext {
         return LioRoadbookStore(directory: roadbookDirectory, isCurrent: sessionIsCurrent)
     }
 
-    /// Roadbooks that can be made now: the account's saved plans (#1547). Debug previews show only
-    /// preview roadbooks, because their copies are kept outside the account folder.
+    /// P05: local trip canvas store beside the account's roadbooks folder, used to keep saved-trip
+    /// roadbooks and exported PDFs aligned with the latest confirmed canvas edits.
+    var roadbookCanvasStore: LioTripCanvasStore? {
+        #if DEBUG
+        if LioRoadbookPreview.requested { return nil }
+        #endif
+        guard let roadbookDirectory else { return nil }
+        let messageDirectory = roadbookDirectory.deletingLastPathComponent()
+        return LioTripCanvasStore(
+            directory: LioTripHomeStore.storageDirectory(inMessageDirectory: messageDirectory),
+            isCurrent: sessionIsCurrent
+        )
+    }
+
+    /// Roadbooks that can be made now: the account's saved plans (#1547), reconciled with confirmed local
+    /// canvas edits (P05). Debug previews show only preview roadbooks, because their copies are kept outside
+    /// the account folder.
     var roadbookCandidates: [LioRoadbook] {
         #if DEBUG
         if LioRoadbookPreview.requested { return LioRoadbookPreview.library(language) }
         #endif
-        return (savedPlans?.plans ?? []).map { LioRoadbook(savedPlan: $0) }
+        let store = roadbookCanvasStore
+        return (savedPlans?.plans ?? []).map { plan in
+            LioRoadbook(savedPlan: plan, canvas: try? store?.canvas(for: plan.tripID))
+        }
     }
 
     /// Arrival mode (#1595) uses the next dated saved plan, else the first one. Summaries usually carry no

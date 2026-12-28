@@ -47,6 +47,8 @@ struct LioTripCanvasScreen: View {
     var fixedItems: [LioTripsFixedItemStatus] = []
     var itineraryHotels: [LioRichItinerary.Hotel] = []
     var arrivalNumber: String? = nil
+    var tripArrivalDate: LioTripDay? = nil
+    var tripDepartureDate: LioTripDay? = nil
     var currentAccountID: String? = nil
     var onBrowseHotels: ((String?) -> Void)? = nil
     var onShowHotelDriver: ((LioTripsHotelMatch) -> Void)? = nil
@@ -72,7 +74,7 @@ struct LioTripCanvasScreen: View {
         guard let journey else { return LioTripCanvasModel(plan: plan, store: store) }
         let journeyTrip: String? = journey.visibleSnapshot?.trip?.tripID
         let planTrip: String? = plan?.tripID
-        if planTrip == nil || planTrip == journeyTrip { return LioTripCanvasModel(journey: journey) }
+        if planTrip == nil || planTrip == journeyTrip { return LioTripCanvasModel(journey: journey, store: store) }
         return LioTripCanvasModel(plan: plan, store: store)
     }
 
@@ -152,6 +154,8 @@ struct LioTripCanvasScreen: View {
                                   fixedItems: fixedItems,
                                   itineraryHotels: itineraryHotels,
                                   arrivalNumber: arrivalNumber,
+                                  tripArrivalDate: tripArrivalDate,
+                                  tripDepartureDate: tripDepartureDate,
                                   currentAccountID: currentAccountID,
                                   onBrowseHotels: onBrowseHotels,
                                   onShowHotelDriver: onShowHotelDriver,
@@ -169,6 +173,7 @@ struct LioTripCanvasScreen: View {
     private var mapObservedContent: some View {
         screenContent
             .task { handleInitialTask() }
+            .onAppear { model?.refreshLocalWishes() }
             .onChange(of: language) {
                 if showsChangeSection { changes?.use(language) }
             }
@@ -218,6 +223,8 @@ struct LioTripCanvasView: View {
     var fixedItems: [LioTripsFixedItemStatus] = []
     var itineraryHotels: [LioRichItinerary.Hotel] = []
     var arrivalNumber: String? = nil
+    var tripArrivalDate: LioTripDay? = nil
+    var tripDepartureDate: LioTripDay? = nil
     var currentAccountID: String? = nil
     var onBrowseHotels: ((String?) -> Void)? = nil
     var onShowHotelDriver: ((LioTripsHotelMatch) -> Void)? = nil
@@ -464,7 +471,7 @@ struct LioTripCanvasView: View {
     @ViewBuilder private var timeline: some View {
         if canvas.days.isEmpty { emptyTrip }
         if embedded && !canvas.segments.isEmpty {
-            let isSingleCity = canvas.segments.count == 1
+            let isSingleCity = !canvas.isMultiCity
             let resolvedPlanHotels = itineraryHotels.isEmpty
                 ? (savedPlans?.plans.first(where: { $0.tripID == canvas.tripID })?.itinerary.hotels ?? [])
                 : itineraryHotels
@@ -1016,6 +1023,7 @@ struct LioTripCanvasView: View {
             model.acceptDrop(items, on: .wishlist, generation: generation, page: page)
         } isTargeted: { over in setTargeted("wishlist", over) }
         .accessibilityIdentifier("lio.trip-canvas.wishlist")
+        .id("lio.trip-canvas.wishlist")
     }
 
     private func addWish() {
@@ -1081,7 +1089,12 @@ struct LioTripCanvasView: View {
         let hasArrived = stamp.map { passport.arrivals.contains($0) } ?? false
         let editable = if case .day = position { model.canEditStops } else { false }
         let inPlacePasses: [LioTripStopPass] = {
-            guard embedded, onSelectStopPass != nil, case .day = position else { return [] }
+            guard embedded, onSelectStopPass != nil, case .day(let day, _) = position else { return [] }
+            let dayIndex = canvas.dayNumber(day.id)
+            let totalDays = canvas.days.count
+            let stopDate = day.date.flatMap(LioTripDay.init)
+            let inferredArrival = tripArrivalDate ?? canvas.days.first?.date.flatMap(LioTripDay.init)
+            let inferredDeparture = tripDepartureDate ?? canvas.days.last?.date.flatMap(LioTripDay.init)
             return LioTripStopPassResolver.passes(
                 stopID: point.id,
                 placeID: point.placeID,
@@ -1093,6 +1106,11 @@ struct LioTripCanvasView: View {
                 savedHotel: savedHotel,
                 fixedItems: fixedItems,
                 arrivalNumber: arrivalNumber,
+                stopDate: stopDate,
+                tripArrivalDate: inferredArrival,
+                tripDepartureDate: inferredDeparture,
+                dayNumber: dayIndex,
+                totalDays: totalDays > 0 ? totalDays : nil,
                 language: language
             )
         }()

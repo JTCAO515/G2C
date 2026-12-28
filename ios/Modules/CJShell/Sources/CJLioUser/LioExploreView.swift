@@ -25,6 +25,7 @@ struct LioExploreView: View {
     @State private var kinds = Set(LioExploreGuide.Kind.allCases)
     @State private var radius = 1000
     @State private var here: LioTaxiPlace?
+    @State private var hereAddress: String?
     @State private var failureKind: LioStateKind = .error
     @State private var phase = Phase.locating
     private enum Panel { case kind, distance, sort }
@@ -353,6 +354,7 @@ struct LioExploreView: View {
             let location = try await service.currentLocation()
             try Task.checkCancellation()
             here = location
+            hereAddress = try? await service.reverse(location.coordinate)
         } catch is CancellationError {
             return
         } catch {
@@ -373,7 +375,11 @@ struct LioExploreView: View {
             guard query == self.query else { return }
             resultQuery = query
             camera = .automatic
-            matches = LioExploreGuide.intersect(found, with: catalog, kinds: kinds)
+            let confirmedCity = LioNearbyCityParser.confirmedCityKey(
+                city: nil,
+                address: hereAddress ?? here?.addressZH
+            )
+            matches = LioExploreGuide.intersect(found, with: catalog, kinds: kinds, confirmedCity: confirmedCity)
             phase = .ready
         } catch is CancellationError {
             return

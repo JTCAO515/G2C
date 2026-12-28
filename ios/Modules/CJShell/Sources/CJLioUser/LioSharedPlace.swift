@@ -54,17 +54,21 @@ enum LioSharedPlace {
         let coordinate = fromLink.coordinate
         // A coordinate alone cannot be searched: the relay looks places up by name.
         guard let query = name ?? address else { return .unreadable(source) }
-        let city = coordinate.flatMap(LioTaxiCity.nearest(to:))
-            ?? [address, name, fromText.context].compactMap { $0 }.lazy.compactMap(LioTaxiCity.named(in:)).first
+        // D01: never auto-guess a city from coordinates (e.g. 120 km radius misclassifying Suzhou as Shanghai).
+        // Only bind a city when it is explicitly named in the shared text or address.
+        let city = [address, name, fromText.context].compactMap { $0 }.lazy.compactMap(LioTaxiCity.named(in:)).first
         return .place(Place(name: query, address: name == nil ? nil : address, coordinate: coordinate,
                             city: city, source: source))
     }
 
-    /// Shown under the search field when a share cannot be read.
-    /// Where to bias a search: the shared place, else the pickup, but only a point that lies in the chosen city.
+    /// Tight urban radius (35 km) used ONLY to decide whether a coordinate should bias ranking within
+    /// an ALREADY explicitly confirmed `city` (excludes neighboring cities such as Suzhou ~85 km from Shanghai).
+    private static let maximumBiasRadiusKM = 35.0
+
+    /// Where to bias a search: the shared place, else the pickup, but only when within the chosen city's core area.
     static func searchBias(shared: LioTaxiPlace.Coordinate?, pickup: LioTaxiPlace.Coordinate?,
                            city: LioTaxiCity) -> LioTaxiPlace.Coordinate? {
-        [shared, pickup].compactMap { $0 }.first { LioTaxiCity.nearest(to: $0) == city }
+        [shared, pickup].compactMap { $0 }.first { city.biasDistanceKilometres(to: $0) <= maximumBiasRadiusKM }
     }
 
     static func unreadableNotice(_ source: Source, language: LioLanguage) -> String {

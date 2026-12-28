@@ -68,11 +68,17 @@ enum LioExploreGuide {
     }
 
     /// Our places among `results`, main tier first, then library rank, then nearest. A place found twice keeps its
-    /// nearest result.
-    static func intersect(_ results: [LioNearbyPOI], with catalog: LioPlaceCatalog, kinds: Set<Kind>) -> [Item] {
+    /// nearest result. `confirmedCity` supplies the reverse-geocoded/confirmed city of the search center (D01).
+    static func intersect(
+        _ results: [LioNearbyPOI],
+        with catalog: LioPlaceCatalog,
+        kinds: Set<Kind>,
+        confirmedCity: String? = nil
+    ) -> [Item] {
         var best: [String: Item] = [:]
         for poi in results {
-            guard let entry = match(poi, in: catalog), let kind = Kind(entry.place.category), kinds.contains(kind),
+            guard let entry = match(poi, in: catalog, confirmedCity: confirmedCity),
+                  let kind = Kind(entry.place.category), kinds.contains(kind),
                   Kind(poi.category).map({ $0 == kind }) ?? true else { continue }
             let item = Item(entry: entry, kind: kind, metres: poi.meters, coordinate: poi.coordinate)
             if let known = best[entry.id], (known.metres ?? .max) <= (item.metres ?? .max) { continue }
@@ -84,17 +90,45 @@ enum LioExploreGuide {
         }
     }
 
-    /// The catalog entry a search result is, or nil. By AMap id when the library has one; otherwise by name, and
-    /// when both have a coordinate they must be within 500 m (a chain's other branch is not our place).
-    static func match(_ poi: LioNearbyPOI, in catalog: LioPlaceCatalog) -> LioPlaceCatalog.Entry? {
-        if let id = catalog.entries.first(where: { $0.extras.amapID == poi.id }) { return id }
+    /// The catalog entry a search result is, or nil (D01).
+    /// 1. Exact AMap ID match when available (still rejecting explicit cross-city contradictions).
+    /// 2. Name fallback MUST filter by a confirmed city first, MUST NOT skip the 500 m distance check for
+    ///    coordinate-less catalog entries, and MUST be unique (ambiguous matches return nil rather than risking
+    ///    cross-city or wrong-branch intro attachment, e.g. Qingdao Lu Xun Park matching Shanghai Lu Xun Park).
+    static func match(
+        _ poi: LioNearbyPOI,
+        in catalog: LioPlaceCatalog,
+        confirmedCity: String? = nil
+    ) -> LioPlaceCatalog.Entry? {
+        let resolvedCityKey = poi.confirmedCityKey
+            ?? LioNearbyCityParser.confirmedCityKey(city: confirmedCity, address: nil)
+
+        if let idMatch = catalog.entries.first(where: { $0.extras.amapID == poi.id }) {
+            if let resolvedCityKey,
+               let entryCityKey = LioNearbyCityParser.confirmedCityKey(city: idMatch.place.city, address: idMatch.place.addressZH),
+               entryCityKey != resolvedCityKey {
+                return nil
+            }
+            return idMatch
+        }
+
+        // Name-fallback requires a confirmed city first; never match across unknown or different cities.
+        guard let resolvedCityKey else { return nil }
         let name = core(poi.name)
         guard name.count >= 2 else { return nil }
-        return catalog.entries.first { entry in
+
+        let poiPoint = LioItinerary.Point(latitude: poi.coordinate.latitude, longitude: poi.coordinate.longitude)
+        let candidates = catalog.entries.filter { entry in
             guard entry.place.category != .hotel, entry.place.category != .hub else { return false }
-            if let point = entry.place.point,
-               LioPlaceRepository.metres(from: point, to: .init(latitude: poi.coordinate.latitude,
-                                                                longitude: poi.coordinate.longitude)) > 500 {
+            guard let entryCityKey = LioNearbyCityParser.confirmedCityKey(
+                city: entry.place.city,
+                address: entry.place.addressZH
+            ), entryCityKey == resolvedCityKey else {
+                return false
+            }
+            // Coordinate-less catalog entries MUST NOT bypass distance validation (prevents cross-city / wrong-branch hits).
+            guard let point = entry.place.point,
+                  LioPlaceRepository.metres(from: point, to: poiPoint) <= 500 else {
                 return false
             }
             return ([entry.place.nameZH] + entry.place.aliasesZH).map(core).contains { candidate in
@@ -102,6 +136,8 @@ enum LioExploreGuide {
                     || (min(candidate.count, name.count) >= 3 && (candidate.contains(name) || name.contains(candidate))))
             }
         }
+        // Ambiguous name matches return nil rather than attaching the wrong place's description.
+        return candidates.count == 1 ? candidates[0] : nil
     }
 
     /// A name without branch notes and spacing: "全聚德烤鸭店 (前门店)" → "全聚德烤鸭店".

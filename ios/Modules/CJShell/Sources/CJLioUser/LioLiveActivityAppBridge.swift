@@ -267,6 +267,8 @@ enum LioLiveActivitySnapshotBuilder {
         nextStopTime: String?,
         minutesUntilNextStop: Int?,
         arrivalTransitNumber: String?,
+        departureTransitNumber: String? = nil,
+        intercityTransitNumber: String? = nil,
         stayCountdown: LioVisaStayCountdownState?,
         language: LioLanguage,
         now: Date = .now
@@ -292,39 +294,42 @@ enum LioLiveActivitySnapshotBuilder {
             )
         }
 
-        // 2. Arrival, departure, or eve-of-departure with a valid flight/HSR code.
-        let isTransitPhase: Bool = switch phase {
-        case .arrivalDay, .departureDay: true
-        case .beforeTrip(let daysToGo): (daysToGo ?? Int.max) <= 1
-        case .inChina, .ended: false
-        }
-        if isTransitPhase,
-           let transitModel = arrivalTransitNumber.flatMap({ LioFlightyTransitModel.infer(id: "arrival", description: $0) }),
+        // 2. Direction-bound transit countdown (P03):
+        //    - `.arrivalDay` / eve of arrival: ONLY `arrivalTransitNumber`.
+        //    - `.inChina`: ONLY today's `intercityTransitNumber`.
+        //    - `.departureDay`: ONLY `departureTransitNumber` (NEVER borrow `arrivalTransitNumber`).
+        let transitCandidate: (id: String, raw: String?, subtitle: String, countdown: String, progress: Double)? = {
+            switch phase {
+            case .arrivalDay:
+                return ("arrival", arrivalTransitNumber, LioLiveActivityCopy.arrivalToday(language),
+                        LioLiveActivityCopy.todayLabel(language), 0.5)
+            case .beforeTrip(let daysToGo) where (daysToGo ?? Int.max) <= 1:
+                let countdown = daysToGo == 0 ? LioLiveActivityCopy.todayLabel(language) : "1d"
+                return ("arrival", arrivalTransitNumber, LioLiveActivityCopy.departureTomorrow(language),
+                        countdown, 0.15)
+            case .inChina:
+                guard intercityTransitNumber != nil else { return nil }
+                return ("intercity", intercityTransitNumber, LioLiveActivityCopy.intercityToday(language),
+                        LioLiveActivityCopy.todayLabel(language), 0.5)
+            case .departureDay:
+                guard departureTransitNumber != nil else { return nil }
+                return ("departure", departureTransitNumber, LioLiveActivityCopy.departureToday(language),
+                        LioLiveActivityCopy.todayLabel(language), 0.5)
+            case .beforeTrip, .ended:
+                return nil
+            }
+        }()
+        if let candidate = transitCandidate,
+           let transitModel = candidate.raw.flatMap({ LioFlightyTransitModel.infer(id: candidate.id, description: $0) }),
            let validatedCode = LioLiveActivityPrivacyGuard.validatedTransitCode(transitModel.code) {
             let title = cleanedCity(cityName) ?? LioLiveActivityCopy.kindLabel(.transitCountdown, language: language)
-            let subtitle: String? = switch phase {
-            case .arrivalDay: language.text("Arrival today", "今日抵达")
-            case .departureDay: language.text("Departure today", "今日离境")
-            case .beforeTrip: language.text("Departure tomorrow", "明日出发")
-            case .inChina, .ended: nil
-            }
-            let countdown: String = switch phase {
-            case .arrivalDay, .departureDay: language.text("Today", "今天")
-            case .beforeTrip(let daysToGo): daysToGo == 0 ? language.text("Today", "今天") : "1d"
-            case .inChina, .ended: ""
-            }
-            let progress: Double = switch phase {
-            case .arrivalDay, .departureDay: 0.5
-            case .beforeTrip: 0.15
-            case .inChina, .ended: 0
-            }
             return LioJourneyLiveActivitySnapshot.redacted(
                 kind: .transitCountdown,
                 primaryTitle: title,
-                secondarySubtitle: subtitle,
+                secondarySubtitle: candidate.subtitle,
                 transitCode: validatedCode,
-                progress: progress,
-                countdownLabel: countdown,
+                progress: candidate.progress,
+                countdownLabel: candidate.countdown,
                 rawRemainingStayDays: rawStayDays,
                 language: language,
                 deepLinkURL: LioLiveActivityDeepLink.transitCountdown,

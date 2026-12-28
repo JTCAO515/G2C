@@ -107,11 +107,34 @@ import Testing
         }
     }
 
-    @Test func pickupCoordinatesChooseTheNearestSupportedCity() {
-        #expect(LioTaxiCity.nearest(to: .init(latitude: 39.90, longitude: 116.40, referenceSystem: .wgs84)) == .beijing)
-        #expect(LioTaxiCity.nearest(to: .init(latitude: 31.23, longitude: 121.47, referenceSystem: .gcj02)) == .shanghai)
-        #expect(LioTaxiCity.nearest(to: near) == .chengdu)
-        #expect(LioTaxiCity.nearest(to: .init(latitude: 29.65, longitude: 91.10, referenceSystem: .wgs84)) == nil)
+    @Test func cityConfirmationNeverAutoGuessesShanghaiForSuzhou() {
+        // D01: removed 8-city 120 km nearest-center auto-guess; city confirmation requires explicit city text.
+        #expect(LioTaxiCityConfirmation.confirmedFromAddress("北京市东城区王府井大街1号") == .beijing)
+        #expect(LioTaxiCityConfirmation.confirmedFromAddress("上海市黄浦区中山东一路") == .shanghai)
+        #expect(LioTaxiCityConfirmation.confirmedFromAddress("四川省成都市青羊区宽窄巷子") == .chengdu)
+
+        // None of the 14 Suzhou places may ever auto-resolve to Shanghai.
+        let suzhouAddresses = [
+            "江苏省苏州市姑苏区东北街178号拙政园",
+            "江苏省苏州市姑苏区平江路历史街区",
+            "江苏省苏州市姑苏区虎丘山风景名胜区",
+            "江苏省苏州市工业园区金鸡湖景区",
+            "江苏省苏州市姑苏区留园路338号留园",
+            "江苏省苏州市姑苏区观前街",
+            "江苏省苏州市姑苏区山塘街",
+            "江苏省苏州市姑苏区寒山寺弄24号",
+            "江苏省苏州市姑苏区网师园",
+            "江苏省苏州市姑苏区狮子林",
+            "江苏省苏州市姑苏区苏州博物馆",
+            "江苏省苏州市吴中区同里古镇",
+            "江苏省苏州市昆山市周庄古镇",
+            "江苏省苏州市姑苏区苏州站",
+        ]
+        for address in suzhouAddresses {
+            #expect(LioTaxiCityConfirmation.confirmedFromAddress(address) == nil)
+        }
+        #expect(LioTaxiCityConfirmation.resolvedCity(explicitSelection: nil, sharedCity: nil) == nil)
+        #expect(LioTaxiCityConfirmation.resolvedCity(explicitSelection: .shanghai, sharedCity: nil) == .shanghai)
     }
 
     @Test func everyCityHasBothNamesAndACommonExample() {

@@ -206,17 +206,16 @@ struct LioTripsHotelMatch: Equatable, Sendable {
             )
         }
 
-        // 2. Confirmed stay hotel saved on this account (`LioReturnHotelModel`), scoped by city when multi-city.
+        // 2. Confirmed stay hotel saved on this account (`LioReturnHotelModel`), strictly city-scoped
+        //    so a previous city's hotel (e.g. Beijing) can NEVER auto-bind to another city (e.g. Shanghai),
+        //    even when a single-segment canvas or single-city trip is rendered (P02).
         if let saved = savedHotel {
-            let savedCityID = LioTripsCityResolver.cityID(from: saved.place.addressZH)
-                ?? LioTripsCityResolver.cityID(from: saved.place.addressEN)
-                ?? LioTripsCityResolver.cityID(from: saved.place.nameZH)
-                ?? LioTripsCityResolver.cityID(from: saved.place.nameEN)
+            let savedCityID = saved.resolvedCityKey
             let matchesCity: Bool
-            if isSingleCityTrip {
-                matchesCity = true
-            } else if let cityID, let savedCityID {
+            if let cityID, let savedCityID {
                 matchesCity = savedCityID == cityID
+            } else if isSingleCityTrip, cityID == nil, savedCityID == nil {
+                matchesCity = true
             } else {
                 matchesCity = false
             }
@@ -453,7 +452,15 @@ struct LioTripsTodayProjection: Equatable, Sendable {
         let leg = matchedStopIndex.flatMap { idx in idx > 0 ? itineraryDay.leg(after: idx - 1) : nil }
 
         let distanceText: String?
-        if let km = LioTripsDistanceEstimate.straightLineKilometres(from: hotel?.place.coordinate, to: matchedStop?.place.point) {
+        let hotelCityMatchesToday: Bool = {
+            guard let hotel else { return false }
+            if let todayCity = city.id, let hotelCity = hotel.resolvedCityKey {
+                return todayCity == hotelCity
+            }
+            return true
+        }()
+        if hotelCityMatchesToday,
+           let km = LioTripsDistanceEstimate.straightLineKilometres(from: hotel?.place.coordinate, to: matchedStop?.place.point) {
             distanceText = LioTripsDistanceEstimate.fromHotelLabel(kilometres: km, language: language)
         } else {
             distanceText = nil

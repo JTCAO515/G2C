@@ -517,7 +517,18 @@ struct LioHotelOffersView: View {
         do {
             // Audit P1-09: never swallow load errors as nil, which would wipe roomNumber/phone on overwrite.
             let current = try store.load(requiresReadableArchive: true)
-            let updated = LioStayHotel(hotelSearchOffer: offer, replacing: current)
+            let cityKey = LioTripsCityResolver.cityID(from: offer.taxiPlace.addressZH)
+                ?? LioTripsCityResolver.cityID(from: offer.taxiPlace.addressEN)
+                ?? LioTripsCityResolver.cityID(from: city)
+            let checkInDay = LioTripDay(date: checkIn, timeZone: LioHotelSearch.calendar.timeZone)
+            let checkOutDay = LioTripDay(date: checkOut, timeZone: LioHotelSearch.calendar.timeZone)
+            let binding = LioStayHotel.StayBinding(
+                journeyID: current?.stayBinding?.journeyID,
+                cityKey: cityKey,
+                checkIn: checkInDay,
+                checkOut: max(checkInDay, checkOutDay)
+            )
+            let updated = LioStayHotel(hotelSearchOffer: offer, replacing: current, stayBinding: binding)
             try store.save(updated)
             returnHotelModel?.reload()
             stayMark.didSave(offer.taxiPlace.id)

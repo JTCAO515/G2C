@@ -16,7 +16,14 @@ extension LioTripCanvasStore {
             let stored = try canvas(for: tripID)
             var canvas = plan.map { LioTripCanvas.resolved(stored: stored, plan: $0) } ?? stored ?? LioTripCanvas(emptyTripID: tripID)
             let there = canvas.wishlist + canvas.segments.flatMap { $0.days.flatMap(\.points) }
-            if canvas.point(id) != nil || there.contains(where: { $0.placeID == place.id }) { return .alreadyThere }
+            if canvas.point(id) != nil || LioUnifiedWishlist.contains(place: place, in: there) {
+                return .alreadyThere
+            }
+            if tripID != LioTripCanvas.standaloneID,
+               let standalone = try? self.canvas(for: LioTripCanvas.standaloneID),
+               LioUnifiedWishlist.contains(place: place, in: standalone.wishlist) {
+                return .alreadyThere
+            }
             let coordinate = place.point.map { LioTripCanvas.Coordinate(latitude: $0.latitude, longitude: $0.longitude) }
             guard canvas.addWish(id: id, name: place.nameZH, nameEN: place.nameEN, placeID: place.id, coordinate: coordinate) else {
                 return .failed
@@ -26,6 +33,143 @@ extension LioTripCanvasStore {
         } catch {
             return .failed
         }
+    }
+}
+
+/// Unifies local on-device wishes (`LioTripCanvasStore`, both plan-scoped and standalone `"local"`)
+/// with Journey Full Plan wishes so places saved via "Save to wishlist" are always visible,
+/// merged, and deduplicated in Trips → Full Plan → "Want to go" (P01).
+enum LioUnifiedWishlist {
+    /// Normalized deduplication keys for a canvas point (`placeID`, normalized Chinese name, normalized English name).
+    static func dedupeKeys(for point: LioTripCanvas.Point) -> Set<String> {
+        var keys = Set<String>()
+        if let placeID = point.placeID?.trimmingCharacters(in: .whitespacesAndNewlines), !placeID.isEmpty {
+            keys.insert("pid:" + placeID.lowercased())
+        }
+        let zh = normalizeName(point.nameZH)
+        if !zh.isEmpty { keys.insert("name:" + zh) }
+        let en = normalizeName(point.nameEN)
+        if !en.isEmpty { keys.insert("name:" + en) }
+        return keys
+    }
+
+    static func dedupeKeys(for place: LioPlace) -> Set<String> {
+        var keys = Set<String>()
+        let pid = place.id.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !pid.isEmpty { keys.insert("pid:" + pid.lowercased()) }
+        let zh = normalizeName(place.nameZH)
+        if !zh.isEmpty { keys.insert("name:" + zh) }
+        let en = normalizeName(place.nameEN)
+        if !en.isEmpty { keys.insert("name:" + en) }
+        return keys
+    }
+
+    static func contains(place: LioPlace, in points: [LioTripCanvas.Point]) -> Bool {
+        let target = dedupeKeys(for: place)
+        guard !target.isEmpty else { return false }
+        return points.contains { !dedupeKeys(for: $0).isDisjoint(with: target) }
+    }
+
+    static func matches(_ lhs: LioTripCanvas.Point, _ rhs: LioTripCanvas.Point) -> Bool {
+        if lhs.id == rhs.id { return true }
+        let left = dedupeKeys(for: lhs)
+        let right = dedupeKeys(for: rhs)
+        return !left.isEmpty && !left.isDisjoint(with: right)
+    }
+
+    /// Reads local wishes saved in `store` for `tripID` and standalone `"local"`, deduplicated preserving order.
+    @MainActor
+    static func localWishes(in store: LioTripCanvasStore?, tripID: String?) -> [LioTripCanvas.Point] {
+        guard let store, store.current else { return [] }
+        var combined: [LioTripCanvas.Point] = []
+        if let tripID, !tripID.isEmpty, tripID != LioTripCanvas.standaloneID,
+           let tripCanvas = try? store.canvas(for: tripID) {
+            combined.append(contentsOf: tripCanvas.wishlist)
+        }
+        if let standalone = try? store.canvas(for: LioTripCanvas.standaloneID) {
+            combined.append(contentsOf: standalone.wishlist)
+        }
+        return deduplicated(combined)
+    }
+
+    /// Merges `primary` (e.g. Journey or active plan canvas wishes) with `local` wishes,
+    /// dropping duplicates already present in `primary` or already scheduled on a trip day.
+    static func merged(
+        primary: [LioTripCanvas.Point],
+        local: [LioTripCanvas.Point],
+        excludingScheduled scheduled: [LioTripCanvas.Point] = []
+    ) -> [LioTripCanvas.Point] {
+        var result = deduplicated(primary)
+        var seenIDs = Set(result.map(\.id))
+        var seenKeys = Set(result.flatMap(dedupeKeys(for:)))
+        let scheduledIDs = Set(scheduled.map(\.id))
+        let scheduledKeys = Set(scheduled.flatMap(dedupeKeys(for:)))
+        for item in local {
+            guard result.count < LioTripCanvas.maximumWishlist else { break }
+            let keys = dedupeKeys(for: item)
+            if seenIDs.contains(item.id) || !seenKeys.isDisjoint(with: keys) { continue }
+            if scheduledIDs.contains(item.id) || !scheduledKeys.isDisjoint(with: keys) { continue }
+            result.append(item)
+            seenIDs.insert(item.id)
+            seenKeys.formUnion(keys)
+        }
+        return result
+    }
+
+    /// Removes a local wish (matched by id, placeID, or normalized name) from both `tripID` and standalone canvases.
+    @MainActor
+    @discardableResult
+    static func removeLocalWish(_ point: LioTripCanvas.Point, from store: LioTripCanvasStore?, tripID: String?) -> Bool {
+        guard let store, store.current else { return false }
+        var targets: [String] = [LioTripCanvas.standaloneID]
+        if let tripID, !tripID.isEmpty, tripID != LioTripCanvas.standaloneID {
+            targets.insert(tripID, at: 0)
+        }
+        var removedAny = false
+        for targetID in targets {
+            guard var canvas = try? store.canvas(for: targetID) else { continue }
+            let matchingIDs = canvas.wishlist.filter { matches($0, point) }.map(\.id)
+            guard !matchingIDs.isEmpty else { continue }
+            for id in matchingIDs { _ = canvas.remove(id) }
+            if (try? store.save(canvas)) != nil {
+                removedAny = true
+            }
+        }
+        return removedAny
+    }
+
+    static func deduplicated(_ points: [LioTripCanvas.Point]) -> [LioTripCanvas.Point] {
+        var result: [LioTripCanvas.Point] = []
+        var seenIDs = Set<String>()
+        var seenKeys = Set<String>()
+        for point in points {
+            let keys = dedupeKeys(for: point)
+            if seenIDs.contains(point.id) || !seenKeys.isDisjoint(with: keys) { continue }
+            result.append(point)
+            seenIDs.insert(point.id)
+            seenKeys.formUnion(keys)
+        }
+        return result
+    }
+
+    private static func normalizeName(_ text: String) -> String {
+        LioExploreGuide.core(text).trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+}
+
+enum LioWishlistCopy {
+    /// Direct jump CTA shown beside a successful "Save to wishlist" confirmation (P01).
+    static func viewInWantToGo(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "View in Want to go",
+            zh: "去「想去」查看",
+            fr: "Voir dans « Envie d’y aller »",
+            ja: "「行きたい」で見る",
+            ru: "Открыть «Хочу посетить»",
+            es: "Ver en «Quiero ir»",
+            ko: "‘가고 싶은 곳’에서 보기"
+        )
     }
 }
 

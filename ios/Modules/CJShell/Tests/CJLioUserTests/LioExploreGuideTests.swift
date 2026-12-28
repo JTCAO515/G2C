@@ -4,9 +4,10 @@ import Testing
 
 /// #2005: Explore keeps only the nearby results that are places we have collected, best first.
 struct LioExploreGuideTests {
-    private func place(_ id: String, _ zh: String, category: String = "food", tier: String = "main", rank: Int? = nil,
-                       aliases: [String] = [], amap: String? = nil, lat: Double? = nil, lng: Double? = nil) -> [String: Any] {
-        var row: [String: Any] = ["id": id, "city": "beijing", "category": category, "tier": tier, "name_zh": zh, "name_en": id,
+    private func place(_ id: String, _ zh: String, city: String = "beijing", category: String = "food",
+                       tier: String = "main", rank: Int? = nil, aliases: [String] = [], amap: String? = nil,
+                       lat: Double? = 39.91, lng: Double? = 116.40) -> [String: Any] {
+        var row: [String: Any] = ["id": id, "city": city, "category": category, "tier": tier, "name_zh": zh, "name_en": id,
                                   "aliases_zh": aliases, "review": ["status": "approved"]]
         if let rank { row["rank"] = rank }
         var location: [String: Any] = [:]
@@ -21,8 +22,9 @@ struct LioExploreGuideTests {
     }
 
     private func poi(_ id: String, _ name: String, _ category: LioNearbyPlace.Category, meters: Int? = 100,
-                     lat: Double = 39.91, lng: Double = 116.40) -> LioNearbyPOI {
-        LioNearbyPOI(id: id, name: name, address: nil, category: category,
+                     lat: Double = 39.91, lng: Double = 116.40,
+                     address: String? = "北京市东城区示例街1号", city: String? = "北京") -> LioNearbyPOI {
+        LioNearbyPOI(id: id, name: name, address: address, city: city, category: category,
                      coordinate: .init(latitude: lat, longitude: lng, referenceSystem: .gcj02),
                      meters: meters, rating: nil, cost: nil, hours: nil, photo: nil)
     }
@@ -97,11 +99,59 @@ struct LioExploreGuideTests {
     }
 
     @Test func pinUsesTheCoordinateOfTheKeptResult() throws {
-        let library = try catalog([place("pl_bj_a", "甲餐厅")])
-        let far = poi("1", "甲餐厅", .food, meters: 700, lat: 39.91)
-        let near = poi("2", "甲餐厅", .food, meters: 200, lat: 39.92)
+        let library = try catalog([place("pl_bj_a", "甲餐厅", lat: 39.911, lng: 116.40)])
+        let far = poi("1", "甲餐厅", .food, meters: 700, lat: 39.910)
+        let near = poi("2", "甲餐厅", .food, meters: 200, lat: 39.912)
         let items = LioExploreGuide.intersect([far, near], with: library, kinds: all)
         #expect(items.map(\.coordinate) == [near.coordinate])
+    }
+
+    @Test func qingdaoLuXunParkNeverMatchesShanghaiEntryEvenWithoutCatalogCoordinates() throws {
+        // D01 regression: Shanghai Lu Xun Park (missing catalog coordinates) must NEVER match Qingdao Lu Xun Park.
+        let library = try catalog([
+            place("pl_sh_luxun", "鲁迅公园", city: "shanghai", category: "attraction", lat: nil, lng: nil),
+            place("pl_sh_luxun_coord", "鲁迅公园", city: "shanghai", category: "attraction", lat: 31.2712, lng: 121.4835),
+        ])
+        let qingdaoPOI = poi(
+            "B0FFQINGDAO", "鲁迅公园", .sights, meters: 150,
+            lat: 36.0548, lng: 120.3304,
+            address: "山东省青岛市市南区琴屿路1号",
+            city: "青岛市"
+        )
+        #expect(LioExploreGuide.match(qingdaoPOI, in: library, confirmedCity: "青岛") == nil)
+        #expect(LioExploreGuide.intersect([qingdaoPOI], with: library, kinds: all, confirmedCity: "青岛").isEmpty)
+    }
+
+    @Test func nameFallbackRequiresConfirmedCityCoordinatesAndUniqueMatch() throws {
+        // 1. Coordinate-less catalog entry must NOT bypass distance check even in the same city.
+        let noCoordLibrary = try catalog([
+            place("pl_bj_nocoord", "景山公园", city: "beijing", category: "attraction", lat: nil, lng: nil),
+        ])
+        let bjPOI = poi("1", "景山公园", .sights, lat: 39.924, lng: 116.397, address: "北京市西城区景山西街44号", city: "北京市")
+        #expect(LioExploreGuide.match(bjPOI, in: noCoordLibrary, confirmedCity: "北京") == nil)
+
+        // 2. Missing confirmed city blocks name fallback even when coordinates match.
+        let validLibrary = try catalog([
+            place("pl_bj_jingshan", "景山公园", city: "beijing", category: "attraction", lat: 39.924, lng: 116.397),
+        ])
+        let unconfirmedPOI = poi("2", "景山公园", .sights, lat: 39.924, lng: 116.397, address: nil, city: nil)
+        #expect(LioExploreGuide.match(unconfirmedPOI, in: validLibrary, confirmedCity: nil) == nil)
+        #expect(LioExploreGuide.match(unconfirmedPOI, in: validLibrary, confirmedCity: "北京")?.id == "pl_bj_jingshan")
+
+        // 3. Ambiguous duplicate entries within 500m in the same city return nil instead of guessing.
+        let ambiguousLibrary = try catalog([
+            place("pl_bj_dup1", "老字号茶馆", city: "beijing", category: "food", lat: 39.9100, lng: 116.4000),
+            place("pl_bj_dup2", "老字号茶馆", city: "beijing", category: "food", lat: 39.9102, lng: 116.4002),
+        ])
+        let teaPOI = poi("3", "老字号茶馆", .food, lat: 39.9101, lng: 116.4001, address: "北京市东城区前门大街1号", city: "北京市")
+        #expect(LioExploreGuide.match(teaPOI, in: ambiguousLibrary, confirmedCity: "北京") == nil)
+
+        // 4. Explicit cross-city contradiction blocks even an AMap ID match.
+        let crossCityAmap = try catalog([
+            place("pl_sh_wrong", "鲁迅公园", city: "shanghai", category: "attraction", amap: "B0CONFLICT", lat: 31.27, lng: 121.48),
+        ])
+        let qdConflict = poi("B0CONFLICT", "鲁迅公园", .sights, lat: 36.05, lng: 120.33, address: "山东省青岛市市南区琴屿路1号", city: "青岛市")
+        #expect(LioExploreGuide.match(qdConflict, in: crossCityAmap, confirmedCity: "青岛") == nil)
     }
 
     @Test func anEmptyLibraryOrNoResultsGivesNothing() throws {

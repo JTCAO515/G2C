@@ -199,6 +199,9 @@ struct LioTripTicks: Codable, Equatable, Sendable {
         /// Saved plans whose trips the traveller ended here; they are not taken as the current trip again.
         /// Optional so files written before it existed still read.
         var endedPlanIDs: [String]?
+        /// Ended cloud journey snapshots kept across app restarts for read-only review (P06).
+        /// Optional so older files decode cleanly; wiped with `trip-home.json` on account cleanup.
+        var endedJourneys: [LioEndedJourneyRecord]?
         var arrivalGreetings: LioTripArrivalGreetings?
     }
 
@@ -314,6 +317,10 @@ final class LioTripHomeModel {
     var endedPlanIDs: Set<String> {
         visible ? Set((cached.endedPlanIDs ?? []).suffix(LioTripHomeStore.Snapshot.maximumEndedPlans)) : []
     }
+    /// Persisted ended cloud journeys (newest first) surviving app restarts for read-only review (P06).
+    var endedJourneys: [LioEndedJourneyRecord] {
+        visible ? Array((cached.endedJourneys ?? []).prefix(LioEndedJourneyRecord.maximumCount)) : []
+    }
     var ticks: LioTripTicks { visible ? cached.ticks : LioTripTicks() }
 
     func reload() {
@@ -342,7 +349,8 @@ final class LioTripHomeModel {
 
     func start(_ profile: LioTripProfile) {
         // A new trip starts with no ticks: a tick belongs to the trip it was made for.
-        write(.init(profile: profile, ticks: LioTripTicks(), endedPlanIDs: cached.endedPlanIDs))
+        write(.init(profile: profile, ticks: LioTripTicks(), endedPlanIDs: cached.endedPlanIDs,
+                    endedJourneys: cached.endedJourneys))
     }
 
     func update(_ change: (inout LioTripProfile) -> Void) {
@@ -393,6 +401,19 @@ final class LioTripHomeModel {
         return write(snapshot)
     }
 
+    /// Persists an ended cloud journey ID so the traveler can rediscover its read-only snapshot after restart (P06).
+    @discardableResult
+    func recordEndedJourney(id journeyID: String, title: String?, endedAt: Date = .now) -> Bool {
+        let cleanID = journeyID.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !cleanID.isEmpty, cleanID.utf8.count <= 256 else { return false }
+        if unread { reload() }
+        var snapshot = cached
+        var list = (snapshot.endedJourneys ?? []).filter { $0.journeyID != cleanID }
+        list.insert(LioEndedJourneyRecord(journeyID: cleanID, title: title, endedAt: endedAt), at: 0)
+        snapshot.endedJourneys = Array(list.prefix(LioEndedJourneyRecord.maximumCount))
+        return write(snapshot, preservingArrivalGreetings: true)
+    }
+
     /// Ends this trip on the phone: the profile and ticks go; saved plans and tool data stay where they are.
     /// Ending a trip that follows a saved plan remembers the plan, so a finished plan is not shown again as the
     /// current trip and the traveller gets a fresh start (#1667 review P2).
@@ -403,8 +424,10 @@ final class LioTripHomeModel {
         if let planID, !planID.isEmpty, planID.utf8.count <= 256 {
             ended = Array((ended.filter { $0 != planID } + [planID]).suffix(LioTripHomeStore.Snapshot.maximumEndedPlans))
         }
-        guard !ended.isEmpty else { return clear() }
-        write(.init(profile: nil, ticks: LioTripTicks(), endedPlanIDs: ended))
+        let history = cached.endedJourneys
+        guard !ended.isEmpty || !(history?.isEmpty ?? true) else { return clear() }
+        write(.init(profile: nil, ticks: LioTripTicks(), endedPlanIDs: ended.isEmpty ? nil : ended,
+                    endedJourneys: history))
     }
 
     func clear() {

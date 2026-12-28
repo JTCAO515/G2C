@@ -193,11 +193,43 @@ enum LioRoadbookOffline: Equatable {
     }
 }
 
+/// P04: Honest 7-language disclosure of the offline cold-launch verification boundary and
+/// direct recommendation to export a local PDF to the system Files app.
+enum LioRoadbookOfflineCopy {
+    static func coldLaunchBoundary(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "If you force-close and reopen the app while offline, an internet connection is required to verify your account. Export a local PDF and save it to the Files app so you can always open it offline.",
+            zh: "如果彻底关闭 App 后在断网状态下重新打开，需要联网核验账号安全；建议提前导出本地 PDF 存至系统「文件」App，确保断网随时可看。",
+            fr: "Si vous fermez complètement l’app et la rouvrez hors ligne, une connexion est requise pour vérifier votre compte. Exportez un PDF local et enregistrez-le dans l’app Fichiers pour y accéder sans réseau.",
+            ja: "アプリを完全終了したあとオフラインで再起動すると、アカウント確認のため通信が必要です。オフラインでも確実に閲覧できるよう、ローカル PDF を書き出して「ファイル」アプリに保存しておくことをおすすめします。",
+            ru: "Если полностью закрыть приложение и снова открыть его без сети, потребуется интернет для проверки аккаунта. Экспортируйте локальный PDF и сохраните его в приложение «Файлы» для гарантированного офлайн-доступа.",
+            es: "Si cierras por completo la app y la vuelves a abrir sin conexión, necesitarás internet para verificar tu cuenta. Exporta un PDF local y guárdalo en la app Archivos para tenerlo siempre disponible sin conexión.",
+            ko: "앱을 완전히 종료한 뒤 오프라인에서 다시 열면 계정 확인을 위해 인터넷 연결이 필요합니다. 오프라인에서도 언제든 볼 수 있도록 로컬 PDF를 내보내 ‘파일’ 앱에 저장해 두세요."
+        )
+    }
+
+    static func exportPDFToFiles(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Export PDF to Files",
+            zh: "导出 PDF 存至「文件」",
+            fr: "Exporter le PDF vers Fichiers",
+            ja: "PDF を「ファイル」に保存",
+            ru: "Экспортировать PDF в «Файлы»",
+            es: "Exportar PDF a Archivos",
+            ko: "PDF를 ‘파일’에 저장"
+        )
+    }
+}
+
 #if os(iOS)
 struct LioRoadbookOfflineCard: View {
     let status: LioRoadbookOffline
     let book: LioRoadbook
     let language: LioLanguage
+    var onExportPDF: (() -> Void)? = nil
+    var exportingPDF = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
@@ -207,13 +239,24 @@ struct LioRoadbookOfflineCard: View {
             Text(language.text("Only this route is covered. Check hotel addresses and offline translation separately. Adding place details requires internet.",
                                "仅限本条路线。酒店地址和离线翻译需另行核对。补充地点详情需要联网。"))
                 .foregroundStyle(LioTheme.inkSecondary)
+            Text(LioRoadbookOfflineCopy.coldLaunchBoundary(language))
+                .foregroundStyle(LioTheme.inkSecondary)
+                .accessibilityIdentifier("lio.roadbook.offline.cold-launch-boundary")
+            if let onExportPDF {
+                Button(action: onExportPDF) {
+                    Label(LioRoadbookOfflineCopy.exportPDFToFiles(language), systemImage: "doc.richtext")
+                }
+                .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
+                .disabled(exportingPDF)
+                .accessibilityIdentifier("lio.roadbook.offline.export-pdf")
+            }
         }
         .font(.footnote)
         .fixedSize(horizontal: false, vertical: true)
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: onExportPDF == nil ? .combine : .contain)
         .accessibilityIdentifier("lio.roadbook.offline")
     }
 }

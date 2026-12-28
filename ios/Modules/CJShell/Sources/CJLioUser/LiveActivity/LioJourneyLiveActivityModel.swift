@@ -1122,6 +1122,66 @@ public nonisolated enum LioLiveActivityCopy {
         }
     }
 
+    public static func arrivalToday(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Arrival today"
+        case .chinese: "今日抵达"
+        case .french: "Arrivée aujourd’hui"
+        case .japanese: "本日到着"
+        case .russian: "Прибытие сегодня"
+        case .spanish: "Llegada hoy"
+        case .korean: "오늘 도착"
+        }
+    }
+
+    public static func departureToday(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Departure today"
+        case .chinese: "今日离境"
+        case .french: "Départ aujourd’hui"
+        case .japanese: "本日出国"
+        case .russian: "Вылет сегодня"
+        case .spanish: "Salida hoy"
+        case .korean: "오늘 출국"
+        }
+    }
+
+    public static func departureTomorrow(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Departure tomorrow"
+        case .chinese: "明日出发"
+        case .french: "Départ demain"
+        case .japanese: "明日出発"
+        case .russian: "Вылет завтра"
+        case .spanish: "Salida mañana"
+        case .korean: "내일 출발"
+        }
+    }
+
+    public static func intercityToday(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Intercity transit today"
+        case .chinese: "今日城际交通"
+        case .french: "Trajet interurbain aujourd’hui"
+        case .japanese: "本日の都市間移動"
+        case .russian: "Межгород сегодня"
+        case .spanish: "Trayecto interurbano hoy"
+        case .korean: "오늘 도시간 이동"
+        }
+    }
+
+    public static func todayLabel(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Today"
+        case .chinese: "今天"
+        case .french: "Aujourd’hui"
+        case .japanese: "今日"
+        case .russian: "Сегодня"
+        case .spanish: "Hoy"
+        case .korean: "오늘"
+        }
+    }
+
     public static func staySummary(for state: LioJourneyLiveActivityContentState) -> String {
         if state.isStayOverdue {
             return stayOverdue(state.overdueDays, language: state.language)

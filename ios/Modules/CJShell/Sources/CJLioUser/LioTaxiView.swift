@@ -158,6 +158,7 @@ struct LioTaxiView: View {
                     LioTaxiPlacePicker(
                         language: language, destination: shown == .destination,
                         tripPlaces: tripPlaces, recent: recent, near: endpoints.pickup?.coordinate,
+                        pickupAddress: endpoints.pickup?.addressZH,
                         search: service.search,
                         locating: read != nil,
                         useCurrentLocation: {
@@ -643,19 +644,28 @@ private struct LioTaxiPlacePicker: View {
     let tripPlaces: [LioTaxiPlace]
     let recent: [LioTaxiPlace]
     let near: LioTaxiPlace.Coordinate?
+    var pickupAddress: String? = nil
     let search: @MainActor (LioTaxiSearchQuery) async throws -> [LioTaxiPlace]
     let locating: Bool
     let useCurrentLocation: () -> Void
     var initialQuery = ""
     let select: (LioTaxiPlace) -> Void
     @Environment(\.dismiss) private var dismiss
-    @AppStorage("lio.taxi.search-city.v1") private var storedCity = LioTaxiCity.beijing.rawValue
     @State private var city: LioTaxiCity?
     @State private var lookup = LioTaxiPickerSearch()
     @State private var filled = false
 
-    private var selectedCity: LioTaxiCity {
-        city ?? near.flatMap(LioTaxiCity.nearest(to:)) ?? LioTaxiCity(rawValue: storedCity) ?? .beijing
+    private var detectedUnsupportedCity: String? {
+        guard city == nil, let key = LioNearbyCityParser.confirmedCityKey(city: nil, address: pickupAddress),
+              LioTaxiCity(rawValue: key) == nil else { return nil }
+        return LioTripsCityResolver.displayName(for: key, fallback: key, language: language)
+    }
+
+    private var searchPlaceholder: String {
+        if let city {
+            return language.text("Place name, e.g. \(city.exampleZH)", "地点名，例如\(city.exampleZH)")
+        }
+        return LioTaxiCityConfirmation.confirmCityPrompt(language)
     }
 
     var body: some View {
@@ -673,26 +683,38 @@ private struct LioTaxiPlacePicker: View {
             }
             Section {
                 Picker(language.text("City", "城市"), selection: Binding(
-                    get: { selectedCity },
+                    get: { city },
                     set: { chosen in
                         city = chosen
-                        storedCity = chosen.rawValue
                         lookup.clear()
                     }
                 )) {
+                    Text(LioTaxiCityConfirmation.chooseCityLabel(language)).tag(LioTaxiCity?.none)
                     ForEach(LioTaxiCity.allCases) { option in
-                        Text(option.name(in: language)).tag(option)
+                        Text(option.name(in: language)).tag(LioTaxiCity?.some(option))
                     }
                 }
                 .accessibilityIdentifier("lio.taxi.search-city")
-                TextField(language.text("Place name, e.g. \(selectedCity.exampleZH)",
-                                        "地点名，例如\(selectedCity.exampleZH)"),
+                if let unsupported = detectedUnsupportedCity {
+                    Text(LioTaxiCityConfirmation.unsupportedDetectedCityNotice(detectedCity: unsupported, language))
+                        .font(.footnote)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("lio.taxi.unsupported-city-notice")
+                } else if city == nil {
+                    Text(LioTaxiCityConfirmation.confirmCityPrompt(language))
+                        .font(.footnote)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("lio.taxi.confirm-city-notice")
+                }
+                TextField(searchPlaceholder,
                           text: Binding(get: { lookup.text }, set: { editQuery($0) }))
                     .submitLabel(.search)
                     .onSubmit(submit)
                     .accessibilityIdentifier("lio.taxi.search-field")
                 Button(language.text("Search", "搜索"), action: submit)
-                    .disabled(lookup.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || request != nil)
+                    .disabled(city == nil || lookup.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || request != nil)
                 // #1789: a place shared from a map or social app; LioSharedPlace reads it before searching.
                 if LioSharedPlace.enabledInBuild {
                     HStack {
@@ -739,6 +761,9 @@ private struct LioTaxiPlacePicker: View {
         .onAppear {
             guard !filled else { return }
             filled = true
+            if city == nil, let confirmed = LioTaxiCityConfirmation.confirmedFromAddress(pickupAddress) {
+                city = confirmed
+            }
             if lookup.text.isEmpty { editQuery(initialQuery) }
         }
         .navigationTitle(destination ? language.text("Choose a destination", "选择终点")
@@ -759,21 +784,17 @@ private struct LioTaxiPlacePicker: View {
         }
     }
 
-    // A late GPS fix may suggest a city only while the picker is untouched.
     private func editQuery(_ text: String) {
-        if city == nil, !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            city = selectedCity
-        }
         lookup.text = text
     }
 
     private func submit() {
         guard lookup.pending == nil else { return }
-        var target = selectedCity, place: LioTaxiPlace.Coordinate?
+        var target = city, place: LioTaxiPlace.Coordinate?
         switch LioSharedPlace.enabledInBuild ? LioSharedPlace.read(lookup.text) : nil {
         case .place(let shared)?:
             editQuery(shared.name)
-            if let named = shared.city, named != target { target = named; city = named; storedCity = named.rawValue }
+            if let named = shared.city { target = named; city = named }
             place = shared.coordinate
         case .unreadable(let source)?:
             lookup.unreadable(LioSharedPlace.unreadableNotice(source, language: language))
@@ -781,8 +802,12 @@ private struct LioTaxiPlacePicker: View {
         case nil:
             break
         }
-        let bias = LioSharedPlace.searchBias(shared: place, pickup: near, city: target)
-        if lookup.submit(city: target, near: bias, english: language == .english) { city = target }
+        guard let confirmedCity = LioTaxiCityConfirmation.resolvedCity(explicitSelection: city, sharedCity: target) else {
+            lookup.unreadable(LioTaxiCityConfirmation.confirmCityPrompt(language))
+            return
+        }
+        let bias = LioSharedPlace.searchBias(shared: place, pickup: near, city: confirmedCity)
+        if lookup.submit(city: confirmedCity, near: bias, english: language == .english) { city = confirmedCity }
     }
 
     private func rows(_ places: [LioTaxiPlace], identifier: String, searchID: UUID? = nil) -> some View {
