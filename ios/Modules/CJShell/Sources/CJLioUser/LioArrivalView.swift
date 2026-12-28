@@ -350,6 +350,45 @@ struct LioArrivalView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(LioTheme.inkSecondary)
                     .accessibilityIdentifier("lio.arrival.progress")
+                let resolvedHotel = LioArrivalHotel.destination(
+                    myHotel: (try? returnHotelStore?.load()) ?? nil,
+                    tripHotels: hotels
+                )
+                NavigationLink {
+                    LioChinaReadyT72SurvivalView(
+                        language: language,
+                        hotelNameZH: resolvedHotel?.nameZH,
+                        hotelAddressZH: resolvedHotel?.addressZH
+                    )
+                } label: {
+                    HStack(spacing: LioTheme.Spacing.sm) {
+                        Image(systemName: "shield.checkered")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(LioTheme.vermilion)
+                            .frame(width: 32, height: 32)
+                            .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(LioChinaReadyT72Copy.title(language))
+                                .font(.headline)
+                                .foregroundStyle(LioTheme.ink)
+                            Text(LioChinaReadyT72Copy.landingPulseTitle(language))
+                                .font(.footnote)
+                                .foregroundStyle(LioTheme.inkSecondary)
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(LioTheme.inkSecondary)
+                            .accessibilityHidden(true)
+                    }
+                    .multilineTextAlignment(.leading)
+                    .padding(LioTheme.Spacing.md)
+                    .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("lio.arrival.t72-survival-kit")
                 ForEach(LioArrivalStep.allCases) { step in
                     LioArrivalStepRow(step: step, language: language, done: progress.isDone(step), toggle: {
                         var next = progress

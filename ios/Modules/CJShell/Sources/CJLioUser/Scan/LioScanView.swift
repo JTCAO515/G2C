@@ -28,6 +28,7 @@ struct LioScanView: View {
     @State private var previewDecodeFailed = false
     @State private var showsGiftWithoutPhoto = false
     @State private var showsTaxRefundSheet = false
+    @State private var showsPowerBank3CSheet = false
 
     init(
         language: LioLanguage,
@@ -62,8 +63,10 @@ struct LioScanView: View {
                 if let asset = session.asset {
                     previewCard(asset)
                     modeWorkspace(asset)
+                    powerBank3CShortcutCard
                 } else {
                     captureCard
+                    powerBank3CShortcutCard
                     if session.mode == .shop {
                         shopGiftShortcutCard
                         shopTaxRefundShortcutCard
@@ -189,6 +192,21 @@ struct LioScanView: View {
                             Button(language.text("Done", "完成")) { showsTaxRefundSheet = false }
                         }
                     }
+            }
+        }
+        .sheet(isPresented: $showsPowerBank3CSheet) {
+            NavigationStack {
+                LioPowerBank3CScannerView(
+                    language: language,
+                    initialOCRLines: session.asset?.recognizedTextLines ?? []
+                )
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(LioShowCardI18n.text(language, en: "Done", zh: "完成", fr: "Terminé", ja: "完了", ru: "Готово", es: "Listo", ko: "완료")) {
+                            showsPowerBank3CSheet = false
+                        }
+                    }
+                }
             }
         }
     }
@@ -626,6 +644,33 @@ struct LioScanView: View {
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+    }
+
+    private var powerBank3CShortcutCard: some View {
+        Button {
+            showsPowerBank3CSheet = true
+        } label: {
+            HStack(spacing: LioTheme.Spacing.xs) {
+                Label(
+                    LioPowerBank3CCopy.title(language),
+                    systemImage: "battery.100percent.bolt"
+                )
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(LioTheme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .accessibilityHidden(true)
+            }
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .padding(LioTheme.Spacing.md)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+            .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("lio.scan.powerbank-3c")
     }
 
     private var shopTaxRefundShortcutCard: some View {

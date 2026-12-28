@@ -1,3 +1,25 @@
+import CJTripClient
+import Foundation
+
+/// Pure resolver preventing normal unlocked non-CH/A iPhones from being falsely labeled as
+/// Mainland China CH/A dual-SIM or carrier-locked simply because preflight toggles start unchecked.
+/// Fallback guidance displays ONLY on true silent hardware detection OR explicit user declaration.
+enum LioESIMStoreFallbackResolver {
+    static func resolve(
+        silentSnapshot: TripDeviceCapabilitySnapshot = TripDeviceCapabilitySnapshot(),
+        declaredIncompatibility: TripDeviceESIMEligibility? = nil
+    ) -> TripDeviceESIMEligibility {
+        let silent = TripDeviceCapabilityDetector.evaluate(silentSnapshot)
+        if !silent.supportsNativeESIM {
+            return silent
+        }
+        if let declaredIncompatibility, !declaredIncompatibility.supportsNativeESIM {
+            return declaredIncompatibility
+        }
+        return .esimReady
+    }
+}
+
 #if os(iOS)
 import SwiftUI
 import UIKit
@@ -19,6 +41,7 @@ struct LioESIMStoreView: View {
     @State private var coverage: LioESIMCoverage = .mainland
     @State private var tripDays: Int
     @State private var checklist = LioESIMPreflightChecklist()
+    @State private var declaredIncompatibility: TripDeviceESIMEligibility? = nil
     @State private var manualLPAInput: String
     @State private var copiedField: String?
     @State private var cachedQRLPA: String = ""
@@ -71,6 +94,23 @@ struct LioESIMStoreView: View {
         LioESIMInstallHelper.parseLPA(manualLPAInput)
     }
 
+    private var resolvedDeviceEligibility: TripDeviceESIMEligibility {
+        LioESIMStoreFallbackResolver.resolve(
+            silentSnapshot: TripDeviceCapabilitySnapshot(),
+            declaredIncompatibility: declaredIncompatibility
+        )
+    }
+
+    private var bufferedReadinessPlan: TripReadinessESIMPlan {
+        TripReadinessESIMPlan.derive(
+            tripDays: tripDays,
+            device: TripDeviceCapabilitySnapshot(
+                carrierLocked: declaredIncompatibility == .carrierLocked,
+                hardwareSupportsESIM: declaredIncompatibility != .hardwareUnsupported
+            )
+        )
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
@@ -84,6 +124,13 @@ struct LioESIMStoreView: View {
                 }
 
                 preflightCard
+
+                if !resolvedDeviceEligibility.supportsNativeESIM {
+                    LioPhysicalSIMFallbackCard(
+                        language: language,
+                        eligibility: resolvedDeviceEligibility
+                    )
+                }
 
                 if isEnabled {
                     coverageAndTripControls
@@ -195,6 +242,40 @@ struct LioESIMStoreView: View {
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(LioTheme.jade)
                 .accessibilityIdentifier("lio.esim.check.passed")
+            } else {
+                Menu {
+                    Button(LioReadinessCopy.fallbackHeading(.mainlandChinaDualPhysicalSIM, language)) {
+                        declaredIncompatibility = .mainlandChinaDualPhysicalSIM
+                    }
+                    Button(LioReadinessCopy.fallbackHeading(.carrierLocked, language)) {
+                        declaredIncompatibility = .carrierLocked
+                    }
+                    if declaredIncompatibility != nil {
+                        Button(LioShowCardI18n.text(language, en: "My phone supports eSIM (hide fallback)", zh: "我的手机支持 eSIM（收起实体卡方案）", fr: "Mon téléphone supporte l'eSIM", ja: "eSIM対応端末です（閉じる）", ru: "Мой телефон поддерживает eSIM", es: "Mi móvil admite eSIM", ko: "내 기기는 eSIM을 지원합니다")) {
+                            declaredIncompatibility = nil
+                        }
+                    }
+                } label: {
+                    Label(
+                        LioShowCardI18n.text(
+                            language,
+                            en: "Using a Mainland China (CH/A) or carrier-locked iPhone? See physical SIM & +86 options",
+                            zh: "使用国行双卡（CH/A）或锁网机？查看机场实体卡与 +86 方案",
+                            fr: "iPhone Chine continentale (CH/A) ou verrouillé ? Voir les options SIM physique & +86",
+                            ja: "中国本土モデル（CH/A）やSIMロック端末ですか？物理SIM・+86案内を見る",
+                            ru: "У вас iPhone из материкового Китая (CH/A) или с SIM-локом? Варианты с физической SIM и +86",
+                            es: "¿Usas iPhone de China continental (CH/A) o bloqueado? Ver opciones SIM física y +86",
+                            ko: "중국 본토(CH/A) 또는 통신사 잠금 아이폰인가요? 물리 SIM·+86 대안 보기"
+                        ),
+                        systemImage: "simcard.2"
+                    )
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(LioTheme.vermilion)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
+                }
+                .accessibilityIdentifier("lio.esim.declare-incompatible")
             }
         }
         .padding(LioTheme.Spacing.md)
@@ -252,6 +333,18 @@ struct LioESIMStoreView: View {
             )
             .frame(minHeight: 44)
             .accessibilityIdentifier("lio.esim.trip-days")
+
+            Text(LioReadinessCopy.esimTierSummary(
+                tripDays: bufferedReadinessPlan.tripDays,
+                bufferDays: bufferedReadinessPlan.bufferedCoverageDays,
+                tierDays: bufferedReadinessPlan.recommendedTierDays,
+                dataGB: bufferedReadinessPlan.suggestedDataGB,
+                language
+            ))
+            .font(.caption)
+            .foregroundStyle(LioTheme.inkSecondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("lio.esim.buffered-tier")
         }
         .padding(LioTheme.Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)

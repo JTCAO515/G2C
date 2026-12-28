@@ -1091,6 +1091,41 @@ private struct LioBigTransportModeTab: View {
 
                 lowerLookupSection
 
+                if mode == .rail {
+                    NavigationLink {
+                        LioRail12306KitView(language: language, initialTrainCode: trainPrefill)
+                    } label: {
+                        HStack(spacing: LioTheme.Spacing.sm) {
+                            Image(systemName: "tram.fill")
+                                .font(.body.weight(.semibold))
+                                .foregroundStyle(LioTheme.vermilion)
+                                .frame(width: 40, height: 40)
+                                .background(LioTheme.surfaceSunken, in: Circle())
+                                .accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(LioRail12306Copy.title(language))
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(LioTheme.ink)
+                                Text(LioRail12306Copy.subtitle(language))
+                                    .font(.footnote)
+                                    .foregroundStyle(LioTheme.inkSecondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            Spacer(minLength: LioTheme.Spacing.xs)
+                            Image(systemName: "chevron.forward")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(LioTheme.inkSecondary)
+                                .accessibilityHidden(true)
+                        }
+                        .padding(LioTheme.Spacing.md)
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+                        .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("lio.bigtransport.train.rail12306-kit")
+                }
+
                 if pack != nil {
                     LioTransportHubEntryCard(
                         language: language,
