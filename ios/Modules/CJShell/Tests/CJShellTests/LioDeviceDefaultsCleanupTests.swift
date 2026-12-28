@@ -79,7 +79,9 @@ struct LioDeviceDefaultsCleanupTests {
             files.append(url)
         }
         let text = try files.map { try String(contentsOf: $0, encoding: .utf8) }.joined()
-        for key in LioDeviceDefaultsCleanup.keys {
+        #expect(LioDeviceDefaultsCleanup.legacyKeys.isSubset(of: Set(LioDeviceDefaultsCleanup.keys)))
+        #expect(LioDeviceDefaultsCleanup.legacyKeys.isSubset(of: Set(LioDeviceDefaultsCleanup.signOutKeys)))
+        for key in LioDeviceDefaultsCleanup.keys where !LioDeviceDefaultsCleanup.legacyKeys.contains(key) {
             #expect(text.contains("\"" + key + "\""), "\(key) is no longer stored by the app")
         }
         for prefix in LioDeviceDefaultsCleanup.keyPrefixes {
