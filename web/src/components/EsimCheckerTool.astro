@@ -5,6 +5,7 @@ import Footer from './Footer.astro';
 import { getToolChromeCopy } from '../data/tools-chrome';
 import { TOOLS_UI } from '../data/tools-ui';
 import { TOOLS_B110_UI } from '../data/tools-b110-ui';
+import { TOOL_CHIP_BADGES } from '../data/tools-b110-i18n-labels';
 import { evaluateEsimReadiness } from '../lib/esim-checker';
 import {
   TOOL_LOCALES,
@@ -25,6 +26,7 @@ const { locale } = Astro.props;
 const siteCopy = getToolChromeCopy(locale);
 const ui = TOOLS_UI[locale];
 const t = TOOLS_B110_UI[locale].esim;
+const chipBadge = TOOL_CHIP_BADGES[locale].esim;
 const subpath = '/tools/china-esim-compatibility-checker';
 const canonical = canonicalUrl(localizedSubpath(locale, subpath));
 const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
@@ -52,6 +54,8 @@ const clientLabels = {
   roamingTotalLabel: t.roamingTotalLabel,
   esimEstimateLabel: t.esimEstimateLabel,
   savingsLabel: t.savingsLabel,
+  plus86Heading: t.plus86Heading,
+  plus86Body: t.plus86Body,
 };
 
 const jsonLd = buildToolJsonLd({
@@ -86,7 +90,7 @@ const jsonLd = buildToolJsonLd({
     <article class="doc-card" data-esim-tool>
       <div class="doc-meta-row">
         <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{t.eyebrow}</span>
-        <span class="verified-chip">CH/A &amp; Lock Check</span>
+        <span class="verified-chip">{chipBadge}</span>
       </div>
       <h1>{t.heading}</h1>
       <p class="doc-lede">{t.answerFirst}</p>
@@ -164,17 +168,25 @@ const jsonLd = buildToolJsonLd({
           <h2 id="esim-title">{defaultVerdict.title}</h2>
           <p id="esim-body">{defaultVerdict.body}</p>
           <p class="result-meta" id="esim-next-step"><strong>{defaultVerdict.nextStep}</strong></p>
+          <p
+            class="closed-banner"
+            data-tone="open"
+            id="esim-plus86-banner"
+            hidden={!defaultEval.recommendPlus86Companion}
+          >
+            {t.plus86Heading} — {t.plus86Body}
+          </p>
 
           <div class="ticket-times-grid">
             <div class="time-tile">
               <span class="time-tile-label">{t.recommendedDataLabel}</span>
-              <strong id="esim-tier-out"><bdi dir="ltr">{defaultEval.suggestedDataTierGb} GB / {defaultEval.recommendedDays}d</bdi></strong>
-              <span class="result-meta" id="esim-est-gb">~{defaultEval.estimatedTotalGb} GB</span>
+              <strong id="esim-tier-out" dir="ltr">{defaultEval.suggestedDataTierGb} GB / {defaultEval.recommendedDays}d</strong>
+              <span class="result-meta" id="esim-est-gb" dir="ltr">~{defaultEval.estimatedTotalGb} GB</span>
             </div>
             <div class="time-tile">
               <span class="time-tile-label">{t.roamingTotalLabel} vs {t.esimEstimateLabel}</span>
-              <strong id="esim-cost-out"><bdi dir="ltr">${defaultEval.homeRoamingTotalUsd.toFixed(2)} vs ${defaultEval.esimPackEstimateUsd.toFixed(2)}</bdi></strong>
-              <span class="result-meta" id="esim-savings-out">{t.savingsLabel}: ${defaultEval.estimatedSavingsUsd.toFixed(2)}</span>
+              <strong id="esim-cost-out" dir="ltr">${defaultEval.homeRoamingTotalUsd.toFixed(2)} vs ${defaultEval.esimPackEstimateUsd.toFixed(2)}</strong>
+              <span class="result-meta" id="esim-savings-out" dir="ltr">{t.savingsLabel}: ${defaultEval.estimatedSavingsUsd.toFixed(2)}</span>
             </div>
           </div>
         </div>

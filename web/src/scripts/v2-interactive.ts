@@ -1,5 +1,8 @@
 // Client-side progressive enhancement for Go2China Website 2.0.
 // Zero third-party requests. Core copy is already SSR HTML for SEO/GEO crawlers.
+import { matchHeroPromptToCard } from '../lib/hero-prompt';
+
+const PRIVACY_POLICY_VERSION = '1.8';
 
 const LOCALE_PATHS: Record<string, string> = {
   en: '/',
@@ -76,18 +79,23 @@ function initWebsiteV2() {
     });
   }
 
-  // Language switcher routes cleanly across static localized pages (and keeps guide/tool path when available)
+  // Language switcher routes cleanly across static localized pages, preserves tool selections
+  // (?attraction= / ?pair=), and explicitly notifies instead of silently dropping context when a
+  // subpage does not yet exist in the target language.
   const langSelect = document.querySelector<HTMLSelectElement>('#lang-select');
   if (langSelect) {
     let customRoutes: Record<string, string> = {};
+    let hasValidCustomRoutes = false;
     if (root.dataset.langRoutes) {
       try {
         const parsed = JSON.parse(root.dataset.langRoutes);
-        if (parsed && typeof parsed === 'object') {
-          customRoutes = parsed;
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          customRoutes = parsed as Record<string, string>;
+          hasValidCustomRoutes = Object.keys(customRoutes).length > 0;
         }
       } catch {
         customRoutes = {};
+        hasValidCustomRoutes = false;
       }
     }
     langSelect.value = pageLang;
@@ -98,11 +106,58 @@ function initWebsiteV2() {
       } catch {
         // Ignore storage errors
       }
+      const nextParams = new URLSearchParams(window.location.search);
+      const ticketSel = document.querySelector<HTMLSelectElement>('#ticket-attraction');
+      if (ticketSel?.value) nextParams.set('attraction', ticketSel.value);
+      const transitSel = document.querySelector<HTMLSelectElement>('#transit-corridor');
+      if (transitSel?.value) nextParams.set('pair', transitSel.value);
+      const qs = nextParams.toString();
+      const searchSuffix = qs ? `?${qs}` : '';
+      const hashSuffix = window.location.hash || '';
+
       if (Object.hasOwn(customRoutes, target) && typeof customRoutes[target] === 'string') {
-        window.location.href = customRoutes[target];
-      } else if (Object.hasOwn(LOCALE_PATHS, target)) {
-        const suffix = window.location.hash || '';
-        window.location.href = LOCALE_PATHS[target] + suffix;
+        window.location.href = customRoutes[target] + searchSuffix + hashSuffix;
+        return;
+      }
+      if (Object.hasOwn(LOCALE_PATHS, target)) {
+        const noticeEl = document.querySelector<HTMLElement>('#lang-fallback-notice');
+        const pathname = typeof window.location.pathname === 'string' ? window.location.pathname : '';
+        const isHomeRoute =
+          pathname === '' ||
+          pathname === '/' ||
+          /^\/(?:zh|ja|ko|fr|es|ru|ar)\/?$/.test(pathname);
+        if (noticeEl && !isHomeRoute && (hasValidCustomRoutes || pathname !== '/')) {
+          const selectedOpt = langSelect.selectedOptions?.[0];
+          const targetLabel = (selectedOpt?.textContent || target).trim();
+          langSelect.value = pageLang;
+          while (noticeEl.firstChild) noticeEl.removeChild(noticeEl.firstChild);
+
+          const msgSpan = document.createElement('span');
+          msgSpan.textContent =
+            pageLang === 'zh'
+              ? `当前页面暂未提供「${targetLabel}」版本，已保留您当前的页面与选项。`
+              : `This page isn’t available in ${targetLabel} yet — staying here so your current selection isn’t lost.`;
+
+          const link = document.createElement('a');
+          link.className = 'lang-fallback-link';
+          link.href = LOCALE_PATHS[target];
+          link.textContent =
+            pageLang === 'zh' ? `前往 ${targetLabel} 首页 →` : `Open ${targetLabel} home →`;
+
+          const dismiss = document.createElement('button');
+          dismiss.type = 'button';
+          dismiss.className = 'lang-fallback-dismiss';
+          dismiss.setAttribute('aria-label', 'Dismiss notice');
+          dismiss.textContent = '×';
+          dismiss.addEventListener('click', () => {
+            noticeEl.hidden = true;
+          });
+
+          noticeEl.append(msgSpan, link, dismiss);
+          noticeEl.hidden = false;
+          return;
+        }
+        window.location.href = LOCALE_PATHS[target] + hashSuffix;
       }
     });
   }
@@ -221,22 +276,7 @@ function initWebsiteV2() {
       }
     };
 
-    const matchPromptToCard = (raw: string): { id: string; fallback: boolean } => {
-      const q = raw.toLowerCase();
-      if (/alipay|wechat|weixin|visa|mastercard|card|pay|fee|amex|jcb|支付宝|微信|绑卡|手续|支付|결제|카드|登録|決済|carte|tarjeta|comisi|карт|оплат|دفع|بطاق/.test(q)) {
-        return { id: 'alipay', fallback: false };
-      }
-      if (/menu|allerg|peanut|cilantro|coriander|halal|pork|veg|gluten|diet|food|eat|dish|菜单|过敏|花生|香菜|点单|清真|素食|알레르기|고수|메뉴|アレルギー|パクチー|注文|allerg|coriandre|arachide|cacahuete|арахис|кинз|меню|حساسية|كزبرة|سوداني/.test(q)) {
-        return { id: 'menu', fallback: false };
-      }
-      if (/taxi|driver|cab|didi|bund|address|ride|airport|打车|司机|外滩|地址|滴滴|택시|기사|와이탄|タクシー|運転|外灘|chauffeur|taxista|такси|вайтань|تاكسي|سائق|بوند/.test(q)) {
-        return { id: 'taxi', fallback: false };
-      }
-      if (/48|shanghai|suzhou|hsr|train|rail|12306|itinerary|plan|day|hangzhou|高铁|上海|苏州|行程|火车|기차|상하이|쑤저우|高速鉄道|新幹線|上海|蘇州|tgv|tren|поезд|шаньхай|قطار|شنغهاي|سوتشو/.test(q)) {
-        return { id: 'itinerary', fallback: false };
-      }
-      return { id: 'itinerary', fallback: true };
-    };
+    const matchPromptToCard = (raw: string) => matchHeroPromptToCard(raw);
 
     heroTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -484,13 +524,13 @@ function initWebsiteV2() {
     });
     syncOther();
 
-    const setStep = (n: 1 | 2) => {
+    const setStep = (n: 1 | 2, preserveMsg = false) => {
       if (step1) step1.hidden = n !== 1;
       if (step2) step2.hidden = n !== 2;
       stepPills.forEach((p) => {
         p.dataset.current = String(p.dataset.stepPill === String(n));
       });
-      if (msg) {
+      if (msg && !preserveMsg) {
         msg.textContent = '';
         msg.classList.remove('err');
       }
@@ -533,11 +573,15 @@ function initWebsiteV2() {
     nextBtn?.addEventListener('click', () => {
       if (validateStep1()) setStep(2);
     });
-    backBtn?.addEventListener('click', () => setStep(1));
+    backBtn?.addEventListener('click', () => setStep(1, true));
 
     const sendForm = async () => {
+      if (form.classList.contains('sent')) return;
       if (!validateStep1()) {
-        setStep(1);
+        setStep(1, true);
+        form
+          .querySelector<HTMLElement>('.field-l.bad input, .field-l.bad select, .field-l.bad textarea')
+          ?.focus();
         return;
       }
       const fd = new FormData(form);
@@ -552,6 +596,7 @@ function initWebsiteV2() {
         needs: fd.getAll('needs').map(String),
         note: String(fd.get('note') || '').trim(),
         consentAbroad: (form.elements.namedItem('consentAbroad') as HTMLInputElement).checked,
+        policyVersion: PRIVACY_POLICY_VERSION,
         website: String(fd.get('website') || ''),
         elapsedMs: Date.now() - startedAt,
         lang: pageLang,
@@ -574,10 +619,22 @@ function initWebsiteV2() {
         });
         window.clearTimeout(timer);
         const body = await res.json().catch(() => ({}));
+        if (res.status === 429 && body && body.error === 'too_fast_retry') {
+          if (msg) {
+            msg.classList.add('err');
+            msg.textContent =
+              pageLang === 'zh'
+                ? '表单提交过快（可能来自浏览器自动填充），请核对信息后再次点击提交。'
+                : 'That submitted very quickly (for example via browser autofill). Please confirm your details and click submit once more.';
+          }
+          return;
+        }
         if (!res.ok || !body.ok) throw new Error(String(res.status));
         if (msg) {
           msg.classList.remove('err');
-          msg.textContent = copy.ok;
+          const refTag =
+            typeof body.refId === 'string' && body.refId ? ` (Ref: ${body.refId})` : '';
+          msg.textContent = copy.ok + refTag;
         }
         form.classList.add('sent');
       } catch {
@@ -591,8 +648,10 @@ function initWebsiteV2() {
           msg.appendChild(a);
         }
       } finally {
-        if (submitBtn) submitBtn.disabled = false;
-        if (submitNowBtn) submitNowBtn.disabled = false;
+        if (!form.classList.contains('sent')) {
+          if (submitBtn) submitBtn.disabled = false;
+          if (submitNowBtn) submitNowBtn.disabled = false;
+        }
       }
     };
 

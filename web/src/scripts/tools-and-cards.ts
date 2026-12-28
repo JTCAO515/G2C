@@ -31,12 +31,24 @@ import {
   type DeviceRegionProfile,
   type UsageTier,
 } from '../lib/esim-checker';
-import { buildAllergyHalalCard } from '../lib/allergy-card';
+import { buildAllergyHalalCard, planAllergyCardCanvasLayout } from '../lib/allergy-card';
 import { formatConciergeEmailPayload, hasSensitiveConciergePii } from '../lib/concierge';
 
 function clearChildren(el: HTMLElement) {
   while (el.firstChild) {
     el.removeChild(el.firstChild);
+  }
+}
+
+function syncQueryParam(key: string, value: string) {
+  if (window.location.protocol === 'file:' || !window.history?.replaceState) return;
+  try {
+    const next = new URL(window.location.href);
+    if (value) next.searchParams.set(key, value);
+    else next.searchParams.delete(key);
+    window.history.replaceState(null, '', next.pathname + next.search + next.hash);
+  } catch {
+    // Ignore history API restrictions in sandboxed origins
   }
 }
 
@@ -401,7 +413,10 @@ function initTicketCalculator() {
   });
 
   calcBtn?.addEventListener('click', compute);
-  selectEl?.addEventListener('change', compute);
+  selectEl?.addEventListener('change', () => {
+    if (selectEl.value) syncQueryParam('attraction', selectEl.value);
+    compute();
+  });
   dateEl?.addEventListener('change', compute);
   compute();
 
@@ -622,6 +637,7 @@ function initTransitEstimator() {
   });
   selectEl?.addEventListener('change', () => {
     reversed = false;
+    if (selectEl.value) syncQueryParam('pair', selectEl.value);
     render();
   });
   bufferEl?.addEventListener('change', render);
@@ -636,7 +652,9 @@ function initTaxiCardTool() {
   const labelsEl = document.querySelector<HTMLScriptElement>('#taxi-labels-data');
   if (!presetsEl?.textContent || !labelsEl?.textContent) return;
 
-  const presets = JSON.parse(presetsEl.textContent) as TaxiPresetDestination[];
+  const presets = JSON.parse(presetsEl.textContent) as Array<
+    TaxiPresetDestination & { cityLocal?: string; nameLocal?: string }
+  >;
   const labels = JSON.parse(labelsEl.textContent) as {
     emptyPreview: string;
     piiDetectedWarn: string;
@@ -723,7 +741,9 @@ function initTaxiCardTool() {
       if (destZhInput) destZhInput.value = found.nameZh;
       if (pinyinInput) pinyinInput.value = found.pinyin;
       if (addrInput) addrInput.value = found.addressZh;
-      if (refInput) refInput.value = `${found.nameEn} (${found.cityEn})`;
+      const cityLabel = found.cityLocal || found.cityEn;
+      const nameLabel = found.nameLocal || found.nameEn;
+      if (refInput) refInput.value = `${nameLabel} (${cityLabel})`;
     }
     render();
   });
@@ -876,6 +896,8 @@ function initEsimCheckerTool() {
   const labels = JSON.parse(labelsEl.textContent) as {
     verdicts: Record<string, { badge: string; title: string; body: string; nextStep: string }>;
     savingsLabel: string;
+    plus86Heading?: string;
+    plus86Body?: string;
   };
 
   const deviceEl = root.querySelector<HTMLSelectElement>('#esim-device');
@@ -892,6 +914,7 @@ function initEsimCheckerTool() {
   const titleEl = root.querySelector<HTMLElement>('#esim-title');
   const bodyEl = root.querySelector<HTMLElement>('#esim-body');
   const nextStepEl = root.querySelector<HTMLElement>('#esim-next-step');
+  const plus86Banner = root.querySelector<HTMLElement>('#esim-plus86-banner');
   const tierOut = root.querySelector<HTMLElement>('#esim-tier-out');
   const estGbOut = root.querySelector<HTMLElement>('#esim-est-gb');
   const costOut = root.querySelector<HTMLElement>('#esim-cost-out');
@@ -915,6 +938,12 @@ function initEsimCheckerTool() {
     if (titleEl) titleEl.textContent = copy.title;
     if (bodyEl) bodyEl.textContent = copy.body;
     if (nextStepEl) nextStepEl.textContent = copy.nextStep;
+    if (plus86Banner) {
+      plus86Banner.hidden = !res.recommendPlus86Companion;
+      if (res.recommendPlus86Companion && labels.plus86Heading && labels.plus86Body) {
+        plus86Banner.textContent = `${labels.plus86Heading} — ${labels.plus86Body}`;
+      }
+    }
     if (tierOut) tierOut.textContent = `${res.suggestedDataTierGb} GB / ${res.recommendedDays}d`;
     if (estGbOut) estGbOut.textContent = `~${res.estimatedTotalGb} GB`;
     if (costOut) {
@@ -1068,58 +1097,35 @@ function initAllergyHalalTool() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    // Pass 1: measure every wrapped paragraph monotonically and compute dynamic height
+    // so 6+ (or all 15) items + severe emergency warning NEVER overlap or clip.
+    const layout = planAllergyCardCanvasLayout(card, (sample, font) => {
+      ctx.font = font;
+      return ctx.measureText(sample).width;
+    });
+
+    canvas.width = layout.canvasWidth;
+    canvas.height = layout.canvasHeight;
+
     ctx.fillStyle = '#FAF7F5';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = '#463549';
-    ctx.fillRect(0, 0, canvas.width, 132);
+    ctx.fillRect(0, 0, canvas.width, layout.headerHeight);
     ctx.fillStyle = '#FFFFFF';
     ctx.font = 'bold 40px system-ui, -apple-system, sans-serif';
-    ctx.fillText('Go2China · 饮食过敏与禁忌提示卡', 64, 82);
+    ctx.fillText('Go2China · 饮食过敏与禁忌提示卡', layout.paddingX, 82);
 
-    const drawWrapped = (text: string, x: number, startY: number, maxWidth: number, lineHeight: number) => {
-      let y = startY;
-      for (const paragraph of text.split('\n')) {
-        let line = '';
-        for (const ch of Array.from(paragraph)) {
-          const test = line + ch;
-          if (ctx.measureText(test).width > maxWidth && line) {
-            ctx.fillText(line, x, y);
-            line = ch;
-            y += lineHeight;
-          } else {
-            line = test;
-          }
-        }
-        if (line) {
-          ctx.fillText(line, x, y);
-          y += lineHeight;
-        }
-        y += Math.round(lineHeight * 0.35);
+    for (const block of layout.blocks) {
+      ctx.fillStyle = block.fillStyle;
+      ctx.font = block.font;
+      for (const line of block.lines) {
+        ctx.fillText(line.text, layout.paddingX, line.y);
       }
-      return y;
-    };
-
-    ctx.fillStyle = '#463549';
-    ctx.font = 'bold 46px system-ui, -apple-system, sans-serif';
-    let y = drawWrapped(card.mainZh, 64, 224, 952, 64);
-
-    ctx.fillStyle = '#6B5C6E';
-    ctx.font = '28px system-ui, -apple-system, sans-serif';
-    y = drawWrapped(card.pinyinLine, 64, Math.min(y + 16, 760), 952, 40);
-
-    ctx.fillStyle = '#B83330';
-    ctx.font = 'bold 30px system-ui, -apple-system, sans-serif';
-    y = drawWrapped(card.crossContamZh, 64, Math.min(y + 20, 920), 952, 44);
-
-    if (card.severeZh) {
-      ctx.fillStyle = '#9E1F1D';
-      ctx.font = 'bold 28px system-ui, -apple-system, sans-serif';
-      drawWrapped(card.severeZh, 64, Math.min(y + 16, 1120), 952, 40);
     }
 
     ctx.fillStyle = '#6B5C6E';
-    ctx.font = '22px system-ui, -apple-system, sans-serif';
-    ctx.fillText('Communication aid only — NOT a medical guarantee · China Ambulance: 120 · go2china.space', 64, 1304);
+    ctx.font = layout.footerFont;
+    ctx.fillText(layout.footerText, layout.paddingX, layout.footerY);
 
     const url = canvas.toDataURL('image/png');
     const a = document.createElement('a');

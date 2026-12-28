@@ -195,12 +195,18 @@ export function buildHomeJsonLd(params: {
 }) {
   const meta = LOCALES[params.locale];
   const pageUrl = canonicalUrl(meta.path);
+  const runtimeEnv = (
+    globalThis as { process?: { env?: Record<string, string | undefined> } }
+  ).process?.env;
+  const importMetaEnv =
+    typeof import.meta !== 'undefined'
+      ? (import.meta as { env?: Record<string, string | undefined> }).env
+      : undefined;
   const appStoreUrl = resolveAppStoreUrl({
     PUBLIC_APP_STORE_ID:
-      (typeof import.meta !== 'undefined' && (import.meta as { env?: Record<string, string | undefined> }).env?.PUBLIC_APP_STORE_ID) ||
-      (typeof process !== 'undefined' ? process.env.PUBLIC_APP_STORE_ID : undefined),
+      importMetaEnv?.PUBLIC_APP_STORE_ID || runtimeEnv?.PUBLIC_APP_STORE_ID,
     APPLE_APP_STORE_ID:
-      (typeof process !== 'undefined' ? process.env.APPLE_APP_STORE_ID : undefined),
+      importMetaEnv?.APPLE_APP_STORE_ID || runtimeEnv?.APPLE_APP_STORE_ID,
   });
   return {
     '@context': 'https://schema.org',

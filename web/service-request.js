@@ -29,6 +29,7 @@
   const BOXES = ["readPolicy", ...CONSENTS.map((c) => c.name)];
   // Must match SERVICE in api/service-request.js, which rejects any other value.
   const SERVICE = "English–Chinese business companion";
+  const POLICY_VERSION = "1.8";
   const MAX_LEN = { name: 100, email: 254, note: 1000 };
   const DAY_MS = 24 * 60 * 60 * 1000;
   const beijingDate = (ms) => new Date(ms + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -113,8 +114,10 @@ ${CONSENTS.map((c, i) => `        <label class="field-l svc-consent"><span><inpu
     const f = e.target.closest(".field-l"); if (f) f.classList.remove("bad");
   });
 
+  let submitted = false;
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (submitted) return;
     const d = copy();
     const data = {
       service: SERVICE,
@@ -123,6 +126,7 @@ ${CONSENTS.map((c, i) => `        <label class="field-l svc-consent"><span><inpu
       date: dateInput.value,
       note: form.elements.note.value.trim(),
       ...Object.fromEntries(BOXES.map((name) => [name, form.elements[name].checked === true])),
+      policyVersion: POLICY_VERSION,
       website: form.elements.website.value,
       elapsedMs: Date.now() - startedAt,
       lang: currentLang()
@@ -148,12 +152,22 @@ ${CONSENTS.map((c, i) => `        <label class="field-l svc-consent"><span><inpu
       });
       clearTimeout(timer);
       const j = await r.json().catch(() => ({}));
+      if (r.status === 429 && j && j.error === "too_fast_retry") {
+        msg.classList.add("err");
+        msg.textContent = currentLang() === "zh"
+          ? "提交过快（可能来自浏览器自动填充），请核对信息后再次点击提交。"
+          : "That submitted very quickly (for example via browser autofill). Please review your details and click submit again.";
+        return;
+      }
       if (!r.ok || !j.ok) throw new Error(String(r.status));
-      form.classList.add("sent"); msg.textContent = d.ok;
+      submitted = true;
+      form.classList.add("sent");
+      const refTag = typeof j.refId === "string" && j.refId ? ` (Ref: ${j.refId})` : "";
+      msg.textContent = d.ok + refTag;
     } catch (_) {
       msg.classList.add("err"); msg.textContent = d.fail;
     } finally {
-      submit.disabled = false;
+      if (!submitted) submit.disabled = false;
     }
   });
 

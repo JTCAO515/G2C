@@ -24,7 +24,6 @@ export interface AasaComponentRule {
 
 export interface AasaDocument {
   applinks: {
-    apps: string[];
     details: Array<{
       appIDs: string[];
       components: AasaComponentRule[];
@@ -50,11 +49,13 @@ export const AASA_UNIVERSAL_LINK_COMPONENTS: AasaComponentRule[] = [
   { '/': '/login*', exclude: true, comment: 'Keep web login flow in browser' },
   { '/': '/ask-lio*', exclude: true, comment: 'Keep web Ask Lio portal in browser' },
   { '/': '/privacy*', exclude: true, comment: 'Keep legal privacy page readable in browser' },
+  { '/': '/concierge*', exclude: true, comment: 'Keep web concierge & checkout strictly in browser (Apple 3.1.1 safe)' },
+  { '/': '/tools', exclude: true, comment: 'Keep English web micro-tools hub in browser until native handoff ships' },
+  { '/': '/tools/*', exclude: true, comment: 'Keep English web micro-tools in browser until native handoff ships' },
+  { '/': '/*/tools', exclude: true, comment: 'Keep localized web micro-tools hubs in browser until native handoff ships' },
+  { '/': '/*/tools/*', exclude: true, comment: 'Keep localized web micro-tools in browser until native handoff ships' },
   { '/': '/t/*', comment: 'Shared interactive trip links (Universal Link clone to app)' },
   { '/': '/plan*', comment: 'Trip planning workspace deep links' },
-  { '/': '/concierge*', comment: 'Bilingual remote concierge handoff links' },
-  { '/': '/tools/*', comment: 'Free travel micro-tools (English root)' },
-  { '/': '/*/tools/*', comment: 'Localized travel micro-tools (9 languages)' },
   { '/': '/c/*', comment: 'Creator co-branded route links' },
   { '/': '/r/*', comment: 'Referral landing links' },
   { '/': '/h/*', comment: 'Partner hotel return-taxi card links' },
@@ -86,7 +87,6 @@ export function buildAasaDocument(env: AasaEnvLike = {}): AasaDocument {
 
   return {
     applinks: {
-      apps: [],
       details: [
         {
           appIDs: [fullAppId],

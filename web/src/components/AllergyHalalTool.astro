@@ -5,6 +5,7 @@ import Footer from './Footer.astro';
 import { getToolChromeCopy } from '../data/tools-chrome';
 import { TOOLS_UI } from '../data/tools-ui';
 import { TOOLS_B110_UI } from '../data/tools-b110-ui';
+import { ALLERGY_HIDDEN_SOURCES, TOOL_CHIP_BADGES } from '../data/tools-b110-i18n-labels';
 import { ALLERGY_CARD_ITEMS } from '../lib/allergy-card';
 import {
   TOOL_LOCALES,
@@ -25,6 +26,8 @@ const { locale } = Astro.props;
 const siteCopy = getToolChromeCopy(locale);
 const ui = TOOLS_UI[locale];
 const t = TOOLS_B110_UI[locale].allergyHalal;
+const chipBadge = TOOL_CHIP_BADGES[locale].allergyHalal;
+const hiddenSources = ALLERGY_HIDDEN_SOURCES[locale];
 const subpath = '/tools/chinese-allergy-halal-card';
 const canonical = canonicalUrl(localizedSubpath(locale, subpath));
 const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
@@ -76,7 +79,7 @@ const jsonLd = buildToolJsonLd({
     <article class="doc-card" data-allergy-halal-tool>
       <div class="doc-meta-row">
         <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{t.eyebrow}</span>
-        <span class="verified-chip">Offline · China 120</span>
+        <span class="verified-chip">{chipBadge}</span>
       </div>
       <h1>{t.heading}</h1>
       <p class="doc-lede">{t.answerFirst}</p>
@@ -163,7 +166,7 @@ const jsonLd = buildToolJsonLd({
                   <td>{t.itemLabels[item.id] || item.id}</td>
                   <td><bdi lang="zh-CN" dir="ltr">{item.zh}</bdi></td>
                   <td><bdi dir="ltr">{item.pinyin}</bdi></td>
-                  <td>{item.hiddenSourcesEn}</td>
+                  <td>{hiddenSources[item.id] || item.hiddenSourcesEn}</td>
                 </tr>
               ))}
             </tbody>

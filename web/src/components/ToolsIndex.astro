@@ -6,6 +6,7 @@ import { getToolChromeCopy } from '../data/tools-chrome';
 import { TOOLS_UI } from '../data/tools-ui';
 import { TOOLS_W3_UI } from '../data/tools-w3-ui';
 import { TOOLS_B110_UI } from '../data/tools-b110-ui';
+import { TOOL_HUB_CTA_LABELS } from '../data/tools-b110-i18n-labels';
 import {
   TOOL_LOCALES,
   TOOL_SELECT_LOCALE_ORDER,
@@ -26,6 +27,7 @@ const siteCopy = getToolChromeCopy(locale);
 const ui = TOOLS_UI[locale];
 const w3 = TOOLS_W3_UI[locale];
 const b110 = TOOLS_B110_UI[locale];
+const hubCtas = TOOL_HUB_CTA_LABELS[locale];
 const homeHref = locale === 'en' || locale === 'de' ? '/' : `/${locale}`;
 const guideLocale = locale === 'zh' || locale === 'de' ? 'en' : locale;
 const canonical = canonicalUrl(localizedSubpath(locale, '/tools'));
@@ -98,11 +100,11 @@ const jsonLd = buildToolsIndexJsonLd({
       <h2>{ui.roadmapHeading}</h2>
       <p>{ui.roadmapNote}</p>
       <div class="guide-cta-actions">
-        <a class="btn btn-primary btn-sm" href="/concierge">Bilingual Concierge <span class="dir-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-primary btn-sm" href="/concierge">{hubCtas.concierge} <span class="dir-arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-glass btn-sm" href={localizedSubpath(guideLocale, '/guides')}>{ui.guidesLabel} <span class="dir-arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-glass btn-sm" href="/cities">14 City Guides <span class="dir-arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-glass btn-sm" href="/tickets">15 Ticket Rules <span class="dir-arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-glass btn-sm" href="/compare">City Comparisons <span class="dir-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-glass btn-sm" href="/cities">{hubCtas.cities} <span class="dir-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-glass btn-sm" href="/tickets">{hubCtas.tickets} <span class="dir-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-glass btn-sm" href="/compare">{hubCtas.compare} <span class="dir-arrow" aria-hidden="true">→</span></a>
       </div>
     </aside>
   </main>

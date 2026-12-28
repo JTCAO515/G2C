@@ -112,3 +112,160 @@ export function buildAllergyHalalCard(input: {
     selectedIds: selected.map((s) => s.id),
   };
 }
+
+export interface CanvasTextBlockLayout {
+  id: 'main' | 'pinyin' | 'crossContam' | 'severe';
+  font: string;
+  fillStyle: string;
+  lineHeight: number;
+  startY: number;
+  endY: number;
+  lines: Array<{ text: string; y: number }>;
+}
+
+export interface AllergyCardCanvasLayout {
+  canvasWidth: number;
+  canvasHeight: number;
+  headerHeight: number;
+  paddingX: number;
+  blocks: CanvasTextBlockLayout[];
+  footerY: number;
+  footerFont: string;
+  footerText: string;
+}
+
+export function wrapCanvasParagraphs(
+  text: string,
+  maxWidth: number,
+  measureWidth: (sample: string) => number,
+): string[][] {
+  const out: string[][] = [];
+  for (const paragraph of text.split('\n')) {
+    const lines: string[] = [];
+    let current = '';
+    for (const ch of Array.from(paragraph)) {
+      const candidate = current + ch;
+      if (measureWidth(candidate) > maxWidth && current) {
+        lines.push(current);
+        current = ch;
+      } else {
+        current = candidate;
+      }
+    }
+    if (current) lines.push(current);
+    out.push(lines);
+  }
+  return out;
+}
+
+/**
+ * Pure monotonic canvas layout planner for PNG export.
+ * Measures every section first and expands `canvasHeight` dynamically when needed so
+ * selecting 6+ (or all 15) items + severe emergency warning NEVER overlaps text or footer.
+ */
+export function planAllergyCardCanvasLayout(
+  card: BuiltAllergyCard,
+  measureTextWidth: (text: string, font: string) => number,
+): AllergyCardCanvasLayout {
+  const canvasWidth = 1080;
+  const headerHeight = 132;
+  const paddingX = 64;
+  const maxWidth = canvasWidth - paddingX * 2;
+  const minHeight = 1350;
+  const sectionGap = 28;
+  const footerFont = '22px system-ui, -apple-system, sans-serif';
+  const footerText =
+    'Communication aid only — NOT a medical guarantee · China Ambulance: 120 · go2china.space';
+
+  const specs: Array<{
+    id: CanvasTextBlockLayout['id'];
+    text: string;
+    font: string;
+    fillStyle: string;
+    lineHeight: number;
+  }> = [
+    {
+      id: 'main',
+      text: card.mainZh,
+      font: 'bold 44px system-ui, -apple-system, sans-serif',
+      fillStyle: '#463549',
+      lineHeight: 60,
+    },
+    {
+      id: 'pinyin',
+      text: card.pinyinLine,
+      font: '26px system-ui, -apple-system, sans-serif',
+      fillStyle: '#6B5C6E',
+      lineHeight: 38,
+    },
+    {
+      id: 'crossContam',
+      text: card.crossContamZh,
+      font: 'bold 30px system-ui, -apple-system, sans-serif',
+      fillStyle: '#B83330',
+      lineHeight: 44,
+    },
+  ];
+
+  if (card.severeZh) {
+    specs.push({
+      id: 'severe',
+      text: card.severeZh,
+      font: 'bold 28px system-ui, -apple-system, sans-serif',
+      fillStyle: '#9E1F1D',
+      lineHeight: 40,
+    });
+  }
+
+  let cursorY = headerHeight + 84;
+  const blocks: CanvasTextBlockLayout[] = [];
+
+  for (const spec of specs) {
+    if (!spec.text.trim()) continue;
+    const paragraphs = wrapCanvasParagraphs(spec.text, maxWidth, (s) =>
+      measureTextWidth(s, spec.font),
+    );
+    const startY = cursorY;
+    const lines: Array<{ text: string; y: number }> = [];
+    const paraGap = Math.round(spec.lineHeight * 0.35);
+
+    paragraphs.forEach((paraLines, pIdx) => {
+      for (const line of paraLines) {
+        lines.push({ text: line, y: cursorY });
+        cursorY += spec.lineHeight;
+      }
+      if (pIdx < paragraphs.length - 1) {
+        cursorY += paraGap;
+      }
+    });
+
+    const endY = cursorY;
+    blocks.push({
+      id: spec.id,
+      font: spec.font,
+      fillStyle: spec.fillStyle,
+      lineHeight: spec.lineHeight,
+      startY,
+      endY,
+      lines,
+    });
+    cursorY += sectionGap;
+  }
+
+  const footerTopMargin = 48;
+  const footerBottomPadding = 46;
+  const naturalFooterY = cursorY + footerTopMargin;
+  const canvasHeight = Math.max(minHeight, naturalFooterY + footerBottomPadding);
+  const footerY = canvasHeight - footerBottomPadding;
+
+  return {
+    canvasWidth,
+    canvasHeight,
+    headerHeight,
+    paddingX,
+    blocks,
+    footerY,
+    footerFont,
+    footerText,
+  };
+}

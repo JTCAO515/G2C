@@ -3346,6 +3346,51 @@ fieldset.choice legend em {
   overflow-x: auto;
 }
 
+.lang-fallback-notice {
+  max-width: var(--wrap);
+  margin: 8px auto 0;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--amber-soft);
+  border: 1px solid rgba(138, 90, 24, 0.25);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.45;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.lang-fallback-notice[hidden] {
+  display: none;
+}
+
+.lang-fallback-link {
+  color: var(--plum-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lang-fallback-dismiss {
+  margin-inline-start: auto;
+  border: 1px solid rgba(70, 53, 73, 0.18);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--plum);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  line-height: 1;
+  font-size: 16px;
+}
+
+[dir="rtl"] .time-tile [dir="ltr"] {
+  unicode-bidi: isolate;
+}
+
 [dir="rtl"] .breadcrumbs,
 [dir="rtl"] .doc-meta-row,
 [dir="rtl"] .allergy-actions,

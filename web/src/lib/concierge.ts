@@ -1,6 +1,7 @@
 // Fail-closed configuration & intake helpers for go2china.space/concierge.
 // Stripe Payment Links are ONLY rendered when explicitly injected via environment variables
-// AND validated as real https://buy.stripe.com/ (or checkout.stripe.com) URLs.
+// AND validated as real https://buy.stripe.com/<live-id> URLs (never checkout.stripe.com,
+// never non-443 ports, never Stripe /test_* links, never placeholder tokens).
 // When unset (default), checkout links remain null (fail-closed) and the page presents
 // the structured request intake workflow with zero fabricated payment links.
 
@@ -79,23 +80,28 @@ export const CONCIERGE_TIERS: ConciergeTier[] = [
   },
 ];
 
-const ALLOWED_STRIPE_HOSTS = new Set(['buy.stripe.com', 'checkout.stripe.com']);
-const PLACEHOLDER_TOKEN_RE = /(?:placeholder|example|todo|tbd|replace|changeme|fake|dummy|<|>)/i;
+const ALLOWED_STRIPE_ORIGIN = 'https://buy.stripe.com';
+const STRIPE_PAYMENT_LINK_PATH_RE = /^\/[A-Za-z0-9_-]{8,64}$/;
+const STRIPE_TEST_PATH_RE = /^\/test_/i;
+const PLACEHOLDER_TOKEN_RE =
+  /(?:^|[^a-z0-9])(?:placeholder|example|todo|tbd|replace|changeme|fake|dummy)(?:$|[^a-z0-9])|[<>]/i;
 
 export function validateStripePaymentLink(raw: string | null | undefined): string | null {
   if (typeof raw !== 'string') return null;
   const trimmed = raw.trim();
-  if (!trimmed || PLACEHOLDER_TOKEN_RE.test(trimmed)) return null;
+  if (!trimmed || /[<>]/.test(trimmed)) return null;
   let parsed: URL;
   try {
     parsed = new URL(trimmed);
   } catch {
     return null;
   }
-  if (parsed.protocol !== 'https:') return null;
-  if (!ALLOWED_STRIPE_HOSTS.has(parsed.hostname.toLowerCase())) return null;
-  if (parsed.pathname === '/' || parsed.pathname.length < 6) return null;
+  if (parsed.origin !== ALLOWED_STRIPE_ORIGIN) return null;
   if (parsed.username || parsed.password) return null;
+  if (parsed.search || parsed.hash) return null;
+  if (!STRIPE_PAYMENT_LINK_PATH_RE.test(parsed.pathname)) return null;
+  if (STRIPE_TEST_PATH_RE.test(parsed.pathname)) return null;
+  if (PLACEHOLDER_TOKEN_RE.test(parsed.pathname)) return null;
   return parsed.toString();
 }
 

@@ -27,21 +27,23 @@ test("AASA file, env injection, vercel JSON Content-Type header, and iOS Beta.en
     UNCONFIGURED_APPLE_TEAM_ID_PLACEHOLDER,
   } = await import(pathToFileURL(path.join(WEB, "src/lib/aasa.ts")).href);
 
-  // Built AASA file exists and has valid Apple Universal Links schema
+  // Built AASA file exists and has modern Apple Universal Links schema (no legacy applinks.apps)
   const aasaPath = path.join(WEB, ".well-known", "apple-app-site-association");
   assert.ok(fs.existsSync(aasaPath), "missing web/.well-known/apple-app-site-association");
   const aasa = JSON.parse(fs.readFileSync(aasaPath, "utf8"));
+  assert.equal("apps" in aasa.applinks, false, "AASA must omit legacy applinks.apps field");
   assert.ok(Array.isArray(aasa.applinks.details) && aasa.applinks.details.length === 1);
   const detail = aasa.applinks.details[0];
   assert.ok(Array.isArray(detail.appIDs) && detail.appIDs[0].endsWith(".space.go2china.app"));
 
   const allowedPaths = detail.components.filter((c) => !c.exclude).map((c) => c["/"]);
   const excludedPaths = detail.components.filter((c) => c.exclude === true).map((c) => c["/"]);
-  for (const required of ["/t/*", "/plan*", "/concierge*", "/tools/*", "/*/tools/*"]) {
+  for (const required of ["/t/*", "/plan*", "/c/*", "/r/*", "/h/*"]) {
     assert.ok(allowedPaths.includes(required), `AASA missing required path ${required}`);
   }
-  for (const blocked of ["/api/*", "/chat*", "/login*"]) {
+  for (const blocked of ["/api/*", "/chat*", "/login*", "/concierge*", "/tools", "/tools/*", "/*/tools", "/*/tools/*"]) {
     assert.ok(excludedPaths.includes(blocked), `AASA missing required exclude ${blocked}`);
+    assert.ok(!allowedPaths.includes(blocked), `AASA must not hijack ${blocked}`);
   }
 
   // Env injection unit checks
@@ -210,9 +212,21 @@ test("App Store 7-lang, 10-locale/12-storefront ASO & 6 CPP packs pass strict ch
     }
   }
   // Newly added cross-region drafts stay honestly unreviewed until human signoff
+  // and must carry the Policy 1.8 optional setup-profile dietary preference disclosure.
+  const policy18ProfileMarkers = {
+    "es-MX": "perfil de configuración",
+    "en-GB": "setup profile follow our Privacy Policy",
+    "en-AU": "setup profile follow our Privacy Policy",
+    "de-DE": "Einrichtungsprofil",
+    "zh-Hant": "設定資料中主動勾選並同意儲存飲食偏好",
+  };
   for (const loc of requiredExpansion) {
     assert.equal(meta10.locales[loc].native_reviewed, false, `new storefront ${loc} must stay native_reviewed=false`);
     assert.equal(meta10.locales[loc].store_signoff, false);
+    assert.ok(
+      meta10.locales[loc].description.includes(policy18ProfileMarkers[loc]),
+      `10locale:${loc}.description missing Policy 1.8 optional setup-profile supplement`,
+    );
   }
 
   // 3) Verify 6 organic-search CPP packs
@@ -239,20 +253,26 @@ test("App Store 7-lang, 10-locale/12-storefront ASO & 6 CPP packs pass strict ch
 });
 
 test("4 new pure tool modules (taxi-card, tax-refund, esim-checker, allergy-card) behave accurately", async () => {
-  const { buildTaxiCard, detectTaxiCardPii } = await import(
+  const { buildTaxiCard, detectTaxiCardPii, TAXI_PRESET_DESTINATIONS } = await import(
     pathToFileURL(path.join(WEB, "src/lib/taxi-card.ts")).href
   );
-  const { calculateTaxRefund } = await import(
+  const { calculateTaxRefund, TAX_REFUND_REFERENCE_AMOUNTS } = await import(
     pathToFileURL(path.join(WEB, "src/lib/tax-refund.ts")).href
   );
   const { evaluateEsimReadiness } = await import(
     pathToFileURL(path.join(WEB, "src/lib/esim-checker.ts")).href
   );
-  const { buildAllergyHalalCard } = await import(
+  const {
+    ALLERGY_CARD_ITEMS,
+    buildAllergyHalalCard,
+    planAllergyCardCanvasLayout,
+  } = await import(
     pathToFileURL(path.join(WEB, "src/lib/allergy-card.ts")).href
   );
 
-  // 1) Taxi Card + zero-PII detector
+  // 1) Taxi Card + zero-PII detector (including Chinese 护照 without broken \b)
+  assert.ok(TAXI_PRESET_DESTINATIONS.some((d) => d.id === "xian-muslim-quarter"));
+  assert.ok(!TAXI_PRESET_DESTINATIONS.some((d) => d.id === "xian-terracotta"));
   const cleanCard = buildTaxiCard({
     destinationZh: "上海外滩（中山东一路）",
     pinyin: "Shànghǎi Wàitān",
@@ -263,13 +283,18 @@ test("4 new pure tool modules (taxi-card, tax-refund, esim-checker, allergy-card
   assert.equal(cleanCard.piiWarnings.length, 0);
   assert.equal(cleanCard.selectedPhrases.length, 2);
 
-  const leaky = detectTaxiCardPii(["Hilton Room 1204", "138-1234-5678", "guest@example.com"]);
+  const leaky = detectTaxiCardPii(["Hilton Room 1204", "138-1234-5678", "guest@example.com", "我的护照号：12345678"]);
   assert.ok(leaky.some((w) => w.kind === "room_number"));
   assert.ok(leaky.some((w) => w.kind === "phone_number"));
   assert.ok(leaky.some((w) => w.kind === "email"));
+  assert.ok(leaky.some((w) => w.kind === "passport_or_id"), "Chinese 护照 PII must be detected");
   assert.equal(buildTaxiCard({ destinationZh: "   " }).valid, false);
 
-  // 2) 11% Departure Tax Refund Calculator
+  // 2) 11% Departure Tax Refund Calculator (including > ¥20,000 net cash-cap demo row)
+  assert.ok(
+    TAX_REFUND_REFERENCE_AMOUNTS.some((amt) => !calculateTaxRefund({ purchaseAmountRmb: amt }).cashAllowed),
+    "TAX_REFUND_REFERENCE_AMOUNTS must include a row exceeding the RMB 20,000 cash cap",
+  );
   const under = calculateTaxRefund({ purchaseAmountRmb: 199 });
   assert.equal(under.eligible, false);
   assert.equal(under.shortfallRmb, 1);
@@ -358,6 +383,34 @@ test("4 new pure tool modules (taxi-card, tax-refund, esim-checker, allergy-card
   assert.ok(fullAh.mainZh.includes("清真"));
   assert.ok(fullAh.severeZh.includes("120"));
   assert.doesNotMatch(`${fullAh.mainZh} ${fullAh.crossContamZh} ${fullAh.severeZh}`, /\b(?:911|999|112)\b/);
+
+  // 5) Allergy/Halal PNG canvas layout never overlaps even with ALL 15 items + severe warning
+  const maxCard = buildAllergyHalalCard({
+    selectedIds: ALLERGY_CARD_ITEMS.map((i) => i.id),
+    severeMode: true,
+  });
+  const layout = planAllergyCardCanvasLayout(maxCard, (sample, font) => {
+    const px = Number((font.match(/(\d+)px/) || [0, 32])[1]);
+    return Array.from(sample).reduce((acc, ch) => acc + (/[\u4e00-\u9fff]/.test(ch) ? px : px * 0.56), 0);
+  });
+  assert.equal(layout.blocks.length, 4, "expected main, pinyin, crossContam, severe blocks");
+  let prevEndY = layout.headerHeight;
+  for (const blk of layout.blocks) {
+    assert.ok(blk.startY > prevEndY, `block ${blk.id} overlapped previous block (${blk.startY} <= ${prevEndY})`);
+    let prevLineY = blk.startY - blk.lineHeight;
+    for (const line of blk.lines) {
+      assert.ok(line.y > prevLineY, `line in ${blk.id} moved backwards`);
+      prevLineY = line.y;
+    }
+    prevEndY = blk.endY;
+  }
+  assert.ok(layout.footerY > prevEndY, `footer (${layout.footerY}) overlapped last block (${prevEndY})`);
+  assert.ok(layout.canvasHeight > 1350, `expected dynamic expansion above 1350px, got ${layout.canvasHeight}`);
+  assert.doesNotMatch(
+    fs.readFileSync(path.join(WEB, "src/scripts/tools-and-cards.ts"), "utf8"),
+    /Math\.min\(y\s*\+/,
+    "PNG renderer must never clamp y backwards with Math.min",
+  );
 });
 
 test("/concierge fails closed without Stripe env vars, validates real Stripe links, and passes built HTML audit", async () => {
@@ -375,19 +428,38 @@ test("/concierge fails closed without Stripe env vars, validates real Stripe lin
   assert.equal(defaultRes.links.restaurant_booking, null);
   assert.equal(defaultRes.links.michelin_concierge, null);
 
-  // Reject unsafe/fake/placeholder URLs
+  // Reject unsafe/fake/placeholder/test/non-443/checkout.stripe.com URLs
   for (const bad of [
     "",
-    "http://buy.stripe.com/abc123456",
+    "javascript:alert(1)",
+    "http://buy.stripe.com/live_abc123456",
+    "https://buy.stripe.com:8443/live_abc123456",
+    "https://checkout.stripe.com/c/pay/cs_live_12345678",
+    "https://buy.stripe.com/test_abc12345678",
+    "https://buy.stripe.com/TEST_abc12345678",
+    "https://user:pass@buy.stripe.com/live_abc123456",
+    "https://buy.stripe.com/live_abc123456?foo=bar",
+    "https://buy.stripe.com/live_abc123456#frag",
     "https://evil.example/pay",
     "https://buy.stripe.com/PLACEHOLDER_TEST",
+    "https://buy.stripe.com/TODO-123456",
+    "https://buy.stripe.com/short",
     "https://buy.stripe.com/",
+    "https://buy.stripe.com/a/b/c12345678",
     "not-a-url",
   ]) {
     assert.equal(validateStripePaymentLink(bad), null, `should reject ${bad}`);
   }
 
-  // Accept real Stripe Payment Links
+  // Accept real Stripe Payment Links, including Base62 IDs containing "fake"/"todo" as substrings
+  for (const good of [
+    "https://buy.stripe.com/live_abc123456",
+    "https://buy.stripe.com/bIY3d0fake8K2qA",
+    "https://buy.stripe.com/14k7uTodo9X2aBc",
+  ]) {
+    assert.equal(validateStripePaymentLink(good), good, `should accept real Base62 link ${good}`);
+  }
+
   const live = resolveConciergeCheckoutLinks({
     PUBLIC_CONCIERGE_STRIPE_URL_QUICK_CALL: "https://buy.stripe.com/live_abc123456",
   });
@@ -423,6 +495,7 @@ test("/concierge fails closed without Stripe env vars, validates real Stripe lin
     /真人礼宾服务暂未开放|human concierge service isn’t available yet|concierge service isn't available yet/i,
   );
   assert.ok(html.includes("Zero official-only venue ticket scalping"));
+  assert.match(html, /zero commissions/i, "/concierge must state explicit zero commissions on official-only venues");
   assert.ok(html.includes("No third-party deposit collection"));
 
   const ld = JSON.parse(html.match(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
@@ -448,11 +521,119 @@ test("Arabic RTL tool pages and safety boundaries on all 9 languages of allergy/
     assert.ok(html.includes("ibm-plex-sans-arabic"), `${rel} missing Arabic font preload`);
   }
 
+  // Direct dir="ltr" on numeric output containers (survives .textContent overwrites in Arabic RTL)
+  const arTaxHtml = fs.readFileSync(path.join(WEB, "ar/tools/china-tax-refund-calculator/index.html"), "utf8");
+  for (const id of ["tax-net-out", "tax-gross-out"]) {
+    assert.match(arTaxHtml, new RegExp(`id="${id}"[^>]*dir="ltr"`), `ar tax-refund #${id} missing direct dir="ltr"`);
+  }
+  const arEsimHtml = fs.readFileSync(path.join(WEB, "ar/tools/china-esim-compatibility-checker/index.html"), "utf8");
+  for (const id of ["esim-tier-out", "esim-cost-out", "esim-savings-out"]) {
+    assert.match(arEsimHtml, new RegExp(`id="${id}"[^>]*dir="ltr"`), `ar esim #${id} missing direct dir="ltr"`);
+  }
+
   // Every single language of standalone allergy/Halal tool must carry 120 emergency number & zero foreign 911/999 replacement
   for (const prefix of ["", "zh/", "ja/", "ko/", "fr/", "es/", "ru/", "de/", "ar/"]) {
     const rel = `${prefix}tools/chinese-allergy-halal-card/index.html`;
     const html = fs.readFileSync(path.join(WEB, rel), "utf8");
     assert.ok(html.includes("120"), `${rel} missing mainland China ambulance 120`);
     assert.ok(html.includes("清真"), `${rel} missing Halal 清真 marker`);
+    if (prefix) {
+      assert.ok(!html.includes("Peanut oil (common in Cantonese/Sichuan cooking)"), `${rel} has hardcoded English hidden sources`);
+      assert.ok(!html.includes(">Offline · China 120<"), `${rel} has hardcoded English chip badge`);
+    }
+
+    // eSIM Q3 companion banner present across all 9 locales
+    const esimRel = `${prefix}tools/china-esim-compatibility-checker/index.html`;
+    const esimHtml = fs.readFileSync(path.join(WEB, esimRel), "utf8");
+    assert.ok(esimHtml.includes('id="esim-plus86-banner"'), `${esimRel} missing #esim-plus86-banner`);
+
+    // Non-English tax refund, taxi, and hub pages have zero hardcoded English CTA/table leakage
+    if (prefix) {
+      const taxHtml = fs.readFileSync(path.join(WEB, `${prefix}tools/china-tax-refund-calculator/index.html`), "utf8");
+      assert.ok(!taxHtml.includes(">Cash or Transfer<"), `${prefix} tax refund hardcoded English`);
+      assert.ok(!taxHtml.includes(">Bank Transfer / Card / Alipay only<"), `${prefix} tax refund hardcoded English`);
+
+      const taxiHtml = fs.readFileSync(path.join(WEB, `${prefix}tools/chinese-taxi-address-card/index.html`), "utf8");
+      assert.ok(!taxiHtml.includes(">Offline · Zero PII<"), `${prefix} taxi chip hardcoded English`);
+
+      const hubHtml = fs.readFileSync(path.join(WEB, `${prefix}tools/index.html`), "utf8");
+      for (const eng of ["Bilingual Concierge", "14 City Guides", "15 Ticket Rules", "City Comparisons"]) {
+        assert.ok(!hubHtml.includes(eng), `${prefix}tools/index.html leaked hardcoded English "${eng}"`);
+      }
+    }
   }
+});
+
+test("G04 regressions: zero broken header #anchors, 8x4 hero prompt routing, localized hero tool links, and unified refund-policy 24h boundary", async () => {
+  // 1) English & German inner pages must point header nav to /#workbench and /#faq (not broken relative #workbench)
+  for (const rel of [
+    "concierge/index.html",
+    "tools/index.html",
+    "tools/visa-free-checker/index.html",
+    "de/tools/index.html",
+    "de/tools/chinese-taxi-address-card/index.html",
+    "cities/beijing/index.html",
+    "tickets/beijing-palace-museum/index.html",
+    "compare/hangzhou-vs-suzhou/index.html",
+    "guides/alipay-wechat-pay-china/index.html",
+    "refund-policy/index.html",
+  ]) {
+    const html = fs.readFileSync(path.join(WEB, rel), "utf8");
+    const header = html.slice(html.indexOf('<header class="top">'), html.indexOf("</header>"));
+    assert.ok(header.includes('href="/#workbench"'), `${rel} header missing /#workbench`);
+    assert.ok(header.includes('href="/#faq"'), `${rel} header missing /#faq`);
+    assert.ok(!header.includes('href="#workbench"'), `${rel} header has broken relative #workbench`);
+    assert.ok(!header.includes('href="#faq"'), `${rel} header has broken relative #faq`);
+  }
+
+  // 2) Hero prompt matcher routes ALL 8 locales x 4 cards cleanly (zero menu-to-alipay misrouting)
+  //    AND every built localized homepage links alipay/menu cards to its own localized /tools/... URLs.
+  const { matchHeroPromptToCard } = await import(
+    pathToFileURL(path.join(WEB, "src/lib/hero-prompt.ts")).href
+  );
+  for (const [loc, rel] of [
+    ["en", "index.html"],
+    ["zh", "zh/index.html"],
+    ["ja", "ja/index.html"],
+    ["ko", "ko/index.html"],
+    ["fr", "fr/index.html"],
+    ["es", "es/index.html"],
+    ["ru", "ru/index.html"],
+    ["ar", "ar/index.html"],
+  ]) {
+    const html = fs.readFileSync(path.join(WEB, rel), "utf8");
+    const chips = [
+      ...html.matchAll(/data-prompt-chip="([^"]+)"[^>]*data-prompt-text="([^"]+)"/g),
+    ];
+    assert.equal(chips.length, 4, `${rel}: expected 4 hero prompt chips`);
+    for (const [, cardId, rawPrompt] of chips) {
+      const promptText = rawPrompt
+        .replace(/&amp;/g, "&")
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'");
+      const matched = matchHeroPromptToCard(promptText);
+      assert.equal(
+        matched.id,
+        cardId,
+        `Hero prompt for ${loc}.${cardId} ("${promptText}") misrouted to ${matched.id}`,
+      );
+      assert.equal(matched.fallback, false, `Hero prompt for ${loc}.${cardId} fell back unexpectedly`);
+    }
+    const prefix = loc === "en" ? "" : `/${loc}`;
+    assert.ok(
+      html.includes(`href="${prefix}/tools/alipay-wechat-fee-calculator"`),
+      `${rel}: missing localized alipay hero tool link`,
+    );
+    assert.ok(
+      html.includes(`href="${prefix}/tools/chinese-allergy-halal-card"`),
+      `${rel}: missing localized allergy/Halal hero tool link`,
+    );
+  }
+
+  // 3) Refund policy unified 24-hour boundary
+  const refundHtml = fs.readFileSync(path.join(WEB, "refund-policy/index.html"), "utf8");
+  assert.ok(refundHtml.includes("24 hours or more before service start"), "refund-policy missing unified 24h+ rule");
+  assert.ok(refundHtml.includes("Less than 24 hours before service start"), "refund-policy missing unified <24h rule");
+  assert.ok(!refundHtml.includes("More than 24 hours before service start"), "refund-policy still has conflicting >24h rule");
+  assert.ok(!refundHtml.includes("24 hours or less before service start"), "refund-policy still has conflicting <=24h rule");
 });

@@ -152,18 +152,21 @@ function fakePage(lang) {
   return { created, document, find };
 }
 
-function runPage(on, lang = "en") {
+function runPage(on, lang = "en", serverReply = { ok: true }) {
   const G2C = loadCopy();
   const page = fakePage(lang);
   const requests = [];
-  const fetch = async (url, options) => { requests.push({ url, body: JSON.parse(options.body) }); return Response.json({ ok: true }); };
+  const fetch = async (url, options) => {
+    requests.push({ url, body: JSON.parse(options.body) });
+    return Response.json(serverReply);
+  };
   new Function("window", "document", "location", "fetch", withSwitch(on))({ G2C }, page.document, { hash: "" }, fetch);
   return { ...page, requests, T: G2C.T };
 }
 
 // Fills the form on the fake page with valid answers, ticks only the given boxes and submits it.
-async function submitPage(ticked) {
-  const page = runPage(true);
+async function submitPage(ticked, serverReply = { ok: true }) {
+  const page = runPage(true, "en", serverReply);
   const form = page.find("#sr-form");
   Object.assign(form.elements.name, { value: "Sam" });
   Object.assign(form.elements.email, { value: "guest@example.com" });
@@ -237,9 +240,18 @@ test("the page stops a request with any box unticked, and sends one with all fou
   assert.equal(message, T.en.sr.ok);
   assert.equal(requests.length, 1);
   assert.equal(requests[0].url, "/api/service-request");
+  assert.equal(requests[0].body.policyVersion, "1.8");
   for (const name of CONSENTS) assert.equal(requests[0].body[name], true, name);
   // What the page sends is what the server accepts.
   assert.equal(validate(requests[0].body).ok, true);
+
+  // Displays anonymous refId in receipt and prevents duplicate submissions after success.
+  const receipt = await submitPage(CONSENTS, { ok: true, refId: "G2C-SR-112233AABBCC", policyVersion: "1.8" });
+  assert.ok(receipt.message.includes("G2C-SR-112233AABBCC"), "receipt should display refId");
+  const form = receipt.find("#sr-form");
+  for (const fn of form.listeners.submit) await fn({ preventDefault() {} });
+  assert.equal(receipt.requests.length, 1, "must prevent duplicate submit after success");
+  assert.equal(receipt.find("#sr-submit").disabled, true, "submit button stays disabled after success");
 });
 
 test("the server answers 400 and delivers nothing unless all four boxes are true", async () => {
@@ -276,18 +288,28 @@ test("the reply address hello@go2china.space is shown as plain, selectable text 
   assert.doesNotMatch(fs.readFileSync(path.join(WEB, "styles.css"), "utf8"), /user-select:\s*none/);
 });
 
-test("a valid request is delivered once, with the city and service set by the server", async (t) => {
+test("a valid request is delivered once, with the city, service, anonymous refId and policyVersion set by the server", async (t) => {
   const { delivered, destination } = recorder();
   const fn = createHandler({ enabled: true, destination, now: () => NOW });
-  const body = { ...request, city: "Beijing", passport: "E12345678", website: "", elapsedMs: 30000 };
-  assert.deepEqual((await submit(fn, { body, headers: { "content-type": "application/json; charset=utf-8" } })).result,
-    { ok: true });
+  const body = { ...request, city: "Beijing", passport: "E12345678", policyVersion: "1.8", website: "", elapsedMs: 30000 };
+  const res = await submit(fn, { body, headers: { "content-type": "application/json; charset=utf-8" } });
+  assert.equal(res.status, 200);
+  assert.equal(res.result.ok, true);
+  assert.match(res.result.refId, /^G2C-SR-[0-9A-F]{12}$/);
+  assert.equal(res.result.policyVersion, "1.8");
   assert.deepEqual(delivered, [{
     service: SERVICE, city: "Guangzhou", name: "Sam", email: "guest@example.com", date: "2026-12-03",
     note: "Factory visit in Panyu, two meetings", lang: "zh",
     consents: ["readPolicy", "consentTravel", "consentCompanion", "consentCrossBorder"],
+    policyVersion: "1.8",
+    refId: res.result.refId,
     receivedAt: "2026-11-26T20:00:00.000Z"
   }]);
+  // Mismatched policy version fails closed with 400.
+  assert.deepEqual(
+    await submit(fn, { body: { ...request, policyVersion: "1.0" } }).then(({ status, result }) => ({ status, result })),
+    { status: 400, result: { ok: false, error: "policy_version_mismatch", field: "policyVersion", expectedPolicyVersion: "1.8" } }
+  );
 });
 
 test("rejects missing or invalid fields without delivering", async (t) => {
@@ -334,11 +356,15 @@ test("trims, strips control characters and cuts long text to the limit, like the
   assert.equal(ours.data.note.length, 1000);
 });
 
-test("spam traps answer ok and deliver nothing", async () => {
+test("honeypot answers silent ok while fast autofill (<2500ms) returns explicit 429 retry without silently dropping", async () => {
   const { delivered, destination } = recorder();
   const fn = createHandler({ enabled: true, destination, now: () => NOW });
   assert.deepEqual((await submit(fn, { body: { ...request, website: "http://spam.example" } })).result, { ok: true });
-  assert.deepEqual((await submit(fn, { body: { ...request, elapsedMs: 800 } })).result, { ok: true });
+  const fast = await submit(fn, { body: { ...request, elapsedMs: 800 } });
+  assert.equal(fast.status, 429);
+  assert.equal(fast.result.ok, false);
+  assert.equal(fast.result.error, "too_fast_retry");
+  assert.ok(fast.result.retryAfterMs >= 500 && fast.result.retryAfterMs <= 2500);
   assert.equal(delivered.length, 0);
 });
 
@@ -371,14 +397,16 @@ test("a failed delivery answers 502 and keeps the request out of the logs", asyn
   assert.doesNotMatch(JSON.stringify(logs.error.mock.calls[0].arguments), /guest@example\.com|Sam/);
 });
 
-test("the log-only stand-in logs field lengths only, nothing that could identify the visitor", async (t) => {
+test("the log-only stand-in logs non-PII refId, policyVersion and field lengths only", async (t) => {
   const logs = silenceLogs(t);
   const fn = createHandler({ enabled: true, destination: LOG_ONLY, now: () => NOW });
-  assert.equal((await submit(fn, { body: request })).status, 200);
+  const res = await submit(fn, { body: request });
+  assert.equal(res.status, 200);
   assert.equal(logs.info.mock.callCount(), 1);
   const [label, detail] = logs.info.mock.calls[0].arguments;
   assert.equal(label, "service-request: received (log-only destination)");
   assert.deepEqual(JSON.parse(detail), {
+    refId: res.result.refId, policyVersion: "1.8",
     service: SERVICE, city: "Guangzhou", lang: "zh",
     nameLength: 3, emailLength: 17, noteLength: request.note.length, hasDate: true
   });

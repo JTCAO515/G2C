@@ -9,7 +9,15 @@
 //   JOTFORM_API_BASE  optional; https://api.jotform.com (default), https://eu-api.jotform.com or https://hipaa-api.jotform.com
 "use strict";
 
-const { emailAddress, readForm, send, text } = require("./_form");
+const {
+  POLICY_VERSION,
+  checkPolicyVersion,
+  emailAddress,
+  generateRefId,
+  readForm,
+  send,
+  text
+} = require("./_form");
 
 const DEFAULT_FORM_ID = "263094082842055";
 const JOTFORM_API_BASES = new Set([
@@ -77,6 +85,16 @@ async function handler(req, res) {
     return send(res, 400, { ok: false, error: "consent_required", field: "consentAbroad" });
   }
 
+  const policyCheck = checkPolicyVersion(body);
+  if (!policyCheck.ok) {
+    return send(res, 400, {
+      ok: false,
+      error: "policy_version_mismatch",
+      field: "policyVersion",
+      expectedPolicyVersion: policyCheck.expectedPolicyVersion
+    });
+  }
+
   const checked = validate(body);
   if (!checked.ok) return send(res, 422, { ok: false, error: "invalid", field: checked.field });
 
@@ -106,8 +124,10 @@ async function handler(req, res) {
       return send(res, 502, { ok: false, error: "upstream" });
     }
     const channel = REF_CHANNELS.has(body.refChannel) ? body.refChannel : "direct";
-    console.info("early-access: accepted", JSON.stringify({ channel }));
-    return send(res, 200, { ok: true });
+    const refId = generateRefId("EA");
+    const policyVersion = policyCheck.policyVersion;
+    console.info("early-access: accepted", JSON.stringify({ channel, refId, policyVersion }));
+    return send(res, 200, { ok: true, refId, policyVersion });
   } catch (_) {
     console.error("early-access: Jotform request failed");
     return send(res, 502, { ok: false, error: "upstream" });
@@ -115,5 +135,6 @@ async function handler(req, res) {
 }
 
 module.exports = handler;
+module.exports.POLICY_VERSION = POLICY_VERSION;
 module.exports.validate = validate;
 module.exports.buildSubmission = buildSubmission;

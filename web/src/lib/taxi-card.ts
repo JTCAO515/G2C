@@ -141,7 +141,7 @@ export const TAXI_PRESET_DESTINATIONS: TaxiPresetDestination[] = [
     addressEn: '1375 Panda Ave, Chenghua District, Chengdu',
   },
   {
-    id: 'xian-terracotta',
+    id: 'xian-muslim-quarter',
     cityEn: "Xi'an",
     cityZh: '西安',
     nameEn: "Xi'an Muslim Quarter (Huimin Street / Bell Tower)",
@@ -217,7 +217,8 @@ export const TAXI_PHRASE_OPTIONS: TaxiPhraseOption[] = [
 
 const ROOM_RE = /\b(?:room|rm|suite|apt|unit)\s*#?\s*\d{2,5}[a-z]?\b|\d{3,5}\s*(?:号房|房|室)/i;
 const PHONE_RE = /(?:\+?\d{1,3}[\s-]?)?(?:1[3-9]\d[\s-]?\d{4}[\s-]?\d{4}|\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4})/;
-const PASSPORT_RE = /\b(?:passport|护照|pnr|booking\s*(?:id|code|no)|confirmation)\s*[:#-]?\s*[a-z0-9]{5,14}\b|\b[a-z]{1,2}\d{7,8}\b/i;
+const PASSPORT_RE =
+  /\b(?:passport|pnr|booking\s*(?:id|code|no)|confirmation)\s*[:#-]?\s*[a-z0-9]{5,14}\b|(?:护照|证件|订单)\s*(?:号|号码|编号)?\s*[:：#-]?\s*[a-z0-9]{5,14}\b|\b[a-z]{1,2}\d{7,8}\b/i;
 const EMAIL_RE = /\b[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}\b/i;
 
 export function detectTaxiCardPii(texts: string[]): TaxiPiiWarning[] {

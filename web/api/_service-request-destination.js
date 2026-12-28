@@ -16,6 +16,8 @@ const LOG_ONLY = {
   kind: "log-only",
   async deliver(request) {
     console.info("service-request: received (log-only destination)", JSON.stringify({
+      refId: request.refId,
+      policyVersion: request.policyVersion,
       service: request.service,
       city: request.city,
       lang: request.lang,

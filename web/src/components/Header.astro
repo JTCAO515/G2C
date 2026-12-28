@@ -14,7 +14,7 @@ const {
   homeHref = PAGE_LOCALES[copy.code].path,
   langOptions = SELECT_LOCALE_ORDER,
 } = Astro.props;
-const anchorBase = homeHref === '/' ? '' : homeHref;
+const anchorBase = homeHref === '/' ? '/' : homeHref;
 const guidePrefix = ['ja', 'ko', 'fr', 'es', 'ru', 'ar'].includes(copy.code) ? `/${copy.code}` : '';
 const toolPrefix = copy.code === 'en' ? '' : `/${copy.code}`;
 const guidesHref = `${guidePrefix}/guides`;
@@ -57,4 +57,5 @@ const toolsHref = `${toolPrefix}/tools`;
       </a>
     </div>
   </div>
+  <div class="lang-fallback-notice" id="lang-fallback-notice" hidden role="status" aria-live="polite"></div>
 </header>

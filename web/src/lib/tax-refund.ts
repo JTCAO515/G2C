@@ -50,7 +50,7 @@ export interface TaxRefundResult {
   instantPreAuthRequired: boolean;
 }
 
-export const TAX_REFUND_REFERENCE_AMOUNTS = [200, 500, 1000, 5000, 10000, 25000] as const;
+export const TAX_REFUND_REFERENCE_AMOUNTS = [200, 500, 1000, 5000, 10000, 25000, 250000] as const;
 
 function round2(n: number): number {
   return Math.round((n + Number.EPSILON) * 100) / 100;

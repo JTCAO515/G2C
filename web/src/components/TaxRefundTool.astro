@@ -5,6 +5,7 @@ import Footer from './Footer.astro';
 import { getToolChromeCopy } from '../data/tools-chrome';
 import { TOOLS_UI } from '../data/tools-ui';
 import { TOOLS_B110_UI } from '../data/tools-b110-ui';
+import { TAX_REFUND_TABLE_PAYOUT } from '../data/tools-b110-i18n-labels';
 import {
   TAX_REFUND_POLICY_CHECKED_ON,
   TAX_REFUND_REFERENCE_AMOUNTS,
@@ -29,6 +30,7 @@ const { locale } = Astro.props;
 const siteCopy = getToolChromeCopy(locale);
 const ui = TOOLS_UI[locale];
 const t = TOOLS_B110_UI[locale].taxRefund;
+const payoutTableLabels = TAX_REFUND_TABLE_PAYOUT[locale];
 const subpath = '/tools/china-tax-refund-calculator';
 const canonical = canonicalUrl(localizedSubpath(locale, subpath));
 const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
@@ -150,12 +152,12 @@ const jsonLd = buildToolJsonLd({
           <div class="ticket-times-grid">
             <div class="time-tile">
               <span class="time-tile-label">{t.netRefundLabel}</span>
-              <strong id="tax-net-out"><bdi dir="ltr">¥{defaultCalc.netRefundRmb.toFixed(2)}</bdi></strong>
+              <strong id="tax-net-out" dir="ltr">¥{defaultCalc.netRefundRmb.toFixed(2)}</strong>
               <span class="result-meta" id="tax-eff-out">{t.effectiveRateLabel}: {defaultCalc.effectiveNetRatePct.toFixed(2)}%</span>
             </div>
             <div class="time-tile">
               <span class="time-tile-label">{t.grossLabel} / {t.agencyFeeResultLabel}</span>
-              <strong id="tax-gross-out"><bdi dir="ltr">¥{defaultCalc.grossRefundRmb.toFixed(2)} − ¥{defaultCalc.agencyFeeRmb.toFixed(2)}</bdi></strong>
+              <strong id="tax-gross-out" dir="ltr">¥{defaultCalc.grossRefundRmb.toFixed(2)} − ¥{defaultCalc.agencyFeeRmb.toFixed(2)}</strong>
               <span class="result-meta" id="tax-payout-status">{t.payoutStatusCashOk}</span>
             </div>
           </div>
@@ -200,7 +202,7 @@ const jsonLd = buildToolJsonLd({
                     <td><bdi dir="ltr">¥{res.grossRefundRmb.toFixed(2)}</bdi></td>
                     <td><bdi dir="ltr">¥{res.agencyFeeRmb.toFixed(2)}</bdi></td>
                     <td><strong><bdi dir="ltr">¥{res.netRefundRmb.toFixed(2)}</bdi></strong></td>
-                    <td>{res.cashAllowed ? 'Cash or Transfer' : 'Bank Transfer / Card / Alipay only'}</td>
+                    <td>{res.cashAllowed ? payoutTableLabels.cashOrTransfer : payoutTableLabels.transferOnly}</td>
                   </tr>
                 );
               })}

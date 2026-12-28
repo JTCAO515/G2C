@@ -382,6 +382,7 @@
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (form.classList.contains("sent")) return;
     const d = T[lang];
     const fd = new FormData(form);
     const data = {
@@ -396,6 +397,7 @@
       note: String(fd.get("note") || "").trim(),
       // Required: the application goes to Jotform in the United States. Checked again by the server, not forwarded.
       consentAbroad: form.elements.consentAbroad.checked,
+      policyVersion: "1.8",
       website: String(fd.get("website") || ""),
       elapsedMs: Date.now() - startedAt,
       lang
@@ -422,12 +424,21 @@
       });
       clearTimeout(timer);
       const j = await r.json().catch(() => ({}));
+      if (r.status === 429 && j && j.error === "too_fast_retry") {
+        msg.classList.add("err");
+        msg.textContent = lang === "zh"
+          ? "提交过快（可能来自浏览器自动填充），请核对信息后再次点击提交。"
+          : "That submitted very quickly (for example via browser autofill). Please confirm your details and click submit again.";
+        return;
+      }
       if (!r.ok || !j.ok) throw new Error(String(r.status));
-      form.classList.add("sent"); msg.classList.remove("err"); msg.textContent = d.ok;
+      form.classList.add("sent"); msg.classList.remove("err");
+      const refTag = typeof j.refId === "string" && j.refId ? ` (Ref: ${j.refId})` : "";
+      msg.textContent = d.ok + refTag;
     } catch (_) {
       showError(d.fail);
     } finally {
-      submit.disabled = false;
+      if (!form.classList.contains("sent")) submit.disabled = false;
     }
   });
 

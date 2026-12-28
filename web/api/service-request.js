@@ -13,7 +13,15 @@
 // checks that the two agree. Turning it on means changing both constants (and the destination).
 "use strict";
 
-const { emailAddress, readForm, send, text } = require("./_form");
+const {
+  POLICY_VERSION,
+  checkPolicyVersion,
+  emailAddress,
+  generateRefId,
+  readForm,
+  send,
+  text
+} = require("./_form");
 
 const { DEFAULT_DESTINATION } = require("./_service-request-destination");
 
@@ -49,6 +57,16 @@ function validate(body, nowMs = Date.now()) {
   if (!body || typeof body !== "object" || Array.isArray(body)) return { ok: false, status: 422, error: "invalid", field: "body" };
   const unticked = CONSENTS.find((name) => body[name] !== true);
   if (unticked) return { ok: false, status: 400, error: "consent_required", field: unticked };
+  const policyCheck = checkPolicyVersion(body);
+  if (!policyCheck.ok) {
+    return {
+      ok: false,
+      status: 400,
+      error: "policy_version_mismatch",
+      field: "policyVersion",
+      expectedPolicyVersion: policyCheck.expectedPolicyVersion
+    };
+  }
   const data = {
     service: SERVICE,
     city: CITY,
@@ -57,7 +75,8 @@ function validate(body, nowMs = Date.now()) {
     date: checkDate(body.date, nowMs),
     note: text(body.note, LIMITS.note),
     lang: LANGUAGES.includes(body.lang) ? body.lang : "en",
-    consents: [...CONSENTS]
+    consents: [...CONSENTS],
+    policyVersion: policyCheck.policyVersion
   };
   const invalid = (field) => ({ ok: false, status: 422, error: "invalid", field });
   if (body.service !== SERVICE) return invalid("service");
@@ -75,11 +94,16 @@ function createHandler({ enabled, destination, now = Date.now }) {
     const form = await readForm(req, res);
     if (!form) return;
     const checked = validate(form.body, now());
-    if (!checked.ok) return send(res, checked.status, { ok: false, error: checked.error, field: checked.field });
+    if (!checked.ok) {
+      const payload = { ok: false, error: checked.error, field: checked.field };
+      if (checked.expectedPolicyVersion) payload.expectedPolicyVersion = checked.expectedPolicyVersion;
+      return send(res, checked.status, payload);
+    }
 
+    const refId = generateRefId("SR");
     try {
-      await destination.deliver({ ...checked.data, receivedAt: new Date(now()).toISOString() });
-      return send(res, 200, { ok: true });
+      await destination.deliver({ ...checked.data, refId, receivedAt: new Date(now()).toISOString() });
+      return send(res, 200, { ok: true, refId, policyVersion: checked.data.policyVersion });
     } catch (_) {
       // The error may quote the request; log only that delivery failed.
       console.error("service-request: delivery failed");
@@ -90,6 +114,7 @@ function createHandler({ enabled, destination, now = Date.now }) {
 
 module.exports = createHandler({ enabled: SERVICE_REQUEST_ENABLED, destination: DEFAULT_DESTINATION });
 module.exports.SERVICE_REQUEST_ENABLED = SERVICE_REQUEST_ENABLED;
+module.exports.POLICY_VERSION = POLICY_VERSION;
 module.exports.SERVICE = SERVICE;
 module.exports.CONSENTS = CONSENTS;
 module.exports.createHandler = createHandler;
