@@ -514,10 +514,13 @@ public enum LioTimelineWire {
         let shown = (state == .completed && layout == .split) ? validFollowups(wire.followups) : ([], [])
         // Entities, cards and memory only ride on a completed row that has an answer. The receipt may also ride on a
         // failed row (`.serviceLimit`, `.unavailable`); a row still being answered carries no `rich`.
+        let noticeChinese = preferredChineseNotice(answer: wire.answer, question: wire.text)
         var rich: Rich?
         switch state {
-        case .completed: rich = validRich(wire.rich, answerShown: !wire.answer.isEmpty, allowAnswerBlockV2: true)
-        case .serviceLimit, .unavailable: rich = validRich(wire.rich, answerShown: false, allowAnswerBlockV2: false)
+        case .completed:
+            rich = validRich(wire.rich, answerShown: !wire.answer.isEmpty, allowAnswerBlockV2: true, isChineseNotice: noticeChinese)
+        case .serviceLimit, .unavailable:
+            rich = validRich(wire.rich, answerShown: false, allowAnswerBlockV2: false, isChineseNotice: noticeChinese)
         case .waiting, .answering: rich = nil
         }
         // A plan reply carries no cards (contract: `cards` needs `trip = null`). What it may carry is the places, the
@@ -531,10 +534,29 @@ public enum LioTimelineWire {
                        layout: layout, followups: shown.0, chips: shown.1, rich: rich)
     }
 
+    /// Infers notice language from message text (`true` for Chinese, `false` for non-Chinese Latin text,
+    /// `nil` for neutral bilingual fallback) instead of hardcoding a single locale on expired blocks.
+    private static func preferredChineseNotice(answer: String, question: String) -> Bool? {
+        for sample in [answer, question] where !sample.isEmpty {
+            var hasLatin = false
+            for scalar in sample.unicodeScalars {
+                let v = scalar.value
+                if (0x4E00...0x9FFF).contains(v) || (0x3400...0x4DBF).contains(v) {
+                    return true
+                }
+                if (0x41...0x5A).contains(v) || (0x61...0x7A).contains(v) {
+                    hasLatin = true
+                }
+            }
+            if hasLatin { return false }
+        }
+        return nil
+    }
+
     /// Each part is read on its own. An entity or card that fails its rule is dropped alone; a list over its limit is
     /// dropped whole; another version of `rich` is ignored; nothing left means no `rich`. `answerShown` is false on a row
     /// without an answer to point into: only the receipt is read there.
-    private static func validRich(_ wire: Snapshot.Row.RichWire?, answerShown: Bool, allowAnswerBlockV2: Bool = false) -> Rich? {
+    private static func validRich(_ wire: Snapshot.Row.RichWire?, answerShown: Bool, allowAnswerBlockV2: Bool = false, isChineseNotice: Bool? = nil) -> Rich? {
         guard let wire,
               wire.version == answerRichVersion || wire.version == answerShowVersion || wire.version == answerBlockV2Version else {
             return nil
@@ -543,7 +565,7 @@ public enum LioTimelineWire {
         let answerBlockV2: LioV4AnswerBlockV2Batch? = {
             guard allowAnswerBlockV2, wire.version == answerBlockV2Version,
                   let data = wire.answerBlockV2?.value?.objectData else { return nil }
-            return try? LioV4AnswerBlockV2Validator.decodeAndValidateDegradingExpired(data)
+            return try? LioV4AnswerBlockV2Validator.decodeAndValidateDegradingExpired(data, isChinese: isChineseNotice)
         }()
         guard answerShown || answerBlockV2 != nil else { return receipt.map { Rich(tripReceipt: $0) } }
         var entities: [Entity] = []

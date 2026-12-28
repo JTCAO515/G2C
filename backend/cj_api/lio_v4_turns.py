@@ -55,6 +55,8 @@ from starlette.concurrency import run_in_threadpool
 
 from .lio_v4.answer_block_v2 import (
     ANSWER_BLOCK_V2_SCHEMA_VERSION,
+    AnswerBlockV2ValidationError,
+    degrade_expired_answer_blocks,
     validate_answer_block_v2_batch,
 )
 from .lio_v4.ports_and_constants import (
@@ -1744,6 +1746,29 @@ class V4TurnEngine:
                 redacted=False,
                 payload=None,
             )
+
+        # WS-3 P1-3: degrade naturally expired AnswerBlock.v2 quotes/widgets at snapshot/replay read time
+        # so historical turn snapshots never resurface stale prices or stale live widgets.
+        if (
+            ev.event_type == 'verified_block'
+            and isinstance(raw_payload, Mapping)
+            and raw_payload.get('schema') == ANSWER_BLOCK_V2_SCHEMA_VERSION
+        ):
+            try:
+                raw_payload, _ = degrade_expired_answer_blocks(
+                    raw_payload,
+                    now=self._wall_clock(),
+                )
+            except AnswerBlockV2ValidationError:
+                return TurnWireEvent(
+                    turn_id=ev.turn_id,
+                    seq=ev.seq,
+                    event_type=ev.event_type,
+                    cursor=cursor,
+                    tombstone=True,
+                    redacted=False,
+                    payload=None,
+                )
 
         return TurnWireEvent(
             turn_id=ev.turn_id,

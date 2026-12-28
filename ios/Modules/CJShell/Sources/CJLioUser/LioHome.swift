@@ -106,6 +106,7 @@ struct LioTurnRowCoreProps: Equatable {
     let language: LioLanguage
     let selectedBlank: Bool
     let allowsAIProcessing: Bool
+    var allowsLocation: Bool = true
     let hasPending: Bool
     let isLatest: Bool
     let canRespond: Bool
@@ -2761,6 +2762,7 @@ public struct LioHome<MenuContent: View>: View {
             language: language,
             selectedBlank: selectedBlank,
             allowsAIProcessing: consent.allowsAIProcessing,
+            allowsLocation: locationConsent?.allowed ?? true,
             hasPending: hasPending,
             isLatest: isLatest,
             canRespond: isLatest && canRespondToChat,
@@ -2909,7 +2911,13 @@ public struct LioHome<MenuContent: View>: View {
         context.nearbyService = nearbyService
         context.hotelFinder = hotelRelay.map { .internalBeta(relay: $0) }
         context.menuService = menuService
-        return Set(LioToolCatalog.visible(context.availability()))
+        var visible = Set(LioToolCatalog.visible(context.availability()))
+        if locationConsent?.allowed == false {
+            for tool in LioV4AnswerBlockV2Tool.allCases where LioAnswerBlockV2ToolRouter.policy(for: tool).requiresLocationConsent {
+                visible.remove(LioAnswerBlockV2ToolRouter.lioTool(for: tool))
+            }
+        }
+        return visible
     }
 
     /// #1993: a card opens its tool through the router; if the router will not, the same "not in this version" notice.
@@ -4204,7 +4212,8 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
                 let quote = answerShown ? (turn.answer.isEmpty ? batch.proseSummary : turn.answer) : nil
                 let authorizedV2Tools = LioAnswerBlockV2ToolRouter.authorizedTools(
                     routable: core.routableTools,
-                    allowsAIProcessing: core.allowsAIProcessing
+                    allowsAIProcessing: core.allowsAIProcessing,
+                    allowsLocation: core.allowsLocation
                 )
                 lioReply {
                     LioAnswerBlockV2BatchView(
@@ -4212,6 +4221,7 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
                         language: language,
                         routableTools: core.routableTools,
                         allowsAIProcessing: core.allowsAIProcessing,
+                        allowsLocation: core.allowsLocation,
                         onOpenTool: { route in
                             router.onOpenCard?(route)
                         },

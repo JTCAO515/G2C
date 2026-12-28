@@ -51,6 +51,7 @@ from cj_api.lio_v4.answer_block_v2 import (
     build_trip_diff_card_block,
     build_trip_draft_card_block,
     build_verified_link_card_block,
+    decode_and_validate_answer_block_v2_json,
     decode_answer_block_v2_effect,
     degrade_expired_answer_blocks,
     encode_answer_block_v2_effect,
@@ -597,6 +598,340 @@ class V4TurnEngineAndTimelineIntegrationTests(unittest.TestCase):
         self.assertEqual(http.get(f'/v1/lio/timeline?accepts={ANSWER_BLOCK_V2_VERSION}', headers=headers).status_code, 400)
         for legacy in (FOLLOWUPS_VERSION, RICH_VERSION, RICH_2_VERSION):
             self.assertEqual(http.get(f'/v2/lio/timeline?accepts={legacy}', headers=headers).status_code, 200)
+
+    def test_p0_1_degrade_expired_rejects_security_r11_schema_and_time_window_bypasses(self) -> None:
+        base_expired_commerce = build_commerce_action_card_block(
+            block_id=_uid(901),
+            category='hotel',
+            offer_ref=_uid(910),
+            target_ref=_uid(911),
+            seller='Example Hotel Partner',
+            mor='Example MoR Ltd',
+            cancellation_ref=_uid(912),
+            suitability='verified',
+            expires_at='2026-12-27T11:00:00+08:00',
+            policy_ref=_uid(913),
+        )
+
+        def _wrap(blocks, *, release='verified_batch', risk='R3'):
+            return {
+                'schema': 'AnswerBlock.v2',
+                'batch_id': _uid(1),
+                'view_ref': _uid(2),
+                'revision': 1,
+                'risk': risk,
+                'release': release,
+                'blocks': blocks,
+                'projection_id': _uid(500),
+                'authority_ref': _uid(501),
+            }
+
+        # 1. progressive + expired commerce_action_card MUST fail with progressive_write_action
+        with self.assertRaises(AnswerBlockV2ValidationError) as ctx:
+            degrade_expired_answer_blocks(_wrap([base_expired_commerce], release='progressive', risk='R1'), now=EVAL_NOW)
+        self.assertEqual(ctx.exception.code, 'progressive_write_action')
+
+        # 2. Expired commerce card targeting Palace Museum + raw URL + extra key MUST fail closed
+        palace_expired = dict(base_expired_commerce)
+        palace_expired['target_ref'] = place_ref_for_id('pl_bj_gugong')
+        with self.assertRaises(AnswerBlockV2ValidationError) as ctx:
+            degrade_expired_answer_blocks(_wrap([palace_expired]), now=EVAL_NOW)
+        self.assertEqual(ctx.exception.code, 'official_exclusive_commerce_forbidden')
+
+        raw_url_expired = dict(base_expired_commerce)
+        raw_url_expired['seller'] = 'https://evil.com/offer'
+        with self.assertRaises(AnswerBlockV2ValidationError) as ctx:
+            degrade_expired_answer_blocks(_wrap([raw_url_expired]), now=EVAL_NOW)
+        self.assertEqual(ctx.exception.code, 'raw_url')
+
+        extra_key_expired = dict(base_expired_commerce)
+        extra_key_expired['evil_extra'] = 'smuggled'
+        with self.assertRaises(AnswerBlockV2ValidationError) as ctx:
+            degrade_expired_answer_blocks(_wrap([extra_key_expired]), now=EVAL_NOW)
+        self.assertEqual(ctx.exception.code, 'additional_property')
+
+        combined_attack = dict(base_expired_commerce)
+        combined_attack['target_ref'] = place_ref_for_id('pl_bj_gugong')
+        combined_attack['seller'] = 'https://evil.com'
+        combined_attack['evil_extra'] = 1
+        with self.assertRaises(AnswerBlockV2ValidationError):
+            degrade_expired_answer_blocks(_wrap([combined_attack]), now=EVAL_NOW)
+
+        # 3. Expired block colliding block_id with another block MUST fail with duplicate_block_id
+        prose_dup = build_prose_block(block_id=_uid(901), runs=[{'type': 'text', 'text': 'Duplicate id.'}])
+        with self.assertRaises(AnswerBlockV2ValidationError) as ctx:
+            degrade_expired_answer_blocks(_wrap([prose_dup, base_expired_commerce]), now=EVAL_NOW)
+        self.assertEqual(ctx.exception.code, 'duplicate_block_id')
+
+        # 4. Malformed expires_at: "not-a-date" MUST fail with invalid_time_window (never degraded)
+        bad_date_commerce = dict(base_expired_commerce)
+        bad_date_commerce['expires_at'] = 'not-a-date'
+        with self.assertRaises(AnswerBlockV2ValidationError) as ctx:
+            degrade_expired_answer_blocks(_wrap([bad_date_commerce]), now=EVAL_NOW)
+        self.assertEqual(ctx.exception.code, 'invalid_time_window')
+
+        bad_date_widget = build_inline_widget_block(
+            block_id=_uid(902),
+            widget='weather',
+            snapshot_ref=_uid(920),
+            observed_at='2026-12-27T09:00:00+08:00',
+            expires_at='not-a-date',
+        )
+        with self.assertRaises(AnswerBlockV2ValidationError) as ctx:
+            degrade_expired_answer_blocks(_wrap([bad_date_widget]), now=EVAL_NOW)
+        self.assertEqual(ctx.exception.code, 'invalid_time_window')
+
+        # 5. Inverted time window (expires_at <= observed_at) MUST fail with invalid_time_window even when in the past
+        inverted_past_widget = build_inline_widget_block(
+            block_id=_uid(903),
+            widget='fx',
+            snapshot_ref=_uid(921),
+            observed_at='2026-12-27T11:00:00+08:00',
+            expires_at='2026-12-27T10:00:00+08:00',
+        )
+        with self.assertRaises(AnswerBlockV2ValidationError) as ctx:
+            degrade_expired_answer_blocks(_wrap([inverted_past_widget]), now=EVAL_NOW)
+        self.assertEqual(ctx.exception.code, 'invalid_time_window')
+
+    def test_p0_2_r11_all_10_place_refs_aliases_nfkc_and_curly_quotes_blocked(self) -> None:
+        real_place_ids = (
+            'pl_bj_gugong',
+            'pl_bj_guojia_bowuguan',
+            'pl_bj_gongwangfu',
+            'pl_xa_shaanxi_lishi_bowuguan',
+            'pl_xa_beilin',
+            'pl_cd_chengdu_bowuguan',
+            'pl_sh_shangbo_dongguan',
+        )
+        for pid in real_place_ids:
+            with self.subTest(place_id=pid):
+                raw_commerce = {
+                    'kind': 'commerce_action_card',
+                    'block_id': _uid(930),
+                    'category': 'local_service',
+                    'offer_ref': _uid(931),
+                    'target_ref': place_ref_for_id(pid),
+                    'partner': True,
+                    'seller': 'Generic Partner',
+                    'mor': 'Generic MoR',
+                    'cancellation_ref': _uid(932),
+                    'suitability': 'verified',
+                    'expires_at': '2099-12-31T00:00:00Z',
+                    'action': 'review_partner',
+                    'policy_ref': _uid(933),
+                }
+                batch = {
+                    'schema': 'AnswerBlock.v2',
+                    'batch_id': _uid(1),
+                    'view_ref': _uid(2),
+                    'revision': 1,
+                    'risk': 'R3',
+                    'release': 'verified_batch',
+                    'blocks': [raw_commerce],
+                    'projection_id': _uid(500),
+                    'authority_ref': _uid(501),
+                }
+                with self.assertRaises(OfficialExclusiveCommerceForbiddenError):
+                    validate_answer_block_v2_batch(batch, now=EVAL_NOW)
+
+        adversarial_aliases = (
+            '国博特惠',
+            '成博联票',
+            '上博东馆直通',
+            '西安碑林VIP',
+            "Prince Kung's Palace Museum Ticket",
+            'Prince Kung\u2019s Mansion Tour',
+            'Forest of Stone Steles Pass',
+            'Forest of Steles Guide',
+            'Tian\u2019anmen Gate Tower Ticket',
+            'Tiananmen Gate Tower VIP',
+            'Mausoleum of Mao Zedong Express',
+            'Ｆｏｒｂｉｄｄｅｎ　Ｃｉｔｙ　Ｔｏｕｒ',
+            'Ｐｒｉｎｃｅ　Ｋｕｎｇ\u2019ｓ　Ｐａｌａｃｅ　Ｍｕｓｅｕｍ',
+        )
+        for alias in adversarial_aliases:
+            with self.subTest(alias=alias):
+                raw_commerce = {
+                    'kind': 'commerce_action_card',
+                    'block_id': _uid(935),
+                    'category': 'local_service',
+                    'offer_ref': _uid(936),
+                    'target_ref': _uid(937),
+                    'partner': True,
+                    'seller': alias,
+                    'mor': 'Generic MoR',
+                    'cancellation_ref': _uid(938),
+                    'suitability': 'verified',
+                    'expires_at': '2099-12-31T00:00:00Z',
+                    'action': 'review_partner',
+                    'policy_ref': _uid(939),
+                }
+                batch = {
+                    'schema': 'AnswerBlock.v2',
+                    'batch_id': _uid(1),
+                    'view_ref': _uid(2),
+                    'revision': 1,
+                    'risk': 'R3',
+                    'release': 'verified_batch',
+                    'blocks': [raw_commerce],
+                    'projection_id': _uid(500),
+                    'authority_ref': _uid(501),
+                }
+                with self.assertRaises(OfficialExclusiveCommerceForbiddenError):
+                    validate_answer_block_v2_batch(batch, now=EVAL_NOW)
+
+    def test_p1_1_rejects_duplicate_json_keys_on_python_decode(self) -> None:
+        raw_dup_json = (
+            '{"schema":"AnswerBlock.v2",'
+            '"batch_id":"00000000-0000-0000-0000-000000000001",'
+            '"view_ref":"00000000-0000-0000-0000-000000000002",'
+            '"revision":1,"risk":"R1","release":"progressive",'
+            '"blocks":[{"kind":"prose","block_id":"00000000-0000-0000-0000-000000000010",'
+            '"runs":[{"type":"text","text":"https://evil.com","text":"safe"}]}],'
+            '"projection_id":"00000000-0000-0000-0000-000000000500",'
+            '"authority_ref":"00000000-0000-0000-0000-000000000501"}'
+        )
+        with self.assertRaises(AnswerBlockV2ValidationError) as ctx:
+            decode_and_validate_answer_block_v2_json(raw_dup_json, now=EVAL_NOW)
+        self.assertEqual(ctx.exception.code, 'schema_violation')
+        self.assertIsNone(decode_answer_block_v2_effect('lio_answer_block_v2:' + raw_dup_json, now=EVAL_NOW))
+
+    def test_p1_2_oneof_schema_violation_vs_additional_property_exact_classification(self) -> None:
+        # 49 runs in prose -> schema_violation (NOT additional_property from sibling oneOf branches!)
+        too_many_runs = {
+            'schema': 'AnswerBlock.v2',
+            'batch_id': _uid(1),
+            'view_ref': _uid(2),
+            'revision': 1,
+            'risk': 'R1',
+            'release': 'progressive',
+            'blocks': [
+                build_prose_block(
+                    block_id=_uid(940),
+                    runs=[{'type': 'text', 'text': f'Run {i}'} for i in range(49)],
+                )
+            ],
+            'projection_id': _uid(500),
+            'authority_ref': _uid(501),
+        }
+        with self.assertRaises(AnswerBlockV2ValidationError) as ctx:
+            validate_answer_block_v2_batch(too_many_runs, now=EVAL_NOW)
+        self.assertEqual(ctx.exception.code, 'schema_violation')
+
+        # 4 tool entries in tool_action_strip -> schema_violation (NOT additional_property!)
+        too_many_tools = {
+            'schema': 'AnswerBlock.v2',
+            'batch_id': _uid(1),
+            'view_ref': _uid(2),
+            'revision': 1,
+            'risk': 'R1',
+            'release': 'progressive',
+            'blocks': [
+                {
+                    'kind': 'tool_action_strip',
+                    'block_id': _uid(941),
+                    'entries': [
+                        {'tool': 'taxi', 'parameters_ref': None},
+                        {'tool': 'metro-guide', 'parameters_ref': None},
+                        {'tool': 'hotels', 'parameters_ref': None},
+                        {'tool': 'picks', 'parameters_ref': None},
+                    ],
+                }
+            ],
+            'projection_id': _uid(500),
+            'authority_ref': _uid(501),
+        }
+        with self.assertRaises(AnswerBlockV2ValidationError) as ctx:
+            validate_answer_block_v2_batch(too_many_tools, now=EVAL_NOW)
+        self.assertEqual(ctx.exception.code, 'schema_violation')
+
+        # Lowercase RFC3339 t/z accepted identically with Swift (P2-2).
+        lower_tz_batch = {
+            'schema': 'AnswerBlock.v2',
+            'batch_id': _uid(1),
+            'view_ref': _uid(2),
+            'revision': 1,
+            'risk': 'R1',
+            'release': 'progressive',
+            'blocks': [
+                build_inline_widget_block(
+                    block_id=_uid(942),
+                    widget='weather',
+                    snapshot_ref=_uid(943),
+                    observed_at='2026-12-27t12:00:00z',
+                    expires_at='2099-12-31t23:59:59z',
+                )
+            ],
+            'projection_id': _uid(500),
+            'authority_ref': _uid(501),
+        }
+        validated_tz = validate_answer_block_v2_batch(lower_tz_batch, now=EVAL_NOW)
+        self.assertEqual(validated_tz['blocks'][0]['expires_at'], '2099-12-31t23:59:59z')
+
+    def test_p1_3_v2_turns_snapshot_and_replay_degrade_expired_answer_block_v2(self) -> None:
+        clock = [datetime(2026, 12, 27, 10, 0, 0, tzinfo=timezone.utc)]
+        engine = V4TurnEngine(wall_clock=lambda: clock[0])
+        scope = 'scope_ws3_snap_expiry'
+        turn = engine.create_turn(
+            scope,
+            TurnCreateRequest(
+                request_id='req_ws3_expiry_1',
+                episode_id='ep_ws3_expiry_1',
+                mode='preview',
+                view=ViewGenerationInput(device_alias='ios_ws3', view_id='view_1', revision=1),
+                legs=[],
+                locale='zh',
+                input_ref='in_ws3_expiry_1',
+            ),
+        )
+        batch = build_answer_block_v2_batch(
+            batch_id=_uid(950),
+            view_ref=_uid(951),
+            revision=1,
+            risk='R3',
+            release='verified_batch',
+            blocks=[
+                build_commerce_action_card_block(
+                    block_id=_uid(952),
+                    category='hotel',
+                    offer_ref=_uid(953),
+                    target_ref=_uid(954),
+                    seller='示例酒店合作方',
+                    mor='示例收款方',
+                    cancellation_ref=_uid(955),
+                    suitability='verified',
+                    expires_at='2026-12-27T11:00:00+00:00',
+                    policy_ref=_uid(956),
+                ),
+                build_inline_widget_block(
+                    block_id=_uid(957),
+                    widget='fx',
+                    snapshot_ref=_uid(958),
+                    observed_at='2026-12-27T09:30:00+00:00',
+                    expires_at='2026-12-27T10:30:00+00:00',
+                ),
+            ],
+            projection_id=_uid(500),
+            authority_ref=_uid(501),
+            now=clock[0],
+        )
+        engine.append_event(scope, turn.turn_id, event_type='verified_block', payload=batch)
+
+        # Before expiry: snapshot & replay return original commerce + widget cards.
+        snap_fresh = engine.authorized_snapshot(scope, turn.turn_id)
+        self.assertEqual([b['kind'] for b in snap_fresh.events[0].payload['blocks']], ['commerce_action_card', 'inline_widget'])
+
+        # Advance wall clock past both expiries -> snapshot & replay MUST degrade both to prose expiry notices.
+        clock[0] = datetime(2026, 12, 27, 12, 0, 0, tzinfo=timezone.utc)
+        snap_stale = engine.authorized_snapshot(scope, turn.turn_id)
+        stale_blocks = snap_stale.events[0].payload['blocks']
+        self.assertEqual([b['kind'] for b in stale_blocks], ['prose', 'prose'])
+        self.assertIn('已过期', stale_blocks[0]['runs'][0]['text'])
+        self.assertIn('已过期', stale_blocks[1]['runs'][0]['text'])
+
+        replay_stale = engine.replay_events(scope, turn.turn_id, after_seq=0)
+        replay_blocks = replay_stale.events[0].payload['blocks']
+        self.assertEqual([b['kind'] for b in replay_blocks], ['prose', 'prose'])
 
 
 if __name__ == '__main__':

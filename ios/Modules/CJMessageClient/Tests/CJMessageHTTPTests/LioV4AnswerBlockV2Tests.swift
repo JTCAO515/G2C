@@ -287,6 +287,278 @@ struct LioV4AnswerBlockV2Tests {
         #expect(metrics.tUsefulMs == 120.0)
         #expect(metrics.tTextMs == 120.0)
     }
+
+    @Test func p0_1_degradeExpiredRejectsProgressiveWriteR11RawURLExtraKeyDuplicateIDMalformedDateAndInvertedWindow() throws {
+        let evalNow = ISO8601DateFormatter().date(from: "2026-12-27T12:00:00+08:00")!
+        let baseCommerce: [String: Any] = [
+            "kind": "commerce_action_card",
+            "block_id": "00000000-0000-0000-0000-000000000901",
+            "category": "hotel",
+            "offer_ref": "00000000-0000-0000-0000-000000000910",
+            "target_ref": "00000000-0000-0000-0000-000000000911",
+            "partner": true,
+            "seller": "Example Hotel Partner",
+            "mor": "Example MoR Ltd",
+            "cancellation_ref": "00000000-0000-0000-0000-000000000912",
+            "suitability": "verified",
+            "expires_at": "2026-12-27T11:00:00+08:00",
+            "action": "review_partner",
+            "policy_ref": "00000000-0000-0000-0000-000000000913",
+        ]
+        func wrap(_ blocks: [[String: Any]], release: String = "verified_batch", risk: String = "R3") throws -> Data {
+            try JSONSerialization.data(withJSONObject: [
+                "schema": "AnswerBlock.v2",
+                "batch_id": "00000000-0000-0000-0000-000000000001",
+                "view_ref": "00000000-0000-0000-0000-000000000002",
+                "revision": 1,
+                "risk": risk,
+                "release": release,
+                "blocks": blocks,
+                "projection_id": "00000000-0000-0000-0000-000000000500",
+                "authority_ref": "00000000-0000-0000-0000-000000000501",
+            ])
+        }
+
+        // 1. progressive + expired commerce_action_card -> progressiveWriteAction
+        do {
+            _ = try LioV4AnswerBlockV2Validator.decodeAndValidateDegradingExpired(
+                try wrap([baseCommerce], release: "progressive", risk: "R1"), now: evalNow
+            )
+            Issue.record("progressive + expired commerce_action_card must fail")
+        } catch let err as LioV4AnswerBlockV2ValidationError {
+            #expect(err.code == .progressiveWriteAction)
+        }
+
+        // 2. Expired commerce card targeting Palace Museum -> officialExclusiveCommerceForbidden
+        var palaceExpired = baseCommerce
+        palaceExpired["target_ref"] = LioV4AnswerBlockV2Identity.placeRef(forPlaceID: "pl_bj_gugong")
+        do {
+            _ = try LioV4AnswerBlockV2Validator.decodeAndValidateDegradingExpired(try wrap([palaceExpired]), now: evalNow)
+            Issue.record("expired R11 commerce card must fail")
+        } catch let err as LioV4AnswerBlockV2ValidationError {
+            #expect(err.code == .officialExclusiveCommerceForbidden)
+        }
+
+        // 3. Expired commerce card with raw URL -> rawURL
+        var rawURLExpired = baseCommerce
+        rawURLExpired["seller"] = "https://evil.com/offer"
+        do {
+            _ = try LioV4AnswerBlockV2Validator.decodeAndValidateDegradingExpired(try wrap([rawURLExpired]), now: evalNow)
+            Issue.record("expired commerce card with raw URL must fail")
+        } catch let err as LioV4AnswerBlockV2ValidationError {
+            #expect(err.code == .rawURL)
+        }
+
+        // 4. Expired commerce card with extra property -> additionalProperty
+        var extraKeyExpired = baseCommerce
+        extraKeyExpired["evil_extra"] = "smuggled"
+        do {
+            _ = try LioV4AnswerBlockV2Validator.decodeAndValidateDegradingExpired(try wrap([extraKeyExpired]), now: evalNow)
+            Issue.record("expired commerce card with extra property must fail")
+        } catch let err as LioV4AnswerBlockV2ValidationError {
+            #expect(err.code == .additionalProperty)
+        }
+
+        // 5. Expired commerce card colliding block_id -> duplicateBlockID
+        let proseDup: [String: Any] = [
+            "kind": "prose",
+            "block_id": "00000000-0000-0000-0000-000000000901",
+            "runs": [["type": "text", "text": "Duplicate id."]],
+        ]
+        do {
+            _ = try LioV4AnswerBlockV2Validator.decodeAndValidateDegradingExpired(
+                try wrap([proseDup, baseCommerce]), now: evalNow
+            )
+            Issue.record("expired commerce card with duplicate block_id must fail")
+        } catch let err as LioV4AnswerBlockV2ValidationError {
+            #expect(err.code == .duplicateBlockID)
+        }
+
+        // 6. Malformed expires_at: "not-a-date" -> invalidTimeWindow (never degraded)
+        var badDate = baseCommerce
+        badDate["expires_at"] = "not-a-date"
+        do {
+            _ = try LioV4AnswerBlockV2Validator.decodeAndValidateDegradingExpired(try wrap([badDate]), now: evalNow)
+            Issue.record("malformed expires_at must fail")
+        } catch let err as LioV4AnswerBlockV2ValidationError {
+            #expect(err.code == .invalidTimeWindow)
+        }
+
+        // 7. Inverted time window (expires_at <= observed_at) -> invalidTimeWindow (never degraded)
+        let invertedWidget: [String: Any] = [
+            "kind": "inline_widget",
+            "block_id": "00000000-0000-0000-0000-000000000902",
+            "widget": "fx",
+            "snapshot_ref": "00000000-0000-0000-0000-000000000921",
+            "observed_at": "2026-12-27T11:00:00+08:00",
+            "expires_at": "2026-12-27T10:00:00+08:00",
+        ]
+        do {
+            _ = try LioV4AnswerBlockV2Validator.decodeAndValidateDegradingExpired(try wrap([invertedWidget]), now: evalNow)
+            Issue.record("inverted widget time window must fail")
+        } catch let err as LioV4AnswerBlockV2ValidationError {
+            #expect(err.code == .invalidTimeWindow)
+        }
+    }
+
+    @Test func p0_2_r11RejectsAll10OfficialPlaceRefsAliasesNFKCAndCurlyQuotes() throws {
+        let evalNow = ISO8601DateFormatter().date(from: "2026-12-27T12:00:00+08:00")!
+        #expect(LioV4AnswerBlockV2Identity.officialExclusivePlaceIDs.contains("pl_xa_shaanxi_lishi_bowuguan"))
+        #expect(!LioV4AnswerBlockV2Identity.officialExclusivePlaceIDs.contains("pl_xa_shanlibo"))
+
+        for placeID in LioV4AnswerBlockV2Identity.officialExclusivePlaceIDs {
+            let payload: [String: Any] = [
+                "schema": "AnswerBlock.v2",
+                "batch_id": "00000000-0000-0000-0000-000000000001",
+                "view_ref": "00000000-0000-0000-0000-000000000002",
+                "revision": 1,
+                "risk": "R3",
+                "release": "verified_batch",
+                "blocks": [[
+                    "kind": "commerce_action_card",
+                    "block_id": "00000000-0000-0000-0000-000000000930",
+                    "category": "local_service",
+                    "offer_ref": "00000000-0000-0000-0000-000000000931",
+                    "target_ref": LioV4AnswerBlockV2Identity.placeRef(forPlaceID: placeID),
+                    "partner": true,
+                    "seller": "Generic Partner",
+                    "mor": "Generic MoR",
+                    "cancellation_ref": "00000000-0000-0000-0000-000000000932",
+                    "suitability": "verified",
+                    "expires_at": "2099-12-31T00:00:00Z",
+                    "action": "review_partner",
+                    "policy_ref": "00000000-0000-0000-0000-000000000933",
+                ]],
+                "projection_id": "00000000-0000-0000-0000-000000000500",
+                "authority_ref": "00000000-0000-0000-0000-000000000501",
+            ]
+            let data = try JSONSerialization.data(withJSONObject: payload)
+            do {
+                _ = try LioV4AnswerBlockV2Validator.decodeAndValidate(data, now: evalNow)
+                Issue.record("Official-exclusive place_id \(placeID) must be rejected")
+            } catch let err as LioV4AnswerBlockV2ValidationError {
+                #expect(err.code == .officialExclusiveCommerceForbidden)
+            }
+        }
+
+        let aliases = [
+            "国博特惠", "成博联票", "上博东馆直通", "西安碑林VIP",
+            "Prince Kung's Palace Museum Ticket",
+            "Prince Kung\u{2019}s Mansion Tour",
+            "Forest of Stone Steles Pass",
+            "Forest of Steles Guide",
+            "Tian\u{2019}anmen Gate Tower Ticket",
+            "Tiananmen Gate Tower VIP",
+            "Mausoleum of Mao Zedong Express",
+            "Ｆｏｒｂｉｄｄｅｎ　Ｃｉｔｙ　Ｔｏｕｒ",
+            "Ｐｒｉｎｃｅ　Ｋｕｎｇ\u{2019}ｓ　Ｐａｌａｃｅ　Ｍｕｓｅｕｍ",
+        ]
+        for alias in aliases {
+            #expect(
+                LioV4AnswerBlockV2Identity.isOfficialExclusiveTarget(
+                    targetRef: "00000000-0000-0000-0000-000000000999",
+                    seller: alias,
+                    mor: "Generic MoR"
+                ),
+                "Expected R11 block for alias: \(alias)"
+            )
+        }
+    }
+
+    @Test func p1_2_and_p2_1_and_p2_2_parityBoundsLocalizedNoticeAndLowercaseRFC3339() throws {
+        let evalNow = ISO8601DateFormatter().date(from: "2026-12-27T12:00:00+08:00")!
+
+        // P1-2: 49 runs and 4 tools both produce .schemaViolation (aligned with Python).
+        let runs49 = (0..<49).map { ["type": "text", "text": "Run \($0)"] }
+        let tooManyRuns: [String: Any] = [
+            "schema": "AnswerBlock.v2",
+            "batch_id": "00000000-0000-0000-0000-000000000001",
+            "view_ref": "00000000-0000-0000-0000-000000000002",
+            "revision": 1,
+            "risk": "R1",
+            "release": "progressive",
+            "blocks": [["kind": "prose", "block_id": "00000000-0000-0000-0000-000000000940", "runs": runs49]],
+            "projection_id": "00000000-0000-0000-0000-000000000500",
+            "authority_ref": "00000000-0000-0000-0000-000000000501",
+        ]
+        do {
+            _ = try LioV4AnswerBlockV2Validator.decodeAndValidate(try JSONSerialization.data(withJSONObject: tooManyRuns), now: evalNow)
+            Issue.record("49 runs must fail")
+        } catch let err as LioV4AnswerBlockV2ValidationError {
+            #expect(err.code == .schemaViolation)
+        }
+
+        // P2-2: lowercase RFC3339 `t`/`z` parses cleanly.
+        let lowerTZ: [String: Any] = [
+            "schema": "AnswerBlock.v2",
+            "batch_id": "00000000-0000-0000-0000-000000000001",
+            "view_ref": "00000000-0000-0000-0000-000000000002",
+            "revision": 1,
+            "risk": "R1",
+            "release": "progressive",
+            "blocks": [[
+                "kind": "inline_widget",
+                "block_id": "00000000-0000-0000-0000-000000000942",
+                "widget": "weather",
+                "snapshot_ref": "00000000-0000-0000-0000-000000000943",
+                "observed_at": "2026-12-27t12:00:00z",
+                "expires_at": "2099-12-31t23:59:59.250z",
+            ]],
+            "projection_id": "00000000-0000-0000-0000-000000000500",
+            "authority_ref": "00000000-0000-0000-0000-000000000501",
+        ]
+        let parsedTZ = try LioV4AnswerBlockV2Validator.decodeAndValidate(try JSONSerialization.data(withJSONObject: lowerTZ), now: evalNow)
+        #expect(parsedTZ.blocks.count == 1)
+
+        // P2-1: LioTimelineWire degrades expired offers in English for English messages (not hardcoded Chinese!).
+        let conversation = "lio-dialogue-0123456789abcdef0123456789abcdef"
+        let expiredOfferBatch = """
+        {
+          "schema":"AnswerBlock.v2",
+          "batch_id":"00000000-0000-0000-0000-000000000001",
+          "view_ref":"00000000-0000-0000-0000-000000000002",
+          "revision":1,
+          "risk":"R3",
+          "release":"verified_batch",
+          "blocks":[{
+            "kind":"commerce_action_card",
+            "block_id":"00000000-0000-0000-0000-000000000980",
+            "category":"hotel",
+            "offer_ref":"00000000-0000-0000-0000-000000000981",
+            "target_ref":"00000000-0000-0000-0000-000000000982",
+            "partner":true,
+            "seller":"Example Partner Hotel",
+            "mor":"Example Billing Ltd",
+            "cancellation_ref":"00000000-0000-0000-0000-000000000983",
+            "suitability":"verified",
+            "expires_at":"2020-01-01T00:00:00Z",
+            "action":"review_partner",
+            "policy_ref":"00000000-0000-0000-0000-000000000984"
+          }],
+          "projection_id":"00000000-0000-0000-0000-000000000500",
+          "authority_ref":"00000000-0000-0000-0000-000000000501"
+        }
+        """
+        let englishPageJSON = """
+        {
+          "version":"LIO-timeline.2",
+          "conversation_id":"\(conversation)",
+          "next_before":null,
+          "messages":[{
+            "message_id":"m-en-expired",
+            "text":"Hotels near Beijing",
+            "answer":"Here is a partner hotel option.",
+            "status":"completed",
+            "sources":[],
+            "rich":{"version":"AnswerBlock.v2","answer_block_v2":\(expiredOfferBatch)}
+          }]
+        }
+        """
+        let englishPage = try LioTimelineWire.decodePage(Data(englishPageJSON.utf8), for: conversation, version: .v2)
+        let enSummary = try #require(englishPage.messages.first?.rich?.answerBlockV2?.proseSummary)
+        #expect(enSummary.lowercased().contains("expired"))
+        #expect(!enSummary.contains("已过期"))
+    }
 }
 
 @MainActor private final class AnswerBlockV2Creds: MessageCredentialsProvider {

@@ -40,24 +40,31 @@ public enum LioV4AnswerBlockV2Identity {
         "pl_bj_tiananmen",
         "pl_bj_tiananmen_guangchang",
         "pl_bj_gongwangfu",
-        "pl_xa_shanlibo",
+        "pl_xa_shaanxi_lishi_bowuguan",
         "pl_xa_beilin",
         "pl_cd_chengdu_bowuguan",
         "pl_sh_shangbo_dongguan",
     ]
 
-    /// Keywords strictly forbidden as commercial `commerce_action_card` targets (ADR-0018 R11).
+    /// Complete normalized 10-venue alias table aligned 1:1 with Python `OfficialExclusiveNeutralityGate`
+    /// + `OFFICIAL_ONLY_RULES` + `LioPlaces.v1.json` (ADR-0018 R11).
     private static let officialExclusiveSellerTokens: [String] = [
-        "故宫博物院", "故宫", "紫禁城", "palace museum", "forbidden city",
-        "中国国家博物馆", "国家博物馆", "national museum of china",
-        "毛主席纪念堂", "chairman mao memorial", "mao mausoleum",
-        "天安门城楼", "天安门广场", "tiananmen rostrum", "tian'anmen rostrum",
-        "tiananmen square", "tian'anmen square",
-        "陕西历史博物馆", "陕历博", "shaanxi history museum",
-        "恭王府博物馆", "恭王府", "prince gong's mansion", "prince gong mansion",
-        "西安碑林博物馆", "碑林博物馆", "beilin museum",
-        "成都博物馆", "chengdu museum",
-        "上海博物馆东馆", "shanghai museum east",
+        "故宫博物院", "故宫", "紫禁城", "the palace museum", "palace museum", "palacemuseum",
+        "forbidden city", "forbiddencity",
+        "中国国家博物馆", "国家博物馆", "国博", "national museum of china", "national museum",
+        "毛主席纪念堂", "chairman mao memorial hall", "chairman mao memorial",
+        "chairman mao mausoleum", "mao mausoleum", "mausoleum of mao zedong",
+        "天安门城楼", "天安门广场", "天安门",
+        "tiananmen rostrum", "tian'anmen rostrum", "tiananmen gate tower", "tian'anmen gate tower",
+        "tiananmen square", "tian'anmen square", "tiananmen", "tian'anmen",
+        "陕西历史博物馆本馆", "陕西历史博物馆", "陕历博", "shaanxi history museum",
+        "恭王府博物馆", "恭王府",
+        "prince kung's palace museum", "prince kung's mansion",
+        "prince gong's mansion museum", "prince gong's mansion", "prince gong mansion",
+        "西安碑林博物馆", "西安碑林", "碑林博物馆", "碑林",
+        "xi'an beilin museum", "beilin museum", "forest of stone steles", "forest of steles",
+        "成都博物馆", "成博", "chengdu museum",
+        "上海博物馆东馆", "上博东馆", "shanghai museum east",
     ]
 
     public static let officialExclusiveTargetRefs: Set<String> = {
@@ -109,11 +116,30 @@ public enum LioV4AnswerBlockV2Identity {
         uuidV5(namespace: degradedBlockNamespace, name: "expired:\(originalID):\(index)")
     }
 
+    private static func normalizeForOfficialExclusiveMatch(_ text: String) -> String {
+        let nfkc = text.precomposedStringWithCompatibilityMapping
+        var folded = String()
+        folded.reserveCapacity(nfkc.count)
+        for scalar in nfkc.unicodeScalars {
+            switch scalar.value {
+            case 0x2018, 0x2019, 0x02BC, 0xFF07, 0x0060:
+                folded.append("'")
+            default:
+                folded.unicodeScalars.append(scalar)
+            }
+        }
+        return folded
+            .components(separatedBy: .whitespacesAndNewlines)
+            .filter { !$0.isEmpty }
+            .joined(separator: " ")
+            .lowercased()
+    }
+
     public static func isOfficialExclusiveTarget(targetRef: String, seller: String, mor: String) -> Bool {
         if officialExclusiveTargetRefs.contains(targetRef) {
             return true
         }
-        let haystack = "\(seller) \(mor)".lowercased()
+        let haystack = normalizeForOfficialExclusiveMatch("\(seller) \(mor)")
         return officialExclusiveSellerTokens.contains { haystack.contains($0) }
     }
 }
@@ -656,24 +682,37 @@ public struct LioV4AnswerBlockV2Batch: Equatable, Hashable, Sendable {
         }.joined(separator: "\n\n")
     }
 
-    /// Replaces any expired `commerce_action_card` or `inline_widget` blocks at `now` with explicit
-    /// expiry prose blocks so stale prices or stale widgets are never displayed on screen.
-    public func degradingExpiredBlocks(at now: Date = Date(), isChinese: Bool = true) -> LioV4AnswerBlockV2Batch {
+    /// Replaces any naturally expired `commerce_action_card` or `inline_widget` blocks at `now`
+    /// with explicit expiry prose blocks so stale prices or stale widgets are never displayed.
+    /// When `isChinese` is `nil`, emits a neutral bilingual notice instead of assuming a single language.
+    public func degradingExpiredBlocks(at now: Date = Date(), isChinese: Bool? = nil) -> LioV4AnswerBlockV2Batch {
         var existingIDs = Set(blocks.map(\.blockId))
         var out: [LioV4AnswerBlockV2Block] = []
         for (idx, block) in blocks.enumerated() {
             switch block {
             case .commerceActionCard(let card) where card.expiresAtDate <= now:
                 let replacementID = nextReplacementID(originalID: card.blockId, index: idx, existingIDs: &existingIDs)
-                let notice = isChinese
-                    ? "该合作报价已过期，暂不展示旧价格，请重新获取最新报价。"
-                    : "This partner quote has expired. Outdated prices are hidden; request a fresh quote."
+                let notice: String
+                switch isChinese {
+                case true:
+                    notice = "该合作报价已过期，暂不展示旧价格，请重新获取最新报价。"
+                case false:
+                    notice = "This partner quote has expired. Outdated prices are hidden; request a fresh quote."
+                case nil:
+                    notice = "This partner quote has expired. Outdated prices are hidden; request a fresh quote. / 该合作报价已过期，暂不展示旧价格，请重新获取最新报价。"
+                }
                 out.append(.prose(LioV4AnswerBlockV2ProseBlock(blockId: replacementID, runs: [.text(notice)])))
-            case .inlineWidget(let widget) where widget.expiresAtDate <= now || widget.expiresAtDate <= widget.observedAtDate:
+            case .inlineWidget(let widget) where widget.expiresAtDate <= now:
                 let replacementID = nextReplacementID(originalID: widget.blockId, index: idx, existingIDs: &existingIDs)
-                let notice = isChinese
-                    ? "该实时卡片数据已过期，请刷新获取最新信息。"
-                    : "This live card has expired. Refresh to view current information."
+                let notice: String
+                switch isChinese {
+                case true:
+                    notice = "该实时卡片数据已过期，请刷新获取最新信息。"
+                case false:
+                    notice = "This live card has expired. Refresh to view current information."
+                case nil:
+                    notice = "This live card has expired. Refresh to view current information. / 该实时卡片数据已过期，请刷新获取最新信息。"
+                }
                 out.append(.prose(LioV4AnswerBlockV2ProseBlock(blockId: replacementID, runs: [.text(notice)])))
             default:
                 out.append(block)
@@ -764,13 +803,14 @@ public enum LioV4AnswerBlockV2Validator {
         return try validate(dictionary: object, now: now, authorizedTools: authorizedTools)
     }
 
-    /// Strictly validates all closed schema, security, slot, day, tool, and R11 rules while degrading
-    /// expired `commerce_action_card` / `inline_widget` blocks into explicit expiry prose notices so
-    /// historical turns never display stale quotes or stale live widgets.
+    /// Strictly validates ALL closed schema, security, `release`/`risk`, `duplicate_block_id`,
+    /// slot, day, strict RFC3339, `expires_at > observed_at`, 22-tool, and R11 official-exclusive
+    /// rules on the ORIGINAL batch BEFORE degrading ONLY naturally expired (`expires_at <= now`)
+    /// `commerce_action_card` / `inline_widget` blocks into explicit expiry prose notices.
     public static func decodeAndValidateDegradingExpired(
         _ data: Data,
         now: Date = Date(),
-        isChinese: Bool = true,
+        isChinese: Bool? = nil,
         authorizedTools: Set<LioV4AnswerBlockV2Tool>? = nil
     ) throws -> LioV4AnswerBlockV2Batch {
         guard data.count <= LioV4AnswerBlockV2Identity.maxPayloadUTF8Bytes else {
@@ -780,60 +820,18 @@ public enum LioV4AnswerBlockV2Validator {
             )
         }
         try validateNoDuplicateJSONKeys(data)
-        guard var root = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+        guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
             throw LioV4AnswerBlockV2ValidationError(code: .schemaViolation, message: "root must be a JSON object")
         }
-        if let rawBlocks = root["blocks"] as? [Any] {
-            var existingIDs = Set(rawBlocks.compactMap { ($0 as? [String: Any])?["block_id"] as? String })
-            var updatedBlocks: [Any] = []
-            for (idx, rawItem) in rawBlocks.enumerated() {
-                guard let blk = rawItem as? [String: Any],
-                      let kind = blk["kind"] as? String,
-                      (kind == "commerce_action_card" || kind == "inline_widget") else {
-                    updatedBlocks.append(rawItem)
-                    continue
-                }
-                var isExpired = false
-                if let (_, expDate) = try? requireRFC3339(blk["expires_at"], path: "$.blocks[\(idx)].expires_at") {
-                    if expDate <= now {
-                        isExpired = true
-                    } else if kind == "inline_widget",
-                              let (_, obsDate) = try? requireRFC3339(blk["observed_at"], path: "$.blocks[\(idx)].observed_at"),
-                              expDate <= obsDate {
-                        isExpired = true
-                    }
-                }
-                if isExpired {
-                    let origID = (blk["block_id"] as? String) ?? "expired-\(idx)"
-                    var replacementID = LioV4AnswerBlockV2Identity.degradedBlockID(originalID: origID, index: idx)
-                    var salt = 0
-                    while existingIDs.contains(replacementID) {
-                        salt += 1
-                        replacementID = LioV4AnswerBlockV2Identity.degradedBlockID(originalID: "\(origID):\(salt)", index: idx)
-                    }
-                    existingIDs.insert(replacementID)
-                    let notice: String
-                    if kind == "commerce_action_card" {
-                        notice = isChinese
-                            ? "该合作报价已过期，暂不展示旧价格，请重新获取最新报价。"
-                            : "This partner quote has expired. Outdated prices are hidden; request a fresh quote."
-                    } else {
-                        notice = isChinese
-                            ? "该实时卡片数据已过期，请刷新获取最新信息。"
-                            : "This live card has expired. Refresh to view current information."
-                    }
-                    updatedBlocks.append([
-                        "kind": "prose",
-                        "block_id": replacementID,
-                        "runs": [["type": "text", "text": notice]],
-                    ])
-                } else {
-                    updatedBlocks.append(rawItem)
-                }
-            }
-            root["blocks"] = updatedBlocks
-        }
-        return try validate(dictionary: root, now: now, authorizedTools: authorizedTools)
+        // Step 1: Full closed validation on the ORIGINAL batch (permitting ONLY natural `expires_at <= now`).
+        let validatedOriginal = try validateInternal(
+            dictionary: root,
+            now: now,
+            authorizedTools: authorizedTools,
+            allowNaturalExpiry: true
+        )
+        // Step 2: Degrade ONLY naturally expired commerce_action_card / inline_widget blocks.
+        return validatedOriginal.degradingExpiredBlocks(at: now, isChinese: isChinese)
     }
 
     /// Standalone strict JSON duplicate-key checker (keeps `LioV4/*.swift` independently compilable).
@@ -956,6 +954,20 @@ public enum LioV4AnswerBlockV2Validator {
         now: Date = Date(),
         authorizedTools: Set<LioV4AnswerBlockV2Tool>? = nil
     ) throws -> LioV4AnswerBlockV2Batch {
+        try validateInternal(
+            dictionary: root,
+            now: now,
+            authorizedTools: authorizedTools,
+            allowNaturalExpiry: false
+        )
+    }
+
+    private static func validateInternal(
+        dictionary root: [String: Any],
+        now: Date,
+        authorizedTools: Set<LioV4AnswerBlockV2Tool>?,
+        allowNaturalExpiry: Bool
+    ) throws -> LioV4AnswerBlockV2Batch {
         guard let schema = root["schema"] as? String, schema == LioV4AnswerBlockV2Identity.schemaVersion else {
             throw LioV4AnswerBlockV2ValidationError(code: .schemaViolation, path: "$.schema", message: "schema must be AnswerBlock.v2")
         }
@@ -1044,7 +1056,9 @@ public enum LioV4AnswerBlockV2Validator {
             case "tool_action_strip":
                 parsed = try validateToolActionStrip(blk, blockId: blockId, authorizedTools: authorizedTools, path: bPath)
             case "inline_widget":
-                parsed = try validateInlineWidget(blk, blockId: blockId, now: now, path: bPath)
+                parsed = try validateInlineWidget(
+                    blk, blockId: blockId, now: now, path: bPath, allowNaturalExpiry: allowNaturalExpiry
+                )
             case "verified_link_card":
                 parsed = try validateVerifiedLinkCard(blk, blockId: blockId, now: now, path: bPath)
             case "commerce_action_card":
@@ -1053,7 +1067,9 @@ public enum LioV4AnswerBlockV2Validator {
                         code: .progressiveWriteAction, path: "\(bPath).kind", message: "progressive forbids commerce_action_card"
                     )
                 }
-                parsed = try validateCommerceActionCard(blk, blockId: blockId, now: now, path: bPath)
+                parsed = try validateCommerceActionCard(
+                    blk, blockId: blockId, now: now, path: bPath, allowNaturalExpiry: allowNaturalExpiry
+                )
             default:
                 throw LioV4AnswerBlockV2ValidationError(code: .schemaViolation, path: "\(bPath).kind", message: "unknown kind \(kind)")
             }
@@ -1368,7 +1384,8 @@ public enum LioV4AnswerBlockV2Validator {
         _ blk: [String: Any],
         blockId: String,
         now: Date,
-        path: String
+        path: String,
+        allowNaturalExpiry: Bool = false
     ) throws -> LioV4AnswerBlockV2Block {
         try requireExactKeys(blk, allowed: widgetAllowedKeys, required: widgetAllowedKeys, path: path)
         guard let rawWidget = blk["widget"] as? String, let widget = LioV4AnswerBlockV2WidgetKind(rawValue: rawWidget) else {
@@ -1377,13 +1394,21 @@ public enum LioV4AnswerBlockV2Validator {
         let snapshotRef = try requireUUID(blk["snapshot_ref"], path: "\(path).snapshot_ref")
         let (obsStr, obsDate) = try requireRFC3339(blk["observed_at"], path: "\(path).observed_at")
         let (expStr, expDate) = try requireRFC3339(blk["expires_at"], path: "\(path).expires_at")
-        guard expDate > now else {
-            throw LioV4AnswerBlockV2ValidationError(code: .expiredWidget, path: "\(path).expires_at", message: "inline_widget is expired")
-        }
-        guard expDate > obsDate else {
-            throw LioV4AnswerBlockV2ValidationError(
-                code: .invalidTimeWindow, path: "\(path).expires_at", message: "expires_at must be strictly after observed_at"
-            )
+        if allowNaturalExpiry {
+            guard expDate > obsDate else {
+                throw LioV4AnswerBlockV2ValidationError(
+                    code: .invalidTimeWindow, path: "\(path).expires_at", message: "expires_at must be strictly after observed_at"
+                )
+            }
+        } else {
+            guard expDate > now else {
+                throw LioV4AnswerBlockV2ValidationError(code: .expiredWidget, path: "\(path).expires_at", message: "inline_widget is expired")
+            }
+            guard expDate > obsDate else {
+                throw LioV4AnswerBlockV2ValidationError(
+                    code: .invalidTimeWindow, path: "\(path).expires_at", message: "expires_at must be strictly after observed_at"
+                )
+            }
         }
         return .inlineWidget(LioV4AnswerBlockV2InlineWidgetBlock(
             blockId: blockId,
@@ -1433,7 +1458,8 @@ public enum LioV4AnswerBlockV2Validator {
         _ blk: [String: Any],
         blockId: String,
         now: Date,
-        path: String
+        path: String,
+        allowNaturalExpiry: Bool = false
     ) throws -> LioV4AnswerBlockV2Block {
         try requireExactKeys(blk, allowed: commerceAllowedKeys, required: commerceAllowedKeys, path: path)
         guard let rawCat = blk["category"] as? String, let category = LioV4AnswerBlockV2CommerceCategory(rawValue: rawCat) else {
@@ -1455,15 +1481,18 @@ public enum LioV4AnswerBlockV2Validator {
             throw LioV4AnswerBlockV2ValidationError(code: .schemaViolation, path: "\(path).action", message: "action must be review_partner")
         }
         let (expStr, expDate) = try requireRFC3339(blk["expires_at"], path: "\(path).expires_at")
-        guard expDate > now else {
-            throw LioV4AnswerBlockV2ValidationError(code: .expiredCommerceOffer, path: "\(path).expires_at", message: "commerce offer is expired")
-        }
+        // ADR-0018 R11: official-exclusive venues forbid commerce_action_card even when expired.
         if LioV4AnswerBlockV2Identity.isOfficialExclusiveTarget(targetRef: targetRef, seller: seller, mor: mor) {
             throw LioV4AnswerBlockV2ValidationError(
                 code: .officialExclusiveCommerceForbidden,
                 path: path,
                 message: "official-exclusive venue forbids commerce_action_card"
             )
+        }
+        if !allowNaturalExpiry {
+            guard expDate > now else {
+                throw LioV4AnswerBlockV2ValidationError(code: .expiredCommerceOffer, path: "\(path).expires_at", message: "commerce offer is expired")
+            }
         }
         return .commerceActionCard(LioV4AnswerBlockV2CommerceActionCardBlock(
             blockId: blockId,
@@ -1662,14 +1691,16 @@ public enum LioV4AnswerBlockV2Validator {
         guard rfc3339Regex.firstMatch(in: str, range: range) != nil else {
             throw LioV4AnswerBlockV2ValidationError(code: .invalidTimeWindow, path: path, message: "malformed RFC3339 date-time")
         }
+        // Normalize lowercase `t`/`z` so Swift matches Python `datetime.fromisoformat` / RFC 3339.
+        let normalized = str.uppercased()
         let fFrac = ISO8601DateFormatter()
         fFrac.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        if let date = fFrac.date(from: str) {
+        if let date = fFrac.date(from: normalized) {
             return (str, date)
         }
         let fBasic = ISO8601DateFormatter()
         fBasic.formatOptions = [.withInternetDateTime]
-        if let date = fBasic.date(from: str) {
+        if let date = fBasic.date(from: normalized) {
             return (str, date)
         }
         throw LioV4AnswerBlockV2ValidationError(code: .invalidTimeWindow, path: path, message: "unparseable RFC3339 date-time")

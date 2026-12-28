@@ -258,4 +258,88 @@ struct LioAnswerBlockV2IntegrationTests {
             Issue.record("Expired commerce card must degrade to prose expiry notice")
         }
     }
+
+    @Test func p1_4_locationConsentDisabledHidesNearbyAndConvenienceToolsAndLioHomePropagatesAllowsLocation() throws {
+        let allRoutable = Set(LioToolRegistry.entries.map(\.tool))
+        let strip = LioV4AnswerBlockV2Block.toolActionStrip(.init(
+            blockId: "00000000-0000-0000-0000-000000000701",
+            entries: [
+                .init(tool: .nearby, parametersRef: nil),
+                .init(tool: .convenience, parametersRef: nil),
+                .init(tool: .metroGuide, parametersRef: nil),
+            ]
+        ))
+        let batch = LioV4AnswerBlockV2Batch(
+            batchId: "00000000-0000-0000-0000-000000000702",
+            viewRef: "00000000-0000-0000-0000-000000000703",
+            revision: 1,
+            risk: .r1,
+            release: .progressive,
+            blocks: [strip],
+            projectionId: "00000000-0000-0000-0000-000000000500",
+            authorityRef: "00000000-0000-0000-0000-000000000501"
+        )
+        let denied = LioAnswerBlockV2Presentation(
+            batch: batch,
+            language: .english,
+            routableTools: allRoutable,
+            allowsAIProcessing: true,
+            allowsLocation: false
+        )
+        #expect(!denied.authorizedTools.contains(.nearby))
+        #expect(!denied.authorizedTools.contains(.convenience))
+        #expect(denied.authorizedTools.contains(.metroGuide))
+        #expect(denied.executableRoute(for: .init(tool: .nearby, parametersRef: nil)) == nil)
+        #expect(denied.executableRoute(for: .init(tool: .convenience, parametersRef: nil)) == nil)
+        #expect(denied.executableRoute(for: .init(tool: .metroGuide, parametersRef: nil)) != nil)
+
+        // Verify LioHome.swift wires `allowsLocation` through LioTurnRowCoreProps, chatRoutableTools, and LioAnswerBlockV2BatchView.
+        let homeURL = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("Sources/CJLioUser/LioHome.swift")
+        let homeSource = try String(contentsOf: homeURL, encoding: .utf8)
+        #expect(homeSource.contains("allowsLocation: locationConsent?.allowed ?? true"))
+        #expect(homeSource.contains("allowsLocation: core.allowsLocation"))
+        #expect(homeSource.contains("requiresLocationConsent"))
+    }
+
+    @Test func p2_3_consecutiveProgressiveThenVerifiedAnswerBlockV2UpdatesTurnAnswerSummary() async throws {
+        let progressive = LioV4AnswerBlockV2Batch(
+            batchId: "00000000-0000-0000-0000-000000000801",
+            viewRef: "00000000-0000-0000-0000-000000000802",
+            revision: 1,
+            risk: .r1,
+            release: .progressive,
+            blocks: [.prose(.init(blockId: "00000000-0000-0000-0000-000000000810", runs: [.text("初步检索中")]))],
+            projectionId: "00000000-0000-0000-0000-000000000500",
+            authorityRef: "00000000-0000-0000-0000-000000000501"
+        )
+        let verified = LioV4AnswerBlockV2Batch(
+            batchId: "00000000-0000-0000-0000-000000000803",
+            viewRef: "00000000-0000-0000-0000-000000000802",
+            revision: 2,
+            risk: .r2,
+            release: .verifiedBatch,
+            blocks: [.prose(.init(blockId: "00000000-0000-0000-0000-000000000811", runs: [.text("故宫需提前通过官方渠道预约")]))],
+            projectionId: "00000000-0000-0000-0000-000000000500",
+            authorityRef: "00000000-0000-0000-0000-000000000501"
+        )
+        let service = LioService(events: { _ in
+            AsyncStream { cont in
+                cont.yield(.answerBlockV2(progressive))
+                cont.yield(.answerBlockV2(verified))
+                cont.yield(.finished)
+                cont.finish()
+            }
+        })
+        let conversation = LioConversation(service: service)
+        #expect(conversation.send("故宫怎么预约", language: .chinese))
+        let pending = try #require(conversation.pending)
+        await conversation.receive(pending)
+        #expect(conversation.turns.count == 1)
+        #expect(conversation.turns[0].answerBlockV2 == verified)
+        #expect(conversation.turns[0].answer == "故宫需提前通过官方渠道预约")
+    }
 }

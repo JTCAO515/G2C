@@ -29,6 +29,7 @@ import json
 from pathlib import Path
 import re
 from typing import Any, Iterable, Literal, Mapping, Sequence
+import unicodedata
 from uuid import UUID, uuid5
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -356,6 +357,25 @@ class PlaceThumbRegistry:
 # ---------------------------------------------------------------------------
 
 
+_APOSTROPHE_FOLD_TABLE = str.maketrans({
+    '\u2018': "'",
+    '\u2019': "'",
+    '\u02bc': "'",
+    '\uff07': "'",
+    '`': "'",
+})
+_WS_COLLAPSE_RE = re.compile(r'\s+')
+
+_EXTRA_OFFICIAL_VENUE_ALIASES: Mapping[str, tuple[str, ...]] = {
+    'beijing.prince-gong-mansion': ("Prince Kung's Palace Museum",),
+}
+
+
+def _normalize_official_match_text(text: str) -> str:
+    nfkc = unicodedata.normalize('NFKC', text).translate(_APOSTROPHE_FOLD_TABLE)
+    return _WS_COLLAPSE_RE.sub(' ', nfkc).strip().casefold()
+
+
 class OfficialExclusiveAnswerBlockGuard:
     """Enforces ADR-0018 R11: all 10 official-exclusive attractions strictly forbid commercial
     offers/affiliate links (`commerce_action_card`) and may only emit `verified_link_card`
@@ -371,12 +391,27 @@ class OfficialExclusiveAnswerBlockGuard:
         self._by_target_ref: dict[str, str] = {}
         self._by_place_ref: dict[str, str] = {}
         self._by_rule_id: dict[str, str] = {}
+        self._normalized_tokens: list[tuple[str, str]] = []
+        seen_tokens: set[tuple[str, str]] = set()
         for v in gate.venues:
             self._by_rule_id[v.rule_id] = v.rule_id
             self._by_target_ref[official_venue_target_ref(v.rule_id)] = v.rule_id
             for pid in v.canonical_place_ids:
                 self._by_place_ref[place_ref_for_id(pid)] = v.rule_id
                 self._by_target_ref[place_ref_for_id(pid)] = v.rule_id
+            for raw_alias in (*v.aliases, *_EXTRA_OFFICIAL_VENUE_ALIASES.get(v.rule_id, ())):
+                norm = _normalize_official_match_text(raw_alias)
+                if norm and (norm, v.rule_id) not in seen_tokens:
+                    seen_tokens.add((norm, v.rule_id))
+                    self._normalized_tokens.append((norm, v.rule_id))
+        for rule in OFFICIAL_ONLY_RULES:
+            if rule.venue_id not in self._by_rule_id:
+                continue
+            for raw_kw in (rule.official_name_zh, rule.official_name_en, *rule.keywords):
+                norm = _normalize_official_match_text(raw_kw)
+                if norm and (norm, rule.venue_id) not in seen_tokens:
+                    seen_tokens.add((norm, rule.venue_id))
+                    self._normalized_tokens.append((norm, rule.venue_id))
 
     @classmethod
     def load_default(cls) -> 'OfficialExclusiveAnswerBlockGuard':
@@ -414,14 +449,23 @@ class OfficialExclusiveAnswerBlockGuard:
             return self._by_place_ref[place_ref]
         if venue_id and venue_id in self._by_rule_id:
             return venue_id
+        normalized_names = [
+            _normalize_official_match_text(item)
+            for item in (venue_name, seller)
+            if isinstance(item, str) and item.strip()
+        ]
         matched_gate = self._gate.match(
             rule_id=venue_id,
             canonical_id=place_id,
-            names=[venue_name, seller],
+            names=[venue_name, seller, *normalized_names],
             urls=[destination_url],
         )
         if matched_gate is not None:
             return matched_gate.rule_id
+        for candidate in normalized_names:
+            for token, rule_id in self._normalized_tokens:
+                if token in candidate:
+                    return rule_id
         matched_aff = match_official_only(
             venue_id=venue_id,
             venue_name=venue_name or seller,
@@ -684,6 +728,7 @@ def _precheck_canonical_semantics(
     authorized_tools: frozenset[str] | None,
     official_guard: OfficialExclusiveAnswerBlockGuard,
     commerce_target_metadata: Mapping[str, Mapping[str, str]] | None,
+    allow_natural_expiry: bool = False,
 ) -> None:
     """Deterministic semantic & security checks returning exact canonical rejection codes."""
     if not isinstance(batch, Mapping):
@@ -938,18 +983,26 @@ def _precheck_canonical_semantics(
             _assert_uuid_lower(blk.get('snapshot_ref'), path=f'{b_path}.snapshot_ref')
             obs_dt = _parse_rfc3339_datetime(blk.get('observed_at'), path=f'{b_path}.observed_at')
             exp_dt = _parse_rfc3339_datetime(blk.get('expires_at'), path=f'{b_path}.expires_at')
-            if exp_dt <= now_utc:
-                raise AnswerBlockV2ValidationError(
-                    'expired_widget',
-                    'inline_widget expires_at is expired at evaluation time',
-                    path=f'{b_path}.expires_at',
-                )
-            if exp_dt <= obs_dt:
-                raise AnswerBlockV2ValidationError(
-                    'invalid_time_window',
-                    'inline_widget expires_at must be strictly after observed_at',
-                    path=f'{b_path}.expires_at',
-                )
+            if allow_natural_expiry:
+                if exp_dt <= obs_dt:
+                    raise AnswerBlockV2ValidationError(
+                        'invalid_time_window',
+                        'inline_widget expires_at must be strictly after observed_at',
+                        path=f'{b_path}.expires_at',
+                    )
+            else:
+                if exp_dt <= now_utc:
+                    raise AnswerBlockV2ValidationError(
+                        'expired_widget',
+                        'inline_widget expires_at is expired at evaluation time',
+                        path=f'{b_path}.expires_at',
+                    )
+                if exp_dt <= obs_dt:
+                    raise AnswerBlockV2ValidationError(
+                        'invalid_time_window',
+                        'inline_widget expires_at must be strictly after observed_at',
+                        path=f'{b_path}.expires_at',
+                    )
 
         elif kind == 'verified_link_card':
             _assert_uuid_lower(blk.get('evidence_ref'), path=f'{b_path}.evidence_ref')
@@ -972,13 +1025,8 @@ def _precheck_canonical_semantics(
             seller = _assert_safe_string(blk.get('seller'), max_len=96, path=f'{b_path}.seller')
             mor = _assert_safe_string(blk.get('mor'), max_len=96, path=f'{b_path}.mor')
             exp_dt = _parse_rfc3339_datetime(blk.get('expires_at'), path=f'{b_path}.expires_at')
-            if exp_dt <= now_utc:
-                raise AnswerBlockV2ValidationError(
-                    'expired_commerce_offer',
-                    'commerce_action_card expires_at is expired; stale quotes must never be emitted',
-                    path=f'{b_path}.expires_at',
-                )
-            # ADR-0018 R11: 10 official-exclusive attractions strictly forbid commerce_action_card!
+            # ADR-0018 R11: 10 official-exclusive attractions strictly forbid commerce_action_card
+            # even when expired (cannot bypass R11 via expiry degradation!).
             meta = (commerce_target_metadata or {}).get(target_ref) or {}
             exclusive_id = official_guard.match_official_exclusive_id(
                 target_ref=target_ref,
@@ -993,15 +1041,209 @@ def _precheck_canonical_semantics(
                 exclusive_id = official_guard.match_official_exclusive_id(seller=mor)
             if exclusive_id is not None:
                 raise OfficialExclusiveCommerceForbiddenError(exclusive_id, path=b_path)
+            if not allow_natural_expiry and exp_dt <= now_utc:
+                raise AnswerBlockV2ValidationError(
+                    'expired_commerce_offer',
+                    'commerce_action_card expires_at is expired; stale quotes must never be emitted',
+                    path=f'{b_path}.expires_at',
+                )
 
 
-def _contains_validator(error: Any, validator_name: str) -> bool:
-    if getattr(error, 'validator', None) == validator_name:
-        return True
-    for child in getattr(error, 'context', ()) or ():
-        if _contains_validator(child, validator_name):
-            return True
-    return False
+# Closed allowed-key tables matching `contracts/ui/AnswerBlock-v2.schema.json` 1:1 so
+# `oneOf` failures on array bounds / `uniqueItems` are NEVER misclassified as `additional_property`.
+_ROOT_ALLOWED_KEYS: frozenset[str] = frozenset({
+    'schema', 'batch_id', 'view_ref', 'revision', 'risk', 'release', 'blocks', 'projection_id', 'authority_ref',
+})
+_SLOT_ALLOWED_KEYS: frozenset[str] = frozenset({'list_id', 'ordinal', 'item_ref'})
+_MEDIA_ALLOWED_KEYS: frozenset[str] = frozenset({'credit_ref', 'label', 'asset_ref'})
+_PLACE_ALLOWED_KEYS: frozenset[str] = frozenset({'slot', 'place_ref', 'name', 'area_label', 'media', 'actions'})
+_TOOL_ENTRY_ALLOWED_KEYS: frozenset[str] = frozenset({'tool', 'parameters_ref'})
+_DAY_ALLOWED_KEYS: frozenset[str] = frozenset({'day', 'segments'})
+_SEGMENT_ALLOWED_KEYS: frozenset[str] = frozenset({'leg_ref', 'city_key', 'city_label', 'stops', 'purpose'})
+_RUN_ALLOWED_KEYS_BY_TYPE: Mapping[str, frozenset[str]] = {
+    'text': frozenset({'type', 'text'}),
+    'entity': frozenset({'type', 'label', 'slot'}),
+    'cite': frozenset({'type', 'label', 'evidence_ref'}),
+}
+_BLOCK_ALLOWED_KEYS_BY_KIND: Mapping[str, frozenset[str]] = {
+    'prose': frozenset({'kind', 'block_id', 'runs'}),
+    'place_card': frozenset({'kind', 'block_id', 'place'}),
+    'place_carousel': frozenset({'kind', 'block_id', 'places'}),
+    'trip_draft_card': frozenset({
+        'kind', 'block_id', 'draft_ref', 'plan_revision', 'days', 'action', 'day_count', 'verified_plan_ref', 'transfer_refs',
+    }),
+    'trip_diff_card': frozenset({
+        'kind', 'block_id', 'proposal_ref', 'expires_at', 'change_count', 'action', 'journey_ref', 'read_set_ref', 'diff_version',
+    }),
+    'tool_action_strip': frozenset({'kind', 'block_id', 'entries'}),
+    'inline_widget': frozenset({'kind', 'block_id', 'widget', 'snapshot_ref', 'observed_at', 'expires_at'}),
+    'verified_link_card': frozenset({
+        'kind', 'block_id', 'evidence_ref', 'target_ref', 'scope', 'label', 'expires_at', 'action', 'policy_ref',
+    }),
+    'commerce_action_card': frozenset({
+        'kind', 'block_id', 'category', 'offer_ref', 'target_ref', 'partner', 'seller', 'mor',
+        'cancellation_ref', 'suitability', 'expires_at', 'action', 'policy_ref',
+    }),
+}
+
+
+def _check_extra_keys(obj: Mapping[str, Any], allowed: frozenset[str], path: str) -> tuple[str, str] | None:
+    extra = sorted(k for k in obj.keys() if k not in allowed)
+    if extra:
+        return path, f"Additional properties are not allowed ({', '.join(repr(k) for k in extra)} unexpected)"
+    return None
+
+
+def _find_place_additional_property(place: Any, path: str) -> tuple[str, str] | None:
+    if not isinstance(place, Mapping):
+        return None
+    err = _check_extra_keys(place, _PLACE_ALLOWED_KEYS, path)
+    if err is not None:
+        return err
+    slot = place.get('slot')
+    if isinstance(slot, Mapping):
+        err = _check_extra_keys(slot, _SLOT_ALLOWED_KEYS, f'{path}.slot')
+        if err is not None:
+            return err
+    media = place.get('media')
+    if isinstance(media, list):
+        for m_idx, item in enumerate(media):
+            if isinstance(item, Mapping):
+                err = _check_extra_keys(item, _MEDIA_ALLOWED_KEYS, f'{path}.media[{m_idx}]')
+                if err is not None:
+                    return err
+    return None
+
+
+def _find_additional_property_violation(batch: Mapping[str, Any]) -> tuple[str, str] | None:
+    """Precisely detect `additionalProperties: false` violations on matched discriminated objects."""
+    err = _check_extra_keys(batch, _ROOT_ALLOWED_KEYS, '$')
+    if err is not None:
+        return err
+    blocks = batch.get('blocks')
+    if not isinstance(blocks, list):
+        return None
+    for idx, blk in enumerate(blocks):
+        if not isinstance(blk, Mapping):
+            continue
+        b_path = f'$.blocks[{idx}]'
+        kind = blk.get('kind')
+        allowed_block_keys = _BLOCK_ALLOWED_KEYS_BY_KIND.get(kind) if isinstance(kind, str) else None
+        if allowed_block_keys is None:
+            continue
+        err = _check_extra_keys(blk, allowed_block_keys, b_path)
+        if err is not None:
+            return err
+        if kind == 'prose':
+            runs = blk.get('runs')
+            if isinstance(runs, list):
+                for r_idx, run in enumerate(runs):
+                    if not isinstance(run, Mapping):
+                        continue
+                    r_path = f'{b_path}.runs[{r_idx}]'
+                    rtype = run.get('type')
+                    allowed_run_keys = _RUN_ALLOWED_KEYS_BY_TYPE.get(rtype) if isinstance(rtype, str) else None
+                    if allowed_run_keys is not None:
+                        err = _check_extra_keys(run, allowed_run_keys, r_path)
+                        if err is not None:
+                            return err
+                    if rtype == 'entity' and isinstance(run.get('slot'), Mapping):
+                        err = _check_extra_keys(run['slot'], _SLOT_ALLOWED_KEYS, f'{r_path}.slot')
+                        if err is not None:
+                            return err
+        elif kind == 'place_card':
+            err = _find_place_additional_property(blk.get('place'), f'{b_path}.place')
+            if err is not None:
+                return err
+        elif kind == 'place_carousel':
+            places = blk.get('places')
+            if isinstance(places, list):
+                for p_idx, place in enumerate(places):
+                    err = _find_place_additional_property(place, f'{b_path}.places[{p_idx}]')
+                    if err is not None:
+                        return err
+        elif kind == 'trip_draft_card':
+            days = blk.get('days')
+            if isinstance(days, list):
+                for d_idx, day_obj in enumerate(days):
+                    if not isinstance(day_obj, Mapping):
+                        continue
+                    d_path = f'{b_path}.days[{d_idx}]'
+                    err = _check_extra_keys(day_obj, _DAY_ALLOWED_KEYS, d_path)
+                    if err is not None:
+                        return err
+                    segments = day_obj.get('segments')
+                    if isinstance(segments, list):
+                        for s_idx, seg in enumerate(segments):
+                            if not isinstance(seg, Mapping):
+                                continue
+                            s_path = f'{d_path}.segments[{s_idx}]'
+                            err = _check_extra_keys(seg, _SEGMENT_ALLOWED_KEYS, s_path)
+                            if err is not None:
+                                return err
+                            stops = seg.get('stops')
+                            if isinstance(stops, list):
+                                for st_idx, st in enumerate(stops):
+                                    if isinstance(st, Mapping):
+                                        err = _check_extra_keys(st, _SLOT_ALLOWED_KEYS, f'{s_path}.stops[{st_idx}]')
+                                        if err is not None:
+                                            return err
+        elif kind == 'tool_action_strip':
+            entries = blk.get('entries')
+            if isinstance(entries, list):
+                for e_idx, entry in enumerate(entries):
+                    if isinstance(entry, Mapping):
+                        err = _check_extra_keys(entry, _TOOL_ENTRY_ALLOWED_KEYS, f'{b_path}.entries[{e_idx}]')
+                        if err is not None:
+                            return err
+    return None
+
+
+def _validate_answer_block_v2_batch_internal(
+    batch: Mapping[str, Any],
+    *,
+    now_utc: datetime,
+    authorized_tools: frozenset[str] | None,
+    official_guard: OfficialExclusiveAnswerBlockGuard,
+    commerce_target_metadata: Mapping[str, Mapping[str, str]] | None,
+    allow_natural_expiry: bool,
+) -> dict[str, Any]:
+    # 1. Payload byte size check (migration 0083 budget: 262_144 UTF-8 bytes).
+    try:
+        serialized = json.dumps(batch, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    except (TypeError, ValueError) as exc:
+        raise AnswerBlockV2ValidationError('schema_violation', f'non-serializable batch: {exc}') from exc
+    if len(serialized) > MAX_ANSWER_BLOCK_V2_BYTES:
+        raise AnswerBlockV2ValidationError(
+            'payload_too_large',
+            f'AnswerBlock.v2 payload exceeds {MAX_ANSWER_BLOCK_V2_BYTES} UTF-8 bytes ({len(serialized)})',
+        )
+
+    # 2. Canonical semantic & security pre-checks (yields deterministic rejection codes).
+    _precheck_canonical_semantics(
+        batch,
+        now_utc=now_utc,
+        authorized_tools=authorized_tools,
+        official_guard=official_guard,
+        commerce_target_metadata=commerce_target_metadata,
+        allow_natural_expiry=allow_natural_expiry,
+    )
+
+    # 3. Exact discriminated additional-property check (prevents sibling oneOf misclassification).
+    extra_violation = _find_additional_property_violation(batch)
+    if extra_violation is not None:
+        err_path, err_msg = extra_violation
+        raise AnswerBlockV2ValidationError('additional_property', err_msg, path=err_path)
+
+    # 4. Authoritative Draft 2020-12 closed JSON Schema validation (`additionalProperties: false`).
+    validator = get_answer_block_v2_validator()
+    errors = sorted(validator.iter_errors(batch), key=lambda e: list(e.absolute_path))
+    if errors:
+        first = errors[0]
+        err_path = '$' + ''.join(f'[{p}]' if isinstance(p, int) else f'.{p}' for p in first.absolute_path)
+        raise AnswerBlockV2ValidationError('schema_violation', first.message, path=err_path)
+
+    return deepcopy(dict(batch))
 
 
 def validate_answer_block_v2_batch(
@@ -1020,38 +1262,14 @@ def validate_answer_block_v2_batch(
     now_utc = _normalize_now(now)
     auth_tools = None if authorized_tools is None else frozenset(authorized_tools)
     guard = official_guard if official_guard is not None else get_default_official_exclusive_guard()
-
-    # 1. Payload byte size check (migration 0083 budget: 262_144 UTF-8 bytes).
-    try:
-        serialized = json.dumps(batch, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
-    except (TypeError, ValueError) as exc:
-        raise AnswerBlockV2ValidationError('schema_violation', f'non-serializable batch: {exc}') from exc
-    if len(serialized) > MAX_ANSWER_BLOCK_V2_BYTES:
-        raise AnswerBlockV2ValidationError(
-            'payload_too_large',
-            f'AnswerBlock.v2 payload exceeds {MAX_ANSWER_BLOCK_V2_BYTES} UTF-8 bytes ({len(serialized)})',
-        )
-
-    # 2. Canonical semantic & security pre-checks (yields deterministic rejection codes).
-    _precheck_canonical_semantics(
+    return _validate_answer_block_v2_batch_internal(
         batch,
         now_utc=now_utc,
         authorized_tools=auth_tools,
         official_guard=guard,
         commerce_target_metadata=commerce_target_metadata,
+        allow_natural_expiry=False,
     )
-
-    # 3. Authoritative Draft 2020-12 closed JSON Schema validation (`additionalProperties: false`).
-    validator = get_answer_block_v2_validator()
-    errors = sorted(validator.iter_errors(batch), key=lambda e: list(e.absolute_path))
-    if errors:
-        first = errors[0]
-        err_path = '$' + ''.join(f'[{p}]' if isinstance(p, int) else f'.{p}' for p in first.absolute_path)
-        if _contains_validator(first, 'additionalProperties'):
-            raise AnswerBlockV2ValidationError('additional_property', first.message, path=err_path)
-        raise AnswerBlockV2ValidationError('schema_violation', first.message, path=err_path)
-
-    return deepcopy(dict(batch))
 
 
 # ---------------------------------------------------------------------------
@@ -1083,47 +1301,39 @@ def degrade_expired_answer_blocks(
     official_guard: OfficialExclusiveAnswerBlockGuard | None = None,
     commerce_target_metadata: Mapping[str, Mapping[str, str]] | None = None,
 ) -> tuple[dict[str, Any], tuple[str, ...]]:
-    """Replace expired `commerce_action_card` / `inline_widget` blocks with explicit expiry prose.
+    """Replace naturally expired `commerce_action_card` / `inline_widget` blocks with explicit expiry prose.
 
-    Never renders stale prices or expired live data. Validates the resulting batch strictly before
-    returning `(validated_batch, degraded_original_block_ids)`.
+    SECURITY INVARIANT (P0-1): ALWAYS runs full closed schema, release/risk (`progressive_write_action`),
+    UUID, BiDi/HTML/`raw_url`, `duplicate_block_id`, slot/day, strict RFC3339, `expires_at > observed_at`,
+    22-tool authorization, and R11 official-exclusive validation on the ORIGINAL batch BEFORE degrading
+    any naturally expired (`expires_at <= now`) block. Malformed timestamps, inverted time windows,
+    or any security/schema violation are ALWAYS rejected fail-closed.
     """
     now_utc = _normalize_now(now)
-    mutated = deepcopy(dict(batch))
-    blocks = mutated.get('blocks')
-    if not isinstance(blocks, list):
-        validate_answer_block_v2_batch(
-            mutated,
-            now=now_utc,
-            authorized_tools=authorized_tools,
-            official_guard=official_guard,
-            commerce_target_metadata=commerce_target_metadata,
-        )
-        return mutated, ()
+    auth_tools = None if authorized_tools is None else frozenset(authorized_tools)
+    guard = official_guard if official_guard is not None else get_default_official_exclusive_guard()
 
+    # Step 1: Full closed validation on the ORIGINAL batch (only natural `expires_at <= now` permitted).
+    validated_original = _validate_answer_block_v2_batch_internal(
+        batch,
+        now_utc=now_utc,
+        authorized_tools=auth_tools,
+        official_guard=guard,
+        commerce_target_metadata=commerce_target_metadata,
+        allow_natural_expiry=True,
+    )
+
+    # Step 2: Degrade ONLY naturally expired commerce_action_card / inline_widget blocks.
+    blocks = validated_original['blocks']
     degraded_ids: list[str] = []
     new_blocks: list[dict[str, Any]] = []
-    existing_ids = {str(b.get('block_id')) for b in blocks if isinstance(b, Mapping)}
+    existing_ids = {str(b['block_id']) for b in blocks}
     for idx, blk in enumerate(blocks):
-        if not isinstance(blk, Mapping):
-            new_blocks.append(blk)
-            continue
-        kind = blk.get('kind')
+        kind = blk['kind']
         if kind in ('commerce_action_card', 'inline_widget'):
-            is_expired = False
-            try:
-                exp_dt = _parse_rfc3339_datetime(blk.get('expires_at'), path=f'$.blocks[{idx}].expires_at')
-                if exp_dt <= now_utc:
-                    is_expired = True
-                elif kind == 'inline_widget':
-                    obs_dt = _parse_rfc3339_datetime(blk.get('observed_at'), path=f'$.blocks[{idx}].observed_at')
-                    if exp_dt <= obs_dt:
-                        is_expired = True
-            except AnswerBlockV2ValidationError:
-                is_expired = True
-
-            if is_expired:
-                orig_id = str(blk.get('block_id') or f'expired-{idx}')
+            exp_dt = _parse_rfc3339_datetime(blk['expires_at'], path=f'$.blocks[{idx}].expires_at')
+            if exp_dt <= now_utc:
+                orig_id = str(blk['block_id'])
                 degraded_ids.append(orig_id)
                 replacement_id = str(uuid5(DEGRADED_BLOCK_NAMESPACE, f'expired:{orig_id}:{idx}'))
                 while replacement_id in existing_ids:
@@ -1142,15 +1352,20 @@ def degrade_expired_answer_blocks(
                 continue
         new_blocks.append(dict(blk))
 
-    mutated['blocks'] = new_blocks
-    validated = validate_answer_block_v2_batch(
-        mutated,
-        now=now_utc,
-        authorized_tools=authorized_tools,
-        official_guard=official_guard,
+    if not degraded_ids:
+        return validated_original, ()
+
+    # Step 3: Re-validate the degraded batch strictly (allow_natural_expiry=False).
+    validated_original['blocks'] = new_blocks
+    validated_final = _validate_answer_block_v2_batch_internal(
+        validated_original,
+        now_utc=now_utc,
+        authorized_tools=auth_tools,
+        official_guard=guard,
         commerce_target_metadata=commerce_target_metadata,
+        allow_natural_expiry=False,
     )
-    return validated, tuple(degraded_ids)
+    return validated_final, tuple(degraded_ids)
 
 
 # ---------------------------------------------------------------------------
@@ -1493,6 +1708,75 @@ def encode_answer_block_v2_effect(
     return ANSWER_BLOCK_V2_EFFECT_PREFIX + json.dumps(validated, ensure_ascii=False, separators=(',', ':'))
 
 
+def _reject_duplicate_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    obj: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in obj:
+            raise AnswerBlockV2ValidationError(
+                'schema_violation',
+                f'duplicate JSON object key {key!r} is forbidden',
+            )
+        obj[key] = value
+    return obj
+
+
+def decode_and_validate_answer_block_v2_json(
+    raw_json: str | bytes,
+    *,
+    now: datetime | None = None,
+    locale: str = 'zh',
+    degrade_expired: bool = False,
+    authorized_tools: Iterable[str] | None = None,
+    official_guard: OfficialExclusiveAnswerBlockGuard | None = None,
+    commerce_target_metadata: Mapping[str, Mapping[str, str]] | None = None,
+) -> dict[str, Any]:
+    """Parse raw UTF-8 JSON strictly (rejecting duplicate object keys) and validate `AnswerBlock.v2`."""
+    if isinstance(raw_json, bytes):
+        raw_bytes = raw_json
+        try:
+            raw_text = raw_json.decode('utf-8')
+        except UnicodeDecodeError as exc:
+            raise AnswerBlockV2ValidationError('schema_violation', f'invalid UTF-8 JSON: {exc}') from exc
+    elif isinstance(raw_json, str):
+        raw_text = raw_json
+        raw_bytes = raw_json.encode('utf-8')
+    else:
+        raise AnswerBlockV2ValidationError('schema_violation', 'raw_json must be str or bytes')
+
+    if len(raw_bytes) > MAX_ANSWER_BLOCK_V2_BYTES:
+        raise AnswerBlockV2ValidationError(
+            'payload_too_large',
+            f'AnswerBlock.v2 payload exceeds {MAX_ANSWER_BLOCK_V2_BYTES} UTF-8 bytes ({len(raw_bytes)})',
+        )
+    try:
+        parsed = json.loads(raw_text, object_pairs_hook=_reject_duplicate_json_keys)
+    except AnswerBlockV2ValidationError:
+        raise
+    except ValueError as exc:
+        raise AnswerBlockV2ValidationError('schema_violation', f'malformed JSON: {exc}') from exc
+
+    if not isinstance(parsed, dict):
+        raise AnswerBlockV2ValidationError('schema_violation', 'AnswerBlock.v2 root must be a JSON object')
+
+    if degrade_expired:
+        validated, _ = degrade_expired_answer_blocks(
+            parsed,
+            now=now,
+            locale=locale,
+            authorized_tools=authorized_tools,
+            official_guard=official_guard,
+            commerce_target_metadata=commerce_target_metadata,
+        )
+        return validated
+    return validate_answer_block_v2_batch(
+        parsed,
+        now=now,
+        authorized_tools=authorized_tools,
+        official_guard=official_guard,
+        commerce_target_metadata=commerce_target_metadata,
+    )
+
+
 def decode_answer_block_v2_effect(
     effect: str,
     *,
@@ -1503,29 +1787,20 @@ def decode_answer_block_v2_effect(
 ) -> dict[str, Any] | None:
     """Decode and strictly re-validate a stored `lio_answer_block_v2:` effect at read time.
 
-    Returns `None` fail-closed on malformed JSON or invalid schema; optionally degrades expired
-    commerce/widget blocks into explicit localized expiry notices instead of dropping the whole row.
+    Rejects duplicate JSON keys, malformed JSON, or invalid schema fail-closed; optionally degrades
+    naturally expired commerce/widget blocks into explicit localized expiry notices instead of
+    dropping the whole row.
     """
     if not isinstance(effect, str) or not effect.startswith(ANSWER_BLOCK_V2_EFFECT_PREFIX):
         return None
     raw_json = effect[len(ANSWER_BLOCK_V2_EFFECT_PREFIX):]
-    if len(raw_json.encode('utf-8')) > MAX_ANSWER_BLOCK_V2_BYTES:
-        return None
     try:
-        parsed = json.loads(raw_json)
-    except ValueError:
-        return None
-    if not isinstance(parsed, dict):
-        return None
-    try:
-        if degrade_expired:
-            validated, _ = degrade_expired_answer_blocks(
-                parsed,
-                now=now,
-                locale=locale,
-                authorized_tools=authorized_tools,
-            )
-            return validated
-        return validate_answer_block_v2_batch(parsed, now=now, authorized_tools=authorized_tools)
+        return decode_and_validate_answer_block_v2_json(
+            raw_json,
+            now=now,
+            locale=locale,
+            degrade_expired=degrade_expired,
+            authorized_tools=authorized_tools,
+        )
     except AnswerBlockV2ValidationError:
         return None

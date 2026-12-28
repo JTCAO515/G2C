@@ -505,13 +505,15 @@ final class LioConversation {
                 _ = mutateTurn(id: question.id) { $0.cards = cards }
             case .answerBlockV2(let batch):
                 _ = mutateTurn(id: question.id) { turn in
+                    let previousBatchSummary = turn.answerBlockV2?.proseSummary ?? ""
                     turn.answerBlockV2 = batch
                     if turn.status != .finished {
                         turn.status = .answering
                     }
-                    if turn.answer.isEmpty {
-                        let summary = batch.proseSummary
-                        if !summary.isEmpty { turn.answer = summary }
+                    let summary = batch.proseSummary
+                    if !summary.isEmpty,
+                       turn.answer.isEmpty || turn.answer == previousBatchSummary || batch.release == .verifiedBatch {
+                        turn.answer = summary
                     }
                 }
                 syncDerivedMetadata()
