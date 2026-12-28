@@ -27,6 +27,25 @@ ENV_SUB_ID_SECRET = 'CJ_COMMERCE_AFFILIATE_SUB_ID_SECRET'
 _MAX_UNQUOTE_ROUNDS = 8
 _PERCENT_ESCAPE_RE = re.compile(r'%[0-9a-fA-F]{2}')
 _SEPARATOR_FOLD_RE = re.compile(r'[-_./+]+')
+_PAREN_CHARS_RE = re.compile(r'[()（）\[\]【】]')
+_APOSTROPHE_FOLD_TABLE = str.maketrans({
+    '\u2018': "'",
+    '\u2019': "'",
+    '\u02bc': "'",
+    '\uff07': "'",
+    '`': "'",
+})
+_TRAD_TO_SIMP_TABLE = str.maketrans({
+    '宮': '宫', '館': '馆', '陝': '陕', '歷': '历', '歴': '历', '東': '东', '廣': '广', '広': '广',
+    '場': '场', '樓': '楼', '澤': '泽', '沢': '泽', '紀': '纪', '記': '记', '國': '国', '華': '华',
+    '門': '门', '陽': '阳', '陰': '阴', '萬': '万', '壽': '寿', '園': '园', '臺': '台', '區': '区',
+    '藝': '艺', '術': '术', '號': '号', '開': '开', '關': '关', '體': '体', '實': '实', '預': '预',
+    '約': '约', '購': '购', '搶': '抢', '黃': '黄', '無': '无', '書': '书', '畫': '画', '廟': '庙',
+    '廳': '厅', '專': '专', '會': '会', '長': '长', '進': '进', '運': '运', '這': '这', '個': '个',
+    '為': '为', '與': '与', '來': '来', '從': '从', '後': '后', '裡': '里', '內': '内', '觀': '观',
+    '覽': '览', '證': '证', '請': '请', '買': '买', '賣': '卖', '網': '网', '鐵': '铁', '務': '务',
+    '經': '经', '線': '线',
+})
 
 
 @dataclass(frozen=True)
@@ -125,17 +144,25 @@ class OfficialVenueRule:
     official_url: str
     keywords: tuple[str, ...]
     official_hosts: frozenset[str]
+    exact_keywords: tuple[str, ...] = ()
+    official_url_prefixes: tuple[tuple[str, str], ...] = ()
 
 
-# Core static official-only venue rules (with curated aliases/hosts), merged below with the
-# single-source-of-truth `cj_fact` attraction booking rules (`partner_links: false`, NEW-004).
+# Complete 10/10 static official-only venue rules (aligned 1:1 with `cj_fact` `partner_links: false` SSOT
+# and `HardenedOfficialNeutralityGate`, including 8-locale + Traditional/Simplified + parenthetical aliases).
 _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
     OfficialVenueRule(
         'beijing.palace-museum',
         'The Palace Museum',
         '故宫博物院',
         'https://ticket.dpm.org.cn/',
-        ('故宫', '故宫博物院', '紫禁城', 'palace museum', 'forbidden city', 'palacemuseum', 'forbiddencity'),
+        (
+            '故宫', '故宫博物院', '紫禁城', 'palace museum', 'forbidden city', 'palacemuseum', 'forbiddencity',
+            'verbotene stadt', 'palastmuseum peking', 'palastmuseum',
+            'cite interdite', 'musee du palais', 'ciudad prohibida', 'museo del palacio',
+            'запретный город', 'дворец гугун', 'гугун',
+            '자금성', '고궁박물원', '고궁',
+        ),
         frozenset(('dpm.org.cn', 'ticket.dpm.org.cn', 'www.dpm.org.cn')),
     ),
     OfficialVenueRule(
@@ -143,23 +170,41 @@ _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
         'National Museum of China',
         '中国国家博物馆',
         'https://www.chnmuseum.cn/',
-        ('国家博物馆', '中国国家博物馆', '国博', 'national museum of china'),
+        (
+            '国家博物馆', '中国国家博物馆', '国博', 'national museum of china', 'china national museum',
+            'beijing national museum', 'chinesisches nationalmuseum', 'nationalmuseum chinas',
+            'musee national de chine', 'museo nacional de china', 'национальный музей китая',
+            '중국국가박물관', '중국 국가박물관',
+        ),
         frozenset(('chnmuseum.cn', 'www.chnmuseum.cn', 'pcticket.chnmuseum.cn')),
+        exact_keywords=('national museum', 'the national museum'),
     ),
     OfficialVenueRule(
         'beijing.mao-mausoleum',
         'Chairman Mao Memorial Hall',
         '毛主席纪念堂',
         'https://cpc.people.com.cn/GB/143527/143528/index.html',
-        ('毛主席纪念堂', 'mao mausoleum', 'chairman mao memorial'),
+        (
+            '毛主席纪念堂', '毛泽东纪念堂', '毛主席纪念馆', '毛泽东纪念馆',
+            'chairman mao memorial hall', 'chairman mao memorial', 'chairman mao mausoleum',
+            'mao mausoleum', 'mausoleum of mao zedong', 'mao zedong memorial hall',
+            'mausoleum mao zedongs', 'mausolee de mao zedong', 'mausoleo de mao zedong',
+            'мавзолей мао цзэдуна', '마오쩌둥 기념당', '모주석 기념당',
+        ),
         frozenset(),
+        official_url_prefixes=(('cpc.people.com.cn', '/gb/143527/143528'),),
     ),
     OfficialVenueRule(
         'beijing.tiananmen-rostrum',
         "Tian'anmen Rostrum",
         '天安门城楼',
         'https://www.tiananmenchenglou.com/',
-        ('天安门城楼', 'tiananmen rostrum', "tian'anmen rostrum", 'tiananmen gate tower'),
+        (
+            '天安门城楼', '天安门楼',
+            'tiananmen rostrum', "tian'anmen rostrum", 'tiananmen gate tower', "tian'anmen gate tower",
+            'tiananmen-tor', 'tribune am tiananmen', 'tribune de tiananmen', "tribune de tian'anmen",
+            'tribuna de tiananmen', 'трибуна тяньаньмэнь', '천안문 성루', '톈안먼 성루',
+        ),
         frozenset(('tiananmenchenglou.com', 'www.tiananmenchenglou.com')),
     ),
     OfficialVenueRule(
@@ -167,26 +212,108 @@ _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
         "Tian'anmen Square",
         '天安门广场',
         'https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html',
-        ('天安门广场', '天安门', 'tiananmen square', "tian'anmen square", 'tiananmen', "tian'anmen"),
-        frozenset(),
+        (
+            '天安门广场', '天安门',
+            'tiananmen square', "tian'anmen square", 'tiananmen', "tian'anmen",
+            'tiananmen-platz', 'platz des himmlischen friedens',
+            'place tiananmen', "place tian'anmen", 'plaza de tiananmen',
+            'площадь тяньаньмэнь', '천안문 광장', '톈안먼 광장',
+        ),
+        frozenset(('tamgw.beijing.gov.cn',)),
+        official_url_prefixes=(
+            ('english.beijing.gov.cn', '/latest/news/202409/t20240923_3903395.html'),
+        ),
+    ),
+    OfficialVenueRule(
+        'beijing.prince-gong-mansion',
+        "Prince Gong's Mansion",
+        '恭王府博物馆',
+        'https://www.pgm.org.cn/',
+        (
+            '恭王府博物馆', '恭王府',
+            "prince gong's mansion", 'prince gong mansion', "prince kung's mansion",
+            "prince gong's mansion museum", "prince kung's palace museum", 'princegongmansion',
+            'residenz des prinzen gong', 'prinz-gong-palast',
+            'residence du prince gong', 'palais du prince gong',
+            'mansion del principe gong', 'дворец князя гуна',
+            '공왕부', '공왕부 박물관',
+        ),
+        frozenset(('pgm.org.cn', 'www.pgm.org.cn')),
     ),
     OfficialVenueRule(
         'xian.shaanxi-history-museum',
         'Shaanxi History Museum',
         '陕西历史博物馆',
         'https://www.sxhm.com/guide.html',
-        ('陕西历史博物馆', '陕历博', 'shaanxi history museum'),
+        (
+            '陕西历史博物馆', '陕西历史博物馆本馆', '陕西历史博物馆小寨馆', '陕历博',
+            'shaanxi history museum', 'shaanxihistorymuseum',
+            'shaanxi-geschichtsmuseum', 'geschichtsmuseum shaanxi',
+            "musee d'histoire du shaanxi", 'museo de historia de shaanxi',
+            'исторический музей шэньси', '산시역사박물관', '섬서역사박물관',
+        ),
         frozenset(('sxhm.com', 'www.sxhm.com', 'en.sxhm.com')),
+    ),
+    OfficialVenueRule(
+        'xian.beilin-museum',
+        "Xi'an Beilin Museum",
+        '西安碑林博物馆',
+        'https://www.beilin-museum.com/',
+        (
+            '西安碑林博物馆', '西安碑林', '碑林博物馆', '碑林',
+            "xi'an beilin museum", 'xian beilin museum', 'beilin museum', 'beilinmuseum',
+            'forest of stone steles', 'forest of steles',
+            'beilin-museum', 'stelenwald-museum',
+            'musee de la foret de steles', 'museo del bosque de estelas',
+            'музей бэйлинь', 'лес стел', '시안 비림박물관', '비림박물관',
+        ),
+        frozenset(('beilin-museum.com', 'www.beilin-museum.com', 'pcticket.xablbwg.cn', 'xablbwg.cn')),
+    ),
+    OfficialVenueRule(
+        'chengdu.museum',
+        'Chengdu Museum',
+        '成都博物馆',
+        'https://www.cdmuseum.com/zhinan/',
+        (
+            '成都博物馆', '成都博物馆新馆', '成都市博物馆', '成博',
+            'chengdu museum', 'chengdumuseum', 'chengdu-museum',
+            'musee de chengdu', 'museo de chengdu', 'музей чэнду',
+            '청두박물관', '청두 박물관',
+        ),
+        frozenset(('cdmuseum.com', 'www.cdmuseum.com')),
+    ),
+    OfficialVenueRule(
+        'shanghai.museum-east',
+        'Shanghai Museum East',
+        '上海博物馆东馆',
+        'https://reservation.shanghaimuseum.net/',
+        (
+            '上海博物馆东馆', '上博东馆', '上海博物馆(东馆)', '上海博物馆（东馆）', '上博(东馆)', '上博（东馆）',
+            'shanghai museum east', 'shanghai museum (east)', 'shanghai museum east wing',
+            'shanghaimuseumeast', 'shanghai-museum ost',
+            'musee de shanghai est', 'museo de shanghai este',
+            'шанхайский музей восточный корпус', 'шанхайский музей (восточный корпус)',
+            '상하이박물관 동관', '상하이 박물관 동관',
+        ),
+        frozenset(('reservation.shanghaimuseum.net', 'shanghaimuseum.net')),
+        official_url_prefixes=(
+            ('shanghaimuseum.cn', '/mu/frontend/pg/service/visit-east'),
+            ('www.shanghaimuseum.cn', '/mu/frontend/pg/service/visit-east'),
+        ),
     ),
 )
 
-_GENERIC_GOV_HOSTS = frozenset(('english.beijing.gov.cn', 'cpc.people.com.cn', 'www.gov.cn'))
+_GENERIC_GOV_HOSTS = frozenset((
+    'english.beijing.gov.cn', 'cpc.people.com.cn', 'www.gov.cn', 'shanghaimuseum.cn', 'www.shanghaimuseum.cn',
+))
+_EXACT_ONLY_ALIASES = frozenset(('national museum', 'the national museum'))
 _audit = logging.getLogger('cj_usage.audit')
 
 
 def _load_official_only_rules() -> tuple[OfficialVenueRule, ...]:
-    """Merge static rules with all `partner_links: false` venues from `cj_fact` booking rules SSOT."""
+    """Merge static 10/10 rules with all `partner_links: false` venues & aliases from `cj_fact` SSOT."""
     by_id: dict[str, OfficialVenueRule] = {rule.venue_id: rule for rule in _STATIC_OFFICIAL_ONLY_RULES}
+    order: list[str] = [rule.venue_id for rule in _STATIC_OFFICIAL_ONLY_RULES]
     try:
         from cj_fact.attraction import load_rules as load_booking_rules
         doc = load_booking_rules()
@@ -200,12 +327,11 @@ def _load_official_only_rules() -> tuple[OfficialVenueRule, ...]:
     rules = doc.get('rules') if isinstance(doc, dict) else None
     if not isinstance(rules, list):
         return _STATIC_OFFICIAL_ONLY_RULES
-    merged: list[OfficialVenueRule] = list(_STATIC_OFFICIAL_ONLY_RULES)
     for item in rules:
         if not isinstance(item, dict) or item.get('partner_links', True) is not False:
             continue
         vid = str(item.get('id') or '').strip()
-        if not vid or vid in by_id:
+        if not vid:
             continue
         names = item.get('name') or item.get('names') or {}
         if not isinstance(names, dict):
@@ -222,31 +348,52 @@ def _load_official_only_rules() -> tuple[OfficialVenueRule, ...]:
             if cand.startswith('https://'):
                 url = cand
                 break
-        if not url:
+        existing = by_id.get(vid)
+        if not url and existing is None:
             continue
-        kw_list: list[str] = []
+
+        kw_list: list[str] = list(existing.keywords) if existing is not None else []
+        exact_list: list[str] = list(existing.exact_keywords) if existing is not None else []
         for candidate in (name_zh, name_en, *(item.get('aliases') or ()), *(item.get('match') or ())):
             text = str(candidate or '').strip()
-            if text and text not in kw_list:
+            if not text:
+                continue
+            if text.casefold() in _EXACT_ONLY_ALIASES:
+                if text not in exact_list:
+                    exact_list.append(text)
+            elif text not in kw_list:
                 kw_list.append(text)
-        hosts: set[str] = set()
+
+        hosts: set[str] = set(existing.official_hosts) if existing is not None else set()
+        prefixes: list[tuple[str, str]] = list(existing.official_url_prefixes) if existing is not None else []
         for raw_u in candidate_urls:
-            host = (urlparse(str(raw_u or '')).hostname or '').casefold()
-            if host and host not in _GENERIC_GOV_HOSTS:
+            parsed_u = urlparse(str(raw_u or ''))
+            host = (parsed_u.hostname or '').casefold()
+            if not host:
+                continue
+            if host in _GENERIC_GOV_HOSTS:
+                path = (parsed_u.path or '').casefold()
+                if path and path != '/' and (host, path) not in prefixes:
+                    prefixes.append((host, path))
+            else:
                 hosts.add(host)
                 if host.startswith('www.'):
                     hosts.add(host[4:])
-        new_rule = OfficialVenueRule(
+
+        merged_rule = OfficialVenueRule(
             vid,
-            name_en,
-            name_zh,
-            url,
+            existing.official_name_en if existing is not None else name_en,
+            existing.official_name_zh if existing is not None else name_zh,
+            existing.official_url if existing is not None else url,
             tuple(kw_list),
             frozenset(hosts),
+            tuple(exact_list),
+            tuple(prefixes),
         )
-        by_id[vid] = new_rule
-        merged.append(new_rule)
-    return tuple(merged)
+        by_id[vid] = merged_rule
+        if vid not in order:
+            order.append(vid)
+    return tuple(by_id[vid] for vid in order)
 
 
 OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = _load_official_only_rules()
@@ -272,14 +419,43 @@ class AffiliateLinkResult:
     official_guidance_zh: str | None = None
 
 
+def _strip_invisible_and_diacritics(value: str) -> str:
+    # Strip zero-width & invisible Unicode format controls (Cf, e.g. \u200b..\u200f, \ufeff, \u2060, \u00ad).
+    cleaned = ''.join(ch for ch in value if unicodedata.category(ch) != 'Cf')
+    nfkc = unicodedata.normalize('NFKC', cleaned).translate(_APOSTROPHE_FOLD_TABLE).translate(_TRAD_TO_SIMP_TABLE)
+    decomposed = unicodedata.normalize('NFKD', nfkc)
+    return ''.join(ch for ch in decomposed if unicodedata.category(ch) != 'Mn')
+
+
 def _normalize_match_text(value: str | None) -> str:
     if not value:
         return ''
-    return unicodedata.normalize('NFKC', value).casefold().strip()
+    return ' '.join(_strip_invisible_and_diacritics(value).casefold().split()).strip()
 
 
 def _fold_separators(value: str) -> str:
-    return ' '.join(_SEPARATOR_FOLD_RE.sub(' ', value).split())
+    unwrapped = _PAREN_CHARS_RE.sub(' ', value)
+    return ' '.join(_SEPARATOR_FOLD_RE.sub(' ', unwrapped).split())
+
+
+def _match_forms(value: str | None) -> tuple[str, ...]:
+    base = _normalize_match_text(value)
+    if not base:
+        return ()
+    forms: list[str] = [base]
+    unwrapped = ' '.join(_PAREN_CHARS_RE.sub('', base).split()).strip()
+    if unwrapped and unwrapped not in forms:
+        forms.append(unwrapped)
+    folded = _fold_separators(base)
+    if folded and folded not in forms:
+        forms.append(folded)
+    no_apos = folded.replace("'", '')
+    if no_apos and no_apos not in forms:
+        forms.append(no_apos)
+    compact = no_apos.replace(' ', '')
+    if compact and compact not in forms:
+        forms.append(compact)
+    return tuple(forms)
 
 
 def _decode_to_fixed_point(value: str) -> str:
@@ -308,20 +484,22 @@ def match_official_only(
 ) -> OfficialVenueRule | None:
     """Return the matching OfficialVenueRule if the target must stay strictly official-only."""
     vid = _normalize_match_text(venue_id)
-    vname = _normalize_match_text(venue_name)
-    folded_vname = _fold_separators(vname)
+    vname_forms = _match_forms(venue_name)
     parsed_host = ''
+    parsed_path = ''
     decoded_target = ''
-    folded_target = ''
+    target_forms: tuple[str, ...] = ()
     if destination_url:
         try:
             parsed = urlparse(destination_url)
             parsed_host = (parsed.hostname or '').casefold()
+            parsed_path = _decode_to_fixed_point(parsed.path or '').casefold()
         except ValueError as exc:
             raise UnsafeDestinationError('malformed destination URL') from exc
         raw_target = f'{parsed.path} {parsed.query} {parsed.fragment}'
-        decoded_target = _normalize_match_text(_decode_to_fixed_point(raw_target))
-        folded_target = _fold_separators(decoded_target)
+        decoded_raw = _decode_to_fixed_point(raw_target)
+        decoded_target = _normalize_match_text(decoded_raw)
+        target_forms = _match_forms(decoded_raw)
 
     for rule in OFFICIAL_ONLY_RULES:
         if vid and vid == rule.venue_id:
@@ -331,17 +509,33 @@ def match_official_only(
                 return rule
             if decoded_target and _host_matches_text(decoded_target, official_host):
                 return rule
+        for pref_host, pref_path in rule.official_url_prefixes:
+            if parsed_host == pref_host and parsed_path.startswith(pref_path):
+                return rule
+            if decoded_target and pref_host in decoded_target and pref_path in decoded_target:
+                return rule
+        for exact_kw in rule.exact_keywords:
+            norm_exact = _normalize_match_text(exact_kw)
+            if vname_forms and norm_exact in vname_forms:
+                return rule
         for kw in rule.keywords:
             norm_kw = _normalize_match_text(kw)
             folded_kw = _fold_separators(norm_kw)
-            if vname and (norm_kw in vname or (folded_kw and folded_kw in folded_vname)):
-                return rule
-            if decoded_target and (
-                norm_kw in decoded_target
-                or norm_kw.replace(' ', '-') in decoded_target
-                or (folded_kw and folded_kw in folded_target)
-            ):
-                return rule
+            no_apos_kw = folded_kw.replace("'", '')
+            compact_kw = no_apos_kw.replace(' ', '')
+            kw_variants = tuple(dict.fromkeys(v for v in (norm_kw, folded_kw, no_apos_kw) if v))
+            if vname_forms:
+                for cand in vname_forms:
+                    if any(kv in cand for kv in kw_variants):
+                        return rule
+                    if compact_kw and len(compact_kw) >= 4 and compact_kw in cand:
+                        return rule
+            if target_forms:
+                for cand in target_forms:
+                    if any(kv in cand or kv.replace(' ', '-') in cand for kv in kw_variants):
+                        return rule
+                    if compact_kw and len(compact_kw) >= 4 and compact_kw in cand:
+                        return rule
     return None
 
 
@@ -447,11 +641,12 @@ def build_affiliate_link(
     affiliate_id = (source_env.get(spec.env_var) or '').strip()
     switch_allows = active_switches.new_sales_allowed(spec.supplier_key, product_type, is_affiliate=True)
 
-    # Strip any caller-injected affiliate parameters when degrading to plain public URL.
+    # Strip any caller-injected affiliate parameters (case-insensitively) when degrading or tagging.
     parsed = urlparse(base_url)
+    reserved_params = {spec.id_param.casefold(), spec.sub_id_param.casefold()}
     clean_query = [
         (k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=False)
-        if k not in (spec.id_param, spec.sub_id_param)
+        if k.casefold() not in reserved_params
     ]
 
     if not switch_allows or not affiliate_id:

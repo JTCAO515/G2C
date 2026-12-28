@@ -95,17 +95,46 @@ def _all_esim_switches_on(**extra: str) -> dict[str, str]:
 
 
 def _fake_stripe_client(env: dict[str, str]) -> StripeCheckoutClient:
+    from urllib.parse import parse_qs
+
+    refund_seq = {'n': 0}
+    intents: dict[str, dict[str, object]] = {}
+
     def handler(request: httpx.Request) -> httpx.Response:
-        assert request.url.path == '/v1/payment_intents'
+        if request.method == 'GET' and request.url.path.startswith('/v1/payment_intents/'):
+            pi_id = request.url.path.rsplit('/', 1)[-1]
+            stored = intents.get(pi_id)
+            if stored is None:
+                return httpx.Response(404, json={'error': {'message': 'not found'}})
+            return httpx.Response(200, json=stored)
         assert request.headers['content-type'] == 'application/x-www-form-urlencoded'
-        return httpx.Response(
-            200,
-            json={
+        form = {k: v[0] for k, v in parse_qs(request.content.decode('utf-8')).items()}
+        if request.url.path == '/v1/payment_intents':
+            pi_obj = {
                 'id': 'pi_synth_001',
                 'client_secret': 'pi_synth_001_secret_synth',
                 'status': 'requires_payment_method',
-            },
-        )
+                'amount': int(form['amount']),
+                'currency': form['currency'],
+                'metadata': {'order_id': form.get('metadata[order_id]', '')},
+                'statement_descriptor_suffix': form.get('statement_descriptor_suffix', 'G2C HK'),
+            }
+            intents['pi_synth_001'] = pi_obj
+            return httpx.Response(200, json=pi_obj)
+        if request.url.path == '/v1/refunds':
+            assert request.headers.get('Idempotency-Key')
+            refund_seq['n'] += 1
+            return httpx.Response(
+                200,
+                json={
+                    'id': f're_synth_{refund_seq["n"]:03d}',
+                    'payment_intent': form.get('payment_intent', 'pi_synth_001'),
+                    'amount': int(form['amount']),
+                    'currency': 'usd',
+                    'status': 'succeeded',
+                },
+            )
+        raise AssertionError(f'unexpected Stripe path: {request.url.path}')
 
     return StripeCheckoutClient(env=env, http_client=httpx.Client(transport=httpx.MockTransport(handler)))
 
@@ -1177,6 +1206,15 @@ class Review3638RegressionTests(unittest.TestCase):
                         status='refunded',
                         refunded_amount_minor=500,
                         currency='USD',
+                        credit_type='cash',
+                    )
+                if self.refund_behavior == 'partial_500_credit_only':
+                    return EsimRefundResult(
+                        supplier_id=self.supplier_id,
+                        supplier_order_id=supplier_order_id,
+                        status='refunded',
+                        refunded_amount_minor=500,
+                        currency='USD',
                         credit_type='non_withdrawable_credit',
                     )
                 return EsimRefundResult(
@@ -1258,14 +1296,27 @@ class Review3638RegressionTests(unittest.TestCase):
                 self.assertEqual(a_t.refund_calls, 1)
                 self.assertEqual(len(l_t.list_order_commissions(o_t)), 1)
 
-        # P2-1: cancelled with 0 keeps refunded_amount_minor=0 (no commission reversal); refunded with 0 stays REFUNDING (202).
+        # C04: CONFIRMED order with supplier cancelled+amount=0 MUST NOT falsely mark REFUNDED without
+        # explicit customer amount & real payment-rail receipt (stays 202 REFUNDING); refunded with 0 stays 202 too.
         c_cz, h_cz, o_cz, a_cz, _, l_cz = _create_confirmed('req-czero')
         a_cz.refund_behavior = 'cancelled_zero'
         r_cz = c_cz.post(f'/v1/commerce/orders/{o_cz}/refund', headers=h_cz)
-        self.assertEqual(r_cz.status_code, 200)
-        self.assertEqual(r_cz.json()['entitlement_payload']['refunded_amount_minor'], 0)
+        self.assertEqual(r_cz.status_code, 202)
+        self.assertEqual(r_cz.json()['fulfillment_status'], 'REFUNDING')
+        self.assertEqual(r_cz.json()['entitlement_payload']['supplier_refunded_amount_minor'], 0)
         self.assertEqual(r_cz.json()['entitlement_payload']['supplier_refund_status'], 'cancelled')
+        self.assertTrue(r_cz.json()['payment_rail_refund_required'])
         self.assertEqual(len(l_cz.list_order_commissions(o_cz)), 1)
+
+        # C04: Supplier partial non_withdrawable_credit MUST NOT mark traveler PARTIALLY_REFUNDED!
+        c_nc, h_nc, o_nc, a_nc, _, l_nc = _create_confirmed('req-nonwithdrawable-partial')
+        a_nc.refund_behavior = 'partial_500_credit_only'
+        r_nc = c_nc.post(f'/v1/commerce/orders/{o_nc}/refund', headers=h_nc)
+        self.assertEqual(r_nc.status_code, 202)
+        self.assertEqual(r_nc.json()['fulfillment_status'], 'REFUNDING')
+        self.assertEqual(r_nc.json()['entitlement_payload']['supplier_non_withdrawable_credit_minor'], 500)
+        self.assertTrue(r_nc.json()['payment_rail_refund_required'])
+        self.assertEqual(len(l_nc.list_order_commissions(o_nc)), 1)
 
         c_rz, h_rz, o_rz, a_rz, _, l_rz = _create_confirmed('req-rzero')
         a_rz.refund_behavior = 'refunded_zero'
@@ -1274,17 +1325,20 @@ class Review3638RegressionTests(unittest.TestCase):
         self.assertEqual(r_rz.json()['fulfillment_status'], 'REFUNDING')
         self.assertEqual(len(l_rz.list_order_commissions(o_rz)), 1)
 
-        # P2-3: partial refund followed by full refund calls supplier again and reverses exact remaining commission.
+        # P2-3 / P1-4: verified cash partial refund (with real Stripe receipt) stamps supplier_refund_confirmed=True
+        # so the subsequent remainder refund succeeds WITHOUT re-calling non-reentrant upstream cancel_or_refund!
         c_pf, h_pf, o_pf, a_pf, _, l_pf = _create_confirmed('req-part-full')
         a_pf.refund_behavior = 'partial_500'
         rp1 = c_pf.post(f'/v1/commerce/orders/{o_pf}/refund', headers=h_pf)
         self.assertEqual(rp1.status_code, 200)
         self.assertEqual(rp1.json()['fulfillment_status'], 'PARTIALLY_REFUNDED')
-        a_pf.refund_behavior = 'full'
+        self.assertTrue(rp1.json()['entitlement_payload']['payment_rail_refund_verified'])
+        self.assertTrue(rp1.json()['entitlement_payload']['supplier_refund_confirmed'])
+        a_pf.refund_behavior = 'rejected'  # non-reentrant supplier would reject a 2nd cancel call!
         rp2 = c_pf.post(f'/v1/commerce/orders/{o_pf}/refund', headers=h_pf)
         self.assertEqual(rp2.status_code, 200)
         self.assertEqual(rp2.json()['fulfillment_status'], 'REFUNDED')
-        self.assertEqual(a_pf.refund_calls, 2)
+        self.assertEqual(a_pf.refund_calls, 1)
         rows = l_pf.list_order_commissions(o_pf)
         self.assertEqual(len(rows), 3)
         self.assertEqual(sum(r.confirmed_commission_minor or 0 for r in rows), 0)

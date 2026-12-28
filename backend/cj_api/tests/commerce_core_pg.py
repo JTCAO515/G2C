@@ -11,6 +11,7 @@ cj_local_cleanup. Verifies:
 from datetime import datetime, timezone
 from decimal import Decimal
 from hashlib import sha256
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -38,8 +39,16 @@ from cj_api.commerce.orders.state_machine import (  # noqa: E402
     OrderStatus,
     PaymentNotConfirmationError,
 )
+from cj_api.commerce.receipts.expense_export import (  # noqa: E402
+    PostgresExpenseReceiptRepository,
+    generate_expense_receipt,
+)
+from cj_api.commerce.suppliers.experiences.creatrip_deposit import (  # noqa: E402
+    PostgresExperienceDepositRepository,
+    issue_experience_deposit,
+)
 from cj_cleanup.coordinator import Coordinator  # noqa: E402
-from cj_cleanup.core import digest, encode  # noqa: E402
+from cj_cleanup.core import Denied, digest, encode  # noqa: E402
 from cj_cleanup.hooks_v1_1 import Selection  # noqa: E402
 from cj_cleanup.registry import freeze  # noqa: E402
 from cj_cleanup.store import Store as CleanupStore  # noqa: E402
@@ -284,7 +293,45 @@ def run_against_config(config):
         conn.commit()
     print('PASS append-only trigger, CHECK constraints, adjustment_ref trigger and settlement batch')
 
-    # 5. Account erasure hook (cj_local_cleanup): de-links user PII, keeps anonymous financial rows.
+    # 5. Account erasure hook (cj_local_cleanup): requires retirement fence, de-links orders +
+    # experience_deposits + expense_receipts while keeping anonymous statutory financial rows.
+    with runtime() as conn:
+        conn.execute("SELECT set_config('cj.message_scope', %s, false)", (ALICE,))
+        dep_order, _ = PostgresOrderRepository(conn).create_order(
+            CreateOrderCommand(
+                client_request_id='pg-req-alice-deposit-1',
+                user_id=ALICE,
+                subject='alice-sub',
+                legal_entity='CN_GZ',
+                mode='L4',
+                mor_entity='G2C_CN_GZ',
+                supplier_id='creatrip_deposit',
+                product_type='voucher',
+                gross_amount_minor=50000,
+                currency='CNY',
+                disclosure_snapshot={'actual_seller': 'Pilot Tailor'},
+                entitlement_payload={'experience_type': 'tailor_24h'},
+            ),
+            now=NOW,
+        )
+        issued_dep = issue_experience_deposit(
+            order_id=dep_order.order_id,
+            user_id=ALICE,
+            experience_type='tailor_24h',
+            merchant_id='mch_tailor_gz',
+            city='Guangzhou',
+            total_amount_minor=50000,
+            deposit_amount_minor=5000,
+            currency='CNY',
+            reservation_slot_at=NOW,
+            voucher_code='112233',
+            now=NOW,
+        )
+        PostgresExperienceDepositRepository(conn).save(issued_dep.record)
+        receipt = generate_expense_receipt(order, export_format='json', now=NOW)
+        PostgresExpenseReceiptRepository(conn).save(receipt.metadata_record())
+        conn.commit()
+
     subject_digest = digest(b'commerce-alice-erasure')
     store = CleanupStore(cleanup_conn, subject_digest, lambda stage: None)
     target = 'business/commerce-orders'
@@ -295,8 +342,61 @@ def run_against_config(config):
     host.create('op-commerce-erase-1', digest(b'synthetic confirmation'), 'account',
                 {target: {'domain_scope': ALICE, 'selection': {'kind': 'account'}}})
     req = host.request('op-commerce-erase-1', target, ALICE, Selection('account'))
-    assert host.advance(req)['status'] == 'complete', host.query('op-commerce-erase-1')
-    assert host.reconcile(req)['status'] == 'complete'
+    # Without cj_account_fence row, CommerceOrdersHook MUST fail closed (Denied)!
+    try:
+        host.advance(req)
+    except Denied:
+        pass
+    else:
+        raise AssertionError('expected Denied when cj_account_fence row is absent')
+
+    # Stamp cj_cleanup_request + cj_account_fence bound to BOB -> attempting to de-link ALICE MUST fail closed!
+    plan_alice = {target: {'domain_scope': ALICE, 'selection': {'kind': 'account'}}}
+    wrong_subject_digest = digest(b'commerce-bob-erasure')
+    store_wrong = CleanupStore(cleanup_conn, wrong_subject_digest, lambda stage: None)
+    host_wrong = Coordinator(store_wrong, lambda: frozen, {target: CommerceOrdersHook(store_wrong, ALICE)})
+    host_wrong.create('op-commerce-erase-wrong-scope', digest(b'synthetic confirmation wrong'), 'account', plan_alice)
+    bob_digest = digest(BOB.encode('utf-8'))
+    with store_wrong.transaction('op-commerce-erase-wrong-scope') as cur:
+        cur.execute(
+            "INSERT INTO cj_cleanup_request(subject_digest,operation_id,action_id,input_digest,registry_bytes,"
+            "inventory,plan_bytes,plan_digest,binding_id,phase) VALUES(%s,%s,%s,%s,%s,%s::jsonb,%s,%s,"
+            "'fixture-binding','confirmed')",
+            (wrong_subject_digest, 'op-commerce-erase-wrong-scope', 'op-commerce-erase-wrong-scope-action',
+             digest(b'proof-wrong'), reg, json.dumps([target]), encode(plan_alice), digest(encode(plan_alice))),
+        )
+        cur.execute(
+            'INSERT INTO public.cj_account_fence (subject_digest, owner_digest, operation_id, namespace_digests) '
+            'VALUES (%s, %s, %s, %s::jsonb)',
+            (wrong_subject_digest, bob_digest, 'op-commerce-erase-wrong-scope', json.dumps([bob_digest])),
+        )
+    req_wrong = host_wrong.request('op-commerce-erase-wrong-scope', target, ALICE, Selection('account'))
+    try:
+        host_wrong.advance(req_wrong)
+    except Denied:
+        pass
+    else:
+        raise AssertionError('expected Denied when cj_account_fence owner_digest does not match scope')
+
+    # Stamp cj_cleanup_request + cj_account_fence bound to ALICE, then advance cleanly.
+    host.create('op-commerce-erase-2', digest(b'synthetic confirmation 2'), 'account', plan_alice)
+    alice_digest = digest(ALICE.encode('utf-8'))
+    with store.transaction('op-commerce-erase-2') as cur:
+        cur.execute(
+            "INSERT INTO cj_cleanup_request(subject_digest,operation_id,action_id,input_digest,registry_bytes,"
+            "inventory,plan_bytes,plan_digest,binding_id,phase) VALUES(%s,%s,%s,%s,%s,%s::jsonb,%s,%s,"
+            "'fixture-binding','confirmed')",
+            (subject_digest, 'op-commerce-erase-2', 'op-commerce-erase-2-action',
+             digest(b'proof-2'), reg, json.dumps([target]), encode(plan_alice), digest(encode(plan_alice))),
+        )
+        cur.execute(
+            'INSERT INTO public.cj_account_fence (subject_digest, owner_digest, operation_id, namespace_digests) '
+            'VALUES (%s, %s, %s, %s::jsonb)',
+            (subject_digest, alice_digest, 'op-commerce-erase-2', json.dumps([alice_digest])),
+        )
+    req2 = host.request('op-commerce-erase-2', target, ALICE, Selection('account'))
+    assert host.advance(req2)['status'] == 'complete', host.query('op-commerce-erase-2')
+    assert host.reconcile(req2)['status'] == 'complete'
 
     with owner() as conn:
         row = conn.execute(
@@ -306,8 +406,20 @@ def run_against_config(config):
         ).fetchone()
         assert row[0] is None and row[1] is None and row[2] is None and row[3] == {}
         assert row[4] is not None and row[5] == 1990 and row[6] == 'PAID'
+        dep_row = conn.execute(
+            'SELECT user_id, reservation_slot_at, erased_at, deposit_amount_minor '
+            'FROM public.cj_commerce_experience_deposits WHERE order_id = %s',
+            (dep_order.order_id,),
+        ).fetchone()
+        assert dep_row[0] is None and dep_row[1] is None and dep_row[2] is not None and dep_row[3] == 5000
+        rcpt_row = conn.execute(
+            'SELECT account_id, redacted_summary, erased_at, gross_amount_minor '
+            'FROM public.cj_commerce_expense_receipts WHERE receipt_id = %s',
+            (receipt.receipt_id,),
+        ).fetchone()
+        assert rcpt_row[0] is None and rcpt_row[1] == {} and rcpt_row[2] is not None and rcpt_row[3] == 1990
         assert conn.execute('SELECT count(*) FROM public.cj_commerce_commission_ledger').fetchone()[0] == 4
-        # Erased order cannot be re-linked.
+        # Erased order/deposit/receipt cannot be re-linked.
         expect_pg_error(
             lambda: conn.execute(
                 'UPDATE public.cj_commerce_orders SET user_id = %s WHERE order_id = %s',
@@ -316,18 +428,42 @@ def run_against_config(config):
             '42501',
         )
         conn.rollback()
-    print('PASS account erasure de-link preserves anonymous statutory ledger and forbids re-link')
+        expect_pg_error(
+            lambda: conn.execute(
+                'UPDATE public.cj_commerce_experience_deposits SET user_id = %s WHERE order_id = %s',
+                (ALICE, dep_order.order_id),
+            ),
+            '42501',
+        )
+        conn.rollback()
+        expect_pg_error(
+            lambda: conn.execute(
+                'UPDATE public.cj_commerce_expense_receipts SET account_id = %s WHERE receipt_id = %s',
+                (ALICE, receipt.receipt_id),
+            ),
+            '42501',
+        )
+        conn.rollback()
+    print('PASS account erasure de-link preserves anonymous statutory ledger across orders/deposits/receipts and forbids re-link')
 
-    # 6. Down migration refuses while data exists.
+    # 6. Down migration refuses while data exists (0079 refuses first, then 0078 refuses once 0079 rows cleared).
     with owner() as conn:
         conn.autocommit = True
         try:
             migrate.down(conn, migrations, 77)
         except psycopg.Error as exc:
+            assert 'commerce_p2_foundation down refused' in str(exc), str(exc)
+        else:
+            raise AssertionError('0079 down should refuse while deposit/receipt data exists')
+        conn.execute('DELETE FROM public.cj_commerce_experience_deposits')
+        conn.execute('DELETE FROM public.cj_commerce_expense_receipts')
+        try:
+            migrate.down(conn, migrations, 77)
+        except psycopg.Error as exc:
             assert 'commerce_core down refused' in str(exc), str(exc)
         else:
-            raise AssertionError('down should refuse while commerce data exists')
-    print('PASS down refused while commerce records exist')
+            raise AssertionError('0078 down should refuse while commerce order data exists')
+    print('PASS down refused while commerce records exist (0079 and 0078)')
 
 
 def main():

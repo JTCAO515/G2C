@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 import json
 import re
 import secrets
+import threading
 from typing import Any, Mapping, Protocol
 
 from ..registry import FulfillmentMode, LegalEntity, ProductType
@@ -146,6 +147,14 @@ class OrderRepository(Protocol):
     def create_order(self, cmd: CreateOrderCommand, *, now: datetime | None = None) -> tuple[CommerceOrder, bool]: ...
     def get_order(self, order_id: str) -> CommerceOrder | None: ...
     def get_by_client_request_id(self, client_request_id: str) -> CommerceOrder | None: ...
+    def get_by_payment_intent_id(self, payment_intent_id: str) -> CommerceOrder | None: ...
+    def update_entitlement_payload(
+        self,
+        order_id: str,
+        entitlement_payload: Mapping[str, Any],
+        *,
+        now: datetime | None = None,
+    ) -> CommerceOrder: ...
     def transition_order(
         self,
         order_id: str,
@@ -168,53 +177,88 @@ class OrderRepository(Protocol):
 
 
 class InMemoryOrderRepository:
-    """Thread-unsafe deterministic store for unit tests and offline flows."""
+    """Thread-safe deterministic store for unit tests and offline flows."""
 
     def __init__(self) -> None:
+        self._lock = threading.RLock()
         self._by_id: dict[str, CommerceOrder] = {}
         self._by_req_id: dict[str, str] = {}
 
     def create_order(self, cmd: CreateOrderCommand, *, now: datetime | None = None) -> tuple[CommerceOrder, bool]:
         _validate_create(cmd)
-        existing_id = self._by_req_id.get(cmd.client_request_id)
-        if existing_id is not None:
-            existing = self._by_id[existing_id]
-            _assert_idempotent_match(existing, cmd)
-            return existing, False
-        stamp = _utc_now() if now is None else now
-        order = CommerceOrder(
-            order_id=_new_order_id(),
-            client_request_id=cmd.client_request_id,
-            user_id=cmd.user_id,
-            subject=cmd.subject,
-            legal_entity=cmd.legal_entity,
-            mode=cmd.mode,
-            mor_entity=cmd.mor_entity,
-            supplier_id=cmd.supplier_id,
-            supplier_order_id=None,
-            product_type=cmd.product_type,
-            gross_amount_minor=cmd.gross_amount_minor,
-            currency=cmd.currency,
-            payment_status=PaymentStatus.UNPAID,
-            fulfillment_status=OrderStatus.QUOTED,
-            refund_status=RefundStatus.NONE,
-            entitlement_payload=dict(cmd.entitlement_payload or {}),
-            disclosure_snapshot=dict(cmd.disclosure_snapshot),
-            trip_id=cmd.trip_id,
-            erased_at=None,
-            created_at=stamp,
-            updated_at=stamp,
-        )
-        self._by_id[order.order_id] = order
-        self._by_req_id[order.client_request_id] = order.order_id
-        return order, True
+        with self._lock:
+            existing_id = self._by_req_id.get(cmd.client_request_id)
+            if existing_id is not None:
+                existing = self._by_id[existing_id]
+                _assert_idempotent_match(existing, cmd)
+                return existing, False
+            stamp = _utc_now() if now is None else now
+            order = CommerceOrder(
+                order_id=_new_order_id(),
+                client_request_id=cmd.client_request_id,
+                user_id=cmd.user_id,
+                subject=cmd.subject,
+                legal_entity=cmd.legal_entity,
+                mode=cmd.mode,
+                mor_entity=cmd.mor_entity,
+                supplier_id=cmd.supplier_id,
+                supplier_order_id=None,
+                product_type=cmd.product_type,
+                gross_amount_minor=cmd.gross_amount_minor,
+                currency=cmd.currency,
+                payment_status=PaymentStatus.UNPAID,
+                fulfillment_status=OrderStatus.QUOTED,
+                refund_status=RefundStatus.NONE,
+                entitlement_payload=dict(cmd.entitlement_payload or {}),
+                disclosure_snapshot=dict(cmd.disclosure_snapshot),
+                trip_id=cmd.trip_id,
+                erased_at=None,
+                created_at=stamp,
+                updated_at=stamp,
+            )
+            self._by_id[order.order_id] = order
+            self._by_req_id[order.client_request_id] = order.order_id
+            return order, True
 
     def get_order(self, order_id: str) -> CommerceOrder | None:
-        return self._by_id.get(order_id)
+        with self._lock:
+            return self._by_id.get(order_id)
 
     def get_by_client_request_id(self, client_request_id: str) -> CommerceOrder | None:
-        order_id = self._by_req_id.get(client_request_id)
-        return None if order_id is None else self._by_id.get(order_id)
+        with self._lock:
+            order_id = self._by_req_id.get(client_request_id)
+            return None if order_id is None else self._by_id.get(order_id)
+
+    def get_by_payment_intent_id(self, payment_intent_id: str) -> CommerceOrder | None:
+        clean_pi = (payment_intent_id or '').strip()
+        if not clean_pi:
+            return None
+        with self._lock:
+            for order in self._by_id.values():
+                if str(order.entitlement_payload.get('payment_intent_id') or '').strip() == clean_pi:
+                    return order
+        return None
+
+    def update_entitlement_payload(
+        self,
+        order_id: str,
+        entitlement_payload: Mapping[str, Any],
+        *,
+        now: datetime | None = None,
+    ) -> CommerceOrder:
+        assert_no_sensitive_data(entitlement_payload, context='order.entitlement_payload')
+        with self._lock:
+            order = self._by_id.get(order_id)
+            if order is None:
+                raise OrderNotFoundError(order_id)
+            stamp = _utc_now() if now is None else now
+            updated = replace(
+                order,
+                entitlement_payload=dict(entitlement_payload),
+                updated_at=stamp,
+            )
+            self._by_id[order_id] = updated
+            return updated
 
     def transition_order(
         self,
@@ -225,36 +269,38 @@ class InMemoryOrderRepository:
         entitlement_payload: Mapping[str, Any] | None = None,
         now: datetime | None = None,
     ) -> CommerceOrder:
-        order = self._by_id.get(order_id)
-        if order is None:
-            raise OrderNotFoundError(order_id)
-        dst = validate_transition(order.fulfillment_status, target, payment_status=order.payment_status)
         if supplier_order_id is not None:
             assert_no_sensitive_data(supplier_order_id, context='order.supplier_order_id')
         if entitlement_payload is not None:
             assert_no_sensitive_data(entitlement_payload, context='order.entitlement_payload')
-        next_payment, next_refund = derive_payment_and_refund(dst, order.payment_status, order.refund_status)
-        stamp = _utc_now() if now is None else now
-        updated = replace(
-            order,
-            fulfillment_status=dst,
-            payment_status=next_payment,
-            refund_status=next_refund,
-            supplier_order_id=order.supplier_order_id if supplier_order_id is None else supplier_order_id,
-            entitlement_payload=(
-                order.entitlement_payload if entitlement_payload is None else dict(entitlement_payload)
-            ),
-            updated_at=stamp,
-        )
-        self._by_id[order_id] = updated
-        return updated
+        with self._lock:
+            order = self._by_id.get(order_id)
+            if order is None:
+                raise OrderNotFoundError(order_id)
+            dst = validate_transition(order.fulfillment_status, target, payment_status=order.payment_status)
+            next_payment, next_refund = derive_payment_and_refund(dst, order.payment_status, order.refund_status)
+            stamp = _utc_now() if now is None else now
+            updated = replace(
+                order,
+                fulfillment_status=dst,
+                payment_status=next_payment,
+                refund_status=next_refund,
+                supplier_order_id=order.supplier_order_id if supplier_order_id is None else supplier_order_id,
+                entitlement_payload=(
+                    order.entitlement_payload if entitlement_payload is None else dict(entitlement_payload)
+                ),
+                updated_at=stamp,
+            )
+            self._by_id[order_id] = updated
+            return updated
 
     def attempt_booking(self, order_id: str, *, now: datetime | None = None) -> CommerceOrder:
-        order = self._by_id.get(order_id)
-        if order is None:
-            raise OrderNotFoundError(order_id)
-        ensure_can_submit_booking(order.fulfillment_status)
-        return self.transition_order(order_id, OrderStatus.BOOKING, now=now)
+        with self._lock:
+            order = self._by_id.get(order_id)
+            if order is None:
+                raise OrderNotFoundError(order_id)
+            ensure_can_submit_booking(order.fulfillment_status)
+            return self.transition_order(order_id, OrderStatus.BOOKING, now=now)
 
     def reconcile_unknown_order(
         self,
@@ -265,19 +311,37 @@ class InMemoryOrderRepository:
         entitlement_payload: Mapping[str, Any] | None = None,
         now: datetime | None = None,
     ) -> CommerceOrder:
-        order = self._by_id.get(order_id)
-        if order is None:
-            raise OrderNotFoundError(order_id)
-        target = reconcile_unknown(order.fulfillment_status, verdict)
-        if target is OrderStatus.UNKNOWN:
-            return order
-        return self.transition_order(
-            order_id,
-            target,
-            supplier_order_id=supplier_order_id,
-            entitlement_payload=entitlement_payload,
-            now=now,
-        )
+        with self._lock:
+            order = self._by_id.get(order_id)
+            if order is None:
+                raise OrderNotFoundError(order_id)
+            target = reconcile_unknown(order.fulfillment_status, verdict)
+            if target is OrderStatus.UNKNOWN:
+                clean_sid = supplier_order_id.strip() if isinstance(supplier_order_id, str) and supplier_order_id.strip() else None
+                if (clean_sid and order.supplier_order_id is None) or entitlement_payload is not None:
+                    if clean_sid is not None:
+                        assert_no_sensitive_data(clean_sid, context='order.supplier_order_id')
+                    if entitlement_payload is not None:
+                        assert_no_sensitive_data(entitlement_payload, context='order.entitlement_payload')
+                    stamp = _utc_now() if now is None else now
+                    updated = replace(
+                        order,
+                        supplier_order_id=clean_sid if (clean_sid and order.supplier_order_id is None) else order.supplier_order_id,
+                        entitlement_payload=(
+                            order.entitlement_payload if entitlement_payload is None else dict(entitlement_payload)
+                        ),
+                        updated_at=stamp,
+                    )
+                    self._by_id[order_id] = updated
+                    return updated
+                return order
+            return self.transition_order(
+                order_id,
+                target,
+                supplier_order_id=supplier_order_id,
+                entitlement_payload=entitlement_payload,
+                now=now,
+            )
 
 
 _ORDER_COLUMNS = (
@@ -387,6 +451,45 @@ class PostgresOrderRepository:
             row = cur.fetchone()
         return None if row is None else _row_to_order(row)
 
+    def get_by_payment_intent_id(self, payment_intent_id: str) -> CommerceOrder | None:
+        clean_pi = (payment_intent_id or '').strip()
+        if not clean_pi:
+            return None
+        with self._conn.cursor() as cur:
+            cur.execute(
+                f"SELECT {_ORDER_COLUMNS} FROM public.cj_commerce_orders "
+                "WHERE entitlement_payload->>'payment_intent_id' = %s "
+                "ORDER BY created_at DESC LIMIT 1",
+                (clean_pi,),
+            )
+            row = cur.fetchone()
+        return None if row is None else _row_to_order(row)
+
+    def update_entitlement_payload(
+        self,
+        order_id: str,
+        entitlement_payload: Mapping[str, Any],
+        *,
+        now: datetime | None = None,
+    ) -> CommerceOrder:
+        assert_no_sensitive_data(entitlement_payload, context='order.entitlement_payload')
+        stamp = _utc_now() if now is None else now
+        with self._conn.cursor() as cur:
+            cur.execute(
+                f'SELECT {_ORDER_COLUMNS} FROM public.cj_commerce_orders WHERE order_id = %s FOR UPDATE',
+                (order_id,),
+            )
+            row = cur.fetchone()
+            if row is None:
+                raise OrderNotFoundError(order_id)
+            cur.execute(
+                'UPDATE public.cj_commerce_orders '
+                'SET entitlement_payload = %s::jsonb, updated_at = %s '
+                f'WHERE order_id = %s RETURNING {_ORDER_COLUMNS}',
+                (json.dumps(dict(entitlement_payload)), stamp, order_id),
+            )
+            return _row_to_order(cur.fetchone())
+
     def _lock_and_update(
         self,
         cur: Any,
@@ -492,6 +595,16 @@ class PostgresOrderRepository:
             order = _row_to_order(row)
             target = reconcile_unknown(order.fulfillment_status, verdict)
             if target is OrderStatus.UNKNOWN:
+                clean_sid = supplier_order_id.strip() if isinstance(supplier_order_id, str) and supplier_order_id.strip() else None
+                if (clean_sid and order.supplier_order_id is None) or entitlement_payload is not None:
+                    return self._lock_and_update(
+                        cur,
+                        order,
+                        OrderStatus.UNKNOWN,
+                        supplier_order_id=clean_sid if (clean_sid and order.supplier_order_id is None) else None,
+                        entitlement_payload=entitlement_payload,
+                        now=now,
+                    )
                 return order
             dst = validate_transition(order.fulfillment_status, target, payment_status=order.payment_status)
             return self._lock_and_update(

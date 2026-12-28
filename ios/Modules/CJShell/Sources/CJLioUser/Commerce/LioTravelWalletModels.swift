@@ -505,18 +505,29 @@ struct LioWalletReceiptRecord: Identifiable, Equatable, Sendable {
         return fields.allSatisfy { !LioWalletPIIGuard.containsForbiddenPII(in: $0) }
     }
 
-    static let zeroDecimalCurrencies: Set<String> = ["JPY", "KRW", "VND"]
+    static let zeroDecimalCurrencies: Set<String> = [
+        "BIF", "CLP", "DJF", "GNF", "JPY", "KMF", "KRW", "MGA",
+        "PYG", "RWF", "UGX", "VND", "VUV", "XAF", "XOF", "XPF",
+    ]
+    static let threeDecimalCurrencies: Set<String> = [
+        "BHD", "IQD", "JOD", "KWD", "LYD", "OMR", "TND",
+    ]
 
     static func formatMoney(minor: Int, currency: String) -> String {
-        let code = currency.uppercased()
+        let code = currency.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
         let sign = minor < 0 ? "-" : ""
         let absMinor = abs(minor)
         if zeroDecimalCurrencies.contains(code) {
             return "\(sign)\(code) \(absMinor)"
         }
+        if threeDecimalCurrencies.contains(code) {
+            let whole = absMinor / 1000
+            let mils = absMinor % 1000
+            return String(format: "%@%@ %lld.%03lld", sign, code, Int64(whole), Int64(mils))
+        }
         let whole = absMinor / 100
         let cents = absMinor % 100
-        return String(format: "%@%@ %d.%02d", sign, code, whole, cents)
+        return String(format: "%@%@ %lld.%02lld", sign, code, Int64(whole), Int64(cents))
     }
 }
 

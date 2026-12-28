@@ -75,7 +75,7 @@ def _parse_offer_row(
     elif 'price' in row and row['price'] is not None and row['price'] != '':
         if isinstance(row['price'], bool):
             raise SupplierProtocolError(f'{supplier_id} invalid price')
-        price_minor = decimal_to_minor(row['price'])
+        price_minor = decimal_to_minor(row['price'], currency=currency)
     else:
         raise SupplierProtocolError(f'{supplier_id} transfer offer missing price_minor/price')
     raw_tax = row.get('taxes_and_fees_minor', 0)

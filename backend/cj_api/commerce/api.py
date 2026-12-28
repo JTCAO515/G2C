@@ -17,6 +17,7 @@ Security & compliance invariants:
     CONFIRMED | UNKNOWN | FAILED transitions; UNKNOWN strictly forbids blind re-provisioning.
 """
 from collections import deque
+from contextlib import nullcontext
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 import os
@@ -40,6 +41,7 @@ from .orders.repository import (
     IdempotencyConflictError,
     InMemoryOrderRepository,
     OrderRepository,
+    PostgresOrderRepository,
 )
 from .orders.state_machine import (
     BlindRetryForbiddenError,
@@ -51,6 +53,7 @@ from .payments.stripe_checkout import (
     PaymentNotConfiguredError,
     PaymentPolicyError,
     StripeCheckoutClient,
+    StripeRefundError,
     WebhookSignatureError,
     assert_not_apple_iap,
     assert_stripe_entity_policy,
@@ -75,6 +78,10 @@ from .suppliers.esim.base import (
     SupplierTimeoutUnknownError,
     normalize_exit_region,
     validate_currency,
+)
+from .suppliers.experiences.creatrip_deposit import (
+    ExperienceDepositRepository,
+    PostgresExperienceDepositRepository,
 )
 from .suppliers.hotels.base import (
     HotelBookingRejectedError,
@@ -214,9 +221,65 @@ class InMemoryWebhookEventStore:
             self._processed.add(event_id)
 
 
+@dataclass(frozen=True)
+class ManualFollowupItem:
+    """Ops follow-up ticket for UNKNOWN timeout orders whose supplier_order_id could not be resolved automatically."""
+
+    ticket_id: str
+    order_id: str
+    platform_reference: str
+    supplier_id: str
+    legal_entity: LegalEntity
+    reason: str
+    queued_at: datetime
+
+
+class InMemoryManualFollowupQueue:
+    """Thread-safe idempotent manual follow-up queue for unresolved UNKNOWN timeout orders."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._items_by_order: dict[str, ManualFollowupItem] = {}
+
+    def enqueue(
+        self,
+        *,
+        order_id: str,
+        platform_reference: str,
+        supplier_id: str,
+        legal_entity: LegalEntity,
+        reason: str,
+        now: datetime,
+    ) -> ManualFollowupItem:
+        with self._lock:
+            existing = self._items_by_order.get(order_id)
+            if existing is not None:
+                return existing
+            item = ManualFollowupItem(
+                ticket_id='mf_' + secrets.token_hex(12),
+                order_id=order_id,
+                platform_reference=platform_reference,
+                supplier_id=supplier_id,
+                legal_entity=legal_entity,
+                reason=reason,
+                queued_at=now,
+            )
+            self._items_by_order[order_id] = item
+            return item
+
+    def get(self, order_id: str) -> ManualFollowupItem | None:
+        with self._lock:
+            return self._items_by_order.get(order_id)
+
+    def list_items(self) -> tuple[ManualFollowupItem, ...]:
+        with self._lock:
+            return tuple(self._items_by_order.values())
+
+
 @dataclass
 class CommerceServices:
     order_repo: OrderRepository = field(default_factory=InMemoryOrderRepository)
+    experience_deposit_repo: ExperienceDepositRepository | None = None
     ledger_service: LedgerService | None = None
     esim_adapters: Mapping[str, EsimSupplierAdapter] = field(default_factory=dict)
     hotel_adapters: Mapping[str, HotelSupplierAdapter] = field(default_factory=dict)
@@ -230,6 +293,7 @@ class CommerceServices:
     rate_limiter: SlidingWindowRateLimiter = field(default_factory=SlidingWindowRateLimiter)
     quote_store: InMemoryQuoteStore = field(default_factory=InMemoryQuoteStore)
     webhook_events: InMemoryWebhookEventStore = field(default_factory=InMemoryWebhookEventStore)
+    manual_followup_queue: InMemoryManualFollowupQueue = field(default_factory=InMemoryManualFollowupQueue)
     clock: Callable[[], datetime] = _utc_now
     webhook_clock_ts: Callable[[], int] | None = None
     sandbox_mode: bool = False
@@ -253,6 +317,7 @@ class RefundOrderRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
     reason: str | None = Field(default=None, max_length=256)
+    amount_minor: int | None = Field(default=None, ge=1)
 
 
 class AffiliateResolveRequest(BaseModel):
@@ -429,14 +494,43 @@ def _merge_status_entitlement(order: CommerceOrder, status_res: Any) -> dict[str
     return ent
 
 
+def _resolve_experience_deposit_repo(services: CommerceServices) -> ExperienceDepositRepository | None:
+    if services.experience_deposit_repo is not None:
+        return services.experience_deposit_repo
+    if isinstance(services.order_repo, PostgresOrderRepository):
+        return PostgresExperienceDepositRepository(services.order_repo._conn)
+    return None
+
+
+def _is_experience_deposit_order(order: CommerceOrder) -> bool:
+    return (
+        order.product_type == 'voucher'
+        or order.supplier_id == 'creatrip_deposit'
+        or bool(order.entitlement_payload.get('experience_type'))
+        or bool(order.entitlement_payload.get('deposit_id'))
+    )
+
+
+def _prior_total_refunded_minor(order: CommerceOrder) -> int:
+    raw = order.entitlement_payload.get('total_refunded_minor')
+    if raw is None:
+        raw = order.entitlement_payload.get('refunded_amount_minor', 0)
+    if isinstance(raw, bool) or not isinstance(raw, int) or raw < 0:
+        return 0
+    return raw
+
+
 def _reverse_order_commissions(
     ledger: LedgerService | None,
     *,
     order: CommerceOrder,
     refunded_minor: int,
     now: datetime,
+    force_full: bool = False,
 ) -> None:
-    if ledger is None or refunded_minor <= 0 or order.gross_amount_minor <= 0:
+    if ledger is None or order.gross_amount_minor <= 0:
+        return
+    if not force_full and refunded_minor <= 0:
         return
     entries = ledger.list_order_commissions(order.order_id, currency=order.currency)
     reversals_by_orig: dict[str, list[Any]] = {}
@@ -444,7 +538,7 @@ def _reverse_order_commissions(
         if row.status == 'reversed' and row.adjustment_ref:
             reversals_by_orig.setdefault(row.adjustment_ref, []).append(row)
 
-    is_full = refunded_minor >= order.gross_amount_minor
+    is_full = force_full or refunded_minor >= order.gross_amount_minor
     for entry in entries:
         if entry.status == 'reversed':
             continue
@@ -581,10 +675,11 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         caller = _require_caller(services, request)
         _enforce_rate_limit(services, 'esim_orders', caller.user_id)
 
+        normalized_channel = body.payment_channel.strip().lower()
         try:
-            assert_not_apple_iap(body.payment_channel)
+            assert_not_apple_iap(normalized_channel)
             clean_currency = validate_currency(body.currency)
-            if body.payment_channel == 'stripe':
+            if normalized_channel == 'stripe':
                 assert_stripe_entity_policy(
                     body.legal_entity,
                     product_type='esim',
@@ -597,6 +692,138 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             raise HTTPException(status_code=400, detail='device_compatibility_acknowledgement_required')
 
         # Idempotent replay for an already-created client_request_id succeeds even if sales paused later.
+        # C03: For PAYMENT_PENDING / QUOTED orders, restore the original Stripe PaymentIntent session
+        # WITHOUT creating a second PaymentIntent or double-charging.
+        def _resume_existing_payment_session(
+            target_order: CommerceOrder,
+            *,
+            offer_id_hint: str,
+            now_stamp: datetime,
+        ) -> tuple[CommerceOrder, dict[str, object] | None]:
+            if target_order.mode != 'L3' or normalized_channel != 'stripe' or services.stripe_client is None:
+                return target_order, None
+            existing_pi_id = str(target_order.entitlement_payload.get('payment_intent_id') or '').strip()
+            if target_order.fulfillment_status is OrderStatus.PAYMENT_PENDING and existing_pi_id:
+                try:
+                    pi = services.stripe_client.retrieve_payment_intent(
+                        legal_entity=target_order.legal_entity,
+                        payment_intent_id=existing_pi_id,
+                        expected_amount_minor=target_order.gross_amount_minor,
+                        expected_currency=target_order.currency,
+                        expected_order_id=target_order.order_id,
+                        payment_channel=normalized_channel,
+                    )
+                except PaymentNotConfiguredError as exc:
+                    raise HTTPException(status_code=503, detail='payment_provider_not_configured') from exc
+                except PaymentPolicyError as exc:
+                    raise HTTPException(status_code=400, detail=str(exc)) from exc
+                except (RuntimeError, ValueError) as exc:
+                    raise HTTPException(status_code=502, detail='payment_provider_unavailable') from exc
+                if pi.status in ('requires_payment_method', 'requires_confirmation', 'requires_action'):
+                    return target_order, {
+                        'payment_intent_id': pi.payment_intent_id,
+                        'client_secret': pi.client_secret,
+                        'status': pi.status,
+                        'payment_method_types': list(pi.payment_method_types),
+                        'merchant_descriptor': pi.merchant_descriptor,
+                        'resumed': True,
+                    }
+                return target_order, {
+                    'payment_intent_id': pi.payment_intent_id,
+                    'status': pi.status,
+                    'resumed': False,
+                }
+            if target_order.fulfillment_status is OrderStatus.QUOTED and not existing_pi_id:
+                # P1-2: QUOTED order with no PaymentIntent yet is a new payment initiation; enforce
+                # switches (new sales allowed) AND quote freshness (disclosure_snapshot.expires_at).
+                switches = CommerceSwitches.from_env(services.env_provider())
+                if not services.capability_registry.is_action_allowed(
+                    target_order.supplier_id,
+                    'esim',
+                    _CHANNEL_IOS_NATIVE,
+                    target_order.legal_entity,
+                    'book',
+                    switches=switches,
+                    has_existing_order=False,
+                ):
+                    raise HTTPException(
+                        status_code=503,
+                        detail=_new_sale_denial_detail(
+                            switches,
+                            category_on=switches.esim_enabled,
+                            supplier_id=target_order.supplier_id,
+                        ),
+                    )
+                raw_expires_at = target_order.disclosure_snapshot.get('expires_at')
+                if not isinstance(raw_expires_at, str) or not raw_expires_at.strip():
+                    raise HTTPException(status_code=409, detail='quote_expired')
+                try:
+                    parsed_exp = datetime.fromisoformat(raw_expires_at.strip().replace('Z', '+00:00'))
+                except ValueError as exc:
+                    raise HTTPException(status_code=409, detail='quote_expired') from exc
+                if parsed_exp.tzinfo is None:
+                    parsed_exp = parsed_exp.replace(tzinfo=timezone.utc)
+                now_utc = now_stamp.astimezone(timezone.utc) if now_stamp.tzinfo else now_stamp.replace(tzinfo=timezone.utc)
+                if now_utc > parsed_exp.astimezone(timezone.utc):
+                    raise HTTPException(status_code=409, detail='quote_expired')
+
+                try:
+                    pi = services.stripe_client.create_payment_intent(
+                        legal_entity=target_order.legal_entity,
+                        amount_minor=target_order.gross_amount_minor,
+                        currency=target_order.currency,
+                        order_id=target_order.order_id,
+                        client_request_id=target_order.client_request_id,
+                        product_type='esim',
+                        supplier_id=target_order.supplier_id,
+                        offer_id=offer_id_hint,
+                        bundle_category='connectivity',
+                        payment_channel=normalized_channel,
+                    )
+                except PaymentNotConfiguredError as exc:
+                    raise HTTPException(status_code=503, detail='payment_provider_not_configured') from exc
+                except PaymentPolicyError as exc:
+                    raise HTTPException(status_code=400, detail=str(exc)) from exc
+                except RuntimeError as exc:
+                    raise HTTPException(status_code=502, detail='payment_provider_unavailable') from exc
+
+                updated_ent = dict(target_order.entitlement_payload)
+                updated_ent['payment_intent_id'] = pi.payment_intent_id
+                if pi.status in ('requires_payment_method', 'requires_confirmation', 'requires_action'):
+                    target_order = services.order_repo.transition_order(
+                        target_order.order_id,
+                        OrderStatus.PAYMENT_PENDING,
+                        entitlement_payload=updated_ent,
+                        now=now_stamp,
+                    )
+                    return target_order, {
+                        'payment_intent_id': pi.payment_intent_id,
+                        'client_secret': pi.client_secret,
+                        'status': pi.status,
+                        'payment_method_types': list(pi.payment_method_types),
+                        'merchant_descriptor': pi.merchant_descriptor,
+                        'resumed': True,
+                    }
+                # Non-payable PI returned (e.g. stale canceled / already processing / succeeded):
+                # NEVER return client_secret or resumed=True; close stale canceled PI cleanly.
+                target_order = services.order_repo.update_entitlement_payload(
+                    target_order.order_id,
+                    updated_ent,
+                    now=now_stamp,
+                )
+                if pi.status == 'canceled':
+                    target_order = services.order_repo.transition_order(
+                        target_order.order_id,
+                        OrderStatus.FAILED,
+                        now=now_stamp,
+                    )
+                return target_order, {
+                    'payment_intent_id': pi.payment_intent_id,
+                    'status': pi.status,
+                    'resumed': False,
+                }
+            return target_order, None
+
         existing = services.order_repo.get_by_client_request_id(body.client_request_id)
         if existing is not None:
             if not caller.is_admin and existing.user_id != caller.user_id:
@@ -608,8 +835,14 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 or existing.entitlement_payload.get('offer_id') != body.offer_id
             ):
                 raise HTTPException(status_code=409, detail='client_request_id_conflict')
+            existing, resumed_pi = _resume_existing_payment_session(
+                existing,
+                offer_id_hint=body.offer_id,
+                now_stamp=services.clock(),
+            )
             payload = _serialize_order(existing)
             payload['idempotent_replay'] = True
+            payload['payment_intent'] = resumed_pi
             return JSONResponse(status_code=200, content=payload)
 
         switches = CommerceSwitches.from_env(services.env_provider())
@@ -705,7 +938,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
 
         payment_intent_info: dict[str, object] | None = None
-        if created and order.mode == 'L3' and body.payment_channel == 'stripe' and services.stripe_client is not None:
+        if created and order.mode == 'L3' and normalized_channel == 'stripe' and services.stripe_client is not None:
             try:
                 pi = services.stripe_client.create_payment_intent(
                     legal_entity=order.legal_entity,
@@ -717,7 +950,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                     supplier_id=order.supplier_id,
                     offer_id=body.offer_id,
                     bundle_category='connectivity',
-                    payment_channel=body.payment_channel,
+                    payment_channel=normalized_channel,
                 )
             except PaymentNotConfiguredError as exc:
                 raise HTTPException(status_code=503, detail='payment_provider_not_configured') from exc
@@ -741,11 +974,117 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 'payment_method_types': list(pi.payment_method_types),
                 'merchant_descriptor': pi.merchant_descriptor,
             }
+        elif not created:
+            order, payment_intent_info = _resume_existing_payment_session(
+                order,
+                offer_id_hint=body.offer_id,
+                now_stamp=now,
+            )
 
         response_body = _serialize_order(order)
         response_body['idempotent_replay'] = not created
         response_body['payment_intent'] = payment_intent_info
         return JSONResponse(status_code=201 if created else 200, content=response_body)
+
+    def _enqueue_manual_followup(
+        target_order: CommerceOrder,
+        *,
+        reason: str,
+        now_stamp: datetime,
+    ) -> tuple[CommerceOrder, ManualFollowupItem]:
+        item = services.manual_followup_queue.enqueue(
+            order_id=target_order.order_id,
+            platform_reference=target_order.client_request_id,
+            supplier_id=target_order.supplier_id,
+            legal_entity=target_order.legal_entity,
+            reason=reason,
+            now=now_stamp,
+        )
+        ent = dict(target_order.entitlement_payload)
+        ent['manual_followup_required'] = True
+        ent['manual_followup_reason'] = reason
+        ent['manual_followup_ticket_id'] = item.ticket_id
+        ent['manual_followup_platform_ref'] = target_order.client_request_id
+        ent['manual_followup_queued_at'] = now_stamp.astimezone(timezone.utc).isoformat()
+        updated_order = services.order_repo.update_entitlement_payload(target_order.order_id, ent, now=now_stamp)
+        return updated_order, item
+
+    def _reconcile_unknown_order_via_adapter(
+        target_order: CommerceOrder,
+        *,
+        now_stamp: datetime,
+        raise_on_supplier_error: bool = False,
+    ) -> tuple[CommerceOrder, EsimOrderStatusResult | None]:
+        adapter = services.esim_adapters.get(target_order.supplier_id)
+        if adapter is None:
+            if not target_order.supplier_order_id:
+                target_order, _ = _enqueue_manual_followup(
+                    target_order,
+                    reason='unknown_missing_supplier_order_id_no_adapter',
+                    now_stamp=now_stamp,
+                )
+            return target_order, None
+        status_res: EsimOrderStatusResult | None = None
+        try:
+            if target_order.supplier_order_id:
+                status_res = adapter.get_order_status(target_order.supplier_order_id)
+            else:
+                # C03: Missing supplier_order_id -> reverse-lookup by platform business reference.
+                status_res = adapter.lookup_order_by_client_reference(
+                    order_id=target_order.order_id,
+                    idempotency_key=target_order.client_request_id,
+                )
+        except EsimSupplierError as exc:
+            if not target_order.supplier_order_id:
+                target_order, _ = _enqueue_manual_followup(
+                    target_order,
+                    reason='unknown_client_ref_lookup_failed',
+                    now_stamp=now_stamp,
+                )
+            if raise_on_supplier_error:
+                raise HTTPException(status_code=502, detail='supplier_reconcile_failed') from exc
+            return target_order, None
+
+        if status_res is None:
+            # Supplier API does not support reverse-lookup by platform reference -> manual ops queue.
+            target_order, _ = _enqueue_manual_followup(
+                target_order,
+                reason='unknown_missing_supplier_order_id_manual_lookup_required',
+                now_stamp=now_stamp,
+            )
+            return target_order, None
+
+        if status_res.verdict == 'still_unknown':
+            resolved_sid = status_res.supplier_order_id.strip() if status_res.supplier_order_id else ''
+            if not target_order.supplier_order_id and resolved_sid:
+                # P2-5: Persist discovered supplier_order_id immediately so subsequent reconciles query directly.
+                target_order = services.order_repo.reconcile_unknown_order(
+                    target_order.order_id,
+                    'still_unknown',
+                    supplier_order_id=resolved_sid,
+                    now=now_stamp,
+                )
+            elif not target_order.supplier_order_id and not resolved_sid:
+                target_order, _ = _enqueue_manual_followup(
+                    target_order,
+                    reason='unknown_client_ref_still_unknown',
+                    now_stamp=now_stamp,
+                )
+            return target_order, status_res
+
+        ent = _merge_status_entitlement(target_order, status_res)
+        if ent.get('manual_followup_required'):
+            ent['manual_followup_required'] = False
+            ent['manual_followup_resolved_at'] = now_stamp.astimezone(timezone.utc).isoformat()
+        resolved_sid = status_res.supplier_order_id.strip() if status_res.supplier_order_id else None
+        reconciled = services.order_repo.reconcile_unknown_order(
+            target_order.order_id,
+            status_res.verdict,
+            supplier_order_id=resolved_sid or target_order.supplier_order_id,
+            entitlement_payload=ent,
+            now=now_stamp,
+        )
+        return reconciled, status_res
 
     @app.get('/v1/commerce/orders/{order_id}')
     def get_order(
@@ -771,22 +1110,12 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         ):
             raise HTTPException(status_code=403, detail='order_status_not_supported')
 
-        if reconcile and order.fulfillment_status is OrderStatus.UNKNOWN and order.supplier_order_id:
-            adapter = services.esim_adapters.get(order.supplier_id)
-            if adapter is not None:
-                try:
-                    status_res = adapter.get_order_status(order.supplier_order_id)
-                except EsimSupplierError:
-                    status_res = None
-                if status_res is not None:
-                    ent = _merge_status_entitlement(order, status_res)
-                    order = services.order_repo.reconcile_unknown_order(
-                        order.order_id,
-                        status_res.verdict,
-                        supplier_order_id=status_res.supplier_order_id,
-                        entitlement_payload=ent,
-                        now=services.clock(),
-                    )
+        if reconcile and order.fulfillment_status is OrderStatus.UNKNOWN:
+            order, _ = _reconcile_unknown_order_via_adapter(
+                order,
+                now_stamp=services.clock(),
+                raise_on_supplier_error=False,
+            )
         return _serialize_order(order)
 
     @app.post('/v1/commerce/orders/{order_id}/refund')
@@ -832,42 +1161,107 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         if order.payment_status in (PaymentStatus.UNPAID, PaymentStatus.PENDING, PaymentStatus.FAILED):
             raise HTTPException(status_code=409, detail='order_not_paid')
 
+        if order.entitlement_payload.get('dispute_frozen'):
+            raise HTTPException(status_code=409, detail='order_dispute_frozen')
+        if order.entitlement_payload.get('refund_dispute_frozen'):
+            raise HTTPException(status_code=409, detail='voucher_already_redeemed_dispute_frozen')
+
         now = services.clock()
+
+        deposit_repo = _resolve_experience_deposit_repo(services)
+        if deposit_repo is None and _is_experience_deposit_order(order):
+            if order.entitlement_payload.get('voucher_status') in ('redeemed', 'refund_dispute_frozen'):
+                raise HTTPException(status_code=409, detail='voucher_already_redeemed_dispute_frozen')
+            raise HTTPException(status_code=503, detail='experience_deposit_verification_unavailable')
+
+        prior_refunded_minor = _prior_total_refunded_minor(order)
+        remaining_refundable_minor = max(0, order.gross_amount_minor - prior_refunded_minor)
+        requested_amount_minor = body.amount_minor if body is not None else None
+        if requested_amount_minor is not None and requested_amount_minor <= 0:
+            raise HTTPException(status_code=400, detail='invalid_refund_amount')
+        if requested_amount_minor is not None and requested_amount_minor > remaining_refundable_minor:
+            raise HTTPException(status_code=409, detail='refund_amount_exceeds_remaining')
+
+        # C04: Every customer refund of a paid order (>0 remaining) MUST have a verifiable original
+        # payment-channel refund path — never fabricate REFUNDED/PARTIALLY_REFUNDED without a real rail receipt.
+        # For non-Stripe rails where refund gateway is unconfigured, still run the redeemed-deposit guard
+        # first so an already-redeemed voucher surfaces 409 dispute-frozen before returning 503.
+        payment_intent_id = str(order.entitlement_payload.get('payment_intent_id') or '').strip()
+        if remaining_refundable_minor > 0:
+            if order.legal_entity in _STRIPE_ENTITIES:
+                if not payment_intent_id:
+                    raise HTTPException(
+                        status_code=409,
+                        detail='missing_payment_rail_reference_reconcile_required',
+                    )
+                if services.stripe_client is None:
+                    raise HTTPException(status_code=503, detail='payment_provider_not_configured')
+            else:
+                if deposit_repo is not None:
+                    dep_record, dep_blocked = deposit_repo.guard_refund_and_freeze_if_redeemed(
+                        order_repo=services.order_repo,
+                        order_id=order.order_id,
+                        reason=clean_reason or 'refund_requested_after_voucher_redemption',
+                        now=now,
+                    )
+                    if dep_blocked:
+                        frozen_ent = dict(order.entitlement_payload)
+                        frozen_ent['refund_dispute_frozen'] = True
+                        frozen_ent['voucher_status'] = 'refund_dispute_frozen'
+                        frozen_ent['commission_frozen'] = True
+                        if dep_record is not None:
+                            frozen_ent['deposit_id'] = dep_record.deposit_id
+                        services.order_repo.update_entitlement_payload(order.order_id, frozen_ent, now=now)
+                        raise HTTPException(status_code=409, detail='voucher_already_redeemed_dispute_frozen')
+                raise HTTPException(status_code=503, detail='payment_rail_refund_not_configured')
+
         adapter = services.esim_adapters.get(order.supplier_id)
         if order.fulfillment_status is OrderStatus.UNKNOWN:
-            if not order.supplier_order_id or adapter is None:
-                raise HTTPException(status_code=409, detail='unknown_order_reconcile_required')
-            try:
-                status_res = adapter.get_order_status(order.supplier_order_id)
-            except EsimSupplierError as exc:
-                raise HTTPException(status_code=502, detail='supplier_reconcile_failed') from exc
-            if status_res.verdict == 'still_unknown':
-                raise HTTPException(status_code=409, detail='unknown_order_reconcile_required')
-            merged_ent = _merge_status_entitlement(order, status_res)
-            order = services.order_repo.reconcile_unknown_order(
-                order.order_id,
-                status_res.verdict,
-                supplier_order_id=status_res.supplier_order_id,
-                entitlement_payload=merged_ent,
-                now=now,
+            order, status_res = _reconcile_unknown_order_via_adapter(
+                order,
+                now_stamp=now,
+                raise_on_supplier_error=True,
             )
+            if order.fulfillment_status is OrderStatus.UNKNOWN or status_res is None or status_res.verdict == 'still_unknown':
+                raise HTTPException(status_code=409, detail='unknown_order_reconcile_required')
 
         pre_refund_status = order.fulfillment_status
         requires_supplier_check = bool(
             order.supplier_order_id
             and not order.entitlement_payload.get('supplier_refund_confirmed')
+            and order.product_type == 'esim'
         )
         if requires_supplier_check and adapter is None:
             raise HTTPException(status_code=503, detail='esim_supplier_not_configured')
 
+        # P0-1: Single atomic lock acquisition (cj_commerce_orders -> cj_commerce_experience_deposits):
+        # verify voucher is NOT redeemed/frozen AND transition cj_commerce_orders -> REFUNDING
+        # BEFORE releasing either lock, closing the TOCTOU redeem-vs-refund double-spend window.
         try:
-            order = services.order_repo.transition_order(order.order_id, OrderStatus.REFUNDING, now=now)
+            if deposit_repo is not None:
+                order, _, dep_blocked = deposit_repo.guard_and_begin_refund(
+                    order_repo=services.order_repo,
+                    order_id=order.order_id,
+                    reason=clean_reason or 'refund_requested_after_voucher_redemption',
+                    now=now,
+                )
+                if dep_blocked:
+                    raise HTTPException(status_code=409, detail='voucher_already_redeemed_dispute_frozen')
+                if order.fulfillment_status is OrderStatus.REFUNDED:
+                    return JSONResponse(status_code=200, content=_serialize_order(order))
+            else:
+                order = services.order_repo.transition_order(order.order_id, OrderStatus.REFUNDING, now=now)
         except InvalidStateTransitionError as exc:
             raise HTTPException(status_code=409, detail=str(exc)) from exc
 
-        refunded_minor = order.gross_amount_minor
+        customer_refund_delta_minor = (
+            requested_amount_minor if requested_amount_minor is not None else remaining_refundable_minor
+        )
+        new_total_refunded_minor = prior_refunded_minor + customer_refund_delta_minor
         credit_type = order.entitlement_payload.get('credit_type')
         supplier_refund_status: str | None = None
+        supplier_refunded_minor: int | None = None
+        supplier_non_withdrawable_credit_minor: int | None = None
         supplier_refund_confirmed = False
         if requires_supplier_check and order.supplier_order_id and adapter is not None:
             try:
@@ -896,41 +1290,249 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 return JSONResponse(status_code=409, content=payload)
             if refund_res.status == 'pending':
                 return JSONResponse(status_code=202, content=_serialize_order(order))
+
+            # Strictly validate supplier refund currency matches order currency (fail-closed).
+            try:
+                supplier_currency = validate_currency(refund_res.currency)
+            except ValueError as exc:
+                raise HTTPException(status_code=502, detail='supplier_refund_currency_mismatch') from exc
+            if supplier_currency != order.currency:
+                raise HTTPException(status_code=502, detail='supplier_refund_currency_mismatch')
+
             if refund_res.status == 'cancelled':
-                # Respect explicit 0 (never rewrite cancelled 0 into gross_amount_minor).
-                refunded_minor = refund_res.refunded_amount_minor
+                if (
+                    type(refund_res.refunded_amount_minor) is not int
+                    or refund_res.refunded_amount_minor < 0
+                    or refund_res.refunded_amount_minor > order.gross_amount_minor
+                ):
+                    raise HTTPException(status_code=502, detail='invalid_supplier_refund_amount')
+                supplier_refunded_minor = refund_res.refunded_amount_minor
+                # C04 hidden branch 1: supplier `cancelled` with amount=0 on a CONFIRMED order with no
+                # explicit approved customer refund amount MUST NOT mark the order REFUNDED; hold in
+                # REFUNDING (202) until explicit customer refund amount + real payment-rail receipt.
+                if (
+                    refund_res.refunded_amount_minor == 0
+                    and order.gross_amount_minor > 0
+                    and requested_amount_minor is None
+                    and pre_refund_status is not OrderStatus.FAILED
+                ):
+                    pending_ent = dict(order.entitlement_payload)
+                    if credit_type:
+                        pending_ent['refund_credit_type'] = credit_type
+                    if clean_reason is not None:
+                        pending_ent['refund_reason'] = clean_reason
+                    pending_ent['supplier_refund_status'] = 'cancelled'
+                    pending_ent['supplier_refunded_amount_minor'] = 0
+                    pending_ent['payment_rail_refund_required'] = True
+                    order = services.order_repo.update_entitlement_payload(order.order_id, pending_ent, now=now)
+                    payload = _serialize_order(order)
+                    payload['supplier_refund_status'] = 'cancelled_zero_reconcile_required'
+                    payload['payment_rail_refund_required'] = True
+                    payload['refund_reason'] = (
+                        refund_res.reason or 'supplier_cancelled_zero_requires_payment_rail_receipt'
+                    )
+                    return JSONResponse(status_code=202, content=payload)
+                customer_refund_delta_minor = (
+                    requested_amount_minor if requested_amount_minor is not None else remaining_refundable_minor
+                )
+                new_total_refunded_minor = prior_refunded_minor + customer_refund_delta_minor
                 supplier_refund_confirmed = True
             elif refund_res.status == 'refunded':
-                if refund_res.refunded_amount_minor < 0 or refund_res.refunded_amount_minor > order.gross_amount_minor:
+                if (
+                    type(refund_res.refunded_amount_minor) is not int
+                    or refund_res.refunded_amount_minor < 0
+                    or refund_res.refunded_amount_minor > order.gross_amount_minor
+                ):
                     raise HTTPException(status_code=502, detail='invalid_supplier_refund_amount')
                 if refund_res.refunded_amount_minor == 0 and order.gross_amount_minor > 0:
                     payload = _serialize_order(order)
                     payload['supplier_refund_status'] = 'pending_amount'
                     payload['refund_reason'] = refund_res.reason or 'supplier_refund_amount_pending'
                     return JSONResponse(status_code=202, content=payload)
-                refunded_minor = refund_res.refunded_amount_minor
+                supplier_refunded_minor = refund_res.refunded_amount_minor
+                if credit_type == 'non_withdrawable_credit':
+                    supplier_non_withdrawable_credit_minor = refund_res.refunded_amount_minor
+                    # C04 hidden branch 2: supplier non_withdrawable_credit returned to G2C's wholesale
+                    # supplier balance is NOT a traveler partial cash refund — never mark the traveler
+                    # order PARTIALLY_REFUNDED from a partial non-withdrawable supplier credit without
+                    # an explicit customer refund amount + verified original payment-channel receipt!
+                    if requested_amount_minor is None and 0 < refund_res.refunded_amount_minor < remaining_refundable_minor:
+                        pending_ent = dict(order.entitlement_payload)
+                        pending_ent['refund_credit_type'] = credit_type
+                        pending_ent['supplier_refund_status'] = 'non_withdrawable_credit_only'
+                        pending_ent['supplier_refunded_amount_minor'] = refund_res.refunded_amount_minor
+                        pending_ent['supplier_non_withdrawable_credit_minor'] = refund_res.refunded_amount_minor
+                        pending_ent['payment_rail_refund_required'] = True
+                        if clean_reason is not None:
+                            pending_ent['refund_reason'] = clean_reason
+                        order = services.order_repo.update_entitlement_payload(order.order_id, pending_ent, now=now)
+                        payload = _serialize_order(order)
+                        payload['supplier_refund_status'] = 'non_withdrawable_credit_only'
+                        payload['payment_rail_refund_required'] = True
+                        payload['refund_reason'] = 'supplier_non_withdrawable_credit_not_customer_refund'
+                        return JSONResponse(status_code=202, content=payload)
+                if requested_amount_minor is not None:
+                    customer_refund_delta_minor = requested_amount_minor
+                    new_total_refunded_minor = prior_refunded_minor + customer_refund_delta_minor
+                elif refund_res.refunded_amount_minor == order.gross_amount_minor:
+                    customer_refund_delta_minor = remaining_refundable_minor
+                    new_total_refunded_minor = order.gross_amount_minor
+                elif prior_refunded_minor + refund_res.refunded_amount_minor <= order.gross_amount_minor:
+                    customer_refund_delta_minor = refund_res.refunded_amount_minor
+                    new_total_refunded_minor = prior_refunded_minor + customer_refund_delta_minor
+                else:
+                    # Over-refund attempt: stay in REFUNDING and fail closed without calling Stripe.
+                    raise HTTPException(status_code=502, detail='refund_amount_exceeds_order_gross')
                 supplier_refund_confirmed = True
             else:
                 raise HTTPException(status_code=502, detail='invalid_supplier_refund_status')
 
-        target = (
-            OrderStatus.PARTIALLY_REFUNDED
-            if 0 < refunded_minor < order.gross_amount_minor
-            else OrderStatus.REFUNDED
+        if customer_refund_delta_minor <= 0 or new_total_refunded_minor > order.gross_amount_minor:
+            raise HTTPException(status_code=502, detail='refund_amount_exceeds_order_gross')
+
+        # Issue real Stripe /v1/refunds call with Idempotency-Key and strictly require a verified
+        # original-payment-channel refund receipt before transitioning to REFUNDED / PARTIALLY_REFUNDED.
+        payment_rail_refund_receipt_id: str | None = None
+        refund_seq = int(order.entitlement_payload.get('refund_count', 0) or 0) + 1
+        stripe_refund = None
+        if order.legal_entity in _STRIPE_ENTITIES and payment_intent_id and services.stripe_client is not None:
+            refund_idem_key = f'refund:{order.order_id}:{refund_seq}'
+            try:
+                stripe_refund = services.stripe_client.create_refund(
+                    legal_entity=order.legal_entity,
+                    payment_intent_id=payment_intent_id,
+                    amount_minor=customer_refund_delta_minor,
+                    currency=order.currency,
+                    order_id=order.order_id,
+                    idempotency_key=refund_idem_key,
+                    reason='requested_by_customer',
+                )
+            except PaymentNotConfiguredError as exc:
+                raise HTTPException(status_code=503, detail='payment_provider_not_configured') from exc
+            except PaymentPolicyError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
+            except StripeRefundError as exc:
+                # Stay in REFUNDING (fail-closed) on Stripe error/timeout so refund cannot be blindly bypassed.
+                raise HTTPException(status_code=502, detail='stripe_refund_failed') from exc
+
+        # P1-1: Re-read the LIVE order under repository lock after Stripe HTTP returns and perform
+        # field-level delta merge so concurrent charge.dispute.created / charge.refunded webhook writes
+        # (dispute_frozen, dispute_id, commission_frozen, stripe_charge_id, last_refund_event_id) are
+        # NEVER overwritten and an already-finalized order returns HTTP 200 cleanly (zero 500s).
+        repo_lock = getattr(services.order_repo, '_lock', None) or nullcontext()
+        with repo_lock:
+            latest = services.order_repo.get_order(order.order_id) or order
+            merged = dict(latest.entitlement_payload)
+            if credit_type:
+                merged['refund_credit_type'] = credit_type
+            if clean_reason is not None:
+                merged['refund_reason'] = clean_reason
+            if supplier_refund_status is not None:
+                merged['supplier_refund_status'] = supplier_refund_status
+            if supplier_refunded_minor is not None:
+                merged['supplier_refunded_amount_minor'] = supplier_refunded_minor
+            if supplier_non_withdrawable_credit_minor is not None:
+                merged['supplier_non_withdrawable_credit_minor'] = supplier_non_withdrawable_credit_minor
+
+            if stripe_refund is not None:
+                merged['refund_count'] = max(int(merged.get('refund_count', 0) or 0), refund_seq)
+                merged['last_stripe_refund_id'] = stripe_refund.refund_id
+                if stripe_refund.status == 'pending':
+                    already_finalized = latest.fulfillment_status is OrderStatus.REFUNDED or (
+                        latest.fulfillment_status is OrderStatus.PARTIALLY_REFUNDED
+                        and _prior_total_refunded_minor(latest) >= new_total_refunded_minor
+                    )
+                    if already_finalized:
+                        prior_ids = list(merged.get('stripe_refund_ids') or [])
+                        if stripe_refund.refund_id not in prior_ids:
+                            prior_ids.append(stripe_refund.refund_id)
+                        merged['stripe_refund_ids'] = prior_ids
+                        merged['payment_rail_refund_receipt_id'] = stripe_refund.refund_id
+                        merged['payment_rail_refund_verified'] = True
+                        if supplier_refund_confirmed:
+                            merged['supplier_refund_confirmed'] = True
+                        order = services.order_repo.update_entitlement_payload(order.order_id, merged, now=now)
+                        return JSONResponse(status_code=200, content=_serialize_order(order))
+                    merged['stripe_refund_status'] = stripe_refund.status
+                    merged['stripe_pending_refund_id'] = stripe_refund.refund_id
+                    merged['stripe_pending_refund_amount_minor'] = customer_refund_delta_minor
+                    order = services.order_repo.update_entitlement_payload(order.order_id, merged, now=now)
+                    payload = _serialize_order(order)
+                    payload['stripe_refund_status'] = 'pending'
+                    return JSONResponse(status_code=202, content=payload)
+                if stripe_refund.status != 'succeeded':
+                    merged['stripe_refund_status'] = stripe_refund.status
+                    services.order_repo.update_entitlement_payload(order.order_id, merged, now=now)
+                    raise HTTPException(status_code=502, detail=f'stripe_refund_{stripe_refund.status}')
+                if stripe_refund.amount_minor != customer_refund_delta_minor or stripe_refund.currency != latest.currency:
+                    merged['stripe_refund_status'] = stripe_refund.status
+                    services.order_repo.update_entitlement_payload(order.order_id, merged, now=now)
+                    raise HTTPException(status_code=502, detail='stripe_refund_receipt_mismatch')
+                merged['stripe_refund_status'] = 'succeeded'
+                prior_ids = list(merged.get('stripe_refund_ids') or [])
+                if stripe_refund.refund_id not in prior_ids:
+                    prior_ids.append(stripe_refund.refund_id)
+                merged['stripe_refund_ids'] = prior_ids
+                payment_rail_refund_receipt_id = stripe_refund.refund_id
+
+            if not payment_rail_refund_receipt_id:
+                raise HTTPException(status_code=503, detail='payment_rail_refund_receipt_required')
+
+            effective_total_refunded = min(
+                latest.gross_amount_minor,
+                max(_prior_total_refunded_minor(latest), new_total_refunded_minor),
+            )
+            if effective_total_refunded == latest.gross_amount_minor:
+                target = OrderStatus.REFUNDED
+            elif 0 < effective_total_refunded < latest.gross_amount_minor:
+                target = OrderStatus.PARTIALLY_REFUNDED
+            else:
+                raise HTTPException(status_code=502, detail='invalid_customer_refund_amount')
+
+            # P1-4: Once upstream supplier cancel_or_refund succeeded and customer rail refund succeeded,
+            # persist supplier_refund_confirmed=True on BOTH PARTIALLY_REFUNDED and REFUNDED so a later
+            # remainder refund never re-calls a non-reentrant upstream cancel endpoint.
+            if supplier_refund_confirmed:
+                merged['supplier_refund_confirmed'] = True
+            merged['payment_rail_refund_receipt_id'] = payment_rail_refund_receipt_id
+            merged['payment_rail_refund_verified'] = True
+            merged.pop('payment_rail_refund_required', None)
+            merged.pop('stripe_pending_refund_id', None)
+            merged.pop('stripe_pending_refund_amount_minor', None)
+            merged['total_refunded_minor'] = effective_total_refunded
+            merged['refunded_amount_minor'] = effective_total_refunded
+            merged['last_refund_delta_minor'] = customer_refund_delta_minor
+
+            if latest.fulfillment_status is OrderStatus.REFUNDED:
+                order = services.order_repo.update_entitlement_payload(order.order_id, merged, now=now)
+            elif latest.fulfillment_status is OrderStatus.PARTIALLY_REFUNDED:
+                if target is OrderStatus.PARTIALLY_REFUNDED:
+                    order = services.order_repo.update_entitlement_payload(order.order_id, merged, now=now)
+                else:
+                    services.order_repo.transition_order(order.order_id, OrderStatus.REFUNDING, now=now)
+                    order = services.order_repo.transition_order(
+                        order.order_id,
+                        OrderStatus.REFUNDED,
+                        entitlement_payload=merged,
+                        now=now,
+                    )
+            else:
+                order = services.order_repo.transition_order(
+                    order.order_id,
+                    target,
+                    entitlement_payload=merged,
+                    now=now,
+                )
+
+        if deposit_repo is not None and order.fulfillment_status is OrderStatus.REFUNDED:
+            deposit_repo.cancel_if_unredeemed(order_repo=services.order_repo, order_id=order.order_id, now=now)
+        _reverse_order_commissions(
+            services.ledger_service,
+            order=order,
+            refunded_minor=effective_total_refunded,
+            now=now,
+            force_full=(order.fulfillment_status is OrderStatus.REFUNDED),
         )
-        ent = dict(order.entitlement_payload)
-        if credit_type:
-            ent['refund_credit_type'] = credit_type
-        if clean_reason is not None:
-            ent['refund_reason'] = clean_reason
-        if supplier_refund_status is not None:
-            ent['supplier_refund_status'] = supplier_refund_status
-        if supplier_refund_confirmed and target is OrderStatus.REFUNDED:
-            ent['supplier_refund_confirmed'] = True
-            ent['supplier_refunded_amount_minor'] = refunded_minor
-        ent['refunded_amount_minor'] = refunded_minor
-        order = services.order_repo.transition_order(order.order_id, target, entitlement_payload=ent, now=now)
-        _reverse_order_commissions(services.ledger_service, order=order, refunded_minor=refunded_minor, now=now)
         return JSONResponse(status_code=200, content=_serialize_order(order))
 
     hotel_offer_lock = threading.Lock()
@@ -1365,19 +1967,35 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         if services.webhook_events.is_processed(dedup_key):
             return JSONResponse(status_code=200, content={'status': 'duplicate_ignored', 'event_id': event.event_id})
 
-        if not event.order_id:
+        order: CommerceOrder | None = None
+        if event.order_id:
+            order = services.order_repo.get_order(event.order_id)
+        elif event.payment_intent_id:
+            order = services.order_repo.get_by_payment_intent_id(event.payment_intent_id)
+        else:
             services.webhook_events.mark_processed(dedup_key)
             return JSONResponse(status_code=200, content={'status': 'ignored_no_order_id', 'event_id': event.event_id})
 
-        order = services.order_repo.get_order(event.order_id)
         if order is None:
             raise HTTPException(status_code=404, detail='order_not_found')
 
         if order.legal_entity != legal_entity:
             raise HTTPException(status_code=400, detail='webhook_entity_mismatch')
         expected_pi_id = str(order.entitlement_payload.get('payment_intent_id') or '').strip()
-        if expected_pi_id and event.payment_intent_id != expected_pi_id:
-            raise HTTPException(status_code=400, detail='webhook_payment_intent_mismatch')
+        # P1-3: Enforce PaymentIntent binding:
+        # 1) When expected_pi_id is present, event.payment_intent_id MUST match it;
+        # 2) When expected_pi_id is absent, event.payment_intent_id MUST NOT belong to another order,
+        #    and any Stripe order past QUOTED MUST already carry a matching non-empty expected_pi_id.
+        if expected_pi_id:
+            if event.payment_intent_id != expected_pi_id:
+                raise HTTPException(status_code=400, detail='webhook_payment_intent_mismatch')
+        else:
+            if event.payment_intent_id:
+                other = services.order_repo.get_by_payment_intent_id(event.payment_intent_id)
+                if other is not None and other.order_id != order.order_id:
+                    raise HTTPException(status_code=400, detail='webhook_payment_intent_mismatch')
+            if order.fulfillment_status is not OrderStatus.QUOTED:
+                raise HTTPException(status_code=400, detail='webhook_payment_intent_mismatch')
         stored_offer_id = str(order.entitlement_payload.get('offer_id') or '').strip()
         if event.offer_id and stored_offer_id and event.offer_id != stored_offer_id:
             raise HTTPException(status_code=400, detail='webhook_offer_mismatch')
@@ -1386,6 +2004,22 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 raise HTTPException(status_code=400, detail='webhook_amount_mismatch')
             if event.currency is None or event.currency != order.currency:
                 raise HTTPException(status_code=400, detail='webhook_currency_mismatch')
+        elif event.event_type == 'charge.refunded':
+            if event.currency is None or event.currency != order.currency:
+                raise HTTPException(status_code=400, detail='webhook_currency_mismatch')
+            if event.amount_minor is not None and event.amount_minor != order.gross_amount_minor:
+                raise HTTPException(status_code=400, detail='webhook_amount_mismatch')
+            if (
+                event.amount_refunded_minor is None
+                or event.amount_refunded_minor < 0
+                or event.amount_refunded_minor > order.gross_amount_minor
+            ):
+                raise HTTPException(status_code=400, detail='webhook_amount_mismatch')
+        elif event.event_type == 'charge.dispute.created':
+            if event.currency is None or event.currency != order.currency:
+                raise HTTPException(status_code=400, detail='webhook_currency_mismatch')
+            if event.amount_minor is None or event.amount_minor <= 0 or event.amount_minor > order.gross_amount_minor:
+                raise HTTPException(status_code=400, detail='webhook_amount_mismatch')
         else:
             if event.amount_minor is not None and event.amount_minor != order.gross_amount_minor:
                 raise HTTPException(status_code=400, detail='webhook_amount_mismatch')
@@ -1393,11 +2027,152 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 raise HTTPException(status_code=400, detail='webhook_currency_mismatch')
 
         now = services.clock()
+        deposit_repo = _resolve_experience_deposit_repo(services)
+
+        # P0-04: payment_intent.payment_failed is retryable on Stripe (PaymentIntent stays
+        # requires_payment_method); NEVER move a retryable PAYMENT_PENDING order to FAILED.
         if event.event_type == 'payment_intent.payment_failed':
+            attempts = int(order.entitlement_payload.get('payment_failed_attempts', 0) or 0) + 1
+            if order.fulfillment_status is OrderStatus.PAYMENT_PENDING:
+                failed_ent = dict(order.entitlement_payload)
+                failed_ent['payment_failed_attempts'] = attempts
+                failed_ent['last_payment_failed_event_id'] = event.event_id
+                failed_ent['last_payment_failed_at'] = now.astimezone(timezone.utc).isoformat()
+                if event.last_payment_error_code:
+                    failed_ent['last_payment_error_code'] = event.last_payment_error_code
+                order = services.order_repo.update_entitlement_payload(order.order_id, failed_ent, now=now)
+            services.webhook_events.mark_processed(dedup_key)
+            return JSONResponse(
+                status_code=200,
+                content={
+                    'status': order.fulfillment_status.value,
+                    'order_id': order.order_id,
+                    'retryable': order.fulfillment_status is OrderStatus.PAYMENT_PENDING,
+                    'payment_failed_attempts': int(order.entitlement_payload.get('payment_failed_attempts', 0) or 0),
+                },
+            )
+
+        if event.event_type == 'payment_intent.canceled':
             if order.fulfillment_status is OrderStatus.PAYMENT_PENDING:
                 order = services.order_repo.transition_order(order.order_id, OrderStatus.FAILED, now=now)
             services.webhook_events.mark_processed(dedup_key)
             return JSONResponse(status_code=200, content={'status': order.fulfillment_status.value, 'order_id': order.order_id})
+
+        if event.event_type == 'charge.refunded':
+            wh_lock = getattr(services.order_repo, '_lock', None) or nullcontext()
+            with wh_lock:
+                order = services.order_repo.get_order(order.order_id) or order
+                if order.fulfillment_status is OrderStatus.BOOKING:
+                    raise HTTPException(status_code=409, detail='order_booking_in_progress_retry_later')
+                # P1-3: Reject unpaid orders (including unpaid FAILED) cleanly with 409 instead of 500.
+                if (
+                    order.fulfillment_status in (OrderStatus.QUOTED, OrderStatus.PAYMENT_PENDING)
+                    or order.payment_status in (PaymentStatus.UNPAID, PaymentStatus.PENDING, PaymentStatus.FAILED)
+                ):
+                    raise HTTPException(status_code=409, detail='order_not_paid_for_refund_webhook')
+                prior_refunded = _prior_total_refunded_minor(order)
+                webhook_refunded = event.amount_refunded_minor or 0
+                # P1-3: Reject contradictory refunded=true with partial amount_refunded_minor != gross.
+                if event.refunded_full is True and webhook_refunded != order.gross_amount_minor:
+                    raise HTTPException(status_code=400, detail='webhook_amount_mismatch')
+                cumulative_refunded = max(prior_refunded, webhook_refunded)
+                if cumulative_refunded > order.gross_amount_minor:
+                    raise HTTPException(status_code=400, detail='webhook_amount_mismatch')
+                if cumulative_refunded == 0:
+                    services.webhook_events.mark_processed(dedup_key)
+                    return JSONResponse(
+                        status_code=200,
+                        content={'status': order.fulfillment_status.value, 'order_id': order.order_id, 'total_refunded_minor': 0},
+                    )
+                target = (
+                    OrderStatus.REFUNDED
+                    if cumulative_refunded >= order.gross_amount_minor
+                    else OrderStatus.PARTIALLY_REFUNDED
+                )
+                ent = dict(order.entitlement_payload)
+                ent['total_refunded_minor'] = cumulative_refunded
+                ent['refunded_amount_minor'] = cumulative_refunded
+                ent['last_refund_event_id'] = event.event_id
+                ent['payment_rail_refund_verified'] = True
+                if event.charge_id:
+                    ent['stripe_charge_id'] = event.charge_id
+                ent.pop('stripe_pending_refund_id', None)
+                ent.pop('stripe_pending_refund_amount_minor', None)
+
+                if order.fulfillment_status is OrderStatus.REFUNDED:
+                    order = services.order_repo.update_entitlement_payload(order.order_id, ent, now=now)
+                elif order.fulfillment_status is OrderStatus.REFUNDING:
+                    order = services.order_repo.transition_order(order.order_id, target, entitlement_payload=ent, now=now)
+                elif order.fulfillment_status is OrderStatus.PARTIALLY_REFUNDED and target is OrderStatus.PARTIALLY_REFUNDED:
+                    order = services.order_repo.update_entitlement_payload(order.order_id, ent, now=now)
+                else:
+                    order = services.order_repo.transition_order(order.order_id, OrderStatus.REFUNDING, now=now)
+                    order = services.order_repo.transition_order(order.order_id, target, entitlement_payload=ent, now=now)
+
+            if deposit_repo is not None:
+                dep = deposit_repo.get_by_order_id(order.order_id)
+                if dep is not None and dep.voucher_status == 'redeemed':
+                    deposit_repo.freeze_for_dispute(
+                        order_repo=services.order_repo,
+                        order_id=order.order_id,
+                        reason=f'stripe_charge_refunded_after_redeem:{event.event_id}',
+                        now=now,
+                    )
+                elif dep is not None and dep.voucher_status == 'issued' and target is OrderStatus.REFUNDED:
+                    deposit_repo.cancel_if_unredeemed(order_repo=services.order_repo, order_id=order.order_id, now=now)
+
+            _reverse_order_commissions(
+                services.ledger_service,
+                order=order,
+                refunded_minor=cumulative_refunded,
+                now=now,
+                force_full=(target is OrderStatus.REFUNDED),
+            )
+            services.webhook_events.mark_processed(dedup_key)
+            return JSONResponse(
+                status_code=200,
+                content={
+                    'status': order.fulfillment_status.value,
+                    'order_id': order.order_id,
+                    'total_refunded_minor': cumulative_refunded,
+                },
+            )
+
+        if event.event_type == 'charge.dispute.created':
+            wh_lock = getattr(services.order_repo, '_lock', None) or nullcontext()
+            with wh_lock:
+                order = services.order_repo.get_order(order.order_id) or order
+                ent = dict(order.entitlement_payload)
+                ent['dispute_frozen'] = True
+                ent['refund_dispute_frozen'] = True
+                ent['commission_frozen'] = True
+                if event.dispute_id:
+                    ent['dispute_id'] = event.dispute_id
+                if event.dispute_reason:
+                    ent['dispute_reason'] = event.dispute_reason
+                if event.amount_minor is not None:
+                    ent['dispute_amount_minor'] = event.amount_minor
+                if event.charge_id:
+                    ent['stripe_charge_id'] = event.charge_id
+                ent['dispute_created_at'] = now.astimezone(timezone.utc).isoformat()
+                order = services.order_repo.update_entitlement_payload(order.order_id, ent, now=now)
+            if deposit_repo is not None:
+                deposit_repo.freeze_for_dispute(
+                    order_repo=services.order_repo,
+                    order_id=order.order_id,
+                    reason=f'stripe_dispute:{event.dispute_id or event.event_id}',
+                    now=now,
+                )
+            services.webhook_events.mark_processed(dedup_key)
+            return JSONResponse(
+                status_code=200,
+                content={
+                    'status': 'dispute_frozen',
+                    'order_id': order.order_id,
+                    'dispute_id': event.dispute_id,
+                    'dispute_frozen': True,
+                },
+            )
 
         if event.event_type != 'payment_intent.succeeded':
             services.webhook_events.mark_processed(dedup_key)
@@ -1410,6 +2185,18 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             return JSONResponse(
                 status_code=200,
                 content={'status': 'unknown_blind_retry_blocked', 'order_id': order.order_id},
+            )
+
+        # Fail-closed on unexpected pre-payment states: NEVER swallow captured funds with HTTP 200 or mark_processed!
+        if order.fulfillment_status is OrderStatus.QUOTED:
+            raise HTTPException(status_code=409, detail='order_not_payment_pending_retry_later')
+        if order.fulfillment_status is OrderStatus.FAILED:
+            if order.payment_status in (PaymentStatus.UNPAID, PaymentStatus.PENDING, PaymentStatus.FAILED):
+                raise HTTPException(status_code=409, detail='payment_succeeded_on_failed_order_reconcile_required')
+            services.webhook_events.mark_processed(dedup_key)
+            return JSONResponse(
+                status_code=200,
+                content={'status': order.fulfillment_status.value, 'order_id': order.order_id},
             )
 
         if order.fulfillment_status in (
@@ -1455,6 +2242,14 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                     supplier_order_id=exc.supplier_order_id,
                     now=now,
                 )
+                followup_ticket_id: str | None = None
+                if not order.supplier_order_id:
+                    order, mf_item = _enqueue_manual_followup(
+                        order,
+                        reason='provision_timeout_missing_supplier_order_id',
+                        now_stamp=now,
+                    )
+                    followup_ticket_id = mf_item.ticket_id
                 services.webhook_events.mark_processed(dedup_key)
                 return JSONResponse(
                     status_code=200,
@@ -1462,6 +2257,8 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                         'status': 'UNKNOWN',
                         'order_id': order.order_id,
                         'supplier_order_id': order.supplier_order_id,
+                        'manual_followup_required': followup_ticket_id is not None,
+                        'manual_followup_ticket_id': followup_ticket_id,
                     },
                 )
             except (SupplierInsufficientBalanceError, SupplierActivationFailedError, SupplierOfferNotFoundError):
@@ -1470,8 +2267,24 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 return JSONResponse(status_code=200, content={'status': 'FAILED', 'order_id': order.order_id})
             except EsimSupplierError:
                 order = services.order_repo.transition_order(order.order_id, OrderStatus.UNKNOWN, now=now)
+                followup_ticket_id = None
+                if not order.supplier_order_id:
+                    order, mf_item = _enqueue_manual_followup(
+                        order,
+                        reason='provision_error_missing_supplier_order_id',
+                        now_stamp=now,
+                    )
+                    followup_ticket_id = mf_item.ticket_id
                 services.webhook_events.mark_processed(dedup_key)
-                return JSONResponse(status_code=200, content={'status': 'UNKNOWN', 'order_id': order.order_id})
+                return JSONResponse(
+                    status_code=200,
+                    content={
+                        'status': 'UNKNOWN',
+                        'order_id': order.order_id,
+                        'manual_followup_required': followup_ticket_id is not None,
+                        'manual_followup_ticket_id': followup_ticket_id,
+                    },
+                )
 
             ent = dict(order.entitlement_payload)
             ent.update(prov.to_entitlement_payload())

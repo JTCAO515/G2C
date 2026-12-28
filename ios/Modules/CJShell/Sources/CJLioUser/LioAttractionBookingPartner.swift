@@ -12,9 +12,20 @@ enum LioAttractionPartner: Sendable, Equatable {
         let url: URL
     }
 
-    /// Venues that stay on their official channels (JT 2026-11-25), whatever the rule table says.
-    static let officialOnly = ["beijing.palace-museum", "beijing.national-museum", "beijing.mao-mausoleum",
-                               "beijing.tiananmen-rostrum", "beijing.tiananmen-square", "xian.shaanxi-history-museum"]
+    /// Venues that stay on their official channels (aligned 1:1 with all 10 `partner_links: false`
+    /// venues in `attraction_booking_rules.v1.json` and backend `OFFICIAL_ONLY_RULES`), whatever the rule table says.
+    static let officialOnly = [
+        "beijing.palace-museum",
+        "beijing.national-museum",
+        "beijing.mao-mausoleum",
+        "beijing.tiananmen-rostrum",
+        "beijing.tiananmen-square",
+        "beijing.prince-gong-mansion",
+        "xian.shaanxi-history-museum",
+        "xian.beilin-museum",
+        "chengdu.museum",
+        "shanghai.museum-east",
+    ]
 
     /// True once links carry an affiliate ID (server-side hand-off); the #225 disclosure follows it.
     static let affiliateLinks = false

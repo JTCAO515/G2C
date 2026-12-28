@@ -106,6 +106,7 @@ class MockEsimAdapter(EsimSupplierAdapter):
         initial_cash_balance_minor: int = 50000,
         initial_non_withdrawable_credit_minor: int = 20000,
         default_scenario: MockScenario = 'success',
+        supports_client_ref_lookup: bool = True,
         clock: Callable[[], datetime] = utc_now,
     ) -> None:
         if not sandbox_enabled:
@@ -118,6 +119,7 @@ class MockEsimAdapter(EsimSupplierAdapter):
             'non_withdrawable_credit': initial_non_withdrawable_credit_minor,
         }
         self._default_scenario: MockScenario = default_scenario
+        self._supports_client_ref_lookup = supports_client_ref_lookup
         self._scenario_by_offer: dict[str, MockScenario] = {}
         self._scenario_by_key: dict[str, MockScenario] = {}
         self._unknown_verdict: dict[str, Literal['confirmed', 'failed', 'not_found', 'still_unknown']] = {}
@@ -378,6 +380,34 @@ class MockEsimAdapter(EsimSupplierAdapter):
                 activation_status=record.status,
                 credit_type=record.offer.credit_type,
             )
+
+    def lookup_order_by_client_reference(
+        self,
+        *,
+        order_id: str,
+        idempotency_key: str,
+    ) -> EsimOrderStatusResult | None:
+        if not self._supports_client_ref_lookup:
+            return None
+        matched_sid: str | None = None
+        with self._lock:
+            if idempotency_key in self._timeout_by_key:
+                matched_sid = self._timeout_by_key[idempotency_key]
+            elif idempotency_key in self._results_by_key:
+                matched_sid = self._results_by_key[idempotency_key].supplier_order_id
+            else:
+                for sid, record in self._orders.items():
+                    if record.order_id == order_id:
+                        matched_sid = sid
+                        break
+        if matched_sid is not None:
+            return self.get_order_status(matched_sid)
+        return EsimOrderStatusResult(
+            supplier_id=self.supplier_id,
+            supplier_order_id='',
+            verdict='not_found',
+            activation_status='not_found',
+        )
 
     def cancel_or_refund(self, supplier_order_id: str) -> EsimRefundResult:
         with self._lock:

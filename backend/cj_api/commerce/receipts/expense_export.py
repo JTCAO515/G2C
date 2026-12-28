@@ -28,6 +28,7 @@ import re
 import secrets
 from typing import Any, Literal, Mapping, Sequence
 
+from ..currency import ZERO_DECIMAL_CURRENCIES as _ZERO_DECIMAL_CURRENCIES, format_iso4217_minor
 from ..orders.pii_guard import assert_no_sensitive_data, is_dob_key
 from ..orders.repository import CommerceOrder
 from ..pharmacy.bilingual_meds import assert_no_medical_redline
@@ -62,7 +63,6 @@ LEGAL_ENTITY_DISPLAY_NAMES: Mapping[LegalEntity, str] = {
     'US_NM': 'Go2China US LLC (New Mexico, US_NM)',
 }
 
-_ZERO_DECIMAL_CURRENCIES: frozenset[str] = frozenset(('JPY', 'KRW', 'VND'))
 _RECEIPT_NUMBER_RE = re.compile(r'^G2C-[A-Z0-9-]{6,64}$')
 _RECEIPT_ID_RE = re.compile(r'^er_[0-9a-f]{32}$')
 _SAFE_ENTITLEMENT_KEYS: frozenset[str] = frozenset((
@@ -127,11 +127,7 @@ def _assert_receipt_safe(value: Any, *, context: str, allow_medical_banner: bool
 def format_minor_amount(amount_minor: int, currency: str) -> str:
     """Format an integer minor-unit amount deterministically for printable English receipts."""
     _require_strict_int(amount_minor, 'amount_minor', min_value=0)
-    code = validate_currency(currency)
-    if code in _ZERO_DECIMAL_CURRENCIES:
-        return f'{code} {amount_minor}'
-    major = Decimal(amount_minor) / Decimal(100)
-    return f'{code} {major:.2f}'
+    return format_iso4217_minor(amount_minor, currency, thousands_sep=False)
 
 
 @dataclass(frozen=True)

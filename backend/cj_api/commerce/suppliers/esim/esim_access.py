@@ -252,8 +252,8 @@ class EsimAccessAdapter(EsimSupplierAdapter):
         data_gb = round(float(volume_bytes) / _BYTES_PER_GB, 2)
         days = int(pkg.get('duration') or 0)
         # eSIM Access reports price in 1/10000 currency units.
-        price_minor = decimal_to_minor(pkg.get('price', 0), divisor=10000)
         currency = validate_currency(str(pkg.get('currencyCode') or 'USD'))
+        price_minor = decimal_to_minor(pkg.get('price', 0), currency=currency, divisor=10000)
         name = str(pkg.get('name') or f'China {data_gb:g}GB {days} Days eSIM').strip()
         desc = str(pkg.get('description') or 'Standard international roaming data plan.').strip()
         exit_region = extract_exit_region_from_text(
@@ -352,6 +352,7 @@ class EsimAccessAdapter(EsimSupplierAdapter):
         )
         if lpa_raw:
             lpa = validate_lpa_activation_code(lpa_raw)
+            prov_currency = validate_currency(str(obj.get('currencyCode') or 'USD'))
             return EsimProvisionResult(
                 supplier_id=self.supplier_id,
                 supplier_order_id=supplier_order_id,
@@ -362,8 +363,8 @@ class EsimAccessAdapter(EsimSupplierAdapter):
                 iccid=iccid,
                 roaming_exit_region=extract_exit_region_from_text(str(obj.get('ipExport') or '')),
                 credit_type=credit_type,
-                credit_used_minor=decimal_to_minor(obj.get('amount', 0), divisor=10000),
-                currency=validate_currency(str(obj.get('currencyCode') or 'USD')),
+                credit_used_minor=decimal_to_minor(obj.get('amount', 0), currency=prov_currency, divisor=10000),
+                currency=prov_currency,
                 compatibility=DEFAULT_ESIM_COMPATIBILITY,
                 raw_status='GOT_RESOURCE',
             )
@@ -377,25 +378,24 @@ class EsimAccessAdapter(EsimSupplierAdapter):
             raw_status='RELEASE_WAITING',
         )
 
-    def get_order_status(self, supplier_order_id: str) -> EsimOrderStatusResult:
-        if not supplier_order_id:
-            raise ValueError('supplier_order_id is required')
-        data = self._post(
-            '/esim/query',
-            {'orderNo': supplier_order_id, 'pager': {'pageNum': 1, 'pageSize': 10}},
-            idempotent_read=True,
-        )
-        obj = data.get('obj') or {}
-        items = obj.get('esimList') if isinstance(obj, dict) else []
-        if not items:
+    def _parse_query_items(
+        self,
+        items: object,
+        *,
+        fallback_supplier_order_id: str,
+    ) -> EsimOrderStatusResult:
+        if not isinstance(items, list) or not items:
             return EsimOrderStatusResult(
                 supplier_id=self.supplier_id,
-                supplier_order_id=supplier_order_id,
+                supplier_order_id=fallback_supplier_order_id,
                 verdict='not_found',
                 activation_status='not_found',
                 credit_type=self._default_credit_type,
             )
         item = items[0]
+        if not isinstance(item, dict):
+            raise SupplierProtocolError('esim_access query item must be an object')
+        resolved_order_no = str(item.get('orderNo') or fallback_supplier_order_id).strip()
         raw_status = str(item.get('esimStatus') or '').strip().upper()
         lpa_raw = str(item.get('ac') or '').strip()
         lpa = validate_lpa_activation_code(lpa_raw) if lpa_raw else None
@@ -419,7 +419,7 @@ class EsimAccessAdapter(EsimSupplierAdapter):
 
         return EsimOrderStatusResult(
             supplier_id=self.supplier_id,
-            supplier_order_id=supplier_order_id,
+            supplier_order_id=resolved_order_no,
             verdict=verdict,
             activation_status=act_status,
             lpa_activation_code=lpa,
@@ -429,13 +429,43 @@ class EsimAccessAdapter(EsimSupplierAdapter):
             credit_type=self._default_credit_type,
         )
 
+    def get_order_status(self, supplier_order_id: str) -> EsimOrderStatusResult:
+        if not supplier_order_id:
+            raise ValueError('supplier_order_id is required')
+        data = self._post(
+            '/esim/query',
+            {'orderNo': supplier_order_id, 'pager': {'pageNum': 1, 'pageSize': 10}},
+            idempotent_read=True,
+        )
+        obj = data.get('obj') or {}
+        items = obj.get('esimList') if isinstance(obj, dict) else []
+        return self._parse_query_items(items, fallback_supplier_order_id=supplier_order_id)
+
+    def lookup_order_by_client_reference(
+        self,
+        *,
+        order_id: str,
+        idempotency_key: str,
+    ) -> EsimOrderStatusResult | None:
+        ref = (idempotency_key or order_id or '').strip()
+        if not ref:
+            return None
+        data = self._post(
+            '/esim/query',
+            {'transactionId': ref, 'pager': {'pageNum': 1, 'pageSize': 10}},
+            idempotent_read=True,
+        )
+        obj = data.get('obj') or {}
+        items = obj.get('esimList') if isinstance(obj, dict) else []
+        return self._parse_query_items(items, fallback_supplier_order_id='')
+
     def cancel_or_refund(self, supplier_order_id: str) -> EsimRefundResult:
         if not supplier_order_id:
             raise ValueError('supplier_order_id is required')
         data = self._post('/esim/cancel', {'orderNo': supplier_order_id}, idempotent_read=False)
         obj = data.get('obj') if isinstance(data.get('obj'), dict) else {}
-        refund_minor = decimal_to_minor(obj.get('refundAmount', 0), divisor=10000) if obj else 0
         currency = validate_currency(str((obj or {}).get('currencyCode') or 'USD'))
+        refund_minor = decimal_to_minor(obj.get('refundAmount', 0), currency=currency, divisor=10000) if obj else 0
         credit_type: CreditType = (
             'non_withdrawable_credit'
             if str((obj or {}).get('creditType') or '').strip() == 'non_withdrawable_credit'
