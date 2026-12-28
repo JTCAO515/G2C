@@ -53,6 +53,14 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, ValidationError, field_validator, model_validator
 from starlette.concurrency import run_in_threadpool
 
+from .lio_v4.ports_and_constants import (
+    MODE_TO_EPISODE_KIND,
+    RECEIPT_AUTHORITATIVE_KEYS,
+    REDACTED_RECEIPT_PLACEHOLDER,
+    is_readable_useful_payload,
+    payload_has_readable_prose,
+)
+
 FocusMode = Literal['preview', 'append', 'replace', 'inspect', 'compare', 'edit', 'clarify', 'help']
 TurnEventType = Literal['status', 'verified_block', 'proposal', 'receipt', 'end', 'stop']
 TurnStatus = Literal['accepted', 'running', 'completed', 'stopped']
@@ -62,7 +70,10 @@ USEFUL_EVENT_TYPES: frozenset[str] = frozenset({'verified_block', 'proposal', 'r
 ALL_EVENT_TYPES: frozenset[str] = frozenset({'status', 'verified_block', 'proposal', 'receipt', 'end', 'stop'})
 
 CITY_KEY_RE = re.compile(r'^[A-Z0-9_-]{1,32}$')
-OPAQUE_HANDLE_RE = re.compile(r'^[A-Za-z0-9_.:/-]{1,96}$')
+# Aligned 1:1 with PG 0082 & pg_store.py: rejects `/`, whitespace, and leading punctuation.
+OPAQUE_HANDLE_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$')
+OPAQUE_TOKEN_64_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$')
+OPAQUE_TOKEN_128_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$')
 CURSOR_HEADER_RE = re.compile(r'^(?:seq:)?([0-9]{1,12})$')
 
 
@@ -193,7 +204,7 @@ class ViewGenerationInput(BaseModel):
     @field_validator('device_alias', 'view_id')
     @classmethod
     def _validate_id(cls, value: str) -> str:
-        if not OPAQUE_HANDLE_RE.fullmatch(value):
+        if not OPAQUE_TOKEN_64_RE.fullmatch(value):
             raise ValueError(f'invalid view identifier: {value!r}')
         return value
 
@@ -215,6 +226,22 @@ class TurnCreateRequest(BaseModel):
     action_id: str | None = Field(default=None, max_length=128)
     expected_journey_version: StrictInt | None = Field(default=None, ge=0)
     client_sent_mono_ms: float | None = Field(default=None, ge=0.0)
+
+    @field_validator('request_id', 'episode_id', 'input_ref')
+    @classmethod
+    def _validate_opaque_ids(cls, value: str) -> str:
+        if not OPAQUE_TOKEN_128_RE.fullmatch(value):
+            raise ValueError(f'identifier must match ^[A-Za-z0-9][A-Za-z0-9_.:-]{{0,127}}$, got {value!r}')
+        return value
+
+    @field_validator('journey_id', 'action_id')
+    @classmethod
+    def _validate_optional_opaque_ids(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        if not OPAQUE_TOKEN_128_RE.fullmatch(value):
+            raise ValueError(f'optional identifier must match ^[A-Za-z0-9][A-Za-z0-9_.:-]{{0,127}}$, got {value!r}')
+        return value
 
     @field_validator('legs')
     @classmethod
@@ -295,7 +322,7 @@ class TurnCreateResponse(BaseModel):
     active_view_revision: int
     active_focus_frame_id: str
     status: TurnStatus
-    memory_epoch: int | None
+    memory_epoch: StrictInt | None = Field(default=None, ge=0)
     timing: TurnTimingBreakdown
 
 
@@ -341,7 +368,7 @@ class TurnSnapshotResponse(BaseModel):
     status: TurnStatus
     last_seq: StrictInt
     min_retained_seq: StrictInt = Field(default=1, ge=1)
-    memory_epoch: int | None
+    memory_epoch: StrictInt | None = Field(default=None, ge=0)
     events: list[TurnWireEvent]
     timing: TurnTimingBreakdown
     action_reconciliation: dict[str, Any] | None = None
@@ -561,17 +588,14 @@ class InMemoryFenceAuthorizer:
         payload: Mapping[str, Any],
         denied_roots: frozenset[str],
     ) -> tuple[dict[str, Any], bool]:
-        """Preserve authoritative SAVED status while stripping withdrawn display fields (Case #28)."""
+        """Preserve authoritative SAVED status while stripping withdrawn display fields (Case #28 / P03)."""
         _ = (scope, denied_roots)
         safe: dict[str, Any] = {}
-        authoritative_keys = (
-            'action_id', 'outcome', 'journey_id', 'journey_version', 'basis_id', 'committed_at'
-        )
-        for key in authoritative_keys:
+        for key in RECEIPT_AUTHORITATIVE_KEYS:
             if key in payload:
                 safe[key] = copy.deepcopy(payload[key])
         safe['display_redacted'] = True
-        safe['display_summary'] = '[redacted by privacy fence]'
+        safe['display_summary'] = REDACTED_RECEIPT_PLACEHOLDER
         return safe, True
 
 
@@ -683,36 +707,287 @@ class _TurnRuntimeState:
 
 
 # ---------------------------------------------------------------------------
-# Client / Gateway Out-of-Order & Duplicate Sequence Reconciler (Case #16)
+# Client / Gateway Out-of-Order & Duplicate Sequence Reconciler (Cases #16 / P01-P06 / R03-R04)
 # ---------------------------------------------------------------------------
 
-class CursorStreamReconciler:
-    """Applies strictly ordered unique events (`1,2,2,4` -> holds `4`, resumes `after_seq=2` -> `3,4`)."""
+def _wire_restriction_rank(event: TurnWireEvent) -> int:
+    if event.tombstone:
+        return 2
+    if event.redacted:
+        return 1
+    return 0
 
-    def __init__(self) -> None:
+
+class CursorStreamReconciler:
+    """Strictly ordered reconciler with monotonic epoch gate, one-way tombstone lattice,
+    contiguous-prefix gap guard (`[1, 3]` stops at `1`), and same-seq conflict fail-closed."""
+
+    def __init__(self, *, initial_memory_epoch: int | None = None, turn_id: str | None = None) -> None:
+        self.turn_id: str | None = turn_id
+        self.last_known_memory_epoch: int | None = initial_memory_epoch
         self.last_applied_seq: int = 0
         self.applied_events: list[TurnWireEvent] = []
+        self._applied_by_seq: dict[int, int] = {}
         self._buffered: dict[int, TurnWireEvent] = {}
+        self._tombstoned_seqs: set[int] = set()
+        self._redacted_seqs: set[int] = set()
+        self.terminal_reached: bool = False
         self.duplicate_count: int = 0
         self.out_of_order_count: int = 0
+        self.stale_epoch_rejected_count: int = 0
+        self.sequence_conflict_count: int = 0
+        self.needs_resync: bool = False
+        self.missing_gap_seqs: list[int] = []
+
+    def _record_restriction(self, event: TurnWireEvent) -> None:
+        if event.tombstone:
+            self._tombstoned_seqs.add(event.seq)
+            self._redacted_seqs.discard(event.seq)
+        elif event.redacted:
+            self._redacted_seqs.add(event.seq)
+
+    def _existing_rank(self, seq: int, event: TurnWireEvent | None) -> int:
+        rank = _wire_restriction_rank(event) if event is not None else 0
+        if seq in self._tombstoned_seqs:
+            rank = max(rank, 2)
+        elif seq in self._redacted_seqs:
+            rank = max(rank, 1)
+        return rank
+
+    def clear_buffer(self) -> None:
+        self._buffered.clear()
 
     def ingest(self, event: TurnWireEvent) -> list[TurnWireEvent]:
-        """Ingest one wire event; returns newly applied contiguous events in strict seq order."""
-        if event.seq <= self.last_applied_seq or event.seq in self._buffered:
+        """Ingest one wire event; returns newly applied contiguous events or in-place fence upgrades."""
+        if self.turn_id is not None and event.turn_id != self.turn_id:
+            self.sequence_conflict_count += 1
+            self.needs_resync = True
+            return []
+        in_rank = _wire_restriction_rank(event)
+
+        if event.seq in self._applied_by_seq:
+            idx = self._applied_by_seq[event.seq]
+            prev = self.applied_events[idx]
+            prev_rank = self._existing_rank(event.seq, prev)
+            if in_rank > prev_rank:
+                self.applied_events[idx] = event
+                self._record_restriction(event)
+                if event.event_type in TERMINAL_EVENT_TYPES:
+                    self.terminal_reached = True
+                return [event]
+            if in_rank < prev_rank:
+                self.sequence_conflict_count += 1
+                self.needs_resync = True
+                return []
+            if prev == event:
+                self.duplicate_count += 1
+                return []
+            self.sequence_conflict_count += 1
+            self.needs_resync = True
+            return []
+
+        if event.seq in self._buffered:
+            prev_buf = self._buffered[event.seq]
+            prev_rank = self._existing_rank(event.seq, prev_buf)
+            if in_rank > prev_rank:
+                self._buffered[event.seq] = event
+                self._record_restriction(event)
+                return []
+            if in_rank < prev_rank:
+                self.sequence_conflict_count += 1
+                self.needs_resync = True
+                return []
+            if prev_buf == event:
+                self.duplicate_count += 1
+                return []
+            self.sequence_conflict_count += 1
+            self.needs_resync = True
+            return []
+
+        if (event.seq in self._tombstoned_seqs and in_rank < 2) or (
+            event.seq in self._redacted_seqs and in_rank < 1
+        ):
+            self.sequence_conflict_count += 1
+            self.needs_resync = True
+            return []
+
+        if self.terminal_reached or event.seq <= self.last_applied_seq:
             self.duplicate_count += 1
             return []
         if event.seq > self.last_applied_seq + 1:
             self.out_of_order_count += 1
             self._buffered[event.seq] = event
+            self._record_restriction(event)
             return []
         newly_applied: list[TurnWireEvent] = []
         self._buffered[event.seq] = event
         while (self.last_applied_seq + 1) in self._buffered:
+            if self.terminal_reached:
+                self._buffered.clear()
+                break
             nxt = self._buffered.pop(self.last_applied_seq + 1)
             self.last_applied_seq = nxt.seq
+            self._applied_by_seq[nxt.seq] = len(self.applied_events)
             self.applied_events.append(nxt)
+            self._record_restriction(nxt)
             newly_applied.append(nxt)
+            if nxt.event_type in TERMINAL_EVENT_TYPES:
+                self.terminal_reached = True
+                self._buffered.clear()
+                break
         return newly_applied
+
+    def apply_snapshot(self, snapshot: TurnSnapshotResponse) -> dict[str, Any]:
+        """Apply an authorized snapshot with strict monotonic epoch & contiguous-prefix gap checks."""
+        if self.turn_id is not None and snapshot.turn_id != self.turn_id:
+            self.sequence_conflict_count += 1
+            self.needs_resync = True
+            return {'stale_epoch_rejected': False, 'has_internal_gap': False, 'has_sequence_conflict': True, 'needs_resync': True, 'missing_seqs': []}
+
+        if self.last_known_memory_epoch is not None and (
+            snapshot.memory_epoch is None or snapshot.memory_epoch < self.last_known_memory_epoch
+        ):
+            self.stale_epoch_rejected_count += 1
+            return {'stale_epoch_rejected': True, 'has_internal_gap': False, 'has_sequence_conflict': False, 'needs_resync': False, 'missing_seqs': []}
+
+        self._buffered.clear()
+        raw_sorted = sorted(snapshot.events, key=lambda e: e.seq)
+        deduped: list[TurnWireEvent] = []
+        for ev in raw_sorted:
+            if deduped and deduped[-1].seq == ev.seq:
+                if deduped[-1] == ev:
+                    continue
+                self.sequence_conflict_count += 1
+                self.needs_resync = True
+                return {'stale_epoch_rejected': False, 'has_internal_gap': False, 'has_sequence_conflict': True, 'needs_resync': True, 'missing_seqs': []}
+            deduped.append(ev)
+
+        window_start = snapshot.min_retained_seq if snapshot.min_retained_seq >= 1 else 1
+
+        # P1-1 / R03: Symmetric 410 pre-window fail-closed purge on retention eviction with unknown or drifted epoch.
+        epoch_drifted_or_unknown = (
+            self.last_known_memory_epoch is None
+            or snapshot.memory_epoch != self.last_known_memory_epoch
+        )
+        pre_window_reconciled: list[TurnWireEvent] = []
+        if window_start > 1 and epoch_drifted_or_unknown:
+            for idx, existing in enumerate(self.applied_events):
+                if existing.seq >= window_start:
+                    continue
+                if existing.event_type == 'receipt' and not existing.tombstone and not existing.redacted:
+                    raw = existing.payload or {}
+                    safe_payload: dict[str, Any] = {
+                        k: copy.deepcopy(raw[k])
+                        for k in RECEIPT_AUTHORITATIVE_KEYS
+                        if k in raw
+                    }
+                    safe_payload['display_redacted'] = True
+                    safe_payload['display_summary'] = REDACTED_RECEIPT_PLACEHOLDER
+                    redacted_ev = TurnWireEvent(
+                        turn_id=existing.turn_id,
+                        seq=existing.seq,
+                        event_type='receipt',
+                        cursor=existing.cursor,
+                        tombstone=False,
+                        redacted=True,
+                        payload=safe_payload,
+                    )
+                    self.applied_events[idx] = redacted_ev
+                    self._record_restriction(redacted_ev)
+                    pre_window_reconciled.append(redacted_ev)
+                elif existing.event_type != 'status' and not existing.tombstone:
+                    tomb_ev = TurnWireEvent(
+                        turn_id=existing.turn_id,
+                        seq=existing.seq,
+                        event_type=existing.event_type,
+                        cursor=existing.cursor,
+                        tombstone=True,
+                        redacted=False,
+                        payload=None,
+                    )
+                    self.applied_events[idx] = tomb_ev
+                    self._record_restriction(tomb_ev)
+                    pre_window_reconciled.append(tomb_ev)
+
+        contiguous: list[TurnWireEvent] = []
+        missing: list[int] = []
+        has_gap = False
+        if not deduped:
+            if snapshot.last_seq > self.last_applied_seq:
+                has_gap = True
+                missing = list(range(max(window_start, self.last_applied_seq + 1), snapshot.last_seq + 1))
+        else:
+            expected = window_start
+            if deduped[0].seq > expected:
+                has_gap = True
+                unapplied_missing = [s for s in range(expected, deduped[0].seq) if s not in self._applied_by_seq]
+                missing = unapplied_missing or list(range(expected, deduped[0].seq))
+            else:
+                for ev in deduped:
+                    if ev.seq == expected:
+                        contiguous.append(ev)
+                        expected += 1
+                    elif ev.seq > expected:
+                        has_gap = True
+                        missing = list(range(expected, ev.seq))
+                        break
+                if not has_gap and snapshot.last_seq >= expected:
+                    has_gap = True
+                    missing = list(range(expected, snapshot.last_seq + 1))
+
+        has_conflict = False
+        max_safe = self.last_applied_seq
+        for ev in contiguous:
+            in_rank = _wire_restriction_rank(ev)
+            if ev.seq in self._applied_by_seq:
+                idx = self._applied_by_seq[ev.seq]
+                prev = self.applied_events[idx]
+                prev_rank = self._existing_rank(ev.seq, prev)
+                if in_rank > prev_rank:
+                    self.applied_events[idx] = ev
+                    self._record_restriction(ev)
+                elif in_rank < prev_rank or prev != ev:
+                    has_conflict = True
+                    self.sequence_conflict_count += 1
+                    break
+                max_safe = max(max_safe, ev.seq)
+            else:
+                if self.terminal_reached:
+                    break
+                if (ev.seq in self._tombstoned_seqs and in_rank < 2) or (
+                    ev.seq in self._redacted_seqs and in_rank < 1
+                ):
+                    has_conflict = True
+                    self.sequence_conflict_count += 1
+                    break
+                self.applied_events.append(ev)
+                self._record_restriction(ev)
+                max_safe = max(max_safe, ev.seq)
+                if ev.event_type in TERMINAL_EVENT_TYPES:
+                    self.terminal_reached = True
+
+        self.applied_events.sort(key=lambda e: e.seq)
+        self._applied_by_seq = {e.seq: i for i, e in enumerate(self.applied_events)}
+        self.last_applied_seq = max(self.last_applied_seq, max_safe)
+        if snapshot.memory_epoch is not None:
+            self.last_known_memory_epoch = (
+                max(self.last_known_memory_epoch, snapshot.memory_epoch)
+                if self.last_known_memory_epoch is not None
+                else snapshot.memory_epoch
+            )
+        self.needs_resync = has_gap or has_conflict
+        self.missing_gap_seqs = list(missing)
+        if not self.needs_resync and snapshot.status in ('completed', 'stopped') and self.last_applied_seq >= snapshot.last_seq:
+            self.terminal_reached = True
+        return {
+            'stale_epoch_rejected': False,
+            'has_internal_gap': has_gap,
+            'has_sequence_conflict': has_conflict,
+            'needs_resync': self.needs_resync,
+            'missing_seqs': list(missing),
+            'pre_window_fail_closed_triggered': bool(pre_window_reconciled),
+            'reconciled_pre_window_events': pre_window_reconciled,
+        }
 
     @property
     def resume_after_seq(self) -> int:
@@ -813,8 +1088,18 @@ class V4TurnEngine:
         self._turn_by_run: dict[tuple[str, str], str] = {}
         self._turns: dict[str, _TurnRuntimeState] = {}
         self._payloads: dict[tuple[str, str], dict[str, Any]] = {}
+        self._episodes: dict[tuple[str, str], tuple[str, str | None]] = {}
+        self._authorized_journeys: dict[str, set[str]] = {}
+        self._require_registered_journeys: bool = False
         self._focus_frames: dict[tuple[str, str, str, int], FocusFrameRecord] = {}
         self._active_view_focus: dict[tuple[str, str, str], FocusFrameRecord] = {}
+
+    def register_journey(self, scope: str, journey_id: str) -> None:
+        """Register an authorized journey for `scope` (enables strict R01 journey ownership checks)."""
+        scope = self._require_scope(scope)
+        with self._lock:
+            self._require_registered_journeys = True
+            self._authorized_journeys.setdefault(scope, set()).add(journey_id)
 
     @property
     def permits(self) -> DispatchPermitCoordinator:
@@ -919,6 +1204,28 @@ class V4TurnEngine:
                 # P1-3: defer reading mutable rt.status/timing until AFTER self._lock is released
                 replay_tuple = (existing, rt, active_rev, active_fid)
             else:
+                if (
+                    req.journey_id is not None
+                    and self._require_registered_journeys
+                    and req.journey_id not in self._authorized_journeys.get(scope, ())
+                ):
+                    raise TurnAccessDeniedError('referenced journey unavailable in current scope')
+
+                # P09 / R01 parity with PG `pg_store.py:1880-1886`: enforce immutable (episode_kind, journey_id)!
+                episode_kind = MODE_TO_EPISODE_KIND[req.mode]
+                ep_key = (scope, req.episode_id)
+                existing_ep = self._episodes.get(ep_key)
+                if existing_ep is not None:
+                    ex_kind, ex_journey_id = existing_ep
+                    if ex_kind != episode_kind:
+                        raise FocusRevisionConflictError(
+                            f'dialogue episode kind mismatch: existing={ex_kind!r}, requested={episode_kind!r}'
+                        )
+                    if ex_journey_id != req.journey_id:
+                        raise FocusRevisionConflictError(
+                            'dialogue episode journey_id conflicts with existing episode binding'
+                        )
+
                 view_key = (scope, req.view.device_alias, req.view.view_id)
                 frame_key = (scope, req.view.device_alias, req.view.view_id, req.view.revision)
                 legs_tuple = tuple((leg.leg_no, leg.city_key) for leg in req.legs)
@@ -955,6 +1262,9 @@ class V4TurnEngine:
                         created_at=now_iso,
                     )
                     self._focus_frames[frame_key] = frame
+
+                if existing_ep is None:
+                    self._episodes[ep_key] = (episode_kind, req.journey_id)
 
                 current_active = self._active_view_focus.get(view_key)
                 if current_active is None or frame.revision >= current_active.revision:
@@ -1201,14 +1511,15 @@ class V4TurnEngine:
                     rt.status_events_count += 1
                 elif event_type in USEFUL_EVENT_TYPES:
                     rt.status = 'running'
-                    # P1-5: only genuinely emittable (provenance_complete, non-fenced, non-empty) counts as useful!
-                    is_actually_useful = (not fenced_now) and (payload is not None)
+                    # P1-5 & P07/P08/R05: only genuinely emittable (provenance_complete, non-fenced, readable)
+                    # content counts as useful — bare metadata like `{'block_id': 'meta'}` NEVER pollutes T_useful!
+                    is_actually_useful = (not fenced_now) and is_readable_useful_payload(event_type, payload)
                     if is_actually_useful:
                         if event_type == 'verified_block':
                             rt.verified_block_count += 1
                         if rt.t_useful_ms is None:
                             rt.t_useful_ms = elapsed
-                        if rt.t_text_ms is None and event_type in ('verified_block', 'proposal'):
+                        if rt.t_text_ms is None and event_type in ('verified_block', 'proposal') and payload_has_readable_prose(payload):
                             rt.t_text_ms = elapsed
                         if event_type == 'receipt' and rt.t_save_ms is None:
                             rt.t_save_ms = elapsed

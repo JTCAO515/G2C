@@ -1654,6 +1654,513 @@ test('R1 P1-2, P1-3, P1-4 & P2-1/P2-4/P2-5: fresh viewId, immutable frame sync, 
 });
 
 // ---------------------------------------------------------------------------
+// 14. Build 109 WS-0 P0 Regression Proofs (P02, P04, P06, P08, P09, P10, R01-R05)
+// ---------------------------------------------------------------------------
+
+test('WS-0 P02 & R03: strict monotonic epoch drops late e5 snapshot and permanently blocks e6 tombstone resurrection', () => {
+  const rec = new CursorStreamReconciler({ initialMemoryEpoch: 5, locale: 'zh' });
+  rec.ingest({
+    turn_id: 't_p02',
+    seq: 1,
+    event_type: 'verified_block',
+    cursor: 'seq:1',
+    tombstone: false,
+    redacted: false,
+    payload: { text: 'SYNTHETIC_HOTEL Rosewood secret note' },
+  });
+
+  // Advance to epoch 6 with tombstone on seq=1
+  const resE6 = rec.applySnapshot({
+    turn_id: 't_p02',
+    status: 'running',
+    last_seq: 1,
+    memory_epoch: 6,
+    events: [
+      {
+        turn_id: 't_p02',
+        seq: 1,
+        event_type: 'verified_block',
+        cursor: 'seq:1',
+        tombstone: true,
+        redacted: false,
+        payload: null,
+      },
+    ],
+  });
+  assert.equal(resE6.staleEpochRejected, false);
+  assert.equal(rec.lastKnownMemoryEpoch, 6);
+  assert.equal(rec.appliedEvents[0].tombstone, true);
+  assert.equal(rec.appliedEvents[0].payload, null);
+
+  // Late e5 snapshot with plaintext seq=1 MUST be dropped outright!
+  const resLate = rec.applySnapshot({
+    turn_id: 't_p02',
+    status: 'completed',
+    last_seq: 1,
+    memory_epoch: 5,
+    events: [
+      {
+        turn_id: 't_p02',
+        seq: 1,
+        event_type: 'verified_block',
+        cursor: 'seq:1',
+        tombstone: false,
+        redacted: false,
+        payload: { text: 'SYNTHETIC_HOTEL resurrected' },
+      },
+    ],
+  });
+  assert.equal(resLate.staleEpochRejected, true);
+  assert.equal(rec.lastKnownMemoryEpoch, 6);
+  assert.equal(rec.staleEpochRejectedCount, 1);
+  assert.equal(rec.appliedEvents[0].tombstone, true);
+  assert.equal(rec.appliedEvents[0].payload, null);
+  assert.equal(rec.terminalReached, false);
+
+  // Initialized epoch 6 MUST NOT regress back to null either
+  const resNull = rec.applySnapshot({
+    turn_id: 't_p02',
+    status: 'completed',
+    last_seq: 1,
+    memory_epoch: null,
+    events: [
+      {
+        turn_id: 't_p02',
+        seq: 1,
+        event_type: 'verified_block',
+        cursor: 'seq:1',
+        tombstone: false,
+        redacted: false,
+        payload: { text: 'SYNTHETIC_HOTEL null epoch' },
+      },
+    ],
+  });
+  assert.equal(resNull.staleEpochRejected, true);
+  assert.equal(rec.lastKnownMemoryEpoch, 6);
+
+  // Same-epoch e6 snapshot or live replay MUST NOT resurrect tombstoned seq=1!
+  const resSame = rec.applySnapshot({
+    turn_id: 't_p02',
+    status: 'running',
+    last_seq: 1,
+    memory_epoch: 6,
+    events: [
+      {
+        turn_id: 't_p02',
+        seq: 1,
+        event_type: 'verified_block',
+        cursor: 'seq:1',
+        tombstone: false,
+        redacted: false,
+        payload: { text: 'SYNTHETIC_HOTEL same epoch' },
+      },
+    ],
+  });
+  assert.equal(resSame.hasSequenceConflict, true);
+  assert.equal(rec.appliedEvents[0].tombstone, true);
+  assert.equal(rec.appliedEvents[0].payload, null);
+
+  const liveResurrect = rec.ingest({
+    turn_id: 't_p02',
+    seq: 1,
+    event_type: 'verified_block',
+    cursor: 'seq:1',
+    tombstone: false,
+    redacted: false,
+    payload: { text: 'SYNTHETIC_HOTEL live replay' },
+  });
+  assert.deepEqual(liveResurrect, []);
+  assert.equal(rec.appliedEvents[0].tombstone, true);
+  assertPrivacyClean(JSON.stringify(rec.appliedEvents), ['SYNTHETIC_HOTEL', 'Rosewood']);
+
+  // R1 P1-1: Invalid memory_epoch values (-5, "5", NaN, 1.5, true) rejected even when currentEpoch is null/undefined!
+  for (const badEpoch of [-5, '5', Number.NaN, 1.5, true]) {
+    assert.throws(
+      () => new CursorStreamReconciler({ initialMemoryEpoch: badEpoch }),
+      SseContractError,
+      `constructor must reject bad initialMemoryEpoch ${String(badEpoch)}`,
+    );
+    const freshRec = new CursorStreamReconciler({ initialMemoryEpoch: null });
+    assert.throws(
+      () =>
+        freshRec.applySnapshot({
+          turn_id: 't_bad_ep',
+          status: 'running',
+          last_seq: 0,
+          memory_epoch: badEpoch,
+          events: [],
+        }),
+      SseContractError,
+      `applySnapshot must reject bad memory_epoch ${String(badEpoch)}`,
+    );
+  }
+});
+
+test('WS-0 P04: redacted committed receipt strips sensitive display_summary and preserves SAVED outcome', () => {
+  const normalized = normalizeWireEvent(
+    {
+      turn_id: 't_p04',
+      seq: 2,
+      event_type: 'receipt',
+      cursor: 'seq:2',
+      tombstone: false,
+      redacted: true,
+      payload: {
+        action_id: 'act_p04',
+        outcome: 'SAVED',
+        journey_id: 'J1',
+        journey_version: 8,
+        basis_id: 'b_8',
+        display_summary: 'SYNTHETIC_HOTEL Rosewood Suite #8812',
+        hotel_name: 'Rosewood Beijing',
+        booking_ref: 'BK-99812',
+      },
+    },
+    { locale: 'en' },
+  );
+  assert.equal(normalized.redacted, true);
+  assert.equal(normalized.payload.outcome, 'SAVED');
+  assert.equal(normalized.payload.journey_version, 8);
+  assert.equal(normalized.payload.action_id, 'act_p04');
+  assert.equal(normalized.payload.display_redacted, true);
+  assert.equal(normalized.payload.hotel_name, undefined);
+  assert.equal(normalized.payload.booking_ref, undefined);
+  assertPrivacyClean(JSON.stringify(normalized), ['SYNTHETIC_HOTEL', 'Rosewood', 'BK-99812']);
+});
+
+test('WS-0 P06 & R04: snapshot internal gap [1, 3] stops cursor at 1 with needsResync and same-seq conflict fails closed', () => {
+  const rec = new CursorStreamReconciler({ initialMemoryEpoch: 1, locale: 'en' });
+  const gapRes = rec.applySnapshot({
+    turn_id: 't_p06',
+    status: 'completed',
+    last_seq: 3,
+    memory_epoch: 1,
+    events: [
+      { turn_id: 't_p06', seq: 1, event_type: 'verified_block', cursor: 'seq:1', payload: { text: 'Block 1' } },
+      { turn_id: 't_p06', seq: 3, event_type: 'end', cursor: 'seq:3', payload: { outcome: 'done' } },
+    ],
+  });
+  assert.equal(gapRes.hasInternalGap, true);
+  assert.deepEqual(gapRes.missingSeqs, [2]);
+  assert.equal(gapRes.needsResync, true);
+  assert.equal(rec.resumeAfterSeq, 1);
+  assert.equal(rec.resumeLastEventId, 'seq:1');
+  assert.deepEqual(
+    rec.appliedEvents.map((e) => e.seq),
+    [1],
+  );
+  assert.equal(rec.terminalReached, false);
+  assert.equal(rec.needsResync, true);
+
+  // Tail gap: events [1, 2] with last_seq: 4 stops at 2
+  const recTail = new CursorStreamReconciler({ initialMemoryEpoch: 1, locale: 'en' });
+  const tailRes = recTail.applySnapshot({
+    turn_id: 't_tail',
+    status: 'completed',
+    last_seq: 4,
+    memory_epoch: 1,
+    events: [
+      { turn_id: 't_tail', seq: 1, event_type: 'verified_block', cursor: 'seq:1', payload: { text: 'A' } },
+      { turn_id: 't_tail', seq: 2, event_type: 'verified_block', cursor: 'seq:2', payload: { text: 'B' } },
+    ],
+  });
+  assert.equal(tailRes.hasInternalGap, true);
+  assert.deepEqual(tailRes.missingSeqs, [3, 4]);
+  assert.equal(tailRes.needsResync, true);
+  assert.equal(recTail.resumeAfterSeq, 2);
+  assert.equal(recTail.terminalReached, false);
+
+  // Same-seq different content fails closed without overwriting or re-emitting
+  const conflictOut = rec.ingest({
+    turn_id: 't_p06',
+    seq: 1,
+    event_type: 'verified_block',
+    cursor: 'seq:1',
+    payload: { text: 'Tampered Block 1' },
+  });
+  assert.deepEqual(conflictOut, []);
+  assert.equal(rec.sequenceConflictCount, 1);
+  assert.equal(rec.appliedEvents[0].payload.text, 'Block 1');
+
+  // R1 P0-1: Default windowStart MUST be 1 when min_retained_seq is omitted!
+  // (a) Initial lastAppliedSeq=0 receiving [2, 3] stops at 0 with missingSeqs=[1], terminalReached=false
+  const recLead = new CursorStreamReconciler({ initialMemoryEpoch: 1, locale: 'en' });
+  const leadRes = recLead.applySnapshot({
+    turn_id: 't_lead',
+    status: 'completed',
+    last_seq: 3,
+    memory_epoch: 1,
+    events: [
+      { turn_id: 't_lead', seq: 2, event_type: 'verified_block', cursor: 'seq:2', payload: { text: 'B2' } },
+      { turn_id: 't_lead', seq: 3, event_type: 'end', cursor: 'seq:3', payload: { outcome: 'done' } },
+    ],
+  });
+  assert.equal(leadRes.hasInternalGap, true);
+  assert.deepEqual(leadRes.missingSeqs, [1]);
+  assert.equal(leadRes.needsResync, true);
+  assert.equal(recLead.resumeAfterSeq, 0);
+  assert.equal(recLead.terminalReached, false);
+
+  // (b) After applying seq=1, receiving [3, 4] without min_retained_seq stops at 1 with missingSeqs=[2]
+  const recMid = new CursorStreamReconciler({ initialMemoryEpoch: 1, locale: 'en' });
+  recMid.ingest({ turn_id: 't_mid', seq: 1, event_type: 'verified_block', cursor: 'seq:1', payload: { text: 'B1' } });
+  const midRes = recMid.applySnapshot({
+    turn_id: 't_mid',
+    status: 'completed',
+    last_seq: 4,
+    memory_epoch: 1,
+    events: [
+      { turn_id: 't_mid', seq: 3, event_type: 'verified_block', cursor: 'seq:3', payload: { text: 'B3' } },
+      { turn_id: 't_mid', seq: 4, event_type: 'end', cursor: 'seq:4', payload: { outcome: 'done' } },
+    ],
+  });
+  assert.equal(midRes.hasInternalGap, true);
+  assert.deepEqual(midRes.missingSeqs, [2]);
+  assert.equal(midRes.needsResync, true);
+  assert.equal(recMid.resumeAfterSeq, 1);
+  assert.equal(recMid.terminalReached, false);
+});
+
+test('WS-0 P08 & R05: metadata-only, buttons-only, hidden tab, incomplete batch & partial plan never fake T_useful or T_text', () => {
+  let mono = 1000;
+  const tracker = new TurnMetricsTracker({ monoNow: () => mono });
+  tracker.markSent(1000);
+
+  mono = 1100;
+  tracker.recordRenderedEvent(
+    normalizeWireEvent({ turn_id: 't_p08', seq: 1, event_type: 'verified_block', payload: { block_id: 'meta' } }),
+  );
+  mono = 1150;
+  tracker.recordRenderedEvent(
+    normalizeWireEvent({
+      turn_id: 't_p08',
+      seq: 2,
+      event_type: 'verified_block',
+      payload: { type: 'tool_action_strip', buttons: [{ id: 'b1', label: 'Open' }] },
+    }),
+  );
+  mono = 1200;
+  tracker.recordRenderedEvent(
+    normalizeWireEvent({
+      turn_id: 't_p08',
+      seq: 3,
+      event_type: 'verified_block',
+      payload: { plan_verified: false, text: 'Unverified partial Day 1' },
+    }),
+  );
+  mono = 1250;
+  tracker.recordRenderedEvent(
+    normalizeWireEvent({ turn_id: 't_p08', seq: 4, event_type: 'verified_block', payload: { text: 'Hidden tab prose' } }),
+    { renderMonoMs: 1250, isVisible: false },
+  );
+  mono = 1300;
+  tracker.recordRenderedEvent(
+    normalizeWireEvent({ turn_id: 't_p08', seq: 5, event_type: 'verified_block', payload: { text: 'Incomplete batch' } }),
+    { renderMonoMs: 1300, isVisible: true, batchComplete: false },
+  );
+
+  // R1 P0-3: Top-level `type` MUST disqualify non-useful blocks even with `text` or `items`!
+  const topLevelDisqualified = [
+    { type: 'tool_action_strip', text: 'Open map' },
+    { type: 'buttons', items: [{ label: 'Book' }] },
+    { type: 'skeleton', text: 'Loading day 1...' },
+    { type: 'clarify', text: 'Which branch?' },
+    { type: 'help', text: 'Call 120' },
+  ];
+  topLevelDisqualified.forEach((payload, i) => {
+    tracker.recordRenderedEvent(
+      normalizeWireEvent({ turn_id: 't_p08', seq: 10 + i, event_type: 'verified_block', payload }),
+      { renderMonoMs: 1310 + i },
+    );
+  });
+
+  let snap = tracker.snapshot();
+  assert.equal(snap.tUsefulMs, null);
+  assert.equal(snap.tTextMs, null);
+  assert.equal(snap.verifiedBlockCount, 0);
+  assert.equal(snap.hasUsefulOutput, false);
+
+  // Structured readable card sets tUsefulMs without faking tTextMs
+  mono = 1400;
+  tracker.recordRenderedEvent(
+    normalizeWireEvent({
+      turn_id: 't_p08',
+      seq: 6,
+      event_type: 'verified_block',
+      payload: { cards: [{ name_zh: '陈家祠', city_key: 'CN_440100' }] },
+    }),
+  );
+  snap = tracker.snapshot();
+  assert.equal(snap.tUsefulMs, 400);
+  assert.equal(snap.tTextMs, null);
+  assert.equal(snap.verifiedBlockCount, 1);
+
+  // Visible complete prose subsequently sets tTextMs
+  mono = 1550;
+  tracker.recordRenderedEvent(
+    normalizeWireEvent({ turn_id: 't_p08', seq: 7, event_type: 'verified_block', payload: { text: '广州早茶推荐。' } }),
+  );
+  snap = tracker.snapshot();
+  assert.equal(snap.tUsefulMs, 400);
+  assert.equal(snap.tTextMs, 550);
+  assert.equal(snap.verifiedBlockCount, 2);
+});
+
+test('WS-0 P09, P10 & R01: cross-mode episode allocation matches PG contract and rejects invalid wire bounds', () => {
+  let nowMs = Date.parse('2026-12-26T06:00:00Z');
+  const ctrl = new ViewGenerationController({
+    deviceAlias: 'web_u',
+    viewId: 'tab_p09',
+    now: () => nowMs,
+  });
+
+  // 1) preview (explore) on ep_food
+  const f1 = ctrl.transitionFocus({
+    episodeId: 'ep_food',
+    journeyId: null,
+    mode: 'preview',
+    legs: [{ leg_no: 1, city_key: 'CN_110000' }],
+    memoryEpoch: 1,
+  });
+  const req1 = ctrl.buildTurnCreatePayload({ requestId: 'req_w_1', inputRef: 'in_1', locale: 'zh' });
+  assert.equal(f1.episodeId, 'ep_food');
+  assert.equal(req1.episode_id, 'ep_food');
+  assert.equal(req1.mode, 'preview');
+  assert.equal(req1.view.revision, 1);
+
+  // 2) attachRenderedMenuHandle -> inspect (object) MUST mint a fresh episodeId != ep_food!
+  const f2 = ctrl.attachRenderedMenuHandle({
+    handleId: 'r_food_m3',
+    venueId: 'venue_a',
+    venueName: 'A分店',
+    cityKey: 'CN_110000',
+    menuVersion: 'M3',
+    dishIds: ['d1'],
+    wasDisplayed: true,
+  });
+  const req2 = ctrl.buildTurnCreatePayload({ requestId: 'req_w_2', inputRef: 'in_2', locale: 'zh' });
+  assert.equal(f2.mode, 'inspect');
+  assert.notEqual(f2.episodeId, 'ep_food');
+  assert.equal(req2.episode_id, f2.episodeId);
+  assert.equal(req2.view.revision, 2);
+
+  // 3) After 10-min TTL expiry, buildTurnCreatePayload transitions back to preview (explore) with a fresh episodeId!
+  nowMs += DEFAULT_MENU_HANDLE_TTL_MS + 1000;
+  const req3 = ctrl.buildTurnCreatePayload({ requestId: 'req_w_3', inputRef: 'in_3', locale: 'zh' });
+  assert.equal(req3.mode, 'preview');
+  assert.notEqual(req3.episode_id, f2.episodeId);
+  assert.equal(req3.view.revision, 3);
+  assert.equal(req3.focus_refs.subject, undefined);
+
+  // Direct transitionFocus reusing ep_food (explore) with inspect (object) throws FocusRevisionConflictError
+  assert.throws(
+    () =>
+      ctrl.transitionFocus({
+        episodeId: 'ep_food',
+        journeyId: null,
+        mode: 'inspect',
+        legs: [{ leg_no: 1, city_key: 'CN_110000' }],
+        memoryEpoch: 1,
+      }),
+    FocusRevisionConflictError,
+  );
+
+  // Direct transitionFocus reusing an edit episode across different journeyId throws FocusRevisionConflictError
+  ctrl.transitionFocus({
+    episodeId: 'ep_j1_edit',
+    journeyId: 'J1',
+    mode: 'edit',
+    legs: [{ leg_no: 1, city_key: 'CN_110000' }],
+    memoryEpoch: 1,
+  });
+  assert.throws(
+    () =>
+      ctrl.transitionFocus({
+        episodeId: 'ep_j1_edit',
+        journeyId: 'J2',
+        mode: 'edit',
+        legs: [{ leg_no: 1, city_key: 'CN_440100' }],
+        memoryEpoch: 1,
+      }),
+    FocusRevisionConflictError,
+  );
+
+  // R01 wire bounds: revision=0, 17 legs, slash/space in handles all rejected
+  assert.throws(
+    () =>
+      ctrl.transitionFocus({
+        episodeId: 'ep_rev0',
+        mode: 'preview',
+        legs: [{ leg_no: 1, city_key: 'CN_110000' }],
+        explicitRevision: 0,
+      }),
+    FocusValidationError,
+  );
+  assert.throws(
+    () =>
+      ctrl.transitionFocus({
+        episodeId: 'ep_17legs',
+        mode: 'preview',
+        legs: Array.from({ length: 17 }, (_, i) => ({ leg_no: i + 1, city_key: 'CN_110000' })),
+      }),
+    FocusValidationError,
+  );
+  assert.throws(
+    () =>
+      ctrl.transitionFocus({
+        episodeId: 'ep_bad_slash',
+        mode: 'preview',
+        focusRefs: { subject: 'bad/slash' },
+      }),
+    FocusValidationError,
+  );
+
+  // R1 P2-5: Monotonic memoryEpoch in transitionFocus (never regress 6 -> 5 or null) & copyPaceOnlyToCity uses resolveEpisodeId!
+  const monoCtrl = new ViewGenerationController({ deviceAlias: 'web_mono', viewId: 'tab_mono' });
+  const m1 = monoCtrl.transitionFocus({
+    episodeId: 'ep_mono_1',
+    mode: 'preview',
+    legs: [{ leg_no: 1, city_key: 'CN_110000' }],
+    memoryEpoch: 6,
+  });
+  assert.equal(m1.memoryEpoch, 6);
+  const m2 = monoCtrl.transitionFocus({
+    episodeId: 'ep_mono_1',
+    mode: 'preview',
+    legs: [{ leg_no: 1, city_key: 'CN_110000' }],
+    memoryEpoch: 5,
+  });
+  assert.equal(m2.memoryEpoch, 6, 'transitionFocus must not regress epoch 6 -> 5');
+  const m3 = monoCtrl.transitionFocus({
+    episodeId: 'ep_mono_1',
+    mode: 'preview',
+    legs: [{ leg_no: 1, city_key: 'CN_110000' }],
+    memoryEpoch: null,
+  });
+  assert.equal(m3.memoryEpoch, 6, 'transitionFocus must not regress epoch 6 -> null');
+
+  // copyPaceOnlyToCity after an inspect episode MUST allocate a fresh explore episodeId via resolveEpisodeId!
+  const insp = monoCtrl.attachRenderedMenuHandle({
+    handleId: 'r_mono_m1',
+    venueId: 'v1',
+    venueName: 'A分店',
+    cityKey: 'CN_110000',
+    menuVersion: 'M1',
+    dishIds: ['d1'],
+    wasDisplayed: true,
+  });
+  const paceFrame = monoCtrl.copyPaceOnlyToCity({
+    sourcePace: 'relaxed',
+    targetCityKey: 'CN_440100',
+    episodeId: insp.episodeId, // incompatible object episodeId -> resolveEpisodeId mints fresh explore episode!
+    memoryEpoch: 5,
+  });
+  assert.equal(paceFrame.mode, 'preview');
+  assert.notEqual(paceFrame.episodeId, insp.episodeId);
+  assert.equal(paceFrame.memoryEpoch, 6);
+});
+
+// ---------------------------------------------------------------------------
 // 8. Adversarial Case #17: Cross-Trip Automatic Archive Collapse (Read-Only)
 // ---------------------------------------------------------------------------
 

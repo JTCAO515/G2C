@@ -70,6 +70,19 @@ from cj_api.lio_v4.execution_bridge import (
     V4ExecutionBridge,
     V4ExecutionCounters,
 )
+from cj_api.lio_v4.ports_and_constants import (
+    APPROVED_MODEL_PROVIDERS,
+    FORBIDDEN_MODEL_PROVIDERS,
+    PLANNING_CONTEXT_EFFECT,
+    SOURCE_LANGUAGE_EFFECT,
+    PlanningDetails,
+    PortAuthorizationError,
+    UnknownBillingStateError,
+    V4EngineUnavailableError,
+    register_planning_needs,
+    unsaved_plan_answer,
+    verify_port_authorized,
+)
 from cj_api.lio_v4.pg_store import PgV4TurnStore, _PG_REVOKE_BATCH_SIZE, _coerce_all_root_uuids
 from cj_api.lio_v4_geo import (
     CanonicalGeoRegistry,
@@ -121,12 +134,13 @@ RETIRED_LEGACY_STEMS: frozenset[str] = frozenset({
 
 # Strictly shrink-only frozen legacy drain-window allowlist for backend/ non-test modules.
 # NEVER add new modules here; entries may ONLY be removed as legacy drain files are deleted.
+# WS-0 R14: local_lio_pipeline_inputs.py & local_lio_pipeline_sources.py migrated onto
+# pure v4 `lio_v4.ports_and_constants` (7 -> 5 direct importers: 4 pinned in c0.source.json +
+# backend/runtime_adapter/configuration.py).
 FROZEN_DIRECT_LEGACY_IMPORTERS: frozenset[str] = frozenset({
     'backend/cj_api/local_lio_calendar.py',
     'backend/cj_api/local_lio_exploration.py',
     'backend/cj_api/local_lio_national.py',
-    'backend/cj_api/local_lio_pipeline_inputs.py',
-    'backend/cj_api/local_lio_pipeline_sources.py',
     'backend/cj_api/real_services.py',
     'backend/runtime_adapter/configuration.py',
 })
@@ -141,7 +155,6 @@ FROZEN_TRANSITIVE_LEGACY_IMPORTERS: frozenset[str] = frozenset({
     'backend/cj_api/local_lio_pipeline.py',
     'backend/cj_api/local_lio_pipeline_generation.py',
     'backend/cj_api/local_lio_pipeline_inputs.py',
-    'backend/cj_api/local_lio_pipeline_sources.py',
     'backend/cj_api/real_services.py',
     'backend/cj_api/rejected_intake_capture.py',
     'backend/cj_api/runtime_actor_originals.py',
@@ -2158,6 +2171,336 @@ class R1AdversarialReviewHardeningTests(unittest.TestCase):
             v4_no_legacy_fallback=True,
         )
         self.assertEqual(r_direct_ok.intent.key, 'trip_edit')
+
+
+# ===========================================================================
+# 6. Build 109 WS-0 R14 — Legacy Constant Migration & Strict Fail-Closed Cutoff
+# ===========================================================================
+
+class WS0R14LegacyCutoffAndFailClosedTests(unittest.TestCase):
+    """WS-0 R14: pure v4 constants migration + missing engine / unauthorized port / unknown billing fail-closed."""
+
+    def setUp(self) -> None:
+        self._env = patch.dict(os.environ, {'CJ_ENV': 'local'})
+        self._env.start()
+        self.addCleanup(self._env.stop)
+
+    def test_r14_migrated_ports_and_constants_parity_with_zero_legacy_imports(self) -> None:
+        from cj_api.local_lio_planning import (
+            ITINERARY_PREVIEW_VERSION as LEGACY_PREVIEW_VERSION,
+            PlanningDetails as LegacyPlanningDetails,
+            unsaved_plan_answer as legacy_unsaved_plan_answer,
+        )
+
+        self.assertEqual(ITINERARY_PREVIEW_VERSION, LEGACY_PREVIEW_VERSION)
+        self.assertEqual(PLANNING_CONTEXT_EFFECT, 'lio_planning_context.1:')
+        self.assertEqual(SOURCE_LANGUAGE_EFFECT, 'lio_source_language.1:')
+        self.assertIn('gemini', APPROVED_MODEL_PROVIDERS)
+        self.assertIn('anthropic', FORBIDDEN_MODEL_PROVIDERS)
+        self.assertIn('claude', FORBIDDEN_MODEL_PROVIDERS)
+
+        # Verify pure v4 PlanningDetails & unsaved_plan_answer behave identically to legacy
+        class _FakeWorker:
+            def __init__(self) -> None:
+                self.events: list[tuple[str, Any]] = []
+                self.message_context = SimpleNamespace(active_original=lambda b: SimpleNamespace(id='orig-1'))
+
+            def _event(self, binding, state, kind, payload=None, mutation=None):
+                _ = (binding, mutation)
+                self.events.append((kind, payload))
+                return SimpleNamespace(sequence=state.sequence + 1, kind=kind, payload=payload)
+
+        w_v4, w_leg = _FakeWorker(), _FakeWorker()
+        b = SimpleNamespace(scope='acct:r14', run_id='run-r14')
+        unsaved_plan_answer(w_v4, b, SimpleNamespace(sequence=0), 'zh', retained=True)
+        legacy_unsaved_plan_answer(w_leg, b, SimpleNamespace(sequence=0), 'zh', retained=True)
+        self.assertEqual(w_v4.events, w_leg.events)
+
+        details = PlanningDetails(city='CN_440100', fields={'days': 3}, clarification=None, references=())
+        legacy_details = LegacyPlanningDetails(city='CN_440100', fields={'days': 3}, clarification=None, references=())
+        self.assertEqual(details.city, legacy_details.city)
+        self.assertEqual(details.fields, legacy_details.fields)
+
+        # Verify register_planning_needs emits BOUND_EFFECT cleanly without importing local_lio_planning
+        w_reg = _FakeWorker()
+        register_planning_needs(w_reg, b, SimpleNamespace(sequence=0), details)
+        self.assertEqual(w_reg.events[0][0], 'effect_committed')
+
+        # Verify local_lio_pipeline_inputs.py & local_lio_pipeline_sources.py are off direct legacy imports!
+        mod_to_file, graph, _dyn = _build_backend_import_graph()
+        direct = {
+            mod_to_file[m].relative_to(REPO_ROOT).as_posix()
+            for m, edges in graph.items()
+            if edges & RETIRED_LEGACY_MODULES
+        }
+        self.assertNotIn('backend/cj_api/local_lio_pipeline_inputs.py', direct)
+        self.assertNotIn('backend/cj_api/local_lio_pipeline_sources.py', direct)
+
+    def test_r14_missing_engine_returns_503_and_bridge_fails_closed(self) -> None:
+        # 1) Default FastAPI app without v4 turn engine returns 503 V2_TURNS_UNAVAILABLE (never falls back to legacy!)
+        app = create_app(
+            _v4_turns_engine=None,
+            _v4_turns_scope_resolver=lambda r: r.headers.get('X-Test-Auth-Scope'),
+        )
+        with TestClient(app) as client:
+            resp = client.post(
+                '/v2/turns',
+                json={
+                    'request_id': 'req-r14-no-engine',
+                    'episode_id': 'ep-r14-no-engine',
+                    'journey_id': None,
+                    'mode': 'preview',
+                    'view': {'device_alias': 'ios-u', 'view_id': 'v1', 'revision': 1},
+                    'legs': [{'leg_no': 1, 'city_key': 'CN_440100'}],
+                    'memory_epoch': None,
+                    'locale': 'zh',
+                    'input_ref': 'in_no_engine',
+                },
+                headers={'X-Test-Auth-Scope': 'acct:r14-no-eng'},
+            )
+            self.assertEqual(resp.status_code, 503, resp.text)
+            self.assertEqual(resp.json()['error']['code'], 'V2_TURNS_UNAVAILABLE')
+
+        # 2) Direct V4ExecutionBridge with engine=None raises V4EngineUnavailableError!
+        bridge = V4ExecutionBridge(planner=DualTrackPlanner())
+        with self.assertRaises(V4EngineUnavailableError):
+            bridge.create_and_execute_plan_turn(
+                None,
+                'acct:r14-no-eng',
+                TurnCreateRequest(
+                    request_id='req-r14-none',
+                    episode_id='ep-r14-none',
+                    journey_id=None,
+                    mode='preview',
+                    view=ViewGenerationInput(device_alias='ios-u', view_id='v1', revision=1),
+                    legs=[FocusLegInput(leg_no=1, city_key='CN_440100')],
+                    memory_epoch=None,
+                    locale='zh',
+                    input_ref='in_none',
+                ),
+            )
+        self.assertEqual(bridge.legacy_planning_entry_count, 0)
+
+    def test_r14_unauthorized_forbidden_vendor_drill_and_legacy_ports_fail_closed_zero_calls(self) -> None:
+        clock = _StepMonoClock()
+        scope = 'acct:r14-ports'
+        fence = InMemoryFenceAuthorizer()
+        fence.initialize_epoch(scope, epoch=1)
+        engine = V4TurnEngine(mac_key=b'r' * 32, fence_authorizer=fence, mono_clock_ms=clock.ms)
+
+        # Direct unit checks on verify_port_authorized
+        with self.assertRaises(PortAuthorizationError):
+            verify_port_authorized(SimpleNamespace(authorized=False), port_kind='amap_port')
+        with self.assertRaises(PortAuthorizationError):
+            verify_port_authorized(SimpleNamespace(provider='anthropic', model_id='claude-3-7-sonnet'), port_kind='selector_port')
+        with self.assertRaises(PortAuthorizationError):
+            verify_port_authorized(SimpleNamespace(provider='unapproved_shadow_vendor'), port_kind='selector_port')
+        with self.assertRaises(PortAuthorizationError):
+            verify_port_authorized(SimpleNamespace(is_recovery_drill=True), port_kind='amap_port')
+        with self.assertRaises(PortAuthorizationError):
+            verify_port_authorized(SimpleNamespace(module_name='cj_api.local_lio_planning'), port_kind='selector_port')
+        with self.assertRaises(PortAuthorizationError):
+            verify_port_authorized(SimpleNamespace(module_name='deploy.hk.memory_erasure_recover_tool'), port_kind='amap_port')
+
+        # R1 P1-2: Module objects, functions, classes from retired legacy modules & independent `vendor` bypasses MUST all fail closed!
+        from cj_api import local_lio_planning as legacy_planning_mod
+        with self.assertRaises(PortAuthorizationError):
+            verify_port_authorized(legacy_planning_mod, port_kind='selector_port')
+        with self.assertRaises(PortAuthorizationError):
+            verify_port_authorized(legacy_planning_mod.unsaved_plan_answer, port_kind='selector_port')
+        with self.assertRaises(PortAuthorizationError):
+            verify_port_authorized(legacy_planning_mod.PlanningDetails, port_kind='selector_port')
+        with self.assertRaises(PortAuthorizationError):
+            verify_port_authorized(SimpleNamespace(__name__='local_lio_planning'), port_kind='selector_port')
+        with self.assertRaises(PortAuthorizationError):
+            verify_port_authorized(SimpleNamespace(provider='gemini', vendor='unapproved_shadow_vendor'), port_kind='selector_port')
+
+        # End-to-end through V4ExecutionBridge: unauthorized / forbidden-vendor / drill ports emit 'stop' with 0 outbound calls!
+        class _BadPort(_ZhangjiajieAmapPort):
+            def __init__(self, **attrs: Any) -> None:
+                super().__init__()
+                for k, v in attrs.items():
+                    setattr(self, k, v)
+
+        bad_cases = [
+            ('unauth', {'authorized': False}),
+            ('claude', {'provider': 'anthropic', 'model_id': 'claude-sonnet'}),
+            ('drill', {'is_recovery_drill': True}),
+            ('legacy_mod', {'module_name': 'cj_api.local_lio_national'}),
+        ]
+        for idx, (tag, attrs) in enumerate(bad_cases, start=1):
+            bad_amap = _BadPort(**attrs)
+            gate = InMemoryMeteringBudgetGate(max_calls_per_run=5, mono_ns_clock=clock.ns)
+            bridge = V4ExecutionBridge(
+                planner=DualTrackPlanner(amap_port=bad_amap, budget_gate=gate, mono_ns_clock=clock.ns),
+                mono_ns_clock=clock.ns,
+            )
+            created, out = bridge.create_and_execute_plan_turn(
+                engine,
+                scope,
+                TurnCreateRequest(
+                    request_id=f'req-r14-port-{tag}',
+                    episode_id=f'ep-r14-port-{tag}',
+                    journey_id=None,
+                    mode='preview',
+                    view=ViewGenerationInput(device_alias='ios-r14', view_id='v1', revision=idx),
+                    legs=[FocusLegInput(leg_no=1, city_key='CN_430800')],
+                    memory_epoch=1,
+                    locale='zh',
+                    input_ref=f'zjj_{tag}',
+                ),
+            )
+            self.assertEqual(created.status, 'stopped', tag)
+            self.assertFalse(out.verified, tag)
+            self.assertEqual(out.error_code, 'PORT_UNAUTHORIZED', tag)
+            self.assertEqual(out.verified_block_count, 0, tag)
+            self.assertEqual(bad_amap.calls, [], f'{tag}: unauthorized port MUST NOT be called')
+            self.assertEqual(len(gate.reservations), 0, f'{tag}: unauthorized port MUST NOT charge budget')
+            self.assertEqual(out.legacy_planning_entry_count, 0, tag)
+
+    def test_r14_unknown_billing_and_crash_after_status_fail_closed_zero_second_paid_call(self) -> None:
+        clock = _StepMonoClock()
+        scope = 'acct:r14-billing'
+        fence = InMemoryFenceAuthorizer()
+        fence.initialize_epoch(scope, epoch=1)
+        engine = V4TurnEngine(mac_key=b'b' * 32, fence_authorizer=fence, mono_clock_ms=clock.ms)
+
+        # Case A: Budget gate reports UNKNOWN billing state -> fail closed, 0 outbound calls, 0 retry!
+        class _UnknownBillingGate(InMemoryMeteringBudgetGate):
+            def reconcile_status(self, scope_arg, run_ref_arg):
+                _ = (scope_arg, run_ref_arg)
+                return 'UNKNOWN'
+
+        amap_unknown = _ZhangjiajieAmapPort()
+        gate_unknown = _UnknownBillingGate(max_calls_per_run=5, mono_ns_clock=clock.ns)
+        bridge_unknown = V4ExecutionBridge(
+            planner=DualTrackPlanner(amap_port=amap_unknown, budget_gate=gate_unknown, mono_ns_clock=clock.ns),
+            mono_ns_clock=clock.ns,
+        )
+        t_unk, out_unk = bridge_unknown.create_and_execute_plan_turn(
+            engine,
+            scope,
+            TurnCreateRequest(
+                request_id='req-r14-unknown-bill',
+                episode_id='ep-r14-unk',
+                journey_id=None,
+                mode='preview',
+                view=ViewGenerationInput(device_alias='ios-r14b', view_id='v1', revision=1),
+                legs=[FocusLegInput(leg_no=1, city_key='CN_430800')],
+                memory_epoch=1,
+                locale='zh',
+                input_ref='zjj_unk_bill',
+            ),
+        )
+        self.assertEqual(t_unk.status, 'stopped')
+        self.assertEqual(out_unk.error_code, 'UNKNOWN_BILLING_RECONCILE_REQUIRED')
+        self.assertTrue(out_unk.duplicate_billing_prevented)
+        self.assertEqual(amap_unknown.calls, [])
+        self.assertEqual(len(gate_unknown.reservations), 0)
+
+        # Case B: Crash-after-`status` (turn already persisted as status='running' with seq=1 'status') ->
+        # replayed on a brand-new bridge instance -> MUST NOT launch a second paid Amap/LLM call!
+        crash_req = TurnCreateRequest(
+            request_id='req-r14-crash-after-status',
+            episode_id='ep-r14-crash',
+            journey_id=None,
+            mode='preview',
+            view=ViewGenerationInput(device_alias='ios-r14b', view_id='v1', revision=2),
+            legs=[FocusLegInput(leg_no=1, city_key='CN_430800')],
+            memory_epoch=1,
+            locale='zh',
+            input_ref='zjj_crash_status',
+        )
+        created_crash = engine.create_turn(scope, crash_req)
+        engine.append_event(scope, created_crash.turn_id, 'status', {'phase': 'routing', 'execution_version': V4_EXECUTION_VERSION})
+        self.assertEqual(engine.authorized_snapshot(scope, created_crash.turn_id).status, 'running')
+
+        amap_after_crash = _ZhangjiajieAmapPort()
+        gate_after_crash = InMemoryMeteringBudgetGate(max_calls_per_run=5, mono_ns_clock=clock.ns)
+        bridge_after_crash = V4ExecutionBridge(
+            planner=DualTrackPlanner(amap_port=amap_after_crash, budget_gate=gate_after_crash, mono_ns_clock=clock.ns),
+            mono_ns_clock=clock.ns,
+        )
+        t_replay, out_replay = bridge_after_crash.create_and_execute_plan_turn(engine, scope, crash_req)
+        self.assertTrue(t_replay.idempotent_replay)
+        self.assertEqual(out_replay.error_code, 'INCOMPLETE_TURN_RECONCILE_REQUIRED')
+        self.assertTrue(out_replay.duplicate_billing_prevented)
+        self.assertFalse(out_replay.verified)
+        self.assertEqual(amap_after_crash.calls, [], 'Crash-after-status replay MUST NOT trigger a second paid Amap call!')
+        self.assertEqual(len(gate_after_crash.reservations), 0)
+
+    def test_r14_no_hardcoded_date_no_fabricated_trip_v7_and_detached_harness_dispatch_fails_closed(self) -> None:
+        from cj_api.lio_harness.testing import ListTrace
+        from cj_api.lio_harness_host import HarnessDispatch
+
+        # 1) Bridge default date uses live China local date (never hardcoded 2026-12-26)
+        bridge = V4ExecutionBridge(planner=DualTrackPlanner())
+        seen_dates: list[date] = []
+
+        def _capture_router(req: TurnRequest, state: TurnState, gate: Gate, **kwargs):
+            seen_dates.append(req.today)
+            return route_intent(req, state, gate, **kwargs)
+
+        bridge.route_v4_turn(
+            scope='acct:r14-date',
+            run_ref='run-r14-date',
+            message_id='msg-r14-date',
+            prompt_text='规划广州三天行程',
+            mode='preview',
+            custom_router=_capture_router,
+        )
+        self.assertEqual(len(seen_dates), 1)
+        expected_cn_today = datetime.now(timezone.utc).astimezone(
+            __import__('zoneinfo').ZoneInfo('Asia/Shanghai')
+        ).date()
+        self.assertEqual(seen_dates[0], expected_cn_today)
+
+        # 2) Passing journey_id alone (with has_saved_trip=False) does NOT fabricate TripFile v7 -> stays trip_draft_plan!
+        r_no_saved = bridge.route_v4_turn(
+            scope='acct:r14-date',
+            run_ref='run-r14-no-saved',
+            message_id='msg-r14-no-saved',
+            prompt_text='把第2天行程换成广州',
+            mode='edit',
+            has_saved_trip=False,
+        )
+        self.assertEqual(r_no_saved.intent.key, 'trip_draft_plan')
+
+        # 3) Detached legacy HarnessDispatch(old=None) automatically enforces no-legacy-fallback even if env=0!
+        class _RecordingWorker:
+            def __init__(self) -> None:
+                self.tools = None
+                self.events: list[tuple[str, str]] = []
+
+            def _event(self, binding, state, kind, payload=None):
+                _ = binding
+                self.events.append((kind, str(payload or '')))
+                return SimpleNamespace(sequence=state.sequence + 1, kind=kind, payload=payload)
+
+        trace = ListTrace()
+        with patch.dict(os.environ, {harness_switch.V4_NO_LEGACY_FALLBACK: '0'}, clear=False):
+            dispatch = HarnessDispatch(
+                None,
+                database=SimpleNamespace(),
+                enabled=lambda scope: scope == 'acct:r14-detached',
+                trace=trace,
+                state=SimpleNamespace(),
+                no_legacy_fallback=False,
+            )
+            worker = _RecordingWorker()
+            binding = SimpleNamespace(scope='acct:r14-detached', run_id='run-r14-det', message_id='m-det')
+            out = dispatch.execute(
+                worker,
+                binding,
+                SimpleNamespace(sequence=1),
+                '帮我规划广州三天行程',
+                SimpleNamespace(locale='zh', question_day=expected_cn_today),
+            )
+        self.assertIsNotNone(out)
+        self.assertEqual(dispatch.legacy_planning_entry_count, 0)
+        self.assertEqual(dispatch.v4_harness_entry_count, 1)
+        self.assertEqual(dispatch.fallback_blocked_count, 1)
+        self.assertEqual([ev[0] for ev in worker.events], ['text_delta', 'completed'])
 
 
 if __name__ == '__main__':

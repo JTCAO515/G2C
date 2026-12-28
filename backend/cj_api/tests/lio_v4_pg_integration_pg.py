@@ -1912,6 +1912,171 @@ def _main() -> None:
             assert out_sec_rep.telemetry.t_useful_ms is None
             assert '北京路' not in repr(out_sec_rep)
             print('PASS 10: [R2 P2-3] >1024 batched revoke_roots + [Phase 3-B & R1] DualTrackPlanner/V4ExecutionBridge/0044/replay PG17 E2E OK')
+
+            # =====================================================================
+            # 11. Build 109 WS-0: 4-End Cross-Stack (Real Swift + Real Web + PG17)
+            #     P01-P10, R01-R05 & R14 verification on real PostgreSQL 17.11!
+            # =====================================================================
+            from test_lio_v4_ws0_p0_cross_stack import (
+                R01_INVALID_TURN_BODIES,
+                SENTINEL_SECRET,
+                run_swift_ws0_probe,
+                run_web_ws0_probe,
+            )
+
+            live_epoch_ws0 = store.read_fence_snapshot(USER_U).memory_epoch
+            assert live_epoch_ws0 is not None
+
+            # 11a. Feed real Web AND real Swift wire JSON (preview -> inspect -> +601s expiry) straight into PG17!
+            client_probes: list[tuple[str, dict]] = [('web', run_web_ws0_probe())]
+            swift_probe = run_swift_ws0_probe()
+            if swift_probe is not None:
+                client_probes.append(('swift', swift_probe))
+            for client_tag, probe in client_probes:
+                turns = probe['turns']
+                assert len(turns) == 3, (client_tag, turns)
+                assert turns[0]['episode_id'] != turns[1]['episode_id'], f'{client_tag} P09 explore->object reused episode_id'
+                assert turns[1]['episode_id'] != turns[2]['episode_id'], f'{client_tag} P09 object->explore reused episode_id'
+                for idx, raw_body in enumerate(turns, start=1):
+                    pg_body = dict(raw_body, memory_epoch=live_epoch_ws0)
+                    r_ws0 = client.post('/v2/turns', json=pg_body, headers=auth_hdr(SUB_U))
+                    assert r_ws0.status_code == 200, f'PG17 {client_tag} turn {idx} failed: {r_ws0.status_code} {r_ws0.text}'
+                    assert r_ws0.json()['episode_id'] == pg_body['episode_id']
+
+                # Deliberate P09 violation against PG17: reusing Turn 1 explore episode_id with mode='inspect' -> 409!
+                bad_p09 = dict(
+                    turns[1],
+                    request_id=f'req_pg17_{client_tag}_bad_p09',
+                    episode_id=turns[0]['episode_id'],
+                    view=dict(turns[1]['view'], revision=99),
+                    memory_epoch=live_epoch_ws0,
+                )
+                r_bad_p09 = client.post('/v2/turns', json=bad_p09, headers=auth_hdr(SUB_U))
+                assert r_bad_p09.status_code == 409, f'PG17 {client_tag} cross-mode reuse expected 409, got {r_bad_p09.status_code} {r_bad_p09.text}'
+
+            # 11b. R01 invalid wire corpus rejected by FastAPI + PG17 (400/422)
+            for name, invalid_body in R01_INVALID_TURN_BODIES:
+                r_inv = client.post('/v2/turns', json=invalid_body, headers=auth_hdr(SUB_U))
+                assert r_inv.status_code in (400, 422), f'PG17 R01 {name} unexpectedly accepted: {r_inv.status_code} {r_inv.text}'
+
+            # 11c. P07/P08/R05 on PG17: metadata-only {"block_id": "meta"} NEVER records t_useful_ms / t_text_ms!
+            r_meta_turn = client.post(
+                '/v2/turns',
+                json=dict(
+                    base_body,
+                    request_id='req-ws0-pg17-meta-only',
+                    episode_id='ep_ws0_pg17_meta',
+                    view={'device_alias': 'ios-ws0', 'view_id': 'v-ws0', 'revision': 1},
+                    memory_epoch=live_epoch_ws0,
+                ),
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_meta_turn.status_code == 200, r_meta_turn.text
+            tid_meta = r_meta_turn.json()['turn_id']
+            store.append_event(USER_U, tid_meta, 'verified_block', {'block_id': 'meta'})
+            store.append_event(
+                USER_U,
+                tid_meta,
+                'verified_block',
+                {'type': 'tool_action_strip', 'buttons': [{'id': 'b1', 'label': 'Go'}]},
+            )
+            # R1 P0-3 on PG17: top-level `type` with `text` / `items` MUST NOT pollute T_useful / T_text
+            for bad_typed in (
+                {'type': 'tool_action_strip', 'text': 'Open map'},
+                {'type': 'buttons', 'items': [{'label': 'Book'}]},
+                {'type': 'skeleton', 'text': 'Loading...'},
+                {'type': 'clarify', 'text': 'Which branch?'},
+                {'type': 'help', 'text': 'Call 120'},
+            ):
+                store.append_event(USER_U, tid_meta, 'verified_block', bad_typed)
+            snap_meta = store.authorized_snapshot(USER_U, tid_meta)
+            assert snap_meta.timing.t_useful_ms is None, snap_meta.timing
+            assert snap_meta.timing.t_text_ms is None, snap_meta.timing
+            assert snap_meta.timing.verified_block_count == 0, snap_meta.timing
+
+            # R1 P0-2 on PG17: (a) hot-write & cold-read UNKNOWN/NOT_SAVED receipts MUST NOT set t_useful_ms / t_save_ms
+            r_unk_rec = client.post(
+                '/v2/turns',
+                json=dict(
+                    base_body,
+                    request_id='req-ws0-pg17-receipt-unknown',
+                    episode_id='ep_ws0_pg17_receipt_unk',
+                    view={'device_alias': 'ios-ws0', 'view_id': 'v-ws0', 'revision': 3},
+                    memory_epoch=live_epoch_ws0,
+                    action_id='act-ws0-pg17-unk',
+                ),
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_unk_rec.status_code == 200, r_unk_rec.text
+            tid_unk_rec = r_unk_rec.json()['turn_id']
+            store.append_event(
+                USER_U,
+                tid_unk_rec,
+                'receipt',
+                {'action_id': 'act-ws0-pg17-unk', 'outcome': 'UNKNOWN', 'display_summary': 'Pending'},
+                item_root_ids=('pg-ws0-unk-root',),
+            )
+            store.append_event(
+                USER_U,
+                tid_unk_rec,
+                'receipt',
+                {'action_id': 'act-ws0-pg17-unk', 'outcome': 'NOT_SAVED'},
+            )
+            cold_store = PgV4TurnStore(pool=shared_pool, mac_key=mac_key)
+            for label_st, st in (('hot', store), ('cold', cold_store)):
+                snap_unk = st.authorized_snapshot(USER_U, tid_unk_rec)
+                assert snap_unk.timing.t_useful_ms is None, (label_st, snap_unk.timing)
+                assert snap_unk.timing.t_save_ms is None, (label_st, snap_unk.timing)
+
+            # 11d. P03/P04 + R1 P0-2(b) cold-read SAVED receipt envelope on PG17!
+            r_rec_turn = client.post(
+                '/v2/turns',
+                json=dict(
+                    base_body,
+                    request_id='req-ws0-pg17-receipt',
+                    episode_id='ep_ws0_pg17_receipt',
+                    view={'device_alias': 'ios-ws0', 'view_id': 'v-ws0', 'revision': 2},
+                    memory_epoch=live_epoch_ws0,
+                    action_id='act-ws0-pg17-redacted',
+                ),
+                headers=auth_hdr(SUB_U),
+            )
+            assert r_rec_turn.status_code == 200, r_rec_turn.text
+            tid_rec = r_rec_turn.json()['turn_id']
+            root_ws0_rec = 'pg-ws0-receipt-secret-root'
+            store.append_event(
+                USER_U,
+                tid_rec,
+                'receipt',
+                {
+                    'action_id': 'act-ws0-pg17-redacted',
+                    'outcome': 'SAVED',
+                    'journey_version': 8,
+                    'display_summary': SENTINEL_SECRET,
+                },
+                item_root_ids=(root_ws0_rec,),
+            )
+            store.append_event(USER_U, tid_rec, 'end', {'outcome': 'saved'})
+            # Cold read (zero in-process `_overlays`!) MUST decode two-carrier `_v4_receipt_envelope` and report SAVED timing!
+            cold_saved_before_revoke = cold_store.authorized_snapshot(USER_U, tid_rec)
+            assert cold_saved_before_revoke.timing.t_useful_ms is not None, cold_saved_before_revoke.timing
+            assert cold_saved_before_revoke.timing.t_save_ms is not None, cold_saved_before_revoke.timing
+
+            store.revoke_roots(USER_U, (root_ws0_rec,), reason='memory_erasure')
+            cold_saved_after_revoke = cold_store.authorized_snapshot(USER_U, tid_rec, action_id='act-ws0-pg17-redacted')
+            assert cold_saved_after_revoke.timing.t_useful_ms is not None, cold_saved_after_revoke.timing
+            assert cold_saved_after_revoke.timing.t_save_ms is not None, cold_saved_after_revoke.timing
+            assert SENTINEL_SECRET not in json.dumps(cold_saved_after_revoke.model_dump(mode='json'))
+            snap_rec = client.get(
+                f'/v2/turns/{tid_rec}/snapshot?action_id=act-ws0-pg17-redacted',
+                headers=auth_hdr(SUB_U),
+            )
+            assert snap_rec.status_code == 200, snap_rec.text
+            snap_rec_json = snap_rec.json()
+            assert SENTINEL_SECRET not in json.dumps(snap_rec_json)
+            assert snap_rec_json['action_reconciliation']['outcome'] == 'SAVED'
+            assert snap_rec_json['action_reconciliation']['redacted'] is True
+            print(f'PASS 11: [WS-0 P01-P10 & R01-R05] 4-End Cross-Stack ({",".join(t for t, _ in client_probes)} + Python + PG17) OK')
         finally:
             shared_pool.close()
             concurrent_pool.close()

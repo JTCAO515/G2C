@@ -11,7 +11,7 @@ from cj_message.lio_plan_needs import original_needs
 from cj_trip.postgres import Repository as TripRepository
 from cj_trip.lio_history import TripHead
 from cj_message.lio_wire import exploration_original_protocol
-from .local_lio_planning import register,PlanningDetails
+from .lio_v4.ports_and_constants import PlanningDetails, register_planning_needs as register
 from .local_lio_rich_source import RichProfileSource
 from .local_lio_rich_calendar_source import RichCalendarSource
 from .local_lio_provider_sources import RegisteredProviderSources

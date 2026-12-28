@@ -106,6 +106,13 @@ from .lock_barrier import (
     release_connection_locks,
     validate_scope,
 )
+from .ports_and_constants import (
+    MODE_TO_EPISODE_KIND as _MODE_TO_EPISODE_KIND,
+    RECEIPT_AUTHORITATIVE_KEYS as _RECEIPT_AUTHORITATIVE_KEYS,
+    REDACTED_RECEIPT_PLACEHOLDER as _REDACTED_RECEIPT_PLACEHOLDER,
+    is_readable_useful_payload as _is_readable_useful_payload,
+    payload_has_readable_prose as _payload_has_readable_prose,
+)
 from .privacy_split import (
     MixedPrivacyCommandSplitter,
     MixedSplitResult,
@@ -128,26 +135,6 @@ _HEX_64_RE = re.compile(r'^[0-9a-f]{64}$')
 _PG_MAX_ROOT_ARRAY_LEN = 1024
 _PG_REVOKE_BATCH_SIZE = 512
 _STORAGE_REGISTRY_PATH = Path(__file__).resolve().parents[3] / 'backend/storage-registry.json'
-
-_RECEIPT_AUTHORITATIVE_KEYS = (
-    'action_id',
-    'outcome',
-    'journey_id',
-    'journey_version',
-    'basis_id',
-    'committed_at',
-)
-
-_MODE_TO_EPISODE_KIND: dict[str, str] = {
-    'preview': 'explore',
-    'compare': 'explore',
-    'clarify': 'explore',
-    'append': 'plan',
-    'replace': 'plan',
-    'edit': 'plan',
-    'inspect': 'object',
-    'help': 'help',
-}
 
 
 def v4_trip_scope_for(message_scope: str) -> str:
@@ -1626,19 +1613,40 @@ class PgV4TurnStore:
             elif ev_type in USEFUL_EVENT_TYPES:
                 if not terminal:
                     status = 'running'
+                parsed_payload: Mapping[str, Any] | None = None
+                if payload_bytes is not None:
+                    try:
+                        decoded_obj = json.loads(bytes(payload_bytes).decode('utf-8'))
+                        if isinstance(decoded_obj, Mapping):
+                            parsed_payload = decoded_obj
+                    except Exception:
+                        parsed_payload = None
+                effective_payload: Mapping[str, Any] | None = parsed_payload
+                if (
+                    ev_type == 'receipt'
+                    and isinstance(parsed_payload, Mapping)
+                    and parsed_payload.get('_v4_receipt_envelope') == 1
+                ):
+                    auth_inner = parsed_payload.get('authoritative')
+                    effective_payload = auth_inner if isinstance(auth_inner, Mapping) else None
                 is_useful = bool(
                     payload_ref is not None
-                    and payload_bytes is not None
+                    and effective_payload is not None
                     and prov_complete is True
                     and payload_not_expired is True
                     and (payload_vis is True or ev_type == 'receipt')
+                    and _is_readable_useful_payload(ev_type, effective_payload)
                 )
                 if is_useful:
                     if ev_type == 'verified_block':
                         verified_block_count += 1
                     if t_useful_ms is None:
                         t_useful_ms = elapsed_db
-                    if t_text_ms is None and ev_type in ('verified_block', 'proposal'):
+                    if (
+                        t_text_ms is None
+                        and ev_type in ('verified_block', 'proposal')
+                        and _payload_has_readable_prose(parsed_payload)
+                    ):
                         t_text_ms = elapsed_db
                     if ev_type == 'receipt' and t_save_ms is None:
                         t_save_ms = elapsed_db
@@ -2154,6 +2162,7 @@ class PgV4TurnStore:
                 next_seq = max_seq + 1
 
                 payload_ref_uuid: uuid.UUID | None = None
+                event_has_prose = False
                 if payload is not None:
                     if event_type == 'receipt' and eff_complete:
                         # Two-carrier receipt persistence (Case #28):
@@ -2195,7 +2204,7 @@ class PgV4TurnStore:
                                 (trip_sc, envelope_ref, env_bytes, env_sha, eff_payload_ttl),
                             )
                             payload_ref_uuid = envelope_ref
-                            event_is_useful = True
+                            event_is_useful = _is_readable_useful_payload('receipt', payload)
                         elif item_uuids or rank_uuids:
                             display_ref = uuid.uuid4()
                             disp_bytes, disp_sha = _canonical_json_bytes(
@@ -2236,7 +2245,7 @@ class PgV4TurnStore:
                                 (trip_sc, envelope_ref, env_bytes, env_sha, eff_payload_ttl),
                             )
                             payload_ref_uuid = envelope_ref
-                            event_is_useful = True
+                            event_is_useful = _is_readable_useful_payload('receipt', payload)
                         else:
                             payload_ref_uuid = uuid.uuid4()
                             payload_bytes, payload_sha = _canonical_json_bytes(payload)
@@ -2248,7 +2257,7 @@ class PgV4TurnStore:
                                 'pg_catalog.clock_timestamp() + %s)',
                                 (trip_sc, payload_ref_uuid, payload_bytes, payload_sha, eff_payload_ttl),
                             )
-                            event_is_useful = True
+                            event_is_useful = _is_readable_useful_payload('receipt', payload)
                     else:
                         payload_ref_uuid = uuid.uuid4()
                         payload_bytes, payload_sha = _canonical_json_bytes(payload)
@@ -2275,7 +2284,13 @@ class PgV4TurnStore:
                                     'event payload write blocked by revoked root or 0044 erasure fence'
                                 ) from exc
                             raise
-                        event_is_useful = (event_type in USEFUL_EVENT_TYPES) and (not fenced_now) and eff_complete
+                        event_is_useful = (
+                            (event_type in USEFUL_EVENT_TYPES)
+                            and (not fenced_now)
+                            and eff_complete
+                            and _is_readable_useful_payload(event_type, payload)
+                        )
+                        event_has_prose = event_is_useful and _payload_has_readable_prose(payload)
 
                 try:
                     ev_row = cur.execute(
@@ -2299,7 +2314,7 @@ class PgV4TurnStore:
             if event_is_useful:
                 if ov.t_useful_ms is None:
                     ov.t_useful_ms = elapsed
-                if ov.t_text_ms is None and event_type in ('verified_block', 'proposal'):
+                if ov.t_text_ms is None and event_type in ('verified_block', 'proposal') and event_has_prose:
                     ov.t_text_ms = elapsed
                 if event_type == 'receipt' and ov.t_save_ms is None:
                     ov.t_save_ms = elapsed
@@ -2474,7 +2489,7 @@ class PgV4TurnStore:
             if key in raw_payload:
                 safe[key] = copy.deepcopy(raw_payload[key])
         safe['display_redacted'] = True
-        safe['display_summary'] = '[redacted by privacy fence]'
+        safe['display_summary'] = _REDACTED_RECEIPT_PLACEHOLDER
         return safe
 
     @staticmethod
