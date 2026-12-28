@@ -15,6 +15,7 @@ G2C_RD_LAUNCH_IMAGE = LaunchSeal
 G2C_COMMERCE_PREVIEW_MODE_ENABLED = NO
 G2C_CHAT_REVIEW_CONSENT_ENABLED = NO
 G2C_COMMERCE_ESIM_ENABLED = NO
+G2C_TRIP_PASS_STORE_ENABLED = NO
 
 // Explicitly enabled v1.0.0 production feature flags (synced with app_flags.json appstore.on):
 G2C_TAXI_ENABLED = YES
