@@ -519,7 +519,13 @@ def run_step_program(program,control):
     text=program.replace("'/control","'"+str(control))
     assert '/control' not in text
     printed=io.StringIO()
-    with patch.object(configuration,'load_secret_environment',lambda role:None),redirect_stdout(printed):
+    # Scope CHAIN_FROM to the rehearsed image's newest migration (already mirrored by migrate.load) so a later
+    # reviewed chain added to working-tree schema_chain.py does not break an earlier pinned step program's QUALIFY.
+    step_chain={k:v for k,v in schema_chain.CHAIN_FROM.items() if k<=migrate.load()[-1]['version']}
+    with patch.object(configuration,'load_secret_environment',lambda role:None), \
+            patch.object(schema_chain,'CHAIN_FROM',step_chain), \
+            patch.object(demo_schema,'CHAIN_FROM',step_chain), \
+            redirect_stdout(printed):
         exec(compile(text,'<step program>','exec'),{'__name__':'__main__'})
     return printed.getvalue()
 
@@ -755,13 +761,13 @@ def check_chain_start(control,backups,operator,schema_root,target):
                 db.execute('ALTER ROLE cj_signin_worker NOLOGIN')
     for command in (['--target',str(target-1)],['--check-rollback',str(start+1)],['--resume-schema'+str(target-2)]):
         assert demo_schema.single_command(command) is None
-    if target==76:
+    if target in (76,84):
         for inner in range(start+1,target):
             stale=control/f'demo-schema{inner}.json'
             checkpoint.atomic(stale,dict(state='COMPLETE',lineage=checkpoint.verified(control/'release.json')['lineage']))
             try:demo_schema.upgrade(control,backups,target=target,schema_root=schema_root)
             except ValueError as exc:assert 'unexpected intermediate anchor' in str(exc)
-            else:raise AssertionError('S26 accepted a stale intermediate anchor')
+            else:raise AssertionError(f'schema{target} accepted a stale intermediate anchor')
             finally:stale.unlink()
             assert not marker.exists() and not (backups/f'demo-schema{target}').exists()
     print(f'PASS schema{target} refused {start-1} and {start+1}..{target-1}; no inner command')
@@ -874,10 +880,23 @@ CHAIN76_ROWS=[
     (76,("UPDATE cj_memory_item SET me_changed_at=clock_timestamp() WHERE scope='s26-old'",S26_TIME_REFUSAL)),
     (76,("UPDATE cj_memory_item SET status='disabled' WHERE scope='s26-old'",S26_TIME_REFUSAL)),
 ]
-CHAIN_ROLLBACK_ROWS={67:sorted(CHAIN_ROWS.items())+[(67,WRITE_AUDIT)],71:sorted(CHAIN71_ROWS.items()),76:CHAIN76_ROWS}
+CHAIN84_ROWS=[
+    (82,("INSERT INTO public.cj_dialogue_episode(scope,eid,kind,expires_at) "
+         "VALUES ('t'||repeat('a',40),'00000000-0000-4000-8000-000000000001'::uuid,'explore',clock_timestamp()+interval '1 hour')",
+         'v4_focus_tables_rls down refused: cj_dialogue_episode rows exist')),
+    (83,("INSERT INTO public.cj_v4_revoked_root(scope,root_id,reason) "
+         "VALUES ('t'||repeat('a',40),'00000000-0000-4000-8000-000000000002'::uuid,'memory_erasure')",
+         'v4_focus_provenance_cleanup down refused: cj_v4_revoked_root rows exist')),
+    (84,("INSERT INTO public.cj_v4_restore_fence_pin(singleton,deployment_instance,registry_sha256,schema_version,required_fence_tables) "
+         "VALUES (true,'00000000-0000-4000-8000-000000000003'::uuid,repeat('0',64),84,"
+         "ARRAY['cj_account_fence','cj_memory_erasure_fence','cj_memory_history_fence','cj_run_payload_erasure','cj_v4_revoked_root']::text[])",
+         'v4_focus_pins_and_registry down refused: cj_v4_restore_fence_pin row exists')),
+]
+CHAIN_ROLLBACK_ROWS={67:sorted(CHAIN_ROWS.items())+[(67,WRITE_AUDIT)],71:sorted(CHAIN71_ROWS.items()),
+                     76:CHAIN76_ROWS,84:CHAIN84_ROWS}
 # No new sign-in roles since 0066.
 ADMIN_ROLES=[('cj_signin_admin',),('cj_signin_email_match',),('cj_signin_worker',)]
-CHAIN_START_SIGNIN_ROLES={67:[('cj_signin_worker',)],71:ADMIN_ROLES,76:ADMIN_ROLES}
+CHAIN_START_SIGNIN_ROLES={67:[('cj_signin_worker',)],71:ADMIN_ROLES,76:ADMIN_ROLES,84:ADMIN_ROLES}
 
 
 def seed_schema72(operator):
@@ -1171,12 +1190,14 @@ def verify_upgrade(root, blueprint, target, *, direct=False):
                 assert not any((control/f'demo-schema{n}.json').exists() for n in (73,74,75))
             if target==77:
                 assert schema72_snapshot(step77,control,before76)==before76
+            if target==84:
+                assert not any((control/f'demo-schema{n}.json').exists() for n in (82,83))
             base=demo_schema.daily_base(control,backups,'previous')
             assert base==backups/f'demo-schema{target}'
             result=checkpoint.verified(base/'manifest.json')
             expected_fences=demo_schema._expected_upgrade_fences(
                 prior_fences,prior_versions,list(range(1,target+1)))
-            if target==83:
+            if target==84:
                 assert expected_fences=={**original,'cj_v4_revoked_root':[]}
             assert result['fences']==expected_fences and result['lineage']==old['lineage']
             with operator() as (db,_):
@@ -3091,7 +3112,7 @@ if __name__=='__main__':
             with psycopg.connect(**conninfo,autocommit=True) as connection:
                 migrations=migrate.load();migrate.up(connection,migrations,migrations[-1]['version'])
             # Every step after the 59 chain on main (0060 #1973, 0061 #1994, ...) is rehearsed from N-1, the 67
-            # chain from 63, 71 from 67 and 76 from 72. The internal versions of a chain are never a HK
+            # chain from 63, 71 from 67, 76 from 72 and 84 from 81. The internal versions of a chain are never a HK
             # schema. The step program's TARGET is also rehearsed as one direct upgrade.
             for version in (50,51,52,53,54,55,59,*(v for v in range(60,max(60,migrations[-1]['version'])+1)
                                                    if not schema_chain.inside_chain(v))):

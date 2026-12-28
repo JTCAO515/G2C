@@ -17,13 +17,14 @@ Hong Kong upgrade target or a Hong Kong schema.
   byte for byte and checks the filled ones). The earlier 70 from 67 was never applied on Hong Kong.
 - 76 from 72: S26 carries 0073 (proposal scope), 0074 (muted reminders), 0075 (preset avatar) and 0076
   (Me memory timestamps). The signed 0072 anchor remains the prerequisite. No intermediate version may serve.
+- 84 from 81: Build 109 v4 focus tables (0082), provenance cleanup & revoked-root fence (0083), and restore fence pin (0084), merged together in #3693; no intermediate 82/83 HK schema may serve.
 """
-CHAIN_FROM={59:55,67:63,71:67,76:72}
+CHAIN_FROM={59:55,67:63,71:67,76:72,84:81}
 FIRST_SINGLE=60
 
 
 def inside_chain(version):
-    """True for a version strictly between a chain's start and its target (56..58, 64..66, 68..70, 73..75)."""
+    """True for a version strictly between a chain's start and its target (56..58, 64..66, 68..70, 73..75, 82..83)."""
     return any(start<version<target for target,start in CHAIN_FROM.items())
 
 

@@ -67,7 +67,7 @@ from scripts.m4_budget_transfer import seal,adopt
 from scripts import m4_budget_transfer as transfer
 
 
-@pytest.mark.parametrize('schema',[53,54,55,59,60,61,63,67,71,72,76,80,81])
+@pytest.mark.parametrize('schema',[53,54,55,59,60,61,63,67,71,72,76,80,81,84])
 def test_schema53_readiness_requires_its_completed_signed_anchor_and_keeps_quota_gate(tmp_path,monkeypatch,schema):
     from deploy.hk import demo_quota,entrypoint
     from contextlib import nullcontext
@@ -119,7 +119,7 @@ def test_schema53_readiness_requires_its_completed_signed_anchor_and_keeps_quota
         checkpoint.atomic(tmp_path/'demo-schema59.json',dict(state='COMPLETE',lineage='original-lineage',from_version=55))
     from deploy.hk.schema_chain import CHAIN_FROM, signed_anchors
     assert signed_anchors(schema)==[n for n in range(60,schema+1)
-                                    if n not in (64,65,66,68,69,70,73,74,75)]
+                                    if n not in (64,65,66,68,69,70,73,74,75,82,83)]
     for step in signed_anchors(schema):
         path=tmp_path/f'demo-schema{step}.json'
         complete=dict(state='COMPLETE',lineage='original-lineage')
