@@ -17,7 +17,8 @@ Pool guard: one plan save can hold about PEAK_CONNECTIONS database connections
 at once (Hong Kong run -46 exhausted a pool of 6). The number of scopes that
 run at the same time is capped at pool_size // effective_peak_connections() (at
 least one), so turning the switch on with a small pool never starves runs; with
-CJ_WORKER_DB_SESSION_REUSE=1, effective_peak_connections drops from 7 to 2.
+CJ_WORKER_DB_SESSION_REUSE=1, effective_peak_connections uses the empirically
+verified HK Typed/Travel/Memory/Draft ceiling REUSED_PEAK_CONNECTIONS (6).
 
 The default is 1, which is the old sequential loop byte for byte.
 """
@@ -29,19 +30,19 @@ import os
 import re
 
 PEAK_CONNECTIONS = 7
-REUSED_PEAK_CONNECTIONS = 2
+REUSED_PEAK_CONNECTIONS = 6
 MAX_CONCURRENCY = 4
 _LOGGED = set()
 
 
 def session_reuse_enabled():
-    """CJ_WORKER_DB_SESSION_REUSE=1 (default off): single-turn DB session reuse caps peak connections at 2."""
+    """CJ_WORKER_DB_SESSION_REUSE=1 (default off): single-turn DB session reuse & pre-LLM idle release."""
     from .db_session_reuse import session_reuse_enabled as _enabled
     return _enabled()
 
 
 def effective_peak_connections():
-    """Return per-turn peak connection budget (2 when session reuse is enabled, 7 otherwise)."""
+    """Return empirically verified per-turn pooled connection budget (6 with session reuse, 7 without)."""
     return REUSED_PEAK_CONNECTIONS if session_reuse_enabled() else PEAK_CONNECTIONS
 
 
@@ -94,7 +95,7 @@ def effective_concurrency(configured, pool_size, *, peak_connections=None):
 
     Without a bounded pool there is nothing to guard direct connections with, so
     scopes stay one at a time (review of #1873). When CJ_WORKER_DB_SESSION_REUSE=1
-    (or an explicit peak_connections is passed), peak_connections drops from 7 to 2.
+    (or an explicit peak_connections is passed), peak_connections uses REUSED_PEAK_CONNECTIONS (6).
     """
     if configured == 1 or pool_size is None:
         return 1

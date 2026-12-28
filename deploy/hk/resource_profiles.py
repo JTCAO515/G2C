@@ -79,7 +79,7 @@ class ResourceProfile:
     worker_pool_size: int
     worker_scope_concurrency: int
     ops_connection_reserve: int
-    session_reuse_peak_connections: int = 2
+    session_reuse_peak_connections: int = 6
     signin_worker_connections: int = SIGNIN_WORKER_CONNECTIONS
     trace_connections: int = TRACE_CONNECTIONS
 
@@ -142,7 +142,8 @@ PROFILES: dict[str, ResourceProfile] = {
         pg=PgTuning(max_connections=150, shared_buffers_mb=384, effective_cache_size_mb=1024, work_mem_mb=4),
         api_processes=1,
         api_pool_size=8,
-        worker_pool_size=16,
+        # Empirical HK Typed/Travel/Memory/Draft pooled peak is 6 per scope: 4 * 6 = 24 (fits LARGE_POOL_MAX=32).
+        worker_pool_size=24,
         worker_scope_concurrency=4,
         ops_connection_reserve=15,
     ),
@@ -160,7 +161,8 @@ PROFILES: dict[str, ResourceProfile] = {
         pg=PgTuning(max_connections=250, shared_buffers_mb=1024, effective_cache_size_mb=3072, work_mem_mb=8),
         api_processes=2,
         api_pool_size=16,
-        worker_pool_size=64,
+        # Empirical HK Typed/Travel/Memory/Draft pooled peak is 6 per scope: 16 * 6 = 96 (fits XLARGE_POOL_MAX=140).
+        worker_pool_size=96,
         worker_scope_concurrency=16,
         ops_connection_reserve=25,
     ),
@@ -294,6 +296,8 @@ def validate_profile_overlay(profile_name: str, *, hk_dir: Path = HK_DIR) -> dic
         raise ValueError('pg_shared_buffers_exceeds_25pct_container_mem')
     if profile.total_db_connections > profile.pg.max_connections:
         raise ValueError('db_pool_connections_exceed_pg_max_connections')
+    if profile.worker_scope_concurrency > profile.worker_pool_size // profile.session_reuse_peak_connections:
+        raise ValueError('worker_concurrency_exceeds_real_peak_pool_budget')
 
     # Hot-switch boundary check: compose overlays MUST NEVER set any hot_switches.KNOWN key
     # (otherwise CJ_HOT_SWITCHES=1 refuses startup with hot_switch_also_set_outside_switches_file).

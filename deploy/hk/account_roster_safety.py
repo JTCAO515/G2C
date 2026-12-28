@@ -118,8 +118,10 @@ def assess_account_roster_safety(
         add('resource_profile_valid', False, f'unknown_profile={profile_name!r}')
         profile = None
     if profile is not None:
+        from cj_api.worker_concurrency import PEAK_CONNECTIONS, REUSED_PEAK_CONNECTIONS
+
         reuse_on = env.get('CJ_WORKER_DB_SESSION_REUSE') == '1'
-        peak_per_turn = 2 if reuse_on else 7
+        peak_per_turn = REUSED_PEAK_CONNECTIONS if reuse_on else PEAK_CONNECTIONS
         api_procs = int(env.get('CJ_API_PROCESSES', str(profile.api_processes))) if env.get('CJ_API_PROCESSES', str(profile.api_processes)).isdigit() else 0
         api_pool = int(env.get('CJ_BETA_DB_POOL_SIZE', str(profile.api_pool_size))) if env.get('CJ_BETA_DB_POOL_SIZE', str(profile.api_pool_size)).isdigit() else 0
         worker_pool = int(env.get('CJ_BETA_DB_POOL_SIZE_WORKER', str(profile.worker_pool_size))) if env.get('CJ_BETA_DB_POOL_SIZE_WORKER', str(profile.worker_pool_size)).isdigit() else 0
@@ -133,14 +135,14 @@ def assess_account_roster_safety(
             signin_worker_connections=profile.signin_worker_connections,
             trace_connections=profile.trace_connections,
         )
-        effective_conc = max(1, min(configured_conc, worker_pool // peak_per_turn)) if worker_pool > 0 and configured_conc > 0 else 0
+        effective_conc = max(1, min(configured_conc, worker_pool // peak_per_turn)) if worker_pool >= peak_per_turn and configured_conc > 0 else 0
         pool_ok = (
             api_procs >= 1
             and api_pool >= 1
-            and worker_pool >= peak_per_turn
+            and worker_pool >= configured_conc * peak_per_turn
             and total_conns <= profile.pg.max_connections
             and reuse_on
-            and effective_conc >= min(configured_conc, 2)
+            and effective_conc >= configured_conc
         )
         add('db_pool_and_session_reuse', pool_ok,
             f'profile={profile.name} reuse={reuse_on} total_conns={total_conns}/{profile.pg.max_connections} effective_conc={effective_conc}')

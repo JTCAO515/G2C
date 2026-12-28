@@ -365,18 +365,24 @@ class SingleTurnDbSessionReuseTests(unittest.TestCase):
                 lease.connect(SCOPE_B)
             self.assertEqual(db.total_opens, 0)
 
-    def test_worker_concurrency_uses_reused_peak_2_and_s02_completion_driven_refill(self):
+    def test_worker_concurrency_uses_honest_reused_peak_6_and_s02_completion_driven_refill(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop('CJ_WORKER_DB_SESSION_REUSE', None)
             self.assertFalse(session_reuse_enabled())
             self.assertEqual(effective_peak_connections(), PEAK_CONNECTIONS)
+            self.assertEqual(PEAK_CONNECTIONS, 7)
             self.assertEqual(effective_concurrency(4, 8), 1)
 
         with mock.patch.dict(os.environ, {'CJ_WORKER_DB_SESSION_REUSE': '1', 'CJ_WORKER_SCOPE_CONCURRENCY': '2'}):
             self.assertTrue(session_reuse_enabled())
+            self.assertEqual(DEFAULT_MAX_TURN_CONNECTIONS, 6)
             self.assertEqual(effective_peak_connections(), REUSED_PEAK_CONNECTIONS)
-            self.assertEqual(effective_concurrency(4, 8), 4)
-            self.assertEqual(effective_concurrency(16, 64), 16)
+            self.assertEqual(REUSED_PEAK_CONNECTIONS, 6)
+            # Honest concurrency sizing against real HK Typed peak=6 (never oversubscribed!):
+            self.assertEqual(effective_concurrency(4, 8), 1)
+            self.assertEqual(effective_concurrency(4, 12), 2)
+            self.assertEqual(effective_concurrency(4, 24), 4)
+            self.assertEqual(effective_concurrency(16, 96), 16)
 
             # [P1-2 S02] Prove completion-driven refill: slow scope S1 holds slot 1 while fast S2 finishes
             # and immediately refills slot 2 with newly discovered S3 BEFORE S1 completes!
@@ -395,7 +401,6 @@ class SingleTurnDbSessionReuseTests(unittest.TestCase):
                     assert s1_active.wait(timeout=2.0)
                     return ['out-S2']
                 if scope == 'S3':
-                    # S3 MUST run while S1 is STILL in flight (slot 2 refilled immediately!).
                     if s1_active.is_set() and not s1_release.is_set():
                         s3_started_while_s1_active.set()
                     s1_release.set()
@@ -405,13 +410,13 @@ class SingleTurnDbSessionReuseTests(unittest.TestCase):
             def next_scopes(active):
                 refill_calls.append(set(active))
                 if 'S1' in active and len(refill_calls) == 1:
-                    return ['S1', 'S3']  # S1 is still active (must NOT duplicate!); S3 refills freed slot 2!
+                    return ['S1', 'S3']
                 return []
 
             results, failure = run_scopes(
                 ['S1', 'S2'],
                 run_scope,
-                pool_size=8,
+                pool_size=12,
                 on_progress=lambda: progress_ticks.append(time.monotonic()),
                 next_scopes=next_scopes,
             )
@@ -419,6 +424,67 @@ class SingleTurnDbSessionReuseTests(unittest.TestCase):
             self.assertTrue(s3_started_while_s1_active.is_set(), 'S3 did not refill freed slot while S1 was running!')
             self.assertEqual(results, ['out-S1', 'out-S2', 'out-S3'])
             self.assertEqual(len(progress_ticks), 3)
+
+    def test_r2_p1_1_run_once_wires_s02_completion_refill_for_newly_arriving_fast_scope(self):
+        """[R2-P1-1] Verify production scripts/run_worker.py:run_once wires next_scopes refill so a newly
+        arriving fast account completes in a freed slot BEFORE a slow account finishes, while honoring
+        the S02_MAX_REFILL_DISPATCHES cap so entrypoint's _runtime_gate / SIGHUP are never starved."""
+        root = Path(__file__).resolve().parents[3]
+        scripts_dir = str(root / 'scripts')
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        from cj_agent.provider import FakeProvider
+
+        with mock.patch.dict(
+            os.environ,
+            {'CJ_ENV': 'local', 'CJ_WORKER_DB_SESSION_REUSE': '1', 'CJ_WORKER_SCOPE_CONCURRENCY': '2'},
+        ):
+            import run_worker
+
+            scope_c = 'local:https://local.g2c.invalid:m4-synthetic-demo-00000000000c'
+            scope_d = 'local:https://local.g2c.invalid:m4-synthetic-demo-00000000000d'
+            db = _CountingDatabase()
+            db.pool_max_size = 12  # 12 // 6 == 2 concurrent workers!
+
+            s1_active = threading.Event()
+            s1_release = threading.Event()
+            s3_ran_while_s1_busy = threading.Event()
+            scan_calls = []
+
+            def fake_scopes(_db, _auth_dir, **kw):
+                scan_calls.append(len(scan_calls) + 1)
+                if len(scan_calls) == 1:
+                    return [SCOPE_A, SCOPE_B]
+                # Newly arriving scopes C and D; S02_MAX_REFILL_DISPATCHES=1 admits C and caps D!
+                return [SCOPE_A, scope_c, scope_d]
+
+            def fake_worker_for_scope(_db, _model, _auth_dir, scope, _checker, **kw):
+                def _proc(limit=20):
+                    if scope == SCOPE_A:
+                        s1_active.set()
+                        assert s1_release.wait(timeout=3.0)
+                        return ['res-A']
+                    if scope == SCOPE_B:
+                        assert s1_active.wait(timeout=2.0)
+                        return ['res-B']
+                    if scope == scope_c:
+                        if s1_active.is_set() and not s1_release.is_set():
+                            s3_ran_while_s1_busy.set()
+                        s1_release.set()
+                        return ['res-C']
+                    return [f'res-{scope}']
+                return SimpleNamespace(process=_proc)
+
+            with mock.patch.object(run_worker, 'S02_REFILL_MIN_INTERVAL_SECONDS', 0.0), \
+                    mock.patch.object(run_worker, 'S02_MAX_REFILL_DISPATCHES', 1), \
+                    mock.patch.object(run_worker, 'scopes', side_effect=fake_scopes), \
+                    mock.patch.object(run_worker, 'checker_for', return_value=object()), \
+                    mock.patch.object(run_worker, '_worker_for_scope', side_effect=fake_worker_for_scope):
+                outcomes = run_worker.run_once(db, FakeProvider(), '/unused')
+
+            self.assertTrue(s3_ran_while_s1_busy.is_set(), 'run_once did not refill freed slot with newly arrived scope C!')
+            self.assertEqual(outcomes, ['res-A', 'res-B', 'res-C'])
+            self.assertNotIn(f'res-{scope_d}', outcomes)
 
     def test_p1_2_run_worker_calls_on_progress_after_every_message_and_releases_idle_before_llm(self):
         root = Path(__file__).resolve().parents[3]
@@ -482,7 +548,7 @@ class SingleTurnDbSessionReuseTests(unittest.TestCase):
                 self.assertEqual(worker.process(), [])
                 self.assertTrue(worker._turn_db_lease._closed)
                 self.assertEqual(db.active_open, 0)
-                self.assertLessEqual(db.peak_open, 2)
+                self.assertLessEqual(db.peak_open, DEFAULT_MAX_TURN_CONNECTIONS)
 
 
 if __name__ == '__main__':

@@ -97,6 +97,11 @@ def scopes(database, auth_dir, *, roster_subjects=None):
 PENDING_QUERY = 'SELECT 1 FROM cj_message_delivery WHERE NOT acknowledged LIMIT 1'
 SCAN_CONNECTIONS = 6
 RECENT_SCOPES = 16
+# S02 completion-driven refill bounds inside run_once() so freed worker slots immediately
+# pick up newly arriving accounts without starving entrypoint's _runtime_gate or SIGHUP checks.
+S02_REFILL_MIN_INTERVAL_SECONDS = 0.25
+S02_MAX_REFILL_DISPATCHES = 32
+S02_MAX_REFILL_SECONDS = 120.0
 
 
 def _pending(database, scope):
@@ -291,6 +296,11 @@ def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configura
 
 
 def _build_worker_for_scope(database,model,auth_dir,scope,checker, *, turn_lease=None,memory_configuration=None,tools_configuration=None,draft_profile=None,place_draft_configuration=None,formal_memory_configuration=None,account_checker_builder=None,run_credential=False,assembly_planning=False,demo_planning=False,lio_confirmation=None,lio_memory_enabled=False,national_planning=False,runtime_registrations_for_run=None,runtime_reflection=None,runtime_exit_observer_for_run=None,lio_generation_factory=_lio_generation,on_progress=None):
+    if turn_lease is not None and account_checker_builder is not None:
+        # Route per-boundary retirement checks through turn_lease so every fresh READ COMMITTED
+        # check reuses an idle physical slot with DISCARD ALL instead of opening a new socket per check.
+        from cj_api.local_account_admission_v2 import retired_for
+        checker = account_checker_builder(retired_for(turn_lease))
     if draft_profile not in (None,'needs-structured.1','needs-current-trip.1'):
         raise CompositionUnavailable('unknown explicit draft profile')
     if place_draft_configuration is not None:
@@ -755,10 +765,64 @@ def run_once(database, model, auth_dir, *, memory_configuration=None,memory_conf
                                  on_progress=on_progress).process()
     # One scope's unreconciled run (for example an unresolved original quota
     # period) must not starve every later scope; it is still raised below.
-    # W4-6 (#1750): CJ_WORKER_SCOPE_CONCURRENCY>1 runs different scopes at once,
-    # one thread per scope, capped by the connection pool; 1 is the old loop.
-    from cj_api.worker_concurrency import run_scopes
-    scope_results,failure=run_scopes(list(pending_scopes),run_scope,pool_size=getattr(database,'pool_max_size',None),on_progress=on_progress)
+    # W4-6 (#1750) + S02 (B110-1): CJ_WORKER_SCOPE_CONCURRENCY>1 runs different
+    # scopes at once, one thread per scope, capped by the connection pool; when
+    # multiple slots are active, freed slots immediately refill newly arriving
+    # pending scopes (bounded by throttle, max refill dispatches, and wall-clock
+    # budget so entrypoint's _runtime_gate and SIGHUP re-exec are never starved).
+    from cj_api.worker_concurrency import configured_concurrency, effective_concurrency, run_scopes
+
+    pool_size = getattr(database, 'pool_max_size', None)
+    workers = effective_concurrency(configured_concurrency(), pool_size)
+    next_scopes_cb = None
+    if workers > 1:
+        dispatched_scopes = set(pending_scopes)
+        refill_started = time.monotonic()
+        last_refill_scan = refill_started
+        refill_dispatches = 0
+
+        def _scan_new_pending_scopes(active_scopes):
+            nonlocal last_refill_scan, refill_dispatches
+            if not active_scopes or refill_dispatches >= S02_MAX_REFILL_DISPATCHES:
+                return []
+            now = time.monotonic()
+            if now - refill_started >= S02_MAX_REFILL_SECONDS:
+                return []
+            if now - last_refill_scan < S02_REFILL_MIN_INTERVAL_SECONDS:
+                return []
+            last_refill_scan = now
+            if delivery_scan is None:
+                found = (
+                    scopes(database, auth_dir)
+                    if active_roster_subjects is None
+                    else scopes(database, auth_dir, roster_subjects=active_roster_subjects)
+                )
+            else:
+                found = (
+                    delivery_scan.pending(database, auth_dir)
+                    if active_roster_subjects is None
+                    else delivery_scan.pending(database, auth_dir, roster_subjects=active_roster_subjects)
+                )
+            if real_services is not None:
+                found = real_services.dispatch_scopes(found)
+                for candidate in found:
+                    real_services.require_scope(candidate)
+            remaining = S02_MAX_REFILL_DISPATCHES - refill_dispatches
+            fresh = [
+                candidate for candidate in found
+                if candidate not in active_scopes and candidate not in dispatched_scopes
+            ][:remaining]
+            if fresh:
+                dispatched_scopes.update(fresh)
+                refill_dispatches += len(fresh)
+            return fresh
+
+        next_scopes_cb = _scan_new_pending_scopes
+
+    run_scopes_kwargs = dict(pool_size=pool_size, on_progress=on_progress)
+    if next_scopes_cb is not None:
+        run_scopes_kwargs['next_scopes'] = next_scopes_cb
+    scope_results,failure=run_scopes(list(pending_scopes),run_scope,**run_scopes_kwargs)
     results+=scope_results
     if background_jobs is not None:results+=background_jobs.run_once(model)
     if failure is not None:

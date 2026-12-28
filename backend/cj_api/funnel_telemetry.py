@@ -168,7 +168,9 @@ def _norm_venue_token(value: str) -> str:
 
 @lru_cache(maxsize=1)
 def _official_exclusive_venue_index() -> tuple[frozenset[str], frozenset[str]]:
-    """Load the 10 official-exclusive (partner_links=false) venues from booking-rules.v1.json SSOT."""
+    """Load the 10 official-exclusive (partner_links=false) venues from booking-rules.v1.json SSOT
+    merged with all v4 canonical place IDs (e.g. `pl_bj_gugong`, `pl_bj_guojia_bowuguan`) from
+    `OfficialExclusiveNeutralityGate.load_default(registry=CanonicalGeoRegistry.load_default())`."""
     if not _BOOKING_RULES_PATH.is_file():
         raise FunnelTelemetryError('official_exclusive_booking_rules_ssot_missing')
     data = json.loads(_BOOKING_RULES_PATH.read_text(encoding='utf-8'))
@@ -199,15 +201,36 @@ def _official_exclusive_venue_index() -> tuple[frozenset[str], frozenset[str]]:
             if tok:
                 normalized_tokens.add(tok)
 
-    if len(canonical_ids) < 10:
+    # Merge canonical v4 place_ids (e.g. pl_bj_gugong, pl_bj_guojia_bowuguan, pl_xa_beilin, ...).
+    from .lio_v4_geo import CanonicalGeoRegistry, OfficialExclusiveNeutralityGate
+    gate = OfficialExclusiveNeutralityGate.load_default(
+        booking_rules_path=_BOOKING_RULES_PATH,
+        registry=CanonicalGeoRegistry.load_default(),
+    )
+    for venue in gate._venues:
+        for pid in venue.canonical_place_ids:
+            pid_clean = _nfkc(str(pid)).strip().lower()
+            if pid_clean:
+                canonical_ids.add(pid_clean)
+                tok = _norm_venue_token(pid_clean)
+                if tok:
+                    normalized_tokens.add(tok)
+
+    if len([cid for cid in canonical_ids if '.' in cid]) < 10:
         raise FunnelTelemetryError(f'official_exclusive_venue_ssot_incomplete:{len(canonical_ids)}')
     return frozenset(canonical_ids), frozenset(normalized_tokens)
 
 
 def official_exclusive_venue_ids() -> frozenset[str]:
-    """Return canonical IDs of all official-exclusive (`partner_links=false`) venues from SSOT."""
+    """Return canonical booking-rule IDs of all 10 official-exclusive venues from SSOT."""
     ids, _ = _official_exclusive_venue_index()
-    return ids
+    return frozenset(cid for cid in ids if '.' in cid)
+
+
+def official_exclusive_place_ids() -> frozenset[str]:
+    """Return canonical v4 place IDs (e.g. `pl_bj_gugong`) mapped to the 10 official-exclusive venues."""
+    ids, _ = _official_exclusive_venue_index()
+    return frozenset(cid for cid in ids if cid.startswith('pl_'))
 
 
 def is_official_exclusive_venue(identifier: str | None) -> bool:
@@ -524,11 +547,12 @@ class FunnelEvent:
             if not self.anon_actor_ref.isascii() or not _ANON_REF_RE.fullmatch(self.anon_actor_ref):
                 raise FunnelPIIViolationError('unhashed_actor_ref_rejected')
 
-        # ADR-0018 Official-Exclusive 10-Venue Firewall (SSOT: booking-rules.v1.json).
+        # ADR-0018 Official-Exclusive 10-Venue Firewall (SSOT: booking-rules.v1.json + v4 canonical place_ids).
         matched_official = (
             is_official_exclusive_venue(self.venue_id)
             or is_official_exclusive_venue(self.intent_type)
             or is_official_exclusive_venue(self.partner_id)
+            or is_official_exclusive_venue(self.attribution_id)
         )
         if matched_official and not self.is_official_only:
             raise OfficialExclusiveFunnelError('official_exclusive_venue_must_set_is_official_only')
@@ -615,11 +639,12 @@ class FunnelEvent:
         if type(is_official_only) is not bool:
             raise FunnelTelemetryError('is_official_only_must_be_bool')
 
-        # Auto-enforce official-exclusive SSOT from booking-rules.v1.json (10 partner_links=false venues).
+        # Auto-enforce official-exclusive SSOT from booking-rules.v1.json + v4 canonical place_ids.
         if (
             is_official_exclusive_venue(venue_id)
             or is_official_exclusive_venue(intent_type)
             or is_official_exclusive_venue(partner_id)
+            or is_official_exclusive_venue(attribution_id)
         ):
             is_official_only = True
 

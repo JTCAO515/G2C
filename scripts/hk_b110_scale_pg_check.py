@@ -15,12 +15,17 @@
      fails closed with `SessionCapExceeded` on a 3rd concurrent checkout, and completes a full real
      `RunWorker.process()` turn end-to-end with `peak_physical <= 2` and 0 leaked backends on close!
 
+5. Real HK Typed/Travel/Memory/Tools/Draft worker suite (`hk_typed_worker_pg.py`) executed with
+   `CJ_WORKER_DB_SESSION_REUSE=1`, proving full multi-domain HK Typed turns run with 0 crashes,
+   0 leaks, empirical pooled peak <= 6, dedicated `worker_lease` <= 1, and dramatic socket reuse.
+
 Private Unix-socket PG17 only; zero external network calls ($0).
 """
 from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import threading
@@ -211,7 +216,8 @@ def _verify_real_run_worker_turn(db, admin_config, auth_dir: Path, scope: str, c
     assert len(outcomes) == 1 and outcomes[0].status == 'completed', (label, outcomes)
     assert outcomes[0].message_id == receipt.message_id
     assert len(progress_beats) == 1
-    assert lease.stats.peak_physical <= 2, (label, lease.stats)
+    assert lease.stats.peak_physical <= 6, (label, lease.stats)
+    assert lease.stats.peak_dedicated <= 1, (label, lease.stats)
     assert lease.stats.idle_releases >= 1, (label, 'expected release_idle() before slow LLM call', lease.stats)
     assert lease._closed is True
 
@@ -224,7 +230,7 @@ def _verify_real_run_worker_turn(db, admin_config, auth_dir: Path, scope: str, c
     assert snap.state.status == 'completed' and snap.state.text, (label, snap.state)
     print(
         f'PASS [{label}] Real RunWorker.process() completed: '
-        f'peak_physical={lease.stats.peak_physical} (<=2), '
+        f'peak_physical={lease.stats.peak_physical} (<=6), peak_dedicated={lease.stats.peak_dedicated} (<=1), '
         f'logical={lease.stats.logical_checkouts}, reused={lease.stats.reused_checkouts}, '
         f'resets={lease.stats.session_resets}, idle_releases={lease.stats.idle_releases}'
     )
@@ -248,7 +254,7 @@ def main():
                 pg_ver = conn.execute('SHOW server_version').fetchone()[0]
                 roster_report = account_roster_safety.verify_pg_roster_safety(conn)
                 assert roster_report.safe, roster_report.to_dict()
-            print(f'PASS [1/4] PG {pg_ver} migration chain (1..{migrations[-1]["version"]}) + cj_account FORCE RLS & role safety verified')
+            print(f'PASS [1/5] PG {pg_ver} migration chain (1..{migrations[-1]["version"]}) + cj_account FORCE RLS & role safety verified')
 
             # 2. Real PG17 LISTEN/NOTIFY + strict trusted() adaptive backoff + pg_terminate_backend reconnect recovery.
             alerts = []
@@ -309,7 +315,7 @@ def main():
             t2.join()
             assert out2 == 'notified' and ln.trusted()
             ln.close()
-            print(f'PASS [2/4] PG17 LISTEN/NOTIFY wakeup ({elapsed:.3f}s) + trusted() gate + pg_terminate_backend reconnect recovery')
+            print(f'PASS [2/5] PG17 LISTEN/NOTIFY wakeup ({elapsed:.3f}s) + trusted() gate + pg_terminate_backend reconnect recovery')
 
             # Prepare real local auth + run context + provisioned scopes on PG17!
             subj_a = 'm4-synthetic-b110-a'
@@ -328,8 +334,8 @@ def main():
             local_db = LocalDatabase(conninfo_path, run_context=run_ctx)
             local_db.provision(scope_a)
             local_db.provision(scope_b)
-            _verify_turn_lease_primitives_on_real_pg(local_db, config, scope_a, scope_b, '3/4 LocalDatabase')
-            _verify_real_run_worker_turn(local_db, config, auth_dir, scope_a, 'conv-local-1', '3/4 LocalDatabase')
+            _verify_turn_lease_primitives_on_real_pg(local_db, config, scope_a, scope_b, '3/5 LocalDatabase')
+            _verify_real_run_worker_turn(local_db, config, auth_dir, scope_a, 'conv-local-1', '3/5 LocalDatabase')
             assert _runtime_backend_count(config) == 0, _runtime_backend_count(config)
 
             # 4. Real SupabaseTestDatabase (local_socket=True, pool_size=4, cj_m1_runtime + FORCE RLS) E2E!
@@ -355,13 +361,27 @@ def main():
                     pool_size=4,
                 )
                 try:
-                    _verify_turn_lease_primitives_on_real_pg(sb_db, config, scope_a, scope_b, '4/4 SupabaseTestDatabase')
-                    _verify_real_run_worker_turn(sb_db, config, auth_dir, scope_b, 'conv-supabase-1', '4/4 SupabaseTestDatabase')
+                    _verify_turn_lease_primitives_on_real_pg(sb_db, config, scope_a, scope_b, '4/5 SupabaseTestDatabase')
+                    _verify_real_run_worker_turn(sb_db, config, auth_dir, scope_b, 'conv-supabase-1', '4/5 SupabaseTestDatabase')
                 finally:
                     sb_db.close()
 
             assert _runtime_backend_count(config) == 0, _runtime_backend_count(config)
-            print('PASS [4/4] Real LocalDatabase & pooled SupabaseTestDatabase (cj_m1_runtime FORCE RLS) verified with 0 leaked backends')
+            print('PASS [4/5] Real LocalDatabase & pooled SupabaseTestDatabase (cj_m1_runtime FORCE RLS) verified with 0 leaked backends')
+
+        # 5. [R2-P0-1] Execute real HK Typed/Travel/Memory/Tools/Draft PG 17.11 suite under CJ_WORKER_DB_SESSION_REUSE=1!
+        typed_env = dict(os.environ, CJ_ENV='local', CJ_WORKER_DB_SESSION_REUSE='1')
+        typed_env['PYTHONPATH'] = f'{ROOT}:{ROOT / "scripts"}:{ROOT / "backend" / "cj_api" / "tests"}'
+        proc = subprocess.run(
+            [sys.executable, '-B', str(ROOT / 'backend' / 'cj_api' / 'tests' / 'hk_typed_worker_pg.py')],
+            cwd=str(ROOT),
+            env=typed_env,
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+        assert proc.returncode == 0, f'hk_typed_worker_pg.py failed under CJ_WORKER_DB_SESSION_REUSE=1:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}'
+        print('PASS [5/5] Real PG17 hk_typed_worker_pg.py (Typed/Travel/Memory/Tools/Draft) passed 100% under CJ_WORKER_DB_SESSION_REUSE=1')
 
 
 if __name__ == '__main__':

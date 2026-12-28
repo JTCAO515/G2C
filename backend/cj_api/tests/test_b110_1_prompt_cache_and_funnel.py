@@ -18,6 +18,7 @@ from cj_api.funnel_telemetry import (
     OfficialExclusiveFunnelError,
     anonymize_actor_ref,
     is_official_exclusive_venue,
+    official_exclusive_place_ids,
     official_exclusive_venue_ids,
     resolve_funnel_hmac_key,
     sanitize_funnel_metadata,
@@ -278,6 +279,27 @@ class ZeroPiiSixStageFunnelAndJtadminViewTests(unittest.TestCase):
             with self.subTest(forbidden_payload=forbidden_payload):
                 with self.assertRaises(OfficialExclusiveFunnelError):
                     FunnelEvent.from_payload(forbidden_payload)
+
+        # 2b. [R2-P1-2] Canonical v4 place_ids (pl_bj_gugong, pl_bj_guojia_bowuguan, etc.) MUST also be
+        # auto-enforced as official_only and rejected on commercial stages or affiliate/attribution fields!
+        place_ids = official_exclusive_place_ids()
+        self.assertIn('pl_bj_gugong', place_ids)
+        self.assertIn('pl_bj_guojia_bowuguan', place_ids)
+        self.assertIn('pl_xa_shaanxi_lishi_bowuguan', place_ids)
+        self.assertIn('pl_sh_shangbo_dongguan', place_ids)
+        for pid in sorted(place_ids):
+            with self.subTest(canonical_place_id=pid):
+                free_ev = FunnelEvent.from_payload({'stage': 'click', 'city_key': 'CN_110000', 'venue_id': pid})
+                self.assertTrue(free_ev.is_official_only)
+                with self.assertRaises(OfficialExclusiveFunnelError):
+                    FunnelEvent.from_payload({
+                        'stage': 'settled', 'city_key': 'CN_110000', 'venue_id': pid,
+                        'sub_id': 'aff_leak_123', 'net_margin_minor': 500, 'currency': 'USD',
+                    })
+                with self.assertRaises(OfficialExclusiveFunnelError):
+                    FunnelEvent.from_payload({
+                        'stage': 'click', 'city_key': 'CN_110000', 'attribution_id': pid,
+                    })
 
         # 3. Persistent >=32-byte HMAC key required fail-closed (zero random fallback!).
         with mock.patch.dict(os.environ, {}, clear=False):

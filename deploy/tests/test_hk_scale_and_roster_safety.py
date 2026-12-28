@@ -302,17 +302,18 @@ def test_hk_resource_profiles_overlays_s01_budget_oom_guard_and_hot_switch_compa
     if profile_name == '2c8g':
         assert report['effective_worker_concurrency'] == 4
         assert report['pg_max_connections'] == 150
-        # S01: (1+1)*8 + 16 + 4 + 1 + 2 + 1 + 15 = 55
-        assert report['total_db_connections'] == 55
+        # S01 with honest real peak 6/scope (worker_pool=24): (1+1)*8 + 24 + 4 + 1 + 2 + 1 + 15 = 63
+        assert report['total_db_connections'] == 63
         assert report['pg_shared_buffers_mb'] == 384
         assert report['postgres_shm_size_mb'] == 512
     else:
         assert report['effective_worker_concurrency'] == 16
         assert report['pg_max_connections'] == 250
-        # S01: (2+1)*16 + 64 + 16 + 1 + 2 + 1 + 25 = 157
-        assert report['total_db_connections'] == 157
+        # S01 with honest real peak 6/scope (worker_pool=96): (2+1)*16 + 96 + 16 + 1 + 2 + 1 + 25 = 189
+        assert report['total_db_connections'] == 189
         assert report['pg_shared_buffers_mb'] == 1024
         assert report['postgres_shm_size_mb'] == 1536
+    assert profile.worker_pool_size >= profile.worker_scope_concurrency * profile.session_reuse_peak_connections
 
     # Prove overlay compose environments coexist cleanly with CJ_HOT_SWITCHES=1 switches.env!
     parsed = resource_profiles.parse_overlay_services(
@@ -413,9 +414,13 @@ def test_account_roster_enabled_safety_gate_fails_closed_on_each_missing_conditi
     r = account_roster_safety.assess_account_roster_safety(no_reuse, schema_version=84, signed_anchor_versions={81, 84})
     assert not r.safe and 'db_pool_and_session_reuse' in r.blockers
 
-    # 6. Pool exceeding PG max_connections blocked (under S01 full budget)
+    # 6. Pool exceeding PG max_connections OR under-provisioned below real_peak*concurrency blocked
     oversub = dict(base, CJ_BETA_DB_POOL_SIZE_WORKER='120')
     r = account_roster_safety.assess_account_roster_safety(oversub, schema_version=84, signed_anchor_versions={81, 84})
+    assert not r.safe and 'db_pool_and_session_reuse' in r.blockers
+
+    underprov = dict(base, CJ_BETA_DB_POOL_SIZE_WORKER='16', CJ_WORKER_SCOPE_CONCURRENCY='4')
+    r = account_roster_safety.assess_account_roster_safety(underprov, schema_version=84, signed_anchor_versions={81, 84})
     assert not r.safe and 'db_pool_and_session_reuse' in r.blockers
 
     # 7. Switch off or malformed blocked

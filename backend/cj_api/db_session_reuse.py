@@ -1,21 +1,27 @@
 """Single-turn Lio PostgreSQL session reuse (B110-1, #I06).
 
-Compresses a single Lio turn's peak physical DB connections from 7 down to <= 2 without
-modifying pinned erasure-recovery sources (`local_app.py`, `supabase_test_database.py`).
+Reuses clean physical DB connections across sequential transactions within a single Lio turn
+and releases all idle slots before slow LLM/HTTP I/O without modifying pinned erasure-recovery
+sources (`local_app.py`, `supabase_test_database.py`).
+
+Empirical HK Typed/Travel/Memory/Tools/Draft peak (verified on real PG 17.11 `hk_typed_worker_pg.py`):
+- Legacy single-domain turn: peak 2 pooled + 1 dedicated `worker_lease`.
+- Full HK Typed + Travel + Memory + NEEDS + Budget + Draft cross-domain `ExitStack`:
+  peak 5–6 pooled + 1 dedicated `worker_lease` (454 logical checkouts compressed to ~292 reuses
+  with mandatory `DISCARD ALL` hygiene and 0 idle pooled connections pinned during slow LLM streams).
 
 Design invariants (fail-closed):
 1. Strict single-scope binding: one `TurnDatabaseLease` serves ONLY one `scope`; any call to
    `connect(other_scope)` immediately raises `CompositionUnavailable('cross_scope_session_reuse_forbidden')`.
-2. Hard physical connection cap (`max_connections <= 2`), accounting for BOTH reusable pooled slots
-   AND dedicated sessions (such as `RunRepository.worker_lease`):
+2. Hard physical connection caps (`max_connections <= 6` pooled + `max_dedicated <= 1` dedicated):
    - Sequential checkouts reuse clean idle physical slots after mandatory session hygiene
      (`DISCARD ALL` + `SET search_path TO pg_catalog, public, pg_temp` + `_require_unbound`).
    - Dedicated sessions (`dedicated=True`, e.g. advisory-lock `worker_lease`) are counted inside
-     `max_connections` and ALWAYS closed/evicted on release (never returned to the reusable pool).
-   - Exceeding `max_connections` simultaneous active physical connections ALWAYS fails closed with
-     `SessionCapExceeded` — independent write transactions are NEVER transparently downgraded to
-     `SAVEPOINT`, and `execution_transaction` NEVER bypasses `_check_execution_connection`,
-     `lock_scope`, or `local_execution`.
+     `max_dedicated` and ALWAYS closed/evicted on release (never returned to the reusable pool).
+   - Exceeding `max_connections` simultaneous active pooled connections or `max_dedicated` dedicated
+     connections ALWAYS fails closed with `SessionCapExceeded` — independent write transactions are
+     NEVER transparently downgraded to `SAVEPOINT`, and `execution_transaction` NEVER bypasses
+     `_check_execution_connection`, `lock_scope`, or `local_execution`.
 3. Honest DB-API transaction semantics:
    - `_LeasedScopedHandle.__enter__()` starts a real transaction and executes
      `SET TRANSACTION ISOLATION LEVEL READ COMMITTED` + `bind_scope(cursor)` (matching
@@ -23,7 +29,7 @@ Design invariants (fail-closed):
    - `_LeasedScopedHandle.__exit__()` commits on clean exit (propagating commit errors) or rolls
      back on exception, then resets session state before returning the slot to idle.
    - `_LeasedScopedHandle.close()` NEVER auto-commits uncommitted work: any non-IDLE connection
-     is immediately rolled back and evicted/destroyed.
+     is immediately rolled back and evicted/destroyed (including pooled `_RuntimeLease` backends).
 4. Concurrency & boundary safety:
    - Physical `self._database.connect(...)` is ALWAYS executed outside `self._lock` using an
      atomic `_pending_opens` reservation counter to prevent lock-order deadlocks.
@@ -45,7 +51,7 @@ from psycopg.pq import TransactionStatus
 
 from .composition import CompositionUnavailable
 
-DEFAULT_MAX_TURN_CONNECTIONS: int = 2
+DEFAULT_MAX_TURN_CONNECTIONS: int = 6
 DEFAULT_MAX_DEDICATED_CONNECTIONS: int = 1
 
 # Tracks the currently executing `RunRepository.transaction()` cursor owned by a
@@ -61,7 +67,7 @@ class SessionCapExceeded(CompositionUnavailable):
 
 
 def session_reuse_enabled(environ=None) -> bool:
-    """CJ_WORKER_DB_SESSION_REUSE=1 (default off): enable <=2 physical DB connection reuse per turn."""
+    """CJ_WORKER_DB_SESSION_REUSE=1 (default off): enable bounded single-turn DB session reuse & pre-LLM idle release."""
     source = os.environ if environ is None else environ
     value = source.get('CJ_WORKER_DB_SESSION_REUSE', '0')
     if value not in ('0', '1'):
@@ -71,7 +77,7 @@ def session_reuse_enabled(environ=None) -> bool:
 
 @dataclass
 class TurnSessionStats:
-    """Observable counters proving single-turn peak pooled connections <= 2 and dedicated <= 1."""
+    """Observable counters proving bounded single-turn pooled (<=6) and dedicated (<=1) DB usage."""
 
     physical_opens: int = 0
     active_physical: int = 0
@@ -263,7 +269,7 @@ class _LeasedScopedHandle:
 
 
 class TurnDatabaseLease:
-    """Single-turn, single-scope DB session multiplexer capping pooled slots <= 2 and dedicated <= 1."""
+    """Single-turn, single-scope DB session multiplexer capping pooled slots <= 6 and dedicated <= 1."""
 
     def __init__(
         self,
