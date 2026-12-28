@@ -203,6 +203,7 @@ def resolve_authorized_tools(
 # Deterministic 474 PlaceThumbs Offline Asset Registry
 # ---------------------------------------------------------------------------
 
+PLACE_THUMBS_MANIFEST_PATH: Path = REPO_ROOT / 'contracts' / 'ui' / 'place-thumbs.v1.json'
 IOS_PLACES_MANIFEST_PATH: Path = (
     REPO_ROOT / 'ios' / 'Modules' / 'CJShell' / 'Sources' / 'CJLioUser' / 'Resources' / 'LioPlaces.v1.json'
 )
@@ -282,22 +283,77 @@ class PlaceThumbRegistry:
             self._by_jpg_filename[asset.jpg_filename] = asset
 
     @classmethod
+    def load_from_index(
+        cls,
+        index_path: Path = PLACE_THUMBS_MANIFEST_PATH,
+    ) -> 'PlaceThumbRegistry':
+        """Load the lightweight 474-place JSON manifest packaged into production Docker images (fail-closed)."""
+        raw = json.loads(index_path.read_text(encoding='utf-8'))
+        if not isinstance(raw, dict) or raw.get('version') != 'place-thumbs.1':
+            raise ValueError('place-thumbs.v1.json must declare version "place-thumbs.1"')
+        places = raw.get('places')
+        if not isinstance(places, list):
+            raise ValueError('place-thumbs.v1.json must contain a places list')
+        assets: list[PlaceThumbAsset] = []
+        for entry in places:
+            if not isinstance(entry, dict):
+                raise ValueError('place-thumbs.v1.json entries must be JSON objects')
+            pid = str(entry.get('id') or '').strip()
+            manifest_thumb = str(entry.get('thumb') or '').strip()
+            jpg_name = str(entry.get('jpg') or '').strip()
+            if not pid or not manifest_thumb.endswith('.png'):
+                raise ValueError(f'invalid place-thumbs.v1.json entry for id={pid!r}')
+            if any(bad in field for field in (manifest_thumb, jpg_name) for bad in ('/', '\\', '..')):
+                raise ValueError(f'unsafe path segment in place-thumbs.v1.json entry for id={pid!r}')
+            expected_jpg = f'{pid}_thumb.jpg'
+            if jpg_name != expected_jpg or f'{manifest_thumb[:-4]}.jpg' != expected_jpg:
+                raise ValueError(f'mismatched jpg binding in place-thumbs.v1.json for id={pid!r}')
+            assets.append(
+                PlaceThumbAsset(
+                    place_id=pid,
+                    place_ref=place_ref_for_id(pid),
+                    city=str(entry.get('city') or '').strip(),
+                    category=str(entry.get('category') or '').strip(),
+                    name_zh=str(entry.get('name_zh') or pid).strip(),
+                    name_en=str(entry.get('name_en') or pid).strip(),
+                    manifest_thumb=manifest_thumb,
+                    jpg_filename=jpg_name,
+                    asset_ref=place_thumb_asset_ref(pid, jpg_name),
+                    credit_ref=place_thumb_credit_ref(pid, 'illustration'),
+                    label='illustration',
+                )
+            )
+        declared_count = raw.get('count')
+        if type(declared_count) is not int or declared_count != len(assets) or len(assets) != EXPECTED_PLACE_THUMB_COUNT:
+            raise ValueError(
+                f'place-thumbs.v1.json count mismatch: expected {EXPECTED_PLACE_THUMB_COUNT}, '
+                f'declared={declared_count!r}, loaded={len(assets)}'
+            )
+        return cls(assets)
+
+    @classmethod
     def load_default(
         cls,
         *,
-        manifest_path: Path = IOS_PLACES_MANIFEST_PATH,
-        thumbs_dir: Path = IOS_PLACE_THUMBS_DIR,
+        index_path: Path | None = None,
+        manifest_path: Path | None = None,
+        thumbs_dir: Path | None = None,
         allow_missing: bool = False,
     ) -> 'PlaceThumbRegistry':
-        if allow_missing and (not manifest_path.is_file() or not thumbs_dir.is_dir()):
+        if manifest_path is None and thumbs_dir is None:
+            resolved_index = index_path if index_path is not None else PLACE_THUMBS_MANIFEST_PATH
+            return cls.load_from_index(resolved_index)
+        eff_manifest = manifest_path if manifest_path is not None else IOS_PLACES_MANIFEST_PATH
+        eff_thumbs = thumbs_dir if thumbs_dir is not None else IOS_PLACE_THUMBS_DIR
+        if allow_missing and (not eff_manifest.is_file() or not eff_thumbs.is_dir()):
             return cls(())
-        raw = json.loads(manifest_path.read_text(encoding='utf-8'))
+        raw = json.loads(eff_manifest.read_text(encoding='utf-8'))
         places = raw.get('places') if isinstance(raw, dict) else raw
         if not isinstance(places, list):
             raise ValueError('LioPlaces.v1.json must contain a places list')
         available_jpgs: dict[str, Path] = {
             p.name: p
-            for p in sorted(thumbs_dir.glob('*.jpg'))
+            for p in sorted(eff_thumbs.glob('*.jpg'))
             if p.is_file() and p.stat().st_size > 0
         }
         assets: list[PlaceThumbAsset] = []
@@ -635,7 +691,7 @@ def get_answer_block_v2_validator() -> Draft202012Validator:
 def get_default_place_thumb_registry() -> PlaceThumbRegistry:
     global _PLACE_THUMB_REGISTRY_CACHE
     if _PLACE_THUMB_REGISTRY_CACHE is None:
-        _PLACE_THUMB_REGISTRY_CACHE = PlaceThumbRegistry.load_default(allow_missing=True)
+        _PLACE_THUMB_REGISTRY_CACHE = PlaceThumbRegistry.load_default()
     return _PLACE_THUMB_REGISTRY_CACHE
 
 
@@ -644,6 +700,80 @@ def get_default_official_exclusive_guard() -> OfficialExclusiveAnswerBlockGuard:
     if _OFFICIAL_GUARD_CACHE is None:
         _OFFICIAL_GUARD_CACHE = OfficialExclusiveAnswerBlockGuard.load_default()
     return _OFFICIAL_GUARD_CACHE
+
+
+_ANSWER_BLOCK_V2_ENVELOPE_KEYS: frozenset[str] = frozenset({
+    'schema',
+    'batch_id',
+    'view_ref',
+    'projection_id',
+    'authority_ref',
+    'blocks',
+    'answer_block_v2',
+})
+_ANSWER_BLOCK_V2_BLOCK_HINT_KEYS: frozenset[str] = frozenset({
+    'kind',
+    'runs',
+    'place',
+    'places',
+    'draft_ref',
+    'proposal_ref',
+    'entries',
+    'widget',
+    'snapshot_ref',
+    'evidence_ref',
+    'target_ref',
+    'policy_ref',
+    'offer_ref',
+    'cancellation_ref',
+    'seller',
+    'mor',
+})
+_ALL_BLOCK_KINDS_LOWER: frozenset[str] = frozenset(k.lower() for k in ALL_BLOCK_KINDS)
+_CANDIDATE_MAX_DEPTH = 8
+
+
+def _is_candidate_node(node: Any, *, depth: int) -> bool:
+    if depth > _CANDIDATE_MAX_DEPTH:
+        return False
+    if isinstance(node, str):
+        return node.strip().lower() == 'answerblock.v2'
+    if isinstance(node, Mapping):
+        raw_keys = list(node.keys())
+        norm_keys = {k.strip().lower() for k in raw_keys if isinstance(k, str)}
+        if norm_keys & _ANSWER_BLOCK_V2_ENVELOPE_KEYS:
+            return True
+        if 'block_id' in norm_keys:
+            # Always catch nested `block_id`, tampered case/whitespace `BLOCK_ID`, UUID block_ids,
+            # or any object pairing `block_id` with AnswerBlock.v2 block fields; preserve legacy
+            # WS-0 metadata stub `{"block_id": "meta"}` / `{"block_id": "b1", ...}` at root depth.
+            if depth > 0 or 'block_id' not in node or (norm_keys & _ANSWER_BLOCK_V2_BLOCK_HINT_KEYS):
+                return True
+            bid = node.get('block_id')
+            if isinstance(bid, str) and UUID_LOWER_RE.fullmatch(bid.strip().lower()):
+                return True
+        for raw_k, val in node.items():
+            if isinstance(raw_k, str) and raw_k.strip().lower() == 'kind':
+                if isinstance(val, str) and val.strip().lower() in _ALL_BLOCK_KINDS_LOWER:
+                    return True
+            if _is_candidate_node(val, depth=depth + 1):
+                return True
+        return False
+    if isinstance(node, (list, tuple)):
+        return any(_is_candidate_node(item, depth=depth + 1) for item in node)
+    return False
+
+
+def is_answer_block_v2_candidate(payload: Any) -> bool:
+    """Return True when a `verified_block` payload is an `AnswerBlock.v2` batch or tampered/omitted-schema batch.
+
+    Closes omitted-schema, case/whitespace-tampered key, and nested-forgery bypasses (#A01 P0-03 / R1 P1-1):
+    recursively inspects up to depth 8 for normalized envelope keys, closed block `kind` values, or any
+    `answerblock.v2` schema marker string.
+    """
+    if not isinstance(payload, Mapping):
+        return False
+    return _is_candidate_node(payload, depth=0)
 
 
 def _normalize_now(now: datetime | None) -> datetime:
@@ -953,7 +1083,7 @@ def _precheck_canonical_semantics(
             _assert_uuid_lower(blk.get('journey_ref'), path=f'{b_path}.journey_ref')
             _assert_uuid_lower(blk.get('read_set_ref'), path=f'{b_path}.read_set_ref')
             exp_dt = _parse_rfc3339_datetime(blk.get('expires_at'), path=f'{b_path}.expires_at')
-            if exp_dt <= now_utc:
+            if not allow_natural_expiry and exp_dt <= now_utc:
                 raise AnswerBlockV2ValidationError(
                     'expired_block', 'trip_diff_card expires_at must be in the future', path=f'{b_path}.expires_at'
                 )
@@ -1013,7 +1143,7 @@ def _precheck_canonical_semantics(
             _assert_uuid_lower(blk.get('policy_ref'), path=f'{b_path}.policy_ref')
             _assert_safe_string(blk.get('label'), max_len=96, path=f'{b_path}.label')
             exp_dt = _parse_rfc3339_datetime(blk.get('expires_at'), path=f'{b_path}.expires_at')
-            if exp_dt <= now_utc:
+            if not allow_natural_expiry and exp_dt <= now_utc:
                 raise AnswerBlockV2ValidationError(
                     'expired_block',
                     'verified_link_card expires_at must be in the future',
@@ -1280,7 +1410,11 @@ def validate_answer_block_v2_batch(
 # ---------------------------------------------------------------------------
 
 
-def _expiry_notice_text(kind: Literal['commerce_action_card', 'inline_widget'], locale: str) -> str:
+def _expiry_notice_text(
+    kind: Literal['commerce_action_card', 'inline_widget', 'verified_link_card', 'trip_diff_card'],
+    locale: str,
+    block: Mapping[str, Any] | None = None,
+) -> str:
     is_zh = str(locale or '').lower().startswith('zh')
     if kind == 'commerce_action_card':
         return (
@@ -1288,11 +1422,51 @@ def _expiry_notice_text(kind: Literal['commerce_action_card', 'inline_widget'], 
             if is_zh
             else 'This partner quote has expired. Outdated prices are hidden; request a fresh quote.'
         )
+    if kind == 'verified_link_card':
+        label = str((block or {}).get('label') or '').strip()
+        scope = str((block or {}).get('scope') or '')
+        # Never join label with ASCII ':' (e.g. "Beijing Hotel:" creates "tel:" and triggers RAW_URL_RE!).
+        prefix = f'{label}：' if (is_zh and label) else (f'{label} — ' if label else '')
+        if scope == 'official_only':
+            return (
+                f'{prefix}该官方渠道核验快照已过期，请直接通过官方渠道核对最新预约与开放信息（本景点仅支持官方渠道，不提供第三方代理链接）。'
+                if is_zh
+                else f'{prefix}This verified official-channel snapshot has expired. Please check the official channel directly for current booking and opening details (official channel only; no third-party resale links).'
+            )
+        return (
+            f'{prefix}该核验来源链接已过期，请重新查询以获取最新官方来源信息。'
+            if is_zh
+            else f'{prefix}This verified source link has expired. Refresh or ask again to view the latest verified source.'
+        )
+    if kind == 'trip_diff_card':
+        change_count = (block or {}).get('change_count')
+        count = change_count if type(change_count) is int and change_count >= 1 else None
+        if is_zh:
+            detail = f'（{count} 项变更）' if count is not None else ''
+            return f'该行程调整方案{detail}已过期，原行程保持不变，请重新发起确认以生成最新方案。'
+        if count is not None:
+            noun = 'change' if count == 1 else 'changes'
+            return (
+                f'This trip change proposal ({count} {noun}) has expired. '
+                'Your itinerary remains unchanged; ask again to generate a fresh proposal.'
+            )
+        return (
+            'This trip change proposal has expired. '
+            'Your itinerary remains unchanged; ask again to generate a fresh proposal.'
+        )
     return (
         '该实时卡片数据已过期，请刷新获取最新信息。'
         if is_zh
         else 'This live card has expired. Refresh to view current information.'
     )
+
+
+_EXPIRING_BLOCK_KINDS: frozenset[str] = frozenset({
+    'commerce_action_card',
+    'inline_widget',
+    'verified_link_card',
+    'trip_diff_card',
+})
 
 
 def degrade_expired_answer_blocks(
@@ -1304,7 +1478,8 @@ def degrade_expired_answer_blocks(
     official_guard: OfficialExclusiveAnswerBlockGuard | None = None,
     commerce_target_metadata: Mapping[str, Mapping[str, str]] | None = None,
 ) -> tuple[dict[str, Any], tuple[str, ...]]:
-    """Replace naturally expired `commerce_action_card` / `inline_widget` blocks with explicit expiry prose.
+    """Replace naturally expired `commerce_action_card` / `inline_widget` / `verified_link_card` /
+    `trip_diff_card` blocks with explicit expiry prose while preserving all non-expired sibling blocks.
 
     SECURITY INVARIANT (P0-1): ALWAYS runs full closed schema, release/risk (`progressive_write_action`),
     UUID, BiDi/HTML/`raw_url`, `duplicate_block_id`, slot/day, strict RFC3339, `expires_at > observed_at`,
@@ -1326,14 +1501,14 @@ def degrade_expired_answer_blocks(
         allow_natural_expiry=True,
     )
 
-    # Step 2: Degrade ONLY naturally expired commerce_action_card / inline_widget blocks.
+    # Step 2: Degrade ONLY naturally expired time-bounded blocks (preserving readable subject & official authority).
     blocks = validated_original['blocks']
     degraded_ids: list[str] = []
     new_blocks: list[dict[str, Any]] = []
     existing_ids = {str(b['block_id']) for b in blocks}
     for idx, blk in enumerate(blocks):
         kind = blk['kind']
-        if kind in ('commerce_action_card', 'inline_widget'):
+        if kind in _EXPIRING_BLOCK_KINDS:
             exp_dt = _parse_rfc3339_datetime(blk['expires_at'], path=f'$.blocks[{idx}].expires_at')
             if exp_dt <= now_utc:
                 orig_id = str(blk['block_id'])
@@ -1348,7 +1523,7 @@ def degrade_expired_answer_blocks(
                     'runs': [
                         {
                             'type': 'text',
-                            'text': _expiry_notice_text(kind, locale),
+                            'text': _expiry_notice_text(kind, locale, block=blk),
                         }
                     ],
                 })

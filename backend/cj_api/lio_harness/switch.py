@@ -60,6 +60,9 @@ SOURCED_ENFORCE = 'CJ_LIO_HARNESS_SOURCED_ENFORCE'
 # planning flows) onto v4_harness with zero fallback to legacy local_lio_planning / local_lio_national on any failure.
 # Only '0' or '1'; off preserves legacy drain-window compatibility for older tests and in-flight legacy RUNs.
 V4_NO_LEGACY_FALLBACK = 'CJ_LIO_HARNESS_V4_NO_LEGACY_FALLBACK'
+# Build 109 WS-3 (#35 / #3653): emit closed `AnswerBlock.v2` (`lio_answer_block_v2:`) batches from the harness host.
+# Explicit '1' turns it on, explicit '0' forces it off; when absent it follows `CJ_LIO_ANSWER_RICH == 'on'`.
+ANSWER_BLOCK_V2 = 'CJ_LIO_ANSWER_BLOCK_V2'
 EVERYONE = 'all'
 _LOCAL_ISSUER = 'https://local.g2c.invalid'
 _audit = logging.getLogger('cj_usage.audit')
@@ -117,6 +120,13 @@ def sourced_enforce_enabled(*, environ=None):
 
 def v4_no_legacy_fallback_enabled(*, environ=None):
     return _on(V4_NO_LEGACY_FALLBACK, environ)
+
+
+def answer_block_v2_enabled(*, environ=None):
+    environ = os.environ if environ is None else environ
+    if ANSWER_BLOCK_V2 in environ:
+        return _on(ANSWER_BLOCK_V2, environ)
+    return environ.get('CJ_LIO_ANSWER_RICH', 'off') == 'on'
 
 
 def safety_profile_enabled(*, environ=None):

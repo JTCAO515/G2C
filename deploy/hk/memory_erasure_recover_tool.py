@@ -44,7 +44,7 @@ ready (a worker holds the account) nothing is written for that operation and the
 
 Image: ARGUMENTS["image"] (the wrapper's --image, required with --execute) must equal API_IMAGE, the image id of the
 running container, before any file or database access; else REFUSED image_mismatch. The pinned sources are
-checked next (PINNED_SOURCES = S27_16_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
+checked next (PINNED_SOURCES = S27_17_SOURCES; a different image refuses image_sources_not_pinned). A new Hong Kong image
 needs this pin re-reviewed (#3304): deploy/release-tools/check-erasure-recover-pins.py compares it with any commit or image.
 
 Dry run (no --execute) is read only: one REPEATABLE READ READ ONLY snapshot per operation as cj_local_cleanup. Row
@@ -372,7 +372,16 @@ S27_16_SOURCES = {
     **S27_15_SOURCES,
     'deploy/hk/configuration.py': 'd3342272e28992d7512fcd872c84c4d8a544446327b5e998ed2bf09b946be9b9',
 }
-PINNED_SOURCES = S27_16_SOURCES
+# #3304: S27.17 (Refs #35, #3653, P0-FIX-3): backend/cj_api/local_app.py and deploy/hk/configuration.py register
+# default-off CJ_V4_TURNS_ENABLED (mounting PgV4TurnStore + V4ExecutionBridge on /v2/turns when 'on') and
+# CJ_LIO_ANSWER_BLOCK_V2 in LIO_SWITCHES (zero cleanup, erasure, RLS, or storage-registry change;
+# backend/storage-registry.json stays S27_15_REGISTRY_SHA256).
+S27_17_SOURCES = {
+    **S27_16_SOURCES,
+    'backend/cj_api/local_app.py': 'f04a14e06fde7e5ca9ee025eca607d2ca70c392d36dec26642e95cdbba80e055',
+    'deploy/hk/configuration.py': '0ddbbd0f61190bca7f3d45ba4749efa409e16fff9f58c1a9bfb2c2f158d337ec',
+}
+PINNED_SOURCES = S27_17_SOURCES
 
 
 class Refused(Exception):

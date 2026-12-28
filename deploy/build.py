@@ -31,6 +31,7 @@ def source_context(root, destination,revision='HEAD'):
         'eval/lio_simulated_user/__init__.py','eval/lio_simulated_user/core.py',
         'eval/lio_simulated_user/runner.py','eval/lio_simulated_user/profiles.v1.json',
         'contracts/ui/AnswerBlock-v2.schema.json',
+        'contracts/ui/place-thumbs.v1.json',
         'knowledge/visitor/entries','knowledge/places','knowledge/attractions/booking-rules.v1.json'],cwd=root).split(b'\0')
     exported_directories={destination}
     for entry in entries:

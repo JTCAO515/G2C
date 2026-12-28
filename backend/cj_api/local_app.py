@@ -497,13 +497,24 @@ def trip_configuration(value):
     return value is not None
 
 
+def v4_turns_enabled(environ=None):
+    """'on' mounts PgV4TurnStore + V4ExecutionBridge on /v2/turns; absent or 'off' keeps 503 fail-closed."""
+    env = os.environ if environ is None else environ
+    value = env.get('CJ_V4_TURNS_ENABLED', 'off')
+    if value not in ('off', 'on'):
+        raise CompositionUnavailable('explicit CJ_V4_TURNS_ENABLED off or on required')
+    return value == 'on'
+
+
 def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, history_configuration=None,
                      memory_configuration=None, run_context=None, travel_context=False, needs_profile=None, trip_context=False,edit_configuration=None,
                      cleanup_configuration=None,formal_memory_configuration=None,database=None,account_admission=False,message_subjects=None,
                      existing_display_reads=False,cleanup_subjects=None,demo_dialogue_subjects=None,
                      lio_dialogue_subjects=None,lio_memory_factory=None,lio_calendar_subjects=None,
                      lio_exploration_subjects=None,lio_profile_epoch_reader=None,lio_rich_undo_sources=None,
-                     apple_revocation=None,public_launch_guard=None,account_roster=False):
+                     apple_revocation=None,public_launch_guard=None,account_roster=False,
+                     v4_turns_engine=None,v4_turns_execution_bridge=None,v4_turns_plan_request_factory=None,
+                     v4_turns_mac_key=None,v4_turns_require_restore_pin=True):
     if os.environ.get('CJ_ENV') != 'local':
         raise CompositionUnavailable('CJ_ENV must explicitly be local')
     if type(account_roster) is not bool:
@@ -696,6 +707,24 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
             scope=scope_for(principal.issuer,principal.subject)
             return lambda:database.connect(scope),needs_scope_for(scope)
 
+    if v4_turns_engine is None and v4_turns_mac_key is not None:
+        if type(v4_turns_mac_key) is not bytes or len(v4_turns_mac_key) < 32:
+            raise CompositionUnavailable('explicit 32-byte v4_turns_mac_key required')
+        if type(v4_turns_require_restore_pin) is not bool:
+            raise CompositionUnavailable('explicit boolean v4_turns_require_restore_pin required')
+        from .lio_v4.execution_bridge import V4ExecutionBridge
+        from .lio_v4.pg_store import PgV4TurnStore
+        if v4_turns_execution_bridge is None:
+            v4_turns_execution_bridge = V4ExecutionBridge()
+        if v4_turns_plan_request_factory is None:
+            v4_turns_plan_request_factory = v4_turns_execution_bridge.build_plan_request_from_turn
+        v4_turns_engine = PgV4TurnStore(
+            database=database,
+            mac_key=v4_turns_mac_key,
+            require_restore_pin=v4_turns_require_restore_pin,
+            execution_bridge=v4_turns_execution_bridge,
+        )
+
     from .feedback_composition import FeedbackWireConfiguration
     from cj_feedback.lifecycle import bind_runtime as bind_feedback,check_current as feedback_current
     app=create_composed_app(
@@ -717,7 +746,10 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
         trip_configuration=TripWireConfiguration(max_action_bytes=4096, max_page_limit=50,
                                                  max_private_response_bytes=1_000_000),
         resolve_trip=trip, trip_confirmation_validator=local_confirmation if confirmation_signer is None else None,
-        trip_confirmation_signer=confirmation_signer)
+        trip_confirmation_signer=confirmation_signer,
+        v4_turns_engine=v4_turns_engine,
+        v4_turns_execution_bridge=v4_turns_execution_bridge,
+        v4_turns_plan_request_factory=v4_turns_plan_request_factory)
     if not account_roster:
         if lio_dialogue_subjects and (not demo_dialogue_subjects or not lio_dialogue_subjects <= demo_dialogue_subjects):
             raise CompositionUnavailable('Lio subjects must belong to the admitted Demo scope')
@@ -951,9 +983,16 @@ def app_from_environment():
     if 'CJ_LOCAL_FORMAL_MEMORY_RUN_POLICY' in os.environ:
         from cj_memory.formal_runtime import load_formal_runtime_configuration
         formal_memory_configuration=load_formal_runtime_configuration(os.environ['CJ_LOCAL_FORMAL_MEMORY_RUN_POLICY'])
+    history_config = load_history_configuration(auth_dir)
+    v4_turns_mac_key = None
+    if v4_turns_enabled():
+        import hashlib
+        import hmac
+        history_secret = history_config.cursor_policy.codec.keys['local-history-v1']
+        v4_turns_mac_key = hmac.new(history_secret, b'g2c:v4-turns-request-mac:v1', hashlib.sha256).digest()
     return create_local_app(conninfo_path=os.environ['CJ_LOCAL_CONNINFO'], auth_dir=auth_dir,
                             confirmation_signer=load_confirmation_signer(auth_dir),
-                            history_configuration=load_history_configuration(auth_dir),
+                            history_configuration=history_config,
                             memory_configuration=memory_configuration,
                             formal_memory_configuration=formal_memory_configuration,
                             cleanup_configuration=cleanup_configuration,
@@ -961,7 +1000,8 @@ def app_from_environment():
                             travel_context=travel_configuration(os.environ.get('CJ_LOCAL_TRAVEL_CONTEXT')),
                             trip_context=trip_configuration(os.environ.get('CJ_LOCAL_TRIP_CONTEXT')),
                             run_context=load_run_context(os.environ['CJ_LOCAL_RUN_CONTEXT'])
-                            if 'CJ_LOCAL_RUN_CONTEXT' in os.environ else None)
+                            if 'CJ_LOCAL_RUN_CONTEXT' in os.environ else None,
+                            v4_turns_mac_key=v4_turns_mac_key)
 
 
 def travel_configuration(value):

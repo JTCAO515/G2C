@@ -29,11 +29,13 @@ from collections import OrderedDict
 from contextlib import closing
 from contextvars import ContextVar
 from dataclasses import replace
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import json
 import logging
 import re
 import threading
+import unicodedata
+from uuid import UUID, uuid5
 from zoneinfo import ZoneInfo
 
 from . import lio_harness_tools
@@ -46,9 +48,25 @@ from .lio_harness_trip import edit_trip, edit_tool, write_reader
 from .lio_harness_tools import TOO_MANY_LOOKUPS, ToolContext  # noqa: F401 (TOO_MANY_LOOKUPS: re-exported, tests read it here)
 from .lio_harness.data import City, ModelTurn, ToolCall, ToolResult, Usage
 from .lio_harness.switch import (
-    currency_enabled, effort_enabled, empty_reask_enabled, f3_tools_enabled,
+    answer_block_v2_enabled, currency_enabled, effort_enabled, empty_reask_enabled, f3_tools_enabled,
     transit_steps_enabled, v4_no_legacy_fallback_enabled,
 )
+from .lio_v4.answer_block_v2 import (
+    AnswerBlockV2ValidationError,
+    build_answer_block_v2_batch,
+    build_official_only_link_card_for_venue,
+    build_place_card_block,
+    build_place_object,
+    build_prose_block,
+    build_slot,
+    build_tool_action_strip_block,
+    build_verified_link_card_block,
+    encode_answer_block_v2_effect,
+    get_default_official_exclusive_guard,
+    get_default_place_thumb_registry,
+    resolve_authorized_tools,
+)
+from .lio_v4_geo_resolver import get_geo_catalog, resolve_geo_intent
 from .lio_harness.blocks import effect as blocks_effect, needs_blocks_effect
 from .lio_harness.cards import effect as show_effect
 from .lio_harness.gate import safety_gate
@@ -857,11 +875,250 @@ _V4_FAIL_CLOSED_FALLBACK_TEXT = {
     'en': 'Planning is temporarily unavailable and new planning is paused fail-closed (no legacy fallback). Viewing trips, emergency help, receipts, and privacy erasure remain available; please try again shortly.',
 }
 
+_HARNESS_AB2_NAMESPACE = UUID('4a1b2c3d-5e6f-4789-9abc-def012345678')
+_AB2_RAW_URL_RE = re.compile(r'(?:[a-zA-Z][a-zA-Z0-9+.\-]*://\S+|[mM][aA][iI][lL][tT][oO]:\S+|[tT][eE][lL]:\S+)')
+_AB2_BARE_SCHEME_RE = re.compile(r'[a-zA-Z][a-zA-Z0-9+.\-]*://')
+_AB2_RESIDUAL_CONTACT_SCHEME_RE = re.compile(r'(?i)(mailto|tel):')
+_AB2_INLINE_TOOL_MAP = {
+    'scan_tag': 'scan',
+    'save_to_cards': 'show-cards',
+    'face_to_face': 'face-to-face',
+    'preview_itinerary': 'roadbook',
+    'get_a_ride': 'taxi',
+    'compare_prices': 'currency',
+}
+
+
+def _ws2_city_term(geo_res, text, intent_key):
+    """Extract a canonical Chinese city lookup term from WS-2 `resolve_geo_intent()` when legacy regexes miss.
+
+    Respects R-2 (#2657) strict city-binding:
+    - Planning turns (`trip_compare_decide`, `trip_draft_plan`) resolve any of 300+ nationwide cities,
+      sub-city anchors, and multi-leg plans (e.g. `规划广佛三日游`, `帮我规划潮州三日游`).
+    - Non-planning, non-weather turns resolve unambiguous single-city sub-anchors (e.g. `顺德`, `阳朔`)
+      without breaking ambiguous two-city or unsupported-city weather/place guards.
+    """
+    if geo_res is None or geo_res.state not in ('resolved_single', 'resolved_multi_leg'):
+        return None
+    if not geo_res.ordered_parent_keys:
+        return None
+    folded = _fold(text)
+    # Preserve street/dish exclusions (e.g. 南京路, Beijing duck, 苏州河) against false city confirmation.
+    if writes_a_city_name(folded) and city_term((folded,)) is None:
+        return None
+    is_planning = intent_key in ('trip_compare_decide', 'trip_draft_plan')
+    is_single_anchor = (
+        geo_res.state == 'resolved_single'
+        and bool(geo_res.anchors)
+        and intent_key != 'weather'
+    )
+    if not (is_planning or is_single_anchor):
+        return None
+    primary_key = geo_res.ordered_parent_keys[0]
+    cities = get_geo_catalog().get('cities') or {}
+    city_meta = cities.get(primary_key) if isinstance(cities, dict) else None
+    if isinstance(city_meta, dict):
+        names = city_meta.get('names') or {}
+        zh_name = names.get('zh') if isinstance(names, dict) else None
+        if isinstance(zh_name, str) and zh_name.strip():
+            return zh_name.strip()
+    return None
+
+
+def _sanitize_ab2_text(text):
+    """Sanitize reply prose for closed `AnswerBlock.v2` `runs` (zero raw URLs, zero control/BiDi/`<>`)."""
+    cleaned = _AB2_RAW_URL_RE.sub('', str(text or ''))
+    out_chars = []
+    for ch in cleaned:
+        cp = ord(ch)
+        if ch in '\r\n\t':
+            out_chars.append(' ')
+        elif cp <= 0x1F or cp == 0x7F or (0x202A <= cp <= 0x202E) or (0x2066 <= cp <= 0x2069):
+            continue
+        elif ch == '<':
+            out_chars.append('(')
+        elif ch == '>':
+            out_chars.append(')')
+        elif unicodedata.category(ch) in ('Cc', 'Cf'):
+            continue
+        else:
+            out_chars.append(ch)
+    result = ' '.join(''.join(out_chars).split()).strip()
+    # Residual guard: neutralize bare `scheme://` and `tel:`/`mailto:` suffixes (e.g. "Hotel: ..." / "Tel: ...")
+    # so sanitized prose is guaranteed to pass AnswerBlock.v2's strict RAW_URL_RE check.
+    result = _AB2_BARE_SCHEME_RE.sub('', result)
+    result = _AB2_RESIDUAL_CONTACT_SCHEME_RE.sub(r'\1 -', result)
+    return ' '.join(result.split()).strip()
+
+
+def _build_harness_answer_block_v2(*, binding, final_text, sources, cards, reply_blocks, place_refs,
+                                   geo_resolution, locale, now_utc=None):
+    """Construct and strictly validate a closed `AnswerBlock.v2` batch for a finished harness turn."""
+    eval_now = now_utc if now_utc is not None else datetime.now(timezone.utc)
+    expires_iso = (eval_now + timedelta(hours=24)).replace(microsecond=0).isoformat().replace('+00:00', 'Z')
+    seed = f'{binding.scope}:{binding.run_id}:{binding.message_id}'
+    batch_id = str(uuid5(_HARNESS_AB2_NAMESPACE, f'batch:{seed}'))
+    view_ref = str(uuid5(_HARNESS_AB2_NAMESPACE, f'view:{seed}'))
+    projection_id = str(uuid5(_HARNESS_AB2_NAMESPACE, f'projection:{seed}'))
+    authority_ref = str(uuid5(_HARNESS_AB2_NAMESPACE, f'authority:{seed}'))
+    list_id = str(uuid5(_HARNESS_AB2_NAMESPACE, f'list:{seed}'))
+    policy_ref = str(uuid5(_HARNESS_AB2_NAMESPACE, 'policy:g2c-answer-block-v2'))
+
+    safe_text = _sanitize_ab2_text(final_text)
+    if not safe_text:
+        return None
+
+    blocks = []
+    # 1. Verified prose block (chunked to <=768 chars per run, <=48 runs).
+    runs = []
+    step = 700
+    for pos in range(0, min(len(safe_text), step * 48), step):
+        chunk = safe_text[pos:pos + step].strip()
+        if chunk:
+            runs.append({'type': 'text', 'text': chunk})
+    if not runs:
+        return None
+    blocks.append(build_prose_block(
+        block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'prose:{seed}')),
+        runs=runs,
+    ))
+
+    # 2. Place cards (binding 474 bundled PlaceThumbs deterministically when canonical `pl_*` IDs are present).
+    thumb_registry = get_default_place_thumb_registry()
+    place_ids = []
+    seen_pids = set()
+    for blk in reply_blocks or ():
+        pid = getattr(blk, 'primary_id', None)
+        if isinstance(pid, str) and pid.startswith('pl_') and pid not in seen_pids:
+            seen_pids.add(pid)
+            place_ids.append(pid)
+        for ref in getattr(blk, 'entity_refs', None) or ():
+            rpid = ref.get('place_id') if isinstance(ref, dict) else None
+            if isinstance(rpid, str) and rpid.startswith('pl_') and rpid not in seen_pids:
+                seen_pids.add(rpid)
+                place_ids.append(rpid)
+    for place in (place_refs or {}).values():
+        if isinstance(place, dict):
+            pid = place.get('place_id') or place.get('canonical_id')
+            if isinstance(pid, str) and pid.startswith('pl_') and pid not in seen_pids:
+                seen_pids.add(pid)
+                place_ids.append(pid)
+    for pid in place_ids:
+        asset = thumb_registry.by_place_id(pid)
+        if asset is None:
+            continue
+        is_zh = str(locale or '').lower().startswith('zh')
+        name = _sanitize_ab2_text(asset.name_zh if is_zh else (asset.name_en or asset.name_zh))[:96] or pid
+        area = _sanitize_ab2_text(asset.city)[:96] or ('中国' if is_zh else 'China')
+        place_obj = build_place_object(
+            place_id=pid,
+            name=name,
+            area_label=area,
+            slot=build_slot(
+                list_id=list_id,
+                ordinal=1,
+                item_ref=str(uuid5(_HARNESS_AB2_NAMESPACE, f'item:{seed}:{pid}')),
+            ),
+            actions=('focus', 'navigate'),
+            thumb_registry=thumb_registry,
+        )
+        blocks.append(build_place_card_block(
+            block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'place:{seed}:{pid}')),
+            place=place_obj,
+        ))
+        break
+
+    # 3. Official-exclusive & verified source link cards (enforcing ADR-0018 R11).
+    official_guard = get_default_official_exclusive_guard()
+    seen_official = set()
+    for s_idx, source in enumerate(sources or ()):
+        title = getattr(source, 'title', None)
+        url = getattr(source, 'url', None)
+        key = getattr(source, 'key', f'src-{s_idx}')
+        evidence_ref = str(uuid5(_HARNESS_AB2_NAMESPACE, f'evidence:{seed}:{key}:{s_idx}'))
+        excl_id = official_guard.match_official_exclusive_id(venue_name=title, destination_url=url)
+        if excl_id is not None and excl_id not in seen_official:
+            seen_official.add(excl_id)
+            blocks.append(build_official_only_link_card_for_venue(
+                block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'official:{seed}:{excl_id}')),
+                venue_id=excl_id,
+                evidence_ref=evidence_ref,
+                policy_ref=policy_ref,
+                expires_at=expires_iso,
+                locale=locale,
+                official_guard=official_guard,
+            ))
+        elif url and title and len(blocks) < 6:
+            safe_label = _sanitize_ab2_text(title)[:96]
+            if safe_label:
+                blocks.append(build_verified_link_card_block(
+                    block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'source:{seed}:{s_idx}')),
+                    evidence_ref=evidence_ref,
+                    target_ref=str(uuid5(_HARNESS_AB2_NAMESPACE, f'target:{seed}:{key}:{s_idx}')),
+                    scope='source',
+                    label=safe_label,
+                    expires_at=expires_iso,
+                    policy_ref=policy_ref,
+                ))
+
+    # Also emit an official-exclusive verified_link_card if the resolved place itself is one of the 10 venues.
+    for pid in place_ids:
+        excl_id = official_guard.match_official_exclusive_id(place_id=pid)
+        if excl_id is not None and excl_id not in seen_official:
+            seen_official.add(excl_id)
+            blocks.append(build_official_only_link_card_for_venue(
+                block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'official-place:{seed}:{excl_id}')),
+                venue_id=excl_id,
+                evidence_ref=str(uuid5(_HARNESS_AB2_NAMESPACE, f'evidence-place:{seed}:{excl_id}')),
+                policy_ref=policy_ref,
+                expires_at=expires_iso,
+                locale=locale,
+                official_guard=official_guard,
+            ))
+
+    # 4. Authorized tool chips (closed 22-tool matrix).
+    auth_tools = resolve_authorized_tools()
+    tool_entries = []
+    seen_tools = set()
+    for blk in reply_blocks or ():
+        if getattr(blk, 'type', None) == 'inline_tool_action':
+            mapped = _AB2_INLINE_TOOL_MAP.get(getattr(blk, 'action', ''))
+            if mapped and mapped in auth_tools and mapped not in seen_tools:
+                seen_tools.add(mapped)
+                tool_entries.append((mapped, None))
+    for card in cards or ():
+        if getattr(card, 'kind', None) == 'driver' and 'taxi' in auth_tools and 'taxi' not in seen_tools:
+            seen_tools.add('taxi')
+            tool_entries.append(('taxi', None))
+        elif getattr(card, 'kind', None) == 'local_help' and 'local-support' in auth_tools and 'local-support' not in seen_tools:
+            seen_tools.add('local-support')
+            tool_entries.append(('local-support', None))
+    if tool_entries:
+        blocks.append(build_tool_action_strip_block(
+            block_id=str(uuid5(_HARNESS_AB2_NAMESPACE, f'tools:{seed}')),
+            entries=tool_entries[:3],
+            authorized_tools=auth_tools,
+        ))
+
+    return build_answer_block_v2_batch(
+        batch_id=batch_id,
+        view_ref=view_ref,
+        revision=1,
+        risk='R2',
+        release='verified_batch',
+        blocks=blocks[:24],
+        projection_id=projection_id,
+        authority_ref=authority_ref,
+        now=eval_now,
+        authorized_tools=auth_tools,
+        official_guard=official_guard,
+    )
+
 
 class HarnessDispatch:
     def __init__(self, legacy, database, *, enabled=harness_enabled, mask=None, memory_intent=None, programs=None, trace=None,
                  state=None, classify=None, classify_ambiguous=False, trip_in_dynamic_tail=True, dual_form=True,
-                 erasure_commit=None, no_legacy_fallback=None):
+                 erasure_commit=None, no_legacy_fallback=None, answer_block_v2=None):
         self._old, self.database = legacy, database
         self._enabled, self._mask = enabled, mask
         self._memory_intent, self._programs, self._trace = memory_intent, dict(programs or {}), trace
@@ -870,6 +1127,7 @@ class HarnessDispatch:
         self._dual_form = bool(dual_form)
         self._erasure_commit = erasure_commit
         self._no_legacy_fallback = no_legacy_fallback
+        self._answer_block_v2 = answer_block_v2
         self._entity_refs = OrderedDict()
         self._erasure_epochs = OrderedDict()
         self._entity_refs_lock = threading.Lock()
@@ -877,9 +1135,15 @@ class HarnessDispatch:
         self._v4_harness_entry_count = 0
         self._legacy_planning_entry_count = 0
         self._fallback_blocked_count = 0
+        self._ws2_geo_resolution_count = 0
+        self._ws3_answer_block_v2_count = 0
         # `mask` (#2661 S-5) is applied to the earlier turns there and to the current message here, so each is the same
         # bytes every time it is sent.
         self._state = shared_state(database, mask) if state is None else state
+
+    def _answer_block_v2_active(self):
+        explicit = getattr(self, '_answer_block_v2', None)
+        return answer_block_v2_enabled() if explicit is None else bool(explicit)
 
     def _no_legacy_fallback_active(self):
         # R14: when the retired legacy planner is absent (`_old is None`), NEVER attempt silent fallback.
@@ -913,10 +1177,20 @@ class HarnessDispatch:
             return self._fallback_blocked_count
 
     def telemetry_counters(self):
+        lock = getattr(self, '_counters_lock', None)
+        if lock is not None:
+            with lock:
+                ws2_cnt = getattr(self, '_ws2_geo_resolution_count', 0)
+                ws3_cnt = getattr(self, '_ws3_answer_block_v2_count', 0)
+        else:
+            ws2_cnt = 0
+            ws3_cnt = 0
         return {
             'v4_harness_entry_count': self.v4_harness_entry_count,
             'legacy_planning_entry_count': self.legacy_planning_entry_count,
             'fallback_blocked_count': self.fallback_blocked_count,
+            'ws2_geo_resolution_count': ws2_cnt,
+            'ws3_answer_block_v2_count': ws3_cnt,
         }
 
     def _ensure_ref_stores(self):
@@ -1373,22 +1647,43 @@ class HarnessDispatch:
                 elif candidate is not None:
                     _audit.info('LIO_HARNESS_PROSE_UNALIGNED run_id=%s', binding.run_id)
         city, city_tools = None, ()
+        geo_resolution = None
         editing = EDIT_TRIP in route.intent.tools
         # The trip_edit route has edit_trip only: no city tool can be called on it, so no city is looked up (metered).
         if channel in ('model', 'fixed') and not editing:
+            # WS-2 mainline wiring (#A02 ARCH-P0-2): run the 8-locale GB/T 2260 geo state machine on every
+            # model/fixed non-edit turn so multi-city queries (e.g. 广佛) & 300+ nationwide cities resolve cleanly.
+            try:
+                geo_resolution = resolve_geo_intent(request.text, locale=locale)
+                run.geo_resolution = geo_resolution
+                lock = getattr(self, '_counters_lock', None)
+                if lock is not None:
+                    with lock:
+                        self._ws2_geo_resolution_count = getattr(self, '_ws2_geo_resolution_count', 0) + 1
+            except Exception as exc:
+                _audit.info('LIO_HARNESS_WS2_GEO_ERROR run_id=%s error=%s', binding.run_id, type(exc).__name__)
+                geo_resolution = None
             term = _weather_destination(run, request.text, state)
             if term is not None:
                 city_tools = ('weather', 'visitor_fact')
             else:
                 term, for_map = _place_destination(run, request.text, state, route.intent.key)
+                ws2_supplied = False
                 if term is None and route.intent.key in ('trip_compare_decide', 'trip_draft_plan'):
                     term = _trip_plan_city(request.text)
+                if term is None and geo_resolution is not None:
+                    ws2_term = _ws2_city_term(geo_resolution, request.text, route.intent.key)
+                    if ws2_term is not None:
+                        term = ws2_term
+                        ws2_supplied = True
                 if for_map:
                     city_tools = ('place_search', 'place_detail', 'place_route', 'transit_route', 'visitor_fact')
                 elif route.intent.key in ('trip_compare_decide', 'trip_draft_plan'):
                     city_tools = ('place_search', 'place_detail', 'place_route', 'transit_route', 'weather', 'visitor_fact')
                 elif route.intent.key == 'payment':
                     city_tools = ('visitor_fact',)
+                elif ws2_supplied:
+                    city_tools = ('place_search', 'place_detail', 'place_route', 'transit_route', 'visitor_fact')
             if term is not None:
                 city = self._city(run, term)
             else:
@@ -1499,6 +1794,39 @@ class HarnessDispatch:
             encoded_blocks = blocks_effect(reply_blocks)
             if encoded_blocks is not None:
                 run.event('effect_committed', encoded_blocks)
+        # WS-3 mainline wiring (#A02 ARCH-P0-2): emit validated closed `AnswerBlock.v2` (`lio_answer_block_v2:`)
+        # effect before `text_delta` when enabled, binding 474 bundled PlaceThumbs & ADR-0018 R11 official channels.
+        if self._answer_block_v2_active():
+            try:
+                ab2_now = datetime.now(timezone.utc)
+                ab2_batch = _build_harness_answer_block_v2(
+                    binding=binding,
+                    final_text=final_text,
+                    sources=tuple(
+                        s for s in result.reply.sources
+                        if not any(s is unverified for unverified in run.mismatched_place_sources)
+                    ),
+                    cards=result.reply.cards,
+                    reply_blocks=reply_blocks,
+                    place_refs=place_refs,
+                    geo_resolution=geo_resolution,
+                    locale=locale,
+                    now_utc=ab2_now,
+                )
+                if ab2_batch is not None:
+                    encoded_ab2 = encode_answer_block_v2_effect(
+                        ab2_batch,
+                        now=ab2_now,
+                        authorized_tools=resolve_authorized_tools(),
+                    )
+                    run.event('effect_committed', encoded_ab2)
+                    lock = getattr(self, '_counters_lock', None)
+                    if lock is not None:
+                        with lock:
+                            self._ws3_answer_block_v2_count = getattr(self, '_ws3_answer_block_v2_count', 0) + 1
+            except (AnswerBlockV2ValidationError, OSError, ValueError) as exc:
+                code = getattr(exc, 'code', type(exc).__name__)
+                _audit.info('LIO_ANSWER_BLOCK_V2_SKIPPED run_id=%s code=%s', binding.run_id, code)
         run.event('text_delta', final_text)
         if run.model_calls:
             self._record_save_proof(run, locale)

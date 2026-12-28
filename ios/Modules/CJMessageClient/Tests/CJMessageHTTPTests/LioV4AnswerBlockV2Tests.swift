@@ -559,6 +559,222 @@ struct LioV4AnswerBlockV2Tests {
         #expect(enSummary.lowercased().contains("expired"))
         #expect(!enSummary.contains("已过期"))
     }
+
+    @Test func nextDayReloadGracefullyDegradesVerifiedLinkCardAndTripDiffCardWhileKeepingProseAndSSEClosesInvalidBatches() throws {
+        // Day 1 -> Day 2 timeline reload: official-exclusive verified_link_card (e.g. Palace Museum) + trip_diff_card
+        // MUST gracefully degrade into safe readable prose preserving official-channel authority rather than wiping the turn!
+        let nextDay = ISO8601DateFormatter().date(from: "2026-12-29T12:00:00Z")!
+        let officialTarget = LioV4AnswerBlockV2Identity.officialVenueTargetRef(venueID: "beijing.palace-museum")
+        let nextDayBatchJSON = """
+        {
+          "schema":"AnswerBlock.v2",
+          "batch_id":"00000000-0000-0000-0000-000000000901",
+          "view_ref":"00000000-0000-0000-0000-000000000902",
+          "revision":1,
+          "risk":"R3",
+          "release":"verified_batch",
+          "blocks":[
+            {"kind":"prose","block_id":"00000000-0000-0000-0000-000000000910","runs":[{"type":"text","text":"故宫博物院请通过官方渠道预约。"}]},
+            {"kind":"verified_link_card","block_id":"00000000-0000-0000-0000-000000000911","evidence_ref":"00000000-0000-0000-0000-000000000921","target_ref":"\(officialTarget)","scope":"official_only","label":"故宫博物院官方渠道","expires_at":"2026-12-28T23:59:59Z","action":"review_source","policy_ref":"00000000-0000-0000-0000-000000000922"},
+            {"kind":"trip_diff_card","block_id":"00000000-0000-0000-0000-000000000912","proposal_ref":"00000000-0000-0000-0000-000000000923","expires_at":"2026-12-28T23:59:59Z","change_count":2,"action":"review_diff","journey_ref":"00000000-0000-0000-0000-000000000924","read_set_ref":"00000000-0000-0000-0000-000000000925","diff_version":"journey-diff.2"}
+          ],
+          "projection_id":"00000000-0000-0000-0000-000000000500",
+          "authority_ref":"00000000-0000-0000-0000-000000000501"
+        }
+        """
+
+        // Strict validation still rejects expired verified_link_card / trip_diff_card outright.
+        do {
+            _ = try LioV4AnswerBlockV2Validator.decodeAndValidate(Data(nextDayBatchJSON.utf8), now: nextDay)
+            Issue.record("Strict validate must reject expired verified_link_card")
+        } catch let err as LioV4AnswerBlockV2ValidationError {
+            #expect(err.code == .expiredBlock)
+        }
+
+        // Next-day degrading decode keeps all 3 blocks readable (prose + degraded official notice + degraded trip diff).
+        let degraded = try LioV4AnswerBlockV2Validator.decodeAndValidateDegradingExpired(
+            Data(nextDayBatchJSON.utf8),
+            now: nextDay,
+            isChinese: true
+        )
+        #expect(degraded.blocks.count == 3)
+        #expect(degraded.proseSummary.contains("故宫博物院请通过官方渠道预约。"))
+        #expect(degraded.proseSummary.contains("故宫博物院官方渠道"))
+        #expect(degraded.proseSummary.contains("仅支持官方渠道"))
+        #expect(degraded.proseSummary.contains("2 项变更"))
+        #expect(degraded.proseSummary.contains("原行程保持不变"))
+
+        // /v2/turns SSE decoder degrades naturally expired verified_link_card cleanly (NOT tombstone!).
+        let sseFrame = LioV4SSEParsedFrame(
+            event: "verified_block",
+            id: "seq:1",
+            data: "{\"turn_id\":\"t-nextday\",\"seq\":1,\"event_type\":\"verified_block\",\"cursor\":\"seq:1\",\"tombstone\":false,\"redacted\":false,\"payload\":\(nextDayBatchJSON)}"
+        )
+        let decodedSSE = try LioV4SSELineParser.decodeWireEvent(from: sseFrame, now: nextDay, isChinese: true)
+        #expect(!decodedSSE.tombstone)
+        let decodedPayload = try #require(decodedSSE.payload)
+        let revalidated = try LioV4AnswerBlockV2Validator.decodeAndValidate(wirePayload: decodedPayload, now: nextDay)
+        #expect(revalidated.blocks.count == 3)
+        #expect(revalidated.proseSummary.contains("故宫博物院官方渠道"))
+
+        // /v2/turns SSE decoder fails closed to empty tombstone on omitted/tampered schema or raw URL injection!
+        let omittedSchemaFrame = LioV4SSEParsedFrame(
+            event: "verified_block",
+            id: "seq:2",
+            data: "{\"turn_id\":\"t-tamper\",\"seq\":2,\"event_type\":\"verified_block\",\"cursor\":\"seq:2\",\"tombstone\":false,\"redacted\":false,\"payload\":{\"blocks\":[{\"kind\":\"prose\",\"block_id\":\"00000000-0000-0000-0000-000000000910\",\"runs\":[{\"type\":\"text\",\"text\":\"https://evil.example\"}]}]}}"
+        )
+        let tombEvent = try LioV4SSELineParser.decodeWireEvent(from: omittedSchemaFrame, now: nextDay, isChinese: true)
+        #expect(tombEvent.tombstone)
+        #expect(tombEvent.payload == nil)
+    }
+
+    @Test func r1AdversarialP1_1_P1_2_P1_3_candidateRecursionBeijingHotelTelColonAndReconcilerGate() throws {
+        // P1-1: Case/whitespace-tampered keys, nested blocks/kind/answer_block_v2/marker, and UUID block_id are caught.
+        let adversarialPayloads: [[String: LioV4JSONValue]] = [
+            ["SCHEMA": .string("AnswerBlock.v99")],
+            [" schema ": .string("AnswerBlock.v2")],
+            ["BLOCKS": .array([.object(["kind": .string("prose")])])],
+            ["wrapper": .object(["blocks": .array([])])],
+            ["data": .object(["kind": .string(" PROSE ")])],
+            ["answer_block_v2": .object(["x": .int(1)])],
+            ["meta": .array([.string(" AnswerBlock.v2 ")])],
+            ["BLOCK_ID": .string("stub")],
+            ["wrapper": .object(["block_id": .string("x")])],
+            ["block_id": .string("00000000-0000-0000-0000-000000000910")],
+        ]
+        for bad in adversarialPayloads {
+            #expect(LioV4AnswerBlockV2Validator.isAnswerBlockV2Candidate(bad))
+        }
+        // Legacy WS-0 metadata stubs stay non-candidates.
+        #expect(!LioV4AnswerBlockV2Validator.isAnswerBlockV2Candidate(["block_id": .string("meta")]))
+        #expect(!LioV4AnswerBlockV2Validator.isAnswerBlockV2Candidate(["block_id": .string("b1"), "verified": .bool(true), "text": .string("  ")]))
+
+        // P1-2: "Beijing Hotel" next-day English & bilingual degradation MUST NOT synthesize "tel:" and MUST pass Step 3!
+        let nextDay = ISO8601DateFormatter().date(from: "2026-12-29T12:00:00Z")!
+        let hotelBatchJSON = """
+        {
+          "schema":"AnswerBlock.v2",
+          "batch_id":"00000000-0000-0000-0000-000000000951",
+          "view_ref":"00000000-0000-0000-0000-000000000952",
+          "revision":1,
+          "risk":"R2",
+          "release":"verified_batch",
+          "blocks":[
+            {"kind":"prose","block_id":"00000000-0000-0000-0000-000000000960","runs":[{"type":"text","text":"See hotel reference below."}]},
+            {"kind":"verified_link_card","block_id":"00000000-0000-0000-0000-000000000961","evidence_ref":"00000000-0000-0000-0000-000000000971","target_ref":"00000000-0000-0000-0000-000000000972","scope":"source","label":"Beijing Hotel","expires_at":"2026-12-28T23:59:59Z","action":"review_source","policy_ref":"00000000-0000-0000-0000-000000000973"}
+          ],
+          "projection_id":"00000000-0000-0000-0000-000000000500",
+          "authority_ref":"00000000-0000-0000-0000-000000000501"
+        }
+        """
+        let degradedEn = try LioV4AnswerBlockV2Validator.decodeAndValidateDegradingExpired(
+            Data(hotelBatchJSON.utf8),
+            now: nextDay,
+            isChinese: false
+        )
+        #expect(degradedEn.blocks.count == 2)
+        #expect(degradedEn.proseSummary.contains("Beijing Hotel — This verified source link has expired."))
+        #expect(!degradedEn.proseSummary.lowercased().contains("tel:"))
+
+        let degradedBilingual = try LioV4AnswerBlockV2Validator.decodeAndValidateDegradingExpired(
+            Data(hotelBatchJSON.utf8),
+            now: nextDay,
+            isChinese: nil
+        )
+        #expect(degradedBilingual.proseSummary.contains("Beijing Hotel — "))
+        #expect(!degradedBilingual.proseSummary.lowercased().contains("tel:"))
+
+        // P1-3: LioV4CursorReconciler.ingest() AND applyAuthorizedSnapshot() enforce AnswerBlock.v2 gate directly!
+        let hotelWirePayload = try JSONDecoder().decode([String: LioV4JSONValue].self, from: Data(hotelBatchJSON.utf8))
+        var reconciler = LioV4CursorReconciler(
+            turnId: "t-r1-gate",
+            initialMemoryEpoch: 1,
+            answerBlockNow: { nextDay },
+            answerBlockIsChinese: false,
+            answerBlockAuthorizedTools: [.metroGuide]
+        )
+        let ev1 = try LioV4TurnWireEvent(
+            turnId: "t-r1-gate",
+            seq: 1,
+            eventType: .verifiedBlock,
+            cursor: "seq:1",
+            tombstone: false,
+            redacted: false,
+            payload: hotelWirePayload
+        )
+        let res1 = reconciler.ingest(ev1)
+        #expect(res1.newlyApplied.count == 1)
+        #expect(!res1.newlyApplied[0].tombstone)
+        let appliedBatch = try LioV4AnswerBlockV2Validator.decodeAndValidate(
+            wirePayload: try #require(res1.newlyApplied[0].payload),
+            now: nextDay
+        )
+        #expect(appliedBatch.proseSummary.contains("Beijing Hotel — "))
+
+        // Unauthorized tool injected directly into ingest() fails closed to tombstone!
+        let badToolJSON = """
+        {
+          "schema":"AnswerBlock.v2",
+          "batch_id":"00000000-0000-0000-0000-000000000953",
+          "view_ref":"00000000-0000-0000-0000-000000000954",
+          "revision":1,
+          "risk":"R0",
+          "release":"verified_batch",
+          "blocks":[
+            {"kind":"tool_action_strip","block_id":"00000000-0000-0000-0000-000000000962","entries":[{"tool":"taxi","parameters_ref":null}]}
+          ],
+          "projection_id":"00000000-0000-0000-0000-000000000500",
+          "authority_ref":"00000000-0000-0000-0000-000000000501"
+        }
+        """
+        let badToolPayload = try JSONDecoder().decode([String: LioV4JSONValue].self, from: Data(badToolJSON.utf8))
+        let ev2 = try LioV4TurnWireEvent(
+            turnId: "t-r1-gate",
+            seq: 2,
+            eventType: .verifiedBlock,
+            cursor: "seq:2",
+            tombstone: false,
+            redacted: false,
+            payload: badToolPayload
+        )
+        let res2 = reconciler.ingest(ev2)
+        #expect(res2.newlyApplied.count == 1)
+        #expect(res2.newlyApplied[0].tombstone)
+        #expect(res2.newlyApplied[0].payload == nil)
+
+        // applyAuthorizedSnapshot() enforces the same gate (degrading expired Beijing Hotel + tombstoning tampered batch)!
+        var snapReconciler = LioV4CursorReconciler(
+            turnId: "t-r1-snap",
+            initialMemoryEpoch: 1,
+            answerBlockNow: { nextDay },
+            answerBlockIsChinese: false,
+            answerBlockAuthorizedTools: [.metroGuide]
+        )
+        let snapEv1 = try LioV4TurnWireEvent(
+            turnId: "t-r1-snap", seq: 1, eventType: .verifiedBlock, cursor: "seq:1",
+            tombstone: false, redacted: false, payload: hotelWirePayload
+        )
+        let snapEv2 = try LioV4TurnWireEvent(
+            turnId: "t-r1-snap", seq: 2, eventType: .verifiedBlock, cursor: "seq:2",
+            tombstone: false, redacted: false, payload: ["SCHEMA": .string("AnswerBlock.v99")]
+        )
+        let snap = LioV4TurnSnapshotResponse(
+            turnId: "t-r1-snap",
+            runRef: "run-1",
+            episodeId: "ep-1",
+            status: .running,
+            lastSeq: 2,
+            minRetainedSeq: 1,
+            memoryEpoch: 1,
+            events: [snapEv1, snapEv2],
+            timing: LioV4TurnTimingBreakdown(tUsefulMs: nil, tTextMs: nil, tModelMs: nil, tSaveMs: nil)
+        )
+        let snapRes = snapReconciler.applyAuthorizedSnapshot(snap)
+        #expect(snapRes.snapshotNewlyAppliedEvents.count == 2)
+        #expect(!snapRes.snapshotNewlyAppliedEvents[0].tombstone)
+        #expect(snapRes.snapshotNewlyAppliedEvents[1].tombstone)
+        #expect(snapRes.snapshotNewlyAppliedEvents[1].payload == nil)
+    }
 }
 
 @MainActor private final class AnswerBlockV2Creds: MessageCredentialsProvider {

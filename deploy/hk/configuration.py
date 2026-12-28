@@ -266,6 +266,11 @@ LIO_SWITCHES=frozenset({
     # compare/draft/edit/open planning fail-closed without ever invoking local_lio_planning/national
     # (cj_api.lio_harness.switch; worker reads it; only '0'/'1'). Registered only: absent stays off.
     'CJ_LIO_HARNESS_V4_NO_LEGACY_FALLBACK',
+    # #35 / #3653 Build 109 P0-FIX-3: mount PgV4TurnStore + V4ExecutionBridge on /v2/turns (api; only 'off'/'on',
+    # absent stays off so existing HK env boots cleanly with zero extra config) and emit closed AnswerBlock.v2
+    # batches from lio_harness_host (worker; '0'/'1', absent follows CJ_LIO_ANSWER_RICH).
+    'CJ_V4_TURNS_ENABLED',
+    'CJ_LIO_ANSWER_BLOCK_V2',
     # #1702: 7-locale i18n rollout switches (cj_api.i18n_locales; CJ_I18N_7LANG 'off'/'on' and
     # CJ_I18N_ENABLED_LOCALES subset of zh,en,fr,ja,ru,es,ko read by api and worker; CJ_I18N_PIVOT_SAFETY
     # 'off'/'observe'/'on' read by worker). Registered only: absent stays off (('zh', 'en') / 'off').
@@ -771,6 +776,16 @@ class Runtime:
         # #2657 batch 1: automatic save is abandoned, so the v4 undo routes for its receipts are never registered
         # (what CJ_LIO_TRIP_AUTOSAVE off gave).
         from cj_api.public_launch_runtime import DEFAULT_COST_LEDGER_PATH,PublicLaunchGuardRuntime
+        v4_turns_mac_key=None
+        v4_turns_bridge=None
+        v4_turns_plan_factory=None
+        if v4_turns_enabled():
+            import hashlib
+            import hmac
+            from cj_api.lio_v4.execution_bridge import V4ExecutionBridge
+            v4_turns_mac_key=hmac.new(key,b'g2c:v4-turns-request-mac:v1',hashlib.sha256).digest()
+            v4_turns_bridge=V4ExecutionBridge(region='hk')
+            v4_turns_plan_factory=v4_turns_bridge.build_plan_request_from_turn
         lio_undo_sources=None
         selected_roster=self.demo_subjects if roster_on else (self.demo_subjects or None)
         planning_roster=planning if roster_on else (planning or None)
@@ -786,7 +801,11 @@ class Runtime:
             lio_profile_epoch_reader=lio_profile_epoch_reader,
             lio_rich_undo_sources=lio_undo_sources,apple_revocation=self.apple_revocation(),
             public_launch_guard=PublicLaunchGuardRuntime(cost_ledger_path=DEFAULT_COST_LEDGER_PATH),
-            account_roster=roster_on)
+            account_roster=roster_on,
+            v4_turns_execution_bridge=v4_turns_bridge,
+            v4_turns_plan_request_factory=v4_turns_plan_factory,
+            v4_turns_mac_key=v4_turns_mac_key,
+            v4_turns_require_restore_pin=True)
         if wrapped_typed_memory is not None:
             from cj_memory.typed_api import register_typed_routes
             register_typed_routes(app,database=database,auth_dir=self.auth,configuration=wrapped_typed_memory,
@@ -851,6 +870,15 @@ def _template_subject(profiles):
         if key.startswith('m4-synthetic-demo-'):
             return key
     return keys[0]
+
+
+def v4_turns_enabled(environ=None):
+    """CJ_V4_TURNS_ENABLED ('off'/'on', default off): mount PgV4TurnStore + V4ExecutionBridge on /v2/turns."""
+    env=os.environ if environ is None else environ
+    value=env.get('CJ_V4_TURNS_ENABLED','off')
+    if value not in ('off','on'):
+        raise ValueError('explicit_v4_turns_enabled_off_or_on_required')
+    return value=='on'
 
 
 def lio_read_lease_paths():

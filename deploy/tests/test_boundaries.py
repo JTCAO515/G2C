@@ -134,7 +134,7 @@ def test_build_context_uses_committed_allowed_blobs_only(tmp_path):
                  'deploy/release-tools/hk-operator.py','deploy/release-tools/README.md',
                  'backend/auth/cj_auth/common_passwords.txt','backend/auth/cj_auth/other-list.txt',
                  'backend/auth/tests/common_passwords.txt',
-                 'contracts/ui/AnswerBlock-v2.schema.json','contracts/ui/AnswerBlock-v2.examples.json',
+                 'contracts/ui/AnswerBlock-v2.schema.json','contracts/ui/place-thumbs.v1.json','contracts/ui/AnswerBlock-v2.examples.json',
                  'contracts/ui/check_contract.py',
                  'knowledge/places/beijing.v1.json','knowledge/places/city-boxes.amap.json',
                  'knowledge/places/candidates/beijing.cand.json','knowledge/places/dev/places-dev-pack.v1.json',
@@ -165,6 +165,7 @@ def test_build_context_uses_committed_allowed_blobs_only(tmp_path):
     assert sorted(str(path.relative_to(destination)) for path in destination.rglob('*') if path.is_file())==[
         'backend/auth/cj_auth/common_passwords.txt',
         'contracts/ui/AnswerBlock-v2.schema.json',
+        'contracts/ui/place-thumbs.v1.json',
         'eval/lio_simulated_user/__init__.py','eval/lio_simulated_user/core.py',
         'eval/lio_simulated_user/profiles.v1.json','eval/lio_simulated_user/runner.py',
         'eval/optimization/cases.v2.json','eval/optimization/score_v2.py',
