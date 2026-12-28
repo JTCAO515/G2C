@@ -256,7 +256,8 @@ def _pg_bin() -> Path:
 def _main():
     pg_bin = _pg_bin()
     migrations = migrate.load()
-    assert [m['version'] for m in migrations[-3:]] == [82, 83, 84], migrations[-3:]
+    v4_versions = [m['version'] for m in migrations if m['version'] in (82, 83, 84)]
+    assert v4_versions == [82, 83, 84], v4_versions
 
     # Verify demo_schema.rollback_tables recognises all three down scripts cleanly.
     assert demo_schema.rollback_tables(82) == (
