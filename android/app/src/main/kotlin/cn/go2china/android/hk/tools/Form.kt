@@ -61,14 +61,20 @@ internal enum class Tool(val zh: String, val en: String, vararg val fields: Fiel
 }
 
 internal class Form(
-    val tool: Tool, val language: String, private val values: Map<Field, String>,
+    val tool: Tool, rawLanguage: String, private val values: Map<Field, String>,
     val media: ByteArray? = null, val dimensions: Pair<Int, Int>? = null,
 ) {
-    init { require(language == "zh" || language == "en") }
+    val language: String = cn.go2china.android.i18n.G2CLocale.normalize(rawLanguage).toLegacyBilingualWire()
+    init { require(rawLanguage.isNotBlank()) }
     fun say(zh: String, en: String) = if (language == "zh") zh else en
 
     operator fun get(field: Field): String {
-        val value = values.getValue(field).trim()
+        val rawValue = values.getValue(field).trim()
+        val value = if (field == Source && cn.go2china.android.i18n.G2CLocale.parseSupportedOrNull(rawValue) != null) {
+            cn.go2china.android.i18n.G2CLocale.normalize(rawValue).toLegacyBilingualWire()
+        } else {
+            rawValue
+        }
         if (field.options.isNotEmpty()) require(value in field.options)
         return value
     }

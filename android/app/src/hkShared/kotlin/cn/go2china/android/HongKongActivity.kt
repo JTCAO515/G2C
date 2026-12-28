@@ -40,6 +40,7 @@ import com.google.gson.JsonObject
 
 internal val LocalReminderRouteSignal = compositionLocalOf { 0 }
 internal val LocalAppLinkDestination = compositionLocalOf<AppLinkDestination?> { null }
+internal val LocalConsumeAppLink = compositionLocalOf<() -> Unit> { {} }
 
 class HongKongActivity : ComponentActivity() {
     private var reminderRouteSignal by mutableIntStateOf(0)
@@ -82,6 +83,7 @@ class HongKongActivity : ComponentActivity() {
                     CompositionLocalProvider(
                         LocalReminderRouteSignal provides reminderRouteSignal,
                         LocalAppLinkDestination provides pendingAppLink,
+                        LocalConsumeAppLink provides { pendingAppLink = null },
                     ) {
                         SessionHost(preferences.language, preferences::toggleLanguage)
                     }
@@ -145,13 +147,13 @@ internal fun HkShell(
         var pendingToolDeepLink by remember { mutableStateOf<String?>(null) }
         val routeSignal = LocalReminderRouteSignal.current
         val appLink = LocalAppLinkDestination.current
-        var handledAppLink by remember { mutableStateOf<AppLinkDestination?>(null) }
+        val consumeAppLink = LocalConsumeAppLink.current
         LaunchedEffect(client) {
             if (!nav.isProbe && client != null) nav.canSendToLio = preferences.allowsAI(client.scope)
         }
         LaunchedEffect(client, appLink) {
-            if (client == null || !client.isCurrent() || appLink == null || appLink == handledAppLink) return@LaunchedEffect
-            handledAppLink = appLink
+            if (client == null || !client.isCurrent() || appLink == null) return@LaunchedEffect
+            consumeAppLink()
             focus.clearFocus()
             path = when (appLink) {
                 is AppLinkDestination.SharedTrip -> listOf(AppDestination.Trips)
@@ -230,7 +232,10 @@ internal fun HkShell(
                                 }
                             }
                             AppDestination.Me -> HkMeScreen(checkNotNull(client), language) {
-                                if (client.isCurrent()) signOut()
+                                if (client.isCurrent()) {
+                                    consumeAppLink()
+                                    signOut()
+                                }
                             }
                             AppDestination.Lio -> {
                                 HkLioScreen(checkNotNull(client), language)

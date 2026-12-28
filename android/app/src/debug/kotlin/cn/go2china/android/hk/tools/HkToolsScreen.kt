@@ -83,6 +83,7 @@ internal class Route(
 
 internal class Toolkit(val client: HkClient, val language: String, val nav: AppNavigation) {
     val zh = language == "zh"
+    val wireLanguage: String = cn.go2china.android.i18n.G2CLocale.normalize(language).toLegacyBilingualWire()
     val taxi = mutableStateMapOf<Field, RidePoint>()
 
     fun selectStop(field: Field, point: RidePoint) {

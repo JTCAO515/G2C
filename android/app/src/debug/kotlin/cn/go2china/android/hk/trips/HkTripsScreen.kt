@@ -552,7 +552,7 @@ internal fun HkTripsScreen(
             VisitDialog(entry, vault, journey, zh) { visits = null }
         }
     }
-    driver?.let { DriverDialog(it, zh) { driver = null } }
+    driver?.let { DriverDialog(it, zh, language = language) { driver = null } }
     hotel?.let { target ->
         HotelDialog(target, zh, { hotel = null },
             save = { value ->
@@ -570,7 +570,7 @@ internal fun HkTripsScreen(
                     if (page == TripPage.Book) savedHotels = vault.savedHotels()
                     t("已移除酒店卡。", "Hotel card removed.")
                 }
-            })
+            }, language = language)
     }
     prompt?.let { decision ->
         AlertDialog(onDismissRequest = { prompt = null }, title = { Text(decision.title) },

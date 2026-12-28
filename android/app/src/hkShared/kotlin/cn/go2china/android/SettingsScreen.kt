@@ -157,11 +157,16 @@ internal fun SettingsScreen(zh: Boolean, nav: AppNavigation, client: HkClient, p
         dismissButton = { TextButton(onClick = { deletionDialog = false }) { Text(zh.copy("关闭", "Close")) } },
     )
     if (about) AlertDialog(onDismissRequest = { about = false }, title = { Text("Go2China") },
-        text = { Text(if (nav.isProbe)
-            zh.copy("Android 离线演示版\n\n行程、问答和账号均为本机样例。请勿输入个人资料。",
+        text = { Text(when {
+            nav.isProbe -> zh.copy("Android 离线演示版\n\n行程、问答和账号均为本机样例。请勿输入个人资料。",
                 "Android offline demo\n\nTrips, replies and accounts are local samples. Please leave out personal details.")
-            else zh.copy("Android 内部测试版\n\n请使用测试资料，勿输入真实旅客信息。登录或核实账号后再使用在线服务。",
-                "Internal Android build\n\nUse test details only. Sign in and verify your account before using online services.")) },
+            !cn.go2china.android.BuildConfig.DEBUG -> zh.copy(
+                "Go2China Android ${cn.go2china.android.BuildConfig.VERSION_NAME}\n\n您的中国旅行智能助手。登录并验证账号后可使用全部在线服务；AI 生成的出行建议仅供参考，重要规则与预订请以官方渠道核实为准。",
+                "Go2China for Android ${cn.go2china.android.BuildConfig.VERSION_NAME}\n\nYour travel companion for China. Sign in to use online services. AI-generated travel suggestions may be inaccurate; verify critical rules and bookings through official channels.",
+            )
+            else -> zh.copy("Android 内部测试版\n\n请使用测试资料，勿输入真实旅客信息。登录或核实账号后再使用在线服务。",
+                "Internal Android build\n\nUse test details only. Sign in and verify your account before using online services.")
+        }) },
         confirmButton = { TextButton(onClick = { about = false }) { Text(zh.copy("完成", "Done")) } })
 }
 

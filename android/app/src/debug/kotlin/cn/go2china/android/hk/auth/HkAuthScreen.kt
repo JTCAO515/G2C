@@ -199,6 +199,7 @@ internal fun HkAuthScreen(
             notice = notice,
             onEmail = { run(login::discover) },
             onInvite = { go(Page.INVITE) },
+            showInvite = cn.go2china.android.BuildConfig.DEBUG,
             onHelp = onHelp,
         )
         return
@@ -272,7 +273,8 @@ internal fun HkAuthScreen(
                         val wait = (resendAt.epochSecond - now.epochSecond).coerceAtLeast(0)
                         if (ticket.mode != "link") TextButton(onClick = {
                             login.discardChallenge()
-                            run { login.challenge(email, language, isSetup) }
+                            val wireLang = cn.go2china.android.i18n.G2CLocale.normalize(language).toLegacyBilingualWire()
+                            run { login.challenge(email, wireLang, isSetup) }
                         }, enabled = !busy && wait == 0L && (!isSetup || SetupRules(password, email).ready)) {
                             Text(if (wait > 0) t("Resend in ${wait}s", "${wait} 秒后可重发") else t("Resend code", "重新发送验证码"), color = mist)
                         }
@@ -295,7 +297,8 @@ internal fun HkAuthScreen(
                             val rules = SetupRules(password, email)
                             Rules(rules, language)
                             SignInAction(t("Send code", "发送验证码"), rules.ready && email.isNotBlank(), busy) {
-                                run { login.challenge(email, language, true) }
+                                val wireLang = cn.go2china.android.i18n.G2CLocale.normalize(language).toLegacyBilingualWire()
+                                run { login.challenge(email, wireLang, true) }
                             }
                         } else {
                             @OptIn(ExperimentalLayoutApi::class)
@@ -309,11 +312,14 @@ internal fun HkAuthScreen(
                     if (!setup && "email" in login.methods) {
                         TextButton(onClick = {
                             password = ""
-                            run { login.challenge(email, language, false) }
+                            val wireLang = cn.go2china.android.i18n.G2CLocale.normalize(language).toLegacyBilingualWire()
+                            run { login.challenge(email, wireLang, false) }
                         }, enabled = !busy && email.isNotBlank()) { Text(t("Email me a sign-in code", "获取邮箱登录验证码"), color = mist) }
                     }
                     if (!setup) {
-                        val thirdParty = optionsModel.providers.filter { it.provider.isThirdParty }
+                        val thirdParty = optionsModel.visibleThirdPartyProviders(
+                            isDebugBuild = cn.go2china.android.BuildConfig.DEBUG,
+                        )
                         if (thirdParty.isNotEmpty()) {
                             Spacer(Modifier.height(10.dp))
                             ProviderAvailabilityRow(thirdParty, language, enabled = !busy, onSelect = ::selectProvider)

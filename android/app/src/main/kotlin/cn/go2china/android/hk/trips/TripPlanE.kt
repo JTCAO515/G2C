@@ -8,6 +8,7 @@ import cn.go2china.android.journey.field
 import cn.go2china.android.journey.obj
 import cn.go2china.android.journey.response
 import cn.go2china.android.journey.text
+import java.text.Normalizer
 import java.time.Instant
 import java.time.LocalDate
 import java.time.format.DateTimeParseException
@@ -268,6 +269,8 @@ object PublicShowCardSanitizer {
 
     private val PUBLIC_TRANSIT_CODE_RE = Regex("^(?:[A-Z]{2}\\d{2,4}|[GDCZTKYLSP]\\d{1,4})$")
 
+    private val ZERO_WIDTH_RE = Regex("[\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u2069\\uFEFF\\u00AD]")
+
     private val PRIVATE_LEAK_PATTERNS: List<Regex> = listOf(
         // Passport & national ID numbers
         Regex("(?i)(?<![A-Za-z])passport\\s*(?:no\\.?|number|id|#)?\\s*[:#：]?\\s*[A-Za-z0-9-]{4,16}"),
@@ -275,21 +278,21 @@ object PublicShowCardSanitizer {
         Regex("(?<![A-Za-z0-9])E[A-HJ-NP-Z]\\d{7}(?!\\d)"),
         Regex("(?<![A-Za-z0-9])[EGPM]\\d{8}(?!\\d)"),
         Regex("(?<!\\d)\\d{17}[\\dXx](?!\\d)"),
-        // Phone numbers (CN mobile, CN landline, North American 10-digit, international)
-        Regex("(?i)(?:phone|tel|mobile|手机|电话)\\s*[:#：]?\\s*[+\\d\\-()\\s]{6,}"),
-        Regex("(?<!\\d)(?:\\+?86[\\s\\-]?)?1[3-9]\\d[\\s\\-]?\\d{4}[\\s\\-]?\\d{4}(?!\\d)"),
-        Regex("\\+\\d{1,3}[\\s\\-]?\\(?\\d{2,4}\\)?[\\s\\-]?\\d{3,4}[\\s\\-]?\\d{3,4}"),
+        // Phone numbers (CN mobile including dot-separated & 0086, CN landline, North American 10-digit, international)
+        Regex("(?i)(?:phone|tel|mobile|手机|电话)\\s*[:#：]?\\s*[+\\d\\-.()\\s]{6,}"),
+        Regex("(?<!\\d)(?:(?:\\+|00)?86[\\s\\-.]?)?1[3-9]\\d[\\s\\-.]?\\d{4}[\\s\\-.]?\\d{4}(?!\\d)"),
+        Regex("\\+\\d{1,3}[\\s\\-.]?\\(?\\d{2,4}\\)?[\\s\\-.]?\\d{3,4}[\\s\\-.]?\\d{3,4}"),
         Regex("(?<!\\d)(?:\\(\\d{3}\\)\\s*|\\d{3}[\\-.])\\d{3}[\\-.]\\d{4}(?!\\d)"),
         Regex("(?<!\\d)(?:0\\d{2,3}[\\-\\s]\\d{7,8}|\\(0\\d{2,3}\\)\\s*\\d{7,8})(?!\\d)"),
-        // Booking confirmation / PNR / reservation / order / voucher codes
-        Regex("(?i)(?<![A-Za-z])(?:pnr|conf(?:irmation)?|booking|reservation|ref|order|voucher)\\s*(?:no\\.?|number|id|ref|code|#)?\\s*[:#：]+\\s*[A-Za-z0-9-]{3,}"),
-        Regex("(?i)(?<![A-Za-z])(?:pnr|conf(?:irmation)?|booking|reservation|ref|order|voucher)\\s+(?:no\\.?|number|id|ref|code|#)\\s*[A-Za-z0-9-]{3,}"),
-        Regex("(?i)(?<![A-Za-z])(?:pnr|confirmation|booking|reservation|pin|password)\\s+(?=[A-Za-z0-9-]*\\d)[A-Za-z0-9-]{4,}"),
+        // Booking confirmation / PNR / reservation / order / voucher / ref codes (with or without colon/#)
+        Regex("(?i)(?<![A-Za-z])(?:pnr|conf(?:irmation)?|booking|reservation|ref(?:erence)?|order|voucher)\\s*(?:no\\.?|number|id|ref|code|#)?\\s*[:#：]+\\s*[A-Za-z0-9-]{3,}"),
+        Regex("(?i)(?<![A-Za-z])(?:pnr|conf(?:irmation)?|booking|reservation|ref(?:erence)?|order|voucher)\\s+(?:no\\.?|number|id|ref|code|#)\\s*[A-Za-z0-9-]{3,}"),
+        Regex("(?i)(?<![A-Za-z])(?:pnr|conf(?:irmation)?|booking|reservation|ref(?:erence)?|order|voucher|pin|password)\\s+(?=[A-Za-z0-9-]*\\d)[A-Za-z0-9-]{4,}"),
         Regex("(?i)(?<![A-Za-z])(?:pin|password)\\s*[:#：]\\s*\\S{3,}"),
-        Regex("(?:预订号|预定号|预约码|确认码|确认号|订单编号|订单号|取票码|验证码|密码)\\s*[:#：]?\\s*[A-Za-z0-9-]{3,}"),
-        // Room / suite numbers
-        Regex("(?i)(?<![A-Za-z])(?:room|rm|suite)\\.?\\s*(?:no\\.?|#)?\\s*[:#：]?\\s*\\d{2,5}[A-Za-z]?(?![A-Za-z0-9])"),
-        Regex("(?:房间号?|房号)\\s*[:#：]?\\s*\\d{2,5}[A-Za-z]?|(?<!\\d)\\d{2,5}[A-Za-z]?\\s*[室房]|(?<!\\d)\\d{1,2}楼\\d{3,4}(?!\\d)"),
+        Regex("(?:预订号|预定号|预约码|确认码|确认号|订单编号|订单号|订单|取票码|验证码|密码)\\s*[:#：]?\\s*(?=[A-Za-z0-9-]*\\d)[A-Za-z0-9-]{3,}|(?:预订号|预定号|预约码|确认码|确认号|订单编号|订单号|取票码|验证码|密码)\\s*[:#：]\\s*[A-Za-z0-9-]{3,}"),
+        // Room / suite numbers (including alpha-prefixed Room A1208 / 房号A802 and hyphenated Room 12-08)
+        Regex("(?i)(?<![A-Za-z])(?:room|rm|suite)\\.?\\s*(?:no\\.?|#)?\\s*[:#：]?\\s*(?:[A-Za-z]{1,2}[-\\s]?\\d{2,5}[A-Za-z]?|\\d{1,3}-\\d{2,4}[A-Za-z]?|\\d{2,5}[A-Za-z]?)(?![A-Za-z0-9])"),
+        Regex("(?:房间号?|房号)\\s*[:#：]?\\s*(?:[A-Za-z]{1,2}[-\\s]?\\d{2,5}[A-Za-z]?|\\d{1,3}-\\d{2,4}[A-Za-z]?|\\d{2,5}[A-Za-z]?)|(?<![A-Za-z0-9])(?:[A-Za-z]?\\d{2,5}|\\d{1,3}-\\d{2,4})[A-Za-z]?\\s*[室房]|(?<!\\d)\\d{1,2}楼\\d{3,4}(?!\\d)"),
         // Legal names, emails, personal/private notes
         Regex("(?i)(?<![A-Za-z])(?:(?:guest|passenger|full|legal)\\s+name|guest|passenger|legal\\s*name|full\\s*name|name)\\s*[:：]"),
         Regex("(?i)(?<![A-Za-z])(?:(?:personal|private)\\s+notes?|notes?|secret|remarks?)\\s*[:：]"),
@@ -307,12 +310,17 @@ object PublicShowCardSanitizer {
         Regex("【[^】]*】"),
     )
 
-    fun containsPrivateLeak(text: String): Boolean =
-        PRIVATE_LEAK_PATTERNS.any { it.containsMatchIn(text) }
+    internal fun normalizeForLeakCheck(text: String): String =
+        ZERO_WIDTH_RE.replace(Normalizer.normalize(text, Normalizer.Form.NFKC), "")
+
+    fun containsPrivateLeak(text: String): Boolean {
+        val normalized = normalizeForLeakCheck(text)
+        return PRIVATE_LEAK_PATTERNS.any { it.containsMatchIn(normalized) }
+    }
 
     fun sanitizePublicText(raw: String?): String? {
         if (raw == null) return null
-        val cleaned = raw
+        val cleaned = ZERO_WIDTH_RE.replace(raw, "")
             .replace("\r\n", "\n")
             .split('\n', ';', '|', '｜')
             .map { stripBracketedPrivateClauses(it).trim() }

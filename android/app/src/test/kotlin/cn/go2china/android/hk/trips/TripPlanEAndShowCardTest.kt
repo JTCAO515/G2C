@@ -1,9 +1,7 @@
 package cn.go2china.android.hk.trips
 
 import cn.go2china.android.i18n.G2CLocale
-import cn.go2china.android.journey.field
-import cn.go2china.android.journey.obj
-import cn.go2china.android.journey.response
+import cn.go2china.android.journey.*
 import com.google.gson.JsonParser
 import org.junit.Assert.*
 import org.junit.Test
@@ -96,6 +94,53 @@ class TripPlanEAndShowCardTest {
     }
 
     @Test
+    fun tripRemindersAcceptAll8LocalesViaLegacyBilingualWire() {
+        val sample = response(javaClass.getResourceAsStream("/journey.json")!!.use { it.readBytes() })
+        val tripObj = sample.field("current").obj().field("trip").obj().deepCopy()
+        val content = tripObj.field("content").obj()
+        val startDate = java.time.LocalDate.parse("2026-12-22")
+        content.add("calendar", data("state" to "dated".json(), "start_date" to startDate.toString().json()))
+        content.list("days").forEachIndexed { i, day -> day.addProperty("date", startDate.plusDays(i.toLong()).toString()) }
+        tripObj.addProperty("content_sha256", content.bytes().sha())
+
+        for (locale in G2CLocale.entries) {
+            val expectedWire = locale.toLegacyBilingualWire()
+            val fake = Fake()
+            val api = Trips(fake, TripJournal()) { Instant.parse("2026-12-22T02:00:00Z") }
+            val guide = api.guideFrom(tripObj)
+            val stop = guide.days.first().stops.first()
+            val dayStr = requireNotNull(guide.start).toString()
+            val reply = """
+                {
+                  "version":"TRIP-REMINDERS.2",
+                  "trip_id":"${guide.revision.tripId}",
+                  "trip_version":${guide.revision.version},
+                  "triggers":[
+                    {
+                      "version":"REMINDER-TRIGGER.1",
+                      "kind":"closed_day",
+                      "day":"$dayStr",
+                      "dedupe_key":"closed_day:place:$dayStr",
+                      "level":"notify",
+                      "subject":{"trip_id":"${guide.revision.tripId}","item_id":"${stop.id}","key":"place"},
+                      "fire_at":null,
+                      "expires_at":"${dayStr}T23:59:59+08:00",
+                      "text":{"language":"$expectedWire","by":"template","title":"Check hours","body":"Verify opening time"}
+                    }
+                  ]
+                }
+            """.trimIndent()
+            fake.reply(reply)
+            val list = api.tripReminders(guide, locale.code, setOf(Kind.closed_day))
+            assertEquals("Expected 1 reminder for locale ${locale.code}", 1, list.size)
+            assertTrue(
+                "Expected &language=$expectedWire in ${fake.requests.single().path}",
+                fake.requests.single().path.contains("&language=$expectedWire"),
+            )
+        }
+    }
+
+    @Test
     fun r12ShowCardSanitizerBlocksAllPiiLeaksAndAllowsCleanDestinations() {
         val alignment = JsonParser.parseString(
             javaClass.getResourceAsStream("/contracts/ui/android-mvp-golden-alignment.v1.json")!!.use { it.readBytes().decodeToString() },
@@ -136,5 +181,42 @@ class TripPlanEAndShowCardTest {
         for (invalidCode in tripPlanE.getAsJsonArray("r12_public_transit_invalid")) {
             assertNull("Must reject non-transit code ${invalidCode.asString}", PublicShowCardSanitizer.sanitizePublicTransitCode(invalidCode.asString))
         }
+
+        // P0-3 hardening: NFKC fullwidth, zero-width chars, alpha/hyphen room numbers, colon-less orders, dot/0086 phones!
+        val hardenedLeaks = listOf(
+            "Ｒｏｏｍ　１２０８",
+            "北京酒店 １３８００１３８０００",
+            "Ｐａｓｓｐｏｒｔ：ＥＡ１２３４５６７",
+            "P\u200Bassport EA1234567",
+            "Room A1208",
+            "房号A802",
+            "Room 12-08",
+            "A802室",
+            "12-08室",
+            "Order 987654321",
+            "Voucher 123456",
+            "Ref AB12345",
+            "订单: 12345678",
+            "订单 12345678",
+            "138.0013.8000",
+            "0086 138 0013 8000",
+            "0086-13800138000",
+        )
+        for (sample in hardenedLeaks) {
+            assertTrue("Expected hardened leak detection for: $sample", PublicShowCardSanitizer.containsPrivateLeak(sample))
+        }
+
+        // Clean hotel/destination cards remain allowed (no false positives).
+        val cleanHotel = PublicShowCardSanitizer.makePublicShowCard(
+            id = "h-clean",
+            requestZh = PublicShowCardSanitizer.DEFAULT_HOTEL_REQUEST_ZH,
+            placeNameZh = "北京王府半岛酒店",
+            addressZh = "北京市东城区王府井金鱼胡同8号",
+        )
+        assertNotNull(cleanHotel)
+        assertEquals("北京王府半岛酒店", cleanHotel!!.placeNameZh)
+        assertEquals("北京市东城区王府井金鱼胡同8号", cleanHotel.addressZh)
+        assertFalse(PublicShowCardSanitizer.containsPrivateLeak("Order food near Wangfujing"))
+        assertFalse(PublicShowCardSanitizer.containsPrivateLeak("Room service available"))
     }
 }

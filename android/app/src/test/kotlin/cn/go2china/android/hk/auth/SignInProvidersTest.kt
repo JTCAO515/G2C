@@ -110,4 +110,27 @@ class SignInProvidersTest {
         }
         assertNull(ProviderAvailability(SignInProvider.INVITE, true, true, true, null).reasonCopy("en"))
     }
+
+    @Test fun releaseBuildHidesUnconfiguredThirdPartyProvidersAndShowsConfiguredOnes() {
+        val unconfigured = resolveSignInOptions(
+            serverMethods = listOf("apple", "google", "email", "password"),
+            discoveryFailed = false,
+            config = ProviderReadinessConfig(configuredProviders = emptySet(), enforceAppleWithGoogle = false),
+        )
+        assertTrue(
+            "Release UI must never render dead/unavailable third-party sign-in buttons",
+            unconfigured.visibleThirdPartyProviders(isDebugBuild = false).isEmpty(),
+        )
+        assertEquals(2, unconfigured.visibleThirdPartyProviders(isDebugBuild = true).size)
+
+        val googleReady = resolveSignInOptions(
+            serverMethods = listOf("google", "email", "password"),
+            discoveryFailed = false,
+            config = ProviderReadinessConfig(configuredProviders = setOf(SignInProvider.GOOGLE), enforceAppleWithGoogle = false),
+        )
+        assertEquals(
+            listOf(SignInProvider.GOOGLE),
+            googleReady.visibleThirdPartyProviders(isDebugBuild = false).map { it.provider },
+        )
+    }
 }

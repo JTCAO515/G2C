@@ -143,10 +143,10 @@ internal fun AnswerBlockV2BatchView(
                 is AnswerBlockV2Block.PlaceCard -> PlaceBlockCard(block.place, onAction)
                 is AnswerBlockV2Block.PlaceCarousel -> PlaceCarouselCard(block.places, onAction)
                 is AnswerBlockV2Block.TripDraftCard -> TripDraftBlockCard(block, locale, onAction)
-                is AnswerBlockV2Block.TripDiffCard -> TripDiffBlockCard(block, locale, onAction)
+                is AnswerBlockV2Block.TripDiffCard -> TripDiffBlockCard(block, locale, now, onAction)
                 is AnswerBlockV2Block.ToolActionStrip -> ToolStripBlockCard(block, onAction)
                 is AnswerBlockV2Block.InlineWidget -> InlineWidgetBlockCard(block)
-                is AnswerBlockV2Block.VerifiedLinkCard -> VerifiedLinkBlockCard(block, locale, onAction)
+                is AnswerBlockV2Block.VerifiedLinkCard -> VerifiedLinkBlockCard(block, locale, now, onAction)
                 is AnswerBlockV2Block.CommerceActionCard -> CommerceActionBlockCard(block, locale, onAction)
             }
         }
@@ -241,25 +241,35 @@ private fun TripDraftBlockCard(
 private fun TripDiffBlockCard(
     block: AnswerBlockV2Block.TripDiffCard,
     locale: G2CLocale,
+    now: Instant,
     onAction: (AnswerBlockV2UiAction) -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
+    val expired = !block.expiresAtInstant.isAfter(now)
     Surface(
         shape = RoundedCornerShape(18.dp),
         color = colors.secondaryContainer.copy(alpha = 0.55f),
         border = BorderStroke(1.dp, colors.outlineVariant),
     ) {
         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                text = "${block.diffVersion} · ${block.changeCount} change(s)",
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-            )
-            Button(
-                onClick = { onAction(AnswerBlockV2UiAction.ReviewTripDiff(block)) },
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(G2CCopy.pick(locale, "Review changes", "核对行程改动", "変更を確認", "변경 사항 확인", "Examiner les modifications", "Revisar cambios", "Проверить изменения", "Änderungen prüfen"))
+            if (expired) {
+                Text(
+                    text = G2CCopy.expiredTripDiffNotice(locale),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.onSurfaceVariant,
+                )
+            } else {
+                Text(
+                    text = "${block.diffVersion} · ${block.changeCount} change(s)",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+                Button(
+                    onClick = { onAction(AnswerBlockV2UiAction.ReviewTripDiff(block)) },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(G2CCopy.pick(locale, "Review changes", "核对行程改动", "変更を確認", "변경 사항 확인", "Examiner les modifications", "Revisar cambios", "Проверить изменения", "Änderungen prüfen"))
+                }
             }
         }
     }
@@ -302,9 +312,11 @@ private fun InlineWidgetBlockCard(block: AnswerBlockV2Block.InlineWidget) {
 private fun VerifiedLinkBlockCard(
     block: AnswerBlockV2Block.VerifiedLinkCard,
     locale: G2CLocale,
+    now: Instant,
     onAction: (AnswerBlockV2UiAction) -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
+    val expired = !block.expiresAtInstant.isAfter(now)
     Surface(
         shape = RoundedCornerShape(18.dp),
         color = if (block.isOfficialExclusive) colors.tertiaryContainer.copy(alpha = 0.35f) else colors.surfaceContainerLow,
@@ -320,11 +332,19 @@ private fun VerifiedLinkBlockCard(
                 )
             }
             Text(block.label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-            OutlinedButton(
-                onClick = { onAction(AnswerBlockV2UiAction.OpenOfficialOrSourceLink(block)) },
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(block.action.replace('_', ' '))
+            if (expired) {
+                Text(
+                    text = if (block.isOfficialExclusive) G2CCopy.expiredOfficialLinkNotice(locale) else G2CCopy.expiredSourceLinkNotice(locale),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
+            } else {
+                OutlinedButton(
+                    onClick = { onAction(AnswerBlockV2UiAction.OpenOfficialOrSourceLink(block)) },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(block.action.replace('_', ' '))
+                }
             }
         }
     }

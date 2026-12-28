@@ -1,9 +1,23 @@
 # Go2China (G2C) Android Google Play MVP 提审与合规核对清单（Build 110 / B110-6）
 
 - **目标包名（Release Application ID）**：`space.go2china.app`
+- **正式生产 API 域名（Release `BuildConfig.G2C_API_HOST` 默认值）**：`api.go2china.space`（支持外部 `-Pg2cApiHost` / `G2C_API_HOST` 白名单注入；Release 严禁切回 `api-beta.go2china.space`）
 - **技术底座**：原生 Kotlin 2.1.21 + Jetpack Compose (Material3)，`minSdk 26` / `targetSdk 35` / `compileSdk 35`（零 KMP 重写、零 TWA 套壳）
 - **发布主体**：香港有限公司（Google Play Organization 组织企业开发者账号）
 - **适用范围**：Android Google Play MVP 上架前工程、安全、合规、商业与运营全量核验（严禁在未获人工封包指令前自动上传 Play Console）
+
+---
+
+## 零、Google Play 提审前必过硬阻断前置门禁（Pre-Submission Hard Blockers）
+
+- [ ] **【硬阻断 #1】`api.go2china.space` 正式 DNS / TLS 证书与 `/health/ready` HTTP 200 验收**：
+  - 当前实测 `https://api.go2china.space/health/ready` 存在 TLS 握手失败（`curl` exit code `35`），正式域证书/网关尚待运维就位；
+  - **绝对红线**：严禁为跑测或提审将 Release 默认域名切回 `api-beta.go2china.space`！`android/app/build.gradle.kts` 已锁定 Release 默认 `G2C_API_HOST = "api.go2china.space"`，支持外部通过环境变量 `G2C_API_HOST` 或 Gradle 属性 `-Pg2cApiHost=<host>` 注入白名单 `*.go2china.space` 域名，并在 Release 变体代码级 fail-closed 拦截 `api-beta.go2china.space` 误注入；
+  - **放行条件**：须由运维完成 `api.go2china.space` 正式 DNS 解析、有效公信 CA TLS 证书签发与部署，并实测 `curl -fsS https://api.go2china.space/health/ready` 稳定返回 `HTTP 200` 且真机 Release 包登录/对话/行程链路全通后，方可提交 Google Play 审核。
+- [ ] **【硬阻断 #2】Google Play MVP 登录流无空壳/死入口核验**：
+  - Release 生产包主登录链路为全功能可用「邮箱密码 / 6 位邮箱验证码」登录；
+  - 当未注入外部第三方 OAuth 适配器（`HkSignInProviderRegistry.adapters` 为空）时，`SignInOptionsModel.visibleThirdPartyProviders(isDebugBuild = false)` 自动隐藏不可用的第三方按钮，**绝不在生产登录页展示「Google / Apple · 暂不可用」死按钮或空壳入口**；
+  - Release 生产包同时自动隐藏 `BETA` 测试角标、内部测试邀请码入口及「请使用测试资料」文案，避免触发 Google Play 机审/人工审「测试版/残缺功能」拒审。
 
 ---
 

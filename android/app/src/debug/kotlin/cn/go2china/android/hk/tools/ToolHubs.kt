@@ -77,15 +77,15 @@ internal fun Toolkit.Hub(page: Page) {
             }
             Page.Translate -> when (mode) {
                 0 -> {
-                    ToolPage(Tool.Translate, mapOf(Source to language))
-                    Entry(t("朗读文字", "Read aloud")) { request(Tool.Speak, Source to language) }
+                    ToolPage(Tool.Translate, mapOf(Source to wireLanguage))
+                    Entry(t("朗读文字", "Read aloud")) { request(Tool.Speak, Source to wireLanguage) }
                     Entry(t("离线常用语", "Offline phrases")) { open(Page.Cards) }
                 }
                 1 -> {
                     ToolPage(Tool.Layout, mapOf(Source to if (zh) "en" else "zh"))
                     Entry(t("普通图片翻译", "Translate without layout")) { request(Tool.Image) }
                 }
-                2 -> ToolPage(Tool.Speech, mapOf(Source to language))
+                2 -> ToolPage(Tool.Speech, mapOf(Source to wireLanguage))
                 else -> FaceToFace()
             }
             Page.Ride -> {
@@ -170,8 +170,9 @@ internal fun Toolkit.FaceToFace() {
     val focus = LocalFocusManager.current
     val history = remember { mutableStateListOf<Pair<String, Translation>>() }
     val turnTicket = remember { Selection() }
+    val mine = wireLanguage
     val other = if (zh) "en" else "zh"
-    var side by remember { mutableStateOf(language) }
+    var side by remember(mine) { mutableStateOf(mine) }
     var flipped by remember { mutableStateOf(true) }
     var activeJob by remember { mutableStateOf<Job?>(null) }
     val busy = activeJob != null
@@ -190,7 +191,7 @@ internal fun Toolkit.FaceToFace() {
         onDispose { cancelTurn() }
     }
     DemoNotice()
-    for (lang in listOf(other, language)) {
+    for (lang in listOf(other, mine)) {
         val last = history.lastOrNull()
         val text = last?.let { if (it.first == lang) it.second.original else it.second.translated }
         val title = if (lang == "zh") "中文" else "English"

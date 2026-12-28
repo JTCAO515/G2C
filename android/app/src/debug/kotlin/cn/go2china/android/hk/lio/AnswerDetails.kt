@@ -304,7 +304,7 @@ internal fun AnswerDetails(
             }
         }
     }
-    driver?.let { DriverDialog(it, zh) { driver = null } }
+    driver?.let { DriverDialog(it, zh, language = language) { driver = null } }
     phrase?.let { line ->
         AlertDialog(onDismissRequest = { phrase = null }, confirmButton = {
             TextButton({ phrase = null }) { Text(t("完成", "Done")) }

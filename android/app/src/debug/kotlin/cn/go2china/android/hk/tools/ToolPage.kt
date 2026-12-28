@@ -122,7 +122,7 @@ internal suspend fun Toolkit.perform(tool: Tool, values: Map<Field, String>, med
         return@withContext Receipt(null, null, error = "unsupported_media")
     }
     val call = try {
-        ToolCall.prepare(client, Form(tool, language, values, media?.bytes, media?.dimensions))
+        ToolCall.prepare(client, Form(tool, wireLanguage, values, media?.bytes, media?.dimensions))
     } catch (_: IllegalArgumentException) {
         return@withContext Receipt(null, null, error = "invalid_input")
     } catch (_: DateTimeException) {

@@ -193,8 +193,9 @@ internal class LioChat(private val client: HkClient, private val dir: File) {
     fun send(text: String, language: String, current: LioPage): View {
         require(current.session === client)
         if (recovery.load() != null || current.messages.any { it.pending }) return View(Notice.Unknown)
+        val wireLanguage = cn.go2china.android.i18n.G2CLocale.normalize(language).toLegacyBilingualWire()
         val q = try {
-            LioSend.create(UUID.randomUUID().toString(), text, language)
+            LioSend.create(UUID.randomUUID().toString(), text, wireLanguage)
         } catch (_: IllegalArgumentException) {
             return View(Notice.InvalidInput, current)
         }

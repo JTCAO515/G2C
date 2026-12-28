@@ -19,7 +19,23 @@ fun failClosedFlag(propName: String, envName: String): Boolean {
 val esimCheckoutEnabled = failClosedFlag("g2cCommerceEsimEnabled", "G2C_COMMERCE_ESIM_ENABLED")
 val l1AffiliateEnabled = failClosedFlag("g2cCommerceL1AffiliateEnabled", "G2C_COMMERCE_L1_AFFILIATE_ENABLED")
 
+// External API host injection (strictly allowlisted to *.go2china.space).
+// Release ALWAYS defaults to production `api.go2china.space` and fails closed if someone attempts to point Release at Beta.
+val allowedApiHostRe = Regex("^[a-z0-9-]+(\\.[a-z0-9-]+)*\\.go2china\\.space$")
+val injectedApiHost = (providers.gradleProperty("g2cApiHost").orNull ?: System.getenv("G2C_API_HOST"))
+    ?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
+if (injectedApiHost != null && !allowedApiHostRe.matches(injectedApiHost)) {
+    error("Unsafe G2C_API_HOST '$injectedApiHost': must be a valid *.go2china.space hostname")
+}
+val defaultDebugApiHost = injectedApiHost ?: "api-beta.go2china.space"
+val releaseApiHost = injectedApiHost ?: "api.go2china.space"
+if (releaseApiHost == "api-beta.go2china.space") {
+    error("Fail-closed: Release build must NEVER target api-beta.go2china.space (keep default api.go2china.space)")
+}
+
 // External keystore injection ONLY (zero keystore paths or passwords committed to repository).
+// Fail-closed: if ANY signing parameter is set, all 4 MUST be set AND the keystore file MUST exist.
+// Leaving all 4 unset allows local/CI keyless R8 verification builds (producing an unsigned release artifact).
 val releaseStoreFilePath = providers.gradleProperty("g2cReleaseStoreFile").orNull
     ?: System.getenv("G2C_RELEASE_STORE_FILE")
 val releaseStorePassword = providers.gradleProperty("g2cReleaseStorePassword").orNull
@@ -28,11 +44,27 @@ val releaseKeyAlias = providers.gradleProperty("g2cReleaseKeyAlias").orNull
     ?: System.getenv("G2C_RELEASE_KEY_ALIAS")
 val releaseKeyPassword = providers.gradleProperty("g2cReleaseKeyPassword").orNull
     ?: System.getenv("G2C_RELEASE_KEY_PASSWORD")
-val hasExternalReleaseSigning = !releaseStoreFilePath.isNullOrBlank() &&
-    !releaseStorePassword.isNullOrBlank() &&
-    !releaseKeyAlias.isNullOrBlank() &&
-    !releaseKeyPassword.isNullOrBlank() &&
-    File(releaseStoreFilePath).isFile
+val releaseSigningEntries = mapOf(
+    "g2cReleaseStoreFile / G2C_RELEASE_STORE_FILE" to releaseStoreFilePath,
+    "g2cReleaseStorePassword / G2C_RELEASE_STORE_PASSWORD" to releaseStorePassword,
+    "g2cReleaseKeyAlias / G2C_RELEASE_KEY_ALIAS" to releaseKeyAlias,
+    "g2cReleaseKeyPassword / G2C_RELEASE_KEY_PASSWORD" to releaseKeyPassword,
+)
+val providedSigningCount = releaseSigningEntries.values.count { !it.isNullOrBlank() }
+val hasExternalReleaseSigning = when (providedSigningCount) {
+    0 -> false
+    releaseSigningEntries.size -> {
+        val storeFile = File(requireNotNull(releaseStoreFilePath))
+        if (!storeFile.isFile) {
+            error("External release signing misconfigured (fail-closed): keystore file does not exist at '$releaseStoreFilePath'")
+        }
+        true
+    }
+    else -> {
+        val missing = releaseSigningEntries.filterValues { it.isNullOrBlank() }.keys.joinToString(", ")
+        error("External release signing partially configured (fail-closed). Missing required properties/env vars: $missing")
+    }
+}
 
 val probeExamples by tasks.registering(Sync::class) {
     from("src/debug/resources") { include("journey.json", "lio-examples.json") }
@@ -68,7 +100,7 @@ android {
             ?.takeIf { it.isNotBlank() } ?: "1.0.0-mvp"
         buildConfigField("boolean", "G2C_COMMERCE_ESIM_ENABLED", esimCheckoutEnabled.toString())
         buildConfigField("boolean", "G2C_COMMERCE_L1_AFFILIATE_ENABLED", l1AffiliateEnabled.toString())
-        buildConfigField("String", "G2C_API_HOST", "\"api-beta.go2china.space\"")
+        buildConfigField("String", "G2C_API_HOST", "\"$defaultDebugApiHost\"")
     }
 
     signingConfigs {
@@ -93,7 +125,7 @@ android {
             )
             // Unsigned release APK/AAB is produced safely when no external keystore env vars are injected.
             signingConfig = if (hasExternalReleaseSigning) signingConfigs.getByName("externalRelease") else null
-            buildConfigField("String", "G2C_API_HOST", "\"api.go2china.space\"")
+            buildConfigField("String", "G2C_API_HOST", "\"$releaseApiHost\"")
         }
         for (name in hkVariants) {
             create(name) {

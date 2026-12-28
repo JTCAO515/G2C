@@ -451,7 +451,11 @@ data class AnswerBlockV2Batch(
     val proseSummary: String
         get() = blocks.filterIsInstance<AnswerBlockV2Block.Prose>().joinToString("\n\n") { it.plainText }
 
-    /** Replaces naturally expired `commerce_action_card` / `inline_widget` blocks with localized expiry prose. */
+    /**
+     * Replaces naturally expired time-limited blocks (`commerce_action_card`, `inline_widget`,
+     * `trip_diff_card`, `verified_link_card`) with localized expiry prose while preserving
+     * ADR-0018 R11 zero-commission official-channel semantics for official-exclusive venues.
+     */
     fun degradingExpiredBlocks(now: Instant = Instant.now(), locale: G2CLocale = G2CLocale.EN): AnswerBlockV2Batch {
         val existingIds = blocks.mapTo(mutableSetOf()) { it.blockId }
         val degraded = blocks.mapIndexed { idx, block ->
@@ -468,6 +472,25 @@ data class AnswerBlockV2Batch(
                     AnswerBlockV2Block.Prose(
                         blockId = newId,
                         runs = listOf(AnswerBlockV2Run.Text(G2CCopy.expiredWidgetNotice(locale))),
+                    )
+                }
+                block is AnswerBlockV2Block.TripDiffCard && !block.expiresAtInstant.isAfter(now) -> {
+                    val newId = nextReplacementId(block.blockId, idx, existingIds)
+                    AnswerBlockV2Block.Prose(
+                        blockId = newId,
+                        runs = listOf(AnswerBlockV2Run.Text(G2CCopy.expiredTripDiffNotice(locale))),
+                    )
+                }
+                block is AnswerBlockV2Block.VerifiedLinkCard && !block.expiresAtInstant.isAfter(now) -> {
+                    val newId = nextReplacementId(block.blockId, idx, existingIds)
+                    val notice = if (block.isOfficialExclusive) {
+                        "${block.label} · ${G2CCopy.officialChannelBadge(locale)} — ${G2CCopy.expiredOfficialLinkNotice(locale)}"
+                    } else {
+                        "${block.label} — ${G2CCopy.expiredSourceLinkNotice(locale)}"
+                    }
+                    AnswerBlockV2Block.Prose(
+                        blockId = newId,
+                        runs = listOf(AnswerBlockV2Run.Text(notice)),
                     )
                 }
                 else -> block
@@ -791,11 +814,11 @@ object AnswerBlockV2Validator {
                             AnswerBlockV2ErrorCode.PROGRESSIVE_WRITE_ACTION, "$bPath.kind", "progressive forbids trip_diff_card",
                         )
                     }
-                    validateTripDiffCard(blk, blockId, now, bPath)
+                    validateTripDiffCard(blk, blockId, now, bPath, allowNaturalExpiry)
                 }
                 "tool_action_strip" -> validateToolActionStrip(blk, blockId, authorizedTools, bPath)
                 "inline_widget" -> validateInlineWidget(blk, blockId, now, bPath, allowNaturalExpiry)
-                "verified_link_card" -> validateVerifiedLinkCard(blk, blockId, now, bPath)
+                "verified_link_card" -> validateVerifiedLinkCard(blk, blockId, now, bPath, allowNaturalExpiry)
                 "commerce_action_card" -> {
                     if (release == AnswerBlockV2Release.PROGRESSIVE) {
                         throw AnswerBlockV2ValidationException(
@@ -1037,13 +1060,14 @@ object AnswerBlockV2Validator {
         blockId: String,
         now: Instant,
         path: String,
+        allowNaturalExpiry: Boolean,
     ): AnswerBlockV2Block.TripDiffCard {
         val proposalRef = requireUuid(blk.get("proposal_ref"), "$path.proposal_ref")
         val journeyRef = requireUuid(blk.get("journey_ref"), "$path.journey_ref")
         val readSetRef = requireUuid(blk.get("read_set_ref"), "$path.read_set_ref")
         val changeCount = requireStrictInt(blk.get("change_count"), 1, 128, "$path.change_count")
         val (expiresStr, expiresInstant) = requireRfc3339(blk.get("expires_at"), "$path.expires_at")
-        if (!expiresInstant.isAfter(now)) {
+        if (!allowNaturalExpiry && !expiresInstant.isAfter(now)) {
             throw AnswerBlockV2ValidationException(AnswerBlockV2ErrorCode.EXPIRED_BLOCK, "$path.expires_at", "trip_diff_card is expired")
         }
         val action = blk.get("action")?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString
@@ -1129,13 +1153,14 @@ object AnswerBlockV2Validator {
         blockId: String,
         now: Instant,
         path: String,
+        allowNaturalExpiry: Boolean,
     ): AnswerBlockV2Block.VerifiedLinkCard {
         val evidenceRef = requireUuid(blk.get("evidence_ref"), "$path.evidence_ref")
         val targetRef = requireUuid(blk.get("target_ref"), "$path.target_ref")
         val policyRef = requireUuid(blk.get("policy_ref"), "$path.policy_ref")
         val label = requireSafeString(blk.get("label"), 96, "$path.label")
         val (expStr, expInstant) = requireRfc3339(blk.get("expires_at"), "$path.expires_at")
-        if (!expInstant.isAfter(now)) {
+        if (!allowNaturalExpiry && !expInstant.isAfter(now)) {
             throw AnswerBlockV2ValidationException(AnswerBlockV2ErrorCode.EXPIRED_BLOCK, "$path.expires_at", "verified_link_card is expired")
         }
         val scopeRaw = blk.get("scope")?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString

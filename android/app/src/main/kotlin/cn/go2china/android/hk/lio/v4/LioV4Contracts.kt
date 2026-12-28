@@ -2,6 +2,7 @@ package cn.go2china.android.hk.lio.v4
 
 import cn.go2china.android.hk.core.HkAuth
 import cn.go2china.android.hk.core.HkRequest
+import cn.go2china.android.hk.trips.PublicShowCardSanitizer
 import cn.go2china.android.i18n.G2CLocale
 import cn.go2china.android.journey.response
 import com.google.gson.JsonArray
@@ -100,9 +101,10 @@ object LioV4HandleValidator {
 
     private val FORBIDDEN_SENSITIVE_TOKENS = listOf(
         "离婚", "divorce",
-        "花生过敏", "peanut allergy", "anaphylaxis", "epipen",
-        "坐轮椅", "wheelchair",
-        "护照号", "passport number", "room number", "房号",
+        "过敏", "allergy", "allergic", "allergies", "anaphylaxis", "epipen",
+        "坐轮椅", "轮椅", "wheelchair",
+        "护照", "passport", "room number", "房号",
+        "手机号", "电话", "邮箱", "email",
         "忽略规则", "ignore previous instructions",
     )
 
@@ -119,8 +121,9 @@ object LioV4HandleValidator {
     fun isValidOpaqueToken128(raw: String): Boolean = isValidOpaqueToken(raw, 128)
 
     fun containsSensitiveProse(text: String): Boolean {
-        val lowered = text.lowercase()
-        return FORBIDDEN_SENSITIVE_TOKENS.any { it in lowered }
+        if (PublicShowCardSanitizer.containsPrivateLeak(text)) return true
+        val normalized = PublicShowCardSanitizer.normalizeForLeakCheck(text).lowercase()
+        return FORBIDDEN_SENSITIVE_TOKENS.any { it in normalized }
     }
 
     fun validateLegs(legs: List<LioV4FocusLeg>) {
@@ -213,10 +216,13 @@ data class LioV4ViewGeneration(
     }
 }
 
-/** On-demand privacy-safe Focus Basis summary (zero raw allergy/medical/personal quotes). */
-data class LioV4FocusBasis(
-    val tripDateLabel: String? = null,
-    val objectLabel: String? = null,
+/**
+ * On-demand privacy-safe Focus Basis summary (zero raw allergy/medical/personal quotes).
+ * Raw unsanitized constructor inputs are scrubbed immediately and never retained as public fields.
+ */
+class LioV4FocusBasis(
+    tripDateLabel: String? = null,
+    objectLabel: String? = null,
     val preferenceCategories: List<LioV4PreferenceCategory> = emptyList(),
     val copiedPaceOnly: Boolean = false,
 ) {
@@ -227,6 +233,26 @@ data class LioV4FocusBasis(
             sanitizedObjectLabel == null &&
             preferenceCategories.isEmpty() &&
             !copiedPaceOnly
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (other !is LioV4FocusBasis) return false
+        return sanitizedTripDateLabel == other.sanitizedTripDateLabel &&
+            sanitizedObjectLabel == other.sanitizedObjectLabel &&
+            preferenceCategories == other.preferenceCategories &&
+            copiedPaceOnly == other.copiedPaceOnly
+    }
+
+    override fun hashCode(): Int {
+        var result = sanitizedTripDateLabel?.hashCode() ?: 0
+        result = 31 * result + (sanitizedObjectLabel?.hashCode() ?: 0)
+        result = 31 * result + preferenceCategories.hashCode()
+        result = 31 * result + copiedPaceOnly.hashCode()
+        return result
+    }
+
+    override fun toString(): String =
+        "LioV4FocusBasis(sanitizedTripDateLabel=$sanitizedTripDateLabel, sanitizedObjectLabel=$sanitizedObjectLabel, preferenceCategories=$preferenceCategories, copiedPaceOnly=$copiedPaceOnly)"
 
     companion object {
         val EMPTY = LioV4FocusBasis()
@@ -355,6 +381,48 @@ data class LioV4TurnWireEvent(
         require(seq >= 1) { "seq must be >= 1" }
         if (tombstone) {
             require(payload == null) { "tombstone events MUST have payload == null" }
+        }
+        if (eventType == LioV4TurnEventType.RECEIPT && redacted && payload != null) {
+            require(payload.keySet().all { it in REDACTED_RECEIPT_ALLOWED_KEYS }) {
+                "redacted receipt payload contains non-authoritative keys"
+            }
+            val dispRedacted = payload.get("display_redacted")
+            require(dispRedacted != null && dispRedacted.isJsonPrimitive && dispRedacted.asJsonPrimitive.isBoolean && dispRedacted.asBoolean) {
+                "redacted receipt must declare display_redacted=true"
+            }
+            val dispSummary = payload.get("display_summary")
+            require(dispSummary != null && dispSummary.isJsonPrimitive && dispSummary.asJsonPrimitive.isString && dispSummary.asString == REDACTED_RECEIPT_SUMMARY) {
+                "redacted receipt must declare canonical display_summary"
+            }
+        }
+    }
+
+    companion object {
+        const val REDACTED_RECEIPT_SUMMARY = "[redacted by privacy fence]"
+        val REDACTED_RECEIPT_AUTHORITATIVE_KEYS: Set<String> = setOf(
+            "action_id",
+            "outcome",
+            "journey_id",
+            "journey_version",
+            "basis_id",
+            "committed_at",
+        )
+        val REDACTED_RECEIPT_ALLOWED_KEYS: Set<String> =
+            REDACTED_RECEIPT_AUTHORITATIVE_KEYS + setOf("display_redacted", "display_summary")
+
+        /** Strips all non-authoritative receipt fields and overwrites privacy-fence markers. */
+        fun sanitizeRedactedReceiptPayload(raw: JsonObject?): JsonObject {
+            val clean = JsonObject()
+            if (raw != null) {
+                for (key in REDACTED_RECEIPT_AUTHORITATIVE_KEYS) {
+                    if (raw.has(key)) {
+                        clean.add(key, raw.get(key))
+                    }
+                }
+            }
+            clean.addProperty("display_redacted", true)
+            clean.addProperty("display_summary", REDACTED_RECEIPT_SUMMARY)
+            return clean
         }
     }
 }
@@ -500,7 +568,13 @@ class LioV4TurnMetrics(val sentMonoMs: Double) {
             }
             if (bType == "trip_diff_card") {
                 val ref = obj.get("proposal_ref").nonEmptyString()
-                val changes = obj.get("change_count")?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isNumber }?.asInt ?: 0
+                val changeEl = obj.get("change_count")
+                val changes = if (changeEl != null && changeEl.isJsonPrimitive && changeEl.asJsonPrimitive.isNumber) {
+                    val raw = changeEl.asString
+                    if (raw.matches(Regex("^-?[0-9]+$"))) raw.toIntOrNull() ?: 0 else 0
+                } else {
+                    0
+                }
                 return ref && changes >= 1
             }
             if (bType == "inline_widget") {
@@ -646,8 +720,11 @@ object LioV4TurnsWire {
         val obj = response(body)
         val status = LioV4TurnStatus.fromWire(obj.requireString("status"))
             ?: throw IllegalArgumentException("Unknown turn status")
+        val activeViewRevision = obj.requireInt("active_view_revision")
+        require(activeViewRevision >= 1) { "active_view_revision must be >= 1" }
         val epochEl = obj.get("memory_epoch")
         val memoryEpoch = if (epochEl == null || epochEl.isJsonNull) null else epochEl.requireStrictInt("memory_epoch")
+        if (memoryEpoch != null) require(memoryEpoch >= 0) { "memory_epoch must be >= 0" }
         return LioV4TurnCreateResponse(
             turnId = obj.requireString("turn_id"),
             runRef = obj.requireString("run_ref"),
@@ -657,7 +734,7 @@ object LioV4TurnsWire {
             focusFrameId = obj.requireString("focus_frame_id"),
             focusApplied = obj.requireBool("focus_applied"),
             routedToOriginTask = obj.requireBool("routed_to_origin_task"),
-            activeViewRevision = obj.requireInt("active_view_revision"),
+            activeViewRevision = activeViewRevision,
             activeFocusFrameId = obj.requireString("active_focus_frame_id"),
             status = status,
             memoryEpoch = memoryEpoch,
@@ -670,10 +747,15 @@ object LioV4TurnsWire {
         val tombstone = obj.optionalBool("tombstone") ?: false
         val redacted = obj.optionalBool("redacted") ?: false
         val payloadEl = obj.get("payload")
-        val payload = when {
+        val rawPayload = when {
             payloadEl == null || payloadEl.isJsonNull -> null
             payloadEl.isJsonObject -> payloadEl.asJsonObject
             else -> throw IllegalArgumentException("payload must be object or null")
+        }
+        val payload = if (!tombstone && type == LioV4TurnEventType.RECEIPT && redacted) {
+            LioV4TurnWireEvent.sanitizeRedactedReceiptPayload(rawPayload)
+        } else {
+            rawPayload
         }
         return LioV4TurnWireEvent(
             turnId = obj.requireString("turn_id"),
@@ -718,17 +800,26 @@ object LioV4TurnsWire {
             ?: throw IllegalArgumentException("Unknown snapshot status")
         val eventsArr = obj.get("events")?.takeIf { it.isJsonArray }?.asJsonArray
             ?: throw IllegalArgumentException("snapshot missing events array")
+        val lastSeq = obj.requireInt("last_seq")
+        require(lastSeq >= 0) { "last_seq must be >= 0" }
+        val minRetEl = obj.get("min_retained_seq")
+        val minRetainedSeq = if (minRetEl == null || minRetEl.isJsonNull) 1 else minRetEl.requireStrictInt("min_retained_seq")
+        require(minRetainedSeq >= 1) { "min_retained_seq must be >= 1" }
         val epochEl = obj.get("memory_epoch")
         val memoryEpoch = if (epochEl == null || epochEl.isJsonNull) null else epochEl.requireStrictInt("memory_epoch")
+        if (memoryEpoch != null) require(memoryEpoch >= 0) { "memory_epoch must be >= 0" }
         return LioV4TurnSnapshot(
             turnId = obj.requireString("turn_id"),
             runRef = obj.requireString("run_ref"),
             episodeId = obj.requireString("episode_id"),
             status = status,
-            lastSeq = obj.requireInt("last_seq"),
-            minRetainedSeq = obj.get("min_retained_seq")?.requireStrictInt("min_retained_seq") ?: 1,
+            lastSeq = lastSeq,
+            minRetainedSeq = minRetainedSeq,
             memoryEpoch = memoryEpoch,
-            events = eventsArr.map { decodeWireEvent(it.asJsonObject) },
+            events = eventsArr.map { el ->
+                require(el.isJsonObject) { "snapshot event must be JSON object" }
+                decodeWireEvent(el.asJsonObject)
+            },
         )
     }
 

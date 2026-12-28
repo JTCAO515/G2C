@@ -52,6 +52,19 @@ class LioV4FocusProtocolTest {
         )
         assertEquals("Dec 24 · dinner", basis.sanitizedTripDateLabel)
         assertNull("Sensitive prose must be scrubbed from Focus Basis", basis.sanitizedObjectLabel)
+        assertFalse("Raw sensitive input must never appear in toString()", basis.toString().contains("Peanut"))
+
+        // Generalized allergies, passport, phone, email, and fullwidth text are all scrubbed.
+        for (sensitive in listOf(
+            "Shellfish allergy severe",
+            "Passport EA1234567",
+            "Phone +86 13800138000",
+            "Contact alice@example.com",
+            "Ｒｏｏｍ　１２０８",
+        )) {
+            assertTrue("Expected sensitive prose detection: $sensitive", LioV4HandleValidator.containsSensitiveProse(sensitive))
+            assertNull(LioV4FocusBasis(objectLabel = sensitive).sanitizedObjectLabel)
+        }
     }
 
     @Test
@@ -142,5 +155,68 @@ class LioV4FocusProtocolTest {
         assertEquals(LioV4TurnStatus.COMPLETED, snap.status)
         assertEquals(2, snap.minRetainedSeq)
         assertEquals(1, snap.events.size)
+
+        // P1-4: Redacted RECEIPT strips non-authoritative fields and sets canonical privacy-fence markers.
+        val redactedReceiptObj = JsonParser.parseString(
+            """
+            {
+              "turn_id":"turn-abc-1","seq":5,"event_type":"receipt","cursor":"c5",
+              "tombstone":false,"redacted":true,
+              "payload":{
+                "action_id":"act-1","outcome":"SAVED","journey_id":"j-1","journey_version":3,
+                "basis_id":"b-1","committed_at":"2026-12-28T10:00:00Z",
+                "raw_user_note":"passport EA1234567","display_summary":"leaked"
+              }
+            }
+            """.trimIndent(),
+        ).asJsonObject
+        val redactedEvent = LioV4TurnsWire.decodeWireEvent(redactedReceiptObj)
+        val payload = requireNotNull(redactedEvent.payload)
+        assertFalse(payload.has("raw_user_note"))
+        assertEquals("SAVED", payload.get("outcome").asString)
+        assertEquals("act-1", payload.get("action_id").asString)
+        assertTrue(payload.get("display_redacted").asBoolean)
+        assertEquals("[redacted by privacy fence]", payload.get("display_summary").asString)
+
+        // P1-4: decodeSnapshot handles JsonNull min_retained_seq & rejects out-of-bounds/non-object events.
+        val nullMinRetSnap = LioV4TurnsWire.decodeSnapshot(
+            snapJson.decodeToString().replace(""""min_retained_seq":2""", """"min_retained_seq":null""").toByteArray(),
+        )
+        assertEquals(1, nullMinRetSnap.minRetainedSeq)
+        assertThrows(IllegalArgumentException::class.java) {
+            LioV4TurnsWire.decodeSnapshot(snapJson.decodeToString().replace(""""min_retained_seq":2""", """"min_retained_seq":0""").toByteArray())
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            LioV4TurnsWire.decodeSnapshot(snapJson.decodeToString().replace(""""last_seq":4""", """"last_seq":-1""").toByteArray())
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            LioV4TurnsWire.decodeSnapshot(snapJson.decodeToString().replace(""""memory_epoch":0""", """"memory_epoch":-1""").toByteArray())
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            LioV4TurnsWire.decodeSnapshot(
+                """{"turn_id":"t1","run_ref":"r1","episode_id":"e1","status":"completed","last_seq":1,"min_retained_seq":1,"memory_epoch":null,"events":[123]}""".toByteArray(),
+            )
+        }
+
+        // P1-4: LioV4TurnMetrics strict integer parsing on change_count never throws NumberFormatException.
+        val badDiffMetrics = LioV4TurnMetrics(sentMonoMs = 1000.0)
+        for (badChangeCount in listOf("1.5", "999999999999999999999")) {
+            val evt = LioV4TurnWireEvent(
+                turnId = "turn-abc-1",
+                seq = 1,
+                eventType = LioV4TurnEventType.VERIFIED_BLOCK,
+                cursor = "c-float",
+                payload = JsonParser.parseString(
+                    """{"blocks":[{"kind":"trip_diff_card","proposal_ref":"p1","change_count":$badChangeCount}]}""",
+                ).asJsonObject,
+            )
+            badDiffMetrics.recordAppliedEvent(evt, atMonoMs = 1200.0)
+            assertNull(badDiffMetrics.tUsefulMs)
+        }
+
+        // P1-4: HkHttps streaming path recognition handles %3A-encoded turn_id colons!
+        assertTrue(cn.go2china.android.hk.core.isStreamingHkPath("/v2/turns/turn%3Aabc%3A1/events?after_seq=0"))
+        assertTrue(cn.go2china.android.hk.core.isStreamingHkPath("/v2/turns/turn%3aabc%3a1/events"))
+        assertFalse(cn.go2china.android.hk.core.isStreamingHkPath("/v2/turns/turn%3Aabc%3A1/snapshot"))
     }
 }

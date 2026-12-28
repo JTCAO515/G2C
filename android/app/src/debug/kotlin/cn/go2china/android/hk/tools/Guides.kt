@@ -231,14 +231,14 @@ private fun Toolkit.Directory(hubs: Boolean, initialExpandedId: String? = null, 
         if (entries.isEmpty()) Note(t("未在随包资料中找到。", "No match in the offline guide."))
         for (row in entries) {
             val id = row.text("id")
-            val name = if (hubs) row.text("name_$language") else row.block("name").text(language)
-            val subtitle = if (hubs) row.optional("code") ?: row.text("name_zh") else row.block("city").text(language)
+            val name = if (hubs) row.text("name_$wireLanguage") else row.block("name").text(wireLanguage)
+            val subtitle = if (hubs) row.optional("code") ?: row.text("name_zh") else row.block("city").text(wireLanguage)
             Entry(name, subtitle) { expanded = if (expanded == id) null else id }
             if (expanded == id) {
                 if (hubs) {
                     if (!zh) Text(row.text("name_zh"))
                     for (part in listOf("to_city", "foreigner_tips")) {
-                        row.field("${part}_$language").asJsonArray.forEach { Text(it.asString) }
+                        row.field("${part}_$wireLanguage").asJsonArray.forEach { Text(it.asString) }
                     }
                     Note(t("核对日期 ", "Checked ") + row.text("checked_on"))
                 } else {
@@ -268,19 +268,19 @@ private fun Toolkit.Sight(row: JsonObject, initialVisitDay: String? = null) {
         if (window != null && row.text("requirement") != "not_required") {
             key(row.text("id")) { ReleaseGuide(row, checked, window, initialVisitDay) }
         }
-        for (key in listOf("limits", "notes")) row.block(key).field(language).asJsonArray.forEach { Note(it.asString) }
+        for (key in listOf("limits", "notes")) row.block(key).field(wireLanguage).asJsonArray.forEach { Note(it.asString) }
     } else {
         Note(t("资料待复核，放票时间请查官方渠道。", "This guide is due for review. Check the official ticket page for release times."))
     }
     Note(t("核对日期 $checked，出发前请再核实。", "Checked $checked. Confirm before visiting."))
     val official = row.block("official_channel")
-    LinkButton(Link(official.block("name").text(language), official.text("url")))
+    LinkButton(Link(official.block("name").text(wireLanguage), official.text("url")))
 }
 
 @Composable
 private fun Toolkit.ReleaseGuide(row: JsonObject, checked: LocalDate, window: Long, initialVisitDay: String? = null) {
     val sightId = row.text("id")
-    val sightName = row.block("name").text(language)
+    val sightName = row.block("name").text(wireLanguage)
     val appContext = LocalContext.current.applicationContext
     val scope = rememberCoroutineScope()
     val scheduler = rememberReminderScheduler(nav.isProbe)

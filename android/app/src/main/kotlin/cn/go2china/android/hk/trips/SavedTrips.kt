@@ -79,15 +79,20 @@ internal class Reminder(
 }
 
 internal fun Trips.reminders(row: SavedTrip, enabled: Set<Kind>, language: String? = null): List<Reminder> {
-    require(row.owner === this && (language == null || language in setOf("en", "zh")))
-    return reminderRecords(row.revision, enabled, language)
+    require(row.owner === this)
+    val wireLanguage = language?.let {
+        require(it.isNotBlank())
+        cn.go2china.android.i18n.G2CLocale.normalize(it).toLegacyBilingualWire()
+    }
+    return reminderRecords(row.revision, enabled, wireLanguage)
 }
 
 internal fun Trips.tripReminders(
     guide: TripGuide, language: String, enabled: Set<Kind> = tripKinds,
 ): List<Reminder> {
-    require(guide.owner === this && language in setOf("en", "zh"))
-    return reminderRecords(guide.revision, enabled, language)
+    require(guide.owner === this && language.isNotBlank())
+    val wireLanguage = cn.go2china.android.i18n.G2CLocale.normalize(language).toLegacyBilingualWire()
+    return reminderRecords(guide.revision, enabled, wireLanguage)
         .filter { guide.reminderDay(it) != null }
 }
 

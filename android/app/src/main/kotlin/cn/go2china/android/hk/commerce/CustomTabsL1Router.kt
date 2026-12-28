@@ -1,21 +1,28 @@
 package cn.go2china.android.hk.commerce
 
 import cn.go2china.android.hk.lio.v4.AnswerBlockV2Identity
+import cn.go2china.android.hk.trips.PublicShowCardSanitizer
 import java.net.URI
 import java.net.URISyntaxException
+import java.net.URLDecoder
 import java.net.URLEncoder
+import java.text.Normalizer
 import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec
 
 /**
  * Chrome Custom Tabs L1 External Commerce Attribution Router (ADR-0018 §2.5, §3, §4.1 / B110-6).
  *
- * Fail-closed security & commercial neutrality invariants:
- * - Default `affiliateEnabled = false`: NEVER appends affiliate tracking IDs when disabled or partner ID unset.
- * - Strict HTTPS + explicit host allowlist per partner (blocks `http:`, `javascript:`, userinfo, IP literals, open redirects).
+ * Fail-closed security & commercial neutrality invariants (aligned with `backend/cj_api/commerce/affiliate/links.py`):
+ * - Default `affiliateEnabled = false`: ALWAYS strips caller-supplied affiliate tracking parameters
+ *   (case-insensitively) and NEVER appends affiliate IDs when disabled or partner ID unset.
+ * - Strict HTTPS + default port (443) + explicit host allowlist per partner (blocks `http:`, `javascript:`,
+ *   userinfo, non-443 ports, IP literals, excessive URL encoding, open redirects).
  * - ADR-0018 R11: All 10 official-exclusive attractions ALWAYS return their official booking URL with
- *   `officialOnly = true` and `affiliateActive = false` (zero ticket commission!).
- * - Anonymous HMAC-SHA256 `sub_id` containing ZERO PII.
+ *   `officialOnly = true` and `affiliateActive = false` (zero ticket commission!), matched across
+ *   `venueId`, `targetRef` (both `officialVenueTargetRef` and `placeRef`), `venueName`, and iteratively
+ *   URL-decoded `destinationUrl` (hosts + full alias keywords with NFKC/curly-quote/separator folding).
+ * - Anonymous HMAC-SHA256 `sub_id` containing ZERO PII, rejecting non-opaque or PII-bearing session buckets.
  */
 data class L1PartnerSpec(
     val partnerId: String,
@@ -28,10 +35,12 @@ data class L1PartnerSpec(
 
 data class OfficialVenueUrlRule(
     val venueId: String,
+    val placeId: String,
     val nameEn: String,
     val nameZh: String,
     val officialUrl: String,
     val keywords: List<String>,
+    val officialHosts: Set<String> = emptySet(),
 )
 
 data class L1AttributionConfig(
@@ -57,7 +66,14 @@ sealed interface L1LinkResolution {
     data class Blocked(val reason: String) : L1LinkResolution
 }
 
+class UnsafeDestinationException(message: String) : IllegalArgumentException(message)
+
 object CustomTabsL1Router {
+    private const val MAX_UNQUOTE_ROUNDS = 8
+    private val PERCENT_ESCAPE_RE = Regex("%[0-9a-fA-F]{2}")
+    private val SEPARATOR_FOLD_RE = Regex("[-_./+]+")
+    private val OPAQUE_BUCKET_RE = Regex("^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$")
+
     val PARTNER_SPECS: Map<String, L1PartnerSpec> = mapOf(
         "travelpayouts" to L1PartnerSpec("travelpayouts", "Travelpayouts", "marker", "sub_id", setOf("tp.media", "c121.travelpayouts.com", "travelpayouts.com", "www.travelpayouts.com"), "https://www.travelpayouts.com/"),
         "tripcom_flight" to L1PartnerSpec("tripcom_flight", "Trip.com Flights", "Allianceid", "SID", setOf("www.trip.com", "trip.com", "us.trip.com", "uk.trip.com"), "https://www.trip.com/flights/"),
@@ -71,47 +87,221 @@ object CustomTabsL1Router {
         "bounce" to L1PartnerSpec("bounce", "Bounce", "ref", "sub_id", setOf("usebounce.com", "www.usebounce.com", "bounce.com", "www.bounce.com"), "https://bounce.com/"),
     )
 
-    /** All 10 official-exclusive attractions aligned 1:1 with `OFFICIAL_ONLY_RULES` and `AnswerBlockV2Identity`. */
+    /** Lowercase affiliate tracking parameter names stripped unconditionally (case-insensitive) on fail-closed / rebuild. */
+    private val KNOWN_AFFILIATE_PARAMS_LOWER: Set<String> = buildSet {
+        PARTNER_SPECS.values.forEach {
+            add(it.idParam.lowercase())
+            add(it.subIdParam.lowercase())
+        }
+        add("app_key")
+        add("alliance_id")
+    }
+
+    /** All 10 official-exclusive attractions aligned 1:1 with `backend/cj_api/commerce/affiliate/links.py` & `AnswerBlockV2Identity`. */
     val OFFICIAL_EXCLUSIVE_VENUES: List<OfficialVenueUrlRule> = listOf(
-        OfficialVenueUrlRule("beijing.palace-museum", "The Palace Museum", "故宫博物院", "https://ticket.dpm.org.cn/", listOf("故宫", "故宫博物院", "紫禁城", "palace museum", "forbidden city")),
-        OfficialVenueUrlRule("beijing.national-museum", "National Museum of China", "中国国家博物馆", "https://www.chnmuseum.cn/", listOf("国家博物馆", "中国国家博物馆", "国博", "national museum")),
-        OfficialVenueUrlRule("beijing.mao-mausoleum", "Chairman Mao Memorial Hall", "毛主席纪念堂", "https://cpc.people.com.cn/GB/143527/143528/index.html", listOf("毛主席纪念堂", "mao mausoleum", "chairman mao memorial")),
-        OfficialVenueUrlRule("beijing.tiananmen-rostrum", "Tian'anmen Rostrum", "天安门城楼", "https://www.tiananmenchenglou.com/", listOf("天安门城楼", "tiananmen rostrum", "tian'anmen rostrum")),
-        OfficialVenueUrlRule("beijing.tiananmen-square", "Tian'anmen Square", "天安门广场", "https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html", listOf("天安门广场", "天安门", "tiananmen square", "tian'anmen square")),
-        OfficialVenueUrlRule("xian.shaanxi-history-museum", "Shaanxi History Museum", "陕西历史博物馆", "https://www.sxhm.com/guide.html", listOf("陕西历史博物馆", "陕历博", "shaanxi history museum")),
-        OfficialVenueUrlRule("beijing.prince-gong-mansion", "Prince Kung's Palace Museum", "恭王府博物馆", "https://www.pgm.org.cn/", listOf("恭王府", "恭王府博物馆", "prince kung", "prince gong")),
-        OfficialVenueUrlRule("xian.beilin-museum", "Xi'an Beilin Museum", "西安碑林博物馆", "https://www.beilin-museum.com/", listOf("西安碑林", "碑林博物馆", "beilin museum", "forest of stone steles")),
-        OfficialVenueUrlRule("chengdu.museum", "Chengdu Museum", "成都博物馆", "https://www.cdmuseum.com/", listOf("成都博物馆", "成博", "chengdu museum")),
-        OfficialVenueUrlRule("shanghai.museum-east", "Shanghai Museum East", "上海博物馆东馆", "https://www.shanghaimuseum.net/", listOf("上海博物馆东馆", "上博东馆", "shanghai museum east")),
+        OfficialVenueUrlRule(
+            venueId = "beijing.palace-museum",
+            placeId = "pl_bj_gugong",
+            nameEn = "The Palace Museum",
+            nameZh = "故宫博物院",
+            officialUrl = "https://ticket.dpm.org.cn/",
+            keywords = listOf("故宫", "故宫博物院", "紫禁城", "the palace museum", "palace museum", "forbidden city", "palacemuseum", "forbiddencity"),
+            officialHosts = setOf("dpm.org.cn", "ticket.dpm.org.cn", "www.dpm.org.cn"),
+        ),
+        OfficialVenueUrlRule(
+            venueId = "beijing.national-museum",
+            placeId = "pl_bj_guojia_bowuguan",
+            nameEn = "National Museum of China",
+            nameZh = "中国国家博物馆",
+            officialUrl = "https://www.chnmuseum.cn/",
+            keywords = listOf("国家博物馆", "中国国家博物馆", "国博", "national museum of china", "national museum"),
+            officialHosts = setOf("chnmuseum.cn", "www.chnmuseum.cn", "pcticket.chnmuseum.cn"),
+        ),
+        OfficialVenueUrlRule(
+            venueId = "beijing.mao-mausoleum",
+            placeId = "pl_bj_maozhuxi_jiniantang",
+            nameEn = "Chairman Mao Memorial Hall",
+            nameZh = "毛主席纪念堂",
+            officialUrl = "https://cpc.people.com.cn/GB/143527/143528/index.html",
+            keywords = listOf("毛主席纪念堂", "mao mausoleum", "chairman mao memorial", "chairman mao memorial hall", "chairman mao mausoleum", "mausoleum of mao zedong"),
+            officialHosts = emptySet(),
+        ),
+        OfficialVenueUrlRule(
+            venueId = "beijing.tiananmen-rostrum",
+            placeId = "pl_bj_tiananmen",
+            nameEn = "Tian'anmen Rostrum",
+            nameZh = "天安门城楼",
+            officialUrl = "https://www.tiananmenchenglou.com/",
+            keywords = listOf("天安门城楼", "tiananmen rostrum", "tian'anmen rostrum", "tiananmen gate tower", "tian'anmen gate tower"),
+            officialHosts = setOf("tiananmenchenglou.com", "www.tiananmenchenglou.com"),
+        ),
+        OfficialVenueUrlRule(
+            venueId = "beijing.tiananmen-square",
+            placeId = "pl_bj_tiananmen_guangchang",
+            nameEn = "Tian'anmen Square",
+            nameZh = "天安门广场",
+            officialUrl = "https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html",
+            keywords = listOf("天安门广场", "天安门", "tiananmen square", "tian'anmen square", "tiananmen", "tian'anmen"),
+            officialHosts = emptySet(),
+        ),
+        OfficialVenueUrlRule(
+            venueId = "xian.shaanxi-history-museum",
+            placeId = "pl_xa_shaanxi_lishi_bowuguan",
+            nameEn = "Shaanxi History Museum",
+            nameZh = "陕西历史博物馆",
+            officialUrl = "https://www.sxhm.com/guide.html",
+            keywords = listOf("陕西历史博物馆本馆", "陕西历史博物馆", "陕历博", "shaanxi history museum"),
+            officialHosts = setOf("sxhm.com", "www.sxhm.com", "en.sxhm.com"),
+        ),
+        OfficialVenueUrlRule(
+            venueId = "beijing.prince-gong-mansion",
+            placeId = "pl_bj_gongwangfu",
+            nameEn = "Prince Kung's Palace Museum",
+            nameZh = "恭王府博物馆",
+            officialUrl = "https://www.pgm.org.cn/",
+            keywords = listOf("恭王府", "恭王府博物馆", "prince kung", "prince gong", "prince kung's palace museum", "prince kung's mansion", "prince gong's mansion", "prince gong mansion"),
+            officialHosts = setOf("pgm.org.cn", "www.pgm.org.cn"),
+        ),
+        OfficialVenueUrlRule(
+            venueId = "xian.beilin-museum",
+            placeId = "pl_xa_beilin",
+            nameEn = "Xi'an Beilin Museum",
+            nameZh = "西安碑林博物馆",
+            officialUrl = "https://www.beilin-museum.com/",
+            keywords = listOf("西安碑林", "西安碑林博物馆", "碑林博物馆", "碑林", "xi'an beilin museum", "beilin museum", "forest of stone steles", "forest of steles"),
+            officialHosts = setOf("beilin-museum.com", "www.beilin-museum.com"),
+        ),
+        OfficialVenueUrlRule(
+            venueId = "chengdu.museum",
+            placeId = "pl_cd_chengdu_bowuguan",
+            nameEn = "Chengdu Museum",
+            nameZh = "成都博物馆",
+            officialUrl = "https://www.cdmuseum.com/",
+            keywords = listOf("成都博物馆", "成博", "chengdu museum"),
+            officialHosts = setOf("cdmuseum.com", "www.cdmuseum.com"),
+        ),
+        OfficialVenueUrlRule(
+            venueId = "shanghai.museum-east",
+            placeId = "pl_sh_shangbo_dongguan",
+            nameEn = "Shanghai Museum East",
+            nameZh = "上海博物馆东馆",
+            officialUrl = "https://www.shanghaimuseum.net/",
+            keywords = listOf("上海博物馆东馆", "上博东馆", "shanghai museum east"),
+            officialHosts = setOf("shanghaimuseum.net", "www.shanghaimuseum.net"),
+        ),
     )
+
+    private fun normalizeMatchText(raw: String?): String {
+        if (raw.isNullOrBlank()) return ""
+        val nfkc = Normalizer.normalize(raw, Normalizer.Form.NFKC)
+        val foldedQuotes = buildString(nfkc.length) {
+            for (ch in nfkc) {
+                when (ch) {
+                    '\u2018', '\u2019', '\u02BC', '\uFF07', '`' -> append('\'')
+                    else -> append(ch)
+                }
+            }
+        }
+        return foldedQuotes.lowercase().trim()
+    }
+
+    private fun foldSeparators(value: String): String =
+        SEPARATOR_FOLD_RE.replace(value, " ").trim().replace(Regex("\\s+"), " ")
+
+    private fun decodeToFixedPoint(raw: String): String {
+        var current = raw
+        for (i in 0 until MAX_UNQUOTE_ROUNDS) {
+            val decoded = try {
+                URLDecoder.decode(current, "UTF-8")
+            } catch (_: IllegalArgumentException) {
+                throw UnsafeDestinationException("malformed percent-encoding in destination URL")
+            }
+            if (decoded == current) return current
+            current = decoded
+        }
+        if (PERCENT_ESCAPE_RE.containsMatchIn(current)) {
+            throw UnsafeDestinationException("excessively encoded destination URL rejected")
+        }
+        return current
+    }
+
+    private fun hostMatchesText(text: String, host: String): Boolean {
+        val pattern = Regex("(?<![a-z0-9-])${Regex.escape(host)}(?![a-z0-9-]|(?:\\.[a-z0-9]))")
+        return pattern.containsMatchIn(text)
+    }
 
     fun matchOfficialExclusive(
         venueId: String? = null,
         venueName: String? = null,
         targetRef: String? = null,
+        destinationUrl: String? = null,
     ): OfficialVenueUrlRule? {
-        if (venueId != null) {
-            OFFICIAL_EXCLUSIVE_VENUES.firstOrNull { it.venueId == venueId }?.let { return it }
+        val normVid = normalizeMatchText(venueId)
+        val normVname = normalizeMatchText(venueName)
+        val foldedVname = foldSeparators(normVname)
+
+        var parsedHost = ""
+        var decodedTarget = ""
+        var foldedTarget = ""
+        if (!destinationUrl.isNullOrBlank()) {
+            val parsed = try {
+                URI(destinationUrl.trim())
+            } catch (_: URISyntaxException) {
+                throw UnsafeDestinationException("malformed destination URL")
+            }
+            parsedHost = parsed.host?.lowercase().orEmpty()
+            val rawParts = listOfNotNull(parsed.rawPath, parsed.rawQuery, parsed.rawFragment).joinToString(" ")
+            decodedTarget = normalizeMatchText(decodeToFixedPoint(rawParts))
+            foldedTarget = foldSeparators(decodedTarget)
         }
-        if (targetRef != null) {
-            OFFICIAL_EXCLUSIVE_VENUES.firstOrNull {
-                AnswerBlockV2Identity.officialVenueTargetRef(it.venueId) == targetRef
-            }?.let { return it }
-        }
-        if (!venueName.isNullOrBlank()) {
-            val lowered = venueName.trim().lowercase()
-            OFFICIAL_EXCLUSIVE_VENUES.firstOrNull { rule ->
-                rule.keywords.any { kw -> kw.lowercase() in lowered }
-            }?.let { return it }
+
+        for (rule in OFFICIAL_EXCLUSIVE_VENUES) {
+            if (normVid.isNotEmpty() && normVid == rule.venueId) return rule
+            if (!targetRef.isNullOrBlank()) {
+                val cleanRef = targetRef.trim().lowercase()
+                if (cleanRef == AnswerBlockV2Identity.officialVenueTargetRef(rule.venueId) ||
+                    cleanRef == AnswerBlockV2Identity.placeRef(rule.placeId)
+                ) {
+                    return rule
+                }
+            }
+            for (officialHost in rule.officialHosts) {
+                if (parsedHost.isNotEmpty() && (parsedHost == officialHost || parsedHost.endsWith(".$officialHost"))) {
+                    return rule
+                }
+                if (decodedTarget.isNotEmpty() && hostMatchesText(decodedTarget, officialHost)) {
+                    return rule
+                }
+            }
+            for (kw in rule.keywords) {
+                val normKw = normalizeMatchText(kw)
+                val foldedKw = foldSeparators(normKw)
+                if (normVname.isNotEmpty() && (normKw in normVname || (foldedKw.isNotEmpty() && foldedKw in foldedVname))) {
+                    return rule
+                }
+                if (decodedTarget.isNotEmpty() && (
+                        normKw in decodedTarget ||
+                            normKw.replace(' ', '-') in decodedTarget ||
+                            (foldedKw.isNotEmpty() && foldedKw in foldedTarget)
+                        )
+                ) {
+                    return rule
+                }
+            }
         }
         return null
     }
 
+    fun isValidOpaqueSessionBucket(bucket: String): Boolean =
+        OPAQUE_BUCKET_RE.matches(bucket) && !PublicShowCardSanitizer.containsPrivateLeak(bucket)
+
     /** Generates an anonymous, zero-PII HMAC-SHA256 `sub_id` (16 lowercase hex bytes = 32 chars). */
     fun anonymousSubId(opaqueSessionBucket: String, partnerId: String, secret: String): String {
-        require(opaqueSessionBucket.isNotBlank() && secret.isNotBlank())
-        require('@' !in opaqueSessionBucket && '+' !in opaqueSessionBucket) {
-            "opaqueSessionBucket must never contain raw email or phone PII"
+        require(opaqueSessionBucket.isNotBlank() && secret.isNotBlank()) {
+            "opaqueSessionBucket and secret must not be blank"
+        }
+        require(isValidOpaqueSessionBucket(opaqueSessionBucket)) {
+            "opaqueSessionBucket must be an opaque ASCII token containing zero PII"
         }
         val mac = Mac.getInstance("HmacSHA256")
         mac.init(SecretKeySpec(secret.toByteArray(Charsets.UTF_8), "HmacSHA256"))
@@ -129,7 +319,16 @@ object CustomTabsL1Router {
         config: L1AttributionConfig = L1AttributionConfig.FAIL_CLOSED_DEFAULT,
     ): L1LinkResolution {
         // 1. ADR-0018 R11: 10 official-exclusive venues NEVER receive partner/affiliate links.
-        val official = matchOfficialExclusive(venueId = venueId, venueName = venueName, targetRef = targetRef)
+        val official = try {
+            matchOfficialExclusive(
+                venueId = venueId,
+                venueName = venueName,
+                targetRef = targetRef,
+                destinationUrl = destinationUrl,
+            )
+        } catch (_: UnsafeDestinationException) {
+            return L1LinkResolution.Blocked("unsafe_destination_url")
+        }
         if (official != null) {
             val officialUri = parseSafeHttpsUri(official.officialUrl)
                 ?: return L1LinkResolution.Blocked("invalid_official_url")
@@ -143,7 +342,7 @@ object CustomTabsL1Router {
             )
         }
 
-        // 2. Partner lookup & strict HTTPS + allowlist host check.
+        // 2. Partner lookup & strict HTTPS + default port (443) + allowlist host check.
         val spec = PARTNER_SPECS[partnerId] ?: return L1LinkResolution.Blocked("unknown_partner")
         val targetUrl = destinationUrl?.trim()?.takeIf { it.isNotEmpty() } ?: spec.defaultUrl
         val uri = parseSafeHttpsUri(targetUrl) ?: return L1LinkResolution.Blocked("unsafe_destination_url")
@@ -152,11 +351,28 @@ object CustomTabsL1Router {
             return L1LinkResolution.Blocked("host_not_allowlisted")
         }
 
-        // 3. Fail-closed attribution: strip/omit affiliate IDs unless explicitly enabled AND partner ID is configured.
+        // 3. Unconditionally strip any incoming affiliate tracking params (case-insensitive) regardless of flag state.
+        val strippedParams = mutableListOf<Pair<String, String>>()
+        if (!uri.rawQuery.isNullOrEmpty()) {
+            uri.rawQuery.split('&').forEach { pair ->
+                if (pair.isEmpty()) return@forEach
+                val eq = pair.indexOf('=')
+                val key = if (eq >= 0) pair.substring(0, eq) else pair
+                val value = if (eq >= 0) pair.substring(eq + 1) else ""
+                if (key.lowercase() !in KNOWN_AFFILIATE_PARAMS_LOWER) {
+                    strippedParams += key to value
+                }
+            }
+        }
+        val baseWithoutQuery = targetUrl.substringBefore('?').substringBefore('#')
+        val cleanQuery = strippedParams.joinToString("&") { (k, v) -> if (v.isEmpty()) k else "$k=$v" }
+        val plainUrl = if (cleanQuery.isEmpty()) baseWithoutQuery else "$baseWithoutQuery?$cleanQuery"
+
+        // 4. Fail-closed attribution: emit plain stripped public URL unless explicitly enabled AND partner ID is configured.
         val configuredId = config.partnerIds[partnerId]?.trim()?.takeIf { it.isNotEmpty() }
         if (!config.affiliateEnabled || configuredId == null) {
             return L1LinkResolution.OpenCustomTab(
-                url = targetUrl,
+                url = plainUrl,
                 host = host,
                 partnerId = spec.partnerId,
                 officialOnly = false,
@@ -165,23 +381,17 @@ object CustomTabsL1Router {
             )
         }
 
-        val queryParams = linkedMapOf<String, String>()
-        if (!uri.rawQuery.isNullOrEmpty()) {
-            uri.rawQuery.split('&').forEach { pair ->
-                val eq = pair.indexOf('=')
-                if (eq > 0) {
-                    queryParams[pair.substring(0, eq)] = pair.substring(eq + 1)
-                }
-            }
-        }
-        queryParams[spec.idParam] = URLEncoder.encode(configuredId, "UTF-8").replace("+", "%20")
+        val finalParams = strippedParams.toMutableList()
+        finalParams += spec.idParam to URLEncoder.encode(configuredId, "UTF-8").replace("+", "%20")
         val secret = config.subIdSecret?.trim()?.takeIf { it.isNotEmpty() }
         if (secret != null && !opaqueSessionBucket.isNullOrBlank()) {
+            if (!isValidOpaqueSessionBucket(opaqueSessionBucket)) {
+                return L1LinkResolution.Blocked("invalid_session_bucket")
+            }
             val subId = anonymousSubId(opaqueSessionBucket, spec.partnerId, secret)
-            queryParams[spec.subIdParam] = subId
+            finalParams += spec.subIdParam to subId
         }
-        val rebuiltQuery = queryParams.entries.joinToString("&") { (k, v) -> "$k=$v" }
-        val baseWithoutQuery = targetUrl.substringBefore('?').substringBefore('#')
+        val rebuiltQuery = finalParams.joinToString("&") { (k, v) -> if (v.isEmpty()) k else "$k=$v" }
         val attributedUrl = if (rebuiltQuery.isEmpty()) baseWithoutQuery else "$baseWithoutQuery?$rebuiltQuery"
         return L1LinkResolution.OpenCustomTab(
             url = attributedUrl,
@@ -202,6 +412,7 @@ object CustomTabsL1Router {
         }
         if (!uri.scheme.equals("https", ignoreCase = true)) return null
         if (uri.rawUserInfo != null || uri.userInfo != null) return null
+        if (uri.port !in setOf(-1, 443)) return null
         val host = uri.host?.lowercase() ?: return null
         if (host.isEmpty() || host == "localhost" || host.endsWith(".local")) return null
         if (host.matches(Regex("^\\d+\\.\\d+\\.\\d+\\.\\d+$")) || ':' in host) return null

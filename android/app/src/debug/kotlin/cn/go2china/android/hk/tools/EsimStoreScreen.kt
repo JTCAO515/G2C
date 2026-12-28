@@ -34,7 +34,7 @@ internal fun Toolkit.EsimStorePanel(
     val context = LocalContext.current
     val locale = G2CLocale.normalize(language)
     val colors = MaterialTheme.colorScheme
-    val euiccStatus = remember(context) { SystemEuiccProbe(context).detect() }
+    var euiccStatus by remember(context) { mutableStateOf(SystemEuiccProbe(context).detect()) }
     var carrierLocked by remember { mutableStateOf(false) }
     var checklist by remember {
         mutableStateOf(EsimPreflightChecklist(hardwareSupportsEsim = euiccStatus.canInstallEsim))
@@ -116,6 +116,18 @@ internal fun Toolkit.EsimStorePanel(
                 )
                 for (tip in fallback.plus86Guidance) {
                     Note("• $tip")
+                }
+
+                OutlinedButton(
+                    onClick = {
+                        carrierLocked = false
+                        val refreshed = SystemEuiccProbe(context).detect()
+                        euiccStatus = refreshed
+                        checklist = checklist.copy(hardwareSupportsEsim = refreshed.canInstallEsim)
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(t("返回重新检测 eSIM 兼容性", "Back & re-check eSIM compatibility"))
                 }
             }
 

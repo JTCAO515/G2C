@@ -3,6 +3,7 @@ package cn.go2china.android.hk.commerce
 import cn.go2china.android.i18n.G2CCopy
 import cn.go2china.android.i18n.G2CLocale
 import java.time.Instant
+import java.util.Locale
 
 /**
  * Native Android eSIM Store & `EuiccManager` eUICC Hardware Compatibility Guard (ADR-0018 Wave C2b / B110-6).
@@ -76,7 +77,7 @@ data class EsimPlanQuote(
         get() {
             val dollars = priceMinorUsd / 100
             val cents = kotlin.math.abs(priceMinorUsd % 100)
-            return "USD %d.%02d".format(dollars, cents)
+            return String.format(Locale.US, "USD %d.%02d", dollars, cents)
         }
 }
 

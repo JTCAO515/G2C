@@ -72,8 +72,10 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
                 if (scene == ProbeMode.History) history else null)
         }
     }
+    val consumeAppLink = LocalConsumeAppLink.current
     fun clearProbeReminders(oldScope: String?) {
         ReminderRouteQueue.shared.clear()
+        consumeAppLink()
         if (!oldScope.isNullOrBlank()) {
             ProbeReminderRegistry.scheduler.cancelAllForAccount(oldScope)
         }

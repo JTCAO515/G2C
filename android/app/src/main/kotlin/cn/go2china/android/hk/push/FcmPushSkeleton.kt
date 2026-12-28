@@ -4,6 +4,7 @@ import cn.go2china.android.hk.links.AppLinkDestination
 import cn.go2china.android.hk.links.AppLinkRouter
 import cn.go2china.android.hk.trips.PublicShowCardSanitizer
 import java.time.Instant
+import java.time.OffsetDateTime
 import java.time.format.DateTimeParseException
 
 /**
@@ -14,12 +15,12 @@ import java.time.format.DateTimeParseException
  * provisioned externally, a thin `FirebaseMessagingService` delegates `onMessageReceived(data)`
  * and `onNewToken(token)` directly to [G2CPushMessageRouter] and [PushRegistrationBridge].
  */
-enum class PushTopic(val wire: String) {
-    TRIP_REMINDER("trip_reminder"),
-    TICKET_RELEASE("ticket_release"),
-    PAYMENT_RECEIPT("payment_receipt"),
-    JOURNEY_UPDATE("journey_update"),
-    SILENT_SYNC("silent_sync");
+enum class PushTopic(val wire: String, val requiresAccountScope: Boolean) {
+    TRIP_REMINDER("trip_reminder", true),
+    TICKET_RELEASE("ticket_release", false),
+    PAYMENT_RECEIPT("payment_receipt", true),
+    JOURNEY_UPDATE("journey_update", true),
+    SILENT_SYNC("silent_sync", true);
 
     companion object {
         fun fromWire(raw: String?): PushTopic? = entries.firstOrNull { it.wire == raw }
@@ -78,16 +79,23 @@ object G2CPushMessageRouter {
             ?: return PushDispatchDecision.Dropped("unknown_topic")
 
         val targetDigest = data["scope_sha256"]?.trim()?.takeIf { it.isNotEmpty() }
-        if (targetDigest != null) {
+        val activeDigest = activeScopeDigest?.trim()?.takeIf { it.isNotEmpty() }
+        if (topic.requiresAccountScope) {
+            if (targetDigest == null) return PushDispatchDecision.Dropped("missing_scope_digest")
             if (!DIGEST_RE.matches(targetDigest)) return PushDispatchDecision.Dropped("invalid_scope_digest")
-            if (activeScopeDigest == null || targetDigest != activeScopeDigest) {
+            if (activeDigest == null || targetDigest != activeDigest) {
+                return PushDispatchDecision.Dropped("account_scope_mismatch")
+            }
+        } else if (targetDigest != null) {
+            if (!DIGEST_RE.matches(targetDigest)) return PushDispatchDecision.Dropped("invalid_scope_digest")
+            if (activeDigest == null || targetDigest != activeDigest) {
                 return PushDispatchDecision.Dropped("account_scope_mismatch")
             }
         }
 
         val expiresAt = data["expires_at"]?.trim()?.takeIf { it.isNotEmpty() }?.let { raw ->
             try {
-                Instant.parse(raw)
+                OffsetDateTime.parse(raw).toInstant()
             } catch (_: DateTimeParseException) {
                 return PushDispatchDecision.Dropped("invalid_expires_at")
             }

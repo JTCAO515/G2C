@@ -70,6 +70,12 @@ internal fun HkRequest.validate() {
     }
 }
 
+internal fun isStreamingHkPath(path: String): Boolean {
+    val basePath = path.substringBefore('?').replace("%3A", ":", ignoreCase = true)
+    return basePath in setOf("/v1/run-events", "/v2/run-events") ||
+        basePath.matches(Regex("/v2/turns/[a-zA-Z0-9_.:-]+/events"))
+}
+
 // Exactly one TLS connection and one HTTP/1.1 request. No shared cookies, cache, authenticator,
 // automatic redirect or transparent replay of a metered request after a lost response.
 internal object HkHttps : HkTransport {
@@ -89,9 +95,7 @@ internal object HkHttps : HkTransport {
                     tls.sslParameters = tls.sslParameters.apply { endpointIdentificationAlgorithm = "HTTPS" }
                     tls.startHandshake()
                     // SO_TIMEOUT covers reads only. Bound stalled uploads and slow trickles too.
-                    val basePath = request.path.substringBefore('?')
-                    val streaming = basePath in setOf("/v1/run-events", "/v2/run-events") ||
-                        basePath.matches(Regex("/v2/turns/[a-zA-Z0-9_.:-]+/events"))
+                    val streaming = isStreamingHkPath(request.path)
                     val deadline = deadlines.schedule({ socket.close() }, if (streaming) 630L else 120L, TimeUnit.SECONDS)
                     try {
                         write(request, tls.outputStream, bearer(), targetHost)

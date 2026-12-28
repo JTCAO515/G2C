@@ -149,7 +149,7 @@ class HkSessionTest {
     @Test fun emailChallengeRequires202CorrectMethodAndUnusedCode() {
         val login = begin("""["email"]""")
         assertEquals(AuthResult.INPUT, login.challenge(email, "zh", true))
-        assertEquals(AuthResult.INPUT, login.challenge(email, "fr", false))
+        assertEquals(AuthResult.INPUT, login.challenge(email, "xx", false))
         reply = { challenge(200) }
         assertEquals(AuthResult.UNKNOWN, login.challenge(email, "zh", false))
         reply = { challenge(ttl = 601) }
@@ -166,6 +166,30 @@ class HkSessionTest {
         assertTrue(requests.last().json().text("challenge_id") == id)
         assertEquals(AuthResult.EXPIRED, login.confirm("000000"))
         assertEquals(1, requests.count { it.path == SESSIONS })
+    }
+
+    @Test fun emailChallengeMapsAll8LocalesToLegacyBilingualWire() {
+        val cases = listOf(
+            "en" to "en",
+            "zh" to "zh",
+            "ja" to "en",
+            "ko" to "en",
+            "fr" to "en",
+            "es" to "en",
+            "ru" to "en",
+            "de" to "en",
+            "zh-Hans-CN" to "zh",
+            "fr-FR" to "en",
+        )
+        for ((index, pair) in cases.withIndex()) {
+            val (localeCode, expectedWire) = pair
+            val login = begin("""["email"]""")
+            reply = { challenge() }
+            val result = login.challenge("traveler$index@example.com", localeCode, false)
+            assertEquals("Locale $localeCode must not block sign-in challenge", AuthResult.CHECK_EMAIL, result)
+            assertEquals("Unexpected wire language for $localeCode", expectedWire, requests.last().json().text("language"))
+            login.discardChallenge()
+        }
     }
 
     @Test fun resetAllowsRuleCorrectionsButNeverReplaysAnUnknownWrite() {

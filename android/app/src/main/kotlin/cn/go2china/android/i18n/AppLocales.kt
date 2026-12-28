@@ -24,14 +24,21 @@ enum class G2CLocale(
     /** Legacy LIO-message.4 wire accepts the 7 App languages; German falls back to `en` on legacy wire only. */
     fun toLegacyWireLocale(): String = if (isLegacyWireSupported) code else "en"
 
+    /** Legacy bilingual HK endpoints (`en`/`zh` only): ZH -> "zh", all other 7 locales -> "en". */
+    fun toLegacyBilingualWire(): String = if (this == ZH) "zh" else "en"
+
     companion object {
         val ALL_CODES: List<String> = entries.map { it.code }
         val LEGACY_WIRE_CODES: Set<String> = entries.filter { it.isLegacyWireSupported }.map { it.code }.toSet()
 
-        fun normalize(raw: String?): G2CLocale {
-            val base = raw?.trim()?.lowercase()?.split('-', '_')?.firstOrNull().orEmpty()
-            return entries.firstOrNull { it.code == base } ?: EN
+        fun parseSupportedOrNull(raw: String?): G2CLocale? {
+            val trimmed = raw?.trim().orEmpty()
+            if (trimmed.isEmpty()) return null
+            val base = trimmed.lowercase().split('-', '_').firstOrNull().orEmpty()
+            return entries.firstOrNull { it.code == base }
         }
+
+        fun normalize(raw: String?): G2CLocale = parseSupportedOrNull(raw) ?: EN
     }
 }
 
@@ -187,6 +194,54 @@ object G2CCopy {
         es = "Esta tarjeta en vivo ha caducado. Actualiza para ver la información vigente.",
         ru = "Эта карточка устарела. Обновите данные для получения актуальной информации.",
         de = "Diese Live-Karte ist abgelaufen. Aktualisieren Sie für aktuelle Daten.",
+    )
+
+    fun expiredTripDiffNotice(l: G2CLocale): String = pick(
+        l,
+        en = "This trip change proposal has expired. Ask Lio again to refresh the plan diff.",
+        zh = "该行程修改建议已过期，请重新向 Lio 获取最新改动方案。",
+        ja = "この旅程変更案は期限切れです。Lio に最新の変更案を再取得してください。",
+        ko = "이 일정 변경 제안은 만료되었습니다. Lio에게 최신 변경안을 다시 요청해 주세요.",
+        fr = "Cette proposition de modification d'itinéraire a expiré. Demandez à Lio une version à jour.",
+        es = "Esta propuesta de cambio de viaje ha caducado. Pide a Lio una versión actualizada.",
+        ru = "Это предложение изменений маршрута устарело. Запросите у Lio обновлённый вариант.",
+        de = "Dieser Reiseänderungs-Vorschlag ist abgelaufen. Bitten Sie Lio um eine Aktualisierung.",
+    )
+
+    fun expiredOfficialLinkNotice(l: G2CLocale): String = pick(
+        l,
+        en = "This official channel link has expired. Refresh to view the latest zero-commission official guide.",
+        zh = "该官方独家渠道链接已过期，请刷新获取最新零返佣官方预约指引。",
+        ja = "この公式窓口リンクは期限切れです。更新して手数料なしの最新公式案内を確認してください。",
+        ko = "이 공식 전용 채널 링크가 만료되었습니다. 새로고침하여 수수료 없는 최신 공식 안내를 확인하세요.",
+        fr = "Ce lien de canal officiel a expiré. Actualisez pour consulter le guide officiel sans commission.",
+        es = "Este enlace del canal oficial ha caducado. Actualiza para ver la guía oficial sin comisión.",
+        ru = "Ссылка официального канала устарела. Обновите страницу для актуального официального руководства без комиссии.",
+        de = "Dieser Link zum offiziellen Kanal ist abgelaufen. Aktualisieren Sie für den provisionsfreien offiziellen Hinweis.",
+    )
+
+    fun expiredSourceLinkNotice(l: G2CLocale): String = pick(
+        l,
+        en = "This verified source link has expired. Refresh to view the current reference.",
+        zh = "该核验来源链接已过期，请刷新获取最新参考信息。",
+        ja = "この確認済みソースリンクは期限切れです。更新して最新情報を確認してください。",
+        ko = "이 확인된 출처 링크가 만료되었습니다. 새로고침해 최신 정보를 확인하세요.",
+        fr = "Ce lien source vérifié a expiré. Actualisez pour voir la référence actuelle.",
+        es = "Este enlace verificado ha caducado. Actualiza para consultar la referencia actual.",
+        ru = "Проверенная ссылка устарела. Обновите данные для актуального источника.",
+        de = "Dieser geprüfte Quellenlink ist abgelaufen. Aktualisieren Sie für aktuelle Angaben.",
+    )
+
+    fun hotelPrivateLeakWarning(l: G2CLocale): String = pick(
+        l,
+        en = "Remove personal details (room number, phone, booking code, passport, or notes) before saving a driver card.",
+        zh = "检测到房号、电话、订单号、护照或隐私备注，请先移除个人隐私信息后再保存出示卡。",
+        ja = "部屋番号・電話番号・予約番号・パスポート等の個人情報を削除してから保存してください。",
+        ko = "객실 번호, 전화번호, 예약 번호, 여권 등 개인정보를 제거한 뒤 저장해 주세요.",
+        fr = "Supprimez les données personnelles (chambre, téléphone, réservation, passeport) avant d'enregistrer.",
+        es = "Elimina datos personales (habitación, teléfono, reserva, pasaporte) antes de guardar.",
+        ru = "Удалите личные данные (номер комнаты, телефон, код брони, паспорт) перед сохранением.",
+        de = "Bitte entfernen Sie persönliche Daten (Zimmernummer, Telefon, Buchungscode, Pass) vor dem Speichern.",
     )
 
     fun officialChannelBadge(l: G2CLocale): String = pick(

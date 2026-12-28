@@ -69,12 +69,13 @@ internal class LioSend private constructor(
     companion object {
         // Single default chat: intentionally omit both conversation selectors.
         fun create(messageId: String, text: String, language: String, version: Int = 4): LioSend {
-            require(version in 1..4 && language in setOf("en", "zh"))
+            require(version in 1..4 && language.isNotBlank())
+            val wireLanguage = cn.go2china.android.i18n.G2CLocale.normalize(language).toLegacyBilingualWire()
             val raw = JsonObject().apply {
                 addProperty("version", "LIO-message.$version")
                 addProperty("message_id", mid(messageId))
                 addProperty("text", bounded(text, 12000))
-                addProperty("locale", language)
+                addProperty("locale", wireLanguage)
             }.toString().toByteArray()
             require(raw.size <= 16384)
             return LioSend(messageId, raw, version)

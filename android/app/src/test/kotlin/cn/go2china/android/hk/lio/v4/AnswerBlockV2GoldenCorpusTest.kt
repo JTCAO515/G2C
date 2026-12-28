@@ -159,6 +159,73 @@ class AnswerBlockV2GoldenCorpusTest {
     }
 
     @Test
+    fun expiredVerifiedLinkAndTripDiffDegradeCleanlyPreservingOfficialSemantics() {
+        val now = Instant.parse("2026-12-27T15:00:00Z")
+        val palaceTarget = AnswerBlockV2Identity.officialVenueTargetRef("beijing.palace-museum")
+        val batchJson = """
+            {
+              "schema":"AnswerBlock.v2",
+              "batch_id":"00000000-0000-0000-0000-000000000001",
+              "view_ref":"00000000-0000-0000-0000-000000000002",
+              "revision":1,"risk":"R3","release":"verified_batch",
+              "blocks":[
+                {
+                  "kind":"trip_diff_card",
+                  "block_id":"00000000-0000-0000-0000-000000000014",
+                  "proposal_ref":"00000000-0000-0000-0000-000000000220",
+                  "expires_at":"2026-12-27T13:00:00Z",
+                  "change_count":2,
+                  "action":"review_diff",
+                  "journey_ref":"00000000-0000-0000-0000-000000000221",
+                  "read_set_ref":"00000000-0000-0000-0000-000000000222",
+                  "diff_version":"journey-diff.2"
+                },
+                {
+                  "kind":"verified_link_card",
+                  "block_id":"00000000-0000-0000-0000-000000000017",
+                  "evidence_ref":"00000000-0000-0000-0000-000000000250",
+                  "target_ref":"$palaceTarget",
+                  "scope":"official_only",
+                  "label":"The Palace Museum Official Tickets",
+                  "expires_at":"2026-12-27T13:30:00Z",
+                  "action":"review_source",
+                  "policy_ref":"00000000-0000-0000-0000-000000000252"
+                },
+                {
+                  "kind":"verified_link_card",
+                  "block_id":"00000000-0000-0000-0000-000000000019",
+                  "evidence_ref":"00000000-0000-0000-0000-000000000253",
+                  "target_ref":"00000000-0000-0000-0000-000000000254",
+                  "scope":"source",
+                  "label":"Beijing Metro Notice",
+                  "expires_at":"2026-12-27T13:45:00Z",
+                  "action":"review_source",
+                  "policy_ref":"00000000-0000-0000-0000-000000000255"
+                }
+              ],
+              "projection_id":"00000000-0000-0000-0000-000000000500",
+              "authority_ref":"00000000-0000-0000-0000-000000000501"
+            }
+        """.trimIndent().toByteArray(Charsets.UTF_8)
+
+        // Strict decode MUST still reject expired trip_diff_card / verified_link_card with EXPIRED_BLOCK.
+        val strictErr = assertThrows(AnswerBlockV2ValidationException::class.java) {
+            AnswerBlockV2Validator.decodeAndValidate(batchJson, now = now)
+        }
+        assertEquals(AnswerBlockV2ErrorCode.EXPIRED_BLOCK, strictErr.code)
+
+        // Runtime degradation converts all 3 expired cards into localized prose and preserves official-only zero-commission badge.
+        for (locale in G2CLocale.entries) {
+            val degraded = AnswerBlockV2Validator.decodeAndValidateDegradingExpired(batchJson, now = now, locale = locale)
+            assertEquals(3, degraded.blocks.size)
+            assertTrue(degraded.blocks.all { it is AnswerBlockV2Block.Prose })
+            val officialProse = (degraded.blocks[1] as AnswerBlockV2Block.Prose).plainText
+            assertTrue(officialProse.contains("The Palace Museum Official Tickets"))
+            assertTrue(officialProse.contains(cn.go2china.android.i18n.G2CCopy.officialChannelBadge(locale)))
+        }
+    }
+
+    @Test
     fun all10OfficialExclusiveVenuesForbidCommerceAndRankingIgnoresCommission() {
         val alignment = JsonParser.parseString(
             readContractBytes("android-mvp-golden-alignment.v1.json").decodeToString(),

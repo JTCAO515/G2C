@@ -57,6 +57,15 @@ class EsimAndEuiccGuardTest {
         // 7-day trip needs 7 + 1 = 8 days buffer -> recommends live-15d!
         assertEquals("live-15d", EsimStoreLogic.recommendedPlanId(7, EsimCoverage.MAINLAND, plans, now))
         assertEquals("live-7d", EsimStoreLogic.recommendedPlanId(5, EsimCoverage.MAINLAND, plans, now))
+
+        // P2: formattedPriceUsd always formats decimal point with Locale.US regardless of device default locale.
+        val previous = java.util.Locale.getDefault()
+        try {
+            java.util.Locale.setDefault(java.util.Locale.GERMANY)
+            assertEquals("USD 12.90", active.first().formattedPriceUsd)
+        } finally {
+            java.util.Locale.setDefault(previous)
+        }
     }
 
     @Test

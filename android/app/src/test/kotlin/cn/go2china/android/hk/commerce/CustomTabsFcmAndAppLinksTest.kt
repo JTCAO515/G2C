@@ -38,29 +38,107 @@ class CustomTabsFcmAndAppLinksTest {
         assertTrue(attributed.url.contains("aid=g2c-aid-99"))
         assertTrue(attributed.url.contains("sub_id="))
 
-        // Rejects raw PII in session bucket.
+        // Rejects raw PII & non-opaque strings in session bucket.
         assertThrows(IllegalArgumentException::class.java) {
             CustomTabsL1Router.anonymousSubId("alice@example.com", "klook", "secret")
         }
+        assertThrows(IllegalArgumentException::class.java) {
+            CustomTabsL1Router.anonymousSubId("EA1234567", "klook", "secret")
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            CustomTabsL1Router.anonymousSubId("13800138000", "klook", "secret")
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            CustomTabsL1Router.anonymousSubId("has spaces", "klook", "secret")
+        }
+        assertEquals(
+            L1LinkResolution.Blocked("invalid_session_bucket"),
+            CustomTabsL1Router.resolve(
+                partnerId = "klook",
+                destinationUrl = "https://www.klook.com/activity/123/",
+                opaqueSessionBucket = "EA1234567",
+                config = enabledConfig,
+            ),
+        )
 
-        // Unsafe / non-HTTPS / unallowlisted hosts strictly blocked!
+        // Fail-closed & active stripping: pre-existing affiliate params stripped case-insensitively regardless of flag!
+        val strippedWhenOff = CustomTabsL1Router.resolve(
+            partnerId = "klook",
+            destinationUrl = "https://www.klook.com/activity/123/?AID=evil&Sub_Id=leaked&Allianceid=bad&SID=old&city=beijing",
+        ) as L1LinkResolution.OpenCustomTab
+        assertFalse(strippedWhenOff.affiliateActive)
+        assertEquals("https://www.klook.com/activity/123/?city=beijing", strippedWhenOff.url)
+
+        val strippedWhenOn = CustomTabsL1Router.resolve(
+            partnerId = "klook",
+            destinationUrl = "https://www.klook.com/activity/123/?AID=evil&SUB_ID=leaked&city=beijing",
+            opaqueSessionBucket = "bucket-2026w52-anon",
+            config = enabledConfig,
+        ) as L1LinkResolution.OpenCustomTab
+        assertTrue(strippedWhenOn.affiliateActive)
+        assertFalse(strippedWhenOn.url.contains("evil"))
+        assertFalse(strippedWhenOn.url.contains("leaked"))
+        assertTrue(strippedWhenOn.url.contains("city=beijing"))
+        assertTrue(strippedWhenOn.url.contains("aid=g2c-aid-99"))
+
+        // Unsafe / non-HTTPS / non-443 port / unallowlisted hosts / excessive encoding strictly blocked!
         assertTrue(CustomTabsL1Router.resolve("klook", "http://www.klook.com/") is L1LinkResolution.Blocked)
+        assertTrue(CustomTabsL1Router.resolve("klook", "https://www.klook.com:8443/activity/123") is L1LinkResolution.Blocked)
         assertTrue(CustomTabsL1Router.resolve("klook", "https://evil.example.com/") is L1LinkResolution.Blocked)
         assertTrue(CustomTabsL1Router.resolve("klook", "https://user:pass@www.klook.com/") is L1LinkResolution.Blocked)
         assertTrue(CustomTabsL1Router.resolve("unknown_partner", "https://www.klook.com/") is L1LinkResolution.Blocked)
+        assertTrue(
+            CustomTabsL1Router.resolve(
+                "klook",
+                "https://www.klook.com/activity/%2525252525252525252520test",
+            ) is L1LinkResolution.Blocked,
+        )
+        assertTrue(CustomTabsL1Router.resolve("klook", "https://www.klook.com:443/activity/123") is L1LinkResolution.OpenCustomTab)
 
-        // All 10 official-exclusive attractions MUST return officialOnly=true, affiliateActive=false even when enabled!
+        // All 10 official-exclusive attractions MUST return officialOnly=true, affiliateActive=false via venueId OR placeRef!
         assertEquals(10, CustomTabsL1Router.OFFICIAL_EXCLUSIVE_VENUES.size)
         for (rule in CustomTabsL1Router.OFFICIAL_EXCLUSIVE_VENUES) {
-            val res = CustomTabsL1Router.resolve(
+            val resById = CustomTabsL1Router.resolve(
                 partnerId = "klook",
-                destinationUrl = "https://www.klook.com/activity/forbidden/",
+                destinationUrl = "https://www.klook.com/activity/999/",
                 venueId = rule.venueId,
                 config = enabledConfig,
             ) as L1LinkResolution.OpenCustomTab
-            assertTrue("Expected officialOnly=true for ${rule.venueId}", res.officialOnly)
-            assertFalse("Expected affiliateActive=false for ${rule.venueId}", res.affiliateActive)
-            assertEquals(rule.officialUrl, res.url)
+            assertTrue("Expected officialOnly=true for ${rule.venueId}", resById.officialOnly)
+            assertFalse("Expected affiliateActive=false for ${rule.venueId}", resById.affiliateActive)
+            assertEquals(rule.officialUrl, resById.url)
+
+            val resByPlaceRef = CustomTabsL1Router.resolve(
+                partnerId = "klook",
+                destinationUrl = "https://www.klook.com/activity/999/",
+                targetRef = cn.go2china.android.hk.lio.v4.AnswerBlockV2Identity.placeRef(rule.placeId),
+                config = enabledConfig,
+            ) as L1LinkResolution.OpenCustomTab
+            assertTrue("Expected officialOnly=true via placeRef for ${rule.placeId}", resByPlaceRef.officialOnly)
+            assertFalse(resByPlaceRef.affiliateActive)
+            assertEquals(rule.officialUrl, resByPlaceRef.url)
+        }
+
+        // R11 URL-inspection parity: destinationUrl containing official host, double-encoded aliases, or curly quotes MUST redirect to official channel!
+        val urlBypassAttempts = listOf(
+            "https://www.klook.com/activity/palace_museum-tickets/" to "https://ticket.dpm.org.cn/",
+            "https://www.klook.com/activity/forbiddencity-tour/" to "https://ticket.dpm.org.cn/",
+            "https://www.klook.com/activity/palacemuseum/" to "https://ticket.dpm.org.cn/",
+            "https://www.klook.com/search?q=%25E6%2595%2585%25E5%25AE%25AB" to "https://ticket.dpm.org.cn/",
+            "https://www.klook.com/redirect?url=https%3A%2F%2Fticket.dpm.org.cn%2F" to "https://ticket.dpm.org.cn/",
+            "https://www.klook.com/activity/tian%E2%80%99anmen-rostrum/" to "https://www.tiananmenchenglou.com/",
+            "https://www.klook.com/activity/chairman-mao-mausoleum/" to "https://cpc.people.com.cn/GB/143527/143528/index.html",
+            "https://www.klook.com/activity/%E7%A2%91%E6%9E%97/" to "https://www.beilin-museum.com/",
+        )
+        for ((attemptUrl, expectedOfficialUrl) in urlBypassAttempts) {
+            val res = CustomTabsL1Router.resolve(
+                partnerId = "klook",
+                destinationUrl = attemptUrl,
+                config = enabledConfig,
+            ) as L1LinkResolution.OpenCustomTab
+            assertTrue("Expected officialOnly=true for URL bypass $attemptUrl", res.officialOnly)
+            assertFalse("Expected affiliateActive=false for URL bypass $attemptUrl", res.affiliateActive)
+            assertEquals("Expected official URL for $attemptUrl", expectedOfficialUrl, res.url)
         }
     }
 
@@ -103,6 +181,70 @@ class CustomTabsFcmAndAppLinksTest {
         )
         assertEquals(PushDispatchDecision.Dropped("account_scope_mismatch"), crossAccount)
 
+        // Account-scoped topics MUST carry scope_sha256 and match activeScopeDigest!
+        for (scopedTopic in listOf("trip_reminder", "payment_receipt", "journey_update", "silent_sync")) {
+            val missingScope = G2CPushMessageRouter.route(
+                data = mapOf(
+                    "message_id" to "msg-missing-$scopedTopic",
+                    "topic" to scopedTopic,
+                    "title" to "Reminder",
+                    "body" to "Check your schedule",
+                ),
+                activeScopeDigest = scopeDigest,
+                now = now,
+            )
+            assertEquals(
+                "Topic $scopedTopic must require scope_sha256",
+                PushDispatchDecision.Dropped("missing_scope_digest"),
+                missingScope,
+            )
+            val nullActiveScope = G2CPushMessageRouter.route(
+                data = mapOf(
+                    "message_id" to "msg-nullactive-$scopedTopic",
+                    "topic" to scopedTopic,
+                    "title" to "Reminder",
+                    "body" to "Check your schedule",
+                    "scope_sha256" to scopeDigest,
+                ),
+                activeScopeDigest = null,
+                now = now,
+            )
+            assertEquals(
+                "Topic $scopedTopic must reject null activeScopeDigest",
+                PushDispatchDecision.Dropped("account_scope_mismatch"),
+                nullActiveScope,
+            )
+        }
+
+        // Timezone offset (+08:00) parsing in expires_at works cleanly (10:00Z == 18:00+08:00).
+        val validOffset = G2CPushMessageRouter.route(
+            data = mapOf(
+                "message_id" to "msg-offset-ok",
+                "topic" to "trip_reminder",
+                "title" to "Departure soon",
+                "body" to "Head to Beijing South Station.",
+                "scope_sha256" to scopeDigest,
+                "expires_at" to "2026-12-28T20:00:00+08:00",
+            ),
+            activeScopeDigest = scopeDigest,
+            now = now,
+        )
+        assertTrue(validOffset is PushDispatchDecision.ShowNotification)
+
+        val expiredOffset = G2CPushMessageRouter.route(
+            data = mapOf(
+                "message_id" to "msg-offset-exp",
+                "topic" to "trip_reminder",
+                "title" to "Old alert",
+                "body" to "Head to station.",
+                "scope_sha256" to scopeDigest,
+                "expires_at" to "2026-12-28T17:00:00+08:00",
+            ),
+            activeScopeDigest = scopeDigest,
+            now = now,
+        )
+        assertEquals(PushDispatchDecision.Dropped("expired"), expiredOffset)
+
         // PII in push notification body is strictly dropped!
         val piiLeak = G2CPushMessageRouter.route(
             data = mapOf(
@@ -110,6 +252,7 @@ class CustomTabsFcmAndAppLinksTest {
                 "topic" to "trip_reminder",
                 "title" to "Hotel check-in",
                 "body" to "Room 1208 passport EA1234567 confirmed",
+                "scope_sha256" to scopeDigest,
             ),
             activeScopeDigest = scopeDigest,
             now = now,
@@ -123,6 +266,7 @@ class CustomTabsFcmAndAppLinksTest {
                 "topic" to "trip_reminder",
                 "title" to "Old alert",
                 "body" to "Already passed",
+                "scope_sha256" to scopeDigest,
                 "expires_at" to "2026-12-28T09:00:00Z",
             ),
             activeScopeDigest = scopeDigest,
@@ -130,9 +274,9 @@ class CustomTabsFcmAndAppLinksTest {
         )
         assertEquals(PushDispatchDecision.Dropped("expired"), expired)
 
-        // Silent sync routes without notification banner.
+        // Silent sync routes without notification banner when scope matches.
         val silent = G2CPushMessageRouter.route(
-            data = mapOf("message_id" to "msg-5", "topic" to "silent_sync"),
+            data = mapOf("message_id" to "msg-5", "topic" to "silent_sync", "scope_sha256" to scopeDigest),
             activeScopeDigest = scopeDigest,
             now = now,
         )
@@ -144,6 +288,9 @@ class CustomTabsFcmAndAppLinksTest {
         assertFalse(cn.go2china.android.BuildConfig.G2C_COMMERCE_ESIM_ENABLED)
         assertFalse(cn.go2china.android.BuildConfig.G2C_COMMERCE_L1_AFFILIATE_ENABLED)
         assertTrue(cn.go2china.android.BuildConfig.G2C_API_HOST.endsWith(".go2china.space"))
+        if (!cn.go2china.android.BuildConfig.DEBUG) {
+            assertEquals("api.go2china.space", cn.go2china.android.BuildConfig.G2C_API_HOST)
+        }
     }
 
     @Test
@@ -172,5 +319,18 @@ class CustomTabsFcmAndAppLinksTest {
             AppLinkDestination.WalletHandoff("esim", "ord_1001"),
             AppLinkRouter.parse("https://go2china.space/wallet/esim/ord_1001"),
         )
+        assertEquals(
+            AppLinkDestination.ChinaReadyStart,
+            AppLinkRouter.parse("https://go2china.space:443/start"),
+        )
+
+        // P1-3 hardening: non-443 port, unallowlisted query params, and URL-encoded PII rejected!
+        assertNull(AppLinkRouter.parse("https://go2china.space:8443/start"))
+        assertNull(AppLinkRouter.parse("https://go2china.space/t/beijing-5d?foo=bar"))
+        assertNull(AppLinkRouter.parse("https://go2china.space/plan?city=CN_110000&utm_source=evil"))
+        assertNull(AppLinkRouter.parse("https://go2china.space/plan?city=EA1234567"))
+        assertNull(AppLinkRouter.parse("https://go2china.space/t/Room%201208"))
+        assertNull(AppLinkRouter.parse("https://go2china.space/t/13800138000"))
+        assertNull(AppLinkRouter.parse("https://go2china.space/start?%65mail=alice%40example.com"))
     }
 }
