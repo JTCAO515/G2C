@@ -360,6 +360,174 @@ class BusinessExpensePackTests(unittest.TestCase):
         self.assertEqual(receipt_zero.json_payload['tax_amount_formatted'], 'USD 0.00')
         self.assertIn('Taxes & Fees:         USD 0.00', receipt_zero.plain_text)
 
+    def test_p0_3_zero_decimal_jpy_and_usd_orders_keep_exact_amounts_without_100x_shrinkage(self):
+        jpy_order = CommerceOrder(
+            order_id='co_' + 'b' * 32,
+            user_id='acct_jpy_user',
+            subject='sub_jpy',
+            client_request_id='req_jpy_001',
+            mode='L2',
+            supplier_id='esim_supplier',
+            supplier_order_id=None,
+            product_type='esim',
+            trip_id=None,
+            legal_entity='HK',
+            mor_entity='G2C_HK',
+            gross_amount_minor=10000,  # JPY 10,000 (zero-decimal currency!)
+            currency='JPY',
+            payment_status=PaymentStatus.PAID,
+            fulfillment_status=OrderStatus.CONFIRMED,
+            refund_status=RefundStatus.NONE,
+            disclosure_snapshot={'actual_seller': 'G2C_HK', 'taxes_and_fees_minor': 0},
+            entitlement_payload={'city': 'Shanghai'},
+            created_at=NOW,
+            updated_at=NOW,
+            erased_at=None,
+        )
+        jpy_pack = generate_business_expense_pack(
+            [],
+            orders=[jpy_order],
+            expected_account_id='acct_jpy_user',
+            target_currency='JPY',
+            default_fx_rate_cny_to_target=Decimal('20.0'),
+            now=NOW,
+        )
+        self.assertEqual(jpy_pack.total_target_amount_formatted, 'JPY 10000')
+        self.assertEqual(jpy_pack.total_cny_minor, 50000)  # 10000 JPY / 20 = 500.00 CNY = 50000 fen
+        self.assertIn(',10000,JPY,1,10000,JPY,', jpy_pack.concur_csv)
+        self.assertIn(',10000,JPY,', jpy_pack.expensify_csv)
+
+        # Exact USD 19.90 order preserves exact cents without round-trip FX drift.
+        usd_order = self._sample_order(
+            order_id='co_' + 'c' * 32,
+            disclosure_snapshot={'actual_seller': 'G2C_US_NM', 'taxes_and_fees_minor': 100},
+        )
+        usd_pack = generate_business_expense_pack(
+            [],
+            orders=[usd_order],
+            expected_account_id='acct_b110_3_test',
+            target_currency='USD',
+            default_fx_rate_cny_to_target=Decimal('0.1389'),
+            now=NOW,
+        )
+        self.assertEqual(usd_pack.total_target_amount_formatted, 'USD 19.90')
+        self.assertIn(',19.90,USD,1,19.90,USD,', usd_pack.concur_csv)
+        self.assertIn(',19.90,USD,', usd_pack.expensify_csv)
+
+        # Non-finite FX rate MUST raise ExpenseReceiptError (never crash).
+        for bad_rate in (Decimal('NaN'), Decimal('Infinity'), Decimal('-1')):
+            with self.assertRaises(ExpenseReceiptError):
+                generate_business_expense_pack(
+                    [],
+                    orders=[usd_order],
+                    target_currency='USD',
+                    default_fx_rate_cny_to_target=bad_rate,
+                    now=NOW,
+                )
+
+    def test_p0_4_csv_formula_injection_blocks_whitespace_control_and_zero_width_bypasses(self):
+        adversarial_vectors = [
+            '  =CMD|"/c calc"!A0',
+            '\r=1+1',
+            '\n+SUM(1,2)',
+            '\t@HYPERLINK("http://evil")',
+            '\u200b=2+2',
+            '\ufeff-100',
+            '\u3000+1+1',
+        ]
+        entries = [
+            WalletExpenseEntry(
+                entry_date='2026-12-26',
+                payment_channel='alipay',
+                merchant_zh='测试商户',
+                merchant_en=f'Merchant {idx}',
+                category='dining',
+                amount_cny_minor=5000,
+                fx_rate_cny_to_target=Decimal('0.14'),
+                target_currency='USD',
+                memo=vec,
+            )
+            for idx, vec in enumerate(adversarial_vectors)
+        ]
+        pack = generate_business_expense_pack(entries, target_currency='USD', now=NOW)
+        # Every single adversarial memo cell must start with leading single quote `'`.
+        import csv as _csv
+        import io as _io
+        rows = list(_csv.DictReader(_io.StringIO(pack.concur_csv)))
+        self.assertEqual(len(rows), len(adversarial_vectors))
+        for row in rows:
+            self.assertTrue(
+                row['Comment'].startswith("'"),
+                f"Expected formula-neutralized leading apostrophe, got: {row['Comment']!r}",
+            )
+
+    def test_p1_2_and_p2_3_enforces_account_isolation_confirmed_only_and_valid_calendar_dates(self):
+        # PAID != CONFIRMED: PAID or BOOKING orders MUST be rejected from business expense pack.
+        for non_confirmed_status in (OrderStatus.PAID, OrderStatus.BOOKING):
+            order = self._sample_order(
+                payment_status=PaymentStatus.PAID,
+                fulfillment_status=non_confirmed_status,
+                refund_status=RefundStatus.NONE,
+            )
+            with self.assertRaises(ExpenseReceiptError):
+                generate_business_expense_pack([], orders=[order], target_currency='USD', now=NOW)
+
+        # Non-zero refunded_amount_minor in disclosure_snapshot MUST be rejected.
+        partial_ref = self._sample_order(
+            disclosure_snapshot={'actual_seller': 'G2C_US_NM', 'refunded_amount_minor': 500},
+        )
+        with self.assertRaises(ExpenseReceiptError):
+            generate_business_expense_pack([], orders=[partial_ref], target_currency='USD', now=NOW)
+
+        # Cross-account orders MUST be rejected.
+        order_a = self._sample_order(order_id='co_' + '1' * 32)
+        order_b = CommerceOrder(
+            order_id='co_' + '2' * 32,
+            user_id='acct_other_user',
+            subject='sub_other',
+            client_request_id='req_other',
+            mode='L2',
+            supplier_id='esim_supplier',
+            supplier_order_id=None,
+            product_type='esim',
+            trip_id=None,
+            legal_entity='US_NM',
+            mor_entity='G2C_US_NM',
+            gross_amount_minor=1990,
+            currency='USD',
+            payment_status=PaymentStatus.PAID,
+            fulfillment_status=OrderStatus.CONFIRMED,
+            refund_status=RefundStatus.NONE,
+            disclosure_snapshot={},
+            entitlement_payload={},
+            created_at=NOW,
+            updated_at=NOW,
+            erased_at=None,
+        )
+        with self.assertRaises(ExpenseReceiptError):
+            generate_business_expense_pack([], orders=[order_a, order_b], target_currency='USD', now=NOW)
+        with self.assertRaises(ExpenseReceiptError):
+            generate_business_expense_pack(
+                [],
+                orders=[order_a],
+                expected_account_id='acct_other_user',
+                target_currency='USD',
+                now=NOW,
+            )
+
+        # P2-3: Impossible calendar dates must be rejected.
+        for bad_date in ('2026-02-30', '2026-13-01', '2026-00-10'):
+            with self.assertRaises(ExpenseReceiptError):
+                WalletExpenseEntry(
+                    entry_date=bad_date,
+                    payment_channel='alipay',
+                    merchant_zh='测试',
+                    merchant_en='Test Merchant',
+                    category='dining',
+                    amount_cny_minor=5000,
+                    fx_rate_cny_to_target=Decimal('0.14'),
+                )
+
 
 class CommerceB1103HttpApiTests(unittest.TestCase):
     def _make_client(self, env: dict[str, str]) -> TestClient:
@@ -438,6 +606,27 @@ class CommerceB1103HttpApiTests(unittest.TestCase):
         r_pii = open_client.post('/v1/commerce/receipts/expense-pack/export', json=bad_payload)
         self.assertEqual(r_pii.status_code, 400)
         self.assertNotIn('G12345678', r_pii.text)
+
+        # P1-2: Malformed Decimal fx_rate_cny_to_target MUST return HTTP 400 (never HTTP 500 InvalidOperation).
+        bad_fx = dict(payload)
+        bad_fx['entries'] = [dict(payload['entries'][0], fx_rate_cny_to_target='not-a-decimal')]
+        r_fx = open_client.post('/v1/commerce/receipts/expense-pack/export', json=bad_fx)
+        self.assertEqual(r_fx.status_code, 400)
+        self.assertEqual(r_fx.json()['detail'], 'invalid_expense_pack_request')
+
+        # P2-2: detail_en on TRANSIT_240H_SAME_ORIGIN_BLOCKED stays strictly English even when locale='ja'.
+        r_ja = open_client.post(
+            '/v1/commerce/readiness/derive',
+            json={'trip_days': 5, 'origin_region': 'JP', 'next_region': 'Japan', 'locale': 'ja'},
+        )
+        self.assertEqual(r_ja.status_code, 200)
+        alerts = r_ja.json()['survival_alerts']
+        blocked = [a for a in alerts if a['code'] == 'TRANSIT_240H_SAME_ORIGIN_BLOCKED']
+        self.assertEqual(len(blocked), 1)
+        self.assertIn('Boarding denial risk', blocked[0]['detail_en'])
+        self.assertIn('round trip, NOT transit', blocked[0]['detail_en'])
+        self.assertNotIn('搭乗拒否', blocked[0]['detail_en'])
+        self.assertIn('同地往返', blocked[0]['detail_zh'])
 
 
 if __name__ == '__main__':

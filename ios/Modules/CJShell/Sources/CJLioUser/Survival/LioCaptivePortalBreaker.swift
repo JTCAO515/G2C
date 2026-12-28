@@ -43,6 +43,13 @@ public enum LioConnectivityProbeOutcome: Equatable, Sendable {
     case transportFailure
 }
 
+/// Result of a bounded 1.8s captive-portal probe, distinguishing cancellation from timeout/failure.
+public enum LioBoundedProbeResult: Equatable, Sendable {
+    case outcome(LioConnectivityProbeOutcome)
+    case timedOut1800ms
+    case cancelled
+}
+
 /// Deterministic 1.8-second Fake-Online / Captive Portal Circuit Breaker state machine (Build 110 / B110-3).
 ///
 /// China airport and hotel Wi-Fi networks frequently report `NWPath.Status.satisfied` while silently
@@ -144,57 +151,74 @@ public struct LioCaptivePortalBreaker: Equatable, Sendable {
     }
 
     /// Executes an async probe bounded strictly by `timeoutSeconds` (1.8s).
-    /// Inject `sleep` in tests for instant deterministic verification without waiting real wall-clock seconds.
+    /// Cancellation returns `.cancelled` and NEVER trips the circuit breaker or advances exponential backoff.
     public static func runBoundedProbe(
         timeoutSeconds: TimeInterval = LioCaptivePortalBreaker.timeoutSeconds,
         probe: @escaping @Sendable () async -> LioConnectivityProbeOutcome,
         sleep: @escaping @Sendable (TimeInterval) async throws -> Void = { seconds in
             try await Task.sleep(nanoseconds: UInt64(max(0, seconds) * 1_000_000_000))
         }
-    ) async -> Result<LioConnectivityProbeOutcome, LioCaptiveFailureReason> {
-        await withTaskGroup(of: Result<LioConnectivityProbeOutcome, LioCaptiveFailureReason>.self) { group in
+    ) async -> LioBoundedProbeResult {
+        if Task.isCancelled {
+            return .cancelled
+        }
+        return await withTaskGroup(of: LioBoundedProbeResult.self) { group in
             group.addTask {
-                .success(await probe())
+                let outcome = await probe()
+                if Task.isCancelled { return .cancelled }
+                return .outcome(outcome)
             }
             group.addTask {
                 do {
                     try await sleep(timeoutSeconds)
-                    return .failure(.timeout1800ms)
+                    if Task.isCancelled { return .cancelled }
+                    return .timedOut1800ms
+                } catch is CancellationError {
+                    return .cancelled
                 } catch {
-                    return .failure(.transportError)
+                    return .outcome(.transportFailure)
                 }
             }
-            let first = await group.next() ?? .failure(.timeout1800ms)
+            var first = await group.next() ?? .cancelled
             group.cancelAll()
+            if Task.isCancelled {
+                first = .cancelled
+            }
             return first
         }
     }
 
     /// Evaluates a live URLResponse + optional body bytes into a deterministic probe outcome.
+    /// Status-code errors (3xx redirect, 4xx/5xx) are classified BEFORE latency timeout checks,
+    /// and body sniffing uses lossy UTF-8 decoding so GBK/GB2312 & JS redirect portals are caught reliably.
     public static func classifyHTTPResponse(
         statusCode: Int,
         contentType: String?,
         body: Data?,
         latencySeconds: TimeInterval
     ) -> LioConnectivityProbeOutcome {
-        if latencySeconds > timeoutSeconds {
-            return .healthy(statusCode: statusCode, latencySeconds: latencySeconds)
-        }
         if (300...399).contains(statusCode) {
             return .redirect(statusCode: statusCode, location: nil)
         }
-        if statusCode == 200 || statusCode == 204 {
-            if let ct = contentType?.lowercased(), ct.contains("text/html") {
-                return .captiveHTMLBody
-            }
-            if let body, !body.isEmpty,
-               let snippet = String(data: body.prefix(256), encoding: .utf8)?.lowercased(),
-               snippet.contains("<html") || snippet.contains("<!doctype html") {
-                return .captiveHTMLBody
-            }
-            return .healthy(statusCode: statusCode, latencySeconds: latencySeconds)
+        guard statusCode == 200 || statusCode == 204 else {
+            return .unexpectedHTTPStatus(statusCode)
         }
-        return .unexpectedHTTPStatus(statusCode)
+        if let ct = contentType?.lowercased(),
+           ct.contains("text/html") || ct.contains("application/xhtml") {
+            return .captiveHTMLBody
+        }
+        if let body, !body.isEmpty {
+            // Lossy decoding preserves ASCII HTML/JS tags even in GBK/GB2312/ISO-8859-1 portals.
+            let snippet = String(decoding: body.prefix(1024), as: UTF8.self).lowercased()
+            let captiveMarkers = [
+                "<html", "<!doctype", "<script", "<meta", "<body", "<title",
+                "window.location", "location.href", "location.replace",
+            ]
+            if captiveMarkers.contains(where: { snippet.contains($0) }) {
+                return .captiveHTMLBody
+            }
+        }
+        return .healthy(statusCode: statusCode, latencySeconds: latencySeconds)
     }
 }
 

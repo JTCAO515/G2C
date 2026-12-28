@@ -634,7 +634,7 @@ def derive_trip_readiness_kit(
             'severity': 'critical',
             'title_en': '240h transit route alert: round trip not eligible',
             'title_zh': '240 小时过境拦截提醒：同地往返不符过境条件',
-            'detail_en': transit_check['headline'],
+            'detail_en': validate_transit_240h_route(origin_region, next_region, locale='en')['headline'],
             'detail_zh': validate_transit_240h_route(origin_region, next_region, locale='zh')['headline'],
         })
 

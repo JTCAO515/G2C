@@ -42,11 +42,13 @@ public struct LioShareAttribution: Equatable, Hashable, Sendable {
     static func sanitizeCitySlug(_ raw: String?) -> String? {
         guard let raw else { return nil }
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        // Strict ASCII letters & hyphens only (no digits, preventing room/phone/passport leaks).
         guard (2...24).contains(trimmed.count),
               trimmed.unicodeScalars.allSatisfy({
-                  $0.isASCII && (($0.value >= 0x61 && $0.value <= 0x7A) || ($0.value >= 0x30 && $0.value <= 0x39) || $0 == "-")
+                  $0.isASCII && (($0.value >= 0x61 && $0.value <= 0x7A) || $0 == "-")
               }),
               !LioTripPublicShowCardSanitizer.containsPrivateLeak(trimmed),
+              !LioLiveActivityPrivacyGuard.containsForbiddenPII(trimmed),
               !LioWalletPIIGuard.containsForbiddenPII(in: trimmed, forbidRoomNumber: true) else {
             return nil
         }

@@ -69,16 +69,19 @@ public enum LioPowerBank3CEvaluator {
         pattern: #"(?:(?<![A-Z0-9])(?:CCC|3C)(?![A-Z0-9])|中国强制性产品认证)"#,
         options: [.caseInsensitive]
     )
+    /// Word-bounded multi-digit Wh matcher supporting thousand commas (`1,050Wh`, `1050Wh`, `99.9 Wh`, `37瓦时`).
     private static let whRegex = try! NSRegularExpression(
-        pattern: #"([0-9]{1,3}(?:\.[0-9]{1,2})?)\s*(?:WH|W·H|瓦时)"#,
+        pattern: #"(?<![0-9.,])([0-9]{1,6}(?:,[0-9]{3})*(?:\.[0-9]{1,2})?)\s*(?:WH|W·H|瓦时)"#,
         options: [.caseInsensitive]
     )
+    /// Word-bounded mAh matcher supporting thousand commas (`50,500mAh`, `10000mAh`, `200000mAh`).
     private static let mahRegex = try! NSRegularExpression(
-        pattern: #"([0-9]{3,6})\s*MAH"#,
+        pattern: #"(?<![0-9.,])([0-9]{1,7}(?:,[0-9]{3})*)\s*MAH"#,
         options: [.caseInsensitive]
     )
+    /// Word-bounded voltage matcher supporting 2-digit voltages (`3.7V`, `3.85V`, `12V`, `14.8V`, `24V`).
     private static let voltageRegex = try! NSRegularExpression(
-        pattern: #"([0-9](?:\.[0-9]{1,2})?)\s*V(?:DC|⎓)?"#,
+        pattern: #"(?<![0-9.,])([0-9]{1,2}(?:\.[0-9]{1,2})?)\s*V(?:DC|⎓)?(?![A-Z])"#,
         options: [.caseInsensitive]
     )
     private static let foreignMarkPatterns: [(name: String, regex: NSRegularExpression)] = {
@@ -98,52 +101,54 @@ public enum LioPowerBank3CEvaluator {
             entry.regex.firstMatch(in: joined, options: [], range: range) != nil ? entry.name : nil
         }
 
-        // Capacity Wh resolution: explicit manual Wh -> OCR Wh -> (mAh * V) / 1000.
-        var computedWh: Double? = nil
+        // Capacity Wh resolution: keep unrounded `rawWh` for strict safety threshold comparison
+        // (so 100.004Wh / 160.004Wh never rounds down across safety limits), and round only for display.
+        var rawWh: Double? = nil
         var usedDefaultVoltage = false
 
         if let manualWh = input.manualCapacityWh, manualWh.isFinite, manualWh > 0 {
-            computedWh = (manualWh * 100).rounded() / 100
-        } else if let ocrWh = extractFirstDouble(regex: whRegex, in: joined), ocrWh > 0 {
-            computedWh = (ocrWh * 100).rounded() / 100
+            rawWh = manualWh
+        } else if let ocrWh = extractMaxDouble(regex: whRegex, in: joined), ocrWh > 0 {
+            rawWh = ocrWh
         } else {
-            let mAh = input.manualCapacityMAh ?? extractFirstInt(regex: mahRegex, in: joined)
+            let mAh = input.manualCapacityMAh ?? extractMaxInt(regex: mahRegex, in: joined)
             if let mAh, mAh > 0 {
-                let explicitV = input.manualVoltageV ?? extractCellVoltage(in: joined)
+                let explicitV = input.manualVoltageV ?? extractBatteryVoltage(in: joined)
                 let voltage: Double
-                if let explicitV, explicitV >= 3.0, explicitV <= 24.0 {
+                if let explicitV, explicitV.isFinite, explicitV >= 3.0, explicitV <= 48.0 {
                     voltage = explicitV
                 } else {
                     voltage = defaultCellVoltageV
                     usedDefaultVoltage = true
                 }
-                computedWh = ((Double(mAh) * voltage / 1000.0) * 100).rounded() / 100
+                rawWh = (Double(mAh) * voltage) / 1000.0
             }
         }
+        let displayWh = rawWh.map { ($0 * 100.0).rounded() / 100.0 }
 
         // Deterministic priority order: recalled -> faded -> >160Wh -> missing 3C -> capacity bucket.
         if input.isRecalledModel {
-            return makeResult(.highRiskConfiscation(.recalledBatch), has3C: has3C, foreignMarks: foreignMarks, wh: computedWh, usedDefaultV: usedDefaultVoltage)
+            return makeResult(.highRiskConfiscation(.recalledBatch), has3C: has3C, foreignMarks: foreignMarks, rawWh: rawWh, displayWh: displayWh, usedDefaultV: usedDefaultVoltage)
         }
         if input.isFadedOrDamaged {
-            return makeResult(.highRiskConfiscation(.fadedOrIllegibleLabel), has3C: has3C, foreignMarks: foreignMarks, wh: computedWh, usedDefaultV: usedDefaultVoltage)
+            return makeResult(.highRiskConfiscation(.fadedOrIllegibleLabel), has3C: has3C, foreignMarks: foreignMarks, rawWh: rawWh, displayWh: displayWh, usedDefaultV: usedDefaultVoltage)
         }
-        if let wh = computedWh, wh > airlineApprovalMaxWh {
-            return makeResult(.highRiskConfiscation(.exceeds160WhLimit), has3C: has3C, foreignMarks: foreignMarks, wh: wh, usedDefaultV: usedDefaultVoltage)
+        if let wh = rawWh, wh > airlineApprovalMaxWh {
+            return makeResult(.highRiskConfiscation(.exceeds160WhLimit), has3C: has3C, foreignMarks: foreignMarks, rawWh: rawWh, displayWh: displayWh, usedDefaultV: usedDefaultVoltage)
         }
         if !has3C {
-            if input.manualHasClear3CMark == false || !foreignMarks.isEmpty || computedWh != nil {
-                return makeResult(.highRiskConfiscation(.missing3CMark), has3C: false, foreignMarks: foreignMarks, wh: computedWh, usedDefaultV: usedDefaultVoltage)
+            if input.manualHasClear3CMark == false || !foreignMarks.isEmpty || rawWh != nil {
+                return makeResult(.highRiskConfiscation(.missing3CMark), has3C: false, foreignMarks: foreignMarks, rawWh: rawWh, displayWh: displayWh, usedDefaultV: usedDefaultVoltage)
             }
-            return makeResult(.uncertain, has3C: false, foreignMarks: foreignMarks, wh: nil, usedDefaultV: usedDefaultVoltage)
+            return makeResult(.uncertain, has3C: false, foreignMarks: foreignMarks, rawWh: nil, displayWh: nil, usedDefaultV: usedDefaultVoltage)
         }
-        guard let wh = computedWh else {
-            return makeResult(.uncertain, has3C: true, foreignMarks: foreignMarks, wh: nil, usedDefaultV: usedDefaultVoltage)
+        guard let wh = rawWh else {
+            return makeResult(.uncertain, has3C: true, foreignMarks: foreignMarks, rawWh: nil, displayWh: nil, usedDefaultV: usedDefaultVoltage)
         }
         if wh <= freeCarryOnMaxWh {
-            return makeResult(.pass, has3C: true, foreignMarks: foreignMarks, wh: wh, usedDefaultV: usedDefaultVoltage)
+            return makeResult(.pass, has3C: true, foreignMarks: foreignMarks, rawWh: rawWh, displayWh: displayWh, usedDefaultV: usedDefaultVoltage)
         }
-        return makeResult(.airlineApprovalRequired, has3C: true, foreignMarks: foreignMarks, wh: wh, usedDefaultV: usedDefaultVoltage)
+        return makeResult(.airlineApprovalRequired, has3C: true, foreignMarks: foreignMarks, rawWh: rawWh, displayWh: displayWh, usedDefaultV: usedDefaultVoltage)
     }
 
     /// Compliant Chinese store ShowCard for buying a 3C-certified power bank in China.
@@ -179,49 +184,67 @@ public enum LioPowerBank3CEvaluator {
         _ verdict: LioPowerBank3CVerdict,
         has3C: Bool,
         foreignMarks: [String],
-        wh: Double?,
+        rawWh: Double?,
+        displayWh: Double?,
         usedDefaultV: Bool
     ) -> LioPowerBank3CEvaluation {
         let isHighRisk: Bool
         if case .highRiskConfiscation = verdict { isHighRisk = true } else { isHighRisk = false }
+        // HSR alternative note ONLY applies when the sole aviation block is missing 3C and capacity is known <= 100Wh
+        // (never for faded/illegible labels, recalled batches, unknown capacity, or >100Wh packs).
+        let eligibleForHSRNote: Bool
+        if case .highRiskConfiscation(.missing3CMark) = verdict, let rawWh, rawWh <= freeCarryOnMaxWh {
+            eligibleForHSRNote = true
+        } else {
+            eligibleForHSRNote = false
+        }
         return LioPowerBank3CEvaluation(
             verdict: verdict,
             has3CMark: has3C,
             detectedForeignMarks: foreignMarks,
-            computedWh: wh,
+            computedWh: displayWh,
             usedDefault37Voltage: usedDefaultV,
             recommendsSFExpressShipping: isHighRisk,
             recommendsBuyCompliantInChina: isHighRisk,
-            showsHSRAlternativeNote: isHighRisk && (wh ?? 0) <= freeCarryOnMaxWh
+            showsHSRAlternativeNote: eligibleForHSRNote
         )
     }
 
-    private static func extractFirstDouble(regex: NSRegularExpression, in text: String) -> Double? {
+    private static func extractMaxDouble(regex: NSRegularExpression, in text: String) -> Double? {
         let range = NSRange(text.startIndex..<text.endIndex, in: text)
-        guard let match = regex.firstMatch(in: text, options: [], range: range),
-              let r = Range(match.range(at: 1), in: text) else { return nil }
-        return Double(text[r])
-    }
-
-    private static func extractFirstInt(regex: NSRegularExpression, in text: String) -> Int? {
-        let range = NSRange(text.startIndex..<text.endIndex, in: text)
-        guard let match = regex.firstMatch(in: text, options: [], range: range),
-              let r = Range(match.range(at: 1), in: text) else { return nil }
-        return Int(text[r])
-    }
-
-    private static func extractCellVoltage(in text: String) -> Double? {
-        let range = NSRange(text.startIndex..<text.endIndex, in: text)
-        let matches = voltageRegex.matches(in: text, options: [], range: range)
-        let values = matches.compactMap { match -> Double? in
+        let values = regex.matches(in: text, options: [], range: range).compactMap { match -> Double? in
             guard let r = Range(match.range(at: 1), in: text) else { return nil }
-            return Double(text[r])
+            let cleaned = String(text[r]).replacingOccurrences(of: ",", with: "")
+            guard let parsed = Double(cleaned), parsed.isFinite, parsed > 0 else { return nil }
+            return parsed
         }
-        // Prefer nominal lithium cell voltage (3.6V–3.9V) over USB output voltage (5V/9V/12V).
+        return values.max()
+    }
+
+    private static func extractMaxInt(regex: NSRegularExpression, in text: String) -> Int? {
+        let range = NSRange(text.startIndex..<text.endIndex, in: text)
+        let values = regex.matches(in: text, options: [], range: range).compactMap { match -> Int? in
+            guard let r = Range(match.range(at: 1), in: text) else { return nil }
+            let cleaned = String(text[r]).replacingOccurrences(of: ",", with: "")
+            guard let parsed = Int(cleaned), parsed > 0 else { return nil }
+            return parsed
+        }
+        return values.max()
+    }
+
+    private static func extractBatteryVoltage(in text: String) -> Double? {
+        let range = NSRange(text.startIndex..<text.endIndex, in: text)
+        let values = voltageRegex.matches(in: text, options: [], range: range).compactMap { match -> Double? in
+            guard let r = Range(match.range(at: 1), in: text) else { return nil }
+            guard let parsed = Double(text[r]), parsed.isFinite else { return nil }
+            return parsed
+        }
+        // Prefer nominal lithium cell voltage (3.5V–4.0V) when explicitly printed alongside USB output ports;
+        // otherwise select the highest valid battery voltage (e.g. 12V / 14.8V / 24V) so high-voltage packs never under-report Wh.
         if let nominal = values.first(where: { $0 >= 3.5 && $0 <= 4.0 }) {
             return nominal
         }
-        return values.first(where: { $0 >= 3.0 && $0 <= 24.0 })
+        return values.filter { $0 >= 3.0 && $0 <= 48.0 }.max()
     }
 }
 
@@ -491,7 +514,8 @@ struct LioPowerBank3CScannerView: View {
     @State private var ocrText: String
     @State private var capacityWhText = ""
     @State private var capacityMAhText = ""
-    @State private var voltageText = "3.7"
+    /// Empty by default so OCR high-voltage battery labels (e.g. 12V/14.8V) are NEVER silently overridden by 3.7V.
+    @State private var voltageText = ""
     @State private var markSelection: MarkSelection = .autoDetect
     @State private var isFaded = false
     @State private var isRecalled = false
@@ -519,12 +543,17 @@ struct LioPowerBank3CScannerView: View {
             .split(whereSeparator: \.isNewline)
             .map { String($0).trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
+        let manualVoltage: Double? = {
+            let trimmed = voltageText.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmed.isEmpty else { return nil }
+            return Double(trimmed.replacingOccurrences(of: ",", with: "."))
+        }()
         return LioPowerBank3CEvaluator.evaluate(
             LioPowerBank3CInput(
                 rawOCRLines: lines,
                 manualCapacityWh: Double(capacityWhText.replacingOccurrences(of: ",", with: ".")),
-                manualCapacityMAh: Int(capacityMAhText),
-                manualVoltageV: Double(voltageText.replacingOccurrences(of: ",", with: ".")),
+                manualCapacityMAh: Int(capacityMAhText.replacingOccurrences(of: ",", with: "")),
+                manualVoltageV: manualVoltage,
                 manualHasClear3CMark: manual3C,
                 isFadedOrDamaged: isFaded,
                 isRecalledModel: isRecalled
@@ -621,10 +650,10 @@ struct LioPowerBank3CScannerView: View {
                     .keyboardType(.numberPad)
                     .textFieldStyle(.roundedBorder)
                     .accessibilityIdentifier("lio.3c.mah")
-                TextField("V (3.7)", text: $voltageText)
+                TextField("V (auto)", text: $voltageText)
                     .keyboardType(.decimalPad)
                     .textFieldStyle(.roundedBorder)
-                    .frame(maxWidth: 72)
+                    .frame(maxWidth: 78)
                     .accessibilityIdentifier("lio.3c.voltage")
             }
 

@@ -31,6 +31,46 @@ public enum LioExpenseExportError: Error, Equatable, Sendable {
     case emptyEntries
     case forbiddenPIIDetected
     case invalidAmount
+    case unsupportedCurrencyConversion
+}
+
+/// ISO-4217 currency precision helper honoring zero-decimal currencies (`JPY`, `KRW`, `VND`).
+public enum LioExpenseCurrencyFormat {
+    public static let zeroDecimalCurrencies: Set<String> = ["JPY", "KRW", "VND"]
+
+    public static func normalizedCode(_ raw: String) -> String {
+        let code = raw.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        return code.isEmpty ? "CNY" : code
+    }
+
+    public static func isZeroDecimal(_ currency: String) -> Bool {
+        zeroDecimalCurrencies.contains(normalizedCode(currency))
+    }
+
+    public static func majorAmount(minor: Int, currency: String) -> Double {
+        isZeroDecimal(currency) ? Double(minor) : Double(minor) / 100.0
+    }
+
+    public static func minorUnits(major: Double, currency: String) -> Int? {
+        guard major.isFinite, major > 0, major <= 1_000_000 else { return nil }
+        if isZeroDecimal(currency) {
+            return Int(major.rounded())
+        }
+        return Int((major * 100.0).rounded())
+    }
+
+    public static func formatNumeric(major: Double, currency: String) -> String {
+        if isZeroDecimal(currency) {
+            return String(format: "%.0f", major.rounded())
+        }
+        return String(format: "%.2f", major)
+    }
+
+    public static func formatMinor(_ minor: Int, currency: String) -> String {
+        let code = normalizedCode(currency)
+        let major = majorAmount(minor: minor, currency: code)
+        return "\(code) \(formatNumeric(major: major, currency: code))"
+    }
 }
 
 /// Payment rail captured on a China travel receipt for corporate expense export.
@@ -72,7 +112,7 @@ public enum LioExpenseCategory: String, CaseIterable, Identifiable, Codable, Sen
     public var id: String { rawValue }
 }
 
-/// One receipt entry sanitized for corporate expense reporting (zero PII allowed).
+/// One receipt entry sanitized for corporate expense reporting (zero PII allowed, ISO-4217 multi-currency aware).
 public struct LioExpenseLineItem: Identifiable, Equatable, Codable, Sendable {
     public let id: String
     public let dateISO: String
@@ -80,9 +120,40 @@ public struct LioExpenseLineItem: Identifiable, Equatable, Codable, Sendable {
     public let merchantEN: String
     public let category: LioExpenseCategory
     public let paymentRail: LioExpensePaymentRail
-    public let amountCNYFen: Int
+    /// Source currency code (ISO-4217, e.g. "CNY", "USD", "JPY").
+    public let currency: String
+    /// Exact integer minor units in `currency` (fen for CNY, cents for USD, whole yen for JPY).
+    public let amountMinor: Int
     public let memo: String
 
+    /// Backward-compatible CNY fen accessor (0 for non-CNY entries to prevent currency pollution).
+    public var amountCNYFen: Int {
+        currency == "CNY" ? amountMinor : 0
+    }
+
+    public init(
+        id: String = UUID().uuidString,
+        dateISO: String,
+        merchantZH: String,
+        merchantEN: String,
+        category: LioExpenseCategory,
+        paymentRail: LioExpensePaymentRail,
+        currency: String = "CNY",
+        amountMinor: Int,
+        memo: String = ""
+    ) {
+        self.id = id
+        self.dateISO = dateISO
+        self.merchantZH = merchantZH
+        self.merchantEN = merchantEN
+        self.category = category
+        self.paymentRail = paymentRail
+        self.currency = LioExpenseCurrencyFormat.normalizedCode(currency)
+        self.amountMinor = amountMinor
+        self.memo = memo
+    }
+
+    /// Convenience initializer for CNY entries in fen.
     public init(
         id: String = UUID().uuidString,
         dateISO: String,
@@ -93,35 +164,42 @@ public struct LioExpenseLineItem: Identifiable, Equatable, Codable, Sendable {
         amountCNYFen: Int,
         memo: String = ""
     ) {
-        self.id = id
-        self.dateISO = dateISO
-        self.merchantZH = merchantZH
-        self.merchantEN = merchantEN
-        self.category = category
-        self.paymentRail = paymentRail
-        self.amountCNYFen = amountCNYFen
-        self.memo = memo
+        self.init(
+            id: id,
+            dateISO: dateISO,
+            merchantZH: merchantZH,
+            merchantEN: merchantEN,
+            category: category,
+            paymentRail: paymentRail,
+            currency: "CNY",
+            amountMinor: amountCNYFen,
+            memo: memo
+        )
     }
 
-    /// 3% foreign-card fee automatically calculated for Alipay/WeChat single transactions > ¥200.
+    /// 3% foreign-card fee automatically calculated strictly for CNY Alipay/WeChat single transactions > ¥200.
     public var foreignCardFeeCNYFen: Int {
-        guard paymentRail.usesForeignCard3PctThreshold,
-              amountCNYFen > LioForeignCardFeeCalculator.feeFreeThresholdFen else {
+        guard currency == "CNY",
+              paymentRail.usesForeignCard3PctThreshold,
+              amountMinor > LioForeignCardFeeCalculator.feeFreeThresholdFen else {
             return 0
         }
-        return (amountCNYFen * LioForeignCardFeeCalculator.feeRateBasisPoints + 5_000) / 10_000
+        return (amountMinor * LioForeignCardFeeCalculator.feeRateBasisPoints + 5_000) / 10_000
+    }
+
+    public var totalWithFeeMinor: Int {
+        amountMinor + (currency == "CNY" ? foreignCardFeeCNYFen : 0)
     }
 
     public var totalWithFeeCNYFen: Int {
-        amountCNYFen + foreignCardFeeCNYFen
+        currency == "CNY" ? totalWithFeeMinor : 0
     }
 
     /// Validates strictly that zero passport, card PAN, CVV, room number, or medical PII exists in any field.
     public func validateZeroPII() throws {
-        guard amountCNYFen > 0 else { throw LioExpenseExportError.invalidAmount }
+        guard amountMinor > 0 else { throw LioExpenseExportError.invalidAmount }
         for field in [dateISO, merchantZH, merchantEN, memo] where !field.isEmpty {
-            if LioWalletPIIGuard.containsForbiddenPII(in: field, forbidRoomNumber: true)
-                || LioLiveActivityPrivacyGuard.containsForbiddenPII(field) {
+            if LioStrictPIIScanner.containsForbiddenPII(field) {
                 throw LioExpenseExportError.forbiddenPIIDetected
             }
         }
@@ -139,6 +217,7 @@ public struct LioBusinessExpensePackOutput: Equatable, Sendable {
     public let itemCount: Int
     public let totalGrossCNYFen: Int
     public let totalForeignCardFeeCNYFen: Int
+    public let totalTargetFormatted: String
     public let concurCSV: String
     public let expensifyCSV: String
     public let summaryTextEN: String
@@ -149,18 +228,29 @@ public struct LioBusinessExpensePackOutput: Equatable, Sendable {
 public enum LioBusinessExpensePackGenerator {
     private static let formulaLeadingChars: Set<Character> = ["=", "+", "-", "@", "\t", "\r"]
 
-    /// Neutralizes OWASP spreadsheet CSV formula injection (`=`, `+`, `-`, `@`, `\t`, `\r`) and quotes RFC 4180 cells.
+    /// Neutralizes OWASP spreadsheet CSV formula injection (`=`, `+`, `-`, `@`, `\t`, `\r`, `\n`),
+    /// stripping Unicode format/zero-width scalars first and checking both raw leading controls
+    /// and the first non-whitespace character across ALL Unicode whitespace (e.g. U+3000, spaces).
     public static func sanitizeCSVCell(_ raw: String) -> String {
-        let strippedControls = String(raw.unicodeScalars.filter {
-            $0 == " " || !CharacterSet.controlCharacters.contains($0)
+        let strippedFormat = String(raw.unicodeScalars.filter { scalar in
+            let cat = scalar.properties.generalCategory
+            return cat != .format && !scalar.properties.isDefaultIgnorableCodePoint
         })
-        let trimmedLead = strippedControls.drop(while: { $0 == " " })
-        let neutralized: String
-        if let first = trimmedLead.first, formulaLeadingChars.contains(first) {
-            neutralized = "'" + strippedControls
-        } else {
-            neutralized = strippedControls
+        let startsWithControlOrFormula: Bool = {
+            guard let first = strippedFormat.first else { return false }
+            return formulaLeadingChars.contains(first) || first == "\n"
+        }()
+        let flattenedScalars: [Unicode.Scalar] = strippedFormat.unicodeScalars.compactMap { scalar -> Unicode.Scalar? in
+            switch scalar.value {
+            case 0x0009, 0x000A, 0x000D: return " "
+            default:
+                return CharacterSet.controlCharacters.contains(scalar) ? nil : scalar
+            }
         }
+        let flattened = String(String.UnicodeScalarView(flattenedScalars))
+        let firstNonWhitespace = flattened.drop(while: { $0.isWhitespace }).first
+        let startsWithFormulaAfterWS = firstNonWhitespace.map { formulaLeadingChars.contains($0) } ?? false
+        let neutralized = (startsWithControlOrFormula || startsWithFormulaAfterWS) ? ("'" + flattened) : flattened
         let escaped = neutralized.replacingOccurrences(of: "\"", with: "\"\"")
         if escaped.contains(",") || escaped.contains("\"") || escaped.contains("\n") || escaped.contains("\r") {
             return "\"\(escaped)\""
@@ -182,26 +272,26 @@ public enum LioBusinessExpensePackGenerator {
         guard !entries.isEmpty else {
             throw LioExpenseExportError.emptyEntries
         }
-        if LioWalletPIIGuard.containsForbiddenPII(in: tripLabel, forbidRoomNumber: true)
-            || LioLiveActivityPrivacyGuard.containsForbiddenPII(tripLabel) {
+        if LioStrictPIIScanner.containsForbiddenPII(tripLabel) {
             throw LioExpenseExportError.forbiddenPIIDetected
         }
         for entry in entries {
             try entry.validateZeroPII()
         }
 
-        let currency = targetCurrency.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        let currency = LioExpenseCurrencyFormat.normalizedCode(targetCurrency)
         let safeRate = (fxRateCNYToTarget.isFinite && fxRateCNYToTarget > 0) ? fxRateCNYToTarget : 0.138
 
         var concurRows: [String] = [
-            "Transaction Date,Expense Type,Vendor (EN),Vendor (ZH),Payment Type,Amount (CNY),Foreign Card 3% Fee (CNY),Total (CNY),Estimated (\(currency)),FX Reference,Comment,Notice",
+            "Transaction Date,Expense Type,Vendor (EN),Vendor (ZH),Payment Type,Original Amount,Original Currency,Foreign Card 3% Fee (CNY),Estimated (\(currency)),FX Reference,Comment,Notice",
         ]
         var expensifyRows: [String] = [
-            "Timestamp,Merchant,Amount,MCC,Category,Tag,Comment,Reimbursable",
+            "Timestamp,Merchant,Amount,Currency,Category,Tag,Comment,Reimbursable",
         ]
 
-        var totalGrossFen = 0
-        var totalFeeFen = 0
+        var totalGrossCNYFen = 0
+        var totalFeeCNYFen = 0
+        var totalTargetMajor = 0.0
         var summaryLines: [String] = [
             "GO2CHINA IN-APP ORDER EXPENSE SUMMARY (\(LioExpenseExportPackFeature.sku))",
             LioExpenseExportPackFeature.nonTaxInvoiceDisclaimerEN,
@@ -213,16 +303,36 @@ public enum LioBusinessExpensePackGenerator {
         ]
 
         for entry in entries {
-            let grossFen = entry.amountCNYFen
+            let entryCurrency = entry.currency
+            let totalOrigMinor = entry.totalWithFeeMinor
             let feeFen = entry.foreignCardFeeCNYFen
-            let combinedFen = entry.totalWithFeeCNYFen
-            totalGrossFen += grossFen
-            totalFeeFen += feeFen
+            if entryCurrency == "CNY" {
+                totalGrossCNYFen += entry.amountMinor
+                totalFeeCNYFen += feeFen
+            }
 
-            let grossStr = String(format: "%.2f", Double(grossFen) / 100.0)
+            let origMajor = LioExpenseCurrencyFormat.majorAmount(minor: totalOrigMinor, currency: entryCurrency)
+            let origAmountStr = LioExpenseCurrencyFormat.formatNumeric(major: origMajor, currency: entryCurrency)
             let feeStr = String(format: "%.2f", Double(feeFen) / 100.0)
-            let totalStr = String(format: "%.2f", Double(combinedFen) / 100.0)
-            let convertedStr = String(format: "%.2f", (Double(combinedFen) / 100.0) * safeRate)
+
+            let targetMajor: Double
+            let fxRefStr: String
+            if entryCurrency == currency {
+                // Exact native currency preservation: zero FX round-trip drift and zero 100x shrinkage!
+                targetMajor = origMajor
+                fxRefStr = "1 \(currency)=1 \(currency)"
+            } else if entryCurrency == "CNY" {
+                targetMajor = origMajor * safeRate
+                fxRefStr = String(format: "1 CNY=%.4f %@", safeRate, currency)
+            } else {
+                throw LioExpenseExportError.unsupportedCurrencyConversion
+            }
+
+            let roundedTargetMajor = LioExpenseCurrencyFormat.isZeroDecimal(currency)
+                ? targetMajor.rounded()
+                : (targetMajor * 100.0).rounded() / 100.0
+            totalTargetMajor += roundedTargetMajor
+            let convertedStr = LioExpenseCurrencyFormat.formatNumeric(major: roundedTargetMajor, currency: currency)
             let merchantPair = entry.merchantZH.isEmpty ? entry.merchantEN : "\(entry.merchantEN) (\(entry.merchantZH))"
             let comment = [entry.memo, feeFen > 0 ? "Includes 3% foreign-card fee (>¥200)" : nil]
                 .compactMap { $0 }
@@ -235,11 +345,11 @@ public enum LioBusinessExpensePackGenerator {
                 entry.merchantEN,
                 entry.merchantZH,
                 entry.paymentRail.rawValue,
-                grossStr,
+                origAmountStr,
+                entryCurrency,
                 feeStr,
-                totalStr,
                 convertedStr,
-                String(format: "1 CNY=%.4f %@", safeRate, currency),
+                fxRefStr,
                 comment,
                 "Non-Tax-Invoice Summary",
             ].map(sanitizeCSVCell).joined(separator: ","))
@@ -247,27 +357,20 @@ public enum LioBusinessExpensePackGenerator {
             expensifyRows.append([
                 entry.dateISO,
                 merchantPair,
-                totalStr,
-                "CNY",
+                convertedStr,
+                currency,
                 entry.category.rawValue,
                 tripLabel,
                 "\(comment) [Non-Tax-Invoice Summary]".trimmingCharacters(in: .whitespaces),
                 "Yes",
             ].map(sanitizeCSVCell).joined(separator: ","))
 
-            summaryLines.append("\(entry.dateISO) | \(entry.category.rawValue) | \(merchantPair) | ¥\(totalStr) (~\(currency) \(convertedStr))")
+            summaryLines.append("\(entry.dateISO) | \(entry.category.rawValue) | \(merchantPair) | \(entryCurrency) \(origAmountStr) -> \(currency) \(convertedStr)")
         }
 
-        let totalCombinedFen = totalGrossFen + totalFeeFen
+        let totalTargetFormatted = "\(currency) \(LioExpenseCurrencyFormat.formatNumeric(major: totalTargetMajor, currency: currency))"
         summaryLines.append(String(repeating: "-", count: 64))
-        summaryLines.append(String(
-            format: "TOTAL (%d items): ¥%.2f (incl. ¥%.2f foreign-card 3%% fees) · Est. %@ %.2f",
-            entries.count,
-            Double(totalCombinedFen) / 100.0,
-            Double(totalFeeFen) / 100.0,
-            currency,
-            (Double(totalCombinedFen) / 100.0) * safeRate
-        ))
+        summaryLines.append("TOTAL (\(entries.count) items): \(totalTargetFormatted) (CNY 3% card fees: ¥\(String(format: "%.2f", Double(totalFeeCNYFen) / 100.0)))")
 
         let concurCSV = concurRows.joined(separator: "\n") + "\n"
         let expensifyCSV = expensifyRows.joined(separator: "\n") + "\n"
@@ -284,8 +387,9 @@ public enum LioBusinessExpensePackGenerator {
             fxRateCNYToTarget: safeRate,
             disclaimer: LioExpenseExportPackFeature.nonTaxInvoiceDisclaimerEN,
             itemCount: entries.count,
-            totalGrossCNYFen: totalGrossFen,
-            totalForeignCardFeeCNYFen: totalFeeFen,
+            totalGrossCNYFen: totalGrossCNYFen,
+            totalForeignCardFeeCNYFen: totalFeeCNYFen,
+            totalTargetFormatted: totalTargetFormatted,
             concurCSV: concurCSV,
             expensifyCSV: expensifyCSV,
             summaryTextEN: summaryText,
@@ -293,8 +397,8 @@ public enum LioBusinessExpensePackGenerator {
         )
     }
 
-    /// Maps strictly confirmed, paid, non-refunded in-app Travel Wallet `LioWalletReceiptRecord` orders into expense items.
-    /// Excludes unpaid, failed/void, pending, refunding, partially refunded, and refunded orders so they are never mislabeled Total Paid.
+    /// Maps strictly confirmed, paid, non-refunded in-app Travel Wallet `LioWalletReceiptRecord` orders into expense items,
+    /// preserving each receipt's exact ISO-4217 currency and minor units without mislabeling non-CNY amounts as CNY fen.
     static func lineItems(from receipts: [LioWalletReceiptRecord]) -> [LioExpenseLineItem] {
         let formatter = DateFormatter()
         formatter.calendar = Calendar(identifier: .gregorian)
@@ -312,7 +416,8 @@ public enum LioBusinessExpensePackGenerator {
                 merchantEN: receipt.title,
                 category: .misc,
                 paymentRail: .hotelOrAirDirect,
-                amountCNYFen: receipt.grossAmountMinor,
+                currency: receipt.currency,
+                amountMinor: receipt.grossAmountMinor,
                 memo: "Go2China Order \(receipt.orderID)"
             )
         }
@@ -560,7 +665,7 @@ struct LioExpenseExportPackView: View {
                         }
                         Spacer()
                         VStack(alignment: .trailing, spacing: 2) {
-                            Text(LioForeignCardFeeCalculator.formatCNY(fen: entry.amountCNYFen))
+                            Text(LioExpenseCurrencyFormat.formatMinor(entry.amountMinor, currency: entry.currency))
                                 .font(.footnote.weight(.semibold).monospacedDigit())
                             if entry.foreignCardFeeCNYFen > 0 {
                                 Text("+\(LioForeignCardFeeCalculator.formatCNY(fen: entry.foreignCardFeeCNYFen)) (3%)")
@@ -640,7 +745,8 @@ struct LioExpenseExportPackView: View {
     }
 
     private func addEntry() {
-        guard let amount = Double(amountCNYText.replacingOccurrences(of: ",", with: ".")), amount > 0 else {
+        guard let amount = Double(amountCNYText.replacingOccurrences(of: ",", with: ".")),
+              let minor = LioExpenseCurrencyFormat.minorUnits(major: amount, currency: "CNY") else {
             return
         }
         let formatter = DateFormatter()
@@ -653,7 +759,8 @@ struct LioExpenseExportPackView: View {
             merchantEN: merchantEN.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "China Merchant" : merchantEN.trimmingCharacters(in: .whitespacesAndNewlines),
             category: selectedCategory,
             paymentRail: selectedRail,
-            amountCNYFen: Int((amount * 100.0).rounded())
+            currency: "CNY",
+            amountMinor: minor
         )
         do {
             try item.validateZeroPII()

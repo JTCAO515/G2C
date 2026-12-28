@@ -114,20 +114,21 @@ enum LioChinaReadyT72Rules {
         LioArrivalCard.isOfficial(LioArrivalCard.officialURL) ? LioArrivalCard.officialURL : nil
     }
 
-    /// Sanitizes an optional hotel name & address so room numbers or passport strings can never be copied/leaked.
+    /// Sanitizes an optional hotel name & address so room numbers, passports, IDs, phones, emails,
+    /// fullwidth/zero-width obfuscations, or Chinese floor/room expressions can never be copied/leaked.
     /// Fails closed to `nil` if any non-empty input field contains forbidden PII or fails public sanitization.
     static func safeHotelAddressCopyString(nameZH: String?, addressZH: String?) -> String? {
         let rawName = nameZH?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         let rawAddr = addressZH?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         if !rawName.isEmpty {
-            guard LioTripPublicShowCardSanitizer.sanitizePublicText(rawName) != nil,
-                  !LioWalletPIIGuard.containsForbiddenPII(in: rawName, forbidRoomNumber: true) else {
+            guard !LioStrictPIIScanner.containsForbiddenPII(rawName),
+                  LioTripPublicShowCardSanitizer.sanitizePublicText(rawName) != nil else {
                 return nil
             }
         }
         if !rawAddr.isEmpty {
-            guard LioTripPublicShowCardSanitizer.sanitizePublicText(rawAddr) != nil,
-                  !LioWalletPIIGuard.containsForbiddenPII(in: rawAddr, forbidRoomNumber: true) else {
+            guard !LioStrictPIIScanner.containsForbiddenPII(rawAddr),
+                  LioTripPublicShowCardSanitizer.sanitizePublicText(rawAddr) != nil else {
                 return nil
             }
         }
@@ -136,7 +137,7 @@ enum LioChinaReadyT72Rules {
         let parts = [safeName, safeAddr].compactMap { $0 }.filter { !$0.isEmpty }
         guard !parts.isEmpty else { return nil }
         let joined = parts.joined(separator: " · ")
-        guard !LioWalletPIIGuard.containsForbiddenPII(in: joined, forbidRoomNumber: true) else {
+        guard !LioStrictPIIScanner.containsForbiddenPII(joined) else {
             return nil
         }
         return joined
@@ -463,6 +464,51 @@ enum LioChinaReadyT72Copy {
     static func copiedBadge(_ l: LioLanguage) -> String {
         LioShowCardI18n.text(l, en: "Copied", zh: "已复制", fr: "Copié", ja: "コピー済み", ru: "Скопировано", es: "Copiado", ko: "복사됨")
     }
+
+    static func mirrorSignInRequired(_ l: LioLanguage) -> String {
+        LioShowCardI18n.text(
+            l,
+            en: "Sign in to your account to seal an account-isolated encrypted offline mirror (guest mode never writes credentials to disk).",
+            zh: "请先登录账号后再封存端侧加密离线凭证镜像（访客态严禁向磁盘持久化凭证）。",
+            fr: "Connectez-vous pour créer une copie locale chiffrée isolée par compte (le mode invité n'écrit rien sur le disque).",
+            ja: "アカウント別の暗号化オフラインミラーを保存するにはサインインしてください（ゲスト状態では保存されません）。",
+            ru: "Войдите в аккаунт для создания зашифрованной локальной копии (в гостевом режиме запись на диск запрещена).",
+            es: "Inicia sesión para crear una copia cifrada aislada por cuenta (el modo invitado nunca guarda credenciales en disco).",
+            ko: "계정별로 격리된 암호화 오프라인 보관함을 저장하려면 로그인하세요(게스트 모드에서는 디스크에 저장하지 않습니다)."
+        )
+    }
+
+    static func mirrorErrorMessage(_ error: Error, _ l: LioLanguage) -> String {
+        if let vaultError = error as? LioEncryptedVaultError {
+            switch vaultError {
+            case .forbiddenPIIDetected:
+                return LioShowCardI18n.text(
+                    l,
+                    en: "Blocked: sensitive personal information (passport, phone, ID, email, or room number) was detected and cannot be stored in the offline mirror.",
+                    zh: "已拦截：检测到敏感个人信息（护照号、手机号、身份证、邮箱或房号），严禁写入离线镜像。",
+                    fr: "Bloqué : données sensibles détectées (passeport, téléphone, pièce d'identité, e-mail ou chambre).",
+                    ja: "ブロック：個人情報（パスポート・電話番号・ID・メール・部屋番号）が含まれるため保存できません。",
+                    ru: "Заблокировано: обнаружены персональные данные (паспорт, телефон, email или номер комнаты).",
+                    es: "Bloqueado: se detectaron datos sensibles (pasaporte, teléfono, ID, correo o habitación).",
+                    ko: "차단됨: 민감한 개인정보(여권, 전화번호, 신분증, 이메일, 객실 번호)가 감지되어 저장할 수 없습니다."
+                )
+            case .invalidAccountScope:
+                return mirrorSignInRequired(l)
+            case .backupExclusionFailed, .keychainStatus, .keyUnavailable, .oversizedPayload, .corruptOrTamperedCiphertext:
+                break
+            }
+        }
+        return LioShowCardI18n.text(
+            l,
+            en: "Could not seal encrypted offline mirror securely (Keychain or backup-exclusion protection unavailable). Nothing was written in plaintext.",
+            zh: "无法安全封存端侧加密镜像（Keychain 或防备份保护不可用），未写入任何明文数据。",
+            fr: "Impossible de sceller le coffre chiffré (Keychain ou exclusion de sauvegarde indisponible). Aucun texte en clair écrit.",
+            ja: "暗号化オフラインミラーを安全に保存できませんでした（Keychainまたはバックアップ除外設定エラー）。平文は書き込まれていません。",
+            ru: "Не удалось безопасно сохранить зашифрованную копию (ошибка Keychain или исключения из резервной копии). Открытый текст не записан.",
+            es: "No se pudo guardar la copia cifrada (error de Keychain o exclusión de respaldo). No se escribió texto plano.",
+            ko: "암호화 오프라인 보관함을 안전하게 저장할 수 없습니다(키체인 또는 백업 제외 보호 오류). 평문은 저장되지 않았습니다."
+        )
+    }
 }
 
 #if os(iOS)
@@ -481,9 +527,12 @@ struct LioChinaReadyT72SurvivalView: View {
     let language: LioLanguage
     var hotelNameZH: String? = nil
     var hotelAddressZH: String? = nil
-    var accountScope: String = "local-device"
+    /// Explicit signed-in account scope; if `nil`, derives from `@Environment(\.lioRoadbookDirectory)`.
+    /// When signed out (no account scope), sealing to disk stays strictly disabled (zero shared `"local-device"` slot).
+    var accountScope: String? = nil
 
     @Environment(\.lioTravelWalletSnapshot) private var walletSnapshot
+    @Environment(\.lioRoadbookDirectory) private var roadbookDirectory
     @Environment(\.openURL) private var openURL
 
     @State private var originRegion = "US"
@@ -510,12 +559,21 @@ struct LioChinaReadyT72SurvivalView: View {
         LioChinaReadyT72Rules.safeHotelAddressCopyString(nameZH: hotelNameZH, addressZH: hotelAddressZH)
     }
 
-    private var vault: LioEncryptedOfflineVault {
-        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-            ?? FileManager.default.temporaryDirectory
+    private var resolvedAccountScope: String? {
+        if let explicit = accountScope?.trimmingCharacters(in: .whitespacesAndNewlines), !explicit.isEmpty {
+            return explicit
+        }
+        if let dir = roadbookDirectory {
+            return "acct-dir:\(dir.standardizedFileURL.path)"
+        }
+        return nil
+    }
+
+    private var vault: LioEncryptedOfflineVault? {
+        guard let scope = resolvedAccountScope else { return nil }
         return LioEncryptedOfflineVault(
-            directory: dir.appendingPathComponent("G2COfflineVault", isDirectory: true),
-            accountScope: accountScope,
+            directory: LioEncryptedOfflineVault.defaultDirectory(),
+            accountScope: scope,
             keyStore: LioKeychainVaultKeyStore()
         )
     }
@@ -537,10 +595,12 @@ struct LioChinaReadyT72SurvivalView: View {
         .lioNavigationBarBackground()
         .navigationTitle(LioChinaReadyT72Copy.title(language))
         .navigationBarTitleDisplayMode(.inline)
-        .task {
+        .task(id: resolvedAccountScope) {
             translationStatus = await LioSystemTranslator.availability(from: .chinese, to: targetTranslationLanguage)
-            if let existing = try? await vault.load() {
+            if let vault, let existing = try? await vault.load() {
                 mirroredCount = existing.totalCredentialCount
+            } else {
+                mirroredCount = nil
             }
         }
         .modifier(LioOfflineLanguagePrepareModifier(
@@ -788,43 +848,56 @@ struct LioChinaReadyT72SurvivalView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            HStack(spacing: LioTheme.Spacing.xs) {
-                Button {
-                    Task {
-                        let mirror = LioOfflineCredentialMirror.fromWalletSnapshot(
-                            walletSnapshot,
-                            languagePackReady: translationStatus == .installed
-                        )
-                        do {
-                            try await vault.save(mirror)
-                            mirroredCount = mirror.totalCredentialCount
-                            mirrorErrorText = nil
-                        } catch {
-                            mirrorErrorText = LioCaptivePortalCopy.captiveTip(language)
-                        }
-                    }
-                } label: {
-                    Label(LioChinaReadyT72Copy.mirrorCredentialsCTA(language), systemImage: "lock.fill")
-                        .font(.caption.weight(.semibold))
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                }
-                .buttonStyle(LioPrimaryButtonStyle())
-                .accessibilityIdentifier("lio.t72.vault.seal")
-
-                if mirroredCount != nil {
-                    Button(role: .destructive) {
+            if let vault {
+                HStack(spacing: LioTheme.Spacing.xs) {
+                    Button {
                         Task {
-                            try? await vault.clear()
-                            mirroredCount = nil
+                            let mirror = LioOfflineCredentialMirror.fromWalletSnapshot(
+                                walletSnapshot,
+                                languagePackReady: translationStatus == .installed
+                            )
+                            do {
+                                try await vault.save(mirror)
+                                mirroredCount = mirror.totalCredentialCount
+                                mirrorErrorText = nil
+                            } catch {
+                                mirrorErrorText = LioChinaReadyT72Copy.mirrorErrorMessage(error, language)
+                            }
                         }
                     } label: {
-                        Text(LioChinaReadyT72Copy.clearMirrorCTA(language))
+                        Label(LioChinaReadyT72Copy.mirrorCredentialsCTA(language), systemImage: "lock.fill")
                             .font(.caption.weight(.semibold))
-                            .frame(minHeight: 44)
+                            .frame(maxWidth: .infinity, minHeight: 44)
                     }
-                    .buttonStyle(LioSecondaryButtonStyle())
-                    .accessibilityIdentifier("lio.t72.vault.clear")
+                    .buttonStyle(LioPrimaryButtonStyle())
+                    .accessibilityIdentifier("lio.t72.vault.seal")
+
+                    if mirroredCount != nil {
+                        Button(role: .destructive) {
+                            Task {
+                                do {
+                                    try await vault.clear()
+                                    mirroredCount = nil
+                                    mirrorErrorText = nil
+                                } catch {
+                                    mirrorErrorText = LioChinaReadyT72Copy.mirrorErrorMessage(error, language)
+                                }
+                            }
+                        } label: {
+                            Text(LioChinaReadyT72Copy.clearMirrorCTA(language))
+                                .font(.caption.weight(.semibold))
+                                .frame(minHeight: 44)
+                        }
+                        .buttonStyle(LioSecondaryButtonStyle())
+                        .accessibilityIdentifier("lio.t72.vault.clear")
+                    }
                 }
+            } else {
+                Text(LioChinaReadyT72Copy.mirrorSignInRequired(language))
+                    .font(.caption)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lio.t72.vault.sign-in-required")
             }
         }
         .padding(LioTheme.Spacing.md)

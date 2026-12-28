@@ -20,7 +20,7 @@ from collections import deque
 from contextlib import nullcontext
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 import logging
 import os
 import secrets
@@ -2462,7 +2462,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 now=services.clock(),
             )
             return pack.to_response_dict()
-        except (ExpenseReceiptError, SensitiveDataError, ValueError) as exc:
+        except (ExpenseReceiptError, SensitiveDataError, ValueError, InvalidOperation) as exc:
             logging.getLogger('cj_usage.audit').warning(
                 'EXPENSE_PACK_EXPORT_REJECTED reason=%s',
                 redact_expense_pack_error(str(exc)),

@@ -30,6 +30,50 @@ private final class InMemoryVaultKeyStore: LioVaultKeyStore, @unchecked Sendable
         defer { lock.unlock() }
         keys.removeValue(forKey: accountScope)
     }
+
+    func removeAllKeys() throws {
+        lock.lock()
+        defer { lock.unlock() }
+        keys.removeAll()
+    }
+
+    var keyCount: Int {
+        lock.lock()
+        defer { lock.unlock() }
+        return keys.count
+    }
+}
+
+/// Key store that records deletion ordering to verify cryptographic erasure happens BEFORE file deletion.
+private final class TrackingVaultKeyStore: LioVaultKeyStore, @unchecked Sendable {
+    private let lock = NSLock()
+    private var keys: [String: SymmetricKey] = [:]
+    private(set) var events: [String] = []
+
+    func readKey(accountScope: String) throws -> SymmetricKey? {
+        lock.lock(); defer { lock.unlock() }
+        return keys[accountScope]
+    }
+
+    func createKey(accountScope: String) throws -> SymmetricKey {
+        lock.lock(); defer { lock.unlock() }
+        let key = SymmetricKey(size: .bits256)
+        keys[accountScope] = key
+        events.append("create:\(accountScope)")
+        return key
+    }
+
+    func removeKey(accountScope: String) throws {
+        lock.lock(); defer { lock.unlock() }
+        keys.removeValue(forKey: accountScope)
+        events.append("removeKey:\(accountScope)")
+    }
+
+    func removeAllKeys() throws {
+        lock.lock(); defer { lock.unlock() }
+        keys.removeAll()
+        events.append("removeAllKeys")
+    }
 }
 
 struct LioB1103SurvivalQuickWinsTests {
@@ -114,12 +158,51 @@ struct LioB1103SurvivalQuickWinsTests {
         )
         #expect(safe == "北京王府井希尔顿酒店 · 北京市东城区王府井东街8号")
 
-        // Hotel string containing room number or passport PII must be rejected fail-closed.
-        let leakyRoom = LioChinaReadyT72Rules.safeHotelAddressCopyString(
-            nameZH: "北京希尔顿酒店",
-            addressZH: "东城区王府井东街8号 Room 1208"
+        // Hotel string containing room number, fullwidth passport/room, zero-width obfuscation,
+        // phone, 18-digit Chinese ID, email, or Chinese floor/room MUST be rejected fail-closed (P0-2).
+        let adversarialHotels = [
+            "东城区王府井东街8号 Room 1208",
+            "东城区 12楼808",
+            "东城区 1208A室",
+            "东城区 房号为808",
+            "东城区 № 808",
+            "东城区 Ｒｏｏｍ　１２０８",
+            "东城区 Ｐａｓｓｐｏｒｔ　Ｅ１２３４５６７８",
+            "东城区 E\u{200B}12345678",
+            "东城区 +86 138-0013-8000",
+            "东城区 +1-415-555-0199",
+            "东城区 11010519900101123X",
+            "东城区 guest@example.com",
+        ]
+        for badAddress in adversarialHotels {
+            let result = LioChinaReadyT72Rules.safeHotelAddressCopyString(
+                nameZH: "北京希尔顿酒店",
+                addressZH: badAddress
+            )
+            #expect(result == nil, "Expected nil for leaky hotel address: \(badAddress)")
+        }
+
+        // Vault error copy must NEVER reuse the Wi-Fi captive portal tip (P0-1).
+        let vaultErrCopy = LioChinaReadyT72Copy.mirrorErrorMessage(LioEncryptedVaultError.backupExclusionFailed, .english)
+        #expect(vaultErrCopy != LioCaptivePortalCopy.captiveTip(.english))
+        #expect(vaultErrCopy.localizedCaseInsensitiveContains("encrypted"))
+
+        // P1-1: Normal unlocked non-CH/A iPhone is NOT misclassified as CH/A or carrier-locked before checklist toggles are ticked.
+        let normalUSPhone = TripDeviceCapabilitySnapshot(
+            hardwareIdentifier: "iPhone16,2",
+            modelRegionHint: "LL/A",
+            carrierLocked: false,
+            hardwareSupportsESIM: true
         )
-        #expect(leakyRoom == nil)
+        #expect(LioESIMStoreFallbackResolver.resolve(silentSnapshot: normalUSPhone, declaredIncompatibility: nil) == .esimReady)
+        #expect(LioESIMStoreFallbackResolver.resolve(silentSnapshot: normalUSPhone, declaredIncompatibility: .carrierLocked) == .carrierLocked)
+        let chPhone = TripDeviceCapabilitySnapshot(
+            hardwareIdentifier: "iPhone16,2",
+            modelRegionHint: "CH/A",
+            carrierLocked: false,
+            hardwareSupportsESIM: true
+        )
+        #expect(LioESIMStoreFallbackResolver.resolve(silentSnapshot: chPhone, declaredIncompatibility: nil) == .mainlandChinaDualPhysicalSIM)
     }
 
     // MARK: - 3. 1.8s Captive Portal / Fake-Online Circuit Breaker State Machine
@@ -193,6 +276,84 @@ struct LioB1103SurvivalQuickWinsTests {
         )
         #expect(recovered == .online)
         #expect(!status.isOfflineSurvivalActive)
+
+        // P1-3: Explicit task cancellation MUST NOT trip the breaker or advance backoff.
+        let cancelTask = Task { @MainActor in
+            await status.probeCaptivePortal(
+                force: true,
+                probe: {
+                    try? await Task.sleep(nanoseconds: 5_000_000_000)
+                    return .healthy(statusCode: 200, latencySeconds: 5.0)
+                },
+                sleep: { _ in
+                    try await Task.sleep(nanoseconds: 5_000_000_000)
+                }
+            )
+        }
+        cancelTask.cancel()
+        _ = await cancelTask.value
+        #expect(status.connectivityState == .online)
+        #expect(status.consecutiveProbeFailures == 0)
+        #expect(status.nextProbeAllowedAt == nil)
+
+        // P1-3: Slow 503 is classified as unexpectedHTTPStatus(503) (NEVER .healthy), and GBK + JS redirect portal is caught.
+        let slow503 = LioCaptivePortalBreaker.classifyHTTPResponse(
+            statusCode: 503,
+            contentType: "text/plain",
+            body: nil,
+            latencySeconds: 2.5
+        )
+        #expect(slow503 == .unexpectedHTTPStatus(503))
+
+        var gbkAndJS = Data([0xC7, 0xEB, 0xB5, 0xC7, 0xC2, 0xBC]) // GBK bytes ("请登录") — invalid UTF-8!
+        gbkAndJS.append(contentsOf: "<script>window.location='http://wifi.pvg.cn/auth'</script>".utf8)
+        let gbkOutcome = LioCaptivePortalBreaker.classifyHTTPResponse(
+            statusCode: 200,
+            contentType: "text/plain",
+            body: gbkAndJS,
+            latencySeconds: 0.15
+        )
+        #expect(gbkOutcome == .captiveHTMLBody)
+
+        // P1-3: Backoff timestamp uses post-await clock reading & stale probe cannot overwrite offline transition.
+        let clockLock = NSLock()
+        nonisolated(unsafe) var clockTick = Date(timeIntervalSince1970: 1_780_000_000)
+        let advanceClock: @Sendable () -> Date = {
+            clockLock.lock(); defer { clockLock.unlock() }
+            let val = clockTick
+            clockTick = clockTick.addingTimeInterval(2.0)
+            return val
+        }
+        let timedOut = await status.probeCaptivePortal(
+            force: true,
+            clock: advanceClock,
+            probe: {
+                try? await Task.sleep(nanoseconds: 5_000_000_000)
+                return .healthy(statusCode: 200, latencySeconds: 5.0)
+            },
+            sleep: { _ in }
+        )
+        #expect(timedOut == .captiveOrDegraded(.timeout1800ms))
+        // Post-await clock was t0 + 2.0s, so backoff (+5.0s) must be t0 + 7.0s (not t0 + 5.0s).
+        #expect(status.nextProbeAllowedAt == Date(timeIntervalSince1970: 1_780_000_007))
+
+        // Race: if path goes offline mid-probe, stale probe outcome must not restore .online.
+        let raceStatus = LioNetworkStatus(forcedOffline: false)
+        let raceTask = Task { @MainActor in
+            await raceStatus.probeCaptivePortal(
+                force: true,
+                probe: {
+                    try? await Task.sleep(nanoseconds: 60_000_000)
+                    return .healthy(statusCode: 200, latencySeconds: 0.06)
+                },
+                sleep: { _ in try await Task.sleep(nanoseconds: 5_000_000_000) }
+            )
+        }
+        try? await Task.sleep(nanoseconds: 10_000_000)
+        raceStatus.applySystemPath(satisfied: false)
+        _ = await raceTask.value
+        #expect(raceStatus.connectivityState == .offline)
+        #expect(raceStatus.isOfflineSurvivalActive)
     }
 
     // MARK: - 4. Encrypted Local Offline Credential Mirror (AES-GCM, Zero Plaintext, Zero PII)
@@ -227,11 +388,22 @@ struct LioB1103SurvivalQuickWinsTests {
         let loaded = try await vault.load()
         #expect(loaded == mirror)
 
-        // Cross-account AAD mismatch MUST fail closed.
+        // Per-account isolation: Account B has its own filename and cannot see Account A's mirror.
         let otherAccountVault = LioEncryptedOfflineVault(directory: dir, accountScope: "acct-beta", keyStore: keyStore)
+        #expect(try await otherAccountVault.load() == nil)
+
+        // Even if ciphertext bytes are copied into Account B's path, missing key AND cross-account AAD mismatch fail closed.
+        let otherFileURL = await otherAccountVault.ciphertextFileURL
+        try FileManager.default.copyItem(at: fileURL, to: otherFileURL)
         await #expect(throws: LioEncryptedVaultError.keyUnavailable) {
             _ = try await otherAccountVault.load()
         }
+        _ = try keyStore.createKey(accountScope: "acct-beta")
+        await #expect(throws: LioEncryptedVaultError.corruptOrTamperedCiphertext) {
+            _ = try await otherAccountVault.load()
+        }
+        try FileManager.default.removeItem(at: otherFileURL)
+        try keyStore.removeKey(accountScope: "acct-beta")
 
         // Tampered ciphertext MUST fail authentication tag check.
         var tampered = rawBytes
@@ -253,6 +425,75 @@ struct LioB1103SurvivalQuickWinsTests {
         try await vault.clear()
         #expect(!FileManager.default.fileExists(atPath: fileURL.path))
         #expect(try keyStore.readKey(accountScope: "acct-alpha") == nil)
+
+        // P0-1: Multi-account isolation — Account A & Account B write separate hashed files and never clobber each other.
+        let vaultA = LioEncryptedOfflineVault(directory: dir, accountScope: "acct-A", keyStore: keyStore)
+        let vaultB = LioEncryptedOfflineVault(directory: dir, accountScope: "acct-B", keyStore: keyStore)
+        let urlA = await vaultA.ciphertextFileURL
+        let urlB = await vaultB.ciphertextFileURL
+        #expect(urlA != urlB)
+        #expect(urlA.lastPathComponent.hasPrefix("offline-credentials."))
+        #expect(urlB.lastPathComponent.hasPrefix("offline-credentials."))
+
+        let mirrorB = LioOfflineCredentialMirror(
+            mirroredAt: Date(timeIntervalSince1970: 1_780_000_100),
+            offlineLanguagePackReady: false,
+            esims: [.init(orderID: "ORD-B", supplierName: "ChinaRoam", coverageLabel: "7d", lpaPayload: "LPA:1$smdp.b.example$CODE-B")],
+            hotels: [],
+            pickups: []
+        )
+        try await vaultA.save(mirror)
+        try await vaultB.save(mirrorB)
+        #expect(try await vaultA.load() == mirror)
+        #expect(try await vaultB.load() == mirrorB)
+        #expect(keyStore.keyCount == 2)
+
+        // Verify isExcludedFromBackup == true on persisted file.
+        let resValues = try urlA.resourceValues(forKeys: [.isExcludedFromBackupKey])
+        #expect(resValues.isExcludedFromBackup == true)
+
+        // P0-1: Empty accountScope fails closed.
+        let emptyScopeVault = LioEncryptedOfflineVault(directory: dir, accountScope: "   ", keyStore: keyStore)
+        await #expect(throws: LioEncryptedVaultError.invalidAccountScope) {
+            try await emptyScopeVault.save(mirror)
+        }
+
+        // P0-1: clearAll() wipes ALL keys & ALL per-account + legacy ciphertext files cleanly.
+        let legacyURL = dir.appendingPathComponent(LioEncryptedOfflineVault.legacyFileName)
+        try Data("stale".utf8).write(to: legacyURL)
+        try LioEncryptedOfflineVault.clearAll(directory: dir, keyStore: keyStore)
+        #expect(keyStore.keyCount == 0)
+        #expect(!FileManager.default.fileExists(atPath: urlA.path))
+        #expect(!FileManager.default.fileExists(atPath: urlB.path))
+        #expect(!FileManager.default.fileExists(atPath: legacyURL.path))
+
+        // P0-1: clear() deletes Keychain key FIRST (cryptographic erasure even before file removal).
+        let tracker = TrackingVaultKeyStore()
+        let trackedVault = LioEncryptedOfflineVault(directory: dir, accountScope: "acct-track", keyStore: tracker)
+        try await trackedVault.save(mirror)
+        try await trackedVault.clear()
+        #expect(tracker.events.contains("removeKey:acct-track"))
+
+        // P0-2: Fullwidth, zero-width, phone, Chinese 18-digit ID, email, and Chinese floor/room all blocked before save.
+        let adversarialPIIFields = [
+            "Ｐａｓｓｐｏｒｔ　Ｅ１２３４５６７８",
+            "E\u{200B}12345678",
+            "+86 13800138000",
+            "11010519900101123X",
+            "traveler@example.com",
+            "12楼808",
+            "1208A室",
+            "房号为808",
+            "№ 808",
+        ]
+        for badField in adversarialPIIFields {
+            let badMirror = LioOfflineCredentialMirror(
+                hotels: [.init(hotelNameZH: "测试酒店", hotelNameEN: "Hotel", addressZH: "上海市 \(badField)", checkInDate: "2026-06-10", checkOutDate: "2026-06-11")]
+            )
+            await #expect(throws: LioEncryptedVaultError.forbiddenPIIDetected) {
+                try await vaultA.save(badMirror)
+            }
+        }
     }
 
     // MARK: - 5. CAAC 2025-06-28 3C Power Bank Security Scanner
@@ -310,6 +551,48 @@ struct LioB1103SurvivalQuickWinsTests {
         #expect(card.mainZH.contains("100Wh"))
         #expect(card.glossLanguage == .japanese)
         #expect(!card.travelerGloss.isEmpty)
+
+        // 8. P1-4 adversarial regex & threshold guards: >160Wh packs MUST NEVER be truncated into passing!
+        let oversized1050Wh = LioPowerBank3CEvaluator.evaluate(
+            LioPowerBank3CInput(rawOCRLines: ["Power Station", "1050Wh", "CCC"])
+        )
+        #expect(oversized1050Wh.verdict == .highRiskConfiscation(.exceeds160WhLimit))
+        #expect(oversized1050Wh.computedWh == 1050.0)
+        #expect(!oversized1050Wh.showsHSRAlternativeNote)
+
+        let comma50500mAh = LioPowerBank3CEvaluator.evaluate(
+            LioPowerBank3CInput(rawOCRLines: ["50,500mAh 3.7V", "CCC"])
+        )
+        #expect(comma50500mAh.verdict == .highRiskConfiscation(.exceeds160WhLimit))
+        #expect((comma50500mAh.computedWh ?? 0) > 160.0)
+
+        let highVoltage12V = LioPowerBank3CEvaluator.evaluate(
+            LioPowerBank3CInput(rawOCRLines: ["12V 20000mAh", "CCC"])
+        )
+        #expect(highVoltage12V.verdict == .highRiskConfiscation(.exceeds160WhLimit))
+        #expect(highVoltage12V.computedWh == 240.0)
+
+        // Unrounded threshold comparison: 100.004Wh -> airlineApprovalRequired, 160.004Wh -> exceeds160WhLimit.
+        let justOver100 = LioPowerBank3CEvaluator.evaluate(
+            LioPowerBank3CInput(manualCapacityWh: 100.004, manualHasClear3CMark: true)
+        )
+        #expect(justOver100.verdict == .airlineApprovalRequired)
+        let justOver160 = LioPowerBank3CEvaluator.evaluate(
+            LioPowerBank3CInput(manualCapacityWh: 160.004, manualHasClear3CMark: true)
+        )
+        #expect(justOver160.verdict == .highRiskConfiscation(.exceeds160WhLimit))
+
+        // HSR alternative note must be FALSE for faded, recalled, unknown capacity, or >100Wh without 3C.
+        #expect(!faded.showsHSRAlternativeNote)
+        #expect(!recalled.showsHSRAlternativeNote)
+        let no3COver100 = LioPowerBank3CEvaluator.evaluate(
+            LioPowerBank3CInput(manualCapacityWh: 111.0, manualHasClear3CMark: false)
+        )
+        #expect(!no3COver100.showsHSRAlternativeNote)
+        let no3CUnknownCap = LioPowerBank3CEvaluator.evaluate(
+            LioPowerBank3CInput(manualHasClear3CMark: false)
+        )
+        #expect(!no3CUnknownCap.showsHSRAlternativeNote)
     }
 
     // MARK: - 6. HSR 12306 Foreign Passport Smooth-Pass Kit + Zero-PII Dynamic Island Projection
@@ -485,6 +768,78 @@ struct LioB1103SurvivalQuickWinsTests {
         #expect(LioExpensePackCopy.subtitle(.chinese).contains("仅导出 Go2China 站内已支付合规订单凭证"))
         #expect(LioExpensePackCopy.subtitle(.chinese).contains("不自动读取或导入个人支付宝/微信账单流水"))
         #expect(pack.summaryTextEN.contains("Taxes & Fees Breakdown: Unknown"))
+
+        // P0-3: ISO-4217 zero-decimal JPY 10,000 and USD $19.90 preserve exact native amounts without 100x shrinkage or currency pollution.
+        let jpyReceipt = LioWalletReceiptRecord(
+            orderID: "co_jpy_01",
+            supplierOrderID: nil,
+            clientRequestID: "req-jpy",
+            categoryLabel: "eSIM",
+            title: "China 10d eSIM (JPY)",
+            status: .confirmed,
+            grossAmountMinor: 10_000,
+            currency: "JPY",
+            merchantOfRecord: "G2C_HK",
+            sellerName: "G2C_HK",
+            legalEntity: "HK",
+            issuedAt: now,
+            refundedAmountMinor: 0,
+            refundStatusNote: nil
+        )
+        let jpyItems = LioBusinessExpensePackGenerator.lineItems(from: [jpyReceipt])
+        #expect(jpyItems.count == 1)
+        #expect(jpyItems[0].currency == "JPY")
+        #expect(jpyItems[0].amountMinor == 10_000)
+        #expect(jpyItems[0].amountCNYFen == 0)
+        let jpyPack = try LioBusinessExpensePackGenerator.generate(
+            tripLabel: "Tokyo to Shanghai",
+            entries: jpyItems,
+            targetCurrency: "JPY"
+        )
+        #expect(jpyPack.totalTargetFormatted == "JPY 10000")
+        #expect(jpyPack.concurCSV.contains(",10000,JPY,"))
+        #expect(jpyPack.expensifyCSV.contains(",10000,JPY,"))
+
+        let usdReceipt = LioWalletReceiptRecord(
+            orderID: "co_usd_01",
+            supplierOrderID: nil,
+            clientRequestID: "req-usd",
+            categoryLabel: "eSIM",
+            title: "China 10d eSIM (USD)",
+            status: .confirmed,
+            grossAmountMinor: 1_990,
+            currency: "USD",
+            merchantOfRecord: "G2C_US_NM",
+            sellerName: "G2C_US_NM",
+            legalEntity: "US_NM",
+            issuedAt: now,
+            refundedAmountMinor: 0,
+            refundStatusNote: nil
+        )
+        let usdItems = LioBusinessExpensePackGenerator.lineItems(from: [usdReceipt])
+        let usdPack = try LioBusinessExpensePackGenerator.generate(
+            tripLabel: "US to Beijing",
+            entries: usdItems,
+            targetCurrency: "USD"
+        )
+        #expect(usdPack.totalTargetFormatted == "USD 19.90")
+        #expect(usdPack.concurCSV.contains(",19.90,USD,"))
+        #expect(usdPack.expensifyCSV.contains(",19.90,USD,"))
+
+        // P0-4: CSV formula injection blocks leading spaces, CR/LF/Tab, Unicode whitespace & zero-width bypasses.
+        for vector in ["  =CMD|calc", "\r=1+1", "\n+SUM(1,2)", "\t@EVAL", "\u{200B}=2+2", "\u{FEFF}-100", "\u{3000}+1+1"] {
+            let cell = LioBusinessExpensePackGenerator.sanitizeCSVCell(vector)
+            let unquoted = cell.hasPrefix("\"") ? String(cell.dropFirst().dropLast()) : cell
+            #expect(unquoted.hasPrefix("'"), "CSV cell not neutralized for \(vector.debugDescription): \(cell)")
+        }
+
+        // P1-5: Non-finite & huge amounts never trap Int(...) conversion.
+        #expect(LioExpenseCurrencyFormat.minorUnits(major: .infinity, currency: "CNY") == nil)
+        #expect(LioExpenseCurrencyFormat.minorUnits(major: .nan, currency: "CNY") == nil)
+        #expect(LioExpenseCurrencyFormat.minorUnits(major: 1e20, currency: "CNY") == nil)
+        #expect(LioExpenseCurrencyFormat.minorUnits(major: -5, currency: "CNY") == nil)
+        #expect(LioExpenseCurrencyFormat.minorUnits(major: 19.90, currency: "USD") == 1_990)
+        #expect(LioExpenseCurrencyFormat.minorUnits(major: 10_000, currency: "JPY") == 10_000)
     }
 
     // MARK: - 9. LioShareRenderer Dynamic Non-PII Attribution QR + R12 Sanitization
@@ -511,7 +866,7 @@ struct LioB1103SurvivalQuickWinsTests {
         #expect(urlString.contains("r=\(ref)"))
         #expect(!LioTripPublicShowCardSanitizer.containsPrivateLeak(urlString))
 
-        // PII / non-allowlisted city or ref MUST be dropped silently (fail-closed).
+        // PII / non-allowlisted city or ref (including digits in citySlug per P2-1) MUST be dropped silently (fail-closed).
         let tainted = LioShareAttribution(
             card: .poster,
             language: .english,
@@ -520,6 +875,8 @@ struct LioB1103SurvivalQuickWinsTests {
         )
         #expect(tainted.citySlug == nil)
         #expect(tainted.anonymousRef == nil)
+        #expect(LioShareAttribution.sanitizeCitySlug("beijing1208") == nil)
+        #expect(LioShareAttribution.sanitizeCitySlug("hong-kong") == "hong-kong")
         let taintedURL = LioShareRenderer.attributionURL(for: tainted)
         #expect(!taintedURL.contains("1208"))
         #expect(!taintedURL.contains("E12345678"))

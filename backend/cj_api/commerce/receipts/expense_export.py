@@ -19,7 +19,7 @@ Hard compliance & privacy invariants:
   - Refuses to export personalized receipts for erased orders.
 """
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 import csv
 import hashlib
@@ -30,10 +30,12 @@ import os
 import re
 import secrets
 from typing import Any, Literal, Mapping, Sequence
+import unicodedata
 
 from ..currency import ZERO_DECIMAL_CURRENCIES as _ZERO_DECIMAL_CURRENCIES, format_iso4217_minor
 from ..orders.pii_guard import assert_no_sensitive_data, is_dob_key, redact_for_log
 from ..orders.repository import CommerceOrder
+from ..orders.state_machine import OrderStatus, PaymentStatus, RefundStatus
 from ..pharmacy.bilingual_meds import assert_no_medical_redline
 from ..registry import CommerceSwitches, LegalEntity
 from ..suppliers.esim.base import utc_now, validate_currency
@@ -374,7 +376,9 @@ def _build_receipt_number(
         f'{order.refund_status.value}:{order.gross_amount_minor}:{order.currency}:'
         f'{export_format}:{revision_seed}'
     ).encode('utf-8')
-    rev_token = hashlib.sha256(rev_material).hexdigest()[:8].upper()
+    # Prefix revision token with 'R' so an all-digit 12-char order suffix followed by hex digits
+    # can never accidentally form a 13–19 digit Luhn-valid payment-card false positive in pii_guard.
+    rev_token = 'R' + hashlib.sha256(rev_material).hexdigest()[:7].upper()
     candidate = f'G2C-{entity_token}-{suffix}-{rev_token}'
     if not _RECEIPT_NUMBER_RE.fullmatch(candidate):
         raise ExpenseReceiptError('failed to derive valid receipt_number from order_id')
@@ -875,9 +879,19 @@ def is_expense_pack_enabled(
 
 
 def _neutralize_csv_cell(value: str) -> str:
-    """Neutralize spreadsheet formula injection (OWASP CSV injection defense)."""
-    cleaned = value.replace('\r\n', ' ').replace('\n', ' ').replace('\r', ' ')
-    if cleaned and cleaned[0] in _CSV_FORMULA_PREFIXES:
+    """Neutralize spreadsheet formula injection (OWASP CSV injection defense).
+
+    Strips Unicode Cf format/zero-width characters first, then guards both raw leading
+    control prefixes (\t, \r, \n) and the first non-whitespace character after any
+    ASCII/Unicode whitespace so ' =CMD|...', '\r=1+1', '\u200b=1+1', and '\u3000+1'
+    cannot bypass neutralization.
+    """
+    stripped_cf = ''.join(ch for ch in value if unicodedata.category(ch) != 'Cf')
+    starts_with_control_or_formula = bool(stripped_cf) and stripped_cf[0] in (*_CSV_FORMULA_PREFIXES, '\n')
+    cleaned = stripped_cf.replace('\r\n', ' ').replace('\n', ' ').replace('\r', ' ').replace('\t', ' ')
+    first_non_ws = cleaned.lstrip()
+    starts_with_formula_after_ws = bool(first_non_ws) and first_non_ws[0] in _CSV_FORMULA_PREFIXES
+    if starts_with_control_or_formula or starts_with_formula_after_ws:
         return "'" + cleaned
     return cleaned
 
@@ -898,7 +912,7 @@ def _format_decimal_amount(amount: Decimal, currency: str) -> str:
 
 @dataclass(frozen=True)
 class WalletExpenseEntry:
-    """One PII-free Chinese payment receipt entry (Alipay / WeChat Pay / G2C order)."""
+    """One PII-free travel expense entry (Go2China order or self-entered structured row)."""
 
     entry_date: str
     payment_channel: WalletPaymentChannel
@@ -912,10 +926,17 @@ class WalletExpenseEntry:
     city: str = ''
     memo: str = ''
     receipt_ref: str = ''
+    original_currency: str = 'CNY'
+    original_amount_minor: int | None = None
+    exact_target_amount_minor: int | None = None
 
     def __post_init__(self) -> None:
         if not isinstance(self.entry_date, str) or not _ISO_DATE_RE.fullmatch(self.entry_date.strip()):
             raise ExpenseReceiptError('entry_date must match YYYY-MM-DD')
+        try:
+            date.fromisoformat(self.entry_date.strip())
+        except ValueError as exc:
+            raise ExpenseReceiptError('entry_date must be a valid calendar date') from exc
         if self.payment_channel not in _WALLET_PAYMENT_CHANNELS:
             raise ExpenseReceiptError(f'unsupported payment_channel: {self.payment_channel!r}')
         if self.category not in _EXPENSE_CATEGORIES:
@@ -925,6 +946,11 @@ class WalletExpenseEntry:
         if not isinstance(self.merchant_zh, str):
             raise ExpenseReceiptError('merchant_zh must be a string')
         _require_strict_int(self.amount_cny_minor, 'amount_cny_minor', min_value=0)
+        orig_currency = validate_currency(self.original_currency)
+        if self.original_amount_minor is not None:
+            _require_strict_int(self.original_amount_minor, 'original_amount_minor', min_value=0)
+        if self.exact_target_amount_minor is not None:
+            _require_strict_int(self.exact_target_amount_minor, 'exact_target_amount_minor', min_value=0)
         validate_currency(self.target_currency)
         try:
             rate = Decimal(str(self.fx_rate_cny_to_target))
@@ -952,6 +978,7 @@ class WalletExpenseEntry:
         object.__setattr__(self, 'entry_date', self.entry_date.strip())
         object.__setattr__(self, 'merchant_zh', self.merchant_zh.strip())
         object.__setattr__(self, 'merchant_en', self.merchant_en.strip())
+        object.__setattr__(self, 'original_currency', orig_currency)
         object.__setattr__(self, 'target_currency', validate_currency(self.target_currency))
         object.__setattr__(self, 'fx_rate_cny_to_target', rate)
         object.__setattr__(self, 'city', self.city.strip())
@@ -961,6 +988,8 @@ class WalletExpenseEntry:
     @property
     def foreign_card_fee_cny_minor(self) -> int:
         if not self.foreign_card_fee_applied:
+            return 0
+        if self.original_currency != 'CNY':
             return 0
         if self.payment_channel not in ('alipay', 'wechat_pay'):
             return 0
@@ -976,8 +1005,19 @@ class WalletExpenseEntry:
         return self.amount_cny_minor + self.foreign_card_fee_cny_minor
 
     @property
+    def original_total_minor(self) -> int:
+        if self.original_currency == 'CNY' and self.original_amount_minor is None:
+            return self.total_cny_minor
+        base = self.amount_cny_minor if self.original_amount_minor is None else self.original_amount_minor
+        return base + (self.foreign_card_fee_cny_minor if self.original_currency == 'CNY' else 0)
+
+    @property
     def converted_target_amount(self) -> Decimal:
-        cny_major = Decimal(self.total_cny_minor) / Decimal(100)
+        if self.exact_target_amount_minor is not None:
+            return _decimal_from_minor(self.exact_target_amount_minor, self.target_currency)
+        if self.original_currency == self.target_currency:
+            return _decimal_from_minor(self.original_total_minor, self.target_currency)
+        cny_major = _decimal_from_minor(self.total_cny_minor, 'CNY')
         raw = cny_major * self.fx_rate_cny_to_target
         if self.target_currency in _ZERO_DECIMAL_CURRENCIES:
             return raw.quantize(Decimal('1'), rounding=ROUND_HALF_UP)
@@ -987,6 +1027,7 @@ class WalletExpenseEntry:
         cny_major = _decimal_from_minor(self.amount_cny_minor, 'CNY')
         fee_major = _decimal_from_minor(self.foreign_card_fee_cny_minor, 'CNY')
         total_cny = _decimal_from_minor(self.total_cny_minor, 'CNY')
+        orig_major = _decimal_from_minor(self.original_total_minor, self.original_currency)
         converted = self.converted_target_amount
         return {
             'entry_date': self.entry_date,
@@ -998,6 +1039,11 @@ class WalletExpenseEntry:
             'concur_expense_type': _CONCUR_EXPENSE_TYPE_MAP[self.category],
             'expensify_category': _EXPENSIFY_CATEGORY_MAP[self.category],
             'city': self.city,
+            'original_currency': self.original_currency,
+            'original_amount_minor': self.original_total_minor,
+            'original_amount_formatted': (
+                f'{self.original_currency} {_format_decimal_amount(orig_major, self.original_currency)}'
+            ),
             'amount_cny_minor': self.amount_cny_minor,
             'amount_cny_formatted': f'CNY {cny_major:.2f}',
             'foreign_card_fee_cny_minor': self.foreign_card_fee_cny_minor,
@@ -1084,15 +1130,17 @@ def _build_concur_csv(entries: Sequence[WalletExpenseEntry]) -> str:
     for item in entries:
         vendor = f'{item.merchant_en} ({item.merchant_zh})' if item.merchant_zh else item.merchant_en
         comment_parts = [part for part in (item.memo, 'Non-Tax-Invoice Summary') if part]
+        orig_major = _decimal_from_minor(item.original_total_minor, item.original_currency)
+        fx_display = '1' if item.original_currency == item.target_currency else str(item.fx_rate_cny_to_target)
         writer.writerow([
             _neutralize_csv_cell(item.entry_date),
             _neutralize_csv_cell(_CONCUR_EXPENSE_TYPE_MAP[item.category]),
             _neutralize_csv_cell(vendor),
             _neutralize_csv_cell(item.city),
             _neutralize_csv_cell(_PAYMENT_CHANNEL_LABELS[item.payment_channel]),
-            f'{_decimal_from_minor(item.total_cny_minor, "CNY"):.2f}',
-            'CNY',
-            str(item.fx_rate_cny_to_target),
+            _format_decimal_amount(orig_major, item.original_currency),
+            item.original_currency,
+            fx_display,
             _format_decimal_amount(item.converted_target_amount, item.target_currency),
             item.target_currency,
             f'{_decimal_from_minor(item.foreign_card_fee_cny_minor, "CNY"):.2f}',
@@ -1117,9 +1165,11 @@ def _build_expensify_csv(entries: Sequence[WalletExpenseEntry], trip_tag: str) -
     ])
     for item in entries:
         merchant = f'{item.merchant_en} ({item.merchant_zh})' if item.merchant_zh else item.merchant_en
+        orig_major = _decimal_from_minor(item.original_total_minor, item.original_currency)
+        orig_fmt = f'{item.original_currency} {_format_decimal_amount(orig_major, item.original_currency)}'
         comment_parts = [
             f'Paid via {_PAYMENT_CHANNEL_LABELS[item.payment_channel]}',
-            f'CNY {_decimal_from_minor(item.total_cny_minor, "CNY"):.2f} @ {item.fx_rate_cny_to_target}',
+            orig_fmt if item.original_currency == item.target_currency else f'{orig_fmt} @ {item.fx_rate_cny_to_target}',
         ]
         if item.foreign_card_fee_cny_minor > 0:
             comment_parts.append(
@@ -1208,37 +1258,61 @@ def generate_business_expense_pack(
     trip_title: str = 'China Business Trip',
     target_currency: str = 'USD',
     orders: Sequence[CommerceOrder] = (),
+    expected_account_id: str | None = None,
     default_fx_rate_cny_to_target: Decimal = Decimal('0.1389'),
     now: datetime | None = None,
 ) -> BusinessExpensePack:
-    """Package Alipay/WeChat receipts and optional G2C orders into Concur/Expensify English exports."""
+    """Package Go2China confirmed orders and structured expense rows into Concur/Expensify English exports."""
     clean_title = str(trip_title or '').strip()
     if not clean_title or len(clean_title) > 120:
         raise ExpenseReceiptError('trip_title must be 1..120 characters')
     _assert_receipt_safe(clean_title, context='expense_pack.trip_title')
     clean_currency = validate_currency(target_currency)
 
+    try:
+        safe_default_rate = Decimal(str(default_fx_rate_cny_to_target))
+    except (InvalidOperation, ValueError) as exc:
+        raise ExpenseReceiptError('default_fx_rate_cny_to_target must be a positive finite decimal') from exc
+    if not safe_default_rate.is_finite() or safe_default_rate <= 0:
+        raise ExpenseReceiptError('default_fx_rate_cny_to_target must be a positive finite decimal')
+
     combined: list[WalletExpenseEntry] = list(entries)
+    seen_order_accounts: set[str] = set()
     for order in orders:
         if order.erased_at is not None or not order.user_id:
             raise ExpenseReceiptError('cannot include an erased or unlinked order in expense pack')
-        if _resolve_total_label(order) != 'Total Paid':
+        if expected_account_id is not None and order.user_id != expected_account_id:
+            raise ExpenseReceiptError('cross-account order forbidden in expense pack')
+        seen_order_accounts.add(order.user_id)
+        if len(seen_order_accounts) > 1:
+            raise ExpenseReceiptError('cannot mix orders from multiple accounts in one expense pack')
+        # Strict ADR-0018 PAID != CONFIRMED enforcement: only confirmed, paid, zero-refund orders are reimbursable.
+        refunded_minor = order.disclosure_snapshot.get('refunded_amount_minor', 0)
+        if refunded_minor not in (0, None):
+            raise ExpenseReceiptError('orders with non-zero refunded_amount_minor cannot be exported')
+        if (
+            order.payment_status is not PaymentStatus.PAID
+            or order.fulfillment_status is not OrderStatus.CONFIRMED
+            or order.refund_status not in (RefundStatus.NONE, RefundStatus.FAILED)
+        ):
             raise ExpenseReceiptError(
-                'only paid, non-refunded Go2China orders may be exported in a business expense pack'
+                'only paid, confirmed, non-refunded Go2China orders may be exported in a business expense pack'
             )
         receipt = generate_expense_receipt(order, now=now)
+        exact_target_minor: int | None = None
         if order.currency == 'CNY':
             cny_minor = order.gross_amount_minor
-            rate = default_fx_rate_cny_to_target
+            rate = Decimal('1') if clean_currency == 'CNY' else safe_default_rate
+            if clean_currency == 'CNY':
+                exact_target_minor = order.gross_amount_minor
         elif order.currency == clean_currency:
-            if default_fx_rate_cny_to_target <= 0:
-                raise ExpenseReceiptError('default_fx_rate_cny_to_target must be > 0')
-            cny_minor = int(
-                (Decimal(order.gross_amount_minor) / default_fx_rate_cny_to_target).quantize(
-                    Decimal('1'), rounding=ROUND_HALF_UP
-                )
-            )
-            rate = default_fx_rate_cny_to_target
+            # Convert via ISO-4217 major units so zero-decimal currencies (JPY/KRW/VND) never shrink 100x,
+            # and preserve exact target currency minor units to avoid round-trip FX drift.
+            order_major = _decimal_from_minor(order.gross_amount_minor, order.currency)
+            cny_major = order_major / safe_default_rate
+            cny_minor = int((cny_major * Decimal(100)).quantize(Decimal('1'), rounding=ROUND_HALF_UP))
+            rate = safe_default_rate
+            exact_target_minor = order.gross_amount_minor
         else:
             raise ExpenseReceiptError(
                 f'order currency {order.currency} must be CNY or match target_currency {clean_currency}'
@@ -1261,6 +1335,9 @@ def generate_business_expense_pack(
                 city=str(order.entitlement_payload.get('city') or ''),
                 memo=f'Order {receipt.receipt_number}',
                 receipt_ref=receipt.receipt_number,
+                original_currency=order.currency,
+                original_amount_minor=order.gross_amount_minor,
+                exact_target_amount_minor=exact_target_minor,
             )
         )
 

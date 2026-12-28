@@ -2,6 +2,7 @@ import Foundation
 import Observation
 import SwiftUI
 import CJSession
+import CJLioUser
 
 /// Non-secret choices supplied only by the DEBUG simulator composition root.
 public struct DevelopmentAccountChoice: Identifiable, Equatable, Sendable {
@@ -41,6 +42,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
     @ObservationIgnored private let activate: (SessionMaterial, SessionLifecycle, SessionOperation) throws -> Void
     @ObservationIgnored private let invalidate: () -> Void
     @ObservationIgnored private let clearOffline: (() throws -> Void)?
+    @ObservationIgnored private let clearOfflineVault: () throws -> Void
     @ObservationIgnored private let serverRejected: ((SessionMaterial) throws -> Void)?
     @ObservationIgnored private let identityWillChange: (() -> Void)?
     @ObservationIgnored private let rejectedContext: ((SessionMaterial, SessionLifecycle, SessionOperation) async throws -> Void)?
@@ -81,6 +83,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
                 activate: @escaping (SessionMaterial, SessionLifecycle, SessionOperation) throws -> Void,
                 invalidate: @escaping () -> Void,
                 clearOffline: (() throws -> Void)? = nil,
+                clearOfflineVault: @escaping () throws -> Void = { try LioEncryptedOfflineVault.clearDefaultStorageForLifecycle() },
                 serverRejected: ((SessionMaterial) throws -> Void)? = nil,
                 identityWillChange: (() -> Void)? = nil,
                 rejectedContext: ((SessionMaterial, SessionLifecycle, SessionOperation) async throws -> Void)? = nil) {
@@ -92,7 +95,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         self.session = SessionLifecycle(persistence: persistence, restorePolicy: policy)
         self.material = material; self.verify = verify; self.activate = activate; self.invalidate = invalidate
         self.refresh = refresh
-        self.clearOffline = clearOffline; self.serverRejected = serverRejected; self.identityWillChange = identityWillChange; self.rejectedContext = rejectedContext
+        self.clearOffline = clearOffline; self.clearOfflineVault = clearOfflineVault; self.serverRejected = serverRejected; self.identityWillChange = identityWillChange; self.rejectedContext = rejectedContext
     }
 
     func belongs(to shell: ShellState) -> Bool { self.shell === shell }
@@ -140,6 +143,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         if let clearOffline {
             var cacheFailure: (any Error)?
             do { try clearOffline() } catch { cacheFailure = error }
+            do { try clearOfflineVault() } catch { if cacheFailure == nil { cacheFailure = error } }
             guard request == id, shell.generation == generation else { return nil }
             let result = session.clearWithSettlement()
             guard request == id, shell.generation == generation else { return nil }
@@ -329,6 +333,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         guard request == id, shell.generation == generation else { return }
         var cacheFailed = false
         if let clearOffline { do { try clearOffline() } catch { cacheFailed = true } }
+        do { try clearOfflineVault() } catch { cacheFailed = true }
         guard request == id, shell.generation == generation else { return }
         switch result {
         case .cleared:
@@ -350,6 +355,12 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         let result = session.clearWithSettlement()
         guard request == id, shell.generation == generation else { throw SessionFailure.staleOperation }
         guard result == .cleared else { state = .storageUnavailable; throw SessionFailure.storageUnavailable }
+        do {
+            try clearOfflineVault()
+        } catch {
+            state = .storageUnavailable
+            throw error
+        }
         state = .signedOut
     }
 
