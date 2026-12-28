@@ -1,0 +1,1076 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "slot": {
+      "type": "object",
+      "properties": {
+        "list_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "ordinal": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "item_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "list_id",
+        "ordinal",
+        "item_ref"
+      ],
+      "additionalProperties": false
+    },
+    "tool": {
+      "type": "string",
+      "enum": [
+        "show-cards",
+        "translation",
+        "face-to-face",
+        "taxi",
+        "metro-guide",
+        "transport",
+        "hotels",
+        "eat-play",
+        "convenience",
+        "money",
+        "nearby",
+        "attraction-booking",
+        "menu-order",
+        "payment-guide",
+        "currency",
+        "return-hotel",
+        "arrival",
+        "reminders",
+        "roadbook",
+        "local-support",
+        "scan",
+        "picks"
+      ]
+    },
+    "run": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "text"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 768,
+              "pattern": "^[^\\u0000-\\u001F\\u007F\\u202A-\\u202E\\u2066-\\u2069<>]+$",
+              "not": {
+                "pattern": "(?:[a-zA-Z][a-zA-Z0-9+.\\-]*://|[mM][aA][iI][lL][tT][oO]:|[tT][eE][lL]:)"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "entity"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 96,
+              "pattern": "^[^\\u0000-\\u001F\\u007F\\u202A-\\u202E\\u2066-\\u2069<>]+$",
+              "not": {
+                "pattern": "(?:[a-zA-Z][a-zA-Z0-9+.\\-]*://|[mM][aA][iI][lL][tT][oO]:|[tT][eE][lL]:)"
+              }
+            },
+            "slot": {
+              "$ref": "#/$defs/slot"
+            }
+          },
+          "required": [
+            "type",
+            "label",
+            "slot"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "cite"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 96,
+              "pattern": "^[^\\u0000-\\u001F\\u007F\\u202A-\\u202E\\u2066-\\u2069<>]+$",
+              "not": {
+                "pattern": "(?:[a-zA-Z][a-zA-Z0-9+.\\-]*://|[mM][aA][iI][lL][tT][oO]:|[tT][eE][lL]:)"
+              }
+            },
+            "evidence_ref": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            }
+          },
+          "required": [
+            "type",
+            "label",
+            "evidence_ref"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "place": {
+      "type": "object",
+      "properties": {
+        "slot": {
+          "$ref": "#/$defs/slot"
+        },
+        "place_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[^\\u0000-\\u001F\\u007F\\u202A-\\u202E\\u2066-\\u2069<>]+$",
+          "not": {
+            "pattern": "(?:[a-zA-Z][a-zA-Z0-9+.\\-]*://|[mM][aA][iI][lL][tT][oO]:|[tT][eE][lL]:)"
+          }
+        },
+        "area_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[^\\u0000-\\u001F\\u007F\\u202A-\\u202E\\u2066-\\u2069<>]+$",
+          "not": {
+            "pattern": "(?:[a-zA-Z][a-zA-Z0-9+.\\-]*://|[mM][aA][iI][lL][tT][oO]:|[tT][eE][lL]:)"
+          }
+        },
+        "media": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "credit_ref": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "label": {
+                "type": "string",
+                "enum": [
+                  "illustration",
+                  "licensed_photo"
+                ]
+              },
+              "asset_ref": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              }
+            },
+            "required": [
+              "credit_ref",
+              "label",
+              "asset_ref"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "propose_stop",
+              "propose_wish",
+              "show_driver",
+              "navigate",
+              "focus"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 4,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "slot",
+        "place_ref",
+        "name",
+        "area_label",
+        "media",
+        "actions"
+      ],
+      "additionalProperties": false
+    },
+    "tool_entry": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "$ref": "#/$defs/tool"
+        },
+        "parameters_ref": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "tool",
+        "parameters_ref"
+      ],
+      "additionalProperties": false
+    },
+    "day": {
+      "type": "object",
+      "properties": {
+        "day": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 366
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "leg_ref": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "city_key": {
+                "type": "string",
+                "pattern": "^CN_[0-9]{6}$",
+                "maxLength": 96
+              },
+              "city_label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 96,
+                "pattern": "^[^\\u0000-\\u001F\\u007F\\u202A-\\u202E\\u2066-\\u2069<>]+$",
+                "not": {
+                  "pattern": "(?:[a-zA-Z][a-zA-Z0-9+.\\-]*://|[mM][aA][iI][lL][tT][oO]:|[tT][eE][lL]:)"
+                }
+              },
+              "stops": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/slot"
+                },
+                "minItems": 0,
+                "maxItems": 60,
+                "uniqueItems": true
+              },
+              "purpose": {
+                "type": "string",
+                "enum": [
+                  "visit",
+                  "transfer",
+                  "rest",
+                  "arrival",
+                  "departure"
+                ]
+              }
+            },
+            "required": [
+              "leg_ref",
+              "city_key",
+              "city_label",
+              "stops",
+              "purpose"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "day",
+        "segments"
+      ],
+      "additionalProperties": false
+    },
+    "prose": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "prose"
+        },
+        "block_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/run"
+          },
+          "minItems": 1,
+          "maxItems": 48
+        }
+      },
+      "required": [
+        "kind",
+        "block_id",
+        "runs"
+      ],
+      "additionalProperties": false
+    },
+    "place_card": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "place_card"
+        },
+        "block_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "place": {
+          "$ref": "#/$defs/place"
+        }
+      },
+      "required": [
+        "kind",
+        "block_id",
+        "place"
+      ],
+      "additionalProperties": false
+    },
+    "place_carousel": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "place_carousel"
+        },
+        "block_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "places": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/place"
+          },
+          "minItems": 2,
+          "maxItems": 6,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "block_id",
+        "places"
+      ],
+      "additionalProperties": false
+    },
+    "trip_draft_card": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "trip_draft_card"
+        },
+        "block_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "draft_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "plan_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "days": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/day"
+          },
+          "minItems": 1,
+          "maxItems": 60,
+          "uniqueItems": true
+        },
+        "action": {
+          "const": "review_draft"
+        },
+        "day_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "verified_plan_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "transfer_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+          },
+          "minItems": 0,
+          "maxItems": 32,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "block_id",
+        "draft_ref",
+        "plan_revision",
+        "days",
+        "action",
+        "day_count",
+        "verified_plan_ref",
+        "transfer_refs"
+      ],
+      "additionalProperties": false
+    },
+    "trip_diff_card": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "trip_diff_card"
+        },
+        "block_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "proposal_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 36
+        },
+        "change_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "action": {
+          "const": "review_diff"
+        },
+        "journey_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "read_set_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "diff_version": {
+          "const": "journey-diff.2"
+        }
+      },
+      "required": [
+        "kind",
+        "block_id",
+        "proposal_ref",
+        "expires_at",
+        "change_count",
+        "action",
+        "journey_ref",
+        "read_set_ref",
+        "diff_version"
+      ],
+      "additionalProperties": false
+    },
+    "tool_action_strip": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "tool_action_strip"
+        },
+        "block_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tool_entry"
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "block_id",
+        "entries"
+      ],
+      "additionalProperties": false
+    },
+    "inline_widget": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "inline_widget"
+        },
+        "block_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "widget": {
+          "type": "string",
+          "enum": [
+            "weather",
+            "fx",
+            "route",
+            "reminder"
+          ]
+        },
+        "snapshot_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 36
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 36
+        }
+      },
+      "required": [
+        "kind",
+        "block_id",
+        "widget",
+        "snapshot_ref",
+        "observed_at",
+        "expires_at"
+      ],
+      "additionalProperties": false
+    },
+    "verified_link_card": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "verified_link_card"
+        },
+        "block_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "evidence_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "target_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "official_only",
+            "source"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[^\\u0000-\\u001F\\u007F\\u202A-\\u202E\\u2066-\\u2069<>]+$",
+          "not": {
+            "pattern": "(?:[a-zA-Z][a-zA-Z0-9+.\\-]*://|[mM][aA][iI][lL][tT][oO]:|[tT][eE][lL]:)"
+          }
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 36
+        },
+        "action": {
+          "const": "review_source"
+        },
+        "policy_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "kind",
+        "block_id",
+        "evidence_ref",
+        "target_ref",
+        "scope",
+        "label",
+        "expires_at",
+        "action",
+        "policy_ref"
+      ],
+      "additionalProperties": false
+    },
+    "commerce_action_card": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "commerce_action_card"
+        },
+        "block_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "hotel",
+            "flight",
+            "pickup",
+            "connectivity",
+            "local_service"
+          ]
+        },
+        "offer_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "target_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "partner": {
+          "const": true
+        },
+        "seller": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[^\\u0000-\\u001F\\u007F\\u202A-\\u202E\\u2066-\\u2069<>]+$",
+          "not": {
+            "pattern": "(?:[a-zA-Z][a-zA-Z0-9+.\\-]*://|[mM][aA][iI][lL][tT][oO]:|[tT][eE][lL]:)"
+          }
+        },
+        "mor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[^\\u0000-\\u001F\\u007F\\u202A-\\u202E\\u2066-\\u2069<>]+$",
+          "not": {
+            "pattern": "(?:[a-zA-Z][a-zA-Z0-9+.\\-]*://|[mM][aA][iI][lL][tT][oO]:|[tT][eE][lL]:)"
+          }
+        },
+        "cancellation_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "suitability": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "unknown"
+          ]
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "maxLength": 36
+        },
+        "action": {
+          "const": "review_partner"
+        },
+        "policy_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "kind",
+        "block_id",
+        "category",
+        "offer_ref",
+        "target_ref",
+        "partner",
+        "seller",
+        "mor",
+        "cancellation_ref",
+        "suitability",
+        "expires_at",
+        "action",
+        "policy_ref"
+      ],
+      "additionalProperties": false
+    },
+    "block": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/prose"
+        },
+        {
+          "$ref": "#/$defs/place_card"
+        },
+        {
+          "$ref": "#/$defs/place_carousel"
+        },
+        {
+          "$ref": "#/$defs/trip_draft_card"
+        },
+        {
+          "$ref": "#/$defs/trip_diff_card"
+        },
+        {
+          "$ref": "#/$defs/tool_action_strip"
+        },
+        {
+          "$ref": "#/$defs/inline_widget"
+        },
+        {
+          "$ref": "#/$defs/verified_link_card"
+        },
+        {
+          "$ref": "#/$defs/commerce_action_card"
+        }
+      ]
+    },
+    "read_place_card": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "place_card"
+        },
+        "block_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "place": {
+          "$ref": "#/$defs/read_place"
+        }
+      },
+      "required": [
+        "kind",
+        "block_id",
+        "place"
+      ],
+      "additionalProperties": false
+    },
+    "read_place_carousel": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "place_carousel"
+        },
+        "block_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "places": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/read_place"
+          },
+          "minItems": 2,
+          "maxItems": 6,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "block_id",
+        "places"
+      ],
+      "additionalProperties": false
+    },
+    "read_place": {
+      "type": "object",
+      "properties": {
+        "slot": {
+          "$ref": "#/$defs/slot"
+        },
+        "place_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[^\\u0000-\\u001F\\u007F\\u202A-\\u202E\\u2066-\\u2069<>]+$",
+          "not": {
+            "pattern": "(?:[a-zA-Z][a-zA-Z0-9+.\\-]*://|[mM][aA][iI][lL][tT][oO]:|[tT][eE][lL]:)"
+          }
+        },
+        "area_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[^\\u0000-\\u001F\\u007F\\u202A-\\u202E\\u2066-\\u2069<>]+$",
+          "not": {
+            "pattern": "(?:[a-zA-Z][a-zA-Z0-9+.\\-]*://|[mM][aA][iI][lL][tT][oO]:|[tT][eE][lL]:)"
+          }
+        },
+        "media": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "credit_ref": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "label": {
+                "type": "string",
+                "enum": [
+                  "illustration",
+                  "licensed_photo"
+                ]
+              },
+              "asset_ref": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              }
+            },
+            "required": [
+              "credit_ref",
+              "label",
+              "asset_ref"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "focus",
+              "navigate"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 4,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "slot",
+        "place_ref",
+        "name",
+        "area_label",
+        "media",
+        "actions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "AnswerBlock.v2"
+        },
+        "batch_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "view_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "risk": {
+          "type": "string",
+          "enum": [
+            "R0",
+            "R1"
+          ]
+        },
+        "release": {
+          "const": "progressive"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/prose"
+              },
+              {
+                "$ref": "#/$defs/read_place_card"
+              },
+              {
+                "$ref": "#/$defs/read_place_carousel"
+              },
+              {
+                "$ref": "#/$defs/tool_action_strip"
+              },
+              {
+                "$ref": "#/$defs/inline_widget"
+              },
+              {
+                "$ref": "#/$defs/verified_link_card"
+              }
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 24,
+          "uniqueItems": true
+        },
+        "projection_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "authority_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "schema",
+        "batch_id",
+        "view_ref",
+        "revision",
+        "risk",
+        "release",
+        "blocks",
+        "projection_id",
+        "authority_ref"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "AnswerBlock.v2"
+        },
+        "batch_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "view_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "risk": {
+          "type": "string",
+          "enum": [
+            "R2",
+            "R3"
+          ]
+        },
+        "release": {
+          "const": "verified_batch"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/block"
+          },
+          "minItems": 1,
+          "maxItems": 24,
+          "uniqueItems": true
+        },
+        "projection_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "authority_ref": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        }
+      },
+      "required": [
+        "schema",
+        "batch_id",
+        "view_ref",
+        "revision",
+        "risk",
+        "release",
+        "blocks",
+        "projection_id",
+        "authority_ref"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

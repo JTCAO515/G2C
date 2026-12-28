@@ -1,0 +1,1531 @@
+"""G2C Build 109 WS-3 — Closed `AnswerBlock.v2` Protocol Validator, Builder, 474-Thumb Registry,
+22-Tool Authorization Matrix, and ADR-0018 R11 Official-Exclusive & Ranking-Neutrality Gate.
+
+Single source of truth for the locked closed JSON Schema (`contracts/ui/AnswerBlock-v2.schema.json`):
+- Enforces `schema == "AnswerBlock.v2"`, `additionalProperties: false` everywhere, strict int types
+  (never accepting `bool`), UTF-8 payload budget `<= 262_144` bytes (migration 0083), canonical lowercase
+  UUIDs, control/BiDi/angle-bracket rejection, and zero raw URLs (`scheme://`, `mailto:`, `tel:`).
+- Enforces `release == "progressive"` (`R0`/`R1` read-only blocks & read-only place actions only) vs
+  `release == "verified_batch"` (`R2`/`R3` full 9-block surface).
+- Enforces cross-block invariants: unique `block_id`, unique/ordered `(list_id, ordinal)` & slot
+  consistency, contiguous `trip_draft_card` day sequence `1..day_count`, and timezone-aware
+  `observed_at < expires_at` / `expires_at > now` checks.
+- Automatically degrades expired `commerce_action_card` and `inline_widget` blocks into explicit
+  localized expiry prose notices so stale prices or stale widgets are NEVER rendered.
+- Binds all 474 bundled iOS `PlaceThumbs` deterministically via shared RFC 4122 UUIDv5 namespaces
+  (zero misbinding, graceful `media: []` fallback when missing, zero guessed external image URLs).
+- Routes and authorizes all 22 registered tools fail-closed.
+- Enforces ADR-0018 R11: all 10 official-exclusive attractions strictly forbid `commerce_action_card`
+  or affiliate/commission redirects (only `verified_link_card` with `scope == "official_only"`), and
+  `place_carousel` / `place_card` ranking is 100% invariant under arbitrary commission permutations.
+"""
+from __future__ import annotations
+
+from copy import deepcopy
+from dataclasses import dataclass
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import re
+from typing import Any, Iterable, Literal, Mapping, Sequence
+from uuid import UUID, uuid5
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+from ..commerce.affiliate.links import OFFICIAL_ONLY_RULES, match_official_only
+from ..commerce.ranking import FORBIDDEN_REVENUE_FIELDS, _is_forbidden_revenue_key
+from ..lio_v4_geo import CanonicalGeoRegistry, OfficialExclusiveNeutralityGate
+
+# ---------------------------------------------------------------------------
+# Locked Schema & Protocol Constants
+# ---------------------------------------------------------------------------
+
+REPO_ROOT: Path = Path(__file__).resolve().parents[3]
+ANSWER_BLOCK_V2_SCHEMA_PATH: Path = REPO_ROOT / 'contracts' / 'ui' / 'AnswerBlock-v2.schema.json'
+LOCKED_ANSWER_BLOCK_V2_SCHEMA_SHA256: str = (
+    '45ec72295b88c501c5924376c7b448c5c4ca618f3a3896f062834df6f00e69ef'
+)
+
+ANSWER_BLOCK_V2_SCHEMA_VERSION: Literal['AnswerBlock.v2'] = 'AnswerBlock.v2'
+ANSWER_BLOCK_V2_EFFECT_PREFIX: str = 'lio_answer_block_v2:'
+MAX_ANSWER_BLOCK_V2_BYTES: int = 262_144
+MAX_BLOCKS_PER_BATCH: int = 24
+EXPECTED_PLACE_THUMB_COUNT: int = 474
+EXPECTED_OFFICIAL_EXCLUSIVE_COUNT: int = 10
+
+# Shared RFC 4122 UUIDv5 namespaces (identical across Python backend & Swift iOS client).
+PLACE_REF_NAMESPACE: UUID = UUID('5e3d4c2b-1a0f-4e7d-8c6b-0f1e2d3c4b5a')
+PLACE_THUMB_ASSET_NAMESPACE: UUID = UUID('6f4e5d3c-2b1a-4f8e-9d7c-1a2b3c4d5e6f')
+PLACE_THUMB_CREDIT_NAMESPACE: UUID = UUID('7a5b6c4d-3e2f-4a9b-8c6d-2b3c4d5e6f7a')
+OFFICIAL_VENUE_TARGET_NAMESPACE: UUID = UUID('8b6c7d5e-4f3a-4b0c-9d7e-3c4d5e6f7a8b')
+DEGRADED_BLOCK_NAMESPACE: UUID = UUID('9c7d8e6f-5a4b-4c1d-8e9f-4d5e6f7a8b9c')
+
+# Closed 9 block kinds and risk/release rules.
+ALL_BLOCK_KINDS: tuple[str, ...] = (
+    'prose',
+    'place_card',
+    'place_carousel',
+    'trip_draft_card',
+    'trip_diff_card',
+    'tool_action_strip',
+    'inline_widget',
+    'verified_link_card',
+    'commerce_action_card',
+)
+PROGRESSIVE_ALLOWED_BLOCK_KINDS: frozenset[str] = frozenset({
+    'prose',
+    'place_card',
+    'place_carousel',
+    'tool_action_strip',
+    'inline_widget',
+    'verified_link_card',
+})
+WRITE_ONLY_BLOCK_KINDS: frozenset[str] = frozenset({
+    'trip_draft_card',
+    'trip_diff_card',
+    'commerce_action_card',
+})
+READ_ONLY_PLACE_ACTIONS: frozenset[str] = frozenset({'focus', 'navigate'})
+WRITE_PLACE_ACTIONS: frozenset[str] = frozenset({'propose_stop', 'propose_wish', 'show_driver'})
+ALL_PLACE_ACTIONS: frozenset[str] = READ_ONLY_PLACE_ACTIONS | WRITE_PLACE_ACTIONS
+
+# Closed 22 registered tools (byte-for-byte aligned with AnswerBlock-v2.schema.json & LioToolRegistry.swift).
+REGISTERED_TOOLS_22: tuple[str, ...] = (
+    'show-cards',
+    'translation',
+    'face-to-face',
+    'taxi',
+    'metro-guide',
+    'transport',
+    'hotels',
+    'eat-play',
+    'convenience',
+    'money',
+    'nearby',
+    'attraction-booking',
+    'menu-order',
+    'payment-guide',
+    'currency',
+    'return-hotel',
+    'arrival',
+    'reminders',
+    'roadbook',
+    'local-support',
+    'scan',
+    'picks',
+)
+REGISTERED_TOOLS_SET: frozenset[str] = frozenset(REGISTERED_TOOLS_22)
+
+# Regexes matching AnswerBlock-v2.schema.json verbatim.
+UUID_LOWER_RE = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\Z')
+CITY_KEY_CN_RE = re.compile(r'^CN_[0-9]{6}\Z')
+SAFE_TEXT_RE = re.compile(r'^[^\u0000-\u001F\u007F\u202A-\u202E\u2066-\u2069<>]+\Z')
+RAW_URL_RE = re.compile(r'(?:[a-zA-Z][a-zA-Z0-9+.\-]*://|[mM][aA][iI][lL][tT][oO]:|[tT][eE][lL]:)')
+RFC3339_DT_RE = re.compile(
+    r'^[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt][0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,9})?(?:[Zz]|[+-][0-9]{2}:[0-9]{2})\Z'
+)
+
+# ---------------------------------------------------------------------------
+# Tool Authorization Matrix (All 22 Registered Tools)
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class ToolAuthorizationSpec:
+    tool: str
+    allowed_parameters: frozenset[str]
+    requires_ai_processing: bool = False
+    requires_location_consent: bool = False
+    offline_safe: bool = False
+    requires_build_flag: str | None = None
+
+
+TOOL_AUTHORIZATION_MATRIX: Mapping[str, ToolAuthorizationSpec] = {
+    'show-cards': ToolAuthorizationSpec('show-cards', frozenset({'section'}), offline_safe=True),
+    'translation': ToolAuthorizationSpec('translation', frozenset(), requires_ai_processing=True),
+    'face-to-face': ToolAuthorizationSpec(
+        'face-to-face', frozenset(), requires_ai_processing=True, requires_build_flag='G2CFaceToFaceEnabled'
+    ),
+    'taxi': ToolAuthorizationSpec(
+        'taxi',
+        frozenset({'destination', 'destinationEN', 'address', 'addressEN', 'lat', 'lng', 'place_id'}),
+        requires_location_consent=False,
+    ),
+    'metro-guide': ToolAuthorizationSpec('metro-guide', frozenset(), offline_safe=True),
+    'transport': ToolAuthorizationSpec('transport', frozenset({'from', 'to', 'tab', 'flight', 'train'})),
+    'hotels': ToolAuthorizationSpec('hotels', frozenset({'city'})),
+    'eat-play': ToolAuthorizationSpec('eat-play', frozenset()),
+    'convenience': ToolAuthorizationSpec('convenience', frozenset(), requires_location_consent=True),
+    'money': ToolAuthorizationSpec('money', frozenset(), offline_safe=True),
+    'nearby': ToolAuthorizationSpec('nearby', frozenset(), requires_location_consent=True),
+    'attraction-booking': ToolAuthorizationSpec('attraction-booking', frozenset({'sight'}), offline_safe=True),
+    'menu-order': ToolAuthorizationSpec('menu-order', frozenset(), requires_ai_processing=True),
+    'payment-guide': ToolAuthorizationSpec('payment-guide', frozenset(), offline_safe=True),
+    'currency': ToolAuthorizationSpec('currency', frozenset()),
+    'return-hotel': ToolAuthorizationSpec('return-hotel', frozenset(), offline_safe=True),
+    'arrival': ToolAuthorizationSpec('arrival', frozenset(), offline_safe=True),
+    'reminders': ToolAuthorizationSpec('reminders', frozenset(), requires_build_flag='G2CRemindersEnabled'),
+    'roadbook': ToolAuthorizationSpec('roadbook', frozenset(), offline_safe=True),
+    'local-support': ToolAuthorizationSpec('local-support', frozenset(), offline_safe=True),
+    'scan': ToolAuthorizationSpec('scan', frozenset({'mode'}), requires_ai_processing=True),
+    'picks': ToolAuthorizationSpec('picks', frozenset({'category', 'city'}), offline_safe=True),
+}
+
+assert tuple(TOOL_AUTHORIZATION_MATRIX.keys()) == REGISTERED_TOOLS_22
+
+
+def resolve_authorized_tools(
+    *,
+    client_capabilities: Iterable[str] | None = None,
+    enabled_flags: Iterable[str] | None = None,
+    ai_processing_allowed: bool = True,
+    location_consent_granted: bool = True,
+) -> frozenset[str]:
+    """Compute the fail-closed intersection of registered tools, client capabilities, flags, and consent."""
+    cap_set = REGISTERED_TOOLS_SET if client_capabilities is None else (frozenset(client_capabilities) & REGISTERED_TOOLS_SET)
+    flag_set = None if enabled_flags is None else frozenset(enabled_flags)
+    allowed: set[str] = set()
+    for tool_id in cap_set:
+        spec = TOOL_AUTHORIZATION_MATRIX[tool_id]
+        if spec.requires_ai_processing and not ai_processing_allowed:
+            continue
+        if spec.requires_location_consent and not location_consent_granted:
+            continue
+        if flag_set is not None and spec.requires_build_flag is not None and spec.requires_build_flag not in flag_set:
+            continue
+        allowed.add(tool_id)
+    return frozenset(allowed)
+
+
+# ---------------------------------------------------------------------------
+# Deterministic 474 PlaceThumbs Offline Asset Registry
+# ---------------------------------------------------------------------------
+
+IOS_PLACES_MANIFEST_PATH: Path = (
+    REPO_ROOT / 'ios' / 'Modules' / 'CJShell' / 'Sources' / 'CJLioUser' / 'Resources' / 'LioPlaces.v1.json'
+)
+IOS_PLACE_THUMBS_DIR: Path = (
+    REPO_ROOT / 'ios' / 'Modules' / 'CJShell' / 'Sources' / 'CJLioUser' / 'Resources' / 'PlaceThumbs'
+)
+
+
+def place_ref_for_id(place_id: str) -> str:
+    """Return the deterministic lowercase UUIDv5 `place_ref` for a canonical `pl_*` place ID."""
+    clean = str(place_id or '').strip()
+    if not clean:
+        raise ValueError('place_id must be non-empty')
+    return str(uuid5(PLACE_REF_NAMESPACE, f'g2c:place:{clean}'))
+
+
+def place_thumb_asset_ref(place_id: str, jpg_filename: str) -> str:
+    """Return the deterministic lowercase UUIDv5 `asset_ref` matching Swift `LioPlaceThumbAssetRegistry`."""
+    return str(uuid5(PLACE_THUMB_ASSET_NAMESPACE, f'g2c:place_thumb:{place_id}:{jpg_filename}'))
+
+
+def place_thumb_credit_ref(place_id: str, label: str = 'illustration') -> str:
+    """Return the deterministic lowercase UUIDv5 `credit_ref` for a bundled PlaceThumbs asset."""
+    return str(uuid5(PLACE_THUMB_CREDIT_NAMESPACE, f'g2c:place_thumb_credit:{place_id}:{label}'))
+
+
+def official_venue_target_ref(venue_id: str) -> str:
+    """Return the deterministic lowercase UUIDv5 `target_ref` for one of the 10 official-exclusive venues."""
+    return str(uuid5(OFFICIAL_VENUE_TARGET_NAMESPACE, f'g2c:official_venue:{venue_id}'))
+
+
+@dataclass(frozen=True)
+class PlaceThumbAsset:
+    place_id: str
+    place_ref: str
+    city: str
+    category: str
+    name_zh: str
+    name_en: str
+    manifest_thumb: str
+    jpg_filename: str
+    asset_ref: str
+    credit_ref: str
+    label: Literal['illustration', 'licensed_photo'] = 'illustration'
+
+    def to_media_entry(self) -> dict[str, str]:
+        return {
+            'credit_ref': self.credit_ref,
+            'label': self.label,
+            'asset_ref': self.asset_ref,
+        }
+
+
+class PlaceThumbRegistry:
+    """Exact 1:1 registry binding all 474 bundled `PlaceThumbs/*.jpg` assets to `LioPlaces.v1.json`.
+
+    Never synthesizes or guesses external image URLs; unknown/unbundled place IDs return `None`
+    so callers emit `media: []` and clients render an editorial placeholder.
+    """
+
+    def __init__(self, assets: Sequence[PlaceThumbAsset]) -> None:
+        self._assets: tuple[PlaceThumbAsset, ...] = tuple(assets)
+        self._by_place_id: dict[str, PlaceThumbAsset] = {}
+        self._by_place_ref: dict[str, PlaceThumbAsset] = {}
+        self._by_asset_ref: dict[str, PlaceThumbAsset] = {}
+        self._by_jpg_filename: dict[str, PlaceThumbAsset] = {}
+        for asset in self._assets:
+            if asset.place_id in self._by_place_id:
+                raise ValueError(f'duplicate place_id in PlaceThumbRegistry: {asset.place_id}')
+            if asset.asset_ref in self._by_asset_ref:
+                raise ValueError(f'duplicate asset_ref collision in PlaceThumbRegistry: {asset.asset_ref}')
+            if asset.jpg_filename in self._by_jpg_filename:
+                raise ValueError(f'duplicate jpg_filename binding in PlaceThumbRegistry: {asset.jpg_filename}')
+            self._by_place_id[asset.place_id] = asset
+            self._by_place_ref[asset.place_ref] = asset
+            self._by_asset_ref[asset.asset_ref] = asset
+            self._by_jpg_filename[asset.jpg_filename] = asset
+
+    @classmethod
+    def load_default(
+        cls,
+        *,
+        manifest_path: Path = IOS_PLACES_MANIFEST_PATH,
+        thumbs_dir: Path = IOS_PLACE_THUMBS_DIR,
+    ) -> 'PlaceThumbRegistry':
+        raw = json.loads(manifest_path.read_text(encoding='utf-8'))
+        places = raw.get('places') if isinstance(raw, dict) else raw
+        if not isinstance(places, list):
+            raise ValueError('LioPlaces.v1.json must contain a places list')
+        available_jpgs: dict[str, Path] = {
+            p.name: p
+            for p in sorted(thumbs_dir.glob('*.jpg'))
+            if p.is_file() and p.stat().st_size > 0
+        }
+        assets: list[PlaceThumbAsset] = []
+        for entry in places:
+            if not isinstance(entry, dict):
+                continue
+            pid = str(entry.get('id') or '').strip()
+            manifest_thumb = str(entry.get('thumb') or '').strip()
+            if not pid or not manifest_thumb.endswith('.png'):
+                continue
+            if '/' in manifest_thumb or '\\' in manifest_thumb or '..' in manifest_thumb:
+                continue
+            stem = manifest_thumb[:-4]
+            # Enforce exact 1:1 identity between place_id and `<place_id>_thumb.jpg` (zero misbinding).
+            expected_jpg = f'{pid}_thumb.jpg'
+            jpg_name = f'{stem}.jpg'
+            if jpg_name != expected_jpg or jpg_name not in available_jpgs:
+                continue
+            assets.append(
+                PlaceThumbAsset(
+                    place_id=pid,
+                    place_ref=place_ref_for_id(pid),
+                    city=str(entry.get('city') or '').strip(),
+                    category=str(entry.get('category') or '').strip(),
+                    name_zh=str(entry.get('name_zh') or pid).strip(),
+                    name_en=str(entry.get('name_en') or pid).strip(),
+                    manifest_thumb=manifest_thumb,
+                    jpg_filename=jpg_name,
+                    asset_ref=place_thumb_asset_ref(pid, jpg_name),
+                    credit_ref=place_thumb_credit_ref(pid, 'illustration'),
+                    label='illustration',
+                )
+            )
+        return cls(assets)
+
+    @property
+    def count(self) -> int:
+        return len(self._assets)
+
+    @property
+    def assets(self) -> tuple[PlaceThumbAsset, ...]:
+        return self._assets
+
+    def by_place_id(self, place_id: str) -> PlaceThumbAsset | None:
+        return self._by_place_id.get(place_id)
+
+    def by_place_ref(self, place_ref: str) -> PlaceThumbAsset | None:
+        return self._by_place_ref.get(place_ref)
+
+    def by_asset_ref(self, asset_ref: str) -> PlaceThumbAsset | None:
+        return self._by_asset_ref.get(asset_ref)
+
+    def media_for_place_id(self, place_id: str) -> list[dict[str, str]]:
+        asset = self.by_place_id(place_id)
+        return [asset.to_media_entry()] if asset is not None else []
+
+
+# ---------------------------------------------------------------------------
+# ADR-0018 R11 Official-Exclusive 10 Attractions Guard & Neutral Ranking
+# ---------------------------------------------------------------------------
+
+
+class OfficialExclusiveAnswerBlockGuard:
+    """Enforces ADR-0018 R11: all 10 official-exclusive attractions strictly forbid commercial
+    offers/affiliate links (`commerce_action_card`) and may only emit `verified_link_card`
+    with `scope == "official_only"`.
+    """
+
+    def __init__(self, gate: OfficialExclusiveNeutralityGate) -> None:
+        if len(gate.venues) != EXPECTED_OFFICIAL_EXCLUSIVE_COUNT:
+            raise ValueError(
+                f'Expected exactly {EXPECTED_OFFICIAL_EXCLUSIVE_COUNT} official-exclusive venues, got {len(gate.venues)}'
+            )
+        self._gate = gate
+        self._by_target_ref: dict[str, str] = {}
+        self._by_place_ref: dict[str, str] = {}
+        self._by_rule_id: dict[str, str] = {}
+        for v in gate.venues:
+            self._by_rule_id[v.rule_id] = v.rule_id
+            self._by_target_ref[official_venue_target_ref(v.rule_id)] = v.rule_id
+            for pid in v.canonical_place_ids:
+                self._by_place_ref[place_ref_for_id(pid)] = v.rule_id
+                self._by_target_ref[place_ref_for_id(pid)] = v.rule_id
+
+    @classmethod
+    def load_default(cls) -> 'OfficialExclusiveAnswerBlockGuard':
+        geo_registry = CanonicalGeoRegistry.load_default()
+        gate = OfficialExclusiveNeutralityGate.load_default(registry=geo_registry)
+        # Cross-verify against commerce affiliate SSOT (must also contain all 10 venues).
+        affiliate_ids = frozenset(r.venue_id for r in OFFICIAL_ONLY_RULES)
+        if not gate.venue_ids.issubset(affiliate_ids):
+            missing = sorted(gate.venue_ids - affiliate_ids)
+            raise RuntimeError(f'OFFICIAL_ONLY_RULES missing official-exclusive venues: {missing}')
+        return cls(gate)
+
+    @property
+    def gate(self) -> OfficialExclusiveNeutralityGate:
+        return self._gate
+
+    @property
+    def venue_ids(self) -> frozenset[str]:
+        return self._gate.venue_ids
+
+    def match_official_exclusive_id(
+        self,
+        *,
+        target_ref: str | None = None,
+        place_ref: str | None = None,
+        venue_id: str | None = None,
+        place_id: str | None = None,
+        venue_name: str | None = None,
+        seller: str | None = None,
+        destination_url: str | None = None,
+    ) -> str | None:
+        if target_ref and target_ref in self._by_target_ref:
+            return self._by_target_ref[target_ref]
+        if place_ref and place_ref in self._by_place_ref:
+            return self._by_place_ref[place_ref]
+        if venue_id and venue_id in self._by_rule_id:
+            return venue_id
+        matched_gate = self._gate.match(
+            rule_id=venue_id,
+            canonical_id=place_id,
+            names=[venue_name, seller],
+            urls=[destination_url],
+        )
+        if matched_gate is not None:
+            return matched_gate.rule_id
+        matched_aff = match_official_only(
+            venue_id=venue_id,
+            venue_name=venue_name or seller,
+            destination_url=destination_url,
+        )
+        if matched_aff is not None:
+            return matched_aff.venue_id
+        return None
+
+
+@dataclass(frozen=True)
+class NeutralPlaceCandidate:
+    """Allowlist-only place ranking projection containing ZERO commission/margin/revenue fields."""
+
+    place_id: str
+    name: str
+    area_label: str
+    matches_intent: bool = True
+    available: bool = True
+    is_official: bool = False
+    traveler_fit_bps: int = 8000
+    distance_meters: int = 0
+    visit_minutes: int = 90
+    verified: bool = True
+    actions: tuple[str, ...] = ('focus', 'navigate')
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.place_id, str) or not self.place_id.strip():
+            raise ValueError('place_id is required')
+        if type(self.traveler_fit_bps) is not int or not (0 <= self.traveler_fit_bps <= 10000):
+            raise ValueError('traveler_fit_bps must be int in [0, 10000]')
+        if type(self.distance_meters) is not int or self.distance_meters < 0:
+            raise ValueError('distance_meters must be non-negative int')
+        if type(self.visit_minutes) is not int or self.visit_minutes < 0:
+            raise ValueError('visit_minutes must be non-negative int')
+
+
+_NEUTRAL_PLACE_FIELDS: frozenset[str] = frozenset({
+    'place_id',
+    'name',
+    'area_label',
+    'matches_intent',
+    'available',
+    'is_official',
+    'traveler_fit_bps',
+    'distance_meters',
+    'visit_minutes',
+    'verified',
+    'actions',
+})
+assert not (_NEUTRAL_PLACE_FIELDS & FORBIDDEN_REVENUE_FIELDS)
+
+
+def project_neutral_place_candidate(
+    raw: NeutralPlaceCandidate | Mapping[str, Any],
+) -> tuple[NeutralPlaceCandidate, int]:
+    """Strip all revenue/commission/partner-boost keys before place ranking (never reads their values)."""
+    if isinstance(raw, NeutralPlaceCandidate):
+        return raw, 0
+    if not isinstance(raw, Mapping):
+        raise TypeError('place candidate must be NeutralPlaceCandidate or Mapping')
+    stripped = sum(1 for k in raw.keys() if _is_forbidden_revenue_key(str(k)))
+
+    def _safe_get(field_name: str, default: Any) -> Any:
+        if field_name in _NEUTRAL_PLACE_FIELDS and not _is_forbidden_revenue_key(field_name):
+            return raw.get(field_name, default)
+        return default
+
+    raw_actions = _safe_get('actions', ('focus', 'navigate'))
+    actions_tuple = tuple(str(a) for a in raw_actions) if isinstance(raw_actions, (list, tuple)) else ('focus', 'navigate')
+    return (
+        NeutralPlaceCandidate(
+            place_id=str(_safe_get('place_id', '')),
+            name=str(_safe_get('name', '')),
+            area_label=str(_safe_get('area_label', '')),
+            matches_intent=bool(_safe_get('matches_intent', True)),
+            available=bool(_safe_get('available', True)),
+            is_official=bool(_safe_get('is_official', False)),
+            traveler_fit_bps=int(_safe_get('traveler_fit_bps', 8000)),
+            distance_meters=int(_safe_get('distance_meters', 0)),
+            visit_minutes=int(_safe_get('visit_minutes', 90)),
+            verified=bool(_safe_get('verified', True)),
+            actions=actions_tuple,
+        ),
+        stripped,
+    )
+
+
+def rank_places_neutrally(
+    candidates: Sequence[NeutralPlaceCandidate | Mapping[str, Any]],
+) -> tuple[NeutralPlaceCandidate, ...]:
+    """Deterministic traveler-centric ranking with strictly zero commission/margin influence (R11)."""
+    projected = [project_neutral_place_candidate(c)[0] for c in candidates]
+    return tuple(
+        sorted(
+            projected,
+            key=lambda c: (
+                0 if c.matches_intent else 1,
+                0 if c.available else 1,
+                0 if c.is_official else 1,
+                0 if c.verified else 1,
+                -c.traveler_fit_bps,
+                c.distance_meters,
+                c.place_id,
+            ),
+        )
+    )
+
+
+# ---------------------------------------------------------------------------
+# Validation Errors & Closed Validator
+# ---------------------------------------------------------------------------
+
+
+class AnswerBlockV2ValidationError(ValueError):
+    """Fail-closed validation error carrying a canonical machine-readable rejection code."""
+
+    def __init__(self, code: str, message: str, *, path: str = '$') -> None:
+        super().__init__(f'[{code}] {path}: {message}')
+        self.code = code
+        self.message = message
+        self.path = path
+
+
+class OfficialExclusiveCommerceForbiddenError(AnswerBlockV2ValidationError):
+    """Raised when a commerce_action_card targets one of the 10 official-exclusive attractions (R11)."""
+
+    def __init__(self, venue_id: str, *, path: str = '$') -> None:
+        super().__init__(
+            'official_exclusive_commerce_forbidden',
+            f'official-exclusive venue {venue_id!r} strictly forbids commerce_action_card / commission links',
+            path=path,
+        )
+        self.venue_id = venue_id
+
+
+_SCHEMA_CACHE: tuple[dict[str, Any], Draft202012Validator] | None = None
+_PLACE_THUMB_REGISTRY_CACHE: PlaceThumbRegistry | None = None
+_OFFICIAL_GUARD_CACHE: OfficialExclusiveAnswerBlockGuard | None = None
+
+
+def load_answer_block_v2_schema(*, verify_digest: bool = True) -> dict[str, Any]:
+    """Load the locked `contracts/ui/AnswerBlock-v2.schema.json` and optionally verify its SHA-256."""
+    raw_bytes = ANSWER_BLOCK_V2_SCHEMA_PATH.read_bytes()
+    if verify_digest:
+        digest = hashlib.sha256(raw_bytes).hexdigest()
+        if digest != LOCKED_ANSWER_BLOCK_V2_SCHEMA_SHA256:
+            raise RuntimeError(
+                f'AnswerBlock-v2.schema.json SHA-256 mismatch: expected '
+                f'{LOCKED_ANSWER_BLOCK_V2_SCHEMA_SHA256}, got {digest}'
+            )
+    return json.loads(raw_bytes.decode('utf-8'))
+
+
+def get_answer_block_v2_validator() -> Draft202012Validator:
+    global _SCHEMA_CACHE
+    if _SCHEMA_CACHE is None:
+        schema = load_answer_block_v2_schema(verify_digest=True)
+        Draft202012Validator.check_schema(schema)
+        _SCHEMA_CACHE = (schema, Draft202012Validator(schema, format_checker=FormatChecker()))
+    return _SCHEMA_CACHE[1]
+
+
+def get_default_place_thumb_registry() -> PlaceThumbRegistry:
+    global _PLACE_THUMB_REGISTRY_CACHE
+    if _PLACE_THUMB_REGISTRY_CACHE is None:
+        _PLACE_THUMB_REGISTRY_CACHE = PlaceThumbRegistry.load_default()
+    return _PLACE_THUMB_REGISTRY_CACHE
+
+
+def get_default_official_exclusive_guard() -> OfficialExclusiveAnswerBlockGuard:
+    global _OFFICIAL_GUARD_CACHE
+    if _OFFICIAL_GUARD_CACHE is None:
+        _OFFICIAL_GUARD_CACHE = OfficialExclusiveAnswerBlockGuard.load_default()
+    return _OFFICIAL_GUARD_CACHE
+
+
+def _normalize_now(now: datetime | None) -> datetime:
+    if now is None:
+        return datetime.now(timezone.utc)
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError('now must be timezone-aware')
+    return now.astimezone(timezone.utc)
+
+
+def _parse_rfc3339_datetime(raw: Any, *, path: str) -> datetime:
+    if not isinstance(raw, str) or len(raw) > 36 or not RFC3339_DT_RE.fullmatch(raw):
+        raise AnswerBlockV2ValidationError(
+            'invalid_time_window',
+            f'timestamp must be timezone-aware RFC3339 date-time (<=36 chars), got {raw!r}',
+            path=path,
+        )
+    normalized = f'{raw[:-1]}+00:00' if raw.endswith(('Z', 'z')) else raw
+    try:
+        parsed = datetime.fromisoformat(normalized)
+    except ValueError as exc:
+        raise AnswerBlockV2ValidationError(
+            'invalid_time_window', f'unparseable RFC3339 timestamp: {raw!r}', path=path
+        ) from exc
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise AnswerBlockV2ValidationError(
+            'invalid_time_window', f'timestamp missing timezone offset: {raw!r}', path=path
+        )
+    return parsed.astimezone(timezone.utc)
+
+
+def _assert_uuid_lower(value: Any, *, path: str) -> str:
+    if not isinstance(value, str) or not UUID_LOWER_RE.fullmatch(value):
+        raise AnswerBlockV2ValidationError(
+            'invalid_uuid', f'expected lowercase canonical UUID, got {value!r}', path=path
+        )
+    return value
+
+
+def _assert_strict_int(value: Any, *, lo: int, hi: int, path: str) -> int:
+    if type(value) is not int or not (lo <= value <= hi):
+        raise AnswerBlockV2ValidationError(
+            'invalid_type', f'expected integer in [{lo}, {hi}], got {value!r}', path=path
+        )
+    return value
+
+
+def _assert_safe_string(value: Any, *, max_len: int, path: str) -> str:
+    if not isinstance(value, str) or not (1 <= len(value) <= max_len):
+        raise AnswerBlockV2ValidationError(
+            'schema_violation', f'expected string with length 1..{max_len}', path=path
+        )
+    if RAW_URL_RE.search(value):
+        raise AnswerBlockV2ValidationError(
+            'raw_url', 'raw URL or mailto:/tel: scheme is strictly forbidden in AnswerBlock.v2 text', path=path
+        )
+    if not SAFE_TEXT_RE.fullmatch(value):
+        raise AnswerBlockV2ValidationError(
+            'invalid_control_or_bidi',
+            'control characters, BiDi overrides/isolates, or HTML angle brackets are forbidden',
+            path=path,
+        )
+    return value
+
+
+def _assert_no_bool_ints_anywhere(obj: Any, *, path: str = '$') -> None:
+    """Reject Python `bool` masquerading as JSON integer on integer fields before jsonschema checks."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            sub_path = f'{path}.{k}'
+            if k in ('revision', 'ordinal', 'day', 'day_count', 'plan_revision', 'change_count') and isinstance(v, bool):
+                raise AnswerBlockV2ValidationError(
+                    'invalid_type', f'boolean is not valid for integer field {k!r}', path=sub_path
+                )
+            _assert_no_bool_ints_anywhere(v, path=sub_path)
+    elif isinstance(obj, list):
+        for idx, elem in enumerate(obj):
+            _assert_no_bool_ints_anywhere(elem, path=f'{path}[{idx}]')
+
+
+def _precheck_canonical_semantics(
+    batch: Mapping[str, Any],
+    *,
+    now_utc: datetime,
+    authorized_tools: frozenset[str] | None,
+    official_guard: OfficialExclusiveAnswerBlockGuard,
+    commerce_target_metadata: Mapping[str, Mapping[str, str]] | None,
+) -> None:
+    """Deterministic semantic & security checks returning exact canonical rejection codes."""
+    if not isinstance(batch, Mapping):
+        raise AnswerBlockV2ValidationError('schema_violation', 'batch must be a JSON object', path='$')
+
+    _assert_no_bool_ints_anywhere(batch)
+
+    if batch.get('schema') != ANSWER_BLOCK_V2_SCHEMA_VERSION:
+        raise AnswerBlockV2ValidationError(
+            'schema_violation', f'schema must be {ANSWER_BLOCK_V2_SCHEMA_VERSION!r}', path='$.schema'
+        )
+
+    for uuid_key in ('batch_id', 'view_ref', 'projection_id', 'authority_ref'):
+        if uuid_key in batch:
+            _assert_uuid_lower(batch.get(uuid_key), path=f'$.{uuid_key}')
+
+    release = batch.get('release')
+    risk = batch.get('risk')
+    if release == 'progressive' and risk not in ('R0', 'R1'):
+        raise AnswerBlockV2ValidationError(
+            'progressive_write_action',
+            f'progressive release permits only R0/R1 risk, got {risk!r}',
+            path='$.risk',
+        )
+    if release == 'verified_batch' and risk not in ('R2', 'R3'):
+        raise AnswerBlockV2ValidationError(
+            'schema_violation',
+            f'verified_batch release requires R2/R3 risk, got {risk!r}',
+            path='$.risk',
+        )
+
+    blocks = batch.get('blocks')
+    if not isinstance(blocks, list) or not (1 <= len(blocks) <= MAX_BLOCKS_PER_BATCH):
+        raise AnswerBlockV2ValidationError(
+            'schema_violation', f'blocks must be an array with 1..{MAX_BLOCKS_PER_BATCH} items', path='$.blocks'
+        )
+
+    seen_block_ids: set[str] = set()
+    # Maps (list_id, ordinal) -> item_ref across batch to catch conflicting slot assignments.
+    batch_slot_bindings: dict[tuple[str, int], str] = {}
+
+    def _validate_slot(slot_obj: Any, *, path: str, register_in_batch: bool = True) -> tuple[str, int, str]:
+        if not isinstance(slot_obj, Mapping):
+            raise AnswerBlockV2ValidationError('schema_violation', 'slot must be an object', path=path)
+        list_id = _assert_uuid_lower(slot_obj.get('list_id'), path=f'{path}.list_id')
+        ordinal = _assert_strict_int(slot_obj.get('ordinal'), lo=1, hi=128, path=f'{path}.ordinal')
+        item_ref = _assert_uuid_lower(slot_obj.get('item_ref'), path=f'{path}.item_ref')
+        if register_in_batch:
+            key = (list_id, ordinal)
+            prev = batch_slot_bindings.get(key)
+            if prev is not None and prev != item_ref:
+                raise AnswerBlockV2ValidationError(
+                    'duplicate_slot',
+                    f'slot ({list_id}, {ordinal}) bound to conflicting item_ref values',
+                    path=path,
+                )
+            batch_slot_bindings[key] = item_ref
+        return list_id, ordinal, item_ref
+
+    def _validate_place(place_obj: Any, *, path: str) -> tuple[str, int, str, str]:
+        if not isinstance(place_obj, Mapping):
+            raise AnswerBlockV2ValidationError('schema_violation', 'place must be an object', path=path)
+        list_id, ordinal, item_ref = _validate_slot(place_obj.get('slot'), path=f'{path}.slot')
+        place_ref = _assert_uuid_lower(place_obj.get('place_ref'), path=f'{path}.place_ref')
+        _assert_safe_string(place_obj.get('name'), max_len=96, path=f'{path}.name')
+        _assert_safe_string(place_obj.get('area_label'), max_len=96, path=f'{path}.area_label')
+        media = place_obj.get('media')
+        if isinstance(media, list):
+            for m_idx, media_item in enumerate(media):
+                m_path = f'{path}.media[{m_idx}]'
+                if isinstance(media_item, Mapping):
+                    _assert_uuid_lower(media_item.get('credit_ref'), path=f'{m_path}.credit_ref')
+                    _assert_uuid_lower(media_item.get('asset_ref'), path=f'{m_path}.asset_ref')
+        actions = place_obj.get('actions')
+        if isinstance(actions, list):
+            for a_idx, action in enumerate(actions):
+                if release == 'progressive' and action in WRITE_PLACE_ACTIONS:
+                    raise AnswerBlockV2ValidationError(
+                        'progressive_write_action',
+                        f'progressive release forbids write action {action!r}',
+                        path=f'{path}.actions[{a_idx}]',
+                    )
+        return list_id, ordinal, item_ref, place_ref
+
+    for idx, blk in enumerate(blocks):
+        b_path = f'$.blocks[{idx}]'
+        if not isinstance(blk, Mapping):
+            raise AnswerBlockV2ValidationError('schema_violation', 'block must be an object', path=b_path)
+        kind = blk.get('kind')
+        if not isinstance(kind, str) or kind not in ALL_BLOCK_KINDS:
+            raise AnswerBlockV2ValidationError(
+                'schema_violation', f'unknown block kind {kind!r}', path=f'{b_path}.kind'
+            )
+
+        block_id = _assert_uuid_lower(blk.get('block_id'), path=f'{b_path}.block_id')
+        if block_id in seen_block_ids:
+            raise AnswerBlockV2ValidationError(
+                'duplicate_block_id', f'duplicate block_id {block_id!r}', path=f'{b_path}.block_id'
+            )
+        seen_block_ids.add(block_id)
+
+        if release == 'progressive' and kind not in PROGRESSIVE_ALLOWED_BLOCK_KINDS:
+            raise AnswerBlockV2ValidationError(
+                'progressive_write_action',
+                f'progressive release forbids block kind {kind!r}',
+                path=f'{b_path}.kind',
+            )
+
+        if kind == 'prose':
+            runs = blk.get('runs')
+            if isinstance(runs, list):
+                for r_idx, run in enumerate(runs):
+                    r_path = f'{b_path}.runs[{r_idx}]'
+                    if not isinstance(run, Mapping):
+                        continue
+                    rtype = run.get('type')
+                    if rtype == 'text':
+                        _assert_safe_string(run.get('text'), max_len=768, path=f'{r_path}.text')
+                    elif rtype == 'entity':
+                        _assert_safe_string(run.get('label'), max_len=96, path=f'{r_path}.label')
+                        _validate_slot(run.get('slot'), path=f'{r_path}.slot')
+                    elif rtype == 'cite':
+                        _assert_safe_string(run.get('label'), max_len=96, path=f'{r_path}.label')
+                        _assert_uuid_lower(run.get('evidence_ref'), path=f'{r_path}.evidence_ref')
+
+        elif kind == 'place_card':
+            _validate_place(blk.get('place'), path=f'{b_path}.place')
+
+        elif kind == 'place_carousel':
+            places = blk.get('places')
+            if isinstance(places, list):
+                keys: list[tuple[str, int]] = []
+                list_ids: set[str] = set()
+                item_refs: set[str] = set()
+                place_refs: set[str] = set()
+                for p_idx, place_obj in enumerate(places):
+                    list_id, ordinal, item_ref, place_ref = _validate_place(
+                        place_obj, path=f'{b_path}.places[{p_idx}]'
+                    )
+                    key = (list_id, ordinal)
+                    if key in keys:
+                        raise AnswerBlockV2ValidationError(
+                            'duplicate_slot',
+                            f'duplicate (list_id, ordinal)={key} inside place_carousel',
+                            path=f'{b_path}.places[{p_idx}].slot',
+                        )
+                    if item_ref in item_refs or place_ref in place_refs:
+                        raise AnswerBlockV2ValidationError(
+                            'duplicate_slot',
+                            'duplicate place_ref or item_ref inside place_carousel',
+                            path=f'{b_path}.places[{p_idx}]',
+                        )
+                    keys.append(key)
+                    list_ids.add(list_id)
+                    item_refs.add(item_ref)
+                    place_refs.add(place_ref)
+                if len(list_ids) > 1:
+                    raise AnswerBlockV2ValidationError(
+                        'mixed_list_id',
+                        'all places in place_carousel must share a single list_id',
+                        path=f'{b_path}.places',
+                    )
+                if keys != sorted(keys):
+                    raise AnswerBlockV2ValidationError(
+                        'slot_order_invalid',
+                        'place_carousel slots must be in strictly ascending ordinal order',
+                        path=f'{b_path}.places',
+                    )
+
+        elif kind == 'trip_draft_card':
+            _assert_uuid_lower(blk.get('draft_ref'), path=f'{b_path}.draft_ref')
+            _assert_uuid_lower(blk.get('verified_plan_ref'), path=f'{b_path}.verified_plan_ref')
+            day_count = _assert_strict_int(blk.get('day_count'), lo=1, hi=60, path=f'{b_path}.day_count')
+            days = blk.get('days')
+            if not isinstance(days, list):
+                raise AnswerBlockV2ValidationError('invalid_day_sequence', 'days must be a list', path=f'{b_path}.days')
+            day_nums: list[int] = []
+            for d_idx, day_obj in enumerate(days):
+                d_path = f'{b_path}.days[{d_idx}]'
+                if not isinstance(day_obj, Mapping):
+                    raise AnswerBlockV2ValidationError('invalid_day_sequence', 'day must be an object', path=d_path)
+                day_no = _assert_strict_int(day_obj.get('day'), lo=1, hi=366, path=f'{d_path}.day')
+                day_nums.append(day_no)
+                segments = day_obj.get('segments')
+                if isinstance(segments, list):
+                    for s_idx, seg in enumerate(segments):
+                        s_path = f'{d_path}.segments[{s_idx}]'
+                        if not isinstance(seg, Mapping):
+                            continue
+                        _assert_uuid_lower(seg.get('leg_ref'), path=f'{s_path}.leg_ref')
+                        city_key = seg.get('city_key')
+                        if not isinstance(city_key, str) or not CITY_KEY_CN_RE.fullmatch(city_key):
+                            raise AnswerBlockV2ValidationError(
+                                'schema_violation', f'invalid city_key {city_key!r}', path=f'{s_path}.city_key'
+                            )
+                        _assert_safe_string(seg.get('city_label'), max_len=96, path=f'{s_path}.city_label')
+                        stops = seg.get('stops')
+                        if isinstance(stops, list):
+                            seg_slots: set[tuple[str, int]] = set()
+                            for st_idx, st in enumerate(stops):
+                                l_id, ord_n, _ = _validate_slot(st, path=f'{s_path}.stops[{st_idx}]')
+                                if (l_id, ord_n) in seg_slots:
+                                    raise AnswerBlockV2ValidationError(
+                                        'duplicate_slot',
+                                        f'duplicate stop slot ({l_id}, {ord_n}) in segment',
+                                        path=f'{s_path}.stops[{st_idx}]',
+                                    )
+                                seg_slots.add((l_id, ord_n))
+            expected_days = list(range(1, day_count + 1))
+            if day_nums != expected_days:
+                raise AnswerBlockV2ValidationError(
+                    'invalid_day_sequence',
+                    f'days must be contiguous 1..{day_count}, got {day_nums}',
+                    path=f'{b_path}.days',
+                )
+
+        elif kind == 'trip_diff_card':
+            _assert_uuid_lower(blk.get('proposal_ref'), path=f'{b_path}.proposal_ref')
+            _assert_uuid_lower(blk.get('journey_ref'), path=f'{b_path}.journey_ref')
+            _assert_uuid_lower(blk.get('read_set_ref'), path=f'{b_path}.read_set_ref')
+            exp_dt = _parse_rfc3339_datetime(blk.get('expires_at'), path=f'{b_path}.expires_at')
+            if exp_dt <= now_utc:
+                raise AnswerBlockV2ValidationError(
+                    'expired_block', 'trip_diff_card expires_at must be in the future', path=f'{b_path}.expires_at'
+                )
+
+        elif kind == 'tool_action_strip':
+            entries = blk.get('entries')
+            if isinstance(entries, list):
+                for e_idx, entry in enumerate(entries):
+                    e_path = f'{b_path}.entries[{e_idx}]'
+                    if not isinstance(entry, Mapping):
+                        continue
+                    tool_id = entry.get('tool')
+                    if not isinstance(tool_id, str) or tool_id not in REGISTERED_TOOLS_SET:
+                        raise AnswerBlockV2ValidationError(
+                            'unregistered_tool',
+                            f'tool {tool_id!r} is not in the 22 registered tools',
+                            path=f'{e_path}.tool',
+                        )
+                    if authorized_tools is not None and tool_id not in authorized_tools:
+                        raise AnswerBlockV2ValidationError(
+                            'tool_unauthorized',
+                            f'tool {tool_id!r} is not authorized in the active tool matrix',
+                            path=f'{e_path}.tool',
+                        )
+                    pref = entry.get('parameters_ref')
+                    if pref is not None:
+                        _assert_uuid_lower(pref, path=f'{e_path}.parameters_ref')
+
+        elif kind == 'inline_widget':
+            _assert_uuid_lower(blk.get('snapshot_ref'), path=f'{b_path}.snapshot_ref')
+            obs_dt = _parse_rfc3339_datetime(blk.get('observed_at'), path=f'{b_path}.observed_at')
+            exp_dt = _parse_rfc3339_datetime(blk.get('expires_at'), path=f'{b_path}.expires_at')
+            if exp_dt <= now_utc:
+                raise AnswerBlockV2ValidationError(
+                    'expired_widget',
+                    'inline_widget expires_at is expired at evaluation time',
+                    path=f'{b_path}.expires_at',
+                )
+            if exp_dt <= obs_dt:
+                raise AnswerBlockV2ValidationError(
+                    'invalid_time_window',
+                    'inline_widget expires_at must be strictly after observed_at',
+                    path=f'{b_path}.expires_at',
+                )
+
+        elif kind == 'verified_link_card':
+            _assert_uuid_lower(blk.get('evidence_ref'), path=f'{b_path}.evidence_ref')
+            _assert_uuid_lower(blk.get('target_ref'), path=f'{b_path}.target_ref')
+            _assert_uuid_lower(blk.get('policy_ref'), path=f'{b_path}.policy_ref')
+            _assert_safe_string(blk.get('label'), max_len=96, path=f'{b_path}.label')
+            exp_dt = _parse_rfc3339_datetime(blk.get('expires_at'), path=f'{b_path}.expires_at')
+            if exp_dt <= now_utc:
+                raise AnswerBlockV2ValidationError(
+                    'expired_block',
+                    'verified_link_card expires_at must be in the future',
+                    path=f'{b_path}.expires_at',
+                )
+
+        elif kind == 'commerce_action_card':
+            _assert_uuid_lower(blk.get('offer_ref'), path=f'{b_path}.offer_ref')
+            target_ref = _assert_uuid_lower(blk.get('target_ref'), path=f'{b_path}.target_ref')
+            _assert_uuid_lower(blk.get('cancellation_ref'), path=f'{b_path}.cancellation_ref')
+            _assert_uuid_lower(blk.get('policy_ref'), path=f'{b_path}.policy_ref')
+            seller = _assert_safe_string(blk.get('seller'), max_len=96, path=f'{b_path}.seller')
+            mor = _assert_safe_string(blk.get('mor'), max_len=96, path=f'{b_path}.mor')
+            exp_dt = _parse_rfc3339_datetime(blk.get('expires_at'), path=f'{b_path}.expires_at')
+            if exp_dt <= now_utc:
+                raise AnswerBlockV2ValidationError(
+                    'expired_commerce_offer',
+                    'commerce_action_card expires_at is expired; stale quotes must never be emitted',
+                    path=f'{b_path}.expires_at',
+                )
+            # ADR-0018 R11: 10 official-exclusive attractions strictly forbid commerce_action_card!
+            meta = (commerce_target_metadata or {}).get(target_ref) or {}
+            exclusive_id = official_guard.match_official_exclusive_id(
+                target_ref=target_ref,
+                place_ref=meta.get('place_ref'),
+                venue_id=meta.get('venue_id'),
+                place_id=meta.get('place_id'),
+                venue_name=meta.get('venue_name'),
+                seller=seller,
+                destination_url=meta.get('destination_url'),
+            )
+            if exclusive_id is None:
+                exclusive_id = official_guard.match_official_exclusive_id(seller=mor)
+            if exclusive_id is not None:
+                raise OfficialExclusiveCommerceForbiddenError(exclusive_id, path=b_path)
+
+
+def _contains_validator(error: Any, validator_name: str) -> bool:
+    if getattr(error, 'validator', None) == validator_name:
+        return True
+    for child in getattr(error, 'context', ()) or ():
+        if _contains_validator(child, validator_name):
+            return True
+    return False
+
+
+def validate_answer_block_v2_batch(
+    batch: Mapping[str, Any],
+    *,
+    now: datetime | None = None,
+    authorized_tools: Iterable[str] | None = None,
+    official_guard: OfficialExclusiveAnswerBlockGuard | None = None,
+    commerce_target_metadata: Mapping[str, Mapping[str, str]] | None = None,
+) -> dict[str, Any]:
+    """Validate an outbound `AnswerBlock.v2` batch against the locked closed Schema + semantic rules.
+
+    Raises `AnswerBlockV2ValidationError` on ANY structural, semantic, expiry, tool-auth, or R11
+    official-exclusive violation. Returns a defensive deep copy on success.
+    """
+    now_utc = _normalize_now(now)
+    auth_tools = None if authorized_tools is None else frozenset(authorized_tools)
+    guard = official_guard if official_guard is not None else get_default_official_exclusive_guard()
+
+    # 1. Payload byte size check (migration 0083 budget: 262_144 UTF-8 bytes).
+    try:
+        serialized = json.dumps(batch, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    except (TypeError, ValueError) as exc:
+        raise AnswerBlockV2ValidationError('schema_violation', f'non-serializable batch: {exc}') from exc
+    if len(serialized) > MAX_ANSWER_BLOCK_V2_BYTES:
+        raise AnswerBlockV2ValidationError(
+            'payload_too_large',
+            f'AnswerBlock.v2 payload exceeds {MAX_ANSWER_BLOCK_V2_BYTES} UTF-8 bytes ({len(serialized)})',
+        )
+
+    # 2. Canonical semantic & security pre-checks (yields deterministic rejection codes).
+    _precheck_canonical_semantics(
+        batch,
+        now_utc=now_utc,
+        authorized_tools=auth_tools,
+        official_guard=guard,
+        commerce_target_metadata=commerce_target_metadata,
+    )
+
+    # 3. Authoritative Draft 2020-12 closed JSON Schema validation (`additionalProperties: false`).
+    validator = get_answer_block_v2_validator()
+    errors = sorted(validator.iter_errors(batch), key=lambda e: list(e.absolute_path))
+    if errors:
+        first = errors[0]
+        err_path = '$' + ''.join(f'[{p}]' if isinstance(p, int) else f'.{p}' for p in first.absolute_path)
+        if _contains_validator(first, 'additionalProperties'):
+            raise AnswerBlockV2ValidationError('additional_property', first.message, path=err_path)
+        raise AnswerBlockV2ValidationError('schema_violation', first.message, path=err_path)
+
+    return deepcopy(dict(batch))
+
+
+# ---------------------------------------------------------------------------
+# Expired Offer & Widget Automatic Degradation
+# ---------------------------------------------------------------------------
+
+
+def _expiry_notice_text(kind: Literal['commerce_action_card', 'inline_widget'], locale: str) -> str:
+    is_zh = str(locale or '').lower().startswith('zh')
+    if kind == 'commerce_action_card':
+        return (
+            '该合作报价已过期，暂不展示旧价格，请重新获取最新报价。'
+            if is_zh
+            else 'This partner quote has expired. Outdated prices are hidden; request a fresh quote.'
+        )
+    return (
+        '该实时卡片数据已过期，请刷新获取最新信息。'
+        if is_zh
+        else 'This live card has expired. Refresh to view current information.'
+    )
+
+
+def degrade_expired_answer_blocks(
+    batch: Mapping[str, Any],
+    *,
+    now: datetime | None = None,
+    locale: str = 'zh',
+    authorized_tools: Iterable[str] | None = None,
+    official_guard: OfficialExclusiveAnswerBlockGuard | None = None,
+    commerce_target_metadata: Mapping[str, Mapping[str, str]] | None = None,
+) -> tuple[dict[str, Any], tuple[str, ...]]:
+    """Replace expired `commerce_action_card` / `inline_widget` blocks with explicit expiry prose.
+
+    Never renders stale prices or expired live data. Validates the resulting batch strictly before
+    returning `(validated_batch, degraded_original_block_ids)`.
+    """
+    now_utc = _normalize_now(now)
+    mutated = deepcopy(dict(batch))
+    blocks = mutated.get('blocks')
+    if not isinstance(blocks, list):
+        validate_answer_block_v2_batch(
+            mutated,
+            now=now_utc,
+            authorized_tools=authorized_tools,
+            official_guard=official_guard,
+            commerce_target_metadata=commerce_target_metadata,
+        )
+        return mutated, ()
+
+    degraded_ids: list[str] = []
+    new_blocks: list[dict[str, Any]] = []
+    existing_ids = {str(b.get('block_id')) for b in blocks if isinstance(b, Mapping)}
+    for idx, blk in enumerate(blocks):
+        if not isinstance(blk, Mapping):
+            new_blocks.append(blk)
+            continue
+        kind = blk.get('kind')
+        if kind in ('commerce_action_card', 'inline_widget'):
+            is_expired = False
+            try:
+                exp_dt = _parse_rfc3339_datetime(blk.get('expires_at'), path=f'$.blocks[{idx}].expires_at')
+                if exp_dt <= now_utc:
+                    is_expired = True
+                elif kind == 'inline_widget':
+                    obs_dt = _parse_rfc3339_datetime(blk.get('observed_at'), path=f'$.blocks[{idx}].observed_at')
+                    if exp_dt <= obs_dt:
+                        is_expired = True
+            except AnswerBlockV2ValidationError:
+                is_expired = True
+
+            if is_expired:
+                orig_id = str(blk.get('block_id') or f'expired-{idx}')
+                degraded_ids.append(orig_id)
+                replacement_id = str(uuid5(DEGRADED_BLOCK_NAMESPACE, f'expired:{orig_id}:{idx}'))
+                while replacement_id in existing_ids:
+                    replacement_id = str(uuid5(DEGRADED_BLOCK_NAMESPACE, f'expired:{replacement_id}'))
+                existing_ids.add(replacement_id)
+                new_blocks.append({
+                    'kind': 'prose',
+                    'block_id': replacement_id,
+                    'runs': [
+                        {
+                            'type': 'text',
+                            'text': _expiry_notice_text(kind, locale),
+                        }
+                    ],
+                })
+                continue
+        new_blocks.append(dict(blk))
+
+    mutated['blocks'] = new_blocks
+    validated = validate_answer_block_v2_batch(
+        mutated,
+        now=now_utc,
+        authorized_tools=authorized_tools,
+        official_guard=official_guard,
+        commerce_target_metadata=commerce_target_metadata,
+    )
+    return validated, tuple(degraded_ids)
+
+
+# ---------------------------------------------------------------------------
+# Typed Outbound Block & Batch Constructors
+# ---------------------------------------------------------------------------
+
+
+def build_slot(*, list_id: str, ordinal: int, item_ref: str) -> dict[str, Any]:
+    return {
+        'list_id': list_id,
+        'ordinal': ordinal,
+        'item_ref': item_ref,
+    }
+
+
+def build_prose_block(*, block_id: str, runs: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    return {
+        'kind': 'prose',
+        'block_id': block_id,
+        'runs': [dict(r) for r in runs],
+    }
+
+
+def build_place_object(
+    *,
+    place_id: str,
+    name: str,
+    area_label: str,
+    slot: Mapping[str, Any],
+    actions: Sequence[str] = ('focus', 'navigate'),
+    thumb_registry: PlaceThumbRegistry | None = None,
+    media: Sequence[Mapping[str, Any]] | None = None,
+) -> dict[str, Any]:
+    registry = thumb_registry if thumb_registry is not None else get_default_place_thumb_registry()
+    resolved_media = [dict(m) for m in media] if media is not None else registry.media_for_place_id(place_id)
+    return {
+        'slot': dict(slot),
+        'place_ref': place_ref_for_id(place_id),
+        'name': name,
+        'area_label': area_label,
+        'media': resolved_media,
+        'actions': list(actions),
+    }
+
+
+def build_place_card_block(
+    *,
+    block_id: str,
+    place: Mapping[str, Any],
+) -> dict[str, Any]:
+    return {
+        'kind': 'place_card',
+        'block_id': block_id,
+        'place': dict(place),
+    }
+
+
+def build_neutral_place_carousel_block(
+    *,
+    block_id: str,
+    list_id: str,
+    candidates: Sequence[NeutralPlaceCandidate | Mapping[str, Any]],
+    release: Literal['progressive', 'verified_batch'] = 'verified_batch',
+    thumb_registry: PlaceThumbRegistry | None = None,
+    max_places: int = 6,
+) -> dict[str, Any]:
+    """Build a neutrally ranked `place_carousel` block (R11 commission-permutation invariant)."""
+    ranked = rank_places_neutrally(candidates)[: max(2, min(6, max_places))]
+    if len(ranked) < 2:
+        raise AnswerBlockV2ValidationError(
+            'schema_violation', 'place_carousel requires at least 2 distinct places'
+        )
+    registry = thumb_registry if thumb_registry is not None else get_default_place_thumb_registry()
+    places: list[dict[str, Any]] = []
+    for ordinal, cand in enumerate(ranked, start=1):
+        allowed_actions = [
+            a for a in cand.actions
+            if (a in READ_ONLY_PLACE_ACTIONS if release == 'progressive' else a in ALL_PLACE_ACTIONS)
+        ]
+        # Deduplicate while preserving order, capped at 4.
+        deduped_actions = list(dict.fromkeys(allowed_actions))[:4]
+        item_ref = str(uuid5(PLACE_REF_NAMESPACE, f'g2c:slot_item:{list_id}:{cand.place_id}'))
+        places.append(
+            build_place_object(
+                place_id=cand.place_id,
+                name=cand.name,
+                area_label=cand.area_label,
+                slot=build_slot(list_id=list_id, ordinal=ordinal, item_ref=item_ref),
+                actions=deduped_actions,
+                thumb_registry=registry,
+            )
+        )
+    return {
+        'kind': 'place_carousel',
+        'block_id': block_id,
+        'places': places,
+    }
+
+
+def build_trip_draft_card_block(
+    *,
+    block_id: str,
+    draft_ref: str,
+    plan_revision: int,
+    days: Sequence[Mapping[str, Any]],
+    verified_plan_ref: str,
+    transfer_refs: Sequence[str] = (),
+) -> dict[str, Any]:
+    days_list = [dict(d) for d in days]
+    return {
+        'kind': 'trip_draft_card',
+        'block_id': block_id,
+        'draft_ref': draft_ref,
+        'plan_revision': plan_revision,
+        'days': days_list,
+        'action': 'review_draft',
+        'day_count': len(days_list),
+        'verified_plan_ref': verified_plan_ref,
+        'transfer_refs': list(transfer_refs),
+    }
+
+
+def build_trip_diff_card_block(
+    *,
+    block_id: str,
+    proposal_ref: str,
+    expires_at: str,
+    change_count: int,
+    journey_ref: str,
+    read_set_ref: str,
+) -> dict[str, Any]:
+    return {
+        'kind': 'trip_diff_card',
+        'block_id': block_id,
+        'proposal_ref': proposal_ref,
+        'expires_at': expires_at,
+        'change_count': change_count,
+        'action': 'review_diff',
+        'journey_ref': journey_ref,
+        'read_set_ref': read_set_ref,
+        'diff_version': 'journey-diff.2',
+    }
+
+
+def build_tool_action_strip_block(
+    *,
+    block_id: str,
+    entries: Sequence[tuple[str, str | None]],
+    authorized_tools: Iterable[str] | None = None,
+) -> dict[str, Any]:
+    auth_set = REGISTERED_TOOLS_SET if authorized_tools is None else (frozenset(authorized_tools) & REGISTERED_TOOLS_SET)
+    wire_entries: list[dict[str, Any]] = []
+    for tool_id, params_ref in entries:
+        if tool_id not in REGISTERED_TOOLS_SET:
+            raise AnswerBlockV2ValidationError('unregistered_tool', f'unregistered tool {tool_id!r}')
+        if tool_id not in auth_set:
+            raise AnswerBlockV2ValidationError('tool_unauthorized', f'unauthorized tool {tool_id!r}')
+        wire_entries.append({'tool': tool_id, 'parameters_ref': params_ref})
+    return {
+        'kind': 'tool_action_strip',
+        'block_id': block_id,
+        'entries': wire_entries,
+    }
+
+
+def build_inline_widget_block(
+    *,
+    block_id: str,
+    widget: Literal['weather', 'fx', 'route', 'reminder'],
+    snapshot_ref: str,
+    observed_at: str,
+    expires_at: str,
+) -> dict[str, Any]:
+    return {
+        'kind': 'inline_widget',
+        'block_id': block_id,
+        'widget': widget,
+        'snapshot_ref': snapshot_ref,
+        'observed_at': observed_at,
+        'expires_at': expires_at,
+    }
+
+
+def build_verified_link_card_block(
+    *,
+    block_id: str,
+    evidence_ref: str,
+    target_ref: str,
+    scope: Literal['official_only', 'source'],
+    label: str,
+    expires_at: str,
+    policy_ref: str,
+) -> dict[str, Any]:
+    return {
+        'kind': 'verified_link_card',
+        'block_id': block_id,
+        'evidence_ref': evidence_ref,
+        'target_ref': target_ref,
+        'scope': scope,
+        'label': label,
+        'expires_at': expires_at,
+        'action': 'review_source',
+        'policy_ref': policy_ref,
+    }
+
+
+def build_official_only_link_card_for_venue(
+    *,
+    block_id: str,
+    venue_id: str,
+    evidence_ref: str,
+    policy_ref: str,
+    expires_at: str,
+    locale: str = 'zh',
+    official_guard: OfficialExclusiveAnswerBlockGuard | None = None,
+) -> dict[str, Any]:
+    """Construct an official-only `verified_link_card` (`scope == "official_only"`) for an exclusive venue."""
+    guard = official_guard if official_guard is not None else get_default_official_exclusive_guard()
+    venue = guard.gate.match(rule_id=venue_id)
+    if venue is None:
+        raise AnswerBlockV2ValidationError('schema_violation', f'unknown official-exclusive venue_id {venue_id!r}')
+    is_zh = str(locale or '').lower().startswith('zh')
+    label = f'{venue.name_zh}官方渠道' if is_zh else f'{venue.name_en} Official Channel'
+    return build_verified_link_card_block(
+        block_id=block_id,
+        evidence_ref=evidence_ref,
+        target_ref=official_venue_target_ref(venue.rule_id),
+        scope='official_only',
+        label=label[:96],
+        expires_at=expires_at,
+        policy_ref=policy_ref,
+    )
+
+
+def build_commerce_action_card_block(
+    *,
+    block_id: str,
+    category: Literal['hotel', 'flight', 'pickup', 'connectivity', 'local_service'],
+    offer_ref: str,
+    target_ref: str,
+    seller: str,
+    mor: str,
+    cancellation_ref: str,
+    suitability: Literal['verified', 'unknown'],
+    expires_at: str,
+    policy_ref: str,
+    venue_id: str | None = None,
+    place_id: str | None = None,
+    venue_name: str | None = None,
+    destination_url: str | None = None,
+    official_guard: OfficialExclusiveAnswerBlockGuard | None = None,
+) -> dict[str, Any]:
+    """Build a `commerce_action_card` after hard-asserting ADR-0018 R11 (zero official-exclusive overlap)."""
+    guard = official_guard if official_guard is not None else get_default_official_exclusive_guard()
+    exclusive_id = guard.match_official_exclusive_id(
+        target_ref=target_ref,
+        venue_id=venue_id,
+        place_id=place_id,
+        venue_name=venue_name,
+        seller=seller,
+        destination_url=destination_url,
+    )
+    if exclusive_id is None:
+        exclusive_id = guard.match_official_exclusive_id(seller=mor)
+    if exclusive_id is not None:
+        raise OfficialExclusiveCommerceForbiddenError(exclusive_id)
+    return {
+        'kind': 'commerce_action_card',
+        'block_id': block_id,
+        'category': category,
+        'offer_ref': offer_ref,
+        'target_ref': target_ref,
+        'partner': True,
+        'seller': seller,
+        'mor': mor,
+        'cancellation_ref': cancellation_ref,
+        'suitability': suitability,
+        'expires_at': expires_at,
+        'action': 'review_partner',
+        'policy_ref': policy_ref,
+    }
+
+
+def build_answer_block_v2_batch(
+    *,
+    batch_id: str,
+    view_ref: str,
+    revision: int,
+    risk: Literal['R0', 'R1', 'R2', 'R3'],
+    release: Literal['progressive', 'verified_batch'],
+    blocks: Sequence[Mapping[str, Any]],
+    projection_id: str,
+    authority_ref: str,
+    now: datetime | None = None,
+    authorized_tools: Iterable[str] | None = None,
+    degrade_expired: bool = False,
+    locale: str = 'zh',
+    official_guard: OfficialExclusiveAnswerBlockGuard | None = None,
+    commerce_target_metadata: Mapping[str, Mapping[str, str]] | None = None,
+) -> dict[str, Any]:
+    """Build and strictly validate an outbound `AnswerBlock.v2` batch."""
+    candidate: dict[str, Any] = {
+        'schema': ANSWER_BLOCK_V2_SCHEMA_VERSION,
+        'batch_id': batch_id,
+        'view_ref': view_ref,
+        'revision': revision,
+        'risk': risk,
+        'release': release,
+        'blocks': [dict(b) for b in blocks],
+        'projection_id': projection_id,
+        'authority_ref': authority_ref,
+    }
+    if degrade_expired:
+        validated, _ = degrade_expired_answer_blocks(
+            candidate,
+            now=now,
+            locale=locale,
+            authorized_tools=authorized_tools,
+            official_guard=official_guard,
+            commerce_target_metadata=commerce_target_metadata,
+        )
+        return validated
+    return validate_answer_block_v2_batch(
+        candidate,
+        now=now,
+        authorized_tools=authorized_tools,
+        official_guard=official_guard,
+        commerce_target_metadata=commerce_target_metadata,
+    )
+
+
+def encode_answer_block_v2_effect(
+    batch: Mapping[str, Any],
+    *,
+    now: datetime | None = None,
+    authorized_tools: Iterable[str] | None = None,
+) -> str:
+    """Validate and serialize an `AnswerBlock.v2` batch as a stored `lio_answer_block_v2:` effect string."""
+    validated = validate_answer_block_v2_batch(batch, now=now, authorized_tools=authorized_tools)
+    return ANSWER_BLOCK_V2_EFFECT_PREFIX + json.dumps(validated, ensure_ascii=False, separators=(',', ':'))
+
+
+def decode_answer_block_v2_effect(
+    effect: str,
+    *,
+    now: datetime | None = None,
+    locale: str = 'zh',
+    degrade_expired: bool = True,
+    authorized_tools: Iterable[str] | None = None,
+) -> dict[str, Any] | None:
+    """Decode and strictly re-validate a stored `lio_answer_block_v2:` effect at read time.
+
+    Returns `None` fail-closed on malformed JSON or invalid schema; optionally degrades expired
+    commerce/widget blocks into explicit localized expiry notices instead of dropping the whole row.
+    """
+    if not isinstance(effect, str) or not effect.startswith(ANSWER_BLOCK_V2_EFFECT_PREFIX):
+        return None
+    raw_json = effect[len(ANSWER_BLOCK_V2_EFFECT_PREFIX):]
+    if len(raw_json.encode('utf-8')) > MAX_ANSWER_BLOCK_V2_BYTES:
+        return None
+    try:
+        parsed = json.loads(raw_json)
+    except ValueError:
+        return None
+    if not isinstance(parsed, dict):
+        return None
+    try:
+        if degrade_expired:
+            validated, _ = degrade_expired_answer_blocks(
+                parsed,
+                now=now,
+                locale=locale,
+                authorized_tools=authorized_tools,
+            )
+            return validated
+        return validate_answer_block_v2_batch(parsed, now=now, authorized_tools=authorized_tools)
+    except AnswerBlockV2ValidationError:
+        return None

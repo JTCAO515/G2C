@@ -148,16 +148,40 @@ public struct LioV4TurnMetrics: Equatable, Sendable {
 
     private static func hasReadableDisplayField(in object: [String: LioV4JSONValue]) -> Bool {
         if isDisqualifiedPayload(object) { return false }
-        if let blockType = object["type"]?.stringValue?.lowercased(),
+        let blockType = (object["kind"]?.stringValue ?? object["type"]?.stringValue)?.lowercased()
+        if let blockType,
            ["tool_action_strip", "skeleton", "clarify", "help", "metadata", "meta", "buttons"].contains(blockType) {
             return false
+        }
+        if blockType == "place_card", case .object(let placeObj)? = object["place"] {
+            return hasReadableDisplayField(in: placeObj)
+        }
+        if blockType == "place_carousel", case .array(let places)? = object["places"] {
+            return hasReadableArrayElement(places)
+        }
+        if blockType == "trip_diff_card",
+           isNonEmptyString(object["proposal_ref"]),
+           let changes = object["change_count"]?.intValue, changes >= 1 {
+            return true
+        }
+        if blockType == "inline_widget",
+           isNonEmptyString(object["widget"]),
+           isNonEmptyString(object["snapshot_ref"]) {
+            return true
+        }
+        if blockType == "commerce_action_card",
+           isNonEmptyString(object["seller"]),
+           isNonEmptyString(object["mor"]) {
+            return true
         }
         for key in displayKeys {
             if isNonEmptyString(object[key]) { return true }
         }
+        if isNonEmptyString(object["city_label"]) { return true }
         if case .array(let runs)? = object["runs"] {
             for run in runs {
-                if case .object(let runObj) = run, isNonEmptyString(runObj["text"]) {
+                if case .object(let runObj) = run,
+                   isNonEmptyString(runObj["text"]) || isNonEmptyString(runObj["label"]) {
                     return true
                 }
             }
@@ -165,6 +189,8 @@ public struct LioV4TurnMetrics: Equatable, Sendable {
         if case .array(let nested)? = object["stops"], hasReadableArrayElement(nested) { return true }
         if case .array(let nested)? = object["items"], hasReadableArrayElement(nested) { return true }
         if case .array(let nested)? = object["days"], hasReadableArrayElement(nested) { return true }
+        if case .array(let nested)? = object["segments"], hasReadableArrayElement(nested) { return true }
+        if case .array(let nested)? = object["places"], hasReadableArrayElement(nested) { return true }
         return false
     }
 
@@ -197,7 +223,7 @@ public struct LioV4TurnMetrics: Equatable, Sendable {
         if case .array(let blocks)? = payload["blocks"] {
             for blk in blocks {
                 guard case .object(let obj) = blk, !isDisqualifiedPayload(obj) else { continue }
-                let blockType = obj["type"]?.stringValue?.lowercased()
+                let blockType = (obj["kind"]?.stringValue ?? obj["type"]?.stringValue)?.lowercased()
                 if blockType == "prose" || blockType == "text" {
                     if isNonEmptyString(obj["text"]) || isNonEmptyString(obj["body"]) { return true }
                     if case .array(let runs)? = obj["runs"] {

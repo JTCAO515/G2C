@@ -298,6 +298,8 @@ public enum LioTimelineWire {
     public static let answerRichVersion = "LIO-answer-rich.1"
     /// `LIO-answer-rich.2` (#2836): rich.1 plus `show`, the new chain's catalogue cards (`cards.1`).
     public static let answerShowVersion = "LIO-answer-rich.2"
+    /// Build 109 WS-3: closed `AnswerBlock.v2` unified rich block protocol.
+    public static let answerBlockV2Version = "AnswerBlock.v2"
     public static let showCatalogVersion = "cards.1"
     public static let maximumShowCards = 4
 
@@ -321,15 +323,18 @@ public enum LioTimelineWire {
         /// `show.cards` of a rich.2 row (#2836), each card's JSON object as sent, in order. The App's card catalogue
         /// reads each one and leaves out what it cannot draw.
         public let show: [Data]
+        /// Build 109 WS-3: validated closed `AnswerBlock.v2` batch decoded under `AnswerBlock.v2`.
+        public let answerBlockV2: LioV4AnswerBlockV2Batch?
 
         public init(entities: [Entity] = [], cards: [Card] = [], memoryPrompt: Bool = false, memoryUsed: MemoryUsed? = nil,
-                    tripReceipt: TripReceipt? = nil, show: [Data] = []) {
+                    tripReceipt: TripReceipt? = nil, show: [Data] = [], answerBlockV2: LioV4AnswerBlockV2Batch? = nil) {
             self.show = show
             self.entities = entities
             self.cards = cards
             self.memoryPrompt = memoryPrompt
             self.memoryUsed = memoryUsed
             self.tripReceipt = tripReceipt
+            self.answerBlockV2 = answerBlockV2
         }
     }
 
@@ -511,15 +516,15 @@ public enum LioTimelineWire {
         // failed row (`.serviceLimit`, `.unavailable`); a row still being answered carries no `rich`.
         var rich: Rich?
         switch state {
-        case .completed: rich = validRich(wire.rich, answerShown: !wire.answer.isEmpty)
-        case .serviceLimit, .unavailable: rich = validRich(wire.rich, answerShown: false)
+        case .completed: rich = validRich(wire.rich, answerShown: !wire.answer.isEmpty, allowAnswerBlockV2: true)
+        case .serviceLimit, .unavailable: rich = validRich(wire.rich, answerShown: false, allowAnswerBlockV2: false)
         case .waiting, .answering: rich = nil
         }
         // A plan reply carries no cards (contract: `cards` needs `trip = null`). What it may carry is the places, the
-        // memories its plan was based on (`memory` has no `trip = null` rule) and the receipt, which is what a plan reply is for.
+        // memories its plan was based on (`memory` has no `trip = null` rule), `answerBlockV2`, and the receipt.
         if trip != nil, let kept = rich {
-            rich = kept.entities.isEmpty && kept.memoryUsed == nil && kept.tripReceipt == nil ? nil
-                : Rich(entities: kept.entities, memoryUsed: kept.memoryUsed, tripReceipt: kept.tripReceipt)
+            rich = kept.entities.isEmpty && kept.memoryUsed == nil && kept.tripReceipt == nil && kept.answerBlockV2 == nil ? nil
+                : Rich(entities: kept.entities, memoryUsed: kept.memoryUsed, tripReceipt: kept.tripReceipt, answerBlockV2: kept.answerBlockV2)
         }
         return Message(id: wire.messageID, question: wire.text, answer: wire.answer, state: state,
                        activity: wire.activity, sources: sources, trip: trip, memoryTags: tags,
@@ -529,12 +534,20 @@ public enum LioTimelineWire {
     /// Each part is read on its own. An entity or card that fails its rule is dropped alone; a list over its limit is
     /// dropped whole; another version of `rich` is ignored; nothing left means no `rich`. `answerShown` is false on a row
     /// without an answer to point into: only the receipt is read there.
-    private static func validRich(_ wire: Snapshot.Row.RichWire?, answerShown: Bool) -> Rich? {
-        guard let wire, wire.version == answerRichVersion || wire.version == answerShowVersion else { return nil }
+    private static func validRich(_ wire: Snapshot.Row.RichWire?, answerShown: Bool, allowAnswerBlockV2: Bool = false) -> Rich? {
+        guard let wire,
+              wire.version == answerRichVersion || wire.version == answerShowVersion || wire.version == answerBlockV2Version else {
+            return nil
+        }
         let receipt = validTripReceipt(wire.tripReceipt)
-        guard answerShown else { return receipt.map { Rich(tripReceipt: $0) } }
+        let answerBlockV2: LioV4AnswerBlockV2Batch? = {
+            guard allowAnswerBlockV2, wire.version == answerBlockV2Version,
+                  let data = wire.answerBlockV2?.value?.objectData else { return nil }
+            return try? LioV4AnswerBlockV2Validator.decodeAndValidateDegradingExpired(data)
+        }()
+        guard answerShown || answerBlockV2 != nil else { return receipt.map { Rich(tripReceipt: $0) } }
         var entities: [Entity] = []
-        if let items = wire.entities, items.count <= maximumEntities {
+        if answerShown, let items = wire.entities, items.count <= maximumEntities {
             entities = items.compactMap { item -> Entity? in
                 guard let item = item.value, item.type == "place", item.start >= 0, item.end <= maximumEntityEnd,
                       (2...32).contains(item.end - item.start), validPlaceID(item.placeID) else { return nil }
@@ -542,21 +555,22 @@ public enum LioTimelineWire {
             }
         }
         var cards: [Card] = []
-        if let items = wire.cards, items.count <= maximumCards {
+        if answerShown, let items = wire.cards, items.count <= maximumCards {
             var seen = Set<Card.Kind>()
             cards = items.compactMap { $0.value.flatMap(validCard) }.filter { seen.insert($0.kind).inserted }
             cards.sort { (Card.Kind.allCases.firstIndex(of: $0.kind) ?? 0) < (Card.Kind.allCases.firstIndex(of: $1.kind) ?? 0) }
         }
-        let prompt = wire.memory?.prompt == "consent"
-        let used = validMemoryUsed(wire.memory)
-        // `show` is read only under the version that has it, and only in the catalogue version this App draws.
+        let prompt = answerShown && wire.memory?.prompt == "consent"
+        let used = answerShown ? validMemoryUsed(wire.memory) : nil
+        // `show` is read only under rich.2 or AnswerBlock.v2, and only in the catalogue version this App draws.
         var show: [Data] = []
-        if wire.version == answerShowVersion, let sent = wire.show, sent.version == showCatalogVersion,
+        if answerShown, (wire.version == answerShowVersion || wire.version == answerBlockV2Version),
+           let sent = wire.show, sent.version == showCatalogVersion,
            sent.cards.count <= maximumShowCards {
             show = sent.cards.compactMap { $0.value?.objectData }
         }
-        return entities.isEmpty && cards.isEmpty && !prompt && used == nil && receipt == nil && show.isEmpty ? nil
-            : Rich(entities: entities, cards: cards, memoryPrompt: prompt, memoryUsed: used, tripReceipt: receipt, show: show)
+        return entities.isEmpty && cards.isEmpty && !prompt && used == nil && receipt == nil && show.isEmpty && answerBlockV2 == nil ? nil
+            : Rich(entities: entities, cards: cards, memoryPrompt: prompt, memoryUsed: used, tripReceipt: receipt, show: show, answerBlockV2: answerBlockV2)
     }
 
     /// `used` and `used_total` come together. More than three items, a total outside 1...99 or below the number listed,
@@ -836,9 +850,11 @@ public enum LioTimelineWire {
                     memory = (try? c.decodeIfPresent(MemoryWire.self, forKey: .memory)) ?? nil
                     tripReceipt = (try? c.decodeIfPresent(TripReceiptWire.self, forKey: .tripReceipt)) ?? nil
                     show = (try? c.decodeIfPresent(ShowWire.self, forKey: .show)) ?? nil
+                    answerBlockV2 = (try? c.decodeIfPresent(LossyJSON.self, forKey: .answerBlockV2)) ?? nil
                 }
-                enum CodingKeys: String, CodingKey { case version, entities, cards, memory, tripReceipt = "trip_receipt", show }
+                enum CodingKeys: String, CodingKey { case version, entities, cards, memory, tripReceipt = "trip_receipt", show, answerBlockV2 = "answer_block_v2" }
                 let show: ShowWire?
+                let answerBlockV2: LossyJSON?
                 struct ShowWire: Decodable {
                     let version: String
                     let cards: [LossyJSON]
@@ -942,12 +958,13 @@ struct LioAnswerRichDeclaration: Equatable, Sendable {
 
 /// Any JSON value, kept so a card can be handed on as it was sent.
 private indirect enum LioJSONValue: Decodable {
-    case null, bool(Bool), number(Double), string(String), array([LioJSONValue]), object([String: LioJSONValue])
+    case null, bool(Bool), int(Int), number(Double), string(String), array([LioJSONValue]), object([String: LioJSONValue])
 
     init(from decoder: Decoder) throws {
         let c = try decoder.singleValueContainer()
         if c.decodeNil() { self = .null }
         else if let value = try? c.decode(Bool.self) { self = .bool(value) }
+        else if let value = try? c.decode(Int.self) { self = .int(value) }
         else if let value = try? c.decode(Double.self) { self = .number(value) }
         else if let value = try? c.decode(String.self) { self = .string(value) }
         else if let value = try? c.decode([LioJSONValue].self) { self = .array(value) }
@@ -958,6 +975,7 @@ private indirect enum LioJSONValue: Decodable {
         switch self {
         case .null: NSNull()
         case .bool(let value): value
+        case .int(let value): value
         case .number(let value): value
         case .string(let value): value
         case .array(let values): values.map(\.foundation)

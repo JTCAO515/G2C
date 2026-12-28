@@ -52,6 +52,7 @@ public enum LioContentPrewarmer {
         _ = LioPlaceCatalog.current
         _ = LioPicksCatalog.current
         LioPlaceThumbnailResolver.prewarm()
+        _ = LioPlaceThumbAssetRegistry.bundled
         _ = LioMetroCity.allCases
         _ = try? LioArrivalRules.bundled()
         _ = LioTripBusinessGuide.bundled()

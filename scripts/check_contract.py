@@ -62,7 +62,30 @@ def main():
     for item in registry.get("public_stores", []):
         assert required | {"retention_category", "objects"} <= set(item)
         assert item["objects"] and all(type(name) is str for name in item["objects"])
-    print("PASS OpenAPI, positive/failure/unknown/conflict examples, negative schema, compatibility guard, storage registry")
+    # Build 109 WS-3: locked closed AnswerBlock.v2 schema & shared cross-stack corpus interlock.
+    from datetime import datetime
+    from cj_api.lio_v4.answer_block_v2 import (
+        AnswerBlockV2ValidationError,
+        LOCKED_ANSWER_BLOCK_V2_SCHEMA_SHA256,
+        load_answer_block_v2_schema,
+        validate_answer_block_v2_batch,
+    )
+    ab_schema_path = ROOT / "contracts/ui/AnswerBlock-v2.schema.json"
+    assert hashlib.sha256(ab_schema_path.read_bytes()).hexdigest() == LOCKED_ANSWER_BLOCK_V2_SCHEMA_SHA256
+    ab_schema = load_answer_block_v2_schema(verify_digest=True)
+    Draft202012Validator.check_schema(ab_schema)
+    ab_examples = json.loads((ROOT / "contracts/ui/AnswerBlock-v2.examples.json").read_text(encoding="utf-8"))
+    eval_now = datetime.fromisoformat(ab_examples["evaluation_now"])
+    for item in ab_examples["positive"]:
+        validate_answer_block_v2_batch(item["batch"], now=eval_now)
+    for item in ab_examples["negative"]:
+        try:
+            validate_answer_block_v2_batch(item["batch"], now=eval_now)
+        except AnswerBlockV2ValidationError as exc:
+            assert exc.code == item["expected_code"], f"{item['name']}: expected {item['expected_code']}, got {exc.code}"
+        else:
+            raise AssertionError(f"Invalid AnswerBlock.v2 example accepted: {item['name']}")
+    print("PASS OpenAPI, positive/failure/unknown/conflict examples, negative schema, compatibility guard, storage registry, AnswerBlock.v2 closed schema & corpus")
 
 if __name__ == "__main__":
     main()

@@ -22,6 +22,8 @@ struct LioTimelineTurn: Sendable {
     let cards: [LioTimelineWire.Card]
     /// The new chain's catalogue cards (LIO-answer-rich.2, #2836).
     var showCards: [LioCatalogCard] = []
+    /// Build 109 WS-3: validated closed `AnswerBlock.v2` batch decoded from the timeline.
+    var answerBlockV2: LioV4AnswerBlockV2Batch? = nil
     /// #2001: which remembered preferences the answer was based on (nil unless rich and the note are both on).
     let memoryNote: LioMemoryUsedNote?
     /// #2010: the saved memories the server says this plan was based on. Passive data: nothing shows it by itself.
@@ -52,6 +54,7 @@ struct LioTimelineTurn: Sendable {
         showCards = richEnabled ? LioCatalogCard.cards((message.rich?.show ?? []).compactMap {
             try? JSONSerialization.jsonObject(with: $0)
         }) : []
+        answerBlockV2 = message.rich?.answerBlockV2
         memoryNote = richEnabled && memoryNoteEnabled ? LioMemoryUsedNote(message.rich?.memoryUsed) : nil
         memoryUsed = richEnabled ? Self.displayable(message.rich?.memoryUsed) : nil
         memoryTags = message.memoryTags.filter { LioPublicDisplay.permitsText($0.text) }
@@ -70,6 +73,7 @@ struct LioTimelineTurn: Sendable {
         places = []
         memoryPrompt = false
         cards = []
+        answerBlockV2 = nil
         memoryNote = nil
         memoryUsed = nil
         // Native calendar/rich summaries keep their actual type and binding in exploration.trip.
@@ -165,10 +169,55 @@ extension LioService {
         }, adaptive: adaptivePolling ? .standard(probe: statusProbe(client), probeSwitch: timelineProbe) : nil)
     }
 
+    /// Build 109 WS-3: default chat flow routed over `/v2/lio/timeline` with closed `AnswerBlock.v2`
+    /// negotiation (cutting through the legacy `/v1/lio/timeline` plain-text circuit-breaker while
+    /// smoothly degrading to rich.2 / rich.1 / followups / plain text on older servers).
+    public static func signedDefaultChat(_ client: LioTimelineHTTP,
+                                         answerLayout: Bool = false,
+                                         answerRich: Bool = false,
+                                         adaptivePolling: Bool = false,
+                                         timelineProbe: Bool = false,
+                                         readFailed: (@MainActor @Sendable (any Error) -> Void)? = nil) -> LioService {
+        signedConversation(client, destination: .defaultChat, version: .v2,
+                           answerLayout: answerLayout, answerRich: answerRich, answerBlockV2: true,
+                           adaptivePolling: adaptivePolling, timelineProbe: timelineProbe,
+                           readFailed: readFailed, didCreate: { _ in })
+    }
+
+    /// Converts a validated `/v2/turns` SSE wire event carrying an `AnswerBlock.v2` batch into a
+    /// `LioEvent` so v4 streaming turns flow directly into `LioConversation` and native rendering.
+    static func v4Event(
+        from wireEvent: LioV4TurnWireEvent,
+        now: Date = Date(),
+        authorizedTools: Set<LioV4AnswerBlockV2Tool>? = nil
+    ) -> LioEvent? {
+        guard !wireEvent.tombstone else { return nil }
+        switch wireEvent.eventType {
+        case .verifiedBlock:
+            guard let blockObject = wireEvent.payload,
+                  blockObject["schema"]?.stringValue == LioV4AnswerBlockV2Identity.schemaVersion,
+                  let batch = try? LioV4AnswerBlockV2Validator.decodeAndValidate(
+                      wirePayload: blockObject,
+                      now: now,
+                      authorizedTools: authorizedTools
+                  ) else {
+                return nil
+            }
+            return .answerBlockV2(batch)
+        case .end:
+            return .finished
+        case .stop:
+            return .failed(.unfinished)
+        case .status, .proposal, .receipt:
+            return nil
+        }
+    }
+
     public static func signedConversation(_ client: LioTimelineHTTP, destination: LioTimelineWire.V2Destination,
                                           version: LioTimelineWire.Version = .v2,
                                           answerLayout: Bool = false,
                                           answerRich: Bool = false,
+                                          answerBlockV2: Bool = false,
                                           adaptivePolling: Bool = false,
                                           timelineProbe: Bool = false,
                                           readFailed: (@MainActor @Sendable (any Error) -> Void)? = nil,
@@ -179,7 +228,7 @@ extension LioService {
             try await noted(readFailed) {
                 try await client.timeline(conversationID: id, before: before, version: version,
                                           declaresAnswerLayout: answerLayout, declaresAnswerRich: answerRich,
-                                          declaresAnswerShow: answerRich)
+                                          declaresAnswerShow: answerRich, declaresAnswerBlockV2: answerBlockV2)
             }
         }, destination: destination, scopedVersion: version, recoverFirst: { id in
             try await noted(readFailed, stage: .firstSendLookup) {

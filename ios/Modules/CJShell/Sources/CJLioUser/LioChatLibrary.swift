@@ -464,6 +464,7 @@ private final class LioSignedChatSessions {
         return LioService.signedConversation(client, destination: destination, version: version,
                                              answerLayout: LioAnswerLayoutFeature.enabledInBuild,
                                              answerRich: LioAnswerRichFeature.enabledInBuild,
+                                             answerBlockV2: version == .v2,
                                              adaptivePolling: LioAdaptivePollingFeature.enabledInBuild,
                                              timelineProbe: LioTimelineProbeFeature.enabledInBuild, readFailed: { error in
             let observation = client.lastObservation.flatMap { $0.kind == .timeline ? $0 : nil }

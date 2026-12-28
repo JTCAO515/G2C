@@ -1025,10 +1025,17 @@ private var developmentHostEnvironment: [String: String] {
         // #2852: none while `G2CReminderMutedHeaderEnabled` is off.
         lioClient.mutedReminderKinds = LioReminderMutedKinds.provider(
             account: configuration.accountID, messageDirectory: root, isCurrent: { lifetime.current })
-        let lioService = LioService.signedTimeline(lioClient, readFailed: { error in
-            let observation = lioClient.lastObservation.flatMap { $0.kind == .timeline ? $0 : nil }
-            LioDiagnosticLog.shared.record(error: error, stage: .timeline, observation: observation)
-        })
+        let lioService = LioService.signedDefaultChat(
+            lioClient,
+            answerLayout: Bundle.main.object(forInfoDictionaryKey: "G2CAnswerLayoutEnabled") as? String == "YES",
+            answerRich: Bundle.main.object(forInfoDictionaryKey: "G2CAnswerRichEnabled") as? String == "YES",
+            adaptivePolling: Bundle.main.object(forInfoDictionaryKey: "G2CAdaptivePollingEnabled") as? String == "YES",
+            timelineProbe: Bundle.main.object(forInfoDictionaryKey: "G2CTimelineProbeEnabled") as? String == "YES",
+            readFailed: { error in
+                let observation = lioClient.lastObservation.flatMap { $0.kind == .timeline ? $0 : nil }
+                LioDiagnosticLog.shared.record(error: error, stage: .timeline, observation: observation)
+            }
+        )
         lio = lioService
         let position = LioChatContinuity()
         let positionKeys = try ScopedMessageKeyProvider(
