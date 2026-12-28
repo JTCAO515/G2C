@@ -59,9 +59,11 @@ internal fun SignInStage(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("Go2China", fontWeight = FontWeight.Bold, fontSize = 26.sp,
                             style = MaterialTheme.typography.headlineMedium.copy(shadow = halo))
-                        Spacer(Modifier.width(8.dp))
-                        Text("BETA", fontSize = 11.sp, fontWeight = FontWeight.Bold,
-                            modifier = Modifier.background(cinnabar, RoundedCornerShape(6.dp)).padding(6.dp, 2.dp))
+                        if (cn.go2china.android.BuildConfig.DEBUG) {
+                            Spacer(Modifier.width(8.dp))
+                            Text("BETA", fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                                modifier = Modifier.background(cinnabar, RoundedCornerShape(6.dp)).padding(6.dp, 2.dp))
+                        }
                     }
                     Text(language.copyFor("Your local helper in China", "你在中国的本地助手"),
                         style = MaterialTheme.typography.bodyLarge.copy(shadow = halo), textAlign = TextAlign.Center)
@@ -98,6 +100,7 @@ internal fun HkWelcome(language: String, onEmail: () -> Unit, onInvite: () -> Un
 internal fun WelcomePage(
     language: String, busy: Boolean, notice: String?, onEmail: () -> Unit,
     onInvite: () -> Unit, externalPolicy: Boolean = true,
+    showInvite: Boolean = true,
     thirdPartyOptions: List<ProviderAvailability> = emptyList(),
     onProvider: ((ProviderAvailability) -> Unit)? = null,
     onHelp: (() -> Unit)? = null,
@@ -123,8 +126,10 @@ internal fun WelcomePage(
             Spacer(Modifier.height(12.dp))
             ProviderAvailabilityRow(thirdPartyOptions, language, enabled = !busy, onSelect = onProvider)
         }
-        TextButton(onClick = onInvite, enabled = !busy) {
-            Text(language.copyFor("Use an invite code  ›", "使用内部测试邀请码  ›"), color = mist)
+        if (showInvite) {
+            TextButton(onClick = onInvite, enabled = !busy) {
+                Text(language.copyFor("Use an invite code  ›", "使用内部测试邀请码  ›"), color = mist)
+            }
         }
         if (onHelp != null) {
             TextButton(onClick = onHelp, enabled = !busy) {
@@ -226,13 +231,23 @@ private fun LegalLinks(language: String, externalPolicy: Boolean) {
     val resources = LocalContext.current.resources
     val uri = LocalUriHandler.current
     val policy = "https://go2china.space/privacy"
+    val terms = "https://go2china.space/terms"
     var unable by remember(page) { mutableStateOf(false) }
     AlertDialog(onDismissRequest = { detail = null }, title = { Text(label(page)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             when (page) {
-                Details.TERMS -> Text(language.copyFor(
-                    "Use fictional trip details for this test. Leave out personal information.",
-                    "测试期间请使用虚构的旅行信息，别在行程中填写个人信息。"))
+                Details.TERMS -> {
+                    if (cn.go2china.android.BuildConfig.DEBUG) {
+                        Text(language.copyFor(
+                            "Use fictional trip details for this test. Leave out personal information.",
+                            "测试期间请使用虚构的旅行信息，别在行程中填写个人信息。"))
+                    } else {
+                        Text(language.copyFor(
+                            "Go2China provides travel planning assistance and localized tools. AI-generated travel suggestions may be inaccurate; verify critical entry rules, schedules, and bookings with official sources.",
+                            "Go2China 为你提供中国旅行规划协助与本地实用工具。AI 生成的出行建议仅供参考，重要入境规则、时刻表与预订请以官方渠道核实为准。"))
+                        SelectionContainer { Text(terms) }
+                    }
+                }
                 Details.PRIVACY -> {
                     Text(language.copyFor(
                         "Your sign-in goes to Go2China. On the Go2China app, your session is kept encrypted on this device with Android Keystore so you stay signed in across restarts. Signing out removes it from this device.",

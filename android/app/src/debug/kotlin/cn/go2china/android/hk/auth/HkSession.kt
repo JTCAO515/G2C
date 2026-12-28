@@ -422,11 +422,13 @@ internal class HkSession(
         }
 
         fun challenge(email: String, language: String, setup: Boolean) = attempt(gate) {
-            input((if (setup) "password" else "email") in methods && language in setOf("en", "zh"))
+            val parsedLocale = cn.go2china.android.i18n.G2CLocale.parseSupportedOrNull(language)
+            input((if (setup) "password" else "email") in methods && parsedLocale != null)
             input(pending == null)
+            val wireLanguage = requireNotNull(parsedLocale).toLegacyBilingualWire()
             val recipient = address(email)
             if (recipient.equals(lastAddress, true) && now() < nextCodeAt) return@attempt AuthResult.THROTTLED
-            val answer = call(accountRequest(CHALLENGE, "email" to recipient, "language" to language))
+            val answer = call(accountRequest(CHALLENGE, "email" to recipient, "language" to wireLanguage))
                 .answer(CHALLENGE)
             answer.exact("ACCOUNT-email-challenge.1", "challenge_id", "expires_at")
             pending = answer.challenge(if (setup) "password-setup" else "email", now())

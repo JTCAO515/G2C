@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Go2China</string>
+    <string name="tab_trips">行程</string>
+    <string name="tab_toolkit">工具箱</string>
+    <string name="tab_me">我的</string>
+    <string name="tab_lio">Lio</string>
+    <string name="trip_plan_e_now">此刻</string>
+    <string name="trip_plan_e_full_plan">全程</string>
+    <string name="trip_map_open">地图</string>
+    <string name="trip_history_readonly_badge">过往行程 · 只读回看</string>
+    <string name="trip_history_open">查看历史行程</string>
+    <string name="trip_history_unavailable">该历史行程记录暂不可用。</string>
+    <string name="v4_focus_prefix">下一句将作用于</string>
+    <string name="v4_focus_neutral">新话题 · 仅预览</string>
+    <string name="v4_focus_basis">依据</string>
+    <string name="v4_focus_clear">移除焦点</string>
+    <string name="v4_focus_basis_privacy">仅按需展示引用的行程日期、目标对象与偏好类别，默认不展示敏感隐私原话。</string>
+    <string name="v4_expired_commerce">该合作报价已过期，暂不展示旧价格，请重新获取最新报价。</string>
+    <string name="v4_expired_widget">该实时卡片数据已过期，请刷新获取最新信息。</string>
+    <string name="v4_official_channel_badge">官方独家渠道 · 零返佣中立指引</string>
+    <string name="v4_partner_disclosure_badge">合作方服务</string>
+    <string name="showcard_title">向司机或店员出示</string>
+    <string name="showcard_clean_hint">纯净出示面 — 零历史记录、零焦点条、零个人隐私原话、零后台通知。</string>
+    <string name="showcard_blocked_pii">检测到敏感隐私信息，已拦截生成对外出示卡。</string>
+    <string name="emergency_title">中国离线紧急求助卡</string>
+    <string name="emergency_offline_badge">断网可用 · 零等待秒开</string>
+    <string name="emergency_disclaimer">仅提供中国大陆官方紧急电话，不作医学诊断，不推荐药物或商业医院。</string>
+    <string name="esim_title">中国 eSIM 与上网方案</string>
+    <string name="esim_info_mode_badge">信息指引 · 站内购买未开启</string>
+    <string name="esim_euicc_supported">已检测到本机支持 eSIM（eUICC）硬件</string>
+    <string name="esim_euicc_unsupported_banner">当前 Android 机型不支持 eSIM（eUICC）。已为您自动切换至机场实体 SIM 卡与合规 +86 副号方案。</string>
+    <string name="esim_airport_sim_heading">机场实体 SIM 卡办理柜台</string>
+    <string name="esim_plus86_heading">合规 +86 副号与验证码指引</string>
+    <string name="esim_recommended_days">建议覆盖天数：%1$d 天</string>
+    <string name="ai_content_disclaimer">由 AI 生成，可能有误，重要出行规则与预订请以官方渠道核实为准。</string>
+    <string name="ai_report_reply">举报 / 反馈 AI 内容</string>
+    <string name="account_delete_entry">注销账号与删除数据</string>
+    <string name="settings_language">语言</string>
+    <string name="custom_tabs_partner_notice">正在浏览器标签页中打开合作方页面（%1$s）</string>
+</resources>

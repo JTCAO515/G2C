@@ -10,11 +10,12 @@ internal class DemoDialogue(private val client: HkClient, private val id: String
     private val path = "/v1/demo-dialogue/messages"
     private val sent = AtomicBoolean()
     private val bytes = JsonObject().apply {
-        require(language in setOf("en", "zh"))
+        require(language.isNotBlank())
+        val wireLanguage = cn.go2china.android.i18n.G2CLocale.normalize(language).toLegacyBilingualWire()
         addProperty("version", "DEMO-dialogue-message.1")
         addProperty("message_id", mid(id))
         addProperty("text", bounded(text, 12000))
-        addProperty("locale", language)
+        addProperty("locale", wireLanguage)
     }.toString().toByteArray().also { require(it.size <= 16384) }
 
     class Receipt(val conversation: String, val run: String)

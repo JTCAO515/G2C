@@ -184,8 +184,8 @@ private class HkPersistentSessionHolder(appContext: Context) : ViewModel() {
         wakeReceiptStore = wakeStore,
         wakeEnvironment = "hk",
         eraseWakeOnSignOut = true,
-        providerAdapters = emptyMap(),
-        enforceAppleWithGoogle = true,
+        providerAdapters = HkSignInProviderRegistry.adapters,
+        enforceAppleWithGoogle = cn.go2china.android.BuildConfig.DEBUG,
     )
     private val mainHandler = Handler(Looper.getMainLooper())
     private val cleanupExecutor = Executors.newSingleThreadExecutor { runnable ->
@@ -252,11 +252,13 @@ internal fun SessionHost(language: String, changeLanguage: () -> Unit) {
     // Read-only gate: stays true from holder creation until main-thread completion or cancellation,
     // blocking HkAuthScreen / session.begin() without mutating Snapshot state during composition.
     val restorePending = holder.restorePending
+    val consumeAppLink = LocalConsumeAppLink.current
     var lastScope by remember { mutableStateOf(session.client?.scope) }
 
     fun clearAccountArtifacts(oldScope: String?, ticket: Long? = null) {
         HkActiveSessionRegistry.clear()
         ReminderRouteQueue.shared.clear()
+        consumeAppLink()
         if (ticket != null || oldScope != null) {
             holder.scheduleIo {
                 if (ticket != null) session.clearPersistedForTicket(ticket, oldScope)

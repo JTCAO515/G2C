@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Go2China</string>
+    <string name="tab_trips">Trips</string>
+    <string name="tab_toolkit">Toolkit</string>
+    <string name="tab_me">Me</string>
+    <string name="tab_lio">Lio</string>
+    <string name="trip_plan_e_now">Now</string>
+    <string name="trip_plan_e_full_plan">Full Plan</string>
+    <string name="trip_map_open">Map</string>
+    <string name="trip_history_readonly_badge">Read-only past trip</string>
+    <string name="trip_history_open">View past trip</string>
+    <string name="trip_history_unavailable">This past trip record is unavailable.</string>
+    <string name="v4_focus_prefix">Next message applies to</string>
+    <string name="v4_focus_neutral">New topic · Preview only</string>
+    <string name="v4_focus_basis">Basis</string>
+    <string name="v4_focus_clear">Clear focus</string>
+    <string name="v4_focus_basis_privacy">Only trip dates, target items, and preference categories are shown. Private notes stay hidden.</string>
+    <string name="v4_expired_commerce">This partner quote has expired. Outdated prices are hidden; request a fresh quote.</string>
+    <string name="v4_expired_widget">This live card has expired. Refresh to view current information.</string>
+    <string name="v4_official_channel_badge">Official channel · Zero commission</string>
+    <string name="v4_partner_disclosure_badge">Partner offer</string>
+    <string name="showcard_title">Show to driver or staff</string>
+    <string name="showcard_clean_hint">Clean display card — no chat history, focus tags, or private notes.</string>
+    <string name="showcard_blocked_pii">Safe driver card unavailable because personal details were detected.</string>
+    <string name="emergency_title">China Emergency Card (Offline)</string>
+    <string name="emergency_offline_badge">Works offline · Instant access</string>
+    <string name="emergency_disclaimer">Official mainland China emergency numbers only. Does not diagnose symptoms or recommend clinics.</string>
+    <string name="esim_title">China eSIM &amp; Connectivity</string>
+    <string name="esim_info_mode_badge">Info guide · In-app checkout not enabled</string>
+    <string name="esim_euicc_supported">eSIM (eUICC) hardware detected and ready</string>
+    <string name="esim_euicc_unsupported_banner">This Android device does not support eSIM (eUICC). Use an Airport Physical SIM and compliant +86 companion number instead.</string>
+    <string name="esim_airport_sim_heading">Airport Physical SIM Counters</string>
+    <string name="esim_plus86_heading">Compliant +86 Companion Number Guide</string>
+    <string name="esim_recommended_days">Recommended coverage: %1$d days</string>
+    <string name="ai_content_disclaimer">AI-generated and may be wrong. Double-check important travel rules and bookings.</string>
+    <string name="ai_report_reply">Report AI reply</string>
+    <string name="account_delete_entry">Delete account &amp; data</string>
+    <string name="settings_language">Language</string>
+    <string name="custom_tabs_partner_notice">Opening verified partner page (%1$s) in browser tab</string>
+</resources>

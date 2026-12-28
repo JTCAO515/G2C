@@ -112,6 +112,16 @@ internal interface SignInProviderAdapter {
     fun obtainIdToken(nonceSha256: String): String?
 }
 
+/**
+ * Runtime registry for externally provisioned Android third-party sign-in adapters.
+ * Defaults to empty (fail-closed): production Google Play MVP ships live Email Password + 6-digit
+ * Email OTP sign-in and hides unconfigured third-party buttons so zero dead/placeholder buttons appear.
+ */
+internal object HkSignInProviderRegistry {
+    @Volatile
+    var adapters: Map<SignInProvider, SignInProviderAdapter> = emptyMap()
+}
+
 internal data class SignInOptionsModel(
     val providers: List<ProviderAvailability>,
     val discoveryFailed: Boolean,
@@ -123,6 +133,16 @@ internal data class SignInOptionsModel(
         get() = providers.filter { it.available }.map { it.provider }
 
     fun canLaunch(provider: SignInProvider): Boolean = availability(provider).available
+
+    /**
+     * Third-party sign-in buttons shown in UI:
+     * - Production release (`isDebugBuild = false`): ONLY renders providers that are genuinely
+     *   available (`serverListed && clientConfigured`), preventing dead/unavailable shell buttons
+     *   on Google Play review.
+     * - Debug/internal builds (`isDebugBuild = true`): surfaces full readiness diagnostics.
+     */
+    fun visibleThirdPartyProviders(isDebugBuild: Boolean): List<ProviderAvailability> =
+        providers.filter { it.provider.isThirdParty && (isDebugBuild || it.available) }
 
     /** Always surfaces remaining usable methods (including invite code) as safe fallbacks. */
     fun fallbackOptions(from: SignInProvider): List<SignInProvider> =

@@ -77,6 +77,7 @@ internal fun HkTripsScreen(
     val scope = rememberCoroutineScope()
     var now by remember { mutableStateOf(LocalDateTime.now()) }
     var page by remember { mutableStateOf(TripPage.Home) }
+    var planESession by remember(client) { mutableStateOf(TripPlanESession(accountScope = client.scope)) }
     var segment by remember { mutableStateOf(Segment.Today) }
     var selectedTrip by remember { mutableStateOf<String?>(null) }
     var mapDay by remember { mutableStateOf<Int?>(null) }
@@ -148,9 +149,19 @@ internal fun HkTripsScreen(
                         review = journey.review
                         guide = journey.guide?.takeIf { current?.trip?.revision == it.revision || it.format == "structured.3" }
                         val trip = guide
+                        val phase = TripPlanEPhase.resolve(trip?.start, trip?.end, now.toLocalDate())
+                        planESession = planESession.sync(
+                            tripId = trip?.revision?.tripId,
+                            accountScope = client.scope,
+                            phase = phase,
+                            hasTrip = trip != null,
+                        )
                         if (selectedTrip != trip?.revision?.tripId && (current != null || trip != null)) {
                             selectedTrip = trip?.revision?.tripId
-                            segment = if (trip?.start?.isAfter(now.toLocalDate()) == true) Segment.Itinerary else Segment.Today
+                            segment = when (planESession.activeSegment(phase, trip != null)) {
+                                TripPlanESegment.FULL_PLAN -> Segment.Itinerary
+                                TripPlanESegment.NOW -> Segment.Today
+                            }
                         }
                         if (review != null) page = TripPage.Home
                     }
@@ -299,10 +310,18 @@ internal fun HkTripsScreen(
         TripHeader(page, zh, plan?.caption(zh) ?: t("全部行程", "All trips"), busy || review != null || unresolved,
             ::open, ::refresh)
         if (page == TripPage.Home && review == null && !unresolved) {
-            TripSwitch(zh, segment, busy) {
-                if (it == Segment.Map) fullMap(null)
-                else { segment = it; focus = null; message = "" }
-            }
+            TripSwitch(zh, segment, busy, {
+                if (it == Segment.Map) {
+                    planESession = planESession.openMapOverlay()
+                    fullMap(null)
+                } else {
+                    val chosen = if (it == Segment.Itinerary) TripPlanESegment.FULL_PLAN else TripPlanESegment.NOW
+                    planESession = planESession.select(chosen)
+                    segment = it
+                    focus = null
+                    message = ""
+                }
+            }, language = language)
         }
         val banner = if (review != null) t("请核对重新计算的改动", "Review the recalculated change") else message
         if (banner.isNotEmpty()) Text(banner, Modifier.padding(horizontal = 16.dp, vertical = 6.dp), color = colors.primary)
@@ -533,7 +552,7 @@ internal fun HkTripsScreen(
             VisitDialog(entry, vault, journey, zh) { visits = null }
         }
     }
-    driver?.let { DriverDialog(it, zh) { driver = null } }
+    driver?.let { DriverDialog(it, zh, language = language) { driver = null } }
     hotel?.let { target ->
         HotelDialog(target, zh, { hotel = null },
             save = { value ->
@@ -551,7 +570,7 @@ internal fun HkTripsScreen(
                     if (page == TripPage.Book) savedHotels = vault.savedHotels()
                     t("已移除酒店卡。", "Hotel card removed.")
                 }
-            })
+            }, language = language)
     }
     prompt?.let { decision ->
         AlertDialog(onDismissRequest = { prompt = null }, title = { Text(decision.title) },

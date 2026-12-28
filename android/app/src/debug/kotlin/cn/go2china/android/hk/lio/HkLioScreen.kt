@@ -515,10 +515,21 @@ private fun LioConversation(
                         Text(message.sources.joinToString(" · "), style = MaterialTheme.typography.labelMedium)
                     }
                     if (message.status == "completed") {
-                        Text(if (nav.isProbe) tr("离线示例，未请求 AI。", "Offline sample · No AI request.")
-                            else tr("由 AI 生成，可能有误，重要信息请自行确认。",
-                                "AI-generated and may be wrong. Double-check anything important."),
-                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        val locale = cn.go2china.android.i18n.G2CLocale.normalize(language)
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                if (nav.isProbe) tr("离线示例，未请求 AI。", "Offline sample · No AI request.")
+                                else cn.go2china.android.i18n.G2CCopy.aiDisclaimer(locale),
+                                Modifier.weight(1f),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            if (!nav.isProbe) {
+                                TextButton(onClick = { nav.feedback(message.messageId) }) {
+                                    Text(cn.go2china.android.i18n.G2CCopy.reportAiReply(locale))
+                                }
+                            }
+                        }
                     }
                     key(page) {
                         LioReplyActions(service, requireNotNull(page), message, language, enabled = !busy,

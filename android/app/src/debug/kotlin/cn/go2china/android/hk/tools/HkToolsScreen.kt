@@ -53,6 +53,7 @@ internal enum class Page(val zh: String, val en: String, val hint: String = "", 
     Hubs("机场车站", "Airports & Stations"),
     Lookup("航班车次", "Flight / Train"),
     Shop("购物", "Shop"),
+    Esim("中国 eSIM", "China eSIM", "eUICC 兼容检测与机场实体卡兜底", "eUICC guard & airport physical SIM fallback"),
     Request("", "");
 
     fun title(zh: Boolean) = if (zh) this.zh else en
@@ -82,6 +83,7 @@ internal class Route(
 
 internal class Toolkit(val client: HkClient, val language: String, val nav: AppNavigation) {
     val zh = language == "zh"
+    val wireLanguage: String = cn.go2china.android.i18n.G2CLocale.normalize(language).toLegacyBilingualWire()
     val taxi = mutableStateMapOf<Field, RidePoint>()
 
     fun selectStop(field: Field, point: RidePoint) {
@@ -223,6 +225,7 @@ internal fun ToolContent(kit: Toolkit, route: Route, checklist: Checklist? = nul
                     Page.Metro -> MetroGuide()
                     Page.Face -> FaceToFace()
                     Page.Shop -> ShopNote()
+                    Page.Esim -> EsimStorePanel()
                     Page.Request -> ToolPage(route.tool!!, route.initial)
                     Page.Currency -> ToolPage(Tool.Currency)
                     Page.Menu -> ToolPage(Tool.Menu)
@@ -249,7 +252,7 @@ internal val quick = listOf(Page.Scan, Page.Translate, Page.Ride, Page.Transport
 private fun Toolkit.Home(checklist: Checklist?) {
     val groups = listOf(
         t("支付与换汇", "Money & Payments") to listOf(Page.Payment, Page.Currency),
-        t("出行", "Getting around") to listOf(Page.Metro, Page.Reminders),
+        t("出行与网络", "Getting around & Connectivity") to listOf(Page.Metro, Page.Reminders, Page.Esim),
         t("餐饮与体验", "Dining & experiences") to listOf(Page.Menu, Page.Sights),
         t("沟通与出示", "Communication") to listOf(Page.Cards, Page.Face),
         t("帮助与便利", "Help & essentials") to listOf(Page.Essentials, Page.Help),

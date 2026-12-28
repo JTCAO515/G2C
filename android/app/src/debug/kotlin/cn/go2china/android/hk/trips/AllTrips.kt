@@ -27,6 +27,8 @@ internal fun AllTrips(
     var page by remember { mutableStateOf<Page<SavedTrip>?>(null) }
     var detail by remember { mutableStateOf<SavedTrip?>(null) }
     var history by remember { mutableStateOf<History?>(null) }
+    var pastJourneyId by remember { mutableStateOf("") }
+    var pastJourney by remember { mutableStateOf<HistoricalJourneySnapshot?>(null) }
     var reminders by remember { mutableStateOf<List<Reminder>?>(null) }
     SectionTitle(t("已保存的计划", "Saved plans"))
     Hint(t("查看其他计划不会切换当前出行。", "Viewing these plans keeps your current journey unchanged."))
@@ -132,6 +134,44 @@ internal fun AllTrips(
                 ""
             }
         } else if (result.prior.isNotEmpty()) Hint(t("已到最早版本", "First version reached"))
+    }
+    HorizontalDivider()
+    SectionTitle(cn.go2china.android.i18n.G2CCopy.tripHistoryReadOnlyBadge(cn.go2china.android.i18n.G2CLocale.normalize(language)))
+    OutlinedTextField(
+        value = pastJourneyId,
+        onValueChange = { pastJourneyId = it },
+        modifier = Modifier.fillMaxWidth(),
+        enabled = !busy,
+        singleLine = true,
+        label = { Text(t("过往行程编号（如 j-...）", "Past journey ID (j-...)")) },
+    )
+    action(t("只读查看历史行程", "View archived journey (read-only)")) {
+        val candidate = pastJourneyId.trim()
+        if (JourneyHistoryRead.isValidHistoryJourneyId(candidate)) {
+            pastJourney = null
+            runTask {
+                val found = JourneyHistoryRead.fetch(api, candidate)
+                if (client.isCurrent()) pastJourney = found
+                ""
+            }
+        }
+    }
+    pastJourney?.let { archived ->
+        Paper {
+            Text(
+                cn.go2china.android.i18n.G2CCopy.tripHistoryReadOnlyBadge(cn.go2china.android.i18n.G2CLocale.normalize(language)),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(archived.guide?.title ?: archived.journeyId, style = MaterialTheme.typography.titleMedium)
+            archived.guide?.days?.forEach { day ->
+                Text(t("第 ${day.number} 天", "Day ${day.number}") + " · " + day.stops.joinToString(" · ") { it.name(language == "zh") })
+            }
+            if (archived.wishes.isNotEmpty()) {
+                Hint(archived.wishes.joinToString(" · ") { it.text })
+            }
+            TextButton({ pastJourney = null }, enabled = !busy) { Text(t("关闭", "Close")) }
+        }
     }
     HorizontalDivider()
     SectionTitle(t("会话与需求", "Conversations and requirements"))

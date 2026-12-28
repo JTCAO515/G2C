@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Go2China</string>
+    <string name="tab_trips">Viajes</string>
+    <string name="tab_toolkit">Herramientas</string>
+    <string name="tab_me">Yo</string>
+    <string name="tab_lio">Lio</string>
+    <string name="trip_plan_e_now">Ahora</string>
+    <string name="trip_plan_e_full_plan">Plan completo</string>
+    <string name="trip_map_open">Mapa</string>
+    <string name="trip_history_readonly_badge">Viaje anterior · Solo lectura</string>
+    <string name="trip_history_open">Ver viaje anterior</string>
+    <string name="trip_history_unavailable">Este viaje anterior no está disponible.</string>
+    <string name="v4_focus_prefix">El próximo mensaje se aplica a</string>
+    <string name="v4_focus_neutral">Tema nuevo · Solo vista previa</string>
+    <string name="v4_focus_basis">Base</string>
+    <string name="v4_focus_clear">Quitar enfoque</string>
+    <string name="v4_focus_basis_privacy">Solo se muestran fechas, destinos y categorías de preferencia. Tus notas privadas permanecen ocultas.</string>
+    <string name="v4_expired_commerce">Esta cotización de socio ha caducado. Los precios antiguos se ocultan; solicita una cotización nueva.</string>
+    <string name="v4_expired_widget">Esta tarjeta en vivo ha caducado. Actualiza para ver la información vigente.</string>
+    <string name="v4_official_channel_badge">Canal oficial · Sin comisión</string>
+    <string name="v4_partner_disclosure_badge">Oferta de socio</string>
+    <string name="showcard_title">Mostrar al conductor o al personal</string>
+    <string name="showcard_clean_hint">Tarjeta limpia — sin historial, barra de enfoque ni datos privados.</string>
+    <string name="showcard_blocked_pii">Tarjeta bloqueada: se detectaron datos personales.</string>
+    <string name="emergency_title">Tarjeta de emergencia China (Sin conexión)</string>
+    <string name="emergency_offline_badge">Funciona sin conexión · Al instante</string>
+    <string name="emergency_disclaimer">Solo números oficiales de China continental. No diagnostica ni recomienda clínicas comerciales.</string>
+    <string name="esim_title">eSIM y conexión en China</string>
+    <string name="esim_info_mode_badge">Guía informativa · Pago en la app desactivado</string>
+    <string name="esim_euicc_supported">Hardware eSIM (eUICC) detectado y listo</string>
+    <string name="esim_euicc_unsupported_banner">Este dispositivo Android no admite eSIM (eUICC). Usa una SIM física de aeropuerto y un número auxiliar +86.</string>
+    <string name="esim_airport_sim_heading">Mostradores de SIM física en aeropuertos</string>
+    <string name="esim_plus86_heading">Guía de número local +86</string>
+    <string name="esim_recommended_days">Cobertura recomendada: %1$d días</string>
+    <string name="ai_content_disclaimer">Generado por IA y puede contener errores. Verifica normas y reservas importantes.</string>
+    <string name="ai_report_reply">Informar respuesta de IA</string>
+    <string name="account_delete_entry">Eliminar cuenta y datos</string>
+    <string name="settings_language">Idioma</string>
+    <string name="custom_tabs_partner_notice">Abriendo página de socio verificada (%1$s) en pestaña del navegador</string>
+</resources>

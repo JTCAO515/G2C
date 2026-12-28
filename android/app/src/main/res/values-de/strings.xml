@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Go2China</string>
+    <string name="tab_trips">Reisen</string>
+    <string name="tab_toolkit">Werkzeuge</string>
+    <string name="tab_me">Profil</string>
+    <string name="tab_lio">Lio</string>
+    <string name="trip_plan_e_now">Jetzt</string>
+    <string name="trip_plan_e_full_plan">Gesamtplan</string>
+    <string name="trip_map_open">Karte</string>
+    <string name="trip_history_readonly_badge">Frühere Reise · Schreibgeschützt</string>
+    <string name="trip_history_open">Frühere Reise ansehen</string>
+    <string name="trip_history_unavailable">Dieser frühere Reiseeintrag ist nicht verfügbar.</string>
+    <string name="v4_focus_prefix">Nächste Nachricht gilt für</string>
+    <string name="v4_focus_neutral">Neues Thema · Nur Vorschau</string>
+    <string name="v4_focus_basis">Grundlage</string>
+    <string name="v4_focus_clear">Fokus entfernen</string>
+    <string name="v4_focus_basis_privacy">Es werden nur Reisedaten, Zielobjekte und Präferenzkategorien angezeigt. Private Notizen bleiben verborgen.</string>
+    <string name="v4_expired_commerce">Dieses Partnerangebot ist abgelaufen. Veraltete Preise werden ausgeblendet; bitte neues Angebot anfordern.</string>
+    <string name="v4_expired_widget">Diese Live-Karte ist abgelaufen. Aktualisieren Sie für aktuelle Daten.</string>
+    <string name="v4_official_channel_badge">Offizieller Kanal · Provisionsfrei</string>
+    <string name="v4_partner_disclosure_badge">Partnerangebot</string>
+    <string name="showcard_title">Fahrer oder Personal zeigen</string>
+    <string name="showcard_clean_hint">Reine Anzeigekarte — kein Verlauf, keine Fokusleiste, keine privaten Notizen.</string>
+    <string name="showcard_blocked_pii">Zeigekarte blockiert: Persönliche Daten wurden erkannt.</string>
+    <string name="emergency_title">China-Notfallkarte (Offline)</string>
+    <string name="emergency_offline_badge">Offline verfügbar · Sofort bereit</string>
+    <string name="emergency_disclaimer">Nur offizielle Notrufnummern für Festlandchina. Keine Diagnose und keine Klinikempfehlung.</string>
+    <string name="esim_title">China eSIM &amp; Mobilfunk</string>
+    <string name="esim_info_mode_badge">Infoguide · In-App-Kauf deaktiviert</string>
+    <string name="esim_euicc_supported">eSIM-Hardware (eUICC) erkannt und aktiv</string>
+    <string name="esim_euicc_unsupported_banner">Dieses Android-Gerät unterstützt keine eSIM (eUICC). Nutzen Sie stattdessen eine Flughafen-SIM-Karte mit +86-Nummer.</string>
+    <string name="esim_airport_sim_heading">SIM-Kartenschalter am Flughafen</string>
+    <string name="esim_plus86_heading">Leitfaden für lokale +86-Nummer</string>
+    <string name="esim_recommended_days">Empfohlene Laufzeit: %1$d Tage</string>
+    <string name="ai_content_disclaimer">KI-generiert und möglicherweise fehlerhaft. Wichtige Regeln und Buchungen bitte amtlich prüfen.</string>
+    <string name="ai_report_reply">KI-Antwort melden</string>
+    <string name="account_delete_entry">Konto &amp; Daten löschen</string>
+    <string name="settings_language">Sprache</string>
+    <string name="custom_tabs_partner_notice">Verifizierte Partnerseite (%1$s) wird im Browser-Tab geöffnet</string>
+</resources>
