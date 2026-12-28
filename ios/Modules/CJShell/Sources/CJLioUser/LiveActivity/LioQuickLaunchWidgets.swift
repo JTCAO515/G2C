@@ -436,14 +436,15 @@ public struct LioQuickLaunchWidget: Widget {
     public init() {}
 
     public var body: some WidgetConfiguration {
-        StaticConfiguration(
+        let lang = LioQuickActionCopy.currentSystemLanguage()
+        return StaticConfiguration(
             kind: LioQuickLaunchWidgetMetadata.kind,
             provider: LioQuickLaunchTimelineProvider()
         ) { entry in
             LioQuickLaunchWidgetView(entry: entry)
         }
-        .configurationDisplayName("Go2China Quick Launch")
-        .description("Next stop, visa days, and one-tap menu, voice, and hotel driver cards.")
+        .configurationDisplayName(LioQuickActionCopy.widgetDisplayName(lang))
+        .description(LioQuickActionCopy.widgetDescription(lang))
         .supportedFamilies([
             .accessoryCircular,
             .accessoryRectangular,
@@ -463,13 +464,17 @@ public struct LioScanMenuControlWidget: ControlWidget {
     public init() {}
 
     public var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: LioQuickLaunchWidgetMetadata.scanMenuControlKind) {
+        let lang = LioQuickActionCopy.currentSystemLanguage()
+        return StaticControlConfiguration(kind: LioQuickLaunchWidgetMetadata.scanMenuControlKind) {
             ControlWidgetButton(action: LioScanMenuIntent()) {
-                Label("Scan Menu", systemImage: LioQuickActionKind.scanMenu.systemImageName)
+                Label(
+                    LioQuickActionCopy.shortTitle(.scanMenu, language: lang),
+                    systemImage: LioQuickActionKind.scanMenu.systemImageName
+                )
             }
         }
-        .displayName("Scan Menu")
-        .description("Snap and translate a Chinese menu in Go2China.")
+        .displayName(LocalizedStringResource(stringLiteral: LioQuickActionCopy.controlDisplayName(.scanMenu, language: lang)))
+        .description(LocalizedStringResource(stringLiteral: LioQuickActionCopy.controlDescription(.scanMenu, language: lang)))
     }
 }
 
@@ -479,13 +484,17 @@ public struct LioFaceToFaceControlWidget: ControlWidget {
     public init() {}
 
     public var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: LioQuickLaunchWidgetMetadata.faceToFaceControlKind) {
+        let lang = LioQuickActionCopy.currentSystemLanguage()
+        return StaticControlConfiguration(kind: LioQuickLaunchWidgetMetadata.faceToFaceControlKind) {
             ControlWidgetButton(action: LioFaceToFaceIntent()) {
-                Label("Face to Face", systemImage: LioQuickActionKind.faceToFace.systemImageName)
+                Label(
+                    LioQuickActionCopy.shortTitle(.faceToFace, language: lang),
+                    systemImage: LioQuickActionKind.faceToFace.systemImageName
+                )
             }
         }
-        .displayName("Face to Face")
-        .description("Launch live bilingual interpretation in Go2China.")
+        .displayName(LocalizedStringResource(stringLiteral: LioQuickActionCopy.controlDisplayName(.faceToFace, language: lang)))
+        .description(LocalizedStringResource(stringLiteral: LioQuickActionCopy.controlDescription(.faceToFace, language: lang)))
     }
 }
 
@@ -495,13 +504,17 @@ public struct LioHotelDriverCardControlWidget: ControlWidget {
     public init() {}
 
     public var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: LioQuickLaunchWidgetMetadata.hotelDriverCardControlKind) {
+        let lang = LioQuickActionCopy.currentSystemLanguage()
+        return StaticControlConfiguration(kind: LioQuickLaunchWidgetMetadata.hotelDriverCardControlKind) {
             ControlWidgetButton(action: LioReturnHotelDriverCardIntent()) {
-                Label("Hotel Card", systemImage: LioQuickActionKind.returnHotelDriverCard.systemImageName)
+                Label(
+                    LioQuickActionCopy.shortTitle(.returnHotelDriverCard, language: lang),
+                    systemImage: LioQuickActionKind.returnHotelDriverCard.systemImageName
+                )
             }
         }
-        .displayName("Hotel Driver Card")
-        .description("Show the large-text Chinese taxi card to your hotel.")
+        .displayName(LocalizedStringResource(stringLiteral: LioQuickActionCopy.controlDisplayName(.returnHotelDriverCard, language: lang)))
+        .description(LocalizedStringResource(stringLiteral: LioQuickActionCopy.controlDescription(.returnHotelDriverCard, language: lang)))
     }
 }
 #endif

@@ -2,6 +2,9 @@ import Foundation
 #if os(iOS) && canImport(AVFoundation)
 import AVFoundation
 #endif
+#if os(iOS) && canImport(WidgetKit)
+import WidgetKit
+#endif
 
 // MARK: - Unified Zero-PII Quick Actions (6 System Surfaces)
 
@@ -151,6 +154,14 @@ public nonisolated enum LioQuickActionCopy {
         }
     }
 
+    public static func controlDisplayName(_ action: LioQuickActionKind, language: LioLanguage) -> String {
+        title(action, language: language)
+    }
+
+    public static func controlDescription(_ action: LioQuickActionKind, language: LioLanguage) -> String {
+        subtitle(action, language: language)
+    }
+
     public static func widgetDisplayName(_ language: LioLanguage) -> String {
         switch language {
         case .english: "Go2China Quick Launch"
@@ -186,28 +197,53 @@ public nonisolated enum LioQuickActionCopy {
         case .korean: "중국 여행 준비 완료"
         }
     }
+
+    /// Resolves the preferred supported language from Foundation's current preferred languages
+    /// (for system-level ControlWidget / Widget extension labels).
+    public static func currentSystemLanguage(
+        preferredLanguages: [String] = Locale.preferredLanguages
+    ) -> LioLanguage {
+        for tag in preferredLanguages {
+            if let parsed = LioLanguage.parseSupported(tag) {
+                return parsed
+            }
+        }
+        return .english
+    }
 }
 
 // MARK: - Extension-Safe Zero-PII App Group Store
 
 /// Minimal key-value storage abstraction shared between `CJProbeApp` and `G2CWidgets`
-/// via App Group `group.g2c.offline`, without touching `FileManager.default` or `Data(contentsOf:)`.
+/// via App Group `group.g2c.offline`.
 public nonisolated protocol LioSharedKeyValueStore: Sendable {
+    var isCrossProcessAvailable: Bool { get }
     func data(forKey key: String) -> Data?
     func set(_ data: Data?, forKey key: String)
     func removeObject(forKey key: String)
 }
 
+public extension LioSharedKeyValueStore {
+    var isCrossProcessAvailable: Bool { true }
+}
+
+/// App Group UserDefaults store that fails closed (never silently masquerades as cross-process
+/// sharing via `UserDefaults.standard`) when the App Group entitlement is unavailable.
 public nonisolated final class LioAppGroupDefaultsStore: LioSharedKeyValueStore, @unchecked Sendable {
     public static let appGroupIdentifier = "group.g2c.offline"
 
     private let lock = NSLock()
-    private let defaults: UserDefaults
+    private let defaults: UserDefaults?
+
+    /// True only when the App Group container suite is genuinely provisioned and accessible.
+    public var isCrossProcessAvailable: Bool { defaults != nil }
 
     public init(suiteName: String = LioAppGroupDefaultsStore.appGroupIdentifier) {
-        self.defaults = UserDefaults(suiteName: suiteName) ?? .standard
+        let trimmed = suiteName.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.defaults = trimmed.isEmpty ? nil : UserDefaults(suiteName: trimmed)
     }
 
+    /// Explicit initializer for injected `UserDefaults` instances (unit tests or local ledgers).
     public init(defaults: UserDefaults) {
         self.defaults = defaults
     }
@@ -215,19 +251,19 @@ public nonisolated final class LioAppGroupDefaultsStore: LioSharedKeyValueStore,
     public func data(forKey key: String) -> Data? {
         lock.lock()
         defer { lock.unlock() }
-        return defaults.data(forKey: key)
+        return defaults?.data(forKey: key)
     }
 
     public func set(_ data: Data?, forKey key: String) {
         lock.lock()
         defer { lock.unlock() }
-        defaults.set(data, forKey: key)
+        defaults?.set(data, forKey: key)
     }
 
     public func removeObject(forKey key: String) {
         lock.lock()
         defer { lock.unlock() }
-        defaults.removeObject(forKey: key)
+        defaults?.removeObject(forKey: key)
     }
 }
 
@@ -349,6 +385,19 @@ public nonisolated struct LioSharedJourneyStop: Codable, Equatable, Hashable, Se
         return (!alternate.isEmpty && alternate != primary) ? alternate : nil
     }
 
+    /// Returns a strictly sanitized Chinese destination name containing Han characters for `zh-CN` TTS,
+    /// or `nil` when no safe Chinese name exists.
+    public var safeMandarinDestination: String? {
+        let clean = LioLiveActivityPrivacyGuard.stripPII(
+            titleZH,
+            maxLength: LioJourneyLiveActivitySnapshot.maxPrimaryTitleLength
+        )
+        guard !clean.isEmpty, LioLiveActivityPrivacyGuard.containsHanCharacters(clean) else {
+            return nil
+        }
+        return clean
+    }
+
     public var deepLinkURL: URL {
         LioLiveActivityDeepLink.validated(URL(string: deepLinkPath) ?? LioLiveActivityDeepLink.defaultURL(for: kind))
             ?? LioLiveActivityDeepLink.defaultURL(for: kind)
@@ -357,7 +406,11 @@ public nonisolated struct LioSharedJourneyStop: Codable, Equatable, Hashable, Se
 
 /// Sanitized, zero-PII App Group snapshot driving Widgets, Watch Smart Stack, and interactive
 /// Live Activity intents (`Advance Next Stop` / `Speak Chinese`).
+/// Carries a non-PII 16-hex-char `accountScopeSegment` (matching `LioAttractionReminderScope.segment`)
+/// to fence cross-account reads fail-closed.
 public nonisolated struct LioSharedQuickJourneyState: Codable, Equatable, Hashable, Sendable {
+    /// Non-PII 16-character lowercase hex account scope digest (`LioAttractionReminderScope.segment`).
+    public let accountScopeSegment: String?
     public let languageCode: String
     public let cityLabel: String
     public let stops: [LioSharedJourneyStop]
@@ -370,7 +423,19 @@ public nonisolated struct LioSharedQuickJourneyState: Codable, Equatable, Hashab
     public let hotelDisplayNameEN: String?
     public let updatedAtEpoch: TimeInterval
 
+    /// Validates that `raw` is strictly a 16-character lowercase hex digest (zero PII).
+    public static func validatedScopeSegment(_ raw: String?) -> String? {
+        guard let raw else { return nil }
+        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard trimmed.utf8.count == 16,
+              trimmed.utf8.allSatisfy({ ($0 >= 0x30 && $0 <= 0x39) || ($0 >= 0x61 && $0 <= 0x66) }) else {
+            return nil
+        }
+        return trimmed
+    }
+
     public init(
+        accountScopeSegment: String? = nil,
         language: LioLanguage = .english,
         cityLabel: String = "",
         stops: [LioSharedJourneyStop] = [],
@@ -380,6 +445,7 @@ public nonisolated struct LioSharedQuickJourneyState: Codable, Equatable, Hashab
         hotelDisplayNameEN: String? = nil,
         updatedAt: Date = Date(timeIntervalSince1970: 0)
     ) {
+        self.accountScopeSegment = Self.validatedScopeSegment(accountScopeSegment)
         self.languageCode = language.wireCode
         self.cityLabel = LioLiveActivityPrivacyGuard.stripPII(
             cityLabel,
@@ -413,6 +479,7 @@ public nonisolated struct LioSharedQuickJourneyState: Codable, Equatable, Hashab
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
+        let scope = try container.decodeIfPresent(String.self, forKey: .accountScopeSegment)
         let language = LioLanguage(normalizing: try container.decodeIfPresent(String.self, forKey: .languageCode) ?? "en")
         let city = try container.decodeIfPresent(String.self, forKey: .cityLabel) ?? ""
         let stops = try container.decodeIfPresent([LioSharedJourneyStop].self, forKey: .stops) ?? []
@@ -433,6 +500,7 @@ public nonisolated struct LioSharedQuickJourneyState: Codable, Equatable, Hashab
             rawStay = remaining
         }
         self.init(
+            accountScopeSegment: scope,
             language: language,
             cityLabel: city,
             stops: stops,
@@ -499,6 +567,7 @@ public nonisolated struct LioSharedQuickJourneyState: Codable, Equatable, Hashab
         let nextIndex = min(currentStopIndex + 1, stops.count - 1)
         let rawStay = isStayOverdue ? -max(overdueDays, 1) : remainingStayDays
         return LioSharedQuickJourneyState(
+            accountScopeSegment: accountScopeSegment,
             language: language,
             cityLabel: cityLabel,
             stops: stops,
@@ -510,12 +579,42 @@ public nonisolated struct LioSharedQuickJourneyState: Codable, Equatable, Hashab
         )
     }
 
-    /// Generates a safe zero-PII Mandarin phrase for Lock Screen audio playback.
+    /// Generates a safe zero-PII Mandarin phrase for Lock Screen `zh-CN` audio playback.
+    /// Strictly prefers sanitized Chinese `currentStop.titleZH` (containing Han characters) or a
+    /// validated flight/HSR transit code; never pronounces English place names through Mandarin TTS.
     public func spokenChineseDirective(now: Date = .now) -> String {
-        if let snapshot = currentSnapshot(now: now) {
-            return LioLiveActivityCopy.spokenChineseDirective(for: snapshot.contentState)
+        _ = now
+        if let stop = currentStop {
+            let safeZH = stop.safeMandarinDestination
+            switch stop.kind {
+            case .pickupArrival:
+                if let safeZH {
+                    return "您好，我在\(safeZH)等候接机，请问出口在哪里？谢谢！"
+                }
+                return "您好，我在到达出口等候接机，请问在哪里汇合？谢谢！"
+            case .attractionEntry:
+                if let safeZH {
+                    return "您好，请问去\(safeZH)的官方检票入口怎么走？谢谢！"
+                }
+                return "您好，请问景区官方检票入口怎么走？谢谢！"
+            case .transitCountdown:
+                if let code = LioLiveActivityPrivacyGuard.validatedTransitCode(stop.transitCode) {
+                    return "您好，请问\(code)的检票口或登机口怎么走？谢谢！"
+                }
+                if let safeZH {
+                    return "您好，请问去\(safeZH)怎么走？谢谢！"
+                }
+                return "您好，请问检票口或登机口怎么走？谢谢！"
+            case .nextStop, .visaStayCountdown:
+                if let safeZH {
+                    return "师傅您好，请问去\(safeZH)怎么走？谢谢！"
+                }
+                return "您好，请问可以帮我指一下路吗？谢谢！"
+            }
         }
-        if let hotel = hotelDisplayNameZH, !hotel.isEmpty {
+        if let hotel = hotelDisplayNameZH,
+           !hotel.isEmpty,
+           LioLiveActivityPrivacyGuard.containsHanCharacters(hotel) {
             return "师傅您好，请送我去\(hotel)，谢谢！"
         }
         return "您好，请问可以帮我指一下路吗？谢谢！"
@@ -542,7 +641,8 @@ public nonisolated struct LioAdvanceStopResult: Equatable, Sendable {
     public let didAdvance: Bool
 }
 
-/// Coordinator persisting sanitized zero-PII quick-launch & Live Activity state in App Group storage.
+/// Coordinator persisting sanitized zero-PII quick-launch & Live Activity state in App Group storage
+/// with strict non-PII account-scope fencing and deterministic widget timeline reloads.
 public nonisolated final class LioLiveActivityInteractiveStore: Sendable {
     public static let shared = LioLiveActivityInteractiveStore()
 
@@ -550,19 +650,107 @@ public nonisolated final class LioLiveActivityInteractiveStore: Sendable {
     public static let pendingActionKey = "g2c.app_intents.pending_quick_action.v1"
 
     private let backing: any LioSharedKeyValueStore
+    private let onWidgetReload: @Sendable () -> Void
 
-    public init(store: any LioSharedKeyValueStore = LioAppGroupDefaultsStore()) {
+    public var isCrossProcessStorageAvailable: Bool {
+        backing.isCrossProcessAvailable
+    }
+
+    public init(
+        store: any LioSharedKeyValueStore = LioAppGroupDefaultsStore(),
+        onWidgetReload: @escaping @Sendable () -> Void = LioLiveActivityInteractiveStore.defaultWidgetReload
+    ) {
         self.backing = store
+        self.onWidgetReload = onWidgetReload
+    }
+
+    public static func defaultWidgetReload() {
+        #if os(iOS) && canImport(WidgetKit)
+        WidgetCenter.shared.reloadTimelines(ofKind: LioQuickLaunchWidgetMetadata.kind)
+        #endif
     }
 
     public func saveJourneyState(_ state: LioSharedQuickJourneyState) {
         guard let data = try? JSONEncoder().encode(state) else { return }
         backing.set(data, forKey: Self.journeyStateKey)
+        onWidgetReload()
     }
 
+    /// Reads the stored shared journey state without account-scope filtering (used by WidgetKit
+    /// extension surfaces, which rely on mandatory `clearAll()` during sign-out / account switch).
     public func loadJourneyState() -> LioSharedQuickJourneyState? {
         guard let data = backing.data(forKey: Self.journeyStateKey) else { return nil }
         return try? JSONDecoder().decode(LioSharedQuickJourneyState.self, from: data)
+    }
+
+    /// Reads the stored shared journey state with strict fail-closed account-scope verification.
+    /// Any mismatch between `expectedAccountScopeSegment` and `state.accountScopeSegment` returns `nil`.
+    public func loadJourneyState(expectedAccountScopeSegment: String?) -> LioSharedQuickJourneyState? {
+        guard let state = loadJourneyState() else { return nil }
+        let expected = LioSharedQuickJourneyState.validatedScopeSegment(expectedAccountScopeSegment)
+        guard state.accountScopeSegment == expected else { return nil }
+        return state
+    }
+
+    /// Projects a live `LioJourneyLiveActivitySnapshot` into the App Group shared store so
+    /// Lock Screen interactive intents and Widgets stay automatically synchronized.
+    public func syncFromLiveActivitySnapshot(
+        _ snapshot: LioJourneyLiveActivitySnapshot,
+        accountScopeSegment: String?
+    ) {
+        let validatedScope = LioSharedQuickJourneyState.validatedScopeSegment(accountScopeSegment)
+        let titleZH: String
+        let titleEN: String
+        if LioLiveActivityPrivacyGuard.containsHanCharacters(snapshot.primaryTitle) {
+            titleZH = snapshot.primaryTitle
+            titleEN = snapshot.secondarySubtitle ?? ""
+        } else if let sub = snapshot.secondarySubtitle,
+                  LioLiveActivityPrivacyGuard.containsHanCharacters(sub) {
+            titleZH = sub
+            titleEN = snapshot.primaryTitle
+        } else {
+            titleZH = ""
+            titleEN = snapshot.primaryTitle
+        }
+
+        let liveStop = LioSharedJourneyStop(
+            kind: snapshot.kind,
+            titleZH: titleZH,
+            titleEN: titleEN,
+            secondarySubtitle: snapshot.secondarySubtitle,
+            transitCode: snapshot.transitCode,
+            countdownLabel: snapshot.countdownLabel,
+            progress: snapshot.progress,
+            deepLinkURL: snapshot.deepLinkURL
+        )
+
+        let existingSameScope = loadJourneyState(expectedAccountScopeSegment: validatedScope)
+        let updatedStops: [LioSharedJourneyStop]
+        let updatedIndex: Int
+        if let existingSameScope, !existingSameScope.stops.isEmpty {
+            var mutableStops = existingSameScope.stops
+            let idx = min(max(existingSameScope.currentStopIndex, 0), mutableStops.count - 1)
+            mutableStops[idx] = liveStop
+            updatedStops = mutableStops
+            updatedIndex = idx
+        } else {
+            updatedStops = [liveStop]
+            updatedIndex = 0
+        }
+
+        let rawStay = snapshot.isStayOverdue ? -max(snapshot.overdueDays, 1) : snapshot.remainingStayDays
+        let nextState = LioSharedQuickJourneyState(
+            accountScopeSegment: validatedScope,
+            language: snapshot.language,
+            cityLabel: existingSameScope?.cityLabel ?? "",
+            stops: updatedStops,
+            currentStopIndex: updatedIndex,
+            rawRemainingStayDays: rawStay,
+            hotelDisplayNameZH: existingSameScope?.hotelDisplayNameZH,
+            hotelDisplayNameEN: existingSameScope?.hotelDisplayNameEN,
+            updatedAt: Date(timeIntervalSince1970: snapshot.updatedAtEpoch)
+        )
+        saveJourneyState(nextState)
     }
 
     /// Advances the stored itinerary pointer by one stop (if another stop exists) and returns
@@ -598,53 +786,141 @@ public nonisolated final class LioLiveActivityInteractiveStore: Sendable {
         return envelope
     }
 
-    /// Mandatory sign-out & account-deletion purge removing every App Group widget/intent key.
+    /// Mandatory sign-out & account-deletion purge removing every App Group widget/intent key
+    /// and immediately reloading WidgetKit timelines so no stale account data lingers.
     public func clearAll() {
         backing.removeObject(forKey: Self.journeyStateKey)
         backing.removeObject(forKey: Self.pendingActionKey)
+        onWidgetReload()
     }
 }
 
-// MARK: - Lock Screen Mandarin Speech Player (Zero-PII)
+// MARK: - Lock Screen Mandarin Speech Player (Zero-PII + Delegate Completion)
 
 /// Injectable abstraction for Mandarin speech playback from Lock Screen / Dynamic Island intents.
 public nonisolated protocol LioChineseSpeechPlayer: Sendable {
     func speakMandarin(_ text: String) async
 }
 
-/// Safe cross-platform speech driver that re-sanitizes text before speaking in Mandarin (`zh-CN`).
+#if os(iOS) && canImport(AVFoundation)
+/// MainActor delegate bridging `AVSpeechSynthesizer` finish/cancel callbacks into async/await
+/// so background `LiveActivityIntent` execution waits until spoken audio completes instead of
+/// returning early and truncating playback.
+@MainActor
+private final class LioMandarinSpeechSession: NSObject, AVSpeechSynthesizerDelegate {
+    private let synthesizer = AVSpeechSynthesizer()
+    private var continuation: CheckedContinuation<Void, Never>?
+    private var timeoutTask: Task<Void, Never>?
+
+    override init() {
+        super.init()
+        synthesizer.delegate = self
+    }
+
+    func speak(_ phrase: String, timeout: Duration) async {
+        cancelCurrent()
+        await withTaskCancellationHandler {
+            await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
+                continuation = cont
+                let utterance = AVSpeechUtterance(string: phrase)
+                utterance.voice = AVSpeechSynthesisVoice(language: "zh-CN")
+                utterance.rate = 0.46
+                synthesizer.speak(utterance)
+
+                timeoutTask = Task { @MainActor [weak self] in
+                    do {
+                        try await Task.sleep(for: timeout)
+                    } catch {
+                        return
+                    }
+                    self?.cancelCurrent()
+                }
+            }
+        } onCancel: {
+            Task { @MainActor [weak self] in
+                self?.cancelCurrent()
+            }
+        }
+    }
+
+    func cancelCurrent() {
+        timeoutTask?.cancel()
+        timeoutTask = nil
+        if synthesizer.isSpeaking {
+            synthesizer.stopSpeaking(at: .immediate)
+        }
+        resumeOnce()
+    }
+
+    private func resumeOnce() {
+        timeoutTask?.cancel()
+        timeoutTask = nil
+        if let pending = continuation {
+            continuation = nil
+            pending.resume()
+        }
+    }
+
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        Task { @MainActor [weak self] in
+            self?.resumeOnce()
+        }
+    }
+
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        Task { @MainActor [weak self] in
+            self?.resumeOnce()
+        }
+    }
+}
+#endif
+
+/// Safe cross-platform speech driver that re-sanitizes text before speaking in Mandarin (`zh-CN`),
+/// awaiting `AVSpeechSynthesizerDelegate` completion with bounded timeout and cancellation safety.
 public nonisolated final class LioSystemChineseSpeechPlayer: LioChineseSpeechPlayer, @unchecked Sendable {
     public static let shared = LioSystemChineseSpeechPlayer()
+    public static let defaultPlaybackTimeout: Duration = .seconds(8)
 
     #if os(iOS) && canImport(AVFoundation)
-    @MainActor private var synthesizer: AVSpeechSynthesizer?
+    @MainActor private var session: LioMandarinSpeechSession?
     #endif
 
-    public init() {}
+    private let timeout: Duration
+
+    public init(timeout: Duration = LioSystemChineseSpeechPlayer.defaultPlaybackTimeout) {
+        self.timeout = timeout
+    }
 
     public func speakMandarin(_ text: String) async {
         let sanitized = LioLiveActivityPrivacyGuard.stripPII(text, maxLength: 160)
-        let phrase = sanitized.isEmpty ? "您好，请问可以帮我指一下路吗？谢谢！" : sanitized
+        let phrase: String = (!sanitized.isEmpty && LioLiveActivityPrivacyGuard.containsHanCharacters(sanitized))
+            ? sanitized
+            : "您好，请问可以帮我指一下路吗？谢谢！"
         #if os(iOS) && canImport(AVFoundation)
+        let playbackTimeout = timeout
         await MainActor.run {
-            let synth: AVSpeechSynthesizer
-            if let existing = synthesizer {
-                synth = existing
-            } else {
-                let created = AVSpeechSynthesizer()
-                synthesizer = created
-                synth = created
+            if session == nil {
+                session = LioMandarinSpeechSession()
             }
-            if synth.isSpeaking {
-                synth.stopSpeaking(at: .immediate)
-            }
-            let utterance = AVSpeechUtterance(string: phrase)
-            utterance.voice = AVSpeechSynthesisVoice(language: "zh-CN")
-            utterance.rate = 0.46
-            synth.speak(utterance)
         }
+        await speakOnMainActor(phrase: phrase, timeout: playbackTimeout)
         #else
         _ = phrase
         #endif
     }
+
+    #if os(iOS) && canImport(AVFoundation)
+    @MainActor
+    private func speakOnMainActor(phrase: String, timeout: Duration) async {
+        let active: LioMandarinSpeechSession
+        if let existing = session {
+            active = existing
+        } else {
+            let created = LioMandarinSpeechSession()
+            session = created
+            active = created
+        }
+        await active.speak(phrase, timeout: timeout)
+    }
+    #endif
 }

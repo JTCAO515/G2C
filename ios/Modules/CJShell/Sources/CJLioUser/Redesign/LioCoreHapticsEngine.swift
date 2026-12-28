@@ -217,7 +217,11 @@ final class LioCoreHapticsDriver {
 
     private var engine: CHHapticEngine?
     private var engineStarted = false
+    private var isStartingEngine = false
+    private var engineInstanceID: UInt64 = 0
+    private var startGeneration: UInt64 = 0
     private var backgroundObserver: NSObjectProtocol?
+    private var resignActiveObserver: NSObjectProtocol?
 
     private init() {
         backgroundObserver = NotificationCenter.default.addObserver(
@@ -225,7 +229,16 @@ final class LioCoreHapticsDriver {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            Task { @MainActor [weak self] in
+            MainActor.assumeIsolated {
+                self?.stopEngine()
+            }
+        }
+        resignActiveObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.willResignActiveNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated {
                 self?.stopEngine()
             }
         }
@@ -236,19 +249,21 @@ final class LioCoreHapticsDriver {
             hardwareSupportsHaptics: CHHapticEngine.capabilitiesForHardware().supportsHaptics,
             reduceMotion: UIAccessibility.isReduceMotionEnabled,
             isLowPowerModeEnabled: ProcessInfo.processInfo.isLowPowerModeEnabled,
-            isAppActive: UIApplication.shared.applicationState != .background
+            isAppActive: UIApplication.shared.applicationState == .active
         )
     }
 
+    /// Non-blocking asynchronous prewarm of `CHHapticEngine` (zero synchronous main-thread IPC).
     func prepare() {
         let env = currentEnvironment()
         let mode = LioHapticsEnvironmentPolicy.resolve(env)
         guard mode == .coreHapticsFull || mode == .coreHapticsReducedSingleTap else { return }
-        _ = ensureEngineRunning()
+        warmEngineAsync()
     }
 
-    /// Plays `pattern` with automatic degradation to `fallback` whenever CoreHaptics is unavailable,
-    /// in Low Power Mode, or throws an engine error.
+    /// Plays `pattern` with ZERO synchronous `engine.start()` blocking on `@MainActor`.
+    /// When the engine is not yet warm, immediately emits the UIKit `fallback` and starts the
+    /// `CHHapticEngine` asynchronously so subsequent cues play the full Jade Seal curve.
     func play(
         _ pattern: LioJadeSealHapticPattern,
         fallback: (LioHaptics.Event) -> Void
@@ -264,9 +279,13 @@ final class LioCoreHapticsDriver {
             fallback(pattern.fallbackEvent)
             return
         case .coreHapticsFull, .coreHapticsReducedSingleTap:
-            guard let curve = LioHapticsEnvironmentPolicy.curve(for: pattern, environment: env),
-                  let activeEngine = ensureEngineRunning() else {
+            guard let curve = LioHapticsEnvironmentPolicy.curve(for: pattern, environment: env) else {
                 fallback(pattern.fallbackEvent)
+                return
+            }
+            guard engineStarted, let activeEngine = engine else {
+                fallback(pattern.fallbackEvent)
+                warmEngineAsync()
                 return
             }
             do {
@@ -296,45 +315,76 @@ final class LioCoreHapticsDriver {
                 try player.start(atTime: CHHapticTimeImmediate)
             } catch {
                 engineStarted = false
+                isStartingEngine = false
                 fallback(pattern.fallbackEvent)
+                warmEngineAsync()
             }
         }
     }
 
     func stopEngine() {
-        guard let engine else { return }
-        engine.stop(completionHandler: nil)
+        engineInstanceID &+= 1
+        startGeneration &+= 1
         engineStarted = false
+        isStartingEngine = false
+        let existing = engine
+        engine = nil
+        existing?.stop(completionHandler: nil)
     }
 
-    private func ensureEngineRunning() -> CHHapticEngine? {
-        if engine == nil {
-            guard let created = try? CHHapticEngine() else { return nil }
+    private func warmEngineAsync() {
+        guard !engineStarted, !isStartingEngine else { return }
+        let targetEngine: CHHapticEngine
+        let instanceID: UInt64
+        if let existing = engine {
+            targetEngine = existing
+            instanceID = engineInstanceID
+        } else {
+            guard let created = try? CHHapticEngine() else { return }
+            engineInstanceID &+= 1
+            instanceID = engineInstanceID
             created.playsHapticsOnly = true
             created.isAutoShutdownEnabled = true
             created.stoppedHandler = { [weak self] _ in
                 Task { @MainActor [weak self] in
-                    self?.engineStarted = false
+                    guard let self, self.engineInstanceID == instanceID else {
+                        return
+                    }
+                    self.startGeneration &+= 1
+                    self.engineStarted = false
+                    self.isStartingEngine = false
                 }
             }
             created.resetHandler = { [weak self] in
                 Task { @MainActor [weak self] in
-                    self?.engineStarted = false
+                    guard let self, self.engineInstanceID == instanceID else {
+                        return
+                    }
+                    self.engineInstanceID &+= 1
+                    self.startGeneration &+= 1
+                    self.engineStarted = false
+                    self.isStartingEngine = false
+                    self.engine = nil
                 }
             }
             engine = created
+            targetEngine = created
         }
-        guard let engine else { return nil }
-        if !engineStarted {
-            do {
-                try engine.start()
-                engineStarted = true
-            } catch {
-                engineStarted = false
-                return nil
+
+        startGeneration &+= 1
+        let startGen = startGeneration
+        isStartingEngine = true
+        targetEngine.start { [weak self] error in
+            Task { @MainActor [weak self] in
+                guard let self,
+                      self.engineInstanceID == instanceID,
+                      self.startGeneration == startGen else {
+                    return
+                }
+                self.isStartingEngine = false
+                self.engineStarted = (error == nil)
             }
         }
-        return engine
     }
 }
 #endif

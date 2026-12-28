@@ -548,6 +548,7 @@ private enum LioMotionPortraitStillCache {
                 let key = Key(state: state, pixelSide: pixelSide, scaleTenths: scaleTenths)
                 if uiCache.count >= 32 {
                     uiCache.removeAll(keepingCapacity: true)
+                    prewarmedBuckets.removeAll(keepingCapacity: true)
                 }
                 uiCache[key] = UIImage(cgImage: cgImage, scale: scale, orientation: .up)
             }
@@ -583,6 +584,7 @@ private enum LioMotionPortraitStillCache {
         let uiImage = UIImage(cgImage: cgImage, scale: scale, orientation: .up)
         if uiCache.count >= 32 {
             uiCache.removeAll(keepingCapacity: true)
+            prewarmedBuckets.removeAll(keepingCapacity: true)
         }
         uiCache[key] = uiImage
         return uiImage
@@ -809,7 +811,6 @@ struct LioMotionPortraitView: View {
         }
         .task(id: displayScale) {
             await LioMotionPortraitStillCache.prewarm(pointSize: size, displayScale: displayScale)
-            await LioPortraitMicroExpressionStillCache.prewarm(pointSize: size, displayScale: displayScale)
             prewarmRevision &+= 1
         }
     }
@@ -821,11 +822,7 @@ struct LioMotionPortraitView: View {
     ) -> some View {
         let _ = prewarmRevision
         if let microExpression,
-           let image = LioPortraitMicroExpressionStillCache.cachedImage(
-               for: microExpression,
-               pointSize: size,
-               displayScale: displayScale
-           ) ?? LioMotionPortraitStillCache.image(
+           let image = LioMotionPortraitStillCache.image(
                for: microExpression.backingPortraitState,
                pointSize: size,
                displayScale: displayScale

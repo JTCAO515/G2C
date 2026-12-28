@@ -132,9 +132,23 @@ private final class LioSystemHapticsDriver {
         case .sent: lightImpact.prepare()
         case .selection: selectionGenerator.prepare()
         case .pressDown: rigidImpact.prepare()
-        case .pressDone, .warning, .error: notificationGenerator.prepare()
-        case .flip: mediumImpact.prepare()
-        case .wake: softImpact.prepare()
+        case .pressDone, .warning, .error:
+            notificationGenerator.prepare()
+            #if canImport(CoreHaptics)
+            if event == .pressDone || event == .warning {
+                LioCoreHapticsDriver.shared.prepare()
+            }
+            #endif
+        case .flip:
+            mediumImpact.prepare()
+            #if canImport(CoreHaptics)
+            LioCoreHapticsDriver.shared.prepare()
+            #endif
+        case .wake:
+            softImpact.prepare()
+            #if canImport(CoreHaptics)
+            LioCoreHapticsDriver.shared.prepare()
+            #endif
         }
     }
 

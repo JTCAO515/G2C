@@ -154,12 +154,41 @@ public nonisolated enum LioPortraitMicroExpressionCopy {
 public final class LioPortraitMicroExpressionController {
     public typealias SleepFn = @MainActor (Duration) async throws -> Void
 
+    private final class TaskBox: @unchecked Sendable {
+        private let lock = NSLock()
+        private var task: Task<Void, Never>?
+
+        func replace(_ newTask: Task<Void, Never>?) {
+            lock.lock()
+            let previous = task
+            task = newTask
+            lock.unlock()
+            previous?.cancel()
+        }
+
+        func clearIfCurrent(_ expected: Task<Void, Never>?) {
+            lock.lock()
+            if task == expected {
+                task = nil
+            }
+            lock.unlock()
+        }
+
+        deinit {
+            lock.lock()
+            let current = task
+            task = nil
+            lock.unlock()
+            current?.cancel()
+        }
+    }
+
     public private(set) var current: LioPortraitMicroExpression?
     public private(set) var triggerCount: Int = 0
 
     @ObservationIgnored private let sleep: SleepFn
     @ObservationIgnored private let haptics: LioHaptics
-    @ObservationIgnored private var clearTask: Task<Void, Never>?
+    @ObservationIgnored private let clearTaskBox = TaskBox()
     @ObservationIgnored private var generation: UInt64 = 0
 
     public init(
@@ -193,17 +222,18 @@ public final class LioPortraitMicroExpressionController {
         guard let duration = expression.autoClearDuration else { return }
         generation &+= 1
         let activeGen = generation
-        clearTask = Task { @MainActor [weak self] in
-            guard let self else { return }
+        let sleepFn = self.sleep
+        let scheduled = Task { @MainActor [weak self] in
             do {
-                try await self.sleep(duration)
+                try await sleepFn(duration)
             } catch {
                 return
             }
-            guard !Task.isCancelled, self.generation == activeGen else { return }
+            guard let self, !Task.isCancelled, self.generation == activeGen else { return }
             self.current = nil
-            self.clearTask = nil
+            self.clearTaskBox.replace(nil)
         }
+        clearTaskBox.replace(scheduled)
     }
 
     /// Immediately clears any active micro-expression and cancels pending auto-clear work.
@@ -214,13 +244,12 @@ public final class LioPortraitMicroExpressionController {
 
     private func cancelClearTask() {
         generation &+= 1
-        clearTask?.cancel()
-        clearTask = nil
+        clearTaskBox.replace(nil)
     }
 }
 
 /// Cross-platform background pre-decoder for static micro-expression portrait bitmaps.
-/// Runs strictly off `@MainActor` via `LioListeningStaticFrameDecoder.decodeStill` (zero `AVPlayer`).
+/// Runs strictly off `@MainActor` via `LioListeningStaticFrameDecoder.decodeStill`.
 enum LioPortraitMicroExpressionStaticDecoder {
     struct DecodedSet: @unchecked Sendable {
         let images: [LioPortraitMicroExpression: CGImage]
@@ -241,50 +270,3 @@ enum LioPortraitMicroExpressionStaticDecoder {
         return DecodedSet(images: result)
     }
 }
-
-#if os(iOS)
-/// Bounded main-actor memory cache of pre-decoded static micro-expression `UIImage` bitmaps.
-@MainActor
-enum LioPortraitMicroExpressionStillCache {
-    private struct Key: Hashable {
-        let expression: LioPortraitMicroExpression
-        let pixelSide: Int
-        let scaleTenths: Int
-    }
-
-    private static var images: [Key: UIImage] = [:]
-    private static var warmedBuckets: Set<Int> = []
-
-    static func cachedImage(
-        for expression: LioPortraitMicroExpression,
-        pointSize: CGFloat,
-        displayScale: CGFloat
-    ) -> UIImage? {
-        let scale = max(displayScale, 1)
-        let pixelSide = LioPortraitDownsampler.targetPixelSide(pointSize: pointSize, displayScale: scale)
-        let key = Key(expression: expression, pixelSide: pixelSide, scaleTenths: Int((scale * 10).rounded()))
-        return images[key]
-    }
-
-    static func prewarm(pointSize: CGFloat, displayScale: CGFloat) async {
-        let scale = max(displayScale, 1)
-        let pixelSide = LioPortraitDownsampler.targetPixelSide(pointSize: pointSize, displayScale: scale)
-        let scaleTenths = Int((scale * 10).rounded())
-        let bucket = pixelSide * 100 + scaleTenths
-        guard !warmedBuckets.contains(bucket) else { return }
-
-        let decoded = await Task.detached(priority: .utility) {
-            LioPortraitMicroExpressionStaticDecoder.decodeAll(targetPixelSide: pixelSide)
-        }.value
-
-        if images.count >= 24 {
-            images.removeAll(keepingCapacity: true)
-        }
-        for (expression, cgImage) in decoded.images {
-            let key = Key(expression: expression, pixelSide: pixelSide, scaleTenths: scaleTenths)
-            images[key] = UIImage(cgImage: cgImage, scale: scale, orientation: .up)
-        }
-        warmedBuckets.insert(bucket)
-    }
-}
-#endif

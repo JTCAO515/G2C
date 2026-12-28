@@ -198,7 +198,7 @@ struct LioCriticalAlarmSchedulerTests {
             )
         }
 
-        // PII inside station or custom title/body must be rejected.
+        // PII inside station, uniqueKey, or post-truncation boundary must be rejected.
         #expect(throws: LioCriticalAlarmValidationError.containsSensitiveContent(field: "departureStation")) {
             _ = try LioCriticalAlarmRequest.hsrDeparture(
                 trainCode: "G1234",
@@ -208,6 +208,68 @@ struct LioCriticalAlarmSchedulerTests {
                 day: 15,
                 departureHour: 9,
                 departureMinute: 0,
+                now: futureNow
+            )
+        }
+
+        let scope = LioAttractionReminderScope(account: "acct-validation")
+        let futureEvent = futureNow.addingTimeInterval(7200)
+        let futureFire = futureNow.addingTimeInterval(3600)
+
+        // P2-3: PII inside uniqueKey must be rejected.
+        #expect(throws: LioCriticalAlarmValidationError.containsSensitiveContent(field: "uniqueKey")) {
+            _ = try LioCriticalAlarmRequest(
+                scope: scope,
+                uniqueKey: "palace-E12345678",
+                kind: .officialVenueTicketDrop,
+                eventDate: futureEvent,
+                fireDate: futureFire,
+                leadMinutes: 3,
+                title: "Palace Museum",
+                body: "Official channel release.",
+                language: .english,
+                deepLinkURL: LioLiveActivityDeepLink.attractionEntry,
+                now: futureNow
+            )
+        }
+
+        // P2-3: Truncation boundary (96 chars on title, 240 chars on body) must re-check PII after truncation.
+        // 98 chars: 10-digit suffix doesn't match passportNumber pre-truncation,
+        // but truncating to 96 chars turns it into an 8-digit passport number (`E12345678`).
+        let titleEdge = String(repeating: "a", count: 86) + " E1234567890"
+        #expect(titleEdge.count == 98)
+        #expect(LioLiveActivityPrivacyGuard.matchedCategories(in: titleEdge).isEmpty)
+        #expect(throws: LioCriticalAlarmValidationError.containsSensitiveContent(field: "title")) {
+            _ = try LioCriticalAlarmRequest(
+                scope: scope,
+                uniqueKey: "edge-title",
+                kind: .officialVenueTicketDrop,
+                eventDate: futureEvent,
+                fireDate: futureFire,
+                leadMinutes: 3,
+                title: titleEdge,
+                body: "Official release soon.",
+                language: .english,
+                deepLinkURL: LioLiveActivityDeepLink.attractionEntry,
+                now: futureNow
+            )
+        }
+
+        let bodyEdge = String(repeating: "b", count: 230) + " E1234567890"
+        #expect(bodyEdge.count == 242)
+        #expect(LioLiveActivityPrivacyGuard.matchedCategories(in: bodyEdge).isEmpty)
+        #expect(throws: LioCriticalAlarmValidationError.containsSensitiveContent(field: "body")) {
+            _ = try LioCriticalAlarmRequest(
+                scope: scope,
+                uniqueKey: "edge-body",
+                kind: .officialVenueTicketDrop,
+                eventDate: futureEvent,
+                fireDate: futureFire,
+                leadMinutes: 3,
+                title: "Palace Museum",
+                body: bodyEdge,
+                language: .english,
+                deepLinkURL: LioLiveActivityDeepLink.attractionEntry,
                 now: futureNow
             )
         }
@@ -225,7 +287,8 @@ struct LioCriticalAlarmSchedulerTests {
         )
         let alarmKit = MockAlarmKitBackend(isSupported: true, authResult: .authorized)
         let fallback = MockFallbackNotificationBackend(authorized: true, pending: [request.identifier])
-        let scheduler = LioCriticalAlarmScheduler(alarmKit: alarmKit, fallbackNotifications: fallback)
+        let ledger = LioCriticalAlarmLedger(store: LioInMemorySharedKeyValueStore())
+        let scheduler = LioCriticalAlarmScheduler(alarmKit: alarmKit, fallbackNotifications: fallback, ledger: ledger)
 
         let outcome = await scheduler.schedule(request, now: now)
         #expect(outcome == .scheduledAlarmKit(id: request.identifier, alarmUUID: request.alarmUUID, fireDate: request.fireDate))
@@ -264,7 +327,8 @@ struct LioCriticalAlarmSchedulerTests {
 
         for (alarmKit, expectedReason) in degradationCases {
             let fallback = MockFallbackNotificationBackend(authorized: true)
-            let scheduler = LioCriticalAlarmScheduler(alarmKit: alarmKit, fallbackNotifications: fallback)
+            let ledger = LioCriticalAlarmLedger(store: LioInMemorySharedKeyValueStore())
+            let scheduler = LioCriticalAlarmScheduler(alarmKit: alarmKit, fallbackNotifications: fallback, ledger: ledger)
             let outcome = await scheduler.schedule(request, now: now)
             #expect(
                 outcome == .scheduledLocalNotificationFallback(
@@ -281,12 +345,13 @@ struct LioCriticalAlarmSchedulerTests {
         let deniedFallback = MockFallbackNotificationBackend(authorized: false)
         let deniedScheduler = LioCriticalAlarmScheduler(
             alarmKit: MockAlarmKitBackend(isSupported: false, authResult: .unavailable),
-            fallbackNotifications: deniedFallback
+            fallbackNotifications: deniedFallback,
+            ledger: LioCriticalAlarmLedger(store: LioInMemorySharedKeyValueStore())
         )
         #expect(await deniedScheduler.schedule(request, now: now) == .permissionDenied)
     }
 
-    @Test func cancelAndAccountPurgeIsolateAccountScopesCleanly() async throws {
+    @Test func cancelAndAccountPurgeIsolateAccountScopesAcrossAlarmKitLedgerAndFallbackUnion() async throws {
         let now = try #require(LioBeijingAlarmClock.date(year: 2026, month: 10, day: 1, hour: 9, minute: 0))
         let acctA = LioAttractionReminderScope(account: "acct-alpha")
         let acctB = LioAttractionReminderScope(account: "acct-beta")
@@ -308,21 +373,45 @@ struct LioCriticalAlarmSchedulerTests {
         #expect(reqA.identifier != reqB.identifier)
         #expect(reqA.alarmUUID != reqB.alarmUUID)
 
+        // P0-2 honest regression test: schedule BOTH reqA and reqB through the iOS 26 AlarmKit
+        // primary path (ZERO manual fallback.pending seeding!), then purge acctA.
         let alarmKit = MockAlarmKitBackend(isSupported: true, authResult: .authorized)
-        let fallback = MockFallbackNotificationBackend(
-            authorized: true,
-            pending: [reqA.identifier, reqB.identifier, "other.unrelated.notification"]
-        )
-        let scheduler = LioCriticalAlarmScheduler(alarmKit: alarmKit, fallbackNotifications: fallback)
+        let fallback = MockFallbackNotificationBackend(authorized: true, pending: ["other.unrelated.notification"])
+        let ledger = LioCriticalAlarmLedger(store: LioInMemorySharedKeyValueStore())
+        let scheduler = LioCriticalAlarmScheduler(alarmKit: alarmKit, fallbackNotifications: fallback, ledger: ledger)
 
-        let purged = await scheduler.purgeAccountAlarms(scope: acctA)
-        #expect(purged == 1)
-        #expect(await alarmKit.cancelledUUIDs == [reqA.alarmUUID])
-        #expect(await fallback.pending == [reqB.identifier, "other.unrelated.notification"])
-
-        await scheduler.cancel(reqB)
-        #expect(await alarmKit.cancelledUUIDs.contains(reqB.alarmUUID))
+        let outA = await scheduler.schedule(reqA, now: now)
+        let outB = await scheduler.schedule(reqB, now: now)
+        #expect(outA == .scheduledAlarmKit(id: reqA.identifier, alarmUUID: reqA.alarmUUID, fireDate: reqA.fireDate))
+        #expect(outB == .scheduledAlarmKit(id: reqB.identifier, alarmUUID: reqB.alarmUUID, fireDate: reqB.fireDate))
+        // Confirm fallback notification queue has ZERO alarm entries for acctA/acctB.
         #expect(await fallback.pending == ["other.unrelated.notification"])
+
+        // Purging acctA MUST cancel reqA in AlarmKit via ledger without touching acctB!
+        let purgedA = await scheduler.purgeAccountAlarms(scope: acctA)
+        #expect(purgedA == 1)
+        #expect(await alarmKit.cancelledUUIDs == [reqA.alarmUUID])
+        #expect(ledger.identifiers(forScope: acctA).isEmpty)
+        #expect(ledger.identifiers(forScope: acctB) == [reqB.identifier])
+
+        // Also verify union purge: 1 ledger alarm (reqB) + 1 orphan fallback notification for acctB -> cancels BOTH.
+        let orphanB = try LioCriticalAlarmRequest.hsrDeparture(
+            trainCode: "G12",
+            year: 2026,
+            month: 10,
+            day: 16,
+            departureHour: 9,
+            departureMinute: 0,
+            scope: acctB,
+            now: now
+        )
+        try await fallback.schedule(orphanB)
+        let purgedB = await scheduler.purgeAccountAlarms(scope: acctB)
+        #expect(purgedB == 2)
+        #expect(await alarmKit.cancelledUUIDs.contains(reqB.alarmUUID))
+        #expect(await alarmKit.cancelledUUIDs.contains(orphanB.alarmUUID))
+        #expect(await fallback.pending == ["other.unrelated.notification"])
+        #expect(ledger.identifiers(forScope: acctB).isEmpty)
     }
 
     // MARK: - 4. Complete 7-Language Copy & Compiler Guard Verification
@@ -333,7 +422,7 @@ struct LioCriticalAlarmSchedulerTests {
 
         let now = try #require(LioBeijingAlarmClock.date(year: 2026, month: 10, day: 1, hour: 9, minute: 0))
         for lang in LioLanguage.allCases {
-            // Verify BOTH presets pass zero-PII validation in ALL 7 languages (with and without station).
+            // Verify BOTH presets (including non-3m lead time) pass zero-PII validation in ALL 7 languages.
             _ = try LioCriticalAlarmRequest.palaceMuseumTicketDrop(
                 visitYear: 2026,
                 visitMonth: 10,
@@ -341,6 +430,17 @@ struct LioCriticalAlarmSchedulerTests {
                 language: lang,
                 now: now
             )
+            let customLead = try LioCriticalAlarmRequest.palaceMuseumTicketDrop(
+                visitYear: 2026,
+                visitMonth: 10,
+                visitDay: 15,
+                leadMinutes: 5,
+                language: lang,
+                now: now
+            )
+            if nonEnglish.contains(lang) {
+                #expect(!customLead.title.contains("Palace Museum"), "Untranslated English venue leak in \(lang.wireCode)")
+            }
             _ = try LioCriticalAlarmRequest.hsrDeparture(
                 trainCode: "G12",
                 departureStation: "Shanghai Hongqiao",
@@ -395,5 +495,8 @@ struct LioCriticalAlarmSchedulerTests {
         #expect(source.contains("@available(iOS 26.0, *)"))
         #expect(source.contains("Asia/Shanghai"))
         #expect(source.contains("UNUserNotificationCenter"))
+        // P0-2 guard: LioSystemAlarmKitBackend guards schedule & cancel on hasUsageDescription().
+        #expect(source.contains("guard #available(iOS 26.0, *), hasUsageDescription() else {\n            throw"))
+        #expect(source.contains("guard #available(iOS 26.0, *), hasUsageDescription() else { return }"))
     }
 }

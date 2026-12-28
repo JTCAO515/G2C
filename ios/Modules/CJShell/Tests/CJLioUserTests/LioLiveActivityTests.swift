@@ -257,7 +257,25 @@ struct LioLiveActivityTests {
             ("心脏病", .allergyOrMedical),
             ("Allergic to shrimp", .allergyOrMedical),
             ("青霉素过敏", .allergyOrMedical),
-            ("Severe peanut allergy", .allergyOrMedical)
+            ("Severe peanut allergy", .allergyOrMedical),
+            // R12 alignment (P1-1): private notes, PIN/password, CJK floor+room/#room, guest labels, US phones, CJK medical
+            ("私密备注：带处方药", .privateNote),
+            ("私人备注：门禁卡在枕头下", .privateNote),
+            ("备注：不要敲门", .privateNote),
+            ("Private note: gate code", .privateNote),
+            ("PIN: 8899", .confirmationCode),
+            ("密码：123456", .confirmationCode),
+            ("12楼805", .hotelRoom),
+            ("#1208", .hotelRoom),
+            ("住客：李四", .personNameLabel),
+            ("预订人：王五", .personNameLabel),
+            ("(415) 555-0199", .phoneNumber),
+            ("415-555-0199", .phoneNumber),
+            ("胰岛素随身带", .allergyOrMedical),
+            ("急救药在包里", .allergyOrMedical),
+            ("病史说明", .allergyOrMedical),
+            ("血型 O", .allergyOrMedical),
+            ("用药剂量", .allergyOrMedical)
         ]
 
         for (sample, expectedCategory) in cases {

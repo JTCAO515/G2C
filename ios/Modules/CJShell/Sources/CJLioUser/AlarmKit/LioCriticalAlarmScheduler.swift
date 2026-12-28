@@ -139,6 +139,18 @@ public nonisolated enum LioCriticalAlarmValidationError: Error, Equatable, Senda
 /// Complete 7-language copy (`en`, `zh-Hans`, `fr-FR`, `ja-JP`, `ru-RU`, `es`, `ko-KR`)
 /// for critical travel alarms (AlarmKit & local notification fallback).
 public nonisolated enum LioCriticalAlarmCopy {
+    public static func palaceMuseumVenueName(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Palace Museum"
+        case .chinese: "故宫博物院"
+        case .french: "Cité interdite"
+        case .japanese: "故宮博物院"
+        case .russian: "Гугун"
+        case .spanish: "Ciudad Prohibida"
+        case .korean: "고궁박물원"
+        }
+    }
+
     public static func palaceMuseumTitle(_ language: LioLanguage) -> String {
         switch language {
         case .english: "Palace Museum tickets drop in 3m"
@@ -262,16 +274,31 @@ public nonisolated struct LioCriticalAlarmRequest: Equatable, Hashable, Sendable
         guard !cleanTitle.isEmpty, !LioLiveActivityPrivacyGuard.containsForbiddenPII(cleanTitle) else {
             throw LioCriticalAlarmValidationError.containsSensitiveContent(field: "title")
         }
+        let truncatedTitle = String(cleanTitle.prefix(96)).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !truncatedTitle.isEmpty, !LioLiveActivityPrivacyGuard.containsForbiddenPII(truncatedTitle) else {
+            throw LioCriticalAlarmValidationError.containsSensitiveContent(field: "title")
+        }
+
         let cleanBody = LioLiveActivityPrivacyGuard.normalizeWhitespace(body)
         guard !cleanBody.isEmpty, !LioLiveActivityPrivacyGuard.containsForbiddenPII(cleanBody) else {
             throw LioCriticalAlarmValidationError.containsSensitiveContent(field: "body")
         }
-        let safeKey = uniqueKey
-            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let truncatedBody = String(cleanBody.prefix(240)).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !truncatedBody.isEmpty, !LioLiveActivityPrivacyGuard.containsForbiddenPII(truncatedBody) else {
+            throw LioCriticalAlarmValidationError.containsSensitiveContent(field: "body")
+        }
+
+        let normalizedRawKey = LioLiveActivityPrivacyGuard.normalizeWhitespace(uniqueKey)
+        guard !normalizedRawKey.isEmpty, !LioLiveActivityPrivacyGuard.containsForbiddenPII(normalizedRawKey) else {
+            throw normalizedRawKey.isEmpty
+                ? LioCriticalAlarmValidationError.invalidSchedule
+                : LioCriticalAlarmValidationError.containsSensitiveContent(field: "uniqueKey")
+        }
+        let safeKey = normalizedRawKey
             .lowercased()
             .replacingOccurrences(of: " ", with: "-")
-        guard !safeKey.isEmpty else {
-            throw LioCriticalAlarmValidationError.invalidSchedule
+        guard !safeKey.isEmpty, !LioLiveActivityPrivacyGuard.containsForbiddenPII(safeKey) else {
+            throw LioCriticalAlarmValidationError.containsSensitiveContent(field: "uniqueKey")
         }
 
         let id = Self.identifierPrefix + "\(scope.segment).\(kind.rawValue).\(safeKey)"
@@ -281,8 +308,8 @@ public nonisolated struct LioCriticalAlarmRequest: Equatable, Hashable, Sendable
         self.eventDate = eventDate
         self.fireDate = fireDate
         self.leadMinutes = leadMinutes
-        self.title = String(cleanTitle.prefix(96))
-        self.body = String(cleanBody.prefix(240))
+        self.title = truncatedTitle
+        self.body = truncatedBody
         self.language = language
         self.deepLinkURL = LioLiveActivityDeepLink.validated(deepLinkURL)
             ?? LioLiveActivityDeepLink.defaultURL(for: kind == .hsrDeparture ? .transitCountdown : .attractionEntry)
@@ -314,7 +341,7 @@ public nonisolated struct LioCriticalAlarmRequest: Equatable, Hashable, Sendable
         let title = leadMinutes == 3
             ? LioCriticalAlarmCopy.palaceMuseumTitle(language)
             : LioCriticalAlarmCopy.officialVenueTitle(
-                venue: language == .chinese ? "故宫博物院" : "Palace Museum",
+                venue: LioCriticalAlarmCopy.palaceMuseumVenueName(language),
                 leadMinutes: leadMinutes,
                 language: language
             )
@@ -511,7 +538,7 @@ public nonisolated final class LioSystemAlarmKitBackend: LioAlarmKitBackend, Sen
 
     public func schedule(_ request: LioCriticalAlarmRequest) async throws {
         #if canImport(AlarmKit) && os(iOS)
-        guard #available(iOS 26.0, *) else {
+        guard #available(iOS 26.0, *), hasUsageDescription() else {
             throw LioCriticalAlarmValidationError.invalidSchedule
         }
         try await scheduleV26(request)
@@ -522,7 +549,7 @@ public nonisolated final class LioSystemAlarmKitBackend: LioAlarmKitBackend, Sen
 
     public func cancel(alarmUUID: UUID) async {
         #if canImport(AlarmKit) && os(iOS)
-        guard #available(iOS 26.0, *) else { return }
+        guard #available(iOS 26.0, *), hasUsageDescription() else { return }
         await cancelV26(alarmUUID: alarmUUID)
         #else
         _ = alarmUUID
@@ -659,6 +686,90 @@ public nonisolated final class LioSystemFallbackNotificationBackend: LioFallback
     }
 }
 
+// MARK: - Zero-PII Account-Scoped Alarm Ledger (Ensures AlarmKit Purge Completeness)
+
+/// Persists only `(accountScopeSegment -> [alarmIdentifier])` so `purgeAccountAlarms(scope:)`
+/// reliably cancels iOS 26 `AlarmKit` alarms (which do not live in `UNUserNotificationCenter`)
+/// alongside any fallback local notifications, without ever storing PII.
+public nonisolated final class LioCriticalAlarmLedger: @unchecked Sendable {
+    public static let storageKey = "g2c.critical_alarm.ledger.v1"
+
+    private let lock = NSLock()
+    private let store: any LioSharedKeyValueStore
+
+    public init(store: any LioSharedKeyValueStore = LioAppGroupDefaultsStore(defaults: .standard)) {
+        self.store = store
+    }
+
+    public func record(identifier: String, scopeSegment: String) {
+        guard let validScope = LioSharedQuickJourneyState.validatedScopeSegment(scopeSegment),
+              identifier.hasPrefix(LioCriticalAlarmRequest.identifierPrefix + validScope + ".") else {
+            return
+        }
+        lock.lock()
+        defer { lock.unlock() }
+        var map = loadLocked()
+        var ids = Set(map[validScope] ?? [])
+        ids.insert(identifier)
+        map[validScope] = ids.sorted()
+        saveLocked(map)
+    }
+
+    public func remove(identifier: String) {
+        lock.lock()
+        defer { lock.unlock() }
+        var map = loadLocked()
+        var mutated = false
+        for (scope, list) in map {
+            let filtered = list.filter { $0 != identifier }
+            if filtered.count != list.count {
+                mutated = true
+                if filtered.isEmpty {
+                    map.removeValue(forKey: scope)
+                } else {
+                    map[scope] = filtered
+                }
+            }
+        }
+        if mutated {
+            saveLocked(map)
+        }
+    }
+
+    public func identifiers(forScope scope: LioAttractionReminderScope) -> Set<String> {
+        lock.lock()
+        defer { lock.unlock() }
+        let prefix = LioCriticalAlarmRequest.scopePrefix(for: scope)
+        let entries = loadLocked()[scope.segment] ?? []
+        return Set(entries.filter { $0.hasPrefix(prefix) })
+    }
+
+    public func clearScope(_ scope: LioAttractionReminderScope) {
+        lock.lock()
+        defer { lock.unlock() }
+        var map = loadLocked()
+        if map.removeValue(forKey: scope.segment) != nil {
+            saveLocked(map)
+        }
+    }
+
+    private func loadLocked() -> [String: [String]] {
+        guard let data = store.data(forKey: Self.storageKey),
+              let decoded = try? JSONDecoder().decode([String: [String]].self, from: data) else {
+            return [:]
+        }
+        return decoded
+    }
+
+    private func saveLocked(_ map: [String: [String]]) {
+        if map.isEmpty {
+            store.removeObject(forKey: Self.storageKey)
+        } else if let data = try? JSONEncoder().encode(map) {
+            store.set(data, forKey: Self.storageKey)
+        }
+    }
+}
+
 // MARK: - Unified LioCriticalAlarmScheduler
 
 /// Coordinates silence-bypassing critical alarms for official venue ticket drops (Palace Museum 7d 20:00 CST - 3m)
@@ -670,13 +781,23 @@ public nonisolated final class LioSystemFallbackNotificationBackend: LioFallback
 public nonisolated final class LioCriticalAlarmScheduler: Sendable {
     private let alarmKit: any LioAlarmKitBackend
     private let fallbackNotifications: any LioFallbackNotificationBackend
+    private let ledger: LioCriticalAlarmLedger
 
     public init(
         alarmKit: any LioAlarmKitBackend = LioSystemAlarmKitBackend(),
-        fallbackNotifications: any LioFallbackNotificationBackend = LioSystemFallbackNotificationBackend()
+        fallbackNotifications: any LioFallbackNotificationBackend = LioSystemFallbackNotificationBackend(),
+        ledger: LioCriticalAlarmLedger = LioCriticalAlarmLedger()
     ) {
         self.alarmKit = alarmKit
         self.fallbackNotifications = fallbackNotifications
+        self.ledger = ledger
+    }
+
+    private static func extractScopeSegment(from identifier: String) -> String? {
+        guard identifier.hasPrefix(LioCriticalAlarmRequest.identifierPrefix) else { return nil }
+        let rest = identifier.dropFirst(LioCriticalAlarmRequest.identifierPrefix.count)
+        guard let dot = rest.firstIndex(of: ".") else { return nil }
+        return LioSharedQuickJourneyState.validatedScopeSegment(String(rest[..<dot]))
     }
 
     public func schedule(
@@ -697,6 +818,10 @@ public nonisolated final class LioCriticalAlarmScheduler: Sendable {
             case .authorized:
                 do {
                     try await alarmKit.schedule(request)
+                    // Record in zero-PII ledger so sign-out/deletion purges AlarmKit alarms even with 0 fallback notifications.
+                    if let scopeSegment = Self.extractScopeSegment(from: request.identifier) {
+                        ledger.record(identifier: request.identifier, scopeSegment: scopeSegment)
+                    }
                     // Clear any stale local notification for the same alarm identifier to avoid double alerts.
                     await fallbackNotifications.cancel(identifier: request.identifier)
                     return .scheduledAlarmKit(
@@ -723,6 +848,9 @@ public nonisolated final class LioCriticalAlarmScheduler: Sendable {
         }
         do {
             try await fallbackNotifications.schedule(request)
+            if let scopeSegment = Self.extractScopeSegment(from: request.identifier) {
+                ledger.record(identifier: request.identifier, scopeSegment: scopeSegment)
+            }
             return .scheduledLocalNotificationFallback(
                 id: request.identifier,
                 fireDate: request.fireDate,
@@ -736,17 +864,22 @@ public nonisolated final class LioCriticalAlarmScheduler: Sendable {
     public func cancel(_ request: LioCriticalAlarmRequest) async {
         await alarmKit.cancel(alarmUUID: request.alarmUUID)
         await fallbackNotifications.cancel(identifier: request.identifier)
+        ledger.remove(identifier: request.identifier)
     }
 
-    /// Account-scoped cleanup on sign-out or account deletion: removes all pending critical alarms
-    /// belonging to `scope` without touching other accounts on the same device.
+    /// Account-scoped cleanup on sign-out or account deletion: removes the UNION of all scheduled
+    /// AlarmKit ledger identifiers AND pending fallback notification identifiers belonging to `scope`,
+    /// without touching other accounts on the same device.
     public func purgeAccountAlarms(scope: LioAttractionReminderScope) async -> Int {
         let prefix = LioCriticalAlarmRequest.scopePrefix(for: scope)
-        let matching = await fallbackNotifications.pendingIdentifiers().filter { $0.hasPrefix(prefix) }
-        for id in matching {
+        let fromLedger = ledger.identifiers(forScope: scope)
+        let fromFallback = await fallbackNotifications.pendingIdentifiers().filter { $0.hasPrefix(prefix) }
+        let unionIDs = fromLedger.union(fromFallback).sorted()
+        for id in unionIDs {
             await alarmKit.cancel(alarmUUID: LioCriticalAlarmRequest.deterministicUUID(for: id))
             await fallbackNotifications.cancel(identifier: id)
         }
-        return matching.count
+        ledger.clearScope(scope)
+        return unionIDs.count
     }
 }

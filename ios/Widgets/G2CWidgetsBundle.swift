@@ -4,9 +4,11 @@ import SwiftUI
 import WidgetKit
 
 /// Entry point for the `space.go2china.app.widgets` Widget Extension target.
-/// Links the lightweight, extension-safe `CJLioLiveActivity` library (zero `UIApplication.shared`,
-/// zero app resources) so ActivityKit shares the exact `CJLioLiveActivity.LioJourneyActivityAttributes`
-/// type identity with `CJProbeApp`.
+/// Statically links the lightweight, extension-safe `CJLioLiveActivity` library so:
+/// 1. ActivityKit shares the exact `CJLioLiveActivity.LioJourneyActivityAttributes` type identity
+///    with `CJProbeApp`, and
+/// 2. `appintentsmetadataprocessor` automatically includes all `CJLioLiveActivity` App Intents
+///    metadata inside `G2CWidgets.appex/Metadata.appintents` with zero duplicate-package warnings.
 ///
 /// On iOS 18+, dispatches to `G2CWidgetsBundle18` so Live Activities gain Apple Watch Smart Stack
 /// `.supplementalActivityFamilies([.small])` mirroring alongside Control Center / Lock Screen /

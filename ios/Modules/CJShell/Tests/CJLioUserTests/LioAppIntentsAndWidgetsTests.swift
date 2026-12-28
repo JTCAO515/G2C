@@ -141,7 +141,8 @@ struct LioAppIntentsAndWidgetsTests {
         #expect(step1?.snapshot?.primaryTitle == "Temple of Heaven")
         #expect(step1?.snapshot?.deepLinkURL == LioLiveActivityDeepLink.driverCard)
 
-        // Speak Chinese intent reads sanitized destination aloud.
+        // Speak Chinese intent strictly prefers sanitized Chinese `titleZH` (containing Han characters)
+        // and NEVER feeds English names into `zh-CN` Mandarin TTS.
         let speechPlayer = RecordingSpeechPlayer()
         let spoken = await LioAppIntentExecutor.performSpeakChinese(
             store: store,
@@ -149,8 +150,22 @@ struct LioAppIntentsAndWidgetsTests {
             now: Date(timeIntervalSince1970: 2_010)
         )
         #expect(await speechPlayer.phrases == [spoken])
-        #expect(spoken.contains("Temple of Heaven"))
+        #expect(spoken.contains("天坛公园"))
+        #expect(!spoken.contains("Temple of Heaven"))
         #expect(!LioLiveActivityPrivacyGuard.containsForbiddenPII(spoken))
+
+        // English-only stop without Chinese `titleZH` must fall back to polite generic Mandarin (never English).
+        let englishOnlyStore = LioLiveActivityInteractiveStore(store: LioInMemorySharedKeyValueStore())
+        englishOnlyStore.saveJourneyState(LioSharedQuickJourneyState(
+            language: .english,
+            stops: [LioSharedJourneyStop(kind: .nextStop, titleZH: "", titleEN: "Temple of Heaven")]
+        ))
+        let spokenEnglishOnly = await LioAppIntentExecutor.performSpeakChinese(
+            store: englishOnlyStore,
+            player: speechPlayer
+        )
+        #expect(!spokenEnglishOnly.contains("Temple of Heaven"))
+        #expect(spokenEnglishOnly == "您好，请问可以帮我指一下路吗？谢谢！")
 
         // Advance to Stop 2 (which had PII stripped): spoken directive must never contain PII.
         let step2 = await LioAppIntentExecutor.performAdvanceNextStop(
@@ -241,7 +256,7 @@ struct LioAppIntentsAndWidgetsTests {
         let backing = LioInMemorySharedKeyValueStore()
         let store = LioLiveActivityInteractiveStore(store: backing)
         let router = LioRouter(tab: .chat, toolsShown: true)
-        let liveRoute = LioLiveActivityRoute()
+        let liveRoute = LioLiveActivityRoute(interactiveStore: store)
 
         _ = LioAppIntentExecutor.performQuickAction(.scanMenu, store: store)
         let r1 = LioAppIntentRouteBridge.consumePendingAction(store: store, router: router, liveActivityRoute: liveRoute)
@@ -259,6 +274,106 @@ struct LioAppIntentsAndWidgetsTests {
         #expect(r3 == .returnHotelDriverCard)
         #expect(liveRoute.pending == .driverCard)
         #expect(liveRoute.pendingURL == LioLiveActivityDeepLink.driverCard)
+
+        // End-to-end drain via public LioLiveActivityRoute.consumePendingQuickActionFromSharedStore().
+        liveRoute.clear()
+        _ = LioAppIntentExecutor.performQuickAction(.returnHotelDriverCard, store: store)
+        #expect(LioAppIntentRouteBridge.drainPendingQuickAction(into: liveRoute) == .returnHotelDriverCard)
+        #expect(liveRoute.pending == .driverCard)
+
+        var handled: [LioQuickActionKind] = []
+        _ = LioAppIntentExecutor.performQuickAction(.scanMenu, store: store)
+        #expect(liveRoute.consumePendingQuickActionFromSharedStore() == .scanMenu)
+        #expect(liveRoute.pendingQuickAction == .scanMenu)
+        liveRoute.bindQuickActionHandler { action in
+            handled.append(action)
+            return true
+        }
+        #expect(handled == [.scanMenu])
+        #expect(liveRoute.pendingQuickAction == nil)
+    }
+
+    @Test @MainActor func accountScopeFencingWidgetReloadsAndAppGroupFailClosedHold() async throws {
+        final class ReloadCounter: @unchecked Sendable {
+            private let lock = NSLock()
+            private var value = 0
+            var count: Int { lock.lock(); defer { lock.unlock() }; return value }
+            func increment() { lock.lock(); value += 1; lock.unlock() }
+        }
+
+        let scopeA = LioAttractionReminderScope(account: "account-alpha").segment
+        let scopeB = LioAttractionReminderScope(account: "account-beta").segment
+        let reloads = ReloadCounter()
+        let backing = LioInMemorySharedKeyValueStore()
+        let store = LioLiveActivityInteractiveStore(store: backing, onWidgetReload: { reloads.increment() })
+
+        // Reject invalid / PII scope segments fail-closed.
+        #expect(LioSharedQuickJourneyState.validatedScopeSegment("not-hex-passport-E12345678") == nil)
+        #expect(LioSharedQuickJourneyState.validatedScopeSegment(scopeA) == scopeA)
+
+        let stateA = LioSharedQuickJourneyState(
+            accountScopeSegment: scopeA,
+            language: .english,
+            cityLabel: "Beijing",
+            stops: [LioSharedJourneyStop(kind: .nextStop, titleZH: "故宫博物院", titleEN: "Forbidden City")]
+        )
+        store.saveJourneyState(stateA)
+        #expect(reloads.count == 1)
+
+        // Strict scope verification: account A succeeds, account B and nil fail closed.
+        #expect(store.loadJourneyState(expectedAccountScopeSegment: scopeA) == stateA)
+        #expect(store.loadJourneyState(expectedAccountScopeSegment: scopeB) == nil)
+        #expect(store.loadJourneyState(expectedAccountScopeSegment: nil) == nil)
+
+        // LioLiveActivityRoute.clear() synchronously clears App Group state & reloads WidgetKit timelines.
+        let route = LioLiveActivityRoute(interactiveStore: store)
+        #expect(route.open(LioLiveActivityDeepLink.driverCard))
+        route.clear()
+        #expect(store.loadJourneyState() == nil)
+        #expect(reloads.count == 2)
+
+        // LioJourneyLiveActivityController syncs live snapshot & clears App Group + reloads widgets on sign-out/deletion.
+        let runtime = LioNoopLiveActivityRuntime()
+        let controller = LioJourneyLiveActivityController(
+            runtime: runtime,
+            isFeatureEnabled: { true },
+            interactiveStore: store,
+            accountScopeSegment: scopeA
+        )
+        store.saveJourneyState(stateA)
+        let beforeClear = reloads.count
+        controller.invalidateAndCancelPending()
+        #expect(store.loadJourneyState() == nil)
+        #expect(reloads.count == beforeClear + 1)
+
+        store.saveJourneyState(stateA)
+        let beforeSignOut = reloads.count
+        _ = await controller.handleSignOut()
+        #expect(store.loadJourneyState() == nil)
+        #expect(reloads.count > beforeSignOut)
+
+        store.saveJourneyState(stateA)
+        let beforeDeletion = reloads.count
+        _ = await controller.handleAccountDeletion()
+        #expect(store.loadJourneyState() == nil)
+        #expect(reloads.count > beforeDeletion)
+
+        // P2-4: Empty/unprovisioned App Group suite fails closed without masquerading via UserDefaults.standard.
+        let unavailableGroup = LioAppGroupDefaultsStore(suiteName: "")
+        #expect(!unavailableGroup.isCrossProcessAvailable)
+        unavailableGroup.set(Data("test".utf8), forKey: "g2c.test.key")
+        #expect(unavailableGroup.data(forKey: "g2c.test.key") == nil)
+
+        // 7-language ControlWidget display/description & system language resolution.
+        for lang in LioLanguage.allCases {
+            for action in LioQuickActionKind.allCases {
+                #expect(!LioQuickActionCopy.controlDisplayName(action, language: lang).isEmpty)
+                #expect(!LioQuickActionCopy.controlDescription(action, language: lang).isEmpty)
+            }
+        }
+        #expect(LioQuickActionCopy.currentSystemLanguage(preferredLanguages: ["ja-JP", "en-US"]) == .japanese)
+        #expect(LioQuickActionCopy.currentSystemLanguage(preferredLanguages: ["de-DE", "ko-KR"]) == .korean)
+        #expect(LioQuickActionCopy.currentSystemLanguage(preferredLanguages: ["ar-SA"]) == .english)
     }
 
     // MARK: - 3. AppIntents, ControlWidget, Watch Smart Stack & Extension-Safe Source Gates
@@ -301,6 +416,7 @@ struct LioAppIntentsAndWidgetsTests {
         #expect(bundle.contains("LioFaceToFaceControlWidget"))
         #expect(bundle.contains("LioHotelDriverCardControlWidget"))
         #expect(bundle.contains("#available(iOS 18.0, *)"))
+        #expect(bundle.contains("import CJLioLiveActivity"))
 
         let views = try String(
             contentsOf: Self.repoRoot.appendingPathComponent("ios/Modules/CJShell/Sources/CJLioUser/LiveActivity/LioJourneyLiveActivityViews.swift"),
@@ -310,6 +426,21 @@ struct LioAppIntentsAndWidgetsTests {
         #expect(views.contains("LioWatchSmartStackActivityView"))
         #expect(views.contains("Button(intent: LioAdvanceNextStopLiveActivityIntent())"))
         #expect(views.contains("Button(intent: LioSpeakDestinationChineseIntent())"))
+        // P1-3 regression guard: visa stay warning & expanded status badge must NEVER be hidden in `#else`.
+        #expect(!views.contains("#else\n                if state.kind != .visaStayCountdown"))
+        #expect(!views.contains("#else\n                Text(state.statusBadgeText())"))
+        #expect(views.contains("LioLiveActivityCopy.staySummary(for: state)"))
+        #expect(views.contains("Text(state.statusBadgeText())"))
+
+        // P1-1 regression guard: speech player awaits AVSpeechSynthesizerDelegate completion with timeout & cancellation.
+        let storeSrc = try String(
+            contentsOf: Self.repoRoot.appendingPathComponent("ios/Modules/CJShell/Sources/CJLioUser/LiveActivity/LioLiveActivityInteractiveStore.swift"),
+            encoding: .utf8
+        )
+        #expect(storeSrc.contains("AVSpeechSynthesizerDelegate"))
+        #expect(storeSrc.contains("didFinish"))
+        #expect(storeSrc.contains("didCancel"))
+        #expect(storeSrc.contains("withTaskCancellationHandler"))
 
         let quickWidgets = try String(
             contentsOf: Self.repoRoot.appendingPathComponent("ios/Modules/CJShell/Sources/CJLioUser/LiveActivity/LioQuickLaunchWidgets.swift"),

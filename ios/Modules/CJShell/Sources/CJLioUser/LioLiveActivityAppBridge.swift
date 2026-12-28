@@ -57,15 +57,76 @@ public nonisolated enum LioLiveActivityDestination: Equatable, Hashable, Sendabl
     }
 }
 
-/// Holds a validated Live Activity deep link across cold or warm launch until the signed-in Trips screen handles it.
+/// Holds a validated Live Activity deep link (and any foreground AppIntent quick action handoff)
+/// across cold or warm launch until the signed-in screen handles it.
 @MainActor @Observable
 public final class LioLiveActivityRoute {
-    public static let shared = LioLiveActivityRoute()
+    public static let shared = LioLiveActivityRoute(
+        interactiveStore: .shared,
+        observeForegroundActivation: true
+    )
+
     public private(set) var pending: LioLiveActivityDestination?
     /// Preserves the exact normalized allowlisted URL (e.g., distinguishing `attraction-entry` or `pickup-arrival`).
     public private(set) var pendingURL: URL?
+    /// Pending zero-PII quick action captured from Action Button / ControlWidget / Widget / Siri.
+    public private(set) var pendingQuickAction: LioQuickActionKind?
 
-    public init() {}
+    @ObservationIgnored private let interactiveStore: LioLiveActivityInteractiveStore?
+    @ObservationIgnored private var quickActionHandler: (@MainActor (LioQuickActionKind) -> Bool)?
+    #if os(iOS)
+    @ObservationIgnored private let observerBox = ForegroundObserverBox()
+
+    private final class ForegroundObserverBox: @unchecked Sendable {
+        private var token: NSObjectProtocol?
+
+        func store(_ token: NSObjectProtocol) {
+            clear()
+            self.token = token
+        }
+
+        func clear() {
+            if let token {
+                NotificationCenter.default.removeObserver(token)
+                self.token = nil
+            }
+        }
+
+        deinit {
+            clear()
+        }
+    }
+    #endif
+
+    public init(
+        interactiveStore: LioLiveActivityInteractiveStore? = nil,
+        observeForegroundActivation: Bool = false
+    ) {
+        self.interactiveStore = interactiveStore
+        #if os(iOS)
+        if observeForegroundActivation {
+            observerBox.store(
+                NotificationCenter.default.addObserver(
+                    forName: UIApplication.didBecomeActiveNotification,
+                    object: nil,
+                    queue: .main
+                ) { [weak self] _ in
+                    MainActor.assumeIsolated {
+                        _ = self?.consumePendingQuickActionFromSharedStore()
+                    }
+                }
+            )
+        }
+        #endif
+    }
+
+    /// Registers an optional in-app handler for `.scanMenu` / `.faceToFace` quick actions.
+    public func bindQuickActionHandler(_ handler: (@MainActor (LioQuickActionKind) -> Bool)?) {
+        quickActionHandler = handler
+        if let queued = pendingQuickAction, let handler, handler(queued) {
+            pendingQuickAction = nil
+        }
+    }
 
     /// Validates `url` through `LioLiveActivityDeepLink.validated(_:)` before accepting it.
     /// Query items, fragments, userinfo, ports, and non-allowlisted paths are rejected without reading them.
@@ -80,6 +141,33 @@ public final class LioLiveActivityRoute {
         return true
     }
 
+    /// Consumes a pending quick action recorded in the App Group shared store by ControlWidget,
+    /// Action Button, Home/Lock Screen Widget, or Siri and routes it end-to-end.
+    @discardableResult
+    public func consumePendingQuickActionFromSharedStore() -> LioQuickActionKind? {
+        guard let envelope = interactiveStore?.consumePendingQuickAction() else {
+            return nil
+        }
+        return routeQuickAction(envelope.action)
+    }
+
+    /// Routes a validated zero-PII `LioQuickActionKind` into the active app surface.
+    @discardableResult
+    public func routeQuickAction(_ action: LioQuickActionKind) -> LioQuickActionKind {
+        switch action {
+        case .returnHotelDriverCard:
+            _ = open(LioLiveActivityDeepLink.driverCard)
+            pendingQuickAction = nil
+        case .scanMenu, .faceToFace:
+            if let quickActionHandler, quickActionHandler(action) {
+                pendingQuickAction = nil
+            } else {
+                pendingQuickAction = action
+            }
+        }
+        return action
+    }
+
     public func take() -> LioLiveActivityDestination? {
         defer {
             pending = nil
@@ -88,17 +176,25 @@ public final class LioLiveActivityRoute {
         return pending
     }
 
+    public func takeQuickAction() -> LioQuickActionKind? {
+        defer { pendingQuickAction = nil }
+        return pendingQuickAction
+    }
+
+    /// Clears pending routes AND synchronously purges the App Group widget/intent store + reloads timelines.
     public func clear() {
         pending = nil
         pendingURL = nil
+        pendingQuickAction = nil
+        interactiveStore?.clearAll()
     }
 }
 
 /// Bridges zero-PII AppIntent quick actions (`LioQuickActionKind`) into in-app tool routes
 /// and clears App Group intent/widget caches on sign-out or account deletion.
 @MainActor
-enum LioAppIntentRouteBridge {
-    static func toolRoute(for action: LioQuickActionKind) -> LioRoute? {
+public enum LioAppIntentRouteBridge {
+    internal static func toolRoute(for action: LioQuickActionKind) -> LioRoute? {
         switch action {
         case .scanMenu:
             LioRoute(tool: .menuOrder)
@@ -112,7 +208,7 @@ enum LioAppIntentRouteBridge {
     /// Consumes a pending quick action recorded by Action Button / ControlWidget / Widget / Siri
     /// and dispatches it to the appropriate in-app route without exposing PII.
     @discardableResult
-    static func consumePendingAction(
+    internal static func consumePendingAction(
         store: LioLiveActivityInteractiveStore = .shared,
         router: LioRouter,
         liveActivityRoute: LioLiveActivityRoute = .shared
@@ -129,8 +225,17 @@ enum LioAppIntentRouteBridge {
         return pending.action
     }
 
-    /// Purges App Group quick-action & Live Activity state on sign-out or account deletion.
-    static func clearSharedSurfaces(store: LioLiveActivityInteractiveStore = .shared) {
+    /// Public entry point for app hosts to drain pending AppIntent quick actions into `LioLiveActivityRoute`.
+    @discardableResult
+    public static func drainPendingQuickAction(
+        into liveActivityRoute: LioLiveActivityRoute = .shared
+    ) -> LioQuickActionKind? {
+        liveActivityRoute.consumePendingQuickActionFromSharedStore()
+    }
+
+    /// Purges App Group quick-action & Live Activity state and reloads WidgetKit timelines
+    /// on sign-out or account deletion.
+    public static func clearSharedSurfaces(store: LioLiveActivityInteractiveStore = .shared) {
         store.clearAll()
     }
 }

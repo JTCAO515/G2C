@@ -394,6 +394,19 @@ public struct LioJourneyLockScreenBannerView: View {
                 symbolName: state.resolvedSymbolName
             )
 
+            if state.kind != .visaStayCountdown && (state.remainingStayDays > 0 || state.isStayOverdue) {
+                Label {
+                    Text(LioLiveActivityCopy.staySummary(for: state))
+                        .monospacedDigit()
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                } icon: {
+                    Image(systemName: state.isStayOverdue ? "exclamationmark.triangle.fill" : "calendar")
+                }
+                .font(.caption2.weight(.medium))
+                .foregroundStyle(state.isStayOverdue ? accent : inkSecondary)
+            }
+
             HStack(spacing: LioLiveActivityLayout.Spacing.sm) {
                 #if canImport(AppIntents)
                 LioLiveActivityInteractiveButtonsRow(
@@ -404,19 +417,6 @@ public struct LioJourneyLockScreenBannerView: View {
                     ink: ink,
                     compact: false
                 )
-                #else
-                if state.kind != .visaStayCountdown && (state.remainingStayDays > 0 || state.isStayOverdue) {
-                    Label {
-                        Text(LioLiveActivityCopy.staySummary(for: state))
-                            .monospacedDigit()
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
-                    } icon: {
-                        Image(systemName: state.isStayOverdue ? "exclamationmark.triangle.fill" : "calendar")
-                    }
-                    .font(.caption2.weight(.medium))
-                    .foregroundStyle(state.isStayOverdue ? accent : inkSecondary)
-                }
                 #endif
 
                 Spacer(minLength: LioLiveActivityLayout.Spacing.xxs)
@@ -590,28 +590,39 @@ public struct LioDynamicIslandExpandedContentView: View {
                 symbolName: state.resolvedSymbolName
             )
 
-            HStack {
-                #if canImport(AppIntents)
-                LioLiveActivityInteractiveButtonsRow(
-                    state: state,
-                    accent: accent,
-                    badgeForeground: badgeFG,
-                    surfaceTrack: track,
-                    ink: ink,
-                    compact: true
-                )
-                #else
+            HStack(spacing: LioLiveActivityLayout.Spacing.xs) {
                 Text(state.statusBadgeText())
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(state.isStayOverdue ? accent : inkSecondary)
                     .lineLimit(1)
-                #endif
+                if state.kind != .visaStayCountdown && (state.remainingStayDays > 0 || state.isStayOverdue) {
+                    Text(verbatim: "·")
+                        .font(.caption2)
+                        .foregroundStyle(inkSecondary)
+                    Text(LioLiveActivityCopy.staySummary(for: state))
+                        .font(.caption2.weight(.medium))
+                        .monospacedDigit()
+                        .foregroundStyle(state.isStayOverdue ? accent : inkSecondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
                 Spacer(minLength: 8)
                 Text(LioLiveActivityCopy.primaryActionLabel(for: state.kind, language: state.language))
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(accent)
                     .lineLimit(1)
             }
+
+            #if canImport(AppIntents)
+            LioLiveActivityInteractiveButtonsRow(
+                state: state,
+                accent: accent,
+                badgeForeground: badgeFG,
+                surfaceTrack: track,
+                ink: ink,
+                compact: true
+            )
+            #endif
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(LioLiveActivityCopy.accessibilitySummary(for: state))

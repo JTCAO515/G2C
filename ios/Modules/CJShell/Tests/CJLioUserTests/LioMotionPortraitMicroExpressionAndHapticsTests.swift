@@ -157,6 +157,27 @@ struct LioMotionPortraitMicroExpressionAndHapticsTests {
         #expect(jadeSealEvents == [.sealStamp, .travelAlert])
         controller.clear()
         #expect(controller.current == nil)
+
+        // 5. P2-1: Deallocating the controller cancels pending `.confirmed` sleep task without retaining `self`.
+        var cancelledOnDeinit = false
+        do {
+            let ephemeral = LioPortraitMicroExpressionController(
+                haptics: haptics,
+                sleep: { duration in
+                    do {
+                        try await scheduler.sleep(duration)
+                    } catch {
+                        cancelledOnDeinit = true
+                        throw error
+                    }
+                }
+            )
+            ephemeral.show(.confirmed, emitHaptic: false)
+            for _ in 0..<10 where scheduler.pending.isEmpty { await Task.yield() }
+            #expect(scheduler.pending.count == 1)
+        }
+        for _ in 0..<10 where !cancelledOnDeinit { await Task.yield() }
+        #expect(cancelledOnDeinit, "Controller deinit must cancel pending auto-clear task without strong retain cycle")
     }
 
     @Test func microExpressionStaticFramesDecodeOffMainThreadWithExactDimensionsAndWCAGAAContrast() async throws {
@@ -350,6 +371,9 @@ struct LioMotionPortraitMicroExpressionAndHapticsTests {
         #expect(portraitSrc.contains("LioPortraitMicroExpressionResolver.resolve("))
         #expect(portraitSrc.contains("currentMicroExpression == nil"))
         #expect(!portraitSrc.contains("state == .listening || !isTyping"))
+        // P2-2: single shared still cache (no duplicate micro-expression PNG cache) & eviction clears prewarmedBuckets.
+        #expect(!portraitSrc.contains("LioPortraitMicroExpressionStillCache"))
+        #expect(portraitSrc.contains("prewarmedBuckets.removeAll(keepingCapacity: true)"))
 
         let coreHapticsSrc = try String(
             contentsOf: Self.sourcesRoot.appendingPathComponent("Redesign/LioCoreHapticsEngine.swift"),
@@ -360,6 +384,13 @@ struct LioMotionPortraitMicroExpressionAndHapticsTests {
         #expect(coreHapticsSrc.contains("UIAccessibility.isReduceMotionEnabled"))
         #expect(coreHapticsSrc.contains("ProcessInfo.processInfo.isLowPowerModeEnabled"))
         #expect(coreHapticsSrc.contains("didEnterBackgroundNotification"))
+        #expect(coreHapticsSrc.contains("willResignActiveNotification"))
+        #expect(coreHapticsSrc.contains("UIApplication.shared.applicationState == .active"))
+        #expect(coreHapticsSrc.contains("MainActor.assumeIsolated"))
+        #expect(coreHapticsSrc.contains("engineInstanceID"))
+        #expect(coreHapticsSrc.contains("startGeneration"))
+        #expect(coreHapticsSrc.contains("targetEngine.start {"))
+        #expect(!coreHapticsSrc.contains("try engine.start()"))
         #expect(coreHapticsSrc.contains("isAutoShutdownEnabled = true"))
     }
 }
