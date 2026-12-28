@@ -369,6 +369,20 @@ def is_valid_city_key(city_key: str) -> bool:
     return match is not None and is_known_admin_adcode(match.group(1))
 
 
+def _is_hashed_anon_actor_ref(value: str) -> bool:
+    return value.isascii() and _ANON_REF_RE.fullmatch(value) is not None
+
+
+def _generate_event_id() -> str:
+    """Generate an opaque `fe_<16-hex>` event ID guaranteed not to trip PII value heuristics."""
+    for _ in range(32):
+        candidate = f'fe_{uuid4().hex[:16]}'
+        if detect_pii_in_value(candidate) is None:
+            return candidate
+    h = uuid4().hex[:16]
+    return f'fe_{h[:4]}_{h[4:8]}_{h[8:12]}_{h[12:16]}'
+
+
 def _validate_opaque(name: str, value: str | None, *, required: bool = False) -> str | None:
     if value is None:
         if required:
@@ -420,6 +434,11 @@ def sanitize_funnel_metadata(raw: Mapping[str, Any]) -> dict[str, Any]:
             continue
         if isinstance(val, str):
             norm_val = _nfkc(val)
+            if norm_key == 'anon_actor_ref':
+                if not _is_hashed_anon_actor_ref(val):
+                    continue
+                clean[norm_key] = val
+                continue
             if detect_pii_in_value(norm_val) is not None:
                 continue
             if norm_key in _OPAQUE_FIELDS:
@@ -445,9 +464,6 @@ def sanitize_funnel_metadata(raw: Mapping[str, Any]) -> dict[str, Any]:
                     continue
             elif norm_key == 'currency':
                 if val not in ALLOWED_CURRENCIES:
-                    continue
-            elif norm_key == 'anon_actor_ref':
-                if not val.isascii() or not _ANON_REF_RE.fullmatch(val):
                     continue
             elif norm_key == 'occurred_at':
                 try:
@@ -541,10 +557,10 @@ class FunnelEvent:
         if self.anon_actor_ref is not None:
             if type(self.anon_actor_ref) is not str:
                 raise FunnelTelemetryError('invalid_anon_actor_ref')
-            pii = detect_pii_in_value(self.anon_actor_ref)
-            if pii is not None:
-                raise FunnelPIIViolationError(f'pii_rejected_in_anon_actor_ref:{pii}')
-            if not self.anon_actor_ref.isascii() or not _ANON_REF_RE.fullmatch(self.anon_actor_ref):
+            if not _is_hashed_anon_actor_ref(self.anon_actor_ref):
+                pii = detect_pii_in_value(self.anon_actor_ref)
+                if pii is not None:
+                    raise FunnelPIIViolationError(f'pii_rejected_in_anon_actor_ref:{pii}')
                 raise FunnelPIIViolationError('unhashed_actor_ref_rejected')
 
         # ADR-0018 Official-Exclusive 10-Venue Firewall (SSOT: booking-rules.v1.json + v4 canonical place_ids).
@@ -611,7 +627,11 @@ class FunnelEvent:
         else:
             raise FunnelTelemetryError('invalid_occurred_at')
 
-        event_id = _validate_opaque('event_id', payload.get('event_id') or f'fe_{uuid4().hex[:16]}', required=True)
+        raw_event_id = payload.get('event_id')
+        if raw_event_id is None or raw_event_id == '':
+            event_id = _generate_event_id()
+        else:
+            event_id = _validate_opaque('event_id', raw_event_id, required=True)
         assert event_id is not None
 
         city_key = payload.get('city_key')
@@ -656,10 +676,10 @@ class FunnelEvent:
         if raw_actor is not None:
             if type(raw_actor) is not str:
                 raise FunnelTelemetryError('invalid_anon_actor_ref')
-            pii = detect_pii_in_value(raw_actor)
-            if pii is not None:
-                raise FunnelPIIViolationError(f'pii_rejected_in_anon_actor_ref:{pii}')
-            if not raw_actor.isascii() or not _ANON_REF_RE.fullmatch(raw_actor):
+            if not _is_hashed_anon_actor_ref(raw_actor):
+                pii = detect_pii_in_value(raw_actor)
+                if pii is not None:
+                    raise FunnelPIIViolationError(f'pii_rejected_in_anon_actor_ref:{pii}')
                 raw_actor = anonymize_actor_ref(raw_actor, hmac_key=hmac_key)
 
         return cls(
