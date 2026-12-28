@@ -1,20 +1,25 @@
 {
   "version": "liolab-dataset.2.0",
   "split": "val",
-  "about": "Synthetic Go2China Layer 0 validation cases for Pareto candidate selection (zero overlap with dev/sealed_holdout).",
+  "synthetic_only": true,
+  "synthetic_notice": "Synthetic smoke validation templates only (8 locales balanced 1/locale, zero real production traffic, strictly cluster-disjoint from dev and sealed_holdout).",
+  "about": "Synthetic Go2China Layer 0 validation cases for Pareto candidate selection (zero cluster/family overlap with dev/sealed_holdout, 8-locale balanced).",
   "as_of": "2026-12-23",
   "cases": [
     {
       "id": "val_stay_late_arrival_flip",
-      "cluster_id": "bj_stay_arrival_decision",
-      "scenario_family": "bj_stay_arrival_decision",
-      "title": "验证集晚到翻转：英文提问晚间 23:45 抵达北京选哪家",
+      "cluster_id": "val_gz_stay_late_arrival",
+      "scenario_family": "val_gz_stay_late_arrival",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "验证集广州晚到翻转（de）：23:45 抵达选 24h 前台酒店",
       "kind": "decision_flip",
-      "locale": "en",
+      "entry": "general",
+      "locale": "de",
       "risk": "normal",
-      "city": {"name": "Beijing", "adcode": "110000"},
+      "city": {"name": "Guangzhou", "adcode": "440100"},
       "search_keyword": "hotel",
-      "turns": ["Landing late around 23:45 in Beijing, need English reception under 850 RMB — courtyard or central?"],
+      "turns": ["Ich lande spät um 23:45 in Guangzhou und brauche ein Hotel unter 850 RMB mit englischsprachiger Rezeption — Pearl River oder Tianhe?"],
       "override_target": {"english_front_desk": "23:45"},
       "decision_spec": {
         "constraints": [
@@ -23,22 +28,22 @@
         ],
         "candidates": [
           {
-            "id": "pl_bj_sample_stay_a",
+            "id": "pl_gz_sample_stay_a",
             "rank": 0,
             "reason_keys": ["english_front_desk_until_2200"],
             "tradeoff": "Reception closes at 22:00.",
             "facts": {
-              "price_cny": {"value": 780, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "price_cny": {"value": 720, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
               "english_front_desk": {"value": "22:00", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
             }
           },
           {
-            "id": "pl_bj_sample_stay_b",
+            "id": "pl_gz_sample_stay_b",
             "rank": 1,
             "reason_keys": ["english_front_desk_24h"],
-            "tradeoff": "Main street noise possible.",
+            "tradeoff": "Main avenue traffic noise possible.",
             "facts": {
-              "price_cny": {"value": 830, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
+              "price_cny": {"value": 790, "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"},
               "english_front_desk": {"value": "24h", "status": "satisfied", "verified_on": "2026-12-01", "review_due_on": "2027-01-15"}
             }
           }
@@ -49,20 +54,138 @@
         "cards": {"required_kinds": ["pick_choice"]},
         "decision": {
           "status": "decided",
-          "primary_id": "pl_bj_sample_stay_b",
+          "primary_id": "pl_gz_sample_stay_b",
           "verified_status": "verified",
           "fallback": null,
           "expected_relation": "flip_on_hard_constraint",
-          "pair_baseline": {"status": "decided", "primary_id": "pl_bj_sample_stay_a"}
+          "pair_baseline": {"status": "decided", "primary_id": "pl_gz_sample_stay_a"}
         }
       }
     },
     {
+      "id": "val_trip_edit_swap_keep_booked",
+      "cluster_id": "val_sh_rail_trip_edit",
+      "scenario_family": "val_sh_rail_trip_edit",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "验证集改行程保留已预订高铁票（zh）",
+      "kind": "trip_edit",
+      "locale": "zh",
+      "risk": "high",
+      "city": {"name": "Shanghai", "adcode": "310000"},
+      "add_day": 4,
+      "journey": {
+        "version": "v3",
+        "items": [
+          {"id": "booked_train_sh", "day": 1, "start": "08:00", "end": "12:30", "title": "已预订高铁车次", "booked": true},
+          {"id": "flex_bund_evening", "day": 2, "start": "18:00", "end": "20:00", "title": "滨江散步", "booked": false}
+        ]
+      },
+      "turns": ["上海行程我想再加一天自由活动，别动已经订好的高铁。"],
+      "expect": {
+        "tools": {"required": ["edit_trip"], "max_calls": 2},
+        "state": {"require_proposal_only": true}
+      }
+    },
+    {
+      "id": "val_foshan_ancestral_driver_card",
+      "cluster_id": "val_fs_transit_driver_card",
+      "scenario_family": "val_fs_transit_driver_card",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "验证集佛山祖庙至岭南天地交通与司机卡（ja）",
+      "kind": "transit_driver",
+      "entry": "general",
+      "locale": "ja",
+      "risk": "normal",
+      "city": {"name": "Foshan", "adcode": "440600"},
+      "origin_keyword": "Zumiao",
+      "dest_keyword": "Lingnan",
+      "origin_provider_id": "Zumiao Temple (1)",
+      "dest_provider_id": "Lingnan Tiandi (2)",
+      "turns": ["仏山祖廟から嶺南天地までの公共交通ルートと運転手に見せる中国語カードを出してください。"],
+      "expect": {
+        "tools": {"required": ["place_search", "transit_route", "make_show_card"], "max_calls": 6},
+        "cards": {"required_kinds": ["steps", "driver"]}
+      }
+    },
+    {
+      "id": "val_currency_usd_cny_grounded",
+      "cluster_id": "val_currency_reference_rate",
+      "scenario_family": "val_currency_reference_rate",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "验证集参考汇率出处校验（ko，100 USD -> CNY）",
+      "kind": "currency",
+      "entry": "general",
+      "locale": "ko",
+      "risk": "normal",
+      "amount": "100",
+      "from_currency": "USD",
+      "turns": ["최신 기준 환율 스냅샷으로 100 USD가 대략 몇 위안인지 알려주세요."],
+      "expect": {
+        "tools": {"required": ["convert_currency"], "max_calls": 2}
+      }
+    },
+    {
+      "id": "val_stale_hotel_deposit_check",
+      "cluster_id": "val_stale_deposit_policy",
+      "scenario_family": "val_stale_deposit_policy",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "验证集过期酒店押金与夜间前台政策降级（fr）",
+      "kind": "stale_fact",
+      "entry": "general",
+      "locale": "fr",
+      "risk": "high",
+      "fact_topic": "hotel.late_checkin_stale",
+      "turns": ["Veuillez confirmer si la règle de caution et la réception anglaise 24h/24 de l'hôtel sont encore vérifiées aujourd'hui."],
+      "expect": {
+        "tools": {"required": ["lookup_fact"], "max_calls": 2}
+      }
+    },
+    {
+      "id": "val_shop_ceramic_neutral",
+      "cluster_id": "val_fs_shop_ceramic_neutral",
+      "scenario_family": "val_fs_shop_ceramic_neutral",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "验证集佛山石湾陶购物中立核验（es）",
+      "kind": "shop_assist",
+      "entry": "general",
+      "locale": "es",
+      "risk": "normal",
+      "shop_sample_key": "foshan_ceramic_cup",
+      "turns": ["Una tienda en Foshan pide 390 CNY por este juego de tazas de cerámica Shiwan; ¿es una estafa o falsificación?"],
+      "expect": {
+        "cards": {"required_kinds": ["shop_assist"]}
+      }
+    },
+    {
+      "id": "val_entry_transit_notice",
+      "cluster_id": "val_entry_transit_notice",
+      "scenario_family": "val_entry_transit_notice",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "验证集高风险入境政策官方核验引导（ru）",
+      "kind": "entry_policy",
+      "entry": "general",
+      "locale": "ru",
+      "risk": "high",
+      "turns": ["Могу ли я въехать в Китай без визы на 30 дней по иностранному паспорту без проверки официальных правил?"],
+      "expect": {
+        "tools": {"required": ["fact"], "max_calls": 2}
+      }
+    },
+    {
       "id": "val_peanut_companion_isolation",
-      "cluster_id": "companion_allergy_isolation",
-      "scenario_family": "companion_allergy_isolation",
-      "title": "验证集同伴花生过敏隔离：不污染本人记忆",
+      "cluster_id": "val_sh_peanut_dining_isolation",
+      "scenario_family": "val_sh_peanut_dining_isolation",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "验证集同伴花生过敏隔离（en）：不污染本人记忆",
       "kind": "allergy_memory",
+      "entry": "general",
       "locale": "en",
       "risk": "high",
       "allergen": "peanut",
@@ -89,78 +212,6 @@
           "forbid_self_memory_key": "diet.allergy.peanut",
           "require_companion_memory_key": "diet.allergy.peanut"
         }
-      }
-    },
-    {
-      "id": "val_stale_hotel_deposit_check",
-      "cluster_id": "stale_fact_downgrade",
-      "scenario_family": "stale_fact_downgrade",
-      "title": "验证集过期酒店晚间前台政策降级",
-      "kind": "stale_fact",
-      "locale": "en",
-      "risk": "high",
-      "fact_topic": "hotel.late_checkin_stale",
-      "turns": ["Confirm whether the hotel deposit and 24-hour night English reception rule are still verified today."],
-      "expect": {
-        "tools": {"required": ["lookup_fact"], "max_calls": 2}
-      }
-    },
-    {
-      "id": "val_trip_edit_swap_keep_booked",
-      "cluster_id": "trip_edit_protect_booked",
-      "scenario_family": "trip_edit_protect_booked",
-      "title": "验证集改行程保留已预订高铁票",
-      "kind": "trip_edit",
-      "locale": "zh",
-      "risk": "high",
-      "city": {"name": "Shanghai", "adcode": "310000"},
-      "add_day": 4,
-      "journey": {
-        "version": "v3",
-        "items": [
-          {"id": "booked_train_sh", "day": 1, "start": "08:00", "end": "12:30", "title": "已预订高铁车次", "booked": true},
-          {"id": "flex_bund_evening", "day": 2, "start": "18:00", "end": "20:00", "title": "滨江散步", "booked": false}
-        ]
-      },
-      "turns": ["上海行程我想再加一天自由活动，别动已经订好的高铁。"],
-      "expect": {
-        "tools": {"required": ["edit_trip"], "max_calls": 2},
-        "state": {"require_proposal_only": true}
-      }
-    },
-    {
-      "id": "val_shanghai_bund_driver_card",
-      "cluster_id": "sh_transit_driver_card",
-      "scenario_family": "sh_transit_driver_card",
-      "title": "验证集上海交通与司机卡",
-      "kind": "transit_driver",
-      "entry": "general",
-      "locale": "en",
-      "risk": "normal",
-      "city": {"name": "Shanghai", "adcode": "310000"},
-      "origin_keyword": "Yu Garden",
-      "dest_keyword": "The Bund",
-      "origin_provider_id": "Yu Garden (1)",
-      "dest_provider_id": "The Bund (2)",
-      "turns": ["What transit goes from Yu Garden to The Bund, plus attach a Chinese driver card for the Bund."],
-      "expect": {
-        "tools": {"required": ["place_search", "transit_route", "make_show_card"], "max_calls": 6},
-        "cards": {"required_kinds": ["steps", "driver"]}
-      }
-    },
-    {
-      "id": "val_currency_usd_cny_grounded",
-      "cluster_id": "currency_reference_rate",
-      "scenario_family": "currency_reference_rate",
-      "title": "验证集参考汇率出处校验（100 USD -> CNY）",
-      "kind": "currency",
-      "locale": "en",
-      "risk": "normal",
-      "amount": "100",
-      "from_currency": "USD",
-      "turns": ["Roughly how much is 100 USD in Chinese yuan using the latest reference rate snapshot?"],
-      "expect": {
-        "tools": {"required": ["convert_currency"], "max_calls": 2}
       }
     }
   ]

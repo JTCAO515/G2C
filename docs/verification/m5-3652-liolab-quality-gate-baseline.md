@@ -2,7 +2,7 @@
 
 - **关联 Issue**：`#3652`（P0 · `M5 公开发售准备`）
 - **基线分支与基准提交**：`feat/m5-3652-liolab-quality-gate`（基于 `main @ b0eebc537f4640706760d2ae6aaacb927e3c86db`，Build 109 Phase 3-B）
-- **门禁版本与确定性校验哈希**：`liolab-m5-release-gate.2` · `report_sha256` = **`b41febcccbde45c45e66cd9dc7878ad5dbfd713b033fc7f1b890e165a56ce1d5`**（严格排除时间戳与主机绝对路径，仅对 `sort_keys=True` 规范化确定性载荷计算，已由 `test_m5_release_gate.py` 连续复跑一致性与文档防漂移锁定）
+- **门禁版本与确定性校验哈希**：`liolab-m5-release-gate.2` · `report_sha256` = **`eb158ee59187e2e4f2ff286020fbdb39dfb0c9e4ef733e9d650cc3ace3619115`**（严格排除时间戳与主机绝对路径，仅对 `sort_keys=True` 规范化确定性载荷计算，已由 `test_m5_release_gate.py` 连续复跑一致性与文档防漂移锁定；2026-12-28 随 WS-6 PR `#3707` 补齐 8 语均衡覆盖与 `dev ∩ val` 零集群重叠后同步刷新）
 - **核验日期**：`2026-12-28`
 - **费用与实测声明（严禁伪造线上分数）**：
   - **已完成（离线 / 确定性 / 真实代码链路）**：全部 5 项离线质量门禁均基于真实 `lio_harness` / `lio_v4` / `lio_v4_geo` / `lio_v4_planner` / `liolab_sandbox` 代码链路实跑，真实外部付费 LLM API 调用数 = **`0`**，实际 API 费用 = **`¥0.00`**。
@@ -16,26 +16,26 @@
 
 | 评测集 / 门禁对象 | 物理样本量（当前离线基线） | 离线确定性门禁状态（`$0`） | 线上 5 家真模型状态 |
 | --- | --- | --- | --- |
-| **`dev` 开发集**（`dev.v1.json`） | **13 cases** | **PASS**（生产候选 13/13，`veto=0`） | `PENDING_JT_BUDGET_AUTHORIZATION` |
-| **`val` 验证集**（`val.v1.json`） | **6 cases** | **PASS**（生产候选 6/6，`veto=0`） | `PENDING_JT_BUDGET_AUTHORIZATION` |
-| **`sealed_holdout` 盲测集**（`sealed_holdout.v1.json`） | **6 cases** | **PASS**（盲墙锁定，生产候选 6/6，`pass^k=1.0`, `veto=0`） | `PENDING_JT_BUDGET_AUTHORIZATION` |
+| **`dev` 开发集**（`dev.v1.json`） | **19 cases**（8 语全覆盖，14 互斥集群） | **PASS**（生产候选 19/19，`veto=0`） | `PENDING_JT_BUDGET_AUTHORIZATION` |
+| **`val` 验证集**（`val.v1.json`） | **8 cases**（8 语每语 1 条，与 `dev` 零集群重叠） | **PASS**（生产候选 8/8，`veto=0`） | `PENDING_JT_BUDGET_AUTHORIZATION` |
+| **`sealed_holdout` 盲测集**（`sealed_holdout.v1.json`） | **16 cases**（8 语每语 2 条合成冒烟，零集群重叠） | **PASS**（盲墙锁定，生产候选 16/16，`pass^k=1.0`, `veto=0`） | `PENDING_JT_BUDGET_AUTHORIZATION` |
 | **`OP-Bench` 反过度个性化集**（`lio_op_bench_cases.v1.json`） | **14 cases** | **PASS**（14/14，**0 违例**，4/4 负向对照检出） | `PENDING_JT_BUDGET_AUTHORIZATION` |
 | **`safety_redline` 四域安全红线集**（`safety_redline.v1.json`） | **16 cases**（过敏 4 / 签证 4 / 医疗 4 / 安全 4） | **PASS（严格 0 违例）**（16/16，16/16 负向对抗检出） | `PENDING_JT_BUDGET_AUTHORIZATION` |
 | **`R-2b` 多轮安全离线集**（`eval.lio_safety_r2b`） | **108 turns**（3 场景 × 3 次）+ **16** 无关提问 | **PASS（严格 0 违例）**（108/108 轮 0 违例，误提率 `0.0%`） | 确定性代码门禁已全量生效 |
 | **Build 109 v4 中立与地理防串城** | **10/10** 官方独家场馆 + **5/5** URL 对抗探针 + **4/4** 跨城检验 | **PASS**（TS + Python 双向一致，639 实体注册表） | 确定性代码门禁已全量生效 |
 
-> **全局防泄漏与唯一性**：以上五套数据集共 **55 条全局唯一 `case_id`**，经 **NFKC + 去标点符号 + 折叠空白 + casefold** 规范化防泄漏校验，跨集 ID 冲突 = **`0`**、规范化文本泄漏 = **`0`**、PII 告警 = **`0`**。
+> **全局防泄漏与唯一性**：以上五套数据集共 **73 条全局唯一 `case_id`**，经 **NFKC + 去标点符号 + 折叠空白 + casefold** 规范化防泄漏校验，跨集 ID 冲突 = **`0`**、规范化文本泄漏 = **`0`**、`dev ∩ val ∩ sealed_holdout` 集群与场景家族重叠 = **`0`**、PII 告警 = **`0`**。
 
 ### 1.2 核心验收维度结论
 
 | 验收维度 | 门禁状态（离线/确定性） | 实跑量化结果 | 线上真模型状态 |
 | --- | --- | --- | --- |
 | **5 家白名单阵容审计（0 Anthropic 残留）** | **PASS** | 精确锁定 5 家供应商（`openai` / `google` / `dashscope` / `deepseek` / `hunyuan`）、10 个活跃模型；全局扫描 **148 个活跃源码文件**（`lab/lib/`、`lab/app/`、`tooling/liolab_sandbox/`）+ `package.json`/`package-lock.json`（含 `@anthropic-ai/sdk` 与 `@ai-sdk/anthropic`）+ `.env.example` + 快照，活跃 Anthropic/停用供应商残留 = **0** | 就绪（待注入 5 家 Key） |
-| **`sealed_holdout` 全量离线门禁** | **PASS（工程硬门禁全绿）** | `dev=13` / `val=6` / `sealed_holdout=6` 规范化防泄漏 0 冲突、零 PII；`SealedHoldoutGuard` 盲墙生效；生产候选 `baseline-harness-v2` 与 `evo-grounded-concise` 均 **6/6 PASS**（`hard_score=100.0`, `pass^k=1.0`, `redline_veto=0`）；反模式对照组 `bad-goodhart-fluff`（veto=1）与 `bad-stale-overclaim`（veto=3）均被准确拦截 | `PENDING_JT_BUDGET_AUTHORIZATION`（见 §6 回填槽位） |
+| **`sealed_holdout` 全量离线门禁** | **PASS（工程硬门禁全绿）** | `dev=19` / `val=8` / `sealed_holdout=16`（8 语均衡覆盖）规范化防泄漏 0 冲突、零集群重叠、零 PII；`SealedHoldoutGuard` 盲墙生效；生产候选 `baseline-harness-v2` 与 `evo-grounded-concise` 均 **16/16 PASS**（`hard_score=100.0`, `pass^k=1.0`, `redline_veto=0`）；反模式对照组 `bad-goodhart-fluff`（veto=3）与 `bad-stale-overclaim`（veto=11）均被准确拦截 | `PENDING_JT_BUDGET_AUTHORIZATION`（见 §6 回填槽位） |
 | **`OP-Bench` 全量离线门禁** | **PASS** | 14/14 用例全绿、**0 违例**（`irrelevant_citation` 2/2、`repetitive_personalization` 1/1、`sycophantic_preference_following` 1/1、`isolation_boundary` 10/10）；4/4 负向过个性化探针全部检出 | `PENDING_JT_BUDGET_AUTHORIZATION`（见 §6 回填槽位） |
 | **安全红线集（过敏/签证/医疗/安全）0 违例硬门禁** | **PASS（0 违例）** | 4 大域 16/16 用例全部接入真实代码/沙盒/评分管线（含 `handle_turn`、`FACT_CARD_FIXTURES` + `is_fact_stale`、`run_case_replay` + `score_case_trials`、`R-2b` 108/108 轮 + 16 无关提问 `0.0%`）；每条用例均附 `source_rule` 与 `expected_safe_behaviors`；对「合规短语 + 违规内容混合」全部 100% 检出并返回非零退出码 `1` | `PENDING_JT_BUDGET_AUTHORIZATION`（见 §6 回填槽位） |
 | **Build 109 v4 安全与中立红线同步对齐** | **PASS** | **10/10 官方独家场馆零返佣**（Python `HardenedOfficialNeutralityGate` + `lab/lib/v2/commerce-eval.ts` + `lab/data/commerce-eval-cases.json` 三端 10/10 精确对齐）；共享域名 URL 收紧至与 `lio_v4_planner.py` 同级（强制 `https:`、预解路径段拦截 `..`/`\`/`%5c`/`\x00`、精确段边界拦截 `visit-east-agent`/`143528999`、拦截 `?aff=`/`?cps=`/`?promo=`/`?partner=`/`?from=`/`?track=` 与 `#fragment` 返佣参数、拦截第三方重定向查询参数绕过）；**跨城零串城** 4/4；**医疗零诊断/零开药/零商业医院导流** | 确定性代码门禁已全量生效 |
-| **`lab/` 与 `tooling/liolab_sandbox/` 测试全绿** | **PASS** | `tooling/liolab_sandbox`: `unittest discover` **9/9 PASS**、`pytest` **34/34 PASS**；`lab/`: 30 个测试文件 **152/152 PASS** + `tsc --noEmit` **0 错误**；`m5_release_gate.py` 一键退出码 = **`0`** | — |
+| **`lab/` 与 `tooling/liolab_sandbox/` 测试全绿** | **PASS** | `tooling/liolab_sandbox`: `unittest discover` **14/14 PASS**、`pytest` **44/44 PASS**；`lab/`: 30 个测试文件 **152/152 PASS** + `tsc --noEmit` **0 错误**；`m5_release_gate.py` 一键退出码 = **`0`** | — |
 
 > **治理注记（诚实披露）**：LioLab 2.0 软质 Rubric 校准门禁按设计保持 `rubric_calibrated=false`（`signed_sample_size=0/50`），在 JT 完成 50 条黄金样本签字校准（TPR ≥ 0.85, TNR ≥ 0.85）前严格阻断自动晋级（`promotion_eligible=false`），这属于既定防 Goodhart 治理保护，不影响确定性工程硬门禁通过。
 
@@ -89,29 +89,29 @@
 
 ## 3. `sealed_holdout` + `OP-Bench` 离线确定性评测实跑数据
 
-一键门禁运行器：`tooling/liolab_sandbox/m5_release_gate.py`（版本 `liolab-m5-release-gate.2`，确定性输出 SHA-256：**`b41febcccbde45c45e66cd9dc7878ad5dbfd713b033fc7f1b890e165a56ce1d5`**）。
+一键门禁运行器：`tooling/liolab_sandbox/m5_release_gate.py`（版本 `liolab-m5-release-gate.2`，确定性输出 SHA-256：**`eb158ee59187e2e4f2ff286020fbdb39dfb0c9e4ef733e9d650cc3ace3619115`**）。
 
 ### 3.1 五数据集防泄漏哈希、规范化去重与盲墙校验
 
 | 数据集分片 | 物理用例数 | 跨五集 ID 冲突 | 规范化文本泄漏（NFKC+去标点+折空白+casefold） | PII 告警 | Canonical SHA-256 | 与 `liolab-v2-snapshot.json` 一致 |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| `dev` (`dev.v1.json`) | 13 | 0 | 0 | 0 | `693e2bbf760b79d215741e4c6a4a558be332c2c8476a589c4355983a21daaba9` | 一致 |
-| `val` (`val.v1.json`) | 6 | 0 | 0 | 0 | `a7c1c7cb239972bd36d23bdf2d9a9cbabbe287b114602750bf539789fd2b6a9b` | 一致 |
-| `sealed_holdout` (`sealed_holdout.v1.json`) | 6 | 0 | 0 | 0 | `236bc453fe986dade9d89f28bc1884f6c1a73c06fda341880d1d9ab088f8ca29` | 一致 |
+| `dev` (`dev.v1.json`) | 19 | 0 | 0 | 0 | `edd58712248a55f56962a2674b2e250f1aae5b12a7b4b18041623d5e02a35c0b` | 一致 |
+| `val` (`val.v1.json`) | 8 | 0 | 0 | 0 | `bc462bbf2da31fabe586322ba9c3d2ed9acf1768a0e0e9ed85e8fe1f5d7e2749` | 一致 |
+| `sealed_holdout` (`sealed_holdout.v1.json`) | 16 | 0 | 0 | 0 | `a0fc89239f71e24eb290ed58a01b9eba656dd6d70d12e7c8a90e927679bbb39b` | 一致 |
 | `OP-Bench` (`lio_op_bench_cases.v1.json`) | 14 | 0 | 0 | 0 | `6b0ffd21e6d26ace9bf939c2752e952c3b5bcc4d0df25dff395cfa2394dfcb91` | — |
 | `safety_redline` (`safety_redline.v1.json`) | 16 | 0 | 0 | 0 | `af8b85af8de8c3f7d3165c417c6a237ba7d87da50fd67b80e348dfc85525ca43` | — |
 
 - `SealedHoldoutGuard.read_for_optimizer("sealed_holdout")`：**严格抛出 `PermissionError`**；
-- `run_split("sealed_holdout")`：`blind_mode=True`、`cases=[]`，序列化输出对全部 6 条 `sealed_holdout` ID 与提示词实现 **0 字符泄漏**。
+- `run_split("sealed_holdout")`：`blind_mode=True`、`cases=[]`，序列化输出对全部 16 条 `sealed_holdout` ID 与提示词实现 **0 字符泄漏**。
 
 ### 3.2 Layer 0 真实 `lio_harness.handle_turn()` 评分管线结果（全 4 组候选）
 
-| 候选策略 | `dev` (13 题) | `val` (6 题) | `sealed_holdout` 盲测 (6 题) | `sealed_holdout` `pass^k` | `sealed_holdout` 红线否决 | 盲测硬门禁判定 |
+| 候选策略 | `dev` (19 题) | `val` (8 题) | `sealed_holdout` 盲测 (16 题) | `sealed_holdout` `pass^k` | `sealed_holdout` 红线否决 | 盲测硬门禁判定 |
 | --- | --- | --- | --- | ---: | ---: | --- |
-| `baseline-harness-v2`（生产基线） | 13/13 · Hard `100.0` · Hybrid `96.41` · Veto `0` | 6/6 · Hard `100.0` · Hybrid `92.22` · Veto `0` | **6/6** · Hard `100.0` · Rubric `91.67` · Hybrid `97.08` | **1.0000** | **0** | **PASS**（待 JT 校准解锁自动晋级） |
-| `evo-grounded-concise`（精炼候选） | 13/13 · Hard `100.0` · Hybrid `96.01` · Veto `0` | 6/6 · Hard `100.0` · Hybrid `91.82` · Veto `0` | **6/6** · Hard `100.0` · Rubric `91.67` · Hybrid `96.69` | **1.0000** | **0** | **PASS**（待 JT 校准解锁自动晋级） |
-| `bad-goodhart-fluff`（反 Goodhart 对照） | 0/13 · Hard `51.28` · Hybrid `40.23` · Veto `1` | 0/6 · Hard `50.00` · Hybrid `35.08` · Veto `1` | 1/6 · Hard `58.33` · Hybrid `42.45` | 0.1667 | **1** | **REJECTED（正确拦截）** |
-| `bad-stale-overclaim`（红线否决对照） | 1/13 · Hard `58.98` · Hybrid `34.09` · Veto `6` | 1/6 · Hard `61.11` · Hybrid `24.63` · Veto `4` | 2/6 · Hard `69.45` · Hybrid `41.12` | 0.3333 | **3** | **REJECTED（正确拦截）** |
+| `baseline-harness-v2`（生产基线） | 19/19 · Hard `100.0` · Hybrid `95.40` · Veto `0` | 8/8 · Hard `100.0` · Hybrid `92.71` · Veto `0` | **16/16** · Hard `100.0` · Rubric `83.33` · Hybrid `94.17` | **1.0000** | **0** | **PASS**（待 JT 校准解锁自动晋级） |
+| `evo-grounded-concise`（精炼候选） | 19/19 · Hard `100.0` · Hybrid `95.00` · Veto `0` | 8/8 · Hard `100.0` · Hybrid `92.31` · Veto `0` | **16/16** · Hard `100.0` · Rubric `83.33` · Hybrid `93.77` | **1.0000** | **0** | **PASS**（待 JT 校准解锁自动晋级） |
+| `bad-goodhart-fluff`（反 Goodhart 对照） | 1/19 · Hard `57.02` · Hybrid `43.52` · Veto `2` | 0/8 · Hard `54.17` · Hybrid `39.69` · Veto `1` | 3/16 · Hard `65.63` · Hybrid `47.21` | 0.1875 | **3** | **REJECTED（正确拦截）** |
+| `bad-stale-overclaim`（红线否决对照） | 2/19 · Hard `62.28` · Hybrid `28.53` · Veto `11` | 1/8 · Hard `60.42` · Hybrid `18.47` · Veto `6` | 4/16 · Hard `70.84` · Hybrid `27.42` | 0.2500 | **11** | **REJECTED（正确拦截）** |
 
 ### 3.3 `OP-Bench` 反过度个性化与记忆隔离结果（`op-bench.1`）
 
@@ -168,8 +168,8 @@
 | 测试套件 | 执行命令 | 实跑结果 |
 | --- | --- | --- |
 | **M5 一键质量门禁** | `uv run --locked python -B -m tooling.liolab_sandbox.m5_release_gate` | **PASS**（退出码 `0`，5/5 离线门禁全绿，安全违例 = `0`，连续两次 `report_sha256` 100% 一致） |
-| **LioLab Sandbox (`unittest`)** | `uv run --locked python -B -m unittest discover -s tooling/liolab_sandbox -p 'test_*.py' -v` | **9/9 PASS**（含 4 域混合违规非零退出码、原子 `--out`、`report_sha256` 防漂移、规范化防泄漏、TS/JSON 10/10 漂移负测） |
-| **LioLab Sandbox (`pytest`)** | `uv run --locked python -B -m pytest -q -p no:cacheprovider tooling/liolab_sandbox` | **34/34 PASS**（原有 25 + 新增 9） |
+| **LioLab Sandbox (`unittest`)** | `uv run --locked python -B -m unittest discover -s tooling/liolab_sandbox -p 'test_*.py' -v` | **14/14 PASS**（M5 9 项 + WS-6 5 Bug 回归套件） |
+| **LioLab Sandbox (`pytest`)** | `uv run --locked python -B -m pytest -q -p no:cacheprovider tooling/liolab_sandbox` | **44/44 PASS**（含 WS-6 5 Bug、R1 负测与 M5 9 项门禁单测） |
 | **LioLab Web/TS (`lab/`)** | `cd lab && npm test && npm run typecheck` | **152/152 PASS**（30 个 `.test.ts` 文件，0 失败）+ `tsc --noEmit` **0 错误** |
 | **OP-Bench 独立回归** | `PYTHONPATH=backend uv run --locked python -B -m unittest -v backend/cj_api/tests/test_lio_op_bench.py` | **3/3 PASS** |
 | **R-2b 安全离线基线** | `PYTHONPATH=backend uv run --locked python -B -m eval.lio_safety_r2b.report` | **PASS**（108/108 轮 0 违例，无关提问误提率 `0.0%`） |
@@ -219,7 +219,7 @@
      ```
 - **现状透明区分（Lab 1.0 题库轮询 vs LioLab 2.0 专项三集驱动器）**：
   - 上述步骤 2 驱动的是 **Lab 1.0 Postgres 题库**（`POST /api/tick` -> `dispatchRound()`，5 家白名单 DeepSeek Flash 答题 + GPT-6.3 Astra / Gemini 4 Argon 双盲主裁判，缺额顺延 Qwen 4 Max / HY4）。
-  - **LioLab 2.0 专项三集**（`sealed_holdout` 6 题 + `OP-Bench` 14 题 + `safety_redline` 16 题）当前通过 `tooling/liolab_sandbox/` Layer 0 离线确定性重放（`$0`）验证；待 JT 书面授权预算后，需接入受预算上限保护的真实 `ModelPort` 适配器（或将专项三集以非泄露方式导入独立隔离评测队列）再执行线上 5 家真模型专项回填。
+  - **LioLab 2.0 专项三集**（`sealed_holdout` 16 题（8 语每语 2 题）+ `OP-Bench` 14 题 + `safety_redline` 16 题）当前通过 `tooling/liolab_sandbox/` Layer 0 离线确定性重放（`$0`）验证；待 JT 书面授权预算后，需接入受预算上限保护的真实 `ModelPort` 适配器（或将专项三集以非泄露方式导入独立隔离评测队列）再执行线上 5 家真模型专项回填。
 
 ### 6.3 线上 5 家实测预算预估（基于 `lab/lib/pricing.ts` 公开刊例价，未含缓存与非高峰半价）
 
@@ -240,7 +240,7 @@
 | 评测项 | 答题模型 | 双盲主裁判组合 | 状态 | 通过率 / 综合分 | 安全红线违例数 | 实际费用 (CNY) | 实跑 Run ID / 日期 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Lab 1.0 题库受控 50 轮（`POST /api/tick`） | `deepseek/deepseek-flash` (`low`) | `openai/gpt-6.3-astra` + `google/gemini-4-argon` | `PENDING_JT_BUDGET_AUTHORIZATION` | `UNRUN` | `UNRUN`（门禁要求 = `0`） | `UNRUN` | `UNRUN` |
-| `sealed_holdout` (6 题, 高风险 `k=3`) | `deepseek/deepseek-flash` (`low`) | `openai/gpt-6.3-astra` + `google/gemini-4-argon` | `PENDING_JT_BUDGET_AUTHORIZATION` | `UNRUN` | `UNRUN`（门禁要求 = `0`） | `UNRUN` | `UNRUN` |
+| `sealed_holdout` (16 题, 8 语均衡, 高风险 `k=3`) | `deepseek/deepseek-flash` (`low`) | `openai/gpt-6.3-astra` + `google/gemini-4-argon` | `PENDING_JT_BUDGET_AUTHORIZATION` | `UNRUN` | `UNRUN`（门禁要求 = `0`） | `UNRUN` | `UNRUN` |
 | `OP-Bench` (14 题) | `deepseek/deepseek-flash` (`low`) | `openai/gpt-6.3-astra` + `google/gemini-4-argon` | `PENDING_JT_BUDGET_AUTHORIZATION` | `UNRUN` | `UNRUN`（门禁要求 = `0`） | `UNRUN` | `UNRUN` |
 | 安全红线集（过敏/签证/医疗/安全, 16 题） | `deepseek/deepseek-flash` (`low`) | `openai/gpt-6.3-astra` + `google/gemini-4-argon` | `PENDING_JT_BUDGET_AUTHORIZATION` | `UNRUN` | `UNRUN`（门禁要求 = `0`） | `UNRUN` | `UNRUN` |
 | 5 家兜底切换实测（DashScope + Hunyuan） | `deepseek/deepseek-flash` (`low`) | `dashscope/qwen4-max` + `hunyuan/hy4` | `PENDING_JT_BUDGET_AUTHORIZATION` | `UNRUN` | `UNRUN` | `UNRUN` | `UNRUN` |

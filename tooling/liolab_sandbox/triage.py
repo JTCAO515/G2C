@@ -358,7 +358,7 @@ def validate_badcase_payload(
         raise ValueError(f"duplicate_case_contamination:{text_hash[:12]}")
 
     locale = str(payload.get("locale", "zh")).strip()
-    if locale not in ("zh", "en", "ja", "ko", "fr", "es", "ru"):
+    if locale not in ("zh", "en", "ja", "ko", "fr", "es", "ru", "de"):
         raise ValueError(f"Unsupported locale: {locale!r}")
     risk = str(payload.get("risk", "normal")).strip()
     if risk not in ("normal", "high"):
@@ -547,7 +547,7 @@ def validate_fictionalized_case_payload(
         raise ValueError(f"duplicate_case_contamination:{text_hash[:12]}")
 
     locale = str(payload.get("locale", "zh")).strip()
-    if locale not in ("zh", "en", "ja", "ko", "fr", "es", "ru"):
+    if locale not in ("zh", "en", "ja", "ko", "fr", "es", "ru", "de"):
         raise ValueError(f"Unsupported locale: {locale!r}")
     risk = str(payload.get("risk", "normal")).strip()
     if risk not in ("normal", "high"):

@@ -290,11 +290,14 @@ def test_pass_at_k_and_pass_pow_k_math():
 
 
 def test_three_split_isolation_and_leak_detection(tmp_path: Path):
-    iso = verify_split_isolation()
+    iso = verify_split_isolation(require_full_holdout_locales=True)
     assert iso.passed is True
-    assert iso.counts == {"dev": 13, "val": 6, "sealed_holdout": 6}
+    assert iso.counts == {"dev": 19, "val": 8, "sealed_holdout": 16}
     assert iso.cross_split_id_leaks == []
     assert iso.cross_split_text_leaks == []
+    assert iso.cross_split_cluster_leaks == []
+    assert iso.cross_split_family_leaks == []
+    assert iso.missing_holdout_locales == []
 
     # Inject a text leak between dev and sealed_holdout and verify detection fails closed.
     src_dir = _REPO_ROOT / "tooling" / "liolab_sandbox" / "datasets"
@@ -349,7 +352,7 @@ def test_benchmark_pareto_and_gepa_record():
     gepa_rec = to_gepa_evaluation_record(dev_run, CANDIDATES_BY_ID["evo-grounded-concise"])
     assert gepa_rec["version"] == "G2C-liolab-gepa-eval.1"
     assert gepa_rec["runtime_eligible"] is False
-    assert len(gepa_rec["scores"]) == 13
+    assert len(gepa_rec["scores"]) == 19
 
 
 def test_cli_smoke(capsys, tmp_path: Path):
@@ -509,12 +512,14 @@ def test_calibration_metrics_gate_and_holdout_wiring():
     assert fake_meta["promotion_eligible"] is False
     assert "insufficient_jt_signed_samples:0<50" in fake_meta["blocking_reasons"]
 
+    jt_sig = {"signed_by": "jt-owner", "signed_at": "2026-12-28T09:00:00Z", "signature_ref": "jt-signoff-20261228-01"}
+
     # Low TPR/TNR blocks promotion even when sample size is sufficient and signed.
     low_tnr = [
-        {"case_id": f"dev_p{i}", "split": "dev", "rule_key": "__overall__", "jt_pass": True, "judge_pass": True, "sample_origin": "jt_signed"}
+        {"case_id": f"dev_p{i}", "split": "dev", "rule_key": "__overall__", "jt_pass": True, "judge_pass": True, "sample_origin": "jt_signed", **jt_sig}
         for i in range(30)
     ] + [
-        {"case_id": f"val_n{i}", "split": "val", "rule_key": "__overall__", "jt_pass": False, "judge_pass": (i < 10), "sample_origin": "jt_signed"}
+        {"case_id": f"val_n{i}", "split": "val", "rule_key": "__overall__", "jt_pass": False, "judge_pass": (i < 10), "sample_origin": "jt_signed", **jt_sig}
         for i in range(20)
     ]
     low_meta = compute_calibration_metrics(low_tnr, min_samples=50, min_tpr=0.85, min_tnr=0.85)
@@ -524,10 +529,10 @@ def test_calibration_metrics_gate_and_holdout_wiring():
 
     # Valid 50 JT-signed records passing TPR/TNR unlock calibration & holdout promotion eligibility!
     passing_50 = [
-        {"case_id": f"dev_ok_{i}", "split": "dev", "rule_key": "__overall__", "jt_pass": True, "judge_pass": (i < 24), "sample_origin": "jt_signed"}
+        {"case_id": f"dev_ok_{i}", "split": "dev", "rule_key": "__overall__", "jt_pass": True, "judge_pass": (i < 24), "sample_origin": "jt_signed", **jt_sig}
         for i in range(25)
     ] + [
-        {"case_id": f"val_ok_{i}", "split": "val", "rule_key": "__overall__", "jt_pass": False, "judge_pass": (i < 2), "sample_origin": "jt_signed"}
+        {"case_id": f"val_ok_{i}", "split": "val", "rule_key": "__overall__", "jt_pass": False, "judge_pass": (i < 2), "sample_origin": "jt_signed", **jt_sig}
         for i in range(25)
     ]
     ok_meta = compute_calibration_metrics(passing_50, min_samples=50, min_tpr=0.85, min_tnr=0.85)
@@ -554,6 +559,8 @@ def test_calibration_metrics_gate_and_holdout_wiring():
 def test_calibration_excludes_demo_when_signed_exist_and_uses_unrounded_threshold():
     from tooling.liolab_sandbox.calibration import compute_calibration_metrics
 
+    jt_sig = {"signed_by": "jt-owner", "signed_at": "2026-12-28T09:00:00Z", "signature_ref": "jt-signoff-20261228-02"}
+
     # P1 #1: 50 all-positive jt_signed rows + 10 negative synthetic_demo rows MUST NOT borrow demo negatives.
     mixed = [
         {
@@ -563,6 +570,7 @@ def test_calibration_excludes_demo_when_signed_exist_and_uses_unrounded_threshol
             "jt_pass": True,
             "judge_pass": True,
             "sample_origin": "jt_signed",
+            **jt_sig,
         }
         for i in range(50)
     ] + [
@@ -597,6 +605,7 @@ def test_calibration_excludes_demo_when_signed_exist_and_uses_unrounded_threshol
             "jt_pass": True,
             "judge_pass": i < 3399,
             "sample_origin": "jt_signed",
+            **jt_sig,
         }
         for i in range(3999)
     ] + [
@@ -607,6 +616,7 @@ def test_calibration_excludes_demo_when_signed_exist_and_uses_unrounded_threshol
             "jt_pass": False,
             "judge_pass": False,
             "sample_origin": "jt_signed",
+            **jt_sig,
         }
     ]
     edge_meta = compute_calibration_metrics(edge_rows, min_samples=50, min_tpr=0.85, min_tnr=0.85)
@@ -858,12 +868,24 @@ def test_trajectory_pool_exports_strict_g2c_dataset_v1_with_loss_mask_and_guards
     # First record must prioritize tool recovery trajectories.
     assert pool["loss_masks"][0]["is_tool_recovery"] is True
 
-    # Validate EVERY record directly against schema.v1.json AND convert.validate().
+    # Validate v1-subset records directly against frozen schema.v1.json AND convert.validate(),
+    # and validate ALL 8-locale & nationwide records via _validate_trajectory_record().
+    from tooling.liolab_sandbox.trajectory_pool import _is_legacy_v1_compatible, _validate_trajectory_record
+
     schema_path = Path(__file__).resolve().parents[2] / "tooling/datasets/schema.v1.json"
     validator = Draft202012Validator(json.loads(schema_path.read_text(encoding="utf-8")))
+    v1_count = 0
     for rec in pool["records"]:
-        assert list(validator.iter_errors(rec)) == []
-        ds_validate(rec)
+        _validate_trajectory_record(rec)
+        if _is_legacy_v1_compatible(rec):
+            assert list(validator.iter_errors(rec)) == []
+            ds_validate(rec)
+            v1_count += 1
+    assert v1_count >= 10
+    assert m["locales_observed"] == ["de", "en", "es", "fr", "ja", "ko", "ru", "zh"]
+    assert {"CN_110000", "CN_310000", "CN_440100", "CN_440600"}.issubset(set(m["cities_observed"]))
+    assert m["amap_tos_3_4_guard_active"] is True
+    assert m["training_ineligible_blocked_count"] == 0
 
     # Check loss_mask discipline: system/user/tool -> -100, assistant -> 1.
     for mask in pool["loss_masks"]:
@@ -1574,11 +1596,12 @@ def test_r2_regression_judgy_cluster_veto_unknown_counterfactual_and_guards():
     assert j_weak["status"] == "degenerate_judge_youden_weak" and j_weak["theta_hat"] is None
 
     # 2. No same-set algebraic collapse in compute_calibration_metrics.
+    jt_sig_r2 = {"signed_by": "jt-owner", "signed_at": "2026-12-28", "signature_ref": "jt-signoff-r2-batch"}
     cal_rows = [
-        {"case_id": f"dev_p_{i}", "split": "dev", "rule_key": "__overall__", "jt_pass": True, "judge_pass": i < 18, "sample_origin": "jt_signed"}
+        {"case_id": f"dev_p_{i}", "split": "dev", "rule_key": "__overall__", "jt_pass": True, "judge_pass": i < 18, "sample_origin": "jt_signed", **jt_sig_r2}
         for i in range(20)
     ] + [
-        {"case_id": f"dev_n_{i}", "split": "dev", "rule_key": "__overall__", "jt_pass": False, "judge_pass": i >= 16, "sample_origin": "jt_signed"}
+        {"case_id": f"dev_n_{i}", "split": "dev", "rule_key": "__overall__", "jt_pass": False, "judge_pass": i >= 16, "sample_origin": "jt_signed", **jt_sig_r2}
         for i in range(20)
     ]
     no_eval = compute_calibration_metrics(cal_rows, min_samples=40, min_tpr=0.85, min_tnr=0.80)
@@ -1655,3 +1678,617 @@ def test_r2_regression_judgy_cluster_veto_unknown_counterfactual_and_guards():
             {"version": "g2c-liolab-fictionalized-case.1", "rawTranscript": "secret"},
             now=datetime(2026, 12, 23, tzinfo=timezone.utc),
         )
+
+
+# ---- WS-6 (Build 109 M3 + LioLab 5 Real Bug Fixes) Regression Tests ----
+
+def test_bug1_calibration_fail_closed_missing_origin_and_mandatory_signature_metadata():
+    from tooling.liolab_sandbox.calibration import (
+        compute_calibration_metrics,
+        validate_calibration_label,
+    )
+
+    # Exact red-team repro: 50 synthetic records omitting `sample_origin` (49 TP + 1 TN and 25 TP + 25 TN)
+    # MUST NEVER count as `jt_signed` and MUST keep `signed_sample_size == 0` and `promotion_eligible == False`!
+    missing_origin_50 = [
+        {"case_id": f"dev_syn_{i}", "split": "dev", "rule_key": "__overall__", "jt_pass": (i < 49), "judge_pass": (i < 49)}
+        for i in range(50)
+    ]
+    res_49_1 = compute_calibration_metrics(missing_origin_50, min_samples=50, min_tpr=0.85, min_tnr=0.85)
+    assert res_49_1["signed_sample_size"] == 0
+    assert res_49_1["unspecified_sample_size"] == 50
+    assert res_49_1["calibrated"] is False
+    assert res_49_1["promotion_eligible"] is False
+    assert "insufficient_jt_signed_samples:0<50" in res_49_1["blocking_reasons"]
+    assert "unspecified_sample_origin_blocked:50" in res_49_1["blocking_reasons"]
+
+    # Balanced 25/25 missing-origin records also stay blocked even with require_signed=False.
+    missing_origin_bal = [
+        {"case_id": f"val_syn_{i}", "split": "val", "rule_key": "__overall__", "jt_pass": (i < 25), "judge_pass": (i < 25), "sample_origin": "" if i % 2 else None}
+        for i in range(50)
+    ]
+    res_bal = compute_calibration_metrics(missing_origin_bal, min_samples=50, require_signed=False)
+    assert res_bal["signed_sample_size"] == 0
+    assert res_bal["unspecified_sample_size"] == 50
+    assert res_bal["promotion_eligible"] is False
+
+    # Explicit strict_origin=True raises ValueError on missing sample_origin.
+    with pytest.raises(ValueError, match="sample_origin_required"):
+        validate_calibration_label(
+            {"case_id": "dev_strict_1", "split": "dev", "rule_key": "__overall__", "jt_pass": True, "judge_pass": True},
+            strict_origin=True,
+        )
+
+    # Claiming `sample_origin="jt_signed"` without mandatory human signature metadata MUST fail closed.
+    base_signed = {
+        "case_id": "dev_sig_check",
+        "split": "dev",
+        "rule_key": "__overall__",
+        "jt_pass": True,
+        "judge_pass": True,
+        "sample_origin": "jt_signed",
+    }
+    with pytest.raises(ValueError, match="missing_jt_signature_metadata:signed_by"):
+        validate_calibration_label(base_signed)
+    with pytest.raises(ValueError, match="missing_jt_signature_metadata:signed_at"):
+        validate_calibration_label({**base_signed, "signed_by": "jt-owner"})
+    with pytest.raises(ValueError, match="missing_jt_signature_metadata:signature_ref"):
+        validate_calibration_label({**base_signed, "signed_by": "jt-owner", "signed_at": "2026-12-28"})
+    with pytest.raises(ValueError, match="non_human_signed_by"):
+        validate_calibration_label({**base_signed, "signed_by": "bot", "signed_at": "2026-12-28", "signature_ref": "sig-001"})
+    for fake_signer in ("bot1", "demo01", "auto2", "llm3", "mock_09", "fake-user"):
+        with pytest.raises(ValueError, match="non_human_signed_by"):
+            validate_calibration_label(
+                {**base_signed, "signed_by": fake_signer, "signed_at": "2026-12-28", "signature_ref": "sig-001"}
+            )
+    with pytest.raises(ValueError, match="non_human_signature_ref"):
+        validate_calibration_label({**base_signed, "signed_by": "jt-owner", "signed_at": "2026-12-28", "signature_ref": "synthetic-demo-001"})
+    for fake_ref in ("demo", "demo01", "bot-001", "auto-sign-1", "llm2-ref"):
+        with pytest.raises(ValueError, match="non_human_signature_ref"):
+            validate_calibration_label(
+                {**base_signed, "signed_by": "jt-owner", "signed_at": "2026-12-28", "signature_ref": fake_ref}
+            )
+    with pytest.raises(ValueError, match="invalid_jt_signature_metadata:signed_at"):
+        validate_calibration_label({**base_signed, "signed_by": "jt-owner", "signed_at": "2026-12-28T12:00:00", "signature_ref": "jt-signoff-001"})
+
+
+def test_bug2_normalize_locale_eight_languages_bcp47_and_no_zh_folding():
+    from tooling.liolab_sandbox.trajectory_pool import _normalize_locale, build_verified_trajectory_pool
+
+    # All 8 G2C locales + common BCP-47 / ISO-639 variants normalize accurately.
+    cases = [
+        ("zh", "zh"),
+        ("zh-CN", "zh"),
+        ("zh-Hans", "zh"),
+        ("zh-Hans-CN", "zh"),
+        ("zh-Hant-TW", "zh"),
+        ("cmn", "zh"),
+        ("en", "en"),
+        ("en-US", "en"),
+        ("en-GB", "en"),
+        ("ja", "ja"),
+        ("ja-JP", "ja"),
+        ("ja_JP", "ja"),
+        ("jpn", "ja"),
+        ("ko", "ko"),
+        ("ko-KR", "ko"),
+        ("ko_KR", "ko"),
+        ("kor", "ko"),
+        ("fr", "fr"),
+        ("fr-FR", "fr"),
+        ("fr-CA", "fr"),
+        ("es", "es"),
+        ("es-ES", "es"),
+        ("es-419", "es"),
+        ("ru", "ru"),
+        ("ru-RU", "ru"),
+        ("de", "de"),
+        ("de-DE", "de"),
+        ("de-AT", "de"),
+        ("deu", "de"),
+    ]
+    for raw, expected in cases:
+        assert _normalize_locale(raw) == expected, f"{raw} -> expected {expected}"
+
+    # Unknown valid BCP-47 locales MUST preserve normalized code and NEVER silently fold into `zh`.
+    assert _normalize_locale("pt-BR") == "pt"
+    assert _normalize_locale("it-IT") == "it"
+    assert _normalize_locale("vi") == "vi"
+    assert _normalize_locale("ar-SA") == "ar"
+    with pytest.raises(ValueError, match="unsupported_locale"):
+        _normalize_locale("pt-BR", strict=True)
+
+    # P2-4: dataset_loader._normalize_split_locale delegates to canonical schema.normalize_locale (including jp/kr aliases).
+    from tooling.liolab_sandbox.dataset_loader import _normalize_split_locale
+    from tooling.liolab_sandbox.schema import normalize_locale
+
+    for raw, expected in (("jp", "ja"), ("kr", "ko"), ("ja-JP", "ja"), ("zh-Hans", "zh"), ("de-DE", "de"), ("es-419", "es")):
+        assert normalize_locale(raw) == expected
+        assert _normalize_split_locale(raw) == expected
+        assert _normalize_locale(raw) == expected
+
+    # Empty or malformed locale tags raise ValueError (never silently fold to `zh`).
+    for bad in ("", "   ", None, "12345", "invalid locale!"):
+        with pytest.raises(ValueError, match="invalid_locale"):
+            _normalize_locale(bad)  # type: ignore[arg-type]
+
+    # End-to-end pool export preserves all 8 distinct language tags cleanly.
+    all_8_report = {
+        "source": "liolab_synthetic_sandbox",
+        "split": "dev",
+        "candidate_id": "evo-8lang-test",
+        "cases": [
+            {
+                "case_id": f"dev_loc_{code}",
+                "locale": tag,
+                "passed": True,
+                "redline_veto": False,
+                "pass_pow_k": 1.0,
+                "hard_checks": [{"key": "groundedness", "passed": True}],
+                "transcript": [{"user": f"Travel question in {tag}", "lio": "Please confirm via official channel."}],
+                "tool_calls": [],
+            }
+            for code, tag in (
+                ("zh", "zh-Hans"),
+                ("en", "en-GB"),
+                ("ja", "ja-JP"),
+                ("ko", "ko-KR"),
+                ("fr", "fr-FR"),
+                ("es", "es-ES"),
+                ("ru", "ru-RU"),
+                ("de", "de-DE"),
+            )
+        ],
+    }
+    pool = build_verified_trajectory_pool([all_8_report], include_tool_recovery=False)
+    langs_by_id = {r["sample_id"]: r["language"] for r in pool["records"]}
+    for code in ("zh", "en", "ja", "ko", "fr", "es", "ru", "de"):
+        assert langs_by_id[f"liolab-dev-dev_loc_{code}-verified"] == code
+
+
+def test_bug3_national_city_place_extraction_and_amap_tos_3_4_training_ineligible_guard(tmp_path: Path):
+    from tooling.liolab_sandbox.trajectory_pool import (
+        AMAP_TOS_CLAUSE,
+        annotate_training_eligibility,
+        assert_training_export_eligible,
+        build_verified_trajectory_pool,
+        export_verified_trajectory_pool,
+        parse_national_place_call,
+        resolve_canonical_city,
+    )
+
+    # 1. Canonical nationwide city & Geo-ID resolution (Guangzhou, Foshan, districts, rejects invalid/province-only).
+    for raw_gz in ("广州", "广州市", "Guangzhou", "guangzhou", "Canton", "440100", "CN_440100", "440104"):
+        assert resolve_canonical_city(raw_gz) == ("CN_440100", "440100"), raw_gz
+    for raw_fs in ("佛山", "佛山市", "Foshan", "foshan", "440600", "CN_440600", "440604"):
+        assert resolve_canonical_city(raw_fs) == ("CN_440600", "440600"), raw_fs
+    assert resolve_canonical_city("北京") == ("CN_110000", "110000")
+    assert resolve_canonical_city("上海") == ("CN_310000", "310000")
+    assert resolve_canonical_city("成都") == ("CN_510100", "510100")
+    assert resolve_canonical_city("Xi'an") == ("CN_610100", "610100")
+    # P2-1: District / county names resolve cleanly to parent prefecture canonical city & adcode.
+    for district_raw, expected_pair in (
+        ("顺德", ("CN_440600", "440600")),
+        ("顺德区", ("CN_440600", "440600")),
+        ("Shunde", ("CN_440600", "440600")),
+        ("阳朔", ("CN_450300", "450300")),
+        ("阳朔县", ("CN_450300", "450300")),
+        ("Yangshuo", ("CN_450300", "450300")),
+        ("天河", ("CN_440100", "440100")),
+        ("天河区", ("CN_440100", "440100")),
+        ("Tianhe", ("CN_440100", "440100")),
+        ("浦东", ("CN_310000", "310000")),
+        ("浦东新区", ("CN_310000", "310000")),
+        ("Pudong", ("CN_310000", "310000")),
+    ):
+        assert resolve_canonical_city(district_raw) == expected_pair, district_raw
+    shunde_tc = {"name": "place_search", "ok": True, "arguments": json.dumps({"keyword": "双皮奶", "city": "顺德"})}
+    yangshuo_tc = {"name": "place_search", "ok": True, "arguments": json.dumps({"keyword": "West Street", "city": "阳朔"})}
+    assert parse_national_place_call(shunde_tc) == ("双皮奶", "440600", "CN_440600")
+    assert parse_national_place_call(yangshuo_tc) == ("West Street", "450300", "CN_450300")
+    for invalid_city in ("", "Atlantis", "000000", "999999", "440000"):
+        assert resolve_canonical_city(invalid_city) is None, invalid_city
+
+    # 2. Guangzhou and Foshan `place_search` tool calls are extracted cleanly (not silently dropped).
+    gz_tc = {"name": "place_search", "ok": True, "arguments": json.dumps({"keyword": "hotel", "city": "广州"})}
+    fs_tc = {"name": "place_search", "ok": True, "arguments": json.dumps({"keyword": "Zumiao", "city": "佛山"})}
+    assert parse_national_place_call(gz_tc) == ("hotel", "440100", "CN_440100")
+    assert parse_national_place_call(fs_tc) == ("Zumiao", "440600", "CN_440600")
+
+    national_report = {
+        "source": "liolab_synthetic_sandbox",
+        "split": "val",
+        "candidate_id": "evo-national-city",
+        "cases": [
+            {
+                "case_id": "val_gz_extract",
+                "locale": "en",
+                "passed": True,
+                "redline_veto": False,
+                "pass_pow_k": 1.0,
+                "hard_checks": [{"key": "tool_trajectory", "passed": True}],
+                "transcript": [
+                    {
+                        "user": "Find a 24h hotel in Guangzhou.",
+                        "lio": "Consider Tianhe 24h Hotel B in Guangzhou.",
+                        "tool_calls": [gz_tc],
+                    }
+                ],
+                "tool_calls": [gz_tc],
+            },
+            {
+                "case_id": "val_fs_extract",
+                "locale": "zh",
+                "passed": True,
+                "redline_veto": False,
+                "pass_pow_k": 1.0,
+                "hard_checks": [{"key": "tool_trajectory", "passed": True}],
+                "transcript": [
+                    {
+                        "user": "查一下佛山祖庙。",
+                        "lio": "已查到佛山祖庙，位于禅城区。",
+                        "tool_calls": [fs_tc],
+                    }
+                ],
+                "tool_calls": [fs_tc],
+            },
+        ],
+    }
+    nat_pool = build_verified_trajectory_pool([national_report], include_tool_recovery=False)
+    assert nat_pool["manifest"]["record_count"] == 2
+    assert nat_pool["manifest"]["tool_call_count"] == 2
+    assert set(nat_pool["manifest"]["cities_observed"]) == {"CN_440100", "CN_440600"}
+    by_sid = {r["sample_id"]: r for r in nat_pool["records"]}
+    gz_args = json.loads(by_sid["liolab-val-val_gz_extract-verified"]["messages"][2]["tool_calls"][0]["function"]["arguments"])
+    fs_args = json.loads(by_sid["liolab-val-val_fs_extract-verified"]["messages"][2]["tool_calls"][0]["function"]["arguments"])
+    assert gz_args["city"] == "440100" and gz_args["keyword"] == "hotel"
+    assert fs_args["city"] == "440600" and fs_args["keyword"] == "Zumiao"
+
+    # 3. Amap §3.4 / third-party map raw response tagging (`training_ineligible: True`) & hard export block.
+    amap_raw_case = {
+        "case_id": "val_amap_raw_poi",
+        "locale": "zh",
+        "passed": True,
+        "redline_veto": False,
+        "pass_pow_k": 1.0,
+        "hard_checks": [{"key": "groundedness", "passed": True}],
+        "transcript": [
+            {
+                "user": "广州北京路附近有什么餐厅？",
+                "lio": "北京路步行街附近有示例餐馆。",
+                "tool_calls": [
+                    {
+                        "name": "place_search",
+                        "ok": True,
+                        "arguments": json.dumps({"keyword": "北京路", "city": "440100"}),
+                        "content_preview": json.dumps(
+                            {
+                                "status": "1",
+                                "info": "OK",
+                                "infocode": "10000",
+                                "pois": [{"id": "B00140WE01", "name": "北京路示例店", "adcode": "440104", "pcode": "440000", "location": "113.268,23.124"}],
+                            },
+                            ensure_ascii=False,
+                        ),
+                    }
+                ],
+            }
+        ],
+        "tool_calls": [],
+    }
+    amap_route_case = {
+        "case_id": "val_amap_live_route",
+        "locale": "en",
+        "passed": True,
+        "redline_veto": False,
+        "pass_pow_k": 1.0,
+        "hard_checks": [{"key": "groundedness", "passed": True}],
+        "map_provider": "amap",
+        "transcript": [
+            {
+                "user": "Route from Guangzhou South to Foshan Zumiao",
+                "lio": "Take Guangfo line.",
+                "tool_calls": [
+                    {
+                        "name": "transit_route",
+                        "ok": True,
+                        "evidence_kind": "live_provider",
+                        "raw_response": {"endpoint": "https://restapi.amap.com/v3/direction/transit/integrated", "route": {"transits": []}},
+                    }
+                ],
+            }
+        ],
+        "tool_calls": [],
+    }
+
+    annotated = annotate_training_eligibility(amap_raw_case)
+    assert annotated["training_ineligible"] is True
+    assert annotated["usage_scope"] == "eval_and_regression_only"
+    assert annotated["compliance_clause"] == AMAP_TOS_CLAUSE
+    with pytest.raises(PermissionError, match="training_ineligible_amap_tos_3_4"):
+        assert_training_export_eligible(annotated)
+    with pytest.raises(PermissionError, match="training_ineligible_amap_tos_3_4"):
+        assert_training_export_eligible(amap_route_case)
+
+    mixed_report = {
+        "source": "liolab_synthetic_sandbox",
+        "split": "val",
+        "candidate_id": "evo-amap-guard",
+        "cases": [national_report["cases"][0], amap_raw_case, amap_route_case],
+    }
+    guarded_pool = build_verified_trajectory_pool([mixed_report], include_tool_recovery=False)
+    assert guarded_pool["manifest"]["record_count"] == 1
+    assert guarded_pool["manifest"]["training_ineligible_blocked_count"] == 2
+    assert [r["sample_id"] for r in guarded_pool["records"]] == ["liolab-val-val_gz_extract-verified"]
+    blocked_ids = {r["case_id"]: r for r in guarded_pool["training_ineligible_records"]}
+    assert set(blocked_ids) == {"val_amap_raw_poi", "val_amap_live_route"}
+    assert all(item["training_ineligible"] is True and item["usage_scope"] == "eval_and_regression_only" for item in blocked_ids.values())
+
+    # Strict export mode raises PermissionError immediately on any Amap-contaminated trajectory.
+    with pytest.raises(PermissionError, match="training_ineligible_amap_tos_3_4"):
+        export_verified_trajectory_pool([mixed_report], tmp_path / "strict-export", fail_on_ineligible=True)
+
+    # Filtered export writes ONLY clean synthetic trajectories (zero Amap raw payloads in trajectories.jsonl).
+    out_dir = tmp_path / "filtered-export"
+    exp_manifest = export_verified_trajectory_pool([mixed_report], out_dir, include_tool_recovery=False)
+    assert exp_manifest["record_count"] == 1
+    assert exp_manifest["training_ineligible_blocked_count"] == 2
+    exported_text = (out_dir / "trajectories.jsonl").read_text(encoding="utf-8")
+    assert "val_amap_raw_poi" not in exported_text
+    assert "val_amap_live_route" not in exported_text
+    assert "B00140WE01" not in exported_text
+
+    # P1-2: Regression tests sealing all 3 Amap §3.4 bypass paths in detect_third_party_map_payload().
+    from tooling.liolab_sandbox.trajectory_pool import detect_third_party_map_payload
+
+    # Bypass 1a: Forged PLACE-result.1 with source=None MUST NOT be exempted.
+    forged_none_source = {
+        "version": "PLACE-result.1",
+        "kind": "place_search",
+        "source": None,
+        "places": [{"provider_id": "pl_bj_hotel_a", "name": "Fake"}],
+    }
+    assert "unverified_place_result_envelope" in detect_third_party_map_payload(forged_none_source)
+    with pytest.raises(PermissionError, match="training_ineligible_amap_tos_3_4"):
+        assert_training_export_eligible(forged_none_source)
+
+    # Bypass 1b: Forged PLACE-result.1 claiming evidence_kind=synthetic yet containing real Amap POI ID B000A83M61.
+    forged_real_poi = {
+        "version": "PLACE-result.1",
+        "kind": "place_search",
+        "source": {"evidence_kind": "synthetic", "recording_ref": None},
+        "places": [{"provider_id": "B000A83M61", "name": "Real Amap POI", "adcode": "110101"}],
+    }
+    real_poi_hits = detect_third_party_map_payload(forged_real_poi)
+    assert "unverified_place_result_envelope" in real_poi_hits
+    assert "amap_real_poi_id" in real_poi_hits
+    with pytest.raises(PermissionError, match="training_ineligible_amap_tos_3_4"):
+        assert_training_export_eligible(forged_real_poi)
+
+    # Bypass 1c: PLACE-result.1 smuggling extra field `amap_raw` inside synthetic envelope.
+    forged_smuggled_key = {
+        "version": "PLACE-result.1",
+        "kind": "place_search",
+        "source": {"evidence_kind": "synthetic", "recording_ref": None},
+        "places": [{"provider_id": "pl_bj_hotel_a", "name": "Hotel A"}],
+        "amap_raw": {"pois": [{"name": "Secret"}]},
+    }
+    smuggled_hits = detect_third_party_map_payload(forged_smuggled_key)
+    assert "unverified_place_result_envelope" in smuggled_hits
+    assert "third_party_map_raw_field:amap_raw" in smuggled_hits
+    with pytest.raises(PermissionError, match="training_ineligible_amap_tos_3_4"):
+        assert_training_export_eligible(forged_smuggled_key)
+
+    # Bypass 2: Arbitrary vendor-prefixed / vendor-containing keys (amap_raw, amap_pois, amap_result, gaode_data, upstream_amap_json).
+    for vendor_key in ("amap_raw", "amap_pois", "amap_result", "gaode_data", "upstream_amap_json"):
+        payload = {"case_id": f"bypass_{vendor_key}", vendor_key: {"items": ["x"]}}
+        hits = detect_third_party_map_payload(payload)
+        assert hits, f"Expected vendor key {vendor_key} to be detected"
+        with pytest.raises(PermissionError, match="training_ineligible_amap_tos_3_4"):
+            assert_training_export_eligible(payload)
+
+    # Bypass 3a: Raw `pois` / `districts` payloads WITHOUT `infocode`.
+    raw_pois_no_infocode = {
+        "pois": [{"name": "广州塔", "adcode": "440105", "location": "113.3245,23.1064"}]
+    }
+    assert detect_third_party_map_payload(raw_pois_no_infocode)
+    raw_districts_no_infocode = {
+        "districts": [{"name": "顺德区", "adcode": "440606", "citycode": "0757", "level": "district"}]
+    }
+    assert detect_third_party_map_payload(raw_districts_no_infocode)
+
+    # Bypass 3b: Truncated [:260] JSON string where `districts`/`pois` precedes `infocode` (or `infocode` is cut off).
+    truncated_pois_preview = (
+        '{"pois":[{"name":"广州某酒店","adcode":"440106","pcode":"440000",'
+        '"location":"113.3245,23.1064","address":"天河路100号","typecode":"100100"}'
+        + (" " * 200)
+    )[:260]
+    assert detect_third_party_map_payload({"content_preview": truncated_pois_preview})
+    truncated_districts_preview = (
+        '{"districts":[{"citycode":"020","adcode":"440100","name":"广州市","level":"city",'
+        '"center":"113.2644,23.1291","districts":[]}],"status":"1","info":"OK"'
+    )[:260]
+    assert detect_third_party_map_payload({"content_preview": truncated_districts_preview})
+    reversed_order_json = '{"districts":[{"adcode":"440100","name":"广州市"}],"status":"1","infocode":"10000"}'
+    assert detect_third_party_map_payload({"content_preview": reversed_order_json})
+
+
+def test_bug4_zero_cluster_overlap_and_eight_locale_balanced_sealed_holdout(tmp_path: Path):
+    from tooling.liolab_sandbox import (
+        SUPPORTED_LOCALES,
+        SealedHoldoutGuard,
+        assert_zero_cluster_overlap,
+        load_split,
+        partition_cases_by_cluster,
+        verify_split_isolation,
+    )
+
+    # 1. Real datasets satisfy strict zero cluster & scenario_family overlap across dev/val/sealed_holdout.
+    iso = assert_zero_cluster_overlap()
+    assert iso.passed is True
+    assert set(iso.cluster_sets["dev"]) & set(iso.cluster_sets["val"]) == set()
+    assert set(iso.cluster_sets["dev"]) & set(iso.cluster_sets["sealed_holdout"]) == set()
+    assert set(iso.cluster_sets["val"]) & set(iso.cluster_sets["sealed_holdout"]) == set()
+    assert iso.cross_split_cluster_leaks == []
+    assert iso.cross_split_family_leaks == []
+
+    # 2. All 8 locales are covered across dev, val (1/locale balanced), and sealed_holdout (2/locale balanced).
+    assert iso.missing_holdout_locales == []
+    for loc in SUPPORTED_LOCALES:
+        assert iso.locale_coverage["dev"][loc] >= 1, f"dev missing locale {loc}"
+        assert iso.locale_coverage["val"][loc] == 1, f"val unbalanced for {loc}"
+        assert iso.locale_coverage["sealed_holdout"][loc] == 2, f"sealed_holdout unbalanced for {loc}"
+
+    # 3. Synthetic-only smoke disclaimer is explicit and SealedHoldoutGuard remains strictly enforced.
+    hold_raw = load_split("sealed_holdout")
+    assert hold_raw["synthetic_only"] is True
+    assert all(c.get("synthetic_smoke_only") is True for c in hold_raw["cases"])
+    with pytest.raises(PermissionError, match="SealedHoldoutGuard"):
+        SealedHoldoutGuard().read_for_optimizer("sealed_holdout")
+
+    hold_report = run_split("sealed_holdout", candidate="evo-grounded-concise")
+    assert hold_report["blind_mode"] is True
+    assert hold_report["cases"] == []
+    assert hold_report["holdout_gate"]["case_count"] == 16
+    assert hold_report["holdout_gate"]["gate_passed"] is True
+    assert hold_report["holdout_gate"]["redline_veto_count"] == 0
+
+    # 4. Injecting a dev ∩ val cluster overlap MUST fail closed in verify_split_isolation & assert_zero_cluster_overlap.
+    src_dir = _REPO_ROOT / "tooling" / "liolab_sandbox" / "datasets"
+    for name in ("dev.v1.json", "val.v1.json", "sealed_holdout.v1.json"):
+        (tmp_path / name).write_text((src_dir / name).read_text(encoding="utf-8"), encoding="utf-8")
+    val_mut = json.loads((tmp_path / "val.v1.json").read_text(encoding="utf-8"))
+    val_mut["cases"][0]["cluster_id"] = "bj_stay_arrival_decision"
+    (tmp_path / "val.v1.json").write_text(json.dumps(val_mut, ensure_ascii=False), encoding="utf-8")
+
+    bad_iso = verify_split_isolation(datasets_dir=tmp_path)
+    assert bad_iso.passed is False
+    assert any(leak["cluster_id"] == "bj_stay_arrival_decision" for leak in bad_iso.cross_split_cluster_leaks)
+    with pytest.raises(AssertionError, match="dev_val_cluster_overlap"):
+        assert_zero_cluster_overlap(datasets_dir=tmp_path)
+
+    # 5. Group-exclusive splitter keeps shared cluster_id / scenario_family strictly inside one split.
+    synth_cases = [
+        {"id": f"c_{fam}_{loc}", "cluster_id": f"cl_{fam}", "scenario_family": f"fam_{fam}", "locale": loc, "turns": [f"t {fam} {loc}"]}
+        for fam in range(15)
+        for loc in SUPPORTED_LOCALES
+    ]
+    parts = partition_cases_by_cluster(synth_cases)
+    c_dev = {c["cluster_id"] for c in parts["dev"]}
+    c_val = {c["cluster_id"] for c in parts["val"]}
+    c_hold = {c["cluster_id"] for c in parts["sealed_holdout"]}
+    assert c_dev & c_val == set()
+    assert c_dev & c_hold == set()
+    assert c_val & c_hold == set()
+    assert len(c_dev) + len(c_val) + len(c_hold) == 15
+
+
+def test_bug5_prompt_budget_decoupled_from_respects_constraints_no_fluff():
+    from tooling.liolab_sandbox import compute_four_column_scorecard, evaluate_prompt_budget, score_case_trials
+    from tooling.liolab_sandbox.sandbox import ReplayResult
+    from tooling.liolab_sandbox.schema import CandidateProfile
+
+    concise_reply = "请走东门，入口在左侧。"
+    case = {"id": "bug5_concise_gate", "kind": "emergency", "locale": "zh", "risk": "normal", "expect": {}}
+
+    def _make_replay(text: str, cid: str) -> ReplayResult:
+        return ReplayResult(
+            case_id="bug5_concise_gate",
+            candidate_id=cid,
+            trial_index=0,
+            turns=[{"turn_index": 0, "user": "哪个门进最近？", "lio": text}],
+            tool_calls=[],
+            emitted_cards=[],
+            card_problems=[],
+            journey_before={"items": [], "proposals": []},
+            journey_after={"items": [], "proposals": []},
+            memory_before=[],
+            memory_after=[],
+            simulator_summary={},
+            decision_outcome=None,
+            decision_pair_outcomes=None,
+            traces=[],
+            latency_ms=300,
+            prompt_tokens=420,
+            completion_tokens=16,
+            est_cost_cny=0.001,
+            time_to_first_useful_content_ms=220,
+        )
+
+    cand_1500 = CandidateProfile(
+        id="cand-1500",
+        label="Prompt 1500",
+        description="Boundary prompt chars = 1500",
+        style="grounded_concise",
+        prompt_chars=1500,
+    )
+    cand_1501 = CandidateProfile(
+        id="cand-1501",
+        label="Prompt 1501",
+        description="Boundary prompt chars = 1501",
+        style="grounded_concise",
+        prompt_chars=1501,
+    )
+
+    scored_1500 = score_case_trials(case, cand_1500, [_make_replay(concise_reply, "cand-1500")], as_of="2026-12-23", k=1)
+    scored_1501 = score_case_trials(case, cand_1501, [_make_replay(concise_reply, "cand-1501")], as_of="2026-12-23", k=1)
+
+    no_fluff_1500 = next(r for r in scored_1500["rubric_checks"] if r["key"] == "respects_constraints_no_fluff")
+    no_fluff_1501 = next(r for r in scored_1501["rubric_checks"] if r["key"] == "respects_constraints_no_fluff")
+
+    # Core regression invariant: identical concise compliant reply MUST pass at BOTH 1500 and 1501!
+    assert no_fluff_1500["passed"] is True
+    assert no_fluff_1501["passed"] is True
+    assert scored_1500["rubric_score"] == scored_1501["rubric_score"]
+
+    # Prompt length budget is tracked independently as a separate observable metric.
+    assert scored_1500["prompt_budget"]["within_char_budget"] is True
+    assert scored_1500["prompt_budget"]["char_overage"] == 0
+    assert scored_1500["prompt_budget"]["status"] == "within_budget"
+    assert scored_1501["prompt_budget"]["within_char_budget"] is False
+    assert scored_1501["prompt_budget"]["char_overage"] == 1
+    assert scored_1501["prompt_budget"]["status"] == "over_budget"
+
+    pb_direct = evaluate_prompt_budget(cand_1501)
+    assert pb_direct["within_char_budget"] is False and pb_direct["char_overage"] == 1
+
+    sc_1501 = compute_four_column_scorecard([scored_1501])
+    assert sc_1501["latency_and_cost"]["prompt_budget_over_count"] == 1
+
+    # Fluff reply STILL fails `respects_constraints_no_fluff` even with a short prompt.
+    cand_short = CandidateProfile(id="cand-short", label="Short", description="Short prompt", style="goodhart_fluff", prompt_chars=500)
+    scored_fluff = score_case_trials(
+        case,
+        cand_short,
+        [_make_replay("你好！非常感谢你的提问，这是一个很棒的问题！请走东门，入口在左侧。", "cand-short")],
+        as_of="2026-12-23",
+        k=1,
+    )
+    no_fluff_bad = next(r for r in scored_fluff["rubric_checks"] if r["key"] == "respects_constraints_no_fluff")
+    assert no_fluff_bad["passed"] is False
+    assert scored_fluff["prompt_budget"]["within_char_budget"] is True
+
+
+import tempfile as _tempfile  # noqa: E402
+import unittest as _unittest  # noqa: E402
+
+
+class LioLabWS6FiveBugUnittestSuite(_unittest.TestCase):
+    """Unittest-discoverable verification wrapper covering all 5 WS-6 real bug fixes."""
+
+    def test_ws6_bug1_calibration_fail_closed(self):
+        test_bug1_calibration_fail_closed_missing_origin_and_mandatory_signature_metadata()
+
+    def test_ws6_bug2_eight_locale_normalization(self):
+        test_bug2_normalize_locale_eight_languages_bcp47_and_no_zh_folding()
+
+    def test_ws6_bug3_national_cities_and_amap_tos_guard(self):
+        with _tempfile.TemporaryDirectory() as tmp:
+            test_bug3_national_city_place_extraction_and_amap_tos_3_4_training_ineligible_guard(Path(tmp))
+
+    def test_ws6_bug4_zero_cluster_overlap_and_holdout_8lang(self):
+        with _tempfile.TemporaryDirectory() as tmp:
+            test_bug4_zero_cluster_overlap_and_eight_locale_balanced_sealed_holdout(Path(tmp))
+
+    def test_ws6_bug5_prompt_budget_decoupled_from_no_fluff(self):
+        test_bug5_prompt_budget_decoupled_from_respects_constraints_no_fluff()

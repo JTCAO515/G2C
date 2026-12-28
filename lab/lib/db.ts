@@ -242,7 +242,7 @@ const SCHEMA = [
     jt_pass boolean not null,
     judge_pass boolean not null,
     expected_note text not null default '',
-    sample_origin text not null default 'jt_signed' check (sample_origin in ('jt_signed', 'synthetic_demo')),
+    sample_origin text not null default 'unspecified' check (sample_origin in ('jt_signed', 'synthetic_demo', 'unspecified')),
     source_ref text,
     created_at timestamptz not null default now(),
     updated_at timestamptz not null default now(),

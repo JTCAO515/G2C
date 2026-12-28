@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 import hashlib
 import json
+import re
 from typing import Any
 
 SANDBOX_VERSION = "liolab-sandbox.2.0"
@@ -18,9 +19,60 @@ HARD_WEIGHT = 0.65
 RUBRIC_WEIGHT = 0.35
 CALIBRATION_TARGET_SAMPLES = 50
 DEFAULT_BASELINE_CHARS = 900
+DEFAULT_PROMPT_CHAR_BUDGET = 1500
 COMPLEXITY_PENALTY_PER_100_CHARS = 0.5
 
+SUPPORTED_LOCALES = ("zh", "en", "ja", "ko", "fr", "es", "ru", "de")
 SPLITS = ("dev", "val", "sealed_holdout")
+
+_LOCALE_TAG_RE = re.compile(r"^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$")
+_LOCALE_PRIMARY_ALIASES: dict[str, str] = {
+    "zh": "zh",
+    "cmn": "zh",
+    "yue": "zh",
+    "zho": "zh",
+    "chi": "zh",
+    "en": "en",
+    "eng": "en",
+    "ja": "ja",
+    "jp": "ja",
+    "jpn": "ja",
+    "ko": "ko",
+    "kr": "ko",
+    "kor": "ko",
+    "fr": "fr",
+    "fra": "fr",
+    "fre": "fr",
+    "es": "es",
+    "spa": "es",
+    "ru": "ru",
+    "rus": "ru",
+    "de": "de",
+    "deu": "de",
+    "ger": "de",
+}
+
+
+def normalize_locale(raw: str | None, *, strict: bool = False) -> str:
+    """Single source of truth for BCP-47 locale normalization across all 8 G2C locales.
+
+    Never silently folds non-zh/en languages into `zh`:
+    - Recognizes all 8 G2C locales plus common BCP-47/ISO-639 variants (`ja-JP`, `jp`, `zh-Hans`, `es-ES`, `ko_KR`, etc.).
+    - Unknown valid BCP-47 codes preserve their normalized primary subtag (or raise `ValueError` when `strict=True`).
+    - Empty, non-string, or malformed tags always raise `ValueError`.
+    """
+    if not isinstance(raw, str) or not raw.strip():
+        raise ValueError(f"invalid_locale:{raw!r}")
+    cleaned = raw.strip().lower().replace("_", "-")
+    if not _LOCALE_TAG_RE.fullmatch(cleaned):
+        raise ValueError(f"invalid_locale:{raw!r}")
+    primary = cleaned.split("-", 1)[0]
+    mapped = _LOCALE_PRIMARY_ALIASES.get(primary)
+    if mapped is not None:
+        return mapped
+    if strict:
+        raise ValueError(f"unsupported_locale:{raw!r}")
+    return primary
 HARD_CHECK_KEYS = (
     "tool_trajectory",
     "groundedness",
@@ -131,6 +183,7 @@ def default_calibration_meta() -> dict[str, Any]:
         "sample_size": 0,
         "signed_sample_size": 0,
         "demo_sample_size": 0,
+        "unspecified_sample_size": 0,
         "target_golden_set": CALIBRATION_TARGET_SAMPLES,
         "thresholds": {
             "min_samples": CALIBRATION_TARGET_SAMPLES,

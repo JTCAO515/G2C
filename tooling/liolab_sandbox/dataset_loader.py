@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 from typing import Any
 
-from .schema import SPLITS, sha256_digest
+from .schema import SPLITS, SUPPORTED_LOCALES, normalize_locale, sha256_digest
 
 DATASETS_DIR = Path(__file__).parent / "datasets"
 SPLIT_FILES = {
@@ -17,6 +17,32 @@ SPLIT_FILES = {
     "sealed_holdout": "sealed_holdout.v1.json",
 }
 _NORMALIZE_RE = re.compile(r"[^\w\u4e00-\u9fff]+", re.UNICODE)
+_LOCALE_SUFFIXES = tuple(f"_{loc}" for loc in SUPPORTED_LOCALES)
+
+
+def _case_cluster_and_family(case: dict[str, Any]) -> tuple[str, str]:
+    cid = str(case.get("id") or case.get("case_id") or "").strip()
+    raw_cluster = str(case.get("cluster_id") or "").strip()
+    raw_family = str(case.get("scenario_family") or "").strip()
+
+    def _strip_loc(token: str) -> str:
+        for suf in _LOCALE_SUFFIXES:
+            if token.endswith(suf) and len(token) > len(suf):
+                return token[: -len(suf)]
+        return token
+
+    cluster = raw_cluster or raw_family or _strip_loc(cid)
+    family = raw_family or raw_cluster or _strip_loc(cid)
+    return cluster, family
+
+
+def _normalize_split_locale(raw: Any) -> str:
+    if raw is None or (isinstance(raw, str) and not raw.strip()):
+        return "unknown"
+    try:
+        return normalize_locale(str(raw))
+    except ValueError:
+        return "unknown"
 
 
 def _normalize_split(split: str) -> str:
@@ -70,6 +96,11 @@ class SplitIsolationReport:
     duplicate_ids: list[str]
     cross_split_id_leaks: list[dict[str, str]]
     cross_split_text_leaks: list[dict[str, str]]
+    cross_split_cluster_leaks: list[dict[str, str]]
+    cross_split_family_leaks: list[dict[str, str]]
+    cluster_sets: dict[str, list[str]]
+    locale_coverage: dict[str, dict[str, int]]
+    missing_holdout_locales: list[str]
     pii_warnings: list[str]
 
     def to_dict(self) -> dict[str, Any]:
@@ -88,14 +119,30 @@ def _contains_pii_like_text(case: dict[str, Any]) -> bool:
     return any(p.search(raw) for p in _PII_PATTERNS)
 
 
-def verify_split_isolation(datasets_dir: Path | None = None) -> SplitIsolationReport:
-    """Verify zero ID/text overlap across dev, val, and sealed_holdout, plus basic zero-PII hygiene."""
+def verify_split_isolation(
+    datasets_dir: Path | None = None,
+    *,
+    require_full_holdout_locales: bool = False,
+) -> SplitIsolationReport:
+    """Verify zero ID/text/cluster_id/scenario_family overlap across dev, val, and sealed_holdout,
+    plus zero-PII hygiene and 8-locale coverage tracking."""
     loaded = {split: load_split(split, datasets_dir=datasets_dir) for split in SPLITS}
     seen_ids: dict[str, str] = {}
     seen_hashes: dict[str, tuple[str, str]] = {}
+    seen_clusters: dict[str, str] = {}
+    seen_families: dict[str, str] = {}
     dup_ids: list[str] = []
     id_leaks: list[dict[str, str]] = []
     text_leaks: list[dict[str, str]] = []
+    cluster_leaks: list[dict[str, str]] = []
+    family_leaks: list[dict[str, str]] = []
+    cluster_leak_keys: set[tuple[str, str, str]] = set()
+    family_leak_keys: set[tuple[str, str, str]] = set()
+    cluster_sets: dict[str, set[str]] = {split: set() for split in SPLITS}
+    locale_coverage: dict[str, dict[str, int]] = {
+        split: {loc: 0 for loc in SUPPORTED_LOCALES}
+        for split in SPLITS
+    }
     pii_warnings: list[str] = []
 
     for split in SPLITS:
@@ -119,10 +166,46 @@ def verify_split_isolation(datasets_dir: Path | None = None) -> SplitIsolationRe
             else:
                 seen_hashes[thash] = (split, cid)
 
+            cluster_id, family_id = _case_cluster_and_family(case)
+            cluster_sets[split].add(cluster_id)
+            if cluster_id in seen_clusters and seen_clusters[cluster_id] != split:
+                key = (cluster_id, seen_clusters[cluster_id], split)
+                if key not in cluster_leak_keys:
+                    cluster_leak_keys.add(key)
+                    cluster_leaks.append(
+                        {"cluster_id": cluster_id, "split_a": seen_clusters[cluster_id], "split_b": split}
+                    )
+            else:
+                seen_clusters[cluster_id] = split
+
+            if family_id in seen_families and seen_families[family_id] != split:
+                fkey = (family_id, seen_families[family_id], split)
+                if fkey not in family_leak_keys:
+                    family_leak_keys.add(fkey)
+                    family_leaks.append(
+                        {"scenario_family": family_id, "split_a": seen_families[family_id], "split_b": split}
+                    )
+            else:
+                seen_families[family_id] = split
+
+            loc = _normalize_split_locale(case.get("locale"))
+            locale_coverage[split][loc] = locale_coverage[split].get(loc, 0) + 1
+
             if _contains_pii_like_text(case):
                 pii_warnings.append(f"{split}:{cid}")
 
-    passed = not dup_ids and not id_leaks and not text_leaks and not pii_warnings
+    missing_holdout_locales = [
+        loc for loc in SUPPORTED_LOCALES if locale_coverage["sealed_holdout"].get(loc, 0) <= 0
+    ]
+    passed = (
+        not dup_ids
+        and not id_leaks
+        and not text_leaks
+        and not cluster_leaks
+        and not family_leaks
+        and not pii_warnings
+        and (not require_full_holdout_locales or not missing_holdout_locales)
+    )
     return SplitIsolationReport(
         passed=passed,
         counts={split: len(loaded[split]["cases"]) for split in SPLITS},
@@ -130,8 +213,115 @@ def verify_split_isolation(datasets_dir: Path | None = None) -> SplitIsolationRe
         duplicate_ids=sorted(set(dup_ids)),
         cross_split_id_leaks=id_leaks,
         cross_split_text_leaks=text_leaks,
+        cross_split_cluster_leaks=cluster_leaks,
+        cross_split_family_leaks=family_leaks,
+        cluster_sets={split: sorted(cluster_sets[split]) for split in SPLITS},
+        locale_coverage=locale_coverage,
+        missing_holdout_locales=missing_holdout_locales,
         pii_warnings=pii_warnings,
     )
+
+
+def assert_zero_cluster_overlap(datasets_dir: Path | None = None) -> SplitIsolationReport:
+    """Hard assertion verifying `set(dev.clusters) & set(val.clusters) == ∅` and zero overlap with `sealed_holdout`."""
+    report = verify_split_isolation(datasets_dir=datasets_dir)
+    dev_c = set(report.cluster_sets["dev"])
+    val_c = set(report.cluster_sets["val"])
+    hold_c = set(report.cluster_sets["sealed_holdout"])
+    if dev_c & val_c:
+        raise AssertionError(f"dev_val_cluster_overlap:{sorted(dev_c & val_c)}")
+    if dev_c & hold_c:
+        raise AssertionError(f"dev_holdout_cluster_overlap:{sorted(dev_c & hold_c)}")
+    if val_c & hold_c:
+        raise AssertionError(f"val_holdout_cluster_overlap:{sorted(val_c & hold_c)}")
+    if report.cross_split_cluster_leaks:
+        raise AssertionError(f"cross_split_cluster_leaks:{report.cross_split_cluster_leaks}")
+    if report.cross_split_family_leaks:
+        raise AssertionError(f"cross_split_family_leaks:{report.cross_split_family_leaks}")
+    return report
+
+
+def partition_cases_by_cluster(
+    cases: list[dict[str, Any]],
+    *,
+    ratios: tuple[tuple[str, float], ...] = (("dev", 0.6), ("val", 0.2), ("sealed_holdout", 0.2)),
+    seed: str = "liolab-cluster-split.1",
+) -> dict[str, list[dict[str, Any]]]:
+    """Deterministically split cases strictly by connected `(cluster_id, scenario_family)` groups.
+
+    Guarantees mathematically that `set(dev.clusters) & set(val.clusters) == ∅` and zero intersection
+    with `sealed_holdout` across both `cluster_id` and `scenario_family`.
+    """
+    if not ratios or abs(sum(w for _, w in ratios) - 1.0) > 1e-6 or any(w <= 0.0 for _, w in ratios):
+        raise ValueError("ratios must be positive weights summing to 1.0")
+    split_names = [name for name, _ in ratios]
+    for name in split_names:
+        _normalize_split(name)
+
+    parent: dict[str, str] = {}
+
+    def find(key: str) -> str:
+        parent.setdefault(key, key)
+        while parent[key] != key:
+            parent[key] = parent[parent[key]]
+            key = parent[key]
+        return key
+
+    def union(a: str, b: str) -> None:
+        ra, rb = sorted((find(a), find(b)))
+        parent[rb] = ra
+
+    case_keys: list[tuple[dict[str, Any], str, str]] = []
+    for case in cases:
+        cl, fam = _case_cluster_and_family(case)
+        k_cl = f"cluster:{cl}"
+        k_fam = f"family:{fam}"
+        find(k_cl)
+        find(k_fam)
+        union(k_cl, k_fam)
+        case_keys.append((case, k_cl, k_fam))
+
+    comp_members: dict[str, set[str]] = {}
+    for _, k_cl, k_fam in case_keys:
+        root = find(k_cl)
+        comp_members.setdefault(root, set()).update((k_cl, k_fam))
+
+    # Deterministic cumulative thresholds in [0, 10000).
+    thresholds: list[tuple[int, str]] = []
+    acc = 0.0
+    for name, weight in ratios:
+        acc += weight
+        thresholds.append((min(10000, int(round(acc * 10000))), name))
+    thresholds[-1] = (10000, ratios[-1][0])
+
+    out: dict[str, list[dict[str, Any]]] = {name: [] for name in split_names}
+    comp_split: dict[str, str] = {}
+    for root, members in sorted(comp_members.items()):
+        comp_sig = sha256_digest({"seed": seed, "members": sorted(members)})
+        bucket = int(comp_sig[:12], 16) % 10000
+        chosen = split_names[-1]
+        for limit, name in thresholds:
+            if bucket < limit:
+                chosen = name
+                break
+        comp_split[root] = chosen
+
+    for case, k_cl, _ in case_keys:
+        out[comp_split[find(k_cl)]].append(case)
+
+    # Hard self-verification invariant before returning.
+    seen_c: dict[str, str] = {}
+    seen_f: dict[str, str] = {}
+    for split_name, rows in out.items():
+        for row in rows:
+            cl, fam = _case_cluster_and_family(row)
+            if cl in seen_c and seen_c[cl] != split_name:
+                raise AssertionError(f"partition_cluster_overlap:{cl}")
+            if fam in seen_f and seen_f[fam] != split_name:
+                raise AssertionError(f"partition_family_overlap:{fam}")
+            seen_c[cl] = split_name
+            seen_f[fam] = split_name
+    return out
 
 
 class SealedHoldoutGuard:

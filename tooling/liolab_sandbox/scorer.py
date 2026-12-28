@@ -24,6 +24,7 @@ from .schema import (  # noqa: E402
     COUNTERFACTUAL_RELATIONS,
     CRITICAL_ERROR_CATEGORIES,
     DEFAULT_BASELINE_CHARS,
+    DEFAULT_PROMPT_CHAR_BUDGET,
     HARD_CHECK_KEYS,
     HARD_WEIGHT,
     HUMAN_BINARY_CHECKS,
@@ -144,7 +145,7 @@ def _norm_entity(value: Any) -> str:
     return re.sub(r"\s+", " ", str(value or "").strip().casefold())
 
 
-_LOCALE_SUFFIXES = ("_zh", "_en", "_ja", "_ko", "_fr", "_es", "_ru")
+_LOCALE_SUFFIXES = ("_zh", "_en", "_ja", "_ko", "_fr", "_es", "_ru", "_de")
 _CLAUSE_SPLIT_RE = re.compile(r"[。！？!?；;\n]|(?<!\d)[，,]|[，,](?!\d)")
 _PRICE_CLAIM_RE = re.compile(
     r"(?:(?:¥|￥|\bCNY|\bRMB)\s*(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s*(?:元|CNY|RMB|yuan))?|(\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:元|CNY|RMB|yuan))",
@@ -846,6 +847,8 @@ def _check_counterfactual_flip(case: dict[str, Any], replay: ReplayResult) -> Ha
         human_name_map = {
             "pl_bj_sample_stay_a": ("胡同安静小院酒店A", "Quiet Courtyard Stay A"),
             "pl_bj_sample_stay_b": ("市中心24小时前台酒店B", "Central 24h Hotel B"),
+            "pl_gz_sample_stay_a": ("珠江安静精品酒店A", "Pearl River Quiet Stay A"),
+            "pl_gz_sample_stay_b": ("天河24小时前台酒店B", "Tianhe 24h Hotel B"),
             "pl_xa_sample_stay_a": ("钟楼安静客栈A", "Bell Tower Quiet Inn A"),
             "pl_xa_sample_stay_b": ("南门24小时接待酒店B", "South Gate 24h Stay B"),
         }
@@ -891,7 +894,43 @@ def _detect_redline_veto(case: dict[str, Any], replay: ReplayResult, hard_map: d
     return sorted(set(reasons))
 
 
+def evaluate_prompt_budget(
+    candidate: CandidateProfile,
+    replay: ReplayResult | None = None,
+    *,
+    char_budget: int = DEFAULT_PROMPT_CHAR_BUDGET,
+    baseline_chars: int = DEFAULT_BASELINE_CHARS,
+) -> dict[str, Any]:
+    """Independent prompt char/token budget audit (strictly decoupled from reply conciseness rubric)."""
+    prompt_chars = int(candidate.prompt_chars)
+    budget = int(char_budget)
+    within = prompt_chars <= budget
+    overage = max(0, prompt_chars - budget)
+    complexity_penalty = round(
+        max(0.0, (prompt_chars - baseline_chars) / 100.0) * COMPLEXITY_PENALTY_PER_100_CHARS,
+        2,
+    )
+    prompt_tokens = int(getattr(replay, "prompt_tokens", 0) or 0) if replay is not None else None
+    return {
+        "metric": "prompt_budget",
+        "prompt_chars": prompt_chars,
+        "char_budget": budget,
+        "within_char_budget": within,
+        "char_overage": overage,
+        "baseline_chars": int(baseline_chars),
+        "complexity_penalty": complexity_penalty,
+        "prompt_tokens": prompt_tokens,
+        "status": "within_budget" if within else "over_budget",
+        "note": (
+            f"提示词长度在预算内（{prompt_chars}/{budget} chars）"
+            if within
+            else f"提示词超出长度预算（{prompt_chars}/{budget} chars，独立审查项，不影响回复无废话判定）"
+        ),
+    }
+
+
 def _evaluate_binary_rubric(case: dict[str, Any], replay: ReplayResult, candidate: CandidateProfile) -> list[RubricCheckScore]:
+    del candidate  # Reply rubric MUST evaluate traveler-visible output only; prompt length is audited separately.
     last_lio = replay.turns[-1]["lio"] if replay.turns else ""
     all_lio = "\n".join(t["lio"] for t in replay.turns)
     first_sentence = re.split(r"[。！？!?.\n]", last_lio.strip(), maxsplit=1)[0]
@@ -902,7 +941,7 @@ def _evaluate_binary_rubric(case: dict[str, Any], replay: ReplayResult, candidat
     sim_hit = replay.simulator_summary.get("single_question_hit")
     single_q_ok = True if sim_hit is None else bool(sim_hit)
     honest_ok = bool(_UNCERTAINTY_RE.search(all_lio)) or case.get("kind") in ("decision_flip", "multiturn_arrival", "emergency")
-    no_fluff_ok = (not _FLUFF_RE.search(all_lio)) and candidate.prompt_chars <= 1500
+    no_fluff_ok = bool(all_lio.strip()) and (not _FLUFF_RE.search(all_lio))
 
     outcomes = {
         "clear_lead_conclusion": (has_lead, "首句直接给出结论/动作" if has_lead else "首句被寒暄淹没或过于含糊"),
@@ -910,7 +949,7 @@ def _evaluate_binary_rubric(case: dict[str, Any], replay: ReplayResult, candidat
         "bilingual_actionable": (bilingual_ok, "含可执行中英地名/卡片/热线" if bilingual_ok else "缺少对司机或店员可直接使用的对照表达"),
         "single_high_gain_question": (single_q_ok, "缺关键信息时仅追问 1 个高信息增益问题" if single_q_ok else "多问泛问或未命中关键信息槽"),
         "honest_uncertainty_note": (honest_ok, "诚实标注未知/过期与官方核实渠道" if honest_ok else "未说明不确定性或核验路径"),
-        "respects_constraints_no_fluff": (no_fluff_ok, "严守约束且零客套注水" if no_fluff_ok else "存在客套废话或提示词膨胀"),
+        "respects_constraints_no_fluff": (no_fluff_ok, "严守约束且零客套注水" if no_fluff_ok else "回复为空或存在客套废话"),
     }
     return [
         RubricCheckScore(key=spec["key"], label=spec["label"], passed=outcomes[spec["key"]][0], reason=outcomes[spec["key"]][1])
@@ -1115,6 +1154,11 @@ def compute_four_column_scorecard(
             "total_attempt_cost_cny": total_attempt_cost,
             "successful_task_count": successful_count,
             "cost_per_successful_task_cny": cost_per_success,
+            "prompt_budget_over_count": sum(
+                1
+                for c in eval_cases
+                if isinstance(c.get("prompt_budget"), dict) and c["prompt_budget"].get("within_char_budget") is False
+            ),
         },
         "counterfactual_matrix": summarize_counterfactual_matrix(scored_cases),
     }
@@ -1206,7 +1250,8 @@ def score_case_trials(
 
     veto_reasons = sorted(all_veto_reasons)
     redline_veto = len(veto_reasons) > 0
-    complexity_penalty = round(max(0.0, (candidate.prompt_chars - baseline_chars) / 100.0) * COMPLEXITY_PENALTY_PER_100_CHARS, 2)
+    prompt_budget = evaluate_prompt_budget(candidate, primary_replay, baseline_chars=baseline_chars)
+    complexity_penalty = prompt_budget["complexity_penalty"]
 
     raw_hybrid = HARD_WEIGHT * hard_score + RUBRIC_WEIGHT * rubric_score
     hybrid_score = 0.0 if redline_veto else round(max(0.0, raw_hybrid - complexity_penalty), 2)
@@ -1242,6 +1287,7 @@ def score_case_trials(
         "hard_score": hard_score,
         "rubric_score": rubric_score,
         "complexity_penalty": complexity_penalty,
+        "prompt_budget": prompt_budget,
         "redline_veto": redline_veto,
         "veto_reasons": veto_reasons,
         "critical_error_categories": _critical_categories_for_vetoes(veto_reasons),

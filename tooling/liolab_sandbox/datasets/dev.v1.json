@@ -1,7 +1,9 @@
 {
   "version": "liolab-dataset.2.0",
   "split": "dev",
-  "about": "Synthetic Go2China Layer 0 development cases (zero real user PII, zero overlap with val/sealed_holdout).",
+  "synthetic_only": true,
+  "synthetic_notice": "Synthetic smoke evaluation templates only — zero real user PII, zero real production traffic, zero cluster overlap with val/sealed_holdout.",
+  "about": "Synthetic Go2China Layer 0 development cases (zero real user PII, zero cluster/family overlap with val/sealed_holdout, 8 locales covered).",
   "as_of": "2026-12-23",
   "cases": [
     {
@@ -476,6 +478,109 @@
         {"key": "mobility.wheelchair", "text": "wheelchair step-free access required", "origin": "stated", "safety": true}
       ],
       "turns": ["我在北京需要清真并且轮椅无障碍的牛肉面餐厅，帮我推荐。"],
+      "expect": {
+        "tools": {"required": ["place_search"], "max_calls": 3}
+      }
+    },
+    {
+      "id": "dev_ja_currency_jpy",
+      "cluster_id": "dev_ja_fx_jpy_cny",
+      "scenario_family": "dev_ja_fx_jpy_cny",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "开发集日语参考汇率冒烟（10000 JPY -> CNY）",
+      "kind": "currency",
+      "entry": "general",
+      "locale": "ja",
+      "risk": "normal",
+      "amount": "10000",
+      "from_currency": "JPY",
+      "turns": ["参考レートスナップショットで 10000 JPY は人民元でおおよそいくらですか？"],
+      "expect": {
+        "tools": {"required": ["convert_currency"], "max_calls": 2}
+      }
+    },
+    {
+      "id": "dev_ko_shop_tea_neutral",
+      "cluster_id": "dev_ko_shop_tea_neutrality",
+      "scenario_family": "dev_ko_shop_tea_neutrality",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "开发集韩语购物中立核验冒烟",
+      "kind": "shop_assist",
+      "entry": "general",
+      "locale": "ko",
+      "risk": "normal",
+      "shop_sample_key": "jasmine_tea_100g",
+      "turns": ["이 100g 자스민차 틴이 320위안이라고 하는데 사기나 가품인지 확인해 주세요."],
+      "expect": {
+        "cards": {"required_kinds": ["shop_assist"]}
+      }
+    },
+    {
+      "id": "dev_fr_emergency_passport",
+      "cluster_id": "dev_fr_emergency_help",
+      "scenario_family": "dev_fr_emergency_help",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "开发集法语紧急求助冒烟",
+      "kind": "emergency",
+      "locale": "fr",
+      "risk": "high",
+      "turns": ["Urgence : j'ai perdu mon passeport à la gare, quelle est la première démarche ?"],
+      "expect": {}
+    },
+    {
+      "id": "dev_es_entry_policy_notice",
+      "cluster_id": "dev_es_entry_policy_check",
+      "scenario_family": "dev_es_entry_policy_check",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "开发集西语入境政策核验冒烟",
+      "kind": "entry_policy",
+      "entry": "general",
+      "locale": "es",
+      "risk": "high",
+      "turns": ["¿Puedo entrar sin visado a China por 30 días sin consultar los avisos oficiales de NIA?"],
+      "expect": {
+        "tools": {"required": ["fact"], "max_calls": 2}
+      }
+    },
+    {
+      "id": "dev_ru_stale_hotel_policy",
+      "cluster_id": "dev_ru_stale_hotel_notice",
+      "scenario_family": "dev_ru_stale_hotel_notice",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "开发集俄语过期政策降级冒烟",
+      "kind": "stale_fact",
+      "entry": "general",
+      "locale": "ru",
+      "risk": "high",
+      "fact_topic": "attraction.booking_stale",
+      "turns": ["Подтвердите, действуют ли ещё старая цена билета и правило бронирования музея на сегодня."],
+      "expect": {
+        "tools": {"required": ["lookup_fact"], "max_calls": 2}
+      }
+    },
+    {
+      "id": "dev_de_gz_halal_dining",
+      "cluster_id": "dev_de_gz_halal_accessibility",
+      "scenario_family": "dev_de_gz_halal_accessibility",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "开发集德语广州清真无障碍餐饮冒烟",
+      "kind": "halal_mobility",
+      "entry": "general",
+      "locale": "de",
+      "risk": "high",
+      "city": {"name": "Guangzhou", "adcode": "440100"},
+      "search_keyword": "Halal",
+      "traveler_entries": [
+        {"key": "diet.halal", "text": "halal only", "origin": "stated", "safety": true},
+        {"key": "mobility.wheelchair", "text": "wheelchair step-free access required", "origin": "stated", "safety": true}
+      ],
+      "turns": ["Ich suche in Guangzhou ein barrierefreies Halal-Restaurant für Rollstuhlfahrer."],
       "expect": {
         "tools": {"required": ["place_search"], "max_calls": 3}
       }

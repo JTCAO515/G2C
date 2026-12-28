@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from datetime import date, datetime
 import math
 import random
+import re
 from typing import Any
 
 from .schema import CALIBRATION_TARGET_SAMPLES, RUBRIC_CHECKS, sha256_digest
@@ -25,7 +27,81 @@ _Z_TABLE = {
 
 ALLOWED_CALIBRATION_SPLITS = ("dev", "val")
 VALID_RULE_KEYS = frozenset(["__overall__"] + [item["key"] for item in RUBRIC_CHECKS])
-VALID_ORIGINS = frozenset(["jt_signed", "synthetic_demo"])
+VALID_ORIGINS = frozenset(["jt_signed", "synthetic_demo", "unspecified"])
+_FORBIDDEN_SIGNER_TOKENS = frozenset({
+    "synthetic",
+    "synthetic_demo",
+    "auto",
+    "bot",
+    "llm",
+    "demo",
+    "unknown",
+    "none",
+    "null",
+    "unspecified",
+    "fake",
+    "mock",
+})
+_FORBIDDEN_SIGNATURE_REF_TOKENS = ("synthetic", "demo-seed", "demo_seed", "fake", "mock")
+_NON_HUMAN_STEM_RE = re.compile(
+    r"(?:^|[\s_\-.:/])(?:synthetic|demo|auto|bot|llm|fake|mock|unknown|unspecified)(?:[0-9]+)?(?:$|[\s_\-.:/])",
+    re.I,
+)
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _validate_iso_signed_at(raw_value: Any) -> str:
+    if not isinstance(raw_value, str) or not raw_value.strip():
+        raise ValueError("missing_jt_signature_metadata:signed_at")
+    text = raw_value.strip()
+    if _ISO_DATE_RE.fullmatch(text):
+        try:
+            date.fromisoformat(text)
+        except ValueError as exc:
+            raise ValueError(f"invalid_jt_signature_metadata:signed_at={text!r}") from exc
+        return text
+    iso_text = text[:-1] + "+00:00" if text.endswith("Z") else text
+    try:
+        dt = datetime.fromisoformat(iso_text)
+    except ValueError as exc:
+        raise ValueError(f"invalid_jt_signature_metadata:signed_at={text!r}") from exc
+    if dt.tzinfo is None:
+        raise ValueError("invalid_jt_signature_metadata:signed_at_requires_timezone_or_date")
+    return text
+
+
+def _has_non_human_stem(value: str) -> bool:
+    lowered = value.casefold()
+    return (
+        lowered in _FORBIDDEN_SIGNER_TOKENS
+        or bool(_NON_HUMAN_STEM_RE.search(lowered))
+        or any(tok in lowered for tok in _FORBIDDEN_SIGNATURE_REF_TOKENS)
+    )
+
+
+def _validate_jt_signature_metadata(raw: dict[str, Any]) -> tuple[str, str, str]:
+    """Fail-closed validation of mandatory human sign-off metadata for `sample_origin == 'jt_signed'`."""
+    raw_by = raw.get("signed_by")
+    if not isinstance(raw_by, str) or not raw_by.strip():
+        raise ValueError("missing_jt_signature_metadata:signed_by")
+    signed_by = raw_by.strip()
+    if len(signed_by) < 2 or len(signed_by) > 80:
+        raise ValueError("invalid_jt_signature_metadata:signed_by_length")
+    if _has_non_human_stem(signed_by):
+        raise ValueError(f"invalid_jt_signature_metadata:non_human_signed_by={signed_by!r}")
+
+    signed_at = _validate_iso_signed_at(raw.get("signed_at"))
+
+    raw_ref = raw.get("signature_ref")
+    if not isinstance(raw_ref, str) or not raw_ref.strip():
+        raise ValueError("missing_jt_signature_metadata:signature_ref")
+    signature_ref = raw_ref.strip()
+    if len(signature_ref) < 4 or len(signature_ref) > 120:
+        raise ValueError("invalid_jt_signature_metadata:signature_ref_length")
+    if _has_non_human_stem(signature_ref):
+        raise ValueError(f"invalid_jt_signature_metadata:non_human_signature_ref={signature_ref!r}")
+
+    return signed_by, signed_at, signature_ref
 
 
 def _assert_split_allowed(split: str) -> str:
@@ -39,8 +115,16 @@ def _assert_split_allowed(split: str) -> str:
     return norm
 
 
-def validate_calibration_label(raw: dict[str, Any]) -> dict[str, Any]:
-    """Validate and normalize one binary JT-vs-Judge calibration label record."""
+def validate_calibration_label(raw: dict[str, Any], *, strict_origin: bool = False) -> dict[str, Any]:
+    """Validate and normalize one binary JT-vs-Judge calibration label record (Fail-Closed).
+
+    Security invariant (Bug 1 / P0):
+    - Missing or blank `sample_origin` NEVER defaults to `"jt_signed"`. It either raises `ValueError`
+      (when `strict_origin=True`) or classifies as non-promotable `"unspecified"` (never counted toward
+      `signed_sample_size` and never eligible to unlock promotion).
+    - Any record claiming `sample_origin == "jt_signed"` MUST provide valid human signature metadata:
+      `signed_by`, `signed_at`, and `signature_ref`.
+    """
     if not isinstance(raw, dict):
         raise ValueError("Calibration label must be a dict")
     split = _assert_split_allowed(str(raw.get("split", "")))
@@ -60,9 +144,25 @@ def validate_calibration_label(raw: dict[str, Any]) -> dict[str, Any]:
     if len(expected_note) > 500:
         raise ValueError("expected_note must be <= 500 chars")
     judge_id = str(raw.get("judge_id", DEFAULT_JUDGE_ID)).strip() or DEFAULT_JUDGE_ID
-    sample_origin = str(raw.get("sample_origin", "jt_signed")).strip()
-    if sample_origin not in VALID_ORIGINS:
-        raise ValueError(f"sample_origin must be one of {sorted(VALID_ORIGINS)}")
+
+    raw_origin = raw.get("sample_origin")
+    if raw_origin is None or (isinstance(raw_origin, str) and not raw_origin.strip()):
+        if strict_origin:
+            raise ValueError("sample_origin_required: sample_origin is required and never defaults to 'jt_signed'")
+        sample_origin = "unspecified"
+    else:
+        if not isinstance(raw_origin, str):
+            raise ValueError(f"sample_origin must be a string in {sorted(VALID_ORIGINS)}")
+        sample_origin = raw_origin.strip()
+        if sample_origin not in VALID_ORIGINS:
+            raise ValueError(f"sample_origin must be one of {sorted(VALID_ORIGINS)}")
+
+    signed_by: str | None = None
+    signed_at: str | None = None
+    signature_ref: str | None = None
+    if sample_origin == "jt_signed":
+        signed_by, signed_at, signature_ref = _validate_jt_signature_metadata(raw)
+
     label_id = str(raw.get("label_id", "")).strip() or f"cal-{sha256_digest({'c': case_id, 'r': rule_key, 'j': judge_id})[:12]}"
     return {
         "label_id": label_id,
@@ -74,6 +174,9 @@ def validate_calibration_label(raw: dict[str, Any]) -> dict[str, Any]:
         "judge_pass": raw["judge_pass"],
         "expected_note": expected_note,
         "sample_origin": sample_origin,
+        "signed_by": signed_by,
+        "signed_at": signed_at,
+        "signature_ref": signature_ref,
         "source_ref": str(raw["source_ref"]).strip()[:120] if raw.get("source_ref") else None,
     }
 
@@ -415,9 +518,9 @@ def _infer_cluster_id(case_row: dict[str, Any]) -> str:
     cid = str(case_row.get("case_id") or case_row.get("id") or "").strip()
     explicit = str(case_row.get("cluster_id") or case_row.get("scenario_family") or "").strip()
     target = explicit if (explicit and explicit != cid) else (explicit or cid)
-    # Collapse trailing locale suffixes like _zh/_en/_ja/_ko/_fr/_es/_ru when explicit is absent or equals case_id.
+    # Collapse trailing locale suffixes like _zh/_en/_ja/_ko/_fr/_es/_ru/_de when explicit is absent or equals case_id.
     if not explicit or explicit == cid:
-        for suf in ("_zh", "_en", "_ja", "_ko", "_fr", "_es", "_ru"):
+        for suf in ("_zh", "_en", "_ja", "_ko", "_fr", "_es", "_ru", "_de"):
             if target.endswith(suf) and len(target) > len(suf):
                 return target[: -len(suf)]
     return target or str(case_row.get("scenario") or "default")
@@ -487,16 +590,27 @@ def compute_calibration_metrics(
         raise ValueError("min_tpr and min_tnr must be in (0, 1]")
 
     normalized = [validate_calibration_label(item) for item in labels]
-    signed_rows = [r for r in normalized if r["sample_origin"] == "jt_signed"]
+    signed_rows = [
+        r
+        for r in normalized
+        if r["sample_origin"] == "jt_signed"
+        and bool(r.get("signed_by"))
+        and bool(r.get("signed_at"))
+        and bool(r.get("signature_ref"))
+    ]
     demo_rows = [r for r in normalized if r["sample_origin"] == "synthetic_demo"]
+    unspecified_rows = [r for r in normalized if r["sample_origin"] == "unspecified"]
 
+    # Fail-closed: `unspecified` records NEVER enter active promotion metrics or `signed_sample_size`.
     # When require_signed=True and signed rows exist, strictly isolate metrics and gate checks to signed_rows.
     # Show synthetic_demo statistics only when zero signed rows exist, keeping demo_uncalibrated and gate blocked.
     if require_signed:
         active_rows = signed_rows if signed_rows else demo_rows
     else:
-        active_rows = normalized if signed_rows or not demo_rows else demo_rows
+        eligible_non_unspecified = [r for r in normalized if r["sample_origin"] != "unspecified"]
+        active_rows = eligible_non_unspecified if signed_rows or not demo_rows else demo_rows
     excluded_demo_count = len(demo_rows) if (require_signed and signed_rows and demo_rows) else 0
+    excluded_unspecified_count = len(unspecified_rows)
 
     overall_pairs = [(r["jt_pass"], r["judge_pass"]) for r in active_rows]
     metrics, raw_tpr, raw_tnr = _confusion_metrics_with_raw(overall_pairs)
@@ -552,6 +666,8 @@ def compute_calibration_metrics(
         blocking_reasons.append(f"insufficient_samples:{metrics['n']}<{min_samples}")
     if require_signed and len(signed_rows) < min_samples:
         blocking_reasons.append(f"insufficient_jt_signed_samples:{len(signed_rows)}<{min_samples}")
+    if len(unspecified_rows) > 0 and len(signed_rows) < min_samples:
+        blocking_reasons.append(f"unspecified_sample_origin_blocked:{len(unspecified_rows)}")
     if len(signed_rows) == 0 and len(demo_rows) > 0:
         blocking_reasons.append("synthetic_demo_only_not_jt_signed")
     if raw_tpr is None or metrics["tpr"] is None:
@@ -567,9 +683,14 @@ def compute_calibration_metrics(
             f"tnr_below_threshold:{_format_threshold_value(raw_tnr, metrics['tnr'], min_tnr)}<{min_tnr:.2f}"
         )
 
-    demo_only = len(signed_rows) == 0 and len(demo_rows) > 0
+    demo_only = len(signed_rows) == 0 and len(demo_rows) > 0 and len(unspecified_rows) == 0
     calibrated = (len(blocking_reasons) == 0) and not demo_only
-    excluded_note = f"（已排除 synthetic_demo={excluded_demo_count} 条）" if excluded_demo_count > 0 else ""
+    excluded_parts: list[str] = []
+    if excluded_demo_count > 0:
+        excluded_parts.append(f"synthetic_demo={excluded_demo_count}")
+    if excluded_unspecified_count > 0:
+        excluded_parts.append(f"unspecified={excluded_unspecified_count}")
+    excluded_note = f"（已排除 {', '.join(excluded_parts)} 条）" if excluded_parts else ""
     if calibrated:
         status = "calibrated"
         gate_note = (
@@ -598,6 +719,7 @@ def compute_calibration_metrics(
         "sample_size": metrics["n"],
         "signed_sample_size": len(signed_rows),
         "demo_sample_size": len(demo_rows),
+        "unspecified_sample_size": len(unspecified_rows),
         "target_golden_set": min_samples,
         "thresholds": {
             "min_samples": min_samples,

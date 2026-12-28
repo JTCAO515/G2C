@@ -516,8 +516,51 @@ test('W2 calibration.ts computes TPR/TNR/Kappa, blocks synthetic_demo gaming, an
   ]) {
     const r = validateCalibrationLabelPayload(badPii);
     assert.equal(r.ok, false);
+    if (!r.ok) {
+      assert.equal(r.status, 400);
+      assert.ok(r.error.startsWith('pii_detected:'));
+    }
+  }
+
+  // WS-6 Bug 1 / R1 P2-3: missing or blank sample_origin MUST fail closed (never default to jt_signed).
+  for (const missingPayload of [
+    { ...baseCal },
+    { ...baseCal, sample_origin: '' },
+    { ...baseCal, sample_origin: '   ' },
+    { ...baseCal, sample_origin: 'unspecified' },
+  ]) {
+    const r = validateCalibrationLabelPayload(missingPayload);
+    assert.equal(r.ok, false);
     if (!r.ok) assert.equal(r.status, 400);
   }
+  const missingErr = validateCalibrationLabelPayload({ ...baseCal });
+  assert.equal(missingErr.ok, false);
+  if (!missingErr.ok) assert.ok(missingErr.error.startsWith('sample_origin_required'));
+
+  // 50 synthetic rows with missing / 'unspecified' sample_origin MUST yield signed_sample_size=0 & promotion_eligible=false.
+  const missing50 = Array.from({ length: 50 }, (_, i) => ({
+    label_id: `u-${i}`,
+    case_id: `dev_u_${i}`,
+    split: (i < 25 ? 'dev' : 'val') as 'dev' | 'val',
+    rule_key: '__overall__',
+    judge_id: 'j',
+    jt_pass: i < 25,
+    judge_pass: i < 25,
+    expected_note: '',
+    sample_origin: (i < 25 ? 'unspecified' : undefined) as unknown as 'unspecified',
+  }));
+  const unspecMeta = computeCalibrationMetrics(missing50);
+  assert.equal(unspecMeta.signed_sample_size, 0);
+  assert.equal(unspecMeta.unspecified_sample_size, 50);
+  assert.equal(unspecMeta.sample_size, 0);
+  assert.equal(unspecMeta.calibrated, false);
+  assert.equal(unspecMeta.promotion_eligible, false);
+  assert.ok(unspecMeta.blocking_reasons?.includes('unspecified_sample_origin_blocked:50'));
+  assert.ok(unspecMeta.blocking_reasons?.includes('insufficient_jt_signed_samples:0<50'));
+  const unspecNoSign = computeCalibrationMetrics(missing50, { requireSigned: false });
+  assert.equal(unspecNoSign.signed_sample_size, 0);
+  assert.equal(unspecNoSign.unspecified_sample_size, 50);
+  assert.equal(unspecNoSign.promotion_eligible, false);
 });
 
 test('W2 triage.ts enforces g2c-liolab-badcase.1 consent, zero PII, and dev/val target restrictions', async () => {
