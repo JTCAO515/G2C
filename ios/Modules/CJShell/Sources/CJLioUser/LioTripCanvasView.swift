@@ -1084,6 +1084,7 @@ struct LioTripCanvasView: View {
             guard embedded, onSelectStopPass != nil, case .day = position else { return [] }
             return LioTripStopPassResolver.passes(
                 stopID: point.id,
+                placeID: point.placeID,
                 kind: point.kind,
                 nameZH: point.nameZH,
                 nameEN: point.nameEN,

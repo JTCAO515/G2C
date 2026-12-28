@@ -58,6 +58,10 @@ final class LioJourneyStore {
     private(set) var pendingEnds: [String: String] = [:]
     /// Ended journey IDs archived in this account session (newest first) for read-only historical lookup.
     private(set) var archivedEndedJourneyIDs: [String] = []
+    /// Gated by `accessRefused` so a refused/signed-out session never surfaces prior archived journey IDs.
+    var visibleArchivedEndedJourneyIDs: [String] {
+        accessRefused ? [] : archivedEndedJourneyIDs
+    }
     /// Outcomes `reconcile()` learned and nobody took yet (`takeSettled`), by action id. The canvas does not take
     /// them (its own writes end with the read after reconciling); only writes whose outcome was not known come in,
     /// so there is no cap.
@@ -205,7 +209,7 @@ final class LioJourneyStore {
         let mine = generation
         pendingEnds[actionID] = targetJourneyID
         let outcome = await write(actionID) { try await self.client.end(body) }
-        guard mine == generation else { return outcome }
+        guard mine == generation else { return .failed(.accountChanged) }
         switch outcome {
         case .saved:
             pendingEnds.removeValue(forKey: actionID)

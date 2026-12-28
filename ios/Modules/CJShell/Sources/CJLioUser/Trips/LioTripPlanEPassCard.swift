@@ -47,25 +47,35 @@ enum LioTripPublicShowCardSanitizer {
     )
 
     private static let privateLeakPatterns: [NSRegularExpression] = [
-        // Passport & national ID numbers
-        try! NSRegularExpression(pattern: #"(?i)\b(?:passport|护照号?|证件号?)\b\s*[:#：]?\s*[A-Z0-9-]{4,}"#),
-        try! NSRegularExpression(pattern: #"\b[EGPM]\d{8}\b"#),
-        try! NSRegularExpression(pattern: #"\b\d{17}[\dXx]\b"#),
-        // Phone numbers (China mobile & international)
+        // Passport & national ID numbers (no \b around CJK; ICU treats Han characters as \w)
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])passport\s*(?:no\.?|number|id|#)?\s*[:#：]?\s*[A-Za-z0-9-]{4,16}"#),
+        try! NSRegularExpression(pattern: #"(?:护照号?|证件号?)\s*[:#：]?\s*[A-Za-z0-9-]{4,18}|(?:护照号|证件号?)\s*[:#：]"#),
+        // China e-passport (EA-EZ excluding I/O + 7 digits) & legacy E/G/P/M + 8 digits
+        try! NSRegularExpression(pattern: #"(?<![A-Za-z0-9])E[A-HJ-NP-Z]\d{7}(?!\d)"#),
+        try! NSRegularExpression(pattern: #"(?<![A-Za-z0-9])[EGPM]\d{8}(?!\d)"#),
+        try! NSRegularExpression(pattern: #"(?<!\d)\d{17}[\dXx](?!\d)"#),
+        // Phone numbers (China mobile, China landline, North American 10-digit, international)
         try! NSRegularExpression(pattern: #"(?i)(?:phone|tel|mobile|手机|电话)\s*[:#：]?\s*[\+\d\-\(\)\s]{6,}"#),
         try! NSRegularExpression(pattern: #"(?<!\d)(?:\+?86[\s\-]?)?1[3-9]\d[\s\-]?\d{4}[\s\-]?\d{4}(?!\d)"#),
         try! NSRegularExpression(pattern: #"\+\d{1,3}[\s\-]?\(?\d{2,4}\)?[\s\-]?\d{3,4}[\s\-]?\d{3,4}"#),
-        // Booking confirmation / PNR / reservation / order codes & room numbers
-        try! NSRegularExpression(pattern: #"(?i)\b(?:pnr|conf(?:irmation)?|booking(?:\s*(?:id|ref|code|no))?|reservation(?:\s*(?:id|code|no))?|order(?:\s*(?:id|no))?|voucher(?:\s*code)?|pin|password)\b\s*[:#：]?\s*[A-Z0-9-]{3,}"#),
-        try! NSRegularExpression(pattern: #"(?:确认码|确认号|预订号|订单号|取票码|验证码|密码)\s*[:#：]?\s*[A-Za-z0-9-]{3,}"#),
-        try! NSRegularExpression(pattern: #"(?i)\b(?:room|rm\.?|suite)\s*#?\s*\d{2,5}[A-Z]?\b"#),
-        try! NSRegularExpression(pattern: #"(?:房间号?|房号)\s*[:#：]?\s*\d{2,5}[A-Za-z]?|\b\d{3,4}\s*室"#),
-        // Legal names, emails, private notes
-        try! NSRegularExpression(pattern: #"(?i)\b(?:guest|passenger|legal\s*name|full\s*name|private\s*note|secret|remarks?)\b\s*[:：]"#),
-        try! NSRegularExpression(pattern: #"(?:旅客姓名|真实姓名|预订人|入住人|私密|私人备注|备注)\s*[:：]"#),
+        try! NSRegularExpression(pattern: #"(?<!\d)(?:\(\d{3}\)\s*|\d{3}[\-\.])\d{3}[\-\.]\d{4}(?!\d)"#),
+        try! NSRegularExpression(pattern: #"(?<!\d)(?:0\d{2,3}[\-\s]\d{7,8}|\(0\d{2,3}\)\s*\d{7,8})(?!\d)"#),
+        // Booking confirmation / PNR / reservation / order codes
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:pnr|conf(?:irmation)?|booking|reservation|ref|order|voucher)\s*(?:no\.?|number|id|ref|code|#)?\s*[:#：]+\s*[A-Za-z0-9-]{3,}"#),
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:pnr|conf(?:irmation)?|booking|reservation|ref|order|voucher)\s+(?:no\.?|number|id|ref|code|#)\s*[A-Za-z0-9-]{3,}"#),
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:pnr|confirmation|booking|reservation|pin|password)\s+(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]{4,}"#),
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:pin|password)\s*[:#：]\s*\S{3,}"#),
+        try! NSRegularExpression(pattern: #"(?:预订号|预定号|预约码|确认码|确认号|订单编号|订单号|取票码|验证码|密码)\s*[:#：]?\s*[A-Za-z0-9-]{3,}"#),
+        // Room numbers (colon / No. / compact / CJK floor+room)
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:room|rm|suite)\.?\s*(?:no\.?|#)?\s*[:#：]?\s*\d{2,5}[A-Za-z]?(?![A-Za-z0-9])"#),
+        try! NSRegularExpression(pattern: #"(?:房间号?|房号)\s*[:#：]?\s*\d{2,5}[A-Za-z]?|(?<!\d)\d{2,5}[A-Za-z]?\s*[室房]|(?<!\d)\d{1,2}楼\d{3,4}(?!\d)"#),
+        // Legal names, emails, personal/private notes
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:(?:guest|passenger|full|legal)\s+name|guest|passenger|legal\s*name|full\s*name|name)\s*[:：]"#),
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:(?:personal|private)\s+notes?|notes?|secret|remarks?)\s*[:：]"#),
+        try! NSRegularExpression(pattern: #"(?:旅客姓名|真实姓名|姓名|住客|预订人|入住人|私密备注|私人备注|备注)\s*[:：]|私密备注"#),
         try! NSRegularExpression(pattern: #"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"#),
         // Sensitive medical / allergy info
-        try! NSRegularExpression(pattern: #"(?i)\b(?:allerg(?:y|ic|ies)|anaphylaxis|peanut|penicillin|insulin|diabet(?:es|ic)|asthma|blood\s*type|epipen|medication|prescription|medical)\b"#),
+        try! NSRegularExpression(pattern: #"(?i)(?<![A-Za-z])(?:allerg(?:y|ic|ies)|anaphylaxis|peanut|penicillin|insulin|diabet(?:es|ic)|asthma|blood\s*type|epipen|medication|prescription|medical)(?![A-Za-z])"#),
         try! NSRegularExpression(pattern: #"(?:过敏|哮喘|糖尿病|青霉素|花生|胰岛素|血型|用药|病史|急救药)"#),
     ]
 
@@ -133,6 +143,23 @@ enum LioTripPublicShowCardSanitizer {
         return card
     }
 
+    /// Builds a strictly R12-sanitized driver ShowCard for a rich itinerary stop (used by `LioTripNextStopCard`).
+    static func makeNextStopDriverContent(stop: LioRichItinerary.Stop) -> LioShowCardContent? {
+        guard let safe = makePublicShowCard(
+            id: "next-stop-card-\(stop.id)",
+            requestZH: LioPlaceActions.driverRequestZH,
+            placeNameZH: stop.place.nameZH,
+            placeNameEN: stop.place.nameEN,
+            addressZH: stop.place.driverAddress
+        ) else { return nil }
+        var content = safe.showCardContent
+        if !stop.place.matched {
+            content.noteZH = "地址未确认"
+            content.noteEN = "Address not confirmed"
+        }
+        return content
+    }
+
     private static func stripBracketedPrivateClauses(_ text: String) -> String {
         var result = text
         let bracketPatterns = [
@@ -180,6 +207,8 @@ enum LioTripCardDensityPolicy {
         card.fieldCount <= maxFieldsPerCard
             && card.estimatedTextLines <= maxTotalTextLinesPerCard
             && card.visiblePasses.count <= maxVisiblePassChipsPerCard
+            && card.titleLineLimit <= maxTitleLines
+            && card.detailLineLimit <= maxSubtitleLines
     }
 }
 
@@ -206,39 +235,85 @@ struct LioTripStopPass: Identifiable, Equatable, Hashable, Sendable {
     let publicShowCard: LioTripPublicShowCard?
 }
 
-/// Bounded 2-second-scan card model for a stop in `Now` or `Full Plan`.
+/// Stop card presentation rendered by `todayUpNextCard` and audited against `LioTripCardDensityPolicy`.
+/// Stores raw fields/limits faithfully so `LioTripCardDensityPolicy.passesAudit(_:)` catches real density violations;
+/// use `bounded(...)` to construct a guaranteed-compliant card for rendering.
 struct LioTripStopCardPresentation: Identifiable, Equatable, Sendable {
     let id: String
     let time: String?
     let title: String
+    let secondaryTitle: String?
     let subtitle: String?
     let visiblePasses: [LioTripStopPass]
+    let titleLineLimit: Int
+    let detailLineLimit: Int
+    let extraFieldCount: Int
 
-    init(id: String, time: String?, title: String, subtitle: String?, passes: [LioTripStopPass]) {
+    init(
+        id: String,
+        time: String?,
+        title: String,
+        secondaryTitle: String? = nil,
+        subtitle: String?,
+        passes: [LioTripStopPass],
+        titleLineLimit: Int = LioTripCardDensityPolicy.maxTitleLines,
+        detailLineLimit: Int = LioTripCardDensityPolicy.maxSubtitleLines,
+        extraFieldCount: Int = 0
+    ) {
         self.id = id
         let cleanTime = time?.trimmingCharacters(in: .whitespacesAndNewlines)
         self.time = (cleanTime?.isEmpty == false) ? cleanTime : nil
         self.title = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let cleanSecondary = secondaryTitle?.trimmingCharacters(in: .whitespacesAndNewlines)
+        self.secondaryTitle = (cleanSecondary?.isEmpty == false && cleanSecondary != self.title) ? cleanSecondary : nil
         let cleanSub = subtitle?.trimmingCharacters(in: .whitespacesAndNewlines)
         self.subtitle = (cleanSub?.isEmpty == false) ? cleanSub : nil
-        self.visiblePasses = Array(passes.prefix(LioTripCardDensityPolicy.maxVisiblePassChipsPerCard))
+        self.visiblePasses = passes
+        self.titleLineLimit = max(1, titleLineLimit)
+        self.detailLineLimit = max(1, detailLineLimit)
+        self.extraFieldCount = max(0, extraFieldCount)
     }
 
-    /// Count of semantic fields shown on this card (bounded <= 4).
+    /// Constructs a density-bounded stop card for Plan E rendering (`<= 4` fields, `<= 4` lines, `<= 2` pass chips).
+    static func bounded(
+        id: String,
+        time: String?,
+        title: String,
+        secondaryTitle: String? = nil,
+        subtitle: String?,
+        passes: [LioTripStopPass]
+    ) -> LioTripStopCardPresentation {
+        LioTripStopCardPresentation(
+            id: id,
+            time: time,
+            title: title,
+            secondaryTitle: secondaryTitle,
+            subtitle: subtitle,
+            passes: Array(passes.prefix(LioTripCardDensityPolicy.maxVisiblePassChipsPerCard)),
+            titleLineLimit: LioTripCardDensityPolicy.maxTitleLines,
+            detailLineLimit: LioTripCardDensityPolicy.maxSubtitleLines,
+            extraFieldCount: 0
+        )
+    }
+
+    /// Count of semantic fields shown on this card (unclamped so `passesAudit` detects violations).
     var fieldCount: Int {
         var count = 1 // title
         if time != nil { count += 1 }
         if subtitle != nil { count += 1 }
         if !visiblePasses.isEmpty { count += 1 }
+        count += extraFieldCount
         return count
     }
 
-    /// Estimated rendered text lines at standard Dynamic Type (bounded <= 4).
+    /// Estimated rendered text lines at standard Dynamic Type (unclamped so `passesAudit` detects violations).
     var estimatedTextLines: Int {
-        let titleLines = title.count > 24 ? 2 : 1
+        let rawTitleLines = max(1, Int(ceil(Double(max(title.count, 1)) / 24.0)))
+        let titleLines = min(rawTitleLines, titleLineLimit)
         let timeLines = time == nil ? 0 : 1
-        let subLines = subtitle == nil ? 0 : 1
-        return min(LioTripCardDensityPolicy.maxTotalTextLinesPerCard, titleLines + timeLines + subLines)
+        let rawSubLines = subtitle.map { max(1, Int(ceil(Double(max($0.count, 1)) / 32.0))) } ?? 0
+        let subLines = subtitle == nil ? 0 : min(rawSubLines, detailLineLimit)
+        return titleLines + timeLines + subLines
     }
 }
 
@@ -246,6 +321,7 @@ struct LioTripStopCardPresentation: Identifiable, Equatable, Sendable {
 enum LioTripStopPassResolver {
     static func passes(
         stopID: String,
+        placeID: String? = nil,
         kind: LioRichItinerary.Kind,
         nameZH: String,
         nameEN: String,
@@ -257,34 +333,49 @@ enum LioTripStopPassResolver {
         language: LioLanguage
     ) -> [LioTripStopPass] {
         var result: [LioTripStopPass] = []
+        let trimmedZH = nameZH.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedEN = nameEN.trimmingCharacters(in: .whitespacesAndNewlines)
+        let hasStopName = !trimmedZH.isEmpty || !trimmedEN.isEmpty
         let displayTitle = language == .chinese
-            ? (nameZH.isEmpty ? nameEN : nameZH)
-            : (nameEN.isEmpty ? nameZH : nameEN)
+            ? (trimmedZH.isEmpty ? trimmedEN : trimmedZH)
+            : (trimmedEN.isEmpty ? trimmedZH : trimmedEN)
 
-        // 1. Hotel confirmation pass (attached on hotel stops or matching saved/booked hotel).
+        // 1. Hotel confirmation pass: only merge `savedHotel` when its ID or name actually matches this stop
+        //    (or when a hotel stop carries no specific name of its own), preventing multi-city hotel cross-binding.
         let matchedHotelItem = fixedItems.first { item in
-            item.kind == "hotel" && item.bookingStatus != .cancelled && matchesPlace(item.description, zh: nameZH, en: nameEN)
+            item.kind == "hotel" && item.bookingStatus != .cancelled && matchesPlace(item.description, zh: trimmedZH, en: trimmedEN)
         }
-        let matchesSavedHotel = savedHotel.map { saved in
-            kind == .hotel
-                || matchesPlace(saved.place.nameZH, zh: nameZH, en: nameEN)
-                || matchesPlace(saved.place.nameEN, zh: nameZH, en: nameEN)
-        } ?? false
+        let matchedSavedHotel: LioStayHotel? = savedHotel.flatMap { saved in
+            let idMatches = placeID.flatMap { id in
+                guard !id.isEmpty, let savedID = saved.placeID, !savedID.isEmpty else { return false }
+                return id == savedID
+            } ?? false
+            let nameMatches = matchesPlace(saved.place.nameZH, zh: trimmedZH, en: trimmedEN)
+                || matchesPlace(saved.place.nameEN, zh: trimmedZH, en: trimmedEN)
+            let fallbackUnnamedHotel = kind == .hotel && !hasStopName
+            return (idMatches || nameMatches || fallbackUnnamedHotel) ? saved : nil
+        }
 
-        if kind == .hotel || matchedHotelItem != nil || matchesSavedHotel {
-            let hotelNameZH = savedHotel?.place.nameZH.isEmpty == false ? savedHotel!.place.nameZH : nameZH
-            let hotelNameEN = savedHotel?.place.nameEN.isEmpty == false ? savedHotel!.place.nameEN : nameEN
-            let hotelAddress = savedHotel?.place.addressZH ?? addressZH
+        if kind == .hotel || matchedHotelItem != nil || matchedSavedHotel != nil {
+            let hotelNameZH: String = {
+                if let saved = matchedSavedHotel, !saved.place.nameZH.isEmpty { return saved.place.nameZH }
+                return trimmedZH
+            }()
+            let hotelNameEN: String = {
+                if let saved = matchedSavedHotel, !saved.place.nameEN.isEmpty { return saved.place.nameEN }
+                return trimmedEN
+            }()
+            let hotelAddress = matchedSavedHotel?.place.addressZH ?? addressZH
             var lines: [String] = []
             if let status = matchedHotelItem?.bookingStatus {
                 lines.append(status.label(language))
-            } else if matchesSavedHotel {
+            } else if matchedSavedHotel != nil {
                 lines.append(LioTripsPhase2Copy.savedOnPhoneLabel(language))
             }
             if let hotelAddress, !hotelAddress.isEmpty {
                 lines.append(hotelAddress)
             }
-            if let room = savedHotel?.roomNumber, !room.isEmpty {
+            if let room = matchedSavedHotel?.roomNumber, !room.isEmpty {
                 lines.append(LioTripPlanEPassCopy.roomLine(room, language))
             }
             let driverCard = LioTripPublicShowCardSanitizer.makePublicShowCard(
@@ -306,16 +397,40 @@ enum LioTripStopPassResolver {
             ))
         }
 
-        // 2. Transit pass (train / flight code attached on transport stops or matching fixed transit item).
-        let matchedTransit = fixedItems.first { item in
+        // 2. Transit pass: prioritize exact transit code / station match; fall back only when there is a single
+        //    transport fixed item and the stop itself does not carry a different transit code.
+        let stopOwnCode = LioTripPublicShowCardSanitizer.sanitizePublicTransitCode(
+            extractTransitToken(from: trimmedEN) ?? extractTransitToken(from: trimmedZH)
+        )
+        let activeTransports = fixedItems.filter { item in
             item.kind == "transport" && item.bookingStatus != .cancelled
-                && (kind == .transport || matchesPlace(item.description, zh: nameZH, en: nameEN))
         }
+        let matchedTransit: LioTripsFixedItemStatus? = {
+            if let ownCode = stopOwnCode {
+                if let codeMatch = activeTransports.first(where: { extractTransitToken(from: $0.description) == ownCode }) {
+                    return codeMatch
+                }
+                if let placeMatch = activeTransports.first(where: { item in
+                    guard matchesPlace(item.description, zh: trimmedZH, en: trimmedEN) else { return false }
+                    let itemCode = extractTransitToken(from: item.description)
+                    return itemCode == nil || itemCode == ownCode
+                }) {
+                    return placeMatch
+                }
+                return nil
+            }
+            if let placeMatch = activeTransports.first(where: { matchesPlace($0.description, zh: trimmedZH, en: trimmedEN) }) {
+                return placeMatch
+            }
+            if kind == .transport, activeTransports.count == 1 {
+                return activeTransports[0]
+            }
+            return nil
+        }()
         let transitCode = LioTripPublicShowCardSanitizer.sanitizePublicTransitCode(
             matchedTransit.flatMap { extractTransitToken(from: $0.description) }
-                ?? (kind == .transport ? extractTransitToken(from: arrivalNumber) : nil)
-                ?? extractTransitToken(from: nameEN)
-                ?? extractTransitToken(from: nameZH)
+                ?? stopOwnCode
+                ?? (kind == .transport && activeTransports.isEmpty ? extractTransitToken(from: arrivalNumber) : nil)
         )
         if kind == .transport || matchedTransit != nil || transitCode != nil {
             var lines: [String] = []
@@ -326,8 +441,8 @@ enum LioTripStopPassResolver {
             let driverCard = LioTripPublicShowCardSanitizer.makePublicShowCard(
                 id: "driver-transit-\(stopID)",
                 requestZH: "请送我到这里",
-                placeNameZH: nameZH.isEmpty ? (transitCode ?? nameEN) : nameZH,
-                placeNameEN: nameEN,
+                placeNameZH: trimmedZH.isEmpty ? (transitCode ?? trimmedEN) : trimmedZH,
+                placeNameEN: trimmedEN,
                 addressZH: addressZH,
                 publicTransitCode: transitCode
             )
@@ -336,7 +451,7 @@ enum LioTripStopPassResolver {
                 kind: .transitPass,
                 chipTitle: transitCode ?? LioTripPlanEPassCopy.transitPassChip(language),
                 symbol: "tram.fill",
-                title: displayTitle.isEmpty ? (transitCode ?? nameZH) : displayTitle,
+                title: displayTitle.isEmpty ? (transitCode ?? trimmedZH) : displayTitle,
                 subtitle: time,
                 personalLines: lines,
                 publicShowCard: driverCard
@@ -346,7 +461,7 @@ enum LioTripStopPassResolver {
         // 3. Ticket / reservation pass (attached on sight / appointment matches).
         let matchedTicket = fixedItems.first { item in
             item.kind == "appointment" && item.bookingStatus != .cancelled
-                && matchesPlace(item.description, zh: nameZH, en: nameEN)
+                && matchesPlace(item.description, zh: trimmedZH, en: trimmedEN)
         }
         if let ticket = matchedTicket {
             var lines: [String] = [ticket.description, ticket.bookingStatus.label(language)]
@@ -354,8 +469,8 @@ enum LioTripStopPassResolver {
             let driverCard = LioTripPublicShowCardSanitizer.makePublicShowCard(
                 id: "driver-ticket-\(stopID)",
                 requestZH: "请送我到这里",
-                placeNameZH: nameZH,
-                placeNameEN: nameEN,
+                placeNameZH: trimmedZH,
+                placeNameEN: trimmedEN,
                 addressZH: addressZH
             )
             result.append(LioTripStopPass(
@@ -374,8 +489,8 @@ enum LioTripStopPassResolver {
         if let publicCard = LioTripPublicShowCardSanitizer.makePublicShowCard(
             id: "driver-\(stopID)",
             requestZH: kind == .hotel ? LioStayHotel.driverRequestZH : "请送我到这里",
-            placeNameZH: nameZH,
-            placeNameEN: nameEN,
+            placeNameZH: trimmedZH,
+            placeNameEN: trimmedEN,
             addressZH: addressZH,
             publicTransitCode: kind == .transport ? transitCode : nil
         ) {
@@ -397,8 +512,10 @@ enum LioTripStopPassResolver {
     private static func matchesPlace(_ text: String, zh: String, en: String) -> Bool {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return false }
-        if !zh.isEmpty, trimmed.contains(zh) || zh.contains(trimmed) { return true }
-        if !en.isEmpty, trimmed.localizedCaseInsensitiveContains(en) || en.localizedCaseInsensitiveContains(trimmed) {
+        let cleanZH = zh.trimmingCharacters(in: .whitespacesAndNewlines)
+        let cleanEN = en.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !cleanZH.isEmpty, trimmed.contains(cleanZH) || cleanZH.contains(trimmed) { return true }
+        if !cleanEN.isEmpty, trimmed.localizedCaseInsensitiveContains(cleanEN) || cleanEN.localizedCaseInsensitiveContains(trimmed) {
             return true
         }
         return false
@@ -648,6 +765,32 @@ enum LioTripPlanEPassCopy {
         )
     }
 
+    static func showCardUnavailableTitle(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "Driver card unavailable",
+            zh: "暂无法生成出示卡",
+            fr: "Carte chauffeur indisponible",
+            ja: "運転手カードを表示できません",
+            ru: "Карточка для водителя недоступна",
+            es: "Tarjeta para conductor no disponible",
+            ko: "기사님 카드를 표시할 수 없습니다"
+        )
+    }
+
+    static func showCardUnavailableMessage(_ language: LioLanguage) -> String {
+        LioTripLocaleCopy.pick(
+            language,
+            en: "No public place name or street address is available to show safely. Private details stay hidden.",
+            zh: "暂无可安全展示的公开地名或街道地址，你的个人私密信息已自动隐藏。",
+            fr: "Aucun nom de lieu ou adresse publique à afficher en sécurité. Vos informations privées restent masquées.",
+            ja: "安全に表示できる公開地名・住所がありません。個人情報は引き続き非表示です。",
+            ru: "Нет публичного названия или адреса для безопасного показа. Личные данные скрыты.",
+            es: "No hay un lugar o dirección pública segura para mostrar. Tus datos privados siguen ocultos.",
+            ko: "안전하게 보여줄 공개 장소명이나 주소가 없습니다. 개인정보는 계속 숨겨집니다."
+        )
+    }
+
     static func closeButton(_ language: LioLanguage) -> String {
         LioTripLocaleCopy.pick(
             language,
@@ -749,8 +892,8 @@ struct LioTripStopPassSheet: View {
 
                     if let publicCard = pass.publicShowCard {
                         Button {
-                            dismiss()
                             onOpenPublicShowCard(publicCard)
+                            dismiss()
                         } label: {
                             Label(LioTripPlanEPassCopy.publicShowCardButton(language), systemImage: "person.text.rectangle")
                                 .font(.headline.weight(.semibold))
@@ -786,6 +929,43 @@ struct LioTripStopPassSheet: View {
             }
         }
         .accessibilityIdentifier("lio.trips.pass.sheet")
+    }
+}
+
+/// Safe fail-closed fallback view shown whenever a driver ShowCard cannot be formed safely (R12),
+/// guaranteeing an accessible Close button instead of an empty white sheet.
+struct LioTripSafeShowCardFallbackSheet: View {
+    let language: LioLanguage
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+                Label(LioTripPlanEPassCopy.showCardUnavailableTitle(language), systemImage: "lock.shield")
+                    .font(LioTheme.display(.title3).weight(.bold))
+                    .foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                Text(LioTripPlanEPassCopy.showCardUnavailableMessage(language))
+                    .font(.body)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+            }
+            .padding(LioTheme.Spacing.md)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .lioPageCanvas()
+            .navigationTitle(LioTripPlanEPassCopy.taxiCardChip(language))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(LioTripPlanEPassCopy.closeButton(language)) { dismiss() }
+                        .frame(minWidth: 44, minHeight: 44)
+                        .accessibilityIdentifier("lio.trips.showcard-fallback.close")
+                }
+            }
+        }
+        .accessibilityIdentifier("lio.trips.showcard-fallback.sheet")
     }
 }
 

@@ -66,6 +66,8 @@ struct LioTripPlanEWS4Tests {
                 LioTripPlanEPassCopy.readOnlyBadge(lang),
                 LioTripPlanEPassCopy.historyUnavailable(lang),
                 LioTripPlanEPassCopy.endingInProgress(lang),
+                LioTripPlanEPassCopy.showCardUnavailableTitle(lang),
+                LioTripPlanEPassCopy.showCardUnavailableMessage(lang),
                 LioTripPlanEPassCopy.closeButton(lang),
             ]
             for text in copies {
@@ -144,7 +146,21 @@ struct LioTripPlanEWS4Tests {
         #expect(tripHome.contains("transaction.disablesAnimations = reduceMotion"))
         #expect(tripHome.contains("LioTripStopPassChipBar("))
         #expect(tripHome.contains("LioTripPublicShowCardSanitizer.makePublicShowCard("))
+        #expect(tripHome.contains("LioTripStopCardPresentation.bounded("))
         #expect(tripHome.contains("LioHistoricalJourneySheet("))
+        // P1-3: dual-sheet handoff via `pendingPublicShowCard` inside `onDismiss`, plus safe non-empty fallback sheets.
+        #expect(tripHome.contains("pendingPublicShowCard"))
+        #expect(tripHome.contains(".sheet(item: $presentedStopPass, onDismiss:"))
+        #expect(tripHome.contains("LioTripSafeShowCardFallbackSheet("))
+        // P2-2: LioTripHomeView reads access-gated `visibleArchivedEndedJourneyIDs`, never ungated `archivedEndedJourneyIDs`.
+        #expect(tripHome.contains("visibleArchivedEndedJourneyIDs"))
+        #expect(!tripHome.contains(".archivedEndedJourneyIDs"))
+
+        // P1-1: LioTripNextStopCard routes strictly through LioTripPublicShowCardSanitizer + safe fallback sheet.
+        let nextStopCard = try String(contentsOf: Self.cjLioUserRoot.appendingPathComponent("Redesign/LioTripNextStopCard.swift"), encoding: .utf8)
+        #expect(nextStopCard.contains("LioTripPublicShowCardSanitizer.makeNextStopDriverContent("))
+        #expect(!nextStopCard.contains("LioPlaceActions(stop:"))
+        #expect(nextStopCard.contains("LioTripSafeShowCardFallbackSheet("))
 
         // Preserve WS-5 async reload fence intact.
         let tripModel = try String(contentsOf: Self.cjLioUserRoot.appendingPathComponent("LioTripHomeModel.swift"), encoding: .utf8)
@@ -157,31 +173,143 @@ struct LioTripPlanEWS4Tests {
     @Test func r12ShowCardSanitizerBlocksPassportPhoneConfirmationRoomLegalNameNotesAndMedicalLeaks() throws {
         let forbiddenSamples: [(label: String, sample: String)] = [
             ("passport_code", "E12345678"),
+            ("cn_epassport_ea", "EA1234567"),
             ("passport_labeled", "Passport: G98765432"),
+            ("passport_no_dot", "Passport No. 551234567"),
             ("passport_zh", "护照号：E87654321"),
+            ("passport_zh_glued", "王府井酒店护照号：A12345678"),
+            ("id_zh_labeled", "证件号：11010119900101123X"),
+            ("id_zh_bare", "证件号："),
             ("cn_id", "11010119900101123X"),
             ("cn_phone", "13800138000"),
             ("intl_phone", "+1 (415) 555-0199"),
+            ("us_phone_parens", "(415) 555-0199"),
+            ("us_phone_dashes", "415-555-0199"),
+            ("cn_landline", "010-65258888"),
             ("phone_zh", "手机：139-1234-5678"),
             ("pnr", "PNR: X9K2LP"),
             ("conf_code", "Confirmation: CONF-99881"),
+            ("conf_hash_colon", "Confirmation #: ABC123"),
             ("booking_zh", "预订号：BK20261228"),
+            ("booking_zh_alt", "预定号：BK123456"),
+            ("reservation_zh", "预约码：99881"),
+            ("order_zh_full", "订单编号：20261228001"),
             ("room_en", "Room 1804"),
+            ("room_en_colon", "Room: 1804"),
+            ("room_en_no", "Room No. 1804"),
             ("room_zh", "1804室"),
+            ("room_zh_glued", "王府井大酒店1804室"),
+            ("room_zh_floor", "18楼1804"),
             ("guest_name", "Guest: Jane Doe"),
+            ("guest_name_full", "Guest Name: Jane Doe"),
             ("guest_zh", "旅客姓名：张三"),
+            ("name_zh", "姓名：张三"),
+            ("resident_zh", "住客：李四"),
             ("email", "jane.doe@example.com"),
+            ("personal_note_en", "Personal note: safe code 9912"),
             ("private_note", "私密备注：保险箱密码1234"),
+            ("private_note_bare", "私密备注"),
             ("allergy_en", "Severe peanut allergy"),
             ("allergy_zh", "青霉素过敏"),
             ("medical_en", "Diabetes insulin"),
             ("medical_zh", "哮喘用药"),
         ]
 
-        // 1. Every sensitive sample is positively detected by `containsPrivateLeak`.
+        // 1. Every sensitive sample is positively detected by `containsPrivateLeak` and fails closed when standalone.
         for (label, sample) in forbiddenSamples {
             #expect(LioTripPublicShowCardSanitizer.containsPrivateLeak(sample), "Failed to flag \(label): \(sample)")
+            #expect(
+                LioTripPublicShowCardSanitizer.makePublicShowCard(
+                    id: "leak-\(label)",
+                    requestZH: nil,
+                    placeNameZH: sample,
+                    placeNameEN: nil,
+                    addressZH: nil
+                ) == nil,
+                "Fail-closed check leaked \(label): \(sample)"
+            )
         }
+
+        // 1b. Clean public place names & addresses have zero false positives.
+        let cleanPublicSamples = [
+            "王府井大酒店",
+            "北京市东城区王府井大街1号",
+            "Wangfujing Grand Hotel",
+            "北京南站",
+            "上海外滩华尔道夫酒店",
+            "上海市黄浦区中山东一路2号",
+            "故宫博物院",
+            "地址未确认",
+            "Address not confirmed",
+        ]
+        for sample in cleanPublicSamples {
+            #expect(!LioTripPublicShowCardSanitizer.containsPrivateLeak(sample), "False positive on public text: \(sample)")
+        }
+
+        // 1c. LioTripNextStopCard driver builder strictly enforces R12 sanitization on rich stops (matched & unmatched).
+        let dirtyMatchedStop = LioRichItinerary.Stop(
+            id: "s-dirty-matched",
+            kind: .sight,
+            text: "Visit",
+            time: "14:00",
+            place: LioRichItinerary.Place(
+                nameZH: "王府井大酒店 (Room: 1804) | 预定号：BK123456",
+                nameEN: "Wangfujing Grand Hotel | Guest Name: Jane Doe",
+                address: "北京市东城区王府井大街1号; (415) 555-0199; 010-65258888",
+                matched: true,
+                point: nil
+            ),
+            note: "Personal note: safe code 9912",
+            tip: nil
+        )
+        let matchedDriver = try #require(LioTripPublicShowCardSanitizer.makeNextStopDriverContent(stop: dirtyMatchedStop))
+        #expect(matchedDriver.mainZH == "王府井大酒店")
+        #expect(matchedDriver.detailsZH == ["北京市东城区王府井大街1号"])
+        #expect(matchedDriver.noteZH == nil)
+        #expect(matchedDriver.noteEN == nil)
+        let matchedDriverJoined = ([matchedDriver.leadZH, matchedDriver.mainZH, matchedDriver.noteZH, matchedDriver.noteEN].compactMap { $0 }
+            + matchedDriver.detailsZH + matchedDriver.travelerGloss).joined(separator: "\n")
+        for sentinel in ["1804", "BK123456", "Jane Doe", "415", "010-65258888", "9912"] {
+            #expect(!matchedDriverJoined.contains(sentinel), "NextStop driver leaked: \(sentinel)")
+        }
+
+        let unmatchedStop = LioRichItinerary.Stop(
+            id: "s-unmatched",
+            kind: .sight,
+            text: "Visit",
+            time: "14:30",
+            place: LioRichItinerary.Place(
+                nameZH: "王府井大酒店 (Room: 1804)",
+                nameEN: "Wangfujing Grand Hotel",
+                address: "北京市东城区王府井大街1号",
+                matched: false,
+                point: nil
+            ),
+            note: nil,
+            tip: nil
+        )
+        let unmatchedDriver = try #require(LioTripPublicShowCardSanitizer.makeNextStopDriverContent(stop: unmatchedStop))
+        #expect(unmatchedDriver.mainZH == "王府井大酒店")
+        #expect(unmatchedDriver.detailsZH.isEmpty)
+        #expect(unmatchedDriver.noteZH == "地址未确认")
+        #expect(unmatchedDriver.noteEN == "Address not confirmed")
+
+        let fullyPrivateStop = LioRichItinerary.Stop(
+            id: "s-private",
+            kind: .hotel,
+            text: "Check in",
+            time: "15:00",
+            place: LioRichItinerary.Place(
+                nameZH: "王府井酒店护照号：A12345678",
+                nameEN: "Passport No. 551234567",
+                address: "王府井大酒店1804室",
+                matched: true,
+                point: nil
+            ),
+            note: nil,
+            tip: nil
+        )
+        #expect(LioTripPublicShowCardSanitizer.makeNextStopDriverContent(stop: fullyPrivateStop) == nil)
 
         // 2. Dirty mixed hotel input keeps ONLY public Chinese hotel name & street address; zero sentinels survive!
         let dirtyName = "王府井大酒店 (Room 1804) | Confirmation: CONF-99881 | 护照号：E87654321 | 青霉素过敏"
@@ -257,6 +385,193 @@ struct LioTripPlanEWS4Tests {
         #expect(hotelPublicText.contains("王府井大酒店"))
     }
 
+    // MARK: - 3b. P1-2 Multi-City Hotel & Multi-Leg Transport Pass Isolation
+
+    @Test func stopPassResolverPreventsMultiCityHotelAndMultiLegTransportCrossBinding() throws {
+        let beijingSavedHotel = LioStayHotel(
+            place: LioTaxiPlace(
+                nameZH: "北京王府井大酒店",
+                nameEN: "Beijing Wangfujing Grand Hotel",
+                addressZH: "北京市东城区王府井大街1号",
+                addressEN: "1 Wangfujing St, Beijing",
+                coordinate: .init(latitude: 39.9142, longitude: 116.4106, referenceSystem: .gcj02)
+            ),
+            roomNumber: "1804",
+            placeID: "bj-hotel-1",
+            source: .manual
+        )
+        let fixedItems: [LioTripsFixedItemStatus] = [
+            .init(id: "h-bj", description: "北京王府井大酒店", kind: "hotel", bookingStatus: .booked),
+            .init(id: "h-sh", description: "上海外滩华尔道夫酒店", kind: "hotel", bookingStatus: .booked),
+            .init(id: "t-1", description: "CA981 北京首都机场", kind: "transport", bookingStatus: .booked),
+            .init(id: "t-2", description: "G1 北京南站 -> 上海虹桥", kind: "transport", bookingStatus: .booked),
+            .init(id: "t-3", description: "G1305 上海虹桥 -> 广州南站", kind: "transport", bookingStatus: .booked),
+        ]
+
+        // 1. Day 1 Beijing hotel stop matches savedHotel -> includes Beijing address & room 1804 in personalLines only.
+        let bjPasses = LioTripStopPassResolver.passes(
+            stopID: "stop-bj-hotel",
+            placeID: "bj-hotel-1",
+            kind: .hotel,
+            nameZH: "北京王府井大酒店",
+            nameEN: "Beijing Wangfujing Grand Hotel",
+            addressZH: "北京市东城区王府井大街1号",
+            time: "15:00",
+            savedHotel: beijingSavedHotel,
+            fixedItems: fixedItems,
+            arrivalNumber: "CA981",
+            language: .chinese
+        )
+        let bjHotelPass = try #require(bjPasses.first { $0.kind == .hotelConfirmation })
+        #expect(bjHotelPass.personalLines.contains { $0.contains("1804") })
+        #expect(bjHotelPass.publicShowCard?.placeNameZH == "北京王府井大酒店")
+        #expect(bjHotelPass.publicShowCard?.addressZH == "北京市东城区王府井大街1号")
+
+        // 2. Day 3 Shanghai hotel stop MUST NOT be overwritten by Beijing savedHotel address or room 1804!
+        let shPasses = LioTripStopPassResolver.passes(
+            stopID: "stop-sh-hotel",
+            placeID: "sh-hotel-2",
+            kind: .hotel,
+            nameZH: "上海外滩华尔道夫酒店",
+            nameEN: "Waldorf Astoria Shanghai on the Bund",
+            addressZH: "上海市黄浦区中山东一路2号",
+            time: "16:00",
+            savedHotel: beijingSavedHotel,
+            fixedItems: fixedItems,
+            arrivalNumber: "CA981",
+            language: .chinese
+        )
+        let shHotelPass = try #require(shPasses.first { $0.kind == .hotelConfirmation })
+        #expect(shHotelPass.publicShowCard?.placeNameZH == "上海外滩华尔道夫酒店")
+        #expect(shHotelPass.publicShowCard?.addressZH == "上海市黄浦区中山东一路2号")
+        #expect(!shHotelPass.personalLines.contains { $0.contains("1804") })
+        #expect(!shHotelPass.personalLines.contains { $0.contains("王府井") })
+
+        // 3. Day 5 Foshan hotel stop (not in fixedItems, not savedHotel) keeps Foshan info with zero Beijing bleed.
+        let fsPasses = LioTripStopPassResolver.passes(
+            stopID: "stop-fs-hotel",
+            placeID: "fs-hotel-3",
+            kind: .hotel,
+            nameZH: "佛山岭南天地马哥孛罗酒店",
+            nameEN: "Marco Polo Lingnan Tiandi Foshan",
+            addressZH: "佛山市禅城区人民路97号",
+            time: "17:00",
+            savedHotel: beijingSavedHotel,
+            fixedItems: fixedItems,
+            arrivalNumber: "CA981",
+            language: .chinese
+        )
+        let fsHotelPass = try #require(fsPasses.first { $0.kind == .hotelConfirmation })
+        #expect(fsHotelPass.publicShowCard?.placeNameZH == "佛山岭南天地马哥孛罗酒店")
+        #expect(fsHotelPass.publicShowCard?.addressZH == "佛山市禅城区人民路97号")
+        #expect(!fsHotelPass.personalLines.contains { $0.contains("1804") || $0.contains("王府井") })
+
+        // 4. Generic unnamed hotel stop safely falls back to savedHotel.
+        let unnamedHotelPasses = LioTripStopPassResolver.passes(
+            stopID: "stop-unnamed-hotel",
+            kind: .hotel,
+            nameZH: "",
+            nameEN: "",
+            addressZH: nil,
+            time: "21:00",
+            savedHotel: beijingSavedHotel,
+            fixedItems: fixedItems,
+            arrivalNumber: "CA981",
+            language: .chinese
+        )
+        let unnamedHotelPass = try #require(unnamedHotelPasses.first { $0.kind == .hotelConfirmation })
+        #expect(unnamedHotelPass.publicShowCard?.placeNameZH == "北京王府井大酒店")
+
+        // 5. Multi-leg transport: exact transit code G1 matches G1 (NOT CA981).
+        let g1Passes = LioTripStopPassResolver.passes(
+            stopID: "stop-g1",
+            kind: .transport,
+            nameZH: "G1 北京南站",
+            nameEN: "G1 Beijing South Station",
+            addressZH: "北京市丰台区永外大街车站路12号",
+            time: "09:00",
+            savedHotel: beijingSavedHotel,
+            fixedItems: fixedItems,
+            arrivalNumber: "CA981",
+            language: .chinese
+        )
+        let g1Pass = try #require(g1Passes.first { $0.kind == .transitPass })
+        #expect(g1Pass.chipTitle == "G1")
+        #expect(g1Pass.publicShowCard?.publicTransitCode == "G1")
+        #expect(!g1Pass.personalLines.contains { $0.contains("CA981") })
+
+        // 6. Multi-leg transport: station match selects G1305.
+        let gzPasses = LioTripStopPassResolver.passes(
+            stopID: "stop-gz",
+            kind: .transport,
+            nameZH: "广州南站",
+            nameEN: "Guangzhou South Station",
+            addressZH: "广州市番禺区南站北路",
+            time: "18:30",
+            savedHotel: beijingSavedHotel,
+            fixedItems: fixedItems,
+            arrivalNumber: "CA981",
+            language: .chinese
+        )
+        let gzPass = try #require(gzPasses.first { $0.kind == .transitPass })
+        #expect(gzPass.chipTitle == "G1305")
+        #expect(gzPass.publicShowCard?.publicTransitCode == "G1305")
+
+        // 7. Multi-leg transport: stop with its own distinct code D2808 keeps D2808 and is NEVER hijacked by CA981/G1.
+        let d2808Passes = LioTripStopPassResolver.passes(
+            stopID: "stop-d2808",
+            kind: .transport,
+            nameZH: "D2808 桂林北站",
+            nameEN: "D2808 Guilin North",
+            addressZH: nil,
+            time: "11:00",
+            savedHotel: beijingSavedHotel,
+            fixedItems: fixedItems,
+            arrivalNumber: "CA981",
+            language: .chinese
+        )
+        let d2808Pass = try #require(d2808Passes.first { $0.kind == .transitPass })
+        #expect(d2808Pass.chipTitle == "D2808")
+        #expect(d2808Pass.publicShowCard?.publicTransitCode == "D2808")
+
+        // 8. Multi-leg transport: unmatched generic transfer with >1 transport items MUST NOT hijack CA981!
+        let shuttlePasses = LioTripStopPassResolver.passes(
+            stopID: "stop-shuttle",
+            kind: .transport,
+            nameZH: "市内接驳大巴",
+            nameEN: "City Shuttle Bus",
+            addressZH: nil,
+            time: "13:00",
+            savedHotel: beijingSavedHotel,
+            fixedItems: fixedItems,
+            arrivalNumber: "CA981",
+            language: .chinese
+        )
+        let shuttlePass = try #require(shuttlePasses.first { $0.kind == .transitPass })
+        #expect(shuttlePass.chipTitle == LioTripPlanEPassCopy.transitPassChip(.chinese))
+        #expect(shuttlePass.publicShowCard?.publicTransitCode == nil)
+        #expect(!shuttlePass.personalLines.contains { $0.contains("CA981") || $0.contains("G1") })
+
+        // 9. Single transport fixed item fallback works when stop has no code of its own.
+        let singleTransportOnly: [LioTripsFixedItemStatus] = [
+            .init(id: "t-only", description: "G1 北京南站 -> 上海虹桥", kind: "transport", bookingStatus: .booked),
+        ]
+        let singleFallback = LioTripStopPassResolver.passes(
+            stopID: "stop-single-train",
+            kind: .transport,
+            nameZH: "高铁出发",
+            nameEN: "Train departure",
+            addressZH: nil,
+            time: "08:30",
+            savedHotel: nil,
+            fixedItems: singleTransportOnly,
+            arrivalNumber: nil,
+            language: .chinese
+        )
+        let singlePass = try #require(singleFallback.first { $0.kind == .transitPass })
+        #expect(singlePass.chipTitle == "G1")
+    }
+
     // MARK: - 4. In-Place Stop Passes & Card Information Density Cap (2-Second Scan)
 
     @Test func stopCardDensityPolicyCapsFieldsLinesPassChipsLaterStopsAndFirstScreenModules() {
@@ -280,7 +595,7 @@ struct LioTripPlanEWS4Tests {
                 language: lang
             )
             #expect(passes.count <= LioTripCardDensityPolicy.maxVisiblePassChipsPerCard)
-            let card = LioTripStopCardPresentation(
+            let card = LioTripStopCardPresentation.bounded(
                 id: "crowded-1",
                 time: "09:00",
                 title: "故宫酒店",
@@ -292,6 +607,43 @@ struct LioTripPlanEWS4Tests {
             #expect(card.estimatedTextLines <= 4)
             #expect(card.visiblePasses.count <= 2)
         }
+
+        // P2-1 non-tautological negative proofs: `passesAudit` MUST return false on density violations!
+        let dummyPass = LioTripStopPass(
+            id: "p1", kind: .taxiShowCard, chipTitle: "Driver", symbol: "car",
+            title: "Place", subtitle: nil, personalLines: [], publicShowCard: nil
+        )
+        let tooManyPasses = LioTripStopCardPresentation(
+            id: "bad-passes",
+            time: "09:00",
+            title: "故宫",
+            subtitle: "东城区",
+            passes: [dummyPass, dummyPass, dummyPass]
+        )
+        #expect(!LioTripCardDensityPolicy.passesAudit(tooManyPasses))
+
+        let tooManyFields = LioTripStopCardPresentation(
+            id: "bad-fields",
+            time: "09:00",
+            title: "故宫",
+            subtitle: "东城区",
+            passes: [dummyPass],
+            extraFieldCount: 1
+        )
+        #expect(tooManyFields.fieldCount == 5)
+        #expect(!LioTripCardDensityPolicy.passesAudit(tooManyFields))
+
+        let tooManyLines = LioTripStopCardPresentation(
+            id: "bad-lines",
+            time: "09:00",
+            title: String(repeating: "A", count: 80),
+            subtitle: String(repeating: "B", count: 80),
+            passes: [],
+            titleLineLimit: 3,
+            detailLineLimit: 2
+        )
+        #expect(tooManyLines.estimatedTextLines == 6)
+        #expect(!LioTripCardDensityPolicy.passesAudit(tooManyLines))
 
         // First-screen module count ceilings (Round 2 §3.1) and later-today cap (<= 3).
         #expect(LioTripCardDensityPolicy.maxFirstScreenModules(for: .beforeTrip(daysToGo: nil), hasTrip: false) == 2)
@@ -445,10 +797,68 @@ struct LioTripPlanEWS4Tests {
         }
         #expect(server.sent.count == countBefore)
 
-        // Step 8: Switching account clears archived ended journey IDs and pending ends.
+        // Step 8: P2-2 accessRefused hides archived ended journeys via `visibleArchivedEndedJourneyIDs`.
+        #expect(store.visibleArchivedEndedJourneyIDs == [j1])
+        server.script = [.status(403, #"{"failure":"denied"}"#)]
+        #expect(await store.refresh(owner: owner) == false)
+        #expect(store.accessRefused)
+        #expect(store.visibleArchivedEndedJourneyIDs.isEmpty)
+        server.script = [.json(j2ActiveJSON)]
+        #expect(await store.refresh(owner: owner))
+        #expect(!store.accessRefused)
+        #expect(store.visibleArchivedEndedJourneyIDs == [j1])
+
+        // Step 9: Switching account clears archived ended journey IDs and pending ends.
         server.script = [.json(j2ActiveJSON)]
         _ = await store.refresh(owner: UUID())
         #expect(store.archivedEndedJourneyIDs.isEmpty)
+        #expect(store.visibleArchivedEndedJourneyIDs.isEmpty)
+        #expect(store.pendingEnds.isEmpty)
+    }
+
+    @Test func p23EndReturnsAccountChangedWhenAccountSwitchesDuringSettleRead() async {
+        let jA = "j-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        let jB = "j-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        let ownerA = UUID()
+        let ownerB = UUID()
+        let server = LioJourneyStoreTests.Server()
+        let client = LioJourneyClient(baseURL: Self.origin, isCurrent: { true }, bearer: { "tok" }) {
+            try await server.exchange($0)
+        }
+        let store = LioJourneyStore(client: client, pause: { _ in })
+
+        let jAActiveJSON = Self.simpleJourneyJSON(journeyID: jA, state: "active")
+        let jBActiveJSON = Self.simpleJourneyJSON(journeyID: jB, state: "active")
+        let savedEndJSON = #"{"action_id":"app-end-a","state":"saved","reason":null,"trip":null,"needs_version":null,"diff":[],"summary":""}"#
+
+        // 1. Load Account A's active journey.
+        server.script = [.json(jAActiveJSON)]
+        #expect(await store.refresh(owner: ownerA))
+        #expect(store.snapshot?.journey?.journeyID == jA)
+
+        // 2. Account A calls `end()`. `POST /v1/journey/end` returns `.saved`, then during `settle()`'s
+        //    follow-up `GET /v1/journey`, Account B signs in via `store.refresh(owner: ownerB)`.
+        server.script = [.json(savedEndJSON), .json(jAActiveJSON)]
+        var readCountAfterEnd = 0
+        let interceptingClient = LioJourneyClient(baseURL: Self.origin, isCurrent: { true }, bearer: { "tok" }) { req in
+            let response = try await server.exchange(req)
+            if req.httpMethod == "GET", req.url?.path == "/v1/journey" {
+                readCountAfterEnd += 1
+                if readCountAfterEnd == 1 {
+                    // Account B takes over while Account A's settle read is in flight.
+                    server.script.insert(.json(jBActiveJSON), at: 0)
+                    _ = await store.refresh(owner: ownerB)
+                }
+            }
+            return response
+        }
+        store.rebind(client: interceptingClient)
+
+        let outcome = await store.end(actionID: "app-end-a")
+        #expect(outcome == .failed(.accountChanged))
+        #expect(store.snapshot?.journey?.journeyID == jB)
+        #expect(store.archivedEndedJourneyIDs.isEmpty)
+        #expect(store.visibleArchivedEndedJourneyIDs.isEmpty)
         #expect(store.pendingEnds.isEmpty)
     }
 

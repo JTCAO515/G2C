@@ -14,7 +14,7 @@ struct LioTripNextStopCard: View {
 
     var body: some View {
         let route = LioTripNextStopRoute(next: next, list: list, day: day)
-        let driver = showCards ? route.stop.flatMap { LioPlaceActions(stop: $0, available: { _ in false }).driver } : nil
+        let driver = showCards ? route.stop.flatMap { LioTripPublicShowCardSanitizer.makeNextStopDriverContent(stop: $0) } : nil
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             Text(LioTripNowCopy.kicker(time: next.time,
                                       departureIn: route.departureIn(time: next.time, now: now, timeZone: timeZone),
@@ -52,6 +52,8 @@ struct LioTripNextStopCard: View {
             if let driver {
                 LioShowCardSheet(language: language, content: driver, title: LioTripNowCopy.driver(language),
                                  identifierPrefix: "lio.trip-home.now.next-driver-card")
+            } else {
+                LioTripSafeShowCardFallbackSheet(language: language)
             }
         }
     }
