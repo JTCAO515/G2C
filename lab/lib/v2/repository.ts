@@ -146,7 +146,9 @@ async function readDbCalibrationLabels(judgeId: string = DEFAULT_JUDGE_ID): Prom
     jt_pass: Boolean(r.jt_pass),
     judge_pass: Boolean(r.judge_pass),
     expected_note: String(r.expected_note ?? ''),
-    sample_origin: r.sample_origin as 'jt_signed' | 'synthetic_demo',
+    sample_origin: (r.sample_origin === 'jt_signed' || r.sample_origin === 'synthetic_demo'
+      ? r.sample_origin
+      : 'unspecified') as V2CalibrationLabel['sample_origin'],
     source_ref: r.source_ref ? String(r.source_ref) : null,
     created_at: r.created_at ? String(r.created_at) : undefined,
     updated_at: r.updated_at ? String(r.updated_at) : undefined,
@@ -487,7 +489,9 @@ async function persistCalibrationSnapshotTx(
     jt_pass: Boolean(r.jt_pass),
     judge_pass: Boolean(r.judge_pass),
     expected_note: String(r.expected_note ?? ''),
-    sample_origin: r.sample_origin as 'jt_signed' | 'synthetic_demo',
+    sample_origin: (r.sample_origin === 'jt_signed' || r.sample_origin === 'synthetic_demo'
+      ? r.sample_origin
+      : 'unspecified') as V2CalibrationLabel['sample_origin'],
     source_ref: r.source_ref ? String(r.source_ref) : null,
   }));
   const meta = computeCalibrationMetrics(labels, { judgeId });

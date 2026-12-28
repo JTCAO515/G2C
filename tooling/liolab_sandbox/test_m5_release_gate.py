@@ -109,9 +109,9 @@ class M5ReleaseGateTests(unittest.TestCase):
         self.assertTrue(sh["global_5_dataset_isolation"]["passed"])
         self.assertEqual(
             sh["global_5_dataset_isolation"]["counts"],
-            {"dev": 13, "val": 6, "sealed_holdout": 6, "op_bench": 14, "safety_redline": 16},
+            {"dev": 19, "val": 8, "sealed_holdout": 16, "op_bench": 14, "safety_redline": 16},
         )
-        self.assertEqual(sh["global_5_dataset_isolation"]["global_unique_case_ids"], 55)
+        self.assertEqual(sh["global_5_dataset_isolation"]["global_unique_case_ids"], 73)
         evo_hold = sh["candidates"]["evo-grounded-concise"]["sealed_holdout"]
         self.assertTrue(evo_hold["gate_passed"])
         self.assertEqual(evo_hold["redline_veto_count"], 0)

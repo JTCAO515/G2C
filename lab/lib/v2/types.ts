@@ -101,6 +101,7 @@ export interface V2CalibrationMeta {
   sample_size: number;
   signed_sample_size?: number;
   demo_sample_size?: number;
+  unspecified_sample_size?: number;
   target_golden_set: number;
   thresholds?: { min_samples: number; min_tpr: number; min_tnr: number };
   tp?: number;
@@ -122,7 +123,7 @@ export interface V2CalibrationLabel {
   jt_pass: boolean;
   judge_pass: boolean;
   expected_note: string;
-  sample_origin: 'jt_signed' | 'synthetic_demo';
+  sample_origin: 'jt_signed' | 'synthetic_demo' | 'unspecified';
   source_ref?: string | null;
   created_at?: string;
   updated_at?: string;

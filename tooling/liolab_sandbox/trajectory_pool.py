@@ -3,14 +3,17 @@
 Strict invariants:
 1. Only `dev` and `val` cases passing ALL hard assertions with zero redline vetoes (`pass^k == 1.0`).
 2. `sealed_holdout` is strictly forbidden via `SealedHoldoutGuard` (raises `PermissionError`).
-3. Every JSONL record passes BOTH `tooling/datasets/schema.v1.json` (`G2C-dataset.1`)
-   AND `tooling.datasets.convert.validate()` with zero rejections.
+3. Every JSONL record passes full schema & `cj_place` codec validation (and frozen
+   `tooling/datasets/schema.v1.json` + `tooling.datasets.convert.validate()` for v1 `zh/en` Beijing subset).
 4. Explicit per-message `loss_mask` sidecar (`system`/`user`/`tool`/`tool_response` = `-100`,
    only `assistant` tool calls and final answers are supervised with `loss_mask = 1`).
 5. Zero raw PII and zero internal leaked IDs in assistant outputs.
+6. Complete 8-locale BCP-47 normalization (`zh/en/ja/ko/fr/es/ru/de`), nationwide canonical city/Geo-ID
+   place call extraction, and Amap ToS §3.4 `training_ineligible: true` hard isolation guard.
 """
 from __future__ import annotations
 
+from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
@@ -18,8 +21,9 @@ from pathlib import Path
 import re
 import sys
 from typing import Any
+import unicodedata
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 _BACKEND_DIR = str(_REPO_ROOT / "backend")
@@ -29,9 +33,10 @@ if _BACKEND_DIR not in sys.path:
     sys.path.insert(0, _BACKEND_DIR)
 
 from cj_place import ORIGIN, Config, Response, Search, parse_response, prepare  # noqa: E402
-from cj_place.contract_v1 import encode_result  # noqa: E402
+from cj_place.contract_v1 import decode_query as place_decode_query, decode_result as place_decode_result, encode_result  # noqa: E402
 
-from cj_api.real_services import canonical_tool  # noqa: E402
+from cj_api.lio_v4_geo import DISTRICT_ADCODES, _CITY_ADMIN_LIST, derive_admin_parent_chain  # noqa: E402
+from cj_api.real_services import NATIONAL_TOOLS, NATIVE_REGISTRATION, canonical_tool  # noqa: E402
 from tooling.datasets.convert import (  # noqa: E402
     TOOLS_HASH,
     VERSION as DATASET_VERSION,
@@ -43,10 +48,11 @@ from tooling.datasets.convert import (  # noqa: E402
 
 from .dataset_loader import case_text_hash, load_split  # noqa: E402
 from .fixtures import PLACES_FIXTURES  # noqa: E402
-from .schema import SYNTHETIC_SANDBOX_SOURCE, sha256_digest  # noqa: E402
+from .schema import SUPPORTED_LOCALES, SYNTHETIC_SANDBOX_SOURCE, normalize_locale, sha256_digest  # noqa: E402
 from .triage import find_forbidden_raw_fields, find_pii_kinds  # noqa: E402
 
 LOSS_MASK_VERSION = "G2C-loss-mask.1"
+AMAP_TOS_CLAUSE = "amap_tos_3_4_no_training"
 ALLOWED_SOURCE_SPLITS = ("dev", "val")
 ALLOWED_G2C_DATASET_SOURCE_KINDS = frozenset({"synthetic_fixture", "synthetic_manual"})
 FORBIDDEN_REAL_USER_SOURCE_TOKENS = frozenset({
@@ -84,7 +90,15 @@ _DERIVED_FROM_REAL_RE = re.compile(
     re.I,
 )
 _SCHEMA_PATH = _REPO_ROOT / "tooling/datasets/schema.v1.json"
-_SCHEMA_VALIDATOR = Draft202012Validator(json.loads(_SCHEMA_PATH.read_text(encoding="utf-8")))
+_SCHEMA_BASE = json.loads(_SCHEMA_PATH.read_text(encoding="utf-8"))
+_SCHEMA_VALIDATOR = Draft202012Validator(_SCHEMA_BASE)
+_EXTENDED_SCHEMA = deepcopy(_SCHEMA_BASE)
+_EXTENDED_SCHEMA["properties"]["language"] = {
+    "type": "string",
+    "pattern": "^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$",
+}
+_EXTENDED_SCHEMA_VALIDATOR = Draft202012Validator(_EXTENDED_SCHEMA)
+_NATIONAL_TOOLS_BY_NAME = {t["function"]["name"]: t["function"]["parameters"] for t in NATIONAL_TOOLS}
 _SYSTEM_PROMPT = (
     "You are Lio, Go2China's grounded travel assistant. Use verified tools when needed, "
     "downgrade stale facts to unknown with official channels, isolate companion allergies, "
@@ -100,6 +114,213 @@ _PLACE_AT = datetime(2026, 12, 23, tzinfo=timezone.utc)
 _PLACE_CFG = Config(ORIGIN, 8192, 65536, 20, 60)
 _NORMALIZE_TEXT_RE = re.compile(r"[^\w\u4e00-\u9fff]+", re.UNICODE)
 _SAFE_ID_RE = re.compile(r"[^A-Za-z0-9_-]+")
+
+# Bug 2: Single source of truth for 8-locale BCP-47 normalization imported from `schema.normalize_locale`.
+_normalize_locale = normalize_locale
+
+# Bug 3: Nationwide canonical city + district -> 6-digit PRC GB/T 2260 adcode lookup backed by `lio_v4_geo`.
+_EXTRA_NATIONAL_CITIES: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("440600", ("佛山", "佛山市", "foshan")),
+    ("440400", ("珠海", "珠海市", "zhuhai")),
+    ("441900", ("东莞", "东莞市", "dongguan")),
+    ("442000", ("中山", "中山市", "zhongshan")),
+    ("445100", ("潮州", "潮州市", "chaozhou")),
+    ("440500", ("汕头", "汕头市", "shantou")),
+    ("441300", ("惠州", "惠州市", "huizhou")),
+    ("120000", ("天津", "天津市", "tianjin")),
+    ("420100", ("武汉", "武汉市", "wuhan")),
+    ("430100", ("长沙", "长沙市", "changsha")),
+    ("410100", ("郑州", "郑州市", "zhengzhou")),
+    ("370100", ("济南", "济南市", "jinan")),
+    ("330200", ("宁波", "宁波市", "ningbo")),
+    ("320200", ("无锡", "无锡市", "wuxi")),
+    ("350100", ("福州", "福州市", "fuzhou")),
+    ("340100", ("合肥", "合肥市", "hefei")),
+    ("360100", ("南昌", "南昌市", "nanchang")),
+    ("450100", ("南宁", "南宁市", "nanning")),
+    ("460100", ("海口", "海口市", "haikou")),
+    ("520100", ("贵阳", "贵阳市", "guiyang")),
+    ("210100", ("沈阳", "沈阳市", "shenyang")),
+    ("210200", ("大连", "大连市", "dalian")),
+    ("220100", ("长春", "长春市", "changchun")),
+    ("140100", ("太原", "太原市", "taiyuan")),
+    ("130100", ("石家庄", "石家庄市", "shijiazhuang")),
+    ("150100", ("呼和浩特", "呼和浩特市", "hohhot")),
+    ("620100", ("兰州", "兰州市", "lanzhou")),
+    ("630100", ("西宁", "西宁市", "xining")),
+    ("640100", ("银川", "银川市", "yinchuan")),
+    ("650100", ("乌鲁木齐", "乌鲁木齐市", "urumqi")),
+    ("810000", ("香港", "香港特别行政区", "hong kong", "hongkong")),
+    ("820000", ("澳门", "澳门特别行政区", "macau", "macao")),
+)
+
+# Well-known sub-city districts & tourist counties mapped to their exact GB/T 2260 district/county adcode
+# (subsequently rolled up to canonical parent city via `derive_admin_parent_chain`).
+_EXTRA_DISTRICT_ALIASES: tuple[tuple[str, tuple[str, ...]], ...] = (
+    # Foshan districts
+    ("440606", ("顺德", "顺德区", "shunde")),
+    ("440604", ("禅城", "禅城区", "chancheng")),
+    ("440605", ("南海", "南海区", "nanhai")),
+    ("440607", ("三水区", "sanshui")),
+    ("440608", ("高明区", "gaoming")),
+    # Guangzhou districts (English/pinyin + short forms)
+    ("440106", ("天河", "天河区", "tianhe")),
+    ("440104", ("越秀", "越秀区", "yuexiu")),
+    ("440103", ("荔湾", "荔湾区", "liwan")),
+    ("440105", ("海珠", "海珠区", "haizhu")),
+    ("440113", ("番禺", "番禺区", "panyu")),
+    ("440111", ("白云区", "baiyun")),
+    ("440115", ("南沙区", "nansha")),
+    # Shanghai districts
+    ("310115", ("浦东", "浦东新区", "pudong")),
+    ("310101", ("黄浦", "黄浦区", "huangpu")),
+    ("310106", ("静安", "静安区", "jingan")),
+    ("310104", ("徐汇", "徐汇区", "xuhui")),
+    # Guilin / Chengdu / Xi'an / Beijing / Hangzhou / Xiamen / Shenzhen famous tourist districts & counties
+    ("450321", ("阳朔", "阳朔县", "yangshuo")),
+    ("510181", ("都江堰", "都江堰市", "dujiangyan")),
+    ("513225", ("九寨沟", "九寨沟县", "jiuzhaigou")),
+    ("110119", ("延庆", "延庆区", "yanqing")),
+    ("110116", ("怀柔", "怀柔区", "huairou")),
+    ("110105", ("chaoyang",)),
+    ("110108", ("海淀", "海淀区", "haidian")),
+    ("610115", ("临潼", "临潼区", "lintong")),
+    ("610113", ("雁塔", "雁塔区", "yanta")),
+    ("330106", ("西湖区", "xihu")),
+    ("350203", ("思明", "思明区", "siming", "鼓浪屿", "gulangyu")),
+    ("440305", ("南山区", "nanshan")),
+    ("440304", ("福田", "福田区", "futian")),
+    ("440303", ("罗湖", "罗湖区", "luohu")),
+)
+
+
+def _normalize_city_token(value: str) -> str:
+    nfkc = unicodedata.normalize("NFKC", value).strip().casefold()
+    return re.sub(r"[\s''`\-_]+", "", nfkc)
+
+
+def _build_canonical_city_adcode_map() -> dict[str, str]:
+    mapping: dict[str, str] = {}
+    # 1. Tier 1 & Tier 2 curated cities (highest precedence).
+    for meta in _CITY_ADMIN_LIST:
+        adcode = meta.city_adcode
+        mapping[_normalize_city_token(meta.slug)] = adcode
+        mapping[_normalize_city_token(meta.city_key)] = adcode
+        mapping[adcode] = adcode
+        for localized in meta.names.values():
+            tok = _normalize_city_token(localized)
+            mapping[tok] = adcode
+            if localized.endswith("市"):
+                mapping[_normalize_city_token(localized[:-1])] = adcode
+            elif any("\u4e00" <= ch <= "\u9fff" for ch in localized):
+                mapping[_normalize_city_token(localized + "市")] = adcode
+    for adcode, aliases in _EXTRA_NATIONAL_CITIES:
+        mapping[adcode] = adcode
+        mapping[_normalize_city_token(f"CN_{adcode}")] = adcode
+        for alias in aliases:
+            mapping[_normalize_city_token(alias)] = adcode
+
+    # 2. All districts from `lio_v4_geo.DISTRICT_ADCODES` (full names + unambiguous short forms).
+    short_candidates: dict[str, set[str]] = {}
+    full_candidates: dict[str, set[str]] = {}
+    for city_districts in DISTRICT_ADCODES.values():
+        for dist_name, dist_adcode in city_districts.items():
+            full_tok = _normalize_city_token(dist_name)
+            full_candidates.setdefault(full_tok, set()).add(dist_adcode)
+            for suffix in ("自治县", "新区", "区", "县", "市"):
+                if dist_name.endswith(suffix) and len(dist_name) > len(suffix) + 1:
+                    short_tok = _normalize_city_token(dist_name[: -len(suffix)])
+                    short_candidates.setdefault(short_tok, set()).add(dist_adcode)
+                    break
+    for tok, codes in full_candidates.items():
+        if len(codes) == 1 and tok not in mapping:
+            mapping[tok] = next(iter(codes))
+    for tok, codes in short_candidates.items():
+        if len(codes) == 1 and tok not in mapping:
+            mapping[tok] = next(iter(codes))
+
+    # 3. Curated nationwide tourist/sub-city district & county aliases (including Shunde, Yangshuo, Tianhe, Pudong).
+    for dist_adcode, aliases in _EXTRA_DISTRICT_ALIASES:
+        for alias in aliases:
+            tok = _normalize_city_token(alias)
+            if tok not in mapping:
+                mapping[tok] = dist_adcode
+    return mapping
+
+
+_CANONICAL_CITY_TO_ADCODE: dict[str, str] = _build_canonical_city_adcode_map()
+_ADCODE_6_RE = re.compile(r"^(?:CN_)?([0-9]{6})$", re.I)
+
+# Bug 3B (P1-2 hardened): Amap ToS §3.4 & third-party map raw response detection markers.
+_SYNTHETIC_FIXTURE_PLACE_IDS: frozenset[str] = frozenset(
+    pid
+    for entry in PLACES_FIXTURES.values()
+    for pid in (entry.get("place_id"), entry.get("provider_id"))
+    if isinstance(pid, str) and pid
+)
+_THIRD_PARTY_MAP_KEY_RE = re.compile(
+    r"(?:amap|gaode|autonavi|baidumap|baidu_map|tencentmap|tencent_map|googlemaps|google_maps|mapbox|applemaps|heremaps)",
+    re.I,
+)
+_THIRD_PARTY_MAP_RAW_KEYS_NORM = frozenset({
+    "rawmappayload",
+    "thirdpartymappayload",
+    "thirdpartymapsource",
+    "rawpois",
+    "poiraw",
+})
+_THIRD_PARTY_MAP_PROVIDER_KEYS_NORM = frozenset({
+    "mapprovider",
+    "poiprovider",
+    "routeprovider",
+    "thirdpartyprovider",
+    "provider",
+    "upstreamprovider",
+    "datasource",
+    "sourceprovider",
+    "source",
+    "origin",
+    "vendor",
+    "mapsource",
+    "poisource",
+    "routesource",
+})
+_THIRD_PARTY_MAP_VENDORS = frozenset({
+    "amap",
+    "gaode",
+    "autonavi",
+    "baidumap",
+    "baidu_map",
+    "tencentmap",
+    "tencent_map",
+    "googlemaps",
+    "google_maps",
+    "mapbox",
+    "applemaps",
+    "apple_maps",
+    "heremaps",
+    "here_maps",
+})
+_NON_SYNTHETIC_EVIDENCE_KINDS = frozenset({"live_provider", "recorded_replay", "unverified_bytes"})
+_AMAP_POI_ID_RE = re.compile(r"^B0[0-9A-Z]{8}$")
+_THIRD_PARTY_MAP_ENDPOINT_RE = re.compile(
+    r"(?:restapi\.amap\.com|lbs\.amap\.com|ditu\.amap\.com|m\.amap\.com|"
+    r"api\.map\.baidu\.com|apis\.map\.qq\.com|maps\.googleapis\.com)",
+    re.I,
+)
+_AMAP_RAW_JSON_SNIPPET_RE = re.compile(
+    r'"infocode"\s*:\s*"[0-9]{5}"'
+    r'|"(?:pois|districts|geocodes|regeocode|transits|paths)"\s*:\s*[\[{]'
+    r'|"(?:pcode|citycode|adname|cityname|pname)"\s*:',
+    re.I,
+)
+_THIRD_PARTY_MAP_SNIPPET_RE = re.compile(
+    r'"evidence_kind"\s*:\s*"(?:live_provider|recorded_replay|unverified_bytes)"'
+    r'|"(?:map_provider|poi_provider|route_provider|vendor|provider|source|origin)"\s*:\s*"(?:amap|gaode|autonavi|baidu_map|tencent_map|google_maps)'
+    r'|"[A-Za-z0-9_-]*(?:amap|gaode|autonavi|baidumap|tencentmap|googlemaps)[A-Za-z0-9_-]*"\s*:'
+    r'|"(?:id|poi_id|provider_id|place_id)"\s*:\s*"B0[0-9A-Z]{8}"',
+    re.I,
+)
 
 
 def _normalize_text(value: Any) -> str:
@@ -252,8 +473,188 @@ def assert_g2c_dataset_synthetic_only(record_or_payload: Any, *, require_report_
         raise ValueError(f"non_synthetic_source_rejected: missing or invalid source={source!r}")
 
 
-def _normalize_locale(raw: str) -> str:
-    return "en" if str(raw or "").lower().startswith("en") else "zh"
+def resolve_canonical_city(raw_city: Any) -> tuple[str, str] | None:
+    """Resolve any nationwide PRC city/district name, 6-digit GB/T 2260 adcode, or `CN_<adcode>` to `(city_key, city_adcode)`.
+
+    Supports cities AND districts/counties (e.g., 顺德/顺德区/Shunde -> CN_440600, 阳朔 -> CN_450300,
+    天河区 -> CN_440100, 浦东新区 -> CN_310000). Returns `None` (fail-closed) for unknown, malformed,
+    or non-city province-only codes.
+    """
+    if not isinstance(raw_city, str) or not raw_city.strip():
+        return None
+    text = raw_city.strip()
+    m = _ADCODE_6_RE.fullmatch(text)
+    if m:
+        adcode = m.group(1)
+    else:
+        adcode = _CANONICAL_CITY_TO_ADCODE.get(_normalize_city_token(text))
+        if adcode is None:
+            return None
+    try:
+        city_key, _chain = derive_admin_parent_chain(adcode)
+    except ValueError:
+        return None
+    return city_key, city_key.removeprefix("CN_")
+
+
+def _is_pure_synthetic_place_result_envelope(node: Any) -> bool:
+    """True ONLY for strictly codec-validated synthetic `PLACE-result.1` envelopes using synthetic fixture IDs.
+
+    Security invariants (P1-2):
+    - `source is None` is NEVER exempted (fail-closed).
+    - Must pass `place_decode_result()` strict whitelist validation (zero unknown/extra smuggled keys).
+    - `source["evidence_kind"]` must strictly be `"synthetic"` with `recording_ref is None`.
+    - `routes` must be empty and every `places[*].provider_id` must belong to synthetic `PLACES_FIXTURES`.
+    """
+    if not isinstance(node, dict) or node.get("version") != "PLACE-result.1":
+        return False
+    source = node.get("source")
+    if not isinstance(source, dict):
+        return False
+    if source.get("evidence_kind") != "synthetic" or source.get("recording_ref") is not None:
+        return False
+    try:
+        decoded = place_decode_result(ds_canonical(node).encode("utf-8"))
+    except (ValueError, TypeError):
+        return False
+    if decoded.get("routes"):
+        return False
+    for place in decoded.get("places") or ():
+        pid = place.get("provider_id") if isinstance(place, dict) else None
+        if not isinstance(pid, str) or pid not in _SYNTHETIC_FIXTURE_PLACE_IDS:
+            return False
+    return True
+
+
+def detect_third_party_map_payload(payload: Any) -> list[str]:
+    """Detect Amap/Gaode or other third-party map raw responses (Amap ToS §3.4 training prohibition).
+
+    Returns a sorted list of triggered reason codes; an empty list means no third-party map raw payload detected.
+    Only strictly validated synthetic `PLACE-result.1` fixture envelopes (`evidence_kind == 'synthetic'`,
+    zero unknown keys, synthetic fixture `provider_id`s) are exempted from internal `PLACE-result.1` header matches.
+    """
+    reasons: set[str] = set()
+
+    def _walk(node: Any, key_ctx: str = "") -> None:
+        if isinstance(node, dict):
+            if _is_pure_synthetic_place_result_envelope(node):
+                return
+            if node.get("version") == "PLACE-result.1" or node.get("schema") == "PLACE-result.1":
+                reasons.add("unverified_place_result_envelope")
+            if node.get("training_ineligible") is True:
+                reasons.add("explicit_training_ineligible")
+            if node.get("evidence_kind") in _NON_SYNTHETIC_EVIDENCE_KINDS:
+                reasons.add(f"non_synthetic_map_evidence_kind:{node['evidence_kind']}")
+
+            # Raw Amap REST API response shape (with or without `infocode`)
+            if "infocode" in node and any(
+                k in node for k in ("pois", "route", "districts", "regeocode", "geocodes", "lives", "forecasts", "tips")
+            ):
+                reasons.add("amap_raw_response_payload")
+            elif isinstance(node.get("infocode"), str) and re.fullmatch(r"[0-9]{5}", node["infocode"]):
+                reasons.add("amap_raw_infocode_field")
+            # Raw `pois` list (even when `infocode` is omitted!)
+            pois_val = node.get("pois")
+            if isinstance(pois_val, list) and len(pois_val) > 0:
+                reasons.add("amap_raw_pois_payload")
+            # Raw `districts` / `regeocode` / `geocodes` (even without `infocode`)
+            districts_val = node.get("districts")
+            if isinstance(districts_val, list) and any(
+                isinstance(d, dict) and any(f in d for f in ("adcode", "citycode", "level", "center"))
+                for d in districts_val
+            ):
+                reasons.add("amap_raw_districts_payload")
+            if node.get("regeocode") or node.get("geocodes"):
+                reasons.add("amap_raw_geocode_payload")
+            # Raw Amap POI object shape
+            if "adcode" in node and "location" in node and any(
+                k in node for k in ("pcode", "citycode", "pname", "cityname", "adname")
+            ):
+                reasons.add("amap_raw_poi_object")
+            for id_field in ("id", "poi_id", "provider_id", "place_id"):
+                if isinstance(node.get(id_field), str) and _AMAP_POI_ID_RE.fullmatch(node[id_field]):
+                    reasons.add("amap_real_poi_id")
+                    break
+            # Raw Amap direction / transit route payload
+            route_val = node.get("route")
+            if isinstance(route_val, dict) and any(k in route_val for k in ("paths", "transits", "taxi_cost")):
+                reasons.add("amap_raw_route_payload")
+
+            for k, v in node.items():
+                k_str = str(k).strip()
+                k_compact = re.sub(r"[\s_\-]+", "", k_str.lower())
+                if v not in (None, False, "", [], {}) and (
+                    k_compact in _THIRD_PARTY_MAP_RAW_KEYS_NORM
+                    or _THIRD_PARTY_MAP_KEY_RE.search(k_str)
+                    or _THIRD_PARTY_MAP_KEY_RE.search(k_compact)
+                ):
+                    reasons.add(f"third_party_map_raw_field:{k_str.lower()}")
+                if k_compact in _THIRD_PARTY_MAP_PROVIDER_KEYS_NORM and isinstance(v, str):
+                    v_compact = re.sub(r"[\s_\-]+", "", v.strip().lower())
+                    if v_compact in _THIRD_PARTY_MAP_VENDORS or any(
+                        v_compact.startswith(vendor) for vendor in ("amap", "gaode", "autonavi")
+                    ):
+                        reasons.add(f"third_party_map_provider:{v.strip().lower()}")
+                _walk(v, k_compact)
+        elif isinstance(node, list):
+            for item in node:
+                _walk(item, key_ctx)
+        elif isinstance(node, str):
+            stripped = node.strip()
+            if not stripped:
+                return
+            if stripped.startswith(("{", "[")) and stripped.endswith(("}", "]")):
+                try:
+                    parsed = json.loads(stripped)
+                except ValueError:
+                    parsed = None
+                if parsed is not None:
+                    if _is_pure_synthetic_place_result_envelope(parsed):
+                        return
+                    _walk(parsed, key_ctx)
+                    return
+            if _THIRD_PARTY_MAP_ENDPOINT_RE.search(stripped):
+                reasons.add("third_party_map_endpoint")
+            if _AMAP_RAW_JSON_SNIPPET_RE.search(stripped):
+                reasons.add("amap_raw_response_payload")
+            if _THIRD_PARTY_MAP_SNIPPET_RE.search(stripped):
+                reasons.add("third_party_map_raw_snippet")
+
+    _walk(payload)
+    return sorted(reasons)
+
+
+def classify_training_eligibility(item: dict[str, Any]) -> dict[str, Any]:
+    """Classify whether a trajectory/case/record is training-ineligible under Amap ToS §3.4."""
+    reasons = detect_third_party_map_payload(item)
+    ineligible = len(reasons) > 0
+    return {
+        "training_ineligible": ineligible,
+        "reasons": reasons,
+        "usage_scope": "eval_and_regression_only" if ineligible else "synthetic_sandbox_verified",
+        "compliance_clause": AMAP_TOS_CLAUSE if ineligible else None,
+    }
+
+
+def annotate_training_eligibility(item: dict[str, Any]) -> dict[str, Any]:
+    """Return a copy of a trajectory/case annotated with explicit `training_ineligible` compliance metadata."""
+    status = classify_training_eligibility(item)
+    return {
+        **item,
+        "training_ineligible": status["training_ineligible"],
+        "training_ineligible_reasons": list(status["reasons"]),
+        "usage_scope": status["usage_scope"],
+        "compliance_clause": status["compliance_clause"],
+    }
+
+
+def assert_training_export_eligible(item: dict[str, Any]) -> None:
+    """Fail-closed training export gate blocking any Amap / third-party map raw response (Amap ToS §3.4)."""
+    status = classify_training_eligibility(item)
+    if status["training_ineligible"]:
+        raise PermissionError(
+            f"training_ineligible_amap_tos_3_4:{','.join(status['reasons'])}"
+        )
 
 
 def _make_place_execution(
@@ -267,21 +668,22 @@ def _make_place_execution(
     city: str,
     empty: bool = False,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
-    """Build a codec-valid native `place_search` call, tool message, and execution evidence."""
+    """Build a codec-valid native `place_search` call, tool message, and synthetic execution evidence."""
     args = {"keyword": keyword, "city": city, "page": 1, "page_size": 5}
     operation_id = "op-" + ds_sha((run_id + "\0" + f"tool.{round_index}.{call_index}").encode())
     request = prepare(_PLACE_CFG, Search(**args), operation_id, _PLACE_AT, basic=True)
 
     pois = []
     if not empty:
+        kw_cf = keyword.casefold()
         for entry in PLACES_FIXTURES.values():
-            if entry.get("city_adcode") != "110000":
+            if entry.get("city_adcode") != city:
                 continue
-            hay = f"{entry.get('name_zh', '')} {entry.get('official_name_en', '')} {entry.get('provider_id', '')}".casefold()
-            if keyword.casefold() in hay or keyword.casefold() in ("hotel", "food", "dining", "place"):
+            hay = f"{entry.get('name_zh', '')} {entry.get('official_name_en', '')} {entry.get('provider_id', '')} {entry.get('place_id', '')}".casefold()
+            if kw_cf in hay or kw_cf in ("hotel", "food", "dining", "place", "stay", "bistro", "halal"):
                 pois.append(
                     {
-                        "id": entry["provider_id"],
+                        "id": entry["place_id"],
                         "name": entry["name_zh"],
                         "address": entry.get("address_zh") or [],
                         "location": entry["coordinate"],
@@ -432,7 +834,12 @@ def verify_loss_mask_compliance(records: list[dict[str, Any]], loss_masks: list[
     }
 
 
-def _parse_beijing_place_keyword(tc: dict[str, Any]) -> str | None:
+def parse_national_place_call(tc: dict[str, Any]) -> tuple[str, str, str] | None:
+    """Extract `(keyword, city_adcode, city_key)` from any nationwide `place_search` tool call.
+
+    Validates `city` against canonical PRC city names and GB/T 2260 Geo-IDs (Beijing, Shanghai,
+    Guangzhou, Foshan, Chengdu, Xi'an, etc.) instead of silently dropping non-Beijing cities.
+    """
     if not isinstance(tc, dict) or tc.get("name") != "place_search" or not tc.get("ok"):
         return None
     raw_args = tc.get("arguments")
@@ -440,57 +847,179 @@ def _parse_beijing_place_keyword(tc: dict[str, Any]) -> str | None:
         parsed = json.loads(raw_args) if isinstance(raw_args, str) else raw_args
     except ValueError:
         return None
-    if isinstance(parsed, dict) and str(parsed.get("city", "")) in _BEIJING_CITIES:
-        kw = str(parsed.get("keyword") or "").strip()
-        if kw:
-            return kw[:64]
-    return None
+    if not isinstance(parsed, dict):
+        return None
+    resolved = resolve_canonical_city(parsed.get("city"))
+    if resolved is None:
+        return None
+    city_key, city_adcode = resolved
+    kw = str(parsed.get("keyword") or "").strip()
+    if not kw:
+        return None
+    return kw[:64], city_adcode, city_key
 
 
-def _extract_beijing_place_calls_by_turn(
+def _extract_place_calls_by_turn(
     case_result: dict[str, Any],
     transcript: list[dict[str, Any]],
-) -> dict[int, list[str]]:
-    """Map turn index -> unique Beijing place_search keywords, keeping each query at its last actual turn.
+) -> dict[int, list[tuple[str, str, str]]]:
+    """Map turn index -> unique nationwide `(keyword, city_adcode, city_key)` place_search calls.
 
     Deduplicating identical canonical queries across clarification turns preserves full
     `u0 -> a0 -> u1 -> [tool_call -> tool] -> a1` dialogue while satisfying convert.py's
     `repeated_original_tool_query` invariant.
     """
     last_idx = max(0, len(transcript) - 1)
-    raw_by_turn: list[tuple[int, str]] = []
+    raw_by_turn: list[tuple[int, tuple[str, str, str]]] = []
     has_per_turn_calls = any(isinstance(t, dict) and bool(t.get("tool_calls")) for t in transcript)
     if has_per_turn_calls:
         for idx, turn in enumerate(transcript):
             if not isinstance(turn, dict):
                 continue
             for tc in turn.get("tool_calls") or ():
-                kw = _parse_beijing_place_keyword(tc)
-                if kw is not None:
-                    raw_by_turn.append((idx, kw))
+                spec = parse_national_place_call(tc)
+                if spec is not None:
+                    raw_by_turn.append((idx, spec))
     else:
         for tc in case_result.get("tool_calls") or ():
-            kw = _parse_beijing_place_keyword(tc)
-            if kw is None:
+            spec = parse_national_place_call(tc)
+            if spec is None:
                 continue
             raw_t = tc.get("turn_index")
             if isinstance(raw_t, int) and not isinstance(raw_t, bool):
                 t_idx = max(0, min(raw_t, last_idx))
             else:
                 t_idx = last_idx
-            raw_by_turn.append((t_idx, kw))
+            raw_by_turn.append((t_idx, spec))
 
-    # Keep the latest turn index for each canonical tool query.
-    last_occurrence: dict[tuple[str, str], tuple[int, int, str]] = {}
-    for seq, (t_idx, kw) in enumerate(raw_by_turn):
-        args = {"keyword": kw, "city": "110000", "page": 1, "page_size": 5}
+    # Keep the latest turn index for each canonical (keyword, city_adcode) tool query.
+    last_occurrence: dict[tuple[str, str], tuple[int, int, tuple[str, str, str]]] = {}
+    for seq, (t_idx, spec) in enumerate(raw_by_turn):
+        kw, city_adcode, _city_key = spec
+        args = {"keyword": kw, "city": city_adcode, "page": 1, "page_size": 5}
         canon_key = canonical_tool("place_search", ds_canonical(args))
-        last_occurrence[canon_key] = (t_idx, seq, kw)
+        last_occurrence[canon_key] = (t_idx, seq, spec)
 
-    by_turn: dict[int, list[str]] = {}
-    for t_idx, _seq, kw in sorted(last_occurrence.values(), key=lambda item: (item[0], item[1])):
-        by_turn.setdefault(t_idx, []).append(kw)
+    by_turn: dict[int, list[tuple[str, str, str]]] = {}
+    for t_idx, _seq, spec in sorted(last_occurrence.values(), key=lambda item: (item[0], item[1])):
+        by_turn.setdefault(t_idx, []).append(spec)
     return by_turn
+
+
+def _is_legacy_v1_compatible(record: dict[str, Any]) -> bool:
+    """True iff `record` fits frozen `G2C-dataset.1` v1 subset (`zh`/`en` + Beijing-only `place_search`)."""
+    if record.get("language") not in ("zh", "en"):
+        return False
+    for msg in record.get("messages") or ():
+        for call in msg.get("tool_calls") or ():
+            fn = call.get("function") or {}
+            if fn.get("name") == "place_search":
+                try:
+                    parsed = json.loads(fn.get("arguments", "{}"))
+                except ValueError:
+                    return False
+                if str(parsed.get("city", "")) not in _BEIJING_CITIES:
+                    return False
+    return True
+
+
+def _validate_trajectory_record(record: dict[str, Any]) -> bool:
+    """Validate record against 8-locale + nationwide `NATIONAL_TOOLS` + `cj_place` codec invariants.
+
+    Also invokes frozen `tooling.datasets.convert.validate(record)` directly whenever the record falls
+    within the legacy `G2C-dataset.1` (`zh/en` + Beijing) subset. Returns True if `ds_validate()` ran.
+    """
+    errors = list(_EXTENDED_SCHEMA_VALIDATOR.iter_errors(record))
+    if errors:
+        raise ValueError(f"g2c_dataset_schema_invalid:{record['sample_id']}:{errors[0].message}")
+
+    if _is_legacy_v1_compatible(record):
+        v1_errors = list(_SCHEMA_VALIDATOR.iter_errors(record))
+        if v1_errors:
+            raise ValueError(f"g2c_dataset_schema_invalid:{record['sample_id']}:{v1_errors[0].message}")
+        ds_validate(record)
+        return True
+
+    # Full structural & codec validation for 8-locale and nationwide city trajectories (matching convert.py).
+    if record["source"]["kind"] not in ALLOWED_G2C_DATASET_SOURCE_KINDS:
+        raise ValueError(f"source_not_authorized:{record['sample_id']}")
+    if record["versions"]["tool_schema_sha256"] != TOOLS_HASH:
+        raise ValueError(f"tool_schema_mismatch:{record['sample_id']}")
+    messages = record["messages"]
+    if not any(m["role"] == "user" for m in messages):
+        raise ValueError(f"user_message_required:{record['sample_id']}")
+
+    calls: dict[str, tuple[str, dict[str, Any], int, str]] = {}
+    results: dict[str, Any] = {}
+    pending: set[str] = set()
+    queries: set[tuple[str, str]] = set()
+    round_index = 0
+    for idx, msg in enumerate(messages):
+        role = msg["role"]
+        if role == "system" and idx != 0:
+            raise ValueError(f"system_position:{record['sample_id']}")
+        if role in ("assistant", "user") and pending:
+            raise ValueError(f"unresolved_call_before_next_turn:{record['sample_id']}")
+        if "tool_calls" in msg:
+            for call_index, call in enumerate(msg["tool_calls"]):
+                call_id, name = call["id"], call["function"]["name"]
+                if call_id in calls:
+                    raise ValueError(f"duplicate_tool_call_id:{record['sample_id']}:{call_id}")
+                if name not in _NATIONAL_TOOLS_BY_NAME:
+                    raise ValueError(f"unregistered_tool:{record['sample_id']}:{name}")
+                arguments = ds_load(call["function"]["arguments"])
+                t_val = Draft202012Validator(_NATIONAL_TOOLS_BY_NAME[name], format_checker=FormatChecker())
+                if any(t_val.iter_errors(arguments)):
+                    raise ValueError(f"tool_arguments_invalid:{record['sample_id']}:{name}")
+                if name == "place_search" and resolve_canonical_city(arguments.get("city")) is None:
+                    raise ValueError(f"invalid_national_city_adcode:{record['sample_id']}:{arguments.get('city')!r}")
+                kind, query = canonical_tool(name, ds_canonical(arguments))
+                orig_q = (kind, query)
+                if orig_q in queries:
+                    raise ValueError(f"repeated_original_tool_query:{record['sample_id']}")
+                queries.add(orig_q)
+                if kind == "place":
+                    place_decode_query(query if isinstance(query, bytes) else query.encode())
+                operation_id = "op-" + ds_sha((record["run"]["run_id"] + "\0" + f"tool.{round_index}.{call_index}").encode())
+                query_text = query.decode("utf-8") if isinstance(query, bytes) else query
+                calls[call_id] = (name, ds_load(query_text), call_index, operation_id)
+                pending.add(call_id)
+            round_index += 1
+        if role == "tool":
+            call_id = msg["tool_call_id"]
+            if call_id not in pending or call_id in results:
+                raise ValueError(f"tool_result_association:{record['sample_id']}:{call_id}")
+            results[call_id] = ds_load(msg["content"])
+            pending.remove(call_id)
+    if len(calls) > 8:
+        raise ValueError(f"per_run_tool_limit:{record['sample_id']}")
+
+    executions: dict[str, dict[str, Any]] = {}
+    for ex in record["executions"]:
+        call_id = ex["tool_call_id"]
+        if call_id not in calls or call_id in executions:
+            raise ValueError(f"execution_association:{record['sample_id']}:{call_id}")
+        if ex["attempt_id"] != record["run"]["attempt_id"] or ex["run_id"] != record["run"]["run_id"]:
+            raise ValueError(f"execution_task_association:{record['sample_id']}")
+        name, query, call_index, operation_id = calls[call_id]
+        if ex["operation_id"] != operation_id:
+            raise ValueError(f"operation_association:{record['sample_id']}")
+        if ex["result"]["state"] == "present":
+            if NATIVE_REGISTRATION.get(name) != "place":
+                raise ValueError(f"result_codec_not_delivered:{record['sample_id']}:{name}")
+            decoded = place_decode_result(ex["result"]["value"].encode())
+            if decoded["query"] != query["query"]:
+                raise ValueError(f"result_query_association:{record['sample_id']}")
+            src = decoded["source"]
+            if src is not None and (src["evidence_kind"] != "synthetic" or src["request_ref"] != operation_id):
+                raise ValueError(f"result_source_not_synthetic:{record['sample_id']}")
+            expected = {"results": [{"index": call_index, "name": name, "tool": "place", "result": decoded}]}
+            if call_id in results and ds_canonical(results[call_id]) != ds_canonical(expected):
+                raise ValueError(f"actual_result_mismatch:{record['sample_id']}")
+        executions[call_id] = ex
+    if set(executions) != set(calls) or pending:
+        raise ValueError(f"execution_missing_or_unresolved:{record['sample_id']}")
+    return False
 
 
 def _build_record_from_case(
@@ -499,23 +1028,25 @@ def _build_record_from_case(
     run_report: dict[str, Any],
     case_result: dict[str, Any],
     make_recovery: bool,
-) -> tuple[dict[str, Any], bool, bool]:
+) -> tuple[dict[str, Any], bool, bool, list[str]]:
     case_id = str(case_result["case_id"])
     if case_id.lower().startswith("hold_") or "sealed_holdout" in case_id.lower():
         raise PermissionError("SealedHoldoutGuard: holdout case ID detected in trajectory pool input.")
     transcript = list(case_result.get("transcript") or [])
     if not transcript:
         raise ValueError(f"empty_transcript:{case_id}")
-    lang = _normalize_locale(case_result.get("locale", "zh"))
+    raw_locale = case_result["locale"] if "locale" in case_result else "zh"
+    lang = _normalize_locale(raw_locale)
     suffix = "recovery" if make_recovery else "verified"
     sample_id = f"liolab-{split}-{case_id}-{suffix}"
     run_id = f"liolab-pool-run-{split}-{case_id}-{suffix}"
     attempt_id = f"liolab-pool-attempt-{split}-{case_id}-{suffix}"
     safe_case_id = _SAFE_ID_RE.sub("_", case_id)[:40]
 
-    calls_by_turn = _extract_beijing_place_calls_by_turn(case_result, transcript)
-    total_ok_calls = sum(len(kws) for kws in calls_by_turn.values())
+    calls_by_turn = _extract_place_calls_by_turn(case_result, transcript)
+    total_ok_calls = sum(len(specs) for specs in calls_by_turn.values())
     last_tool_turn = max(calls_by_turn) if calls_by_turn else None
+    cities_used: list[str] = []
 
     messages: list[dict[str, Any]] = [{"role": "system", "content": _SYSTEM_PROMPT}]
     executions: list[dict[str, Any]] = []
@@ -526,13 +1057,14 @@ def _build_record_from_case(
     for turn_idx, turn in enumerate(transcript):
         u = str(turn.get("user", "")).strip()
         a = str(turn.get("lio", "")).strip()
-        turn_keywords = calls_by_turn.get(turn_idx) or []
+        turn_specs = calls_by_turn.get(turn_idx) or []
 
         if u:
             messages.append({"role": "user", "content": u})
 
-        for kw_pos, keyword in enumerate(turn_keywords):
-            is_last_call = turn_idx == last_tool_turn and kw_pos == len(turn_keywords) - 1
+        for kw_pos, (keyword, city_adcode, city_key) in enumerate(turn_specs):
+            cities_used.append(city_key)
+            is_last_call = turn_idx == last_tool_turn and kw_pos == len(turn_specs) - 1
             if make_recovery and is_last_call:
                 is_tool_recovery = True
                 tc_empty, tr_empty, ex_empty = _make_place_execution(
@@ -542,7 +1074,7 @@ def _build_record_from_case(
                     round_index=round_idx,
                     call_index=0,
                     keyword="nonexistent_exact_match_probe",
-                    city="110000",
+                    city=city_adcode,
                     empty=True,
                 )
                 messages.extend([tc_empty, tr_empty])
@@ -561,7 +1093,7 @@ def _build_record_from_case(
                 round_index=round_idx,
                 call_index=0,
                 keyword=keyword,
-                city="110000",
+                city=city_adcode,
                 empty=False,
             )
             messages.extend([tc_ok, tr_ok])
@@ -606,7 +1138,7 @@ def _build_record_from_case(
         "messages": messages,
         "executions": executions,
     }
-    return record, has_tool_call, is_tool_recovery
+    return record, has_tool_call, is_tool_recovery, sorted(set(cities_used))
 
 
 def build_verified_trajectory_pool(
@@ -614,18 +1146,28 @@ def build_verified_trajectory_pool(
     *,
     include_tool_recovery: bool = True,
     datasets_dir: Path | None = None,
+    fail_on_ineligible: bool = False,
 ) -> dict[str, Any]:
-    """Filter passing dev/val sandbox trajectories into strict `G2C-dataset.1` + loss-mask sidecars."""
+    """Filter passing dev/val sandbox trajectories into strict JSONL + loss-mask sidecars.
+
+    Enforces Amap ToS §3.4: any trajectory containing third-party map / Amap raw responses
+    is tagged `training_ineligible: True` (`eval_and_regression_only`) and strictly blocked
+    from entering `records` or `trajectories.jsonl`.
+    """
     holdout_id_hashes, holdout_text_hashes = _load_holdout_fingerprints(datasets_dir=datasets_dir)
     records_with_meta: list[tuple[int, dict[str, Any], dict[str, Any], bool, bool, bool]] = []
+    training_ineligible_records: list[dict[str, Any]] = []
     seen_case_ids: set[str] = set()
     skipped_unpassed = 0
+    convert_validated_count = 0
     source_splits_seen: set[str] = set()
+    cities_observed: set[str] = set()
 
     for report in run_reports:
         assert_g2c_dataset_synthetic_only(report, require_report_source=True)
         split = _assert_dev_or_val(str(report.get("split", "")))
         source_splits_seen.add(split)
+        report_elig = classify_training_eligibility({k: v for k, v in report.items() if k != "cases"})
         for case_res in report.get("cases") or ():
             assert_g2c_dataset_synthetic_only({"source": SYNTHETIC_SANDBOX_SOURCE, **case_res})
             cid = str(case_res.get("case_id", ""))
@@ -646,18 +1188,42 @@ def build_verified_trajectory_pool(
                 continue
             seen_case_ids.add(cid)
 
-            record, has_tool_call, is_recovery = _build_record_from_case(
+            # Bug 3B: Amap §3.4 / third-party map raw response isolation gate.
+            case_elig = classify_training_eligibility(case_res)
+            combined_reasons = sorted(set(report_elig["reasons"]) | set(case_elig["reasons"]))
+            if combined_reasons:
+                if fail_on_ineligible:
+                    raise PermissionError(f"training_ineligible_amap_tos_3_4:{','.join(combined_reasons)}")
+                raw_loc = case_res["locale"] if "locale" in case_res else "zh"
+                try:
+                    norm_loc = _normalize_locale(raw_loc)
+                except ValueError:
+                    norm_loc = str(raw_loc)
+                training_ineligible_records.append(
+                    {
+                        "case_id": cid,
+                        "split": split,
+                        "locale": norm_loc,
+                        "training_ineligible": True,
+                        "usage_scope": "eval_and_regression_only",
+                        "compliance_clause": AMAP_TOS_CLAUSE,
+                        "reasons": combined_reasons,
+                    }
+                )
+                continue
+
+            record, has_tool_call, is_recovery, case_cities = _build_record_from_case(
                 split=split,
                 run_report=report,
                 case_result=case_res,
                 make_recovery=False,
             )
-            # Validate strictly against synthetic-only guard, schema.v1.json, and tooling/datasets/convert.py!
+            # Validate strictly against synthetic-only guard, Amap §3.4 gate, schema, and codec!
             assert_g2c_dataset_synthetic_only(record)
-            errors = list(_SCHEMA_VALIDATOR.iter_errors(record))
-            if errors:
-                raise ValueError(f"g2c_dataset_schema_invalid:{record['sample_id']}:{errors[0].message}")
-            ds_validate(record)
+            assert_training_export_eligible(record)
+            if _validate_trajectory_record(record):
+                convert_validated_count += 1
+            cities_observed.update(case_cities)
 
             pii = find_pii_kinds(record)
             if pii:
@@ -668,22 +1234,23 @@ def build_verified_trajectory_pool(
 
             is_multiturn = len(case_res.get("transcript") or []) > 1
             mask = _build_loss_mask_entry(record, has_tool_call=has_tool_call, is_tool_recovery=is_recovery, split=split)
+            mask["training_ineligible"] = False
             # Priority: tool_call trajectories first, then multi-turn, then direct answers.
             priority = 1 if has_tool_call else (2 if is_multiturn else 3)
             records_with_meta.append((priority, record, mask, has_tool_call, is_recovery, is_multiturn))
 
             if include_tool_recovery and has_tool_call:
-                rec_r, tc_r, is_r = _build_record_from_case(
+                rec_r, tc_r, is_r, r_cities = _build_record_from_case(
                     split=split,
                     run_report=report,
                     case_result=case_res,
                     make_recovery=True,
                 )
                 assert_g2c_dataset_synthetic_only(rec_r)
-                r_errors = list(_SCHEMA_VALIDATOR.iter_errors(rec_r))
-                if r_errors:
-                    raise ValueError(f"g2c_dataset_schema_invalid:{rec_r['sample_id']}:{r_errors[0].message}")
-                ds_validate(rec_r)
+                assert_training_export_eligible(rec_r)
+                if _validate_trajectory_record(rec_r):
+                    convert_validated_count += 1
+                cities_observed.update(r_cities)
                 r_pii = find_pii_kinds(rec_r)
                 if r_pii:
                     raise ValueError(f"pii_detected_in_trajectory:{rec_r['sample_id']}:{','.join(r_pii)}")
@@ -691,6 +1258,7 @@ def build_verified_trajectory_pool(
                 if r_leaks:
                     raise ValueError(f"internal_id_leak_in_assistant:{rec_r['sample_id']}:{','.join(r_leaks)}")
                 mask_r = _build_loss_mask_entry(rec_r, has_tool_call=tc_r, is_tool_recovery=is_r, split=split)
+                mask_r["training_ineligible"] = False
                 records_with_meta.append((0, rec_r, mask_r, tc_r, is_r, is_multiturn))
 
     records_with_meta.sort(key=lambda item: (item[0], item[1]["sample_id"]))
@@ -701,6 +1269,7 @@ def build_verified_trajectory_pool(
         raise RuntimeError(f"loss_mask_non_compliant:{compliance['violations']}")
 
     dataset_sha = sha256_digest([ds_canonical(r) for r in records])
+    locales_observed = sorted({str(r["language"]) for r in records})
     manifest = {
         "version": DATASET_VERSION,
         "loss_mask_version": LOSS_MASK_VERSION,
@@ -709,11 +1278,16 @@ def build_verified_trajectory_pool(
         "source_splits": sorted(source_splits_seen),
         "record_count": len(records),
         "skipped_unpassed_count": skipped_unpassed,
+        "training_ineligible_blocked_count": len(training_ineligible_records),
+        "amap_tos_3_4_guard_active": True,
+        "supported_locales": list(SUPPORTED_LOCALES),
+        "locales_observed": locales_observed,
+        "cities_observed": sorted(cities_observed),
         "tool_call_count": sum(1 for item in records_with_meta if item[3]),
         "tool_recovery_count": sum(1 for item in records_with_meta if item[4]),
         "multiturn_count": sum(1 for item in records_with_meta if item[5]),
         "schema_validated_count": len(records),
-        "convert_validated_count": len(records),
+        "convert_validated_count": convert_validated_count,
         "supervised_messages": compliance["supervised_messages"],
         "masked_messages": compliance["masked_messages"],
         "tool_messages_masked": compliance["tool_messages_masked"],
@@ -729,7 +1303,7 @@ def build_verified_trajectory_pool(
             "tool_response": -100,
             "assistant": 1,
         },
-        "note": "仅收录通过全部硬断言且零红线否决的 dev/val 轨迹（严禁收录 sealed_holdout）；已逐条通过 schema.v1.json 与 convert.validate() 校验。",
+        "note": "仅收录通过全部硬断言且零红线否决的纯合成 dev/val 轨迹（严禁收录 sealed_holdout 或含高德/第三方地图原始响应的 training_ineligible 轨迹）；已支持 8 语标准化与全国规范城市 Geo-ID 提取。",
     }
     preview = [
         {
@@ -754,6 +1328,7 @@ def build_verified_trajectory_pool(
         "manifest": manifest,
         "records": records,
         "loss_masks": loss_masks,
+        "training_ineligible_records": training_ineligible_records,
         "preview": preview,
     }
 
@@ -764,13 +1339,18 @@ def export_verified_trajectory_pool(
     *,
     include_tool_recovery: bool = True,
     datasets_dir: Path | None = None,
+    fail_on_ineligible: bool = False,
 ) -> dict[str, Any]:
-    """Write `trajectories.jsonl` (strict `G2C-dataset.1`), `loss_masks.jsonl`, and `manifest.json`."""
+    """Write `trajectories.jsonl`, `loss_masks.jsonl`, and `manifest.json` after hard Amap §3.4 verification."""
     pool = build_verified_trajectory_pool(
         run_reports,
         include_tool_recovery=include_tool_recovery,
         datasets_dir=datasets_dir,
+        fail_on_ineligible=fail_on_ineligible,
     )
+    # Defense-in-depth: re-verify every record before writing to disk.
+    for rec in pool["records"]:
+        assert_training_export_eligible(rec)
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     (out / "trajectories.jsonl").write_text(

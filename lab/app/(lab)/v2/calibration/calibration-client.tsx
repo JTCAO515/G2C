@@ -344,7 +344,11 @@ export function CalibrationClient({
                 <td><span className={`tag ${row.judge_pass ? 'good' : 'bad'}`}>{row.judge_pass ? 'Pass' : 'Fail'}</span></td>
                 <td>
                   <span className={`tag ${row.sample_origin === 'jt_signed' ? 'good' : 'warn'}`}>
-                    {row.sample_origin === 'jt_signed' ? 'JT 签字' : 'synthetic_demo'}
+                    {row.sample_origin === 'jt_signed'
+                      ? 'JT 签字'
+                      : row.sample_origin === 'synthetic_demo'
+                        ? 'synthetic_demo'
+                        : 'unspecified（阻断）'}
                   </span>
                 </td>
                 <td className="small muted">{row.expected_note || '—'}</td>

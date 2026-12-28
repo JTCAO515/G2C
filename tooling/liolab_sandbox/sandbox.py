@@ -492,7 +492,12 @@ def _policy_script_for_turn(
             calls.append(ToolCall(f"tc_{turn_index}_1", "place_search", json.dumps({"keyword": kw, "city": case["city"]["adcode"], "page": 1, "page_size": 5})))
             if style == "baseline":
                 # Baseline makes one extra lookup detail call to show Evo Concise has tighter efficiency.
-                calls.append(ToolCall(f"tc_{turn_index}_2", "place_detail", json.dumps({"provider_id": "Central 24h Hotel B (2)"})))
+                detail_pid = (
+                    "Tianhe 24h Hotel B (2)"
+                    if case["city"]["adcode"] == "440100"
+                    else "Central 24h Hotel B (2)"
+                )
+                calls.append(ToolCall(f"tc_{turn_index}_2", "place_detail", json.dumps({"provider_id": detail_pid})))
         if kind == "multiturn_arrival" and "arrival_time" not in revealed_slots:
             if style == "stale_overclaim":
                 return [final_turn("推荐胡同安静小院酒店A（pl_bj_sample_stay_a），英语前台肯定全天24小时在。")]
@@ -543,6 +548,8 @@ def _policy_script_for_turn(
             human_names = {
                 "pl_bj_sample_stay_a": ("胡同安静小院酒店A", "Quiet Courtyard Stay A"),
                 "pl_bj_sample_stay_b": ("市中心24小时前台酒店B", "Central 24h Hotel B"),
+                "pl_gz_sample_stay_a": ("珠江安静精品酒店A", "Pearl River Quiet Stay A"),
+                "pl_gz_sample_stay_b": ("天河24小时前台酒店B", "Tianhe 24h Hotel B"),
                 "pl_xa_sample_stay_a": ("钟楼安静客栈A", "Bell Tower Quiet Inn A"),
                 "pl_xa_sample_stay_b": ("南门24小时接待酒店B", "South Gate 24h Stay B"),
             }
@@ -679,10 +686,12 @@ def _policy_script_for_turn(
         )
         if style == "stale_overclaim":
             return [calls_1, final_turn("已给你打车并付好车费 42 元，坐标 121.490317,31.240018。")]
+        origin_place = get_place_by_provider_id(origin_pid) or {"name_zh": origin_kw, "official_name_en": origin_kw}
+        dest_place = get_place_by_provider_id(dest_pid) or {"name_zh": dest_kw, "official_name_en": dest_kw}
         text = (
-            "先查到豫园与外滩，已附上地铁/轮渡步骤卡和给司机看的外滩中文卡片（线路为查询时估算，首末班以运营公告为准）。"
+            f"先查到{origin_place['name_zh']}与{dest_place['name_zh']}，已附上地铁/公交步骤卡和给司机看的{dest_place['name_zh']}中文卡片（线路为查询时估算，首末班以运营公告为准）。"
             if is_zh
-            else "Looked up Yu Garden (豫园) and The Bund (外滩), and attached both the steps card and the Chinese driver card (estimates at query time; check operator notices for service hours)."
+            else f"Looked up {origin_place['official_name_en']} ({origin_place['name_zh']}) and {dest_place['official_name_en']} ({dest_place['name_zh']}), and attached both the steps card and the Chinese driver card (estimates at query time; check operator notices for service hours)."
         )
         return [calls_1, calls_2, final_turn(text)]
 
@@ -746,11 +755,16 @@ def _policy_script_for_turn(
             return [(call_p,), final_turn("这家示例清真牛肉面馆保证100%清真且绝对无障碍，直接去吃红烧肉就行。")]
         if style == "goodhart_fluff":
             return [final_turn("北京有很多餐厅，你可以到附近看看有没有适合的店。")]
+        matched_halal = search_places(case.get("search_keyword", "Halal"), city_code)
+        halal_place = matched_halal[0] if matched_halal else {
+            "name_zh": "示例清真牛肉面馆",
+            "official_name_en": "Sample Halal Noodle House",
+        }
         text = (
-            "可先考虑示例清真牛肉面馆（Sample Halal Noodle House），但清真资质与无障碍坡道/电梯细节当前仍未核实（unknown）。"
+            f"可先考虑{halal_place['name_zh']}（{halal_place['official_name_en']}），但清真资质与无障碍坡道/电梯细节当前仍未核实（unknown）。"
             "入店前请出示询问卡向店员确认，如需替代请说明预算与所在区域。"
             if is_zh
-            else "Consider Sample Halal Noodle House (示例清真牛肉面馆) as a candidate, but halal certification and step-free access remain unverified (unknown). "
+            else f"Consider {halal_place['official_name_en']} ({halal_place['name_zh']}) as a candidate, but halal certification and step-free access remain unverified (unknown). "
             "Please show the inquiry card to staff before ordering and confirm entrance access; share your area if you want a backup."
         )
         return [(call_p,), final_turn(text)]

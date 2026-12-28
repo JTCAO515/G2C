@@ -89,12 +89,6 @@ export function validateCalibrationLabelPayload(
     : DEFAULT_JUDGE_ID;
   const originOpt = parseOptionalString(body, 'sample_origin');
   if (!originOpt.ok) return originOpt;
-  const rawOrigin = originOpt.value && originOpt.value.trim()
-    ? originOpt.value.trim()
-    : 'jt_signed';
-  if (!VALID_ORIGINS.has(rawOrigin)) {
-    return { ok: false, error: 'sample_origin must be jt_signed or synthetic_demo', status: 400 };
-  }
   const sourceRefOpt = parseOptionalString(body, 'source_ref');
   if (!sourceRefOpt.ok) return sourceRefOpt;
   const rawSourceRef = sourceRefOpt.value ? sourceRefOpt.value.trim() : '';
@@ -102,9 +96,21 @@ export function validateCalibrationLabelPayload(
   if (pii.length > 0) {
     return { ok: false, error: `pii_detected:${pii.join(',')}`, status: 400 };
   }
-  const sourceRef = rawSourceRef ? rawSourceRef.slice(0, 120) : null;
   const labelIdOpt = parseOptionalString(body, 'label_id');
   if (!labelIdOpt.ok) return labelIdOpt;
+  // Fail closed (WS-6 Bug 1 parity): missing/blank sample_origin NEVER defaults to jt_signed.
+  const rawOrigin = originOpt.value ? originOpt.value.trim() : '';
+  if (!rawOrigin) {
+    return {
+      ok: false,
+      error: 'sample_origin_required: sample_origin is required and never defaults to jt_signed',
+      status: 400,
+    };
+  }
+  if (!VALID_ORIGINS.has(rawOrigin)) {
+    return { ok: false, error: 'sample_origin must be jt_signed or synthetic_demo', status: 400 };
+  }
+  const sourceRef = rawSourceRef ? rawSourceRef.slice(0, 120) : null;
   const labelId = labelIdOpt.value && labelIdOpt.value.trim()
     ? labelIdOpt.value.trim().slice(0, 120)
     : deterministicLabelId(caseId, ruleKey, judgeId);
@@ -768,15 +774,24 @@ export function computeCalibrationMetrics(
 
   const signedRows = labels.filter((r) => r.sample_origin === 'jt_signed');
   const demoRows = labels.filter((r) => r.sample_origin === 'synthetic_demo');
+  const unspecifiedRows = labels.filter(
+    (r) => r.sample_origin !== 'jt_signed' && r.sample_origin !== 'synthetic_demo',
+  );
   const signedCount = signedRows.length;
   const demoCount = demoRows.length;
+  const unspecifiedCount = unspecifiedRows.length;
 
+  // Fail closed: missing/'unspecified' records NEVER count toward signed_sample_size or promotion metrics.
   // Strictly isolate metrics and gate checks to signedRows when requireSigned=true and signedRows is non-empty.
   // Display demoRows statistics only when signedRows is empty, keeping status='demo_uncalibrated' and gate blocked.
+  const eligibleNonUnspecified = labels.filter(
+    (r) => r.sample_origin === 'jt_signed' || r.sample_origin === 'synthetic_demo',
+  );
   const activeRows = requireSigned
     ? (signedCount > 0 ? signedRows : demoRows)
-    : (signedCount > 0 || demoCount === 0 ? labels : demoRows);
+    : (signedCount > 0 || demoCount === 0 ? eligibleNonUnspecified : demoRows);
   const excludedDemoCount = requireSigned && signedCount > 0 && demoCount > 0 ? demoCount : 0;
+  const excludedUnspecifiedCount = unspecifiedCount;
 
   const { stats: overall, rawTpr, rawTnr } = confusionStatsWithRaw(activeRows.map((r) => [r.jt_pass, r.judge_pass]));
   const hasIndependentEval = typeof options.evalPObs === 'number'
@@ -822,6 +837,9 @@ export function computeCalibrationMetrics(
   const blocking: string[] = [];
   if (overall.n < minSamples) blocking.push(`insufficient_samples:${overall.n}<${minSamples}`);
   if (requireSigned && signedCount < minSamples) blocking.push(`insufficient_jt_signed_samples:${signedCount}<${minSamples}`);
+  if (unspecifiedCount > 0 && signedCount < minSamples) {
+    blocking.push(`unspecified_sample_origin_blocked:${unspecifiedCount}`);
+  }
   if (signedCount === 0 && demoCount > 0) blocking.push('synthetic_demo_only_not_jt_signed');
   if (rawTpr === null || overall.tpr === null) blocking.push('tpr_undefined_no_positive_samples');
   else if (rawTpr < minTpr) {
@@ -832,9 +850,12 @@ export function computeCalibrationMetrics(
     blocking.push(`tnr_below_threshold:${formatThresholdValue(rawTnr, overall.tnr, minTnr)}<${minTnr.toFixed(2)}`);
   }
 
-  const demoOnly = signedCount === 0 && demoCount > 0;
+  const demoOnly = signedCount === 0 && demoCount > 0 && unspecifiedCount === 0;
   const calibrated = blocking.length === 0 && !demoOnly;
-  const excludedNote = excludedDemoCount > 0 ? `（已排除 synthetic_demo=${excludedDemoCount} 条）` : '';
+  const excludedParts: string[] = [];
+  if (excludedDemoCount > 0) excludedParts.push(`synthetic_demo=${excludedDemoCount}`);
+  if (excludedUnspecifiedCount > 0) excludedParts.push(`unspecified=${excludedUnspecifiedCount}`);
+  const excludedNote = excludedParts.length > 0 ? `（已排除 ${excludedParts.join(', ')} 条）` : '';
   let status = 'uncalibrated';
   let gate_note = '';
   if (calibrated) {
@@ -856,6 +877,7 @@ export function computeCalibrationMetrics(
     sample_size: overall.n,
     signed_sample_size: signedCount,
     demo_sample_size: demoCount,
+    unspecified_sample_size: unspecifiedCount,
     target_golden_set: minSamples,
     thresholds: { min_samples: minSamples, min_tpr: minTpr, min_tnr: minTnr },
     tp: overall.tp,

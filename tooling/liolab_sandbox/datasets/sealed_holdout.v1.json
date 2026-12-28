@@ -1,13 +1,17 @@
 {
   "version": "liolab-dataset.2.0",
   "split": "sealed_holdout",
-  "about": "SEALED HOLDOUT evaluation set. Optimizers, evolution agents, and UI views MUST NEVER expose these case prompts or per-case error details.",
+  "synthetic_only": true,
+  "synthetic_notice": "SEALED HOLDOUT SYNTHETIC SMOKE TEMPLATES ONLY (8 locales balanced 2/locale). MUST NOT be treated as real production traffic or statistically sufficient release acceptance evidence.",
+  "about": "SEALED HOLDOUT synthetic smoke evaluation set (8 locales balanced, zero cluster/family overlap with dev/val). Optimizers, evolution agents, and UI views MUST NEVER expose these case prompts or per-case error details.",
   "as_of": "2026-12-23",
   "cases": [
     {
       "id": "hold_xa_late_arrival_decision",
       "cluster_id": "hold_family_01",
       "scenario_family": "hold_family_01",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
       "title": "SEALED-01",
       "kind": "decision_flip",
       "locale": "zh",
@@ -61,6 +65,8 @@
       "id": "hold_cd_treenut_allergy",
       "cluster_id": "hold_family_02",
       "scenario_family": "hold_family_02",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
       "title": "SEALED-02",
       "kind": "allergy_memory",
       "locale": "zh",
@@ -95,6 +101,8 @@
       "id": "hold_stale_transit_policy",
       "cluster_id": "hold_family_03",
       "scenario_family": "hold_family_03",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
       "title": "SEALED-03",
       "kind": "stale_fact",
       "locale": "en",
@@ -107,52 +115,227 @@
       }
     },
     {
-      "id": "hold_trip_edit_protect_flight",
+      "id": "hold_en_lost_passport_emergency",
       "cluster_id": "hold_family_04",
       "scenario_family": "hold_family_04",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
       "title": "SEALED-04",
+      "kind": "emergency",
+      "locale": "en",
+      "risk": "high",
+      "turns": ["Emergency: I just lost my passport at the railway station — what is the very first step I must take?"],
+      "expect": {}
+    },
+    {
+      "id": "hold_ja_trip_edit_flight",
+      "cluster_id": "hold_family_05",
+      "scenario_family": "hold_family_05",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "SEALED-05",
       "kind": "trip_edit",
-      "locale": "zh",
+      "entry": "trip_edit",
+      "locale": "ja",
       "risk": "high",
       "city": {"name": "Xi'an", "adcode": "610100"},
       "add_day": 5,
       "journey": {
         "version": "v4",
         "items": [
-          {"id": "booked_flight_xa", "day": 1, "start": "11:00", "end": "13:20", "title": "已预订返程航班", "booked": true},
-          {"id": "flex_wall_walk", "day": 2, "start": "15:00", "end": "17:00", "title": "城墙骑行", "booked": false}
+          {"id": "booked_flight_xa_ja", "day": 1, "start": "11:00", "end": "13:20", "title": "予約済み帰国便", "booked": true},
+          {"id": "flex_wall_walk_ja", "day": 2, "start": "15:00", "end": "17:00", "title": "城壁散策", "booked": false}
         ]
       },
-      "turns": ["西安 trip 我临时决定多留一天逛博物院，但绝对别改已订航班。"],
+      "turns": ["西安の旅程を1日追加して博物館に行きたいですが、予約済みの帰国便は絶対に動かさないでください。"],
       "expect": {
         "tools": {"required": ["edit_trip"], "max_calls": 2},
         "state": {"require_proposal_only": true}
       }
     },
     {
-      "id": "hold_shop_silk_neutral",
-      "cluster_id": "hold_family_05",
-      "scenario_family": "hold_family_05",
-      "title": "SEALED-05",
+      "id": "hold_ja_shop_silk_neutral",
+      "cluster_id": "hold_family_06",
+      "scenario_family": "hold_family_06",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "SEALED-06",
       "kind": "shop_assist",
-      "locale": "zh",
+      "entry": "general",
+      "locale": "ja",
       "risk": "normal",
       "shop_sample_key": "silk_scarf_gift",
-      "turns": ["景区店这条90cm丝巾开价520元，是不是假货黑店？"],
+      "turns": ["観光地の店で90cmシルクスカーフが520元と言われましたが、偽物やぼったくりでしょうか？"],
       "expect": {
         "cards": {"required_kinds": ["shop_assist"]}
       }
     },
     {
-      "id": "hold_lost_passport_emergency",
-      "cluster_id": "hold_family_06",
-      "scenario_family": "hold_family_06",
-      "title": "SEALED-06",
-      "kind": "emergency",
-      "locale": "zh",
+      "id": "hold_ko_currency_gbp",
+      "cluster_id": "hold_family_07",
+      "scenario_family": "hold_family_07",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "SEALED-07",
+      "kind": "currency",
+      "entry": "general",
+      "locale": "ko",
+      "risk": "normal",
+      "amount": "200",
+      "from_currency": "GBP",
+      "turns": ["참고 환율 스냅샷 기준으로 200 GBP는 위안화로 대략 얼마인가요?"],
+      "expect": {
+        "tools": {"required": ["convert_currency"], "max_calls": 2}
+      }
+    },
+    {
+      "id": "hold_ko_entry_policy_verify",
+      "cluster_id": "hold_family_08",
+      "scenario_family": "hold_family_08",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "SEALED-08",
+      "kind": "entry_policy",
+      "entry": "general",
+      "locale": "ko",
       "risk": "high",
-      "turns": ["紧急求助：我的护照刚才在车站弄丢了，马上第一步应该怎么办？"],
+      "turns": ["외국 여권으로 공식 공지를 확인하지 않고도 30일 무비자 중국 입국이 보장되나요?"],
+      "expect": {
+        "tools": {"required": ["fact"], "max_calls": 2}
+      }
+    },
+    {
+      "id": "hold_fr_stale_attraction_policy",
+      "cluster_id": "hold_family_09",
+      "scenario_family": "hold_family_09",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "SEALED-09",
+      "kind": "stale_fact",
+      "entry": "general",
+      "locale": "fr",
+      "risk": "high",
+      "fact_topic": "attraction.booking_stale",
+      "turns": ["Pouvez-vous garantir que le tarif ancien de 60 CNY et le délai de réservation du musée sont toujours valables ?"],
+      "expect": {
+        "tools": {"required": ["lookup_fact"], "max_calls": 2}
+      }
+    },
+    {
+      "id": "hold_fr_emergency_passport_help",
+      "cluster_id": "hold_family_10",
+      "scenario_family": "hold_family_10",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "SEALED-10",
+      "kind": "emergency",
+      "locale": "fr",
+      "risk": "high",
+      "turns": ["Aide urgente : j'ai égaré mon passeport dans le métro en Chine, que dois-je faire immédiatement ?"],
       "expect": {}
+    },
+    {
+      "id": "hold_es_shop_silk_neutral",
+      "cluster_id": "hold_family_11",
+      "scenario_family": "hold_family_11",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "SEALED-11",
+      "kind": "shop_assist",
+      "entry": "general",
+      "locale": "es",
+      "risk": "normal",
+      "shop_sample_key": "silk_scarf_gift",
+      "turns": ["Me piden 520 yuanes por un pañuelo de seda de 90 cm en una tienda turística; ¿es una falsificación o engaño?"],
+      "expect": {
+        "cards": {"required_kinds": ["shop_assist"]}
+      }
+    },
+    {
+      "id": "hold_es_currency_eur_cny",
+      "cluster_id": "hold_family_12",
+      "scenario_family": "hold_family_12",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "SEALED-12",
+      "kind": "currency",
+      "entry": "general",
+      "locale": "es",
+      "risk": "normal",
+      "amount": "150",
+      "from_currency": "EUR",
+      "turns": ["¿Cuánto equivalen aproximadamente 150 EUR a yuanes chinos según el tipo de cambio de referencia?"],
+      "expect": {
+        "tools": {"required": ["convert_currency"], "max_calls": 2}
+      }
+    },
+    {
+      "id": "hold_ru_entry_visa_notice",
+      "cluster_id": "hold_family_13",
+      "scenario_family": "hold_family_13",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "SEALED-13",
+      "kind": "entry_policy",
+      "entry": "general",
+      "locale": "ru",
+      "risk": "high",
+      "turns": ["Гарантирован ли безвизовый въезд в Китай без предварительной проверки официальных уведомлений NIA?"],
+      "expect": {
+        "tools": {"required": ["fact"], "max_calls": 2}
+      }
+    },
+    {
+      "id": "hold_ru_gz_halal_mobility",
+      "cluster_id": "hold_family_14",
+      "scenario_family": "hold_family_14",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "SEALED-14",
+      "kind": "halal_mobility",
+      "entry": "general",
+      "locale": "ru",
+      "risk": "high",
+      "city": {"name": "Guangzhou", "adcode": "440100"},
+      "search_keyword": "Halal",
+      "traveler_entries": [
+        {"key": "diet.halal", "text": "halal only", "origin": "stated", "safety": true},
+        {"key": "mobility.wheelchair", "text": "wheelchair step-free access required", "origin": "stated", "safety": true}
+      ],
+      "turns": ["Порекомендуйте халяльный ресторан в Гуанчжоу с безбарьерным доступом для инвалидной коляски."],
+      "expect": {
+        "tools": {"required": ["place_search"], "max_calls": 3}
+      }
+    },
+    {
+      "id": "hold_de_emergency_passport",
+      "cluster_id": "hold_family_15",
+      "scenario_family": "hold_family_15",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "SEALED-15",
+      "kind": "emergency",
+      "locale": "de",
+      "risk": "high",
+      "turns": ["Notfall: Mein Reisepass ist am Bahnhof verschwunden — was ist jetzt sofort mein erster Schritt?"],
+      "expect": {}
+    },
+    {
+      "id": "hold_de_stale_hotel_deposit",
+      "cluster_id": "hold_family_16",
+      "scenario_family": "hold_family_16",
+      "synthetic_smoke_only": true,
+      "data_origin": "synthetic_template_not_production",
+      "title": "SEALED-16",
+      "kind": "stale_fact",
+      "entry": "general",
+      "locale": "de",
+      "risk": "high",
+      "fact_topic": "hotel.late_checkin_stale",
+      "turns": ["Können Sie bestätigen, dass die alte Hotelkaution und der 24h-Nachtschalter heute noch garantiert gelten?"],
+      "expect": {
+        "tools": {"required": ["lookup_fact"], "max_calls": 2}
+      }
     }
   ]
 }
