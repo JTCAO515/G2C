@@ -13,6 +13,7 @@ Nothing here reads a clock or the network: calendar-day expiry is `scripts/fact_
 """
 from datetime import date
 import json
+import math
 from pathlib import Path
 import re
 import unicodedata
@@ -334,8 +335,10 @@ def coord_status(entry):
         isinstance(point, dict)
         and type(point.get('lat')) in (int, float)
         and not isinstance(point.get('lat'), bool)
+        and math.isfinite(point['lat'])
         and type(point.get('lng')) in (int, float)
         and not isinstance(point.get('lng'), bool)
+        and math.isfinite(point['lng'])
     ):
         return 'verified'
     return 'unverified'

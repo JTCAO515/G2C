@@ -2104,22 +2104,38 @@ class CodexFix3EvidenceAndStalenessTests(unittest.TestCase):
         self.assertEqual(len(gugong_dec.blocked_candidates), 1)
 
         # 3. Non-exclusive partner_links=true rule (`chengdu.panda-base`, checked_on 2026-12-26 -> due 2027-01-25)
-        #    also triggers booking='stale' past 30 days!
-        panda_stale = self.planner.plan(
-            DualTrackPlanRequest(
-                plan_id='d05-panda-stale',
-                mode='single_city',
-                legs=(DualTrackLegRequest(leg_no=1, city_key='chengdu', days=(1,)),),
-                pace=PaceProfile.for_level('relaxed', include_dining=False),
-                must_include_ids=('pl_cd_daxiongmao_jidi',),
-                locale='zh',
-                reference_date=date(2027, 1, 25),
-            )
-        )
-        self.assertTrue(panda_stale.verified, panda_stale.violations)
-        assert panda_stale.rendered is not None
-        self.assertEqual(panda_stale.evidence_summary['dimensions']['booking'], 'stale')
-        self.assertIn('预约规则已超复核期', panda_stale.rendered.body_markdown)
+        #    also triggers booking='stale' past 30 days — EVEN when candidate_channels + sold_out_ids are both set (P1-3)!
+        for loc, expected_stale_cue in (
+            ('zh', '预约规则已超复核期'),
+            ('en', 'booking rule due for review'),
+        ):
+            with self.subTest(panda_stale_locale=loc):
+                panda_stale = self.planner.plan(
+                    DualTrackPlanRequest(
+                        plan_id=f'd05-panda-stale-{loc}',
+                        mode='single_city',
+                        legs=(DualTrackLegRequest(leg_no=1, city_key='chengdu', days=(1,)),),
+                        pace=PaceProfile.for_level('relaxed', include_dining=False),
+                        must_include_ids=('pl_cd_daxiongmao_jidi',),
+                        sold_out_ids=frozenset({'pl_cd_daxiongmao_jidi'}),
+                        candidate_channels={
+                            'pl_cd_daxiongmao_jidi': (
+                                VenueChannelCandidate(
+                                    provider_id='official',
+                                    url='https://www.panda.org.cn/',
+                                    label='Official',
+                                    is_official=True,
+                                ),
+                            )
+                        },
+                        locale=loc,
+                        reference_date=date(2027, 1, 25),
+                    )
+                )
+                self.assertTrue(panda_stale.verified, panda_stale.violations)
+                assert panda_stale.rendered is not None
+                self.assertEqual(panda_stale.evidence_summary['dimensions']['booking'], 'stale')
+                self.assertIn(expected_stale_cue, panda_stale.rendered.body_markdown)
 
 
 if __name__ == '__main__':

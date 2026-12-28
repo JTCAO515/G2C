@@ -231,7 +231,7 @@
       ],
       "checked_on": "2026-11-27",
       "confidence": "medium",
-      "notes": null,
+      "notes": "coord_status=unverified; public sources diverge by >700m between park centroid and Gate 1 (辰花公路3888号); exact taxi destination blocked until verified.",
       "subcategory": "park",
       "hours_zh": null,
       "hours_source": null,
@@ -249,18 +249,7 @@
       "intro_long_en": "See how Chenshan Botanical Garden reuses a former quarry. Pair the quarry garden with another collection to see how the landscaping responds to the site's different levels.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": {
-        "gcj02": {
-          "lat": 31.080816,
-          "lng": 121.188507
-        },
-        "amap_id": null,
-        "amap_name": "上海辰山植物园1号门",
-        "method": "manual",
-        "geocoded_on": "2026-12-28",
-        "coord_source": "osm+gcj02-cross-checked:chenshan-gate-1",
-        "verified_at": "2026-12-28"
-      },
+      "location": null,
       "rank": null,
       "review": {
         "status": "approved",
@@ -2464,14 +2453,14 @@
       "best_time_zh": null,
       "location": {
         "gcj02": {
-          "lat": 31.157653,
-          "lng": 121.351238
+          "lat": 31.152382,
+          "lng": 121.354501
         },
         "amap_id": null,
-        "amap_name": "上海七宝古镇",
+        "amap_name": "上海七宝古镇(蒲汇塘桥)",
         "method": "manual",
         "geocoded_on": "2026-12-28",
-        "coord_source": "wikipedia+osm:qibao-old-street (wgs84->gcj02)",
+        "coord_source": "repo-neighbor-cross-checked:pl_sh_exp_qibao_shadow_show+pl_sh_exp_haishang_incense_workshop:puhuitang-bridge",
         "verified_at": "2026-12-28"
       },
       "rank": null,
@@ -4207,14 +4196,14 @@
       "best_time_zh": null,
       "location": {
         "gcj02": {
-          "lat": 31.213067,
-          "lng": 121.472041
+          "lat": 31.208303,
+          "lng": 121.468651
         },
         "amap_id": null,
         "amap_name": "田子坊",
         "method": "manual",
         "geocoded_on": "2026-12-28",
-        "coord_source": "wikidata:Q7800264 (wgs84->gcj02)",
+        "coord_source": "osm:way/293829293+gcj02-cross-checked:taikang-rd-210 (wgs84->gcj02)",
         "verified_at": "2026-12-28"
       },
       "rank": null,

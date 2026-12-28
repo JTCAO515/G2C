@@ -316,7 +316,7 @@ def _project_weather(data, public, chinese, arguments):
     cov = evaluated['coverage']
     status = evaluated['status']
     reported_at = evaluated['reported_at']
-    if not data['forecasts']:
+    if status == 'unknown' or not data['forecasts']:
         note = ('目前没有所问日期的预报。' if chinese
                 else 'A forecast is not available for the requested dates.')
     elif status == 'partial':

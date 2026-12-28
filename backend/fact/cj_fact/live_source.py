@@ -240,9 +240,12 @@ def evaluate_weather_coverage(
         if age_seconds>stale_after_hours*3600:
             report_stale_reason='report_older_than_24h'
 
-    tz=reported_dt.tzinfo if reported_dt is not None else timezone(timedelta(hours=8))
-    reported_local_day=reported_dt.date() if reported_dt is not None else None
-    fetched_local_day=fetched_dt.astimezone(tz).date() if fetched_dt is not None else None
+    try:
+        cal_tz=ZoneInfo(calendar_timezone or 'Asia/Shanghai')
+    except Exception:
+        cal_tz=timezone(timedelta(hours=8))
+    reported_local_day=reported_dt.astimezone(cal_tz).date() if reported_dt is not None else None
+    fetched_local_day=fetched_dt.astimezone(cal_tz).date() if fetched_dt is not None else None
 
     day_coverage=[]
     observed_days=0

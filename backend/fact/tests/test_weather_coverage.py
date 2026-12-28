@@ -115,3 +115,22 @@ def test_past_forecast_day_and_zero_overlap_coverage():
     assert empty['status'] == 'unknown'
     assert empty['coverage']['missing_days'] == 3
     assert all(row['status'] == 'missing' for row in empty['day_coverage'])
+
+
+def test_utc_iso_reporttime_uses_calendar_timezone_for_past_day_staleness():
+    """P1-4: 2026-12-27T17:00:00Z is already 2026-12-28 01:00 in Asia/Shanghai, so 2026-12-27 is past (stale)."""
+    res = evaluate_weather_coverage(
+        '2026-12-27',
+        '2026-12-28',
+        [{'date': '2026-12-27', 'dayweather': '晴'}, {'date': '2026-12-28', 'dayweather': '多云'}],
+        provider_reporttime='2026-12-27T17:00:00Z',
+        fetched_at='2026-12-27T17:10:00Z',
+        calendar_timezone='Asia/Shanghai',
+    )
+    assert res['status'] == 'stale'
+    assert res['day_coverage'] == [
+        {'date': '2026-12-27', 'status': 'stale', 'reason': 'forecast_day_in_past'},
+        {'date': '2026-12-28', 'status': 'observed'},
+    ]
+    assert res['coverage']['stale_dates'] == ['2026-12-27']
+    assert res['coverage']['complete'] is False

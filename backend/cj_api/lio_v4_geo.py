@@ -1841,10 +1841,13 @@ def render_verified_plan(
             entry_line += _UNVERIFIED_HOURS_LABELS[locale]
         if decision is not None and decision.allowed_channels:
             entry_line += f' | {decision.allowed_channels[0].url}'
-        if decision is not None and node.sold_out:
-            guidance = decision.sold_out_guidance_zh if locale == 'zh' else decision.sold_out_guidance_en
-            if guidance:
-                entry_line += f' — {guidance}'
+        guidance = (
+            (decision.sold_out_guidance_zh if locale == 'zh' else decision.sold_out_guidance_en)
+            if (decision is not None and node.sold_out)
+            else None
+        )
+        if guidance:
+            entry_line += f' — {guidance}'
         elif booking_grade == 'stale':
             entry_line += _STALE_BOOKING_LABELS[locale]
         slot_rank = _SLOT_CHRONO_RANK.get(node.slot, 50)

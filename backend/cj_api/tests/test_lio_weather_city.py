@@ -115,3 +115,24 @@ class NationalLioWeatherCity(unittest.TestCase):
         self.assertEqual(summary_res['coverage']['missing_dates'], ['2026-12-31', '2027-01-01'])
         self.assertEqual(summary_res['reported_at'], '2026-12-28 08:30:00')
         self.assertEqual(summary_res['fetched_at'], '2026-12-28T01:00:00+00:00')
+
+        # P1-4: non-empty forecasts with zero overlap to requested dates MUST report status='unknown' & unavailable note.
+        non_overlapping_live = dict(
+            source_url='https://restapi.amap.com/v3/weather/weatherInfo',
+            retrieved_at='2026-12-28T01:00:00+00:00',
+            provider_reporttime='2026-12-28 08:30:00',
+            forecasts=[dict(date='2026-12-28', dayweather='晴')],
+        )
+        far_args = tools.parse(ToolCall('c2', 'weather', json.dumps(dict(start_date='2027-01-10', end_date='2027-01-11'))))
+        for chinese, expected_note in (
+            (True, '目前没有所问日期的预报。'),
+            (False, 'A forecast is not available for the requested dates.'),
+        ):
+            with self.subTest(non_overlapping_chinese=chinese):
+                worker_zero = Worker(tools_table={'tool.weather': non_overlapping_live})
+                out_zero = host_tools.call('weather', far_args, context(worker_zero, city=city, chinese=chinese))
+                self.assertTrue(out_zero.ok)
+                proj_zero = json.loads(out_zero.content)['results'][0]['result']
+                self.assertEqual(proj_zero['status'], 'unknown')
+                self.assertEqual(proj_zero['note'], expected_note)
+                self.assertEqual(proj_zero['coverage']['missing_dates'], ['2027-01-10', '2027-01-11'])

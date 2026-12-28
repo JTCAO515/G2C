@@ -644,12 +644,24 @@ def test_codex_fix_3_d02_curated_coords_backfilled_and_unverified_blocked():
         assert app_places[pid]['lat'] == entry['location']['gcj02']['lat']
         assert app_places[pid]['lng'] == entry['location']['gcj02']['lng']
 
-    # All 25 Shanghai attractions and 3 GZ/CD/CQ restaurants have verified coordinates.
-    assert all(
-        p['location'] is not None
-        for p in docs['shanghai'].values()
-        if p['category'] == 'attraction'
-    )
+    # 24/25 verified Shanghai attractions (pl_sh_chenshan explicitly unverified) and 4 GZ/CD/CQ/SZ places.
+    sh_attractions = [p for p in docs['shanghai'].values() if p['category'] == 'attraction']
+    assert [p['id'] for p in sh_attractions if p['location'] is None] == ['pl_sh_chenshan']
+
+    # Geometric regression checks for Tianzifang (Taikang Rd 210 / OSM way 293829293) and Qibao (within 60m of repo Amap POIs).
+    import math
+    def _haversine_m(a, b):
+        p1, p2 = math.radians(a['lat']), math.radians(b['lat'])
+        dp, dl = math.radians(b['lat'] - a['lat']), math.radians(b['lng'] - a['lng'])
+        return 2 * 6371000.0 * math.asin(math.sqrt(math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2))
+
+    tzf = docs['shanghai']['pl_sh_tianzifang']['location']['gcj02']
+    assert _haversine_m(tzf, {'lat': 31.207610, 'lng': 121.468334}) < 100.0
+    qibao = docs['shanghai']['pl_sh_qibao']['location']['gcj02']
+    for neighbor_id in ('pl_sh_exp_qibao_shadow_show', 'pl_sh_exp_haishang_incense_workshop'):
+        neighbor = docs['shanghai'][neighbor_id]['location']['gcj02']
+        assert _haversine_m(qibao, neighbor) < 60.0
+
     for city, pid in (
         ('guangzhou', 'pl_gz_patina_zhujiangdong'),
         ('chengdu', 'pl_cd_mixun_chashi'),
@@ -660,10 +672,20 @@ def test_codex_fix_3_d02_curated_coords_backfilled_and_unverified_blocked():
         assert entry['location'] is not None and entry['location']['coord_source'] and entry['location']['verified_at']
 
     # Uncertain entries must stay explicitly unverified (never fabricated) and block exact taxi destinations.
-    for pid in ('pl_bj_badachu', 'pl_bj_huanghuacheng'):
-        entry = docs['beijing'][pid]
+    for city, pid in (
+        ('beijing', 'pl_bj_badachu'),
+        ('beijing', 'pl_bj_huanghuacheng'),
+        ('shanghai', 'pl_sh_chenshan'),
+    ):
+        entry = docs[city][pid]
         assert entry['location'] is None
         assert placelib.coord_status(entry) == 'unverified'
         assert placelib.can_generate_exact_taxi_destination(entry) is False
         assert app_places[pid]['lat'] is None and app_places[pid]['lng'] is None
+
+    # Non-finite coordinates (NaN / Inf) must never be classified as verified.
+    for bad_lat, bad_lng in ((float('nan'), 121.47), (31.23, float('inf')), (float('-inf'), 121.47)):
+        bad_entry = {'location': {'gcj02': {'lat': bad_lat, 'lng': bad_lng}}}
+        assert placelib.coord_status(bad_entry) == 'unverified'
+        assert placelib.can_generate_exact_taxi_destination(bad_entry) is False
 

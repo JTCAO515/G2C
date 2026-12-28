@@ -7,6 +7,7 @@ checked once, on the source, before the byte-identical copy is written; here a c
 the expected shape fails closed.
 """
 import json
+import math
 from pathlib import Path
 import re
 
@@ -77,15 +78,17 @@ def match_name(doc, name):
 
 
 def coord_status(place):
-    """Return 'verified' iff the place carries a numeric GCJ-02 point, else 'unverified'."""
+    """Return 'verified' iff the place carries a finite numeric GCJ-02 point, else 'unverified'."""
     loc = place.get('location') if isinstance(place, dict) else None
     point = loc.get('gcj02') if isinstance(loc, dict) else None
     if (
         isinstance(point, dict)
         and type(point.get('lat')) in (int, float)
         and not isinstance(point.get('lat'), bool)
+        and math.isfinite(point['lat'])
         and type(point.get('lng')) in (int, float)
         and not isinstance(point.get('lng'), bool)
+        and math.isfinite(point['lng'])
     ):
         return 'verified'
     return 'unverified'

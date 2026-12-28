@@ -117,6 +117,16 @@ def test_exact_taxi_destination_blocks_unverified_coords_and_preserves_provenanc
     assert taxi['coord_source'] == tiantan['location']['coord_source']
     assert taxi['verified_at'] == '2026-12-28'
 
-    for unverified in (badachu, huanghuacheng):
+    shanghai = places.load_city('shanghai')
+    chenshan = places.by_id(shanghai, 'pl_sh_chenshan')
+    assert chenshan is not None
+
+    for unverified in (badachu, huanghuacheng, chenshan):
         assert places.coord_status(unverified) == 'unverified'
         assert places.exact_taxi_destination(unverified) is None
+
+    # Non-finite floats (NaN / Inf) fail closed as unverified and never build a taxi destination.
+    for bad_lat, bad_lng in ((float('nan'), 116.4), (39.9, float('inf')), (float('-inf'), 116.4)):
+        corrupt = {'id': 'pl_bj_corrupt', 'location': {'gcj02': {'lat': bad_lat, 'lng': bad_lng}}}
+        assert places.coord_status(corrupt) == 'unverified'
+        assert places.exact_taxi_destination(corrupt) is None
