@@ -1,16 +1,23 @@
-"""Project-scoped QWeather observations, forecasts, and official alerts."""
+"""Project-scoped QWeather observations, forecasts, and official alerts (national GB/T 2260, B110-1 #I05).
+
+Upgrades from the legacy 3-city whitelist (`beijing`/`chengdu`/`shanghai`) to all 372 GB/T 2260
+cities (8-language aliases via `lio_weather.resolve_weather_city`), adds a 4-tier TTL cache
+(`alerts` < `current` < `hourly` < `daily`), and degrades safely with zero external calls (`$0`)
+when QWeather credentials are absent.
+"""
 
 from datetime import datetime
 import logging
-from threading import Lock
 from math import isfinite
 import re
+from threading import Lock
 from time import monotonic
 from typing import Annotated, Literal
 
 import httpx
 from pydantic import Field, model_validator
 
+from .lio_weather import degraded_weather_summary, resolve_weather_city
 from .plugin_tools import PluginError, register_plugin
 from .taxi_tools import WireModel
 from .travel_provider import ShortCache, check_status, checked_key, provider_client, read_reply, supplier_json
@@ -20,18 +27,59 @@ ROUTE = '/v1/tools/weather'
 VERSION = 'WEATHER.1'
 DAILY_LIMIT = 200
 HOST = re.compile(r'[a-z0-9-]{4,50}(?:\.yun)?\.qweatherapi\.com')
-CITY_POINTS = {'beijing': (39.90, 116.41), 'chengdu': (30.57, 104.07), 'shanghai': (31.23, 121.47)}
-PATHS = {'current': '/weather/v1/current', 'hourly': '/weather/v1/hourly',
-         'daily': '/weather/v1/daily', 'alerts': '/weatheralert/v1/current'}
+PATHS = {
+    'current': '/weather/v1/current',
+    'hourly': '/weather/v1/hourly',
+    'daily': '/weather/v1/daily',
+    'alerts': '/weatheralert/v1/current',
+}
+# 4-tier TTL strategy (seconds): alerts (45s) < current (600s) < hourly (1800s) < daily (10800s).
+CACHE_TTLS = {
+    'alerts': 45,
+    'current': 600,
+    'hourly': 1800,
+    'daily': 10800,
+}
+CACHE_MAX_ENTRIES = 512
 ATTRIBUTION = 'https://www.qweather.com/'
 _audit = logging.getLogger('cj_usage.audit')
+
+
+class _TieredCache(ShortCache):
+    """Thread-safe bounded cache tier with hit/miss counters (non-PII projected weather only)."""
+
+    def __init__(self, seconds, *, max_entries=CACHE_MAX_ENTRIES, clock=monotonic):
+        super().__init__(seconds, clock=clock)
+        self.max_entries = max_entries
+        self._lock = Lock()
+        self.hits = 0
+        self.misses = 0
+
+    def load(self, key, fetch):
+        with self._lock:
+            now = self.clock()
+            if key in self.entries:
+                expires, response = self.entries[key]
+                if now < expires:
+                    self.hits += 1
+                    self.entries.move_to_end(key)
+                    return response
+                del self.entries[key]
+        response = fetch()
+        with self._lock:
+            self.misses += 1
+            self.entries[key] = self.clock() + self.seconds, response
+            self.entries.move_to_end(key)
+            while len(self.entries) > self.max_entries:
+                self.entries.popitem(last=False)
+        return response
 
 
 class WeatherInput(WireModel):
     version: Literal['WEATHER.1']
     kind: Literal['current', 'hourly', 'daily', 'alerts']
-    language: Literal['zh', 'en']
-    city: Literal['beijing', 'chengdu', 'shanghai'] | None = None
+    language: Literal['zh', 'en', 'ja', 'ko', 'fr', 'es', 'ru', 'de']
+    city: Annotated[str, Field(min_length=1, max_length=120)] | None = None
     lat: Annotated[float, Field(ge=-90, le=90, allow_inf_nan=False)] | None = None
     lng: Annotated[float, Field(ge=-180, le=180, allow_inf_nan=False)] | None = None
 
@@ -40,12 +88,23 @@ class WeatherInput(WireModel):
         if self.city is None and None not in (self.lat, self.lng):
             return self
         if self.city is not None and self.lat is None and self.lng is None:
+            if resolve_weather_city(self.city, locale=self.language) is None:
+                raise ValueError('unknown weather city')
             return self
         raise ValueError('one location required')
 
+    def resolved_city(self):
+        if self.city is None:
+            return None
+        return resolve_weather_city(self.city, locale=self.language)
+
     def coordinates(self):
-        lat, lng = CITY_POINTS[self.city] if self.city else (self.lat, self.lng)
-        return f'{lat:.2f}', f'{lng:.2f}'
+        if self.city is not None:
+            resolved = resolve_weather_city(self.city, locale=self.language)
+            if resolved is None:
+                raise ValueError('unknown weather city')
+            return resolved.formatted_coordinates()
+        return f'{self.lat:.2f}', f'{self.lng:.2f}'
 
 
 def _text(value, limit=160):
@@ -147,17 +206,48 @@ def _project(kind, value):
 
 
 class QWeather:
-    def __init__(self, host, key, *, client=provider_client):
+    def __init__(self, host, key, *, client=provider_client, clock=monotonic, ttls=None):
         if not HOST.fullmatch(host):
             raise ValueError('invalid project API host')
         checked_key(key)
         self.host, self.key, self.client = host, key, client
-        self.cache = ShortCache(120)
-        self.alerts = ShortCache(45)
+        resolved_ttls = dict(CACHE_TTLS)
+        if ttls is not None:
+            for kind, seconds in ttls.items():
+                if kind not in CACHE_TTLS or type(seconds) is not int or seconds < 1:
+                    raise ValueError(f'invalid cache ttl for {kind!r}')
+                resolved_ttls[kind] = seconds
+        self.ttls = resolved_ttls
+        self.caches = {
+            kind: _TieredCache(seconds, clock=clock)
+            for kind, seconds in resolved_ttls.items()
+        }
+        # Preserve legacy attribute aliases for existing callers.
+        self.cache = self.caches['current']
+        self.alerts = self.caches['alerts']
+
+    @classmethod
+    def from_credentials(cls, host, key, *, client=provider_client, clock=monotonic, ttls=None):
+        """Return QWeather when valid host & key are supplied, else None (zero external calls)."""
+        if not host or not key:
+            return None
+        if not isinstance(host, str) or not isinstance(key, str):
+            return None
+        host = host.strip()
+        key = key.strip()
+        if not host or not key:
+            return None
+        return cls(host, key, client=client, clock=clock, ttls=ttls)
+
+    def cache_stats(self):
+        return {
+            kind: {'ttl_seconds': cache.seconds, 'hits': cache.hits, 'misses': cache.misses, 'size': len(cache.entries)}
+            for kind, cache in self.caches.items()
+        }
 
     def query(self, request, reserve):
         point = request.coordinates()
-        cache = self.alerts if request.kind == 'alerts' else self.cache
+        cache = self.caches[request.kind]
         return cache.load((request.kind, request.language, point), lambda: self._fetch(request, point, reserve))
 
     def _fetch(self, request, point, reserve):
@@ -179,6 +269,29 @@ class QWeather:
             raise PluginError(504, 'supplier_timeout') from None
         except (httpx.HTTPError, AttributeError, KeyError, TypeError, ValueError, RecursionError):
             raise PluginError(502, 'supplier_unavailable') from None
+
+
+def safe_weather_query(service, request, reserve=None):
+    """Execute QWeather query when configured; safely degrade with $0 external calls when service is None."""
+    if service is None:
+        if request.city is not None:
+            payload = degraded_weather_summary(
+                request.city, locale=request.language, reason='weather_provider_unconfigured',
+            )
+        else:
+            payload = {
+                'version': VERSION,
+                'available': False,
+                'degraded': True,
+                'reason': 'weather_provider_unconfigured',
+                'external_calls': 0,
+                'city': None,
+                'items': [],
+            }
+        payload['version'] = VERSION
+        payload['kind'] = request.kind
+        return payload
+    return service.query(request, reserve if reserve is not None else (lambda _op, _lim: None))
 
 
 class MonthlyCap:

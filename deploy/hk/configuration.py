@@ -347,6 +347,9 @@ PERF_SWITCHES_WORKER=frozenset({
     'CJ_GUARD_MODEL_RATE','CJ_GUARD_MODEL_BURST','CJ_GUARD_MODEL_FAILURES','CJ_GUARD_MODEL_OPEN_SECONDS',
     # #2239: the idle worker LISTENs for those notifications (30 s fallback scan kept).
     'CJ_WORKER_DELIVERY_NOTIFY',
+    # B110-1 (#I06, #3653): optional default-off exponential fallback/reconnect backoff for LISTEN/NOTIFY
+    # and single-turn Lio DB session reuse bounding peak physical DB connections per turn (pooled <= 6 + dedicated <= 1).
+    'CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF','CJ_WORKER_DB_SESSION_REUSE',
     # #2229 / #1729 c-1: see PERF_SWITCHES_API (common.env carries them in Hong Kong).
     'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON','CJ_LIO_SKIP_INTAKE_LATER'})
 # Names Hong Kong's common.env carries or may carry: what secret_setup.py writes, CJ_HOT_SWITCHES, four names set by hand, and every key the
@@ -368,6 +371,8 @@ COMMON_ENV_NAMES=frozenset({
     'CJ_LIO_TIMELINE_STATUS','CJ_LIO_TRIP_FACTS','CJ_LIO_USER_MAX_PENDING','CJ_MESSAGE_DELIVERY_NOTIFY',
     'CJ_WORKER_CONCURRENCY_LARGE','CJ_WORKER_DELIVERY_NOTIFY','CJ_WORKER_IDLE_BACKOFF_SECONDS',
     'CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
+    # B110-1 (#I06, #3653): adaptive NOTIFY backoff, single-turn DB session reuse, and PG17 profile name.
+    'CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF','CJ_WORKER_DB_SESSION_REUSE','CJ_HK_PG_PROFILE',
     # #2565: the formal pool roster and the shared M4 allowance overrides (see SIGNIN_POOL_SUBJECTS, M4_LIMITS).
     SIGNIN_POOL_SUBJECTS,M4_LIMITS,
     # #3019: pool accounts without Memory (see SIGNIN_POOL_MEMORY_OFF).

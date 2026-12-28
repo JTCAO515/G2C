@@ -381,7 +381,15 @@ S27_17_SOURCES = {
     'backend/cj_api/local_app.py': 'f04a14e06fde7e5ca9ee025eca607d2ca70c392d36dec26642e95cdbba80e055',
     'deploy/hk/configuration.py': '0ddbbd0f61190bca7f3d45ba4749efa409e16fff9f58c1a9bfb2c2f158d337ec',
 }
-PINNED_SOURCES = S27_17_SOURCES
+# #3304: S27.18 (Refs #3653, B110-1): deploy/hk/configuration.py registers default-off worker performance switches
+# CJ_WORKER_NOTIFY_ADAPTIVE_BACKOFF and CJ_WORKER_DB_SESSION_REUSE in PERF_SWITCHES_WORKER and COMMON_ENV_NAMES,
+# plus CJ_HK_PG_PROFILE in COMMON_ENV_NAMES (zero cleanup, erasure, RLS, or storage-registry change;
+# backend/storage-registry.json stays S27_15_REGISTRY_SHA256).
+S27_18_SOURCES = {
+    **S27_17_SOURCES,
+    'deploy/hk/configuration.py': 'ab032dd8f1808dc1c903217e1783402c8f634b87f203488da0e4a9cbc08fef81',
+}
+PINNED_SOURCES = S27_18_SOURCES
 
 
 class Refused(Exception):
