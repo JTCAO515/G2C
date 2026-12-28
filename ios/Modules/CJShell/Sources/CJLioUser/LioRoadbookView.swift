@@ -776,7 +776,8 @@ struct LioRoadbookView: View {
             // #1740: taxi, driver card, directions and booking through the shared row and the tool router.
             if !readingArchive {
                 LioPlaceActionRow(stop: stop, language: language, identifierPrefix: "lio.roadbook", compact: redesigned,
-                                  roadbook: book, savedPlans: savedPlans, selectedScope: selectedScope)
+                                  roadbook: book, savedPlans: savedPlans, selectedScope: selectedScope,
+                                  canvasStore: effectiveCanvasStore)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -989,15 +990,18 @@ struct LioRoadbookView: View {
         guard !readingArchive, let enricher, !filling else { return }
         filling = true
         notice = nil
-        let batches = LioRoadbookWire.batches(book.placesToFillIn())
+        // P1-3: capture the canvas-reconciled roadbook (`book`) rather than the initial unedited `roadbook`
+        // so offline detail saves never write back deleted stops.
+        let currentBook = book
+        let batches = LioRoadbookWire.batches(currentBook.placesToFillIn())
         let holder = LioRoadbookFillTask()
         filler = holder
         // The task gets only these bindings and values, never `self`: through its @State storage `self`
         // reaches the holder, which would keep the task alive after the screen closes (#1631 review).
         let state = LioRoadbookFillState(filled: $filled, notice: $notice, filling: $filling, kept: $kept)
-        let (roadbook, store, language) = (roadbook, store, language)
+        let (store, language) = (store, language)
         holder.task = Task {
-            await Self.fill(batches, enricher: enricher, roadbook: roadbook, store: store, language: language,
+            await Self.fill(batches, enricher: enricher, roadbook: currentBook, store: store, language: language,
                             state: state)
         }
     }

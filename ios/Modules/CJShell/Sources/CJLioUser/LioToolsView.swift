@@ -20,6 +20,7 @@ struct LioToolsView: View {
     @Namespace private var picksZoomNamespace
     @Environment(\.lioRoadbookDirectory) private var roadbookDirectory
     @Environment(\.lioSavedPlans) private var savedPlans
+    @Environment(\.lioJourneyStore) private var journey
     @Environment(\.lioMenuService) private var menuService
     @Environment(\.lioConsent) private var consent
     @Environment(\.lioToolServices) private var services
@@ -63,6 +64,7 @@ struct LioToolsView: View {
         context.hotelFinder = hotelFinder
         context.roadbookDirectory = roadbookDirectory
         context.savedPlans = savedPlans
+        context.journeyStore = journey
         context.menuService = menuService
         context.aiProcessingAllowed = consent.allowsAIProcessing
         return context

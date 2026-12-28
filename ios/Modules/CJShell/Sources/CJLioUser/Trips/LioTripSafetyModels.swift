@@ -1,5 +1,8 @@
 import CJTripClient
 import Foundation
+#if canImport(SwiftUI)
+import SwiftUI
+#endif
 
 // MARK: - P02: Stay Hotel Context & Strict (journeyID, cityKey, checkIn..checkOut) Resolution
 
@@ -35,8 +38,8 @@ struct LioStayHotelContext: Equatable, Sendable {
 
     /// The stay binding to persist when the traveler explicitly confirms or saves a hotel in this context.
     func binding(for place: LioTaxiPlace) -> LioStayHotel.StayBinding {
-        let placeCity = LioTripsCityResolver.cityID(from: place.addressZH)
-            ?? LioTripsCityResolver.cityID(from: place.addressEN)
+        let placeCity = LioTripsCityResolver.cityID(fromAddress: place.addressZH)
+            ?? LioTripsCityResolver.cityID(fromAddress: place.addressEN)
             ?? LioTripsCityResolver.cityID(from: place.nameZH)
             ?? LioTripsCityResolver.cityID(from: place.nameEN)
         let effectiveCity = placeCity ?? activeCityKey
@@ -55,6 +58,121 @@ struct LioStayHotelContext: Equatable, Sendable {
             checkIn: checkIn,
             checkOut: checkOut
         )
+    }
+
+    /// Builds the active `LioStayHotelContext` for any trip-aware surface (Trips, Tools, Show Cards, Arrival,
+    /// Hotel Search) so all return-to-hotel / driver-card entry points share the exact same city/trip/date guard.
+    @MainActor static func active(
+        profile: LioTripProfile?,
+        plans: [LioPlanSummary],
+        endedPlanIDs: Set<String> = [],
+        journey: LioJourneyStore?,
+        canvas: LioTripCanvas? = nil,
+        explicitCityID: String? = nil,
+        now: Date = .now,
+        timeZone: TimeZone = .current,
+        language: LioLanguage = .english
+    ) -> LioStayHotelContext {
+        let checklist = LioTripChecklist(.init(
+            now: now,
+            timeZone: timeZone,
+            profile: profile,
+            plans: plans,
+            endedPlanIDs: endedPlanIDs,
+            ticks: LioTripTicks(),
+            entry: nil,
+            arrivalChecklist: nil,
+            hotelSaved: nil,
+            showCards: false,
+            attractionBooking: false,
+            scheduledReminders: [],
+            reminderScope: LioAttractionReminderScope(account: nil),
+            business: nil,
+            routableTools: []
+        ))
+        let journeyAllowed = LioTripChangeBoardGate.allowsJourney(journey)
+        let journeyTripID = journeyAllowed ? journey?.visibleSnapshot?.trip?.tripID : nil
+        let isJourneyTrip = journeyAllowed && (checklist.plan?.tripID == nil || checklist.plan?.tripID == journeyTripID)
+        let snapshot = isJourneyTrip ? journey?.visibleSnapshot : nil
+        let todayDayNumber: Int? = switch checklist.phase {
+        case .arrivalDay: 1
+        case .inChina(let day), .departureDay(let day): day
+        case .beforeTrip, .ended: nil
+        }
+        let resolvedCity = LioTripsTodayProjection.resolveCity(
+            journeySnapshot: snapshot,
+            plan: checklist.plan,
+            profileCityID: profile?.cityID,
+            todayDayNumber: todayDayNumber,
+            language: language
+        ).id
+        let isMultiCity = canvas?.isMultiCity ?? checklist.plan.map { LioTripCanvas(plan: $0).isMultiCity } ?? false
+        let activeJourneyID = (isJourneyTrip ? snapshot?.journey?.journeyID : nil) ?? checklist.plan?.tripID
+        return LioStayHotelContext(
+            journeyID: activeJourneyID,
+            activeCityKey: explicitCityID ?? resolvedCity,
+            today: checklist.today,
+            tripArrival: checklist.arrival,
+            tripLastDay: checklist.lastDay,
+            phase: checklist.phase,
+            isMultiCityTrip: isMultiCity
+        )
+    }
+
+    /// Reads the signed-in account's on-disk `trip-home.json` and `savedPlans` alongside the active `LioJourneyStore`
+    /// to produce a live `LioStayHotelContext` for tool pages opened outside `LioTripHome`.
+    @MainActor static func activeFromDisk(
+        roadbookDirectory: URL?,
+        isCurrent: @escaping @MainActor () -> Bool,
+        savedPlans: LioSavedPlansModel?,
+        journey: LioJourneyStore?,
+        fallbackCityID: String? = nil,
+        now: Date = .now,
+        timeZone: TimeZone = .current,
+        language: LioLanguage = .english
+    ) -> LioStayHotelContext {
+        var profile: LioTripProfile?
+        var endedPlanIDs = Set<String>()
+        var canvas: LioTripCanvas?
+        let plans = savedPlans?.plans ?? []
+        if let roadbookDirectory, isCurrent() {
+            let messageDirectory = roadbookDirectory.deletingLastPathComponent()
+            let homeDir = LioTripHomeStore.storageDirectory(inMessageDirectory: messageDirectory)
+            let homeStore = LioTripHomeStore(directory: homeDir, isCurrent: isCurrent)
+            if let snapshot = try? homeStore.load() {
+                profile = snapshot.profile
+                endedPlanIDs = Set(snapshot.endedPlanIDs ?? [])
+            }
+            let journeyTripID = LioTripChangeBoardGate.allowsJourney(journey) ? journey?.visibleSnapshot?.trip?.tripID : nil
+            let fallbackActivePlanID = plans.first(where: { !endedPlanIDs.contains($0.tripID) })?.tripID
+            if let activePlanID = journeyTripID ?? profile?.planID ?? fallbackActivePlanID {
+                let canvasStore = LioTripCanvasStore(directory: homeDir, isCurrent: isCurrent)
+                canvas = try? canvasStore.canvas(for: activePlanID)
+            }
+        }
+        let base = active(
+            profile: profile,
+            plans: plans,
+            endedPlanIDs: endedPlanIDs,
+            journey: journey,
+            canvas: canvas,
+            explicitCityID: nil,
+            now: now,
+            timeZone: timeZone,
+            language: language
+        )
+        if base.activeCityKey == nil, let fallbackCityID {
+            return LioStayHotelContext(
+                journeyID: base.journeyID,
+                activeCityKey: fallbackCityID,
+                today: base.today,
+                tripArrival: base.tripArrival,
+                tripLastDay: base.tripLastDay,
+                phase: base.phase,
+                isMultiCityTrip: base.isMultiCityTrip
+            )
+        }
+        return base
     }
 
     private static func cleaned(_ value: String?) -> String? {
@@ -192,7 +310,60 @@ enum LioStayHotelMatcher {
 
         return .confirmed(hotel)
     }
+
+    /// Fail-closed helper for tool entry points (Show Cards, Arrival Taxi, Check-in task).
+    /// When `context` is available, requires full `resolve(hotel:context:)` confirmation;
+    /// when `context` is nil, still refuses legacy unbound hotels (`stayBinding == nil`).
+    static func confirmedHotelForTool(_ hotel: LioStayHotel?, context: LioStayHotelContext?) -> LioStayHotel? {
+        guard let hotel else { return nil }
+        if let context {
+            return resolve(hotel: hotel, context: context).confirmedHotel
+        }
+        return hotel.stayBinding != nil ? hotel : nil
+    }
+
+    /// Trip-scoped hotel gate for Full Plan multi-city views (`LioTripCanvasScreen`):
+    /// strictly rejects unbound legacy saves (`stayBinding == nil`), ended trips, other journeys,
+    /// and hotels whose stay window (`checkIn..checkOut`) does not overlap this trip's dates (P0).
+    static func tripScopedHotel(
+        _ hotel: LioStayHotel?,
+        journeyID: String?,
+        tripArrival: LioTripDay?,
+        tripLastDay: LioTripDay?,
+        today: LioTripDay,
+        phase: LioTripPhase
+    ) -> LioStayHotel? {
+        guard let hotel else { return nil }
+        if case .ended = phase { return nil }
+        guard let binding = hotel.stayBinding else { return nil }
+        let cleanJourneyID = journeyID?.trimmingCharacters(in: .whitespacesAndNewlines)
+        let effectiveJourneyID = (cleanJourneyID?.isEmpty == false) ? cleanJourneyID : nil
+        if let boundJourneyID = binding.journeyID {
+            guard let effectiveJourneyID, boundJourneyID == effectiveJourneyID else { return nil }
+        } else if effectiveJourneyID != nil {
+            return nil
+        }
+        if binding.checkIn != nil || binding.checkOut != nil {
+            if let tripStart = tripArrival {
+                let tripEnd = max(tripStart, tripLastDay ?? tripStart)
+                let stayStart = binding.checkIn ?? binding.checkOut ?? tripStart
+                let stayEnd = max(stayStart, binding.checkOut ?? binding.checkIn ?? tripEnd)
+                guard (stayStart...stayEnd).overlaps(tripStart...tripEnd) else { return nil }
+            } else if let checkOut = binding.checkOut, today > checkOut {
+                return nil
+            }
+        }
+        return hotel
+    }
 }
+
+#if canImport(SwiftUI)
+extension EnvironmentValues {
+    /// Active trip/city/stay-window context propagated to Arrival Mode, Show Cards, Back to Hotel,
+    /// and Hotel Search so every surface validates saved hotels through `LioStayHotelMatcher` (P02).
+    @Entry var lioStayHotelContext: LioStayHotelContext? = nil
+}
+#endif
 
 enum LioStayHotelSafetyCopy {
     static func lastSavedBadge(_ language: LioLanguage) -> String {
@@ -325,6 +496,10 @@ enum LioTripTransitResolver {
     private static let departureKeywordsEN = ["departure", "depart", "return flight", "return train", "outbound", "homebound", "fly home", "leaving china", "flight home", "back home"]
     private static let explicitReturnKeywordsZH = ["离境", "返程", "回程", "回国", "返航", "送机"]
     private static let explicitReturnKeywordsEN = ["return flight", "return train", "homebound", "fly home", "leaving china", "flight home", "back home"]
+    private static let explicitInboundKeywordsZH = ["入境", "来程", "落地", "接机"]
+    private static let explicitInboundKeywordsEN = ["inbound", "landing", "land in", "fly in"]
+    private static let crossBorderRailKeywordsZH = ["西九龙", "香港", "跨境", "离境", "返程", "回程", "回国"]
+    private static let crossBorderRailKeywordsEN = ["west kowloon", "hong kong", "kowloon", "cross-border", "departure", "depart", "return", "outbound"]
     private static let railKeywordsZH = ["高铁", "动车", "火车", "列车"]
     private static let railKeywordsEN = ["high-speed", "hsr", "bullet train", "train", "rail"]
     private static let arrivalKeywordsZH = ["抵达", "入境", "落地", "来程", "到达", "接机", "抵京", "抵沪"]
@@ -344,7 +519,8 @@ enum LioTripTransitResolver {
         return nil
     }
 
-    /// Infers the direction of a `fixed_items` transport entry from explicit hint, keywords, mode, and date.
+    /// Infers the direction of a `fixed_items` transport entry from explicit hint, unambiguous keywords,
+    /// trip date position (strictly ahead of generic "depart"/"departure" and `hasRail`), and mode (P1-6).
     static func direction(
         of item: LioTripsFixedItemStatus,
         arrivalDay: LioTripDay?,
@@ -352,28 +528,19 @@ enum LioTripTransitResolver {
     ) -> LioTransitDirection? {
         if let hint = item.directionHint { return hint }
         let combined = [item.description, item.startPlace, item.endPlace].compactMap { $0 }.joined(separator: " ")
-        if let byText = directionFromText(combined, code: extractTransitCode(from: item.description)) {
-            return byText
-        }
-        if let itemDate = item.startDate ?? item.endDate {
-            if let departureDay, let arrivalDay, departureDay > arrivalDay {
-                if itemDate == departureDay { return .departure }
-                if itemDate == arrivalDay { return .arrival }
-                if itemDate > arrivalDay && itemDate < departureDay { return .intercity }
-            } else if let departureDay, itemDate == departureDay, arrivalDay == nil {
-                return .departure
-            } else if let arrivalDay, itemDate == arrivalDay {
-                return .arrival
-            }
-        }
-        if let code = extractTransitCode(from: item.description),
-           case .train? = LioTravelNumber(code) {
-            return .intercity
-        }
-        return nil
+        let code = extractTransitCode(from: item.description)
+        return resolveDirection(
+            text: combined,
+            code: code,
+            itemDate: item.startDate ?? item.endDate,
+            arrivalDay: arrivalDay,
+            departureDay: departureDay,
+            dayNumber: nil,
+            totalDays: nil
+        )
     }
 
-    /// Infers the direction of a stop card from its text, date, and position in the itinerary.
+    /// Infers the direction of a stop card from its text, date, and position in the itinerary (P1-6).
     static func stopDirection(
         nameZH: String,
         nameEN: String,
@@ -385,23 +552,70 @@ enum LioTripTransitResolver {
     ) -> LioTransitDirection? {
         let combined = "\(nameZH) \(nameEN)"
         let code = extractTransitCode(from: nameEN) ?? extractTransitCode(from: nameZH)
-        if let byText = directionFromText(combined, code: code) {
-            return byText
+        return resolveDirection(
+            text: combined,
+            code: code,
+            itemDate: stopDate,
+            arrivalDay: arrivalDay,
+            departureDay: departureDay,
+            dayNumber: dayNumber,
+            totalDays: totalDays
+        )
+    }
+
+    private static func resolveDirection(
+        text: String,
+        code: String?,
+        itemDate: LioTripDay?,
+        arrivalDay: LioTripDay?,
+        departureDay: LioTripDay?,
+        dayNumber: Int?,
+        totalDays: Int?
+    ) -> LioTransitDirection? {
+        let lower = text.lowercased()
+        let hasExplicitReturn = explicitReturnKeywordsZH.contains(where: text.contains)
+            || explicitReturnKeywordsEN.contains(where: lower.contains)
+        let hasExplicitInbound = explicitInboundKeywordsZH.contains(where: text.contains)
+            || explicitInboundKeywordsEN.contains(where: lower.contains)
+
+        // 1. Unambiguous international/return or inbound keywords win immediately.
+        if hasExplicitReturn && !hasExplicitInbound { return .departure }
+        if hasExplicitInbound && !hasExplicitReturn { return .arrival }
+
+        // 2. Date position within a multi-day trip (P1-6):
+        //    - Strictly between arrivalDay and departureDay -> `.intercity` (protects mid-trip domestic flights
+        //      whose descriptions contain generic "depart"/"departure").
+        //    - On departureDay -> `.departure` (protects departure-day cross-border HSR like West Kowloon
+        //      instead of downgrading it to `.intercity` via `hasRail`).
+        //    - On arrivalDay -> `.arrival`.
+        if let itemDate {
+            if let arrivalDay, let departureDay, departureDay > arrivalDay {
+                if itemDate > arrivalDay && itemDate < departureDay { return .intercity }
+                if itemDate == departureDay { return .departure }
+                if itemDate == arrivalDay { return .arrival }
+            } else if let departureDay, itemDate == departureDay, arrivalDay == nil {
+                return .departure
+            } else if let arrivalDay, itemDate == arrivalDay {
+                return .arrival
+            }
         }
-        if let stopDate, let arrivalDay, let departureDay, departureDay > arrivalDay {
-            if stopDate == departureDay { return .departure }
-            if stopDate == arrivalDay { return .arrival }
-            if stopDate > arrivalDay && stopDate < departureDay { return .intercity }
-        }
+
+        // 3. Explicit multi-day index position when dates are absent.
         if let dayNumber, let totalDays, totalDays > 1 {
-            if dayNumber == totalDays { return .departure }
-            if dayNumber == 1 { return .arrival }
             if dayNumber > 1 && dayNumber < totalDays { return .intercity }
+            if dayNumber == totalDays {
+                let hasCrossBorderOrDeparture = crossBorderRailKeywordsZH.contains(where: text.contains)
+                    || crossBorderRailKeywordsEN.contains(where: lower.contains)
+                    || departureKeywordsZH.contains(where: text.contains)
+                    || departureKeywordsEN.contains(where: lower.contains)
+                if hasCrossBorderOrDeparture { return .departure }
+                return directionFromText(text, code: code) ?? .departure
+            }
+            if dayNumber == 1 { return .arrival }
         }
-        if let code, case .train? = LioTravelNumber(code) {
-            return .intercity
-        }
-        return nil
+
+        // 4. Undated text & mode heuristics.
+        return directionFromText(text, code: code)
     }
 
     /// Resolves the transit banner for Trips → Now strictly by phase direction.

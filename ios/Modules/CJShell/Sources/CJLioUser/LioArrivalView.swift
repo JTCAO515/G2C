@@ -340,6 +340,8 @@ struct LioArrivalView: View {
     @AppStorage(LioArrivalProgress.storageKey) private var storedProgress = ""
     /// Back to Hotel's store when that tool is on (#1741); the taxi step goes to "my hotel" when one is saved.
     @Environment(\.lioReturnHotelStore) private var returnHotelStore
+    /// P0: active trip/city/date context so Arrival Mode taxi never auto-fills a cross-city or unbound hotel.
+    @Environment(\.lioStayHotelContext) private var stayHotelContext
 
     private var progress: LioArrivalProgress { LioArrivalProgress(stored: storedProgress) }
 
@@ -415,10 +417,15 @@ struct LioArrivalView: View {
         case .internet: LioArrivalInternetView(language: language)
         case .transfer: LioArrivalTransferView(language: language)
         case .taxi:
-            // A damaged hotel file reads as no hotel, as on Back to Hotel itself.
-            LioArrivalTaxiView(language: language,
-                               tripHotel: LioArrivalHotel.destination(myHotel: (try? returnHotelStore?.load()) ?? nil,
-                                                                      tripHotels: hotels))
+            // P0: validate saved hotel against active trip/city/stay-window before auto-filling Arrival Mode taxi.
+            LioArrivalTaxiView(
+                language: language,
+                tripHotel: LioArrivalHotel.confirmedDestination(
+                    myHotel: (try? returnHotelStore?.load()) ?? nil,
+                    context: stayHotelContext,
+                    tripHotels: hotels
+                )
+            )
         case .emergency: LioLocalSupportView(language: language)
         }
     }

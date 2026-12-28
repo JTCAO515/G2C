@@ -33,6 +33,8 @@ struct LioHotelOffersView: View {
     let finder: LioHotelFinder
     var commerceHotelEnabled: Bool = LioHotelL2Feature.isEnabled()
     var previewModeEnabled: Bool = LioCommercePreviewModeFeature.isEnabled()
+    /// P1-5: active trip context supplying the current `journeyID` when binding "Set as my hotel".
+    var stayHotelContext: LioStayHotelContext? = nil
     @State private var city = ""
     @State private var landmark = ""
     @State private var checkIn = Date()
@@ -50,6 +52,7 @@ struct LioHotelOffersView: View {
     /// Back to Hotel (#1573): set only when `G2CShowCardEnabled` is on, so the button is hidden otherwise.
     @Environment(\.lioReturnHotelStore) private var returnHotelStore
     @Environment(\.lioReturnHotelModel) private var returnHotelModel
+    @Environment(\.lioStayHotelContext) private var envStayHotelContext
     @State private var stayMark = LioStayHotelMark()
     @FocusState private var typing: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -60,11 +63,13 @@ struct LioHotelOffersView: View {
     /// travel profile (#1739). Nothing is searched until the traveller taps search.
     init(language: LioLanguage, finder: LioHotelFinder, city: String = "", checkIn: LioTripDay? = nil,
          nights: Int? = nil, commerceHotelEnabled: Bool = LioHotelL2Feature.isEnabled(),
-         previewModeEnabled: Bool = LioCommercePreviewModeFeature.isEnabled()) {
+         previewModeEnabled: Bool = LioCommercePreviewModeFeature.isEnabled(),
+         stayHotelContext: LioStayHotelContext? = nil) {
         self.language = language
         self.finder = finder
         self.commerceHotelEnabled = commerceHotelEnabled
         self.previewModeEnabled = previewModeEnabled
+        self.stayHotelContext = stayHotelContext
         _city = State(initialValue: city)
         if let checkIn {
             let start = checkIn.start(in: LioHotelSearch.calendar.timeZone)
@@ -517,13 +522,17 @@ struct LioHotelOffersView: View {
         do {
             // Audit P1-09: never swallow load errors as nil, which would wipe roomNumber/phone on overwrite.
             let current = try store.load(requiresReadableArchive: true)
-            let cityKey = LioTripsCityResolver.cityID(from: offer.taxiPlace.addressZH)
-                ?? LioTripsCityResolver.cityID(from: offer.taxiPlace.addressEN)
+            let activeContext = stayHotelContext ?? envStayHotelContext
+            // P1-1 & P1-5: parse administrative city prefix first and bind to the active trip's journeyID
+            // (NEVER copy an old hotel's stale `current?.stayBinding?.journeyID`).
+            let cityKey = LioTripsCityResolver.cityID(fromAddress: offer.taxiPlace.addressZH)
+                ?? LioTripsCityResolver.cityID(fromAddress: offer.taxiPlace.addressEN)
                 ?? LioTripsCityResolver.cityID(from: city)
+                ?? activeContext?.activeCityKey
             let checkInDay = LioTripDay(date: checkIn, timeZone: LioHotelSearch.calendar.timeZone)
             let checkOutDay = LioTripDay(date: checkOut, timeZone: LioHotelSearch.calendar.timeZone)
             let binding = LioStayHotel.StayBinding(
-                journeyID: current?.stayBinding?.journeyID,
+                journeyID: activeContext?.journeyID,
                 cityKey: cityKey,
                 checkIn: checkInDay,
                 checkOut: max(checkInDay, checkOutDay)

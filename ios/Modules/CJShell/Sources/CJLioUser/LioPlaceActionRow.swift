@@ -17,13 +17,15 @@ struct LioPlaceActionRow: View {
     var roadbook: LioRoadbook?
     var savedPlans: LioSavedPlansModel?
     var selectedScope: LioTaxiTripPlaces.SelectedScope?
+    var canvasStore: LioTripCanvasStore? = nil
     @Environment(LioRouter.self) private var router: LioRouter?
     @Environment(\.lioTaxiEntry) private var taxiEntry
     @Environment(\.lioTaxiSelectedScope) private var liveScope
 
     private var canUseStop: Bool {
         guard let roadbook else { return true }
-        return roadbook.selectionAccess(opened: selectedScope, current: liveScope, saved: savedPlans) == .current
+        return roadbook.selectionAccess(opened: selectedScope, current: liveScope, saved: savedPlans,
+                                        canvasStore: canvasStore) == .current
     }
 
     @State private var showingDriver = false
@@ -38,7 +40,7 @@ struct LioPlaceActionRow: View {
         var actions = LioPlaceActions(stop: stop) { routable && visible.contains($0) }
         if let roadbook {
             actions.bindTaxi(in: roadbook, stopID: stop.id, saved: savedPlans, candidates: taxiEntry?.tripPlaces ?? [],
-                             selectedScope: selectedScope)
+                             selectedScope: selectedScope, canvasStore: canvasStore)
         }
         return actions
     }

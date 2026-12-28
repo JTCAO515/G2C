@@ -84,6 +84,8 @@ struct LioTripTaskPage: View {
     let profile: LioTripProfile?
     let tools: LioTripHomeTools
     let now: Date
+    /// P0: active trip/city/stay-window context propagated to Back to Hotel, Show Cards, and Arrival Mode.
+    var hotelContext: LioStayHotelContext? = nil
     @Environment(\.lioTaxiEntry) private var taxiEntry
 
     var body: some View {
@@ -93,9 +95,13 @@ struct LioTripTaskPage: View {
         case .payment:
             LioPaymentGuideView(language: language)
         case .internet:
-            if let arrival = tools.arrival { arrival.internetPage() }
+            if let arrival = tools.arrival {
+                arrival.internetPage()
+                    .environment(\.lioStayHotelContext, hotelContext)
+            }
         case .hotel:
-            LioReturnHotelView(language: language, store: tools.hotelStore, detailsStore: tools.detailsStore, taxiEntry: taxiEntry)
+            LioReturnHotelView(language: language, store: tools.hotelStore, detailsStore: tools.detailsStore,
+                               taxiEntry: taxiEntry, bindingContext: hotelContext)
         case .booking(let id, let visit, _, _):
             if let rule = LioAttractionBookingRule.all.first(where: { $0.id == id }), let reminders = tools.reminders {
                 LioAttractionBookingDetail(rule: rule, language: language, reminders: reminders, today: now,
@@ -104,9 +110,16 @@ struct LioTripTaskPage: View {
         case .medicalCard:
             LioLocalSupportView(language: language)
         case .landing:
-            if let arrival = tools.arrival { arrival.checklistPage(profile) }
+            if let arrival = tools.arrival {
+                arrival.checklistPage(profile)
+                    .environment(\.lioStayHotelContext, hotelContext)
+            }
         case .checkIn:
-            LioShowCardsView(language: language, hotel: tools.savedHotel(), detailsStore: tools.detailsStore)
+            LioShowCardsView(
+                language: language,
+                hotel: LioStayHotelMatcher.confirmedHotelForTool(tools.savedHotel(), context: hotelContext),
+                detailsStore: tools.detailsStore
+            )
         case .business, .arrival, .local:
             // Business items and the "local" step open a tool through the router, and the "arrival" step opens a
             // question sheet (#1979); none has a page here.

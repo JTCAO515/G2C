@@ -19,6 +19,7 @@ struct LioReturnHotelView: View {
     @State private var sheet: Sheet?
     @State private var notice: String?
     @Environment(\.lioReturnHotelModel) private var returnHotelModel
+    @Environment(\.lioStayHotelContext) private var envBindingContext
 
     private enum Sheet: String, Identifiable {
         case taxi, driver, choose
@@ -38,11 +39,20 @@ struct LioReturnHotelView: View {
         _phone = State(initialValue: initialHotel?.phone ?? "")
     }
 
+    private var effectiveBindingContext: LioStayHotelContext? {
+        bindingContext ?? envBindingContext
+    }
+
     private var hotelResolution: LioStayHotelResolution {
-        guard let bindingContext else {
-            return hotel.map { .confirmed($0) } ?? .none
+        if let context = effectiveBindingContext {
+            return LioStayHotelMatcher.resolve(hotel: hotel, context: context)
         }
-        return LioStayHotelMatcher.resolve(hotel: hotel, context: bindingContext)
+        guard let hotel else { return .none }
+        // P0: never auto-confirm a legacy hotel with no StayBinding even when opened without a trip context.
+        guard hotel.stayBinding != nil else {
+            return .lastSavedNeedsConfirmation(hotel: hotel, reason: .unconfirmedBinding)
+        }
+        return .confirmed(hotel)
     }
 
     private var confirmedHotel: LioStayHotel? { hotelResolution.confirmedHotel }
@@ -126,8 +136,14 @@ struct LioReturnHotelView: View {
             case .choose:
                 LioStayHotelPicker(language: language, tripPlaces: taxiEntry?.tripPlaces ?? [],
                                    search: taxiEntry?.service.search,
-                                   preferredCityKey: bindingContext?.activeCityKey) { place, source in
-                    let binding = bindingContext?.binding(for: place)
+                                   preferredCityKey: effectiveBindingContext?.activeCityKey) { place, source in
+                    let binding = effectiveBindingContext?.binding(for: place)
+                        ?? LioStayHotel.StayBinding(
+                            cityKey: LioTripsCityResolver.cityID(fromAddress: place.addressZH)
+                                ?? LioTripsCityResolver.cityID(fromAddress: place.addressEN)
+                                ?? LioTripsCityResolver.cityID(from: place.nameZH)
+                                ?? LioTripsCityResolver.cityID(from: place.nameEN)
+                        )
                     save(LioStayHotel(place: place, roomNumber: nil, stayBinding: binding, source: source))
                     self.sheet = nil
                 }
@@ -256,9 +272,11 @@ struct LioReturnHotelView: View {
             }
             .buttonStyle(LioPrimaryButtonStyle())
             .accessibilityIdentifier("lio.return-hotel.last-saved.choose")
-            if hotelResolution.canConfirmInPlace, let bindingContext {
+            if hotelResolution.canConfirmInPlace {
                 Button {
-                    save(saved.with(stayBinding: bindingContext.binding(for: saved.place)))
+                    let binding = effectiveBindingContext?.binding(for: saved.place)
+                        ?? LioStayHotel.StayBinding(cityKey: saved.resolvedCityKey)
+                    save(saved.with(stayBinding: binding))
                 } label: {
                     Text(LioStayHotelSafetyCopy.confirmForThisStayAction(language))
                 }
@@ -350,7 +368,7 @@ struct LioStayHotelPicker: View {
     let choose: (LioTaxiPlace, LioStayHotel.Source) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
-    @State private var city: LioTaxiCity
+    @State private var city: LioTaxiCity?
     @State private var results: [LioTaxiPlace] = []
     @State private var searching = false
     @State private var failed = false
@@ -366,7 +384,8 @@ struct LioStayHotelPicker: View {
         self.tripPlaces = tripPlaces
         self.search = search
         self.choose = choose
-        let initialCity = preferredCityKey.flatMap { LioTaxiCity(rawValue: $0.lowercased()) } ?? .beijing
+        // P2-3: align with LioTaxiPlacePicker — stay unselected when city is unknown or outside the 8 cities.
+        let initialCity = preferredCityKey.flatMap { LioTaxiCity(rawValue: $0.lowercased()) }
         _city = State(initialValue: initialCity)
     }
 
@@ -376,10 +395,23 @@ struct LioStayHotelPicker: View {
                 if let search {
                     Section(language.text("Search for your hotel", "搜索你的酒店")) {
                         Picker(language.text("City", "城市"), selection: $city) {
-                            ForEach(LioTaxiCity.allCases) { Text(language == .chinese ? $0.nameZH : $0.nameEN).tag($0) }
+                            Text(LioTaxiCityConfirmation.chooseCityLabel(language))
+                                .tag(LioTaxiCity?.none)
+                            ForEach(LioTaxiCity.allCases) { option in
+                                Text(language == .chinese ? option.nameZH : option.nameEN)
+                                    .tag(Optional(option))
+                            }
+                        }
+                        .accessibilityIdentifier("lio.return-hotel.city")
+                        if city == nil {
+                            Text(LioTaxiCityConfirmation.confirmCityPrompt(language))
+                                .font(.footnote)
+                                .foregroundStyle(LioTheme.inkSecondary)
+                                .accessibilityIdentifier("lio.return-hotel.city-prompt")
                         }
                         TextField(language.text("Hotel name or address", "酒店名或地址"), text: $query)
                             .submitLabel(.search)
+                            .disabled(city == nil)
                             .onSubmit { run(search) }
                             .accessibilityIdentifier("lio.return-hotel.search")
                         if searching { ProgressView() }
@@ -433,6 +465,7 @@ struct LioStayHotelPicker: View {
     }
 
     private func run(_ search: @escaping @MainActor @Sendable (LioTaxiSearchQuery) async throws -> [LioTaxiPlace]) {
+        guard let selectedCity = city else { return }
         let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
         searching = true
@@ -440,7 +473,7 @@ struct LioStayHotelPicker: View {
         Task {
             defer { searching = false }
             do {
-                results = try await search(LioTaxiSearchQuery(text: text, city: city, near: nil, english: language == .english))
+                results = try await search(LioTaxiSearchQuery(text: text, city: selectedCity, near: nil, english: language == .english))
             } catch {
                 results = []
                 failed = true
@@ -456,20 +489,21 @@ import SwiftUI
 extension LioReturnHotelTools {
     /// The Back to Hotel page for the Tools tab; Debug `--lio-return-hotel-preview` shows sample data.
     @ViewBuilder static func page(language: LioLanguage, roadbookDirectory: URL?, taxiEntry: LioTaxiEntry?,
-                                  isCurrent: @escaping @MainActor () -> Bool) -> some View {
+                                  isCurrent: @escaping @MainActor () -> Bool,
+                                  bindingContext: LioStayHotelContext? = nil) -> some View {
         #if DEBUG
         if LioReturnHotelPreview.requested {
             LioReturnHotelView(language: language, store: nil, taxiEntry: taxiEntry ?? LioReturnHotelPreview.taxiEntry,
-                               initialHotel: LioReturnHotelPreview.hotel)
+                               initialHotel: LioReturnHotelPreview.hotel, bindingContext: bindingContext)
         } else {
             LioReturnHotelView(language: language, store: hotelStore(roadbookDirectory: roadbookDirectory, isCurrent: isCurrent),
                                detailsStore: detailsStore(roadbookDirectory: roadbookDirectory, isCurrent: isCurrent),
-                               taxiEntry: taxiEntry)
+                               taxiEntry: taxiEntry, bindingContext: bindingContext)
         }
         #else
         LioReturnHotelView(language: language, store: hotelStore(roadbookDirectory: roadbookDirectory, isCurrent: isCurrent),
                            detailsStore: detailsStore(roadbookDirectory: roadbookDirectory, isCurrent: isCurrent),
-                           taxiEntry: taxiEntry)
+                           taxiEntry: taxiEntry, bindingContext: bindingContext)
         #endif
     }
 
@@ -500,7 +534,9 @@ enum LioReturnHotelPreview {
                                                 addressZH: "北京市东城区王府井东街8号",
                                                 addressEN: "8 Wangfujing East Street, Dongcheng, Beijing",
                                                 coordinate: .init(latitude: 39.9139, longitude: 116.4143, referenceSystem: .gcj02)),
-                            roomNumber: "1208", source: .hotelSearch)
+                            roomNumber: "1208",
+                            stayBinding: .init(cityKey: "beijing"),
+                            source: .hotelSearch)
     }
 
     /// A throwaway folder so the hotel search preview can show "Set as my hotel".

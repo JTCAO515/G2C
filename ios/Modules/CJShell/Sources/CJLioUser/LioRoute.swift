@@ -58,7 +58,8 @@ struct LioRoute: Hashable, Sendable, Identifiable {
 
     @MainActor func fromRoadbook(_ book: LioRoadbook, stopID: String, saved: LioSavedPlansModel?,
                                  candidates: [LioTaxiPlace],
-                                 selectedScope: LioTaxiTripPlaces.SelectedScope? = nil) -> Self? {
+                                 selectedScope: LioTaxiTripPlaces.SelectedScope? = nil,
+                                 canvasStore: LioTripCanvasStore? = nil) -> Self? {
         guard tool == .taxi, book.source == .saved else { return self }
         let template = book.isSavedTemplate
         // An old page must keep the scope captured when that page was created.
@@ -66,8 +67,15 @@ struct LioRoute: Hashable, Sendable, Identifiable {
         if !template && chatScope == nil { return self }
         guard let saved, let storeID = saved.storeID, let target = LioTaxiPlace(route: self) else { return nil }
         let plans = chatScope?.plans(saved) ?? saved.plans
-        guard let plan = plans.first(where: { $0.source == (template ? .template : .chat)
-              && LioRoadbook(savedPlan: $0).route == book.route }),
+        guard let plan = plans.first(where: { candidate in
+                  guard candidate.source == (template ? .template : .chat) else { return false }
+                  if LioRoadbook(savedPlan: candidate).route == book.route { return true }
+                  if let canvas = try? canvasStore?.canvas(for: candidate.tripID),
+                     LioRoadbook(savedPlan: candidate, canvas: canvas).route == book.route {
+                      return true
+                  }
+                  return false
+              }),
               let reference = LioTaxiTripPlaces.reference(for: target, in: candidates, matching: { key in
                   key.localStore == storeID && key.tripID == plan.tripID && key.version == plan.tripVersion
                       && key.item == .stop(stopID) && key.selection == chatScope?.generation

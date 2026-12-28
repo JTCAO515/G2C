@@ -649,4 +649,253 @@ import Testing
             }
         }
     }
+
+    // MARK: - R1 Adversarial Review Regression Tests (P0 + P1-1..P1-6 + P2)
+
+    @Test func r1P0ToolAndPassGatesRejectUnboundCrossCityAndExpiredHotels() {
+        let legacyUnbound = beijingHotel(withBinding: false)
+        let bjBound = beijingHotel(journeyID: "j-1", cityKey: "beijing",
+                                   checkIn: LioTripDay("2026-10-01"), checkOut: LioTripDay("2026-10-03"))
+        let shContext = LioStayHotelContext(
+            journeyID: "j-1",
+            activeCityKey: "shanghai",
+            today: LioTripDay("2026-10-04")!,
+            tripArrival: LioTripDay("2026-10-01"),
+            tripLastDay: LioTripDay("2026-10-06"),
+            phase: .arrivalDay,
+            isMultiCityTrip: true
+        )
+
+        // 1. Tool gate fails closed on legacy unbound hotel even when context == nil, and blocks Beijing hotel in Shanghai.
+        #expect(LioStayHotelMatcher.confirmedHotelForTool(legacyUnbound, context: nil) == nil)
+        #expect(LioStayHotelMatcher.confirmedHotelForTool(bjBound, context: shContext) == nil)
+        #expect(LioArrivalHotel.confirmedDestination(myHotel: bjBound, context: shContext, tripHotels: []) == nil)
+        #expect(LioArrivalHotel.confirmedDestination(myHotel: legacyUnbound, context: nil, tripHotels: []) == nil)
+
+        // 2. Full Plan tripScopedHotel rejects unbound saves, other journeys, and expired stay dates.
+        #expect(LioStayHotelMatcher.tripScopedHotel(
+            legacyUnbound, journeyID: "j-1", tripArrival: LioTripDay("2026-10-01"),
+            tripLastDay: LioTripDay("2026-10-06"), today: LioTripDay("2026-10-04")!, phase: .inChina(day: 4)
+        ) == nil)
+        let expiredHotel = beijingHotel(journeyID: "j-1", cityKey: "beijing",
+                                        checkIn: LioTripDay("2026-09-01"), checkOut: LioTripDay("2026-09-05"))
+        #expect(LioStayHotelMatcher.tripScopedHotel(
+            expiredHotel, journeyID: "j-1", tripArrival: LioTripDay("2026-10-01"),
+            tripLastDay: LioTripDay("2026-10-06"), today: LioTripDay("2026-10-04")!, phase: .inChina(day: 4)
+        ) == nil)
+        // Valid stay within trip window passes tripScopedHotel (per-city isolation then filters per segment).
+        #expect(LioStayHotelMatcher.tripScopedHotel(
+            bjBound, journeyID: "j-1", tripArrival: LioTripDay("2026-10-01"),
+            tripLastDay: LioTripDay("2026-10-06"), today: LioTripDay("2026-10-04")!, phase: .inChina(day: 4)
+        ) == bjBound)
+
+        // 3. Stop pass resolver refuses unbound legacy hotel AND refuses unnamed Shanghai hotel stop binding Beijing hotel.
+        let unnamedSHPasses = LioTripStopPassResolver.passes(
+            stopID: "s-sh-unnamed",
+            kind: .hotel,
+            nameZH: "",
+            nameEN: "",
+            addressZH: nil,
+            time: "21:00",
+            savedHotel: bjBound,
+            fixedItems: [],
+            arrivalNumber: nil,
+            stopCityKey: "shanghai",
+            stopDate: LioTripDay("2026-10-04"),
+            language: .chinese
+        )
+        let unnamedSHHotelPass = unnamedSHPasses.first { $0.kind == .hotelConfirmation }
+        #expect(unnamedSHHotelPass?.publicShowCard == nil)
+        #expect(unnamedSHHotelPass?.personalLines.contains { $0.contains("王府井") } != true)
+
+        let unboundPasses = LioTripStopPassResolver.passes(
+            stopID: "s-bj-unbound",
+            kind: .hotel,
+            nameZH: "北京王府井希尔顿酒店",
+            nameEN: "Hilton Beijing Wangfujing",
+            addressZH: "北京市东城区王府井东街8号",
+            time: "15:00",
+            savedHotel: legacyUnbound,
+            fixedItems: [],
+            arrivalNumber: nil,
+            stopCityKey: "beijing",
+            language: .chinese
+        )
+        let unboundHotelPass = unboundPasses.first { $0.kind == .hotelConfirmation }
+        #expect(unboundHotelPass?.personalLines.contains { $0.contains("1208") } != true)
+    }
+
+    @Test func r1P1_1StreetNamesNeverHijackAdministrativeCity() {
+        #expect(LioTripsCityResolver.cityID(fromAddress: "广州市越秀区北京路88号") == "guangzhou")
+        #expect(LioTripsCityResolver.cityID(from: "广州市越秀区北京路88号") == "guangzhou")
+        #expect(LioTripsCityResolver.cityID(fromAddress: "南京市鼓楼区上海路10号") == "nanjing")
+        #expect(LioTripsCityResolver.cityID(from: "南京市鼓楼区上海路10号") == "nanjing")
+        #expect(LioTripsCityResolver.cityID(fromAddress: "江苏省苏州市姑苏区上海路5号") == "suzhou")
+        #expect(LioTripsCityResolver.cityID(fromAddress: "北京路步行街88号") == nil)
+        #expect(LioTripsCityResolver.cityID(from: "北京路步行街88号") == nil)
+
+        let gzHotel = LioStayHotel(
+            place: LioTaxiPlace(
+                nameZH: "北京路假日酒店",
+                nameEN: "Holiday Inn Beijing Road",
+                addressZH: "广州市越秀区北京路88号",
+                addressEN: "88 Beijing Road, Yuexiu, Guangzhou",
+                coordinate: .init(latitude: 23.1260, longitude: 113.2689, referenceSystem: .gcj02)
+            ),
+            roomNumber: nil,
+            source: .manual
+        )
+        #expect(gzHotel.resolvedCityKey == "guangzhou")
+    }
+
+    @Test func r1P1_3FromRoadbookKeepsTaxiBindingForRemainingStopsAfterCanvasDelete() throws {
+        let root = tempDir("r1-p1-3")
+        defer { try? FileManager.default.removeItem(at: root) }
+
+        let plan = multiCityPlan(tripID: LioPlanSummary.templatePrefix + "bj-sh")
+        let savedPlansStore = LioSavedPlans(directory: LioSavedPlans.storageDirectory(inMessageDirectory: root), isCurrent: { true })
+        try savedPlansStore.save(plan)
+        let savedPlansModel = LioSavedPlansModel(store: savedPlansStore)
+        let canvasStore = LioTripCanvasStore(directory: LioTripHomeStore.storageDirectory(inMessageDirectory: root), isCurrent: { true })
+
+        // Delete Day 2 stop on the template canvas.
+        let canvasModel = LioTripCanvasModel(plan: plan, store: canvasStore)
+        canvasModel.remove("stop-sh-1")
+        let confirmedCanvas = try #require(try canvasStore.canvas(for: plan.tripID))
+        let editedBook = LioRoadbook(savedPlan: plan, canvas: confirmedCanvas)
+
+        // Build candidate taxi places from savedPlansModel for remaining stop-bj-1.
+        let candidates = LioTaxiTripPlaces.forTools(
+            saved: savedPlansModel,
+            store: savedPlansStore,
+            source: LioJourneySource(),
+            client: nil,
+            session: nil,
+            isCurrent: { true }
+        )
+        let stop = try #require(editedBook.itinerary.days.first?.stops.first)
+        var actions = LioPlaceActions(stop: stop) { _ in true }
+        actions.bindTaxi(in: editedBook, stopID: stop.id, saved: savedPlansModel, candidates: candidates,
+                         selectedScope: nil, canvasStore: canvasStore)
+        #expect(actions.taxi != nil)
+        #expect(actions.taxi?.taxiReference != nil)
+    }
+
+    @Test func r1P1_4LocalPlanDeletingAndPromotingMergedLocalWishesNeverResurrects() throws {
+        let dir = tempDir("r1-p1-4")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let store = LioTripCanvasStore(directory: dir, isCurrent: { true })
+
+        let plan = multiCityPlan(tripID: "chat-bj-sh")
+        let chatPlan = LioPlanSummary(tripID: plan.tripID, tripVersion: 1, source: .chat,
+                                      startDate: plan.startDate, itinerary: plan.itinerary)
+        let place1 = try makePlace(id: "pl_bj_yhy", nameZH: "颐和园", nameEN: "Summer Palace")
+        let place2 = try makePlace(id: "pl_sh_yuyuan", nameZH: "豫园", nameEN: "Yu Garden", city: "shanghai")
+
+        // Save both places into standalone `"local"` canvas.
+        #expect(store.addWish(place1, plan: nil) == .added)
+        #expect(store.addWish(place2, plan: nil) == .added)
+
+        // Open local plan canvas: both `"local"` wishes merge in.
+        let model = LioTripCanvasModel(plan: chatPlan, store: store)
+        #expect(model.canvas.wishlist.count == 2)
+        #expect(model.localOnlyWishIDs.count == 2)
+
+        // 1. Delete "颐和园" -> must delete from standalone `"local"` so reopening NEVER resurrects it!
+        let yhyID = try #require(model.canvas.wishlist.first { $0.nameZH == "颐和园" }?.id)
+        model.remove(yhyID)
+        #expect(model.canvas.wishlist.count == 1)
+
+        // 2. Make an unrelated edit (add a day) -> plan disk archive must NOT persist the untouched `"local"` wish!
+        model.addDay()
+        let savedPlanCanvas = try #require(try store.canvas(for: chatPlan.tripID))
+        #expect(savedPlanCanvas.wishlist.isEmpty)
+
+        // 3. Reopen the local plan -> "颐和园" stays gone, "豫园" still visible once.
+        let reopened = LioTripCanvasModel(plan: chatPlan, store: store)
+        #expect(reopened.canvas.wishlist.map(\.nameZH) == ["豫园"])
+
+        // 3b. Edit "豫园" in English mode -> persists `nameEN` cleanly to standalone `"local"`.
+        let yuyuanID = try #require(reopened.canvas.wishlist.first?.id)
+        reopened.edit(yuyuanID, name: "Yu Garden Tea House", in: .english, time: .some("14:00"))
+        let editedLocal = try #require(LioUnifiedWishlist.localWishes(in: store, tripID: nil).first)
+        #expect(editedLocal.nameEN == "Yu Garden Tea House")
+        #expect(editedLocal.time == "14:00")
+
+        // 4. Promote "豫园" to Day 1 -> moves into plan Day 1 AND removes from standalone `"local"`.
+        let day1ID = try #require(reopened.canvas.days.first?.id)
+        reopened.moveToEnd(yuyuanID, ofDay: day1ID)
+        #expect(LioUnifiedWishlist.localWishes(in: store, tripID: nil).isEmpty)
+        let afterPromote = try #require(try store.canvas(for: chatPlan.tripID))
+        #expect(afterPromote.days.first?.points.contains { $0.nameZH == "豫园" } == true)
+    }
+
+    @Test func r1P1_6MidTripDomesticFlightAndDepartureCrossBorderHSRDirections() {
+        let arrivalDay = LioTripDay("2026-10-01")!
+        let midDay = LioTripDay("2026-10-03")!
+        let departureDay = LioTripDay("2026-10-05")!
+
+        // 1. Mid-trip domestic flight containing generic "depart" must classify as `.intercity` (NOT `.departure`).
+        let domesticFlight = LioTripsFixedItemStatus(
+            id: "dom-1",
+            description: "MU5101 Beijing to Shanghai depart 10:00",
+            kind: "transport",
+            bookingStatus: .booked,
+            startDate: midDay
+        )
+        #expect(LioTripTransitResolver.direction(of: domesticFlight, arrivalDay: arrivalDay, departureDay: departureDay) == .intercity)
+        let midResolved = LioTripTransitResolver.resolveTodayTransit(
+            phase: .inChina(day: 3),
+            today: midDay,
+            arrivalDay: arrivalDay,
+            departureDay: departureDay,
+            arrivalNumber: "CA981",
+            fixedItems: [domesticFlight]
+        )
+        if case .confirmed(let model, .intercity)? = midResolved {
+            #expect(model.code == "MU5101")
+        } else {
+            Issue.record("Expected mid-trip domestic flight MU5101 as .intercity, got \(String(describing: midResolved))")
+        }
+
+        // 2. Departure-day cross-border HSR (G99 West Kowloon) must classify as `.departure` (NOT downgraded to `.intercity`).
+        let crossBorderHSR = LioTripsFixedItemStatus(
+            id: "hsr-dep-1",
+            description: "G99 深圳北 -> 香港西九龙 departure",
+            kind: "transport",
+            bookingStatus: .booked,
+            startDate: departureDay
+        )
+        #expect(LioTripTransitResolver.direction(of: crossBorderHSR, arrivalDay: arrivalDay, departureDay: departureDay) == .departure)
+        let depResolved = LioTripTransitResolver.resolveTodayTransit(
+            phase: .departureDay(day: 5),
+            today: departureDay,
+            arrivalDay: arrivalDay,
+            departureDay: departureDay,
+            arrivalNumber: "CA981",
+            fixedItems: [crossBorderHSR]
+        )
+        if case .confirmed(let model, .departure)? = depResolved {
+            #expect(model.code == "G99")
+        } else {
+            Issue.record("Expected departure-day cross-border HSR G99 as .departure, got \(String(describing: depResolved))")
+        }
+    }
+
+    @Test func r1P2_2SameNameDistinctPlaceIDsAreNeverFalselyDeduplicated() throws {
+        let dir = tempDir("r1-p2-2")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let store = LioTripCanvasStore(directory: dir, isCurrent: { true })
+
+        let shLuXun = try makePlace(id: "pl_sh_luxun", nameZH: "鲁迅公园", nameEN: "Lu Xun Park", city: "shanghai")
+        let qdLuXun = try makePlace(id: "pl_qd_luxun", nameZH: "鲁迅公园", nameEN: "Lu Xun Park", city: "qingdao")
+
+        #expect(store.addWish(shLuXun, plan: nil) == .added)
+        #expect(store.addWish(qdLuXun, plan: nil) == .added)
+        #expect(store.addWish(shLuXun, plan: nil) == .alreadyThere)
+
+        let wishes = LioUnifiedWishlist.localWishes(in: store, tripID: nil)
+        #expect(wishes.count == 2)
+        #expect(Set(wishes.compactMap(\.placeID)) == ["pl_sh_luxun", "pl_qd_luxun"])
+    }
 }

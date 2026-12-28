@@ -751,7 +751,9 @@ struct LioTripHome: View {
         let list = checklist(at: fixedNow ?? .now)
         let activePlanID = list.plan?.tripID
         if scope == .localProgressOnly {
-            clearLocalTripAfterEnd(planID: activePlanID)
+            // P2-1: when clearing only local phone progress for an active cloud journey, pass `planID: nil`
+            // so the active cloud trip is NOT added to `endedPlanIDs` and masked locally.
+            clearLocalTripAfterEnd(planID: isJourneyTrip(list) ? nil : activePlanID)
             return
         }
         if isJourneyTrip(list), let journey, let activeJourney = journey.visibleSnapshot?.journey {
@@ -1121,7 +1123,7 @@ struct LioTripHome: View {
                 addressZH: next.address
             )
         } != nil
-        let confirmedHotel = hotelResolution(for: list, activeCityID: projection.picksCityID).confirmedHotel
+        let confirmedHotel = hotelResolution(for: list, activeCityID: projection.activeCityID).confirmedHotel
         let hotelHasSafeDriver = confirmedHotel.flatMap { saved in
             LioTripPublicShowCardSanitizer.makePublicShowCard(
                 id: "hero-hotel",
@@ -1258,7 +1260,7 @@ struct LioTripHome: View {
                     mismatchReason: resolution.mismatchReason,
                     confirmLastSaved: resolution.canConfirmInPlace ? {
                         if let saved = resolution.lastSavedHotel {
-                            confirmHotelForCurrentStay(saved, list: list, activeCityID: projection.picksCityID)
+                            confirmHotelForCurrentStay(saved, list: list, activeCityID: projection.activeCityID)
                         }
                     } : nil,
                     showDriver: { sheet = .arrivalDriver },
@@ -1293,6 +1295,7 @@ struct LioTripHome: View {
                     next,
                     list: list,
                     dayNumber: projection.todayDayNumber ?? 1,
+                    activeCityID: projection.activeCityID,
                     confirmedHotel: resolution.confirmedHotel,
                     fixedItems: fixedItems
                 )
@@ -1375,6 +1378,7 @@ struct LioTripHome: View {
         _ next: LioTripsTodayProjection.NextStop,
         list: LioTripChecklist,
         dayNumber: Int,
+        activeCityID: String?,
         confirmedHotel: LioStayHotel?,
         fixedItems: [LioTripsFixedItemStatus] = []
     ) -> some View {
@@ -1403,6 +1407,7 @@ struct LioTripHome: View {
             savedHotel: confirmedHotel,
             fixedItems: fixedItems,
             arrivalNumber: model.profile?.arrivalNumber,
+            stopCityKey: activeCityID,
             stopDate: list.today,
             tripArrivalDate: list.arrival,
             tripDepartureDate: list.lastDay,
@@ -1934,16 +1939,15 @@ struct LioTripHome: View {
             case .beforeTrip, .ended: return nil
             }
         }()
-        let tripScopedHotel: LioStayHotel? = {
-            guard let saved = effectiveHotel else { return nil }
-            let currentJourneyID = (journeyActive ? snapshot?.journey?.journeyID : nil) ?? list.plan?.tripID
-            if let boundJourneyID = saved.stayBinding?.journeyID,
-               let currentJourneyID,
-               boundJourneyID != currentJourneyID {
-                return nil
-            }
-            return saved
-        }()
+        let currentJourneyID = (journeyActive ? snapshot?.journey?.journeyID : nil) ?? list.plan?.tripID
+        let tripScopedHotel = LioStayHotelMatcher.tripScopedHotel(
+            effectiveHotel,
+            journeyID: currentJourneyID,
+            tripArrival: list.arrival,
+            tripLastDay: list.lastDay,
+            today: list.today,
+            phase: list.phase
+        )
         let importPlan = journeyActive
             ? LioJourneyDeviceImportBuilder.plan(profile: model.profile, hotel: effectiveHotel, snapshot: snapshot)
             : LioJourneyDeviceImportPlan(
@@ -2946,7 +2950,7 @@ struct LioTripHome: View {
                ) != nil {
                 nextStopDriver = next
             } else if tools.showCards,
-                      let saved = hotelResolution(for: list, activeCityID: projection.picksCityID).confirmedHotel,
+                      let saved = hotelResolution(for: list, activeCityID: projection.activeCityID).confirmedHotel,
                       LioTripPublicShowCardSanitizer.makePublicShowCard(
                           id: "la-hotel",
                           requestZH: LioStayHotel.driverRequestZH,
@@ -3727,8 +3731,16 @@ struct LioTripHome: View {
         let now = fixedNow ?? .now
         switch page {
         case .task(let key):
-            if let task = checklist(at: now).tasks.first(where: { $0.key == key }) {
-                LioTripTaskPage(task: task, language: language, profile: model.profile, tools: tools, now: now)
+            let activeList = checklist(at: now)
+            if let task = activeList.tasks.first(where: { $0.key == key }) {
+                LioTripTaskPage(
+                    task: task,
+                    language: language,
+                    profile: model.profile,
+                    tools: tools,
+                    now: now,
+                    hotelContext: hotelContext(for: activeList)
+                )
             } else {
                 ContentUnavailableView(language.text("This is no longer on your list", "这件事已经不在清单上了"),
                                        systemImage: "checklist")
@@ -3742,7 +3754,10 @@ struct LioTripHome: View {
                 LioItineraryTimelineView(itinerary: plan.itinerary, language: language, startDate: plan.startDate)
             }
         case .arrival:
-            if let arrival = tools.arrival { arrival.checklistPage(model.profile) }
+            if let arrival = tools.arrival {
+                arrival.checklistPage(model.profile)
+                    .environment(\.lioStayHotelContext, hotelContext(for: checklist(at: now)))
+            }
         case .hotel:
             LioReturnHotelView(
                 language: language,

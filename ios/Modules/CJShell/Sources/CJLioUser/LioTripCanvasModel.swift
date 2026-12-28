@@ -948,6 +948,12 @@ final class LioTripCanvasModel {
             write(next, kind: kind, point: point, id: id, to: journey)
             return
         }
+        // P1-4: in local plan mode, mutations on a merged standalone `"local"` wish must sync back to `"local"`
+        // so deleting or promoting it to a day never resurrects it on reload or leaves duplicates behind.
+        if let id, localOnlyWishIDs.contains(id) {
+            handleLocalPlanMergedWishMutation(id: id, next: next, kind: kind, point: point, original: named)
+            return
+        }
         // A delayed local action must not repaint a replaced template or consume the previous undo on failure.
         if canvas.source == .template {
             guard write(next) else { return }
@@ -956,6 +962,53 @@ final class LioTripCanvasModel {
         canvas = next
         notice = Notice(kind: kind, nameZH: point?.nameZH ?? "", nameEN: point?.name(.english) ?? "")
         if canvas.source != .template { write(next) }
+    }
+
+    private func handleLocalPlanMergedWishMutation(
+        id: String,
+        next: LioTripCanvas,
+        kind: Notice.Kind,
+        point: LioTripCanvas.Point?,
+        original: LioTripCanvas.Point?
+    ) {
+        // 1. Deleted from wishlist: delete directly from standalone `"local"` without polluting the plan archive.
+        if next.point(id) == nil {
+            if let removed = original ?? point {
+                LioUnifiedWishlist.removeLocalWish(removed, from: localWishStore, tripID: nil)
+            }
+            localOnlyWishIDs.remove(id)
+            before = nil
+            canvas = next
+            notice = Notice(kind: .removed, nameZH: point?.nameZH ?? "", nameEN: point?.name(.english) ?? "")
+            return
+        }
+        // 2. Edited while still in wishlist: update in standalone `"local"` directly (preserving both ZH/EN edits & time).
+        if case .wishlist? = next.locate(id), let updated = next.point(id) {
+            if let localWishStore, var standalone = try? localWishStore.canvas(for: LioTripCanvas.standaloneID),
+               case .wishlist(let index)? = standalone.locate(id) {
+                standalone.wishlist[index] = updated
+                standalone.changedOnPhone = true
+                _ = try? localWishStore.save(standalone)
+            }
+            before = nil
+            canvas = next
+            notice = Notice(kind: kind, nameZH: updated.nameZH, nameEN: updated.name(.english))
+            return
+        }
+        // 3. Promoted onto a trip day: write into the plan canvas (stripping other untouched `localOnlyWishIDs`),
+        //    and once written, remove the promoted wish from standalone `"local"` so it cannot resurrect later.
+        let promotedID = id
+        localOnlyWishIDs.remove(promotedID)
+        let saved = write(next)
+        if !saved {
+            localOnlyWishIDs.insert(promotedID)
+            if canvas.source == .template { return }
+        } else if let moved = original ?? point {
+            LioUnifiedWishlist.removeLocalWish(moved, from: localWishStore, tripID: nil)
+        }
+        before = canvas
+        canvas = next
+        notice = Notice(kind: kind, nameZH: point?.nameZH ?? "", nameEN: point?.name(.english) ?? "")
     }
 
     private func write(_ next: LioTripCanvas, kind: Notice.Kind, point: LioTripCanvas.Point?, id: String?,
@@ -1100,6 +1153,10 @@ final class LioTripCanvasModel {
         do {
             // #2427: only the switch to a newer version keeps its undo on the phone.
             var disk = next
+            // P1-4: never persist untouched standalone `"local"` wishes into a plan's own archive during unrelated edits.
+            if !localOnlyWishIDs.isEmpty && disk.tripID != LioTripCanvas.standaloneID {
+                disk.wishlist.removeAll { localOnlyWishIDs.contains($0.id) }
+            }
             var aliases: [String: LioTripCanvasStore.DisplayNames.Alias] = [:]
             if let plan = latestPlan, plan.source == .template, plan.tripID == next.tripID {
                 for stop in plan.itinerary.days.flatMap(\.stops)

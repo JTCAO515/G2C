@@ -51,6 +51,15 @@ struct LioExploreView: View {
         return LioExploreGuide.query(center: here.coordinate, kinds: kinds, radius: radius)
     }
 
+    private struct SearchTrigger: Equatable {
+        let query: LioNearbyQuery?
+        let address: String?
+    }
+
+    private var searchTrigger: SearchTrigger {
+        SearchTrigger(query: query, address: hereAddress)
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) { pageContent }
@@ -71,7 +80,7 @@ struct LioExploreView: View {
             }
         }
         .task { if !libraryIsEmpty { await locate() } }
-        .task(id: query) { await search() }
+        .task(id: searchTrigger) { await search() }
     }
 
     @ViewBuilder private var pageContent: some View {
@@ -350,11 +359,16 @@ struct LioExploreView: View {
 
     private func locate() async {
         phase = .locating
+        // P1-2: clear any stale previous-city address before re-locating, and resolve reverse geocoding
+        // BEFORE updating `here` so `.task(id: searchTrigger)` never races with a nil or stale city.
+        hereAddress = nil
         do {
             let location = try await service.currentLocation()
             try Task.checkCancellation()
+            let resolvedAddress = try? await service.reverse(location.coordinate)
+            try Task.checkCancellation()
+            hereAddress = resolvedAddress
             here = location
-            hereAddress = try? await service.reverse(location.coordinate)
         } catch is CancellationError {
             return
         } catch {

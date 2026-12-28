@@ -4,6 +4,24 @@ import Foundation
 /// Resolves any city label, area, or plan title to a stable catalog city id (`shanghai`, `beijing`, ...).
 /// Never fabricates a city when no known city matches.
 enum LioTripsCityResolver {
+    private static let streetSuffixesZH = ["路", "街", "道", "巷", "弄", "大道", "广场", "东路", "西路", "南路", "北路", "中路"]
+
+    /// Extracts a city strictly from an address string using administrative prefix parsing first,
+    /// so street names like "广州市越秀区北京路88号" resolve to `guangzhou` and "南京市鼓楼区上海路10号"
+    /// resolve to `nanjing` instead of being hijacked by the street name (P1-1).
+    static func cityID(fromAddress address: String?) -> String? {
+        guard let raw = address?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else {
+            return nil
+        }
+        if let extracted = LioNearbyCityParser.extractCity(fromAddress: raw) {
+            return extracted
+        }
+        if let taxiCity = LioTaxiCity.named(in: raw) {
+            return taxiCity.rawValue
+        }
+        return nil
+    }
+
     static func cityID(from text: String?) -> String? {
         guard let raw = text?.trimmingCharacters(in: .whitespacesAndNewlines), !raw.isEmpty else {
             return nil
@@ -23,13 +41,38 @@ enum LioTripsCityResolver {
         }) {
             return city.id
         }
-        // Word-boundary EN or substring ZH match inside composite titles like "Arrival in Shanghai" or "北京五日".
+        // Administrative address prefix takes strict precedence over substring matching (P1-1).
+        if let fromAdminAddress = LioNearbyCityParser.extractCity(fromAddress: raw) {
+            return fromAdminAddress
+        }
+        // Composite titles like "Arrival in Shanghai" or "北京五日": ignore street names (e.g. "北京路",
+        // "Shanghai Rd") and choose the earliest non-street match in the text rather than enum order.
+        var bestMatch: (index: String.Index, id: String)?
         for city in LioMetroCity.allCases {
-            if raw.contains(city.nameZH) { return city.id }
-            let escaped = NSRegularExpression.escapedPattern(for: city.nameEN.lowercased())
-            if lower.range(of: "\\b" + escaped + "\\b", options: .regularExpression) != nil {
-                return city.id
+            if let range = firstNonStreetZHMatch(of: city.nameZH, in: raw) {
+                if bestMatch == nil || range.lowerBound < bestMatch!.index {
+                    bestMatch = (range.lowerBound, city.id)
+                }
             }
+            let escaped = NSRegularExpression.escapedPattern(for: city.nameEN.lowercased())
+            let pattern = "\\b" + escaped + "\\b(?!\\s*(?:road|rd\\.?|street|st\\.?|avenue|ave\\.?|boulevard|blvd\\.?|lane|ln\\.?|way)\\b)"
+            if let range = lower.range(of: pattern, options: .regularExpression) {
+                if bestMatch == nil || range.lowerBound < bestMatch!.index {
+                    bestMatch = (range.lowerBound, city.id)
+                }
+            }
+        }
+        return bestMatch?.id
+    }
+
+    private static func firstNonStreetZHMatch(of cityZH: String, in raw: String) -> Range<String.Index>? {
+        var searchStart = raw.startIndex
+        while searchStart < raw.endIndex,
+              let range = raw.range(of: cityZH, range: searchStart..<raw.endIndex) {
+            let tail = raw[range.upperBound...]
+            let isStreetName = streetSuffixesZH.contains(where: { tail.hasPrefix($0) })
+            if !isStreetName { return range }
+            searchStart = range.upperBound
         }
         return nil
     }

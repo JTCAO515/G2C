@@ -43,8 +43,8 @@ enum LioUnifiedWishlist {
     /// Normalized deduplication keys for a canvas point (`placeID`, normalized Chinese name, normalized English name).
     static func dedupeKeys(for point: LioTripCanvas.Point) -> Set<String> {
         var keys = Set<String>()
-        if let placeID = point.placeID?.trimmingCharacters(in: .whitespacesAndNewlines), !placeID.isEmpty {
-            keys.insert("pid:" + placeID.lowercased())
+        if let pid = normalizedPlaceID(point.placeID) {
+            keys.insert("pid:" + pid)
         }
         let zh = normalizeName(point.nameZH)
         if !zh.isEmpty { keys.insert("name:" + zh) }
@@ -55,8 +55,9 @@ enum LioUnifiedWishlist {
 
     static func dedupeKeys(for place: LioPlace) -> Set<String> {
         var keys = Set<String>()
-        let pid = place.id.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !pid.isEmpty { keys.insert("pid:" + pid.lowercased()) }
+        if let pid = normalizedPlaceID(place.id) {
+            keys.insert("pid:" + pid)
+        }
         let zh = normalizeName(place.nameZH)
         if !zh.isEmpty { keys.insert("name:" + zh) }
         let en = normalizeName(place.nameEN)
@@ -64,17 +65,35 @@ enum LioUnifiedWishlist {
         return keys
     }
 
+    /// True if `place` already exists in `points`.
+    /// When both sides carry non-empty `placeID`s that differ (e.g. `pl_sh_luxun` vs `pl_qd_luxun`),
+    /// they represent distinct catalog places and are NEVER deduplicated by shared Chinese name (P2-2).
     static func contains(place: LioPlace, in points: [LioTripCanvas.Point]) -> Bool {
-        let target = dedupeKeys(for: place)
-        guard !target.isEmpty else { return false }
-        return points.contains { !dedupeKeys(for: $0).isDisjoint(with: target) }
+        let placePID = normalizedPlaceID(place.id)
+        let placeNames = nameKeys(zh: place.nameZH, en: place.nameEN)
+        return points.contains { point in
+            if point.id == "place-" + place.id { return true }
+            let pointPID = normalizedPlaceID(point.placeID)
+            if let placePID, let pointPID {
+                return placePID == pointPID
+            }
+            let pointNames = nameKeys(zh: point.nameZH, en: point.nameEN)
+            return !placeNames.isEmpty && !placeNames.isDisjoint(with: pointNames)
+        }
     }
 
+    /// True when two wishlist points denote the same place.
+    /// Distinct non-empty `placeID`s (e.g. Shanghai Lu Xun Park vs Qingdao Lu Xun Park) never collide (P2-2).
     static func matches(_ lhs: LioTripCanvas.Point, _ rhs: LioTripCanvas.Point) -> Bool {
         if lhs.id == rhs.id { return true }
-        let left = dedupeKeys(for: lhs)
-        let right = dedupeKeys(for: rhs)
-        return !left.isEmpty && !left.isDisjoint(with: right)
+        let leftPID = normalizedPlaceID(lhs.placeID)
+        let rightPID = normalizedPlaceID(rhs.placeID)
+        if let leftPID, let rightPID {
+            return leftPID == rightPID
+        }
+        let leftNames = nameKeys(zh: lhs.nameZH, en: lhs.nameEN)
+        let rightNames = nameKeys(zh: rhs.nameZH, en: rhs.nameEN)
+        return !leftNames.isEmpty && !leftNames.isDisjoint(with: rightNames)
     }
 
     /// Reads local wishes saved in `store` for `tripID` and standalone `"local"`, deduplicated preserving order.
@@ -100,18 +119,11 @@ enum LioUnifiedWishlist {
         excludingScheduled scheduled: [LioTripCanvas.Point] = []
     ) -> [LioTripCanvas.Point] {
         var result = deduplicated(primary)
-        var seenIDs = Set(result.map(\.id))
-        var seenKeys = Set(result.flatMap(dedupeKeys(for:)))
-        let scheduledIDs = Set(scheduled.map(\.id))
-        let scheduledKeys = Set(scheduled.flatMap(dedupeKeys(for:)))
         for item in local {
             guard result.count < LioTripCanvas.maximumWishlist else { break }
-            let keys = dedupeKeys(for: item)
-            if seenIDs.contains(item.id) || !seenKeys.isDisjoint(with: keys) { continue }
-            if scheduledIDs.contains(item.id) || !scheduledKeys.isDisjoint(with: keys) { continue }
+            if result.contains(where: { matches($0, item) }) { continue }
+            if scheduled.contains(where: { matches($0, item) }) { continue }
             result.append(item)
-            seenIDs.insert(item.id)
-            seenKeys.formUnion(keys)
         }
         return result
     }
@@ -140,16 +152,27 @@ enum LioUnifiedWishlist {
 
     static func deduplicated(_ points: [LioTripCanvas.Point]) -> [LioTripCanvas.Point] {
         var result: [LioTripCanvas.Point] = []
-        var seenIDs = Set<String>()
-        var seenKeys = Set<String>()
         for point in points {
-            let keys = dedupeKeys(for: point)
-            if seenIDs.contains(point.id) || !seenKeys.isDisjoint(with: keys) { continue }
+            if result.contains(where: { matches($0, point) }) { continue }
             result.append(point)
-            seenIDs.insert(point.id)
-            seenKeys.formUnion(keys)
         }
         return result
+    }
+
+    private static func normalizedPlaceID(_ raw: String?) -> String? {
+        guard let trimmed = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty else {
+            return nil
+        }
+        return trimmed.lowercased()
+    }
+
+    private static func nameKeys(zh: String, en: String) -> Set<String> {
+        var keys = Set<String>()
+        let cleanZH = normalizeName(zh)
+        if !cleanZH.isEmpty { keys.insert(cleanZH) }
+        let cleanEN = normalizeName(en)
+        if !cleanEN.isEmpty { keys.insert(cleanEN) }
+        return keys
     }
 
     private static func normalizeName(_ text: String) -> String {

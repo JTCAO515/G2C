@@ -90,11 +90,12 @@ struct LioStayHotel: Codable, Equatable, Sendable {
         return URL(string: "tel:" + (phone.hasPrefix("+") ? "+" : "") + digits)
     }
 
-    /// Canonical city key for this stay hotel: explicit binding city first, else parsed from address/name.
+    /// Canonical city key for this stay hotel: explicit binding city first, else administrative address prefix,
+    /// then name fallback (preventing road-name hijacking such as "广州市越秀区北京路88号" -> guangzhou).
     var resolvedCityKey: String? {
         if let bound = stayBinding?.cityKey, !bound.isEmpty { return bound }
-        return LioTripsCityResolver.cityID(from: place.addressZH)
-            ?? LioTripsCityResolver.cityID(from: place.addressEN)
+        return LioTripsCityResolver.cityID(fromAddress: place.addressZH)
+            ?? LioTripsCityResolver.cityID(fromAddress: place.addressEN)
             ?? LioTripsCityResolver.cityID(from: place.nameZH)
             ?? LioTripsCityResolver.cityID(from: place.nameEN)
     }

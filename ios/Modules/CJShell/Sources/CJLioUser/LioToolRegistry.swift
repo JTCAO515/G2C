@@ -142,6 +142,7 @@ struct LioToolEntry: Sendable {
     var hotelFinder: LioHotelFinder?
     var roadbookDirectory: URL?
     var savedPlans: LioSavedPlansModel?
+    var journeyStore: LioJourneyStore?
     var menuService: LioMenuService?
     #endif
 
@@ -216,7 +217,8 @@ enum LioToolRegistry {
                      parameters: [LioShowCardSection.routeKey]) { context, route in
             #if os(iOS)
             LioShowCardTool.page(language: context.language, roadbookDirectory: context.roadbookDirectory,
-                                 isCurrent: context.sessionIsCurrent, section: LioShowCardSection(route: route))
+                                 isCurrent: context.sessionIsCurrent, section: LioShowCardSection(route: route),
+                                 hotelContext: context.stayHotelContext)
             #endif
         },
         LioToolEntry(.translation, symbol: "bubble.left.and.text.bubble.right",
@@ -376,7 +378,8 @@ enum LioToolRegistry {
                      gate: .availability { $0.returnHotel }, placement: .routeOnly) { context, _ in
             #if os(iOS)
             LioReturnHotelTools.page(language: context.language, roadbookDirectory: context.roadbookDirectory,
-                                     taxiEntry: context.taxiEntry, isCurrent: context.sessionIsCurrent)
+                                     taxiEntry: context.taxiEntry, isCurrent: context.sessionIsCurrent,
+                                     bindingContext: context.stayHotelContext)
             #endif
         },
         LioToolEntry(.arrival, symbol: "airplane.arrival",
@@ -390,6 +393,7 @@ enum LioToolRegistry {
                 .environment(\.lioReturnHotelStore, LioReturnHotelTools.storeForHotelSearch(
                     shown: LioReturnHotelTools.storageAccessEnabled, roadbookDirectory: context.roadbookDirectory,
                     isCurrent: context.sessionIsCurrent))
+                .environment(\.lioStayHotelContext, context.stayHotelContext)
             #endif
         },
         LioToolEntry(.reminders, symbol: "bell.badge",
@@ -502,6 +506,19 @@ extension LioToolContext {
         return LioRoadbookStore(directory: roadbookDirectory, isCurrent: sessionIsCurrent)
     }
 
+    /// P0 / P1-5: active trip/city/date context built from the signed-in account's `trip-home.json`,
+    /// `savedPlans`, and `journeyStore` for Show Cards, Back to Hotel, Arrival Mode, and Hotel Search.
+    var stayHotelContext: LioStayHotelContext {
+        LioStayHotelContext.activeFromDisk(
+            roadbookDirectory: roadbookDirectory,
+            isCurrent: sessionIsCurrent,
+            savedPlans: savedPlans,
+            journey: journeyStore,
+            fallbackCityID: defaultCity,
+            language: language
+        )
+    }
+
     /// P05: local trip canvas store beside the account's roadbooks folder, used to keep saved-trip
     /// roadbooks and exported PDFs aligned with the latest confirmed canvas edits.
     var roadbookCanvasStore: LioTripCanvasStore? {
@@ -601,12 +618,15 @@ extension LioToolContext {
         } else if let finder = hotelSearch {
             let (profile, today) = travelProfile()
             let search = profile.hotelSearch(routeCity: route["city"], today: today)
+            let activeHotelContext = stayHotelContext
             LioHotelOffersView(language: language, finder: finder, city: search.city,
-                               checkIn: search.checkIn, nights: search.nights)
+                               checkIn: search.checkIn, nights: search.nights,
+                               stayHotelContext: activeHotelContext)
                 // "Set as my hotel" saves whenever stay-hotel storage access is enabled (decoupled from entry visibility).
                 .environment(\.lioReturnHotelStore, LioReturnHotelTools.storeForHotelSearch(
                     shown: LioReturnHotelTools.storageAccessEnabled, roadbookDirectory: roadbookDirectory,
                     isCurrent: sessionIsCurrent))
+                .environment(\.lioStayHotelContext, activeHotelContext)
         } else {
             hotelLinks
         }

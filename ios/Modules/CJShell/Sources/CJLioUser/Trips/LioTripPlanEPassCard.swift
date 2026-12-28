@@ -397,6 +397,7 @@ enum LioTripStopPassResolver {
         savedHotel: LioStayHotel?,
         fixedItems: [LioTripsFixedItemStatus],
         arrivalNumber: String?,
+        stopCityKey: String? = nil,
         stopDate: LioTripDay? = nil,
         tripArrivalDate: LioTripDay? = nil,
         tripDepartureDate: LioTripDay? = nil,
@@ -412,19 +413,36 @@ enum LioTripStopPassResolver {
             ? (trimmedZH.isEmpty ? trimmedEN : trimmedZH)
             : (trimmedEN.isEmpty ? trimmedZH : trimmedEN)
 
-        // 1. Hotel confirmation pass: only merge `savedHotel` when its ID or name actually matches this stop
-        //    (or when a hotel stop carries no specific name of its own), preventing multi-city hotel cross-binding.
+        // 1. Hotel confirmation pass (P02/P0): strictly require explicit `stayBinding` and matching stop city
+        //    (plus stay window when `stopDate` is known) before binding `savedHotel` — even for unnamed hotel stops.
+        let resolvedStopCity: String? = {
+            if let explicit = stopCityKey?.trimmingCharacters(in: .whitespacesAndNewlines), !explicit.isEmpty {
+                return LioTripsCityResolver.cityID(from: explicit) ?? explicit.lowercased()
+            }
+            return LioTripsCityResolver.cityID(fromAddress: addressZH)
+                ?? LioTripsCityResolver.cityID(from: trimmedZH)
+                ?? LioTripsCityResolver.cityID(from: trimmedEN)
+        }()
         let matchedHotelItem = fixedItems.first { item in
             item.kind == "hotel" && item.bookingStatus != .cancelled && matchesPlace(item.description, zh: trimmedZH, en: trimmedEN)
         }
         let matchedSavedHotel: LioStayHotel? = savedHotel.flatMap { saved in
+            guard let binding = saved.stayBinding else { return nil }
+            let savedCity = saved.resolvedCityKey
+            if let resolvedStopCity {
+                guard let savedCity, savedCity == resolvedStopCity else { return nil }
+            }
+            if let stopDate {
+                if let checkIn = binding.checkIn, stopDate < checkIn { return nil }
+                if let checkOut = binding.checkOut, stopDate > checkOut { return nil }
+            }
             let idMatches = placeID.flatMap { id in
                 guard !id.isEmpty, let savedID = saved.placeID, !savedID.isEmpty else { return false }
                 return id == savedID
             } ?? false
             let nameMatches = matchesPlace(saved.place.nameZH, zh: trimmedZH, en: trimmedEN)
                 || matchesPlace(saved.place.nameEN, zh: trimmedZH, en: trimmedEN)
-            let fallbackUnnamedHotel = kind == .hotel && !hasStopName
+            let fallbackUnnamedHotel = kind == .hotel && !hasStopName && resolvedStopCity != nil && savedCity == resolvedStopCity
             return (idMatches || nameMatches || fallbackUnnamedHotel) ? saved : nil
         }
 

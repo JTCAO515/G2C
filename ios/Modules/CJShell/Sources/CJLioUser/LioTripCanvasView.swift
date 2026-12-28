@@ -1095,6 +1095,10 @@ struct LioTripCanvasView: View {
             let stopDate = day.date.flatMap(LioTripDay.init)
             let inferredArrival = tripArrivalDate ?? canvas.days.first?.date.flatMap(LioTripDay.init)
             let inferredDeparture = tripDepartureDate ?? canvas.days.last?.date.flatMap(LioTripDay.init)
+            let enclosingSegmentName = canvas.segments.first(where: { seg in seg.days.contains(where: { $0.id == day.id }) })?.name
+            let stopCityKey = LioTripsCityResolver.cityID(from: day.area)
+                ?? LioTripsCityResolver.cityID(from: enclosingSegmentName)
+                ?? LioTripsCityResolver.cityID(fromAddress: point.address)
             return LioTripStopPassResolver.passes(
                 stopID: point.id,
                 placeID: point.placeID,
@@ -1106,6 +1110,7 @@ struct LioTripCanvasView: View {
                 savedHotel: savedHotel,
                 fixedItems: fixedItems,
                 arrivalNumber: arrivalNumber,
+                stopCityKey: stopCityKey,
                 stopDate: stopDate,
                 tripArrivalDate: inferredArrival,
                 tripDepartureDate: inferredDeparture,
