@@ -548,6 +548,7 @@ private enum LioMotionPortraitStillCache {
                 let key = Key(state: state, pixelSide: pixelSide, scaleTenths: scaleTenths)
                 if uiCache.count >= 32 {
                     uiCache.removeAll(keepingCapacity: true)
+                    prewarmedBuckets.removeAll(keepingCapacity: true)
                 }
                 uiCache[key] = UIImage(cgImage: cgImage, scale: scale, orientation: .up)
             }
@@ -583,6 +584,7 @@ private enum LioMotionPortraitStillCache {
         let uiImage = UIImage(cgImage: cgImage, scale: scale, orientation: .up)
         if uiCache.count >= 32 {
             uiCache.removeAll(keepingCapacity: true)
+            prewarmedBuckets.removeAll(keepingCapacity: true)
         }
         uiCache[key] = uiImage
         return uiImage
@@ -651,7 +653,9 @@ struct LioMotionPortraitView: View {
     var canListen: Bool = true
     var composerState: LioComposerDraftState? = nil
     var isComposerFocused: Bool? = nil
+    var microExpression: LioPortraitMicroExpression? = nil
 
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.displayScale) private var displayScale
@@ -679,6 +683,16 @@ struct LioMotionPortraitView: View {
         state.resolvingListening(
             isComposerFocused: effectiveIsComposerFocused && isSceneActive && isChatTabVisible && !settingsOpen && !effectiveIsOccluded,
             canListen: canListen && !sessionSuspended
+        )
+    }
+
+    private var effectiveMicroExpression: LioPortraitMicroExpression? {
+        LioPortraitMicroExpressionResolver.resolve(
+            requested: microExpression,
+            portraitState: effectiveState,
+            isTyping: effectiveIsTyping,
+            isComposing: effectiveIsComposerFocused,
+            sessionSuspended: sessionSuspended
         )
     }
 
@@ -736,14 +750,15 @@ struct LioMotionPortraitView: View {
 
     var body: some View {
         let currentState = effectiveState
+        let currentMicroExpression = effectiveMicroExpression
         let crossfade = LioMotionPortraitMetrics.crossfadeAnimation(reduceMotion: reduceMotion)
-        let showsVideo = controller.showsVideoLayer
-        let showsRing = LioMotionPortraitMetrics.showsActiveRing(for: currentState)
-        let animateRing = shouldAnimateBreathing
+        let showsVideo = controller.showsVideoLayer && currentMicroExpression == nil
+        let showsRing = LioMotionPortraitMetrics.showsActiveRing(for: currentState) || currentMicroExpression != nil
+        let animateRing = shouldAnimateBreathing && currentMicroExpression == nil
 
         ZStack {
-            stillView(for: currentState)
-                .id(currentState)
+            stillView(for: currentState, microExpression: currentMicroExpression)
+                .id(currentMicroExpression?.rawValue ?? currentState.rawValue)
                 .transition(.opacity)
             if let avPlayer = (controller.player as? LioAVMotionVideoPlayer)?.player {
                 LioMotionPlayerLayerRepresentable(player: avPlayer)
@@ -752,21 +767,33 @@ struct LioMotionPortraitView: View {
             }
         }
         .animation(crossfade, value: currentState)
+        .animation(crossfade, value: currentMicroExpression)
         .animation(crossfade, value: showsVideo)
         .frame(width: size, height: size)
         .clipShape(Circle())
         .overlay {
             glassRimOverlay
         }
+        .overlay(alignment: .bottomTrailing) {
+            if let currentMicroExpression, let symbol = currentMicroExpression.badgeSymbolName {
+                microExpressionBadge(expression: currentMicroExpression, symbol: symbol)
+                    .transition(.opacity)
+            }
+        }
         .background {
-            activeBreathingRing(showsRing: showsRing, shouldAnimate: animateRing, crossfade: crossfade)
+            activeBreathingRing(
+                showsRing: showsRing,
+                shouldAnimate: animateRing,
+                microExpression: currentMicroExpression,
+                crossfade: crossfade
+            )
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
         .onAppear {
             onScreen = true
             sync()
-            syncBreathing(active: shouldAnimateBreathing)
+            syncBreathing(active: animateRing)
             syncListeningMotion()
         }
         .onDisappear {
@@ -789,9 +816,21 @@ struct LioMotionPortraitView: View {
     }
 
     @ViewBuilder
-    private func stillView(for targetState: LioMotionPortraitState) -> some View {
+    private func stillView(
+        for targetState: LioMotionPortraitState,
+        microExpression: LioPortraitMicroExpression?
+    ) -> some View {
         let _ = prewarmRevision
-        if targetState == .listening {
+        if let microExpression,
+           let image = LioMotionPortraitStillCache.image(
+               for: microExpression.backingPortraitState,
+               pointSize: size,
+               displayScale: displayScale
+           ) {
+            Image(uiImage: image)
+                .resizable()
+                .scaledToFill()
+        } else if targetState == .listening {
             let slot = listeningMotion.activeFrame
             let image = LioListeningStaticFrameCache
                 .cachedPair(pointSize: size, displayScale: displayScale)?
@@ -838,24 +877,65 @@ struct LioMotionPortraitView: View {
             .accessibilityHidden(true)
     }
 
-    private func activeBreathingRing(showsRing: Bool, shouldAnimate: Bool, crossfade: Animation?) -> some View {
+    private func microExpressionBadge(expression: LioPortraitMicroExpression, symbol: String) -> some View {
+        let isDark = colorScheme == .dark
+        let bg = LioLiveActivityColorPalette.color(
+            LioPortraitMicroExpressionPalette.ringHex(for: expression, isDark: isDark)
+        )
+        let fg = LioLiveActivityColorPalette.color(
+            LioPortraitMicroExpressionPalette.badgeForegroundHex(isDark: isDark)
+        )
+        let side = max(18, size * 0.28)
+        return ZStack {
+            Circle().fill(bg)
+            Image(systemName: symbol)
+                .font(.system(size: side * 0.52, weight: .bold))
+                .foregroundStyle(fg)
+        }
+        .frame(width: side, height: side)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    private func activeBreathingRing(
+        showsRing: Bool,
+        shouldAnimate: Bool,
+        microExpression: LioPortraitMicroExpression?,
+        crossfade: Animation?
+    ) -> some View {
+        let isDark = colorScheme == .dark
         let scale: CGFloat = shouldAnimate && breathExpanded
             ? LioMotionPortraitMetrics.breathPeakScale
             : LioMotionPortraitMetrics.breathRestingScale
-        let ringOpacity: Double = reduceMotion
-            ? LioMotionPortraitMetrics.breathReducedMotionOpacity
-            : (shouldAnimate && breathExpanded
+        let ringOpacity: Double = {
+            if microExpression != nil {
+                return 0.72
+            }
+            if reduceMotion {
+                return LioMotionPortraitMetrics.breathReducedMotionOpacity
+            }
+            return shouldAnimate && breathExpanded
                 ? LioMotionPortraitMetrics.breathPeakOpacity
-                : LioMotionPortraitMetrics.breathRestingOpacity)
+                : LioMotionPortraitMetrics.breathRestingOpacity
+        }()
         let ringDiameter = size + LioMotionPortraitMetrics.breathRingOutset * 2
-
-        return Circle()
-            .stroke(
+        let strokeStyle: AnyShapeStyle = {
+            if let microExpression {
+                let hex = LioPortraitMicroExpressionPalette.ringHex(for: microExpression, isDark: isDark)
+                return AnyShapeStyle(LioLiveActivityColorPalette.color(hex))
+            }
+            return AnyShapeStyle(
                 LinearGradient(
                     colors: [LioGlassPalette.portraitBreathStart, LioGlassPalette.portraitBreathEnd],
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
-                ),
+                )
+            )
+        }()
+
+        return Circle()
+            .stroke(
+                strokeStyle,
                 lineWidth: LioMotionPortraitMetrics.breathRingLineWidth
             )
             .frame(width: ringDiameter, height: ringDiameter)

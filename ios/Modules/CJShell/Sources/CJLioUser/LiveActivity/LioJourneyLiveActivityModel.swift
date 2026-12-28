@@ -12,6 +12,10 @@ public nonisolated enum LioJourneyLiveActivityKind: String, CaseIterable, Codabl
     case nextStop = "next_stop"
     case transitCountdown = "transit_countdown"
     case visaStayCountdown = "visa_stay_countdown"
+    /// Official venue timed-entry countdown (e.g., Palace Museum Meridian Gate window; zero PII / zero commission).
+    case attractionEntry = "attraction_entry"
+    /// Airport / station pickup waiting window (zero driver phone / order ID / guest full name).
+    case pickupArrival = "pickup_arrival"
 }
 
 // MARK: - Allowlisted Deep Links (Zero-PII Surface)
@@ -27,13 +31,17 @@ public nonisolated enum LioLiveActivityDeepLink {
     public static let nextStop = URL(string: "go2china://live-activity/next-stop")!
     public static let transitCountdown = URL(string: "go2china://live-activity/transit")!
     public static let visaStayCountdown = URL(string: "go2china://live-activity/visa-stay")!
+    public static let attractionEntry = URL(string: "go2china://live-activity/attraction-entry")!
+    public static let pickupArrival = URL(string: "go2china://live-activity/pickup-arrival")!
 
     /// Exact allowlisted `(host, path)` pairs.
     private static let allowedTargets: Set<String> = [
         "show-card/driver",
         "live-activity/next-stop",
         "live-activity/transit",
-        "live-activity/visa-stay"
+        "live-activity/visa-stay",
+        "live-activity/attraction-entry",
+        "live-activity/pickup-arrival"
     ]
 
     public static func defaultURL(for kind: LioJourneyLiveActivityKind) -> URL {
@@ -41,6 +49,8 @@ public nonisolated enum LioLiveActivityDeepLink {
         case .nextStop: driverCard
         case .transitCountdown: transitCountdown
         case .visaStayCountdown: visaStayCountdown
+        case .attractionEntry: attractionEntry
+        case .pickupArrival: pickupArrival
         }
     }
 
@@ -110,6 +120,7 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
         case personNameLabel
         case emailAddress
         case allergyOrMedical
+        case privateNote
     }
 
     private struct PatternRule: Sendable {
@@ -162,11 +173,16 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
                 category: .phoneNumber,
                 regex: compile(#"(?<![0-9])(?:\(0[0-9]{2,3}\)\s*[0-9]{3,4}[\s.\-]?[0-9]{3,4}|0[0-9]{2,3}[\s.\-][0-9]{7,8})(?![0-9])"#)
             ),
+            // North American 10-digit phone formats: (415) 555-0199, 415-555-0199, 415.555.0199.
+            PatternRule(
+                category: .phoneNumber,
+                regex: compile(#"(?<![0-9])(?:\([0-9]{3}\)\s*|[0-9]{3}[\-\.])[0-9]{3}[\-\.][0-9]{4}(?![0-9])"#)
+            ),
             PatternRule(
                 category: .phoneNumber,
                 regex: compile(#"(?:\b(?:tel|phone|mobile|call)\b|手机|电话|联系电话|携帯|전화|телефон)\s*[:：#=\-]?\s*\+?\(?[0-9][0-9\s().\-]{5,}"#)
             ),
-            // Hotel room / suite / apartment / unit numbers (7 languages + numero sign + number-first suffixes).
+            // Hotel room / suite / apartment / unit numbers (7 languages + numero sign + floor+room + #room).
             PatternRule(
                 category: .hotelRoom,
                 regex: compile(#"(?:\b(?:room|rm|suite|ste|apt|apartment|unit|chambre|habitaci[oó]n|hab|cuarto)\b|房间(?:号(?:码)?)?|房号|客室(?:番号)?|号室|객실\s*(?:번호)?|호실|комната|номер)\s*(?:no\.?|num(?:ber)?|#|号(?:码)?|番号|번호|номер)?\s*(?:为|是)?\s*[:：#.=\-]?\s*[A-Z]?-?[0-9]{1,5}(?:-[0-9]{1,4})?[A-Z]?"#)
@@ -179,10 +195,27 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
                 category: .hotelRoom,
                 regex: compile(#"(?<![0-9])[0-9]{3,5}\s*(?:房(?:间)?|室|号(?:房|室)?|호실?|\b(?:room|rm)\b)"#)
             ),
-            // Booking / confirmation / PNR / order / ticket references (incl. middle words like Number/Code/No./ID/Ref).
+            // Chinese floor+room (e.g. `12楼805`, `8楼1203`) and standalone hash room (`#1208`, `#805A`).
+            PatternRule(
+                category: .hotelRoom,
+                regex: compile(#"(?<![0-9])[0-9]{1,2}楼[0-9]{3,4}[A-Z]?(?![0-9])"#)
+            ),
+            PatternRule(
+                category: .hotelRoom,
+                regex: compile(#"(?<![A-Z0-9])#\s*[0-9]{3,5}[A-Z]?(?![A-Z0-9])"#)
+            ),
+            // Booking / confirmation / PNR / order / ticket / PIN / password references (aligned with R12).
             PatternRule(
                 category: .confirmationCode,
-                regex: compile(#"(?:\b(?:pnr|conf(?:irm(?:ation)?)?)\b\.?|确认(?:编号|号|码)|订单(?:编号|号|码)|预订(?:编号|号|码)|取票(?:编号|号|码)|预约号|予約番号|예약\s*번호)(?:\s*(?:number|num|no\.?|code|ref(?:erence)?|id|#))*\s*[:：#.=\-]?\s*[A-Z0-9\-]{4,}"#)
+                regex: compile(#"(?:\b(?:pnr|conf(?:irm(?:ation)?)?)\b\.?|确认(?:编号|号|码)|订单(?:编号|号|码)|预订(?:编号|号|码)|预定(?:编号|号|码)|取票(?:编号|号|码)|预约号|预约码|验证码|予約番号|예약\s*번호)(?:\s*(?:number|num|no\.?|code|ref(?:erence)?|id|#))*\s*[:：#.=\-]?\s*[A-Z0-9\-]{3,}"#)
+            ),
+            PatternRule(
+                category: .confirmationCode,
+                regex: compile(#"(?:\b(?:pin|password)\b|密码)\s*[:：#=\-]\s*\S{3,}"#)
+            ),
+            PatternRule(
+                category: .confirmationCode,
+                regex: compile(#"(?:\b(?:pin|password)\b|密码)\s+(?=[A-Z0-9\-]*[0-9])[A-Z0-9\-]{4,}"#)
             ),
             PatternRule(
                 category: .confirmationCode,
@@ -192,24 +225,29 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
                 category: .confirmationCode,
                 regex: compile(#"(?:\b(?:booking|reservation|res|order|ref(?:erence)?|ticket|locator|voucher|record|r[eé]servation|confirmaci[oó]n)\b\.?|бронирование|подтверждение)\s+(?=[A-Z0-9\-]*[0-9])[A-Z0-9\-]{4,}"#)
             ),
-            // Labeled full name / passenger / guest fields (punctuated or space-separated).
+            // Labeled full name / passenger / guest / booker fields (aligned with R12).
             PatternRule(
                 category: .personNameLabel,
-                regex: compile(#"(?:\b(?:guest|passenger|pax|traveler|traveller|holder|full\s*name|name)\b|姓名|旅客|乘客|入住人|氏名|성명|пассажир|гость|hu[eé]sped|passager)\s*[:：=\-]\s*\S+"#)
+                regex: compile(#"(?:\b(?:guest|passenger|pax|traveler|traveller|holder|full\s*name|legal\s*name|name)\b|旅客姓名|真实姓名|姓名|旅客|乘客|入住人|住客|预订人|氏名|성명|пассажир|гость|hu[eé]sped|passager)\s*[:：=\-]\s*\S*"#)
             ),
             PatternRule(
                 category: .personNameLabel,
-                regex: compile(#"(?:\b(?:guest|passenger|pax|traveler|traveller|full\s*name)\b|姓名|旅客|乘客|入住人|氏名|성명|пассажир|гость|hu[eé]sped|passager)\s+\S+"#)
+                regex: compile(#"(?:\b(?:guest|passenger|pax|traveler|traveller|full\s*name|legal\s*name)\b|旅客姓名|真实姓名|姓名|旅客|乘客|入住人|住客|预订人|氏名|성명|пассажир|гость|hu[eé]sped|passager)\s+\S+"#)
             ),
             // Email addresses.
             PatternRule(
                 category: .emailAddress,
                 regex: compile(#"[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}"#)
             ),
-            // Personal allergy / medical disclosures must never appear on the Lock Screen.
+            // Personal allergy / medical disclosures must never appear on the Lock Screen (aligned with R12).
             PatternRule(
                 category: .allergyOrMedical,
-                regex: compile(#"\b(?:allerg(?:y|ic|ies)|anaphyla\w*|peanuts?|tree\s*nuts?|shellfish|gluten|lactose|co?eliac|epipen|diabet(?:es|ic)|insulin|asthma|penicillin|heart\s*disease|cardiac)\b|过敏|食物禁忌|花生|海鲜过敏|麸质|乳糖|糖尿病|哮喘|青霉素|心脏病|allergie|アレルギー|알레르기|аллерги[яиюей]|alergia"#)
+                regex: compile(#"\b(?:allerg(?:y|ic|ies)|anaphyla\w*|peanuts?|tree\s*nuts?|shellfish|gluten|lactose|co?eliac|epipen|diabet(?:es|ic)|insulin|asthma|penicillin|heart\s*disease|cardiac|blood\s*type|medication|prescription|medical)\b|过敏|食物禁忌|花生|海鲜过敏|麸质|乳糖|糖尿病|哮喘|青霉素|心脏病|胰岛素|急救药|病史|血型|用药|allergie|アレルギー|알레르기|аллерги[яиюей]|alergia"#)
+            ),
+            // Private / personal notes & remarks must never leak onto Lock Screen or spoken audio (aligned with R12).
+            PatternRule(
+                category: .privateNote,
+                regex: compile(#"(?:\b(?:(?:personal|private)\s+notes?|notes?|remarks?|secret)\b|私密备注|私人备注|备注)\s*[:：]|私密备注|私人备注"#)
             )
         ]
     }()
@@ -378,6 +416,14 @@ public nonisolated enum LioLiveActivityPrivacyGuard {
 
     public static func containsForbiddenPII(_ raw: String) -> Bool {
         !matchedCategories(in: raw).isEmpty
+    }
+
+    /// True if `text` contains at least one CJK Unified Ideograph suitable for `zh-CN` Mandarin TTS.
+    public static func containsHanCharacters(_ text: String) -> Bool {
+        text.unicodeScalars.contains { scalar in
+            (0x4E00...0x9FFF).contains(scalar.value)
+                || (0x3400...0x4DBF).contains(scalar.value)
+        }
     }
 
     /// Fail-closed lock-screen sanitizer: if ANY PII category matches either before or after
@@ -846,6 +892,26 @@ public nonisolated enum LioLiveActivityCopy {
             case .spanish: "Estancia sin visado"
             case .korean: "무비자 체류 기간"
             }
+        case .attractionEntry:
+            switch language {
+            case .english: "Venue entry"
+            case .chinese: "官方入园倒计时"
+            case .french: "Entrée du site"
+            case .japanese: "公式入場カウントダウン"
+            case .russian: "Вход на объект"
+            case .spanish: "Entrada al recinto"
+            case .korean: "공식 입장 카운트다운"
+            }
+        case .pickupArrival:
+            switch language {
+            case .english: "Airport pickup"
+            case .chinese: "接机等候"
+            case .french: "Accueil aéroport"
+            case .japanese: "空港送迎待機"
+            case .russian: "Встреча в аэропорту"
+            case .spanish: "Recogida en aeropuerto"
+            case .korean: "공항 픽업 대기"
+            }
         }
     }
 
@@ -858,6 +924,112 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Карта водителю"
         case .spanish: "Mostrar al conductor"
         case .korean: "기사님께 보여주기"
+        }
+    }
+
+    public static func attractionEntryAction(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Entry guide"
+        case .chinese: "入园指引"
+        case .french: "Guide d’entrée"
+        case .japanese: "入場ガイド"
+        case .russian: "Гид по входу"
+        case .spanish: "Guía de entrada"
+        case .korean: "입장 안내"
+        }
+    }
+
+    public static func pickupCardAction(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Pickup card"
+        case .chinese: "接机举牌"
+        case .french: "Panneau d’accueil"
+        case .japanese: "送迎ボード"
+        case .russian: "Табличка встречи"
+        case .spanish: "Cartel de recogida"
+        case .korean: "픽업 안내 카드"
+        }
+    }
+
+    public static func advanceNextStopAction(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Next stop"
+        case .chinese: "下一站"
+        case .french: "Étape suivante"
+        case .japanese: "次の地点へ"
+        case .russian: "Дальше"
+        case .spanish: "Siguiente parada"
+        case .korean: "다음 일정"
+        }
+    }
+
+    public static func speakChineseAction(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Speak Chinese"
+        case .chinese: "外放中文"
+        case .french: "Parler chinois"
+        case .japanese: "中国語で再生"
+        case .russian: "Озвучить"
+        case .spanish: "Hablar en chino"
+        case .korean: "중국어 재생"
+        }
+    }
+
+    public static func primaryActionLabel(for kind: LioJourneyLiveActivityKind, language: LioLanguage) -> String {
+        switch kind {
+        case .nextStop: driverCardAction(language)
+        case .pickupArrival: pickupCardAction(language)
+        case .attractionEntry: attractionEntryAction(language)
+        case .transitCountdown, .visaStayCountdown: openJourneyAction(language)
+        }
+    }
+
+    /// Generates a strictly PII-free Mandarin spoken phrase for the Lock Screen / Dynamic Island
+    /// audio intent (`Speak Chinese` / `外放中文`).
+    /// Only embeds destination text when it passes `LioLiveActivityPrivacyGuard.stripPII` AND contains
+    /// Chinese Han characters — never feeds English place names into a `zh-CN` synthesizer.
+    public static func spokenChineseDirective(for state: LioJourneyLiveActivityContentState) -> String {
+        let candidateTitle = LioLiveActivityPrivacyGuard.stripPII(
+            state.primaryTitle,
+            maxLength: LioJourneyLiveActivitySnapshot.maxPrimaryTitleLength
+        )
+        let candidateSubtitle = state.secondarySubtitle.map {
+            LioLiveActivityPrivacyGuard.stripPII($0, maxLength: LioJourneyLiveActivitySnapshot.maxPrimaryTitleLength)
+        } ?? ""
+        let safeChinesePlace: String = {
+            if !candidateTitle.isEmpty, LioLiveActivityPrivacyGuard.containsHanCharacters(candidateTitle) {
+                return candidateTitle
+            }
+            if !candidateSubtitle.isEmpty, LioLiveActivityPrivacyGuard.containsHanCharacters(candidateSubtitle) {
+                return candidateSubtitle
+            }
+            return ""
+        }()
+
+        switch state.kind {
+        case .pickupArrival:
+            if !safeChinesePlace.isEmpty {
+                return "您好，我在\(safeChinesePlace)等候接机，请问出口在哪里？谢谢！"
+            }
+            return "您好，我在到达出口等候接机，请问在哪里汇合？谢谢！"
+        case .attractionEntry:
+            if !safeChinesePlace.isEmpty {
+                return "您好，请问去\(safeChinesePlace)的官方检票入口怎么走？谢谢！"
+            }
+            return "您好，请问景区官方检票入口怎么走？谢谢！"
+        case .transitCountdown:
+            if let code = LioLiveActivityPrivacyGuard.validatedTransitCode(state.transitCode) {
+                return "您好，请问\(code)的检票口或登机口怎么走？谢谢！"
+            }
+            if !safeChinesePlace.isEmpty {
+                return "您好，请问去\(safeChinesePlace)怎么走？谢谢！"
+            }
+            return "您好，请问检票口或登机口怎么走？谢谢！"
+        case .nextStop, .visaStayCountdown:
+            if !safeChinesePlace.isEmpty {
+                return "师傅您好，请问去\(safeChinesePlace)怎么走？谢谢！"
+            }
+            return "您好，请问可以帮我指一下路吗？谢谢！"
         }
     }
 
@@ -975,8 +1147,8 @@ public nonisolated enum LioLiveActivityCopy {
         } else if !state.countdownLabel.isEmpty {
             parts.append(state.countdownLabel)
         }
-        if state.kind == .nextStop {
-            parts.append(driverCardAction(language))
+        if state.kind == .nextStop || state.kind == .pickupArrival || state.kind == .attractionEntry {
+            parts.append(primaryActionLabel(for: state.kind, language: language))
         }
         return parts.joined(separator: ". ")
     }
@@ -1190,6 +1362,8 @@ public final class LioJourneyLiveActivityController {
     private let isFeatureEnabled: @MainActor () -> Bool
     private let minimumUpdateInterval: TimeInterval
     private let idGenerator: @MainActor () -> String
+    private let interactiveStore: LioLiveActivityInteractiveStore?
+    private var accountScopeSegment: String?
     private var lifecycleGeneration: UInt64 = 0
 
     public private(set) var activeActivityID: String?
@@ -1209,12 +1383,26 @@ public final class LioJourneyLiveActivityController {
         runtime: any LioLiveActivityRuntime = LioNoopLiveActivityRuntime(),
         isFeatureEnabled: @escaping @MainActor () -> Bool = { false },
         minimumUpdateInterval: TimeInterval = defaultMinimumUpdateInterval,
-        idGenerator: @escaping @MainActor () -> String = { UUID().uuidString }
+        idGenerator: @escaping @MainActor () -> String = { UUID().uuidString },
+        interactiveStore: LioLiveActivityInteractiveStore? = .shared,
+        accountScopeSegment: String? = nil
     ) {
         self.runtime = runtime
         self.isFeatureEnabled = isFeatureEnabled
         self.minimumUpdateInterval = max(0, minimumUpdateInterval)
         self.idGenerator = idGenerator
+        self.interactiveStore = interactiveStore
+        self.accountScopeSegment = LioSharedQuickJourneyState.validatedScopeSegment(accountScopeSegment)
+    }
+
+    /// Updates the active non-PII account scope segment (16-char hex digest) used to fence
+    /// App Group widget/intent snapshots against cross-account leakage.
+    public func setAccountScopeSegment(_ segment: String?) {
+        let validated = LioSharedQuickJourneyState.validatedScopeSegment(segment)
+        if accountScopeSegment != validated {
+            interactiveStore?.clearAll()
+        }
+        accountScopeSegment = validated
     }
 
     /// Starts or updates the active Live Activity.
@@ -1286,6 +1474,7 @@ public final class LioJourneyLiveActivityController {
                 }
                 currentSnapshot = snapshot
                 lastUpdateDate = now
+                interactiveStore?.syncFromLiveActivitySnapshot(snapshot, accountScopeSegment: accountScopeSegment)
                 return record(.updated(activityID: activeID))
             } catch {
                 guard generation == lifecycleGeneration else {
@@ -1310,6 +1499,7 @@ public final class LioJourneyLiveActivityController {
             activeActivityID = createdID
             currentSnapshot = snapshot
             lastUpdateDate = now
+            interactiveStore?.syncFromLiveActivitySnapshot(snapshot, accountScopeSegment: accountScopeSegment)
             return record(.started(activityID: createdID))
         } catch {
             guard generation == lifecycleGeneration else {
@@ -1326,10 +1516,12 @@ public final class LioJourneyLiveActivityController {
         return await endCurrent(immediate: true)
     }
 
-    /// Synchronously invalidates any in-flight start/update requests before an async dismissal runs.
+    /// Synchronously invalidates any in-flight start/update requests before an async dismissal runs,
+    /// and immediately purges App Group widget/intent state + reloads widget timelines.
     public func invalidateAndCancelPending() {
         lifecycleGeneration &+= 1
         clearLocalState()
+        interactiveStore?.clearAll()
     }
 
     /// Ends the current Live Activity (plus any OS-tracked orphan activities after restart)
@@ -1368,12 +1560,14 @@ public final class LioJourneyLiveActivityController {
 
     private func forceEndAllImmediately() async -> LioLiveActivityOutcome {
         lifecycleGeneration &+= 1
+        interactiveStore?.clearAll()
         var ids = Set(runtime.activeActivityIDs)
         if let activeActivityID {
             ids.insert(activeActivityID)
         }
         await runtime.endAll(immediate: true)
         clearLocalState()
+        interactiveStore?.clearAll()
         return record(.ended(count: ids.count, immediate: true))
     }
 
@@ -1381,6 +1575,7 @@ public final class LioJourneyLiveActivityController {
         activeActivityID = nil
         currentSnapshot = nil
         lastUpdateDate = nil
+        accountScopeSegment = nil
     }
 
     private func record(_ outcome: LioLiveActivityOutcome) -> LioLiveActivityOutcome {
