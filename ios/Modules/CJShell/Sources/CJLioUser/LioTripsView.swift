@@ -230,6 +230,7 @@ struct LioTripsView: View {
                         .buttonStyle(.plain)
                         .lioFloatingSurface(Circle(), interactive: true, style: .clear)
                         .accessibilityLabel(LioV4FocusCopy.emergencyTitle(language))
+                        .accessibilityHint(LioV4FocusCopy.emergencyHelpAccessibilityHint(language))
                         .accessibilityIdentifier("lio.v4.trips.sos")
                     }
                 }

@@ -44,7 +44,8 @@ public struct LioEmergencySupportButton: View {
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(language.text("Emergency help", "紧急求助"))
+        .accessibilityLabel(LioV4FocusCopy.emergencyHelpAccessibilityLabel(language))
+        .accessibilityHint(LioV4FocusCopy.emergencyHelpAccessibilityHint(language))
         .accessibilityIdentifier("lio.support.sos")
     }
 
@@ -58,7 +59,8 @@ public struct LioEmergencySupportButton: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(language.text("Emergency help", "紧急求助"))
+        .accessibilityLabel(LioV4FocusCopy.emergencyHelpAccessibilityLabel(language))
+        .accessibilityHint(LioV4FocusCopy.emergencyHelpAccessibilityHint(language))
         .accessibilityIdentifier("lio.support.sos")
     }
 }
@@ -94,7 +96,7 @@ public struct LioEmergencySupportSheet: View {
                                     .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
-                            .accessibilityLabel(language.text("Close", "关闭"))
+                            .accessibilityLabel(LioV4FocusCopy.closeTitle(language))
                         }
                     }
             }
@@ -113,6 +115,7 @@ private struct LioEmergencySupportFallback: ViewModifier {
     let language: LioLanguage
     let enabled: Bool
     let draftStorage: LocalSupportDraftStorage?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showSupport = false
 
     func body(content: Content) -> some View {
@@ -126,7 +129,7 @@ private struct LioEmergencySupportFallback: ViewModifier {
                             .transition(.opacity)
                     }
                 }
-                .animation(.easeOut(duration: chrome.reveal), value: chrome.hidden)
+                .animation(reduceMotion ? nil : .easeOut(duration: chrome.reveal), value: chrome.hidden)
             }
             .sheet(isPresented: $showSupport) {
                 LioEmergencySupportSheet(language: language, draftStorage: draftStorage)

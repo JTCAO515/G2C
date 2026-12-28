@@ -709,6 +709,7 @@ public struct LioOfflineView: View {
 public struct LioOfflineEntry: View {
     let language: LioLanguage
     let open: () -> Void
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     public init(language: LioLanguage, open: @escaping () -> Void) {
         self.language = language
@@ -729,7 +730,21 @@ public struct LioOfflineEntry: View {
             .padding(.horizontal, LioTheme.Spacing.md)
             .padding(.vertical, LioTheme.Spacing.sm)
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-            .background(.regularMaterial)
+            .background {
+                if reduceTransparency {
+                    LioTheme.surface
+                } else {
+                    Rectangle().fill(.regularMaterial)
+                }
+            }
+            .overlay(alignment: .bottom) {
+                if reduceTransparency {
+                    Rectangle()
+                        .fill(LioTheme.hairline)
+                        .frame(height: LioTheme.outlineWidth)
+                        .allowsHitTesting(false)
+                }
+            }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

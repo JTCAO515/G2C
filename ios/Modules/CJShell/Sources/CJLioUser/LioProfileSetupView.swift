@@ -22,6 +22,7 @@ private struct LioProfileSetupHost: ViewModifier {
     @Binding var presenting: Bool
     let signOut: @MainActor () -> Void
     let accountDeletion: @MainActor () -> AnyView
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var model = LioProfileSetupModel()
 
     private struct Session: Equatable {
@@ -48,7 +49,7 @@ private struct LioProfileSetupHost: ViewModifier {
             } message: { notice in
                 Text(verbatim: notice.text(.english) + "\n" + notice.text(.chinese))
             }
-            .animation(.easeOut(duration: 0.2), value: model.step)
+            .animation(LioTheme.Motion.animation(.easeOut(duration: 0.2), reduceMotion: reduceMotion), value: model.step)
             .task(id: ready ? Session(owner: client?.owner, avatar: avatar?.sessionID) : nil) {
                 guard ready else { return }
                 await model.check(with: client, avatars: avatar)

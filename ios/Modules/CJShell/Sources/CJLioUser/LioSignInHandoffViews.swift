@@ -291,13 +291,14 @@ struct LioSignInAPrimaryPressStyle: ButtonStyle {
 private struct LioSignInAPrimaryPressed: View {
     let configuration: ButtonStyleConfiguration
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let pressed = configuration.isPressed && isEnabled
         configuration.label
             .environment(\.lioSignInAPrimaryPressed, pressed)
-            .scaleEffect(pressed ? LioSignInABusy.pressedScale : 1)
-            .animation(.easeOut(duration: LioSignInABusy.press), value: pressed)
+            .scaleEffect(pressed && !reduceMotion ? LioSignInABusy.pressedScale : 1)
+            .animation(reduceMotion ? nil : .easeOut(duration: LioSignInABusy.press), value: pressed)
     }
 }
 
@@ -315,15 +316,28 @@ struct LioSignInAPrimaryFill: View {
 }
 
 struct LioSignInASpinner: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
-        TimelineView(.animation) { context in
-            let turn = context.date.timeIntervalSinceReferenceDate * LioSignInABusy.turns
-            ZStack {
-                Circle().stroke(LioSignInAPalette.white(LioSignInABusy.ring), lineWidth: LioSignInABusy.line)
-                Circle()
-                    .trim(from: 0, to: LioSignInABusy.arc / 360)
-                    .stroke(LioSignInAPalette.white(1), style: StrokeStyle(lineWidth: LioSignInABusy.line, lineCap: .round))
-                    .rotationEffect(.degrees(turn.truncatingRemainder(dividingBy: 1) * 360))
+        Group {
+            if reduceMotion {
+                ZStack {
+                    Circle().stroke(LioSignInAPalette.white(LioSignInABusy.ring), lineWidth: LioSignInABusy.line)
+                    Circle()
+                        .trim(from: 0, to: LioSignInABusy.arc / 360)
+                        .stroke(LioSignInAPalette.white(1), style: StrokeStyle(lineWidth: LioSignInABusy.line, lineCap: .round))
+                }
+            } else {
+                TimelineView(.animation) { context in
+                    let turn = context.date.timeIntervalSinceReferenceDate * LioSignInABusy.turns
+                    ZStack {
+                        Circle().stroke(LioSignInAPalette.white(LioSignInABusy.ring), lineWidth: LioSignInABusy.line)
+                        Circle()
+                            .trim(from: 0, to: LioSignInABusy.arc / 360)
+                            .stroke(LioSignInAPalette.white(1), style: StrokeStyle(lineWidth: LioSignInABusy.line, lineCap: .round))
+                            .rotationEffect(.degrees(turn.truncatingRemainder(dividingBy: 1) * 360))
+                    }
+                }
             }
         }
         .frame(width: LioSignInABusy.spinner, height: LioSignInABusy.spinner)

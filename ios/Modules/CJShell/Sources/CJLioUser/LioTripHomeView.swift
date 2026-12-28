@@ -48,6 +48,7 @@ struct LioTripHome: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(LioRouter.self) private var router: LioRouter?
     @AppStorage(LioVisaStayCountdownStore.arrivalKey) private var savedStayArrivalRaw = ""
     @AppStorage(LioVisaStayCountdownStore.policyKey) private var savedStayPolicyRaw = ""
@@ -850,8 +851,22 @@ struct LioTripHome: View {
                                 .lineLimit(1)
                                 .padding(.horizontal, LioTheme.Spacing.sm)
                                 .padding(.vertical, 6)
-                                .background(LioTheme.surface.opacity(0.95), in: Capsule())
-                                .shadow(color: LioGlassPalette.shadow, radius: LioTripsGlassPalette.captionShadowBlur, y: 1)
+                                .background(
+                                    reduceTransparency ? LioTheme.surface : LioTheme.surface.opacity(0.95),
+                                    in: Capsule()
+                                )
+                                .overlay {
+                                    if reduceTransparency {
+                                        Capsule()
+                                            .stroke(LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
+                                            .allowsHitTesting(false)
+                                    }
+                                }
+                                .shadow(
+                                    color: reduceTransparency ? .clear : LioGlassPalette.shadow,
+                                    radius: LioTripsGlassPalette.captionShadowBlur,
+                                    y: 1
+                                )
                                 .padding(LioTheme.Spacing.sm)
                                 .allowsHitTesting(false)
                                 .accessibilityHidden(true)
@@ -953,6 +968,10 @@ struct LioTripHome: View {
                 Label(LioTripsPhase2Copy.letsGo(language), systemImage: "location.fill")
                     .font(.headline.weight(.semibold))
                     .foregroundStyle(LioTripsGlassPalette.onPlum)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, LioTheme.Spacing.md)
+                    .padding(.vertical, 10)
                     .frame(maxWidth: .infinity, minHeight: 50)
                     .background(LioTripsGlassPalette.plumFill, in: Capsule())
                     .contentShape(Capsule())
@@ -1042,6 +1061,7 @@ struct LioTripHome: View {
                         VStack(spacing: 6) {
                             Image(systemName: item.symbol)
                                 .font(.title2)
+                                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
                                 .foregroundStyle(LioTheme.ink)
                                 .frame(height: 28)
                                 .accessibilityHidden(true)
@@ -1049,7 +1069,9 @@ struct LioTripHome: View {
                                 .font(.caption.weight(.medium))
                                 .foregroundStyle(LioGlassPalette.selected)
                                 .multilineTextAlignment(.center)
-                                .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
+                                .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                                .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.85)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                         .frame(maxWidth: .infinity, minHeight: 56)
                         .contentShape(Rectangle())
@@ -1111,7 +1133,8 @@ struct LioTripHome: View {
                                 Text(stop.name)
                                     .font(.subheadline)
                                     .foregroundStyle(LioTheme.ink)
-                                    .lineLimit(1)
+                                    .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                                    .fixedSize(horizontal: false, vertical: true)
                                     .truncationMode(.tail)
                                     .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -1967,7 +1990,8 @@ struct LioTripHome: View {
                             Text(address)
                                 .font(.footnote)
                                 .foregroundStyle(LioTheme.inkSecondary)
-                                .lineLimit(2)
+                                .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                     }
                 }
@@ -2009,8 +2033,12 @@ struct LioTripHome: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background {
             shape
-                .fill(LioTheme.surface.opacity(0.96))
-                .shadow(color: LioGlassPalette.shadow, radius: LioTripsGlassPalette.sheetShadowBlur, y: -2)
+                .fill(reduceTransparency ? LioTheme.surface : LioTheme.surface.opacity(0.96))
+                .shadow(
+                    color: reduceTransparency ? .clear : LioGlassPalette.shadow,
+                    radius: LioTripsGlassPalette.sheetShadowBlur,
+                    y: -2
+                )
                 .overlay {
                     shape.stroke(LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
                         .allowsHitTesting(false)

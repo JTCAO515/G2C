@@ -292,6 +292,7 @@ private struct PrivacyUpdateNotice: View {
     let accountKey: String?
     let visible: Bool
     let onReviewMajorUpdate: () -> Void
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @State private var dismissed = false
 
     var body: some View {
@@ -314,7 +315,13 @@ private struct PrivacyUpdateNotice: View {
                 .accessibilityIdentifier("lio.privacy.update.dismiss")
             }
             .padding(.horizontal)
-            .background(.regularMaterial)
+            .background {
+                if reduceTransparency {
+                    LioTheme.surface
+                } else {
+                    Rectangle().fill(.regularMaterial)
+                }
+            }
         }
     }
 }

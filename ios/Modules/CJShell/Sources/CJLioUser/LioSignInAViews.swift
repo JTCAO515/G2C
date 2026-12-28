@@ -546,19 +546,30 @@ struct LioSignInAGlass<S: InsettableShape>: ViewModifier {
     let tint: (rgb: UInt32, alpha: Double)
     var stroke = LioSignInAColors.fieldStroke
     var shadow = LioSignInAMetrics.fieldShadow
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     func body(content: Content) -> some View {
         content
             .background {
-                ZStack {
-                    // The system material alone reads lighter than the design's blur; at 60% under the tint it
-                    // matches the reference (screens-zh-en.png).
-                    shape.fill(.ultraThinMaterial).opacity(LioSignInAColors.materialOpacity)
-                    shape.fill(LioSignInAPalette.color(tint.rgb, tint.alpha))
+                if reduceTransparency {
+                    shape.fill(LioSignInAPalette.color(tint.rgb, 1.0))
+                } else {
+                    ZStack {
+                        // The system material alone reads lighter than the design's blur; at 60% under the tint it
+                        // matches the reference (screens-zh-en.png).
+                        shape.fill(.ultraThinMaterial).opacity(LioSignInAColors.materialOpacity)
+                        shape.fill(LioSignInAPalette.color(tint.rgb, tint.alpha))
+                    }
+                    .shadow(color: Color(white: 0, opacity: shadow.alpha), radius: shadow.blur / 2, y: shadow.y)
                 }
-                .shadow(color: Color(white: 0, opacity: shadow.alpha), radius: shadow.blur / 2, y: shadow.y)
             }
-            .overlay { shape.strokeBorder(LioSignInAPalette.white(stroke), lineWidth: 1).allowsHitTesting(false) }
+            .overlay {
+                shape.strokeBorder(
+                    LioSignInAPalette.white(reduceTransparency ? max(stroke, 0.35) : stroke),
+                    lineWidth: 1
+                )
+                .allowsHitTesting(false)
+            }
     }
 }
 

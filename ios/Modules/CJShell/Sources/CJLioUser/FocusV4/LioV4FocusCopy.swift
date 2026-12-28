@@ -85,6 +85,14 @@ public enum LioV4FocusCopy {
         }
     }
 
+    /// PR #3698 R2 P2-1 empty capsule gate: returns `false` when the localized capsule title is
+    /// empty or whitespace-only (e.g. default fallback `.custom(label: "")`), preventing an empty pill.
+    public static func hasVisibleCapsuleTitle(for frame: LioV4FocusFrame, language: LioLanguage) -> Bool {
+        !capsuleTitle(for: frame, language: language)
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .isEmpty
+    }
+
     public static func modeSymbol(for mode: LioV4FocusMode) -> String {
         switch mode {
         case .preview: "eye"
@@ -544,6 +552,156 @@ public enum LioV4FocusCopy {
             ru: "Позвонить \(number)",
             es: "Llamar al \(number)",
             ko: "\(number) 전화"
+        )
+    }
+
+    // MARK: 7-Language VoiceOver Accessibility Labels & Hints
+
+    public static func emergencyHelpAccessibilityLabel(_ language: LioLanguage) -> String {
+        pick(
+            language,
+            en: "Emergency help",
+            zh: "紧急求助",
+            fr: "Aide d’urgence",
+            ja: "緊急ヘルプ",
+            ru: "Экстренная помощь",
+            es: "Ayuda de emergencia",
+            ko: "긴급 도움"
+        )
+    }
+
+    public static func emergencyHelpAccessibilityHint(_ language: LioLanguage) -> String {
+        pick(
+            language,
+            en: "Opens offline emergency numbers and large Chinese help cards",
+            zh: "打开离线紧急求助电话与中文大字求助卡",
+            fr: "Ouvre les numéros d’urgence hors ligne et les cartes d’aide en chinois",
+            ja: "オフライン緊急番号と中国語の大きなヘルプカードを開きます",
+            ru: "Открывает офлайн-номера экстренных служб и карточки помощи на китайском",
+            es: "Abre teléfonos de emergencia sin conexión y tarjetas grandes en chino",
+            ko: "오프라인 긴급 전화번호와 중국어 큰 글자 도움 카드를 엽니다"
+        )
+    }
+
+    public static func basisAccessibilityValue(_ expanded: Bool, language: LioLanguage) -> String {
+        if expanded {
+            return pick(language, en: "Expanded", zh: "已展开", fr: "Développé", ja: "展開中", ru: "Развёрнуто", es: "Desplegado", ko: "펼쳐짐")
+        }
+        return pick(language, en: "Collapsed", zh: "已收起", fr: "Réduit", ja: "折りたたみ中", ru: "Свёрнуто", es: "Contraído", ko: "접힘")
+    }
+
+    public static func basisAccessibilityHint(_ expanded: Bool, language: LioLanguage) -> String {
+        if expanded {
+            return pick(
+                language,
+                en: "Hides the current task focus basis",
+                zh: "收起本轮任务参考依据",
+                fr: "Masque la base du focus actuel",
+                ja: "現在のフォーカス根拠を閉じます",
+                ru: "Скрывает основу текущего фокуса",
+                es: "Oculta la base del foco actual",
+                ko: "현재 포커스 근거를 접습니다"
+            )
+        }
+        return pick(
+            language,
+            en: "Shows which city, date, or preference categories Lio uses for this turn",
+            zh: "展开查看本轮参考的城市、日期与偏好类别",
+            fr: "Affiche la ville, la date ou les catégories utilisées par Lio pour ce tour",
+            ja: "このターンで Lio が参照する都市・日付・好みの区分を表示します",
+            ru: "Показывает город, дату и категории предпочтений, используемые Lio в этом шаге",
+            es: "Muestra la ciudad, fecha o categorías que Lio usa en este turno",
+            ko: "이번 턴에서 Lio가 참고하는 도시, 날짜, 선호 범주를 표시합니다"
+        )
+    }
+
+    public static func detachAccessibilityHint(_ language: LioLanguage) -> String {
+        pick(
+            language,
+            en: "Detaches the active focus bar without modifying saved trips",
+            zh: "清除当前焦点条，不影响已保存的行程",
+            fr: "Détache la barre de focus sans modifier les voyages enregistrés",
+            ja: "保存済みの旅程を変えずにフォーカスバーを解除します",
+            ru: "Снимает панель фокуса, не изменяя сохранённые поездки",
+            es: "Quita la barra de foco sin modificar tus viajes guardados",
+            ko: "저장된 여행을 바꾸지 않고 포커스 바를 해제합니다"
+        )
+    }
+
+    public static func archivedCapsuleAccessibilityHint(_ language: LioLanguage) -> String {
+        pick(
+            language,
+            en: "Opens read-only past trip archive without changing current focus",
+            zh: "打开只读旧行程归档，不改变当前焦点",
+            fr: "Ouvre l’archive en lecture seule sans changer le focus actuel",
+            ja: "現在のフォーカスを変えずに過去の旅の閲覧専用アーカイブを開きます",
+            ru: "Открывает архив прошлых поездок только для чтения без смены фокуса",
+            es: "Abre el archivo de viajes pasados de solo lectura sin cambiar el foco",
+            ko: "현재 포커스를 바꾸지 않고 읽기 전용 지난 여행 보관함을 엽니다"
+        )
+    }
+
+    public static func showCardContrastAccessibilityHint(_ highContrast: Bool, language: LioLanguage) -> String {
+        if highContrast {
+            return pick(
+                language,
+                en: "Switches the show card to standard theme colors",
+                zh: "切换为标准主题配色",
+                fr: "Passe la carte aux couleurs standard du thème",
+                ja: "提示カードを標準テーマ配色に切り替えます",
+                ru: "Переключает карточку в стандартную тему",
+                es: "Cambia la tarjeta a los colores estándar del tema",
+                ko: "제시 카드를 기본 테마 색상으로 전환합니다"
+            )
+        }
+        return pick(
+            language,
+            en: "Switches to high-contrast black text on white for showing a driver or staff",
+            zh: "切换为白底黑字高亮大字模式，方便出示给司机或店员",
+            fr: "Passe en texte noir sur fond blanc à fort contraste pour un chauffeur ou du personnel",
+            ja: "運転手や店員に見せやすい白背景・黒文字の高コントラスト表示にします",
+            ru: "Включает высокий контраст (чёрный текст на белом) для показа водителю или персоналу",
+            es: "Activa alto contraste en negro sobre blanco para mostrar al conductor o al personal",
+            ko: "기사나 직원에게 보여주기 좋은 흰 배경·검은 글자 고대비 모드로 전환합니다"
+        )
+    }
+
+    public static func showCardCloseAccessibilityHint(_ language: LioLanguage) -> String {
+        pick(
+            language,
+            en: "Closes the show card and returns to the previous screen",
+            zh: "关闭纯净出示卡并返回上一页",
+            fr: "Ferme la carte à montrer et revient à l’écran précédent",
+            ja: "提示用カードを閉じて前の画面に戻ります",
+            ru: "Закрывает карточку для показа и возвращает на предыдущий экран",
+            es: "Cierra la tarjeta para mostrar y vuelve a la pantalla anterior",
+            ko: "제시용 카드를 닫고 이전 화면으로 돌아갑니다"
+        )
+    }
+
+    public static func emergencyHotlineAccessibilityHint(_ number: String, language: LioLanguage) -> String {
+        pick(
+            language,
+            en: "Starts a phone call to \(number)",
+            zh: "调用系统电话拨打 \(number)",
+            fr: "Lance un appel téléphonique vers le \(number)",
+            ja: "電話アプリで \(number) に発信します",
+            ru: "Начинает звонок на номер \(number)",
+            es: "Inicia una llamada telefónica al \(number)",
+            ko: "전화 앱으로 \(number)에 발신합니다"
+        )
+    }
+
+    public static func emergencyPhraseAccessibilityHint(_ language: LioLanguage) -> String {
+        pick(
+            language,
+            en: "Opens a full-screen large Chinese card to show someone nearby",
+            zh: "打开全屏中文大字求助卡，方便亮给身旁的人看",
+            fr: "Ouvre une carte plein écran en grands caractères chinois à montrer autour de vous",
+            ja: "周囲の人に見せる全画面の大きな中国語カードを開きます",
+            ru: "Открывает полноэкранную карточку с крупным китайским текстом для показа рядом",
+            es: "Abre una tarjeta en pantalla completa con texto grande en chino para mostrar cerca",
+            ko: "주변 사람에게 보여줄 전체 화면 중국어 큰 글자 카드를 엽니다"
         )
     }
 }

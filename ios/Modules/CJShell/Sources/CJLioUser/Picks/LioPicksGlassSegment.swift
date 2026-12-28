@@ -19,72 +19,98 @@ struct LioPicksGlassSegment<Item: Hashable & Identifiable>: View {
     @Namespace private var namespace
 
     var body: some View {
-        let content = HStack(spacing: 2) {
-            ForEach(items) { item in
-                let isSelected = selection == item
-                Button {
-                    guard selection != item else { return }
-                    withAnimation(LioTheme.Motion.animation(.spring(response: 0.28, dampingFraction: 0.85),
-                                                            reduceMotion: reduceMotion)) {
-                        selection = item
+        let stacked = typeSize.isAccessibilitySize
+        if stacked {
+            let trackShape = RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous)
+            let pillShape = RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
+            styledTrack(
+                VStack(spacing: LioTheme.Spacing.xxs) {
+                    ForEach(items) { item in
+                        segmentButton(item, stacked: true, pillShape: pillShape)
                     }
-                } label: {
-                    Text(title(item))
-                        .font(.subheadline.weight(isSelected ? .semibold : .medium))
-                        .foregroundStyle(isSelected ? selectedInk : LioGlassPalette.muted)
-                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
-                        .minimumScaleFactor(0.85)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, compact ? 10 : 12)
-                        .frame(maxWidth: .infinity, minHeight: compact ? 36 : 38)
-                        .background {
-                            if isSelected {
-                                selectedPill
-                                    .matchedGeometryEffect(id: "lio.picks.segment.active", in: namespace)
-                            }
-                        }
-                        .frame(minHeight: 44)
-                        .contentShape(Capsule())
                 }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(isSelected ? .isSelected : [])
-                .accessibilityIdentifier(identifier(item))
-            }
+                .padding(4),
+                shape: trackShape
+            )
+        } else {
+            styledTrack(
+                HStack(spacing: 2) {
+                    ForEach(items) { item in
+                        segmentButton(item, stacked: false, pillShape: Capsule())
+                    }
+                }
+                .padding(.horizontal, 4)
+                .padding(.vertical, 1),
+                shape: Capsule()
+            )
         }
-        .padding(.horizontal, 4)
-        .padding(.vertical, 1)
+    }
 
-        Group {
-            if reduceTransparency {
-                content
-                    .background(LioGlassPalette.solid, in: Capsule())
-                    .overlay {
-                        Capsule()
-                            .stroke(LioGlassPalette.ring, lineWidth: 0.75)
-                            .allowsHitTesting(false)
-                    }
-            } else {
-                content
-                    .background {
-                        Capsule()
-                            .fill(trackFill)
-                            .background(.ultraThinMaterial, in: Capsule())
-                    }
-                    .overlay {
-                        Capsule()
-                            .stroke(
-                                LinearGradient(
-                                    colors: [LioGlassPalette.rimTop, LioGlassPalette.rimBottom],
-                                    startPoint: .top,
-                                    endPoint: .bottom
-                                ),
-                                lineWidth: 1
-                            )
-                            .allowsHitTesting(false)
-                    }
-                    .shadow(color: LioGlassPalette.shadow.opacity(0.6), radius: LioPicksSegmentMetrics.trackShadowBlur, y: 2)
-            }
+    @ViewBuilder
+    private func styledTrack<Content: View, S: InsettableShape>(_ content: Content, shape: S) -> some View {
+        if reduceTransparency {
+            content
+                .background(LioGlassPalette.solid, in: shape)
+                .overlay {
+                    shape
+                        .strokeBorder(LioGlassPalette.ring, lineWidth: 0.75)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+        } else {
+            content
+                .background {
+                    shape
+                        .fill(trackFill)
+                        .background(.ultraThinMaterial, in: shape)
+                }
+                .overlay {
+                    shape
+                        .strokeBorder(
+                            LinearGradient(
+                                colors: [LioGlassPalette.rimTop, LioGlassPalette.rimBottom],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            ),
+                            lineWidth: 1
+                        )
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+                .shadow(color: LioGlassPalette.shadow.opacity(0.6), radius: LioPicksSegmentMetrics.trackShadowBlur, y: 2)
         }
+    }
+
+    private func segmentButton<S: InsettableShape>(_ item: Item, stacked: Bool, pillShape: S) -> some View {
+        let isSelected = selection == item
+        return Button {
+            guard selection != item else { return }
+            withAnimation(LioTheme.Motion.animation(.spring(response: 0.28, dampingFraction: 0.85),
+                                                    reduceMotion: reduceMotion)) {
+                selection = item
+            }
+        } label: {
+            Text(title(item))
+                .font(.subheadline.weight(isSelected ? .semibold : .medium))
+                .foregroundStyle(isSelected ? selectedInk : LioGlassPalette.muted)
+                .lineLimit(stacked ? nil : 1)
+                .minimumScaleFactor(stacked ? 1 : 0.85)
+                .fixedSize(horizontal: false, vertical: stacked)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, compact ? 10 : 12)
+                .padding(.vertical, stacked ? 6 : 0)
+                .frame(maxWidth: .infinity, minHeight: compact ? 36 : 38)
+                .background {
+                    if isSelected {
+                        activeSelectedPill(shape: pillShape)
+                    }
+                }
+                .frame(minHeight: 44)
+                .contentShape(pillShape)
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .accessibilityIdentifier(identifier(item))
     }
 
     private var trackFill: Color {
@@ -95,19 +121,33 @@ struct LioPicksGlassSegment<Item: Hashable & Identifiable>: View {
         colorScheme == .dark ? Color.white : LioGlassPalette.selected
     }
 
-    private var selectedPill: some View {
+    @ViewBuilder
+    private func activeSelectedPill<S: InsettableShape>(shape: S) -> some View {
         let fill: Color = if reduceTransparency {
             LioTheme.surface
         } else {
             colorScheme == .dark ? Color.white.opacity(0.20) : Color.white
         }
-        return Capsule()
+        let pill = shape
             .fill(fill)
+            .overlay {
+                if reduceTransparency {
+                    shape.strokeBorder(LioGlassPalette.ring, lineWidth: 0.75)
+                }
+            }
             .shadow(
-                color: LioGlassPalette.shadow.opacity(colorScheme == .dark ? 0.35 : 0.9),
+                color: reduceTransparency ? .clear : LioGlassPalette.shadow.opacity(colorScheme == .dark ? 0.35 : 0.9),
                 radius: LioPicksSegmentMetrics.pillShadowBlur,
                 y: 1
             )
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+
+        if reduceMotion {
+            pill
+        } else {
+            pill.matchedGeometryEffect(id: "lio.picks.segment.active", in: namespace)
+        }
     }
 }
 
@@ -191,6 +231,7 @@ struct LioPicksGlassCityPill: View {
     let onSelect: (String?) -> Void
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Menu {
@@ -217,13 +258,16 @@ struct LioPicksGlassCityPill: View {
                 Text(LioPicksCopy.cityLabel(id: activeCity, language))
                     .font(prominent ? .subheadline.weight(.semibold) : .footnote.weight(.semibold))
                     .foregroundStyle(colorScheme == .dark ? Color.white : LioGlassPalette.ink)
-                    .lineLimit(1)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                    .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.85)
+                    .fixedSize(horizontal: false, vertical: typeSize.isAccessibilitySize)
                 Image(systemName: "chevron.down")
                     .font(.system(size: prominent ? 10 : 9, weight: .bold))
                     .foregroundStyle(LioGlassPalette.muted)
                     .accessibilityHidden(true)
             }
             .padding(.horizontal, prominent ? 14 : 12)
+            .padding(.vertical, typeSize.isAccessibilitySize ? 6 : 0)
             .frame(minHeight: prominent ? 38 : 34)
             .lioPicksGlassCapsule(active: activeCity != nil)
             .frame(minHeight: 44)
@@ -243,6 +287,7 @@ struct LioPicksGlassFilterPillLabel: View {
     var active = false
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         HStack(spacing: 5) {
@@ -255,7 +300,9 @@ struct LioPicksGlassFilterPillLabel: View {
             Text(title)
                 .font(.subheadline.weight(active ? .semibold : .medium))
                 .foregroundStyle(textColor)
-                .lineLimit(1)
+                .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.85)
+                .fixedSize(horizontal: false, vertical: typeSize.isAccessibilitySize)
             if showsChevron {
                 Image(systemName: "chevron.down")
                     .font(.caption2.weight(.semibold))
@@ -264,6 +311,7 @@ struct LioPicksGlassFilterPillLabel: View {
             }
         }
         .padding(.horizontal, 12)
+        .padding(.vertical, typeSize.isAccessibilitySize ? 6 : 0)
         .frame(minHeight: 36)
         .lioPicksGlassCapsule(active: active)
         .frame(minHeight: 44)

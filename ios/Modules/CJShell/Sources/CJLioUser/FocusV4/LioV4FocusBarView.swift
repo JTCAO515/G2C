@@ -14,13 +14,27 @@ struct LioV4FocusBarView: View, Equatable {
     let controller: LioV4FocusController
     let language: LioLanguage
 
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
         ObjectIdentifier(lhs.controller) == ObjectIdentifier(rhs.controller)
             && lhs.language == rhs.language
     }
 
+    /// PR #3698 R2 P2-1 empty capsule gate: frames with an empty/whitespace-only localized title
+    /// (e.g. default fallback `.custom(label: "")`) must never render an empty focus capsule.
+    static func hasVisibleCapsuleTitle(for frame: LioV4FocusFrame, language: LioLanguage) -> Bool {
+        LioV4FocusCopy.hasVisibleCapsuleTitle(for: frame, language: language)
+    }
+
     var body: some View {
-        let frame = controller.activeFrame
+        let frame: LioV4FocusFrame? = {
+            guard let active = controller.activeFrame,
+                  Self.hasVisibleCapsuleTitle(for: active, language: language) else {
+                return nil
+            }
+            return active
+        }()
         let prompt = controller.disambiguationPrompt
         let basisExpanded = controller.isBasisExpanded
 
@@ -41,98 +55,159 @@ struct LioV4FocusBarView: View, Equatable {
         }
     }
 
+    @ViewBuilder
     private func focusCapsule(frame: LioV4FocusFrame, basisExpanded: Bool) -> some View {
-        HStack(spacing: LioTheme.Spacing.xxs) {
-            HStack(spacing: 6) {
-                Image(systemName: LioV4FocusCopy.modeSymbol(for: frame.mode))
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(LioGlassPalette.selected)
-                    .accessibilityHidden(true)
-                Text(LioV4FocusCopy.capsuleTitle(for: frame, language: language))
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(LioTheme.ink)
-                    .lineLimit(1)
-                    .truncationMode(.tail)
-                    .environment(\.locale, language.locale)
-            }
-            .padding(.leading, LioTheme.Spacing.sm)
-            .accessibilityIdentifier("lio.v4.focus.label")
-
-            if !frame.basis.isEmpty {
-                Button {
-                    controller.toggleBasisExpanded()
-                } label: {
-                    HStack(spacing: 3) {
-                        Text(LioV4FocusCopy.basisButtonTitle(language))
-                            .font(.caption.weight(.semibold))
-                        Image(systemName: basisExpanded ? "chevron.up" : "chevron.down")
-                            .font(.caption2.weight(.semibold))
-                            .accessibilityHidden(true)
-                    }
-                    .foregroundStyle(LioGlassPalette.selected)
-                    .padding(.horizontal, 8)
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
+        let title = LioV4FocusCopy.capsuleTitle(for: frame, language: language)
+        if typeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                HStack(alignment: .top, spacing: 6) {
+                    Image(systemName: LioV4FocusCopy.modeSymbol(for: frame.mode))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(LioGlassPalette.selected)
+                        .accessibilityHidden(true)
+                    Text(title)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(LioTheme.ink)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .environment(\.locale, language.locale)
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("lio.v4.focus.basis.toggle")
-            }
+                .accessibilityIdentifier("lio.v4.focus.label")
 
-            Button {
-                controller.detachFocus()
-            } label: {
-                Image(systemName: "xmark")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(LioGlassPalette.muted)
-                    .frame(width: 44, height: 44)
-                    .contentShape(Rectangle())
+                HStack(spacing: LioTheme.Spacing.xs) {
+                    if !frame.basis.isEmpty {
+                        basisToggleButton(basisExpanded: basisExpanded)
+                    }
+                    Spacer(minLength: 4)
+                    detachFocusButton
+                }
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(LioV4FocusCopy.detachAccessibilityLabel(language))
-            .accessibilityIdentifier("lio.v4.focus.detach")
+            .padding(.horizontal, LioTheme.Spacing.sm)
+            .padding(.vertical, LioTheme.Spacing.xs)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .lioFloatingSurface(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous), style: .clear)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("lio.v4.focus.capsule")
+        } else {
+            HStack(spacing: LioTheme.Spacing.xxs) {
+                HStack(spacing: 6) {
+                    Image(systemName: LioV4FocusCopy.modeSymbol(for: frame.mode))
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(LioGlassPalette.selected)
+                        .accessibilityHidden(true)
+                    Text(title)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(LioTheme.ink)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
+                        .truncationMode(.tail)
+                        .environment(\.locale, language.locale)
+                }
+                .padding(.leading, LioTheme.Spacing.sm)
+                .accessibilityIdentifier("lio.v4.focus.label")
+
+                if !frame.basis.isEmpty {
+                    basisToggleButton(basisExpanded: basisExpanded)
+                }
+
+                detachFocusButton
+            }
+            .frame(minHeight: 44)
+            .lioFloatingSurface(Capsule(), style: .clear)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("lio.v4.focus.capsule")
         }
-        .frame(minHeight: 44)
-        .lioFloatingSurface(Capsule(), style: .clear)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("lio.v4.focus.capsule")
+    }
+
+    private func basisToggleButton(basisExpanded: Bool) -> some View {
+        Button {
+            controller.toggleBasisExpanded()
+        } label: {
+            HStack(spacing: 3) {
+                Text(LioV4FocusCopy.basisButtonTitle(language))
+                    .font(.caption.weight(.semibold))
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                    .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.85)
+                Image(systemName: basisExpanded ? "chevron.up" : "chevron.down")
+                    .font(.caption2.weight(.semibold))
+                    .accessibilityHidden(true)
+            }
+            .foregroundStyle(LioGlassPalette.selected)
+            .padding(.horizontal, 8)
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(LioV4FocusCopy.basisButtonTitle(language))
+        .accessibilityValue(LioV4FocusCopy.basisAccessibilityValue(basisExpanded, language: language))
+        .accessibilityHint(LioV4FocusCopy.basisAccessibilityHint(basisExpanded, language: language))
+        .accessibilityIdentifier("lio.v4.focus.basis.toggle")
+    }
+
+    private var detachFocusButton: some View {
+        Button {
+            controller.detachFocus()
+        } label: {
+            Image(systemName: "xmark")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(LioGlassPalette.muted)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(LioV4FocusCopy.detachAccessibilityLabel(language))
+        .accessibilityHint(LioV4FocusCopy.detachAccessibilityHint(language))
+        .accessibilityIdentifier("lio.v4.focus.detach")
     }
 
     private func basisDisclosure(frame: LioV4FocusFrame) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+        let pairLayout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 6))
+        return VStack(alignment: .leading, spacing: 6) {
             if let dateLabel = frame.basis.tripDateLabel {
-                HStack(spacing: 6) {
+                pairLayout {
                     Text(LioV4FocusCopy.basisDateLabel(language))
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(dateLabel)
                         .font(.caption)
                         .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             if let objectLabel = frame.basis.objectLabel {
-                HStack(spacing: 6) {
+                pairLayout {
                     Text(LioV4FocusCopy.basisTargetLabel(language))
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(LioTheme.inkSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(objectLabel)
                         .font(.caption)
                         .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             if frame.basis.copiedPaceOnly {
                 Text(LioV4FocusCopy.basisPaceCopiedOnlyNotice(language))
                     .font(.caption)
                     .foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             if !frame.basis.preferenceCategories.isEmpty {
-                HStack(spacing: 6) {
+                LioChipFlow(spacing: 6) {
                     ForEach(frame.basis.preferenceCategories, id: \.self) { category in
                         Text(LioV4FocusCopy.preferenceCategoryLabel(category, language: language))
                             .font(.caption2.weight(.medium))
                             .foregroundStyle(LioTheme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 4)
-                            .background(LioTheme.surfaceSunken, in: Capsule())
+                            .background(
+                                LioTheme.surfaceSunken,
+                                in: RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous)
+                            )
                     }
                 }
             }
@@ -155,13 +230,16 @@ struct LioV4FocusBarView: View, Equatable {
     }
 
     private func disambiguationStrip(_ prompt: LioV4DisambiguationPrompt) -> some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+        let buttonLayout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: LioTheme.Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: LioTheme.Spacing.xs))
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             Text(LioV4FocusCopy.disambiguationPromptTitle(prompt.reason, language: language))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(LioTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
 
-            HStack(spacing: LioTheme.Spacing.xs) {
+            buttonLayout {
                 disambiguationButton(prompt.firstOption, identifier: "lio.v4.disambiguate.first")
                 disambiguationButton(prompt.secondOption, identifier: "lio.v4.disambiguate.second")
             }
@@ -186,10 +264,13 @@ struct LioV4FocusBarView: View, Equatable {
             Text(LioV4FocusCopy.disambiguationOptionLabel(option, language: language))
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(LioTheme.ink)
-                .lineLimit(2)
+                .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+                .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.85)
+                .fixedSize(horizontal: false, vertical: true)
                 .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity, minHeight: 44)
                 .padding(.horizontal, 10)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity, minHeight: 44)
                 .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
                 .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
         }
@@ -227,6 +308,7 @@ extension View {
 struct LioV4ArchivedHistoryCapsule: View, Equatable {
     let controller: LioV4FocusController
     let language: LioLanguage
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var showsArchiveSheet = false
 
     nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
@@ -237,28 +319,39 @@ struct LioV4ArchivedHistoryCapsule: View, Equatable {
     var body: some View {
         let count = controller.archivedEpisodes.count
         if count > 0 {
+            let label = HStack(spacing: 6) {
+                Image(systemName: "clock.arrow.circlepath")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(LioGlassPalette.selected)
+                    .accessibilityHidden(true)
+                Text(LioV4FocusCopy.archivedCapsuleTitle(count: count, language: language))
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(LioTheme.ink)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                    .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.85)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .multilineTextAlignment(.leading)
+                Image(systemName: "chevron.right")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, LioTheme.Spacing.sm)
+            .padding(.vertical, typeSize.isAccessibilitySize ? LioTheme.Spacing.xs : 0)
+            .frame(minHeight: 44)
+
             Button {
                 showsArchiveSheet = true
             } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "clock.arrow.circlepath")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(LioGlassPalette.selected)
-                        .accessibilityHidden(true)
-                    Text(LioV4FocusCopy.archivedCapsuleTitle(count: count, language: language))
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(LioTheme.ink)
-                        .lineLimit(1)
-                    Image(systemName: "chevron.right")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(LioTheme.inkSecondary)
-                        .accessibilityHidden(true)
+                if typeSize.isAccessibilitySize {
+                    label.lioFloatingSurface(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous), style: .clear)
+                } else {
+                    label.lioFloatingSurface(Capsule(), style: .clear)
                 }
-                .padding(.horizontal, LioTheme.Spacing.sm)
-                .frame(minHeight: 44)
-                .lioFloatingSurface(Capsule(), style: .clear)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(LioV4FocusCopy.archivedCapsuleTitle(count: count, language: language))
+            .accessibilityHint(LioV4FocusCopy.archivedCapsuleAccessibilityHint(language))
             .accessibilityIdentifier("lio.v4.archive.capsule")
             .sheet(isPresented: $showsArchiveSheet) {
                 LioV4ArchivedHistorySheet(controller: controller, language: language)
@@ -271,8 +364,12 @@ struct LioV4ArchivedHistorySheet: View {
     let controller: LioV4FocusController
     let language: LioLanguage
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
+        let headerLayout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
@@ -284,19 +381,24 @@ struct LioV4ArchivedHistorySheet: View {
 
                     ForEach(controller.archivedEpisodes) { episode in
                         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                            HStack {
+                            headerLayout {
                                 Text(episode.title)
                                     .font(.headline)
                                     .foregroundStyle(LioTheme.ink)
-                                Spacer(minLength: 8)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                if !typeSize.isAccessibilitySize {
+                                    Spacer(minLength: 8)
+                                }
                                 Text(episode.dateRangeLabel)
                                     .font(.caption)
                                     .foregroundStyle(LioTheme.inkSecondary)
+                                    .fixedSize(horizontal: false, vertical: true)
                             }
                             if !episode.cityLabels.isEmpty {
                                 Text(episode.cityLabels.joined(separator: " · "))
                                     .font(.subheadline)
                                     .foregroundStyle(LioTheme.inkSecondary)
+                                    .fixedSize(horizontal: false, vertical: true)
                             }
                             ForEach(episode.messages) { msg in
                                 Text(msg.text)
@@ -328,7 +430,8 @@ struct LioV4ArchivedHistorySheet: View {
                         controller.closeArchivedEpisode()
                         dismiss()
                     }
-                    .frame(minHeight: 44)
+                    .frame(minWidth: 44, minHeight: 44)
+                    .accessibilityLabel(LioV4FocusCopy.closeTitle(language))
                     .accessibilityIdentifier("lio.v4.archive.close")
                 }
             }
