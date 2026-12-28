@@ -133,7 +133,16 @@ def test_build_context_uses_committed_allowed_blobs_only(tmp_path):
                  'eval/lio_simulated_user/profiles.backup.json',
                  'deploy/release-tools/hk-operator.py','deploy/release-tools/README.md',
                  'backend/auth/cj_auth/common_passwords.txt','backend/auth/cj_auth/other-list.txt',
-                 'backend/auth/tests/common_passwords.txt'):
+                 'backend/auth/tests/common_passwords.txt',
+                 'contracts/ui/AnswerBlock-v2.schema.json','contracts/ui/AnswerBlock-v2.examples.json',
+                 'contracts/ui/check_contract.py',
+                 'knowledge/places/beijing.v1.json','knowledge/places/city-boxes.amap.json',
+                 'knowledge/places/candidates/beijing.cand.json','knowledge/places/dev/places-dev-pack.v1.json',
+                 'knowledge/places/review/notes.json','knowledge/places/test_generate_i18n.py',
+                 'knowledge/places/generate.py',
+                 'knowledge/attractions/booking-rules.v1.json','knowledge/attractions/generate_ios.py',
+                 'knowledge/attractions/reviews/2026-12-01.md',
+                 'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json'):
         path=repo/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(name)
     subprocess.run(['git','add','.'],cwd=repo,check=True)
     subprocess.run(['git','-c','user.name=Synthetic','-c','user.email=synthetic@example.invalid','commit','-qm','fixture'],cwd=repo,check=True)
@@ -155,9 +164,12 @@ def test_build_context_uses_committed_allowed_blobs_only(tmp_path):
     assert sorted(p.name for p in (destination/'scripts').iterdir())==['module.py']
     assert sorted(str(path.relative_to(destination)) for path in destination.rglob('*') if path.is_file())==[
         'backend/auth/cj_auth/common_passwords.txt',
+        'contracts/ui/AnswerBlock-v2.schema.json',
         'eval/lio_simulated_user/__init__.py','eval/lio_simulated_user/core.py',
         'eval/lio_simulated_user/profiles.v1.json','eval/lio_simulated_user/runner.py',
         'eval/optimization/cases.v2.json','eval/optimization/score_v2.py',
+        'knowledge/attractions/booking-rules.v1.json',
+        'knowledge/places/beijing.v1.json','knowledge/places/city-boxes.amap.json',
         'scripts/module.py','tooling/optimization/uv.lock']
     assert (destination/'eval/lio_simulated_user/core.py').read_text()=='eval/lio_simulated_user/core.py'
     assert (destination/'backend/auth/cj_auth/common_passwords.txt').read_text()=='backend/auth/cj_auth/common_passwords.txt'

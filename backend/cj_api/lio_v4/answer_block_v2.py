@@ -287,7 +287,10 @@ class PlaceThumbRegistry:
         *,
         manifest_path: Path = IOS_PLACES_MANIFEST_PATH,
         thumbs_dir: Path = IOS_PLACE_THUMBS_DIR,
+        allow_missing: bool = False,
     ) -> 'PlaceThumbRegistry':
+        if allow_missing and (not manifest_path.is_file() or not thumbs_dir.is_dir()):
+            return cls(())
         raw = json.loads(manifest_path.read_text(encoding='utf-8'))
         places = raw.get('places') if isinstance(raw, dict) else raw
         if not isinstance(places, list):
@@ -632,7 +635,7 @@ def get_answer_block_v2_validator() -> Draft202012Validator:
 def get_default_place_thumb_registry() -> PlaceThumbRegistry:
     global _PLACE_THUMB_REGISTRY_CACHE
     if _PLACE_THUMB_REGISTRY_CACHE is None:
-        _PLACE_THUMB_REGISTRY_CACHE = PlaceThumbRegistry.load_default()
+        _PLACE_THUMB_REGISTRY_CACHE = PlaceThumbRegistry.load_default(allow_missing=True)
     return _PLACE_THUMB_REGISTRY_CACHE
 
 
@@ -1399,8 +1402,11 @@ def build_place_object(
     thumb_registry: PlaceThumbRegistry | None = None,
     media: Sequence[Mapping[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    registry = thumb_registry if thumb_registry is not None else get_default_place_thumb_registry()
-    resolved_media = [dict(m) for m in media] if media is not None else registry.media_for_place_id(place_id)
+    if media is not None:
+        resolved_media = [dict(m) for m in media]
+    else:
+        registry = thumb_registry if thumb_registry is not None else get_default_place_thumb_registry()
+        resolved_media = registry.media_for_place_id(place_id)
     return {
         'slot': dict(slot),
         'place_ref': place_ref_for_id(place_id),
