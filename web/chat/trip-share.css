@@ -1,0 +1,134 @@
+:root {
+  --bg: #faf7f5;
+  --surface: #ffffff;
+  --ink: #271f28;
+  --muted: #655967;
+  --plum: #463549;
+  --crimson: #c23f3c;
+  --jade: #1e7a56;
+  --line: rgba(70, 53, 73, 0.14);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+.ts-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.ts-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--plum);
+  text-decoration: none;
+}
+.ts-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.ts-main { max-width: 860px; margin: 0 auto; padding: 24px 18px 48px; }
+.ts-hero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.ts-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--jade);
+  background: rgba(30, 122, 86, 0.1);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.ts-hero h1 { margin: 12px 0 8px; font-size: 28px; color: var(--plum); }
+.ts-sub { margin: 0 0 16px; color: var(--muted); }
+.ts-hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.ts-day {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.ts-day h2 { margin: 0 0 14px; font-size: 20px; color: var(--plum); }
+.ts-stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ts-stop {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  background: #fcfafb;
+}
+.ts-stop-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ts-stop h3 { margin: 0; font-size: 17px; color: var(--plum); }
+.ts-zh { display: block; font-size: 15px; color: var(--muted); margin-top: 2px; }
+.ts-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
+.ts-chip {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(70, 53, 73, 0.08);
+  color: var(--plum);
+}
+.ts-chip--official { background: rgba(30, 122, 86, 0.12); color: var(--jade); }
+.ts-area, .ts-meta, .ts-note { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+.ts-stop-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ts-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--plum);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.ts-btn--primary {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #ffffff;
+}
+.ts-btn--ghost { background: transparent; }
+.ts-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 18, 26, 0.65);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 50;
+}
+.ts-modal[hidden] { display: none; }
+.ts-modal-card {
+  width: min(460px, 100%);
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 28px 22px;
+  text-align: center;
+}
+.ts-modal-label { margin: 0 0 10px; font-size: 13px; color: var(--muted); font-weight: 600; }
+.ts-modal-zh { margin: 0 0 10px; font-size: 32px; color: var(--plum); line-height: 1.25; }
+.ts-modal-addr { margin: 0 0 20px; font-size: 17px; color: var(--ink); }
+.ts-foot { text-align: center; padding: 18px; color: var(--muted); font-size: 13px; }
+.ts-foot a { color: var(--plum); }

@@ -53,6 +53,8 @@ SWITCH_LOGISTICS_ENABLED = 'CJ_COMMERCE_LOGISTICS_ENABLED'
 SWITCH_VOUCHER_ENABLED = 'CJ_COMMERCE_VOUCHER_ENABLED'
 SWITCH_INSURANCE_ENABLED = 'CJ_COMMERCE_INSURANCE_ENABLED'
 SWITCH_HUMAN_SERVICE_ENABLED = 'CJ_COMMERCE_HUMAN_SERVICE_ENABLED'
+SWITCH_TRIP_PASS_ENABLED = 'CJ_COMMERCE_TRIP_PASS_ENABLED'
+SWITCH_WEB_CHECKOUT_ENABLED = 'CJ_COMMERCE_WEB_CHECKOUT_ENABLED'
 SWITCH_SUPPLIERS_ENABLED = 'CJ_COMMERCE_SUPPLIERS_ENABLED'
 
 ALL_SWITCHES = (
@@ -67,6 +69,8 @@ ALL_SWITCHES = (
     SWITCH_VOUCHER_ENABLED,
     SWITCH_INSURANCE_ENABLED,
     SWITCH_HUMAN_SERVICE_ENABLED,
+    SWITCH_TRIP_PASS_ENABLED,
+    SWITCH_WEB_CHECKOUT_ENABLED,
     SWITCH_SUPPLIERS_ENABLED,
 )
 
@@ -133,6 +137,9 @@ DEFAULT_CAPABILITY_MATRIX: Mapping[CapabilityKey, CapabilityRule] = {
     # HK — primary international commerce & acquiring hub.
     CapabilityKey('esim_access', 'esim', 'ios_native', 'HK'): CapabilityRule(
         'L3', 'G2C_HK', _L3_ACTIONS, 'Short-cycle digital eSIM resale under HK entity',
+    ),
+    CapabilityKey('esim_access', 'esim', 'web_checkout', 'HK'): CapabilityRule(
+        'L3', 'G2C_HK', _L3_ACTIONS, 'Web checkout eSIM resale under HK entity (Airwallex/Stripe HK)',
     ),
     CapabilityKey('airalo', 'esim', 'ios_native', 'HK'): CapabilityRule(
         'L3', 'G2C_HK', _L3_ACTIONS, 'Secondary eSIM resale supplier',
@@ -226,6 +233,9 @@ DEFAULT_CAPABILITY_MATRIX: Mapping[CapabilityKey, CapabilityRule] = {
     CapabilityKey('esim_access', 'esim', 'ios_native', 'US_NM'): CapabilityRule(
         'L3', 'G2C_US_NM', _L3_ACTIONS, 'Short-cycle eSIM fallback only',
     ),
+    CapabilityKey('esim_access', 'esim', 'web_checkout', 'US_NM'): CapabilityRule(
+        'L3', 'G2C_US_NM', _L3_ACTIONS, 'Transitional web checkout short-cycle eSIM fallback only',
+    ),
     CapabilityKey('travelpayouts', 'attraction_ticket', 'in_app_safari', 'US_NM'): CapabilityRule(
         'L1', 'Travelpayouts partner', _L1_ACTIONS,
     ),
@@ -268,6 +278,8 @@ class CommerceSwitches:
     voucher_enabled: bool = False
     insurance_enabled: bool = False
     human_service_enabled: bool = False
+    trip_pass_enabled: bool = False
+    web_checkout_enabled: bool = False
     enabled_suppliers: frozenset[str] = frozenset()
 
     @classmethod
@@ -285,6 +297,8 @@ class CommerceSwitches:
             voucher_enabled=_switch_on(source, SWITCH_VOUCHER_ENABLED),
             insurance_enabled=_switch_on(source, SWITCH_INSURANCE_ENABLED),
             human_service_enabled=_switch_on(source, SWITCH_HUMAN_SERVICE_ENABLED),
+            trip_pass_enabled=_switch_on(source, SWITCH_TRIP_PASS_ENABLED),
+            web_checkout_enabled=_switch_on(source, SWITCH_WEB_CHECKOUT_ENABLED),
             enabled_suppliers=_enabled_suppliers(source),
         )
 
@@ -329,6 +343,8 @@ class CommerceSwitches:
                 'voucher': self.enabled and self.voucher_enabled,
                 'insurance': self.enabled and self.insurance_enabled,
                 'human_service': self.enabled and self.human_service_enabled,
+                'trip_pass': self.enabled and self.trip_pass_enabled,
+                'web_checkout': self.enabled and self.web_checkout_enabled,
             },
             'enabled_supplier_count': len(self.enabled_suppliers),
         }

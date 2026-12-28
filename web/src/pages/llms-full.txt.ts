@@ -68,7 +68,9 @@ Support: admin@go2china.space · Partnerships: hello@go2china.space
 - China eSIM Lock, Mainland CH/A & Roaming Checker: ${SITE_URL}/tools/china-esim-compatibility-checker (catches carrier locks & Mainland China CH/A dual-SIM phones before paying, routes to airport physical tourist SIM / pocket Wi-Fi / licensed +86 options, user-editable roaming cost comparison)
 - Chinese Food Allergy, Halal & Diet Card Builder: ${SITE_URL}/tools/chinese-allergy-halal-card (standalone 9-allergen, Halal 清真 & vegetarian card builder with Pinyin, local PNG export, China 120 ambulance notice; strictly communication aid only, never a medical guarantee)
 
-## Bilingual remote concierge
+## Trip planning workbench, Starter Pack & bilingual remote concierge
+- 8-Language Trip Workbench: ${SITE_URL}/plan — Desktop dual-pane AnswerBlock v2 itinerary planner (EN/ZH/JA/KO/FR/ES/RU/DE) with short-lived direct HK SSE tokens, offline .ics export, and login-free zero-PII shared trip snapshots (\`/t/{short_id}\` with Universal Link one-click clone into App).
+- China Ready Starter Pack & Trip Passes: ${SITE_URL}/start — $34.99 China Ready Starter Pack ($19.99 15-day 10GB eSIM + $15.00 14-day Explorer Pass) and 6 ADR-0006 Trip Passes (7-Day $11.99, 14-Day $19.99, 30-Day $29.99, Duo 14-Day $34.99, Guardian $49.99, Business Annual $59.99) unlocking member $5 eSIM and $8 airport pickup coupons (physical-service ledger segregated). Isolated-CSP dual-channel web checkout (\`/checkout\`, fail-closed) supports Airwallex HK USD and Stripe HK/US plus single-use Web-to-App QR sync.
 - Remote Concierge Page: ${SITE_URL}/concierge — Transparent per-request tiers ($4.99 quick Chinese call, $7.99 popular restaurant booking assist, $19.99 high-demand fine dining coordination), fail-closed checkout (request-first confirmation unless verified Stripe Payment Links are injected via env), zero official-only venue ticket scalping, zero third-party deposit collection, full refund if unconfirmed.
 
 ## Verified pillar guides (7 locales: EN / JA / KO / FR / ES / RU / AR)

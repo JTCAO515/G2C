@@ -105,6 +105,8 @@ ${homeAlternates.join('\n')}
   ];
 
   const extraUrls = [
+    singleUrl('/plan', LASTMOD),
+    singleUrl('/start', LASTMOD),
     singleUrl('/concierge', LASTMOD),
     singleUrl('/methodology', LASTMOD),
     singleUrl('/terms', '2026-12-28'),

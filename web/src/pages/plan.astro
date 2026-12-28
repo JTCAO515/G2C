@@ -1,0 +1,104 @@
+---
+import { canonicalUrl } from '../data/seo';
+
+const title = 'China Trip Workbench (8 Languages, AnswerBlock v2) — Go2China';
+const description =
+  'Desktop dual-pane China trip planner in 8 languages (EN/ZH/JA/KO/FR/ES/RU/DE) with AnswerBlock v2 decision cards, short-lived direct HK SSE streaming, offline .ics export, and zero-PII shared trip links.';
+const canonical = canonicalUrl('/plan');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/assets/g2c-logo.png" />
+    <link rel="stylesheet" href="/chat/plan-workbench.css" />
+  </head>
+  <body>
+    <header class="plan-top">
+      <a class="plan-brand" href="/">
+        <img src="/assets/g2c-logo.png" width="32" height="32" alt="Go2China" />
+        <span>go2china.space · /plan</span>
+      </a>
+      <div class="plan-controls">
+        <label for="plan-lang" class="plan-status">Language</label>
+        <select id="plan-lang" class="plan-select" aria-label="Workbench language">
+          <option value="en">English</option>
+          <option value="zh">简体中文</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="ru">Русский</option>
+          <option value="de">Deutsch</option>
+        </select>
+        <a class="plan-btn" href="/start" id="plan-starter-cta">China Ready Starter Pack ($34.99)</a>
+        <a class="plan-btn plan-btn--primary" href="/login" id="plan-signin-link">Sign in</a>
+      </div>
+    </header>
+
+    <main id="plan-workbench" class="plan-shell" data-workbench-version="b110-5">
+      <section class="plan-pane" aria-label="Lio advisor">
+        <div class="plan-pane-head">
+          <div>
+            <span class="plan-pill" id="plan-badge">8 Languages · AnswerBlock v2 · Direct SSE</span>
+            <h1 id="plan-title">China Trip Workbench</h1>
+          </div>
+          <strong id="plan-left-title">Lio Trip Advisor</strong>
+        </div>
+
+        <p class="plan-status" id="plan-status" role="status" aria-live="polite">
+          Preview mode — sign in to sync your saved trip, stream live turns via short-lived HK SSE tokens, and publish /t/ share links.
+        </p>
+
+        <div id="plan-stream" class="plan-stream"></div>
+
+        <form id="plan-form" class="plan-composer">
+          <textarea
+            id="plan-prompt"
+            class="plan-textarea"
+            maxlength="4000"
+            placeholder="Ask Lio to build or refine a Beijing / Shanghai / Xi’an / Chengdu route…"
+          ></textarea>
+          <div class="plan-row">
+            <button type="submit" class="plan-btn plan-btn--primary" id="plan-send-btn">Send to Lio</button>
+            <a class="plan-btn" href="/tools">Free China Travel Tools</a>
+            <a class="plan-btn" href="/concierge">Bilingual Concierge</a>
+          </div>
+        </form>
+      </section>
+
+      <aside class="plan-pane" aria-label="Live itinerary">
+        <div class="plan-pane-head">
+          <h2 id="plan-right-title">Live Itinerary &amp; Readiness</h2>
+          <div class="plan-row">
+            <button type="button" class="plan-btn" id="plan-ics-btn">Export .ics Calendar</button>
+            <button type="button" class="plan-btn plan-btn--primary" id="plan-share-btn">
+              Publish Zero-PII Share Link (/t/)
+            </button>
+          </div>
+        </div>
+
+        <div id="plan-itinerary"></div>
+
+        <p class="plan-status" id="plan-share-hint">
+          Shared /t/ links strictly strip room numbers, flight PNRs, passport numbers, phones, emails &amp; allergies.
+        </p>
+        <div id="plan-share-output" class="plan-share-box" hidden role="status" aria-live="polite"></div>
+      </aside>
+    </main>
+
+    <footer class="plan-foot">
+      <span>Go2China (Guangzhou Chuangjing Technology Co., Ltd.) · Support: admin@go2china.space</span>
+      <span>
+        <a href="/start">Starter Pack ($34.99)</a> · <a href="/t">Shared Trips (/t)</a> ·
+        <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+      </span>
+    </footer>
+
+    <script type="module" src="/chat/plan-workbench.js"></script>
+  </body>
+</html>

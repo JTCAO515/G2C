@@ -16,6 +16,7 @@ from typing import Any, Callable, Mapping
 
 import httpx
 
+from ...orders.pii_guard import generate_safe_opaque_id
 from .base import (
     CreditType,
     DEFAULT_ESIM_COMPATIBILITY,
@@ -204,7 +205,7 @@ class EsimAccessAdapter(EsimSupplierAdapter):
     ) -> Mapping[str, Any]:
         access_code, secret_key, base_url = self._credentials()
         body_text = json.dumps(payload, separators=(',', ':'), sort_keys=True)
-        req_id = request_id or ('ea_' + secrets.token_hex(12))
+        req_id = request_id or generate_safe_opaque_id('ea', 12)
         headers = self._signed_headers(access_code, secret_key, body_text, req_id)
         url = f'{base_url}{path}'
 

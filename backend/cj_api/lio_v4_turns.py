@@ -54,6 +54,14 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, ValidationError, field_validator, model_validator
 from starlette.concurrency import run_in_threadpool
 
+from .sse_direct_token import (
+    DEFAULT_SSE_TOKEN_TTL_SECONDS,
+    SSE_TOKEN_PREFIX,
+    SseDirectTokenService,
+    SseStreamTokenError,
+    SseStreamTokenNotConfiguredError,
+    SseStreamTokenRateLimitError,
+)
 from .lio_v4.answer_block_v2 import (
     ANSWER_BLOCK_V2_SCHEMA_VERSION,
     AnswerBlockV2ValidationError,
@@ -2055,6 +2063,13 @@ def _v2_error(status_code: int, code: str, message: str, *, extra: Mapping[str, 
 PlanRequestFactory = Callable[[str, TurnCreateRequest, TurnCreateResponse], Any]
 
 
+class StreamTokenIssueRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    turn_id: str = Field(..., min_length=1, max_length=128)
+    ttl_seconds: StrictInt = Field(default=DEFAULT_SSE_TOKEN_TTL_SECONDS, ge=15, le=90)
+
+
 def _mount_v2_turn_handlers(
     target: Any,
     engine: Any,
@@ -2063,12 +2078,34 @@ def _mount_v2_turn_handlers(
     path_prefix: str,
     execution_bridge: Any | None = None,
     plan_request_factory: PlanRequestFactory | None = None,
+    sse_token_service: SseDirectTokenService | None = None,
+    direct_sse_base_url: str | None = None,
     sse_heartbeat_interval_seconds: float = 15.0,
     sse_poll_interval_seconds: float = 0.25,
     sse_max_poll_interval_seconds: float = 1.0,
     sse_max_stream_seconds: float = 300.0,
 ) -> None:
-    """Attach `/v2/turns`, `/v2/turns/{turn_id}/events`, and `/v2/turns/{turn_id}/snapshot` handlers."""
+    """Attach `/v2/turns`, `/v2/turns/stream-tokens`, `/v2/turns/{turn_id}/events`, and `/snapshot` handlers."""
+
+    def _resolve_events_scope(request: Request, turn_id: str, stream_token_query: str | None) -> str:
+        """Accept either standard authenticated session OR a short-lived turn-scoped SSE direct token."""
+        if sse_token_service is not None:
+            raw_auth = (request.headers.get('authorization') or '').strip()
+            candidate: str | None = None
+            if raw_auth.lower().startswith('bearer ') and raw_auth[7:].strip().startswith(SSE_TOKEN_PREFIX):
+                candidate = raw_auth[7:].strip()
+            elif stream_token_query is not None and stream_token_query.strip():
+                candidate = stream_token_query.strip()
+            if candidate is not None:
+                try:
+                    claims = sse_token_service.verify(candidate, expected_turn_id=turn_id)
+                except (SseStreamTokenError, SseStreamTokenNotConfiguredError) as exc:
+                    raise AuthResolutionError(401, 'INVALID_SSE_STREAM_TOKEN', 'Invalid or expired SSE stream token.') from exc
+                request.state.account_scope = claims.scope
+                return claims.scope
+        elif stream_token_query is not None and stream_token_query.strip():
+            raise AuthResolutionError(401, 'SSE_STREAM_TOKEN_UNAVAILABLE', 'SSE stream token verification not configured.')
+        return _resolve_request_scope(request, scope_resolver)
 
     def _run_optional_bridge(scope: str, body: TurnCreateRequest, created: TurnCreateResponse) -> TurnCreateResponse:
         bridge = execution_bridge if execution_bridge is not None else getattr(engine, 'execution_bridge', None)
@@ -2203,18 +2240,66 @@ def _mount_v2_turn_handlers(
             headers={'Cache-Control': 'no-store'},
         )
 
+    @target.post(f'{path_prefix}/turns/stream-tokens')
+    async def post_v2_turn_stream_token(request: Request, body: StreamTokenIssueRequest) -> Any:
+        if engine is None:
+            return _v2_error(503, 'V2_TURNS_UNAVAILABLE', 'v2 turns engine is not configured.')
+        if sse_token_service is None:
+            return _v2_error(503, 'SSE_STREAM_TOKEN_UNAVAILABLE', 'SSE direct stream tokens are not configured.')
+        try:
+            scope = await run_in_threadpool(_resolve_request_scope, request, scope_resolver)
+        except AuthResolutionError as exc:
+            return _v2_error(exc.status_code, exc.code, exc.message)
+        # Verify caller owns this turn_id before issuing a short-lived direct SSE token (zero existence oracle).
+        try:
+            await run_in_threadpool(lambda: engine.authorized_snapshot(scope, body.turn_id))
+        except MemoryScopeInactiveError:
+            return _v2_error(403, 'MEMORY_SCOPE_INACTIVE', 'Account memory scope is inactive.')
+        except TurnAccessDeniedError:
+            return _v2_error(404, 'TURN_NOT_FOUND', 'Turn not found.')
+        except PermitTimeoutError:
+            return _v2_error(503, 'PERMIT_TIMEOUT', 'Dispatch permit busy; retry shortly.')
+        except ServiceGateClosedError:
+            return _v2_error(503, 'SERVICE_FAIL_CLOSED', 'Service closed pending fence/pin reconciliation.')
+        except ScopeRequiredError:
+            return _v2_error(503, 'SCOPE_BINDING_FAILED', 'Runtime scope binding invariant failed.')
+        try:
+            issued = await run_in_threadpool(
+                lambda: sse_token_service.issue(
+                    scope=scope,
+                    turn_id=body.turn_id,
+                    ttl_seconds=body.ttl_seconds,
+                )
+            )
+        except SseStreamTokenRateLimitError as exc:
+            return JSONResponse(
+                status_code=429,
+                content={'error': {'code': 'RATE_LIMITED', 'message': 'Too many stream token requests.'}},
+                headers={'Cache-Control': 'no-store', 'Retry-After': str(exc.retry_after_seconds)},
+            )
+        except SseStreamTokenNotConfiguredError:
+            return _v2_error(503, 'SSE_STREAM_TOKEN_UNAVAILABLE', 'SSE direct stream token signing not configured.')
+        except ValueError:
+            return _v2_error(400, 'INVALID_STREAM_TOKEN_REQUEST', 'Invalid stream token parameters.')
+        return JSONResponse(
+            status_code=200,
+            content=issued.to_public_dict(direct_base_url=direct_sse_base_url),
+            headers={'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer'},
+        )
+
     @target.get(f'{path_prefix}/turns/{{turn_id}}/events')
     async def get_v2_turn_events(
         request: Request,
         turn_id: str,
         after_seq: int | None = Query(default=None, ge=0),
         follow: bool = Query(default=True),
+        stream_token: str | None = Query(default=None, min_length=16, max_length=1024),
         last_event_id: str | None = Header(default=None, alias='Last-Event-ID'),
     ) -> Any:
         if engine is None:
             return _v2_error(503, 'V2_TURNS_UNAVAILABLE', 'v2 turns engine is not configured.')
         try:
-            scope = await run_in_threadpool(_resolve_request_scope, request, scope_resolver)
+            scope = await run_in_threadpool(_resolve_events_scope, request, turn_id, stream_token)
         except AuthResolutionError as exc:
             return _v2_error(exc.status_code, exc.code, exc.message)
         raw_last_ids = request.headers.getlist('last-event-id')
@@ -2382,6 +2467,8 @@ def create_v2_turns_router(
     scope_resolver: ScopeResolver = _default_scope_resolver,
     execution_bridge: Any | None = None,
     plan_request_factory: PlanRequestFactory | None = None,
+    sse_token_service: SseDirectTokenService | None = None,
+    direct_sse_base_url: str | None = None,
     sse_heartbeat_interval_seconds: float = 15.0,
     sse_poll_interval_seconds: float = 0.25,
     sse_max_poll_interval_seconds: float = 1.0,
@@ -2401,6 +2488,8 @@ def create_v2_turns_router(
         path_prefix='',
         execution_bridge=execution_bridge,
         plan_request_factory=plan_request_factory,
+        sse_token_service=sse_token_service,
+        direct_sse_base_url=direct_sse_base_url,
         sse_heartbeat_interval_seconds=sse_heartbeat_interval_seconds,
         sse_poll_interval_seconds=sse_poll_interval_seconds,
         sse_max_poll_interval_seconds=sse_max_poll_interval_seconds,
@@ -2419,6 +2508,8 @@ def register_v2_turns_routes(
     scope_mapper: Callable[[Any], str] | None = None,
     execution_bridge: Any | None = None,
     plan_request_factory: PlanRequestFactory | None = None,
+    sse_token_service: SseDirectTokenService | None = None,
+    direct_sse_base_url: str | None = None,
     sse_heartbeat_interval_seconds: float = 15.0,
     sse_poll_interval_seconds: float = 0.25,
     sse_max_poll_interval_seconds: float = 1.0,
@@ -2452,6 +2543,8 @@ def register_v2_turns_routes(
         path_prefix='/v2',
         execution_bridge=execution_bridge,
         plan_request_factory=plan_request_factory,
+        sse_token_service=sse_token_service,
+        direct_sse_base_url=direct_sse_base_url,
         sse_heartbeat_interval_seconds=sse_heartbeat_interval_seconds,
         sse_poll_interval_seconds=sse_poll_interval_seconds,
         sse_max_poll_interval_seconds=sse_max_poll_interval_seconds,

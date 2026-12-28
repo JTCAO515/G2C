@@ -406,7 +406,7 @@ import CryptoKit
         XCTAssertTrue(provider.firstMatch.waitForExistence(timeout: 10))
         backFrom(label("Privacy summary", "隐私摘要"))
         businessTap("memory.support")
-        XCTAssertTrue(businessElement("support.email").label.contains("hello@go2china.space"))
+        XCTAssertTrue(businessElement("support.email").label.contains("admin@go2china.space"))
         backFrom(label("Support", "支持"))
 
         print("M4_COMPOSITION_STAGE account-deletion")

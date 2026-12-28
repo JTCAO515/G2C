@@ -33,7 +33,7 @@ from typing import Any, Literal, Mapping, Sequence
 import unicodedata
 
 from ..currency import ZERO_DECIMAL_CURRENCIES as _ZERO_DECIMAL_CURRENCIES, format_iso4217_minor
-from ..orders.pii_guard import assert_no_sensitive_data, is_dob_key, redact_for_log
+from ..orders.pii_guard import assert_no_sensitive_data, generate_safe_opaque_id, is_dob_key, redact_for_log
 from ..orders.repository import CommerceOrder
 from ..orders.state_machine import OrderStatus, PaymentStatus, RefundStatus
 from ..pharmacy.bilingual_meds import assert_no_medical_redline
@@ -612,7 +612,7 @@ def generate_expense_receipt(
             _assert_receipt_safe(note, context='expense_receipt.medical_note')
 
     stamp = utc_now() if now is None else _require_aware_utc(now, 'now')
-    receipt_id = 'er_' + secrets.token_hex(16)
+    receipt_id = generate_safe_opaque_id('er', 16)
     resolved_number = _build_receipt_number(
         order,
         receipt_number,
@@ -1350,7 +1350,7 @@ def generate_business_expense_pack(
             raise ExpenseReceiptError('all entries in a pack must share the same target_currency')
 
     stamp = utc_now() if now is None else _require_aware_utc(now, 'now')
-    pack_id = 'ep_' + secrets.token_hex(16)
+    pack_id = generate_safe_opaque_id('ep', 16)
     total_cny = sum(item.total_cny_minor for item in combined)
     total_fee_cny = sum(item.foreign_card_fee_cny_minor for item in combined)
     total_target = sum((item.converted_target_amount for item in combined), Decimal('0'))

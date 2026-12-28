@@ -173,10 +173,10 @@ import Foundation
             }
             XCTAssertTrue(support.isHittable); support.tap()
             XCTAssertTrue(app.navigationBars[chinese ? "支持" : "Support"].exists)
-            text("hello@go2china.space")
+            text("admin@go2china.space")
             let mail = visibleControl("support.email")
             XCTAssertTrue(mail.exists && mail.isHittable)
-            XCTAssertTrue(mail.label.contains("hello@go2china.space"))
+            XCTAssertTrue(mail.label.contains("admin@go2china.space"))
             XCTAssertFalse(app.staticTexts["support@go2china.space"].exists)
             XCTAssertFalse(app.staticTexts["jtcao@go2china.space"].exists)
             capture("support-" + language)

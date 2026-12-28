@@ -269,7 +269,7 @@ test('R1 P1-1/P1-2/P1-3: recursive candidate detection, Beijing Hotel tel: fix, 
     batch_id: '00000000-0000-0000-0000-000000000953',
     view_ref: '00000000-0000-0000-0000-000000000954',
     revision: 1,
-    risk: 'R0',
+    risk: 'R2',
     release: 'verified_batch',
     blocks: [
       {

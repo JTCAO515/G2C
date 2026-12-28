@@ -153,6 +153,9 @@ struct LioMeView: View {
                     .padding(.vertical, 4)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
+                if LioAppStoreReleaseFeature.showsTripPassStore() {
+                    tripPassEntry
+                }
                 if LioAppStoreReleaseFeature.showsPlaceholderSubscription() {
                     previews
                 }
@@ -176,6 +179,22 @@ struct LioMeView: View {
         }
     }
 
+    private var tripPassEntry: some View {
+        LioSettingsGroupCard {
+            LioSectionHeader(language.text("Trip Pass", "出行通行证"))
+        } content: {
+            NavigationLink {
+                LioSubscriptionView(language: language)
+            } label: {
+                row(language.text("Go2China Trip Pass", "Go2China 通行证"), symbol: "sparkles",
+                    detail: language.text("Non-renewing 7–30 day passes via App Store", "非自动续期 7–30 天出行通行证 · App Store 购买"),
+                    trailingChevron: true)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("lio.me.subscription")
+        }
+    }
+
     private var previews: some View {
         LioSettingsGroupCard {
             LioSectionHeader(language.text("Previews", "功能预览"))
@@ -189,16 +208,6 @@ struct LioMeView: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("lio.me.profile")
-            LioSettingsRowDivider()
-            NavigationLink {
-                LioSubscriptionView(language: language)
-            } label: {
-                row(language.text("Go2China plans", "Go2China 会员"), symbol: "sparkles",
-                    detail: language.text("Coming soon · free during the beta", "即将推出 · 内测期间免费"),
-                    trailingChevron: true)
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("lio.me.subscription")
         }
     }
 
@@ -354,87 +363,278 @@ private struct LioProfilePreview: View {
     }
 }
 
-/// Plans preview only: no purchase button is enabled and nothing talks to StoreKit.
+/// StoreKit 2 Trip Pass store (ADR-0006 2026-12-28 revision): real Apple IAP for digital passes,
+/// strictly separated from external physical-service perks (Apple 3.1.1 & 3.1.3(e)).
 struct LioSubscriptionView: View {
     let language: LioLanguage
+    @State private var store: LioTripPassStore
+
+    init(language: LioLanguage, store: LioTripPassStore = LioTripPassStore()) {
+        self.language = language
+        _store = State(initialValue: store)
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
-                Text(language.text("Everything is free during the internal beta. Plans below are a preview and can't be bought yet.",
-                                   "内测期间全部功能免费。以下会员方案仅供预览，暂不能购买，也不会扣费。"))
-                    .font(.subheadline)
-                    .foregroundStyle(LioTheme.inkSecondary)
-                ForEach(LioSubscriptionPlans.plans) { plan in planCard(plan) }
+                headerBanner
+                if let active = store.activeEntitlement {
+                    activePassCard(active)
+                }
+                if store.catalogAvailability == .offlineOrSandboxFallback {
+                    offlineBanner
+                }
+                if let noticeText = store.noticeMessage(language) {
+                    Text(noticeText)
+                        .font(.subheadline)
+                        .foregroundStyle(LioTheme.ink)
+                        .padding(LioTheme.Spacing.sm)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+                        .accessibilityIdentifier("lio.subscription.notice")
+                }
+                ForEach(LioSubscriptionPlans.plans) { plan in
+                    planCard(plan)
+                }
+                restoreRow
                 comparison
+                guaranteesCard
             }
             .padding(18)
         }
         .lioPageCanvas()
-        .navigationTitle(language.text("Go2China plans", "Go2China 会员"))
+        .navigationTitle(language.text("Go2China Trip Pass", "Go2China 通行证"))
         .navigationBarTitleDisplayMode(.inline)
+        .task {
+            store.startObservingTransactions()
+            await store.loadCatalogAndEntitlements()
+        }
+        .onDisappear {
+            store.stopObservingTransactions()
+        }
+    }
+
+    private var headerBanner: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            Text(language.text(
+                "Pay once for your China trip — 7 to 30 day passes never auto-renew. Only China Business Annual renews yearly.",
+                "按趟付费、安心出行：7–30 天通行证到期不自动续费；仅商旅年卡按年续期。"
+            ))
+            .font(.subheadline)
+            .foregroundStyle(LioTheme.inkSecondary)
+            Text(language.text(
+                "Emergency P0 safety help is always free, and your saved memory is never deleted when a pass expires.",
+                "P0 紧急安全协助永久免费；通行证到期后你的记忆永远不会被系统删除。"
+            ))
+            .font(.footnote)
+            .foregroundStyle(LioTheme.jade)
+        }
+    }
+
+    private func activePassCard(_ entitlement: LioTripPassEntitlementState) -> some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            HStack {
+                Text(language.text("Active Pass", "当前有效通行证"))
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(LioTheme.jade)
+                Spacer(minLength: 8)
+                Text(language.text(
+                    "Through \(entitlement.formattedExpiryDate(language: language))",
+                    "有效期至 \(entitlement.formattedExpiryDate(language: language))"
+                ))
+                .font(.caption)
+                .foregroundStyle(LioTheme.inkSecondary)
+            }
+            Text(language.text(entitlement.plan.nameEN, entitlement.plan.nameZH))
+                .font(LioTheme.display(.title3).weight(.bold))
+                .foregroundStyle(LioTheme.ink)
+            Text(entitlement.plan.physicalPerksSummary(language))
+                .font(.footnote)
+                .foregroundStyle(LioTheme.inkSecondary)
+        }
+        .padding(LioTheme.Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous)
+                .stroke(LioTheme.jade, lineWidth: 1.5)
+        }
+        .accessibilityIdentifier("lio.subscription.active")
+    }
+
+    private var offlineBanner: some View {
+        HStack(alignment: .top, spacing: LioTheme.Spacing.xs) {
+            Image(systemName: "wifi.slash")
+                .foregroundStyle(LioTheme.gold)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(language.text("Offline or App Store sandbox mode", "离线或沙盒降级模式"))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(LioTheme.ink)
+                Text(language.text(
+                    "Showing reference USD prices while App Store products are unreachable. Reconnect to purchase or restore.",
+                    "暂未连接 App Store 商品目录，以下仅展示美元参考价，联网后即可购买或恢复。"
+                ))
+                .font(.footnote)
+                .foregroundStyle(LioTheme.inkSecondary)
+                Button(language.text("Retry App Store", "重新连接 App Store")) {
+                    Task { await store.loadCatalogAndEntitlements() }
+                }
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(LioTheme.vermilion)
+                .accessibilityIdentifier("lio.subscription.retry")
+            }
+        }
+        .padding(LioTheme.Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+        .accessibilityIdentifier("lio.subscription.offline")
     }
 
     private func planCard(_ plan: LioSubscriptionPlans.Plan) -> some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+        let isActivePlan = store.activeEntitlement?.plan.id == plan.id
+        let isPurchasing = store.purchasingProductID == plan.appleProductID
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             HStack(alignment: .firstTextBaseline) {
-                Text(language.text(plan.nameEN, plan.nameZH)).font(LioTheme.display(.title2).weight(.bold))
-                if plan.highlighted {
-                    Text(language.text("Popular", "推荐"))
-                        .font(.caption.weight(.semibold))
-                        .lineLimit(1)
-                        .fixedSize()
-                        .foregroundStyle(LioTheme.onVermilion)
-                        .padding(.horizontal, 8).padding(.vertical, 3)
-                        .background(LioTheme.vermilion, in: Capsule())
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 6) {
+                        Text(language.text(plan.nameEN, plan.nameZH))
+                            .font(LioTheme.display(.title3).weight(.bold))
+                            .foregroundStyle(LioTheme.ink)
+                        if plan.highlighted {
+                            Text(language.text("Popular", "主推"))
+                                .font(.caption.weight(.semibold))
+                                .lineLimit(1)
+                                .fixedSize()
+                                .foregroundStyle(LioTheme.onVermilion)
+                                .padding(.horizontal, 8).padding(.vertical, 3)
+                                .background(LioTheme.vermilion, in: Capsule())
+                        }
+                    }
+                    Text(language.text(plan.subtitleEN, plan.subtitleZH))
+                        .font(.footnote)
+                        .foregroundStyle(LioTheme.inkSecondary)
                 }
                 Spacer(minLength: 8)
-                Text(plan.priceText).font(.title2.weight(.semibold)).monospacedDigit()
-                Text(language.text("/ month", "/ 月")).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text(store.displayPrice(for: plan))
+                        .font(.title3.weight(.semibold))
+                        .monospacedDigit()
+                        .foregroundStyle(LioTheme.ink)
+                    Text(plan.billingKind.unitSuffix(language))
+                        .font(.caption)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                }
             }
-            Button(language.text("Coming soon", "即将推出")) {}
-                .buttonStyle(LioSecondaryButtonStyle())
-                .disabled(true)
-                .accessibilityIdentifier("lio.subscription.\(plan.id)")
+            Text("\(plan.durationLabel(language)) · \(plan.billingKind.label(language))")
+                .font(.caption)
+                .foregroundStyle(LioTheme.inkSecondary)
+            Text(plan.physicalPerksSummary(language))
+                .font(.caption)
+                .foregroundStyle(LioTheme.jade)
+            Button {
+                Task { await store.purchase(plan) }
+            } label: {
+                if isPurchasing {
+                    ProgressView()
+                        .frame(maxWidth: .infinity)
+                } else if isActivePlan {
+                    Text(language.text("Active on this Apple ID", "当前已生效"))
+                } else if store.canPurchaseFromStoreKit {
+                    Text(language.text("Buy with App Store · \(store.displayPrice(for: plan))", "通过 App Store 购买 · \(store.displayPrice(for: plan))"))
+                } else {
+                    Text(language.text("Reconnect to purchase", "联网后即可购买"))
+                }
+            }
+            .buttonStyle(LioSecondaryButtonStyle())
+            .disabled(isPurchasing || !store.canPurchaseFromStoreKit)
+            .accessibilityIdentifier("lio.subscription.\(plan.id)")
         }
         .padding(LioTheme.Spacing.md)
-        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
         .overlay {
             if plan.highlighted {
-                RoundedRectangle(cornerRadius: LioTheme.Radius.card).stroke(LioTheme.vermilion, lineWidth: 1.5)
+                RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous)
+                    .stroke(LioTheme.vermilion, lineWidth: 1.5)
             }
         }
+    }
+
+    private var restoreRow: some View {
+        Button {
+            Task { await store.restorePurchases() }
+        } label: {
+            if store.isRestoring {
+                ProgressView()
+            } else {
+                Text(language.text("Restore App Store purchases", "恢复 App Store 购买记录"))
+                    .font(.subheadline.weight(.medium))
+            }
+        }
+        .buttonStyle(LioSecondaryButtonStyle())
+        .disabled(store.isRestoring)
+        .accessibilityIdentifier("lio.subscription.restore")
     }
 
     private var comparison: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(language.text("Compare plans", "权益对比")).font(.headline).padding(.bottom, LioTheme.Spacing.xs)
-            HStack {
-                Spacer(minLength: 0).frame(maxWidth: .infinity)
-                ForEach(LioSubscriptionPlans.plans) { plan in
-                    Text(language.text(plan.nameEN, plan.nameZH)).font(.footnote.weight(.semibold))
-                        .lineLimit(1).minimumScaleFactor(0.75)
-                        .frame(width: 74)
-                }
-            }
-            .padding(.vertical, 6)
-            ForEach(LioSubscriptionPlans.benefits) { benefit in
-                Divider().overlay(LioTheme.hairline)
-                HStack {
-                    Text(language.text(benefit.en, benefit.zh)).font(.subheadline)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    ForEach(Array(benefit.values.enumerated()), id: \.offset) { _, value in
-                        cell(value).frame(width: 74)
+            Text(language.text("Compare passes", "通行证权益对比"))
+                .font(.headline)
+                .padding(.bottom, LioTheme.Spacing.xs)
+            ScrollView(.horizontal, showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 0) {
+                    HStack {
+                        Text(language.text("Feature", "权益"))
+                            .font(.footnote.weight(.semibold))
+                            .frame(width: 132, alignment: .leading)
+                        ForEach(LioSubscriptionPlans.plans) { plan in
+                            Text(plan.priceText)
+                                .font(.footnote.weight(.semibold))
+                                .monospacedDigit()
+                                .frame(width: 68)
+                        }
+                    }
+                    .padding(.vertical, 6)
+                    ForEach(LioSubscriptionPlans.benefits) { benefit in
+                        Divider().overlay(LioTheme.hairline)
+                        HStack {
+                            Text(language.text(benefit.en, benefit.zh))
+                                .font(.footnote)
+                                .frame(width: 132, alignment: .leading)
+                            ForEach(Array(benefit.values.enumerated()), id: \.offset) { _, value in
+                                cell(value).frame(width: 68)
+                            }
+                        }
+                        .padding(.vertical, 8)
                     }
                 }
-                .padding(.vertical, 8)
             }
-            Text(language.text("Draft benefits. Final plans and prices will be announced before any charge.",
-                               "权益为草案。正式方案与价格会在收费前另行公布。"))
-                .font(.footnote).foregroundStyle(LioTheme.inkSecondary).padding(.top, LioTheme.Spacing.xs)
         }
         .padding(LioTheme.Spacing.md)
-        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+    }
+
+    private var guaranteesCard: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+            Text(language.text("Billing & privacy terms", "计费与隐私说明"))
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(LioTheme.ink)
+            Text(language.text(
+                "Digital Trip Passes are billed through Apple In-App Purchase. External travel services (eSIM, airport pickup) are settled separately from App Store billing.",
+                "数字通行证通过 Apple App 内购买结算。实体旅行服务（eSIM、接机）与 App Store 账单完全分离，互不混结。"
+            ))
+            .font(.caption)
+            .foregroundStyle(LioTheme.inkSecondary)
+            Text(language.text(
+                "China Business Annual renews yearly unless cancelled at least 24 hours before renewal in Apple Account Settings.",
+                "商旅年卡按年自动续期，可随时在 Apple 账号设置中提前 24 小时取消。"
+            ))
+            .font(.caption)
+            .foregroundStyle(LioTheme.inkSecondary)
+        }
+        .padding(LioTheme.Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
     }
 
     @ViewBuilder private func cell(_ value: LioSubscriptionPlans.Benefit.Value) -> some View {

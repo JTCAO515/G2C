@@ -36,6 +36,14 @@ public enum LioAppStoreReleaseFeature {
         !isAppStoreRelease(info: info)
     }
 
+    /// Shows the live StoreKit 2 Trip Pass store (ADR-0006 2026-12-28 revision) unless explicitly disabled.
+    public static func showsTripPassStore(info: [String: Any]? = Bundle.main.infoDictionary) -> Bool {
+        if let raw = info?["G2CTripPassStoreEnabled"] as? String {
+            return raw == "YES" || raw.lowercased() == "true"
+        }
+        return true
+    }
+
     /// Hides the empty eSIM toolkit card in App Store Release unless live carrier plans are active.
     public static func showsESIMToolkitEntry(
         info: [String: Any]? = Bundle.main.infoDictionary,

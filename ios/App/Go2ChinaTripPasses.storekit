@@ -1,0 +1,206 @@
+{
+  "appPolicies" : {
+    "eula" : "",
+    "policies" : [
+      {
+        "locale" : "en_US",
+        "policyText" : "",
+        "policyURL" : "https://go2china.space/privacy"
+      }
+    ]
+  },
+  "identifier" : "A1B2C3D4-B110-4006-9001-623131303035",
+  "nonRenewingSubscriptions" : [
+    {
+      "displayPrice" : "11.99",
+      "familyShareable" : false,
+      "internalID" : "G2C0001",
+      "localizations" : [
+        {
+          "description" : "7-day non-renewing Trip Pass with high-limit Lio planning, photo and voice translation, and full travel memory. No auto-renewal.",
+          "displayName" : "7-Day Sprint Pass",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "7天非自动续期短途通行证：含高额度 Lio 规划、拍照与语音翻译及完整长记忆，到期不自动续费。",
+          "displayName" : "7天短途通行证",
+          "locale" : "zh_CN"
+        }
+      ],
+      "productID" : "space.go2china.app.pass.sprint7d",
+      "referenceName" : "7-Day Sprint Pass",
+      "type" : "NonRenewingSubscription"
+    },
+    {
+      "displayPrice" : "19.99",
+      "familyShareable" : false,
+      "internalID" : "G2C0002",
+      "localizations" : [
+        {
+          "description" : "14-day non-renewing Trip Pass for classic multi-city China itineraries with high-limit Lio chat, photo translation, full memory, and 2 remote assist credits. No auto-renewal.",
+          "displayName" : "14-Day Explorer Pass",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "14天非自动续期主力畅游证：覆盖经典多城行程，含高额度 Lio 对话与拍照翻译、完整长记忆及 2 次轻量远程协助，到期不自动续费。",
+          "displayName" : "14天主力畅游证",
+          "locale" : "zh_CN"
+        }
+      ],
+      "productID" : "space.go2china.app.pass.explorer14d",
+      "referenceName" : "14-Day Explorer Pass",
+      "type" : "NonRenewingSubscription"
+    },
+    {
+      "displayPrice" : "29.99",
+      "familyShareable" : false,
+      "internalID" : "G2C0003",
+      "localizations" : [
+        {
+          "description" : "30-day non-renewing Trip Pass for extended visa-free China travel with high-limit Lio planning, translation, full memory, and 3 remote assist credits. No auto-renewal.",
+          "displayName" : "30-Day Explorer Pass",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "30天非自动续期深度畅游证：适合长线免签游，含高额度 Lio 规划与翻译、完整长记忆及 3 次轻量远程协助，到期不自动续费。",
+          "displayName" : "30天深度畅游证",
+          "locale" : "zh_CN"
+        }
+      ],
+      "productID" : "space.go2china.app.pass.explorer30d",
+      "referenceName" : "30-Day Explorer Pass",
+      "type" : "NonRenewingSubscription"
+    },
+    {
+      "displayPrice" : "34.99",
+      "familyShareable" : false,
+      "internalID" : "G2C0004",
+      "localizations" : [
+        {
+          "description" : "14-day non-renewing Duo Trip Pass for 2 travelers sharing an itinerary with separate personal memory and high-limit Lio access. No auto-renewal.",
+          "displayName" : "Duo 14-Day Pass",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "双人14天非自动续期同行证：支持 2 位旅伴共同规划并各自保留独立长记忆与高额度 Lio 权益，到期不自动续费。",
+          "displayName" : "双人14天同行证",
+          "locale" : "zh_CN"
+        }
+      ],
+      "productID" : "space.go2china.app.pass.duo14d",
+      "referenceName" : "Duo 14-Day Pass",
+      "type" : "NonRenewingSubscription"
+    },
+    {
+      "displayPrice" : "49.99",
+      "familyShareable" : false,
+      "internalID" : "G2C0005",
+      "localizations" : [
+        {
+          "description" : "14-day non-renewing Guardian VIP Pass with 24/7 priority human remote support, disruption help, and full digital Trip Pass access. No auto-renewal.",
+          "displayName" : "Guardian VIP Pass",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "14天非自动续期尊享守护证：含全天候优先人工远程支持、延误协调与完整数字通行证权益，到期不自动续费。",
+          "displayName" : "14天尊享守护证",
+          "locale" : "zh_CN"
+        }
+      ],
+      "productID" : "space.go2china.app.pass.guardian14d",
+      "referenceName" : "Guardian VIP Pass",
+      "type" : "NonRenewingSubscription"
+    }
+  ],
+  "products" : [
+
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6740000001",
+    "_developerTeamID" : "REPLACE_TEAM_ID",
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Verification"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Store Sync"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Subscription Status"
+      }
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "G2CGRP01",
+      "localizations" : [
+        {
+          "description" : "Annual membership for frequent business travelers visiting mainland China.",
+          "displayName" : "Go2China Business Annual",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "适合频繁来华商旅人士的年度会员方案。",
+          "displayName" : "Go2China 商旅年卡",
+          "locale" : "zh_CN"
+        }
+      ],
+      "name" : "Go2China Business Annual",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "59.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "G2C0006",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Annual auto-renewable pass for frequent China business trips, cross-trip memory, and English expense summary export. Cancel anytime in Apple Settings.",
+              "displayName" : "China Business Annual",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "高频来华商旅年卡（自动续期）：含全年高额度 Lio、多趟商旅长记忆复用与英文报销清单导出，可随时在 Apple 设置中取消。",
+              "displayName" : "商旅年卡",
+              "locale" : "zh_CN"
+            }
+          ],
+          "productID" : "space.go2china.app.pass.business_annual",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "China Business Annual",
+          "subscriptionGroupID" : "G2CGRP01",
+          "type" : "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

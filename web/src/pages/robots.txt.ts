@@ -8,6 +8,8 @@ Disallow: /api/
 Disallow: /chat
 Disallow: /login
 Disallow: /chat/provider-login
+Disallow: /checkout
+Disallow: /t/
 
 User-agent: Googlebot
 Allow: /

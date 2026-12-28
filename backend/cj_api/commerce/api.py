@@ -34,9 +34,44 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .affiliate.links import UnsafeDestinationError, build_affiliate_link
 from .affiliate.router import AffiliateClickRecord, ClickRecorder
+from .coupons import (
+    CouponComplianceError,
+    CouponValidationError,
+    MemberCouponEngine,
+)
 from .disclosure import Quote, QuoteExpiredError, build_disclosure_snapshot, validate_quote_freshness
+from .handoff_token import (
+    HandoffNotConfiguredError,
+    HandoffTokenExpiredError,
+    HandoffTokenInvalidError,
+    HandoffTokenOwnershipError,
+    HandoffTokenReplayedError,
+    WebToAppHandoffStore,
+)
 from .ledger.service import LedgerService
-from .orders.pii_guard import SensitiveDataError, assert_no_sensitive_data
+from .orders.pii_guard import SensitiveDataError, assert_no_sensitive_data, generate_safe_opaque_id
+from .payments.airwallex_checkout import (
+    AirwallexHKCheckoutClient,
+    AirwallexNotConfiguredError,
+    verify_airwallex_webhook_signature,
+)
+from .trip_pass import (
+    InMemoryTripPassStore,
+    TRIP_PASS_CATALOG,
+    TripPassComplianceError,
+)
+from .web_checkout import (
+    WebCheckoutNotConfiguredError,
+    WebCheckoutService,
+    WebCheckoutValidationError,
+    WebPaymentRail,
+)
+from ..trip_share import (
+    InMemoryTripShareRepository,
+    TripSharePIIViolationError,
+    TripShareValidationError,
+    VoteReaction,
+)
 from .orders.repository import (
     CommerceOrder,
     CreateOrderCommand,
@@ -166,6 +201,12 @@ class SlidingWindowRateLimiter:
             'logistics_quote': (20, 60.0),
             'readiness_derive': (60, 60.0),
             'expense_pack_export': (15, 60.0),
+            'trip_pass_sync': (30, 60.0),
+            'coupon_redeem': (20, 60.0),
+            'web_checkout_create': (15, 60.0),
+            'handoff_qr': (20, 60.0),
+            'trip_share_create': (20, 60.0),
+            'trip_share_vote': (30, 60.0),
         })
         self._clock = clock
         self._lock = threading.Lock()
@@ -274,7 +315,7 @@ class InMemoryManualFollowupQueue:
             if existing is not None:
                 return existing
             item = ManualFollowupItem(
-                ticket_id='mf_' + secrets.token_hex(12),
+                ticket_id=generate_safe_opaque_id('mf', 12),
                 order_id=order_id,
                 platform_reference=platform_reference,
                 supplier_id=supplier_id,
@@ -304,6 +345,12 @@ class CommerceServices:
     transfer_adapters: Mapping[str, TransferSupplierAdapter] = field(default_factory=dict)
     logistics_adapters: Mapping[str, SfExpressAdapter] = field(default_factory=dict)
     stripe_client: StripeCheckoutClient | None = None
+    airwallex_client: AirwallexHKCheckoutClient | None = None
+    trip_pass_store: InMemoryTripPassStore = field(default_factory=InMemoryTripPassStore)
+    coupon_engine: MemberCouponEngine = field(default_factory=MemberCouponEngine)
+    handoff_store: WebToAppHandoffStore = field(default_factory=WebToAppHandoffStore)
+    trip_share_repo: InMemoryTripShareRepository = field(default_factory=InMemoryTripShareRepository)
+    web_checkout_service: WebCheckoutService | None = None
     click_recorder: ClickRecorder | None = None
     capability_registry: CapabilityRegistry = field(default_factory=CapabilityRegistry)
     env_provider: Callable[[], Mapping[str, str]] = field(default_factory=lambda: (lambda: os.environ))
@@ -714,7 +761,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         now = services.clock()
         items: list[dict[str, object]] = []
         for offer in offers:
-            quote_id = 'qe_' + secrets.token_hex(12)
+            quote_id = generate_safe_opaque_id('qe', 12)
             quote = offer.to_quote(legal_entity=legal_entity, quote_id=quote_id)
             disclosure = build_disclosure_snapshot(quote, now=now)
             services.quote_store.put(
@@ -962,7 +1009,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 raise HTTPException(status_code=404, detail='offer_not_found') from exc
             except EsimSupplierError as exc:
                 raise HTTPException(status_code=502, detail='esim_supplier_unavailable') from exc
-            quote = offer.to_quote(legal_entity=body.legal_entity, quote_id='qe_' + secrets.token_hex(12))
+            quote = offer.to_quote(legal_entity=body.legal_entity, quote_id=generate_safe_opaque_id('qe', 12))
             compatibility = offer.compatibility.to_dict()
             roaming_exit_region = offer.roaming_exit_region
             credit_type = offer.credit_type
@@ -1699,7 +1746,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         now = services.clock()
         items: list[dict[str, object]] = []
         for offer in offers:
-            quote_id = 'qh_' + secrets.token_hex(12)
+            quote_id = generate_safe_opaque_id('qh', 12)
             quote = offer.to_quote(quote_id=quote_id)
             disclosure = build_disclosure_snapshot(quote, now=now)
             _store_hotel_offer(quote_id, caller.user_id, offer)
@@ -1841,7 +1888,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         now = services.clock()
         items = []
         for offer in offers:
-            quote_id = 'qt_' + secrets.token_hex(12)
+            quote_id = generate_safe_opaque_id('qt', 12)
             row = offer.to_dict(quote_id=quote_id)
             row['disclosure'] = build_disclosure_snapshot(offer.to_quote(quote_id=quote_id), now=now)
             items.append(row)
@@ -1981,7 +2028,7 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         click_id: str | None = None
         # officialOnly venues must NEVER pollute affiliate click attribution metrics.
         if not result.official_only and services.click_recorder is not None:
-            click_id = 'ac_' + secrets.token_hex(16)
+            click_id = generate_safe_opaque_id('ac', 16)
             services.click_recorder.record(
                 AffiliateClickRecord(
                     click_id=click_id,
@@ -2468,6 +2515,397 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
                 redact_expense_pack_error(str(exc)),
             )
             raise HTTPException(status_code=400, detail='invalid_expense_pack_request') from exc
+
+    # ------------------------------------------------------------------
+    # B110-5: ADR-0006 Trip Pass, Member Physical-Service Coupons (3.1.3(e)),
+    # Dual-Channel Web Checkout (Airwallex HK + Stripe HK/US), Handoff QR,
+    # and Login-Free Allowlist-Redacted Public Trip Share (/t/{short_id}).
+    # ------------------------------------------------------------------
+    web_checkout = services.web_checkout_service or WebCheckoutService(
+        trip_pass_store=services.trip_pass_store,
+        coupon_engine=services.coupon_engine,
+        handoff_store=services.handoff_store,
+        airwallex_client=services.airwallex_client,
+        stripe_client=services.stripe_client,
+    )
+
+    class AppleIapSyncRequest(BaseModel):
+        model_config = ConfigDict(extra='forbid')
+
+        product_id: str = Field(min_length=4, max_length=128)
+        apple_transaction_id: str = Field(min_length=4, max_length=128)
+        purchased_at: datetime
+        expires_at: datetime | None = None
+        revoked_at: datetime | None = None
+
+    class CouponPreviewRequest(BaseModel):
+        model_config = ConfigDict(extra='forbid')
+
+        coupon_id: str = Field(min_length=4, max_length=64)
+        product_type: str = Field(min_length=1, max_length=32)
+        payment_channel: str = Field(min_length=1, max_length=32)
+        gross_amount_minor: int = Field(ge=1)
+        currency: str = Field(default='USD', min_length=3, max_length=3)
+
+    class CouponRedeemRequest(CouponPreviewRequest):
+        order_id: str = Field(min_length=4, max_length=64)
+        legal_entity: LegalEntity = 'HK'
+
+    class WebCheckoutCreateRequest(BaseModel):
+        model_config = ConfigDict(extra='forbid')
+
+        client_request_id: str = Field(min_length=1, max_length=128)
+        sku_id: str = Field(min_length=1, max_length=64)
+        preferred_rail: WebPaymentRail | None = None
+        esim_compatibility_acknowledged: bool = False
+        return_url: str | None = Field(default=None, max_length=512)
+
+    class HandoffIssueRequest(BaseModel):
+        model_config = ConfigDict(extra='forbid')
+
+        session_id: str = Field(min_length=4, max_length=64)
+        ttl_seconds: int = Field(default=300, ge=30, le=600)
+
+    class HandoffRedeemRequest(BaseModel):
+        model_config = ConfigDict(extra='forbid')
+
+        token: str = Field(min_length=16, max_length=256)
+
+    class TripShareCreateRequest(BaseModel):
+        model_config = ConfigDict(extra='forbid')
+
+        trip: dict[str, Any]
+        ttl_days: int = Field(default=90, ge=1, le=180)
+        noindex: bool = True
+        strict_reject_forbidden_keys: bool = False
+
+    class TripShareVoteRequest(BaseModel):
+        model_config = ConfigDict(extra='forbid')
+
+        day_index: int = Field(ge=1, le=30)
+        stop_index: int = Field(ge=1, le=20)
+        reaction: VoteReaction
+
+    @app.get('/v1/commerce/trip-pass/catalog')
+    def get_trip_pass_catalog() -> dict[str, object]:
+        return {
+            'schema': 'G2C-trip-pass-catalog.1',
+            'adr_ref': 'ADR-0006',
+            'p0_emergency_free': True,
+            'memory_never_auto_deleted': True,
+            'plans': [sku.to_public_dict() for sku in TRIP_PASS_CATALOG],
+        }
+
+    @app.post('/v1/commerce/trip-pass/apple-iap/sync')
+    def sync_apple_iap_trip_pass(request: Request, body: AppleIapSyncRequest) -> dict[str, object]:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'trip_pass_sync', caller.user_id)
+        now = services.clock()
+        try:
+            entitlement, created = services.trip_pass_store.activate_from_apple_iap(
+                user_id=caller.user_id,
+                product_id_or_sku=body.product_id,
+                apple_transaction_id=body.apple_transaction_id,
+                purchased_at=body.purchased_at,
+                expires_at=body.expires_at,
+                revoked_at=body.revoked_at,
+            )
+            if entitlement.revoked_at is not None:
+                services.coupon_engine.void_unredeemed_for_entitlement(entitlement.entitlement_id, now=now)
+                coupons = services.coupon_engine.list_for_user(caller.user_id)
+            elif entitlement.is_active(now):
+                coupons = services.coupon_engine.issue_for_entitlement(entitlement, now=now)
+            else:
+                coupons = services.coupon_engine.list_for_user(caller.user_id)
+        except TripPassComplianceError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except (ValueError, SensitiveDataError) as exc:
+            raise HTTPException(status_code=400, detail='invalid_apple_iap_sync') from exc
+        return {
+            'created': created,
+            'entitlement': entitlement.to_public_dict(now=now),
+            'member_coupons': [c.to_public_dict(now=now) for c in coupons],
+        }
+
+    @app.get('/v1/commerce/trip-pass/entitlement')
+    def get_trip_pass_entitlement(request: Request) -> dict[str, object]:
+        caller = _require_caller(services, request)
+        now = services.clock()
+        active = services.trip_pass_store.active_entitlement_for_user(caller.user_id, now=now)
+        coupons = services.coupon_engine.list_for_user(caller.user_id)
+        return {
+            'active': active is not None,
+            'entitlement': active.to_public_dict(now=now) if active else None,
+            'member_coupons': [c.to_public_dict(now=now) for c in coupons],
+            'memory_preserved': True,
+            'p0_emergency_free': True,
+            'wallet_orders_accessible': True,
+        }
+
+    @app.post('/v1/commerce/coupons/preview')
+    def preview_member_coupon(request: Request, body: CouponPreviewRequest) -> dict[str, object]:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'coupon_redeem', caller.user_id)
+        try:
+            app_result = services.coupon_engine.preview_discount(
+                coupon_id=body.coupon_id,
+                user_id=caller.user_id,
+                product_type=body.product_type,
+                payment_channel=body.payment_channel,
+                gross_amount_minor=body.gross_amount_minor,
+                currency=body.currency,
+                now=services.clock(),
+            )
+        except CouponComplianceError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except (CouponValidationError, ValueError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {
+            'coupon_id': app_result.coupon_id,
+            'product_type': app_result.product_type,
+            'gross_amount_minor': app_result.gross_amount_minor,
+            'discount_minor': app_result.discount_minor,
+            'net_payable_minor': app_result.net_payable_minor,
+            'currency': app_result.currency,
+            'payment_channel': app_result.payment_channel,
+            'ledger_domain': app_result.ledger_domain,
+        }
+
+    @app.post('/v1/commerce/coupons/redeem')
+    def redeem_member_coupon(request: Request, body: CouponRedeemRequest) -> dict[str, object]:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'coupon_redeem', caller.user_id)
+        try:
+            app_result, entry = services.coupon_engine.redeem_for_order(
+                coupon_id=body.coupon_id,
+                user_id=caller.user_id,
+                order_id=body.order_id,
+                legal_entity=body.legal_entity,
+                product_type=body.product_type,
+                payment_channel=body.payment_channel,
+                gross_amount_minor=body.gross_amount_minor,
+                currency=body.currency,
+                now=services.clock(),
+            )
+        except CouponComplianceError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except (CouponValidationError, SensitiveDataError, ValueError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {
+            'coupon_id': app_result.coupon_id,
+            'order_id': entry.order_id,
+            'discount_minor': app_result.discount_minor,
+            'net_payable_minor': app_result.net_payable_minor,
+            'currency': app_result.currency,
+            'ledger_entry_id': entry.entry_id,
+            'ledger_domain': entry.ledger_domain,
+            'accounting_bucket': entry.accounting_bucket,
+        }
+
+    @app.get('/v1/commerce/web-checkout/status')
+    def get_web_checkout_status() -> dict[str, object]:
+        return web_checkout.public_rail_status(env=services.env_provider())
+
+    @app.post('/v1/commerce/web-checkout/sessions')
+    def create_web_checkout_session(request: Request, body: WebCheckoutCreateRequest) -> JSONResponse:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'web_checkout_create', caller.user_id)
+        try:
+            session, created = web_checkout.create_session(
+                user_id=caller.user_id,
+                client_request_id=body.client_request_id,
+                sku_id=body.sku_id,
+                preferred_rail=body.preferred_rail,
+                esim_compatibility_acknowledged=body.esim_compatibility_acknowledged,
+                return_url=body.return_url,
+                env=services.env_provider(),
+                now=services.clock(),
+            )
+        except (WebCheckoutNotConfiguredError, AirwallexNotConfiguredError, PaymentNotConfiguredError) as exc:
+            raise HTTPException(status_code=503, detail='web_checkout_not_configured') from exc
+        except (WebCheckoutValidationError, PaymentPolicyError, SensitiveDataError, ValueError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return JSONResponse(status_code=201 if created else 200, content=session.to_public_dict())
+
+    @app.get('/v1/commerce/web-checkout/sessions/{session_id}')
+    def get_web_checkout_session(request: Request, session_id: str) -> dict[str, object]:
+        caller = _require_caller(services, request)
+        session = web_checkout.get_session(session_id, caller_user_id=caller.user_id)
+        if session is None:
+            raise HTTPException(status_code=404, detail='web_checkout_session_not_found')
+        return session.to_public_dict()
+
+    @app.post('/v1/commerce/webhooks/airwallex/HK')
+    async def airwallex_hk_webhook(request: Request) -> JSONResponse:
+        raw_body = await request.body()
+        env = services.env_provider()
+        now_dt = services.clock()
+        now_ms = int((services.webhook_clock_ts() if services.webhook_clock_ts else now_dt.timestamp()) * 1000)
+        try:
+            event = verify_airwallex_webhook_signature(
+                raw_body,
+                timestamp_header=request.headers.get('x-timestamp'),
+                signature_header=request.headers.get('x-signature'),
+                env=env,
+                now_ms=now_ms,
+            )
+        except (AirwallexNotConfiguredError, PaymentNotConfiguredError) as exc:
+            raise HTTPException(status_code=503, detail='airwallex_webhook_not_configured') from exc
+        except (WebhookSignatureError, SensitiveDataError, ValueError) as exc:
+            raise HTTPException(status_code=400, detail='invalid_airwallex_webhook') from exc
+
+        dedup_key = f'awx_hk:{event.event_id}'
+        if services.webhook_events.is_processed(dedup_key):
+            return JSONResponse(status_code=200, content={'status': 'duplicate_ignored', 'event_id': event.event_id})
+
+        if event.event_name == 'payment_intent.succeeded':
+            try:
+                confirmed = web_checkout.confirm_payment(
+                    session_id=event.session_id,
+                    payment_intent_id=event.payment_intent_id,
+                    now=now_dt,
+                )
+            except LookupError as exc:
+                raise HTTPException(status_code=404, detail='web_checkout_session_not_found') from exc
+            services.webhook_events.mark_processed(dedup_key)
+            return JSONResponse(
+                status_code=200,
+                content={
+                    'status': confirmed.status,
+                    'session_id': confirmed.session_id,
+                    'entitlement_id': confirmed.entitlement_id,
+                    'unlocked_coupon_ids': list(confirmed.coupon_ids),
+                },
+            )
+        services.webhook_events.mark_processed(dedup_key)
+        return JSONResponse(status_code=200, content={'status': 'ignored', 'event_name': event.event_name})
+
+    @app.post('/v1/commerce/web-checkout/handoff-tokens')
+    def issue_web_handoff_qr(request: Request, body: HandoffIssueRequest) -> dict[str, object]:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'handoff_qr', caller.user_id)
+        try:
+            issued = web_checkout.issue_handoff_qr(
+                session_id=body.session_id,
+                caller_user_id=caller.user_id,
+                ttl_seconds=body.ttl_seconds,
+                now=services.clock(),
+                env_override=services.env_provider(),
+            )
+        except HandoffNotConfiguredError as exc:
+            raise HTTPException(status_code=503, detail='handoff_not_configured') from exc
+        except LookupError as exc:
+            raise HTTPException(status_code=404, detail='web_checkout_session_not_found') from exc
+        except (WebCheckoutValidationError, ValueError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return issued.to_public_dict()
+
+    @app.post('/v1/commerce/web-checkout/handoff-tokens/redeem')
+    def redeem_web_handoff_qr(request: Request, body: HandoffRedeemRequest) -> dict[str, object]:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'handoff_qr', caller.user_id)
+        now = services.clock()
+        try:
+            record = services.handoff_store.redeem(
+                token=body.token,
+                caller_user_id=caller.user_id,
+                now=now,
+                env_override=services.env_provider(),
+            )
+        except HandoffNotConfiguredError as exc:
+            raise HTTPException(status_code=503, detail='handoff_not_configured') from exc
+        except HandoffTokenReplayedError as exc:
+            raise HTTPException(status_code=409, detail='handoff_token_replayed') from exc
+        except HandoffTokenExpiredError as exc:
+            raise HTTPException(status_code=410, detail='handoff_token_expired') from exc
+        except HandoffTokenOwnershipError as exc:
+            raise HTTPException(status_code=403, detail='handoff_token_ownership_mismatch') from exc
+        except (HandoffTokenInvalidError, ValueError) as exc:
+            raise HTTPException(status_code=400, detail='handoff_token_invalid') from exc
+
+        active = services.trip_pass_store.active_entitlement_for_user(caller.user_id, now=now)
+        coupons = services.coupon_engine.list_for_user(caller.user_id)
+        return {
+            'synced': True,
+            'target_path': record.target_path,
+            'session_id': record.session_id,
+            'entitlement': active.to_public_dict(now=now) if active else None,
+            'member_coupons': [c.to_public_dict(now=now) for c in coupons],
+            'order_ids': list(record.order_ids),
+        }
+
+    @app.post('/v1/trip-shares')
+    def create_public_trip_share(request: Request, body: TripShareCreateRequest) -> JSONResponse:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'trip_share_create', caller.user_id)
+        try:
+            snap = services.trip_share_repo.create_share(
+                owner_user_id=caller.user_id,
+                raw_trip=body.trip,
+                ttl_days=body.ttl_days,
+                noindex=body.noindex,
+                strict_reject_forbidden_keys=body.strict_reject_forbidden_keys,
+                now=services.clock(),
+            )
+        except TripSharePIIViolationError as exc:
+            raise HTTPException(status_code=422, detail='trip_share_pii_rejected') from exc
+        except (TripShareValidationError, ValueError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return JSONResponse(status_code=201, content=snap.to_public_dict())
+
+    @app.get('/v1/trip-shares/{short_id}')
+    def get_public_trip_share(short_id: str) -> JSONResponse:
+        # Login-free public endpoint; strict allowlist redaction verified on serve.
+        snap = services.trip_share_repo.get_public(short_id, increment_views=True, now=services.clock())
+        if snap is None:
+            return JSONResponse(
+                status_code=404,
+                content={'detail': 'trip_share_not_found'},
+                headers={'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow'},
+            )
+        return JSONResponse(
+            status_code=200,
+            content=snap.to_public_dict(),
+            headers={
+                'Cache-Control': 'private, no-store',
+                'X-Robots-Tag': 'noindex, nofollow' if snap.noindex else 'index, follow',
+            },
+        )
+
+    @app.post('/v1/trip-shares/{short_id}/votes')
+    def vote_public_trip_share(request: Request, short_id: str, body: TripShareVoteRequest) -> dict[str, object]:
+        voter_fp = (request.headers.get('x-forwarded-for') or (request.client.host if request.client else 'anon'))
+        _enforce_rate_limit(services, 'trip_share_vote', f'{short_id}:{voter_fp}')
+        try:
+            snap = services.trip_share_repo.record_vote(
+                short_id=short_id,
+                day_index=body.day_index,
+                stop_index=body.stop_index,
+                reaction=body.reaction,
+                voter_fingerprint=voter_fp,
+                now=services.clock(),
+            )
+        except LookupError as exc:
+            raise HTTPException(status_code=404, detail='trip_share_not_found') from exc
+        except (TripShareValidationError, ValueError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {'short_id': snap.short_id, 'votes': {k: dict(v) for k, v in snap.votes.items()}}
+
+    @app.delete('/v1/trip-shares/{short_id}')
+    def revoke_public_trip_share(request: Request, short_id: str) -> JSONResponse:
+        caller = _require_caller(services, request)
+        revoked = services.trip_share_repo.revoke(
+            short_id=short_id,
+            caller_user_id=caller.user_id,
+            now=services.clock(),
+        )
+        if not revoked:
+            raise HTTPException(status_code=404, detail='trip_share_not_found')
+        return JSONResponse(
+            status_code=200,
+            content={'revoked': True, 'short_id': short_id},
+            headers={'Cache-Control': 'private, no-store'},
+        )
 
 
 def create_commerce_app(services: CommerceServices) -> FastAPI:
