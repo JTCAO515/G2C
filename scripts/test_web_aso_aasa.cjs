@@ -3,7 +3,7 @@
 // 1. Web -> App conversion fixes: AASA, iOS Beta.entitlements Associated Domains, Smart App Banner
 //    (fail-closed when PUBLIC_APP_STORE_ID unset), seo.ts (no PreOrder/#early-access), llms.txt.
 // 2. App Store 7-lang + 10-locale/12-storefront ASO & 6 organic-search CPP packs:
-//    exact character & UTF-8 byte checks, keyword deduplication, Policy 1.8 & native_reviewed honesty.
+//    exact character & UTF-8 byte checks, keyword deduplication, Privacy Policy 2.0 & native_reviewed honesty.
 // 3. 4 new zero-API micro-tools (taxi card, 11% tax refund, eSIM lock/CH-A checker, allergy/Halal card)
 //    + fail-closed /concierge Stripe Payment Links & built page audit.
 
@@ -170,8 +170,9 @@ test("App Store 7-lang, 10-locale/12-storefront ASO & 6 CPP packs pass strict ch
     assert.deepEqual(lowerTokens, [...new Set(lowerTokens)], `${label}.keywords contains duplicates`);
     assert.ok(tokens.length >= 10, `${label}.keywords should pack >=10 high-intent terms`);
 
-    // Policy 1.8 & 6 mainland China hotlines in description
-    for (const anchor of ["https://go2china.space/privacy", "hello@go2china.space", "1.8", "240", ...EXPECTED_EMERGENCY_NUMBERS]) {
+    // Privacy Policy 2.0, unified support email & 6 mainland China hotlines in description
+    assert.equal(entry.support_email, "admin@go2china.space", `${label}.support_email must use admin@go2china.space`);
+    for (const anchor of ["https://go2china.space/privacy", "admin@go2china.space", "2.0", "240", ...EXPECTED_EMERGENCY_NUMBERS]) {
       assert.ok(entry.description.includes(anchor), `${label}.description missing ${anchor}`);
     }
     assert.equal(typeof entry.native_reviewed, "boolean");
@@ -203,7 +204,7 @@ test("App Store 7-lang, 10-locale/12-storefront ASO & 6 CPP packs pass strict ch
   }
   // Core 7 locales stay in strict lockstep between both files
   for (const loc of Object.keys(meta7.locales)) {
-    for (const field of ["app_name", "subtitle", "keywords", "native_reviewed", "review_status"]) {
+    for (const field of ["app_name", "subtitle", "keywords", "support_email", "support_url", "native_reviewed", "review_status"]) {
       assert.equal(
         meta10.locales[loc][field],
         meta7.locales[loc][field],
@@ -212,7 +213,7 @@ test("App Store 7-lang, 10-locale/12-storefront ASO & 6 CPP packs pass strict ch
     }
   }
   // Newly added cross-region drafts stay honestly unreviewed until human signoff
-  // and must carry the Policy 1.8 optional setup-profile dietary preference disclosure.
+  // and must carry the Privacy Policy 2.0 optional setup-profile dietary preference disclosure.
   const policy18ProfileMarkers = {
     "es-MX": "perfil de configuración",
     "en-GB": "setup profile follow our Privacy Policy",
@@ -225,7 +226,7 @@ test("App Store 7-lang, 10-locale/12-storefront ASO & 6 CPP packs pass strict ch
     assert.equal(meta10.locales[loc].store_signoff, false);
     assert.ok(
       meta10.locales[loc].description.includes(policy18ProfileMarkers[loc]),
-      `10locale:${loc}.description missing Policy 1.8 optional setup-profile supplement`,
+      `10locale:${loc}.description missing Privacy Policy 2.0 optional setup-profile supplement`,
     );
   }
 
