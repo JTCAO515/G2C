@@ -210,11 +210,7 @@ public struct LioTripPassEntitlementState: Equatable, Sendable {
     }
 
     public func formattedExpiryDate(language: LioLanguage) -> String {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        formatter.timeStyle = .none
-        formatter.locale = Locale(identifier: language.bcp47)
-        return formatter.string(from: expiresAt)
+        LioCachedFormatters.formatMediumDate(expiresAt, localeIdentifier: language.bcp47)
     }
 }
 
