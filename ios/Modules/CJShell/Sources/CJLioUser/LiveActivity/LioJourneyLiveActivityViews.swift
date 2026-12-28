@@ -5,6 +5,9 @@ import UIKit
 import ActivityKit
 import WidgetKit
 #endif
+#if canImport(AppIntents)
+import AppIntents
+#endif
 
 // MARK: - Shared Styling Helpers (WCAG AA + Reduce Motion + Dynamic Type)
 
@@ -30,6 +33,8 @@ private extension LioJourneyLiveActivityKind {
         case .nextStop: "mappin.and.ellipse"
         case .transitCountdown: "tram.fill"
         case .visaStayCountdown: "calendar.badge.clock"
+        case .attractionEntry: "ticket.fill"
+        case .pickupArrival: "car.side.fill"
         }
     }
 
@@ -44,6 +49,10 @@ private extension LioJourneyLiveActivityKind {
             colorScheme == .dark ? LioLiveActivityColorPalette.darkPorcelain : LioLiveActivityColorPalette.lightPorcelain
         case .visaStayCountdown:
             colorScheme == .dark ? LioLiveActivityColorPalette.darkJade : LioLiveActivityColorPalette.lightJade
+        case .attractionEntry:
+            colorScheme == .dark ? LioLiveActivityColorPalette.darkJade : LioLiveActivityColorPalette.lightJade
+        case .pickupArrival:
+            colorScheme == .dark ? LioLiveActivityColorPalette.darkAmber : LioLiveActivityColorPalette.lightAmber
         }
     }
 
@@ -98,6 +107,10 @@ private extension LioJourneyLiveActivityContentState {
         LioLiveActivityColorPalette.color(
             colorScheme == .dark ? LioLiveActivityColorPalette.onDarkAccent : LioLiveActivityColorPalette.onLightAccent
         )
+    }
+
+    var supportsInteractiveNextStop: Bool {
+        kind == .nextStop || kind == .attractionEntry || kind == .pickupArrival
     }
 }
 
@@ -165,11 +178,134 @@ private struct LioLiveActivityProgressBar: View {
     }
 }
 
+// MARK: - Interactive Lock Screen / Dynamic Island Action Controls
+
+#if canImport(AppIntents)
+@available(iOS 17.0, *)
+private struct LioLiveActivityInteractiveButtonsRow: View {
+    let state: LioJourneyLiveActivityContentState
+    let accent: Color
+    let badgeForeground: Color
+    let surfaceTrack: Color
+    let ink: Color
+    let compact: Bool
+
+    var body: some View {
+        HStack(spacing: LioLiveActivityLayout.Spacing.xs) {
+            if state.supportsInteractiveNextStop {
+                Button(intent: LioAdvanceNextStopLiveActivityIntent()) {
+                    HStack(spacing: 4) {
+                        Image(systemName: "forward.fill")
+                            .font(.system(size: compact ? 10 : 11, weight: .bold))
+                        Text(LioLiveActivityCopy.advanceNextStopAction(state.language))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.75)
+                    }
+                    .font((compact ? Font.caption2 : Font.caption).weight(.semibold))
+                    .foregroundStyle(badgeForeground)
+                    .padding(.horizontal, compact ? 9 : 11)
+                    .padding(.vertical, compact ? 5 : 6)
+                    .background(Capsule().fill(accent))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("lio.live-activity.intent.next-stop")
+                .accessibilityLabel(LioLiveActivityCopy.advanceNextStopAction(state.language))
+            }
+
+            Button(intent: LioSpeakDestinationChineseIntent()) {
+                HStack(spacing: 4) {
+                    Image(systemName: "speaker.wave.2.fill")
+                        .font(.system(size: compact ? 10 : 11, weight: .semibold))
+                    Text(LioLiveActivityCopy.speakChineseAction(state.language))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                }
+                .font((compact ? Font.caption2 : Font.caption).weight(.semibold))
+                .foregroundStyle(ink)
+                .padding(.horizontal, compact ? 9 : 11)
+                .padding(.vertical, compact ? 5 : 6)
+                .background(Capsule().fill(surfaceTrack))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("lio.live-activity.intent.speak-chinese")
+            .accessibilityLabel(LioLiveActivityCopy.speakChineseAction(state.language))
+        }
+    }
+}
+#endif
+
+// MARK: - Apple Watch Smart Stack Mirror (.small supplementalActivityFamily)
+
+/// Ultra-compact high-contrast view rendered automatically on Apple Watch Smart Stack
+/// when `.supplementalActivityFamilies([.small])` is active on iOS 18+.
+public struct LioWatchSmartStackActivityView: View {
+    public let state: LioJourneyLiveActivityContentState
+
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    public init(state: LioJourneyLiveActivityContentState) {
+        self.state = state
+    }
+
+    public var body: some View {
+        let isDark = colorScheme == .dark
+        let ink = LioLiveActivityColorPalette.color(
+            isDark ? LioLiveActivityColorPalette.darkInk : LioLiveActivityColorPalette.lightInk
+        )
+        let inkSecondary = LioLiveActivityColorPalette.color(
+            isDark ? LioLiveActivityColorPalette.darkInkSecondary : LioLiveActivityColorPalette.lightInkSecondary
+        )
+        let accent = state.statusAccentColor(for: colorScheme)
+
+        VStack(alignment: .leading, spacing: LioLiveActivityLayout.Spacing.xxs) {
+            HStack(spacing: 6) {
+                LioLiveActivitySealMark(colorScheme: colorScheme, size: 18)
+                Text(LioLiveActivityCopy.kindLabel(state.kind, language: state.language))
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(inkSecondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                Spacer(minLength: 4)
+                if !state.primaryMetricText.isEmpty {
+                    Text(verbatim: state.primaryMetricText)
+                        .font(.caption.weight(.bold))
+                        .monospacedDigit()
+                        .contentTransition(reduceMotion ? .identity : .numericText())
+                        .foregroundStyle(accent)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                }
+            }
+
+            Text(state.primaryTitle)
+                .font(.system(.headline, design: .serif).weight(.semibold))
+                .foregroundStyle(ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                .truncationMode(.tail)
+
+            if let subtitle = state.secondarySubtitle, !subtitle.isEmpty {
+                Text(subtitle)
+                    .font(.caption2)
+                    .foregroundStyle(inkSecondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
+        }
+        .padding(.horizontal, LioLiveActivityLayout.Spacing.xs)
+        .padding(.vertical, LioLiveActivityLayout.Spacing.xxs)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(LioLiveActivityCopy.accessibilitySummary(for: state))
+    }
+}
+
 // MARK: - Lock Screen & In-App Preview Banner
 
 /// Lock Screen Live Activity banner card (also reusable inside Settings/Trips previews).
 /// Follows Oriental vermilion/porcelain/jade tokens, WCAG AA contrast >= 4.5:1,
-/// `.monospacedDigit()` readouts, Dynamic Type graceful truncation, and Reduce Motion safety.
+/// `.monospacedDigit()` readouts, Dynamic Type graceful truncation, interactive `Button(intent:)`
+/// controls, and Reduce Motion safety.
 public struct LioJourneyLockScreenBannerView: View {
     public let state: LioJourneyLiveActivityContentState
 
@@ -259,6 +395,16 @@ public struct LioJourneyLockScreenBannerView: View {
             )
 
             HStack(spacing: LioLiveActivityLayout.Spacing.sm) {
+                #if canImport(AppIntents)
+                LioLiveActivityInteractiveButtonsRow(
+                    state: state,
+                    accent: accent,
+                    badgeForeground: badgeFG,
+                    surfaceTrack: track,
+                    ink: ink,
+                    compact: false
+                )
+                #else
                 if state.kind != .visaStayCountdown && (state.remainingStayDays > 0 || state.isStayOverdue) {
                     Label {
                         Text(LioLiveActivityCopy.staySummary(for: state))
@@ -271,14 +417,13 @@ public struct LioJourneyLockScreenBannerView: View {
                     .font(.caption2.weight(.medium))
                     .foregroundStyle(state.isStayOverdue ? accent : inkSecondary)
                 }
+                #endif
 
                 Spacer(minLength: LioLiveActivityLayout.Spacing.xxs)
 
                 Link(destination: state.deepLinkURL) {
                     HStack(spacing: 4) {
-                        Text(state.kind == .nextStop
-                             ? LioLiveActivityCopy.driverCardAction(state.language)
-                             : LioLiveActivityCopy.openJourneyAction(state.language))
+                        Text(LioLiveActivityCopy.primaryActionLabel(for: state.kind, language: state.language))
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
                         Image(systemName: "arrow.up.right")
@@ -295,11 +440,7 @@ public struct LioJourneyLockScreenBannerView: View {
         .background(surface, in: RoundedRectangle(cornerRadius: LioLiveActivityLayout.cardCornerRadius, style: .continuous))
         .accessibilityElement(children: .contain)
         .accessibilityLabel(LioLiveActivityCopy.accessibilitySummary(for: state))
-        .accessibilityHint(
-            state.kind == .nextStop
-                ? LioLiveActivityCopy.driverCardAction(state.language)
-                : LioLiveActivityCopy.openJourneyAction(state.language)
-        )
+        .accessibilityHint(LioLiveActivityCopy.primaryActionLabel(for: state.kind, language: state.language))
     }
 
     @ViewBuilder
@@ -412,6 +553,7 @@ public struct LioDynamicIslandExpandedContentView: View {
         let inkSecondary = LioLiveActivityColorPalette.color(LioLiveActivityColorPalette.darkInkSecondary)
         let track = LioLiveActivityColorPalette.color(LioLiveActivityColorPalette.darkTrack)
         let accent = state.statusAccentColor(for: .dark)
+        let badgeFG = state.badgeForegroundColor(for: .dark)
 
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline, spacing: LioLiveActivityLayout.Spacing.xs) {
@@ -449,47 +591,81 @@ public struct LioDynamicIslandExpandedContentView: View {
             )
 
             HStack {
+                #if canImport(AppIntents)
+                LioLiveActivityInteractiveButtonsRow(
+                    state: state,
+                    accent: accent,
+                    badgeForeground: badgeFG,
+                    surfaceTrack: track,
+                    ink: ink,
+                    compact: true
+                )
+                #else
                 Text(state.statusBadgeText())
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(state.isStayOverdue ? accent : inkSecondary)
                     .lineLimit(1)
+                #endif
                 Spacer(minLength: 8)
-                Text(state.kind == .nextStop
-                     ? LioLiveActivityCopy.driverCardAction(state.language)
-                     : LioLiveActivityCopy.openJourneyAction(state.language))
+                Text(LioLiveActivityCopy.primaryActionLabel(for: state.kind, language: state.language))
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(accent)
                     .lineLimit(1)
             }
         }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
         .accessibilityLabel(LioLiveActivityCopy.accessibilitySummary(for: state))
     }
 }
 
-// MARK: - WidgetKit ActivityConfiguration (Ready for `space.go2china.app.widgets`)
+// MARK: - WidgetKit ActivityConfiguration (iOS 17 + iOS 18 Watch Smart Stack Mirror)
 
 #if canImport(WidgetKit) && canImport(ActivityKit)
+@available(iOS 18.0, *)
+private struct LioAdaptiveLiveActivityContentView: View {
+    let state: LioJourneyLiveActivityContentState
+    @Environment(\.activityFamily) private var activityFamily
+
+    var body: some View {
+        switch activityFamily {
+        case .small:
+            LioWatchSmartStackActivityView(state: state)
+        default:
+            LioJourneyLockScreenBannerView(state: state)
+        }
+    }
+}
+
 @available(iOS 17.0, *)
 public struct LioJourneyLiveActivityWidget: Widget {
     public init() {}
 
     public var body: some WidgetConfiguration {
+        Self.makeActivityConfiguration()
+    }
+
+    static func makeActivityConfiguration() -> ActivityConfiguration<LioJourneyActivityAttributes> {
         ActivityConfiguration(for: LioJourneyActivityAttributes.self) { context in
-            LioJourneyLockScreenBannerView(state: context.state)
-                .activityBackgroundTint(
-                    LioLiveActivityColorPalette.adaptiveColor(
-                        light: LioLiveActivityColorPalette.lightCardSurface,
-                        dark: LioLiveActivityColorPalette.darkCardSurface
-                    )
+            Group {
+                if #available(iOS 18.0, *) {
+                    LioAdaptiveLiveActivityContentView(state: context.state)
+                } else {
+                    LioJourneyLockScreenBannerView(state: context.state)
+                }
+            }
+            .activityBackgroundTint(
+                LioLiveActivityColorPalette.adaptiveColor(
+                    light: LioLiveActivityColorPalette.lightCardSurface,
+                    dark: LioLiveActivityColorPalette.darkCardSurface
                 )
-                .activitySystemActionForegroundColor(
-                    LioLiveActivityColorPalette.adaptiveColor(
-                        light: LioLiveActivityColorPalette.lightInk,
-                        dark: LioLiveActivityColorPalette.darkInk
-                    )
+            )
+            .activitySystemActionForegroundColor(
+                LioLiveActivityColorPalette.adaptiveColor(
+                    light: LioLiveActivityColorPalette.lightInk,
+                    dark: LioLiveActivityColorPalette.darkInk
                 )
-                .widgetURL(context.state.deepLinkURL)
+            )
+            .widgetURL(context.state.deepLinkURL)
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
@@ -527,6 +703,18 @@ public struct LioJourneyLiveActivityWidget: Widget {
             .widgetURL(context.state.deepLinkURL)
             .keylineTint(context.state.statusAccentColor(for: .dark))
         }
+    }
+}
+
+/// iOS 18+ Live Activity widget enabling zero-cost Apple Watch Smart Stack mirroring
+/// via `.supplementalActivityFamilies([.small])`.
+@available(iOS 18.0, *)
+public struct LioJourneyLiveActivitySmartStackWidget: Widget {
+    public init() {}
+
+    public var body: some WidgetConfiguration {
+        LioJourneyLiveActivityWidget.makeActivityConfiguration()
+            .supplementalActivityFamilies([.small])
     }
 }
 #endif

@@ -12,6 +12,10 @@ public nonisolated enum LioJourneyLiveActivityKind: String, CaseIterable, Codabl
     case nextStop = "next_stop"
     case transitCountdown = "transit_countdown"
     case visaStayCountdown = "visa_stay_countdown"
+    /// Official venue timed-entry countdown (e.g., Palace Museum Meridian Gate window; zero PII / zero commission).
+    case attractionEntry = "attraction_entry"
+    /// Airport / station pickup waiting window (zero driver phone / order ID / guest full name).
+    case pickupArrival = "pickup_arrival"
 }
 
 // MARK: - Allowlisted Deep Links (Zero-PII Surface)
@@ -27,13 +31,17 @@ public nonisolated enum LioLiveActivityDeepLink {
     public static let nextStop = URL(string: "go2china://live-activity/next-stop")!
     public static let transitCountdown = URL(string: "go2china://live-activity/transit")!
     public static let visaStayCountdown = URL(string: "go2china://live-activity/visa-stay")!
+    public static let attractionEntry = URL(string: "go2china://live-activity/attraction-entry")!
+    public static let pickupArrival = URL(string: "go2china://live-activity/pickup-arrival")!
 
     /// Exact allowlisted `(host, path)` pairs.
     private static let allowedTargets: Set<String> = [
         "show-card/driver",
         "live-activity/next-stop",
         "live-activity/transit",
-        "live-activity/visa-stay"
+        "live-activity/visa-stay",
+        "live-activity/attraction-entry",
+        "live-activity/pickup-arrival"
     ]
 
     public static func defaultURL(for kind: LioJourneyLiveActivityKind) -> URL {
@@ -41,6 +49,8 @@ public nonisolated enum LioLiveActivityDeepLink {
         case .nextStop: driverCard
         case .transitCountdown: transitCountdown
         case .visaStayCountdown: visaStayCountdown
+        case .attractionEntry: attractionEntry
+        case .pickupArrival: pickupArrival
         }
     }
 
@@ -846,6 +856,26 @@ public nonisolated enum LioLiveActivityCopy {
             case .spanish: "Estancia sin visado"
             case .korean: "무비자 체류 기간"
             }
+        case .attractionEntry:
+            switch language {
+            case .english: "Venue entry"
+            case .chinese: "官方入园倒计时"
+            case .french: "Entrée du site"
+            case .japanese: "公式入場カウントダウン"
+            case .russian: "Вход на объект"
+            case .spanish: "Entrada al recinto"
+            case .korean: "공식 입장 카운트다운"
+            }
+        case .pickupArrival:
+            switch language {
+            case .english: "Airport pickup"
+            case .chinese: "接机等候"
+            case .french: "Accueil aéroport"
+            case .japanese: "空港送迎待機"
+            case .russian: "Встреча в аэропорту"
+            case .spanish: "Recogida en aeropuerto"
+            case .korean: "공항 픽업 대기"
+            }
         }
     }
 
@@ -858,6 +888,97 @@ public nonisolated enum LioLiveActivityCopy {
         case .russian: "Карта водителю"
         case .spanish: "Mostrar al conductor"
         case .korean: "기사님께 보여주기"
+        }
+    }
+
+    public static func attractionEntryAction(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Entry guide"
+        case .chinese: "入园指引"
+        case .french: "Guide d’entrée"
+        case .japanese: "入場ガイド"
+        case .russian: "Гид по входу"
+        case .spanish: "Guía de entrada"
+        case .korean: "입장 안내"
+        }
+    }
+
+    public static func pickupCardAction(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Pickup card"
+        case .chinese: "接机举牌"
+        case .french: "Panneau d’accueil"
+        case .japanese: "送迎ボード"
+        case .russian: "Табличка встречи"
+        case .spanish: "Cartel de recogida"
+        case .korean: "픽업 안내 카드"
+        }
+    }
+
+    public static func advanceNextStopAction(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Next stop"
+        case .chinese: "下一站"
+        case .french: "Étape suivante"
+        case .japanese: "次の地点へ"
+        case .russian: "Дальше"
+        case .spanish: "Siguiente parada"
+        case .korean: "다음 일정"
+        }
+    }
+
+    public static func speakChineseAction(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Speak Chinese"
+        case .chinese: "外放中文"
+        case .french: "Parler chinois"
+        case .japanese: "中国語で再生"
+        case .russian: "Озвучить"
+        case .spanish: "Hablar en chino"
+        case .korean: "중국어 재생"
+        }
+    }
+
+    public static func primaryActionLabel(for kind: LioJourneyLiveActivityKind, language: LioLanguage) -> String {
+        switch kind {
+        case .nextStop: driverCardAction(language)
+        case .pickupArrival: pickupCardAction(language)
+        case .attractionEntry: attractionEntryAction(language)
+        case .transitCountdown, .visaStayCountdown: openJourneyAction(language)
+        }
+    }
+
+    /// Generates a strictly PII-free Mandarin spoken phrase for the Lock Screen / Dynamic Island
+    /// audio intent (`Speak Chinese` / `外放中文`). Always re-validates through `LioLiveActivityPrivacyGuard`.
+    public static func spokenChineseDirective(for state: LioJourneyLiveActivityContentState) -> String {
+        let safeTitle = LioLiveActivityPrivacyGuard.stripPII(
+            state.primaryTitle,
+            maxLength: LioJourneyLiveActivitySnapshot.maxPrimaryTitleLength
+        )
+        switch state.kind {
+        case .pickupArrival:
+            if !safeTitle.isEmpty {
+                return "您好，我在\(safeTitle)等候接机，请问出口在哪里？谢谢！"
+            }
+            return "您好，我在到达出口等候接机，请问在哪里汇合？谢谢！"
+        case .attractionEntry:
+            if !safeTitle.isEmpty {
+                return "您好，请问去\(safeTitle)的官方检票入口怎么走？谢谢！"
+            }
+            return "您好，请问景区官方检票入口怎么走？谢谢！"
+        case .transitCountdown:
+            if let code = LioLiveActivityPrivacyGuard.validatedTransitCode(state.transitCode) {
+                return "您好，请问\(code)的检票口或登机口怎么走？谢谢！"
+            }
+            if !safeTitle.isEmpty {
+                return "您好，请问去\(safeTitle)怎么走？谢谢！"
+            }
+            return "您好，请问检票口或登机口怎么走？谢谢！"
+        case .nextStop, .visaStayCountdown:
+            if !safeTitle.isEmpty {
+                return "师傅您好，请问去\(safeTitle)怎么走？谢谢！"
+            }
+            return "您好，请问可以帮我指一下路吗？谢谢！"
         }
     }
 
@@ -975,8 +1096,8 @@ public nonisolated enum LioLiveActivityCopy {
         } else if !state.countdownLabel.isEmpty {
             parts.append(state.countdownLabel)
         }
-        if state.kind == .nextStop {
-            parts.append(driverCardAction(language))
+        if state.kind == .nextStop || state.kind == .pickupArrival || state.kind == .attractionEntry {
+            parts.append(primaryActionLabel(for: state.kind, language: language))
         }
         return parts.joined(separator: ". ")
     }

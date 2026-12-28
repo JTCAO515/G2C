@@ -405,7 +405,9 @@ struct LioLiveActivityTests {
             "go2china://show-card/driver",
             "go2china://live-activity/next-stop",
             "go2china://live-activity/transit",
-            "go2china://live-activity/visa-stay"
+            "go2china://live-activity/visa-stay",
+            "go2china://live-activity/attraction-entry",
+            "go2china://live-activity/pickup-arrival"
         ]
         for raw in allowed {
             let url = try #require(URL(string: raw))
@@ -487,6 +489,10 @@ struct LioLiveActivityTests {
             var samples: [String] = [
                 LioLiveActivityCopy.driverCardAction(lang),
                 LioLiveActivityCopy.openJourneyAction(lang),
+                LioLiveActivityCopy.attractionEntryAction(lang),
+                LioLiveActivityCopy.pickupCardAction(lang),
+                LioLiveActivityCopy.advanceNextStopAction(lang),
+                LioLiveActivityCopy.speakChineseAction(lang),
                 LioLiveActivityCopy.stayDaysRemaining(0, language: lang),
                 LioLiveActivityCopy.stayDaysRemaining(1, language: lang),
                 LioLiveActivityCopy.stayDaysRemaining(5, language: lang),
@@ -1046,5 +1052,106 @@ struct LioLiveActivityTests {
         #expect(LioLiveActivityLayout.Spacing.sm == Double(LioTheme.Spacing.sm))
         #expect(LioLiveActivityLayout.Spacing.md == Double(LioTheme.Spacing.md))
         #expect(LioLiveActivityLayout.cardCornerRadius == Double(LioTheme.Radius.card))
+    }
+
+    // MARK: - 11. Build 110 Live Activity 2.0 (attractionEntry & pickupArrival Zero-PII & Deep-Link Gates)
+
+    @Test @MainActor func attractionEntryAndPickupArrivalStrictlyEnforceZeroPIIAndAllowlistedLinks() throws {
+        #expect(LioJourneyLiveActivityKind.allCases == [
+            .nextStop, .transitCountdown, .visaStayCountdown, .attractionEntry, .pickupArrival
+        ])
+
+        // Clean official venue entry & airport pickup snapshots pass strict init & builders.
+        let cleanEntry = LioLiveActivitySnapshotBuilder.buildAttractionEntry(
+            venueNameZH: "故宫博物院",
+            venueNameEN: "Palace Museum",
+            gateHint: "Meridian Gate · 08:30",
+            minutesUntilEntry: 25,
+            language: .english
+        )
+        #expect(cleanEntry.kind == .attractionEntry)
+        #expect(cleanEntry.primaryTitle == "Palace Museum")
+        #expect(cleanEntry.secondarySubtitle == "Meridian Gate · 08:30")
+        #expect(cleanEntry.countdownLabel == "25m")
+        #expect(cleanEntry.deepLinkURL == LioLiveActivityDeepLink.attractionEntry)
+
+        let cleanPickup = LioLiveActivitySnapshotBuilder.buildPickupArrival(
+            hubNameZH: "上海浦东国际机场 T2",
+            hubNameEN: "Pudong Airport T2",
+            meetingPointHint: "Arrivals 1F Exit · Free wait",
+            flightOrTrainCode: "MU5101",
+            freeWaitRemainingMinutes: 42,
+            language: .english
+        )
+        #expect(cleanPickup.kind == .pickupArrival)
+        #expect(cleanPickup.primaryTitle == "Pudong Airport T2")
+        #expect(cleanPickup.transitCode == "MU5101")
+        #expect(cleanPickup.countdownLabel == "42m")
+        #expect(cleanPickup.deepLinkURL == LioLiveActivityDeepLink.pickupArrival)
+
+        // Zero-PII redline: passport number, full name, room number, phone number, order code
+        // must NEVER enter ActivityAttributes / ContentState on either new kind.
+        let piiSamples = [
+            "Passport E12345678",
+            "Guest: John Smith",
+            "姓名：王小明",
+            "Room 1208",
+            "房号 805",
+            "+86 138 0013 8000",
+            "13912345678",
+            "Order #ORD992817",
+            "alice@example.com",
+            "Peanut allergy"
+        ]
+        for kind in [LioJourneyLiveActivityKind.attractionEntry, .pickupArrival] {
+            for sample in piiSamples {
+                #expect(throws: LioLiveActivityValidationError.self) {
+                    _ = try LioJourneyLiveActivitySnapshot(kind: kind, primaryTitle: sample)
+                }
+                #expect(throws: LioLiveActivityValidationError.self) {
+                    _ = try LioJourneyLiveActivitySnapshot(
+                        kind: kind,
+                        primaryTitle: "故宫博物院",
+                        secondarySubtitle: sample
+                    )
+                }
+                let redacted = LioJourneyLiveActivitySnapshot.redacted(
+                    kind: kind,
+                    primaryTitle: sample,
+                    secondarySubtitle: sample,
+                    countdownLabel: sample
+                )
+                #expect(!LioLiveActivityPrivacyGuard.containsForbiddenPII(redacted.primaryTitle))
+                #expect(redacted.secondarySubtitle == nil)
+                #expect(redacted.countdownLabel.isEmpty)
+            }
+        }
+
+        // Builder also fails closed on PII-tainted pickup/attraction inputs.
+        let taintedPickup = LioLiveActivitySnapshotBuilder.buildPickupArrival(
+            hubNameZH: "浦东机场 13800138000",
+            hubNameEN: "PVG Driver +86 13800138000",
+            meetingPointHint: "Guest: Alice Johnson · Room 1208",
+            flightOrTrainCode: "E12345678",
+            freeWaitRemainingMinutes: 30,
+            language: .english
+        )
+        #expect(!LioLiveActivityPrivacyGuard.containsForbiddenPII(taintedPickup.primaryTitle))
+        #expect(taintedPickup.secondarySubtitle == nil)
+        #expect(taintedPickup.transitCode == nil)
+
+        // Route accepts both new allowlisted URLs and records exact pendingURL.
+        let route = LioLiveActivityRoute()
+        #expect(route.open(LioLiveActivityDeepLink.attractionEntry))
+        #expect(route.pending == .nextStop)
+        #expect(route.pendingURL == LioLiveActivityDeepLink.attractionEntry)
+        #expect(route.take() == .nextStop)
+        #expect(route.pendingURL == nil)
+
+        #expect(route.open(LioLiveActivityDeepLink.pickupArrival))
+        #expect(route.pending == .driverCard)
+        #expect(route.pendingURL == LioLiveActivityDeepLink.pickupArrival)
+        #expect(route.take() == .driverCard)
+        #expect(route.pendingURL == nil)
     }
 }

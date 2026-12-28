@@ -34,9 +34,9 @@ public nonisolated enum LioLiveActivityDestination: Equatable, Hashable, Sendabl
             return nil
         }
         switch normalized {
-        case LioLiveActivityDeepLink.driverCard:
+        case LioLiveActivityDeepLink.driverCard, LioLiveActivityDeepLink.pickupArrival:
             self = .driverCard
-        case LioLiveActivityDeepLink.nextStop:
+        case LioLiveActivityDeepLink.nextStop, LioLiveActivityDeepLink.attractionEntry:
             self = .nextStop
         case LioLiveActivityDeepLink.transitCountdown:
             self = .transit
@@ -62,6 +62,8 @@ public nonisolated enum LioLiveActivityDestination: Equatable, Hashable, Sendabl
 public final class LioLiveActivityRoute {
     public static let shared = LioLiveActivityRoute()
     public private(set) var pending: LioLiveActivityDestination?
+    /// Preserves the exact normalized allowlisted URL (e.g., distinguishing `attraction-entry` or `pickup-arrival`).
+    public private(set) var pendingURL: URL?
 
     public init() {}
 
@@ -69,20 +71,67 @@ public final class LioLiveActivityRoute {
     /// Query items, fragments, userinfo, ports, and non-allowlisted paths are rejected without reading them.
     @discardableResult
     public func open(_ url: URL) -> Bool {
-        guard let destination = LioLiveActivityDestination(url: url) else {
+        guard let normalized = LioLiveActivityDeepLink.validated(url),
+              let destination = LioLiveActivityDestination(url: normalized) else {
             return false
         }
         pending = destination
+        pendingURL = normalized
         return true
     }
 
     public func take() -> LioLiveActivityDestination? {
-        defer { pending = nil }
+        defer {
+            pending = nil
+            pendingURL = nil
+        }
         return pending
     }
 
     public func clear() {
         pending = nil
+        pendingURL = nil
+    }
+}
+
+/// Bridges zero-PII AppIntent quick actions (`LioQuickActionKind`) into in-app tool routes
+/// and clears App Group intent/widget caches on sign-out or account deletion.
+@MainActor
+enum LioAppIntentRouteBridge {
+    static func toolRoute(for action: LioQuickActionKind) -> LioRoute? {
+        switch action {
+        case .scanMenu:
+            LioRoute(tool: .menuOrder)
+        case .faceToFace:
+            LioRoute(tool: .faceToFace)
+        case .returnHotelDriverCard:
+            LioRoute(tool: .returnHotel)
+        }
+    }
+
+    /// Consumes a pending quick action recorded by Action Button / ControlWidget / Widget / Siri
+    /// and dispatches it to the appropriate in-app route without exposing PII.
+    @discardableResult
+    static func consumePendingAction(
+        store: LioLiveActivityInteractiveStore = .shared,
+        router: LioRouter,
+        liveActivityRoute: LioLiveActivityRoute = .shared
+    ) -> LioQuickActionKind? {
+        guard let pending = store.consumePendingQuickAction() else { return nil }
+        switch pending.action {
+        case .scanMenu, .faceToFace:
+            if let route = toolRoute(for: pending.action) {
+                _ = router.open(route)
+            }
+        case .returnHotelDriverCard:
+            _ = liveActivityRoute.open(LioLiveActivityDeepLink.driverCard)
+        }
+        return pending.action
+    }
+
+    /// Purges App Group quick-action & Live Activity state on sign-out or account deletion.
+    static func clearSharedSurfaces(store: LioLiveActivityInteractiveStore = .shared) {
+        store.clearAll()
     }
 }
 
@@ -225,6 +274,76 @@ enum LioLiveActivitySnapshotBuilder {
         }
 
         return nil
+    }
+
+    /// Builds a zero-PII official venue timed-entry Live Activity snapshot (`attractionEntry`).
+    /// Strictly strips any passport numbers, guest names, confirmation/order codes, phones, or medical PII.
+    static func buildAttractionEntry(
+        venueNameZH: String,
+        venueNameEN: String,
+        gateHint: String? = nil,
+        minutesUntilEntry: Int?,
+        entryTimeLabel: String? = nil,
+        stayCountdown: LioVisaStayCountdownState? = nil,
+        language: LioLanguage,
+        now: Date = .now
+    ) -> LioJourneyLiveActivitySnapshot {
+        let zh = venueNameZH.trimmingCharacters(in: .whitespacesAndNewlines)
+        let en = venueNameEN.trimmingCharacters(in: .whitespacesAndNewlines)
+        let primary = language == .chinese ? (zh.isEmpty ? en : zh) : (en.isEmpty ? zh : en)
+        let fallbackSub = language == .chinese ? (en.isEmpty ? nil : en) : (zh.isEmpty ? nil : zh)
+        let subtitle = gateHint?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
+            ? gateHint
+            : fallbackSub
+        return LioJourneyLiveActivitySnapshot.redacted(
+            kind: .attractionEntry,
+            primaryTitle: primary,
+            secondarySubtitle: subtitle,
+            progress: nextStopProgress(minutesAway: minutesUntilEntry),
+            countdownLabel: shortStopCountdown(minutesAway: minutesUntilEntry, time: entryTimeLabel),
+            rawRemainingStayDays: stayCountdown?.remainingDays ?? 0,
+            language: language,
+            deepLinkURL: LioLiveActivityDeepLink.attractionEntry,
+            updatedAt: now
+        )
+    }
+
+    /// Builds a zero-PII airport / station pickup waiting Live Activity snapshot (`pickupArrival`).
+    /// Strictly strips driver phone numbers, passenger full names, confirmation codes, rooms, and order IDs.
+    static func buildPickupArrival(
+        hubNameZH: String,
+        hubNameEN: String,
+        meetingPointHint: String? = nil,
+        flightOrTrainCode: String? = nil,
+        freeWaitRemainingMinutes: Int?,
+        stayCountdown: LioVisaStayCountdownState? = nil,
+        language: LioLanguage,
+        now: Date = .now
+    ) -> LioJourneyLiveActivitySnapshot {
+        let zh = hubNameZH.trimmingCharacters(in: .whitespacesAndNewlines)
+        let en = hubNameEN.trimmingCharacters(in: .whitespacesAndNewlines)
+        let primary = language == .chinese ? (zh.isEmpty ? en : zh) : (en.isEmpty ? zh : en)
+        let fallbackSub = language == .chinese ? (en.isEmpty ? nil : en) : (zh.isEmpty ? nil : zh)
+        let subtitle = meetingPointHint?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false
+            ? meetingPointHint
+            : fallbackSub
+        let progress: Double = {
+            guard let remaining = freeWaitRemainingMinutes else { return 0.35 }
+            let clamped = min(max(Double(remaining), 0), 90)
+            return 1 - (clamped / 90)
+        }()
+        return LioJourneyLiveActivitySnapshot.redacted(
+            kind: .pickupArrival,
+            primaryTitle: primary,
+            secondarySubtitle: subtitle,
+            transitCode: flightOrTrainCode,
+            progress: progress,
+            countdownLabel: shortStopCountdown(minutesAway: freeWaitRemainingMinutes, time: nil),
+            rawRemainingStayDays: stayCountdown?.remainingDays ?? 0,
+            language: language,
+            deepLinkURL: LioLiveActivityDeepLink.pickupArrival,
+            updatedAt: now
+        )
     }
 
     private static func cleanedCity(_ cityName: String?) -> String? {
