@@ -562,5 +562,348 @@ class M52505LocalV4EndToEndRegressionTests(unittest.TestCase):
             self.assertIn('legacy_planning_entry_count = 0', md_text)
 
 
+class M52505R1HardeningRegressionTests(unittest.TestCase):
+    """Negative & positive regression coverage for all R1 P1-1..P1-5 and P2-1..P2-3 findings."""
+
+    @staticmethod
+    def _hk_wrap(role: str, line: str) -> str:
+        return json.dumps({
+            'version': 'G2C-HK-lio-log.1',
+            'at': '2026-12-28T07:00:00.000Z',
+            'role': role,
+            'line': line,
+        })
+
+    def test_p1_1_orphan_lio_timing_accepted_never_silently_dropped(self) -> None:
+        # 15 accepted messages, only 10 completed fast worker runs (5 dropped/crashed/stuck waiting) -> FAIL!
+        lines: list[str] = []
+        base_ms = 1_700_000_000_000
+        for i in range(1, 16):
+            mk = f'{i:016x}'
+            acc = base_ms + i * 5_000
+            lines.append(self._hk_wrap('api', f'LIO_TIMING_ACCEPTED message_key={mk} accepted_ms={acc}'))
+            if i <= 10:
+                lines.append(self._hk_wrap(
+                    'worker',
+                    f'LIO_TIMING message_key={mk} run_id=run{i:02d} picked_up_ms={acc + 100} '
+                    f'started_ms=10 first_progress_ms=200 first_text_ms=1200 terminal_ms=1400 '
+                    f'terminal=completed status=completed',
+                ))
+
+        parsed = bench.parse_jsonl_lines_detailed(lines)
+        rep = bench.evaluate_planning_samples(
+            parsed.samples,
+            duplicate_lines_deduped=parsed.duplicate_lines_deduped,
+        )
+        self.assertEqual(rep['counts']['total_planning_samples'], 15)
+        self.assertEqual(rep['counts']['valid'], 10)
+        self.assertEqual(rep['counts']['missing_metric'], 5)
+        self.assertTrue(rep['first_text_complete_denominator']['p95_unbounded'])
+        self.assertEqual(rep['verdict'], 'FAIL')
+        orphan_reasons = [d['bucket_reason'] for d in rep['non_valid_details']]
+        self.assertEqual(orphan_reasons, ['UNMATCHED_ACCEPTED_NO_WORKER_RUN'] * 5)
+
+    def test_p1_2_duplicate_idempotent_dedup_and_conflicting_duplicate_fail_closed(self) -> None:
+        # 1. Single fast sample repeated 10 times via sample_id OR request_id -> total=1 -> INSUFFICIENT_SAMPLES (exit 2)
+        one_rec = {
+            'request_id': 'req-dup-001',
+            'intent_category': 'planning',
+            'track': 'tier1_curated',
+            'clock_origin': 'accepted_at',
+            'queue_ms': 25.0,
+            'first_progress_ms': 80.0,
+            't_useful_ms': 900.0,
+            'complete_ms': 950.0,
+            'status': 'completed',
+            'verified': True,
+        }
+        dup_lines = [json.dumps(one_rec)] * 10
+        with tempfile.TemporaryDirectory() as tmp:
+            in_path = Path(tmp) / 'dup10.jsonl'
+            json_out = Path(tmp) / 'dup10.json'
+            in_path.write_text('\n'.join(dup_lines) + '\n', encoding='utf-8')
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = bench.main([
+                    '--mode', 'evaluate-jsonl',
+                    '--input', str(in_path),
+                    '--json-out', str(json_out),
+                ])
+            self.assertEqual(rc, 2)
+            out = json.loads(json_out.read_text(encoding='utf-8'))
+            self.assertEqual(out['verdict'], 'INSUFFICIENT_SAMPLES')
+            self.assertEqual(out['counts']['total_planning_samples'], 1)
+            self.assertEqual(out['counts']['valid'], 1)
+            self.assertEqual(out['counts']['duplicate_lines_deduped'], 9)
+
+        # 2. Identical HK (message_key, run_id) duplicated 10 times -> total=1 -> INSUFFICIENT_SAMPLES
+        hk_dup = [
+            self._hk_wrap('api', 'LIO_TIMING_ACCEPTED message_key=1111111111111111 accepted_ms=1700000000000'),
+        ] + [
+            self._hk_wrap(
+                'worker',
+                'LIO_TIMING message_key=1111111111111111 run_id=rdup1 picked_up_ms=1700000000100 '
+                'started_ms=10 first_progress_ms=100 first_text_ms=800 terminal_ms=900 '
+                'terminal=completed status=completed',
+            )
+        ] * 10
+        p_hk_dup = bench.parse_jsonl_lines_detailed(hk_dup)
+        self.assertEqual(len(p_hk_dup.samples), 1)
+        self.assertEqual(p_hk_dup.duplicate_lines_deduped, 9)
+        r_hk_dup = bench.evaluate_planning_samples(
+            p_hk_dup.samples,
+            duplicate_lines_deduped=p_hk_dup.duplicate_lines_deduped,
+        )
+        self.assertEqual(r_hk_dup['verdict'], 'INSUFFICIENT_SAMPLES')
+
+        # 3. Conflicting duplicate sample_id/request_id AND conflicting HK (message_key, run_id) -> missing_metric -> FAIL!
+        records = [json.dumps(_valid_sample(f'ok_{i:02d}', 1500.0)) for i in range(1, 10)]
+        records.append(json.dumps({**_valid_sample('conflict_10', 1200.0), 'request_id': 'req-c10'}))
+        records.append(json.dumps({**_valid_sample('conflict_10', 9800.0), 'request_id': 'req-c10'}))
+        p_conf = bench.parse_jsonl_lines_detailed(records)
+        r_conf = bench.evaluate_planning_samples(p_conf.samples, duplicate_lines_deduped=p_conf.duplicate_lines_deduped)
+        self.assertEqual(r_conf['counts']['total_planning_samples'], 10)
+        self.assertEqual(r_conf['counts']['valid'], 9)
+        self.assertEqual(r_conf['counts']['missing_metric'], 1)
+        self.assertEqual(r_conf['counts']['duplicate_lines_deduped'], 1)
+        self.assertEqual(r_conf['non_valid_details'][0]['bucket_reason'], 'CONFLICTING_DUPLICATE_SAMPLE')
+        self.assertEqual(r_conf['verdict'], 'FAIL')
+
+        # Conflicting HK (message_key, run_id) with different first_text_ms -> CONFLICTING_DUPLICATE_SAMPLE
+        hk_conf = [
+            self._hk_wrap('api', 'LIO_TIMING_ACCEPTED message_key=2222222222222222 accepted_ms=1700000000000'),
+            self._hk_wrap(
+                'worker',
+                'LIO_TIMING message_key=2222222222222222 run_id=rconf1 picked_up_ms=1700000000100 '
+                'started_ms=10 first_progress_ms=100 first_text_ms=800 terminal_ms=900 '
+                'terminal=completed status=completed',
+            ),
+            self._hk_wrap(
+                'worker',
+                'LIO_TIMING message_key=2222222222222222 run_id=rconf1 picked_up_ms=1700000000100 '
+                'started_ms=10 first_progress_ms=100 first_text_ms=5800 terminal_ms=5900 '
+                'terminal=completed status=completed',
+            ),
+        ]
+        p_hk_conf = bench.parse_jsonl_lines_detailed(hk_conf)
+        self.assertEqual(len(p_hk_conf.samples), 1)
+        self.assertEqual(p_hk_conf.samples[0].bucket, 'missing_metric')
+        self.assertEqual(p_hk_conf.samples[0].bucket_reason, 'CONFLICTING_DUPLICATE_SAMPLE')
+
+    def test_p1_3_out_of_order_accepted_takes_earliest_min_and_stable_chronological_sort(self) -> None:
+        # 1. Out-of-order duplicate LIO_TIMING_ACCEPTED: later timestamp appears first, true earlier timestamp appears later!
+        #    True queue + first_text = (1700000015000 - 1700000000000) + 1000 = 16,000 ms > 15,000 ms -> FAIL!
+        lines: list[str] = []
+        base = 1_700_000_000_000
+        for i in range(1, 10):
+            mk = f'{i:016x}'
+            acc = base + i * 30_000
+            lines.append(self._hk_wrap('api', f'LIO_TIMING_ACCEPTED message_key={mk} accepted_ms={acc}'))
+            lines.append(self._hk_wrap(
+                'worker',
+                f'LIO_TIMING message_key={mk} run_id=r{i:02d} picked_up_ms={acc + 100} '
+                f'started_ms=10 first_progress_ms=100 first_text_ms=1500 terminal_ms=1600 '
+                f'terminal=completed status=completed',
+            ))
+
+        # 10th sample has out-of-order LIO_TIMING_ACCEPTED: retry (base + 14000) logged BEFORE original (base + 0)
+        mk10 = f'{10:016x}'
+        lines.append(self._hk_wrap('api', f'LIO_TIMING_ACCEPTED message_key={mk10} accepted_ms={base + 14_000}'))
+        lines.append(self._hk_wrap('api', f'LIO_TIMING_ACCEPTED message_key={mk10} accepted_ms={base}'))
+        lines.append(self._hk_wrap(
+            'worker',
+            f'LIO_TIMING message_key={mk10} run_id=r10 picked_up_ms={base + 15_000} '
+            f'started_ms=10 first_progress_ms=200 first_text_ms=1000 terminal_ms=1200 '
+            f'terminal=completed status=completed',
+        ))
+
+        parsed = bench.parse_jsonl_lines_detailed(lines)
+        rep = bench.evaluate_planning_samples(parsed.samples)
+        self.assertEqual(rep['counts']['total_planning_samples'], 10)
+        self.assertEqual(rep['counts']['valid'], 10)
+        self.assertEqual(rep['counts']['valid_over_15s'], 1)
+        self.assertEqual(rep['first_text_complete_denominator']['p95_ms'], 16_000.0)
+        self.assertEqual(rep['delta_vs_15s_ms'], 1_000.0)
+        self.assertEqual(rep['verdict'], 'FAIL')
+        # Also verify chronological sort put mk10 (accepted_ms=base) first before mk1 (base+30000)
+        self.assertEqual(parsed.samples[0].sample_id, f'lio_timing:{mk10}:r10')
+
+        # 2. Out-of-order failed run placed at end of file chronologically sits in middle -> breaks max_consecutive_valid!
+        chrono_lines: list[str] = []
+        for i in range(1, 22):
+            if i == 11:
+                continue  # append failed run #11 at the END of the file!
+            mk = f'{100 + i:016x}'
+            acc = base + i * 1_000
+            chrono_lines.append(self._hk_wrap('api', f'LIO_TIMING_ACCEPTED message_key={mk} accepted_ms={acc}'))
+            chrono_lines.append(self._hk_wrap(
+                'worker',
+                f'LIO_TIMING message_key={mk} run_id=c{i:02d} picked_up_ms={acc + 50} '
+                f'started_ms=5 first_progress_ms=50 first_text_ms=500 terminal_ms=600 '
+                f'terminal=completed status=completed',
+            ))
+        # Chronologically #11 (between #10 and #12), appended last in file
+        mk11 = f'{111:016x}'
+        acc11 = base + 11 * 1_000
+        chrono_lines.append(self._hk_wrap('api', f'LIO_TIMING_ACCEPTED message_key={mk11} accepted_ms={acc11}'))
+        chrono_lines.append(self._hk_wrap(
+            'worker',
+            f'LIO_TIMING message_key={mk11} run_id=c11 picked_up_ms={acc11 + 50} '
+            f'started_ms=5 first_progress_ms=50 first_text_ms=- terminal_ms=600 '
+            f'terminal=failed status=failed',
+        ))
+        p_ch = bench.parse_jsonl_lines_detailed(chrono_lines)
+        r_ch = bench.evaluate_planning_samples(p_ch.samples)
+        # Sorted: 10 valid (#1..#10), 1 failed (#11), 10 valid (#12..#21) -> max_consecutive_valid == 10 (NOT 20!)
+        self.assertEqual(r_ch['counts']['max_consecutive_valid'], 10)
+        self.assertEqual(r_ch['counts']['failed'], 1)
+
+    def test_p1_4_malformed_lio_timing_lines_inside_hk_wrapper_go_to_missing_metric_not_ignored(self) -> None:
+        lines = [
+            self._hk_wrap('api', 'LIO_SWITCH_APPLIED key=CJ_LIO_SKIP_INTAKE value=1'),  # genuinely ignored non-timing
+            self._hk_wrap('api', 'LIO_TIMING_ACCEPTED message_key=aaaaaaaaaaaaaaaa accepted_ms=-50'),  # negative!
+            self._hk_wrap('api', 'LIO_TIMING_ACCEPTED message_key=truncated'),  # truncated!
+            self._hk_wrap(
+                'worker',
+                'LIO_TIMING message_key=bbbbbbbbbbbbbbbb run_id=r1 picked_up_ms=1700000000100 '
+                'started_ms=5 first_progress_ms=-10 first_text_ms=500 terminal_ms=600 '
+                'terminal=completed status=completed',
+            ),  # negative first_progress offset!
+            self._hk_wrap('worker', 'LIO_TIMING message_key=cccccccccccccccc run_id=r2 picked_up_ms=1700000000100'),  # truncated!
+        ]
+        parsed = bench.parse_jsonl_lines_detailed(lines)
+        self.assertEqual(parsed.ignored_non_timing, 1)
+        self.assertEqual(len(parsed.samples), 4)
+        for s in parsed.samples:
+            self.assertEqual(s.bucket, 'missing_metric', msg=s)
+            self.assertEqual(s.bucket_reason, 'MALFORMED_LIO_TIMING_LINE')
+
+    def test_p1_5_and_p2_2_anti_pollution_clock_origin_monotonic_and_status_guards(self) -> None:
+        # 1. Anti-pollution: blank preview, lio_progress.1:/lio_tool: prefix in preview or kind -> missing_metric
+        polluted = [
+            {**_valid_sample('p_empty_prev', 1000.0), 'first_text_preview': '   '},
+            {**_valid_sample('p_prog_pref', 1000.0), 'first_text_preview': 'lio_progress.1:{"stage":"verify"}'},
+            {**_valid_sample('p_tool_pref', 1000.0), 'first_text_preview': 'lio_tool:{"key":"weather"}'},
+            {**_valid_sample('p_kind_prog', 1000.0), 'first_text_event_kind': 'lio_progress.1:verify'},
+            {**_valid_sample('p_src_tool', 1000.0), 'first_text_source': 'lio_tool:place_search'},
+        ]
+        for rec in polluted:
+            s = bench.classify_l0_record(rec, default_id='x')
+            self.assertIsNotNone(s)
+            self.assertEqual(s.bucket, 'missing_metric', msg=f'{rec["sample_id"]} must be missing_metric: {s}')
+            self.assertIsNone(s.t_useful_ms)
+
+        # 2. Clock origin allowlist rejects started_at / client_mono; P2-2 picked_up_at symmetrically adds queue_ms!
+        for bad_origin in ('started_at', 'client_mono', 'first_progress_at', 'wall_unknown'):
+            s_bad = bench.classify_l0_record(
+                {**_valid_sample(f'bad_org_{bad_origin}', 1200.0), 'clock_origin': bad_origin},
+                default_id='x',
+            )
+            self.assertIsNotNone(s_bad)
+            self.assertEqual(s_bad.bucket, 'missing_metric', msg=s_bad)
+            self.assertIn('UNSUPPORTED_CLOCK_ORIGIN', s_bad.bucket_reason)
+
+        # P2-2: clock_origin='picked_up_at' + queue_ms=500 + fp=200 + ft=3000 + complete=3200 -> 700 / 3500 / 3700 VALID!
+        s_sym = bench.classify_l0_record(
+            {
+                'sample_id': 'pickup_sym_ok',
+                'clock_origin': 'picked_up_at',
+                'queue_ms': 500.0,
+                'first_progress_ms': 200.0,
+                'first_text_ms': 3000.0,
+                'complete_ms': 3200.0,
+                'status': 'completed',
+            },
+            default_id='x',
+        )
+        self.assertIsNotNone(s_sym)
+        self.assertEqual(s_sym.bucket, 'valid', msg=s_sym)
+        self.assertEqual(s_sym.queue_ms, 500.0)
+        self.assertEqual(s_sym.first_progress_ms, 700.0)
+        self.assertEqual(s_sym.t_useful_ms, 3500.0)
+        self.assertEqual(s_sym.complete_ms, 3700.0)
+
+        # 3. Direct L0 monotonic order violations: negative first_progress_ms, first_progress_ms < queue_ms
+        for bad_mono in (
+            {**_valid_sample('neg_fp', 1000.0), 'first_progress_ms': -10.0},
+            {**_valid_sample('fp_lt_q', 1000.0), 'queue_ms': 300.0, 'first_progress_ms': 150.0},
+            {**_valid_sample('comp_lt_fp', 1000.0), 'first_progress_ms': 1200.0, 'complete_ms': 1100.0},
+        ):
+            s_m = bench.classify_l0_record(bad_mono, default_id='x')
+            self.assertIsNotNone(s_m)
+            self.assertEqual(s_m.bucket, 'missing_metric', msg=s_m)
+            self.assertIsNone(s_m.t_useful_ms)
+
+        # 4. HK LIO_TIMING monotonic offsets: started_ms <= first_progress_ms <= first_text_ms <= terminal_ms
+        hk_bad_mono_cases = [
+            'started_ms=300 first_progress_ms=100 first_text_ms=800 terminal_ms=900',
+            'started_ms=10 first_progress_ms=1200 first_text_ms=800 terminal_ms=1500',
+            'started_ms=10 first_progress_ms=200 first_text_ms=1500 terminal_ms=1200',
+        ]
+        for idx, fields in enumerate(hk_bad_mono_cases, start=1):
+            mk = f'{500 + idx:016x}'
+            hk_lines = [
+                self._hk_wrap('api', f'LIO_TIMING_ACCEPTED message_key={mk} accepted_ms=1700000000000'),
+                self._hk_wrap(
+                    'worker',
+                    f'LIO_TIMING message_key={mk} run_id=rmono{idx} picked_up_ms=1700000000100 '
+                    f'{fields} terminal=completed status=completed',
+                ),
+            ]
+            p_m = bench.parse_jsonl_lines_detailed(hk_lines)
+            self.assertEqual(len(p_m.samples), 1)
+            self.assertEqual(p_m.samples[0].bucket, 'missing_metric', msg=p_m.samples[0])
+            self.assertIn('HK_MONOTONIC_ORDER_VIOLATION', p_m.samples[0].bucket_reason)
+
+        # 5. status='exception' -> failed; terminal='unknown' with status='completed' -> missing_metric (NOT valid!)
+        s_exc = bench.classify_l0_record(
+            {**_valid_sample('exc_case', 900.0), 'status': 'exception', 'verified': None},
+            default_id='x',
+        )
+        self.assertIsNotNone(s_exc)
+        self.assertEqual(s_exc.bucket, 'failed')
+        self.assertIsNone(s_exc.t_useful_ms)
+
+        s_term_unk = bench.classify_l0_record(
+            {**_valid_sample('term_unk', 900.0), 'status': 'completed', 'terminal': 'unknown'},
+            default_id='x',
+        )
+        self.assertIsNotNone(s_term_unk)
+        self.assertEqual(s_term_unk.bucket, 'missing_metric')
+        self.assertEqual(s_term_unk.bucket_reason, 'UNRECOGNIZED_TERMINAL:unknown')
+        self.assertIsNone(s_term_unk.t_useful_ms)
+
+    def test_p2_1_render_local_v4_markdown_formats_fault_row_dynamically(self) -> None:
+        bundle = bench.run_local_v4_benchmark(candidate_version='Build 109-p2-1')
+        # Mutate a shallow copy of fault_eval to finite p95=4321.0 & verdict='PASS' to prove zero hardcoded '+inf'!
+        mutated = json.loads(json.dumps(bundle))
+        fe = mutated['fault_injection_audit']['evaluation']
+        fe['verdict'] = 'PASS'
+        fe['delta_vs_15s_ms'] = -10_679.0
+        fe['first_text_complete_denominator']['p95_ms'] = 4321.0
+        fe['first_text_complete_denominator']['p95_unbounded'] = False
+        fe['first_text_complete_denominator']['p99_ms'] = 4999.0
+        fe['first_text_complete_denominator']['p99_unbounded'] = False
+        md = bench.render_local_v4_markdown(mutated)
+        self.assertIn('4,321.00 ms', md)
+        self.assertIn('4,999.00 ms', md)
+        self.assertIn('-10,679.00 ms', md)
+        self.assertNotIn('**+inf (UNBOUNDED)**', md)
+
+    def test_p2_3_mark_picked_up_samples_clock_inside_lock_concurrently(self) -> None:
+        from concurrent.futures import ThreadPoolExecutor
+
+        clock = _ManualMonoClockNs(10_000_000_000)
+        tracker = TurnTelemetryTracker(turn_id='t-conc-pickup', mono_ns_clock=clock)
+        clock.advance_ms(33.0)
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results = list(pool.map(lambda _: tracker.mark_picked_up(), range(16)))
+        self.assertTrue(all(abs(v - 33.0) < 1e-6 for v in results))
+        rec = tracker.finalize(outcome='verified')
+        self.assertAlmostEqual(rec.queue_ms or 0.0, 33.0, places=3)
+        self.assertEqual(rec.segments['queue'].count, 1)
+
+
 if __name__ == '__main__':
     unittest.main()

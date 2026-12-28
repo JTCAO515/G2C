@@ -368,14 +368,15 @@ class TurnTelemetryTracker:
 
         Idempotent: the first pickup wins. Syncs the `'queue'` segment if not already recorded.
         """
-        picked_ns = self.now_ns() if at_mono_ns is None else _validate_int_ns(at_mono_ns, 'at_mono_ns')
-        delta = monotonic_delta_ms(
-            self._accept_ns,
-            picked_ns,
-            start_domain='server_mono',
-            end_domain='server_mono',
-        )
+        explicit_ns = None if at_mono_ns is None else _validate_int_ns(at_mono_ns, 'at_mono_ns')
         with self._lock:
+            picked_ns = self.now_ns() if explicit_ns is None else explicit_ns
+            delta = monotonic_delta_ms(
+                self._accept_ns,
+                picked_ns,
+                start_domain='server_mono',
+                end_domain='server_mono',
+            )
             if self._picked_up_mono_ns is None:
                 self._picked_up_mono_ns = picked_ns
                 self._queue_ms = delta

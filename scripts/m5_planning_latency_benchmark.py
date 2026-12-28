@@ -154,16 +154,17 @@ HISTORICAL_BASELINE_2026_12_08: dict[str, Any] = {
     },
 }
 
-# Patterns matching HK `/lio-log` and `cj_agent.run_timing` lines
+# Patterns matching HK `/lio-log` and `cj_agent.run_timing` lines (strict token boundaries)
 _LIO_ACCEPTED_RE = re.compile(
-    r'LIO_TIMING_ACCEPTED\s+message_key=(?P<key>[0-9a-f]{12,64})\s+accepted_ms=(?P<accepted>\d+)'
+    r'LIO_TIMING_ACCEPTED\s+message_key=(?P<key>[0-9a-f]{12,64})\s+accepted_ms=(?P<accepted>\d+)(?=\s|$)'
 )
 _LIO_RUN_RE = re.compile(
     r'LIO_TIMING\s+message_key=(?P<key>[0-9a-f]{12,64})\s+run_id=(?P<run>\S+)\s+'
     r'picked_up_ms=(?P<picked>\d+)\s+started_ms=(?P<started>\d+|-)\s+'
     r'first_progress_ms=(?P<first_progress>\d+|-)\s+first_text_ms=(?P<first_text>\d+|-)\s+'
-    r'terminal_ms=(?P<terminal>\d+|-)\s+terminal=(?P<terminal_kind>\S+)\s+status=(?P<status>\S+)'
+    r'terminal_ms=(?P<terminal>\d+|-)\s+terminal=(?P<terminal_kind>\S+)\s+status=(?P<status>\S+)(?=\s|$)'
 )
+_RAW_LIO_TIMING_MARKER_RE = re.compile(r'(?:^|\s)LIO_TIMING(?:_ACCEPTED)?(?=\s|$)')
 
 _NON_PLANNING_INTENTS: frozenset[str] = frozenset({
     'consult', 'idle', 'help', 'clarify', 'smalltalk', 'qa', 'info', 'identity', 'capability',
@@ -172,12 +173,19 @@ _TIMEOUT_TOKENS: frozenset[str] = frozenset({
     'timeout', 'timed_out', 'deadline_exceeded', 'tool_timeout', 'upstream_timeout', 'gateway_timeout',
 })
 _FAILED_STATUS_TOKENS: frozenset[str] = frozenset({
-    'failed', 'error', 'stopped', 'verification_failed', 'fail_closed', 'cancelled', 'canceled',
+    'failed', 'error', 'exception', 'stopped', 'verification_failed', 'fail_closed', 'cancelled', 'canceled',
     'context_invalid', 'budget_denied', 'dispatch_blocked', 'supplier_error', 'aborted',
 })
 _OK_STATUS_TOKENS: frozenset[str] = frozenset({
     'completed', 'verified', 'ok', 'success', 'succeeded', 'done', 'end',
 })
+_ACCEPTED_CLOCK_ORIGINS: frozenset[str] = frozenset({
+    'accepted_at', 'accepted', 'accepted_ms', 'accept_mono_ns',
+})
+_PICKED_UP_CLOCK_ORIGINS: frozenset[str] = frozenset({
+    'picked_up_at', 'picked_up', 'picked_up_ms',
+})
+_NON_USEFUL_EFFECT_PREFIXES: tuple[str, ...] = ('lio_progress.1:', 'lio_tool:')
 
 
 # ---------------------------------------------------------------------------
@@ -355,11 +363,20 @@ def classify_l0_record(
 
     sample_id = str(
         obj.get('sample_id')
+        or obj.get('request_id')
         or obj.get('turn_id')
         or obj.get('run_id')
         or obj.get('message_key')
         or default_id
     )
+    explicit_request_id = str(obj['request_id']).strip() if obj.get('request_id') else None
+    has_explicit_id = any(
+        bool(obj.get(k)) for k in ('sample_id', 'request_id', 'turn_id', 'run_id', 'message_key')
+    )
+    identity_meta: dict[str, Any] = {'has_explicit_id': has_explicit_id}
+    if explicit_request_id:
+        identity_meta['request_id'] = explicit_request_id
+
     intent = str(obj.get('intent') or obj.get('intent_category') or 'planning').strip().casefold()
     track = str(obj.get('track') or 'unknown').strip().casefold()
     locale = str(obj.get('locale') or 'unknown').strip().casefold()
@@ -372,7 +389,7 @@ def classify_l0_record(
     timed_out_flag = obj.get('timed_out')
     verified_block_count = int(obj['verified_block_count']) if isinstance(obj.get('verified_block_count'), int) else 0
 
-    # Check explicit missing accepted_at anchor or pickup-only origin without queue_ms
+    # Check explicit missing accepted_at anchor or unsupported clock_origin
     accepted_keys = ('accepted_at', 'accepted_ms', 'accept_mono_ns', 'accepted_mono_ns')
     has_any_accepted_key = any(k in obj for k in accepted_keys)
     accepted_missing = has_any_accepted_key and all(
@@ -380,6 +397,18 @@ def classify_l0_record(
     )
     if obj.get('accepted_at_missing') is True:
         accepted_missing = True
+
+    raw_clock_origin = obj.get('clock_origin')
+    clock_origin = (
+        str(raw_clock_origin).strip().casefold()
+        if raw_clock_origin is not None and str(raw_clock_origin).strip()
+        else 'accepted_at'
+    )
+    clock_origin_unsupported = (
+        clock_origin not in _ACCEPTED_CLOCK_ORIGINS
+        and clock_origin not in _PICKED_UP_CLOCK_ORIGINS
+    )
+    is_pickup_origin = clock_origin in _PICKED_UP_CLOCK_ORIGINS
 
     # Resolve queue_ms (accepted_at -> picked_up_at)
     queue_ms = _as_finite_float(obj.get('queue_ms'))
@@ -393,24 +422,34 @@ def classify_l0_record(
         pk_t = obj.get('picked_up_at', obj.get('picked_up_ms'))
         queue_ms = _delta_from_pair(acc_t, pk_t, ns=False)
 
+    negative_relative_reason: str | None = None
+
     # Resolve first_progress_ms (NEVER promoted to first_text / t_useful_ms!)
+    fp_from_direct_duration = False
     first_progress_ms = _as_finite_float(obj.get('t_first_progress_ms'))
     if first_progress_ms is None:
         first_progress_ms = _as_finite_float(obj.get('first_progress_ms'))
+    if first_progress_ms is not None:
+        fp_from_direct_duration = True
     if first_progress_ms is None and ('accepted_at' in obj or 'accepted_ms' in obj) and 'first_progress_at' in obj:
         first_progress_ms = _delta_from_pair(obj.get('accepted_at', obj.get('accepted_ms')), obj.get('first_progress_at'))
-    if first_progress_ms is None and 'first_progress_from_pickup_ms' in obj and queue_ms is not None and queue_ms >= 0:
+    if first_progress_ms is None and 'first_progress_from_pickup_ms' in obj:
         fp_pickup = _as_finite_float(obj.get('first_progress_from_pickup_ms'))
-        if fp_pickup is not None and fp_pickup >= 0:
-            first_progress_ms = queue_ms + fp_pickup
+        if fp_pickup is not None:
+            if fp_pickup < 0:
+                negative_relative_reason = f'NEGATIVE_FIRST_PROGRESS_FROM_PICKUP:{fp_pickup:.3f}'
+            elif queue_ms is not None and queue_ms >= 0:
+                first_progress_ms = queue_ms + fp_pickup
 
     # Resolve t_useful_ms / first_text_ms strictly from accepted_at (including queue_ms)
-    clock_origin = str(obj.get('clock_origin') or 'accepted_at').strip().casefold()
+    ft_from_direct_duration = False
     t_useful_ms = _as_finite_float(obj.get('t_useful_ms'))
     if t_useful_ms is None:
         t_useful_ms = _as_finite_float(obj.get('first_text_ms'))
     if t_useful_ms is None:
         t_useful_ms = _as_finite_float(obj.get('t_text_ms'))
+    if t_useful_ms is not None:
+        ft_from_direct_duration = True
     if t_useful_ms is None and ('accepted_at' in obj or 'accepted_ms' in obj) and 'first_text_at' in obj:
         t_useful_ms = _delta_from_pair(obj.get('accepted_at', obj.get('accepted_ms')), obj.get('first_text_at'))
     if t_useful_ms is None and ('accept_mono_ns' in obj or 'accepted_mono_ns' in obj) and 'first_text_mono_ns' in obj:
@@ -418,28 +457,53 @@ def classify_l0_record(
         t_useful_ms = _delta_from_pair(acc_ns, obj.get('first_text_mono_ns'), ns=True)
     if t_useful_ms is None and 'first_text_from_pickup_ms' in obj:
         ft_pickup = _as_finite_float(obj.get('first_text_from_pickup_ms'))
-        if ft_pickup is not None and queue_ms is not None and queue_ms >= 0:
-            t_useful_ms = queue_ms + ft_pickup
-    elif clock_origin.startswith('picked_up'):
-        # If caller explicitly noted metric was measured only from pickup, add queue_ms if present;
-        # otherwise cannot satisfy L0 accepted_at origin!
-        if t_useful_ms is not None and queue_ms is not None and queue_ms >= 0:
-            t_useful_ms = queue_ms + t_useful_ms
-        else:
-            accepted_missing = True
+        if ft_pickup is not None:
+            if ft_pickup < 0:
+                negative_relative_reason = negative_relative_reason or f'NEGATIVE_FIRST_TEXT_FROM_PICKUP:{ft_pickup:.3f}'
+            elif queue_ms is not None and queue_ms >= 0:
+                t_useful_ms = queue_ms + ft_pickup
+            else:
+                accepted_missing = True
 
     # Resolve complete_ms
+    comp_from_direct_duration = False
     complete_ms = _as_finite_float(obj.get('t_complete_ms'))
     if complete_ms is None:
         complete_ms = _as_finite_float(obj.get('complete_ms'))
     if complete_ms is None:
         complete_ms = _as_finite_float(obj.get('terminal_ms'))
+    if complete_ms is not None:
+        comp_from_direct_duration = True
     if complete_ms is None and ('accepted_at' in obj or 'accepted_ms' in obj) and 'completed_at' in obj:
         complete_ms = _delta_from_pair(obj.get('accepted_at', obj.get('accepted_ms')), obj.get('completed_at'))
-    if complete_ms is None and 'complete_from_pickup_ms' in obj and queue_ms is not None and queue_ms >= 0:
+    if complete_ms is None and 'complete_from_pickup_ms' in obj:
         c_pickup = _as_finite_float(obj.get('complete_from_pickup_ms'))
-        if c_pickup is not None and c_pickup >= 0:
-            complete_ms = queue_ms + c_pickup
+        if c_pickup is not None:
+            if c_pickup < 0:
+                negative_relative_reason = negative_relative_reason or f'NEGATIVE_COMPLETE_FROM_PICKUP:{c_pickup:.3f}'
+            elif queue_ms is not None and queue_ms >= 0:
+                complete_ms = queue_ms + c_pickup
+
+    # Symmetric queue_ms rebase when clock_origin is explicitly `picked_up*` (P2-2)
+    if is_pickup_origin:
+        if queue_ms is not None and queue_ms >= 0:
+            if fp_from_direct_duration and first_progress_ms is not None:
+                if first_progress_ms < 0:
+                    negative_relative_reason = negative_relative_reason or f'NEGATIVE_FIRST_PROGRESS_FROM_PICKUP:{first_progress_ms:.3f}'
+                else:
+                    first_progress_ms = queue_ms + first_progress_ms
+            if ft_from_direct_duration and t_useful_ms is not None:
+                if t_useful_ms < 0:
+                    negative_relative_reason = negative_relative_reason or f'NEGATIVE_FIRST_TEXT_FROM_PICKUP:{t_useful_ms:.3f}'
+                else:
+                    t_useful_ms = queue_ms + t_useful_ms
+            if comp_from_direct_duration and complete_ms is not None:
+                if complete_ms < 0:
+                    negative_relative_reason = negative_relative_reason or f'NEGATIVE_COMPLETE_FROM_PICKUP:{complete_ms:.3f}'
+                else:
+                    complete_ms = queue_ms + complete_ms
+        elif queue_ms is None:
+            accepted_missing = True
 
     # 1. Explicit timeout takes precedence over generic failure/missing
     if _looks_like_timeout(status, terminal, error_code, timed_out_flag):
@@ -459,6 +523,7 @@ def classify_l0_record(
             error_code=error_code or 'TIMEOUT',
             verified_block_count=0,
             source_format=source_format,
+            raw_meta=identity_meta,
         )
 
     # 2. Explicit failure / error / fail-closed stop
@@ -479,12 +544,14 @@ def classify_l0_record(
             error_code=error_code or 'FAILED',
             verified_block_count=0,
             source_format=source_format,
+            raw_meta=identity_meta,
         )
 
-    # 3. Validate anti-pollution & missing critical L0 metrics
+    # 3. Validate anti-pollution, clock_origin allowlist & strict L0 monotonic order
     ft_kind = str(obj.get('first_text_event_kind') or obj.get('first_text_source') or '').strip().casefold()
+    has_ft_preview_key = 'first_text_preview' in obj and obj.get('first_text_preview') is not None
     ft_preview = obj.get('first_text_preview')
-    if ft_kind and ft_kind in NON_USEFUL_EVENT_KINDS:
+    if ft_kind and (ft_kind in NON_USEFUL_EVENT_KINDS or ft_kind.startswith(_NON_USEFUL_EFFECT_PREFIXES)):
         return NormalizedLatencySample(
             sample_id=sample_id,
             bucket='missing_metric',
@@ -494,33 +561,77 @@ def classify_l0_record(
             locale=locale,
             region=region,
             queue_ms=queue_ms if (queue_ms is not None and queue_ms >= 0) else None,
-            first_progress_ms=first_progress_ms,
+            first_progress_ms=first_progress_ms if (first_progress_ms is not None and first_progress_ms >= 0) else None,
             t_useful_ms=None,
-            complete_ms=complete_ms,
+            complete_ms=complete_ms if (complete_ms is not None and complete_ms >= 0) else None,
             status=status or 'unknown',
             error_code='PROGRESS_MISCOUNTED_AS_FIRST_TEXT',
             verified_block_count=0,
             source_format=source_format,
+            raw_meta=identity_meta,
         )
-    if isinstance(ft_preview, str) and (
-        is_progress_placeholder_text(ft_preview) or bool(contains_hidden_thought_marker(ft_preview))
-    ):
+    if has_ft_preview_key:
+        if not isinstance(ft_preview, str) or not ft_preview.strip():
+            return NormalizedLatencySample(
+                sample_id=sample_id,
+                bucket='missing_metric',
+                bucket_reason='EMPTY_FIRST_TEXT_PREVIEW',
+                intent=intent,
+                track=track,
+                locale=locale,
+                region=region,
+                queue_ms=queue_ms if (queue_ms is not None and queue_ms >= 0) else None,
+                first_progress_ms=first_progress_ms if (first_progress_ms is not None and first_progress_ms >= 0) else None,
+                t_useful_ms=None,
+                complete_ms=complete_ms if (complete_ms is not None and complete_ms >= 0) else None,
+                status=status or 'unknown',
+                error_code='EMPTY_FIRST_TEXT_PREVIEW',
+                verified_block_count=0,
+                source_format=source_format,
+                raw_meta=identity_meta,
+            )
+        preview_cf = ft_preview.strip().casefold()
+        if (
+            preview_cf.startswith(_NON_USEFUL_EFFECT_PREFIXES)
+            or is_progress_placeholder_text(ft_preview)
+            or bool(contains_hidden_thought_marker(ft_preview))
+        ):
+            return NormalizedLatencySample(
+                sample_id=sample_id,
+                bucket='missing_metric',
+                bucket_reason='PLACEHOLDER_OR_PROGRESS_OR_HIDDEN_THOUGHT_AS_FIRST_TEXT',
+                intent=intent,
+                track=track,
+                locale=locale,
+                region=region,
+                queue_ms=queue_ms if (queue_ms is not None and queue_ms >= 0) else None,
+                first_progress_ms=first_progress_ms if (first_progress_ms is not None and first_progress_ms >= 0) else None,
+                t_useful_ms=None,
+                complete_ms=complete_ms if (complete_ms is not None and complete_ms >= 0) else None,
+                status=status or 'unknown',
+                error_code='PLACEHOLDER_NOT_USEFUL_TEXT',
+                verified_block_count=0,
+                source_format=source_format,
+                raw_meta=identity_meta,
+            )
+    if clock_origin_unsupported:
         return NormalizedLatencySample(
             sample_id=sample_id,
             bucket='missing_metric',
-            bucket_reason='PLACEHOLDER_OR_HIDDEN_THOUGHT_AS_FIRST_TEXT',
+            bucket_reason=f'UNSUPPORTED_CLOCK_ORIGIN:{clock_origin}',
             intent=intent,
             track=track,
             locale=locale,
             region=region,
-            queue_ms=queue_ms if (queue_ms is not None and queue_ms >= 0) else None,
-            first_progress_ms=first_progress_ms,
+            queue_ms=None,
+            first_progress_ms=None,
             t_useful_ms=None,
-            complete_ms=complete_ms,
+            complete_ms=None,
             status=status or 'unknown',
-            error_code='PLACEHOLDER_NOT_USEFUL_TEXT',
-            verified_block_count=0,
+            error_code='UNSUPPORTED_CLOCK_ORIGIN',
+            verified_block_count=verified_block_count,
             source_format=source_format,
+            raw_meta=identity_meta,
         )
     if accepted_missing:
         return NormalizedLatencySample(
@@ -532,13 +643,14 @@ def classify_l0_record(
             locale=locale,
             region=region,
             queue_ms=None,
-            first_progress_ms=first_progress_ms,
+            first_progress_ms=first_progress_ms if (first_progress_ms is not None and first_progress_ms >= 0) else None,
             t_useful_ms=None,
-            complete_ms=complete_ms,
+            complete_ms=complete_ms if (complete_ms is not None and complete_ms >= 0) else None,
             status=status or 'unknown',
             error_code='MISSING_ACCEPTED_AT',
             verified_block_count=verified_block_count,
             source_format=source_format,
+            raw_meta=identity_meta,
         )
     if queue_ms is not None and queue_ms < 0:
         return NormalizedLatencySample(
@@ -557,6 +669,64 @@ def classify_l0_record(
             error_code='NEGATIVE_QUEUE_CLOCK_SKEW',
             verified_block_count=verified_block_count,
             source_format=source_format,
+            raw_meta=identity_meta,
+        )
+    if negative_relative_reason is not None:
+        return NormalizedLatencySample(
+            sample_id=sample_id,
+            bucket='missing_metric',
+            bucket_reason=negative_relative_reason,
+            intent=intent,
+            track=track,
+            locale=locale,
+            region=region,
+            queue_ms=queue_ms,
+            first_progress_ms=None,
+            t_useful_ms=None,
+            complete_ms=None,
+            status=status or 'unknown',
+            error_code='MONOTONIC_ORDER_VIOLATION',
+            verified_block_count=verified_block_count,
+            source_format=source_format,
+            raw_meta=identity_meta,
+        )
+    if first_progress_ms is not None and first_progress_ms < 0:
+        return NormalizedLatencySample(
+            sample_id=sample_id,
+            bucket='missing_metric',
+            bucket_reason=f'NEGATIVE_FIRST_PROGRESS_MS:{first_progress_ms:.3f}',
+            intent=intent,
+            track=track,
+            locale=locale,
+            region=region,
+            queue_ms=queue_ms,
+            first_progress_ms=None,
+            t_useful_ms=None,
+            complete_ms=None,
+            status=status or 'unknown',
+            error_code='MONOTONIC_ORDER_VIOLATION',
+            verified_block_count=verified_block_count,
+            source_format=source_format,
+            raw_meta=identity_meta,
+        )
+    if queue_ms is not None and first_progress_ms is not None and first_progress_ms + 1e-6 < queue_ms:
+        return NormalizedLatencySample(
+            sample_id=sample_id,
+            bucket='missing_metric',
+            bucket_reason=f'FIRST_PROGRESS_BEFORE_PICKUP:{first_progress_ms:.3f}<{queue_ms:.3f}',
+            intent=intent,
+            track=track,
+            locale=locale,
+            region=region,
+            queue_ms=queue_ms,
+            first_progress_ms=None,
+            t_useful_ms=None,
+            complete_ms=None,
+            status=status or 'unknown',
+            error_code='MONOTONIC_ORDER_VIOLATION',
+            verified_block_count=verified_block_count,
+            source_format=source_format,
+            raw_meta=identity_meta,
         )
     if has_useful_flag is False or t_useful_ms is None or t_useful_ms < 0:
         return NormalizedLatencySample(
@@ -575,6 +745,7 @@ def classify_l0_record(
             error_code='MISSING_FIRST_TEXT_MS',
             verified_block_count=0,
             source_format=source_format,
+            raw_meta=identity_meta,
         )
     if queue_ms is not None and t_useful_ms + 1e-6 < queue_ms:
         return NormalizedLatencySample(
@@ -588,11 +759,31 @@ def classify_l0_record(
             queue_ms=queue_ms,
             first_progress_ms=first_progress_ms,
             t_useful_ms=None,
-            complete_ms=complete_ms,
+            complete_ms=complete_ms if (complete_ms is not None and complete_ms >= 0) else None,
             status=status or 'unknown',
             error_code='MONOTONIC_ORDER_VIOLATION',
             verified_block_count=verified_block_count,
             source_format=source_format,
+            raw_meta=identity_meta,
+        )
+    if complete_ms is not None and complete_ms < 0:
+        return NormalizedLatencySample(
+            sample_id=sample_id,
+            bucket='missing_metric',
+            bucket_reason=f'NEGATIVE_COMPLETE_MS:{complete_ms:.3f}',
+            intent=intent,
+            track=track,
+            locale=locale,
+            region=region,
+            queue_ms=queue_ms,
+            first_progress_ms=first_progress_ms,
+            t_useful_ms=None,
+            complete_ms=None,
+            status=status or 'unknown',
+            error_code='MONOTONIC_ORDER_VIOLATION',
+            verified_block_count=verified_block_count,
+            source_format=source_format,
+            raw_meta=identity_meta,
         )
     if complete_ms is not None and complete_ms + 1e-6 < t_useful_ms:
         return NormalizedLatencySample(
@@ -611,6 +802,26 @@ def classify_l0_record(
             error_code='MONOTONIC_ORDER_VIOLATION',
             verified_block_count=verified_block_count,
             source_format=source_format,
+            raw_meta=identity_meta,
+        )
+    if complete_ms is not None and first_progress_ms is not None and complete_ms + 1e-6 < first_progress_ms:
+        return NormalizedLatencySample(
+            sample_id=sample_id,
+            bucket='missing_metric',
+            bucket_reason=f'COMPLETE_BEFORE_FIRST_PROGRESS:{complete_ms:.3f}<{first_progress_ms:.3f}',
+            intent=intent,
+            track=track,
+            locale=locale,
+            region=region,
+            queue_ms=queue_ms,
+            first_progress_ms=first_progress_ms,
+            t_useful_ms=None,
+            complete_ms=None,
+            status=status or 'unknown',
+            error_code='MONOTONIC_ORDER_VIOLATION',
+            verified_block_count=verified_block_count,
+            source_format=source_format,
+            raw_meta=identity_meta,
         )
     if status and status not in _OK_STATUS_TOKENS:
         return NormalizedLatencySample(
@@ -629,6 +840,26 @@ def classify_l0_record(
             error_code='UNRECOGNIZED_STATUS',
             verified_block_count=verified_block_count,
             source_format=source_format,
+            raw_meta=identity_meta,
+        )
+    if terminal and terminal != '-' and terminal not in _OK_STATUS_TOKENS:
+        return NormalizedLatencySample(
+            sample_id=sample_id,
+            bucket='missing_metric',
+            bucket_reason=f'UNRECOGNIZED_TERMINAL:{terminal}',
+            intent=intent,
+            track=track,
+            locale=locale,
+            region=region,
+            queue_ms=queue_ms,
+            first_progress_ms=first_progress_ms,
+            t_useful_ms=None,
+            complete_ms=complete_ms,
+            status=status or terminal,
+            error_code='UNRECOGNIZED_TERMINAL',
+            verified_block_count=verified_block_count,
+            source_format=source_format,
+            raw_meta=identity_meta,
         )
 
     return NormalizedLatencySample(
@@ -640,24 +871,173 @@ def classify_l0_record(
         locale=locale,
         region=region,
         queue_ms=queue_ms,
-        first_progress_ms=first_progress_ms if (first_progress_ms is not None and first_progress_ms >= 0) else None,
+        first_progress_ms=first_progress_ms,
         t_useful_ms=t_useful_ms,
         complete_ms=complete_ms,
         status=status or 'completed',
         error_code=None,
         verified_block_count=max(1, verified_block_count),
         source_format=source_format,
+        raw_meta=identity_meta,
     )
 
 
-def parse_jsonl_lines(
-    lines: Iterable[str],
-) -> tuple[list[NormalizedLatencySample], int, int]:
+@dataclass(frozen=True)
+class ParsedJsonlBatch:
+    samples: list[NormalizedLatencySample]
+    excluded_non_planning: int
+    ignored_non_timing: int
+    duplicate_lines_deduped: int
+
+
+def _sample_equivalence_signature(sample: NormalizedLatencySample) -> tuple[Any, ...]:
+    """Canonical signature for idempotent deduplication vs conflicting duplicate detection."""
+    return (
+        sample.bucket,
+        sample.bucket_reason,
+        sample.intent,
+        sample.track,
+        sample.locale,
+        sample.region,
+        _round_or_none(sample.queue_ms),
+        _round_or_none(sample.first_progress_ms),
+        _round_or_none(sample.t_useful_ms),
+        _round_or_none(sample.complete_ms),
+        sample.status,
+        sample.error_code,
+        sample.verified_block_count,
+    )
+
+
+def _dedup_and_flag_conflicts(
+    raw_samples: Sequence[NormalizedLatencySample],
+) -> tuple[list[NormalizedLatencySample], int]:
+    """Idempotently deduplicate identical samples while failing closed on conflicting duplicates.
+
+    - Exact duplicates with the same explicit `sample_id` / `request_id` / `(message_key, run_id)`
+      collapse to 1 record (`duplicate_lines_deduped += 1`), preventing sample-count inflation.
+    - Conflicting duplicates with the same identity collapse into a single `missing_metric` sample
+      (`CONFLICTING_DUPLICATE_SAMPLE`) so tampered/divergent replays stay in the `+inf` tail.
+    """
+    deduped: list[NormalizedLatencySample] = []
+    signatures: list[tuple[Any, ...]] = []
+    index_by_key: dict[str, int] = {}
+    dedup_count = 0
+
+    for sample in raw_samples:
+        has_explicit = bool(sample.raw_meta.get('has_explicit_id', True))
+        req_id = sample.raw_meta.get('request_id')
+        keys: list[str] = []
+        if has_explicit:
+            keys.append(f'id:{sample.sample_id}')
+        if isinstance(req_id, str) and req_id:
+            keys.append(f'req:{req_id}')
+
+        matched_indices = {index_by_key[k] for k in keys if k in index_by_key}
+        if not matched_indices:
+            pos = len(deduped)
+            deduped.append(sample)
+            signatures.append(_sample_equivalence_signature(sample))
+            for k in keys:
+                index_by_key[k] = pos
+            continue
+
+        dedup_count += 1
+        sig = _sample_equivalence_signature(sample)
+        # If multiple keys map to different prior entries, or metrics/status differ -> conflict!
+        primary_pos = min(matched_indices)
+        is_conflict = (len(matched_indices) > 1) or (signatures[primary_pos] != sig)
+        if deduped[primary_pos].bucket_reason == 'CONFLICTING_DUPLICATE_SAMPLE' or is_conflict:
+            conflict_sample = NormalizedLatencySample(
+                sample_id=deduped[primary_pos].sample_id,
+                bucket='missing_metric',
+                bucket_reason='CONFLICTING_DUPLICATE_SAMPLE',
+                intent=deduped[primary_pos].intent,
+                track=deduped[primary_pos].track,
+                locale=deduped[primary_pos].locale,
+                region=deduped[primary_pos].region,
+                queue_ms=None,
+                first_progress_ms=None,
+                t_useful_ms=None,
+                complete_ms=None,
+                status='conflict',
+                error_code='CONFLICTING_DUPLICATE_SAMPLE',
+                verified_block_count=0,
+                source_format=deduped[primary_pos].source_format,
+                raw_meta=deduped[primary_pos].raw_meta,
+            )
+            for pos in matched_indices:
+                deduped[pos] = conflict_sample
+                signatures[pos] = _sample_equivalence_signature(conflict_sample)
+        for k in keys:
+            index_by_key.setdefault(k, primary_pos)
+
+    return deduped, dedup_count
+
+
+def _record_accepted_min(accepted_by_key: dict[str, int], key: str, accepted_ms: int) -> None:
+    """Keep the earliest acceptance timestamp when out-of-order/retried `LIO_TIMING_ACCEPTED` lines arrive."""
+    prev = accepted_by_key.get(key)
+    accepted_by_key[key] = accepted_ms if prev is None else min(prev, accepted_ms)
+
+
+def _malformed_lio_timing_sample(line_no: int) -> NormalizedLatencySample:
+    return NormalizedLatencySample(
+        sample_id=f'malformed_lio_timing:line_{line_no}',
+        bucket='missing_metric',
+        bucket_reason='MALFORMED_LIO_TIMING_LINE',
+        intent='planning',
+        track='hk_lio_timing',
+        locale='unknown',
+        region='hk',
+        queue_ms=None,
+        first_progress_ms=None,
+        t_useful_ms=None,
+        complete_ms=None,
+        status='parse_error',
+        error_code='MALFORMED_LIO_TIMING_LINE',
+        source_format='hk_lio_log',
+        raw_meta={'has_explicit_id': False},
+    )
+
+
+def _check_hk_run_monotonic_offsets(
+    started_rel: float | None,
+    fp_rel: float | None,
+    ft_rel: float | None,
+    term_rel: float | None,
+) -> str | None:
+    """Verify `started_ms <= first_progress_ms <= first_text_ms <= terminal_ms` across present HK offsets."""
+    ordered_pairs = (
+        ('started_ms', started_rel),
+        ('first_progress_ms', fp_rel),
+        ('first_text_ms', ft_rel),
+        ('terminal_ms', term_rel),
+    )
+    prev_name: str | None = None
+    prev_val: float | None = None
+    for name, val in ordered_pairs:
+        if val is None:
+            continue
+        if val < 0:
+            return f'HK_NEGATIVE_OFFSET:{name}={val:.3f}'
+        if prev_val is not None and val + 1e-6 < prev_val:
+            return f'HK_MONOTONIC_ORDER_VIOLATION:{prev_name}({prev_val:.3f})>{name}({val:.3f})'
+        prev_name, prev_val = name, val
+    return None
+
+
+def parse_jsonl_lines_detailed(lines: Iterable[str]) -> ParsedJsonlBatch:
     """Parse L0 JSONL samples AND/OR HK `/lio-log` (`LIO_TIMING_ACCEPTED` + `LIO_TIMING`) lines.
 
-    Returns `(planning_samples, excluded_non_planning_count, ignored_non_timing_lines)`.
+    Enforces:
+    - Earliest `min` acceptance timestamp for out-of-order `LIO_TIMING_ACCEPTED` lines (P1-3);
+    - Malformed/truncated/negative-offset `LIO_TIMING*` lines recorded as `missing_metric` (P1-4);
+    - Orphan `LIO_TIMING_ACCEPTED` (never matched by a worker run) recorded as `missing_metric` (P1-1);
+    - Chronological sorting of HK runs + orphans before consecutive-valid counting (P1-3);
+    - Idempotent dedup + fail-closed conflict detection on duplicate IDs (P1-2).
     """
-    samples: list[NormalizedLatencySample] = []
+    direct_samples: list[NormalizedLatencySample] = []
     accepted_by_key: dict[str, int] = {}
     lio_runs: list[dict[str, str]] = []
     excluded_non_planning = 0
@@ -667,20 +1047,25 @@ def parse_jsonl_lines(
         text = raw.strip()
         if not text:
             continue
+
         # Direct raw LIO_TIMING* line support
-        acc_m = _LIO_ACCEPTED_RE.search(text)
-        if not text.startswith('{') and acc_m:
-            accepted_by_key.setdefault(acc_m.group('key'), int(acc_m.group('accepted')))
-            continue
-        run_m = _LIO_RUN_RE.search(text)
-        if not text.startswith('{') and run_m:
-            lio_runs.append(run_m.groupdict())
-            continue
+        if not text.startswith('{'):
+            acc_m = _LIO_ACCEPTED_RE.search(text)
+            if acc_m:
+                _record_accepted_min(accepted_by_key, acc_m.group('key'), int(acc_m.group('accepted')))
+                continue
+            run_m = _LIO_RUN_RE.search(text)
+            if run_m:
+                lio_runs.append(run_m.groupdict())
+                continue
+            if _RAW_LIO_TIMING_MARKER_RE.search(text):
+                direct_samples.append(_malformed_lio_timing_sample(line_no))
+                continue
 
         try:
             obj = json.loads(text)
         except json.JSONDecodeError:
-            samples.append(
+            direct_samples.append(
                 NormalizedLatencySample(
                     sample_id=f'line_{line_no}',
                     bucket='missing_metric',
@@ -696,12 +1081,13 @@ def parse_jsonl_lines(
                     status='parse_error',
                     error_code='MALFORMED_JSON_LINE',
                     source_format='malformed',
+                    raw_meta={'has_explicit_id': False},
                 )
             )
             continue
 
         if not isinstance(obj, dict):
-            samples.append(
+            direct_samples.append(
                 NormalizedLatencySample(
                     sample_id=f'line_{line_no}',
                     bucket='missing_metric',
@@ -717,20 +1103,28 @@ def parse_jsonl_lines(
                     status='parse_error',
                     error_code='NON_OBJECT_JSON_LINE',
                     source_format='malformed',
+                    raw_meta={'has_explicit_id': False},
                 )
             )
             continue
 
         # HK `/lio-log` wrapper (`version == 'G2C-HK-lio-log.1'`)
         if obj.get('version') == 'G2C-HK-lio-log.1' and isinstance(obj.get('line'), str):
-            inner = obj['line']
-            m_acc = _LIO_ACCEPTED_RE.search(inner)
-            if m_acc:
-                accepted_by_key.setdefault(m_acc.group('key'), int(m_acc.group('accepted')))
+            inner = obj['line'].strip()
+            first_tok = inner.split(None, 1)[0] if inner else ''
+            if first_tok == 'LIO_TIMING_ACCEPTED':
+                m_acc = _LIO_ACCEPTED_RE.fullmatch(inner)
+                if m_acc:
+                    _record_accepted_min(accepted_by_key, m_acc.group('key'), int(m_acc.group('accepted')))
+                else:
+                    direct_samples.append(_malformed_lio_timing_sample(line_no))
                 continue
-            m_run = _LIO_RUN_RE.search(inner)
-            if m_run:
-                lio_runs.append(m_run.groupdict())
+            if first_tok == 'LIO_TIMING':
+                m_run = _LIO_RUN_RE.fullmatch(inner)
+                if m_run:
+                    lio_runs.append(m_run.groupdict())
+                else:
+                    direct_samples.append(_malformed_lio_timing_sample(line_no))
                 continue
             ignored_non_timing += 1
             continue
@@ -739,9 +1133,12 @@ def parse_jsonl_lines(
         if classified is None:
             excluded_non_planning += 1
         else:
-            samples.append(classified)
+            direct_samples.append(classified)
 
-    # Join HK `LIO_TIMING` runs with `LIO_TIMING_ACCEPTED` — NEVER drop unmatched runs!
+    # Join HK `LIO_TIMING` runs with `LIO_TIMING_ACCEPTED`, sort stably chronologically, and include orphan accepts!
+    hk_sortable: list[tuple[tuple[int, int, str], NormalizedLatencySample]] = []
+    matched_accepted_keys: set[str] = set()
+
     for idx, run in enumerate(lio_runs, start=1):
         key = run['key']
         run_id = run['run']
@@ -750,7 +1147,9 @@ def parse_jsonl_lines(
         term_kind = run['terminal_kind'].strip().casefold()
         picked_ms = int(run['picked'])
         acc_ms = accepted_by_key.get(key)
+        sort_key = (acc_ms if acc_ms is not None else picked_ms, picked_ms, run_id)
 
+        started_rel = None if run['started'] == '-' else float(int(run['started']))
         fp_rel = None if run['first_progress'] == '-' else float(int(run['first_progress']))
         ft_rel = None if run['first_text'] == '-' else float(int(run['first_text']))
         term_rel = None if run['terminal'] == '-' else float(int(run['terminal']))
@@ -766,7 +1165,8 @@ def parse_jsonl_lines(
             else:
                 bucket = 'missing_metric'
                 reason = 'UNMATCHED_ACCEPTED_TIMESTAMP'
-            samples.append(
+            hk_sortable.append((
+                sort_key,
                 NormalizedLatencySample(
                     sample_id=sample_id,
                     bucket=bucket,
@@ -782,11 +1182,39 @@ def parse_jsonl_lines(
                     status=status_str,
                     error_code=reason if bucket != 'valid' else None,
                     source_format='hk_lio_log',
-                )
-            )
+                    raw_meta={'has_explicit_id': True},
+                ),
+            ))
             continue
 
+        matched_accepted_keys.add(key)
         queue_ms = float(picked_ms - acc_ms)
+
+        # Check HK internal offset monotonicity (`started_ms <= first_progress_ms <= first_text_ms <= terminal_ms`)
+        hk_mono_err = _check_hk_run_monotonic_offsets(started_rel, fp_rel, ft_rel, term_rel)
+        if hk_mono_err is not None and not _looks_like_timeout(status_str, term_kind, None, False) and not _looks_like_failed(status_str, term_kind, None, None):
+            hk_sortable.append((
+                sort_key,
+                NormalizedLatencySample(
+                    sample_id=sample_id,
+                    bucket='missing_metric',
+                    bucket_reason=hk_mono_err,
+                    intent='planning',
+                    track='hk_lio_timing',
+                    locale='unknown',
+                    region='hk',
+                    queue_ms=queue_ms if queue_ms >= 0 else None,
+                    first_progress_ms=None,
+                    t_useful_ms=None,
+                    complete_ms=None,
+                    status=status_str,
+                    error_code='MONOTONIC_ORDER_VIOLATION',
+                    source_format='hk_lio_log',
+                    raw_meta={'has_explicit_id': True},
+                ),
+            ))
+            continue
+
         record_obj: dict[str, Any] = {
             'sample_id': sample_id,
             'intent': 'planning',
@@ -803,9 +1231,48 @@ def parse_jsonl_lines(
         }
         classified = classify_l0_record(record_obj, default_id=f'lio_run_{idx}', source_format='hk_lio_log')
         if classified is not None:
-            samples.append(classified)
+            hk_sortable.append((sort_key, classified))
 
-    return samples, excluded_non_planning, ignored_non_timing
+    # P1-1: Orphan `LIO_TIMING_ACCEPTED` with zero matching worker runs MUST NOT be silently dropped!
+    for key, acc_ms in sorted(accepted_by_key.items(), key=lambda kv: (kv[1], kv[0])):
+        if key in matched_accepted_keys:
+            continue
+        orphan = NormalizedLatencySample(
+            sample_id=f'lio_timing_orphan_accepted:{key}',
+            bucket='missing_metric',
+            bucket_reason='UNMATCHED_ACCEPTED_NO_WORKER_RUN',
+            intent='planning',
+            track='hk_lio_timing',
+            locale='unknown',
+            region='hk',
+            queue_ms=None,
+            first_progress_ms=None,
+            t_useful_ms=None,
+            complete_ms=None,
+            status='accepted_unmatched',
+            error_code='UNMATCHED_ACCEPTED_NO_WORKER_RUN',
+            source_format='hk_lio_log',
+            raw_meta={'has_explicit_id': True},
+        )
+        hk_sortable.append(((acc_ms, acc_ms, f'0_orphan:{key}'), orphan))
+
+    hk_sortable.sort(key=lambda item: item[0])
+    combined = [*direct_samples, *(sample for _, sample in hk_sortable)]
+    deduped, dedup_count = _dedup_and_flag_conflicts(combined)
+    return ParsedJsonlBatch(
+        samples=deduped,
+        excluded_non_planning=excluded_non_planning,
+        ignored_non_timing=ignored_non_timing,
+        duplicate_lines_deduped=dedup_count,
+    )
+
+
+def parse_jsonl_lines(
+    lines: Iterable[str],
+) -> tuple[list[NormalizedLatencySample], int, int]:
+    """Backward-compatible 3-tuple wrapper over `parse_jsonl_lines_detailed`."""
+    parsed = parse_jsonl_lines_detailed(lines)
+    return parsed.samples, parsed.excluded_non_planning, parsed.ignored_non_timing
 
 
 # ---------------------------------------------------------------------------
@@ -881,6 +1348,7 @@ def evaluate_planning_samples(
     candidate_version: str = 'unknown',
     excluded_non_planning_count: int = 0,
     ignored_non_timing_lines: int = 0,
+    duplicate_lines_deduped: int = 0,
     evaluation_scope: str = 'l2_jsonl',
 ) -> dict[str, Any]:
     """Evaluate normalized planning samples strictly under L0 contract and produce L2 `#32` verdict."""
@@ -1028,6 +1496,7 @@ def evaluate_planning_samples(
             'max_consecutive_valid': max_consecutive_valid,
             'excluded_non_planning': excluded_non_planning_count,
             'ignored_non_timing_lines': ignored_non_timing_lines,
+            'duplicate_lines_deduped': duplicate_lines_deduped,
         },
         'first_text_complete_denominator': auth_first_text,
         'delta_vs_15s_ms': delta_vs_target_ms,
@@ -1779,7 +2248,7 @@ def render_evaluation_markdown(report: Mapping[str, Any]) -> str:
         f"| `failed`（报错/失败/fail-closed） | {c['failed']} | {(c['failed'] / c['total_planning_samples'] * 100 if c['total_planning_samples'] else 0.0):.1f}% | 保留于分母 `+inf` 尾部 |",
         f"| `timeout`（超时） | {c['timeout']} | {(c['timeout'] / c['total_planning_samples'] * 100 if c['total_planning_samples'] else 0.0):.1f}% | 保留于分母 `+inf` 尾部 |",
         f"| `missing_metric`（缺关键时间戳/缺测/进度误记） | {c['missing_metric']} | {(c['missing_metric'] / c['total_planning_samples'] * 100 if c['total_planning_samples'] else 0.0):.1f}% | 保留于分母 `+inf` 尾部 |",
-        f"| **规划类总样本（完整分母 `N`）** | **{c['total_planning_samples']}** | **100.0%** | 最长连续有效样本：`{c['max_consecutive_valid']}`（剔除非规划类：`{c['excluded_non_planning']}`） |",
+        f"| **规划类总样本（完整分母 `N`）** | **{c['total_planning_samples']}** | **100.0%** | 最长连续有效样本：`{c['max_consecutive_valid']}`（剔除非规划类：`{c['excluded_non_planning']}`，幂等去重：`{c.get('duplicate_lines_deduped', 0)}`） |",
         '',
         '## 二、分位数与 15,000 ms 门禁差值（含 2026-12-08 历史失败基线对照）',
         '',
@@ -1818,6 +2287,8 @@ def render_local_v4_markdown(bundle: Mapping[str, Any]) -> str:
     clean = bundle['clean_v4_benchmark']
     fault = bundle['fault_injection_audit']
     fault_eval = fault['evaluation']
+    fault_counts = fault_eval['counts']
+    fault_ft = fault_eval['first_text_complete_denominator']
     cpu = bundle['real_local_cpu_ms']
     ft = clean['first_text_complete_denominator']
     hist = bundle['historical_baseline_2026_12_08']
@@ -1830,7 +2301,7 @@ def render_local_v4_markdown(bundle: Mapping[str, Any]) -> str:
         f"- **外部费用 / 出网次数**：`${bundle['cost_usd']:.2f}` / `{bundle['network_calls']}` 次（100% 本地确定性，Tier 2 使用受计量门控的可控延迟 stub）",
         f"- **旧规划链零入口验证**：`legacy_planning_entry_count = {bundle['legacy_planning_entry_count']}`，`v4_harness_entry_count = {bundle['v4_harness_entry_count']}`",
         f"- **Clean 14 题基准判定**：**`{clean['verdict']}`**（`t_useful_ms` 完整分母 `p50 = {_fmt_ms(ft['p50_ms'])}`，`p95 = {_fmt_ms(ft['p95_ms'])}`，`p99 = {_fmt_ms(ft['p99_ms'])}`，与 15,000 ms 差值 **`{_fmt_delta(clean['delta_vs_15s_ms'])}`**）",
-        f"- **3 题故障注入（failed/timeout/missing_metric）完整分母自检**：**`{'PASS' if fault['verified_fail_closed_denominator'] else 'FAIL'}`**（注入后 `14/17` 有效，`p95 = +inf (UNBOUNDED)`，判定 `FAIL`，零静默丢弃、零 0 填充）",
+        f"- **3 题故障注入（failed/timeout/missing_metric）完整分母自检**：**`{'PASS' if fault['verified_fail_closed_denominator'] else 'FAIL'}`**（注入后 `{fault_counts['valid']}/{fault_counts['total_planning_samples']}` 有效，`p95 = {_fmt_ms(fault_ft['p95_ms'], unbounded=fault_ft['p95_unbounded'])}`，判定 `{fault_eval['verdict']}`，零静默丢弃、零 0 填充）",
         '',
         '## 一、汇总分位数对照（v4 本地实测 vs 2026-12-08 历史失败基线）',
         '',
@@ -1851,7 +2322,7 @@ def render_local_v4_markdown(bundle: Mapping[str, Any]) -> str:
             )
     lines.extend([
         f"| 纯本地真实 CPU 耗时（Tier 1 12 题） | {cpu['tier1_12_scenarios']['count']} | {_fmt_ms(cpu['tier1_12_scenarios']['p50_ms'])} | {_fmt_ms(cpu['tier1_12_scenarios']['p95_ms'])} | {_fmt_ms(cpu['tier1_12_scenarios']['p99_ms'])} | — |",
-        f"| 故障注入混跑自检（14 valid + 1 failed + 1 timeout + 1 missing） | {fault_eval['counts']['valid']}/{fault_eval['counts']['total_planning_samples']} | {_fmt_ms(fault_eval['first_text_complete_denominator']['p50_ms'])} | **+inf (UNBOUNDED)** | **+inf (UNBOUNDED)** | **+inf (FAIL)** |",
+        f"| 故障注入混跑自检（{fault_counts['valid']} valid + {fault_counts['failed']} failed + {fault_counts['timeout']} timeout + {fault_counts['missing_metric']} missing） | {fault_counts['valid']}/{fault_counts['total_planning_samples']} | {_fmt_ms(fault_ft['p50_ms'], unbounded=fault_ft['p50_unbounded'])} | **{_fmt_ms(fault_ft['p95_ms'], unbounded=fault_ft['p95_unbounded'])}** | **{_fmt_ms(fault_ft['p99_ms'], unbounded=fault_ft['p99_unbounded'])}** | **{_fmt_delta(fault_eval['delta_vs_15s_ms'], unbounded=fault_ft['p95_unbounded'])}** |",
         f"| 2026-12-08 `plan3` 历史失败基线（取件起、未含排队） | 1/1 | — | {hist['first_text_ms']:,.2f} ms | — | **{hist['delta_vs_15s_ms']:+,.2f} ms (FAIL)** |",
         '',
         '## 二、14 条真实规划样题逐条明细',
@@ -1954,14 +2425,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     else:
         raw_lines = Path(args.input).read_text(encoding='utf-8', errors='replace').splitlines()
 
-    samples, excluded_non_planning, ignored_non_timing = parse_jsonl_lines(raw_lines)
+    parsed = parse_jsonl_lines_detailed(raw_lines)
     report = evaluate_planning_samples(
-        samples,
+        parsed.samples,
         target_p95_ms=args.target_p95_ms,
         min_valid_samples=args.min_samples,
         candidate_version=args.candidate_version,
-        excluded_non_planning_count=excluded_non_planning,
-        ignored_non_timing_lines=ignored_non_timing,
+        excluded_non_planning_count=parsed.excluded_non_planning,
+        ignored_non_timing_lines=parsed.ignored_non_timing,
+        duplicate_lines_deduped=parsed.duplicate_lines_deduped,
         evaluation_scope='l2_jsonl',
     )
     json_text = json.dumps(report, ensure_ascii=False, indent=2) + '\n'

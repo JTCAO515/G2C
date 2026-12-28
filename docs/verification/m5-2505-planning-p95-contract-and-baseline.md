@@ -41,7 +41,13 @@ accepted_at (t = 0)
                     └──► completed_at  ⇒ complete_ms       = completed_at - accepted_at
 ```
 
-- **进度行排除铁律**：`status`、`progress`、`skeleton`、`clarify`、`help`、`tombstone`、`thinking`、`lio_tool:`、`lio_progress.1:`，以及多语占位文案（如 `正在查询…` / `正在思考…` / `Checking the details...`）或含隐藏思维链标记（`<think>`、`reasoning_content` 等）的帧，**一律不得计入 `first_text_at` / `t_useful_ms`**。若输入日志错误地将进度行/占位文本标作 `first_text`，评分器强制拒收并归入 `missing_metric`。
+- **进度行排除铁律**：`status`、`progress`、`skeleton`、`clarify`、`help`、`tombstone`、`thinking`、`lio_tool:`、`lio_progress.1:`，以及空白预览、多语占位文案（如 `正在查询…` / `正在思考…` / `Checking the details...`）或含隐藏思维链标记（`<think>`、`reasoning_content` 等）的帧，**一律不得计入 `first_text_at` / `t_useful_ms`**。若输入日志的 `first_text_event_kind` / `first_text_source` / `first_text_preview` 触犯上述规则，评分器强制拒收并归入 `missing_metric`。
+- **反操纵与 HK 日志拼接护栏（L0 强校验）**：
+  - **孤儿受理不丢弃**：HK `/lio-log` 中未被任何 `LIO_TIMING` 匹配的 `LIO_TIMING_ACCEPTED`（如 worker 崩溃/丢单/卡 `waiting`）强制计入 `missing_metric`（`UNMATCHED_ACCEPTED_NO_WORKER_RUN`）并保留于完整分母 `+inf` 尾部；
+  - **幂等去重与冲突 fail-closed**：支持按 `sample_id` / `request_id` / `(message_key, run_id)` 幂等去重完全一致的重复行（记 `duplicate_lines_deduped`，防止用 1 条快速样本重复 10 次虚增 `n >= 10`）；若同 ID 重复行存在指标/状态冲突，强制 fail-closed 归入 `missing_metric`（`CONFLICTING_DUPLICATE_SAMPLE`）；
+  - **乱序最早期 `min` 与时间稳定排序**：重复 `LIO_TIMING_ACCEPTED` 一律取 `min(accepted_ms)` 保留最早受理时刻，拼接后的 HK 样本按 `(accepted_ms or picked_up_ms, picked_up_ms, run_id)` 稳定排序后再计算 `max_consecutive_valid`；
+  - **损坏 `LIO_TIMING*` 行不静默忽略**：`G2C-HK-lio-log.1` 包装内首 token 为 `LIO_TIMING` 或 `LIO_TIMING_ACCEPTED` 但截断/含负偏移/不满足正则的行一律归 `missing_metric`（`MALFORMED_LIO_TIMING_LINE`），仅非计时 `LIO_*` 行归 `ignored_non_timing`；
+  - **`clock_origin` 白名单与全链单调序**：仅接受 `accepted_at` 族或带 `queue_ms >= 0` 的 `picked_up*` 族（并对 `picked_up*` 同步叠加 `queue_ms` 至 `first_progress_ms` / `first_text_ms` / `complete_ms`），拒绝 `started_at`/`client_mono` 等非权威时钟源；强制校验 `0 <= queue_ms <= first_progress_ms`、`queue_ms <= t_useful_ms <= complete_ms`，以及 HK `LIO_TIMING` 内部 `started_ms <= first_progress_ms <= first_text_ms <= terminal_ms`；`status=exception` 归 `failed`，非空且非 `-` 的异常 `terminal`（如 `unknown`）拒判 `valid`。
 - **样本意图范围**：仅统计规划类样本（`planning` / `tier1_plan` / `tier2_long_tail` 等）；若日志显式标注非规划类（如 `consult` / `idle` / `help` / `clarify`），单独计数于 `excluded_non_planning`，不得混入规划类分母。
 
 ### 2.2 四类样本桶与完整分母分位算法（零静默丢弃、零 0 填充）
@@ -51,9 +57,9 @@ accepted_at (t = 0)
 | 样本桶 | 判定定义 | 在完整分母分位计算中的处理 |
 |---|---|---|
 | `valid` | 已核验完成的规划样本，具备合法非负 `accepted_at -> first_text_at`（含 `queue_ms`）且严格满足单调序；内部进一步拆分 `valid_within_15s` 与 `valid_over_15s` | 以实测 `t_useful_ms`（ms）进入分布 |
-| `failed` | 报错失败、供应商断流/502、预算拒绝、隐私围栏阻断或 `VERIFY_BEFORE_EMIT` fail-closed（`verified=False` / `stop` / `error_code` 非空） | **强制保留于完整分母 `+inf` 尾部**（严禁丢弃，严禁填 `0`） |
+| `failed` | 报错失败（含 `exception`）、供应商断流/502、预算拒绝、隐私围栏阻断或 `VERIFY_BEFORE_EMIT` fail-closed（`verified=False` / `stop` / `error_code` 非空） | **强制保留于完整分母 `+inf` 尾部**（严禁丢弃，严禁填 `0`） |
 | `timeout` | 超时终态（`status=timeout` / `timed_out=True` / `error_code` 含 `TIMEOUT` 或 `DEADLINE_EXCEEDED`） | **强制保留于完整分母 `+inf` 尾部**（严禁丢弃，严禁填 `0`） |
-| `missing_metric` | 缺 `accepted_at`（如未匹配 `LIO_TIMING_ACCEPTED` 或仅含取件耗时而缺 `queue_ms`）、缺 `first_text_ms`/`-`、时钟倒挂（负排队或 `complete_ms < first_text_ms`）、进度行误标为正文、或损坏 JSON 行 | **强制保留于完整分母 `+inf` 尾部**（严禁丢弃，严禁填 `0`） |
+| `missing_metric` | 缺 `accepted_at`（含孤儿 `LIO_TIMING_ACCEPTED` 或未匹配 `LIO_TIMING`）、不支持的 `clock_origin`、冲突重复样本、时钟倒挂（负排队/负进度/HK 内部偏移倒挂或 `complete_ms < first_text_ms`）、进度行/空白误标为正文、损坏 `LIO_TIMING*` 或 JSON 行、非成功 `terminal` | **强制保留于完整分母 `+inf` 尾部**（严禁丢弃，严禁填 `0`） |
 
 - **精确分位公式**：对全部 `N = valid + failed + timeout + missing_metric` 条规划样本升序排列（非有效样本记作 `+∞`），采用 nearest-rank：`idx = max(0, min(N - 1, ceil(q * N) - 1))`（`q ∈ {0.50, 0.95, 0.99}`），直接复用 `cj_api.lio_v4_telemetry.complete_denominator_quantile_ms`。一旦 `p95` 落入 `+∞` 尾部，即报告 `p95_unbounded = true` 并直接判定 **`FAIL`**（同时输出 `first_text_valid_only_diagnostic` 仅作排障参考，严禁用于放行）。
 
