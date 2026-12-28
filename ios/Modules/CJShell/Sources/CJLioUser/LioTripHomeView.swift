@@ -63,10 +63,12 @@ struct LioTripHome: View {
     @Environment(\.lioLocationConsent) private var locationConsent
     @Environment(\.lioConsentSessionIsCurrent) private var sessionIsCurrent
     @Environment(\.lioJourneyLiveActivityController) private var liveActivityController
-    @Environment(\.lioRoadbookDirectory) private var accountDirectory
+    @Environment(\.lioMessageDirectory) private var messageDirectory
+    @Environment(\.lioRoadbookDirectory) private var roadbookDirectory
     /// The reminder card a notification opened (its `dedupe_key`).
     @State private var openedReminder: String?
     @State private var visaStayExpandTrigger = 0
+    @State private var visaStayRevision = 0
     @State private var liveActivityScrollTarget: String?
     /// Plan E two-view state (`Now / Full Plan`) + expandable map overlay, locked in-session so refreshes never auto-jump.
     @State private var tabSession = LioTripsTabSession()
@@ -263,6 +265,9 @@ struct LioTripHome: View {
         .onChange(of: LioLiveActivityRoute.shared.pending, initial: true) { _, destination in
             guard let destination else { return }
             routeLiveActivityDestination(destination, list: list, projection: projection)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: LioVisaStayCountdownStore.didChangeNotification).receive(on: RunLoop.main)) { _ in
+            visaStayRevision &+= 1
         }
         .fullScreenCover(isPresented: isMapOverlayPresented, onDismiss: {
             resetMapOverlayPresentationState()
@@ -915,13 +920,19 @@ struct LioTripHome: View {
                                      defaultCity: city, language: language)
     }
 
+    private var visaStayDirectory: URL? {
+        let root = messageDirectory ?? LioReturnHotelTools.messageDirectory(roadbookDirectory: roadbookDirectory)
+        return root.map(LioVisaStayCountdownStore.storageDirectory(inMessageDirectory:))
+    }
+
     private func liveStayCountdown(defaultArrival: LioArrivalDay?, nowDate: Date) -> LioVisaStayCountdownState? {
+        _ = visaStayRevision
         let savedArrival: LioArrivalDay?
         let policy: LioVisaStayPolicy
-        if let accountDirectory, let scoped = LioVisaStayCountdownStore.load(from: accountDirectory) {
+        if let visaStayDirectory, let scoped = LioVisaStayCountdownStore.load(from: visaStayDirectory) {
             savedArrival = scoped.arrival
             policy = scoped.policy
-        } else if accountDirectory != nil {
+        } else if visaStayDirectory != nil {
             savedArrival = nil
             policy = .visaFree30
         } else {
@@ -1023,7 +1034,13 @@ struct LioTripHome: View {
         case .arrivalDay:
             liveJourneyHero(list: list, projection: projection, defaultArrivalDay: defaultArrivalDay, nowDate: nowDate)
             arrivalTransitBar()
-            LioVisaStayCountdownCard(language: language, fixedNow: fixedNow, defaultArrival: defaultArrivalDay, expandTrigger: visaStayExpandTrigger)
+            LioVisaStayCountdownCard(
+                language: language,
+                fixedNow: fixedNow,
+                defaultArrival: defaultArrivalDay,
+                expandTrigger: visaStayExpandTrigger,
+                onDidChange: { visaStayRevision &+= 1 }
+            )
                 .id("lio.visa-stay.card")
             if tools.hotelStore != nil {
                 LioArrivalHotelCard(language: language, hotel: effectiveHotel.map(LioArrivalHotel.init(myHotel:)),
@@ -1044,7 +1061,13 @@ struct LioTripHome: View {
         case .inChina, .departureDay:
             liveJourneyHero(list: list, projection: projection, defaultArrivalDay: defaultArrivalDay, nowDate: nowDate)
             if case .departureDay = list.phase { arrivalTransitBar() }
-            LioVisaStayCountdownCard(language: language, fixedNow: fixedNow, defaultArrival: defaultArrivalDay, expandTrigger: visaStayExpandTrigger)
+            LioVisaStayCountdownCard(
+                language: language,
+                fixedNow: fixedNow,
+                defaultArrival: defaultArrivalDay,
+                expandTrigger: visaStayExpandTrigger,
+                onDidChange: { visaStayRevision &+= 1 }
+            )
                 .id("lio.visa-stay.card")
             if let next = projection.nextStop {
                 todayUpNextCard(
@@ -1072,7 +1095,13 @@ struct LioTripHome: View {
                 liveJourneyHero(list: list, projection: projection, defaultArrivalDay: defaultArrivalDay, nowDate: nowDate)
                 arrivalTransitBar()
             }
-            LioVisaStayCountdownCard(language: language, fixedNow: fixedNow, defaultArrival: defaultArrivalDay, expandTrigger: visaStayExpandTrigger)
+            LioVisaStayCountdownCard(
+                language: language,
+                fixedNow: fixedNow,
+                defaultArrival: defaultArrivalDay,
+                expandTrigger: visaStayExpandTrigger,
+                onDidChange: { visaStayRevision &+= 1 }
+            )
                 .id("lio.visa-stay.card")
             if list.hasTrip {
                 preTripCountdownHeader(list, daysToGo: daysToGo, cityName: projection.activeCityName)

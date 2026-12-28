@@ -1503,34 +1503,34 @@ class AccountDispatchPermitGate:
             raise ValueError('committed receipt dispatch requires sse_initial, sse_replay, or notification channel')
         timeout = self._resolve_timeout(timeout_seconds)
         _assert_no_db_locks_held()
-        slot = self._slot(account_scope)
-        slot.acquire_shared_sync(timeout)
-        try:
-            raw_current = fetch_current_state()
-            _assert_no_db_locks_held()
-            current = self._verify_receipt_state(account_scope, principal_id, channel, raw_current)
-            projected = project_committed_receipt_for_outbound(
-                receipt,
-                current,
-                redact_tokens=redact_tokens,
-                placeholder=placeholder,
-            )
-            item_roots, rank_roots = _unredacted_receipt_roots(receipt, projected)
-            slot.record_dispatched(
-                DispatchedBoundaryEntry(
-                    dispatch_id=f'receipt:{receipt.action_id}',
-                    channel=channel,
-                    memory_epoch=current.memory_epoch_state.epoch,
-                    fence_epoch=current.fence_epoch,
-                    item_root_ids=item_roots,
-                    rank_root_ids=rank_roots,
-                    dispatched_at_mono=time.monotonic(),
-                    external_target=channel.value,
+        with self.checkout_slot(account_scope) as slot:
+            slot.acquire_shared_sync(timeout)
+            try:
+                raw_current = fetch_current_state()
+                _assert_no_db_locks_held()
+                current = self._verify_receipt_state(account_scope, principal_id, channel, raw_current)
+                projected = project_committed_receipt_for_outbound(
+                    receipt,
+                    current,
+                    redact_tokens=redact_tokens,
+                    placeholder=placeholder,
                 )
-            )
-            return projected
-        finally:
-            slot.release_shared()
+                item_roots, rank_roots = _unredacted_receipt_roots(receipt, projected)
+                slot.record_dispatched(
+                    DispatchedBoundaryEntry(
+                        dispatch_id=f'receipt:{receipt.action_id}',
+                        channel=channel,
+                        memory_epoch=current.memory_epoch_state.epoch,
+                        fence_epoch=current.fence_epoch,
+                        item_root_ids=item_roots,
+                        rank_root_ids=rank_roots,
+                        dispatched_at_mono=time.monotonic(),
+                        external_target=channel.value,
+                    )
+                )
+                return projected
+            finally:
+                slot.release_shared()
 
     async def async_dispatch_committed_receipt(
         self,
@@ -1549,32 +1549,32 @@ class AccountDispatchPermitGate:
             raise ValueError('committed receipt dispatch requires sse_initial, sse_replay, or notification channel')
         timeout = self._resolve_timeout(timeout_seconds)
         _assert_no_db_locks_held()
-        slot = self._slot(account_scope)
-        await slot.acquire_shared_async(timeout)
-        try:
-            fetched = fetch_current_state()
-            raw_current = await fetched if inspect.isawaitable(fetched) else fetched
-            _assert_no_db_locks_held()
-            current = self._verify_receipt_state(account_scope, principal_id, channel, raw_current)
-            projected = project_committed_receipt_for_outbound(
-                receipt,
-                current,
-                redact_tokens=redact_tokens,
-                placeholder=placeholder,
-            )
-            item_roots, rank_roots = _unredacted_receipt_roots(receipt, projected)
-            slot.record_dispatched(
-                DispatchedBoundaryEntry(
-                    dispatch_id=f'receipt:{receipt.action_id}',
-                    channel=channel,
-                    memory_epoch=current.memory_epoch_state.epoch,
-                    fence_epoch=current.fence_epoch,
-                    item_root_ids=item_roots,
-                    rank_root_ids=rank_roots,
-                    dispatched_at_mono=time.monotonic(),
-                    external_target=channel.value,
+        with self.checkout_slot(account_scope) as slot:
+            await slot.acquire_shared_async(timeout)
+            try:
+                fetched = fetch_current_state()
+                raw_current = await fetched if inspect.isawaitable(fetched) else fetched
+                _assert_no_db_locks_held()
+                current = self._verify_receipt_state(account_scope, principal_id, channel, raw_current)
+                projected = project_committed_receipt_for_outbound(
+                    receipt,
+                    current,
+                    redact_tokens=redact_tokens,
+                    placeholder=placeholder,
                 )
-            )
-            return projected
-        finally:
-            slot.release_shared()
+                item_roots, rank_roots = _unredacted_receipt_roots(receipt, projected)
+                slot.record_dispatched(
+                    DispatchedBoundaryEntry(
+                        dispatch_id=f'receipt:{receipt.action_id}',
+                        channel=channel,
+                        memory_epoch=current.memory_epoch_state.epoch,
+                        fence_epoch=current.fence_epoch,
+                        item_root_ids=item_roots,
+                        rank_root_ids=rank_roots,
+                        dispatched_at_mono=time.monotonic(),
+                        external_target=channel.value,
+                    )
+                )
+                return projected
+            finally:
+                slot.release_shared()

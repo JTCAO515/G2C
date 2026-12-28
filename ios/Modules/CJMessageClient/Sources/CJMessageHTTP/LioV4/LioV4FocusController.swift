@@ -524,16 +524,15 @@ public final class LioV4FocusController {
         episodeId: String? = nil,
         journeyId: String? = nil,
         cityDisplayName: String? = nil,
-        now: Date? = nil
+        now: Date = Date()
     ) throws -> LioV4FocusFrame? {
-        let effectiveNow = now ?? handle.createdAt
         // WS0-P0-4: fail closed on cross-account, revoked, incomplete, or expired late handles.
         if let boundScope = boundAccountScope, handle.ownerAccountScope != boundScope {
             return nil
         }
         guard handle.provenanceComplete,
               handle.rootIDs.isDisjoint(with: deniedRoots),
-              effectiveNow < handle.expiresAt else {
+              now < handle.expiresAt else {
             return nil
         }
         let targetJourneyId = journeyId ?? handle.journeyId ?? activeFrame?.journeyId
@@ -542,7 +541,7 @@ public final class LioV4FocusController {
         }
         guard let registered = menuHandles.registerRenderedHandle(handle) else { return nil }
         guard menuHandles.activeHandle(
-            now: effectiveNow,
+            now: now,
             accountScope: boundAccountScope ?? registered.ownerAccountScope,
             journeyId: targetJourneyId,
             deniedRoots: deniedRoots
@@ -574,7 +573,7 @@ public final class LioV4FocusController {
             }
             if let boundScope = boundAccountScope, list.ownerAccountScope != boundScope { return nil }
             if let listJourney = list.journeyId, let targetJourneyId, listJourney != targetJourneyId { return nil }
-            guard effectiveNow < list.expiresAt else { return nil }
+            guard now < list.expiresAt else { return nil }
             let hasLiveSlot = list.slots.contains { slot in
                 !slot.tombstoned
                     && slot.provenanceComplete

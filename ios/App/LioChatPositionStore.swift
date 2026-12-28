@@ -233,7 +233,7 @@ private nonisolated struct PositionIOContext: Sendable {
         try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: path.path)
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
-        try? path.setResourceValues(values)
+        try path.setResourceValues(values)
         try validateDirectory()
     }
 }

@@ -346,7 +346,13 @@ struct LioVisaStayCountdownState: Equatable, Sendable {
 public enum LioVisaStayCountdownStore {
     public static let arrivalKey = "lio.visaStay.arrivalDay"
     public static let policyKey = "lio.visaStay.policy"
-    static let filename = "visa-stay-countdown.json"
+    public static let directoryName = "visa-stay-countdown"
+    public static let fileName = "visa-stay-countdown.json"
+    public static let didChangeNotification = Notification.Name("lio.visaStayCountdown.didChange")
+
+    public static func storageDirectory(inMessageDirectory directory: URL) -> URL {
+        directory.appendingPathComponent(directoryName, isDirectory: true)
+    }
 
     private struct Record: Codable {
         let arrivalDay: String?
@@ -354,7 +360,7 @@ public enum LioVisaStayCountdownStore {
     }
 
     private static func fileURL(in directory: URL) -> URL {
-        directory.appendingPathComponent(filename, isDirectory: false)
+        directory.appendingPathComponent(fileName, isDirectory: false)
     }
 
     static func load(from directory: URL) -> (arrival: LioArrivalDay?, policy: LioVisaStayPolicy)? {
@@ -391,10 +397,12 @@ public enum LioVisaStayCountdownStore {
         var fileValues = URLResourceValues()
         fileValues.isExcludedFromBackup = true
         try url.setResourceValues(fileValues)
+        NotificationCenter.default.post(name: didChangeNotification, object: nil)
     }
 
     static func clear(in directory: URL) {
         try? FileManager.default.removeItem(at: fileURL(in: directory))
+        NotificationCenter.default.post(name: didChangeNotification, object: nil)
     }
 
     static func load(defaults: UserDefaults = .standard) -> (arrival: LioArrivalDay?, policy: LioVisaStayPolicy) {
@@ -416,11 +424,13 @@ public enum LioVisaStayCountdownStore {
             defaults.removeObject(forKey: arrivalKey)
         }
         defaults.set(policy.rawValue, forKey: policyKey)
+        NotificationCenter.default.post(name: didChangeNotification, object: nil)
     }
 
     public static func clear(defaults: UserDefaults = .standard) {
         defaults.removeObject(forKey: arrivalKey)
         defaults.removeObject(forKey: policyKey)
+        NotificationCenter.default.post(name: didChangeNotification, object: nil)
     }
 }
 
@@ -434,12 +444,19 @@ struct LioVisaStayCountdownCard: View {
     var defaultArrival: LioArrivalDay? = nil
     var defaults: UserDefaults = .standard
     var expandTrigger: Int = 0
+    var onDidChange: (() -> Void)? = nil
 
-    @Environment(\.lioRoadbookDirectory) private var accountDirectory
+    @Environment(\.lioMessageDirectory) private var messageDirectory
+    @Environment(\.lioRoadbookDirectory) private var roadbookDirectory
     @State private var arrivalDay: LioArrivalDay?
     @State private var policy: LioVisaStayPolicy = .visaFree30
     @State private var expanded = false
     @State private var loadedScopeKey: String?
+
+    private var stayDirectory: URL? {
+        let root = messageDirectory ?? LioReturnHotelTools.messageDirectory(roadbookDirectory: roadbookDirectory)
+        return root.map(LioVisaStayCountdownStore.storageDirectory(inMessageDirectory:))
+    }
 
     private var today: LioArrivalDay {
         LioArrivalDay(date: fixedNow ?? .now)
@@ -481,7 +498,7 @@ struct LioVisaStayCountdownCard: View {
         }
         .accessibilityIdentifier("lio.visa-stay.card")
         .onAppear(perform: loadInitial)
-        .onChange(of: accountDirectory) { _, _ in
+        .onChange(of: stayDirectory) { _, _ in
             loadedScopeKey = nil
             loadInitial()
         }
@@ -585,21 +602,22 @@ struct LioVisaStayCountdownCard: View {
     }
 
     private func persist(arrival: LioArrivalDay?, policy: LioVisaStayPolicy) {
-        if let accountDirectory {
-            try? LioVisaStayCountdownStore.save(arrival: arrival, policy: policy, in: accountDirectory)
+        if let stayDirectory {
+            try? LioVisaStayCountdownStore.save(arrival: arrival, policy: policy, in: stayDirectory)
         } else {
             LioVisaStayCountdownStore.save(arrival: arrival, policy: policy, defaults: defaults)
         }
+        onDidChange?()
     }
 
     private func loadInitial() {
-        let scopeKey = accountDirectory?.path ?? "__defaults__"
+        let scopeKey = stayDirectory?.path ?? "__defaults__"
         guard loadedScopeKey != scopeKey else { return }
         loadedScopeKey = scopeKey
         let saved: (arrival: LioArrivalDay?, policy: LioVisaStayPolicy)
-        if let accountDirectory, let scoped = LioVisaStayCountdownStore.load(from: accountDirectory) {
+        if let stayDirectory, let scoped = LioVisaStayCountdownStore.load(from: stayDirectory) {
             saved = scoped
-        } else if accountDirectory != nil {
+        } else if stayDirectory != nil {
             saved = (nil, .visaFree30)
         } else {
             saved = LioVisaStayCountdownStore.load(defaults: defaults)

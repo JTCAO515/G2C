@@ -152,7 +152,7 @@ struct LioMeLioViewSources: Sendable {
             var excludedFolder = folder
             var folderValues = URLResourceValues()
             folderValues.isExcludedFromBackup = true
-            try? excludedFolder.setResourceValues(folderValues)
+            try excludedFolder.setResourceValues(folderValues)
             let file = folder.appendingPathComponent("Go2China-my-data.json")
             #if os(iOS)
             try data.write(to: file, options: [.atomic, .completeFileProtection])
@@ -162,7 +162,7 @@ struct LioMeLioViewSources: Sendable {
             var excludedFile = file
             var fileValues = URLResourceValues()
             fileValues.isExcludedFromBackup = true
-            try? excludedFile.setResourceValues(fileValues)
+            try excludedFile.setResourceValues(fileValues)
             state = .ready(file)
         } catch LioLioViewFailure.off {
             guard started == attempt else { return }

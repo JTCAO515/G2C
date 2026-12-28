@@ -478,8 +478,8 @@ final class LioHomeStableEnv {
 /// `LioMotionPortraitController` / `LioConversation`.
 @MainActor
 final class LioHomeRetainedHolders {
-    let stableEnv: LioHomeStableEnv
-    let motionPortraitController: LioMotionPortraitController
+    nonisolated let stableEnv: LioHomeStableEnv
+    nonisolated let motionPortraitController: LioMotionPortraitController
     let stableEnvRef: LioWeakRef<LioHomeStableEnv>
     let motionPortraitRef: LioWeakRef<LioMotionPortraitController>
 
@@ -496,6 +496,22 @@ final class LioHomeRetainedHolders {
     func tearDown() {
         stableEnv.tearDown()
         motionPortraitController.release()
+    }
+
+    deinit {
+        nonisolated(unsafe) let env = stableEnv
+        nonisolated(unsafe) let portrait = motionPortraitController
+        if Thread.isMainThread {
+            MainActor.assumeIsolated {
+                env.tearDown()
+                portrait.release()
+            }
+        } else {
+            Task { @MainActor in
+                env.tearDown()
+                portrait.release()
+            }
+        }
     }
 }
 
@@ -1626,6 +1642,7 @@ private struct LioHomeBody<MenuContent: View>: View {
         }
         .environment(meProfile)
         .environment(\.lioMeSession, session)
+        .environment(\.lioMessageDirectory, messageDirectory ?? LioReturnHotelTools.messageDirectory(roadbookDirectory: roadbookDirectory))
         .environment(\.lioAskLioDraft, askDraftHandler)
         .environment(\.lioAttachComposerChip, attachComposerChipHandler)
         .environment(\.lioReturnHotelModel, returnHotelModel)
@@ -1838,8 +1855,7 @@ private struct LioHomeBody<MenuContent: View>: View {
             scrollThrottle.cancel()
             replyMarkdownBlockCache.reset()
             focusController.cancelAllInFlightStreams()
-            stableEnvRef.value?.tearDown()
-            motionPortraitRef.value?.release()
+            motionPortraitRef.value?.pause()
         }
         .task(id: Observation(active: canObserve, request: refreshRequest)) {
             if canObserve { await currentConversation.refreshTimeline() }

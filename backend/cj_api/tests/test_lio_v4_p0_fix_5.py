@@ -14,6 +14,7 @@ Covers:
 """
 from __future__ import annotations
 
+import asyncio
 import os
 import threading
 import time
@@ -26,11 +27,13 @@ from fastapi.testclient import TestClient
 from cj_api.app import create_app
 from cj_api.lio_v4 import (
     AccountDispatchPermitGate,
+    CommittedReceipt,
     CurrentAccountFenceState,
     DispatchChannel,
     DispatchSnapshot,
     MemoryEpochState,
     ProvenanceClosure,
+    ReceiptDisplayField,
 )
 from cj_api.lio_v4_turns import (
     CursorExpiredError,
@@ -248,6 +251,159 @@ class TestPermitGateCheckoutRefcount(unittest.TestCase):
         t_sh.join(timeout=5.0)
         self.assertEqual(errors, [])
         self.assertFalse(shared_entered_while_exclusive.is_set())
+
+    def test_committed_receipt_sync_and_async_hold_checkout_refcount_against_eviction_and_exclusive(self) -> None:
+        gate = AccountDispatchPermitGate(idle_slot_ttl_seconds=0.001, max_account_slots=1)
+        scope_a = 'local:p05-receipt-race'
+        principal_a = 'iss:local|sub:p05-receipt-race'
+        current_state = CurrentAccountFenceState(
+            account_scope=scope_a,
+            principal_id=principal_a,
+            memory_epoch_state=MemoryEpochState(epoch=1, initialized=True, active=True),
+            consent_state='granted',
+        )
+        receipt_sync = CommittedReceipt(
+            action_id='act_sync_p05',
+            status='SAVED',
+            trip_version=1,
+            basis_id='basis_1',
+            display_fields=(
+                ReceiptDisplayField(
+                    key='summary',
+                    text='Saved hotel stop',
+                    provenance=ProvenanceClosure(
+                        item_root_ids=frozenset({'root_receipt_sync'}),
+                        rank_root_ids=frozenset(),
+                        provenance_complete=True,
+                    ),
+                ),
+            ),
+            snapshot_memory_epoch=1,
+        )
+
+        # 1. Sync dispatch_committed_receipt holds checkout_refcount so concurrent overflow/prune
+        #    cannot evict the slot OR let exclusive_permit split-brain onto a fresh slot!
+        sync_in_fetch = threading.Event()
+        allow_sync_finish = threading.Event()
+        exclusive_entered_during_sync = threading.Event()
+        errors: list[BaseException] = []
+
+        def fetch_sync() -> CurrentAccountFenceState:
+            sync_in_fetch.set()
+            allow_sync_finish.wait(timeout=5.0)
+            return current_state
+
+        def run_sync_receipt() -> None:
+            try:
+                projected = gate.dispatch_committed_receipt(
+                    scope_a,
+                    principal_a,
+                    DispatchChannel.SSE_REPLAY,
+                    receipt_sync,
+                    fetch_current_state=fetch_sync,
+                    timeout_seconds=5.0,
+                )
+                self.assertEqual(projected.status, 'SAVED')
+            except BaseException as exc:  # pragma: no cover
+                errors.append(exc)
+
+        def flood_prune_and_exclusive() -> None:
+            try:
+                sync_in_fetch.wait(timeout=5.0)
+                for idx in range(30):
+                    with gate.checkout_slot(f'local:p05-rec-other-{idx}'):
+                        pass
+                    gate.prune_idle_slots()
+                with gate.exclusive_permit(scope_a, timeout_seconds=5.0):
+                    if not allow_sync_finish.is_set():
+                        exclusive_entered_during_sync.set()
+            except BaseException as exc:  # pragma: no cover
+                errors.append(exc)
+
+        t_rec = threading.Thread(target=run_sync_receipt)
+        t_race = threading.Thread(target=flood_prune_and_exclusive)
+        t_rec.start()
+        self.assertTrue(sync_in_fetch.wait(timeout=5.0))
+        t_race.start()
+        time.sleep(0.03)
+        # Exclusive MUST stay blocked on the exact same checked-out slot while sync receipt is in flight.
+        self.assertFalse(exclusive_entered_during_sync.is_set())
+        allow_sync_finish.set()
+        t_rec.join(timeout=5.0)
+        t_race.join(timeout=5.0)
+        self.assertEqual(errors, [])
+        self.assertFalse(exclusive_entered_during_sync.is_set())
+
+        # Boundary ledger MUST retain the dispatched receipt entry on the non-evicted slot!
+        boundary_sync = gate.assess_already_dispatched(scope_a, revoked_root_ids=('root_receipt_sync',))
+        self.assertTrue(boundary_sync.already_left_boundary)
+        self.assertTrue(any(e.dispatch_id == 'receipt:act_sync_p05' for e in boundary_sync.dispatched_records))
+
+        # 2. Async async_dispatch_committed_receipt ALSO holds checkout_refcount against eviction & exclusive!
+        receipt_async = CommittedReceipt(
+            action_id='act_async_p05',
+            status='SAVED',
+            trip_version=2,
+            basis_id='basis_2',
+            display_fields=(
+                ReceiptDisplayField(
+                    key='summary',
+                    text='Saved dinner stop',
+                    provenance=ProvenanceClosure(
+                        item_root_ids=frozenset({'root_receipt_async'}),
+                        rank_root_ids=frozenset(),
+                        provenance_complete=True,
+                    ),
+                ),
+            ),
+            snapshot_memory_epoch=1,
+        )
+
+        async def _verify_async_receipt() -> None:
+            in_fetch = asyncio.Event()
+            release_fetch = asyncio.Event()
+            exclusive_barge_in = False
+
+            async def fetch_async() -> CurrentAccountFenceState:
+                in_fetch.set()
+                await asyncio.wait_for(release_fetch.wait(), timeout=5.0)
+                return current_state
+
+            task_receipt = asyncio.create_task(
+                gate.async_dispatch_committed_receipt(
+                    scope_a,
+                    principal_a,
+                    DispatchChannel.SSE_INITIAL,
+                    receipt_async,
+                    fetch_current_state=fetch_async,
+                    timeout_seconds=5.0,
+                )
+            )
+            await asyncio.wait_for(in_fetch.wait(), timeout=5.0)
+            for idx in range(30):
+                with gate.checkout_slot(f'local:p05-async-other-{idx}'):
+                    pass
+                gate.prune_idle_slots()
+
+            async def try_exclusive() -> None:
+                nonlocal exclusive_barge_in
+                async with gate.async_exclusive_permit(scope_a, timeout_seconds=5.0):
+                    if not release_fetch.is_set():
+                        exclusive_barge_in = True
+
+            task_exc = asyncio.create_task(try_exclusive())
+            await asyncio.sleep(0.03)
+            self.assertFalse(exclusive_barge_in)
+            release_fetch.set()
+            projected = await task_receipt
+            await task_exc
+            self.assertEqual(projected.status, 'SAVED')
+            self.assertFalse(exclusive_barge_in)
+
+        asyncio.run(_verify_async_receipt())
+        boundary_after = gate.assess_already_dispatched(scope_a, revoked_root_ids=('root_receipt_async',))
+        self.assertTrue(boundary_after.already_left_boundary)
+        self.assertTrue(any(e.dispatch_id == 'receipt:act_async_p05' for e in boundary_after.dispatched_records))
 
 
 class TestColdStartMemoryEpochDeadlockBreak(unittest.TestCase):

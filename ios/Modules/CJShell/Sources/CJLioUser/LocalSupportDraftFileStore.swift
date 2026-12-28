@@ -18,6 +18,24 @@ final class LocalSupportDraftSerialQueue: @unchecked Sendable {
     private let queue = DispatchQueue(label: "space.go2china.lio.local-support-draft.io", qos: .userInitiated)
     private let epochLock = NSLock()
     private var clearEpochs: [String: UInt64] = [:]
+    private var writeGenerations: [String: UInt64] = [:]
+
+    private final class CancellationFlag: @unchecked Sendable {
+        private let lock = NSLock()
+        private var cancelled = false
+
+        func cancel() {
+            lock.lock()
+            cancelled = true
+            lock.unlock()
+        }
+
+        var isCancelled: Bool {
+            lock.lock()
+            defer { lock.unlock() }
+            return cancelled
+        }
+    }
 
     func currentEpoch(for scopeKey: String) -> UInt64 {
         epochLock.lock()
@@ -34,15 +52,40 @@ final class LocalSupportDraftSerialQueue: @unchecked Sendable {
         return next
     }
 
+    func currentWriteGeneration(for scopeKey: String) -> UInt64 {
+        epochLock.lock()
+        defer { epochLock.unlock() }
+        return writeGenerations[scopeKey, default: 0]
+    }
+
+    @discardableResult
+    func advanceWriteGeneration(for scopeKey: String) -> UInt64 {
+        epochLock.lock()
+        defer { epochLock.unlock() }
+        let next = writeGenerations[scopeKey, default: 0] &+ 1
+        writeGenerations[scopeKey] = next
+        return next
+    }
+
     func run<T: Sendable>(_ work: @escaping @Sendable () throws -> T) async throws -> T {
-        try await withCheckedThrowingContinuation { continuation in
-            queue.async {
-                do {
-                    continuation.resume(returning: try work())
-                } catch {
-                    continuation.resume(throwing: error)
+        try Task.checkCancellation()
+        let flag = CancellationFlag()
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                queue.async {
+                    if flag.isCancelled {
+                        continuation.resume(throwing: CancellationError())
+                        return
+                    }
+                    do {
+                        continuation.resume(returning: try work())
+                    } catch {
+                        continuation.resume(throwing: error)
+                    }
                 }
             }
+        } onCancel: {
+            flag.cancel()
         }
     }
 

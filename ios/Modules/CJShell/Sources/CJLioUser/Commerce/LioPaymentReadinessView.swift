@@ -69,7 +69,12 @@ enum LioPaymentReadinessStep: String, CaseIterable, Identifiable, Sendable {
 /// Pure progress state for the Payment Readiness self-check checklist (stored locally only).
 struct LioPaymentReadinessState: Equatable, Sendable {
     static let storageKey = "lio.paymentReadiness.completed"
-    static let filename = "payment-readiness.json"
+    static let directoryName = LioAccountFolders.paymentReadinessDirectoryName
+    static let filename = LioAccountFolders.paymentReadinessFileName
+
+    static func storageDirectory(inMessageDirectory directory: URL) -> URL {
+        LioAccountFolders.paymentReadiness(inMessageDirectory: directory)
+    }
 
     private(set) var completed: Set<LioPaymentReadinessStep>
 
@@ -165,9 +170,15 @@ struct LioPaymentReadinessView: View {
     var affiliateConfig: LioAffiliateConfig = .fromBundle()
     var defaults: UserDefaults = .standard
 
-    @Environment(\.lioRoadbookDirectory) private var accountDirectory
+    @Environment(\.lioMessageDirectory) private var messageDirectory
+    @Environment(\.lioRoadbookDirectory) private var roadbookDirectory
     @State private var state = LioPaymentReadinessState()
     @State private var safariTarget: LioSafariDestination?
+
+    private var paymentDirectory: URL? {
+        let root = messageDirectory ?? LioReturnHotelTools.messageDirectory(roadbookDirectory: roadbookDirectory)
+        return root.map(LioPaymentReadinessState.storageDirectory(inMessageDirectory:))
+    }
 
     private var wiseLink: LioAffiliateLinkResult {
         LioAffiliateLinkBuilder.buildWiseURL(config: affiliateConfig)
@@ -191,21 +202,21 @@ struct LioPaymentReadinessView: View {
         .navigationTitle(language.text("Payment readiness", "支付开通体检"))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { reloadState() }
-        .onChange(of: accountDirectory) { _, _ in reloadState() }
+        .onChange(of: paymentDirectory) { _, _ in reloadState() }
         .lioInAppSafari(item: $safariTarget, language: language)
     }
 
     private func reloadState() {
-        if let accountDirectory {
-            state = LioPaymentReadinessState.load(from: accountDirectory)
+        if let paymentDirectory {
+            state = LioPaymentReadinessState.load(from: paymentDirectory)
         } else {
             state = LioPaymentReadinessState.load(defaults: defaults)
         }
     }
 
     private func persistState() {
-        if let accountDirectory {
-            try? state.save(in: accountDirectory)
+        if let paymentDirectory {
+            try? state.save(in: paymentDirectory)
         } else {
             state.save(defaults: defaults)
         }

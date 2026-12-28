@@ -62,6 +62,7 @@ final class LocalSupportDraft {
     @ObservationIgnored private var debounceTaskID: UInt64 = 0
     @ObservationIgnored private(set) var scheduledDebounceTaskCount = 0
     @ObservationIgnored private var activeIOTask: Task<Void, Never>?
+    @ObservationIgnored private var activeIOTaskID: UInt64 = 0
     @ObservationIgnored private var queuedOperation: PendingAsyncOp?
     @ObservationIgnored private var ioGeneration: UInt64 = 0
 
@@ -196,6 +197,7 @@ final class LocalSupportDraft {
         }
         guard let op = pendingOp else { return }
         ioGeneration &+= 1
+        activeIOTaskID &+= 1
         activeIOTask?.cancel()
         activeIOTask = nil
         queuedOperation = nil
@@ -280,9 +282,13 @@ final class LocalSupportDraft {
         let storage = self.storage
         let firstOp = op
         queuedOperation = nil
+        activeIOTaskID &+= 1
+        let taskID = activeIOTaskID
         activeIOTask = Task { @MainActor [weak self] in
             defer {
-                self?.activeIOTask = nil
+                if let self, self.activeIOTaskID == taskID {
+                    self.activeIOTask = nil
+                }
             }
             var currentOp: PendingAsyncOp? = firstOp
             var currentGen = initialGeneration

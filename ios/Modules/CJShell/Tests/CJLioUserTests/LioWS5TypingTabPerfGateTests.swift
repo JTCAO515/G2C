@@ -607,7 +607,7 @@ struct LioWS5TypingTabPerfGateTests {
 
         // 3. Zero main-thread synchronous reload/write calls on hot tab-switch & support-draft paths.
         #expect(localSupportEditor.contains("await draft.loadAsync()"))
-        #expect(localSupportEditor.contains("draft.flush()"))
+        #expect(localSupportEditor.contains("draft.flushSynchronously()"))
         #expect(mePages.contains("await myCardsModel.reloadAsync()"))
         #expect(!mePages.contains("myCardsModel.reload()"))
         #expect(tripHome.contains("await model.reloadAsync()"))

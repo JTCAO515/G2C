@@ -52,10 +52,7 @@ struct LioLocalSupportDraftEditor: View {
             editorText = draft.text
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .inactive {
-                draft.flush()
-                draft.flushSynchronously()
-            } else if phase == .background {
+            if phase == .inactive || phase == .background {
                 draft.flushSynchronously()
             }
         }

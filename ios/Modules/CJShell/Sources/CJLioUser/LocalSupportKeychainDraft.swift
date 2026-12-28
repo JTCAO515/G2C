@@ -86,6 +86,7 @@ import Security
     ) throws {
         try queue.sync {
             _ = queue.advanceEpoch(for: epochKey)
+            _ = queue.advanceWriteGeneration(for: epochKey)
             try makeIO().clear()
         }
     }
@@ -115,6 +116,9 @@ import Security
                     guard queue.currentEpoch(for: epochKey) == capturedEpoch else {
                         throw Failure.inactiveScope
                     }
+                    // Advance monotonic writeGeneration so any in-flight cancelled/stale saveAsync
+                    // cannot overwrite this newer synchronous flush even if already queued.
+                    _ = queue.advanceWriteGeneration(for: epochKey)
                     try makeIO().save(value)
                 }
             },
@@ -123,6 +127,7 @@ import Security
                 try Self.clearScoped(queue: queue, epochKey: epochKey, makeIO: makeIO)
             },
             loadAsync: {
+                try Task.checkCancellation()
                 guard let capturedEpoch: UInt64 = await MainActor.run(body: {
                     guard isCurrent() else { return nil }
                     return queue.currentEpoch(for: epochKey)
@@ -130,6 +135,7 @@ import Security
                     throw Failure.inactiveScope
                 }
                 if let beforeAsyncEnqueue { await beforeAsyncEnqueue() }
+                try Task.checkCancellation()
                 let loaded = try await queue.run {
                     guard queue.currentEpoch(for: epochKey) == capturedEpoch else {
                         throw Failure.inactiveScope
@@ -144,36 +150,46 @@ import Security
                 return loaded
             },
             saveAsync: { value in
-                guard let capturedEpoch: UInt64 = await MainActor.run(body: {
+                try Task.checkCancellation()
+                guard let captured: (epoch: UInt64, writeGen: UInt64) = await MainActor.run(body: {
                     guard isCurrent() else { return nil }
-                    return queue.currentEpoch(for: epochKey)
+                    return (queue.currentEpoch(for: epochKey), queue.advanceWriteGeneration(for: epochKey))
                 }) else {
                     throw Failure.inactiveScope
                 }
                 if let beforeAsyncEnqueue { await beforeAsyncEnqueue() }
+                try Task.checkCancellation()
                 try await queue.run {
-                    guard queue.currentEpoch(for: epochKey) == capturedEpoch else {
+                    guard queue.currentEpoch(for: epochKey) == captured.epoch else {
                         throw Failure.inactiveScope
+                    }
+                    guard queue.currentWriteGeneration(for: epochKey) == captured.writeGen else {
+                        throw CancellationError()
                     }
                     try makeIO().save(value)
                 }
                 guard await MainActor.run(body: {
-                    isCurrent() && queue.currentEpoch(for: epochKey) == capturedEpoch
+                    isCurrent() && queue.currentEpoch(for: epochKey) == captured.epoch
                 }) else {
                     throw Failure.inactiveScope
                 }
             },
             clearAsync: {
-                guard let capturedEpoch: UInt64 = await MainActor.run(body: {
+                try Task.checkCancellation()
+                guard let captured: (epoch: UInt64, writeGen: UInt64) = await MainActor.run(body: {
                     guard isCurrent() else { return nil }
-                    return queue.currentEpoch(for: epochKey)
+                    return (queue.currentEpoch(for: epochKey), queue.advanceWriteGeneration(for: epochKey))
                 }) else {
                     throw Failure.inactiveScope
                 }
                 if let beforeAsyncEnqueue { await beforeAsyncEnqueue() }
+                try Task.checkCancellation()
                 try await queue.run {
-                    guard queue.currentEpoch(for: epochKey) == capturedEpoch else {
+                    guard queue.currentEpoch(for: epochKey) == captured.epoch else {
                         throw Failure.inactiveScope
+                    }
+                    guard queue.currentWriteGeneration(for: epochKey) == captured.writeGen else {
+                        throw CancellationError()
                     }
                     try makeIO().clear()
                 }

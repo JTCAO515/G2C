@@ -85,7 +85,7 @@ enum LioRoadbookPDF {
         var folder = directory
         var dirValues = URLResourceValues()
         dirValues.isExcludedFromBackup = true
-        try? folder.setResourceValues(dirValues)
+        try folder.setResourceValues(dirValues)
         var url = directory.appendingPathComponent(fileName(for: roadbook, language: language))
         #if os(iOS)
         try data(for: roadbook, language: language).write(to: url, options: [.atomic, .completeFileProtection])
@@ -94,7 +94,7 @@ enum LioRoadbookPDF {
         #endif
         var fileValues = URLResourceValues()
         fileValues.isExcludedFromBackup = true
-        try? url.setResourceValues(fileValues)
+        try url.setResourceValues(fileValues)
         return url
     }
 

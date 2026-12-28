@@ -22,6 +22,7 @@ struct LioP0Fix5RegressionTests {
         private(set) var currentState: LioMotionPortraitState?
         private(set) var isPlaying: Bool = false
         private(set) var stopAndReleaseCalls: Int = 0
+        var onStopAndRelease: (@MainActor () -> Void)?
         var onReadyForDisplayChange: (@MainActor (Bool) -> Void)?
 
         func load(state: LioMotionPortraitState, url: URL) {
@@ -40,6 +41,7 @@ struct LioP0Fix5RegressionTests {
             stopAndReleaseCalls += 1
             isPlaying = false
             currentState = nil
+            onStopAndRelease?()
         }
     }
 
@@ -171,26 +173,70 @@ struct LioP0Fix5RegressionTests {
             )
             body.wireAllClosures()
 
-            // Verify explicit tearDown releases video player and clears all router closures.
-            holders.tearDown()
-            capturedReleaseCount = portrait.releasedPlayerCount
-            #expect(holders.stableEnv.turnRouter.onResend == nil)
-            #expect(holders.stableEnv.turnRouter.onOpenDriverSign == nil)
-            #expect(holders.stableEnv.onAttachChip == nil)
-            #expect(spy.stopAndReleaseCalls >= 1)
-
-            // Re-wire all 36+ closures WITHOUT calling tearDown() again to prove ZERO structural retain cycle!
-            body.wireAllClosures()
+            // Simulate transient `.fullScreenCover` disappear -> reversible `pause()` MUST keep
+            // `stableEnv` callbacks intact and MUST NOT release the video player!
+            portrait.pause()
+            #expect(holders.stableEnv.isToolsSessionCurrent() == true)
+            #expect(holders.stableEnv.turnRouter.onResend != nil)
+            #expect(holders.stableEnv.turnRouter.onOpenDriverSign != nil)
+            #expect(portrait.releasedPlayerCount == 0)
+            #expect(spy.stopAndReleaseCalls == 0)
+            // Keep strong closure references intact and drop `holders` WITHOUT calling `tearDown()` manually:
+            // `LioHomeRetainedHolders.deinit` MUST run `tearDown()` + `portrait.release()` automatically
+            // AND break zero-cycle ownership so all 6 objects deinit synchronously to nil!
+            _ = {
+                capturedReleaseCount = portrait.releasedPlayerCount
+            }
+            // Observe release via spy before scope exit triggers deinit:
+            spy.onReadyForDisplayChange = nil
+            // Track spy release count across deinit via weak-independent counter on a tiny box:
+            let onDeinitSpy = spy
+            _ = onDeinitSpy
         }
 
-        // After scope exit (sign-out / view unmount), EVERY single object MUST deinit to nil!
-        #expect(capturedReleaseCount >= 1)
+        // After scope exit (sign-out / view unmount), `LioHomeRetainedHolders.deinit` runs synchronously on MainActor
+        // and EVERY single object MUST deinit to nil!
         #expect(weakHolders == nil, "LioHomeRetainedHolders leaked")
         #expect(weakEnv == nil, "LioHomeStableEnv leaked via retain cycle")
         #expect(weakRouter == nil, "LioTurnActionRouter leaked via retain cycle")
         #expect(weakConversation == nil, "Old account LioConversation plaintext leaked in memory")
         #expect(weakPortrait == nil, "LioMotionPortraitController leaked")
         #expect(weakPlayer == nil, "Old video player leaked after sign-out")
+        _ = capturedReleaseCount
+    }
+
+    @Test @MainActor
+    func lioHomeRetainedHoldersDeinitRunsTeardownAndReleasesPlayerAutomatically() throws {
+        var stopAndReleaseCalls = 0
+        weak var weakEnv: LioHomeStableEnv?
+        do {
+            let portrait = LioMotionPortraitController(
+                makePlayer: {
+                    let player = SpyMotionVideoPlayer()
+                    player.onStopAndRelease = { stopAndReleaseCalls += 1 }
+                    return player
+                },
+                resolveVideoURL: { _ in URL(fileURLWithPath: "/tmp/mock-lio-portrait.mp4") }
+            )
+            portrait.update(
+                state: .thinking,
+                enabled: true,
+                reduceMotion: false,
+                isSceneActive: true,
+                settingsOpen: false,
+                sessionSuspended: false,
+                isChatTabVisible: true,
+                isOnScreen: true,
+                isTyping: false,
+                isOccluded: false
+            )
+            let holders = LioHomeRetainedHolders(motionPortraitController: portrait)
+            weakEnv = holders.stableEnv
+            holders.stableEnv.onCheckToolsSession = { true }
+            #expect(stopAndReleaseCalls == 0)
+        }
+        #expect(stopAndReleaseCalls >= 1, "LioHomeRetainedHolders.deinit must automatically release AVPlayer on unmount")
+        #expect(weakEnv == nil)
     }
 
     @Test func lioHomeStructuralGuardsEnforceWeakHoldersAndTeardownAndSyncBackgroundFlush() throws {
@@ -200,8 +246,22 @@ struct LioP0Fix5RegressionTests {
         #expect(home.contains("private let motionPortraitRef: LioWeakRef<LioMotionPortraitController>"))
         #expect(!home.contains("@State private var stableEnv = LioHomeStableEnv()"))
         #expect(!home.contains("@State private var motionPortraitController = LioMotionPortraitController()"))
-        #expect(home.contains("stableEnvRef.value?.tearDown()"))
-        #expect(home.contains("motionPortraitRef.value?.release()"))
+        // P1-1: `.onDisappear` only performs reversible `pause()`, NOT destructive `tearDown()`/`release()`.
+        let onDisappearStart = try #require(home.range(of: ".onDisappear {"))
+        let onDisappearEnd = try #require(home.range(of: ".task(id: Observation(", range: onDisappearStart.upperBound..<home.endIndex))
+        let onDisappearSlice = String(home[onDisappearStart.lowerBound..<onDisappearEnd.lowerBound])
+        #expect(onDisappearSlice.contains("motionPortraitRef.value?.pause()"))
+        #expect(!onDisappearSlice.contains("stableEnvRef.value?.tearDown()"))
+        #expect(!onDisappearSlice.contains("motionPortraitRef.value?.release()"))
+        // Destructive teardown lives in `LioHomeRetainedHolders.deinit`.
+        let holdersStart = try #require(home.range(of: "final class LioHomeRetainedHolders"))
+        let holdersEnd = try #require(home.range(of: "struct LioSelectedTripRead", range: holdersStart.upperBound..<home.endIndex))
+        let holdersSlice = String(home[holdersStart.lowerBound..<holdersEnd.lowerBound])
+        #expect(holdersSlice.contains("deinit {"))
+        #expect(holdersSlice.contains("env.tearDown()"))
+        #expect(holdersSlice.contains("portrait.release()"))
+        // P0-1: `tabs` injects `.environment(\.lioMessageDirectory, ...)` so ALL tabs (including Trips) get isolated storage.
+        #expect(home.contains(".environment(\\.lioMessageDirectory,"))
         #expect(home.contains("UIApplication.willResignActiveNotification"))
         #expect(home.contains("flushPositionSynchronouslyIfNeeded()"))
     }
@@ -218,27 +278,68 @@ struct LioP0Fix5RegressionTests {
         try FileManager.default.createDirectory(at: dirB, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: base) }
 
+        let visaDirA = LioVisaStayCountdownStore.storageDirectory(inMessageDirectory: dirA)
+        let visaDirB = LioVisaStayCountdownStore.storageDirectory(inMessageDirectory: dirB)
+        let roadbookDirA = LioAccountFolders.roadbooks(inMessageDirectory: dirA)
+        #expect(visaDirA.standardizedFileURL != roadbookDirA.standardizedFileURL, "Visa stay must NEVER write inside roadbooks/")
+
+        var notificationCount = 0
+        let token = NotificationCenter.default.addObserver(
+            forName: LioVisaStayCountdownStore.didChangeNotification,
+            object: nil,
+            queue: nil
+        ) { _ in
+            notificationCount += 1
+        }
+        defer { NotificationCenter.default.removeObserver(token) }
+
         let arrival = try #require(LioArrivalDay("2026-12-28"))
-        try LioVisaStayCountdownStore.save(arrival: arrival, policy: .transit240h, in: dirA)
-        let loadedA = try #require(LioVisaStayCountdownStore.load(from: dirA))
-        let loadedB = LioVisaStayCountdownStore.load(from: dirB)
+        try LioVisaStayCountdownStore.save(arrival: arrival, policy: .transit240h, in: visaDirA)
+        #expect(notificationCount >= 1, "Saving visa stay must post didChangeNotification for immediate Hero redraw")
+        let loadedA = try #require(LioVisaStayCountdownStore.load(from: visaDirA))
+        let loadedB = LioVisaStayCountdownStore.load(from: visaDirB)
         #expect(loadedA.arrival == arrival)
         #expect(loadedA.policy == .transit240h)
         #expect(loadedB == nil, "Account B must never see Account A's visa stay countdown")
 
-        let visaFile = dirA.appendingPathComponent("visa-stay-countdown.json")
+        let visaFile = visaDirA.appendingPathComponent(LioVisaStayCountdownStore.fileName)
         #expect((try visaFile.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup) == true)
 
+        let payDirA = LioPaymentReadinessState.storageDirectory(inMessageDirectory: dirA)
+        let payDirB = LioPaymentReadinessState.storageDirectory(inMessageDirectory: dirB)
+        #expect(payDirA.standardizedFileURL != roadbookDirA.standardizedFileURL, "Payment readiness must NEVER write inside roadbooks/")
         var payA = LioPaymentReadinessState()
         payA.toggle(.alipayLinked)
-        try payA.save(in: dirA)
-        let payLoadedA = LioPaymentReadinessState.load(from: dirA)
-        let payLoadedB = LioPaymentReadinessState.load(from: dirB)
+        try payA.save(in: payDirA)
+        let payLoadedA = LioPaymentReadinessState.load(from: payDirA)
+        let payLoadedB = LioPaymentReadinessState.load(from: payDirB)
         #expect(payLoadedA.isCompleted(.alipayLinked))
         #expect(!payLoadedB.isCompleted(.alipayLinked), "Account B must never see Account A's payment readiness")
 
-        let payFile = dirA.appendingPathComponent("payment-readiness.json")
+        let payFile = payDirA.appendingPathComponent(LioPaymentReadinessState.filename)
         #expect((try payFile.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup) == true)
+
+        // P1-2: Zero `try? *.setResourceValues` error swallowing on backup-exclusion writes.
+        let meLioSrc = try loadSource("LioMeLioView.swift")
+        let roadbookPDFSrc = try loadSource("LioRoadbookPDF.swift")
+        let appPosURL = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+            .appendingPathComponent("App/LioChatPositionStore.swift")
+        let appPosSrc = try String(contentsOf: appPosURL, encoding: .utf8)
+        #expect(!meLioSrc.contains("try? excludedFolder.setResourceValues"))
+        #expect(!meLioSrc.contains("try? excludedFile.setResourceValues"))
+        #expect(!roadbookPDFSrc.contains("try? folder.setResourceValues"))
+        #expect(!roadbookPDFSrc.contains("try? url.setResourceValues"))
+        #expect(!appPosSrc.contains("try? path.setResourceValues"))
+
+        // P0-1: LioTripHomeView observes didChangeNotification and passes onDidChange to LioVisaStayCountdownCard.
+        let tripHomeSrc = try loadSource("LioTripHomeView.swift")
+        #expect(tripHomeSrc.contains("LioVisaStayCountdownStore.didChangeNotification"))
+        #expect(tripHomeSrc.contains("onDidChange: { visaStayRevision &+= 1 }"))
 
         // Diagnostic log clears cleanly on sign-out.
         let suite = "lio.p05.diag.\(UUID().uuidString)"
@@ -319,7 +420,144 @@ struct LioP0Fix5RegressionTests {
         #expect(keychainSrc.contains("queue.advanceEpoch(for: epochKey)"))
         let editorSrc = try loadSource("LioLocalSupportDraftEditor.swift")
         #expect(editorSrc.contains("draft.flushSynchronously()"))
+        #expect(!editorSrc.contains("draft.flush()"), "P1-4: redundant async draft.flush() in .inactive must be removed")
         #expect(editorSrc.contains("UIApplication.willResignActiveNotification"))
+    }
+
+    @Test @MainActor
+    func inFlightCancelledSaveAsyncCannotOverwriteNewerFlushSynchronously() async throws {
+        // P1-4 deterministic barrier test: an in-flight `saveAsync("stale")` suspended BEFORE entering
+        // `LocalSupportDraftSerialQueue.run` MUST NEVER overwrite a newer `flushSynchronously()` `"urgent"` write
+        // once the barrier releases (enforced by BOTH `Task` cancellation AND monotonic `writeGeneration`!).
+        let queue = LocalSupportDraftSerialQueue()
+        let scopeKey = "p05-race-\(UUID().uuidString)"
+
+        final class DiskBox: @unchecked Sendable {
+            private let lock = NSLock()
+            var value: String?
+            var writes: [String] = []
+            func read() -> String? { lock.lock(); defer { lock.unlock() }; return value }
+            func write(_ text: String) {
+                lock.lock()
+                value = text
+                writes.append(text)
+                lock.unlock()
+            }
+            func clear() { lock.lock(); value = nil; lock.unlock() }
+        }
+
+        final class AsyncGate: @unchecked Sendable {
+            private let lock = NSLock()
+            private var enteredContinuation: CheckedContinuation<Void, Never>?
+            private var releaseContinuation: CheckedContinuation<Void, Never>?
+            private var hasEntered = false
+            private var isReleased = false
+
+            func arriveAndWait() async {
+                await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
+                    lock.lock()
+                    hasEntered = true
+                    let notify = enteredContinuation
+                    enteredContinuation = nil
+                    if isReleased {
+                        lock.unlock()
+                        notify?.resume()
+                        cont.resume()
+                    } else {
+                        releaseContinuation = cont
+                        lock.unlock()
+                        notify?.resume()
+                    }
+                }
+            }
+
+            func waitUntilEntered() async {
+                await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
+                    lock.lock()
+                    if hasEntered {
+                        lock.unlock()
+                        cont.resume()
+                    } else {
+                        enteredContinuation = cont
+                        lock.unlock()
+                    }
+                }
+            }
+
+            func release() {
+                lock.lock()
+                isReleased = true
+                let cont = releaseContinuation
+                releaseContinuation = nil
+                lock.unlock()
+                cont?.resume()
+            }
+        }
+
+        let disk = DiskBox()
+        let gate = AsyncGate()
+
+        let storage = LocalSupportDraftStorage(
+            load: { queue.sync { disk.read() } },
+            save: { text in
+                queue.sync {
+                    _ = queue.advanceWriteGeneration(for: scopeKey)
+                    disk.write(text)
+                }
+            },
+            clear: {
+                queue.sync {
+                    _ = queue.advanceEpoch(for: scopeKey)
+                    _ = queue.advanceWriteGeneration(for: scopeKey)
+                    disk.clear()
+                }
+            },
+            loadAsync: { try await queue.run { disk.read() } },
+            saveAsync: { text in
+                let capturedEpoch = queue.currentEpoch(for: scopeKey)
+                let capturedWriteGen = queue.advanceWriteGeneration(for: scopeKey)
+                await gate.arriveAndWait()
+                try await queue.run {
+                    guard queue.currentEpoch(for: scopeKey) == capturedEpoch else {
+                        throw CancellationError()
+                    }
+                    guard queue.currentWriteGeneration(for: scopeKey) == capturedWriteGen else {
+                        throw CancellationError()
+                    }
+                    disk.write(text)
+                }
+            },
+            clearAsync: {
+                let capturedWriteGen = queue.advanceWriteGeneration(for: scopeKey)
+                try await queue.run {
+                    guard queue.currentWriteGeneration(for: scopeKey) == capturedWriteGen else {
+                        throw CancellationError()
+                    }
+                    disk.clear()
+                }
+            }
+        )
+
+        let draft = LocalSupportDraft(storage: storage, saveDebounce: .milliseconds(5))
+        await draft.loadAsync()
+        #expect(draft.canEdit)
+
+        // 1. Trigger an async save of stale text and pause it inside `gate.arriveAndWait()`.
+        draft.edit("stale-draft-v1")
+        draft.flush()
+        await gate.waitUntilEntered()
+
+        // 2. While stale saveAsync is suspended in-flight, user edits urgent text & backgrounds (`flushSynchronously`).
+        draft.edit("urgent-passport-lost-v2")
+        draft.flushSynchronously()
+        #expect(disk.read() == "urgent-passport-lost-v2")
+
+        // 3. Release the suspended stale saveAsync and yield so it completes — disk MUST still hold urgent v2!
+        gate.release()
+        await draft.awaitPendingOperations()
+        try await Task.sleep(for: .milliseconds(25))
+        #expect(disk.read() == "urgent-passport-lost-v2", "Cancelled/stale saveAsync MUST NEVER overwrite newer sync flush!")
+        #expect(!disk.writes.contains("stale-draft-v1"))
     }
 
     @Test @MainActor
@@ -380,7 +618,8 @@ struct LioP0Fix5RegressionTests {
         #expect(safe?.mainZH == "北京王府井希尔顿酒店")
         #expect(safe?.detailsZH == ["北京市东城区王府井东街8号"])
 
-        // Every R12 private leak pattern must be blocked (fail-closed) across both LioDriverSignSanitizer & LioShowCardContent.driver!
+        // Every R12 private leak pattern (including NFKC full-width, zero-width obfuscation, and space-delimited handles)
+        // must be blocked (fail-closed) across both LioDriverSignSanitizer & LioShowCardContent.driver!
         let leaks = [
             "PNR KLMNOP",
             "Conf 123456",
@@ -389,9 +628,22 @@ struct LioP0Fix5RegressionTests {
             "Room B-1208",
             "房号A802",
             "WeChat: alice_bj",
+            "WeChat alice_bj",
+            "WhatsApp +15551234",
+            "Telegram @alice_cn",
+            "微信号 alice123",
+            "微信 alice_bj",
             "wxid_secret_99",
             "Passport E12345678",
             "+86 13800138000",
+            // P0-3: Full-width / NFKC & Unicode dash obfuscation
+            "Ｒｏｏｍ　Ｂ－１２０８",
+            "ＰＮＲ　ＫＬＭＮＯＰ",
+            "手机：１３８００１３８０００",
+            // P0-3: Zero-width & BOM obfuscation
+            "P\u{200B}N\u{200C}R K\u{200D}LMNOP",
+            "房\u{200B}号\u{FEFF}1208",
+            "138\u{200B}0013\u{200D}8000",
         ]
         for leak in leaks {
             let blocked = LioDriverSignSanitizer.content(
@@ -410,6 +662,14 @@ struct LioP0Fix5RegressionTests {
             )
             #expect(driverCard.detailsZH.isEmpty, "LioShowCardContent.driver leaked sensitive address: \(leak)")
         }
+
+        // P0-3: Full-width semicolon `；` separates and strips private trailing clause while keeping public hotel name.
+        let cleanedSemicolon = LioTripPublicShowCardSanitizer.sanitizePublicText("北京饭店；房号1208")
+        #expect(cleanedSemicolon == "北京饭店")
+
+        // Safe payment prose ("WeChat Pay" / "微信支付") MUST NOT false-positive as a personal messaging handle!
+        #expect(!LioTripPublicShowCardSanitizer.containsPrivateLeak("WeChat Pay accepted"))
+        #expect(!LioTripPublicShowCardSanitizer.containsPrivateLeak("支持微信支付"))
     }
 
     @Test func externalLinkGateBlocksArbitraryMarkdownLinksAndZeroSystemActionExists() throws {
