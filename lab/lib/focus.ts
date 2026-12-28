@@ -24,7 +24,7 @@ export type Focus = {
   /** armKey of the reigning champion; absent or null while the live prompt is the one to beat. */
   champion?: string | null;
   receipts?: LearningReceipts; pendingRound?: string; attempt?: string;
-  /** Opus's plain-language report on this generation, written once the next generation exists. */
+  /** Active author model's plain-language report on this generation, written once the next generation exists. */
   digest?: Digest; digestTry?: DigestTry;
   /** Who scores this generation: 'single' — FOCUS_SCREEN_JUDGE alone; absent (before 12-15 evening) or 'double' — both. */
   jury?: Jury;

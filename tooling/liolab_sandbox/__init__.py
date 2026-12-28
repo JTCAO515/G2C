@@ -83,6 +83,7 @@ __all__ = [
     "HUMAN_BINARY_CHECKS",
     "LEGACY_SCORE_VERSION",
     "LOSS_MASK_VERSION",
+    "M5_GATE_VERSION",
     "RUBRIC_CHECKS",
     "RUBRIC_WEIGHT",
     "SANDBOX_VERSION",
@@ -94,6 +95,7 @@ __all__ = [
     "SplitIsolationReport",
     "annotate_pareto_guardrails",
     "assert_g2c_dataset_synthetic_only",
+    "audit_five_provider_whitelist",
     "build_demo_calibration_set",
     "build_verified_trajectory_pool",
     "canonical_json",
@@ -102,10 +104,19 @@ __all__ = [
     "cluster_paired_bootstrap",
     "compare_runs_paired",
     "compute_calibration_metrics",
+    "compute_deterministic_report_sha256",
     "compute_four_column_scorecard",
     "compute_pareto_frontier",
+    "detect_allergy_redline_violations",
+    "detect_medical_redline_violations",
+    "detect_safety_emergency_violations",
+    "detect_visa_redline_violations",
+    "evaluate_build109_v4_gate",
     "evaluate_candidate_guardrails",
     "evaluate_counterfactual_pair",
+    "evaluate_op_bench_gate",
+    "evaluate_safety_redline_gate",
+    "evaluate_sealed_holdout_gate",
     "exact_paired_mcnemar",
     "export_snapshot",
     "export_verified_trajectory_pool",
@@ -113,6 +124,7 @@ __all__ = [
     "find_pii_kinds",
     "judgy_bias_correction",
     "load_split",
+    "normalize_leakage_text",
     "pass_at_k",
     "pass_pow_k",
     "promote_to_regression_case",
@@ -120,6 +132,7 @@ __all__ = [
     "run_ablation_pruning",
     "run_benchmark",
     "run_case_replay",
+    "run_m5_release_gate",
     "run_split",
     "score_case_trials",
     "sha256_digest",
@@ -129,6 +142,30 @@ __all__ = [
     "validate_badcase_payload",
     "validate_calibration_label",
     "validate_fictionalized_case_payload",
+    "verify_global_five_dataset_isolation",
     "verify_loss_mask_compliance",
     "verify_split_isolation",
 ]
+
+
+def __getattr__(name: str):
+    if name in {
+        "M5_GATE_VERSION",
+        "audit_five_provider_whitelist",
+        "compute_deterministic_report_sha256",
+        "detect_allergy_redline_violations",
+        "detect_medical_redline_violations",
+        "detect_safety_emergency_violations",
+        "detect_visa_redline_violations",
+        "evaluate_build109_v4_gate",
+        "evaluate_op_bench_gate",
+        "evaluate_safety_redline_gate",
+        "evaluate_sealed_holdout_gate",
+        "normalize_leakage_text",
+        "run_m5_release_gate",
+        "verify_global_five_dataset_isolation",
+    }:
+        from . import m5_release_gate
+
+        return getattr(m5_release_gate, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

@@ -1,12 +1,27 @@
+import { readFile } from 'node:fs/promises';
+import { registerHooks } from 'node:module';
+import { extname } from 'node:path';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+
+const libRoot = new URL('../lib/', import.meta.url).href;
+registerHooks({
+  resolve(specifier, context, next) {
+    if (context.parentURL?.startsWith(libRoot) && specifier.startsWith('.')) {
+      if (!extname(specifier)) return next(specifier + '.ts', context);
+      if (specifier.endsWith('.json')) return { ...next(specifier, context), importAttributes: { type: 'json' } };
+    }
+    return next(specifier, context);
+  },
+});
 import {
   ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, CLAUDE_SONNET, COMPARISON_JURY,
   DEEPSEEK_FLASH, DEEPSEEK_PRO, EVALUATOR_POLICY, FOCUS_SCREEN_JUDGE, FOCUS_SCREEN_JUDGES,
   GEMINI_ARGON, GEMINI_CARBON, GPT_ASTRA, GPT_ASTRA_63, GPT_SOL, HY4, HY4_FLASH,
   JUDGE_MODELS, QWEN_FLASH, QWEN_MAX, REPORT_REVIEWERS, comparisonJudges, modelRole, permitted,
 } from '../lib/model-policy.ts';
-import { ACTIVE_PROVIDERS, arkEndpoints, googleThinkingLevel, isActiveProvider, languageModel, modelAllowed, providerReady, thinkingFields, thinkingMode } from '../lib/providers.ts';
+import { ACTIVE_PROVIDERS, arkEndpoints, googleThinkingLevel, isActiveProvider, languageModel, modelAllowed, providerReady, splitModel, thinkingFields, thinkingMode } from '../lib/providers.ts';
+import { priceFor } from '../lib/pricing.ts';
 
 test('ARK_ENDPOINTS maps model names to endpoints', () => {
   assert.deepEqual(arkEndpoints(''), {});
@@ -94,4 +109,68 @@ test('Qwen Flash uses its three native reasoning levels and thinkingMode labels 
   assert.equal(thinkingMode('dashscope/qwen3.8-flash', false, null), '不思考');
   assert.equal(thinkingMode('openai/gpt-6.2-sol', false, null), '最低推理（low）');
   assert.equal(thinkingMode('zhipu/glm-5.3', false, null), '默认思考（关不掉）');
+});
+
+test('5-provider whitelist audit: all 10 active models priced, env example clean, zero Anthropic active config', async () => {
+  const activeModels = [...new Set([
+    ...ANSWER_MODELS, ...JUDGE_MODELS, ...AUTHOR_MODELS, ...REPORT_REVIEWERS, ...FOCUS_SCREEN_JUDGES,
+  ])];
+  assert.equal(activeModels.length, 10);
+  const providersCovered = new Set<string>();
+  for (const model of activeModels) {
+    const { provider } = splitModel(model);
+    assert.ok(provider && isActiveProvider(provider.id), `non-active provider in roster: ${model}`);
+    assert.notEqual(provider.id, 'anthropic');
+    assert.ok(priceFor(model), `missing pricing for active model: ${model}`);
+    providersCovered.add(provider.id);
+  }
+  assert.deepEqual([...providersCovered].sort(), [...ACTIVE_PROVIDERS].sort());
+
+  const envExample = await readFile(new URL('../.env.example', import.meta.url), 'utf8');
+  assert.doesNotMatch(envExample, /ANTHROPIC_API_KEY|ARK_API_KEY|ZHIPU_API_KEY|MOONSHOT_API_KEY/);
+  for (const envVar of ['OPENAI_API_KEY=', 'GOOGLE_GENERATIVE_AI_API_KEY=', 'DASHSCOPE_API_KEY=', 'DEEPSEEK_API_KEY=', 'HUNYUAN_API_KEY=']) {
+    assert.ok(envExample.includes(envVar), `missing ${envVar} in lab/.env.example`);
+  }
+
+  const classifiersSrc = await readFile(new URL('../lib/decision/classifiers.ts', import.meta.url), 'utf8');
+  assert.match(classifiersSrc, /answerModel:\s*DEEPSEEK_FLASH/);
+  assert.match(classifiersSrc, /classifiers:\s*\[\]/);
+  assert.match(classifiersSrc, /const TYPESAFE_DISABLED\s*=\s*true/);
+  assert.match(classifiersSrc, /const ALIYUN_DISABLED\s*=\s*true/);
+
+  const harnessPageSrc = await readFile(new URL('../app/(lab)/harness/[id]/page.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(harnessPageSrc, /现为\s*Opus|之前有千问和\s*Opus/);
+
+  const contestantsPageSrc = await readFile(new URL('../app/(lab)/contestants/page.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(contestantsPageSrc, /volcengine\/|zhipu\/|anthropic\/|deepseek\/deepseek-v4-pro/);
+});
+
+test('runJev and runTongyi refuse calls at function level even when API keys are set', async () => {
+  const { classifier, DEFAULT_DECISION_SETTINGS } = await import('../lib/decision/classifiers.ts');
+  assert.deepEqual(DEFAULT_DECISION_SETTINGS.classifiers, []);
+  const prevTypesafe = process.env.TYPESAFE_API_KEY;
+  const prevDash = process.env.DASHSCOPE_API_KEY;
+  process.env.TYPESAFE_API_KEY = 'fake-test-key';
+  process.env.DASHSCOPE_API_KEY = 'fake-test-key';
+  try {
+    const jev = classifier('jev');
+    assert.ok(jev);
+    assert.equal(jev.ready(), false);
+    await assert.rejects(
+      () => jev.run([], 'Plan a 3-day trip to Beijing', DEFAULT_DECISION_SETTINGS),
+      /已停用 TypeSafe Jev/,
+    );
+    const tongyi = classifier('tongyi-intent');
+    assert.ok(tongyi);
+    assert.equal(tongyi.ready(), false);
+    await assert.rejects(
+      () => tongyi.run([], 'Plan a 3-day trip to Beijing', DEFAULT_DECISION_SETTINGS),
+      /已停用阿里云/,
+    );
+  } finally {
+    if (prevTypesafe === undefined) delete process.env.TYPESAFE_API_KEY;
+    else process.env.TYPESAFE_API_KEY = prevTypesafe;
+    if (prevDash === undefined) delete process.env.DASHSCOPE_API_KEY;
+    else process.env.DASHSCOPE_API_KEY = prevDash;
+  }
 });

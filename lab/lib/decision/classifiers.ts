@@ -10,6 +10,7 @@
 // Every call is made once. There is no retry anywhere here: a timeout is recorded as an error, the same rule the
 // product follows (ADR-0003: once a request may have reached the model, it is not sent again).
 import { callModel } from '../models';
+import { DEEPSEEK_FLASH } from '../model-policy';
 import { q } from '../db';
 import { jevRequest, llmSystem, parseJev, parseLlm, parseTongyi, priceOf, tongyiSystem, type Intent, type JevResponse, type Turn } from './shape';
 
@@ -60,8 +61,8 @@ export const DEFAULT_DECISION_SETTINGS: DecisionSettings = {
   e2ePerTick: 1,
   dailyClassifyCap: 400,
   dailyE2ECap: 24,
-  answerModel: 'dashscope/qwen4-max',
-  classifiers: ['jev', 'tongyi-intent', 'qwen4-max', 'qwen-flash'],
+  answerModel: DEEPSEEK_FLASH,
+  classifiers: [],
 };
 
 const SECRET = /(sk-|Bearer\s+)[\w.*-]{6,}/g;
@@ -82,7 +83,10 @@ async function recordUsage(model: string, ok: boolean, inputTokens: number, outp
 }
 
 // ---------- TypeSafe Jev ----------
+const TYPESAFE_DISABLED = true;
 async function runJev(history: Turn[], message: string, settings: DecisionSettings): Promise<Decision> {
+  // Strictly locked 5-provider whitelist: TypeSafe is outside ACTIVE_PROVIDERS. Refuse directly here as well.
+  if (TYPESAFE_DISABLED) throw new Error('Lab 已停用 TypeSafe Jev，不再调用非 5 家白名单供应商');
   const key = process.env.TYPESAFE_API_KEY;
   if (!key) throw new Error('没有 TYPESAFE_API_KEY');
   const usageKey = `typesafe/${settings.jevModel}`;
