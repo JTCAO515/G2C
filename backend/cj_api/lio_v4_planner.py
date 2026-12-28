@@ -2825,7 +2825,7 @@ class DualTrackPlanner:
     ) -> DualTrackPlanResult:
         if not defer_telemetry_emit:
             tracker.record_event('stop', verified=False)
-        record = tracker.finalize(outcome='verification_failed')
+        record = tracker.finalize(outcome='verification_failed', close_terminal=not defer_telemetry_emit)
         return DualTrackPlanResult(
             plan_id=request.plan_id,
             track=track,
@@ -2865,6 +2865,8 @@ class DualTrackPlanner:
             track=track,
             mono_ns_clock=self._mono_ns_clock,
         )
+        if tracker.picked_up_mono_ns is None:
+            tracker.mark_picked_up()
 
         # Reject empty legs cleanly (fail-closed, never IndexError)
         if not request.legs:
@@ -3249,7 +3251,7 @@ class DualTrackPlanner:
                 text=geo_validation.rendered.title,
             )
             tracker.record_event('end', verified=True)
-        record = tracker.finalize(outcome='verified')
+        record = tracker.finalize(outcome='verified', close_terminal=not _defer_telemetry_emit)
 
         return DualTrackPlanResult(
             plan_id=request.plan_id,
@@ -3307,6 +3309,8 @@ class DualTrackPlanner:
             track=track,
             mono_ns_clock=self._mono_ns_clock,
         )
+        if tracker.picked_up_mono_ns is None:
+            tracker.mark_picked_up()
         emitted: list[StoredTurnEvent] = []
         item_roots = frozenset(str(r) for r in item_root_ids)
         rank_roots = frozenset(str(r) for r in rank_root_ids)

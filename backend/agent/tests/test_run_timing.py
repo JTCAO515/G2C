@@ -83,3 +83,22 @@ def test_budget_rejection_records_its_terminal_on_the_timing_line(caplog):
     line, = timing_lines(caplog)
     assert 'first_text_ms=-' in line and 'terminal_ms=-' not in line
     assert line.endswith(' terminal=failed status=failed')
+
+
+def test_v4_lio_progress_effect_marks_first_progress_without_marking_first_text(caplog):
+    # #2467 / #2505: v4 planning progress (`lio_progress.1:`) counts as first_progress, NEVER first_text.
+    clock = Clock()
+    timing = RunTiming(Binding('scope', 'chat', 'g', 'v4-plan-msg', 'run-v4', 1), clock=clock, wall=lambda: 2000)
+    clock.now = 0.050
+    timing.observe('started', '')
+    clock.now = 0.350
+    timing.observe('effect_committed', 'lio_progress.1:{"stage":"verify","label":"正在核对景点"}')
+    clock.now = 2.800
+    timing.observe('text_delta', '第一天上午去越秀公园')
+    clock.now = 3.100
+    timing.observe('completed', '')
+    with caplog.at_level(logging.INFO, logger='cj_usage.audit'):
+        timing.log('completed')
+    line, = timing_lines(caplog)
+    assert 'first_progress_ms=350 first_text_ms=2800 terminal_ms=3100 terminal=completed status=completed' in line
+

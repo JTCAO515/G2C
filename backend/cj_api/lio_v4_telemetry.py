@@ -235,6 +235,10 @@ class TurnTelemetryRecord:
     # All 13 server-side segments
     segments: Mapping[str, SegmentStat]
     outcome: str
+    # Explicit L0 pickup/queue & non-text progress milestones (backward-compatible optional fields)
+    picked_up_mono_ns: int | None = None
+    queue_ms: float | None = None
+    t_first_progress_ms: float | None = None
 
     def segment_ms(self, name: str) -> float | None:
         stat = self.segments.get(name)
@@ -259,6 +263,10 @@ class TurnTelemetryRecord:
             'region': self.region,
             'intent': self.intent,
             'track': self.track,
+            'accepted_mono_ns': self.accept_mono_ns,
+            'picked_up_mono_ns': self.picked_up_mono_ns,
+            'queue_ms': self.queue_ms,
+            't_first_progress_ms': self.t_first_progress_ms,
             't_useful_ms': self.t_useful_ms,
             't_text_ms': self.t_text_ms,
             't_model_ms': self.t_model_ms,
@@ -312,10 +320,14 @@ class TurnTelemetryTracker:
         }
         self._active_starts: dict[str, int] = {}
 
+        self._picked_up_mono_ns: int | None = None
+        self._queue_ms: float | None = None
+        self._t_first_progress_ms: float | None = None
         self._t_useful_ms: float | None = None
         self._t_text_ms: float | None = None
         self._t_model_ms: float | None = None
         self._t_complete_ms: float | None = None
+        self._terminal_recorded: bool = False
         self._t_save_ms: float | None = None
         self._client_render_ms: float | None = None
 
@@ -332,6 +344,51 @@ class TurnTelemetryTracker:
     @property
     def accept_mono_ns(self) -> int:
         return self._accept_ns
+
+    @property
+    def picked_up_mono_ns(self) -> int | None:
+        with self._lock:
+            return self._picked_up_mono_ns
+
+    @property
+    def queue_ms(self) -> float | None:
+        with self._lock:
+            if self._queue_ms is not None:
+                return self._queue_ms
+            q_seg = self._segments['queue']
+            return q_seg.total_ms if q_seg.count > 0 else None
+
+    @property
+    def t_first_progress_ms(self) -> float | None:
+        with self._lock:
+            return self._t_first_progress_ms
+
+    def mark_picked_up(self, *, at_mono_ns: int | None = None) -> float:
+        """Record first worker/planner pickup timestamp (`accepted_at -> picked_up_at` = `queue_ms`).
+
+        Idempotent: the first pickup wins. Syncs the `'queue'` segment if not already recorded.
+        """
+        picked_ns = self.now_ns() if at_mono_ns is None else _validate_int_ns(at_mono_ns, 'at_mono_ns')
+        delta = monotonic_delta_ms(
+            self._accept_ns,
+            picked_ns,
+            start_domain='server_mono',
+            end_domain='server_mono',
+        )
+        with self._lock:
+            if self._picked_up_mono_ns is None:
+                self._picked_up_mono_ns = picked_ns
+                self._queue_ms = delta
+                if self._segments['queue'].count == 0:
+                    dur_ns = picked_ns - self._accept_ns
+                    self._segments['queue'] = SegmentStat(
+                        name='queue',
+                        total_ns=dur_ns,
+                        count=1,
+                        max_ns=dur_ns,
+                    )
+            assert self._queue_ms is not None
+            return self._queue_ms
 
     def now_ns(self) -> int:
         return _validate_int_ns(self._clock(), 'clock()')
@@ -440,6 +497,8 @@ class TurnTelemetryTracker:
 
             if kind == 'status' or kind == 'progress':
                 self._status_events_count += 1
+                if self._t_first_progress_ms is None:
+                    self._t_first_progress_ms = elapsed
                 return False
             if kind == 'skeleton':
                 self._skeleton_events_count += 1
@@ -457,7 +516,8 @@ class TurnTelemetryTracker:
                     self._rejected_useful_attempts += 1
                 return False
             if kind in TERMINAL_EVENT_KINDS:
-                if self._t_complete_ms is None:
+                if not self._terminal_recorded:
+                    self._terminal_recorded = True
                     self._t_complete_ms = elapsed
                 self._outcome = 'completed' if kind == 'end' else 'stopped'
                 return False
@@ -502,13 +562,28 @@ class TurnTelemetryTracker:
                 self._t_text_ms = elapsed
             return True
 
-    def finalize(self, *, outcome: str | None = None, at_mono_ns: int | None = None) -> TurnTelemetryRecord:
+    def finalize(
+        self,
+        *,
+        outcome: str | None = None,
+        at_mono_ns: int | None = None,
+        close_terminal: bool = True,
+    ) -> TurnTelemetryRecord:
         elapsed = self.elapsed_ms(at_mono_ns)
         with self._lock:
             if outcome is not None:
                 self._outcome = outcome
-            if self._t_complete_ms is None:
-                self._t_complete_ms = elapsed
+            effective_complete_ms = (
+                self._t_complete_ms
+                if self._terminal_recorded
+                else (elapsed if close_terminal else self._t_complete_ms)
+            )
+            q_seg = self._segments['queue']
+            effective_queue_ms = (
+                self._queue_ms
+                if self._queue_ms is not None
+                else (q_seg.total_ms if q_seg.count > 0 else None)
+            )
             return TurnTelemetryRecord(
                 turn_id=self.turn_id,
                 region=self.region,
@@ -518,7 +593,7 @@ class TurnTelemetryTracker:
                 t_useful_ms=self._t_useful_ms,
                 t_text_ms=self._t_text_ms,
                 t_model_ms=self._t_model_ms,
-                t_complete_ms=self._t_complete_ms,
+                t_complete_ms=effective_complete_ms,
                 t_save_ms=self._t_save_ms,
                 client_render_ms=self._client_render_ms,
                 has_useful_output=self._t_useful_ms is not None,
@@ -532,6 +607,9 @@ class TurnTelemetryTracker:
                 hidden_thought_leaks=tuple(self._hidden_thought_leaks),
                 segments=dict(self._segments),
                 outcome=self._outcome,
+                picked_up_mono_ns=self._picked_up_mono_ns,
+                queue_ms=effective_queue_ms,
+                t_first_progress_ms=self._t_first_progress_ms,
             )
 
 

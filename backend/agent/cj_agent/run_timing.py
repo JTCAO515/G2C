@@ -20,6 +20,8 @@ from cj_message.lio_context import TOOL_EFFECT
 
 _LOG = logging.getLogger('cj_usage.audit')
 TERMINAL_KINDS = frozenset(('completed', 'failed', 'cancelled', 'context_invalid', 'unknown'))
+V4_PROGRESS_EFFECT = 'lio_progress.1:'
+PROGRESS_EFFECT_PREFIXES = (TOOL_EFFECT, V4_PROGRESS_EFFECT)
 
 
 def message_key(message_id):
@@ -61,7 +63,7 @@ class RunTiming:
             with self._lock:
                 if kind == 'started':
                     self._mark('started')
-                elif kind == 'effect_committed' and isinstance(value, str) and value.startswith(TOOL_EFFECT):
+                elif kind == 'effect_committed' and isinstance(value, str) and value.startswith(PROGRESS_EFFECT_PREFIXES):
                     self._mark('first_progress')
                 elif kind == 'text_delta':
                     self._mark('first_progress')

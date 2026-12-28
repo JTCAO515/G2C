@@ -579,6 +579,7 @@ class V4ExecutionBridge:
             hidden_thought_leaks=(),
             segments={name: SegmentStat(name=name) for name in SERVER_SEGMENT_NAMES},
             outcome='verified' if verified else 'fail_closed',
+            queue_ms=snap.timing.queue_wait_ms,
         )
 
         # plan_result is intentionally None on replay so pre-revocation rendered prose can NEVER leak!
@@ -660,6 +661,7 @@ class V4ExecutionBridge:
         require_epoch_match: bool = False,
         expected_epoch: int | None = None,
         custom_router: Callable[..., Route] | None = None,
+        accept_mono_ns: int | None = None,
     ) -> V4TurnExecutionOutcome:
         """Execute a dual-track plan for `turn_id` on `V4TurnEngine` or `PgV4TurnStore`.
 
@@ -718,7 +720,9 @@ class V4ExecutionBridge:
                 intent='tier1_plan' if track == 'tier1_curated' else 'tier2_long_tail',
                 track=track,
                 mono_ns_clock=self._mono_ns_clock,
+                accept_mono_ns=accept_mono_ns,
             )
+            tracker.mark_picked_up()
 
             eff_prompt = prompt_text if prompt_text.strip() else _default_prompt_for_mode(mode, plan_request.mode)
             # P2-3: Never enable `trip_edit` on `preview`/`compare`, and never fabricate saved trip without evidence.
@@ -991,6 +995,7 @@ class V4ExecutionBridge:
         expected_epoch: int | None = None,
         custom_router: Callable[..., Route] | None = None,
         days_per_leg: int = 2,
+        accept_mono_ns: int | None = None,
     ) -> tuple[TurnCreateResponse, V4TurnExecutionOutcome]:
         """Idempotently create a `/v2/turns` turn and run it end-to-end through `V4ExecutionBridge`.
 
@@ -1019,6 +1024,7 @@ class V4ExecutionBridge:
             require_epoch_match=require_epoch_match,
             expected_epoch=expected_epoch,
             custom_router=custom_router,
+            accept_mono_ns=accept_mono_ns,
         )
         try:
             snap = engine.authorized_snapshot(scope, created.turn_id)
