@@ -247,6 +247,7 @@ public final class NoRedirectTransport: ClientTransport, Sendable {
     func readLio(conversationID: String?, before: String?, bearer: String,
                  version: LioTimelineWire.Version = .v1, declaresAnswerLayout: Bool = false,
                  declaresAnswerRich: Bool = false, declaresAnswerShow: Bool = false,
+                 declaresAnswerBlockV2: Bool = false,
                  observedResponse: (@MainActor @Sendable (HTTPResponse) -> Void)? = nil) async throws -> (HTTPResponse, HTTPBody?) {
         var query: [URLQueryItem] = []
         if let conversationID {
@@ -257,11 +258,13 @@ public final class NoRedirectTransport: ClientTransport, Sendable {
             guard LioTimelineWire.validMessageID(before) else { throw MessageHTTPFailure.invalidConfiguration }
             query.append(URLQueryItem(name: "before", value: before))
         }
-        // LIO-answer-followups.1 (#1727) and LIO-answer-rich.1 (#1991): read-side only, the server accepts them on the
-        // v2 timeline alone, and takes exactly one value. Rich includes what followups.1 gives.
-        if version == .v2, declaresAnswerRich || declaresAnswerLayout {
-            query.append(URLQueryItem(name: "accepts", value: declaresAnswerShow ? LioTimelineWire.answerShowVersion
-                : declaresAnswerRich ? LioTimelineWire.answerRichVersion : LioTimelineWire.answerFollowupsVersion))
+        // LIO-answer-followups.1 (#1727), LIO-answer-rich.1 (#1991), LIO-answer-rich.2 (#2836), and AnswerBlock.v2 (Build 109 WS-3):
+        // read-side only, the server accepts them on the v2 timeline alone, and takes exactly one value.
+        if version == .v2, declaresAnswerBlockV2 || declaresAnswerRich || declaresAnswerLayout {
+            let acceptsValue: String = declaresAnswerBlockV2 ? LioTimelineWire.answerBlockV2Version
+                : declaresAnswerShow ? LioTimelineWire.answerShowVersion
+                : declaresAnswerRich ? LioTimelineWire.answerRichVersion : LioTimelineWire.answerFollowupsVersion
+            query.append(URLQueryItem(name: "accepts", value: acceptsValue))
         }
         return try await lioRead(path: "/v\(version.rawValue)/lio/timeline", query: query,
                                  operation: "readLioTimelineV\(version.rawValue)", bearer: bearer, observedResponse: observedResponse)

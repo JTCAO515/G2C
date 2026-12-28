@@ -22,6 +22,12 @@ from cj_memory.titles import USED_EFFECT, parse_used
 from cj_message.lio_entities import ENTITIES_EFFECT
 
 from .lio_itinerary_preview import ITINERARY_PREVIEW_VERSION, read_itinerary_preview
+from .lio_v4.answer_block_v2 import (
+    ANSWER_BLOCK_V2_EFFECT_PREFIX,
+    ANSWER_BLOCK_V2_SCHEMA_VERSION,
+    MAX_ANSWER_BLOCK_V2_BYTES,
+    decode_answer_block_v2_effect,
+)
 from .lio_weather import CITY_EFFECT,reference as city_weather_reference
 from .lio_harness import cards as harness_cards
 from .history_routes import _query
@@ -35,8 +41,11 @@ BEIJING_PUBLIC_FORECAST = 'https://www.weather.com.cn/weather/101010100.shtml'
 RICH_VERSION = 'LIO-answer-rich.1'   # #1984; `accepts` takes exactly one of FOLLOWUPS_VERSION, RICH_VERSION, RICH_2_VERSION
 # #2836: rich.1 plus `rich.show`, the new chain's catalogue cards (contracts/message/LIO-ANSWER-RICH-V2.md); v2 timeline only
 RICH_2_VERSION = 'LIO-answer-rich.2'
-RICH_DECLARED = ('rich', 'rich2')   # the internal names of the two rich declarations
+# Build 109 WS-3: closed AnswerBlock.v2 rich block protocol on v2 timeline (backward compatible with rich.2).
+ANSWER_BLOCK_V2_VERSION = ANSWER_BLOCK_V2_SCHEMA_VERSION
+RICH_DECLARED = ('rich', 'rich2', 'answer_block_v2')   # the internal names of the rich declarations
 SHOW_EFFECT = harness_cards.PREFIX   # 'lio_show:', written by the new chain's host (lio_harness_host)
+ANSWER_BLOCK_V2_EFFECT = ANSWER_BLOCK_V2_EFFECT_PREFIX   # 'lio_answer_block_v2:'
 MAX_RICH_BYTES = 16384
 RECEIPT_EFFECT = 'lio_trip_receipt:'   # written by the trip side (T-1); this module only reads it
 
@@ -155,6 +164,7 @@ def _message(item, state, *, expired=False, trip=None, memory=None, identity=Tru
     weather_city = None
     activity = None
     show = None
+    answer_block_v2 = None
     unproved_saves = None
     if state is not None:
         for effect in state.effects:
@@ -173,6 +183,8 @@ def _message(item, state, *, expired=False, trip=None, memory=None, identity=Tru
                 unproved_saves = effect
             elif effect.startswith(SHOW_EFFECT):
                 show = effect   # the last one counts (LIO-answer-rich.2)
+            elif effect.startswith(ANSWER_BLOCK_V2_EFFECT):
+                answer_block_v2 = effect   # the last one counts (AnswerBlock.v2)
             elif effect.startswith(lio_cards.CARDS_EFFECT):
                 cards = effect
             elif effect.startswith(ENTITIES_EFFECT):
@@ -235,11 +247,18 @@ def _message(item, state, *, expired=False, trip=None, memory=None, identity=Tru
             # Entities and cards need a finished answer; the save receipt also rides a failed row, because a save
             # that committed before the answer failed still needs its undo (contract).
             finished = status == 'completed' and bool(answer)
+            rich_version = (
+                ANSWER_BLOCK_V2_VERSION if declared == 'answer_block_v2'
+                else RICH_2_VERSION if declared == 'rich2'
+                else RICH_VERSION
+            )
             rich = _rich(answer, entities if finished else None, cards if finished and trip is None else None, receipt,
                          prompt=prompt_open if finished and prompt else None,
                          used=(used, used_titles) if finished and used is not None and used_titles is not None else None,
-                         show=show if declared == 'rich2' and finished and trip is None else None,
-                         version=RICH_2_VERSION if declared == 'rich2' else RICH_VERSION)
+                         show=show if declared in ('rich2', 'answer_block_v2') and finished and trip is None else None,
+                         answer_block_v2=answer_block_v2 if declared == 'answer_block_v2' and status == 'completed' else None,
+                         locale=locale,
+                         version=rich_version)
             if rich is not None:
                 row['rich'] = rich
                 # The one difference from the followups.1 row: a taxi card replaces the taxi button.
@@ -255,53 +274,63 @@ def _message(item, state, *, expired=False, trip=None, memory=None, identity=Tru
     return row
 
 
-def _rich(answer, entities, cards=None, receipt=None, prompt=None, used=None, show=None, version=RICH_VERSION):
-    """`rich` for a row of a poll that declared LIO-answer-rich.1 or .2 (`version`), or None. Every part fails alone and quietly:
-    a bad or missing part is left out, `rich` never fails the page. Parts are added here as their tickets land
-    (entities D-1 #1989; cards D-2 #1990; receipt T-1 #1994; memory M-1/M-3)."""
+def _rich(answer, entities, cards=None, receipt=None, prompt=None, used=None, show=None, answer_block_v2=None, locale='zh', version=RICH_VERSION):
+    """`rich` for a row of a poll that declared LIO-answer-rich.1, .2 or AnswerBlock.v2 (`version`), or None.
+    Every part fails alone and quietly: a bad or missing part is left out, `rich` never fails the page."""
     try:
-        if not lio_entities.rich_enabled():
+        validated_v2 = (
+            decode_answer_block_v2_effect(answer_block_v2, locale=locale, degrade_expired=True)
+            if answer_block_v2 is not None and version == ANSWER_BLOCK_V2_VERSION
+            else None
+        )
+        rich_switch_on = lio_entities.rich_enabled()
+        if not rich_switch_on and validated_v2 is None:
             return None   # off: a rich declaration reads exactly like followups.1, not a 400
         value = {}
-        if entities is not None:
-            rows = lio_entities.wire(entities, answer, lio_entities.approved_ids().__contains__)
-            if rows:
-                value['entities'] = rows
-        if cards is not None:
-            rows = lio_cards.wire(cards)
-            if rows:
-                value['cards'] = rows
-        memory = {}
-        if prompt is not None and prompt():   # only after the rich switch said yes: no extra read while it is off
-            memory['prompt'] = 'consent'
-        if used is not None:
-            parsed = parse_used(used[0])
-            titles = used[1](parsed[0]) if parsed is not None else {}
-            rows = [dict(item_id=i, title=titles[i]) for i in (parsed[0] if parsed else [])
-                    if type(titles.get(i)) is str and 0 < len(titles[i]) <= 40 and '\n' not in titles[i]]
-            if rows:
-                # the traveler may have taken some back since: the count never claims more than is still shown
-                memory['used'] = rows
-                memory['used_total'] = len(rows) if len(rows) < len(parsed[0]) else max(parsed[1], len(rows))
-        if memory:
-            value['memory'] = memory
-        if receipt is not None:
-            checked = lio_rich_receipt.wire(receipt)
-            if checked is not None:
-                value['trip_receipt'] = checked
-        if show is not None:
-            # rich.2 only (the caller passes it for that declaration alone): every card is checked again by this read's
-            # catalogue, and a bad card is dropped alone (harness_cards.wire); nothing left, no `show`.
-            checked = harness_cards.wire(show)
-            if checked is not None:
-                value['show'] = checked
+        if rich_switch_on:
+            if entities is not None:
+                rows = lio_entities.wire(entities, answer, lio_entities.approved_ids().__contains__)
+                if rows:
+                    value['entities'] = rows
+            if cards is not None:
+                rows = lio_cards.wire(cards)
+                if rows:
+                    value['cards'] = rows
+            memory = {}
+            if prompt is not None and prompt():   # only after the rich switch said yes: no extra read while it is off
+                memory['prompt'] = 'consent'
+            if used is not None:
+                parsed = parse_used(used[0])
+                titles = used[1](parsed[0]) if parsed is not None else {}
+                rows = [dict(item_id=i, title=titles[i]) for i in (parsed[0] if parsed else [])
+                        if type(titles.get(i)) is str and 0 < len(titles[i]) <= 40 and '\n' not in titles[i]]
+                if rows:
+                    # the traveler may have taken some back since: the count never claims more than is still shown
+                    memory['used'] = rows
+                    memory['used_total'] = len(rows) if len(rows) < len(parsed[0]) else max(parsed[1], len(rows))
+            if memory:
+                value['memory'] = memory
+            if receipt is not None:
+                checked = lio_rich_receipt.wire(receipt)
+                if checked is not None:
+                    value['trip_receipt'] = checked
+            if show is not None:
+                # rich.2 / AnswerBlock.v2 only: every card is checked again by this read's catalogue.
+                checked = harness_cards.wire(show)
+                if checked is not None:
+                    value['show'] = checked
+        if validated_v2 is not None:
+            value['answer_block_v2'] = validated_v2
         if not value:
             return None
         value = dict(version=version, **value)
+        budget = MAX_ANSWER_BLOCK_V2_BYTES if validated_v2 is not None else MAX_RICH_BYTES
         for part in ('entities', 'cards', 'show'):   # the drop order of the contract: entities, cards, show; never the receipt
-            if len(json.dumps(value, ensure_ascii=False, separators=(',', ':')).encode('utf-8')) <= MAX_RICH_BYTES:
+            if len(json.dumps(value, ensure_ascii=False, separators=(',', ':')).encode('utf-8')) <= budget:
                 break
             value.pop(part, None)
+        if len(json.dumps(value, ensure_ascii=False, separators=(',', ':')).encode('utf-8')) > budget:
+            value.pop('answer_block_v2', None)
         return value if len(value) > 1 else None
     except Exception:
         return None
@@ -486,10 +515,10 @@ def register_lio_dialogue_routes(app, boundary, resolve_runs, trip_cards, *, pre
             return _failure(401)
         try:
             params = _query(request, (), ('conversation_id', 'before', 'accepts'))
-            # W2-1 (#1727): the v2 conversation timeline takes followups.1, rich.1 or (#2836) rich.2. #2100: the v3 calendar
-            # timeline (the App's plan rows, LIO-message.3/.4) takes rich.1 only, and its rows carry nothing from it but
-            # `rich.memory.used`; rich.2 there is a 400 (plan rows carry no cards).
-            if 'accepts' in params and (not multiple or params['accepts'] not in ((RICH_VERSION,) if calendar else (FOLLOWUPS_VERSION, RICH_VERSION, RICH_2_VERSION))):
+            # W2-1 (#1727): the v2 conversation timeline takes followups.1, rich.1, (#2836) rich.2, or (Build 109 WS-3) AnswerBlock.v2.
+            # #2100: the v3 calendar timeline (the App's plan rows, LIO-message.3/.4) takes rich.1 only, and its rows carry nothing from it
+            # but `rich.memory.used`; rich.2 / AnswerBlock.v2 there is a 400.
+            if 'accepts' in params and (not multiple or params['accepts'] not in ((RICH_VERSION,) if calendar else (FOLLOWUPS_VERSION, RICH_VERSION, RICH_2_VERSION, ANSWER_BLOCK_V2_VERSION))):
                 raise ValueError('unsupported accepts')
             conversation = params.get('conversation_id')
             if conversation is not None and not LIO_CHAT_PATTERN.fullmatch(conversation):
@@ -502,7 +531,9 @@ def register_lio_dialogue_routes(app, boundary, resolve_runs, trip_cards, *, pre
                                            calendar_cards if calendar else trip_cards, memory_cards, token,
                                            conversation, before, multiple,calendar,
                                            (('plan-memory' if calendar else 'rich') if params.get('accepts') == RICH_VERSION else
-                                            'rich2' if params.get('accepts') == RICH_2_VERSION else 'accepts' in params),
+                                            'rich2' if params.get('accepts') == RICH_2_VERSION else
+                                            'answer_block_v2' if params.get('accepts') == ANSWER_BLOCK_V2_VERSION else
+                                            'accepts' in params),
                                            trip_receipt_reader if not calendar else None)
         except Exception as exc:
             return _failure(message_failure(request, exc, False).status_code)

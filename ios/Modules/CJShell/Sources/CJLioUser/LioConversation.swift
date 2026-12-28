@@ -59,6 +59,8 @@ enum LioEvent: Sendable {
     case places([LioPlaceSpan])
     /// Debug preview only (#1993): the tool cards under the answer.
     case cards([LioTimelineWire.Card])
+    /// Build 109 WS-3: closed `AnswerBlock.v2` rich block batch.
+    case answerBlockV2(LioV4AnswerBlockV2Batch)
     case finished
     case failed(LioFailure)
 }
@@ -105,6 +107,8 @@ struct LioTurn: Identifiable, Equatable, Sendable {
     var cards: [LioTimelineWire.Card] = []
     /// The catalogue cards under the answer (#2836).
     var showCards: [LioCatalogCard] = []
+    /// Build 109 WS-3: validated closed `AnswerBlock.v2` rich block batch.
+    var answerBlockV2: LioV4AnswerBlockV2Batch? = nil
     /// #2001: the line "based on what you asked me to remember" under the answer.
     var memoryNote: LioMemoryUsedNote?
     /// #2010: the saved memories this plan was based on (empty unless the build asked for rich answers).
@@ -499,6 +503,20 @@ final class LioConversation {
                 _ = mutateTurn(id: question.id) { $0.places = places }
             case .cards(let cards):
                 _ = mutateTurn(id: question.id) { $0.cards = cards }
+            case .answerBlockV2(let batch):
+                _ = mutateTurn(id: question.id) { turn in
+                    let previousBatchSummary = turn.answerBlockV2?.proseSummary ?? ""
+                    turn.answerBlockV2 = batch
+                    if turn.status != .finished {
+                        turn.status = .answering
+                    }
+                    let summary = batch.proseSummary
+                    if !summary.isEmpty,
+                       turn.answer.isEmpty || turn.answer == previousBatchSummary || batch.release == .verifiedBatch {
+                        turn.answer = summary
+                    }
+                }
+                syncDerivedMetadata()
             case .finished:
                 _ = mutateTurn(id: question.id) { $0.status = .finished }
                 return
@@ -689,6 +707,7 @@ final class LioConversation {
                        places: row.places, memoryPrompt: row.memoryPrompt, cards: row.cards,
                        memoryNote: row.memoryNote, memoryUsed: row.memoryUsed, fromTimeline: true)
         turn.showCards = row.showCards
+        turn.answerBlockV2 = row.answerBlockV2
         return turn
     }
 }

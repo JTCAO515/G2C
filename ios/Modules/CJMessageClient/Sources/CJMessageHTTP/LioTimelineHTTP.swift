@@ -36,6 +36,7 @@ public final class LioTimelineHTTP {
     public var mutedReminderKinds: (@MainActor () -> [String])?
     private var richDeclaration = LioAnswerRichDeclaration()
     private var showDeclaration = LioAnswerRichDeclaration()
+    private var answerBlockV2Declaration = LioAnswerRichDeclaration()
 
     /// Request kinds named only for on-device problem notes.
     public enum RequestKind: Sendable, Equatable, CaseIterable {
@@ -362,7 +363,8 @@ public final class LioTimelineHTTP {
                          version: LioTimelineWire.Version = .v1,
                          declaresAnswerLayout: Bool = false,
                          declaresAnswerRich: Bool = false,
-                         declaresAnswerShow: Bool = false) async throws -> LioTimelineWire.Page {
+                         declaresAnswerShow: Bool = false,
+                         declaresAnswerBlockV2: Bool = false) async throws -> LioTimelineWire.Page {
         observe(.timeline)
         let token = try await bearer()
         let observed: @MainActor @Sendable (HTTPResponse) -> Void = { [self] response in
@@ -372,22 +374,34 @@ public final class LioTimelineHTTP {
         let layout = declaresAnswerLayout || declaresAnswerRich
         var rich = declaresAnswerRich && version == .v2 && richDeclaration.allows(at: Date())
         // rich.2 is rich.1 plus cards (#2836): a server that does not know it gets the same page asked with rich.1.
-        let show = rich && declaresAnswerShow && showDeclaration.allows(at: Date())
+        var show = rich && declaresAnswerShow && showDeclaration.allows(at: Date())
+        // Build 109 WS-3: AnswerBlock.v2 negotiates cleanly on v2 timeline and degrades smoothly on 400.
+        let answerBlockV2 = declaresAnswerBlockV2 && version == .v2 && answerBlockV2Declaration.allows(at: Date())
         var (response, body) = try await transport.readLio(conversationID: conversationID, before: before, bearer: token,
             version: version, declaresAnswerLayout: layout, declaresAnswerRich: rich, declaresAnswerShow: show,
-            observedResponse: observed)
+            declaresAnswerBlockV2: answerBlockV2, observedResponse: observed)
         observe(.timeline, response)
+        if answerBlockV2, response.status.code == 400 {
+            answerBlockV2Declaration.refused(at: Date())
+            (response, body) = try await transport.readLio(conversationID: conversationID, before: before, bearer: token,
+                version: version, declaresAnswerLayout: layout, declaresAnswerRich: rich, declaresAnswerShow: show,
+                declaresAnswerBlockV2: false, observedResponse: observed)
+            observe(.timeline, response)
+        }
         if show, response.status.code == 400 {
             showDeclaration.refused(at: Date())
+            show = false
             (response, body) = try await transport.readLio(conversationID: conversationID, before: before, bearer: token,
-                version: version, declaresAnswerLayout: layout, declaresAnswerRich: true, observedResponse: observed)
+                version: version, declaresAnswerLayout: layout, declaresAnswerRich: true, declaresAnswerShow: false,
+                declaresAnswerBlockV2: false, observedResponse: observed)
             observe(.timeline, response)
         }
         if rich, response.status.code == 400 {
             richDeclaration.refused(at: Date())
             rich = false
             (response, body) = try await transport.readLio(conversationID: conversationID, before: before, bearer: token,
-                version: version, declaresAnswerLayout: layout, declaresAnswerRich: false, observedResponse: observed)
+                version: version, declaresAnswerLayout: layout, declaresAnswerRich: false, declaresAnswerShow: false,
+                declaresAnswerBlockV2: false, observedResponse: observed)
             observe(.timeline, response)
         }
         guard response.status.code == 200 else { throw MessageHTTPFailure.invalidResponse }

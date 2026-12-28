@@ -106,6 +106,7 @@ struct LioTurnRowCoreProps: Equatable {
     let language: LioLanguage
     let selectedBlank: Bool
     let allowsAIProcessing: Bool
+    var allowsLocation: Bool = true
     let hasPending: Bool
     let isLatest: Bool
     let canRespond: Bool
@@ -2754,13 +2755,14 @@ public struct LioHome<MenuContent: View>: View {
         let latestPending = isLatestCard && tripPlan?.pending == true
         let latestNotice = isLatestCard ? tripPlan?.notice : nil
         let hasFeedback = answerFeedback != nil && shown
-        let turnRoutableTools: Set<LioTool> = (answerRichOn && turn.status == .finished && !turn.cards.isEmpty) ? chatRoutableTools : []
+        let turnRoutableTools: Set<LioTool> = ((answerRichOn && turn.status == .finished && !turn.cards.isEmpty) || turn.answerBlockV2 != nil) ? chatRoutableTools : []
         let turnSavePhrase: LioSavePhraseAction? = (answerRichOn && turn.status == .finished && !turn.showCards.isEmpty) ? savePhraseHandler : nil
         let core = LioTurnRowCoreProps(
             turn: turn,
             language: language,
             selectedBlank: selectedBlank,
             allowsAIProcessing: consent.allowsAIProcessing,
+            allowsLocation: locationConsent?.allowed ?? true,
             hasPending: hasPending,
             isLatest: isLatest,
             canRespond: isLatest && canRespondToChat,
@@ -2856,9 +2858,9 @@ public struct LioHome<MenuContent: View>: View {
         conversation === owner && conversation.turns.last?.id == turnID && canRespondToChat
     }
 
-    /// #1753: a finished answer whose text has fully appeared (failed and empty turns have none).
+    /// #1753: a finished answer whose text or AnswerBlock v2 batch has fully appeared (failed and empty turns have none).
     private func answerShown(_ turn: LioTurn) -> Bool {
-        guard turn.status == .finished, turn.exploration != nil || !turn.answer.isEmpty else { return false }
+        guard turn.status == .finished, turn.exploration != nil || turn.answerBlockV2 != nil || !turn.answer.isEmpty else { return false }
         return cardBodyReady(turn)
     }
 
@@ -2909,7 +2911,13 @@ public struct LioHome<MenuContent: View>: View {
         context.nearbyService = nearbyService
         context.hotelFinder = hotelRelay.map { .internalBeta(relay: $0) }
         context.menuService = menuService
-        return Set(LioToolCatalog.visible(context.availability()))
+        var visible = Set(LioToolCatalog.visible(context.availability()))
+        if locationConsent?.allowed == false {
+            for tool in LioV4AnswerBlockV2Tool.allCases where LioAnswerBlockV2ToolRouter.policy(for: tool).requiresLocationConsent {
+                visible.remove(LioAnswerBlockV2ToolRouter.lioTool(for: tool))
+            }
+        }
+        return visible
     }
 
     /// #1993: a card opens its tool through the router; if the router will not, the same "not in this version" notice.
@@ -3009,7 +3017,7 @@ public struct LioHome<MenuContent: View>: View {
         switch turn.status {
         // Native4's separate segment renderer does not use this pacing callback yet.
         // Keep its saved cards visible until #933 wires that renderer's completion.
-        case .finished: turn.exploration != nil || turn.answer.isEmpty || completedBodies.contains(turn.id)
+        case .finished: turn.exploration != nil || turn.answerBlockV2 != nil || turn.answer.isEmpty || completedBodies.contains(turn.id)
         case .failed: true
         case .thinking, .working, .answering: false
         }
@@ -4140,14 +4148,14 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
 
     private var cardBodyReady: Bool {
         switch turn.status {
-        case .finished: turn.exploration != nil || turn.answer.isEmpty || core.bodyCompleted
+        case .finished: turn.exploration != nil || turn.answerBlockV2 != nil || turn.answer.isEmpty || core.bodyCompleted
         case .failed: true
         case .thinking, .working, .answering: false
         }
     }
 
     private var answerShown: Bool {
-        guard turn.status == .finished, turn.exploration != nil || !turn.answer.isEmpty else { return false }
+        guard turn.status == .finished, turn.exploration != nil || turn.answerBlockV2 != nil || !turn.answer.isEmpty else { return false }
         return cardBodyReady
     }
 
@@ -4199,6 +4207,107 @@ private struct LioTurnRow<OpeningContent: View, EarlierContent: View>: View, Equ
                         router.onOpenPlan?(plan, zoomID)
                     }
                     .lioChatPlanZoomSource(zoomID, in: tripZoomNamespace, reduceMotion: reduceMotion)
+                }
+            } else if let batch = turn.answerBlockV2 {
+                let quote = answerShown ? (turn.answer.isEmpty ? batch.proseSummary : turn.answer) : nil
+                let authorizedV2Tools = LioAnswerBlockV2ToolRouter.authorizedTools(
+                    routable: core.routableTools,
+                    allowsAIProcessing: core.allowsAIProcessing,
+                    allowsLocation: core.allowsLocation
+                )
+                lioReply {
+                    LioAnswerBlockV2BatchView(
+                        batch: batch,
+                        language: language,
+                        routableTools: core.routableTools,
+                        allowsAIProcessing: core.allowsAIProcessing,
+                        allowsLocation: core.allowsLocation,
+                        onOpenTool: { route in
+                            router.onOpenCard?(route)
+                        },
+                        onPlaceAction: { place, action in
+                            if action == .showDriver,
+                               let route = LioAnswerBlockV2ToolRouter.route(
+                                   for: .init(tool: .showCards, parametersRef: nil),
+                                   authorized: authorizedV2Tools
+                               ) {
+                                router.onOpenCard?(route)
+                            } else if action == .navigate,
+                                      let route = LioAnswerBlockV2ToolRouter.route(
+                                          for: .init(tool: .taxi, parametersRef: nil),
+                                          authorized: authorizedV2Tools,
+                                          parameters: ["destination": place.name]
+                                      ) {
+                                router.onOpenCard?(route)
+                            } else if action == .proposeWish,
+                                      let matched = LioPlaceThumbAssetRegistry.bundled.entry(forPlaceRef: place.placeRef)?.place {
+                                _ = activePlaceAdder?(matched)
+                            } else if let route = LioAnswerBlockV2ToolRouter.route(
+                                for: .init(tool: .picks, parametersRef: nil),
+                                authorized: authorizedV2Tools
+                            ) {
+                                router.onOpenCard?(route)
+                            }
+                        },
+                        onEntityTap: { _, _ in
+                            if let route = LioAnswerBlockV2ToolRouter.route(
+                                for: .init(tool: .picks, parametersRef: nil),
+                                authorized: authorizedV2Tools
+                            ) {
+                                router.onOpenCard?(route)
+                            }
+                        },
+                        onReviewDraft: { _ in
+                            if let itinerary = turn.itinerary {
+                                router.onOpenItinerary?(itinerary)
+                            }
+                        },
+                        onReviewDiff: { _ in
+                            if let itinerary = turn.itinerary {
+                                router.onOpenItinerary?(itinerary)
+                            }
+                        },
+                        onReviewSource: { card in
+                            if card.linkScope == .officialOnly,
+                               let route = LioAnswerBlockV2ToolRouter.route(
+                                   for: .init(tool: .attractionBooking, parametersRef: nil),
+                                   authorized: authorizedV2Tools
+                               ) {
+                                router.onOpenCard?(route)
+                            }
+                        },
+                        onReviewPartner: { card in
+                            let mappedTool: LioV4AnswerBlockV2Tool
+                            switch card.category {
+                            case .hotel: mappedTool = .hotels
+                            case .flight, .pickup: mappedTool = .transport
+                            case .connectivity, .localService: mappedTool = .localSupport
+                            }
+                            if let route = LioAnswerBlockV2ToolRouter.route(
+                                for: .init(tool: mappedTool, parametersRef: nil),
+                                authorized: authorizedV2Tools
+                            ) {
+                                router.onOpenCard?(route)
+                            }
+                        }
+                    )
+                }
+                .lioQuoteCardMenu(quote, language: language)
+                .lioEntrance(.fade, active: core.entering.contains(.answer)) { router.onRemoveEntrance?(turn.id, .answer) }
+                .onAppear {
+                    if let token = core.conversationToken {
+                        router.onFirstText?(turn.id, token)
+                        if turn.status == .finished {
+                            router.onBodyComplete?(turn.id, token)
+                        }
+                    }
+                }
+                if turn.status == .finished, !turn.sources.isEmpty {
+                    LioHarnessSourcesBadge(sources: turn.sources, language: language)
+                }
+                if turn.status == .finished, let note = turn.memoryNote {
+                    LioMemoryNoteLine(note: note, language: language,
+                                      open: core.hasSavedMemory ? { router.onOpenMemoryNotePage?() } : nil)
                 }
             } else if !turn.answer.isEmpty {
                 let parts = (core.answerLayoutOn && turn.layout == .split) ? LioAnswerParts(turn.answer) : LioAnswerParts(whole: turn.answer)

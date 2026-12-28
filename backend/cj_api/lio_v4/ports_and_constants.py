@@ -283,21 +283,35 @@ def _is_disqualified_payload(payload: Mapping[str, Any]) -> bool:
 def _has_readable_display_field(obj: Mapping[str, Any]) -> bool:
     if _is_disqualified_payload(obj):
         return False
-    block_type = str(obj.get('type') or '').lower()
+    block_type = str(obj.get('kind') or obj.get('type') or '').lower()
     if block_type in ('tool_action_strip', 'skeleton', 'clarify', 'help', 'metadata', 'meta', 'buttons'):
         return False
+    if block_type == 'place_card':
+        place = obj.get('place')
+        return isinstance(place, Mapping) and _has_readable_display_field(place)
+    if block_type == 'place_carousel':
+        places = obj.get('places')
+        return isinstance(places, (list, tuple)) and _has_readable_array_element(places)
+    if block_type == 'trip_diff_card':
+        return _is_non_empty_str(obj.get('proposal_ref')) and isinstance(obj.get('change_count'), int) and obj['change_count'] >= 1
+    if block_type == 'inline_widget':
+        return _is_non_empty_str(obj.get('widget')) and _is_non_empty_str(obj.get('snapshot_ref'))
+    if block_type == 'commerce_action_card':
+        return _is_non_empty_str(obj.get('seller')) and _is_non_empty_str(obj.get('mor'))
     for key in _DISPLAY_KEYS:
         if _is_non_empty_str(obj.get(key)):
             return True
     runs = obj.get('runs')
     if isinstance(runs, (list, tuple)):
         for run in runs:
-            if isinstance(run, Mapping) and _is_non_empty_str(run.get('text')):
+            if isinstance(run, Mapping) and (_is_non_empty_str(run.get('text')) or _is_non_empty_str(run.get('label'))):
                 return True
-    for nested_key in ('stops', 'items', 'days'):
+    for nested_key in ('stops', 'items', 'days', 'segments', 'places'):
         nested = obj.get(nested_key)
         if isinstance(nested, (list, tuple)) and _has_readable_array_element(nested):
             return True
+    if _is_non_empty_str(obj.get('city_label')):
+        return True
     return False
 
 
@@ -322,7 +336,7 @@ def payload_has_readable_prose(payload: Mapping[str, Any] | None) -> bool:
         for blk in blocks:
             if not isinstance(blk, Mapping) or _is_disqualified_payload(blk):
                 continue
-            btype = str(blk.get('type') or '').lower()
+            btype = str(blk.get('kind') or blk.get('type') or '').lower()
             if btype in ('prose', 'text'):
                 if _is_non_empty_str(blk.get('text')) or _is_non_empty_str(blk.get('body')):
                     return True
