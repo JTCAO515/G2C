@@ -1843,7 +1843,10 @@ class Tier2MeteredAmapClient:
                 _record_receipt(failed_rec)
                 if isinstance(exc, (SupplierStreamBrokenError, AmapLookupError, BudgetGateDeniedError)):
                     raise
-                raise AmapLookupError(f'Amap POI lookup failed for {city_key}/{query}: {exc}', city_key=city_key) from exc
+                raise AmapLookupError(
+                    f'Amap POI lookup failed for {city_key} ({type(exc).__name__})',
+                    city_key=city_key,
+                ) from exc
 
             if not batch.stream_complete:
                 failed_rec = self._budget_gate.settle(
@@ -1851,7 +1854,7 @@ class Tier2MeteredAmapClient:
                 )
                 _record_receipt(failed_rec)
                 raise SupplierStreamBrokenError(
-                    f'Amap POI stream disconnected mid-batch for {city_key}/{query}'
+                    f'Amap POI stream disconnected mid-batch for {city_key}'
                 )
             receipt = self._budget_gate.settle(
                 reservation,
@@ -2879,13 +2882,13 @@ class DualTrackPlanner:
         # Normalize leg specs early
         try:
             legs = tuple(leg.normalized_leg_spec() for leg in request.legs)
-        except ValueError as exc:
+        except ValueError:
             return self._fail_closed_result(
                 request=request,
                 track=track,
                 pace=pace,
                 geo_version=self._catalog.registry.geo_version,
-                violations=(GeoViolation(code='INVALID_LEG_CITY_KEY', detail=str(exc)),),
+                violations=(GeoViolation(code='INVALID_LEG_CITY_KEY', detail='Invalid leg city_key.'),),
                 budget_receipts=(),
                 tracker=tracker,
                 defer_telemetry_emit=_defer_telemetry_emit,
@@ -2977,6 +2980,11 @@ class DualTrackPlanner:
                 )
                 record_pool.update(tier2_records)
             except BudgetGateDeniedError as exc:
+                safe_reason = (
+                    exc.reason
+                    if isinstance(exc.reason, str) and re.fullmatch(r'[a-z0-9_]{1,48}', exc.reason)
+                    else 'budget_denied'
+                )
                 return self._fail_closed_result(
                     request=request,
                     track=track,
@@ -2985,7 +2993,7 @@ class DualTrackPlanner:
                     violations=(
                         GeoViolation(
                             code='BUDGET_GATE_DENIED',
-                            detail=f'Metering/budget gate denied Tier 2 Amap call: {exc.reason}',
+                            detail=f'Metering/budget gate denied Tier 2 Amap call: {safe_reason}',
                         ),
                     ),
                     budget_receipts=budget_receipts,
@@ -3002,7 +3010,7 @@ class DualTrackPlanner:
                         GeoViolation(
                             code='TIER2_AMAP_LOOKUP_FAILED',
                             day=getattr(exc, 'day', None),
-                            detail=str(exc),
+                            detail=f'Tier 2 Amap lookup failed ({type(exc).__name__}).',
                         ),
                     ),
                     budget_receipts=budget_receipts,
@@ -3047,6 +3055,27 @@ class DualTrackPlanner:
                     )
                 else:
                     candidate_nodes = tuple(raw_sel)
+            except BudgetGateDeniedError as exc:
+                safe_reason = (
+                    exc.reason
+                    if isinstance(exc.reason, str) and re.fullmatch(r'[a-z0-9_]{1,48}', exc.reason)
+                    else 'budget_denied'
+                )
+                return self._fail_closed_result(
+                    request=request,
+                    track=track,
+                    pace=pace,
+                    geo_version=scoped_registry.geo_version,
+                    violations=(
+                        GeoViolation(
+                            code='BUDGET_GATE_DENIED',
+                            detail=f'Upstream model supplier budget gate denied: {safe_reason}',
+                        ),
+                    ),
+                    budget_receipts=budget_receipts,
+                    tracker=tracker,
+                    defer_telemetry_emit=_defer_telemetry_emit,
+                )
             except SupplierStreamBrokenError as exc:
                 return self._fail_closed_result(
                     request=request,
@@ -3057,20 +3086,25 @@ class DualTrackPlanner:
                         GeoViolation(
                             code='SUPPLIER_STREAM_BROKEN',
                             day=exc.day,
-                            detail=str(exc),
+                            detail='Upstream supplier stream disconnected before whole-plan verification.',
                         ),
                     ),
                     budget_receipts=budget_receipts,
                     tracker=tracker,
                     defer_telemetry_emit=_defer_telemetry_emit,
                 )
-            except CompactVectorDecodeError as exc:
+            except CompactVectorDecodeError:
                 return self._fail_closed_result(
                     request=request,
                     track=track,
                     pace=pace,
                     geo_version=scoped_registry.geo_version,
-                    violations=(GeoViolation(code='COMPACT_VECTOR_INVALID', detail=str(exc)),),
+                    violations=(
+                        GeoViolation(
+                            code='COMPACT_VECTOR_INVALID',
+                            detail='Compact selection vector invalid or exceeded token budget.',
+                        ),
+                    ),
                     budget_receipts=budget_receipts,
                     tracker=tracker,
                     defer_telemetry_emit=_defer_telemetry_emit,
@@ -3082,7 +3116,12 @@ class DualTrackPlanner:
                     track=track,
                     pace=pace,
                     geo_version=scoped_registry.geo_version,
-                    violations=(GeoViolation(code='SELECTOR_PORT_FAILED', detail=f'{type(exc).__name__}: {exc}'),),
+                    violations=(
+                        GeoViolation(
+                            code='SELECTOR_PORT_FAILED',
+                            detail=f'Selector port failed ({type(exc).__name__}).',
+                        ),
+                    ),
                     budget_receipts=budget_receipts,
                     tracker=tracker,
                     defer_telemetry_emit=_defer_telemetry_emit,
@@ -3099,14 +3138,19 @@ class DualTrackPlanner:
                 )
                 if vec is not None:
                     compact_vector_str = encode_compact_vector(vec)
-            except CompactVectorDecodeError as exc:
+            except CompactVectorDecodeError:
                 # P1-1: Catch unverified train numbers / >120-token overflow as clean fail-closed result!
                 return self._fail_closed_result(
                     request=request,
                     track=track,
                     pace=pace,
                     geo_version=scoped_registry.geo_version,
-                    violations=(GeoViolation(code='COMPACT_VECTOR_INVALID', detail=str(exc)),),
+                    violations=(
+                        GeoViolation(
+                            code='COMPACT_VECTOR_INVALID',
+                            detail='Compact selection vector invalid or exceeded token budget.',
+                        ),
+                    ),
                     budget_receipts=budget_receipts,
                     tracker=tracker,
                     defer_telemetry_emit=_defer_telemetry_emit,
@@ -3324,15 +3368,16 @@ class DualTrackPlanner:
                         expected_epoch=expected_epoch,
                     )
                 )
-            except (DispatchBlockedError, Exception) as exc:
-                _fallback_stop_turn('DISPATCH_BLOCKED_ON_STATUS', str(exc))
+            except (DispatchBlockedError, Exception):
+                safe_msg = 'Dispatch blocked by active privacy fence or memory epoch.'
+                _fallback_stop_turn('DISPATCH_BLOCKED_ON_STATUS', safe_msg)
                 pace = extract_pace_profile_from_source(request.pace)
                 failed = self._fail_closed_result(
                     request=request,
                     track=track,
                     pace=pace,
                     geo_version=self._catalog.registry.geo_version,
-                    violations=(GeoViolation(code='DISPATCH_BLOCKED', detail=str(exc)),),
+                    violations=(GeoViolation(code='DISPATCH_BLOCKED', detail=safe_msg),),
                     budget_receipts=(),
                     tracker=tracker,
                     defer_telemetry_emit=True,
@@ -3362,14 +3407,15 @@ class DualTrackPlanner:
                     finalize=True,
                 )
             emitted.extend(new_events)
-        except (DispatchBlockedError, Exception) as exc:
-            _fallback_stop_turn('DISPATCH_BLOCKED', str(exc))
+        except (DispatchBlockedError, Exception):
+            safe_msg = 'Dispatch blocked by active privacy fence or memory epoch.'
+            _fallback_stop_turn('DISPATCH_BLOCKED', safe_msg)
             failed = self._fail_closed_result(
                 request=request,
                 track=result.track,
                 pace=result.pace_profile,
                 geo_version=result.geo_version,
-                violations=(*result.violations, GeoViolation(code='DISPATCH_BLOCKED', detail=str(exc))),
+                violations=(*result.violations, GeoViolation(code='DISPATCH_BLOCKED', detail=safe_msg)),
                 budget_receipts=result.budget_receipts,
                 tracker=tracker,
                 compact_vector=result.compact_vector,

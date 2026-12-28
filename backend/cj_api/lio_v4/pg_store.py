@@ -41,6 +41,11 @@ import uuid
 import psycopg
 from psycopg import Error as PsycopgError
 from psycopg.pq import TransactionStatus
+try:
+    from psycopg_pool import PoolTimeout as _PoolTimeout, TooManyRequests as _PoolTooManyRequests
+    _POOL_BUSY_ERRORS: tuple[type[BaseException], ...] = (_PoolTimeout, _PoolTooManyRequests)
+except ImportError:
+    _POOL_BUSY_ERRORS = ()
 
 from ..lio_v4_turns import (
     ALL_EVENT_TYPES,
@@ -568,8 +573,11 @@ class PgV4TurnStore:
     @contextmanager
     def _checkout_connection(self) -> Iterator[psycopg.Connection[Any]]:
         if self._pool is not None:
-            with self._pool.connection() as conn:
-                yield conn
+            try:
+                with self._pool.connection() as conn:
+                    yield conn
+            except _POOL_BUSY_ERRORS as exc:
+                raise PermitTimeoutError('runtime connection pool busy; retry shortly') from exc
             return
         assert self._connect_fn is not None
         conn = self._connect_fn()
@@ -709,7 +717,7 @@ class PgV4TurnStore:
             try:
                 slot.acquire_shared_sync(timeout)
             except DispatchPermitTimeoutError as exc:
-                raise PermitTimeoutError(str(exc)) from exc
+                raise PermitTimeoutError('dispatch permit busy; retry shortly') from exc
             try:
                 yield slot
             finally:
