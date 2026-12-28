@@ -51,9 +51,12 @@ def program_module(source=PROGRAM):
 
 
 def test_chain_table():
-    # 70: 67 added by S24 (coordinator 1363), widened to 71: 67 when 0071 joined S24 (coordinator 12-15, stop 6)
-    assert schema_chain.CHAIN_FROM == {59: 55, 67: 63, 71: 67, 76: 72} and schema_chain.FIRST_SINGLE == 60
-    assert [v for v in range(50, 77) if schema_chain.inside_chain(v)] == [56, 57, 58, 64, 65, 66, 68, 69, 70, 73, 74, 75]
+    # 70: 67 added by S24 (coordinator 1363), widened to 71: 67 when 0071 joined S24 (coordinator 12-15, stop 6);
+    # 76: 72 added by S26; 84: 81 added for Build 109 v4 focus migrations (0082..0084 merged together in #3693).
+    assert schema_chain.CHAIN_FROM == {59: 55, 67: 63, 71: 67, 76: 72, 84: 81} and schema_chain.FIRST_SINGLE == 60
+    assert [v for v in range(50, 85) if schema_chain.inside_chain(v)] == [
+        56, 57, 58, 64, 65, 66, 68, 69, 70, 73, 74, 75, 82, 83
+    ]
     assert schema_chain.signed_anchors(63) == [60, 61, 62, 63]
     assert schema_chain.signed_anchors(67) == [60, 61, 62, 63, 67]
     for inner in (64, 65, 66, 68, 69):
@@ -627,14 +630,90 @@ def test_s26_source_chain_and_gate_must_ship_together():
     assert 'schema_chain.signed_anchors(76)' in module['QUALIFY']
     assert module['READBACK_72'] == program_module(S25_PROGRAM)['READBACK']
     assert module['READBACK'].keys() >= module['READBACK_72'].keys()
-    chain = ROOT / 'deploy/hk/schema_chain.py'
-    blob = subprocess.check_output(['git', 'hash-object', str(chain)], cwd=ROOT, text=True).strip()
-    line = next(l for l in chain.read_text().splitlines() if l.startswith('CHAIN_FROM='))
+    line = next(l for l in at_s26('deploy/hk/schema_chain.py').splitlines() if l.startswith('CHAIN_FROM='))
+    blob = subprocess.check_output(['git', 'rev-parse', S26_SOURCE + ':deploy/hk/schema_chain.py'],
+                                   cwd=ROOT, text=True).strip()
     assert f"grep -qx '{line}'" in S26_GATE and '76:72' in line
     assert f'CHAIN_BLOB={blob}\n' in S26_GATE and '"$SOURCE:deploy/hk/schema_chain.py") == "$CHAIN_BLOB" ]]' in S26_GATE
     assert 'merge-base --is-ancestor "$OLD" "$SOURCE"' in S26_GATE
     assert 'merge-base --is-ancestor "$FIXED_BY" "$SOURCE"' in S26_GATE
     assert 'CONTENT_B' not in S26_GATE and 'content_b' not in S26_GATE
+
+
+def test_the_84_chain_from_81(tmp_path, monkeypatch):
+    from unittest.mock import Mock
+
+    assert schema_chain.CHAIN_FROM[84] == 81 and 82 not in schema_chain.CHAIN_FROM and 83 not in schema_chain.CHAIN_FROM
+    assert schema_chain.signed_anchors(84) == [60, 61, 62, 63, 67, 71, 72, 76, 77, 78, 79, 80, 81, 84]
+    assert schema_chain.signed_anchors(85) == [60, 61, 62, 63, 67, 71, 72, 76, 77, 78, 79, 80, 81, 84, 85]
+    assert schema_chain.prior_anchors(84) == [59, 60, 61, 62, 63, 67, 71, 72, 76, 77, 78, 79, 80, 81]
+    assert schema_chain.prior_anchors(85) == [59, 60, 61, 62, 63, 67, 71, 72, 76, 77, 78, 79, 80, 81, 84]
+    assert schema_chain.chain_versions(84) == [82, 83, 84]
+    assert schema_chain.inside_chain(82) and schema_chain.inside_chain(83)
+    assert not any(schema_chain.inside_chain(v) for v in (81, 84, 85))
+    assert demo_schema._supported(84)
+    assert demo_schema._previous(84) == list(range(1, 82))
+    assert demo_schema.single_command(['--target', '84']) == ('target', 84)
+    assert demo_schema.single_command(['--check-rollback', '84']) == ('check-rollback', 84)
+    assert demo_schema.single_command(['--resume-schema84']) == ('resume-schema', 84)
+    for inner in (82, 83):
+        assert not demo_schema._supported(inner)
+        for args in (['--target', str(inner)], ['--check-rollback', str(inner)], [f'--resume-schema{inner}']):
+            assert demo_schema.single_command(args) is None, args
+        with pytest.raises(ValueError, match=f'HK schema{inner} cutover incomplete'):
+            schema_chain.signed_anchors(inner)
+        with pytest.raises(ValueError, match='explicit Demo schema resume required'):
+            demo_schema.resume_schema(None, None, target=inner)
+        with pytest.raises(ValueError, match='cutover incomplete'):
+            demo_schema.rollback_step_rows(None, inner)
+
+    # rollback_step_rows(db, 84) inspects 84 -> 83 -> 82 newest first.
+    db = Mock()
+    db.execute.side_effect = [
+        Mock(fetchone=lambda: (0,)),
+        Mock(fetchone=lambda: (0, 0)),
+        Mock(fetchone=lambda: (0, 0, 0, 0, 0)),
+    ]
+    counts = demo_schema.rollback_step_rows(db, 84)
+    assert list(counts) == [84, 83, 82]
+    assert counts == {
+        84: {'cj_v4_restore_fence_pin': 0},
+        83: {'cj_v4_payload_registry': 0, 'cj_v4_revoked_root': 0},
+        82: {
+            'cj_turn_event': 0,
+            'cj_turn_binding': 0,
+            'cj_decision_slot': 0,
+            'cj_focus_frame': 0,
+            'cj_dialogue_episode': 0,
+        },
+    }
+    assert db.execute.call_count == 3
+
+    seen = []
+    monkeypatch.setattr(demo_schema, 'rollback_rows', lambda conn, version: seen.append(version) or {})
+    assert list(demo_schema.rollback_step_rows(None, 84)) == [84, 83, 82] and seen == [84, 83, 82]
+
+    # Unexpected intermediate anchors (82/83) must be refused before upgrading to 84.
+    monkeypatch.setattr(demo_schema, '_require_original_schema55', lambda control, lineage: None)
+    for inner in (82, 83):
+        control = tmp_path / f'ctrl-{inner}'
+        control.mkdir()
+        (control / f'demo-schema{inner}.json').write_text('{}')
+        with pytest.raises(ValueError, match=f'unexpected intermediate anchor for schema{inner}'):
+            demo_schema._require_original_schema(control, 'lin-1', 84)
+
+    # 0082..0084 add no new roles; pre-existing gated and workbench RO roles are checked only (apply=False).
+    role_calls = []
+    monkeypatch.setattr(demo_schema, '_check_nologin_or_marked',
+                        lambda conn, role, **kw: role_calls.append((role, kw['apply'])))
+    demo_schema._login_gated_roles_nologin(None, 84, applying=True, control=None, lineage='L')
+    demo_schema._workbench_ro_roles_nologin(None, 84, applying=True, control=None, lineage='L')
+    assert role_calls == [
+        ('cj_signin_admin', False),
+        ('cj_signin_worker', False),
+        ('cj_ops_feedback_ro', False),
+        ('cj_ops_metrics_ro', False),
+    ]
 
 
 def test_s26_daily_backup_requires_the_original_chain_start(tmp_path, monkeypatch):

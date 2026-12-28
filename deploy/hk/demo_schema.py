@@ -48,11 +48,19 @@ def _daily_base_fences_valid(prior_fences,manifest_fences,prior_schema,current_s
                    else set())
     if manifest_keys-prior_keys!=allowed_extra:
         return False
+    if (allowed_extra=={'cj_v4_revoked_root'}
+            and current_schema and V4_REVOKED_ROOT_SCHEMA in chain_versions(current_schema[-1])
+            and manifest_fences['cj_v4_revoked_root']!=[]):
+        return False
     return all(set(prior_fences[name])<=set(manifest_fences[name]) for name in prior_keys)
 
 
 def _complete(marker,manifest,intent,*,prior_versions=None,target_versions=None):
     target_versions=manifest['schema'] if target_versions is None else target_versions
+    if not target_versions or inside_chain(target_versions[-1]):
+        raise ValueError('Demo upgrade target inside chain')
+    if target_versions[-1] in CHAIN_FROM and intent.get('from_version')!=CHAIN_FROM[target_versions[-1]]:
+        raise ValueError('Demo upgrade chain origin mismatch')
     prior_versions=_previous(target_versions[-1]) if prior_versions is None else prior_versions
     expected_fences=_expected_upgrade_fences(intent['original_fences'],prior_versions,target_versions)
     if manifest['fences']!=expected_fences or manifest['lineage']!=intent['lineage']:
@@ -91,7 +99,8 @@ def _require_original_schema54(control,lineage):
 
 
 # Reviewed multi-step upgrades (schema_chain.CHAIN_FROM): the 58.1 release carries 0056-0059 (#1769 #1770 #1771
-# #1727) on a host at 55, S21 carries 0064-0067 on a host at 63, S24 carries 0068-0071 at 67, and S26 carries 0073-0076 at 72. Every
+# #1727) on a host at 55, S21 carries 0064-0067 on a host at 63, S24 carries 0068-0071 at 67, S26 carries 0073-0076
+# at 72, and Build 109 carries 0082-0084 at 81. Every
 # original image accepts exactly its own chain, so each chain is applied together under one signed anchor instead of
 # one image per migration.
 
@@ -104,16 +113,16 @@ def _require_original_schema55(control,lineage):
 
 
 # After the 55 -> 59 chain, every later migration is appended one at a time (0060 #1973, 0061 #1994, ...): one
-# image, one signed anchor demo-schemaN, from N-1 (schema_chain.FIRST_SINGLE), except a reviewed chain (63 -> 67, 67 -> 71, 72 -> 76).
+# image, one signed anchor demo-schemaN, from N-1 (schema_chain.FIRST_SINGLE), except a reviewed chain (63 -> 67, 67 -> 71, 72 -> 76, 81 -> 84).
 # 0062 relaxes the Demo invitation bound; the same step gives existing Demo accounts the extension period's ledger.
 EXTENSION_SCHEMA=62
 
 
 def _require_original_schema(control,lineage,target):
     """Every original anchor below a target >= 60: 52..55, the 59 chain from 55, then each later anchor below
-    `target` (a version inside a chain has none: 64..66 for the 67 chain, 68..70 for the 71 chain, 73..75 for the 76 chain)."""
+    `target` (a version inside a chain has none: 64..66 for the 67 chain, 68..70 for the 71 chain, 73..75 for the 76 chain, 82..83 for the 84 chain)."""
     _require_original_schema55(control,lineage)
-    if target==76:
+    if target in CHAIN_FROM:
         for version in chain_versions(target)[:-1]:
             marker=control/(schema_anchor(version)+'.json')
             if marker.exists() or marker.is_symlink():
@@ -662,6 +671,8 @@ def daily_base(control,root,previous):
     regular=root/previous
     prior=checkpoint.verified(regular/'manifest.json')
     current=checkpoint.versions()
+    if not current or inside_chain(current[-1]) or not prior.get('schema') or inside_chain(prior['schema'][-1]):
+        raise ValueError('original signed Demo backup base required')
     if prior['schema']==current:return regular
     anchor=schema_anchor(current[-1])
     marker=checkpoint.verified(control/(anchor+'.json'))
