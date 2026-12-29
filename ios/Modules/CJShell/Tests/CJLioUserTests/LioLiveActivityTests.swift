@@ -1076,7 +1076,7 @@ struct LioLiveActivityTests {
 
     @Test @MainActor func attractionEntryAndPickupArrivalStrictlyEnforceZeroPIIAndAllowlistedLinks() throws {
         #expect(LioJourneyLiveActivityKind.allCases == [
-            .nextStop, .transitCountdown, .visaStayCountdown, .attractionEntry, .pickupArrival
+            .nextStop, .transitCountdown, .visaStayCountdown, .attractionEntry, .pickupArrival, .layoverTurnback
         ])
 
         // Clean official venue entry & airport pickup snapshots pass strict init & builders.
@@ -1121,7 +1121,7 @@ struct LioLiveActivityTests {
             "alice@example.com",
             "Peanut allergy"
         ]
-        for kind in [LioJourneyLiveActivityKind.attractionEntry, .pickupArrival] {
+        for kind in [LioJourneyLiveActivityKind.attractionEntry, .pickupArrival, .layoverTurnback] {
             for sample in piiSamples {
                 #expect(throws: LioLiveActivityValidationError.self) {
                     _ = try LioJourneyLiveActivitySnapshot(kind: kind, primaryTitle: sample)
@@ -1171,6 +1171,46 @@ struct LioLiveActivityTests {
         #expect(route.pendingURL == LioLiveActivityDeepLink.pickupArrival)
         #expect(route.take() == .driverCard)
         #expect(route.pendingURL == nil)
+
+        // Build 112-A (#B01 Transit Flash): layoverTurnback allowlisted link & zero-PII builder.
+        let cleanLayover = LioLiveActivitySnapshotBuilder.buildLayoverTurnback(
+            hubCode: "PVG",
+            terminalCode: "T2",
+            terminalNameZH: "上海浦东国际机场2号航站楼（国际出发）",
+            turnbackClockLabel: "14:18",
+            minutesUntilTurnback: 135,
+            language: .english
+        )
+        #expect(cleanLayover.kind == .layoverTurnback)
+        #expect(cleanLayover.primaryTitle == "PVG T2")
+        #expect(cleanLayover.secondarySubtitle == "上海浦东国际机场2号航站楼（国际出发）")
+        #expect(cleanLayover.countdownLabel == "14:18 · 2h")
+        #expect(cleanLayover.deepLinkURL == LioLiveActivityDeepLink.layoverTurnback)
+        #expect(LioLiveActivityCopy.spokenChineseDirective(for: cleanLayover.contentState).contains("上海浦东国际机场2号航站楼"))
+
+        let taintedLayover = LioLiveActivitySnapshotBuilder.buildLayoverTurnback(
+            hubCode: "E12345678",
+            terminalCode: "PNR ABC123",
+            terminalNameZH: "Guest: Alice Johnson · Passport E12345678",
+            turnbackClockLabel: "13800138000",
+            minutesUntilTurnback: 90,
+            language: .english
+        )
+        #expect(!LioLiveActivityPrivacyGuard.containsForbiddenPII(taintedLayover.primaryTitle))
+        #expect(taintedLayover.secondarySubtitle == nil)
+        #expect(!LioLiveActivityPrivacyGuard.containsForbiddenPII(taintedLayover.countdownLabel))
+
+        LioTransitFlashPinnedTerminalStore.shared.save(
+            LioTransitFlashPinnedTerminal(hub: .can, terminal: "T3")
+        )
+        #expect(route.open(LioLiveActivityDeepLink.layoverTurnback))
+        #expect(route.pending == .layoverTurnback)
+        #expect(route.pendingURL == LioLiveActivityDeepLink.layoverTurnback)
+        #expect(route.take() == .layoverTurnback)
+        #expect(route.pendingURL == nil)
+
+        route.clear()
+        #expect(LioTransitFlashPinnedTerminalStore.shared.load() == nil)
     }
 
     @Test @MainActor func germanLockScreenPIILabelsAreStrictlyRedacted() throws {

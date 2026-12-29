@@ -35,6 +35,7 @@ private extension LioJourneyLiveActivityKind {
         case .visaStayCountdown: "calendar.badge.clock"
         case .attractionEntry: "ticket.fill"
         case .pickupArrival: "car.side.fill"
+        case .layoverTurnback: "airplane.departure"
         }
     }
 
@@ -43,7 +44,7 @@ private extension LioJourneyLiveActivityKind {
             return colorScheme == .dark ? LioLiveActivityColorPalette.darkVermilion : LioLiveActivityColorPalette.lightVermilion
         }
         return switch self {
-        case .nextStop:
+        case .nextStop, .layoverTurnback:
             colorScheme == .dark ? LioLiveActivityColorPalette.darkVermilion : LioLiveActivityColorPalette.lightVermilion
         case .transitCountdown:
             colorScheme == .dark ? LioLiveActivityColorPalette.darkPorcelain : LioLiveActivityColorPalette.lightPorcelain

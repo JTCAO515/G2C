@@ -4032,3 +4032,255 @@ fieldset.choice legend em {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* #B01 Transit Flash (/layover) */
+.layover-disclaimer,
+.layover-adr-note {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(184, 46, 36, 0.07);
+  border: 1px solid rgba(184, 46, 36, 0.22);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.layover-adr-note {
+  background: rgba(31, 58, 104, 0.06);
+  border-color: rgba(31, 58, 104, 0.22);
+}
+
+.layover-hub-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+
+.layover-hub-btn[aria-pressed='true'] {
+  background: #b82e24;
+  color: #ffffff;
+  border-color: #b82e24;
+}
+
+.layover-input-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.layover-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.layover-field input,
+.layover-field select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d5cab8;
+  background: #ffffff;
+  font-size: 0.96rem;
+  color: #1f1a15;
+}
+
+.layover-check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.layover-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.layover-result-card {
+  border-radius: 16px;
+  padding: 20px;
+  margin: 18px 0;
+  border: 2px solid #145c42;
+  background: #f5fbf8;
+}
+
+.layover-result--stop {
+  border-color: #b82e24;
+  background: #fdf4f3;
+}
+
+.layover-status-head strong {
+  display: block;
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+
+.layover-status-head p {
+  margin: 0 0 14px;
+  font-size: 0.94rem;
+}
+
+.layover-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.layover-kpi {
+  background: #ffffff;
+  border: 1px solid #e4dacb;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.layover-kpi span {
+  font-size: 0.8rem;
+  color: #564e47;
+}
+
+.layover-kpi strong {
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.layover-kpi--redline {
+  border-color: #b82e24;
+}
+
+.layover-kpi--redline strong {
+  color: #b82e24;
+}
+
+.layover-formula-line {
+  font-size: 0.86rem;
+  color: #564e47;
+  margin: 0 0 14px;
+}
+
+.layover-terminal-note {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f5efe6;
+  border: 1px solid #dfd3c0;
+  font-size: 0.88rem;
+  color: #362e26;
+}
+
+.layover-driver-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.layover-express-chip {
+  font-size: 0.88rem;
+  color: #1f1a15;
+}
+
+.layover-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.layover-mini-card {
+  background: #ffffff;
+  border: 1px solid #e4dacb;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.layover-mini-card--active {
+  border: 2px solid #145c42;
+  background: #f5fbf8;
+}
+
+.layover-mini-card h3 {
+  margin: 4px 0;
+  font-size: 1rem;
+}
+
+.layover-mini-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.layover-meta {
+  font-size: 0.86rem;
+  color: #564e47;
+  margin: 0;
+}
+
+.layover-price-anchor {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1f3a68;
+  margin: 4px 0 0;
+}
+
+.layover-stops {
+  margin: 4px 0;
+  padding-inline-start: 18px;
+  font-size: 0.88rem;
+}
+
+.layover-section--muted {
+  opacity: 0.72;
+}
+
+.layover-brightface-zh {
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #b82e24;
+  border-radius: 14px;
+  padding: 24px 20px;
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+.layover-bf-polite {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.layover-bf-main {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0 0 12px;
+}
+
+.layover-bf-addr {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+@media (max-width: 900px) {
+  .layover-input-grid,
+  .layover-card-grid {
+    grid-template-columns: 1fr;
+  }
+  .layover-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+

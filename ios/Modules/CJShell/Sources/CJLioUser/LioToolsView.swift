@@ -598,6 +598,14 @@ struct LioToolsView: View {
                 ) {
                     LioChinaSimView(language: language)
                 }
+                essentialLink(
+                    title: LioTransitFlashCopy.title(language),
+                    subtitle: LioTransitFlashCopy.toolSubtitle(language),
+                    symbol: "airplane.departure",
+                    id: "lio.tools.essential.transit-flash"
+                ) {
+                    LioTransitFlashView(language: language)
+                }
                 if LioAppStoreReleaseFeature.showsESIMToolkitEntry() {
                     essentialLink(
                         title: language.pick(

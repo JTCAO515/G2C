@@ -16,6 +16,8 @@ public nonisolated enum LioJourneyLiveActivityKind: String, CaseIterable, Codabl
     case attractionEntry = "attraction_entry"
     /// Airport / station pickup waiting window (zero driver phone / order ID / guest full name).
     case pickupArrival = "pickup_arrival"
+    /// 6-24h international layover return-to-airport turnback redline (zero PII: terminal code & countdown only).
+    case layoverTurnback = "layover_turnback"
 }
 
 // MARK: - Allowlisted Deep Links (Zero-PII Surface)
@@ -33,6 +35,7 @@ public nonisolated enum LioLiveActivityDeepLink {
     public static let visaStayCountdown = URL(string: "go2china://live-activity/visa-stay")!
     public static let attractionEntry = URL(string: "go2china://live-activity/attraction-entry")!
     public static let pickupArrival = URL(string: "go2china://live-activity/pickup-arrival")!
+    public static let layoverTurnback = URL(string: "go2china://live-activity/layover-turnback")!
 
     /// Exact allowlisted `(host, path)` pairs.
     private static let allowedTargets: Set<String> = [
@@ -41,7 +44,8 @@ public nonisolated enum LioLiveActivityDeepLink {
         "live-activity/transit",
         "live-activity/visa-stay",
         "live-activity/attraction-entry",
-        "live-activity/pickup-arrival"
+        "live-activity/pickup-arrival",
+        "live-activity/layover-turnback"
     ]
 
     public static func defaultURL(for kind: LioJourneyLiveActivityKind) -> URL {
@@ -51,6 +55,7 @@ public nonisolated enum LioLiveActivityDeepLink {
         case .visaStayCountdown: visaStayCountdown
         case .attractionEntry: attractionEntry
         case .pickupArrival: pickupArrival
+        case .layoverTurnback: layoverTurnback
         }
     }
 
@@ -917,6 +922,17 @@ public nonisolated enum LioLiveActivityCopy {
             case .korean: "공항 픽업 대기"
             case .german: "Flughafenabholung"
             }
+        case .layoverTurnback:
+            switch language {
+            case .english: "Layover turnback"
+            case .chinese: "中转返程红线"
+            case .french: "Retour aéroport"
+            case .japanese: "乗継帰路リミット"
+            case .russian: "Возврат в аэропорт"
+            case .spanish: "Regreso al aeropuerto"
+            case .korean: "환승 공항 복귀"
+            case .german: "Rückkehr-Limit"
+            }
         }
     }
 
@@ -985,11 +1001,25 @@ public nonisolated enum LioLiveActivityCopy {
         }
     }
 
+    public static func layoverTurnbackAction(_ language: LioLanguage) -> String {
+        switch language {
+        case .english: "Terminal driver card"
+        case .chinese: "航站楼司机卡"
+        case .french: "Carte terminal"
+        case .japanese: "空港運転手カード"
+        case .russian: "Карта в терминал"
+        case .spanish: "Tarjeta de terminal"
+        case .korean: "터미널 기사 카드"
+        case .german: "Terminal-Karte"
+        }
+    }
+
     public static func primaryActionLabel(for kind: LioJourneyLiveActivityKind, language: LioLanguage) -> String {
         switch kind {
         case .nextStop: driverCardAction(language)
         case .pickupArrival: pickupCardAction(language)
         case .attractionEntry: attractionEntryAction(language)
+        case .layoverTurnback: layoverTurnbackAction(language)
         case .transitCountdown, .visaStayCountdown: openJourneyAction(language)
         }
     }
@@ -1035,6 +1065,11 @@ public nonisolated enum LioLiveActivityCopy {
                 return "您好，请问去\(safeChinesePlace)怎么走？谢谢！"
             }
             return "您好，请问检票口或登机口怎么走？谢谢！"
+        case .layoverTurnback:
+            if !safeChinesePlace.isEmpty {
+                return "师傅您好，我要赶国际航班，请送我到\(safeChinesePlace)，谢谢！"
+            }
+            return "师傅您好，我要赶国际航班，请送我到国际出发航站楼，谢谢！"
         case .nextStop, .visaStayCountdown:
             if !safeChinesePlace.isEmpty {
                 return "师傅您好，请问去\(safeChinesePlace)怎么走？谢谢！"
@@ -1229,7 +1264,10 @@ public nonisolated enum LioLiveActivityCopy {
         } else if !state.countdownLabel.isEmpty {
             parts.append(state.countdownLabel)
         }
-        if state.kind == .nextStop || state.kind == .pickupArrival || state.kind == .attractionEntry {
+        if state.kind == .nextStop
+            || state.kind == .pickupArrival
+            || state.kind == .attractionEntry
+            || state.kind == .layoverTurnback {
             parts.append(primaryActionLabel(for: state.kind, language: language))
         }
         return parts.joined(separator: ". ")

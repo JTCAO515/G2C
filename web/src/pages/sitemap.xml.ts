@@ -69,6 +69,7 @@ ${homeAlternates.join('\n')}
   );
 
   const simUrls = renderLocalizedGroup('/sim', LASTMOD, TOOL_LOCALES);
+  const layoverUrls = renderLocalizedGroup('/layover', LASTMOD, TOOL_LOCALES);
   const toolIndexUrls = renderLocalizedGroup('/tools', LASTMOD, TOOL_LOCALES);
   const visaToolUrls = renderLocalizedGroup('/tools/visa-free-checker', ARRIVAL_RULES_CHECKED_AT, TOOL_LOCALES);
   const ticketToolUrls = renderLocalizedGroup(
@@ -121,6 +122,7 @@ ${homeAlternates.join('\n')}
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${homeUrls.join('\n')}
 ${simUrls.join('\n')}
+${layoverUrls.join('\n')}
 ${guideIndexUrls.join('\n')}
 ${guideDetailUrls.join('\n')}
 ${toolIndexUrls.join('\n')}
