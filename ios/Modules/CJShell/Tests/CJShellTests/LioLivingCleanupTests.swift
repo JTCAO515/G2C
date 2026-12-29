@@ -23,13 +23,19 @@ import Testing
             #expect(store.addStayInterval(entryDay: entry, exitDay: nil))
         }
 
+        let suite = "lio.living.cleanup.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        defaults.set(Data("{}".utf8), forKey: LioLivingStore.defaultsKey)
+
         let captured = try DeviceCleanupDirectory(existingPrivateDirectory: selected)
         #expect(throws: CleanupFailure.unavailable) { try captured.requireEmpty() }
-        try LioLivingCleanup.erase(in: captured)
+        try LioLivingCleanup.erase(in: captured, defaults: defaults)
         try captured.requireEmpty()
+        #expect(defaults.object(forKey: LioLivingStore.defaultsKey) == nil)
 
         // Idempotent re-erase on empty folder succeeds cleanly.
-        try LioLivingCleanup.erase(in: captured)
+        try LioLivingCleanup.erase(in: captured, defaults: defaults)
 
         // Adjacent account stays intact.
         let adjacentStore = LioLivingStore(directory: LioAccountFolders.living(inMessageDirectory: adjacent))

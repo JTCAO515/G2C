@@ -28,7 +28,7 @@ BEIJING = timezone(timedelta(hours=8))
 MORNING_HOUR = 9
 
 RENEWAL_LEAD_DAYS = 30
-RENEWAL_WARNING_DAYS: tuple[int, ...] = (60, 30, 14, 7, 1)
+RENEWAL_WARNING_DAYS: tuple[int, ...] = (60, 30, 14, 7, 1, 0)
 TAX_RESIDENCY_THRESHOLD_DAYS = 183
 TAX_WARNING_MILESTONES: tuple[int, ...] = (120, 150, 170, 183)
 
@@ -364,56 +364,61 @@ def calculate_183_day_stay(
         raise ValueError('calendar_year_invalid')
     _require_date(as_of, 'as_of')
 
+    # Materialize once so generator/iterator inputs are never exhausted across passes.
+    raw_list = list(intervals)
+    for interval in raw_list:
+        if not isinstance(interval, StayInterval):
+            raise TypeError('interval must be StayInterval')
+
     year_start = date(calendar_year, 1, 1)
     year_end = date(calendar_year, 12, 31)
     effective_cap = min(year_end, as_of)
 
     clipped_spans: list[tuple[date, date]] = []
-    currently_in_china = False
-    open_entry_dates: list[date] = []
+    full_24h_spans: list[tuple[date, date]] = []
+    full_24h_cap = min(year_end, as_of - timedelta(days=1))
 
-    for interval in intervals:
-        if not isinstance(interval, StayInterval):
-            raise TypeError('interval must be StayInterval')
-        if interval.exit_date is None:
-            if interval.entry_date <= as_of:
-                currently_in_china = True
-                open_entry_dates.append(interval.entry_date)
-                end = effective_cap
+    currently_in_china = False
+    has_open_active_stay = False
+    max_active_planned_exit: date | None = None
+
+    for interval in raw_list:
+        if interval.entry_date <= as_of and (interval.exit_date is None or interval.exit_date > as_of):
+            currently_in_china = True
+            if interval.exit_date is None:
+                has_open_active_stay = True
             else:
+                if max_active_planned_exit is None or interval.exit_date > max_active_planned_exit:
+                    max_active_planned_exit = interval.exit_date
+
+        # Conservative inclusive calendar-day span clipped to [year_start, min(year_end, as_of)].
+        if interval.exit_date is None:
+            if interval.entry_date > as_of:
                 continue
+            end = effective_cap
         else:
             end = min(interval.exit_date, effective_cap)
         start = max(interval.entry_date, year_start)
         if start <= end:
             clipped_spans.append((start, end))
 
+        # Strict unbridged full-24h interior days (MOF/STA Announcement 2019 No. 35 reference):
+        # A day d counts only if strictly inside a single raw stay (entry < d < exit) AND already
+        # fully elapsed (d < as_of). Adjacent or same-day exit/re-entry stays are NEVER bridged.
+        interior_start = max(year_start, interval.entry_date + timedelta(days=1))
+        if interval.exit_date is None:
+            interior_end = full_24h_cap
+        else:
+            interior_end = min(full_24h_cap, interval.exit_date - timedelta(days=1))
+        if interior_start <= interior_end:
+            full_24h_spans.append((interior_start, interior_end))
+
     merged = _merge_spans(clipped_spans)
     cumulative_days = sum((end - start).days + 1 for start, end in merged)
 
-    # Full-24h interior days (informational secondary metric): days inside each merged span where the
-    # traveler was physically present for the full 24h (00:00..24:00) within `calendar_year`.
-    # A span starting on Jan 1 from a prior-year continuous stay has full-24h on Jan 1; otherwise entry day
-    # is partial. Similarly, exit day on a completed trip is partial, while an ongoing stay still in China
-    # past `as_of` counts full days strictly before `as_of`.
-    full_24h_days = 0
-    raw_list = list(intervals)
-    for start, end in merged:
-        span_days = (end - start).days + 1
-        starts_before_year = any(
-            iv.entry_date < year_start and (iv.exit_date is None or iv.exit_date >= start)
-            for iv in raw_list
-        )
-        ends_after_cap = any(
-            iv.entry_date <= end and (iv.exit_date is None or iv.exit_date > end)
-            for iv in raw_list
-        )
-        deduct = 0
-        if not starts_before_year:
-            deduct += 1
-        if not ends_after_cap:
-            deduct += 1
-        full_24h_days += max(0, span_days - deduct)
+    # Deduplicate overlapping full-24h interior intervals (without bridging gaps on exit/entry days).
+    merged_full_24h = _merge_spans(full_24h_spans)
+    full_24h_days = sum((end - start).days + 1 for start, end in merged_full_24h)
 
     days_remaining = max(0, TAX_RESIDENCY_THRESHOLD_DAYS - cumulative_days)
     reached_183 = cumulative_days >= TAX_RESIDENCY_THRESHOLD_DAYS
@@ -430,9 +435,10 @@ def calculate_183_day_stay(
         status = 'low'
 
     projected_183_date: date | None = None
-    if not reached_183 and currently_in_china and as_of.year == calendar_year and open_entry_dates:
+    if not reached_183 and currently_in_china and as_of.year == calendar_year:
         candidate = as_of + timedelta(days=days_remaining)
-        if candidate <= year_end:
+        projection_limit = year_end if has_open_active_stay else min(year_end, max_active_planned_exit or year_end)
+        if candidate <= projection_limit:
             projected_183_date = candidate
 
     return TaxStayReport(
@@ -484,7 +490,7 @@ def evaluate_residence_permit(
 
     if is_expired:
         status: PermitRenewalStatus = 'expired'
-    elif days_remaining <= 7:
+    elif days_remaining <= min(7, lead_days):
         status = 'urgent'
     elif days_remaining <= lead_days:
         status = 'renewal_window'

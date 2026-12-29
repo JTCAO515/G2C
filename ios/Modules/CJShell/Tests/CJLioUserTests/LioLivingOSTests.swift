@@ -182,6 +182,64 @@ import Testing
         // Invalid calendar date rejected fail-closed.
         #expect(LioLivingDay(year: 2026, month: 2, day: 29) == nil)
         #expect(LioLivingDay(year: 2028, month: 2, day: 29) != nil)
+
+        // Adjacent (3/1..3/10 + 3/11..3/20 -> 8 + 8 = 16) and same-day exit/re-entry
+        // (3/1..3/10 + 3/10..3/20 -> 3/1, 3/10, 3/20 excluded -> 8 + 9 = 17, NOT bridged 18).
+        let mar01 = try #require(LioLivingDay(iso: "2026-03-01"))
+        let mar10 = try #require(LioLivingDay(iso: "2026-03-10"))
+        let mar11 = try #require(LioLivingDay(iso: "2026-03-11"))
+        let mar20 = try #require(LioLivingDay(iso: "2026-03-20"))
+        let adjA = try #require(LioLivingStayInterval(entryDay: mar01, exitDay: mar10))
+        let adjB = try #require(LioLivingStayInterval(entryDay: mar11, exitDay: mar20))
+        let adjSummary = LioLivingResidenceCalculator.compute183Days(intervals: [adjA, adjB], calendarYear: 2026, today: jun10)
+        #expect(adjSummary.cumulativeDays == 20)
+        #expect(adjSummary.full24hInteriorDays == 16)
+
+        let sameB = try #require(LioLivingStayInterval(entryDay: mar10, exitDay: mar20))
+        let sameSummary = LioLivingResidenceCalculator.compute183Days(intervals: [adjA, sameB], calendarYear: 2026, today: jun10)
+        #expect(sameSummary.cumulativeDays == 20)
+        #expect(sameSummary.full24hInteriorDays == 17)
+
+        // Ongoing stays: `today` itself is not yet a full 24h day (6/1..nil on 6/10 -> 8; 12/20..nil on 1/1 -> 0).
+        let jun01 = try #require(LioLivingDay(iso: "2026-06-01"))
+        let ongoingJun = try #require(LioLivingStayInterval(entryDay: jun01, exitDay: nil))
+        let ongoingSummary = LioLivingResidenceCalculator.compute183Days(intervals: [ongoingJun], calendarYear: 2026, today: jun10)
+        #expect(ongoingSummary.cumulativeDays == 10)
+        #expect(ongoingSummary.full24hInteriorDays == 8)
+        #expect(ongoingSummary.currentlyInChina == true)
+
+        let dec20 = try #require(LioLivingDay(iso: "2025-12-20"))
+        let ongoingNY = try #require(LioLivingStayInterval(entryDay: dec20, exitDay: nil))
+        let nySummary = LioLivingResidenceCalculator.compute183Days(intervals: [ongoingNY], calendarYear: 2026, today: jan1)
+        #expect(nySummary.cumulativeDays == 1)
+        #expect(nySummary.full24hInteriorDays == 0)
+        #expect(nySummary.currentlyInChina == true)
+
+        // Future planned exit (5/1..6/20 on today=6/10) reports currentlyInChina == true and full24h stops at 6/9 (39d).
+        let jun20 = try #require(LioLivingDay(iso: "2026-06-20"))
+        let futureExit = try #require(LioLivingStayInterval(entryDay: may01, exitDay: jun20))
+        let futureSummary = LioLivingResidenceCalculator.compute183Days(intervals: [futureExit], calendarYear: 2026, today: jun10)
+        #expect(futureSummary.currentlyInChina == true)
+        #expect(futureSummary.cumulativeDays == 41)
+        #expect(futureSummary.full24hInteriorDays == 39)
+        #expect(futureSummary.projected183Day == nil)
+    }
+
+    @Test func datePickerCrossTimezoneConversionHasZeroOffByOneDrift() throws {
+        let target = try #require(LioLivingDay(year: 2026, month: 1, day: 1))
+        for tzID in ["Asia/Tokyo", "America/Los_Angeles", "Asia/Shanghai", "Europe/Berlin"] {
+            let tz = try #require(TimeZone(identifier: tzID))
+            // Round-trip via pickerDate -> init(picked:)
+            let pickedDate = target.pickerDate(timeZone: tz)
+            #expect(LioLivingDay(picked: pickedDate, timeZone: tz) == target, "Round-trip drift in \(tzID)")
+
+            // Midnight + 5 minutes in Tokyo (UTC+9) is still Dec 31 in Beijing (UTC+8),
+            // yet `init(picked:timeZone:)` MUST preserve Jan 1!
+            var cal = Calendar(identifier: .gregorian)
+            cal.timeZone = tz
+            let justAfterMidnight = try #require(cal.date(from: DateComponents(year: 2026, month: 1, day: 1, hour: 0, minute: 5)))
+            #expect(LioLivingDay(picked: justAfterMidnight, timeZone: tz) == target, "Midnight drift in \(tzID)")
+        }
     }
 
     @Test func residencePermitRenewal30DayBoundariesForZXQS() throws {
@@ -215,7 +273,39 @@ import Testing
             #expect(sExpired.isRenewalWindowOpen == false)
             #expect(sExpired.urgency == .expired)
         }
+
+        // Custom lead_days < 7 preserves logical consistency between urgency and isRenewalWindowOpen.
+        let day6 = try #require(LioLivingDay(iso: "2026-10-25"))
+        let day5 = try #require(LioLivingDay(iso: "2026-10-26"))
+        let shortOut = LioLivingResidenceCalculator.computePermitRenewal(permitType: .zWork, expiryDay: expiry, today: day6, leadDays: 5)
+        #expect(shortOut.isRenewalWindowOpen == false)
+        #expect(shortOut.urgency == .upcomingSoon)
+        let shortIn = LioLivingResidenceCalculator.computePermitRenewal(permitType: .zWork, expiryDay: expiry, today: day5, leadDays: 5)
+        #expect(shortIn.isRenewalWindowOpen == true)
+        #expect(shortIn.urgency == .urgent)
+
+        // 30-day visa-free stays NEVER trigger the 30-day residence permit renewal window or an apply-by date!
         #expect(LioLivingPermitType.visaFree30.isResidencePermit == false)
+        let vf15 = LioLivingResidenceCalculator.computePermitRenewal(permitType: .visaFree30, expiryDay: expiry, today: try #require(LioLivingDay(iso: "2026-10-16")))
+        #expect(vf15.recommendedApplyBy == nil)
+        #expect(vf15.isRenewalWindowOpen == false)
+        #expect(vf15.urgency == .valid)
+
+        let vf7 = LioLivingResidenceCalculator.computePermitRenewal(permitType: .visaFree30, expiryDay: expiry, today: day7)
+        #expect(vf7.recommendedApplyBy == nil)
+        #expect(vf7.isRenewalWindowOpen == false)
+        #expect(vf7.urgency == .upcomingSoon)
+
+        let vf3 = LioLivingResidenceCalculator.computePermitRenewal(permitType: .visaFree30, expiryDay: expiry, today: try #require(LioLivingDay(iso: "2026-10-28")))
+        #expect(vf3.recommendedApplyBy == nil)
+        #expect(vf3.isRenewalWindowOpen == false)
+        #expect(vf3.urgency == .urgent)
+
+        let vfOver = LioLivingResidenceCalculator.computePermitRenewal(permitType: .visaFree30, expiryDay: expiry, today: dayOver)
+        #expect(vfOver.recommendedApplyBy == nil)
+        #expect(vfOver.isRenewalWindowOpen == false)
+        #expect(vfOver.isExpired == true)
+        #expect(vfOver.urgency == .expired)
     }
 
     // MARK: - 3. Pure-Chinese BrightFace Invariant (Zero Double Greeting, Zero Double Thanks)
@@ -229,8 +319,10 @@ import Testing
 
             let bottomParts = card.detailsZH + [card.noteZH, card.brightFaceClosing].compactMap { $0 }
             let bottom = bottomParts.joined(separator: "\n")
-            let thanksCount = bottom.components(separatedBy: "谢谢").count - 1
-            #expect(thanksCount == 1, "\(label): expected exactly 1 '谢谢', got \(thanksCount) in: \(bottom)")
+            let thanksCount = ["谢谢", "多谢", "感谢"].reduce(0) { acc, word in
+                acc + (bottom.components(separatedBy: word).count - 1)
+            }
+            #expect(thanksCount == 1, "\(label): expected exactly 1 thanks phrase (谢谢/多谢/感谢), got \(thanksCount) in: \(bottom)")
         }
 
         // 1. Landlord 24h police registration ShowCard across all 8 languages.
@@ -300,6 +392,10 @@ import Testing
         #expect(LioLivingData.honestNomadNotice.text(.chinese).contains("数字游民签证"))
         #expect(LioLivingData.leaseDisclaimerFull.text(.english).localizedCaseInsensitiveContains("not PRC legal advice"))
         #expect(LioLivingData.leaseDisclaimerFull.text(.chinese).contains("不构成中国执业律师法律意见"))
+        // P1-5 translation accuracy locks: Korean Dali = 달리 (never 다리); Japanese disclaimer = 中英対照.
+        #expect(LioLivingCity.dali.title(.korean) == "달리")
+        #expect(!LioLivingCity.dali.tagline(.korean).contains("다리"))
+        #expect(LioLivingData.leaseDisclaimerShort.text(.japanese) == "中英対照の情報補助のみ・法的助言ではありません。")
     }
 
     // MARK: - 5. Local Storage Isolation, Sign-Out Memory Purge & Account-Deletion Cleanup
@@ -327,6 +423,12 @@ import Testing
         let entry = try #require(LioLivingDay(iso: "2026-03-01"))
         #expect(storeA.addStayInterval(entryDay: entry, exitDay: nil))
 
+        // Verify on-disk file has strict 0o600 POSIX permissions.
+        let filePathA = LioLivingStore.storageDirectory(inMessageDirectory: acctA)
+            .appendingPathComponent(LioLivingStore.fileName)
+        let attrs = try FileManager.default.attributesOfItem(atPath: filePathA.path)
+        #expect((attrs[.posixPermissions] as? NSNumber)?.intValue == 0o600)
+
         // Account B reads its own isolated folder and sees ZERO data from Account A.
         let storeB = LioLivingStore(directory: LioLivingStore.storageDirectory(inMessageDirectory: acctB), defaults: defaults)
         storeB.reload()
@@ -335,27 +437,37 @@ import Testing
         #expect(storeB.state.permitExpiryDay == nil)
         #expect(storeB.state.stayIntervals.isEmpty)
 
-        // Sign-out memory purge wipes in-memory state immediately.
-        storeA.clearMemoryState()
+        // Transient session drop (true -> false -> true):
+        // 1. `unbindAndClearMemory()` wipes RAM and disables ALL disk & UserDefaults writes.
+        // 2. Any UI mutation while unbound MUST NOT overwrite acctA's disk file OR leak into `defaults`.
+        // 3. Rebinding with `sessionAvailable: true` restores acctA's exact untouched on-disk state!
+        storeA.bind(directory: LioLivingStore.storageDirectory(inMessageDirectory: acctA), sessionAvailable: false, defaults: defaults)
         #expect(storeA.state.stayIntervals.isEmpty)
         #expect(storeA.state.permitExpiryDay == nil)
+        storeA.selectCity(.beijing)
+        storeA.toggleOnboardingStep("beijing.police")
+        #expect(defaults.data(forKey: LioLivingStore.defaultsKey) == nil, "Unbound session must NEVER write global UserDefaults")
 
-        // Reloading Account A recovers its isolated disk file; clearAll() removes file + defaults completely.
-        storeA.reload()
-        #expect(storeA.state.selectedCity == .dali)
+        storeA.bind(directory: LioLivingStore.storageDirectory(inMessageDirectory: acctA), sessionAvailable: true, defaults: defaults)
+        #expect(storeA.state.selectedCity == .dali, "Disk file must survive transient session drop untouched")
         #expect(storeA.state.stayIntervals.count == 1)
+        #expect(storeA.state.permitExpiryDay == expiry)
 
-        storeA.clearAll()
-        let filePath = LioLivingStore.storageDirectory(inMessageDirectory: acctA)
-            .appendingPathComponent(LioLivingStore.fileName)
-        #expect(!FileManager.default.fileExists(atPath: filePath.path))
+        // Default unbound store (no account directory) stays strictly in-memory and never writes UserDefaults.
+        let ephemeralStore = LioLivingStore(directory: nil, defaults: defaults)
+        ephemeralStore.selectCity(.sanya)
+        #expect(defaults.data(forKey: LioLivingStore.defaultsKey) == nil)
 
-        // Guest/fallback UserDefaults persistence is also completely wiped by `erase(inMessageDirectory:defaults:)`.
-        let guestStore = LioLivingStore(directory: nil, defaults: defaults)
-        guestStore.selectCity(.sanya)
+        // Explicit opt-in fallback (used only in isolated tests) is wiped cleanly by `erase`.
+        let fallbackStore = LioLivingStore(directory: nil, defaults: defaults, allowDefaultsFallback: true)
+        fallbackStore.selectCity(.sanya)
         #expect(defaults.data(forKey: LioLivingStore.defaultsKey) != nil)
         LioLivingStore.erase(inMessageDirectory: nil, defaults: defaults)
         #expect(defaults.data(forKey: LioLivingStore.defaultsKey) == nil)
+
+        // clearAll() erases the bound account file cleanly.
+        storeA.clearAll()
+        #expect(!FileManager.default.fileExists(atPath: filePathA.path))
 
         // Verify DevelopmentTripHost wires LioLivingCleanup into account deletion & LioMePages mounts entry.
         let hostSrc = try String(

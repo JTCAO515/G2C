@@ -147,11 +147,75 @@ class TestB112BLivingOS(unittest.TestCase):
                 'living_standard_monthly', source_channel='web_checkout', legal_entity='CN_GZ', env=enabled_env
             )
 
-        # Apple 3.1.1 steering guard rejects web-buy wording on ios_native
-        with self.assertRaises(living_os.LivingComplianceError):
-            living_os.assert_no_ios_living_steering('ios_native', 'Buy on web at go2china.space/living for 0% Apple fee')
+        # Apple 3.1.1 steering guard rejects web-buy wording across ALL normalized iOS surfaces
+        for surface in ('ios_native', 'IOS', 'ios_app', 'StoreKit', 'app_store'):
+            with self.assertRaises(living_os.LivingComplianceError):
+                living_os.assert_no_ios_living_steering(surface, 'Buy on web at go2china.space/living for 0% Apple fee')
 
-    def test_all_eight_languages_covered_across_living_disclaimers_and_cities(self):
+    def test_pii_detection_redaction_and_prc_id_not_flagged_as_bank_card(self):
+        # 18-digit PRC ID MUST NOT falsely trigger bank_card_number!
+        prc_id_only = '出租方身份证号：110105199003071234，月租金 6000 元。'
+        cats = living_os.detect_lease_pii_categories(prc_id_only)
+        self.assertEqual(cats, ['prc_id_number'])
+        self.assertNotIn('bank_card_number', cats)
+
+        # Full PII bundle: PRC ID, varied passport forms, bank card, mobile (+86/hyphen/plain), detailed address.
+        sample = (
+            '甲方身份证 44010619880512123X，联系电话 +86 138-0013-8000；'
+            '乙方护照号码：E12345678（备用 Passport: G98765432），'
+            '收租卡号 6222 0210 0111 2222 333，'
+            '房屋坐落于北京市朝阳区建国路88号院3号楼2单元501室，'
+            '另有天河花园A座1203室。'
+        )
+        detected = living_os.detect_lease_pii_categories(sample)
+        self.assertEqual(
+            set(detected),
+            {'prc_id_number', 'passport_number', 'bank_card_number', 'phone_number', 'detailed_address'},
+        )
+        redacted = living_os.redact_lease_pii(sample)
+        for leaked in (
+            '44010619880512123X', '138-0013-8000', 'E12345678', 'G98765432',
+            '6222 0210 0111 2222 333', '88号院3号楼2单元501室', '天河花园A座1203室',
+        ):
+            self.assertNotIn(leaked, redacted, leaked)
+        for token in (
+            '[REDACTED_PRC_ID]', '[REDACTED_PASSPORT]', '[REDACTED_BANK_CARD]',
+            '[REDACTED_PHONE]', '[REDACTED_ADDRESS]',
+        ):
+            self.assertIn(token, redacted)
+
+        # Plain word after "passport" must NOT trigger false passport positive.
+        clean = 'Please bring your passport copy and lease agreement.'
+        self.assertEqual(living_os.detect_lease_pii_categories(clean), [])
+
+        # Non-datetime submitted_at fails closed cleanly with ValueError (LivingOSError).
+        with self.assertRaises(living_os.LivingOSError):
+            living_os.scan_lease_clauses('月租金5000元', submitted_at='2026-12-29T00:00:00Z')  # type: ignore[arg-type]
+
+        # Optional switch enforcement on onboarding & lease scan fails closed when off.
+        with self.assertRaises(living_os.LivingOSDisabledError):
+            living_os.get_city_onboarding_checklist('beijing', enforce_switch=True, env={})
+        with self.assertRaises(living_os.LivingOSDisabledError):
+            living_os.scan_lease_clauses('月租金5000元', enforce_switch=True, env={})
+
+    def test_expanded_lease_red_flag_patterns_catch_high_frequency_phrasings(self):
+        cases = {
+            'deposit_ratio_and_refund': ['押金不退', '押金不予退还'],
+            'payment_cycle': ['逾期每天收取1%违约金', '逾期每日按0.5%收取', '逾期每天加收千分之五'],
+            'property_management_and_utilities': ['水电按商业标准计费', '按商业用电标准'],
+            'early_termination_penalty': ['提前退租须赔付2个月房租'],
+            'police_registration_cooperation': ['不可办理外籍人士住宿登记', '拒绝配合住宿登记'],
+            'landlord_default_and_entry_notice': ['房东或中介可随时看房'],
+            'fapiao_and_tax_responsibility': ['本套房不提供发票', '租金不开票'],
+        }
+        for expected_id, phrases in cases.items():
+            for phrase in phrases:
+                res = living_os.scan_lease_clauses(phrase, locale='zh')
+                by_id = {f['id']: f for f in res['findings']}
+                self.assertEqual(by_id[expected_id]['severity'], 'red_flag', f'{expected_id} missed {phrase!r}')
+
+    def test_all_eight_languages_covered_across_living_disclaimers_onboarding_and_lease(self):
+        non_en = ('zh', 'fr', 'ja', 'ru', 'es', 'ko', 'de')
         for loc in ('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko', 'de'):
             self.assertIn(loc, living_os.LEASE_NON_LEGAL_DISCLAIMER_I18N)
             self.assertIn(loc, living_os.DIGITAL_NOMAD_HONEST_NOTICE_I18N)
@@ -159,6 +223,24 @@ class TestB112BLivingOS(unittest.TestCase):
                 self.assertIn(loc, profile.names, city)
             for plan_id, plan in living_os.LIVING_SUBSCRIPTION_PLANS.items():
                 self.assertIn(loc, plan.titles, plan_id)
+
+        # Verify Korean Dali uses standard transliteration '달리' (never '다리').
+        self.assertEqual(living_os.CITY_ONBOARDING_PROFILES['dali'].names['ko'], '달리')
+
+        # Verify ALL 8 cities' 4 onboarding steps and ALL 12 lease clauses localize across all 6 non-ZH/EN languages!
+        for city in living_os.LIVING_CITIES:
+            en_steps = [s['detail'] for s in living_os.get_city_onboarding_checklist(city, locale='en')['steps']]
+            for loc in non_en:
+                loc_steps = [s['detail'] for s in living_os.get_city_onboarding_checklist(city, locale=loc)['steps']]
+                for idx, (en_text, loc_text) in enumerate(zip(en_steps, loc_steps)):
+                    self.assertNotEqual(loc_text, en_text, f'{city} step {idx} fell back to EN for {loc}')
+
+        en_scan = living_os.scan_lease_clauses('月租金5000元', locale='en')['findings']
+        for loc in non_en:
+            loc_scan = living_os.scan_lease_clauses('月租金5000元', locale=loc)['findings']
+            for en_item, loc_item in zip(en_scan, loc_scan):
+                self.assertNotEqual(loc_item['title'], en_item['title'], f"{en_item['id']} title fell back to EN for {loc}")
+                self.assertNotEqual(loc_item['guidance'], en_item['guidance'], f"{en_item['id']} guidance fell back to EN for {loc}")
 
     def test_residence_183_integrates_cleanly_with_living_workflow(self):
         permit = r183.evaluate_residence_permit('Z', date(2027, 1, 20), as_of=date(2026, 12, 29), locale='en')

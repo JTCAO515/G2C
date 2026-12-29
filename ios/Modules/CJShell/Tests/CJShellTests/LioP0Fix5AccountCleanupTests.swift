@@ -37,6 +37,10 @@ import Testing
                 policy: .transit240h,
                 in: LioVisaStayCountdownStore.storageDirectory(inMessageDirectory: dir)
             )
+
+            let living = LioLivingStore(directory: LioAccountFolders.living(inMessageDirectory: dir))
+            living.selectCity(.dali)
+            living.toggleOnboardingStep("dali.police")
         }
 
         // Guard: `roadbooks/` contains ONLY 64-hex roadbook filenames (neither payment nor visa files!).
@@ -51,18 +55,21 @@ import Testing
         // 1. Roadbook cleanup succeeds cleanly without tripping over non-hex payment/visa files!
         try LioRoadbookCleanup.erase(in: captured)
 
-        // 2. Leaving payment-readiness or visa-stay behind MUST keep `requireEmpty()` fail-closed!
+        // 2. Leaving payment-readiness, visa-stay, or living-os behind MUST keep `requireEmpty()` fail-closed!
         #expect(throws: CleanupFailure.unavailable) { try captured.requireEmpty() }
         try LioPaymentReadinessCleanup.erase(in: captured)
         #expect(throws: CleanupFailure.unavailable) { try captured.requireEmpty() }
         try LioVisaStayCountdownCleanup.erase(in: captured)
+        #expect(throws: CleanupFailure.unavailable) { try captured.requireEmpty() }
+        try LioLivingCleanup.erase(in: captured)
 
-        // 3. All three erased -> account message folder reads back completely empty!
+        // 3. All four erased -> account message folder reads back completely empty!
         try captured.requireEmpty()
 
         // Idempotent re-erase on empty folder succeeds cleanly.
         try LioPaymentReadinessCleanup.erase(in: captured)
         try LioVisaStayCountdownCleanup.erase(in: captured)
+        try LioLivingCleanup.erase(in: captured)
 
         // 4. Adjacent account's files remain completely intact!
         let adjacentPay = LioPaymentReadinessState.load(
@@ -71,9 +78,13 @@ import Testing
         let adjacentVisa = LioVisaStayCountdownStore.load(
             from: LioVisaStayCountdownStore.storageDirectory(inMessageDirectory: adjacent)
         )
+        let adjacentLiving = LioLivingStore(directory: LioAccountFolders.living(inMessageDirectory: adjacent))
+        adjacentLiving.reload()
         #expect(adjacentPay.isCompleted(.alipayLinked))
         #expect(adjacentVisa?.arrival == arrival)
         #expect(adjacentVisa?.policy == .transit240h)
+        #expect(adjacentLiving.state.selectedCity == .dali)
+        #expect(adjacentLiving.state.completedStepIDs.contains("dali.police"))
     }
 
     @Test func unknownFileInPaymentOrVisaDirectoryKeepsCleanupIncomplete() throws {
@@ -101,6 +112,7 @@ import Testing
         let host = try String(contentsOf: hostURL, encoding: .utf8)
         #expect(host.contains("try LioPaymentReadinessCleanup.erase(in: captured[0])"))
         #expect(host.contains("try LioVisaStayCountdownCleanup.erase(in: captured[0])"))
+        #expect(host.contains("try LioLivingCleanup.erase(in: captured[0])"))
     }
 
     private func temporaryRoot() throws -> URL {

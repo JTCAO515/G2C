@@ -45,7 +45,7 @@ public enum LioLivingData {
         en: "Bilingual reference only — not licensed PRC legal advice.",
         zh: "仅作双语信息辅助，不构成中国执业法律意见。",
         fr: "Référence bilingue uniquement — pas un avis juridique.",
-        ja: "双方向情報補助のみ・法的助言ではありません。",
+        ja: "中英対照の情報補助のみ・法的助言ではありません。",
         ru: "Только справочная помощь — не юридическая консультация.",
         es: "Solo referencia bilingüe — no es asesoramiento legal.",
         ko: "정보 참고용이며 법률 자문이 아닙니다.",
@@ -91,7 +91,7 @@ public enum LioLivingData {
         )
         return LioLivingShowCardBuilder.makePureChineseCard(
             language: language,
-            leadZH: "您好，房东，我想请您协助办理外籍住宿登记：",
+            leadZH: "您好！我是新入住的外籍租客，想请您协助办理住宿登记：",
             mainZH: "入住 24 小时内须办理《临时住宿登记表》",
             detailsZH: [
                 "1. 需要房产证复印件与您的身份证复印件（可手写注明“仅限办理外籍住宿登记使用”）。",
@@ -324,7 +324,7 @@ public enum LioLivingData {
                 ja: "民間宿や長期賃貸では、入居後24時間以内に大理古城または下関の管轄派出所での窓口登録が必要です。",
                 ru: "При аренде частного жилья или гостевого дома зарегистрируйтесь за 24 ч в полиции Старого города Дали или Сягуань.",
                 es: "En casas privadas o alquileres de patio, regístrate en persona en 24 h en el Paichusuo de Dali Antiguo o Xiaguan.",
-                ko: "민박이나 개인 장기 임대 숙소 입주 시 24시간 내에 다리 고성 또는 샤관 관할 파출소를 방문해 등록해야 합니다.",
+                ko: "민박이나 개인 장기 임대 숙소 입주 시 24시간 내에 달리 고성 또는 샤관 관할 파출소를 방문해 등록해야 합니다.",
                 de: "Bei Privatunterkünften oder Höfen musst du dich binnen 24 Std. persönlich beim Paichusuo in Dali Altstadt oder Xiaguan melden."
             )
         case .sanya:
@@ -417,7 +417,7 @@ public enum LioLivingData {
                 ja: "下関または大理古城のキャリア直営店を利用し（小規模代理店は避ける）、MRZ表記を厳密に確認してください。",
                 ru: "Обратитесь в официальные салоны в Сягуань или Старом городе Дали (избегайте мелких ларьков) и сверьте MRZ.",
                 es: "Acude a las tiendas oficiales de Xiaguan o Dali Antiguo (evita kioscos pequeños) y verifica tu nombre MRZ.",
-                ko: "샤관 또는 다리 고성의 통신사 공식 직영점을 이용하고(소규모 대리점 주의) 여권 MRZ 일치를 확인하세요.",
+                ko: "샤관 또는 달리 고성의 통신사 공식 직영점을 이용하고(소규모 대리점 주의) 여권 MRZ 일치를 확인하세요.",
                 de: "Nutze offizielle Filialen in Xiaguan oder Dali Altstadt (meide kleine Kioske) und prüfe die MRZ-Schreibweise."
             )
         case .sanya:
@@ -510,7 +510,7 @@ public enum LioLivingData {
                 ja: "主要窓口：中国銀行 大理州支店（下関）・工商銀行 下関本店。30日ビザ免除の短期滞在では給与口座開設は通常不可です。",
                 ru: "Основные филиалы: Bank of China Дали (Сягуань) и ICBC Сягуань. По 30-дневному безвизу зарплатный счёт обычно не открывают.",
                 es: "Oficinas principales: Bank of China Dali (Xiaguan) e ICBC Xiaguan. Estancias sin visado de 30 d normalmente no abren cuenta nómina.",
-                ko: "주요 지점: 중국은행 다리주 지점(샤관), 공상은행 샤관 본점. 30일 무비자 단기 체류자는 보통 급여 계좌 개설이 어렵습니다.",
+                ko: "주요 지점: 중국은행 달리주 지점(샤관), 공상은행 샤관 본점. 30일 무비자 단기 체류자는 보통 급여 계좌 개설이 어렵습니다.",
                 de: "Hauptfilialen: Bank of China Dali (Xiaguan) & ICBC Xiaguan. Mit 30-Tage-Visumfrei-Aufenthalt sind Gehaltskonten meist nicht möglich."
             )
         case .sanya:

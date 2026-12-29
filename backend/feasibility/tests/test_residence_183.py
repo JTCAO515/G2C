@@ -109,7 +109,7 @@ def test_residence_permit_30_day_advance_renewal_window(permit_input, expected_c
     assert r30.renewal_window_open is True
     assert r30.status == 'renewal_window'
     offsets = [rem['facts']['days_before_expiry'] for rem in r30.reminders]
-    assert offsets == [30, 14, 7, 1]
+    assert offsets == [30, 14, 7, 1, 0]
     assert r30.reminders[0]['fire_at'] == '2026-10-01T09:00:00+08:00'
 
     # 7 days before expiry -> urgent
@@ -124,6 +124,95 @@ def test_residence_permit_30_day_advance_renewal_window(permit_input, expected_c
     assert expired.status == 'expired'
     assert expired.reminders[0]['level'] == 'ask'
     assert expired.reminders[0]['facts']['days_overdue'] == 1
+
+
+def test_183_day_generator_adjacent_same_day_ongoing_and_future_exit_regressions():
+    # 1. Generator input must not exhaust between cumulative and full-24h passes.
+    gen = (iv for iv in [r183.StayInterval(date(2026, 1, 1), date(2026, 7, 1))])
+    rep_gen = r183.calculate_183_day_stay(gen, calendar_year=2026, as_of=date(2026, 7, 1))
+    assert rep_gen.cumulative_days == 182
+    assert rep_gen.full_24h_interior_days == 180
+
+    # 2. Adjacent stays (3/1..3/10 + 3/11..3/20) NEVER bridge full-24h days -> 8 + 8 = 16!
+    rep_adj = r183.calculate_183_day_stay(
+        [
+            r183.StayInterval(date(2026, 3, 1), date(2026, 3, 10)),
+            r183.StayInterval(date(2026, 3, 11), date(2026, 3, 20)),
+        ],
+        calendar_year=2026,
+        as_of=date(2026, 6, 1),
+    )
+    assert rep_adj.cumulative_days == 20
+    assert rep_adj.full_24h_interior_days == 16
+
+    # 3. Same-day exit & re-entry (3/1..3/10 + 3/10..3/20): 3/1, 3/10, 3/20 excluded -> 8 + 9 = 17 (NOT bridged 18)!
+    rep_same = r183.calculate_183_day_stay(
+        [
+            r183.StayInterval(date(2026, 3, 1), date(2026, 3, 10)),
+            r183.StayInterval(date(2026, 3, 10), date(2026, 3, 20)),
+        ],
+        calendar_year=2026,
+        as_of=date(2026, 6, 1),
+    )
+    assert rep_same.cumulative_days == 20
+    assert rep_same.full_24h_interior_days == 17
+
+    # 4. Ongoing stays: as_of itself is not yet a completed 24h day (6/1..None on 6/10 -> 8; 12/20..None on 1/1 -> 0).
+    rep_ongoing = r183.calculate_183_day_stay(
+        [r183.StayInterval(date(2026, 6, 1), None)],
+        calendar_year=2026,
+        as_of=date(2026, 6, 10),
+    )
+    assert rep_ongoing.cumulative_days == 10
+    assert rep_ongoing.full_24h_interior_days == 8
+    assert rep_ongoing.currently_in_china is True
+
+    rep_new_year = r183.calculate_183_day_stay(
+        [r183.StayInterval(date(2025, 12, 20), None)],
+        calendar_year=2026,
+        as_of=date(2026, 1, 1),
+    )
+    assert rep_new_year.cumulative_days == 1
+    assert rep_new_year.full_24h_interior_days == 0
+    assert rep_new_year.currently_in_china is True
+
+    # 5. Future planned exit (5/1..6/20 on as_of=6/10): currently_in_china=True, full_24h stops at 6/9 (39 days).
+    rep_future_exit = r183.calculate_183_day_stay(
+        [r183.StayInterval(date(2026, 5, 1), date(2026, 6, 20))],
+        calendar_year=2026,
+        as_of=date(2026, 6, 10),
+    )
+    assert rep_future_exit.currently_in_china is True
+    assert rep_future_exit.cumulative_days == 41
+    assert rep_future_exit.full_24h_interior_days == 39
+    assert rep_future_exit.projected_183_date is None  # planned exit 6/20 occurs before Day 183
+
+
+def test_residence_permit_expiry_day_zero_reminder_and_custom_short_lead_days():
+    expiry = date(2026, 10, 31)
+    # Expiry day itself (days_remaining == 0) MUST emit an urgent day-0 reminder!
+    day0 = r183.evaluate_residence_permit(
+        'Z',
+        expiry,
+        as_of=expiry,
+        now=datetime(2026, 10, 31, 0, 0, tzinfo=timezone.utc),  # 08:00 Beijing
+    )
+    assert day0.days_remaining == 0
+    assert day0.status == 'urgent'
+    assert day0.renewal_window_open is True
+    assert [r['facts']['days_before_expiry'] for r in day0.reminders] == [0]
+    assert day0.reminders[0]['fire_at'] == '2026-10-31T09:00:00+08:00'
+
+    # Custom lead_days < 7 keeps status and renewal_window_open logically consistent.
+    short_outside = r183.evaluate_residence_permit('X', expiry, as_of=date(2026, 10, 25), lead_days=5)
+    assert short_outside.days_remaining == 6
+    assert short_outside.renewal_window_open is False
+    assert short_outside.status == 'upcoming_soon'
+
+    short_inside = r183.evaluate_residence_permit('X', expiry, as_of=date(2026, 10, 26), lead_days=5)
+    assert short_inside.days_remaining == 5
+    assert short_inside.renewal_window_open is True
+    assert short_inside.status == 'urgent'
 
 
 def test_residence_permit_rejects_unknown_type_and_naive_now():

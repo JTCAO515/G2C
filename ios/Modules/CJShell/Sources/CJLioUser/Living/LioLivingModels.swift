@@ -88,7 +88,7 @@ public enum LioLivingCity: String, CaseIterable, Codable, Identifiable, Hashable
         case .hangzhou:
             language.pick(en: "Hangzhou", zh: "杭州", fr: "Hangzhou", ja: "杭州", ru: "Ханчжоу", es: "Hangzhou", ko: "항저우", de: "Hangzhou")
         case .dali:
-            language.pick(en: "Dali", zh: "大理", fr: "Dali", ja: "大理", ru: "Дали", es: "Dali", ko: "다리", de: "Dali")
+            language.pick(en: "Dali", zh: "大理", fr: "Dali", ja: "大理", ru: "Дали", es: "Dali", ko: "달리", de: "Dali")
         case .sanya:
             language.pick(en: "Sanya", zh: "三亚", fr: "Sanya", ja: "三亜", ru: "Санья", es: "Sanya", ko: "싼야", de: "Sanya")
         }
@@ -170,7 +170,7 @@ public enum LioLivingCity: String, CaseIterable, Codable, Identifiable, Hashable
                 ja: "大理古城・洱海のスローライフ滞在エリア",
                 ru: "Старый город Дали и озеро Эрхай",
                 es: "Casco antiguo de Dali y lago Erhai",
-                ko: "다리 고성·얼하이 호수 장기 체류 커뮤니티",
+                ko: "달리 고성·얼하이 호수 장기 체류 커뮤니티",
                 de: "Altstadt Dali & Erhai-See: ruhiges Langzeitleben"
             )
         case .sanya:
@@ -332,7 +332,7 @@ public struct LioLivingMessageTemplate: Identifiable, Equatable, Hashable, Senda
             detailsZH: brightFaceDetailsZH,
             english: gloss.en,
             localizedGloss: gloss.text(language),
-            noteZH: "我是外籍住户，中文交流有限，多谢理解。",
+            noteZH: "我是外籍住户，中文交流有限，请文字回复方便我翻译。",
             noteLocalized: scenario.text(language)
         )
     }
@@ -497,6 +497,25 @@ public struct LioLivingDay: Codable, Comparable, Hashable, Sendable {
         return cal.date(from: DateComponents(year: year, month: month, day: day, hour: 12)) ?? Date()
     }
 
+    private static func gregorian(_ timeZone: TimeZone) -> Calendar {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = timeZone
+        return cal
+    }
+
+    /// Calendar day picked in the user's own device time zone (always Gregorian, preventing cross-timezone ±1d drift).
+    public init(picked date: Date, timeZone: TimeZone = .current) {
+        let comps = Self.gregorian(timeZone).dateComponents([.year, .month, .day], from: date)
+        self.year = comps.year ?? 2026
+        self.month = comps.month ?? 1
+        self.day = comps.day ?? 1
+    }
+
+    /// Local noon of this calendar day in the given time zone for `DatePicker` & locale-formatted display.
+    public func pickerDate(timeZone: TimeZone = .current) -> Date {
+        Self.gregorian(timeZone).date(from: DateComponents(year: year, month: month, day: day, hour: 12)) ?? noonDate
+    }
+
     public func adding(days: Int) -> LioLivingDay {
         let cal = Self.shanghaiCalendar
         let shifted = cal.date(byAdding: .day, value: days, to: noonDate) ?? noonDate
@@ -567,7 +586,9 @@ public struct LioLivingPermitStatus: Equatable, Sendable {
     public let asOf: LioLivingDay
     public let leadDays: Int
     public let daysRemaining: Int
-    public let recommendedApplyBy: LioLivingDay
+    /// Non-nil only for long-term residence permits (Z/X/Q/S); nil for `.visaFree30` (must exit on time).
+    public let recommendedApplyBy: LioLivingDay?
+    /// True only for long-term residence permits (Z/X/Q/S) inside the 30-day advance renewal window; always false for `.visaFree30`.
     public let isRenewalWindowOpen: Bool
     public let isExpired: Bool
     public let urgency: LioLivingPermitUrgency
@@ -577,6 +598,21 @@ public struct LioLivingPermitStatus: Equatable, Sendable {
 public enum LioLivingResidenceCalculator {
     public static let taxThresholdDays = 183
     public static let defaultRenewalLeadDays = 30
+
+    private static func mergeSpans(_ spans: [(LioLivingDay, LioLivingDay)]) -> [(LioLivingDay, LioLivingDay)] {
+        let ordered = spans.sorted { lhs, rhs in
+            lhs.0 == rhs.0 ? lhs.1 < rhs.1 : lhs.0 < rhs.0
+        }
+        var merged: [(LioLivingDay, LioLivingDay)] = []
+        for span in ordered {
+            if let last = merged.last, span.0 <= last.1.adding(days: 1) {
+                merged[merged.count - 1] = (last.0, max(last.1, span.1))
+            } else {
+                merged.append(span)
+            }
+        }
+        return merged
+    }
 
     public static func compute183Days(
         intervals: [LioLivingStayInterval],
@@ -601,56 +637,61 @@ public enum LioLivingResidenceCalculator {
         }
 
         let effectiveCap = min(yearEnd, today)
+        let full24hCap = min(yearEnd, today.adding(days: -1))
         var clipped: [(LioLivingDay, LioLivingDay)] = []
+        var full24hSpans: [(LioLivingDay, LioLivingDay)] = []
         var currentlyInChina = false
-        var hasOpenStay = false
+        var hasOpenActiveStay = false
+        var maxActivePlannedExit: LioLivingDay? = nil
 
         for interval in intervals {
+            if interval.entryDay <= today && (interval.exitDay == nil || interval.exitDay! > today) {
+                currentlyInChina = true
+                if let exitDay = interval.exitDay {
+                    if let currentMax = maxActivePlannedExit {
+                        maxActivePlannedExit = max(currentMax, exitDay)
+                    } else {
+                        maxActivePlannedExit = exitDay
+                    }
+                } else {
+                    hasOpenActiveStay = true
+                }
+            }
+
             let end: LioLivingDay
             if let exitDay = interval.exitDay {
                 end = min(exitDay, effectiveCap)
             } else {
                 guard interval.entryDay <= today else { continue }
-                currentlyInChina = true
-                hasOpenStay = true
                 end = effectiveCap
             }
             let start = max(interval.entryDay, yearStart)
             if start <= end {
                 clipped.append((start, end))
             }
-        }
 
-        // Merge overlapping or adjacent spans so days are never double-counted.
-        let ordered = clipped.sorted { lhs, rhs in
-            lhs.0 == rhs.0 ? lhs.1 < rhs.1 : lhs.0 < rhs.0
-        }
-        var merged: [(LioLivingDay, LioLivingDay)] = []
-        for span in ordered {
-            if let last = merged.last, span.0 <= last.1.adding(days: 1) {
-                merged[merged.count - 1] = (last.0, max(last.1, span.1))
+            // Strict unbridged full-24h interior days (MOF/STA Announcement 2019 No. 35 reference):
+            // Day d counts only if strictly inside a single raw interval (entry < d < exit) AND d < today.
+            let interiorStart = max(yearStart, interval.entryDay.adding(days: 1))
+            let interiorEnd: LioLivingDay
+            if let exitDay = interval.exitDay {
+                interiorEnd = min(full24hCap, exitDay.adding(days: -1))
             } else {
-                merged.append(span)
+                interiorEnd = full24hCap
+            }
+            if interiorStart <= interiorEnd {
+                full24hSpans.append((interiorStart, interiorEnd))
             }
         }
 
+        let merged = mergeSpans(clipped)
         let cumulativeDays = merged.reduce(0) { acc, span in
             acc + span.0.daysUntil(span.1) + 1
         }
 
-        var full24hDays = 0
-        for (start, end) in merged {
-            let spanDays = start.daysUntil(end) + 1
-            let startsBeforeYear = intervals.contains { iv in
-                iv.entryDay < yearStart && (iv.exitDay == nil || iv.exitDay! >= start)
-            }
-            let endsAfterCap = intervals.contains { iv in
-                iv.entryDay <= end && (iv.exitDay == nil || iv.exitDay! > end)
-            }
-            var deduct = 0
-            if !startsBeforeYear { deduct += 1 }
-            if !endsAfterCap { deduct += 1 }
-            full24hDays += max(0, spanDays - deduct)
+        let mergedFull24h = mergeSpans(full24hSpans)
+        let full24hDays = mergedFull24h.reduce(0) { acc, span in
+            acc + span.0.daysUntil(span.1) + 1
         }
 
         let remaining = max(0, taxThresholdDays - cumulativeDays)
@@ -669,9 +710,10 @@ public enum LioLivingResidenceCalculator {
         }
 
         var projected: LioLivingDay? = nil
-        if !reached183 && currentlyInChina && hasOpenStay && today.year == calendarYear {
+        if !reached183 && currentlyInChina && today.year == calendarYear {
             let candidate = today.adding(days: remaining)
-            if candidate <= yearEnd {
+            let projectionLimit = hasOpenActiveStay ? yearEnd : min(yearEnd, maxActivePlannedExit ?? yearEnd)
+            if candidate <= projectionLimit {
                 projected = candidate
             }
         }
@@ -699,14 +741,40 @@ public enum LioLivingResidenceCalculator {
     ) -> LioLivingPermitStatus {
         let clampedLead = min(max(leadDays, 1), 90)
         let daysRemaining = today.daysUntil(expiryDay)
-        let recommendedApplyBy = expiryDay.adding(days: -clampedLead)
         let isExpired = daysRemaining < 0
+
+        // 30-day visa-free stays are NOT renewable residence permits: disable 30d renewal window & apply-by date.
+        guard permitType.isResidencePermit else {
+            let urgency: LioLivingPermitUrgency
+            if isExpired {
+                urgency = .expired
+            } else if daysRemaining <= 3 {
+                urgency = .urgent
+            } else if daysRemaining <= 7 {
+                urgency = .upcomingSoon
+            } else {
+                urgency = .valid
+            }
+            return LioLivingPermitStatus(
+                permitType: permitType,
+                expiryDay: expiryDay,
+                asOf: today,
+                leadDays: 0,
+                daysRemaining: daysRemaining,
+                recommendedApplyBy: nil,
+                isRenewalWindowOpen: false,
+                isExpired: isExpired,
+                urgency: urgency
+            )
+        }
+
+        let recommendedApplyBy = expiryDay.adding(days: -clampedLead)
         let isRenewalWindowOpen = !isExpired && daysRemaining <= clampedLead
 
         let urgency: LioLivingPermitUrgency
         if isExpired {
             urgency = .expired
-        } else if daysRemaining <= 7 {
+        } else if daysRemaining <= min(7, clampedLead) {
             urgency = .urgent
         } else if daysRemaining <= clampedLead {
             urgency = .renewalWindow
@@ -772,10 +840,18 @@ public final class LioLivingStore {
 
     private var accountDirectory: URL?
     private var defaults: UserDefaults
+    private var persistenceEnabled: Bool
+    private var allowDefaultsFallback: Bool
 
-    public init(directory: URL? = nil, defaults: UserDefaults = .standard) {
+    public init(
+        directory: URL? = nil,
+        defaults: UserDefaults = .standard,
+        allowDefaultsFallback: Bool = false
+    ) {
         self.accountDirectory = directory
         self.defaults = defaults
+        self.allowDefaultsFallback = (directory == nil && allowDefaultsFallback)
+        self.persistenceEnabled = (directory != nil || allowDefaultsFallback)
     }
 
     nonisolated public static func storageDirectory(inMessageDirectory directory: URL) -> URL {
@@ -786,13 +862,40 @@ public final class LioLivingStore {
         directory.appendingPathComponent(fileName, isDirectory: false)
     }
 
-    public func bind(directory: URL?, defaults: UserDefaults = .standard) {
+    /// Binds this store to an account directory when the session is active, or unbinds and clears RAM
+    /// without touching disk or global `UserDefaults` when the session is unavailable.
+    public func bind(
+        directory: URL?,
+        sessionAvailable: Bool = true,
+        defaults: UserDefaults = .standard,
+        allowDefaultsFallback: Bool = false
+    ) {
+        guard sessionAvailable else {
+            unbindAndClearMemory()
+            return
+        }
         self.accountDirectory = directory
         self.defaults = defaults
+        self.allowDefaultsFallback = (directory == nil && allowDefaultsFallback)
+        self.persistenceEnabled = (directory != nil || allowDefaultsFallback)
         reload()
     }
 
+    /// Unbinds any account directory, disables all disk/`UserDefaults` writes, and wipes in-memory state.
+    /// Prevents transient session drops (`session?.available == false`) from overwriting disk files or
+    /// leaking personal stay/permit records into global `UserDefaults.standard`.
+    public func unbindAndClearMemory() {
+        accountDirectory = nil
+        persistenceEnabled = false
+        allowDefaultsFallback = false
+        state = LioLivingLocalState()
+    }
+
     public func reload() {
+        guard persistenceEnabled else {
+            state = LioLivingLocalState()
+            return
+        }
         let decoder = JSONDecoder()
         if let directory = accountDirectory {
             let url = Self.fileURL(in: directory)
@@ -804,7 +907,8 @@ public final class LioLivingStore {
             state = LioLivingLocalState()
             return
         }
-        if let data = defaults.data(forKey: Self.defaultsKey),
+        if allowDefaultsFallback,
+           let data = defaults.data(forKey: Self.defaultsKey),
            let loaded = try? decoder.decode(LioLivingLocalState.self, from: data) {
             state = loaded
         } else {
@@ -863,9 +967,9 @@ public final class LioLivingStore {
         persist()
     }
 
-    /// Wipes in-memory state immediately (e.g., on sign-out or session invalidation).
+    /// Wipes in-memory state and disables persistence until cleanly rebound.
     public func clearMemoryState() {
-        state = LioLivingLocalState()
+        unbindAndClearMemory()
     }
 
     /// Permanently erases both on-device file storage and UserDefaults fallback for this account.
@@ -890,6 +994,7 @@ public final class LioLivingStore {
     }
 
     private func persist() {
+        guard persistenceEnabled else { return }
         guard let data = try? JSONEncoder().encode(state) else { return }
         if let directory = accountDirectory {
             let fm = FileManager.default
@@ -909,10 +1014,11 @@ public final class LioLivingStore {
             #else
             try? data.write(to: fileURL, options: [.atomic])
             #endif
+            try? fm.setAttributes([.posixPermissions: 0o600], ofItemAtPath: fileURL.path)
             var fileValues = URLResourceValues()
             fileValues.isExcludedFromBackup = true
             try? fileURL.setResourceValues(fileValues)
-        } else {
+        } else if allowDefaultsFallback {
             defaults.set(data, forKey: Self.defaultsKey)
         }
     }

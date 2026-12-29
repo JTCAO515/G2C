@@ -2,7 +2,8 @@
 import SwiftUI
 import UIKit
 
-/// Concise `Living in China` entry tile mounted inside `LioMeHomePage` (Build 112-B / `#B04 G2C Living`).
+/// Always-available offline local tool entry tile mounted inside `LioMeHomePage` (Build 112-B / `#B04 G2C Living`).
+/// Provides on-device 30-day newcomer checklists, 12-point lease review, daily Chinese reply templates, and local 183-day tracking.
 struct LioLivingEntryTile: View {
     let language: LioLanguage
 
@@ -105,6 +106,11 @@ public struct LioLivingView: View {
         }
     }
 
+    private struct StorageBindKey: Equatable {
+        let directory: URL?
+        let sessionAvailable: Bool
+    }
+
     let language: LioLanguage
     private let explicitStore: LioLivingStore?
 
@@ -114,6 +120,7 @@ public struct LioLivingView: View {
     @State private var selectedTab: SectionTab = .onboarding
     @State private var selectedMessageCategory: LioLivingMessageCategory = .parcel
     @State private var copiedTemplateID: String?
+    @State private var copyResetTask: Task<Void, Never>?
     @State private var presentedShowCard: PresentedShowCard?
     @State private var showingAddStaySheet = false
     @State private var showingPermitEditor = false
@@ -133,6 +140,13 @@ public struct LioLivingView: View {
     private var boundStorageDirectory: URL? {
         guard let messageDirectory else { return nil }
         return LioLivingStore.storageDirectory(inMessageDirectory: messageDirectory)
+    }
+
+    private var storageBindKey: StorageBindKey {
+        StorageBindKey(
+            directory: boundStorageDirectory?.standardizedFileURL,
+            sessionAvailable: session?.available != false
+        )
     }
 
     public init(language: LioLanguage, store: LioLivingStore? = nil) {
@@ -167,18 +181,27 @@ public struct LioLivingView: View {
         .navigationTitle(LioLivingData.entryTitle.text(language))
         .navigationBarTitleDisplayMode(.inline)
         .lioHidesTabBar()
-        .task(id: boundStorageDirectory?.standardizedFileURL) {
+        .task(id: storageBindKey) {
             guard explicitStore == nil else { return }
-            if session?.available == false {
-                internalStore.clearMemoryState()
+            if !storageBindKey.sessionAvailable {
+                internalStore.unbindAndClearMemory()
             } else {
-                internalStore.bind(directory: boundStorageDirectory)
+                // Never fall back to global `UserDefaults.standard` when no account directory is bound.
+                internalStore.bind(
+                    directory: boundStorageDirectory,
+                    sessionAvailable: true,
+                    allowDefaultsFallback: false
+                )
             }
         }
         .onChange(of: session) { _, next in
             if next?.available == false {
-                store.clearMemoryState()
+                store.unbindAndClearMemory()
             }
+        }
+        .onDisappear {
+            copyResetTask?.cancel()
+            copyResetTask = nil
         }
         .fullScreenCover(item: $presentedShowCard) { item in
             LioShowCardSheet(
@@ -234,6 +257,23 @@ public struct LioLivingView: View {
         }
     }
 
+    private func triggerCopiedFeedback(for id: String, text: String) {
+        UIPasteboard.general.string = text
+        copiedTemplateID = id
+        copyResetTask?.cancel()
+        copyResetTask = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(2))
+            guard !Task.isCancelled else { return }
+            if copiedTemplateID == id {
+                copiedTemplateID = nil
+            }
+        }
+    }
+
+    private func formatDay(_ day: LioLivingDay) -> String {
+        LioCachedFormatters.formatMediumDate(day.pickerDate(), localeIdentifier: language.bcp47)
+    }
+
     // MARK: - Top Tab Bar
 
     private var tabBar: some View {
@@ -275,7 +315,6 @@ public struct LioLivingView: View {
         let doneCount = steps.filter { store.state.completedStepIDs.contains($0.id) }.count
 
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
-            // 8-city horizontal selector
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: LioTheme.Spacing.xs) {
                     ForEach(LioLivingCity.allCases) { option in
@@ -305,7 +344,6 @@ public struct LioLivingView: View {
                 }
             }
 
-            // City summary card + progress
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(verbatim: city.title(language))
@@ -449,7 +487,6 @@ public struct LioLivingView: View {
         let checkedCount = clauses.filter { store.state.checkedLeaseClauseIDs.contains($0.id) }.count
 
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
-            // Mandatory non-legal disclaimer banner
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
                 HStack(spacing: LioTheme.Spacing.xs) {
                     Image(systemName: "exclamationmark.shield.fill")
@@ -467,6 +504,7 @@ public struct LioLivingView: View {
                     ))
                     .font(.headline)
                     .foregroundStyle(LioTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
                 }
                 Text(verbatim: LioLivingData.leaseDisclaimerFull.text(language))
                     .font(.footnote)
@@ -503,6 +541,9 @@ public struct LioLivingView: View {
 
             ForEach(clauses) { clause in
                 let isChecked = store.state.checkedLeaseClauseIDs.contains(clause.id)
+                let copyID = "lease.\(clause.id)"
+                let isCopied = copiedTemplateID == copyID
+
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                     Button {
                         store.toggleLeaseClause(clause.id)
@@ -532,53 +573,15 @@ public struct LioLivingView: View {
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.living.lease.\(clause.id)")
 
-                    HStack(spacing: LioTheme.Spacing.xs) {
-                        Button {
-                            presentedShowCard = PresentedShowCard(
-                                title: clause.title.text(language),
-                                content: clause.showCard(language: language),
-                                identifierPrefix: "lio.living.lease-card.\(clause.id)"
-                            )
-                        } label: {
-                            Label(
-                                language.pick(
-                                    en: "Show Chinese Card",
-                                    zh: "亮中文沟通卡",
-                                    fr: "Carte chinoise",
-                                    ja: "中国語カード",
-                                    ru: "Карточка (кит.)",
-                                    es: "Tarjeta china",
-                                    ko: "중국어 카드",
-                                    de: "Chinesische Karte"
-                                ),
-                                systemImage: "rectangle.portrait.on.rectangle.portrait"
-                            )
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(LioTheme.onVermilion)
-                            .padding(.horizontal, LioTheme.Spacing.sm)
-                            .padding(.vertical, LioTheme.Spacing.xs)
-                            .frame(minHeight: 44)
-                            .background(LioTheme.vermilion, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: LioTheme.Spacing.xs) {
+                            leaseShowCardButton(for: clause)
+                            leaseCopyButton(for: clause, copyID: copyID, isCopied: isCopied)
                         }
-                        .buttonStyle(.plain)
-
-                        Button {
-                            UIPasteboard.general.string = "房东您好，\(clause.politeMainZH)"
-                            copiedTemplateID = "lease.\(clause.id)"
-                        } label: {
-                            let isCopied = copiedTemplateID == "lease.\(clause.id)"
-                            Label(
-                                isCopied ? copiedLabel : copyChineseLabel,
-                                systemImage: isCopied ? "checkmark" : "doc.on.doc"
-                            )
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(LioTheme.ink)
-                            .padding(.horizontal, LioTheme.Spacing.sm)
-                            .padding(.vertical, LioTheme.Spacing.xs)
-                            .frame(minHeight: 44)
-                            .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+                        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                            leaseShowCardButton(for: clause)
+                            leaseCopyButton(for: clause, copyID: copyID, isCopied: isCopied)
                         }
-                        .buttonStyle(.plain)
                     }
                 }
                 .padding(LioTheme.Spacing.md)
@@ -590,6 +593,55 @@ public struct LioLivingView: View {
                 }
             }
         }
+    }
+
+    private func leaseShowCardButton(for clause: LioLivingLeaseClause) -> some View {
+        Button {
+            presentedShowCard = PresentedShowCard(
+                title: clause.title.text(language),
+                content: clause.showCard(language: language),
+                identifierPrefix: "lio.living.lease-card.\(clause.id)"
+            )
+        } label: {
+            Label(
+                language.pick(
+                    en: "Show Chinese Card",
+                    zh: "亮中文沟通卡",
+                    fr: "Carte chinoise",
+                    ja: "中国語カード",
+                    ru: "Карточка (кит.)",
+                    es: "Tarjeta china",
+                    ko: "중국어 카드",
+                    de: "Chinesische Karte"
+                ),
+                systemImage: "rectangle.portrait.on.rectangle.portrait"
+            )
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(LioTheme.onVermilion)
+            .padding(.horizontal, LioTheme.Spacing.sm)
+            .padding(.vertical, LioTheme.Spacing.xs)
+            .frame(minHeight: 44)
+            .background(LioTheme.vermilion, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func leaseCopyButton(for clause: LioLivingLeaseClause, copyID: String, isCopied: Bool) -> some View {
+        Button {
+            triggerCopiedFeedback(for: copyID, text: "您好，\(clause.politeMainZH)")
+        } label: {
+            Label(
+                isCopied ? copiedLabel : copyChineseLabel,
+                systemImage: isCopied ? "checkmark" : "doc.on.doc"
+            )
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(LioTheme.ink)
+            .padding(.horizontal, LioTheme.Spacing.sm)
+            .padding(.vertical, LioTheme.Spacing.xs)
+            .frame(minHeight: 44)
+            .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - Tab 3: China Daily High-Frequency Message Bridge
@@ -637,6 +689,7 @@ public struct LioLivingView: View {
                     Text(verbatim: item.title.text(language))
                         .font(.headline)
                         .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(verbatim: item.scenario.text(language))
                         .font(.footnote)
                         .foregroundStyle(LioTheme.inkSecondary)
@@ -653,14 +706,14 @@ public struct LioLivingView: View {
                                 .foregroundStyle(LioTheme.inkSecondary)
                         }
                     }
+                    .fixedSize(horizontal: false, vertical: true)
                     .padding(LioTheme.Spacing.sm)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
 
                     HStack(spacing: LioTheme.Spacing.xs) {
                         Button {
-                            UIPasteboard.general.string = item.chineseReply
-                            copiedTemplateID = item.id
+                            triggerCopiedFeedback(for: item.id, text: item.chineseReply)
                         } label: {
                             Label(
                                 isCopied ? copiedLabel : copyChineseLabel,
@@ -713,7 +766,7 @@ public struct LioLivingView: View {
         }
     }
 
-    // MARK: - Tab 4: Residence Permit Renewal (30d Lead) & 183-Day Tax Calendar
+    // MARK: - Tab 4: Residence Permit Renewal (30d Lead) / Visa-Free Exit Countdown & 183-Day Calendar
 
     private var residenceSection: some View {
         let today = LioLivingDay(date: .now)
@@ -729,23 +782,37 @@ public struct LioLivingView: View {
                 today: today
             )
         }
+        let isPermit = store.state.permitType.isResidencePermit
 
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
-            // Card 1: Z/X/Q/S Residence Permit Renewal Tracker
+            // Card 1: Z/X/Q/S Residence Permit Renewal OR 30-Day Visa-Free Exit Countdown
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                HStack {
-                    Text(verbatim: language.pick(
-                        en: "Residence Permit Renewal (30-Day Rule)",
-                        zh: "居留许可续签追踪（提前 30 天）",
-                        fr: "Renouvellement du permis (préavis 30 j)",
-                        ja: "居留許可の更新管理（30日前ルール）",
-                        ru: "Продление ВНЖ (за 30 дней)",
-                        es: "Renovación de residencia (30 días antes)",
-                        ko: "거류허가 연장 추적 (30일 전 신청)",
-                        de: "Aufenthaltstitel-Verlängerung (30-Tage-Regel)"
-                    ))
+                HStack(alignment: .top) {
+                    Text(verbatim: isPermit
+                        ? language.pick(
+                            en: "Residence Permit Renewal (30-Day Rule)",
+                            zh: "居留许可续签追踪（提前 30 天）",
+                            fr: "Renouvellement du permis (préavis 30 j)",
+                            ja: "居留許可の更新管理（30日前ルール）",
+                            ru: "Продление ВНЖ (за 30 дней)",
+                            es: "Renovación de residencia (30 días antes)",
+                            ko: "거류허가 연장 추적 (30일 전 신청)",
+                            de: "Aufenthaltstitel-Verlängerung (30-Tage-Regel)"
+                        )
+                        : language.pick(
+                            en: "30-Day Visa-Free Exit Countdown",
+                            zh: "30 天免签按期离境倒计时",
+                            fr: "Décompte de sortie sans visa (30 j)",
+                            ja: "30日ビザ免除の出国カウントダウン",
+                            ru: "Отсчёт выезда по безвизу 30 дн.",
+                            es: "Cuenta atrás de salida sin visado (30 d)",
+                            ko: "30일 무비자 출국 기한 카운트다운",
+                            de: "30-Tage-Visumfrei-Ausreisecountdown"
+                        )
+                    )
                     .font(.headline)
-                    Spacer()
+                    .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: LioTheme.Spacing.xs)
                     Button {
                         showingPermitEditor = true
                     } label: {
@@ -756,6 +823,7 @@ public struct LioLivingView: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(LioTheme.vermilion)
                         .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.living.permit.edit")
@@ -764,28 +832,47 @@ public struct LioLivingView: View {
                 Text(verbatim: store.state.permitType.title(language))
                     .font(.subheadline.weight(.medium))
                     .foregroundStyle(LioTheme.porcelain)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 if let status = permitStatus {
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
                         Text(verbatim: permitStatusHeadline(status))
                             .font(.title3.weight(.bold))
                             .foregroundStyle(status.isExpired || status.urgency == .urgent ? LioTheme.vermilion : LioTheme.ink)
-                        Text(verbatim: "\(expiryLabel): \(status.expiryDay.isoString) · \(applyByLabel): \(status.recommendedApplyBy.isoString)")
-                            .font(.footnote)
-                            .monospacedDigit()
-                            .foregroundStyle(LioTheme.inkSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+
+                        if let applyBy = status.recommendedApplyBy {
+                            Text(verbatim: "\(expiryLabel): \(formatDay(status.expiryDay)) · \(applyByLabel): \(formatDay(applyBy))")
+                                .font(.footnote)
+                                .monospacedDigit()
+                                .foregroundStyle(LioTheme.inkSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        } else {
+                            Text(verbatim: "\(exitDeadlineLabel): \(formatDay(status.expiryDay))")
+                                .font(.footnote)
+                                .monospacedDigit()
+                                .foregroundStyle(LioTheme.inkSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Text(verbatim: visaFreeNonRenewableNote)
+                                .font(.footnote)
+                                .foregroundStyle(LioTheme.gold)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                 } else {
-                    Text(verbatim: language.pick(
-                        en: "Tap Set to enter your Z/X/Q/S expiry date locally and track the 30-day advance renewal window.",
-                        zh: "点击「设置」在本地录入 Z/X/Q/S 居留许可到期日，自动追踪提前 30 天续签窗口。",
-                        fr: "Touchez Régler pour saisir votre date d’expiration Z/X/Q/S localement (rappel 30 j).",
-                        ja: "「設定」からZ/X/Q/Sの満了日を端末内に入力し、30日前の更新時期を確認できます。",
-                        ru: "Нажмите «Задать», чтобы указать срок ВНЖ Z/X/Q/S локально и отслеживать окно 30 дней.",
-                        es: "Toca Ajustar para guardar localmente el vencimiento Z/X/Q/S y seguir el aviso de 30 días.",
-                        ko: "‘설정’에서 Z/X/Q/S 만료일을 기기에 입력해 30일 전 연장 기간을 추적하세요.",
-                        de: "Tippe auf Festlegen, um das Ablaufdatum deines Z/X/Q/S-Titels lokal für die 30-Tage-Frist zu speichern."
-                    ))
+                    Text(verbatim: isPermit
+                        ? language.pick(
+                            en: "Tap Set to enter your Z/X/Q/S expiry date locally and track the 30-day advance renewal window.",
+                            zh: "点击「设置」在本地录入 Z/X/Q/S 居留许可到期日，自动追踪提前 30 天续签窗口。",
+                            fr: "Touchez Régler pour saisir votre date d’expiration Z/X/Q/S localement (rappel 30 j).",
+                            ja: "「設定」からZ/X/Q/Sの満了日を端末内に入力し、30日前の更新時期を確認できます。",
+                            ru: "Нажмите «Задать», чтобы указать срок ВНЖ Z/X/Q/S локально и отслеживать окно 30 дней.",
+                            es: "Toca Ajustar para guardar localmente el vencimiento Z/X/Q/S y seguir el aviso de 30 días.",
+                            ko: "‘설정’에서 Z/X/Q/S 만료일을 기기에 입력해 30일 전 연장 기간을 추적하세요.",
+                            de: "Tippe auf Festlegen, um das Ablaufdatum deines Z/X/Q/S-Titels lokal für die 30-Tage-Frist zu speichern."
+                        )
+                        : visaFreeNonRenewableNote
+                    )
                     .font(.subheadline)
                     .foregroundStyle(LioTheme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -801,7 +888,7 @@ public struct LioLivingView: View {
 
             // Card 2: 183-Day Calendar-Year Cumulative Stay Tracker
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                HStack {
+                HStack(alignment: .center) {
                     Text(verbatim: language.pick(
                         en: "183-Day Tax Calendar (\(String(tax.calendarYear)))",
                         zh: "183 天税务停留日历（\(tax.calendarYear) 年）",
@@ -813,57 +900,88 @@ public struct LioLivingView: View {
                         de: "183-Tage-Steuerkalender (\(String(tax.calendarYear)))"
                     ))
                     .font(.headline)
-                    Spacer()
+                    .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: LioTheme.Spacing.xs)
                     HStack(spacing: LioTheme.Spacing.xxs) {
                         Button {
                             store.setTaxYear(store.state.selectedTaxYear - 1)
                         } label: {
                             Image(systemName: "chevron.left")
-                                .frame(width: 36, height: 36)
+                                .frame(minWidth: 44, minHeight: 44)
+                                .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(language.pick(
+                            en: "Previous year",
+                            zh: "上一年",
+                            fr: "Année précédente",
+                            ja: "前年",
+                            ru: "Предыдущий год",
+                            es: "Año anterior",
+                            ko: "이전 연도",
+                            de: "Vorheriges Jahr"
+                        ))
+                        .accessibilityIdentifier("lio.living.year.prev")
+
                         Button {
                             store.setTaxYear(store.state.selectedTaxYear + 1)
                         } label: {
                             Image(systemName: "chevron.right")
-                                .frame(width: 36, height: 36)
+                                .frame(minWidth: 44, minHeight: 44)
+                                .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(language.pick(
+                            en: "Next year",
+                            zh: "下一年",
+                            fr: "Année suivante",
+                            ja: "翌年",
+                            ru: "Следующий год",
+                            es: "Año siguiente",
+                            ko: "다음 연도",
+                            de: "Nächstes Jahr"
+                        ))
+                        .accessibilityIdentifier("lio.living.year.next")
                     }
                 }
 
-                HStack(alignment: .firstTextBaseline) {
-                    Text(verbatim: "\(tax.cumulativeDays)")
-                        .font(.largeTitle.weight(.bold))
-                        .monospacedDigit()
-                        .foregroundStyle(tax.reached183 ? LioTheme.vermilion : LioTheme.ink)
-                    Text(verbatim: "/ 183")
-                        .font(.title3.weight(.semibold))
-                        .monospacedDigit()
-                        .foregroundStyle(LioTheme.inkSecondary)
-                    Spacer()
-                    Text(verbatim: taxStatusSummary(tax))
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(tax.reached183 ? LioTheme.vermilion : LioTheme.jade)
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .firstTextBaseline) {
+                        taxCounterNumber(tax)
+                        Spacer()
+                        taxStatusBadge(tax)
+                    }
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                        taxCounterNumber(tax)
+                        taxStatusBadge(tax)
+                    }
                 }
 
                 ProgressView(value: Double(min(tax.cumulativeDays, 183)), total: 183.0)
                     .tint(tax.reached183 ? LioTheme.vermilion : LioTheme.porcelain)
 
+                Text(verbatim: countingBasisCaption(tax))
+                    .font(.caption)
+                    .monospacedDigit()
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
                 if let projected = tax.projected183Day {
+                    let formattedProjected = formatDay(projected)
                     Text(verbatim: language.pick(
-                        en: "At continuous stay, Day 183 falls on \(projected.isoString).",
-                        zh: "如持续在华，第 183 天预计落在 \(projected.isoString)。",
-                        fr: "En séjour continu, le 183e jour tombe le \(projected.isoString).",
-                        ja: "このまま連続滞在すると、183日目は \(projected.isoString) です。",
-                        ru: "При непрерывном пребывании 183-й день — \(projected.isoString).",
-                        es: "Con estancia continua, el día 183 será el \(projected.isoString).",
-                        ko: "계속 체류할 경우 183일째는 \(projected.isoString)입니다.",
-                        de: "Bei durchgehendem Aufenthalt fällt Tag 183 auf den \(projected.isoString)."
+                        en: "At continuous stay, Day 183 falls on \(formattedProjected).",
+                        zh: "如持续在华，第 183 天预计落在 \(formattedProjected)。",
+                        fr: "En séjour continu, le 183e jour tombe le \(formattedProjected).",
+                        ja: "このまま連続滞在すると、183日目は \(formattedProjected) です。",
+                        ru: "При непрерывном пребывании 183-й день — \(formattedProjected).",
+                        es: "Con estancia continua, el día 183 será el \(formattedProjected).",
+                        ko: "계속 체류할 경우 183일째는 \(formattedProjected)입니다.",
+                        de: "Bei durchgehendem Aufenthalt fällt Tag 183 auf den \(formattedProjected)."
                     ))
                     .font(.footnote)
                     .monospacedDigit()
                     .foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
                 }
 
                 Button {
@@ -892,22 +1010,37 @@ public struct LioLivingView: View {
 
                 if !store.state.stayIntervals.isEmpty {
                     ForEach(store.state.stayIntervals) { interval in
-                        HStack {
-                            Text(verbatim: "\(interval.entryDay.isoString) → \(interval.exitDay?.isoString ?? presentLabel)")
+                        let startText = formatDay(interval.entryDay)
+                        let endText = interval.exitDay.map(formatDay) ?? presentLabel
+                        HStack(spacing: LioTheme.Spacing.xs) {
+                            Text(verbatim: "\(startText) → \(endText)")
                                 .font(.subheadline)
                                 .monospacedDigit()
                                 .foregroundStyle(LioTheme.ink)
-                            Spacer()
+                                .fixedSize(horizontal: false, vertical: true)
+                                .frame(maxWidth: .infinity, alignment: .leading)
                             Button(role: .destructive) {
                                 store.removeStayInterval(id: interval.id)
                             } label: {
                                 Image(systemName: "trash")
                                     .foregroundStyle(LioTheme.vermilion)
-                                    .frame(width: 44, height: 44)
+                                    .frame(minWidth: 44, minHeight: 44)
+                                    .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
+                            .accessibilityLabel(language.pick(
+                                en: "Delete stay \(startText) to \(endText)",
+                                zh: "删除停留区间 \(startText) 至 \(endText)",
+                                fr: "Supprimer le séjour du \(startText) au \(endText)",
+                                ja: "滞在期間 \(startText)〜\(endText) を削除",
+                                ru: "Удалить пребывание \(startText) — \(endText)",
+                                es: "Eliminar estancia del \(startText) al \(endText)",
+                                ko: "체류 기간 \(startText)~\(endText) 삭제",
+                                de: "Aufenthalt \(startText) bis \(endText) löschen"
+                            ))
                         }
                         .padding(.horizontal, LioTheme.Spacing.sm)
+                        .padding(.vertical, LioTheme.Spacing.xxs)
                         .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous))
                     }
                 }
@@ -920,7 +1053,6 @@ public struct LioLivingView: View {
                     .stroke(LioTheme.hairline, lineWidth: 1)
             }
 
-            // Explicit Clear Local Data control (complements automatic sign-out & account-deletion purge)
             Button {
                 confirmingClearLocalData = true
             } label: {
@@ -949,6 +1081,26 @@ public struct LioLivingView: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("lio.living.clear-local")
         }
+    }
+
+    private func taxCounterNumber(_ tax: LioLivingTaxSummary) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: LioTheme.Spacing.xxs) {
+            Text(verbatim: "\(tax.cumulativeDays)")
+                .font(.largeTitle.weight(.bold))
+                .monospacedDigit()
+                .foregroundStyle(tax.reached183 ? LioTheme.vermilion : LioTheme.ink)
+            Text(verbatim: "/ 183")
+                .font(.title3.weight(.semibold))
+                .monospacedDigit()
+                .foregroundStyle(LioTheme.inkSecondary)
+        }
+    }
+
+    private func taxStatusBadge(_ tax: LioLivingTaxSummary) -> some View {
+        Text(verbatim: taxStatusSummary(tax))
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(tax.reached183 ? LioTheme.vermilion : LioTheme.jade)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     // MARK: - Honest Compliance Footer
@@ -1001,6 +1153,19 @@ public struct LioLivingView: View {
         language.pick(en: "Expiry", zh: "到期日", fr: "Expiration", ja: "満了日", ru: "Истекает", es: "Vence", ko: "만료일", de: "Ablauf")
     }
 
+    private var exitDeadlineLabel: String {
+        language.pick(
+            en: "Exit deadline",
+            zh: "最晚离境日",
+            fr: "Date limite de sortie",
+            ja: "最終出国日",
+            ru: "Крайний выезд",
+            es: "Fecha límite de salida",
+            ko: "최종 출국일",
+            de: "Späteste Ausreise"
+        )
+    }
+
     private var applyByLabel: String {
         language.pick(en: "Apply by", zh: "建议续签日", fr: "Déposer avant", ja: "更新目安", ru: "Подать до", es: "Solicitar antes", ko: "신청 권장일", de: "Beantragen bis")
     }
@@ -1009,7 +1174,84 @@ public struct LioLivingView: View {
         language.pick(en: "Present", zh: "至今", fr: "En cours", ja: "現在", ru: "Сейчас", es: "Actual", ko: "현재", de: "Aktuell")
     }
 
+    private var visaFreeNonRenewableNote: String {
+        language.pick(
+            en: "Visa-free stays must exit on time and cannot be renewed directly as a Z/X/Q/S residence permit.",
+            zh: "免签停留期满须按期离境，不可直接按 Z/X/Q/S 居留许可续签。",
+            fr: "Le séjour sans visa impose une sortie à temps et ne se renouvelle pas comme un permis de résidence.",
+            ja: "ビザ免除滞在は期限内に必ず出国が必要で、居留許可のように直接更新はできません。",
+            ru: "По окончании безвизового срока нужен выезд; продлить его напрямую как ВНЖ нельзя.",
+            es: "La estancia sin visado exige salir a tiempo y no puede renovarse directamente como permiso de residencia.",
+            ko: "무비자 체류는 만료 전 출국이 필수이며 거류허가처럼 직접 연장할 수 없습니다.",
+            de: "Visumfreie Aufenthalte erfordern pünktliche Ausreise und lassen sich nicht direkt wie ein Aufenthaltstitel verlängern."
+        )
+    }
+
+    private func countingBasisCaption(_ tax: LioLivingTaxSummary) -> String {
+        let full = tax.full24hInteriorDays
+        return language.pick(
+            en: "Conservative count includes entry/exit days (full-24h reference: \(full)d).",
+            zh: "保守口径含出入境当日（满 24 小时参考：\(full) 天）。",
+            fr: "Décompte prudent jours d’entrée/sortie inclus (réf. 24 h pleines : \(full) j).",
+            ja: "安全側カウント（出入国日含む／満24時間参考：\(full)日）。",
+            ru: "Осторожный счёт включая дни въезда/выезда (полных 24 ч: \(full) дн.).",
+            es: "Cálculo prudente con días de entrada/salida (ref. 24 h completas: \(full) d).",
+            ko: "입출국일 포함 보수적 계산 (만 24시간 참고: \(full)일).",
+            de: "Konservative Zählung inkl. Ein-/Ausreisetage (volle 24-Std.-Ref.: \(full) T.)."
+        )
+    }
+
     private func permitStatusHeadline(_ status: LioLivingPermitStatus) -> String {
+        if !status.permitType.isResidencePermit {
+            if status.isExpired {
+                let over = abs(status.daysRemaining)
+                return language.pick(
+                    en: "Visa-free stay passed by \(over)d — check Exit-Entry immediately",
+                    zh: "免签期限已超 \(over) 天 · 请立即确认出入境状态",
+                    fr: "Séjour sans visa dépassé de \(over) j — vérifiez immédiatement",
+                    ja: "ビザ免除期限を\(over)日超過 · 直ちに出入国管理局へ確認",
+                    ru: "Безвизовый срок превышен на \(over) дн. — обратитесь в миграционную службу",
+                    es: "Plazo sin visado excedido en \(over) d — consulta inmigración ya",
+                    ko: "무비자 기한 \(over)일 초과 · 즉시 출입국 당국 확인",
+                    de: "Visumfrei-Frist um \(over) T. überschritten — Behörde sofort prüfen"
+                )
+            }
+            if status.daysRemaining == 0 {
+                return language.pick(
+                    en: "Last visa-free day — depart today",
+                    zh: "今天是免签最晚离境日",
+                    fr: "Dernier jour sans visa — sortie aujourd’hui",
+                    ja: "本日がビザ免除の最終出国日です",
+                    ru: "Последний день безвиза — выезд сегодня",
+                    es: "Último día sin visado — sal hoy",
+                    ko: "오늘이 무비자 최종 출국일입니다",
+                    de: "Letzter visumfreier Tag — heute ausreisen"
+                )
+            }
+            if status.daysRemaining <= 7 {
+                return language.pick(
+                    en: "\(status.daysRemaining)d left to exit — plan departure",
+                    zh: "仅剩 \(status.daysRemaining) 天须按期离境",
+                    fr: "Plus que \(status.daysRemaining) j avant sortie — préparez le départ",
+                    ja: "出国期限まで残り\(status.daysRemaining)日 · 出国準備を",
+                    ru: "До выезда \(status.daysRemaining) дн. — планируйте отъезд",
+                    es: "Quedan \(status.daysRemaining) d para salir — prepara tu salida",
+                    ko: "출국 기한 \(status.daysRemaining)일 남음 · 출국 준비",
+                    de: "Noch \(status.daysRemaining) T. bis Ausreise — Abreise planen"
+                )
+            }
+            return language.pick(
+                en: "\(status.daysRemaining) days left before exit deadline",
+                zh: "距离免签最晚离境日还剩 \(status.daysRemaining) 天",
+                fr: "\(status.daysRemaining) jours avant la date limite de sortie",
+                ja: "最終出国日まであと\(status.daysRemaining)日",
+                ru: "До крайнего выезда \(status.daysRemaining) дн.",
+                es: "Faltan \(status.daysRemaining) días para salir",
+                ko: "최종 출국일까지 \(status.daysRemaining)일 남음",
+                de: "Noch \(status.daysRemaining) Tage bis zur Ausreisefrist"
+            )
+        }
+
         if status.isExpired {
             let over = abs(status.daysRemaining)
             return language.pick(
@@ -1094,7 +1336,8 @@ private struct LioLivingPermitEditorSheet: View {
         self.onSave = onSave
         _permitType = State(initialValue: initialType)
         _hasExpiry = State(initialValue: initialExpiry != nil)
-        _expiryDate = State(initialValue: initialExpiry?.noonDate ?? Date().addingTimeInterval(90 * 86_400))
+        let defaultDay = initialExpiry ?? LioLivingDay(date: .now).adding(days: 90)
+        _expiryDate = State(initialValue: defaultDay.pickerDate())
     }
 
     var body: some View {
@@ -1109,15 +1352,20 @@ private struct LioLivingPermitEditorSheet: View {
                     }
                 }
                 Toggle(
-                    language.pick(en: "Track expiry date", zh: "记录到期日期", fr: "Suivre l’expiration", ja: "満了日を記録", ru: "Отслеживать срок", es: "Seguir vencimiento", ko: "만료일 추적", de: "Ablaufdatum verfolgen"),
+                    permitType.isResidencePermit
+                        ? language.pick(en: "Track expiry date", zh: "记录到期日期", fr: "Suivre l’expiration", ja: "満了日を記録", ru: "Отслеживать срок", es: "Seguir vencimiento", ko: "만료일 추적", de: "Ablaufdatum verfolgen")
+                        : language.pick(en: "Track exit deadline", zh: "记录最晚离境日", fr: "Suivre la date limite de sortie", ja: "最終出国日を記録", ru: "Отслеживать дату выезда", es: "Seguir fecha límite de salida", ko: "최종 출국일 추적", de: "Ausreisefrist verfolgen"),
                     isOn: $hasExpiry
                 )
                 if hasExpiry {
                     DatePicker(
-                        language.pick(en: "Expiry date", zh: "到期日期", fr: "Date d’expiration", ja: "満了日", ru: "Дата окончания", es: "Fecha de vencimiento", ko: "만료일", de: "Ablaufdatum"),
+                        permitType.isResidencePermit
+                            ? language.pick(en: "Expiry date", zh: "到期日期", fr: "Date d’expiration", ja: "満了日", ru: "Дата окончания", es: "Fecha de vencimiento", ko: "만료일", de: "Ablaufdatum")
+                            : language.pick(en: "Exit deadline", zh: "最晚离境日", fr: "Date limite de sortie", ja: "最終出国日", ru: "Крайний выезд", es: "Fecha límite de salida", ko: "최종 출국일", de: "Späteste Ausreise"),
                         selection: $expiryDate,
                         displayedComponents: .date
                     )
+                    .environment(\.locale, language.locale)
                 }
             }
             .navigationTitle(language.pick(en: "Residence Permit", zh: "居留许可设置", fr: "Permis de résidence", ja: "居留許可設定", ru: "Вид на жительство", es: "Permiso de residencia", ko: "거류허가 설정", de: "Aufenthaltstitel"))
@@ -1128,7 +1376,7 @@ private struct LioLivingPermitEditorSheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(LioMePagesCopy.save(language)) {
-                        onSave(permitType, hasExpiry ? LioLivingDay(date: expiryDate) : nil)
+                        onSave(permitType, hasExpiry ? LioLivingDay(picked: expiryDate) : nil)
                         dismiss()
                     }
                 }
@@ -1143,9 +1391,9 @@ private struct LioLivingAddStaySheet: View {
     let onAdd: (LioLivingDay, LioLivingDay?) -> Void
 
     @Environment(\.dismiss) private var dismiss
-    @State private var entryDate = Date()
+    @State private var entryDate = LioLivingDay(date: .now).pickerDate()
     @State private var currentlyInChina = true
-    @State private var exitDate = Date()
+    @State private var exitDate = LioLivingDay(date: .now).pickerDate()
 
     var body: some View {
         NavigationStack {
@@ -1155,6 +1403,12 @@ private struct LioLivingAddStaySheet: View {
                     selection: $entryDate,
                     displayedComponents: .date
                 )
+                .environment(\.locale, language.locale)
+                .onChange(of: entryDate) { _, next in
+                    if exitDate < next {
+                        exitDate = next
+                    }
+                }
                 Toggle(
                     language.pick(en: "Currently in Mainland China", zh: "目前仍在境内", fr: "Actuellement en Chine", ja: "現在も中国に滞在中", ru: "Сейчас нахожусь в Китае", es: "Actualmente en China", ko: "현재 중국 체류 중", de: "Derzeit in China"),
                     isOn: $currentlyInChina
@@ -1166,6 +1420,7 @@ private struct LioLivingAddStaySheet: View {
                         in: entryDate...,
                         displayedComponents: .date
                     )
+                    .environment(\.locale, language.locale)
                 }
             }
             .navigationTitle(language.pick(en: "Add Stay Interval", zh: "添加停留区间", fr: "Ajouter un séjour", ja: "滞在期間を追加", ru: "Добавить пребывание", es: "Añadir estancia", ko: "체류 기간 추가", de: "Aufenthalt hinzufügen"))
@@ -1176,8 +1431,8 @@ private struct LioLivingAddStaySheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(LioMePagesCopy.save(language)) {
-                        let entry = LioLivingDay(date: entryDate)
-                        let exit = currentlyInChina ? nil : max(entry, LioLivingDay(date: exitDate))
+                        let entry = LioLivingDay(picked: entryDate)
+                        let exit = currentlyInChina ? nil : max(entry, LioLivingDay(picked: exitDate))
                         onAdd(entry, exit)
                         dismiss()
                     }
