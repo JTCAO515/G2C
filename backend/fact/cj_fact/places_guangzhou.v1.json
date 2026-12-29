@@ -445,19 +445,20 @@
       "sources": [
         "https://www.chimelong.com/gz/safaripark/index.html",
         "https://www.chimelong.com/gz/question/?from=gz-acting-circus",
-        "https://www.chimelong.com/gz/ticket/?from=gz-hotel-chimelong"
+        "https://www.chimelong.com/gz/ticket/?from=gz-hotel-chimelong",
+        "https://www.chimelong.com/gz/safaripark/"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "high",
       "notes": null,
       "subcategory": "experience",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "常规每日09:30-18:00（具体小火车/缆车末班及节假日调整以官网当月公告为准）",
+      "hours_source": "https://www.chimelong.com/gz/safaripark/",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 300,
+        "closed_weekdays": [],
         "booking_channel_zh": "长隆旅游度假区官方购票",
         "booking_url": "https://www.chimelong.com/gz/ticket/?from=gz-hotel-chimelong"
       },
@@ -657,23 +658,24 @@
         "https://www.gzcjc.com.cn/",
         "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html",
         "https://wglj.gz.gov.cn/mdjl/cjwt/jdjq/content/post_10878687.html",
-        "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html"
+        "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
+        "https://www.gz.gov.cn/zlgz/wlzx/content/post_5723883.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "high",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": "常规开放09:00–17:30，17:00停止入场。闭馆日与季节调整见馆方公告。",
+      "hours_zh": "周三至周一09:00-17:30（17:00停止售票及入场，17:15清场）；全年逢周二闭馆（法定节假日除外）",
       "hours_source": "https://www.gzcjc.com.cn/",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 10,
         "closed_weekdays": [
           2
         ],
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking_channel_zh": "“广东民间工艺博物馆服务号”官方微信或现场窗口",
+        "booking_url": "https://www.gzcjc.com.cn/"
       },
       "intro_short_zh": "在陈家祠抬头找屋脊上的陶塑",
       "intro_short_en": "Look for ceramic figures along the Chen Clan Academy roofs.",
@@ -760,6 +762,65 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "寺院和越秀区确认北京路旁惠新中街21号的开放寺院，高德精确"
+      }
+    },
+    {
+      "id": "pl_gz_dafosi_vegetarian",
+      "city": "guangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "广州大佛寺素食阁（普觉楼）",
+      "name_en": "Dafo Temple Vegetarian Restaurant",
+      "aliases_zh": [
+        "大佛寺素食",
+        "普觉楼素食"
+      ],
+      "aliases_en": [
+        "Dafo Temple Vegetarian Buffet"
+      ],
+      "address_zh": "广州市越秀区西湖路27号大佛寺内",
+      "address_en": "Inside Dafo Temple, 27 Xihu Road, Yuexiu District, Guangzhou",
+      "address_source": "official",
+      "district_zh": "越秀区",
+      "nearest_metro": {
+        "station_zh": "公园前站",
+        "station_en": "Gongyuanqian",
+        "line": "Line 1 / Line 2",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.dafosi.com/h-col-161.html",
+      "sources": [
+        "https://www.dafosi.com/h-col-161.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "vegetarian",
+      "hours_zh": "11:00-14:00，17:00-21:00（以寺院现场公告为准）",
+      "hours_source": "https://www.dafosi.com/h-col-161.html",
+      "intro_short_zh": "北京路大佛寺内清雅考究的岭南净素餐厅",
+      "intro_short_en": "Serene Buddhist vegetarian dining inside illuminated Dafo Temple off Beijing Road.",
+      "intro_long_zh": "坐落于越秀区北京路商圈大佛寺内，主打健康岭南风味净素料理，游览北京路步行街与大佛寺夜景时极易顺路用餐。",
+      "intro_long_en": "Located inside Dafo Temple right off Beijing Road Pedestrian Street, this temple dining hall serves refined Buddhist vegetarian cuisine ideal for plant-based visitors.",
+      "cuisine_zh": "寺院净素/粤式素菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": true,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -1868,18 +1929,19 @@
         "https://www.gdmuseum.org.cn/col843/",
         "https://www.gdmuseum.org.cn/cn/col48/17898",
         "https://www.gz.gov.cn/zt/hcwl/ycdy/rwjd/content/post_11020989.html",
-        "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html"
+        "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
+        "https://www.gz.gov.cn/zwgk/zdly/shgysyjs/ggwhty/ggwh/content/post_9864493.html"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-28",
       "confidence": "high",
       "notes": "持外国护照的游客可在官方微信小程序实名预约，按预约时段从西门散客通道入馆。",
       "subcategory": "museum",
-      "hours_zh": "周二至周日09:00–17:00，周一闭馆。",
+      "hours_zh": "周二至周日09:00-17:00（16:00停止入场）；每周一闭馆（法定节假日另行公告）",
       "hours_source": "https://www.gdmuseum.org.cn/col843/",
       "ticket": {
         "booking": "required",
-        "passport_required": null,
-        "price_cny": null,
+        "passport_required": true,
+        "price_cny": 0,
         "closed_weekdays": [
           1
         ],
@@ -2371,6 +2433,64 @@
       }
     },
     {
+      "id": "pl_gz_guangzhou_restaurant_wenchang",
+      "city": "guangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "广州酒家（文昌总店）",
+      "name_en": "Guangzhou Restaurant (Wenchang Flagship)",
+      "aliases_zh": [
+        "广州酒家"
+      ],
+      "aliases_en": [
+        "Guangzhou Restaurant"
+      ],
+      "address_zh": "广州市荔湾区文昌南路2号",
+      "address_en": "2 Wenchang South Road, Liwan District, Guangzhou",
+      "address_source": "official",
+      "district_zh": "荔湾区",
+      "nearest_metro": {
+        "station_zh": "长寿路站",
+        "station_en": "Changshou Lu",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gzr.com.cn/product/guangzhoujiujia/50.html",
+      "sources": [
+        "https://www.gzr.com.cn/product/guangzhoujiujia/50.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "08:00-14:30，17:00-21:30（以门店实际公告为准）",
+      "hours_source": "https://www.gzr.com.cn/product/guangzhoujiujia/50.html",
+      "intro_short_zh": "享誉“食在广州第一家”的西关百年粤菜老字号总店",
+      "intro_short_en": "Historic Xiguan Cantonese institution celebrated for classic dim sum and banquet fare.",
+      "intro_long_zh": "坐落于文昌南路2号的广州酒家发源总店，完整保留广式早茶文化与文昌鸡等传统粤菜名馔，可与上下九步行街、永庆坊串联行程。",
+      "intro_long_en": "At 2 Wenchang South Road, Guangzhou Restaurant's flagship has defined Cantonese morning dim sum and signature Wenchang Chicken since 1935, near Shangxiajiu and Yongqing Fang.",
+      "cuisine_zh": "粤菜/广式早茶",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": false,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_gz_guangzhou_ta",
       "city": "guangzhou",
       "category": "attraction",
@@ -2407,21 +2527,23 @@
         "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11108636.html",
         "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html",
         "https://wglj.gz.gov.cn/mdjl/cjwt/jdjq/content/post_10878687.html",
-        "https://www.cantontower.com/?lang=zh"
+        "https://www.cantontower.com/?lang=zh",
+        "https://www.cantontower.com/",
+        "https://www.haizhu.gov.cn/hzdt/ztlm/tzhz/rjhj/lyjd/csmp/content/post_9190964.html"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-28",
       "confidence": "high",
       "notes": "登塔票随高度和项目而异，统一价格留空。",
       "subcategory": "landmark",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "每日09:30-22:30（22:00停止售票及入场；恶劣天气户外游乐暂停，以官网为准）",
+      "hours_source": "https://www.cantontower.com/",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 150,
+        "closed_weekdays": [],
+        "booking_channel_zh": "广州塔官网 cantontower.com / 官方微信公众号或授权渠道",
+        "booking_url": "https://www.cantontower.com/"
       },
       "intro_short_zh": "从珠江边看广州塔的收腰轮廓",
       "intro_short_en": "See Canton Tower's narrow waist above the Pearl River.",
@@ -3109,6 +3231,61 @@
       }
     },
     {
+      "id": "pl_gz_igc_mall_zhujiang",
+      "city": "guangzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "天汇广场igc",
+      "name_en": "igc Mall Guangzhou",
+      "aliases_zh": [
+        "天汇广场",
+        "珠江新城igc"
+      ],
+      "aliases_en": [
+        "igc Zhujiang New Town"
+      ],
+      "address_zh": "广州市天河区珠江新城兴民路222号",
+      "address_en": "222 Xingmin Road, Zhujiang New Town, Tianhe District, Guangzhou",
+      "address_source": "official",
+      "district_zh": "天河区",
+      "nearest_metro": {
+        "station_zh": "猎德站",
+        "station_en": "Liede",
+        "line": "Line 5",
+        "exit": "Exit B"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://guangdong.chinatax.gov.cn/gdsw/ljts/2025-10/23/22263ddd4bc8428abb1fd423bc3f2e7e/files/f09f83c5db8a483e95f8858ed138185e.xlsx"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://guangdong.chinatax.gov.cn/gdsw/ljts/2025-10/23/22263ddd4bc8428abb1fd423bc3f2e7e/files/f09f83c5db8a483e95f8858ed138185e.xlsx"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": "10:00-22:00（以商场公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "珠江新城设离境退税“即买即退”集中柜台的商场",
+      "intro_short_en": "Zhujiang New Town mall above Liede Metro with an instant tax-refund service desk.",
+      "intro_long_zh": "地处猎德地铁站上盖、紧邻珠江新城江畔，L2层顾客服务中心设有广州市离境退税“即买即退”集中退付点，方便外籍旅客在购物后现场领款。",
+      "intro_long_en": "Directly above Liede Metro (Line 5), igc combines international retail and Cantonese/global dining with a centralized L2 instant tax-refund counter for overseas shoppers.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_gz_k11_retail_gz",
       "city": "guangzhou",
       "category": "shopping",
@@ -3285,17 +3462,18 @@
         "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html",
         "https://wglj.gz.gov.cn/mdjl/cjwt/jdjq/content/post_10878687.html",
         "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
-        "https://www.nywmuseum.org.cn/"
+        "https://www.nywmuseum.org.cn/",
+        "https://www.nywmuseum.org.cn/News/VisitIndex/Visit"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-28",
       "confidence": "high",
       "notes": "王墓展区标准票10元，馆方票务支持护照购票。若想进墓室下层，请单独查看馆方预约和开放信息。",
       "subcategory": "museum",
-      "hours_zh": "周二至周日09:00–17:30，17:00停止入场。通常周一闭馆，国家法定节假日除外。",
+      "hours_zh": "周二至周日09:00-17:30（17:00停止领票及入场；寒暑假及节假日常延至18:00）；逢周一闭馆（法定节假日除外）",
       "hours_source": "https://duc.nywmuseum.org.cn/News/VisitIndex/Visit",
       "ticket": {
         "booking": "required",
-        "passport_required": null,
+        "passport_required": true,
         "price_cny": 10,
         "closed_weekdays": [
           1
@@ -3521,6 +3699,64 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "瑰丽官方英文餐厅核对餐厅名称、欧洲菜与海鲜"
+      }
+    },
+    {
+      "id": "pl_gz_pearl_river_cruise_dashatou",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "珠江夜游（大沙头码头官方航线）",
+      "name_en": "Pearl River Night Cruise (Dashatou Pier Official)",
+      "aliases_zh": [
+        "大沙头码头珠江夜游",
+        "珠江夜游"
+      ],
+      "aliases_en": [
+        "Pearl River Night Cruise"
+      ],
+      "address_zh": "广州市越秀区沿江东路466号大沙头游船码头",
+      "address_en": "Dashatou Pier, 466 Yanjiang East Road, Yuexiu District, Guangzhou",
+      "address_source": "official",
+      "district_zh": "越秀区",
+      "nearest_metro": {
+        "station_zh": "东湖站",
+        "station_en": "Donghu",
+        "line": "Line 6",
+        "exit": "Exit B2"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.zhujiangyou.com",
+      "sources": [
+        "https://www.zhujiangyou.com"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "常规夜游航班18:00-21:30滚动发船（航程约60-70分钟，以码头当日排期为准）",
+      "hours_source": "https://www.zhujiangyou.com",
+      "intro_short_zh": "大沙头主码头官方珠江夜游，纵览广州塔与猎德大桥",
+      "intro_short_en": "Official Pearl River night cruise from Dashatou Pier past illuminated Canton Tower.",
+      "intro_long_zh": "广州核心珠江夜游始发码头，船型与班次最全，沿途串联海印桥、广州塔、海心沙与猎德大桥夜景；外籍游客须凭护照购票及安检登船。",
+      "intro_long_en": "Departing from Guangzhou's main Dashatou Pier, official 60-minute night cruises glide past Canton Tower, Haixinsha, and Liede Bridge; bring your passport for real-name boarding.",
+      "booking": "recommended",
+      "booking_channel_zh": "微信小程序“珠江夜游官方购票入口”、官网或码头窗口",
+      "duration_minutes": 65,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -4023,6 +4259,72 @@
       }
     },
     {
+      "id": "pl_gz_shangrila_guangzhou",
+      "city": "guangzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "广州香格里拉",
+      "name_en": "Shangri-La Guangzhou",
+      "aliases_zh": [
+        "广州香格里拉大酒店"
+      ],
+      "aliases_en": [
+        "Shangri-La Pazhou"
+      ],
+      "address_zh": "广州市海珠区会展东路1号",
+      "address_en": "1 Huizhan East Road, Haizhu District, Guangzhou",
+      "address_source": "official",
+      "district_zh": "海珠区",
+      "nearest_metro": {
+        "station_zh": "琶洲站",
+        "station_en": "Pazhou",
+        "line": "Line 8",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/tc/guangzhou/shangrila/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/tc/guangzhou/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/tc/guangzhou/shangrila/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "步行可达广交会展馆的珠江南岸国际奢华酒店",
+      "intro_short_en": "Riverside luxury sanctuary steps from the Canton Fair Complex in Pazhou.",
+      "intro_long_zh": "坐落于琶洲会展东路1号，拥有大型户外园林与珠江视野，紧邻广交会展馆与地铁8号线，是海外客商赴广交会的标杆驻地。",
+      "intro_long_en": "Set in lush riverside gardens steps from the Canton Fair Complex on Metro Line 8, Shangri-La Guangzhou is the premier base for international trade-fair visitors.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "Shangri-La",
+        "evidence_zh": "香格里拉官网英文/中文直订与广交会国际接待",
+        "evidence": [
+          "https://www.shangri-la.com/tc/guangzhou/shangrila/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_gz_shangxiajiu",
       "city": "guangzhou",
       "category": "attraction",
@@ -4434,6 +4736,72 @@
       }
     },
     {
+      "id": "pl_gz_white_swan_hotel",
+      "city": "guangzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "广州白天鹅宾馆",
+      "name_en": "White Swan Hotel Guangzhou",
+      "aliases_zh": [
+        "白天鹅宾馆"
+      ],
+      "aliases_en": [
+        "White Swan Hotel Shamian"
+      ],
+      "address_zh": "广州市荔湾区沙面南街1号",
+      "address_en": "1 Shamian South Street, Liwan District, Guangzhou",
+      "address_source": "official",
+      "district_zh": "荔湾区",
+      "nearest_metro": {
+        "station_zh": "黄沙站",
+        "station_en": "Huangsha",
+        "line": "Line 1 / Line 6",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://m.whiteswanguangzhou.cn/"
+        ]
+      },
+      "official_url": "https://m.whiteswanguangzhou.cn/",
+      "sources": [
+        "https://m.whiteswanguangzhou.cn/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "heritage_luxury",
+      "intro_short_zh": "坐拥沙面岛白鹅潭江景的传奇国宾级五星宾馆",
+      "intro_short_en": "Legendary riverside Shamian Island icon famed for heritage hospitality and dim sum.",
+      "intro_long_zh": "矗立于历史风貌区沙面岛南端，面向白鹅潭三江交汇处，标志性“故乡水”中庭瀑布与玉堂春暖餐厅享誉海内外，英文及国际礼宾服务成熟。",
+      "intro_long_en": "Perched at the southern tip of historic Shamian Island facing Bai'e Tan, China's pioneer luxury hotel pairs its iconic indoor waterfall atrium with acclaimed Cantonese dining.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "Leading Hotels / White Swan",
+        "evidence_zh": "白天鹅宾馆官网及历史国际外宾接待体系",
+        "evidence": [
+          "https://m.whiteswanguangzhou.cn/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_gz_xintang",
       "city": "guangzhou",
       "category": "hub",
@@ -4772,6 +5140,66 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "园林局游园规则和名录核对解放北路988号、开放时间及五羊雕塑点，高德精确"
+      }
+    },
+    {
+      "id": "pl_gz_zhujiang_party_pier",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "珠江琶醍啤酒文化创意艺术区",
+      "name_en": "Zhujiang Party Pier Beer Culture & Art Zone",
+      "aliases_zh": [
+        "珠江琶醍",
+        "琶醍"
+      ],
+      "aliases_en": [
+        "Party Pier Guangzhou"
+      ],
+      "address_zh": "广州市海珠区阅江西路磨碟沙大街118号",
+      "address_en": "118 Modiesha Street, Yuejiang West Road, Haizhu District, Guangzhou",
+      "address_source": "official",
+      "district_zh": "海珠区",
+      "nearest_metro": {
+        "station_zh": "琶醍站",
+        "station_en": "Party Pier",
+        "line": "Haizhu Tram THZ1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.haizhu.gov.cn/hzdt/ztlm/tzhz/rjhj/lyjd/yxdk/content/post_10538113.html"
+        ]
+      },
+      "official_url": "https://www.haizhu.gov.cn/hzdt/ztlm/tzhz/rjhj/lyjd/yxdk/content/post_10538113.html",
+      "sources": [
+        "https://www.haizhu.gov.cn/hzdt/ztlm/tzhz/rjhj/lyjd/yxdk/content/post_10538113.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "园区全天免费开放；沿江餐酒吧多为17:00-次日02:00",
+      "hours_source": null,
+      "intro_short_zh": "正对珠江新城与广州塔夜景的滨江精酿餐酒吧区",
+      "intro_short_en": "Waterfront industrial-chic nightlife promenade facing Canton Tower and CBD lights.",
+      "intro_long_zh": "由老珠江啤酒厂码头工业遗存改造而成，拥有绝佳一线珠江露台视野，汇集国际餐酒吧、Livehouse与精酿馆，是广州外籍人士聚集度最高的夜生活区之一。",
+      "intro_long_en": "Converted from an old riverside brewery wharf on the Haizhu Tram line, Party Pier packs open-air craft beer bars and international lounges opposite the CBD skyline.",
+      "booking": "none",
+      "booking_channel_zh": "园区免费入内，热门江景酒吧周末建议订座",
+      "duration_minutes": 120,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     }
   ]

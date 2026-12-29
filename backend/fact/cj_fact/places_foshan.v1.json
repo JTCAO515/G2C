@@ -1,0 +1,809 @@
+{
+  "version": "g2c-places.1",
+  "city": "foshan",
+  "places": [
+    {
+      "id": "pl_fs_cordis_lingnan_tiandi",
+      "city": "foshan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "佛山岭南天地康得思酒店",
+      "name_en": "Cordis, Foshan, Lingnan Tiandi",
+      "aliases_zh": [
+        "佛山岭南天地马哥孛罗酒店",
+        "佛山康得思酒店"
+      ],
+      "aliases_en": [
+        "Marco Polo Lingnan Tiandi Foshan",
+        "Cordis Foshan"
+      ],
+      "address_zh": "广东省佛山市禅城区人民路97号",
+      "address_en": "97 Renmin Road, Chancheng District, Foshan, Guangdong",
+      "address_source": "official",
+      "district_zh": "禅城区",
+      "nearest_metro": {
+        "station_zh": "祖庙",
+        "station_en": "Zumiao",
+        "line": "广佛线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.langhamhospitalitygroup.com/en/about-us/contact-us/hotel-directories/",
+          "https://gzdaily.dayoo.com/h5/html5/2024-04/18/content_746_855777.htm"
+        ]
+      },
+      "official_url": "https://www.langhamhospitalitygroup.com/en/about-us/contact-us/hotel-directories/",
+      "sources": [
+        "https://www.langhamhospitalitygroup.com/en/about-us/contact-us/hotel-directories/",
+        "https://gzdaily.dayoo.com/h5/html5/2024-04/18/content_746_855777.htm"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "不少旧攻略仍称其为「岭南天地马哥孛罗酒店」，预订、打车及核对牌匾请认准现用名「佛山岭南天地康得思酒店（Cordis）」。",
+      "subcategory": "hotel",
+      "intro_short_zh": "紧邻祖庙与岭南天地的朗廷系高端酒店（旧称马哥孛罗）。",
+      "intro_short_en": "Langham-managed Cordis hotel steps from Zumiao and Lingnan Tiandi (formerly Marco Polo).",
+      "intro_long_zh": "位于禅城区人民路97号、与岭南天地及佛山祖庙无缝相邻的旗舰外宾酒店（由原马哥孛罗酒店更牌并由朗廷酒店集团接管运营）。步行可达广佛线祖庙站直通广州，兼具岭南文化街区氛围与成熟国际英文接待标准。",
+      "intro_long_en": "Right next to Foshan Ancestral Temple and Lingnan Tiandi at 97 Renmin Road, this flagship international property transitioned from Marco Polo to Cordis under Langham Hospitality Group. Walk directly to Guangfo Line Zumiao Station for fast links to Guangzhou.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Langham Hospitality Group (Cordis)",
+        "evidence_zh": "酒店由朗廷酒店集团正式接管运营并列入集团官方酒店名录，支持外宾预订与英语前台服务。",
+        "evidence": [
+          "https://www.langhamhospitalitygroup.com/en/about-us/contact-us/hotel-directories/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fs_foshan_west_station",
+      "city": "foshan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "佛山西站",
+      "name_en": "Foshan West Railway Station",
+      "aliases_zh": [
+        "高铁佛山西站"
+      ],
+      "aliases_en": [
+        "Foshanxi Railway Station"
+      ],
+      "address_zh": "广东省佛山市南海区狮山镇冼边村",
+      "address_en": "Xianbian Village, Shishan Town, Nanhai District, Foshan, Guangdong",
+      "address_source": null,
+      "district_zh": "南海区",
+      "nearest_metro": {
+        "station_zh": "佛山西站",
+        "station_en": "Foshan West Railway Station",
+        "line": "佛山地铁3号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+          "https://www.fmetro.net/"
+        ]
+      },
+      "official_url": "https://www.fmetro.net/",
+      "sources": [
+        "https://www.fmetro.net/",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "佛山地铁3号线在建段贯通进展与分段交路请以佛山地铁官网 fmetro.net 实时通告为准。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "站内可乘佛山地铁3号线（留意3号线分段运营公告），或打车约20-25分钟直达祖庙与岭南天地。",
+        "亦可乘广肇/广佛南环城际快速往返广州南站（番禺站）与顺德北滘西/顺德北站。"
+      ],
+      "to_city_en": [
+        "Connect to Foshan Metro Line 3 (check current section operations) or take a 20-25 minute taxi/DiDi to Zumiao and Lingnan Tiandi.",
+        "Greater Bay Area intercity trains link Foshan West rapidly with Panyu (Guangzhou South) and Shunde."
+      ],
+      "foreigner_tips_zh": [
+        "若已在广州市区游玩，直接乘「广佛线」地铁到祖庙站比先去高铁站买票更省事快捷。",
+        "从广州南站来佛山：去禅城祖庙可乘佛山地铁2号线至魁奇路换广佛线；去顺德清晖园/欢乐海岸可乘广州地铁7号线西延段至北滘公园换佛山地铁3号线。",
+        "国铁乘车请携购票所用护照原件，闸机无法识读时走人工通道。"
+      ],
+      "foreigner_tips_en": [
+        "If already in downtown Guangzhou, simply ride the Guangfo Metro Line directly to Zumiao—no railway ticket needed.",
+        "From Guangzhou South HSR Station: take Foshan Line 2 (transfer at Kuiqi Lu to Guangfo Line) for Zumiao, or Guangzhou Line 7 West (transfer at Beijiao Park to Foshan Line 3) for Shunde Qinghui Garden.",
+        "Carry your original booking passport for national rail and use staffed lanes if e-gates fail."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fs_lingnan_tiandi",
+      "city": "foshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "佛山岭南天地",
+      "name_en": "Foshan Lingnan Tiandi",
+      "aliases_zh": [
+        "岭南天地",
+        "东华里古建筑群"
+      ],
+      "aliases_en": [
+        "Lingnan Tiandi",
+        "Lingnan Xintiandi"
+      ],
+      "address_zh": "广东省佛山市禅城区祖庙大街（岭南天地步行街区）",
+      "address_en": "Zumiao Avenue (Lingnan Tiandi), Chancheng District, Foshan, Guangdong",
+      "address_source": null,
+      "district_zh": "禅城区",
+      "nearest_metro": {
+        "station_zh": "祖庙",
+        "station_en": "Zumiao",
+        "line": "广佛线",
+        "exit": "C出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.fmetro.net/xlyy/ckfw/zdxq/gx/content_3534"
+        ]
+      },
+      "official_url": "https://www.fmetro.net/xlyy/ckfw/zdxq/gx/content_3534",
+      "sources": [
+        "https://www.fmetro.net/xlyy/ckfw/zdxq/gx/content_3534",
+        "https://www.fmetro.net/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "与佛山祖庙仅一街之隔、广佛线祖庙站C出口步行直达，是「广佛三日游」中交通零摩擦的首选佛山核心片区。",
+      "subcategory": "street",
+      "hours_zh": "街区全天免费开放（沿街餐饮商铺一般 10:00-22:00 营业）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "青砖镬耳屋活化而成的岭南风情文创与美食步行街区。",
+      "intro_short_en": "Restored Qing-era wok-ear courtyard lanes filled with dining, tea houses, and boutiques.",
+      "intro_long_zh": "毗邻佛山祖庙的岭南天地以清代东华里、简氏别墅、嫁娶屋、龙塘诗社等传统岭南镬耳墙青砖建筑群为骨架，引入精品粤菜、广式糖水、文创咖啡馆与夜间清吧，与上海新天地同源运营理念但保留更浓郁的广府宗族巷弄肌理。",
+      "intro_long_en": "Adjacent to Foshan Ancestral Temple, Lingnan Tiandi revitalizes historic Qing-dynasty grey-brick mansions and wok-ear gabled lanes into a walkable quarter of Cantonese eateries, craft cafes, heritage sites like the Wedding House, and evening bars.",
+      "visit_minutes": 120,
+      "best_time_zh": "下午游完祖庙后无缝步入，留至傍晚亮灯享用晚餐与糖水",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fs_nanfeng_kiln",
+      "city": "foshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南风古灶旅游区",
+      "name_en": "Nanfeng Ancient Kiln",
+      "aliases_zh": [
+        "南风古灶",
+        "石湾南风古灶"
+      ],
+      "aliases_en": [
+        "Nanfeng Kiln",
+        "Shiwan Ancient Dragon Kiln"
+      ],
+      "address_zh": "广东省佛山市禅城区石湾镇高庙路6号",
+      "address_en": "6 Gaomiao Road, Shiwan Town, Chancheng District, Foshan, Guangdong",
+      "address_source": "official",
+      "district_zh": "禅城区",
+      "nearest_metro": {
+        "station_zh": "石湾",
+        "station_en": "Shiwan",
+        "line": "佛山地铁2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "http://www.fsnfgz.cn/shops/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "http://www.fsnfgz.cn/shops/",
+        "https://www.swcm.org.cn/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "从祖庙可乘地铁（广佛线转佛山2号线至石湾站）或直接打车约15-20分钟；园内陶艺DIY拉坯体验另收费。",
+      "subcategory": "history",
+      "hours_zh": "08:30-17:30（17:00停止售票及入园，以景区官方公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 25,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口或官方指定小程序（「粤游玩」等）购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "薪火相传五百年的明代柴烧龙窑，石湾陶瓷活化石。",
+      "intro_short_en": "500-year-old wood-fired Ming dragon kiln still burning in Shiwan.",
+      "intro_long_zh": "始建于明正德年间（1506-1521年）的南风古灶是世界上现存最古老且至今持续使用的柴烧龙窑，享有「陶瓷活化石」美誉。景区串联高灶、林家厅、古灶榕风、陶艺工作室与石湾公仔街，紧邻免费的广东石湾陶瓷博物馆。",
+      "intro_long_en": "Built during the Ming dynasty (1506–1521), Nanfeng Ancient Kiln is the world's oldest continuously operating wood-fired dragon kiln. Visitors explore historic brick kiln chambers, century-old banyan courtyards, artisan studios, and pottery alleys.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午 09:30-12:00 避开午后湿热，可搭配隔壁广东石湾陶瓷博物馆同游",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fs_oct_harbour_plus",
+      "city": "foshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "顺德华侨城欢乐海岸 PLUS",
+      "name_en": "Shunde OCT Harbour PLUS",
+      "aliases_zh": [
+        "顺德欢乐海岸PLUS",
+        "欢乐海岸PLUS"
+      ],
+      "aliases_en": [
+        "OCT Harbour Plus Shunde"
+      ],
+      "address_zh": "广东省佛山市顺德区大良街道欢乐大道1号",
+      "address_en": "1 Huanle Avenue, Daliang, Shunde District, Foshan, Guangdong",
+      "address_source": "official",
+      "district_zh": "顺德区",
+      "nearest_metro": {
+        "station_zh": "顺德欢乐海岸",
+        "station_en": "Shunde OCT Harbour",
+        "line": "佛山地铁3号线",
+        "exit": "A/D出口"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://m.octharbourplus.com/wap/frmwapOpenTime.aspx",
+          "https://www.fmetro.net/xlyy/ckfw/zdxq/3hx/content_3585"
+        ]
+      },
+      "official_url": "https://m.octharbourplus.com/wap/frmwapOpenTime.aspx",
+      "sources": [
+        "https://m.octharbourplus.com/wap/frmwapOpenTime.aspx",
+        "http://octharbourplus.com/frmnight.aspx",
+        "https://www.fmetro.net/xlyy/ckfw/zdxq/3hx/content_3585"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "从广州南站乘广州地铁7号线西延段至北滘公园换乘佛山地铁3号线可直达顺德欢乐海岸站；与清晖园同在佛山3号线沿线，仅隔数站。",
+      "subcategory": "park",
+      "hours_zh": "欢乐时光主题公园一般 10:00-22:00；购物中心 10:00-22:30；水公园仅夏季开放（以官网当日公告为准）",
+      "hours_source": "https://m.octharbourplus.com/wap/frmwapOpenTime.aspx",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "街区免费入园；摩天轮及游乐项目于官网/现场购票",
+        "booking_url": "https://m.octharbourplus.com/wap/frmwapOpenTime.aspx"
+      },
+      "intro_short_zh": "顺德滨水夜间地标，集顺德眼摩天轮与粤菜名店街区。",
+      "intro_short_en": "Free waterfront leisure district in Shunde with Ferris wheel and Cantonese dining.",
+      "intro_long_zh": "坐落于顺德大良欢乐大道1号的现代岭南滨水综合体，免大门票进入，汇聚99米「顺德眼」摩天轮、曲水湾岭南水乡风情餐饮街（含猪肉婆等多家顺德名店分店）、顺德美食博物馆及夏季玛雅海滩水公园，极适合作为顺德晚间收官站。",
+      "intro_long_en": "Directly served by Foshan Metro Line 3, Shunde OCT Harbour PLUS offers free entry to canal-side Lingnan architecture, dozens of famed Shunde restaurants, the Shunde Gastronomy Museum, and the 99-meter Shunde Eye Ferris wheel (pay per ride).",
+      "visit_minutes": 150,
+      "best_time_zh": "傍晚 17:30 至 21:30 观曲水湾夜景灯光、乘摩天轮并享用顺德晚餐",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fs_qinghui_garden",
+      "city": "foshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "佛山市顺德区清晖园博物馆",
+      "name_en": "Qinghui Garden Museum (Shunde)",
+      "aliases_zh": [
+        "清晖园",
+        "顺德清晖园"
+      ],
+      "aliases_en": [
+        "Qinghui Garden",
+        "Qinghuiyuan"
+      ],
+      "address_zh": "广东省佛山市顺德区大良街道清晖路23号",
+      "address_en": "23 Qinghui Road, Daliang, Shunde District, Foshan, Guangdong",
+      "address_source": "official",
+      "district_zh": "顺德区",
+      "nearest_metro": {
+        "station_zh": "大良钟楼",
+        "station_en": "Daliang Zhonglou",
+        "line": "佛山地铁3号线",
+        "exit": "E出口"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.sdqinghuiyuan.cn/",
+          "https://www.sdqinghuiyuan.cn/list/foldId/24/tid/26.html"
+        ]
+      },
+      "official_url": "https://www.sdqinghuiyuan.cn/",
+      "sources": [
+        "https://www.sdqinghuiyuan.cn/",
+        "https://www.sdqinghuiyuan.cn/list/foldId/24/tid/26.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "ADR-0018 建议通过官方渠道购票（partner_links: false）；外籍旅客携护照核验入园，周末及节假日热门时段务必提前在官方公众号锁定场次。",
+      "subcategory": "history",
+      "hours_zh": "11月1日-次年4月30日 09:00-17:30（16:30停入）；5月1日-10月31日 09:00-18:00（17:00停入）",
+      "hours_source": "https://www.sdqinghuiyuan.cn/list/foldId/24/tid/26.html",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 15,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「顺德清晖园博物馆」官方微信公众号分时段实名购票",
+        "booking_url": "https://www.sdqinghuiyuan.cn/"
+      },
+      "intro_short_zh": "广东四大名园之首，岭南彩玻满洲窗与古木亭台精粹。",
+      "intro_short_en": "One of Guangdong's Four Great Classical Gardens with stained-glass windows & koi ponds.",
+      "intro_long_zh": "始建于明代的清晖园是岭南古典私家园林代表作，以紧凑灵巧的水亭连廊、清代彩色蚀刻套色「满洲窗」、百年古树与精致砖木灰塑著称。门票仅15元，游毕步行数分钟即可至华盖路品尝民信/仁信双皮奶与顺德小吃。",
+      "intro_long_en": "Dating to the Ming dynasty, Qinghui Garden exemplifies Lingnan garden artistry—intimate shaded courtyards, koi ponds, ancient banyans, and vibrant etched-glass Manchu windows. Admission is just CNY 15 by timed official booking, minutes on foot from Huagai Street desserts.",
+      "visit_minutes": 100,
+      "best_time_zh": "上午 09:00 刚开园入场，阳光穿过彩色满洲窗光影绝美且游人较少",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fs_shiwan_ceramics_museum",
+      "city": "foshan",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "广东石湾陶瓷博物馆",
+      "name_en": "Guangdong Shiwan Ceramics Museum",
+      "aliases_zh": [
+        "石湾陶瓷博物馆"
+      ],
+      "aliases_en": [
+        "Shiwan Ceramics Museum"
+      ],
+      "address_zh": "广东省佛山市禅城区石湾高庙路5-6号",
+      "address_en": "5-6 Gaomiao Road, Shiwan, Chancheng District, Foshan, Guangdong",
+      "address_source": "official",
+      "district_zh": "禅城区",
+      "nearest_metro": {
+        "station_zh": "石湾",
+        "station_en": "Shiwan",
+        "line": "佛山地铁2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.swcm.org.cn/"
+        ]
+      },
+      "official_url": "https://www.swcm.org.cn/",
+      "sources": [
+        "https://www.swcm.org.cn/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "逢周一闭馆（法定节假日除外），规划石湾半日游时请避开周一。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入场），周一闭馆（法定节假日除外，以馆方公告为准）",
+      "hours_source": "https://www.swcm.org.cn/",
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，凭有效证件核验入馆（特展及法定节假日以馆方公告为准）",
+        "booking_url": "https://www.swcm.org.cn/"
+      },
+      "intro_short_zh": "南风古灶旁的免费陶瓷专题馆，系统展现石湾陶艺史。",
+      "intro_short_en": "Free ceramics museum beside Nanfeng Kiln showcasing Shiwan kiln and figurine art.",
+      "intro_long_zh": "坐落于高庙路5-6号公仔街内的广东石湾陶瓷博物馆免费开放，系统梳理新石器时代贝丘遗址至明清「石湾瓦，甲天下」及近现代微塑公仔艺术，非常适合在进入南风古灶龙窑前先建立背景认知。",
+      "intro_long_en": "Situated right beside Nanfeng Ancient Kiln at 5-6 Gaomiao Road, this free museum traces 5,000 years of Shiwan pottery traditions, glazed roof ridges, and expressive ceramic figurines (closed Mondays).",
+      "visit_minutes": 60,
+      "best_time_zh": "周二至周日游览南风古灶前顺路参观，避开周一闭馆",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fs_shunde_marriott",
+      "city": "foshan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "佛山顺德美的万豪酒店",
+      "name_en": "Shunde Marriott Hotel",
+      "aliases_zh": [
+        "顺德美的万豪酒店",
+        "顺德万豪酒店"
+      ],
+      "aliases_en": [
+        "Marriott Shunde"
+      ],
+      "address_zh": "广东省佛山市顺德区大良街道南国东路388号美的广场",
+      "address_en": "Midea Plaza, 388 Nanguo East Road, Daliang, Shunde District, Foshan, Guangdong",
+      "address_source": "official",
+      "district_zh": "顺德区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/cansm-shunde-marriott-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/cansm-shunde-marriott-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/cansm-shunde-marriott-hotel/overview/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "同属万豪系的顺德喜来登酒店（Sheraton Shunde Hotel）亦位于大良片区，可作为备选。",
+      "subcategory": "hotel",
+      "intro_short_zh": "顺德大良万豪五星酒店，紧邻顺峰山与欢乐海岸。",
+      "intro_short_en": "Marriott flagship hotel in Daliang near Shunfengshan Park and Shunde food hubs.",
+      "intro_long_zh": "坐落于大良南国东路388号美的广场的佛山顺德美的万豪酒店由万豪国际官网直营，步行或数分钟车程即达顺峰山公园、欢乐海岸PLUS及清晖园商圈，兼顾完善英文服务与深度寻味顺德的绝佳区位。",
+      "intro_long_en": "Located at 388 Nanguo East Road in central Daliang, Shunde Marriott Hotel delivers reliable international Marriott Bonvoy service just minutes by taxi from Qinghui Garden, OCT Harbour PLUS, and Shunde's celebrated dining spots.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy (Marriott Hotels)",
+        "evidence_zh": "佛山顺德美的万豪酒店由万豪国际英文官网直营并面向海外宾客开放预订。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/cansm-shunde-marriott-hotel/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fs_shunde_station",
+      "city": "foshan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "顺德站（广珠城际）",
+      "name_en": "Shunde Railway Station (Guangzhu Intercity)",
+      "aliases_zh": [
+        "顺德轻轨站",
+        "城轨顺德站"
+      ],
+      "aliases_en": [
+        "Shunde Intercity Station"
+      ],
+      "address_zh": "广东省佛山市顺德区伦教街道碧桂路与龙洲路交界处",
+      "address_en": "Intersection of Bigui Road & Longzhou Road, Lunjiao, Shunde District, Foshan",
+      "address_source": null,
+      "district_zh": "顺德区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://www.fmetro.net/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "广佛三日游黄金接驳点之一，使「住广州、吃顺德」跨城单日游极其高效。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出站打车/网约车约10-15分钟直达大良清晖园、华盖路双皮奶街及顺德欢乐海岸PLUS。",
+        "若偏好纯地铁无缝换乘，也可从广州南站乘广州地铁7号线西延段至北滘公园换乘佛山地铁3号线直达大良钟楼/顺德欢乐海岸。"
+      ],
+      "to_city_en": [
+        "Take a 10-15 minute taxi or DiDi from Shunde Station to Qinghui Garden, Huagai Street, or OCT Harbour PLUS.",
+        "Alternatively, ride Guangzhou Metro Line 7 West from Guangzhou South to Beijiao Park and transfer to Foshan Metro Line 3."
+      ],
+      "foreigner_tips_zh": [
+        "顺德有「顺德站」「顺德学院站」「容桂站」多个城际站：去清晖园首选顺德站，去容桂猪肉婆总店可考虑容桂站。",
+        "乘广珠城际须在12306凭护照实名购票，刷护照原件或走人工通道进出站。"
+      ],
+      "foreigner_tips_en": [
+        "Shunde has several intercity stops: choose Shunde (顺德) for Qinghui Garden or Ronggui (容桂) if heading to Zhu Rou Po flagship.",
+        "Book Guangzhu Intercity trains on 12306 with your passport and use staffed gates if scanners cannot read it."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fs_zumiao",
+      "city": "foshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "佛山市祖庙博物馆",
+      "name_en": "Foshan Ancestral Temple (Zumiao Museum)",
+      "aliases_zh": [
+        "佛山祖庙",
+        "祖庙",
+        "祖庙博物馆"
+      ],
+      "aliases_en": [
+        "Foshan Zumiao",
+        "Ancestral Temple Foshan"
+      ],
+      "address_zh": "广东省佛山市禅城区祖庙路21号",
+      "address_en": "21 Zumiao Road, Chancheng District, Foshan, Guangdong",
+      "address_source": "official",
+      "district_zh": "禅城区",
+      "nearest_metro": {
+        "station_zh": "祖庙",
+        "station_en": "Zumiao",
+        "line": "广佛线",
+        "exit": "D出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.prdculture.org.cn/prdculture/bwgk/202312/cfd5639623d14b2a9a3dccb182150ab9.shtml",
+          "https://www.fmetro.net/xlyy/ckfw/zdxq/gx/content_3534"
+        ]
+      },
+      "official_url": "https://www.prdculture.org.cn/prdculture/bwgk/202312/cfd5639623d14b2a9a3dccb182150ab9.shtml",
+      "sources": [
+        "https://www.prdculture.org.cn/prdculture/bwgk/202312/cfd5639623d14b2a9a3dccb182150ab9.shtml",
+        "https://www.fmetro.net/xlyy/ckfw/zdxq/gx/content_3534"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "每日固定三场醒狮武术演出参考时间：10:00-10:40、14:15-14:55、15:30-16:10（雨天可能取消，建议提前25分钟至黄飞鸿纪念馆前广场占位）。",
+      "subcategory": "history",
+      "hours_zh": "日场 08:30-18:00（17:30停止检票）；周五、周六及法定节假日一般增设夜场 18:00-21:30（仅露天区域）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 20,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「佛山市祖庙博物馆」官方微信公众号或现场窗口购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "宋代岭南古建艺术殿堂，内设黄飞鸿纪念馆与叶问堂。",
+      "intro_short_en": "Song-dynasty Lingnan temple complex housing Wong Fei-hung & Ip Man halls and lion dances.",
+      "intro_long_zh": "始建于北宋元丰年间的佛山祖庙集石湾陶塑瓦脊、木雕、砖雕、灰塑工艺于大成，享有「东方民间艺术之宫」美誉，园内更涵盖万福台古戏台、孔庙、黄飞鸿纪念馆与叶问堂。广佛线祖庙站直达，门票20元含精彩醒狮武术演出。",
+      "intro_long_en": "Dating to the Northern Song dynasty, Foshan Ancestral Temple dazzles with Shiwan ceramic roof figures, gilded wood carvings, the Wanfu Cantonese opera stage, and the Wong Fei-hung and Ip Man memorial halls—directly on the Guangfo Metro Line.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午 09:30 前入园以抢占 10:00 醒狮首场前排，周末下午还可于万福台听粤剧",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fs_zumiao_lion_wing_chun",
+      "city": "foshan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "佛山祖庙南派醒狮与咏春武术文化体验",
+      "name_en": "Foshan Zumiao Lion Dance & Wing Chun Martial Arts Experience",
+      "aliases_zh": [
+        "黄飞鸿纪念馆醒狮表演",
+        "佛山叶问堂咏春文化"
+      ],
+      "aliases_en": [
+        "Wong Fei-hung Lion Dance Show",
+        "Ip Man Hall Wing Chun Experience"
+      ],
+      "address_zh": "广东省佛山市禅城区祖庙路21号佛山祖庙博物馆内（黄飞鸿纪念馆醒狮场及叶问堂）",
+      "address_en": "Wong Fei-hung Lion Dance Arena & Ip Man Hall, 21 Zumiao Road, Chancheng District, Foshan",
+      "address_source": "official",
+      "district_zh": "禅城区",
+      "nearest_metro": {
+        "station_zh": "祖庙",
+        "station_en": "Zumiao",
+        "line": "广佛线",
+        "exit": "D出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.prdculture.org.cn/prdculture/bwgk/202312/cfd5639623d14b2a9a3dccb182150ab9.shtml"
+        ]
+      },
+      "official_url": "https://www.prdculture.org.cn/prdculture/bwgk/202312/cfd5639623d14b2a9a3dccb182150ab9.shtml",
+      "sources": [
+        "https://www.prdculture.org.cn/prdculture/bwgk/202312/cfd5639623d14b2a9a3dccb182150ab9.shtml",
+        "https://www.fmetro.net/xlyy/ckfw/zdxq/gx/content_3534"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "演出区域无固定对号座席，旺季及周末请提前20-30分钟到露天场边占前排视角；全视觉表演无语言障碍。",
+      "subcategory": "martial_arts",
+      "hours_zh": "参考演出场次：每日 10:00-10:40、14:15-14:55、15:30-16:10（以馆方当日现场公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "梅花桩南派醒狮绝技与叶问堂咏春拳文化零距离观摩。",
+      "intro_short_en": "High-pole southern lion dance acrobatics and Wing Chun heritage inside Zumiao.",
+      "intro_long_zh": "佛山是中国南派武术与醒狮发源重镇。在祖庙博物馆内的黄飞鸿纪念馆广场，每日上演三场锣鼓震天的武术与高桩醒狮采青绝技；一旁的叶问堂则系统展陈咏春拳木人桩、兵械与宗师生平，对外籍功夫文化爱好者极具吸引力。",
+      "intro_long_en": "Foshan is the cradle of southern kung fu and lion dancing. Inside Zumiao, watch exhilarating high-pole lion dances and martial arts demonstrations three times daily outside the Wong Fei-hung Memorial Hall, then explore Wing Chun wooden dummies and Ip Man's legacy next door.",
+      "booking": "none",
+      "booking_channel_zh": "凭佛山祖庙博物馆门票免费观看，无需单独预约演出席位",
+      "duration_minutes": 40,
+      "language_support": null,
+      "price_cny": 20,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fs_zumiao_metro_hub",
+      "city": "foshan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "广佛线祖庙站（广佛同城跨城地铁枢纽）",
+      "name_en": "Guangfo Line Zumiao Metro Station (Guangzhou–Foshan Link)",
+      "aliases_zh": [
+        "广佛地铁祖庙站",
+        "广佛线跨城接驳"
+      ],
+      "aliases_en": [
+        "Zumiao Metro Station",
+        "Guangfo Metro Line"
+      ],
+      "address_zh": "广东省佛山市禅城区建新路与祖庙路交界地下",
+      "address_en": "Jianxin Road & Zumiao Road Underground, Chancheng District, Foshan, Guangdong",
+      "address_source": null,
+      "district_zh": "禅城区",
+      "nearest_metro": {
+        "station_zh": "祖庙",
+        "station_en": "Zumiao",
+        "line": "广佛线",
+        "exit": "C/D出口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.fmetro.net/xlyy/ckfw/zdxq/gx/content_3534",
+          "http://www.panyu.gov.cn/ztzx/fzqtjygadwqjszl/wqzx/content/post_9834547.html"
+        ]
+      },
+      "official_url": "https://www.fmetro.net/xlyy/ckfw/zdxq/gx/content_3534",
+      "sources": [
+        "https://www.fmetro.net/xlyy/ckfw/zdxq/gx/content_3534",
+        "https://www.fmetro.net/",
+        "http://www.panyu.gov.cn/ztzx/fzqtjygadwqjszl/wqzx/content/post_9834547.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "广佛两市联动游玩（如广佛三日游）最核心的零门槛跨城通勤中枢。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "C/D出口步行数分钟直达佛山祖庙博物馆、岭南天地与佛山岭南天地康得思酒店。",
+        "往南风古灶：乘广佛线至魁奇路站换乘佛山地铁2号线至石湾站；往顺德清晖园/欢乐海岸：乘广佛线至东平站换乘佛山地铁3号线。"
+      ],
+      "to_city_en": [
+        "Exit C/D to walk directly to Foshan Ancestral Temple, Lingnan Tiandi, and Cordis Foshan.",
+        "Transfer at Kuiqi Lu to Foshan Line 2 for Nanfeng Kiln (Shiwan), or at Dongping to Foshan Line 3 for Shunde Qinghui Garden and OCT Harbour PLUS."
+      ],
+      "foreigner_tips_zh": [
+        "广州地铁与佛山地铁互通计费：可用支付宝/微信广佛乘车码或羊城通/岭南通直接跨城进出闸，无需在市界下车换票。",
+        "若从广州南站高铁站出发，优先乘佛山地铁2号线（去祖庙/南风古灶）或广州地铁7号线西延段（去顺德），避免绕行广州市区。"
+      ],
+      "foreigner_tips_en": [
+        "Guangzhou and Foshan metros share one seamless ticketing system—use Alipay/WeChat transit QR or Yang Cheng Tong across the city border without exiting.",
+        "From Guangzhou South Station, ride Foshan Line 2 for Chancheng/Zumiao or Guangzhou Line 7 West for Shunde directly."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

@@ -19,6 +19,8 @@ CITIES = {
     'beijing': 'bj', 'shanghai': 'sh', 'guangzhou': 'gz', 'shenzhen': 'sz', 'chengdu': 'cd', 'chongqing': 'cq',
     'xian': 'xa', 'hangzhou': 'hz', 'suzhou': 'su', 'nanjing': 'nj', 'xiamen': 'xm', 'guilin': 'gl',
     'kunming': 'km', 'qingdao': 'qd',
+    'zhangjiajie': 'zjj', 'lijiang': 'lj', 'dali': 'dl', 'jiuzhaigou': 'jzg', 'wuhan': 'wh',
+    'harbin': 'hrb', 'sanya': 'sy', 'dunhuang': 'dh', 'huangshan': 'hs', 'tianjin': 'tj', 'foshan': 'fs',
 }
 CATEGORIES = frozenset({'attraction', 'food', 'shopping', 'hotel', 'hub', 'experience', 'service'})
 MAX_BYTES = 8 * 1024 * 1024

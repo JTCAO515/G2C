@@ -380,10 +380,10 @@ struct LioPicksCatalogTests {
         let beijingHotelsByName = picks.items(category: .hotels, city: " Beijing ", sort: .name, language: .english, asOf: today)
         #expect(beijingHotelsByName.map(\.id) == ["h1", "h2", "h_dev"])
 
-        // Real bundled LioPlaces.v1.json (474 places, 39 hotels, all stars nil): no fabricated stars or badges.
+        // Real bundled LioPlaces.v1.json (696 places, 120 hotels, all stars nil): no fabricated stars or badges.
         let real = LioPicksCatalog(base: .current, overlay: nil)
-        #expect(real.base.entries.count == 474)
-        #expect(real.base.hotels.count == 39)
+        #expect(real.base.entries.count == 696)
+        #expect(real.base.hotels.count == 120)
         #expect(real.isOverlayEmpty)
         #expect(!real.offersStars)
         #expect(real.items(category: .hotels, asOf: today).allSatisfy {
@@ -392,7 +392,7 @@ struct LioPicksCatalogTests {
                 && $0.verifiedFacts(asOf: today).isEmpty
                 && $0.factState(.englishFrontDesk, asOf: today) == .unknown
         })
-        #expect(real.items(category: .food, asOf: today).count == 45)
-        #expect(real.items(category: .sights, asOf: today).count == 251)
+        #expect(real.items(category: .food, asOf: today).count == 65)
+        #expect(real.items(category: .sights, asOf: today).count == 327)
     }
 }

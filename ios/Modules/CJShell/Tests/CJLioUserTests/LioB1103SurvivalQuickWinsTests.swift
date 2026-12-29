@@ -126,7 +126,7 @@ struct LioB1103SurvivalQuickWinsTests {
         #expect(snapshot.esimPlan.recommendedTierDays == 10)
         #expect(!snapshot.esimPlan.recommendsPhysicalSIMFallback)
         #expect(snapshot.hasDomesticFlight)
-        #expect(snapshot.allTenOfficialAnchors.count == 10)
+        #expect(snapshot.allTenOfficialAnchors.count == 30)
         #expect(snapshot.matchedOfficialAnchors.count == 3)
         #expect(snapshot.satisfiesZeroCommissionTrustInvariant)
 

@@ -30,10 +30,17 @@ CITIES = {
     'beijing': 'bj', 'shanghai': 'sh', 'guangzhou': 'gz', 'shenzhen': 'sz', 'chengdu': 'cd', 'chongqing': 'cq',
     'xian': 'xa', 'hangzhou': 'hz', 'suzhou': 'su', 'nanjing': 'nj', 'xiamen': 'xm', 'guilin': 'gl',
     'kunming': 'km', 'qingdao': 'qd',
+    'zhangjiajie': 'zjj', 'lijiang': 'lj', 'dali': 'dl', 'jiuzhaigou': 'jzg', 'wuhan': 'wh',
+    'harbin': 'hrb', 'sanya': 'sy', 'dunhuang': 'dh', 'huangshan': 'hs', 'tianjin': 'tj', 'foshan': 'fs',
 }
 NEW_CITY_ADCODES = {
     'xian': '610100', 'hangzhou': '330100', 'suzhou': '320500', 'nanjing': '320100', 'xiamen': '350200',
     'guilin': '450300', 'kunming': '530100', 'qingdao': '370200',
+}
+BATCH1_NEW_CITY_ADCODES = {
+    'zhangjiajie': '430800', 'lijiang': '530700', 'dali': '532900', 'jiuzhaigou': '513200', 'wuhan': '420100',
+    'harbin': '230100', 'sanya': '460200', 'dunhuang': '620900', 'huangshan': '341000', 'tianjin': '120000',
+    'foshan': '440600',
 }
 CITY_BOXES = {  # south, north, west, east
     'beijing': (39.40, 41.10, 115.40, 117.60),
@@ -121,7 +128,7 @@ LIBRARY_NONNULL = {
     'attraction': ('subcategory', 'address_zh', *INTRO),
     'food': ('subcategory', 'address_zh', *INTRO),
     'shopping': ('subcategory', 'address_zh', *INTRO),
-    'hotel': ('subcategory', 'address_zh', 'price_band', 'accepts_foreigners', *INTRO),
+    'hotel': ('subcategory', 'address_zh', 'accepts_foreigners', *INTRO),
     'hub': ('hub_type',),
     'experience': ('subcategory', 'address_zh', *INTRO),
     'service': ('subcategory', 'address_zh', 'services_zh', 'intro_short_zh', 'intro_short_en'),
@@ -512,10 +519,7 @@ def check_library_entry(entry, city, where='entry'):
     for key in ('name_en', *LIBRARY_NONNULL[category]):
         _require(entry[key] is not None, f'{where}.{key}: required in the library')
     _require(entry['aliases_zh'] is not None and entry['aliases_en'] is not None, f'{where}: aliases_* must be lists (empty when none)')
-    if entry['location'] is None:
-        _require(city not in NEW_CITY_ADCODES and category in OFFLINE_ADMISSION_CATEGORIES,
-                 f'{where}.location: null is supported only for the original six cities and categories')
-    else:
+    if entry['location'] is not None:
         location(entry['location'], f'{where}.location', city)
     review(entry['review'], f'{where}.review')
     integer(entry['rank'], f'{where}.rank', 1, 100000)

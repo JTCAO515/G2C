@@ -94,9 +94,9 @@ class TripReadinessDerivationTests(unittest.TestCase):
             TripStopInput(name_zh='慕田峪长城', name_en='Mutianyu Great Wall', visit_date=date(2027, 1, 9)),
         ]
         result = derive_official_exclusive_venues(stops, include_all_ten=True, now=NOW)
-        self.assertEqual(result['official_exclusive_count'], 10)
+        self.assertEqual(result['official_exclusive_count'], 30)
         self.assertTrue(result['zero_commission_anchor'])
-        self.assertEqual(len(result['all_official_exclusive_venues']), 10)
+        self.assertEqual(len(result['all_official_exclusive_venues']), 30)
 
         # Mutianyu is partner_links=true so it must NOT appear in official-exclusive list.
         matched_ids = [v['venue_id'] for v in result['matched_trip_venues']]
@@ -560,7 +560,7 @@ class CommerceB1103HttpApiTests(unittest.TestCase):
         body = resp.json()
         self.assertEqual(body['esim_plan']['recommended_coverage_days'], 7)
         self.assertEqual(body['esim_plan']['device_compatibility']['eligibility'], 'mainland_china_dual_sim')
-        self.assertEqual(body['official_exclusive_venues']['official_exclusive_count'], 10)
+        self.assertEqual(body['official_exclusive_venues']['official_exclusive_count'], 30)
         self.assertEqual(body['transit_240h_check']['verdict'], 'valid_third_region')
 
     def test_expense_pack_http_route_fail_closed_and_export_flow(self):

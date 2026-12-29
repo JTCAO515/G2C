@@ -1,0 +1,619 @@
+{
+  "version": "g2c-places.1",
+  "city": "huangshan",
+  "places": [
+    {
+      "id": "pl_hs_baiyun_summit_hotel",
+      "city": "huangshan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "黄山白云宾馆",
+      "name_en": "Huangshan Baiyun Hotel (Summit)",
+      "aliases_zh": [
+        "白云宾馆",
+        "黄山山顶白云宾馆"
+      ],
+      "aliases_en": [
+        "Baiyun Hotel Huangshan"
+      ],
+      "address_zh": "安徽省黄山市黄山风景区天海景区（光明顶下）",
+      "address_en": "Tianhai Scenic Area (below Bright Summit), Mount Huangshan Scenic Area, Anhui",
+      "address_source": null,
+      "district_zh": "黄山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hstd.com/core/bybg.html",
+          "http://m.baiyunhotelhuangshan.com/ja/"
+        ]
+      },
+      "official_url": "https://www.hstd.com/core/bybg.html",
+      "sources": [
+        "https://www.hstd.com/core/bybg.html",
+        "http://m.baiyunhotelhuangshan.com/ja/",
+        "https://wap.huangshan.com.cn/detail/strategy/fjqlyzx"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "上山行李务必轻装，大件箱包建议寄存在汤口换乘中心或山下酒店；同集团山顶备选还有西海饭店（xihaihotelhuangshan.com）与排云型旅（paiyunlouhotel.com）。",
+      "subcategory": "hotel",
+      "intro_short_zh": "海拔1740米天海核心区山顶酒店，近光明顶。",
+      "intro_short_en": "Summit hotel at 1,740 m near Bright Summit and West Sea Grand Canyon.",
+      "intro_long_zh": "隶属黄山旅游发展股份有限公司的山顶主力酒店，位于光明顶下方天海景区中心，步行约5分钟可达西海大峡谷观光缆车上站，是串联前山与后山、次日清晨登光明顶观日出云海的理想山顶落脚点。",
+      "intro_long_en": "Operated by Huangshan Tourism Development Co. at 1,740 m in the central Tianhai area below Bright Summit, Baiyun Hotel sits a five-minute walk from the West Sea Grand Canyon funicular—ideal for sunrise hikes and two-day summit traverses.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "提供多语种官方页面与景区统一热线订房，山顶大型国营星级宾馆常态接待外籍登山客。",
+        "international_brand": null,
+        "evidence_zh": "由黄山旅游发展股份有限公司（hstd.com）直营并设多语种官网页面及官方平台统一预订。",
+        "evidence": [
+          "https://www.hstd.com/core/bybg.html",
+          "http://m.baiyunhotelhuangshan.com/ja/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hs_banyan_tree",
+      "city": "huangshan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "黄山悦榕庄",
+      "name_en": "Banyan Tree Huangshan",
+      "aliases_zh": [
+        "宏村悦榕庄"
+      ],
+      "aliases_en": [
+        "Banyan Tree Huangshan Resort"
+      ],
+      "address_zh": "安徽省黄山市黟县宏村镇悦榕路1号",
+      "address_en": "1 Yue Rong Road, Hongcun Town, Yi County, Huangshan, Anhui",
+      "address_source": "official",
+      "district_zh": "黟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.banyantree.com/china/huangshan/accommodation"
+        ]
+      },
+      "official_url": "https://www.banyantree.com/china/huangshan/accommodation",
+      "sources": [
+        "https://www.banyantree.com/china/huangshan/accommodation",
+        "https://www.banyantree.com/cn/china/huangshan"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "距高铁黟县东站车程较黄山北站更近；可提前联系礼宾协调古村包车或往返汤口接送。",
+      "subcategory": "resort",
+      "intro_short_zh": "紧邻宏村的徽派美学国际奢华山景度假村。",
+      "intro_short_en": "Hui-style luxury sanctuary resort set on the hillside just outside Hongcun.",
+      "intro_long_zh": "黄山悦榕庄坐落于黟县宏村镇悦榕路1号，融合白墙黛瓦马头墙徽派建筑与当代度假美学，面向卢村与黄山余脉。由悦榕集团中英文官网直营，距宏村与西递车程极短，兼顾国际水准英语服务与古村静谧氛围。",
+      "intro_long_en": "Located at 1 Yue Rong Road right next to Hongcun, Banyan Tree Huangshan blends classic whitewashed Hui architecture with international resort service, offering tranquil mountain views and effortless access to Hongcun and Xidi.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Banyan Tree Hotels & Resorts",
+        "evidence_zh": "黄山悦榕庄由悦榕集团中英文官网正式运营并提供国际宾客直订及礼宾接送安排。",
+        "evidence": [
+          "https://www.banyantree.com/china/huangshan/accommodation"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hs_crowne_plaza_yucheng",
+      "city": "huangshan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "黄山昱城皇冠假日酒店",
+      "name_en": "Crowne Plaza Huangshan Yucheng",
+      "aliases_zh": [
+        "黄山皇冠假日酒店"
+      ],
+      "aliases_en": [
+        "Crowne Plaza Huangshan"
+      ],
+      "address_zh": "安徽省黄山市屯溪区徽州大道1号",
+      "address_en": "1 Huizhou Avenue, Tunxi District, Huangshan, Anhui",
+      "address_source": "official",
+      "district_zh": "屯溪区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/gb/en/huangshan/txncp/hoteldetail/amenities"
+        ]
+      },
+      "official_url": "https://www.ihg.com/crowneplaza/hotels/gb/en/huangshan/txncp/hoteldetail/amenities",
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/gb/en/huangshan/txncp/hoteldetail/amenities",
+        "https://huangshan.crownehotel.cn/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "登黄山过夜前可咨询前台是否提供大件行李寄存服务，轻装前往汤口上山。",
+      "subcategory": "hotel",
+      "intro_short_zh": "屯溪新安江畔洲际旗下外宾友好五星酒店。",
+      "intro_short_en": "IHG riverside international hotel in central Tunxi near Old Street.",
+      "intro_long_zh": "黄山昱城皇冠假日酒店坐落于屯溪区徽州大道1号新安江畔，由洲际酒店集团官网直营预订，配备室内恒温泳池及标准英文前台服务。往返屯溪老街、黎阳in巷、黄山北站及屯溪机场均方便，适合作为山脚市区大本营。",
+      "intro_long_en": "Overlooking the Xin'an River at 1 Huizhou Avenue in downtown Tunxi, Crowne Plaza Huangshan Yucheng offers reliable IHG international standards, English-speaking staff, and easy taxi access to Tunxi Old Street, Huangshan North HSR Station, and TXN Airport.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "IHG Hotels & Resorts (Crowne Plaza)",
+        "evidence_zh": "黄山昱城皇冠假日酒店由洲际酒店集团英文官网正式列出并支持国际宾客预订与服务。",
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/gb/en/huangshan/txncp/hoteldetail/amenities"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hs_hongcun",
+      "city": "huangshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "宏村景区",
+      "name_en": "Hongcun Ancient Village",
+      "aliases_zh": [
+        "宏村",
+        "皖南古村落宏村"
+      ],
+      "aliases_en": [
+        "Hongcun Village"
+      ],
+      "address_zh": "安徽省黄山市黟县宏村镇宏村",
+      "address_en": "Hongcun Town, Yi County, Huangshan, Anhui",
+      "address_source": null,
+      "district_zh": "黟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1002/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/1002/",
+      "sources": [
+        "https://whc.unesco.org/en/list/1002/",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34903"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "距高铁黟县东站车程比黄山北站更近；与西递相距约10公里，可一日串联游览。村内青石板路不适合拖行大型硬壳行李箱。",
+      "subcategory": "history",
+      "hours_zh": "村落全天开放（检票及展馆常规白昼运营，以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 104,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「徽黄游」官方小程序或景区入口实名购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "世界文化遗产「牛形」水系古村，月沼南湖倒影如画。",
+      "intro_short_en": "UNESCO Hui-style water village famed for South Lake and Moon Pond reflections.",
+      "intro_long_zh": "宏村与西递于2000年共同列入世界文化遗产名录，以独创的仿生「牛形」人工水系贯穿全村，南湖画桥、月沼倒影及承志堂木雕堪称徽派民居典范，也是《卧虎藏龙》取景地。建议在清晨或黄昏避开日间团客拍摄静谧水墨画卷。",
+      "intro_long_en": "Inscribed on the UNESCO World Heritage list alongside Xidi in 2000, Hongcun features an ingenious ox-shaped canal system feeding South Lake and the mirror-like Moon Pond. Visit at dawn or late afternoon to avoid midday tour groups.",
+      "visit_minutes": 180,
+      "best_time_zh": "清晨 06:30-08:30 或傍晚 16:30 后游览月沼与南湖，避开中午旅行团高峰",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hs_huangshan_north_station",
+      "city": "huangshan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "黄山北站",
+      "name_en": "Huangshan North Railway Station",
+      "aliases_zh": [
+        "高铁黄山北站"
+      ],
+      "aliases_en": [
+        "Huangshanbei Railway Station"
+      ],
+      "address_zh": "安徽省黄山市屯溪区新潭镇迎客松大道北（黄山北高铁站）",
+      "address_en": "North Yingkesong Avenue, Xintan Town, Tunxi District, Huangshan, Anhui",
+      "address_source": null,
+      "district_zh": "屯溪区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://english.www.gov.cn/news/202404/27/content_WS662c628dc6d0868f4e8e67d9.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "旅游客运枢纽末班景区大巴多在傍晚前收班，晚间抵达建议先宿屯溪或提前预约网约车/接站。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出站右转至黄山旅游客运枢纽，乘官方直通班车至汤口南大门换乘中心（约50-70分钟，票价约20-30元）。",
+        "往屯溪老街及市区可乘公交或打车/网约车（约20-30分钟）。"
+      ],
+      "to_city_en": [
+        "Walk right upon exit to the Tourist Transit Hub for direct buses to Tangkou South Gate Transfer Center (50-70 min, ~CNY 20-30).",
+        "Taxis or ride-hailing reach downtown Tunxi Old Street in 20-30 minutes."
+      ],
+      "foreigner_tips_zh": [
+        "黄山北站距黄山风景区南大门约60公里，切勿以为下高铁即到山脚；建议提前预留至少1.5小时衔接进山换乘。",
+        "持护照购票请带原件，若闸机无法识别请走人工核验通道；去宏村/西递也可改查更近的「黟县东站」。"
+      ],
+      "foreigner_tips_en": [
+        "Huangshan North is ~60 km from Mount Huangshan's Tangkou gate; budget at least 90 minutes for bus transfer plus park shuttle.",
+        "Bring your booking passport and use staffed gates if needed; consider Yixian East Station if heading straight to Hongcun/Xidi."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hs_huangshan_scenic_area",
+      "city": "huangshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "黄山风景区",
+      "name_en": "Mount Huangshan Scenic Area",
+      "aliases_zh": [
+        "黄山",
+        "黄山风景名胜区"
+      ],
+      "aliases_en": [
+        "Mount Huangshan",
+        "Yellow Mountain"
+      ],
+      "address_zh": "安徽省黄山市黄山区汤口镇（南大门）",
+      "address_en": "Tangkou Town (South Gate), Huangshan District, Huangshan, Anhui",
+      "address_source": null,
+      "district_zh": "黄山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/547/",
+          "https://wap.huangshan.com.cn/detail/strategy/fjqlyzx"
+        ]
+      },
+      "official_url": "https://wap.huangshan.com.cn/detail/strategy/fjqlyzx",
+      "sources": [
+        "https://whc.unesco.org/en/list/547/",
+        "https://wap.huangshan.com.cn/detail/strategy/fjqlyzx",
+        "https://www.hstd.com/core/bybg.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "平旺季全价门票190元、冬游期约150元（首次检票3日内按规可二次进山）；另需南大门景交车单程19元、云谷索道80元、玉屏索道90元。预约时须准确选定进山方向（南大门云谷方向或南大门玉屏方向）。",
+      "subcategory": "park",
+      "hours_zh": "旺季（约3月2日-11月30日）周一至周五 07:00-17:10、周末及节假日 06:30-17:40；冬游期（12月1日-次年3月1日）08:00-16:40（以官方当日公告为准）",
+      "hours_source": "https://wap.huangshan.com.cn/detail/strategy/fjqlyzx",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 190,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「黄山旅游官方平台」微信/支付宝小程序提前1-7天实名分时预约",
+        "booking_url": "https://wap.huangshan.com.cn/detail/strategy/fjqlyzx"
+      },
+      "intro_short_zh": "以奇松怪石云海闻名世界的文化自然双遗产名山。",
+      "intro_short_en": "UNESCO dual-heritage granite peaks famed for twisted pines and seas of clouds.",
+      "intro_long_zh": "黄山于1990年列入世界文化与自然双遗产名录，以奇松、怪石、云海、温泉与冬雪著称。所有散客须经「黄山旅游官方平台」提前分时实名预约门票、南大门换乘车及云谷/玉屏索道，经典路线推荐云谷索道上（后山）、玉屏索道下（前山迎客松）。",
+      "intro_long_en": "A UNESCO Mixed World Heritage site famed for granite spires, twisted pines, and dramatic seas of clouds. Visitors must reserve timed real-name tickets online via the official Huangshan Tourism platform and board mandatory park shuttle buses at Tangkou South Gate before riding the Yungu or Yuping cableways.",
+      "visit_minutes": 480,
+      "best_time_zh": "春秋季观云海（避开五一/国庆）；冬季赏雾凇雪景但须留意西海大峡谷与部分峰顶轮休封闭",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hs_tangkou_transfer_center",
+      "city": "huangshan",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "黄山风景区南大门换乘中心（汤口镇）",
+      "name_en": "Huangshan South Gate Transfer Center (Tangkou)",
+      "aliases_zh": [
+        "汤口换乘中心",
+        "新国线黄山换乘中心",
+        "寨西换乘中心"
+      ],
+      "aliases_en": [
+        "Tangkou Transfer Hub",
+        "Xinguoxian Transfer Center"
+      ],
+      "address_zh": "安徽省黄山市黄山区汤口镇寨西村",
+      "address_en": "Zhaixi Village, Tangkou Town, Huangshan District, Huangshan, Anhui",
+      "address_source": null,
+      "district_zh": "黄山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wap.huangshan.com.cn/detail/strategy/fjqlyzx"
+        ]
+      },
+      "official_url": "https://wap.huangshan.com.cn/detail/strategy/fjqlyzx",
+      "sources": [
+        "https://wap.huangshan.com.cn/detail/strategy/fjqlyzx"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "上车前务必确认排队通道对应你预约的「云谷方向」还是「玉屏（慈光阁）方向」，切勿在换乘中心外听信路边非正规拉客购票。",
+      "subcategory": "visitor_center",
+      "hours_zh": "旺季上行约 06:40-16:30（周末 06:10-17:00）、下行约 07:10-17:40；冬游期上行约 07:40-16:00、下行约 08:10-17:10（以当日公告为准）",
+      "hours_source": "https://wap.huangshan.com.cn/detail/strategy/fjqlyzx",
+      "intro_short_zh": "黄山南大门唯一必经换乘枢纽，分乘云谷或玉屏班车。",
+      "intro_short_en": "Mandatory South Gate shuttle hub in Tangkou serving Yungu and Yuping cableways.",
+      "intro_long_zh": "黄山风景区实行环保交通管制，绝大部分游客须在汤口南大门换乘中心（寨西/东岭集散点）统一购票乘「新国线」景区大巴（单程19元），分别前往后山云谷寺或前山慈光阁索道下站，并衔接返程黄山北站班车。",
+      "intro_long_en": "Private vehicles cannot enter Mount Huangshan's base gates. Nearly all visitors transfer at Tangkou's South Gate Transfer Center onto official Xinguoxian park buses (CNY 19 one-way) bound for either Yungu Temple (back mountain) or Ciguang Pavilion (front mountain).",
+      "services_zh": "景区新国线换乘大巴（云谷寺/慈光阁方向）、黄山北站接驳班车、行李寄存与咨询服务。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hs_xidi",
+      "city": "huangshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "西递古村落",
+      "name_en": "Xidi Ancient Village",
+      "aliases_zh": [
+        "西递",
+        "西递景区"
+      ],
+      "aliases_en": [
+        "Xidi Village"
+      ],
+      "address_zh": "安徽省黄山市黟县西递镇西递村",
+      "address_en": "Xidi Village, Xidi Town, Yi County, Huangshan, Anhui",
+      "address_source": null,
+      "district_zh": "黟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1002/",
+          "https://www.chinaxidi.com.cn/run_href.html?typeid=110"
+        ]
+      },
+      "official_url": "https://www.chinaxidi.com.cn/run_href.html?typeid=110",
+      "sources": [
+        "https://whc.unesco.org/en/list/1002/",
+        "https://www.chinaxidi.com.cn/run_href.html?typeid=110",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=34903"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "西递距高铁黟县东站极近；与宏村之间约10公里，有农村客运或打车/拼车无缝衔接。",
+      "subcategory": "history",
+      "hours_zh": "古村全天开放（常规检票及夜游灯光秀依季节调整，以景区官方公告为准）",
+      "hours_source": "https://www.chinaxidi.com.cn/run_href.html?typeid=110",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 104,
+        "closed_weekdays": [],
+        "booking_channel_zh": "西递官网、「徽黄游」小程序或景区售票处实名购票",
+        "booking_url": "https://www.chinaxidi.com.cn/run_href.html?typeid=110"
+      },
+      "intro_short_zh": "世界文化遗产徽派古民居博物馆，胡文光牌坊矗立村口。",
+      "intro_short_en": "UNESCO Ming-Qing village prized for ornate stone archways and carved timber mansions.",
+      "intro_long_zh": "西递与宏村同列世界文化遗产，以村口明代胡文光刺史牌坊及上百幢保存完好的明清徽商宅院（敬爱堂、履福堂等）闻名，石雕、木雕、砖雕「徽州三雕」工艺精湛，村落氛围较宏村更为厚重质朴。",
+      "intro_long_en": "Inscribed on the UNESCO World Heritage list alongside Hongcun, Xidi is celebrated for the Ming-dynasty Hu Wenguang Memorial Archway and dozens of intact merchant residences showcasing masterwork Huizhou stone, brick, and wood carvings.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午 08:30-11:00 或下午 15:00 后，光线斜照牌坊与马头墙层次最佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hs_yixian_east_station",
+      "city": "huangshan",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "黟县东站",
+      "name_en": "Yixian East Railway Station",
+      "aliases_zh": [
+        "高铁黟县东站"
+      ],
+      "aliases_en": [
+        "Yixiandong Railway Station"
+      ],
+      "address_zh": "安徽省黄山市黟县西递镇",
+      "address_en": "Xidi Town, Yi County, Huangshan, Anhui",
+      "address_source": null,
+      "district_zh": "黟县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://english.www.gov.cn/news/202404/27/content_WS662c628dc6d0868f4e8e67d9.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "适合串联景德镇、九华山、宏村、西递与黄山的大黄山高铁环线。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出站可乘景区直通班车或网约车快速前往西递与宏村，亦可接驳前往黄山风景区。"
+      ],
+      "to_city_en": [
+        "Catch station shuttle buses or DiDi directly to Xidi and Hongcun, or onward to Mount Huangshan."
+      ],
+      "foreigner_tips_zh": [
+        "若首站直奔宏村、西递或黄山悦榕庄，在12306查票时请优先检索「黟县东站」，但车次较黄山北站少，需提前规划。",
+        "持护照购票请带原件，闸机无法识别时走人工通道。"
+      ],
+      "foreigner_tips_en": [
+        "Search Yixiandong (黟县东) on 12306 when heading straight to Hongcun or Xidi, though train frequency is lower than Huangshan North.",
+        "Bring your original booking passport and use staffed lanes if e-gates cannot read it."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hs_yungu_yuping_cableways",
+      "city": "huangshan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "黄山云谷索道与玉屏索道缆车穿越体验",
+      "name_en": "Mount Huangshan Yungu & Yuping Cableway Traverse",
+      "aliases_zh": [
+        "黄山云谷索道",
+        "黄山玉屏索道",
+        "黄山后上钱下缆车线"
+      ],
+      "aliases_en": [
+        "Yungu Cableway",
+        "Yuping Cableway"
+      ],
+      "address_zh": "安徽省黄山市黄山区黄山风景区云谷寺 / 慈光阁索道下站",
+      "address_en": "Yungu Temple & Ciguang Pavilion Cableway Lower Stations, Mount Huangshan",
+      "address_source": null,
+      "district_zh": "黄山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wap.huangshan.com.cn/detail/strategy/fjqlyzx"
+        ]
+      },
+      "official_url": "https://wap.huangshan.com.cn/detail/strategy/fjqlyzx",
+      "sources": [
+        "https://wap.huangshan.com.cn/detail/strategy/fjqlyzx",
+        "https://www.hstd.com/core/bybg.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "云谷索道单程80元，玉屏索道单程90元（另西海大峡谷地轨缆车单程100元，冬季常规停运）。冬季偶有单条索道轮流年检停运，预约门票前务必查当日官方公告。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "旺季周一至周五 07:00-17:10、周末及节假日 06:30-17:40；冬游期 08:00-16:40（以当日官方公告为准）",
+      "hours_source": "https://wap.huangshan.com.cn/detail/strategy/fjqlyzx",
+      "intro_short_zh": "云谷后山缓上、玉屏前山迎客松下山的经典索道组合。",
+      "intro_short_en": "Classic cableway combo ascending via Yungu (back) and descending via Yuping (front).",
+      "intro_long_zh": "黄山南大门两条主力索道各具功能：云谷索道（单程80元）通往坡度较缓的后山白鹅岭与始信峰，最适合上山省力；玉屏索道（单程90元）衔接前山迎客松与莲花峰方向，适合下山收尾。节假日索道下山排队可达1小时以上，须预留缓冲。",
+      "intro_long_en": "Huangshan's two South Gate cableways simplify summit logistics: ride Yungu Cableway (CNY 80 one-way) up to the gentler Back Mountain around Shixin Peak, traverse Bright Summit to Welcoming Pine, and descend via Yuping Cableway (CNY 90 one-way). Book ahead and watch winter maintenance notices.",
+      "booking": "required",
+      "booking_channel_zh": "「黄山旅游官方平台」小程序与景区门票同步分时预约",
+      "duration_minutes": 15,
+      "language_support": null,
+      "price_cny": 80,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

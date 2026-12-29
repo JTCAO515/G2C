@@ -644,9 +644,15 @@ def test_codex_fix_3_d02_curated_coords_backfilled_and_unverified_blocked():
         assert app_places[pid]['lat'] == entry['location']['gcj02']['lat']
         assert app_places[pid]['lng'] == entry['location']['gcj02']['lng']
 
-    # 24/25 verified Shanghai attractions (pl_sh_chenshan explicitly unverified) and 4 GZ/CD/CQ/SZ places.
+    # 24/25 original verified Shanghai attractions stay verified; pl_sh_chenshan & Batch-1 new attractions stay
+    # explicitly unverified (location: null) pending AMap coordinate verification (zero fabricated coords).
     sh_attractions = [p for p in docs['shanghai'].values() if p['category'] == 'attraction']
-    assert [p['id'] for p in sh_attractions if p['location'] is None] == ['pl_sh_chenshan']
+    assert sorted(p['id'] for p in sh_attractions if p['location'] is None) == [
+        'pl_sh_chenshan',
+        'pl_sh_shanghai_disneyland',
+        'pl_sh_top_of_shanghai_tower',
+        'pl_sh_yufosi_temple',
+    ]
 
     # Geometric regression checks for Tianzifang (Taikang Rd 210 / OSM way 293829293) and Qibao (within 60m of repo Amap POIs).
     import math

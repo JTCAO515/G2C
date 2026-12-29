@@ -247,9 +247,9 @@ class ZeroPiiSixStageFunnelAndJtadminViewTests(unittest.TestCase):
         self.assertEqual(cleaned, {'stage': 'click', 'city_key': 'CN_110000', 'surface': 'readiness_kit'})
 
     def test_p1_5_official_exclusive_10_venue_ssot_and_persistent_hmac_key_fail_closed(self):
-        # 1. Verify all 10 partner_links=false venues loaded from knowledge/attractions/booking-rules.v1.json
+        # 1. Verify all 30 partner_links=false venues loaded from knowledge/attractions/booking-rules.v1.json
         official_ids = official_exclusive_venue_ids()
-        self.assertEqual(len(official_ids), 10)
+        self.assertEqual(len(official_ids), 30)
         self.assertIn('beijing.palace-museum', official_ids)
         self.assertIn('beijing.national-museum', official_ids)
         self.assertIn('xian.shaanxi-history-museum', official_ids)

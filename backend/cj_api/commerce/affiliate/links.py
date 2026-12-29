@@ -305,6 +305,8 @@ _STATIC_OFFICIAL_ONLY_RULES: tuple[OfficialVenueRule, ...] = (
 
 _GENERIC_GOV_HOSTS = frozenset((
     'english.beijing.gov.cn', 'cpc.people.com.cn', 'www.gov.cn', 'shanghaimuseum.cn', 'www.shanghaimuseum.cn',
+    'szmuseum.com', 'www.szmuseum.com', 'hzzx.gov.cn', 'www.hzzx.gov.cn',
+    'xizang.gov.cn', 'www.xizang.gov.cn', 'lijiang.cn', 'www.lijiang.cn',
 ))
 _EXACT_ONLY_ALIASES = frozenset(('national museum', 'the national museum'))
 _audit = logging.getLogger('cj_usage.audit')

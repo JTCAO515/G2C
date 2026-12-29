@@ -951,7 +951,8 @@ class TestP110OfficialOnlyTenVenuesAndHardening(unittest.TestCase):
     ))
 
     def test_all_10_venues_in_static_fallback_and_merged_ssot(self):
-        self.assertEqual(OFFICIAL_ONLY_IDS, self.EXPECTED_10)
+        self.assertTrue(self.EXPECTED_10.issubset(OFFICIAL_ONLY_IDS))
+        self.assertEqual(len(OFFICIAL_ONLY_IDS), 30)
         static_ids = frozenset(r.venue_id for r in affiliate_links._STATIC_OFFICIAL_ONLY_RULES)
         self.assertEqual(static_ids, self.EXPECTED_10)
 

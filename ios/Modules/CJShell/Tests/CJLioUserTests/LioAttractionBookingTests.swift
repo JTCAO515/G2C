@@ -7,8 +7,8 @@ import Testing
 struct LioAttractionBookingTests {
     private let rules = LioAttractionBookingRule.all
 
-    @Test func tableCoversTenToTwentyPopularSights() {
-        #expect((10...20).contains(rules.count))
+    @Test func tableCoversPopularSights() {
+        #expect(rules.count == 49)
         #expect(Set(rules.map(\.id)).count == rules.count)
         for id in ["beijing.palace-museum", "beijing.national-museum", "beijing.mao-mausoleum",
                    "xian.qin-mausoleum-museum"] {

@@ -340,6 +340,44 @@ enum LioAffiliateLinkBuilder {
         ("www.shanghaimuseum.cn", "/mu/frontend/pg/service/visit-east"),
     ]
 
+    private static let dynamicOfficialOnlyKeywords: [String] = {
+        var out: [String] = []
+        var seen = Set<String>()
+        for rule in LioAttractionBookingRule.all where !rule.partnerLinks {
+            for candidate in [rule.nameZH, rule.nameEN] + rule.aliases {
+                let norm = normalizeMatchText(candidate)
+                guard !norm.isEmpty, !officialOnlyExactKeywords.contains(norm), seen.insert(norm).inserted else {
+                    continue
+                }
+                out.append(candidate)
+            }
+        }
+        return out
+    }()
+
+    private static let allOfficialOnlyKeywords: [String] = officialOnlyKeywords + dynamicOfficialOnlyKeywords
+
+    private static let sharedOrGenericHosts: Set<String> = [
+        "english.beijing.gov.cn", "cpc.people.com.cn", "www.gov.cn",
+        "shanghaimuseum.cn", "www.shanghaimuseum.cn", "szmuseum.com", "www.szmuseum.com",
+        "hzzx.gov.cn", "www.hzzx.gov.cn", "xizang.gov.cn", "www.xizang.gov.cn",
+        "lijiang.cn", "www.lijiang.cn",
+    ]
+
+    private static let allOfficialOnlyHosts: [String] = {
+        var hosts = Set(officialOnlyHosts)
+        for rule in LioAttractionBookingRule.all where !rule.partnerLinks {
+            for u in [rule.officialChannel.url] + rule.sources {
+                guard let raw = u.host?.lowercased(), !raw.isEmpty else { continue }
+                let bare = raw.hasPrefix("www.") ? String(raw.dropFirst(4)) : raw
+                if !sharedOrGenericHosts.contains(raw) && !sharedOrGenericHosts.contains(bare) {
+                    hosts.insert(bare)
+                }
+            }
+        }
+        return Array(hosts).sorted()
+    }()
+
     static func isOfficialOnlyVenue(id: String) -> Bool {
         officialOnlyVenueIDs.contains(normalizeMatchText(id))
     }
@@ -357,7 +395,7 @@ enum LioAffiliateLinkBuilder {
                 return true
             }
         }
-        for kw in officialOnlyKeywords {
+        for kw in allOfficialOnlyKeywords {
             let normKW = normalizeMatchText(kw)
             let foldedKW = foldSeparators(normKW)
             let noAposKW = foldedKW.replacingOccurrences(of: "'", with: "")
@@ -376,7 +414,7 @@ enum LioAffiliateLinkBuilder {
 
     private static func isOfficialOnlyURL(_ url: URL) -> Bool {
         let host = (url.host ?? "").lowercased()
-        if officialOnlyHosts.contains(where: { host == $0 || host.hasSuffix(".\($0)") }) {
+        if allOfficialOnlyHosts.contains(where: { host == $0 || host.hasSuffix(".\($0)") }) {
             return true
         }
         guard let decodedPath = decodeToFixedPoint(url.path) else {
@@ -391,7 +429,7 @@ enum LioAffiliateLinkBuilder {
             return true // Fail-closed on excessively encoded URLs.
         }
         let decoded = normalizeMatchText(decodedRaw)
-        if officialOnlyHosts.contains(where: { decoded.contains($0) }) {
+        if allOfficialOnlyHosts.contains(where: { decoded.contains($0) }) {
             return true
         }
         if officialOnlySharedHostPrefixes.contains(where: { decoded.contains($0.host) && decoded.contains($0.pathPrefix) }) {

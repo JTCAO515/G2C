@@ -433,21 +433,24 @@
         "https://www.szft.gov.cn/es/news/activity/content/post_12997515.html",
         "https://wtl.sz.gov.cn/ggfw/whl/bwgylb/",
         "https://www.sz.gov.cn/en_szgov/life/cultural/galleries/index.html",
-        "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Attractions/content/post_12404821.html"
+        "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Attractions/content/post_12404821.html",
+        "https://www.mocaup.com/"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": "展览、票务和开放时段以场馆当前公告为准。",
       "subcategory": "museum",
-      "hours_zh": "周二至周日10:00–18:00，周一闭馆；特展按当期公告。",
+      "hours_zh": "周二至周日10:00-18:00（17:30停止入场）；周一闭馆（节假日另行公告）",
       "hours_source": "https://www.szft.gov.cn/es/news/activity/content/post_12997515.html",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "“深圳市当代艺术与城市规划馆”官方微信小程序或现场登记",
+        "booking_url": "https://www.mocaup.com/"
       },
       "intro_short_zh": "把城市规划模型和当代艺术展安排在一站",
       "intro_short_en": "Pair urban planning with art in a sculptural civic building.",
@@ -1251,6 +1254,72 @@
       }
     },
     {
+      "id": "pl_sz_four_seasons_shenzhen",
+      "city": "shenzhen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "深圳四季酒店",
+      "name_en": "Four Seasons Hotel Shenzhen",
+      "aliases_zh": [
+        "福田四季酒店"
+      ],
+      "aliases_en": [
+        "Four Seasons Shenzhen"
+      ],
+      "address_zh": "深圳市福田区福华三路138号",
+      "address_en": "138 Fuhua Third Road, Futian District, Shenzhen",
+      "address_source": "official",
+      "district_zh": "福田区",
+      "nearest_metro": {
+        "station_zh": "会展中心站",
+        "station_en": "Convention & Exhibition Center",
+        "line": "Line 1 / Line 4",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.fourseasons.com/zh/shenzhen/"
+        ]
+      },
+      "official_url": "https://www.fourseasons.com/zh/shenzhen/",
+      "sources": [
+        "https://www.fourseasons.com/zh/shenzhen/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "福田CBD核心、紧邻会展与广深港高铁的奢华酒店",
+      "intro_short_en": "Futian CBD luxury opposite the Convention Center and minutes from Hong Kong HSR.",
+      "intro_long_zh": "地处福华三路138号，正对深圳会展中心，临近福田高铁站、平安金融中心与皇庭广场，提供顶级英文礼宾、米其林级粤菜卓粤轩与国际商务配套。",
+      "intro_long_en": "Directly across from Shenzhen Convention & Exhibition Center at 138 Fuhua 3rd Road, Four Seasons sits minutes from Futian High-Speed Rail Station's 14-minute link to Hong Kong.",
+      "star": null,
+      "price_band": ">2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "Four Seasons",
+        "evidence_zh": "四季酒店官网英文/中文直订与福田CBD国际接待",
+        "evidence": [
+          "https://www.fourseasons.com/zh/shenzhen/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_sz_futian",
       "city": "shenzhen",
       "category": "hub",
@@ -1759,19 +1828,19 @@
         "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/mpost_11131232.html",
         "https://wtl.sz.gov.cn/ggfw/whl/msgylb/index_2.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": "馆内不同展览或活动使用各自的开放时段和票务安排。",
       "subcategory": "museum",
-      "hours_zh": "中心每日10:00–22:00；展馆周一至周五10:00–19:00，周末10:00–21:00，闭馆前30分钟停止入场。",
+      "hours_zh": "公共区域每日10:00-22:00；展馆周一至周五10:00-19:00（18:30停入），周末及节假日10:00-21:00（20:30停入）",
       "hours_source": "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/mpost_11131232.html",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
+        "booking": "recommended",
+        "passport_required": true,
         "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "closed_weekdays": [],
+        "booking_channel_zh": "公共区免预约；特展于“设计互联”小程序或一楼服务台购票",
+        "booking_url": "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/mpost_11131232.html"
       },
       "intro_short_zh": "在蛇口的滨海艺术中心看展",
       "intro_short_en": "Pair a design exhibition with a waterside walk in Shekou.",
@@ -1922,6 +1991,72 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "馆方当期展讯和城市保护名录核对深南大道9013号美术馆，高德精确。时段复核：南山区转载馆方参观规则，确认末次入馆时间；20人及以上团体需预约"
+      }
+    },
+    {
+      "id": "pl_sz_hilton_shekou_nanhai",
+      "city": "shenzhen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "深圳蛇口希尔顿南海酒店",
+      "name_en": "Hilton Shenzhen Shekou Nanhai",
+      "aliases_zh": [
+        "蛇口希尔顿南海酒店"
+      ],
+      "aliases_en": [
+        "Hilton Shekou"
+      ],
+      "address_zh": "深圳市南山区望海路1177号",
+      "address_en": "1177 Wanghai Road, Nanshan District, Shenzhen",
+      "address_source": "official",
+      "district_zh": "南山区",
+      "nearest_metro": {
+        "station_zh": "海上世界站",
+        "station_en": "Sea World",
+        "line": "Line 2 / Line 12",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com.cn/zh-cn/hotel/shenzhen/hilton-shenzhen-shekou-SZXSSHI/index.html"
+        ]
+      },
+      "official_url": "https://www.hilton.com.cn/zh-cn/hotel/shenzhen/hilton-shenzhen-shekou-SZXSSHI/index.html",
+      "sources": [
+        "https://www.hilton.com.cn/zh-cn/hotel/shenzhen/hilton-shenzhen-shekou-SZXSSHI/index.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "毗邻蛇口邮轮母港与海上世界的滨海希尔顿酒店",
+      "intro_short_en": "Waterfront Hilton next to Sea World and the Shekou ferry port for Hong Kong Airport.",
+      "intro_long_zh": "坐落于蛇口深圳湾畔望海路1177号，步行可达海上世界文化艺术中心与国际化餐饮街区，距蛇口邮轮母港仅数分钟车程，极利港澳跨境海陆联程外宾。",
+      "intro_long_en": "Facing Shenzhen Bay beside Sea World Culture and Arts Center, Hilton Shekou Nanhai is minutes from Shekou Cruise Homeport ferries to Hong Kong Airport and Macau.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "Hilton",
+        "evidence_zh": "希尔顿官网直订与蛇口国际化社区成熟接待",
+        "evidence": [
+          "https://www.hilton.com.cn/zh-cn/hotel/shenzhen/hilton-shenzhen-shekou-SZXSSHI/index.html"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -2678,6 +2813,61 @@
       }
     },
     {
+      "id": "pl_sz_oct_loft_creative_park",
+      "city": "shenzhen",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "华侨城创意文化园（OCT-LOFT）",
+      "name_en": "OCT-LOFT Creative Culture Park",
+      "aliases_zh": [
+        "华侨城创意园",
+        "OCT-LOFT"
+      ],
+      "aliases_en": [
+        "OCT Loft Shenzhen"
+      ],
+      "address_zh": "深圳市南山区华侨城锦绣北街2号",
+      "address_en": "2 Jinxiu North Street, OCT, Nanshan District, Shenzhen",
+      "address_source": "official",
+      "district_zh": "南山区",
+      "nearest_metro": {
+        "station_zh": "侨城东站",
+        "station_en": "Qiaocheng East",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.octloft.cn/"
+        ]
+      },
+      "official_url": "https://www.octloft.cn/",
+      "sources": [
+        "https://www.octloft.cn/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "district",
+      "hours_zh": "园区全天免费开放；店铺与画廊多10:00-22:00（部分画廊周一休馆）",
+      "hours_source": null,
+      "intro_short_zh": "树荫工业风设计买手店、独立书店与周末文创市集",
+      "intro_short_en": "Leafy converted factory district with indie design shops, art spaces, and weekend markets.",
+      "intro_long_zh": "深圳最具文艺与设计气息的开放式街区，由旧厂房改建而成，云集独立书店、先锋画廊、精品咖啡与本土原创设计品牌，适合午后悠闲淘货。",
+      "intro_long_en": "Shenzhen's signature creative quarter transforms vintage factory buildings into independent bookstores, design boutiques, cafés, and weekend artisan markets under lush banyan trees.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_sz_one_avenue_sz",
       "city": "shenzhen",
       "category": "shopping",
@@ -2773,19 +2963,19 @@
         "https://w000007.tabccc.com/freeSky.html",
         "https://w000007.tabccc.com/"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "high",
       "notes": null,
       "subcategory": "landmark",
-      "hours_zh": "周一至周四10:00–20:00；周五至周日闭馆时间请向运营方核对。",
+      "hours_zh": "周日至周四10:00-20:00（19:15停止售票入场）；周五、周六10:00-21:00（20:15停止售票入场）",
       "hours_source": "https://w000007.tabccc.com/home.html",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 200,
+        "closed_weekdays": [],
+        "booking_channel_zh": "平安金融中心云际观光层官方渠道或授权平台",
+        "booking_url": "https://w000007.tabccc.com/home.html"
       },
       "intro_short_zh": "到平安金融中心观景层看深圳街网",
       "intro_short_en": "Look down on Shenzhen's street grid from Ping An Finance Centre.",
@@ -3624,23 +3814,24 @@
         "https://mobile.shenzhenmuseum.com/newsDetail?clazzName=CmsInformation&from=1&resId=8070ff15620a423ba14961a28684acdc&type=2",
         "https://wtl.sz.gov.cn/ggfw/whl/bwgylb/",
         "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_11450978.html",
-        "https://wtl.sz.gov.cn/ztzl_78228/zdly/ssbwg/gk_81824/content/post_12589991.html"
+        "https://wtl.sz.gov.cn/ztzl_78228/zdly/ssbwg/gk_81824/content/post_12589991.html",
+        "https://www.shenzhenmuseum.com/"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": "金田路馆位于市民中心A区。具体开放时段和个别展览安排以馆方当日公告为准。",
       "subcategory": "museum",
-      "hours_zh": "周二至周日10:00–18:00，17:30停止入馆；周一闭馆，节假日见公告。",
+      "hours_zh": "周二至周日10:00-18:00（17:30停止入场）；周一闭馆（法定节假日正常开放，节后首日通常顺延闭馆）",
       "hours_source": "https://mobile.shenzhenmuseum.com/newsDetail?clazzName=CmsInformation&from=1&resId=8070ff15620a423ba14961a28684acdc&type=2",
       "ticket": {
         "booking": "none",
-        "passport_required": null,
-        "price_cny": null,
+        "passport_required": true,
+        "price_cny": 0,
         "closed_weekdays": [
           1
         ],
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking_channel_zh": "免费免预约凭有效证件直接安检入馆（特展及活动见官网）",
+        "booking_url": "https://www.shenzhenmuseum.com/"
       },
       "intro_short_zh": "在深圳博物馆金田路馆看城市与民俗",
       "intro_short_en": "Explore Shenzhen's city history and folk culture at the Jintian Road museum.",
@@ -4197,6 +4388,65 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "城管和市府确认公共市民广场及福中三路，高德复查以广场名称命中。时段复核：政府公园指引核对广场全天开放；灯光秀指定区另有时段与预约"
+      }
+    },
+    {
+      "id": "pl_sz_splendid_china_folk_village",
+      "city": "shenzhen",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "锦绣中华民俗村",
+      "name_en": "Splendid China Folk Village",
+      "aliases_zh": [
+        "深圳锦绣中华"
+      ],
+      "aliases_en": [
+        "Splendid China"
+      ],
+      "address_zh": "深圳市南山区深南大道9003号",
+      "address_en": "9003 Shennan Avenue, Nanshan District, Shenzhen",
+      "address_source": "official",
+      "district_zh": "南山区",
+      "nearest_metro": {
+        "station_zh": "华侨城站",
+        "station_en": "OCT",
+        "line": "Line 1",
+        "exit": "Exit D"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.szjxzh.com.cn"
+        ]
+      },
+      "official_url": "https://www.szjxzh.com.cn",
+      "sources": [
+        "https://www.szjxzh.com.cn"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "常规10:00-21:00/22:00（具体夜场及演出排期以官网当日公告为准）",
+      "hours_source": "https://www.szjxzh.com.cn",
+      "intro_short_zh": "集中国微缩名胜与大型民族歌舞马战演艺的主题园区",
+      "intro_short_en": "Miniature China landmarks and ethnic villages paired with large-scale evening stage shows.",
+      "intro_long_zh": "紧邻地铁1号线华侨城站，将中国名胜微缩景观与多民族村寨融合，并上演大型马战与民族服饰舞剧，适合初次访华的国际家庭一站式感受多元文化。",
+      "intro_long_en": "Beside OCT Metro Station (Line 1), this cultural park pairs scaled models of China's landmarks and ethnic villages with dramatic horseback and evening stage performances.",
+      "booking": "recommended",
+      "booking_channel_zh": "锦绣中华官网、官方小程序或现场售票处",
+      "duration_minutes": 240,
+      "language_support": true,
+      "price_cny": 220,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {

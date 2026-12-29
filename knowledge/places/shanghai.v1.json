@@ -3,6 +3,122 @@
   "city": "shanghai",
   "places": [
     {
+      "id": "pl_sh_bfc_bund_finance_center",
+      "city": "shanghai",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "BFC外滩金融中心",
+      "name_en": "BFC Bund Finance Center",
+      "aliases_zh": [
+        "外滩金融中心",
+        "BFC外滩枫径"
+      ],
+      "aliases_en": [
+        "Bund Finance Center"
+      ],
+      "address_zh": "上海市黄浦区中山东二路600号",
+      "address_en": "600 East Zhongshan Road (2nd), Huangpu District, Shanghai",
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": {
+        "station_zh": "豫园站",
+        "station_en": "Yuyuan Garden",
+        "line": "Line 10 / Line 14",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+          "https://www.bfcsh.com/index.php?m=Mobile&c=Store&a=show&language=en&id=43&type="
+        ]
+      },
+      "official_url": "https://www.bfcsh.com/index.php?m=Mobile&c=Store&a=show&language=en&id=43&type=",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+        "https://www.bfcsh.com/index.php?m=Mobile&c=Store&a=show&language=en&id=43&type="
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": "10:00-22:00（退税柜台服务时间以现场公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "南外滩艺术综合体，设离境退税“即买即退”柜台",
+      "intro_short_en": "South Bund lifestyle hub beside Fosun Foundation with an instant tax-refund counter.",
+      "intro_long_zh": "地处外滩南端与豫园之间，毗邻复星艺术中心，汇集设计师零售、江景露台餐厅及周末市集，且在2号楼5层提供离境退税“即买即退”集中办理。",
+      "intro_long_en": "Bridging the southern Bund and Yu Garden next to the Fosun Foundation, BFC blends lifestyle retail, rooftop skyline views, and a dedicated instant tax-refund counter in Building 2 (5F).",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sh_blue_note_shanghai",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "Blue Note Shanghai 爵士俱乐部",
+      "name_en": "Blue Note Shanghai",
+      "aliases_zh": [
+        "蓝调爵士俱乐部上海"
+      ],
+      "aliases_en": [
+        "Blue Note China Shanghai"
+      ],
+      "address_zh": "上海市虹口区四川北路867号中信广场3-5层",
+      "address_en": "3F-5F, CITIC Plaza, 867 North Sichuan Road, Hongkou District, Shanghai",
+      "address_source": "official",
+      "district_zh": "虹口区",
+      "nearest_metro": {
+        "station_zh": "四川北路站",
+        "station_en": "North Sichuan Road",
+        "line": "Line 10",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "http://www.bluenotechina.com/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "http://www.bluenotechina.com/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "周二至周日约18:00-23:30（周一休演，具体依当晚演出排期）",
+      "hours_source": null,
+      "intro_short_zh": "国际知名爵士厂牌在沪旗舰现场音乐与餐酒俱乐部",
+      "intro_short_en": "Shanghai outpost of the famed jazz club hosting nightly international and local sets.",
+      "intro_long_zh": "源于纽约的知名爵士音乐现场厂牌上海分部，具备专业声场、餐酒服务及中外爵士乐手驻演，适合喜爱高品质夜间演艺的国际旅客。",
+      "intro_long_en": "An official outpost of the storied New York jazz brand, Blue Note Shanghai pairs concert-grade acoustics and dinner service with touring international and Chinese jazz artists.",
+      "booking": "recommended",
+      "booking_channel_zh": "Blue Note China 官网及官方微信购票",
+      "duration_minutes": 120,
+      "language_support": true,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_sh_boli_bowuguan",
       "city": "shanghai",
       "category": "attraction",
@@ -159,21 +275,24 @@
       },
       "official_url": null,
       "sources": [
-        "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+        "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html",
+        "https://www.supec.org.cn/"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "周四至周二09:00-17:00（16:00停止入馆）；每周三闭馆（国定节假日除外）",
+      "hours_source": "https://www.supec.org.cn/",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          3
+        ],
+        "booking_channel_zh": "上海城市规划展示馆官方微信公众号",
+        "booking_url": "https://www.supec.org.cn/"
       },
       "intro_short_zh": "用城市模型对照走过的上海街区",
       "intro_short_en": "Find familiar neighborhoods at Shanghai's planning exhibition hall.",
@@ -282,21 +401,24 @@
       },
       "official_url": null,
       "sources": [
-        "https://whlyj.sh.gov.cn/msg/20250928/db0cbc0a1edf478f99c4900522a56e3b.html"
+        "https://whlyj.sh.gov.cn/msg/20250928/db0cbc0a1edf478f99c4900522a56e3b.html",
+        "https://www.powerstationofart.com/visit-and-tickets"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "周二至周日11:00-19:00（18:00停止入场）；每周一闭馆（国定节假日正常开放）",
+      "hours_source": "https://www.powerstationofart.com/visit-and-tickets",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "上海当代艺术博物馆官网/官方微信服务号及一楼服务台",
+        "booking_url": "https://www.powerstationofart.com/visit-and-tickets"
       },
       "intro_short_zh": "在改造的电厂空间看当代艺术",
       "intro_short_en": "See contemporary art in a former power station.",
@@ -427,21 +549,22 @@
       },
       "official_url": null,
       "sources": [
-        "https://whlyj.sh.gov.cn/5ajjq/20191008/0022-29706.html"
+        "https://whlyj.sh.gov.cn/5ajjq/20191008/0022-29706.html",
+        "https://english.shanghai.gov.cn/en-ShanghaiMust-Visit/20261211/a0abe30a9c7c497ba12a7323ea8836f1.html"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": null,
       "subcategory": "landmark",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "常规09:00-21:00（20:00停止检票，节假日及恶劣天气以官方公告为准）",
+      "hours_source": "https://english.shanghai.gov.cn/en-ShanghaiMust-Visit/20261211/a0abe30a9c7c497ba12a7323ea8836f1.html",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 199,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“东方明珠”官方微信公众号/小程序或授权平台",
+        "booking_url": "https://english.shanghai.gov.cn/en-ShanghaiMust-Visit/20261211/a0abe30a9c7c497ba12a7323ea8836f1.html"
       },
       "intro_short_zh": "从东方明珠的球形观景层看上海",
       "intro_short_en": "See Shanghai from the Oriental Pearl Tower's round decks.",
@@ -1283,6 +1406,73 @@
       }
     },
     {
+      "id": "pl_sh_fairmont_peace_hotel",
+      "city": "shanghai",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "上海和平饭店",
+      "name_en": "Fairmont Peace Hotel",
+      "aliases_zh": [
+        "和平饭店",
+        "费尔蒙和平饭店"
+      ],
+      "aliases_en": [
+        "Peace Hotel Shanghai"
+      ],
+      "address_zh": "上海市黄浦区南京东路20号",
+      "address_en": "20 Nanjing Road East, Huangpu District, Shanghai",
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": {
+        "station_zh": "南京东路站",
+        "station_en": "East Nanjing Road",
+        "line": "Line 2 / Line 10",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.fairmont.com/en/hotels/shanghai/fairmont-peace-hotel.html"
+        ]
+      },
+      "official_url": "https://www.fairmont.com/en/hotels/shanghai/fairmont-peace-hotel.html",
+      "sources": [
+        "https://www.fairmont.com/en/hotels/shanghai/fairmont-peace-hotel.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "外滩与南京东路交汇处的装饰艺术传奇地标酒店",
+      "intro_short_en": "Iconic Art Deco landmark hotel on the Bund managed by Fairmont (Accor).",
+      "intro_long_zh": "坐落于外滩与南京东路转角的百年传奇饭店，隶属雅高费尔蒙品牌，集历史建筑博物馆、九国套房与著名老年爵士酒吧于一体，国际接待体验成熟。",
+      "intro_long_en": "Standing at the corner of the Bund and Nanjing Road East, this Art Deco icon operated by Fairmont combines Shanghai heritage, English concierge service, and the famed Jazz Bar.",
+      "star": null,
+      "price_band": ">2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "Fairmont (Accor)",
+        "evidence_zh": "雅高费尔蒙官网英文直订与外滩旗舰国际接待",
+        "evidence": [
+          "https://www.fairmont.com/en/hotels/shanghai/fairmont-peace-hotel.html"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_sh_fengjing",
       "city": "shanghai",
       "category": "attraction",
@@ -1344,6 +1534,67 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-07",
         "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_fuhehui_yuyuan",
+      "city": "shanghai",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "福和慧",
+      "name_en": "Fu He Hui",
+      "aliases_zh": [
+        "福和慧素食"
+      ],
+      "aliases_en": [
+        "Fu He Hui Vegetarian"
+      ],
+      "address_zh": "上海市长宁区愚园路1037号",
+      "address_en": "1037 Yuyuan Road, Changning District, Shanghai",
+      "address_source": "official",
+      "district_zh": "长宁区",
+      "nearest_metro": {
+        "station_zh": "江苏路站",
+        "station_en": "Jiangsu Road",
+        "line": "Line 2 / Line 11",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://guide.michelin.com/jp/en/shanghai-municipality/shanghai/restaurant/fu-he-hui"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.meet-in-shanghai.net/cn/food/blessing-and-wisdom-314990/",
+        "https://guide.michelin.com/jp/en/shanghai-municipality/shanghai/restaurant/fu-he-hui"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "vegetarian",
+      "hours_zh": "11:30-14:00，17:30-22:00（仅限预约套餐，以门店确认为准）",
+      "hours_source": null,
+      "intro_short_zh": "愚园路米其林二星高端中式禅意素食餐厅",
+      "intro_short_en": "Two-Michelin-Star vegetarian fine dining in a serene Yuyuan Road villa.",
+      "intro_long_zh": "隐于愚园路老洋房内的米其林二星素食餐厅，以时令菌菇与本土植物食材打造多道式禅意素食套餐，服务细腻，适合高端素食体验。",
+      "intro_long_en": "Set inside a tranquil Yuyuan Road villa, Two-Michelin-Star Fu He Hui crafts seasonal multi-course plant-based tasting menus with attentive service ideal for vegetarian travelers.",
+      "cuisine_zh": "高端创意素食",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": null,
+      "vegetarian_friendly": true,
+      "reservation_needed": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -1560,21 +1811,22 @@
       },
       "official_url": null,
       "sources": [
-        "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+        "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html",
+        "https://www.sh-aquarium.com/FrequentlyAskedQuestions/index.aspx?lcid=11"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": null,
       "subcategory": "experience",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "常规每日09:00-18:00（17:30停售停入）；7-8月暑期及十一/春节延长至09:00-21:00（20:30停入）",
+      "hours_source": "https://www.sh-aquarium.com/FrequentlyAskedQuestions/index.aspx?lcid=11",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 160,
+        "closed_weekdays": [],
+        "booking_channel_zh": "上海海洋水族馆官网/官方微信及现场售票处",
+        "booking_url": "https://www.sh-aquarium.com/FrequentlyAskedQuestions/index.aspx?lcid=11"
       },
       "intro_short_zh": "在陆家嘴看水下隧道和鱼群",
       "intro_short_en": "Walk beneath fish at the Shanghai Ocean Aquarium.",
@@ -1664,6 +1916,72 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-07",
         "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_hilton_hongqiao_airport",
+      "city": "shanghai",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "上海虹桥国际机场希尔顿酒店",
+      "name_en": "Hilton Shanghai Hongqiao International Airport",
+      "aliases_zh": [
+        "虹桥机场希尔顿"
+      ],
+      "aliases_en": [
+        "Hilton Hongqiao Airport"
+      ],
+      "address_zh": "上海市长宁区迎宾一路云沙路188号",
+      "address_en": "188 Yunsha Road, Changning District, Shanghai",
+      "address_source": "official",
+      "district_zh": "长宁区",
+      "nearest_metro": {
+        "station_zh": "虹桥1号航站楼站",
+        "station_en": "Hongqiao Airport Terminal 1",
+        "line": "Line 10",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/ja/hotels/shaaphi-hilton-shanghai-hongqiao-international-airport/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/ja/hotels/shaaphi-hilton-shanghai-hongqiao-international-airport/",
+      "sources": [
+        "https://www.hilton.com/ja/hotels/shaaphi-hilton-shanghai-hongqiao-international-airport/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "毗邻虹桥机场T1与地铁10号线的希尔顿枢纽酒店",
+      "intro_short_en": "Hilton airport hotel right at Hongqiao Terminal 1, ideal for early flights or HSR links.",
+      "intro_long_zh": "紧邻上海虹桥国际机场1号航站楼，兼具航空观景房与地铁10号线直连优势，方便赶早班机或衔接虹桥站长三角高铁的国际旅客。",
+      "intro_long_en": "Directly connected to Shanghai Hongqiao Airport Terminal 1 and Metro Line 10, this Hilton is tailor-made for late arrivals, early departures, and Yangtze Delta high-speed rail connections.",
+      "star": null,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "Hilton",
+        "evidence_zh": "希尔顿官网直订与虹桥国际机场枢纽接待",
+        "evidence": [
+          "https://www.hilton.com/ja/hotels/shaaphi-hilton-shanghai-hongqiao-international-airport/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -1792,6 +2110,186 @@
       }
     },
     {
+      "id": "pl_sh_iapm_mall",
+      "city": "shanghai",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "环贸iapm商场",
+      "name_en": "iapm Mall (Shanghai ICC)",
+      "aliases_zh": [
+        "环贸iapm",
+        "上海环贸广场"
+      ],
+      "aliases_en": [
+        "Shanghai ICC iapm"
+      ],
+      "address_zh": "上海市徐汇区淮海中路999号",
+      "address_en": "999 Middle Huaihai Road, Xuhui District, Shanghai",
+      "address_source": "official",
+      "district_zh": "徐汇区",
+      "nearest_metro": {
+        "station_zh": "陕西南路站",
+        "station_en": "South Shaanxi Road",
+        "line": "Line 1 / Line 10 / Line 12",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": "10:00-23:00（部分餐饮营业更晚，以商场公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "淮海中路三线地铁直达的夜间高端购物与退税商场",
+      "intro_short_en": "Late-night luxury and dining mall on Middle Huaihai Road with departure tax-refund shops.",
+      "intro_long_zh": "坐落于淮海中路999号、直连地铁1/10/12号线陕西南路站，主打延长至深夜的购物餐饮体验，并支持多家国际品牌门店离境退税。",
+      "intro_long_en": "Directly above South Shaanxi Road Station (Lines 1/10/12), iapm Mall pairs late-night shopping and international dining with participating departure tax-refund stores.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sh_jw_marriott_tomorrow_sq",
+      "city": "shanghai",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "上海明天广场JW万豪酒店",
+      "name_en": "JW Marriott Hotel Shanghai at Tomorrow Square",
+      "aliases_zh": [
+        "明天广场JW万豪"
+      ],
+      "aliases_en": [
+        "JW Marriott Tomorrow Square"
+      ],
+      "address_zh": "上海市黄浦区南京西路399号",
+      "address_en": "399 Nanjing West Road, Huangpu District, Shanghai",
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": {
+        "station_zh": "人民广场站",
+        "station_en": "People's Square",
+        "line": "Line 1 / Line 2 / Line 8",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/ja/hotels/shajw-jw-marriott-hotel-shanghai-at-tomorrow-square/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/ja/hotels/shajw-jw-marriott-hotel-shanghai-at-tomorrow-square/overview/",
+      "sources": [
+        "https://www.marriott.com/ja/hotels/shajw-jw-marriott-hotel-shanghai-at-tomorrow-square/overview/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "人民广场高空视野优越的万豪高端商旅酒店",
+      "intro_short_en": "High-rise Marriott hotel overlooking People's Square with top-tier Metro connectivity.",
+      "intro_long_zh": "地处南京西路399号明天广场高层，步行即可前往人民广场地铁三线换乘枢纽、上海博物馆与上海城市规划展示馆，是首次访沪外宾的便利落脚点。",
+      "intro_long_en": "Rising above People's Square at 399 Nanjing West Road, JW Marriott offers panoramic city views and walkable access to Shanghai Museum, Grand Theatre, and three Metro lines.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "JW Marriott (Marriott)",
+        "evidence_zh": "万豪官网直订与人民广场国际接待",
+        "evidence": [
+          "https://www.marriott.com/ja/hotels/shajw-jw-marriott-hotel-shanghai-at-tomorrow-square/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sh_jz_club_hengshan",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "JZ Club 爵士俱乐部（衡山路8号）",
+      "name_en": "JZ Club Shanghai",
+      "aliases_zh": [
+        "JZ爵士俱乐部"
+      ],
+      "aliases_en": [
+        "JZ Club"
+      ],
+      "address_zh": "上海市徐汇区衡山路8号水塔广场",
+      "address_en": "Water Tower Plaza, 8 Hengshan Road, Xuhui District, Shanghai",
+      "address_source": "official",
+      "district_zh": "徐汇区",
+      "nearest_metro": {
+        "station_zh": "衡山路站",
+        "station_en": "Hengshan Road",
+        "line": "Line 1",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.jzclub.cn/en/booking"
+        ]
+      },
+      "official_url": "https://www.jzclub.cn/en/booking",
+      "sources": [
+        "https://www.jzclub.cn/en/booking"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "周一至周四晚间至凌晨，周五至周日午后/傍晚起至凌晨（以官网排期为准）",
+      "hours_source": null,
+      "intro_short_zh": "衡山路8号水塔广场内的上海本土先锋爵士现场",
+      "intro_short_en": "Long-running Shanghai jazz staple at 8 Hengshan Road with English online table booking.",
+      "intro_long_zh": "上海极具影响力的本土爵士现场品牌，现址位于徐汇衡山路8号水塔广场，提供英文官网订座，是体验衡复风貌区夜生活的标志性去处。",
+      "intro_long_en": "One of Shanghai's longest-running live jazz venues, now housed at 8 Hengshan Road's Water Tower Plaza with English online booking and nightly live bands.",
+      "booking": "recommended",
+      "booking_channel_zh": "JZ Club 英文官网 jzclub.cn/en/booking",
+      "duration_minutes": 120,
+      "language_support": true,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_sh_lanxin_jinxian",
       "city": "shanghai",
       "category": "food",
@@ -1880,21 +2378,23 @@
       "official_url": "https://www.legolandshanghai.cn/",
       "sources": [
         "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250707/2d867b704a814c1f8f162a5599eeb7c0.html",
-        "https://www.legolandshanghai.cn/"
+        "https://www.legolandshanghai.cn/",
+        "https://www.legolandshanghai.cn",
+        "https://whlyj.sh.gov.cn/cysc/20250407/6f8ab9b13e2e4a8ca2b6956618080ebf.html"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-28",
       "confidence": "high",
       "notes": null,
       "subcategory": "experience",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "常规约10:00-18:00/19:00（依平周末、节假日及检修日动态调整，以官网日历为准）",
+      "hours_source": "https://www.legolandshanghai.cn",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 319,
+        "closed_weekdays": [],
+        "booking_channel_zh": "上海乐高乐园官网 legolandshanghai.cn / 官方App / 微信小程序",
+        "booking_url": "https://www.legolandshanghai.cn"
       },
       "intro_short_zh": "在上海乐高乐园看积木场景与亲子项目",
       "intro_short_en": "See brick-built scenes and rides at LEGOLAND Shanghai.",
@@ -1942,20 +2442,23 @@
       },
       "official_url": null,
       "sources": [
-        "https://whlyj.sh.gov.cn/msg/20250928/db0cbc0a1edf478f99c4900522a56e3b.html"
+        "https://whlyj.sh.gov.cn/msg/20250928/db0cbc0a1edf478f99c4900522a56e3b.html",
+        "http://www.thelongmuseum.org/page-357.html"
       ],
-      "checked_on": "2026-11-28",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": null,
+      "hours_zh": "周二至周日10:00-18:00（17:00停止入场）；每周一闭馆（法定节假日除外）",
       "hours_source": null,
       "ticket": {
-        "booking": null,
-        "passport_required": null,
+        "booking": "recommended",
+        "passport_required": true,
         "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "龙美术馆官网/官方小程序及现场前台",
         "booking_url": null
       },
       "intro_short_zh": "滨江混凝土馆舍承载轮换艺术展",
@@ -1982,6 +2485,66 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-07",
         "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_lost_heaven_bund",
+      "city": "shanghai",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "花马天堂云南餐厅（外滩店）",
+      "name_en": "Lost Heaven on the Bund",
+      "aliases_zh": [
+        "花马天堂"
+      ],
+      "aliases_en": [
+        "Lost Heaven Bund"
+      ],
+      "address_zh": "上海市黄浦区延安东路17号",
+      "address_en": "17 Yan'an East Road, Huangpu District, Shanghai",
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": {
+        "station_zh": "豫园站",
+        "station_en": "Yuyuan Garden",
+        "line": "Line 10 / Line 14",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "http://www.lostheaven.com.cn/?restaurant/lost-heaven.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "http://www.lostheaven.com.cn/?restaurant/lost-heaven.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "regional_chinese",
+      "hours_zh": "11:30-14:00，17:30-22:30（以餐厅官网或预约确认为准）",
+      "hours_source": null,
+      "intro_short_zh": "外滩旁深受外宾喜爱的云南民族风味餐厅",
+      "intro_short_en": "Atmospheric Bund-side Yunnan dining favorite with English menus and vegetarian dishes.",
+      "intro_long_zh": "毗邻外滩的知名云南主题餐厅，环境充满丝路与西南民族美学，提供英文菜单与多款蔬菜菌菇料理，长期稳居 r/chinatravel 赴沪餐饮推荐前列。",
+      "intro_long_en": "Steps from the Bund, Lost Heaven pairs dramatic Silk Road ambiance with Yunnan dishes, English menus, and strong vegetarian choices—a perennial favorite on r/chinatravel.",
+      "cuisine_zh": "云南菜",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -2048,6 +2611,64 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-07",
         "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_lvbolang_yuyuan",
+      "city": "shanghai",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "绿波廊（豫园店）",
+      "name_en": "Lu Bo Lang (Yu Garden)",
+      "aliases_zh": [
+        "绿波廊酒楼"
+      ],
+      "aliases_en": [
+        "Green Wave Corridor"
+      ],
+      "address_zh": "上海市黄浦区豫园路115号",
+      "address_en": "115 Yuyuan Road, Huangpu District, Shanghai",
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": {
+        "station_zh": "豫园站",
+        "station_en": "Yuyuan Garden",
+        "line": "Line 10 / Line 14",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.meet-in-shanghai.net/cn/food/green-wave-corridor-yuyuan-garden-road-589622/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "11:00-14:00，17:00-20:30（周末及节假日以门店为准）",
+      "hours_source": null,
+      "intro_short_zh": "九曲桥畔以精致海派点心闻名的老字号酒楼",
+      "intro_short_en": "Iconic Yu Garden banquet hall famed for delicate Shanghainese pastries and local dishes.",
+      "intro_long_zh": "位于豫园九曲桥畔的知名本帮酒楼，曾接待多国政要外宾，招牌眉毛酥、桂花拉糕与蟹粉点心尤为出名，兼具观景与宴请氛围。",
+      "intro_long_en": "Overlooking Yu Garden's Nine-Turn Bridge, Lu Bo Lang has hosted numerous foreign dignitaries and is renowned for refined Shanghainese pastries and traditional banquet cuisine.",
+      "cuisine_zh": "本帮菜/海派点心",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": false,
+      "vegetarian_friendly": null,
+      "reservation_needed": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -2120,6 +2741,178 @@
       }
     },
     {
+      "id": "pl_sh_nanjing_road_pedestrian",
+      "city": "shanghai",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "南京路步行街",
+      "name_en": "Nanjing Road Pedestrian Street",
+      "aliases_zh": [
+        "南京东路步行街",
+        "中华商业第一街"
+      ],
+      "aliases_en": [
+        "Nanjing Road Pedestrian Walkway",
+        "East Nanjing Road"
+      ],
+      "address_zh": "上海市黄浦区南京东路299号（西起西藏中路东至外滩）",
+      "address_en": "East Nanjing Road (from Middle Xizang Road to The Bund), Huangpu District, Shanghai",
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": {
+        "station_zh": "南京东路站",
+        "station_en": "East Nanjing Road",
+        "line": "Line 2 / Line 10",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.meet-in-shanghai.net/en/shopping/nanjing-road-pedestrian-walkway-550366/"
+        ]
+      },
+      "official_url": "https://www.meet-in-shanghai.net/en/shopping/nanjing-road-pedestrian-walkway-550366/",
+      "sources": [
+        "https://www.meet-in-shanghai.net/en/shopping/nanjing-road-pedestrian-walkway-550366/",
+        "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20250627/5e65a5dff7934a09be48100473fb7e4d.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": "街区全天开放；多数百货及商户10:00-22:00",
+      "hours_source": null,
+      "intro_short_zh": "串联人民广场与外滩的百年霓虹商业步行街",
+      "intro_short_en": "Shanghai's famous neon shopping promenade linking People's Square directly to the Bund.",
+      "intro_long_zh": "西起人民广场、东延至外滩的经典步行商业大道，汇集百年四大百货、中华老字号伴手礼店与离境退税商店，夜晚霓虹繁华。",
+      "intro_long_en": "Stretching from People's Square to the Bund, Nanjing Road Pedestrian Street combines historic department stores, heritage snack shops, tax-refund counters, and iconic evening neon.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sh_peace_hotel_jazz_bar",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "和平饭店老年爵士酒吧",
+      "name_en": "The Jazz Bar at Fairmont Peace Hotel",
+      "aliases_zh": [
+        "和平饭店爵士吧"
+      ],
+      "aliases_en": [
+        "Peace Hotel Old Jazz Band"
+      ],
+      "address_zh": "上海市黄浦区南京东路20号上海和平饭店一层",
+      "address_en": "Ground Floor, Fairmont Peace Hotel, 20 Nanjing Road East, Huangpu District, Shanghai",
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": {
+        "station_zh": "南京东路站",
+        "station_en": "East Nanjing Road",
+        "line": "Line 2 / Line 10",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.fairmont.com/en/hotels/shanghai/fairmont-peace-hotel/dining.html"
+        ]
+      },
+      "official_url": "https://www.fairmont.com/en/hotels/shanghai/fairmont-peace-hotel/dining.html",
+      "sources": [
+        "https://www.fairmont.com/en/hotels/shanghai/fairmont-peace-hotel/dining.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "晚间演出及营业时段以和平饭店官网当日排期为准",
+      "hours_source": null,
+      "intro_short_zh": "和平饭店内的老牌外滩传奇爵士酒吧",
+      "intro_short_en": "Legendary Bund jazz institution inside Fairmont Peace Hotel featuring classic live sets.",
+      "intro_long_zh": "位于和平饭店一层的历史爵士酒吧，以延续数十年的海派老年爵士乐队现场演奏闻名海内外，适合在漫步外滩夜景后体验老上海夜生活。",
+      "intro_long_en": "Inside Fairmont Peace Hotel on the Bund, The Jazz Bar is celebrated worldwide for its veteran jazz ensemble performing 1930s standards in an atmospheric heritage lounge.",
+      "booking": "recommended",
+      "booking_channel_zh": "和平饭店官网或礼宾电话预订",
+      "duration_minutes": 120,
+      "language_support": true,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sh_plaza_66",
+      "city": "shanghai",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "上海恒隆广场",
+      "name_en": "Plaza 66 Shanghai",
+      "aliases_zh": [
+        "恒隆广场",
+        "南京西路恒隆"
+      ],
+      "aliases_en": [
+        "Plaza 66"
+      ],
+      "address_zh": "上海市静安区南京西路1266号",
+      "address_en": "1266 West Nanjing Road, Jing'an District, Shanghai",
+      "address_source": "official",
+      "district_zh": "静安区",
+      "nearest_metro": {
+        "station_zh": "南京西路站",
+        "station_en": "West Nanjing Road",
+        "line": "Line 2 / Line 12 / Line 13",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hanglung.com/en-us/properties/mainland-properties/shanghai/plaza-66"
+        ]
+      },
+      "official_url": "https://www.hanglung.com/en-us/properties/mainland-properties/shanghai/plaza-66",
+      "sources": [
+        "https://www.hanglung.com/en-us/properties/mainland-properties/shanghai/plaza-66",
+        "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20250627/5e65a5dff7934a09be48100473fb7e4d.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": "10:00-22:00（以商场公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "南京西路旗舰高端奢侈品购物与离境退税地标",
+      "intro_short_en": "Flagship West Nanjing Road luxury mall offering departure and instant tax refunds.",
+      "intro_long_zh": "恒隆地产旗下南京西路核心高端商场，云集一线国际奢侈品牌旗舰店，配备英文礼宾服务与完善的离境退税支持。",
+      "intro_long_en": "Managed by Hang Lung on West Nanjing Road, Plaza 66 anchors Shanghai's luxury retail corridor with international flagship boutiques, English concierge support, and tax-refund services.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_sh_pudong_meishuguan",
       "city": "shanghai",
       "category": "attraction",
@@ -2145,21 +2938,22 @@
       },
       "official_url": null,
       "sources": [
-        "https://whlyj.sh.gov.cn/msg/20250928/db0cbc0a1edf478f99c4900522a56e3b.html"
+        "https://whlyj.sh.gov.cn/msg/20250928/db0cbc0a1edf478f99c4900522a56e3b.html",
+        "https://www.museumofartpd.org.cn/ticketing"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "每日10:00-21:00（20:00停止入场；个别布展或周一调整以官网公告为准）",
+      "hours_source": "https://www.museumofartpd.org.cn/ticketing",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 100,
+        "closed_weekdays": [],
+        "booking_channel_zh": "浦东美术馆官网/官方小程序及现场售票处",
+        "booking_url": "https://www.museumofartpd.org.cn/ticketing"
       },
       "intro_short_zh": "在黄浦江边把展览和城市视野串起来",
       "intro_short_en": "Pair an exhibition with river views at Museum of Art Pudong.",
@@ -2469,6 +3263,138 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-07",
         "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_renaissance_yu_garden",
+      "city": "shanghai",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "上海豫园万丽酒店",
+      "name_en": "Renaissance Shanghai Yu Garden Hotel",
+      "aliases_zh": [
+        "豫园万丽酒店"
+      ],
+      "aliases_en": [
+        "Renaissance Yu Garden"
+      ],
+      "address_zh": "上海市黄浦区河南南路159号",
+      "address_en": "159 South Henan Road, Huangpu District, Shanghai",
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": {
+        "station_zh": "豫园站",
+        "station_en": "Yuyuan Garden",
+        "line": "Line 10 / Line 14",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/shasy-renaissance-shanghai-yu-garden-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/shasy-renaissance-shanghai-yu-garden-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/shasy-renaissance-shanghai-yu-garden-hotel/overview/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "紧邻豫园地铁站、兼顾老城与外滩步行的万丽酒店",
+      "intro_short_en": "Upscale Marriott hotel steps from Yu Garden Metro with walkable access to the Bund.",
+      "intro_long_zh": "位于河南南路159号，毗邻豫园地铁站与老城厢景点，步行可达豫园及外滩南段，配备泳池、多间餐厅及成熟国际礼宾团队。",
+      "intro_long_en": "Steps from Yuyuan Garden Metro Station at 159 South Henan Road, Renaissance Yu Garden puts travelers within easy walking distance of Yu Garden and the southern Bund.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "Renaissance (Marriott)",
+        "evidence_zh": "万豪万丽官网英文预订与老城厢国际接待",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/shasy-renaissance-shanghai-yu-garden-hotel/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sh_ritz_carlton_pudong",
+      "city": "shanghai",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "上海浦东丽思卡尔顿酒店",
+      "name_en": "The Ritz-Carlton Shanghai, Pudong",
+      "aliases_zh": [
+        "浦东丽思卡尔顿"
+      ],
+      "aliases_en": [
+        "Ritz-Carlton Pudong"
+      ],
+      "address_zh": "上海市浦东新区陆家嘴世纪大道8号上海国金中心",
+      "address_en": "Shanghai ifc, 8 Century Avenue, Lujiazui, Pudong, Shanghai",
+      "address_source": "official",
+      "district_zh": "浦东新区",
+      "nearest_metro": {
+        "station_zh": "陆家嘴站",
+        "station_en": "Lujiazui",
+        "line": "Line 2 / Line 14",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ritzcarlton.com/en/hotels/shasz-the-ritz-carlton-shanghai-pudong/overview/"
+        ]
+      },
+      "official_url": "https://www.ritzcarlton.com/en/hotels/shasz-the-ritz-carlton-shanghai-pudong/overview/",
+      "sources": [
+        "https://www.ritzcarlton.com/en/hotels/shasz-the-ritz-carlton-shanghai-pudong/overview/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "陆家嘴国金中心高空奢华酒店，尽览东方明珠与外滩",
+      "intro_short_en": "High-rise Lujiazui luxury above Shanghai ifc with Oriental Pearl views and Flair rooftop.",
+      "intro_long_zh": "雄踞陆家嘴国金中心高楼层，拥有直面东方明珠与外滩全景的客房及58层 Flair 露台餐吧，楼下直通地铁与高端购物中心，适合商务与度假外宾。",
+      "intro_long_en": "Occupying the upper floors of Shanghai ifc in Lujiazui, The Ritz-Carlton pairs Art Deco rooms and the 58th-floor Flair rooftop bar with direct Metro Line 2 access.",
+      "star": null,
+      "price_band": ">2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "The Ritz-Carlton (Marriott)",
+        "evidence_zh": "万豪丽思卡尔顿官网英文直订与国际商务接待",
+        "evidence": [
+          "https://www.ritzcarlton.com/en/hotels/shasz-the-ritz-carlton-shanghai-pudong/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -3452,6 +4378,131 @@
       }
     },
     {
+      "id": "pl_sh_shanghai_disneyland",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海迪士尼乐园",
+      "name_en": "Shanghai Disneyland",
+      "aliases_zh": [
+        "上海迪士尼度假区",
+        "迪士尼乐园"
+      ],
+      "aliases_en": [
+        "Shanghai Disney Resort"
+      ],
+      "address_zh": "上海市浦东新区川沙新镇黄赵路310号",
+      "address_en": "310 Huangzhao Road, Chuansha New Town, Pudong, Shanghai",
+      "address_source": "official",
+      "district_zh": "浦东新区",
+      "nearest_metro": {
+        "station_zh": "迪士尼站",
+        "station_en": "Disney Resort",
+        "line": "Line 11",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.shanghaidisneyresort.com/"
+        ]
+      },
+      "official_url": "https://www.shanghaidisneyresort.com/",
+      "sources": [
+        "https://www.shanghaidisneyresort.com/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "experience",
+      "hours_zh": "依日期动态调整（通常约08:30-21:30，务必以官方App当日排期为准）",
+      "hours_source": "https://www.shanghaidisneyresort.com/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "上海迪士尼度假区官网/官方App/官方微信小程序",
+        "booking_url": "https://www.shanghaidisneyresort.com/"
+      },
+      "intro_short_zh": "地铁11号线直达的中国内地旗舰迪士尼主题乐园",
+      "intro_short_en": "Mainland China's flagship Disney theme park with Zootopia and TRON, via Metro Line 11.",
+      "intro_long_zh": "拥有全球首个疯狂动物城园区与创极速光轮等热门项目，支持官方英文App购票、查看排队及护照实名入园，建议避开周末及中国法定节假日。",
+      "intro_long_en": "Home to the world's first Zootopia land and TRON Lightcycle Power Run, Shanghai Disneyland offers full English app support and passport-linked ticketing on Metro Line 11.",
+      "visit_minutes": 480,
+      "best_time_zh": "避开周末与法定节假日，开园前30分钟抵达",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sh_shanghai_grand_theatre",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "上海大剧院",
+      "name_en": "Shanghai Grand Theatre",
+      "aliases_zh": [
+        "大剧院"
+      ],
+      "aliases_en": [
+        "SGT"
+      ],
+      "address_zh": "上海市黄浦区人民大道300号",
+      "address_en": "300 People's Avenue, Huangpu District, Shanghai",
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": {
+        "station_zh": "人民广场站",
+        "station_en": "People's Square",
+        "line": "Line 1 / Line 2 / Line 8",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://cmp.whlyj.sh.gov.cn/CMPEN/site_view.ac?id=c097bd13cbe248c6abab10d4338ec904&type=must"
+        ]
+      },
+      "official_url": "https://www.shgtheatre.com",
+      "sources": [
+        "https://www.shgtheatre.com",
+        "https://cmp.whlyj.sh.gov.cn/CMPEN/site_view.ac?id=c097bd13cbe248c6abab10d4338ec904&type=must"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "依演出及票务中心当日排期开放（详见官网）",
+      "hours_source": null,
+      "intro_short_zh": "人民广场上演世界级歌剧、芭蕾与音乐剧的艺术殿堂",
+      "intro_short_en": "Landmark People's Square performing arts venue staging opera, ballet, and symphony.",
+      "intro_long_zh": "坐落于人民大道300号，建筑本身是上海现代地标之一，常年引进国际一流交响乐、芭蕾、歌剧与中文原创音乐剧，可通过官网查询排期购票。",
+      "intro_long_en": "Standing on People's Square at 300 People's Avenue, Shanghai Grand Theatre hosts international opera, ballet, symphony concerts, and major musical productions year-round.",
+      "booking": "required",
+      "booking_channel_zh": "上海大剧院官网 shgtheatre.com 或现场票务中心",
+      "duration_minutes": 150,
+      "language_support": true,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_sh_shanghai_guanfu",
       "city": "shanghai",
       "category": "attraction",
@@ -3667,21 +4718,24 @@
       },
       "official_url": null,
       "sources": [
-        "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html"
+        "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html",
+        "https://www.meet-in-shanghai.net/cn/revolutionary-memorial-site/shanghai-history-museum-shanghai-museum-of-revolutionary-history-176145/"
       ],
-      "checked_on": "2026-11-28",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "周二至周日09:00-17:00（16:00停止入场）；每周一闭馆（国定节假日除外）",
+      "hours_source": "https://www.shh-shrhm.org.cn",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "日常免预约凭护照直接安检入馆（团体预约见官网）",
+        "booking_url": "https://www.shh-shrhm.org.cn"
       },
       "intro_short_zh": "市中心展馆讲述城市形成和生活变化",
       "intro_short_en": "A central museum traces how the city developed and changed",
@@ -4146,6 +5200,72 @@
       }
     },
     {
+      "id": "pl_sh_the_shanghai_edition",
+      "city": "shanghai",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "上海艾迪逊酒店",
+      "name_en": "The Shanghai EDITION",
+      "aliases_zh": [
+        "上海艾迪逊"
+      ],
+      "aliases_en": [
+        "Shanghai EDITION"
+      ],
+      "address_zh": "上海市黄浦区南京东路199号",
+      "address_en": "199 Nanjing Road East, Huangpu District, Shanghai",
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": {
+        "station_zh": "南京东路站",
+        "station_en": "East Nanjing Road",
+        "line": "Line 2 / Line 10",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/shaeb-the-shanghai-edition/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/shaeb-the-shanghai-edition/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/shaeb-the-shanghai-edition/overview/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "南京东路近外滩的设计感潮流奢华酒店与高空露台",
+      "intro_short_en": "Design-led Marriott luxury near the Bund known for rooftop bars and historic-modern wings.",
+      "intro_long_zh": "由历史电力大楼与现代塔楼融合打造，步行约5分钟即达外滩，拥有广受国际旅客欢迎的高空露台与多间特色餐厅，提供成熟英文服务。",
+      "intro_long_en": "Blending a 1929 heritage tower with minimalist modern interiors five minutes from the Bund, The Shanghai EDITION pairs Marriott international service with popular rooftop nightlife.",
+      "star": null,
+      "price_band": ">2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "EDITION (Marriott)",
+        "evidence_zh": "万豪艾迪逊官网英文预订与外宾服务",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/shaeb-the-shanghai-edition/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_sh_tianzifang",
       "city": "shanghai",
       "category": "attraction",
@@ -4212,6 +5332,71 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-07",
         "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_top_of_shanghai_tower",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海中心·上海之巅观光厅",
+      "name_en": "Top of Shanghai Observatory, Shanghai Tower",
+      "aliases_zh": [
+        "上海中心大厦",
+        "上海之巅观光厅"
+      ],
+      "aliases_en": [
+        "Shanghai Tower Observation Deck"
+      ],
+      "address_zh": "上海市浦东新区银城中路501号上海中心大厦118层",
+      "address_en": "118F, Shanghai Tower, 501 Middle Yincheng Road, Pudong, Shanghai",
+      "address_source": "official",
+      "district_zh": "浦东新区",
+      "nearest_metro": {
+        "station_zh": "陆家嘴站",
+        "station_en": "Lujiazui",
+        "line": "Line 2 / Line 14",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://en.shanghaitower.com/shagnhai.html"
+        ]
+      },
+      "official_url": "https://en.shanghaitower.com/shagnhai.html",
+      "sources": [
+        "https://en.shanghaitower.com/shagnhai.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "landmark",
+      "hours_zh": "常规08:30-22:00（21:00/21:30停止入场，以官方当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 180,
+        "closed_weekdays": [],
+        "booking_channel_zh": "上海中心官方渠道、现场售票处或授权平台",
+        "booking_url": "https://en.shanghaitower.com/shagnhai.html"
+      },
+      "intro_short_zh": "中国第一高楼118层全景高空观光厅",
+      "intro_short_en": "118th-floor observation deck atop China's tallest tower with 360-degree skyline views.",
+      "intro_long_zh": "位于陆家嘴632米上海中心大厦118层，乘超高速电梯直达546米高空俯瞰黄浦江与外滩全景；可按需升级125/126层阻尼器艺术空间。",
+      "intro_long_en": "Perched 546 meters high on the 118th floor of China's tallest skyscraper, Top of Shanghai delivers sweeping 360-degree views across Lujiazui and the Bund via high-speed elevators.",
+      "visit_minutes": 90,
+      "best_time_zh": "晴朗傍晚日落前后1小时，兼看日景与外滩亮灯",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -4291,6 +5476,312 @@
       }
     },
     {
+      "id": "pl_sh_waldorf_astoria_bund",
+      "city": "shanghai",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "上海外滩华尔道夫酒店",
+      "name_en": "Waldorf Astoria Shanghai on the Bund",
+      "aliases_zh": [
+        "外滩华尔道夫"
+      ],
+      "aliases_en": [
+        "Waldorf Astoria Shanghai"
+      ],
+      "address_zh": "上海市黄浦区中山东一路2号",
+      "address_en": "2 Zhongshan Dong Yi Road, Huangpu District, Shanghai",
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": {
+        "station_zh": "豫园站",
+        "station_en": "Yuyuan Garden",
+        "line": "Line 10 / Line 14",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "融合外滩百年总会历史楼与江景套房的奢华酒店",
+      "intro_short_en": "Heritage Bund luxury hotel by Hilton pairing the historic Shanghai Club with river views.",
+      "intro_long_zh": "坐落于中山东一路2号，由百年上海总会历史翼与现代塔楼组成，步行即达外滩滨江步道与豫园，希尔顿国际服务体系对外籍旅客高度友好。",
+      "intro_long_en": "Occupying No. 2 on the Bund, Waldorf Astoria unites the restored 1911 Shanghai Club building with a modern tower overlooking the Huangpu River and full Hilton international services.",
+      "star": null,
+      "price_band": ">2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "Waldorf Astoria (Hilton)",
+        "evidence_zh": "希尔顿集团官网英文页面与外滩旗舰国际接待",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/shawawa-waldorf-astoria-shanghai-on-the-bund/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sh_westin_bund_center",
+      "city": "shanghai",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "上海外滩中心威斯汀大饭店",
+      "name_en": "The Westin Bund Center, Shanghai",
+      "aliases_zh": [
+        "外滩威斯汀"
+      ],
+      "aliases_en": [
+        "Westin Bund Center"
+      ],
+      "address_zh": "上海市黄浦区河南中路88号",
+      "address_en": "88 Henan Central Road, Huangpu District, Shanghai",
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": {
+        "station_zh": "豫园站",
+        "station_en": "Yuyuan Garden",
+        "line": "Line 10 / Line 14",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/ja/hotels/shawi-the-westin-bund-center-shanghai/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/ja/hotels/shawi-the-westin-bund-center-shanghai/overview/",
+      "sources": [
+        "https://www.marriott.com/ja/hotels/shawi-the-westin-bund-center-shanghai/overview/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "步行可达外滩与豫园的威斯汀高端地标酒店",
+      "intro_short_en": "Established upscale Marriott hotel within a short walk of both the Bund and Yu Garden.",
+      "intro_long_zh": "坐落于外滩中心河南中路88号，地标莲花冠建筑易于辨识，步行几分钟即可至外滩江堤与豫园，外宾接待体系完善。",
+      "intro_long_en": "Situated at 88 Henan Central Road under its signature lotus crown, The Westin Bund Center sits a brief walk from the Bund waterfront with reliable international standards.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "Westin (Marriott)",
+        "evidence_zh": "万豪威斯汀官网直订与外滩核心接待",
+        "evidence": [
+          "https://www.marriott.com/ja/hotels/shawi-the-westin-bund-center-shanghai/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sh_wukang_anfu_quarter",
+      "city": "shanghai",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "武康路—安福路历史潮流街区",
+      "name_en": "Wukang Road & Anfu Road Historic Quarter",
+      "aliases_zh": [
+        "安福路",
+        "武康路",
+        "武康大楼街区"
+      ],
+      "aliases_en": [
+        "Anfu Road",
+        "Wukang Road",
+        "Former French Concession Walk"
+      ],
+      "address_zh": "上海市徐汇区武康路与安福路交汇片区（旅游咨询中心：武康路393号甲）",
+      "address_en": "Wukang Road & Anfu Road Block (Tourist Center: 393A Wukang Road), Xuhui District, Shanghai",
+      "address_source": "official",
+      "district_zh": "徐汇区",
+      "nearest_metro": {
+        "station_zh": "常熟路站",
+        "station_en": "Changshu Road",
+        "line": "Line 1 / Line 7",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.meet-in-shanghai.net/en/guide/roaming-and-savoring-the-leisurely-atmosphere-of-wukang-road-city-walk-974379/"
+        ]
+      },
+      "official_url": "https://www.meet-in-shanghai.net/en/guide/roaming-and-savoring-the-leisurely-atmosphere-of-wukang-road-city-walk-974379/",
+      "sources": [
+        "https://www.meet-in-shanghai.net/en/guide/roaming-and-savoring-the-leisurely-atmosphere-of-wukang-road-city-walk-974379/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "district",
+      "hours_zh": "开放式街区全天可步；沿街独立买手店与咖啡馆多为10:00-21:00",
+      "hours_source": null,
+      "intro_short_zh": "梧桐洋房与独立设计师买手店云集的沪上漫步街区",
+      "intro_short_en": "Tree-lined heritage avenue famed for Wukang Mansion, indie boutiques, and café culture.",
+      "intro_long_zh": "国家级旅游休闲街区，串联武康大楼、名人故居与安福路潮流买手店、香氛与精品咖啡馆，是外籍旅客体验上海法式梧桐街区生活美学的必访路线。",
+      "intro_long_en": "A nationally designated leisure block in the former French Concession, linking iconic Wukang Mansion with Anfu Road's indie fashion boutiques, bakeries, and specialty coffee shops.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sh_xintiandi_district",
+      "city": "shanghai",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "上海新天地",
+      "name_en": "Shanghai Xintiandi",
+      "aliases_zh": [
+        "新天地",
+        "新天地时尚"
+      ],
+      "aliases_en": [
+        "Xintiandi"
+      ],
+      "address_zh": "上海市黄浦区太仓路181弄",
+      "address_en": "Lane 181 Taicang Road, Huangpu District, Shanghai",
+      "address_source": null,
+      "district_zh": "黄浦区",
+      "nearest_metro": {
+        "station_zh": "一大会址·新天地站",
+        "station_en": "Site of the First CPC National Congress · Xintiandi",
+        "line": "Line 10 / Line 13",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.xintiandi.com/en/",
+          "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20250627/5e65a5dff7934a09be48100473fb7e4d.html"
+        ]
+      },
+      "official_url": "https://www.xintiandi.com/en/",
+      "sources": [
+        "https://www.xintiandi.com/en/",
+        "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20250627/5e65a5dff7934a09be48100473fb7e4d.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "district",
+      "hours_zh": "街区全天开放；商户常规10:00-22:00（餐饮酒吧更晚）",
+      "hours_source": null,
+      "intro_short_zh": "石库门风貌与国际餐饮退税商圈融合的都市客厅",
+      "intro_short_en": "Restored Shikumen pedestrian district for dining, boutiques, and instant tax refunds.",
+      "intro_long_zh": "保留上海传统石库门里弄外观的国际化步行商业街区，汇集精品买手店、露天餐吧与离境退税集中退付服务，英文标识清晰，极受外籍旅客欢迎。",
+      "intro_long_en": "Restored 19th-century Shikumen stone-gate alleys now house international dining, designer boutiques, and centralized tax-refund services in one of Shanghai's most walkable expat-friendly hubs.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sh_yershari_superbrand",
+      "city": "shanghai",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "耶里夏丽新疆餐厅（正大广场店）",
+      "name_en": "Yershari Xinjiang Halal Restaurant (Super Brand Mall)",
+      "aliases_zh": [
+        "耶里夏丽"
+      ],
+      "aliases_en": [
+        "Yershari"
+      ],
+      "address_zh": "上海市浦东新区陆家嘴西路168号正大广场7层",
+      "address_en": "7F, Super Brand Mall, 168 West Lujiazui Road, Pudong, Shanghai",
+      "address_source": "official",
+      "district_zh": "浦东新区",
+      "nearest_metro": {
+        "station_zh": "陆家嘴站",
+        "station_en": "Lujiazui",
+        "line": "Line 2 / Line 14",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.superbrandmall.com/cn/store/677e110a4ef30ee9445a3ed9",
+        "http://www.yelixiali.com/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "halal",
+      "hours_zh": "10:00-22:00（随正大广场营业时间，以门店为准）",
+      "hours_source": null,
+      "intro_short_zh": "陆家嘴正大广场内的知名连锁清真新疆菜馆",
+      "intro_short_en": "Accessible Xinjiang halal restaurant inside Lujiazui's Super Brand Mall.",
+      "intro_long_zh": "位于正大广场7层的上海知名清真新疆菜品牌门店，供应大盘鸡、红柳羊肉串、手抓饭等清真菜品，地处陆家嘴地铁直达，对穆斯林国际游客尤为便利。",
+      "intro_long_en": "Located on the 7th floor of Super Brand Mall in Lujiazui, Yershari offers halal Xinjiang classics like lamb skewers, pilaf, and big plate chicken right beside major Pudong landmarks.",
+      "cuisine_zh": "清真新疆菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": true,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_sh_youzheng_bowuguan",
       "city": "shanghai",
       "category": "attraction",
@@ -4358,6 +5849,69 @@
       }
     },
     {
+      "id": "pl_sh_yufosi_temple",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海玉佛禅寺（含玉佛素斋）",
+      "name_en": "Jade Buddha Temple (with Vegetarian Noodle Hall)",
+      "aliases_zh": [
+        "玉佛寺",
+        "玉佛禅寺素斋馆"
+      ],
+      "aliases_en": [
+        "Jade Buddha Temple Shanghai"
+      ],
+      "address_zh": "上海市普陀区安远路170号",
+      "address_en": "170 Anyuan Road, Putuo District, Shanghai",
+      "address_source": "official",
+      "district_zh": "普陀区",
+      "nearest_metro": {
+        "station_zh": "江宁路站",
+        "station_en": "Jiangning Road",
+        "line": "Line 13",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.yufotemple.com/view/144",
+      "sources": [
+        "https://www.yufotemple.com/view/144"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": "常规日间开放，具体开放及预约以玉佛禅寺官方公众号公告为准",
+      "hours_source": "https://www.yufotemple.com/view/144",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "上海玉佛禅寺官方微信公众号/小程序预约",
+        "booking_url": "https://www.yufotemple.com/view/144"
+      },
+      "intro_short_zh": "以玉佛圣像与招牌罗汉素面闻名的海派名刹",
+      "intro_short_en": "Active Buddhist temple famed for its white jade Buddha statues and vegetarian noodles.",
+      "intro_long_zh": "始建于1882年的上海著名禅寺，供奉珍贵玉佛圣像；参访后可在寺内玉佛素斋馆品尝罗汉上素面与双菇面，兼顾文化参访与素食体验。",
+      "intro_long_en": "Founded in 1882, Jade Buddha Temple houses revered Burmese white jade Buddha statues and an acclaimed on-site vegetarian hall serving classic Shanghainese mushroom noodles.",
+      "visit_minutes": 90,
+      "best_time_zh": "上午参访并顺路品尝寺内素面",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_sh_yuyuan",
       "city": "shanghai",
       "category": "attraction",
@@ -4391,23 +5945,25 @@
         "https://www.yugarden.com.cn/page/ArticleView/message.html",
         "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html",
         "https://www.yugarden.com.cn/",
-        "https://www.shanghai.gov.cn/huangpu/index.html"
+        "https://www.shanghai.gov.cn/huangpu/index.html",
+        "https://www.yugarden.com.cn/Page/WxyGarden/notice.html",
+        "https://english.shanghai.gov.cn/en-ScenicSpots/20231205/dc76893b94c248d195eaf7f4d44c6597.html"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-28",
       "confidence": "high",
       "notes": "日间门票有淡旺季差价。夜游时段和票种另查。",
       "subcategory": "history",
-      "hours_zh": "日间09:00–16:30，16:00停止入园。通常周一闭园，国家法定节假日除外。",
+      "hours_zh": "周二至周日09:00-16:30（16:00停止入园）；每周一闭园（国家法定节假日除外）",
       "hours_source": "https://www.yugarden.com.cn/page/ArticleView/message.html",
       "ticket": {
         "booking": "none",
-        "passport_required": null,
-        "price_cny": null,
+        "passport_required": true,
+        "price_cny": 40,
         "closed_weekdays": [
           1
         ],
         "booking_channel_zh": "上海豫园官方小程序或南、北门现场售票窗口",
-        "booking_url": null
+        "booking_url": "https://www.yugarden.com.cn/Page/WxyGarden/notice.html"
       },
       "intro_short_zh": "走进豫园看江南园林的移步换景",
       "intro_short_en": "Follow winding paths through Yu Garden.",

@@ -106,7 +106,7 @@ def test_city_cards_for_the_city_named_then_nationwide_never_another_city():
 def test_unknown_items_and_missing_cards_say_unknown():
     _, body = call(topic='attraction.booking', city='北京', place='毛主席纪念堂')
     assert '放票时间：未知' in body['cards'][0]['text']
-    _, body = call(topic='attraction.booking', city='北京', place='颐和园')
+    _, body = call(topic='attraction.booking', city='北京', place='未收录测试公园')
     assert body['status'] == 'not_found' and '未知' in body['text']
 
 

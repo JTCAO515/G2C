@@ -266,6 +266,33 @@ def _build_full_city_meta_tables() -> tuple[dict[str, CityAdminMeta], dict[str, 
         )
         by_key[ck] = meta
         by_slug.setdefault(slug, meta)
+    # Batch-1 curated destination pack slugs that map onto their GB/T 2260 prefecture city_keys
+    # (Jiuzhaigou County 513225 -> Aba CN_513200; Dunhuang City 620982 -> Jiuquan CN_620900).
+    for dest_slug, ck, dest_names in (
+        (
+            'jiuzhaigou',
+            'CN_513200',
+            {'zh': '九寨沟', 'en': 'Jiuzhaigou', 'ja': '九寨溝', 'ko': '주자이거우',
+             'fr': 'Jiuzhaigou', 'es': 'Jiuzhaigou', 'ru': 'Цзючжайгоу', 'de': 'Jiuzhaigou'},
+        ),
+        (
+            'dunhuang',
+            'CN_620900',
+            {'zh': '敦煌', 'en': 'Dunhuang', 'ja': '敦煌', 'ko': '둔황',
+             'fr': 'Dunhuang', 'es': 'Dunhuang', 'ru': 'Дуньхуан', 'de': 'Dunhuang'},
+        ),
+    ):
+        parent = by_key.get(ck)
+        if parent is not None and dest_slug not in by_slug:
+            by_slug[dest_slug] = CityAdminMeta(
+                slug=dest_slug,
+                city_key=parent.city_key,
+                city_adcode=parent.city_adcode,
+                province_adcode=parent.province_adcode,
+                names=dest_names,
+                bbox=parent.bbox,
+                core_bbox=parent.core_bbox,
+            )
     return by_slug, by_key
 
 
@@ -808,7 +835,7 @@ _FORBIDDEN_SNIPING_MARKERS: tuple[str, ...] = (
     'skip_the_line_agent', 'guaranteed_ticket_agent', 'third_party_reseller',
 )
 
-_EXPECTED_OFFICIAL_EXCLUSIVE_COUNT = 10
+_EXPECTED_OFFICIAL_EXCLUSIVE_COUNT = 30
 _PAREN_SUFFIX_RE = re.compile(r'[（(][^）)]{1,24}[）)]\s*$')
 
 # Hosts shared across unrelated government pages or across partner/non-partner museum branches:
@@ -819,6 +846,10 @@ _SHARED_OR_GENERIC_HOSTS: frozenset[str] = frozenset({
     'gov.cn',
     'shanghaimuseum.cn',
     'shanghaimuseum.net',
+    'szmuseum.com',
+    'hzzx.gov.cn',
+    'xizang.gov.cn',
+    'lijiang.cn',
 })
 
 # Safe unambiguous entrance/gate suffix patterns for Tier 2 POI sub-entrances of exclusive venues

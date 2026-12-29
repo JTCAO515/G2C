@@ -94,9 +94,9 @@ class LioV4GeoProjectionTests(unittest.TestCase):
         cls.geo_registry = CanonicalGeoRegistry.load_default()
         cls.official_gate = OfficialExclusiveNeutralityGate.load_default(registry=cls.geo_registry)
 
-    def test_registry_loads_all_14_cities_and_639_curated_places(self) -> None:
-        self.assertEqual(len(self.geo_registry.city_keys), 14)
-        self.assertEqual(self.geo_registry.entity_count, 639)
+    def test_registry_loads_all_25_cities_and_890_curated_places(self) -> None:
+        self.assertEqual(len(self.geo_registry.city_keys), 25)
+        self.assertEqual(self.geo_registry.entity_count, 890)
         self.assertTrue(self.geo_registry.geo_version.startswith('g2c-places.1+'))
         for city_key in self.geo_registry.city_keys:
             places = self.geo_registry.by_city(city_key)

@@ -303,7 +303,7 @@ import Testing
         let a = try f.png(2), b = try f.png(3)
         let catalog = LioPlaceCatalog.current
         let place = try #require(catalog.entry(id: f.ids[0])).place
-        #expect(f.ids.count == 3)
+        #expect(f.ids.count == 6)
         #expect(throws: LioAppContent.Failure.target) { try f.client(build: 102) }
         #expect(f.requests.isEmpty)
         f.document = try f.signed(f.payload(1, a))
@@ -351,7 +351,7 @@ import Testing
         #expect(previous.filter { $0.place.city != "beijing" } == shown.filter { $0.place.city != "beijing" })
         selection.selectCity("beijing")
         selection.filter.band = .under500
-        #expect(selection.results(in: catalog, language: .english, content: restarted).map(\.id) == [f.ids[2], f.ids[0]])
+        #expect(selection.results(in: catalog, language: .english, content: restarted).map(\.id) == ["pl_bj_shoudujichangwanfeng", "pl_bj_haidianyalexuan"])
         selection.byName = true
         #expect(selection.results(in: catalog, language: .english, content: restarted)
                 == selection.results(in: catalog, language: .english))

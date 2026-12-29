@@ -1,0 +1,225 @@
+{
+  "schema": "g2c-community-bookings-archive.1",
+  "evidence_layer": "unofficial_community_experience_s3",
+  "ingested_on": "2026-12-29",
+  "note": "Strictly isolated S3 community_experience booking leads (non-official/non-HTTPS sources). NEVER merged into official booking-rules.v1.json.",
+  "count": 2,
+  "entries": [
+    {
+      "id": "booking_rules.xiamen.nanputuo-temple",
+      "domain": "booking_rules",
+      "subtopic": "temple",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-28",
+      "expires_on": "2027-02-26",
+      "update_cadence": "quarterly",
+      "title_zh": "厦门南普陀寺免费分时预约规则",
+      "title_en": "Xiamen Nanputuo Temple Free Timed Booking Rules",
+      "summary_zh": "免费参访但实行分时段实名预约制，须通过唯一官方微信小程序「南普陀寺预约服务平台」预约；前往南普陀素菜馆前须先完成入寺预约。外籍护照建议现场核实人工通道。",
+      "summary_en": "Free entry requires timed booking via the '南普陀寺预约服务平台' WeChat mini-program, including for diners visiting the temple vegetarian restaurant. Passport entry details are best confirmed on-site at the manual lane.",
+      "applicability": {
+        "who": "所有进寺参访及前往寺内素菜馆用餐的游客",
+        "when": "全年开放（佛教重大法会或节假日名额紧张）",
+        "conditions": [
+          "提前通过「南普陀寺预约服务平台」微信小程序免费预约时段",
+          "携证件原件核验入寺"
+        ],
+        "limitations": [
+          "公开页面主要强调身份证人证核验，未明确说明外籍护照线上表单细则，外宾建议留出人工咨询时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前在微信搜索「南普陀寺预约服务平台」选择参观日期与时段。",
+        "预约成功后在对应时段抵达思明南路515号正门核验入寺。",
+        "持外籍护照若小程序无法直接录入，可向山门义工或工作人员出示护照原件协助核验。"
+      ],
+      "actionable_steps_en": [
+        "Search for '南普陀寺预约服务平台' in WeChat and reserve a free timed entry slot ahead of your visit.",
+        "Arrive at 515 Siming South Road during your time slot.",
+        "If your foreign passport cannot be entered online, bring the physical passport to the temple gate staff for manual assistance."
+      ],
+      "pitfalls_or_warnings": [
+        "免费入寺且赠清香，勿信寺外高价代约或兜售高价香火。",
+        "官网 nanputuo.com 本次未通过 HTTPS 直连验证，规则归类 S3 并建议行前复核小程序。"
+      ],
+      "structured_facts": {
+        "rule_id": "xiamen.nanputuo-temple",
+        "name": {
+          "en": "Nanputuo Temple (South Putuo Temple)",
+          "zh": "厦门南普陀寺"
+        },
+        "city": {
+          "en": "Xiamen",
+          "zh": "厦门"
+        },
+        "aliases": [
+          "南普陀寺",
+          "South Putuo Temple"
+        ],
+        "requirement": "required",
+        "window_days": null,
+        "release_time": null,
+        "passport": "not_stated",
+        "passport_required": true,
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name": {
+            "en": "'南普陀寺预约服务平台' WeChat Mini-Program",
+            "zh": "微信小程序「南普陀寺预约服务平台」"
+          },
+          "url": null,
+          "wechat_mini_program": "南普陀寺预约服务平台"
+        },
+        "partner_links": false,
+        "official_only": true,
+        "limits": {
+          "en": [
+            "Free admission with mandatory timed real-name booking",
+            "Visiting the temple's vegetarian restaurant also requires a valid temple reservation"
+          ],
+          "zh": [
+            "免费开放、分时段实名预约入寺",
+            "前往寺内南普陀素菜馆用餐同样需先完成入寺预约"
+          ]
+        },
+        "opening_hours_zh": "常规白天分时段开放，以预约小程序当日显示为准",
+        "ticket_price_cny": 0
+      },
+      "sources": [
+        {
+          "url": "https://m.xm.bendibao.com/tour/91987.shtm",
+          "publisher": "厦门本地宝（地方便民攻略）",
+          "tier": "S3",
+          "excerpt": "确认南普陀寺免费分时段预约及唯一官方微信小程序「南普陀寺预约服务平台」。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "window_days",
+        "passport"
+      ]
+    },
+    {
+      "id": "booking_rules.zhangjiajie.tianmen-mountain",
+      "domain": "booking_rules",
+      "subtopic": "national_park",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-28",
+      "expires_on": "2027-02-26",
+      "update_cadence": "seasonal",
+      "title_zh": "张家界天门山分时分线（A/B/C线）预约与护照取票规则",
+      "title_en": "Tianmen Mountain Timed Route (Lines A/B/C) Booking & Passport Rules",
+      "summary_zh": "须提前3-7天实名抢票并锁定A/B/C游览线路（景点相同但上下山交通顺序相反，出票后不可更改）。外籍护照预订后当日须携原件赴景区人工窗口核验取票。",
+      "summary_en": "Book 3-7 days ahead and lock Line A, B, or C (same sights, reversed cableway/bus order; non-changeable after issue). Passport holders pick up paper tickets/verify at the manual window on arrival.",
+      "applicability": {
+        "who": "所有前往天门山的游客（位于张家界市区，距火车站/高铁站近）",
+        "when": "全年开放，冬季冰雪期或索道维护期间可能临时停开部分线路或玻璃栈道",
+        "conditions": [
+          "提前3-7天选定具体路线（A/B/C）与入园时段实名下单",
+          "外籍游客携护照原件至人工窗口换票核验"
+        ],
+        "limitations": [
+          "山顶玻璃栈道鞋套费（参考约5元）及穿山扶梯下半段可能另行收费",
+          "tianmenshan.com.cn 本次未通过 HTTPS 验证，故规则标注 S3 并以政府及公开平台交叉核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前3-7天在「张家界一机游」小程序或授权平台（Trip.com/Klook）选定A线（大索道上山最省力）或B线（错峰备选）。",
+        "准确填写护照姓名与护照号，注意所选入园时间段不可随意更改。",
+        "游玩当日提前至少30分钟携护照原件前往对应起点（A线在市区天门山索道下站）人工窗口核验取票。"
+      ],
+      "actionable_steps_en": [
+        "Book 3-7 days ahead via '张家界一机游' or Trip.com/Klook, picking Line A (classic long cableway up, less climbing) or Line B (reverse order when A sells out).",
+        "Enter exact passport details and confirm your fixed time slot.",
+        "Arrive at least 30 min early at your starting station (downtown cableway station for Line A) with your original passport to verify/collect tickets at the manual window."
+      ],
+      "pitfalls_or_warnings": [
+        "A线与B线起点完全不同（A线在市区索道站，B线在山门），千万别跑错起点！",
+        "切勿把天门山（市区，游览半天-1天）与张家界国家森林公园（武陵源，4日票）混淆。"
+      ],
+      "structured_facts": {
+        "rule_id": "zhangjiajie.tianmen-mountain",
+        "name": {
+          "en": "Tianmen Mountain National Forest Park",
+          "zh": "张家界天门山国家森林公园"
+        },
+        "city": {
+          "en": "Zhangjiajie",
+          "zh": "张家界"
+        },
+        "aliases": [
+          "天门山",
+          "天门洞",
+          "Tianmen Mountain"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": null,
+        "passport": "accepted",
+        "passport_required": true,
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name": {
+            "en": "'张家界一机游' WeChat Mini-Program & Authorized Platforms",
+            "zh": "官方微信小程序「张家界一机游」 / 天门山景区票务"
+          },
+          "url": "https://www.zjj.gov.cn/c20/",
+          "wechat_mini_program": "张家界一机游"
+        },
+        "partner_links": true,
+        "official_only": false,
+        "limits": {
+          "en": [
+            "Online real-name timed booking mandatory; practically no walk-up tickets in peak season",
+            "Must lock Line A, B, or C when booking—routes CANNOT be swapped on-site",
+            "Foreign passport holders must collect tickets/verify at the manual ticket window with original passport"
+          ],
+          "zh": [
+            "全网实名分时预约，现场几乎不售当日票，旺季须提前3-7天抢A/B线",
+            "下单即锁定游览线路（A线大索道上/快线下，B线快线上/大索道下，C线快线往返），出票后现场无法更改线路",
+            "持外籍护照者游玩当日须携护照原件及订单号至现场人工取票窗口换票/核验"
+          ]
+        },
+        "opening_hours_zh": "常规约08:00开园，16:00左右停止检票（冬季结冰或索道检修期间路线与时段会调整）",
+        "ticket_price_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.zjj.gov.cn/c20/",
+          "publisher": "张家界市人民政府网站",
+          "tier": "S1",
+          "excerpt": "张家界市官方景区交通与游览服务入口。"
+        },
+        {
+          "url": "https://tw.trip.com/moments/detail/zhangjiajie-23-142592535/",
+          "publisher": "Trip.com 旅游攻略",
+          "tier": "S3",
+          "excerpt": "详述天门山A/B/C线路区别、出票后不可改线及旺季提前3-7天预约要点。"
+        },
+        {
+          "url": "https://m.cncn.net/blog/849509",
+          "publisher": "欣欣旅游网",
+          "tier": "S3",
+          "excerpt": "说明外籍护照购买天门山门票后须携护照原件至景区人工窗口取票核验。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "release_time",
+        "ticket_price_cny"
+      ]
+    }
+  ]
+}

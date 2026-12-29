@@ -414,8 +414,9 @@ struct LioCommerceC2Tests {
             "chengdu.museum",
             "shanghai.museum-east",
         ]
-        #expect(LioAffiliateLinkBuilder.officialOnlyVenueIDs == expected10)
-        for id in expected10 {
+        #expect(expected10.isSubset(of: LioAffiliateLinkBuilder.officialOnlyVenueIDs))
+        #expect(LioAffiliateLinkBuilder.officialOnlyVenueIDs.count == 30)
+        for id in LioAffiliateLinkBuilder.officialOnlyVenueIDs {
             #expect(LioAffiliateLinkBuilder.build(baseURL: tripSearch, partner: .tripCom, venueID: id, config: config) == nil, "\(id)")
         }
 

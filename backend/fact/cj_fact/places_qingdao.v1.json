@@ -692,6 +692,62 @@
       }
     },
     {
+      "id": "pl_qd_fushan_bay_light_show",
+      "city": "qingdao",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "浮山湾灯光秀与奥帆夜游",
+      "name_en": "Fushan Bay Light Show & Olympic Sailing Night Cruise",
+      "aliases_zh": [
+        "五四广场灯光秀",
+        "青岛浮山湾夜景"
+      ],
+      "aliases_en": [
+        "Fushan Bay Light Show",
+        "May Fourth Square Light Show"
+      ],
+      "address_zh": "青岛市市南区浮山湾沿岸（五四广场、奥帆中心情人坝及第三海水浴场）",
+      "address_en": "Fushan Bay Waterfront (May Fourth Square, Olympic Sailing Center & No. 3 Beach), Shinan District, Qingdao",
+      "address_source": null,
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://qingdao.dzwww.com/qingdaonews/202504/t20250415_15802794.htm"
+        ]
+      },
+      "official_url": "https://qingdao.dzwww.com/qingdaonews/202504/t20250415_15802794.htm",
+      "sources": [
+        "https://qingdao.dzwww.com/qingdaonews/202504/t20250415_15802794.htm"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "常态每晚循环播放：4月16日-9月15日19:30-22:00；9月16日-10月8日18:30-22:00；10月9日-次年4月15日18:30-21:00（遇恶劣天气或检修调整）",
+      "hours_source": "https://qingdao.dzwww.com/qingdaonews/202504/t20250415_15802794.htm",
+      "intro_short_zh": "每晚点亮浮山湾百余楼宇的海岸线灯光秀，岸观免费",
+      "intro_short_en": "Nightly waterfront skyline light show across Fushan Bay; free from shore",
+      "intro_long_zh": "依托五四广场至奥帆中心弧形海岸线百余栋高楼打造的青岛代表性夜景，已调整为每晚常态循环播放（不再逢周一停演）。岸边五四广场、情人坝与第三海水浴场免费观赏，亦可自奥帆中心乘夜游船海上远眺。",
+      "intro_long_en": "Illuminating over a hundred skyscrapers along Fushan Bay every evening in seasonal loops (winter 18:30–21:00, summer 19:30–22:00). Free from May Fourth Square, Lovers' Dam, or No. 3 Beach, or ticketed by night boat.",
+      "booking": "none",
+      "booking_channel_zh": "岸边观赏免费免约；奥帆中心海上夜游船需现场或线上另购船票",
+      "duration_minutes": 60,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_qd_haitian_mall_qd",
       "city": "qingdao",
       "category": "shopping",
@@ -866,6 +922,124 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市府客运资料记录红岛铁路到发，地铁8号线运营方确认站名。高德 exact 在河套慕海路，排除地铁独立点。"
+      }
+    },
+    {
+      "id": "pl_qd_hyatt_regency",
+      "city": "qingdao",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "青岛鲁商凯悦酒店",
+      "name_en": "Hyatt Regency Qingdao",
+      "aliases_zh": [
+        "石老人凯悦酒店"
+      ],
+      "aliases_en": [],
+      "address_zh": "青岛市崂山区东海东路88号",
+      "address_en": "88 Donghai East Road, Laoshan District, Qingdao, Shandong 266061",
+      "address_source": "official",
+      "district_zh": "崂山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/hyatt-regency/en-US/qinhr-hyatt-regency-qingdao"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/hyatt-regency/en-US/qinhr-hyatt-regency-qingdao",
+      "sources": [
+        "https://www.hyatt.com/hyatt-regency/en-US/qinhr-hyatt-regency-qingdao"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "直通石老人海水浴场沙滩的凯悦滨海度假酒店",
+      "intro_short_en": "Beachfront Hyatt Regency opening directly onto Shilaoren Beach",
+      "intro_long_zh": "坐落于崂山区东海东路88号，紧邻石老人海水浴场沙滩，并方便前往崂山风景区与青岛大剧院。适合想住真正海滩边、享受日出与亲子玩沙的国际旅客。",
+      "intro_long_en": "Opening directly onto Shilaoren Beach at 88 Donghai East Road in Laoshan District, offering true beachfront access plus convenient drives to Laoshan Scenic Area.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "Hyatt",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.hyatt.com/hyatt-regency/en-US/qinhr-hyatt-regency-qingdao"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qd_intercontinental",
+      "city": "qingdao",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "青岛海尔洲际酒店",
+      "name_en": "InterContinental Qingdao",
+      "aliases_zh": [
+        "青岛奥帆中心洲际酒店"
+      ],
+      "aliases_en": [],
+      "address_zh": "青岛市市南区澳门路98号（奥林匹克帆船中心内）",
+      "address_en": "98 Aomen Road, Olympic Sailing Center, Shinan District, Qingdao, Shandong 266071",
+      "address_source": "official",
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/qingdao/daoha/hoteldetail/rooms"
+        ]
+      },
+      "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/qingdao/daoha/hoteldetail/rooms",
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/us/en/qingdao/daoha/hoteldetail/rooms"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "坐落奥帆中心码头畔的洲际一线海景度假酒店",
+      "intro_short_en": "Waterfront InterContinental directly inside the Olympic Sailing Center",
+      "intro_long_zh": "位于青岛奥林匹克帆船中心澳门路98号，出门即达海滨木栈道、情人坝与浮山湾灯光秀核心观赏区。IHG 国际品牌外宾接待成熟，适合偏好开阔海景与滨海步行的旅客。",
+      "intro_long_en": "Positioned right inside the Olympic Sailing Center at 98 Aomen Road, steps from the marina promenade and front-row Fushan Bay light show views, with full IHG English service.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "IHG",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/qingdao/daoha/hoteldetail/rooms"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -1061,6 +1235,69 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市文旅2026年列胶州北站城市航站楼于站前大道，官方地铁交通指南和高德 exact 均为胶州北铁路站。"
+      }
+    },
+    {
+      "id": "pl_qd_laoshan_scenic_area",
+      "city": "qingdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "崂山风景区",
+      "name_en": "Laoshan Scenic Area",
+      "aliases_zh": [
+        "青岛崂山风景名胜区",
+        "崂山太清宫/巨峰/仰口/九水"
+      ],
+      "aliases_en": [
+        "Mount Lao",
+        "Laoshan National Park"
+      ],
+      "address_zh": "青岛市崂山区崂山路（大河东、仰口、九水等多游客中心入口）",
+      "address_en": "Laoshan Road (Dahedong, Yangkou & Jiushui Visitor Centers), Laoshan District, Qingdao",
+      "address_source": null,
+      "district_zh": "崂山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml",
+          "https://en.wikivoyage.org/wiki/Qingdao"
+        ]
+      },
+      "official_url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml",
+        "https://en.wikivoyage.org/wiki/Qingdao"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": "参考分季：7-8月06:00-19:00；3-6/9-11月07:00-17:30；12-2月07:30-17:00（遇大风结冰调整）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信公众号「崂山风景区」实名购票（常规已免单独预约，节假日建议提前锁票）",
+        "booking_url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml"
+      },
+      "intro_short_zh": "临黄海矗立的道教名山，海山相连与太清古观闻名",
+      "intro_short_en": "Coastal Taoist mountain park with sea-cliff roads, granite peaks & temples",
+      "intro_long_zh": "中国大陆海岸线最高峰所在景区，分南线（太清/巨峰/华严，自大河东游客中心入）、东线（仰口）与北线（九水）。据青岛市文旅局新政已取消常规门票强制预约，但须实名购票，地铁4号线大河东站可直达换乘。",
+      "intro_long_en": "China's highest coastal peak, famed for Taoist Taiqing Palace, dramatic sea-cliff vistas, and granite trails. Qingdao abolished mandatory advance entry reservations for regular days, but real-name tickets and passports are required.",
+      "visit_minutes": 300,
+      "best_time_zh": "乘地铁4号线直达大河东站换乘景区观光车游南线（太清宫+山海公路）或巨峰线",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -1731,6 +1968,252 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "经营方和青岛外汇局均指向胶东机场交通中心 B1-S-7，与高德同名北侧地下交通中心的点位一致。 外汇局截至2026年9月的名录确认B1-S-7，未公开具体兑换柜台时间。 运营商门店表列胶东机场交通中心B1-S-7柜台，营业05:30–23:00。"
+      }
+    },
+    {
+      "id": "pl_qd_shangrila",
+      "city": "qingdao",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "青岛香格里拉",
+      "name_en": "Shangri-La Qingdao",
+      "aliases_zh": [
+        "青岛香格里拉大酒店"
+      ],
+      "aliases_en": [],
+      "address_zh": "青岛市市南区香港中路9号",
+      "address_en": "9 Hong Kong Middle Road, Shinan District, Qingdao, Shandong 266071",
+      "address_source": "official",
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/qingdao/shangrila/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/qingdao/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/qingdao/shangrila/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "五四广场与万象城核心商圈的老牌国际五星酒店",
+      "intro_short_en": "Central Shangri-La steps from May Fourth Square and MixC Mall",
+      "intro_long_zh": "坐落于市南区香港中路9号，紧邻五四广场地铁站（2/3号线）与青岛万象城，往返老城栈桥与奥帆中心都很便利。香格里拉成熟英文服务及丰富餐饮广受外籍商务与家庭旅客信赖。",
+      "intro_long_en": "Centrally set at 9 Hong Kong Middle Road beside May Fourth Square Metro (Lines 2 & 3) and MixC Mall, offering dependable Shangri-La English hospitality for leisure and business travelers.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "Shangri-La",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.shangri-la.com/qingdao/shangrila/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qd_st_michaels_cathedral",
+      "city": "qingdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "圣弥厄尔教堂（浙江路天主教堂）",
+      "name_en": "St. Michael's Cathedral (Zhejiang Road Catholic Church)",
+      "aliases_zh": [
+        "青岛天主教堂",
+        "浙江路天主教堂"
+      ],
+      "aliases_en": [
+        "St. Michael's Cathedral Qingdao"
+      ],
+      "address_zh": "青岛市市南区浙江路15号",
+      "address_en": "15 Zhejiang Road, Shinan District, Qingdao, Shandong",
+      "address_source": "official",
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.qingdao.gov.cn/yfqd/",
+          "https://en.wikivoyage.org/wiki/Qingdao"
+        ]
+      },
+      "official_url": "https://www.qingdao.gov.cn/yfqd/",
+      "sources": [
+        "https://www.qingdao.gov.cn/yfqd/",
+        "https://en.wikivoyage.org/wiki/Qingdao"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": "外部广场全天开放；内部参观参考周一至周六08:30-18:00、周日上午弥撒后约10:00-17:00，以现场为准",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 10,
+        "closed_weekdays": [],
+        "booking_channel_zh": "广场免费，入内参观现场购票（参考约10元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "1934年落成的德式哥特罗曼双塔教堂，青岛老城地标",
+      "intro_short_en": "Twin-spired 1934 Romanesque-Gothic cathedral crowning Qingdao's Old Town",
+      "intro_long_zh": "坐落于市南区浙江路15号小山丘上，融合哥特式与罗曼式建筑风格，是青岛现存最大的天主教堂与老城红瓦街区核心地标。外部广场免费拍照，周日弥撒时段不对游客开放内部参观。",
+      "intro_long_en": "Standing atop a cobblestone hill at 15 Zhejiang Road, this 1934 German-designed cathedral anchors Qingdao's Old Town. Free to admire from the square; modest fee to enter outside Sunday Mass.",
+      "visit_minutes": 45,
+      "best_time_zh": "上午顺光拍摄双塔红顶与石阶广场，可与中山路、大鲍岛和栈桥串联",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qd_st_regis",
+      "city": "qingdao",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "青岛瑞吉酒店",
+      "name_en": "The St. Regis Qingdao",
+      "aliases_zh": [
+        "海天中心瑞吉酒店"
+      ],
+      "aliases_en": [
+        "St. Regis Qingdao"
+      ],
+      "address_zh": "青岛市市南区香港西路48号海天中心T2塔楼",
+      "address_en": "T2 Tower, Haitian Center, 48 Hong Kong West Road, Shinan District, Qingdao, Shandong 266000",
+      "address_source": "official",
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/taoxr-the-st-regis-qingdao/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/taoxr-the-st-regis-qingdao/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/taoxr-the-st-regis-qingdao/overview/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "坐落海天中心摩天高空的万豪顶奢瑞吉海景酒店",
+      "intro_short_en": "Ultra-luxury sky-high St. Regis atop Haitian Center overlooking the Yellow Sea",
+      "intro_long_zh": "位于青岛第一高楼海天中心T2塔楼高区，俯瞰浮山湾、太平角与红瓦老城天际线，下楼即达海天MALL。提供标志性瑞吉管家及成熟英文服务，是青岛顶级海景酒店代表。",
+      "intro_long_en": "Occupying the upper tower of Haitian Center at 48 Hong Kong West Road with sweeping Yellow Sea and Badaguan views, direct Haitian Mall access, and signature St. Regis butler service.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "Marriott",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/taoxr-the-st-regis-qingdao/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qd_tsingtao_beer_museum",
+      "city": "qingdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "青岛啤酒博物馆（登州路总馆）",
+      "name_en": "Tsingtao Beer Museum (Dengzhou Road)",
+      "aliases_zh": [
+        "青啤博物馆",
+        "青岛啤酒一厂博物馆"
+      ],
+      "aliases_en": [
+        "Qingdao Beer Museum"
+      ],
+      "address_zh": "青岛市市北区登州路56号",
+      "address_en": "56 Dengzhou Road, Shibei District, Qingdao, Shandong",
+      "address_source": "official",
+      "district_zh": "市北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.tsingtaomuseum.com/",
+          "https://www.tsingtaomuseum.com/articleTitleCus/1790371205849559041?viewName=newCanguanDetail"
+        ]
+      },
+      "official_url": "https://www.tsingtaomuseum.com/",
+      "sources": [
+        "https://www.tsingtaomuseum.com/",
+        "https://www.tsingtaomuseum.com/articleTitleCus/1790371205849559041?viewName=newCanguanDetail",
+        "https://www.tsingtaomuseum.com/articleTitleCus/1823961726126940161?viewName=newPiaowu2Detail",
+        "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqbwzg/202009/t20200910_520368.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "与现有库中 pl_qd_exp_qd_tailiu_draft_beer_tour（台柳路纯生之旅）严格区分并互为替代指引。",
+      "subcategory": "museum",
+      "hours_zh": "【重要维护公告】2026-12-01至预计2027-02-21闭馆维护；恢复后常规参考：7-8月07:30-19:30，5-6/9-10月08:00-18:30，11-4月08:30-17:30（闭馆前1小时停检）",
+      "hours_source": "https://www.tsingtaomuseum.com/articleTitleCus/1790371205849559041?viewName=newCanguanDetail",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信公众号「青岛啤酒博物馆」或官网实名购票（闭馆维护期请改约台柳路纯生之旅）",
+        "booking_url": "https://www.tsingtaomuseum.com/"
+      },
+      "intro_short_zh": "1903年德式老厂房改建的国家一级博物馆，含鲜酿生啤品鉴",
+      "intro_short_en": "Historic 1903 brewery museum with fresh beer tasting (closed Dec 2026–Feb 2027)",
+      "intro_long_zh": "坐落于1903年青岛啤酒发源地登州路56号，涵盖A馆百年历史与B馆老酿造车间及现打原浆品鉴。重要提醒：主馆于2026年12月1日起闭馆升级，预计2027年2月21日恢复，期间沿街文创与台柳路纯生之旅正常开放。",
+      "intro_long_en": "Housed in the original 1903 brewery at 56 Dengzhou Road with heritage galleries, historic mash tuns, and unfiltered draft tastings. IMPORTANT: Closed for renovation Dec 1, 2026 to approx. Feb 21, 2027; visit Tailiu Road Draft Beer Tour meanwhile.",
+      "visit_minutes": 120,
+      "best_time_zh": "2027年2月下旬恢复开放后优先上午入馆避团客；维护期间可打卡沿街1903面包坊或转往台柳路纯生之旅",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {

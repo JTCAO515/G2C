@@ -3,6 +3,71 @@
   "city": "beijing",
   "places": [
     {
+      "id": "pl_bj_798_art_district",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "798艺术区（798·751园区）",
+      "name_en": "798 Art District (798·751 Art Zone)",
+      "aliases_zh": [
+        "798艺术区",
+        "大山子艺术区"
+      ],
+      "aliases_en": [
+        "798 Art Zone"
+      ],
+      "address_zh": "北京市朝阳区酒仙桥路2号、4号",
+      "address_en": "2 & 4 Jiuxianqiao Road, Chaoyang District, Beijing",
+      "address_source": "official",
+      "district_zh": "朝阳区",
+      "nearest_metro": {
+        "station_zh": "望京南站",
+        "station_en": "Wangjing South",
+        "line": "Line 14",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://english.beijing.gov.cn/forum/citytour/citytourright/202410/t20241009_3912436.html"
+        ]
+      },
+      "official_url": "https://english.beijing.gov.cn/forum/citytour/citytourright/202410/t20241009_3912436.html",
+      "sources": [
+        "https://english.beijing.gov.cn/forum/citytour/citytourright/202410/t20241009_3912436.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": "街区全天免费开放；主流画廊与美术馆多周二至周日10:00-18:00（周一多休馆）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "园区免费免预约，付费特展按各画廊规则购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "包豪斯工业厂房改造的亚洲知名当代艺术园区",
+      "intro_short_en": "Bauhaus factory complex turned contemporary art hub filled with galleries and cafés.",
+      "intro_long_zh": "由20世纪50年代包豪斯风格电子厂房转型而成的国际当代艺术区，集聚 UCCA 尤伦斯当代艺术中心、先锋画廊、文创书店与工业风咖啡馆。",
+      "intro_long_en": "Housed in preserved 1950s Bauhaus factory halls, 798·751 pairs major venues like UCCA with independent galleries, design shops, and cafés; visit Tuesday to Sunday when galleries open.",
+      "visit_minutes": 180,
+      "best_time_zh": "周二至周日午后，避开周一画廊集中闭馆日",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_bj_aolinpike",
       "city": "beijing",
       "category": "attraction",
@@ -399,6 +464,62 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-07",
         "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_bj_beijing_skp",
+      "city": "beijing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "北京SKP",
+      "name_en": "Beijing SKP",
+      "aliases_zh": [
+        "SKP北京",
+        "SKP-S"
+      ],
+      "aliases_en": [
+        "SKP Beijing"
+      ],
+      "address_zh": "北京市朝阳区建国路87号",
+      "address_en": "87 Jianguo Road, Chaoyang District, Beijing",
+      "address_source": "official",
+      "district_zh": "朝阳区",
+      "nearest_metro": {
+        "station_zh": "大望路站",
+        "station_en": "Dawanglu",
+        "line": "Line 1 / Line 14",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://english.beijing.gov.cn/latest/specials/202505/t20250530_4102486.html"
+        ]
+      },
+      "official_url": "https://www.skp-beijing.com",
+      "sources": [
+        "https://www.skp-beijing.com",
+        "https://english.beijing.gov.cn/latest/specials/202505/t20250530_4102486.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": "10:00-22:00（以商场公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "大望路顶级奢华百货与“即买即退”退税标杆",
+      "intro_short_en": "Beijing's premier luxury department store offering instant in-store tax refunds.",
+      "intro_long_zh": "坐落于朝阳区大望路商圈的亚洲顶级奢侈品百货，马路对面即艺术潮流空间 SKP-S，支持境外旅客场内离境退税“即买即退”服务。",
+      "intro_long_en": "One of Asia's highest-grossing luxury malls alongside futuristic sister complex SKP-S, Beijing SKP features instant tax-refund counters and broad international card acceptance.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -974,6 +1095,65 @@
       }
     },
     {
+      "id": "pl_bj_chaoyang_theatre_acrobatics",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "朝阳剧场杂技演出",
+      "name_en": "Beijing Acrobatic Show at Chaoyang Theatre",
+      "aliases_zh": [
+        "北京朝阳剧场"
+      ],
+      "aliases_en": [
+        "Chaoyang Theatre Acrobatics"
+      ],
+      "address_zh": "北京市朝阳区东三环北路36号",
+      "address_en": "36 North East 3rd Ring Road, Chaoyang District, Beijing",
+      "address_source": "official",
+      "district_zh": "朝阳区",
+      "nearest_metro": {
+        "station_zh": "呼家楼站",
+        "station_en": "Hujialou",
+        "line": "Line 6 / Line 10",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "http://www.bjcyjc.com.cn/newsen.html"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "http://www.bjcyjc.com.cn/newsen.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "每日多场（常见16:20/17:30/19:00档，演出约60分钟，以剧场当日排期为准）",
+      "hours_source": null,
+      "intro_short_zh": "无语言门槛、老少皆宜的北京经典杂技驻场演出",
+      "intro_short_en": "Language-free traditional Chinese acrobatics show ideal for families near Line 10.",
+      "intro_long_zh": "自1986年起长演不衰的北京杂技驻场剧场，高难度柔术、飞车与蹬技无需中文基础即可全情投入，紧邻地铁10号线呼家楼站。",
+      "intro_long_en": "Staging nightly acrobatics since 1986 near Hujialou Metro, Chaoyang Theatre delivers high-energy contortion, balancing, and motorcycle-globe stunts with zero language barrier.",
+      "booking": "recommended",
+      "booking_channel_zh": "朝阳剧场官网、现场售票处或授权平台",
+      "duration_minutes": 60,
+      "language_support": true,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_bj_china_world_mall",
       "city": "beijing",
       "category": "shopping",
@@ -1062,22 +1242,23 @@
       "sources": [
         "https://cstm.org.cn/ykfw/yygp/index.html",
         "https://cstm.org.cn/ykfw/kfsj/index.html",
-        "https://english.beijing.gov.cn/travellinginbeijing/museums/202603/t20260323_4563774.html"
+        "https://english.beijing.gov.cn/travellinginbeijing/museums/202603/t20260323_4563774.html",
+        "https://cstm.cdstm.cn/ykfw/kfsj/index.html"
       ],
-      "checked_on": "2026-11-28",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": null,
       "subcategory": "experience",
-      "hours_zh": "周二至周日 09:30–17:00；周一闭馆（法定节假日除外），除夕至正月初二闭馆。",
+      "hours_zh": "周二至周日09:30-17:00（16:00停止安检入馆）；每周一闭馆（法定节假日除外），除夕至正月初二闭馆",
       "hours_source": "https://cstm.org.cn/ykfw/kfsj/index.html",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 30,
         "closed_weekdays": [
           1
         ],
-        "booking_channel_zh": null,
+        "booking_channel_zh": "中国科学技术馆官网 cstm.cdstm.cn 或官方微信公众号",
         "booking_url": "https://cstm.org.cn/ykfw/yygp/index.html"
       },
       "intro_short_zh": "科学展和互动装置可安排亲子半日",
@@ -1240,6 +1421,65 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "区景区名录与旧市级名单门牌不同。东城区出行指引确认西门靠近地铁安定门站，采用可核对的游客入口。"
+      }
+    },
+    {
+      "id": "pl_bj_donglaishun_wangfujing_apm",
+      "city": "beijing",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "东来顺饭庄（王府井APM总店）",
+      "name_en": "Donglaishun Halal Hotpot (Wangfujing APM)",
+      "aliases_zh": [
+        "东来顺",
+        "东来顺涮羊肉"
+      ],
+      "aliases_en": [
+        "Donglaishun Wangfujing"
+      ],
+      "address_zh": "北京市东城区王府井大街138号北京APM商场5层",
+      "address_en": "5F, Beijing APM, 138 Wangfujing Street, Dongcheng District, Beijing",
+      "address_source": "official",
+      "district_zh": "东城区",
+      "nearest_metro": {
+        "station_zh": "金鱼胡同站",
+        "station_en": "Jinyu Hutong",
+        "line": "Line 8",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.donglaishun.com/",
+      "sources": [
+        "https://www.donglaishun.com/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "halal",
+      "hours_zh": "11:00-21:30（以商场及门店当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "王府井核心的中华老字号清真景泰蓝铜锅涮羊肉",
+      "intro_short_en": "Century-old halal copper-pot lamb hotpot flagship inside Wangfujing's Beijing APM.",
+      "intro_long_zh": "国家级非遗清真老字号东来顺王府井总店，主打清汤铜锅手切羊肉与芝麻酱蘸料，选址核心商业综合体，适合国际及穆斯林游客初尝京味涮肉。",
+      "intro_long_en": "A national intangible heritage halal brand in Beijing APM, Donglaishun serves hand-sliced mutton in traditional copper-pot clear broth right on Wangfujing Street.",
+      "cuisine_zh": "清真铜锅涮肉",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": true,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -2246,6 +2486,64 @@
       }
     },
     {
+      "id": "pl_bj_gongdelin_qianmen",
+      "city": "beijing",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "功德林素菜饭庄（前门店）",
+      "name_en": "Gongdelin Vegetarian Restaurant (Qianmen)",
+      "aliases_zh": [
+        "北京功德林"
+      ],
+      "aliases_en": [
+        "Beijing Gongdelin Vegetarian"
+      ],
+      "address_zh": "北京市东城区前门东大街甲2号",
+      "address_en": "2A Qianmen East Street, Dongcheng District, Beijing",
+      "address_source": "official",
+      "district_zh": "东城区",
+      "nearest_metro": {
+        "station_zh": "前门站",
+        "station_en": "Qianmen",
+        "line": "Line 2 / Line 8",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.visitbeijing.com.cn/article/4DCW7GfrEbI"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "vegetarian",
+      "hours_zh": "10:30-21:00（以门店公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "前门东大街以仿荤淮扬净素闻名的京城老字号",
+      "intro_short_en": "Heritage Qianmen vegetarian hall specializing in classic Buddhist mock-meat dishes.",
+      "intro_long_zh": "位于前门东大街甲2号的知名净素饭庄，擅长以菌菇豆制品演绎松鼠桂鱼、金刚火方等传统素菜，步行可达前门地铁站与天安门片区。",
+      "intro_long_en": "Close to Qianmen and Tian'anmen Square, Beijing's Gongdelin serves time-honored Buddhist vegetarian dishes crafted from tofu and mushrooms in an accessible setting.",
+      "cuisine_zh": "净素/淮扬素菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": true,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_bj_gongwangfu",
       "city": "beijing",
       "category": "attraction",
@@ -2360,9 +2658,11 @@
         "https://english.beijing.gov.cn/travellinginbeijing/mustvisitsites/202306/t20230608_3127526.html",
         "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
         "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf",
-        "https://intl.dpm.org.cn/visit"
+        "https://intl.dpm.org.cn/visit",
+        "https://ticket.dpm.org.cn/",
+        "https://www.dpm.org.cn/Visit.html"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-28",
       "confidence": "high",
       "notes": "普通成人门票按淡旺季分档，统一价留空。外籍访客应按官网的证件要求准备。",
       "subcategory": "museum",
@@ -2371,7 +2671,7 @@
       "ticket": {
         "booking": "required",
         "passport_required": true,
-        "price_cny": null,
+        "price_cny": 60,
         "closed_weekdays": [
           1
         ],
@@ -2430,9 +2730,10 @@
       "sources": [
         "https://wwj.beijing.gov.cn/bjww/362771/hxqbaqzckfbwg/dcq/index.html",
         "https://www.chnmuseum.cn/gbgg/202507/t20250725_272247.shtml",
-        "https://www.chnmuseum.cn/cg/"
+        "https://www.chnmuseum.cn/cg/",
+        "https://pcticket.chnmuseum.cn/museum-en/"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-28",
       "confidence": "high",
       "notes": null,
       "subcategory": "museum",
@@ -2440,7 +2741,7 @@
       "hours_source": "https://www.chnmuseum.cn/gbgg/202507/t20250725_272247.shtml",
       "ticket": {
         "booking": "required",
-        "passport_required": null,
+        "passport_required": true,
         "price_cny": 0,
         "closed_weekdays": [
           1
@@ -2940,6 +3241,72 @@
       }
     },
     {
+      "id": "pl_bj_intercontinental_sanlitun",
+      "city": "beijing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "北京三里屯通盈中心洲际酒店",
+      "name_en": "InterContinental Beijing Sanlitun",
+      "aliases_zh": [
+        "三里屯洲际酒店"
+      ],
+      "aliases_en": [
+        "IC Beijing Sanlitun"
+      ],
+      "address_zh": "北京市朝阳区南三里屯路1号",
+      "address_en": "1 South Sanlitun Road, Chaoyang District, Beijing",
+      "address_source": "official",
+      "district_zh": "朝阳区",
+      "nearest_metro": {
+        "station_zh": "团结湖站",
+        "station_en": "Tuanjiehu",
+        "line": "Line 10",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/beijing/bjsha/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/beijing/bjsha/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/us/en/beijing/bjsha/hoteldetail"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "三里屯使馆区与太古里旁的国际时尚奢华酒店",
+      "intro_short_en": "Contemporary IHG flagship in the Sanlitun embassy and nightlife district.",
+      "intro_long_zh": "地处南三里屯路1号，紧邻三里屯太古里与朝阳使馆区，设计前卫现代，餐饮酒吧与国际英文接待极为成熟，适合偏爱潮流夜生活的访京外宾。",
+      "intro_long_en": "At 1 South Sanlitun Road beside Taikoo Li and the embassy quarter, InterContinental offers sleek rooms, international dining, and effortless access to Beijing nightlife.",
+      "star": null,
+      "price_band": ">2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "InterContinental (IHG)",
+        "evidence_zh": "IHG洲际官网英文直订与使馆区国际接待",
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/beijing/bjsha/hoteldetail"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_bj_jingshan",
       "city": "beijing",
       "category": "attraction",
@@ -2970,21 +3337,22 @@
         "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
         "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf",
         "https://english.beijing.gov.cn/travellinginbeijing/parks/202603/t20260320_4562541.html",
-        "https://yllhj.beijing.gov.cn/ggfw/bjsggml/bjsgymlzb/202611/P020261112546409067643.pdf"
+        "https://yllhj.beijing.gov.cn/ggfw/bjsggml/bjsgymlzb/202611/P020261112546409067643.pdf",
+        "https://japanese.beijing.gov.cn/specials/parktours/guidevisitors/jingshanpark/"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "旺季（4月1日-10月31日）06:00-21:00（20:30停入）；淡季（11月1日-次年3月31日）06:30-20:00（19:30停入）",
+      "hours_source": "https://japanese.beijing.gov.cn/specials/parktours/guidevisitors/jingshanpark/",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 2,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“畅游公园”官方平台或门区外宾协助窗口",
+        "booking_url": "https://japanese.beijing.gov.cn/specials/parktours/guidevisitors/jingshanpark/"
       },
       "intro_short_zh": "登景山俯瞰紫禁城的屋顶中轴",
       "intro_short_en": "Look down the Forbidden City's roofline from Jingshan.",
@@ -3071,6 +3439,64 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "经营方核对五道营地址及预约，区政府信息确认素食"
+      }
+    },
+    {
+      "id": "pl_bj_jubaoyuan_niujie",
+      "city": "beijing",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "聚宝源（牛街总店）",
+      "name_en": "Jubaoyuan Halal Hotpot (Niujie Flagship)",
+      "aliases_zh": [
+        "牛街聚宝源"
+      ],
+      "aliases_en": [
+        "Jubaoyuan Niujie"
+      ],
+      "address_zh": "北京市西城区牛街5-2号",
+      "address_en": "5-2 Niujie Street, Xicheng District, Beijing",
+      "address_source": "official",
+      "district_zh": "西城区",
+      "nearest_metro": {
+        "station_zh": "牛街站",
+        "station_en": "Niujie",
+        "line": "Line 19",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.visitbeijing.com.cn/article/47QmR3UsO9A"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "halal",
+      "hours_zh": "10:30-次日01:00（以门店实际为准）",
+      "hours_source": null,
+      "intro_short_zh": "牛街穆斯林街区口碑极高的传统清真铜锅涮肉",
+      "intro_short_en": "Iconic Niujie halal copper-pot hotpot landmark famed for fresh hand-cut lamb.",
+      "intro_long_zh": "坐落于西城牛街清真街区，以鲜切羊肉、一品烧饼与地道清真风味闻名京城，且营业至深夜，是穆斯林与美食爱好者的热门打卡点。",
+      "intro_long_en": "Anchoring Beijing's historic Niujie Muslim quarter, Jubaoyuan draws devoted crowds for fresh halal hand-cut mutton and sesame flatbreads from late morning until 01:00.",
+      "cuisine_zh": "清真铜锅涮肉",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": true,
+      "vegetarian_friendly": null,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -3346,6 +3772,72 @@
       }
     },
     {
+      "id": "pl_bj_mandarin_oriental_wfj",
+      "city": "beijing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "北京王府井文华东方酒店",
+      "name_en": "Mandarin Oriental Wangfujing, Beijing",
+      "aliases_zh": [
+        "王府井文华东方"
+      ],
+      "aliases_en": [
+        "MO Wangfujing"
+      ],
+      "address_zh": "北京市东城区王府井大街269号",
+      "address_en": "269 Wangfujing Street, Dongcheng District, Beijing",
+      "address_source": "official",
+      "district_zh": "东城区",
+      "nearest_metro": {
+        "station_zh": "王府井站",
+        "station_en": "Wangfujing",
+        "line": "Line 1 / Line 8",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.mandarinoriental.com/en/beijing/wangfujing"
+        ]
+      },
+      "official_url": "https://www.mandarinoriental.com/en/beijing/wangfujing",
+      "sources": [
+        "https://www.mandarinoriental.com/en/beijing/wangfujing"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "坐落王府中環顶层、露台远眺故宫的奢华酒店",
+      "intro_short_en": "Intimate luxury atop WF CENTRAL featuring terrace views toward the Forbidden City.",
+      "intro_long_zh": "位于王府井大街269号王府中環高层，楼下直通离境退税高端商场，露台酒吧与部分套房可远眺紫禁城建筑群，提供文华东方标志性国际服务。",
+      "intro_long_en": "Perched atop WF CENTRAL at 269 Wangfujing Street, Mandarin Oriental pairs serene boutique luxury and Forbidden City skyline terraces with direct access to tax-refund shopping.",
+      "star": null,
+      "price_band": ">2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "Mandarin Oriental",
+        "evidence_zh": "文华东方官网英文预订与紫禁城核心接待",
+        "evidence": [
+          "https://www.mandarinoriental.com/en/beijing/wangfujing"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_bj_mingchengqiang",
       "city": "beijing",
       "category": "attraction",
@@ -3548,6 +4040,59 @@
       }
     },
     {
+      "id": "pl_bj_panjiayuan_antique_market",
+      "city": "beijing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "潘家园旧货市场",
+      "name_en": "Panjiayuan Antique Market",
+      "aliases_zh": [
+        "潘家园古玩市场",
+        "潘家园鬼市"
+      ],
+      "aliases_en": [
+        "Panjiayuan Flea Market"
+      ],
+      "address_zh": "北京市朝阳区潘家园路华威里18号",
+      "address_en": "18 Huaweili, Panjiayuan Road, Chaoyang District, Beijing",
+      "address_source": "official",
+      "district_zh": "朝阳区",
+      "nearest_metro": {
+        "station_zh": "潘家园站",
+        "station_en": "Panjiayuan",
+        "line": "Line 10",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://r.visitbeijing.com.cn/leisure/383"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "market",
+      "hours_zh": "周一至周五08:30-18:00；周六、日04:30-18:00（部分晚间有夜市，以市场公告为准）",
+      "hours_source": "https://r.visitbeijing.com.cn/leisure/383",
+      "intro_short_zh": "周末最热闹的京城大型文玩工艺与复古淘宝市集",
+      "intro_short_en": "Sprawling Beijing curios and crafts market, liveliest during weekend outdoor fairs.",
+      "intro_long_zh": "地铁10号线潘家园站直达的标志性旧货与工艺品市场，汇集书画、珠串、复古海报与民俗摆件，适合周末上午体验老北京淘宝与议价乐趣。",
+      "intro_long_en": "Steps from Panjiayuan Metro (Line 10), this sprawling market sells calligraphy, beads, vintage memorabilia, and crafts; visit Saturday or Sunday morning and bargain politely.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_bj_pek",
       "city": "beijing",
       "category": "hub",
@@ -3613,6 +4158,72 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "机场及站区管理部门核对 T2、T3 和首都机场线"
+      }
+    },
+    {
+      "id": "pl_bj_peninsula_beijing",
+      "city": "beijing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "王府半岛酒店",
+      "name_en": "The Peninsula Beijing",
+      "aliases_zh": [
+        "北京王府半岛酒店"
+      ],
+      "aliases_en": [
+        "Peninsula Beijing"
+      ],
+      "address_zh": "北京市东城区王府井金鱼胡同8号",
+      "address_en": "8 Goldfish Lane, Wangfujing, Dongcheng District, Beijing",
+      "address_source": "official",
+      "district_zh": "东城区",
+      "nearest_metro": {
+        "station_zh": "金鱼胡同站",
+        "station_en": "Jinyu Hutong",
+        "line": "Line 8",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.peninsula.com/en/newsroom/beijing"
+        ]
+      },
+      "official_url": "https://www.peninsula.com/en/newsroom/beijing",
+      "sources": [
+        "https://www.peninsula.com/en/newsroom/beijing"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_brand",
+      "intro_short_zh": "王府井金鱼胡同的全套房传奇奢华酒店",
+      "intro_short_en": "All-suite Wangfujing luxury icon within walking distance of the Forbidden City.",
+      "intro_long_zh": "坐落于王府井金鱼胡同8号的全套房奢华酒店，拥有高口碑法餐厅 JING 及半岛精品廊，步行即可前往故宫与地铁8号线，国际礼宾服务顶尖。",
+      "intro_long_en": "Situated at 8 Goldfish Lane in Wangfujing, this all-suite Peninsula flagship offers renowned English concierge service, JING fine dining, and walkable access to the Forbidden City.",
+      "star": null,
+      "price_band": ">2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "International hotel group property with English booking and front-desk support",
+        "international_brand": "The Peninsula",
+        "evidence_zh": "半岛酒店官网英文直订与王府井旗舰国际接待",
+        "evidence": [
+          "https://www.peninsula.com/en/newsroom/beijing"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -4255,23 +4866,24 @@
         "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
         "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf",
         "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738088/1742747/546445/index.html",
-        "https://www.capitalmuseum.org.cn/visit"
+        "https://www.capitalmuseum.org.cn/visit",
+        "https://www.capitalmuseum.org.cn/"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": "09:00–17:00，16:00停止入馆。周二闭馆。",
+      "hours_zh": "周三至周一09:00-17:00（16:00停止入馆）；每周二闭馆（国家法定节假日除外）",
       "hours_source": "https://www.capitalmuseum.org.cn/visit",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
         "closed_weekdays": [
           2
         ],
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking_channel_zh": "常设展免预约凭护照原件北门登记入馆",
+        "booking_url": "https://www.capitalmuseum.org.cn/"
       },
       "intro_short_zh": "用展品了解北京城与地方生活",
       "intro_short_en": "Connect Beijing's city history with everyday life.",
@@ -4724,21 +5336,24 @@
         "https://english.beijing.gov.cn/specials/centralaxis/landmarksalongthecentralaxis/index.html",
         "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
         "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf",
-        "https://english.beijing.gov.cn/quickguideservices/purchaseparktickets/"
+        "https://english.beijing.gov.cn/quickguideservices/purchaseparktickets/",
+        "https://s.visitbeijing.com.cn/attraction/101409"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "大门：旺季06:00-22:00、淡季06:30-22:00（21:00停入）；祈年殿/回音壁/圜丘：08:00开，旺季17:30停入/18:00闭、淡季16:30停入/17:00闭（逢周一闭馆，节假日除外）",
+      "hours_source": "https://www.templeofheavenpark.com",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 34,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "微信小程序“天坛官方服务平台”/“畅游公园”或现场外宾窗口",
+        "booking_url": "https://www.templeofheavenpark.com"
       },
       "intro_short_zh": "在祈年殿看层层蓝瓦圆顶",
       "intro_short_en": "See the Temple of Heaven's tiers of blue roof tiles.",
@@ -4831,6 +5446,126 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "北京市外语场馆介绍核对天文馆位置和展览类型"
+      }
+    },
+    {
+      "id": "pl_bj_universal_beijing_resort",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "北京环球度假区",
+      "name_en": "Universal Beijing Resort",
+      "aliases_zh": [
+        "北京环球影城",
+        "环球影城"
+      ],
+      "aliases_en": [
+        "Universal Studios Beijing"
+      ],
+      "address_zh": "北京市通州区京哈高速与东六环路交汇处西北角",
+      "address_en": "Tongzhou District, Beijing (Metro Universal Resort Station)",
+      "address_source": null,
+      "district_zh": "通州区",
+      "nearest_metro": {
+        "station_zh": "环球度假区站",
+        "station_en": "Universal Resort",
+        "line": "Line 1-Batong / Line 7",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.universalbeijingresort.com/en"
+        ]
+      },
+      "official_url": "https://www.universalbeijingresort.com/en",
+      "sources": [
+        "https://www.universalbeijingresort.com/en"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "experience",
+      "hours_zh": "按日期动态公布（常见09:00/10:00至19:00/21:00，以官方App为准）",
+      "hours_source": "https://www.universalbeijingresort.com/en",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "北京环球度假区官方App/官网/微信小程序",
+        "booking_url": "https://www.universalbeijingresort.com/en"
+      },
+      "intro_short_zh": "汇聚功夫熊猫与哈利波特等七大主题区的环球影城",
+      "intro_short_en": "Major theme park resort via Metro Lines 1/7 featuring Kung Fu Panda and Wizarding World.",
+      "intro_long_zh": "涵盖功夫熊猫盖世之地、哈利波特的魔法世界、变形金刚基地等七大主题景区，地铁1号线八通线及7号线直达，英文App与外籍护照入园流程成熟。",
+      "intro_long_en": "Accessible directly on Metro Lines 1-Batong and 7, Universal Beijing Resort features seven immersive lands including Kung Fu Panda Land of Awesomeness and full English visitor support.",
+      "visit_minutes": 480,
+      "best_time_zh": "避开周末与寒暑假高峰，提前在官方App录入护照信息",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_bj_wf_central",
+      "city": "beijing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "北京王府中環",
+      "name_en": "WF CENTRAL Beijing",
+      "aliases_zh": [
+        "王府中环"
+      ],
+      "aliases_en": [
+        "WF Central"
+      ],
+      "address_zh": "北京市东城区王府井大街269号",
+      "address_en": "269 Wangfujing Street, Dongcheng District, Beijing",
+      "address_source": "official",
+      "district_zh": "东城区",
+      "nearest_metro": {
+        "station_zh": "王府井站",
+        "station_en": "Wangfujing",
+        "line": "Line 1 / Line 8",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://wb.beijing.gov.cn/en/express/202508/t20250822_4181732.html"
+        ]
+      },
+      "official_url": "https://www.wfcentral.cn",
+      "sources": [
+        "https://www.wfcentral.cn",
+        "https://wb.beijing.gov.cn/en/express/202508/t20250822_4181732.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": "10:00-22:00（以商场公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "王府井核心高端商业及集中式“即买即退”退税点",
+      "intro_short_en": "Hongkong Land luxury hub on Wangfujing Street with centralized instant tax refunds.",
+      "intro_long_zh": "置地集团打造的王府井旗舰高端商业，保留四合院贝子府历史庭院，设有北京市集中式离境退税“即买即退”服务点，游完故宫可顺路逛街餐饮。",
+      "intro_long_en": "Set on Wangfujing Street with a restored Qing courtyard, WF CENTRAL pairs luxury retail and international dining with Beijing's centralized instant tax-refund desk.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -5009,21 +5744,23 @@
       "sources": [
         "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
         "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf",
-        "https://english.beijing.gov.cn/quickguideservices/purchaseparktickets/"
+        "https://english.beijing.gov.cn/quickguideservices/purchaseparktickets/",
+        "https://s.visitbeijing.com.cn/attraction/101407",
+        "https://www.summerpalace-china.com"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "大门：旺季06:00-20:00（19:00停入）、淡季06:30-19:00（18:00停入）；园中园：旺季08:00-18:30（18:00停入）、淡季08:30-17:00（16:30停入），园中园周一闭馆（节假日除外）",
+      "hours_source": "https://www.summerpalace-china.com",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 60,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信小程序“颐和园”/“畅游公园”或现场窗口",
+        "booking_url": "https://www.summerpalace-china.com"
       },
       "intro_short_zh": "沿昆明湖看皇家园林的山水布局",
       "intro_short_en": "Follow Kunming Lake through a former imperial garden.",
@@ -5049,6 +5786,71 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-07",
         "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_bj_yonghe_lama_temple",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "雍和宫",
+      "name_en": "Yonghe Temple (Lama Temple)",
+      "aliases_zh": [
+        "北京雍和宫"
+      ],
+      "aliases_en": [
+        "Lama Temple"
+      ],
+      "address_zh": "北京市东城区雍和宫大街12号",
+      "address_en": "12 Yonghegong Street, Dongcheng District, Beijing",
+      "address_source": "official",
+      "district_zh": "东城区",
+      "nearest_metro": {
+        "station_zh": "雍和宫站",
+        "station_en": "Yonghegong Lama Temple",
+        "line": "Line 2 / Line 5",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "http://english.beijing.gov.cn/latest/news/202201/t20220106_2584077.html"
+        ]
+      },
+      "official_url": "https://www.yonghegong.cn/",
+      "sources": [
+        "https://www.yonghegong.cn/",
+        "http://english.beijing.gov.cn/latest/news/202201/t20220106_2584077.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": "4月1日-10月31日09:00-17:00（16:30停入）；11月1日-次年3月31日09:00-16:30（16:00停入）",
+      "hours_source": "https://www.yonghegong.cn/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 25,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信公众号“雍和宫游客信众服务”实名分时预约（无现场售票）",
+        "booking_url": "https://www.yonghegong.cn/"
+      },
+      "intro_short_zh": "京城香火最盛的清代皇家藏传佛教寺院（须线上预约）",
+      "intro_short_en": "Beijing's premier Qing imperial Tibetan Buddhist temple; online booking required.",
+      "intro_long_zh": "由雍亲王府改建而成的皇家藏传佛教寺院，万福阁内供奉26米整木白檀香弥勒佛像。不设现场售票，外宾须通过官方渠道提前实名预约并可串联附近五道营胡同与国子监。",
+      "intro_long_en": "Once Emperor Yongzheng's palace, the Lama Temple houses a 26-meter sandalwood Maitreya Buddha. No on-site ticket window operates—book online in advance and pair with nearby Wudaoying Hutong.",
+      "visit_minutes": 90,
+      "best_time_zh": "工作日上午09:00刚开园时入寺避开香客高峰",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {
@@ -5226,21 +6028,22 @@
       "official_url": null,
       "sources": [
         "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
-        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf",
+        "https://www.yuanmingyuanpark.cn/"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-28",
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "旺季（4月1日-10月31日）06:00-21:00（19:00停入）；淡季（11月1日-次年3月31日）06:30-19:30（17:30停入）",
+      "hours_source": "https://www.yuanmingyuanpark.cn/",
       "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 25,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“圆明园遗址公园”官方微信公众号或各门区窗口",
+        "booking_url": "https://www.yuanmingyuanpark.cn/"
       },
       "intro_short_zh": "在圆明园从湖岸走到宫苑遗址",
       "intro_short_en": "Walk from lakes to palace ruins at the Old Summer Palace.",

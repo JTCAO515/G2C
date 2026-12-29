@@ -96,7 +96,7 @@ def test_reads_frozen_lio_places_v1_read_only_and_generates_valid_scaffolds(tmp_
         assert doc['schema'] == 'g2c-places-i18n.1'
         assert doc['base_version'] == 'g2c-places-app.1'
         assert doc['lang'] == lang
-        assert len(doc['entries']) == 474
+        assert len(doc['entries']) == 696
 
     assert generate_i18n.main([
         '--check',

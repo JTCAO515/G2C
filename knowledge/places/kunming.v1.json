@@ -77,6 +77,63 @@
       }
     },
     {
+      "id": "pl_km_crowne_plaza_city_centre",
+      "city": "kunming",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "昆明中心皇冠假日酒店",
+      "name_en": "Crowne Plaza Kunming City Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "昆明市盘龙区青年路399号",
+      "address_en": "399 Qingnian Road, Panlong District, Kunming, Yunnan 650011",
+      "address_source": "official",
+      "district_zh": "盘龙区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/us/en/kunming/kmgcc/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/crowneplaza/hotels/us/en/kunming/kmgcc/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/us/en/kunming/kmgcc/hoteldetail"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "upscale",
+      "intro_short_zh": "市中心青年路高性价比国际连锁商务休闲酒店",
+      "intro_short_en": "Central IHG Crowne Plaza near Nanping Street and Kunming Old Street",
+      "intro_long_zh": "位于昆明市中心青年路399号，步行可达南屏步行街、南强街巷与昆明老街，前往长水机场及昆明站交通顺畅。适合注重国际品牌标准与市中心性价比的海外旅客。",
+      "intro_long_en": "Centrally positioned at 399 Qingnian Road within walking distance of Nanqiang night market and Kunming Old Street, offering dependable IHG upscale comfort and foreign-guest support.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "IHG",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/us/en/kunming/kmgcc/hoteldetail"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
       "id": "pl_km_cuihu",
       "city": "kunming",
       "category": "attraction",
@@ -378,6 +435,240 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
         "note": "2026-12-03 补核。云南省委宣传部门2026年介绍官渡传习馆在云秀路古镇1幢3号，并介绍现存工艺、展陈和研学；高德 B0FFHI09W4 同名同1栋3号。当前散客课程与语言未填。2026-12-03 去掉已 404 的来源页。"
+      }
+    },
+    {
+      "id": "pl_km_fuzhaolou_jinjiang",
+      "city": "kunming",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "福照楼汽锅鸡（锦江店）",
+      "name_en": "Fuzhaolou Steam-Pot Chicken (Jinjiang)",
+      "aliases_zh": [
+        "福照楼"
+      ],
+      "aliases_en": [
+        "Fu Zhao Lou"
+      ],
+      "address_zh": "昆明市官渡区北京路98号锦江大酒店1楼",
+      "address_en": "1F, Jinjiang Hotel, 98 Beijing Road, Guandu District, Kunming",
+      "address_source": "official",
+      "district_zh": "官渡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.fuzhaolou.com/"
+        ]
+      },
+      "official_url": "https://www.fuzhaolou.com/",
+      "sources": [
+        "https://www.fuzhaolou.com/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "昆明知名滇菜老牌名店，招牌建水陶汽锅鸡与凉米线",
+      "intro_short_en": "Acclaimed Yunnan dining spot famous for clay steam-pot chicken",
+      "intro_long_zh": "昆明老牌滇菜代表，以不加水靠蒸汽凝结成汤的传统建水紫陶汽锅鸡闻名，同时提供宣威小炒肉、烤乳扇及夏秋季野生菌菜肴。锦江店近昆明火车站，另有老街胜利堂分店。",
+      "intro_long_en": "One of Kunming's most reliable traditional Yunnan restaurants, renowned for Jianshui clay steam-pot chicken alongside roasted rushan cheese and seasonal wild mushrooms.",
+      "cuisine_zh": "传统滇菜与建水汽锅鸡",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": false,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_km_grand_hyatt",
+      "city": "kunming",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "昆明君悦酒店",
+      "name_en": "Grand Hyatt Kunming",
+      "aliases_zh": [
+        "恒隆广场君悦酒店"
+      ],
+      "aliases_en": [],
+      "address_zh": "昆明市盘龙区崇礼街1号（昆明恒隆广场）",
+      "address_en": "1 Chongli Street (Spring City 66), Panlong District, Kunming, Yunnan 650051",
+      "address_source": "official",
+      "district_zh": "盘龙区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/grand-hyatt/en-US/kmggh-grand-hyatt-kunming"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/grand-hyatt/en-US/kmggh-grand-hyatt-kunming",
+      "sources": [
+        "https://www.hyatt.com/grand-hyatt/en-US/kmggh-grand-hyatt-kunming"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "坐落市中心恒隆广场的昆明最新旗舰奢华凯悦酒店",
+      "intro_short_en": "Contemporary flagship Grand Hyatt at downtown Spring City 66",
+      "intro_long_zh": "位于昆明核心商圈恒隆广场（崇礼街1号），直连地铁2/3号线东风广场站，融合云南石林与铜艺美学设计。作为昆明最新一代国际奢华酒店，英文服务与餐饮硬件均处全城前列。",
+      "intro_long_en": "Set in downtown Spring City 66 at 1 Chongli Street (linked to Dongfeng Square Metro Lines 2 & 3), blending Yunnan design touches with Kunming's newest five-star international service.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "Hyatt",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.hyatt.com/grand-hyatt/en-US/kmggh-grand-hyatt-kunming"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_km_green_lake_hotel",
+      "city": "kunming",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "昆明中维翠湖宾馆",
+      "name_en": "Green Lake Hotel Kunming",
+      "aliases_zh": [
+        "翠湖宾馆"
+      ],
+      "aliases_en": [
+        "Zhongwei Green Lake Hotel"
+      ],
+      "address_zh": "昆明市五华区翠湖南路6号",
+      "address_en": "6 Cuihu South Road, Wuhua District, Kunming, Yunnan 650031",
+      "address_source": "official",
+      "district_zh": "五华区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://m.zhongweigreenlake.cn/en"
+        ]
+      },
+      "official_url": "https://m.zhongweigreenlake.cn/en",
+      "sources": [
+        "https://m.zhongweigreenlake.cn/en"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "紧邻翠湖公园与陆军讲武堂的昆明历史地标涉外宾馆",
+      "intro_short_en": "Historic Kunming landmark hotel directly facing Green Lake Park",
+      "intro_long_zh": "始建于1956年、坐落于翠湖南路6号，出门即达翠湖公园与云南陆军讲武堂旧址，闹中取静。作为昆明长期接待海内外贵宾的经典五星酒店，具备英文官网与完善涉外接待能力。",
+      "intro_long_en": "A storied 1956 Kunming institution directly across from Green Lake Park and steps from Yunnan Military Academy, offering tranquil lakeside walks and experienced international hospitality.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "本地知名涉外地标酒店，接待海外旅客经验成熟，具体外语服务以当日值班为准。",
+        "international_brand": null,
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://m.zhongweigreenlake.cn/en"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_km_intercontinental",
+      "city": "kunming",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "昆明洲际酒店",
+      "name_en": "InterContinental Kunming",
+      "aliases_zh": [
+        "滇池洲际酒店"
+      ],
+      "aliases_en": [],
+      "address_zh": "昆明市西山区滇池国家旅游度假区怡景路5号",
+      "address_en": "5 Yijing Road, Dianchi National Tourism Resort, Xishan District, Kunming, Yunnan 650228",
+      "address_source": "official",
+      "district_zh": "西山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/kunming/kmgyr/hoteldetail/rooms"
+        ]
+      },
+      "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/kunming/kmgyr/hoteldetail/rooms",
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/us/en/kunming/kmgyr/hoteldetail/rooms"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luxury",
+      "intro_short_zh": "毗邻滇池与海埂公园的花园式国际五星度假酒店",
+      "intro_short_en": "Garden resort-style InterContinental beside Dianchi Lake and Haigeng Park",
+      "intro_long_zh": "坐落于滇池国家旅游度假区怡景路5号，步行可达海埂大坝与云南民族村，冬季便于近观红嘴鸥。拥有500余间客房、多国餐厅及成熟IHG英文接待体系，适合休闲及家庭旅客。",
+      "intro_long_en": "Set in Dianchi Resort at 5 Yijing Road near Haigeng Park and Yunnan Nationalities Village—an ideal garden base for winter gull-watching and family stays with reliable IHG English service.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "国际连锁品牌或涉外口碑酒店，支持护照登记入住，具体外卡与英语接待以入住前酒店确认为准。",
+        "international_brand": "IHG",
+        "evidence_zh": "核实自公开酒店品牌官网或权威指南页面（2026-12-28）。",
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/kunming/kmgyr/hoteldetail/rooms"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
       }
     },
     {

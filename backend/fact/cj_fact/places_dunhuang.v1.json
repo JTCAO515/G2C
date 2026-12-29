@@ -1,0 +1,506 @@
+{
+  "version": "g2c-places.1",
+  "city": "dunhuang",
+  "places": [
+    {
+      "id": "pl_dh_dunhuang_museum",
+      "city": "dunhuang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "敦煌市博物馆",
+      "name_en": "Dunhuang Museum",
+      "aliases_zh": [
+        "敦煌博物馆"
+      ],
+      "aliases_en": [
+        "Dunhuang City Museum"
+      ],
+      "address_zh": "甘肃省酒泉市敦煌市鸣山北路（敦煌市博物馆）",
+      "address_en": "North Mingshan Road (Dunhuang Museum), Dunhuang, Jiuquan, Gansu",
+      "address_source": null,
+      "district_zh": "敦煌市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "http://www.dhbwg.cn/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "http://www.dhbwg.cn/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "ADR-0018 免费公立博物馆（partner_links: false）；位于前往鸣沙山月牙泉主干道旁，乘市内3路公交或打车约10分钟可达。",
+      "subcategory": "museum",
+      "hours_zh": "旺季（5月-9月）约 09:00-18:30（17:30停入）；淡季（10月-次年4月）约 09:00-18:00（17:00停入）；周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "官方微信小程序或凭本人护照现场实名核验免费入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "免费丝路通史博物馆，珍藏汉简与莫高窟1:1复制窟。",
+      "intro_short_en": "Free museum showcasing Han wooden slips, Silk Road relics, and a replica cave.",
+      "intro_long_zh": "敦煌市博物馆外形融入汉代烽燧与古城墙建筑语言，系统展陈悬泉置汉简、藏经洞写经、丝路胡商文物及莫高窟第45窟高保真复制窟。免费开放且周一闭馆，建议置于莫高窟行程之前参观，或作为中午避开烈日的室内补课站。",
+      "intro_long_en": "Designed like a desert beacon tower, Dunhuang Museum displays Han-dynasty bamboo slips, Silk Road artifacts, and a full-scale replica of Mogao Cave 45. Free entry by real-name booking (closed Mondays)—an ideal midday heat refuge before visiting Mogao.",
+      "visit_minutes": 90,
+      "best_time_zh": "正午 12:00-15:00 躲避沙漠日晒暴晒，周二至周日开放",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dh_dunhuang_station",
+      "city": "dunhuang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "敦煌站",
+      "name_en": "Dunhuang Railway Station",
+      "aliases_zh": [
+        "敦煌火车站"
+      ],
+      "aliases_en": [
+        "Dunhuang Station"
+      ],
+      "address_zh": "甘肃省酒泉市敦煌市莫高镇新墩村",
+      "address_en": "Xindun Village, Mogao Town, Dunhuang, Jiuquan, Gansu",
+      "address_source": null,
+      "district_zh": "敦煌市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "兰州至敦煌夕发朝至卧铺列车在旺季颇受欢迎，可节省一晚住宿与白昼路程。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出站可乘公交专线或打车/网约车进市区（车程约15-20分钟）。",
+        "若搭乘兰新高铁在「柳园南站」下车，须换乘站前直通客车或提前预约拼车/包车（约1.5-2小时）方能抵达敦煌市区。"
+      ],
+      "to_city_en": [
+        "Take local shuttle buses or taxis/ride-hailing from Dunhuang Station to downtown (15-20 min).",
+        "If arriving by Lanzhou–Xinjiang HSR at Liuyuan South Station (柳园南站), transfer 1.5–2 hours by highway coach or pre-booked car to Dunhuang."
+      ],
+      "foreigner_tips_zh": [
+        "购票时务必区分「敦煌站」（城东10公里）与「柳园南站」（瓜州境内约120公里外），避免预留接驳时间不足。",
+        "请携购票所用护照原件进站，闸机无法识别时走人工检票口。"
+      ],
+      "foreigner_tips_en": [
+        "Check whether your 12306 ticket is for Dunhuang (敦煌, 10 km away) or Liuyuan South (柳园南, ~120 km away).",
+        "Carry the original passport used to book and use staffed gates if automated scanners cannot read it."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dh_jangala_dunhuang",
+      "city": "dunhuang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "敦煌碧玥酒店",
+      "name_en": "Jangala Dunhuang (SLH / Hilton)",
+      "aliases_zh": [
+        "碧玥酒店"
+      ],
+      "aliases_en": [
+        "Jangala Hotel Dunhuang"
+      ],
+      "address_zh": "甘肃省酒泉市敦煌市七里镇（鸣沙山绿洲片区）",
+      "address_en": "Qili Town (Mingsha Mountain Oasis area), Dunhuang, Jiuquan, Gansu",
+      "address_source": null,
+      "district_zh": "敦煌市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/zh-hans/hotels/dnhjdlx-jangala-dunhuang/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/zh-hans/hotels/dnhjdlx-jangala-dunhuang/",
+      "sources": [
+        "https://www.hilton.com/zh-hans/hotels/dnhjdlx-jangala-dunhuang/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "敦煌核心高端酒店旺季一房难求，建议与莫高窟A类票同步提前30天以上锁定；酒店可协助安排机场接机与西线包车。",
+      "subcategory": "resort",
+      "intro_short_zh": "接入希尔顿SLH体系的鸣沙山葡萄绿洲奢华精品酒店。",
+      "intro_short_en": "Boutique desert-oasis luxury retreat in Hilton's SLH portfolio near Mingsha dunes.",
+      "intro_long_zh": "敦煌市区并无传统大型国际连锁品牌（如万豪、洲际标准门店），而敦煌碧玥酒店作为全球奢华精品酒店（SLH）成员接入希尔顿官网直订体系，背靠鸣沙山、置身葡萄绿洲，提供高私密性与国际化礼宾服务。",
+      "intro_long_en": "Because Dunhuang lacks standard Marriott or IHG chain properties, Jangala Dunhuang—part of Small Luxury Hotels of the World bookable on Hilton.com—offers rare international-standard boutique hospitality nestled inside a vineyard oasis beneath Mingsha Mountain.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Small Luxury Hotels of the World / Hilton Honors",
+        "evidence_zh": "敦煌碧玥酒店由希尔顿官方网站作为 SLH 合作奢华酒店正式上线并支持外籍旅客直订。",
+        "evidence": [
+          "https://www.hilton.com/zh-hans/hotels/dnhjdlx-jangala-dunhuang/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dh_mingsha_crescent_spring",
+      "city": "dunhuang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "鸣沙山月牙泉风景名胜区",
+      "name_en": "Mingsha Mountain and Crescent Spring",
+      "aliases_zh": [
+        "鸣沙山月牙泉",
+        "月牙泉",
+        "鸣沙山"
+      ],
+      "aliases_en": [
+        "Echoing-Sand Mountain and Crescent Lake",
+        "Crescent Spring"
+      ],
+      "address_zh": "甘肃省酒泉市敦煌市月牙泉镇鸣山路（城南约5公里）",
+      "address_en": "Mingshan Road, Yueyaquan Town (5 km south of downtown), Dunhuang, Gansu",
+      "address_source": null,
+      "district_zh": "敦煌市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Dunhuang2/1cfuqqftgb2fn.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Dunhuang2/1cfuqqftgb2fn.shtml",
+        "https://english.www.gov.cn/news/202509/23/content_WS68d1f64bc6d00fa19f7a2a2f.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "旺季（4月-10月）门票110元、淡季（11月-次年3月）55元；骑骆驼、滑沙、观光车另收费。注意防细沙进入手机充电口与相机镜头，并备足饮用水与防晒墨镜。",
+      "subcategory": "park",
+      "hours_zh": "夏秋旺季约 05:00/06:00-20:00；冬春淡季约 07:30-18:00（随日出日落时间动态微调，以官方当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 110,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「鸣沙山月牙泉」微信公众号或「游敦煌」小程序实名预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "沙水共生奇观，距敦煌城南5公里的沙漠日落胜地。",
+      "intro_short_en": "Iconic singing sand dunes cradling an oasis spring just 5 km south of Dunhuang.",
+      "intro_long_zh": "鸣沙山与月牙泉以「沙不袭泉、泉不枯竭」的千年地貌奇观闻名，距市区仅约5公里。门票首日入园起3天有效，便于游客分别体验清晨清凉登沙山与傍晚骑骆驼、看大漠日落及夏夜万人星空合唱（具体以当季活动为准）。",
+      "intro_long_en": "Only 5 km south of downtown Dunhuang, golden singing dunes encircle the crescent-shaped oasis spring. Tickets remain valid for three days from first entry—ideal for entering late afternoon to dodge desert heat, ride camels, and watch sunset illuminate the pavilion.",
+      "visit_minutes": 180,
+      "best_time_zh": "4-10月强烈建议 17:00 后入园（西北日落晚至20:30-21:00）；或清晨刚开园进沙山",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dh_mogao_caves",
+      "city": "dunhuang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "莫高窟",
+      "name_en": "Mogao Caves (Mogao Grottoes)",
+      "aliases_zh": [
+        "敦煌莫高窟",
+        "千佛洞"
+      ],
+      "aliases_en": [
+        "Caves of the Thousand Buddhas",
+        "Dunhuang Caves"
+      ],
+      "address_zh": "甘肃省酒泉市敦煌市东南25公里鸣沙山东麓（先至莫高窟数字展示中心检票乘车）",
+      "address_en": "25 km southeast of Dunhuang (board shuttles at Mogao Digital Exhibition Center first)",
+      "address_source": null,
+      "district_zh": "敦煌市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.dha.ac.cn/skxl/mgk.htm",
+          "https://whc.unesco.org/en/list/440/"
+        ]
+      },
+      "official_url": "https://www.mgk.org.cn/",
+      "sources": [
+        "https://www.mgk.org.cn/",
+        "https://www.dha.ac.cn/skxl/mgk.htm",
+        "https://www.dha.ac.cn/info/1019/5476.htm",
+        "https://whc.unesco.org/en/list/440/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "ADR-0018 官方独家预约场馆（partner_links: false），严防第三方加价代抢或冒充A类票！外籍游客持护照预约后，参观当日须携护照原件到莫高窟数字展示中心人工窗口换取凭证；窟内严禁拍照录像、禁带大包与自拍杆，需免费寄存。有深度兴趣者可在窟区现场凭正票另购特窟票。",
+      "subcategory": "history",
+      "hours_zh": "旺季（4月1日-11月30日）08:00-18:00；淡季（12月1日-次年3月31日）09:00-17:00（具体检票场次按预约时段严格执行）",
+      "hours_source": "https://www.dha.ac.cn/info/1019/5476.htm",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 238,
+        "closed_weekdays": [],
+        "booking_channel_zh": "莫高窟参观预约网（mgk.org.cn）或官方微信小程序提前30天实名预约",
+        "booking_url": "https://www.mgk.org.cn/"
+      },
+      "intro_short_zh": "世界文化遗产佛教石窟艺术宝库，A类票须提前30天官方预约。",
+      "intro_short_en": "UNESCO Buddhist cave art treasure; official Class A tickets open 30 days ahead.",
+      "intro_long_zh": "始凿于公元366年的莫高窟现存492个壁画彩塑洞窟，是丝绸之路最重要艺术殿堂。必须通过唯一官方渠道提前实名预约：A类票（旺季238元/淡季140元，提前30天开售）含数字展示中心两部电影、8个实体窟（淡季10个）及专职讲解；B类应急票（100元）仅看4窟且不含观影。",
+      "intro_long_en": "Carved from AD 366, UNESCO-listed Mogao preserves 492 painted Buddhist grottoes. Book exclusively via mgk.org.cn or its WeChat mini program up to 30 days ahead: Class A tickets (CNY 238 peak / 140 off-peak) include 2 digital dome films, 8 caves (10 off-peak), guided tour, and shuttle; Class B emergency tickets (CNY 100) cover only 4 caves with no films.",
+      "visit_minutes": 210,
+      "best_time_zh": "提前30天早上08:00蹲守官方A类票；12月-次年3月淡季票价更低且可多看2个实体窟、人流稀少",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dh_silk_road_dunhuang_hotel",
+      "city": "dunhuang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "敦煌山庄",
+      "name_en": "The Silk Road Dunhuang Hotel",
+      "aliases_zh": [
+        "敦煌山庄酒店"
+      ],
+      "aliases_en": [
+        "Dunhuang Villa",
+        "Dunhuang Shanzhuang"
+      ],
+      "address_zh": "甘肃省酒泉市敦煌市敦月路（近鸣沙山景区）",
+      "address_en": "Dunyue Road (near Mingsha Mountain), Dunhuang, Jiuquan, Gansu",
+      "address_source": null,
+      "district_zh": "敦煌市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "http://www.dunhuangshanzhuang.com/"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "http://www.dunhuangshanzhuang.com/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "夏秋旺季房态紧张，需提前预订；亦可通过酒店前台协调敦煌西线（阳关/玉门关/雅丹）包车。",
+      "subcategory": "resort",
+      "intro_short_zh": "毗邻鸣沙山的汉唐丝路庭院式老牌涉外度假酒店。",
+      "intro_short_en": "Iconic Silk Road courtyard hotel overlooking Mingsha sand dunes.",
+      "intro_long_zh": "敦煌山庄坐落于鸣沙山脚下，采用仿古丝路土坯院落与汉唐楼阁建筑风格，长期接待海内外丝路旅行团及散客，其摘星阁露台可直望绵延沙丘与夜空。适合追求浓厚大漠氛围的外籍旅客。",
+      "intro_long_en": "Built in classic mudbrick-and-timber Silk Road courtyard style beside Mingsha Mountain, The Silk Road Dunhuang Hotel has long hosted international travelers and is famed for sunset and stargazing views from its open terrace.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "老牌丝路国际接待度假酒店，官网公开中英文信息及总机（+86-0937-8882088）。",
+        "international_brand": null,
+        "evidence_zh": "酒店官方站点（dunhuangshanzhuang.com）面向海内外宾客提供预订与联络服务。",
+        "evidence": [
+          "http://www.dunhuangshanzhuang.com/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dh_yangguan",
+      "city": "dunhuang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "阳关景区（阳关博物馆）",
+      "name_en": "Yangguan Pass Scenic Area",
+      "aliases_zh": [
+        "阳关",
+        "阳关遗址",
+        "敦煌阳关"
+      ],
+      "aliases_en": [
+        "Yang Pass",
+        "Yangguan Museum"
+      ],
+      "address_zh": "甘肃省酒泉市敦煌市阳关镇龙勒村（市区西南约70公里）",
+      "address_en": "Longle Village, Yangguan Town (70 km southwest of downtown), Dunhuang, Gansu",
+      "address_source": null,
+      "district_zh": "敦煌市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.dhymg.com/sys-nr/?g=49"
+        ]
+      },
+      "official_url": "https://www.dhymg.com/sys-nr/?g=49",
+      "sources": [
+        "https://www.dhymg.com/sys-nr/?g=49",
+        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Dunhuang2/1cfuqqftgb2fn.shtml"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "与玉门关相距约70公里戈壁路程，现同属阳关玉门关大旅游区但分点购票；戈壁风沙大、紫外线强，备足水与防晒。",
+      "subcategory": "history",
+      "hours_zh": "约 08:30-18:00（18:00停售停入，季节微调以景区公告为准）",
+      "hours_source": "https://www.dhymg.com/sys-nr/?g=49",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 50,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「游敦煌」小程序或景区现场购票（观光车另计约10元）",
+        "booking_url": "https://www.dhymg.com/sys-nr/?g=49"
+      },
+      "intro_short_zh": "「西出阳关无故人」的汉代丝路南道边塞烽燧遗址。",
+      "intro_short_en": "Historic Han-dynasty Silk Road frontier pass immortalized in Tang poetry.",
+      "intro_long_zh": "因王维诗句「西出阳关无故人」闻名千古的汉代丝绸之路南道重要关隘，包含阳关博物馆与古董滩上的汉代墩墩山烽燧遗址，可体验签发通关文牒出关仪式，远眺大漠绿洲交界风光。",
+      "intro_long_en": "Immortalized by Tang poet Wang Wei, Yangguan guarded the southern Silk Road out of the Hexi Corridor. Visitors explore the Yangguan Museum and ride out to the solitary Han beacon tower overlooking the Gobi desert.",
+      "visit_minutes": 120,
+      "best_time_zh": "上午作为敦煌西线首站游览，午后顺路前往玉门关与雅丹看日落",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dh_yumenguan",
+      "city": "dunhuang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "玉门关遗址景区",
+      "name_en": "Yumenguan (Jade Gate Pass) Site",
+      "aliases_zh": [
+        "玉门关",
+        "小方盘城",
+        "汉长城遗址"
+      ],
+      "aliases_en": [
+        "Yumen Pass",
+        "Jade Gate Pass"
+      ],
+      "address_zh": "甘肃省酒泉市敦煌市西北约90公里戈壁滩",
+      "address_en": "Gobi Desert, 90 km northwest of downtown Dunhuang, Gansu",
+      "address_source": null,
+      "district_zh": "敦煌市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.dhymg.com/sys-nr/?g=49",
+          "https://whc.unesco.org/en/tentativelists/5335/"
+        ]
+      },
+      "official_url": "https://www.dhymg.com/sys-nr/?g=49",
+      "sources": [
+        "https://www.dhymg.com/sys-nr/?g=49",
+        "https://whc.unesco.org/en/tentativelists/5335/"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "实体建筑为极简风化夯土残迹，切勿按现代仿古影视城预期；沿途遮阴极少，做好防风沙与补水。",
+      "subcategory": "history",
+      "hours_zh": "约 08:30-18:00（随淡旺季微调，以景区当日公告为准）",
+      "hours_source": "https://www.dhymg.com/sys-nr/?g=49",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 70,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「游敦煌」小程序或景区现场购票（含景交车参考约70元）",
+        "booking_url": "https://www.dhymg.com/sys-nr/?g=49"
+      },
+      "intro_short_zh": "丝路世界遗产夯土关城小方盘城与汉代长城遗址。",
+      "intro_short_en": "UNESCO Silk Road rammed-earth frontier fortress and Han Great Wall ruins.",
+      "intro_long_zh": "「春风不度玉门关」的历史实证，现存小方盘城夯土遗址、河仓城粮仓遗址与两千年前芦苇红柳层筑的汉长城残垣。遗址呈现苍凉极简的戈壁夯土美学，作为世界遗产丝路节点常与阳关、雅丹组成敦煌西线一日游。",
+      "intro_long_en": "A UNESCO Silk Road component site in the stark Gobi desert, Yumenguan encompasses the rammed-earth Xiaofangpan fortress, Hecang granary, and Han-dynasty Great Wall remnants layered with desert reeds—best visited on the Dunhuang West Loop.",
+      "visit_minutes": 120,
+      "best_time_zh": "午后光线斜射夯土城墙质感最突出，顺路衔接雅丹日落",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}
