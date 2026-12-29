@@ -1,0 +1,145 @@
+{
+  "version": "g2c-sourcing-markets.1",
+  "hub_id": "shenzhen",
+  "city_slug": "shenzhen",
+  "adcode": "440300",
+  "parent_adcode": "440000",
+  "name": {
+    "zh": "深圳供应链产业带",
+    "en": "Shenzhen Sourcing Hub"
+  },
+  "specialty": {
+    "zh": "消费电子元器件、智能硬件打样（华强北）与珠宝金饰供应链（水贝）",
+    "en": "Electronics components, smart-hardware prototyping (Huaqiangbei), and jewelry wholesale (Shuibei)"
+  },
+  "reviewed_on": "2026-12-29",
+  "review_by": "2027-03-29",
+  "verification_status": "curated_baseline_verify_onsite",
+  "verification_note": "Permanent wholesale market directory and metro access reviewed on 2026-12-29; verify individual booth schedules onsite.",
+  "compliance": {
+    "counterfeit_excluded": true,
+    "adr_0010_advisory_only": true
+  },
+  "transit_cards": [
+    {
+      "id": "sz.transit.huaqiangbei",
+      "name_zh": "华强北电子商圈",
+      "name_en": "Huaqiangbei Electronics District",
+      "address_zh": "深圳市福田区华强北路步行街",
+      "metro_zh": "地铁2号线 / 7号线 华强北站，或地铁1号线 华强路站",
+      "metro_en": "Metro Line 2 / Line 7 (Huaqiang North) or Line 1 (Huaqiang Road)",
+      "note_zh": "从香港西九龙乘高铁14分钟可达福田站，转地铁2号线2站即达华强北。",
+      "note_en": "14 min by HSR from Hong Kong West Kowloon to Futian Station, then 2 stops on Metro Line 2."
+    },
+    {
+      "id": "sz.transit.shuibei",
+      "name_zh": "深圳水贝珠宝商圈",
+      "name_en": "Shenzhen Shuibei Jewelry District",
+      "address_zh": "深圳市罗湖区贝丽北路 / 水贝一路一带",
+      "metro_zh": "地铁7号线 水贝站 / 地铁3号线、7号线 田贝站",
+      "metro_en": "Metro Line 7 (Shuibei) or Lines 3 & 7 (Tianbei)",
+      "note_zh": "大宗珠宝样品出境请提前核对海关申报要求与随身保险。",
+      "note_en": "Verify customs declaration rules and transit insurance before carrying high-value jewelry samples across borders."
+    }
+  ],
+  "markets": [
+    {
+      "id": "sz.huaqiangbei-seg",
+      "name_zh": "华强北赛格电子市场",
+      "name_en": "Huaqiangbei SEG Electronics Market",
+      "category": "electronics_components",
+      "address_zh": "深圳市福田区华强北路1002号（赛格广场1–10层）",
+      "metro_zh": "地铁1号线 华强路站 A 口 / 地铁2号线、7号线 华强北站",
+      "metro_en": "Metro Line 1 (Huaqiang Road Exit A) or Lines 2 & 7 (Huaqiang North)",
+      "hours_zh": "约 10:00–18:00（部分元器件柜台周日休息）",
+      "hours_en": "Approx. 10:00-18:00 (some IC counters close on Sundays)",
+      "floors": [
+        {
+          "floor": "F1–F2",
+          "focus_zh": "IC 芯片、电容电阻、连接器、传感器与开关件现货柜台",
+          "focus_en": "ICs, passives, connectors, sensors, and electromechanical component counters"
+        },
+        {
+          "floor": "F3–F6",
+          "focus_zh": "开发板、模块、工控配件、测试仪表与硬件打样配套",
+          "focus_en": "Dev boards, modules, industrial electronics, test meters, and prototyping kits"
+        },
+        {
+          "floor": "F7–F10",
+          "focus_zh": "电子元器件贸易展厅、电源方案商与小批量 PCBA 接单处",
+          "focus_en": "Component distributors, power-solution studios, and small-batch PCBA order offices"
+        }
+      ],
+      "buyer_tips_zh": [
+        "采购关键 IC/芯片务必索要批次号与原厂授权渠道证明，必要时送周边第三方专业检测实验室做外观/电性能抽检。",
+        "电子产品出口欧美澳必须提前确认 CE / FCC / UL / RoHS / UN38.3（含锂电池）测试报告。"
+      ],
+      "buyer_tips_en": [
+        "For critical ICs, request batch lot codes and authorized distributor traceability, and use independent testing labs when needed.",
+        "Always confirm CE, FCC, UL, RoHS, and UN38.3 (for lithium batteries) test reports before bulk ordering."
+      ]
+    },
+    {
+      "id": "sz.huaqiang-electronic-world",
+      "name_zh": "华强电子世界（一号店 / 二号店）",
+      "name_en": "Huaqiang Electronic World (Buildings 1 & 2)",
+      "category": "consumer_electronics_oem",
+      "address_zh": "深圳市福田区华强北路1019号 / 1020号",
+      "metro_zh": "地铁2号线 / 7号线 华强北站 A/B 口",
+      "metro_en": "Metro Line 2 / Line 7, Huaqiang North Station (Exit A/B)",
+      "hours_zh": "约 10:00–18:30",
+      "hours_en": "Approx. 10:00-18:30",
+      "floors": [
+        {
+          "floor": "F1–F2",
+          "focus_zh": "LED 灯带照明、充电配件、线材连接器与电源适配器",
+          "focus_en": "LED lighting, charging accessories, cables, connectors, and power adapters"
+        },
+        {
+          "floor": "F3–F6",
+          "focus_zh": "智能家居模块、安防监控、消费电子 OEM/ODM 贴牌展厅",
+          "focus_en": "Smart-home modules, security cameras, and private-label consumer electronics OEM/ODM booths"
+        }
+      ],
+      "buyer_tips_zh": [
+        "优先对接自有 SMT 产线或宝安/龙华/东莞工厂驻点展厅，询问私模开模费与公模贴牌起订量。",
+        "含充电宝或内置锂电样品须遵守航空与顺丰国际含电寄送申报规定。"
+      ],
+      "buyer_tips_en": [
+        "Prioritize factory-owned booths with SMT lines in Bao'an/Longhua/Dongguan; compare private-mold tooling vs standard-housing OEM MOQ.",
+        "Samples containing lithium batteries must follow airline and SF International battery declaration rules."
+      ]
+    },
+    {
+      "id": "sz.shuibei-jewelry",
+      "name_zh": "水贝珠宝交易中心（水贝国际 / 水贝万山 / 水贝金座）",
+      "name_en": "Shuibei Jewelry Trading Hub (IBC / Wanshan / Jinzuo)",
+      "category": "jewelry_wholesale",
+      "address_zh": "深圳市罗湖区贝丽北路与水贝一路交汇处",
+      "metro_zh": "地铁7号线 水贝站 B 口 / 地铁3号线、7号线 田贝站 F 口",
+      "metro_en": "Metro Line 7 (Shuibei Exit B) or Lines 3 & 7 (Tianbei Exit F)",
+      "hours_zh": "约 10:00–18:30",
+      "hours_en": "Approx. 10:00-18:30",
+      "floors": [
+        {
+          "floor": "B1–F2",
+          "focus_zh": "足金、K 金、925 银饰按当日金价加克工费透明计价批发区",
+          "focus_en": "Fine gold, 18K gold, and 925 sterling silver wholesale priced transparently by spot weight + crafting fee"
+        },
+        {
+          "floor": "F3–F5",
+          "focus_zh": "培育钻石、彩宝珍珠裸石与海外独立品牌珠宝定制工作室",
+          "focus_en": "Lab-grown diamonds, gemstones, pearls, and bespoke OEM jewelry studios"
+        }
+      ],
+      "buyer_tips_zh": [
+        "水贝普遍采用「实时金价 × 克重 + 工费」报价模式，谈大货时重点对比每克工费与损耗率。",
+        "商圈内设有国家珠宝玉石质量检验检测中心（NGTC）等持牌检测点，贵重材质建议当场送检出具证书。"
+      ],
+      "buyer_tips_en": [
+        "Pricing follows transparent spot bullion rate × gram weight + crafting fee; negotiate per-gram crafting fee and wastage for bulk orders.",
+        "Use licensed on-site gemological labs (such as NGTC) to independently certify precious metals and stones."
+      ]
+    }
+  ]
+}

@@ -1,17 +1,98 @@
-"""SERVICE-REQUEST@1 grammar and transitions (contracts/service-request/V1.md).
+"""SERVICE-REQUEST@1 grammar, extensible service-type registry, and transitions (contracts/service-request/V1.md).
 
 No storage, no I/O. W9-2 (#1769) builds the repository on these definitions.
+Build 111-B generalizes the single-value `'gz_business_escort_zh_en'` lock into an extensible
+``SERVICE_TYPES`` registry (while keeping ``SERVICE_TYPE`` and all legacy state transitions 100%
+backward compatible).
 """
 from __future__ import annotations
 
 import datetime
 import json
 import re
+from types import MappingProxyType
+from typing import Mapping
 import unicodedata
 from dataclasses import dataclass
 
+# Legacy default constant preserved for 100% backward compatibility with existing callers/tests.
 SERVICE_TYPE = 'gz_business_escort_zh_en'
 MAX_BODY = 8192
+
+
+@dataclass(frozen=True)
+class ServiceTypeSpec:
+    """Registered human-service offering under SERVICE-REQUEST@1 (ADR-0009 & ADR-0010 §5)."""
+
+    code: str
+    scene_pack: str
+    default_language: str
+    city_scope: str  # 'single_city' | 'multi_city' | 'national'
+    supported_cities: tuple[str, ...]  # empty tuple => national (any GB/T 2260 city)
+    allowed_time_windows: tuple[str, ...]
+    title_en: str
+    title_zh: str
+    payment_mode: str = 'outside_app'
+    adr_0010_no_signing_or_payment_proxy: bool = True
+
+
+_STANDARD_WINDOWS: tuple[str, ...] = ('half_day_am', 'half_day_pm', 'full_day')
+
+SERVICE_TYPES: Mapping[str, ServiceTypeSpec] = MappingProxyType({
+    'gz_business_escort_zh_en': ServiceTypeSpec(
+        code='gz_business_escort_zh_en',
+        scene_pack='business',
+        default_language='zh_en',
+        city_scope='single_city',
+        supported_cities=('guangzhou',),
+        allowed_time_windows=_STANDARD_WINDOWS,
+        title_en='Guangzhou Business Escort (ZH/EN)',
+        title_zh='广州中英商务陪同',
+    ),
+    'canton_fair_escort': ServiceTypeSpec(
+        code='canton_fair_escort',
+        scene_pack='business',
+        default_language='zh_en',
+        city_scope='single_city',
+        supported_cities=('guangzhou',),
+        allowed_time_windows=_STANDARD_WINDOWS,
+        title_en='Canton Fair Buyer Escort & Transport',
+        title_zh='广交会采购商陪同翻译与包车',
+    ),
+    'sourcing_market_interpreter': ServiceTypeSpec(
+        code='sourcing_market_interpreter',
+        scene_pack='sourcing',
+        default_language='zh_en',
+        city_scope='multi_city',
+        supported_cities=('guangzhou', 'shenzhen', 'foshan', 'yiwu'),
+        allowed_time_windows=_STANDARD_WINDOWS,
+        title_en='Wholesale Market Buyer Interpreter & Driver Escort',
+        title_zh='批发市场买手翻译与包车陪同',
+    ),
+    'multi_city_business_escort': ServiceTypeSpec(
+        code='multi_city_business_escort',
+        scene_pack='business',
+        default_language='zh_en',
+        city_scope='national',
+        supported_cities=(),
+        allowed_time_windows=_STANDARD_WINDOWS,
+        title_en='Multi-City Business Interpreter & Escort',
+        title_zh='多城商旅双语陪同与包车',
+    ),
+})
+
+ALLOWED_SERVICE_TYPES: frozenset[str] = frozenset(SERVICE_TYPES)
+
+
+def get_service_type(code: str) -> ServiceTypeSpec | None:
+    if not isinstance(code, str):
+        return None
+    return SERVICE_TYPES.get(code)
+
+
+def is_valid_service_type(code: str) -> bool:
+    return isinstance(code, str) and code in SERVICE_TYPES
+
 
 STATES = ('draft', 'user_confirmed', 'submitted', 'accepted', 'quoted', 'arranged', 'in_progress',
           'completed', 'user_cancelled', 'unavailable', 'outcome_unknown')
@@ -78,6 +159,14 @@ class Submission:
     def client_request_id(self) -> str:
         return self.fields['client_request_id']
 
+    @property
+    def service_type(self) -> str:
+        return self.fields['service_type']
+
+    @property
+    def service_type_spec(self) -> ServiceTypeSpec:
+        return SERVICE_TYPES[self.fields['service_type']]
+
     def shared_with_escort(self) -> list[str]:
         f = self.fields
         out = ['customer_name', 'language', 'service_date', 'time_window', 'venue']
@@ -100,7 +189,8 @@ def parse_submission(original: bytes) -> Submission:
         raise InvalidInput('keys')
     if not isinstance(value['client_request_id'], str) or not _ID.fullmatch(value['client_request_id']):
         raise InvalidInput('client_request_id')
-    if value['service_type'] != SERVICE_TYPE:
+    spec = get_service_type(value['service_type'])
+    if spec is None:
         raise InvalidInput('service_type')
     if not isinstance(value['service_date'], str) or not _DATE.fullmatch(value['service_date']):
         raise InvalidInput('service_date')
@@ -108,7 +198,7 @@ def parse_submission(original: bytes) -> Submission:
         datetime.date.fromisoformat(value['service_date'])
     except ValueError as exc:
         raise InvalidInput('service_date') from exc
-    if value['time_window'] not in ('half_day_am', 'half_day_pm', 'full_day'):
+    if value['time_window'] not in spec.allowed_time_windows:
         raise InvalidInput('time_window')
     _text(value['venue'], 200, nonblank=True)
     _text(value['customer_name'], 40, nonblank=True)

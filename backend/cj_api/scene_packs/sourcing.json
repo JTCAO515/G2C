@@ -1,0 +1,45 @@
+{
+  "version": "g2c-scene-pack.1",
+  "scene_pack": "sourcing",
+  "title": {"en": "China Sourcing Pro", "zh": "中国供应链买手"},
+  "note": "Build 111-B (#B03): Four-hub sourcing workspace (Guangzhou, Shenzhen, Foshan, Yiwu). Default fail-closed; strictly adheres to ADR-0010 §5 and anti-counterfeit policy.",
+  "languages": ["en", "zh"],
+  "cities": ["guangzhou", "shenzhen", "foshan", "yiwu"],
+  "knowledge": [],
+  "tools": ["show-cards", "taxi", "translation", "return-hotel", "nearby", "metro-guide", "payment-guide", "currency", "scan"],
+  "flows": [
+    {"id": "wholesale-market-sourcing",
+     "title": {"en": "Wholesale market sourcing workflow", "zh": "专业批发市场寻源流程"},
+     "steps": [
+       {"en": "Confirm the target hub, market building, floor specialty and closing hour before departing.",
+        "zh": "出发前核对目标产业带、市场楼层品类与闭市时间。"},
+       {"en": "Prepare bilingual negotiation ShowCards for MOQ, EXW/FOB pricing, sample lead time and compliance certificates.",
+        "zh": "提前准备好 MOQ、EXW/FOB 报价、打样交期与认证报告双语谈判出示卡。"},
+       {"en": "Save sample photos, booth numbers, unit prices and WeChat notes strictly inside the on-device encrypted Sourcing Vault.",
+        "zh": "将样品图引用、档口号、报价与微信备注加密保存在本机 Sourcing Vault 中。"},
+       {"en": "Use SF International sample export for heavy samples and consult licensed third-party QC (QIMA/SGS) before bulk orders.",
+        "zh": "重件样品可通过顺丰国际直寄回国，大货下单前对接持牌第三方验货机构（QIMA/SGS）。"}
+     ]}
+  ],
+  "risk_rules": [
+    {"id": "no-signing-or-paying",
+     "rule": {"en": "Never sign contracts, negotiate binding deals or pay supplier invoices on the buyer's behalf.",
+              "zh": "绝不代表买手签约、代为谈判承诺或代付供应商货款。"}},
+    {"id": "no-inspection-or-vouching",
+     "rule": {"en": "Never perform quality inspections, certify factory compliance or guarantee supplier credit; QC and freight belong to licensed third parties.",
+              "zh": "不代为验货背书或提供供应商信用担保，质检与跨境货代均由持牌第三方机构独立履约。"}},
+    {"id": "no-counterfeit-markets",
+     "rule": {"en": "Never list, recommend or route buyers to counterfeit, replica or IP-infringing markets.",
+              "zh": "严禁收录、推荐或引导前往任何仿牌、高仿或侵权商品市场。"}},
+    {"id": "private-vault-isolation",
+     "rule": {"en": "Private supplier quotes, business cards and sample notes stay encrypted on-device and never enter shared catalogues or AI training pools.",
+              "zh": "供应商名片、报价与样品档案属于买手私有商密，仅端侧加密保存，严禁进入公共知识库或模型训练池。"}}
+  ],
+  "commitments": [
+    {"id": "sourcing-workspace",
+     "upto": {"en": "Hub market guides, encrypted on-device sample CRM, bilingual negotiation cards and third-party logistics/QC hand-offs prepared.",
+              "zh": "准备完成：产业带楼层作战图、端侧加密样品档案、双语谈判卡与第三方寄样/验货引导。"},
+     "evidence": {"en": "What the buyer can view and export locally in the app.",
+                  "zh": "买手在 App 内可见并可在本地导出的清单与卡片。"}}
+  ]
+}

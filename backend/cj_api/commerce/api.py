@@ -109,6 +109,16 @@ from .readiness import (
     TripStopInput,
     derive_trip_readiness_kit,
 )
+from .sourcing_pro import (
+    InMemorySourcingProStore,
+    SampleShipmentBridgeRequest,
+    SourcingComplianceError,
+    SourcingProDisabledError,
+    SourcingProError,
+    build_sourcing_partner_referral,
+    build_sourcing_pro_catalog_snapshot,
+    estimate_sample_shipping_bridge,
+)
 from .receipts.expense_export import (
     ExpenseCategory,
     ExpenseReceiptError,
@@ -217,6 +227,8 @@ class SlidingWindowRateLimiter:
             'trip_share_create': (20, 60.0),
             'trip_share_read': (60, 60.0),
             'trip_share_vote': (30, 60.0),
+            'sourcing_pro_read': (60, 60.0),
+            'sourcing_pro_action': (20, 60.0),
         })
         self._clock = clock
         self._lock = threading.Lock()
@@ -358,6 +370,7 @@ class CommerceServices:
     airwallex_client: AirwallexHKCheckoutClient | None = None
     apple_jws_verifier: AppleTransactionJwsVerifier | None = None
     trip_pass_store: InMemoryTripPassStore = field(default_factory=InMemoryTripPassStore)
+    sourcing_pro_store: InMemorySourcingProStore = field(default_factory=InMemorySourcingProStore)
     coupon_engine: MemberCouponEngine = field(default_factory=MemberCouponEngine)
     handoff_store: WebToAppHandoffStore = field(default_factory=WebToAppHandoffStore)
     trip_share_repo: InMemoryTripShareRepository = field(default_factory=InMemoryTripShareRepository)
@@ -482,7 +495,7 @@ class InternationalParcelQuoteRequest(BaseModel):
     weight_kg: float = Field(gt=0, le=70.0)
     declared_category: str = Field(min_length=1, max_length=80)
     item_description: str = Field(min_length=1, max_length=300)
-    declared_value_minor: int = Field(ge=0)
+    declared_value_minor: int = Field(ge=0, le=100_000_000)
     currency: str = Field(default='CNY', min_length=3, max_length=3)
     sender_handover_note: str = Field(default='', max_length=300)
     remark: str = Field(default='', max_length=300)
@@ -537,6 +550,32 @@ class ExpensePackExportRequest(BaseModel):
     trip_title: str = Field(default='China Business Trip', min_length=1, max_length=120)
     target_currency: str = Field(default='USD', min_length=3, max_length=3)
     entries: list[ExpensePackEntryPayload] = Field(min_length=1, max_length=200)
+
+
+class SourcingSampleEstimateRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    origin_city: str = Field(min_length=1, max_length=64)
+    destination_country: str = Field(min_length=2, max_length=2)
+    weight_kg: float = Field(gt=0.0, le=70.0)
+    sample_category: str = Field(min_length=1, max_length=80)
+    item_description: str = Field(min_length=1, max_length=300)
+    declared_value_minor: int = Field(ge=0, le=100_000_000)
+    currency: str = Field(default='CNY', min_length=3, max_length=3)
+    sender_handover_note: str = Field(
+        default='Market booth or hotel front desk pickup (no room number)',
+        max_length=300,
+    )
+    remark: str = Field(default='', max_length=300)
+    locale: str = Field(default='en', min_length=2, max_length=16)
+
+
+class SourcingPartnerReferralRequest(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
+    partner_id: str = Field(min_length=1, max_length=32)
+    hub_id: str | None = Field(default=None, max_length=32)
+    locale: str = Field(default='en', min_length=2, max_length=16)
 
 
 def _require_caller(services: CommerceServices, request: Request) -> CallerIdentity:
@@ -3177,6 +3216,97 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         return JSONResponse(
             status_code=200,
             content={'revoked': True, 'short_id': short_id},
+            headers={'Cache-Control': 'private, no-store'},
+        )
+
+    @app.get('/v1/commerce/sourcing-pro/catalog')
+    def get_sourcing_pro_catalog(
+        request: Request,
+        surface: str = Query(default='ios_native', max_length=32),
+        locale: str = Query(default='en', max_length=16),
+    ) -> JSONResponse:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'sourcing_pro_read', caller.user_id)
+        if surface not in ('ios_native', 'web_checkout'):
+            raise HTTPException(status_code=400, detail='invalid_sourcing_surface')
+        return JSONResponse(
+            status_code=200,
+            content=build_sourcing_pro_catalog_snapshot(
+                surface=surface,
+                env=services.env_provider(),
+                locale=locale,
+            ),
+            headers={'Cache-Control': 'private, no-store'},
+        )
+
+    @app.post('/v1/commerce/sourcing-pro/sample-shipping/estimate')
+    def estimate_sourcing_sample_shipping(
+        request: Request,
+        body: SourcingSampleEstimateRequest,
+    ) -> JSONResponse:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'sourcing_pro_action', caller.user_id)
+        env = services.env_provider()
+        sf_adapter = services.logistics_adapters.get(SUPPLIER_ID_INTERNATIONAL)
+        try:
+            payload = estimate_sample_shipping_bridge(
+                SampleShipmentBridgeRequest(
+                    origin_city=body.origin_city,
+                    destination_country=body.destination_country,
+                    weight_kg=body.weight_kg,
+                    sample_category=body.sample_category,
+                    item_description=body.item_description,
+                    declared_value_minor=body.declared_value_minor,
+                    currency=body.currency,
+                    sender_handover_note=body.sender_handover_note,
+                    remark=body.remark,
+                ),
+                env=env,
+                sf_adapter=sf_adapter,
+                locale=body.locale,
+            )
+        except SourcingProDisabledError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
+        except SourcingComplianceError as exc:
+            raise HTTPException(status_code=400, detail='sourcing_compliance_rejected') from exc
+        except (LogisticsPiiError, SensitiveDataError) as exc:
+            raise HTTPException(status_code=400, detail='prohibited_sensitive_data') from exc
+        except (LogisticsValidationError, SourcingProError, ValueError) as exc:
+            raise HTTPException(status_code=400, detail='invalid_sample_shipment_request') from exc
+        except SupplierNotConfiguredError as exc:
+            raise HTTPException(status_code=503, detail='logistics_supplier_not_configured') from exc
+        except (LogisticsError, EsimSupplierError) as exc:
+            raise HTTPException(status_code=502, detail='logistics_supplier_unavailable') from exc
+        return JSONResponse(
+            status_code=200,
+            content=payload,
+            headers={'Cache-Control': 'private, no-store'},
+        )
+
+    @app.post('/v1/commerce/sourcing-pro/partner-referrals')
+    def create_sourcing_partner_referral(
+        request: Request,
+        body: SourcingPartnerReferralRequest,
+    ) -> JSONResponse:
+        caller = _require_caller(services, request)
+        _enforce_rate_limit(services, 'sourcing_pro_action', caller.user_id)
+        try:
+            payload = build_sourcing_partner_referral(
+                body.partner_id,
+                env=services.env_provider(),
+                locale=body.locale,
+                hub_id=body.hub_id,
+            )
+        except SourcingComplianceError as exc:
+            raise HTTPException(status_code=400, detail='sourcing_compliance_rejected') from exc
+        except SensitiveDataError as exc:
+            raise HTTPException(status_code=400, detail='prohibited_sensitive_data') from exc
+        except SourcingProError as exc:
+            code = str(exc) if str(exc) in ('unknown_sourcing_partner', 'invalid_sourcing_hub') else 'invalid_sourcing_partner_request'
+            raise HTTPException(status_code=400, detail=code) from exc
+        return JSONResponse(
+            status_code=200,
+            content=payload,
             headers={'Cache-Control': 'private, no-store'},
         )
 

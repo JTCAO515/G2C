@@ -495,7 +495,8 @@ public final class LioTripPassStore {
                     ko: "\(name)이(가) 활성화 및 동기화되었습니다. 회원 전용 eSIM $5 할인 및 공항 픽업 $8 할인 쿠폰이 트래블 월렛에 준비되었습니다.",
                     fr: "\(name) est actif et synchronisé. Vos avantages eSIM (-5 $) et transfert aéroport (-8 $) sont prêts dans le portefeuille.",
                     es: "\(name) está activo y sincronizado. Tus cupones de eSIM ($5) y traslado ($8) ya están listos en la cartera.",
-                    ru: "Пропуск «\(name)» активирован и синхронизирован. Купоны на eSIM ($5) и трансфер ($8) доступны в кошельке."
+                    ru: "Пропуск «\(name)» активирован и синхронизирован. Купоны на eSIM ($5) и трансфер ($8) доступны в кошельке.",
+                    de: "\(name) ist aktiv und synchronisiert. Deine eSIM- (5 $) und Flughafentransfer-Gutscheine (8 $) sind im Reise-Wallet bereit."
                 )
             }
             return LioSubscriptionPlans.localize(
@@ -506,7 +507,8 @@ public final class LioTripPassStore {
                 ko: "\(name)이(가) 이 Apple ID에서 활성화되었습니다. 로그인하면 회원 쿠폰이 동기화됩니다.",
                 fr: "\(name) est actif sur cet identifiant Apple. Connectez-vous pour synchroniser vos coupons membres.",
                 es: "\(name) está activo en este Apple ID. Inicia sesión para sincronizar tus cupones.",
-                ru: "Пропуск «\(name)» активен для этого Apple ID. Войдите в аккаунт для синхронизации купонов."
+                ru: "Пропуск «\(name)» активен для этого Apple ID. Войдите в аккаунт для синхронизации купонов.",
+                de: "\(name) ist für diese Apple-ID aktiv. Melde dich an, um deine eSIM- und Transfergutscheine zu synchronisieren."
             )
         case .syncPending(let planID):
             let name = LioSubscriptionPlans.plan(forSKU: planID)?.localizedName(language) ?? "Trip Pass"
@@ -518,7 +520,8 @@ public final class LioTripPassStore {
                 ko: "\(name)이(가) 이 기기에서 활성화되었습니다. 온라인 연결 시 계정 동기화가 자동으로 재시도됩니다.",
                 fr: "\(name) est actif sur cet appareil ; la synchronisation du compte reprendra dès le retour en ligne.",
                 es: "\(name) está activo en este dispositivo; la sincronización se reintentará al recuperar conexión.",
-                ru: "Пропуск «\(name)» активен на устройстве; синхронизация аккаунта повторится при подключении к сети."
+                ru: "Пропуск «\(name)» активен на устройстве; синхронизация аккаунта повторится при подключении к сети.",
+                de: "\(name) ist auf diesem Gerät aktiv; die Kontosynchronisierung wird online automatisch wiederholt."
             )
         case .alreadyCovered(let activePlanID):
             let name = LioSubscriptionPlans.plan(forSKU: activePlanID)?.localizedName(language) ?? "Trip Pass"
@@ -530,7 +533,8 @@ public final class LioTripPassStore {
                 ko: "현재 활성화된 \(name)에 이 등급 혜택이 포함되어 있어 중복 구매가 필요하지 않습니다.",
                 fr: "Votre \(name) actif couvre déjà ce niveau ; aucun nouvel achat n’est requis.",
                 es: "Tu \(name) activo ya cubre este nivel; no hace falta comprar otro pase.",
-                ru: "Ваш активный «\(name)» уже включает этот уровень — повторная покупка не требуется."
+                ru: "Ваш активный «\(name)» уже включает этот уровень — повторная покупка не требуется.",
+                de: "Dein aktiver \(name) deckt diese Stufe bereits ab; ein weiterer Kauf ist nicht nötig."
             )
         case .restored:
             return LioSubscriptionPlans.localize(
@@ -541,7 +545,8 @@ public final class LioTripPassStore {
                 ko: "유효한 Trip Pass가 복원되었습니다.",
                 fr: "Votre Trip Pass actif a été restauré.",
                 es: "Tu Trip Pass activo ha sido restaurado.",
-                ru: "Ваш активный Trip Pass восстановлен."
+                ru: "Ваш активный Trip Pass восстановлен.",
+                de: "Dein aktiver Trip Pass wurde wiederhergestellt."
             )
         case .nothingToRestore:
             return LioSubscriptionPlans.localize(
@@ -552,7 +557,8 @@ public final class LioTripPassStore {
                 ko: "이 Apple ID에서 활성화된 App Store Trip Pass를 찾을 수 없습니다.",
                 fr: "Aucun Trip Pass App Store actif trouvé pour cet identifiant Apple.",
                 es: "No se encontró ningún Trip Pass activo de App Store para este Apple ID.",
-                ru: "Активный Trip Pass в App Store для этого Apple ID не найден."
+                ru: "Активный Trip Pass в App Store для этого Apple ID не найден.",
+                de: "Für diese Apple-ID wurde kein aktiver App-Store-Trip-Pass gefunden."
             )
         case .pendingApproval:
             return LioSubscriptionPlans.localize(
@@ -563,7 +569,8 @@ public final class LioTripPassStore {
                 ko: "Apple ID 승인을 기다리고 있습니다.",
                 fr: "L’achat attend l’approbation de votre identifiant Apple.",
                 es: "La compra espera la aprobación de tu Apple ID.",
-                ru: "Покупка ожидает одобрения вашего Apple ID."
+                ru: "Покупка ожидает одобрения вашего Apple ID.",
+                de: "Der Kauf wartet auf die Freigabe durch deine Apple-ID."
             )
         case .validationFailed:
             return LioSubscriptionPlans.localize(
@@ -574,7 +581,8 @@ public final class LioTripPassStore {
                 ko: "App Store 확인에 실패하여 패스가 활성화되지 않았습니다.",
                 fr: "La validation App Store a échoué. Aucun pass n’a été activé.",
                 es: "La validación de App Store falló. No se activó ningún pase.",
-                ru: "Проверка App Store не пройдена. Пропуск не активирован."
+                ru: "Проверка App Store не пройдена. Пропуск не активирован.",
+                de: "Die App-Store-Bestätigung konnte nicht geprüft werden. Es wurde kein Pass aktiviert."
             )
         case .offlineOrSandboxUnavailable:
             return LioSubscriptionPlans.localize(
@@ -585,7 +593,8 @@ public final class LioTripPassStore {
                 ko: "현재 오프라인이거나 App Store 카탈로그에 연결할 수 없습니다. 참고 가격이 표시되며 재연결 후 구매할 수 있습니다.",
                 fr: "Le catalogue App Store est hors ligne. Prix indicatifs affichés ; reconnectez-vous pour acheter.",
                 es: "El catálogo de App Store no está disponible sin conexión. Se muestran precios de referencia; reconéctate para comprar.",
-                ru: "Каталог App Store недоступен офлайн. Показаны ориентировочные цены; подключитесь к сети для покупки."
+                ru: "Каталог App Store недоступен офлайн. Показаны ориентировочные цены; подключитесь к сети для покупки.",
+                de: "Der App-Store-Katalog ist derzeit offline. Unten siehst du Richtpreise; verbinde dich zum Kaufen erneut."
             )
         case .purchaseFailed:
             return LioSubscriptionPlans.localize(
@@ -596,7 +605,8 @@ public final class LioTripPassStore {
                 ko: "지금 App Store 결제를 완료할 수 없습니다. 다시 시도해 주세요.",
                 fr: "Impossible de finaliser l’achat App Store pour le moment. Veuillez réessayer.",
                 es: "No se pudo completar la compra en App Store. Inténtalo de nuevo.",
-                ru: "Не удалось завершить покупку в App Store. Повторите попытку."
+                ru: "Не удалось завершить покупку в App Store. Повторите попытку.",
+                de: "Der App-Store-Kauf konnte gerade nicht abgeschlossen werden. Bitte versuche es erneut."
             )
         case .cancelled:
             return nil

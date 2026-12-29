@@ -111,6 +111,7 @@ struct DemoBetaRootView: View {
                 })
                 .modifier(LioInformationHost(shell: shell))
                 .lioMedicalCardStorage(root.localMedicalCardStorage())
+                .lioSourcingVault(root.localSourcingVault())
                 // #1741: the passport nationality is kept per account; migrated from the device-wide key on first read.
                 .lioNationality(trip.messages.lioNationality)
                 .lioPassport(stamps: trip.messages.lioPassportStamps)

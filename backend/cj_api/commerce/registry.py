@@ -28,6 +28,9 @@ ProductType = Literal[
     'luggage_storage',
     'human_service',
     'local_guide',
+    'sourcing_pro',
+    'sourcing_inspection',
+    'sourcing_freight',
 ]
 Action = Literal[
     'search',
@@ -56,6 +59,7 @@ SWITCH_INSURANCE_ENABLED = 'CJ_COMMERCE_INSURANCE_ENABLED'
 SWITCH_HUMAN_SERVICE_ENABLED = 'CJ_COMMERCE_HUMAN_SERVICE_ENABLED'
 SWITCH_TRIP_PASS_ENABLED = 'CJ_COMMERCE_TRIP_PASS_ENABLED'
 SWITCH_WEB_CHECKOUT_ENABLED = 'CJ_COMMERCE_WEB_CHECKOUT_ENABLED'
+SWITCH_SOURCING_PRO_ENABLED = 'CJ_COMMERCE_SOURCING_PRO_ENABLED'
 SWITCH_SUPPLIERS_ENABLED = 'CJ_COMMERCE_SUPPLIERS_ENABLED'
 
 ALL_SWITCHES = (
@@ -72,6 +76,7 @@ ALL_SWITCHES = (
     SWITCH_HUMAN_SERVICE_ENABLED,
     SWITCH_TRIP_PASS_ENABLED,
     SWITCH_WEB_CHECKOUT_ENABLED,
+    SWITCH_SOURCING_PRO_ENABLED,
     SWITCH_SUPPLIERS_ENABLED,
 )
 
@@ -99,6 +104,9 @@ PRODUCT_CATEGORY_SWITCH: Mapping[str, str] = {
     'fx': SWITCH_AFFILIATE_ENABLED,
     'luggage_storage': SWITCH_AFFILIATE_ENABLED,
     'local_guide': SWITCH_AFFILIATE_ENABLED,
+    'sourcing_pro': SWITCH_SOURCING_PRO_ENABLED,
+    'sourcing_inspection': SWITCH_SOURCING_PRO_ENABLED,
+    'sourcing_freight': SWITCH_SOURCING_PRO_ENABLED,
 }
 
 _MODES_OFF_ON = frozenset(('off', 'on'))
@@ -196,6 +204,21 @@ DEFAULT_CAPABILITY_MATRIX: Mapping[CapabilityKey, CapabilityRule] = {
     CapabilityKey('bounce_affiliate', 'luggage_storage', 'in_app_safari', 'HK'): CapabilityRule(
         'L1', 'Bounce', _L1_ACTIONS,
     ),
+    CapabilityKey('g2c_sourcing_pro', 'sourcing_pro', 'web_checkout', 'HK'): CapabilityRule(
+        'L3', 'G2C_HK', _L3_ACTIONS, 'China Sourcing Pro Web SaaS subscription (Airwallex/Stripe HK; Apple 3.1.3(b))',
+    ),
+    CapabilityKey('qima_affiliate', 'sourcing_inspection', 'in_app_safari', 'HK'): CapabilityRule(
+        'L1', 'QIMA', _L1_ACTIONS, 'Licensed third-party QC inspection referral (ADR-0010 §5: zero G2C endorsement)',
+    ),
+    CapabilityKey('sgs_affiliate', 'sourcing_inspection', 'in_app_safari', 'HK'): CapabilityRule(
+        'L1', 'SGS', _L1_ACTIONS, 'Licensed third-party QC & CE/FCC/RoHS lab testing referral (ADR-0010 §5)',
+    ),
+    CapabilityKey('freightos_affiliate', 'sourcing_freight', 'in_app_safari', 'HK'): CapabilityRule(
+        'L1', 'Freightos', _L1_ACTIONS, 'Compliant cross-border LCL/air freight consolidation referral (ADR-0010 §5)',
+    ),
+    CapabilityKey('flexport_affiliate', 'sourcing_freight', 'in_app_safari', 'HK'): CapabilityRule(
+        'L1', 'Flexport', _L1_ACTIONS, 'Compliant cross-border freight forwarding referral (ADR-0010 §5)',
+    ),
     # CN_GZ — mainland compliant entity (licensed payment split only, zero unlicensed bundling).
     CapabilityKey('sf_express_domestic', 'luggage_delivery', 'ios_native', 'CN_GZ'): CapabilityRule(
         'L3', 'G2C_CN_GZ', _L3_ACTIONS, 'Same-city/cross-city hotel-airport luggage delivery',
@@ -242,6 +265,9 @@ DEFAULT_CAPABILITY_MATRIX: Mapping[CapabilityKey, CapabilityRule] = {
     ),
     CapabilityKey('tripcom_affiliate', 'flight', 'in_app_safari', 'US_NM'): CapabilityRule(
         'L1', 'Trip.com', _L1_ACTIONS,
+    ),
+    CapabilityKey('g2c_sourcing_pro', 'sourcing_pro', 'web_checkout', 'US_NM'): CapabilityRule(
+        'L3', 'G2C_US_NM', _L3_ACTIONS, 'Transitional web checkout Sourcing Pro SaaS fallback only',
     ),
 }
 
@@ -291,6 +317,7 @@ class CommerceSwitches:
     human_service_enabled: bool = False
     trip_pass_enabled: bool = False
     web_checkout_enabled: bool = False
+    sourcing_pro_enabled: bool = False
     enabled_suppliers: frozenset[str] = frozenset()
 
     @classmethod
@@ -310,6 +337,7 @@ class CommerceSwitches:
             human_service_enabled=_switch_on(source, SWITCH_HUMAN_SERVICE_ENABLED),
             trip_pass_enabled=_switch_on(source, SWITCH_TRIP_PASS_ENABLED),
             web_checkout_enabled=_switch_on(source, SWITCH_WEB_CHECKOUT_ENABLED),
+            sourcing_pro_enabled=_switch_on(source, SWITCH_SOURCING_PRO_ENABLED),
             enabled_suppliers=_enabled_suppliers(source),
         )
 
@@ -327,6 +355,7 @@ class CommerceSwitches:
             SWITCH_VOUCHER_ENABLED: self.voucher_enabled,
             SWITCH_INSURANCE_ENABLED: self.insurance_enabled,
             SWITCH_HUMAN_SERVICE_ENABLED: self.human_service_enabled,
+            SWITCH_SOURCING_PRO_ENABLED: self.sourcing_pro_enabled,
         }
         return mapping.get(switch_name, False)
 
@@ -336,6 +365,8 @@ class CommerceSwitches:
         if supplier not in self.enabled_suppliers:
             return False
         if is_affiliate:
+            if PRODUCT_CATEGORY_SWITCH.get(product) == SWITCH_SOURCING_PRO_ENABLED:
+                return self.affiliate_enabled and self.sourcing_pro_enabled
             return self.affiliate_enabled
         return self.category_enabled(product)
 
@@ -356,6 +387,7 @@ class CommerceSwitches:
                 'human_service': self.enabled and self.human_service_enabled,
                 'trip_pass': self.enabled and self.trip_pass_enabled,
                 'web_checkout': self.enabled and self.web_checkout_enabled,
+                'sourcing_pro': self.enabled and self.sourcing_pro_enabled,
             },
             'enabled_supplier_count': len(self.enabled_suppliers),
         }

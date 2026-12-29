@@ -380,6 +380,14 @@ struct LioShowCardsView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("lio.business.phrases")
+                    Divider().padding(.leading, LioTheme.Spacing.md)
+                    NavigationLink {
+                        LioSourcingProView(language: language)
+                    } label: {
+                        LioSourcingProEntryRow(language: language)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("lio.business.sourcing-pro")
                 }
                 .id(LioShowCardSection.business)
                 section(LioShowCardI18n.text(language, en: "Asking for help", zh: "求助", fr: "Demander de l'aide", ja: "助けを求める", ru: "Просьба о помощи", es: "Pedir ayuda", ko: "도움 요청", de: "Um Hilfe bitten"), symbol: "hand.raised") {

@@ -1191,7 +1191,9 @@ private var developmentHostEnvironment: [String: String] {
     #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
     private let localSupportVault: LocalSupportKeychainDraft
     private let medicalCardVault: LocalMedicalCardVault
+    private let sourcingVault: LioSourcingVault
     @ObservationIgnored private var medicalCardStorageForTrip: (UUID, LocalMedicalCardStorage)?
+    @ObservationIgnored private var sourcingVaultForTrip: (UUID, LioSourcingVaultModel)?
     @ObservationIgnored private var lioChatContinuity: LioChatContinuity?
     @ObservationIgnored private var lioPresentationOwner: LioPresentationOwner?
     private typealias LioPresentationOwner = LioWakeReceipt.Scope
@@ -1420,6 +1422,23 @@ private var developmentHostEnvironment: [String: String] {
         return storage
     }
 
+    func localSourcingVault() -> LioSourcingVaultModel? {
+        let scope = localSupportDraftScope
+        guard case .account(let environment, let account) = scope, let trip,
+              canUseLocalSupportDraft(scope) else {
+            sourcingVaultForTrip = nil
+            return nil
+        }
+        if let (identity, model) = sourcingVaultForTrip, identity == trip.id { return model }
+        let tripID = trip.id
+        guard let model = try? sourcingVault.model(for: .init(environment: environment, account: account),
+                                                   isCurrent: { [weak self] in
+            self?.trip?.id == tripID && self?.canUseLocalSupportDraft(scope) == true
+        }) else { return nil }
+        sourcingVaultForTrip = (tripID, model)
+        return model
+    }
+
     enum LocalSupportSignOutFailure: Error {
         case medicalCard, medicalCardAndHelpDraft
     }
@@ -1505,7 +1524,10 @@ private var developmentHostEnvironment: [String: String] {
             Task { try? await LioAttractionReminderPurge.signOut(account: reminders, in: LioSystemReminderNotifications()) }
         }
         if case .account(let environment, let account) = scope {
+            sourcingVaultForTrip = nil
             do { try medicalCardVault.clear(.init(environment: environment, account: account)) }
+            catch { medicalCardFailed = true }
+            do { try sourcingVault.clear(.init(environment: environment, account: account)) }
             catch { medicalCardFailed = true }
         }
         do {
@@ -1531,6 +1553,7 @@ private var developmentHostEnvironment: [String: String] {
         #if G2C_DEMO_BETA || G2C_APP_STORE_RELEASE
         localSupportVault = LocalSupportKeychainDraft(applicationIdentifier: applicationID)
         medicalCardVault = LocalMedicalCardVault(applicationIdentifier: applicationID)
+        sourcingVault = LioSourcingVault(applicationIdentifier: applicationID)
         #endif
         cleanupEnabled = cleanup != nil
         cleanupVersion = cleanup ?? .v3
@@ -1912,11 +1935,15 @@ private struct DevelopmentVerificationTransport: ClientTransport {
         try LocalSupportKeychainDraft(applicationIdentifier: applicationID).clear(localSupportScope)
         try LocalMedicalCardVault(applicationIdentifier: applicationID)
             .clear(.init(environment: scope.environment, account: scope.account))
+        try LioSourcingVault(applicationIdentifier: applicationID)
+            .clear(.init(environment: scope.environment, account: scope.account))
     }
 
     func verifyLocalSupportDraftAbsent() throws {
         try LocalSupportKeychainDraft(applicationIdentifier: applicationID).requireAbsent(localSupportScope)
         try LocalMedicalCardVault(applicationIdentifier: applicationID)
+            .requireAbsent(.init(environment: scope.environment, account: scope.account))
+        try LioSourcingVault(applicationIdentifier: applicationID)
             .requireAbsent(.init(environment: scope.environment, account: scope.account))
     }
     #endif

@@ -15,8 +15,8 @@ import re
 import secrets
 
 from .contract import (EVIDENCE, SERVICE_TYPE, TERMINAL, InvalidInput, InvalidTransition, Submission,
-                       check_transition, parse_submission, _text)
-from .lifecycle import bind_runtime
+                       check_transition, get_service_type, parse_submission, _text)
+from .lifecycle import assert_service_type_erasable, bind_runtime
 
 FLAG = 'CJ_SERVICE_REQUEST_ENABLED'
 LANGUAGE = 'zh_en'
@@ -166,6 +166,19 @@ class Repository:
         return dict(request_id=rid, client_request_id=cid, original=raw, digest=digest, cleared=cleared, state=state,
                     details=details, human_service=human, quote=quote)
 
+    @staticmethod
+    def _resolve_service_type(row) -> str:
+        raw = row.get('original')
+        if isinstance(raw, (bytes, bytearray)):
+            try:
+                parsed = json.loads(bytes(raw).decode('utf-8'))
+                st = parsed.get('service_type') if isinstance(parsed, dict) else None
+                if isinstance(st, str) and get_service_type(st) is not None:
+                    return st
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                pass
+        return SERVICE_TYPE
+
     def _project(self, cur, row):
         cur.execute('SELECT seq,from_state,to_state,' + _STAMP.format('at') + ',actor_kind '
                     'FROM cj_service_request_history WHERE scope=%s AND request_id=%s ORDER BY seq',
@@ -173,9 +186,9 @@ class Repository:
         history = [{'seq': s, 'from': f, 'to': t, 'at': at, 'actor': {'kind': k}} for s, f, t, at, k in cur.fetchall()]
         details = {k: row['details'][k] for k in DETAILS}
         return {'request_id': row['request_id'], 'client_request_id': row['client_request_id'],
-                'service_type': SERVICE_TYPE, 'state': row['state'], 'history': history, 'details': details,
-                'shared_with_escort': shared_with_escort(details), 'human_service': row['human_service'],
-                'quote': row['quote']}
+                'service_type': self._resolve_service_type(row), 'state': row['state'], 'history': history,
+                'details': details, 'shared_with_escort': shared_with_escort(details),
+                'human_service': row['human_service'], 'quote': row['quote']}
 
     def get(self, request_id):
         rid = _identifier(request_id, _REQUEST_ID, NotFound())
@@ -216,6 +229,7 @@ class Repository:
             return self._insert(cur, submission)
 
     def _insert(self, cur, submission: Submission):
+        assert_service_type_erasable(submission.service_type)
         f = submission.fields
         rid = 'sr_' + secrets.token_hex(16)
         details = {k: f[k] for k in DETAILS}

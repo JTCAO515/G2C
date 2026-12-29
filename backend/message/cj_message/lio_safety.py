@@ -597,7 +597,7 @@ _VOUCH_CLAUSE_I18N = {
     'ru': re.compile(r'[，,；;。！？!?：:—–\n](?!\s*что(?![а-я]))|\s-\s|(?<![а-я])но(?![а-я])'),
     'es': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|\bpero\b'),
     'ko': re.compile(r'[，,；;。！？!?：:—–\n]|\s-\s|하지만|그러나|(?<=안전하)(?:고|니|며)'),
-    'de': re.compile(r'[，,；;。！？!?：:—–\n](?!\s*dass\b)|\s-\s|\baber\b'),
+    'de': re.compile(r'[，,；;。！？!?：:—–\n](?!\s*(?:dass|ob)\b)|\s-\s|\baber\b'),
 }
 _NOT_VOUCHED_I18N = {
     'fr': re.compile(

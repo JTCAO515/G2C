@@ -181,14 +181,44 @@ struct LioMeView: View {
 
     private var tripPassEntry: some View {
         LioSettingsGroupCard {
-            LioSectionHeader(language.text("Trip Pass", "出行通行证"))
+            LioSectionHeader(language.pick(
+                en: "Trip Pass",
+                zh: "出行通行证",
+                fr: "Trip Pass",
+                ja: "Trip Pass",
+                ru: "Trip Pass",
+                es: "Trip Pass",
+                ko: "Trip Pass",
+                de: "Trip Pass"
+            ))
         } content: {
             NavigationLink {
                 LioSubscriptionView(language: language)
             } label: {
-                row(language.text("Go2China Trip Pass", "Go2China 通行证"), symbol: "sparkles",
-                    detail: language.text("Non-renewing 7–30 day passes via App Store", "非自动续期 7–30 天出行通行证 · App Store 购买"),
-                    trailingChevron: true)
+                row(
+                    language.pick(
+                        en: "Go2China Trip Pass",
+                        zh: "Go2China 通行证",
+                        fr: "Go2China Trip Pass",
+                        ja: "Go2China Trip Pass",
+                        ru: "Go2China Trip Pass",
+                        es: "Go2China Trip Pass",
+                        ko: "Go2China 트립 패스",
+                        de: "Go2China Trip Pass"
+                    ),
+                    symbol: "sparkles",
+                    detail: language.pick(
+                        en: "Non-renewing 7–30 day passes via App Store",
+                        zh: "非自动续期 7–30 天出行通行证 · App Store 购买",
+                        fr: "Pass 7–30 jours sans renouvellement via App Store",
+                        ja: "自動更新なし 7〜30日間パス（App Store）",
+                        ru: "Разовые пропуска на 7–30 дней в App Store",
+                        es: "Pases de 7–30 días sin renovación vía App Store",
+                        ko: "자동 갱신 없는 7–30일 패스 · App Store 결제",
+                        de: "Einmalpässe für 7–30 Tage im App Store (ohne Abo)"
+                    ),
+                    trailingChevron: true
+                )
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("lio.me.subscription")
@@ -410,7 +440,16 @@ struct LioSubscriptionView: View {
             .padding(18)
         }
         .lioPageCanvas()
-        .navigationTitle(language.text("Go2China Trip Pass", "Go2China 通行证"))
+        .navigationTitle(language.pick(
+            en: "Go2China Trip Pass",
+            zh: "Go2China 通行证",
+            fr: "Go2China Trip Pass",
+            ja: "Go2China Trip Pass",
+            ru: "Go2China Trip Pass",
+            es: "Go2China Trip Pass",
+            ko: "Go2China 트립 패스",
+            de: "Go2China Trip Pass"
+        ))
         .navigationBarTitleDisplayMode(.inline)
         .task {
             store.startObservingTransactions()
@@ -425,15 +464,27 @@ struct LioSubscriptionView: View {
 
     private var headerBanner: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Text(language.text(
-                "Pay once for your China trip — 7 to 30 day passes never auto-renew. Only China Business Annual renews yearly.",
-                "按趟付费、安心出行：7–30 天通行证到期不自动续费；仅商旅年卡按年续期。"
+            Text(language.pick(
+                en: "Pay once for your China trip — 7 to 30 day passes never auto-renew. Only China Business Annual renews yearly.",
+                zh: "按趟付费、安心出行：7–30 天通行证到期不自动续费；仅商旅年卡按年续期。",
+                fr: "Payez une seule fois pour votre séjour : les pass 7–30 jours ne se renouvellent pas automatiquement. Seul le Pass Business Annuel est renouvelable.",
+                ja: "旅行ごとの1回払い：7〜30日間パスは自動更新されません。ビジネス年パスのみ年額自動更新です。",
+                ru: "Оплата один раз за поездку: пропуска на 7–30 дней не продлеваются автоматически. Автопродление только у годового бизнес-пропуска.",
+                es: "Paga una vez por tu viaje: los pases de 7 a 30 días nunca se renuevan solos. Solo el Pase Business Anual se renueva al año.",
+                ko: "여행마다 한 번만 결제하세요. 7–30일 패스는 자동 갱신되지 않으며 비즈니스 연간 패스만 매년 갱신됩니다.",
+                de: "Einmal zahlen für deine Chinareise: Pässe für 7 bis 30 Tage verlängern sich nie automatisch. Nur der China Business Jahrespass verlängert sich jährlich."
             ))
             .font(.subheadline)
             .foregroundStyle(LioTheme.inkSecondary)
-            Text(language.text(
-                "Emergency P0 safety help is always free, and your saved memory is never deleted when a pass expires.",
-                "P0 紧急安全协助永久免费；通行证到期后你的记忆永远不会被系统删除。"
+            Text(language.pick(
+                en: "Emergency P0 safety help is always free, and your saved memory is never deleted when a pass expires.",
+                zh: "P0 紧急安全协助永久免费；通行证到期后你的记忆永远不会被系统删除。",
+                fr: "L'aide d'urgence P0 reste toujours gratuite et votre mémoire enregistrée n'est jamais supprimée à l'expiration.",
+                ja: "緊急P0安全サポートは常に無料。パス期限切れでも保存メモリは削除されません。",
+                ru: "Экстренная помощь P0 всегда бесплатна, а сохранённая память не удаляется после окончания пропуска.",
+                es: "La ayuda de emergencia P0 es siempre gratuita y tu memoria guardada nunca se borra al vencer un pase.",
+                ko: "긴급 P0 안전 지원은 항상 무료이며 패스가 만료되어도 저장된 메모리는 삭제되지 않습니다.",
+                de: "Notfallhilfe (P0) ist immer kostenlos, und dein gespeicherter Verlauf wird bei Ablauf eines Passes niemals gelöscht."
             ))
             .font(.footnote)
             .foregroundStyle(LioTheme.jade)
@@ -443,13 +494,29 @@ struct LioSubscriptionView: View {
     private func activePassCard(_ entitlement: LioTripPassEntitlementState) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             HStack {
-                Text(language.text("Active Pass", "当前有效通行证"))
+                Text(language.pick(
+                    en: "Active Pass",
+                    zh: "当前有效通行证",
+                    fr: "Pass actif",
+                    ja: "有効なパス",
+                    ru: "Активный пропуск",
+                    es: "Pase activo",
+                    ko: "활성 패스",
+                    de: "Aktiver Pass"
+                ))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(LioTheme.jade)
                 Spacer(minLength: 8)
-                Text(language.text(
-                    "Through \(entitlement.formattedExpiryDate(language: language))",
-                    "有效期至 \(entitlement.formattedExpiryDate(language: language))"
+                let expiry = entitlement.formattedExpiryDate(language: language)
+                Text(language.pick(
+                    en: "Through \(expiry)",
+                    zh: "有效期至 \(expiry)",
+                    fr: "Valable jusqu'au \(expiry)",
+                    ja: "\(expiry) まで有効",
+                    ru: "Действует до \(expiry)",
+                    es: "Válido hasta \(expiry)",
+                    ko: "\(expiry)까지 유효",
+                    de: "Gültig bis \(expiry)"
                 ))
                 .font(.caption)
                 .foregroundStyle(LioTheme.inkSecondary)
@@ -468,7 +535,8 @@ struct LioSubscriptionView: View {
                         ko: "로그인하면 회원 eSIM 및 공항 픽업 쿠폰이 동기화됩니다.",
                         fr: "Connectez-vous pour synchroniser vos coupons eSIM et transfert.",
                         es: "Inicia sesión para sincronizar tus cupones de eSIM y traslado.",
-                        ru: "Войдите в аккаунт для синхронизации купонов eSIM и трансфера."
+                        ru: "Войдите в аккаунт для синхронизации купонов eSIM и трансфера.",
+                        de: "Melde dich an, um deine eSIM- und Flughafentransfer-Gutscheine ins Reise-Wallet zu synchronisieren."
                     )
             )
                 .font(.footnote)
@@ -490,16 +558,40 @@ struct LioSubscriptionView: View {
                 .foregroundStyle(LioTheme.gold)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
-                Text(language.text("Offline or App Store sandbox mode", "离线或沙盒降级模式"))
+                Text(language.pick(
+                    en: "Offline or App Store sandbox mode",
+                    zh: "离线或沙盒降级模式",
+                    fr: "Mode hors ligne ou sandbox App Store",
+                    ja: "オフラインまたはApp Storeサンドボックス",
+                    ru: "Офлайн или режим песочницы App Store",
+                    es: "Modo sin conexión o sandbox de App Store",
+                    ko: "오프라인 또는 App Store 샌드박스 모드",
+                    de: "Offline- oder App-Store-Sandbox-Modus"
+                ))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(LioTheme.ink)
-                Text(language.text(
-                    "Showing reference USD prices while App Store products are unreachable. Reconnect to purchase or restore.",
-                    "暂未连接 App Store 商品目录，以下仅展示美元参考价，联网后即可购买或恢复。"
+                Text(language.pick(
+                    en: "Showing reference USD prices while App Store products are unreachable. Reconnect to purchase or restore.",
+                    zh: "暂未连接 App Store 商品目录，以下仅展示美元参考价，联网后即可购买或恢复。",
+                    fr: "Prix indicatifs en USD affichés tant que l'App Store est inaccessible. Reconnectez-vous pour acheter ou restaurer.",
+                    ja: "App Storeに接続できないため参考USD価格を表示中です。再接続後に購入・復元できます。",
+                    ru: "Показаны ориентировочные цены в USD, пока App Store недоступен. Подключитесь к сети для покупки или восстановления.",
+                    es: "Mostrando precios de referencia en USD mientras App Store no responde. Reconéctate para comprar o restaurar.",
+                    ko: "App Store에 연결할 수 없어 USD 참고 가격을 표시 중입니다. 재연결 후 구매하거나 복원하세요.",
+                    de: "Es werden USD-Richtpreise angezeigt, solange App-Store-Produkte nicht erreichbar sind. Zum Kaufen oder Wiederherstellen erneut verbinden."
                 ))
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
-                Button(language.text("Retry App Store", "重新连接 App Store")) {
+                Button(language.pick(
+                    en: "Retry App Store",
+                    zh: "重新连接 App Store",
+                    fr: "Réessayer App Store",
+                    ja: "App Storeへ再接続",
+                    ru: "Повторить подключение",
+                    es: "Reintentar App Store",
+                    ko: "App Store 다시 연결",
+                    de: "App Store erneut laden"
+                )) {
                     Task { await store.loadCatalogAndEntitlements() }
                 }
                 .font(.footnote.weight(.semibold))
@@ -516,6 +608,7 @@ struct LioSubscriptionView: View {
     private func planCard(_ plan: LioSubscriptionPlans.Plan) -> some View {
         let isActivePlan = store.activeEntitlement?.plan.id == plan.id
         let isPurchasing = store.purchasingProductID == plan.appleProductID
+        let priceDisplay = store.displayPrice(for: plan)
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
@@ -524,7 +617,16 @@ struct LioSubscriptionView: View {
                             .font(LioTheme.display(.title3).weight(.bold))
                             .foregroundStyle(LioTheme.ink)
                         if plan.highlighted {
-                            Text(language.text("Popular", "主推"))
+                            Text(language.pick(
+                                en: "Popular",
+                                zh: "主推",
+                                fr: "Populaire",
+                                ja: "人気",
+                                ru: "Хит",
+                                es: "Popular",
+                                ko: "인기",
+                                de: "Beliebt"
+                            ))
                                 .font(.caption.weight(.semibold))
                                 .lineLimit(1)
                                 .fixedSize()
@@ -533,13 +635,13 @@ struct LioSubscriptionView: View {
                                 .background(LioTheme.vermilion, in: Capsule())
                         }
                     }
-                    Text(language.text(plan.subtitleEN, plan.subtitleZH))
+                    Text(plan.localizedSubtitle(language))
                         .font(.footnote)
                         .foregroundStyle(LioTheme.inkSecondary)
                 }
                 Spacer(minLength: 8)
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text(store.displayPrice(for: plan))
+                    Text(priceDisplay)
                         .font(.title3.weight(.semibold))
                         .monospacedDigit()
                         .foregroundStyle(LioTheme.ink)
@@ -561,11 +663,38 @@ struct LioSubscriptionView: View {
                     ProgressView()
                         .frame(maxWidth: .infinity)
                 } else if isActivePlan {
-                    Text(language.text("Active on this Apple ID", "当前已生效"))
+                    Text(language.pick(
+                        en: "Active on this Apple ID",
+                        zh: "当前已生效",
+                        fr: "Actif sur cet identifiant Apple",
+                        ja: "このApple IDで有効",
+                        ru: "Активен для этого Apple ID",
+                        es: "Activo en este Apple ID",
+                        ko: "이 Apple ID에서 활성",
+                        de: "Für diese Apple-ID aktiv"
+                    ))
                 } else if store.canPurchaseFromStoreKit {
-                    Text(language.text("Buy with App Store · \(store.displayPrice(for: plan))", "通过 App Store 购买 · \(store.displayPrice(for: plan))"))
+                    Text(language.pick(
+                        en: "Buy with App Store · \(priceDisplay)",
+                        zh: "通过 App Store 购买 · \(priceDisplay)",
+                        fr: "Acheter via App Store · \(priceDisplay)",
+                        ja: "App Storeで購入 · \(priceDisplay)",
+                        ru: "Купить в App Store · \(priceDisplay)",
+                        es: "Comprar en App Store · \(priceDisplay)",
+                        ko: "App Store에서 구매 · \(priceDisplay)",
+                        de: "Über App Store kaufen · \(priceDisplay)"
+                    ))
                 } else {
-                    Text(language.text("Reconnect to purchase", "联网后即可购买"))
+                    Text(language.pick(
+                        en: "Reconnect to purchase",
+                        zh: "联网后即可购买",
+                        fr: "Reconnectez-vous pour acheter",
+                        ja: "再接続して購入",
+                        ru: "Подключитесь для покупки",
+                        es: "Reconéctate para comprar",
+                        ko: "재연결 후 구매",
+                        de: "Zum Kaufen erneut verbinden"
+                    ))
                 }
             }
             .buttonStyle(LioSecondaryButtonStyle())
@@ -589,7 +718,16 @@ struct LioSubscriptionView: View {
             if store.isRestoring {
                 ProgressView()
             } else {
-                Text(language.text("Restore App Store purchases", "恢复 App Store 购买记录"))
+                Text(language.pick(
+                    en: "Restore App Store purchases",
+                    zh: "恢复 App Store 购买记录",
+                    fr: "Restaurer les achats App Store",
+                    ja: "App Storeの購入を復元",
+                    ru: "Восстановить покупки App Store",
+                    es: "Restaurar compras de App Store",
+                    ko: "App Store 구매 복원",
+                    de: "App-Store-Käufe wiederherstellen"
+                ))
                     .font(.subheadline.weight(.medium))
             }
         }
@@ -600,13 +738,31 @@ struct LioSubscriptionView: View {
 
     private var comparison: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(language.text("Compare passes", "通行证权益对比"))
+            Text(language.pick(
+                en: "Compare passes",
+                zh: "通行证权益对比",
+                fr: "Comparer les pass",
+                ja: "パス特典を比較",
+                ru: "Сравнение пропусков",
+                es: "Comparar pases",
+                ko: "패스 혜택 비교",
+                de: "Pässe vergleichen"
+            ))
                 .font(.headline)
                 .padding(.bottom, LioTheme.Spacing.xs)
             ScrollView(.horizontal, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 0) {
                     HStack {
-                        Text(language.text("Feature", "权益"))
+                        Text(language.pick(
+                            en: "Feature",
+                            zh: "权益",
+                            fr: "Avantage",
+                            ja: "特典",
+                            ru: "Опция",
+                            es: "Ventaja",
+                            ko: "혜택",
+                            de: "Funktion"
+                        ))
                             .font(.footnote.weight(.semibold))
                             .frame(width: 132, alignment: .leading)
                         ForEach(LioSubscriptionPlans.plans) { plan in
@@ -620,7 +776,7 @@ struct LioSubscriptionView: View {
                     ForEach(LioSubscriptionPlans.benefits) { benefit in
                         Divider().overlay(LioTheme.hairline)
                         HStack {
-                            Text(language.text(benefit.en, benefit.zh))
+                            Text(benefit.localizedTitle(language))
                                 .font(.footnote)
                                 .frame(width: 132, alignment: .leading)
                             ForEach(Array(benefit.values.enumerated()), id: \.offset) { _, value in
@@ -638,18 +794,39 @@ struct LioSubscriptionView: View {
 
     private var guaranteesCard: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            Text(language.text("Billing & privacy terms", "计费与隐私说明"))
+            Text(language.pick(
+                en: "Billing & privacy terms",
+                zh: "计费与隐私说明",
+                fr: "Facturation et confidentialité",
+                ja: "課金とプライバシー条件",
+                ru: "Условия оплаты и конфиденциальности",
+                es: "Facturación y privacidad",
+                ko: "결제 및 개인정보 안내",
+                de: "Abrechnung & Datenschutz"
+            ))
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(LioTheme.ink)
-            Text(language.text(
-                "Digital Trip Passes are billed through Apple In-App Purchase. External travel services (eSIM, airport pickup) are settled separately from App Store billing.",
-                "数字通行证通过 Apple App 内购买结算。实体旅行服务（eSIM、接机）与 App Store 账单完全分离，互不混结。"
+            Text(language.pick(
+                en: "Digital Trip Passes are billed through Apple In-App Purchase. External travel services (eSIM, airport pickup) are settled separately from App Store billing.",
+                zh: "数字通行证通过 Apple App 内购买结算。实体旅行服务（eSIM、接机）与 App Store 账单完全分离，互不混结。",
+                fr: "Les Trip Pass numériques sont facturés via Apple In-App Purchase. Les services externes (eSIM, transfert) sont réglés séparément.",
+                ja: "デジタルTrip PassはAppleアプリ内課金で決済されます。eSIMや空港送迎など外部サービスは別会計です。",
+                ru: "Цифровые Trip Pass оплачиваются через Apple In-App Purchase. Внешние услуги (eSIM, трансфер) оплачиваются отдельно.",
+                es: "Los Trip Pass digitales se cobran mediante Apple In-App Purchase. Los servicios externos (eSIM, traslado) se facturan por separado.",
+                ko: "디지털 Trip Pass는 Apple 인앱 결제로 청구됩니다. eSIM 및 공항 픽업 등 외부 서비스는 별도로 정산됩니다.",
+                de: "Digitale Trip Pässe werden über Apple In-App-Käufe abgerechnet. Externe Reisedienste (eSIM, Flughafentransfer) werden getrennt vom App Store abgerechnet."
             ))
             .font(.caption)
             .foregroundStyle(LioTheme.inkSecondary)
-            Text(language.text(
-                "China Business Annual renews yearly unless cancelled at least 24 hours before renewal in Apple Account Settings.",
-                "商旅年卡按年自动续期，可随时在 Apple 账号设置中提前 24 小时取消。"
+            Text(language.pick(
+                en: "China Business Annual renews yearly unless cancelled at least 24 hours before renewal in Apple Account Settings.",
+                zh: "商旅年卡按年自动续期，可随时在 Apple 账号设置中提前 24 小时取消。",
+                fr: "Le Pass Business Annuel se renouvelle chaque année sauf annulation au moins 24 h avant dans les réglages Apple.",
+                ja: "中国ビジネス年パスは更新24時間前までにAppleアカウント設定で解約しない限り年額自動更新されます。",
+                ru: "Годовой бизнес-пропуск продлевается ежегодно, если не отменить его минимум за 24 часа в настройках Apple.",
+                es: "El Pase Business Anual se renueva anualmente salvo cancelación al menos 24 horas antes en ajustes de Apple.",
+                ko: "중국 비즈니스 연간 패스는 갱신 24시간 전까지 Apple 계정 설정에서 해지하지 않으면 매년 자동 갱신됩니다.",
+                de: "Der China Business Jahrespass verlängert sich jährlich, sofern er nicht mindestens 24 Stunden vorher in den Apple-Kontoeinstellungen gekündigt wird."
             ))
             .font(.caption)
             .foregroundStyle(LioTheme.inkSecondary)
@@ -663,7 +840,8 @@ struct LioSubscriptionView: View {
                         ko: "이용약관 (EULA)",
                         fr: "Conditions d’utilisation",
                         es: "Términos de uso",
-                        ru: "Условия использования"
+                        ru: "Условия использования",
+                        de: "Nutzungsbedingungen (EULA)"
                     ),
                     destination: LioAppStoreReleaseFeature.termsURL
                 )
@@ -680,7 +858,8 @@ struct LioSubscriptionView: View {
                         ko: "개인정보 처리방침",
                         fr: "Politique de confidentialité",
                         es: "Política de privacidad",
-                        ru: "Политика конфиденциальности"
+                        ru: "Политика конфиденциальности",
+                        de: "Datenschutzerklärung"
                     ),
                     destination: LioAppStoreReleaseFeature.privacyURL
                 )
@@ -699,12 +878,12 @@ struct LioSubscriptionView: View {
         switch value {
         case .included:
             Image(systemName: "checkmark").foregroundStyle(LioTheme.jade)
-                .accessibilityLabel(language.text("Included", "包含"))
+                .accessibilityLabel(value.localized(language))
         case .excluded:
             Text("—").foregroundStyle(LioTheme.inkSecondary)
-                .accessibilityLabel(language.text("Not included", "不包含"))
-        case .text(let en, let zh):
-            Text(language.text(en, zh)).font(.caption).multilineTextAlignment(.center)
+                .accessibilityLabel(value.localized(language))
+        case .text:
+            Text(value.localized(language)).font(.caption).multilineTextAlignment(.center)
         }
     }
 }

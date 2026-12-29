@@ -28,7 +28,7 @@ ESIM_TIER_DAYS: tuple[int, ...] = (3, 5, 7, 10, 15, 30, 60)
 ESIM_DATA_TIERS_GB: tuple[int, ...] = (3, 5, 10, 15, 20, 30, 50)
 OFFICIAL_REMINDER_LEAD_MINUTES = 10
 OFFICIAL_MORNING_HOUR = 9
-SUPPORTED_READINESS_LOCALES: frozenset[str] = frozenset(('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko'))
+SUPPORTED_READINESS_LOCALES: frozenset[str] = frozenset(('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko', 'de'))
 
 _MAINLAND_REGION_MARKERS: tuple[str, ...] = (
     'ch/a',
@@ -178,8 +178,11 @@ def _normalize_locale(raw: str | None) -> str:
     return short if short in SUPPORTED_READINESS_LOCALES else 'en'
 
 
-def _pick_7lang(locale: str, table: Mapping[str, str]) -> str:
+def _pick_8lang(locale: str, table: Mapping[str, str]) -> str:
     return table.get(locale) or table['en']
+
+
+_pick_7lang = _pick_8lang
 
 
 def _load_attraction_rules_doc() -> dict[str, Any]:
@@ -497,6 +500,7 @@ def validate_transit_240h_route(
             'ru': 'Правила могут меняться; окончательное решение принимает авиакомпания и NIA Китая (12367).',
             'es': 'Las normas cambian; la elegibilidad final depende de la aerolínea y la NIA de China (12367).',
             'ko': '규정은 변경될 수 있으며 최종 탑승·입국 여부는 항공사 및 중국 국가이민관리국(12367) 기준에 따릅니다.',
+            'de': 'Regeln können sich ändern; maßgeblich sind die Bestätigung deiner Airline und der chinesischen Einwanderungsbehörde NIA (12367).',
         },
     )
     if not origin or not nxt:
@@ -516,6 +520,7 @@ def validate_transit_240h_route(
                     'ru': 'Укажите страну вылета и следующую страну/регион для проверки транзита 240 ч.',
                     'es': 'Indica el país/región de origen y el destino posterior para verificar el tránsito de 240 h.',
                     'ko': '240시간 환승 확인을 위해 출발지와 다음 목적지 국가/지역을 입력하세요.',
+                    'de': 'Gib Abflug- und Weiterreiseland/-region an, um den 240-Stunden-Transit zu prüfen.',
                 },
             ),
             'disclaimer': disclaimer,
@@ -538,6 +543,7 @@ def validate_transit_240h_route(
                     'ru': 'Обе точки должны быть вне материкового Китая (Гонконг, Макао и Тайвань считаются третьими регионами).',
                     'es': 'Origen y destino deben estar fuera de China continental (Hong Kong, Macao y Taiwán cuentan como terceras regiones).',
                     'ko': '출발지와 다음 목적지 모두 중국 본토 외 지역이어야 합니다(홍콩·마카오·대만은 유효한 제3지역입니다).',
+                    'de': 'Abflug- und Weiterreiseziel müssen außerhalb Festlandchinas liegen (Hongkong, Macau und Taiwan gelten als Drittregionen).',
                 },
             ),
             'disclaimer': disclaimer,
@@ -560,6 +566,7 @@ def validate_transit_240h_route(
                     'ru': f'Риск отказа в посадке: {origin} → Китай → {nxt} — это возврат в страну вылета, а не транзит в третью страну.',
                     'es': f'Riesgo de denegación de embarque: {origin} → China → {nxt} es ida y vuelta, no tránsito a un tercer país/región.',
                     'ko': f'탑승 거부 위험: {origin} → 중국 → {nxt}는 동일 지역 왕복으로 240시간 제3국 환승 요건에 맞지 않습니다.',
+                    'de': f'Risiko der Beförderungsverweigerung: {origin} → China → {nxt} ist Hin- und Rückflug, kein Transit in ein Drittland bzw. eine Drittregion.',
                 },
             ),
             'disclaimer': disclaimer,
@@ -582,6 +589,7 @@ def validate_transit_240h_route(
                 'ru': f'Маршрут A → Китай → B подходит ({origin} → Китай → {nxt}). Проверьте гражданство, порт въезда и подтверждённый билет далее.',
                 'es': f'Ruta A → China → B válida ({origin} → China → {nxt}). Confirma tu pasaporte, puerto de entrada y billete de salida confirmado.',
                 'ko': f'A → 중국 → B 제3국 경로 충족({origin} → 중국 → {nxt}). 여권 국적, 입국 항구, 확정된 출국 항공권도 확인하세요.',
+                'de': f'Gültiges A → China → B-Muster ({origin} → China → {nxt}). Prüfe zusätzlich Reisepass, Einreisehafen und bestätigtes Weiterflugticket.',
             },
         ),
         'disclaimer': disclaimer,

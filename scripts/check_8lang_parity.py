@@ -37,6 +37,8 @@ REQUIRED_BACKEND_DE_MODULES = (
     "backend/cj_api/translation.py",
     "backend/cj_api/lio_dialogue_routes.py",
     "backend/cj_api/lio_memory_mask.py",
+    "backend/cj_api/commerce/readiness.py",
+    "backend/cj_api/commerce/sourcing_pro.py",
     "backend/auth/cj_auth/verification_email_templates.py",
 )
 
@@ -91,6 +93,10 @@ SWEPT_CORE_IOS_FILES = (
     "ios/Modules/CJShell/Sources/CJLioUser/Trips/LioTripPlanEPassCard.swift",
     "ios/Modules/CJShell/Sources/CJLioUser/Trips/LioTripHomeTabs.swift",
     "ios/Modules/CJShell/Sources/CJLioUser/Trips/LioLiveJourneyHeroCard.swift",
+    "ios/Modules/CJShell/Sources/CJLioUser/Sourcing/LioSourcingModels.swift",
+    "ios/Modules/CJShell/Sources/CJLioUser/Sourcing/LioSourcingVaultStore.swift",
+    "ios/Modules/CJShell/Sources/CJLioUser/Sourcing/LioSourcingCatalog.swift",
+    "ios/Modules/CJShell/Sources/CJLioUser/Sourcing/LioSourcingProView.swift",
 )
 
 BINARY_TEXT_CALL_RE = re.compile(r"\b(?:language|lang|appLanguage|uiLanguage|l)\.text\s*\(")
@@ -101,11 +107,8 @@ ESIM_FORBIDDEN_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Protected parallel-branch allowlist for AST backend locale-table check:
-# `backend/cj_api/commerce/` is exclusively owned by parallel PR #3730 (B110-5) and must remain 0-diff here.
-BACKEND_AST_DE_ALLOWLIST_PREFIXES = (
-    "backend/cj_api/commerce/",
-)
+# Zero backend AST German exemptions remain after B111-B completed `backend/cj_api/commerce/readiness.py`.
+BACKEND_AST_DE_ALLOWLIST_PREFIXES: tuple[str, ...] = ()
 FIVE_NON_ZH_EN = frozenset(("fr", "ja", "ru", "es", "ko"))
 
 

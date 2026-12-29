@@ -229,7 +229,7 @@ _I18N_COMMANDS = (
             re.compile(_LIO_I18N + r'(?:(?:erinnerung|erinnerungen|ged[äa]chtnis) fortsetzen|du kannst dir wieder(?: dinge| sachen)? merken|wieder merken)' + _END_I18N, re.I),
         )),
         ('list', (
-            re.compile(_LIO_I18N + r'(?:was (?:wei(?:ß|ss)t du|merkst du dir|hast du(?: dir)? gemerkt|hast du gespeichert) (?:[üu]ber|zu) mich|zeig(?:e)?(?: mir)? meine (?:gespeicherten )?(?:vorlieben|pr[äa]ferenzen|erinnerungen)|was steht in meinen (?:vorlieben|erinnerungen)|liste meine (?:vorlieben|pr[äa]ferenzen|erinnerungen)(?: auf)?)' + _END_I18N, re.I),
+            re.compile(_LIO_I18N + r'(?:was (?:(?:wei(?:ß|ss)t du|merkst du dir|hast du(?: dir)? gemerkt|hast du gespeichert) (?:[üu]ber|zu) mich|hast du(?: dir)? (?:[üu]ber|zu) mich (?:gemerkt|gespeichert))|zeig(?:e)?(?: mir)? meine (?:gespeicherten )?(?:vorlieben|pr[äa]ferenzen|erinnerungen)|was steht in meinen (?:vorlieben|erinnerungen)|liste meine (?:vorlieben|pr[äa]ferenzen|erinnerungen)(?: auf)?)' + _END_I18N, re.I),
         )),
         ('forget', (
             re.compile(_LIO_I18N + r'(?:(?:vergiss|l[öo]sch(?:e)?|entfern(?:e)?) (?:alle )?(?:meine )?(?:gespeicherten )?(?:vorlieben|pr[äa]ferenzen|erinnerungen|alles(?:,? was du (?:[üu]ber mich )?(?:wei(?:ß|ss)t|gespeichert hast|dir gemerkt hast)| [üu]ber mich))|nutz(?:e)? meine (?:vorlieben|pr[äa]ferenzen|erinnerungen) nicht mehr|verwende meine (?:vorlieben|pr[äa]ferenzen|erinnerungen) nicht mehr)' + _END_I18N, re.I),
