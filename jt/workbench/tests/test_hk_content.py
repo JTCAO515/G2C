@@ -97,7 +97,7 @@ def test_one_install_a_b_c(local):
     (a, first, tile), (b, change, photo), (c, restored, last) = result
     assert tile == last == hk.beijing_tile() and photo != tile and c["rollback_of"] == 1
     assert restored == dict(first, revision=3, issued_at=NOW + 2)
-    assert tuple(first["stay_order"]) == beijing_hotels()
+    assert tuple(first["stay_order"]) == tuple(hk.B_INTROS)
     assert change["stay_order"] == [first["stay_order"][1], first["stay_order"][0], first["stay_order"][2]]
     assert change["stay_order"][0] == "pl_bj_huaerdaofu"
     for old, new in zip(first["hotels"], change["hotels"], strict=True):

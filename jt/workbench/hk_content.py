@@ -52,7 +52,7 @@ def _template(variant, issued_at, expires_at):
     """Only trusted repository inputs. Rebuild the closed template even when verifying signed files."""
     require(variant in STAGES, "variant")
     require(expires_at <= HK_END, "hk_deadline")
-    rows = beijing_hotel_rows()
+    rows = tuple(row for row in beijing_hotel_rows() if row["id"] in B_INTROS)
     originals = [{k: row[k] for k in ("id", "intro_short_zh", "intro_short_en")} for row in rows]
     require(_sha(compact(originals, sort_keys=True)) ==
             "b272dfc876b821aa9994e4e92194c865e9c63acd92173f6e51792003d6ac30dd", "catalog_drift")

@@ -642,7 +642,7 @@
 - 高德：名称相近（漓江景区，磨盘山，25.147445,110.431685）
 - 简介：喀斯特山峰沿着漓江水道层层展开 / Karst peaks rise in layers along the Li River
 - 开放时间：—
-- 来源：https://www.liriver.org.cn/page/article/zjlj.ljjj
+- 来源：https://www.liriver.com.cn/page/article/zjlj.ljjj
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 

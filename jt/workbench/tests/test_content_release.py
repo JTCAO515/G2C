@@ -99,7 +99,8 @@ def asset(data):
 def test_same_build_atomic_update_and_rollback(local):
     t = local
     assert set(t.service.catalog(t.reader[0])["hotel_ids"]) == {
-        "pl_bj_haidianyalexuan", "pl_bj_huaerdaofu", "pl_bj_shoudujichangwanfeng"}
+        "pl_bj_haidianyalexuan", "pl_bj_huaerdaofu", "pl_bj_shoudujichangwanfeng",
+        "pl_bj_intercontinental_sanlitun", "pl_bj_mandarin_oriental_wfj", "pl_bj_peninsula_beijing"}
     assert t.http.get(PATH).status_code == 404
     a = publish(t, draft(t, rollout=10000))
     assert a["device"] == "unknown" and a["available"] and read(t) == a["payload"]

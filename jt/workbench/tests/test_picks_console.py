@@ -240,7 +240,10 @@ def test_pilot_default_list_and_filters(desk):
     bj_hotels = desk.clients["author"][0].get(ROOT, params={"city": "beijing", "category": "hotel"})
     assert bj_hotels.status_code == 200
     hotel_ids = set(re.findall(r"<td><code>(pl_[a-z0-9_]+)</code></td>", bj_hotels.text))
-    assert hotel_ids == {"pl_bj_haidianyalexuan", "pl_bj_huaerdaofu", "pl_bj_shoudujichangwanfeng"}
+    assert hotel_ids == {
+        "pl_bj_haidianyalexuan", "pl_bj_huaerdaofu", "pl_bj_shoudujichangwanfeng",
+        "pl_bj_intercontinental_sanlitun", "pl_bj_mandarin_oriental_wfj", "pl_bj_peninsula_beijing",
+    }
 
     assert desk.clients["author"][0].get(ROOT, params={"city": "atlantis"}).status_code == 400
     assert desk.clients["author"][0].get(ROOT, params={"category": "spaceship"}).status_code == 400
