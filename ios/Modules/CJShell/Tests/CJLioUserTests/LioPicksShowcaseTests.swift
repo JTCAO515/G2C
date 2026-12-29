@@ -92,7 +92,7 @@ struct LioPicksShowcaseTests {
     @Test func all474BundledPlaceThumbsResolveToNonEmptyBundledJpegs() throws {
         let catalog = LioPicksCatalog(base: .current, overlay: nil)
         let entries = catalog.base.entries
-        #expect(entries.count == 696)
+        #expect(entries.count == 694)
         let thumbEntries = entries.filter { $0.place.thumb != nil }
         #expect(thumbEntries.count == 474)
         #expect(thumbEntries.allSatisfy { LioPlaceThumbnailResolver.isValidFilename($0.place.thumb) })
@@ -108,10 +108,10 @@ struct LioPicksShowcaseTests {
             #expect(header == Data([0xFF, 0xD8]), "not a JPEG: \(resolved.lastPathComponent)")
         }
 
-        // Core Picks categories reflect all 25 curated cities (696 bundled App places).
+        // Core Picks categories reflect all 25 curated cities (694 bundled App places).
         #expect(catalog.base.hotels.count == 120)
         #expect(catalog.items(category: .food).count == 65)
-        #expect(catalog.items(category: .sights).count == 327)
+        #expect(catalog.items(category: .sights).count == 325)
 
         // Missing or unbundled filename still safely falls back to nil.
         #expect(LioPlaceThumbnailResolver.bundled.url(forFilename: "pl_zz_missing_thumb.png") == nil)
@@ -371,6 +371,32 @@ struct LioPicksShowcaseTests {
                 #expect(LioPicksCopy.verifiedByLio(language) != LioPicksCopy.verifiedByLio(.english))
                 #expect(LioPicksCopy.detailsPendingVerification(language) != LioPicksCopy.detailsPendingVerification(.english))
                 #expect(LioPicksCopy.ctaTitle(.viewHotel, language) != LioPicksCopy.ctaTitle(.viewHotel, .english))
+            }
+        }
+    }
+
+    @Test func all25CitiesHaveLocalizedLabelsAcrossEightLanguagesWithoutLatinFallback() {
+        let all25 = [
+            "beijing", "shanghai", "guangzhou", "shenzhen", "chengdu", "chongqing", "xian",
+            "hangzhou", "suzhou", "nanjing", "xiamen", "guilin", "kunming", "qingdao",
+            "zhangjiajie", "lijiang", "dali", "jiuzhaigou", "wuhan",
+            "harbin", "sanya", "dunhuang", "huangshan", "tianjin", "foshan",
+        ]
+        let hasASCIIOnly: (String) -> Bool = { s in
+            s.unicodeScalars.allSatisfy { $0.isASCII }
+        }
+        for cityID in all25 {
+            let enLabel = LioPicksCopy.cityLabel(id: cityID, .english)
+            let zhLabel = LioPicksCopy.cityLabel(id: cityID, .chinese)
+            #expect(!enLabel.isEmpty && !zhLabel.isEmpty)
+            #expect(!hasASCIIOnly(zhLabel), "zh cityLabel fell back to ASCII for \(cityID): \(zhLabel)")
+            for language in LioLanguage.allCases {
+                let label = LioPicksCopy.cityLabel(id: cityID, language)
+                #expect(!label.isEmpty, "empty cityLabel for \(cityID) in \(language.bcp47)")
+                if language == .japanese || language == .korean || language == .russian {
+                    #expect(!hasASCIIOnly(label), "\(language.bcp47) cityLabel fell back to Latin English for \(cityID): \(label)")
+                    #expect(label != enLabel, "\(language.bcp47) cityLabel copied EN verbatim for \(cityID): \(label)")
+                }
             }
         }
     }

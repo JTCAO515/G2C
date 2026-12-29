@@ -318,6 +318,10 @@ enum LioAffiliateLinkBuilder {
     private static let officialOnlyExactKeywords: Set<String> = [
         "national museum",
         "the national museum",
+        "suzhou museum",
+        "苏州博物馆",
+        "guangdong museum",
+        "nanjing museum",
     ]
 
     private static let officialOnlyHosts: [String] = [
@@ -358,11 +362,44 @@ enum LioAffiliateLinkBuilder {
     private static let allOfficialOnlyKeywords: [String] = officialOnlyKeywords + dynamicOfficialOnlyKeywords
 
     private static let sharedOrGenericHosts: Set<String> = [
-        "english.beijing.gov.cn", "cpc.people.com.cn", "www.gov.cn",
-        "shanghaimuseum.cn", "www.shanghaimuseum.cn", "szmuseum.com", "www.szmuseum.com",
-        "hzzx.gov.cn", "www.hzzx.gov.cn", "xizang.gov.cn", "www.xizang.gov.cn",
+        "english.beijing.gov.cn", "cpc.people.com.cn", "www.gov.cn", "gov.cn",
+        "shanghaimuseum.cn", "www.shanghaimuseum.cn",
+        "szmuseum.com", "www.szmuseum.com",
+        "hzzx.gov.cn", "www.hzzx.gov.cn",
+        "xizang.gov.cn", "www.xizang.gov.cn",
         "lijiang.cn", "www.lijiang.cn",
+        "gz.gov.cn", "www.gz.gov.cn",
+        "zschina.nanjing.gov.cn",
+        "xinhuanet.com", "www.xinhuanet.com",
+        "xhby.net", "www.xhby.net",
+        "hznews.hangzhou.com.cn",
+        "ctnews.com.cn", "www.ctnews.com.cn",
+        "cq.cnr.cn", "cnr.cn", "www.cnr.cn",
+        "m.tibetcti.com", "tibetcti.com",
     ]
+
+    private static let allOfficialOnlySharedHostPrefixes: [(host: String, pathPrefix: String)] = {
+        var out = officialOnlySharedHostPrefixes
+        var seen = Set(out.map { "\($0.host)|\($0.pathPrefix)" })
+        for rule in LioAttractionBookingRule.all where !rule.partnerLinks {
+            for u in [rule.officialChannel.url] + rule.sources {
+                guard let raw = u.host?.lowercased(), !raw.isEmpty else { continue }
+                let bare = raw.hasPrefix("www.") ? String(raw.dropFirst(4)) : raw
+                guard sharedOrGenericHosts.contains(raw) || sharedOrGenericHosts.contains(bare) else {
+                    continue
+                }
+                let lowerPath = u.path.lowercased()
+                guard !lowerPath.isEmpty, lowerPath != "/" else { continue }
+                for hVar in [raw, bare] {
+                    let key = "\(hVar)|\(lowerPath)"
+                    if seen.insert(key).inserted {
+                        out.append((hVar, lowerPath))
+                    }
+                }
+            }
+        }
+        return out
+    }()
 
     private static let allOfficialOnlyHosts: [String] = {
         var hosts = Set(officialOnlyHosts)
@@ -421,7 +458,7 @@ enum LioAffiliateLinkBuilder {
             return true // Fail-closed on excessively encoded URLs.
         }
         let lowerPath = decodedPath.lowercased()
-        if officialOnlySharedHostPrefixes.contains(where: { host == $0.host && lowerPath.hasPrefix($0.pathPrefix) }) {
+        if allOfficialOnlySharedHostPrefixes.contains(where: { host == $0.host && lowerPath.hasPrefix($0.pathPrefix) }) {
             return true
         }
         let rawTarget = [url.path, url.query ?? "", url.fragment ?? ""].joined(separator: " ")
@@ -432,7 +469,7 @@ enum LioAffiliateLinkBuilder {
         if allOfficialOnlyHosts.contains(where: { decoded.contains($0) }) {
             return true
         }
-        if officialOnlySharedHostPrefixes.contains(where: { decoded.contains($0.host) && decoded.contains($0.pathPrefix) }) {
+        if allOfficialOnlySharedHostPrefixes.contains(where: { decoded.contains($0.host) && decoded.contains($0.pathPrefix) }) {
             return true
         }
         return matchesOfficialOnlyText(decodedRaw)

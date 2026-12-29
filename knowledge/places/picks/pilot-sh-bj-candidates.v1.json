@@ -3,8 +3,8 @@
   "generated_on": "2026-12-23",
   "refs_issue": "#2392",
   "base_places_version": "g2c-places-app.1",
-  "base_places_sha256": "b74c86bc67c5963092bfcb224734369a5ed88d1869e41f906535e49ef0cbf6d1",
-  "base_places_total": 696,
+  "base_places_sha256": "3ef6e2addf8137eef250163560a438dad11359260bf34cf511793291a6552e7d",
+  "base_places_total": 694,
   "image_manifest_total": 474,
   "cities": {
     "shanghai": {

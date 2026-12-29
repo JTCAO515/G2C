@@ -695,3 +695,16 @@ def test_codex_fix_3_d02_curated_coords_backfilled_and_unverified_blocked():
         assert placelib.coord_status(bad_entry) == 'unverified'
         assert placelib.can_generate_exact_taxi_destination(bad_entry) is False
 
+
+def test_wikivoyage_rejected_as_third_party_and_cross_city_furong_excluded():
+    assert 'wikivoyage.org' in placelib.THIRD_PARTY_HOSTS
+    with pytest.raises(placelib.Invalid, match='third-party'):
+        placelib.url('https://en.wikivoyage.org/wiki/Dali', 'sources[0]', official=True)
+    for city in placelib.CITIES:
+        raw = (placelib.PLACES_DIR / f'{city}.v1.json').read_text(encoding='utf-8')
+        assert 'wikivoyage.org' not in raw.lower(), f'wikivoyage leak in {city}.v1.json'
+    zjj = json.loads((placelib.PLACES_DIR / 'zhangjiajie.v1.json').read_text(encoding='utf-8'))
+    assert 'pl_zjj_furong_town_link' not in {p['id'] for p in zjj['places']}
+    dl = json.loads((placelib.PLACES_DIR / 'dali.v1.json').read_text(encoding='utf-8'))
+    assert 'pl_dl_xizhou_ancient_town' not in {p['id'] for p in dl['places']}
+

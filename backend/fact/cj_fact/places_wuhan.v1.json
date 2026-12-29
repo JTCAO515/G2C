@@ -29,19 +29,11 @@
         "line": "8号线",
         "exit": null
       },
-      "foreigner_signals": {
-        "english_signage": true,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://en.wikivoyage.org/wiki/Wuhan"
-        ]
-      },
+      "foreigner_signals": null,
       "official_url": "https://www.whdonghu.gov.cn/zwgk_6255/xxgkml/gysyjs/lyly/202312/t20231229_2332162.shtml",
       "sources": [
         "https://www.whdonghu.gov.cn/zwgk_6255/xxgkml/gysyjs/lyly/202312/t20231229_2332162.shtml",
-        "https://www.wuhan.gov.cn/sy/whyw/202310/t20231025_2286295.shtml",
-        "https://en.wikivoyage.org/wiki/Wuhan"
+        "https://www.wuhan.gov.cn/sy/whyw/202310/t20231025_2286295.shtml"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
@@ -169,8 +161,7 @@
       },
       "official_url": "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml",
       "sources": [
-        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml",
-        "https://en.wikivoyage.org/wiki/Wuhan"
+        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml"
       ],
       "checked_on": "2026-12-28",
       "confidence": "medium",
@@ -294,19 +285,11 @@
         "line": "1号线 / 2号线 / 7号线",
         "exit": null
       },
-      "foreigner_signals": {
-        "english_signage": true,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://en.wikivoyage.org/wiki/Wuhan"
-        ]
-      },
+      "foreigner_signals": null,
       "official_url": "https://www.wuhan.gov.cn/zjwh/whly/index_2.shtml",
       "sources": [
         "https://www.wuhan.gov.cn/zjwh/whly/index_2.shtml",
-        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml",
-        "https://en.wikivoyage.org/wiki/Wuhan"
+        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
@@ -500,18 +483,10 @@
         "line": "2号线 / 6号线",
         "exit": null
       },
-      "foreigner_signals": {
-        "english_signage": true,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://en.wikivoyage.org/wiki/Wuhan"
-        ]
-      },
+      "foreigner_signals": null,
       "official_url": "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml",
       "sources": [
-        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml",
-        "https://en.wikivoyage.org/wiki/Wuhan"
+        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
@@ -558,18 +533,10 @@
         "line": "1号线 / 6号线",
         "exit": null
       },
-      "foreigner_signals": {
-        "english_signage": true,
-        "foreign_cards": null,
-        "english_service": true,
-        "evidence": [
-          "https://en.wikivoyage.org/wiki/Wuhan"
-        ]
-      },
+      "foreigner_signals": null,
       "official_url": "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml",
       "sources": [
-        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml",
-        "https://en.wikivoyage.org/wiki/Wuhan"
+        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
@@ -770,8 +737,7 @@
       "official_url": "https://www.nia.gov.cn/n897453/c1688948/content.html",
       "sources": [
         "https://www.nia.gov.cn/n897453/c1688948/content.html",
-        "https://jtj.wuhan.gov.cn/jtzx/zwdt/202311/t20231109_2298362.shtml",
-        "https://en.wikivoyage.org/wiki/Wuhan"
+        "https://jtj.wuhan.gov.cn/jtzx/zwdt/202311/t20231109_2298362.shtml"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
@@ -853,8 +819,7 @@
       "official_url": "https://www.12306.cn/en/index.html",
       "sources": [
         "https://www.12306.cn/en/index.html",
-        "https://www.12306.cn/en/faq.html",
-        "https://en.wikivoyage.org/wiki/Wuhan"
+        "https://www.12306.cn/en/faq.html"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
@@ -916,18 +881,10 @@
         "line": "2号线 / 5号线 / 6号线",
         "exit": null
       },
-      "foreigner_signals": {
-        "english_signage": true,
-        "foreign_cards": false,
-        "english_service": false,
-        "evidence": [
-          "https://en.wikivoyage.org/wiki/Wuhan"
-        ]
-      },
+      "foreigner_signals": null,
       "official_url": "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml",
       "sources": [
-        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml",
-        "https://en.wikivoyage.org/wiki/Wuhan"
+        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
@@ -983,14 +940,12 @@
         "foreign_cards": null,
         "english_service": null,
         "evidence": [
-          "https://www.wuhan.gov.cn/sy/whyw/202407/t20240711_2427365.shtml",
-          "https://en.wikivoyage.org/wiki/Wuhan"
+          "https://www.wuhan.gov.cn/sy/whyw/202407/t20240711_2427365.shtml"
         ]
       },
       "official_url": "https://www.wuhan.gov.cn/sy/whyw/202407/t20240711_2427365.shtml",
       "sources": [
-        "https://www.wuhan.gov.cn/sy/whyw/202407/t20240711_2427365.shtml",
-        "https://en.wikivoyage.org/wiki/Wuhan"
+        "https://www.wuhan.gov.cn/sy/whyw/202407/t20240711_2427365.shtml"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
@@ -1056,8 +1011,7 @@
       },
       "official_url": "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml",
       "sources": [
-        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml",
-        "https://en.wikivoyage.org/wiki/Wuhan"
+        "https://www.wuhan.gov.cn/ztzl/26zt/zywh/index.shtml"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",

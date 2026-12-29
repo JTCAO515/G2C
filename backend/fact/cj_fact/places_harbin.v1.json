@@ -766,7 +766,7 @@
       "notes": "ADR-0018 官方独家免费场馆（partner_links: false）；外籍旅客预约若遇证件录入问题，可联系馆方咨询渠道或携护照原件在人工服务台核验指引。馆内氛围庄严肃穆，请保持安静。",
       "subcategory": "museum",
       "hours_zh": "周二至周日 09:00-17:00（16:00停止入馆；本部旧址 09:00-17:30，周一闭馆，法定节假日除外）",
-      "hours_source": "https://hlj.news.cn/20250728/a2cf9f5529e4483bbea2d3e4c85e8abe/c.html",
+      "hours_source": "https://wlt.hlj.gov.cn/wlt/c114254/202508/c00_31864192.shtml",
       "ticket": {
         "booking": "required",
         "passport_required": true,

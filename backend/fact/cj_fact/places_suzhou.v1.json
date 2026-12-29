@@ -1086,14 +1086,12 @@
         "foreign_cards": null,
         "english_service": null,
         "evidence": [
-          "https://www.suzhou.gov.cn/2023symfc/shuangydb/202311/9df733f0ce824aa2b505fd828d2270a8.shtml",
-          "https://en.wikivoyage.org/wiki/Suzhou"
+          "https://www.suzhou.gov.cn/2023symfc/shuangydb/202311/9df733f0ce824aa2b505fd828d2270a8.shtml"
         ]
       },
       "official_url": "https://www.suzhou.gov.cn/2023symfc/shuangydb/202311/9df733f0ce824aa2b505fd828d2270a8.shtml",
       "sources": [
-        "https://www.suzhou.gov.cn/2023symfc/shuangydb/202311/9df733f0ce824aa2b505fd828d2270a8.shtml",
-        "https://en.wikivoyage.org/wiki/Suzhou"
+        "https://www.suzhou.gov.cn/2023symfc/shuangydb/202311/9df733f0ce824aa2b505fd828d2270a8.shtml"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
@@ -2309,14 +2307,12 @@
         "foreign_cards": null,
         "english_service": null,
         "evidence": [
-          "https://www.jcedu.org/202203/20429.html",
-          "https://en.wikivoyage.org/wiki/Suzhou"
+          "https://www.jcedu.org/202203/20429.html"
         ]
       },
       "official_url": "https://www.jcedu.org/202203/20429.html",
       "sources": [
-        "https://www.jcedu.org/202203/20429.html",
-        "https://en.wikivoyage.org/wiki/Suzhou"
+        "https://www.jcedu.org/202203/20429.html"
       ],
       "checked_on": "2026-12-28",
       "confidence": "medium",

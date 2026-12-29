@@ -202,7 +202,7 @@ assert validator is not None
 
 registry = geo.CanonicalGeoRegistry.load_default()
 assert len(registry.city_keys) >= 25
-assert registry.entity_count >= 890
+assert registry.entity_count >= 888
 
 gate = geo.OfficialExclusiveNeutralityGate.load_default(registry=registry)
 assert len(gate.venues) == 30
@@ -215,7 +215,7 @@ assert len(catalog['cities']) >= 300
 
 tier1 = planner.get_tier1_catalog()
 assert len(tier1.city_keys) >= 25
-assert tier1.registry.entity_count >= 890
+assert tier1.registry.entity_count >= 888
 assert tier1.get('pl_bj_gugong') is not None
 
 thumb_reg = ab.get_default_place_thumb_registry()

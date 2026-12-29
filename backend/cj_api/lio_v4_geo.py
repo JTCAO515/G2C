@@ -850,6 +850,16 @@ _SHARED_OR_GENERIC_HOSTS: frozenset[str] = frozenset({
     'hzzx.gov.cn',
     'xizang.gov.cn',
     'lijiang.cn',
+    'gz.gov.cn',
+    'zschina.nanjing.gov.cn',
+    'xinhuanet.com',
+    'xhby.net',
+    'hznews.hangzhou.com.cn',
+    'ctnews.com.cn',
+    'cq.cnr.cn',
+    'cnr.cn',
+    'm.tibetcti.com',
+    'tibetcti.com',
 })
 
 # Safe unambiguous entrance/gate suffix patterns for Tier 2 POI sub-entrances of exclusive venues

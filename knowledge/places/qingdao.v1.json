@@ -1262,14 +1262,12 @@
         "foreign_cards": null,
         "english_service": null,
         "evidence": [
-          "https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml",
-          "https://en.wikivoyage.org/wiki/Qingdao"
+          "https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml"
         ]
       },
       "official_url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml",
       "sources": [
-        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml",
-        "https://en.wikivoyage.org/wiki/Qingdao"
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
@@ -2053,14 +2051,12 @@
         "foreign_cards": null,
         "english_service": null,
         "evidence": [
-          "https://www.qingdao.gov.cn/yfqd/",
-          "https://en.wikivoyage.org/wiki/Qingdao"
+          "https://www.qingdao.gov.cn/yfqd/"
         ]
       },
       "official_url": "https://www.qingdao.gov.cn/yfqd/",
       "sources": [
-        "https://www.qingdao.gov.cn/yfqd/",
-        "https://en.wikivoyage.org/wiki/Qingdao"
+        "https://www.qingdao.gov.cn/yfqd/"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",

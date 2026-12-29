@@ -2214,13 +2214,11 @@
       "window_days": null,
       "release_time": null,
       "passport": "accepted",
-      "closed_weekdays": [
-        "monday"
-      ],
+      "closed_weekdays": [],
       "open_on_public_holidays": true,
       "limits": {
         "en": [
-          "Main park grounds accept walk-up entry; combo tickets covering the Hall of Prayer, Echo Wall & Circular Mound open 1-7 days ahead online",
+          "Main park grounds accept walk-up entry; combo tickets covering the Hall of Prayer, Echo Wall & Circular Mound open 1-7 days ahead online (20:00/21:00 CST release)",
           "Hall of Prayer for Good Harvests, Echo Wall & Circular Mound CLOSE MONDAYS (except public holidays)"
         ],
         "zh": [
@@ -2231,17 +2229,17 @@
       "notes": {
         "en": [
           "Walk-up tickets work for park grounds, but the iconic Hall of Prayer, Echo Wall, and Circular Mound require a combo ticket and CLOSE MONDAYS (except public holidays). Book combo tickets 1-7 days ahead via bjgyol.com.cn.",
-          "Hours: Gates: 06:00/06:30-22:00 (last entry 21:00). Interior halls (Hall of Prayer, Echo Wall, Circular Mound): 08:00-18:00 peak / 08:00-17:00 off-peak (closed Mondays except holidays)",
+          "Hours: Gates: Apr-Oct 06:00-22:00, Nov-Mar 06:30-22:00 (last entry 21:00). Interior halls (Hall of Prayer, Echo Wall, Circular Mound): Apr-Oct 08:00-18:00 (last entry 17:30), Nov-Mar 08:00-17:00 (last entry 16:30); closed Mondays except public holidays",
           "Avoid Mondays (unless a public holiday) and book the 'Combo Ticket' (联票) 1-7 days ahead via bjgyol.com.cn or official WeChat with your passport.",
           "Double-check you did not buy the park-only ticket, which excludes the Hall of Prayer.",
-          "Bring your physical passport and enter the inner Hall of Prayer courtyard before late-afternoon cutoff."
+          "Bring your physical passport and enter the inner Hall of Prayer courtyard before last entry (17:30 peak / 16:30 off-peak)."
         ],
         "zh": [
           "公园大门票可随买随进，但真正核心的祈年殿、回音壁与圜丘须买联票且逢周一闭馆（节假日除外）！建议提前1-7天在「畅游公园」用护照预订联票并避开周一。",
-          "开放时间：大门：旺季06:00-22:00、淡季06:30-22:00（21:00停入）；祈年殿/回音壁/圜丘：08:00开，旺季17:30停入/18:00闭、淡季16:30停入/17:00闭（逢周一闭馆，节假日除外）",
+          "开放时间：大门：旺季（4月-10月）06:00-22:00、淡季（11月-次年3月）06:30-22:00（21:00停入）；祈年殿/回音壁/圜丘：08:00开，旺季17:30停入/18:00闭、淡季16:30停入/17:00闭（逢周一闭馆，法定节假日除外）",
           "避开周一，提前1-7天通过「畅游公园」bjgyol.com.cn 或「天坛」官方微信用护照购买「联票」。",
           "如现场补购，确认票面包含祈年殿、回音壁与圜丘（非仅公园大门票）。",
-          "游览当日携带护照实物于核心景点停止入内前（通常16:30/17:00前）完成入殿参观。"
+          "游览当日携带护照实物于核心景点停止入内前（旺季17:30、淡季16:30前）完成入殿参观。"
         ]
       },
       "official_channel": {
@@ -2805,7 +2803,7 @@
       "notes": {
         "en": [
           "Qingdao removed mandatory advance ticket reservations for Laoshan—foreigners may buy real-name tickets online or at visitor centers with a passport (advance purchase still wise on holidays). Note: zones ticket separately and self-drive East Line cars still need vehicle booking.",
-          "Hours: Jul-Aug 06:00-19:00; Mar-Jun & Sep-Nov 07:00-17:30; Dec-Feb 07:00-17:00 (cableways/shuttles subject to weather)",
+          "Hours: Jul-Aug 06:00-19:00; Mar-Jun & Sep-Nov 07:00-17:30; Dec-Feb 07:30-17:00 (cableways/shuttles subject to weather)",
           "Choose your zone first (the classic South Line / Taiqing Palace starts at Dahedong Visitor Center directly on Metro Line 4).",
           "Buy real-name zone admission + shuttle tickets with your passport via '崂山风景区' WeChat (up to 7 days ahead) or on-site at the visitor center.",
           "If self-driving onto the East Line scenic road, still complete the mandatory free vehicle permit on WeChat beforehand."
@@ -2993,7 +2991,7 @@
       "notes": {
         "en": [
           "UNESCO ancient irrigation park (80 CNY) supports online real-name booking via djy517.com or '青城山都江堰' WeChat (book 3-7 days ahead in peak periods). Bring original passport for manual-lane entry.",
-          "Hours: Open daily year-round (around 08:00-17:30 in winter, extended in summer; confirm official WeChat notice)",
+          "Hours: Peak (Mar 2-Oct 31) 08:00-18:00 (last entry 17:30); Off-peak (Nov 1-Mar 1) 08:00-17:30 (last entry 17:00)",
           "Book Dujiangyan admission 3-7 days ahead via djy517.com, '青城山都江堰' WeChat, or Trip.com/Klook using your passport.",
           "Simultaneously book Chengdu Xipu ↔ Lidui Park intercity train tickets on 12306, which sell out fast on weekends.",
           "Bring your original passport and enter through the manual gate lane (entering from the upper Qinyan Tower gate gives an easy downhill walk)."

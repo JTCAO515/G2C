@@ -78,7 +78,7 @@ LIMITS = {'intro_short_zh': 40, 'intro_short_en': 90, 'intro_long_zh': 200, 'int
 # "开放时间、门票、预约规则，只认官方来源"). The reviewer still confirms that what is left is official.
 THIRD_PARTY_HOSTS = (
     'tripadvisor.', 'trip.com', 'ctrip.com', 'mafengwo.', 'dianping.com', 'meituan.com', 'xiaohongshu.com',
-    'zhihu.com', 'wikipedia.org', 'baike.baidu.com', 'baike.com', 'google.', 'booking.com', 'agoda.com',
+    'zhihu.com', 'wikipedia.org', 'wikivoyage.org', 'baike.baidu.com', 'baike.com', 'google.', 'booking.com', 'agoda.com',
     'expedia.', 'klook.com', 'getyourguide.', 'viator.com', 'lonelyplanet.com', 'fliggy.com', 'qunar.com',
     'qyer.com', 'douban.com', 'yelp.com', 'facebook.com', 'instagram.com', 'youtube.com', 'reddit.com',
     'tiktok.com', 'douyin.com', 'xhslink.com', 'sohu.com', 'sina.com', 'toutiao.com', 'amap.com',

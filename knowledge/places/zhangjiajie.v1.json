@@ -29,8 +29,7 @@
       },
       "official_url": "https://www.zjj.gov.cn/c212/",
       "sources": [
-        "https://www.zjj.gov.cn/c212/",
-        "https://en.wikivoyage.org/wiki/Zhangjiajie"
+        "https://www.zjj.gov.cn/c212/"
       ],
       "checked_on": "2026-12-28",
       "confidence": "medium",
@@ -89,8 +88,7 @@
       },
       "official_url": "https://www.zjj.gov.cn/c212/",
       "sources": [
-        "https://www.zjj.gov.cn/c212/",
-        "https://en.wikivoyage.org/wiki/Wulingyuan"
+        "https://www.zjj.gov.cn/c212/"
       ],
       "checked_on": "2026-12-28",
       "confidence": "medium",
@@ -197,18 +195,10 @@
       "address_source": null,
       "district_zh": "武陵源区",
       "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": true,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://en.wikivoyage.org/wiki/Wulingyuan"
-        ]
-      },
+      "foreigner_signals": null,
       "official_url": "https://whc.unesco.org/en/list/640/",
       "sources": [
-        "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html",
-        "https://en.wikivoyage.org/wiki/Wulingyuan"
+        "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
@@ -240,66 +230,6 @@
       }
     },
     {
-      "id": "pl_zjj_furong_town_link",
-      "city": "zhangjiajie",
-      "category": "attraction",
-      "tier": "main",
-      "name_zh": "芙蓉镇周边联动（湘西州永顺县挂在瀑布上的古镇）",
-      "name_en": "Furong Town Side-Trip (Waterfall Cliff Town in Xiangxi)",
-      "aliases_zh": [
-        "芙蓉镇",
-        "王村"
-      ],
-      "aliases_en": [
-        "Furong Ancient Town",
-        "Hibiscus Town"
-      ],
-      "address_zh": "湖南省湘西土家族苗族自治州永顺县芙蓉镇（距张家界西站高铁约23-30分钟）",
-      "address_en": "Furong Town, Yongshun County, Xiangxi Prefecture, Hunan (23–30 min HSR from Zhangjiajie West)",
-      "address_source": null,
-      "district_zh": "湘西州永顺县（跨市联动）",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": []
-      },
-      "official_url": "https://ssdjq.hnhxgp.com/index/ticket/9.html",
-      "sources": [
-        "https://ssdjq.hnhxgp.com/index/ticket/9.html",
-        "https://www.12306.cn/en/index.html"
-      ],
-      "checked_on": "2026-12-28",
-      "confidence": "high",
-      "notes": "购高铁票务必选“张家界西”→“芙蓉镇”，切勿选市区普速“张家界站”。古镇实行实名制购票，外宾须随身携带护照原件。",
-      "subcategory": "street",
-      "hours_zh": "景区常规开放约07:30-23:00（瀑布亮灯夜景为核心看点，具体以官方售票页当日为准）",
-      "hours_source": "https://ssdjq.hnhxgp.com/index/ticket/9.html",
-      "ticket": {
-        "booking": "recommended",
-        "passport_required": true,
-        "price_cny": 108,
-        "closed_weekdays": [],
-        "booking_channel_zh": "官方景区购票页/微信小程序实名购票，刷护照或身份证入园",
-        "booking_url": "https://ssdjq.hnhxgp.com/index/ticket/9.html"
-      },
-      "intro_short_zh": "张家界西站高铁23分钟直达的悬崖瀑布古镇，夜景绝佳。",
-      "intro_short_en": "Dramatic cliffside waterfall town 23–30 min by high-speed train from Zhangjiajie West.",
-      "intro_long_zh": "行政上属湘西州永顺县，但借由张吉怀高铁已成张家界最热门的海外联动景点。张家界西站至芙蓉镇站仅23-30分钟，出站打车或乘接驳车约10-15分钟即抵古镇。穿瀑布而过的石栈道与土家吊脚楼夜景极出片，适合下午抵达并看夜景。",
-      "intro_long_en": "Administratively in neighboring Xiangxi Prefecture, Furong Town is an effortless 23–30 min bullet-train hop from Zhangjiajie West Station (plus a 10–15 min shuttle or taxi from Furongzhen Station). Famous for its illuminated waterfall cascading beneath stilt houses, it is best visited from late afternoon through nightfall.",
-      "visit_minutes": 240,
-      "best_time_zh": "下午16:00入镇，赏黄昏至21:00亮灯瀑布夜景，可住1晚或乘晚班高铁返张家界/去凤凰",
-      "location": null,
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "kb-ingest-batch1",
-        "reviewed_on": "2026-12-29",
-        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
-      }
-    },
-    {
       "id": "pl_zjj_grand_canyon_glass_bridge",
       "city": "zhangjiajie",
       "category": "attraction",
@@ -319,18 +249,10 @@
       "address_source": null,
       "district_zh": "慈利县",
       "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": true,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://en.wikivoyage.org/wiki/Wulingyuan"
-        ]
-      },
+      "foreigner_signals": null,
       "official_url": "https://www.zjjdaxiagu.com/",
       "sources": [
-        "https://www.zjjdaxiagu.com/",
-        "https://en.wikivoyage.org/wiki/Wulingyuan"
+        "https://www.zjjdaxiagu.com/"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
@@ -699,15 +621,13 @@
         "foreign_cards": null,
         "english_service": null,
         "evidence": [
-          "https://www.zjjtms.com/gonglue.html",
-          "https://en.wikivoyage.org/wiki/Zhangjiajie"
+          "https://www.zjjtms.com/gonglue.html"
         ]
       },
       "official_url": "https://www.zjjtms.com/gonglue.html",
       "sources": [
         "https://www.zjjtms.com/gonglue.html",
-        "https://www.zjjtms.com/contact.html",
-        "https://en.wikivoyage.org/wiki/Zhangjiajie"
+        "https://www.zjjtms.com/contact.html"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
@@ -824,18 +744,10 @@
       "address_source": null,
       "district_zh": "武陵源区",
       "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": true,
-        "foreign_cards": null,
-        "english_service": true,
-        "evidence": [
-          "https://en.wikivoyage.org/wiki/Wulingyuan"
-        ]
-      },
+      "foreigner_signals": null,
       "official_url": "https://whc.unesco.org/en/list/640/",
       "sources": [
-        "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html",
-        "https://en.wikivoyage.org/wiki/Wulingyuan"
+        "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
@@ -894,15 +806,13 @@
         "foreign_cards": null,
         "english_service": true,
         "evidence": [
-          "https://whc.unesco.org/en/list/640/",
-          "https://en.wikivoyage.org/wiki/Wulingyuan"
+          "https://whc.unesco.org/en/list/640/"
         ]
       },
       "official_url": "https://whc.unesco.org/en/list/640/",
       "sources": [
         "https://whc.unesco.org/en/list/640/",
-        "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html",
-        "https://en.wikivoyage.org/wiki/Wulingyuan"
+        "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
@@ -1008,8 +918,7 @@
       },
       "official_url": "https://whc.unesco.org/en/list/640/",
       "sources": [
-        "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html",
-        "https://en.wikivoyage.org/wiki/Wulingyuan"
+        "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html"
       ],
       "checked_on": "2026-12-28",
       "confidence": "medium",

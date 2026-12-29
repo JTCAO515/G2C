@@ -191,7 +191,7 @@ class Tier1CatalogAndSolverTests(unittest.TestCase):
 
     def test_real_tier1_catalog_loads_all_25_cities_890_places_cached_and_versioned(self) -> None:
         self.assertEqual(len(self.catalog.city_keys), 25)
-        self.assertEqual(self.catalog.place_count, 890)
+        self.assertEqual(self.catalog.place_count, 888)
         self.assertTrue(self.catalog.catalog_version.startswith('g2c-tier1-catalog.1+'))
         # Read-only cache hit returns the exact same immutable catalog instance
         self.assertIs(get_tier1_catalog(), self.catalog)
@@ -1817,7 +1817,7 @@ class R1AdversarialHardeningTests(unittest.TestCase):
             r for r in (self.catalog.get(e.canonical_id) for e in self.catalog.registry._entities.values())
             if r is not None and r.category == 'service' and r.official_booking.needs_passport
         ]
-        self.assertEqual(len(svc_pass), 42)
+        self.assertEqual(len(svc_pass), 36)
 
         hongyadong = self.catalog.get('pl_cq_hongyadong')
         jingshan = self.catalog.get('pl_bj_jingshan')

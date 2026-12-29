@@ -121,7 +121,7 @@ def test_candidates_manifest_and_frozen_places_hash_match_repo():
     summary = json.loads(proc.stdout)
     assert summary["ok"] is True
     assert summary["base_places_sha256"] == pilot.EXPECTED_FROZEN_PLACES_SHA256
-    assert summary["base_places_total"] == 696
+    assert summary["base_places_total"] == 694
     assert summary["image_manifest_total"] == 474
     assert summary["cities"]["shanghai"] == {
         "accepted": {"hotel": 10, "food": 5, "attraction": 32},

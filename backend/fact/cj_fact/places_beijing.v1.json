@@ -5349,9 +5349,7 @@
         "booking": "recommended",
         "passport_required": true,
         "price_cny": 34,
-        "closed_weekdays": [
-          1
-        ],
+        "closed_weekdays": [],
         "booking_channel_zh": "微信小程序“天坛官方服务平台”/“畅游公园”或现场外宾窗口",
         "booking_url": "https://www.templeofheavenpark.com"
       },

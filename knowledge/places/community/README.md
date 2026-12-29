@@ -1,7 +1,9 @@
-# Unofficial Community Experience Archive (S3 Isolation Lane)
+# Community & Non-Official Isolation Archive (Batch 1)
 
-This directory stores `S3 community_experience` leads harvested by the Knowledge Factory that do not meet `placelib.py` / `attraction-booking-rules.1` S1/S2 official-source requirements.
+This directory isolates non-official community leads (`S3 community_experience`), entries lacking an
+independent official source after `wikivoyage.org` removal (`pl_dl_xizhou_ancient_town`), and
+cross-city entries outside the target city boundary (`pl_zjj_furong_town_link`, Xiangxi `CN_433100`)
+from the official `knowledge/places/*.v1.json` catalog and `knowledge/attractions/booking-rules.v1.json`.
 
-- **Strict isolation**: Files under `knowledge/places/community/` are excluded from `knowledge/places/*.v1.json`, `LioPlaces.v1.json`, `booking-rules.v1.json`, and `deploy/build.py` production Docker contexts.
-- **Batch 1 (`2026-12-29`)**: `89` community place leads (`batch1-community-places.v1.json`) and `2` community booking leads (`batch1-community-bookings.v1.json`: `xiamen.nanputuo-temple`, `zhangjiajie.tianmen-mountain`).
-- Promotion to the official layer requires S1/S2 official HTTPS verification and review.
+- `batch1-community-places.v1.json`: 91 isolated non-official/cross-city place entries (never bundled into `LioPlaces.v1.json`, `backend/fact/cj_fact/places_*.v1.json`, or production Docker images).
+- `batch1-community-bookings.v1.json`: 2 community booking leads (`xiamen.nanputuo-temple`, `zhangjiajie.tianmen-mountain`) isolated from `booking-rules.v1.json`.

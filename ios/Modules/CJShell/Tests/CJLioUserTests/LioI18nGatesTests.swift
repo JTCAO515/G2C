@@ -402,21 +402,21 @@ struct LioI18nGatesTests {
         let baseDoc = try #require(try JSONSerialization.jsonObject(with: baseData) as? [String: Any])
         #expect(baseDoc["version"] as? String == LioPlaceI18nStore.baseVersion)
         let rawPlaces = try #require(baseDoc["places"] as? [[String: Any]])
-        #expect(rawPlaces.count == 696)
+        #expect(rawPlaces.count == 694)
         for place in rawPlaces {
             #expect(place.keys.count == 19, "Frozen LioPlaces.v1.json 19-key contract changed")
         }
 
         let decodedPlaces = LioPlaceRepository.places(in: baseData)
-        #expect(decodedPlaces.count == 696)
+        #expect(decodedPlaces.count == 694)
         let baseIDs = Set(decodedPlaces.map(\.id))
         let baseIntroRequiredIDs = Set(
             decodedPlaces
                 .filter { $0.introShortEN != nil || $0.introShortZH != nil }
                 .map(\.id)
         )
-        #expect(baseIDs.count == 696)
-        #expect(baseIntroRequiredIDs.count == 588)
+        #expect(baseIDs.count == 694)
+        #expect(baseIntroRequiredIDs.count == 586)
 
         let knowledgeI18nDir = Self.repoRoot.appendingPathComponent("knowledge/places/i18n")
         let bundleI18nDir = Self.shellRoot.appendingPathComponent("Sources/CJLioUser/Resources/I18n")
@@ -448,7 +448,7 @@ struct LioI18nGatesTests {
 
             let sidecar = try LioPlaceI18nStore.decodeSidecar(from: bundledData, expectedLanguage: lang)
             #expect(sidecar.language == lang)
-            #expect(sidecar.entries.count == 696)
+            #expect(sidecar.entries.count == 694)
             #expect(Set(sidecar.entries.keys) == baseIDs)
             for (id, entry) in sidecar.entries {
                 #expect(entry.name?.isEmpty == false, "\(lang.rawValue) missing name for \(id)")

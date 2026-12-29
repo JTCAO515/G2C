@@ -1490,7 +1490,7 @@
       "notes": "原45元飞来峰门票及30元灵隐寺香花券政策已于2025年12月1日取消并改为免票预约制。",
       "subcategory": "history",
       "hours_zh": "07:30-17:30（17:00停止检票入园，以官方当日公告为准）",
-      "hours_source": "https://hznews.hangzhou.com.cn/chengshi/content/2025-11/19/content_9126895.htm",
+      "hours_source": "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
       "ticket": {
         "booking": "required",
         "passport_required": true,
@@ -1594,14 +1594,12 @@
         "foreign_cards": null,
         "english_service": null,
         "evidence": [
-          "https://ywhz.hangzhou.com.cn/scms/content/content_6218777.htm",
-          "https://en.wikivoyage.org/wiki/Hangzhou"
+          "https://ywhz.hangzhou.com.cn/scms/content/content_6218777.htm"
         ]
       },
       "official_url": "https://ywhz.hangzhou.com.cn/scms/content/content_6218777.htm",
       "sources": [
-        "https://ywhz.hangzhou.com.cn/scms/content/content_6218777.htm",
-        "https://en.wikivoyage.org/wiki/Hangzhou"
+        "https://ywhz.hangzhou.com.cn/scms/content/content_6218777.htm"
       ],
       "checked_on": "2026-12-28",
       "confidence": "high",
@@ -2080,14 +2078,12 @@
         "foreign_cards": null,
         "english_service": null,
         "evidence": [
-          "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/41ad41ba213349ffa17ebb1377b43267.pdf",
-          "https://en.wikivoyage.org/wiki/Hangzhou"
+          "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/41ad41ba213349ffa17ebb1377b43267.pdf"
         ]
       },
       "official_url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/41ad41ba213349ffa17ebb1377b43267.pdf",
       "sources": [
-        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/41ad41ba213349ffa17ebb1377b43267.pdf",
-        "https://en.wikivoyage.org/wiki/Hangzhou"
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3174/site/attach/0/41ad41ba213349ffa17ebb1377b43267.pdf"
       ],
       "checked_on": "2026-12-28",
       "confidence": "medium",

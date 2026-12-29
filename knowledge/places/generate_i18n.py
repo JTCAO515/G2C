@@ -21,7 +21,8 @@ import placelib  # noqa: E402
 SCHEMA_VERSION = 'g2c-places-i18n.1'
 BASE_VERSION = placelib.APP_VERSION  # 'g2c-places-app.1'
 CANONICAL_7_LANGS = ('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko')
-SIDECAR_LANGS = ('fr', 'ja', 'ru', 'es', 'ko')
+CANONICAL_8_LANGS = ('zh', 'en', 'fr', 'ja', 'ru', 'es', 'ko', 'de')
+SIDECAR_LANGS = ('fr', 'ja', 'ru', 'es', 'ko', 'de')
 REVIEW_STATUSES = frozenset({'ai_draft', 'spot_checked', 'native_reviewed'})
 MAX_BYTES = 1_048_576
 MAX_DEPTH = 5  # root(0) -> entries(1) -> place_id(2) -> aliases(3) -> string(4); >=5 rejected

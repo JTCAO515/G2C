@@ -2,21 +2,31 @@
   "source_file": "ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json",
   "version": "g2c-places-app.1",
   "city_count": 14,
-  "total_places": 474,
+  "total_places": 569,
   "cities": [
     {
       "slug": "beijing",
       "name_en": "Beijing",
       "name_zh": "北京",
       "counts": {
-        "total": 66,
-        "attraction": 38,
-        "food": 8,
-        "shopping": 7,
-        "hotel": 3,
+        "total": 78,
+        "attraction": 41,
+        "food": 11,
+        "shopping": 10,
+        "hotel": 6,
         "hub": 10
       },
       "places": [
+        {
+          "id": "pl_bj_798_art_district",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "798 Art District (798·751 Art Zone)",
+          "name_zh": "798艺术区（798·751园区）",
+          "intro_short_en": "Bauhaus factory complex turned contemporary art hub filled with galleries and cafés.",
+          "intro_short_zh": "包豪斯工业厂房改造的亚洲知名当代艺术园区"
+        },
         {
           "id": "pl_bj_haidianyalexuan",
           "category": "hotel",
@@ -156,6 +166,16 @@
           "name_zh": "北京站"
         },
         {
+          "id": "pl_bj_beijing_skp",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Beijing SKP",
+          "name_zh": "北京SKP",
+          "intro_short_en": "Beijing's premier luxury department store offering instant in-store tax refunds.",
+          "intro_short_zh": "大望路顶级奢华百货与“即买即退”退税标杆"
+        },
+        {
           "id": "pl_bj_beijingnan",
           "category": "hub",
           "kind": "rail",
@@ -280,6 +300,16 @@
           "intro_short_zh": "在地坛看古柏围合的祭地空间"
         },
         {
+          "id": "pl_bj_donglaishun_wangfujing_apm",
+          "category": "food",
+          "kind": "halal",
+          "tier": "main",
+          "name_en": "Donglaishun Halal Hotpot (Wangfujing APM)",
+          "name_zh": "东来顺饭庄（王府井APM总店）",
+          "intro_short_en": "Century-old halal copper-pot lamb hotpot flagship inside Wangfujing's Beijing APM.",
+          "intro_short_zh": "王府井核心的中华老字号清真景泰蓝铜锅涮羊肉"
+        },
+        {
           "id": "pl_bj_duyichu_qianmen",
           "category": "food",
           "kind": "local_cuisine",
@@ -308,6 +338,16 @@
           "name_zh": "香山公园",
           "intro_short_en": "Follow wooded slopes up Fragrant Hills.",
           "intro_short_zh": "在香山沿山路找近郊视野"
+        },
+        {
+          "id": "pl_bj_gongdelin_qianmen",
+          "category": "food",
+          "kind": "vegetarian",
+          "tier": "main",
+          "name_en": "Gongdelin Vegetarian Restaurant (Qianmen)",
+          "name_zh": "功德林素菜饭庄（前门店）",
+          "intro_short_en": "Heritage Qianmen vegetarian hall specializing in classic Buddhist mock-meat dishes.",
+          "intro_short_zh": "前门东大街以仿荤淮扬净素闻名的京城老字号"
         },
         {
           "id": "pl_bj_hongqiao_market_bj",
@@ -340,6 +380,16 @@
           "intro_short_zh": "小份点心适合拼着尝，豆汁可以先试一小口。"
         },
         {
+          "id": "pl_bj_intercontinental_sanlitun",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "InterContinental Beijing Sanlitun",
+          "name_zh": "北京三里屯通盈中心洲际酒店",
+          "intro_short_en": "Contemporary IHG flagship in the Sanlitun embassy and nightlife district.",
+          "intro_short_zh": "三里屯使馆区与太古里旁的国际时尚奢华酒店"
+        },
+        {
           "id": "pl_bj_jingshan",
           "category": "attraction",
           "kind": "park",
@@ -348,6 +398,16 @@
           "name_zh": "景山公园",
           "intro_short_en": "Look down the Forbidden City's roofline from Jingshan.",
           "intro_short_zh": "登景山俯瞰紫禁城的屋顶中轴"
+        },
+        {
+          "id": "pl_bj_jubaoyuan_niujie",
+          "category": "food",
+          "kind": "halal",
+          "tier": "main",
+          "name_en": "Jubaoyuan Halal Hotpot (Niujie Flagship)",
+          "name_zh": "聚宝源（牛街总店）",
+          "intro_short_en": "Iconic Niujie halal copper-pot hotpot landmark famed for fresh hand-cut lamb.",
+          "intro_short_zh": "牛街穆斯林街区口碑极高的传统清真铜锅涮肉"
         },
         {
           "id": "pl_bj_jingzhaoyin_yonghegong",
@@ -378,6 +438,16 @@
           "name_zh": "龙潭公园",
           "intro_short_en": "A spacious lake makes for an easy park walk in Dongcheng",
           "intro_short_zh": "东城水面较开阔的环湖公园"
+        },
+        {
+          "id": "pl_bj_mandarin_oriental_wfj",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Mandarin Oriental Wangfujing, Beijing",
+          "name_zh": "北京王府井文华东方酒店",
+          "intro_short_en": "Intimate luxury atop WF CENTRAL featuring terrace views toward the Forbidden City.",
+          "intro_short_zh": "坐落王府中環顶层、露台远眺故宫的奢华酒店"
         },
         {
           "id": "pl_bj_mingchengqiang",
@@ -428,6 +498,16 @@
           "name_zh": "圆明园遗址公园",
           "intro_short_en": "Walk from lakes to palace ruins at the Old Summer Palace.",
           "intro_short_zh": "在圆明园从湖岸走到宫苑遗址"
+        },
+        {
+          "id": "pl_bj_panjiayuan_antique_market",
+          "category": "shopping",
+          "kind": "market",
+          "tier": "main",
+          "name_en": "Panjiayuan Antique Market",
+          "name_zh": "潘家园旧货市场",
+          "intro_short_en": "Sprawling Beijing curios and crafts market, liveliest during weekend outdoor fairs.",
+          "intro_short_zh": "周末最热闹的京城大型文玩工艺与复古淘宝市集"
         },
         {
           "id": "pl_bj_gongwangfu",
@@ -538,6 +618,16 @@
           "intro_short_zh": "沿紫禁城中轴看宫殿与红墙"
         },
         {
+          "id": "pl_bj_peninsula_beijing",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "The Peninsula Beijing",
+          "name_zh": "王府半岛酒店",
+          "intro_short_en": "All-suite Wangfujing luxury icon within walking distance of the Forbidden City.",
+          "intro_short_zh": "王府井金鱼胡同的全套房传奇奢华酒店"
+        },
+        {
           "id": "pl_bj_kuqiao_citywalk",
           "category": "food",
           "kind": "western",
@@ -546,6 +636,16 @@
           "name_zh": "酷巧-巧克力商店和美味盛宴厨房",
           "intro_short_en": "Stop for a chocolate milkshake and a savory dish at CityWalk.",
           "intro_short_zh": "看完电影或逛完街，可以点巧克力奶昔，再配一份咸食。"
+        },
+        {
+          "id": "pl_bj_universal_beijing_resort",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Universal Beijing Resort",
+          "name_zh": "北京环球度假区",
+          "intro_short_en": "Major theme park resort via Metro Lines 1/7 featuring Kung Fu Panda and Wizarding World.",
+          "intro_short_zh": "汇聚功夫熊猫与哈利波特等七大主题区的环球影城"
         },
         {
           "id": "pl_bj_huaerdaofu",
@@ -558,6 +658,16 @@
           "intro_short_zh": "住金鱼胡同，逛王府井后可在室内泳池歇一歇。"
         },
         {
+          "id": "pl_bj_wf_central",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "WF CENTRAL Beijing",
+          "name_zh": "北京王府中環",
+          "intro_short_en": "Hongkong Land luxury hub on Wangfujing Street with centralized instant tax refunds.",
+          "intro_short_zh": "王府井核心高端商业及集中式“即买即退”退税点"
+        },
+        {
           "id": "pl_bj_xidan_joy_city",
           "category": "shopping",
           "kind": "mall",
@@ -566,6 +676,16 @@
           "name_zh": "西单大悦城",
           "intro_short_en": "A Xidan mall for contemporary clothes, shoes and bags.",
           "intro_short_zh": "想挑年轻款式的衣服鞋包，可到西单这家商场。"
+        },
+        {
+          "id": "pl_bj_yonghe_lama_temple",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Yonghe Temple (Lama Temple)",
+          "name_zh": "雍和宫",
+          "intro_short_en": "Beijing's premier Qing imperial Tibetan Buddhist temple; online booking required.",
+          "intro_short_zh": "京城香火最盛的清代皇家藏传佛教寺院（须线上预约）"
         },
         {
           "id": "pl_bj_yuyuantan",
@@ -664,14 +784,24 @@
       "name_en": "Shanghai",
       "name_zh": "上海",
       "counts": {
-        "total": 44,
-        "attraction": 29,
-        "food": 1,
-        "shopping": 5,
-        "hotel": 2,
+        "total": 65,
+        "attraction": 32,
+        "food": 5,
+        "shopping": 11,
+        "hotel": 10,
         "hub": 7
       },
       "places": [
+        {
+          "id": "pl_sh_bfc_bund_finance_center",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "BFC Bund Finance Center",
+          "name_zh": "BFC外滩金融中心",
+          "intro_short_en": "South Bund lifestyle hub beside Fosun Foundation with an instant tax-refund counter.",
+          "intro_short_zh": "南外滩艺术综合体，设离境退税“即买即退”柜台"
+        },
         {
           "id": "pl_sh_changfeng_gongyuan",
           "category": "attraction",
@@ -691,6 +821,26 @@
           "name_zh": "上海浦西万怡酒店",
           "intro_short_en": "A rail-friendly base between Shanghai Railway Station and Hanzhong Road.",
           "intro_short_zh": "靠上海站及汉中路换乘，适合火车到上海的游客。"
+        },
+        {
+          "id": "pl_sh_fairmont_peace_hotel",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Fairmont Peace Hotel",
+          "name_zh": "上海和平饭店",
+          "intro_short_en": "Iconic Art Deco landmark hotel on the Bund managed by Fairmont (Accor).",
+          "intro_short_zh": "外滩与南京东路交汇处的装饰艺术传奇地标酒店"
+        },
+        {
+          "id": "pl_sh_fuhehui_yuyuan",
+          "category": "food",
+          "kind": "vegetarian",
+          "tier": "main",
+          "name_en": "Fu He Hui",
+          "name_zh": "福和慧",
+          "intro_short_en": "Two-Michelin-Star vegetarian fine dining in a serene Yuyuan Road villa.",
+          "intro_short_zh": "愚园路米其林二星高端中式禅意素食餐厅"
         },
         {
           "id": "pl_sh_gongqing_senlin",
@@ -713,6 +863,16 @@
           "intro_short_zh": "徐家汇一站式看时装、化妆品和生活用品。"
         },
         {
+          "id": "pl_sh_hilton_hongqiao_airport",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Hilton Shanghai Hongqiao International Airport",
+          "name_zh": "上海虹桥国际机场希尔顿酒店",
+          "intro_short_en": "Hilton airport hotel right at Hongqiao Terminal 1, ideal for early flights or HSR links.",
+          "intro_short_zh": "毗邻虹桥机场T1与地铁10号线的希尔顿枢纽酒店"
+        },
+        {
           "id": "pl_sh_hkri_taikoo_hui",
           "category": "shopping",
           "kind": "mall",
@@ -721,6 +881,36 @@
           "name_zh": "兴业太古汇",
           "intro_short_en": "Fashion and lifestyle stores in one stop on West Nanjing Road.",
           "intro_short_zh": "逛南京西路时，可在这里集中看时装与生活品牌。"
+        },
+        {
+          "id": "pl_sh_iapm_mall",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "iapm Mall (Shanghai ICC)",
+          "name_zh": "环贸iapm商场",
+          "intro_short_en": "Late-night luxury and dining mall on Middle Huaihai Road with departure tax-refund shops.",
+          "intro_short_zh": "淮海中路三线地铁直达的夜间高端购物与退税商场"
+        },
+        {
+          "id": "pl_sh_yufosi_temple",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Jade Buddha Temple (with Vegetarian Noodle Hall)",
+          "name_zh": "上海玉佛禅寺（含玉佛素斋）",
+          "intro_short_en": "Active Buddhist temple famed for its white jade Buddha statues and vegetarian noodles.",
+          "intro_short_zh": "以玉佛圣像与招牌罗汉素面闻名的海派名刹"
+        },
+        {
+          "id": "pl_sh_jw_marriott_tomorrow_sq",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "JW Marriott Hotel Shanghai at Tomorrow Square",
+          "name_zh": "上海明天广场JW万豪酒店",
+          "intro_short_en": "High-rise Marriott hotel overlooking People's Square with top-tier Metro connectivity.",
+          "intro_short_zh": "人民广场高空视野优越的万豪高端商旅酒店"
         },
         {
           "id": "pl_sh_legaoleyuan",
@@ -741,6 +931,26 @@
           "name_zh": "龙美术馆（西岸馆）",
           "intro_short_en": "A concrete museum by the river houses changing exhibitions",
           "intro_short_zh": "滨江混凝土馆舍承载轮换艺术展"
+        },
+        {
+          "id": "pl_sh_lost_heaven_bund",
+          "category": "food",
+          "kind": "regional_chinese",
+          "tier": "main",
+          "name_en": "Lost Heaven on the Bund",
+          "name_zh": "花马天堂云南餐厅（外滩店）",
+          "intro_short_en": "Atmospheric Bund-side Yunnan dining favorite with English menus and vegetarian dishes.",
+          "intro_short_zh": "外滩旁深受外宾喜爱的云南民族风味餐厅"
+        },
+        {
+          "id": "pl_sh_lvbolang_yuyuan",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Lu Bo Lang (Yu Garden)",
+          "name_zh": "绿波廊（豫园店）",
+          "intro_short_en": "Iconic Yu Garden banquet hall famed for delicate Shanghainese pastries and local dishes.",
+          "intro_short_zh": "九曲桥畔以精致海派点心闻名的老字号酒楼"
         },
         {
           "id": "pl_sh_luxun_gongyuan",
@@ -793,6 +1003,16 @@
           "intro_short_zh": "在黄浦江边把展览和城市视野串起来"
         },
         {
+          "id": "pl_sh_nanjing_road_pedestrian",
+          "category": "shopping",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Nanjing Road Pedestrian Street",
+          "name_zh": "南京路步行街",
+          "intro_short_en": "Shanghai's famous neon shopping promenade linking People's Square directly to the Bund.",
+          "intro_short_zh": "串联人民广场与外滩的百年霓虹商业步行街"
+        },
+        {
           "id": "pl_sh_dongfang_mingzhu",
           "category": "attraction",
           "kind": "landmark",
@@ -801,6 +1021,16 @@
           "name_zh": "东方明珠广播电视塔",
           "intro_short_en": "See Shanghai from the Oriental Pearl Tower's round decks.",
           "intro_short_zh": "从东方明珠的球形观景层看上海"
+        },
+        {
+          "id": "pl_sh_plaza_66",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Plaza 66 Shanghai",
+          "name_zh": "上海恒隆广场",
+          "intro_short_en": "Flagship West Nanjing Road luxury mall offering departure and instant tax refunds.",
+          "intro_short_zh": "南京西路旗舰高端奢侈品购物与离境退税地标"
         },
         {
           "id": "pl_sh_dangdai_yishu",
@@ -821,6 +1051,16 @@
           "name_zh": "上海七宝古镇",
           "intro_short_en": "Explore bridges and canal lanes in Qibao Old Town.",
           "intro_short_zh": "沿七宝老街看河埠、桥和巷道"
+        },
+        {
+          "id": "pl_sh_renaissance_yu_garden",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Renaissance Shanghai Yu Garden Hotel",
+          "name_zh": "上海豫园万丽酒店",
+          "intro_short_en": "Upscale Marriott hotel steps from Yu Garden Metro with walkable access to the Bund.",
+          "intro_short_zh": "紧邻豫园地铁站、兼顾老城与外滩步行的万丽酒店"
         },
         {
           "id": "pl_sh_sheshan_tianwen",
@@ -851,6 +1091,16 @@
           "name_zh": "上海辰山植物园",
           "intro_short_en": "See how Chenshan Botanical Garden reuses a former quarry.",
           "intro_short_zh": "在辰山植物园看旧采石地与园景"
+        },
+        {
+          "id": "pl_sh_shanghai_disneyland",
+          "category": "attraction",
+          "kind": "experience",
+          "tier": "main",
+          "name_en": "Shanghai Disneyland",
+          "name_zh": "上海迪士尼乐园",
+          "intro_short_en": "Mainland China's flagship Disney theme park with Zootopia and TRON, via Metro Line 11.",
+          "intro_short_zh": "地铁11号线直达的中国内地旗舰迪士尼主题乐园"
         },
         {
           "id": "pl_sh_dianying_bowuguan",
@@ -1019,6 +1269,16 @@
           "name_zh": "上海西站"
         },
         {
+          "id": "pl_sh_xintiandi_district",
+          "category": "shopping",
+          "kind": "district",
+          "tier": "main",
+          "name_en": "Shanghai Xintiandi",
+          "name_zh": "上海新天地",
+          "intro_short_en": "Restored Shikumen pedestrian district for dining, boutiques, and instant tax refunds.",
+          "intro_short_zh": "石库门风貌与国际餐饮退税商圈融合的都市客厅"
+        },
+        {
           "id": "pl_sh_dongwuyuan",
           "category": "attraction",
           "kind": "experience",
@@ -1049,6 +1309,36 @@
           "intro_short_zh": "沿外滩看浦江两岸的城市轮廓"
         },
         {
+          "id": "pl_sh_ritz_carlton_pudong",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "The Ritz-Carlton Shanghai, Pudong",
+          "name_zh": "上海浦东丽思卡尔顿酒店",
+          "intro_short_en": "High-rise Lujiazui luxury above Shanghai ifc with Oriental Pearl views and Flair rooftop.",
+          "intro_short_zh": "陆家嘴国金中心高空奢华酒店，尽览东方明珠与外滩"
+        },
+        {
+          "id": "pl_sh_the_shanghai_edition",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "The Shanghai EDITION",
+          "name_zh": "上海艾迪逊酒店",
+          "intro_short_en": "Design-led Marriott luxury near the Bund known for rooftop bars and historic-modern wings.",
+          "intro_short_zh": "南京东路近外滩的设计感潮流奢华酒店与高空露台"
+        },
+        {
+          "id": "pl_sh_westin_bund_center",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "The Westin Bund Center, Shanghai",
+          "name_zh": "上海外滩中心威斯汀大饭店",
+          "intro_short_en": "Established upscale Marriott hotel within a short walk of both the Bund and Yu Garden.",
+          "intro_short_zh": "步行可达外滩与豫园的威斯汀高端地标酒店"
+        },
+        {
           "id": "pl_sh_tianzifang",
           "category": "attraction",
           "kind": "street",
@@ -1057,6 +1347,46 @@
           "name_zh": "田子坊",
           "intro_short_en": "Wander through Tianzifang's small lanes and shops.",
           "intro_short_zh": "在田子坊从弄堂穿进小店和工作室"
+        },
+        {
+          "id": "pl_sh_top_of_shanghai_tower",
+          "category": "attraction",
+          "kind": "landmark",
+          "tier": "main",
+          "name_en": "Top of Shanghai Observatory, Shanghai Tower",
+          "name_zh": "上海中心·上海之巅观光厅",
+          "intro_short_en": "118th-floor observation deck atop China's tallest tower with 360-degree skyline views.",
+          "intro_short_zh": "中国第一高楼118层全景高空观光厅"
+        },
+        {
+          "id": "pl_sh_waldorf_astoria_bund",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Waldorf Astoria Shanghai on the Bund",
+          "name_zh": "上海外滩华尔道夫酒店",
+          "intro_short_en": "Heritage Bund luxury hotel by Hilton pairing the historic Shanghai Club with river views.",
+          "intro_short_zh": "融合外滩百年总会历史楼与江景套房的奢华酒店"
+        },
+        {
+          "id": "pl_sh_wukang_anfu_quarter",
+          "category": "shopping",
+          "kind": "district",
+          "tier": "main",
+          "name_en": "Wukang Road & Anfu Road Historic Quarter",
+          "name_zh": "武康路—安福路历史潮流街区",
+          "intro_short_en": "Tree-lined heritage avenue famed for Wukang Mansion, indie boutiques, and café culture.",
+          "intro_short_zh": "梧桐洋房与独立设计师买手店云集的沪上漫步街区"
+        },
+        {
+          "id": "pl_sh_yershari_superbrand",
+          "category": "food",
+          "kind": "halal",
+          "tier": "main",
+          "name_en": "Yershari Xinjiang Halal Restaurant (Super Brand Mall)",
+          "name_zh": "耶里夏丽新疆餐厅（正大广场店）",
+          "intro_short_en": "Accessible Xinjiang halal restaurant inside Lujiazui's Super Brand Mall.",
+          "intro_short_zh": "陆家嘴正大广场内的知名连锁清真新疆菜馆"
         },
         {
           "id": "pl_sh_yuyuan",
@@ -1105,11 +1435,11 @@
       "name_en": "Guangzhou",
       "name_zh": "广州",
       "counts": {
-        "total": 55,
+        "total": 60,
         "attraction": 30,
-        "food": 6,
-        "shopping": 7,
-        "hotel": 5,
+        "food": 8,
+        "shopping": 8,
+        "hotel": 7,
         "hub": 7
       },
       "places": [
@@ -1232,6 +1562,16 @@
           "name_zh": "大佛寺",
           "intro_short_en": "See the stacked roofs of Dafo Temple near Beijing Road.",
           "intro_short_zh": "在北京路旁看大佛寺的多层殿宇"
+        },
+        {
+          "id": "pl_gz_dafosi_vegetarian",
+          "category": "food",
+          "kind": "vegetarian",
+          "tier": "main",
+          "name_en": "Dafo Temple Vegetarian Restaurant",
+          "name_zh": "广州大佛寺素食阁（普觉楼）",
+          "intro_short_en": "Serene Buddhist vegetarian dining inside illuminated Dafo Temple off Beijing Road.",
+          "intro_short_zh": "北京路大佛寺内清雅考究的岭南净素餐厅"
         },
         {
           "id": "pl_gz_dongshanhu",
@@ -1454,6 +1794,16 @@
           "name_zh": "广州站"
         },
         {
+          "id": "pl_gz_guangzhou_restaurant_wenchang",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Guangzhou Restaurant (Wenchang Flagship)",
+          "name_zh": "广州酒家（文昌总店）",
+          "intro_short_en": "Historic Xiguan Cantonese institution celebrated for classic dim sum and banquet fare.",
+          "intro_short_zh": "享誉“食在广州第一家”的西关百年粤菜老字号总店"
+        },
+        {
           "id": "pl_gz_guangzhounan",
           "category": "hub",
           "kind": "rail",
@@ -1488,6 +1838,16 @@
           "name_zh": "海心沙",
           "intro_short_en": "See riverside landmarks from Haixinsha.",
           "intro_short_zh": "在海心沙看珠江和两岸地标"
+        },
+        {
+          "id": "pl_gz_igc_mall_zhujiang",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "igc Mall Guangzhou",
+          "name_zh": "天汇广场igc",
+          "intro_short_en": "Zhujiang New Town mall above Liede Metro with an instant tax-refund service desk.",
+          "intro_short_zh": "珠江新城设离境退税“即买即退”集中柜台的商场"
         },
         {
           "id": "pl_gz_nanyue_wanggong",
@@ -1570,6 +1930,16 @@
           "intro_short_zh": "在沙面沿树荫看近代建筑"
         },
         {
+          "id": "pl_gz_shangrila_guangzhou",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Shangri-La Guangzhou",
+          "name_zh": "广州香格里拉",
+          "intro_short_en": "Riverside luxury sanctuary steps from the Canton Fair Complex in Pazhou.",
+          "intro_short_zh": "步行可达广交会展馆的珠江南岸国际奢华酒店"
+        },
+        {
           "id": "pl_gz_shangxiajiu",
           "category": "attraction",
           "kind": "street",
@@ -1620,6 +1990,16 @@
           "intro_short_zh": "体育西路一带可在同一座商场购物、休息与吃饭。"
         },
         {
+          "id": "pl_gz_white_swan_hotel",
+          "category": "hotel",
+          "kind": "heritage_luxury",
+          "tier": "main",
+          "name_en": "White Swan Hotel Guangzhou",
+          "name_zh": "广州白天鹅宾馆",
+          "intro_short_en": "Legendary riverside Shamian Island icon famed for heritage hospitality and dim sum.",
+          "intro_short_zh": "坐拥沙面岛白鹅潭江景的传奇国宾级五星宾馆"
+        },
+        {
           "id": "pl_gz_dongshankou",
           "category": "attraction",
           "kind": "street",
@@ -1656,11 +2036,11 @@
       "name_en": "Shenzhen",
       "name_zh": "深圳",
       "counts": {
-        "total": 57,
+        "total": 60,
         "attraction": 27,
         "food": 6,
-        "shopping": 10,
-        "hotel": 6,
+        "shopping": 11,
+        "hotel": 8,
         "hub": 8
       },
       "places": [
@@ -1805,6 +2185,16 @@
           "intro_short_zh": "凤凰城站和光明城站可用于光明区抵达。"
         },
         {
+          "id": "pl_sz_four_seasons_shenzhen",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Four Seasons Hotel Shenzhen",
+          "name_zh": "深圳四季酒店",
+          "intro_short_en": "Futian CBD luxury opposite the Convention Center and minutes from Hong Kong HSR.",
+          "intro_short_zh": "福田CBD核心、紧邻会展与广深港高铁的奢华酒店"
+        },
+        {
           "id": "pl_sz_pingan_yunji",
           "category": "attraction",
           "kind": "landmark",
@@ -1871,6 +2261,16 @@
           "intro_short_zh": "在何香凝美术馆安排一段看展时间"
         },
         {
+          "id": "pl_sz_hilton_shekou_nanhai",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Hilton Shenzhen Shekou Nanhai",
+          "name_zh": "深圳蛇口希尔顿南海酒店",
+          "intro_short_en": "Waterfront Hilton next to Sea World and the Shekou ferry port for Hong Kong Airport.",
+          "intro_short_zh": "毗邻蛇口邮轮母港与海上世界的滨海希尔顿酒店"
+        },
+        {
           "id": "pl_sz_huaqiangbei",
           "category": "attraction",
           "kind": "street",
@@ -1929,6 +2329,16 @@
           "name_zh": "欢乐海岸",
           "intro_short_en": "Public paths follow waterways through this visitor district",
           "intro_short_zh": "滨水商业街区有涌道和公共步道"
+        },
+        {
+          "id": "pl_sz_oct_loft_creative_park",
+          "category": "shopping",
+          "kind": "district",
+          "tier": "main",
+          "name_en": "OCT-LOFT Creative Culture Park",
+          "name_zh": "华侨城创意文化园（OCT-LOFT）",
+          "intro_short_en": "Leafy converted factory district with indie design shops, art spaces, and weekend markets.",
+          "intro_short_zh": "树荫工业风设计买手店、独立书店与周末文创市集"
         },
         {
           "id": "pl_sz_huanlegangwan",
@@ -2225,11 +2635,11 @@
       "name_en": "Chengdu",
       "name_zh": "成都",
       "counts": {
-        "total": 48,
+        "total": 53,
         "attraction": 28,
-        "food": 5,
-        "shopping": 4,
-        "hotel": 5,
+        "food": 6,
+        "shopping": 6,
+        "hotel": 7,
         "hub": 6
       },
       "places": [
@@ -2280,6 +2690,16 @@
           "name_zh": "成都欢乐谷",
           "intro_short_en": "Plan rides for different ages at Chengdu Happy Valley.",
           "intro_short_zh": "在成都欢乐谷为不同年龄选游乐项目"
+        },
+        {
+          "id": "pl_cd_chengdu_ifs",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Chengdu IFS",
+          "name_zh": "成都国际金融中心（成都IFS）",
+          "intro_short_en": "Chunxi Road luxury landmark famed for its giant climbing panda sculpture and tax refunds.",
+          "intro_short_zh": "春熙路巨型爬墙熊猫地标与高端离境退税购物中心"
         },
         {
           "id": "pl_cd_cd_joy_city_shop",
@@ -2496,6 +2916,16 @@
           "intro_short_zh": "在人民公园坐下来喝盖碗茶，感受成都茶馆日常。"
         },
         {
+          "id": "pl_cd_huangcheng_laoma_hotpot",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Huangcheng Laoma Hotpot (Flagship)",
+          "name_zh": "皇城老妈火锅（皇城总店）",
+          "intro_short_en": "Refined longtime Chengdu Sichuan hotpot house offering mild/spicy split-pot options.",
+          "intro_short_zh": "环境雅致、支持鸳鸯锅底的成都老牌文化川味火锅"
+        },
+        {
           "id": "pl_cd_huanglongxi",
           "category": "attraction",
           "kind": "history",
@@ -2586,6 +3016,16 @@
           "intro_short_zh": "在人民南路可一站看零售、书店或找个室内歇脚点。"
         },
         {
+          "id": "pl_cd_shangrila_chengdu",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Shangri-La Chengdu",
+          "name_zh": "成都香格里拉",
+          "intro_short_en": "Riverside Shangri-La overlooking Anshun Bridge and Jiuyanqiao nightlife.",
+          "intro_short_zh": "紧邻安顺廊桥与九眼桥的锦江河畔香格里拉酒店"
+        },
+        {
           "id": "pl_cd_shuangliujichangzhan",
           "category": "hub",
           "kind": "rail",
@@ -2622,6 +3062,16 @@
           "name_zh": "四川博物院",
           "intro_short_en": "Compare regional artifacts and art at the Sichuan Museum.",
           "intro_short_zh": "在四川博物院比较巴蜀器物与地方艺术"
+        },
+        {
+          "id": "pl_cd_chengdu_skp",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "SKP Chengdu",
+          "name_zh": "成都SKP",
+          "intro_short_en": "Sunken park-roof luxury complex on Airport Line 18 famed for its illuminated water towers.",
+          "intro_short_zh": "城南下沉式景观公园奢华商场与夜间水幕地标"
         },
         {
           "id": "pl_cd_cd_taikoo_li_retail",
@@ -2672,6 +3122,16 @@
           "intro_short_zh": "太古里附近的意式正餐选择，可以点手工意面。"
         },
         {
+          "id": "pl_cd_upper_house_chengdu",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Upper House Chengdu (formerly The Temple House)",
+          "name_zh": "成都居舍（旧称博舍）",
+          "intro_short_en": "Swire's iconic Taikoo Li luxury retreat (rebranded from The Temple House in late 2025).",
+          "intro_short_zh": "太古里百年清代院落与当代建筑融合的设计奢华酒店"
+        },
+        {
           "id": "pl_cd_wangjianglou",
           "category": "attraction",
           "kind": "history",
@@ -2708,11 +3168,11 @@
       "name_en": "Chongqing",
       "name_zh": "重庆",
       "counts": {
-        "total": 47,
+        "total": 49,
         "attraction": 27,
         "food": 2,
         "shopping": 5,
-        "hotel": 6,
+        "hotel": 8,
         "hub": 7
       },
       "places": [
@@ -2969,6 +3429,16 @@
           "intro_short_zh": "在湖广会馆看会馆院落与戏台"
         },
         {
+          "id": "pl_cq_intercontinental_raffles",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "InterContinental Chongqing Raffles City",
+          "name_zh": "重庆来福士洲际酒店",
+          "intro_short_en": "Iconic luxury hotel spanning the horizontal Crystal skybridge above Chaotianmen.",
+          "intro_short_zh": "雄踞朝天门“水晶连廊”高空的山城赛博地标酒店"
+        },
+        {
           "id": "pl_cq_jiefangbei",
           "category": "attraction",
           "kind": "landmark",
@@ -3067,6 +3537,16 @@
           "name_zh": "重庆来福士购物中心",
           "intro_short_en": "Browse shops and take a meal break after visiting the Chaotianmen waterfront.",
           "intro_short_zh": "游完朝天门两江江岸，可进商场逛店和用餐。"
+        },
+        {
+          "id": "pl_cq_regent_chongqing",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Regent Chongqing",
+          "name_zh": "重庆丽晶酒店",
+          "intro_short_en": "Ultra-luxury IHG Regent on the Jiangbeizui riverfront facing Hongyadong's glowing skyline.",
+          "intro_short_zh": "江北嘴隔江正览洪崖洞与渝中半岛夜景的奢华酒店"
         },
         {
           "id": "pl_cq_robins_grill_cq",
@@ -3179,11 +3659,11 @@
       "name_en": "Xi'an",
       "name_zh": "西安",
       "counts": {
-        "total": 29,
-        "attraction": 10,
-        "food": 6,
-        "shopping": 2,
-        "hotel": 7,
+        "total": 34,
+        "attraction": 11,
+        "food": 7,
+        "shopping": 3,
+        "hotel": 9,
         "hub": 4
       },
       "places": [
@@ -3318,6 +3798,16 @@
           "intro_short_zh": "到东新街的老陈家点一碗西安烩菜"
         },
         {
+          "id": "pl_xa_laosunjia_halal_dongguan",
+          "category": "food",
+          "kind": "halal",
+          "tier": "main",
+          "name_en": "Lao Sun Jia Halal Restaurant (Dongguan Flagship)",
+          "name_zh": "老孙家饭庄（东关总店）",
+          "intro_short_en": "1898 halal institution listed as National Intangible Heritage for lamb paomo soup.",
+          "intro_short_zh": "始创于1898年的国家级非遗清真牛羊肉泡馍百年老店"
+        },
+        {
           "id": "pl_xa_livat_yanta",
           "category": "shopping",
           "kind": "mall",
@@ -3348,6 +3838,26 @@
           "intro_short_zh": "用不同时代的器物串起陕西历史"
         },
         {
+          "id": "pl_xa_xian_skp",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "SKP Xi'an",
+          "name_zh": "西安SKP",
+          "intro_short_en": "Premier luxury mall right outside South Gate (Yongningmen) with instant tax refunds.",
+          "intro_short_zh": "永宁门南城墙外的西北旗舰奢华百货与退税中心"
+        },
+        {
+          "id": "pl_xa_sofitel_legend_xian",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "Sofitel Legend Peoples Grand Hotel Xi'an",
+          "name_zh": "西安人民大厦索菲特传奇酒店",
+          "intro_short_en": "Restored 1953 heritage palace inside Xi'an's City Wall operated by Sofitel Legend.",
+          "intro_short_zh": "城墙内1953年历史国宾馆改造的雅高索菲特传奇酒店"
+        },
+        {
           "id": "pl_xa_datang_furongyuan",
           "category": "attraction",
           "kind": "experience",
@@ -3356,6 +3866,16 @@
           "name_zh": "大唐芙蓉园",
           "intro_short_en": "Walk among Tang-inspired garden buildings at Tang Paradise.",
           "intro_short_zh": "在湖畔看唐风主题园林的楼阁与桥"
+        },
+        {
+          "id": "pl_xa_westin_xian",
+          "category": "hotel",
+          "kind": "international_brand",
+          "tier": "main",
+          "name_en": "The Westin Xi'an",
+          "name_zh": "西安威斯汀大饭店",
+          "intro_short_en": "Upscale Marriott hotel right across from Giant Wild Goose Pagoda and Grand Tang Mall.",
+          "intro_short_zh": "正对大雁塔与大唐不夜城、内置艺术博物馆的威斯汀酒店"
         },
         {
           "id": "pl_xa_tongshengxiang_zhonglou",
@@ -3396,6 +3916,16 @@
           "name_zh": "西安碑林博物馆",
           "intro_short_en": "See calligraphy carved in stone at the Beilin Museum",
           "intro_short_zh": "在三学街看石碑上的书法和石刻"
+        },
+        {
+          "id": "pl_xa_xian_city_wall",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Xi'an City Wall",
+          "name_zh": "西安城墙景区",
+          "intro_short_en": "China's best-preserved Ming-dynasty city wall; walk or cycle 13.7 km above historic Xi'an.",
+          "intro_short_zh": "中国现存规模最大保存最完整的明代古城墙地标"
         },
         {
           "id": "pl_xa_joy_city_dayanta",
@@ -3476,11 +4006,11 @@
       "name_en": "Hangzhou",
       "name_zh": "杭州",
       "counts": {
-        "total": 19,
-        "attraction": 8,
-        "food": 2,
-        "shopping": 2,
-        "hotel": 1,
+        "total": 27,
+        "attraction": 9,
+        "food": 5,
+        "shopping": 3,
+        "hotel": 4,
         "hub": 6
       },
       "places": [
@@ -3523,6 +4053,26 @@
           "name_zh": "中国茶叶博物馆双峰馆区",
           "intro_short_en": "Tea fields surround a museum of utensils and brewing traditions",
           "intro_short_zh": "在茶园旁看制茶工具和饮茶习惯"
+        },
+        {
+          "id": "pl_hz_four_seasons_westlake",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "Four Seasons Hotel Hangzhou at West Lake",
+          "name_zh": "杭州西子湖四季酒店",
+          "intro_short_en": "Jiangnan garden sanctuary by West Lake with acclaimed dining",
+          "intro_short_zh": "坐落灵隐路江南园林中的顶奢度假酒店"
+        },
+        {
+          "id": "pl_hz_grand_hyatt",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "Grand Hyatt Hangzhou",
+          "name_zh": "杭州君悦酒店",
+          "intro_short_en": "Lakeside Grand Hyatt steps from West Lake and Hubin promenade",
+          "intro_short_zh": "紧邻西湖湖滨步行街的国际品牌五星酒店"
         },
         {
           "id": "pl_hz_greentea_xihu_flagship",
@@ -3595,6 +4145,16 @@
           "name_zh": "杭州萧山国际机场"
         },
         {
+          "id": "pl_hz_jinsha_four_seasons",
+          "category": "food",
+          "kind": "fine_dining",
+          "tier": "main",
+          "name_en": "Jin Sha at Four Seasons Hangzhou",
+          "name_zh": "金沙厅（杭州西子湖四季酒店）",
+          "intro_short_en": "Acclaimed Jiangnan and Cantonese fine dining inside Four Seasons",
+          "intro_short_zh": "西湖园林内的知名高端中餐厅，需提前订位"
+        },
+        {
           "id": "pl_hz_kuiyuanguan_jiefang",
           "category": "food",
           "kind": "local_cuisine",
@@ -3625,6 +4185,26 @@
           "intro_short_zh": "玉器和考古展把良渚人的生活串起来"
         },
         {
+          "id": "pl_hz_lingyin_feilaifeng",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "Lingyin Temple & Feilai Peak Scenic Area",
+          "name_zh": "灵隐飞来峰景区（灵隐寺）",
+          "intro_short_en": "Historic Buddhist temple & cliff carvings; free since Dec 2025 with booking",
+          "intro_short_zh": "千年古刹与石窟造像，2025年12月起免门票须预约"
+        },
+        {
+          "id": "pl_hz_louwailou_gushan",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Lou Wai Lou (Gushan Road)",
+          "name_zh": "楼外楼（孤山路店）",
+          "intro_short_en": "Historic 1848 Hangzhou cuisine landmark overlooking West Lake",
+          "intro_short_zh": "始创于1848年的西湖孤山百年杭帮菜名店"
+        },
+        {
           "id": "pl_hz_midtown_shangrila",
           "category": "hotel",
           "kind": "international_brand",
@@ -3633,6 +4213,16 @@
           "name_zh": "杭州城中香格里拉",
           "intro_short_en": "Stay at Kerry Centre for a walk to West Lake or a metro ride from Fengqi Road.",
           "intro_short_zh": "住杭州嘉里中心，步行到西湖东岸，也可从凤起路坐地铁。"
+        },
+        {
+          "id": "pl_hz_park_hyatt",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "Park Hyatt Hangzhou",
+          "name_zh": "杭州柏悦酒店",
+          "intro_short_en": "High-rise Park Hyatt in Qianjiang New City atop MixC",
+          "intro_short_zh": "钱江新城万象城高空现代江南风奢华酒店"
         },
         {
           "id": "pl_hz_qiandaohuzhan",
@@ -3653,6 +4243,16 @@
           "intro_short_zh": "从玻璃步道俯看南宋宫殿的地基和排水遗迹"
         },
         {
+          "id": "pl_hz_wangxingji_hefang",
+          "category": "shopping",
+          "kind": "souvenir",
+          "tier": "main",
+          "name_en": "Wangxingji Fan Shop (Hefang Street)",
+          "name_zh": "王星记扇庄（河坊街店）",
+          "intro_short_en": "Century-old Hangzhou folding-fan craft shop on historic Hefang Street",
+          "intro_short_zh": "清河坊街上的百年非遗制扇老字号，便携伴手礼优选"
+        },
+        {
           "id": "pl_hz_xixi",
           "category": "attraction",
           "kind": "park",
@@ -3661,6 +4261,16 @@
           "name_zh": "西溪国家湿地公园",
           "intro_short_en": "Reed beds, ponds and narrow waterways define this Hangzhou wetland",
           "intro_short_zh": "苇荡、池塘和水道交织的杭州湿地"
+        },
+        {
+          "id": "pl_hz_zhiweiguan_renhe",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Zhiweiguan (Renhe Road Flagship)",
+          "name_zh": "知味观（仁和路总店）",
+          "intro_short_en": "Classic Hangzhou snack hall and dining room near West Lake",
+          "intro_short_zh": "湖滨商圈老字号，一楼小吃点心二楼杭帮正餐"
         }
       ]
     },
@@ -3669,11 +4279,11 @@
       "name_en": "Suzhou",
       "name_zh": "苏州",
       "counts": {
-        "total": 23,
-        "attraction": 12,
-        "food": 1,
-        "shopping": 3,
-        "hotel": 1,
+        "total": 31,
+        "attraction": 13,
+        "food": 3,
+        "shopping": 4,
+        "hotel": 5,
         "hub": 6
       },
       "places": [
@@ -3718,6 +4328,16 @@
           "intro_short_zh": "在金鸡湖附近的诚品逛书店和文创店。"
         },
         {
+          "id": "pl_su_four_seasons",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "Four Seasons Hotel Suzhou",
+          "name_zh": "苏州四季酒店",
+          "intro_short_en": "Private-island Four Seasons resort on Suzhou's Jinji Lake",
+          "intro_short_zh": "独占金鸡湖私密半岛的江南水岸四季度假酒店"
+        },
+        {
           "id": "pl_su_yipu",
           "category": "attraction",
           "kind": "history",
@@ -3746,6 +4366,16 @@
           "name_zh": "拙政园",
           "intro_short_en": "Water divides the courtyards of Suzhou's best-known classical garden",
           "intro_short_zh": "以水池分隔院落的苏州名园"
+        },
+        {
+          "id": "pl_su_intercontinental",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "InterContinental Suzhou",
+          "name_zh": "苏州洲际酒店",
+          "intro_short_en": "Crescent-shaped lakefront InterContinental by Jinji Lake CBD",
+          "intro_short_zh": "金鸡湖东岸圆融时代广场旁的标志性洲际酒店"
         },
         {
           "id": "pl_su_kunshannan",
@@ -3786,6 +4416,26 @@
           "intro_short_zh": "在宝带桥旁看吴地出土的器物"
         },
         {
+          "id": "pl_su_park_hyatt",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "Park Hyatt Suzhou",
+          "name_zh": "苏州柏悦酒店",
+          "intro_short_en": "Suzhou mansion-inspired Park Hyatt beside Jinji Lake",
+          "intro_short_zh": "金鸡湖畔融合苏式宅邸美学的凯悦顶奢酒店"
+        },
+        {
+          "id": "pl_su_pingjiang_road",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Pingjiang Road Historic District & Pingtan Teahouses",
+          "name_zh": "平江路历史文化街区（评弹体验）",
+          "intro_short_en": "Song-era canal lane for morning strolls, wooden boats, and Pingtan ballads",
+          "intro_short_zh": "水陆并行的宋代格局古街，可乘手摇船与听苏州评弹"
+        },
+        {
           "id": "pl_su_shangrila_shishan",
           "category": "hotel",
           "kind": "international_brand",
@@ -3804,6 +4454,26 @@
           "name_zh": "双塔市集",
           "intro_short_en": "Browse produce, cooked snacks and small shops at Shuangta Market.",
           "intro_short_zh": "在双塔市集逛菜摊、熟食铺和小店。"
+        },
+        {
+          "id": "pl_su_songhelou_taijiannong",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Songhelou (Taijiannong Flagship)",
+          "name_zh": "松鹤楼（观前街太监弄店）",
+          "intro_short_en": "Qing-era Suzhou cuisine icon on Taijiannong famed for squirrel fish",
+          "intro_short_zh": "创于乾隆年间的观前街百年苏帮菜代表老字号"
+        },
+        {
+          "id": "pl_su_suzhou_center_mall",
+          "category": "shopping",
+          "kind": "mall",
+          "tier": "main",
+          "name_en": "Suzhou Center Mall",
+          "name_zh": "苏州中心商场",
+          "intro_short_en": "Major lakeside shopping and dining hub beside the Gate of the Orient",
+          "intro_short_zh": "金鸡湖西岸东方之门旁的超大型现代商业综合体"
         },
         {
           "id": "pl_su_suzhouyuanqu",
@@ -3876,6 +4546,26 @@
           "intro_short_zh": "沿虎丘山路走向云岩寺塔，途中可看剑池"
         },
         {
+          "id": "pl_su_w_suzhou",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "W Suzhou",
+          "name_zh": "苏州W酒店",
+          "intro_short_en": "Design-forward W hotel linked to Suzhou Center and Jinji Lake",
+          "intro_short_zh": "直连苏州中心与东方之门地铁站的潮流万豪酒店"
+        },
+        {
+          "id": "pl_su_xiyuan_temple_vegetarian",
+          "category": "food",
+          "kind": "vegetarian",
+          "tier": "main",
+          "name_en": "Xiyuan Temple Vegetarian Noodles",
+          "name_zh": "西园寺素面（西园戒幢律寺）",
+          "intro_short_en": "Peaceful Buddhist temple near Lingering Garden famed for veggie noodles",
+          "intro_short_zh": "毗邻留园的清幽古刹，以观音素面与现蒸素包闻名"
+        },
+        {
           "id": "pl_su_keyuan",
           "category": "attraction",
           "kind": "history",
@@ -3902,14 +4592,34 @@
       "name_en": "Nanjing",
       "name_zh": "南京",
       "counts": {
-        "total": 21,
-        "attraction": 12,
-        "food": 1,
-        "shopping": 3,
-        "hotel": 1,
+        "total": 28,
+        "attraction": 13,
+        "food": 2,
+        "shopping": 4,
+        "hotel": 5,
         "hub": 4
       },
       "places": [
+        {
+          "id": "pl_nj_andaz_hexi",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "Andaz Nanjing Hexi",
+          "name_zh": "南京河西安达仕酒店",
+          "intro_short_en": "Contemporary Hyatt lifestyle hotel in Hexi New Town near ifc Mall",
+          "intro_short_zh": "河西新城融汇江南贡院灵感的凯悦设计酒店"
+        },
+        {
+          "id": "pl_nj_fuzimiao_qinhuai",
+          "category": "attraction",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Confucius Temple & Qinhuai River Scenic Belt",
+          "name_zh": "夫子庙—秦淮风光带",
+          "intro_short_en": "Lantern-lit riverside quarter anchored by Confucius Temple and Exam Museum",
+          "intro_short_zh": "十里秦淮核心夜景地标，串联江南贡院与科举博物馆"
+        },
         {
           "id": "pl_nj_deji_plaza",
           "category": "shopping",
@@ -3929,6 +4639,16 @@
           "name_zh": "大报恩寺遗址公园",
           "intro_short_en": "Explore the remains and glazed-tile displays at Grand Bao’en Temple",
           "intro_short_zh": "在雨花路看大报恩寺遗址、琉璃构件和塔的展示"
+        },
+        {
+          "id": "pl_nj_intercontinental_zifeng",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "InterContinental Nanjing",
+          "name_zh": "南京绿地洲际酒店",
+          "intro_short_en": "Sky-high InterContinental in iconic Zifeng Tower overlooking Xuanwu Lake",
+          "intro_short_zh": "坐落南京地标紫峰大厦高区的洲际云端酒店"
         },
         {
           "id": "pl_nj_jiangning_zhizao",
@@ -3951,6 +4671,26 @@
           "intro_short_zh": "到金陵饭店二层吃淮扬菜。"
         },
         {
+          "id": "pl_nj_jinling_hotel",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "Jinling Hotel Nanjing",
+          "name_zh": "南京金陵饭店",
+          "intro_short_en": "Storied Nanjing landmark hotel at Xinjiekou with famed Huaiyang dining",
+          "intro_short_zh": "新街口广场传奇涉外五星酒店，餐饮梅苑享誉金陵"
+        },
+        {
+          "id": "pl_nj_laomendong",
+          "category": "shopping",
+          "kind": "street",
+          "tier": "main",
+          "name_en": "Laomendong Historic District",
+          "name_zh": "老门东历史文化街区",
+          "intro_short_en": "Restored Ming-era lanes by Zhonghua Gate with cafes, crafts, and snacks",
+          "intro_short_zh": "明城墙下的青砖黛瓦老城南街区，比夫子庙更显雅致"
+        },
+        {
           "id": "pl_nj_avantgarde_wutaishan",
           "category": "shopping",
           "kind": "bookstore",
@@ -3967,6 +4707,16 @@
           "tier": "main",
           "name_en": "Lishui Railway Station",
           "name_zh": "溧水站"
+        },
+        {
+          "id": "pl_nj_luliuju_taiping",
+          "category": "food",
+          "kind": "halal",
+          "tier": "main",
+          "name_en": "Luliuju Halal & Vegetarian Restaurant (Flagship)",
+          "name_zh": "绿柳居菜馆（太平南路总店）",
+          "intro_short_en": "Century-old Nanjing icon serving both certified halal and vegetarian fare",
+          "intro_short_zh": "百年中华老字号，同时满足清真与金陵素菜需求"
         },
         {
           "id": "pl_nj_mingxiaoling",
@@ -4093,6 +4843,16 @@
           "intro_short_zh": "在长江路先看建康城遗址，再看六朝器物。"
         },
         {
+          "id": "pl_nj_ritz_carlton",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "The Ritz-Carlton, Nanjing",
+          "name_zh": "南京丽思卡尔顿酒店",
+          "intro_short_en": "Ultra-luxury Ritz-Carlton atop Deji Plaza in central Xinjiekou",
+          "intro_short_zh": "新街口德基广场高空的万豪顶级奢华酒店"
+        },
+        {
           "id": "pl_nj_xuanwuhu",
           "category": "attraction",
           "kind": "park",
@@ -4119,14 +4879,44 @@
       "name_en": "Xiamen",
       "name_zh": "厦门",
       "counts": {
-        "total": 14,
+        "total": 18,
         "attraction": 7,
         "food": 1,
         "shopping": 2,
-        "hotel": 1,
+        "hotel": 5,
         "hub": 3
       },
       "places": [
+        {
+          "id": "pl_xm_andaz",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "Andaz Xiamen",
+          "name_zh": "厦门安达仕酒店",
+          "intro_short_en": "Nanyang-modern Andaz next to MixC Xiamen and Hubin East Metro",
+          "intro_short_zh": "紧邻万象城与地铁枢纽的南洋风现代凯悦设计酒店"
+        },
+        {
+          "id": "pl_xm_conrad",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "Conrad Xiamen",
+          "name_zh": "厦门康莱德酒店",
+          "intro_short_en": "Sky-high Conrad in the Twin Towers overlooking Gulangyu and Shapowei",
+          "intro_short_zh": "坐落双子塔高空的希尔顿奢华酒店，俯瞰鼓浪屿海景"
+        },
+        {
+          "id": "pl_xm_hotel_indigo_harbour",
+          "category": "hotel",
+          "kind": "upscale",
+          "tier": "main",
+          "name_en": "Hotel Indigo Xiamen Harbour",
+          "name_zh": "厦门海港英迪格酒店",
+          "intro_short_en": "Waterfront boutique hotel on Lujiang Road facing Gulangyu Island",
+          "intro_short_zh": "鹭江道直面鼓浪屿与中山路步行街的口碑精品酒店"
+        },
         {
           "id": "pl_xm_huangzehe_zhongshan",
           "category": "food",
@@ -4196,6 +4986,16 @@
           "name_zh": "日光岩",
           "intro_short_en": "Climb the stone steps for a view of Kulangsu’s roofs and the strait.",
           "intro_short_zh": "沿鼓浪屿岛中石阶登顶，看岛上屋顶和海峡。"
+        },
+        {
+          "id": "pl_xm_waldorf_astoria",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "Waldorf Astoria Xiamen",
+          "name_zh": "厦门华尔道夫酒店",
+          "intro_short_en": "Nanyang-estate-inspired Waldorf Astoria set beside Lianhua Park",
+          "intro_short_zh": "莲花公园旁融汇南洋庄园格调的希尔顿旗舰顶奢酒店"
         },
         {
           "id": "pl_xm_xiamen_zhiwu",
@@ -4268,11 +5068,11 @@
       "name_en": "Guilin",
       "name_zh": "桂林",
       "counts": {
-        "total": 12,
+        "total": 15,
         "attraction": 4,
         "food": 2,
         "shopping": 0,
-        "hotel": 1,
+        "hotel": 4,
         "hub": 5
       },
       "places": [
@@ -4285,6 +5085,16 @@
           "name_zh": "阳朔悦榕庄白云中餐厅",
           "intro_short_en": "Try Guangxi or Cantonese dishes at Bai Yun in Banyan Tree Yangshuo",
           "intro_short_zh": "到福利镇悦榕庄的白云餐厅点广西菜或粤菜"
+        },
+        {
+          "id": "pl_gl_banyan_tree_yangshuo",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "Banyan Tree Yangshuo",
+          "name_zh": "阳朔悦榕庄",
+          "intro_short_en": "Riverside Banyan Tree sanctuary framed by Yangshuo karst peaks",
+          "intro_short_zh": "漓江畔福利古镇旁的桂北村落风顶奢度假村"
         },
         {
           "id": "pl_gl_xiangbishan",
@@ -4369,6 +5179,16 @@
           "intro_short_zh": "住在漓江边，客房可看江景或园景"
         },
         {
+          "id": "pl_gl_sheraton",
+          "category": "hotel",
+          "kind": "upscale",
+          "tier": "main",
+          "name_en": "Sheraton Guilin Hotel",
+          "name_zh": "桂林喜来登饭店",
+          "intro_short_en": "Central riverside Sheraton on Binjiang Road within walking distance of parks",
+          "intro_short_zh": "桂林市区漓江西岸核心位置的万豪老牌外宾酒店"
+        },
+        {
           "id": "pl_gl_duxiufeng_wangcheng",
           "category": "attraction",
           "kind": "history",
@@ -4385,6 +5205,16 @@
           "tier": "main",
           "name_en": "Yangshuo Railway Station",
           "name_zh": "阳朔站"
+        },
+        {
+          "id": "pl_gl_yangshuo_sugar_house",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "Yangshuo Sugar House",
+          "name_zh": "阳朔糖舍酒店",
+          "intro_short_en": "Iconic 1960s sugar mill converted into a riverside karst design resort",
+          "intro_short_zh": "1960年代老糖厂改造的世界知名工业风山水设计酒店"
         }
       ]
     },
@@ -4393,14 +5223,24 @@
       "name_en": "Kunming",
       "name_zh": "昆明",
       "counts": {
-        "total": 16,
+        "total": 21,
         "attraction": 7,
-        "food": 2,
+        "food": 3,
         "shopping": 3,
-        "hotel": 0,
+        "hotel": 4,
         "hub": 4
       },
       "places": [
+        {
+          "id": "pl_km_crowne_plaza_city_centre",
+          "category": "hotel",
+          "kind": "upscale",
+          "tier": "main",
+          "name_en": "Crowne Plaza Kunming City Centre",
+          "name_zh": "昆明中心皇冠假日酒店",
+          "intro_short_en": "Central IHG Crowne Plaza near Nanping Street and Kunming Old Street",
+          "intro_short_zh": "市中心青年路高性价比国际连锁商务休闲酒店"
+        },
         {
           "id": "pl_km_dianchi_bianshang",
           "category": "food",
@@ -4422,6 +5262,36 @@
           "intro_short_zh": "到斗南的花档看鲜切花和永生花。"
         },
         {
+          "id": "pl_km_fuzhaolou_jinjiang",
+          "category": "food",
+          "kind": "local_cuisine",
+          "tier": "main",
+          "name_en": "Fuzhaolou Steam-Pot Chicken (Jinjiang)",
+          "name_zh": "福照楼汽锅鸡（锦江店）",
+          "intro_short_en": "Acclaimed Yunnan dining spot famous for clay steam-pot chicken",
+          "intro_short_zh": "昆明知名滇菜老牌名店，招牌建水陶汽锅鸡与凉米线"
+        },
+        {
+          "id": "pl_km_grand_hyatt",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "Grand Hyatt Kunming",
+          "name_zh": "昆明君悦酒店",
+          "intro_short_en": "Contemporary flagship Grand Hyatt at downtown Spring City 66",
+          "intro_short_zh": "坐落市中心恒隆广场的昆明最新旗舰奢华凯悦酒店"
+        },
+        {
+          "id": "pl_km_green_lake_hotel",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "Green Lake Hotel Kunming",
+          "name_zh": "昆明中维翠湖宾馆",
+          "intro_short_en": "Historic Kunming landmark hotel directly facing Green Lake Park",
+          "intro_short_zh": "紧邻翠湖公园与陆军讲武堂的昆明历史地标涉外宾馆"
+        },
+        {
           "id": "pl_km_cuihu",
           "category": "attraction",
           "kind": "park",
@@ -4430,6 +5300,16 @@
           "name_zh": "翠湖公园",
           "intro_short_en": "Willows and causeways frame a small lake in the city",
           "intro_short_zh": "城市小湖有沿岸柳树和跨水步道"
+        },
+        {
+          "id": "pl_km_intercontinental",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "InterContinental Kunming",
+          "name_zh": "昆明洲际酒店",
+          "intro_short_en": "Garden resort-style InterContinental beside Dianchi Lake and Haigeng Park",
+          "intro_short_zh": "毗邻滇池与海埂公园的花园式国际五星度假酒店"
         },
         {
           "id": "pl_km_changshui_airport",
@@ -4560,11 +5440,11 @@
       "name_en": "Qingdao",
       "name_zh": "青岛",
       "counts": {
-        "total": 23,
-        "attraction": 12,
+        "total": 30,
+        "attraction": 15,
         "food": 2,
         "shopping": 2,
-        "hotel": 0,
+        "hotel": 4,
         "hub": 7
       },
       "places": [
@@ -4637,12 +5517,42 @@
           "name_zh": "红岛站"
         },
         {
+          "id": "pl_qd_hyatt_regency",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "Hyatt Regency Qingdao",
+          "name_zh": "青岛鲁商凯悦酒店",
+          "intro_short_en": "Beachfront Hyatt Regency opening directly onto Shilaoren Beach",
+          "intro_short_zh": "直通石老人海水浴场沙滩的凯悦滨海度假酒店"
+        },
+        {
+          "id": "pl_qd_intercontinental",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "InterContinental Qingdao",
+          "name_zh": "青岛海尔洲际酒店",
+          "intro_short_en": "Waterfront InterContinental directly inside the Olympic Sailing Center",
+          "intro_short_zh": "坐落奥帆中心码头畔的洲际一线海景度假酒店"
+        },
+        {
           "id": "pl_qd_jiaozhou_north_rail",
           "category": "hub",
           "kind": "rail",
           "tier": "main",
           "name_en": "Jiaozhou North Railway Station",
           "name_zh": "胶州北站"
+        },
+        {
+          "id": "pl_qd_laoshan_scenic_area",
+          "category": "attraction",
+          "kind": "park",
+          "tier": "main",
+          "name_en": "Laoshan Scenic Area",
+          "name_zh": "崂山风景区",
+          "intro_short_en": "Coastal Taoist mountain park with sea-cliff roads, granite peaks & temples",
+          "intro_short_zh": "临黄海矗立的道教名山，海山相连与太清古观闻名"
         },
         {
           "id": "pl_qd_xiaoqingdao",
@@ -4765,6 +5675,16 @@
           "name_zh": "青岛西站"
         },
         {
+          "id": "pl_qd_shangrila",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "Shangri-La Qingdao",
+          "name_zh": "青岛香格里拉",
+          "intro_short_en": "Central Shangri-La steps from May Fourth Square and MixC Mall",
+          "intro_short_zh": "五四广场与万象城核心商圈的老牌国际五星酒店"
+        },
+        {
           "id": "pl_qd_xinhaoshan",
           "category": "attraction",
           "kind": "park",
@@ -4773,6 +5693,36 @@
           "name_zh": "信号山公园",
           "intro_short_en": "Climb Signal Hill from Longshan Road for views of the old town and bay.",
           "intro_short_zh": "从龙山路上信号山，看青岛老城和海湾。"
+        },
+        {
+          "id": "pl_qd_st_michaels_cathedral",
+          "category": "attraction",
+          "kind": "history",
+          "tier": "main",
+          "name_en": "St. Michael's Cathedral (Zhejiang Road Catholic Church)",
+          "name_zh": "圣弥厄尔教堂（浙江路天主教堂）",
+          "intro_short_en": "Twin-spired 1934 Romanesque-Gothic cathedral crowning Qingdao's Old Town",
+          "intro_short_zh": "1934年落成的德式哥特罗曼双塔教堂，青岛老城地标"
+        },
+        {
+          "id": "pl_qd_st_regis",
+          "category": "hotel",
+          "kind": "luxury",
+          "tier": "main",
+          "name_en": "The St. Regis Qingdao",
+          "name_zh": "青岛瑞吉酒店",
+          "intro_short_en": "Ultra-luxury sky-high St. Regis atop Haitian Center overlooking the Yellow Sea",
+          "intro_short_zh": "坐落海天中心摩天高空的万豪顶奢瑞吉海景酒店"
+        },
+        {
+          "id": "pl_qd_tsingtao_beer_museum",
+          "category": "attraction",
+          "kind": "museum",
+          "tier": "main",
+          "name_en": "Tsingtao Beer Museum (Dengzhou Road)",
+          "name_zh": "青岛啤酒博物馆（登州路总馆）",
+          "intro_short_en": "Historic 1903 brewery museum with fresh beer tasting (closed Dec 2026–Feb 2027)",
+          "intro_short_zh": "1903年德式老厂房改建的国家一级博物馆，含鲜酿生啤品鉴"
         },
         {
           "id": "pl_qd_zhanqiao",

@@ -317,21 +317,9 @@ class Ws2Geo58VectorsRegressionTests(unittest.TestCase):
         self.assertEqual(geo.ordered_parent_keys, ('CN_440100', 'CN_440600'))
 
         # 2. Plan Guangzhou (Days 1-2, Tier 1) -> Foshan (Day 3, Tier 2 metered Amap POI)
-        amap_stub = _StubAmapPort({
-            ('CN_440600', '景点'): (
-                AmapPoiRecord('B0FSZUMIAO', '佛山祖庙', '440604', 23.0215, 113.1214, 'attraction', district_zh='禅城区'),
-                AmapPoiRecord('B0FSQINGHUI', '清晖园', '440606', 22.8364, 113.2554, 'attraction', district_zh='顺德区'),
-            ),
-            ('CN_440600', '美食'): (
-                AmapPoiRecord('B0FSSHUNDE', '仁信老铺双皮奶', '440606', 22.8380, 113.2540, 'food', district_zh='顺德区'),
-            ),
-            ('CN_440600', '火车站'): (
-                AmapPoiRecord('B0FSWEST', '佛山西站', '440605', 23.0630, 113.0660, 'hub', district_zh='南海区', hub_type='rail'),
-            ),
-        })
-        budget_gate = InMemoryMeteringBudgetGate(max_calls_per_run=10)
-        planner = DualTrackPlanner(amap_port=amap_stub, budget_gate=budget_gate)
-        res = planner.plan(
+        # 2a. Guangfo (广州 + 佛山) now runs end-to-end on curated Tier 1 (both cities in 25-city catalog)
+        planner_t1 = DualTrackPlanner()
+        res_guangfo = planner_t1.plan(
             DualTrackPlanRequest(
                 plan_id='ws2-guangfo-3d',
                 mode='multi_leg',
@@ -344,14 +332,49 @@ class Ws2Geo58VectorsRegressionTests(unittest.TestCase):
                 locale='zh',
             )
         )
+        self.assertTrue(res_guangfo.verified, msg=res_guangfo.violations)
+        self.assertEqual(res_guangfo.track, 'tier1_curated')
+        assert res_guangfo.rendered is not None
+        self.assertIn('广州 → 佛山 3日行程', res_guangfo.rendered.title)
+        for surface in res_guangfo.rendered.user_visible_text_surfaces():
+            self.assertIsNone(re.search(r'CN_\d{6}', surface), msg=f'Leaked code in {surface!r}')
+
+        # 2b. Tier 2 AMap + budget-gate multi-leg flow using genuine Tier 2 city Zhuhai (CN_440400)
+        amap_stub = _StubAmapPort({
+            ('CN_440400', '景点'): (
+                AmapPoiRecord('B0ZHCOUPLE', '珠海渔女', '440402', 22.2636, 113.5912, 'attraction', district_zh='香洲区'),
+                AmapPoiRecord('B0ZHOPERA', '珠海大剧院', '440402', 22.2830, 113.5880, 'attraction', district_zh='香洲区'),
+            ),
+            ('CN_440400', '美食'): (
+                AmapPoiRecord('B0ZHOYSTER', '横琴生蚝海鲜坊', '440402', 22.2560, 113.5750, 'food', district_zh='香洲区'),
+            ),
+            ('CN_440400', '火车站'): (
+                AmapPoiRecord('B0ZHSTATION', '珠海站', '440402', 22.2165, 113.5495, 'hub', district_zh='香洲区', hub_type='rail'),
+            ),
+        })
+        budget_gate = InMemoryMeteringBudgetGate(max_calls_per_run=10)
+        planner = DualTrackPlanner(amap_port=amap_stub, budget_gate=budget_gate)
+        res = planner.plan(
+            DualTrackPlanRequest(
+                plan_id='ws2-gz-zh-3d',
+                mode='multi_leg',
+                legs=(
+                    DualTrackLegRequest(1, 'CN_440100', (1, 2)),
+                    DualTrackLegRequest(2, 'CN_440400', (3,)),
+                ),
+                start_date=date(2026, 12, 29),
+                pace=PaceProfile.for_level('relaxed'),
+                locale='zh',
+            )
+        )
         self.assertTrue(res.verified, msg=res.violations)
         self.assertEqual(res.track, 'tier2_amap')
         self.assertGreaterEqual(len(res.budget_receipts), 1)
         assert res.rendered is not None
-        self.assertIn('广州 → 佛山 3日行程', res.rendered.title)
-        self.assertIn('佛山祖庙', res.rendered.body_markdown)
-        self.assertIn('佛山西站 (佛山)', res.rendered.body_markdown)
-        # Zero bare CN_440100 / CN_440600 anywhere in user-visible output!
+        self.assertIn('广州 → 珠海 3日行程', res.rendered.title)
+        self.assertIn('珠海渔女', res.rendered.body_markdown)
+        self.assertIn('珠海站 (珠海)', res.rendered.body_markdown)
+        # Zero bare CN_440100 / CN_440400 anywhere in user-visible output!
         for surface in res.rendered.user_visible_text_surfaces():
             self.assertIsNone(re.search(r'CN_\d{6}', surface), msg=f'Leaked code in {surface!r}')
 
@@ -359,11 +382,11 @@ class Ws2Geo58VectorsRegressionTests(unittest.TestCase):
         closed_gate = InMemoryMeteringBudgetGate(period_open=False)
         res_denied = DualTrackPlanner(amap_port=amap_stub, budget_gate=closed_gate).plan(
             DualTrackPlanRequest(
-                plan_id='ws2-guangfo-denied',
+                plan_id='ws2-gz-zh-denied',
                 mode='multi_leg',
                 legs=(
                     DualTrackLegRequest(1, 'CN_440100', (1, 2)),
-                    DualTrackLegRequest(2, 'CN_440600', (3,)),
+                    DualTrackLegRequest(2, 'CN_440400', (3,)),
                 ),
             )
         )

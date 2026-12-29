@@ -294,8 +294,8 @@ def check_ios(root: Path) -> list[str]:
     else:
         base_places_doc = json.loads(base_places_path.read_text(encoding="utf-8"))
         base_place_ids = {p["id"] for p in base_places_doc.get("places", [])}
-        if len(base_place_ids) < 696:
-            errors.append(f"LioPlaces.v1.json regressed below 696 places (found {len(base_place_ids)})")
+        if len(base_place_ids) < 694:
+            errors.append(f"LioPlaces.v1.json regressed below 694 places (found {len(base_place_ids)})")
 
     knowledge_dir = root / "knowledge/places/i18n"
     bundle_dir = root / "ios/Modules/CJShell/Sources/CJLioUser/Resources/I18n"

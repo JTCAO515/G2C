@@ -144,6 +144,28 @@ enum LioPicksCopy {
             return LioTripLocaleCopy.pick(language, en: "Qingdao", zh: "青岛", fr: "Qingdao", ja: "青島", ru: "Циндао", es: "Qingdao", ko: "칭다오", de: "Qingdao")
         case "kunming":
             return LioTripLocaleCopy.pick(language, en: "Kunming", zh: "昆明", fr: "Kunming", ja: "昆明", ru: "Куньмин", es: "Kunming", ko: "쿤밍", de: "Kunming")
+        case "zhangjiajie":
+            return LioTripLocaleCopy.pick(language, en: "Zhangjiajie", zh: "张家界", fr: "Zhangjiajie", ja: "張家界", ru: "Чжанцзяцзе", es: "Zhangjiajie", ko: "장자제", de: "Zhangjiajie")
+        case "lijiang":
+            return LioTripLocaleCopy.pick(language, en: "Lijiang", zh: "丽江", fr: "Lijiang", ja: "麗江", ru: "Лицзян", es: "Lijiang", ko: "리장", de: "Lijiang")
+        case "dali":
+            return LioTripLocaleCopy.pick(language, en: "Dali", zh: "大理", fr: "Dali", ja: "大理", ru: "Дали", es: "Dali", ko: "다리", de: "Dali")
+        case "jiuzhaigou":
+            return LioTripLocaleCopy.pick(language, en: "Jiuzhaigou", zh: "九寨沟", fr: "Jiuzhaigou", ja: "九寨溝", ru: "Цзючжайгоу", es: "Jiuzhaigou", ko: "주자이거우", de: "Jiuzhaigou")
+        case "wuhan":
+            return LioTripLocaleCopy.pick(language, en: "Wuhan", zh: "武汉", fr: "Wuhan", ja: "武漢", ru: "Ухань", es: "Wuhan", ko: "우한", de: "Wuhan")
+        case "harbin":
+            return LioTripLocaleCopy.pick(language, en: "Harbin", zh: "哈尔滨", fr: "Harbin", ja: "ハルビン", ru: "Харбин", es: "Harbin", ko: "하얼빈", de: "Harbin")
+        case "sanya":
+            return LioTripLocaleCopy.pick(language, en: "Sanya", zh: "三亚", fr: "Sanya", ja: "三亜", ru: "Санья", es: "Sanya", ko: "싼야", de: "Sanya")
+        case "dunhuang":
+            return LioTripLocaleCopy.pick(language, en: "Dunhuang", zh: "敦煌", fr: "Dunhuang", ja: "敦煌", ru: "Дуньхуан", es: "Dunhuang", ko: "둔황", de: "Dunhuang")
+        case "huangshan":
+            return LioTripLocaleCopy.pick(language, en: "Huangshan", zh: "黄山", fr: "Huangshan", ja: "黄山", ru: "Хуаншань", es: "Huangshan", ko: "황산", de: "Huangshan")
+        case "tianjin":
+            return LioTripLocaleCopy.pick(language, en: "Tianjin", zh: "天津", fr: "Tianjin", ja: "天津", ru: "Тяньцзинь", es: "Tianjin", ko: "톈진", de: "Tianjin")
+        case "foshan":
+            return LioTripLocaleCopy.pick(language, en: "Foshan", zh: "佛山", fr: "Foshan", ja: "仏山", ru: "Фошань", es: "Foshan", ko: "포산", de: "Foshan")
         default:
             if let city = LioPicksCatalog.city(id: normalized) {
                 return language == .chinese ? city.zh : city.en

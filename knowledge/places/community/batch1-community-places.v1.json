@@ -3,7 +3,7 @@
   "evidence_layer": "unofficial_community_experience_s3",
   "ingested_on": "2026-12-29",
   "note": "Strictly isolated S3 community_experience leads from Knowledge Factory Batch 1. NEVER merged into official placelib *.v1.json or Docker production context.",
-  "count": 89,
+  "count": 91,
   "places": [
     {
       "source_file": "places-enrichment/tier1-7cities/beijing.enrichment.v1.json",
@@ -5769,6 +5769,133 @@
         "reviewed_on": "2026-12-28",
         "note": "源自 Reddit r/chinatravel 与 r/travelchina 实测反馈，明确标为 community_experience / S3，未核营业时间与人均价留 null。"
       }
+    },
+    {
+      "id": "pl_dl_xizhou_ancient_town",
+      "city": "dali",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "喜洲古镇",
+      "name_en": "Xizhou Ancient Town",
+      "aliases_zh": [
+        "喜洲",
+        "喜洲转角楼",
+        "喜洲稻田"
+      ],
+      "aliases_en": [
+        "Xizhou Old Town",
+        "Xizhou Village"
+      ],
+      "address_zh": "云南省大理白族自治州大理市喜洲镇（大理古城以北约18公里）",
+      "address_en": "Xizhou Town (~18 km north of Dali Old Town), Dali, Yunnan",
+      "address_source": null,
+      "district_zh": "大理市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.linden-centre.com/"
+        ]
+      },
+      "official_url": "https://www.linden-centre.com/",
+      "sources": [
+        "https://www.linden-centre.com/",
+        "https://en.wikivoyage.org/wiki/Dali"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "从大理古城打车约30-40分钟，亦可沿洱海生态廊道一路骑行北上直抵喜洲。",
+      "subcategory": "street",
+      "hours_zh": "古镇全天免费开放（四方街商铺与白族宅院展馆一般08:00-18:00营业）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古镇免门票自由出入；严家大院等部分院落博物馆现场另购小票",
+        "booking_url": null
+      },
+      "intro_short_zh": "保存最完整的白族民居商帮古镇，看转角楼、四季田野与吃现烤喜洲粑粑。",
+      "intro_short_en": "Authentic Bai courtyard town famed for painted houses, rice fields & Xizhou baba.",
+      "intro_long_zh": "距大理古城北约18公里，拥有大理保存最集中的明清至民国白族商帮宅院（“三坊一照壁、四合五天井”白墙彩绘）。漫步四方街与转角楼、品尝刚出炉的玫瑰/肉末喜洲粑粑、在镇外大片随春夏绿意与秋日金黄变换的稻田/麦田边喝手冲咖啡，是海外旅客口碑显著高于大理古城主街的必访之地。",
+      "intro_long_en": "Just 18 km north of Dali Old Town, Xizhou preserves Yunnan's finest concentration of ornate whitewashed Bai merchant courtyards. Free to enter, it draws overseas travelers for its photogenic Corner Tower, fresh charcoal-baked Xizhou baba, cafés overlooking seasonal wheat and rice paddies, and proximity to Zhoucheng tie-dye workshops.",
+      "visit_minutes": 180,
+      "best_time_zh": "3-5月油菜花与青麦田、8-10月绿/金稻田风景最绝；上午10:00前抵达避开转角楼拍照人潮",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      },
+      "evidence_tier": "S3_isolated_review",
+      "isolation_reason": "lacked_independent_official_source_after_wikivoyage_removal"
+    },
+    {
+      "id": "pl_zjj_furong_town_link",
+      "city": "zhangjiajie",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "芙蓉镇周边联动（湘西州永顺县挂在瀑布上的古镇）",
+      "name_en": "Furong Town Side-Trip (Waterfall Cliff Town in Xiangxi)",
+      "aliases_zh": [
+        "芙蓉镇",
+        "王村"
+      ],
+      "aliases_en": [
+        "Furong Ancient Town",
+        "Hibiscus Town"
+      ],
+      "address_zh": "湖南省湘西土家族苗族自治州永顺县芙蓉镇（距张家界西站高铁约23-30分钟）",
+      "address_en": "Furong Town, Yongshun County, Xiangxi Prefecture, Hunan (23–30 min HSR from Zhangjiajie West)",
+      "address_source": null,
+      "district_zh": "湘西州永顺县（跨市联动）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://ssdjq.hnhxgp.com/index/ticket/9.html",
+      "sources": [
+        "https://ssdjq.hnhxgp.com/index/ticket/9.html",
+        "https://www.12306.cn/en/index.html"
+      ],
+      "checked_on": "2026-12-28",
+      "confidence": "high",
+      "notes": "购高铁票务必选“张家界西”→“芙蓉镇”，切勿选市区普速“张家界站”。古镇实行实名制购票，外宾须随身携带护照原件。",
+      "subcategory": "street",
+      "hours_zh": "景区常规开放约07:30-23:00（瀑布亮灯夜景为核心看点，具体以官方售票页当日为准）",
+      "hours_source": "https://ssdjq.hnhxgp.com/index/ticket/9.html",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 108,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官方景区购票页/微信小程序实名购票，刷护照或身份证入园",
+        "booking_url": "https://ssdjq.hnhxgp.com/index/ticket/9.html"
+      },
+      "intro_short_zh": "张家界西站高铁23分钟直达的悬崖瀑布古镇，夜景绝佳。",
+      "intro_short_en": "Dramatic cliffside waterfall town 23–30 min by high-speed train from Zhangjiajie West.",
+      "intro_long_zh": "行政上属湘西州永顺县，但借由张吉怀高铁已成张家界最热门的海外联动景点。张家界西站至芙蓉镇站仅23-30分钟，出站打车或乘接驳车约10-15分钟即抵古镇。穿瀑布而过的石栈道与土家吊脚楼夜景极出片，适合下午抵达并看夜景。",
+      "intro_long_en": "Administratively in neighboring Xiangxi Prefecture, Furong Town is an effortless 23–30 min bullet-train hop from Zhangjiajie West Station (plus a 10–15 min shuttle or taxi from Furongzhen Station). Famous for its illuminated waterfall cascading beneath stilt houses, it is best visited from late afternoon through nightfall.",
+      "visit_minutes": 240,
+      "best_time_zh": "下午16:00入镇，赏黄昏至21:00亮灯瀑布夜景，可住1晚或乘晚班高铁返张家界/去凤凰",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch1",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 1; unverified coordinates kept null pending AMap verification"
+      },
+      "evidence_tier": "S3_isolated_review",
+      "isolation_reason": "cross_city_out_of_zhangjiajie_bbox_xiangxi_CN_433100"
     }
   ]
 }

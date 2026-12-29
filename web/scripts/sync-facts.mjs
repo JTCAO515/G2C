@@ -1,7 +1,7 @@
 // Syncs verified official facts from backend/fact/cj_fact/, knowledge/visitor/ and the curated
-// 14-city LioPlaces.v1.json catalogue into web/src/data/facts/*.snapshot.json so Vercel builds
-// (Root Directory = web/) never depend on reading files outside web/, while CI tests verify
-// zero drift against the canonical JSON sources.
+// LioPlaces.v1.json catalogue into web/src/data/facts/*.snapshot.json for the published web
+// guides/cities/tickets scope so Vercel builds (Root Directory = web/) never depend on reading
+// files outside web/, while CI tests verify zero drift against the canonical JSON sources.
 // Usage:
 //   node scripts/sync-facts.mjs          # write snapshots
 //   node scripts/sync-facts.mjs --check  # fail if any snapshot differs from canonical source
@@ -35,6 +35,33 @@ const SELECTED_CITY_IDS = new Set([
   'visitor.shanghai.metro-service-center',
   'visitor.chongqing.rail-physical-pass',
   'visitor.shenzhen.metro-pos-ticket',
+]);
+
+// Published /tickets/<slug> web pages (subset of canonical 49-rule attraction_booking_rules.v1.json).
+const PUBLISHED_ATTRACTION_IDS = new Set([
+  'beijing.palace-museum',
+  'beijing.national-museum',
+  'beijing.mao-mausoleum',
+  'beijing.tiananmen-rostrum',
+  'beijing.tiananmen-square',
+  'beijing.prince-gong-mansion',
+  'beijing.badaling',
+  'beijing.mutianyu',
+  'xian.qin-mausoleum-museum',
+  'xian.shaanxi-history-museum',
+  'xian.beilin-museum',
+  'chengdu.panda-base',
+  'chengdu.museum',
+  'shanghai.museum-east',
+  'shanghai.museum-peoples-square',
+]);
+
+// All 25 registered cities in canonical LioPlaces.v1.json (unknown slugs still fail fast).
+const KNOWN_CATALOG_CITIES = new Set([
+  'beijing', 'shanghai', 'guangzhou', 'shenzhen', 'chengdu', 'chongqing', 'xian',
+  'hangzhou', 'suzhou', 'nanjing', 'xiamen', 'guilin', 'kunming', 'qingdao',
+  'zhangjiajie', 'lijiang', 'dali', 'jiuzhaigou', 'wuhan',
+  'harbin', 'sanya', 'dunhuang', 'huangshan', 'tianjin', 'foshan',
 ]);
 
 function readJson(relPath) {
@@ -73,8 +100,12 @@ function buildCitiesPlacesSnapshot() {
     byCity.set(meta.slug, []);
   }
   for (const p of lioPlaces.places || []) {
-    if (!byCity.has(p.city)) {
+    if (!KNOWN_CATALOG_CITIES.has(p.city)) {
       throw new Error(`Unexpected city slug in LioPlaces.v1.json: ${p.city}`);
+    }
+    if (!byCity.has(p.city)) {
+      // City is registered in the 25-city app catalog but does not yet have a published web /cities/<slug> page.
+      continue;
     }
     const trimmed = {
       id: p.id,
@@ -113,18 +144,33 @@ function buildCitiesPlacesSnapshot() {
     };
   });
 
+  const publishedTotalPlaces = cities.reduce((acc, c) => acc + c.counts.total, 0);
   return {
     source_file: 'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json',
     version: lioPlaces.version,
     city_count: cities.length,
-    total_places: (lioPlaces.places || []).length,
+    total_places: publishedTotalPlaces,
     cities,
+  };
+}
+
+function buildAttractionBookingRulesSnapshot() {
+  const canonical = readJson('backend/fact/cj_fact/attraction_booking_rules.v1.json');
+  const filtered = (canonical.rules || []).filter((r) => PUBLISHED_ATTRACTION_IDS.has(r.id));
+  if (filtered.length !== PUBLISHED_ATTRACTION_IDS.size) {
+    const found = new Set(filtered.map((r) => r.id));
+    const missing = [...PUBLISHED_ATTRACTION_IDS].filter((id) => !found.has(id));
+    throw new Error(`Missing published web attraction rule(s) in canonical source: ${missing.join(', ')}`);
+  }
+  return {
+    ...canonical,
+    rules: filtered,
   };
 }
 
 function buildSnapshots() {
   const arrival = readJson('backend/fact/cj_fact/arrival_rules.v1.json');
-  const attractions = readJson('backend/fact/cj_fact/attraction_booking_rules.v1.json');
+  const attractions = buildAttractionBookingRulesSnapshot();
   const travel = readJson('backend/fact/cj_fact/travel_national.v1.json');
   const reviews = readJson('backend/fact/cj_fact/card_reviews.v1.json');
   const mainland = readJson('knowledge/visitor/entries/mainland-basics.json');
