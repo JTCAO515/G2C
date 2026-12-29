@@ -116,6 +116,14 @@ def test_source_context_and_dockerfile_include_required_v4_runtime_assets(tmp_pa
         step.startswith('COPY ') and 'knowledge/attractions/booking-rules.v1.json' in step
         for step in copy_steps
     ), 'Dockerfile must COPY knowledge/attractions/booking-rules.v1.json'
+    assert any(
+        step.startswith('COPY ') and 'knowledge/sourcing/*.v1.json' in step
+        for step in copy_steps
+    ), 'Dockerfile must COPY knowledge/sourcing/*.v1.json'
+    assert any(
+        step.startswith('COPY ') and 'knowledge/domains ./knowledge/domains' in step
+        for step in copy_steps
+    ), 'Dockerfile must COPY knowledge/domains'
 
 
 def test_place_thumb_registry_never_requires_ios_dir_in_production(tmp_path, monkeypatch):
@@ -184,15 +192,26 @@ root = Path(sys.argv[1]).resolve()
 assert not (root / 'ios').exists(), 'ios directory must not exist in production context'
 
 import cj_api
+import cj_api.domain_knowledge as domain_kb
 import cj_api.lio_v4.answer_block_v2 as ab
 import cj_api.lio_v4_geo as geo
 import cj_api.lio_v4_geo_resolver as resolver
 import cj_api.lio_v4_planner as planner
+from cj_fact import sourcing
 
 assert Path(cj_api.__file__).resolve().is_relative_to(root)
 assert ab.REPO_ROOT.resolve() == root
 assert geo.REPO_ROOT.resolve() == root
+assert domain_kb.REPO_ROOT.resolve() == root
+assert sourcing.REPO_ROOT.resolve() == root
 assert resolver.GEO_CATALOG_PATH.resolve().is_relative_to(root)
+
+kb_loaded = domain_kb.load_domain_kb()
+assert len(kb_loaded.entries) == 394, f'expected 394 domain KB entries, got {len(kb_loaded.entries)}'
+assert len(domain_kb.list_domains()) == 8
+assert len(domain_kb.search_domain_entries(query='浦东机场', as_of='2026-12-29')) >= 1
+sourcing_hubs = sourcing.load_all_sourcing_hubs()
+assert set(sourcing_hubs.keys()) == {'guangzhou', 'shenzhen', 'foshan', 'yiwu'}
 
 schema = ab.load_answer_block_v2_schema(verify_digest=True)
 assert schema['$schema'].startswith('https://json-schema.org/draft/2020-12/')

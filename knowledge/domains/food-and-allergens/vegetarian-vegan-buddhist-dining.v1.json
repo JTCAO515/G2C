@@ -1,0 +1,951 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "kb15-vegetarian-vegan-buddhist-dining",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "food_allergens.veg.vegan-vs-lacto-ovo-vs-buddhist-jingsu",
+      "domain": "food_and_allergens",
+      "subtopic": "vegetarian_taxonomy",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "纯素（Vegan）、蛋奶素（Lacto-Ovo）与中国寺庙斋菜/净素（Jingsu）核心差异图谱",
+      "title_en": "Vegan vs. Lacto-Ovo Vegetarian vs. Chinese Buddhist Temple Cuisine (Jingsu / 净素)",
+      "summary_zh": "外籍素食旅客常误以为中国的“素食”等同西方素食。实际上存在三类显著差异：1）中国传统汉传佛教寺庙斋堂与老牌“净素”餐馆不仅完全不含肉、海鲜、鸡蛋与奶制品（天然贴近纯素），还严格排除“五辛”（大蒜、葱、韭菜、洋葱/兴渠、蒜苔等刺激性葱属植物）；2）现代都市精品素食或自助素食馆多属“蛋奶素”或标明“含蛋/含奶/含五辛”混营；3）普通汉餐馆的“素菜”往往仅指主料是蔬菜，极可能含猪油、鸡精、骨汤或蚝油。",
+      "summary_en": "Vegetarian dining in China splits into three distinct models: (1) Traditional Chinese Mahayana Buddhist temple canteens and 'Jingsu' (净素) restaurants exclude all meat, seafood, eggs, and dairy (naturally vegan-aligned) AND strictly omit the Five Pungent Roots (五辛: garlic, scallions, leeks, chives, onion/asafoetida); (2) modern urban vegetarian restaurants or buffets often serve lacto-ovo items (egg/dairy/honey) or include garlic/onion; and (3) 'vegetable dishes' (素菜) in regular Han restaurants frequently hide lard, chicken bouillon, meat stocks, or oyster sauce.",
+      "applicability": {
+        "who": "赴华纯素（Vegan）、蛋奶素（Lacto-Ovo）、耆那教/佛教戒五辛旅客",
+        "when": "全年全国就餐场景",
+        "conditions": [
+          "社区与素食组织资料整理；个别现代商业素食餐厅虽带“禅/素”店名，但可能使用鸡蛋、芝士、黄油或蜂蜜，点单前须问清"
+        ],
+        "limitations": [
+          "净素餐馆重度使用大豆制品、小麦面筋（烤麸）及芝麻/花生油，兼有过敏者须核对；无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "纯素（Vegan）旅客优先锁定寺庙斋堂及明确标注“净素 / 全素 / 纯素”的餐馆，入座时确认“不含蛋、不含奶、不含蜂蜜/芝士”。",
+        "蛋奶素但喜欢葱蒜香味的旅客，若进入传统寺庙净素斋堂请理解菜品不含葱蒜、风格偏清淡鲜甜，切勿向寺庙要求额外加蒜。",
+        "避免在普通中餐馆只说“我吃素”（Wǒ chī sù），必须明确说明是“纯素/净素”还是“蛋奶素”，并逐项排除隐形动物调味料。"
+      ],
+      "actionable_steps_en": [
+        "Strict vegans should prioritize temple canteens and venues explicitly labeled '净素' (Jingsu) or '纯素' (pure vegan), while verifying no egg, dairy, cheese, or honey is used in modern fusion menus.",
+        "Lacto-ovo vegetarians who enjoy garlic and onion should expect traditional temple dining to omit alliums (五辛) and taste milder/subtly sweet.",
+        "Never rely solely on 'I am vegetarian' (我吃素) in regular restaurants—specify vegan/egg-dairy boundaries and explicitly exclude animal-derived stocks, fats, and sauces."
+      ],
+      "pitfalls_or_warnings": [
+        "部分现代高端或连锁“蔬食”餐厅主打健康轻食，菜单中可能出现帕玛森芝士、奶油意面、溏心蛋或蜂蜜沙拉酱，纯素旅客切勿默认全店纯素。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "chinese_terms": {
+          "vegan": "纯素 / 全素 (Chúnsù / Quánsù)",
+          "buddhist_strict_vegan_no_alliums": "净素 / 寺庙斋菜 (Jìngsù / Zhāicài)",
+          "lacto_ovo_vegetarian": "蛋奶素 (Dànnǎisù)",
+          "five_pungent_roots": "五辛（葱、蒜、韭菜、薤/荞头、兴渠，现代亦常涵盖洋葱）"
+        },
+        "temple_cuisine_excludes_egg_and_dairy_typically": true
+      },
+      "sources": [
+        {
+          "url": "https://ivu.org/vegan-recipes-around-the-world/vegan-food-academy/blog-front-page/item/temple-food-the-ancient-secret-of-the-vegan-diet-and-the-renaissance-of-kimchi.html",
+          "publisher": "International Vegetarian Union (IVU)",
+          "tier": "S3",
+          "excerpt": "Explains Buddhist monastic plant-based traditions excluding meat, seafood, dairy, eggs, and the five pungent alliums (wuxin)."
+        },
+        {
+          "url": "https://unclepandatravel.com/travel-tips/vegan-in-china-food-guide",
+          "publisher": "UnclePanda Travel",
+          "tier": "S3",
+          "excerpt": "Distinguishes casual 'su' (素) in mainstream restaurants from strict 'chunsu' (纯素) and Buddhist 'jingsu' (净素)."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.veg.hidden-chicken-bouillon-and-bone-stocks",
+      "domain": "food_and_allergens",
+      "subtopic": "hidden_animal_ingredients",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "普通中餐馆素食第一大暗坑：鸡精/鸡粉与猪骨/老鸡高汤（上汤/面汤）",
+      "title_en": "Hidden Non-Veg Trap #1: Chicken Bouillon Powder (鸡精) & Pork/Chicken Bone Stocks in 'Vegetable' Dishes",
+      "summary_zh": "在中国绝大多数普通中餐馆、面馆和快餐店中，鸡精/鸡粉（含鸡肉提取物）与大骨高汤/鸡架清汤（用于清汤面、馄饨、酸辣汤、上汤娃娃菜、番茄蛋汤）是后厨默认“基础提鲜味精”，许多厨师并不认为鸡精或肉汤属于“吃肉”。仅凭菜名含“清汤”“素面”“上汤时蔬”点餐，极高概率摄入动物提取物。",
+      "summary_en": "In mainstream Chinese restaurants and noodle shops, chicken bouillon powder (鸡精/鸡粉) and simmered pork/chicken bone broths (高汤/大骨汤) are treated as default seasoning rather than 'meat.' Dishes named 'clear noodle soup' (清汤面), 'broth-poached greens' (上汤娃娃菜), or tomato-egg soup almost routinely contain meat stock or chicken powder unless prepared in a dedicated vegetarian kitchen.",
+      "applicability": {
+        "who": "在非专门素食餐馆就餐的纯素及蛋奶素旅客",
+        "when": "全年全国非素食餐馆、面馆与米线店",
+        "conditions": [
+          "基于海外素食旅客高频实测反馈；味精（纯谷氨酸钠 MSG）通常为植物淀粉发酵，但鸡精/鸡粉普遍含鸡肉粉或鸡蛋成分"
+        ],
+        "limitations": [
+          "高汤与面汤多为清晨整桶预先熬制，普通面馆往往无法临时现煮纯清水蔬菜面汤"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在普通餐馆点菜时，出示文字卡片明确写明：“请不要加鸡精、鸡粉、浓汤宝、排骨汤、鸡汤或任何肉汤；可以只加盐、纯味精或普通植物油”。",
+        "看到菜单中带有“上汤”（如上汤豆苗、上汤娃娃菜）、“高汤”、“浓汤”、“清汤面/清汤米线”字样，默认其以猪骨/老鸡/皮蛋火腿熬制，素食者直接避开。",
+        "面馆若仅有骨汤底，宁可改点白水煮面配纯酱油醋（须确认拌油非猪油且无肉臊），或直接前往专门素食/寺庙素面馆。"
+      ],
+      "actionable_steps_en": [
+        "Show a written note explicitly requesting: no chicken bouillon (不要鸡精/鸡粉), no stock cubes (不要浓汤宝), and no pork/chicken bone broth (不要骨汤/肉汤); pure salt or plain vegetable oil only.",
+        "Avoid menu dishes featuring '上汤' (supreme broth, e.g., Shangtang baby bok choy), '高汤' (stock), or standard 'clear noodle soups' at non-vegetarian shops.",
+        "If a noodle shop only stocks bone broth, visit a dedicated Buddhist vegetarian noodle house instead."
+      ],
+      "pitfalls_or_warnings": [
+        "中文里“清汤”仅指“不辣的白汤/透明汤”，绝不代表“素汤”或“清水”——绝大多数清汤锅底与清汤面均为猪骨、牛骨或鸡架熬制。",
+        "“上汤娃娃菜”虽在蔬菜栏目，但正宗做法常含猪骨鸡汤、咸蛋黄、皮蛋与金华火腿丁。",
+        "部分市售鸡精同时含水解小麦蛋白、大豆与蛋粉，小麦/蛋/大豆过敏者亦须防备；无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "hidden_non_veg_seasonings_zh": [
+          "鸡精 / 鸡粉",
+          "浓汤宝",
+          "猪骨高汤 / 鸡架汤",
+          "上汤（常含火腿/骨汤/皮蛋）"
+        ],
+        "qingtang_means_vegetarian": false,
+        "msg_vs_chicken_powder_note": "纯味精（谷氨酸钠）多为粮食发酵制得，但中餐馆更常用复合鸡精/鸡粉（含动物提取物）"
+      },
+      "sources": [
+        {
+          "url": "https://unclepandatravel.com/travel-tips/vegan-in-china-food-guide",
+          "publisher": "UnclePanda Travel",
+          "tier": "S3",
+          "excerpt": "Details how chicken bouillon powder (jijing) and pork/chicken bone stocks routinely appear in vegetable stir-fries and noodle soups at non-vegetarian eateries."
+        },
+        {
+          "url": "https://www.gochinatravel.org/en/guides/vegetarian-halal-and-allergies-in-china",
+          "publisher": "GoChinaTravel",
+          "tier": "S3",
+          "excerpt": "Warns that 'su' vegetable menu items in ordinary restaurants are often finished with meat stocks or chicken powder."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.veg.hidden-lard-oyster-sauce-and-dried-shrimp",
+      "domain": "food_and_allergens",
+      "subtopic": "hidden_animal_ingredients",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "普通餐馆素食第二大暗坑：熟猪油炒青菜、蚝油淋菜、虾皮/海米冬瓜汤与酥皮点心猪油",
+      "title_en": "Hidden Non-Veg Trap #2: Pork Lard in Stir-Fried Greens, Oyster Sauce, Dried Shrimp in Soups & Pastry Lard",
+      "summary_zh": "即使完全不含肉块，中国南方及全国众多餐馆的“炒青菜”常默认采用三大非素配料：1）熟猪油（湘菜/川菜/本帮菜/粤菜炒绿叶菜常放一勺猪油提亮增香）；2）蚝油（牡蛎熬制，粤菜与全国餐馆“蚝油生菜”“白灼菜心”标配）；3）虾皮/海米/开洋（极常撒在冬瓜汤、丝瓜汤、萝卜丝汤、素馅馄饨和拌菜中提鲜）。此外传统中式酥皮糕点几乎默认使用猪油起酥。",
+      "summary_en": "Even without visible meat, restaurant vegetable dishes across China routinely hide three animal ingredients: rendered pork lard (猪油) tossed into stir-fried greens for gloss and aroma; oyster sauce (蚝油, made from oysters) glazed over steamed or blanched vegetables; and tiny dried shrimp (虾皮/海米/开洋) sprinkled into winter-melon soups, tofu soups, and vegetable dumplings. Traditional flaky Chinese pastries also rely heavily on lard.",
+      "applicability": {
+        "who": "纯素、蛋奶素、鱼素排除贝类者及甲壳/贝类过敏旅客",
+        "when": "全年全国非专门素食中餐馆与中式点心铺",
+        "conditions": [
+          "在华南、华东及西南餐馆出现频率尤为突出"
+        ],
+        "limitations": [
+          "素蚝油（香菇素蚝油）一般仅在专门素食餐馆使用，普通餐馆默认均为真实牡蛎蚝油",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "点绿叶蔬菜时，务必主动说明：“清炒，只用纯植物油和盐，不要猪油、不要猪油渣、不要蚝油、不要虾皮/海米”。",
+        "点素汤（如冬瓜汤、紫菜蛋花汤、小白菜豆腐汤）前，专门询问是否撒了虾皮、紫菜干虾包或淋了猪油。",
+        "购买中式酥饼、老婆饼、鲜花饼、蛋黄酥或传统月饼时，优先选择明确标注“净素月饼/纯植物油”的寺庙或老字号净素点心（如上海功德林/玉佛寺净素系列）。"
+      ],
+      "actionable_steps_en": [
+        "When ordering stir-fried greens in regular restaurants, specify: 'Plain vegetable oil and salt only—no lard (不要猪油), no oyster sauce (不要蚝油), no dried shrimp (不要虾皮/海米).'",
+        "Before ordering seemingly vegan soups (winter melon, seaweed soup, tofu soup), verify no dried shrimp (虾皮) or lard drop is added.",
+        "For traditional pastries and mooncakes, choose explicitly labeled Buddhist Jingsu (净素) plant-oil lines rather than regular bakery versions."
+      ],
+      "pitfalls_or_warnings": [
+        "“蚝油生菜”“白灼芥兰”几乎必然淋真蚝油，并非素食，且对软体贝类过敏者有风险。",
+        "餐馆常用的“紫菜虾皮汤”或“开洋冬瓜汤”将干虾米直接煮入汤中，捞掉虾皮也无法消除海鲜成分与致敏原。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "hidden_hazards_zh": [
+          "熟猪油（青菜提亮与点心起酥）",
+          "蚝油（牡蛎软体动物提取）",
+          "虾皮 / 海米 / 开洋（干虾仁）",
+          "鱼露 / 虾油（闽菜与潮汕菜常见）"
+        ],
+        "regular_restaurant_oyster_sauce_is_vegan": false
+      },
+      "sources": [
+        {
+          "url": "https://wildchina.com/2025/08/vegetarian-and-vegan-dining-in-china/",
+          "publisher": "WildChina",
+          "tier": "S3",
+          "excerpt": "Highlights hidden pork lard, oyster sauce on blanched vegetables, and dried shrimp garnishes in standard Chinese restaurants."
+        },
+        {
+          "url": "https://unclepandatravel.com/travel-tips/vegan-in-china-food-guide",
+          "publisher": "UnclePanda Travel",
+          "tier": "S3",
+          "excerpt": "Provides checklist of hidden animal fats, oyster sauce, and dried shrimp in everyday vegetable dishes."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.veg.hidden-minced-pork-classic-traps",
+      "domain": "food_and_allergens",
+      "subtopic": "dish_level_pitfalls",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "外观极像素菜却默认含肉末/肉丁的经典中餐菜品清单（麻婆豆腐、干煸四季豆、鱼香茄子等）",
+      "title_en": "Classic Chinese Dishes That Look Vegetarian But Normally Contain Minced Pork",
+      "summary_zh": "多道海外知名度极高的豆腐、蔬菜、粉丝经典菜在中国大陆餐厅的传统标准做法中默认加入猪肉末或牛肉末作为提味配料，且常直接归类在菜单“蔬菜/豆制品”栏下。典型包括：麻婆豆腐（含牛肉末或猪肉末）、干煸四季豆（含肉末与芽菜）、鱼香茄子（常含猪肉末）、蚂蚁上树（肉末炒粉丝）、地三鲜/烧茄子（部分用高汤或肉末）、香菇油菜/家常豆腐（部分加肉片或蚝油）。",
+      "summary_en": "Several globally famous tofu, vegetable, and noodle dishes listed under 'vegetable/tofu' sections on Chinese menus traditionally include minced pork or beef as an aromatic base: Mapo Tofu (麻婆豆腐, minced beef/pork), Dry-Fried Green Beans (干煸四季豆, minced pork), Fish-Fragrant Eggplant (鱼香茄子, often minced pork), and Ants Climbing a Tree (蚂蚁上树, glass noodles stir-fried with minced pork).",
+      "applicability": {
+        "who": "依赖英文翻译菜单或凭图片点菜的外籍素食及不吃猪肉旅客",
+        "when": "全年全国普通川菜、家常菜、湘菜与东北菜馆",
+        "conditions": [
+          "普通中餐馆通常可接受“免肉末”微调，但仍存在炒锅共用油脂、豆瓣酱/高汤交叉风险"
+        ],
+        "limitations": [
+          "严格纯素或清真旅客不可在非素食/非清真餐馆通过“免肉末”替代，须前往专门素食馆或清真馆"
+        ]
+      },
+      "actionable_steps_zh": [
+        "点麻婆豆腐、干煸四季豆、鱼香茄子、蚂蚁上树、肉末蒸蛋、蒜蓉粉丝娃娃菜前，必须先问清：“这道菜里面有肉末、肉丝或火腿丁吗？（Li mian you rou mo ma?）”。",
+        "若在普通家常菜馆弹性要求做素版（如素麻婆豆腐、素干煸四季豆），同时须声明“不要放肉末、不要猪油、不要鸡精、不要蚝油”，并确认是否接受共用铁锅。",
+        "想无忧品尝正宗素版川菜麻婆豆腐或素回锅肉，强烈推荐前往专门素食馆（如成都文殊院香园或各大城市佛门素斋馆）。"
+      ],
+      "actionable_steps_en": [
+        "Before ordering Mapo Tofu, Dry-Fried Green Beans, Fish-Fragrant Eggplant, or Ants Climbing a Tree, explicitly ask if minced pork/beef (肉末) is included.",
+        "If requesting a meatless customization at a casual restaurant, simultaneously specify no minced meat, no lard, no chicken bouillon, and no oyster sauce—recognizing woks remain shared.",
+        "For genuinely meat-free versions of classics like Mapo Tofu, dine at dedicated Buddhist vegetarian restaurants (e.g., Wenshu Monastery in Chengdu)."
+      ],
+      "pitfalls_or_warnings": [
+        "英文菜单将“蚂蚁上树”直译为 Spicy Glass Noodles 或将“鱼香茄子”译为 Garlic Eggplant 时极常漏掉“含猪肉末”提示。",
+        "“鱼香肉丝/鱼香茄子”中并无鱼肉，但“鱼香”调料常配猪肉末且含郫县豆瓣酱（含小麦/大豆/蚕豆）与泡椒。",
+        "豆瓣酱、酱油与芝麻油高频出现在上述菜品中，过敏旅客须同步警惕；无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "looks_veg_but_usually_contains_meat_zh": [
+          "麻婆豆腐（传统含牛肉末或猪肉末）",
+          "干煸四季豆（传统含猪肉末）",
+          "鱼香茄子（多数餐馆含猪肉末）",
+          "蚂蚁上树（猪肉末炒红薯粉丝）",
+          "老干妈/豆豉炒时蔬（部分店加肉沫/猪油）",
+          "雪菜毛豆/酸豆角（部分版本炒肉末）"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://wildchina.com/2025/08/vegetarian-and-vegan-dining-in-china/",
+          "publisher": "WildChina",
+          "tier": "S3",
+          "excerpt": "Notes classic vegetable and tofu favorites frequently hide minced pork garnishes in mainstream Chinese restaurants."
+        },
+        {
+          "url": "https://www.gochinatravel.org/en/guides/vegetarian-halal-and-allergies-in-china",
+          "publisher": "GoChinaTravel",
+          "tier": "S3",
+          "excerpt": "Explains why dishes in the vegetable section of Chinese menus often incorporate minced pork or meat broths."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.veg.mock-meat-soy-gluten-nut-allergens",
+      "domain": "food_and_allergens",
+      "subtopic": "mock_meat_allergen_overlap",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "中式仿荤素食与寺庙斋菜的高危过敏原叠加：大豆蛋白、小麦面筋（烤麸）、花生油与芝麻酱",
+      "title_en": "Critical Allergen Overlap in Chinese Buddhist & Mock-Meat Restaurants: Soy, Wheat Gluten (Seitan), Peanut Oil & Sesame",
+      "summary_zh": "中式佛教素斋与老字号素食馆（如功德林及各地寺庙素斋）擅长以大豆制品（豆皮/千张/腐竹/大豆组织蛋白）、小麦面筋/烤麸（高浓缩麦麸）、香菇与魔芋精制素鸭、素火腿、素鳗鱼等仿荤佳肴，并常用花生油、芝麻油、芝麻酱、核桃腰果与酱油调味。对于**兼有大豆、小麦/乳糜泻、花生、树坚果或芝麻过敏**的素食旅客，仿荤素食馆反而是极高风险区！无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Chinese Buddhist and heritage vegetarian restaurants craft elaborate mock meats (素鸭, 素火腿, 素烤麸) primarily from concentrated soy protein, bean-curd skin, and wheat gluten (seitan/烤麸), frequently seasoned with soy sauce, sesame paste/oil, peanut oil, and tree nuts. Counter-intuitively, for vegetarian travelers who also have soy, wheat/celiac, peanut, tree-nut, or sesame allergies, Buddhist mock-meat venues pose severe hazard. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "兼有大豆、小麦/麸质、花生、坚果或芝麻过敏的素食赴华旅客",
+        "when": "全年全国寺庙斋堂、仿荤老字号素食馆与素食自助餐",
+        "conditions": [
+          "海外严重过敏社区多次特别提醒切勿将“素食/佛门净素”误认为“低过敏原”"
+        ],
+        "limitations": [
+          "素食自助餐台夹子混用频繁，极易在坚果/芝麻/面筋/豆腐菜品间发生交叉接触",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "兼有大豆或小麦/麸质过敏的素食旅客，避开以仿荤菜（素烧鹅、素鸡、面筋、烤麸、素肠）为主的传统素菜馆与素食自助餐。",
+        "若选择现代原食材素食餐厅（不主打仿荤，以当季菌菇、根茎、蔬菜为主，如上海福和慧等预约制餐厅），提前预约时务必提交中英文双语过敏原清单请主厨确认能否单独调整。",
+        "切勿轻信“纯植物/健康素食=安全无敏”，素食甜点、核桃露、杏仁茶、麻酱拌面与花生油素炒均含高致敏原。"
+      ],
+      "actionable_steps_en": [
+        "Vegetarian travelers with soy or wheat/gluten allergies should avoid traditional mock-meat restaurants and vegetarian buffets (high cross-contact via shared tongs).",
+        "If dining at modern whole-plant fine-dining vegetarian venues, submit your bilingual allergen list when reserving so the chef can confirm feasible substitutions.",
+        "Never equate 'plant-based/Buddhist' with 'allergen-free'—nut milks, walnut/almond soups, sesame sauces, and peanut-oil stir-fries are staples."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "“烤麸”“油面筋”“素鸡/素鸭”分别以高浓度小麦面筋或大豆蛋白为本体，乳糜泻与大豆过敏者一旦误食后果严重。",
+        "部分现代素食馆的“素肉排/素奶酪”可能采用腰果奶酪、杏仁奶或花生酱调制，坚果过敏者须逐道核对。"
+      ],
+      "structured_facts": {
+        "dominant_mock_meat_bases_zh": [
+          "大豆组织蛋白 / 腐竹 / 油豆皮（大豆过敏原）",
+          "烤麸 / 油面筋 / 谷朊粉（高浓度小麦麸质）",
+          "香菇脚 / 魔芋 / 芋头"
+        ],
+        "common_veg_kitchen_allergens": [
+          "soy",
+          "wheat_gluten",
+          "peanut_oil",
+          "sesame",
+          "tree_nuts"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/traveltochinamainland/comments/1tsfkmn/eating_in_china_with_severe_allergies_nuts_soy/",
+          "publisher": "Reddit r/traveltochinamainland",
+          "tier": "S3",
+          "excerpt": "Explicitly warns that Buddhist vegetarian restaurants are counter-intuitively hazardous for soy-, sesame-, and nut-allergic travelers due to heavy mock-meat soy isolates and sesame pastes."
+        },
+        {
+          "url": "https://culinaryheritage.cn/detail/33.html",
+          "publisher": "中国饮食非物质文化遗产名录公开资料",
+          "tier": "S3",
+          "excerpt": "介绍功德林等传统净素工艺以豆制品、小麦面筋、菌菇与根茎为核心原料制作素鸭、素火腿等经典仿荤菜。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.veg.beijing-ecosystem",
+      "domain": "food_and_allergens",
+      "subtopic": "city_vegetarian_hub",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "北京老牌与高端素食生态：京兆尹（米其林禅意蔬食）、北京功德林与雍和宫周边素食",
+      "title_en": "Beijing Vegetarian Ecosystem: King's Joy (Michelin Fine Dining), Beijing Gongdelin & Yonghegong Area",
+      "summary_zh": "北京是中国高端素食与传统京沪净素并存的代表城市：毗邻雍和宫的**京兆尹（King's Joy）**为国际知名米其林星级精品蔬食餐厅，提供精致纯素及蛋奶素时令品鉴菜单（须提前预约，价格属高端档位）；前门一带的**北京功德林**始于 1984 年，承袭上海功德林传统净素与宫廷素斋风格（素烤鸭、金刚火方等）；此外雍和宫/国子监/五道营胡同周边亦分布多家禅意素食与现代蔬食馆。",
+      "summary_en": "Beijing bridges ultra-refined vegetarian fine dining with classic Buddhist heritage. Near Yonghegong (Lama Temple), **King's Joy (京兆尹)** is a renowned Michelin-starred courtyard restaurant serving seasonal vegan and lacto-ovo tasting menus (advance reservations essential). Near Qianmen, **Beijing Gongdelin (北京功德林)**, opened in 1984 as a branch of Shanghai's 1922 pioneer, serves classic Buddhist mock-meat and temple-style dishes.",
+      "applicability": {
+        "who": "到访北京的纯素、蛋奶素及精致素食体验外籍旅客",
+        "when": "全年适用（京兆尹需提前数日至数周预订）",
+        "conditions": [
+          "京兆尹等高端蔬食提供含蛋奶与纯素不同菜单版本，预订时须清晰注明“纯素（Vegan）”或过敏原",
+          "具体营业时间与当季菜单/价格以官方最新公告为准"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "计划体验京兆尹（King's Joy）建议结合雍和宫与国子监半日行程，提前通过官方预订渠道确认座位，并在备注中标明纯素/无五辛/过敏原需求。",
+        "想体验亲民传统中式净素仿荤菜，可在前门大栅栏游览期间顺访北京功德林，点单时确认当季净素点心与素菜是否含蛋奶或坚果。",
+        "使用大众点评搜索“净素”或“素食自助”，或用 HappyCow / 素食雷达按所在区（东城/朝阳/海淀）筛选就近门店。"
+      ],
+      "actionable_steps_en": [
+        "Pair King's Joy with a Yonghegong / Guozijian visit; reserve well ahead and specify vegan, no-allium, or allergy requirements at booking.",
+        "For historic Buddhist mock-meat cuisine near Qianmen, visit Beijing Gongdelin and confirm egg/dairy or nut content on individual pastries.",
+        "Use HappyCow, Shushi Leida (素食雷达), or Dianping ('净素'/'素食') to locate everyday neighborhood vegetarian buffets across Beijing."
+      ],
+      "pitfalls_or_warnings": [
+        "北京胡同热门小吃（炒肝、爆肚、炸酱面、门钉肉饼、驴打滚/艾窝窝部分含猪油）多非素食，勿在非素食小吃铺盲买。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "city": "beijing",
+        "landmark_venues_zh": [
+          "京兆尹 King's Joy（东城区雍和宫附近，米其林星级精致蔬食，支持纯素/蛋奶素预约）",
+          "北京功德林（前门商圈，1984 年开业，承袭上海功德林传统净素工艺）"
+        ],
+        "verified_exact_prices_cny": null,
+        "verified_exact_hours": null
+      },
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/my/en/beijing-municipality/beijing/restaurant/king-s-joy",
+          "publisher": "MICHELIN Guide",
+          "tier": "S3",
+          "excerpt": "Official Michelin Guide listing for King's Joy near Lama Temple, noting seasonal creative vegetarian dining."
+        },
+        {
+          "url": "https://wildchina.com/2025/08/vegetarian-and-vegan-dining-in-china/",
+          "publisher": "WildChina",
+          "tier": "S3",
+          "excerpt": "Highlights Beijing's King's Joy and Gongdelin as flagship destinations for fine and heritage Buddhist vegetarian dining."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "kings_joy_michelin_star_annual_update",
+        "venue_operating_hours"
+      ]
+    },
+    {
+      "id": "food_allergens.veg.shanghai-ecosystem",
+      "domain": "food_and_allergens",
+      "subtopic": "city_vegetarian_hub",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "上海老牌素食生态：1922 年非遗功德林、玉佛寺素斋双菇面与福和慧米其林蔬食",
+      "title_en": "Shanghai Vegetarian Ecosystem: 1922 ICH Heritage Gongdelin, Jade Buddha Temple Noodles & Michelin Fu He Hui",
+      "summary_zh": "上海是中国现代素食餐饮层级最完整的城市，覆盖从寺庙平价素面到顶级米其林的全光谱：1）**功德林（Gongdelin）**创于 1922 年，其净素制作技艺列入国家级非物质文化遗产（南京西路旗舰店为地标，招牌素蟹粉、素鸭、净素月饼）；2）**玉佛禅寺素斋部**位于市中心普陀区，以招牌双菇面、八宝辣酱面、净素大馄饨与排长队的净素月饼/素菜包闻名；3）长宁区愚园路的**福和慧（Fu He Hui）**为米其林星级亚洲知名创意蔬食餐厅（非仿荤路线，茶餐搭配，须提前预约）。",
+      "summary_en": "Shanghai offers China's widest spectrum of vegetarian dining: (1) **Gongdelin (功德林)**, founded in 1922 with its vegetarian craft listed as National Intangible Cultural Heritage (famous for mock crab roe, vegetarian duck, and vegan mooncakes); (2) **Jade Buddha Temple Vegetarian Canteen (玉佛寺素斋)** in central Putuo (renowned for double-mushroom noodles, eight-treasure chili noodles, and vegan buns/mooncakes); and (3) **Fu He Hui (福和慧)** on Yuyuan Road, a Michelin-starred fine-dining vegetarian tasting-menu destination emphasizing seasonal whole ingredients rather than mock meats.",
+      "applicability": {
+        "who": "到访上海的纯素、净素与蔬食美食外籍旅客",
+        "when": "全年适用（玉佛寺素面午间 11:30–13:00 高峰排队；中秋前净素月饼极为紧俏；福和慧须提前预约）",
+        "conditions": [
+          "结合玉佛寺官方页面、米其林指南、HappyCow 与非遗公开资料整理，具体菜单与门市营业时间以到店前核实为准"
+        ],
+        "limitations": [
+          "传统海派素斋（功德林/玉佛寺）偏甜鲜且大量使用面筋、豆制品、酱油与香油，麦麸/大豆/芝麻过敏者须高度警惕；无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "想体验百年老字号净素本帮味，前往南京西路功德林旗舰店，一楼外卖窗口亦常售净素点心与卤味，适合带作高铁旅途口粮。",
+        "参观玉佛禅寺时建议 10:30–11:15 错峰至素斋部享用双菇面或二楼点菜，留意寺院当日入寺预约/香花券公告。",
+        "计划预订福和慧（Fu He Hui）的旅客须提前预约，并提前说明纯素（不含蛋奶）或过敏禁忌。"
+      ],
+      "actionable_steps_en": [
+        "Visit Gongdelin's West Nanjing Road flagship for century-old Shanghainese Buddhist cuisine and pick up Jingsu pastries from the ground-floor counter for train travel.",
+        "Arrive at Jade Buddha Temple's vegetarian noodle hall around 10:30–11:15 to beat the midday rush for double-mushroom noodles; check current temple admission rules.",
+        "Book Fu He Hui well in advance and clarify strict vegan (no egg/dairy) or allergen requirements when reserving."
+      ],
+      "pitfalls_or_warnings": [
+        "上海街边葱油拌面、阳春面与小馄饨常含猪油、猪骨汤或开洋（干虾仁），素食者切勿与寺庙素面混淆。",
+        "功德林“素蟹粉”虽不含真蟹，但含大豆/土豆/胡萝卜/姜醋等复合配方，对酱油/小麦/大豆过敏者仍须核查。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "city": "shanghai",
+        "landmark_venues_zh": [
+          "功德林（1922 年创立，国家级非遗素食技艺，南京西路老字号）",
+          "上海玉佛禅寺素斋部（双菇面、净素菜包、净素月饼）",
+          "福和慧 Fu He Hui（长宁区愚园路，米其林星级创意蔬食）"
+        ],
+        "gongdelin_founded_year": 1922,
+        "gongdelin_national_ich_inscribed_year": 2008,
+        "verified_exact_hours": null
+      },
+      "sources": [
+        {
+          "url": "https://guide.michelin.com/jp/en/shanghai-municipality/shanghai/restaurant/gong-de-lin-jingan",
+          "publisher": "MICHELIN Guide",
+          "tier": "S3",
+          "excerpt": "Michelin Guide entry for historic Gong De Lin (Jing'an / West Nanjing Road), founded in 1922 for Buddhist vegetarian cuisine."
+        },
+        {
+          "url": "https://guide.michelin.com/jp/en/shanghai-municipality/shanghai/restaurant/fu-he-hui",
+          "publisher": "MICHELIN Guide",
+          "tier": "S3",
+          "excerpt": "Michelin Guide entry for Fu He Hui on Yuyuan Road, acclaimed for seasonal Chinese vegetarian tasting menus."
+        },
+        {
+          "url": "https://www.yufotemple.com/view/144",
+          "publisher": "上海玉佛禅寺官网",
+          "tier": "S1",
+          "excerpt": "上海玉佛禅寺官方介绍页面。"
+        },
+        {
+          "url": "https://culinaryheritage.cn/detail/33.html",
+          "publisher": "中国饮食非物质文化遗产名录",
+          "tier": "S3",
+          "excerpt": "记录上海功德林 1922 年创立历史及 2008 年入选国家级非物质文化遗产名录的净素制作技艺。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "yufo_temple_admission_policy",
+        "venue_operating_hours"
+      ]
+    },
+    {
+      "id": "food_allergens.veg.chengdu-wenshu-ecosystem",
+      "domain": "food_and_allergens",
+      "subtopic": "city_vegetarian_hub",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "成都素食避风港：文殊院香园素斋、禅茶文化与川味餐馆隐形荤油规避",
+      "title_en": "Chengdu Vegetarian Haven: Wenshu Monastery Xiangyuan Dining vs. Sichuan Restaurant Hidden Animal Fats",
+      "summary_zh": "在以牛油火锅、猪油与肉末豆瓣闻名的成都，市中心**文殊院（地铁 1 号线文殊院站，免门票）**内的**香园禅意生活体验区**是外籍素食与纯素旅客最稳妥的文化美食避风港。香园提供平价素食自助、净素点菜、禅院素冒菜、素麻婆豆腐与露天井竹椅盖碗茶，让素食者无需担忧牛油、猪油或肉末即可安心体验川式麻辣鲜香。",
+      "summary_en": "In Chengdu—where mainstream Sichuan kitchens rely heavily on beef tallow, lard, and minced pork—**Wenshu Monastery (free admission, Metro Line 1)** and its interior **Xiangyuan Zen Zone (香园)** provide the city's safest cultural vegetarian haven. Travelers can enjoy plant-based Sichuan classics (vegan Mapo Tofu, vegetarian maocai, mushroom dishes, buffet or a la carte) paired with traditional bamboo-chair courtyard tea without hidden animal fats.",
+      "applicability": {
+        "who": "到访成都的纯素、净素与蛋奶素旅客",
+        "when": "全年适用（建议上午 10:30–11:30 入园喝茶顺接午餐，避开周末正午长队）",
+        "conditions": [
+          "文殊院免门票且可免费领取环保清香；寺外周边如洞子口张老二凉粉、严太婆锅盔等网红小吃摊属普通市井商户，未必全素，须逐摊确认"
+        ],
+        "limitations": [
+          "素食川味仍高频使用辣椒油、花椒、豆瓣酱、大豆制品、小麦面筋及芝麻/花生碎，过敏旅客须逐菜核对；无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "乘地铁 1 号线至“文殊院站”步行入寺，参观古建后步入后侧香园体验盖碗茶与素斋自助或点餐。",
+        "若体验寺外文殊坊街区小吃（如凉粉、锅盔、糕点），切勿因靠近寺庙就默认为纯素——甜水面与凉粉酱汁可能含蒜泥（五辛）或非素高汤，传统酥皮糕点常含猪油或肉松，须现场核对配料。",
+        "成都主流麻辣火锅几乎默认牛油锅底，素食旅客切勿走进普通火锅店点“菌汤锅”即以为安全（部分菌汤含老鸡高汤与猪骨粉），务必选择专门素食火锅或提前核对锅底配料。"
+      ],
+      "actionable_steps_en": [
+        "Take Metro Line 1 to Wenshu Monastery Station, explore the serene temple courtyards, and head to Xiangyuan in the rear garden for bamboo-chair tea and vegan Sichuan fare.",
+        "Do not assume street snacks outside the temple gates (e.g., cold jelly noodles or flaky pastries in Wenshufang) are vegan—verify absence of lard, meat floss, or bone stock at each stall.",
+        "Avoid mainstream Chengdu hotpot venues assuming mushroom broth is vegan (many use chicken/pork stock bases); choose dedicated vegetarian restaurants or inspect broth ingredients."
+      ],
+      "pitfalls_or_warnings": [
+        "寺庙院墙外的“文殊坊”商业街小吃并不受寺院净素约束，常见牛肉锅盔、猪油酥点与含肉汤粉面。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "city": "chengdu",
+        "primary_haven_zh": "成都文殊院 · 香园素斋与茶园（地铁 1 号线文殊院站）",
+        "temple_admission_fee_cny": 0,
+        "verified_exact_buffet_price_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://quietroutes.com/travel-guide/wenshu-monastery-neighborhood-food-guide/",
+          "publisher": "QuietRoutes Chengdu Guide",
+          "tier": "S3",
+          "excerpt": "Details Wenshu Monastery's Xiangyuan courtyard teahouse, vegan Sichuan buffet including vegetarian Mapo Tofu, and neighborhood tips."
+        },
+        {
+          "url": "https://wildchina.com/2025/08/vegetarian-and-vegan-dining-in-china/",
+          "publisher": "WildChina",
+          "tier": "S3",
+          "excerpt": "Highlights Wenshu Monastery vegetarian dining as Chengdu's premier plant-based temple food destination."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "xiangyuan_current_buffet_hours_and_price"
+      ]
+    },
+    {
+      "id": "food_allergens.veg.hangzhou-temple-noodles",
+      "domain": "food_and_allergens",
+      "subtopic": "city_vegetarian_hub",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "杭州寺庙素面生态：灵隐寺十方苑、法喜寺斋饭与西湖素烧鹅实操礼仪",
+      "title_en": "Hangzhou Buddhist Temple Dining: Lingyin Temple Shifang Yuan Noodles, Faxi Temple & Vegetarian Roast Goose",
+      "summary_zh": "杭州西湖群山古刹密集，拥有全中国最具仪式感与口碑的佛教寺庙素斋体系：最具代表性的是飞来峰景区内**灵隐寺十方苑素面馆**（香菇笋片菌菇素面、罗汉面）以及上天竺**法喜寺素斋**（平价斋堂体验），周边亦盛产以油豆皮卷木耳香菇炸卤而成的杭州名吃“素烧鹅”（豆腐皮制品）。进入寺庙斋堂须遵守轻声、惜食光盘与不外带荤食的宗教礼仪。",
+      "summary_en": "Hangzhou's West Lake hills boast one of China's richest monastic vegetarian ecosystems, anchored by **Shifang Yuan (十方苑)** inside historic **Lingyin Temple** (famous for mushroom-bamboo vegetarian noodles) and the affordable monastic canteen at **Faxi Temple (上天竺法喜寺)**, alongside classic Hangzhou tofu-skin 'vegetarian roast goose' (素烧鹅). Visitors must respect monastic etiquette: speak quietly, avoid food waste, and never bring meat into temple grounds.",
+      "applicability": {
+        "who": "到访杭州西湖与灵隐飞来峰景区的纯素、净素及文化体验旅客",
+        "when": "全年适用（初一/十五及节假日灵隐寺与法喜寺人潮极多，素面馆与斋堂通常午间集中开放）",
+        "conditions": [
+          "进入灵隐寺需先购买飞来峰景区门票再购灵隐寺香花券，须核对当日官方预约要求"
+        ],
+        "limitations": [
+          "寺庙斋饭供应时段固定且菜品不可定制过敏原替换；素面与素烧鹅含小麦、大豆与酱油，麦麸/大豆过敏者切勿食用；无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "游览灵隐寺时，在 10:30–11:15 错峰前往十方苑品尝现煮菌菇素面，或在登览上天竺法喜寺时核实当日斋堂开放时段体验简朴素斋。",
+        "严格遵循寺院斋堂规矩：按需取食力行“光盘”、保持安静、不拍摄佛像与僧众用餐、绝不将外带含肉零食带入寺内。",
+        "购买灵隐周边“素烧鹅”时，如追求严格净素/纯素，确认小摊未与荤食同锅炸制，优先在寺内或正规素食店选购。"
+      ],
+      "actionable_steps_en": [
+        "Time your Lingyin Temple visit to eat at Shifang Yuan around 10:30–11:15 before midday pilgrim crowds, or check midday serving windows at Faxi Temple's vegetarian canteen.",
+        "Observe temple dining etiquette: finish what you take (zero food waste), keep voices low, do not photograph monks or altar images, and never bring meat snacks onto temple grounds.",
+        "Verify cooking oil and fryer separation if buying tofu-skin 'vegetarian roast goose' (素烧鹅) from commercial shops outside temple gates."
+      ],
+      "pitfalls_or_warnings": [
+        "杭州著名本帮杭帮菜（西湖醋鱼、东坡肉、片儿川、龙井虾仁、宋嫂鱼羹）几乎均含猪肉、猪油或水产，片儿川常规含肉丝与猪油，素食者勿误点。",
+        "灵隐寺十方苑素面与素烧鹅核心原料为小麦面条、油豆皮与酱油，小麦/大豆过敏者请避开。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "city": "hangzhou",
+        "key_temple_venues_zh": [
+          "灵隐寺十方苑素面馆（西湖区飞来峰灵隐寺内）",
+          "上天竺法喜寺素斋堂"
+        ],
+        "signature_local_veg_items_zh": [
+          "罗汉素面 / 菌菇素面（含小麦/酱油）",
+          "杭州素烧鹅（油豆皮大豆制品）"
+        ],
+        "verified_exact_ticket_and_hours": null
+      },
+      "sources": [
+        {
+          "url": "https://en.lingyinsi.org/list_268.html",
+          "publisher": "杭州灵隐寺官网（英文版）",
+          "tier": "S1",
+          "excerpt": "Official Lingyin Temple portal providing temple culture and visitor guidance."
+        },
+        {
+          "url": "https://www.happycow.net/reviews/lingyin-temple-vegetarian-noodles-hangzhou-42130",
+          "publisher": "HappyCow",
+          "tier": "S3",
+          "excerpt": "Traveler reviews of Lingyin Temple's vegetarian noodle hall inside the monastery grounds."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "lingyin_feilaifeng_ticket_and_shifangyuan_hours"
+      ]
+    },
+    {
+      "id": "food_allergens.veg.guangzhou-dafosi-and-cantonese-pitfalls",
+      "domain": "food_and_allergens",
+      "subtopic": "city_vegetarian_hub",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "广州大佛寺素食阁与广式早茶素食避坑指南",
+      "title_en": "Guangzhou Dafo Temple Vegetarian Pavilion & Avoiding Cantonese Dim Sum Non-Veg Traps",
+      "summary_zh": "广州传统早茶酒楼虽琳琅满目，却是纯素与严格素食者的重灾区（肠粉酱油常含干贝鱼露、虾饺/萝卜糕含虾米腊肠、点心皮含猪油、老火汤含猪骨）。位于北京路步行街核心地带的千年古刹**大佛寺素食阁（Dafo Temple Vegetarian Pavilion）**是广州最受欢迎的素食地标之一，提供广式素点心（素肠粉、菌菇蒸饺）与大型素食自助/点菜，让旅客在繁华闹市中安心体验纯植物广式风味。",
+      "summary_en": "Traditional Cantonese dim sum halls are notoriously tricky for vegans (lard in pastry dough, dried shrimp in turnip cake, pork/shrimp blended inside dumplings, oyster sauce on greens). Right off bustling Beijing Road Pedestrian Street, **Dafo Temple Vegetarian Pavilion (大佛寺素食阁)** inside the historic Big Buddha Temple offers an accessible haven featuring plant-based Cantonese dim sum, mushroom dumplings, and an extensive vegetarian buffet.",
+      "applicability": {
+        "who": "在广州旅游或参加广交会的纯素/蛋奶素旅客",
+        "when": "全年适用（大佛寺晚间亮灯及周末午晚餐高峰期排队明显，建议错峰）",
+        "conditions": [
+          "大佛寺素食自助区可能同时提供纯素与含蛋/含奶甜品，严格纯素者取餐时须看清餐牌标注或询问服务员"
+        ],
+        "limitations": [
+          "广式素食常含花生油、芝麻、大豆与小麦面筋，自助餐台存在夹具交叉风险；无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "游览北京路步行街时直接顺访大佛寺及院内素食阁；严格纯素者取用自助甜品（如糕点、布丁、炖奶类）前先核实是否含牛奶、炼乳或鸡蛋。",
+        "若随同非素食友人进入广州传统早茶酒楼，可优先尝试现场核实不含肉/猪油/蚝油的清蒸玉米/红薯、斋肠粉（确认淋纯素酱油无虾米无猪油）、白灼青菜（声明去蚝油去猪油）与双皮奶（仅限蛋奶素）。",
+        "广州除大佛寺外，亦可在高德/大众点评搜索“净素餐厅”寻找老城区（如光孝寺、六榕寺周边）的传统素菜馆。"
+      ],
+      "actionable_steps_en": [
+        "Combine Beijing Road sightseeing with Dafo Temple Vegetarian Pavilion; strict vegans should check dessert/pastry labels at the buffet for dairy, condensed milk, or eggs.",
+        "If joining non-vegetarian companions at a classic dim sum tea house, stick to verified plain steamed sweet potato/corn, plain rice noodle rolls (斋肠, request plain soy sauce without lard/dried shrimp), or plain greens with no oyster sauce.",
+        "Search '净素餐厅' on Dianping/Amap to find additional traditional Buddhist vegetarian spots near Guangxiao Temple or Liurong Temple."
+      ],
+      "pitfalls_or_warnings": [
+        "传统广式“干蒸烧卖”“萝卜糕”“芋头糕”“咸水角”“叉烧包”“艇仔粥”均含猪肉、虾米或猪油，绝非素食。",
+        "自助素食台容易出现夹子混用，重度坚果/花生/芝麻/大豆/小麦过敏旅客不建议贸然食用自助台菜品。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "city": "guangzhou",
+        "landmark_venue_zh": "广州大佛寺素食阁（越秀区惠福东路，紧邻北京路步行街）",
+        "buffet_may_contain_dairy_egg_desserts": true,
+        "verified_exact_price_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://guangzhouinsider.info/places/big-buddha-vegetarian-buffet/",
+          "publisher": "Guangzhou Insider",
+          "tier": "S3",
+          "excerpt": "Reviews Dafo Temple (Big Buddha Temple) Vegetarian Pavilion off Beijing Road, detailing Cantonese plant-based dim sum and buffet setup."
+        },
+        {
+          "url": "https://wildchina.com/2025/08/vegetarian-and-vegan-dining-in-china/",
+          "publisher": "WildChina",
+          "tier": "S3",
+          "excerpt": "Notes mainstream Cantonese dim sum hazards and recommends dedicated Buddhist vegetarian dining across major Chinese cities."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "dafosi_buffet_hours_and_price"
+      ]
+    },
+    {
+      "id": "food_allergens.veg.nanjing-jiming-and-suzhou-xiyuan",
+      "domain": "food_and_allergens",
+      "subtopic": "city_vegetarian_hub",
+      "cities": [
+        "nanjing",
+        "suzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "江南两大经典寺庙素斋地标：南京鸡鸣寺百味斋与苏州西园寺观音面/素包",
+      "title_en": "Classic Jiangnan Temple Vegetarian Landmarks: Nanjing Jiming Temple Baiweizhai & Suzhou Xiyuan Temple Noodles",
+      "summary_zh": "华东高铁游中，南京与苏州拥有两处高口碑寺庙净素地标：1）**南京鸡鸣寺 · 百味斋**（地铁 3/4 号线鸡鸣寺站，院内主打素面与露台远眺玄武湖明城墙，山脚院外店可点经典仿荤素菜）；2）**苏州西园寺（戒幢律寺）**以极高性价比的苏式红汤**观音面**（香菇、笋片、油面筋）与现蒸素菜包/豆沙包闻名。两处均属江浙甜鲜净素风味，正午高峰排队显著。",
+      "summary_en": "Along the East China high-speed rail loop, two Buddhist temples stand out for approachable vegan dining: (1) **Baiweizhai at Nanjing's Jiming Temple** (Metro Lines 3/4), offering temple noodles with Xuanwu Lake views inside and full a la carte mock-meat dishes at the foothill branch; and (2) **Suzhou's Xiyuan Temple**, renowned for budget-friendly sweet-savory Suzhou red-broth **Guanyin Noodles** (mushrooms, bamboo shoots, fried wheat gluten) and freshly steamed vegetable/red-bean buns.",
+      "applicability": {
+        "who": "游览南京、苏州及江南水乡的纯素、净素与佛教文化体验旅客",
+        "when": "全年适用（南京 3–4 月樱花季与周末午间 11:30–13:30 排队极长，建议 10:30 前错峰）",
+        "conditions": [
+          "两处寺庙门票/香花券及素面单价可能随年份微调，以现场公示为准"
+        ],
+        "limitations": [
+          "苏式/金陵素面与素包以小麦面粉、油面筋、大豆制品和酱油为核心原料，小麦/麸质与大豆过敏者请避开；无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在南京游览玄武湖与明城墙时，顺道打卡鸡鸣寺百味斋（若只想吃面选寺内店，若同行人多想点素鸭/素咕咾肉/菌菇炒饭选山脚院外店）。",
+        "在苏州游览留园与西园寺时，上午 10:30 左右先入西园寺素面馆点一碗观音面（偏甜口，可按需加桌边辣油），并排队购买刚出笼的净素青菜包与豆沙包。",
+        "遵守寺院文明礼仪，勿向寺内散养猫咪投喂人类重盐重油食物或素面汤。"
+      ],
+      "actionable_steps_en": [
+        "Pair Nanjing's Xuanwu Lake and Ming City Wall with Jiming Temple's Baiweizhai (inside terrace for noodles/views; foothill dining room for full vegetarian dishes).",
+        "Combine Suzhou's Lingering Garden and Xiyuan Temple by arriving around 10:30 for Guanyin Noodles (mildly sweet Suzhou red broth) and freshly steamed vegan vegetable/red-bean buns.",
+        "Respect temple rules and avoid feeding salty/oily human noodle soup to Xiyuan Temple's resident cats."
+      ],
+      "pitfalls_or_warnings": [
+        "南京与苏州普通本地特色名吃（南京鸭血粉丝汤、盐水鸭、苏州三虾面、焖肉面、鲜肉月饼）均为重度荤食/猪油/河虾，切勿与寺庙素面混淆。",
+        "西园寺观音面配料中的油面筋与小麦面条均为高浓缩麸质，小麦过敏与乳糜泻患者切勿食用。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "cities": [
+          "nanjing",
+          "suzhou"
+        ],
+        "landmark_venues_zh": [
+          "南京鸡鸣寺百味斋（地铁 3/4 号线鸡鸣寺站）",
+          "苏州西园寺素面馆与素包窗口（姑苏区留园路西园弄）"
+        ],
+        "flavor_profile": "江浙净素甜鲜口，不含五辛",
+        "verified_exact_2026_prices_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.happycow.net/reviews/ji-ming-temple-vegetarian-diet-nanjing-11385",
+          "publisher": "HappyCow",
+          "tier": "S3",
+          "excerpt": "Community reviews of Ji Ming Temple Vegetarian Diet (Baiweizhai) in Nanjing highlighting Buddhist vegetarian noodles, mock-meat dishes, and scenic location inside the temple grounds."
+        },
+        {
+          "url": "https://thenanjinger.com/visiting-nanjing/local-reviews/jimingsi-vegetarian-restaurant-2/",
+          "publisher": "The Nanjinger",
+          "tier": "S3",
+          "excerpt": "Local review of Jiming Temple's Baiweizhai vegetarian dining in Nanjing noting mock-meat specialties, temple noodle bowls, and Xuanwu Lake views."
+        },
+        {
+          "url": "https://www.happycow.net/reviews/xi-yuan-vegetarian-suzhou-18447",
+          "publisher": "HappyCow",
+          "tier": "S3",
+          "excerpt": "Community reviews of Xi Yuan Vegetarian inside Suzhou's Xiyuan Temple praising affordable Suzhou-style vegan noodles with mushrooms, bamboo shoots, and tofu."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "temple_ticket_and_noodle_prices"
+      ]
+    },
+    {
+      "id": "food_allergens.veg.ordering-phrases-and-discovery-apps",
+      "domain": "food_and_allergens",
+      "subtopic": "ordering_cards_and_tools",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "在华素食点餐生存中文卡（纯素/净素/蛋奶素分型）与找店工具（HappyCow、素食雷达、大众点评）",
+      "title_en": "China Vegan/Vegetarian Survival Ordering Cards & Discovery Tools (HappyCow, Shushi Leida, Dianping)",
+      "summary_zh": "在华高效找到真正纯素/净素餐厅的关键在于工具组合与精准中文点餐卡：国际旅客常用的 **HappyCow** 覆盖一线及热门旅游城市，但在二三线城市与隐蔽寺庙斋堂收录有限，强烈建议搭配中国本土工具 **素食雷达（微信小程序/App）** 以及在 **大众点评 / 高德地图** 中直接搜索中文词 `净素`、`纯素餐厅`、`寺庙素斋`。在非素食餐厅点单时，务必出示列明排除鸡精、骨汤、猪油、蚝油与肉末的简体中文声明卡。",
+      "summary_en": "Finding reliable plant-based meals across China works best by combining international and local tools: pair **HappyCow** (strong in tier-1 cities) with China's domestic **Shushi Leida (素食雷达)** mini-program/app plus Chinese keyword searches (`净素`, `纯素餐厅`, `寺庙素斋`) on **Dianping** and **Amap**. Outside dedicated vegetarian venues, always present a written Simplified Chinese card explicitly ruling out chicken bouillon, bone stock, lard, oyster sauce, dried shrimp, and minced meat.",
+      "applicability": {
+        "who": "所有赴华纯素、蛋奶素及宗教戒荤旅客",
+        "when": "全行程选店与现场点餐",
+        "conditions": [
+          "社区实操工具总结；门店营业与搬迁较快，出行前务必在大众点评或高德核查“营业中”状态"
+        ],
+        "limitations": [
+          "大众点评上“轻食/沙拉店”常含鸡胸肉、金枪鱼、鸡蛋与蛋黄酱，并非纯素餐厅"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在微信中搜索“素食雷达”小程序或下载 HappyCow，并收藏高德/大众点评精准搜索词：`净素`、`纯素`、`素食自助`、`寺庙素面`。",
+        "根据自身饮食标准提前在手机保存对应简体中文点餐卡（见 structured_facts 中的纯素版、蛋奶素版与佛教戒五辛版）。",
+        "点单后向服务员友好二次确认：“请再帮我跟后厨交代一下，不要放猪油、鸡精、蚝油、虾皮和肉末，谢谢！”。"
+      ],
+      "actionable_steps_en": [
+        "Combine HappyCow with the domestic WeChat mini-program '素食雷达' (Shushi Leida) and search Amap/Dianping for exact keywords: 净素, 纯素, 素食自助, 寺庙素面.",
+        "Save the exact Simplified Chinese card matching your diet (Strict Vegan, Lacto-Ovo, or Buddhist No-Allium) as a full-screen phone screenshot.",
+        "Politely ask the server to double-check with the chef on lard, chicken powder, oyster sauce, dried shrimp, and minced meat."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在普通餐厅只说“不要肉”（Bù yào ròu），因为厨师可能仅挑走大块肉而继续用猪油、鸡精、蚝油或排骨汤炒制。",
+        "若同时存在食物过敏（尤其大豆、小麦、坚果、花生、芝麻），务必将过敏卡置于素食声明之前并明确写明会危及生命；无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "discovery_tools": [
+          "HappyCow",
+          "素食雷达（微信生态/国内高覆盖）",
+          "大众点评 / 高德地图（搜索词：净素、纯素、素食自助、寺庙素斋）"
+        ],
+        "ordering_cards_zh": {
+          "strict_vegan": "我是纯素食者（Vegan），不吃任何肉类、肉末、鱼虾海鲜、鸡蛋、牛奶/奶制品和蜂蜜。请务必不要放猪油、牛油、鸡精、鸡粉、骨头汤/肉汤、蚝油、鱼露和虾皮。请用纯植物油和盐/普通酱油制作。如果不确定请告诉我，谢谢！",
+          "lacto_ovo": "我是蛋奶素食者，可以吃鸡蛋和牛奶，但不吃任何肉类、肉末、鱼虾海鲜。请不要放猪油、鸡精、鸡粉、骨头汤/肉汤、蚝油、鱼露和虾皮。谢谢！",
+          "buddhist_no_alliums": "我是佛教净素食者，不吃任何肉、海鲜、蛋、奶，也不吃五辛（葱、蒜、韭菜、洋葱）。请不要放猪油、鸡精、蚝油与肉汤。谢谢！"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://unclepandatravel.com/travel-tips/vegan-in-china-food-guide",
+          "publisher": "UnclePanda Travel",
+          "tier": "S3",
+          "excerpt": "Recommends pairing HappyCow with domestic Chinese tool Shushi Leida (素食雷达) and showing explicit Chinese vegan checklists excluding jijing, lard, and oyster sauce."
+        },
+        {
+          "url": "https://www.gochinatravel.org/en/guides/vegetarian-halal-and-allergies-in-china",
+          "publisher": "GoChinaTravel",
+          "tier": "S3",
+          "excerpt": "Outlines practical strategies for communicating strict vegetarian requirements across China."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.veg.bakery-mooncakes-and-travel-snacks",
+      "domain": "food_and_allergens",
+      "subtopic": "packaged_snacks_and_pastries",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "中式烘焙点心、月饼与高铁零食素食排雷（GB 7718 配料表核对猪油、乳粉、蛋液、明胶与肉松）",
+      "title_en": "Vegan/Vegetarian Label Checks for Chinese Pastries, Mooncakes & Train Snacks (GB 7718)",
+      "summary_zh": "依托中国国家标准 GB 7718 强制完整标示“配料表”制度，素食旅客在商超与烘焙店采购旅途干粮时须逐字排查五大隐形非素成分：传统中式酥点/鲜花饼/月饼高频使用**猪油/猪脂**；多数面包吐司与饼干含**全脂乳粉/稀奶油/黄油/鸡蛋**；软糖果冻含动物**明胶**；海苔卷/青团/面包常藏**肉松/咸蛋黄**；部分麻辣素零食（辣条/魔芋爽）需核实调味油与香辛料是否为纯植物来源及致敏物质提示。",
+      "summary_en": "Using China's mandatory GB 7718 ingredient list ('配料表'), vegan and vegetarian travelers buying bakery goods or train snacks should scan for five common hidden animal ingredients: pork lard (猪油) in flaky pastries and mooncakes; milk powder, butter, cream, and eggs (乳粉/黄油/奶油/鸡蛋) in breads and biscuits; animal gelatin (明胶) in jellies and gummies; pork floss and salted egg yolk (肉松/咸蛋黄) in buns and rice cakes; plus mandatory eight-allergen disclosures under GB 7718-2025.",
+      "applicability": {
+        "who": "在便利店、超市、中式糕点铺采购自备干粮的纯素、蛋奶素及过敏旅客",
+        "when": "全年全国商超、高铁站与景区便利店采购",
+        "conditions": [
+          "预包装食品受 GB 7718 强制配料表规范；烘焙店现烤散装点心未必贴有完整配料标签，须当面询问店员"
+        ],
+        "limitations": [
+          "无法保证散装烘焙坊无蛋奶、坚果或猪油交叉接触，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "用手机翻译扫描预包装食品背面“配料表”，纯素旅客重点排查：猪油/猪脂、黄油/稀奶油/乳粉/乳清粉/炼乳、鸡蛋/蛋黄、明胶、蜂蜜、肉松、鸡肉粉/牛肉粉、虾粉、柴鱼提取物。",
+        "中式特产点心（如中秋月饼、桃酥、绿豆糕、鲜花饼）优先选购明确标注“净素”或配料表仅含植物油与植物馅料的产品。",
+        "长途高铁/爬山自备稳妥植物口粮：原味烘烤坚果（非过敏者）、干枣/葡萄干、无奶黑巧克力、核对配料后的纯植物全麦饼干、纯豆浆（如部分无添加纯豆乳）及新鲜易剥皮水果。"
+      ],
+      "actionable_steps_en": [
+        "Scan the Chinese '配料表' on packaged snacks for non-vegan entries: lard (猪油), butter/cream/milk powder/whey (黄油/奶油/乳粉/乳清粉), egg (鸡蛋), gelatin (明胶), honey (蜂蜜), pork floss (肉松), meat/chicken powder (鸡肉粉/牛肉粉), and shrimp/bonito extracts.",
+        "When buying regional pastries or mooncakes, look for '净素' (Jingsu) lines or confirm pure vegetable oil on the label.",
+        "Build a reliable train/hiking snack stash from whole fruits, plain roasted nuts (if not nut-allergic), dried dates/raisins, verified plant-based biscuits, and pure soy milk."
+      ],
+      "pitfalls_or_warnings": [
+        "现烤鲜花饼、老婆饼、酥皮绿豆糕、苏式月饼极常采用猪油起酥且刷蛋液，外观酷似纯素甜点，切勿未核对配料直接购买。",
+        "部分网红“素毛肚/魔芋爽”或风味薯片调味粉可能含牛肉香精、乳清粉、虾味粉或大豆/小麦/花生致敏物质，务必读配料表。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "standard_code": "GB 7718-2025（2027-03-16 正式实施）",
+        "non_vegan_label_terms_zh": [
+          "猪油 / 猪脂",
+          "黄油 / 奶油 / 乳粉 / 乳清粉 / 酪蛋白酸钠",
+          "鸡蛋 / 蛋液 / 咸蛋黄",
+          "明胶 / 食用明胶",
+          "蜂蜜",
+          "肉松 / 鸡精 / 鸡肉粉 / 虾粉 / 木鱼花"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/sps/c100087/202509/bc824a504ec34c27883da73f14c20d44.shtml",
+          "publisher": "中华人民共和国国家卫生健康委员会",
+          "tier": "S1",
+          "excerpt": "GB 7718-2025 规定预包装食品完整标示配料表及八大类致敏物质强制提示。"
+        },
+        {
+          "url": "https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd",
+          "publisher": "新华社",
+          "tier": "S2",
+          "excerpt": "报道新版预包装食品标签通则强制标示含乳、蛋、花生、坚果、大豆、麸质、鱼类、甲壳类等致敏物质。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

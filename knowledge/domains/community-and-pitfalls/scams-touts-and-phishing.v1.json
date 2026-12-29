@@ -1,0 +1,837 @@
+{
+  "version": 1,
+  "domain": "community_pitfalls",
+  "pack_id": "kb08-scams-touts-and-phishing",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "community_pitfalls.scams.tea-house-ceremony-trap",
+      "domain": "community_pitfalls",
+      "subtopic": "scams_touts",
+      "cities": ["beijing", "shanghai", "xian", "chengdu"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "茶托 / \"传统茶艺体验\"高价账单骗局",
+      "title_en": "Tea House / 'Traditional Tea Ceremony' Inflated Bill Scam",
+      "summary_zh": "在王府井、天安门周边、景山公园、外滩、南京东路等热门景点，陌生人（常自称大学生或来旅游的年轻人、英语流利）主动搭讪称想练习英语或体验茶艺，随后带你前往隐蔽茶馆，结账时按克计价或临时虚构天价茶费（数百至数千美元/人民币），并以店员堵门施压逼迫付款。",
+      "summary_en": "In high-traffic tourist zones (e.g., Wangfujing, Tiananmen/Jingshan in Beijing; Nanjing East Road and The Bund in Shanghai), friendly English-speaking strangers claiming to be students or fellow travelers invite visitors to a nearby 'traditional tea ceremony,' where hidden per-gram menus or fabricated charges produce bills of hundreds to thousands of RMB/USD under intimidation.",
+      "applicability": {
+        "who": "独自出行或结伴的境外游客（尤其单人男性及初次来华旅客）",
+        "when": "全年全天，热门景点与步行街客流高峰期高发",
+        "conditions": [
+          "在核心地标步行街被陌生人主动以流利英语搭讪",
+          "对方在短短数分钟内迅速提议转移至非知名/小巷茶馆或包间"
+        ],
+        "limitations": [
+          "社区经验汇总，不代表所有热情主动交流的本地人均为骗子，也不覆盖所有作案变体",
+          "具体高发点位会随警方整治动态转移"
+        ]
+      },
+      "actionable_steps_zh": [
+        "黄金原则：绝不跟随刚认识的街头陌生人前往对方指定的茶馆、咖啡馆或包间。",
+        "遇到以\"练英语\"\"帮拍合照\"为由顺势邀请喝茶时，礼貌坚定说\"No, thank you\"并保持步伐离开。",
+        "若想体验中式茶艺，务必自行通过大众点评或正规酒店礼宾部选择明码标价的连锁/知名茶馆。",
+        "若不慎被带入并遭遇天价账单勒索，保持冷静，拒付未明示高价项目，当场拨打 110 报警（大城市支持英语接警），并可补充拨打 12345 政务热线投诉。"
+      ],
+      "actionable_steps_en": [
+        "Follow the golden rule: never follow a street stranger to a second, private location they suggest.",
+        "Decline unsolicited English-practice or 'cultural tea ceremony' invitations with a firm 'No, thank you' and keep walking.",
+        "If you want a genuine tea ceremony, choose a transparent, well-reviewed teahouse yourself or arrange one through your hotel.",
+        "If trapped with an inflated bill, stay calm, avoid escalating physically, and call police at 110 (English support available in major cities) or the 12345 citizen hotline."
+      ],
+      "pitfalls_or_warnings": [
+        "部分茶馆菜单故意用极小字标注\"按克计价\"而非\"按壶计价\"，结账金额瞬间放大数十倍。",
+        "搭讪者常在结账前借故离开或假装同样吃惊并只付极小比例，把绝大部分账单留给外国游客。",
+        "通过刷卡或扫码自愿输入密码付款后，事后向发卡行申请拒付（chargeback）往往举证困难。"
+      ],
+      "structured_facts": {
+        "hotspot_areas": ["Wangfujing (Beijing)", "Tiananmen / Jingshan Park (Beijing)", "Nanluoguxiang (Beijing)", "Nanjing East Road (Shanghai)", "The Bund / People's Square (Shanghai)"],
+        "pricing_trick": "per-gram tea leaf billing or unpriced tasting rounds",
+        "emergency_numbers": {
+          "police": "110",
+          "citizen_hotline": "12345"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://china.usembassy-china.org.cn/scams/",
+          "publisher": "U.S. Embassy & Consulates in China",
+          "tier": "S1",
+          "excerpt": "Official advisory warning U.S. citizens about friendly English-speaking strangers inviting tourists to tea houses where exorbitant bills are demanded under duress."
+        },
+        {
+          "url": "https://www.smartshanghai.com/articles/community/scammed-at-a-tea-house-near-the-bund-nanjing-lu-shanghai",
+          "publisher": "SmartShanghai",
+          "tier": "S3",
+          "excerpt": "Detailed first-hand community account of the tea house scam around Nanjing Road and The Bund in Shanghai."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1xbrelf/was_i_scammed_in_beijing_370_tea/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Traveler report describing a classic Beijing tea ceremony overcharge after being approached near major sightseeing streets."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.scams.art-student-gallery-trap",
+      "domain": "community_pitfalls",
+      "subtopic": "scams_touts",
+      "cities": ["beijing", "shanghai"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "\"美院学生 / 艺术老师画展\"高价字画强卖骗局",
+      "title_en": "'Art Student / Art Teacher Exhibition' High-Pressure Gallery Scam",
+      "summary_zh": "在天安门周边、王府井或上海人民广场等地，搭讪者自称美术学院学生、毕业生或艺术老师，声称附近正在举办免费毕业展或个人画展，将游客带入隐蔽画室后，通过心理施压高价兜售批量印刷或低质临摹的字画卷轴。",
+      "summary_en": "Around Beijing's Wangfujing/Tiananmen or Shanghai's People's Square, fluent English speakers claiming to be art students or 'art teachers' invite tourists to a nearby graduation showcase or exhibition, then use guilt and high-pressure sales tactics to sell mass-produced scrolls at inflated 'original artwork' prices.",
+      "applicability": {
+        "who": "在核心历史街区及商业步行街步行的海外游客",
+        "when": "全年，节假日及旅游旺季白天高发",
+        "conditions": [
+          "陌生人主动夸赞你的着装或询问是否喜欢中国艺术，随即引导去附近小画廊",
+          "声称\"仅限今日免费看展\"或\"老师/学生急需筹措学费\""
+        ],
+        "limitations": [
+          "社区经验总结，并非否定正规美术馆、798艺术区或官方画廊的合法展览"
+        ]
+      },
+      "actionable_steps_zh": [
+        "正规美院展览与博物馆不会派人在旅游步行街随机拉外国游客进小巷买画，直接礼貌拒绝并继续前行。",
+        "如已被带入陌生画廊，不要因客套而让对方题字落款（题字后常被以此逼买），立即明确表示不购买并离开。",
+        "欣赏或收藏艺术品应前往官方美术馆、知名艺术园区公开画廊并提前比价。"
+      ],
+      "actionable_steps_en": [
+        "Politely decline and keep walking; legitimate art academies do not solicit foreign tourists off pedestrian streets.",
+        "If you inadvertently enter a side-street gallery, do not let anyone write your name or dedicate a scroll (a common guilt-lever to force a sale), and exit immediately.",
+        "Visit established public art museums or recognized art districts if you wish to view or purchase Chinese art."
+      ],
+      "pitfalls_or_warnings": [
+        "近年来部分惯犯因年龄增长，话术已从\"美院学生\"演变为\"美院老师\"或\"策展人\"，核心套路不变。",
+        "对方常以\"已经为你现场题名\"为由制造尴尬，利用西方礼貌文化迫使成交。"
+      ],
+      "structured_facts": {
+        "persona_variants": ["art student", "art graduate", "art teacher"],
+        "hotspot_areas": ["Wangfujing", "Tiananmen Square vicinity", "People's Square (Shanghai)"],
+        "sales_goods": ["mass-produced calligraphy scrolls", "low-grade landscape paintings"]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1fa4xwf/beijing_art_teacher_scam/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Traveler report documenting the evolved 'art teacher' variation of the classic Beijing art student gallery scam."
+        },
+        {
+          "url": "https://china.usembassy-china.org.cn/scams/",
+          "publisher": "U.S. Embassy & Consulates in China",
+          "tier": "S1",
+          "excerpt": "Consular warning covering street approaches inviting foreign travelers to nearby art exhibitions and pressuring them to buy overpriced art."
+        },
+        {
+          "url": "https://www.reddit.com/r/China/comments/2aqq6l/common_scams_you_should_know_before_traveling_to/",
+          "publisher": "Reddit r/China",
+          "tier": "S3",
+          "excerpt": "Long-running community reference detailing the art student exhibition trap in Beijing and Shanghai."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.scams.dating-app-bar-shill-trap",
+      "domain": "community_pitfalls",
+      "subtopic": "scams_touts",
+      "cities": ["shanghai", "beijing"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "交友软件（Tinder / Bumble / 探探）酒托与茶托定点宰客",
+      "title_en": "Dating App (Tinder/Bumble/Tantan) Bar & Teahouse Shill Trap",
+      "summary_zh": "在国际或本地交友软件配对后，对方极快要求转微信并当天在南京东路、人民广场或王府井附近见面，坚持由其挑选指定隐蔽酒吧/咖啡馆/茶室，随后疯狂点高价红酒、果盘或茶叶，与店家串通分成并强迫游客买单。",
+      "summary_en": "Matches on Tinder, Bumble, or Tantan rapidly move to WeChat and push for an immediate meetup near tourist hubs (People's Square, Nanjing East Road, Wangfujing), insisting on a specific obscure bar or cafe where they order overpriced drinks/fruit platters in collusion with venue staff.",
+      "applicability": {
+        "who": "在上海、北京等一线城市使用交友软件的境外独行旅客",
+        "when": "全年，晚间及周末高发",
+        "conditions": [
+          "刚配对数句即急于见面并拒绝星巴克或你提议的知名公开场所",
+          "坚持指定某个无点评记录或藏在商住楼/小巷里的酒吧、茶室或清吧"
+        ],
+        "limitations": [
+          "社区高频真实案例整理；若对方同意在你挑选的正规连锁场所见面则风险大幅降低，但仍需核对菜单价格"
+        ]
+      },
+      "actionable_steps_zh": [
+        "首次线下见面务必由你自己选定公开、明亮、知名连锁咖啡馆或高评分正规酒吧（如大众点评可查且明码标价）。",
+        "若对方找各种借口否决你选的地点、执意带你去\"她常去的朋友的店\"，立即终止见面。",
+        "落座后未看清纸质菜单明码标价前，拒绝让对方代点任何酒水、整瓶红酒、茶叶或果盘。",
+        "一旦察觉遇托并遭威慑，切勿争执升级，保存聊天记录、店名与付款凭证并立即拨打 110 报警。"
+      ],
+      "actionable_steps_en": [
+        "Always choose a mainstream, well-lit, publicly rated venue yourself (e.g., an international coffee chain or established bar) for a first meetup.",
+        "Walk away immediately if your match refuses your venue and insists on taking you to a specific obscure bar, lounge, or teahouse.",
+        "Inspect printed menu prices before anything is ordered and never let a new acquaintance order bottles or unpriced platters on your tab.",
+        "If pressured to pay an exorbitant bill, preserve chat screenshots and venue details and call 110."
+      ],
+      "pitfalls_or_warnings": [
+        "常见特征：头像极度精致、聊天极短即催促\"我现在就在人民广场附近，出来喝一杯\"。",
+        "部分场所先上酒水零食再给天价账单，甚至在开瓶后才宣称按高价计费。"
+      ],
+      "structured_facts": {
+        "apps_reported": ["Tinder", "Bumble", "Tantan", "WeChat (pivot)"],
+        "red_flags": ["immediate meetup push", "refusal of mainstream venues", "insistence on specific obscure bar/teahouse"],
+        "hotspot_areas": ["People's Square (Shanghai)", "Nanjing East Road (Shanghai)", "Wangfujing (Beijing)"]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/shanghai/comments/1ps8ryf/scammed_on_shanghai_tinder/",
+          "publisher": "Reddit r/shanghai",
+          "tier": "S3",
+          "excerpt": "First-hand report of a Tinder match steering a visitor into a colluding Shanghai venue with an inflated bar tab."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1pkhqpw/falling_for_the_oldest_scam_in_beijing/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Traveler recounting a Beijing meetup trap resulting in a massive bill and difficulty disputing charges afterward."
+        },
+        {
+          "url": "https://www.reddit.com/r/shanghai/comments/xnfwxo/i_recently_became_single_i_went_on_tinder_and/",
+          "publisher": "Reddit r/shanghai",
+          "tier": "S3",
+          "excerpt": "Community breakdown of shill tactics, venue collusion, and red flags on dating apps in Shanghai."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.scams.airport-station-black-taxi-touts",
+      "domain": "community_pitfalls",
+      "subtopic": "scams_touts",
+      "cities": ["beijing", "shanghai", "guangzhou", "chengdu", "xian"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "机场与高铁站到达厅\"黑车\"拉客及假冒工作人员引导陷阱",
+      "title_en": "Airport & Railway Station Arrival-Hall Unlicensed Taxi Touts",
+      "summary_zh": "刚出机场行李提取厅或高铁站出站口时，常有身穿类似制服或手举标牌的拉客人员主动低声搭讪\"Taxi? Didi? Hotel?\"，谎称官方排队太长或网约车取消，将疲惫的海外旅客带往停车场无证\"黑车\"，事后索要数倍高价。",
+      "summary_en": "Upon exiting baggage claim or railway arrival halls at major hubs (PEK, PVG, CAN, etc.), unauthorized touts—sometimes mimicking staff—solicit jet-lagged travelers with 'Taxi? Didi?' and steer them away from official queues to unlicensed private cars charging several times the metered fare.",
+      "applicability": {
+        "who": "初抵中国大型国际机场或高铁站的海外游客（尤其深夜航班落地时）",
+        "when": "全年，深夜及地铁停运后高发",
+        "conditions": [
+          "在航站楼到达厅内部或出站通道被个人主动拦截搭讪",
+          "对方口头报固定高价、拒绝打表或要求跳过平台线下转账"
+        ],
+        "limitations": [
+          "社区经验汇总；各机场官方出租车上客点与网约车上车点位置随航站楼改造可能微调，以现场官方指示牌为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "无视航站楼/出站口内任何主动上前搭讪揽客的人，绝不跟随他们前往停车楼或路边私家车。",
+        "严格沿头顶官方指示牌前往\"出租车（Taxi）\"有调度员值守的正规排队区，或前往\"网约车上车点（Ride-hailing）\"通过支付宝/微信内滴滴小程序下单。",
+        "下单滴滴时务必核对车牌号与订单一致，严禁听信现场人员取消平台订单改线下付费。",
+        "提前将酒店中文名称与地址截图保存，上车前直接出示给正规司机。"
+      ],
+      "actionable_steps_en": [
+        "Completely ignore anyone soliciting rides inside airport arrival halls or railway corridors.",
+        "Follow overhead terminal signs exclusively to the official staffed Taxi queue or the designated Ride-hailing/Didi pickup zone.",
+        "If using Didi (via Alipay/WeChat), verify the exact license plate before boarding and never cancel in-app to pay off-platform.",
+        "Keep your hotel's exact Chinese name and address saved offline to show the legitimate driver."
+      ],
+      "pitfalls_or_warnings": [
+        "正规机场出租车司机与滴滴司机不会在行李提取大厅内四处拉客。",
+        "黑车不受市政出租车计价器与平台行程录音监管，事后维权取证极难。"
+      ],
+      "structured_facts": {
+        "common_hubs_reported": ["Beijing Capital (PEK)", "Shanghai Pudong (PVG)", "Guangzhou Baiyun (CAN)"],
+        "safe_channels": ["Official staffed airport taxi queue", "Didi mini-program inside Alipay/WeChat at designated ride-hailing zone", "Airport metro / Airport Express / Airport Link Line"]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1j1gns9/guangzhou_airport_taxi_scam_warning/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Traveler warning on airport touts intercepting arrivals at Guangzhou Baiyun Airport and steering them away from official queues."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1o7pp36/beijing_international_airport_taxi_scammers/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Community discussion of Beijing airport terminal touts and inflated flat-rate demands."
+        },
+        {
+          "url": "https://www.reddit.com/r/shanghai/comments/105csxm/airport_taxi_scam/",
+          "publisher": "Reddit r/shanghai",
+          "tier": "S3",
+          "excerpt": "First-hand Shanghai airport taxi tout encounter and advice to strictly use official taxi queues or Didi."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.scams.taxi-meter-rigging-and-detours",
+      "domain": "community_pitfalls",
+      "subtopic": "scams_touts",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "出租车拒打表、异常跳表（跑表器）与虚报高速过路费",
+      "title_en": "Taxi Meter Refusal, Rigged Meters & Inflated Toll Claims",
+      "summary_zh": "部分景区门口或机场深夜排队的个别出租车可能借口\"计价器坏了\"强报高额一口价（如将 150–200 元车程报至 500–750 元）、使用隐蔽装置加速跳表，或下车时虚报高额高速过路费、通过个人收款码多收款项。",
+      "summary_en": "Occasional rogue street or queue taxis demand inflated flat fares (e.g., 500–750 RMB for a 150–200 RMB ride), use hidden devices to make meters jump abnormally fast, take circuitous detours, or add fabricated highway tolls at drop-off.",
+      "applicability": {
+        "who": "搭乘传统巡游出租车（尤其是机场深夜或景点外扬招）的海外游客",
+        "when": "全年，深夜落地及景区散场时段更易发生",
+        "conditions": [
+          "未通过滴滴快车/专车一口价下单，而直接乘坐扬招出租车或在滴滴内误选\"出租车\"车型",
+          "乘客未实时对照地图路线或未索要机打发票"
+        ],
+        "limitations": [
+          "绝大多数正规出租车司机守法合规，此条目仅针对社区反馈的少数违规个案"
+        ]
+      },
+      "actionable_steps_zh": [
+        "优先在支付宝/微信内使用滴滴（Didi）选择\"快车（Express）\"而非\"出租车（Taxi）\"，提前锁定预估价并留存完整行程轨迹。",
+        "若乘坐传统出租车，上车即拍下副驾驶前方仪表台的司机从业资格证与车牌号，确认计价器清零翻表开始计费。",
+        "行程中同步打开高德地图或 Apple Maps 查看预计里程、时长与过路费。",
+        "下车务必索要机打发票（Fapiao）；若遇明显欺诈多收，保留付款记录、车牌与路线截图，拨打 12345 政务服务热线（多地支持英语）或通过滴滴/支付平台申诉，社区反馈 12345 追责退款效率极高。"
+      ],
+      "actionable_steps_en": [
+        "Prefer Didi Express (via Alipay/WeChat) rather than hailing street cabs or choosing 'Taxi' inside Didi so pricing and GPS routing are locked in-app.",
+        "In a metered taxi, photograph the dashboard driver ID card immediately and verify the meter is reset and running.",
+        "Track your route and estimated toll cost live on Amap or Apple Maps.",
+        "Always ask for the printed receipt (fapiao). If overcharged, keep the plate number, receipt, and payment record and file a complaint via the 12345 hotline, which travelers report resolves taxi overcharge refunds swiftly."
+      ],
+      "pitfalls_or_warnings": [
+        "在滴滴内勾选\"出租车\"仍按车内计价器加司机手动录入附加费结算，无法完全杜绝额外加价争议。",
+        "正规高速通行费通常有清晰收据或电子扣费记录，可要求核对。"
+      ],
+      "structured_facts": {
+        "complaint_hotline": "12345",
+        "evidence_to_capture": ["dashboard driver license card photo", "license plate", "printed fapiao receipt", "Amap/Apple Maps GPS track", "Alipay/WeChat transaction ID"],
+        "didi_tip": "Select Express/Premier rather than metered Taxi tier"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1owls9j/warning_for_travelers_our_taxi_driver_tried_a/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Traveler report of an unusually fast-jumping rigged taxi meter and how documenting evidence forced the driver to back down."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1j8kq47/did_i_get_scammed_by_an_official_taxi_driver_in/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Community account of an official taxi overcharge and resolving the refund via China's 12345 municipal service hotline."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.scams.taxi-cash-counterfeit-bill-switch",
+      "domain": "community_pitfalls",
+      "subtopic": "scams_touts",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "现金付车费 100 元纸币\"假币调包\"手法",
+      "title_en": "Cash Taxi 100 RMB Counterfeit Bill-Switching Trick",
+      "summary_zh": "由于本地人几乎全部使用移动支付，少数使用现金支付车费的海外游客可能成为极个别不法司机的目标：你递出真 100 元钞票后，对方迅速用手法换成假钞并声称\"这张是假的\"退回给你，诱导你再递一张真钞，甚至连续调包两次。",
+      "summary_en": "Because locals almost exclusively pay digitally, tourists paying street taxis with 100 RMB banknotes can be targeted by a sleight-of-hand swap: the driver palms your genuine note, hands back a counterfeit claiming yours is fake, and pressures you into handing over another genuine note.",
+      "applicability": {
+        "who": "使用 100 元大额纸币现金支付出租车或街边小店费用的海外旅客",
+        "when": "全年，夜间车内光线昏暗时尤需留意",
+        "conditions": [
+          "用大面额 100 元纸币支付 20–50 元小额车费",
+          "未留意纸币新旧特征或编号即盲目收回对方退回的钞票"
+        ],
+        "limitations": [
+          "随着移动支付普及，该类案件已较早年减少，但仍零星出现在社区现金支付投诉中"
+        ]
+      },
+      "actionable_steps_zh": [
+        "尽量通过滴滴（绑定支付宝/微信）完成全流程线上扣款，从根源避免现金找零环节。",
+        "若必须现金付款，优先在便利店或酒店前台换好 10 元、20 元、50 元零钞，避免用 100 元大钞付小额车费。",
+        "递出 100 元纸币时口头报出面额，若对方瞬间声称假币退回，留意纸币手感与新旧度，切勿慌乱再递第二张 100 元，可要求报警当场核验或改用移动支付。"
+      ],
+      "actionable_steps_en": [
+        "Use Didi linked to Alipay or WeChat Pay to eliminate cash handling completely.",
+        "If paying cash, carry smaller 10/20/50 RMB bills obtained from convenience stores or hotels rather than handing over 100 RMB notes for short rides.",
+        "Never blindly accept a 'rejected' 100 RMB note back and pull out a second one; check if the returned bill feels worn compared to a fresh ATM note and offer to verify with police or pay digitally."
+      ],
+      "pitfalls_or_warnings": [
+        "不要因为害怕语言不通或误以为自己拿了假币而仓促连续递出多张真钞。"
+      ],
+      "structured_facts": {
+        "targeted_denomination_cny": 100,
+        "primary_prevention": "Use Alipay/WeChat Pay or Didi digital checkout"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1ku87a0/are_taxi_scams_common_in_beijing/",
+          "publisher": "Reddit r/chinalife",
+          "tier": "S3",
+          "excerpt": "Traveler reports detailing how the 100 RMB bill-switching trick works in cash taxis and why fresh ATM notes are suddenly returned looking worn."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/9rfh7c/unpleasant_but_necessary_topic_scams_in_china/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Community compilation documenting counterfeit cash substitution when paying cab fares with 100 RMB notes."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.phishing.fake-paid-nia-arrival-card",
+      "domain": "community_pitfalls",
+      "subtopic": "phishing_tickets",
+      "cities": ["nationwide"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "假冒收费中国入境卡（NIA Arrival Card）钓鱼网站防骗通告",
+      "title_en": "Fake Paid China Online Arrival Card Phishing Websites Warning",
+      "summary_zh": "国家移民管理局（NIA）提供的外国人线上入境卡填报服务完全免费。搜索引擎广告位存在大量仿冒网站，以\"入境卡代填/加急处理费\"名义收取 30–80 美元以上费用并盗取护照与信用卡信息，且其生成的二维码不被中国边检认可。",
+      "summary_en": "China's National Immigration Administration (NIA) online Arrival Card service is 100% FREE. Fraudulent third-party look-alike websites appearing in paid search ads charge $30–$80+ processing fees, harvest passport and card data, and issue invalid QR codes rejected by Chinese border control.",
+      "applicability": {
+        "who": "所有入境中国内地且需填报外国人入境卡的海外旅客",
+        "when": "行前搜索\"China Arrival Card\"或机场候机填报时",
+        "conditions": [
+          "通过搜索引擎点击带有 Sponsored/Ad 标识的非 `.gov.cn` 商业域名",
+          "网站在提交入境卡环节要求输入信用卡付费"
+        ],
+        "limitations": [
+          "线上入境卡入口网址及免填适用情形以国家移民管理局最新公告为准；如遇网络问题，仍可在抵达口岸现场扫码填报或填写纸质入境卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "牢记：中国官方入境卡填报（线上及口岸纸质）100% 免费，凡是要求付费的网站一律立即关闭。",
+        "仅认准官方免费渠道：国家移民管理局官网线上入口（https://s.nia.gov.cn/ArrivalCardFillingPC/）、\"移民局12367\"（NIA 12367）官方 App 或微信/支付宝官方小程序。",
+        "切勿轻信搜索引擎顶部商业广告位链接，务必核对域名后缀为 `nia.gov.cn`。",
+        "如行前未填或担心点错链接，完全无需焦虑——抵达中国口岸后可使用边检厅官方智能终端或免费领取传统纸质入境卡填写。",
+        "如已误在钓鱼网站输入信用卡号，立即联系发卡行挂失锁卡并申请争议退款。"
+      ],
+      "actionable_steps_en": [
+        "Remember: China's official Arrival Card is 100% FREE. Close any site that asks for payment or a 'processing fee.'",
+        "Use only official NIA channels: https://s.nia.gov.cn/ArrivalCardFillingPC/, the official 'NIA 12367' app, or the official NIA WeChat/Alipay mini-programs.",
+        "Skip sponsored search engine ads and verify the exact `.gov.cn` domain before entering passport information.",
+        "Online pre-filing is optional: if unsure, simply use official kiosks or fill out a free paper arrival card upon landing at the port of entry.",
+        "If you already submitted card details on a phishing site, contact your bank immediately to freeze/replace the card."
+      ],
+      "pitfalls_or_warnings": [
+        "钓鱼站常模仿政府蓝白配色与国徽/边检字样，且用\"Mandatory Paid Digital Arrival Card\"等误导性文案制造紧迫感。",
+        "虚假网站不仅骗取费用，还会造成护照号与行程隐私泄露。"
+      ],
+      "structured_facts": {
+        "official_fee_cny": 0,
+        "official_portal_url": "https://s.nia.gov.cn/ArrivalCardFillingPC/",
+        "official_channels": [
+          "https://s.nia.gov.cn/ArrivalCardFillingPC/",
+          "NIA 12367 mobile app",
+          "Official NIA WeChat / Alipay mini-programs",
+          "Port-of-entry smart kiosks or paper arrival card"
+        ],
+        "scam_fee_range_usd": "30-80+",
+        "nia_helpline": "12367"
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147418/n147463/c191530/content.html",
+          "publisher": "National Immigration Administration (NIA)",
+          "tier": "S1",
+          "excerpt": "Official NIA announcement detailing free online Arrival Card filling via s.nia.gov.cn, NIA 12367 app, WeChat/Alipay mini-programs, or port-of-entry kiosks and paper cards."
+        },
+        {
+          "url": "https://www.visaforchina.cn/GOT4_EN/qianzhengyewu/jichuzhishi/changjianwenti/552367505428058164.html",
+          "publisher": "Chinese Visa Application Service Center",
+          "tier": "S1",
+          "excerpt": "Official FAQ confirming online arrival card filling channels and directing applicants exclusively to official NIA platforms."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1nn2ohc/china_digital_arrival_card_is_a_scam/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Traveler alert warning about paid third-party phishing sites charging fees for China's free digital arrival card and issuing unrecognized QR codes."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.phishing.official-only-venue-scalpers",
+      "domain": "community_pitfalls",
+      "subtopic": "phishing_tickets",
+      "cities": ["beijing", "xian", "chengdu", "suzhou", "nanjing", "lhasa"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "官方独家实名场馆高价黄牛票与\"免费馆收费代约\"骗局",
+      "title_en": "Official-Only Real-Name Venue Scalpers & Fake Paid Bookings for Free Museums",
+      "summary_zh": "故宫博物院、中国国家博物馆、天安门广场、陕西历史博物馆、秦始皇帝陵博物院（兵马俑）、三星堆博物馆、苏州博物馆、南京博物院、布达拉宫等顶级场馆均严格实行官方独家实名预约（且多座国家一级博物馆基础门票免费）。未经授权的黄牛、社交群代抢或高价转售链接不仅加价数百美元，更常因护照信息不匹配导致闸机核验失败、当场被拒入园且无处退款。",
+      "summary_en": "Top Chinese cultural sites—including the Palace Museum (Forbidden City), National Museum of China, Tiananmen Square, Shaanxi History Museum, Terracotta Army, Sanxingdui Museum, Suzhou Museum, Nanjing Museum, and Potala Palace—enforce strict official real-name passport reservations (with general entry free at several). Unofficial scalpers or third-party resellers charge steep markups and risk outright entry denial when passport details fail gate verification.",
+      "applicability": {
+        "who": "计划参观中国顶级博物馆与核心文物场馆的海外自由行游客",
+        "when": "全年，寒暑假与法定节假日黄牛加价及诈骗最高发",
+        "conditions": [
+          "在官方售罄后轻信社交媒体私信、门口黄牛或非官方高价\"保进\"网页",
+          "向收费网站购买本身免费预约的博物馆门票（如国家博物馆、苏州博物馆、南京博物院、陕西历史博物馆基础馆）"
+        ],
+        "limitations": [
+          "各场馆放票天数、外籍护照入口与季节淡旺季票价可能调整，出行前须以对应场馆官方渠道当日公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "严格仅通过各场馆官方渠道实名预约（严禁向景区外黄牛或非授权个人购买加价票）。",
+        "核实基础门票是否免费：中国国家博物馆、苏州博物馆本馆、南京博物院、陕西历史博物馆基本陈列均实行免费实名预约，凡以\"门票费\"名义收取高额费用的个人代理均需高度警惕。",
+        "下单前务必提前在官方入口注册账号并预填与护照资料页逐字符一致的姓名与护照号，开票瞬间准点抢票。",
+        "入园必须携带原件实体护照刷闸机或走人工核验通道，仅凭截图或黄牛提供的他人二维码将被拒绝入园。"
+      ],
+      "actionable_steps_en": [
+        "Book strictly through each venue's official reservation channel—never buy marked-up tickets from street touts or unauthorized social-media brokers.",
+        "Verify whether base admission is free: general entry to the National Museum of China, Suzhou Museum, Nanjing Museum, and Shaanxi History Museum main halls is free with reservation; treat high fees for 'free tickets' as a red flag.",
+        "Pre-register your official account and passport details matching your passport data page character-for-character before the exact UTC+8 ticket release time.",
+        "Always carry your original physical passport to the turnstiles; mismatched names or third-party QR screenshots result in entry denial."
+      ],
+      "pitfalls_or_warnings": [
+        "中国公安与文旅部门持续严打抢票外挂与黄牛倒票，涉黄牛订单存在被系统拦截作废风险。",
+        "切勿为了省事把护照高清照片发给来路不明的社交私信代抢黄牛，以防个人身份信息遭滥用。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "official_only_venues": [
+          "Palace Museum (Forbidden City)",
+          "National Museum of China",
+          "Tiananmen Square",
+          "Shaanxi History Museum",
+          "Emperor Qinshihuang's Mausoleum Site Museum (Terracotta Army)",
+          "Sanxingdui Museum",
+          "Suzhou Museum",
+          "Nanjing Museum",
+          "Potala Palace"
+        ],
+        "verified_official_urls": {
+          "national_museum_en": "https://pcticket.chnmuseum.cn/museum-en/",
+          "suzhou_museum_en": "https://www.szmuseum.com/En/News/Index/EnOpenGuide",
+          "terracotta_army": "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://english.www.gov.cn/news/202410/03/content_WS66fe902ec6d0868f4e8eb80e.html",
+          "publisher": "State Council of the People's Republic of China (Gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official announcement on nationwide police and tourism crackdowns against automated ticket scalping at popular museums and scenic sites."
+        },
+        {
+          "url": "https://english.news.cn/20240824/01eb8e7b9f8f4296a613a3b5a5a0c0f1/c.html",
+          "publisher": "Xinhua News Agency",
+          "tier": "S2",
+          "excerpt": "Report on anti-scalping measures and official advance reservation policies at the National Museum of China and top Beijing attractions."
+        },
+        {
+          "url": "https://www.chinadaily.com.cn/a/202408/23/WS66c7ea07a31060630b924918.html",
+          "publisher": "China Daily",
+          "tier": "S2",
+          "excerpt": "Coverage of real-name ticketing enforcement and warnings against unauthorized ticket brokers across major Chinese museums."
+        },
+        {
+          "url": "https://www.sixthtone.com/news/1013464",
+          "publisher": "Sixth Tone",
+          "tier": "S2",
+          "excerpt": "Reporting on Palace Museum and top museum scalper markups and strict official real-name identity verification."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.scams.street-fake-qr-sticker-quishing",
+      "domain": "community_pitfalls",
+      "subtopic": "phishing_tickets",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "共享单车、路边缴费牌与桌贴\"覆盖假二维码\"钓鱼（Quishing）",
+      "title_en": "Pasted-Over Fake QR Code Stickers on Shared Bikes & Street Signs ('Quishing')",
+      "summary_zh": "不法分子会将伪造的二维码贴纸直接覆盖在共享单车车把、路边停车缴费牌、自助服务亭甚至无人看管的餐桌二维码上，扫描后会跳转至个人转账页、假冒押金页或非官方外部网页骗取资金。",
+      "summary_en": "Scammers paste fake QR code stickers directly over genuine QR codes on shared bikes, street parking signs, or public kiosks; scanning redirects travelers to personal transfer accounts, fake deposit prompts, or phishing web pages.",
+      "applicability": {
+        "who": "日常高频使用微信/支付宝扫码解锁单车、缴费或点餐的海外旅客",
+        "when": "全年，开放式街头设施及旅游区周边",
+        "conditions": [
+          "二维码边缘有明显二次粘贴痕迹、起翘或叠贴在原始丝印码之上",
+          "扫码后直接弹出\"向个人转账\"界面，或要求下载来路不明的外部安装包（APK）"
+        ],
+        "limitations": [
+          "主流品牌共享单车已大量采用防撕防覆盖浮雕码与小程序内校验，但老旧车辆及街头告示牌仍存在个别贴假码风险"
+        ]
+      },
+      "actionable_steps_zh": [
+        "扫码前用手触摸或目测检查二维码是否为原厂一体印刷/蚀刻，若发现明显后贴纸覆盖痕迹切勿扫描。",
+        "解锁共享单车（哈啰/美团/青桔等）优先先打开支付宝或微信内官方小程序，再点击小程序自带的\"扫码开锁\"，避免直接扫出外部钓鱼链接。",
+        "凡扫码后提示\"向个人账号转账\"才能开锁、缴费或领券，一律立即取消关闭。",
+        "切勿通过街头扫码下载非官方应用商店的外部 App 或输入银行卡密码。"
+      ],
+      "actionable_steps_en": [
+        "Inspect physical QR codes before scanning—avoid any sticker clearly pasted on top of an original printed code.",
+        "For shared bikes, open the official brand mini-program inside Alipay or WeChat first and use its built-in scanner rather than scanning unknown street stickers directly.",
+        "Immediately abort if a public facility QR prompts a direct peer-to-peer transfer to an individual's personal account.",
+        "Never install external apps or enter banking credentials from a web page opened via a street QR code."
+      ],
+      "pitfalls_or_warnings": [
+        "部分假二维码会在正常解锁码旁多贴一个\"微信扫码领红包/免押骑行\"贴纸混淆视线。"
+      ],
+      "structured_facts": {
+        "common_targets": ["shared bikes", "street parking meters/signs", "unattended promotional stands"],
+        "red_flags": ["layered paper sticker", "personal P2P transfer screen", "external app download prompt"]
+      },
+      "sources": [
+        {
+          "url": "https://www.techinasia.com/fake-qr-code-scams-china",
+          "publisher": "Tech in Asia",
+          "tier": "S3",
+          "excerpt": "Report documenting how fraudsters paste fake QR stickers over shared-bike unlock codes to divert deposits and payments to personal accounts."
+        },
+        {
+          "url": "https://thenanjinger.com/the-nanjinger/gavel/a-new-virus-qr-code-theft-in-china-2/",
+          "publisher": "The Nanjinger",
+          "tier": "S3",
+          "excerpt": "Local coverage warning residents and visitors about tampered QR stickers redirecting to fraudulent payment or phishing pages."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.scams.great-wall-low-cost-shopping-tours",
+      "domain": "community_pitfalls",
+      "subtopic": "scams_touts",
+      "cities": ["beijing"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "低价长城一日游强制进玉石/茶叶/丝绸购物店陷阱",
+      "title_en": "Ultra-Cheap Great Wall Day Tours With Forced Jade/Tea/Silk Shopping Stops",
+      "summary_zh": "价格低得反常（低于正常往返车费+门票成本）的长城散拼团，常在途中绕道所谓的\"官方玉石工厂/中医馆/丝绸或茶叶展览馆\"，用半封闭动线和高压话术耗费数小时强推高溢价纪念品，大幅压缩真正登长城的时间。",
+      "summary_en": "Suspiciously cheap group bus tours to the Great Wall subsidize their low upfront price via mandatory detours to commission-heavy 'government' jade, silk, traditional medicine, or tea factories, trapping visitors in high-pressure sales rooms and cutting actual Wall time short.",
+      "applicability": {
+        "who": "在北京报散拼大巴团前往八达岭或慕田峪长城的海外游客",
+        "when": "全年，旺季街头传单及低价拼团渠道高发",
+        "conditions": [
+          "团费异常低廉，明显低于正常交通与景区门票合计成本",
+          "行程单模糊含糊，未明确书面承诺\"纯玩无购物（Zero Shopping Stops）\""
+        ],
+        "limitations": [
+          "社区经验汇总；标注明确\"无购物\"且口碑稳定的正规直通车或官方旅游专线并不存在此问题"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若行程报价低得离谱，默认其靠购物回扣盈利，直接跳过。",
+        "预订跟团游时仅选择正规平台（如 Trip.com、Klook 或官方直通车），且必须确认商品页和近期真实评价明确写明\"No shopping stops / 纯玩无购物\"。",
+        "优先考虑自助前往：慕田峪长城可搭乘市区发车的正规景区直通巴士（如慕巴士等）或滴滴往返，并直接在官方小程序/官网买票；八达岭长城可直接从北京北站/清河站乘坐京张高铁直达八达岭长城站。",
+        "若不慎误入购物团被带进工厂店，坚持不买单、不妥协，记下旅行社名称与大巴车牌，事后可拨打 12345 投诉。"
+      ],
+      "actionable_steps_en": [
+        "Treat any Great Wall bus tour priced suspiciously below normal transport + ticket cost as a shopping-commission trap.",
+        "If booking a tour, choose reputable platforms with explicit 'No Shopping Stops' guarantees verified by recent traveler reviews.",
+        "Consider easy DIY options: take official Mutianyu tourist shuttle buses or Didi directly to Mutianyu, or take high-speed rail from Beijing North/Qinghe to Badaling Great Wall Station.",
+        "If stuck inside a factory sales pitch, stay polite, refuse to purchase, note the bus plate and agency name, and report via 12345."
+      ],
+      "pitfalls_or_warnings": [
+        "推销人员常谎称\"老板的女儿/政府合作工厂只卖外宾内部价\"，实际商品多为高溢价低档玉石或茶叶。",
+        "部分低价团甚至会把游客带往非主流商业仿建长城段（如\"水关长城\"）充当八达岭。"
+      ],
+      "structured_facts": {
+        "common_detour_stops": ["jade factory", "tea ceremony shop", "silk museum", "traditional medicine clinic"],
+        "diy_alternatives": ["Mutianyu official tourist bus / Didi", "High-speed rail to Badaling Great Wall Station"]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1k85j1d/are_tours_in_china_still_sketchy_and_make_you_go/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Travelers discussing how budget Great Wall tours still rely on jade, silk, and tea factory commission stops."
+        },
+        {
+          "url": "https://www.reddit.com/r/China/comments/1sbqo0g/tours_with_forced_shopping_stops/",
+          "publisher": "Reddit r/China",
+          "tier": "S3",
+          "excerpt": "Community reports of tour groups routing guests through mandatory gift-shop mazes before allowing exit."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1sxufnp/my_advice_for_visiting_the_great_wall_mutianyu/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Practical DIY Mutianyu Great Wall transport and official ticketing advice to avoid low-cost tour traps."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.scams.closed-gate-fake-guide-and-monk-blessings",
+      "domain": "community_pitfalls",
+      "subtopic": "scams_touts",
+      "cities": ["beijing", "xian", "shanghai"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "景区停车场\"主门关闭\"假引导与寺庙周边\"假僧人强索功德钱\"",
+      "title_en": "'Main Gate Closed' Parking-Lot Touts & Fake Monk Blessing Scams",
+      "summary_zh": "在长城停车场、故宫/兵马俑外围，黑导游或拉客人员常拦截下车游客谎称\"官方售票口关闭/缆车停运/门票已售罄\"，诱导去街对面高价买假票或黑包车；另在寺庙及闹市景区外偶有假僧人塞手串/护身符并借\"祈福/合影\"索要高额捐款。",
+      "summary_en": "Outside Great Wall parking lots, Forbidden City approaches, or Terracotta Army exits, unlicensed 'helpers' falsely claim the official gate or cable car is closed to steer visitors to overpriced private counters; elsewhere near temples or tourist streets, fake monks hand out beads/amulets and demand steep 'donations.'",
+      "applicability": {
+        "who": "自行打车/乘公交抵达大型景区停车场或在寺庙附近步行的海外游客",
+        "when": "全年白天景区开放时段",
+        "conditions": [
+          "下车尚未走到官方游客中心即被路边无证人员拦截并宣称\"今天关门/没票了\"",
+          "街边穿僧袍人员主动往手里塞佛珠、卡片或主动凑近合影"
+        ],
+        "limitations": [
+          "社区经验提示；真实寺庙内正规功德箱为完全自愿，且官方临时闭园均会在景区官网/公众号及现场电子大屏公告"
+        ]
+      },
+      "actionable_steps_zh": [
+        "无论停车场或公交站旁任何人宣称\"景区关门/缆车坏了/走捷径\"，一律不信、不停留，径直走向标牌清晰的官方游客中心核实。",
+        "拒绝街边陌生人递来的免费护身符、手串、香火或主动要求合影，若被强塞手中直接放回原地并离开。",
+        "仅在官方游客中心或官方线上渠道购买门票、摆渡车与索道票。"
+      ],
+      "actionable_steps_en": [
+        "Ignore anyone at bus stops or parking lots claiming a major attraction or cable car is 'closed'; walk straight to the clearly signposted official visitor center to verify.",
+        "Never accept unsolicited bracelets, amulets, or photo offers from street figures dressed as monks; hand items back immediately and walk away.",
+        "Buy admission, shuttle, and cable-car tickets exclusively at official visitor centers or official online portals."
+      ],
+      "pitfalls_or_warnings": [
+        "真正的佛教僧侣不会在旅游商业街拦住外国游客兜售金属护身符或索要高额现金/扫码捐款。",
+        "部分黑导游声称带走\"VIP免排队通道\"，实则是把你带去高价购物点或收费私营观景台。"
+      ],
+      "structured_facts": {
+        "common_pretexts": ["Main gate is closed today", "Official cable car is broken", "Free blessing amulet / photo"],
+        "verification_rule": "Walk directly to official visitor center signage or check official mini-program"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1tvumil/great_wall_scam/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Traveler warning about parking-lot touts claiming official Great Wall ticket booths are closed and redirecting visitors to unofficial counters."
+        },
+        {
+          "url": "https://www.reddit.com/r/videos/comments/4jt08a/comprehensive_guide_on_chinese_scamsa_must_for/",
+          "publisher": "Reddit community discussion",
+          "tier": "S3",
+          "excerpt": "Community overview covering street solicitation patterns including fake monk blessings and unauthorized attraction touts."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.scams.seafood-market-short-weight-and-swap",
+      "domain": "community_pitfalls",
+      "subtopic": "scams_touts",
+      "cities": ["sanya", "qingdao", "xiamen", "beihai"],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "滨海旅游海鲜市场\"鬼秤缺斤少两\"、厚塑料袋兜水与调包避坑",
+      "title_en": "Coastal Seafood Market Short-Weighting, Water-Filled Bags & Substitution Traps",
+      "summary_zh": "据中国日报及市场监管部门通报，三亚、青岛等滨海旅游城市曾多次严查海鲜排档及水产摊位\"鬼秤（遥控作弊秤）\"、用厚塑料袋兜水压秤或加工时用死海鲜调包活海鲜等欺客宰客行为；市场普遍设有官方\"公平秤\"且 12345 投诉响应严厉。",
+      "summary_en": "State media and market regulators have repeatedly cracked down on coastal tourist seafood stalls (notably in hubs like Sanya and Qingdao) for rigged scales, heavy water-filled plastic bags, and swapping live seafood for dead items during cooking; markets provide official 'fair scales' (公平秤) and 12345 enforcement carries steep fines.",
+      "applicability": {
+        "who": "在三亚、青岛、厦门、北海等海滨城市水产市场或景点海鲜排档点活海鲜的游客",
+        "when": "全年，旅游旺季与节假日高发",
+        "conditions": [
+          "出租车/黑导游主动推荐并拉客前往的不知名海鲜排档",
+          "称重时未控干袋内海水、未核对单价单位（斤/两）或未复秤"
+        ],
+        "limitations": [
+          "各地市场监管近年监管趋严，正规明码标价连锁餐厅风险远低于街头拉客海鲜摊"
+        ]
+      },
+      "actionable_steps_zh": [
+        "绝不前往出租车司机或街边拉客人员主动推荐的\"内部海鲜店\"，自行通过大众点评选择本地人常去、评分稳定、明码标价的餐厅。",
+        "买海鲜称重前务必将塑料袋底部戳洞沥水，确认价格单位是按\"斤（500g）\"还是按\"两（50g）\"或按\"只\"计价，并询问加工费明细。",
+        "称完后立即使用市场内官方\"公平秤（Gongping Cheng）\"复核重量，或放上一瓶未开封的 500ml 矿泉水（约 500g/1 斤）简单自检电子秤是否准确。",
+        "保留点菜单、称重视频与付款凭证，遇缺斤少两或强买强卖立即拨打 12345 或 12315 举报，监管部门处罚力度极严。"
+      ],
+      "actionable_steps_en": [
+        "Never visit seafood stalls recommended by taxi drivers or street touts; pick transparent, locally reviewed restaurants yourself.",
+        "Insist on draining water from weighing bags, confirm whether prices are per jin (500g), per liang (50g), or per piece, and clarify cooking fees upfront.",
+        "Re-weigh purchases at the market's official public 'fair scale' (公平秤), or test a vendor's scale with a sealed 500 ml bottle of water (~500g).",
+        "Keep itemized receipts and payment records; dial 12345 or 12315 immediately if short-weighted—regulators impose heavy fines and closures."
+      ],
+      "pitfalls_or_warnings": [
+        "部分宰客海鲜排档会给带客司机高额返佣，成本全部转嫁到游客账单上。",
+        "未确认重量和总价前，切勿让摊主直接把活海鲜摔晕或下锅，一旦宰杀即难以退换。"
+      ],
+      "structured_facts": {
+        "chinese_keywords": {
+          "fair_scale": "公平秤 (gōngpíng chèng)",
+          "500g_unit": "斤 (jīn)",
+          "50g_unit": "两 (liǎng)"
+        },
+        "reporting_hotlines": ["12345", "12315"]
+      },
+      "sources": [
+        {
+          "url": "https://www.chinadaily.com.cn/a/202307/05/WS64a580e3a310bf8a75d6d6e6.html",
+          "publisher": "China Daily",
+          "tier": "S2",
+          "excerpt": "Report on Sanya authorities imposing steep penalties and closures on seafood vendors caught short-weighting tourists after consumer complaints."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

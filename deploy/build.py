@@ -12,6 +12,10 @@ SUFFIXES=('.py','.sql','.json','.md','.toml','.lock','.yaml','.conf','.Dockerfil
 # password method would refuse to start). deploy/hk host files (*.service, *.timer, *.sh, Caddyfile, *.example)
 # are installed on the host by host-files.py from a source checkout, never from the image, and stay out.
 RUNTIME_DATA=frozenset({'backend/auth/cj_auth/common_passwords.txt'})
+ALLOWED_DOMAIN_DIRS=frozenset({
+    'care-and-wellness','community-and-pitfalls','corridors-and-decisions','events-cruise-gba',
+    'food-and-allergens','policies-and-safety','services-and-channels','transport',
+})
 
 
 def exported(path):
@@ -21,6 +25,12 @@ def exported(path):
         return False
     if path.parts[:2]==('knowledge','places'):
         return len(path.parts)==3 and (path.name.endswith('.v1.json') or path.name=='city-boxes.amap.json')
+    if path.parts[:2]==('knowledge','sourcing'):
+        return len(path.parts)==3 and path.name.endswith('.v1.json')
+    if path.parts[:2]==('knowledge','domains'):
+        if len(path.parts)==3:
+            return path.name in ('index.v1.json','schema.json','domainlib.py')
+        return len(path.parts)==4 and path.parts[2] in ALLOWED_DOMAIN_DIRS and path.name.endswith('.v1.json')
     return path.suffix in SUFFIXES or path.name=='Dockerfile' or path.as_posix() in RUNTIME_DATA
 
 
@@ -32,7 +42,8 @@ def source_context(root, destination,revision='HEAD'):
         'eval/lio_simulated_user/runner.py','eval/lio_simulated_user/profiles.v1.json',
         'contracts/ui/AnswerBlock-v2.schema.json',
         'contracts/ui/place-thumbs.v1.json',
-        'knowledge/visitor/entries','knowledge/places','knowledge/attractions/booking-rules.v1.json'],cwd=root).split(b'\0')
+        'knowledge/visitor/entries','knowledge/places','knowledge/attractions/booking-rules.v1.json',
+        'knowledge/sourcing','knowledge/domains'],cwd=root).split(b'\0')
     exported_directories={destination}
     for entry in entries:
         if not entry:continue

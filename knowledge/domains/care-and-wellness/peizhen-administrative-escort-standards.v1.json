@@ -1,0 +1,814 @@
+{
+  "version": 1,
+  "domain": "care_and_wellness",
+  "pack_id": "kb16-peizhen-administrative-escort-standards",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "care.peizhen.gbt-47801-2026-overview-and-institution-rule",
+      "domain": "care_and_wellness",
+      "subtopic": "national_standard_peizhen_framework",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "国家标准 GB/T 47801-2026《社会化陪同就医服务 基本要求》实施与机构化主体规范",
+      "title_en": "National Standard GB/T 47801-2026 on Commercial Medical Escort Services: Effective Date & Licensed-Institution Requirement",
+      "summary_zh": "国家市场监督管理总局与国家标准化管理委员会于2026年7月2日批准发布中国陪诊领域首项国家标准《社会化陪同就医服务 基本要求》（GB/T 47801-2026），并于2026年11月1日起正式实施。标准明确规定社会化陪同就医服务的提供者必须是依法登记的“机构”而非零散个人接单，并系统规范了服务提供者、服务用品、服务平台、服务人员、服务内容、服务流程及评价改进七大维度。",
+      "summary_en": "Issued by SAMR and SAC on July 2, 2026 and effective November 1, 2026, GB/T 47801-2026 ('Basic Requirements for Socialized Medical Escort Services') is China's first national standard for commercial medical escort (peizhen) services. It mandates that providers be legally registered institutions rather than informal freelance individuals, establishing standards across seven areas: providers, supplies, platforms, personnel, service scope, workflow, and quality review.",
+      "applicability": {
+        "who": "计划在中国聘用或对接商业陪诊行政辅助服务的外籍访客、港澳台居民及异地就医人士",
+        "when": "2026年11月1日起全国参照实施",
+        "conditions": [
+          "GB/T 47801-2026 属于推荐性国家标准，是甄别合规商业陪诊机构、签订服务合同及消费维权的重要权威基准",
+          "服务提供方须为依法完成商事登记并具备完整管理制度的正规机构"
+        ],
+        "limitations": [
+          "推荐性国标本身不等同于行政执业许可；陪诊机构绝非医疗机构，不具备任何医疗执业资质"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如需购买院内行政导引/翻译陪诊服务，优先核查服务提供方是否为依法工商登记的正规企业或服务机构，拒绝通过社交平台私下向无资质“个人散客”转账约单。",
+        "可在国家标准全文公开系统（openstd.samr.gov.cn）输入标准号 GB/T 47801-2026 核对标准基本公开信息与实施状态。",
+        "在与陪诊机构签约前，明确要求其对照 GB/T 47801-2026 的权责边界列出书面服务清单，将服务严格限定于行政后勤与语言协助。"
+      ],
+      "actionable_steps_en": [
+        "When hiring a commercial medical escort for administrative wayfinding or translation, verify that the provider is a legally registered company/institution and avoid informal freelance bookings via private social-media transfers.",
+        "Verify the official metadata and implementation status of GB/T 47801-2026 on China's National Standard Public Service Platform (openstd.samr.gov.cn).",
+        "Require a written service checklist aligned with GB/T 47801-2026 before booking, confining escort duties strictly to administrative logistics and language support."
+      ],
+      "pitfalls_or_warnings": [
+        "市场上以“医院内部关系”“包挂专家号”为噱头的个人陪诊既不符合 GB/T 47801-2026 的机构主体规范，也涉嫌倒卖号源违法行为。",
+        "商业陪诊与医院无隶属关系，本平台严守中立、不收取任何机构或医院返佣/转诊费。"
+      ],
+      "structured_facts": {
+        "standard_code": "GB/T 47801-2026",
+        "standard_title_zh": "社会化陪同就医服务 基本要求",
+        "standard_type": "recommended_national_standard",
+        "issuing_authorities": [
+          "国家市场监督管理总局（SAMR）",
+          "国家标准化管理委员会（SAC）"
+        ],
+        "release_date": "2026-07-02",
+        "effective_date": "2026-11-01",
+        "provider_entity_requirement": "依法登记的机构（非零散个人）",
+        "seven_regulated_dimensions": [
+          "服务提供者",
+          "服务用品",
+          "服务平台",
+          "服务人员",
+          "服务内容",
+          "服务流程",
+          "服务评价与改进"
+        ],
+        "compliance_boundary": "non_clinical_administrative_standard_only"
+      },
+      "sources": [
+        {
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=FEF6F82A9C52F31266C0578CC47EF28B",
+          "publisher": "国家市场监督管理总局（国家标准全文公开系统）",
+          "tier": "S1",
+          "excerpt": "官方公示国家标准 GB/T 47801-2026《社会化陪同就医服务 基本要求》，发布日期 2026-07-02，实施日期 2026-11-01。"
+        },
+        {
+          "url": "https://www.xinhuanet.com/20261101/aa94878ecbaa4c8892c08ed8355a4513/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "权威报道我国首项陪诊国家标准 GB/T 47801-2026 自2026年11月1日起实施及机构化运营、正负清单核心要点。"
+        },
+        {
+          "url": "https://news.cctv.com/2026/10/31/ARTIS1QLzyRN8qlSeR6P9958261031.shtml",
+          "publisher": "央视网（CCTV）",
+          "tier": "S2",
+          "excerpt": "解读 GB/T 47801-2026 将服务主体限定为正规机构、人员持健康证及培训考核上岗的要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.peizhen.allowed-administrative-positive-list",
+      "domain": "care_and_wellness",
+      "subtopic": "peizhen_allowed_administrative_scope",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "GB/T 47801-2026 商业陪诊“正面清单”：12项合规行政导引与跑腿辅助边界",
+      "title_en": "GB/T 47801-2026 Commercial Escort 'Positive List': Permitted Non-Clinical Administrative & Logistical Assistance",
+      "summary_zh": "根据 GB/T 47801-2026 国家标准及权威官媒解读，商业陪诊员的合法定位是就医全流程中的“向导、行政助手与情感陪伴”，允许开展的12项辅助性服务严格限定于非诊疗范畴：包括协助预约取号、排队候诊、院内楼宇科室引导、协助送检样本、协助缴费、打印或领取检验检查报告及病历（凭合法授权）、协助取药、客观记录医嘱、协助办理出入院行政手续、协助推轮椅/照顾行动不便者、代买基础生活/护理用品及陪伴沟通安抚等。",
+      "summary_en": "Under GB/T 47801-2026, a commercial medical escort functions strictly as an administrative guide, logistics helper, and companion. Permitted services on the standard's 12-item positive list are strictly non-clinical: assisting with official booking/ticket pickup and queuing, in-hospital wayfinding, sample drop-off, cashier payment assistance, collecting printed reports/records (with proper authorization), pharmacy window pickup, objectively noting physician instructions, admission/discharge admin paperwork, wheelchair mobility support, and companionship/reassurance.",
+      "applicability": {
+        "who": "需要院内跑腿、动线引导或双语行政协助的外籍访客、老年旅客及行动不便人士",
+        "when": "赴中国公立医院门诊、体检或出入院办理行政手续期间",
+        "conditions": [
+          "涉及代取病历、代办敏感资料等事项须额外符合医院《授权委托书》与证件核验规定",
+          "记录医嘱仅限于客观逐字转写/翻译执业医师原话，不得掺入个人医疗判断或改写"
+        ],
+        "limitations": [
+          "正面清单不涵盖任何临床评估、护理操作或代替本人行使知情同意权"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前在服务合同中逐条勾选所需的正面清单行政项目（如：人工窗口护照建档引导、科室路线陪同、缴费队列协助、检验报告领取提醒、客观口译记录）。",
+        "如需要陪诊员陪同协助与窗口沟通，提前核对双语表达能力，并要求其仅作忠实、完整的行政与语言传译。",
+        "所有涉及资金支付环节（挂号费、检查费、药费）建议由本人亲自核对医院收费电子票据并完成扫码/刷卡支付，避免资金混同。"
+      ],
+      "actionable_steps_en": [
+        "Specify the exact positive-list administrative tasks in your written service agreement beforehand (e.g., passport counter registration guidance, department navigation, queue assistance, objective translation/note-taking).",
+        "Confirm language proficiency in advance if requesting interpretation support, and instruct the escort to relay all communication verbatim without personal interpretation.",
+        "Pay all hospital fees directly at official hospital cashiers/kiosks and review the official electronic medical invoice yourself rather than handing over cash or payment passcodes."
+      ],
+      "pitfalls_or_warnings": [
+        "即便在正面清单范围内，陪诊员也绝不可通过非官方“抢号软件”或黄牛渠道代挂号，必须严格通过医院公开挂号系统协助操作。",
+        "陪诊员客观记录医生口头嘱托后，患者仍应以医生出具的正式书面病历、电子医嘱和检查单为准。"
+      ],
+      "structured_facts": {
+        "standard_reference": "GB/T 47801-2026",
+        "positive_list_item_count": 12,
+        "permitted_administrative_activities": [
+          "协助通过官方渠道预约、取号与排队",
+          "院内导引至各门诊科室、检查室与检验窗口",
+          "协助送检检验样本",
+          "协助在正规收费窗口办理缴费流程",
+          "协助打印或凭合法手续领取检查报告、病历资料与取药",
+          "客观记录执业医师原话医嘱（不篡改、不判读）",
+          "协助办理出入院行政手续",
+          "推轮椅等无障碍出行协助与情绪陪伴安抚"
+        ],
+        "compliance_boundary": "strictly_administrative_logistics_only"
+      },
+      "sources": [
+        {
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=FEF6F82A9C52F31266C0578CC47EF28B",
+          "publisher": "国家市场监督管理总局（国家标准全文公开系统）",
+          "tier": "S1",
+          "excerpt": "GB/T 47801-2026《社会化陪同就医服务 基本要求》规定社会化陪同就医服务的合法服务内容边界。"
+        },
+        {
+          "url": "https://www.xinhuanet.com/20261101/aa94878ecbaa4c8892c08ed8355a4513/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "明确陪诊员本质上为就医向导与助手，规范协助挂号、引导、送检、取报告、记录医嘱及出入院协助等正面清单服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.peizhen.clinical-redlines-negative-list",
+      "domain": "care_and_wellness",
+      "subtopic": "peizhen_clinical_legal_redlines",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "GB/T 47801-2026 商业陪诊“负面清单”：7项绝对禁止越界的医疗与法律红线",
+      "title_en": "GB/T 47801-2026 Commercial Escort 'Negative List': Seven Absolute Clinical & Legal Red Lines",
+      "summary_zh": "GB/T 47801-2026 国家标准通过“负面清单”明确划定商业陪诊人员7项绝对不可逾越的临床与法律禁区：严禁判读检查化验结果、严禁提供医疗诊断或用药建议、严禁代替患者或家属选择或同意治疗方案、严禁隐瞒/篡改/选择性传递关键医疗信息、严禁签署具有法律效力的医疗文书、严禁从事打针/换药等专业医疗护理操作、严禁倒卖号源充当“黄牛”或推销药品。",
+      "summary_en": "GB/T 47801-2026 establishes seven strict negative-list prohibitions barring commercial escorts from crossing into clinical or legal authority: escorts must NEVER interpret test/imaging results, give diagnostic or medication advice, choose or consent to treatment plans for patients, withhold/alter/selectively relay key medical information, sign legally binding medical consent documents, perform clinical nursing procedures (such as injections or wound dressing), or scalp appointments/promote drugs.",
+      "applicability": {
+        "who": "所有使用或评估商业陪诊服务的消费者、外籍访客及服务机构",
+        "when": "陪诊服务全流程（行前沟通、诊间陪同及诊后跟进）",
+        "conditions": [
+          "非执业医师/护士的陪诊人员涉足临床诊断、用药指导或侵入性操作，不仅违反国家标准，还可能触犯中国《医师法》及非法行医相关法律红线"
+        ],
+        "limitations": [
+          "即便陪诊人员个人宣称曾具医护背景，在作为商业陪诊服务人员履职期间仍严禁在院内擅自开展诊疗、判读或医疗决策替代行为"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在就医全程坚持“医疗归医师、行政归陪诊”原则：任何检验数值含义、影像结论、治疗方案比较或用药问题，一律直接向医院当值执业医师当面提问。",
+        "所有《知情同意书》、手术/检查同意书及麻醉文书必须由患者本人或依法具备资格的法定监护人/近亲属亲自阅读核对后签署，绝不授权陪诊员代签。",
+        "如发现陪诊员主动向你“看片子下结论”、推荐特定处方或非处方药品、诱导前往院外指定药房/诊所消费，或提出加价代抢专家号，立即中止服务、留存证据并向机构及 12315 投诉举报。"
+      ],
+      "actionable_steps_en": [
+        "Maintain a strict firewall throughout your visit: direct every question about lab values, imaging interpretations, treatment options, or medications exclusively to the licensed hospital physician.",
+        "Read and sign all medical informed-consent forms yourself (or via a legally recognized guardian/next-of-kin); never allow a commercial escort to sign medical consent documents on your behalf.",
+        "If an escort attempts to interpret test reports, suggest medications, steer you to outside clinics/pharmacies, or offer paid scalped appointments, terminate the service immediately, save evidence, and report to the agency and 12315."
+      ],
+      "pitfalls_or_warnings": [
+        "特别警惕以“熟悉某专家”“可安排绿色通道或院外特效方案”为名索取额外费用或返佣的行为，正规公立医院绝不允许任何商业中介介入临床决策。",
+        "如果外籍患者无法读懂中文医疗同意书，应要求院方国际医疗部提供英文版本或通过可靠翻译完整逐句译读后由本人签字。"
+      ],
+      "structured_facts": {
+        "standard_reference": "GB/T 47801-2026",
+        "negative_list_item_count": 7,
+        "prohibited_redlines": [
+          "不得判读检查检验结果或医学影像",
+          "不得提供医疗诊断建议、用药推荐或调药指导",
+          "不得代替患者或家属选择、同意治疗方案",
+          "不得隐瞒、篡改或选择性传递关键医疗信息",
+          "不得签署具有法律效力的医疗知情同意文书",
+          "不得从事打针、换药等专业医疗护理操作",
+          "严禁倒卖医院号源充当“号贩子”或违规推销药品"
+        ],
+        "compliance_boundary": "zero_tolerance_clinical_firewall"
+      },
+      "sources": [
+        {
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=FEF6F82A9C52F31266C0578CC47EF28B",
+          "publisher": "国家市场监督管理总局（国家标准全文公开系统）",
+          "tier": "S1",
+          "excerpt": "GB/T 47801-2026《社会化陪同就医服务 基本要求》界定服务禁区与非诊疗定位。"
+        },
+        {
+          "url": "https://www.xinhuanet.com/20261101/aa94878ecbaa4c8892c08ed8355a4513/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "详列 GB/T 47801-2026 负面清单：严禁判读结果、诊断建议、代选方案、篡改传递信息及签署法律医疗文书。"
+        },
+        {
+          "url": "https://news.cctv.com/2026/10/31/ARTIS1QLzyRN8qlSeR6P9958261031.shtml",
+          "publisher": "央视网（CCTV）",
+          "tier": "S2",
+          "excerpt": "强调商业陪诊不得越位介入医疗核心决策，并严厉防范借陪诊之名充当“黄牛”乱象。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.peizhen.personnel-qualifications-and-disclosure",
+      "domain": "care_and_wellness",
+      "subtopic": "peizhen_personnel_verification",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "GB/T 47801-2026 陪诊服务人员岗前培训、健康证与机构信息公示核验清单",
+      "title_en": "Verifying Commercial Escort Personnel Under GB/T 47801-2026: Training, Health Certificates & Disclosure",
+      "summary_zh": "GB/T 47801-2026 要求从事社会化陪同就医服务的人员必须通过所属机构的岗前培训并考核合格、定期接受专项培训、持有有效期内的健康证明，并具备突发意外（如现场跌倒、晕厥时协助呼叫院方医护）的基础应急配合能力。同时要求陪诊机构建立服务人员信息公示机制，便于消费者行前核验服务年限、健康证状态与擅长行政场景。",
+      "summary_en": "GB/T 47801-2026 requires commercial medical escort personnel to complete pre-job training and pass assessments, undergo periodic refresher training, hold a valid health certificate, and know basic emergency escalation procedures (e.g., immediately summoning hospital medical staff if a client feels unwell or falls). Registered providers must also disclose personnel profiles (health certificate status, tenure, and administrative specialties) for consumer verification.",
+      "applicability": {
+        "who": "聘用商业陪诊机构人员提供院内行政导引服务的旅客及家属",
+        "when": "下单选派陪诊员前与见面核验身份时",
+        "conditions": [
+          "健康证明须在有效期内，且服务人员应由正规登记机构正式委派"
+        ],
+        "limitations": [
+          "陪诊人员持有的行业培训结业证明不等同于国家卫生健康部门颁发的医师或护士执业资格证书"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预约确认前要求陪诊机构通过官方平台或书面形式出示委派人员的姓名、工牌编号、有效期内健康证信息及岗前考核记录。",
+        "核对机构对外公示的真实营业执照主体名称与统一社会信用代码，确认服务人员确系该机构在册或规范管理的人员。",
+        "若外籍访客需要英/日/韩等外语陪同，行前通过简短语音确认对方沟通流利度，避免仅靠文字翻译临场延误报到。"
+      ],
+      "actionable_steps_en": [
+        "Before confirming a booking, ask the registered escort agency to provide the assigned staff member's full name, staff ID, valid health certificate status, and pre-job training completion disclosure.",
+        "Verify the agency's legal business registration name rather than relying solely on an individual's chat profile.",
+        "If multilingual support is needed, conduct a brief voice check before visit day to verify clear administrative communication."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿轻信个人自印的所谓“国家级高级陪诊执业医师证”——目前中国并无授权非医疗人员执业的“陪诊医师证”，谨防夸大资质宣传。"
+      ],
+      "structured_facts": {
+        "standard_reference": "GB/T 47801-2026",
+        "personnel_requirements": [
+          "通过机构岗前培训并考核合格",
+          "定期参加专项培训",
+          "持有有效期内的健康证明",
+          "具备基础现场突发情况呼叫/应急协助意识"
+        ],
+        "agency_disclosure_items": [
+          "有效健康证明状态",
+          "服务年限与基础背景信息",
+          "擅长行政导引场景"
+        ],
+        "equals_licensed_medical_practitioner": false,
+        "compliance_boundary": "non_clinical_administrative_standard_only"
+      },
+      "sources": [
+        {
+          "url": "https://news.cctv.com/2026/10/31/ARTIS1QLzyRN8qlSeR6P9958261031.shtml",
+          "publisher": "央视网（CCTV）",
+          "tier": "S2",
+          "excerpt": "报道 GB/T 47801-2026 明确从业人员须经岗前培训考核合格、持有效期内健康证明，并由机构建立信息公示机制。"
+        },
+        {
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=FEF6F82A9C52F31266C0578CC47EF28B",
+          "publisher": "国家市场监督管理总局（国家标准全文公开系统）",
+          "tier": "S1",
+          "excerpt": "国家标准 GB/T 47801-2026 正式登记页面，涵盖服务人员准入与机构管理要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.peizhen.contract-price-transparency-and-privacy",
+      "domain": "care_and_wellness",
+      "subtopic": "peizhen_contract_privacy_redress",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "商业陪诊书面合同、明码标价、个人健康信息保密与 12315/12345 维权渠道",
+      "title_en": "Commercial Medical Escort Contracts, Fee Transparency, Health-Data Privacy & 12315/12345 Redress",
+      "summary_zh": "依据 GB/T 47801-2026 及《中华人民共和国消费者权益保护法实施条例》（2024），陪诊服务机构必须与消费者（或其法定监护人）订立书面服务合同，明确服务内容、时限、收费项目与违约退费规则，所有服务价格须公开透明、杜绝隐形加价；同时机构及人员必须严格保护患者的身份证件号、病历与医疗隐私信息，严禁泄露或挪作他用。如遇乱收费、虚假宣传或违约纠纷，可凭合同与票据向 12315 或当地 12345 投诉。",
+      "summary_en": "Under GB/T 47801-2026 and the 2024 Consumer Rights Protection Implementation Regulation, commercial escort agencies must execute written contracts specifying scope, hours, transparent itemized pricing, and refund/cancellation terms—barring hidden surcharges. Agencies and escorts must strictly safeguard clients' passport numbers, medical records, and sensitive health data. Disputes over overcharging, misrepresentation, or breach of contract can be filed via 12315 or local 12345 hotlines.",
+      "applicability": {
+        "who": "在中国境内签约商业陪诊服务的境内外消费者",
+        "when": "签约付款前、服务执行中及发生消费纠纷时",
+        "conditions": [
+          "必须保留书面/电子正式合同、清晰收费明细、对公收款凭证与完整沟通记录",
+          "敏感护照页及检验报告照片应尽量避免通过非加密私聊无限制转发，仅在确有办理需求时当面出示原件"
+        ],
+        "limitations": [
+          "各城市商业陪诊市场指导价由市场调节形成，无全国统一官方定价，本条目不列报商业报价"
+        ]
+      },
+      "actionable_steps_zh": [
+        "付款前要求陪诊机构出具加盖公章或平台认证的书面/电子服务合同，核对按小时/半日/全日计费标准、超时费计算方式、医院排班变动时的改期退费条款及保密条款。",
+        "支付陪诊服务费时通过正规机构对公账户或正规担保平台结算并索取服务发票，避免向陌生私人账户直接转账无凭无据。",
+        "服务过程中最小化共享个人隐私：能当面出示护照原件和病历本办理的环节，不随意将护照高清扫描件与完整体检报告长期留存在陪诊员个人手机中。",
+        "如发生乱收费、中途加价、擅自推销或信息泄露，整理合同、发票与聊天证据，通过全国 12315 平台（微信“全国12315”小程序 / 拨打 12315）或当地 12345 多语种政务热线投诉维权。"
+      ],
+      "actionable_steps_en": [
+        "Require a formal written or electronic contract before paying, verifying hourly/half-day/full-day rates, overtime rules, cancellation/rescheduling refunds, and explicit health-data confidentiality clauses.",
+        "Pay fees only to the agency's verified corporate account or regulated platform and obtain an official service receipt/invoice.",
+        "Practice data minimization: show your original passport and medical reports in person when required rather than leaving full passport scans and medical PDFs stored indefinitely on an escort's personal phone.",
+        "For billing disputes, hidden fees, or misconduct, preserve contracts, receipts, and messages and file a complaint via 12315 (WeChat mini-program or phone) or local multilingual 12345 hotlines."
+      ],
+      "pitfalls_or_warnings": [
+        "警惕“低价引流+现场加收挂号疏通费/报告加急费”等隐形收费套路；所有额外收费须在签约前明示并经本人书面同意。",
+        "若发生陪诊人员涉嫌无证行医或充当倒号黄牛，除向 12315 举报外，可同时向医院保卫/投诉窗口及卫生监督或公安机关反映。"
+      ],
+      "structured_facts": {
+        "written_contract_required": true,
+        "transparent_pricing_required": true,
+        "health_privacy_protection_required": true,
+        "official_complaint_channels": [
+          "12315（全国市场监管消费者投诉举报热线及小程序）",
+          "12345（地方政务服务便民热线，北京/上海等大城市支持多语种）"
+        ],
+        "verified_market_hourly_rate_cny": null,
+        "compliance_boundary": "non_clinical_consumer_protection_only"
+      },
+      "sources": [
+        {
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=FEF6F82A9C52F31266C0578CC47EF28B",
+          "publisher": "国家市场监督管理总局（国家标准全文公开系统）",
+          "tier": "S1",
+          "excerpt": "GB/T 47801-2026 明确机构合同管理、公开透明收费及个人医疗隐私保护规范。"
+        },
+        {
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202403/t20240320_1068830.shtml",
+          "publisher": "国务院办公厅文件转载（生态环境部官网公开）",
+          "tier": "S1",
+          "excerpt": "《中华人民共和国消费者权益保护法实施条例》（国务院令第778号，2024年7月1日施行）明确书面合同、明码标价、预付款退费及消费者权益保护义务。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en/20231223/7b8359d283634bd99b4e7a2c5a89314c.html",
+          "publisher": "上海市人民政府英文网",
+          "tier": "S1",
+          "excerpt": "官方公示上海 12345 多语种24小时非紧急政务服务与投诉求助热线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_market_hourly_rate_cny"
+      ]
+    },
+    {
+      "id": "care.wayfinding.passport-realname-registration-and-kiosk-vs-window",
+      "domain": "care_and_wellness",
+      "subtopic": "hospital_passport_registration_flow",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍旅客持护照赴公立医院实名建档：人工窗口与移动端/自助机实操动线",
+      "title_en": "Foreign Passport Real-Name Registration at Chinese Public Hospitals: Manual Counter vs. Kiosks & Apps",
+      "summary_zh": "中国公立医院全面实行实名制建档与就诊，外籍人士首次前往医院必须携带有效护照原件（或外国人永久居留身份证）。由于多数公立医院院内自助机默认识读二代居民身份证芯片且部分线上小程序需中国内地手机号验证，持普通外国护照的首次就诊者通常应优先前往门诊大厅“人工建卡/建档窗口”或国际医疗部服务台建立唯一就诊ID档案，并在后续挂号与复诊中始终保持护照英文姓名拼写完全一致。",
+      "summary_en": "Chinese public hospitals enforce strict real-name patient profiles. First-time foreign visitors must present an original valid passport (or Foreign Permanent Resident ID). Because many self-service kiosks only scan Chinese national ID chips and some mobile mini-programs require mainland phone verification, first-time passport holders should generally go to the hospital's Manual Registration/Card-Issuing Counter (人工建档窗口) or International Department reception to create a single patient ID, keeping passport name spelling identical on all future visits.",
+      "applicability": {
+        "who": "持外国护照首次或再次前往中国公立医院挂号、体检或复诊的境外访客",
+        "when": "首次到院建档及每次挂号取号环节",
+        "conditions": [
+          "必须出示护照原件，照片或复印件通常无法完成首次实名建档",
+          "如已在北京“京通”114英文版或医院官方国际部APP线上填报护照信息，现场仍须携带原件取号核验"
+        ],
+        "limitations": [
+          "不同医院信息系统对护照姓名中“姓/名顺序、中间名与空格”的录入规范不尽相同，复诊时携带首次建档的实体就诊卡或电子条形码最稳妥"
+        ]
+      },
+      "actionable_steps_zh": [
+        "首次赴院前务必随身携带有效护照原件、中国本地可接听电话（或酒店前台联系方式）以及当前住宿中文地址。",
+        "进入公立医院门诊大厅后，如自助机仅提示刷中国身份证或医保卡，切勿反复尝试，直接持护照前往“人工挂号/建档窗口”或咨询台（导医台）说明“外籍护照首次建档”。",
+        "建档完成后妥善保存院方发放的就诊卡、病历号或电子就诊二维码，并在卡套/手机备忘录中记录医院系统录入的英文姓名精确格式（例如全大写无空格或姓在前）。",
+        "后续在线上复诊预约、取检查报告和打印电子发票时，严格沿用同一就诊号与完全一致的姓名格式，防止系统生成重复档案导致历史检验记录无法关联。"
+      ],
+      "actionable_steps_en": [
+        "Bring your original valid passport, a reachable local phone number (or hotel contact), and your hotel address written in Chinese.",
+        "If lobby self-service kiosks only read Chinese national ID cards, go directly to the Manual Registration/Profile Window (人工挂号/建档窗口) or Information Desk with your passport to create your patient profile.",
+        "Save the issued patient card, hospital ID number, or electronic QR barcode, and note the exact spelling/order/capitalization entered into the hospital system.",
+        "Reuse that exact patient ID and name format for follow-up bookings, report printing, and e-invoice retrieval so your records are not split across duplicate profiles."
+      ],
+      "pitfalls_or_warnings": [
+        "线上预约时若姓名顺序（Given Name / Surname）与医院窗口首次建档不一致，会导致现场无法识别预约号源。",
+        "部分医院已取消实体就诊卡改为纯电子就诊二维码，办理完人工建档后当场请窗口工作人员协助扫码绑定或打印条形码凭条。"
+      ],
+      "structured_facts": {
+        "original_passport_required": true,
+        "first_visit_recommended_path": "门诊大厅人工建档窗口或国际医疗部接待台",
+        "name_consistency_rule": "建档、挂号、取报告与电子票据须保持护照号及英文姓名拼写顺序完全一致",
+        "compliance_boundary": "non_clinical_wayfinding_only"
+      },
+      "sources": [
+        {
+          "url": "https://wb.beijing.gov.cn/home/dwhz/zczx/lqjs/202507/t20250728_4160417.html",
+          "publisher": "北京市人民政府外事办公室官网",
+          "tier": "S1",
+          "excerpt": "官方说明推进护照与外国人永久居留证在挂号与就医渠道的实名建档便利化及现场窗口办理方式。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/quickguideservices/medicalguide/index.html",
+          "publisher": "北京市人民政府英文网",
+          "tier": "S1",
+          "excerpt": "外籍人士在京就医指南明确持护照实名登记与窗口取号流程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.wayfinding.guangzhou-health-portals-foreign-id-rules",
+      "domain": "care_and_wellness",
+      "subtopic": "municipal_portal_foreign_id_support",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "广州“广州健康通”及广东“粤健通”对外国人永居证与普通护照的官方实名支持边界",
+      "title_en": "Guangzhou 'Jiankangtong' & Guangdong 'Yuejiantong' Portals: Foreign Permanent Resident ID vs. Passport Rules",
+      "summary_zh": "广州市卫生健康委员会官方统一移动就医平台“广州健康通”（guahao.wjw.gz.gov.cn / 微信小程序）已明确支持“外国人永久居留身份证”在线实名注册、挂号与缴费（覆盖广医一院、市一医院等数十家公立医院）；而持普通外国护照的短期访客如在市级统一小程序遇实名认证限制，应优先通过目标医院自身官方微信公众号或携带护照原件至医院人工窗口首次建档。广东省“粤健通”则侧重公共卫生预约服务并曾对永居证及护照开放专项登记。",
+      "summary_en": "Guangzhou's official municipal health portal 'Guangzhou Jiankangtong' (guahao.wjw.gz.gov.cn / WeChat mini-program) officially supports online real-name registration, booking, and payment using the Foreign Permanent Resident ID Card across dozens of public hospitals. Short-term visitors holding ordinary foreign passports who encounter online verification limits on the municipal portal should use the specific hospital's own official WeChat account or register in person at the hospital's manual counter with their original passport.",
+      "applicability": {
+        "who": "在广州及广东地区使用政府官方医疗小程序预约公立医院的外籍常住人士与短期访客",
+        "when": "非紧急门诊线上预约前核实证件适配性",
+        "conditions": [
+          "外国人永久居留身份证在“广州健康通”支持度最高，可直接在线绑定挂号",
+          "普通外国护照线上适配程度因单个医院院内系统而异，切勿假设全部医院均支持纯线上自助首诊建档"
+        ],
+        "limitations": [
+          "各地小程序界面与外籍证件核验接口持续升级，具体以预约当日小程序页面提示为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如持有“外国人永久居留身份证”，直接在微信搜索“广州健康通”小程序或访问 wap.wjw.gz.gov.cn，在证件类型中选择外国人永久居留身份证完成实名绑定并预约已接入公立医院。",
+        "如持普通外国护照且在“广州健康通”无法完成线上实名验证，立即改用目标医院自有官方渠道（如中山一院国际医疗部专线/官网、广东省中医院服务号）或携护照原件赴目标医院门诊人工窗口现场建档。",
+        "遇到广东地区特定公共卫生预约需求（如官方公布的涉外公共卫生登记通知），可按省卫健委指引通过“粤健通”微信平台查询适用证件要求。"
+      ],
+      "actionable_steps_en": [
+        "Holders of China's Foreign Permanent Resident ID Card can register directly in the 'Guangzhou Jiankangtong' WeChat mini-program (or wap.wjw.gz.gov.cn) to book appointments and pay fees online at participating public hospitals.",
+        "Ordinary foreign passport holders encountering online verification restrictions on the municipal mini-program should switch to the target hospital's own official WeChat account/IMS phone line or visit the hospital's manual registration window with their original passport.",
+        "For Guangdong provincial public-health registrations, check eligibility and passport requirements via official 'Yuejiantong' notices."
+      ],
+      "pitfalls_or_warnings": [
+        "不要反复使用错误证件类型（例如把护照号填在居民身份证栏位）尝试注册，否则即使出票也会在院内实名核验时被拒诊。"
+      ],
+      "structured_facts": {
+        "guangzhou_portal_name": "广州健康通（广州市卫健委官方统一平台）",
+        "guangzhou_portal_url": "https://wap.wjw.gz.gov.cn/",
+        "permanent_resident_id_online_supported": true,
+        "ordinary_passport_fallback": "目标医院官方微信公众号 / 国际部专线 / 门诊大厅人工窗口携护照原件首诊建档",
+        "compliance_boundary": "non_clinical_wayfinding_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/ylfw/content/post_9430684.html",
+          "publisher": "广州市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "官方通报“广州健康通”支持外国人永久居留身份证线上实名注册、预约挂号与缴费及接入公立医院情况。"
+        },
+        {
+          "url": "https://wap.wjw.gz.gov.cn/",
+          "publisher": "广州市卫生健康委员会（广州健康通）",
+          "tier": "S1",
+          "excerpt": "广州市官方医疗健康服务门户入口。"
+        },
+        {
+          "url": "https://www.gqb.gov.cn/news/2021/0415/51092.shtml",
+          "publisher": "国务院侨务办公室官网",
+          "tier": "S1",
+          "excerpt": "官方发布广东省“粤健通”微信平台面向外籍人士持永居证或护照开展公共卫生预约登记的指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.wayfinding.outpatient-step-by-step-flow-and-triage-desk",
+      "domain": "care_and_wellness",
+      "subtopic": "in_hospital_outpatient_workflow",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国公立三甲医院院内门诊标准行政动线与导医台/分诊台使用常识",
+      "title_en": "Step-by-Step Public Hospital Outpatient Workflow & Using Triage/Guidance Desks (Community Practical Guide)",
+      "summary_zh": "基于外籍旅客社区实践总结，中国大型公立三甲医院门诊遵循“先建档挂号 -> 至对应楼层分诊台报到扫码候诊 -> 诊室面诊 -> 先缴费后做检查/检验 -> 取报告后必要时回诊室复核 -> 缴费取药”的多段式流水线流程。初到医院如不清楚挂哪个科室或迷路，可第一时间前往一楼大厅“导医台/一站式服务中心”和各楼层“分诊台（护士站）”求助。",
+      "summary_en": "Based on practical foreign-visitor community guides, standard outpatient visits at major Chinese public hospitals follow a structured multi-step sequence: (1) Profile creation & registration -> (2) Check-in/barcode scan at the department floor triage desk -> (3) Waiting room screen call & consultation -> (4) Pre-payment for tests -> (5) Lab/imaging completion & report pickup -> (6) Follow-up review check-in -> (7) Pharmacy payment & pickup. First-time visitors should use the 1F Guidance Desk (导医台) and floor Triage Nurses' Stations (分诊台) for administrative routing.",
+      "applicability": {
+        "who": "初次自行前往中国公立三甲医院普通门诊的外籍自助访客",
+        "when": "非紧急门诊日间就医全流程（此为社区经验总结，具体细微步骤以各院院内指示牌为准）",
+        "conditions": [
+          "中国医院普遍采用“先缴费、后检查/取药”机制，每增加一项检验或检查都需要再次扫码或窗口缴费后再去对应科室排队",
+          "化验/影像结果出具后，通常需要在原科室分诊台重新“二次报到（复诊扫码）”才能再次进入叫号队列"
+        ],
+        "limitations": [
+          "本条目为 S3 社区实操经验归纳；各院国际医疗部常由护士一站式代办部分环节，动线较普通门诊简化"
+        ]
+      },
+      "actionable_steps_zh": [
+        "第一步（1楼导医台与挂号）：不确定行政科室对应关系时，先在1楼大厅导医台用翻译软件简要说明需求，按指引办理挂号并记清“楼栋、楼层、诊区编号”。",
+        "第二步（楼层分诊台报到）：抵达对应诊区后，切勿直接干等——先在候诊区自助报到机扫码或把挂号单交给“分诊台”护士激活排队，随后留意电子叫号屏（屏幕通常显示拼音姓氏或脱敏姓名与诊室号）。",
+        "第三步（缴费与检查）：面诊开出检查单后，先通过医院小程序、自助机或人工收费处缴清检查费，再按检查单上注明的楼层与窗口完成抽血、超声或影像检查，同时问清出报告时间与取报告地点（电子报告或自助打印机）。",
+        "第四步（回诊与取药）：拿到结果如需医生当场查看，回到原诊区“分诊台”办理“复诊报到”；全部结束后完成最终缴费，按发票/指引单上的药房窗口号排队取药并核对姓名。"
+      ],
+      "actionable_steps_en": [
+        "Step 1 (1F Guidance Desk & Registration): Ask the lobby Guidance Desk (导医台) using a translation app if unsure which department counter to register for, then note your exact building, floor, and clinic zone.",
+        "Step 2 (Floor Triage Check-In): Never sit down without checking in—scan your registration barcode at the floor check-in kiosk or hand it to the Triage Desk (分诊台) nurse to enter the queue, then watch the waiting-room call screen.",
+        "Step 3 (Pay Before Tests): After the physician orders lab or imaging tests, pay first (via hospital app, kiosk, or cashier), proceed to the floor/window printed on the order slip, and ask when and where reports will be ready.",
+        "Step 4 (Follow-Up Check-In & Pharmacy): Once results are ready, scan back in at the floor Triage Desk for a follow-up slot (复诊报到); after final payment, collect items at the assigned pharmacy window number."
+      ],
+      "pitfalls_or_warnings": [
+        "最大常见误区：挂完号直接坐着等叫号却忘记在楼层“分诊台”扫码报到，导致始终不被叫号。",
+        "部分检验项目需等待数小时甚至次日出结果，如果当天无法回诊，务必问清分诊台关于“次日或三日内持报告免费/优惠复诊报到（回诊号）”的院内行政规则。"
+      ],
+      "structured_facts": {
+        "evidence_limitation": "S3 旅客社区通用动线总结，具体各院自助报到与复诊规则以院内公示为准",
+        "standard_outpatient_stages": [
+          "建档与挂号（Registration）",
+          "楼层分诊台报到（Triage Check-in）",
+          "叫号面诊（Consultation）",
+          "检查/检验缴费与执行（Pay & Complete Tests）",
+          "取报告与二次报到复诊（Report Pickup & Re-queue）",
+          "最终缴费与窗口取药（Final Payment & Pharmacy Pickup）"
+        ],
+        "key_navigation_desks": [
+          "导医台 / 一站式服务中心（大厅一楼）",
+          "分诊台 / 护士站（各专科楼层候诊区）"
+        ],
+        "compliance_boundary": "non_clinical_wayfinding_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravelhelp/comments/1pw71lf/a_foreigners_guide_to_using_local_public/",
+          "publisher": "Reddit r/chinatravelhelp（公开社区帖子）",
+          "tier": "S3",
+          "excerpt": "外籍访客详述中国公立医院挂号、建档、排队叫号、分步缴费及翻译辅助的实操动线经验。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.wayfinding.anti-scalper-realname-booking-policy",
+      "domain": "care_and_wellness",
+      "subtopic": "anti_scalper_and_official_booking_integrity",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "国家卫健委实名制预约与严厉打击“号贩子”（黄牛）红线警示",
+      "title_en": "National Health Commission Real-Name Appointment Policy & Strict Warning Against Hospital Scalpers (Huangniu)",
+      "summary_zh": "国家卫生健康委员会在全国二级以上公立医院全面推行严格实名制分时段预约诊疗，并通过预约预付费、退号随机投放机制及公安卫健多部门联合整治，持续高压打击医院周边及网络“号贩子”（倒号黄牛）。外籍访客务必仅通过医院官网、官方APP/小程序、官方热线或政府统一挂号平台预约，严禁向院外搭讪者或网络非官方中介购买高价号源。",
+      "summary_en": "The National Health Commission enforces strict real-name, time-slotted appointment registration across secondary and tertiary public hospitals nationwide, using advance fee payment, randomized release of cancelled slots, and joint police-health enforcement to crack down on appointment scalpers ('huangniu'). Visitors must book exclusively through official hospital apps, websites, published hotlines, or municipal portals and never pay touts or unauthorized online brokers.",
+      "applicability": {
+        "who": "计划前往中国热门公立三甲医院就诊的全体境内外患者与访客",
+        "when": "全年预约挂号与赴院就诊全过程",
+        "conditions": [
+          "挂号人证件信息与实际就诊人必须一致，人证不符将被院方依法拒绝接诊"
+        ],
+        "limitations": [
+          "热门医院普通专家号往往提前数天放号且迅速约满，建议合理规划行程或查询官方特需/国际部及同城其他公立三甲官方号源"
+        ]
+      },
+      "actionable_steps_zh": [
+        "只使用经官方验证的四个入口挂号：①目标医院官网/官方APP/官方认证微信公众号；②城市官方医疗平台（如北京“京通”114、广州“广州健康通”）；③医院国际医疗部公开电话/邮箱；④院内正规挂号窗口。",
+        "遇到在医院门口、地铁出口或社交平台主动搭讪声称“有内部关系、当天加塞挂名医专家号、加价包过”的人员，直接礼貌拒绝并远离，切勿出示或拍照发送护照给陌生人。",
+        "如遭遇疑似倒号诈骗或强迫拉客，立即向医院门诊大厅保卫处/投诉窗口反映或拨打 110 报警求助。"
+      ],
+      "actionable_steps_en": [
+        "Book solely via four verified official channels: (1) the hospital's official website/app/verified WeChat account; (2) municipal health portals (e.g., Beijing Jingtong 114, Guangzhou Jiankangtong); (3) the hospital's published IMS phone/email; or (4) official onsite registration counters.",
+        "Firmly decline strangers outside hospital gates, subway exits, or online forums claiming 'insider access' to same-day specialist slots for a fee, and never send passport photos to unverified intermediaries.",
+        "Report suspected appointment scalping or fraud to hospital security/complaint desks or dial 110."
+      ],
+      "pitfalls_or_warnings": [
+        "将护照信息交给“黄牛”代抢号不仅面临被骗钱和院方查验拒诊风险，还极易导致护照敏感身份信息泄露被恶意冒用。",
+        "合法的商业陪诊机构（遵守 GB/T 47801-2026）严禁参与倒号或收取“号源溢价”。"
+      ],
+      "structured_facts": {
+        "policy_authority": "国家卫生健康委员会（NHC）",
+        "enforcement_mechanisms": [
+          "实名认证与人证一致性核验",
+          "分时段预约与预付费管理",
+          "退号随机投放机制防止外挂回抢",
+          "卫健与公安多部门联合打击涉医倒号违法行为"
+        ],
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "non_clinical_anti_fraud_policy_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/wjw/tia/202608/029b9a0b3f1948878987802df50c2803.shtml",
+          "publisher": "国家卫生健康委员会官网",
+          "tier": "S1",
+          "excerpt": "官方发布全面落实实名制预约挂号、优化退号与失约管理及联合公安部门持续严厉打击“号贩子”的政策答复。"
+        },
+        {
+          "url": "https://www.xinhuanet.com/20261101/aa94878ecbaa4c8892c08ed8355a4513/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "明确 GB/T 47801-2026 同步将严禁借陪诊名义倒卖号源、充当“黄牛”列为红线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.wayfinding.emergency-120-vs-12345-12320-hotlines",
+      "domain": "care_and_wellness",
+      "subtopic": "emergency_and_public_hotlines_triage",
+      "cities": [
+        "nationwide",
+        "beijing",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "在华医疗紧急呼叫 120 与非紧急多语种政务/卫生热线（12345 / 12320）分流导航",
+      "title_en": "China Medical Hotlines Triage: 120 Emergency Ambulance vs. Non-Emergency 12345 (Multilingual) & 12320",
+      "summary_zh": "在中国大陆，突发危及生命或严重意外医疗紧急情况必须立即拨打全国统一医疗急救电话 120（非预约制，救护车通常遵循就近原则送往具备急救能力的医院急诊科）；非紧急公共卫生政策、就医导航、消费纠纷或多语种生活求助请拨打 12345 政务服务便民热线（北京、上海等主要城市提供24小时英语等多语种人工服务）或地方 12320 卫生热线，切勿用 12345 替代 120 处理急救。",
+      "summary_en": "In mainland China, dial 120 immediately for acute, life-threatening medical emergencies or serious injuries (ambulances generally transport patients to the nearest capable emergency room, not a pre-selected international clinic). For non-emergency public health policy questions, administrative medical navigation, or complaints, dial 12345 (24/7 English and multilingual operator support available in major cities such as Beijing and Shanghai) or local 12320 health hotlines—never call 12345 in place of 120 during an emergency.",
+      "applicability": {
+        "who": "全体在华外籍旅客、港澳台居民及陪同人员",
+        "when": "全年 24 小时适用",
+        "conditions": [
+          "120 调度中心以中文接听为主，紧急时强烈建议请身边懂中文的路人、酒店前台或工作人员协助准确报出中文街道地址与门牌地标",
+          "跨市拨打或使用境外手机漫游拨打 12345 / 12320 时可能需加拨当地区号（如北京 010-12345、上海 021-12345）"
+        ],
+        "limitations": [
+          "部分城市的 12320 卫生热线已与 12345 政务热线整合联动；120 救护车出车与院前急救费用按各地政府物价标准计收，属自费/商业险理赔范畴"
+        ]
+      },
+      "actionable_steps_zh": [
+        "遇突发急性重病或严重外伤，第一时间直接拨打 120（报警 110、火警 119），并尽量请身边中文人士协助向调度员清晰报出：①精确中文地址、建筑入口与附近地标；②人员当前明显状态（如昏迷、出血、呼吸困难）；③可随时回拨的联系电话及接车人位置。",
+        "携带护照原件、常用紧急联系人卡片与商业保险卡随车前往医院急诊科，并尽快通知保险公司24小时全球救援热线备案。",
+        "如属非紧急的医院查询、挂号政策咨询、多语种政务求助或陪诊/康养消费投诉，请拨打当地 12345（接通后可按语音提示或用英语要求转接外语坐席）或 12320。"
+      ],
+      "actionable_steps_en": [
+        "For acute medical emergencies, dial 120 immediately (110 police, 119 fire). If possible, hand the phone to a nearby Chinese speaker or hotel staff to give: (1) exact Chinese street address, building gate, and landmark; (2) primary emergency situation; and (3) a working callback number and someone waiting outside to guide paramedics.",
+        "Bring your original passport, emergency contact card, and insurance card to the hospital ER, and notify your travel insurer's 24/7 assistance hotline as soon as practicable.",
+        "For non-emergency hospital navigation, policy inquiries, or service complaints, dial local 12345 (request English/multilingual service; add area code like 010/021 if using a non-local or roaming SIM) or 12320."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在突发危重症时等待公立医院国际医疗部次日预约或自行延误送医；120 救护车及所有大型公立医院急诊科均为24小时接诊。",
+        "120 救护车通常按“就近、就急、满足专业需要”原则送往附近医院急诊科，不会自动绕远送往指定国际部或私立诊所。"
+      ],
+      "structured_facts": {
+        "emergency_medical_number": "120",
+        "police_number": "110",
+        "fire_number": "119",
+        "non_emergency_gov_hotline": "12345（北京/上海等主要城市常态化提供24小时英语等多语种服务）",
+        "public_health_hotline": "12320（部分地区与12345整合联动）",
+        "ambulance_routing_principle": "就近送往具备急救能力的医院急诊科，非指定国际诊所",
+        "compliance_boundary": "non_clinical_emergency_routing_only"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/quickguideservices/medicalguide/index.html",
+          "publisher": "北京市人民政府英文网",
+          "tier": "S1",
+          "excerpt": "官方英文指南明确 120 医疗急救电话（北京可拨 +8610-120）及急诊与国际门诊分流常识。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en/20231223/7b8359d283634bd99b4e7a2c5a89314c.html",
+          "publisher": "上海市人民政府英文网",
+          "tier": "S1",
+          "excerpt": "官方介绍上海 12345 热线面向外籍居民提供24小时英语、日语、法语、德语、韩语、俄语等多语种非紧急服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.wayfinding.bilingual-prep-kit-for-public-hospitals",
+      "domain": "care_and_wellness",
+      "subtopic": "bilingual_administrative_prep_checklist",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍旅客前往中国公立医院前的非诊疗行政与语言沟通准备清单（社区实操经验）",
+      "title_en": "Pre-Visit Non-Clinical Administrative & Language Prep Kit for Foreign Visitors at Chinese Public Hospitals",
+      "summary_zh": "综合海外在华旅客社区（Reddit r/chinatravelhelp、Wikivoyage 等）实操建议，赴公立医院前提前备齐“实体证件+支付工具+离线中英行政卡片+翻译应用”可显著减少挂号、建档与缴费环节的沟通摩擦。所有行前记录均仅用于客观传达个人行政与既往事实信息，不涉及自我诊断或自行用药建议。",
+      "summary_en": "Synthesizing practical advice from foreign-traveler communities (Reddit r/chinatravelhelp, Wikivoyage), preparing a simple pre-visit kit—original passport, dual payment backups, a bilingual administrative note card, and an installed translation app—greatly reduces friction at registration, triage, and cashier windows. Written notes are strictly for clear factual communication and do not substitute for professional clinical assessment.",
+      "applicability": {
+        "who": "中文能力有限、计划自行前往中国公立医院挂号或体检的外籍访客",
+        "when": "出发前往医院前 30 分钟打包检查（S3 社区实践经验）",
+        "conditions": [
+          "确保手机具备中国境内可用的移动数据流量或医院 Wi-Fi 接入能力，以运行翻译软件、医院微信小程序与扫码支付"
+        ],
+        "limitations": [
+          "机器翻译在专业医学术语上可能存在偏差；遇复杂临床沟通或签署医疗同意书时，仍应优先选择公立医院国际医疗部或专业双语翻译协助"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对必备证件与单据：有效护照原件、国际商业/旅行保险卡及24小时保司客服电话、手机内保存的预约确认截图、以及既往英文检查报告/植入物说明卡（如有）。",
+        "提前在手机备忘录准备一张简洁的“中英双语行政沟通卡”：写明本人中文酒店/住址、在华紧急联系人姓名与手机号、以及核心行政请求短语（例如：“我是外籍护照首次就诊，请问人工建档窗口在哪里？”、“请帮我打印医疗收费电子票据和费用明细清单”）。",
+        "确保手机电量充足并随身携带充电宝，预先下载支持离线中英互译与语音对话的翻译软件，并确认支付宝/微信已绑卡可用且备有适量人民币现金。",
+        "如已使用既往个人规律处方，携带原装药盒/英文医嘱单原件供医院执业医师当面核查，切勿凭口头回忆猜测英文或中文药名。"
+      ],
+      "actionable_steps_en": [
+        "Pack essential documents: original valid passport, international travel/health insurance card with 24/7 assistance number, booking confirmation screenshot, and copies of prior reports or medical implant cards (if any).",
+        "Prepare a short bilingual phone note containing your Chinese hotel address, local emergency contact, and key administrative phrases (e.g., 'First visit with a foreign passport—where is the manual registration counter?' and 'Please help me obtain the official medical e-invoice and itemized bill').",
+        "Bring a charged phone and power bank, install a reliable Chinese-English translation app with voice/camera modes, and carry RMB cash alongside verified Alipay/WeChat Pay.",
+        "If you take regular prescribed medications from home, bring the original packaging or physician summary for the hospital doctor to review directly rather than guessing translations."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿依赖通用翻译App翻译专业知情同意书后草率签字；任何临床细节疑问应请院方国际部或专业双语人员协助核实。",
+        "本准备清单仅为行政与语言便利化社区经验，不构成任何临床医疗指导。"
+      ],
+      "structured_facts": {
+        "evidence_limitation": "S3 境外旅客社区实操经验归纳，非医院官方强制要求",
+        "essential_admin_pack": [
+          "有效护照原件",
+          "商业/旅行保险卡与24小时救援电话",
+          "中英双语酒店地址与紧急联系人备忘",
+          "已实名绑卡的支付宝/微信 + 适量人民币现金",
+          "中英语音/拍照翻译软件及充电宝"
+        ],
+        "compliance_boundary": "non_clinical_community_logistics_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravelhelp/comments/1pw71lf/a_foreigners_guide_to_using_local_public/",
+          "publisher": "Reddit r/chinatravelhelp（公开社区帖子）",
+          "tier": "S3",
+          "excerpt": "外籍访客建议赴公立医院前携带护照原件、提前备好翻译软件与中英书面基础沟通信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

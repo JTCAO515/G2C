@@ -1,0 +1,1322 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "kb15-regional-cuisine-allergen-matrix",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "food_allergens.cuisine.gb7718-labeling-and-allergy-card",
+      "domain": "food_and_allergens",
+      "subtopic": "allergen_law_and_protocol",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "中国食品致敏物质标示国标（GB 7718-2025）与餐厅无强制标注现实",
+      "title_en": "China Food Allergen Labeling Standard (GB 7718-2025) vs. Unlabeled Restaurant Menus",
+      "summary_zh": "国家卫健委与市场监管总局发布的 GB 7718-2025 将预包装食品“八大类致敏物质”（含麸质谷物、甲壳类、鱼类、蛋类、花生、大豆、乳及乳制品、坚果）由推荐标示升级为强制标示，将于 2027-03-16 正式实施；但普通餐馆现场堂食菜单并无强制致敏原标注制度，无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "China's GB 7718-2025 (effective 2027-03-16) upgrades labeling of eight major allergen groups (gluten cereals, crustaceans, fish, eggs, peanuts, soy, dairy, tree nuts) from voluntary to mandatory for prepackaged foods, while sesame remains voluntary. However, dine-in restaurant menus carry no nationwide mandatory allergen disclosures, and cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "所有赴华外籍过敏体质旅客（尤其花生、坚果、芝麻、甲壳类、小麦/麸质、乳蛋白严重过敏者）",
+        "when": "2026-12-29 至 2027-03-16 过渡期及此后全年赴华行程",
+        "conditions": [
+          "GB 7718-2025 仅适用于预包装食品，不涵盖餐馆现制现售菜品",
+          "芝麻、芹菜、芥末等不在中国八大强制致敏物质清单内，属自愿标示项"
+        ],
+        "limitations": [
+          "2027-03-16 过渡期届满前，市面上仍有按旧版 GB 7718-2011 生产的未强制标注致敏原包装食品在售",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购买商超/便利店预包装食品时，逐字核对“配料表”中加粗/下划线项或邻近“致敏物质提示”，特别留意芝麻等非强制项。",
+        "堂食入座前先出示纸质+手机截屏双备份简体中文过敏卡，明确写明“严重过敏会危及生命”、具体禁用原料、禁用油脂与酱料，并加上“若后厨无法确认或共用锅具/油锅，请直接告知我换菜或取消”。",
+        "切勿仅凭服务员口头回复“没事/不放”，应请求与厨师长或店长核对所有基础油、高汤及复合调味料配料表。",
+        "严重过敏旅客行前务必由本国医生评估并随身携带医生预备的个人应急方案与应急用品，勿托运，同时提前记下目的地涉外医院与 120 急救呼叫方式。"
+      ],
+      "actionable_steps_en": [
+        "For prepackaged snacks, scan the Chinese ingredient list (配料表) for bold/underlined allergens or adjacent allergen alerts (致敏物质提示), and manually check voluntary allergens like sesame (芝麻).",
+        "Before ordering at any restaurant, present both a printed and phone-saved Simplified Chinese allergy card explicitly stating the allergy is life-threatening (会危及生命), listing exact triggers, oils, and sauces, and adding an opt-out clause inviting staff to tell you honestly if cross-contamination cannot be prevented.",
+        "Do not rely on casual verbal reassurance; ask a manager or chef to check cooking oils, stocks, and composite sauce labels.",
+        "Severe-allergy travelers should consult their own physician pre-trip to carry their personal doctor-prepared emergency kit in cabin/daypack baggage and save local international clinic addresses plus China's 120 emergency number."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "中餐馆普遍共用猛火炒锅、公用油缸、复合酱料罐与案板，且“礼貌答应/怕丢面子”文化可能导致口头确认失效。",
+        "GB 7718-2025 附录 D 允许部分高度精炼原料豁免标注，但中餐烹饪常用压榨风味花生油往往保留致敏蛋白。"
+      ],
+      "structured_facts": {
+        "standard_code": "GB 7718-2025",
+        "effective_date": "2027-03-16",
+        "mandatory_8_allergens_zh": [
+          "含麸质的谷物及其制品",
+          "甲壳纲类动物及其制品",
+          "鱼类及其制品",
+          "蛋类及其制品",
+          "花生及其制品",
+          "大豆及其制品",
+          "乳及其制品（含乳糖）",
+          "坚果及其果仁制品"
+        ],
+        "voluntary_notable_allergens_zh": [
+          "芝麻及其制品",
+          "交叉污染预防性提示"
+        ],
+        "restaurant_mandatory_menu_labeling": false,
+        "allergy_card_template_zh": "我有严重食物过敏，会危及生命。请不要在我的食物中加入：[具体过敏原，如花生、花生油、芝麻、香油、大豆、酱油、虾蟹、蚝油、小麦、坚果、牛奶]。请用彻底清洗的干净锅具和器具单独制作。如果后厨不确定配料或无法避免交叉污染，请直接告诉我，我会换菜或取消，非常感谢！",
+        "emergency_number_china": "120",
+        "verified_restaurant_guarantee": null
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/sps/c100087/202509/bc824a504ec34c27883da73f14c20d44.shtml",
+          "publisher": "中华人民共和国国家卫生健康委员会",
+          "tier": "S1",
+          "excerpt": "GB 7718-2025 规范预包装食品八大类致敏物质强制标示及交叉污染自愿预防性提示要求。"
+        },
+        {
+          "url": "https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd",
+          "publisher": "新华社",
+          "tier": "S2",
+          "excerpt": "新版预包装食品标签通则将八大类致敏物质列为强制标示内容，明确 2027 年 3 月 16 日起正式实施。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "gb7718_2025_enforcement_notices_post_2027_03"
+      ]
+    },
+    {
+      "id": "food_allergens.cuisine.celiac-wheat-soy-sauce-gluten",
+      "domain": "food_and_allergens",
+      "subtopic": "gluten_and_wheat_allergen",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "乳糜泻与小麦/麸质过敏在华最大隐形陷阱：酱油、豆瓣酱、陈醋、料酒与鸡精",
+      "title_en": "Hidden Gluten & Wheat Traps in China: Soy Sauce, Doubanjiang, Black Vinegar, Cooking Wine & Bouillon",
+      "summary_zh": "海外社区普遍反馈中国内地对“无麸质（Gluten-Free）”概念极度陌生，几乎所有中式常规酱油、豆瓣酱、甜面酱、镇江香醋、绍兴料酒、蚝油及市售鸡精均含小麦或麦芽发酵成分。无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Traveler reports consistently highlight that 'gluten-free' is rarely understood in mainland China, and core condiments—standard soy sauce, Sichuan doubanjiang, sweet bean paste, black vinegar, Shaoxing cooking wine, oyster sauce, and many chicken bouillons—routinely contain wheat or barley malt. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "乳糜泻（Celiac disease）及严重小麦/麸质过敏的外籍旅客",
+        "when": "全年全境餐馆与小吃就餐场景",
+        "conditions": [
+          "社区经验汇总自海外赴华旅客实测帖，个体耐受度与具体餐厅配料存在差异"
+        ],
+        "limitations": [
+          "非官方餐厅清单；即便点白米饭或清炒蔬菜，锅具残留酱油与勾芡淀粉仍可能导致麸质交叉接触",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "托运行李中可自备密封小瓶无麸质酱油（GF Tamari），在确认仅用清水/纯油烹饪白灼菜或白切肉时自行蘸食。",
+        "中文过敏卡中不要仅写“无麸质”，须逐项列出“小麦、面粉、大麦、黑麦、酱油、生抽、老抽、蚝油、豆瓣酱、甜面酱、香醋/陈醋、料酒、鸡精、面筋/烤麸”。",
+        "优先选择纯蒸白米饭、100%纯大米制品（核对不含小麦淀粉的米粉）及不加任何酱料的清蒸/水煮菜，或选择带厨房的公寓自炊。",
+        "若体验火锅，优先选择支持单人独立清汤锅的连锁店，并完全避开含酱油/豆瓣酱/沙茶酱的自助调料，只取纯盐、新鲜蒜泥与纯油（仍须核对锅底配料）。"
+      ],
+      "actionable_steps_en": [
+        "Consider packing a sealed travel bottle of certified gluten-free tamari in checked luggage to season plain steamed rice, boiled meats, or plain-oil stir-fries.",
+        "Spell out concrete ingredients on your Chinese allergy card rather than only writing 'gluten-free': wheat/flour (小麦/面粉), barley (大麦), soy sauce (酱油/生抽/老抽), oyster sauce (蚝油), doubanjiang (豆瓣酱), sweet bean paste (甜面酱), black vinegar (陈醋/香醋), cooking wine (料酒), bouillon (鸡精), and wheat gluten (面筋/烤麸).",
+        "Favor plain steamed white rice, verified 100% rice noodles (confirm no wheat starch added), un-sauced steamed/boiled dishes, or serviced apartments with kitchenettes.",
+        "If dining at customizable hotpot chains, request an individual plain water/clear broth pot (verify broth packet ingredients) and skip compound sauces entirely."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "标称“米粉”或“粉丝”的街头摊点常与小麦面条在同一口大煮面锅中交替下锅，存在极高面汤麸质交叉污染。",
+        "传统镇江香醋、山西老陈醋及绍兴黄酒/料酒发酵曲种常含小麦或大麦，不可默认无麸质。"
+      ],
+      "structured_facts": {
+        "primary_allergens": [
+          "wheat",
+          "gluten",
+          "barley"
+        ],
+        "high_risk_condiments_zh": [
+          "生抽/老抽/酱油",
+          "郫县豆瓣酱",
+          "甜面酱",
+          "蚝油",
+          "陈醋/香醋",
+          "料酒/黄酒",
+          "含水解小麦蛋白的鸡精"
+        ],
+        "cross_contact_hotspots": [
+          "共用煮面锅（米粉与小麦面同煮）",
+          "共用炒锅残留酱油",
+          "共用炸锅（面糊裹炸）"
+        ],
+        "verified_gf_dedicated_chain_nationwide": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/glutenfree/comments/1lp4npm/have_any_of_you_ever_traveled_to_china/",
+          "publisher": "Reddit r/glutenfree",
+          "tier": "S3",
+          "excerpt": "Travelers report mainland China has minimal celiac awareness and wheat hides in soy sauce, doubanjiang, vinegars, and cooking wine."
+        },
+        {
+          "url": "https://www.celiactravel.com/stories/getting-gluten-free-food-in-china/",
+          "publisher": "CeliacTravel",
+          "tier": "S3",
+          "excerpt": "Practical travel experience highlighting printed Chinese celiac cards, hidden wheat in soy sauce and bouillon, and bringing personal GF soy sauce."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.cuisine.sichuan",
+      "domain": "food_and_allergens",
+      "subtopic": "regional_cuisine_matrix",
+      "cities": [
+        "chengdu",
+        "chongqing",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "川菜过敏原风险图谱：菜籽/花生油、豆瓣酱麦麸大豆、担担面麻酱花生与红油掩蔽",
+      "title_en": "Sichuan Cuisine Allergen Matrix: Peanut/Rapeseed Oil, Doubanjiang (Wheat/Soy), Sesame Paste & Crushed Peanuts",
+      "summary_zh": "川菜以重油、重辣和复合调味著称：核心底味郫县豆瓣酱含蚕豆、小麦与大豆，大量凉菜（口水鸡、夫妻肺片、担担面）含芝麻油/芝麻酱及花生碎，且浓烈麻辣极易掩盖底油（菜籽油或花生油）与牛油/猪油气味。无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Sichuan cuisine relies on complex multi-layered seasonings: Pixian doubanjiang contains broad beans, wheat flour, and soy; cold dishes and Dan Dan noodles frequently combine sesame paste, sesame oil, and crushed peanuts; and intense chili-peppercorn flavors mask peanut oil or animal fats. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "计划品尝川菜或到访成都/重庆的外籍过敏体质及饮食忌口旅客",
+        "when": "全年堂食川菜馆、苍蝇馆子与小吃店",
+        "conditions": [
+          "涵盖传统家常川菜、江湖菜及小吃，各地川菜馆用油（菜籽油 vs 花生油/调和油）因店而异"
+        ],
+        "limitations": [
+          "社区与美食资料总结，具体菜品是否用花生油或牛油需逐店核对后厨",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对花生、芝麻、坚果或大豆/小麦过敏者，切勿盲点口水鸡、棒棒鸡、夫妻肺片、担担面、宫保鸡丁、红油抄手及甜水面。",
+        "点单前向后厨出示中文过敏卡并专门询问：炒菜底油是否为纯菜籽油/大豆油（排除花生油及花生调和油）、红油辣椒是否浸泡了白芝麻或花生。",
+        "对蚕豆病（G6PD 缺乏症）敏感旅客需高度警惕川菜高频使用的郫县豆瓣酱（以蚕豆发酵为主原料）。",
+        "重度花生/芝麻/大豆过敏者建议避开高并发快炒的小型川菜馆，改选可逐一核对原料的高端酒店中餐厅。"
+      ],
+      "actionable_steps_en": [
+        "Avoid blind-ordering Mouthwatering Chicken (口水鸡), Fuqi Feipian (夫妻肺片), Dan Dan Noodles (担担面), Kung Pao Chicken (宫保鸡丁), or chili-oil wontons if allergic to peanuts, sesame, soy, or wheat.",
+        "Show your Chinese allergy card and specifically confirm whether wok oil is pure rapeseed/soy oil (no peanut oil blend) and whether house chili oil (红油) is infused with sesame seeds or crushed peanuts.",
+        "Travelers with G6PD deficiency (favism) should note Pixian doubanjiang is fermented from broad/fava beans (蚕豆).",
+        "If severely allergic to peanuts, sesame, or soy, skip busy street-level Sichuan kitchens in favor of hotel kitchens with controlled ingredient sourcing."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "四川各家餐馆自熬“复合红油”通常为秘方，常加入白芝麻、香料、菜籽油甚至花生油，服务员未必知晓全部配料。",
+        "麻婆豆腐、鱼香茄子等看似素菜的经典川菜常含豆瓣酱、猪肉末及鸡精。"
+      ],
+      "structured_facts": {
+        "cuisine_zh": "川菜",
+        "cuisine_en": "Sichuan Cuisine",
+        "allergen_risk_levels": {
+          "peanut_and_peanut_oil": "high",
+          "sesame_oil_and_paste": "high",
+          "soy_and_wheat_gluten": "very_high",
+          "shellfish_oyster_sauce": "low_to_moderate",
+          "lard_or_beef_tallow": "moderate_to_high",
+          "broad_bean_fava": "very_high"
+        },
+        "signature_high_risk_dishes_zh": [
+          "口水鸡（花生碎/芝麻/红油）",
+          "担担面（芝麻酱/花生碎/酱油/肉末）",
+          "宫保鸡丁（花生/酱油）",
+          "麻婆豆腐（郫县豆瓣酱/大豆/小麦/常含肉末）",
+          "夫妻肺片（红油/芝麻/花生碎）"
+        ],
+        "common_cooking_oils_zh": [
+          "菜籽油",
+          "花生油或调和油",
+          "熟猪油/牛油（部分传统菜与火锅）"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://truechinatravel.com/food-drink/food-tours-experiences/food-allergies-china/",
+          "publisher": "True China Travel",
+          "tier": "S3",
+          "excerpt": "Sichuan dishes heavily rely on peanut/rapeseed oil, chili oils, sesame paste in Dan Dan noodles, and peanut garnishes masked by intense spice."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.cuisine.cantonese",
+      "domain": "food_and_allergens",
+      "subtopic": "regional_cuisine_matrix",
+      "cities": [
+        "guangzhou",
+        "shenzhen",
+        "hongkong",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "粤菜过敏原风险图谱：传统花生油镬气、蚝油青菜、虾米瑶柱与广式点心猪油",
+      "title_en": "Cantonese Cuisine Allergen Matrix: Peanut Oil Wok Hei, Ubiquitous Oyster Sauce, Dried Shellfish & Dim Sum Lard",
+      "summary_zh": "粤菜虽口味清鲜，却暗藏四大高危风险：传统老店猛火炒菜推崇纯压榨花生油以提“镬气”；白灼青菜默认淋蚝油（贝类/软体动物）；老火汤/XO酱/萝卜糕/肠粉常含虾米、瑶柱、大地鱼粉；叉烧酥/蛋挞等传统点心常使用猪油起酥且虾肉与猪肉常混剁。无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Despite its clean flavor profile, Cantonese cuisine carries four major hidden hazards: traditional kitchens prize aromatic peanut oil for wok hei; plain blanched greens are routinely glazed in oyster sauce (molluscs); broths, turnip cake, and XO sauce hide dried shrimp, scallops, and dried fish powder; and dim sum pastries often use pork lard while minced shrimp is frequently mixed into pork dumplings. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "在广州、深圳、佛山及全国粤菜酒楼/茶楼就餐的花生、海鲜贝类、小麦或猪油避忌旅客",
+        "when": "全年广式早茶、海鲜酒楼与大排档",
+        "conditions": [
+          "高档粤菜海鲜楼较易沟通“清蒸不淋酱油”，但普通茶楼点心多为预制馅料无法剔除虾米或猪油"
+        ],
+        "limitations": [
+          "各酒楼用油与点心配方不同，需现场逐一核实",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对花生过敏者：入座即用中文过敏卡确认炒锅与淋热油是否使用花生油，切勿仅凭菜品清淡误判无花生。",
+        "对贝类/虾蟹/鱼类过敏者：点任何青菜务必注明“白灼不要蚝油、不要豉油皇、不要虾米/瑶柱/大地鱼粉”，点早茶时严防烧卖、凤眼饺、鲜竹卷、萝卜糕、咸水角中的隐形虾肉与虾米。",
+        "对大豆/小麦过敏者：清蒸鱼需明确写明“只要姜葱清蒸，不加蒸鱼豉油（酱油）与热花生油”。",
+        "早茶云吞面汤底传统以大地鱼（比目鱼干）和虾壳熬制，鱼类及甲壳类过敏者请整道避开。"
+      ],
+      "actionable_steps_en": [
+        "Peanut-allergic diners must explicitly ask if peanut oil is used for wok-frying or sizzling finishing oil (especially on steamed fish and greens).",
+        "Shellfish/mollusc/fish-allergic diners must order greens explicitly with 'no oyster sauce (不要蚝油), no dried shrimp/scallops (不要虾米/瑶柱), no dried fish powder (不要大地鱼粉)', and watch out for hidden shrimp inside pork siu mai, turnip cake, and rice rolls.",
+        "For soy/wheat allergies, request steamed fish with ginger and scallions only—no seasoned soy sauce (蒸鱼豉油).",
+        "Avoid Cantonese wonton noodle soup if allergic to fish or shellfish, as authentic broth is simmered from dried flounder (大地鱼) and shrimp shells."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "广式“蚝油生菜”“白灼菜心”几乎默认淋蚝油与蒸鱼豉油，且部分茶楼热花生油直接泼在姜葱上增香。",
+        "粤式白粥、干炒牛河与煲仔饭在部分传统大排档仍会加入花生油、猪油或虾米提香。"
+      ],
+      "structured_facts": {
+        "cuisine_zh": "粤菜",
+        "cuisine_en": "Cantonese Cuisine",
+        "allergen_risk_levels": {
+          "peanut_and_peanut_oil": "very_high",
+          "sesame_oil_and_paste": "low_to_moderate",
+          "soy_and_wheat_gluten": "high",
+          "shellfish_oyster_sauce": "very_high",
+          "lard_or_beef_tallow": "moderate_to_high",
+          "fish_derivatives": "high"
+        },
+        "signature_high_risk_dishes_zh": [
+          "白灼菜心/蚝油生菜（蚝油/花生油）",
+          "云吞面（虾仁/大地鱼汤底/小麦碱水面）",
+          "萝卜糕/芋头糕（虾米/腊肠/猪油）",
+          "叉烧酥/蛋挞（猪油/蛋奶/小麦）",
+          "清蒸鱼（蒸鱼豉油含小麦大豆/热花生油泼香）"
+        ],
+        "common_cooking_oils_zh": [
+          "压榨花生油",
+          "熟猪油（点心与传统小炒）",
+          "芝麻油（少量提香）"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/traveltochinamainland/comments/1ud1clp/traveling_china_with_severe_food_allergies_nuts/",
+          "publisher": "Reddit r/traveltochinamainland",
+          "tier": "S3",
+          "excerpt": "Travelers note Cantonese cuisine uses peanut oil widely and requires specifying plain steamed dishes with no soy sauce or peanut oil."
+        },
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Overview of Cantonese cuisine ingredients, steaming traditions, dim sum pastries, and seafood-based flavor profiles."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.cuisine.beijing",
+      "domain": "food_and_allergens",
+      "subtopic": "regional_cuisine_matrix",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "京菜过敏原风险图谱：高频芝麻酱、甜面酱麦麸大豆、烤鸭蘸酱与传统点心猪油",
+      "title_en": "Beijing Cuisine Allergen Matrix: Heavy Sesame Paste, Sweet Bean Paste (Wheat/Soy), Peking Duck Sauce & Pastry Lard",
+      "summary_zh": "京菜与老北京小吃是芝麻酱的重灾区（铜锅涮肉麻酱蘸料、麻酱烧饼、麻酱凉面、爆肚蘸料均以芝麻酱及常混花生酱调配）；烤鸭荷叶饼与甜面酱、炸酱面黄酱均含小麦与大豆；宫廷及胡同传统酥皮点心（驴打滚黄豆面、艾窝窝坚果仁、椒盐酥猪油）隐藏坚果、芝麻、大豆与猪油风险。无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Beijing cuisine and traditional hutong snacks heavily feature sesame paste (often blended with peanut butter in copper-pot mutton dipping bowls, sesame flatbreads, cold noodles, and quick-fried tripe); Peking duck pancakes, sweet bean sauce (甜面酱), and zhajiangmian paste contain wheat and soy; and traditional pastries hide soy flour, nuts, sesame, and lard. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "赴北京体验烤鸭、涮肉、炸酱面及老北京小吃的外籍过敏体质旅客",
+        "when": "全年北京堂食与小吃街",
+        "conditions": [
+          "传统老字号麻酱蘸料常按比例拼配芝麻酱与花生酱，不可默认为纯芝麻酱"
+        ],
+        "limitations": [
+          "不同老字号烤鸭刷皮糖水（麦芽糖）与点心用油存在差异，需现场核验",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "芝麻或花生过敏者：吃老北京铜锅涮肉务必避开所有现调“麻酱小料”（俗称“二八酱”，常含80%芝麻酱+20%花生酱），同时避开麻酱烧饼、门钉肉饼配料、麻酱凉面及老北京爆肚。",
+        "小麦/大豆过敏者：北京烤鸭的甜面酱与荷叶春饼均含小麦，且鸭皮脆皮水常含麦芽糖与醋，食用前须现场核实脆皮水配料并放弃甜面酱与春饼。",
+        "坚果/大豆过敏者购买京式糕点（如稻香村散装点心、护国寺小吃）前须核对散装标签：驴打滚外裹熟黄豆面，枣泥酥/五仁/艾窝窝常含核桃、瓜子、芝麻、花生与猪油。"
+      ],
+      "actionable_steps_en": [
+        "If allergic to sesame or peanuts, skip Beijing copper-pot hotpot sesame dipping bowls (traditional 'er-ba jiang' blends roughly 80% sesame paste with 20% peanut paste), sesame flatbreads (麻酱烧饼), cold sesame noodles, and tripe (爆肚).",
+        "If allergic to wheat or soy, note Peking duck pancakes and sweet bean sauce (甜面酱) contain wheat and soy, and duck glaze often uses maltose/vinegar—verify glaze ingredients and skip pancakes/sauce.",
+        "When buying Beijing traditional snacks or bakery items, check labels carefully: Lvdagun (驴打滚) is coated in roasted soy flour, and pastries frequently contain walnuts, sesame, peanuts, and pork lard."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "老北京“二八酱”外观仅称“麻酱”，实则常掺入花生酱增香，对花生严重过敏者极具隐蔽致死风险。",
+        "卤煮火烧、炒肝等传统小吃使用大量猪内脏、大蒜、酱油与淀粉勾芡，不适合清真、素食及麦麸/大豆过敏旅客。"
+      ],
+      "structured_facts": {
+        "cuisine_zh": "京菜",
+        "cuisine_en": "Beijing Cuisine",
+        "allergen_risk_levels": {
+          "peanut_and_peanut_oil": "high",
+          "sesame_oil_and_paste": "very_high",
+          "soy_and_wheat_gluten": "very_high",
+          "shellfish_oyster_sauce": "low_to_moderate",
+          "lard_or_beef_tallow": "high",
+          "tree_nuts": "moderate_to_high"
+        },
+        "signature_high_risk_dishes_zh": [
+          "铜锅涮肉麻酱小料（芝麻酱+花生酱二八酱/腐乳/韭菜花）",
+          "北京烤鸭配甜面酱与春饼（小麦/大豆）",
+          "老北京炸酱面（小麦面/干黄酱与甜面酱）",
+          "麻酱烧饼/驴打滚/艾窝窝（芝麻/黄豆面/核桃仁/猪油）"
+        ],
+        "common_cooking_oils_zh": [
+          "大豆油/玉米油",
+          "花生油",
+          "香油/芝麻油",
+          "熟猪油（酥皮糕点）"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Highlights heavy use of sesame paste, peanut blends, soy/wheat sauces, and allergy card practices across northern Chinese dining."
+        },
+        {
+          "url": "https://www.halal-navi.com/blog/en/halal-food-beijing-niujie-muslim-travel-guide-2026/",
+          "publisher": "Halal Navi",
+          "tier": "S3",
+          "excerpt": "Notes Beijing copper-pot lamb hotpot is characteristically paired with rich sesame paste dipping sauces and traditional sticky-rice nut pastries."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.cuisine.shanghainese-benbang",
+      "domain": "food_and_allergens",
+      "subtopic": "regional_cuisine_matrix",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "本帮菜过敏原风险图谱：浓油赤酱麦麸大豆、传统猪油拌菜与点心、河虾蟹粉及香油",
+      "title_en": "Shanghainese (Benbang) Cuisine Allergen Matrix: Heavy Soy/Wheat Glazes, Pork Lard, River Shrimp/Crab Roe & Sesame Oil",
+      "summary_zh": "上海本帮菜以“浓油赤酱”闻名，红烧类（红烧肉、油焖笋、草头圈子）大量使用老抽、生抽（小麦/大豆）与绍兴黄酒；菜饭、阳春面、小馄饨汤底、八宝饭及苏式鲜肉月饼常含猪油；清炒河虾仁、蟹粉小笼/蟹粉豆腐与葱油开洋面含甲壳类（虾/蟹）及开洋（干虾仁）。无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Shanghainese Benbang cooking ('rich oil, red sauce') relies heavily on dark and light soy sauces (wheat/soy) plus Shaoxing wine; traditional vegetable rice, wonton broth, Eight-Treasure Rice, and flaky mooncakes routinely use pork lard; and classic dishes like stir-fried river shrimp, crab-roe xiaolongbao, and dried-shrimp scallion noodles carry severe crustacean risks. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "在上海体验本帮菜馆、老字号点心铺及面馆的外籍过敏/忌口旅客",
+        "when": "全年上海堂食（尤其中秋至冬季大闸蟹/蟹粉季）",
+        "conditions": [
+          "上海国际化程度高，部分高端酒店或西式餐厅沟通过敏较顺畅，但传统老字号本帮馆后厨酱汁多为预先批量熬制"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "甲壳类过敏者：警惕“开洋”（干虾仁）隐藏在葱油开洋拌面、开洋冬瓜汤、腌笃鲜或部分青菜中，以及秋季菜单中大量使用蟹粉、虾籽与共用蒸笼的蟹粉小笼包。",
+        "小麦/大豆过敏者：本帮熏鱼、红烧肉、四喜烤麸（纯小麦面筋制品）、响油鳝糊、糖醋小排均重度使用酱油、小麦面筋或镇江香醋，请整类避开。",
+        "猪油与坚果/芝麻避忌者：本帮菜饭、传统阳春面、八宝饭及鲜肉月饼常含猪油，黑芝麻汤圆与部分拌面含芝麻及芝麻油，点单前须核对。"
+      ],
+      "actionable_steps_en": [
+        "Crustacean-allergic travelers must watch for 'kaiyang' (开洋, dried shrimp) in scallion noodles and vegetable soups, plus crab roe (蟹粉) in autumn xiaolongbao and tofu dishes—steamer baskets are frequently shared.",
+        "Wheat/soy-allergic travelers should avoid soy-braised Benbang classics, Sixi Kaofu (四喜烤麸, wheat gluten), sweet-and-sour ribs, and black-vinegar dishes.",
+        "Confirm lard (猪油) absence in vegetable rice (菜饭), wonton soup, Eight-Treasure Rice (八宝饭), and flaky pastries, and watch for sesame in tangyuan and cold noodles."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "小笼包、生煎包与锅贴店通常在同一煎锅或蒸笼内交替制作鲜肉馅与蟹粉/虾仁馅，甲壳类严重过敏者存在高交叉接触风险。",
+        "“四喜烤麸”为上海常见冷菜，主料烤麸即小麦面筋，对小麦过敏及乳糜泻患者属极高风险。"
+      ],
+      "structured_facts": {
+        "cuisine_zh": "本帮菜",
+        "cuisine_en": "Shanghainese (Benbang) Cuisine",
+        "allergen_risk_levels": {
+          "peanut_and_peanut_oil": "moderate",
+          "sesame_oil_and_paste": "moderate",
+          "soy_and_wheat_gluten": "very_high",
+          "shellfish_oyster_sauce": "high",
+          "lard_or_beef_tallow": "very_high",
+          "tree_nuts": "moderate"
+        },
+        "signature_high_risk_dishes_zh": [
+          "四喜烤麸（纯小麦面筋/酱油/常含花生）",
+          "葱油开洋拌面（干虾仁/酱油/小麦面）",
+          "蟹粉小笼/清炒河虾仁（蟹/虾/小麦皮）",
+          "上海菜饭/八宝饭（传统含猪油，八宝饭常含核桃瓜子果仁）",
+          "本帮红烧肉/油焖笋（老抽生抽/黄酒）"
+        ],
+        "common_cooking_oils_zh": [
+          "大豆油/菜籽油",
+          "熟猪油",
+          "花生油（部分店铺）",
+          "香油"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Details Jiangnan/Shanghai sweet-savory soy braising, freshwater seafood, and rich oil traditions."
+        },
+        {
+          "url": "https://truechinatravel.com/food-drink/food-tours-experiences/food-allergies-china/",
+          "publisher": "True China Travel",
+          "tier": "S3",
+          "excerpt": "Notes pervasive soy/wheat sauces, lard in regional dumplings/rice cakes, and cross-contamination in Chinese restaurant kitchens."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.cuisine.hunan",
+      "domain": "food_and_allergens",
+      "subtopic": "regional_cuisine_matrix",
+      "cities": [
+        "changsha",
+        "zhangjiajie",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "湘菜过敏原风险图谱：猪油/腊肉油脂炒青菜、重油花生/菜籽底油、豆豉酱油与蚝油",
+      "title_en": "Hunan Cuisine Allergen Matrix: Lard & Smoked Pork Fat in Vegetables, Peanut/Rapeseed Oil, Fermented Black Beans & Oyster Sauce",
+      "summary_zh": "湘菜以鲜辣重油和猛火爆炒著称，传统家常炒青菜（如手撕包菜、炒空心菜）广泛采用熟猪油或煎出的烟熏腊肉油脂提香，后厨底油常为菜籽油或花生油，同时高频使用豆豉（发酵大豆）、酱油（小麦/大豆）与蚝油（贝类）。无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Hunan (Xiang) cuisine is fiery, oily, and smoky: classic vegetable stir-fries routinely use rendered pork lard or smoked pork belly fat (腊肉油), woks run hot with rapeseed or peanut oil, and seasoning bases heavily employ fermented black soybeans (豆豉), soy sauce (wheat/soy), and oyster sauce (molluscs). Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "前往长沙、张家界、凤凰及全国各地湘菜馆的外籍过敏或清真/素食旅客",
+        "when": "全年湘菜馆与米粉店",
+        "conditions": [
+          "社区与美食指南整理，具体门店用油（茶油、菜籽油、花生油或猪油）存在差异"
+        ],
+        "limitations": [
+          "重辣与烟熏腊味极易掩盖花生油、蚝油与猪油气味，难以凭味觉辨别",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "点湘菜素炒青菜前，务必明确确认不用猪油、不用猪油渣、不用腊肉片提味、不用蚝油，且核对植物油品种非花生油。",
+        "大豆/小麦过敏者警惕剁椒鱼头、辣椒炒肉、外婆菜、臭豆腐等菜品中的豆豉、发酵豆腐、生抽老抽及蒸鱼豉油。",
+        "长沙臭豆腐（发酵大豆制品）和糖油粑粑常在同一街边油锅高频复炸，大豆与花生油过敏者须避开无明确用油公示的摊点。"
+      ],
+      "actionable_steps_en": [
+        "Before ordering Hunan stir-fried greens (e.g., hand-torn cabbage 手撕包菜), confirm no pork lard (猪油), no crispy pork cracklings (猪油渣), no oyster sauce (蚝油), and verify the vegetable oil is not peanut oil.",
+        "Soy/wheat-allergic travelers should watch for fermented black beans (豆豉), fermented tofu (臭豆腐), and soy sauces across classic Hunan stir-fries and steamed fish head.",
+        "Avoid street stalls frying stinky tofu or sweet rice cakes where shared oil baths and soy cross-contact cannot be verified."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "“手撕包菜”在正宗湘菜馆常以猪油与猪油渣爆香，对不吃猪肉/素食旅客属高频暗坑。",
+        "湖南米粉汤底多为猪骨或牛骨慢熬，并常加豆豉、酱油与辣椒油（可能含芝麻）。"
+      ],
+      "structured_facts": {
+        "cuisine_zh": "湘菜",
+        "cuisine_en": "Hunan (Xiang) Cuisine",
+        "allergen_risk_levels": {
+          "peanut_and_peanut_oil": "high",
+          "sesame_oil_and_paste": "low_to_moderate",
+          "soy_and_wheat_gluten": "very_high",
+          "shellfish_oyster_sauce": "moderate",
+          "lard_or_beef_tallow": "very_high",
+          "fish_derivatives": "moderate"
+        },
+        "signature_high_risk_dishes_zh": [
+          "手撕包菜（传统猪油/猪油渣/酱油）",
+          "辣椒炒肉（生抽老抽/豆豉/部分用猪油）",
+          "剁椒鱼头（鱼类/豆豉/蒸鱼豉油）",
+          "长沙臭豆腐（发酵大豆/复炸油锅）",
+          "烟熏腊肉炒烟笋（熏猪肉油脂）"
+        ],
+        "common_cooking_oils_zh": [
+          "菜籽油",
+          "花生油或调和油",
+          "熟猪油",
+          "茶籽油（部分中高端湘菜馆）"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://travelchinawith.me/china-travel-blog/survival-guide-for-food-allergies-in-china/",
+          "publisher": "Travel China With Me",
+          "tier": "S3",
+          "excerpt": "Notes Hunan wok cooking frequently employs peanut or rapeseed oil, rendered pork lard, fermented black beans, and oyster sauce."
+        },
+        {
+          "url": "https://www.finedininglovers.com/explore/articles/8-regional-chinese-cuisines-explained-depth",
+          "publisher": "Fine Dining Lovers",
+          "tier": "S3",
+          "excerpt": "Explains Hunan cuisine's heavy reliance on smoked meats, chilies, garlic, and rich oil frying."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.cuisine.northwest",
+      "domain": "food_and_allergens",
+      "subtopic": "regional_cuisine_matrix",
+      "cities": [
+        "xian",
+        "lanzhou",
+        "urumqi",
+        "yinchuan",
+        "xining"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "西北菜过敏原风险图谱：全线小麦面食、麻酱凉皮、泼辣子芝麻与乳品坚果甜食",
+      "title_en": "Northwestern Cuisine Allergen Matrix: Ubiquitous Wheat/Gluten, Sesame Paste Liangpi, Chili Oil Sesame & Dairy-Nut Sweets",
+      "summary_zh": "西北菜（陕、甘、宁、青、新）以小麦面食为绝对主食（Biangbiang面、牛肉拉面、羊肉泡馍、肉夹馍、烤馕、大盘鸡皮带面），对小麦过敏及乳糜泻旅客风险极高；凉皮（尤其是麻酱酿皮）重度使用芝麻酱、面筋（纯小麦麸质）与油泼辣子（常含白芝麻）；甜品如兰州牛奶鸡蛋醪糟、新疆酸奶与馕常含牛奶、鸡蛋、芝麻、花生碎与核桃/葡萄干。无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Northwestern Chinese cuisine (Shaanxi, Gansu, Ningxia, Qinghai, Xinjiang) is overwhelmingly wheat-based (hand-pulled noodles, paomo flatbread, roujiamo, naan), creating severe hazards for wheat/gluten-allergic travelers. Cold skin noodles (liangpi) frequently combine pure wheat gluten (面筋), sesame paste, and sesame-infused chili oil, while iconic regional sweets like Lanzhou milk-egg-laozao and Xinjiang pastries contain dairy, egg, sesame, peanuts, and tree nuts. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "前往西安、兰州、乌鲁木齐、喀什、银川、西宁的外籍小麦、芝麻、花生、坚果或乳蛋过敏旅客",
+        "when": "全年西北面馆、夜市及丝路风味餐馆",
+        "conditions": [
+          "西北清真餐馆天然无猪肉与猪油，但小麦粉尘、芝麻、花生碎与奶制品使用频率极高"
+        ],
+        "limitations": [
+          "面馆后厨空气与案板广泛存在面粉粉尘，小麦严重过敏者难以完全隔绝",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "小麦/麸质过敏者：西北面馆与馕坑店几乎全域含小麦，可优先寻找纯烤羊肉串（现场确认腌料与撒料不含面粉/酱油）或新疆手抓羊肉饭（核实不含酱油），并切勿误将“米皮”当无麸质（摊点常搭配小麦面筋块且共用器具）。",
+        "芝麻/花生/坚果过敏者：点凉皮/酿皮时严防麻酱汁与带芝麻的油泼辣子；点兰州牛奶鸡蛋醪糟或新疆切糕/酸奶碗时务必核对花生碎、黑芝麻与核桃仁。",
+        "乳糖不耐或牛奶蛋白过敏者：警惕青海/新疆/内蒙风味中的手工酸奶、奶茶（含鲜奶/咸奶茶）、奶皮子与牛奶醪糟。"
+      ],
+      "actionable_steps_en": [
+        "Wheat/gluten-allergic travelers should note flour dust permeates noodle and naan shops; focus on plain charcoal-grilled lamb skewers (verify marinade/rub has no flour or soy sauce) or mutton rice pilaf (verify no soy sauce), and never assume rice-skin liangpi is gluten-free (often topped with wheat gluten cubes).",
+        "Sesame/peanut/nut-allergic travelers must avoid sesame-paste liangpi, sesame-speckled chili oil, and Lanzhou milk-egg-laozao or Xinjiang nut pastries/yogurt bowls topped with crushed peanuts, sesame, and walnuts.",
+        "Dairy-allergic or lactose-intolerant travelers should watch for artisanal yogurt, salted milk tea, milk skin (奶皮子), and milk-based dessert soups."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "西安回民街麻酱凉皮、岐山擀面皮标配的“面筋”即为高浓缩小麦麸质；且醋多为粮食陈醋。",
+        "兰州夜市招牌“牛奶鸡蛋醪糟”同时包含牛奶、鸡蛋、黑芝麻、花生碎与发酵糯米，多重过敏者需避开。"
+      ],
+      "structured_facts": {
+        "cuisine_zh": "西北菜",
+        "cuisine_en": "Northwestern Chinese Cuisine",
+        "allergen_risk_levels": {
+          "peanut_and_peanut_oil": "moderate",
+          "sesame_oil_and_paste": "very_high",
+          "soy_and_wheat_gluten": "very_high",
+          "shellfish_oyster_sauce": "low",
+          "lard_or_beef_tallow": "low_in_halal_mutton_tallow_used",
+          "dairy_and_tree_nuts": "moderate_to_high"
+        },
+        "signature_high_risk_dishes_zh": [
+          "麻酱凉皮/擀面皮（小麦/面筋/芝麻酱/芝麻辣油）",
+          "兰州牛肉面/Biangbiang面/羊肉泡馍/馕（高密度小麦麸质，烤馕表面常撒芝麻）",
+          "牛奶鸡蛋醪糟（牛奶/鸡蛋/花生碎/黑芝麻）",
+          "新疆酸奶粽子/玛仁糖切糕（乳制品/核桃/巴旦木/花生/芝麻）"
+        ],
+        "common_cooking_oils_zh": [
+          "菜籽油",
+          "羊尾油/牛羊脂",
+          "香油/芝麻油"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Describes Northwest Chinese wheat staples (hand-pulled noodles, flatbreads), mutton/beef, cumin, aged vinegar, and sesame paste."
+        },
+        {
+          "url": "https://traverse-china.com/gansu-muslim-friendly-silk-road-travel-guide/",
+          "publisher": "Traverse China",
+          "tier": "S3",
+          "excerpt": "Details Lanzhou halal specialties including hand-pulled wheat noodles and Zhengning Road milk-egg-laozao topped with sesame and peanuts."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.cuisine.dongbei",
+      "domain": "food_and_allergens",
+      "subtopic": "regional_cuisine_matrix",
+      "cities": [
+        "harbin",
+        "shenyang",
+        "changchun",
+        "dalian"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "东北菜过敏原风险图谱：大豆油/黄豆酱与大酱蘸菜、小麦面糊/饺子、猪油炖菜与松子",
+      "title_en": "Northeastern (Dongbei) Cuisine Allergen Matrix: Soybean Oil & Fermented Soy Paste, Wheat Batters/Dumplings, Pork Fat Stews & Pine Nuts",
+      "summary_zh": "东北作为中国核心大豆主产区，东北菜高度依赖大豆油、黄豆酱/鸡蛋酱（蘸酱菜核心）、浓重酱油及豆制品（干豆腐/冻豆腐）；锅包肉、饺子、春饼、大拉皮配料（常淋麻酱）涉及小麦/淀粉复炸油锅与芝麻酱；杀猪菜/猪肉炖粉条常含猪油，部分名菜如松仁玉米含松子仁（树坚果）。无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "As China's soybean heartland, Dongbei cuisine centers on soybean oil, fermented soybean paste (黄豆酱/大酱), heavy soy sauces, and tofu products; classics like Guobaorou, dumplings, and cold starch noodles (东北大拉皮) involve shared frying oils, wheat wrappers, and sesame paste; hearty stews rely on pork fat; and popular dishes such as pine-nut corn contain tree nuts. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "前往哈尔滨、沈阳、长春、大连等东北城市就餐的外籍大豆、小麦、芝麻、坚果或猪肉避忌旅客",
+        "when": "全年东北家常菜馆、铁锅炖、饺子馆与俄式/朝族混合街区",
+        "conditions": [
+          "大连等辽东沿海城市海鲜占比高，需额外核查虾蟹贝类与海鲜酱油"
+        ],
+        "limitations": [
+          "东北菜分量大、多为整锅炖煮（铁锅炖），无法单人分锅剔除底酱与油脂",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "大豆过敏者：东北菜几乎全面使用大豆油、干豆腐、黄豆酱与酱油，入座前须出示过敏卡核对底油，避免蘸酱菜与大酱炖菜。",
+        "芝麻/坚果过敏者：点“东北大拉皮”须确认不含麻酱汁；点“松仁玉米”等带“仁”字菜品须识别其含松子或腰果。",
+        "小麦过敏者：锅包肉虽传统以土豆淀粉挂糊，但餐馆常与小麦面糊菜品共用油锅，且饺子/春饼/铁锅炖贴饼子均含小麦或玉米小麦混合粉。"
+      ],
+      "actionable_steps_en": [
+        "Soy-allergic travelers should note soybean oil, fermented soy paste (大酱), and soy sauce dominate Dongbei kitchens; verify cooking oil via allergy card and skip soy-dipping platters.",
+        "Sesame and tree-nut allergic diners should check whether Dongbei Dalapi (大拉皮) is dressed in sesame paste and avoid dishes with 'ren' (仁, kernels) such as Pine Nut Corn (松仁玉米).",
+        "Wheat-allergic diners should note that while Guobaorou traditionally uses potato starch, fryers are shared with wheat-battered dishes, and flatbreads/dumplings use wheat."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "地三鲜、溜肉段、锅包肉均经过高温宽油复炸，难以保证炸锅不含此前油炸花生、小麦面糊或虾片残留。",
+        "东北酸菜炖菜与铁锅炖常使用猪大骨汤、五花肉油脂与复合酱料，不适合清真与纯素旅客。"
+      ],
+      "structured_facts": {
+        "cuisine_zh": "东北菜",
+        "cuisine_en": "Northeastern (Dongbei) Cuisine",
+        "allergen_risk_levels": {
+          "peanut_and_peanut_oil": "low_to_moderate",
+          "sesame_oil_and_paste": "moderate",
+          "soy_and_wheat_gluten": "very_high",
+          "shellfish_oyster_sauce": "low_except_coastal_dalian",
+          "lard_or_beef_tallow": "high",
+          "tree_nuts": "moderate"
+        },
+        "signature_high_risk_dishes_zh": [
+          "东北蘸酱菜（黄豆大酱/鸡蛋酱）",
+          "东北大拉皮（常配麻酱与蒜汁/酱油）",
+          "松仁玉米（松子仁树坚果/常加牛奶或炼乳提香）",
+          "铁锅炖/杀猪菜（酱油/大豆油/猪油/锅边玉米小麦贴饼）",
+          "锅包肉（复炸油锅/粮食醋/部分店混小麦粉）"
+        ],
+        "common_cooking_oils_zh": [
+          "大豆油",
+          "玉米油",
+          "熟猪油"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Covers Dongbei hearty cooking built on soybean oil, fermented soy paste, pickled cabbage, pork, and wheat dumplings."
+        },
+        {
+          "url": "https://www.finedininglovers.com/explore/articles/8-regional-chinese-cuisines-explained-depth",
+          "publisher": "Fine Dining Lovers",
+          "tier": "S3",
+          "excerpt": "Highlights regional oil, sauce, and preservation patterns across northern Chinese culinary traditions."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.cuisine.yunnan",
+      "domain": "food_and_allergens",
+      "subtopic": "regional_cuisine_matrix",
+      "cities": [
+        "kunming",
+        "dali",
+        "lijiang",
+        "xishuangbanna"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "滇菜安全与过敏原图谱：云南野生菌“见手青”煮熟炒透红线、羊奶乳饼、核桃花生与火腿猪油",
+      "title_en": "Yunnan Cuisine Safety & Allergen Matrix: Wild Mushroom ('Jianshouqing') Cooking Rules, Goat Cheese (Rubing), Nuts & Ham/Lard",
+      "summary_zh": "云南疾控中心与深圳卫健委等官方提示：云南野生菌（尤以“见手青”等牛肝菌为代表）属条件可食用菌，未彻底炒熟煮透（官方建议切薄片、重油大火持续翻炒 20 分钟以上）可致剧烈肠胃道反应与致幻神经中毒，严禁冷吃/隔夜复热、严禁食菌前后饮酒；此外滇菜亦含乳扇/乳饼（乳制品）、宣威火腿/猪油、烤核桃/花生碎及部分菜品中的食用花卉与腐乳。无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Official advisories from Yunnan CDC and Shenzhen Health Commission warn that Yunnan wild mushrooms—especially blue-bruising boletes ('Jianshouqing')—are toxic if undercooked and must be thinly sliced and cooked thoroughly (20+ minutes high-heat stir-fry or timed hotpot boiling), never eaten cold/leftover, and never paired with alcohol. Yunnan cuisine also hides dairy (rushan/rubing goat cheese), pork ham/lard, walnuts/peanuts, and edible flowers. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "前往昆明、大理、丽江、香格里拉、西双版纳体验滇菜与野生菌火锅的外籍旅客",
+        "when": "全年适用，6 月至 10 月雨季野生菌上市高峰期为最高风险时段",
+        "conditions": [
+          "食用野生菌须选择正规持证餐馆，严格遵循店员定时（沙漏/计时器）并保留餐品信息",
+          "老人、儿童、孕妇及肠胃脆弱人群官方建议少吃或不吃见手青等野生菌"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡",
+          "不同少数民族支系（白族、傣族、纳西族）调味差异大，傣味常含花生碎、酸角与鱼露/虾酱"
+        ]
+      },
+      "actionable_steps_zh": [
+        "点食云南野生菌火锅或炒见手青时：务必等待服务员计时结束（常见火锅收走筷子待沸腾定时 15–20 分钟以上）并确认彻底熟透后方可动筷，绝不提前尝味、绝不打包隔夜或放凉复热。",
+        "食用野生菌当日及前后 24 小时内严禁饮酒，避免加速潜在毒素吸收；餐后如出现头晕、恶心、腹泻、视物变形或幻觉，无论轻重务必立即前往正规医院急诊并携带剩余菌类照片或样本。",
+        "乳制品过敏/乳糖不耐者警惕大理“烤乳扇”“煎乳饼”（牛/羊奶酪）；花粉/食用花过敏者留意鲜花饼（玫瑰花馅且常含猪油/小麦/蜂蜜）与茉莉花炒蛋。",
+        "坚果/花生/海鲜过敏者在西双版纳品尝傣味舂鸡脚、包烧与蘸水（喃咪）时，务必核查花生碎、鱼露、虾酱与香茅草。"
+      ],
+      "actionable_steps_en": [
+        "When eating Yunnan wild mushroom hotpot or stir-fried Jianshouqing, strictly follow staff timers (staff often withhold chopsticks until full 15–20+ minute boiling finishes); never taste mid-cook, never take leftovers, and never reheat chilled leftovers.",
+        "Avoid alcohol on the day of and within 24 hours around eating wild mushrooms; if nausea, vomiting, dizziness, or visual/auditory hallucinations occur, seek emergency hospital care immediately and show photos of the dish.",
+        "Dairy-allergic diners must watch for Dali grilled milk fans (烤乳扇) and goat cheese (乳饼); flower-allergic diners should note Rose Flower Cakes (鲜花饼, also often made with pork lard and wheat).",
+        "In Xishuangbanna, verify Dai-style pounded salads and dipping pastes (喃咪) for crushed peanuts, fish sauce, and shrimp paste."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "疾控提示：见手青半生不熟（炒 7–8 分钟）时毒性反而较高，且炒熟放凉隔夜后毒素可能重新恢复活性导致二次中毒。",
+        "正宗云南过桥米线汤底传统覆盖一层滚烫鸡油/猪油且以老鸡筒骨熬制，并非素食，且需防烫伤口腔。"
+      ],
+      "structured_facts": {
+        "cuisine_zh": "滇菜",
+        "cuisine_en": "Yunnan Cuisine",
+        "official_wild_mushroom_rules": {
+          "minimum_stir_fry_minutes": 20,
+          "leftovers_or_cold_reheat_safe": false,
+          "alcohol_window_avoid_hours": 24,
+          "high_risk_groups_advised_to_avoid": [
+            "老人",
+            "儿童",
+            "孕妇",
+            "肠胃耐受差人群"
+          ]
+        },
+        "allergen_risk_levels": {
+          "peanut_and_peanut_oil": "moderate_high_in_dai_cuisine",
+          "sesame_oil_and_paste": "moderate",
+          "soy_and_wheat_gluten": "moderate_to_high",
+          "shellfish_oyster_sauce": "low_except_dai_fish_shrimp_paste",
+          "lard_or_beef_tallow": "high",
+          "dairy_goat_cheese": "high_in_dali_lijiang"
+        },
+        "signature_high_risk_dishes_zh": [
+          "炒见手青/野生菌火锅（未熟透致毒风险）",
+          "大理烤乳扇/煎乳饼（乳制品）",
+          "鲜花饼（小麦/猪油/食用玫瑰/蜂蜜）",
+          "傣味舂菜与蘸水（花生碎/鱼露/虾酱）",
+          "过桥米线（大骨鸡汤/鸡油猪油/生肉片需滚汤烫熟）"
+        ],
+        "common_cooking_oils_zh": [
+          "菜籽油",
+          "熟猪油",
+          "火腿油脂"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.yncdc.cn/jkzt/jkzs/2025/15240.shtml",
+          "publisher": "云南省疾病预防控制中心",
+          "tier": "S1",
+          "excerpt": "云南疾控权威发布见手青等野生菌必须切片均匀、煮熟炒透，防止神经毒素中毒，出现不适立即就医。"
+        },
+        {
+          "url": "https://wjw.sz.gov.cn/szcdc/jkjy/jkzt/content/post_12893035.html",
+          "publisher": "深圳市卫生健康委员会 / 深圳市疾控中心",
+          "tier": "S1",
+          "excerpt": "明确提示见手青半生不熟毒性高、不可隔夜冷吃复热，切勿混杂多种不认识的野生菌及同食饮酒。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.cuisine.fujian",
+      "domain": "food_and_allergens",
+      "subtopic": "regional_cuisine_matrix",
+      "cities": [
+        "xiamen",
+        "fuzhou",
+        "quanzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "闽菜过敏原风险图谱：沙茶面（花生+虾蟹鱼）、鱼露虾油、海蛎煎与红糟米酒",
+      "title_en": "Fujian (Min) Cuisine Allergen Matrix: Satay Noodles (Peanut + Shellfish), Fish Sauce, Oyster Omelette & Red Yeast Rice",
+      "summary_zh": "闽菜（福州菜与闽南菜）是海鲜、贝类与花生的复合高敏区：厦门/泉州招牌沙茶面汤底融合花生酱、芝麻、虾米、鱼干与猪骨汤；福州菜高频使用“虾油”（即发酵鱼露）提鲜，即便清汤与拌菜也常点滴鱼露；土笋冻（海星虫）、海蛎煎（牡蛎+蛋+地瓜粉）、花生汤及红糟菜（红曲米酒糟）风险突出。无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Fujian (Min) cuisine combines high seafood, mollusc, and peanut allergen density: Xiamen/Quanzhou shacha noodles blend peanut butter, sesame, dried shrimp, dried fish, and pork broth; Fuzhou dishes rely heavily on 'xiayou' (fermented fish sauce) even in clear soups; and iconic dishes feature oysters, egg, peanut soup, and fermented red yeast rice (红糟). Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "前往厦门、泉州、福州及武夷山就餐的外籍海鲜、花生、蛋类或酒精避忌旅客",
+        "when": "全年闽菜馆与闽南古早味小吃街",
+        "conditions": [
+          "福州俗称“虾油”实为鱼类发酵鱼露，非纯虾提取物但常与海鲜交叉加工，鱼类与甲壳类过敏者均须严防"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "花生、甲壳类或鱼类过敏者：坚决避开沙茶面（汤底几乎必含花生酱与海鲜沙茶酱）、花生汤、花生卷冰淇淋及所有标注“沙茶”的炒菜/烤串。",
+        "在福州点清汤、鱼丸、肉燕或炒青菜时，用中文过敏卡明确声明“不要虾油/鱼露（不加鱼露）、不要虾皮、不要蚝油”。",
+        "避免在不知情的情况下误食闽南特色海蛎煎（牡蛎/蛋/常配蒜蓉辣酱）或土笋冻（海产星虫制成的冷胶，部分配芥末酱油/花生酱）。",
+        "对酒精或发酵米酒敏感者，避开荔枝肉（部分含红糟）、醉排骨、红糟鸡与佛跳墙（含绍兴酒及多种海珍贝类）。"
+      ],
+      "actionable_steps_en": [
+        "If allergic to peanuts, shellfish, or fish, strictly avoid Xiamen/Quanzhou Shacha Noodles (沙茶面, broth combines peanut paste, shrimp, and fish), Peanut Soup (花生汤), and any dish labeled 'shacha'.",
+        "In Fuzhou, explicitly write 'no fish sauce/xiayou (不要鱼露/虾油), no dried shrimp, no oyster sauce' on your allergy card even for clear broths and greens.",
+        "Verify unfamiliar Minnan snacks before ordering: Oyster Omelette (海蛎煎) contains oysters and eggs, and Tusundong (土笋冻) is a marine worm jelly.",
+        "Avoid alcohol-sensitive surprises in Red Yeast Rice dishes (红糟鸡/醉排骨) and Buddha Jumps Over the Wall (佛跳墙, rich in shellfish, seafood, and rice wine)."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "厦门沙茶面汤底常把整锅花生酱与海鲜沙茶炒制融合，无法通过“不加海鲜料”去除汤底中的甲壳类与花生致敏原。",
+        "福州餐馆的“虾油”作为当地日常咸味底料，地位等同于其他地区的生抽，极易被外籍旅客忽略。"
+      ],
+      "structured_facts": {
+        "cuisine_zh": "闽菜",
+        "cuisine_en": "Fujian (Min) Cuisine",
+        "allergen_risk_levels": {
+          "peanut_and_peanut_oil": "very_high",
+          "sesame_oil_and_paste": "moderate",
+          "soy_and_wheat_gluten": "high",
+          "shellfish_oyster_sauce": "very_high",
+          "fish_derivatives": "very_high",
+          "lard_or_beef_tallow": "moderate_to_high"
+        },
+        "signature_high_risk_dishes_zh": [
+          "沙茶面（花生酱/虾米/鱼干/芝麻/小麦碱面）",
+          "佛跳墙（鲍鱼海参干贝鱼翅等海产/绍兴酒）",
+          "海蛎煎（牡蛎/鸡蛋/鱼露或酱油）",
+          "福州鱼丸/扁肉燕（鱼肉/虾油鱼露/猪骨汤）",
+          "红糟鸡/红糟肉（红曲米酒糟）"
+        ],
+        "common_cooking_oils_zh": [
+          "花生油",
+          "植物调和油",
+          "熟猪油（拌面与传统点心）"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.chinadaily.com.cn/a/201611/25/WS5a2b7b0fa310eefe3e9a07b0.html",
+          "publisher": "China Daily",
+          "tier": "S2",
+          "excerpt": "Covers Fujian red yeast rice (hongzao) fermentation and regional coastal seasoning traditions."
+        },
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Outlines Fujian (Min) cuisine's reliance on seafood broths, shellfish, fish sauce, and sweet-sour accents."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.cuisine.chaoshan",
+      "domain": "food_and_allergens",
+      "subtopic": "regional_cuisine_matrix",
+      "cities": [
+        "shantou",
+        "chaozhou",
+        "shenzhen",
+        "guangzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "潮汕菜过敏原风险图谱：沙茶酱（干虾/比目鱼/花生）、鱼露、花生油、猪油葱油与生腌海鲜",
+      "title_en": "Chaoshan (Teochew) Cuisine Allergen Matrix: Shacha Sauce (Shrimp/Fish/Peanut), Fish Sauce, Peanut Oil, Lard & Raw Marinated Seafood",
+      "summary_zh": "潮汕菜虽讲究食材本味与清鲜牛肉火锅，但四大隐形风险不容小觑：标志性“沙茶酱”含干虾米、大地鱼（比目鱼干）、花生、芝麻与大蒜；厨房普遍以鱼露替代盐、以花生油与葱头猪油炒菜；蚝烙、砂锅海鲜粥与潮汕生腌（生腌虾蟹血蛤）具高海鲜/甲壳类过敏及致病菌风险。无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Chaoshan (Teochew) cuisine prizes fresh beef hotpot and delicate flavors, yet poses major hidden risks: iconic shacha dipping sauce combines dried shrimp, dried flatfish, peanuts, and sesame; fish sauce (鱼露) routinely replaces salt; peanut oil and shallot-infused pork lard are kitchen staples; and oyster omelettes, seafood congee, and raw marinated shellfish (生腌) carry severe allergen and pathogen risks. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "前往汕头、潮州或全国潮汕牛肉火锅/海鲜砂锅粥店的外籍旅客",
+        "when": "全年适用",
+        "conditions": [
+          "潮汕牛肉火锅清汤锅底本身相对简单（牛骨清汤、萝卜、玉米），但自助蘸料台的沙茶酱、花生碎与芹菜粒是过敏核心源头"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "吃潮汕牛肉火锅时：花生、海鲜（鱼/虾）或芝麻过敏者切勿取用沙茶酱，也避开共用勺子的蘸料台，可向服务员索要未开封小包纯盐或确认配料后的纯蘸料。",
+        "鱼类与甲壳类过敏者：在潮汕菜馆点任何炒青菜、粿条汤或潮汕卤水时，务必出示过敏卡声明“不要鱼露、不要大地鱼粉、不要虾米、不要沙茶酱”。",
+        "潮汕砂锅粥常以虾蟹、干贝与冬菜熬制，且部分店家加入花生酱增稠增香，花生与甲壳类过敏者须现场逐一核对。",
+        "对海鲜过敏或肠胃敏感旅客，请直接回避潮汕生腌（生腌蟹/虾/血蛤），详见街头与水产安全专章。"
+      ],
+      "actionable_steps_en": [
+        "At Chaoshan beef hotpot restaurants, peanut-, fish-, shrimp-, and sesame-allergic diners must skip shacha sauce completely and avoid shared sauce-bar ladles.",
+        "When ordering Chaoshan stir-fries, rice-noodle soups (粿条汤), or braised goose, explicitly state via allergy card: no fish sauce (鱼露), no dried flatfish powder (大地鱼粉), no dried shrimp, and no shacha sauce.",
+        "Verify Chaoshan claypot congee (砂锅粥) before ordering—some shops enrich congee with peanut paste alongside shrimp, crab, and scallops.",
+        "Avoid Chaoshan raw marinated seafood (生腌) if allergic to shellfish or sensitive to foodborne pathogens."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "很多外籍旅客以为沙茶酱只是“牛肉烧烤酱”，实则传统潮汕沙茶酱同时含虾米、比目鱼干与花生，属多重高危过敏原炸弹。",
+        "潮汕粿品（红桃粿、鼠壳粿）常以花生碎、干虾仁、香菇与猪油做馅，外观难以判断。"
+      ],
+      "structured_facts": {
+        "cuisine_zh": "潮汕菜",
+        "cuisine_en": "Chaoshan (Teochew) Cuisine",
+        "allergen_risk_levels": {
+          "peanut_and_peanut_oil": "very_high",
+          "sesame_oil_and_paste": "moderate_to_high",
+          "soy_and_wheat_gluten": "moderate_to_high",
+          "shellfish_oyster_sauce": "very_high",
+          "fish_derivatives": "very_high",
+          "lard_or_beef_tallow": "high"
+        },
+        "signature_high_risk_dishes_zh": [
+          "潮汕沙茶酱（干虾米/比目鱼干/花生/芝麻）",
+          "潮汕生腌虾蟹血蛤（高危甲壳贝类过敏+弧菌寄生虫风险）",
+          "潮汕砂锅海鲜粥（虾蟹/干贝/部分店加花生酱）",
+          "潮汕蚝烙（牡蛎/蛋/鱼露/猪油煎制）",
+          "潮汕红桃粿/菜粿（部分含花生碎/虾米）"
+        ],
+        "common_cooking_oils_zh": [
+          "压榨花生油",
+          "葱头猪油/熟猪油",
+          "蒜头油"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://omnivorescookbook.com/shacha-seafood-stir-fry/",
+          "publisher": "Omnivore's Cookbook",
+          "tier": "S3",
+          "excerpt": "Explains Chaoshan shacha sauce is oil-simmered from dried shrimp, dried flatfish, shallots, garlic, chilies, and spices."
+        },
+        {
+          "url": "https://www.nhc.gov.cn/wjw/c100365/hdjl_xwfbh_detail.shtml?id=3c9c19ecdbff44809656dfbf147568a0",
+          "publisher": "中华人民共和国国家卫生健康委员会",
+          "tier": "S1",
+          "excerpt": "提示关注含花生、甲壳类、芝麻等常见致敏原的复合调味料与交叉污染防护。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.cuisine.anhui",
+      "domain": "food_and_allergens",
+      "subtopic": "regional_cuisine_matrix",
+      "cities": [
+        "huangshan",
+        "hefei",
+        "hongcun"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "徽菜过敏原风险图谱：重油重色酱油麦麸、山珍猪油火腿、发酵臭鳜鱼与毛豆腐大豆",
+      "title_en": "Anhui (Hui) Cuisine Allergen Matrix: Heavy Soy/Wheat Braising, Lard & Cured Ham in Mountain Greens, Fermented Mandarin Fish & Hairy Tofu",
+      "summary_zh": "徽菜（尤以黄山、宏村周边皖南风味为代表）主打重油、重色、重火功：菜籽油与熟猪油用量大，山笋与野菜炒炖常加腌制火腿（猪肉）与高汤提鲜；红烧菜普遍使用老抽/生抽（小麦/大豆）；招牌徽州臭鳜鱼（发酵淡水鱼）与毛豆腐（霉菌发酵大豆）分别对应鱼类与大豆过敏，且黄山烧饼含小麦、猪油、梅干菜与芝麻。无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Anhui (Hui) cuisine around Huangshan and Hongcun emphasizes rich oil, dark soy glazes, and charcoal braising: rapeseed oil and lard are generous, mountain bamboo shoots and greens frequently incorporate cured pork ham, braises rely on wheat-based soy sauce, Stinky Mandarin Fish (臭鳜鱼) and Hairy Tofu (毛豆腐) pose fish and fermented soy hazards, and Huangshan baked biscuits contain wheat, pork fat, and sesame. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "前往黄山、宏村、西递、合肥品尝徽菜的外籍过敏及清真/素食旅客",
+        "when": "全年适用",
+        "conditions": [
+          "皖南景区周边农家乐多采用土榨菜籽油与自炼猪油，厨房规模较小，锅具高度共用"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "鱼类过敏者避开徽州臭鳜鱼（腌制发酵淡水鱼）及同锅烧制的河鲜菜；大豆过敏者避开徽州毛豆腐、臭豆腐及重酱油红烧菜。",
+        "小麦与芝麻过敏者注意景区随处可见的“黄山烧饼”（酥皮含小麦、猪油、梅干菜肥肉与表面白芝麻）。",
+        "素食及不吃猪肉旅客点“问政山笋”“干笋烧肉”“石耳炒蛋”等山珍菜前，务必核实是否加入火腿片、咸肉或猪油。"
+      ],
+      "actionable_steps_en": [
+        "Fish-allergic diners should avoid Stinky Mandarin Fish (臭鳜鱼) and river-fish braises; soy-allergic travelers should avoid Hairy Tofu (毛豆腐) and dark-soy braises.",
+        "Wheat- and sesame-allergic travelers should skip Huangshan Shaobing biscuits (wheat pastry, pork fat, preserved greens, sesame seeds).",
+        "Vegetarian and non-pork diners must check whether mountain bamboo shoots or wild mushrooms are braised with cured pork ham (火腿/咸肉) or lard."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "“毛豆腐”表面白色绒毛为特定发酵菌丝，大豆过敏者与对发酵食品敏感人群切勿因好奇盲尝。",
+        "皖南山野菜菜品看似清淡素食，实则传统习惯以宣威/徽州火腿或猪油增香。"
+      ],
+      "structured_facts": {
+        "cuisine_zh": "徽菜",
+        "cuisine_en": "Anhui (Hui) Cuisine",
+        "allergen_risk_levels": {
+          "peanut_and_peanut_oil": "low_to_moderate",
+          "sesame_oil_and_paste": "moderate",
+          "soy_and_wheat_gluten": "high",
+          "shellfish_oyster_sauce": "low_to_moderate",
+          "fish_derivatives": "high",
+          "lard_or_beef_tallow": "very_high"
+        },
+        "signature_high_risk_dishes_zh": [
+          "徽州臭鳜鱼（淡水鱼/酱油/料酒）",
+          "徽州毛豆腐（发酵大豆/常配辣酱）",
+          "黄山烧饼（小麦/猪油肥肉/白芝麻）",
+          "胡适一品锅/问政山笋（火腿/猪肉/高汤/酱油）"
+        ],
+        "common_cooking_oils_zh": [
+          "菜籽油",
+          "熟猪油"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://taogroup.com/the-eight-culinary-traditions-of-china/",
+          "publisher": "Tao Group Culinary Guide",
+          "tier": "S3",
+          "excerpt": "Describes Anhui (Hui) cuisine's use of mountain herbs, bamboo shoots, river fish, cured meats, and charcoal braising."
+        },
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Covers Anhui cuisine's heavy oil, braising soy sauces, rapeseed oil, and lard traditions."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.cuisine.shandong",
+      "domain": "food_and_allergens",
+      "subtopic": "regional_cuisine_matrix",
+      "cities": [
+        "qingdao",
+        "jinan",
+        "yantai",
+        "weihai"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "鲁菜过敏原风险图谱：全国花生油主产区重度用油、胶东虾酱海鲜、甜面酱与高汤勾芡",
+      "title_en": "Shandong (Lu) Cuisine Allergen Matrix: Major Peanut Oil Production Hub, Jiaodong Shrimp Paste & Seafood, Sweet Bean Paste & Glazed Broths",
+      "summary_zh": "山东是中国最大花生主产区之一，鲁菜（济南菜与胶东菜）后厨极为普遍使用压榨纯花生油进行爆炒与过油炸制，对花生过敏者风险极高；胶东沿海菜系（青岛、烟台、威海）广泛使用发酵虾酱、蛤蜊/海参/干贝高汤与牡蛎；内陆经典菜（葱烧海参、九转大肠、糖醋鲤鱼、煎饼卷大葱配甜面酱）含大量酱油、甜面酱（小麦/大豆）、大葱油与猪油/鸡油。无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Shandong is one of China's premier peanut-growing provinces, and Lu cuisine kitchens heavily use aromatic pressed peanut oil for high-heat stir-frying and deep-frying, making peanut allergy risk very high. Coastal Jiaodong dishes (Qingdao, Yantai, Weihai) widely employ fermented shrimp paste (虾酱), shellfish broths, and sea cucumber, while inland classics rely on sweet bean paste (甜面酱, wheat/soy), soy sauces, and lard/chicken fat. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "前往青岛、济南、烟台、威海、曲阜就餐的外籍花生、甲壳贝类、鱼类或小麦过敏旅客",
+        "when": "全年适用",
+        "conditions": [
+          "山东餐馆及家庭默认使用压榨花生油的概率显著高于东北与西南地区"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "花生严重过敏者：在山东各地餐馆默认后厨使用花生油，入座前务必出示中文过敏卡逐一确认炒菜油、葱油及油炸油种类，若餐馆无法提供非花生油单独锅具则切勿勉强就餐。",
+        "甲壳/贝类过敏者：在青岛、烟台警惕辣炒蛤蜊、虾酱炒鸡蛋、虾酱蘸大葱、鲅鱼水饺（鱼类+常加猪肥肉）及海鲜卤面。",
+        "小麦/大豆过敏者：避开糖醋鲤鱼（裹面糊油炸）、葱爆肉（酱油勾芡）、大葱蘸甜面酱及山东大馒头/煎饼。"
+      ],
+      "actionable_steps_en": [
+        "Peanut-allergic travelers in Shandong should assume local restaurants cook with pressed peanut oil; present your Chinese allergy card upfront to confirm cooking and scallion oils, and walk away if a peanut-free oil and clean wok cannot be verified.",
+        "Shellfish/fish-allergic diners in Qingdao and Yantai must avoid shrimp paste (虾酱, often hidden in scrambled eggs or vegetable dips), spicy clams, mackerel dumplings (鲅鱼水饺), and seafood noodle gravies.",
+        "Wheat/soy-allergic diners should avoid sweet-and-sour battered carp, sweet bean sauce (甜面酱), and thick soy-glazed stir-fries."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "山东本地餐馆常以“纯正压榨花生油”作为品质卖点，其未高度精炼工艺保留较高花生致敏蛋白风险。",
+        "看似普通的“煎饼卷大葱”或“炒鸡蛋”在胶东地区常搭配或拌入发酵虾酱与甜面酱。"
+      ],
+      "structured_facts": {
+        "cuisine_zh": "鲁菜",
+        "cuisine_en": "Shandong (Lu) Cuisine",
+        "allergen_risk_levels": {
+          "peanut_and_peanut_oil": "very_high",
+          "sesame_oil_and_paste": "moderate",
+          "soy_and_wheat_gluten": "very_high",
+          "shellfish_oyster_sauce": "very_high_coastal",
+          "fish_derivatives": "high",
+          "lard_or_beef_tallow": "moderate_to_high"
+        },
+        "signature_high_risk_dishes_zh": [
+          "爆炒腰花/葱烧海参（花生油/酱油/高汤勾芡）",
+          "虾酱炒蛋/胶东辣炒蛤蜊（发酵虾酱/贝类）",
+          "糖醋鲤鱼（鱼类/小麦面糊/花生油宽油复炸）",
+          "煎饼卷大葱（小麦或杂粮煎饼/甜面酱/部分蘸虾酱）",
+          "鲅鱼水饺（鱼肉/小麦皮/猪肥肉）"
+        ],
+        "common_cooking_oils_zh": [
+          "压榨花生油（绝对主流）",
+          "大葱油",
+          "熟猪油/鸡油"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.chinahighlights.com/travelguide/chinese-food/regional-cuisines.htm",
+          "publisher": "China Highlights",
+          "tier": "S3",
+          "excerpt": "Notes Shandong (Lu) cuisine's use of peanut oil, seafood, scallions, sweet bean sauce, and rich clear/creamy broths."
+        },
+        {
+          "url": "https://www.finedininglovers.com/explore/articles/8-regional-chinese-cuisines-explained-depth",
+          "publisher": "Fine Dining Lovers",
+          "tier": "S3",
+          "excerpt": "Details Shandong's imperial heritage, coastal seafood, salty umami broths, and wok-frying staples."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.cuisine.allergy-emergency-and-safer-fallbacks",
+      "domain": "food_and_allergens",
+      "subtopic": "safer_fallbacks_and_preparedness",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "严重食物过敏赴华低风险兜底就餐策略：国际酒店厨房、可控单人锅、大型商超与应急准备",
+      "title_en": "Lower-Risk Fallback Dining & Preparedness for Severe Food Allergies in China",
+      "summary_zh": "多位严重坚果/花生/大豆/小麦过敏旅客的实地经验显示：当地方中小餐馆无法确认配料时，国际五星级酒店餐厅（如万豪/凯悦/希尔顿系）、支持清水单人锅且避开自助酱料台的大型连锁火锅、大型商超自购配料透明的生鲜/包装食品，以及带简易厨房的服务式公寓是最可靠的兜底方案。无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "Experienced travelers with severe peanut, nut, soy, or wheat allergies report that when neighborhood restaurants cannot guarantee safe preparation, the most manageable fallbacks are international 4-to-5-star hotel restaurants, customizable single-pot hotpot chains (plain water/clear broth, skipping sauce bars), major supermarkets with legible prepackaged labels, and serviced apartments with kitchenettes. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "曾有速发严重过敏史（如花生、树坚果、芝麻、甲壳类、小麦、乳蛋白重度过敏）的赴华旅客",
+        "when": "行前规划至全行程每日就餐",
+        "conditions": [
+          "兜底方案仅用于降低不可控风险，仍须逐次现场核对配方与厨具清洁"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡",
+          "本条目仅作旅行饮食规划参考，不涉及任何医疗诊疗或用药指导；紧急医疗决策请遵医嘱"
+        ]
+      },
+      "actionable_steps_zh": [
+        "住宿优先选择国际连锁品牌酒店（前厅与西/中餐厅主厨更熟悉国际过敏沟通流程）或带电磁炉的服务式公寓，以便在连续遭遇高风险街区时自行烹饪。",
+        "若选择国际快餐连锁（如麦当劳、肯德基中国门店）作为过渡补给，仍须现场通过点单小程序或门店配料说明核对当季油品与过敏原（中国门店本地化限定新品常含花生、芝麻、虾饼或坚果酱）。",
+        "随身携带足量本国已验证安全的能量棒、饼干等应急口粮，以应对高铁长途、景区及偏远县域无法安全点餐的时段。",
+        "行前由主治医生制定个人过敏应急预案并备妥主治医生预先评估的个人随身过敏急救用品（中国境内部分进口自动急救装置较难临时买到）；将目的地城市涉外医院（如和睦家或三甲医院国际部）中英文地址及急救电话 120 存在手机离线备忘录。"
+      ],
+      "actionable_steps_en": [
+        "Book international chain hotels (whose executive chefs are more familiar with Western allergen protocols) or serviced apartments with kitchenettes so you always have a controlled fallback.",
+        "If using global fast-food chains in China as a backup, still check localized menus via their app/allergen chart—China-exclusive items frequently introduce peanuts, sesame, shrimp patties, or nut sauces.",
+        "Carry safe backup snacks from home for high-speed trains, scenic mountains, and smaller cities where ingredient verification may fail.",
+        "Before departure, consult your own physician for a personal allergy action plan and pack sufficient doctor-prepared personal emergency supplies (imported auto-injectors can be hard to source locally in China); save offline Chinese/English addresses of international clinics plus emergency number 120."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "切勿在语言不通的情况下仅靠翻译软件口头沟通严重过敏，部分自动翻译易将“花生油”或“芝麻酱”误译或漏译。",
+        "若进食后出现呼吸困难、喉咙发紧、全身风团、头晕休克等疑似严重过敏反应，应立即启动个人医生预备的应急方案并拨打 120 或由酒店协助紧急送医。"
+      ],
+      "structured_facts": {
+        "lower_risk_fallbacks": [
+          "国际连锁四五星酒店餐厅（可约见厨师长核对）",
+          "带厨房服务式公寓 + 大型商超自购",
+          "单人清水锅底可控涮菜（严格避开自助调料台）",
+          "自带密封安全应急口粮"
+        ],
+        "china_emergency_medical_number": "120",
+        "allergy_card_must_include": [
+          "会危及生命（明确严重度）",
+          "具体过敏原中文标准名及衍生油酱",
+          "要求干净锅具/器具",
+          "允许店方坦诚拒单的退路条款"
+        ],
+        "verified_local_retail_autoinjector_availability": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/traveltochinamainland/comments/1tsfkmn/eating_in_china_with_severe_allergies_nuts_soy/",
+          "publisher": "Reddit r/traveltochinamainland",
+          "tier": "S3",
+          "excerpt": "Firsthand severe-allergy traveler advice on Chinese allergy cards with an escape clause, international hotels, customizable single-pot hotpot, and saving international hospital locations."
+        },
+        {
+          "url": "https://mychina.guide/wiki/a/food-safety",
+          "publisher": "MyChinaGuide",
+          "tier": "S3",
+          "excerpt": "Advises carrying printed Chinese allergy cards stating life-threatening severity and bringing personal emergency allergy supplies from home."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

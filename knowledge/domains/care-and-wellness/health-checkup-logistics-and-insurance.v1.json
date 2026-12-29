@@ -1,0 +1,827 @@
+{
+  "version": 1,
+  "domain": "care_and_wellness",
+  "pack_id": "kb16-health-checkup-logistics-and-insurance",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "care.checkup.public-hospital-booking-and-cancel-rules",
+      "domain": "care_and_wellness",
+      "subtopic": "health_checkup_booking_logistics",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "shenzhen",
+        "guangzhou",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "公立三甲医院国际部/健康管理中心涉外体检实名预约与改约取消时限常识",
+      "title_en": "Public Tertiary Hospital Health Checkup Booking, Passport Registration & Cancellation Rules",
+      "summary_zh": "北京协和医院、香港大学深圳医院、复旦大学附属华山医院等公立三甲医院的体检中心或国际医疗部均实行实名预约制，一般需通过医院官方APP、官方微信公众号或国际部公开热线提前预约并选择体检日期；如需取消或改期，通常须在体检日前一日规定时间（如港大深圳医院要求前一日16:00前）通过原渠道办理。",
+      "summary_en": "Health management centers and international medical departments at Grade-A Tertiary public hospitals (such as PUMCH, HKU-SZH, and Huashan Hospital) operate on real-name advance booking via official hospital apps, WeChat accounts, or published IMC phone lines. Rescheduling or cancellations typically must be submitted by a strict deadline (e.g., before 16:00 on the day prior at HKU-SZH) through the original booking channel.",
+      "applicability": {
+        "who": "计划在中国公立三甲医院国际医疗部或健康管理中心进行常规行政健康体检的外籍与港澳台访客",
+        "when": "全年常规体检工作日（具体开放日与提前预约天数视各院排期而定）",
+        "conditions": [
+          "到院核验必须出示与预约信息完全一致的有效护照原件或法定身份证件",
+          "如需英文体检报告或外语陪同服务，须在预约下单前明确咨询该院国际部是否支持及对应排期"
+        ],
+        "limitations": [
+          "普通健康管理中心与国际医疗部（IMC）的预约系统、价格体系和英文支持程度不同，不可混用预约单",
+          "各院体检套餐费用及提前预约窗口期随院方公告调整，本条目不列报具体价格"
+        ]
+      },
+      "actionable_steps_zh": [
+        "优先通过目标公立三甲医院官网、官方APP（如北京协和医院APP）或官方微信服务号（如香港大学深圳医院互联网医院）确认体检预约入口；若持外国护照线上注册受限，直接致电该院国际医疗部公开电话人工预约。",
+        "预约时核实三项行政要素：是否需要现场缴费/预付、是否提供英文总结报告及出具周期、以及改约或取消的截止时间点。",
+        "如行程变动，务必在院方规定的截止时间（例如前一日16:00）之前通过原渠道提交取消或改期，以免产生爽约记录或扣费。"
+      ],
+      "actionable_steps_en": [
+        "Use the hospital's official website, official mobile app (e.g., PUMCH app), or official WeChat service account (e.g., HKU-SZH Internet Hospital) to locate checkup registration; if foreign-passport online registration is restricted, call the hospital's published IMC line directly.",
+        "Confirm three administrative details before booking: payment/deposit timing, availability and turnaround time of English reports, and the exact deadline for penalty-free cancellation or rescheduling.",
+        "If travel plans change, submit cancellation or rescheduling through the original channel before the hospital's cutoff (for example, 16:00 the previous day at HKU-SZH) to avoid no-show records."
+      ],
+      "pitfalls_or_warnings": [
+        "请勿通过未获院方授权的第三方非官方代预约平台支付高额“插队费”；所有预约以医院官方实名确认为准。",
+        "体检项目组合应由院方健康管理专业人员或执业医师结合个人情况当面说明，本知识库不提供任何临床筛查项目推荐。"
+      ],
+      "structured_facts": {
+        "real_name_passport_required": true,
+        "verified_cancel_deadline_example_hkuszh": "体检日前一天16:00前通过原渠道取消或改约",
+        "official_channels_examples": [
+          "北京协和医院官方APP / 国际医疗部专线",
+          "香港大学深圳医院互联网医院微信公众号 / 国际医疗中心专线",
+          "华山医院国际医疗中心官方电话与邮箱"
+        ],
+        "verified_package_price_cny": null,
+        "compliance_boundary": "non_clinical_administrative_logistics_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.hku-szh.org/xgdxszyy/ylfw/zlzx/tjzx/tjxz/content/post_777114.html",
+          "publisher": "香港大学深圳医院官网（体检中心须知）",
+          "tier": "S1",
+          "excerpt": "官方体检须知明确预约渠道（官方微信公众号及热线+86-755-86913333）及体检日前一天16:00前改约/取消规则。"
+        },
+        {
+          "url": "https://www.pumch.cn/detail/12386.html",
+          "publisher": "北京协和医院官网",
+          "tier": "S1",
+          "excerpt": "官方发布健康管理/体检预约通道及到院实名核验流程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_package_price_cny"
+      ]
+    },
+    {
+      "id": "care.checkup.fasting-and-previsit-admin-checklist",
+      "domain": "care_and_wellness",
+      "subtopic": "health_checkup_prep_checklist",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "公立医院体检空腹、饮食清淡及憋尿项目行政准备清单",
+      "title_en": "Public Hospital Checkup Administrative Prep: Fasting Windows, Diet & Bladder-Filling Notices",
+      "summary_zh": "根据北京协和医院、香港大学深圳医院等公立三甲医院体检中心官方须知，常规体检中涉及抽血及上腹部超声等项目通常要求在上午空腹完成（一般禁食至少6至12小时，具体小时数严格以预约医院发出的《体检须知》为准），体检前数日宜清淡饮食并避免饮酒；部分下腹/泌尿或盆腔超声项目则需在完成空腹项目后饮水憋尿。",
+      "summary_en": "Per official checkup center instructions published by Grade-A Tertiary hospitals (including PUMCH and HKU-SZH), morning blood draws and upper-abdominal ultrasound exams generally require fasting (commonly 6 to 12 hours depending on the hospital's specific written notice) and avoiding alcohol or heavy meals beforehand. Pelvic/urinary ultrasound items typically require drinking water to fill the bladder after fasting items are finished.",
+      "applicability": {
+        "who": "已预约中国公立医院常规体检的境内外访客",
+        "when": "体检前 1-3 天及体检当日早晨",
+        "conditions": [
+          "具体禁食与禁水起止小时数、呼吸试验准备要求等，必须以本人预约医院签发的正式书面/电子《体检须知》为准"
+        ],
+        "limitations": [
+          "本清单仅汇总医院公开的通用行政准备流程；如有长期基础疾病或日常规律服药情况，必须提前直接咨询院方医生或本人主治医师，绝不可依据通用行前指南自行停药或调整用药"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在体检前 1-3 天仔细阅读医院预约确认页或短信附带的官方《体检须知》，核对空腹禁食/禁水时间点（如香港大学深圳医院公开须知要求抽血与空腹彩超禁食6小时以上）。",
+        "体检前晚避免饮酒与油腻宵夜，保证正常作息；体检当日早晨按院方导检顺序先完成空腹抽血、上腹部超声等项目。",
+        "若包含需要膀胱充盈（憋尿）的下腹/泌尿或盆腔超声，待空腹项目全部结束后再按现场护士指引饮水或进食。",
+        "若有日常规律处方用药或既往慢性病史，务必在体检前主动向院方医护人员书面或口头说明，严格遵从执业医师当面指导。"
+      ],
+      "actionable_steps_en": [
+        "Read the exact official checkup notice issued with your booking 1-3 days ahead to confirm the required fasting window (e.g., HKU-SZH's published notice requires fasting for at least 6 hours before blood draws and fasting abdominal ultrasound).",
+        "Avoid alcohol and heavy late-night meals the evening before, and complete fasting lab draws and upper-abdominal ultrasound first upon morning check-in.",
+        "If your package includes urinary or pelvic ultrasound requiring a full bladder, wait until staff confirm fasting tests are done before drinking water or eating.",
+        "If you take regular prescribed medications or have ongoing medical conditions, proactively inform hospital medical staff before the appointment and follow a licensed physician's direct instructions—never adjust medications on your own."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁依据非医疗旅行指南自行决定停药或服药剂量；任何涉及长期用药与检查前准备的临床问题均须直接咨询医院执业医师。",
+        "部分专项检查（如呼气试验或胃肠镜）有更严格的饮食与禁水要求，须提前向院方领取专项准备单。"
+      ],
+      "structured_facts": {
+        "typical_fasting_items": [
+          "空腹采血项目",
+          "肝胆胰脾等上腹部超声检查"
+        ],
+        "verified_fasting_example_hkuszh": "抽血和空腹彩超需禁食6小时以上；碳13呼气试验需禁食禁水2小时以上（具体以院方当日须知为准）",
+        "bladder_filling_items_note": "泌尿系统或盆腔超声通常需待空腹项目结束后饮水憋尿至充盈状态",
+        "medication_rule": "严禁自行停药或调药，须提前直接向院方医护或本人主治医师确认",
+        "compliance_boundary": "non_clinical_administrative_logistics_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.hku-szh.org/xgdxszyy/ylfw/zlzx/tjzx/tjxz/content/post_777114.html",
+          "publisher": "香港大学深圳医院官网（体检中心须知）",
+          "tier": "S1",
+          "excerpt": "公开列明抽血/空腹彩超禁食6小时以上、呼气试验禁食禁水要求及泌尿/盆腔B超憋尿行政指引。"
+        },
+        {
+          "url": "https://www.pumch.cn/detail/12386.html",
+          "publisher": "北京协和医院官网",
+          "tier": "S1",
+          "excerpt": "公开健康管理体检行前饮食、空腹及到院登记须知。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.checkup.mri-ct-imaging-metal-and-attire-prep",
+      "domain": "care_and_wellness",
+      "subtopic": "imaging_administrative_safety_prep",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "医学影像（MRI/CT）金属物品摘除、体内植入物申报与着装行政安全须知",
+      "title_en": "MRI & CT Imaging Administrative Safety Checklist: Metal Removal, Implants & Attire",
+      "summary_zh": "根据北京协和医院等公立三甲医院放射科官方须知，磁共振（MRI）检查室存在强磁场，严禁携带手机、手表、磁卡、钥匙、硬币及金属饰品入内，体内有心脏起搏器、电子耳蜗、金属支架或动脉瘤夹等植入物者必须提前向放射科申报核验材质安全性；CT 检查须移除扫描部位附近金属物品并穿着宽松无金属饰件衣物。",
+      "summary_en": "According to official radiology notices from Grade-A Tertiary hospitals such as PUMCH, MRI rooms generate intense magnetic fields: phones, watches, magnetic cards, keys, coins, and metallic accessories are strictly prohibited inside, and any internal implants (pacemakers, cochlear implants, stents, clips, etc.) must be declared to radiology staff beforehand to verify MRI safety. CT scans require removing metal near the scanned area and wearing loose, metal-free clothing.",
+      "applicability": {
+        "who": "在公立医院接受 MRI、CT 或常规影像体检的境内外访客",
+        "when": "检查当日到院前及进入检查室前",
+        "conditions": [
+          "进入 MRI/CT 检查室前必须如实填写院方安全筛查表，并配合技师检查体内外金属情况",
+          "腹部或增强影像扫描的空腹/饮水及知情同意书要求须严格遵守该院放射科预约单"
+        ],
+        "limitations": [
+          "不同型号体内植入物的磁共振兼容性只能由放射科医师结合植入物原厂证件判断，本条目仅作行前行政提醒"
+        ]
+      },
+      "actionable_steps_zh": [
+        "检查当日穿着纯棉、宽松、易穿脱且无金属拉链、金属扣、亮片或金属托的衣物与平底鞋，尽量不佩戴贵重首饰赴院。",
+        "如体内曾植入心脏起搏器、除颤器、电子耳蜗、神经刺激器、动脉瘤夹、血管支架或人工关节等任何医疗器械，务必提前携带原厂材质证明/英文植入卡，在预约及检查前主动申报。",
+        "进入 MRI 扫描间前，按要求将手机、手表、银行卡/交通卡、钥匙、眼镜、假牙、发夹、皮带等全部存放在室外储物柜内。",
+        "若涉及需使用对比剂的增强影像检查，提前向院方医护如实告知过敏史、既往病史及当前日常用药，并由医师评估是否符合检查条件。"
+      ],
+      "actionable_steps_en": [
+        "Wear loose, comfortable cotton clothing and flat shoes without metal zippers, snaps, sequins, or underwires on exam day, and leave valuable jewelry at your hotel.",
+        "If you have any internal implant or device (pacemaker, defibrillator, cochlear implant, neurostimulator, aneurysm clip, stent, or orthopedic hardware), bring the manufacturer's implant card/material documentation and declare it before scheduling and scanning.",
+        "Before entering an MRI room, store all phones, watches, magnetic bank/transit cards, keys, glasses, removable dentures, hairpins, and belts in the outside locker as instructed.",
+        "For any contrast-enhanced scan, disclose all allergy histories, prior conditions, and current medications to hospital clinical staff in advance for physician screening."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿隐瞒体内金属植入物或将含磁条银行卡、电子设备带入 MRI 强磁场室，否则可能引发严重人身伤害、设备损毁或磁卡消磁。",
+        "本条目不提供任何关于对比剂临床评估或药物停用的医疗建议，相关决定完全由院方执业医师作出。"
+      ],
+      "structured_facts": {
+        "mri_prohibited_external_items": [
+          "手机、手表、电子设备",
+          "磁条银行卡与交通卡",
+          "钥匙、硬币、金属笔、打火机",
+          "眼镜、金属发夹、首饰、皮带、带金属圈文胸、可摘金属假牙"
+        ],
+        "mri_mandatory_implant_declaration": true,
+        "ct_metal_rule": "须移除扫描部位及附近的金属饰品、皮带、拉链与硬币以防金属伪影",
+        "recommended_attire": "纯棉宽松、无金属拉链/纽扣/亮片的便服及平底鞋",
+        "compliance_boundary": "non_clinical_administrative_logistics_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.pumch.cn/detail/12506.html",
+          "publisher": "北京协和医院官网（放射科MRI注意事项）",
+          "tier": "S1",
+          "excerpt": "官方发布磁共振（MRI）强磁场金属禁忌、体内植入物核验及随身物品存放安全规范。"
+        },
+        {
+          "url": "https://www.pumch.cn/detail/12503.html",
+          "publisher": "北京协和医院官网（放射科CT注意事项）",
+          "tier": "S1",
+          "excerpt": "官方发布CT检查金属物品摘除、腹部空腹准备及备孕/妊娠提前告知须知。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.checkup.special-scheduling-notices-and-past-records",
+      "domain": "care_and_wellness",
+      "subtopic": "health_checkup_scheduling_admin",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "孕期/备孕/经期体检项目行政排期告知与既往检查资料携带须知",
+      "title_en": "Special Scheduling Notices (Pregnancy/Menstruation) & Carrying Prior Records for Checkups",
+      "summary_zh": "公立三甲医院体检与放射科官方须知普遍规定：已孕、备孕或可能怀孕的女性须在预约和报到时主动告知前台及技师，按院方流程调整或回避含电离辐射（如X光、CT）及特定侵入性项目；处于生理期的女性通常需延后尿常规及妇科相关检查，待经期结束后按院方规定补检。同时建议携带既往影像报告与历年体检记录供接诊医师行政留档对比。",
+      "summary_en": "Official hospital checkup and radiology notices require pregnant, possibly pregnant, or trying-to-conceive visitors to notify registration and imaging staff upfront so ionizing-radiation items (X-ray, CT) and restricted procedures can be omitted or rescheduled per hospital protocol. Visitors on their menstrual period are typically instructed to defer urinalysis and gynecological items until after the period ends. Bringing prior imaging reports and past summaries helps physicians compare records.",
+      "applicability": {
+        "who": "计划在中国公立医院进行体检或医学影像检查的女性访客及持有海外既往病历的旅客",
+        "when": "预约前确认排期阶段及检查当日报到时",
+        "conditions": [
+          "具体退项退费、改期补检期限（如经期后3-5天）由各医院体检中心自行规定"
+        ],
+        "limitations": [
+          "本条目仅为院方通用行政排期与资料携带常识，具体项目取舍必须由院方执业医护人员当面核定"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如处于怀孕、备孕或疑似怀孕状态，在预约套餐及现场登记第一步即明确告知前台及放射科人员，核对可跳过或替换的项目及退费规则。",
+        "女性访客预约体检时尽量避开生理期；若体检当日恰逢经期，报到时告知导检人员，按院方规定办理相关单项延期补检或退项手续。",
+        "携带既往英文或中文体检总结、影像报告或电子光盘/片源（尤其是近1-3年的检查记录），便于院方在健康档案中进行纵向对照。"
+      ],
+      "actionable_steps_en": [
+        "If you are pregnant, trying to conceive, or suspect pregnancy, inform the booking desk and imaging technicians immediately to review item exclusions, rescheduling, or refund policies.",
+        "Schedule checkups outside your menstrual period where possible; if your period starts on exam day, notify the check-in nurse to arrange deferral or item adjustment according to hospital rules.",
+        "Bring copies of prior medical summaries or imaging reports (digital or printed) from the past 1-3 years for administrative record continuity."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在未告知怀孕或备孕状态的情况下自行进入放射科检查间。",
+        "补检期限通常有限（例如数周内有效），延期前请务必向体检中心确认补检截止日期。"
+      ],
+      "structured_facts": {
+        "pregnancy_disclosure_mandatory": true,
+        "menstruation_reschedule_typical_items": [
+          "尿常规检查",
+          "妇科相关体检项目"
+        ],
+        "prior_records_recommended": true,
+        "compliance_boundary": "non_clinical_administrative_logistics_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.hku-szh.org/xgdxszyy/ylfw/zlzx/tjzx/tjxz/content/post_777114.html",
+          "publisher": "香港大学深圳医院官网（体检中心须知）",
+          "tier": "S1",
+          "excerpt": "官方列明孕期/备孕女性放射类项目避检提示及经期尿检/妇科项目延后补检行政要求。"
+        },
+        {
+          "url": "https://www.pumch.cn/detail/12503.html",
+          "publisher": "北京协和医院官网",
+          "tier": "S1",
+          "excerpt": "放射科官方须知提醒备孕/妊娠提前告知，并建议就诊时携带过往影像检查资料供对比。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.insurance.public-imc-vs-domestic-basic-medicare",
+      "domain": "care_and_wellness",
+      "subtopic": "insurance_coverage_boundaries",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "公立三甲国际医疗部/特需服务费用属性：不纳入基本医保与自费/商保结算界限",
+      "title_en": "Public Hospital International/Special-Needs Wings: Out-of-Scope for Domestic Basic Medical Insurance",
+      "summary_zh": "根据国家及上海市医疗保障局等官方基本医保诊疗项目规定，公立医疗机构提供的“特需医疗服务”和“国际医疗部”属于超越基本医疗保障需求的市场调节价服务，明确属于基本医疗保险基金不予支付范围。境外短期访客无中国基本医保参保身份，赴公立医院无论普通门诊还是国际医疗部均须全额自费或由国际商业/旅行健康保险按保单条款赔付。",
+      "summary_en": "Under national and municipal basic medical insurance regulations (such as Shanghai Healthcare Security Administration rules), Special-Needs Medical Services and International Medical Departments at public hospitals operate under market-regulated pricing and are explicitly excluded from China's domestic basic medical insurance reimbursement. Short-term foreign visitors without Chinese social medical insurance must pay out-of-pocket or rely on international commercial/travel health insurance.",
+      "applicability": {
+        "who": "短期来华外籍旅客、在华参保外籍雇员及港澳台居民",
+        "when": "全年长期有效政策原则",
+        "conditions": [
+          "即便是在华依法参加中国城镇职工基本医保的外籍人士，在公立医院国际医疗部或特需门诊产生的费用原则上也不由基本医保统筹基金报销",
+          "商业健康保险能否覆盖公立医院国际部/特需部取决于个人保单条款（部分基础旅行险仅承保公立普通部或急诊，需行前核实）"
+        ],
+        "limitations": [
+          "具体城市对特需服务内部分配套检查/药品的医保个账支付细则偶有地方差异，须以当地医保局及院方收费处答复为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发来华前核查本人所持国际医疗险或海外旅行险保单条款，确认其是否包含“中国大陆公立医院国际部/特需部（VIP/International Ward）”、“常规体检”及“紧急医疗转运”。",
+        "如持有中国国内基本医保卡但在外籍窗口预约，提前向收费处确认所挂号别属于“普通门诊”还是“特需/国际门诊”，以免产生预期外的全自费账单。",
+        "就医前向医院收费窗口或官网核实基础诊查费标准，做到费用透明心中有数。"
+      ],
+      "actionable_steps_en": [
+        "Before traveling to China, review your travel or international health insurance policy to verify whether it covers public hospital 'International/VIP/Special-Needs' wings, routine checkups, or only standard public outpatient/emergency departments.",
+        "If you hold Chinese domestic social medical insurance as a resident expat, confirm with the hospital cashier whether your booked slot is standard outpatient or Special-Needs/International before registering.",
+        "Ask the hospital reception desk about consultation and registration fee schedules upfront for cost transparency."
+      ],
+      "pitfalls_or_warnings": [
+        "许多海外短期旅游保险保单在免责条款中将“高端私立医院”或“公立医院VIP/特需/国际部”设为高自付比例或除外责任，就医前务必致电保险公司客服核对网络白名单。",
+        "常规预防性健康体检通常不在普通旅行意外医疗险赔付范围内，多为个人自费或特定高端健康险福利。"
+      ],
+      "structured_facts": {
+        "domestic_basic_medicare_covers_ims": false,
+        "pricing_mechanism": "市场调节价（特需/国际医疗服务）",
+        "payment_sources_for_visitors": [
+          "个人全额自费",
+          "国际商业健康保险（直付或事后理赔，视保单条款）"
+        ],
+        "compliance_boundary": "non_clinical_insurance_admin_only"
+      },
+      "sources": [
+        {
+          "url": "https://ybj.sh.gov.cn/zlxm/20200602/12bb650ac827460eb0ef812f8ce2374d.html",
+          "publisher": "上海市医疗保障局官网",
+          "tier": "S1",
+          "excerpt": "明确基本医疗保险不予支付费用的诊疗项目和服务设施范围包含特需医疗服务项目。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/quickguideservices/medicalguide/index.html",
+          "publisher": "北京市人民政府英文网",
+          "tier": "S1",
+          "excerpt": "官方指南说明国际医疗部收费高于普通门诊，通常通过自费或合作商业保险结算。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.insurance.commercial-direct-billing-and-gop",
+      "domain": "care_and_wellness",
+      "subtopic": "insurance_direct_billing_logistics",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "国际商业医疗保险直付（Direct Billing）与担保函（GOP）预授权后勤流程",
+      "title_en": "International Commercial Health Insurance Direct Billing & Guarantee of Payment (GOP) Workflow",
+      "summary_zh": "北京协和医院、上海华山医院、上海瑞金医院、中日友好医院、港大深圳医院等公立三甲国际医疗部设有专门商业保险服务窗口，与多家国际健康险公司及第三方管理机构（TPA）建立直付结算合作。符合直付条件时，患者凭有效护照与保险卡登记，涉及大额检查或住院时由医院协助向保司申请担保函（GOP），现场仅需支付免赔额或自付比例部分，其余由院方与保司后台结算。",
+      "summary_en": "International Medical Departments at leading Grade-A Tertiary public hospitals (such as PUMCH, Huashan, Ruijin, China-Japan Friendship Hospital, and HKU-SZH) operate commercial insurance billing desks partnered with major international insurers and TPAs. Eligible patients present their passport and insurance card; for major procedures or inpatient admissions, the hospital coordinates a Guarantee of Payment (GOP) pre-authorization with the insurer so patients pay only deductibles/co-pays onsite.",
+      "applicability": {
+        "who": "持有高额国际商业医疗保险（且包含中国大陆直付网络）的境内外人士",
+        "when": "非紧急预约就医或住院前（须预留保司审核时间）",
+        "conditions": [
+          "目标公立医院国际医疗部必须在保司当期有效的直付合作名单（Direct Billing Network）内",
+          "大额影像检查、门诊手术及住院通常必须提前取得保司正式书面担保函（GOP），否则医院会要求先行自费垫付"
+        ],
+        "limitations": [
+          "各公立医院国际部的直付合作保司名录会动态更新（上海市政府英文网公示过瑞金/华山等院合作代表机构如 MSH China、Allianz Partners、Cigna-CMB、MediLink-Global、Ping An 等，但具体到单张保单仍须实时核验）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预约前致电保险卡背面的24小时客服热线，确认两件事：①目标公立医院国际医疗部是否在本人保单的直付网络内；②本次计划的门诊或检查是否需要提前申请预授权/担保函（GOP）。",
+        "就诊当日携带有效护照原件、电子或实体保险卡及已获批的 GOP 文件（如有），到国际医疗部“商业保险专窗”核验保单有效性并签署直付授权表。",
+        "诊疗结束后在商保窗口核对费用明细，仅现场支付保单约定的免赔额（Deductible）、自付比例（Co-insurance）或保单除外项目费用，签字确认后离院。"
+      ],
+      "actionable_steps_en": [
+        "Before booking, call your insurer's assistance line to confirm (1) that the specific public hospital international department is currently in your direct billing network, and (2) whether pre-authorization / a Guarantee of Payment (GOP) is required.",
+        "Bring your original passport, physical or digital insurance card, and any approved GOP letter to the hospital's Commercial Insurance Desk to verify coverage and sign the direct-billing claim form.",
+        "At checkout, review the itemized charges at the insurance desk, pay any applicable deductible, co-insurance, or non-covered items, and sign the settlement slip before leaving."
+      ],
+      "pitfalls_or_warnings": [
+        "直付不等于“零费用”：若存在未抵扣完的年度免赔额、共付比例或非承保项目，医院仍会要求现场支付或事后由保司追缴。",
+        "紧急夜间急诊往往来不及走实时 GOP 审核，建议同时备好国际信用卡或移动支付额度以备先垫付后理赔。"
+      ],
+      "structured_facts": {
+        "direct_billing_desk_available_at_major_public_ims": true,
+        "gop_required_typically_for": [
+          "住院安排（Inpatient Admission）",
+          "高额影像检查或门诊日间操作（视保单限额规定）"
+        ],
+        "required_documents_at_checkin": [
+          "有效护照原件",
+          "有效国际商业保险卡（实体或电子版）",
+          "预授权担保函（GOP，如保司要求）"
+        ],
+        "example_insurers_tpa_listed_by_shanghai_gov": [
+          "MSH China",
+          "Allianz Partners",
+          "Cigna-CMB Health",
+          "MediLink-Global",
+          "Ping An Health Insurance",
+          "AIA",
+          "Generali China",
+          "ICBC-AXA"
+        ],
+        "compliance_boundary": "non_clinical_insurance_admin_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.pumch.cn/department_ims/detail/18680.html",
+          "publisher": "北京协和医院官网（国际医疗部）",
+          "tier": "S1",
+          "excerpt": "官方发布国际医疗部商业保险直付流程、保卡核验及住院/大额项目担保函（GOP）协助指引。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241014/c1033495f786489db7adbad3a62c3ecf.html",
+          "publisher": "上海市人民政府英文网",
+          "tier": "S1",
+          "excerpt": "公示瑞金医院国际医疗部合作商业保险与TPA直付机构代表名单。"
+        },
+        {
+          "url": "https://www.zryhyy.com.cn/zryhyygjb/c103892/column_detail.shtml",
+          "publisher": "中日友好医院官网（国际部）",
+          "tier": "S1",
+          "excerpt": "公立三甲医院国际部商业保险窗口及结算服务公开指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.insurance.pay-and-claim-e-invoice-and-itemized-bill",
+      "domain": "care_and_wellness",
+      "subtopic": "insurance_reimbursement_documents",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "非直付“先垫付后理赔”必备凭证：医疗收费电子票据与费用明细清单指引",
+      "title_en": "Pay-and-Claim Reimbursement Essentials: Official Electronic Medical Invoices & Itemized Bills",
+      "summary_zh": "自财政部、国家卫健委、国家医保局全面推行医疗收费电子票据改革（财综〔2019〕29号）以来，中国公立医院已全面启用与纸质发票具有同等法律效力的全国统一《医疗收费电子票据》及《医疗收费明细（电子）》。采用“先垫付、后理赔”的外籍访客离院前务必集齐电子票据、费用明细清单及加盖医院公章/专用章的门诊或住院病历摘要。",
+      "summary_en": "Following China's nationwide medical e-invoice reform (Ministry of Finance / NHC / NHSA Notice Cai Zong [2019] No. 29), public hospitals issue standardized Electronic Medical Invoices and Electronic Itemized Fee Breakdowns carrying the same legal validity as paper receipts. Visitors filing pay-and-claim reimbursements must collect the e-invoice, itemized fee statement, and stamped medical record summary before leaving the hospital.",
+      "applicability": {
+        "who": "采用自费垫付后向境外商业保险、旅行险或雇主申请报销的来华人士",
+        "when": "每次门诊结算、检查缴费或出院结账离院前",
+        "conditions": [
+          "电子票据可通过医院官方公众号、小程序、自助机打印或电子票夹下载，并支持财政部全国统一查验平台核验真伪",
+          "境外保险公司通常要求同时提交正式发票（Official Invoice）、逐项费用清单（Itemized Bill）及对应病历记录"
+        ],
+        "limitations": [
+          "部分海外保险公司可能要求纸质打印件加盖医院收费专用章或要求附带英文译件，务必提前确认保司提交格式"
+        ]
+      },
+      "actionable_steps_zh": [
+        "每次在公立医院完成结算后，当场在收费窗口、自助机或医院官方微信/APP中获取两份文件：①《医疗收费电子票据》（可按需在窗口打印纸质换开件）；②《医疗费用明细清单》（Itemized Bill）。",
+        "同步向诊室或病历服务窗口索取完整的门诊病历、检查检验结果报告单及（如有）出院小结，并核对患者姓名拼写、护照号与就诊日期准确无误。",
+        "如海外保险公司需核验电子票据真伪，可告知其通过国家财政部全国财政电子票据查验系统或“财政票据”微信官方查验通道扫码核实。",
+        "妥善保存所有原始PDF文件及清晰的纸质扫描件，按保司规定时限提交理赔。"
+      ],
+      "actionable_steps_en": [
+        "After every payment, obtain two billing documents from the cashier, kiosk, or hospital app/WeChat: (1) the official Electronic Medical Invoice (printed copy available at the window upon request) and (2) the detailed Itemized Fee Breakdown.",
+        "Collect copies of the outpatient record, test/imaging reports, and discharge summary (if applicable), verifying that your passport name spelling, passport number, and visit dates match across all documents.",
+        "If your insurer needs receipt verification, the official Ministry of Finance electronic bill verification channel (QR code on the e-invoice) confirms authenticity.",
+        "Retain original digital PDFs and high-resolution scans and submit within your insurer's filing deadline."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿只保留POS机刷卡小票或微信/支付宝转账截图——支付凭证不能替代财政统一监制的《医疗收费电子票据》与费用明细清单。",
+        "离开医院后跨城补打纸质盖章清单流程繁琐，建议离院当天在收费处与国际部窗口一次核对齐全。"
+      ],
+      "structured_facts": {
+        "policy_document": "《关于全面推行医疗收费电子票据管理改革的通知》（财综〔2019〕29号）",
+        "legal_equivalence_to_paper": true,
+        "core_reimbursement_documents": [
+          "医疗收费电子票据（Official Medical E-Invoice）",
+          "医疗收费明细清单（Itemized Bill）",
+          "门急诊病历 / 出院记录 / 检查报告单"
+        ],
+        "official_verification_note": "支持全国财政电子票据查验平台及“财政票据”官方微信扫码查验",
+        "compliance_boundary": "non_clinical_insurance_admin_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.pumch.cn/department_ims/detail/39883.html",
+          "publisher": "北京协和医院官网（国际医疗部）",
+          "tier": "S1",
+          "excerpt": "官方发布医疗收费电子票据获取、打印、法律效力及财政部电子票据查验通道指引。"
+        },
+        {
+          "url": "https://www.zryhyy.com.cn/zryh/c100021/202501/35b2831565ff42149cf096f38a86cc51.shtml",
+          "publisher": "中日友好医院官网",
+          "tier": "S1",
+          "excerpt": "官方说明医疗收费电子票据与传统纸质票据同等法律效力及下载打印途径。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.insurance.english-medical-report-and-translation-logistics",
+      "domain": "care_and_wellness",
+      "subtopic": "english_report_and_translation_logistics",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "英文体检报告/病历摘要申领与涉外理赔翻译后勤须知",
+      "title_en": "Requesting English Checkup Reports, Medical Summaries & Translation Logistics for Overseas Claims",
+      "summary_zh": "公立三甲医院的国际医疗部通常可在预约或接诊时应申请出具英文或中英文对照的门诊摘要、体检总结及理赔证明表格；而普通公立门诊出具的病历、检验单及电子发票默认全中文。若海外保险公司要求英文材料且院方不提供直接英文版本，访客需预留时间委托具备资质的正规翻译机构进行盖章翻译（是否需要公证须事先向保司确认）。",
+      "summary_en": "International Medical Departments at top Grade-A Tertiary hospitals can generally issue English or bilingual visit summaries, checkup reports, and insurer claim forms upon advance request, whereas standard public outpatient wings issue Chinese-only records and e-invoices. Where overseas insurers require English documents not issued directly by the hospital, visitors should budget time for certified translation by a licensed translation agency (confirm notarization requirements with your insurer first).",
+      "applicability": {
+        "who": "需要向境外保险公司、海外雇主或原居住国接诊机构提交英文医疗/体检行政文档的访客",
+        "when": "预约国际部或体检前，以及就诊结束申请文书时",
+        "conditions": [
+          "英文摘要或体检总检英文翻译通常需在预约或面诊伊始向医院前台提出申请，部分医院会收取相应英文文书服务费",
+          "医院普通部病历默认中文，不可现场临时要求普通门诊医师手写完整英文翻译件"
+        ],
+        "limitations": [
+          "各医院英文报告出具工作日（通常数天至两周不等）、邮寄方式及加急费用标准不统一，具体数值标记为 null，须直接向目标院方核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若行程明确需要英文体检报告或英文病历摘要，优先选择公立三甲医院国际医疗部并在预约时书面确认：是否出具英文版、出报告需要几个工作日、是否支持顺丰/国际快递寄送或电子加密发送。",
+        "若海外保险公司有专属英文理赔表（Claim Form）需接诊医生签字确认就诊事实，就诊当日提前将表格交由国际部服务台按院方规定流程办理。",
+        "如在普通公立门诊仅拿到中文病历、中文检验单与中文电子票据，先联系保险公司确认其是否接受原件（部分跨国险企内置中文审核团队），确需翻译时选择有正规营业执照与翻译专用章的机构办理，避免自行机翻引发拒赔。"
+      ],
+      "actionable_steps_en": [
+        "If you require an English checkup report or medical summary, book through a public hospital's International Medical Department and confirm upfront whether English documents are issued, how many business days they take, and whether encrypted digital delivery or courier shipping is offered.",
+        "If your overseas insurer requires an Attending Physician Statement or standard Claim Form signed by the clinic, present the blank form at the IMC reception desk during your visit rather than after departing China.",
+        "If you only hold Chinese-language records from a standard public outpatient clinic, ask your insurer first whether they accept Chinese originals (many international insurers have Chinese-reading claims adjusters); if English translation is required, use a registered translation agency with an official translation stamp."
+      ],
+      "pitfalls_or_warnings": [
+        "体检报告出具往往需要数个工作日（影像及实验室复核后方能总检），短期在华游客若计划离境前拿到纸质英文报告，务必提前向体检中心核实确切出报告日期。",
+        "切勿自行修改或涂改医院原始病历及电子票据内容，任何涂改均会导致理赔无效。"
+      ],
+      "structured_facts": {
+        "public_ims_english_summary_generally_requestable": true,
+        "standard_public_opd_default_language": "Chinese (zh-CN)",
+        "verified_english_report_turnaround_days": null,
+        "verified_translation_fee_cny": null,
+        "compliance_boundary": "non_clinical_administrative_logistics_only"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/quickguideservices/medicalguide/index.html",
+          "publisher": "北京市人民政府英文网",
+          "tier": "S1",
+          "excerpt": "官方指南说明非直付情形下需收集正式发票、费用明细及英文病历资料以便向境外商业保险提交理赔。"
+        },
+        {
+          "url": "https://www.shanghai.gov.cn/nw4411/20251207/21acd4f026654d96a09f1769342d1f9c.html",
+          "publisher": "上海市人民政府官网",
+          "tier": "S1",
+          "excerpt": "介绍上海地方标准《国际医疗服务规范》对国际医疗部多语种服务与商保配套全流程的规范要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_english_report_turnaround_days",
+        "verified_translation_fee_cny"
+      ]
+    },
+    {
+      "id": "care.insurance.medical-record-copying-and-authorization",
+      "domain": "care_and_wellness",
+      "subtopic": "medical_record_copying_regulations",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "公立医院病历资料复印法定范围、护照核验与代办授权委托书规范",
+      "title_en": "Hospital Medical Record Copying Rules: Passport Verification & Power of Attorney for Third-Party Pickup",
+      "summary_zh": "依据国家卫生健康委《医疗机构病历管理规定》（2013年版），医疗机构依法向患者本人或其合法委托代理人提供门（急）诊病历、入院记录、检验检查报告单、出院记录、医学影像资料等客观病历资料复制服务。外籍人士可使用有效护照原件办理；如委托他人（如家属或合规陪诊机构人员）代为复印领取，必须提供双方有效证件原件及患者亲笔签名的《授权委托书》。",
+      "summary_en": "Under the National Health Commission's Regulations on Medical Record Management in Medical Institutions (2013 edition), hospitals provide copies of statutory medical records (outpatient records, admission/discharge summaries, lab/pathology/imaging reports, consent forms, etc.) to patients or their authorized representatives. Foreign visitors verify identity using an original valid passport; any third-party proxy pickup requires both parties' valid IDs and a written Authorization Letter signed by the patient.",
+      "applicability": {
+        "who": "需要复印留存中国公立医院门诊/住院病历用于境外理赔或个人归档的患者本人及其合法委托代理人",
+        "when": "门诊结束后或住院病历完成归档质控后（住院归档通常需出院后若干工作日，以各院病案室公告为准）",
+        "conditions": [
+          "必须携带有效法定身份证件原件（外籍人士为护照原件）",
+          "代办人必须同时出示患者证件、代办人证件及载明具体委托事项与权限的亲笔签名授权委托书（部分医院提供官方制式委托书PDF下载）"
+        ],
+        "limitations": [
+          "医疗机构仅允许依法复制规定范围内的病历资料，且通常会收取按地方物价部门核定的复印工本费",
+          "若在出院后急需离境，可提前向病案室咨询是否支持官方线上申请邮寄服务（跨境邮寄可行性因院而异）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "离院前向医院病案室（Medical Records Office）或国际部前台确认病历归档周期、窗口办公时间及复印收费方式。",
+        "本人办理时携带护照原件及住院号/就诊卡号前往病案室窗口；如本人已离境或不便到场，提前下载该医院官方制式《病历复印授权委托书》（例如港大深圳医院官网提供标准委托书模板），由患者本人亲笔签名并明确限定委托权限仅为复印领取病历。",
+        "代理人携双方有效身份证件原件及签署完毕的授权委托书到院核验领取，核对页数与病案室盖章完整。"
+      ],
+      "actionable_steps_en": [
+        "Before leaving the hospital, ask the Medical Records Office (病案室) or IMC desk about record-archiving lead times, counter hours, and copying fees.",
+        "For in-person pickup, present your original valid passport and patient/admission ID. For third-party proxy pickup, download the hospital's official Authorization Letter template (such as the template published on HKU-SZH's website), sign it personally, and specify the exact scope (copying/collecting records only).",
+        "The authorized proxy must bring both original valid IDs and the signed Authorization Letter, and verify that all copied pages bear the hospital's official medical-records stamp."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿将空白签名纸或宽泛的“全权代理书”交给陌生人或陪诊员；委托书必须限定为具体医院、具体日期的“病历资料复印与领取”。",
+        "口头委托或仅凭微信聊天截图无法通过公立医院病案室法定核验。"
+      ],
+      "structured_facts": {
+        "governing_regulation": "《医疗机构病历管理规定》（2013年版）",
+        "passport_accepted_as_valid_id": true,
+        "proxy_required_documents": [
+          "患者本人有效身份证件（护照）",
+          "代理人有效身份证件原件",
+          "患者本人亲笔签名的书面授权委托书（载明委托事项与权限）"
+        ],
+        "statutory_copyable_records": [
+          "门（急）诊病历",
+          "住院志（入院记录）与出院记录",
+          "体温单、医嘱单、手术及麻醉记录",
+          "各类知情同意书",
+          "病理、检验等辅助检查报告单与医学影像资料"
+        ],
+        "compliance_boundary": "non_clinical_administrative_logistics_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/yzygj/c100068/201312/c9955f0471c04450a9f9ab74648fbdd4.shtml",
+          "publisher": "国家卫生健康委员会官网",
+          "tier": "S1",
+          "excerpt": "官方发布《医疗机构病历管理规定》（2013年版），明文规定申请主体、有效身份证明、委托代理手续及可复制病历资料清单。"
+        },
+        {
+          "url": "https://www.hku-szh.org/attachment/0/71/71902/776793.pdf",
+          "publisher": "香港大学深圳医院官网",
+          "tier": "S1",
+          "excerpt": "医院官方提供的病历资料复印代办授权委托书标准范本。"
+        },
+        {
+          "url": "https://www.bjdth.com.cn/Html/News/Articles/6771.html",
+          "publisher": "首都医科大学附属北京地坛医院官网",
+          "tier": "S1",
+          "excerpt": "公立三甲医院病历复印窗口须知，明确护照作为有效证件及代理人授权委托书实操要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.insurance.international-payment-methods-at-public-hospitals",
+      "domain": "care_and_wellness",
+      "subtopic": "hospital_payment_logistics",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "公立三甲医院及国际医疗部跨境支付方式与结算行政常识",
+      "title_en": "Payment Methods at Public Tertiary Hospitals & International Medical Wings for Foreign Visitors",
+      "summary_zh": "根据北京、上海等地方政府官方外籍就医指南，中国公立医院普遍支持人民币现金、银联卡、绑定境外银行卡的支付宝（Alipay）及微信支付（WeChat Pay）结算，且大型三甲医院国际医疗部通常配备支持 Visa/Mastercard 等国际银行卡的 POS 终端。但普通公立门诊窗口并非全部支持境外外币信用卡直刷，建议提前准备多元支付方式并确认单笔限额。",
+      "summary_en": "Per official municipal expat medical guides in Beijing and Shanghai, Chinese public hospitals widely accept RMB cash, UnionPay cards, and Alipay/WeChat Pay linked to international bank cards, while major public hospital International Medical Departments generally offer POS terminals supporting Visa/Mastercard. Because standard public outpatient counters may not always accept foreign credit cards directly, visitors should prepare backup payment options and check transaction limits.",
+      "applicability": {
+        "who": "未持有中国内地银行卡的短期来华外籍旅客及港澳台访客",
+        "when": "挂号缴费、检查缴费、药房结算及体检预付环节",
+        "conditions": [
+          "支付宝/微信绑定境外信用卡消费存在发卡行及平台单笔/单日风控限额及超过特定金额后的外卡服务费，涉及大额体检或住院预缴押金时需提前与发卡行确认授权",
+          "人民币现金在所有中国公立医院人工收费窗口均依法通用"
+        ],
+        "limitations": [
+          "具体某家医院普通窗口是否具备外卡 POS 机以及住院押金金额因院而异，未核实的单一医院押金标准不作假设"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到院前提前在支付宝（Alipay）和微信支付（WeChat Pay）内完成实名认证并绑定境外 Visa/Mastercard 信用卡，同时携带实体国际信用卡及适量人民币现金作为兜底。",
+        "如计划支付大额健康体检费用或住院预交金，提前通知境外发卡银行开通中国境内大额交易权限，避免刷卡触发反欺诈拦截。",
+        "若在公立医院普通门诊使用外卡受限，可直接前往人工收费窗口通过人民币现金或已绑外卡的扫码支付完成缴费。"
+      ],
+      "actionable_steps_en": [
+        "Set up and verify Alipay and WeChat Pay linked to your international bank card before visiting, and carry both a physical Visa/Mastercard and sufficient RMB cash as fallback.",
+        "Before paying large checkup fees or inpatient deposits, notify your home card issuer to avoid overseas anti-fraud blocks and verify daily spending caps.",
+        "If an automated kiosk or ordinary public counter does not accept a physical foreign card, go to the manual cashier window to pay via RMB cash or international-card-linked mobile QR payment."
+      ],
+      "pitfalls_or_warnings": [
+        "公立医院内部分自助机仅支持微信/支付宝扫码或银联卡，外籍持实体 Visa/Mastercard 刷卡通常须前往国际医疗部专窗或指定人工收费台。",
+        "切勿将个人银行卡密码或手机支付密码交予任何陌生人或代办人员代操作。"
+      ],
+      "structured_facts": {
+        "accepted_methods_public_ims": [
+          "人民币现金（RMB Cash）",
+          "银联卡（UnionPay）",
+          "支付宝 / 微信支付（支持绑定境外国际卡）",
+          "国际信用卡 POS（Visa / Mastercard，主流三甲国际部普遍支持，赴院前仍建议确认）"
+        ],
+        "standard_opd_foreign_card_pos_universal": false,
+        "verified_inpatient_deposit_cny": null,
+        "compliance_boundary": "non_clinical_administrative_logistics_only"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/quickguideservices/medicalguide/index.html",
+          "publisher": "北京市人民政府英文网",
+          "tier": "S1",
+          "excerpt": "官方指南列明北京公立医院与国际医疗部支持人民币现金、银联、国际信用卡（Visa/Mastercard）、微信支付及支付宝。"
+        },
+        {
+          "url": "https://wb.beijing.gov.cn/home/dwhz/zczx/lqjs/202507/t20250728_4160417.html",
+          "publisher": "北京市人民政府外事办公室官网",
+          "tier": "S1",
+          "excerpt": "介绍北京市推进外籍人士就医国际卡支付及多语种便利化服务的最新进展。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_inpatient_deposit_cny"
+      ]
+    },
+    {
+      "id": "care.checkup.community-traveler-public-vs-intl-tradeoffs",
+      "domain": "care_and_wellness",
+      "subtopic": "traveler_administrative_tradeoffs",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "境外旅客社区经验：公立普通门诊/体检部与国际医疗部的行政动线权衡",
+      "title_en": "Traveler Community Experience: Administrative Tradeoffs Between Standard Public Outpatient Wings and International Departments",
+      "summary_zh": "来自海外来华旅客公开社区（Reddit r/chinatravelhelp 等）的实操反馈显示：中国公立三甲医院普通门诊设备先进、检查出结果效率高且费用相对较低，但人流量大、候诊私密性较弱、且线上挂号到叫号全程几乎纯中文，对不会中文的旅客门槛较高；而公立医院国际医疗部虽然费用明显更高，但具备英语接待、独立候诊区、预约制短等候以及更完善的英文文书/商保对接。",
+      "summary_en": "Public traveler discussions (e.g., Reddit r/chinatravelhelp) report that standard outpatient departments at Chinese Grade-A Tertiary public hospitals offer fast diagnostics and low out-of-pocket costs, but involve heavy crowds, limited consultation privacy, and near-total Chinese-language digital workflows. By contrast, public hospital International Medical Departments cost significantly more but offer appointment-based shorter waits, English-speaking staff, private spaces, and smoother commercial insurance/English paperwork handling.",
+      "applicability": {
+        "who": "不会中文或初次在中国公立医院办理非紧急体检/门诊的外籍自助旅客",
+        "when": "非紧急场景下决定挂号通道前（此为社区经验，不代表医院官方政策）",
+        "conditions": [
+          "社区个案受具体城市、医院及就诊时段影响较大，不同医院普通部与国际部的实际排队时长差异明显"
+        ],
+        "limitations": [
+          "本条目属于 S3 社区体验归纳，不可替代目标医院官方发布的服务条款、收费标准与排班信息"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若无中文流利同行者、且持有覆盖公立国际部的商业保险或需要英文理赔报告，优先考虑直接预约公立三甲国际医疗部。",
+        "若选择费用较低的公立普通门诊，务必提前预留充足半天时间，准备好护照原件、离线/在线翻译软件，并在到院前先查询该院是否支持外籍护照小程序预约或清晨人工挂号。",
+        "在普通门诊诊室问诊时可礼貌使用双语翻译工具清晰传达行政需求（如询问缴费地点、检查楼层和取报告时间）。"
+      ],
+      "actionable_steps_en": [
+        "If you do not speak Chinese, hold commercial insurance covering public international wings, or need English claim documentation, prioritize booking a public Grade-A hospital's International Medical Department directly.",
+        "If opting for a lower-cost standard public outpatient clinic, allocate at least half a day, carry your original passport and a translation app, and verify beforehand whether foreign passports require morning manual-counter registration.",
+        "Use a translation app politely to confirm administrative logistics (cashier location, test floor, and report pickup time) at each step."
+      ],
+      "pitfalls_or_warnings": [
+        "社区经验存在时效与个体差异，切勿将单一网友分享的费用或排队时间视作官方保证。",
+        "此条目仅讨论就医行政动线与语言体验，不对任何医院的临床水平或诊疗方案作比较评价。"
+      ],
+      "structured_facts": {
+        "evidence_limitation": "S3 境外旅客公开社区分享，仅反映一般性行政与语言体验，非医院官方承诺",
+        "standard_public_opd_traits_reported": [
+          "费用相对低、检验检查流转快",
+          "院内人流密集、问诊节奏快、中文界面为主"
+        ],
+        "public_ims_traits_reported": [
+          "费用显著高于普通门诊",
+          "预约制等候较短、英语沟通与商保/英文摘要流程更顺畅"
+        ],
+        "compliance_boundary": "non_clinical_community_logistics_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravelhelp/comments/1pw71lf/a_foreigners_guide_to_using_local_public/",
+          "publisher": "Reddit r/chinatravelhelp（公开社区帖子）",
+          "tier": "S3",
+          "excerpt": "外籍旅客分享持护照使用中国公立医院门诊挂号、小程序及翻译软件应对语言门槛的实操经验。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

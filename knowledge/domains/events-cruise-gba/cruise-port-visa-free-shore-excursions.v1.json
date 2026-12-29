@@ -1,0 +1,1125 @@
+{
+  "version": 1,
+  "domain": "events_cruise_gba",
+  "pack_id": "kb18-cruise-port-visa-free-shore-excursions",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "cruise.policy.15-day-visa-free-13-ports",
+      "domain": "policies_safety",
+      "subtopic": "cruise_visa_free_policy",
+      "cities": [
+        "tianjin",
+        "dalian",
+        "shanghai",
+        "lianyungang",
+        "wenzhou",
+        "zhoushan",
+        "xiamen",
+        "qingdao",
+        "guangzhou",
+        "shenzhen",
+        "beihai",
+        "haikou",
+        "sanya",
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "中国13个邮轮口岸15天外国旅游团入境免签官方政策",
+      "title_en": "China 15-Day Visa-Free Policy for Foreign Cruise Tour Groups Across 13 Designated Ports",
+      "summary_zh": "自2024年5月15日起，国家移民管理局全面实施外国旅游团乘坐邮轮入境免签政策：2人及以上且由中国境内旅行社组织接待的外国旅游团，可从天津、大连、上海、连云港、温州、舟山、厦门、青岛、广州、深圳、北海、海口、三亚共13个邮轮口岸免办签证整团入境，停留不超过15天，活动范围为11个沿海省（区、市）及北京市，且须随同一邮轮前往下一港直至本次邮轮出境。",
+      "summary_en": "Effective May 15, 2024, China's National Immigration Administration (NIA) allows foreign tour groups of two or more organized and received by a registered Chinese travel agency to enter visa-free via 13 designated coastal cruise ports (Tianjin, Dalian, Shanghai, Lianyungang, Wenzhou, Zhoushan, Xiamen, Qingdao, Guangzhou, Shenzhen, Beihai, Haikou, and Sanya) for up to 15 days across China's 11 coastal provinces/municipalities plus Beijing, provided the group travels together on the same cruise ship until departure from China.",
+      "applicability": {
+        "who": "乘坐国际邮轮抵达中国沿海邮轮口岸的外国旅游团（2人及以上）",
+        "when": "2024年5月15日起长期施行，适用全年邮轮航季",
+        "conditions": [
+          "必须由中国境内合法注册旅行社组织或接待",
+          "成团人数为2人及以上并整团出入境",
+          "必须随同一艘邮轮前往下一挂靠港直至乘该邮轮离开中国"
+        ],
+        "limitations": [
+          "不适用于未参加境内旅行社接待的散客自由行旅客（除非另行符合单方面免签、过境免签或持有效中国签证）",
+          "活动区域仅限天津、河北、辽宁、上海、江苏、浙江、福建、山东、广东、广西、海南11个沿海省（区、市）及北京市，不可前往内陆其他省份"
+        ]
+      },
+      "actionable_steps_zh": [
+        "登船前向邮轮公司或中国境内合资格地接旅行社确认团签名单申报截止时间，并提交护照资料页。",
+        "核对行程是否全程随同一邮轮出入中国；若计划在某中国港口提前离船改乘飞机出境，不得使用15天邮轮团签，须改办签证或评估240小时过境免签/单方面免签资格。",
+        "下船岸上游全程与团组及持证导游保持同行，避免离团前往非授权内陆城市。"
+      ],
+      "actionable_steps_en": [
+        "Confirm passenger manifest submission deadlines with your cruise line or licensed Chinese receiving travel agency prior to embarkation and provide passport bio-page details.",
+        "Verify that you will depart China on the same cruise vessel; passengers disembarking permanently to fly out must instead qualify under unilateral visa-free entry, 240-hour visa-free transit, or hold a Chinese visa.",
+        "Remain with your registered tour group and licensed guide during shore excursions and stay strictly within the 11 coastal provincial-level regions and Beijing."
+      ],
+      "pitfalls_or_warnings": [
+        "最大误区是将“15天邮轮免签”误解为散客自由下船免签；无中国境内旅行社组织接待、单人散客不能凭该政策入境。",
+        "不可中途离团脱船改乘国际航班离境，违者可能构成非法滞留或违反入境条件。"
+      ],
+      "structured_facts": {
+        "effective_date": "2024-05-15",
+        "max_stay_days": 15,
+        "min_group_size": 2,
+        "chinese_agency_required": true,
+        "same_vessel_exit_required": true,
+        "designated_cruise_ports_count": 13,
+        "designated_cruise_ports": [
+          "Tianjin",
+          "Dalian",
+          "Shanghai",
+          "Lianyungang",
+          "Wenzhou",
+          "Zhoushan",
+          "Xiamen",
+          "Qingdao",
+          "Guangzhou",
+          "Shenzhen",
+          "Beihai",
+          "Haikou",
+          "Sanya"
+        ],
+        "permitted_regions": [
+          "Beijing",
+          "Tianjin",
+          "Hebei",
+          "Liaoning",
+          "Shanghai",
+          "Jiangsu",
+          "Zhejiang",
+          "Fujian",
+          "Shandong",
+          "Guangdong",
+          "Guangxi",
+          "Hainan"
+        ],
+        "individual_walkoff_allowed_under_this_policy": false
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147413/c160799/content.html",
+          "publisher": "National Immigration Administration (NIA)",
+          "tier": "S1",
+          "excerpt": "Effective May 15, 2024, foreign tour groups of two or more organized by Chinese travel agencies may enter visa-free through 13 designated cruise ports for up to 15 days across coastal provincial-level regions and Beijing."
+        },
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1651383/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "自2024年5月15日起全面实施外国旅游团乘坐邮轮入境免签政策，覆盖天津、大连、上海、连云港、温州、舟山、厦门、青岛、广州、深圳、北海、海口、三亚等13个邮轮口岸。"
+        },
+        {
+          "url": "https://english.www.gov.cn/policies/policywatch/202405/16/content_WS66455bc2c6d0868f4e8e724a.html",
+          "publisher": "State Council of the People's Republic of China (gov.cn)",
+          "tier": "S1",
+          "excerpt": "Policy briefing on the nationwide implementation of the 15-day visa-free policy for foreign cruise tour groups and added transit visa-free cruise ports."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cruise.policy.240-hour-transit-vs-unilateral-free",
+      "domain": "policies_safety",
+      "subtopic": "cruise_visa_decision_tree",
+      "cities": [
+        "shanghai",
+        "tianjin",
+        "dalian",
+        "lianyungang",
+        "wenzhou",
+        "zhoushan",
+        "xiamen",
+        "qingdao",
+        "guangzhou",
+        "shenzhen",
+        "beihai",
+        "haikou",
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "邮轮散客独立下船合规路径：单方面30天免签 vs 240小时过境免签 vs 15天邮轮团签",
+      "title_en": "Independent Shore Access Decision Matrix: 30-Day Unilateral Visa-Free vs. 240-Hour Visa-Free Transit vs. 15-Day Cruise Group Exemption",
+      "summary_zh": "外籍邮轮旅客若希望不跟团独立下船游览或离船中转，须依据国籍与航线选择正确通道：（1）属于中国单方面30天免签或互免签证国家持普通护照者，可自由独立下船并在全国合规通行；（2）符合过境免签国籍且航线满足“A国/地区→中国适用口岸→第三国/地区（含港澳）”联程条件者，可申请2024年12月17日起升级的240小时（10天）过境免签并允许跨24省区市活动；（3）不满足前两项者，须提前办妥中国旅游签证（L签）或加入境内旅行社组织接待的15天邮轮免签旅游团。",
+      "summary_en": "Foreign cruise passengers wishing to disembark independently without a Chinese-agency tour group must qualify under a separate legal pathway: (1) nationals eligible for China's 30-day unilateral or mutual visa-free entry may explore independently; (2) eligible nationals on an A-to-China-to-C itinerary (Hong Kong and Macao qualify as distinct regions) with confirmed onward tickets may use the 240-hour (10-day) visa-free transit policy launched December 17, 2024 across designated ports and 24 provincial regions; (3) all others must hold a pre-arranged Chinese visa or join a registered 15-day cruise tour group.",
+      "applicability": {
+        "who": "计划在中国邮轮靠泊港自主岸上游或下船转机/换乘的外籍旅客",
+        "when": "2024年12月17日240小时过境免签施行及2025年11月5日扩至65口岸后适用",
+        "conditions": [
+          "240小时过境免签必须持有效国际旅行证件及已确定日期、座位的240小时内前往第三国（地区）联程客票（含船票/机票/车票）",
+          "2024年5月15日起已将大连、连云港、温州、舟山、广州、深圳、北海7个邮轮口岸纳入过境免签适用范围"
+        ],
+        "limitations": [
+          "往返同一海外母港且不经停第三国/地区（例如日本→上海→日本）的闭环邮轮不符合240小时过境免签的“前往第三国（地区）”要件",
+          "各国免签清单随双边及国家移民管理局动态调整，出发前务必核对最新国籍名单"
+        ]
+      },
+      "actionable_steps_zh": [
+        "登船前先确认自己护照是否属于中国最新单方面30天免签或互免签证国家。",
+        "若拟用240小时过境免签，核查邮轮前一港与下一离境港是否分属两个不同国家或地区（港澳台可作为第三地区），并准备纸质联程行程单或船票确认件。",
+        "若走闭环往返同一国航线且无单方面免签资格，必须提前在出发地申请中国签证或预订含15天邮轮团签资质的岸上游团队。"
+      ],
+      "actionable_steps_en": [
+        "Verify whether your ordinary passport qualifies for China's current 30-day unilateral or mutual visa-free lists before sailing.",
+        "For 240-hour visa-free transit, confirm that the port before China and the destination after China are two different countries or regions (Hong Kong, Macao, and Taiwan count as distinct regions) and carry printed confirmed onward tickets.",
+        "If sailing a round-trip closed-loop voyage returning directly to the same country without unilateral visa-free eligibility, obtain a Chinese visa in advance or book a qualified 15-day cruise group excursion."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在闭环航线（如东京→上海→冲绳）下误以为可以走240小时过境免签独立下船，边检会因前后均为同一国家而拒绝过境免签入境。",
+        "具体港口能否受理240小时过境免签以国家移民管理局最新65个适用口岸名单为准，登船前应向船方复核。"
+      ],
+      "structured_facts": {
+        "transit_visa_free_hours": 240,
+        "transit_policy_upgrade_date": "2024-12-17",
+        "transit_ports_total_after_nov2025": 65,
+        "transit_cross_province_regions": 24,
+        "seven_cruise_ports_added_may2024": [
+          "Dalian",
+          "Lianyungang",
+          "Wenzhou",
+          "Zhoushan",
+          "Guangzhou",
+          "Shenzhen",
+          "Beihai"
+        ],
+        "closed_loop_same_country_eligible_for_transit": false,
+        "current_eligible_nationalities_list": null
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147413/c183100/content.html",
+          "publisher": "National Immigration Administration (NIA)",
+          "tier": "S1",
+          "excerpt": "NIA expanded and optimized the visa-free transit policy to 240 hours (10 days) with cross-provincial travel permitted across 24 provincial-level regions."
+        },
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1751138/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "自2025年11月5日起新增5个广东省毗邻港澳口岸为240小时过境免签入境口岸，全国适用口岸总数增至65个。"
+        },
+        {
+          "url": "https://us.china-embassy.gov.cn/eng/lsfw/zj/qz2021/202405/t20240515_11305184.htm",
+          "publisher": "Embassy of the PRC in the United States",
+          "tier": "S1",
+          "excerpt": "Seven cruise ports—Dalian, Lianyungang, Wenzhou, Zhoushan, Guangzhou, Shenzhen, and Beihai—were newly added to China's visa-free transit port list alongside the 15-day cruise tour group policy."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current_eligible_nationalities_list"
+      ]
+    },
+    {
+      "id": "cruise.port.shanghai-wusongkou-transfer",
+      "domain": "transport",
+      "subtopic": "cruise_port_transfer",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海吴淞口国际邮轮港下船进城交通与地铁3号线接驳实操",
+      "title_en": "Shanghai Wusongkou International Cruise Terminal: Disembarkation Transit & Metro Line 3 Connection",
+      "summary_zh": "上海吴淞口国际邮轮港位于宝山区宝杨路1号，距市中心（外滩/人民广场）约25公里，为亚洲重要大型邮轮母港。由于航站楼位于栈桥外端且无地铁站直接落于港内，旅客下船后需通过港内接驳短驳巴士、周边常规公交（如宝山29路/160路）或短途出租车至地铁3号线宝杨路站换乘进城，或直接从航站楼官方出租车/网约车区乘车赴市区（非高峰约25–45分钟，高峰时段明显延长）。",
+      "summary_en": "Located at No. 1 Baoyang Road in Baoshan District roughly 25 km north of central Shanghai (The Bund / People's Square), Shanghai Wusongkou International Cruise Terminal is China's busiest mega-cruise port. Because the terminal sits on a pier without a direct inside-terminal metro stop, disembarking passengers connect to Metro Line 3 (Baoyang Road Station) via port shuttles, local buses, or short taxis, or take direct metered taxis/ride-hailing into downtown (typically 25–45 minutes off-peak, longer during rush hours).",
+      "applicability": {
+        "who": "靠泊或始发/终到上海吴淞口国际邮轮港的邮轮旅客",
+        "when": "全年邮轮靠泊日（尤其多船同靠上午08:00–11:30下船高峰与下午14:30–16:30返船高峰）",
+        "conditions": [
+          "独立下船须具备有效签证、单方面免签或合规过境免签资格",
+          "随邮轮团游者通常在航站楼外指定大巴区直接上旅游大巴"
+        ],
+        "limitations": [
+          "接驳短驳车发车频次与免费政策视当日靠泊船期与港区调度调整，并非24小时运营",
+          "进出港仅依赖宝杨路及周边通道，大船齐靠日路面出租车排队耗时显著上升"
+        ]
+      },
+      "actionable_steps_zh": [
+        "过边检提取行李出大厅后，先看现场中英文指示牌确认当日是否开行至地铁3号线宝杨路站的接驳短驳车。",
+        "若轻装1日游且遇港区路面堵车，优先乘短驳车或短途出租车至地铁3号线宝杨路站，南下至宝山路/上海火车站/中山公园换乘1、2、4号线前往外滩或豫园。",
+        "若多人同行或携带大件行李，前往航站楼官方出租车排队区或使用支付宝/微信内置滴滴下单，并直接出示中文目的地（如“外滩”/“人民广场”）。",
+        "返船时务必在手机里存好中文地址“上海市宝山区宝杨路1号 吴淞口国际邮轮港”，并预留宝杨路进港段交通与边检安检缓冲。"
+      ],
+      "actionable_steps_en": [
+        "After clearing immigration, follow bilingual signage in the arrival hall to check if port shuttle buses to Metro Line 3 (Baoyang Road Station) are running for your ship's call.",
+        "For light day-trippers during road congestion, ride the port shuttle or a short taxi to Baoyang Road Station (Line 3) and transfer downtown to Lines 1, 2, or 4 for The Bund or Yu Garden.",
+        "For groups or heavy luggage, queue at the official taxi rank or book via DiDi inside Alipay/WeChat, showing destinations in Chinese characters.",
+        "For the return leg, save the Chinese address '上海市宝山区宝杨路1号 吴淞口国际邮轮港' and build extra buffer for Baoyang Road traffic and port immigration."
+      ],
+      "pitfalls_or_warnings": [
+        "地铁3号线宝杨路站距吴淞口码头航站楼仍有约2.5–3公里车程，切勿误以为下船可步行几分钟进地铁站。",
+        "外滩/陆家嘴返程如遇晚高峰（16:00后）或雨天，打车耗时可能翻倍，须严格倒推 All-Aboard 时间。"
+      ],
+      "structured_facts": {
+        "address_zh": "上海市宝山区宝杨路1号",
+        "address_en": "No. 1 Baoyang Road, Baoshan District, Shanghai",
+        "distance_to_downtown_km": 25,
+        "nearest_metro_station": "Baoyang Road Station (Line 3 / 宝杨路站)",
+        "direct_taxi_time_offpeak_min": "25-45",
+        "estimated_taxi_fare_cny": "80-100+",
+        "shuttle_timetable_live": null
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-CityTour/20240527/dbc5933efbd04f2b9ee6d04624bd6735.html",
+          "publisher": "Shanghai Municipal People's Government (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official guide to Shanghai Wusongkou International Cruise Terminal at No. 1 Baoyang Road, Baoshan District."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-CruisePort-ShippingCenter/index.html",
+          "publisher": "Shanghai Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official Shanghai cruise port hub overview covering Wusongkou International Cruise Terminal operations and connectivity."
+        },
+        {
+          "url": "https://govt.chinadaily.com.cn/s/201803/23/WS5b7878c3498e855160e8ee2a/wusongkou-international-cruise-terminal.html",
+          "publisher": "China Daily Government Portal",
+          "tier": "S2",
+          "excerpt": "Wusongkou International Cruise Terminal transport guide detailing Baoyang Road Metro Line 3 transfers, shuttle options, and taxi times to downtown."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shuttle_timetable_live"
+      ]
+    },
+    {
+      "id": "cruise.port.tianjin-dongjiang-beijing-transfer",
+      "domain": "transport",
+      "subtopic": "cruise_port_transfer",
+      "cities": [
+        "tianjin",
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "天津国际邮轮母港（东疆）进京与天津市区高铁/包车交通边界",
+      "title_en": "Tianjin International Cruise Home Port (Dongjiang): Distance & High-Speed Rail Transfer Limits to Tianjin and Beijing",
+      "summary_zh": "天津国际邮轮母港位于天津港东疆港区南端，为中国北方最大邮轮母港及京津冀海上门户，但地处滨海新区填海港区，无直达地铁。码头距滨海站/滨海西站约20–35公里（打车约20–30分钟），距天津市区天津站约50–60公里（车程约1小时），距北京市区总距离约170–180公里。由码头经滨海站或天津站换乘京津城际高铁赴北京南站（天津站至北京南约30–35分钟），叠加出港、车程与铁路安检，单程门到门普遍需2–3小时。",
+      "summary_en": "Situated at the southern tip of the Dongjiang Port Area in Binhai New Area, Tianjin International Cruise Home Port is northern China's largest cruise hub serving Beijing and Tianjin, but has no direct subway link. It lies roughly 20–35 km (20–30 min by taxi) from Binhai/Binhai West Railway Stations, 50–60 km (~1 hour by car) from central Tianjin Railway Station, and 170–180 km total from central Beijing. Even using the high-speed Beijing–Tianjin intercity rail (30–35 min from Tianjin Station to Beijing South), realistic port-to-Beijing door-to-door transit takes 2–3 hours each way.",
+      "applicability": {
+        "who": "在天津国际邮轮母港挂靠1日游或始发/终到中转北京、天津的邮轮旅客",
+        "when": "全年邮轮航季",
+        "conditions": [
+          "乘高铁须持实体护照原件在12306实名购票并走人工/护照核验闸机",
+          "滨海站直达北京班次少于天津站，需提前核对当日12306时刻表"
+        ],
+        "limitations": [
+          "公交513路虽联通港区但耗时可达约90分钟且不适合携带行李或赶船旅客",
+          "当日靠港仅停靠8–10小时的过境靠泊航次，散客自行往返北京长城或故宫存在极高误船风险"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若仅为当日靠港8–10小时的过境停靠且想游览北京/长城，强烈优先预订船方官方岸上游（含误时等船兜底）；若选择自主1日游，建议改游天津市区（五大道、古文化街、意式风情区），单程车程约1小时更可控。",
+        "若为下船终到母港赴北京住宿，可预约合规专车直达北京，或打车20–30分钟至滨海站（先确认班次）或约1小时至天津站，换乘高频京津城际高铁直达北京南站。",
+        "在12306提前使用护照号实名购票，并至少预留火车站安检与检票时间30–40分钟。"
+      ],
+      "actionable_steps_en": [
+        "For an 8–10 hour transit port call targeting Beijing or the Great Wall, strongly prioritize a cruise-line-sponsored shore excursion (which includes wait-for-ship protection); independent day-trippers are much safer visiting central Tianjin (~1 hour each way).",
+        "For disembarkation/embarkation transfers to Beijing, pre-book a licensed private car directly, or take a taxi to Binhai Station (20–30 min, fewer trains) or central Tianjin Station (~1 hour, trains every 10–15 min to Beijing South).",
+        "Purchase high-speed rail tickets in advance on 12306 using your passport details and arrive at the railway station 30–40 minutes before departure for security and passport gates."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿轻信“天津港离北京只要30分钟”的片面说法——30分钟仅为天津站至北京南站的高铁运行时间，未计入码头至火车站约1小时车程及安检候车。",
+        "东疆港区海风大、冬季气温低且港区周边商业少，若无预定时段接驳车，靠港散客可能面临临时打车排队。"
+      ],
+      "structured_facts": {
+        "port_location_zh": "天津港东疆港区南端",
+        "direct_metro_available": false,
+        "distance_to_binhai_station_km": "20-35",
+        "distance_to_tianjin_station_km": "50-60",
+        "distance_to_beijing_km": "170-180",
+        "hsr_tianjin_to_beijing_south_min": "30-35",
+        "door_to_door_port_to_beijing_hours": "2-3",
+        "current_shuttle_bus_schedule": null
+      },
+      "sources": [
+        {
+          "url": "https://english.news.cn/20240323/8e5c8e2df4664c66943f76a7fa9ef1d1/c.html",
+          "publisher": "Xinhua News Agency (news.cn)",
+          "tier": "S2",
+          "excerpt": "Coverage of Tianjin International Cruise Home Port in Dongjiang as northern China's largest cruise hub serving the Beijing-Tianjin region."
+        },
+        {
+          "url": "https://www.news.cn/fortune/20261224/1bd71875633045c3b9b1ac6b15c9086d/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "天津港集团统筹运营的天津国际邮轮母港作为北方重要邮轮门户的最新口岸动态报道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current_shuttle_bus_schedule"
+      ]
+    },
+    {
+      "id": "cruise.port.qingdao-home-port-transfer",
+      "domain": "transport",
+      "subtopic": "cruise_port_transfer",
+      "cities": [
+        "qingdao"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "青岛国际邮轮母港下船直抵老城区与地铁2号线接驳实操",
+      "title_en": "Qingdao Cruise Home Port: Close-In Old Town Access & Metro Line 2 Transfer",
+      "summary_zh": "青岛国际邮轮母港位于青岛市市北区老港区（大港港区中港池），由山东港口青岛港运营，是中国少有的紧邻主城核心历史区的深水邮轮母港。随2024年12月18日青岛地铁2号线西延段通车，“国际邮轮港站”（A口通往港极路及青岛邮轮母港客运中心，步行约10–15分钟）已直接连通港口与老城区；乘出租车前往栈桥、中山路约5公里车程（非高峰12–15分钟），非常契合靠港半日或1日紧凑游览栈桥、青岛啤酒博物馆及八大关。",
+      "summary_en": "Operated by Shandong Port Group in Shibei District's historic harbor area, Qingdao Cruise Home Port is one of China's rare deep-water cruise terminals located immediately adjacent to the historic downtown core. Since Qingdao Metro Line 2's western extension opened on December 18, 2024, International Cruise Terminal Station (Exit A toward Gangji Road and the Passenger Center, ~10–15 min walk) directly connects the port to the subway network, while taxis reach Zhanqiao Pier (~5 km by road) in ~12–15 minutes off-peak.",
+      "applicability": {
+        "who": "挂靠或始发于青岛国际邮轮母港的邮轮旅客",
+        "when": "全年适用（夏季7–8月及啤酒节期间老城区路面车流量显著增大）",
+        "conditions": [
+          "具备独立入境资格（单方面免签、有效签证或合规过境免签）方可自助乘地铁或打车进城"
+        ],
+        "limitations": [
+          "从客运中心步行至地铁2号线国际邮轮港站需穿越港区通道约10–15分钟，携大件行李或行动不便者更宜直接乘出租车",
+          "暑期旅游旺季及周末前海一线（栈桥至五四广场）易拥堵，返船宜优先地铁换乘或大幅提前出发"
+        ]
+      },
+      "actionable_steps_zh": [
+        "靠港1日游下船后，轻装且不赶时间可步行10–15分钟至地铁2号线国际邮轮港站，经台东/泰山路换乘1号线直达青岛站/栈桥，或乘2号线东行赴五四广场。",
+        "2–4人同行建议在客运中心一层官方出租车区直接打车赴栈桥（约12–15分钟）或青岛啤酒博物馆，高效串联半日游。",
+        "暑期7–8月或青岛国际啤酒节期间，下午返船务必避开前海一线地面拥堵，至少提前90分钟自老城区启程返港。"
+      ],
+      "actionable_steps_en": [
+        "Light travelers can walk 10–15 minutes from the passenger center to International Cruise Terminal Station (Metro Line 2) and transfer to Line 1 (e.g., at Taishan Road or Taidong) for Qingdao Railway Station/Zhanqiao Pier, or ride Line 2 east toward May Fourth Square.",
+        "Groups of 2–4 save time by taking a metered taxi from the ground-level terminal rank directly to Zhanqiao Pier (~12–15 min) or the Tsingtao Beer Museum.",
+        "During peak July–August summer holidays and the Beer Festival, leave coastal attractions at least 90 minutes before all-aboard to avoid beachfront road congestion."
+      ],
+      "pitfalls_or_warnings": [
+        "地铁站名为“国际邮轮港站”，但并不在航站楼内部直连登船廊桥，需留出港区内外步行时间。",
+        "青岛啤酒博物馆等热门景点旺季建议提前预约入场时段，避免现场排队压缩返船缓冲。"
+      ],
+      "structured_facts": {
+        "operator": "Shandong Port Group (山东港口青岛港)",
+        "district_zh": "青岛市市北区大港港区",
+        "nearest_metro_station": "International Cruise Terminal Station (Line 2 / 国际邮轮港站)",
+        "walk_to_metro_min": "10-15",
+        "distance_to_zhanqiao_road_km": 5,
+        "taxi_to_zhanqiao_min": "12-15",
+        "cruise_day_free_shuttle_confirmed": null
+      },
+      "sources": [
+        {
+          "url": "https://www.sd-port.com/bookingTickets/index.html",
+          "publisher": "Shandong Port Group (山东港口官网)",
+          "tier": "S1",
+          "excerpt": "Official Shandong Port Group cruise passenger service and booking portal for Qingdao Cruise Home Port."
+        },
+        {
+          "url": "https://news.qingdaonews.com/qingdao/2025-10/21/content_23695779.htm",
+          "publisher": "青岛新闻网 (Qingdao Official Local Media)",
+          "tier": "S2",
+          "excerpt": "报道青岛国际邮轮母港航线加密及地铁2号线西延段国际邮轮港站（2024年12月18日通车）对邮轮船岸衔接的提升作用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "cruise_day_free_shuttle_confirmed"
+      ]
+    },
+    {
+      "id": "cruise.port.xiamen-dongdu-gulangyu-transfer",
+      "domain": "transport",
+      "subtopic": "cruise_port_transfer",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "厦门国际邮轮中心（东渡）下船接驳与鼓浪屿轮渡实名购票实操",
+      "title_en": "Xiamen International Cruise Center (Dongdu): Metro Line 2 Access & Gulangyu Ferry Real-Name Booking",
+      "summary_zh": "厦门国际邮轮中心（东渡码头）位于厦门岛内西侧，已建成启用新航站楼并由厦门地铁2号线“邮轮中心站”直达。该枢纽同时承担国际邮轮母港与游客日间前往鼓浪屿（三丘田码头/内厝澳码头）的核心过渡功能，邮轮旅客下船即可零跨城接驳鼓浪屿；但外籍旅客乘厦鼓轮渡须提前凭实体护照在线实名购票，且日间游客航线一般运营至傍晚约17:30，夜间游客航线切换至老城区轮渡码头2号厅发船。",
+      "summary_en": "Located on the western side of Xiamen Island and served directly by Xiamen Metro Line 2 (Cruise Center Station), the Xiamen International Cruise Center (Dongdu) operates both international cruise berths and the primary daytime tourist ferries to Gulangyu Island (Sanqiutian and Neicuo'ao wharves). Cruise visitors can transition directly to Gulangyu without crossing the city, but foreign passengers must pre-book real-name ferry tickets with their physical passport and note that daytime Dongdu departures end around 17:30 before shifting to downtown Lundu Wharf Hall 2 in the evening.",
+      "applicability": {
+        "who": "挂靠或始发于厦门国际邮轮中心并计划赴鼓浪屿或厦门市区1日游的旅客",
+        "when": "全年适用（节假日及周末鼓浪屿船票常提前售罄）",
+        "conditions": [
+          "赴鼓浪屿须提前通过官方渠道（如厦门轮渡有限公司官网或官方小程序“屿见厦门”）凭护照实名购票",
+          "独立离港游览须具备有效签证、单方面免签或合规过境免签资格"
+        ],
+        "limitations": [
+          "鼓浪屿船票按精确开航班次检票，过点作废，且旺季现场买不到当日即时票",
+          "17:30后（具体随冬/夏季时刻微调）东渡邮轮中心停止游客赴鼓浪屿发船，须改赴轮渡码头2号厅"
+        ]
+      },
+      "actionable_steps_zh": [
+        "靠港前数日即通过“屿见厦门”微信小程序/支付宝小程序或厦门轮渡官网，使用实体护照信息提前锁定去程班次（推荐三丘田码头，距主要景点近）。",
+        "下船过关后按标识步行至相邻的厦鼓游客候船大厅，持实体护照原件走人工核验通道检票登船。",
+        "鼓浪屿全岛禁行机动车且坡道多，返程船票20天内可灵活乘三丘田返程船，但务必至少在邮轮 All-Aboard 前90–120分钟自三丘田码头排队乘船返回东渡，避开下午15:30–17:00离岛排队长龙。",
+        "若不去鼓浪屿，直接从地铁2号线邮轮中心站进城前往中山路、南普陀寺或沙坡尾。"
+      ],
+      "actionable_steps_en": [
+        "Book your Gulangyu tourist ferry days in advance via the official Xiamen Ferry portal or 'Yujian Xiamen' mini-program using your exact passport details (Sanqiutian Wharf is closest to core sights).",
+        "After clearing cruise immigration, walk to the adjacent daytime ferry hall and use your physical passport at the manual verification lane to board.",
+        "Gulangyu is car-free and hilly; queue for your return ferry from Sanqiutian back to Dongdu at least 90–120 minutes before cruise all-aboard to beat afternoon departure queues.",
+        "For mainland Xiamen sights (Zhongshan Road, Nanputuo Temple, Shapowei), board Metro Line 2 directly at Cruise Center Station."
+      ],
+      "pitfalls_or_warnings": [
+        "未提前实名买鼓浪屿船票而指望下船现买，在周末和旺季极易扑空。",
+        "注意回程船目的码头：部分晚班或返程船停靠老城区轮渡码头而非东渡邮轮中心，上船前务必核对目的地是否为“邮轮中心厦鼓码头（东渡）”，否则还需再打车返回邮轮港。"
+      ],
+      "structured_facts": {
+        "operator_zh": "厦门国际邮轮母港集团有限公司 / 厦门轮渡有限公司",
+        "nearest_metro_station": "Cruise Center Station (Line 2 / 邮轮中心站)",
+        "gulangyu_daytime_wharves": [
+          "Sanqiutian Wharf (三丘田码头)",
+          "Neicuo'ao Wharf (内厝澳码头)"
+        ],
+        "standard_roundtrip_ferry_fare_cny_from": 35,
+        "daytime_cutoff_approx": "17:30 (seasonal adjustment applies)",
+        "evening_departure_terminal": "Lundu Ferry Terminal Hall 2 (轮渡码头2号厅)",
+        "passport_required_for_ferry": true
+      },
+      "sources": [
+        {
+          "url": "https://www.xmferry.com/gsgk/",
+          "publisher": "厦门轮渡有限公司 (Xiamen Ferry Co., Ltd.)",
+          "tier": "S1",
+          "excerpt": "Official profile of Xiamen Ferry Co., Ltd. under Xiamen International Cruise Home Port Group operating Xiamen–Gulangyu passenger ferry routes."
+        },
+        {
+          "url": "https://www.xmferry.com/",
+          "publisher": "厦门轮渡有限公司官网",
+          "tier": "S1",
+          "excerpt": "Official ferry booking notices, Dongdu Cruise Center daytime terminal rules, and seasonal schedule updates."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "daytime_cutoff_approx"
+      ]
+    },
+    {
+      "id": "cruise.port.shenzhen-shekou-metro-ferry",
+      "domain": "transport",
+      "subtopic": "cruise_port_transfer",
+      "cities": [
+        "shenzhen",
+        "hong_kong",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳蛇口邮轮母港（太子湾）地铁12号线直达与香港机场海天码头联运实操",
+      "title_en": "Shenzhen Shekou Cruise Home Port (Prince Bay): Metro Line 12 Access & HKIA SkyPier Sea-Air Transfer",
+      "summary_zh": "深圳蛇口邮轮母港位于南山区太子湾，深圳地铁12号线“太子湾站”（A口步行约370米）直达航站楼，附近亦衔接地铁2/8号线蛇口港站。除邮轮靠泊与1日游直通南山/福田外，蛇口母港同时运营高频跨境高速客轮直达香港国际机场海天客运码头（SkyPier，航程约40分钟）及香港上环/澳门外港与氹仔码头；使用海天码头空海联运时，抵港航班旅客严禁办理香港入境手续，且须预留至少60分钟办理值船或行李直挂。",
+      "summary_en": "Located in Nanshan District's Prince Bay, Shenzhen Shekou Cruise Home Port is directly served by Shenzhen Metro Line 12 (Taiziwan Station, Exit A ~370 m walk) with nearby Line 2/8 access at Shekou Port Station. Beyond seamless subway access into Shenzhen, the terminal operates high-speed ferries (~40 min) directly to Hong Kong International Airport (HKIA) SkyPier as well as Hong Kong Sheung Wan and Macao. Passengers using HKIA SkyPier sea-air transfer must never pass through Hong Kong immigration and must observe 60-minute check-in/baggage deadlines.",
+      "applicability": {
+        "who": "在深圳蛇口邮轮母港登离船的邮轮旅客，及经香港机场海天码头直转蛇口/经蛇口直飞香港机场的跨境旅客",
+        "when": "全年适用（日常船班大致分布在08:15–21:30，以当日船期为准）",
+        "conditions": [
+          "经蛇口赴香港机场海天码头须搭乘参与海天海空联运的航空公司航班，且一般需在开船前至少60分钟到母港2楼值机柜台办理",
+          "经香港机场抵港转蛇口客轮须为同日抵港且不得过香港入境关口，须在E2转机区提前60分钟（有托运行李）或30分钟（无托运行李）购票换登船证"
+        ],
+        "limitations": [
+          "一旦在香港机场误过香港入境边检并提取行李，将永久失去进入海天码头乘船的资格，只能改走陆路口岸",
+          "非参与海天联运航司的旅客无法在蛇口母港直接办理登机牌与行李直挂"
+        ]
+      },
+      "actionable_steps_zh": [
+        "靠港进深圳1日游：出航站楼步行约370米至地铁12号线太子湾站（支持外卡非接拍卡或乘车码），快速直达海上世界、后海、南山科技园或换乘赴福田CBD。",
+        "邮轮终到后直飞离境（蛇口→香港机场）：提前在招商蛇口邮轮母港官方渠道核查航班所属航司是否支持海天码头联运，至少提前60–90分钟至母港2楼值机柜台办托运与登船证。",
+        "飞抵香港机场后直奔蛇口登邮轮（香港机场→蛇口）：下机后按“往内地/澳门快船”指示直奔E2转机柜台，出示护照、联程行李牌与船票，切勿走向香港入境大厅。"
+      ],
+      "actionable_steps_en": [
+        "For Shenzhen city shore excursions, walk ~370 m to Taiziwan Station (Metro Line 12, accepting contactless foreign cards and transit QR codes) to reach Sea World, Houhai, or Futian.",
+        "For post-cruise flights via HKIA SkyPier (Shekou -> HKG), confirm your airline participates in SkyPier Sea-Air service on cmskchp.com and arrive at Shekou Level 2 check-in at least 60–90 minutes before ferry departure.",
+        "Arriving at HKIA to join a cruise at Shekou (HKG -> Shekou), follow 'Mainland/Macao Ferries' signs directly to Transfer Desk E2 with your baggage claim tags—never clear Hong Kong immigration."
+      ],
+      "pitfalls_or_warnings": [
+        "海天码头（SkyPier）与香港上环港澳码头是两条完全不同的航线：去搭飞机买“香港国际机场（海天码头）”，去香港市区游玩买“香港上环（港澳码头）”，严禁买错。",
+        "台风及大风预警期间高速客轮可能停航，邮轮登船日务必准备陆路经深圳湾/西九龙备选预案。"
+      ],
+      "structured_facts": {
+        "nearest_metro_station": "Taiziwan Station (Line 12, Exit A ~370m / 太子湾站)",
+        "secondary_metro_station": "Shekou Port Station (Line 2/8 / 蛇口港站)",
+        "ferry_to_hkia_skypier_min": 40,
+        "skypier_checkin_cutoff_with_baggage_min": 60,
+        "skypier_checkin_cutoff_carryon_only_min": 30,
+        "hkia_transfer_desk": "Transfer Area E2 (airside, before HK immigration)",
+        "current_ferry_fare_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page",
+          "publisher": "Hong Kong International Airport (HKIA)",
+          "tier": "S1",
+          "excerpt": "Official SkyPier ferry transfer rules: stay airside at Transfer Area E2 without clearing HK immigration; 60-minute cutoff with checked baggage and 30-minute cutoff with carry-on only."
+        },
+        {
+          "url": "https://h5.cmskchp.com/weixin/pager/8503",
+          "publisher": "招商蛇口邮轮母港官网 (Shekou Cruise Home Port)",
+          "tier": "S1",
+          "excerpt": "Official Level 2 sea-air check-in and through-baggage procedures for participating airlines departing Shekou to HKIA SkyPier."
+        },
+        {
+          "url": "https://www.sz.gov.cn/en_szgov/life/transport/shekou/",
+          "publisher": "Shenzhen Municipal People's Government (sz.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official transport overview for Shekou Port and Shekou Cruise Home Port connectivity."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current_ferry_fare_cny"
+      ]
+    },
+    {
+      "id": "cruise.port.sanya-phoenix-island-hainan-free",
+      "domain": "policies_safety",
+      "subtopic": "cruise_port_transfer",
+      "cities": [
+        "sanya",
+        "haikou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "三亚凤凰岛国际邮轮港跨海桥管控与海南30天入境免签边界",
+      "title_en": "Sanya Phoenix Island International Cruise Port: Causeway Access & Hainan 30-Day Visa-Free Boundary",
+      "summary_zh": "三亚凤凰岛国际邮轮港坐落于三亚湾人工岛，通过跨海大桥与三亚市区相连且无地铁直达。岛上常规公交不驶入核心码头区，下船旅客需搭乘邮轮/港区接驳车、正规出租车或网约车出岛，或至桥头新风街附近换乘市内公交；政策层面，除全国13港15天邮轮团签外，海南省还实施面向合资格国家（已由59国扩至61国）普通护照的30天入境免签政策，允许旅游、商贸、探亲、医疗、会展、体育竞技等活动，但严格限于海南省行政区域内。",
+      "summary_en": "Sanya Phoenix Island International Cruise Port sits on an artificial island in Sanya Bay linked to downtown by a single marine causeway with no direct metro access. Regular public buses stop on the mainland side near Xinfeng Street, so disembarking passengers rely on port/cruise shuttles, taxis, or ride-hailing across the causeway (which may enforce periodic private-vehicle controls). Beyond the national 15-day cruise group policy, eligible nationals (expanded from 59 to 61 countries) may enter Hainan visa-free for up to 30 days via Sanya/Haikou open ports, strictly limited to Hainan Province.",
+      "applicability": {
+        "who": "乘邮轮靠泊三亚凤凰岛或海口港、或利用海南入境免签政策停留的外籍旅客",
+        "when": "全年适用（冬季11月–次年3月三亚旺季路面与跨海桥车流密集）",
+        "conditions": [
+          "海南30天入境免签须持指定国家有效普通护照，经海南对外开放口岸（含海口/三亚航空及邮轮口岸）入境，停留期限自入境次日零时起算30天",
+          "跨海大桥遇大型活动或港口安保期可能限制非许可社会车辆入岛"
+        ],
+        "limitations": [
+          "海南30天入境免签仅限在海南省行政区域内活动，不得在未获批中国签证的情况下乘机/乘船前往中国内地其他省份",
+          "海南30天免签不含长期工作或学习目的"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认免签通道：若邮轮仅挂靠三亚一港且你属于海南免签国籍，可凭海南30天入境免签独立下船游览三亚湾、鹿回头或亚龙湾；若后续还挂靠上海/厦门等内地港口，仍须确保后续港口符合单方面免签、15天邮轮团签或持有效签证。",
+        "出岛交通：先利用船方/港区接驳车出至三亚市区主干道，或在港区指定上客点使用滴滴/正规出租车前往鹿回头、大东海或亚龙湾（亚龙湾距码头较远，往返务必预留充足车程）。",
+        "热带防晒与返船：三亚午间紫外线强且旺季海滨道路易堵，靠港1日游切忌同时串联南山寺+亚龙湾+免税城三处远距离点位，宜精选1–2个片区并提前返岛。"
+      ],
+      "actionable_steps_en": [
+        "Clarify your entry status: if Sanya is your only Chinese port and your passport is on the Hainan visa-free list, you may explore Hainan independently for up to 30 days; if your ship also calls at Shanghai or Xiamen, verify separate eligibility for those mainland ports.",
+        "Use port shuttles, taxis, or DiDi from designated terminal pickup zones to cross the causeway; avoid assuming city buses enter the island terminal.",
+        "Do not overpack distant sights (Nanshan Temple, Yalong Bay, Haitang Bay Duty-Free) into one port day; pick 1–2 zones and allow generous return traffic buffer during winter peak season."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿持海南30天免签入境后试图在三亚直接离船飞往北京、上海或广州——无额外免签/签证资格将在机场或边检受阻。",
+        "海棠湾三亚国际免税城距凤凰岛码头车程较远，靠港1日游务必核对返船死线与旺季环岛高速路况。"
+      ],
+      "structured_facts": {
+        "island_access": "Single marine causeway connecting Phoenix Island to downtown Sanya",
+        "direct_metro_available": false,
+        "hainan_visa_free_stay_days": 30,
+        "hainan_visa_free_geographic_scope": "Hainan Province administrative region only",
+        "hainan_visa_free_countries_expanded_count": 61,
+        "sanya_airport_distance_downtown_km": 14,
+        "causeway_shuttle_fare_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147418/n147463/c180637/content.html",
+          "publisher": "National Immigration Administration (NIA)",
+          "tier": "S1",
+          "excerpt": "Official NIA guide to Hainan Province 30-day visa-free entry policy covering eligible countries, open ports, permitted stay purposes, and Hainan-only geographic scope."
+        },
+        {
+          "url": "https://hk.ocmfa.gov.cn/eng/fwxx/wgrqz/202408/t20240801_11464564.htm",
+          "publisher": "Office of the Commissioner of the Ministry of Foreign Affairs in HKSAR",
+          "tier": "S1",
+          "excerpt": "Official consular notice confirming visa-free arrival to Hainan via direct flights, charters, or cruises from outside mainland China."
+        },
+        {
+          "url": "https://www.visitsanya.com/destination/fenghuang-island",
+          "publisher": "Sanya Tourism Official Portal (Visit Sanya)",
+          "tier": "S2",
+          "excerpt": "Official destination guide to Phoenix Island artificial archipelago and its causeway access in Sanya Bay."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "causeway_shuttle_fare_cny"
+      ]
+    },
+    {
+      "id": "cruise.port.all-aboard-deadline-buffer",
+      "domain": "community_pitfalls",
+      "subtopic": "cruise_all_aboard_safety",
+      "cities": [
+        "shanghai",
+        "tianjin",
+        "qingdao",
+        "xiamen",
+        "shenzhen",
+        "sanya"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-04-28",
+      "update_cadence": "quarterly",
+      "title_zh": "邮轮靠港1日游 All-Aboard 返船死线与边检二次排队缓冲法则",
+      "title_en": "China Cruise Port All-Aboard Deadlines: Realistic Traffic & Exit-Immigration Buffers",
+      "summary_zh": "邮轮社区旅客反复强调，中国大型邮轮港口的返船流程比欧美开放式泊位更耗时：船方通常在开航前30–60分钟强制关闭登船廊桥（All-Aboard），而旅客在抵达码头后还需先过港区海关安检、中国边检出境查验及船卡核验。独立下船旅客若从上海市区返吴淞口建议至少在 All-Aboard 前2–2.5小时动身，若从鼓浪屿返厦门东渡需提前90–120分钟排队登返程渡轮，切忌按高德预计车程严丝合缝卡点。",
+      "summary_en": "Experienced cruisers on Reddit and cruise forums consistently warn that re-boarding in China takes longer than at open European or Caribbean piers: ships enforce strict All-Aboard gangway cutoffs (typically 30–60 minutes before sailing), and returning passengers must first clear terminal security, Mainland China exit immigration, and shipboard security checks. Independent shore explorers should depart downtown Shanghai 2–2.5 hours before All-Aboard for Wusongkou, leave Gulangyu 90–120 minutes ahead for Xiamen Dongdu, and never cut buffers to raw navigation estimates.",
+      "applicability": {
+        "who": "所有在中国港口独立下船或包车参加非船方岸上游的邮轮旅客",
+        "when": "每次中国沿海邮轮过境挂靠日",
+        "conditions": [
+          "船方仅对通过邮轮官方购买的岸上游团队承担“延迟等船”保障，散客与第三方地接误船需自费追赶下一港"
+        ],
+        "limitations": [
+          "具体 All-Aboard 时间与船方本地港口代理（Port Agent）电话每航次不同，必须以当日船上日报及舷梯口公告牌为准",
+          "社区经验受天气、节假日和同港停靠邮轮数量影响较大"
+        ]
+      },
+      "actionable_steps_zh": [
+        "下船前在舷梯口拍下当日“All-Aboard 最终登船时间”公告牌，并将船上日报中的本地港口代理（Port Agent）紧急联系电话存入手机且抄录纸条。",
+        "强制将手机时间校准为“船上时间（Ship Time）”（中国港均为 UTC+8 北京时间，但跨日韩航线易发生时差混淆），切勿仅凭手机自动基站时间误判1小时。",
+        "按口岸类型设返程底线：远郊母港（上海吴淞口、天津东疆）提前2–3小时自市区启程；近城港口（青岛、厦门东渡、深圳蛇口、三亚）至少提前90分钟启动返程。",
+        "一旦遇极端拥堵预判可能延误，第一时间致电港口代理并同步通知邮轮礼宾部，切勿在无联系状态下盲目冲刺。"
+      ],
+      "actionable_steps_en": [
+        "Photograph the gangway All-Aboard notice board before stepping ashore, and save the local Port Agent emergency phone number from the daily cruise newsletter both digitally and on paper.",
+        "Lock your watch/phone to Ship Time (China ports are UTC+8, whereas Japan/Korea legs are UTC+9—a common 1-hour mistake on East Asia sailings).",
+        "Apply port-tier return buffers: start heading back 2–3 hours before All-Aboard for outlying hubs (Shanghai Wusongkou, Tianjin Dongjiang) and at least 90 minutes prior for closer terminals (Qingdao, Xiamen, Shekou, Sanya).",
+        "If an unexpected road delay threatens your return, phone the Port Agent immediately rather than arriving silently after gangway closure."
+      ],
+      "pitfalls_or_warnings": [
+        "日韩—中国跨时区航线中，旅客因未切换或误切换1小时时差导致误船是亚洲邮轮高频真实事故。",
+        "部分大船靠泊日在返船前1小时码头边检出境窗口排起长龙，即使人到航站楼外也可能耗时30分钟以上才能踏上舷梯。"
+      ],
+      "structured_facts": {
+        "typical_all_aboard_before_sailing_min": "30-60",
+        "recommended_buffer_outlying_ports_hours": "2.0-3.0",
+        "recommended_buffer_urban_ports_min": "90-120",
+        "china_timezone": "UTC+8 (CST)",
+        "ship_wait_guarantee_for_independent_tours": false
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/shanghai/comments/1ctrb4w/does_anyone_know_how_to_get_to_wusongkou/",
+          "publisher": "Reddit r/shanghai (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Traveler reports on Wusongkou transfer distance, traffic unpredictability, and allowing generous buffers when commuting between downtown Shanghai and the cruise terminal."
+        },
+        {
+          "url": "https://www.reddit.com/r/Chinavisa/comments/1qta7e3/is_the_240_hour_visa_available_at_the_wusongkou/",
+          "publisher": "Reddit r/Chinavisa (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Cruiser discussion highlighting strict Chinese port immigration checks, transit eligibility verification, and planning realistic shore-day timelines."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cruise.port.passport-custody-disembarkation",
+      "domain": "community_pitfalls",
+      "subtopic": "cruise_passport_protocol",
+      "cities": [
+        "shanghai",
+        "tianjin",
+        "qingdao",
+        "xiamen",
+        "shenzhen",
+        "sanya"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-04-28",
+      "update_cadence": "quarterly",
+      "title_zh": "东亚邮轮靠泊中国港口期间护照原件托管与岸上核验实操",
+      "title_en": "Cruise Ship Passport Custody & Ashore Document Rules at Chinese Ports",
+      "summary_zh": "在往返中日韩及东南亚的国际邮轮航线中，邮轮公司常在登船时统一收存旅客护照原件以便集中向沿线港口边检报关。根据邮轮社区实战经验，抵靠上海、天津等中国港口前，船方会通过前一日船上日报通知在指定剧场/廊桥领取护照原件或带有边检核验章的副本，且在华景点预约、高铁及鼓浪屿轮渡均高度依赖护照原件核验，返船后船方可能再次收回托管。",
+      "summary_en": "On East Asia cruise itineraries, lines frequently collect physical passports at embarkation to streamline multi-port immigration clearance. Community reports show that before docking in Chinese ports such as Shanghai or Tianjin, the ship announces specific onboard or gangway pickup points for physical passports (or stamped landing copies). Carrying the required physical passport ashore is essential because Chinese immigration, high-speed trains, and attractions like Gulangyu ferries require original ID verification; ships may recollect passports upon re-boarding.",
+      "applicability": {
+        "who": "搭乘国际邮轮跨国挂靠中国港口的外籍及港澳台旅客",
+        "when": "邮轮靠泊中国港口前一晚及当日下船前后",
+        "conditions": [
+          "具体护照由船方保管或自持，因邮轮品牌（如皇家加勒比、MSC、公主、诺唯真等）及当次航线边检要求而异"
+        ],
+        "limitations": [
+          "社区经验仅供参考，绝不可替代当日船上官方通知（Daily Program）与边检现场指令"
+        ]
+      },
+      "actionable_steps_zh": [
+        "登船交出护照原件前，务必将护照资料页、中国签证页及出入境章清晰拍照留存手机，并随身备1份彩色纸质复印件。",
+        "靠泊中国港口前一晚仔细阅读客房投放的船上日报（Daily Newsletter），确认次日护照领取地点、时间及下船须携带原件还是船方签发的边检纸质复印件。",
+        "计划下船乘坐高铁、鼓浪屿轮渡或进入实名预约博物馆（如上海博物馆/故宫）的旅客，务必确认当日能拿到护照原件，否则无法通过景点或铁路实名核验。",
+        "离船时同时携带船卡（SeaPass / Cruise Card）与船方要求的身份文件，并妥善防雨防丢。"
+      ],
+      "actionable_steps_en": [
+        "Before handing over your passport at embarkation, save clear photos of the bio page and any Chinese visa on your phone and keep one printed photocopy.",
+        "Read the cabin daily newsletter the evening before arriving in China to confirm where and when to collect your physical passport or stamped immigration copy.",
+        "If you plan to ride Chinese high-speed rail, board the Gulangyu ferry, or enter real-name museums ashore, confirm you will hold your physical passport that day.",
+        "Carry both your cruise keycard and the required passport/immigration document ashore in a secure zippered pouch."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿默认护照还在客房保险箱或只带手机照片下船——无船方/边检要求的原件或核验页将被中国边检拦在码头无法出港。",
+        "若下船不慎遗失护照原件，必须立刻联系船方港口代理与本国驻华使领馆，将直接导致无法按时随船出境。"
+      ],
+      "structured_facts": {
+        "ship_may_hold_passports_at_embarkation": true,
+        "physical_passport_required_for_hsr_and_realname_attractions": true,
+        "cruise_card_required_at_gangway": true,
+        "line_specific_custody_policy": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/JapanTravelTips/comments/1ivaiq6/cruise_line_keeping_passports_onboard/",
+          "publisher": "Reddit r/JapanTravelTips (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Cruiser accounts detailing how East Asia cruise lines hold passports onboard and organize gangway/lounge distribution tables on port days requiring physical passport inspection."
+        },
+        {
+          "url": "https://www.reddit.com/r/Cruise/comments/1fa5afj/tour_company_want_to_keep_my_passport_during_the/",
+          "publisher": "Reddit r/Cruise (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Community discussion explaining standard cruise-line passport custody practices for immigration clearance versus keeping control of passports with third parties."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "line_specific_custody_policy"
+      ]
+    },
+    {
+      "id": "cruise.port.independent-vs-ship-excursion",
+      "domain": "corridors_decisions",
+      "subtopic": "cruise_excursion_decision",
+      "cities": [
+        "shanghai",
+        "tianjin",
+        "qingdao",
+        "xiamen",
+        "shenzhen",
+        "sanya"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-04-28",
+      "update_cadence": "quarterly",
+      "title_zh": "靠港1日游决策：邮轮官方岸上游 vs 持牌地接团 vs 散客自由行",
+      "title_en": "China Shore Excursion Decision Guide: Ship Excursion vs. Licensed Private Tour vs. DIY",
+      "summary_zh": "在中国邮轮港口选择游览模式需同时权衡“签证合规”与“离港距离”两个维度。社区经验普遍建议：（1）天津东疆赴北京/长城或无独立免签/签证资格者，优先选邮轮官方岸上游（同时解决15天团签与误时等船兜底）；（2）具备单方面免签或有效签证且靠泊青岛、厦门东渡、深圳蛇口、三亚等近城港口者，适合高性价比散客自由行；（3）选择第三方私人包车地接时，若拟用15天邮轮团签，务必提前核验其为中国境内合法注册旅行社并完成边检团单申报。",
+      "summary_en": "Choosing how to tour Chinese cruise ports depends on both visa eligibility and distance to key sights. Cruiser consensus recommends: (1) booking cruise-line-sponsored excursions for long inland trips like Tianjin Dongjiang to Beijing/Great Wall or when relying on the 15-day group visa waiver (guaranteeing the ship waits if delayed); (2) doing independent DIY touring at close-in ports like Qingdao, Xiamen, Shenzhen Shekou, or Sanya if you hold unilateral visa-free status or a Chinese visa; and (3) verifying that any private operator is a China-registered licensed travel agency if relying on group immigration paperwork.",
+      "applicability": {
+        "who": "规划中国邮轮靠港1日游方案的国际旅客",
+        "when": "登船前2–8周规划阶段",
+        "conditions": [
+          "第三方私家团用于15天邮轮团签时，须为2人及以上且由中国境内持牌旅行社向边检系统预申报名单"
+        ],
+        "limitations": [
+          "第三方私人包车即使宣传“准时返船保证”，邮轮公司并无义务为其延后开航，极端延误下仍存在脱船风险"
+        ]
+      },
+      "actionable_steps_zh": [
+        "第一步先查签证状态：无单方面免签且无中国签证→直接锁定邮轮官方岸上游或经船方认可的境内持牌旅行社2人及以上团队。",
+        "第二步看港口距离：天津东疆赴京（往返4–6小时路程）首选船方团；上海吴淞口赴外滩/豫园、青岛赴老城区、厦门赴鼓浪屿、蛇口赴南山/福田可在符合免签/签证前提下灵活自由行。",
+        "若预订第三方私人地接，确认其书面提供：中国旅行社业务经营许可证资质、出港对接举牌位置、以及明确早于 All-Aboard 至少90–120分钟送抵码头的行程表。"
+      ],
+      "actionable_steps_en": [
+        "Step 1 (Visa check): Without unilateral visa-free eligibility or a Chinese visa, book a ship-sponsored excursion or a vetted China-licensed travel agency group (2+ persons) that files your immigration manifest.",
+        "Step 2 (Distance check): Use ship excursions for Tianjin-to-Beijing/Great Wall; consider DIY for closer hubs (Qingdao, Xiamen, Shekou, Sanya) or central Shanghai if visa-eligible.",
+        "If hiring a private operator, confirm their Chinese travel agency registration, exact terminal meeting sign, and a written return schedule arriving 90–120 minutes prior to All-Aboard."
+      ],
+      "pitfalls_or_warnings": [
+        "避免在码头临时找无牌路边司机包车赴远郊景点，既无团签资质，亦无英语沟通与准点兜底保障。",
+        "使用15天邮轮团签入境后不可半途脱团自行购物或改乘地铁回船。"
+      ],
+      "structured_facts": {
+        "ship_excursion_best_for": [
+          "Tianjin Dongjiang to Beijing/Great Wall",
+          "Passengers relying on 15-day cruise tour group visa waiver",
+          "First-time visitors wanting wait-for-ship protection"
+        ],
+        "diy_best_for": [
+          "Qingdao Old Town",
+          "Xiamen (with pre-booked Gulangyu ferry)",
+          "Shenzhen Shekou via Metro Line 12",
+          "Visa-exempt/visa-holding repeat visitors in Shanghai"
+        ],
+        "private_tour_requires_licensed_chinese_agency_for_group_waiver": true
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/Chinavisa/comments/1qta7e3/is_the_240_hour_visa_available_at_the_wusongkou/",
+          "publisher": "Reddit r/Chinavisa (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Cruiser debate weighing cruise-line shore excursions versus independent touring under China's port immigration rules."
+        },
+        {
+          "url": "https://www.reddit.com/r/shanghai/comments/1ctrb4w/does_anyone_know_how_to_get_to_wusongkou/",
+          "publisher": "Reddit r/shanghai (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Practical accounts comparing independent metro/taxi transfers versus arranged transport at Shanghai Wusongkou."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cruise.port.shore-payment-hailing-prep",
+      "domain": "community_pitfalls",
+      "subtopic": "cruise_shore_logistics",
+      "cities": [
+        "shanghai",
+        "tianjin",
+        "qingdao",
+        "xiamen",
+        "shenzhen",
+        "sanya"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-04-28",
+      "update_cadence": "quarterly",
+      "title_zh": "靠港1日游登船前必做准备：支付绑卡、滴滴叫车与中英文码头地址卡",
+      "title_en": "Pre-Embarkation Digital Prep for China Cruise Port Days: Payments, Ride-Hailing & Bilingual Address Cards",
+      "summary_zh": "靠港1日游有效岸上时间仅6–10小时，海上卫星网速慢且收费高，绝不可等到下船站在码头大厅才配置手机应用。根据海外旅客社区实操经验，务必在登船前完成支付宝（Alipay）与微信支付（WeChat Pay）绑定国际信用卡及实名验证、在应用内激活当地公交乘车码或备妥支持外卡非接拍卡的实体卡，并离线保存“码头中文全称与地址”截图以供返程出租车或网约车核对定位。",
+      "summary_en": "With only 6–10 hours ashore and expensive slow maritime Wi-Fi at sea, cruise passengers cannot wait until landing to configure Mainland China apps. Community travelers strongly advise completing Alipay and WeChat Pay passport verification and foreign-card linking before embarkation, preparing an international roaming data plan for shore days, and saving offline bilingual screenshots of the exact Chinese terminal name and address so taxi or DiDi drivers can locate the cruise pier accurately.",
+      "applicability": {
+        "who": "所有计划在中国邮轮港口独立消费、坐地铁或打车的外籍旅客",
+        "when": "登船前（尚在母港有稳定移动网络时）完成配置",
+        "conditions": [
+          "支付宝与微信支付单笔≤200元人民币的国际卡交易通常免收平台3%手续费（以平台实时规则为准），大额消费前确认发卡行已开启境外交易权限"
+        ],
+        "limitations": [
+          "部分码头到达厅虽有免费Wi-Fi但需短信验证码登录，强烈建议出发前开通正规运营商国际漫游数据包或合规跨境流量卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "登船前安装并实名认证支付宝与微信，至少同时绑定两张国际信用卡（Visa/Mastercard），并在支付宝内找到英文版 DiDi（滴滴出行）小程序。",
+        "准备少量人民币现金（如200–300元小额纸币）作地铁售票机或无网应急兜底。",
+        "在手机相册离线保存各靠泊港口的中文全称、地址及目标景点中文名大字卡，防止港口地下层信号弱时无法在线翻译。",
+        "出航站楼乘车时，优先前往官方标识的“出租车上客区（Taxi）”或网约车指定候车点，礼貌拒绝大厅门口主动搭讪的高价一口价拉客车辆。"
+      ],
+      "actionable_steps_en": [
+        "Before boarding your ship, verify Alipay and WeChat with your passport, link at least two international cards (Visa/Mastercard), and locate the English DiDi mini-program inside Alipay.",
+        "Carry a small RMB cash backup (200–300 CNY in small notes) for emergencies or ticket machines.",
+        "Save offline screenshots of each cruise terminal's exact Chinese name, street address, and target sights in large font for drivers.",
+        "Use only official signed taxi ranks or designated ride-hailing pickup zones, declining unofficial flat-rate touts outside arrival exits."
+      ],
+      "pitfalls_or_warnings": [
+        "海上无常规短信接收能力，若下船后才注册支付账号极易因收不到银行3DS短信验证码而卡死。",
+        "部分邮轮港（如上海吴淞口、天津东疆、三亚凤凰岛）存在多个客运楼或1/2号门，用滴滴叫车务必核对精确上车门号。"
+      ],
+      "structured_facts": {
+        "recommended_backup_cash_cny": "200-300",
+        "key_apps": [
+          "Alipay (with DiDi mini-program)",
+          "WeChat Pay",
+          "Amap (Gaode) / Apple Maps"
+        ],
+        "configure_before_embarkation": true
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/shanghai/comments/1ctrb4w/does_anyone_know_how_to_get_to_wusongkou/",
+          "publisher": "Reddit r/shanghai (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Practical advice to have destinations saved in Chinese characters and Alipay/DiDi ready before disembarking at Shanghai Wusongkou."
+        },
+        {
+          "url": "https://www.reddit.com/r/shenzhen/comments/1ytlf3r/best_border_crossing_from_shenzhen_to_hong_kong/",
+          "publisher": "Reddit r/shenzhen (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Cross-border traveler reminders to configure Alipay/WeChat Pay with foreign cards and navigation tools before entering Mainland China."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "cruise.port.other-coastal-ports-overview",
+      "domain": "policies_safety",
+      "subtopic": "cruise_ports_network",
+      "cities": [
+        "dalian",
+        "lianyungang",
+        "wenzhou",
+        "zhoushan",
+        "guangzhou",
+        "beihai",
+        "haikou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "13个免签邮轮口岸中其余7港（大连/连云港/温州/舟山/广州/北海/海口）政策叠加矩阵",
+      "title_en": "Policy Matrix for the Other 7 Designated Chinese Cruise Ports (Dalian, Lianyungang, Wenzhou, Zhoushan, Guangzhou, Beihai, Haikou)",
+      "summary_zh": "除上海、天津、青岛、厦门、深圳、三亚六大热门港外，中国15天邮轮团签同样全面覆盖大连、连云港、温州、舟山、广州、北海、海口7个沿海邮轮口岸。值得注意的是，国家移民管理局于2024年5月15日同步将大连、连云港、温州、舟山、广州、深圳、北海这7个邮轮口岸新增为过境免签政策适用口岸，而海口则同时叠加海南省30天入境免签政策。",
+      "summary_en": "Beyond the six busiest terminals (Shanghai, Tianjin, Qingdao, Xiamen, Shenzhen, Sanya), China's 15-day foreign cruise tour group exemption covers seven additional coastal ports: Dalian, Lianyungang, Wenzhou, Zhoushan, Guangzhou, Beihai, and Haikou. On May 15, 2024, the NIA simultaneously added seven cruise ports—Dalian, Lianyungang, Wenzhou, Zhoushan, Guangzhou, Shenzhen, and Beihai—as eligible visa-free transit ports, while Haikou also benefits from Hainan's 30-day regional visa-free entry policy.",
+      "applicability": {
+        "who": "搭乘小型探险邮轮、区域邮轮或环球航线挂靠中国二线沿海邮轮口岸的外籍旅客",
+        "when": "2024年5月15日起施行",
+        "conditions": [
+          "团签均须2人及以上并由中国境内旅行社接待，随同船离境",
+          "利用新增过境免签口岸时须满足前往第三国（地区）联程条件"
+        ],
+        "limitations": [
+          "连云港、温州、舟山、北海、广州南沙等口岸国际邮轮挂靠频次低于上海/天津，常态接驳巴士与英语服务配置不如一线大港，建议提前向船方或地接确认码头落地接驳"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若航线挂靠广州（南沙国际邮轮母港）或舟山（舟山群岛国际邮轮港）、大连港、北海港等口岸，登船前向船方确认靠泊具体码头位置及是否提供往返市区的接驳大巴。",
+        "如拟在广州、大连、温州、舟山、连云港、北海等港口利用过境免签离船转机，提前向国家移民管理局12367热线或船方核对最新240小时过境免签口岸细则。",
+        "靠泊海口港的旅客可比照海南省30天入境免签适用名单，评估独立在海南岛内游览的可行性。"
+      ],
+      "actionable_steps_en": [
+        "For calls at Guangzhou (Nansha), Zhoushan, Dalian, Lianyungang, Wenzhou, or Beihai, confirm exact pier addresses and whether port-to-downtown shuttles operate on your call date.",
+        "If leaving the vessel at any of the seven newly added transit cruise ports to fly onward to a third country/region, confirm live 240-hour visa-free transit clearance rules with your cruise line or NIA 12367.",
+        "Passengers calling at Haikou may check eligibility under Hainan Province's 30-day regional visa-free policy for independent island exploration."
+      ],
+      "pitfalls_or_warnings": [
+        "广州南沙国际邮轮母港距广州中心城区较远（位于南沙区），切勿低估单程进城耗时。",
+        "部分中小邮轮口岸外币兑换与英语柜台有限，务必提前备好移动支付与离线中文地址。"
+      ],
+      "structured_facts": {
+        "additional_seven_15day_ports": [
+          "Dalian",
+          "Lianyungang",
+          "Wenzhou",
+          "Zhoushan",
+          "Guangzhou",
+          "Beihai",
+          "Haikou"
+        ],
+        "ports_added_to_transit_visa_free_may2024": [
+          "Dalian",
+          "Lianyungang",
+          "Wenzhou",
+          "Zhoushan",
+          "Guangzhou",
+          "Shenzhen",
+          "Beihai"
+        ],
+        "haikou_hainan_30day_eligible": true,
+        "nia_24h_hotline": "12367",
+        "individual_port_shuttle_schedules": null
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147413/c160799/content.html",
+          "publisher": "National Immigration Administration (NIA)",
+          "tier": "S1",
+          "excerpt": "Complete official list of all 13 cruise ports implementing the 15-day tour group visa-free policy and the 7 cruise ports added to China's visa-free transit scheme."
+        },
+        {
+          "url": "https://www.nia.gov.cn/n794014/n794021/c1651404/content.html",
+          "publisher": "国家移民管理局",
+          "tier": "S1",
+          "excerpt": "官方政策解读明确13个邮轮口岸名单、11个沿海省区市加北京活动范围及新增7个过境免签邮轮口岸。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "individual_port_shuttle_schedules"
+      ]
+    },
+    {
+      "id": "cruise.port.wusongkou-luggage-peak-congestion",
+      "domain": "community_pitfalls",
+      "subtopic": "cruise_port_congestion",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-04-28",
+      "update_cadence": "quarterly",
+      "title_zh": "上海吴淞口母港大船齐靠日下船排队长龙与大件行李避堵实操",
+      "title_en": "Shanghai Wusongkou Multi-Ship Disembarkation Crowds & Heavy Luggage Pitfalls",
+      "summary_zh": "上海吴淞口母港常出现单日两至三艘超大型邮轮同时靠泊（如海洋光谱号、爱达·魔都号等），数千名旅客集中在上午07:30–10:30离船时，航站楼外宝杨路出租车候车区、网约车定位区及短驳巴士排队常出现明显拥堵。社区实战建议：携多件大行李下船赴浦东/虹桥机场或市区的旅客，切勿临时与万人抢出租车，宜错峰离船或提前预约正规接送车；轻装1日游旅客则建议优先短驳车+地铁3号线脱困。",
+      "summary_en": "Shanghai Wusongkou frequently hosts two or three mega-ships simultaneously, unleashing thousands of disembarking guests between 07:30 and 10:30 onto the single Baoyang Road access corridor. Reddit and cruise-community travelers report long queues at taxi stands, confusing ride-hailing pickup spots, and heavy traffic spikes on multi-ship days. Travelers with large luggage heading to PVG/SHA airports or downtown should stagger disembarkation or pre-book a licensed transfer, whereas light day-trippers can escape gridlock faster via shuttle plus Metro Line 3.",
+      "applicability": {
+        "who": "在上海吴淞口母港于多船同靠日下船或返船的旅客",
+        "when": "邮轮抵港日上午07:30–11:00下船高峰与下午14:30–16:30登船/返船高峰",
+        "conditions": [
+          "适用于携大件托运行李终到离船及紧凑靠港1日游两类场景"
+        ],
+        "limitations": [
+          "港口临时交通组织、网约车电子围栏上客点及短驳门号（如2/3号门）会按当日靠泊船数动态调整，以现场民警与志愿者指引为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "终到离船且当日要赶浦东机场（PVG）或虹桥机场（SHA）航班者，切勿预订13:00前的早午班机（浦东机场距吴淞口更远且跨江车流大），至少为下船+边检+堵车预留充足余量。",
+        "使用滴滴网约车时，务必看清航站楼外官方划定的“网约车上客区”编号，避免将定位打在禁停廊桥下导致司机无法进站而频繁取消订单。",
+        "多人携3件以上28寸行李，提前预约商务车/7座专车并明确行李件数，避免普通标准网约车后备箱装不下。"
+      ],
+      "actionable_steps_en": [
+        "If disembarking permanently to catch a flight from PVG or SHA, avoid booking morning flights before early afternoon; factor in customs queues plus cross-river traffic to Pudong Airport.",
+        "When ordering DiDi, walk to the signed designated ride-hailing pickup zone rather than pinning the terminal curb where vehicles are prohibited from stopping.",
+        "Groups with 3+ large suitcases should pre-book a 6/7-seat MPV rather than risking standard sedan trunk refusal."
+      ],
+      "pitfalls_or_warnings": [
+        "在禁停区域下单网约车极易被司机连续取消或沟通僵持，浪费宝贵的靠港时间。",
+        "切勿轻信航站楼外声称“今天没短驳车/没地铁”的揽客人员。"
+      ],
+      "structured_facts": {
+        "peak_disembarkation_window": "07:30-11:00",
+        "peak_reboarding_window": "14:30-16:30",
+        "recommended_earliest_pvg_flight_after_disembark": null,
+        "ride_hailing_pickup_policy": "Designated ride-hailing pickup zones outside terminal halls"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/shanghai/comments/1ctrb4w/does_anyone_know_how_to_get_to_wusongkou/",
+          "publisher": "Reddit r/shanghai (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Firsthand Shanghai traveler advice on Wusongkou taxi queues, multi-ship congestion on Baoyang Road, and Metro Line 3 alternatives."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "recommended_earliest_pvg_flight_after_disembark"
+      ]
+    }
+  ]
+}

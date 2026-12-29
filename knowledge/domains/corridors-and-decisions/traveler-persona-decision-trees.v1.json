@@ -1,0 +1,1142 @@
+{
+  "version": 1,
+  "domain": "corridors_decisions",
+  "pack_id": "kb09-traveler-persona-decision-trees",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "persona.family-with-kids.pacing-and-cities",
+      "domain": "corridors_decisions",
+      "subtopic": "persona_family_kids",
+      "cities": [
+        "beijing",
+        "chengdu",
+        "shanghai",
+        "hong_kong",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "带娃家庭（学龄前/小学生）行程节奏、城市取舍与 12306 儿童票官方规则决策树",
+      "title_en": "Family-with-Kids China Decision Tree: Pacing, City Picks & Official 12306 Child Ticket Rules",
+      "summary_zh": "带娃2周行程核心原则是「最多3大落脚点（每城3-5晚）+ 高互动低徒步场景」，首选成都（大熊猫）+ 上海（迪士尼+磁浮）+ 北京（环球影城+慕田峪滑道）或港广（香港迪士尼/广州长隆）；铁路12306已全面按**乘车当日周岁年龄**计票（<6岁免票需申报、6-14岁儿童优惠票、≥14岁成人票），所有儿童均须持护照原件实名核验。",
+      "summary_en": "For 2-week family trips, cap bases at 3 hubs (3-5 nights each) prioritizing interactive, low-trek cities: Chengdu (pandas) + Shanghai (Disneyland + Maglev) + Beijing (Universal + Mutianyu toboggan) or HK/Guangzhou. China Railway 12306 prices child tickets strictly by age on travel date (<6 free w/ declaration, 6-13 discount, 14+ adult), requiring each child's passport.",
+      "applicability": {
+        "who": "携0-14岁儿童入境中国旅行的亲子家庭",
+        "when": "全年适用（强烈建议避开五一5月1-5日与国庆10月1-7日，人流拥挤极不适合童车与幼童）",
+        "conditions": [
+          "12306铁路规则：每名购票成年人仅可免费携带1名未满6周岁且不单独占座的儿童，须在购票时申报免费儿童并登记儿童护照；超额或需单独占座则购买儿童优惠票",
+          "已满6周岁且未满14周岁须购儿童优惠票（二等/一等座通常约为成人公布票价5折）；满14周岁购全价成人票"
+        ],
+        "limitations": [
+          "景区/地铁儿童免票仍多按身高（如1.2m/1.3m/1.4m）与年龄双轨标准，与铁路12306纯按年龄制不同，需逐一核查",
+          "高海拔地区（香格里拉/拉萨/稻城）与极端台阶山岳（张家界长线徒步/黄山）不建议携学龄前低龄幼童前往"
+        ]
+      },
+      "actionable_steps_zh": [
+        "2周黄金亲子三角：北京4-5天（慕田峪长城缆车上+滑道下、北京环球影城、故宫半日轻览）→高铁/航班→成都3-4天（开园即入大熊猫基地、川剧变脸）→航班→上海4天（上海迪士尼1-2天、磁浮列车、自然博物馆/潮玩Pop Mart）。",
+        "华南暖冬亲子替代：香港（香港迪士尼/海洋公园/天星小轮）+ 广州/珠海长隆野生动物与海洋度假区。",
+        "12306儿童票实操：为每位儿童（含怀抱免票婴儿）准备独立护照信息并在12306或授权购票平台提前申报/购儿童票，乘车走人工核验通道或刷护照进站。",
+        "体力防崩节奏：每日仅排1个核心景点+1个轻松互动点，预订含泳池或近地铁的家庭房/连通房，推车选用轻量一键折叠伞车（景区与地铁安检频次高）。"
+      ],
+      "actionable_steps_en": [
+        "2-Week Gold Family Trio: Beijing (4-5d: Mutianyu cable car + toboggan, Universal Beijing, light Forbidden City) -> Chengdu (3-4d: Panda Base at opening, Sichuan opera) -> Shanghai (4d: Shanghai Disneyland, Maglev, pop-culture stores).",
+        "Warm-Winter Family Alternative: Hong Kong (Disneyland/Ocean Park/Star Ferry) + Guangzhou/Zhuhai Chimelong parks.",
+        "12306 Rail Rules Execution: Register every child's passport (even free lap children under 6) during booking; buy child discount tickets for ages 6-13 or any under-6 child needing a dedicated seat.",
+        "Pacing & Stroller Gear: Cap days at 1 major sight + 1 light activity; bring an ultra-light foldable stroller for frequent metro/rail X-ray checkpoints."
+      ],
+      "pitfalls_or_warnings": [
+        "未提前在12306申报免票6岁以下儿童，进站时会被要求到车站窗口补办实名申报，耽误检票时间。",
+        "切勿在五一或国庆期间带娃硬挤故宫、西湖或兵马俑；成都熊猫基地务必清晨开园入园，午后酷热熊猫几乎全在室内睡觉。"
+      ],
+      "structured_facts": {
+        "china_railway_12306_child_rules": {
+          "basis": "Exact age on travel date (not height)",
+          "under_6_free_quota_per_adult": 1,
+          "under_6_seat_occupied_rule": "Must buy child discount ticket if occupying a seat or exceeding 1 free child per adult",
+          "under_6_advance_declaration_required": true,
+          "age_6_to_under_14": "Child discount ticket (~50% off adult seat fare)",
+          "age_14_and_over": "Full adult ticket",
+          "child_passport_required_for_all_ages": true
+        },
+        "recommended_max_bases_for_14d": 3,
+        "avoid_with_toddlers": [
+          "High-altitude >3,000m routes",
+          "Golden Week / May Day peaks",
+          "Heavy stair treks"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.12306.cn/en/faq.html",
+          "publisher": "China Railway 12306 Official English FAQ",
+          "tier": "S1",
+          "excerpt": "Official 12306 age-based child ticket rules: under 6 free (1 per adult, no seat), 6 to under 14 child discount ticket, 14+ adult ticket."
+        },
+        {
+          "url": "https://govt.chinadaily.com.cn/s/202501/20/WS678db121498eec7e1f72da92/tips-for-high-speed-train-travel-with-children.html",
+          "publisher": "China Daily (Government Portal)",
+          "tier": "S2",
+          "excerpt": "All children including free-riding infants must be declared with valid ID (passport for foreign children) to pass station gates."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1yexyu6/17_nights_in_china_with_an_11yearoldwhere_between/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Family travelers advise max 3 bases in 2 weeks (Beijing, Chengdu, Shanghai), early Panda Base arrival, and Mutianyu toboggan."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "persona.seniors-accessibility.pacing-and-cities",
+      "domain": "corridors_decisions",
+      "subtopic": "persona_seniors_accessibility",
+      "cities": [
+        "shanghai",
+        "suzhou",
+        "hangzhou",
+        "beijing",
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "银发长辈与行动不便/轮椅旅客无障碍城市取舍与 12306/故宫服务决策树",
+      "title_en": "Senior & Wheelchair-Accessible China Decision Tree: Flat-Terrain Cities, 12306 Assistance & Palace Museum Ramps",
+      "summary_zh": "银发与轮椅旅客优先选择平坦现代或游船观景城市（上海、杭州西湖电瓶船、桂林漓江大船、北京中轴线无障碍通道），规避重庆极端坡梯、张家界长陡阶与3000米+高原；高铁可提前≥6小时在12306「重点旅客预约」申请免费轮椅、绿色通道与站车交接，故宫午门提供免费轮椅租借与中轴坡道/升降梯。",
+      "summary_en": "Prioritizes flat modern hubs and seated-scenery options (Shanghai, Hangzhou West Lake electric boats, Guilin Li River cruises, Beijing's barrier-free Central Axis) while avoiding Chongqing's stairs, Zhangjiajie treks, and >3,000m altitude. Leverages China Railway 12306 Key Passenger wheelchair assistance (>=6h ahead) and Palace Museum free Meridian Gate wheelchair loans & ramps.",
+      "applicability": {
+        "who": "65岁以上银发长辈、膝关节不便者、需使用轮椅或助行器的入境旅客及其陪同家人",
+        "when": "强烈推荐春秋平季（4月中下或10月中旬-11月），避开严寒结冰、酷暑与国内节假日人潮",
+        "conditions": [
+          "12306重点旅客预约服务建议于发车前≥6小时在线提交（不足6小时须提前≥60分钟到发车站服务台现场办理）",
+          "故宫午门免费轮椅先到先得（可发邮件至gugong@dpm.org.cn咨询预约），须经午门西侧无障碍通道与中轴坡道/升降梯游览，神武门左侧坡道离园"
+        ],
+        "limitations": [
+          "虽高铁站、机场与现代地铁普遍有无障碍电梯，但老街区路缘坡道与古建青石板路仍较颠簸，且部分古殿高门槛限制室内进入",
+          "景区与铁路高频安检要求过机与人工手检，轮椅或助行器通行耗时明显多于普通旅客"
+        ]
+      },
+      "actionable_steps_zh": [
+        "城市红黑榜：首选上海（全域平坦+地铁电梯完善）、杭州西湖（电瓶船/观光车代步）、桂林（漓江大型四星游船坐看山水）、北京（故宫中轴无障碍线+颐和园游船+慕田峪缆车段）；黑榜慎选重庆、张家界核心陡阶、黄山及高海拔香格里拉/拉萨。",
+        "铁路12306重点旅客预约：在12306 App「温馨服务→重点旅客预约」填报乘车人信息与轮椅需求（自带折叠轮椅一般不计入常规行李限额），享优先安检、提前登车与复兴号无障碍车厢。",
+        "故宫无障碍实操：走午门西侧坡道与优先通道→租用午门免费轮椅（押证件/押金）→沿中轴线坡道经金水桥、太和门广场外景→使用乾清门西侧升降梯入内廷与御花园→从神武门左侧永久坡道出园并还车。",
+        "每日节奏铁律：每日最多排1-2个轻松景点，中间强制留2小时茶馆/回酒店午休，市内短途优先用网约车（专车/商务车）减少地铁长走廊换乘步行。"
+      ],
+      "actionable_steps_en": [
+        "City Green/Red List: Favor Shanghai (flat & elevator-equipped), Hangzhou West Lake (seated electric boats), Guilin (large Li River cruise vessels), and Beijing's accessible Central Axis; avoid Chongqing's steep stairways, Zhangjiajie/Huangshan climbs, and >3,000m altitude.",
+        "12306 Key Passenger Service: Reserve wheelchair/escort assistance via 12306 ('Warm Services -> Key Passenger') at least 6h before departure (or at station counter >=60 min prior) for priority gates, boarding help, and Fuxing accessible carriages.",
+        "Palace Museum Barrier-Free Route: Enter west side of Meridian Gate (Wumen) for priority ramp & free wheelchair loan (advance inquiries: gugong@dpm.org.cn) -> stick to Central Axis ramps and Gate of Heavenly Purity west lift -> exit Shenwumen left ramp.",
+        "Daily Pacing: Limit to 1-2 gentle stops per day with a midday hotel/teahouse rest; use ride-hailing cars to eliminate long metro corridor walks."
+      ],
+      "pitfalls_or_warnings": [
+        "雨雪天气古建筑石板与木坡道极易打滑，轮椅出行务必选晴干日造访故宫与古典园林。",
+        "切勿仅因某景点「有缆车」就默认全程无障碍——多数山区缆车上下站之间仍有百余级石阶，出行前务必核实是否全程无台阶。"
+      ],
+      "structured_facts": {
+        "railway_12306_key_passenger_service": {
+          "advance_online_hours": 6,
+          "fallback_station_counter_minutes": 60,
+          "includes": [
+            "priority security/gates",
+            "station wheelchair or escort",
+            "early boarding",
+            "Fuxing accessible carriage & restroom"
+          ],
+          "foldable_personal_wheelchair_exempt_from_baggage_limit": true
+        },
+        "palace_museum_accessibility": {
+          "official_only": true,
+          "partner_links": false,
+          "wheelchair_loan": "Free at Meridian Gate (Wumen), return at Shenwumen",
+          "advance_email": "gugong@dpm.org.cn",
+          "recommended_route": "Main Central Axis ramps + Gate of Heavenly Purity west lift"
+        },
+        "senior_friendly_cities": [
+          "Shanghai",
+          "Hangzhou",
+          "Guilin (river cruise)",
+          "Beijing (central axis)"
+        ],
+        "high_barrier_destinations": [
+          "Chongqing",
+          "Zhangjiajie",
+          "Huangshan",
+          "High-altitude Tibet/West Sichuan"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.dpm.org.cn/classify_detail/158538.html",
+          "publisher": "The Palace Museum Official (dpm.org.cn)",
+          "tier": "S1",
+          "excerpt": "Official Palace Museum visitor route and barrier-free accessibility information."
+        },
+        {
+          "url": "https://www.dpm.org.cn/Visit.html",
+          "publisher": "The Palace Museum Official (dpm.org.cn)",
+          "tier": "S1",
+          "excerpt": "Official Palace Museum visit policies, opening rules, and accessibility/concession entry details."
+        },
+        {
+          "url": "https://www.12306.cn/en/faq.html",
+          "publisher": "China Railway 12306 Official English FAQ",
+          "tier": "S1",
+          "excerpt": "Official 12306 passenger service guidelines for special/reduced-mobility travelers."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1vosu8j/trip_report_from_an_american_traveling_with/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Trip report traveling with elderly parents advising 1-2 sights/day, West Lake seated boats, and Palace Museum wheelchair help."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1pirvny/wheelchair_friendly_destination_in_china/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Community guidance on wheelchair-friendly vs high-stair destinations across China."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "persona.dietary.halal-muslim-traveler",
+      "domain": "corridors_decisions",
+      "subtopic": "persona_dietary_halal",
+      "cities": [
+        "xian",
+        "lanzhou",
+        "kunming",
+        "dali",
+        "beijing",
+        "guangzhou",
+        "shanghai",
+        "chengdu"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-05-29",
+      "update_cadence": "quarterly",
+      "title_zh": "清真（Halal）穆斯林旅客跨城选址、清真餐饮识别与礼拜便利决策树",
+      "title_en": "Halal & Muslim Traveler China Decision Tree: Qingzhen Recognition, Top Cities & Route Choices",
+      "summary_zh": "得益于中国庞大的回族与西北穆斯林群体，清真饮食在中国远比纯素或严重过敏更容易解决：全国几乎所有城镇均可找到绿色/阿拉伯文「清真（Qīngzhēn）」牌匾的兰州牛肉面与新疆餐厅；顶级清真友好走廊首选西安（回民街）—兰州—河西丝路、云南（昆明/大理/沙甸回族聚居区）、北京（牛街）与广州（怀圣寺周边）。",
+      "summary_en": "Halal travel in China is highly manageable thanks to widespread Hui and Uyghur Muslim communities: look for green '清真 (Qīngzhēn)' and Arabic 'Halal' signs at nationwide Lanzhou beef noodle shops and Xinjiang restaurants. Top Halal-friendly corridors include Xi'an–Lanzhou–Silk Road, Yunnan (Kunming/Dali), Beijing (Niujie), and Guangzhou.",
+      "applicability": {
+        "who": "严格遵循清真（Halal）饮食与礼拜需求的国际穆斯林旅客",
+        "when": "全年适用（斋月期间注意日出日落时间差与清真餐馆开餐节奏）",
+        "conditions": [
+          "在地图软件（高德/百度/苹果地图）直接粘贴搜索中文「清真」或「兰州牛肉面」即可定位全城正规清真餐厅",
+          "非清真中餐馆常默认使用猪油炒青菜、猪骨高汤煮面或含料酒调味，严禁仅靠点「纯素菜/牛肉面」推定清真"
+        ],
+        "limitations": [
+          "社区提示在张家界山区、桂林偏远乡村或小型南方古镇内清真餐馆密度显著下降，须提前存好定位或备干粮",
+          "「清真」标牌在部分旅游网红街区可能被非穆斯林摊贩混用，注重严格清真者建议优先选有当地穆斯林主理、挂有伊斯兰教协会核发「清真」牌匾或清真寺周边老店"
+        ]
+      },
+      "actionable_steps_zh": [
+        "高友好走廊优选：①丝路古都线（西安回民街/大清真寺→兰州→张掖→敦煌）；②云南清真线（昆明顺城/南城清真寺→大理古城回族馆子→丽江/香格里拉）；③大都市线（北京牛街清真美食与礼拜寺、广州怀圣寺/小北商圈清真餐饮、上海/成都清真餐厅群）。",
+        "三步验店法：①认准门头「清真」中文与阿拉伯文حلال标识；②优先选全国连锁/老字号回民清真馆、兰州牛肉面馆与新疆餐厅；③用中文饮食卡确认「无猪肉、无猪油、无酒精/料酒（不放料酒）」。",
+        "低密度景区预案（张家界/黄山/阳朔）：提前在市区清真面包店/超市采购清真包装食品、坚果与水果，或在地图预先标出景区外镇上为数不多的兰州拉面馆位置。"
+      ],
+      "actionable_steps_en": [
+        "Top Halal Corridors: (1) Xi'an Muslim Quarter -> Lanzhou -> Hexi Silk Road; (2) Yunnan (Kunming, Dali, Lijiang have strong Hui communities); (3) Tier-1 hubs with historic mosques (Beijing Niujie, Guangzhou Huaisheng Mosque/Xiaobei, Shanghai, Chengdu).",
+        "3-Step Verification: Search '清真' (Qingzhen) on Chinese maps -> look for storefront '清真' / Arabic Halal plaques (Lanzhou Beef Noodles & Xinjiang restaurants are ubiquitous) -> confirm no pork, no lard, and no cooking wine (料酒) via a Chinese card.",
+        "Low-Density Scenic Backup (Zhangjiajie/Huangshan/Rural Guilin): Pre-pin the nearest Lanzhou noodle shop outside the park gate and pack Halal-safe snacks before entering mountain zones."
+      ],
+      "pitfalls_or_warnings": [
+        "普通非清真中餐馆的「清炒时蔬」与「番茄炒蛋」可能用猪油（荤油）或与猪肉共用铁锅，且大量炖牛肉面馆使用猪骨汤底或加料酒，务必要求进正规「清真」厨房就餐。",
+        "部分高速服务区与高铁餐车清真餐选择有限，长途乘车建议上车前自备清真餐食。"
+      ],
+      "structured_facts": {
+        "search_keyword_zh": "清真",
+        "nationwide_reliable_staples": [
+          "Lanzhou Beef Noodles (兰州牛肉面)",
+          "Xinjiang restaurants (新疆餐厅)",
+          "Hui Muslim eateries (回民清真馆)"
+        ],
+        "tier1_halal_friendly_destinations": [
+          "Xi'an",
+          "Lanzhou",
+          "Kunming",
+          "Dali",
+          "Beijing (Niujie)",
+          "Guangzhou"
+        ],
+        "lower_density_planning_required": [
+          "Zhangjiajie mountain area",
+          "Huangshan summit",
+          "Remote rural southern villages"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/traveltochinamainland/comments/1td2noj/vegetarian_and_halal_survival_guide_for_china/",
+          "publisher": "Reddit r/traveltochinamainland",
+          "tier": "S3",
+          "excerpt": "Halal survival guide: look for 清真 (Qingzhen) and Arabic Halal storefronts and ubiquitous Muslim-owned Lanzhou beef noodle shops."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1pxgrh8/travelling_to_china_for_honeymoon_as_muslims/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Muslim travelers praise Yunnan (Kunming, Dali) for abundant Hui Muslim eateries even in smaller towns."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1yd4z4d/solo_hijabi_china_9_day_itinerary/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Muslim travel report highlighting Xi'an Muslim Quarter abundance versus advance planning needed in Zhangjiajie."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "persona.dietary.vegan-vegetarian-traveler",
+      "domain": "corridors_decisions",
+      "subtopic": "persona_dietary_vegan",
+      "cities": [
+        "shanghai",
+        "beijing",
+        "chengdu",
+        "hangzhou",
+        "xian",
+        "hong_kong"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-05-29",
+      "update_cadence": "quarterly",
+      "title_zh": "纯素（Vegan）/ 素食旅客中国餐饮避坑与寺庙素斋城市决策树",
+      "title_en": "Vegan & Vegetarian Traveler China Decision Tree: Buddhist Temple Dining & Hidden-Animal-Fat Avoidance",
+      "summary_zh": "中国拥有深厚的佛教素斋传统，但普通中餐馆对「吃素」的日常理解常允许猪油（荤油）、鸡精、蚝油、虾皮或肉末提味。纯素旅客最佳策略是锁定「一线城市素食餐厅+千年古刹素斋（如上海玉佛寺/龙华寺、杭州灵隐寺、成都文殊院、北京雍和宫周边）」，配合精准中文饮食卡与素食地图工具。",
+      "summary_en": "China boasts extraordinary Buddhist temple vegetarian cuisine, yet ordinary Chinese restaurants frequently cook vegetables in lard (荤油), oyster sauce, chicken bouillon, or meat broth. Vegans thrive by targeting Buddhist temple dining halls, dedicated Tier-1 vegan spots (via HappyCow / 素食雷达), and explicit Mandarin cards.",
+      "applicability": {
+        "who": "纯素（Vegan）、蛋奶素或宗教净素（无五辛）入境旅客",
+        "when": "全年适用",
+        "conditions": [
+          "纯素旅客必须随身携带中文明确忌口卡：「我吃纯素（净素），不吃任何肉、海鲜、蛋、奶，且绝对不要猪油/荤油、鸡精、蚝油、虾皮或肉汤，请用纯植物油现炒」",
+          "佛教「素斋（Zhāicài）」餐厅传统上天然不含肉蛋奶海鲜（且常无葱蒜五辛），是纯素旅客安全度最高的就餐场景"
+        ],
+        "limitations": [
+          "部分传统面馆、麻辣烫与川渝火锅锅底默认含牛油/猪骨高汤，切勿仅靠点蔬菜配菜就以为全素",
+          "三四线城市及西北/东北偏远景区专用素食馆极少，须提前用HappyCow或微信「素食雷达」检索并备植物蛋白零食"
+        ]
+      },
+      "actionable_steps_zh": [
+        "高友好城市优先：上海、北京、成都（文殊院/大慈寺周边素食极发达）、杭州（灵隐/净慈寺素面）、香港与广州；西北丝路与东北需大幅增加自备简餐比例。",
+        "工具双组合：国际App「HappyCow」配合微信小程序「素食雷达」或在中文地图搜「素食」「斋菜」「佛素」。",
+        "点餐防踩雷卡：直接向厨师/服务员展示中文卡，特别点名排除五大隐形荤料——①猪油/荤油、②蚝油、③鸡精/高汤、④肉末（如麻婆豆腐/鱼香茄子常含肉末）、⑤虾皮/干贝（紫菜汤常见）。",
+        "应急安全菜篮：水果摊、连锁便利店白饭/蒸玉米/红薯/无糖豆浆、以及正宗佛教寺庙斋堂。"
+      ],
+      "actionable_steps_en": [
+        "Best Vegan Cities: Shanghai, Beijing, Chengdu (Wenshu Monastery & thriving Buddhist veg scene), Hangzhou (temple noodles), Hong Kong, and Guangzhou; expect tighter options along the Silk Road and Northeast.",
+        "Discovery Tools: Pair HappyCow with Chinese map searches for '素食' (vegetarian) / '斋菜' (Buddhist veg) or the WeChat mini-program '素食雷达' (Sushi Leida).",
+        "Explicit Mandarin Card: State '我吃素，不吃牛奶、鸡蛋、荤油、肉、海鲜、蚝油、肉汤' (no dairy, eggs, lard, meat, seafood, oyster sauce, or meat broth) and watch out for minced pork inside tofu/eggplant dishes.",
+        "Safe Fallbacks: Buddhist temple dining halls, fresh fruit markets, and plain steamed corn/sweet potatoes/soy milk at convenience stores."
+      ],
+      "pitfalls_or_warnings": [
+        "麻婆豆腐、蚂蚁上树、地三鲜/鱼香茄子与诸多「素炒青菜」在常规餐馆经常放猪肉末、猪油或蚝油，切勿按菜名不含肉字就盲点。",
+        "成都与重庆红油火锅锅底多为牛油（动物油脂），吃火锅须明确点清油/番茄/菌汤纯植物底料并核实无骨汤底。"
+      ],
+      "structured_facts": {
+        "five_hidden_non_vegan_ingredients": [
+          "Lard (荤油/猪油)",
+          "Oyster sauce (蚝油)",
+          "Chicken/pork bone broth & bouillon (高汤/鸡精)",
+          "Minced pork garnish in tofu/veg dishes (肉末)",
+          "Dried shrimp in soups (虾皮)"
+        ],
+        "safest_dining_category": "Buddhist temple vegetarian restaurants (佛教素斋/斋菜)",
+        "recommended_tools": [
+          "HappyCow",
+          "WeChat Mini-Program 素食雷达",
+          "Chinese map query: 素食 / 斋菜"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/vegan_travel/comments/1vs13n9/trip_to_china/",
+          "publisher": "Reddit r/vegan_travel",
+          "tier": "S3",
+          "excerpt": "Travelers praise Buddhist temple restaurants and share the exact Mandarin vegan card excluding milk, eggs, animal oil, meat, and seafood."
+        },
+        {
+          "url": "https://www.reddit.com/r/vegan_travel/comments/1g6oime/vegan_in_china/",
+          "publisher": "Reddit r/vegan_travel",
+          "tier": "S3",
+          "excerpt": "Community warnings about hidden lard (荤油), meat broths, and small pork bits in ordinary Chinese vegetable dishes."
+        },
+        {
+          "url": "https://www.reddit.com/r/traveltochinamainland/comments/1td2noj/vegetarian_and_halal_survival_guide_for_china/",
+          "publisher": "Reddit r/traveltochinamainland",
+          "tier": "S3",
+          "excerpt": "Recommends WeChat mini-program 素食雷达 (Sushi Leida) for locating dedicated vegetarian eateries in China."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "persona.dietary.severe-food-allergies",
+      "domain": "corridors_decisions",
+      "subtopic": "persona_dietary_severe_allergies",
+      "cities": [
+        "shanghai",
+        "beijing",
+        "hong_kong",
+        "guangzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-05-29",
+      "update_cadence": "quarterly",
+      "title_zh": "严重食物过敏（花生/坚果/麸质/甲壳类）入境高风险评估与安全就餐决策树",
+      "title_en": "Severe Food Allergy (Peanut/Tree Nut/Gluten/Shellfish) China Risk Assessment & Safe-Dining Tree",
+      "summary_zh": "基于大量海外严重过敏旅客实测共识：中国普通餐饮业对**致命性食物过敏与微量交叉污染（如共用高温炒锅、调和食用油含花生油、酱油含小麦麸质）的行业认知度明显低于欧美**。严重过敏旅客须以极高谨慎度做城市与餐饮取舍：优先香港/上海/北京国际五星酒店及带厨房服务式公寓自炊，出行前务必由本人执业医师评估并制定个人应急预案（本条目仅提供非临床就餐与避险规划）。",
+      "summary_en": "Community consensus warns that severe food allergies and trace cross-contamination (shared woks, blended peanut oils, wheat in soy sauce) are poorly understood in standard Chinese restaurants. High-risk travelers should favor Hong Kong, Shanghai, and Beijing international hotel kitchens or serviced apartments with cooking facilities and follow a physician-prepared personal safety plan (non-clinical travel guidance only).",
+      "applicability": {
+        "who": "患有严重/危及生命级花生、坚果、芝麻、麸质（乳糜泻）或海鲜甲壳类过敏的入境旅客",
+        "when": "全年适用（行前规划阶段必须先完成风险分级决策）",
+        "conditions": [
+          "行前务必由本人执业医生评估赴华风险，并严格遵医嘱携带个人经医生开具的医疗证明与应急方案",
+          "仅限于普通话母语人士审校的过塑中文重度过敏警示卡，明确写清「危及生命、不可碰同锅同油、不能仅挑出坚果」"
+        ],
+        "limitations": [
+          "即使街头小馆与地方中餐馆服务员口头答应「没放花生」，后厨极可能使用含花生油的调和油、共用炒勺或油烟交叉污染",
+          "合规说明：本条目仅提供行程选址、沟通与就餐避险策略，不涉及任何临床医疗或用药建议"
+        ]
+      },
+      "actionable_steps_zh": [
+        "城市与住宿决策：严重过敏旅客首选香港（英语与过敏标注体系成熟）、上海与北京，强烈建议预订「带独立厨房的服务式公寓（如Ascott/Fraser/Oakwood类）」自行在大型进口超市（Ole'/City'super/山姆/开市客）采购配料表清晰食材烹饪，或选择具备严格过敏原流程的国际五星酒店西餐/全日餐厅。",
+        "过敏原高危菜系避险：①花生/坚果过敏严禁盲吃川菜、湘菜、粤式点心（常含花生油/腰果）、路边烧烤与甜品；②麸质（乳糜泻）过敏须知几乎所有传统酱油、老抽、耗油、黑醋均含小麦麸质，点菜极易隐形中招。",
+        "重度警示卡规范：使用由母语者核对的红底黑字过塑中文卡，清晰写明具体过敏物、标注「吃一点点就会休克送急诊（120），必须换洗干净的锅和纯单一植物油」，若厨师露出犹豫立即礼貌离开绝不冒险。",
+        "急救与医院预案：抵每座城市前预先保存当地三甲医院国际医疗部地址与中文名、购买覆盖高额紧急医疗转运的旅游保险，遇急性严重过敏反应立即拨打中国医疗急救电话 **120**。"
+      ],
+      "actionable_steps_en": [
+        "City & Lodging Strategy: Anchor in Hong Kong (mature allergen labeling), Shanghai, or Beijing; prioritize serviced apartments with private kitchens (shop clear-label groceries at major supermarkets) and international 5-star hotel restaurants with trained allergen protocols.",
+        "Hidden-Allergen Red Zones: Peanut/blended peanut oil and shared woks pervade Sichuan, Cantonese, and street foods; wheat gluten hides in almost all standard Chinese soy sauces, oyster sauces, and dark vinegars.",
+        "Laminated Mandarin Warning Card: Have a native speaker verify a bold card explicitly explaining life-threatening shock risk and zero shared-wok/oil tolerance; walk away immediately if staff appear unsure.",
+        "Emergency Readiness: Save the local Tier-3 tertiary hospital International Medical Department address in each city, carry comprehensive medical evacuation insurance, follow your personal physician's action plan, and call 120 immediately in an emergency."
+      ],
+      "pitfalls_or_warnings": [
+        "绝不可将「挑出菜里的花生米」或服务员随口一句「没事没有放」当作安全信号——交叉污染是社区反馈最主要风险源。",
+        "非临床安全提示：所有个人健康评估与应急方案均须在出发前完全遵从本人执业医师指导。"
+      ],
+      "structured_facts": {
+        "risk_level_at_standard_street_restaurants": "Very High (shared woks, blended peanut oils, wheat-based soy sauce)",
+        "safest_lodging_mode": "Serviced apartment with private kitchen + international 5-star hotel restaurants",
+        "safest_cities": [
+          "Hong Kong",
+          "Shanghai",
+          "Beijing"
+        ],
+        "china_emergency_medical_number": "120",
+        "non_clinical_travel_guidance_only": true
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1m05hes/how_to_avoid_peanuts_allergy/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Community warnings on widespread peanut/blended cooking oils, wok cross-contamination, and low staff awareness of anaphylaxis."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1wwbxtv/china_peanuttreenut_allergy_advice/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Advice for severe peanut/tree-nut travelers: native-checked laminated cards, self-catering kitchens, and grocery fallbacks."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1uvwq8f/hot_take_travelers_with_food_allergies_need_to/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Travelers emphasize severe food allergy visitors must carefully assess China dining risks and avoid assuming verbal assurances prevent cross-contamination."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "persona.solo-female-traveler.safety-and-cities",
+      "domain": "corridors_decisions",
+      "subtopic": "persona_solo_female",
+      "cities": [
+        "shanghai",
+        "beijing",
+        "chengdu",
+        "hangzhou",
+        "guangzhou",
+        "hong_kong",
+        "xian"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-05-29",
+      "update_cadence": "semiannual",
+      "title_zh": "独行女性旅客在华城市优选、夜间安全实况与防坑决策树",
+      "title_en": "Solo Female Traveler China Decision Tree: Safety Reality, City Ranking & Scam Guardrails",
+      "summary_zh": "综合Reddit独行女性社区（r/solofemaletravellers、r/femaletravelers、r/chinatravel）高度一致的实测反馈：中国一线及主流旅游城市夜间治安极佳、暴力犯罪与街头骚扰罕见，独行女性可安心夜游与乘坐地铁；主要需防备的是景区陌生人「喝茶/看画展」高价消费诈骗、偏远山区黑车拼车与非一线城市的围观好奇拍照。",
+      "summary_en": "Overwhelming consensus across r/solofemaletravellers, r/femaletravelers, and r/chinatravel rates China among the safest destinations globally for solo women—even walking or riding transit late at night in major cities. Key watchouts are classic tea-house/art-gallery tourist scams, unlicensed rural rides, and curious stares/photo requests outside Tier-1 hubs.",
+      "applicability": {
+        "who": "独自赴华自由行的国际女性旅客",
+        "when": "全年适用",
+        "conditions": [
+          "出行前务必绑定支付宝/微信支付与正规网约车（如滴滴国际版/支付宝内嵌滴滴出行，内置行程分享与一键报警功能）",
+          "优先入住地铁口步行≤8分钟、24小时前台且有电梯门禁刷卡的正规连锁酒店或口碑国际青旅"
+        ],
+        "limitations": [
+          "一线及热门旅游城市治安优异并不代表可放松全球通用旅行底线（如偏远无人徒步径、深夜酒吧醉酒独行、乘坐机场/车站揽客黑车）",
+          "部分二三线及内陆城市当地人出于善意好奇可能请求合影，可礼貌微笑拒绝（说「不好意思，不拍照」）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "新手独行首选城市：上海、北京、成都、杭州、广州、香港与西安——全网安检严密、深夜主干道照明充足、地铁清晰、英语与手机支付顺畅。",
+        "防诈骗核心铁律：在外滩、南京东路、天安门/王府井、前门等热点景区，凡遇英语极佳的陌生人主动热情攀谈并邀请「一起去旁边小巷品茶/看学生画展/喝咖啡练习英语」，**一律礼貌婉拒走开**（典型高价茶托/酒托套路）。",
+        "夜间与远郊交通：机场与火车站一律走官方出租车排队通道或正规网约车平台（滴滴），拒绝出口揽客「黑车」；前往川西/新疆/贵州等偏远山区尽量参正规小团或拼合规旅游车，不单独搭陌生私家车。",
+        "紧急求助号码：中国报警电话 **110**、医疗急救 **120**（部分一线城市110支持英文转接；亦可在手机存好本国驻华使领馆领保电话）。"
+      ],
+      "actionable_steps_en": [
+        "Top Solo-Friendly Cities: Shanghai, Beijing, Chengdu, Hangzhou, Guangzhou, Hong Kong, and Xi'an—well-lit streets, dense CCTV, reliable late-evening transit, and low street harassment.",
+        "Scam Immunity Rule: Around The Bund, Nanjing Rd, Tiananmen, or Wangfujing, firmly decline invitations from overly friendly English-speaking strangers to visit a nearby 'tea ceremony', 'student art gallery', or 'local bar' (classic inflated-bill scam).",
+        "Safe Transport & Remote Areas: Use official airport/rail taxi queues or ride-hailing apps (Didi via Alipay/WeChat with live trip sharing), never unlicensed touts; for remote mountain regions (Western Sichuan/Guizhou/Xinjiang), join licensed small groups.",
+        "Emergency Contacts: Save Police 110, Ambulance 120, and your embassy consular hotline."
+      ],
+      "pitfalls_or_warnings": [
+        "警惕社交/交友软件刚匹配即极力约去某家指定小酒馆或茶楼的陌生对象，可能属高价消费托。",
+        "务必避免无准备落地失联：出发前确认漫游或合规国际数据卡与离线地图可用。"
+      ],
+      "structured_facts": {
+        "community_safety_consensus": "Very high personal physical safety in Tier-1 & major tourist cities, including evening transit",
+        "primary_scam_to_avoid": "Tea-house / art-gallery / bar invitation inflated-bill scam in core tourist zones",
+        "china_emergency_numbers": {
+          "police": "110",
+          "ambulance": "120"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/solofemaletravellers/comments/1vaj5yp/has_anyone_solo_traveled_to_china_recently/",
+          "publisher": "Reddit r/solofemaletravellers",
+          "tier": "S3",
+          "excerpt": "Strong consensus that China is exceptionally safe for solo female travelers with minimal street harassment."
+        },
+        {
+          "url": "https://www.reddit.com/r/femaletravelers/comments/1yj9vvb/is_it_possible_to_travel_alone_in_china_as_a/",
+          "publisher": "Reddit r/femaletravelers",
+          "tier": "S3",
+          "excerpt": "Solo women report feeling comfortable walking and riding public transit at night in major Tier-1 hubs."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1oflsay/22hour_layover_in_guangzhou_solo_female_traveler/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Solo female layover report highlighting Guangzhou safety and transit ease alongside standard tea-house scam caution."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "persona.business-buyer.canton-fair-guangzhou",
+      "domain": "corridors_decisions",
+      "subtopic": "persona_business_canton_fair",
+      "cities": [
+        "guangzhou",
+        "foshan",
+        "shenzhen",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "event_driven",
+      "title_zh": "广交会（Canton Fair）境外轻买手三期品类匹配、办证与大湾区串联决策树",
+      "title_en": "Canton Fair Overseas Buyer Decision Tree: Phases 1–3 Matching, Badge Registration & GBA Extension",
+      "summary_zh": "广交会每年春秋两季（4-5月及10-11月）在广州琶洲分三期举办：一期电子家电机械五金车辆、二期家居礼品建材家具、三期玩具服饰纺织文具食品健康。境外采购商务必提前在官方Buyer Service System（buyer.cantonfair.org.cn）免费预注册生成二维码与邀请函，并在机场/码头/合作酒店提前领实体证避开开馆首日长队。",
+      "summary_en": "Held biannually in Guangzhou Pazhou (Apr/May & Oct/Nov) across 3 industry phases—Phase 1 (electronics/machinery/hardware), Phase 2 (homewares/gifts/building materials/furniture), Phase 3 (toys/fashion/textiles/stationery/food)—overseas buyers should pre-register free via buyer.cantonfair.org.cn and collect badges at airport/hotel counters to skip Day 1 queues.",
+      "applicability": {
+        "who": "赴广州参加广交会看厂选品的境外采购商、电商轻买手与商务旅客",
+        "when": "春季（4月中旬-5月上旬）与秋季（10月中旬-11月上旬），每期约5天、期与期间隔数天换展",
+        "conditions": [
+          "官方境外采购商预注册与电子邀请函均免费（无需付费找第三方代办），领证须带护照原件、预注册二维码回执与纸质名片",
+          "需M商务签证者可通过官方系统免费自助生成广交会邀请函（若属30天单方面免签国普通护照可按免签商务入境）"
+        ],
+        "limitations": [
+          "广交会期间琶洲及珠江新城酒店价格通常飙涨2-4倍且早晚高峰8号线极度拥挤，务必提前2-3个月订房",
+          "展馆A/B/C/D四区体量巨大，单期至少需安排3-4整天并提前锁定目标展位号"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前30-60天：按采购品类精准匹配期次（一期电子/家电/五金/照明；二期日用/礼品/建材/家具；三期服装/鞋包/玩具/纺织/办公/食品），登陆官方系统（buyer.cantonfair.org.cn，避免使用易拒收验证邮件的Yahoo邮箱）免费预注册并下载邀请函与QR回执。",
+        "抵穗领证捷径：落地白云机场CAN、广州南站、琶洲客运港或指定合作酒店的广交会境外采购商办证点直接免费换领实体采购商证（该证历届长期有效，切勿遗失，补办收费），彻底避开开馆首日展馆入口数小时排队。",
+        "通勤住宿避堵策略：选住地铁8号线（新港东/琶洲站直达）或带免费广交会穿梭巴士的珠江新城/海珠/番禺酒店，闭馆高峰（17:00-18:30）可改在展馆咖啡区晚走40分钟避地铁人潮。",
+        "展后大湾区轻串联（+3-5天）：顺游佛山（家具/陶瓷/顺德工厂带与美食）→高铁抵深圳（华强北电子/供应链）→西九龙高铁抵香港国际枢纽离境。"
+      ],
+      "actionable_steps_en": [
+        "30-60 Days Prior: Match your product category to Phase 1 (electronics/appliances/hardware/machinery), Phase 2 (housewares/gifts/furniture/building), or Phase 3 (fashion/toys/textiles/food); register free at buyer.cantonfair.org.cn (avoid Yahoo emails per official tip) for QR receipt & M-visa invitation letter.",
+        "Skip Day-1 Queues: Collect your physical Buyer Badge upon arrival at CAN airport, Pazhou ferry terminal, or partner hotel desks with original passport, QR receipt, and business card (keep the badge—it remains reusable across future sessions).",
+        "Hotel & Commute Hack: Book 2-3 months ahead near Metro Line 8 or hotels providing free Canton Fair shuttles; avoid the 17:00-18:30 exit crush.",
+        "Post-Fair GBA Factory/City Loop (+3-5d): Extend to Foshan (furniture/ceramics/Shunde cuisine), Shenzhen (electronics ecosystem), and Hong Kong via West Kowloon HSR."
+      ],
+      "pitfalls_or_warnings": [
+        "官方预注册与邀请函完全免费，切勿向非官方收费代理网站支付高额「广交会办证费」。",
+        "广交会三期之间有换展空档期，切忌买错机票导致抵达时正好落入换展闭馆日或错配品类期次。"
+      ],
+      "structured_facts": {
+        "official_registration_portal": "https://buyer-h5.cantonfair.org.cn/register/buyer/email?source_type=16",
+        "registration_fee_cny": 0,
+        "phases": {
+          "phase_1": "Electronics, home appliances, machinery, hardware, vehicles, lighting",
+          "phase_2": "Housewares, gifts, decorations, building materials, furniture",
+          "phase_3": "Toys, maternity/kids, fashion/apparel, home textiles, stationery, food, health/recreation"
+        },
+        "seasons": [
+          "Spring (Apr-May)",
+          "Autumn (Oct-Nov)"
+        ],
+        "required_badge_documents": [
+          "Original passport",
+          "Pre-registration QR receipt",
+          "Business card"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://buyer-h5.cantonfair.org.cn/register/buyer/email?source_type=16",
+          "publisher": "Canton Fair Official Buyer Service System",
+          "tier": "S1",
+          "excerpt": "Official free overseas buyer pre-registration portal for Phases 1-3 and badge QR generation."
+        },
+        {
+          "url": "https://gd.china-embassy.gov.cn/eng/fwxx_1/jhhz/202602/t20260224_11862233.htm",
+          "publisher": "Chinese Embassy Official Notice",
+          "tier": "S1",
+          "excerpt": "Official diplomatic guidance confirming Canton Fair overseas buyer registration via the official Buyer Service System."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1xbkhxe/china_tips_for_a_very_lastminute_canton_fair_visit/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Buyers emphasize pre-registering online before arrival to avoid multi-hour Day 1 registration lines."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "persona.business-buyer.yiwu-futian-market",
+      "domain": "corridors_decisions",
+      "subtopic": "persona_business_yiwu",
+      "cities": [
+        "yiwu",
+        "shanghai",
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "义乌国际商贸城（一至五区）合规小商品轻买手选品与长三角高铁串联决策树",
+      "title_en": "Yiwu International Trade City (Districts 1–5) Compliant Small-Commodity Buyer & Yangtze HSR Decision Tree",
+      "summary_zh": "义乌国际商贸城（官方数字平台Chinagoods）按1-5区清晰划分全球常规日用百货、饰品玩具、五金箱包、文体美妆、鞋袜纺织与进口商品批发品类，距上海虹桥高铁仅约1小时19分-1小时45分（杭州东约30-40分），适合低MOQ正规小商品选品；仅面向正规自主品牌/白牌与合法知识产权贸易采购。",
+      "summary_en": "Yiwu International Trade City (official Chinagoods directory) organizes tens of thousands of compliant wholesale booths across Districts 1–5, just 1h19m–1h45m by HSR from Shanghai Hongqiao. Ideal for small-commodity and lower-MOQ sourcing focused strictly on legitimate, IP-compliant official trade.",
+      "applicability": {
+        "who": "跨境电商卖家、礼品/日用百货/饰品文具等正规小商品轻买手与长三角商旅结合客",
+        "when": "全年营业（仅春节前后约2-3周集中休市停业，节前1周至正月十二切勿空跑）",
+        "conditions": [
+          "出发前先按1-5区官方品类分区锁定1-2个目标区，单区动辄数千摊位，1天绝无可能逛完五个区",
+          "仅采购具合法自主知识产权、无商标侵权之正规白牌/OEM小商品，出口须走正规报关与合规物流"
+        ],
+        "limitations": [
+          "多数展位属批发展示厅（MOQ起订量多在1箱起，不主打单件零售），纯游客零买体验有限",
+          "摊主英语水平参差不齐，深度议价、打样与装柜拼箱常需配备中文翻译 App 或当地合规采购代理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前按区定向（官方Chinagoods品类地图）：一区（玩具/仿真花/饰品/节庆工艺品）；二区（箱包伞具/五金工具/小家电厨卫/钟表）；三区（眼镜/办公文具/体育户外/美妆/画框）；四区（袜类/日用百货/鞋帽围巾内衣）；五区（进口商品馆/家纺床品/宠物用品/汽配）。",
+        "高铁极速串联：上海虹桥站乘高频G字头高铁约1小时19分-1小时45分直达义乌站（或杭州东约35分钟），轻选品建议在义乌安排至少2-4天住商贸城附近酒店，穿极舒适运动鞋日行2万步。",
+        "现场高效选品法：按「拍照记录展位号门牌+索要微信/名片+记录单价/MOQ/交期/纸箱体积」标准化建表；切勿在未核实知识产权资质的情况下采购任何疑似知名品牌外观/Logo商品。",
+        "商旅收官：选品结束后高铁1.5h返上海或35分钟抵杭州西湖休闲2-3天，从上海PVG/萧山HGH离境。"
+      ],
+      "actionable_steps_en": [
+        "Pre-Target Official Districts (Chinagoods): District 1 (toys, artificial flowers, fashion jewelry, festival crafts); District 2 (bags/luggage, umbrellas, hardware, small appliances, kitchenware); District 3 (eyewear, stationery, sports, cosmetics); District 4 (hosiery, daily necessities, shoes/hats/apparel); District 5 (imported goods, bedding, pet supplies, auto accessories).",
+        "HSR Access & Minimum Stay: Ride direct HSR from Shanghai Hongqiao to Yiwu (~1h19m-1h45m) or Hangzhou East (~35 min); allocate 2-4 days for real sourcing (1 day barely covers a single district) and wear cushioned walking shoes.",
+        "Compliant Sourcing Workflow: Photograph booth numbers, collect WeChat contacts, log unit price/MOQ/carton specs, and verify IP compliance for legitimate white-label/OEM products.",
+        "Leisure Pair-Up: Return by HSR to Hangzhou West Lake or Shanghai for 2-3 relaxation days before flying home."
+      ],
+      "pitfalls_or_warnings": [
+        "春节期间（农历腊月下旬至正月十二左右）义乌国际商贸城全面休市，务必避开春节前后3周安排选品行程。",
+        "合规红线：绝不触碰任何侵犯商标权或著作权的商品，确保采购与出口报关100%符合中国及目的国知识产权法规。"
+      ],
+      "structured_facts": {
+        "official_directory": "https://tz.chinagoods.com/entitymarket",
+        "hsr_from_shanghai_hongqiao_hours_range": [
+          1.3,
+          1.75
+        ],
+        "districts_summary": {
+          "district_1": [
+            "Toys",
+            "Artificial flowers",
+            "Fashion jewelry",
+            "Festival/decorative crafts"
+          ],
+          "district_2": [
+            "Bags & luggage",
+            "Umbrellas",
+            "Hardware & tools",
+            "Small appliances & kitchenware"
+          ],
+          "district_3": [
+            "Eyewear",
+            "Stationery & office",
+            "Sports & leisure",
+            "Cosmetics & frames"
+          ],
+          "district_4": [
+            "Socks & hosiery",
+            "Daily necessities",
+            "Shoes & towels",
+            "Hats, scarves & apparel"
+          ],
+          "district_5": [
+            "Imported commodities",
+            "Bedding & home textiles",
+            "Pet supplies",
+            "Auto accessories"
+          ]
+        },
+        "recommended_min_sourcing_days": [
+          2,
+          4
+        ],
+        "compliant_licensed_wholesale_only": true
+      },
+      "sources": [
+        {
+          "url": "https://tz.chinagoods.com/entitymarket",
+          "publisher": "Yiwu China Commodity City Official Platform (Chinagoods)",
+          "tier": "S1",
+          "excerpt": "Official entity market directory detailing Yiwu International Trade City Districts 1 to 5 product zoning."
+        },
+        {
+          "url": "https://tz.chinagoods.com/",
+          "publisher": "Yiwu China Commodity City Official Platform (Chinagoods)",
+          "tier": "S1",
+          "excerpt": "Official floor-by-floor trade service and market zone catalog."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1nxzapm/firsttime_china_trip_for_canton_fair_need_travel/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Sourcing travelers note Yiwu requires at least 3-4 days for serious product discovery due to its enormous multi-district scale."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "persona.transit.240h-visa-free-strategy",
+      "domain": "corridors_decisions",
+      "subtopic": "persona_240h_twov",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "xian",
+        "chengdu",
+        "guangzhou",
+        "shenzhen",
+        "hangzhou",
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-15",
+      "update_cadence": "monthly",
+      "title_zh": "240 小时（10 天）过境免签旅客跨省走廊设计与合规红线决策树",
+      "title_en": "240-Hour (10-Day) Visa-Free Transit (TWOV) Multi-Province Routing & Compliance Decision Tree",
+      "summary_zh": "中国国家移民管理局240小时过境免签政策已覆盖57国公民、24个省（区、市）共65个对外开放口岸（2025年11月5日新增香港西九龙高铁口岸、广州琶洲客运港、港珠澳大桥、横琴及中山港），允许在24省许可停留区内**跨省联动旅行**最长10天（自入境次日00:00起算），前提是必须持有确定日期与座位的「A国/地区→中国内地→第三国/地区（含港澳台）」联程客票。",
+      "summary_en": "China's NIA 240-hour Visa-Free Transit covers 57 nationalities across 65 open ports in 24 provincial-level regions (expanded Nov 5, 2025 to include HK West Kowloon XRL, Pazhou Ferry, HZMB, Hengqin, and Zhongshan), permitting cross-provincial travel up to 10 days from 00:00 the day after entry—strictly requiring confirmed onward tickets to a third country/region (HK/Macao/Taiwan count).",
+      "applicability": {
+        "who": "持有57个适用国有效普通护照、不享30天单方面免签（如美国护照）且计划赴华停留≤10天的过境旅客",
+        "when": "全年适用（政策国别与口岸清单动态调整，出发前务必在en.nia.gov.cn二次复核）",
+        "conditions": [
+          "严苛航线结构：前段直飞/抵达中国内地的来源国（地区）与离境直达的目的国（地区）**必须不同**（仅看直接进出中国内地的相邻两段！）",
+          "离境机票/船票/跨境高铁票须在入境申请临时入境许可前已出票并有确定日期与座位，且离境时间不得晚于入境次日00:00起满240小时"
+        ],
+        "limitations": [
+          "不可跨入24个许可省区之外的非开放区域（例如西藏自治区、新疆维吾尔自治区、甘肃/青海/内蒙古等不在240h许可跨省清单内的省份——出发前须以NIA官方24省具体行政区划清单核实，尤其云南/四川/黑龙江部分地市仍可能有区域限制）",
+          "仅限旅游、商务、访问、探亲等短期活动，禁止就业、学习或新闻采访"
+        ]
+      },
+      "actionable_steps_zh": [
+        "合规黄金构票公式（以美国护照为例）：①「美国→北京（PEK/PKX）→高铁跨省游西安+上海→从PVG飞香港/东京/首尔/台北→返美」；②「欧美→香港→经西九龙高铁入境深圳/广州→跨省游桂林/成都→从TFU/CAN直飞新加坡/泰国/韩国」。",
+        "经典9-10天跨省组合：利用跨省联动红利，无需困在单一城市——推荐①「京-西-沪」10天紧凑版（北京4d+西安2d+上海3.5d）；②「上海-苏杭-黄山」9天版；③「成都-重庆-张家界」9天版。",
+        "材料防拒登机清单：值机前备妥纸质打印+离线PDF：①有效期足够之适用国护照；②已出票的第三国/地区离境机票/船票/西九龙跨境车票行程单（清晰显示姓名、航班号、日期与座位确认）；③全程酒店预订单；提前了解口岸外国人入境卡在线/自助填报流程。",
+        "时间计算防超期：如10月1日14:00抵京，240小时从10月2日00:00起算，最晚须于10月11日23:59前完成出境边检；实操强烈建议最晚10月11日白天离境，留足防延误余量。"
+      ],
+      "actionable_steps_en": [
+        "Valid Ticket Blueprints (e.g., US passport): (1) USA -> Beijing (PEK/PKX) -> HSR across Xi'an & Shanghai -> fly PVG to HK/Tokyo/Seoul/Taipei -> USA; OR (2) Europe/US -> HK -> enter via West Kowloon XRL -> Guangzhou/Shenzhen/Guilin -> fly CAN/SZX to Singapore/Thailand/Korea.",
+        "Top 9-10 Day Cross-Province Combos: (1) Beijing 4d + Xi'an 2d + Shanghai 3.5d; (2) Shanghai + Suzhou + Hangzhou + Huangshan; (3) Chengdu + Chongqing + Zhangjiajie.",
+        "Airline Check-In Packet: Carry printed & offline PDF copies of your passport, confirmed onward ticket to a distinct third country/region within 240h, and hotel bookings so departure-airport check-in agents can verify TWOV smoothly.",
+        "Clock Margin: If landing Oct 1, the 240h clock starts Oct 2 00:00 and expires Oct 11 23:59—book outbound flights by daytime Oct 11 to avoid delay-induced overstays."
+      ],
+      "pitfalls_or_warnings": [
+        "最致命误区：买「洛杉矶→上海→洛杉矶」直飞往返，或「香港→经西九龙入深圳→再回香港」，均不符合第三国/地区要求，会在出发机场直接被拒登机或边检拒签。",
+        "务必检查经停/转机点：若回程买「上海→经停北京→首尔」没问题，但若买「东京→上海→经停东京飞洛杉矶」，因紧邻中国内地的进出境点都是东京（日本→中国→日本），将导致不符合240h过境免签条件！",
+        "出发前须核对目标游览城市是否完全落在NIA最新公布的24省许可停留区域内（勿私自跨越未开放省份）。"
+      ],
+      "structured_facts": {
+        "max_stay_hours": 240,
+        "eligible_countries_count": 57,
+        "eligible_ports_count": 65,
+        "eligible_provinces_count": 24,
+        "cross_provincial_travel_allowed": true,
+        "clock_start_rule": "00:00 the day following entry",
+        "hk_macao_taiwan_count_as_third_region": true,
+        "must_check_exact_allowed_municipalities_on_nia": true
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
+          "publisher": "National Immigration Administration of China (NIA)",
+          "tier": "S1",
+          "excerpt": "Official 240-hour visa-free transit policy: 57 countries, 65 ports, 24 provinces, cross-provincial travel allowed."
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147413/c187308/content.html",
+          "publisher": "National Immigration Administration of China (NIA)",
+          "tier": "S1",
+          "excerpt": "Expansion to 65 open exit-entry ports including 5 Guangdong/GBA ports effective Nov 5, 2025."
+        },
+        {
+          "url": "https://english.www.gov.cn/policies/featured/202608/21/content_WS676548cbc6d0868f4e8ee28f.html",
+          "publisher": "State Council English Portal (english.www.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official summary of China's 240-hour visa-free transit rules and documentation."
+        },
+        {
+          "url": "https://www.highspeed.mtr.com.hk/en/latest-news/240-hr-visa-freetransit-policy.html",
+          "publisher": "MTR High Speed Rail Hong Kong",
+          "tier": "S1",
+          "excerpt": "Confirmation that West Kowloon Station is an eligible 240h TWOV entry port and HK/Macao/Taiwan qualify as third regions."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "eligible_countries_count",
+        "eligible_ports_count"
+      ]
+    },
+    {
+      "id": "persona.first-timer-vs-repeater.region-matrix",
+      "domain": "corridors_decisions",
+      "subtopic": "persona_experience_tier",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "xian",
+        "chengdu",
+        "kunming",
+        "dali",
+        "lijiang",
+        "guilin"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-05-29",
+      "update_cadence": "semiannual",
+      "title_zh": "首游（First-Timer）vs 二刷深度客（Repeater）区域分流与自由行/当地小团临界点决策树",
+      "title_en": "First-Timer vs. Repeat Visitor China Region Matrix & DIY vs. Guided Small-Group Cutoff",
+      "summary_zh": "首游旅客常犯「两周硬塞5-6座超大城市」的贪多错误，最佳实践是以基建英语最成熟的核心走廊（京西沪/成渝/大湾区）3-4晚/站起步全程DIY；二刷深度客则转向单省慢深度（如全云南、山西古建、川西、福建土楼或丝路河西），并在跨县无高铁山区果断启用「高铁+当地合规包车/小团」混合模式。",
+      "summary_en": "First-timers thrive by keeping 2-week trips to 3-4 major English-ready rail hubs (Beijing/Xi'an/Shanghai/Chengdu/GBA) DIY with 3-4 nights per base, whereas repeat visitors unlock single-province depth (Yunnan, Shanxi ancient architecture, Silk Road, Guizhou) and blend HSR with licensed local drivers/small groups once leaving rail corridors.",
+      "applicability": {
+        "who": "正在决定选哪些城市、以及是否需要请导游/包车的首游或二刷国际旅客",
+        "when": "全年适用",
+        "conditions": [
+          "大中城市与高铁干线（京沪西成渝广深港苏杭）交通、电子支付与双语路牌成熟，完全适合独立自由行（DIY）",
+          "涉及无地铁直达的偏远自然奇观（川西稻城/色达、贵州村寨、新疆南北疆环线、敦煌雅丹/玉门关）或深度古建讲解（故宫/兵马俑/山西木构古建），局部聘用正规英文向导/包车投入产出比最高"
+        ],
+        "limitations": [
+          "西藏自治区对非中国籍旅客依法要求必须通过正规旅行社办理入藏函并配导游与合规旅游车，不可纯个人自由行"
+        ]
+      },
+      "actionable_steps_zh": [
+        "首游分流（100% DIY友好）：选京-西-沪（10-14天）或京-沪（7天）或成渝+香港（10天）；每站至少住3晚，仅在兵马俑、故宫或慕田峪长城按需单聘半日/一日正规讲解或专车。",
+        "二刷深度分流（主题单省深挖）：①自然民族线——云南全境14天（昆大丽香+腾冲/沙溪）或贵州+桂林；②史诗古建线——山西（大同云冈/悬空寺/应县木塔/平遥/五台山）或河西丝路（西兰张嘉敦）；③美食都市线——大湾区顺德/潮汕+厦门泉州。",
+        "DIY vs 局部参团判断阈值：若连续两天需换乘≥2次农村客运班车且英语标识近零，直接切「高铁抵区域中心+当地1-3日正规包车/拼车小团」。"
+      ],
+      "actionable_steps_en": [
+        "First-Timer Track (Easy DIY): Stick to Beijing–Xi'an–Shanghai (10-14d), Beijing–Shanghai (7d), or Chengdu–Chongqing–GBA with >=3 nights per hub; hire optional day guides only for dense history sites (Forbidden City, Terracotta Army).",
+        "Repeater Track (Single-Region Depth): Dedicate 2-3 weeks to one rich region—Yunnan (Dali/Shaxi/Lijiang/Shangri-La), Shanxi ancient timber temples & grottoes, Hexi Silk Road, or Guizhou/Fujian.",
+        "Hybrid Transport Cutoff: Once sights sit >1h off high-speed rail with sparse English signage (e.g., Dunhuang Yardang, rural Guizhou, Western Sichuan), combine HSR into the regional hub with a licensed local driver or small group."
+      ],
+      "pitfalls_or_warnings": [
+        "首游最常见后悔项：14天排6座城（每2天拖箱去高铁站安检+换酒店），既没看深也极度疲惫。",
+        "切勿轻信无证街头「野导游」或无营运资质黑车，正规包车/导游可通过国际大平台评价体系或口碑持牌旅行社核验。"
+      ],
+      "structured_facts": {
+        "first_timer_recommended_hubs": [
+          "Beijing",
+          "Shanghai",
+          "Xi'an",
+          "Chengdu",
+          "Hong Kong",
+          "Guangzhou",
+          "Guilin"
+        ],
+        "repeater_single_province_picks": [
+          "Yunnan",
+          "Shanxi",
+          "Gansu Silk Road",
+          "Guizhou",
+          "Fujian (Xiamen/Quanzhou/Tulou)"
+        ],
+        "min_recommended_nights_per_hub": 3,
+        "mandatory_licensed_tour_region": "Tibet Autonomous Region (Tibet Travel Permit required for foreign nationals)"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1md6xr3/itinerary_advice_for_a_30_day_visit_to_china_from/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Repeat China travelers pivot from megacity bucket lists to human-scale single-province deep dives like Yunnan or Shanxi."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1ycs25k/3_weeks_in_china_in_august_2027_beijing_to/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Experienced travelers strongly advise slowing down to 3-4 nights per base rather than rushing 6+ cities."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "persona.budget-vs-comfort.transport-lodging-tree",
+      "domain": "corridors_decisions",
+      "subtopic": "persona_budget_comfort",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "xian",
+        "chengdu",
+        "guangzhou",
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "穷游背包客 vs 品质舒适客跨城交通舱位与涉外酒店合规选址决策树",
+      "title_en": "Budget Backpacker vs. Comfort Traveler Decision Tree: Rail Classes & Foreign-Guest Hotel Compliance",
+      "summary_zh": "中国公安部等主管部门已明确规定全国各类旅馆**不得以「不具备涉外资质/无法录入系统」为由拒收境外旅客**（须依法完成外宾住宿登记）；实操中穷游客凭高铁二等座/夕发朝至动卧与近地铁连锁中档酒店即可获得极高性价比，舒适客可升级高铁一等座/商务座（享贵宾候车室）与一线景观/设计酒店。",
+      "summary_en": "Chinese public security authorities have explicitly instructed that hotels nationwide must NOT refuse foreign guests on the pretext of lacking registration capacity (hotels handle lawful ID registration). Budget travelers gain high value from HSR 2nd Class, overnight sleepers, and metro-adjacent midscale chains; comfort travelers can upgrade to 1st/Business Class HSR lounges and prime-location hotels.",
+      "applicability": {
+        "who": "在预算控制与舒适度之间权衡交通舱位与住宿标准的各层级国际旅客",
+        "when": "全年适用（五一、暑期、国庆与广交会期间中高端酒店溢价最剧烈）",
+        "conditions": [
+          "所有中国内地旅馆依法为持护照外宾办理公安系统住宿登记（无需旅客另跑派出所；仅借住亲友私宅须抵后24小时内线上/派出所登记）",
+          "高铁二等座（3+2排布）空间已优于多数欧美经济舱，一等座（2+2排布）更宽敞且静音度更好，商务座配平躺座椅与车站专属贵宾厅"
+        ],
+        "limitations": [
+          "尽管政策明禁拒收外宾，极少数偏远县乡超低价个体家庭旅社前台可能对护照手动录入流程生疏耗时，建议优先选Trip.com等明确标注接待外宾且有近期海外住客好评的连锁酒店（如全季/亚朵/桔子水晶/汉庭或国际连锁）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "高铁舱位决策：4小时内短途全员选**二等座**性价比最高；4-6小时长途（如京沪、京西）品质客/银发客推荐加价升级**一等座**（宽腿距+低噪）；长距离跨省（如京港/京广/沪港/沪成）可查**高铁动卧**省1晚房费与白天时间。",
+        "酒店选址铁律（不分预算）：第一优先「步行≤5-8分钟至地铁换乘站」，大幅降低打车堵车与拖箱成本；第二优先「近1年内有海外旅客好评」确认前台熟悉护照登记与双语沟通。",
+        "穷游省钱不降体验法：①用12306官方直订免第三方服务费；②吃本地商场美食层、正规兰州拉面/面馆与便利店早餐；③免费世界级体验丰富（上海外滩、杭州西湖、北京什刹海/景山低价票、多数省级博物馆免费实名预约）。",
+        "如遇偏远旅馆推诿登记：保持礼貌并说明中国公安部与商务部已明确要求旅馆应为外宾办理登记（或请Trip.com客服协助沟通协调换房）。"
+      ],
+      "actionable_steps_en": [
+        "Rail Class Cutoff: Choose 2nd Class (3+2, roomy) for rides <=4h; upgrade to 1st Class (2+2, quieter) on 4-6h legs if prioritizing comfort, or Business Class for lie-flat seats & station lounges; consider overnight D-sleepers on long trunks.",
+        "Universal Hotel Rule: Prioritize properties <=5-8 min walk from a metro interchange with recent international guest reviews verifying smooth passport check-in (strong Chinese midscale chains like Ji Hotel/Atour/Orange Crystal offer high value).",
+        "High-Value Budget Moves: Book rail directly on 12306 (zero agency markup), dine at clean local noodle/mall eateries, and leverage free reservations at national/provincial museums and iconic waterfronts.",
+        "Registration Clarity: Hotels register foreign guests directly with local police upon passport check-in (only private-home stays require self-registration within 24h)."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿单看地图直线距离订「便宜景区郊区房」，中国大城尺度庞大，远离地铁线的酒店每天来回交通时间会吃掉2小时以上。",
+        "廉价国内红眼航班常伴较远新机场（如成都TFU、北京PKX深夜无轨道交通），算上深夜打车费往往比白天高铁二等座更贵更累。"
+      ],
+      "structured_facts": {
+        "hotel_foreign_guest_policy": {
+          "refusal_permitted": false,
+          "authority": "Ministry of Public Security & relevant Chinese authorities (May 2024 directive)",
+          "registration_handled_by_hotel": true
+        },
+        "hsr_seat_classes": [
+          "Second Class (3+2)",
+          "First Class (2+2)",
+          "Business Class (lie-flat + lounge)",
+          "High-Speed Sleeper (select overnight routes)"
+        ],
+        "price_ranges_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinadaily.com.cn/a/202405/29/WS665696d3a31082fc043c9c72.html",
+          "publisher": "China Daily",
+          "tier": "S2",
+          "excerpt": "Ministry of Public Security directive stating hotels across China must not refuse foreign nationals on grounds of lacking registration capability."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "price_ranges_cny"
+      ]
+    },
+    {
+      "id": "persona.digital-readiness.pre-departure-vs-cities",
+      "domain": "corridors_decisions",
+      "subtopic": "persona_digital_city_readiness",
+      "cities": [
+        "shanghai",
+        "beijing",
+        "guangzhou",
+        "shenzhen",
+        "hong_kong",
+        "chengdu",
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "无中文基础与数字基建友好度城市分级及行前支付/交通准备决策树",
+      "title_en": "Zero-Mandarin Digital Readiness & Foreign-Card City Tier Decision Tree",
+      "summary_zh": "赴华旅行最大摩擦在于当地深度移动化生态（扫码点餐、电子支付与实名预约）：北京地铁与上海地铁已实现全网Visa/Mastercard/Amex/JCB非接外卡拍卡直刷，支付宝与微信支付全面支持境外银行卡绑定与内置翻译小程序；据此将目的地分为「零中文极易（港沪京）→中等（广深成渝西杭苏）→需深度工具/包车准备（偏远山区/丝路/贵州村寨）」三级。",
+      "summary_en": "China's mobile-first ecosystem rewards pre-trip setup: Beijing and Shanghai metros now support full-network contactless Visa/Mastercard/Amex/JCB tap-and-go, while Alipay and WeChat Pay bind international cards directly with built-in translation mini-programs. Cities split cleanly into three zero-Mandarin readiness tiers.",
+      "applicability": {
+        "who": "无中文读写能力、首次体验中国移动支付与公共交通生态的国际旅客",
+        "when": "务必在登机出发前3-7天于本国网络环境下完成注册与实名认证（需接收短信验证码与护照核验）",
+        "conditions": [
+          "出发前在Alipay（支付宝）与WeChat（微信支付）同时绑定至少2张不同发卡行/卡组织的外卡（Visa/Mastercard等）以防单卡风控拦截",
+          "使用北京/上海地铁外卡非接拍卡前，请确认卡片已开启境外小额免密非接功能"
+        ],
+        "limitations": [
+          "即便大城全面移动支付，仍建议携带少量人民币现金（例如500-1000元零钞）以防信号故障、手机没电或偏远摊贩扫码异常",
+          "国际常见地图在中国内地定位偏移较明显，建议配备Apple Maps（iOS）或高德地图国际/英文模式及离线地铁图"
+        ]
+      },
+      "actionable_steps_zh": [
+        "Tier 1 零中文极易上手（香港、上海、北京）：双语地铁指示完备，京沪地铁全网支持Visa/Mastercard/Amex/JCB直接拍卡过闸（香港支持八达通/Apple Pay/外卡拍卡），国际酒店与核心商圈英语流畅——最适合作为首站落地适应。",
+        "Tier 2 工具顺畅可达（成都、重庆、西安、广州、深圳、杭州、苏州、桂林、昆明）：高星酒店与主景点有英文标识，点餐、打车与地铁扫码通过Alipay内置「Transport乘车码+Didi打车+内置翻译」即可独立搞定。",
+        "Tier 3 需增强预案（敦煌戈壁、张掖、川西、贵州村寨、东北雪乡、偏远古镇）：英文覆盖低，务必提前下载离线中英翻译包与语音拍照翻译软件、备好纸质中英文酒店地址卡与现金应急，并视需搭配当地英文司导。",
+        "登机前48小时必检清单：①Alipay与WeChat Pay双App完成护照认证与外卡绑定（单笔≤200元人民币免收3%国际卡平台手续费政策以平台最新公示为准）；②开通本国运营商国际漫游或合规旅行数据eSIM确保落地即联网；③下载12306英文版/Trip.com与离线双语翻译包。"
+      ],
+      "actionable_steps_en": [
+        "Tier 1 Easiest Zero-Mandarin Hubs (Hong Kong, Shanghai, Beijing): Comprehensive bilingual transit signage plus full-network contactless Visa/Mastercard/Amex/JCB metro tap-and-go in Beijing & Shanghai—ideal first landing points.",
+        "Tier 2 App-Ready Hubs (Chengdu, Chongqing, Xi'an, Guangzhou, Shenzhen, Hangzhou, Suzhou, Guilin, Kunming): Major sights are signposted; Alipay's built-in Transport QR, Didi ride-hailing, and mini-program translation handle daily needs smoothly.",
+        "Tier 3 Prep-Required Regions (Hexi Silk Road, Western Sichuan, Rural Guizhou, Remote Mountain Parks): Sparse English; pack offline Chinese translation packs, printed Mandarin hotel cards, backup cash, and optional local drivers.",
+        "48h Pre-Flight Checklist: (1) Verify passport & link >=2 foreign cards across both Alipay and WeChat Pay before leaving home; (2) Confirm international roaming or compliant travel data eSIM works upon touchdown; (3) Install offline translation packs and accurate China maps (Apple Maps / Amap English mode)."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿落地机场后才首次注册支付宝或微信支付——海外银行3DS验证码与发卡行风控解冻在旅途中极易受阻。",
+        "切勿全靠单一银行卡或零现金出行：至少保留1张备用外卡+少量人民币现金+充电宝，确保手机续航不断链。"
+      ],
+      "structured_facts": {
+        "contactless_foreign_card_metro_cities_verified": {
+          "beijing": [
+            "Visa",
+            "Mastercard",
+            "American Express",
+            "JCB",
+            "UnionPay"
+          ],
+          "shanghai": [
+            "Visa",
+            "Mastercard",
+            "American Express",
+            "JCB",
+            "UnionPay"
+          ]
+        },
+        "mobile_payment_apps": [
+          "Alipay (international card binding)",
+          "WeChat Pay (international card binding)"
+        ],
+        "zero_mandarin_city_tiers": {
+          "tier_1_easiest": [
+            "Hong Kong",
+            "Shanghai",
+            "Beijing"
+          ],
+          "tier_2_app_assisted": [
+            "Guangzhou",
+            "Shenzhen",
+            "Chengdu",
+            "Chongqing",
+            "Xi'an",
+            "Hangzhou",
+            "Suzhou",
+            "Guilin"
+          ],
+          "tier_3_extra_prep": [
+            "Dunhuang/Hexi",
+            "Rural Guizhou",
+            "Western Sichuan",
+            "Remote Northeast"
+          ]
+        },
+        "recommended_backup_cash_cny_range": [
+          500,
+          1000
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202506/t20250616_4114250.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "Beijing Subway full-network tap-and-go support for overseas Visa, Mastercard, American Express, and JCB cards."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/consuminginbeijing/howtobuy/202307/t20230725_3206931.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "Official Beijing guide for linking foreign bank cards to Alipay and WeChat Pay for transit QR codes and daily spending."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-CIIE2025Service-Transport/20251017/c6c5ca124ee74e92a37244280c0983b9.html",
+          "publisher": "Shanghai Municipal Government",
+          "tier": "S1",
+          "excerpt": "Shanghai Metro full-network contactless foreign bank card tap-and-go and Alipay/WeChat transit QR guide."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

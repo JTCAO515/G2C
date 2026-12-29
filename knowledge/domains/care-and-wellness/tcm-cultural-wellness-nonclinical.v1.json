@@ -1,0 +1,878 @@
+{
+  "version": 1,
+  "domain": "care_and_wellness",
+  "pack_id": "kb16-tcm-cultural-wellness-nonclinical",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "care.wellness.natcm-nonclinical-service-boundaries",
+      "domain": "care_and_wellness",
+      "subtopic": "nonclinical_wellness_statutory_boundaries",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "国家中医药管理局《中医养生保健服务规范（试行）》：非医疗养生馆与医疗机构的法定红线",
+      "title_en": "NATCM 2023 Wellness Service Rules: Strict Statutory Boundaries Between Non-Medical Wellness Venues and Licensed Clinics",
+      "summary_zh": "国家中医药管理局于2023年4月印发《中医养生保健服务规范（试行）》（国中医药结合发〔2023〕3号），明确在市场监管部门登记“中医养生保健服务（非医疗）”的机构严禁从事任何诊疗活动、严禁宣传治疗作用。负面清单明文禁止非医疗养生场所开展针刺、放血、瘢痕灸、发泡灸、牵引、扳法、中医微创类技术、中药灌洗肠、开具药品处方及违规口服非食药目录中药饮片等创伤性、侵入性或危险性操作。",
+      "summary_en": "Issued by the National Administration of Traditional Chinese Medicine (NATCM) in April 2023 (Document [2023] No. 3), China's Trial Standards for TCM Health Maintenance Services draw a strict legal boundary for non-medical wellness businesses. Commercial wellness venues are strictly prohibited from practicing medicine, claiming therapeutic/curative effects, prescribing medicines, or performing invasive/traumatic/high-risk procedures—explicitly banning acupuncture, bloodletting, scarring/blistering moxibustion, traction, spinal manipulation ('banfa'), minimally invasive procedures, herbal enemas, and serving non-food-grade medicinal decoctions.",
+      "applicability": {
+        "who": "计划在中国体验传统养生文化（推拿、足浴、康养馆等）的境内外游客",
+        "when": "全年选择及核验商业养生场馆资质时",
+        "conditions": [
+          "营业执照经营范围为“中医养生保健服务（非医疗）”的商业场所仅可提供放松休闲与非侵入性传统康养体验，不具备《医疗机构执业许可证》",
+          "任何疾病诊断、针灸、正骨复位或中药处方需求必须前往持证公立医院或正规持证医疗机构由执业医师实施"
+        ],
+        "limitations": [
+          "本条目严格仅作法定非诊疗红线科普，不提供任何诊疗推荐或疗效背书"
+        ]
+      },
+      "actionable_steps_zh": [
+        "进入街头商业养生馆、足浴店或理疗馆前，先查看前台公示的营业执照：如标注“中医养生保健服务（非医疗）”，明确其仅为日常休闲放松场所，绝非医院或诊所。",
+        "坚决拒绝非医疗养生馆推销的针刺、放血、强力颈椎/腰椎“扳法”正骨、瘢痕灸、发泡灸、私自配制口服中药方剂或宣称“根治某某疾病”的高价疗程。",
+        "如发现非医疗场所涉嫌无证开展针刺/放血等侵入性医疗行为或虚假宣传治病疗效，保留现场照片、价目表与收据，立即向 12315（市场监管）及当地卫生监督部门（或 12345）举报。"
+      ],
+      "actionable_steps_en": [
+        "Check the business license displayed at any commercial spa or wellness parlor: if registered as 'TCM Health Maintenance Service (Non-Medical)', treat it strictly as a leisure relaxation venue, never a clinic.",
+        "Decline any invasive or clinical procedures offered inside non-medical parlors—specifically acupuncture, bloodletting, forceful spinal/neck manipulation ('banfa'), scarring/blistering moxibustion, unlicensed herbal prescriptions, or claims of curing illnesses.",
+        "If a non-medical venue advertises curative claims or offers prohibited invasive procedures, save photos/receipts and report to 12315 (market regulation) or 12345 (health supervision referral)."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿轻信街头商业养生馆内身穿白大褂、自称“老中医/专家坐诊”的人员作出的任何疾病判断或推销。",
+        "严守医疗合规铁律：任何非医疗养生文化体验均不具备临床治病功效，不可替代正规医院执业医师面诊。"
+      ],
+      "structured_facts": {
+        "issuing_authority": "国家中医药管理局（NATCM）",
+        "document_title": "《中医养生保健服务规范（试行）》（国中医药结合发〔2023〕3号）",
+        "issue_date": "2023-04-26",
+        "strictly_prohibited_in_nonmedical_venues": [
+          "针刺、放血、中医微创类技术",
+          "瘢痕灸、发泡灸",
+          "牵引、扳法（强制脊柱/关节复位手法）",
+          "中药灌洗肠等创伤性、侵入性或危险性技术",
+          "开具药品处方及违规提供超出食药/保健名单的口服中药饮片",
+          "开展医疗气功活动及宣传疾病治疗作用"
+        ],
+        "permitted_noninvasive_cultural_activities": [
+          "一般性非侵入放松按摩与日常健康文化科普",
+          "传统运动文化示范（如太极拳、八段锦）"
+        ],
+        "compliance_boundary": "strictly_nonclinical_legal_boundary"
+      },
+      "sources": [
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202305/09/500665/article.html",
+          "publisher": "中国政府网（转发国家中医药管理局文件）",
+          "tier": "S1",
+          "excerpt": "官方全文发布《中医养生保健服务规范（试行）》，明文列举非医疗中医养生保健机构严禁从事的诊疗活动及禁止宣传治疗作用。"
+        },
+        {
+          "url": "https://zyj.beijing.gov.cn/ylfw/ysbj/201912/t20191223_1413041.html",
+          "publisher": "北京市中医药管理局官网",
+          "tier": "S1",
+          "excerpt": "官方规范非医疗养生保健服务宣传红线及从业人员合规要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.wellness.tuina-and-massage-cultural-etiquette-safety",
+      "domain": "care_and_wellness",
+      "subtopic": "traditional_massage_culture_and_safety",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "中式传统推拿与保健按摩文化体验礼仪、行业规范与安全禁忌提醒（非诊疗）",
+      "title_en": "Traditional Chinese Massage (Tuina) Cultural Experience: Etiquette, Standards & General Consumer Safety Notices (Non-Clinical)",
+      "summary_zh": "在中国日常休闲文化中，商业门店提供的中式传统推拿/保健按摩多为隔衣干按的放松舒缓体验（与医院康复科的临床医疗推拿性质不同）。依据国家标准 GB/T 39509-2020《健康管理保健服务规范》与国家中医药管理局非医疗规范，正规商业场所应执行用品一客一换、明码标价与轻柔可控力度，严禁擅自实施“扳法”等高风险脊柱/颈椎强力复位，且不宣称治疗任何疾病。",
+      "summary_en": "In everyday Chinese leisure culture, commercial Tuina/traditional massage parlors typically offer clothed, dry relaxation bodywork distinct from clinical hospital rehabilitation. Guided by GB/T 39509-2020 and NATCM non-medical rules, legitimate commercial venues must practice single-guest linen changes, upfront pricing, and safe non-invasive relaxation techniques—never forceful neck/spinal manipulation ('banfa') and never claiming to treat or cure medical conditions.",
+      "applicability": {
+        "who": "希望作为文化休闲放松体验正规商业中式按摩的健康成年旅客",
+        "when": "长途步行观光后在正规商区连锁门店体验（非疾病医疗场景）",
+        "conditions": [
+          "仅适用于日常身心放松体验，严禁将商业休闲按摩用于急性外伤、骨折、颈腰椎病或各类疾病治疗"
+        ],
+        "limitations": [
+          "如存在既往心脑血管问题、严重骨质疏松、出血倾向、近期手术史、皮肤破损、急性炎症或妊娠情况，体验任何按摩前均应先行咨询执业医师，切勿贸然接受强力按压"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选择临街正规、公开悬挂营业执照与明码价目表的品牌连锁保健按摩门店；入室后确认一次性床单、毛巾及宽松按摩服均为干净未拆封或一客一换。",
+        "按摩前主动向技师说明希望放松的部位、避开的敏感或旧伤区域，并学会两句实用中文反馈：“轻一点（Qīng yīdiǎn / Lighter please）”和“停一下（Tíng yīxià / Please stop）”。",
+        "明确要求仅进行舒缓放松按摩，拒绝任何颈部强力扭转（“掰脖子”）、猛烈踩背或暴力“扳法”动作。",
+        "体验过程中一旦出现剧烈刺痛、头晕、麻木或心慌等不适，立即要求停止并休息；如不适持续请及时前往正规医院就诊。"
+      ],
+      "actionable_steps_en": [
+        "Choose established, street-facing commercial massage chains displaying a business license and transparent price menu; confirm clean single-use sheets, towels, and loose loungewear.",
+        "Before starting, point out areas to avoid (such as prior injuries or sensitive joints) and keep two key Mandarin phrases handy: 'Qīng yīdiǎn' (lighter pressure) and 'Tíng yīxià' (stop).",
+        "Explicitly request gentle relaxation bodywork only—decline sudden neck cracking, aggressive spinal twisting ('banfa'), or heavy back-walking.",
+        "Ask the attendant to stop immediately if you feel sharp pain, dizziness, numbness, or nausea, and seek professional medical care at a licensed hospital if discomfort persists."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁轻信商业按摩店关于“疏通经络治百病”“按摩替代医院治疗”的夸大宣传；中式休闲推拿仅属舒适放松的文化体验。",
+        "饱餐后、醉酒后、极度疲劳或存在皮肤破溃感染、急性扭伤红肿期间均应避免按摩。"
+      ],
+      "structured_facts": {
+        "related_standards": [
+          "GB/T 39509-2020《健康管理保健服务规范》",
+          "《中医养生保健服务规范（试行）》（2023）"
+        ],
+        "typical_format": "隔衣放松舒缓手法为主（常见提供宽松换洗服）",
+        "general_safety_contraindication_reminders": [
+          "醉酒、过饱或极度疲劳状态避免体验",
+          "皮肤破溃、开放性伤口、急性扭伤肿胀部位严禁按压",
+          "严禁在非医疗场所接受颈椎/脊柱暴力“扳法”",
+          "妊娠期、近期手术、严重心血管或骨骼问题人士须先咨询执业医师"
+        ],
+        "makes_therapeutic_claims": false,
+        "compliance_boundary": "non_clinical_cultural_wellness_and_safety_only"
+      },
+      "sources": [
+        {
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=728690BFCBB9696DDA9973A6FF4ED9CF",
+          "publisher": "国家市场监督管理总局（国家标准全文公开系统）",
+          "tier": "S1",
+          "excerpt": "公开国家标准 GB/T 39509-2020《健康管理保健服务规范》登记信息，规范非医疗健康保健服务流程。"
+        },
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202305/09/500665/article.html",
+          "publisher": "中国政府网（转发国家中医药管理局文件）",
+          "tier": "S1",
+          "excerpt": "明确非医疗养生保健服务严禁使用牵引、扳法等高风险及创伤性技术，且不得宣传治疗作用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.wellness.foot-bath-zuliao-culture-hygiene-safety",
+      "domain": "care_and_wellness",
+      "subtopic": "foot_bath_culture_hygiene_safety",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "中式足浴（泡脚/足疗）文化体验、卫生规范与水温安全禁忌提醒（非诊疗）",
+      "title_en": "Chinese Foot Bath (Zuliao) Cultural Experience: Hygiene Rules & Water-Temperature Safety Notices (Non-Clinical)",
+      "summary_zh": "中式足浴（足疗）是中国城市广受欢迎的社交与休闲放松文化，通常包含温水泡脚、足部及小腿舒缓放松按压与肩颈放松。依据商务行业标准 SB/T 10441-2007《足浴保健服务规范》及公共场所卫生要求，正规门店须严格落实足浴盆一次性套袋或“一客一换一消毒”、从业人员持健康证上岗，并遵守严格的消费安全禁忌——足浴仅为放松体验，绝不具有治病疗效。",
+      "summary_en": "Chinese foot bath ('zuliao') lounges are a popular everyday leisure and social relaxation experience featuring warm foot soaking and foot/lower-leg/shoulder relaxation massage. Under industry standard SB/T 10441-2007 and public venue hygiene regulations, legitimate parlors must provide disposable tub liners or strict one-guest-one-disinfection sanitation, health-certified attendants, and consumer safety screening. Foot baths are purely recreational and carry zero medical or curative claims.",
+      "applicability": {
+        "who": "在华旅行步行观光后希望体验休闲足浴文化的健康访客",
+        "when": "日间或晚间在正规商业足浴连锁门店体验",
+        "conditions": [
+          "消费前须核实公开价目表（含时长、泡脚料包是否另行加价）及卫生套袋配备",
+          "切勿将足浴视为对任何内科、循环或足部疾病的治疗手段"
+        ],
+        "limitations": [
+          "存在足部感觉减退（如外周神经病变风险）、下肢严重循环障碍、严重心脏病/高血压、足部开放伤口/溃烂/感染或妊娠期人群，使用热水泡脚与足底强按存在烫伤或安全风险，体验前必须先咨询执业医师并主动告知门店"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入座后检查足浴木桶/水盆是否套有全新一次性防水卫生袋，以及毛巾、拖鞋是否为清洁独立包装。",
+        "试水温时先用手背或脚尖轻触测试，若觉得过烫立即要求加凉水降温，避免长时间浸泡过热的水引发皮肤不适或烫伤。",
+        "如店家在泡脚水中添加所谓“草本料包”，对植物/香料过敏者应提前询问配料或选择纯清水温水泡脚，且拒绝任何宣称能“排毒治病”的高价加项推销。",
+        "按摩力度全程以“微酸放松、不产生刺痛”为原则，随时告知技师调整力度或停止。"
+      ],
+      "actionable_steps_en": [
+        "Verify that the foot tub has a fresh single-use waterproof sanitary liner and that towels and slippers are freshly sanitized.",
+        "Test water temperature cautiously with your hand or toes first and ask for cool water immediately if it feels overly hot—never endure scalding water.",
+        "If herbal soak packets are offered, ask about ingredients if you have skin or plant allergies (or request plain warm water), and decline upsells claiming 'detox' or medical cures.",
+        "Keep massage pressure comfortable and free of sharp pain; speak up immediately to lighten pressure or stop."
+      ],
+      "pitfalls_or_warnings": [
+        "饭后立即、空腹低血糖状态、饮酒醉酒后及足部有破损水疱、皮肤感染时应避免热水泡脚和足部按摩。",
+        "严禁相信足底某处按压疼痛即代表“某内脏病变”的非科学商业话术——足浴技师无任何疾病诊断资格。"
+      ],
+      "structured_facts": {
+        "industry_standard_reference": "SB/T 10441-2007《足浴保健服务规范》及公共场所卫生规范",
+        "key_hygiene_checks": [
+          "足浴盆一客一换一次性卫生袋或规范消毒",
+          "毛巾、拖鞋与床单清洁独立更换",
+          "包间空气流通、无异味，员工持健康证上岗"
+        ],
+        "consumer_safety_reminders": [
+          "警惕水温过高防烫伤，有感觉减退或循环问题风险者应先咨询医生",
+          "足部破溃、急性扭伤、严重心脑血管风险、醉酒或妊娠期须谨慎回避或遵医嘱",
+          "拒绝将足浴按压痛感解读为疾病诊断"
+        ],
+        "makes_therapeutic_claims": false,
+        "compliance_boundary": "non_clinical_cultural_wellness_and_safety_only"
+      },
+      "sources": [
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202305/09/500665/article.html",
+          "publisher": "中国政府网（国家中医药管理局文件）",
+          "tier": "S1",
+          "excerpt": "明确非医疗养生场所不得从事诊疗、不得虚假宣传疾病治疗作用。"
+        },
+        {
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=728690BFCBB9696DDA9973A6FF4ED9CF",
+          "publisher": "国家市场监督管理总局（国家标准全文公开系统）",
+          "tier": "S1",
+          "excerpt": "健康管理与生活保健服务规范标准体系，强调卫生、安全与非诊疗边界。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.wellness.medicinal-food-homology-catalog-and-allergens",
+      "domain": "care_and_wellness",
+      "subtopic": "culinary_medicine_food_homology_culture",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "中国“药食同源”（食药物质目录 106 种）法定食品属性、药膳文化体验与过敏禁忌须知",
+      "title_en": "China's 'Medicine-Food Homology' (106 Statutory Culinary Ingredients): Cultural Dining & Allergen Safety",
+      "summary_zh": "“药膳”是中国传统饮食文化的重要分支，常将日常食材与传统草本配料（如枸杞、红枣、莲子、百合、山药、陈皮、生姜等）同烹成汤羹或茶点。依据《中华人民共和国食品安全法》第三十八条，普通食品及餐饮中严禁添加药品，但允许使用国家卫生健康委与市场监管总局联合公布的《按照传统既是食品又是中药材的物质目录》（历经四批动态更新，现共收录106种食药物质）。药膳餐饮在法律上属于普通食品文化体验，绝非药品，不可宣称疾病治疗功效。",
+      "summary_en": "Chinese culinary 'medicated cuisine' (yaoshan) reflects centuries-old gastronomic traditions incorporating everyday botanicals such as goji berries, jujubes, lotus seeds, lily bulbs, yam, dried tangerine peel, and ginger into soups and dishes. Under Article 38 of China's Food Safety Law, ordinary food and restaurant dishes cannot contain drugs, but may use ingredients on the official NHC/SAMR Catalog of Substances Traditionally Both Food and Chinese Herbal Materials (currently 106 statutory items across four batches). Culinary yaoshan is legally food—not medicine—and carries no curative claims.",
+      "applicability": {
+        "who": "对中式汤品、节气餐饮或药膳风味菜肴感兴趣的境内外美食文化体验者",
+        "when": "在正规餐饮门店体验滋补汤品、糖水、茶饮或购买预包装食药物质食品时",
+        "conditions": [
+          "正规餐厅与预包装食品只能使用法定食药物质目录内允许作为普通食品原料的配料，且须符合食品安全标准与人群食用提示",
+          "部分食药物质在国家公告中明确标注对孕妇、哺乳期妇女、婴幼儿等特定人群存在食用提示或限量指引"
+        ],
+        "limitations": [
+          "食药物质餐饮不能替代任何医疗营养干预或临床治疗；对坚果、种子（如杏仁、桃仁、芝麻）、蜂蜜、菌类或特定草本过敏的旅客须严格核查配料表",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在广东老火靓汤馆、川渝药膳火锅或文化主题餐厅点餐前，先向服务员确认汤底与菜品使用的具体配料清单（尤其是是否含坚果/种子类如杏仁、芝麻，或含蜂蜜、菌菇等常见致敏原）。",
+        "选购带有“食药物质”元素的预包装茶包、零食或汤料时，查看外包装正规食品生产许可证编号（SC编号）、完整配料表及“不适宜人群/食用提示”标注。",
+        "如遇餐厅或商店兜售未列明配料、超出国家食药物质目录的自配“秘制治病药酒/草药粉”，或宣称可“根治慢性病”的食疗产品，坚决拒绝购买和食用。",
+        "妊娠期、哺乳期旅客、婴幼儿以及正在服用长期处方药的人士，在尝试含浓缩草本提取物的饮品或菜肴前，建议先咨询执业医师或选择成分简单的常规清淡菜肴。"
+      ],
+      "actionable_steps_en": [
+        "Before ordering herbal soups, broths, or traditional wellness dishes at restaurants, ask staff for the full ingredient list—especially checking for common allergens such as tree nuts/seeds (apricot kernels, sesame), honey, mushrooms, or specific botanicals.",
+        "When buying packaged botanical teas or soup mixes, inspect the Chinese food production license ('SC' code), full ingredient label, and any special-population advisories (e.g., pregnant/nursing women or infants).",
+        "Avoid unlabelled 'secret medicinal liquors' or herbal powders claiming to cure chronic illnesses or containing unlisted non-food herbs.",
+        "Pregnant/nursing visitors, young children, and travelers taking ongoing prescription medications should choose plain familiar dishes or consult a qualified physician before consuming concentrated herbal dishes."
+      ],
+      "pitfalls_or_warnings": [
+        "严守法律与安全边界：正规药膳是饮食文化体验而非治病药物，绝不宣称任何汤品或食材具有治疗或预防具体疾病的临床疗效。",
+        "跨国携带干制草本或药膳汤料包回国前，务必核对目的地国家的海关动植物检疫规定（部分干果、根茎、动物源食材可能被海关禁止入境）。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "statutory_basis": "《中华人民共和国食品安全法》第三十八条",
+        "catalog_name": "按照传统既是食品又是中药材的物质目录（食药物质目录）",
+        "catalog_total_substances": 106,
+        "catalog_update_batches": [
+          "第一批（2002年，87种）",
+          "第二批（2019年第8号公告，6种）",
+          "第三批（2023年第9号公告，9种）",
+          "第四批（2024年第4号公告，4种）"
+        ],
+        "legal_classification": "普通食品原料文化应用（非药品，严禁宣传疾病治疗功效）",
+        "compliance_boundary": "non_clinical_food_culture_and_safety_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/sps/c100088/202111/a0f07a6f1d4f4607add51e5a9de73abe.shtml",
+          "publisher": "国家卫生健康委员会官网（食品安全标准与监测评估司）",
+          "tier": "S1",
+          "excerpt": "官方发布《按照传统既是食品又是中药材的物质目录管理规定》，明确食药物质动态管理机制、食品安全属性及特定人群安全标示要求。"
+        },
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202305/09/500665/article.html",
+          "publisher": "中国政府网（国家中医药管理局文件）",
+          "tier": "S1",
+          "excerpt": "明确禁止非医疗机构给服务对象口服超出法定食药/保健名单范围的中药饮片。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.wellness.lingnan-herbal-tea-intangible-heritage",
+      "domain": "care_and_wellness",
+      "subtopic": "herbal_tea_cultural_heritage",
+      "cities": [
+        "guangzhou",
+        "shenzhen",
+        "hongkong",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "岭南凉茶（国家级非遗）饮品文化体验、配料识别与非诊疗消费提醒",
+      "title_en": "Lingnan Herbal Tea (National Intangible Cultural Heritage): Cultural Beverage Etiquette & Safety Notes",
+      "summary_zh": "“凉茶”于2006年由广东、香港、澳门三地联合申报并经国务院批准列入第一批国家级非物质文化遗产代表性项目名录（项目编号：Ⅷ-89）。作为岭南湿热气候下形成的传统植物饮品文化，当地街巷凉茶铺与瓶装凉茶品种风味各异（从甘甜清爽到苦口草本不等）。旅客品尝时应将其视为地方饮食非遗文化体验，留意含糖量、植物过敏原及苦寒风味适应度，绝不将其当作疾病治疗药物。",
+      "summary_en": "Jointly nominated by Guangdong, Hong Kong, and Macao, 'Herbal Tea' (Liangcha) was inscribed on China's first National Intangible Cultural Heritage List in 2006 (Item VIII-89). Rooted in Lingnan's warm, humid regional lifestyle, street herbal-tea shops and bottled drinks offer flavors ranging from mildly sweet floral infusions to intensely bitter botanical decoctions. Visitors should enjoy herbal tea purely as regional beverage heritage—checking sugar content and botanical allergens—and never as medical treatment.",
+      "applicability": {
+        "who": "到访广州、深圳及大湾区希望体验岭南特色饮食非遗文化的旅客",
+        "when": "全年适用（夏季与湿热季节街巷凉茶文化最为活跃）",
+        "conditions": [
+          "凉茶并非严格意义上的“茶叶”，而是多种传统植物原料煎煮而成的地域饮品，不同配方口感差异极大（部分品种味道极苦）"
+        ],
+        "limitations": [
+          "传统街巷现熬凉茶往往无详细英文成分标签；对草本过敏、肠胃敏感、妊娠期或正在规律服药的人士应谨慎选择成分简单透明的预包装饮品或普通茶水"
+        ]
+      },
+      "actionable_steps_zh": [
+        "初次体验岭南凉茶文化时，建议先向店家了解口味偏甜还是偏苦（例如常见的竹蔗茅根水、罗汉果茶、酸梅汤偏清甜适口，而部分传统苦茶风味极为浓苦），避免盲目整碗点单浪费。",
+        "仔细确认瓶装或杯装凉茶的含糖量与配料表；对植物花粉、菊科/草本成分过敏或有饮食限制者，务必在饮用前核实具体原料。",
+        "以欣赏非遗饮食文化的心态浅尝即可，若旅途中出现发热、持续咽痛或身体不适，切勿试图靠喝凉茶替代前往正规医院就诊。"
+      ],
+      "actionable_steps_en": [
+        "When trying Lingnan herbal tea for the first time, ask whether a variety is sweet or bitter—drinks like sugarcane-imperata water or monk fruit tea are mildly sweet, whereas traditional dark herbal brews can be intensely bitter.",
+        "Check sugar levels and ingredient lists (especially for plant/pollen/chrysanthemum allergies) before drinking.",
+        "Enjoy herbal tea strictly as local intangible cultural heritage; if you feel unwell or have a fever while traveling, visit a licensed medical facility rather than relying on herbal drinks."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁轻信任何将普通凉茶包装为“包治发烧/感冒/慢性病”的夸大商业广告；国家食品安全与中医药监管法规严禁普通食品饮料宣称疾病治疗功能。",
+        "儿童、孕妇、老年或肠胃偏敏感访客不宜空腹大量饮用浓苦或冰镇凉茶。"
+      ],
+      "structured_facts": {
+        "ich_designation": "第一批国家级非物质文化遗产代表性项目（传统技艺类，编号 Ⅷ-89）",
+        "inscribed_year": 2006,
+        "joint_nominating_regions": [
+          "广东省",
+          "香港特别行政区",
+          "澳门特别行政区"
+        ],
+        "cultural_positioning": "岭南地域特色传统植物饮料非遗体验（非药品、无医疗疗效宣称）",
+        "compliance_boundary": "non_clinical_cultural_heritage_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.ihchina.cn/project_details/14440/",
+          "publisher": "中国非物质文化遗产网（国家级非遗名录官方数据库）",
+          "tier": "S1",
+          "excerpt": "官方登记“凉茶”为2006年第一批国家级非物质文化遗产代表性项目（编号Ⅷ-89），粤港澳三地联合申报。"
+        },
+        {
+          "url": "https://www.hkichdb.gov.hk/zhs/item.html?ef1238bc-9bf2-481d-b3a6-20c0fd231ca0",
+          "publisher": "香港非物质文化遗产资料库（香港特区政府康文署）",
+          "tier": "S1",
+          "excerpt": "官方记录岭南凉茶的历史渊源、文化传承与非物质文化遗产背景。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.wellness.taijiquan-and-baduanjin-cultural-movement",
+      "domain": "care_and_wellness",
+      "subtopic": "traditional_movement_cultural_practice",
+      "cities": [
+        "nationwide",
+        "beijing",
+        "shanghai",
+        "chengdu",
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "太极拳（人类非遗）与健身气功·八段锦：公园晨练文化礼仪与运动安全热身常识",
+      "title_en": "Taijiquan (UNESCO ICH) & Baduanjin Cultural Movement: Park Morning Exercise Etiquette & Safe Pacing",
+      "summary_zh": "“太极拳”于2020年12月被联合国教科文组织列入《人类非物质文化遗产代表作名录》；“八段锦”作为历史悠久的传统导引养生功法，亦由国家体育总局健身气功管理中心整理推广为标准化的全民健身项目《健身气功·八段锦》。清晨在中国各大城市公园（如北京天坛公园、上海复兴公园、成都人民公园等）常见市民自发晨练，外籍游客可文明观摩或参与正规文化体验课程，注意量力而行、充分热身，不宣称医疗治病效果。",
+      "summary_en": "Inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity in December 2020, Taijiquan is a slow, breath-coordinated traditional physical heritage; Baduanjin ('Eight Brocades') is standardized by China's General Administration of Sport as a popular public fitness practice. Visitors often see local morning groups practicing in public parks across China and may respectfully observe or join formal cultural workshops—prioritizing gentle pacing and warm-ups with no clinical/curative claims.",
+      "applicability": {
+        "who": "对中国传统身心运动文化、公园晨练风貌感兴趣的各年龄段健康访客",
+        "when": "清晨（约 06:30-09:00 公园晨练高峰）或预约正规文化馆/体育场馆体验课",
+        "conditions": [
+          "在公园观摩或跟随市民练习时应保持礼貌距离，拍摄近景人像前先微笑征得对方同意",
+          "参与体验应穿着宽松透气衣物与平底防滑运动鞋"
+        ],
+        "limitations": [
+          "太极拳与八段锦为传统文化体育与大众健身活动，严禁与非法的所谓“医疗气功治病”混为一谈；有关节旧伤、平衡障碍或心血管限制人士应先遵医嘱评估运动强度"
+        ]
+      },
+      "actionable_steps_zh": [
+        "清晨前往城市公立公园欣赏传统晨练文化时，先在场地外围静静观摩，切勿直接穿行正在齐练的队列中央或大声喧哗；如需跟练，可站在队伍后排保持安全间距并微笑致意。",
+        "体验太极拳或八段锦课程前做 5-10 分钟轻柔关节活动热身，动作以呼吸自然、膝盖不超负荷深蹲、不强求大幅度下腰拉筋为原则。",
+        "如在商业场所遇到以“发功治病”“医疗气功排毒”为名收取高额费用者，立即拒绝——国家中医药管理局明文禁止非医疗机构开展医疗气功活动。"
+      ],
+      "actionable_steps_en": [
+        "When observing morning Taijiquan or Baduanjin groups in public parks, stay along the perimeter without cutting through active formations, ask permission before taking close-up portraits, and join politely at the back only if welcomed.",
+        "Wear loose attire and flat non-slip shoes, warm up gently for 5-10 minutes, keep breathing natural, and avoid deep knee strain or forced stretching.",
+        "Avoid any commercial pitch claiming 'medical qigong healing'—NATCM explicitly bans non-medical venues from offering medical qigong."
+      ],
+      "pitfalls_or_warnings": [
+        "初次练习太极步法时常见误区是膝盖过度前顶或强行低架蹲姿，易引发膝部不适；应以舒适高位站姿轻松体验文化韵律。",
+        "高温酷暑、严寒雾霾或空腹头晕状态下不宜进行户外长时间晨练。"
+      ],
+      "structured_facts": {
+        "taijiquan_unesco_year": 2020,
+        "taijiquan_unesco_list": "UNESCO Representative List of the Intangible Cultural Heritage of Humanity",
+        "baduanjin_authority": "国家体育总局健身气功管理中心（《健身气功·八段锦》全民健身推广项目）",
+        "medical_qigong_banned_in_nonmedical_venues": true,
+        "makes_therapeutic_claims": false,
+        "compliance_boundary": "non_clinical_cultural_sport_heritage_only"
+      },
+      "sources": [
+        {
+          "url": "https://ich.unesco.org/en/RL/taijiquan-00424",
+          "publisher": "UNESCO Intangible Cultural Heritage",
+          "tier": "S1",
+          "excerpt": "UNESCO official inscription record for Taijiquan (2020) describing it as a traditional physical practice performed in harmony with breath regulation and focused mind."
+        },
+        {
+          "url": "https://www.ihchina.cn/xgzx_details/24352.html",
+          "publisher": "中国非物质文化遗产网",
+          "tier": "S1",
+          "excerpt": "官方发布2020年12月中国“太极拳”列入联合国教科文组织人类非物质文化遗产代表作名录公告。"
+        },
+        {
+          "url": "https://www.sport.gov.cn/qgzx/n5407/c781297/content.html",
+          "publisher": "国家体育总局健身气功管理中心官网",
+          "tier": "S1",
+          "excerpt": "官方发布《健身气功·八段锦》标准化大众健身推广信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.wellness.tcm-heritage-museums-beijing-hangzhou-guangzhou",
+      "domain": "care_and_wellness",
+      "subtopic": "tcm_cultural_heritage_museums",
+      "cities": [
+        "beijing",
+        "hangzhou",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国公立与老字号中医药文化博物馆（北中医博物馆/广东中医药博物馆/胡庆余堂）参观预约导航",
+      "title_en": "Visiting China's Top TCM Cultural Heritage Museums (Beijing, Guangzhou & Hangzhou) — Official Access Guide",
+      "summary_zh": "深入了解中国传统医药历史与本草文化，最安全、纯粹且零推销压力的途径是参观高校公立专业博物馆与国家级文保老字号文化馆：包括北京中医药大学中医药博物馆（免费实名预约、周日周一闭馆）、广东中医药博物馆（广州大学城、免费实名预约、注意逢周五闭馆）以及杭州清河坊胡庆余堂中药博物馆（古建筑文保单位、售票参观）。此外“同仁堂中医药文化”亦为2006年第一批国家级非遗代表性项目。",
+      "summary_en": "For authentic, pressure-free insight into China's herbal and medical history, public university museums and historic heritage halls are ideal: Beijing University of Chinese Medicine Museum (free with real-name booking; closed Sun & Mon), Guangdong Museum of Chinese Medicine in Guangzhou (free with real-name booking; notably closed Fridays), and Hangzhou's Hu Qing Yu Tang Museum of Traditional Chinese Medicine (historic landmark in Qinghefang, ticketed). Beijing Tong Ren Tang's TCM culture is also a 2006 National Intangible Cultural Heritage element.",
+      "applicability": {
+        "who": "对中国中医药历史、古代医籍、本草标本与建筑非遗感兴趣的境内外文化旅客",
+        "when": "全年常规开馆日（各馆闭馆日差异较大，出行前务必核实官方预约平台）",
+        "conditions": [
+          "高校校内博物馆（北中医博物馆、广东中医药博物馆）实行全员实名预约入校与入馆，外籍访客须提前通过官方公众号或官网确认护照预约方式并携带护照原件",
+          "博物馆属于纯科普与历史文化展馆，不提供临床诊疗服务"
+        ],
+        "limitations": [
+          "高校寒暑假及国家法定节假日期间开闭馆政策可能临时调整；胡庆余堂最新确切票价以现场或官方当日公示为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "北京：提前通过“北中医博物馆”官方渠道或官网（bowuguan.bucm.edu.cn/sgxz/index.htm）预约免费参观北京中医药大学中医药博物馆（地址：北京市朝阳区北三环东路11号；常规开放周二至周六 08:30-16:30，16:00停止入馆，周日、周一及法定节假日闭馆）。",
+        "广州：提前通过“广东中医药博物馆”官方微信公众号或官网（gdcmm.gzucm.edu.cn/fwt/yyfw.htm）实名预约免费入馆（地址：广州市番禺区广州大学城外环东路232号；常规开放周六至周四 09:00-16:45，16:30停止入馆，特别注意逢周五闭馆）。",
+        "杭州：前往清河坊历史街区内的胡庆余堂中药博物馆（地址：杭州市上城区大井巷95号；常规开放 08:30-17:00，16:30停止入场），参观清代古建筑群与传统制药器具展陈（官网参考 www.hqytgyh.com）。"
+      ],
+      "actionable_steps_en": [
+        "Beijing: Book free real-name admission to the Museum of Beijing University of Chinese Medicine (No. 11 Beisanhuan East Rd, Chaoyang District; typically Tue-Sat 08:30-16:30, closed Sun, Mon & statutory holidays) via bowuguan.bucm.edu.cn/sgxz/index.htm or its official WeChat account.",
+        "Guangzhou: Book free real-name admission to the Guangdong Museum of Chinese Medicine (No. 232 Waihuan East Rd, Guangzhou Higher Education Mega Center, Panyu District; typically Sat-Thu 09:00-16:45, last entry 16:30; CLOSED FRIDAYS) via gdcmm.gzucm.edu.cn/fwt/yyfw.htm.",
+        "Hangzhou: Visit the Hu Qing Yu Tang Museum of Traditional Chinese Medicine in the Qinghefang Historic Quarter (No. 95 Dajing Lane, Shangcheng District; typically 08:30-17:00, last entry 16:30; reference www.hqytgyh.com) to view historic architecture and apothecary heritage."
+      ],
+      "pitfalls_or_warnings": [
+        "特别注意闭馆日陷阱：广东中医药博物馆逢“周五”闭馆而非周一；北中医博物馆逢“周日及周一”双日闭馆。",
+        "参观老字号历史药号展馆时，如需购买伴手礼请认准正规预包装文化纪念品或合规食品，切勿在非医疗展销区域听信任何“包治百病”推销。"
+      ],
+      "structured_facts": {
+        "museums": [
+          {
+            "name_zh": "北京中医药大学中医药博物馆",
+            "city": "beijing",
+            "address_zh": "北京市朝阳区北三环东路11号（北京中医药大学校内）",
+            "hours_zh": "周二至周六 08:30-16:30（闭馆前30分钟停止入馆）；周日、周一及法定节假日闭馆",
+            "admission": "免费实名预约",
+            "official_url": "https://bowuguan.bucm.edu.cn/sgxz/index.htm"
+          },
+          {
+            "name_zh": "广东中医药博物馆",
+            "city": "guangzhou",
+            "address_zh": "广东省广州市番禺区广州大学城外环东路232号（广州中医药大学校内）",
+            "hours_zh": "周六至周四 09:00-16:45（16:30停止入馆）；逢周五闭馆",
+            "admission": "免费实名分时预约",
+            "official_url": "https://gdcmm.gzucm.edu.cn/fwt/yyfw.htm"
+          },
+          {
+            "name_zh": "胡庆余堂中药博物馆",
+            "city": "hangzhou",
+            "address_zh": "浙江省杭州市上城区大井巷95号（清河坊历史街区内）",
+            "hours_zh": "08:30-17:00（16:30停止入场，以现场最新公告为准）",
+            "admission_price_cny": null,
+            "official_url": "https://www.hqytgyh.com/"
+          }
+        ],
+        "national_ich_reference": "同仁堂中医药文化（2006年第一批国家级非遗，编号 Ⅸ-7）",
+        "compliance_boundary": "non_clinical_cultural_museum_navigation_only"
+      },
+      "sources": [
+        {
+          "url": "https://bowuguan.bucm.edu.cn/sgxz/index.htm",
+          "publisher": "北京中医药大学中医药博物馆官网",
+          "tier": "S1",
+          "excerpt": "官方发布开放时间（周二至周六 8:30-16:30，周日周一及法定节假日闭馆）与免费实名预约入馆须知。"
+        },
+        {
+          "url": "https://gdcmm.gzucm.edu.cn/fwt/kfsj.htm",
+          "publisher": "广东中医药博物馆官网",
+          "tier": "S1",
+          "excerpt": "官方发布开放时间（周六至周四 09:00-16:45，16:30停止入馆，逢周五闭馆）与免费实名预约要求。"
+        },
+        {
+          "url": "https://www.hqytgyh.com/",
+          "publisher": "杭州胡庆余堂国药号官网",
+          "tier": "S1",
+          "excerpt": "老字号胡庆余堂文化与博物馆官方门户。"
+        },
+        {
+          "url": "https://www.ihchina.cn/project_details/14852.html",
+          "publisher": "中国非物质文化遗产网",
+          "tier": "S1",
+          "excerpt": "官方登记“同仁堂中医药文化”为2006年第一批国家级非物质文化遗产代表性项目（编号Ⅸ-7）。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "museums[2].admission_price_cny"
+      ]
+    },
+    {
+      "id": "care.wellness.hot-spring-wellness-etiquette-and-safety-standards",
+      "domain": "care_and_wellness",
+      "subtopic": "hot_spring_etiquette_and_safety",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "中国温泉康养文化体验、旅游行业服务规范（LB/T 046/016）与泡浴安全禁忌清单",
+      "title_en": "Chinese Hot Spring Wellness Culture: Tourism Standards (LB/T 046/016), Bathing Etiquette & Safety Precautions",
+      "summary_zh": "中国各地（如广东从化/珠海、南京汤山、云南腾冲、陕西华清宫周边、四川海螺沟/峨眉山等）拥有丰富的温泉康养度假文化。文化和旅游部发布的《温泉旅游服务质量规范》（LB/T 046-2015）、《温泉旅游企业星级划分与评定》（LB/T 016-2017）及《温泉旅游水质卫生要求及管理规范》（LB/T 081-2020）对泉质公示、水质卫生、安全警示标志及应急设施提出明确要求。中国公共温泉多需着泳衣入池（与日本裸汤习惯不同），且严禁在饮酒、空腹、饱食或剧烈运动后泡浴。",
+      "summary_en": "China's hot spring resort culture spans regions from Guangdong and Nanjing to Tengchong and Sichuan. Ministry of Culture and Tourism industry standards (LB/T 046-2015, LB/T 016-2017, and LB/T 081-2020) govern water quality testing, mineral signage, sanitation, and safety warnings. Unlike Japanese naked onsen, public Chinese hot spring parks almost universally require swimwear. For consumer safety, soaking is strictly discouraged after alcohol, heavy meals, fasting, or intense exercise, and carries no medical curative claims.",
+      "applicability": {
+        "who": "计划在中国正规温泉度假村或汤泉景区体验休闲泡浴的境内外旅客",
+        "when": "全年适用（秋冬季为热门体验季）",
+        "conditions": [
+          "中国公共露天或室内温泉区绝大多数强制要求穿着正规泳衣，行前应自备泳衣及防滑拖鞋（现场租赁/购买选择有限）",
+          "入池前须先淋浴洁身并阅读池边水温提示牌与安全须知"
+        ],
+        "limitations": [
+          "严重心脑血管疾病、急性传染病、开放性皮肤伤口、发热及妊娠早期/高风险人群原则上不宜泡高温温泉，体验前须咨询执业医师；温泉泉质属于休闲康养资源，绝非疾病治疗手段"
+        ]
+      },
+      "actionable_steps_zh": [
+        "优先选择在入口显眼处公示法定水质检测报告、泉质说明与清晰水温/防滑/水深安全警示牌的正规温泉度假区。",
+        "泡浴遵循“由低温池到中温池循序渐进”原则：单次入池浸泡控制在 10-15 分钟左右即起身歇息，及时补充温白开水，切勿长时间在 40℃ 以上高温池中久泡。",
+        "入池前先淋浴洗净身体并摘下银饰/金属首饰（部分含硫泉质易致首饰氧化变黑），切勿在池内搓澡或使用沐浴露。",
+        "如在泡浴期间出现胸闷、心悸、头晕、眼前发黑或极度口渴，立即缓慢起身离开汤池至通风处平坐休息并呼叫现场救生员/工作人员。"
+      ],
+      "actionable_steps_en": [
+        "Choose licensed hot spring resorts that prominently display official water-quality test reports, water temperature boards, and slip/depth safety signage.",
+        "Start in cooler pools before moving to warmer ones; limit each soak session to roughly 10-15 minutes, step out to cool down, and drink plenty of plain water—never soak for prolonged stretches in pools above 40°C.",
+        "Shower thoroughly before entering, wear swimwear in public mixed-gender pools, remove silver or metal jewelry (mineral water can tarnish silver), and do not use soap inside pools.",
+        "Exit slowly to a cool, ventilated area and alert attendants immediately if you feel lightheaded, dizzy, nauseous, or short of breath."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁酗酒后、极度空腹、刚吃饱饭或剧烈运动后立刻泡温泉。",
+        "部分温泉公园将所谓“中药池/草本池”作为风味休闲体验包装，切勿相信其“治风湿/降血压”等医疗疗效夸大宣传；皮肤易过敏者优先选择纯清泉池。"
+      ],
+      "structured_facts": {
+        "industry_standards": [
+          "LB/T 046-2015《温泉旅游服务质量规范》",
+          "LB/T 016-2017《温泉旅游企业星级划分与评定》",
+          "LB/T 081-2020《温泉旅游水质卫生要求及管理规范》"
+        ],
+        "swimwear_required_in_public_pools": true,
+        "recommended_single_soak_minutes": "约10-15分钟后起身补水休息",
+        "key_safety_contraindications": [
+          "酗酒后、空腹、饱食后或剧烈运动后严禁立即泡汤",
+          "急性传染病、开放性皮肤伤口或严重心脑血管风险人群严禁泡高温温泉",
+          "妊娠期及特殊慢性病人士须事先咨询执业医师"
+        ],
+        "makes_therapeutic_claims": false,
+        "compliance_boundary": "non_clinical_tourism_wellness_and_safety_only"
+      },
+      "sources": [
+        {
+          "url": "https://zwgk.mct.gov.cn/zfxxgkml/hybz/202012/W020201224626452010893.pdf",
+          "publisher": "中华人民共和国文化和旅游部官网（行业标准全文公开）",
+          "tier": "S1",
+          "excerpt": "官方发布旅游行业标准 LB/T 046-2015《温泉旅游服务质量规范》，规定温泉水质公示、安全警示、卫生消毒及突发应急管理要求。"
+        },
+        {
+          "url": "https://zwgk.mct.gov.cn/zfxxgkml/hybz/202012/P020180511412793292637.pdf",
+          "publisher": "中华人民共和国文化和旅游部官网（行业标准全文公开）",
+          "tier": "S1",
+          "excerpt": "官方发布 LB/T 016-2017《温泉旅游企业星级划分与评定》，明确公共浴室卫生与温泉服务安全规范。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.wellness.24-solar-terms-and-tea-cultural-customs",
+      "domain": "care_and_wellness",
+      "subtopic": "seasonal_solar_terms_and_tea_culture",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "二十四节气与中国传统制茶技艺（联合国教科文组织人类非遗）：四时生活与茶文化常识",
+      "title_en": "China's 24 Solar Terms & Traditional Tea Heritage (UNESCO ICH): Cultural Customs for Seasonal Living",
+      "summary_zh": "“二十四节气”（2016年）与“中国传统制茶技艺及其相关习俗”（2022年）先后入选联合国教科文组织《人类非物质文化遗产代表作名录》。二十四节气源自中国古人对太阳周年运动与物候变化的观察，深刻融入当代中国人的时令饮食（如立春吃春饼、夏至吃面、冬至吃饺子/汤圆）与顺应四季穿衣作息习俗；中国传统六大茶类（绿茶、黄茶、黑茶、白茶、乌龙茶、红茶）则构成日常待客与慢生活体验的核心。本条目纯属人类学与非遗文化解读，不涉及任何医疗宣称。",
+      "summary_en": "Both China's 'Twenty-Four Solar Terms' (2016) and 'Traditional Tea Processing Techniques and Associated Social Practices' (2022) are inscribed on UNESCO's Representative List of Intangible Cultural Heritage. Rooted in astronomical seasonal observation, the 24 Solar Terms shape Chinese culinary and daily customs year-round, while China's six traditional tea categories (green, yellow, dark, white, oolong, and black) anchor everyday hospitality and mindful leisure. Strictly cultural heritage knowledge with zero medical claims.",
+      "applicability": {
+        "who": "希望理解中国“顺时生活”美学、节气时令饮食与传统茶馆体验的外籍文化旅客",
+        "when": "全年按四季与二十四节气更迭体验（尤其适合茶馆品茗、古镇文化游与时令餐厅体验）",
+        "conditions": [
+          "品茗体验注意个人咖啡因耐受度：传统真茶（六大茶类）均含天然咖啡因，对咖啡因敏感或晚间易失眠者可选择淡泡茶或不含茶碱的果茶/白开水"
+        ],
+        "limitations": [
+          "节气习俗与饮茶偏好属民俗与生活方式文化，不可误解为针对特定疾病的医学营养处方"
+        ]
+      },
+      "actionable_steps_zh": [
+        "旅行期间留意当月恰逢的节气名称（如清明、立夏、白露、立冬、冬至），在当地老字号餐馆体验应季时令风味与民俗点心。",
+        "在成都茶馆、杭州龙井茶室或潮汕工夫茶坊体验中国传统茶文化时，可请茶艺师介绍六大茶类发酵工艺与香气差异，先少量品饮并注意热茶防烫。",
+        "避免空腹大量饮用浓茶或睡前饮用高咖啡因浓茶，如遇胃部不适或心悸应及时停饮并饮用温水。"
+      ],
+      "actionable_steps_en": [
+        "Notice which of the 24 Solar Terms coincides with your trip (e.g., Qingming, White Dew, Winter Solstice) to enjoy seasonal dishes and festive snacks at local restaurants.",
+        "At traditional teahouses in Chengdu, Hangzhou, or Chaoshan, explore China's six tea categories (green, yellow, dark, white, oolong, black) as a sensory cultural craft, sipping slowly to avoid scalding.",
+        "Keep caffeine sensitivity in mind: avoid drinking strong tea on an empty stomach or late at night if you are sensitive to caffeine."
+      ],
+      "pitfalls_or_warnings": [
+        "在部分景区茶室消费前务必先看清清晰标价单（按位收费还是按壶收费、是否含茶点），避免遭遇高价“茶托”纠纷。",
+        "任何将普通茶叶包装为“抗癌/降三高/治百病神茶”的营销话术均属违法虚假宣传，切勿轻信。"
+      ],
+      "structured_facts": {
+        "unesco_inscriptions": [
+          {
+            "element_en": "The Twenty-Four Solar Terms",
+            "inscribed_year": 2016
+          },
+          {
+            "element_en": "Traditional tea processing techniques and associated social practices in China",
+            "inscribed_year": 2022
+          }
+        ],
+        "six_traditional_tea_categories": [
+          "绿茶（Green）",
+          "黄茶（Yellow）",
+          "黑茶（Dark）",
+          "白茶（White）",
+          "乌龙茶（Oolong）",
+          "红茶（Black）"
+        ],
+        "general_consumer_notice": "六大传统茶类均含天然咖啡因，避免空腹过量饮用浓茶",
+        "makes_therapeutic_claims": false,
+        "compliance_boundary": "non_clinical_cultural_heritage_only"
+      },
+      "sources": [
+        {
+          "url": "https://ich.unesco.org/en/RL/the-twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-sun-s-annual-motion-00647",
+          "publisher": "UNESCO Intangible Cultural Heritage",
+          "tier": "S1",
+          "excerpt": "UNESCO official record of China's Twenty-Four Solar Terms (inscribed 2016) as a traditional time-knowledge system guiding seasonal customs and daily routines."
+        },
+        {
+          "url": "https://www.unesco.org/archives/multimedia/document-6056",
+          "publisher": "UNESCO Archives",
+          "tier": "S1",
+          "excerpt": "UNESCO documentation of Traditional tea processing techniques and associated social practices in China (inscribed 2022), covering China's six primary tea types."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.wellness.consumer-rights-prepaid-cards-and-false-claims",
+      "domain": "care_and_wellness",
+      "subtopic": "wellness_consumer_protection_and_redflags",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "康养按摩消费防坑指南：2024《消保法实施条例》预付卡书面合同与 12315 虚假疗效维权",
+      "title_en": "Wellness & Spa Consumer Protection in China: 2024 Prepaid-Card Rules, Rejecting False Medical Claims & 12315 Redress",
+      "summary_zh": "根据2024年7月1日起施行的《中华人民共和国消费者权益保护法实施条例》（国务院令第778号），养生馆、足浴店、水疗中心等经营者以预付款（会员充值卡）方式提供服务必须与消费者订立书面合同，明确服务内容、价款及退费方式，不得擅自降质加价，停业或迁址须提前30日公告并依法退还未消费余额。同时法律严禁非医疗养生场所进行虚假医疗疗效宣传，遇消费欺诈或霸王条款可通过 12315 依法维权。",
+      "summary_en": "Under China's Consumer Rights Protection Law Implementation Regulation (State Council Decree No. 778, effective July 1, 2024), spas, massage parlors, and wellness venues collecting prepaid membership funds must sign written contracts detailing service scope, pricing, and refund terms, cannot unilaterally lower quality or raise prices, and must post 30-day advance notice before closing or relocating while refunding unused balances. False medical/curative advertising is unlawful and reportable via 12315.",
+      "applicability": {
+        "who": "在中国商业养生馆、足浴店、水疗按摩中心消费的短期访客与常住外籍居民",
+        "when": "消费下单、面对推销办卡及发生收费或虚假宣传纠纷时",
+        "conditions": [
+          "短期来华游客原则上应始终坚持“单次消费、当次结清”，绝不办理大额充值会员卡或多年期疗程套餐"
+        ],
+        "limitations": [
+          "维权举证高度依赖原始凭证，务必留存付款账单、价目表照片与书面协议"
+        ]
+      },
+      "actionable_steps_zh": [
+        "消费前要求门店出示书面或电子明码价目表，确认时长、含税总价及是否存在额外技师费/材料费/包间费，坚持单次结清、婉拒“充3000免本次费用”等大额预付充值推销。",
+        "如常住人士确需办理预付卡，依据《消保法实施条例》第二十二条要求签订书面合同，确认退款条件、有效期限及无霸王免责条款（如“一经充值概不退还”属无效格式条款）。",
+        "遇到养生馆以恐吓式“仪器检测/面诊”宣称你身患重病并推销高价疗程或保健品，立刻礼貌起身离店。",
+        "如遭遇强制加项收费、货不对板、预付卡拒绝退费或虚假医疗宣传，保留价目表照片、支付记录、宣传单与录音，通过微信“全国12315”小程序、拨打 12315（加区号）或当地 12345 多语种热线投诉举报。"
+      ],
+      "actionable_steps_en": [
+        "Review a written price list upfront (confirming duration and whether oils, herbal packets, or room fees cost extra) and insist on pay-per-visit pricing—decline high-pressure membership card upsells.",
+        "Long-term residents considering any prepaid package should insist on a written contract per Article 22 of the 2024 Regulation specifying transparent refund terms (blanket 'non-refundable' clauses are unenforceable).",
+        "Walk out politely if staff use fear-based 'body scans' or unverified health claims to pitch expensive courses or products.",
+        "For overcharging, refund refusals, or false therapeutic claims, keep receipts, menu photos, and promotional materials and file a complaint via the national 12315 WeChat mini-program, phone 12315, or local multilingual 12345."
+      ],
+      "pitfalls_or_warnings": [
+        "短期访客一旦离境，跨境追讨商业门店预付卡余额成本极高，因此切忌为了当次小额折扣而大额充值。",
+        "警惕任何号称“免单体验+免费体检”后在封闭房间内高额推销理疗套餐的营销套路。"
+      ],
+      "structured_facts": {
+        "governing_regulation": "《中华人民共和国消费者权益保护法实施条例》（国务院令第778号，2024年7月1日施行）",
+        "key_prepaid_protections": [
+          "收取预付款须订立书面合同并约定退还方式与违约责任（第二十二条）",
+          "不得降低服务质量或任意加价",
+          "决定停业或迁移服务场所须提前30日醒目公告并依法退还未消费余额"
+        ],
+        "false_medical_claims_illegal": true,
+        "official_complaint_hotlines": [
+          "12315（市场监管投诉举报热线及小程序）",
+          "12345（地方政务服务便民热线）"
+        ],
+        "compliance_boundary": "non_clinical_consumer_protection_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202403/t20240320_1068830.shtml",
+          "publisher": "国务院办公厅文件转载（生态环境部官网公开）",
+          "tier": "S1",
+          "excerpt": "官方发布《中华人民共和国消费者权益保护法实施条例》（国务院令第778号），确立预付款书面合同、30日停业告知义务及禁止虚假宣传规范。"
+        },
+        {
+          "url": "https://www.moj.gov.cn/pub/sfbgw/jgsz/jgszjgtj/jgtjlfej/lfejtjxw/202501/t20250102_512298.html",
+          "publisher": "中华人民共和国司法部官网",
+          "tier": "S1",
+          "excerpt": "官方政策解读《消保法实施条例》对预付款按约履行、重大风险停止收款及退还余额的刚性保护。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.wellness.traveler-massage-and-bathhouse-etiquette",
+      "domain": "care_and_wellness",
+      "subtopic": "traveler_spa_and_bathhouse_practical_guide",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "shenyang",
+        "harbin"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍旅客社区实操经验：正规连锁推拿/足浴/24小时大型洗浴中心识别与过夜护照登记常识",
+      "title_en": "Traveler Community Guide: Navigating Legitimate Massage Chains, Foot Spas & 24-Hour Bath Centers (Passport Check-In)",
+      "summary_zh": "综合海外来华旅客社区（Reddit r/travelchina、r/chinatravel）实操分享：中国主流城市的合规休闲按摩与康养业态高度成熟，主要分为足疗店（Zuliao，躺椅隔衣泡脚按压）、中式推拿馆（Tuina，隔衣干按）、精油水疗馆（独立房间）以及北方和一线城市盛行的大型24小时综合洗浴中心（Xiyu，含泡池、桑拿、休息厅与餐饮）。正规连锁均位于商业综合体或明亮临街商铺且在大众点评公开评分团购；凡在24小时洗浴中心过夜休息，前台通常会依法要求出示有效护照原件办理类似酒店的住宿实名登记。",
+      "summary_en": "According to foreign-traveler community reports (Reddit r/travelchina, r/chinatravel), legitimate wellness leisure venues across major Chinese cities fall into four common formats: foot massage lounges (zuliao), dry clothed Tuina parlors, private-room oil spas, and sprawling 24-hour bath centers (xiyu) featuring pools, saunas, lounges, and buffets. Reputable venues operate openly in malls or bright main-street storefronts with public Dianping reviews and transparent vouchers. Note that staying overnight at a 24-hour bathhouse typically requires presenting your original passport for standard lodging-style registration.",
+      "applicability": {
+        "who": "希望安全、透明体验中国现代商业足浴、推拿及24小时综合洗浴文化的外籍自助旅客",
+        "when": "日间休闲或晚间在正规商业洗浴中心过夜/休息（S3 社区经验，非官方政策）",
+        "conditions": [
+          "前往24小时大型洗浴中心过夜（或部分午夜后入场时段）务必随身携带有效护照原件，以便前台办理公安联网实名登记",
+          "通过大众点评等本地生活平台查看真实评价与明码团购价通常比到店直接看纸质门市价更透明且划算"
+        ],
+        "limitations": [
+          "本条目为 S3 社区实操经验归纳；部分中小型洗浴中心前台可能不熟悉外籍护照过夜录入系统，建议夜间过夜前提前电话或通过酒店礼宾确认接待能力"
+        ]
+      },
+      "actionable_steps_zh": [
+        "挑选体验场所时优先选择大型购物中心内或临街招牌明亮、在主流点评平台拥有大量真实公开评论与明码套餐的正规连锁品牌，避开无招牌、藏匿在隐蔽写字楼或居民楼内的可疑场所。",
+        "到店前先在本地点评应用核对对应项目的团购券包含时长与是否需要预约，进店时直接向接待台出示核销码并确认无隐藏加项费。",
+        "如计划体验东北或一线城市特色24小时大型综合洗浴中心并留宿过夜，随身携带护照原件（与办理酒店入住同理），并提前留意男女分区裸浴泡池与公共着装休息区的界限。",
+        "全程记住所有商业洗浴与按摩均为纯休闲文化放松体验，严禁轻信任何非医疗健康诊断或疗效承诺。"
+      ],
+      "actionable_steps_en": [
+        "Pick well-lit mall or main-street chain venues with abundant public reviews and clear listed packages on local review apps; avoid unmarked venues tucked inside obscure residential or office towers.",
+        "Check standard digital package vouchers beforehand so pricing and session duration are transparent at reception before any service starts.",
+        "If spending the night at a 24-hour bath center (xiyu), bring your original valid passport for standard overnight registration, and follow posted gender-separated bathing zone vs. clothed lounge zone signage.",
+        "Treat all commercial spas, foot lounges, and bath centers strictly as recreational relaxation experiences—never clinical care."
+      ],
+      "pitfalls_or_warnings": [
+        "未携带护照原件可能导致午夜后无法在24小时洗浴中心办理过夜登记，仅凭护照照片往往不被接受。",
+        "部分综合洗浴中心内的搓澡、高端按摩或特色饮品按项目单独计入电子手牌消费，离场统一结账，消费前务必看清每个附加项目的单独标价。"
+      ],
+      "structured_facts": {
+        "evidence_limitation": "S3 旅客公开社区经验总结，具体门店规则及过夜登记要求以各场所现场规定为准",
+        "common_legitimate_venue_types": [
+          "足疗休闲店（Zuliao / Foot Spa）",
+          "中式推拿保健馆（Tuina / Dry Clothed Massage）",
+          "商业精油水疗馆（Oil Spa）",
+          "24小时综合洗浴中心（Xiyu / Bath & Lounge Center）"
+        ],
+        "overnight_bathhouse_passport_required": true,
+        "makes_therapeutic_claims": false,
+        "compliance_boundary": "non_clinical_community_leisure_guide_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1qv24ha/china_travel_tip_how_to_navigate_massages_spas/",
+          "publisher": "Reddit r/travelchina（公开社区帖子）",
+          "tier": "S3",
+          "excerpt": "来华旅客总结区分正规连锁足疗、中式推拿、精油水疗与洗浴中心及使用点评核查明码标价的实用指南。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1tpzdhh/foreigner_registration_for_24hr_spa/",
+          "publisher": "Reddit r/chinatravel（公开社区帖子）",
+          "tier": "S3",
+          "excerpt": "外籍旅客实测分享在24小时洗浴中心过夜时前台要求出示护照原件办理实名登记的实用提醒。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

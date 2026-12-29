@@ -1,0 +1,1066 @@
+{
+  "version": 1,
+  "domain": "care_and_wellness",
+  "pack_id": "kb16-public-international-medical-depts",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "care.hospital.beijing-pumch-ims",
+      "domain": "care_and_wellness",
+      "subtopic": "public_international_medical_department",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京协和医院国际医疗部（PUMCH IMS）公开预约与窗口导航",
+      "title_en": "Peking Union Medical College Hospital (PUMCH) International Medical Services — Official Public Access Guide",
+      "summary_zh": "北京协和医院（公立三甲）在东单院区设有国际医疗部（IMS），提供中英文官方预约渠道、使馆与外宾专线以及商业保险直付服务窗口。本条目仅提供公开行政导航与官方挂号入口，不涉及临床诊疗建议。",
+      "summary_en": "Peking Union Medical College Hospital (PUMCH), a Grade-A Tertiary public hospital in Beijing, operates an International Medical Services (IMS) department at its Dongdan Campus with bilingual booking portals, dedicated appointment phone lines, and commercial insurance billing windows. Administrative navigation only; no clinical advice.",
+      "applicability": {
+        "who": "外籍访客、在华外籍常住人士、港澳台居民及需要国际/特需门诊服务的患者",
+        "when": "全年常规工作日预约（具体排班与节假日停诊安排以医院官方公告为准）",
+        "conditions": [
+          "实名制预约与就诊须携带有效护照原件或其他法定有效身份证件",
+          "国际医疗部实行市场调节价，不纳入中国国内基本医疗保险报销范围"
+        ],
+        "limitations": [
+          "特约及国际门诊号源紧张，通常需提前通过官方APP、小程序或专线预约",
+          "具体单次挂号费、各专科当日出诊表及直付保险最新名录须在预约前向院方确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "访问北京协和医院国际医疗部官方网站（ims.pumch.cn）或下载“北京协和医院”官方APP（支持中英文界面）/微信官方小程序，选择“国际医疗部”查询公开出诊及预约通道。",
+        "如需电话咨询或人工预约，可致电特约/常规国际预约专线 010-69156698，或外宾/使馆与产科预约专线 010-69156699（总服务热线 010-69156114）。",
+        "前往东单院区（北京市东城区帅府园1号，国际医疗部位于内科楼区域）就诊时，携带护照原件及商业保险卡（如适用），提前在国际医疗部服务台完成核验登记。"
+      ],
+      "actionable_steps_en": [
+        "Visit the official PUMCH International Medical Services site (ims.pumch.cn) or use the official PUMCH mobile app (Chinese/English interface) or WeChat mini-program and select 'International Medical Services' to check booking slots.",
+        "For phone inquiries or bookings, call 010-69156698 (appointment line) or 010-69156699 (foreign guest/embassy and obstetrics line; main hospital hotline 010-69156114).",
+        "Bring your original valid passport (and commercial insurance card, if applicable) to the Dongdan Campus (No. 1 Shuaifuyuan, Dongcheng District, Beijing) and register at the IMS reception desk prior to your appointment."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁通过非官方中介或“号贩子”购买挂号名额；医院仅认可官方实名预约渠道，严守商业中立、无任何转诊返佣。",
+        "北京协和医院分东单院区（帅府园1号）与西单院区（大木仓胡同41号），出行前务必核对预约确认单上标明的院区与楼宇。",
+        "紧急危重症应直接拨打 120 急救电话或前往就近医院急诊科，切勿等待常规国际门诊预约。"
+      ],
+      "structured_facts": {
+        "hospital_name_zh": "北京协和医院国际医疗部",
+        "hospital_name_en": "International Medical Services, Peking Union Medical College Hospital (PUMCH)",
+        "hospital_tier": "public_tertiary_3a",
+        "official_only": true,
+        "partner_links": false,
+        "campuses": [
+          {
+            "name_zh": "东单院区（国际医疗部主区）",
+            "address_zh": "北京市东城区帅府园1号",
+            "address_en": "No. 1 Shuaifuyuan, Dongcheng District, Beijing"
+          },
+          {
+            "name_zh": "西单院区",
+            "address_zh": "北京市西城区大木仓胡同41号",
+            "address_en": "No. 41 Damucang Hutong, Xicheng District, Beijing"
+          }
+        ],
+        "public_phones": {
+          "ims_appointment": "010-69156698",
+          "foreign_guest_and_embassy": "010-69156699",
+          "hospital_hotline": "010-69156114"
+        },
+        "official_booking_channels": [
+          "北京协和医院官方APP（支持中英文）",
+          "北京协和医院官方微信小程序",
+          "国际医疗部公开预约电话"
+        ],
+        "verified_consultation_fee_cny": null,
+        "verified_weekend_hours": null,
+        "english_service_available": true,
+        "commercial_insurance_direct_billing_desk": true,
+        "compliance_boundary": "non_clinical_public_navigation_only"
+      },
+      "sources": [
+        {
+          "url": "https://ims.pumch.cn/index.html",
+          "publisher": "北京协和医院国际医疗部官网",
+          "tier": "S1",
+          "excerpt": "北京协和医院国际医疗部官方门户及公开就诊指引入口。"
+        },
+        {
+          "url": "https://ims.pumch.cn/guide/4.html",
+          "publisher": "北京协和医院国际医疗部官网",
+          "tier": "S1",
+          "excerpt": "列明东单院区帅府园1号、西单院区大木仓胡同41号地址及010-69156114等院方公开电话。"
+        },
+        {
+          "url": "https://www.pumch.cn/department_ims/detail/18647.html",
+          "publisher": "北京协和医院官网",
+          "tier": "S1",
+          "excerpt": "公开国际医疗部预约电话 010-69156698 及官方线上预约指引。"
+        },
+        {
+          "url": "https://www.pumch.cn/department_ims/detail/18680.html",
+          "publisher": "北京协和医院官网",
+          "tier": "S1",
+          "excerpt": "国际医疗部商业医疗保险直付及涉外就医窗口官方说明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_consultation_fee_cny",
+        "verified_weekend_hours"
+      ]
+    },
+    {
+      "id": "care.hospital.shanghai-huashan-imc",
+      "domain": "care_and_wellness",
+      "subtopic": "public_international_medical_department",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "复旦大学附属华山医院国际医疗中心（Huashan IMC）公开预约与窗口导航",
+      "title_en": "Huashan Hospital Affiliated to Fudan University — International Medical Center (IMC) Public Access Guide",
+      "summary_zh": "复旦大学附属华山医院（公立三甲）是上海首批公立医院国际医疗旅游试点及地方标准《国际医疗服务规范》（DB31/T 1487-2024）牵头单位，其国际医疗中心位于静安区总院1号楼8层，提供英语预约及商保直付窗口。仅提供公开行政导航，不含临床诊疗推荐。",
+      "summary_en": "Huashan Hospital Affiliated to Fudan University (Grade-A Tertiary public hospital) leads Shanghai's public international medical standards (DB31/T 1487-2024). Its International Medical Center (IMC) on 8F, Building 1 at the main Jing'an campus provides English-language booking, email inquiries, and direct insurance billing windows. Administrative navigation only.",
+      "applicability": {
+        "who": "在沪外籍旅客、外籍常住人士、港澳台居民及需要公立国际医疗部预约的患者",
+        "when": "工作日 08:00-17:00（以上海市政府英文门户及医院最新公告为准）",
+        "conditions": [
+          "须携带有效护照原件及预约确认信息",
+          "如使用商业医疗保险直付，须提前核实保单是否在院方合作直付网络内"
+        ],
+        "limitations": [
+          "华山医院另设有浦东院区等分院，出行前须确认预约确认函中的具体院区地址",
+          "周末/节假日门诊安排及最新直付合作保司清单须通过电话或邮件向中心核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在工作日 08:00-17:00 拨打华山医院国际医疗中心公开预约电话 021-62483986 或 021-52889998，或发送邮件至官方邮箱 hwmc@huashan.org.cn 咨询预约流程。",
+        "通过上海市政府英文门户（english.shanghai.gov.cn）医院名录或华山医院官网（www.huashan.org.cn）核对最新服务时间与就诊须知。",
+        "按预约时间携带护照原件与保险凭证前往上海市静安区乌鲁木齐中路12号1号楼8层国际医疗中心办理报到登记。"
+      ],
+      "actionable_steps_en": [
+        "Call the Huashan IMC appointment lines at 021-62483986 or 021-52889998 (workdays 08:00-17:00) or email hwmc@huashan.org.cn for appointment scheduling.",
+        "Verify current schedules and visitor instructions on Huashan Hospital's website (www.huashan.org.cn) or the Shanghai Municipal Government English portal (english.shanghai.gov.cn).",
+        "Arrive at 8F, Building 1, No. 12 Middle Wulumuqi Road, Jing'an District, Shanghai with your original passport and insurance card (if applicable) for front-desk registration."
+      ],
+      "pitfalls_or_warnings": [
+        "上海市政府英文网公示的多家合作直付机构名录可能动态调整，就诊前务必致电保司与医院商保台双重确认。",
+        "本条目仅为公开行政窗口导航，不构成任何科室诊疗建议或疗效背书。"
+      ],
+      "structured_facts": {
+        "hospital_name_zh": "复旦大学附属华山医院国际医疗中心",
+        "hospital_name_en": "International Medical Center, Huashan Hospital Affiliated to Fudan University",
+        "hospital_tier": "public_tertiary_3a",
+        "official_only": true,
+        "partner_links": false,
+        "main_address_zh": "上海市静安区乌鲁木齐中路12号1号楼8层",
+        "main_address_en": "8F, Building 1, No. 12 Middle Wulumuqi Road, Jing'an District, Shanghai",
+        "public_phones": [
+          "021-62483986",
+          "021-52889998"
+        ],
+        "official_email": "hwmc@huashan.org.cn",
+        "service_hours_en": "Workdays, 08:00-17:00",
+        "english_service_available": true,
+        "commercial_insurance_direct_billing_desk": true,
+        "verified_consultation_fee_cny": null,
+        "compliance_boundary": "non_clinical_public_navigation_only"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241014/e3bebde56c344efcbc3ca57e3a50e55a.html",
+          "publisher": "上海市人民政府英文网（International Services Shanghai）",
+          "tier": "S1",
+          "excerpt": "公示华山医院国际医疗中心地址（乌鲁木齐中路12号1号楼8层）、工作日08:00-17:00、电话021-62483986/021-52889998及邮箱hwmc@huashan.org.cn。"
+        },
+        {
+          "url": "https://www.huashan.org.cn/",
+          "publisher": "复旦大学附属华山医院官网",
+          "tier": "S1",
+          "excerpt": "复旦大学附属华山医院官方主门户网站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_consultation_fee_cny"
+      ]
+    },
+    {
+      "id": "care.hospital.shanghai-ruijin-imc",
+      "domain": "care_and_wellness",
+      "subtopic": "public_international_medical_department",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海交通大学医学院附属瑞金医院国际医疗部（Ruijin IMC）公开预约与窗口导航",
+      "title_en": "Ruijin Hospital Affiliated to SJTU School of Medicine — International Medical Center (IMC) Public Access Guide",
+      "summary_zh": "上海瑞金医院（公立三甲）在黄浦区瑞金二路197号设有国际医疗部（10号楼B1层及1层），周一至周六提供英语窗口预约与商业健康保险直付服务。本条目仅提供公开联系方式与行政导航，不提供任何诊疗推荐。",
+      "summary_en": "Ruijin Hospital Affiliated to Shanghai Jiao Tong University School of Medicine (Grade-A Tertiary public hospital) operates an International Medical Center at B1F & 1F, Building 10, No. 197 Ruijin Road No. 2, Huangpu District, Shanghai, offering Monday-to-Saturday service, English communication support, and commercial insurance direct billing desks. Administrative navigation only.",
+      "applicability": {
+        "who": "外籍访客、在沪外籍居民、港澳台人士及自费/商保国际门诊就诊者",
+        "when": "周一至周六 08:00-17:00（电话预约时段 08:00-11:30、13:30-16:30，法定节假日以院方通知为准）",
+        "conditions": [
+          "需持有效护照原件实名挂号",
+          "国际医疗部实行特需/国际市场收费标准，不适用中国国内基本医保结算"
+        ],
+        "limitations": [
+          "具体保险直付合作机构、预约等候周期与挂号费标准需在预约时直接向院方核对"
+        ]
+      },
+      "actionable_steps_zh": [
+        "于周一至周六 08:00-11:30 或 13:30-16:30 拨打瑞金医院国际医疗部公开预约电话 021-64678970，或致函官方邮箱 vip@rjh.com.cn 咨询门诊与健康管理预约。",
+        "访问瑞金医院主官网（www.rjh.com.cn）或上海市政府英文网（english.shanghai.gov.cn）确认最新院区指引与交通方式。",
+        "携带护照原件、商业保险卡及既往检查资料（如有），前往上海市黄浦区瑞金二路197号10号楼B1层/1层国际医疗部办理报到。"
+      ],
+      "actionable_steps_en": [
+        "Call Ruijin IMC at 021-64678970 (Monday to Saturday, 08:00-11:30 and 13:30-16:30) or email vip@rjh.com.cn to inquire about outpatient or health checkup scheduling.",
+        "Verify visitor announcements via Ruijin Hospital's main website (www.rjh.com.cn) or Shanghai's official English portal (english.shanghai.gov.cn).",
+        "Bring your original valid passport and insurance card (if applicable) to Building 10 (B1F & 1F), No. 197 Ruijin Road Number Two, Huangpu District, Shanghai."
+      ],
+      "pitfalls_or_warnings": [
+        "瑞金医院在上海市内及海南博鳌等地设有不同院区，预约时请确认目的地为黄浦区瑞金二路197号主院区。",
+        "仅作公开地址与行政窗口导引，不含任何临床诊断、治疗或用药建议。"
+      ],
+      "structured_facts": {
+        "hospital_name_zh": "上海交通大学医学院附属瑞金医院国际医疗部",
+        "hospital_name_en": "International Medical Center, Ruijin Hospital Affiliated to Shanghai Jiao Tong University School of Medicine",
+        "hospital_tier": "public_tertiary_3a",
+        "official_only": true,
+        "partner_links": false,
+        "main_address_zh": "上海市黄浦区瑞金二路197号10号楼B1层及1层",
+        "main_address_en": "B1F & 1F, Building 10, No. 197 Ruijin Road Number Two, Huangpu District, Shanghai",
+        "public_phones": [
+          "021-64678970"
+        ],
+        "official_email": "vip@rjh.com.cn",
+        "service_hours_en": "Monday to Saturday, 08:00-17:00 (Phone: 08:00-11:30, 13:30-16:30)",
+        "english_service_available": true,
+        "commercial_insurance_direct_billing_desk": true,
+        "verified_consultation_fee_cny": null,
+        "compliance_boundary": "non_clinical_public_navigation_only"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-FindaHospital/20241014/c1033495f786489db7adbad3a62c3ecf.html",
+          "publisher": "上海市人民政府英文网（International Services Shanghai）",
+          "tier": "S1",
+          "excerpt": "公示瑞金医院国际医疗部地址（瑞金二路197号10号楼B1/1层）、周一至周六08:00-17:00、电话021-64678970及邮箱vip@rjh.com.cn。"
+        },
+        {
+          "url": "https://www.rjh.com.cn/",
+          "publisher": "上海交通大学医学院附属瑞金医院官网",
+          "tier": "S1",
+          "excerpt": "上海交通大学医学院附属瑞金医院官方主门户。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_consultation_fee_cny"
+      ]
+    },
+    {
+      "id": "care.hospital.guangzhou-fahsysu-ims",
+      "domain": "care_and_wellness",
+      "subtopic": "public_international_medical_department",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中山大学附属第一医院国际医疗部（中山一院）公开预约与双院区导航",
+      "title_en": "The First Affiliated Hospital of Sun Yat-sen University (FAH-SYSU) — International Medical Services Public Guide",
+      "summary_zh": "中山大学附属第一医院（公立三甲）在越秀本部（中山二路58号）设有国际医疗部，并在南沙院区设立国际医疗中心，官网（www.fahsysu.org.cn）提供中英文介绍及公开预约分机与高端体检咨询电话。纯行政导航，不涉及临床建议。",
+      "summary_en": "The First Affiliated Hospital of Sun Yat-sen University (FAH-SYSU), a Grade-A Tertiary public hospital in Guangzhou, operates International Medical Services at its Yuexiu Main Campus (No. 58 Zhongshan Er Road) and an International Medical Center at its Nansha Campus, with official Chinese/English portal pages and published telephone extensions. Administrative navigation only.",
+      "applicability": {
+        "who": "穗港澳及境外来穗旅客、在粤外籍常住人士及需要涉外医疗/体检窗口的服务对象",
+        "when": "常规门诊及预约工作日（法定节假日与具体出诊时间以官网及分机核实为准）",
+        "conditions": [
+          "越秀本部与南沙院区相距较远，预约前务必明确所选院区",
+          "外籍就诊者须携带有效护照原件办理实名登记"
+        ],
+        "limitations": [
+          "官网公开分机与直付商保名单可能随年度更新，出行前建议先致电核实",
+          "单次诊查费与具体英文报告出具周期未在公开摘要页完整标明，需向窗口确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "访问中山一院统一官方网站（www.fahsysu.org.cn）及其英文页面查看国际医疗部最新公告与交通指南。",
+        "前往越秀本部（广州市越秀区中山二路58号）可致电医院总机 020-87332200 转 8225 咨询国际医疗部预约登记（查询分机 8228；高端体检咨询 020-87334605；医院总机亦可拨 020-87755766）。",
+        "如计划前往南沙院区国际医疗中心（广州市南沙区横沥镇明珠湾起步区横沥岛横顺二路8号），可致电南沙院区总机 020-89998001 确认接待时段与预约规则。"
+      ],
+      "actionable_steps_en": [
+        "Visit the official FAH-SYSU website (www.fahsysu.org.cn) and its English section to review current International Medical Services guidance.",
+        "For the Yuexiu Main Campus (No. 58 Zhongshan Er Road, Yuexiu District, Guangzhou), call 020-87332200 ext. 8225 for IMS booking inquiries (ext. 8228 for result inquiries; 020-87334605 for executive checkup inquiries; main switchboard 020-87755766).",
+        "For the Nansha Campus International Medical Center (No. 8 Hengshun Er Road, Hengli Island, Nansha District, Guangzhou), call 020-89998001 to verify operating hours and registration procedures."
+      ],
+      "pitfalls_or_warnings": [
+        "医院旧域名 gzsums.net 已逐步统一整合至 www.fahsysu.org.cn，认准官网域名避免误入仿冒咨询页。",
+        "仅提供公开行政窗口信息，不提供疾病判断、处方或临床转诊建议。"
+      ],
+      "structured_facts": {
+        "hospital_name_zh": "中山大学附属第一医院国际医疗部",
+        "hospital_name_en": "International Medical Services, The First Affiliated Hospital of Sun Yat-sen University",
+        "hospital_tier": "public_tertiary_3a",
+        "official_only": true,
+        "partner_links": false,
+        "campuses": [
+          {
+            "name_zh": "越秀院区（本部国际医疗部）",
+            "address_zh": "广东省广州市越秀区中山二路58号",
+            "address_en": "No. 58 Zhongshan Er Road, Yuexiu District, Guangzhou, Guangdong"
+          },
+          {
+            "name_zh": "南沙院区（国际医疗中心）",
+            "address_zh": "广东省广州市南沙区横沥镇明珠湾起步区横沥岛横顺二路8号",
+            "address_en": "No. 8 Hengshun Er Road, Hengli Town, Nansha District, Guangzhou, Guangdong"
+          }
+        ],
+        "public_phones": {
+          "main_switchboard": "020-87332200 / 020-87755766",
+          "ims_booking_ext": "020-87332200 ext. 8225",
+          "ims_results_ext": "020-87332200 ext. 8228",
+          "checkup_inquiry": "020-87334605",
+          "nansha_switchboard": "020-89998001"
+        },
+        "english_service_available": true,
+        "verified_consultation_fee_cny": null,
+        "verified_direct_billing_list": null,
+        "compliance_boundary": "non_clinical_public_navigation_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.fahsysu.org.cn/basic/20872",
+          "publisher": "中山大学附属第一医院官网",
+          "tier": "S1",
+          "excerpt": "公开越秀本部中山二路58号地址、总机 020-87755766 / 020-87332200 及院区导航。"
+        },
+        {
+          "url": "https://www.fahsysu.org.cn/en/basic/5855",
+          "publisher": "中山大学附属第一医院英文官网",
+          "tier": "S1",
+          "excerpt": "英文官方国际医疗与体检公开分机（8225/8228）及体检咨询电话 020-87334605。"
+        },
+        {
+          "url": "https://nansha.fahsysu.org.cn/basic/28976",
+          "publisher": "中山大学附属第一医院南沙院区官网",
+          "tier": "S1",
+          "excerpt": "公示南沙院区地址（横顺二路8号）及总机 020-89998001。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_consultation_fee_cny",
+        "verified_direct_billing_list"
+      ]
+    },
+    {
+      "id": "care.hospital.guangzhou-gyfyy-public-window",
+      "domain": "care_and_wellness",
+      "subtopic": "public_international_medical_department",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "广州医科大学附属第一医院（广医一院）多院区公开窗口与预约导航",
+      "title_en": "The First Affiliated Hospital of Guangzhou Medical University — Official Campuses & Public Appointment Navigation",
+      "summary_zh": "广州医科大学附属第一医院（公立三甲）在广州设有沿江院区（主院区）、大坦沙院区（国家呼吸医学中心）及海印院区，已接入广州市卫健委“广州健康通”官方挂号体系，公开总机为 020-83062114。未查到独立对外英文专线号码，相关外语/特需接待细则须致电总机或于官方微信公众号核实。",
+      "summary_en": "The First Affiliated Hospital of Guangzhou Medical University (Grade-A Tertiary public hospital) operates across Yanjiang (main), Datansha (National Center for Respiratory Medicine), and Haiyin campuses and is integrated into Guangzhou's official municipal booking portal ('Guangzhou Jiankangtong'). Main public inquiry line: 020-83062114. No separate verified English-only hotline was confirmed in public records; confirm foreign-patient/special-needs window details directly via the main line or official WeChat account.",
+      "applicability": {
+        "who": "在穗外籍旅客、港澳台人士及需要查询广医一院官方多院区入口与挂号渠道的公众",
+        "when": "全年常规预约时段（各院区科室分布与开诊时间以官方平台当日公示为准）",
+        "conditions": [
+          "广医一院三个主要院区功能划分不同，预约前务必确认对应院区地址",
+          "持外国人永久居留身份证可通过“广州健康通”线上实名绑定；持普通护照首次就诊建议携带护照原件至人工窗口建档或通过医院官方微信核实"
+        ],
+        "limitations": [
+          "公开官方页面未明确列出独立国际医疗部英文直拨电话、特需挂号费及商保直付合作名录，以上字段标记为 null 待直接向院方核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "通过广州市卫健委官方预约平台（guahao.wjw.gz.gov.cn / “广州健康通”微信小程序）或“广州医科大学附属第一医院”官方微信公众号核对各院区挂号入口。",
+        "拨打院方公开咨询总机 020-83062114 核实外籍持护照建档窗口、特需门诊预约方式及对应院区（沿江院区：越秀区沿江西路151号；大坦沙院区：荔湾区桥中中路28号；海印院区：海珠区康大路1号）。",
+        "携带护照原件及基本身份/住宿信息提前到院，在门诊大厅导医台确认人工建档及取号窗口位置。"
+      ],
+      "actionable_steps_en": [
+        "Check campus schedules and booking options via the official Guangzhou Health Commission portal (guahao.wjw.gz.gov.cn / 'Guangzhou Jiankangtong' WeChat mini-program) or the hospital's official WeChat account.",
+        "Call the published main hospital line 020-83062114 to verify passport registration windows, special-needs outpatient access, and the exact campus (Yanjiang: No. 151 Yanjiang West Rd, Yuexiu; Datansha: No. 28 Qiaozhong Middle Rd, Liwan; Haiyin: No. 1 Kangda Rd, Haizhu).",
+        "Bring your original passport to the outpatient lobby reception desk for manual foreign-ID profile creation if online passport registration is unavailable."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在未核实院区的情况下直接打车前往，沿江、大坦沙与海印三个院区位于不同行政区。",
+        "仅作公开行政地址与预约窗口指引，不提供任何呼吸或专科临床诊疗建议。"
+      ],
+      "structured_facts": {
+        "hospital_name_zh": "广州医科大学附属第一医院",
+        "hospital_name_en": "The First Affiliated Hospital of Guangzhou Medical University",
+        "hospital_tier": "public_tertiary_3a",
+        "official_only": true,
+        "partner_links": false,
+        "campuses": [
+          {
+            "name_zh": "沿江院区（主院区）",
+            "address_zh": "广东省广州市越秀区沿江西路151号（综合楼147号）",
+            "address_en": "No. 151 Yanjiang West Road, Yuexiu District, Guangzhou, Guangdong"
+          },
+          {
+            "name_zh": "大坦沙院区（国家呼吸医学中心）",
+            "address_zh": "广东省广州市荔湾区桥中中路28号",
+            "address_en": "No. 28 Qiaozhong Middle Road, Liwan District, Guangzhou, Guangdong"
+          },
+          {
+            "name_zh": "海印院区",
+            "address_zh": "广东省广州市海珠区康大路1号",
+            "address_en": "No. 1 Kangda Road, Haizhu District, Guangzhou, Guangdong"
+          }
+        ],
+        "public_phones": {
+          "main_switchboard": "020-83062114",
+          "dedicated_english_ims_line": null
+        },
+        "official_booking_channels": [
+          "广州市卫健委“广州健康通”平台（guahao.wjw.gz.gov.cn）",
+          "广州医科大学附属第一医院官方微信公众号",
+          "院内人工建档与挂号窗口"
+        ],
+        "verified_consultation_fee_cny": null,
+        "verified_direct_billing_list": null,
+        "compliance_boundary": "non_clinical_public_navigation_only"
+      },
+      "sources": [
+        {
+          "url": "https://guahao.wjw.gz.gov.cn/hospdetail.xhtml?HIS_CD=1004",
+          "publisher": "广州市卫生健康委员会（广州健康通官网）",
+          "tier": "S1",
+          "excerpt": "官方登记广医一院沿江院区、大坦沙院区地址与总机咨询电话 020-83062114。"
+        },
+        {
+          "url": "https://ncrm.gyfyy.com/",
+          "publisher": "广州医科大学附属第一医院 / 国家呼吸医学中心官网",
+          "tier": "S1",
+          "excerpt": "广州医科大学附属第一医院官方站点入口。"
+        },
+        {
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/ylfw/content/post_9430684.html",
+          "publisher": "广州市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "广州市公立医院接入广州健康通与境外/永居证件便利化就医官方公告。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "public_phones.dedicated_english_ims_line",
+        "verified_consultation_fee_cny",
+        "verified_direct_billing_list"
+      ]
+    },
+    {
+      "id": "care.hospital.guangzhou-gdhtcm-window",
+      "domain": "care_and_wellness",
+      "subtopic": "public_international_medical_department",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "广东省中医院总院（大德路）公开预约、特需窗口及香港长者医疗券专窗导航",
+      "title_en": "Guangdong Provincial Hospital of Traditional Chinese Medicine (Main Campus) — Official Public & GBA Voucher Window Guide",
+      "summary_zh": "广东省中医院（公立三甲中医医院）大德路总院位于广州市越秀区大德路111号，公开咨询电话 020-81887233，设有特需门诊及香港特区政府“长者医疗券大湾区试点计划”指定专窗。外籍及港澳台访客可凭有效证件经官方服务号或人工窗口建档挂号。纯行政导航，不作任何疗效宣称或临床推荐。",
+      "summary_en": "Guangdong Provincial Hospital of Traditional Chinese Medicine (Grade-A Tertiary public TCM hospital) operates its main campus at No. 111 Dade Road, Yuexiu District, Guangzhou (tel: 020-81887233). It provides official WeChat booking, special-needs outpatient counters, and a dedicated Hong Kong Elderly Health Care Voucher GBA Pilot Scheme counter. Administrative navigation only; no therapeutic or clinical claims.",
+      "applicability": {
+        "who": "外籍访客、港澳台居民（含符合香港长者医疗券资格人士）及需要查询公立中医医院公开预约窗口的公众",
+        "when": "常规门诊及特需排班时段（具体停诊与号源以官方服务号公告为准）",
+        "conditions": [
+          "香港长者医疗券仅适用于合资格香港长者在总院指定服务专窗及官方公布适用科室按规定办理",
+          "外籍访客须携带有效护照原件办理实名建档"
+        ],
+        "limitations": [
+          "医院有大德路总院、二沙岛、大学城、芳村等多个院区，香港长者医疗券试点及主要特需服务须先核实所在院区",
+          "未核实独立纯英文专线号码及商业保险直付名录，标记为 null"
+        ]
+      },
+      "actionable_steps_zh": [
+        "访问广东省中医院官网（www.gdhtcm.com）或搜索关注微信官方“广东省中医院服务号”了解预约挂号入口及院区分布。",
+        "致电总院公开咨询电话 020-81887233 确认外籍护照建档流程、特需门诊预约要求或具体分院地址。",
+        "符合香港长者医疗券大湾区试点资格的人士，可提前在香港特区政府医疗券官网（www.hcv.gov.hk）核对最新适用范围，并携带有效证件前往大德路总院西区门诊楼一楼专窗办理身份确认。"
+      ],
+      "actionable_steps_en": [
+        "Visit the official website (www.gdhtcm.com) or the hospital's official WeChat service account ('广东省中医院服务号') to check appointment rules and campus listings.",
+        "Call 020-81887233 to confirm passport registration procedures for foreign visitors or special-needs outpatient booking rules at the Dade Road Main Campus (No. 111 Dade Road, Yuexiu District, Guangzhou).",
+        "Eligible Hong Kong elders planning to use the GBA Health Care Voucher Pilot Scheme should verify covered outpatient departments on www.hcv.gov.hk beforehand and complete identity verification at the dedicated voucher counter on 1F of the West Outpatient Building (Dade Road Main Campus)."
+      ],
+      "pitfalls_or_warnings": [
+        "公立中医医院属于持证正规医疗机构，与街头商业“中医养生馆”性质完全不同；任何医疗咨询与诊疗均须由院内执业医师当面进行。",
+        "本条目严格遵守医疗合规铁律，绝不宣称任何中医方剂或治疗方案的治愈率与疗效。"
+      ],
+      "structured_facts": {
+        "hospital_name_zh": "广东省中医院（大德路总院）",
+        "hospital_name_en": "Guangdong Provincial Hospital of Traditional Chinese Medicine (Dade Road Main Campus)",
+        "hospital_tier": "public_tertiary_3a",
+        "official_only": true,
+        "partner_links": false,
+        "main_address_zh": "广东省广州市越秀区大德路111号",
+        "main_address_en": "No. 111 Dade Road, Yuexiu District, Guangzhou, Guangdong",
+        "public_phones": {
+          "main_switchboard": "020-81887233",
+          "dedicated_english_line": null
+        },
+        "hk_elderly_voucher_pilot_campus": "大德路总院（西区门诊楼一楼香港长者医疗券服务专窗）",
+        "official_booking_channels": [
+          "广东省中医院服务号（微信官方）",
+          "广东省中医院官网（www.gdhtcm.com）",
+          "院内门诊大厅人工挂号窗口"
+        ],
+        "verified_consultation_fee_cny": null,
+        "verified_direct_billing_list": null,
+        "compliance_boundary": "non_clinical_public_navigation_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.hcv.gov.hk/sc/hcv_gba_pilot_scheme/gdphcm.html",
+          "publisher": "香港特别行政区政府卫生署（长者医疗券官网）",
+          "tier": "S1",
+          "excerpt": "官方核实广东省中医院大德路总院地址（越秀区大德路111号）、官网 www.gdhtcm.com、电话 020-81887233 及西区门诊楼一楼服务专窗与微信预约方式。"
+        },
+        {
+          "url": "https://www.gdhtcm.com/",
+          "publisher": "广东省中医院官网",
+          "tier": "S1",
+          "excerpt": "广东省中医院官方门户网站。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "public_phones.dedicated_english_line",
+        "verified_consultation_fee_cny",
+        "verified_direct_billing_list"
+      ]
+    },
+    {
+      "id": "care.hospital.chengdu-wchscu-special-ims",
+      "domain": "care_and_wellness",
+      "subtopic": "public_international_medical_department",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "四川大学华西医院特需医疗中心/国际医疗部公开预约与院区导航",
+      "title_en": "West China Hospital of Sichuan University — Special-Needs / International Medical Center Public Access Guide",
+      "summary_zh": "四川大学华西医院（公立三甲）主院区位于成都市武侯区国学巷37号，设有特需医疗中心（含特需门诊、特需病房与国际医疗部，前身为金卡国际医疗中心），实行全预约制实名管理，公开总机与门诊咨询电话为 028-85422114。纯行政导航，不含临床建议。",
+      "summary_en": "West China Hospital of Sichuan University (Grade-A Tertiary public hospital) is located at No. 37 Guoxue Alley, Wuhou District, Chengdu. Its Special-Needs Medical Center (encompassing special-needs clinics, wards, and International Medical Services, formerly Golden Card IMC) operates on a real-name appointment system via official channels, with public switchboard 028-85422114. Administrative navigation only.",
+      "applicability": {
+        "who": "在蓉外籍人士、港澳台居民及需要查询华西医院特需/国际窗口预约渠道的公众",
+        "when": "全年常规实名预约制（号源投放时间与院区排班以官方渠道公布为准）",
+        "conditions": [
+          "实行实名制全预约挂号，外籍人士须携带有效护照原件核验身份",
+          "华西医院另有温江分院、天府院区等分支，预约后务必核对就诊院区"
+        ],
+        "limitations": [
+          "官方公开咨询页未统一列出独立英文直拨分机、最新外币直付商保名单及各级别诊查费，标记为 null 需致电核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "访问四川大学华西医院官网（www.wchscu.cn）“患者服务”栏目，查阅最新门诊预约规则与院区指引。",
+        "通过华西医院官方微信公众号或官方指定“华医通”APP进行实名注册与预约；如持外籍护照遇到线上绑卡限制，请提前拨打公开咨询电话 028-85422114 确认人工建档与特需预约流程。",
+        "携带护照原件及预约凭证前往四川省成都市武侯区国学巷37号华西本部（或确认单标明的对应院区）按时段报到。"
+      ],
+      "actionable_steps_en": [
+        "Review official outpatient appointment notices under the Patient Services section of West China Hospital's website (www.wchscu.cn).",
+        "Register and book via the hospital's official WeChat account or the official 'Huayitong' (华医通) app; if online foreign-passport binding encounters technical limits, call 028-85422114 in advance to verify manual registration and Special-Needs/IMS booking steps.",
+        "Arrive at No. 37 Guoxue Alley, Wuhou District, Chengdu (or the campus specified on your booking confirmation) with your original valid passport."
+      ],
+      "pitfalls_or_warnings": [
+        "华西医院全预约制号源紧俏，严禁轻信院外陌生人或非官方“代抢号”中介，避免遭遇黄牛诈骗及信息泄露。",
+        "综合性医疗与纯口腔专科分属两家独立医院（华西医院国学巷37号 vs 华西口腔医院人民南路三段14号），切勿走错院区。"
+      ],
+      "structured_facts": {
+        "hospital_name_zh": "四川大学华西医院特需医疗中心（国际医疗部）",
+        "hospital_name_en": "Special-Needs / International Medical Center, West China Hospital of Sichuan University",
+        "hospital_tier": "public_tertiary_3a",
+        "official_only": true,
+        "partner_links": false,
+        "main_address_zh": "四川省成都市武侯区国学巷37号",
+        "main_address_en": "No. 37 Guoxue Alley, Wuhou District, Chengdu, Sichuan",
+        "public_phones": {
+          "main_switchboard": "028-85422114",
+          "dedicated_english_line": null
+        },
+        "official_booking_channels": [
+          "四川大学华西医院官方微信公众号",
+          "华医通官方APP",
+          "院方官方网站公告通道（www.wchscu.cn）"
+        ],
+        "verified_consultation_fee_cny": null,
+        "verified_direct_billing_list": null,
+        "compliance_boundary": "non_clinical_public_navigation_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.wchscu.cn/public/consultation/354.html",
+          "publisher": "四川大学华西医院官网",
+          "tier": "S1",
+          "excerpt": "官方公开华西本部地址（成都市武侯区国学巷37号）、咨询电话 028-85422114 及官方微信/华医通预约方式。"
+        },
+        {
+          "url": "https://www.wchscu.cn/public/suggestions/442.html",
+          "publisher": "四川大学华西医院官网",
+          "tier": "S1",
+          "excerpt": "官方患者服务与特需医疗板块指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "public_phones.dedicated_english_line",
+        "verified_consultation_fee_cny",
+        "verified_direct_billing_list"
+      ]
+    },
+    {
+      "id": "care.hospital.chengdu-hxkq-special-window",
+      "domain": "care_and_wellness",
+      "subtopic": "public_international_medical_department",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "四川大学华西口腔医院特约门诊与公开咨询窗口导航",
+      "title_en": "West China Hospital of Stomatology, Sichuan University — Official Special-Appointment & Public Access Guide",
+      "summary_zh": "四川大学华西口腔医院（公立三甲口腔专科医院）位于成都市武侯区人民南路三段14号，官网（www.hxkq.org）设有特约门诊科室介绍，公开医疗咨询电话 028-85501437。外籍患者可持护照原件按院方官方实名指引建档预约。纯行政窗口导航，不涉及具体牙科治疗方案或收费承诺。",
+      "summary_en": "West China Hospital of Stomatology, Sichuan University (Grade-A Tertiary public dental specialty hospital) is located at No. 14, Section 3, South Renmin Road, Chengdu. Its official website (www.hxkq.org) details its Special-Appointment Outpatient Clinic, with public inquiry hotline 028-85501437. Foreign visitors must bring a valid original passport for real-name registration. Administrative navigation only; no dental treatment recommendations.",
+      "applicability": {
+        "who": "在蓉外籍人士、港澳台居民及需要查询公立三甲口腔医院官方预约渠道的访客",
+        "when": "常规门诊及特约排班工作日（节假日排班以官方微信服务号通知为准）",
+        "conditions": [
+          "仅受理口腔专科行政预约；综合内科/外科等非口腔需求请对接华西医院主院区",
+          "外籍人员就诊须持有效护照原件实名建卡"
+        ],
+        "limitations": [
+          "特约门诊的英文接待时段、具体挂号费及商保直付支持情况未在公开科室简介中列明，标记为 null，需预约前致电核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "访问华西口腔医院官网（www.hxkq.org）科室导航查阅“特约门诊”公开介绍，或关注“四川大学华西口腔医院”官方微信服务号查看实名预约规则。",
+        "提前致电医疗/门诊咨询电话 028-85501437（投诉监督电话 028-85501445）确认外籍护照建档窗口及特约门诊预约时间。",
+        "携护照原件前往成都市人民南路三段14号门诊大厅办理身份核验与报到。"
+      ],
+      "actionable_steps_en": [
+        "Check the Special-Appointment Outpatient Clinic overview on www.hxkq.org or via the hospital's official WeChat service account ('四川大学华西口腔医院').",
+        "Call the official medical inquiry line 028-85501437 in advance (complaint supervision line: 028-85501445) to verify passport registration requirements and special-appointment availability.",
+        "Bring your original valid passport to No. 14, Section 3, South Renmin Road, Chengdu for outpatient registration."
+      ],
+      "pitfalls_or_warnings": [
+        "华西口腔医院与华西医院本部为独立挂号体系，切勿在华西医院预约口腔科或走错地址。",
+        "本条目不提供任何牙科治疗项目推荐、价格估测或临床评估。"
+      ],
+      "structured_facts": {
+        "hospital_name_zh": "四川大学华西口腔医院（含特约门诊）",
+        "hospital_name_en": "West China Hospital of Stomatology, Sichuan University",
+        "hospital_tier": "public_tertiary_3a",
+        "official_only": true,
+        "partner_links": false,
+        "main_address_zh": "四川省成都市人民南路三段14号",
+        "main_address_en": "No. 14, Section 3, South Renmin Road, Chengdu, Sichuan",
+        "public_phones": {
+          "outpatient_inquiry": "028-85501437",
+          "complaint_supervision": "028-85501445",
+          "dedicated_english_line": null
+        },
+        "official_booking_channels": [
+          "四川大学华西口腔医院官方微信服务号",
+          "官方网站（www.hxkq.org）指引",
+          "院内人工建档窗口"
+        ],
+        "verified_consultation_fee_cny": null,
+        "verified_direct_billing_list": null,
+        "compliance_boundary": "non_clinical_public_navigation_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.hxkq.org/Html/Hospitals/Departments/Index6.html",
+          "publisher": "四川大学华西口腔医院官网",
+          "tier": "S1",
+          "excerpt": "官方科室导航公开特约门诊设置情况及医院官方渠道信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "public_phones.dedicated_english_line",
+        "verified_consultation_fee_cny",
+        "verified_direct_billing_list"
+      ]
+    },
+    {
+      "id": "care.hospital.shenzhen-hku-szh-imc",
+      "domain": "care_and_wellness",
+      "subtopic": "public_international_medical_department",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "香港大学深圳医院国际医疗中心（HKU-SZH IMC）公开预约与窗口导航",
+      "title_en": "The University of Hong Kong-Shenzhen Hospital (HKU-SZH) — International Medical Center (IMC) Public Access Guide",
+      "summary_zh": "香港大学深圳医院（公立三甲）位于深圳市福田区海园一路1号，设有独立的国际医疗中心（IMC），公开深圳预约专线 +86-755-86913388 与香港专线 +852-67053932（总客服 +86-755-86913333），提供英语/粤语/普通话沟通、涉外体检及商保直付窗口。纯行政导航，不含临床诊疗意见。",
+      "summary_en": "The University of Hong Kong-Shenzhen Hospital (HKU-SZH), a Grade-A Tertiary public hospital at No. 1 Haiyuan 1st Road, Futian District, Shenzhen, operates an International Medical Center (IMC) with dedicated Shenzhen (+86-755-86913388) and Hong Kong (+852-67053932) appointment lines (general hospital hotline: +86-755-86913333), multilingual support, executive health checkup booking, and commercial insurance direct billing desks. Administrative navigation only.",
+      "applicability": {
+        "who": "境外访客、香港居民及在深外籍人士",
+        "when": "全年常规预约时段（具体门诊与节假日安排以官方页面为准）",
+        "conditions": [
+          "须凭有效护照、港澳居民来往内地通行证或其他法定有效证件实名预约",
+          "国际医疗中心按国际/高端服务标准收费，不适用内地基本医疗保险报销"
+        ],
+        "limitations": [
+          "具体商保直付协议名单、单次诊查费与周末排班须致电 IMC 专线核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "拨打香港大学深圳医院国际医疗中心深圳专线 +86-755-86913388 或香港专线 +852-67053932 咨询门诊、高端体检或商保直付预约；常规健康管理体检亦可通过“香港大学深圳医院互联网医院”官方微信公众号预约（总热线 +86-755-86913333）。",
+        "访问医院官网预约指南页面（www.hku-szh.org/xgdxszyy/jyzn/yygh/）核对预约、改约及取消时间要求。",
+        "携带有效护照/通行证原件及商业保险卡（如适用），前往广东省深圳市福田区海园一路1号按指引前往国际医疗中心报到。"
+      ],
+      "actionable_steps_en": [
+        "Call the HKU-SZH International Medical Center at +86-755-86913388 (Shenzhen) or +852-67053932 (Hong Kong) for IMC outpatient, executive checkup, or commercial insurance direct billing inquiries (general hospital hotline: +86-755-86913333; official WeChat account: '香港大学深圳医院互联网医院').",
+        "Check official booking, rescheduling, and cancellation policies on www.hku-szh.org/xgdxszyy/jyzn/yygh/.",
+        "Bring your original valid passport (or Mainland Travel Permit) and insurance card to No. 1 Haiyuan 1st Road, Futian District, Shenzhen."
+      ],
+      "pitfalls_or_warnings": [
+        "港大深圳医院同时提供普通公立门诊与国际医疗中心（IMC）两类行政通道，收费与语言支持存在差异，预约时请明确说明所需通道。",
+        "如因故无法按时赴约，请按官网指引提前取消（例如体检预约一般需在前一日16:00前取消），避免触发爽约限制。"
+      ],
+      "structured_facts": {
+        "hospital_name_zh": "香港大学深圳医院国际医疗中心",
+        "hospital_name_en": "International Medical Center, The University of Hong Kong-Shenzhen Hospital (HKU-SZH)",
+        "hospital_tier": "public_tertiary_3a",
+        "official_only": true,
+        "partner_links": false,
+        "main_address_zh": "广东省深圳市福田区海园一路1号",
+        "main_address_en": "No. 1 Haiyuan 1st Road, Futian District, Shenzhen, Guangdong",
+        "public_phones": {
+          "imc_shenzhen": "+86-755-86913388",
+          "imc_hongkong": "+852-67053932",
+          "hospital_general": "+86-755-86913333"
+        },
+        "official_booking_channels": [
+          "国际医疗中心深圳/香港专线电话",
+          "香港大学深圳医院官网预约指南（www.hku-szh.org）",
+          "香港大学深圳医院互联网医院官方微信公众号"
+        ],
+        "english_service_available": true,
+        "commercial_insurance_direct_billing_desk": true,
+        "verified_consultation_fee_cny": null,
+        "compliance_boundary": "non_clinical_public_navigation_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.hku-szh.org/xgdxszyy/jyzn/yygh/",
+          "publisher": "香港大学深圳医院官网",
+          "tier": "S1",
+          "excerpt": "官方预约挂号指南公示国际医疗中心（IMC）深圳电话 +86-755-86913388 与香港专线 +852-67053932。"
+        },
+        {
+          "url": "https://wjw.sz.gov.cn/xxgk/jgzn/zsjg/content/post_3119558.html",
+          "publisher": "深圳市卫生健康委员会官网",
+          "tier": "S1",
+          "excerpt": "官方公示香港大学深圳医院机构地址（深圳市福田区海园一路1号）与公立医院属性。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_consultation_fee_cny"
+      ]
+    },
+    {
+      "id": "care.hospital.hainan-boao-lecheng-official-window",
+      "domain": "care_and_wellness",
+      "subtopic": "public_international_medical_department",
+      "cities": [
+        "qionghai",
+        "boao",
+        "haikou",
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "海南博鳌乐城国际医疗旅游先行区官方管理局门户与公立入驻院区导航",
+      "title_en": "Hainan Boao Lecheng International Medical Tourism Pilot Zone — Official Administration Portal & Public Hospital Navigation",
+      "summary_zh": "海南博鳌乐城国际医疗旅游先行区（2013年经国务院批复设立）是中国唯一的国家级医疗特区。管理局官方网站为 www.hainanlecheng.com，园区内汇聚上海瑞金医院海南医院（博鳌研究型医院）、四川大学华西乐城医院等公立研究型医院集群。本条目仅提供官方行政与公开窗口导航，绝不宣传特许药械疗效或作临床推荐。",
+      "summary_en": "Approved by the State Council in 2013, the Hainan Boao Lecheng International Medical Tourism Pilot Zone is China's sole national-level medical pilot zone. Its Administration's official website is www.hainanlecheng.com, and the zone hosts public research hospital branches including Ruijin Hospital Hainan Hospital and West China Lecheng Hospital. Administrative navigation only; zero drug, device, or clinical efficacy claims.",
+      "applicability": {
+        "who": "希望通过官方公开渠道了解海南博鳌乐城园区政策、管理局信息及入驻公立医院预约入口的境内外访客",
+        "when": "全年常规政务与园区医院预约时段",
+        "conditions": [
+          "乐城管理局负责园区监管与政策公开，具体就医挂号须直接对接园区内具备资质的持证医疗机构",
+          "任何涉外或特许项目均须经过园区持证医院执业医师严格面诊与法定审批流程，不可由非医疗中介承诺"
+        ],
+        "limitations": [
+          "市面上存在大量以“博鳌乐城”名义运营的第三方商业中介网站，务必认准管理局官网 www.hainanlecheng.com 及国家/海南省政府官网公告",
+          "各入驻医院的独立外语专线及收费明细须直接向对应医院核实，本条目不代为汇总商业报价"
+        ]
+      },
+      "actionable_steps_zh": [
+        "访问海南博鳌乐城国际医疗旅游先行区管理局官网（www.hainanlecheng.com）查询园区官方公告、入驻持证医疗机构名录及政务公开信息。",
+        "通过国家卫生健康委官网及权威官方媒体报道核实园区法定监管框架，避免轻信非官方中介宣传。",
+        "如需预约园区内公立医疗机构（如瑞金医院海南医院、华西乐城医院等），请直接通过该医院自身官方公众号或官网公开挂号窗口实名预约，切勿向第三方个人或无资质中介支付“加急费”或“转诊费”。"
+      ],
+      "actionable_steps_en": [
+        "Visit the official Boao Lecheng Pilot Zone Administration website (www.hainanlecheng.com) to verify licensed member hospitals and official public notices.",
+        "Consult official National Health Commission (nhc.gov.cn) and state-media policy releases rather than third-party commercial broker sites.",
+        "To book an outpatient visit at a public hospital within the zone (e.g., Ruijin Hospital Hainan Hospital or West China Lecheng Hospital), use that hospital's own official booking channel directly and never pay referral fees to unauthorized brokers."
+      ],
+      "pitfalls_or_warnings": [
+        "严格区分管理局官网（www.hainanlecheng.com）与商业医旅中介网站；本指南严守商业中立，零返佣、零转诊费。",
+        "绝不以任何形式推荐具体境外特许药品、医疗器械或宣传治愈率与疗效；所有临床评估均只能由持证医院执业医师完成。"
+      ],
+      "structured_facts": {
+        "zone_name_zh": "海南博鳌乐城国际医疗旅游先行区",
+        "zone_name_en": "Hainan Boao Lecheng International Medical Tourism Pilot Zone",
+        "official_only": true,
+        "partner_links": false,
+        "established_year": 2013,
+        "official_admin_url": "https://www.hainanlecheng.com/",
+        "location_zh": "海南省琼海市博鳌镇乐城国际医疗旅游先行区",
+        "location_en": "Boao Lecheng International Medical Tourism Pilot Zone, Qionghai, Hainan",
+        "notable_public_hospital_branches_in_zone": [
+          "上海交通大学医学院附属瑞金医院海南医院（博鳌研究型医院）",
+          "四川大学华西乐城医院"
+        ],
+        "verified_unified_english_booking_hotline": null,
+        "compliance_boundary": "non_clinical_public_navigation_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.hainanlecheng.com/",
+          "publisher": "海南博鳌乐城国际医疗旅游先行区管理局官网",
+          "tier": "S1",
+          "excerpt": "海南博鳌乐城国际医疗旅游先行区管理局官方公开门户。"
+        },
+        {
+          "url": "https://www.nhc.gov.cn/bgt/gwywj2/201804/3b443d128a284304aabfc52adeb0bb84.shtml",
+          "publisher": "国家卫生健康委员会官网（国务院文件转发）",
+          "tier": "S1",
+          "excerpt": "国务院关于海南博鳌乐城国际医疗旅游先行区相关管理权限与监管框架的官方文件。"
+        },
+        {
+          "url": "https://www.news.cn/politics/20250316/bdc0dd658ef841739ff4cbe4ab6a5d88/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "报道海南博鳌乐城医疗特区政策背景及园区入驻医疗机构发展概况。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_unified_english_booking_hotline"
+      ]
+    },
+    {
+      "id": "care.hospital.beijing-114-english-public-portal",
+      "domain": "care_and_wellness",
+      "subtopic": "municipal_official_medical_portal",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "北京官方英文就医指南与“京通”114预约挂号英文试点导航",
+      "title_en": "Beijing Official Expat Medical Guide & 'Jingtong' 114 English Appointment Pilot Portal",
+      "summary_zh": "北京市人民政府英文网（english.beijing.gov.cn）与北京市卫健委（wjw.beijing.gov.cn）发布《外籍人士在京就医指南》，并在微信/支付宝“京通”（International Service Beijing）小程序试点上线 114 预约挂号英文版，支持使用护照或外国人永久居留证预约多家试点三甲医院。",
+      "summary_en": "The Beijing Municipal Government English portal (english.beijing.gov.cn) and Beijing Municipal Health Commission publish an official Medical Services Guide for Expats, including an English-interface Beijing 114 appointment pilot inside the 'Jingtong' (International Service Beijing) WeChat/Alipay mini-program supporting passport and Foreign Permanent Resident ID registration at pilot Grade-A Tertiary hospitals.",
+      "applicability": {
+        "who": "在京短期外籍访客及常住外籍人士",
+        "when": "全年在线查询及非紧急门诊预约",
+        "conditions": [
+          "需准备有效护照或外国人永久居留身份证，并保持线上填报姓名拼写与证件完全一致",
+          "114英文版覆盖范围为官方持续扩充的试点医院名录，非全部医院均已接入"
+        ],
+        "limitations": [
+          "部分未接入英文试点的医院或专科仍需直接通过院方国际医疗部专线或人工窗口建档"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开北京市人民政府英文网就医指南专栏（english.beijing.gov.cn/quickguideservices/medicalguide/index.html），查看支持外语服务和国际卡支付的官方医院清单。",
+        "在微信或支付宝搜索“京通”/“International Service Beijing”小程序，切换英文界面进入北京 114 预约挂号入口，使用护照或永居证完成实名注册并查询试点三甲医院号源。",
+        "如目标医院暂未在英文试点中显示所需科室，直接拨打该院国际医疗部公开电话或 010-114 核实人工预约方式。"
+      ],
+      "actionable_steps_en": [
+        "Visit the official Beijing Expat Medical Guide (english.beijing.gov.cn/quickguideservices/medicalguide/index.html) for the municipal list of hospitals offering international services.",
+        "Open the 'Jingtong' / 'International Service Beijing' mini-program in WeChat or Alipay, switch to English, and navigate to the Beijing 114 appointment pilot using your passport or Foreign Permanent Resident ID.",
+        "If a desired hospital or department is not yet available in the English pilot, call that hospital's official IMS line directly or dial 010-114 for booking guidance."
+      ],
+      "pitfalls_or_warnings": [
+        "护照英文姓名的顺序、空格与大小写务必与首次建档一致，否则取号机可能无法匹配预约记录。",
+        "114平台仅用于非紧急门诊预约，突发急症请立即拨打 120。"
+      ],
+      "structured_facts": {
+        "official_portal_url": "https://english.beijing.gov.cn/quickguideservices/medicalguide/index.html",
+        "health_commission_url": "https://wjw.beijing.gov.cn/",
+        "mini_program_names": [
+          "京通（微信/支付宝小程序）",
+          "International Service Beijing"
+        ],
+        "appointment_hotline": "010-114",
+        "accepted_foreign_ids": [
+          "有效护照（Foreign Passport）",
+          "外国人永久居留身份证（Foreign Permanent Resident ID Card）"
+        ],
+        "pilot_hospitals_mentioned": [
+          "北京协和医院",
+          "北京大学第三医院",
+          "北京友谊医院",
+          "北京清华长庚医院",
+          "北京天坛医院",
+          "首都医科大学宣武医院",
+          "北京积水潭医院"
+        ],
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "non_clinical_public_navigation_only"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/quickguideservices/medicalguide/index.html",
+          "publisher": "北京市人民政府英文网（International Web Portal of Beijing）",
+          "tier": "S1",
+          "excerpt": "官方发布外籍人士在京就医指南，涵盖120急救、京通英文114挂号、公立国际部与支付指引。"
+        },
+        {
+          "url": "https://wb.beijing.gov.cn/home/dwhz/zczx/lqjs/202507/t20250728_4160417.html",
+          "publisher": "北京市人民政府外事办公室官网",
+          "tier": "S1",
+          "excerpt": "公布京通114预约挂号英文版试点上线情况及协和、北医三院、友谊等试点医院外籍就医便利化措施。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "care.hospital.shanghai-public-intl-medical-pilot-and-standard",
+      "domain": "care_and_wellness",
+      "subtopic": "municipal_official_medical_portal",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "上海高水平公立医院国际医疗试点与地方标准《国际医疗服务规范》（DB31/T 1487-2024）导航",
+      "title_en": "Shanghai Public Hospital International Medical Pilot & Local Standard DB31/T 1487-2024 Public Navigation",
+      "summary_zh": "上海自2023年起启动高水平公立医院国际医疗旅游试点（首批13家市级公立三甲医院，包括华山、中山、瑞金、仁济、龙华等），并实施全国首部地方标准《国际医疗服务规范》（DB31/T 1487-2024），规范多语种导诊、预约及商保直付流程。官方英文医院名录可于 english.shanghai.gov.cn 公开检索。",
+      "summary_en": "Since 2023, Shanghai has designated top-tier municipal public hospitals (initial batch of 13 including Huashan, Zhongshan, Ruijin, Renji, and Longhua hospitals) as international medical tourism pilot institutions, supported by China's first municipal standard for International Medical Services (DB31/T 1487-2024) covering multilingual navigation, booking, and direct insurance billing. Official listings are published at english.shanghai.gov.cn.",
+      "applicability": {
+        "who": "在沪境外旅客、外籍常住人士及查询上海公立医院国际医疗部官方名单的公众",
+        "when": "全年适用（试点名单随市卫健委后续公告动态扩充）",
+        "conditions": [
+          "须直接通过上海市政府英文网或各试点医院官方网站核实最新电话、楼宇及商保合作情况"
+        ],
+        "limitations": [
+          "地方标准 DB31/T 1487-2024 为服务流程规范，不改变各医院独立的预约规则与收费标准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "访问上海市人民政府英文网医疗专区（english.shanghai.gov.cn/en-Healthcare/index.html），浏览官方认证的公立医院国际医疗部联系方式、地址与直付机构信息。",
+        "参考上海市政府官网关于公立医院国际医疗试点及《国际医疗服务规范》（DB31/T 1487-2024）的政策解读，优先选择官方公示名单内的公立三甲国际部。",
+        "如需非紧急多语种就医行政咨询，可拨打上海 12345 市民服务热线（提供24小时英语及其他多语种人工服务）获取政务与公共服务指引。"
+      ],
+      "actionable_steps_en": [
+        "Browse the official Shanghai Healthcare portal (english.shanghai.gov.cn/en-Healthcare/index.html) for verified addresses, hours, phone numbers, and insurance billing contacts of public hospital international departments.",
+        "Refer to municipal notices on Shanghai's public international medical pilot and standard DB31/T 1487-2024 to identify accredited public hospital international wings.",
+        "For non-emergency multilingual public service navigation in Shanghai, dial 12345 (24/7 English and multilingual hotline support)."
+      ],
+      "pitfalls_or_warnings": [
+        "上海同时存在公立三甲医院国际部与社会办外资/私立国际医院两类机构，本知识库严格聚焦公立三甲官方公开窗口，商业中立、不推销任何商业机构。"
+      ],
+      "structured_facts": {
+        "official_portal_url": "https://english.shanghai.gov.cn/en-Healthcare/index.html",
+        "local_standard_code": "DB31/T 1487-2024",
+        "local_standard_title_zh": "国际医疗服务规范",
+        "initial_public_pilot_batch_count": 13,
+        "representative_public_hospitals": [
+          "复旦大学附属华山医院",
+          "复旦大学附属中山医院",
+          "上海交通大学医学院附属瑞金医院",
+          "上海交通大学医学院附属仁济医院",
+          "上海中医药大学附属龙华医院"
+        ],
+        "multilingual_non_emergency_hotline": "021-12345",
+        "official_only": true,
+        "partner_links": false,
+        "compliance_boundary": "non_clinical_public_navigation_only"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/wzjd/20250108/ffa1a5ec99f142fe8c27f9c2ba2428c8.html",
+          "publisher": "上海市人民政府官网",
+          "tier": "S1",
+          "excerpt": "官方解读上海高水平公立医院国际医疗旅游试点推进及商业保险直付配套政策。"
+        },
+        {
+          "url": "https://www.shanghai.gov.cn/nw4411/20251207/21acd4f026654d96a09f1769342d1f9c.html",
+          "publisher": "上海市人民政府官网",
+          "tier": "S1",
+          "excerpt": "披露由华山医院国际医疗中心牵头编制的全国首部地方标准《国际医疗服务规范》（DB31/T 1487-2024）实施情况。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-Healthcare/index.html",
+          "publisher": "上海市人民政府英文网（International Services Shanghai）",
+          "tier": "S1",
+          "excerpt": "上海市官方英文医疗服务导航门户。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}
