@@ -1,0 +1,650 @@
+{
+  "version": "g2c-places.1",
+  "city": "zhangye",
+  "places": [
+    {
+      "id": "pl_zhangye_binggou_danxia",
+      "city": "zhangye",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "冰沟丹霞景区",
+      "name_en": "Binggou Danxia Scenic Area",
+      "aliases_zh": [
+        "张掖冰沟丹霞",
+        "肃南冰沟丹霞"
+      ],
+      "aliases_en": [
+        "Binggou Danxia Landform",
+        "Ice Valley Danxia"
+      ],
+      "address_zh": "甘肃省张掖市肃南裕固族自治县康乐乡（S213省道旁，东距张掖市区约45公里）",
+      "address_en": "Kangle Township, Sunan Yugur Autonomous County, Zhangye, Gansu (along S213, approx. 45 km west of downtown)",
+      "address_source": null,
+      "district_zh": "肃南裕固族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.zhangye.gov.cn/chzy/zyly/ajjq/202303/t20230318_1007475_ghb.html",
+      "sources": [
+        "https://www.zhangye.gov.cn/chzy/zyly/ajjq/202303/t20230318_1007475_ghb.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距七彩丹霞仅约20分钟车程，但两景区之间缺乏频密直达公交，建议包车或自驾顺路串联。",
+      "subcategory": "park",
+      "hours_zh": "旺季（5月1日-10月10日）06:00-20:00（19:00停售）；淡季（10月11日-次年4月30日）07:00-19:00（18:00停售）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区入口窗口凭护照购票或通过主流OTA预订；门票及必乘观光车组合票社区参考约40-60元，以当日公示为准",
+        "booking_url": null
+      },
+      "intro_short_zh": "与七彩丹霞互补的宫殿式丹霞奇峰，以赤红石柱、陡崖城堡与极低游客密度见长。",
+      "intro_short_en": "Sculptural palace-like red sandstone spires and cliffs complementing the striped hills.",
+      "intro_long_zh": "位于肃南裕固族自治县康乐乡、东距张掖市区约45公里（紧邻七彩丹霞西侧十余公里），海拔约1500至2550米，是张掖丹霞国家地质公园的重要组成部分与国家4A级景区。与“以色彩胜”的七彩丹霞不同，冰沟丹霞“以造型胜”，连绵赤红砂岩经亿万年风蚀水切形成高耸挺拔的宫殿式崖壁、窗棂石墙、石柱与尖峰（如卢浮魅影、小西天等景观）。",
+      "intro_long_en": "Located in Sunan County about 45 km west of downtown Zhangye—just a short drive from Colorful Danxia—Binggou Danxia represents the other half of Zhangye's geological spectacle. Whereas Colorful Danxia dazzles with pastel stripes, Binggou amazes with bold, wind-sculpted architecture: towering crimson rock pillars, fortress-like cliff walls, and jagged ridges at 1,500–2,550 m elevation.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午日出后至11:00或傍晚斜阳时分，光影勾勒赤岩城堡轮廓最立体",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhangye_colorful_danxia",
+      "city": "zhangye",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "张掖七彩丹霞旅游景区",
+      "name_en": "Zhangye Colorful Danxia Scenic Area",
+      "aliases_zh": [
+        "张掖丹霞国家地质公园",
+        "七彩丹霞景区",
+        "张掖世界地质公园"
+      ],
+      "aliases_en": [
+        "Zhangye National Geopark",
+        "Zhangye Danxia Rainbow Mountains",
+        "Zhangye UNESCO Global Geopark"
+      ],
+      "address_zh": "甘肃省张掖市临泽县倪家营镇南台村（张掖七彩丹霞旅游景区）",
+      "address_en": "Nantai Village, Nijiaying Town, Linze County, Zhangye, Gansu",
+      "address_source": null,
+      "district_zh": "临泽县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://zydanxia.com/",
+      "sources": [
+        "https://zydanxia.com/",
+        "https://www.zhangye.gov.cn/fgw/dzdt/tzgg/202507/t20250711_1426087.html",
+        "https://www.zhangye.gov.cn/wgxj/dzdt/tzgg/202404/t20240411_1216331.html",
+        "https://www.zhangye.gov.cn/chzy/zyly/ajjq/202303/t20230318_1007476_ghb.html",
+        "https://www.unesco.org/en/iggp/zhangye-unesco-global-geopark"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "据张掖市发改委2025年7月公告（2026年1月5日起生效），大门票由54元调整为70元/人，观光车及深度游项目另行收费；旧攻略常见54元/74元表述已过时。官方咨询电话：0936-5623666。",
+      "subcategory": "park",
+      "hours_zh": "随季节日出日落时间动态调整（如春秋季约06:00-18:00，冬季约08:30-17:00，深度游提前1小时停入；具体以官网或官方公众号当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 70,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官网 zydanxia.com、官方微信公众号“张掖七彩丹霞旅游景区”或携程/Trip.com实名购票",
+        "booking_url": "https://zydanxia.com/"
+      },
+      "intro_short_zh": "联合国教科文组织世界地质公园与国家5A景区，以层理交错的七彩丘陵与丹霞奇观冠绝全",
+      "intro_short_en": "UNESCO Global Geopark and 5A scenic area famed for vividly striped Cretaceous rainbow.",
+      "intro_long_zh": "位于张掖市临泽与肃南交界、东距张掖市区约40公里，是国内罕见的丹霞地貌与彩色丘陵高度复合区，占地约50平方公里，被列为国家5A级景区及联合国教科文组织世界地质公园。园内禁止徒步踩踏山体，所有游客须统一换乘景区观光车依次停靠多座木栈道观景台，俯瞰红、橙、黄、白、灰绿交织的矿物质岩层。",
+      "intro_long_en": "About 40 km west of downtown Zhangye in Linze County, this 50 sq km UNESCO Global Geopark showcases surreal layered red, ochre, yellow, and grey-green mineral ridges. Walking directly on the fragile hills is strictly forbidden; instead, mandatory park shuttle buses loop between elevated wooden boardwalk viewpoints.",
+      "visit_minutes": 210,
+      "best_time_zh": "下午15:30后入园至日落时段光线最柔和饱和，雨后初晴色彩更艳丽；春秋季风大需备防风外套",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhangye_ganzhou_alley_market",
+      "city": "zhangye",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "甘州巷子与甘州市场",
+      "name_en": "Ganzhou Alley & Ganzhou Market",
+      "aliases_zh": [
+        "甘州夜市",
+        "甘州名吃夜市",
+        "甘州市场夜市"
+      ],
+      "aliases_en": [
+        "Ganzhou Night Market",
+        "Ganzhou Xiangzi Food Street"
+      ],
+      "address_zh": "甘肃省张掖市甘州区甘州巷子及甘州市场片区",
+      "address_en": "Ganzhou Alley & Ganzhou Market area, Ganzhou District, Zhangye, Gansu",
+      "address_source": null,
+      "district_zh": "甘州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.zhangye.gov.cn/wgxj/dzdt/tzgg/201903/t20190320_192312.html",
+      "sources": [
+        "https://www.zhangye.gov.cn/wgxj/dzdt/tzgg/201903/t20190320_192312.html",
+        "https://gansu.gansudaily.com.cn/system/2024/09/18/031065212.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "西北小吃偏重孜然、油香与羊膻风味，不吃羊肉或辛辣的外籍旅客可先说明，或选择搓鱼面、素酿皮、杏皮茶与烤馕。",
+      "subcategory": "food_street_night_market",
+      "hours_zh": "街区全天开放，夜市小吃摊位主要活跃于17:30-23:30（综合市场日间亦营业）",
+      "hours_source": null,
+      "intro_short_zh": "张掖最具烟火气的市井夜市与风味街区，一站尝遍炒拨拉、搓鱼面、卷子鸡",
+      "intro_short_en": "Zhangye's liveliest local market and evening food lanes for sizzling lamb offal.",
+      "intro_long_zh": "甘州市场与紧邻的市级旅游特色街区“甘州巷子”共同构成张掖城区人气最旺的本地美食集散地。白天的甘州市场摆满河西走廊干果、杏干、蔬菜与日用百货，满是西北市民生活气息；华灯初上后，甘州巷子及夜市片区化作香气四溢的觅食天堂，可一站式品尝滚烫铁板现炒的张掖名吃“炒拨拉”（羊杂配洋葱孜然辣椒）、手工搓成的“搓鱼面”、高汤卤味的“牛肉小饭”、酿皮、卷子粉、灰豆汤与清甜解腻的杏皮茶。",
+      "intro_long_en": "Adjacent Ganzhou Market and Ganzhou Alley (an officially designated Zhangye tourism street) form downtown's most atmospheric hub for Hexi Corridor street food. By day, market stalls overflow with local dried apricots, walnuts, produce, and daily wares.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhangye_giant_buddha_temple",
+      "city": "zhangye",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "张掖大佛寺",
+      "name_en": "Zhangye Giant Buddha Temple",
+      "aliases_zh": [
+        "大佛寺",
+        "卧佛寺",
+        "迦叶如来寺"
+      ],
+      "aliases_en": [
+        "Dafo Temple",
+        "Reclining Buddha Temple"
+      ],
+      "address_zh": "甘肃省张掖市甘州区民主西街(大佛寺巷)",
+      "address_en": "No. 28 Minzhu West Street (Dafosi Lane), Ganzhou District, Zhangye, Gansu",
+      "address_source": null,
+      "district_zh": "甘州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.zhangye.gov.cn/chzy/zyly/ajjq/202303/t20230318_1007459_ghb.html",
+      "sources": [
+        "https://www.zhangye.gov.cn/chzy/zyly/ajjq/202303/t20230318_1007459_ghb.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "大佛殿内木胎彩塑及壁画对光线敏感，请严格遵守殿内禁止拍照与闪光灯提示；毗邻甘州区博物馆展陈区，预留1.5小时较为充裕。",
+      "subcategory": "history",
+      "hours_zh": "夏秋季（5月1日-10月31日）08:00-18:30；冬春季（11月1日-次年4月30日）08:30-18:00（17:30停售）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 40,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区入口售票窗口凭护照购票或通过主流OTA平台预订（参考成人票40元/人）",
+        "booking_url": null
+      },
+      "intro_short_zh": "国内现存规模最完整的西夏皇家寺院，殿内供奉长34.5米的亚洲最大室内木胎泥塑卧佛",
+      "intro_short_en": "Best-preserved Western Xia royal monastery, housing Asia's largest indoor clay reclining.",
+      "intro_long_zh": "位于张掖甘州老城西南隅、占地3万余平方米，是全国现存规模最大且保存最完整的西夏皇家佛教寺院，现为全国重点文物保护单位及国家4A级景区。核心大佛殿为西夏原构重檐歇山顶巨殿，内供奉身长34.5米的木胎泥塑释迦牟尼涅槃卧佛，神态安详庄严；寺内另存明代初刻初印本《大明三藏圣教北藏》等万余件珍贵文物，并串联明代弥陀千佛土塔、藏经阁及清代山西会馆。",
+      "intro_long_en": "Right in central Ganzhou District, this sprawling 900-year-old Western Xia Dynasty royal monastery is Zhangye's most important urban heritage monument. Inside its soaring timber Great Buddha Hall lies a gold-gilded, 34.5-meter clay-on-wood reclining Buddha depicting Shakyamuni entering Nirvana—the largest indoor reclining Buddha in Asia.",
+      "visit_minutes": 90,
+      "best_time_zh": "上午08:30-10:00旅游团抵达前入寺，古刹清幽且殿内观瞻从容",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhangye_hampton_west_station",
+      "city": "zhangye",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "张掖高铁西站希尔顿欢朋酒店",
+      "name_en": "Hampton by Hilton Zhangye West Railway Station",
+      "aliases_zh": [
+        "张掖希尔顿欢朋酒店",
+        "希尔顿欢朋张掖西站店"
+      ],
+      "aliases_en": [
+        "Hampton Zhangye West Railway Station",
+        "Hampton by Hilton Zhangye"
+      ],
+      "address_zh": "甘肃省张掖市甘州区丹霞东路66号",
+      "address_en": "No. 66 Danxia East Road, Ganzhou District, Zhangye, Gansu",
+      "address_source": "official",
+      "district_zh": "甘州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/yzyhnhx-hampton-zhangye-west-railway-station/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/yzyhnhx-hampton-zhangye-west-railway-station/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/yzyhnhx-hampton-zhangye-west-railway-station/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "不收录浮动实时房价；7-8月西北旅游旺季房态紧张，建议至少提前2-4周通过 Hilton 官网预订。若偏好步行逛大佛寺与老城夜市，可打车约15分钟往返老城。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "紧邻张掖高铁西站的希尔顿欢朋国际品牌酒店，英文官网直订无忧",
+      "intro_short_en": "Dependable international Hampton by Hilton right next to Zhangye West HSR Station.",
+      "intro_long_zh": "位于甘州区丹霞东路66号、毗邻张掖高铁西站及周边现代商圈，是张掖少数拥有成熟国际酒店集团体系保障的精选品牌酒店之一。对于乘高铁抵离河西走廊的外籍自由行旅客，下车数分钟即可安顿行李，既省去拉箱进老城的折腾，次日包车或打车西出前往七彩丹霞、冰沟丹霞亦无需穿越城区早高峰。通过希尔顿全球英文官网即可直订并累积会员积分，房间现代明亮、标配热食早餐与洗衣健身设施，护照办理入住与国际信用卡结算顺畅可靠。",
+      "intro_long_en": "Positioned at 66 Danxia East Road right beside Zhangye West Railway Station, Hampton by Hilton Zhangye West Railway Station is one of the city's most stress-free bases for international visitors. You can step off the bullet train and check in within minutes, then head straight west toward Colorful Danxia without fighting downtown traffic.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhangye_mati_temple",
+      "city": "zhangye",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "马蹄寺石窟群旅游景区",
+      "name_en": "Mati Temple Grottoes Scenic Area",
+      "aliases_zh": [
+        "马蹄寺风景旅游区",
+        "马蹄寺",
+        "三十三天石窟"
+      ],
+      "aliases_en": [
+        "Horse Hoof Temple",
+        "Mati Si Grottoes",
+        "Thirty-Three Heavens Grottoes"
+      ],
+      "address_zh": "甘肃省张掖市肃南裕固族自治县大都麻乡（北距张掖市区约65公里）",
+      "address_en": "Daduma Township, Sunan Yugur Autonomous County, Zhangye, Gansu (approx. 65 km south of downtown)",
+      "address_source": null,
+      "district_zh": "肃南裕固族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.zhangye.gov.cn/chzy/zyly/ajjq/202303/t20230318_1007464.html",
+      "sources": [
+        "https://www.zhangye.gov.cn/chzy/zyly/ajjq/202303/t20230318_1007464.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "属活跃宗教场所，入窟请衣着得体并遵守禁拍规定；高海拔山区昼夜温差大。部分特窟（如金塔寺）需另行预约或视保护政策决定是否开放。",
+      "subcategory": "history",
+      "hours_zh": "旺季（4月1日-10月31日）08:00-18:00（17:00停入）；淡季（11月1日-次年3月31日）08:30-18:00（16:00停售，16:30停入）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "现场售票窗口凭护照购票或通过主流OTA预订；首道门票、观光车及“三十三天石窟”等分项组合票价随季节变动（社区参考基础通票约52-74元起，部分特窟另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "始凿于十六国北凉的祁连山绝壁石窟群，以七层悬空“三十三天”石窟与裕固族草原雪山风",
+      "intro_short_en": "1,600-year-old cliffside Buddhist grottoes beneath the Qilian Mountains.",
+      "intro_long_zh": "位于张掖市区以南约65公里的肃南裕固族自治县，集河西走廊早期石窟艺术、祁连雪山森林草甸与裕固族民族风情于一体，现为全国重点文物保护单位与国家4A级景区。石窟群开凿于十六国北凉时期，距今逾1600年，由胜果寺、普光寺、千佛洞、金塔寺及上中下观音洞七处组成，共有70余处窟龛。最具震撼力的是镶嵌于红砂岩绝壁上的七层二十一窟“三十三天”石窟，内部石阶开凿于岩体之中，极其狭窄陡峭，常需手脚并用单向攀爬。",
+      "intro_long_en": "Set 65 km south of Zhangye in Sunan Yugur Autonomous County against alpine pine slopes and Qilian snowpeaks, Mati Temple (Horse Hoof Temple) is a 1,600-year-old Buddhist grotto complex begun during the Northern Liang era. Spanning seven cave groups with over 70 niches, its showstopper is the Thirty-Three Heavens Grottoes—a seven-story labyrinth carved vertically inside a sheer red sandstone cliff, climbed via tight.",
+      "visit_minutes": 180,
+      "best_time_zh": "上午09:00-12:00顺光拍摄绝壁石窟与祁连雪山背景，夏季气候凉爽宜人",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhangye_museum",
+      "city": "zhangye",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "张掖市博物馆",
+      "name_en": "Zhangye Museum",
+      "aliases_zh": [
+        "张掖博物馆"
+      ],
+      "aliases_en": [
+        "Zhangye City Museum",
+        "Zhangye Municipal Museum"
+      ],
+      "address_zh": "甘肃省张掖市甘州区县府街63号（毗邻大佛寺文化广场）",
+      "address_en": "No. 63 Xianfu Street (adjacent to Dafo Temple Cultural Square), Ganzhou District, Zhangye, Gansu",
+      "address_source": "official",
+      "district_zh": "甘州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.zhangye.gov.cn/zyszfxxgk/fdzdgknr_5657/ggqsydwxxgk/ggwh/202212/t20221228_961669_ghb.html",
+      "sources": [
+        "https://www.zhangye.gov.cn/zyszfxxgk/fdzdgknr_5657/ggqsydwxxgk/ggwh/202212/t20221228_961669_ghb.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "具体夏冬闭馆时间（17:30或18:00）随季节微调，建议16:30前入馆；周一常规闭馆。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日08:30-17:30或18:00（闭馆前30分钟停止入场）；周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费参观，可通过官方微信公众号实名预约，外籍旅客可携护照原件至入口登记核验入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "馆藏1.1万余件丝路文物的国家二级馆，六大通史展厅系统梳理河西走廊与“金张掖”千",
+      "intro_short_en": "Free Grade-II museum beside Dafo Temple housing 11,000+ artifacts tracing Zhangye's Silk.",
+      "intro_long_zh": "坐落于甘州区县府街63号、毗邻大佛寺文化广场，是甘肃省最早成立的综合性博物馆之一及国家二级博物馆。馆藏历史文物1.1万余件，通过“弱水溯源”（史前至先秦）、“张国臂掖”（两汉）、“北凉风云”（魏晋十六国）、“万国咸宾”（隋唐）、“交融”（五代至元）及“府城遗韵”（明清）六大基本通史陈列馆，清晰讲述古代张掖作为丝绸之路军事要塞、多民族交融枢纽与河西经济中心的辉煌历史。",
+      "intro_long_en": "Right beside Dafo Temple Cultural Square at 63 Xianfu Street, Zhangye Museum is one of Gansu's earliest comprehensive museums, holding over 11,000 historical artifacts. Six chronological permanent galleries—from prehistoric Heihe settlements and Han frontier garrisons (“Extending the Arm of the Empire”) to Northern Liang Buddhist dynasties, cosmopolitan Tang Silk Road trade.",
+      "visit_minutes": 90,
+      "best_time_zh": "周二至周日上午或夏日午后避暑时段入馆，与相邻大佛寺连游最顺路",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhangye_pingshanhu_canyon",
+      "city": "zhangye",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "平山湖大峡谷旅游景区",
+      "name_en": "Pingshanhu Grand Canyon",
+      "aliases_zh": [
+        "张掖平山湖大峡谷",
+        "平山湖地质公园"
+      ],
+      "aliases_en": [
+        "Pingshan Lake Grand Canyon",
+        "Zhangye Pingshanhu Grand Canyon"
+      ],
+      "address_zh": "甘肃省张掖市甘州区平山湖乡（距张掖市区东北约56公里）",
+      "address_en": "Pingshanhu Township, Ganzhou District, Zhangye, Gansu (approx. 56 km northeast of downtown)",
+      "address_source": null,
+      "district_zh": "甘州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.zhangye.gov.cn/chzy/zyly/ajjq/202303/t20230318_1007461_ghb.html",
+      "sources": [
+        "https://www.zhangye.gov.cn/chzy/zyly/ajjq/202303/t20230318_1007461_ghb.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "下谷徒步含狭窄陡梯，膝盖不适或恐高旅客可选择只游观景台或购买深度游越野车环线。荒漠气候干燥风沙大，做好防晒补水。",
+      "subcategory": "park",
+      "hours_zh": "旺季约07:30-19:50（18:00停入）；淡季08:00开园、基础游17:30停售（16:30后仅可参观观景台，深度游停票更早）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官方微信公众号、携程/去哪儿等平台或现场窗口凭护照购票；基础门票+观光车社区参考约80元起，含越野车与骆驼骑行的深度游套票参考约278元（以当日公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "距张掖市区56公里的荒漠红岩大峡谷，可下探谷底一线天与垂直云梯",
+      "intro_short_en": "Rugged red-sandstone desert canyon 56 km northeast of Zhangye.",
+      "intro_long_zh": "位于张掖市区东北约56公里的甘州区平山湖乡荒漠戈壁深处，是国家4A级旅游景区及国家级地质公园，自2014年对外开放以来迅速成为青甘大环线最具探险感的地质新地标。与仅能沿栈道远眺的七彩丹霞不同，平山湖大峡谷既可在高处多座观景台纵览红色砂砾岩沟壑奇峰，更允许体力充沛的旅客下探谷底徒步穿越狭窄的“一线天”并攀登近乎垂直的铁梯返回谷顶；若不愿原路攀爬，也可升级越野车及骆驼车深度游穿越峡谷腹地。",
+      "intro_long_en": "Carved into stark Gobi desert terrain 56 km northeast of Zhangye, Pingshanhu Grand Canyon is a National Geopark and 4A scenic area often likened to a compact version of Arizona's Grand Canyon. Unlike Rainbow Mountains—where visitors stay strictly on rim boardwalks—Pingshanhu lets hikers descend deep into red-rock slot canyons, squeeze through narrow gorges.",
+      "visit_minutes": 210,
+      "best_time_zh": "上午或下午15:00后光线斜射，峡谷明暗层次最具立体感；夏季正午暴晒建议避开",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhangye_shandan_horse_farm",
+      "city": "zhangye",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "山丹军马场",
+      "name_en": "Shandan Army Horse Farm",
+      "aliases_zh": [
+        "山丹皇家马场",
+        "山丹马场一场",
+        "大马营草原"
+      ],
+      "aliases_en": [
+        "Shandan Royal Horse Farm",
+        "Shandan Military Horse Ranch"
+      ],
+      "address_zh": "甘肃省张掖市山丹县大马营镇（祁连山冷龙岭北麓大马营草滩）",
+      "address_en": "Damaying Town, Shandan County, Zhangye, Gansu (northern foot of Lenglongling, Qilian Mountains)",
+      "address_source": null,
+      "district_zh": "山丹县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.zhangye.gov.cn/fgw/ztzl/stcpsjjz/202310/t20231026_1131504_ghb.html",
+      "sources": [
+        "https://www.zhangye.gov.cn/fgw/ztzl/stcpsjjz/202310/t20231026_1131504_ghb.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "海拔较高且远离市区，草原风大温差显著；若参加骑马活动请务必通过景区规范马队并谈妥时长与费用。",
+      "subcategory": "history",
+      "hours_zh": "社区参考约09:30-17:00（冬季严寒或极端天气部分区域调整，以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区入口窗口凭护照购票或包车/跟团入园；社区参考基础大门票约65元/人，骑马及区间车项目另计，具体以现场公示为准",
+        "booking_url": null
+      },
+      "intro_short_zh": "拥有逾2100年历史的古老皇家马场，祁连雪山下万马奔腾与大马营草原花海极为壮阔。",
+      "intro_short_en": "Historic 2,100-year-old imperial horse ranch on the vast alpine pastures beneath.",
+      "intro_long_zh": "坐落于张掖山丹县南侧祁连山冷龙岭北麓的大马营草滩，自西汉霍去病拓疆建场以来绵延逾2100年，被公认为世界历史最悠久、规模宏大的皇家军马繁育基地。盛夏7至8月间，辽阔的高原草甸绿毯铺展至雪山脚下，万亩油菜花海与成群奔腾的骏马（尤其在鸾鸟湖畔饮马场景）构成河西走廊最宏大的牧歌画卷。",
+      "intro_long_en": "Sprawling across high-altitude Damaying grasslands at the northern foot of the Qilian Mountains in Shandan County, Shandan Army Horse Farm boasts over 2,100 years of cavalry breeding history dating back to the Western Han Dynasty. Peak magic arrives in July and August, when emerald alpine meadows and golden rapeseed fields roll beneath snowpeaks and herds of horses thunder down to drink at Luan'niao Lake.",
+      "visit_minutes": 210,
+      "best_time_zh": "7月中旬至8月下旬草色最绿、油菜花盛开且气温凉爽，清晨与傍晚常可见牧马群饮水",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhangye_west_station",
+      "city": "zhangye",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "张掖西站",
+      "name_en": "Zhangye West Railway Station",
+      "aliases_zh": [
+        "张掖高铁西站",
+        "张掖高铁站"
+      ],
+      "aliases_en": [
+        "Zhangye West HSR Station",
+        "Zhangye Xi Station"
+      ],
+      "address_zh": "甘肃省张掖市甘州区丹霞路（西三环路与民乐路之间）",
+      "address_en": "Danxia Road (between West 3rd Ring Road & Minle Road), Ganzhou District, Zhangye, Gansu",
+      "address_source": null,
+      "district_zh": "甘州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.news.cn/20241216/2b933692b18145f58c22747f6d3cc6fc/c.html",
+      "sources": [
+        "https://www.news.cn/20241216/2b933692b18145f58c22747f6d3cc6fc/c.html",
+        "https://www.zhangye.gov.cn/hdjl/ldxx/content_wap.html?metadataId=83279"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "请勿与城东北的老普速火车站“张掖站”混淆，高铁动车组一律停靠“张掖西站”。2026年车站开展站台及地道无障碍扶梯/直梯加装改造，大件行李旅客建议预留充裕进出站时间。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zhangye_wetland_park",
+      "city": "zhangye",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "张掖国家湿地公园",
+      "name_en": "Zhangye National Wetland Park",
+      "aliases_zh": [
+        "张掖黑河湿地",
+        "芦水湾湿地"
+      ],
+      "aliases_en": [
+        "Zhangye Heihe Wetland",
+        "Zhangye National Wetland"
+      ],
+      "address_zh": "甘肃省张掖市甘州区城北、黑河东侧（312国道北段附近）",
+      "address_en": "East bank of the Heihe River, northern Ganzhou District, Zhangye, Gansu",
+      "address_source": null,
+      "district_zh": "甘州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.forestry.gov.cn/c/www/sdfc/28101.jhtml",
+      "sources": [
+        "https://www.forestry.gov.cn/c/www/sdfc/28101.jhtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "园区面积辽阔，徒步需防晒并携带驱蚊液；冬季水面结冰风大，以清冷芦苇风光为主。",
+      "subcategory": "park",
+      "hours_zh": "全天开放（建议白天气候舒适时段游览；园内游船等付费体验依季节及日间时段运营）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "园区免费免预约开放（园内观光车、游船等娱乐项目另行自愿购票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "河西走廊荒漠边缘罕见的万亩内陆水乡湿地，中亚候鸟迁徙重要驿站，免费慢行骑行俱佳。",
+      "intro_short_en": "Expansive desert-edge oasis wetland along the Heihe River.",
+      "intro_long_zh": "坐落于张掖城北黑河东侧、黑河与山丹河交汇地带，规划面积逾2万亩，隶属被列入《国际重要湿地名录》的甘肃张掖黑河湿地生态体系。在戈壁荒漠环绕的河西走廊中，这里以连绵芦苇荡、木栈道、湖泊溪流与远眺祁连雪山的反差景致诠释“塞上江南”之美，亦是黑鹳、天鹅等珍稀候鸟的重要迁徙停歇地。园区免费向公众开放，距市中心打车约10-15分钟，适合在密集打卡丹霞与峡谷之后安排半日松弛散步、骑行或清晨观鸟。",
+      "intro_long_en": "Just north of urban Zhangye along the Heihe River, this vast oasis wetland—part of the internationally recognized Zhangye Heihe Ramsar wetland network—creates a startling green contrast against the surrounding Hexi Corridor desert. Wooden boardwalks weave through reed marshes, ponds, and poplar groves that shelter black storks, swans, and migrating waterfowl, with the Qilian Mountains rising on clear days.",
+      "visit_minutes": 120,
+      "best_time_zh": "6-9月荷花芦苇最盛，春秋季清晨与黄昏适合观鸟与拍雪山倒影",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

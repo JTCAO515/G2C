@@ -1,0 +1,163 @@
+{
+  "version": "g2c-places.1",
+  "city": "hohhot",
+  "places": [
+    {
+      "id": "pl_hhht_hie_east_station",
+      "city": "hohhot",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "呼和浩特东站智选假日酒店",
+      "name_en": "Holiday Inn Express Hohhot East Station",
+      "aliases_zh": [
+        "呼和浩特高铁东站智选假日"
+      ],
+      "aliases_en": [
+        "IHG Holiday Inn Express Hohhot East"
+      ],
+      "address_zh": "内蒙古自治区呼和浩特市赛罕区如意开发区（近呼和浩特东站）",
+      "address_en": "Ruyi Development Zone (near Hohhot East Railway Station), Saihan District, Hohhot, Inner Mongolia",
+      "address_source": null,
+      "district_zh": "赛罕区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/holidayinnexpress/hotels/us/en/hohhot/hethh/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/hohhot/hethh/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/holidayinnexpress/hotels/us/en/hohhot/hethh/hoteldetail"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "如以早晚乘京呼高铁为主，选择东站周边可省去穿越城区的交通时间。",
+      "subcategory": "select_service_hotel",
+      "intro_short_zh": "紧邻呼和浩特东站与内蒙古博物院新馆的IHG智选假日酒店，高铁中转高效省心。",
+      "intro_short_en": "A modern IHG select-service hotel in Ruyi Zone ideal for Hohhot East high-speed rail.",
+      "intro_long_zh": "呼和浩特东站智选假日酒店位于赛罕区如意开发区，邻近呼和浩特东站高铁枢纽及2025年新开放的内蒙古博物院新馆。依托IHG英文官方预订体系，提供干净舒适的现代客房与标准涉外入住服务。",
+      "intro_long_en": "Situated in Saihan District's Ruyi Development Zone close to Hohhot East Railway Station and the new Inner Mongolia Museum, Holiday Inn Express offers streamlined IHG comfort and reliable foreign-passport check-in for bullet-train travelers.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hhht_shangrila",
+      "city": "hohhot",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "呼和浩特香格里拉大酒店",
+      "name_en": "Shangri-La Huhhot (Shangri-La Hohhot)",
+      "aliases_zh": [
+        "呼和浩特香格里拉",
+        "青城香格里拉"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Hohhot"
+      ],
+      "address_zh": "内蒙古自治区呼和浩特市回民区锡林郭勒南路5号",
+      "address_en": "No. 5 Xi Lin Guo Le South Road, Hohhot, Inner Mongolia, 010020, China",
+      "address_source": "official",
+      "district_zh": "回民区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/huhhot/shangrila/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/huhhot/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/huhhot/shangrila/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "注意官网旧文本可能仍提及原白塔机场距离，2026年11月26日起商业航班已全部转场至城西南的盛乐国际机场，出行请预留更充足车程。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "毗邻青城公园与市中心商圈的国际五星奢华酒店，融合草原设计美学与香格里拉标杆服务。",
+      "intro_short_en": "Hohhot's premier central 5-star hotel overlooking Qingcheng Park with Mongolian-inspired.",
+      "intro_long_zh": "呼和浩特香格里拉大酒店位于市中心锡林郭勒南路5号，紧邻青城公园与地铁线路，前往大召寺、塞上老街、宽巷子及呼和浩特站均十分便捷。酒店配备香宫中餐厅（提供粤菜与蒙餐）、24小时健身房、室内泳池及豪华阁行政礼遇。",
+      "intro_long_en": "Centrally located overlooking Qingcheng Park a short walk from the metro, Shangri-La Huhhot blends contemporary luxury with Inner Mongolian accents, offering Shang Palace dining, an indoor pool, 24-hour fitness center, and polished multilingual hospitality.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hhht_sheraton",
+      "city": "hohhot",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "呼和浩特喜来登酒店",
+      "name_en": "Sheraton Hohhot Hotel",
+      "aliases_zh": [
+        "喜来登呼和浩特"
+      ],
+      "aliases_en": [
+        "Sheraton Hohhot"
+      ],
+      "address_zh": "内蒙古自治区呼和浩特市新城区迎宾北路5号",
+      "address_en": "No. 5 Yingbin North Road, Xincheng District, Hohhot, Inner Mongolia, 010010, China",
+      "address_source": "official",
+      "district_zh": "新城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/hetsi-sheraton-hohhot-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/hetsi-sheraton-hohhot-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/hetsi-sheraton-hohhot-hotel/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "具体可刷外卡卡种及押金细则以万豪官网实时预订页为准。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "新城区核心迎宾北路的万豪旗下喜来登酒店，靠近呼和浩特站与核心商圈。",
+      "intro_short_en": "A central Marriott Bonvoy full-service hotel on Yingbin North Road close to Hohhot.",
+      "intro_long_zh": "呼和浩特喜来登酒店坐落于新城区迎宾北路5号，紧邻传统市中心商业与铁路枢纽带，往返呼和浩特站、大召寺及敕勒川草原均很方便。支持万豪官方英文预订与规范涉外入住接待。",
+      "intro_long_en": "Located at No. 5 Yingbin North Road in Xincheng District, Sheraton Hohhot Hotel gives international travelers Marriott Bonvoy consistency, official English booking, and convenient access to Hohhot Railway Station and central sights.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

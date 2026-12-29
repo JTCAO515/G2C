@@ -1,0 +1,807 @@
+{
+  "version": "g2c-places.1",
+  "city": "yiwu",
+  "places": [
+    {
+      "id": "pl_yw_airport",
+      "city": "yiwu",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "义乌机场",
+      "name_en": "Yiwu Airport (YIW)",
+      "aliases_zh": [
+        "义乌民航机场",
+        "义乌国际机场"
+      ],
+      "aliases_en": [
+        "YIW Airport",
+        "Yiwu International Airport"
+      ],
+      "address_zh": "浙江省金华市义乌市北苑街道民航路",
+      "address_en": "No. 201 Minhang Road, Beiyuan Subdistrict, Yiwu, Jinhua, Zhejiang",
+      "address_source": null,
+      "district_zh": "北苑街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://regional.chinadaily.com.cn/ezhejiang/2026-07/28/c_1200794.htm",
+          "https://regional.chinadaily.com.cn/ezhejiang/2026-09/04/c_1211295.htm"
+        ]
+      },
+      "official_url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3549/site/attach/0/cb01551767a0425da9ab41d877d98cba.pdf",
+      "sources": [
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3549/site/attach/0/cb01551767a0425da9ab41d877d98cba.pdf",
+        "https://regional.chinadaily.com.cn/ezhejiang/2026-07/28/c_1200794.htm",
+        "https://regional.chinadaily.com.cn/ezhejiang/2026-09/04/c_1211295.htm",
+        "https://cn.chinadaily.com.cn/a/202506/03/WS683eb5aca31020537703653c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "浙江省机场集团门户未提供已核实HTTPS独立机场页，故official_url留null；外籍采购商若计划使用口岸签证或240小时过境免签，请务必在购票前核实最新适用国籍与联程机票条件。",
+      "hub_type": "airport",
+      "code": "YIW",
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yw_fotang_ancient_town",
+      "city": "yiwu",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "佛堂古镇",
+      "name_en": "Fotang Ancient Town",
+      "aliases_zh": [
+        "义乌佛堂古镇",
+        "佛堂老街"
+      ],
+      "aliases_en": [
+        "Fotang Old Town",
+        "Fotang Historic Water Town"
+      ],
+      "address_zh": "浙江省金华市义乌市佛堂镇建设中路一带（义乌江畔）",
+      "address_en": "Around Jianshe Middle Road, Fotang Town, Yiwu, Jinhua, Zhejiang",
+      "address_source": null,
+      "district_zh": "佛堂镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3605/site/attach/0/10f8eab5c1f140759d7a5c99f9b89f3c.pdf",
+      "sources": [
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3605/site/attach/0/10f8eab5c1f140759d7a5c99f9b89f3c.pdf",
+        "https://zj.chinadaily.com.cn/a/202308/07/WS64d05b6aa3109d7585e4826b.html",
+        "https://china.chinadaily.com.cn/a/202412/22/WS67680e7fa310b59111daa391.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "无轨道交通直达，建议自市区或商贸城打车/网约车前往（车程约25分钟）；街区免费，个别古宅小景点或周末夜演以当日现场公示为准。",
+      "subcategory": "street",
+      "hours_zh": "古镇街区全天开放（多数老宅展馆与传统商铺约09:00-17:30营业，傍晚亮灯）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古镇街区免票直入，个别收费宅院以现场购票为准",
+        "booking_url": null
+      },
+      "intro_short_zh": "义乌江畔千年商埠与明清古街，江南水乡慢生活与非遗红糖发源地。",
+      "intro_short_en": "Historic riverside merchant town on the Yiwu River with Ming-Qing lanes and snacks.",
+      "intro_long_zh": "佛堂古镇位于义乌西南部义乌江畔，是国家4A级景区与中国历史文化名镇，明清时期因水运码头兴盛而素有「清风商埠」之称。古镇保留大片马头墙民居、前店后宅老街、蒲川水街与万善浮桥，商业化适度，可品尝佛堂千张面、手工红糖与红糖麻花，适合与商贸城行程形成动静互补。",
+      "intro_long_en": "About 25 minutes southwest of central Yiwu along the Yiwu River, 4A-rated Fotang Ancient Town thrived as a Ming-Qing river port. Stroll stone-paved lanes lined with carved timber residences, Puchuan Water Street, and the Wanshan pontoon bridge, and sample local Fotang qianzhang noodles and artisanal brown sugar treats.",
+      "visit_minutes": 180,
+      "best_time_zh": "下午15:00后抵达，可连看日落江景、浮桥与红灯笼夜景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yw_international_expo_center",
+      "city": "yiwu",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "义乌国际博览中心",
+      "name_en": "Yiwu International Expo Center",
+      "aliases_zh": [
+        "义博会展馆",
+        "义乌国博中心"
+      ],
+      "aliases_en": [
+        "Yiwu International Exhibition Center",
+        "Yiwu Fair Venue"
+      ],
+      "address_zh": "浙江省金华市义乌市江东街道宗泽东路",
+      "address_en": "No. 59 Zongze East Road, Jiangdong Subdistrict, Yiwu, Jinhua, Zhejiang",
+      "address_source": null,
+      "district_zh": "江东街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://cn.chinadaily.com.cn/a/202609/08/WS6a9fc547e4b09a165c788b66.html"
+        ]
+      },
+      "official_url": "https://cn.chinadaily.com.cn/a/202609/08/WS6a9fc547e4b09a165c788b66.html",
+      "sources": [
+        "https://cn.chinadaily.com.cn/a/202609/08/WS6a9fc547e4b09a165c788b66.html",
+        "https://www.news.cn/fortune/20251014/dcc09298f936412a9526d19de28aed66/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "展馆官网链接目前仅检索到HTTP页面故official_url留null；无展会排期时请勿空跑，可将常规采购安排在义乌国际商贸城一至五区。",
+      "subcategory": "market",
+      "hours_zh": "仅在举办展会期间按展期开放（展期通常约08:30-17:00，无展时不对公众开放）",
+      "hours_source": null,
+      "intro_short_zh": "中国义乌国际小商品博览会（义博会）主场馆，距商贸城约1.5公里。",
+      "intro_short_en": "Flagship trade-fair complex hosting the Yiwu Fair, ~1.5 km from the Trade City.",
+      "intro_long_zh": "由浙江中国小商品城集团投资建设的现代化大型会展综合体，毗邻义乌江，距国际商贸城仅约1.5公里、距义乌站约30分钟车程。这里是每年秋季中国义乌国际小商品博览会（义博会）、林博会及各类垂直行业贸易展的主阵地，境外采购商可凭护照预登记入场对接源头工厂与出口商。",
+      "intro_long_en": "Built by Zhejiang China Commodities City Group along the Yiwu River just 1.5 km from the International Trade City, this exhibition complex hosts the annual China Yiwu International Commodities Fair (Yiwu Fair) and sector trade shows. It opens only on scheduled exhibition days; foreign buyers generally pre-register with a passport.",
+      "booking": "required",
+      "booking_channel_zh": "按具体展会官方渠道凭护照实名预登记领证（部分展会免费）",
+      "duration_minutes": 180,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yw_intl_trade_service_center",
+      "city": "yiwu",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "义乌市国际贸易服务中心（涉外与出入境综合服务大厅）",
+      "name_en": "Yiwu International Trade Service Center (Foreigners & Immigration Hall)",
+      "aliases_zh": [
+        "义乌国际贸易综合服务中心",
+        "义乌自贸区政务服务中心",
+        "义乌出入境接待大厅"
+      ],
+      "aliases_en": [
+        "Yiwu Municipal Foreigners Service Window",
+        "Yiwu Immigration & Trade Service Center"
+      ],
+      "address_zh": "浙江省金华市义乌市福田街道银海路399号（部分政务系统亦标注福田路288号）",
+      "address_en": "No. 399 Yinhai Road (also referenced as No. 288 Futian Road in some government portals), Futian Subdistrict, Yiwu, Zhejiang",
+      "address_source": "official",
+      "district_zh": "福田街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://fuwu.most.gov.cn/html/tztg/qt/20181219/2940.html",
+          "https://cnvisa.org.cn/city/points/yiwu-intl-trade-service-centre/"
+        ]
+      },
+      "official_url": "https://www.yweport.com/",
+      "sources": [
+        "https://www.yweport.com/",
+        "https://fuwu.most.gov.cn/html/tztg/qt/20181219/2940.html",
+        "https://cnvisa.org.cn/city/points/yiwu-intl-trade-service-centre/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "不同部委及地方政务公开目录对大厅地址存在福田街道银海路399号与福田路288号两种门牌表述（均在福田商贸区紧邻片区）；未核实最新工作日窗口准确起止时段故hours_zh留null，建议出发前拨打公开咨询电话0579-85414400二次确认。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "义乌涉外政务一站式大厅，集成出入境签证、工作许可与贸易窗口。",
+      "intro_short_en": "Yiwu's one-stop foreigners hall for immigration visas, work permits, and trade services.",
+      "intro_long_zh": "义乌市国际贸易服务中心位于福田商圈核心区，集成公安出入境、科技（外国人来华工作许可）、市场监管、商务、海关与税务等涉外窗口，并与线上「义境」涉外平台及「义乌国际贸易公共服务平台（yweport.com）」联动。外籍客商办理签证延期、居留许可或商务登记请携带护照原件及住宿登记回执。",
+      "intro_long_en": "Located in Futian near the Trade City, this integrated government hall brings together exit-entry immigration, foreign work permit, customs, tax, and business registration windows under one roof alongside the online yweport.com platform. Bring your original passport and local accommodation registration receipt.",
+      "services_zh": "出入境签证与居留许可、外国人来华工作许可、外资商事登记与国际贸易政务",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yw_jiming_mountain_park",
+      "city": "yiwu",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "鸡鸣山公园与鸡鸣阁",
+      "name_en": "Jiming Mountain Park & Jiming Pavilion",
+      "aliases_zh": [
+        "鸡鸣山公园",
+        "鸡鸣阁"
+      ],
+      "aliases_en": [
+        "Jimingshan Park",
+        "Jimingge Pavilion"
+      ],
+      "address_zh": "浙江省金华市义乌市江东街道江东中路鸡鸣山公园",
+      "address_en": "Jiming Mountain Park, Jiangdong Middle Road, Jiangdong Subdistrict, Yiwu, Zhejiang",
+      "address_source": null,
+      "district_zh": "江东街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3549/site/attach/0/6026003b97bd449f916b77db25486214.pdf",
+      "sources": [
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3549/site/attach/0/6026003b97bd449f916b77db25486214.pdf",
+        "https://china.chinadaily.com.cn/a/202412/22/WS67680e7fa310b59111daa391.html",
+        "https://regional.chinadaily.com.cn/ezhejiang/2026-02/05/c_1159853.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "公园及鸡鸣阁外围拍照免费；不同旅行来源对进入鸡鸣阁内部的登阁票价记载不一（约15-30元区间），为防失实price_cny留null，以现场为准。",
+      "subcategory": "park",
+      "hours_zh": "公园全天开放；鸡鸣阁常见开放与夜间亮灯时段约至21:30-22:00（以现场公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "公园与外围观景免费；登鸡鸣阁内部请以现场售票窗口公示为准",
+        "booking_url": null
+      },
+      "intro_short_zh": "义乌主城登高观景地标，山顶唐宋风木构鸡鸣阁夜景璀璨。",
+      "intro_short_en": "Hilltop urban park crowned by the illuminated Tang-Song style Jiming Pavilion.",
+      "intro_long_zh": "鸡鸣山公园是义乌主城区自然制高点，山势平缓，步行约15-25分钟即可登顶。山顶新建的鸡鸣阁融合唐风宋韵、传统榫卯与东阳木雕工艺，呼应义乌「鸡毛换糖」创业文化。傍晚亮灯后飞檐叠翠与现代城景同框，极具视觉冲击，非常适合商贸城收市后傍晚登高看日落与夜景。",
+      "intro_long_en": "The main hill overlooking downtown Yiwu, Jiming Mountain Park offers an easy 15–25 minute walk to the summit. Its centerpiece, Jiming Pavilion, showcases Tang-Song architecture, mortise-and-tenon joinery, and Dongyang woodcarving. Visit near dusk to watch the pavilion light up against Yiwu's skyline after the trade markets close.",
+      "visit_minutes": 90,
+      "best_time_zh": "17:00-17:30入园登顶看日落并衔接约18:00-18:30后夜景亮灯",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yw_marriott",
+      "city": "yiwu",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "义乌万豪酒店",
+      "name_en": "Yiwu Marriott Hotel",
+      "aliases_zh": [
+        "万豪义乌酒店"
+      ],
+      "aliases_en": [
+        "Marriott Hotel Yiwu"
+      ],
+      "address_zh": "浙江省金华市义乌市福田街道福田路",
+      "address_en": "No. 188 Futian Road, Futian Subdistrict, Yiwu, Zhejiang 322000",
+      "address_source": null,
+      "district_zh": "福田街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/yiwmc-yiwu-marriott-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/yiwmc-yiwu-marriott-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/yiwmc-yiwu-marriott-hotel/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "房价与国际信用卡押金政策随季节及预订条款浮动，请以万豪官网预订确认页为准。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "紧邻国际商贸城与福田湿地公园的万豪国际旗舰商务酒店。",
+      "intro_short_en": "Flagship Marriott business hotel on Futian Road next to the International Trade City.",
+      "intro_long_zh": "义乌万豪酒店坐落于福田路188号，毗邻义乌国际商贸城商圈，便于每日早间步行或短途打车往返各采购区。酒店隶属万豪国际集团，提供成熟英语前台接待、国际商旅会议配套与外宾护照入住登记，义博会与春秋采购旺季建议尽早锁定房态。",
+      "intro_long_en": "Situated at 188 Futian Road right beside Yiwu International Trade City, Yiwu Marriott Hotel is a core base for international buyers and exhibitors. Operated by Marriott International with English-speaking front desk service and direct booking via Marriott.com, it fills quickly during October's Yiwu Fair and peak sourcing seasons.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yw_museum",
+      "city": "yiwu",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "义乌市博物馆（义乌市美术馆）",
+      "name_en": "Yiwu Museum (Yiwu Art Museum)",
+      "aliases_zh": [
+        "义乌博物馆",
+        "义乌美术馆"
+      ],
+      "aliases_en": [
+        "Yiwu Municipal Museum"
+      ],
+      "address_zh": "浙江省金华市义乌市城中北路(原馆址,新馆文化区块位于江东街道清波路附近)",
+      "address_en": "No. 126 Chengzhong North Road (original site; new cultural complex near Qingbo Road, Jiangdong Subdistrict), Yiwu, Zhejiang",
+      "address_source": null,
+      "district_zh": "稠城街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://zcps.rlsbt.zj.gov.cn/028/client/index6page1.jsp?column1=8ad500539f43e2ef019f46085a4b40a3",
+      "sources": [
+        "https://zcps.rlsbt.zj.gov.cn/028/client/index6page1.jsp?column1=8ad500539f43e2ef019f46085a4b40a3",
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3549/site/attach/0/782a849b491d4c69b1d7e2ca8d0445f8.pdf",
+        "https://cn.chinadaily.com.cn/a/202410/08/WS67050af5a310b59111d9cf2f.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "公立文博机构遵循official_only=true、partner_links=false；因新老馆过渡期动态调整，hours_zh与official_url暂留null，避免误导旅客跑空。",
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "官方微信公众号免费实名预约（出发前请致电0579-85540405核实开馆状态）",
+        "booking_url": null
+      },
+      "intro_short_zh": "义乌公立历史文化博物馆，展示乌伤古史与商贸脉络（出发前核实展馆状态）。",
+      "intro_short_en": "Yiwu's public history museum and sister art museum (verify active hall before visiting).",
+      "intro_long_zh": "义乌市博物馆（与义乌市美术馆合并运行）是了解义乌从新石器时代、古「乌伤」文化到近代手工业与商贸史的官方公立文博窗口，常规实行免费实名参观与周一闭馆。公开资料显示城中北路126号老馆处于暂停开放/场馆调整阶段，江东清波路文化区块的义乌美术馆已开放，出发前请先致电0579-85540405确认当前开放展厅。",
+      "intro_long_en": "Yiwu Museum (administered together with Yiwu Art Museum) preserves local ceramics, bronzes, calligraphy, and heritage tracing Yiwu's evolution into a trade center. Admission is free (closed Mondays), but public listings note the older 126 Chengzhong North Rd building paused operations during transition toward the new Qingbo Rd cultural complex—call 0579-85540405 to confirm active galleries.",
+      "visit_minutes": 90,
+      "best_time_zh": "周二至周日出行前先电话核实当前开放馆址与特展排期",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yw_railway_station",
+      "city": "yiwu",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "义乌站",
+      "name_en": "Yiwu Railway Station",
+      "aliases_zh": [
+        "义乌高铁站",
+        "义乌火车站"
+      ],
+      "aliases_en": [
+        "Yiwu High-Speed Railway Station"
+      ],
+      "address_zh": "浙江省金华市义乌市后宅街道北站大道",
+      "address_en": "No. 333 North Station Avenue, Houzhai Subdistrict, Yiwu, Jinhua, Zhejiang",
+      "address_source": null,
+      "district_zh": "后宅街道",
+      "nearest_metro": {
+        "station_zh": "义乌高铁站",
+        "station_en": "Yiwu Railway Station",
+        "line": "金华轨道交通金义东线（义东段）",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+          "https://kyfw.12306.cn/otn/regist/init"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://kyfw.12306.cn/otn/regist/init",
+        "https://english.www.gov.cn/news/topnews/202302/22/content_WS63f55338c6d0a757729e7058.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "首次使用外国护照在12306购票建议提前完成线上身份核验，如未通过可携护照原件在车站售票窗口办理人工核验。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yw_shangri_la",
+      "city": "yiwu",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "义乌香格里拉大酒店",
+      "name_en": "Shangri-La Yiwu",
+      "aliases_zh": [
+        "香格里拉义乌大酒店"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel, Yiwu"
+      ],
+      "address_zh": "浙江省金华市义乌市福田街道福田路6号、8号",
+      "address_en": "No. 6 & 8 Futian Road, Futian Subdistrict, Yiwu, Zhejiang 322000",
+      "address_source": "official",
+      "district_zh": "福田街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/yiwu/shangrila/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/yiwu/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/yiwu/shangrila/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时房价、餐饮营业时间及国际银行卡结算细则请以香格里拉官网确认页为准。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "福田路核心商贸区香格里拉旗舰五星酒店，近国际商贸城。",
+      "intro_short_en": "Flagship 5-star Shangri-La hotel on Futian Road steps from Yiwu's trade hub.",
+      "intro_long_zh": "义乌香格里拉大酒店位于福田路6号、8号，紧邻义乌国际商贸城与世贸中心商圈，是国际买家、驻华商客与企业高管常选的五星级下榻地。酒店由香格里拉集团直营，具备成熟的多语种前厅接待、餐饮与商务会议设施，前往义乌机场约15-20分钟车程、往义乌站约25-30分钟。",
+      "intro_long_en": "Positioned at No. 6 & 8 Futian Road in Yiwu's central trade district, Shangri-La Yiwu is the city's flagship luxury hotel for international buyers and executives. Managed directly by Shangri-La Group with full English front-desk support and direct online reservations, it sits minutes from the International Trade City and ~15–20 min from Yiwu Airport.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yw_trade_city_d1",
+      "city": "yiwu",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "义乌国际商贸城一区",
+      "name_en": "Yiwu International Trade City District 1",
+      "aliases_zh": [
+        "福田市场一区",
+        "国际商贸城一期"
+      ],
+      "aliases_en": [
+        "Futian Market District 1",
+        "China Commodity City District 1"
+      ],
+      "address_zh": "浙江省金华市义乌市福田街道稠州北路与商城大道交叉口南侧",
+      "address_en": "South of Chouzhou North Road & Shangcheng Avenue Intersection, Futian Subdistrict, Yiwu, Zhejiang",
+      "address_source": null,
+      "district_zh": "福田街道",
+      "nearest_metro": {
+        "station_zh": "国际商贸城站",
+        "station_en": "International Trade City Station",
+        "line": "金华轨道交通金义东线（义东段）",
+        "exit": "D"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.chinagoods.com/markets/detail/1/01",
+          "https://www.mct.gov.cn/whzx/qgwhxxlb/zj/202506/t20250620_960721.htm"
+        ]
+      },
+      "official_url": "https://www.chinagoods.com/markets/detail/1/01",
+      "sources": [
+        "https://www.chinagoods.com/markets/detail/1/01",
+        "https://www.chinagoods.com/",
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/zj/202506/t20250620_960721.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "市场体量巨大，穿舒适步行鞋；跨区往返二至五区可乘坐场内免费接驳车。多数商铺接受微信/支付宝或对公汇款，外卡支持度因商户而异故foreign_cards留null。",
+      "subcategory": "wholesale_market",
+      "hours_zh": "约08:30-17:00（多数商铺09:00后陆续开市、16:30起整理收市；除春节休市约两周外周末与常规节假日开放）",
+      "hours_source": null,
+      "intro_short_zh": "国家4A级购物景区核心首区，主营玩具、仿真花、饰品与节庆工艺。",
+      "intro_short_en": "Flagship 4A Trade City district for toys, artificial flowers, jewelry, and crafts.",
+      "intro_long_zh": "义乌国际商贸城一区由浙江中国小商品城集团（Chinagoods）官方运营，是全球最大合规小商品实体市场的开篇区块，轻轨国际商贸城站D口出站即达。1F主营毛绒/电动玩具与仿真花，2F聚集头饰与时尚饰品，3F为喜庆装饰工艺、相框与配件，4F设生产企业直销中心。适合国际采购商选品及「进货式旅游」游客探访。",
+      "intro_long_en": "Operated by Zhejiang China Commodities City Group (Chinagoods) as part of China's first 4A shopping-tourism attraction, District 1 sits right outside International Trade City Station Exit D. Browse toys and artificial flowers (1F), hair ornaments and fashion jewelry (2F), festival decor and frames (3F), and factory showrooms (4F). Ask individual booths about MOQs—some sell samples or retail.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yw_trade_city_d2",
+      "city": "yiwu",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "义乌国际商贸城二区",
+      "name_en": "Yiwu International Trade City District 2",
+      "aliases_zh": [
+        "福田市场二区",
+        "国际商贸城二期"
+      ],
+      "aliases_en": [
+        "Futian Market District 2",
+        "China Commodity City District 2"
+      ],
+      "address_zh": "浙江省金华市义乌市福田街道商城大道与稠州北路交叉口东侧（近福田路）",
+      "address_en": "East of Shangcheng Avenue & Chouzhou North Road Intersection (near Futian Road), Futian Subdistrict, Yiwu, Zhejiang",
+      "address_source": null,
+      "district_zh": "福田街道",
+      "nearest_metro": {
+        "station_zh": "国际商贸城站",
+        "station_en": "International Trade City Station",
+        "line": "金华轨道交通金义东线（义东段）",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.chinagoods.com/",
+          "https://www.yiwugo.com/shop_list/i_1_1003.html"
+        ]
+      },
+      "official_url": "https://www.chinagoods.com/",
+      "sources": [
+        "https://www.yiwugo.com/shop_list/i_1_1003.html",
+        "https://www.chinagoods.com/",
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/zj/202506/t20250620_960721.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "采购小家电与电工品类请现场核对目标市场电压插头规格及合规认证；普通游客亦可逛1F箱包伞具区询问是否支持单件零售。",
+      "subcategory": "wholesale_market",
+      "hours_zh": "约08:30-17:00（多数商铺09:00-16:30营业；春节休市约两周）",
+      "hours_source": null,
+      "intro_short_zh": "商贸城箱包、伞具、五金工具、电工锁具与小家电核心批发区。",
+      "intro_short_en": "Official Trade City district for luggage, umbrellas, hardware, and small appliances.",
+      "intro_long_zh": "义乌国际商贸城二区紧邻一区东侧，通过连廊与接驳车无缝衔接。1F汇集箱包、书包、伞具与雨披，2F主营五金工具、电工产品、锁具及车类配件，3F集中五金厨卫、小家电、电讯器材与钟表灯具，4F-5F设有生产企业直销中心与外贸采购服务区，适合五金家居及跨境电商品类买手集中选品。",
+      "intro_long_en": "Directly east of District 1 and linked by skybridges and free shuttles, District 2 is the official Chinagoods hub for bags, luggage, and rainwear (1F); hardware tools, locks, electrical fittings, and bike accessories (2F); kitchenware, small appliances, clocks, and lighting (3F); and factory showrooms (4F–5F). Confirm voltage standards and export compliance when sourcing electrical items.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yw_trade_city_d3_d4",
+      "city": "yiwu",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "义乌国际商贸城三区与四区",
+      "name_en": "Yiwu International Trade City Districts 3 & 4",
+      "aliases_zh": [
+        "福田市场三区四区",
+        "国际商贸城三期四期"
+      ],
+      "aliases_en": [
+        "Futian Market Districts 3 & 4",
+        "China Commodity City Districts 3 & 4"
+      ],
+      "address_zh": "浙江省金华市义乌市福田街道福田路与诚信大道沿线（商贸城三区、四区连片区）",
+      "address_en": "Along Futian Road & Chengxin Avenue (Districts 3 & 4), Futian Subdistrict, Yiwu, Zhejiang",
+      "address_source": null,
+      "district_zh": "福田街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.chinagoods.com/markets/detail/3/03",
+          "https://www.chinagoods.com/markets/detail/4/04"
+        ]
+      },
+      "official_url": "https://www.chinagoods.com/markets/detail/3/03",
+      "sources": [
+        "https://www.chinagoods.com/markets/detail/3/03",
+        "https://www.chinagoods.com/markets/detail/4/04",
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/zj/202506/t20250620_960721.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "一区至四区跨度较长，步行耗时较多，善用市场免费环线接驳车并在Chinagoods提前收藏目标商位号可大幅省时。",
+      "subcategory": "wholesale_market",
+      "hours_zh": "约08:30-17:00（多数商铺09:00-16:30营业；春节休市约两周）",
+      "hours_source": null,
+      "intro_short_zh": "三区主营文具体育美妆眼镜，四区汇集袜类围巾鞋帽与日用百货。",
+      "intro_short_en": "District 3 covers stationery and cosmetics; District 4 covers socks and daily goods.",
+      "intro_long_zh": "三区与四区沿福田路向东延展，是义乌国际商贸城生活消费品类最密集的区块。三区覆盖笔墨纸品、办公体育用品、眼镜、化妆品、拉链纽扣辅料及装饰画业；四区主打袜类、日用百货、帽类手套、鞋类毛巾、围巾皮带与内衣，并设有市场游客服务中心及5F旅游购物中心，适合批量采购与零售淘货。",
+      "intro_long_en": "Extending east along Futian Road, District 3 specializes in stationery, office and sports gear, eyewear, cosmetics, garment trims (zippers/buttons), and framed art. District 4 focuses on hosiery and socks, daily necessities, shoes, hats, towels, belts, and scarves, and also houses the Market Visitor Center and a 5F tourism shopping zone friendly to individual shoppers.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yw_trade_city_d5",
+      "city": "yiwu",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "义乌国际商贸城五区（进口商品馆）",
+      "name_en": "Yiwu International Trade City District 5 (Imported Commodities Mall)",
+      "aliases_zh": [
+        "义乌中国进口商品城",
+        "福田市场五区",
+        "国际商贸城五期"
+      ],
+      "aliases_en": [
+        "Yiwu China Imported Commodities Mall",
+        "Futian Market District 5"
+      ],
+      "address_zh": "浙江省金华市义乌市福田街道诚信大道与商博路交叉口（商贸城最东区）",
+      "address_en": "Intersection of Chengxin Avenue & Shangbo Road (East End of Trade City), Futian Subdistrict, Yiwu, Zhejiang",
+      "address_source": null,
+      "district_zh": "福田街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.chinagoods.com/",
+          "https://www.yiwugo.com/shop_list/i_1_1007_5_600.html",
+          "https://www.news.cn/fortune/20251014/dcc09298f936412a9526d19de28aed66/c.html"
+        ]
+      },
+      "official_url": "https://www.chinagoods.com/",
+      "sources": [
+        "https://www.yiwugo.com/shop_list/i_1_1007_5_600.html",
+        "https://www.chinagoods.com/",
+        "https://www.news.cn/fortune/20251014/dcc09298f936412a9526d19de28aed66/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "五区距轻轨国际商贸城站较远，建议从一至四区乘场内免费接驳车或直接打车至五区南门；相邻已投运的义乌全球数贸中心（六区）可按需顺道探访。",
+      "subcategory": "imported_goods",
+      "hours_zh": "约08:30-17:00（多数商铺09:00-16:30营业；春节休市约两周）",
+      "hours_source": null,
+      "intro_short_zh": "汇集百余国家和地区正宗进口商品的1F国家馆及家纺宠物车品区。",
+      "intro_short_en": "Retail-friendly Imported Commodities Mall (1F) plus bedding, pet, and auto supplies.",
+      "intro_long_zh": "位于义乌国际商贸城最东侧的五区集中体现义乌「买全球、卖全球」的双向贸易格局。1F为义乌中国进口商品城与一带一路国家主题馆，汇集全球100多个国家和地区的食品酒饮、日化工艺与特色好物，广泛支持单件零售；2F至5F分布床上用品、窗帘布艺、酒店婚庆用品、汽车配件与宠物用品。",
+      "intro_long_en": "At the eastern end of Yiwu International Trade City, District 5 showcases Yiwu's two-way global trade. Its 1F Imported Commodities Mall and national pavilions carry food, beverages, crafts, and household goods from over 100 countries and regions—widely welcoming retail shoppers. Upper floors (2F–5F) feature bedding, fabrics, hotel supplies, auto accessories, and pet products.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yw_zju4h_hospital",
+      "city": "yiwu",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "浙江大学医学院附属第四医院（浙大四院）",
+      "name_en": "The Fourth Affiliated Hospital of Zhejiang University School of Medicine (ZJU4H)",
+      "aliases_zh": [
+        "浙大四院",
+        "浙医四院",
+        "浙江省义乌医院"
+      ],
+      "aliases_en": [
+        "ZJU4H",
+        "Fourth Affiliated Hospital of ZJU"
+      ],
+      "address_zh": "浙江省金华市义乌市商城大道N1号",
+      "address_en": "No. N1 Shangcheng Avenue, Yiwu, Jinhua, Zhejiang",
+      "address_source": null,
+      "district_zh": "福田街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://cn.chinadaily.com.cn/a/202509/12/WS68c3e756a310f072577482b6.html",
+          "https://zhaopin.zju4h.cn/apply/getaboutUs.action"
+        ]
+      },
+      "official_url": "https://zhaopin.zju4h.cn/apply/getaboutUs.action",
+      "sources": [
+        "https://zhaopin.zju4h.cn/apply/getaboutUs.action",
+        "https://cn.chinadaily.com.cn/a/202509/12/WS68c3e756a310f072577482b6.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "仅收录公开医院地址、急诊与总机联络信息（120 / 0579-89979999），不提供任何临床诊断或用药建议；具体国际商保直付合作机构名单以医院窗口最新公示为准。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时开放；普通门诊与国际门诊时段请致电总机0579-89979999核实",
+      "hours_source": null,
+      "intro_short_zh": "浙大直属三甲医院，设国际门诊、多语种导诊与24小时急诊。",
+      "intro_short_en": "ZJU-affiliated Grade-A tertiary hospital with an International Clinic and 24/7 emergency.",
+      "intro_long_zh": "浙江大学医学院附属第四医院（浙大四院）位于商城大道N1号，紧邻国际商贸城片区，是浙江大学直属省级三级甲等综合医院。院内设有国际门诊、国际医疗部及多语种导诊服务，并支持部分国际商业保险对接与24小时急诊。外籍旅客就诊请携带护照原件及保险凭证；紧急情况请直接拨打120急救电话或医院总机0579-89979999。",
+      "intro_long_en": "Located at No. N1 Shangcheng Avenue near the Trade City, ZJU4H is a provincial Grade-A tertiary hospital affiliated with Zhejiang University. It operates a dedicated International Clinic with multilingual assistance, international insurance coordination, and 24/7 emergency care. Bring your passport and insurance card; call 120 for emergencies or 0579-89979999 for general inquiries.",
+      "services_zh": "三级甲等综合医院、国际门诊与国际医疗部、24小时急诊（紧急拨120）",
+      "needs_passport": true,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

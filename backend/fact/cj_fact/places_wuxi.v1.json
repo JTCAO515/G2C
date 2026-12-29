@@ -1,0 +1,975 @@
+{
+  "version": "g2c-places.1",
+  "city": "wuxi",
+  "places": [
+    {
+      "id": "pl_wx_grand_canal_night_cruise",
+      "city": "wuxi",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "无锡古运河夜游（南禅寺—清名桥画舫与“今夜梁宵”）",
+      "name_en": "Wuxi Grand Canal Night Cruise (Nanchan Temple – Qingming Bridge)",
+      "aliases_zh": [
+        "无锡古运河游船",
+        "今夜梁宵夜游",
+        "江南水弄堂游船"
+      ],
+      "aliases_en": [
+        "Wuxi Ancient Canal Boat Tour",
+        "Liangxiao Tonight Cruise"
+      ],
+      "address_zh": "江苏省无锡市梁溪区南禅寺游船码头与跨塘桥游船码头（古运河沿线）",
+      "address_en": "Nanchan Temple Pier & Kuatang Bridge Pier along the Ancient Grand Canal, Liangxi District, Wuxi",
+      "address_source": null,
+      "district_zh": "梁溪区",
+      "nearest_metro": {
+        "station_zh": "南禅寺站",
+        "station_en": "Nanchan Temple Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.wuxi.gov.cn/2026-09/01/c_1210072.htm",
+          "https://en.wuxi.gov.cn/2025-08/21/c_1118215.htm"
+        ]
+      },
+      "official_url": "https://en.wuxi.gov.cn/2026-09/01/c_1210072.htm",
+      "sources": [
+        "https://en.wuxi.gov.cn/2026-09/01/c_1210072.htm",
+        "https://en.wuxi.gov.cn/2025-08/21/c_1118215.htm",
+        "https://tour.jschina.com.cn/ztk/2020dyh/mtjj/202008/t20200826_2617511.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "不同航线（常规日游/短程画舫/“今夜梁宵”90分钟全景沉浸夜游）票价与时长差异较大，price_cny 留 null，duration_minutes 取日间主航线50分钟基准；节假日夜游强烈建议提前线上购票。",
+      "subcategory": "boat_tour",
+      "hours_zh": "日游与夜游分时段运营（具体开航班次、登船码头与末班检票时间以官方当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "乘清洁能源画舫夜游世界遗产古运河，赏“江南水弄堂”与光影投影秀。",
+      "intro_short_en": "Night boat cruise on UNESCO Grand Canal past lantern-lit bridges and light projections.",
+      "intro_long_zh": "无锡古运河游船入选交通运输部精品水路客运航线，穿行于京杭大运河无锡世界文化遗产段。日间“江南水弄堂”航线约5.2公里、50分钟，串联清名桥历史街区粉墙黛瓦；夜间升级版“今夜梁宵”8.5公里环线约90分钟，采用全景透明游船并结合两岸41台专业光影投影、水幕与灯笼倒影，沉浸呈现吴文化与近代工商史，建议傍晚先逛南禅寺再登船。",
+      "intro_long_en": "Recognized by China's Ministry of Transport as a premier water-tourism route, Wuxi's Grand Canal cruises glide through a UNESCO-listed waterway. Pick the 5.2 km (~50 min) daytime 'Jiangnan Water Alley' tour or the 8.5 km (~90 min) 'Liangxiao Tonight' evening loop on glass-roofed electric vessels with 41 architectural projectors, lanterns, and Ming stone bridges. Pairs seamlessly with Nanchang Street.",
+      "booking": "recommended",
+      "booking_channel_zh": "南禅寺/跨塘桥码头现场购票或通过官方微信公众号/小程序预订日游与夜游船票",
+      "duration_minutes": 50,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wx_huishan_ancient_town",
+      "city": "wuxi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "惠山古镇与寄畅园",
+      "name_en": "Huishan Ancient Town & Jichang Garden",
+      "aliases_zh": [
+        "惠山古镇景区",
+        "寄畅园",
+        "锡惠公园",
+        "天下第二泉"
+      ],
+      "aliases_en": [
+        "Huishan Ancient Town Scenic Area",
+        "Xihui Park"
+      ],
+      "address_zh": "江苏省无锡市梁溪区宝善街18号",
+      "address_en": "No. 18 Baoshan Street, Liangxi District, Wuxi, Jiangsu",
+      "address_source": "official",
+      "district_zh": "梁溪区",
+      "nearest_metro": {
+        "station_zh": "惠山古镇站",
+        "station_en": "Huishan Ancient Town Station",
+        "line": "4号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.wuxi.gov.cn/2025-10/15/c_1132577.htm",
+          "https://en.wuxi.gov.cn/2025-10/14/c_1131670.htm"
+        ]
+      },
+      "official_url": "https://en.wuxi.gov.cn/2025-10/14/c_1131670.htm",
+      "sources": [
+        "https://en.wuxi.gov.cn/2025-10/15/c_1132577.htm",
+        "https://en.wuxi.gov.cn/2025-10/14/c_1131670.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "70元为官方公布的文物古迹区与锡惠名胜区常规联票价，线上预购偶有折扣；携带护照原件以便购票核验。",
+      "subcategory": "history",
+      "hours_zh": "夏令时平日07:00-17:00、周末07:00-17:30；冬令时平日07:00-16:30、周末07:00-17:00（历史街区全天免费开放）",
+      "hours_source": "https://en.wuxi.gov.cn/2025-10/15/c_1132577.htm",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 70,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古镇街区免票；文物古迹区（寄畅园）与锡惠名胜区联票70元，现场或官方公众号购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "汇集百余座唐宋至明清古祠堂与明代名园寄畅园，地铁4号线直达。",
+      "intro_short_en": "5A heritage complex uniting 108 ancestral halls and Ming-era Jichang Garden on Metro L4.",
+      "intro_long_zh": "融惠山老街古祠堂群与锡惠名胜区为一体的国家5A级人文胜地，坐拥108座历代祠堂建筑群（已列入世界文化遗产预备名录）、南北朝惠山寺、陆羽评定的“天下第二泉”，以及被乾隆帝六度巡游并仿建于北京颐和园谐趣园的明代江南名园寄畅园。历史街区免费漫步、品惠山豆腐花与泥人非遗，入寄畅园与古迹区需购联票70元。",
+      "intro_long_en": "Merging Xihui Park with historic Huishan quarter, this 5A complex preserves 108 Tang-to-Qing ancestral halls alongside 5th-century Huishan Temple, 'Second Spring Under Heaven,' and Ming-era Jichang Garden—whose borrowed-scenery design inspired Beijing's Summer Palace. Stroll the canal-side lanes free, then buy the 70 CNY combined ticket for Jichang Garden and the heritage core. Direct via Metro Line 4.",
+      "visit_minutes": 180,
+      "best_time_zh": "11月下旬至12月初赏寄畅园红枫与惠山寺古银杏；平日上午入园清幽出片",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wx_hyatt_regency",
+      "city": "wuxi",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "无锡苏宁凯悦酒店",
+      "name_en": "Hyatt Regency Wuxi",
+      "aliases_zh": [
+        "苏宁凯悦酒店",
+        "无锡凯悦酒店"
+      ],
+      "aliases_en": [
+        "Suning Hyatt Regency Wuxi"
+      ],
+      "address_zh": "江苏省无锡市梁溪区人民中路109号",
+      "address_en": "109 Renmin Middle Road, Liangxi District, Wuxi, Jiangsu",
+      "address_source": "official",
+      "district_zh": "梁溪区",
+      "nearest_metro": {
+        "station_zh": "三阳广场站",
+        "station_en": "Sanyang Plaza Station",
+        "line": "1号线 / 2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/hyatt-regency/en-US/wuxhr-hyatt-regency-wuxi",
+          "https://www.hyatt.com/content/dam/hotel/propertysites/assets/regency/wuxhr/documents/en_us/home/WUXHRFactSheet.pdf"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/hyatt-regency/en-US/wuxhr-hyatt-regency-wuxi",
+      "sources": [
+        "https://www.hyatt.com/hyatt-regency/en-US/wuxhr-hyatt-regency-wuxi",
+        "https://www.hyatt.com/content/dam/hotel/propertysites/assets/regency/wuxhr/documents/en_us/home/WUXHRFactSheet.pdf"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采用第三方实时房价，price_band 留 null；凯悦官网带防护拦截非浏览器抓取，物业信息经官方 Fact Sheet 与搜索结果交叉核验。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "市中心苏宁广场45-63层高空凯悦，直连地铁1/2号线三阳广场站。",
+      "intro_short_en": "High-rise Hyatt (floors 45–63) atop Suning Plaza above Metro Lines 1 & 2 Sanyang Plaza.",
+      "intro_long_zh": "位于梁溪区人民中路109号苏宁广场塔楼45至63层，坐拥俯瞰无锡老城与京杭大运河的云端视野，共设345间现代客房与套房、25米室内恒温泳池及65层悦府65中餐厅等多元餐饮。楼下即地铁1、2号线三阳广场换乘枢纽，直通无锡站、无锡东站及梅园，步行即可打卡中山路百年老字号，支持凯悦英文官网直订、国际信用卡与外宾护照入住。",
+      "intro_long_en": "Perched on floors 45–63 of Suning Plaza at 109 Renmin Middle Road, Hyatt Regency Wuxi commands sweeping skyline views right above Sanyang Plaza Metro Interchange (Lines 1 & 2, linking Wuxi Station and Wuxi East Station). Its 345 rooms, 25 m indoor pool, and acclaimed dining sit steps from Zhongshan Road's classic eateries. Direct English booking on Hyatt.com with full international card acceptance and passport check-in.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "凯悦国际五星商旅标准，英语前台与礼宾成熟，位置对无车外宾极度友好",
+        "international_brand": "World of Hyatt / Hyatt Regency",
+        "evidence_zh": "Hyatt 全球英文官网直订页（物业码 wuxhr）及官方 Fact Sheet 确认人民中路109号地址与外宾接待",
+        "evidence": [
+          "https://www.hyatt.com/hyatt-regency/en-US/wuxhr-hyatt-regency-wuxi",
+          "https://www.hyatt.com/content/dam/hotel/propertysites/assets/regency/wuxhr/documents/en_us/home/WUXHRFactSheet.pdf"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wx_intercontinental",
+      "city": "wuxi",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "无锡君来洲际酒店",
+      "name_en": "InterContinental Wuxi",
+      "aliases_zh": [
+        "君来洲际酒店",
+        "无锡洲际酒店"
+      ],
+      "aliases_en": [
+        "InterContinental Wuxi Hotel"
+      ],
+      "address_zh": "江苏省无锡市梁溪区永和路6号",
+      "address_en": "No. 6 Yonghe Road, Liangxi District, Wuxi, Jiangsu",
+      "address_source": "official",
+      "district_zh": "梁溪区",
+      "nearest_metro": {
+        "station_zh": "太湖广场站",
+        "station_en": "Taihu Square Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/wuxi/wuxha/hoteldetail/directions",
+          "https://www.junahotels.com/about/81.html"
+        ]
+      },
+      "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/wuxi/wuxha/hoteldetail/directions",
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/us/en/wuxi/wuxha/hoteldetail/directions",
+        "https://www.junahotels.com/about/81.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "已核实仍在洲际（IHG）旗下正常运营（物业码 wuxha），未摘牌更名；按规范 price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "太湖广场与古运河畔洲际奢华地标，近地铁1号线、博物院及南长街。",
+      "intro_short_en": "IHG InterContinental landmark beside Taihu Square, Grand Canal & Wuxi Museum (Metro L1).",
+      "intro_long_zh": "地处梁溪区永和路6号太湖广场核心地段，紧邻京杭大运河，步行可达地铁1号线太湖广场站、无锡博物院与清名桥南长街历史街区。由无锡君来酒店集团持有并与洲际酒店集团（IHG）管理合作，持续以洲际品牌正常运营，提供全英语前台礼宾、IHG官网英文直订、国际信用卡结算与外宾护照快速登记服务。",
+      "intro_long_en": "Standing at No. 6 Yonghe Road beside Taihu Square and the Grand Canal, InterContinental Wuxi sits within easy walking distance of Metro Line 1 (Taihu Square Station), Wuxi Museum, and Qingming Bridge's Nanchang Street. Operated under IHG in partnership with Wuxi Juna Hotel Group, it offers seasoned English-speaking concierge service, direct IHG.com booking, and seamless foreign card and passport check-in.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "洲际奢华体系与无锡老牌涉外君来集团双背书，国际商旅与外事接待经验丰富",
+        "international_brand": "IHG One Rewards / InterContinental",
+        "evidence_zh": "IHG 全球英文官网（物业码 wuxha）与无锡君来酒店集团官网（HTTP 200）核实永和路6号地址及在营状态",
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/wuxi/wuxha/hoteldetail/directions",
+          "https://www.junahotels.com/about/81.html"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wx_lingshan_grand_buddha",
+      "city": "wuxi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "灵山胜境（灵山大佛与梵宫）",
+      "name_en": "Lingshan Scenic Area (Lingshan Grand Buddha & Brahma Palace)",
+      "aliases_zh": [
+        "灵山大佛",
+        "灵山景区",
+        "灵山梵宫"
+      ],
+      "aliases_en": [
+        "Grand Buddha at Ling Shan",
+        "Lingshan Mountain Scenic Area"
+      ],
+      "address_zh": "江苏省无锡市滨湖区马山镇灵山路1号",
+      "address_en": "No. 1 Lingshan Road, Mashan Town, Binhu District, Wuxi, Jiangsu",
+      "address_source": "official",
+      "district_zh": "滨湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.wuxi.gov.cn/2025-10/15/c_1132577.htm",
+          "https://en.wuxi.gov.cn/2025-10/14/c_1131671.htm"
+        ]
+      },
+      "official_url": "https://en.wuxi.gov.cn/2025-10/14/c_1131671.htm",
+      "sources": [
+        "https://en.wuxi.gov.cn/2025-10/15/c_1132577.htm",
+        "https://en.wuxi.gov.cn/2025-10/14/c_1131671.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "210元为无锡市政府英文官网公布的官方门市牌价，景区官方小程序在非节假日或淡季常推出特惠票价；进入梵宫须套鞋套并遵守静默与禁闪光灯规定。",
+      "subcategory": "landmark",
+      "hours_zh": "夏令时07:00-17:30；冬令时07:30-17:00（园内梵宫、九龙灌浴与演艺时段以现场公告为准）",
+      "hours_source": "https://en.wuxi.gov.cn/2025-10/15/c_1132577.htm",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 210,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信“灵山胜境”官方公众号/小程序或景区窗口实名购票（官方牌价210元，常有线上优惠）",
+        "booking_url": null
+      },
+      "intro_short_zh": "88米青铜灵山大佛、九龙灌浴与金碧辉煌的梵宫穹顶，马山5A地标。",
+      "intro_short_en": "88m bronze Lingshan Buddha, Nine Dragons fountain & opulent Brahma Palace by Lake Tai.",
+      "intro_long_zh": "背倚太湖马山小灵山的国家5A级佛教艺术巨制，沿南北中轴线依次展开九龙灌浴音乐喷泉雕塑群、宏伟的88米露天青铜释迦牟尼立像（重达725吨），以及融合木雕、玉雕与穹顶壁画的灵山梵宫和藏式五印坛城。景区面积宏大且距市区较远（无地铁直达，建议打车、网约车或乘88路/乐游2号线），携带护照实名入园。",
+      "intro_long_en": "Set on Mashan Peninsula overlooking Lake Tai, this vast 5A Buddhist complex showcases three marvels: the Nine Dragons Bathing Shakyamuni musical fountain, the 88-meter, 725-ton bronze Lingshan Grand Buddha, and the palatial Brahma Palace with soaring dome ceilings and fine wood, jade, and stone carvings. About 50–60 min from downtown with no metro; pair it with nearby Nianhuawan Zen Town for a full day.",
+      "visit_minutes": 240,
+      "best_time_zh": "上午09:00前抵达先看九龙灌浴固定场次，再登大佛与逛梵宫，午后转场拈花湾",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wx_marriott_lihu",
+      "city": "wuxi",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "无锡鲁能万豪酒店（无锡绿发万豪酒店）",
+      "name_en": "Wuxi Marriott Hotel Lihu Lake",
+      "aliases_zh": [
+        "无锡蠡湖万豪酒店",
+        "无锡鲁能万豪",
+        "无锡绿发万豪"
+      ],
+      "aliases_en": [
+        "Wuxi Marriott Lihu Lake"
+      ],
+      "address_zh": "江苏省无锡市滨湖区环湖路188号",
+      "address_en": "No. 188 Huanhu Road, Binhu District, Wuxi, Jiangsu",
+      "address_source": "official",
+      "district_zh": "滨湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/wuxml-wuxi-marriott-hotel-lihu-lake/overview/",
+          "https://www.marriott.com.cn/hotels/wuxml-wuxi-marriott-hotel-lihu-lake/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/wuxml-wuxi-marriott-hotel-lihu-lake/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/wuxml-wuxi-marriott-hotel-lihu-lake/overview/",
+        "https://www.marriott.com.cn/hotels/wuxml-wuxi-marriott-hotel-lihu-lake/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "紧邻湖区但周边无直达地铁站，出入市中心主要依赖出租车或网约车；按规范 price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "滨湖区蠡湖一线湖景万豪酒店，近蠡园与鼋头渚，度假商旅兼优。",
+      "intro_short_en": "Lakeside Marriott facing Lihu Lake in Binhu, minutes from Li Garden & Yuantouzhu.",
+      "intro_long_zh": "位于滨湖区环湖路188号蠡湖水岸（中文对外亦称无锡鲁能万豪酒店或无锡绿发万豪酒店，万豪物业码 wuxml），开窗可览蠡湖山水风光，毗邻蠡园且前往太湖鼋头渚与梅园远比住市中心便捷。隶属万豪旅享家体系，支持 Marriott 全球英文官网直订、国际信用卡担保与外宾护照规范入住。",
+      "intro_long_en": "Set along the scenic shores of Lihu Lake at No. 188 Huanhu Road in Binhu District (Marriott code wuxml; locally known as Wuxi Luneng / Lufa Marriott), this upscale Marriott property pairs tranquil lakeside views with quick taxi/DiDi access to Li Garden, Yuantouzhu cherry blossoms, and Plum Garden. Full Marriott Bonvoy English booking, international credit cards, and foreign passport check-in supported.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "万豪旅享家标准英文前台与湖滨度假礼宾，适合赏樱季与家庭休闲外宾",
+        "international_brand": "Marriott Bonvoy / Marriott Hotels",
+        "evidence_zh": "Marriott 全球英文及中文官网（物业码 wuxml）核实环湖路188号地址与外宾接待",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/wuxml-wuxi-marriott-hotel-lihu-lake/overview/",
+          "https://www.marriott.com.cn/hotels/wuxml-wuxi-marriott-hotel-lihu-lake/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wx_meiyuan_garden",
+      "city": "wuxi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "无锡梅园横山风景区",
+      "name_en": "Wuxi Plum Garden (Meiyuan Scenic Area)",
+      "aliases_zh": [
+        "无锡梅园",
+        "梅园"
+      ],
+      "aliases_en": [
+        "Wuxi Meiyuan",
+        "Plum Garden Wuxi"
+      ],
+      "address_zh": "江苏省无锡市滨湖区梁溪西路卞家湾13号",
+      "address_en": "No. 13 Bianjiawan, Liangxi West Road, Binhu District, Wuxi, Jiangsu",
+      "address_source": "official",
+      "district_zh": "滨湖区",
+      "nearest_metro": {
+        "station_zh": "梅园开原寺站",
+        "station_en": "Meiyuan Kaiyuan Temple Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.wuximeiyuan.com/",
+          "https://en.wuxi.gov.cn/2025-10/15/c_1132577.htm"
+        ]
+      },
+      "official_url": "https://www.wuximeiyuan.com/",
+      "sources": [
+        "https://www.wuximeiyuan.com/",
+        "https://en.wuxi.gov.cn/2025-10/15/c_1132577.htm",
+        "https://en.wuxi.gov.cn/2026-04/14/c_1131410.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "景区官网 wuximeiyuan.com（HTTP 200）与无锡市政府英文网双重核实地址、07:00-17:00开放时间及60元日场票价；若偏好水景与范蠡西施传说亦可顺游不远处的蠡园。",
+      "subcategory": "park",
+      "hours_zh": "07:00-17:00（夜间灯会等特殊活动开放时段与票价以景区官网当日公告为准）",
+      "hours_source": "https://www.wuximeiyuan.com/",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 60,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区窗口、官网 wuximeiyuan.com 或官方微信公众号购票（日场全价60元）",
+        "booking_url": "https://www.wuximeiyuan.com/"
+      },
+      "intro_short_zh": "荣氏兄弟1912年建成的江南三大赏梅胜地，地铁2号线直达大门。",
+      "intro_short_en": "Historic 1912 Rong family garden & top Jiangnan plum blossom park on Metro Line 2.",
+      "intro_long_zh": "由近代民族工商业巨擘荣宗敬、荣德生兄弟于1912年本着“为天下布芳馨”宏愿所建，背倚龙山、南临太湖，与杭州超山、苏州邓尉并称江南三大赏梅胜地。园内遍植万株梅树及百余花卉品种，保留积雪堂、宗敬别墅、天心台与古梅奇石景观；作为地铁2号线西端终点站直达的经典园林，无车自由行外宾前往极为省心。",
+      "intro_long_en": "Founded in 1912 by industrialists Rong Zongjing and Rong Desheng at the foot of Longshan Hill overlooking Lake Tai, Wuxi Plum Garden ranks among Jiangnan's top three plum-blossom parks. Explore thousands of winter-spring plum trees, historic Rong villas (Jixue Hall, Tianxin Pavilion), and sculpted rockeries. Directly served by Metro Line 2's western terminus (Meiyuan Kaiyuan Temple), making independent visits effortless.",
+      "visit_minutes": 150,
+      "best_time_zh": "12月下旬至1月赏蜡梅暗香、2月中旬至3月中旬盛梅花期最美，晴日上午光影清透",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wx_nianhuawan",
+      "city": "wuxi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "拈花湾禅意小镇",
+      "name_en": "Nianhuawan Zen Town (Lingshan Nianhuawan)",
+      "aliases_zh": [
+        "拈花湾",
+        "灵山小镇拈花湾"
+      ],
+      "aliases_en": [
+        "Nianhuawan Bay",
+        "Nianhua Bay"
+      ],
+      "address_zh": "江苏省无锡市滨湖区马山环山西路（太湖之滨、毗邻灵山胜境）",
+      "address_en": "Huanshan West Road, Mashan, Binhu District, Wuxi, Jiangsu (near Lingshan)",
+      "address_source": null,
+      "district_zh": "滨湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.nianhuawan.com/",
+          "https://en.wuxi.gov.cn/2026-04/03/c_1172961.htm"
+        ]
+      },
+      "official_url": "https://www.nianhuawan.com/",
+      "sources": [
+        "https://www.nianhuawan.com/",
+        "https://en.wuxi.gov.cn/2026-04/03/c_1172961.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官网实行动态日期票与“门票+客栈”组合定价，故 price_cny 留 null；马山距市区较远，夜游结束后返城建议提前约好网约车或入住小镇内客栈。",
+      "subcategory": "park",
+      "hours_zh": "日间及夜间光影演艺分时段开放（正门检票与晚间实景演出排期以官网 nianhuawan.com 当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "拈花湾官网 nianhuawan.com 或官方微信公众号/小程序实名购票及预订客栈套票",
+        "booking_url": "https://www.nianhuawan.com/"
+      },
+      "intro_short_zh": "太湖畔唐宋风禅意度假小镇，主打沉浸式夜间光影演艺与梵天花海。",
+      "intro_short_en": "Tang-Song style Zen resort town by Lake Tai famed for nightly light & lantern shows.",
+      "intro_long_zh": "坐落于太湖马山半岛、紧邻灵山胜境的禅意主题度假小镇，以唐宋古韵木构街巷、香月花街、梵天花海与禅意客栈著称。需明确预期：此地为现代精造的文旅度假区而非原生态古镇，但其夜间水幕光影秀、拈花塔亮灯、放灯互动演艺与四季花海极具仪式感，非常适合与灵山大佛串联为“日游灵山、夜宿或夜游拈花湾”的一日深度线。",
+      "intro_long_en": "On Mashan Peninsula minutes from Lingshan Grand Buddha, Nianhuawan is a crafted Tang-Song Zen resort village rather than an original ancient town. Its real draw comes after dusk: glowing pagodas, wooden lanes, seasonal flower fields, and immersive nighttime shows combining projections, dance, and lantern releases. Ideal as a late-afternoon-to-evening pairing with Lingshan, or an overnight stay.",
+      "visit_minutes": 240,
+      "best_time_zh": "下午15:00左右入园逛香月花街与花海，静待18:30后亮灯与多场夜间光影演艺",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wx_qingming_bridge_nanchang",
+      "city": "wuxi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "清名桥历史文化街区（南长街）",
+      "name_en": "Qingming Bridge Historic District & Nanchang Street",
+      "aliases_zh": [
+        "清名桥古运河景区",
+        "南长街",
+        "南下塘"
+      ],
+      "aliases_en": [
+        "Qingming Bridge Ancient Canal Scenic Area",
+        "Nanchang Street"
+      ],
+      "address_zh": "江苏省无锡市梁溪区南长街407号",
+      "address_en": "No. 407 Nanchang Street, Liangxi District, Wuxi, Jiangsu",
+      "address_source": "official",
+      "district_zh": "梁溪区",
+      "nearest_metro": {
+        "station_zh": "清名桥站 / 南禅寺站",
+        "station_en": "Qingming Bridge / Nanchan Temple Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.wuxi.gov.cn/2025-10/15/c_1132577.htm",
+          "https://en.wuxi.gov.cn/2025-10/14/c_1131668.htm",
+          "https://whc.unesco.org/en/list/1443/maps/"
+        ]
+      },
+      "official_url": "https://en.wuxi.gov.cn/2025-10/14/c_1131668.htm",
+      "sources": [
+        "https://en.wuxi.gov.cn/2025-10/15/c_1132577.htm",
+        "https://en.wuxi.gov.cn/2025-10/14/c_1131668.htm",
+        "https://en.wuxi.gov.cn/2015-01/30/c_403265.htm",
+        "https://whc.unesco.org/en/list/1443/maps/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "南长街西岸周末晚间游人极密集，过清名桥走东岸南下塘人少景美、拍摄清名桥全景倒影视角极佳。",
+      "subcategory": "street",
+      "hours_zh": "街区全天24小时免费开放（沿河商铺、茶馆与小展馆通常约09:00-22:00营业）",
+      "hours_source": "https://en.wuxi.gov.cn/2025-10/15/c_1132577.htm",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式历史街区全天免门票；古运河游船与个别内部专题展馆另行购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "世界遗产京杭大运河“江南水弄堂”，红灯笼倒映明代石拱清名桥。",
+      "intro_short_en": "UNESCO Grand Canal 'Water Alley' with Ming-era Qingming Bridge & lantern-lit Nanchang St.",
+      "intro_long_zh": "被誉为“江南水弄堂、运河绝版地”与大运河畔的露天博物馆，入选世界文化遗产中国大运河重要组成部分。跨塘桥至清名桥沿线保留白墙黛瓦枕河人家、明代单孔石拱清名桥、古窑群遗址与丝业工商业遗存；西岸南长街热闹繁华，东岸南下塘更为静谧古朴。傍晚蓝调时刻登桥俯瞰运河游船与两岸千盏红灯笼，是最经典的无锡夜色。",
+      "intro_long_en": "Celebrated as an open-air museum on a UNESCO-inscribed section of the Grand Canal, the Qingming Bridge district preserves Ming-era arched stonework, ancient kiln heritage, and canal-side white-walled homes. Bustling Nanchang Street lines the west bank with teahouses and boutiques, while quieter Nanxiatang across the water rewards slower wandering. Free 24/7—arrive at twilight as red lanterns reflect across passing canal boats.",
+      "visit_minutes": 150,
+      "best_time_zh": "17:30-21:00蓝调时刻至夜景亮灯最佳；建议从南禅寺一路步行至清名桥再折返南下塘",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wx_wux",
+      "city": "wuxi",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "无锡硕放机场（苏南硕放国际机场）",
+      "name_en": "Wuxi Shuofang International Airport (Sunan Shuofang Airport)",
+      "aliases_zh": [
+        "苏南硕放国际机场",
+        "硕放机场",
+        "无锡机场"
+      ],
+      "aliases_en": [
+        "Sunan Shuofang International Airport",
+        "Wuxi Airport"
+      ],
+      "address_zh": "江苏省无锡市新吴区硕放街道空港路（苏南硕放国际机场）",
+      "address_en": "Konggang Road, Shuofang Subdistrict, Xinwu District, Wuxi, Jiangsu",
+      "address_source": null,
+      "district_zh": "新吴区",
+      "nearest_metro": {
+        "station_zh": "硕放机场站",
+        "station_en": "Shuofang Airport Station",
+        "line": "3号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://en.wuxi.gov.cn/2026-04/14/c_1131409.htm",
+          "https://www.nia.gov.cn/n897453/c1688948/content.html",
+          "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html"
+        ]
+      },
+      "official_url": "https://en.wuxi.gov.cn/2026-04/14/c_1131409.htm",
+      "sources": [
+        "https://en.wuxi.gov.cn/2026-04/14/c_1131409.htm",
+        "https://en.wuxi.gov.cn/2026-04/14/c_1131410.htm",
+        "https://www.nia.gov.cn/n897453/c1688948/content.html",
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+        "https://www.xhby.net/content/s67617a87e4b033844ab1f2f7.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "国家移民管理局2026-08-20最新政策页与2024-12-17新增口岸公告确认苏南硕放机场240小时过境免签资格；en.wuxi.gov.cn 2026-04-14 官方指南核实地铁3号线及打车参考费用。",
+      "hub_type": "airport",
+      "code": "WUX",
+      "terminals": [
+        {
+          "name": "T1航站楼",
+          "note_zh": "主要保障国际及港澳台航班进出港与240小时过境免签口岸边检通关，衔接地铁3号线硕放机场站",
+          "note_en": "Handles international and regional flights plus 240-hour visa-free transit immigration; connected to Metro Line 3."
+        },
+        {
+          "name": "T2航站楼",
+          "note_zh": "主要保障国内主力航线进出港，经室内连廊与地下通道通达地铁3号线与地面出租车/网约车区",
+          "note_en": "Handles main domestic flights with indoor links to Metro Line 3, taxis, and DiDi pickup zones."
+        }
+      ],
+      "to_city_zh": [
+        "地铁3号线（最稳妥推荐）：从硕放机场站直达无锡火车站，经靖海站换乘2号线可达三阳广场（市中心）或无锡东站，票价约5-8元。",
+        "出租车或网约车（DiDi）：前往无锡市中心约30-45分钟，官方指南参考打车费约50-120元（视路段与时段而定）。"
+      ],
+      "to_city_en": [
+        "Metro Line 3 (recommended): direct from Shuofang Airport Station to Wuxi Railway Station (~5–8 CNY); transfer at Jinghai to Line 2 for Sanyang Plaza or Wuxi East Station.",
+        "Taxi or DiDi: ~30–45 minutes to downtown Wuxi (typically 50–120 CNY depending on traffic and destination); ensure the meter is used."
+      ],
+      "foreigner_tips_zh": [
+        "符合国家移民管理局240小时过境免签条件的外籍旅客，须持有效期护照及240小时内前往第三国（地区）已定妥座位的联程机票在T1口岸办理临时入境许可。",
+        "地铁自助购票机支持现金、支付宝与微信购买单程票；若航班深夜抵达需提前确认3号线末班车时间，停运后改乘正规出租车或DiDi。"
+      ],
+      "foreigner_tips_en": [
+        "Eligible travelers from 57 countries can apply for 240-hour (10-day) visa-free transit at T1 immigration with a confirmed onward ticket to a third country/region.",
+        "Check Metro Line 3's last train time for late arrivals; station ticket machines accept cash, Alipay, and WeChat Pay."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wx_wuxi_east_station",
+      "city": "wuxi",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "无锡东站",
+      "name_en": "Wuxi East Railway Station",
+      "aliases_zh": [
+        "高铁无锡东站"
+      ],
+      "aliases_en": [
+        "Wuxi East HSR Station",
+        "Wuxidong Railway Station"
+      ],
+      "address_zh": "江苏省无锡市锡山区安镇街道兴越路（京沪高铁无锡东站）",
+      "address_en": "Xingyue Road, Anzhen Subdistrict, Xishan District, Wuxi, Jiangsu",
+      "address_source": null,
+      "district_zh": "锡山区",
+      "nearest_metro": {
+        "station_zh": "无锡东站",
+        "station_en": "Wuxi East Railway Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.wuxi.gov.cn/2026-04/14/c_1131408.htm",
+          "https://www.12306.cn/en/index.html"
+        ]
+      },
+      "official_url": "https://en.wuxi.gov.cn/2026-04/14/c_1131408.htm",
+      "sources": [
+        "https://en.wuxi.gov.cn/2026-04/14/c_1131408.htm",
+        "https://en.wuxi.gov.cn/2026-04/14/c_1131410.htm",
+        "https://www.12306.cn/en/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "en.wuxi.gov.cn 2026-04-14 铁路与地铁官方英文指南（HTTP 200）核实车程与2号线衔接。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁2号线（最便捷）：站内地下直乘2号线往梅园开原寺方向，直达三阳广场（市中心核心换乘站）及梅园。",
+        "往返硕放机场：乘地铁2号线至靖海站换乘3号线直抵硕放机场站；打车至老城区约30-40分钟。"
+      ],
+      "to_city_en": [
+        "Metro Line 2 (easiest): board directly beneath the station toward Meiyuan Kaiyuan Temple for Sanyang Plaza (downtown) and Plum Garden.",
+        "To Shuofang Airport (WUX): take Line 2 to Jinghai Station and transfer to Line 3; taxis to central Wuxi take ~30–40 min."
+      ],
+      "foreigner_tips_zh": [
+        "购票时务必核对车票站名为“无锡东”还是“无锡”——两站相距较远，京沪高铁多停无锡东站，沪宁城际与普速车多停市中心无锡站。",
+        "12306购票后直接携实体护照原件刷闸机或走人工验证通道进站，无需另取纸质车票。"
+      ],
+      "foreigner_tips_en": [
+        "Double-check your ticket for Wuxi East (无锡东) vs. central Wuxi Station (无锡)—they are far apart on different rail lines.",
+        "Use your original passport at e-gates or staffed lanes (no paper ticket pickup required after 12306 booking)."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wx_wuxi_museum",
+      "city": "wuxi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "无锡博物院",
+      "name_en": "Wuxi Museum",
+      "aliases_zh": [
+        "无锡博物馆"
+      ],
+      "aliases_en": [
+        "Wuxi Municipal Museum"
+      ],
+      "address_zh": "江苏省无锡市梁溪区钟书路100号",
+      "address_en": "No. 100 Zhongshu Road, Liangxi District, Wuxi, Jiangsu",
+      "address_source": "official",
+      "district_zh": "梁溪区",
+      "nearest_metro": {
+        "station_zh": "清名桥站 / 太湖广场站",
+        "station_en": "Qingming Bridge / Taihu Square Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.wxmuseum.cn/Services/Details",
+          "https://en.wuxi.gov.cn/2025-10/14/c_1131993.htm"
+        ]
+      },
+      "official_url": "https://www.wxmuseum.cn/Services/Details",
+      "sources": [
+        "https://www.wxmuseum.cn/Services/Details",
+        "https://en.wuxi.gov.cn/2025-10/14/c_1131993.htm",
+        "https://en.wuxi.gov.cn/2025-10/15/c_1132577.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守 ADR-0018 官方独家场馆中立红线：partner_links: false、official_only: true，切勿通过第三方付费代约。建议外宾仍随身携带护照原件以备特殊临展或语音导览租借核验。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00-17:00（16:30停止入场）；每周一闭馆（国家法定节假日除外）",
+      "hours_source": "https://www.wxmuseum.cn/Services/Details",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "官方常年免费且个人常规免预约直接入馆（讲座活动与临展以官网 wxmuseum.cn 为准）",
+        "booking_url": "https://www.wxmuseum.cn/Services/Details"
+      },
+      "intro_short_zh": "免费免预约综合大馆，珍藏近4万件书画、宜兴紫砂、惠山泥人与工商文物。",
+      "intro_short_en": "Free walk-in museum showcasing ~40,000 works of calligraphy, Yixing teapots & clay art.",
+      "intro_long_zh": "坐落于太湖广场南侧古运河畔的大型综合博物院，馆藏近4万件文物，尤以明清书画名迹、宜兴紫砂壶、惠山泥人、吴地历史及中国民族工商业文物享誉江南，并设有科技与多主题常设展厅。根据馆方《参观须知》，基本陈列常年免费且个人观众无须提前预约即可直接经安检入馆（每周一闭馆，节假日除外），馆内亦提供免费储物柜及定时讲解。",
+      "intro_long_en": "Anchoring Taihu Square beside the Grand Canal, Wuxi Museum displays nearly 40,000 artifacts across 15 permanent galleries—highlighting classical calligraphy and painting, Yixing zisha clay teapots, Huishan clay figurines, and industrial heritage. Admission is completely FREE with walk-in entry (no advance booking needed for individuals; closed Mondays except public holidays). Free lockers available.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周五上午或雨天避暑/避雨最佳，可与临近的君来洲际、南长街串联",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wx_wuxi_station",
+      "city": "wuxi",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "无锡站",
+      "name_en": "Wuxi Railway Station",
+      "aliases_zh": [
+        "无锡火车站"
+      ],
+      "aliases_en": [
+        "Wuxi Train Station",
+        "Wuxi Central Station"
+      ],
+      "address_zh": "江苏省无锡市梁溪区兴源北路与车站路交会处（无锡站南北广场）",
+      "address_en": "Intersection of Xingyuan North Road & Chezhan Road (North/South Squares), Liangxi District, Wuxi",
+      "address_source": null,
+      "district_zh": "梁溪区",
+      "nearest_metro": {
+        "station_zh": "无锡火车站",
+        "station_en": "Wuxi Railway Station",
+        "line": "1号线 / 3号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.wuxi.gov.cn/2026-04/14/c_1131408.htm",
+          "https://www.12306.cn/en/index.html"
+        ]
+      },
+      "official_url": "https://en.wuxi.gov.cn/2026-04/14/c_1131408.htm",
+      "sources": [
+        "https://en.wuxi.gov.cn/2026-04/14/c_1131408.htm",
+        "https://en.wuxi.gov.cn/2026-04/14/c_1131410.htm",
+        "https://www.12306.cn/en/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "en.wuxi.gov.cn 2026-04-14 铁路与地铁指南（HTTP 200）核实线路及地铁1/3号线换乘。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁1号线：站内直乘2站即达三阳广场市中心，继续南行直抵南禅寺、清名桥与太湖广场。",
+        "地铁3号线：直达硕放机场站（全程无需换乘），也可在站前公交枢纽搭乘景区线路往鼋头渚或灵山。"
+      ],
+      "to_city_en": [
+        "Metro Line 1: 2 stops south to downtown Sanyang Plaza, continuing directly to Nanchan Temple, Qingming Bridge, and Taihu Square.",
+        "Metro Line 3: direct no-transfer ride to Shuofang Airport (WUX); buses outside the station also serve lakeside sights."
+      ],
+      "foreigner_tips_zh": [
+        "从上海站/上海西站/苏州站/南京站乘沪宁城际动车首选直达市中心的“无锡站”，可省去无锡东站进城时间。",
+        "无锡站分南广场与北广场，打车或约DiDi时先按站内指示明确南北广场上车点；乘车请携护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "When booking intercity trains from Shanghai, Suzhou, or Nanjing, choosing central Wuxi Station (无锡) saves significant transfer time into downtown.",
+        "The station has North and South Squares—check signs carefully before calling a DiDi, and carry your physical passport for rail gates."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wx_yuantouzhu",
+      "city": "wuxi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "太湖鼋头渚风景区",
+      "name_en": "Yuantouzhu Scenic Area (Turtle Head Isle, Lake Tai)",
+      "aliases_zh": [
+        "鼋头渚",
+        "无锡鼋头渚",
+        "太湖仙岛"
+      ],
+      "aliases_en": [
+        "Turtle Head Isle",
+        "Yuantouzhu Park"
+      ],
+      "address_zh": "江苏省无锡市滨湖区鼋渚路1号",
+      "address_en": "No. 1 Yuanzhu Road, Binhu District, Wuxi, Jiangsu",
+      "address_source": "official",
+      "district_zh": "滨湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.wuxi.gov.cn/2025-10/15/c_1132577.htm",
+          "https://en.wuxi.gov.cn/2025-10/14/c_1131672.htm"
+        ]
+      },
+      "official_url": "https://en.wuxi.gov.cn/2025-10/14/c_1131672.htm",
+      "sources": [
+        "https://en.wuxi.gov.cn/2025-10/15/c_1132577.htm",
+        "https://en.wuxi.gov.cn/2025-10/14/c_1131672.htm",
+        "http://www.ytz.com.cn/service.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "景区官网 ytz.com.cn 仅支持 http（HTTPS 证书域名不匹配），故 official_url 与 hours_source 优先引用无锡市政府英文网 HTTPS 页，http://www.ytz.com.cn/service.html 保留于 sources；夜樱等特别活动另行售票。",
+      "subcategory": "park",
+      "hours_zh": "常规08:00-16:30（节假日、旺季及樱花季夜樱延时开放以景区当日公告为准）",
+      "hours_source": "https://en.wuxi.gov.cn/2025-10/15/c_1132577.htm",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 90,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区官方微信公众号或现场窗口实名购票（90元含往返太湖仙岛客渡船；园内接驳车另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "太湖头号5A绝景半岛与世界级赏樱胜地，90元门票含太湖仙岛渡船。",
+      "intro_short_en": "Lake Tai's iconic 5A peninsula & famed cherry-blossom park (90 CNY includes island ferry).",
+      "intro_long_zh": "因巨石突入太湖宛如神龟昂首而得名，素有“太湖佳绝处，毕竟在鼋头”之誉，是无锡头号自然山水与园林名片。景区涵盖长春桥、樱花谷、鹿顶山观景阁、江南兰苑及湖心太湖仙岛（常规90元大门票已含往返渡船）。3月下旬至4月上旬数万株染井吉野樱盛放堪称亚洲顶级花事，冬季则可乘船观赏西伯利亚红嘴鸥伴飞；景区距地铁较远，建议乘公交1路/乐游1号线或早间打车前往。",
+      "intro_long_en": "Named for a rocky headland jutting into Lake Tai like a turtle's head, 5A Yuantouzhu is Wuxi's crown jewel. Standard 90 CNY admission includes the ferry across Lake Tai to Taihu Fairy Island, plus classical pavilions, Changchun Bridge, and hilltop views. Late March to early April brings one of Asia's top cherry-blossom spectacles (arrive before 08:00 to beat crowds); winter brings migrating seagulls.",
+      "visit_minutes": 240,
+      "best_time_zh": "3月下旬至4月上旬赏染井吉野樱（务必08:00前入园避团客与堵车）；11-2月观太湖红嘴鸥",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

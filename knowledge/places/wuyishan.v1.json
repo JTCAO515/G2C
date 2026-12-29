@@ -1,0 +1,366 @@
+{
+  "version": "g2c-places.1",
+  "city": "wuyishan",
+  "places": [
+    {
+      "id": "pl_wys_dahongpao_scenic",
+      "city": "wuyishan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大红袍景区与岩骨花香漫游道",
+      "name_en": "Da Hong Pao Scenic Area & Rock Tea Walking Trail",
+      "aliases_zh": [
+        "大红袍母树",
+        "岩骨花香漫游道",
+        "水帘洞步游道"
+      ],
+      "aliases_en": [
+        "Mother Da Hong Pao Tea Trees",
+        "Yangu Huaxiang Trail"
+      ],
+      "address_zh": "福建省南平市武夷山市武夷山风景名胜区九龙窠峡谷（近北入口）",
+      "address_en": "Jiulongke Gorge (near North Entrance), Wuyishan Scenic Area, Nanping, Fujian",
+      "address_source": null,
+      "district_zh": "武夷山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://tyj.fujian.gov.cn/ztzl/mcll/bmls/202605/t20260506_7144729.htm"
+        ]
+      },
+      "official_url": "https://wysgjgy.fujian.gov.cn/gygk/",
+      "sources": [
+        "https://tyj.fujian.gov.cn/ztzl/mcll/bmls/202605/t20260506_7144729.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "大红袍母树现受严格保护不再采摘售卖，购买岩茶时请理性甄别商家宣传。",
+      "subcategory": "park",
+      "hours_zh": "随武夷山主景区开放（约16:00停止检票入内）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "包含在武夷山主景区实名入园权益及观光车路线内",
+        "booking_url": null
+      },
+      "intro_short_zh": "深藏九龙窠崖壁的传奇大红袍母树所在地，连结水帘洞的“岩骨花香漫游道”茶园幽静迷人",
+      "intro_short_en": "Home to the legendary cliffside Da Hong Pao mother tea bushes and the lush gorge trail.",
+      "intro_long_zh": "大红袍景区坐落于武夷山北部九龙窠峡谷深处，悬崖石缝间生长着百年大红袍母树（现已列为重点保护对象停止采摘），是世界乌龙茶文化的重要朝圣地。沿着全长平缓、林荫葱郁的“岩骨花香漫游道”徒步前往水帘洞，沿途遍布正岩坑涧茶园、流泉飞瀑与山崖摩崖刻字，氛围极为惬意。",
+      "intro_long_en": "Nestled inside mist-draped Jiulongke Gorge, this scenic canyon protects the historic cliff-clinging Da Hong Pao mother tea trees—icons of Wuyi Rock Tea (Yancha). The gentle 'Rock Bone & Floral Fragrance' trail winds past terraced stone-walled tea gardens, mossy streams, and dramatic overhangs all the way to Water Curtain Cave.",
+      "visit_minutes": 150,
+      "best_time_zh": "4至5月春茶季谷中焙茶香漫溢；夏季午后峡谷荫凉避暑极佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wys_jiuqu_bamboo_rafting",
+      "city": "wuyishan",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "九曲溪竹筏漂流",
+      "name_en": "Nine-Bend River Bamboo Rafting",
+      "aliases_zh": [
+        "九曲溪漂流",
+        "星村竹筏码头"
+      ],
+      "aliases_en": [
+        "Jiuqu River Bamboo Raft",
+        "Jiuquxi Rafting"
+      ],
+      "address_zh": "福建省南平市武夷山市武夷山风景名胜区星村竹筏码头（终点武夷宫）",
+      "address_en": "Xingcun Bamboo Raft Pier (ending at Wuyi Palace), Wuyishan Scenic Area, Fujian",
+      "address_source": null,
+      "district_zh": "武夷山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/911/"
+        ]
+      },
+      "official_url": "https://wysgjgy.fujian.gov.cn/gygk/",
+      "sources": [
+        "https://wysgjgy.fujian.gov.cn/gygk/",
+        "https://mzt.fj.gov.cn/gk/wpldq/202606/t20260615_7162932.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "上筏须严格按预约趟次抵达星村码头；夏季做好防晒与手机防水袋保护；遇汛期暴雨可能临时停航。",
+      "subcategory": "boat_tour",
+      "hours_zh": "按每日排班趟次发筏（下午通常16:00左右停止检票，以预约趟次与当日水位公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "武夷山最具代表性的体验：乘6人传统竹筏顺清澈九曲溪漂流约7.5公里、90分钟",
+      "intro_short_en": "Wuyishan's signature 1.5-hour, 7.5-km drift aboard a traditional six-seat bamboo raft.",
+      "intro_long_zh": "九曲溪自西向东九曲回环，乘两位筏工撑篙的传统竹筏由星村码头顺流而下至武夷宫，全程约7.5公里、耗时约1.5小时。沿途仰望玉女峰、大王峰、晒布岩与千年悬棺遗迹，体验“人在画中游”的山水意境。竹筏票极紧俏，务必提前数日按护照信息实名预约并准点登筏。",
+      "intro_long_en": "Poling downstream from Xingcun Pier to Wuyi Palace, two local oarsmen guide each six-passenger bamboo raft across 7.5 km of crystal-clear rapids and calm pools beneath Jade Maiden Peak, Dawang Peak, and ancient hanging coffins. Tickets are strictly timed and sell out quickly; schedule rafting on your first day in case heavy rain forces a weather delay.",
+      "booking": "required",
+      "booking_channel_zh": "“中国武夷山”官方微信公众号提前实名锁定具体发筏趟次（单票参考130元/人，须另配景区观光车票）",
+      "duration_minutes": 120,
+      "language_support": null,
+      "price_cny": 130,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wys_langu_smoked_goose",
+      "city": "wuyishan",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "三姑度假区岚谷熏鹅与武夷农家菜片区",
+      "name_en": "Sangu Resort Langu Smoked Goose & Wuyi Cuisine Strip",
+      "aliases_zh": [
+        "岚谷熏鹅",
+        "三姑美食街",
+        "武夷山风味菜"
+      ],
+      "aliases_en": [
+        "Langu Smoked Goose Dining",
+        "Wuyishan Local Food"
+      ],
+      "address_zh": "福建省南平市武夷山市三姑度假区三姑街与大王峰南路沿线",
+      "address_en": "Sangu Street & South Dawangfeng Road, Sangu Resort, Wuyishan, Fujian",
+      "address_source": null,
+      "district_zh": "武夷山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202407/t20240709_6480849.htm"
+        ]
+      },
+      "official_url": "https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202407/t20240709_6480849.htm",
+      "sources": [
+        "https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202407/t20240709_6480849.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "熏鹅风味偏咸香微辣至中辣，对辣度敏感的游客可提前询问有无不辣/微辣款。",
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "品尝武夷山招牌非遗美食岚谷熏鹅、清蒸九曲红眼睛鱼、红菇豆腐汤与紫溪粉的集中街区。",
+      "intro_short_en": "Sangu Resort's dining core for trying tea-smoked Langu Goose.",
+      "intro_long_zh": "岚谷熏鹅是武夷山最具代表性的地理标志美食，选用当地散养白鹅，经香料卤煮后再以茶叶、米糠等慢熏而成，肉质紧实、烟熏茶香与辣意层层递进。三姑街沿线云集多家知名熏鹅老店与闽北土菜馆，搭配清蒸红眼睛溪鱼、野生红菇炖汤、茶香鸡与紫溪粉，构成最地道的武夷山味觉记忆。",
+      "intro_long_en": "Langu Smoked Goose—locally raised white goose braised in spices and slow-smoked over tea leaves and rice husks—is Wuyishan's signature culinary pride. Restaurants lining Sangu Street serve it alongside delicate steamed red-eye river fish, wild red-mushroom broth, tea-leaf chicken, and Zixi rice noodles.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wys_national_park",
+      "city": "wuyishan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "武夷山风景名胜区（武夷山国家公园主景区）",
+      "name_en": "Mount Wuyi Scenic Area (Wuyishan National Park)",
+      "aliases_zh": [
+        "武夷山主景区",
+        "武夷山国家公园"
+      ],
+      "aliases_en": [
+        "Mount Wuyi UNESCO Site",
+        "Wuyi Mountain National Park"
+      ],
+      "address_zh": "福建省南平市武夷山市武夷山风景名胜区（分南入口、北入口游客中心）",
+      "address_en": "South & North Visitor Centers, Wuyishan, Nanping, Fujian",
+      "address_source": null,
+      "district_zh": "武夷山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/911/"
+        ]
+      },
+      "official_url": "https://wysgjgy.fujian.gov.cn/gygk/",
+      "sources": [
+        "https://whc.unesco.org/en/list/911/",
+        "https://wysgjgy.fujian.gov.cn/gygk/",
+        "https://worldheritageoutlook.iucn.org/explore-sites/mount-wuyi"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "外籍游客务必随身携带护照原件用于实名闸机或人工核验；南入口近天游峰/九曲溪，北入口近大红袍/水帘洞。",
+      "subcategory": "history",
+      "hours_zh": "旺季（3月1日-10月31日）06:30-18:00；淡季（11月1日-次年2月28日）07:00-17:00（部分子景点16:00左右停止入园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 70,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“中国武夷山”官方微信公众号/小程序实名预约（常态免大门票期须购景区观光车票：1日约70元至3日约95元；九曲溪竹筏另购）",
+        "booking_url": null
+      },
+      "intro_short_zh": "世界文化自然双遗产与中国首批国家公园，以“碧水丹山”丹霞奇峰",
+      "intro_short_en": "A UNESCO Mixed Heritage site and National Park celebrated for red Danxia sandstone.",
+      "intro_long_zh": "武夷山于1999年入选《世界遗产名录》，并被列入中国首批国家公园，保存着同纬度面积最大、最完整的中亚热带原生森林生态系统。主景区涵盖天游峰、九曲溪、武夷宫、大红袍、水帘洞、一线天与虎啸岩等精华片区，内部禁行社会车辆，必须凭实名证件购景区环保观光车通票串联游览。",
+      "intro_long_en": "Inscribed by UNESCO in 1999, Mount Wuyi protects one of the most intact subtropical forest ecosystems at its latitude alongside dramatic Danxia cliffs and the historical cradle of Zhu Xi's Neo-Confucianism. Private vehicles are banned inside the core scenic area; visitors ride mandatory eco-shuttle buses linking Tianyou Peak, Nine-Bend River, Wuyi Palace, and the Da Hong Pao tea cliffs.",
+      "visit_minutes": 480,
+      "best_time_zh": "春秋两季（4-5月采茶季、10-11月秋高气爽）体验最佳；建议安排2至3天慢游",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wys_tianyou_peak",
+      "city": "wuyishan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "天游峰",
+      "name_en": "Tianyou Peak (Heavenly Tour Peak)",
+      "aliases_zh": [
+        "武夷第一胜地"
+      ],
+      "aliases_en": [
+        "Cliff of Heaven",
+        "Tianyoufeng"
+      ],
+      "address_zh": "福建省南平市武夷山市武夷山风景名胜区六曲溪北",
+      "address_en": "North bank of the Sixth Bend, Wuyishan Scenic Area, Nanping, Fujian",
+      "address_source": null,
+      "district_zh": "武夷山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://mzt.fj.gov.cn/gk/wpldq/202606/t20260615_7162932.htm"
+        ]
+      },
+      "official_url": "https://wysgjgy.fujian.gov.cn/gygk/",
+      "sources": [
+        "https://mzt.fj.gov.cn/gk/wpldq/202606/t20260615_7162932.htm",
+        "https://wysgjgy.fujian.gov.cn/gygk/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "登山阶梯较窄且坡度陡，旺季容易拥堵，恐高或体力有限者需量力而行。",
+      "subcategory": "park",
+      "hours_zh": "随武夷山主景区开放（旺季06:30-18:00，淡季07:00-17:00）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "包含在武夷山主景区实名入园权益与观光车路线内，不另收小门票",
+        "booking_url": null
+      },
+      "intro_short_zh": "“武夷第一胜地”，沿绝壁攀登八百余级石阶至顶，可俯瞰九曲溪大拐弯与云海群峰。",
+      "intro_short_en": "Known as the premier viewpoint of Mount Wuyi, rewarding a steep climb of 800+ cliffside.",
+      "intro_long_zh": "天游峰独出群峰、三面环水，明代旅行家徐霞客赞其“不临溪而能尽九溪之胜”。游客可从南入口乘景区环保车抵天游峰站点，沿依崖开凿的石阶拾级而上（单行上山、后山下山），登顶一览亭即可将碧绿如带的九曲溪竹筏与丹霞绝壁尽收眼底，雨后初晴更易邂逅云海奇观。",
+      "intro_long_en": "Rising sheer above the Sixth Bend, Tianyou Peak earned praise from Ming geographer Xu Xiake for commanding the entire river panorama without descending to the water. Climbing more than 800 steep sandstone steps leads to the summit pavilion overlooking bamboo rafts drifting far below and misty peaks stretching to the horizon.",
+      "visit_minutes": 150,
+      "best_time_zh": "建议清晨07:00前趁凉爽且少团客时登顶，雨后初晴云海概率最高",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wys_xiamei_ancient_village",
+      "city": "wuyishan",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "下梅古民居",
+      "name_en": "Xiamei Ancient Village",
+      "aliases_zh": [
+        "下梅村",
+        "万里茶道起点"
+      ],
+      "aliases_en": [
+        "Xiamei Ancient Residence",
+        "Ten-Thousand-Li Tea Road Origin"
+      ],
+      "address_zh": "福建省南平市武夷山市武夷街道下梅村",
+      "address_en": "Xiamei Village, Wuyi Subdistrict, Wuyishan, Nanping, Fujian",
+      "address_source": null,
+      "district_zh": "武夷山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wysgjgy.fujian.gov.cn/gygk/",
+      "sources": [
+        "https://wysgjgy.fujian.gov.cn/gygk/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "独立于武夷山主景区门票之外，须单独购票。",
+      "subcategory": "history",
+      "hours_zh": "08:00-17:30（17:30停止入场，以景区现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 60,
+        "closed_weekdays": [],
+        "booking_channel_zh": "现场购票或在线旅游平台购票（参考价约48-60元/人）",
+        "booking_url": null
+      },
+      "intro_short_zh": "清代晋商“万里茶道”重要起点古村，当溪穿村而过",
+      "intro_short_en": "A Ming–Qing riverside village that served as a historic starting point of the Tea Road.",
+      "intro_long_zh": "下梅村距武夷山三姑度假区约8至12公里，清代因茶市繁盛而成为晋商将武夷茶远销中亚与欧洲的“万里茶道”重要起点之一。人工开凿的当溪穿村流淌，两岸留存邹氏家祠、大夫第等数十座融徽派马头墙与闽北木构于一体的深宅大院，门楼砖雕、窗棂木雕精美绝伦，且商业化程度远低于热门古镇。",
+      "intro_long_en": "Located 8–12 km from Sangu Resort, Xiamei flourished in the Qing dynasty when Shanxi merchants gathered Wuyi teas here for the overland Tea Road toward Russia and Europe. A narrow canal runs through the village past merchant courtyards like the Zou Ancestral Hall, rich in brick, stone, and wood carvings.",
+      "visit_minutes": 120,
+      "best_time_zh": "上午光线柔和、村民生活气息浓厚，建议打车往返",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

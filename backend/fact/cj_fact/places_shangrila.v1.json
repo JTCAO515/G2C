@@ -1,0 +1,505 @@
+{
+  "version": "g2c-places.1",
+  "city": "shangrila",
+  "places": [
+    {
+      "id": "pl_xg_banyan_tree_ringha",
+      "city": "shangrila",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "香格里拉仁安悦榕庄",
+      "name_en": "Banyan Tree Ringha",
+      "aliases_zh": [
+        "仁安悦榕庄"
+      ],
+      "aliases_en": [
+        "Banyan Tree Shangri-La"
+      ],
+      "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇红坡村（仁安河谷）",
+      "address_en": "Hong Po Village, Jian Tang Town, Shangri-La City, Diqing, Yunnan 674400",
+      "address_source": null,
+      "district_zh": "香格里拉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.banyantree.com/china/ringha"
+        ]
+      },
+      "official_url": "https://www.banyantree.com/china/ringha",
+      "sources": [
+        "https://www.banyantree.com/china/ringha"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "resort_hotel",
+      "intro_short_zh": "藏于原始森林与雪山溪谷的百年藏式农舍改造奢华隐世酒店",
+      "intro_short_en": "Secluded luxury valley sanctuary crafted from relocated traditional Tibetan farmhouses.",
+      "intro_long_zh": "仁安悦榕庄选址海拔约3,200米的仁安河谷，将数十栋传统藏式木屋农舍原貌迁建修复，保留粗犷松木梁柱与手工木雕，同时融入现代暖气、超大手工木桶泡池及藏式草本水疗，是远离城市喧嚣的经典高原秘境居所。",
+      "intro_long_en": "Hidden in the forested Ringha Valley 30 minutes from town, Banyan Tree Ringha repurposes authentic two-story Tibetan timber farmhouses into warm luxury lodges complete with handcrafted wooden soaking tubs, roaring hearths, and guided valley walks.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xg_diqing_museum",
+      "city": "shangrila",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "迪庆藏族自治州博物馆",
+      "name_en": "Diqing Tibetan Autonomous Prefecture Museum",
+      "aliases_zh": [
+        "迪庆州博物馆",
+        "香格里拉博物馆"
+      ],
+      "aliases_en": [
+        "Diqing Museum"
+      ],
+      "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇独克宗古城月光广场旁（达拉廊127号）",
+      "address_en": "No. 127 Dalalang (beside Moonlight Square, Dukezong Ancient Town), Shangri-La City, Diqing, Yunnan",
+      "address_source": "official",
+      "district_zh": "香格里拉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.dqbwg.cn/"
+        ]
+      },
+      "official_url": "https://www.dqbwg.cn/",
+      "sources": [
+        "https://www.dqbwg.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方免费公立博物馆，严格遵守商业中立。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（以官网当日公告为准）；周一闭馆",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "持有效证件免费入馆参观（官网 dqbwg.cn 查询最新特展与开放公告）",
+        "booking_url": "https://www.dqbwg.cn/"
+      },
+      "intro_short_zh": "坐落月光广场畔的迪庆文化窗口，系统呈现三江并流自然生态、茶马古道历史与藏族",
+      "intro_short_en": "Free prefectural museum on Dukezong's Moonlight Square exploring Three Parallel Rivers.",
+      "intro_long_zh": "迪庆藏族自治州博物馆设有“自然的香格里拉”“历史的香格里拉”“文化的香格里拉”等常设展厅，全面解读康巴藏区多民族共生格局、唐卡艺术与茶马互市脉络，与龟山大转经筒仅数步之遥。",
+      "intro_long_en": "Right beside Moonlight Square and Guishan Park, Diqing Museum anchors Shangri-La's scenic wonders with galleries dedicated to alpine ecology, ancient Tea Horse Road trade, Tibetan Buddhism, and regional ethnic traditions.",
+      "visit_minutes": 75,
+      "best_time_zh": "抵香格里拉第一天午后平地漫步参观，周二至周日开放。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xg_hotel_indigo",
+      "city": "shangrila",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "迪庆月光城英迪格酒店",
+      "name_en": "Hotel Indigo Diqing Moonlight City",
+      "aliases_zh": [
+        "香格里拉英迪格酒店"
+      ],
+      "aliases_en": [
+        "IHG Hotel Indigo Diqing"
+      ],
+      "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇金龙社区东环廊1000号（独克宗古城制高点）",
+      "address_en": "No. 1000 East Corridor, Jinlong Community, Jiantang Town, Shangri-La City, Diqing, Yunnan",
+      "address_source": "official",
+      "district_zh": "香格里拉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/hotelindigo/hotels/cn/zh/diqing/digdq/hoteldetail/amenities"
+        ]
+      },
+      "official_url": "https://www.ihg.com/hotelindigo/hotels/cn/zh/diqing/digdq/hoteldetail/amenities",
+      "sources": [
+        "https://www.ihg.com/hotelindigo/hotels/cn/zh/diqing/digdq/hoteldetail/amenities"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_hotel",
+      "intro_short_zh": "矗立独克宗古城制高点的IHG邻间美学酒店，直望龟山大转经筒",
+      "intro_short_en": "Design-forward IHG boutique hotel overlooking Dukezong's Giant Prayer Wheel with radiant.",
+      "intro_long_zh": "迪庆月光城英迪格酒店将茶马古道、唐卡色彩与藏式庭院巧妙转化为当代设计语汇，地理优势在于既可推窗平视大转经筒与古城全貌，步行数分钟即入古城觅食，又享有国际连锁品牌的供暖供氧硬件与外卡支付便利。",
+      "intro_long_en": "Perched directly above Dukezong Ancient Town, Hotel Indigo Diqing pairs vibrant Tibetan-inspired contemporary design with heated floors, portable room oxygen amenities, international card acceptance, and immediate walking access to Moonlight Square.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xg_nixi_pottery",
+      "city": "shangrila",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "尼西汤堆村黑陶非遗文化体验",
+      "name_en": "Nixi Tangdui Village — National Intangible Heritage Tibetan Black Pottery",
+      "aliases_zh": [
+        "尼西黑陶",
+        "汤堆村黑陶作坊"
+      ],
+      "aliases_en": [
+        "Nixi Black Pottery Village"
+      ],
+      "address_zh": "云南省迪庆藏族自治州香格里拉市尼西乡汤堆村（距香格里拉城区约30余公里，沿214国道）",
+      "address_en": "Tangdui Village, Nixi Township (~30 km north of Shangri-La along G214), Diqing, Yunnan",
+      "address_source": null,
+      "district_zh": "香格里拉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ynxc.gov.cn/html/2025/wenwuhewenhuayichanbaohuzuoyong_0718/3026429.html"
+        ]
+      },
+      "official_url": "https://www.ynxc.gov.cn/html/2025/wenwuhewenhuayichanbaohuzuoyong_0718/3026429.html",
+      "sources": [
+        "https://www.ynxc.gov.cn/html/2025/wenwuhewenhuayichanbaohuzuoyong_0718/3026429.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": "村落全天开放；黑陶非遗作坊及研展中心常规白天营业（建议约 09:00-17:30 前往）",
+      "hours_source": null,
+      "intro_short_zh": "逾两千年历史的国家级非遗“尼西黑陶”发源村，以传统露天柴烧渗碳技艺制成",
+      "intro_short_en": "2,000-year-old highland craft village preserving National Intangible Heritage Tibetan.",
+      "intro_long_zh": "汤堆村坐落于金沙江畔河谷（海拔低于城区，气候更温和），家家户户传承千年的木拍手工制陶与露天松枝焖烧技艺，出品的尼西黑陶耐明火炖煮且传热柔和。参观完非遗作坊后，务必在乡间小馆品尝一锅以本地黑陶慢炖的招牌“尼西土鸡煲”。",
+      "intro_long_en": "Nestled along Highway G214 en route toward Balagezong and Meili Snow Mountain, Tangdui Village maintains a 2,000-year-old wheel-free paddling and open-fire smoking craft producing lustrous black earthenware—famous locally for slow-simmering fragrant Nixi clay-pot highland chicken.",
+      "booking": "none",
+      "booking_channel_zh": "免费入村观摩；如需动手体验黑陶塑形可与非遗传承人作坊预约付费",
+      "duration_minutes": 90,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xg_peoples_hospital",
+      "city": "shangrila",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "迪庆藏族自治州人民医院（24小时急诊与高海拔安全就医参考）",
+      "name_en": "Diqing Tibetan Autonomous Prefecture People's Hospital (24h Emergency Reference)",
+      "aliases_zh": [
+        "迪庆州人民医院"
+      ],
+      "aliases_en": [
+        "Diqing People's Hospital Shangri-La"
+      ],
+      "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇池慈卡街19号",
+      "address_en": "No. 19 Chicika Street, Jiantang Town, Shangri-La City, Diqing, Yunnan",
+      "address_source": "official",
+      "district_zh": "香格里拉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.dqzrmyy.cn/"
+        ]
+      },
+      "official_url": "https://www.dqzrmyy.cn/",
+      "sources": [
+        "https://www.dqzrmyy.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守医疗非诊疗红线：仅收录公立医院公开地址、急诊电话与非医疗高反安全守则，零药物推荐。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊科 24小时全天候接诊（急救电话 120；总机参考 0887-8222022）",
+      "hours_source": null,
+      "intro_short_zh": "香格里拉城区核心公立综合医院24小时急诊公开入口，紧邻独克宗片区",
+      "intro_short_en": "Shangri-La's main public general hospital offering 24-hour emergency services (dial 120).",
+      "intro_long_zh": "迪庆藏族自治州人民医院位于香格里拉市池慈卡街19号，距离独克宗古城车程仅几分钟，提供全天候急诊服务。香格里拉城区海拔约3,280米（普达措及石卡雪山更高），非医疗安全常识包括：初抵24小时内放缓行动、充分休息与补水、避免饮酒和剧烈奔跑、注意昼夜温差防寒；若出现严重持续头痛、呕吐、意识模糊或静息呼吸困难，务必及时前往医院急诊评估或向低海拔丽江方向下撤。",
+      "intro_long_en": "Located at 19 Chicika Street minutes from Dukezong, Diqing People's Hospital provides 24-hour emergency care (emergency line: 120; switchboard: 0887-8222022). Non-medical high-altitude safety reminders at ~3,280m: pace yourself on day one, stay warm and hydrated, avoid alcohol and strenuous exertion, and seek prompt medical evaluation or descend toward lower-elevation Lijiang if severe headache, vomiting, confusion.",
+      "services_zh": "【纯公开紧急就医入口与非医疗高海拔安全提示，零药物处方建议】迪庆州核心综合三级乙等公立医院，设有24小时急诊科",
+      "needs_passport": null,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xg_pudacuo",
+      "city": "shangrila",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "普达措国家公园（“三江并流”世界自然遗产片区）",
+      "name_en": "Pudacuo National Park (UNESCO Three Parallel Rivers Region)",
+      "aliases_zh": [
+        "香格里拉普达措",
+        "属都湖",
+        "碧塔海"
+      ],
+      "aliases_en": [
+        "Potatso National Park"
+      ],
+      "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇红坡村（215省道旁，距市区约22公里）",
+      "address_en": "East suburb of Shangri-La (off S215, ~22 km from downtown), Diqing, Yunnan",
+      "address_source": null,
+      "district_zh": "香格里拉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1083/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/1083/",
+      "sources": [
+        "https://whc.unesco.org/en/list/1083/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "海拔高于市区（约3,600-3,800米），栈道步行请放缓节奏并随身带温水；勿投喂野生松鼠或破坏草甸。",
+      "subcategory": "park",
+      "hours_zh": "08:00-16:00（淡旺季微调，以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 138,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“普达措国家公园”官方微信公众号或景区售票口购票（含环保观光车约138-170元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "中国大陆首个国家公园，坐落“三江并流”世界自然遗产核心带",
+      "intro_short_en": "China's first national park within the UNESCO Three Parallel Rivers area.",
+      "intro_long_zh": "普达措国家公园完整保留了亚高山湖泊湿地与寒温带原始森林生态系统。游客乘环保车深入园区，沿属都湖约3.3公里木栈道平缓徒步，可见清冽湖水、树挂松萝、悠闲松鼠与草甸牦牛，春赏杜鹃、夏观花海、秋染狼毒红叶、冬卧皑皑白雪。",
+      "intro_long_en": "Set inside the UNESCO-listed Three Parallel Rivers of Yunnan Protected Areas, Pudacuo preserves subalpine wetlands, old-growth conifers draped in lichen, and glassy Shudu Lake. Level wooden boardwalks and park eco-shuttles make high-elevation nature accessible across all four seasons.",
+      "visit_minutes": 240,
+      "best_time_zh": "5-6月高山杜鹃花海与9月下旬-10月秋色狼毒花、彩林最惊艳；气温偏低须带防风保暖外套。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xg_railway_station",
+      "city": "shangrila",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "香格里拉站（丽香铁路高海拔客运站·3,276米）",
+      "name_en": "Shangri-La Railway Station (Lijiang–Shangri-La Railway — 3,276m)",
+      "aliases_zh": [
+        "香格里拉高铁站",
+        "香格里拉火车站"
+      ],
+      "aliases_en": [
+        "Xianggelila Railway Station"
+      ],
+      "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇（距独克宗古城约15-20分钟车程）",
+      "address_en": "Jiantang Town (~15–20 min from Dukezong), Shangri-La City, Diqing, Yunnan",
+      "address_source": null,
+      "district_zh": "香格里拉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/leftTicket/init"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/leftTicket/init",
+      "sources": [
+        "https://kyfw.12306.cn/otn/leftTicket/init"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "初抵3,276米站台后请缓步出站，避免拎重箱奔跑；外籍旅客持护照于12306实名购票。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xg_songtsam_linka",
+      "city": "shangrila",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "香格里拉松赞林卡酒店",
+      "name_en": "Songtsam Linka Retreat Shangri-La",
+      "aliases_zh": [
+        "松赞林卡",
+        "松赞香格里拉林卡"
+      ],
+      "aliases_en": [
+        "Songtsam Shangri-La Linka"
+      ],
+      "address_zh": "云南省迪庆藏族自治州香格里拉市建塘镇松赞林寺旁（克纳村）",
+      "address_en": "Next to Songzanlin Monastery (Kena Village), Jiantang Town, Shangri-La City, Diqing, Yunnan",
+      "address_source": null,
+      "district_zh": "香格里拉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.songtsam.com/en/contact"
+        ]
+      },
+      "official_url": "https://www.songtsam.com/en/contact",
+      "sources": [
+        "https://www.songtsam.com/en/contact"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "boutique_hotel",
+      "intro_short_zh": "蜚声海外的藏式奢华精品度假酒店，隐于松赞林寺旁青稞田畔，推窗即见金顶与群山牧歌。",
+      "intro_short_en": "Internationally acclaimed Tibetan luxury boutique retreat overlooking Songzanlin.",
+      "intro_long_zh": "香格里拉松赞林卡酒店依山势错落建有传统藏式石木院落，室内陈设手工藏毯、铜器与古董木雕，配备壁炉与地暖。品牌以深入在地的藏族管家文化体验和跨省滇藏精品路线服务闻名全球高端旅行者。",
+      "intro_long_en": "Set among barley fields facing Ganden Sumtseling Monastery, Songtsam Linka pairs museum-worthy Tibetan woodwork, handwoven carpets, and crackling fireplaces with deeply personal English-speaking Tibetan hospitality.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xg_tiger_leaping_gorge",
+      "city": "shangrila",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "虎跳峡景区（香格里拉段·上虎跳与高路徒步）",
+      "name_en": "Tiger Leaping Gorge (Shangri-La Section — Upper Gorge & High Trail)",
+      "aliases_zh": [
+        "香格里拉虎跳峡",
+        "上虎跳",
+        "虎跳峡高路徒步"
+      ],
+      "aliases_en": [
+        "Tiger Leaping Gorge Trek",
+        "Hutiao Gorge"
+      ],
+      "address_zh": "云南省迪庆藏族自治州香格里拉市虎跳峡镇（丽江与香格里拉交界金沙江段）",
+      "address_en": "Hutiao Gorge Town, Shangri-La City (Jinsha River canyon between Lijiang and Shangri-La), Diqing, Yunnan",
+      "address_source": null,
+      "district_zh": "香格里拉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.xgllhtx.cn/"
+        ]
+      },
+      "official_url": "https://www.xgllhtx.cn/",
+      "sources": [
+        "https://www.xgllhtx.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "强烈建议丽江往返香格里拉途中顺路安排；高路徒步大件行李可寄存于桥头客栈并托运至中虎跳/香格里拉；务必严格遵守当地最新安全封闭警示。",
+      "subcategory": "park",
+      "hours_zh": "上虎跳景区 07:30-18:00（高路徒步视天气与当地开放管制动态而定）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 45,
+        "closed_weekdays": [],
+        "booking_channel_zh": "香格里拉虎跳峡景区官网（xgllhtx.cn）或景区售票口购票（约45元）",
+        "booking_url": "https://www.xgllhtx.cn/"
+      },
+      "intro_short_zh": "金沙江穿行于玉龙与哈巴两大5000米级雪山间的世界级深邃大峡谷",
+      "intro_short_en": "One of Earth's deepest river canyons squeezed between Jade Dragon and Haba Snow.",
+      "intro_long_zh": "虎跳峡地处丽江与香格里拉必经之途（丽香铁路亦有虎跳峡站），奔腾的金沙江在此收窄拍击江心“虎跳石”，声如惊雷。短途游客可乘车直抵香格里拉侧上虎跳观景台近观奔流；户外爱好者则多安排1-2天经典高路徒步，沿途半山客栈直面巍峨玉龙雪山十三峰。",
+      "intro_long_en": "Carved by the roaring Jinsha (Upper Yangtze) River between 5,596m Jade Dragon Snow Mountain and 5,396m Haba Snow Mountain, Tiger Leaping Gorge is an essential stop between Lijiang and Shangri-La. Day-trippers can admire the raging Upper Gorge from paved overlooks, while hikers tackle the world-famous 1–2 day High Trail (always verify current trail safety notices before setting out).",
+      "visit_minutes": 180,
+      "best_time_zh": "4-6月及9-11月天晴少雨最安全舒适；7-8月水量最磅礴但须严防雨季落石。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

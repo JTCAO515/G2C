@@ -1,0 +1,180 @@
+{
+  "version": "g2c-places.1",
+  "city": "wuyuan",
+  "places": [
+    {
+      "id": "pl_wy_huangling",
+      "city": "wuyuan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "婺源篁岭景区（联合国世界旅游组织“最佳旅游乡村”）",
+      "name_en": "Wuyuan Huangling Village (UN Tourism Best Tourism Village)",
+      "aliases_zh": [
+        "篁岭",
+        "篁岭晒秋",
+        "挂在山崖上的古村"
+      ],
+      "aliases_en": [
+        "Huangling Ancient Village",
+        "Huangling Shaiqiu"
+      ],
+      "address_zh": "江西省上饶市婺源县江湾镇篁岭村",
+      "address_en": "Huangling Village, Jiangwan Town, Wuyuan County, Shangrao, Jiangxi",
+      "address_source": null,
+      "district_zh": "婺源县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://tourism-villages.unwto.org/en/villages/huangling/",
+          "https://www.wyhl.cc/"
+        ]
+      },
+      "official_url": "https://www.wyhl.cc/",
+      "sources": [
+        "https://tourism-villages.unwto.org/en/villages/huangling/",
+        "https://www.wyhl.cc/",
+        "https://www.jx.chinanews.com.cn/news/2023/1020/86515.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "特别提醒：篁岭不在婺源通票范围内，须单独购“门票+往返索道”套票；入住景区内篁岭晒秋美宿可享专属索道与错峰清晨古村体验。",
+      "subcategory": "history",
+      "hours_zh": "08:30-19:30（约16:30-17:30停止售票及入园，旺季及夜游期间索道延时以官方当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 145,
+        "closed_weekdays": [],
+        "booking_channel_zh": "篁岭官网（wyhl.cc）或“婺源篁岭”官方微信公众号/小程序预订门票+往返索道套票",
+        "booking_url": "https://www.wyhl.cc/"
+      },
+      "intro_short_zh": "2023年获评联合国世界旅游组织“最佳旅游乡村”的悬崖徽派古村",
+      "intro_short_en": "Cliffside Hui-style village named a 2023 UN Tourism Best Tourism Village.",
+      "intro_long_zh": "篁岭依陡峭山崖错落而建，距婺源高铁站约50分钟车程，2023年获联合国世界旅游组织（UN Tourism）颁授“最佳旅游乡村”。白墙黛瓦马头墙木楼窗台一年四季铺陈火红辣椒、金黄玉米与皇菊竹匾（“晒秋”），天街、垒心桥玻璃栈道与万亩高山梯田交相辉映。",
+      "intro_long_en": "Perched dramatically on a steep mountain ridge ~50 minutes from Wuyuan HSR Station, Huangling earned UN Tourism Best Tourism Village recognition in 2023. Its whitewashed Huizhou houses showcase vibrant circular bamboo trays of chilies, corn, and chrysanthemums drying from balconies (Shaiqiu), overlooking sweeping terraces and the Leixin suspension bridge.",
+      "visit_minutes": 270,
+      "best_time_zh": "3月中下旬看万亩梯田油菜花；9月下旬至12月上旬看浓墨重彩的秋色晒秋与红枫。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wy_jiangwan",
+      "city": "wuyuan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "江湾景区",
+      "name_en": "Jiangwan Ancient Village",
+      "aliases_zh": [
+        "婺源江湾",
+        "萧江宗祠"
+      ],
+      "aliases_en": [
+        "Jiangwan Village"
+      ],
+      "address_zh": "江西省上饶市婺源县江湾镇江湾村（婺源东线）",
+      "address_en": "Jiangwan Town, Wuyuan County, Shangrao, Jiangxi",
+      "address_source": null,
+      "district_zh": "婺源县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jxwy.gov.cn/jxwy/zwgk/zwej.shtml"
+        ]
+      },
+      "official_url": "https://www.jxwy.gov.cn/jxwy/zwgk/zwej.shtml",
+      "sources": [
+        "https://www.jxwy.gov.cn/jxwy/zwgk/zwej.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "price_cny 标注婺源5日通票标准参考价180元（单点票约50-80元区间，通票覆含全部东/北线主要古村）。",
+      "subcategory": "history",
+      "hours_zh": "08:00-17:30（以景区现场公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 180,
+        "closed_weekdays": [],
+        "booking_channel_zh": "纳入婺源5日多景点通票（约180元），或景区窗口购单点票",
+        "booking_url": null
+      },
+      "intro_short_zh": "婺源国家5A级徽州文化古镇，汇集恢弘的萧江宗祠、徽派三雕古宅与传统徽剧戏台。",
+      "intro_short_en": "5A-rated cultural village showcasing monumental Huizhou clan architecture.",
+      "intro_long_zh": "江湾始建于隋末唐初，历史上文风鼎盛、名贤辈出，保存有敦崇堂、培心堂及宏伟的萧江宗祠等徽州官宅与宗族建筑群。村内常有非遗徽剧与豆腐架展示，如同沉浸式徽州宗族建筑露天博物馆。",
+      "intro_long_en": "Founded over a thousand years ago along Wuyuan's East Route, Jiangwan operates like an open-air museum of Huizhou lineage culture. Visitors explore grand ancestral halls such as Xiaojiang Ancestral Hall, traditional opera stages, and refined Ming-Qing courtyards.",
+      "visit_minutes": 120,
+      "best_time_zh": "四季皆宜；位于东线交通节点，可与篁岭、汪口顺路串联。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wy_railway_station",
+      "city": "wuyuan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "婺源站（合福高铁与杭昌高铁枢纽）",
+      "name_en": "Wuyuan High-Speed Railway Station",
+      "aliases_zh": [
+        "婺源高铁站"
+      ],
+      "aliases_en": [
+        "Wuyuan HSR Station"
+      ],
+      "address_zh": "江西省上饶市婺源县高铁大道",
+      "address_en": "Gaotie Avenue, Wuyuan County, Shangrao, Jiangxi",
+      "address_source": null,
+      "district_zh": "婺源县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/leftTicket/init"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/leftTicket/init",
+      "sources": [
+        "https://kyfw.12306.cn/otn/leftTicket/init"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "因婺源各乡村分散于东线和北线且乡镇班车班次偏少，建议2人以上国际旅客提前预约正规当地包车游览古村。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

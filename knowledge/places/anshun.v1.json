@@ -1,0 +1,759 @@
+{
+  "version": "g2c-places.1",
+  "city": "anshun",
+  "places": [
+    {
+      "id": "pl_anshun_ancient_city",
+      "city": "anshun",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "安顺古城历史文化街区",
+      "name_en": "Anshun Ancient City Historic District",
+      "aliases_zh": [
+        "安顺古城",
+        "安顺老城街区"
+      ],
+      "aliases_en": [
+        "Anshun Old Town",
+        "Anshun Historic Quarter"
+      ],
+      "address_zh": "贵州省安顺市西秀区黉学坝路、儒林路与贯城河两岸历史核心区",
+      "address_en": "Hongxueba Road, Rulin Road & Guancheng River Historic Core, Xixiu District, Anshun, Guizhou",
+      "address_source": null,
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gz.news.cn/20251127/01c2c0d2683b4e7fbfbe6df74e6a27c0/c.html",
+      "sources": [
+        "https://www.gz.news.cn/20251127/01c2c0d2683b4e7fbfbe6df74e6a27c0/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "周末与暑期晚间人流极旺，建议轻装步行；街区内涵盖儒林路与顾府街核心老字号小吃，空腹前往最尽兴。",
+      "subcategory": "street",
+      "hours_zh": "全天24小时开放（街区商铺、非遗市集与夜间灯光演艺主要活跃于傍晚至22:00以后）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式历史文化街区，全天免费免预约漫步（街区内个别小型展馆或游船体验另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于1381年明洪武年间的活态老城，串联文庙、三元桥水雾夜景",
+      "intro_short_en": "Living 1381 Ming-era walled-city quarter linking the Confucian Temple.",
+      "intro_long_zh": "始建于明洪武十四年（1381年），历史上素有“黔之腹、滇之喉”之称。近年来经“修旧如旧”整体保护更新，街区将安顺文庙、武庙、儒林路明清青石巷、三元桥与贯城河两岸有机串联，既保留老安顺原住民烟火气，又焕发出颇具人气的“晨昏经济”与夜间文旅活力。每当夜幕降临，大红灯笼映照泛白青石板路，三元桥水雾灯光秀、贯城河花船巡游、安顺记忆馆、明“潮”市集及街头地戏与蜡染手作店错落其间。",
+      "intro_long_en": "Founded in 1381 as a strategic Ming frontier post linking Guizhou and Yunnan, Anshun Ancient City has blossomed following sensitive historic restoration. Connecting the Confucian Temple, martial temple relics, cobblestone Rulin Road, and the waterside lanes of Guancheng River, the district comes alive after sunset with red lanterns, mist-and-light effects at Sanyuan Bridge, illuminated riverboats, craft markets, and century-old snack shops.",
+      "visit_minutes": 120,
+      "best_time_zh": "17:30由安顺文庙顺路步入古城，衔接蓝调时刻亮灯、贯城河夜景与顾府街晚餐",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_anshun_baling_river_bridge",
+      "city": "anshun",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "坝陵河大桥与贵州省坝陵河桥梁博物馆",
+      "name_en": "Baling River Bridge & Guizhou Baling River Bridge Museum",
+      "aliases_zh": [
+        "坝陵河大桥",
+        "贵州省坝陵河桥梁博物馆",
+        "坝陵河大桥极限运动基地"
+      ],
+      "aliases_en": [
+        "Balinghe Bridge",
+        "Guizhou Bridge Museum"
+      ],
+      "address_zh": "贵州省安顺市关岭布依族苗族自治县（G60沪昆高速坝陵河大桥旁，近黄果树景区）",
+      "address_en": "Beside G60 Expressway at Baling River Bridge (near Huangguoshu), Guanling Buyei and Miao Autonomous County, Anshun, Guizhou",
+      "address_source": null,
+      "district_zh": "关岭布依族苗族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.chinadaily.com.cn/a/202006/12/WS5ee3424ba310834817252b85_5.html",
+      "sources": [
+        "https://www.chinadaily.com.cn/a/202006/12/WS5ee3424ba310834817252b85_5.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "高空蹦极等极限体验需提前预约并符合体重与健康安全规范；大风、浓雾或雷雨天气桥内观光及高空项目可能暂停。",
+      "subcategory": "museum",
+      "hours_zh": "09:00-17:00（17:00停止入场；高空极限项目受风力天气影响，以当日现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "桥梁博物馆展厅通常免费或预约参观；乘观光电梯进入大桥钢桁梁内部空中走廊、高空漫步及商业蹦极/秋千等极限项目须另购套票",
+        "booking_url": null
+      },
+      "intro_short_zh": "桥面高出峡谷河面370米的超级悬索桥，可入桥腹空中走廊俯瞰深渊",
+      "intro_short_en": "370 m-high mega suspension bridge near Huangguoshu where visitors can walk inside.",
+      "intro_long_zh": "横跨安顺关岭县坝陵河大峡谷、距离黄果树景区仅十余分钟车程，坝陵河大桥是贵州“世界桥梁博物馆”最具代表性的超级工程之一，桥面距谷底河面高达370米。更难得的是其独树一帜的“桥旅融合”体验：除可在山腰的贵州省坝陵河桥梁博物馆系统了解山区特大桥建造奥秘外，游客还可购买套票搭乘观光电梯深入大桥钢桁梁内部，沿高空玻璃观光走廊亲身感受头顶高速车流轰鸣、脚下百丈峡谷深渊的震撼",
+      "intro_long_en": "Soaring 370 meters above a dramatic karst gorge in Guanling County just minutes from Huangguoshu, Baling River Bridge showcases Guizhou's world-renowned mountain bridge engineering—and uniquely invites visitors right inside its structure. Start at the Guizhou Baling River Bridge Museum to learn how engineers conquered the canyon.",
+      "visit_minutes": 120,
+      "best_time_zh": "晴朗上午或下午14:00-16:30峡谷能见度高，摄影与体验高空项目均更理想",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_anshun_confucian_temple",
+      "city": "anshun",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "安顺文庙",
+      "name_en": "Anshun Confucian Temple",
+      "aliases_zh": [
+        "安顺府文庙",
+        "安顺孔庙"
+      ],
+      "aliases_en": [
+        "Anshun Confucius Temple",
+        "Anshun Wenmiao"
+      ],
+      "address_zh": "贵州省安顺市西秀区黉学坝路",
+      "address_en": "No. 47 Hongxueba Road, Xixiu District, Anshun, Guizhou",
+      "address_source": null,
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gz.news.cn/20240108/ed5efd8202dc4fac9f918d38f101a871/c.html",
+      "sources": [
+        "https://www.gz.news.cn/20240108/ed5efd8202dc4fac9f918d38f101a871/c.html",
+        "https://www.gz.news.cn/20240403/36a0e8f4c41444439adc7d54f5b87ef8/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "众多旧版英文攻略和OTA页面仍标注10元门票，实已于2024年1月1日起官方免费开放；请勿触摸古老透雕石柱以保护文物。",
+      "subcategory": "history",
+      "hours_zh": "日间常规约09:00-17:00（部分旅游旺季或夜游活动期间可能延长，以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "2024年1月1日起免费对公众开放，持护照原件在入口登记核验即可入内",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于明洪武初年的贵州现存最大最完整文庙，以鬼斧神工的立体镂空透雕云龙石柱冠绝全",
+      "intro_short_en": "Guizhou's largest and best-preserved Ming Confucian temple.",
+      "intro_long_zh": "坐落于安顺老城东北隅黉学坝路47号，始建于明洪武初年，现存明清古建筑22处，是贵州省规模最大、保存最完整的文庙及全国重点文物保护单位。整座建筑群依山势逐级抬升，最为惊艳的是被誉为“石雕艺术殿堂”的精绝石刻——大成门与大成殿前的透雕云龙石柱及石花宫墙，集平雕、浮雕、圆雕与立体多层透雕于一体，云龙盘绕若腾跃石外，工艺之繁复细腻在全国文庙中屈指可数。",
+      "intro_long_en": "Tucked inside old downtown Anshun at 47 Hongxueba Road, this Ming Dynasty complex of 22 surviving courtyards and halls is Guizhou's grandest Confucian temple and a nationally protected monument. Its true claim to fame is its astonishing stone masonry: multi-layered openwork dragon pillars fronting the Dacheng Gate and Dacheng Hall, where dragons appear suspended in mid-air like stone lace.",
+      "visit_minutes": 75,
+      "best_time_zh": "上午09:30-11:00或下午15:00后侧光照亮透雕云龙石柱细节，古院清幽出片",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_anshun_doubletree_hilton",
+      "city": "anshun",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "安顺百灵希尔顿逸林酒店",
+      "name_en": "DoubleTree by Hilton Anshun",
+      "aliases_zh": [
+        "安顺希尔顿逸林酒店",
+        "百灵希尔顿逸林"
+      ],
+      "aliases_en": [
+        "DoubleTree Anshun",
+        "Hilton DoubleTree Anshun"
+      ],
+      "address_zh": "贵州省安顺市西秀区虹山湖路42号",
+      "address_en": "No. 42 Hongshanhu Road, Xixiu District, Anshun, Guizhou",
+      "address_source": "official",
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/avahsdi-doubletree-anshun/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/avahsdi-doubletree-anshun/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/avahsdi-doubletree-anshun/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不收录浮动实时房价；贵州7-8月避暑旺季满房快，建议提前通过 Hilton 官网预订。选湖景房可享虹山湖开阔视野。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "坐拥虹山湖景的希尔顿逸林国际全服务酒店，近安顺文庙与古城，安顺城区外宾住宿标杆。",
+      "intro_short_en": "Full-service international DoubleTree by Hilton overlooking Hongshan Lake.",
+      "intro_long_zh": "坐落于安顺市西秀区虹山湖路42号、俯瞰城市生态明珠虹山湖公园，距安顺文庙与安顺古城历史街区仅约2公里，是安顺市区设施最完善、外宾体验最稳健的国际五星全服务酒店。隶属希尔顿集团旗下，支持全英文全球官网直订、国际信用卡担保、标准化护照入住登记与英语前台服务；客房宽敞并配湖景房型、室内泳池、健身中心及多国风味全日餐饮。",
+      "intro_long_en": "Overlooking leafy Hongshan Lake at 42 Hongshanhu Road—roughly 2 km from Anshun Confucian Temple and the Ancient City—DoubleTree by Hilton Anshun is downtown's premier full-service international hotel. Offering seamless English booking on Hilton.com, foreign credit card acceptance, English-speaking front desk staff, and lake-view rooms with an indoor pool and fitness center.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_anshun_getu_river",
+      "city": "anshun",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "格凸河穿洞风景名胜区",
+      "name_en": "Getu River Scenic Area",
+      "aliases_zh": [
+        "紫云格凸河",
+        "格凸河景区",
+        "燕子洞"
+      ],
+      "aliases_en": [
+        "Ziyun Getu River",
+        "Getu He National Geopark"
+      ],
+      "address_zh": "贵州省安顺市紫云苗族布依族自治县格凸河镇（原水塘镇）格凸河景区",
+      "address_en": "Getuhe Town (formerly Shuitang Town), Ziyun Miao and Buyei Autonomous County, Anshun, Guizhou",
+      "address_source": null,
+      "district_zh": "紫云苗族布依族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.news.cn/local/20250830/40dd610d0bf140f59952ef54fdabe026/c.html",
+      "sources": [
+        "https://www.news.cn/local/20250830/40dd610d0bf140f59952ef54fdabe026/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "“神光”现象高度依赖天气与太阳入射角（阴雨天无法看到）；景区内涉步梯与游船，请穿防滑运动鞋并预留充足往返车程。",
+      "subcategory": "park",
+      "hours_zh": "08:00-18:00（16:30停止售票/换票，16:40停止入园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区窗口凭护照购票或通过Klook/Trip.com等平台预订；含门票、观光车、游船及蜘蛛人攀岩表演套票社区参考约150-190元（依所选项目组合浮动）",
+        "booking_url": null
+      },
+      "intro_short_zh": "巨型立体喀斯特穿洞与国际攀岩圣地，可观苗族“蜘蛛人”徒手绝壁攀岩与清晨洞穿",
+      "intro_short_en": "Colossal limestone river arches and world-class climbing mecca featuring barehanded Miao.",
+      "intro_long_zh": "隐匿于安顺南部紫云苗族布依族自治县，是贵州远比黄果树小众却极其震撼的喀斯特秘境。景区内“大穿洞”（高116米、长270米）与悬于山腰的“穿上洞”（高50米、宽70米、长137米）借通天洞上下贯通，构成罕见的立体穿洞奇观；每逢特定季节晴朗清晨，阳光穿透穿上洞天窗直泻山下河面，形成壮丽的“天地神光”光柱。",
+      "intro_long_en": "Tucked away in southern Anshun's Ziyun County, Getu River delivers dramatic, far-less-crowded karst scenery combining colossal river arches, subterranean passages, and Miao heritage. Dachuandong (116 m high, 270 m long) connects vertically to the suspended Chuanshang Cave (50 m high, 70 m wide), where morning sunlight pierces the mountain opening on clear seasonal days to cast a surreal beam onto the river below.",
+      "visit_minutes": 300,
+      "best_time_zh": "晴朗清晨08:00-10:30最易观赏穿上洞丁达尔“神光”及绝壁蜘蛛人表演（秋冬季光柱角度尤佳）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_anshun_huangguoshu_airport",
+      "city": "anshun",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "安顺黄果树机场",
+      "name_en": "Anshun Huangguoshu Airport",
+      "aliases_zh": [
+        "安顺机场",
+        "黄果树机场",
+        "AVA"
+      ],
+      "aliases_en": [
+        "Anshun Airport",
+        "AVA Airport"
+      ],
+      "address_zh": "贵州省安顺市西秀区南部（距安顺市中心约6公里）",
+      "address_en": "Southern Xixiu District, Anshun, Guizhou (approx. 6 km south of downtown)",
+      "address_source": null,
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gz.news.cn/20240403/0d727a426c59463192bf3fcf5133ab80/c.html",
+      "sources": [
+        "https://www.gz.news.cn/20240403/0d727a426c59463192bf3fcf5133ab80/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "属军民合用机场，起降滑行阶段须按广播要求关闭舷窗遮光板；无国际口岸，国际抵达请先经贵阳、成都、重庆或昆明中转。",
+      "hub_type": "airport",
+      "code": "AVA",
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_anshun_huangguoshu_waterfall",
+      "city": "anshun",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "黄果树瀑布风景名胜区",
+      "name_en": "Huangguoshu Waterfall Scenic Area",
+      "aliases_zh": [
+        "黄果树大瀑布",
+        "黄果树景区",
+        "黄果树国家公园"
+      ],
+      "aliases_en": [
+        "Huangguoshu National Park",
+        "Huangguoshu Grand Waterfall"
+      ],
+      "address_zh": "贵州省安顺市镇宁布依族苗族自治县黄果树镇贵黄公路",
+      "address_en": "Guihuang Highway, Huangguoshu Town, Zhenning Buyei and Miao Autonomous County, Anshun, Guizhou",
+      "address_source": null,
+      "district_zh": "镇宁布依族苗族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gz.news.cn/20250725/3b797aba9e7d476e8be604897f54b538/c.html",
+      "sources": [
+        "https://www.gz.news.cn/20250725/3b797aba9e7d476e8be604897f54b538/c.html",
+        "https://govt.chinadaily.com.cn/s/201812/18/WS5c1c9c7a498ee2f0291e4542/huangguoshu-national-park-anshun.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方咨询电话：400-800-9998。大门票在官方公告中标注10日有效，但水帘洞仅限预约当日时段使用（允许现场按余票改签1次）；大瀑布可选扶梯单程30元/双程50元，陡坡塘与天星桥下半程路面湿滑须穿防滑鞋。",
+      "subcategory": "park",
+      "hours_zh": "旺季（3月1日-11月30日）07:00开园（大瀑布/陡坡塘约18:30闭园、17:00停检；天星桥上半程18:00、下半程17:40闭园）；淡季（12月1日-次年2月28日）07:30-18:00（天星桥17:00/17:30闭园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 160,
+        "closed_weekdays": [],
+        "booking_channel_zh": "微信/支付宝官方小程序“安旅通”实名购票（旺季门票160元/淡季150元，10日有效；必乘观光车50元另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "亚洲规模宏大的喀斯特瀑布群（主瀑高77.8米、宽101米）",
+      "intro_short_en": "China's largest karst waterfall complex (77.8 m tall, 101 m wide).",
+      "intro_long_zh": "距安顺市区西南约45公里，是贵州最负盛名的国家5A级自然地标，由大瀑布、天星桥（水上石林与银链坠潭瀑布）与陡坡塘瀑布三大分散景区组成，三者之间须乘必购景区观光车往返。主瀑高77.8米、宽101米，最大奇观是穿行于瀑身背后134米长的天然“水帘洞”，自内向外近距离感受万马奔腾的水雾轰鸣",
+      "intro_long_en": "About 45 km southwest of Anshun, Huangguoshu is a vast 5A karst park spanning three separate zones linked by mandatory shuttle buses: the 77.8 m-high Grand Waterfall, the labyrinthine Tianxingqiao Stone Forest (don't miss its lower half), and wide Doupotang Waterfall.",
+      "visit_minutes": 420,
+      "best_time_zh": "6-10月丰水期瀑布气势最磅礴；每日07:00-08:00首批入园优先打卡天星桥最省排队时间",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_anshun_jiuzhou_ancient_town",
+      "city": "anshun",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "旧州古镇",
+      "name_en": "Jiuzhou Ancient Town",
+      "aliases_zh": [
+        "安顺旧州古镇",
+        "旧州屯堡"
+      ],
+      "aliases_en": [
+        "Anshun Jiuzhou Ancient Town",
+        "Jiuzhou Tunpu Town"
+      ],
+      "address_zh": "贵州省安顺市西秀区旧州镇（安顺市区以东约30公里）",
+      "address_en": "Jiuzhou Town, Xixiu District, Anshun, Guizhou (approx. 30 km east of downtown)",
+      "address_source": null,
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.news.cn/20240716/6641b515d0c540b49da31f3a02ab162d/c.html",
+      "sources": [
+        "https://www.news.cn/20240716/6641b515d0c540b49da31f3a02ab162d/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "镇内生活化气息浓厚，英语标识稀少；适合自驾或包车串联东线屯堡群顺访。",
+      "subcategory": "street",
+      "hours_zh": "古镇街区全天开放（镇内部分展馆及独立小景点常规开放约08:00-18:00）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古镇主要街巷免费免预约进入（镇内个别小型纪念馆或院落视当日公示收费）",
+        "booking_url": null
+      },
+      "intro_short_zh": "曾为明代安顺州治所的600年屯堡水乡古镇，兼具江南江淮建筑韵味与地道鸡辣子",
+      "intro_short_en": "Tranquil 600-year-old former prefectural seat blending Jianghuai timber architecture.",
+      "intro_long_zh": "位于安顺市区以东约30公里的西秀区旧州镇，历史上曾为安顺州旧治，是国家4A级旅游景区与黔中屯堡文化重镇。古镇完好保留东、西、南、北四条青石板老街与雕花木构院落，呈现出江南江淮民居与喀斯特田园交融的清幽画卷，镇内散落城隍庙、万寿宫及多处古驿道遗迹，并常有安顺地戏巡游。",
+      "intro_long_en": "Roughly 30 km east of downtown Anshun, Jiuzhou Ancient Town once served as the historic seat of Anshun Prefecture and remains one of the region's most peaceful 4A Tunpu settlements. Four well-preserved flagstone streets lined with carved Jianghuai-style timber facades, old temples, and quiet teahouses create a serene small-town rhythm—especially enjoyable over a leisurely lunch of local spicy chicken or traditional Tunpu dishes.",
+      "visit_minutes": 120,
+      "best_time_zh": "上午或午后慢游老街并品尝屯堡农家午餐，春秋季气候最为舒爽",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_anshun_longgong_caves",
+      "city": "anshun",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "龙宫风景名胜区",
+      "name_en": "Longgong Scenic Area (Dragon Palace Caves)",
+      "aliases_zh": [
+        "安顺龙宫",
+        "龙宫溶洞"
+      ],
+      "aliases_en": [
+        "Dragon Palace Caves",
+        "Longgong Karst Caves"
+      ],
+      "address_zh": "贵州省安顺市西秀区龙宫镇（距安顺市区约27公里，距黄果树景区约35公里）",
+      "address_en": "Longgong Town, Xixiu District, Anshun, Guizhou (approx. 27 km south of downtown, 35 km from Huangguoshu)",
+      "address_source": null,
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gz.chinanews.com.cn/dcsj/2024-08-06/doc-iheexzhs2369306.shtml",
+      "sources": [
+        "https://www.gz.chinanews.com.cn/dcsj/2024-08-06/doc-iheexzhs2369306.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "溶洞内潮湿微凉且码头石阶较滑，建议备轻便防滑鞋与薄外套；强降雨导致地下河暴涨时游船可能临时调整。",
+      "subcategory": "park",
+      "hours_zh": "旺季（3月-10月）07:30-18:30（17:00停入）；淡季（11月-次年2月）08:00-18:00（16:30停入）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "通过“安旅通”小程序、携程/Trip.com或景区窗口凭护照购票；含门票、观光车与一二进水溶洞游船通票社区参考约130-180元，依淡旺季与组合而定",
+        "booking_url": null
+      },
+      "intro_short_zh": "毗邻黄果树的国家5A级地下暗河溶洞群，乘小船穿行幽深喀斯特水溶洞",
+      "intro_short_en": "5A subterranean karst wonderland near Huangguoshu.",
+      "intro_long_zh": "坐落于安顺市区南郊约27公里、距黄果树瀑布约35公里，是与黄果树齐名的安顺第二座国家5A级景区。景区以中国最长最集中的喀斯特水溶洞群著称，核心体验是自天池登船缓缓驶入幽暗回声的地下暗河（一进、二进龙宫），头顶千姿百态的钟乳石在柔和灯光下倒映水面，并可串联国内壮观的洞中瀑布龙门飞瀑与漩塘等喀斯特奇观。溶洞内常年凉爽，是盛夏避暑佳处。",
+      "intro_long_en": "Set 27 km south of downtown Anshun and 35 km from Huangguoshu, Longgong (Dragon Palace) is Anshun's other 5A karst showpiece. Its centerpiece is a tranquil boat journey gliding from daylight straight into vast subterranean river caverns lined with stalactites, complemented by an underground cave waterfall (Dragon Gate Falls) and karst sinkhole landscapes. Naturally cool even in peak summer, it makes a serene 2.5–3 hour outing.",
+      "visit_minutes": 180,
+      "best_time_zh": "3月油菜花季与6-9月暑期避暑最佳；上午09:00前抵达可显著减少游船排队",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_anshun_museum",
+      "city": "anshun",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "安顺市博物馆",
+      "name_en": "Anshun Museum",
+      "aliases_zh": [
+        "安顺市博物馆新馆",
+        "安顺博物馆"
+      ],
+      "aliases_en": [
+        "Anshun Municipal Museum",
+        "Anshun City Museum"
+      ],
+      "address_zh": "贵州省安顺市西秀区安顺学院娄湖旁（安顺市博物馆新馆）",
+      "address_en": "Beside Louhu Lake, Anshun University, Xixiu District, Anshun, Guizhou",
+      "address_source": null,
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gz.news.cn/20240102/35064a5014ef401fbcf51d629630ad48/c.html",
+      "sources": [
+        "https://www.gz.news.cn/20240102/35064a5014ef401fbcf51d629630ad48/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "请注意16:00即停止领票入场且周一常规闭馆；新馆位于安顺学院娄湖旁，从老城打车约15-20分钟。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00-17:00（16:00停止领票入场）；每周一闭馆（国家法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "常设展览免费向公众开放，携护照等有效身份证件于入口领票或登记入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "2024年启用的安顺现代综合博物馆，免费呈现关岭古生物",
+      "intro_short_en": "Modern municipal museum opened in 2024 beside Louhu Lake.",
+      "intro_long_zh": "坐落于安顺市西秀区安顺学院娄湖旁，2024年1月1日正式向公众免费开放，总建筑面积8678平方米，是快速读懂黔中历史脉络与地域非遗的理想室内展馆。二楼核心常设展《洞穿千古，神秀黔中》分为生命洪荒、远古人类、文明华章、边地华风、大明屯堡与滇黔重镇六个单元，生动串联安顺三叠纪古生物化石、穿洞古人类遗址、明代屯堡移民史以及色彩素雅的安顺蜡染非遗服饰与工艺展示。",
+      "intro_long_en": "Opened on January 1, 2024 beside scenic Louhu Lake on the edge of Anshun University, Anshun Museum offers a crisp, free indoor introduction to central Guizhou. Its permanent exhibition spans six chronological chapters—from ancient marine fossils and prehistoric cave dwellers to the Ming Dynasty Tunpu garrison era and Qing-era trade—complemented by vivid displays of traditional Anshun indigo batik textiles and folk heritage.",
+      "visit_minutes": 90,
+      "best_time_zh": "周二至周日上午或安顺多雨午后入馆，16:00前抵达以免错过停止入场时间",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_anshun_tianlong_tunpu",
+      "city": "anshun",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "天龙屯堡古镇",
+      "name_en": "Tianlong Tunpu Ancient Town",
+      "aliases_zh": [
+        "天龙屯堡",
+        "天龙古镇"
+      ],
+      "aliases_en": [
+        "Tianlong Tunpu Village",
+        "Tianlong Garrison Town"
+      ],
+      "address_zh": "贵州省安顺市平坝区天龙镇（沪昆高速旁，距安顺市区约20公里）",
+      "address_en": "Tianlong Town, Pingba District, Anshun, Guizhou (off G60 Expressway, approx. 20 km east of downtown)",
+      "address_source": null,
+      "district_zh": "平坝区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://nyj.guizhou.gov.cn/xwzx/xydt/202001/t20200123_44772230.html",
+      "sources": [
+        "https://nyj.guizhou.gov.cn/xwzx/xydt/202001/t20200123_44772230.html",
+        "https://subsites.chinadaily.com.cn/guizhou/2024-12/12/c_1052773.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "拍摄当地身着传统凤阳汉装的老人前请礼貌征询同意；石板路雨后偏滑。如需同游天台山请预留额外1小时。",
+      "subcategory": "history",
+      "hours_zh": "旺季（4月1日-10月31日）08:00-18:00（17:00停售，17:30停入）；淡季（11月1日-次年3月31日）08:30-17:30（16:30停售）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "通过“安旅通”、主流OTA或景区入口窗口凭护照实名购票；社区参考门票约50-90元（依是否含观光车及天台山联票浮动）",
+        "booking_url": null
+      },
+      "intro_short_zh": "活态保存600年明代“调北征南”军屯记忆的石头古镇",
+      "intro_short_en": "600-year-old stone Ming Dynasty military garrison town preserving Jianghuai customs.",
+      "intro_long_zh": "坐落于安顺平坝区天龙镇、距安顺市区约20公里，是贵州独一无二的明代“屯堡文化”代表性窗口。600多年前明初朱元璋“调北征南”屯兵黔中，来自江淮地区的军户携家带口定居于此，世代坚守石墙石瓦石巷的防御格局、古江淮口音及传统风俗。",
+      "intro_long_en": "About 20 km east of Anshun in Pingba District, Tianlong Tunpu is a living time capsule of Ming Dynasty frontier history. Over 600 years ago, Emperor Zhu Yuanzhang dispatched soldiers and families from eastern China's Jianghuai region to garrison Guizhou; their descendants still live inside grey-stone courtyard lanes engineered for defense.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午10:00左右或下午14:00左右入镇，便于衔接演武堂定时地戏演出并品尝驿茶",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_anshun_west_station",
+      "city": "anshun",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "安顺西站",
+      "name_en": "Anshun West Railway Station",
+      "aliases_zh": [
+        "安顺高铁西站",
+        "安顺高铁站"
+      ],
+      "aliases_en": [
+        "Anshun West HSR Station",
+        "Anshun Xi Station"
+      ],
+      "address_zh": "贵州省安顺市西秀区（经济技术开发区）幺铺镇富民路附近（大屯村）",
+      "address_en": "Near Fumin Road, Yaopu Town (Datun Village), Economic Development Zone, Xixiu District, Anshun, Guizhou",
+      "address_source": null,
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://cn.chinadaily.com.cn/a/202507/30/WS68898a1fa310a07bb590aecd.html",
+      "sources": [
+        "https://cn.chinadaily.com.cn/a/202507/30/WS68898a1fa310a07bb590aecd.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "切勿与老普速“安顺站”混淆，高铁动车停靠“安顺西站”；出站后请前往正规直通车售票点或网约车乘车点，勿轻信非正规揽客黑车。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_anshun_yunfeng_tunpu",
+      "city": "anshun",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "云峰屯堡景区",
+      "name_en": "Yunfeng Tunpu Scenic Area",
+      "aliases_zh": [
+        "云峰八寨",
+        "云山屯",
+        "本寨"
+      ],
+      "aliases_en": [
+        "Yunfeng Eight Villages",
+        "Yunshantun & Benzhai"
+      ],
+      "address_zh": "贵州省安顺市西秀区七眼桥镇（云山屯、本寨等村落，距安顺市区约18公里）",
+      "address_en": "Qiyanqiao Town (Yunshantun & Benzhai villages), Xixiu District, Anshun, Guizhou (approx. 18 km south of downtown)",
+      "address_source": null,
+      "district_zh": "西秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ihchina.cn/news_1_details/10658.html",
+      "sources": [
+        "https://www.ihchina.cn/news_1_details/10658.html",
+        "https://www.news.cn/2023-12/12/c_1130021853.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "若行程紧凑仅选一处屯堡，追求配套完善与固定地戏选天龙屯堡；追求原生态建筑群与清净摄影则推荐云峰屯堡（本寨+云山屯）。",
+      "subcategory": "history",
+      "hours_zh": "08:30-18:00（18:00停止入园，社区参考时间，以现场公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "现场窗口凭护照购票或通过主流OTA预订；社区参考首道门票约20元起，各核心村落联票及沉浸体验另计",
+        "booking_url": null
+      },
+      "intro_short_zh": "保存极完整的“石头堡垒”明代军屯八寨集群，云山屯屯门与本寨碉楼尽显原生态古风。",
+      "intro_short_en": "Quieter, remarkably intact cluster of Ming fortress villages (Yunshantun & Benzhai) built.",
+      "intro_long_zh": "坐落于安顺西秀区七眼桥镇、距市区约18公里，由云山屯、本寨等八座相互呼应的明代军屯村寨组成。相比旅游开发较成熟的天龙屯堡，云峰屯堡商业气息明显更淡，完整保留着“石头的墙、石头的房、石头的瓦、石头的巷”的原始军事堡垒质感：云山屯依山踞险、前后屯门与古戏楼遗迹分明，本寨则以高耸的明清石砌碉楼与垂花门雕饰闻名。",
+      "intro_long_en": "Located 18 km from downtown Anshun in Qiyanqiao Town, Yunfeng Tunpu encompasses eight interconnected Ming-era garrison settlements, anchored by hillside Yunshantun and watchtower-studded Benzhai. Noticeably quieter and less commercialized than Tianlong Tunpu, its fortified stone gates, lookout towers, stone-tiled courtyards, and quiet flagstone lanes let you experience 600 years of living military-settler heritage at an unhurried pace.",
+      "visit_minutes": 150,
+      "best_time_zh": "春秋晴朗上午或午后漫步，避开正午顶光拍摄石砌碉楼与巷弄层次",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

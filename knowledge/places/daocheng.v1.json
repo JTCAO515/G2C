@@ -1,0 +1,364 @@
+{
+  "version": "g2c-places.1",
+  "city": "daocheng",
+  "places": [
+    {
+      "id": "pl_dc_chonggu_monastery",
+      "city": "daocheng",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "冲古寺与冲古草甸",
+      "name_en": "Chonggu Monastery & Chonggu Meadow",
+      "aliases_zh": [
+        "冲古寺",
+        "冲古草甸"
+      ],
+      "aliases_en": [
+        "Chonggu Temple",
+        "Chonggu Prairie"
+      ],
+      "address_zh": "四川省甘孜藏族自治州稻城县稻城亚丁景区内（海拔约3880米）",
+      "address_en": "Inside Daocheng Yading Scenic Area (approx. 3,880m), Daocheng County, Garze, Sichuan",
+      "address_source": null,
+      "district_zh": "稻城县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://cbgc.scol.com.cn/news/8162135",
+      "sources": [
+        "https://cbgc.scol.com.cn/news/8162135",
+        "https://www.513337.com/tourism/news/11386.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【非临床高海拔安全提示】虽步道平缓但已达3880米海拔，请保持慢步匀速呼吸，注意保暖防风；冲古寺一带设有景区基础救助服务点。",
+      "subcategory": "park",
+      "hours_zh": "随稻城亚丁景区观光车运营时段开放",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "包含在稻城亚丁景区大门票内，从扎灌崩下车步行约500米即达",
+        "booking_url": null
+      },
+      "intro_short_zh": "仙乃日神山脚下海拔约3880米的古寺与溪流草甸，地势平缓易行",
+      "intro_short_en": "A tranquil Tibetan monastery and stream-crossed alpine meadow at 3,880 meters below.",
+      "intro_long_zh": "冲古寺坐落于海拔约3880米的雪山谷口，下方冲古草甸清溪婉转、木栈道平缓舒适，既可仰望雄伟的仙乃日与夏诺多吉神山，又适合初抵高原的旅客作为轻度热身步段。此处同时是通往珍珠海短线木栈道与前往洛绒牛场电瓶车乘车点的核心转换站。",
+      "intro_long_en": "Sitting at 3,880 meters just a short flat walk from Zhaguanbeng bus stop, Chonggu Meadow winds wooden boardwalks across clear glacial brooks beneath snow-clad Chenrezig and Chanadorje. Above it perches historic Chonggu Monastery, making this the ideal acclimatization stop and gateway to both Pearl Lake and the Luorong battery-cart station.",
+      "visit_minutes": 75,
+      "best_time_zh": "上午光线柔和、草甸溪水清透，冬春季亦正常开放",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dc_luorong_pasture",
+      "city": "daocheng",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "洛绒牛场",
+      "name_en": "Luorong Pasture",
+      "aliases_zh": [
+        "洛绒牧场"
+      ],
+      "aliases_en": [
+        "Luorong Cattle Farm",
+        "Luorong Alpine Meadow"
+      ],
+      "address_zh": "四川省甘孜藏族自治州稻城县稻城亚丁景区内（海拔约4150米）",
+      "address_en": "Inside Daocheng Yading Reserve (approx. 4,150m), Daocheng County, Garze, Sichuan",
+      "address_source": null,
+      "district_zh": "稻城县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://cbgc.scol.com.cn/news/8162135",
+      "sources": [
+        "https://cbgc.scol.com.cn/news/8162135",
+        "https://www.513337.com/tourism/news/11386.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【非临床高海拔安全提示】海拔已逾4150米，建议务必乘电瓶车往返以减少体能消耗，切勿追逐牦牛或跨出木栈道；如感不适及时乘车下撤。",
+      "subcategory": "park",
+      "hours_zh": "随亚丁景区电瓶车与中线开放时段运营（以当日景区公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景点含于亚丁大门票；冲古寺至洛绒牛场电瓶车往返参考80元/人（单程50元），强烈建议乘车节省高原体力",
+        "booking_url": null
+      },
+      "intro_short_zh": "海拔约4150米的宽阔高山牧场，贡嘎河蜿蜒穿流",
+      "intro_short_en": "A sweeping 4,150-meter alpine valley traversed by meandering streams and grazing yaks.",
+      "intro_long_zh": "洛绒牛场背靠央迈勇与夏诺多吉两座尖峭金字塔形雪峰，贡嘎银河蜿蜒绕过草甸，野花、牦牛与雪山构成亚丁最具代表性的立体高原画卷。游客从冲古寺乘坐约6.7公里景交电瓶车即可直抵牧场木栈道，不必涉险爬升极高海拔就能近观雄奇雪峰与溪谷。",
+      "intro_long_en": "Cradled beneath the razor-sharp summits of Jambeyang and Chanadorje at 4,150 meters, Luorong Pasture unfolds in braided glacial streams, grazing yaks, and wooden boardwalks. Reaching it by park electric cart from Chonggu Monastery (6.7 km, CNY 80 round-trip) preserves energy while delivering jaw-dropping three-peak panoramas.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午09:00-13:00云层较少、雪峰轮廓清晰；午后高原易起阵风降温",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dc_milk_five_color_lakes",
+      "city": "daocheng",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "牛奶海与五色海（亚丁长线高海拔徒步区·冬春季封闭）",
+      "name_en": "Milk Lake & Five-Color Lake (High-Altitude Long Route · Closed in Winter)",
+      "aliases_zh": [
+        "俄绒措",
+        "丹增措",
+        "金刚挑战线"
+      ],
+      "aliases_en": [
+        "Milk Sea",
+        "Five-Colour Lake",
+        "Yading Long Route"
+      ],
+      "address_zh": "四川省甘孜藏族自治州稻城县稻城亚丁景区长线核心区（海拔约4500-4700米）",
+      "address_en": "High-altitude long-route zone (approx. 4,500–4,700m), Daocheng Yading Reserve, Sichuan",
+      "address_source": null,
+      "district_zh": "稻城县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://cbgc.scol.com.cn/news/8162135",
+      "sources": [
+        "https://cbgc.scol.com.cn/news/8162135",
+        "https://ganzitv.com/cms/a/183029716/content",
+        "https://www.513337.com/tourism/news/11386.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【非临床高海拔安全提示】长线攀升至约4700米极高海拔，气温骤降且氧气稀薄：行前应先在香格里拉镇（约2900米）充分休整并先走短线评估自身适应度；备好防风防水冲锋衣、高能量零食与温水，严守景区关闸与下撤时间；如出现持续头痛、步态不稳、呼吸窘迫或剧烈恶心，务必立即停止上升并原路下降至低海拔区求助工作人员（景区救援电话0836-6966027）。",
+      "subcategory": "park",
+      "hours_zh": "2026年11月26日至2027年4月15日封闭管理暂停开放；旺季开放期须早07:30前入园并严守景区截返时间",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "旺季开放期含于亚丁大门票内（需配观光车120元及电瓶车80元，局部路段马帮限额另费）",
+        "booking_url": null
+      },
+      "intro_short_zh": "镶嵌在央迈勇雪峰冰川怀抱中的4600-4700米级宝石高山海子",
+      "intro_short_en": "Two breathtaking glacial lakes perched at 4,500–4,700 meters beneath Jambeyang Peak.",
+      "intro_long_zh": "牛奶海（俄绒措，海拔约4600米）以一圈乳白色冰川矿质水边环抱碧蓝湖心而得名，其上方不远处的五色海（海拔约4700米）在阳光折射下呈现层次分明的靛蓝与翠绿。旺季由洛绒牛场徒步上山再折返全程需约6至8小时，含陡峭乱石坡与极低含氧量考验。根据官方公告，2026年11月26日至2027年4月15日贡嘎措至牛奶海、五色海区域实施冬春季封闭保护。",
+      "intro_long_en": "Ringed by milky glacial sediment around a vivid turquoise core at ~4,600 meters, Milk Lake sits just below Five-Color Lake (~4,700 meters) on Yading's strenuous 6–8 hour Long Route. Per official winter management notices, the trail beyond Gonggacuo to Milk Lake and Five-Color Lake is closed from November 26, 2026 through April 15, 2027 for safety and ecological protection.",
+      "visit_minutes": 420,
+      "best_time_zh": "旺季5至10月开放期务必清晨首批乘车进园；风雪大雾或下午截返点后切勿强行登顶",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dc_pearl_lake",
+      "city": "daocheng",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "珍珠海（卓玛拉措·亚丁短线核心）",
+      "name_en": "Pearl Lake (Zhuoma Lacuo · Short Route)",
+      "aliases_zh": [
+        "卓玛拉措",
+        "亚丁短线"
+      ],
+      "aliases_en": [
+        "Zhuoma Lacuo",
+        "Emerald Lake Yading"
+      ],
+      "address_zh": "四川省甘孜藏族自治州稻城县稻城亚丁景区内仙乃日北麓（海拔约4080米）",
+      "address_en": "Northern foot of Chenrezig Peak inside Daocheng Yading Reserve, Daocheng, Sichuan",
+      "address_source": null,
+      "district_zh": "稻城县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://cbgc.scol.com.cn/news/8162135",
+      "sources": [
+        "https://cbgc.scol.com.cn/news/8162135",
+        "https://ganzitv.com/cms/a/183029716/content"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【非临床高海拔安全提示】虽为短线但栈道仍处约4000米高海拔区域，请走一步歇一步、切勿快跑攀爬；冬季木栈道局部有积雪暗冰需穿防滑鞋。",
+      "subcategory": "park",
+      "hours_zh": "随稻城亚丁景区开放时间（注意预留时间赶返程观光车）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "包含在稻城亚丁景区大门票内，无需另购电瓶车票",
+        "booking_url": null
+      },
+      "intro_short_zh": "亚丁“观音慈悲短线”核心翡翠高山冰碛湖，静卧仙乃日神山绝壁正下方",
+      "intro_short_en": "The jewel of Yading's gentler short route—an emerald glacial tarn nestled right beneath.",
+      "intro_long_zh": "珍珠海藏语名“卓玛拉措”，由仙乃日雪山冰雪融水汇集而成，掩映在原始云杉与冷杉林间。从冲古寺沿全木质栈道缓步爬升即可抵达，往返仅需约2至3小时，既是长线封闭期间冬春季游览亚丁的王牌打卡地，也是初次上高原检验体能、拍摄仙乃日雪峰镜面倒影的最佳选择。",
+      "intro_long_en": "Fed by snowmelt directly off Chenrezig's towering glacier walls, Pearl Lake (Zhuoma Lacuo) gleams deep emerald inside a ring of ancient spruce forest. Reached via a well-maintained wooden stairway from Chonggu Monastery (2–3 hours round-trip), it stays open even when the high-altitude long route closes in winter.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午09:30-11:30无风时段湖面最易映出完整仙乃日雪峰倒影",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dc_yading_reserve",
+      "city": "daocheng",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "稻城亚丁国家级自然保护区（世界生物圈保护区）",
+      "name_en": "Daocheng Yading Nature Reserve (UNESCO Biosphere Reserve)",
+      "aliases_zh": [
+        "稻城亚丁景区",
+        "香格里拉之魂"
+      ],
+      "aliases_en": [
+        "Yading Nature Reserve",
+        "Daocheng Yading Scenic Area"
+      ],
+      "address_zh": "四川省甘孜藏族自治州稻城县香格里拉镇亚丁村（游客中心距香格里拉镇约7公里）",
+      "address_en": "Shangri-La Town (Riwa), Daocheng County, Garze Tibetan Autonomous Prefecture, Sichuan",
+      "address_source": null,
+      "district_zh": "稻城县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://biodiversity.unesco.org/profile/site/CNYa2003/"
+        ]
+      },
+      "official_url": "https://biodiversity.unesco.org/profile/site/CNYa2003/",
+      "sources": [
+        "https://biodiversity.unesco.org/profile/site/CNYa2003/",
+        "https://govt.chinadaily.com.cn/s/202101/27/WS60111e39498eaba5051c1936/daocheng-yading-scenic-area-sichuan-province.html",
+        "https://cbgc.scol.com.cn/news/8162135"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【非临床高海拔安全提示】景区核心游览区海拔跨度极大（约3880-4700米），建议优先住宿低海拔的香格里拉镇（约2900米）循序适应，抵高首日放缓节奏、避免剧烈奔跑与饮酒、注意防风保暖并多喝温水；徒步期间若感明显头晕、胸闷或乏力，应立即停止上升、原地休息并尽快撤回低海拔区域。景区票务电话0836-6966022，景区救援电话0836-6966027。",
+      "subcategory": "park",
+      "hours_zh": "冬春季（2026年11月26日-2027年4月15日）游客中心检票08:20-15:50，观光车08:30-16:00（返程末班约18:00）；旺季发车更早，以官方实时公告为准",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 120,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“稻城亚丁”官方微信公众号/小程序实名预约（冬春淡季门票120元、旺季146元；必乘观光车往返120元另购；二次入园按规定登记并购半价车票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "2003年入选联合国教科文组织世界生物圈保护区",
+      "intro_short_en": "A UNESCO Biosphere Reserve cradling three sacred 6,000-meter Himalayan peaks.",
+      "intro_long_zh": "稻城亚丁坐落于青藏高原东缘与横断山脉交汇处，总面积约14.57万公顷，海拔落差跨越2200米至6032米（仙乃日峰）。保护区以雪峰冰川、原始云杉冷杉林、高山草甸及深邃海子闻名，被誉为“水蓝色星球上的最后一片净土”。须由香格里拉镇游客中心乘约37公里盘山环保观光车抵扎灌崩后分短线与长线徒步游览。",
+      "intro_long_en": "Spanning 145,750 hectares where the Tibetan Plateau meets the Hengduan Mountains, Daocheng Yading protects glaciers, alpine meadows, and three towering sacred peaks led by 6,032-meter Chenrezig. Mandatory park buses climb 37 km from the Shangri-La Town visitor center to Zhaguanbeng trailhead, where trails split into lower-effort short routes and high-altitude long routes.",
+      "visit_minutes": 480,
+      "best_time_zh": "9月下旬至10月下旬彩林雪峰交映最绝美；5-6月草甸野花盛开；冬春季（11月26日-次年4月15日）仅开放短线与中线",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_dc_yading_visitor_center",
+      "city": "daocheng",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "稻城亚丁景区游客中心（扎灌崩观光车换乘枢纽）",
+      "name_en": "Daocheng Yading Visitor Center & Scenic Bus Hub",
+      "aliases_zh": [
+        "亚丁游客中心",
+        "仁村游客中心"
+      ],
+      "aliases_en": [
+        "Yading Park Gate",
+        "Yading Tourist Center"
+      ],
+      "address_zh": "四川省甘孜藏族自治州稻城县香格里拉镇仁村（距镇中心约7公里）",
+      "address_en": "Rencun, Shangri-La Town (approx. 7 km from town center), Daocheng County, Sichuan",
+      "address_source": null,
+      "district_zh": "稻城县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://cbgc.scol.com.cn/news/8162135",
+      "sources": [
+        "https://cbgc.scol.com.cn/news/8162135",
+        "https://www.513337.com/tourism/news/11386.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "从香格里拉镇乘出租车或当地小巴约10分钟可达；若需次日二次入园，切记首日在游客中心或景区内按官方流程完成人像/证件登记。",
+      "subcategory": "visitor_center",
+      "hours_zh": "冬春季（2026年11月26日-2027年4月15日）检票08:20-15:50、发车08:30-16:00（以官方当日公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "亚丁景区唯一实名检票、咨询与必乘37公里盘山观光大巴发车枢纽",
+      "intro_short_en": "The sole ticketing, passport-check, and mandatory 37-km mountain shuttle departure hub.",
+      "intro_long_zh": "稻城亚丁游客中心位于香格里拉镇往亚丁村方向约7公里处，所有社会车辆均须停放于此，旅客经实名核验后换乘景区环保大巴沿盘山公路爬升约37公里（车程约1小时）直抵海拔3800余米的扎灌崩徒步起点。大厅设有票务咨询（0836-6966022）、应急救助服务与二次入园人像核验窗口。",
+      "intro_long_en": "Situated 7 km uphill from Shangri-La Town, the Yading Visitor Center handles real-name passport verification, two-day re-entry registration, and departures for the mandatory 37-km scenic bus climbing to Zhaguanbeng (~1 hour). Visitor support (0836-6966022) and scenic rescue dispatch (0836-6966027) operate from here.",
+      "services_zh": "所有游客进出稻城亚丁景区的唯一检票与必乘观光车发车枢纽，须凭护照/身份证原件实名入园",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

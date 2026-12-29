@@ -1,0 +1,583 @@
+{
+  "version": "g2c-places.1",
+  "city": "langzhong",
+  "places": [
+    {
+      "id": "pl_langzhong_ancient_city",
+      "city": "langzhong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "阆中古城",
+      "name_en": "Langzhong Ancient City",
+      "aliases_zh": [
+        "南充市阆中古城旅游景区",
+        "保宁古城"
+      ],
+      "aliases_en": [
+        "Langzhong Old Town",
+        "Baoning Ancient City"
+      ],
+      "address_zh": "四川省南充市阆中市阆水中路",
+      "address_en": "No. 33 Langshui Middle Road, Langzhong, Nanchong, Sichuan",
+      "address_source": null,
+      "district_zh": "保宁街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35053&curId=10",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35053&curId=10",
+        "https://govt.chinadaily.com.cn/s/201812/17/WS5c173148498ee2f0291e3ea1/langzhong-ancient-city-nanchong.html",
+        "https://www.xinhuanet.com/politics/2018-01/26/c_1122321319.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "古城内多为老青石板路且禁行机动车，拖大件行李建议请客栈提前告知最近落客门楼；计划游览3个以上收费馆点时购买约110元联票通常比单买划算，购票时确认当季是否同时涵盖中天楼与华光楼。",
+      "subcategory": "street",
+      "hours_zh": "古城街区全天免费开放；内部收费子景点参考开放时间：夏秋季约 08:00-18:30，冬春季约 08:30-18:00",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "街区免费自由出入；内部核心子景点可于古城售票窗口凭护照或通过主流旅游平台购买单票或“一票通”联票（参考约110元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "中国四大古城之一、国家5A级景区，嘉陵江三面环绕的唐宋格局明清风貌活态古城",
+      "intro_short_en": "One of China's Four Great Ancient Cities (5A), wrapped on three sides by the Jialing.",
+      "intro_long_zh": "拥有逾2300年建城史的阆中古城坐落于嘉陵江中游天然弯曲处，三面环水、四面环山，完整保留“唐宋格局、明清风貌”的棋盘式街巷与百余座青瓦木构四合院，且至今仍有大量本地居民日常居住，市井气息远较过度商业化古镇醇厚。西汉天文学家落下闳创制《太初历》定正月初一为岁首，令阆中被誉为“中国春节文化之乡”。",
+      "intro_long_en": "With over 2,300 years of history nestled inside a horseshoe bend of the Jialing River, Langzhong Ancient City preserves a Tang–Song chessboard grid and more than a hundred Ming–Qing timber courtyard compounds where locals still live and run teahouses.",
+      "visit_minutes": 360,
+      "best_time_zh": "春秋两季气候最宜人；清晨07:30-09:00巷弄静谧适合扫街，傍晚红灯笼亮起后沿嘉陵江漫步尤佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_langzhong_baba_mosque",
+      "city": "langzhong",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "巴巴寺",
+      "name_en": "Baba Mosque (Baba Gonbad)",
+      "aliases_zh": [
+        "清真巴巴寺",
+        "久照亭"
+      ],
+      "aliases_en": [
+        "Langzhong Baba Mosque",
+        "Baba Tomb & Mosque"
+      ],
+      "address_zh": "四川省南充市阆中市蟠龙路(蟠龙山南麓)",
+      "address_en": "No. 5 Panlong Road, Southern Foot of Panlong Mountain, Langzhong, Nanchong, Sichuan",
+      "address_source": null,
+      "district_zh": "保宁街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.xinhuanet.com/politics/2018-01/26/c_1122321319.htm",
+      "sources": [
+        "https://www.xinhuanet.com/politics/2018-01/26/c_1122321319.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "仍在正常使用的宗教圣地与陵园，请勿大声喧哗、勿未经允许近距离拍摄礼拜信众或墓室内部；禁带非清真食品入内。",
+      "subcategory": "history",
+      "hours_zh": "参考约 08:30-17:00（宗教场所遇礼拜或节庆可能调整，以现场为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免门票直接参观，须遵守宗教场所礼仪规范",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于清康熙年间的全国重点文保清真寺与拱北建筑群",
+      "intro_short_en": "Qing Dynasty Sufi Islamic mosque and shrine (National Key Cultural Heritage Site).",
+      "intro_long_zh": "坐落于阆中东北郊蟠龙山南麓的巴巴寺始建于清康熙年间，是中国伊斯兰教苏非派嘎德忍耶教门极具影响力的清真寺与拱北（圣墓）建筑群，为纪念清初来阆中传教的“西来上人”阿卜董拉希而建。整座寺园依山就势，层层叠院、松柏古木参天，将飞檐斗拱、川北木构亭台、青砖照壁与伊斯兰教拱北、礼拜大殿浑然融为一体，建筑美学与多元丝路宗教史价值极高，对深度文化旅行者而言是一处少见且极静谧的宝藏遗址。",
+      "intro_long_en": "Tucked against the southern slope of Panlong Mountain just northeast of Langzhong Ancient City, Baba Mosque dates to the Kangxi reign of the Qing Dynasty and serves as a major shrine (gonbad) of China's Qadiriyya Sufi Hui Muslim tradition. Honoring the 17th-century missionary Abd Allah, the tranquil tiered hillside complex fuses classical Sichuanese wooden pavilions, upturned eaves.",
+      "visit_minutes": 60,
+      "best_time_zh": "上午09:00-11:30清幽静谧，避开周五主麻礼拜高峰时段参观更从容",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_langzhong_baoning_vinegar_expo",
+      "city": "langzhong",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "中国保宁醋文化博览园",
+      "name_en": "China Baoning Vinegar Culture Expo Park",
+      "aliases_zh": [
+        "中国保宁醋文化博物馆",
+        "保宁醋文化博览园"
+      ],
+      "aliases_en": [
+        "Baoning Vinegar Culture Museum",
+        "Baoning Vinegar Expo Park"
+      ],
+      "address_zh": "四川省南充市阆中市保宁街道公园路",
+      "address_en": "No. 63 Gongyuan Road, Baoning Subdistrict, Langzhong, Nanchong, Sichuan",
+      "address_source": null,
+      "district_zh": "保宁街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ihchina.cn/project_details/23748.html",
+      "sources": [
+        "https://www.ihchina.cn/project_details/23748.html",
+        "https://www.chinanews.com.cn/hr/2023/10-27/10101900.shtml",
+        "https://sichuan.scol.com.cn/tfrm/202510/83144311.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "不同OTA平台门票标示约20-40元区间，故 price_cny 留空以现场公示为准；醋泡脚与醋味餐食属额外消费体验项目，可于园区及配套保宁醋大酒店咨询。",
+      "subcategory": "food_tour",
+      "hours_zh": "08:00-18:00（17:50停止入园，以景区当日公示为准）",
+      "hours_source": null,
+      "intro_short_zh": "探访中国四大名醋之一、国家级非遗“保宁醋”的42道麸皮曲药酿造古法",
+      "intro_short_en": "Explore one of China's Four Famous Vinegars—a National Intangible Cultural Heritage.",
+      "intro_long_zh": "阆中古称“保宁”，其出产的保宁醋为中国四大名醋之一，传统酿造技艺于2021年入选第五批国家级非物质文化遗产名录。不同于镇江香醋的糯米酿法，保宁醋以优质麸皮为主要原料，并在制曲环节融入20味食药同源传统植物香料，经制曲、发酵、淋醋、熬制、陈酿等42道纯粮自然发酵工序酿成，色泽红棕、酸味柔和回甜。",
+      "intro_long_en": "Named after Langzhong's historic name Baoning, Baoning Vinegar is one of China's Four Famous Vinegars and was inscribed as a National Intangible Cultural Heritage in 2021. Unlike Zhenjiang's glutinous rice black vinegar, Baoning Vinegar ferments wheat bran with a traditional starter blended with 20 culinary botanical herbs across 42 painstaking steps, yielding a mellow, reddish-brown aromatic vinegar.",
+      "booking": "none",
+      "booking_channel_zh": "景区入口售票处现场购票或通过主流旅游平台预订（成人票参考约20-40元）",
+      "duration_minutes": 90,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_langzhong_chuanbei_daoshu",
+      "city": "langzhong",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "川北道署",
+      "name_en": "Chuanbei Daoshu (North Sichuan Governor's Office)",
+      "aliases_zh": [
+        "川北道衙",
+        "川北道台衙门"
+      ],
+      "aliases_en": [
+        "North Sichuan Circuit Yamen",
+        "Chuanbei Circuit Government Office"
+      ],
+      "address_zh": "四川省南充市阆中市古城区阆水中路(阆中古城内)",
+      "address_en": "No. 33 Langshui Middle Road, Langzhong Ancient City, Nanchong, Sichuan",
+      "address_source": null,
+      "district_zh": "保宁街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.sctyzx.gov.cn/nc/202311/54300582.html",
+      "sources": [
+        "https://www.sctyzx.gov.cn/nc/202311/54300582.html",
+        "https://www.scge.gov.cn/html/website/outsite/xinwenzhongxin/xueyuantiandi/nw91353.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "单票价格在不同平台口径略有差异，未确认统一挂牌单价故保留为空，持古城一票通联票通常可直接刷票入内。",
+      "subcategory": "history",
+      "hours_zh": "约 08:30-18:00（随古城淡旺季微调，以现场公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古城景区售票窗口购买单票或使用阆中古城一票通联票",
+        "booking_url": null
+      },
+      "intro_short_zh": "清代分巡川北道道台衙门遗址与复建官署群，生动展现明清地方行政",
+      "intro_short_en": "Restored Qing Dynasty regional yamen (administrative & judicial office) for Northern.",
+      "intro_long_zh": "明清时期阆中曾为保宁府治所与川北道驻地，清顺治至康熙初年更一度充当四川省会，川北道署即原川北道台统筹军政、刑名与民治的最高地方衙署。现存复建官署严格遵循前朝后寝、左文右武的传统衙门中轴格局，依次呈现大门、仪门、大堂、二堂、三堂与后花园，馆内通过器物、文书与公堂陈设展示清代地方官制、司法问案程序及廉政政德文化。",
+      "intro_long_en": "During the Ming and Qing dynasties, Langzhong served as the administrative capital of Northern Sichuan (and briefly as the provisional capital of Sichuan Province in the early Qing). Chuanbei Daoshu recreates the official compound (yamen) of the circuit intendant who oversaw regional administration and justice.",
+      "visit_minutes": 50,
+      "best_time_zh": "上午或午后游览，与清代四川贡院串联安排约2小时深度路线",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_langzhong_gucheng_airport",
+      "city": "langzhong",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "阆中古城机场",
+      "name_en": "Langzhong Gucheng Airport",
+      "aliases_zh": [
+        "阆中机场"
+      ],
+      "aliases_en": [
+        "Langzhong Airport",
+        "LZG Airport"
+      ],
+      "address_zh": "四川省南充市阆中市河溪街道",
+      "address_en": "Hexi Subdistrict, Langzhong, Nanchong, Sichuan",
+      "address_source": null,
+      "district_zh": "河溪街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://sichuan.scol.com.cn/ggxw/202312/82429204.html",
+      "sources": [
+        "https://sichuan.scol.com.cn/ggxw/202312/82429204.html",
+        "https://nanchong.scol.com.cn/lzs/202205/58522126.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "纯国内支线机场，航线班次随航季调整较大，出发前以航司实时航班动态为准；国际旅客仍需先经北京、上海、成都天府、重庆江北等国际口岸入境后再转乘国内航班或高铁。",
+      "hub_type": "airport",
+      "code": "LZG",
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_langzhong_imperial_exam_hall",
+      "city": "langzhong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "清代四川贡院",
+      "name_en": "Sichuan Imperial Examination Hall",
+      "aliases_zh": [
+        "川北道贡院",
+        "四川贡院",
+        "秀才院"
+      ],
+      "aliases_en": [
+        "Chuanbei Dao Gongyuan",
+        "Langzhong Imperial Examination Hall"
+      ],
+      "address_zh": "四川省南充市阆中市古城区学道街",
+      "address_en": "No. 78 Xuedao Street, Ancient City Area, Langzhong, Nanchong, Sichuan",
+      "address_source": null,
+      "district_zh": "保宁街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35053&curId=10",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35053&curId=10",
+        "https://www.xinhuanet.com/politics/2018-01/26/c_1122321319.htm",
+        "https://www.sctyzx.gov.cn/nc/202311/54300582.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "单票约50元，与张飞庙合游直接买古城一票通（约110元）即可回本；考舍过道古木低矮，参观时留意台阶与门槛。",
+      "subcategory": "history",
+      "hours_zh": "夏秋季约 08:00-18:30，冬春季约 08:30-18:00（具体以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 50,
+        "closed_weekdays": [],
+        "booking_channel_zh": "学道街入口窗口购单票或使用阆中古城一票通联票",
+        "booking_url": null
+      },
+      "intro_short_zh": "全国重点文物保护单位、国内保存最完整的清代科举考棚之一",
+      "intro_short_en": "One of China's best-preserved Qing Dynasty imperial examination compounds.",
+      "intro_long_zh": "坐落于阆中古城学道街78号的清代四川贡院（国保名录称“川北道贡院”）清初曾承接四川省乡试，是全国现存极少数原构完好的古代科举考场遗址。院落由大门、龙门、廊道式考舍号房、至公堂、监考官舍与科举文物展厅构成，游客可直观走入当年考生吃住作答数日的狭窄号房，并参观科举试卷、夹带小抄展品与情景复原，对外国游客理解中国延续逾千年的科举选官制度极具视觉冲击力。",
+      "intro_long_en": "Located on Xuedao Street in southern Langzhong Ancient City, the Qing-era Sichuan Imperial Examination Hall (officially Chuanbei Dao Gongyuan, a National Key Cultural Heritage Site) is one of China's rarest intact civil service exam compounds. Passing through the symbolic Dragon Gate, visitors can step inside rows of narrow wooden exam cubicles where candidates ate, slept, and wrote essays under strict proctoring.",
+      "visit_minutes": 60,
+      "best_time_zh": "上午09:00-11:00或午后15:00-17:00，偶有科举情景展演可顺路观摩",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_langzhong_jinping_mountain",
+      "city": "langzhong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "锦屏山风景名胜区",
+      "name_en": "Jinping Mountain Scenic Area",
+      "aliases_zh": [
+        "锦屏山",
+        "嘉陵第一江山"
+      ],
+      "aliases_en": [
+        "Jinping Mountain",
+        "Jinping Hill Scenic Area"
+      ],
+      "address_zh": "四川省南充市阆中市城南郊（与阆中古城隔嘉陵江相望）",
+      "address_en": "Southern Suburb across the Jialing River from Langzhong Ancient City, Langzhong, Sichuan",
+      "address_source": null,
+      "district_zh": "江南街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.xinhuanet.com/politics/2018-01/26/c_1122321319.htm",
+      "sources": [
+        "https://www.xinhuanet.com/politics/2018-01/26/c_1122321319.htm",
+        "https://sc.chinadaily.com.cn/a/201907/01/WS5d1971c4a3108375f8f2d597.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "社区来源在免费开放与约20元核心区票价间口径不一，未确定官方统一票价故将 price_cny 与 hours_zh 置空；若想顺访城北玉台山“阆中滕王阁”也可另行安排半小时登高观江。",
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "现场入口核验入园（部分园区免大门票，部分登高楼阁或特定景点可能另收费，以当日公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "与阆中古城隔嘉陵江相望的“嘉陵第一江山”，杜甫曾在此赋诗",
+      "intro_short_en": "Lush scenic hill directly across the Jialing River from Langzhong Ancient City.",
+      "intro_long_zh": "锦屏山因“两山叠翠，诸峰连列，形如锦屏”而得名，素有“嘉陵第一江山”美誉，唐代诗圣杜甫游阆中时留下“阆州城南天下稀”的千古名句。山间林木蓊郁，散布杜少陵祠堂、纪念西汉天文学家落下闳的观星楼、吕祖殿与石刻遗迹。对摄影与风光旅行者而言，这里最大的不可替代之处是从南岸高处完整俯瞰嘉陵江三面环抱阆中古城的“天然太极”山水格局，比城内登楼视野更为开阔宏大。",
+      "intro_long_en": "Rising directly opposite Langzhong Ancient City on the south bank of the Jialing River, Jinping Mountain inspired Tang Dynasty poet Du Fu to call the scenery south of Langzhong 'unrivaled under heaven.' Wooded hillside trails link pavilions, cliff carvings, a Du Fu memorial hall, and the Stargazing Tower honoring Han astronomer Luo Xiaohong.",
+      "visit_minutes": 150,
+      "best_time_zh": "晴朗清晨或雨后初霁能见度最佳，傍晚可远眺古城亮灯与江面倒影",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_langzhong_railway_station",
+      "city": "langzhong",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "阆中站",
+      "name_en": "Langzhong Railway Station",
+      "aliases_zh": [
+        "阆中火车站",
+        "阆中高铁站"
+      ],
+      "aliases_en": [
+        "Langzhong Train Station",
+        "Langzhong HSR Station"
+      ],
+      "address_zh": "四川省南充市阆中市江南街道金银观村",
+      "address_en": "Jinyinguancun, Jiangnan Subdistrict, Langzhong, Nanchong, Sichuan",
+      "address_source": null,
+      "district_zh": "江南街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.12306.cn",
+      "sources": [
+        "https://cn.chinadaily.com.cn/a/202603/17/WS69b91489a310942cc49a3a2d.html",
+        "https://kyfw.12306.cn/otn/czxx/init"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "春节黄金周及节假日成都/重庆往返车票紧俏，建议提前15天开售即订；阆中无地铁系统，出站主要依靠正规出租车、网约车或公交接驳。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_langzhong_tiangongyuan",
+      "city": "langzhong",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "天宫院风景区",
+      "name_en": "Tiangongyuan Scenic Area",
+      "aliases_zh": [
+        "天宫院",
+        "天宫院风水文化景区"
+      ],
+      "aliases_en": [
+        "Tiangongyuan Feng Shui Scenic Area",
+        "Tiangong Temple"
+      ],
+      "address_zh": "四川省南充市阆中市天宫镇天宫街",
+      "address_en": "No. 1 Tiangong Street, Tiangong Town, Langzhong, Nanchong, Sichuan",
+      "address_source": null,
+      "district_zh": "天宫镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.xinhuanet.com/politics/2018-01/26/c_1122321319.htm",
+      "sources": [
+        "https://www.xinhuanet.com/politics/2018-01/26/c_1122321319.htm",
+        "https://sc.chinadaily.com.cn/a/201907/01/WS5d1971c4a3108375f8f2d597.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "不同旅游平台对门票具体金额标示不一，故 price_cny 留空；距古城单程车程约35-45分钟，行前务必确认返程车辆。",
+      "subcategory": "history",
+      "hours_zh": "旺季（5月1日-10月8日）08:30-18:00（17:40停止入园）；淡季（10月9日-次年4月30日）08:30-18:00（17:15停止入园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区入口窗口购票或主流旅游平台预约（社区参考价约40元，具体以现场公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "坐落于阆中西南群山环抱的4A级景区，为纪念唐代天文学家与堪舆名家袁天罡",
+      "intro_short_en": "4A heritage sanctuary in the hills southwest of Langzhong honoring Tang Dynasty.",
+      "intro_long_zh": "位于阆中市西南约20余公里天宫镇的天宫院是国家4A级旅游景区及全国重点文物保护单位，四周九山环拱如莲瓣，传为唐代著名天文学家、历算家与堪舆名家袁天罡、李淳风晚年归隐与安葬之所。景区以明清木构古刹天宫院及淳风祠为核心，串联天文历法、传统堪舆文化展陈与川北农耕古村田园风光，适合已完成古城主线、仍有半天时间深入川北乡野与古代天文地理文化脉络的深度旅行者。",
+      "intro_long_en": "Set amid nine encircling hills roughly 20–25 km southwest of Langzhong Ancient City in Tiangong Town, Tiangongyuan is a 4A scenic area and National Key Cultural Heritage Site dedicated to Tang Dynasty astronomers and traditional geomancy scholars Yuan Tiangang and Li Chunfeng, who retired here.",
+      "visit_minutes": 120,
+      "best_time_zh": "春秋晴日安排半日包车游览，避开雨天山路湿滑",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_langzhong_zhang_fei_temple",
+      "city": "langzhong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "汉桓侯祠（张飞庙）",
+      "name_en": "Han Huanhou Temple (Zhang Fei Temple)",
+      "aliases_zh": [
+        "张桓侯祠",
+        "张飞庙"
+      ],
+      "aliases_en": [
+        "Zhang Huanhou Shrine",
+        "Temple of Zhang Fei"
+      ],
+      "address_zh": "四川省南充市阆中市古城区西街",
+      "address_en": "No. 59 West Street, Ancient City Area, Langzhong, Nanchong, Sichuan",
+      "address_source": null,
+      "district_zh": "保宁街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35053&curId=10",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35053&curId=10",
+        "https://www.xinhuanet.com/politics/2018-01/26/c_1122321319.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "单票参考约45-50元，若计划同时参观清代四川贡院、中天楼或华光楼，建议直接购买古城联票；馆内解说以中文为主，外籍游客行前略读《三国演义》与张飞守阆中史实体验更佳。",
+      "subcategory": "history",
+      "hours_zh": "夏秋季约 08:00-18:30，冬春季约 08:30-18:00（具体以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 50,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区入口售票窗口现场购票，或含于阆中古城一票通联票（参考约110元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "纪念蜀汉名将张飞的明清古祠与墓冢建筑群，保存山门、敌万楼、大殿、后殿与张飞墓亭",
+      "intro_short_en": "Ming–Qing memorial complex and tomb dedicated to Shu Han general Zhang Fei.",
+      "intro_long_zh": "位于阆中古城西街59号的汉桓侯祠（俗称张飞庙）是为纪念镇守阆中七年并最终殉难于此的蜀汉名将张飞而建的全国重点文物保护单位，距今已有逾1700年祭祀历史，现存主体多为明清重建的四合庭院式古建筑。中轴线依次展开山门、敌万楼、左右牌坊、大殿、后殿、墓亭与张飞墓冢，古柏森然，碑刻林立，既呈现三国演义里威猛武将形象，也展示史料中治理地方的巴西太守生平。",
+      "intro_long_en": "Located on West Street inside Langzhong Ancient City, Han Huanhou Temple honors General Zhang Fei of the Shu Han Kingdom, who defended and administered Langzhong for seven years before his assassination in 221 CE. Protected as a Major Historical and Cultural Site at the National Level, the serene Ming–Qing complex leads through ceremonial gates, the Diwan Pavilion, main and rear halls, ancient cypress courtyards, calligraphy steles.",
+      "visit_minutes": 75,
+      "best_time_zh": "上午08:30-10:30避开旅行团高峰，光线斜照古柏与木构殿宇拍照极佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "version": "g2c-places.1",
+  "city": "nanchang",
+  "places": [
+    {
+      "id": "pl_nc_badashanren_memorial",
+      "city": "nanchang",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "八大山人纪念馆（梅湖景区）",
+      "name_en": "Badashanren Memorial Hall",
+      "aliases_zh": [
+        "青云谱道院",
+        "八大山人梅湖景区"
+      ],
+      "aliases_en": [
+        "Bada Shanren Memorial Museum",
+        "Qingyunpu Taoist Temple"
+      ],
+      "address_zh": "江西省南昌市青云谱区青云谱路259号",
+      "address_en": "No. 259 Qingyunpu Road, Qingyunpu District, Nanchang, Jiangxi",
+      "address_source": "official",
+      "district_zh": "青云谱区",
+      "nearest_metro": {
+        "station_zh": "八大山人站（出站向东步行约1公里）",
+        "station_en": null,
+        "line": "南昌地铁3号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.bdsrjng.cn/Visit.html"
+        ]
+      },
+      "official_url": "https://www.bdsrjng.cn/Visit.html",
+      "sources": [
+        "https://www.bdsrjng.cn/Visit.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "地铁3号线八大山人站出站后需向东步行约1公里，亦可乘公交直达景区门前。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入馆）；周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，特殊特展及实名入馆规定以纪念馆官网或官微公告为准",
+        "booking_url": "https://www.bdsrjng.cn/Visit.html"
+      },
+      "intro_short_zh": "依托清幽古道院青云谱而建，纪念明末清初写意画大师朱耷（八大山人）的专题艺术馆。",
+      "intro_short_en": "A tranquil museum within historic Qingyunpu Taoist Temple honoring minimalist ink master.",
+      "intro_long_zh": "八大山人纪念馆坐落于绿树成荫的青云谱古建筑群内，是明末清初写意花鸟画宗师朱耷隐居创作之处。园内古樟参天、庭院幽静，系统陈列八大山人艺术生平与书画文化影响，与喧嚣闹市形成鲜明对比。",
+      "intro_long_en": "Set inside the quiet wooded grounds of Qingyunpu Taoist Temple, Badashanren Memorial Hall commemorates Zhu Da, one of China's most influential minimalist ink painters and calligraphers of the late Ming and early Qing dynasties.",
+      "visit_minutes": 90,
+      "best_time_zh": "上午避开午后日晒，静心赏古木园林与书画展陈",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nc_crowne_plaza",
+      "city": "nanchang",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "南昌力高皇冠假日酒店",
+      "name_en": "Crowne Plaza Nanchang Riverside",
+      "aliases_zh": [
+        "南昌皇冠假日酒店"
+      ],
+      "aliases_en": [
+        "Crowne Plaza Nanchang"
+      ],
+      "address_zh": "江西省南昌市西湖区沿江中大道266号",
+      "address_en": "No. 266 Yanjiang Middle Avenue, Xihu District, Nanchang, Jiangxi, 330025, China",
+      "address_source": "official",
+      "district_zh": "西湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/gb/en/nanchang/khnrs/hoteldetail/dining"
+        ]
+      },
+      "official_url": "https://www.ihg.com/crowneplaza/hotels/gb/en/nanchang/khnrs/hoteldetail/dining",
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/gb/en/nanchang/khnrs/hoteldetail/dining"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "酒店位于老城赣江东岸侧，与红谷滩香格里拉/喜来登形成两岸互补选择。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "坐落于赣江东岸的IHG皇冠假日酒店，紧邻滕王阁与万寿宫老城商圈。",
+      "intro_short_en": "An IHG upscale hotel on the east bank of the Gan River close to Tengwang Pavilion.",
+      "intro_long_zh": "南昌力高皇冠假日酒店位于赣江东岸沿江中大道，与红谷滩隔江相望，前往滕王阁、万寿宫历史文化街区与老城美食街车程便捷。配备室内泳池、健身中心及IHG官方英文预订支持。",
+      "intro_long_en": "Positioned on the east bank along Yanjiang Middle Avenue, Crowne Plaza Nanchang Riverside gives international guests convenient access to Tengwang Pavilion and Wanshou Palace while delivering IHG's international service standards.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nc_railway_station",
+      "city": "nanchang",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "南昌站",
+      "name_en": "Nanchang Railway Station",
+      "aliases_zh": [
+        "南昌火车站",
+        "南昌老火车站"
+      ],
+      "aliases_en": [
+        "Nanchang Train Station"
+      ],
+      "address_zh": "江西省南昌市西湖区站前路",
+      "address_en": "Zhanqian Road, Xihu District, Nanchang, Jiangxi",
+      "address_source": null,
+      "district_zh": "西湖区",
+      "nearest_metro": {
+        "station_zh": "南昌火车站",
+        "station_en": null,
+        "line": "南昌地铁2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/",
+      "sources": [
+        "https://www.12306.cn/",
+        "https://jx.chinadaily.com.cn/a/202404/03/WS660cc562a3109f7860dd818a.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "南昌地铁扫码乘车可使用“鹭鹭行”App或微信/支付宝乘车码。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nc_shangrila",
+      "city": "nanchang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "南昌香格里拉大酒店",
+      "name_en": "Shangri-La Nanchang",
+      "aliases_zh": [
+        "南昌香格里拉"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Nanchang"
+      ],
+      "address_zh": "江西省南昌市红谷滩区翠林路669号",
+      "address_en": "No. 669 Cui Lin Road, Honggutan District, Nanchang, Jiangxi, 330038, China",
+      "address_source": "official",
+      "district_zh": "红谷滩区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/nanchang/shangrila/about/map-directions/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/nanchang/shangrila/about/map-directions/",
+      "sources": [
+        "https://www.shangri-la.com/nanchang/shangrila/about/map-directions/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "预订江景房可于房内观赏赣江灯光秀与滕王阁夜色；外卡细则以官网预订页为准。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "坐落于红谷滩赣江畔的国际奢华酒店，部分江景房直面秋水广场与对岸滕王阁。",
+      "intro_short_en": "A premier riverside Shangri-La hotel in Honggutan facing the Gan River, Qiushui Square.",
+      "intro_long_zh": "南昌香格里拉大酒店地处红谷滩中央商务区核心，毗邻秋水广场及地铁站，前往江西省博物馆及跨江游览滕王阁均十分便捷。酒店提供国际品牌标准英文预订、紫玉轩中餐厅与红咖啡等多元化餐饮。",
+      "intro_long_en": "Set along Cui Lin Road in the heart of Honggutan CBD beside Qiushui Square, Shangri-La Nanchang pairs panoramic Gan River views with Shangri-La's multilingual concierge, Café Hong, and Zi Yu Xuan Chinese dining.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nc_sheraton",
+      "city": "nanchang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "南昌喜来登酒店",
+      "name_en": "Sheraton Nanchang Hotel",
+      "aliases_zh": [
+        "喜来登南昌"
+      ],
+      "aliases_en": [
+        "Sheraton Nanchang"
+      ],
+      "address_zh": "江西省南昌市红谷滩区红谷中大道1669号",
+      "address_en": "No. 1669 Honggu Middle Avenue, Honggutan District, Nanchang, Jiangxi, 330038, China",
+      "address_source": "official",
+      "district_zh": "红谷滩区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/khnsi-sheraton-nanchang-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/khnsi-sheraton-nanchang-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/khnsi-sheraton-nanchang-hotel/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "具体可刷外卡种类及退改条款以万豪官网为准。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "位于红谷滩赣江沿岸的万豪旗下喜来登酒店，坐拥现代城景与完善商旅设施。",
+      "intro_short_en": "A modern Marriott Bonvoy hotel along Honggu Middle Avenue offering river views and full.",
+      "intro_long_zh": "南昌喜来登酒店地处红谷滩核心商务带红谷中大道1669号，拥有三百余间可赏城景或赣江景致的客房及多家餐厅，提供万豪集团标准英文官方预订通道与规范涉外入住流程。",
+      "intro_long_en": "Situated in Honggutan's modern commercial district near the Gan River, Sheraton Nanchang Hotel offers 347 guestrooms and suites, multiple dining venues including Feast, and standardized Marriott hospitality for overseas guests.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

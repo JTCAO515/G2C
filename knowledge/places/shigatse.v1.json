@@ -1,0 +1,644 @@
+{
+  "version": "g2c-places.1",
+  "city": "shigatse",
+  "places": [
+    {
+      "id": "pl_rkz_everest_base_camp",
+      "city": "shigatse",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "珠穆朗玛峰国家公园（珠峰大本营观景区）",
+      "name_en": "Qomolangma National Nature Reserve (Mount Everest Base Camp Viewing Area)",
+      "aliases_zh": [
+        "珠峰景区",
+        "珠峰大本营"
+      ],
+      "aliases_en": [
+        "Everest Base Camp (EBC) Tibet",
+        "Mount Qomolangma Scenic Area"
+      ],
+      "address_zh": "西藏自治区日喀则市定日县境内（北大门位于定日县扎果乡，环保观光车换乘中心位于扎西宗乡）",
+      "address_en": "Tingri County, Shigatse, Tibet (North Gate in Zhaguo Township; eco-shuttle hub in Tashi Dzom Township)",
+      "address_source": null,
+      "district_zh": "定日县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://wlt.xizang.gov.cn/xccx/lytg/202604/t20260409_534079.html",
+      "sources": [
+        "https://wlt.xizang.gov.cn/xccx/lytg/202604/t20260409_534079.html",
+        "https://wlt.hlj.gov.cn/wlt/c114254/202408/c00_31756701.shtml",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html",
+        "https://www.gwytb.gov.cn/zccs/bszn/ly/ldl_61222/201706/t20170606_11795570.htm",
+        "https://www.bjstb.gov.cn/bjtb/zmhd/wwtbbss/1320178/1328039/1319295/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【S1强制证件与非临床极高海拔安全提示】1) 外籍旅客须由正规西藏旅行社提前办妥Tibet Travel Permit（入藏函）并由社方在藏代办Alien's Travel Permit（外国人旅行证），切勿尝试自行购票闯关；2) 海拔约5,200米极易引发严重高原反应，务必先在拉萨（3,650米）与日喀则（3,836米）阶梯式充分适应数日，抵达后放慢一切动作、严禁奔跑饮酒、极寒防风保暖并注意休息；若夜间或观景时出现剧烈头痛、胸闷气短、步态不稳或意识模糊，必须立即通知导游第一时间下撤至低海拔定日/日喀则并寻求专业医疗救治（拨打120或景区应急电话0892-8263013，本条目不提供临床用药建议）。",
+      "subcategory": "park",
+      "hours_zh": "北大门验票站全天值守；环保观光车与大本营观景建议于白天07:00-18:00光线与天气允许时段进出（遇大雪/强风/地质灾害临时管控以景区公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 160,
+        "closed_weekdays": [],
+        "booking_channel_zh": "外籍游客由接待社凭入藏函与外国人旅行证代办购票与环保车票",
+        "booking_url": null
+      },
+      "intro_short_zh": "仰望世界第一高峰珠穆朗玛峰北坡的极高海拔观景胜地（海拔约5,200米）",
+      "intro_short_en": "High-altitude viewing zone (~5,200 m) facing the north wall of Mount Everest.",
+      "intro_long_zh": "珠穆朗玛峰景区位于定日县境内，是全球少数可经铺装公路与纯电动环保观光车抵达海拔5,200米近距离瞻仰世界之巅北坡的旅行目的地。为保护脆弱的高原生态，所有旅游车辆须在换乘点换乘景区环保大巴；晴朗傍晚可观震撼的珠峰日照金山，入夜则能仰望璀璨银河。官方旅游咨询/应急热线：0892-8263013。",
+      "intro_long_en": "Set deep in Tingri County's Qomolangma National Nature Reserve, the official Everest viewing zone near Rongbuk allows road-assisted visitors to stand face-to-face with the north face of Mount Everest at ~5,200 m. All tourist vehicles transfer to electric park shuttles to protect the fragile alpine environment. Official scenic inquiry/emergency hotline: +86 892 826 3013.",
+      "visit_minutes": 300,
+      "best_time_zh": "4-5月与9-10月旱季云雾最少、见到珠峰全貌与日照金山的概率最高；7-8月雨季多云雾，冬季夜间极寒。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_rkz_hilton_hotel",
+      "city": "shigatse",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "日喀则希尔顿酒店",
+      "name_en": "Hilton Shigatse",
+      "aliases_zh": [
+        "希尔顿日喀则酒店"
+      ],
+      "aliases_en": [
+        "Hilton Xigaze"
+      ],
+      "address_zh": "西藏自治区日喀则市桑珠孜区上海中路",
+      "address_en": "12 Middle Shanghai Rd, Samzhubze District, Shigatse, Tibet 857000",
+      "address_source": null,
+      "district_zh": "桑珠孜区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/rkzrchi-hilton-shigatse/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/rkzrchi-hilton-shigatse/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/rkzrchi-hilton-shigatse/",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【S1合规与非临床高反安全提示】1) 外籍旅客入住必须持有有效护照及报备行程一致的入藏函（Tibet Travel Permit），切勿脱离旅行社私自订房改线（市区同类四星藏式涉外供氧酒店另可备选日喀则格萨尔酒店贵宾楼）；2) 弥散供氧环境有助提升夜间休息舒适度，但不可替代渐进式海拔适应与专业医疗评估，如出现持续加重高反症状应立即联系前台/导游并前往医院或拨打120。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "日喀则标杆国际五星级涉外酒店，融合藏式美学与客房弥散供氧系统",
+      "intro_short_en": "Shigatse's premier foreign-guest licensed international 5-star hotel on Middle Shanghai.",
+      "intro_long_zh": "日喀则希尔顿酒店坐落于桑珠孜区上海中路12号，地处市区核心地带，驱车前往扎什伦布寺与日喀则市人民医院均十分便捷。酒店客房普遍配置弥散式供氧系统与加湿设备，并具备成熟的外宾接待流程，是前往珠峰前后在海拔3,836米休整的安心之选。",
+      "intro_long_en": "Located at 12 Middle Shanghai Road in central Samzhubze District, Hilton Shigatse combines international five-star hospitality and Tibetan design with in-room diffused oxygen and humidification—making it a reliable acclimatization base before or after Everest Base Camp.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_rkz_peace_airport",
+      "city": "shigatse",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "日喀则和平机场（RKZ）",
+      "name_en": "Shigatse Peace Airport (RKZ)",
+      "aliases_zh": [
+        "日喀则机场"
+      ],
+      "aliases_en": [
+        "Xigaze Peace Airport",
+        "RKZ"
+      ],
+      "address_zh": "西藏自治区日喀则市桑珠孜区江当乡（318国道旁，距日喀则市区约43公里）",
+      "address_en": "Jiangdang Township along G318 (~43 km from downtown Shigatse), Samzhubze District, Shigatse, Tibet",
+      "address_source": null,
+      "district_zh": "桑珠孜区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://en.nia.gov.cn/n147418/n147468/c221388/content.html",
+      "sources": [
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html",
+        "https://www.gwytb.gov.cn/zccs/bszn/ly/ldl_61222/201706/t20170606_11795570.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【S1合规与非临床高反安全提示】1) 始发地机场值机柜台严格查验外籍旅客入藏函原件；2) 从平原直飞约3,782米高原高反风险显著高于阶梯陆路进藏，落地首日务必放缓行程、避免洗澡受凉、剧烈活动与饮酒，若出现加重不适及时由导游送往日喀则市人民医院评估（不提供临床用药建议）。",
+      "hub_type": "airport",
+      "code": "RKZ",
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_rkz_pelkor_chode",
+      "city": "shigatse",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "江孜白居寺（含十万佛塔）",
+      "name_en": "Pelkor Chöde Monastery & Gyantse Kumbum Stupa",
+      "aliases_zh": [
+        "白居寺",
+        "吉祥多门塔",
+        "十万佛塔"
+      ],
+      "aliases_en": [
+        "Palcho Monastery",
+        "Palkor Chode",
+        "Gyantse Kumbum"
+      ],
+      "address_zh": "西藏自治区日喀则市江孜县城西郊",
+      "address_en": "Western edge of Gyantse Town, Gyantse County, Shigatse, Tibet",
+      "address_source": null,
+      "district_zh": "江孜县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://www.shhk.gov.cn/xwzx/002008/002008040/20230317/3269011c-8f4b-4ae5-906a-685ca50ecf70.html",
+      "sources": [
+        "https://www.shhk.gov.cn/xwzx/002008/002008040/20230317/3269011c-8f4b-4ae5-906a-685ca50ecf70.html",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【S1合规与非临床高反安全提示】1) 外籍旅客须凭入藏函+外国人旅行证随团前往；2) 海拔约3,900米且攀登十万佛塔木梯较陡峭狭窄，登塔时务必放慢呼吸节律、扶稳扶手，头晕乏力者可在塔外一层平地参观勿勉强登高。",
+      "subcategory": "history",
+      "hours_zh": "约09:00-19:00（约18:30停止售票进入，以寺院现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 60,
+        "closed_weekdays": [],
+        "booking_channel_zh": "团队由导游协助现场购票（参考门票约60元，登十万佛塔内部或拍照券通常另计约20元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "萨迦、夏鲁、格鲁三教派罕见共存一寺的西藏名刹",
+      "intro_short_en": "A unique 15th-century monastery uniting three Tibetan Buddhist sects.",
+      "intro_long_zh": "白居寺始建于15世纪初，坐落于江孜宗山脚下，是藏传佛教史上极为罕见的多教派和谐共存寺院。寺内标志性的白居塔（吉祥多门塔/十万佛塔）集建筑、雕塑与壁画艺术于一体，层层佛龛绘塑数以万计佛像，被誉为“西藏塔王”。",
+      "intro_long_en": "Built beneath Gyantse Dzong in the early 15th century, Pelkor Chöde remarkably houses chapels of the Sakya, Shalu, and Gelugpa orders within a single walled compound. Its centerpiece Gyantse Kumbum is Tibet's largest chorten, packed with dozens of mural-lined shrines.",
+      "visit_minutes": 120,
+      "best_time_zh": "4-10月沿拉萨—江孜—日喀则南线顺游；上午顺光拍摄十万佛塔金顶与身后宗山古堡极佳。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_rkz_peoples_hospital",
+      "city": "shigatse",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "日喀则市人民医院（高原应急医疗联络点）",
+      "name_en": "Shigatse People's Hospital (Emergency Medical Contact Point)",
+      "aliases_zh": [
+        "日喀则市人民医院新院区"
+      ],
+      "aliases_en": [
+        "People's Hospital of Shigatse"
+      ],
+      "address_zh": "西藏自治区日喀则市桑珠孜区吉林路（新院区：大庆路1号，急救前建议电话核对院区）",
+      "address_en": "Jilin Rd / New Campus: 1 Daqing Rd, Samzhubze District, Shigatse, Tibet (confirm campus by phone before dispatch)",
+      "address_source": "official",
+      "district_zh": "桑珠孜区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wjw.xizang.gov.cn/xwzx/wsjkdt/202001/t20200122_130918.html",
+          "https://www.nhc.gov.cn/fys/c100077/202201/eaaa3bbfbf4c44a18c96c34cd54c529f/files/1732845365025_98472.pdf"
+        ]
+      },
+      "official_url": "https://wjw.xizang.gov.cn/xwzx/wsjkdt/202001/t20200122_130918.html",
+      "sources": [
+        "https://wjw.xizang.gov.cn/xwzx/wsjkdt/202001/t20200122_130918.html",
+        "https://www.nhc.gov.cn/fys/c100077/202201/eaaa3bbfbf4c44a18c96c34cd54c529f/files/1732845365025_98472.pdf",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【非临床高反安全与合规声明】1) 仅提供官方公开医疗机构地址与急救电话（120 / 0892-8822652），不提供任何药物推荐或诊疗方案；2) 高原行程坚持阶梯式适应、缓慢行动、保暖补水与禁酒，一旦出现剧烈持续头痛、呕吐、呼吸窘迫、意识模糊或静息心慌等警示表现，第一要务是立即终止升高海拔、由导游协助尽快下撤并第一时间送专业医院救治；3) 外籍旅客赴日喀则全程须持有合规入藏函（Tibet Travel Permit）及边境县区所需的外国人旅行证（Alien's Travel Permit）。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时（全国医疗急救电话：120；院方公开咨询/急诊联络参考：0892-8822652）",
+      "hours_source": null,
+      "intro_short_zh": "日喀则市核心公立综合医院，为后藏及珠峰环线旅客提供高原应急医疗救治官方联络备份",
+      "intro_short_en": "Shigatse's primary public general hospital in Samzhubze District.",
+      "intro_long_zh": "日喀则市人民医院位于桑珠孜区，承担日喀则市及定日珠峰沿线急危重症与高原突发不适的医疗救治任务，毗邻市区主要涉外酒店群（如希尔顿、格萨尔酒店）。本条目仅提供公开机构地址与官方急救联络信息，具体诊断与处置须由医院执业医师现场评估决定。",
+      "intro_long_en": "Serving urban Shigatse and travelers returning from high-altitude areas such as Tingri and Everest Base Camp, Shigatse People's Hospital is centrally accessible from major foreign-licensed hotels. This listing strictly provides official public contact and location details; all medical evaluation and care must be directed by licensed physicians.",
+      "services_zh": "日喀则市核心公立综合医疗机构（三甲等级），仅收录官方公开地址与急救联络电话供高原行程应急备份，严守非诊疗原则（不提供任何临床诊断或用药建议）。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_rkz_railway_station",
+      "city": "shigatse",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "日喀则站（拉日铁路终点站）",
+      "name_en": "Shigatse Railway Station",
+      "aliases_zh": [
+        "日喀则火车站"
+      ],
+      "aliases_en": [
+        "Xigaze Railway Station"
+      ],
+      "address_zh": "西藏自治区日喀则市桑珠孜区甲措雄乡占都村（距市区约7-9公里）",
+      "address_en": "Zhandu Village, Jiacuoxiong Township (~7–9 km from downtown), Samzhubze District, Shigatse, Tibet",
+      "address_source": null,
+      "district_zh": "桑珠孜区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/",
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html",
+        "https://www.gwytb.gov.cn/zccs/bszn/ly/ldl_61222/201706/t20170606_11795570.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【S1合规与非临床高反安全提示】1) 登车与出站均严格核查护照与入藏函原件，外籍旅客须与导游对接；2) 抵达海拔约3,800米站台后切勿提重物快步奔跑，注意保暖防风、循序适应海拔变化。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_rkz_rongbuk_monastery",
+      "city": "shigatse",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "绒布寺",
+      "name_en": "Rongbuk Monastery",
+      "aliases_zh": [
+        "绒布德寺"
+      ],
+      "aliases_en": [
+        "Rongphu Monastery"
+      ],
+      "address_zh": "西藏自治区日喀则市定日县扎西宗乡绒布沟东西侧度母山顶（珠峰北坡脚下）",
+      "address_en": "Rongbuk Valley, Tashi Dzom Township, Tingri County, Shigatse, Tibet",
+      "address_source": null,
+      "district_zh": "定日县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://wlt.xizang.gov.cn/xccx/lytg/202604/t20260409_534079.html",
+      "sources": [
+        "https://wlt.xizang.gov.cn/xccx/lytg/202604/t20260409_534079.html",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【S1合规与非临床高反安全提示】1) 须持入藏函 + 外国人旅行证随团前往，遵守寺院礼仪不随意拍摄殿内佛像；2) 海拔超5,100米空气极稀薄，行动务必极度缓慢、做好防风防失温措施，如出现持续不适优先放弃过夜并尽快下撤至低海拔地区就医（不提供临床用药建议）。",
+      "subcategory": "history",
+      "hours_zh": "日间开放（冬季大雪天气可能受珠峰景区交通管制影响，以现场为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 35,
+        "closed_weekdays": [],
+        "booking_channel_zh": "须先购珠峰景区门票及环保车票进入绒布沟，绒布寺另收寺庙参观参考票约30-35元",
+        "booking_url": null
+      },
+      "intro_short_zh": "世界上海拔最高的藏传佛教寺院（约5,100-5,154米）",
+      "intro_short_en": "Widely recognized as the highest monastery in the world (~5,100–5,154 m).",
+      "intro_long_zh": "绒布寺建于珠穆朗玛峰脚下绒布冰川末端河谷，属宁玛派寺院，是历史悠久的僧尼合住古寺与珠峰北坡登山史的重要见证地。寺院白塔与远方巍峨的珠峰金字塔峰顶同框，是拍摄珠峰最具代表性的经典机位之一。",
+      "intro_long_en": "Standing near the foot of the Rongbuk Glacier at over 5,100 meters, this Nyingma monastery is famed both for its spiritual heritage and as the classic foreground frame for Mount Everest's sheer northern pyramid.",
+      "visit_minutes": 60,
+      "best_time_zh": "4-5月与9-10月清晨或日落前，避开正午上升云团遮挡峰顶。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_rkz_sakya_monastery",
+      "city": "shigatse",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "萨迦寺",
+      "name_en": "Sakya Monastery",
+      "aliases_zh": [
+        "萨迦南寺",
+        "第二敦煌"
+      ],
+      "aliases_en": [
+        "Sa'gya Monastery"
+      ],
+      "address_zh": "西藏自治区日喀则市萨迦县萨迦镇",
+      "address_en": "Sakya Town, Sakya County, Shigatse, Tibet",
+      "address_source": null,
+      "district_zh": "萨迦县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://www.xizang.gov.cn/xwzx_406/qxxw/201812/t20181217_26411.html",
+      "sources": [
+        "https://www.xizang.gov.cn/xwzx_406/qxxw/201812/t20181217_26411.html",
+        "https://id.china-embassy.gov.cn/chn/zggk/zgxz/zcfj/200404/t20040421_2344925.htm",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html",
+        "https://www.gwytb.gov.cn/zccs/bszn/ly/ldl_61222/201706/t20170606_11795570.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【S1合规与非临床高反安全提示】1) 须持入藏函及外国人旅行证随旅行社导游参观，殿内严禁未经许可拍照；2) 萨迦海拔约4,310米高于日喀则市区，爬城墙步道时务必放慢步伐、注意防晒防风并保持充分饮水，遇高反加重应及时告知导游下撤休息或就医。",
+      "subcategory": "history",
+      "hours_zh": "约09:00-18:30（部分殿宇中午可能短暂关闭午休，以寺院现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 50,
+        "closed_weekdays": [],
+        "booking_channel_zh": "外籍团队由导游凭相关批件于寺院售票处现场购票（参考约50元/人）",
+        "booking_url": null
+      },
+      "intro_short_zh": "藏传佛教萨迦派（花教）祖庭与元代西藏政治中心",
+      "intro_short_en": "Fortress-like seat of the Sakyapa sect at ~4,310 m.",
+      "intro_long_zh": "萨迦寺位于日喀则西南萨迦县，外观呈雄浑的方形城堡格局，外墙绘有代表萨迦派的灰、白、红三色竖条纹。大经堂内立有巨大原木柱与绵延数丈的古经书墙，珍藏数万卷宋元明清藏文贝叶经、曼陀罗壁画与珍贵文物，历史文化价值极高。",
+      "intro_long_en": "Situated in Sakya County off the Friendship Highway toward Everest, Sakya Monastery resembles a formidable medieval citadel striped in the Sakyapa colors of grey, white, and red. Inside, towering timber pillars frame an extraordinary wall of tens of thousands of ancient Buddhist manuscripts and Yuan-era murals.",
+      "visit_minutes": 120,
+      "best_time_zh": "4-10月气候适宜；适合在日喀则前往定日/珠峰的陆路途中顺访。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_rkz_shalu_monastery",
+      "city": "shigatse",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "夏鲁寺",
+      "name_en": "Shalu Monastery",
+      "aliases_zh": [
+        "布敦派祖庭"
+      ],
+      "aliases_en": [
+        "Zhalu Monastery"
+      ],
+      "address_zh": "西藏自治区日喀则市桑珠孜区甲措雄乡/春堆乡夏鲁村（市区东南约20公里）",
+      "address_en": "Shalu Village (~20 km southeast of downtown Shigatse), Samzhubze District, Shigatse, Tibet",
+      "address_source": null,
+      "district_zh": "桑珠孜区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ro.china-embassy.gov.cn/ljzg/zgxz/xzjj/200402/t20040213_2908058.htm",
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://ro.china-embassy.gov.cn/ljzg/zgxz/xzjj/200402/t20040213_2908058.htm",
+      "sources": [
+        "https://ro.china-embassy.gov.cn/ljzg/zgxz/xzjj/200402/t20040213_2908058.htm",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【S1合规与非临床高反安全提示】1) 须持入藏函（及联游江孜时备妥外国人旅行证）随导游同行；2) 海拔约3,836米，保持平稳步速、补水保暖，留意高反征兆。",
+      "subcategory": "history",
+      "hours_zh": "日间开放（殿堂午间可能休息，由导游提前协调入寺时间）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 40,
+        "closed_weekdays": [],
+        "booking_channel_zh": "现场售票处购票（参考票价约40元/人）",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于11世纪的夏鲁派祖庭，西藏罕见的汉式绿色琉璃瓦飞檐与藏式白墙合璧建筑典范",
+      "intro_short_en": "An 11th-century monastery famed for its rare fusion of Han green-glazed pagoda roofs.",
+      "intro_long_zh": "夏鲁寺距日喀则市区东南约20公里，创建于北宋年间，元代获朝廷拨款重修，由汉藏工匠共同营建出重檐歇山顶绿琉璃瓦与藏式夯土殿堂融为一体的奇特风貌，并保存着极其珍贵的早期元代藏传佛教壁画，游人稀少而氛围静谧。",
+      "intro_long_en": "Located 20 km southeast of Shigatse, Shalu Monastery was rebuilt with Yuan imperial patronage by both Han and Tibetan artisans—producing green-glazed sweeping Chinese tiled roofs atop traditional Tibetan courtyard walls and exquisite early murals.",
+      "visit_minutes": 75,
+      "best_time_zh": "适合在江孜往返日喀则途中绕道顺访；殿内壁画光线幽暗，严禁使用闪光灯。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_rkz_tashilhunpo",
+      "city": "shigatse",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "扎什伦布寺",
+      "name_en": "Tashilhunpo Monastery",
+      "aliases_zh": [
+        "吉祥须弥寺",
+        "扎寺"
+      ],
+      "aliases_en": [
+        "Tashi Lhunpo Monastery"
+      ],
+      "address_zh": "西藏自治区日喀则市桑珠孜区几吉朗卡路1号（尼玛山/日光山南麓）",
+      "address_en": "1 Jijilangka Rd (south slope of Nyima Mountain), Samzhubze District, Shigatse, Tibet",
+      "address_source": "official",
+      "district_zh": "桑珠孜区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://wsb.xizang.gov.cn/xzjx/lyjd/",
+      "sources": [
+        "https://wsb.xizang.gov.cn/xzjx/lyjd/",
+        "https://gugongzhanlan.dpm.org.cn/exhibitShare/97",
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html",
+        "https://www.gwytb.gov.cn/zccs/bszn/ly/ldl_61222/201706/t20170606_11795570.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【S1合规与非临床高反安全提示】1) 须持有效护照、中国签证及旅行社代办之入藏函（Tibet Travel Permit）随团参访，建议提前20-30天委托正规涉外社办理；2) 日喀则市区海拔约3,836米，建议先在拉萨（约3,650米）适应2-3天以上再抵达；初到切忌剧烈跑跳与饮酒，注意防寒保暖、放缓步速并多喝温水；若出现持续剧烈头痛、呼吸困难或呕吐等加重不适，应立即告知导游并尽快下撤至低海拔或前往日喀则市人民医院/拨打120寻求专业医疗救治（本条目不提供临床诊疗或药物建议）。",
+      "subcategory": "history",
+      "hours_zh": "09:00-17:00（约16:30停止入寺；中午约12:00-14:00部分内部佛殿暂停开放进行宗教活动或午休，以寺院现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 100,
+        "closed_weekdays": [],
+        "booking_channel_zh": "外籍游客由接待旅行社凭入藏函统筹安排现场或平台购票（旺季5-10月参考约100元、淡季11-4月约55元，“冬游西藏”期间政策以当年自治区官方公告为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "后藏最大格鲁派寺院与历代班禅驻锡地，供奉26.2米世界最大镀金铜强巴坐佛。",
+      "intro_short_en": "Seat of the Panchen Lama and largest Gelugpa monastery in western Tibet.",
+      "intro_long_zh": "扎什伦布寺始建于明正统十二年（1447年），坐落于日喀则桑珠孜区日光山南麓，藏语意为“吉祥须弥”，是藏传佛教格鲁派六大寺庙之一与全国重点文物保护单位。寺内核心看点包括供奉26.2米镀金铜强巴佛的强巴佛殿、历代班禅灵塔殿、措钦大殿与珍藏清廷赐物的汉佛堂（甲纳拉康）。",
+      "intro_long_en": "Founded in 1447 against the southern hillside of Nyima Mountain, Tashilhunpo Monastery is the historic seat of the Panchen Lama and the spiritual heart of Tsang (western Tibet). Its gilded rooftops enclose the monumental 26.2-meter Maitreya Buddha Hall, Panchen Lama stupa chapels, and vast assembly courtyards.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午09:00-11:30入寺避开中午佛殿午休时段；顺时针绕行转经道，殿内严禁未经许可拍照并须着装端庄。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_rkz_tingri_airport",
+      "city": "shigatse",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "日喀则定日机场（DDR）",
+      "name_en": "Shigatse Tingri Airport (DDR)",
+      "aliases_zh": [
+        "定日机场"
+      ],
+      "aliases_en": [
+        "Tingri Airport",
+        "DDR"
+      ],
+      "address_zh": "西藏自治区日喀则市定日县扎果乡（东距定日县城约33公里）",
+      "address_en": "Zhaguo Township (~33 km east of Tingri County town), Tingri County, Shigatse, Tibet",
+      "address_source": null,
+      "district_zh": "定日县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
+        ]
+      },
+      "official_url": "https://en.nia.gov.cn/n147418/n147468/c221388/content.html",
+      "sources": [
+        "https://en.nia.gov.cn/n147418/n147468/c221388/content.html",
+        "https://wlt.xizang.gov.cn/xccx/lytg/202604/t20260409_534079.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【S1合规与非临床极高海拔安全提示】1) 定日县属边境管理区，外籍游客须同时持入藏函原件+外国人旅行证并随导游通行；2) 海拔约4,317米属极高海拔机场，未充分阶梯适应切忌贸然直飞抵达，如感觉剧烈头痛呼吸困难须立即通知工作人员与导游并尽快转至低海拔寻求专业医疗协助。",
+      "hub_type": "airport",
+      "code": "DDR",
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

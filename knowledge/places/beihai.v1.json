@@ -1,0 +1,402 @@
+{
+  "version": "g2c-places.1",
+  "city": "beihai",
+  "places": [
+    {
+      "id": "pl_bh_beihai_station",
+      "city": "beihai",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "北海站（高铁站）",
+      "name_en": "Beihai Railway Station",
+      "aliases_zh": [
+        "北海高铁站"
+      ],
+      "aliases_en": [
+        "Beihai HSR Station"
+      ],
+      "address_zh": "广西壮族自治区北海市银海区北京路（市区中心地段）",
+      "address_en": "Beijing Road, Yinhai District (central city), Beihai, Guangxi",
+      "address_source": null,
+      "district_zh": "银海区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Beihai2/1chn6a6tq31sv.shtml",
+      "sources": [
+        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Beihai2/1chn6a6tq31sv.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "外籍旅客可持护照原件核验进站。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_bh_crocodile_mountain",
+      "city": "beihai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "涠洲岛南湾鳄鱼山景区（火山国家地质公园）",
+      "name_en": "South Bay Crocodile Mountain Volcanic Park",
+      "aliases_zh": [
+        "鳄鱼山公园",
+        "鳄鱼山火山口"
+      ],
+      "aliases_en": [
+        "Crocodile Mountain Park",
+        "Eyushan Scenic Area"
+      ],
+      "address_zh": "广西壮族自治区北海市海城区涠洲岛西南侧南湾鳄鱼山",
+      "address_en": "Southwest Weizhou Island (South Bay), Haicheng District, Beihai, Guangxi",
+      "address_source": null,
+      "district_zh": "海城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": false,
+        "evidence": [
+          "https://govt.chinadaily.com.cn/s/202101/25/WS601278fb498eaba5051c1a1b/south-bay-crocodile-mountain-scenic-area-of-weizhou-island-guangxi-zhuang-autonomous-region.html"
+        ]
+      },
+      "official_url": "https://govt.chinadaily.com.cn/s/202101/25/WS601278fb498eaba5051c1a1b/south-bay-crocodile-mountain-scenic-area-of-weizhou-island-guangxi-zhuang-autonomous-region.html",
+      "sources": [
+        "https://govt.chinadaily.com.cn/s/202101/25/WS601278fb498eaba5051c1a1b/south-bay-crocodile-mountain-scenic-area-of-weizhou-island-guangxi-zhuang-autonomous-region.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "景区内全程步行阶梯较多，夏季日照强烈务必做好防晒与补水。",
+      "subcategory": "park",
+      "hours_zh": "08:00-17:00（16:30停止入园，以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "凭涠洲岛上岛通票（约98元）核验入园，不另收核心门票；停车场至景区入口接驳观光车另购",
+        "booking_url": null
+      },
+      "intro_short_zh": "涠洲岛核心5A级火山地质公园，沿海岸栈道可近距离观赏古火山口遗址、黑色熔岩崖壁",
+      "intro_short_en": "Weizhou Island's premier geological park along dramatic black volcanic cliffs.",
+      "intro_long_zh": "南湾鳄鱼山景区盘踞涠洲岛西南海岬，形似俯卧入海的鳄鱼，是全岛火山地质遗迹最集中、海景最壮阔的精华公园。顺沿海环山木栈道行进，依次经过涠洲灯塔、汤翁台、古火山口标志、海蚀海枯石烂礁石及月亮湾海崖，海水清澈湛蓝，地质层理震撼。",
+      "intro_long_en": "Occupying Weizhou's rugged southwestern headland, Crocodile Mountain preserves the island's most dramatic basalt sea-cliffs and volcanic crater walls. A scenic coastal boardwalk descends past a hilltop lighthouse to wave-carved lava caves, tidal rock ledges, and sweeping views across clear blue waters.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午09:00-11:30阳光直照海面呈澄澈果冻蓝，且较午后凉爽",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_bh_hepu_han_museum",
+      "city": "beihai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "合浦汉代文化博物馆",
+      "name_en": "Hepu Han Dynasty Cultural Museum",
+      "aliases_zh": [
+        "合浦汉墓博物馆",
+        "汉代海上丝绸之路博物馆"
+      ],
+      "aliases_en": [
+        "Hepu Museum of Han Culture",
+        "Maritime Silk Road Han Museum"
+      ],
+      "address_zh": "广西壮族自治区北海市合浦县定海南路",
+      "address_en": "No. 81 South Dinghai Road, Hepu County, Beihai, Guangxi",
+      "address_source": null,
+      "district_zh": "合浦县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinadaily.com.cn/a/201812/12/WS5c105e2da310eff303290754.html"
+        ]
+      },
+      "official_url": "https://www.chinadaily.com.cn/a/201812/12/WS5c105e2da310eff303290754.html",
+      "sources": [
+        "https://www.chinadaily.com.cn/a/201812/12/WS5c105e2da310eff303290754.html",
+        "https://www.chinanews.com.cn/gn/2024/02-22/10167897.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "从北海市区打车前往约40分钟，亦可乘城际公交抵达合浦县城；外籍旅客请携带护照原件核验。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入场）；周一闭馆（国家法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费参观，通常需经博物馆官方微信公众号实名预约或持有效证件登记入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "展现汉代“海上丝绸之路”始发港辉煌历史的宝藏专题馆",
+      "intro_short_en": "A remarkable museum documenting Hepu's role as an earliest Han-dynasty Maritime Silk Road.",
+      "intro_long_zh": "合浦汉代文化博物馆坐落于北海下辖合浦县城定海南路81号，依托合浦庞大汉墓群出土文物建成，是中国系统展示汉代海上丝绸之路对外商贸交流的顶级专题博物馆之一。馆藏数千件珍品包括国宝级西汉铜凤灯、来自波斯及南亚地区的青绿釉陶壶、琥珀玛瑙与早期的海上琉璃珠饰，对国际游客极富跨文明吸引力。",
+      "intro_long_en": "Located in Hepu County roughly 30 km northeast of Beihai, this specialized museum illuminates the earliest Maritime Silk Road linking Han China with Southeast Asia, South Asia, and the Mediterranean. Highlights include exquisite Han bronze phoenix lamps, Persian-style glazed jars, amber carvings, and ancient traded glass beads.",
+      "visit_minutes": 120,
+      "best_time_zh": "避开周一闭馆日；遇涠洲岛停航或酷暑/雨天时是极佳的大陆深度人文备选",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_bh_intl_passenger_port",
+      "city": "beihai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "北海国际客运港（涠洲岛唯一客运码头）",
+      "name_en": "Beihai International Passenger Port (Weizhou Ferry Terminal)",
+      "aliases_zh": [
+        "银滩客运港",
+        "北海涠洲岛码头"
+      ],
+      "aliases_en": [
+        "Beihai Weizhou Ferry Terminal"
+      ],
+      "address_zh": "广西壮族自治区北海市银海区银滩旅游区",
+      "address_en": "No. 18 Yintan Tourist Area, Yinhai District, Beihai, Guangxi",
+      "address_source": null,
+      "district_zh": "银海区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": false,
+        "evidence": [
+          "https://www.laiu8.cn/"
+        ]
+      },
+      "official_url": "https://www.laiu8.cn/",
+      "sources": [
+        "https://www.laiu8.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "港外偶有非正规黄牛揽客，切勿轻信“包船上岛”，一律经官方“来游吧”平台及港口正门购票登船。",
+      "subcategory": "visitor_center",
+      "hours_zh": "随每日客船排班运营（通常开船前30-45分钟开始检票，请至少提前60分钟到港）",
+      "hours_source": null,
+      "intro_short_zh": "前往涠洲岛的唯一正规客运港，紧邻北海银滩，快船直达涠洲岛西角码头约70至110分",
+      "intro_short_en": "The sole authorized ferry terminal linking mainland Beihai to Weizhou Island's Xijiao.",
+      "intro_long_zh": "北海国际客运港坐落于银海区银滩旅游区18号，承接所有往返涠洲岛西角码头的正规高速客船（如“北游”系列大型抗风稳航客船），单程航程约70至110分钟。购票与实名检票务必通过官方“来游吧”平台办理，外籍旅客需持护照原件核验登船，并实时关注停复航天气通告。",
+      "intro_long_en": "Positioned beside Silver Beach, Beihai International Passenger Port operates all official ferries to Weizhou Island's Xijiao Pier. Larger Beiyou vessels generally handle swells better during the 70- to 110-minute ride. Always book via the official Laiu8 channel and monitor wind-cancellation notices closely.",
+      "services_zh": "往返涠洲岛西角码头的唯一正规客运港口，航程约70-110分钟，大风恶劣天气可能临时停航",
+      "needs_passport": true,
+      "english_support": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_bh_shangri_la_beihai",
+      "city": "beihai",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "北海香格里拉",
+      "name_en": "Shangri-La Beihai",
+      "aliases_zh": [
+        "北海香格里拉大酒店"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Beihai"
+      ],
+      "address_zh": "广西壮族自治区北海市海城区茶亭路33号",
+      "address_en": "No. 33 Chating Road, Haicheng District, Beihai, Guangxi",
+      "address_source": "official",
+      "district_zh": "海城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/cn/beihai/shangrila/about/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/cn/beihai/shangrila/about/",
+      "sources": [
+        "https://www.shangri-la.com/cn/beihai/shangrila/about/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "前往北海国际客运港乘船去涠洲岛车程约25至30分钟。",
+      "subcategory": "hotel",
+      "intro_short_zh": "坐拥北部湾一线海景与热带园林的老牌国际五星级度假酒店",
+      "intro_short_en": "Beihai's flagship international beachfront resort on Chating Road.",
+      "intro_long_zh": "北海香格里拉坐落于海城区茶亭路一线海滨，面朝开阔的廉州湾与北部湾海域，拥有私密热带花园、室外泳池及直抵海滨步道的惬意环境。距北海站约6公里（车程约20分钟）、距福成机场约30至35分钟，去往北海老街极为方便，也是海外游客在北海大陆最稳妥的涉外酒店之选。",
+      "intro_long_en": "Set right along the bayfront on Chating Road, Shangri-La Beihai combines resort-style tropical gardens, an outdoor pool, and sunset sea views with international service standards. Located 20 minutes from Beihai Railway Station and convenient to Beihai Old Street, it is the top English-friendly mainland stay before or after visiting Weizhou Island.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_bh_silver_beach",
+      "city": "beihai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "北海银滩国家旅游度假区",
+      "name_en": "Beihai Silver Beach",
+      "aliases_zh": [
+        "北海银滩",
+        "天下第一滩"
+      ],
+      "aliases_en": [
+        "Silver Beach",
+        "Yintan Beach"
+      ],
+      "address_zh": "广西壮族自治区北海市银海区银滩中路",
+      "address_en": "Middle Yintan Road, Yinhai District, Beihai, Guangxi",
+      "address_source": null,
+      "district_zh": "银海区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.chinanews.com.cn/gn/2024/02-22/10167897.shtml",
+      "sources": [
+        "https://www.chinanews.com.cn/gn/2024/02-22/10167897.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "请勿在非安全泳区或风浪警示期下海游泳；紧邻北海国际客运港，适合登岛前或返陆后安排。",
+      "subcategory": "park",
+      "hours_zh": "参考06:00-23:00（淡季海滩公园区域约22:30闭园，以景区现场公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费开放（淋浴冲淡、电瓶车及水上项目按需另行收费）",
+        "booking_url": null
+      },
+      "intro_short_zh": "绵延约24公里的细腻高纯度石英白沙滩，以",
+      "intro_short_en": "A 24-km expanse of powdery, silvery-white quartz sand gently sloping into the Gulf.",
+      "intro_long_zh": "北海银滩坐落于北海市区南部海岸线，因高纯度石英细沙在阳光照射下泛出银白光泽而得名。景区涵盖潮雕音乐喷泉广场、罗马广场与绵长平缓的公共海滨浴场，免大门票开放，傍晚在开阔海面追逐“橘子海”日落与漫步踩沙极具度假感。",
+      "intro_long_en": "Stretching along Beihai's southern waterfront, Silver Beach earns its name from fine quartz sand that shimmers in bright sunlight. Free to enter, the wide flat shore is popular for barefoot evening walks, orange-sky sunsets, and beachfront musical fountain displays.",
+      "visit_minutes": 150,
+      "best_time_zh": "16:30至日落后光线柔和不晒，最适合踏浪观日落与夜景喷泉",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_bh_weizhou_island",
+      "city": "beihai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "涠洲岛国家旅游度假区",
+      "name_en": "Weizhou Island Volcanic Scenic Area",
+      "aliases_zh": [
+        "涠洲岛",
+        "涠洲岛地质公园"
+      ],
+      "aliases_en": [
+        "Weizhou Island",
+        "Weizhou Volcanic Island"
+      ],
+      "address_zh": "广西壮族自治区北海市海城区涠洲镇（北部湾海域，距北海市区约39公里）",
+      "address_en": "Weizhou Town, Haicheng District, Beihai, Guangxi (39 km south of mainland Beihai)",
+      "address_source": null,
+      "district_zh": "海城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.laiu8.cn/",
+      "sources": [
+        "https://www.chinadaily.com.cn/a/202311/27/WS6563fec3a31090682a5f02c9.html",
+        "https://www.laiu8.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "强烈提醒：北部湾大风、大雾或台风天常致客船临时停航，切勿在离岛当天直接衔接紧迫的国际航班或不可改签的高铁，请前后预留1天大陆缓冲；岛上英语标识与英语服务有限。",
+      "subcategory": "park",
+      "hours_zh": "全岛开放（往返船班按“来游吧”每日排班及海况动态执行）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 98,
+        "closed_weekdays": [],
+        "booking_channel_zh": "唯一官方线上直销平台“来游吧”微信小程序/官网提前15天9:00抢购船票并同步购上岛门票（上岛通票参考98元/人，往返船票另购约150-180元/单程）",
+        "booking_url": "https://www.laiu8.cn/"
+      },
+      "intro_short_zh": "中国最大且地质年龄最年轻的火山岛（国家5A级景区）",
+      "intro_short_en": "China's largest and youngest volcanic island (5A scenic area).",
+      "intro_long_zh": "涠洲岛坐落于北部湾海域、距北海大陆约39公里，由距今约七千年前火山喷发形成。岛上汇聚鳄鱼山火山口地质遗迹、滴水丹屏落日、五彩滩日出与百年珊瑚石天主教堂，且周边海域是中国近岸罕见的布氏鲸栖息育幼区。岛内无常规公共巴士，游览多以租电动自行车慢行环岛或乘观光车为主。",
+      "intro_long_en": "Lying 39 km offshore in the Gulf of Tonkin, Weizhou Island spans about 25 sq km of dramatic basalt cliffs, turquoise coves, and sleepy fishing villages—and its surrounding waters are a vital habitat for Bryde's whales. Renting an electric scooter is the quintessential way to tour its volcanic viewpoints, sunset beaches, and historic church.",
+      "visit_minutes": 960,
+      "best_time_zh": "4至6月与9至11月海况较稳且避开暑期台风高峰；建议至少在岛上住1至2晚",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

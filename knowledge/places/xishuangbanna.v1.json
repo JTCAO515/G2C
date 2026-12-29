@@ -1,0 +1,1011 @@
+{
+  "version": "g2c-places.1",
+  "city": "xishuangbanna",
+  "places": [
+    {
+      "id": "pl_xsbn_anantara_xishuangbanna",
+      "city": "xishuangbanna",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "西双版纳安纳塔拉度假酒店",
+      "name_en": "Anantara Xishuangbanna Resort",
+      "aliases_zh": [
+        "版纳安纳塔拉"
+      ],
+      "aliases_en": [
+        "Anantara Xishuangbanna"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州勐腊县勐仑镇罗梭江畔（紧邻中科院热带植物园）",
+      "address_en": "Menglun Town, Mengla County, Xishuangbanna, Yunnan (adjacent to CAS Botanical Garden)",
+      "address_source": null,
+      "district_zh": "勐腊县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.anantara.com/en/china/xishuangbanna"
+        ]
+      },
+      "official_url": "https://www.anantara.com/en/china/xishuangbanna",
+      "sources": [
+        "https://www.anantara.com/en/china/xishuangbanna"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采用OTA实时报价，price_band 留 null；建议与中科院植物园安排1-2晚连住。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "紧邻中科院热带植物园的罗梭江畔奢华雨林度假村，外宾体验顶级。",
+      "intro_short_en": "Flagship luxury rainforest resort on Luosuo River right beside CAS Botanical Garden.",
+      "intro_long_zh": "枕罗梭江与原始雨林而建、坐落勐腊县勐仑镇，距中科院西双版纳热带植物园仅数分钟路程，完美解决景洪市区往返植物园3小时舟车劳顿的痛点。酒店融合泰傣建筑美学，拥有恒温雨林泳池、安纳塔拉水疗、澜沧江流域傣泰风味餐厅及植物园专属向导活动，全英文直订与国际信用卡支持无忧。",
+      "intro_long_en": "Nestled along the Luosuo River in Menglun Town right next to the vast CAS Tropical Botanical Garden (~1 hour from Jinghong), Anantara Xishuangbanna is the region's premier luxury rainforest retreat. Blending Dai-Thai pavilion design with spa rituals, pool villas, and curated botanical excursions, it offers fluent English hospitality and direct global booking.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "安纳塔拉国际奢华品牌全英文管家与雨林自然体验礼宾",
+        "international_brand": "Anantara Hotels / Minor Hotels",
+        "evidence_zh": "安纳塔拉全球英文官网核实勐仑镇罗梭江畔物业与外宾服务",
+        "evidence": [
+          "https://www.anantara.com/en/china/xishuangbanna"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xsbn_crowne_plaza_parkview",
+      "city": "xishuangbanna",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "西双版纳融创皇冠假日度假酒店",
+      "name_en": "Crowne Plaza Resort Xishuangbanna Parkview",
+      "aliases_zh": [
+        "西双版纳皇冠假日"
+      ],
+      "aliases_en": [
+        "Crowne Plaza Xishuangbanna"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市融创国际旅游度假区迎宾路",
+      "address_en": "Yingbin Road, Sunac Resort Area, Jinghong, Xishuangbanna, Yunnan",
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/us/en/jinghong/jhgxb/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/crowneplaza/hotels/us/en/jinghong/jhgxb/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/us/en/jinghong/jhgxb/hoteldetail"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范 price_band 留 null，以IHG官网当日价为准。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "景洪融创度假区IHG旗下热带园林度假酒店，亲子设施与泳池出众。",
+      "intro_short_en": "Family-friendly IHG resort hotel with lush tropical pools convenient to JHG Airport & HSR.",
+      "intro_long_zh": "坐落景洪市融创国际旅游度假区核心，距西双版纳嘎洒国际机场与西双版纳高铁站车程便捷。酒店延续浓郁傣泰式庭院建筑，拥有大型室外热带泳池、儿童乐园与全日制自助餐厅，支持IHG英文官网直订、国际信用卡担保与外宾护照入住登记。",
+      "intro_long_en": "Located in Jinghong's Sunac Resort district with convenient road access to Gasa Airport (JHG) and Xishuangbanna Railway Station, Crowne Plaza Parkview (jhgxb) features Dai-inspired architecture, sprawling outdoor lagoon pools, family amenities, and dependable IHG English booking and card acceptance.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "IHG国际品牌标准化英语前台与亲子度假配套",
+        "international_brand": "IHG One Rewards",
+        "evidence_zh": "IHG全球英文官网物业 jhgxb 核实景洪物业与外宾服务",
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/us/en/jinghong/jhgxb/hoteldetail"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xsbn_dai_ethnic_park",
+      "city": "xishuangbanna",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "西双版纳傣族园（橄榄坝每日泼水体验）",
+      "name_en": "Xishuangbanna Dai Ethnic Park (Ganlanba)",
+      "aliases_zh": [
+        "傣族园",
+        "橄榄坝傣族园"
+      ],
+      "aliases_en": [
+        "Dai Minority Park",
+        "Ganlanba"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市勐罕镇橄榄坝（距景洪市区约27公里）",
+      "address_en": "Menghan Town (Ganlanba), Jinghong City, Xishuangbanna, Yunnan (~27 km SE of Jinghong)",
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html"
+        ]
+      },
+      "official_url": "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html",
+      "sources": [
+        "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "参考门市大门票约45-48元（电瓶车与泼水服另计），因渠道套餐浮动留 price_cny: null。",
+      "subcategory": "history",
+      "hours_zh": "常规08:00-18:00（每日多场泼水广场活动具体时刻以景区当日广播与公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票口、“游云南”官方平台或主流平台实名购票（观光车另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "五个原生态傣寨连片保护区，全年体验南传佛寺与“天天泼水节”。",
+      "intro_short_en": "Five authentic living Dai villages hosting daily water-splashing & ancient temples.",
+      "intro_long_zh": "坐落澜沧江畔橄榄坝，包含曼春满、曼听等五个保存完好的自然傣族古村寨，可近距离漫步干栏式竹楼、探访逾1,400年历史的曼春满古佛寺与慢轮制陶非遗，并在泼水广场每天体验热闹非凡的“天天泼水节”祝福狂欢。距离景洪市区约35分钟车程，也可顺路与中科院热带植物园串联。",
+      "intro_long_en": "Set along the Mekong (Lancang) River 27 km southeast of Jinghong, the park encompasses five inhabited traditional Dai villages—featuring stilted wooden homes, the 1,400-year-old Manchunman Buddhist Temple, traditional pottery crafts, and exuberant daily Water-Splashing Festival sessions in the central plaza. Bring a change of clothes if joining in.",
+      "visit_minutes": 180,
+      "best_time_zh": "上午漫步曼春满古佛寺与静谧傣寨，下午参加泼水广场互动场次",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xsbn_gaozhuang_starlight_market",
+      "city": "xishuangbanna",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "告庄西双景与星光夜市（景洪大金塔）",
+      "name_en": "Gaozhuang Xishuangjing & Starlight Night Market",
+      "aliases_zh": [
+        "告庄西双景",
+        "星光夜市",
+        "大金塔夜市"
+      ],
+      "aliases_en": [
+        "Gaozhuang",
+        "Starlight Night Market",
+        "Shwedagon Pagoda Jinghong"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市宣慰大道澜沧江北岸告庄西双景",
+      "address_en": "North Bank of Lancang River, Xuanwei Ave, Gaozhuang Xishuangjing, Jinghong, Yunnan",
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html"
+        ]
+      },
+      "official_url": "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html",
+      "sources": [
+        "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "旅拍、商品价格差异大请先谈明总价；旺季打车进出告庄极易堵在西双版纳大桥，建议错峰。",
+      "subcategory": "street",
+      "hours_zh": "告庄街区全天免费开放；星光夜市每晚约18:00-24:00出摊（节假日大金塔广场可能需免费扫码预约分流）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费进入（节假日高峰或启用现场扫码限流预约）",
+        "booking_url": null
+      },
+      "intro_short_zh": "大金塔下千摊灯火璀璨的东南亚风情巨型夜市，视觉震撼但偏商业。",
+      "intro_short_en": "Dazzling lantern-lit mega night market beneath Jinghong's Golden Pagoda; very photogenic.",
+      "intro_long_zh": "位于景洪澜沧江北岸，“告庄西双景”傣语意为“九塔十二寨”，标志性的大金塔下铺开绵延江畔的数千顶彩色灯火摊位，汇集东南亚手作、傣族旅拍、热带水果饮品、老挝冰咖啡与网红小吃，航拍与广场夜景极为壮观。同时这里也是前往各大景区的旅游直通车集散中心；旺季晚19:30-22:00周边交通易瘫痪，建议步行或提前抵达。",
+      "intro_long_en": "Rising along the north bank of the Lancang (Mekong) River beneath the glowing Great Golden Pagoda, Gaozhuang's Starlight Night Market bursts alive nightly (~18:00–24:00) with thousands of glowing stalls, Dai/Southeast Asian snacks, tropical fruit shakes, and colorful traditional-costume photoshoots. Free entry; very commercial and crowded at peak hours—head across the river for cheaper local BBQ.",
+      "visit_minutes": 150,
+      "best_time_zh": "18:30前趁天色蓝调抵达大金塔广场拍亮灯全景，避开20:30后极度拥堵高峰",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xsbn_gasa_airport",
+      "city": "xishuangbanna",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "西双版纳嘎洒国际机场",
+      "name_en": "Xishuangbanna Gasa International Airport (JHG)",
+      "aliases_zh": [
+        "嘎洒国际机场",
+        "景洪机场",
+        "西双版纳机场"
+      ],
+      "aliases_en": [
+        "Jinghong Airport",
+        "Gasa Airport"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市嘎洒街道（距市区约5公里）",
+      "address_en": "Gasa Subdistrict (~5 km SW of downtown Jinghong), Xishuangbanna, Yunnan",
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.nia.gov.cn/n897453/c1699001/content.html",
+          "https://www.ynmh.gov.cn/mhxw/znxx/520004657.html"
+        ]
+      },
+      "official_url": "https://www.nia.gov.cn/n897453/c1699001/content.html",
+      "sources": [
+        "https://www.nia.gov.cn/n897453/c1699001/content.html",
+        "https://www.ynmh.gov.cn/mhxw/znxx/520004657.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "国家移民管理局 2025-02-10 东盟旅游团入境西双版纳免签公告与云南地方政务网核实。",
+      "hub_type": "airport",
+      "code": "JHG",
+      "terminals": [
+        {
+          "name": "T1/T2航站楼",
+          "note_zh": "设国内及国际进出港大厅，到达层外可乘出租车、网约车及机场巴士通往市区/告庄/高铁站",
+          "note_en": "Handles domestic and Southeast Asian international flights; taxis, Didi, and shuttles outside arrivals."
+        }
+      ],
+      "to_city_zh": [
+        "出租车或支付宝滴滴至西双版纳高铁站约10分钟，至景洪市中心约15分钟，至告庄西双景约20-25分钟（约25-40元）。",
+        "出租车直达勐仑中科院热带植物园或安纳塔拉度假酒店约1-1.2小时。"
+      ],
+      "to_city_en": [
+        "Taxi or Didi takes ~10 min to Xishuangbanna HSR Station, ~15 min to downtown Jinghong, and ~20–25 min (~25–40 CNY) to Gaozhuang.",
+        "Direct road transfer to the CAS Tropical Botanical Garden / Anantara Resort in Menglun takes ~60–75 min."
+      ],
+      "foreigner_tips_zh": [
+        "政策区分：240小时过境免签在云南的指定入境口岸为昆明长水机场、丽江三义机场与磨憨铁路口岸（不含嘎洒机场），但从上述口岸入滇的240小时免签旅客可在含西双版纳在内的云南9个州市合法活动。",
+        "东盟10国（泰/马/新/印/菲/越/老/柬/缅/文）普通护照2人及以上跟团游可享6天西双版纳免签，须整团经合规境内旅行社接待。"
+      ],
+      "foreigner_tips_en": [
+        "Policy check: JHG is NOT a 240-hour TWOV entry port (Yunnan's 240h ports are Kunming KMG, Lijiang LJG & Mohan Railway), though 240h entrants via those ports may legally travel across Yunnan including Xishuangbanna.",
+        "ASEAN 10-nation passport holders in organized tour groups of 2+ qualify for 6-day visa-free entry at JHG strictly within Xishuangbanna Prefecture."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xsbn_general_buddhist_temple",
+      "city": "xishuangbanna",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "西双版纳总佛寺",
+      "name_en": "Xishuangbanna General Buddhist Temple (Wat Pajie)",
+      "aliases_zh": [
+        "总佛寺",
+        "洼巴洁"
+      ],
+      "aliases_en": [
+        "Zongfosi",
+        "Wat Pajie"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市坝吉路（紧邻曼听御花园南门）",
+      "address_en": "Baji Road (adjacent to Manting Park South Gate), Jinghong, Xishuangbanna",
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html"
+        ]
+      },
+      "official_url": "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html",
+      "sources": [
+        "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "完全免费；严格遵守寺庙着装礼仪，请勿在殿内对佛像大声喧哗或不当拍摄。",
+      "subcategory": "history",
+      "hours_zh": "每日约08:00-17:30免费开放（法会及节庆期间以寺院公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "版纳最高等级南传佛教金顶圣地，免费参观并与曼听公园相连。",
+      "intro_short_en": "Xishuangbanna's supreme Theravada Buddhist temple; free entry & linked to Manting Park.",
+      "intro_long_zh": "傣语称“洼巴洁”，始建于公元615年，是西双版纳佛教信徒朝圣中心及中国南传佛教最高学府所在地。雕梁画栋的鎏金重檐大殿、戒堂与精妙傣泰风格飞檐在蓝天棕榈映衬下熠熠生辉。全年免费对外开放，可由曼听御花园后门无缝步入联游；请尊重宗教礼仪，避免穿露肩短装并在进入殿堂时脱鞋保持安静。",
+      "intro_long_en": "Known in Dai as Wat Pajie and founded in 615 AD, this golden-roofed complex is the spiritual center of Theravada Buddhism in Xishuangbanna. Free to visit (~08:00–17:30) and directly connected to the rear gate of Manting Imperial Garden. Dress modestly (cover shoulders and knees) and remove shoes before entering prayer halls.",
+      "visit_minutes": 60,
+      "best_time_zh": "上午09:00前后阳光斜照金色飞檐最绚丽，可与曼听御花园一并游览",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xsbn_intercontinental_xishuangbanna",
+      "city": "xishuangbanna",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "西双版纳洲际度假酒店",
+      "name_en": "InterContinental Xishuangbanna Resort",
+      "aliases_zh": [
+        "版纳洲际",
+        "西双版纳洲际酒店"
+      ],
+      "aliases_en": [
+        "InterContinental Jinghong"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市旅游度假区曼弄枫片区景帕杭路8号",
+      "address_en": "No. 8 Jingpahang Road, Mannongfeng District, Jinghong, Xishuangbanna, Yunnan",
+      "address_source": "official",
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/jing-hong/jhgxa/hoteldetail/directions"
+        ]
+      },
+      "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/jing-hong/jhgxa/hoteldetail/directions",
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/us/en/jing-hong/jhgxa/hoteldetail/directions"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采用OTA实时报价，price_band 留 null，以IHG官网当日价为准。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "昔日傣王宫园林上的景洪旗舰洲际，热带雨林花园与傣韵兼备。",
+      "intro_short_en": "Flagship InterContinental resort built on former Dai royal palace grounds in Jinghong.",
+      "intro_long_zh": "位于景洪曼弄枫片区景帕杭路8号（物业代码 jhgxa），雄踞原傣王宫遗址，占地广阔、园内古树参天、孔雀漫步且设梯田与天然温泉泡池，宛如私密热带植物园。距嘎洒国际机场及西双版纳高铁站约15-20分钟车程，提供IHG英文官网直订、国际信用卡担保与完善外宾礼宾。",
+      "intro_long_en": "Sprawling across the historic grounds of the Dai royal palace at No. 8 Jingpahang Road (jhgxa), InterContinental Xishuangbanna pairs golden-tiered Dai palace architecture with lush botanical gardens, roaming peacocks, outdoor pools, and hot springs—only ~15–20 min from JHG Airport and Xishuangbanna HSR Station.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "洲际奢华度假品牌英文礼宾与外宾入住服务高度成熟",
+        "international_brand": "IHG One Rewards / InterContinental",
+        "evidence_zh": "IHG全球英文官网 jhgxa 核实景帕杭路8号官方地址与五星涉外资质",
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/jing-hong/jhgxa/hoteldetail/directions"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xsbn_jino_mountain_village",
+      "city": "xishuangbanna",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "基诺山寨与热带雨林轻徒步体验",
+      "name_en": "Jino Mountain Village & Tropical Rainforest Trekking",
+      "aliases_zh": [
+        "基诺山寨",
+        "基诺山雨林徒步"
+      ],
+      "aliases_en": [
+        "Jino Ethnic Village",
+        "Jinuoshan Rainforest Hike"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市基诺山基诺族乡",
+      "address_en": "Jino Ethnic Township, Jinghong City, Xishuangbanna, Yunnan (~28 km E of Jinghong)",
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.yn.gov.cn/ztgg/yhbmhsfw/bjzsdt/202601/t20260119_2929812.html",
+      "sources": [
+        "https://www.yn.gov.cn/ztgg/yhbmhsfw/bjzsdt/202601/t20260119_2929812.html",
+        "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "雨林徒步团依路线长度与含餐情况定价各异故 price_cny 留 null；切勿独自无向导擅入未开发原始林区。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "基诺山寨景区常规约08:30-17:30；雨林徒步多为上午出发半日/一日定制团",
+      "hours_source": null,
+      "intro_short_zh": "中国第56个民族基诺族聚居茶山，体验太阳鼓舞与原生态雨林溯溪。",
+      "intro_short_en": "Homeland of China's Jino people offering drum culture & guided tropical rainforest treks.",
+      "intro_long_zh": "位于景洪以东约28公里的基诺山基诺族乡，也是云南六大古茶山之一“攸乐茶山”。除可在基诺山寨景区了解基诺族大鼓舞、传统织锦与原始农耕民俗外，近年来基诺山周边兴起的高质量原生态雨林徒步（跟随当地基诺族向导穿越绞杀榕、板根巨树、溪流与树降/雨林大餐）备受年轻及海外户外旅客推崇。雨季（6-9月）须防蚂蟥并关注地质安全通告。",
+      "intro_long_en": "Home to the Jino—the 56th officially recognized ethnic group in China—and one of Yunnan's Six Ancient Tea Mountains just 28 km east of Jinghong. Beyond Jino Village's Sun Drum dances and heritage crafts, guided half-day rainforest treks with local Jino guides across strangler figs, buttress-root trees, and forest streams are a standout eco-adventure.",
+      "booking": "recommended",
+      "booking_channel_zh": "基诺山寨可现场购票；深度雨林徒步须提前向正规持证户外向导/俱乐部预约",
+      "duration_minutes": 240,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xsbn_manting_imperial_garden",
+      "city": "xishuangbanna",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "曼听御花园（曼听公园与湄公河之夜）",
+      "name_en": "Manting Imperial Garden (Manting Park)",
+      "aliases_zh": [
+        "曼听公园",
+        "曼听御花园"
+      ],
+      "aliases_en": [
+        "Manting Park",
+        "Dai King's Imperial Garden"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市曼听路（近总佛寺）",
+      "address_en": "Manting Road (next to General Buddhist Temple), Jinghong, Xishuangbanna, Yunnan",
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html"
+        ]
+      },
+      "official_url": "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html",
+      "sources": [
+        "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "白天大门票参考40元；未核州政府原稿门牌号故省略门牌并设 address_source: null。",
+      "subcategory": "park",
+      "hours_zh": "日场常规08:00-17:30/18:00（晚间《澜沧江·湄公河之夜》另按场次入场，以景区公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 40,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票口、“游云南”官方平台或主流旅游平台购票（夜场晚会另购）",
+        "booking_url": null
+      },
+      "intro_short_zh": "1,300年历史的古傣王御花园，红墙金塔与免费总佛寺无缝相连。",
+      "intro_short_en": "1,300-year-old former Dai royal garden in central Jinghong linked straight to Wat Pajie.",
+      "intro_long_zh": "西双版纳最古老的城市园林，曾为历代傣王御花园，傣语意为“灵魂之园”。园内古铁刀木林阴蔽日、热带花木繁盛，点缀御象咖啡厅、白塔、周恩来总理泼水纪念铜像及红墙宫廷水景，游览结束后可直接经南后门免票步入庄严宏伟的西双版纳总佛寺；晚间另设《澜沧江·湄公河之夜》大型民族歌舞篝火晚会。",
+      "intro_long_en": "Jinghong's oldest park and former royal garden of the Dai kings, Manting Park showcases shaded tropical groves, lotus ponds, gilded pavilions, and cultural showcases for ~40 CNY. Its south rear gate opens seamlessly into the free General Buddhist Temple (Wat Pajie); evening Mekong bonfire dance shows require a separate ticket.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午08:30-11:00避开酷晒与旅拍人潮，顺游后门总佛寺",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xsbn_mohan_port",
+      "city": "xishuangbanna",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "磨憨铁路及公路口岸（中老边境跨境口岸）",
+      "name_en": "Mohan Border Port (China–Laos Railway & Highway Crossing)",
+      "aliases_zh": [
+        "磨憨口岸",
+        "磨憨铁路口岸"
+      ],
+      "aliases_en": [
+        "Mohan Railway Port",
+        "Mohan Boten Border"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州勐腊县磨憨镇（中老边境）",
+      "address_en": "Mohan Town, Mengla County, Xishuangbanna, Yunnan (China–Laos Border)",
+      "address_source": null,
+      "district_zh": "勐腊县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.nia.gov.cn/n897453/c1699001/content.html",
+          "https://swt.yn.gov.cn/articles/42516"
+        ]
+      },
+      "official_url": "https://swt.yn.gov.cn/articles/42516",
+      "sources": [
+        "https://swt.yn.gov.cn/articles/42516",
+        "https://www.nia.gov.cn/n897453/c1699001/content.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "云南省商务厅、国家移民管理局240小时过境免签及东盟免签公告与Reddit中老铁路实测交叉核实。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": [
+        {
+          "name": "磨憨铁路口岸联检大楼",
+          "note_zh": "中老铁路国际列车旅客须携全部行李下车过边检及海关，并核验纸质跨境车票",
+          "note_en": "International rail passengers disembark with all bags for immigration/customs and paper-ticket inspection."
+        },
+        {
+          "name": "磨憨公路口岸",
+          "note_zh": "对接老挝磨丁公路口岸，适用跨境大巴、自驾及陆路旅客出入境",
+          "note_en": "Overland highway crossing to Boten, Laos for buses and road travelers."
+        }
+      ],
+      "to_city_zh": [
+        "从磨憨站乘中老铁路国内动车约1小时直达西双版纳站（景洪），约4小时抵昆明南站。",
+        "磨憨口岸距离中科院热带植物园（勐仑）车程约1.5小时、距望天树景区约1小时。"
+      ],
+      "to_city_en": [
+        "Domestic bullet trains from Mohan Station reach Xishuangbanna (Jinghong) in ~1 hour and Kunming South in ~4 hours.",
+        "Road access links Mohan with Wangtianshu Rainforest (~1 hour) and Menglun Botanical Garden (~1.5 hours)."
+      ],
+      "foreigner_tips_zh": [
+        "乘坐中老铁路国际列车过磨憨口岸必须持窗口换取的纸质跨境车票，且须提前办妥有效老挝签证/电子签或中国免签/240小时过境免签资格。",
+        "建议随身带一支黑色签字笔填写老挝端纸质入境卡，并提前在微信/支付宝填妥中国12367外籍入境登记卡加快通关。"
+      ],
+      "foreigner_tips_en": [
+        "Carry your printed paper international rail ticket (exchanged at station windows) plus confirmed Laos eVisa/visa or China 240h TWOV onward tickets.",
+        "Bring a black pen for Laos paper arrival cards and pre-fill digital China immigration cards (12367 mini-app) to speed border clearance."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xsbn_nannuo_puer_tea_mountain",
+      "city": "xishuangbanna",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "南糯山古茶山生态与哈尼族茶文化探访",
+      "name_en": "Nannuo Mountain Ancient Pu'er Tea Forest (Hani Villages)",
+      "aliases_zh": [
+        "南糯山",
+        "南糯山茶王树"
+      ],
+      "aliases_en": [
+        "Nannuoshan",
+        "Nannuo Tea Mountain"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州勐海县格朗和哈尼族乡南糯山村（距景洪约45分钟车程）",
+      "address_en": "Nannuo Mountain, Gelanghe Hani Township, Menghai County, Xishuangbanna (~45 min W of Jinghong)",
+      "address_source": null,
+      "district_zh": "勐海县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.yn.gov.cn/ztgg/yhbmhsfw/bjzsdt/202601/t20260119_2929812.html",
+      "sources": [
+        "https://www.yn.gov.cn/ztgg/yhbmhsfw/bjzsdt/202601/t20260119_2929812.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "山路蜿蜒无直达高频公交，建议从景洪包车半日/一日往返；购古树茶叶丰俭由人，按需理性选购。",
+      "subcategory": "tea",
+      "hours_zh": "茶山村寨全天开放（茶农茶室与制茶体验多为09:00-18:00，建议提前预约）",
+      "hours_source": null,
+      "intro_short_zh": "距景洪45分钟的普洱茶古茶山，漫步云海古茶林、品头春古树茶。",
+      "intro_short_en": "Misty 1,400m Hani Pu'er tea mountain 45 min from Jinghong with centuries-old tea trees.",
+      "intro_long_zh": "位于景洪西侧勐海县格朗和哈尼族乡，是西双版纳最具盛名的普洱茶古茶山与哈尼族聚居区，坐拥逾万亩生态古茶园及数百年树龄的“南糯山茶王树”遗址区。相比炎热的景洪河谷，海拔千余米的南糯山云雾缭绕、清凉避暑，可深度徒步原始古茶林、在哈尼山寨品饮现泡生普熟普并体验传统杀青揉捻。",
+      "intro_long_en": "Just 45–60 min west of Jinghong in Menghai County, cool 1,400m Nannuo Mountain is one of Yunnan's most celebrated Pu'er tea origins, dotted with Hani ethnic villages and centuries-old arbor tea groves. Free to enter; hire a car or stay overnight at a hillside tea lodge to walk misty forest trails and sample fresh single-origin Pu'er.",
+      "booking": "recommended",
+      "booking_channel_zh": "山寨免大门票；深度品茶、采茶制茶体验或茶山向导提前联系茶庄/民宿预约",
+      "duration_minutes": 240,
+      "language_support": false,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xsbn_railway_station",
+      "city": "xishuangbanna",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "西双版纳站（中老铁路国内及跨境国际列车枢纽）",
+      "name_en": "Xishuangbanna Railway Station (China–Laos Railway Hub)",
+      "aliases_zh": [
+        "西双版纳高铁站",
+        "版纳站"
+      ],
+      "aliases_en": [
+        "Xishuangbanna Train Station",
+        "Jinghong Railway Station"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市曼弄枫片区（紧邻嘎洒机场）",
+      "address_en": "Mannongfeng District (~5 km S of downtown Jinghong), Xishuangbanna, Yunnan",
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/leftTicket/init",
+          "https://jtyst.yn.gov.cn/jtyw/202612/t20261208_4397227.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/leftTicket/init",
+      "sources": [
+        "https://kyfw.12306.cn/otn/leftTicket/init",
+        "https://jtyst.yn.gov.cn/jtyw/202612/t20261208_4397227.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "12306、云南交通厅及 Reddit 实测交叉核实国际列车换取纸质车票及西双版纳—琅勃拉邦约5小时直达。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": [
+        {
+          "name": "西双版纳站站房及国际旅客售票窗口",
+          "note_zh": "国内动车直接刷护照核验；跨境赴老挝列车须提前在国际窗口凭护照换取纸质车票",
+          "note_en": "Domestic trains scan passports directly; cross-border Laos trains require printing paper tickets at the international window."
+        }
+      ],
+      "to_city_zh": [
+        "出租车或支付宝滴滴至景洪市区约15分钟、至告庄西双景约20-25分钟、至嘎洒国际机场约10分钟。",
+        "站外旅游集散中心及公交专线通往告庄、曼听公园、野象谷及中科院植物园方向。"
+      ],
+      "to_city_en": [
+        "Taxi or Didi takes ~10 min to JHG Airport, ~15 min to downtown Jinghong, and ~20–25 min to Gaozhuang.",
+        "Station shuttles and tourist buses link to Gaozhuang, Wild Elephant Valley, and Menglun Botanical Garden."
+      ],
+      "foreigner_tips_zh": [
+        "乘西双版纳—琅勃拉邦/万象国际列车务必提前在12306抢票，并至少提前60分钟到站凭护照在国际窗口换纸质车票、全程妥善保管过关查验。",
+        "车厢内餐饮选择有限且无车上Wi-Fi，建议登车前自备饮水零食及一支黑笔用于填写老挝入境表。"
+      ],
+      "foreigner_tips_en": [
+        "Book China–Laos international seats early on 12306 and arrive 60 min prior to exchange your booking for a mandatory paper ticket at the international counter.",
+        "Bring snacks, water, and a black pen (no onboard Wi-Fi and limited food carts in 2nd class)."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xsbn_sheraton_grand_xishuangbanna",
+      "city": "xishuangbanna",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "西双版纳喜来登大酒店",
+      "name_en": "Sheraton Grand Xishuangbanna Hotel",
+      "aliases_zh": [
+        "西双版纳喜来登"
+      ],
+      "aliases_en": [
+        "Sheraton Xishuangbanna"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市嘎洒旅游小镇（距嘎洒机场及高铁站约15分钟）",
+      "address_en": "Gasa Tourism Town, Jinghong, Xishuangbanna, Yunnan",
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/jhgsi-sheraton-grand-xishuangbanna-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/jhgsi-sheraton-grand-xishuangbanna-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/jhgsi-sheraton-grand-xishuangbanna-hotel/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采信OTA报价，price_band 留 null，以万豪官网当日含税价为准。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "万豪旗下嘎洒温泉度假五星旗舰，远离市区喧嚣、外宾直订友好。",
+      "intro_short_en": "Five-star Marriott Bonvoy hot-spring resort in serene Gasa near JHG Airport.",
+      "intro_long_zh": "坐落景洪嘎洒旅游片区（物业代码 jhgsi），背靠苍翠青山、避开告庄夜市的喧闹车流，主打傣泰宫殿式建筑、室外热带大泳池及天然温泉泡池。距嘎洒国际机场与西双版纳高铁站车程便捷，支持万豪旅享家全球英文官网直订、国际信用卡担保与外宾护照入住。",
+      "intro_long_en": "Set against lush green hills in peaceful Gasa (jhgsi) away from Gaozhuang traffic, Sheraton Grand Xishuangbanna combines Dai-inspired pavilions with natural mineral hot springs, expansive outdoor pools, and reliable Marriott Bonvoy English booking and card acceptance near JHG Airport.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "万豪五星级英文前台、礼宾与国际信用卡体系支持",
+        "international_brand": "Marriott Bonvoy / Sheraton",
+        "evidence_zh": "万豪全球英文官网 jhgsi 核实西双版纳喜来登大酒店及外宾接待",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/jhgsi-sheraton-grand-xishuangbanna-hotel/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xsbn_wangtianshu_rainforest",
+      "city": "xishuangbanna",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "西双版纳望天树景区（空中树冠走廊）",
+      "name_en": "Wangtianshu Sky Canopy Rainforest Park (Parashorea Forest)",
+      "aliases_zh": [
+        "望天树景区",
+        "树冠走廊"
+      ],
+      "aliases_en": [
+        "Sky Tree Park",
+        "Wangtianshu Scenic Area"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州勐腊县补蚌村国家自然保护区内（距景洪约130公里）",
+      "address_en": "Bubang Village, Mengla County, Xishuangbanna, Yunnan (~130 km SE of Jinghong)",
+      "address_source": null,
+      "district_zh": "勐腊县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html"
+        ]
+      },
+      "official_url": "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html",
+      "sources": [
+        "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "成人大门票约55-75元，高空树冠走廊与南腊河游船须另购或买套票故 price_cny 留 null；恐高旅客可改走地面菲利普小道。",
+      "subcategory": "park",
+      "hours_zh": "景区08:30-18:00（17:30停入）；高空树冠走廊约09:00-17:00（雷雨大风临时关闭）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票口、“游云南”官方平台或主流平台购买门票及树冠走廊套票",
+        "booking_url": null
+      },
+      "intro_short_zh": "北纬21度原始热带雨林核心，36米高空树冠悬索走廊穿行巨树之巅。",
+      "intro_short_en": "True tropical rainforest at 21°N featuring a 36m-high suspended treetop canopy walk.",
+      "intro_long_zh": "坐落勐腊县国家级自然保护区内，保存着以高达60-80米的龙脑香科标志性乔木“望天树”为代表的中国最具典型性的原始热带雨林。最具代表性的“空中树冠走廊”高悬地面约36米、全长数百米，穿梭于参天树冠间俯瞰绿海，还可乘南腊河游船与漫步菲利普小道。乘动车至勐腊站再转车比从景洪全程坐大巴更省时。",
+      "intro_long_en": "Deep inside Mengla's National Nature Reserve lies China's premier true tropical rainforest, named for 60–80m towering Parashorea (Wangtianshu) dipterocarp trees. Walk the exhilarating 36m-high suspended canopy bridge through the treetops and cruise the Nanla River. Reachable via ~2h road trip from Jinghong or a 40-min bullet train to Mengla Station plus a 25-min taxi.",
+      "visit_minutes": 210,
+      "best_time_zh": "11月至次年4月干季晴天前往视野佳、步道不泥泞，尽量上午入园避开午后雷阵雨",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xsbn_wild_elephant_valley",
+      "city": "xishuangbanna",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "西双版纳野象谷景区",
+      "name_en": "Xishuangbanna Wild Elephant Valley",
+      "aliases_zh": [
+        "野象谷"
+      ],
+      "aliases_en": [
+        "Wild Elephant Valley",
+        "Yexianggu"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州景洪市勐养镇三岔河（距景洪市区约36公里）",
+      "address_en": "Sanchahe, Mengyang Town, Jinghong City, Xishuangbanna (~36 km N of Jinghong)",
+      "address_source": null,
+      "district_zh": "景洪市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html"
+        ]
+      },
+      "official_url": "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html",
+      "sources": [
+        "https://www.xsbn.gov.cn/zjbn/rmjd/12970257.html",
+        "https://dct.yn.gov.cn/xwzx/zwyw/202611/t20261124_4386642.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "成人门市大门票参考58-60元（记60元，雨林观光索道另计）；客观提示野象偶遇具不确定性。",
+      "subcategory": "park",
+      "hours_zh": "每日08:00-18:00（约16:30停止入园，以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 60,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票口、“游云南”官方平台或主流平台实名购票（高空索道另购）",
+        "booking_url": null
+      },
+      "intro_short_zh": "亚洲野象活动核心区，高架观象栈道穿越雨林谷地守候野象踪迹。",
+      "intro_short_en": "Elevated rainforest boardwalk overlooking China's premier wild Asian elephant corridor.",
+      "intro_long_zh": "坐落景洪以北勐养自然保护区边缘，全长逾2公里的高架木质观象栈道凌空架设于热带雨林峡谷与野象饮水觅食通道之上，最大限度减少对野生亚洲象的惊扰，并设有中国亚洲象博物馆与救助繁育科普区。能否偶遇真正野生象群取决于季节与运气（清晨或傍晚概率相对较高），切勿携带食物引诱野生动物。",
+      "intro_long_en": "Bordering Mengyang Nature Reserve 36 km north of Jinghong, Wild Elephant Valley features over 2 km of elevated timber boardwalks above natural watering corridors where wild Asian elephants roam, alongside an educational elephant conservation museum. Wild sightings are never guaranteed—quiet mornings or late afternoons offer the best odds.",
+      "visit_minutes": 180,
+      "best_time_zh": "清晨08:30开园入场或下午15:30后沿高架观象栈道静候，从西双版纳站乘动车一站至“野象谷站”亦可快速衔接",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xsbn_xtbg_botanical_garden",
+      "city": "xishuangbanna",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "中国科学院西双版纳热带植物园（勐仑植物园，国家5A级）",
+      "name_en": "Xishuangbanna Tropical Botanical Garden, CAS (XTBG)",
+      "aliases_zh": [
+        "中科院植物园",
+        "勐仑植物园",
+        "葫芦岛植物园"
+      ],
+      "aliases_en": [
+        "CAS Botanical Garden",
+        "XTBG Menglun"
+      ],
+      "address_zh": "云南省西双版纳傣族自治州勐腊县勐仑镇葫芦岛（距景洪市区约60公里）",
+      "address_en": "Menglun Town (Hulu Island), Mengla County, Xishuangbanna, Yunnan (~60 km E of Jinghong)",
+      "address_source": null,
+      "district_zh": "勐腊县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.xtbg.ac.cn/",
+          "https://xtbg.cas.cn/2022/ykfw/dzsw/"
+        ]
+      },
+      "official_url": "https://www.xtbg.ac.cn/",
+      "sources": [
+        "https://www.xtbg.ac.cn/",
+        "https://xtbg.cas.cn/2022/ykfw/dzsw/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "大门票80元，西区及全园观光电瓶车须另行购票（园区面积极大，强烈建议购电瓶车票节省体力）。",
+      "subcategory": "park",
+      "hours_zh": "每日08:00-18:00（西门常规08:00-18:00，各入口及夏夜观萤专场以官网与小程序当日公告为准）",
+      "hours_source": "https://xtbg.cas.cn/2022/ykfw/dzsw/",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官方微信小程序“中科院西双版纳热带植物园”、官网或现场窗口实名购票",
+        "booking_url": "https://xtbg.cas.cn/2022/ykfw/dzsw/"
+      },
+      "intro_short_zh": "中国物种最丰富的国家5A科研级热带植物园，王莲、奇花与原始雨林绝冠全国。",
+      "intro_short_en": "China's premier 1,125-hectare CAS rainforest botanical garden—giant waterlilies & jungle.",
+      "intro_long_zh": "由植物学家蔡希陶于1959年创立、三面环罗梭江的葫芦岛上坐拥1,125公顷世界级科研与游览圣地，收集逾万种热带植物。西区为精耕细作的棕榈园、王莲池、百花园与奇花异草园（建议乘电瓶车游览），东区则保留250公顷原生态绿石林与热带雨林栈道。园区浩大且离景洪逾1小时车程，强烈建议预留一整天或在勐仑镇留宿一晚从容探索。",
+      "intro_long_en": "Founded in 1959 on Hulu Island along the Luosuo River (~1–1.5h from Jinghong), XTBG is China's largest and most biodiverse 5A tropical botanical garden (1,125 hectares). The West Section showcases giant Victoria waterlilies, palms, and exotic flowers, while the East Section preserves 250 hectares of pristine limestone rainforest. Budget a full day—or stay overnight in Menglun/Anantara—and ride park shuttles to cover both zones.",
+      "visit_minutes": 360,
+      "best_time_zh": "全天深度游（上午西区看王莲与晨露、下午东区原始绿石林），4-8月晚间可预约科普夜观萤火虫",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

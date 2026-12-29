@@ -1,0 +1,881 @@
+{
+  "version": "g2c-places.1",
+  "city": "kaifeng",
+  "places": [
+    {
+      "id": "pl_kf_city_wall",
+      "city": "kaifeng",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "开封城墙景区（大梁门）",
+      "name_en": "Kaifeng City Wall Scenic Area (Daliangmen Gate)",
+      "aliases_zh": [
+        "开封城墙",
+        "大梁门",
+        "开封宋都古城墙"
+      ],
+      "aliases_en": [
+        "Kaifeng Ancient City Wall",
+        "Daliangmen Gate"
+      ],
+      "address_zh": "河南省开封市龙亭区西门大街198号（大梁门古马道登城口）",
+      "address_en": "198 Ximen Street (Daliangmen Ancient Ramp Entrance), Longting District, Kaifeng, Henan",
+      "address_source": "official",
+      "district_zh": "龙亭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wgl.kaifeng.gov.cn/kfswhgdhlyj/swgljgzdt/pc/content/content_2091709305869348864.html",
+          "https://www.kaifeng.gov.cn/kfsrmzfwz/gkbdqwlfwxx/pc/content/content_2016442338446995456.html"
+        ]
+      },
+      "official_url": "https://wgl.kaifeng.gov.cn/kfswhgdhlyj/swgljgzdt/pc/content/content_2091709305869348864.html",
+      "sources": [
+        "https://wgl.kaifeng.gov.cn/kfswhgdhlyj/swgljgzdt/pc/content/content_2091709305869348864.html",
+        "https://www.kaifeng.gov.cn/kfsrmzfwz/gkbdqwlfwxx/pc/content/content_2016442338446995456.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方文物遗址景区（official_only: true, partner_links: false）。官网 kfcqjq.com 仅解析HTTP故 official_url 留 null；《微梦·大梁门》观影通常需在基础城墙门票之外另行购票。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "夏季约 08:30-22:00（21:30停止售票入园）；冬季约 08:30-21:30（大梁门古马道登城口以官网及现场公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "中国现存第二大古代城垣，登大梁门古马道漫步城头并直观探秘千年「城摞城」地层叠压。",
+      "intro_short_en": "China's second-largest surviving ancient city wall—walk atop Daliangmen Gate ramparts.",
+      "intro_long_zh": "历经战国至明清反复毁建的开封古城墙是全国现存仅次于南京的第二大古代城垣，城下深埋着多朝城墙叠压而成的独特「城摞城」历史断面。从西门大街大梁门古马道登城，既可在城垣之上眺望龙亭湖与老城烟火、感受晚风灯火，也可在城门洞与遗址展区了解「城摞城」考古奇迹及《微梦·大梁门》裸眼3D光影体验。",
+      "intro_long_en": "Second in scale only to Nanjing among China's surviving ancient fortifications, Kaifeng's ramparts sit atop buried layers of earlier dynastic walls forged by recurring Yellow River floods. Climb the ancient horse ramp at Daliangmen Gate for breezy sunset views over the old town and lakes, alongside stratigraphic displays and the optional 3D 'Micro-Dream Daliangmen' visual show.",
+      "booking": "recommended",
+      "booking_channel_zh": "开封城墙景区官方小程序/官网（kfcqjq.com）或现场窗口购票（城墙全价票参考约40元；《微梦·大梁门》裸眼3D观影约20元另计）",
+      "duration_minutes": 90,
+      "language_support": null,
+      "price_cny": 40,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_kf_daxiangguo_temple",
+      "city": "kaifeng",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大相国寺",
+      "name_en": "Daxiangguo Temple",
+      "aliases_zh": [
+        "相国寺",
+        "开封大相国寺"
+      ],
+      "aliases_en": [
+        "Great Xiangguo Temple",
+        "Xiangguo Monastery"
+      ],
+      "address_zh": "河南省开封市鼓楼区自由路西段",
+      "address_en": "36 West Section of Ziyou Road, Gulou District, Kaifeng, Henan",
+      "address_source": null,
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://hct.henan.gov.cn/2025/06-20/3172099.html",
+          "https://cn.chinadaily.com.cn/a/202509/30/WS68db8e61a310c4deea5eacdf.html"
+        ]
+      },
+      "official_url": "https://hct.henan.gov.cn/2025/06-20/3172099.html",
+      "sources": [
+        "https://hct.henan.gov.cn/2025/06-20/3172099.html",
+        "https://cn.chinadaily.com.cn/a/202509/30/WS68db8e61a310c4deea5eacdf.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 重点文物保护寺院（official_only: true, partner_links: false）。出寺步行数分钟即抵寺后街「第一楼」与鼓楼广场，参访宗教殿堂请注意保持安静并遵守殿内拍照规定。",
+      "subcategory": "history",
+      "hours_zh": "夏季约 08:00-18:30，春秋季约 08:00-18:00，冬季约 08:00-17:30（闭园前30分钟停止入园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 40,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区官方线上渠道实名预约或现场售票窗口购票（参考成人票40元；咨询电话 0371-25665290）",
+        "booking_url": null
+      },
+      "intro_short_zh": "北宋东京皇家寺院与《水浒传》鲁智深故事发生地",
+      "intro_short_en": "Imperial Northern Song monastery famed for its octagonal glazed hall and four-faced.",
+      "intro_long_zh": "始建于北齐、兴盛于唐宋的大相国寺曾是北宋京城最负盛名的皇家寺院与市集中心，亦因《水浒传》「鲁智深倒拔垂杨柳」家喻户晓。现存清代重修建筑群中，八角琉璃殿（罗汉殿）布局精奇，中央供奉以整株银杏巨木精雕而成的四面千手千眼观音像，雕工叹为观止，寺内传统梵乐展演同样颇具底蕴。",
+      "intro_long_en": "Once the supreme imperial monastery and bustling fairground of Northern Song Kaifeng—and immortalized in the classic novel 'Water Margin'—Daxiangguo Temple sits right in the old city core. Its architectural highlight is the unique Octagonal Glazed Hall housing an astonishing four-faced, thousand-armed Guanyin carved from a single massive ginkgo tree.",
+      "visit_minutes": 90,
+      "best_time_zh": "上午 09:00-11:00 参访殿宇与千手观音，中午步行至寺后街第一楼品尝灌汤包",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_kf_dragon_pavilion_park",
+      "city": "kaifeng",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "龙亭公园",
+      "name_en": "Dragon Pavilion Park (Longting Park)",
+      "aliases_zh": [
+        "龙亭景区",
+        "开封龙亭"
+      ],
+      "aliases_en": [
+        "Longting Scenic Area",
+        "Dragon Pavilion"
+      ],
+      "address_zh": "河南省开封市龙亭区中山路北端（宋都御街与龙亭西路交叉口北侧）",
+      "address_en": "North End of Zhongshan Road (North of Songdu Imperial Street), Longting District, Kaifeng, Henan",
+      "address_source": null,
+      "district_zh": "龙亭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.longting.gov.cn/ltq/c00044/pc/content/content_2003660780960346112.html",
+          "https://hct.henan.gov.cn/2026/11-01/3443123.html"
+        ]
+      },
+      "official_url": "https://www.longting.gov.cn/ltq/c00044/pc/content/content_2003660780960346112.html",
+      "sources": [
+        "https://www.longting.gov.cn/ltq/c00044/pc/content/content_2003660780960346112.html",
+        "https://hct.henan.gov.cn/2026/11-01/3443123.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方园林遗址景区（official_only: true, partner_links: false）。与清明上河园、开封建业铂尔曼酒店同处龙亭湖板块，步行衔接十分顺畅。",
+      "subcategory": "park",
+      "hours_zh": "常规日场约 08:00-18:00（部分季节及10-11月菊花文化节夜游可延至约 21:00-22:00，以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 45,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区官方线上购票渠道或现场售票窗口购票（参考成人票45元，菊花节或联票价格以当日公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "矗立于北宋皇宫遗址中轴之上的高台殿阙，左右环抱潘杨二湖，亦为秋季菊花节主会场。",
+      "intro_short_en": "Elevated palace hall built over the Northern Song imperial core between Pan and Yang.",
+      "intro_long_zh": "位于宋都御街北端的龙亭公园坐落于五代、北宋与金代皇宫遗址之上，中轴线穿行潘湖与杨湖之间的御道，直抵巍峨高台上的清代龙亭大殿。登临高台凭栏南望，宋都御街笔直绵延、双湖波光潋滟；每逢金秋十至十一月，满园千品菊花盛放，是感受「菊城」开封皇城气象的最佳去处。",
+      "intro_long_en": "Anchoring the northern end of Songdu Imperial Street above the buried foundations of Song and Jin imperial palaces, Dragon Pavilion Park leads visitors along an imperial causeway flanked by Pan and Yang lakes up a dramatic blue-brick terrace to the stately Dragon Pavilion hall. In October and November, it blossoms into the vibrant main venue of China's famed Kaifeng Chrysanthemum Festival.",
+      "visit_minutes": 90,
+      "best_time_zh": "10月中旬至11月中旬菊花文化节花期最盛；平日建议上午游览以避开正午暴晒",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_kf_henan_univ_first_hospital",
+      "city": "kaifeng",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "河南大学第一附属医院",
+      "name_en": "The First Affiliated Hospital of Henan University",
+      "aliases_zh": [
+        "河大一附院",
+        "河南大学一附院"
+      ],
+      "aliases_en": [
+        "First Affiliated Hospital of Henan University"
+      ],
+      "address_zh": "河南省开封市龙亭区西门大街357号",
+      "address_en": "357 Ximen Street, Longting District, Kaifeng, Henan",
+      "address_source": "official",
+      "district_zh": "龙亭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hdyfy.cn/manpower/about/id/39.html",
+          "https://www.hdyfy.cn/guide/telephone.html"
+        ]
+      },
+      "official_url": "https://www.hdyfy.cn/manpower/about/id/39.html",
+      "sources": [
+        "https://www.hdyfy.cn/manpower/about/id/39.html",
+        "https://www.hdyfy.cn/guide/telephone.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "仅提供公开医疗机构地址与应急联系电话，不提供任何临床诊断或用药建议；外籍旅客挂号就诊请携带本人护照原件及国际旅行保险单，并可请酒店前台或翻译工具协助沟通。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时接诊；普通门诊时段与预约方式请以官网 hdyfy.cn 最新公告为准",
+      "hours_source": null,
+      "intro_short_zh": "开封老城大梁门附近三甲综合公立医院，提供24小时急诊公开热线与位置指引。",
+      "intro_short_en": "Grade-3A public general hospital near Daliangmen Gate in central Kaifeng with 24/7.",
+      "intro_long_zh": "河南大学第一附属医院位于龙亭区西门大街357号，临近大梁门与清明上河园/包公湖古城核心片区，是开封市主要三级甲等综合性公立医院之一。医院公开24小时急诊热线为 0371-25959120 / 0371-22736717，咨询服务电话为 0371-22736996 / 400-1026-120，遇危重紧急状况请直接拨打中国急救电话 120。",
+      "intro_long_en": "Situated at 357 Ximen Street near Daliangmen Gate and Kaifeng's central historic sights, The First Affiliated Hospital of Henan University is a major Grade-3A public general hospital with 24-hour emergency intake. Public 24h emergency lines: +86 371 2595 9120 / +86 371 2273 6717; inquiry hotlines: +86 371 2273 6996 / 400-1026-120. For urgent medical emergencies nationwide, dial 120.",
+      "services_zh": "综合医院急诊（24小时）及门诊公开联络信息：急诊热线 0371-25959120 / 0371-22736717，咨询电话 0371-22736996",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_kf_iron_pagoda_park",
+      "city": "kaifeng",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "铁塔公园（开封佑国寺塔）",
+      "name_en": "Iron Pagoda Park (Youguo Temple Pagoda)",
+      "aliases_zh": [
+        "开封铁塔",
+        "佑国寺塔",
+        "开宝寺塔"
+      ],
+      "aliases_en": [
+        "Kaifeng Iron Pagoda",
+        "Iron Pagoda of Kaifeng"
+      ],
+      "address_zh": "河南省开封市顺河回族区北门大街",
+      "address_en": "210 Beimen Street, Shunhe Hui District, Kaifeng, Henan",
+      "address_source": null,
+      "district_zh": "顺河回族区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wgl.kaifeng.gov.cn/kfswhgdhlyj/swgljgzdt/pc/content/content_2091709305869348864.html",
+          "https://www.news.cn/20260406/48bfbcbebee54e6ab56a1577886e9689/c.html"
+        ]
+      },
+      "official_url": "https://wgl.kaifeng.gov.cn/kfswhgdhlyj/swgljgzdt/pc/content/content_2091709305869348864.html",
+      "sources": [
+        "https://wgl.kaifeng.gov.cn/kfswhgdhlyj/swgljgzdt/pc/content/content_2091709305869348864.html",
+        "https://www.news.cn/20260406/48bfbcbebee54e6ab56a1577886e9689/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 全国首批重点文保单位（official_only: true, partner_links: false）。铁塔现行文保规定禁止登塔，游览重点在于近距离端详宋代模制琉璃砖斗拱与飞天雕饰，可顺道探访邻近的河南大学明伦校区近代建筑群。",
+      "subcategory": "history",
+      "hours_zh": "常规约 08:30-21:00（约 20:30 停止入园，季节及夜游微调以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 30,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「开封铁塔景区」官方微信公众号或景区售票窗口购票（参考成人票30元，菊花文化节等时段以现场公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于北宋皇祐元年（1049年）的「天下第一塔」",
+      "intro_short_en": "Original 1049 Northern Song glazed-brick octagonal pagoda nicknamed the 'Iron Pagoda.",
+      "intro_long_zh": "坐落于开封古城东北隅的铁塔实名「佑国寺塔」，建于北宋皇祐元年（1049年），高约55.88米、八角十三层。其名虽称「铁塔」，实为通体镶嵌褐色琉璃砖的砖石仿木结构佛塔，远望如生铁沉雄；砖面精雕飞天、降龙、佛像与莲花纹饰，历经近千年黄河水患、战火与强震屹立至今，是建筑史爱好者必访的宋代真迹国宝。",
+      "intro_long_en": "Erected in 1049 during the Northern Song Dynasty, the 55.88-meter, 13-story octagonal Youguo Temple Pagoda earns its 'Iron Pagoda' nickname from its rust-brown glazed bricks molded to imitate timber brackets and carved with flying apsaras, dragons, and Buddhist motifs. Having withstood nearly 1,000 years of Yellow River floods, wars, and earthquakes, it is Kaifeng's undisputed architectural jewel.",
+      "visit_minutes": 75,
+      "best_time_zh": "下午 15:30-17:30 阳光斜照褐釉琉璃砖质感最立体，亦可留至黄昏赏塔影湖光",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_kf_kaifeng_museum",
+      "city": "kaifeng",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "开封市博物馆（新馆）",
+      "name_en": "Kaifeng Museum",
+      "aliases_zh": [
+        "开封博物馆",
+        "汴博"
+      ],
+      "aliases_en": [
+        "Kaifeng Municipal Museum"
+      ],
+      "address_zh": "河南省开封市龙亭区郑开大道与第六大街交叉口东北角（中意湖东畔）",
+      "address_en": "Northeast Corner of Zhengkai Avenue & 6th Avenue (East Bank of Zhongyi Lake), Longting District, Kaifeng, Henan",
+      "address_source": null,
+      "district_zh": "龙亭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wgl.kaifeng.gov.cn/kfswhgdhlyj/swgljgzdt/pc/content/content_2054744884781821952.html",
+          "https://wgl.kaifeng.gov.cn/kfswhgdhlyj/swgljzyxx/pc/content/content_1804042174786228224.html"
+        ]
+      },
+      "official_url": "https://wgl.kaifeng.gov.cn/kfswhgdhlyj/swgljgzdt/pc/content/content_2054744884781821952.html",
+      "sources": [
+        "https://wgl.kaifeng.gov.cn/kfswhgdhlyj/swgljgzdt/pc/content/content_2054744884781821952.html",
+        "https://wgl.kaifeng.gov.cn/kfswhgdhlyj/swgljzyxx/pc/content/content_1804042174786228224.html",
+        "https://www.chnmus.net/content/redirect?id=510168027805720403"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方免费公立博物馆（official_only: true, partner_links: false）。注意新馆位于西区郑开大道与第六大街交叉口东北角（非老城区旧址），距离老城景区约20分钟车程，请携护照原件并核实预约时段；官网 kfsbwg.com 仅解析HTTP故 official_url 留 null。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:00停止入馆，16:50清场）；周一闭馆（国家法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "「开封市博物馆」官方微信公众号或「汴博预约」微信小程序免费实名预约（官网域名 kfsbwg.com）",
+        "booking_url": null
+      },
+      "intro_short_zh": "系统解码八朝古都历史、北宋官瓷与地下「城摞城」考古奇观的免费现代大馆。",
+      "intro_short_en": "Free modern museum decoding Kaifeng's eight-dynasty capital history, Song ceramics.",
+      "intro_long_zh": "矗立于郑开大道中意湖东畔的开封市博物馆新馆，以宏大现代展陈系统讲述开封作为八朝古都的沧桑兴衰。馆内不仅珍藏北宋官瓷、书画、石刻与朱仙镇木版年画等海量文物，更借助数字化展项与考古剖面，清晰呈现黄河泥沙千年淤积造就的「城摞城」地质与城市奇观，是理解开封全部历史遗迹的最佳总纲。",
+      "intro_long_en": "Situated beside Zhongyi Lake on Zhengkai Avenue in Kaifeng's new west district, the spacious modern Kaifeng Museum chronicles the city's saga as an eight-dynasty capital. Highlights span Northern Song ceramics, calligraphy, Zhuxianzhen woodblock prints, and immersive archaeological exhibits explaining Kaifeng's extraordinary 'city stacked upon city' strata buried beneath centuries of Yellow River silt.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周五上午入馆，适合作为乘高铁抵离「开封北站」或「宋城路站」前后的顺路室内大馆",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_kf_kaifeng_north_station",
+      "city": "kaifeng",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "开封北站",
+      "name_en": "Kaifeng North Railway Station",
+      "aliases_zh": [
+        "开封北高铁站"
+      ],
+      "aliases_en": [
+        "Kaifengbei Railway Station",
+        "Kaifeng North HSR Station"
+      ],
+      "address_zh": "河南省开封市龙亭区（开封城乡一体化示范区）四大街北段与东京大道交叉口附近",
+      "address_en": "North Section of 4th Avenue near Dongjing Avenue, Longting District, Kaifeng, Henan",
+      "address_source": null,
+      "district_zh": "龙亭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/czxx/init",
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/czxx/init",
+      "sources": [
+        "https://kyfw.12306.cn/otn/czxx/init",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://m.cnr.cn/news/20160401/t20160401_521762939.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "开封市区无地铁，节假日或菊花文化节期间开封北站打车排队较长，建议提前预留充足进站与交通时间。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出租车/网约车：出站至清明上河园、龙亭或鼓楼老城区约8-10公里，车程约20-30分钟；距西区开封市博物馆新馆更近。",
+        "市内公交：站前公交总站有8路、21路、35路（往开封站）、52路（往宋城路站）等常规及旅游专线公交接驳市区。"
+      ],
+      "to_city_en": [
+        "Taxi / DiDi: 8–10 km (~20–30 min) to Qingming Riverside Garden, Longting Lake, or Gulou old town; even closer to Kaifeng Museum.",
+        "City Buses: Routes 8, 21, 35 (to Kaifeng Station), and 52 (to Songchenglu Station) depart from the forecourt."
+      ],
+      "foreigner_tips_zh": [
+        "规划「徐州—开封」跨城文化线时，两城同在郑徐高铁干线上，徐州东站直达开封北站极为便捷；若仅往返郑州东站或郑州新郑国际机场（CGO），可同步比对郑开城际铁路（宋城路站/开封站）。",
+        "持护照乘车请务必携带原件，自助闸机无法识别时请直接走人工检票口。"
+      ],
+      "foreigner_tips_en": [
+        "Kaifeng North lies directly on the same HSR corridor as Xuzhou East, making an Xuzhou–Kaifeng heritage twin-city itinerary seamless. For Zhengzhou East or CGO Airport, also check Zhengkai Intercity trains.",
+        "Carry your physical passport and use staffed ticket gates if automated scanners do not read it."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_kf_kaifeng_prefecture",
+      "city": "kaifeng",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "开封府",
+      "name_en": "Kaifeng Prefecture",
+      "aliases_zh": [
+        "开封府景区",
+        "北宋开封府"
+      ],
+      "aliases_en": [
+        "Kaifeng Fu",
+        "Northern Song Kaifeng Government Office"
+      ],
+      "address_zh": "河南省开封市鼓楼区包公东湖北岸1号",
+      "address_en": "1 North Bank of East Baogong Lake, Gulou District, Kaifeng, Henan",
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.kaifeng.gov.cn/kfsrmzfwz/gkbdqwlfwxx/pc/content/content_2016442338446995456.html",
+          "https://cn.chinadaily.com.cn/a/202601/14/WS6966fe48a310942cc499b2dc.html"
+        ]
+      },
+      "official_url": "https://www.kaifeng.gov.cn/kfsrmzfwz/gkbdqwlfwxx/pc/content/content_2016442338446995456.html",
+      "sources": [
+        "https://www.kaifeng.gov.cn/kfsrmzfwz/gkbdqwlfwxx/pc/content/content_2016442338446995456.html",
+        "https://wgl.kaifeng.gov.cn/kfswhgdhlyj/bdqwlfwxx1/pc/content/content_2038881762636509184.html",
+        "https://hct.henan.gov.cn/2026/02-07/3324678.html",
+        "https://cn.chinadaily.com.cn/a/202601/14/WS6966fe48a310942cc499b2dc.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方文化景区（official_only: true, partner_links: false）。注意「开封府」与西岸「包公祠」分属两座独立景区、分别购票，步行环湖即可串联游览；景区官网 kaifengfu.cn 仅解析HTTP故 official_url 留 null。",
+      "subcategory": "history",
+      "hours_zh": "春夏秋日间约 07:30-19:00，冬季约 07:30-17:30（开放夜游季可延至约 22:00，以景区官方公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 65,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开封府官方网站（kaifengfu.cn）或官方微信服务号实名购票（日间全价票65元；《南衙千秋月》等夜游项目参考约90元另售）",
+        "booking_url": null
+      },
+      "intro_short_zh": "北宋包拯、欧阳修与苏轼曾任职的「天下首府」，晨间开衙迎宾与宋代官衙文化体验核心地",
+      "intro_short_en": "Reconstructed Northern Song capital courthouse famed for Justice Bao.",
+      "intro_long_zh": "巍立于包公东湖北岸的开封府按北宋《营造法式》重建，重现当年京兆府大堂、仪门、梅花堂、清心楼与天庆观等恢宏黑瓦赤墙官衙建筑群。历史上包拯、欧阳修、苏轼、司马光均曾主政于此；景区不仅有《开衙仪式》《包公断案》等经典演出，近年更融入全息剧场与《南衙千秋月》夜游，鲜活呈现北宋司法与礼制文化。",
+      "intro_long_en": "Standing on the north shore of East Baogong Lake, Kaifeng Prefecture reconstructs the monumental black-tiled, crimson-walled headquarters where legendary Northern Song statesmen—including righteous Judge Bao Zheng, Ouyang Xiu, and Su Shi—governed the imperial capital. Daily performances of the morning court-opening ceremony, Justice Bao trials, holographic theater, and seasonal evening shows bring Song civic life vividly alive.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午 08:45 前抵达府门广场观看极具气势的「开衙迎宾」仪式，再顺游府内殿堂与清心楼",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_kf_lord_bao_temple",
+      "city": "kaifeng",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "包公祠",
+      "name_en": "Lord Bao Memorial Temple (Baogong Ci)",
+      "aliases_zh": [
+        "开封包公祠",
+        "包公庙"
+      ],
+      "aliases_en": [
+        "Memorial Temple of Lord Bao",
+        "Bao Zheng Temple"
+      ],
+      "address_zh": "河南省开封市鼓楼区向阳路(包公湖西畔)",
+      "address_en": "1 Xiangyang Road (West Bank of Baogong Lake), Gulou District, Kaifeng, Henan",
+      "address_source": null,
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.kaifeng.gov.cn/kfsrmzfwz/gkbdqwlfwxx/pc/content/content_2016442338446995456.html"
+        ]
+      },
+      "official_url": "https://www.kaifeng.gov.cn/kfsrmzfwz/gkbdqwlfwxx/pc/content/content_2016442338446995456.html",
+      "sources": [
+        "https://www.kaifeng.gov.cn/kfsrmzfwz/gkbdqwlfwxx/pc/content/content_2016442338446995456.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方纪念祠宇（official_only: true, partner_links: false）。紧邻西司夜市与包公湖环湖步道，游览节奏舒缓；开闭园与票价请以现场最新公示为准。",
+      "subcategory": "history",
+      "hours_zh": "夏季日间约 07:00-18:30，冬季约 07:30-17:30（如遇夜游季可能顺延，以现场公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 30,
+        "closed_weekdays": [],
+        "booking_channel_zh": "现场售票窗口或官方合作渠道购票（参考成人票30元；景区咨询热线 0371-23931595）",
+        "booking_url": null
+      },
+      "intro_short_zh": "包公湖西畔庄严肃穆的清官纪念祠，珍藏包公生平史料与北宋廉政碑刻。",
+      "intro_short_en": "Tranquil lakeside memorial temple honoring incorruptible Northern Song magistrate Bao.",
+      "intro_long_zh": "背倚碧波荡漾的包公西湖，包公祠以典雅古朴的宋式祠宇格局纪念北宋名臣包拯。祠内由大殿、二殿、东西配殿、碑廊与陈列馆组成，通过铜像、历史碑刻与文献详述包公出任开封府尹期间的生平功绩与廉洁风骨，氛围较以演艺见长的开封府更为沉静雅致。",
+      "intro_long_en": "Set quietly along the west bank of Baogong Lake, Lord Bao Memorial Temple honors Bao Zheng—China's archetypal symbol of judicial integrity—through classical halls, inscribed stele corridors, and biographical exhibitions. Far calmer than the performance-focused Kaifeng Prefecture across the lake, it pairs effortlessly with an evening stroll to nearby Xisi Night Market.",
+      "visit_minutes": 60,
+      "best_time_zh": "下午 16:00 左右入园避开烈日，出园后傍晚可顺道前往邻近的西司夜市觅食",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_kf_pullman_jianye",
+      "city": "kaifeng",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "开封建业铂尔曼酒店",
+      "name_en": "Pullman Kaifeng Jianye",
+      "aliases_zh": [
+        "建业铂尔曼酒店",
+        "开封铂尔曼酒店"
+      ],
+      "aliases_en": [
+        "Pullman Kaifeng"
+      ],
+      "address_zh": "河南省开封市龙亭区龙亭北路16号",
+      "address_en": "16 North Longting Road, Longting District, Kaifeng, Henan 475000",
+      "address_source": "official",
+      "district_zh": "龙亭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://pullman.accor.com/en/hotels/kaifeng/8509.html"
+        ]
+      },
+      "official_url": "https://pullman.accor.com/en/hotels/kaifeng/8509.html",
+      "sources": [
+        "https://pullman.accor.com/en/hotels/kaifeng/8509.html",
+        "https://pullman.accor.com/en/destinations/china.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "常规14:00后办理入住、12:00前退房；外宾入住请携有效护照原件，具体国际信用卡受理详情与实时房价请以雅高官网预订页为准。",
+      "subcategory": "hotel",
+      "intro_short_zh": "雅高系宋韵园林风国际五星酒店，紧邻龙亭湖与清明上河园，涉外英文服务水准领先。",
+      "intro_short_en": "Accor's Song-garden-inspired 5-star sanctuary by Longting Lake—walking distance.",
+      "intro_long_zh": "位于龙亭北路16号的开封建业铂尔曼酒店坐拥古城西北隅清幽湖景，由雅高集团直营管理，兼具古典中式庭院意境与现代五星奢华设施。酒店地理位置得天独厚，步行即可轻松串联清明上河园、龙亭公园与天波杨府，且具备完善的英文前台与外宾接待流程（总机 +86 371 2358 9999）。",
+      "intro_long_en": "Tucked beside serene Longting Lake at 16 North Longting Road, Pullman Kaifeng Jianye blends courtyard elegance inspired by Northern Song aesthetics with Accor's international 5-star hospitality and English-speaking front desk (+86 371 2358 9999). Its prime old-city location puts Qingming Riverside Landscape Garden and Dragon Pavilion Park just a short stroll away.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Accor (Pullman Hotels & Resorts)",
+        "evidence_zh": "雅高铂尔曼英文官网（pullman.accor.com）直营开放全球预订并明确提供国际宾客英文前台与礼宾服务。",
+        "evidence": [
+          "https://pullman.accor.com/en/hotels/kaifeng/8509.html"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_kf_qingming_riverside_garden",
+      "city": "kaifeng",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "清明上河园",
+      "name_en": "Qingming Riverside Landscape Garden (Millennium City Park)",
+      "aliases_zh": [
+        "清园",
+        "开封清明上河园",
+        "《大宋·东京梦华》演艺园区"
+      ],
+      "aliases_en": [
+        "Millennium City Park",
+        "Riverside Scene at Qingming Festival Park"
+      ],
+      "address_zh": "河南省开封市龙亭区龙亭西路5号",
+      "address_en": "5 West Longting Road, Longting District, Kaifeng, Henan",
+      "address_source": "official",
+      "district_zh": "龙亭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.qingmings.com/",
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34961&curId=10",
+          "https://global.chinadaily.com.cn/a/202512/25/WS694c7748a310d6866eb3050a.html"
+        ]
+      },
+      "official_url": "https://www.qingmings.com/",
+      "sources": [
+        "https://www.qingmings.com/",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34961&curId=10",
+        "https://global.chinadaily.com.cn/a/202512/25/WS694c7748a310d6866eb3050a.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "开封无地铁，从老城区打车前往十分便捷。节假日《大宋·东京梦华》好座位易售罄，请提前在官网或官方小程序锁票；购演出票前仔细阅读所含多日/当日游园权益以免重复买票。",
+      "subcategory": "experience",
+      "hours_zh": "日常约 09:00-22:00（21:00停止入园；旺季及大型实景演艺场次以官网当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 120,
+        "closed_weekdays": [],
+        "booking_channel_zh": "清明上河园官网（qingmings.com）、「清明上河园景区」微信公众号或「清园商城」小程序实名预约",
+        "booking_url": "https://www.qingmings.com/"
+      },
+      "intro_short_zh": "按张择端《清明上河图》1:1复原的国家5A级北宋实景主题公园与《大宋·东京梦华》",
+      "intro_short_en": "5A living Northern Song park recreated 1:1 from the iconic Qingming scroll.",
+      "intro_long_zh": "坐落于龙亭湖西畔的清明上河园占地600余亩，严格参照北宋《营造法式》与名画《清明上河图》营造虹桥、汴河、市井街巷与皇家园林。全天轮番上演《岳飞枪挑小梁王》《王员外招婿》等民俗马战实景剧目，夜幕降临后则有以八首宋词串联的大型水上实景演出《大宋·东京梦华》，一朝步入画卷，一日梦回千年。",
+      "intro_long_en": "Built along West Longting Lake following Zhang Zeduan's famous Northern Song scroll and the Song architectural manual Yingzao Fashi, this 5A park brings 11th-century Bianliang to life with Rainbow Bridge, canal boats, craft markets, and constant live reenactments—culminating at night in the spectacular water-stage production 'Grand Song: Reminiscences of the Eastern Capital.'",
+      "visit_minutes": 240,
+      "best_time_zh": "13:30 后入园兼顾日场实景剧目、虹桥夜景亮灯及晚间《大宋·东京梦华》演出",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_kf_shanshaangan_guild_hall",
+      "city": "kaifeng",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "山陕甘会馆",
+      "name_en": "Shan-Shaan-Gan Guild Hall",
+      "aliases_zh": [
+        "开封山陕甘会馆",
+        "三省会馆"
+      ],
+      "aliases_en": [
+        "Shanshaangan Guildhall",
+        "Guild Hall of Shanxi, Shaanxi and Gansu"
+      ],
+      "address_zh": "河南省开封市龙亭区徐府街85号",
+      "address_en": "85 Xufu Street, Longting District, Kaifeng, Henan",
+      "address_source": "official",
+      "district_zh": "龙亭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.longting.gov.cn/ltq/c00613/pc/content/content_2002670421052616704.html"
+        ]
+      },
+      "official_url": "https://www.longting.gov.cn/ltq/c00613/pc/content/content_2002670421052616704.html",
+      "sources": [
+        "https://www.longting.gov.cn/ltq/c00613/pc/content/content_2002670421052616704.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 全国重点文物保护单位（official_only: true, partner_links: false）。建议携带望远镜或长焦镜头仰观拜殿檐下繁密的多层镂空木雕，可与步行不远的大相国寺、鼓楼串联为老城人文精品线。",
+      "subcategory": "history",
+      "hours_zh": "夏季约 08:00-18:00，冬季约 09:00-17:30（建议出行前核实当日闭园时间）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": 25,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区现场售票处或线上旅游平台购票（参考成人票约25元，以现场公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "清乾隆四十一年三省商帮合建的国保古建，以登峰造极的多层镂空木雕",
+      "intro_short_en": "1776 merchant guildhall and national monument celebrated for breathtaking multi-layered.",
+      "intro_long_zh": "坐落于明代中山王徐达后裔府邸旧址的山陕甘会馆，由清乾隆四十一年（1776年）旅汴的山西、陕西、甘肃三省富商集资兴建，现存主体为中轴对称的关帝庙建筑群，涵括照壁、开封唯一现存古戏楼、重檐六柱牌楼与大殿。殿檐与拜殿之上繁复精妙的多层镂空木雕、砖雕与石雕并称「会馆三绝」，令古建与工艺爱好者流连忘返。",
+      "intro_long_en": "Built in 1776 on the former estate of Ming general Xu Da's descendants by prosperous merchants from Shanxi, Shaanxi, and Gansu, this compact national heritage gem preserves Kaifeng's only surviving historic opera stage, a soaring six-pillar archway, and a Guandi hall encrusted in astonishing multi-layer openwork wood, brick, and stone carvings—the acclaimed 'Three Wonders.'",
+      "visit_minutes": 60,
+      "best_time_zh": "上午 09:30-11:30 院内光线明亮且游客稀少，最宜细赏檐下多层镂空木雕细节",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_kf_songchenglu_station",
+      "city": "kaifeng",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "宋城路站（郑开城际铁路）",
+      "name_en": "Songchenglu Railway Station (Zhengzhou–Kaifeng Intercity Rail)",
+      "aliases_zh": [
+        "宋城路城际站",
+        "郑开城际宋城路站"
+      ],
+      "aliases_en": [
+        "Songchenglu Station"
+      ],
+      "address_zh": "河南省开封市龙亭区宋城路与金明大道交汇处附近",
+      "address_en": "Near the Intersection of Songcheng Road & Jinming Avenue, Longting District, Kaifeng, Henan",
+      "address_source": null,
+      "district_zh": "龙亭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.nra.gov.cn/tlfc/tpsy/202503/t20250317_348258.shtml",
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://www.nra.gov.cn/tlfc/tpsy/202503/t20250317_348258.shtml",
+      "sources": [
+        "https://www.nra.gov.cn/tlfc/tpsy/202503/t20250317_348258.shtml",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "2025年3月15日郑开城际延长线开通后，住老城鼓楼/包公湖一带的游客也可在12306直接选购直达「开封站（城际场）」的C字头列车，进一步缩短市内打车距离。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "打车/网约车：前往老城鼓楼、包公湖与清明上河园车程约15-20分钟；往西区开封市博物馆新馆更为顺路。",
+        "城际直通新郑机场：在12306查询「宋城路—新郑机场」或「开封—新郑机场」C字头跨线城际列车（最快约50分钟），无须在郑州东站出站换乘。"
+      ],
+      "to_city_en": [
+        "Taxi / DiDi: Roughly 15–20 minutes to Gulou, Baogong Lake, and Qingming Riverside Garden, or a quick ride to Kaifeng Museum.",
+        "Direct Airport Rail: Search 12306 for C-series through-trains between Songchenglu (or Kaifeng Station) and Xinzheng Airport (CGO, ~50 min) without transferring in Zhengzhou."
+      ],
+      "foreigner_tips_zh": [
+        "开封本身无民航机场，飞抵郑州新郑国际机场（CGO）后优先查询直达「开封站」或「宋城路站」的城际列车，比打长途车或换乘机场大巴更稳准省心。",
+        "持护照购票请带原件并核对车次终到站究竟为「宋城路」还是2025年新接入城际场的「开封」站。"
+      ],
+      "foreigner_tips_en": [
+        "Kaifeng has no commercial airport of its own; flying into Zhengzhou Xinzheng (CGO) and boarding a direct intercity train to Songchenglu or Kaifeng Station is the smoothest gateway.",
+        "Double-check whether your intercity ticket terminates at Songchenglu (宋城路) or old-town Kaifeng Station (开封), and keep your original passport on hand."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_kf_wansui_mountain",
+      "city": "kaifeng",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "万岁山武侠城",
+      "name_en": "Wansui Mountain Martial Arts City",
+      "aliases_zh": [
+        "万岁山大宋武侠城",
+        "万岁山景区"
+      ],
+      "aliases_en": [
+        "Wansuishan Martial Arts City",
+        "Grand Song Martial Arts City"
+      ],
+      "address_zh": "河南省开封市龙亭区东京大道中段",
+      "address_en": "Middle Section of Dongjing Avenue, Longting District, Kaifeng, Henan",
+      "address_source": null,
+      "district_zh": "龙亭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.longting.gov.cn/ltq/c00044/pc/content/content_2003660780842905600.html"
+        ]
+      },
+      "official_url": "https://www.longting.gov.cn/ltq/c00044/pc/content/content_2003660780842905600.html",
+      "sources": [
+        "https://www.longting.gov.cn/ltq/c00044/pc/content/content_2003660780842905600.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "热门实景演艺《三打祝家庄》与夜间打铁花在周末及节假日需提前30-60分钟占座；园区户外动线长、夜间人流密集，请穿轻便运动鞋并留意随身财物。",
+      "subcategory": "experience",
+      "hours_zh": "常规约 08:00-23:00（约 21:00-21:30 停止入园，演艺场次与闭园时间以「万岁山武侠城」官方公众号当日节目单为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「万岁山武侠城」官方微信公众号或现场购票（参考成人票80-100元，常见政策含3日内不限次入园，具体以实时票务条款为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "爆火全网的大宋江湖实景演艺城，百余场NPC互动",
+      "intro_short_en": "Buzzy Song-era martial-arts live-action park packed with stunt shows, costumed NPCs.",
+      "intro_long_zh": "万岁山武侠城以水浒与大宋江湖文化为主题，每天在园区内密集上演《三打祝家庄》大型实景马战、武侠特技剧、江湖NPC互动及夜幕下火星四溅的非遗「打铁花」表演。相比侧重宋韵画卷美学的清明上河园，这里更偏热烈的江湖草莽烟火与超高性价比全天候演艺，深受年轻旅人与家庭游客喜爱。",
+      "intro_long_en": "Themed around 'Water Margin' and Song Dynasty wuxia chivalry, Wansui Mountain Martial Arts City delivers nonstop spectacle—from horseback siege battles ('Three Attacks on Zhu Family Village') and playful street-level NPC quests to jaw-dropping evening 'da tiehua' molten-iron fireworks displays showering golden sparks into the night sky.",
+      "visit_minutes": 240,
+      "best_time_zh": "14:00 至 21:30，连看下午核心实景马战、水浒街夜景与晚间非遗打铁花",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

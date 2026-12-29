@@ -24,7 +24,15 @@ PLACES_DIR = ROOT / 'knowledge/places'
 VERSION = 'g2c-places.1'
 APP_VERSION = 'g2c-places-app.1'
 
-# City -> id abbreviation. The GCJ-02 boxes below catch out-of-city namesakes.
+# Core 25 flagship cities bundled inside the App (`LioPlaces.v1.json`) to keep App bundle size flat.
+APP_BUNDLED_CITIES = (
+    'beijing', 'shanghai', 'guangzhou', 'shenzhen', 'chengdu', 'chongqing',
+    'xian', 'hangzhou', 'suzhou', 'nanjing', 'xiamen', 'guilin', 'kunming', 'qingdao',
+    'zhangjiajie', 'lijiang', 'dali', 'jiuzhaigou', 'wuhan',
+    'harbin', 'sanya', 'dunhuang', 'huangshan', 'tianjin', 'foshan',
+)
+
+# City -> id abbreviation (all 100 server-side China cities). The GCJ-02 boxes below catch out-of-city namesakes.
 # Existing boxes are unchanged; the expansion uses Amap's administrative outlines.
 CITIES = {
     'beijing': 'bj', 'shanghai': 'sh', 'guangzhou': 'gz', 'shenzhen': 'sz', 'chengdu': 'cd', 'chongqing': 'cq',
@@ -32,6 +40,22 @@ CITIES = {
     'kunming': 'km', 'qingdao': 'qd',
     'zhangjiajie': 'zjj', 'lijiang': 'lj', 'dali': 'dl', 'jiuzhaigou': 'jzg', 'wuhan': 'wh',
     'harbin': 'hrb', 'sanya': 'sy', 'dunhuang': 'dh', 'huangshan': 'hs', 'tianjin': 'tj', 'foshan': 'fs',
+    # Batch 4 (75 server-side expansion cities -> 100 China cities total)
+    'altay': 'alt', 'anshun': 'anshun', 'baishan': 'bs', 'beihai': 'bh', 'changchun': 'cc',
+    'changsha': 'cs', 'changzhou': 'czh', 'chaozhou': 'cz', 'chengde': 'cde', 'chizhou': 'chz',
+    'chongzuo': 'chongzuo', 'dalian': 'dlc', 'daocheng': 'dc', 'datong': 'dt', 'dujiangyan': 'djy',
+    'fenghuang': 'fh', 'fuzhou': 'fz', 'ganzhou': 'ganzhou', 'guiyang': 'gy', 'haikou': 'hak',
+    'hefei': 'hf', 'hohhot': 'hhht', 'hongkong': 'hk', 'hulunbuir': 'hlb', 'jiaxing': 'jx',
+    'jiayuguan': 'jyg', 'jinan': 'jn', 'jingdezhen': 'jdz', 'kaifeng': 'kf', 'kashgar': 'khg',
+    'langzhong': 'langzhong', 'lanzhou': 'lz', 'leshan': 'lsh', 'lhasa': 'ls', 'luoyang': 'ly',
+    'macau': 'mo', 'nanchang': 'nc', 'nanning': 'nn', 'nantong': 'nantong', 'ningbo': 'nb',
+    'pingyao': 'py', 'quanzhou': 'qz', 'qufu': 'qf', 'shangrila': 'xg', 'shantou': 'st',
+    'shaoxing': 'sx', 'shenyang': 'she', 'shigatse': 'rkz', 'taian': 'ta', 'taiyuan': 'tyn',
+    'tengchong': 'tc', 'turpan': 'tp', 'urumqi': 'urc', 'weifang': 'wf', 'weihai': 'weh',
+    'weinan': 'wn', 'wenzhou': 'wz', 'wuxi': 'wx', 'wuyishan': 'wys', 'wuyuan': 'wy',
+    'xining': 'xn', 'xishuangbanna': 'xsbn', 'xuzhou': 'xz', 'yangshuo': 'ys', 'yangzhou': 'yz',
+    'yanji': 'yj', 'yantai': 'yt', 'yinchuan': 'yc', 'yining': 'yn', 'yiwu': 'yw',
+    'zhangye': 'zhangye', 'zhengzhou': 'zz', 'zhenjiang': 'zhenjiang', 'zhuhai': 'zuh', 'zunyi': 'zunyi',
 }
 NEW_CITY_ADCODES = {
     'xian': '610100', 'hangzhou': '330100', 'suzhou': '320500', 'nanjing': '320100', 'xiamen': '350200',
@@ -78,7 +102,7 @@ LIMITS = {'intro_short_zh': 40, 'intro_short_en': 90, 'intro_long_zh': 200, 'int
 # "开放时间、门票、预约规则，只认官方来源"). The reviewer still confirms that what is left is official.
 THIRD_PARTY_HOSTS = (
     'tripadvisor.', 'trip.com', 'ctrip.com', 'mafengwo.', 'dianping.com', 'meituan.com', 'xiaohongshu.com',
-    'zhihu.com', 'wikipedia.org', 'wikivoyage.org', 'baike.baidu.com', 'baike.com', 'google.', 'booking.com', 'agoda.com',
+    'zhihu.com', 'wikipedia.org', 'wikivoyage.org', 'wikimedia.org', 'baike.baidu.com', 'baike.com', 'google.', 'booking.com', 'agoda.com',
     'expedia.', 'klook.com', 'getyourguide.', 'viator.com', 'lonelyplanet.com', 'fliggy.com', 'qunar.com',
     'qyer.com', 'douban.com', 'yelp.com', 'facebook.com', 'instagram.com', 'youtube.com', 'reddit.com',
     'tiktok.com', 'douyin.com', 'xhslink.com', 'sohu.com', 'sina.com', 'toutiao.com', 'amap.com',

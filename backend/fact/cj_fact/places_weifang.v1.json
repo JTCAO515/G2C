@@ -1,0 +1,508 @@
+{
+  "version": "g2c-places.1",
+  "city": "weifang",
+  "places": [
+    {
+      "id": "pl_wf_north_station",
+      "city": "weifang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "潍坊北站（济青高铁）",
+      "name_en": "Weifang North Railway Station",
+      "aliases_zh": [
+        "潍坊高铁北站"
+      ],
+      "aliases_en": [
+        "Weifang Bei Station"
+      ],
+      "address_zh": "山东省潍坊市寒亭区新溥街（近古韵路与站南街）",
+      "address_en": "Xinpu St, Hanting District, Weifang, Shandong",
+      "address_source": null,
+      "district_zh": "寒亭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "老潍坊机场民航业务已随城市规划调整，进出潍坊最稳定高效的跨城方式首选高铁（或经青岛胶东/济南遥墙机场换乘高铁直达）。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wf_pullman_hotel",
+      "city": "weifang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "潍坊富力铂尔曼酒店",
+      "name_en": "Pullman Weifang",
+      "aliases_zh": [
+        "潍坊铂尔曼酒店"
+      ],
+      "aliases_en": [
+        "Pullman Weifang Wanda"
+      ],
+      "address_zh": "山东省潍坊市奎文区福寿东街6636号1号楼（毗邻万达广场）",
+      "address_en": "Bldg 1, 6636 East Fushou St (adjacent to Wanda Plaza), Kuiwen District, Weifang, Shandong",
+      "address_source": "official",
+      "district_zh": "奎文区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://pullman.accor.com/zh/hotels/weifang/9590.html"
+        ]
+      },
+      "official_url": "https://pullman.accor.com/zh/hotels/weifang/9590.html",
+      "sources": [
+        "https://pullman.accor.com/zh/hotels/weifang/9590.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "如仅游览青州古城与青州博物馆，亦可考虑入住青州当地酒店以减少往返车程。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "潍坊奎文核心商圈的雅高旗下国际五星级酒店，毗邻万达广场与世界风筝博物馆",
+      "intro_short_en": "Weifang's flagship Accor international 5-star hotel in central Kuiwen District beside.",
+      "intro_long_zh": "潍坊富力铂尔曼酒店坐落于奎文区福寿东街，楼下即达万达广场商圈，打车前往潍坊世界风筝博物馆与十笏园均十分快捷，是国际商旅人士以及四月来潍参加国际风筝会的海外游客首选下榻酒店之一。",
+      "intro_long_en": "Rising above central Kuiwen District next to Wanda Plaza, Pullman Weifang provides modern upscale rooms, international dining, and convenient taxi connections to the World Kite Museum, Shihu Garden, and railway hubs.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wf_qingzhou_ancient_city",
+      "city": "weifang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "青州古城",
+      "name_en": "Qingzhou Ancient City",
+      "aliases_zh": [
+        "海岱都会青州古城",
+        "昭德古街与偶园街"
+      ],
+      "aliases_en": [
+        "Qingzhou Ancient Town"
+      ],
+      "address_zh": "山东省潍坊市青州市老城区（范公亭西路与偶园街交叉口一带，南起阜财门，东至云门山路）",
+      "address_en": "Old Town (Fangongting West Rd & Ouyuan St area, from Fucai Gate to Yunmenshan Rd), Qingzhou, Weifang, Shandong",
+      "address_source": null,
+      "district_zh": "青州市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://govt.chinadaily.com.cn/s/202202/19/WS6210616c498e6a12c121f750/qingzhou-ancient-town.html"
+        ]
+      },
+      "official_url": "https://govt.chinadaily.com.cn/s/202202/19/WS6210616c498e6a12c121f750/qingzhou-ancient-town.html",
+      "sources": [
+        "https://govt.chinadaily.com.cn/s/202202/19/WS6210616c498e6a12c121f750/qingzhou-ancient-town.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "从高铁“青州市站”打车至青州古城约20-25分钟，建议与紧邻的青州博物馆、云门山组合为1-2日深度游。",
+      "subcategory": "history",
+      "hours_zh": "古城主街区全天24小时免费开放；内部收费小景点约08:30-17:30（以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古城主街免门票免预约；内部多景点联票参考约31.5元，可通过“青州古城旅游景区”公众号或现场购买（咨询电话参考：0536-3231079）",
+        "booking_url": null
+      },
+      "intro_short_zh": "古九州之一、保存完好的5A级明清活态古城，串联昭德古街、偶园",
+      "intro_short_en": "A living 5A-rated Ming–Qing ancient town in historic Qingzhou.",
+      "intro_long_zh": "青州古城延续千年“海岱都会”文脉，保留完整的明清格局与百余条古街巷，涵盖首批中国历史文化名街昭德古街、清代园林偶园、青州府贡院、万年桥及真教寺。城内至今仍有大量原住民居住，烟火气浓厚，街巷间可品尝老字号隆盛清真糕点与清真牛肉烧饼。",
+      "intro_long_en": "Once one of ancient China's Nine Provinces, Qingzhou Ancient City preserves Ming and Qing street grids still inhabited by local families. Highlights include Zhaode Ancient Street, classical Ouyuan Garden, the imperial examination hall, historic mosques, and renowned Longsheng traditional halal pastries.",
+      "visit_minutes": 180,
+      "best_time_zh": "春秋两季最佳；清晨走昭德古街感受原住民市井气息，傍晚赏古城灯火。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wf_qingzhou_museum",
+      "city": "weifang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "青州博物馆",
+      "name_en": "Qingzhou Museum",
+      "aliases_zh": [
+        "青州市博物馆",
+        "青州博物馆新馆"
+      ],
+      "aliases_en": [
+        "Qingzhou Municipal Museum"
+      ],
+      "address_zh": "山东省潍坊市青州市仰天山路7688号（新馆）",
+      "address_en": "7688 Yangtianshan Rd (New Hall), Qingzhou, Weifang, Shandong",
+      "address_source": "official",
+      "district_zh": "青州市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://mus.museum.cn/museum/462609b7-90fb-42bc-a954-4962bd926b08",
+          "https://shandong.chinadaily.com.cn/weifang/2025-03/26/c_1080990.htm"
+        ]
+      },
+      "official_url": "https://mus.museum.cn/museum/462609b7-90fb-42bc-a954-4962bd926b08",
+      "sources": [
+        "https://mus.museum.cn/museum/462609b7-90fb-42bc-a954-4962bd926b08",
+        "https://www.sdxc.gov.cn/sy/tp/202609/t20260911_18106430.htm",
+        "https://shandong.chinadaily.com.cn/weifang/2025-03/26/c_1080990.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "外籍游客若遇微信实名预约不便，可提前致电咨询热线0536-3266200或在非满额时段凭护照赴人工服务台核验登记；注意区分新馆地址（仰天山路7688号）。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:00停止入馆，16:30清场）；周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "官方微信公众号“青州博物馆”提前3天每日07:00实名分时预约（咨询电话：0536-3266200；部分特展或数智项目另费）",
+        "booking_url": "https://mus.museum.cn/museum/462609b7-90fb-42bc-a954-4962bd926b08"
+      },
+      "intro_short_zh": "中国首批国家一级馆中唯一的县级博物馆，以“青州微笑”龙兴寺彩绘佛教造像与唯一存世",
+      "intro_short_en": "China's only county-level National First-Grade Museum.",
+      "intro_long_zh": "青州博物馆新馆于2023年启用，馆藏珍贵文物6万余件。镇馆三宝举世瞩目：龙兴寺遗址窖藏出土的北魏至北齐贴金彩绘佛教造像（以温润神秘的“青州微笑”名扬国际艺术史）、海内孤本明万历二十六年赵秉忠殿试状元卷，以及东汉“宜子孙”玉璧。",
+      "intro_long_en": "Housed since 2023 in a monumental Han–Tang style new complex, Qingzhou Museum holds over 60,000 artifacts. Its crown jewels are the exquisite painted limestone Buddhist statues from the Longxing Temple hoard (celebrated globally for the serene 'Qingzhou Smile'), the 1598 Zhuangyuan imperial examination paper of Zhao Bingzhong, and the Eastern Han 'Yizisun' jade bi disc.",
+      "visit_minutes": 150,
+      "best_time_zh": "强烈建议提前3天07:00准点在“青州博物馆”公众号约早场，避开周一闭馆及节假日满额。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wf_qingzhoushi_station",
+      "city": "weifang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "青州市站（高铁站）",
+      "name_en": "Qingzhoushi Railway Station",
+      "aliases_zh": [
+        "青州火车站",
+        "青州高铁站"
+      ],
+      "aliases_en": [
+        "Qingzhou Railway Station"
+      ],
+      "address_zh": "山东省潍坊市青州市王母宫镇海岱北路",
+      "address_en": "Haidai North Rd, Wangmugong Town, Qingzhou, Weifang, Shandong",
+      "address_source": null,
+      "district_zh": "青州市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "注意区分位于胶济客专的“青州市站”与济青高铁的“青州市北站”，两者均可直达青州且均有出租车/公交衔接古城。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wf_railway_station",
+      "city": "weifang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "潍坊站",
+      "name_en": "Weifang Railway Station",
+      "aliases_zh": [
+        "潍坊火车站"
+      ],
+      "aliases_en": [
+        "Weifang Train Station"
+      ],
+      "address_zh": "山东省潍坊市潍城区南关街道（分南北广场）",
+      "address_en": "Nanguan Subdistrict (North & South Squares), Weicheng District, Weifang, Shandong",
+      "address_source": null,
+      "district_zh": "潍城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/index/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/index/",
+      "sources": [
+        "https://www.12306.cn/index/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "接送打车请留意南广场与北广场出口位置差异。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wf_world_kite_museum",
+      "city": "weifang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "潍坊世界风筝博物馆",
+      "name_en": "Weifang World Kite Museum",
+      "aliases_zh": [
+        "世界风筝博物馆"
+      ],
+      "aliases_en": [
+        "World Kite Museum"
+      ],
+      "address_zh": "山东省潍坊市奎文区行政街",
+      "address_en": "66 Xingzheng St, Kuiwen District, Weifang, Shandong",
+      "address_source": null,
+      "district_zh": "奎文区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.sdxc.gov.cn/sy/tp/202609/t20260911_18106430.htm",
+      "sources": [
+        "https://www.sdxc.gov.cn/sy/tp/202609/t20260911_18106430.htm",
+        "https://shandong.chinadaily.com.cn/weifang/2025-03/26/c_1080990.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "经核实旧域名已转入交易状态故不收录官网链接，请使用官方公众号或拨打当地便民热线0536-12345核对节假日开放安排。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:00停止入馆）；周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费参观，可现场扫码登记或通过官方微信公众号预约入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "中国首座大型风筝专业博物馆，仿龙头蜈蚣风筝造型",
+      "intro_short_en": "China's first major museum dedicated to kites, shaped like a traditional dragon-head.",
+      "intro_long_zh": "建于1989年的潍坊世界风筝博物馆坐落于市区白浪河畔行政街66号，屋顶采用传统龙头蜈蚣风筝流线造型。馆内分设十余个展厅，系统呈现中国古代墨子鲁班风筝溯源、京津潍南四大风筝流派、历届潍坊国际风筝会珍品以及世界各地特色风筝。",
+      "intro_long_en": "Opened in 1989 in central Weifang, the World Kite Museum showcases over two millennia of Chinese kite history, regional craftsmanship, and international entries from the annual Weifang International Kite Festival inside a building modeled after a dragon-centipede kite.",
+      "visit_minutes": 90,
+      "best_time_zh": "全年适合室内参观（避开周一闭馆）；每年4月国际风筝会期间尤为热闹。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wf_world_kite_park",
+      "city": "weifang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "潍坊世界风筝公园（国际风筝会放飞场）",
+      "name_en": "Weifang World Kite Park (International Kite Festival Ground)",
+      "aliases_zh": [
+        "世界风筝公园",
+        "齐鲁酒地风筝放飞场"
+      ],
+      "aliases_en": [
+        "Weifang International Kite Festival Park"
+      ],
+      "address_zh": "山东省潍坊市安丘市经济开发区新安路与齐鲁酒地大道路口西北角",
+      "address_en": "Northwest corner of Xin'an Rd & Qilu Jiudi Ave, Anqiu Economic Development Zone, Weifang, Shandong",
+      "address_source": null,
+      "district_zh": "安丘市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.sdxc.gov.cn/sy/tp/202609/t20260911_18106430.htm",
+          "https://shandong.chinadaily.com.cn/weifang/2025-03/26/c_1080990.htm"
+        ]
+      },
+      "official_url": "https://www.sdxc.gov.cn/sy/tp/202609/t20260911_18106430.htm",
+      "sources": [
+        "https://www.sdxc.gov.cn/sy/tp/202609/t20260911_18106430.htm",
+        "https://shandong.chinadaily.com.cn/weifang/2025-03/26/c_1080990.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "国际风筝会举办期间安丘及潍坊市区酒店紧张，需提前数周订房并优先搭乘官方风筝会专线接驳巴士前往以避拥堵。",
+      "subcategory": "seasonal",
+      "hours_zh": "日间开放（每年4月国际风筝会期间实行专属活动时段与管制，以官方公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "潍坊国际风筝会万人放飞盛会主场，每年四月世界各地巨型创意风筝遮天蔽日共舞蓝天。",
+      "intro_short_en": "Main outdoor flying ground for the annual Weifang International Kite Festival.",
+      "intro_long_zh": "世界风筝公园位于潍坊南郊安丘齐鲁酒地片区，拥有极为辽阔的草坪放飞场与风筝主题文化设施。每逢4月举办潍坊国际风筝会期间，来自全球各地的风筝代表队将放飞长达百米的巨型软体、传统龙串及天马行空的创意风筝，场面蔚为壮观。",
+      "intro_long_en": "Set on expansive green grounds in Anqiu south of downtown Weifang, World Kite Park hosts the iconic Weifang International Kite Festival each April—where global teams launch giant inflatable, aerodynamic, and hundred-meter dragon kites across open spring skies.",
+      "booking": "recommended",
+      "booking_channel_zh": "世界风筝公园官方微信公众号或大型活动票务平台预约（平日与风筝会期间票价不同）",
+      "duration_minutes": 180,
+      "language_support": null,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wf_zhucheng_dinosaur_museum",
+      "city": "weifang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "诸城恐龙博物馆",
+      "name_en": "Zhucheng Dinosaur Museum",
+      "aliases_zh": [
+        "诸城中国龙城恐龙博物馆",
+        "巨龙馆"
+      ],
+      "aliases_en": [
+        "Zhucheng Dinosaur National Geopark Museum"
+      ],
+      "address_zh": "山东省潍坊市诸城市密州西路(恐龙公园内)",
+      "address_en": "3 West Mizhou Rd (inside Dinosaur Park), Zhucheng, Weifang, Shandong",
+      "address_source": null,
+      "district_zh": "诸城市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://shandong.chinadaily.com.cn/weifang/2025-03/26/c_1080990.htm"
+        ]
+      },
+      "official_url": "https://shandong.chinadaily.com.cn/weifang/2025-03/26/c_1080990.htm",
+      "sources": [
+        "https://shandong.chinadaily.com.cn/weifang/2025-03/26/c_1080990.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "诸城位于潍坊市南端，离潍坊主城区较远，建议自驾或从青岛/日照/潍坊乘城际交通顺访。",
+      "subcategory": "museum",
+      "hours_zh": "约09:00-17:00（以“诸城恐龙之旅”官方公众号实时公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": null,
+        "price_cny": 60,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官方微信公众号“诸城恐龙之旅”、主流平台或现场窗口购票（单馆参考原价约60元，含暴龙馆通票约80-100元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "“中国龙城”白垩纪恐龙化石殿堂，陈列高9.1米",
+      "intro_short_en": "Paleontology landmark in 'China's Dinosaur City' showcasing massive Late Cretaceous.",
+      "intro_long_zh": "诸城因蕴藏世界罕见高密度晚白垩世恐龙化石群而闻名全球。诸城恐龙博物馆是中国首座县级恐龙博物馆，内设鸭嘴龙厅、神妙龙骨厅与恐龙蛋/足迹展厅，镇馆之宝“巨大诸城龙”骨架体格极为震撼，非常适合亲子科普研学。",
+      "intro_long_en": "Built in Zhucheng—home to one of the world's richest Late Cretaceous dinosaur bonebeds—this museum displays towering fossil skeletons, bone walls, eggs, and tracks, headlined by a colossal 9.1 m tall, 16.6 m long giant hadrosaur mount.",
+      "visit_minutes": 120,
+      "best_time_zh": "全年均可参观；若从青岛前往诸城较从潍坊市区更近，规划山东半岛自驾/高铁联游时可合理排线。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

@@ -1,0 +1,967 @@
+{
+  "version": "g2c-places.1",
+  "city": "fuzhou",
+  "places": [
+    {
+      "id": "pl_fz_foc",
+      "city": "fuzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "福州长乐国际机场",
+      "name_en": "Fuzhou Changle International Airport",
+      "aliases_zh": [
+        "长乐机场",
+        "福州机场",
+        "福州长乐机场"
+      ],
+      "aliases_en": [
+        "Changle Airport",
+        "Fuzhou Airport",
+        "FOC Airport"
+      ],
+      "address_zh": "福建省福州市长乐区漳港街道福州长乐国际机场",
+      "address_en": "Zhanggang Subdistrict, Changle District, Fuzhou, Fujian",
+      "address_source": null,
+      "district_zh": "长乐区",
+      "nearest_metro": {
+        "station_zh": "机场站（滨海快线）",
+        "station_en": "Airport Station (Binhai Express)",
+        "line": "滨海快线（F1线）",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.fuzhouairport.com.cn/",
+          "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
+          "https://zx.fuzhou.gov.cn/zz/csfz/tpxw/202412/t20241218_4947681.htm"
+        ]
+      },
+      "official_url": "https://www.fuzhouairport.com.cn/",
+      "sources": [
+        "https://www.fuzhouairport.com.cn/",
+        "https://fzxq.fuzhou.gov.cn/xxgk/xqyw/tpxw/202509/t20250929_5085104.htm",
+        "https://jtyst.fj.gov.cn/zwgk/jtyw/mtsy/202509/t20250930_7017910.htm",
+        "https://zx.fuzhou.gov.cn/zz/csfz/tpxw/202412/t20241218_4947681.htm",
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+        "https://en.nia.gov.cn/n147418/n147463/c183412/content.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "福州新区管委会（2025-09-29）与福建省交通运输厅（2025-09-30）实证滨海快线F1已开通运营、票价17元与快慢车发车规律；NIA 2026-08-20公告核实57国240小时免签。",
+      "hub_type": "airport",
+      "code": "FOC",
+      "terminals": [
+        {
+          "name": "T1航站楼",
+          "note_zh": "主力航站楼，办理国内及国际/港澳台航班值机与240小时过境免签边检手续，衔接滨海快线机场站与空港巴士",
+          "note_en": "Main terminal handling domestic and international/regional flights plus 240h transit immigration, connected to Binhai Express Airport Station and airport buses."
+        }
+      ],
+      "to_city_zh": [
+        "滨海快线（F1线）运营时间06:00-22:30，机场站至福州火车站票价17元：大站快车（07:00-22:00整点）约38分钟，普通列车最小间隔7分30秒。",
+        "可在帝封江站换乘地铁4号线或5号线（通往三坊七巷周边或福州南站），或在三叉街/福州火车站换乘地铁1号线。",
+        "22:30轨交收班后可乘空港快线巴士或打车/网约车进城（至鼓楼核心约50-65分钟，视路况）。"
+      ],
+      "to_city_en": [
+        "Ride Binhai Express (F1, 06:00–22:30) from Airport Station to Fuzhou Railway Station for 17 CNY (~38 min on hourly limited-stop express; local trains every 7.5+ min).",
+        "Transfer at Difengjiang for Metro Lines 4/5 or at Sanchajie/Fuzhou Railway Station for Metro Line 1 into central Gulou and Taijiang.",
+        "After 22:30, take official airport shuttle buses or a taxi/DiDi (~50–65 min to downtown depending on traffic)."
+      ],
+      "foreigner_tips_zh": [
+        "符合57国条件的旅客持240小时内联程机票可在边检口岸申请240小时过境免签，并可按NIA规定跨省域停留。",
+        "滨海快线设有大件行李存放区与充电口，福州火车站发往机场的06:00与06:15直达快车仅需约30分钟，赶早班机极高效。"
+      ],
+      "foreigner_tips_en": [
+        "Eligible nationals from 57 countries with confirmed onward tickets within 240 hours may apply for 10-day visa-free transit upon arrival at FOC immigration.",
+        "Binhai Express trains feature large luggage racks and charging ports; early 06:00 and 06:15 direct trains from Fuzhou Station reach FOC in ~30 minutes."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fz_fudao_forest_walkway",
+      "city": "fuzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "福道·金牛山城市森林步道",
+      "name_en": "Fudao (Fu Forest Skywalk)",
+      "aliases_zh": [
+        "福道",
+        "金牛山福道",
+        "左海—金牛山城市森林步道"
+      ],
+      "aliases_en": [
+        "Fu Forest Trail",
+        "Fuzhou Urban Forest Walkway"
+      ],
+      "address_zh": "福建省福州市鼓楼区梅峰路至金牛山片区（全线串联左海公园与金牛山）",
+      "address_en": "Meifeng Road to Jinniushan (linking Zuohai Park and Jinniu Mountain), Gulou District, Fuzhou",
+      "address_source": null,
+      "district_zh": "鼓楼区",
+      "nearest_metro": {
+        "station_zh": "洪山桥站 / 梁厝周边需转接驳",
+        "station_en": "Hongshanqiao Station (transfer by bus/taxi to Gate 3)",
+        "line": "5号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.fuzhou.gov.cn/zwgk/zdlyxxgk/chxjs/cxjsdt/202305/t20230516_4604191.htm",
+      "sources": [
+        "https://www.fuzhou.gov.cn/zwgk/zdlyxxgk/chxjs/cxjsdt/202305/t20230516_4604191.htm",
+        "https://zx.fuzhou.gov.cn/zz/qhzt/zxdssjfzswyhdechy/mtbd/202301/t20230113_4521635.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "全线设有多个出入口，距地铁站均有一定距离，建议直接打车/网约车定位“福道3号口（梅峰山地公园）”或“福道5号口”最省脚力；遇台风或强雷雨天气可能临时闭园。",
+      "subcategory": "park",
+      "hours_zh": "参考约06:00-22:00（傍晚亮灯，具体入园与亮灯时段以园区现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费开放，无需购票或预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "盘旋山林之上的架空镂空钢结构城市森林步道，俯瞰榕城山水全景。",
+      "intro_short_en": "Elevated hollow-steel skywalk weaving through treetops with sweeping Fuzhou views.",
+      "intro_long_zh": "“福道”是福州最具辨识度的现代生态地标，其代表段金牛山城市森林步道采用全钢镂空网格桥面架设于树冠之上，既让阳光雨水直达林下植被，又让行人在市区轻松漫步“云端山林”。全程免费无障碍缓坡设计，3号入口梅峰山地公园段视角极佳，晴朗傍晚可同时俯瞰闽江落日与城区华灯初上。",
+      "intro_long_en": "Fuzhou's signature modern greenway, the Jinniushan section of Fudao suspends a gentle, wheelchair-accessible steel-grate skywalk directly through the forest canopy so flora beneath still receives sun and rain. Completely free with no booking needed; enter around Gate 3 (Meifeng Mountain Park) for the most scenic panoramic views over the Min River—wear flat shoes as heels catch in the grates.",
+      "visit_minutes": 120,
+      "best_time_zh": "春秋晴朗午后16:00-19:00从3号口进入，一次收齐树冠绿意、落日与夜景亮灯",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fz_fujian_museum",
+      "city": "fuzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "福建博物院",
+      "name_en": "Fujian Museum",
+      "aliases_zh": [
+        "福建省博物馆",
+        "闽博"
+      ],
+      "aliases_en": [
+        "Fujian Provincial Museum"
+      ],
+      "address_zh": "福建省福州市鼓楼区湖头街96号",
+      "address_en": "No. 96 Hutou Street, Gulou District, Fuzhou, Fujian",
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": {
+        "station_zh": "西门站 / 屏山站",
+        "station_en": "Ximen / Pingshan Station",
+        "line": "4号线 / 1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://museum.fjsen.com/",
+      "sources": [
+        "https://wlt.fujian.gov.cn/hdjl/wdxd/202502/t20250221_6766731.htm",
+        "https://wlt.fujian.gov.cn/jggk/zsdw/201911/t20191112_5090085.htm",
+        "https://museum.fjsen.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守 ADR-0018 官方独家场馆规范（partner_links: false, official_only: true）；外籍旅客请携带护照原件，如遇特展收费或高峰限流以“福建博物院”官方公众号公告为准。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周五09:00-18:00（17:30停止入场）；周末及法定节假日09:00-20:00（19:30停止入场）；周一闭馆（法定节假日除外）",
+      "hours_source": "https://wlt.fujian.gov.cn/hdjl/wdxd/202502/t20250221_6766731.htm",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "微信“福建博物院”官方公众号预约或凭护照等有效证件核验免费入馆",
+        "booking_url": "https://museum.fjsen.com/"
+      },
+      "intro_short_zh": "西湖畔国家一级免费省博，看福建海丝外销瓷、漆艺与闽越文明。",
+      "intro_short_en": "Free provincial museum by West Lake showcasing Fujian ceramics, lacquer & maritime trade.",
+      "intro_long_zh": "坐落于福州西湖公园湖畔的福建博物院是了解八闽文明与海上丝绸之路的核心窗口，常设《福建古代文明之光》、德化白瓷与外销瓷、寿山石雕、脱胎漆器及独立自然馆（恐龙与动植物标本）。基本陈列免费开放，且周末及节假日贴心延时至20:00闭馆，游览后可顺步漫游西湖公园或前往福道。",
+      "intro_long_en": "Set on a peninsula beside Fuzhou's West Lake Park, this Grade-1 national museum traces ancient Minyue civilization, Maritime Silk Road export porcelain, Dehua blanc-de-Chine, bodiless lacquerware, and Shoushan stone carvings, alongside a natural history wing. Permanent galleries are strictly free via official channels (closed Mondays; extended to 20:00 on weekends and holidays).",
+      "visit_minutes": 150,
+      "best_time_zh": "周二至周五上午或周末傍晚延时场入馆人少清净，可顺游西湖公园",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_south_station",
+      "city": "fuzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "福州南站",
+      "name_en": "Fuzhou South Railway Station",
+      "aliases_zh": [
+        "福州火车南站",
+        "高铁福州南站"
+      ],
+      "aliases_en": [
+        "Fuzhou South HSR Station",
+        "Fuzhounan Railway Station"
+      ],
+      "address_zh": "福建省福州市仓山区城门镇永南路福州南站",
+      "address_en": "Yongnan Road, Chengmen Town, Cangshan District, Fuzhou, Fujian",
+      "address_source": null,
+      "district_zh": "仓山区",
+      "nearest_metro": {
+        "station_zh": "福州火车南站",
+        "station_en": "Fuzhou South Railway Station",
+        "line": "1号线 / 5号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.12306.cn/en/faq.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.12306.cn/en/faq.html",
+        "https://zx.fuzhou.gov.cn/zz/csfz/fzdt/202601/t20260129_5278311.htm",
+        "https://fzxq.fuzhou.gov.cn/xxgk/xqyw/tpxw/202509/t20250929_5085104.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "福州市政务动态（2026-01-29）核实福州南站纳入铁路“轻装行”试点；滨海快线F1主线不直停福州南站，须经地铁5号线于帝封江站换乘。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地下直接乘地铁1号线直达上藤（烟台山）、达道（上下杭）、南门兜及东街口（三坊七巷），至鼓楼市中心约35-45分钟。",
+        "前往长乐国际机场：乘地铁5号线至帝封江站站内换乘滨海快线（F1线）直达机场站。"
+      ],
+      "to_city_en": [
+        "Take Metro Line 1 directly underground to Shangteng (Yantai Mountain), Dadao (Shangxiahang), Nanmendou, and Dongjiekou (Sanfang Qixiang, ~35–45 min).",
+        "To reach Changle Airport (FOC): take Metro Line 5 to Difengjiang Station and transfer to Binhai Express (Line F1)."
+      ],
+      "foreigner_tips_zh": [
+        "订票前务必区分「福州站」（北站/近市区与滨海快线始发）与「福州南站」（南侧沿海高铁大站），两站乘地铁1号线相距约45-50分钟。",
+        "持12306购票护照原件刷证或走人工验证通道进站，站房面积大建议至少提前40分钟抵站候车。"
+      ],
+      "foreigner_tips_en": [
+        "Double-check whether your ticket says Fuzhou (downtown) or Fuzhou South (~45–50 min apart on Metro Line 1).",
+        "Bring your physical passport for 12306 gate verification (use staffed lanes if needed) and arrive 40+ min early."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fz_fuzhou_station",
+      "city": "fuzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "福州站",
+      "name_en": "Fuzhou Railway Station",
+      "aliases_zh": [
+        "福州火车站",
+        "福州北站"
+      ],
+      "aliases_en": [
+        "Fuzhou Train Station",
+        "Fuzhou North Station"
+      ],
+      "address_zh": "福建省福州市晋安区华林路福州站",
+      "address_en": "Hualin Road, Jin'an District, Fuzhou, Fujian",
+      "address_source": null,
+      "district_zh": "晋安区",
+      "nearest_metro": {
+        "station_zh": "福州火车站",
+        "station_en": "Fuzhou Railway Station",
+        "line": "1号线 / 滨海快线（F1线）",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://fzxq.fuzhou.gov.cn/xxgk/xqyw/tpxw/202509/t20250929_5085104.htm"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.12306.cn/en/faq.html",
+        "https://fzxq.fuzhou.gov.cn/xxgk/xqyw/tpxw/202509/t20250929_5085104.htm",
+        "https://jtyst.fj.gov.cn/zwgk/jtyw/mtsy/202509/t20250930_7017910.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "福州新区管委会与福建省交运厅官网实证滨海快线F1从本站始发及快慢车耗时与票价。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "站内乘地铁1号线约15分钟直达东街口（三坊七巷）与南门兜，或继续南行至达道（上下杭）与上藤（烟台山）。",
+        "站内换乘滨海快线（F1线）直达长乐国际机场（票价17元，06:00/06:15直达快车30分钟、07:00-22:00整点大站快车38分钟）。"
+      ],
+      "to_city_en": [
+        "Board Metro Line 1 directly inside the complex to reach Dongjiekou (Sanfang Qixiang) and Nanmendou in ~15 minutes.",
+        "Transfer inside the station to Binhai Express (Line F1) for Changle Airport (17 CNY; 30-min direct at 06:00/06:15, 38-min hourly express 07:00–22:00)."
+      ],
+      "foreigner_tips_zh": [
+        "福州本地人常俗称本站为“火车北站”，但12306官方站名统一为“福州（Fuzhou）”，切勿与“福州南（Fuzhounan）”混淆。",
+        "赶乘滨海快线赴机场时请注意站台导向屏区分“直达快车/大站快车/普通列车”，车厢内配大件行李架与充电设施。"
+      ],
+      "foreigner_tips_en": [
+        "Locals informally call this 'North Station', but 12306 tickets simply list it as 'Fuzhou' (distinct from 'Fuzhounan').",
+        "Check platform screens when boarding Binhai Express F1 to distinguish direct, limited-stop, and local trains to the airport."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fz_gushan_yongquan",
+      "city": "fuzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "鼓山风景名胜区与涌泉寺",
+      "name_en": "Gushan Scenic Area & Yongquan Temple",
+      "aliases_zh": [
+        "福州鼓山",
+        "鼓山涌泉寺",
+        "鼓山旅游景区"
+      ],
+      "aliases_en": [
+        "Drum Mountain",
+        "Mount Gu",
+        "Yongquan Monastery"
+      ],
+      "address_zh": "福建省福州市晋安区鼓山镇鼓山路",
+      "address_en": "Gushan Road, Gushan Town, Jin'an District, Fuzhou, Fujian",
+      "address_source": null,
+      "district_zh": "晋安区",
+      "nearest_metro": {
+        "station_zh": "鼓山站",
+        "station_en": "Gushan Station",
+        "line": "2号线",
+        "exit": "B口"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.fuzhou.gov.cn/zgfzhd/znhd/fzsgllydjqglwyh/kpzs/202312/t20231206_4731660.htm",
+      "sources": [
+        "https://wlj.fuzhou.gov.cn/zwgk/ztzl/fzlyzn/wlml/202111/t20211103_4228716.htm",
+        "https://www.fuzhou.gov.cn/zgfzhd/znhd/fzsgllydjqglwyh/kpzs/202312/t20231206_4731660.htm",
+        "https://www.fuzhou.gov.cn/zgfzhd/znhd/fzsgllydjqglwyh/jqzx/202407/t20240710_4857382.htm",
+        "https://www.fuzhou.gov.cn/zgfzhd/znhd/fzsgllydjqglwyh/rwls/202404/t20240425_4814367.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "福州市鼓岭旅游度假区管委会官网确认鼓山缆车成人往返70元、单程50元（1.25-1.4米儿童半价，1.25米以下免费）；涌泉寺门票40元另行在寺门购票，入寺请保持肃静。",
+      "subcategory": "park",
+      "hours_zh": "鼓山登山步道全天免费开放；涌泉寺与鼓山缆车常规约06:30/08:00-17:30（以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "鼓山登山免费；涌泉寺现场购票参考40元，缆车单程50元/往返70元",
+        "booking_url": null
+      },
+      "intro_short_zh": "榕城东郊千年名山与“闽刹之冠”涌泉寺，可徒步或乘索道登高。",
+      "intro_short_en": "Historic Drum Mountain with free trails, scenic cableway, and 8th-century Yongquan Temple.",
+      "intro_long_zh": "矗立于福州东郊的鼓山既是本地人最爱的免费登高胜地，也藏有始建于唐代、素称“闽刹之冠”的涌泉寺与历代名家摩崖石刻。寺内珍藏北宋元丰年间千佛陶塔、血经、雕版“三宝”及铁锅、铁树、铁梨木供桌“三铁”。乘地铁2号线至鼓山站后，既可沿两千余级松荫古道拾级而上，也可乘缆车（单程50元/往返70元）俯瞰福州城与闽江。",
+      "intro_long_en": "Rising east of downtown near Metro Line 2's Gushan Station, Drum Mountain pairs free pine-shaded stone hiking trails and historic cliff carvings with Yongquan Temple, founded in 783 CE and famed for its Northern Song Thousand-Buddha ceramic pagodas and ancient printing blocks. Ride the official cableway (50 CNY one-way, 70 CNY round-trip) or hike up for panoramic views over Fuzhou and the Min River.",
+      "visit_minutes": 210,
+      "best_time_zh": "晴朗上午08:00-11:30登山或乘缆车俯瞰城市全景，避开夏季午间酷暑",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fz_intercontinental",
+      "city": "fuzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "福州世茂洲际酒店",
+      "name_en": "InterContinental Fuzhou",
+      "aliases_zh": [
+        "福州洲际酒店"
+      ],
+      "aliases_en": [
+        "InterContinental Fuzhou Hotel"
+      ],
+      "address_zh": "福建省福州市台江区广达路108号",
+      "address_en": "No. 108 Guangda Road, Taijiang District, Fuzhou, Fujian",
+      "address_source": "official",
+      "district_zh": "台江区",
+      "nearest_metro": {
+        "station_zh": "茶亭站",
+        "station_en": "Chating Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/fuzhou/focha/hoteldetail/amenities"
+        ]
+      },
+      "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/fuzhou/focha/hoteldetail/amenities",
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/us/en/fuzhou/focha/hoteldetail/amenities"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采用第三方实时房价，price_band 留 null；亦可选同属国际集团的福州泰禾凯宾斯基酒店（晋安区横屿路1号）作为东二环备选。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "台江核心地标高楼洲际奢华酒店，近地铁1号线茶亭站。",
+      "intro_short_en": "Landmark IHG luxury tower in central Taijiang near Metro Line 1 Chating Station.",
+      "intro_long_zh": "坐落于台江区广达路108号世茂国际中心高层，毗邻茶亭公园与地铁1号线茶亭站，北上两站可达三坊七巷、南下一站即抵上下杭，区位极均衡。酒店配备高空城市景观客房、室内恒温泳池与多间中西餐厅，支持IHG全球英文官网直订、国际信用卡与外宾护照入住。",
+      "intro_long_en": "Occupying a central high-rise at 108 Guangda Road next to Metro Line 1's Chating Station, InterContinental Fuzhou sits conveniently midway between Sanfang Qixiang to the north and Shangxiahang/Yantai Mountain to the south. Offers panoramic skyline rooms, indoor pool, multiple dining venues, and full IHG English-speaking concierge and foreign-card support.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "IHG洲际国际奢华品牌标准，英语前台、多语种礼宾与国际信用卡结算成熟",
+        "international_brand": "IHG Hotels & Resorts (InterContinental)",
+        "evidence_zh": "IHG全球英文官网物业页（物业码 focha）确认广达路108号地址及外宾直订接待",
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/fuzhou/focha/hoteldetail/amenities"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fz_lin_zexu_memorial",
+      "city": "fuzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "福州市林则徐纪念馆",
+      "name_en": "Lin Zexu Memorial Museum",
+      "aliases_zh": [
+        "林则徐纪念馆",
+        "林文忠公祠"
+      ],
+      "aliases_en": [
+        "Lin Zexu Memorial Hall",
+        "Lin Wenzhong Ancestral Hall"
+      ],
+      "address_zh": "福建省福州市鼓楼区澳门路16号",
+      "address_en": "No. 16 Aomen Road, Gulou District, Fuzhou, Fujian",
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": {
+        "station_zh": "南门兜站",
+        "station_en": "Nanmendou Station",
+        "line": "1号线 / 2号线",
+        "exit": "A1口"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gl.gov.cn/xjwz/rw/mdgl/gjms/202309/t20230924_4684368.htm",
+      "sources": [
+        "https://www.gl.gov.cn/xjwz/rw/mdgl/gjms/202309/t20230924_4684368.htm",
+        "http://www.linzexu.cn/cms/html/lzxjng/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方站点 linzexu.cn 仅支持 HTTP 协议，故 official_url 引用鼓楼区政府 HTTPS 专页并将 linzexu.cn 保留于 sources；严守 ADR-0018 标记 partner_links: false, official_only: true。",
+      "subcategory": "museum",
+      "hours_zh": "周一工作日08:30-17:00（16:30停入）；周二至周五08:30-18:00（17:30停入）；周末及节假日08:30-17:30全区开放，17:30-20:00延时开放林文忠公祠（19:30停入）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费对外开放，无需预约，有序入馆参观",
+        "booking_url": null
+      },
+      "intro_short_zh": "三坊七巷南口清代红墙园林祠堂，免费免预约且周一照常开放。",
+      "intro_short_en": "Free red-walled Qing ancestral hall beside Sanfang Qixiang; no booking, open Mondays.",
+      "intro_long_zh": "毗邻三坊七巷南口与南门兜地铁站，由清光绪三十一年（1905年）兴建的林文忠公祠与林则徐史绩展组成，是全国规模最大的林则徐专题纪念馆。红墙灰瓦、曲水回廊与御碑亭极具闽派园林雅韵，系统呈现虎门销烟与近代“开眼看世界”史料。全程免费免预约，且周一照常开放，是周一博物馆闭馆日的绝佳备选。",
+      "intro_long_en": "Steps south of Sanfang Qixiang near Nanmendou Metro, this tranquil red-walled complex pairs the 1905 Lin Wenzhong Ancestral Hall gardens with galleries chronicling Lin Zexu, the Fuzhou-born Qing statesman behind the 1839 Humen opium destruction. Completely free with no reservation required—and unusually open on Mondays (until 17:00), making it an ideal Monday cultural stop.",
+      "visit_minutes": 60,
+      "best_time_zh": "与三坊七巷同日串联游览，或安排在多数博物馆闭馆的周一前往",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fz_sanfang_qixiang",
+      "city": "fuzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "三坊七巷历史文化街区",
+      "name_en": "Three Lanes and Seven Alleys (Sanfang Qixiang)",
+      "aliases_zh": [
+        "三坊七巷",
+        "南后街"
+      ],
+      "aliases_en": [
+        "Sanfang Qixiang",
+        "Nanhou Street"
+      ],
+      "address_zh": "福建省福州市鼓楼区南后街及三坊七巷历史文化街区（营房里10号景区管理处片区）",
+      "address_en": "Nanhou Street & Sanfang Qixiang Historic Quarter (No. 10 Yingfangli area), Gulou District, Fuzhou",
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": {
+        "station_zh": "东街口站 / 南门兜站",
+        "station_en": "Dongjiekou / Nanmendou Station",
+        "line": "1号线 / 2号线 / 4号线",
+        "exit": "东街口C口"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.fzsfqx.com.cn/overseas/1004/",
+          "https://www.fzsfqx.com.cn/"
+        ]
+      },
+      "official_url": "https://www.fzsfqx.com.cn/",
+      "sources": [
+        "https://www.fzsfqx.com.cn/",
+        "https://www.fzsfqx.com.cn/overseas/1004/",
+        "https://zx.fuzhou.gov.cn/zz/csfz/fzdt/202505/t20250520_5021501.htm",
+        "https://wlj.fuzhou.gov.cn/zwgk/ztzl/fzlyzn/wlml/202111/t20211103_4228716.htm",
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/fj/202308/t20230808_946521.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方2025-05-20公告确认收费联票已降为70元（小黄楼/水榭戏台20元、严复故居/刘家大院15元、郭柏荫故居10元），主干道南后街商业较浓，务必拐进衣锦坊、文儒坊、郎官巷、塔巷等支巷感受静谧古韵。",
+      "subcategory": "street",
+      "hours_zh": "公共街区全天免费开放；内部古厝展馆常规约08:30-17:00/21:00（以各院落现场公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "街区及部分故居免费；收费院落现场或官方渠道单购10-20元或买70元联票",
+        "booking_url": "https://www.fzsfqx.com.cn/"
+      },
+      "intro_short_zh": "国家5A唐宋里坊格局活化石，白墙马鞍墙古厝云集，街区免费开放。",
+      "intro_short_en": "5A Tang-layout heritage quarter of whitewashed saddle-gabled courtyards; free lanes.",
+      "intro_long_zh": "发轫于晋、成型于唐宋的“西三坊、东七巷”城市里坊格局至今保存完整，拥有林觉民·冰心故居、严复故居、小黄楼、水榭戏台等数百座明清古厝与标志性马鞍墙，是福州头号必访地标。公共街巷全天免费，2025年5月起又新增3处免费故居，收费景点联票由90元下调为70元（单点10-20元，自愿选购）。",
+      "intro_long_en": "Fuzhou's signature 5A landmark preserves a Tang-and-Song urban grid of three western lanes and seven eastern alleys lined with whitewashed Ming-Qing courtyards and curved saddle-shaped firewalls once home to Lin Zexu, Yan Fu, and Bing Xin. Public lanes and several key residences are free to explore; optional paid courtyards cost 10–20 CNY each or 70 CNY via the reduced combined pass (updated May 2025).",
+      "visit_minutes": 180,
+      "best_time_zh": "上午08:30-10:30逛清净深巷拍马鞍墙，傍晚亮灯逛南后街并衔接达明美食街",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fz_shangri_la",
+      "city": "fuzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "福州香格里拉",
+      "name_en": "Shangri-La Fuzhou",
+      "aliases_zh": [
+        "福州香格里拉大酒店"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Fuzhou"
+      ],
+      "address_zh": "福建省福州市鼓楼区新权南路9号",
+      "address_en": "No. 9 Xin Quan Nan Road, Gulou District, Fuzhou, Fujian",
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": {
+        "station_zh": "南门兜站",
+        "station_en": "Nanmendou Station",
+        "line": "1号线 / 2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/fuzhou/shangrila/",
+          "https://wlj.fuzhou.gov.cn/zwgk/ztzl/fzlyzn/wlml/202203/t20220330_4335239.htm"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/fuzhou/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/fuzhou/shangrila/",
+        "https://www.shangri-la.com/cn/fuzhou/shangrila/about/",
+        "https://wlj.fuzhou.gov.cn/zwgk/ztzl/fzlyzn/wlml/202203/t20220330_4335239.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采用第三方实时房价，price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "鼓楼五一广场旁老牌奢华旗舰，步行可达三坊七巷与南门兜地铁。",
+      "intro_short_en": "Flagship luxury hotel by Wuyi Square, walkable to Sanfang Qixiang and Nanmendou Metro.",
+      "intro_long_zh": "坐落于鼓楼区新权南路9号五一广场旁，与商业综合体无缝相连，步行数分钟即抵地铁1/2号线换乘站南门兜、林则徐纪念馆及三坊七巷。作为福州长期领衔的国际奢华酒店，具备成熟的英语礼宾、豪华阁礼遇、高端闽粤餐饮与国际信用卡结算支持。",
+      "intro_long_en": "Positioned at 9 Xin Quan Nan Road overlooking Wuyi Square and Wushan Hill, Shangri-La Fuzhou is a short stroll from Nanmendou Metro Interchange (Lines 1 & 2), Lin Zexu Memorial, and Sanfang Qixiang. Delivers Fuzhou's benchmark international hospitality with fluent English front-desk staff, Horizon Club facilities, and full foreign-card acceptance.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "香格里拉旗舰级国际接待标准，地段核心且外宾登记与英语礼宾体验稳定",
+        "international_brand": "Shangri-La Group",
+        "evidence_zh": "香格里拉全球中英文官网与福州市文旅局星级饭店名录（HTTP 200）核实新权南路9号地址与五星外宾接待",
+        "evidence": [
+          "https://www.shangri-la.com/fuzhou/shangrila/",
+          "https://wlj.fuzhou.gov.cn/zwgk/ztzl/fzlyzn/wlml/202203/t20220330_4335239.htm"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fz_shangxiahang",
+      "city": "fuzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上下杭历史文化街区",
+      "name_en": "Shangxiahang Historic Cultural District",
+      "aliases_zh": [
+        "福州上下杭",
+        "上下杭",
+        "双杭历史文化街区"
+      ],
+      "aliases_en": [
+        "Shangxiahang",
+        "Upper and Lower Hang"
+      ],
+      "address_zh": "福建省福州市台江区上杭路108号（上下杭历史文化街区）",
+      "address_en": "No. 108 Shanghang Road (Shangxiahang Historic District), Taijiang District, Fuzhou",
+      "address_source": "official",
+      "district_zh": "台江区",
+      "nearest_metro": {
+        "station_zh": "达道站",
+        "station_en": "Dadao Station",
+        "line": "1号线",
+        "exit": "A口"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wlj.fuzhou.gov.cn/zwgk/lyzx/202510/t20251020_5219719.htm",
+      "sources": [
+        "https://wlj.fuzhou.gov.cn/zwgk/lyzx/202510/t20251020_5219719.htm",
+        "https://www.fuzhou.gov.cn/zgfzzt/lswhmcgwh/zwgk/ztzl/bhqy/202310/t20231017_4699430.htm",
+        "https://wlj.fuzhou.gov.cn/zwgk/ztzl/fzlyzn/wlml/202111/t20211103_4228716.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "福州市文旅局A级景区名录核实上杭路108号与4A等级，2025-10官方通报入选全国旅游促进非遗传承发展典型案例。",
+      "subcategory": "street",
+      "hours_zh": "公共街区全天免费开放；内部非遗展示馆与古厝商铺常规约09:00-22:00（以各馆公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "街区免费开放无需预约；部分专题小展馆按现场指引进入",
+        "booking_url": null
+      },
+      "intro_short_zh": "“福州传统商业博物馆”，三捷河石桥古榕与百年闽商会馆交错。",
+      "intro_short_en": "Historic Ming-Qing merchant canal quarter with guild halls, banyans & ICH workshops.",
+      "intro_long_zh": "旧时闽商百货集散与海上丝绸之路码头重地，素有“福州传统商业博物馆”美誉。三捷河穿流街区，两岸保存永德会馆、采峰别墅等明清古建、石桥与老榕树，并布局二十余处茉莉花茶、福州漆艺、寿山石雕等非遗体验馆与“杭肆”文创市集。比三坊七巷更具江南水乡灵气，傍晚灯影倒映河面格外迷人。",
+      "intro_long_en": "Once Fuzhou's booming Ming-Qing river-trade hub, Shangxiahang charms with stone footbridges over the Sanjie Canal, century-old banyans, historic merchant guild halls, and over 20 intangible-heritage spaces showcasing jasmine tea, Fuzhou lacquerware, and Shoushan stone carving. Quieter and more waterside than Sanfang Qixiang, and easily paired across Jiefang Bridge with Yantai Mountain.",
+      "visit_minutes": 120,
+      "best_time_zh": "下午16:00入街漫步至19:30看三捷河夜景倒影，随后步行过解放大桥赴烟台山",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fz_westin",
+      "city": "fuzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "福州威斯汀酒店",
+      "name_en": "The Westin Fuzhou Minjiang",
+      "aliases_zh": [
+        "福州富力威斯汀酒店",
+        "福州天元国际威斯汀酒店",
+        "福州万达威斯汀酒店"
+      ],
+      "aliases_en": [
+        "Westin Fuzhou Minjiang",
+        "Westin Fuzhou"
+      ],
+      "address_zh": "福建省福州市台江区江滨中大道366号",
+      "address_en": "No. 366 Jiangbin Zhong Avenue, Taijiang District, Fuzhou, Fujian",
+      "address_source": "official",
+      "district_zh": "台江区",
+      "nearest_metro": {
+        "station_zh": "鳌峰洲站",
+        "station_en": "Aofengzhou Station",
+        "line": "4号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/focfi-the-westin-fuzhou-minjiang/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/focfi-the-westin-fuzhou-minjiang/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/focfi-the-westin-fuzhou-minjiang/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "不同业主时期中文别称曾含“万达/富力/天元国际威斯汀”，英文官网名称统一为 The Westin Fuzhou Minjiang（物业码 focfi）；按规范 price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "闽江北岸万豪系威斯汀江景五星酒店，俯瞰璀璨闽江两岸夜景。",
+      "intro_short_en": "Riverfront Marriott Bonvoy Westin overlooking the Min River in Taijiang.",
+      "intro_long_zh": "雄踞台江区江滨中大道366号一线闽江之畔，高楼层江景房可尽览闽江大桥与海峡金融商务区灯光夜景，前往上下杭、烟台山及鼓山风景区均很顺路。隶属万豪国际集团，配备威斯汀天梦之床、健身泳池与标准化英语前台服务，支持万豪官网英文直订与国际信用卡结算。",
+      "intro_long_en": "Rising along the northern bank of the Min River at 366 Jiangbin Zhong Avenue, The Westin Fuzhou Minjiang offers expansive river-view rooms, Heavenly Beds, an indoor pool, and convenient access to Shangxiahang, Yantai Mountain, and Gushan. Operated under Marriott Bonvoy with English-speaking front desk and global card acceptance.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "万豪国际威斯汀品牌标准，外宾护照办理与英语沟通成熟顺畅",
+        "international_brand": "Marriott Bonvoy (Westin)",
+        "evidence_zh": "Marriott全球英文官网物业页（物业码 focfi）确认江滨中大道366号地址与外宾直订支持",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/focfi-the-westin-fuzhou-minjiang/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fz_yantai_mountain",
+      "city": "fuzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "烟台山历史风貌区",
+      "name_en": "Yantai Mountain Historic District",
+      "aliases_zh": [
+        "福州烟台山",
+        "仓山烟台山",
+        "烟台山商业漫步街区"
+      ],
+      "aliases_en": [
+        "Yantaishan",
+        "Yantai Hill Fuzhou"
+      ],
+      "address_zh": "福建省福州市仓山区梅坞路14号（烟台山历史风貌区）",
+      "address_en": "No. 14 Meiwu Road (Yantai Mountain Historic District), Cangshan District, Fuzhou",
+      "address_source": "official",
+      "district_zh": "仓山区",
+      "nearest_metro": {
+        "station_zh": "上藤站",
+        "station_en": "Shangteng Station",
+        "line": "1号线",
+        "exit": "B口"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wlj.fuzhou.gov.cn/zwgk/lyzx/202401/t20240125_4767157.htm",
+      "sources": [
+        "https://wlj.fuzhou.gov.cn/zwgk/lyzx/202401/t20240125_4767157.htm",
+        "https://www.fuzhou.gov.cn/zwgk/gzdt/rcyw/202610/t20261008_5378705.htm",
+        "https://wlj.fuzhou.gov.cn/zwgk/ztzl/fzlyzn/wlml/202111/t20211103_4228716.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "福州市文旅局官方A级景区名录核实梅坞路14号与3A等级，2024年获评第三批国家级夜间文化和旅游消费集聚区；街区与对岸上下杭隔解放大桥相望，非常适合串联半日游。",
+      "subcategory": "street",
+      "hours_zh": "风貌区街巷全天免费开放；沿街文创商铺、咖啡馆与餐饮常规约10:00-22:00（部分延时至深夜）",
+      "hours_source": "https://wlj.fuzhou.gov.cn/zwgk/lyzx/202401/t20240125_4767157.htm",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "街区免费开放无需购票；个别特展或艺术空间现场另计",
+        "booking_url": null
+      },
+      "intro_short_zh": "“万国建筑博物馆”山地文艺街区，百余处近代领事馆洋房与夜景咖啡聚落。",
+      "intro_short_en": "Hillside heritage quarter of 19th-century consulates, churches, indie cafés & river views.",
+      "intro_long_zh": "扼守闽江南岸仓前山，近代曾汇集17国领事馆与33家洋行，现存191处中西合璧老建筑（含石厝教堂、乐群楼、美领事馆旧址等），素有“万国建筑博物馆”之誉。经系统活化后汇集逾200家精品咖啡馆、买手店、艺廊与露台餐厅，获评国家级夜间文旅消费集聚区，是福州最具摩登松弛感的Citywalk与夜游地标。",
+      "intro_long_en": "Overlooking the Min River from Cangshan, Yantai Mountain once hosted 17 foreign consulates and 33 Western trading houses, leaving behind 191 historic brick villas, churches (such as St. John's Stone Church), and leafy hillside lanes. Revitalized into a national night-culture district packed with indie cafés, galleries, and rooftop dining, it is Fuzhou's most atmospheric walkable neighborhood.",
+      "visit_minutes": 150,
+      "best_time_zh": "晴朗午后15:30从上藤站步入拍老洋房光影，留至傍晚看闽江日落与街区夜色",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fz_yuanmai_hot_spring",
+      "city": "fuzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "福州源脉温泉园（城市温泉体验）",
+      "name_en": "Yuanmai Hot Spring Park (Fuzhou Urban Hot Spring Experience)",
+      "aliases_zh": [
+        "源脉温泉园",
+        "福州源脉温泉"
+      ],
+      "aliases_en": [
+        "Yuanmai Hot Spring",
+        "Fuzhou Hot Spring Experience"
+      ],
+      "address_zh": "福建省福州市鼓楼区福飞路龙腰146号",
+      "address_en": "No. 146 Longyao, Fufei Road, Gulou District, Fuzhou, Fujian",
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gl.gov.cn/xjwz/rw/zzgl/202112/t20211220_4273362.htm",
+      "sources": [
+        "https://wlj.fuzhou.gov.cn/zwgk/ztzl/fzlyzn/wlml/202111/t20211103_4228716.htm",
+        "https://www.gl.gov.cn/xjwz/rw/zzgl/202112/t20211220_4273362.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "福州市文旅局A级景区名录核实鼓楼区福飞路龙腰146号与咨询电话0591-88280309；门票随淡旺季、平日周末及套票差异较大，故 price_cny 留 null；高血压或饮酒后不宜泡高温池。",
+      "subcategory": "seasonal",
+      "hours_zh": "通常日间至晚间营业（季节与平日/周末时段可能微调，入园前请核对园区当日公告或致电0591-88280309）",
+      "hours_source": null,
+      "intro_short_zh": "鼓楼市区内即可体验的3A园林天然温泉，感受“温泉之都”慢生活。",
+      "intro_short_en": "Downtown garden hot-spring sanctuary showcasing Fuzhou's 1,700-year thermal heritage.",
+      "intro_long_zh": "福州坐拥逾1700年温泉开发史，享有“中国温泉之都”美誉。位于鼓楼区福飞路龙腰146号的源脉温泉园是市区内罕见的国家3A级园林式天然温泉，引自深井优质地热矿泉，融合闽式古建庭院、露天药浴花瓣池、水疗池与私密汤屋。对行程紧凑的旅客而言，不必远赴郊县就能在城中卸下一天暴走疲惫。",
+      "intro_long_en": "Known as China's 'City of Hot Springs' with over 1,700 years of geothermal history, Fuzhou lets visitors soak right inside the urban core. Set in a 3A Fujian-style courtyard garden at 146 Longyao, Fufei Road, Yuanmai Hot Spring Park draws natural mineral water into dozens of outdoor herbal pools and private soaking pavilions—bring swimwear for public pools.",
+      "booking": "recommended",
+      "booking_channel_zh": "现场售票处或“源脉温泉园”官方微信公众号购票入园",
+      "duration_minutes": 150,
+      "language_support": false,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

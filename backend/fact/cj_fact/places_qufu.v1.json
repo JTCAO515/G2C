@@ -1,0 +1,469 @@
+{
+  "version": "g2c-places.1",
+  "city": "qufu",
+  "places": [
+    {
+      "id": "pl_qf_confucius_cemetery",
+      "city": "qufu",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "曲阜孔林",
+      "name_en": "Cemetery of Confucius (Konglin)",
+      "aliases_zh": [
+        "至圣林",
+        "三孔·孔林"
+      ],
+      "aliases_en": [
+        "Kong Lin",
+        "Forest of Confucius"
+      ],
+      "address_zh": "山东省济宁市曲阜市城北林前路",
+      "address_en": "Linqian Road, north of the Old Town walls, Qufu, Jining, Shandong",
+      "address_source": null,
+      "district_zh": "曲阜市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/704/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/704/",
+      "sources": [
+        "https://whc.unesco.org/en/list/704/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距孔府约1至2公里，可乘公交、观光电瓶车或打车前往；园内面积较大，体力有限者可选园内电瓶车。",
+      "subcategory": "history",
+      "hours_zh": "08:30-17:00（以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 140,
+        "closed_weekdays": [],
+        "booking_channel_zh": "纳入三孔联票（约140元），园内观光电瓶车需另行现场购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "延续两千余年的孔子及其后裔家族墓地，林木参天、墓葬逾十万座",
+      "intro_short_en": "A forested ancestral burial ground spanning over two millennia.",
+      "intro_long_zh": "孔林位于曲阜明故城北约1.1公里处，是孔子及其家族延绵两千多年的专属墓地，也是世界上延续时间最长、规模最大的氏族陵园之一。林内古柏苍松密布，汇集历代石仪、碑刻、牌坊与亭殿，核心区域为孔子墓、孔鲤墓与孔伋墓，整体氛围静谧肃穆。",
+      "intro_long_en": "Located roughly 1.1 km north of Qufu's Ming-era city wall, Konglin is an expansive wooded sanctuary holding Confucius' grave alongside over 100,000 burials of his descendants across more than 2,000 years. Shaded by ancient cypresses and lined with stone animal statues, archways, and commemorative stelae, it offers a tranquil contrast to the busy downtown courtyards.",
+      "visit_minutes": 90,
+      "best_time_zh": "下午游览光线透过林荫极佳；夏季建议做好防蚊与补水",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qf_confucius_museum",
+      "city": "qufu",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "孔子博物馆",
+      "name_en": "Confucius Museum",
+      "aliases_zh": [
+        "曲阜孔子博物馆"
+      ],
+      "aliases_en": [
+        "Qufu Confucius Museum"
+      ],
+      "address_zh": "山东省济宁市曲阜市孔子大道100号",
+      "address_en": "No. 100 Kongzi Boulevard, Qufu, Jining, Shandong",
+      "address_source": "official",
+      "district_zh": "曲阜市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinaservicesinfo.com/s/202105/20/WS60a6432a498e7a02c6f6bdb0/confucius-museum.html"
+        ]
+      },
+      "official_url": "https://www.chinaservicesinfo.com/s/202105/20/WS60a6432a498e7a02c6f6bdb0/confucius-museum.html",
+      "sources": [
+        "https://www.chinaservicesinfo.com/s/202105/20/WS60a6432a498e7a02c6f6bdb0/confucius-museum.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官网域名 www.kzbwg.cn（HTTP）；外籍游客请携带护照原件办理免票核验，部分特展及人工讲解另行收费。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:00停止入馆）；周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "散客持有效身份证件免费安检入馆，团队或特展可经“孔子博物馆”微信公众号提前预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "集中收藏孔府传世档案、礼乐器物与明清服饰的国家一级博物馆，现代展陈清晰易懂。",
+      "intro_short_en": "A modern national first-class museum displaying Kong family archives, ritual bronzes.",
+      "intro_long_zh": "孔子博物馆坐落于曲阜城南孔子大道中轴延长线上，馆藏以孔府旧藏文物为主体，涵盖商周青铜礼器、战国玉器、历代《圣迹图》、孔府档案及明清衣冠服饰。馆内展陈设计融合多媒体互动，能为国际游客在参观三孔前后提供系统的历史背景与思想脉络。",
+      "intro_long_en": "Aligned with the southern axis of Qufu's historic core, the Confucius Museum houses artifacts passed down through the Kong Family Mansion—including Shang and Zhou ritual bronzes, Ming and Qing ceremonial attire, and extensive archival documents. Its clear thematic galleries make it an ideal companion visit before or after exploring the Three Confucian Sites.",
+      "visit_minutes": 120,
+      "best_time_zh": "建议与三孔错峰安排，避开周一闭馆日；酷暑或雨雪天尤为适宜",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qf_confucius_temple",
+      "city": "qufu",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "曲阜孔庙",
+      "name_en": "Temple of Confucius in Qufu",
+      "aliases_zh": [
+        "三孔·孔庙",
+        "曲阜文庙"
+      ],
+      "aliases_en": [
+        "Confucius Temple",
+        "Kong Miao"
+      ],
+      "address_zh": "山东省济宁市曲阜市南马道西街",
+      "address_en": "No. 17 West Nanmadao Street, Qufu, Jining, Shandong",
+      "address_source": null,
+      "district_zh": "曲阜市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/704/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/704/",
+      "sources": [
+        "https://whc.unesco.org/en/list/704/",
+        "https://regional.chinadaily.com.cn/en/2024-09/27/c_1027291.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "三孔联票包含孔庙、孔府、孔林，一般两日内有效；外籍旅客请携带护照原件用于实名核验。",
+      "subcategory": "history",
+      "hours_zh": "08:00-17:00（16:30停止检票入园，淡旺季以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 140,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“文博曲阜”或“曲阜三孔景区”官方微信公众号实名预约（140元为三孔联票参考价，单买孔庙约80元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于公元前478年的祭孔本庙与世界文化遗产核心",
+      "intro_short_en": "Built in 478 BC and UNESCO-inscribed in 1994, Qufu's Temple of Confucius is.",
+      "intro_long_zh": "曲阜孔庙始建于公元前478年（孔子逝世次年），经两千余年历代帝王不断修缮扩建，现存建筑逾百座，与故宫、岱庙并称中国三大古建筑群。景区以九进院落中轴对称布局展开，核心看点包括杏坛、十三碑亭、历代帝王石碑及大成殿十根深浮雕盘龙石柱，是理解儒家礼制与传统官式木构建筑的必访地标。",
+      "intro_long_en": "First established in 478 BC by the Duke of Lu to honor Confucius, this monumental complex spans nine courtyards and more than 100 historic buildings. Highlights include the Apricot Pavilion, thirteen imperial stele pavilions, centuries-old cypresses, and the Great Hall of Perfection (Dacheng Hall) framed by ten deeply carved stone dragon pillars.",
+      "visit_minutes": 120,
+      "best_time_zh": "建议清晨08:00开门后首批入园以避开旅行团；春秋两季气候最宜步行",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qf_jw_marriott_qufu",
+      "city": "qufu",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "曲阜绿发JW万豪酒店",
+      "name_en": "JW Marriott Hotel Qufu",
+      "aliases_zh": [
+        "曲阜鲁能JW万豪酒店"
+      ],
+      "aliases_en": [
+        "JW Marriott Qufu"
+      ],
+      "address_zh": "山东省济宁市曲阜市鲁城街道半壁街99号",
+      "address_en": "No. 99 Banbi Street, Lucheng Subdistrict, Qufu, Jining, Shandong 273100",
+      "address_source": "official",
+      "district_zh": "曲阜市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/jngjw-jw-marriott-hotel-qufu/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/jngjw-jw-marriott-hotel-qufu/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/jngjw-jw-marriott-hotel-qufu/overview/",
+        "https://www.marriott.com.cn/hotels/jngjw-jw-marriott-hotel-qufu/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方电话 +86 537-6766666；节假日及国际文化节庆期间需提前锁房。",
+      "subcategory": "hotel",
+      "intro_short_zh": "紧贴明故城与孔庙的庭院式国际高端酒店，中式合院建筑与陬园孔府宴体验兼具。",
+      "intro_short_en": "A courtyard-style JW Marriott directly adjacent to the Confucius Temple.",
+      "intro_long_zh": "曲阜绿发JW万豪酒店（原曲阜鲁能JW万豪酒店）坐落于鲁城街道半壁街99号，与孔庙仅一步之遥。酒店采用低密度中式传统合院建筑风格，避开高层喧嚣；馆内设有“陬园”中餐厅主打精致孔府宴，同时具备国际品牌的英语前台服务与外卡结算便利。",
+      "intro_long_en": "Located on Banbi Street right beside the Temple of Confucius, JW Marriott Hotel Qufu adopts low-rise Chinese courtyard architecture designed to harmonize with the walled old town. Guests benefit from English-speaking concierge services, international card acceptance, and refined Kongfu banquet dining on-site.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qf_kong_family_mansion",
+      "city": "qufu",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "曲阜孔府（衍圣公府）",
+      "name_en": "Kong Family Mansion",
+      "aliases_zh": [
+        "衍圣公府",
+        "三孔·孔府"
+      ],
+      "aliases_en": [
+        "Confucius Family Mansion",
+        "Kong Fu"
+      ],
+      "address_zh": "山东省济宁市曲阜市鼓楼西街（紧邻孔庙东侧）",
+      "address_en": "West Gulou Street, adjacent east of the Temple of Confucius, Qufu, Jining, Shandong",
+      "address_source": null,
+      "district_zh": "曲阜市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/704/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/704/",
+      "sources": [
+        "https://whc.unesco.org/en/list/704/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "与孔庙共享明故城核心步行区，无需乘车即可串联游览。",
+      "subcategory": "history",
+      "hours_zh": "08:00-17:00（16:30停止检票入园，以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 140,
+        "closed_weekdays": [],
+        "booking_channel_zh": "纳入三孔联票（约140元），可通过“文博曲阜”或“曲阜三孔景区”微信公众号预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "孔子嫡系后裔衍圣公历代居住与理政的“衙宅合一”大型贵族府邸，现存152座古建筑。",
+      "intro_short_en": "The aristocratic residence and administrative seat of Confucius' direct descendants.",
+      "intro_long_zh": "孔府紧邻孔庙东侧，是明清时期孔子嫡长孙衍圣公的官署与住宅合一体，现存152座建筑、九进院落，分东、中、西三路布局。中路前为大堂、二堂、三堂等理政衙署，后为内宅与后花园，完整呈现中国古代世袭贵族的官仪礼制、家族档案传承与日常生活风貌。",
+      "intro_long_en": "Sitting immediately east of the Temple of Confucius, the Kong Family Mansion served as both official yamen and family estate for the Dukes Yansheng. Divided into three parallel axes with front administrative halls, inner residential courtyards, and a tranquil rear garden, its 152 remaining structures showcase centuries of imperial patronage and aristocratic life.",
+      "visit_minutes": 90,
+      "best_time_zh": "建议紧接孔庙之后步行参观，上午10:00前或下午15:00后院落更显清幽",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qf_nishan_sacred_land",
+      "city": "qufu",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "尼山圣境",
+      "name_en": "Nishan Sacred Land",
+      "aliases_zh": [
+        "尼山旅游度假区",
+        "尼山大学堂"
+      ],
+      "aliases_en": [
+        "Nishan Sacredland",
+        "Mount Ni Cultural Resort"
+      ],
+      "address_zh": "山东省济宁市曲阜市圣像路(鲁源游客服务中心)",
+      "address_en": "No. 9 Shengxiang Road (Luyuan Visitor Center), Qufu, Jining, Shandong",
+      "address_source": null,
+      "district_zh": "曲阜市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinanishan.com/",
+          "https://global.chinadaily.com.cn/a/202507/11/WS6870a8bca31000e9a573b83a.html"
+        ]
+      },
+      "official_url": "https://www.chinanishan.com/",
+      "sources": [
+        "https://www.chinanishan.com/",
+        "https://global.chinadaily.com.cn/a/202507/11/WS6870a8bca31000e9a573b83a.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距曲阜市区约30公里，建议打车、包车或乘旅游专线前往；园区配套尼山书院酒店适合希望连玩夜场的旅客。",
+      "subcategory": "experience",
+      "hours_zh": "常规09:30-17:00（16:00停止入园；旺季及节假日夜场通常延长至20:30-21:00，以官方公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 115,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“尼山旅游度假区”官方微信公众号/小程序或授权平台预订（大门票参考115-135元，《金声玉振》演出需另购票或套票）",
+        "booking_url": "https://www.chinanishan.com/"
+      },
+      "intro_short_zh": "位于相传孔子诞生地尼山的国家5A级文化度假区",
+      "intro_short_en": "A modern 5A cultural resort at Mount Ni, traditional birthplace of Confucius.",
+      "intro_long_zh": "尼山圣境坐落于曲阜东南约30公里的尼山圣水湖畔，是尼山世界文明论坛的重要承载地。景区以高达72米的孔子铜像和宏伟的尼山大学堂为视觉中心，融合仁智礼义信文化展厅、手读《论语》体验以及大型室内礼乐演出《金声玉振》，夏秋季夜间还常上演圣水湖光影烟火秀。",
+      "intro_long_en": "Set beside Shengshui Lake roughly 30 km southeast of downtown Qufu at the legendary birthplace of Confucius, Nishan Sacred Land hosts the annual Nishan Forum on World Civilizations. Visitors explore the soaring Grand Hall (Daxuetang), stand beneath the 72-meter statue of Confucius, practice brush-copying Analects excerpts, and watch the indoor ritual-music production 'Golden Sound and Jade Resonance'.",
+      "visit_minutes": 240,
+      "best_time_zh": "建议午后14:00左右入园，兼顾大学堂参观、礼乐演出及傍晚湖畔夜秀",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qf_qufu_east_station",
+      "city": "qufu",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "曲阜东站",
+      "name_en": "Qufu East Railway Station",
+      "aliases_zh": [
+        "曲阜高铁站"
+      ],
+      "aliases_en": [
+        "Qufu East High-Speed Railway Station",
+        "Qufudong Station"
+      ],
+      "address_zh": "山东省济宁市曲阜市息陬镇",
+      "address_en": "Xizou Town, Qufu, Jining, Shandong",
+      "address_source": null,
+      "district_zh": "曲阜市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/mormhweb/zcfc_2548/sd/qfx/201808/t20180821_390354.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/mormhweb/zcfc_2548/sd/qfx/201808/t20180821_390354.html",
+      "sources": [
+        "https://kyfw.12306.cn/mormhweb/zcfc_2548/sd/qfx/201808/t20180821_390354.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "购票时请核对站名为“曲阜东站（Qufu East）”，勿与普速“曲阜站”混淆；外籍旅客可持护照核验进站。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_qf_shangri_la_qufu",
+      "city": "qufu",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "曲阜香格里拉",
+      "name_en": "Shangri-La Qufu",
+      "aliases_zh": [
+        "曲阜香格里拉大酒店"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Qufu"
+      ],
+      "address_zh": "山东省济宁市曲阜市春秋中路3号",
+      "address_en": "No. 3 Middle Chunqiu Road, Qufu, Jining, Shandong",
+      "address_source": "official",
+      "district_zh": "曲阜市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/cn/qufu/shangrila/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/cn/qufu/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/cn/qufu/shangrila/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距曲阜东站约20分钟车程，距尼山圣境约30至40分钟车程。",
+      "subcategory": "hotel",
+      "intro_short_zh": "紧邻明故城护城河的国际五星级酒店，步行可达三孔景区，设香宫中餐厅供应孔府菜。",
+      "intro_short_en": "An international luxury hotel right beside Qufu's old-town moat within walking distance.",
+      "intro_long_zh": "曲阜香格里拉位于市中心春秋中路3号，毗邻古护城河与三孔核心区，建筑融合儒家传统元素与现代庭院园林风格。作为国际连锁品牌酒店，其前厅英语接待、国际卡支付及香宫中餐厅孔府菜品口碑稳定，非常适合海外自由行与家庭旅客作为曲阜落脚点。",
+      "intro_long_en": "Positioned along Qufu's historic moat on Middle Chunqiu Road, Shangri-La Qufu blends modern comfort with traditional courtyard aesthetics just a short walk from the Temple of Confucius. With English-speaking staff, international payment acceptance, tranquil gardens, and Kongfu specialties at Shang Palace, it is one of the smoothest bases in town for overseas visitors.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "version": "g2c-places.1",
+  "city": "nanning",
+  "places": [
+    {
+      "id": "pl_nn_anthropology_museum",
+      "city": "nanning",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "广西民族博物馆",
+      "name_en": "Anthropology Museum of Guangxi",
+      "aliases_zh": [
+        "广西民博"
+      ],
+      "aliases_en": [
+        "Guangxi Museum of Nationalities"
+      ],
+      "address_zh": "广西壮族自治区南宁市青秀区青环路11号（毗邻青秀山）",
+      "address_en": "No. 11 Qinghuan Road, Qingxiu District, Nanning, Guangxi",
+      "address_source": "official",
+      "district_zh": "青秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.amgx.org.cn/"
+        ]
+      },
+      "official_url": "https://www.amgx.org.cn/",
+      "sources": [
+        "https://www.amgx.org.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "16:15即停止入馆，下午前往需留意截止时间。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:15停止入馆，16:45清场）；周一闭馆（节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，凭有效身份证件登记入馆；特展与高峰政策以官网或官微为准",
+        "booking_url": "https://www.amgx.org.cn/"
+      },
+      "intro_short_zh": "以铜鼓造型建筑和广西十二世居民族服饰、干栏建筑、歌圩文化著称的专题博物馆。",
+      "intro_short_en": "A copper-drum-inspired museum beside Qingxiu Mountain showcasing Guangxi's 12 resident.",
+      "intro_long_zh": "广西民族博物馆位于邕江畔青环路，外形取材自广西古代铜鼓，设有壮族、瑶族、苗族、侗族等十二个世居民族的服饰织锦、传统乐器、铜鼓文化专题展厅及室外民族村露天展区。",
+      "intro_long_en": "Shaped like an enormous bronze drum along the Yong River near Qingxiu Mountain, the Anthropology Museum of Guangxi celebrates the textiles, stilt architecture, folk songs, and ceremonial bronze drums of Guangxi's twelve resident ethnic groups.",
+      "visit_minutes": 120,
+      "best_time_zh": "上午游青秀山、下午避暑参观广西民族博物馆",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nn_ganjiajie_lemon_duck",
+      "city": "nanning",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "甘家界柠檬鸭（春晖店）",
+      "name_en": "Ganjiajie Lemon Duck (Chunhui Branch)",
+      "aliases_zh": [
+        "甘家界牌柠檬鸭",
+        "高峰柠檬鸭"
+      ],
+      "aliases_en": [
+        "Ganjiajie Peak Lemon Duck"
+      ],
+      "address_zh": "广西壮族自治区南宁市青秀区民族大道春晖花园A区二层商铺(近万象城)",
+      "address_en": "2F, Block A, Chunhui Garden, No. 137 Minzu Avenue, Qingxiu District, Nanning, Guangxi",
+      "address_source": null,
+      "district_zh": "青秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.laoganjia.com/stores.html"
+        ]
+      },
+      "official_url": "https://www.laoganjia.com/stores.html",
+      "sources": [
+        "https://www.laoganjia.com/stores.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "南宁另设有园湖店等多家直营分店，具体门店信息可在官网核对。",
+      "subcategory": "regional_cuisine",
+      "hours_zh": "10:00-21:30（参考营业时段，以门店当日为准）",
+      "hours_source": null,
+      "intro_short_zh": "广西特色名菜柠檬鸭的代表老字号，土鸭配咸柠檬、酸藠头与山黄皮爆炒酸香解腻。",
+      "intro_short_en": "Nanning's signature destination for Guangxi Lemon Duck stir-fried with salted lemon.",
+      "intro_long_zh": "柠檬鸭是广西极具辨识度的本土非遗风味菜。甘家界选用紧实土鸭切块，以咸柠檬、酸辣椒、酸藠头、子姜大火焖炒，酸辣馥郁、毫无鸭腥气；春晖店紧邻万象城及香格里拉/万豪商圈，用餐环境整洁便利。",
+      "intro_long_en": "Lemon Duck is Guangxi's most distinctive regional specialty, wok-braising lean local duck with preserved salted lemon, pickled ginger, shallots, and chilies for a bright, savory finish. Ganjiajie's Chunhui branch sits conveniently near The MixC and major international hotels.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nn_marriott",
+      "city": "nanning",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "南宁鑫伟万豪酒店",
+      "name_en": "Nanning Marriott Hotel",
+      "aliases_zh": [
+        "南宁万豪酒店"
+      ],
+      "aliases_en": [
+        "Marriott Nanning"
+      ],
+      "address_zh": "广西壮族自治区南宁市青秀区民族大道131号",
+      "address_en": "No. 131 Minzu Avenue, Qingxiu District, Nanning, Guangxi, 530028, China",
+      "address_source": "official",
+      "district_zh": "青秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/nngmc-nanning-marriott-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/nngmc-nanning-marriott-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/nngmc-nanning-marriott-hotel/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "具体银行卡受理范围与入住押金政策以万豪官网实时说明为准。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "位于民族大道核心地段的万豪直营酒店，紧邻航洋城与会展中心商圈。",
+      "intro_short_en": "A central Marriott Bonvoy hotel on Minzu Avenue near the Convention Center and key.",
+      "intro_long_zh": "南宁鑫伟万豪酒店坐落于青秀区民族大道131号，毗邻南宁国际会展中心及大型购物中心，出行前往青秀山、南湖公园与南宁东站均很顺畅，提供规范的万豪英文线上预订与国际化客房餐饮服务。",
+      "intro_long_en": "Positioned along Nanning's main Minzu Avenue artery close to the International Convention Center, Nanning Marriott Hotel provides reliable Marriott Bonvoy amenities, English booking channels, and easy connections to metro lines and parks.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nn_na_lotus",
+      "city": "nanning",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "南宁龙光那莲豪华精选酒店",
+      "name_en": "Na Lotus Hotel, a Luxury Collection Hotel, Nanning",
+      "aliases_zh": [
+        "那莲豪华精选",
+        "龙光世纪豪华精选"
+      ],
+      "aliases_en": [
+        "Na Lotus Nanning"
+      ],
+      "address_zh": "广西壮族自治区南宁市青秀区中柬路8号龙光世纪A座",
+      "address_en": "Tower A, Logan Century, No. 8 Zhongjian Road, Qingxiu District, Nanning, Guangxi, 530022, China",
+      "address_source": "official",
+      "district_zh": "青秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/nnglc-na-lotus-hotel-a-luxury-collection-hotel-nanning/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/nnglc-na-lotus-hotel-a-luxury-collection-hotel-nanning/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/nnglc-na-lotus-hotel-a-luxury-collection-hotel-nanning/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "适合追求高空视野与文化设计感的国际高端旅客。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "东盟商务区地标高楼内的万豪豪华精选酒店，融合壮族文化元素与云端城景。",
+      "intro_short_en": "A Luxury Collection skyscraper hotel in Nanning's ASEAN district blending Zhuang cultural.",
+      "intro_long_zh": "南宁龙光那莲豪华精选酒店位于东盟商务区中柬路龙光世纪高层，以广西壮族“那”文化与莲花意象打造高空奢华居停体验，提供万豪豪华精选品牌标准多语种服务及官网直订渠道。",
+      "intro_long_en": "Rising high inside Logan Century Tower in the ASEAN Business District, Na Lotus Hotel draws design inspiration from indigenous Zhuang rice-field heritage while offering full Luxury Collection amenities and multilingual hospitality.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nn_qingxiu_mountain",
+      "city": "nanning",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南宁青秀山风景区",
+      "name_en": "Qingxiu Mountain Scenic Area",
+      "aliases_zh": [
+        "青秀山",
+        "龙象塔"
+      ],
+      "aliases_en": [
+        "Qingxiushan",
+        "Qingxiu Mountain Park"
+      ],
+      "address_zh": "广西壮族自治区南宁市青秀区凤岭南路6-6号（或青山路19号西门）",
+      "address_en": "No. 6-6 Fengling South Road / No. 19 Qingshan Road, Qingxiu District, Nanning, Guangxi",
+      "address_source": "official",
+      "district_zh": "青秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.qxsfjq.com/Introduction.html?type=3&fy=1&columnId=7&bindStyle=list&Title=%E9%97%A8%E7%A5%A8%E4%BF%A1%E6%81%AF"
+        ]
+      },
+      "official_url": "https://www.qxsfjq.com/Introduction.html?type=3&fy=1&columnId=7&bindStyle=list&Title=%E9%97%A8%E7%A5%A8%E4%BF%A1%E6%81%AF",
+      "sources": [
+        "https://www.qxsfjq.com/Introduction.html?type=3&fy=1&columnId=7&bindStyle=list&Title=%E9%97%A8%E7%A5%A8%E4%BF%A1%E6%81%AF"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "景区门区较多（西门、北门、东门），建议先确定主游览区域再选入园大门并搭配园内电瓶车。",
+      "subcategory": "park",
+      "hours_zh": "06:00-23:00（各门区开放时段略有差异，如东门06:00-23:00，北门/西1门08:00-18:00）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 20,
+        "closed_weekdays": [],
+        "booking_channel_zh": "青秀山官网、官方微信公众号“青秀山”线上购票或景区现场窗口购票",
+        "booking_url": "https://www.qxsfjq.com/Introduction.html?type=3&fy=1&columnId=7&bindStyle=list&Title=%E9%97%A8%E7%A5%A8%E4%BF%A1%E6%81%AF"
+      },
+      "intro_short_zh": "“绿城”南宁的国家5A级城市绿肺，坐拥明代龙象塔、兰园、苏铁园与邕江全景。",
+      "intro_short_en": "Nanning's 5A subtropical 'green lung' featuring Longxiang Pagoda, orchid gardens.",
+      "intro_long_zh": "青秀山雄踞邕江江畔，由18座山岭组成，终年绿意盎然、花卉不断。园内汇聚明代龙象塔、观音禅寺、荫生植物园、兰园及苏铁园，是南宁最具代表性的自然与人文地标。",
+      "intro_long_en": "Rising beside the Yong River across 18 forested hills, Qingxiu Mountain embodies Nanning's reputation as China's 'Green City.' Highlights include the Ming-era Longxiang Pagoda, lush tropical botanical gardens, and sweeping river views.",
+      "visit_minutes": 210,
+      "best_time_zh": "清晨或秋冬季清爽晴日入园，夏季注意防晒防蚊",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nn_shangrila",
+      "city": "nanning",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "南宁香格里拉大酒店",
+      "name_en": "Shangri-La Nanning",
+      "aliases_zh": [
+        "南宁香格里拉",
+        "华润大厦香格里拉"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Nanning"
+      ],
+      "address_zh": "广西壮族自治区南宁市青秀区民族大道136-1号（广西华润大厦）",
+      "address_en": "No. 136-1 Minzu Avenue, Qingxiu District, Nanning, Guangxi, 530029, China",
+      "address_source": "official",
+      "district_zh": "青秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/nanning/shangrila/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/nanning/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/nanning/shangrila/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "外卡支付与押金政策以香格里拉官方预订页面说明为准。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "坐落于广西华润大厦高层的云端奢华酒店，毗邻万象城并俯瞰绿城天际线。",
+      "intro_short_en": "A landmark sky-high Shangri-La hotel atop Guangxi China Resources Tower on Minzu Avenue.",
+      "intro_long_zh": "南宁香格里拉大酒店位于民族大道东盟商务核心区的广西华润大厦高层，紧邻南宁万象城、甘家界柠檬鸭及地铁线路，前往青秀山与南宁东站均快捷便利，提供国际五星级英文预订与多语种礼宾服务。",
+      "intro_long_en": "Occupying the upper floors of the Guangxi China Resources Tower along Minzu Avenue, Shangri-La Nanning puts international visitors directly beside The MixC mall with sweeping skyline views and effortless access to Qingxiu Mountain and Nanning East Station.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

@@ -1,0 +1,735 @@
+{
+  "version": "g2c-places.1",
+  "city": "kashgar",
+  "places": [
+    {
+      "id": "pl_khg_border_permit_service",
+      "city": "kashgar",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "喀什帕米尔边境通行证办理指引（含外籍旅客特别说明）",
+      "name_en": "Kashgar Pamir Border Permit Guidance (Domestic & Foreign Visitors)",
+      "aliases_zh": [
+        "喀什边防证办理点",
+        "塔什库尔干边防证服务"
+      ],
+      "aliases_en": [
+        "Kashgar Border Permit Office",
+        "Tashkurgan Alien Travel Permit Info"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市天山西路全域旅游服务中心及各政务便民办证点",
+      "address_en": "Kashgar Tourism Service Center (Tianshan West Rd) & Designated Permit Counters, Kashgar, Xinjiang",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "http://www.tskeg.gov.cn/tskeg/c115843/202511/fa901cf0831845f3a3346458fee2ae59.shtml"
+        ]
+      },
+      "official_url": "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml",
+      "sources": [
+        "http://www.tskeg.gov.cn/tskeg/c115843/202511/fa901cf0831845f3a3346458fee2ae59.shtml",
+        "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "边防管理政策具时效性与区域动态调整特性（expires_on 设60天复核）；严禁尝试任何非正规渠道绕行检查站；在喀什古城及喀什市区常规游览无须边防证。",
+      "subcategory": "visitor_center",
+      "hours_zh": "线下办证窗口一般按新疆工作时间运行（约 10:00-19:00，午休时段以现场窗口为准）",
+      "hours_source": null,
+      "intro_short_zh": "赴白沙湖/喀拉库勒湖/塔县必看：内地与外籍护照边防审批分流指引。",
+      "intro_short_en": "Essential permit guide for Karakul Lake & Tashkurgan—distinct rules for foreign passports.",
+      "intro_long_zh": "沿G314中巴友谊公路前往帕米尔高原（白沙湖、喀拉库勒湖、塔什库尔干石头城、红其拉甫口岸方向）会经过盖孜等边防检查站。中国内地居民可凭身份证经「移民局12367」电子办证或喀什本地免费办理；外籍游客不能申办内地《边防证》，行前务必提前2-4周向喀什具备涉外资质的正规旅行社及公安出入境核实最新《外国人旅行证》与通行区域规定，切勿盲目出发遭检查站劝返。",
+      "intro_long_en": "Traveling south along the Karakoram Highway (G314) toward Baisha Lake, Karakul Lake, or Tashkurgan passes mandatory border checkpoints. Mainland citizens use the 12367 mini-program or Kashgar counters; foreign passport holders CANNOT use that system and must confirm current Alien Travel Permit / border clearance rules 2-4 weeks ahead via a licensed Xinjiang travel agency or PSB Exit-Entry office.",
+      "services_zh": "帕米尔高原边境管理区通行证办理咨询、外籍旅客边境通行合规指引",
+      "needs_passport": true,
+      "english_support": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_khg_gaotai_ancient_homes",
+      "city": "kashgar",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "高台民居",
+      "name_en": "Gaotai Ancient Homes (Kozichi Yarbeshi)",
+      "aliases_zh": [
+        "喀什高台民居",
+        "阔孜其亚贝希巷"
+      ],
+      "aliases_en": [
+        "Gaotai Folk Houses Kashgar"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市吐曼河西岸（喀什古城东北端高崖上）",
+      "address_en": "West bank of Tuman River (northeast cliff of Kashgar Old City), Kashgar, Xinjiang",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml"
+        ]
+      },
+      "official_url": "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml",
+      "sources": [
+        "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "巷弄阶梯起伏多，建议穿防滑平底鞋；对岸东湖与古城东门交界处可拍高台全景。",
+      "subcategory": "history",
+      "hours_zh": "约 10:00-22:00（具体以景区现场公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "首开区与街巷免费游览；内部非遗土陶手作体验按需另付费",
+        "booking_url": null
+      },
+      "intro_short_zh": "建于40米黄土高崖的层叠土陶民居迷宫，可赏过街楼与非遗制陶。",
+      "intro_short_en": "Cliff-top earthen village of stacked mud-brick alleys and Uyghur pottery workshops.",
+      "intro_long_zh": "与喀什古城东门一河之隔的高台民居依约40米高的黄土河崖逐代叠建，形成「楼上加楼、房上有院、过街跨巷」的立体生土建筑奇观，更是喀什非遗维吾尔土陶发源地，漫步高崖观景台可远眺吐曼河与古城东区天际线。",
+      "intro_long_en": "Perched atop a 40-meter loess cliff across from the Old City's East Gate, Gaotai Ancient Homes layers centuries of hand-built mud-brick courtyards and overhanging passageways—famous for traditional Uyghur pottery workshops and panoramic views over the Tuman River.",
+      "visit_minutes": 90,
+      "best_time_zh": "下午斜阳时段从古城东门步行跨桥游览，黄土崖壁光影极具质感",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_khg_hgi_nanhu",
+      "city": "kashgar",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "喀什古城南湖希尔顿花园酒店",
+      "name_en": "Hilton Garden Inn Kashgar Ancient City Nanhu",
+      "aliases_zh": [
+        "喀什希尔顿花园酒店",
+        "喀什南湖希尔顿花园"
+      ],
+      "aliases_en": [
+        "Hilton Garden Inn Kashgar"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市班超路南湖畔（近喀什古城）",
+      "address_en": "One Lakeside, Banchao Road, Kashgar, Xinjiang",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/ja/hotels/khgchgi-hilton-garden-inn-kashgar-ancient-city-nanhu/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/ja/hotels/khgchgi-hilton-garden-inn-kashgar-ancient-city-nanhu/",
+      "sources": [
+        "https://www.hilton.com/ja/hotels/khgchgi-hilton-garden-inn-kashgar-ancient-city-nanhu/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "南疆旺季（6-10月）外宾友好酒店房源紧张，建议至少提前数周通过国际官网或合规平台锁定。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "希尔顿国际品牌直营，毗邻南湖与喀什古城，外宾护照入住省心可靠。",
+      "intro_short_en": "Hilton lakeside hotel near Kashgar Old City with smooth foreign-passport check-in.",
+      "intro_long_zh": "坐落于喀什班超路南湖畔、邻近喀什古城的希尔顿花园酒店隶属希尔顿全球官方体系，现代设施洁净稳定并具备成熟的外籍旅客护照实名登记经验，对于希望在南疆获得可靠国际连锁保障的海外游客极具价值。",
+      "intro_long_en": "Set beside South Lake on Banchao Road close to Kashgar Old City, Hilton Garden Inn delivers dependable modern Hilton standards and smooth foreign-passport registration in southern Xinjiang.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton Garden Inn (Hilton)",
+        "evidence_zh": "希尔顿全球官网直订物业，规范受理外籍护照入住并提供国际化前台服务。",
+        "evidence": [
+          "https://www.hilton.com/ja/hotels/khgchgi-hilton-garden-inn-kashgar-ancient-city-nanhu/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_khg_hie_downtown",
+      "city": "kashgar",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "喀什市中心智选假日酒店",
+      "name_en": "Holiday Inn Express Kashgar Downtown",
+      "aliases_zh": [
+        "喀什智选假日酒店"
+      ],
+      "aliases_en": [
+        "HIE Kashgar Downtown"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市中心片区（近喀什古城与明宇广场）",
+      "address_en": "Central Kashgar (near Kashgar Ancient City & Mingyu Plaza), Kashgar, Xinjiang",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/holidayinnexpress/hotels/us/en/kashgar/akukg/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/kashgar/akukg/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/holidayinnexpress/hotels/us/en/kashgar/akukg/hoteldetail"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "南疆小众民宿偶有外宾登记经验不足情况，选择IHG/希尔顿等国际连锁可显著降低入住摩擦。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "IHG旗下市中心实用涉外优选，近喀什古城含早餐、外宾入住稳妥。",
+      "intro_short_en": "Value-oriented IHG Holiday Inn Express in central Kashgar welcoming foreign passports.",
+      "intro_long_zh": "隶属洲际集团的喀什市中心智选假日酒店邻近喀什古城与明宇广场，提供简洁洁净的国际连锁标准客房与免费早餐，特别适合在喀什停留数日或往返帕米尔高原前后需寄存行李、稳妥办理外宾登记的自由行游客。",
+      "intro_long_en": "Close to Kashgar Old City and central shops, Holiday Inn Express Kashgar Downtown combines clean international standards, complimentary breakfast, and reliable foreign-passport acceptance at a practical midscale tier.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Holiday Inn Express (IHG)",
+        "evidence_zh": "IHG洲际集团官方直营连锁，英文官网可订并规范支持外籍旅客持护照入住。",
+        "evidence": [
+          "https://www.ihg.com/holidayinnexpress/hotels/us/en/kashgar/akukg/hoteldetail"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_khg_id_kah_mosque",
+      "city": "kashgar",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "艾提尕尔清真寺",
+      "name_en": "Id Kah Mosque",
+      "aliases_zh": [
+        "喀什艾提尕尔清真寺"
+      ],
+      "aliases_en": [
+        "Etigar Mosque Kashgar"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市解放北路（艾提尕尔广场西侧）",
+      "address_en": "West of Id Kah Square, Jiefang North Road, Kashgar, Xinjiang",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml"
+        ]
+      },
+      "official_url": "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml",
+      "sources": [
+        "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "请勿穿短裙、短裤或露肩装入寺，大殿内禁止大声喧哗或干扰礼拜者；具体票价以现场公示为准故 price_cny 留 null。",
+      "subcategory": "history",
+      "hours_zh": "约 10:30-19:30（每日午间约 14:00-16:30 礼拜不接待游客，周五主麻日限时，以现场为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "正门售票处购票（成人参考约29-30元，以现场公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于1442年的中亚著名历史清真寺，鹅黄砖门楼矗立古城心脏。",
+      "intro_short_en": "15th-century yellow-tile landmark mosque anchoring Id Kah Square in central Kashgar.",
+      "intro_long_zh": "矗立于喀什古城核心艾提尕尔广场西侧的艾提尕尔清真寺始建于公元1442年，标志性鹅黄色正门塔楼、静谧白杨庭院与百余根雕花木柱礼拜殿极具维吾尔伊斯兰建筑艺术魅力。游览须避开每日午间礼拜及周五主麻时段，着长裤/长裙并保持安静。",
+      "intro_long_en": "Dating to 1442 at the heart of Kashgar's main square, Xinjiang's largest historic mosque pairs an iconic ochre-yellow arched facade with shaded poplar courtyards and a pillared prayer hall. Dress modestly, avoid midday prayers (~14:00-16:30) and Friday Jumu'ah hours, and stay quiet inside.",
+      "visit_minutes": 60,
+      "best_time_zh": "上午10:30-13:30或下午16:30-19:00错峰参观，避开礼拜时段与周五主麻",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_khg_kashgar_museum",
+      "city": "kashgar",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "喀什地区博物馆",
+      "name_en": "Kashgar Regional Museum",
+      "aliases_zh": [
+        "喀什博物馆"
+      ],
+      "aliases_en": [
+        "Kashgar Museum"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市天山西路（全域旅游服务中心旁）",
+      "address_en": "Tianshan West Road (beside Kashgar Tourism Service Center), Kashgar, Xinjiang",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml"
+        ]
+      },
+      "official_url": "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml",
+      "sources": [
+        "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方独家公益场馆（official_only）；为防门牌校验冲突，未核市政府正文门牌号故改用路段表述。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 10:00-19:00（18:30停止入场）；每周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费参观，持护照/身份证原件现场或线上实名登记入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "读懂古疏勒与丝绸之路南道两千年变迁的4A综合博物馆，免费入馆。",
+      "intro_short_en": "4A museum tracing 2,000 years of ancient Shule and southern Silk Road civilization.",
+      "intro_long_zh": "毗邻喀什全域旅游服务中心的喀什地区博物馆系统展陈从远古细石器、两汉西域都护、唐代疏勒镇到喀喇汗王朝及近代南疆民俗的珍贵文物与古籍文书，适合安排在游览喀什古城前后，帮助外籍旅客立体理解丝路绿洲史。",
+      "intro_long_en": "Right beside the Kashgar Tourism Service Center, Kashgar Regional Museum contextualizes the oasis city's 2,000-year journey through ancient Shule relics, Buddhist-era manuscripts, Karakhanid ceramics, and Uyghur folk heritage. Free entry with passport; closed Mondays.",
+      "visit_minutes": 100,
+      "best_time_zh": "周二至周日午后避暑时段参观（可顺道咨询隔壁全域旅游服务中心信息）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_khg_kashgar_station",
+      "city": "kashgar",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "喀什站",
+      "name_en": "Kashgar Railway Station",
+      "aliases_zh": [
+        "喀什火车站"
+      ],
+      "aliases_en": [
+        "Kashi Railway Station"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市世纪大道北路（距古城约6公里）",
+      "address_en": "North Century Avenue, Kashgar, Xinjiang (~6 km east of Old City)",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "请携带与12306订单完全一致的护照原件乘车。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出站打车或网约车前往喀什古城东门、艾提尕尔广场约15-20分钟。",
+        "站前广场亦有多路公交直抵喀什市中心。"
+      ],
+      "to_city_en": [
+        "Taxis and Didi reach Kashgar Old City and Id Kah Square in 15-20 minutes.",
+        "Local city buses run from the station forecourt toward central Kashgar."
+      ],
+      "foreigner_tips_zh": [
+        "喀什站进出站均设严格的实名护照核验与行李安检，请至少提前45-60分钟到站并走人工通道。",
+        "旅游旺季（6-10月）乌鲁木齐—喀什软卧票极抢手，务必在12306提前预订。"
+      ],
+      "foreigner_tips_en": [
+        "Arrive 45-60 minutes before departure for staffed passport inspection and thorough security screening.",
+        "Book Urumqi-Kashgar soft-sleeper berths well in advance on 12306 during peak June-October months."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_khg_old_city",
+      "city": "kashgar",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "喀什古城景区（东西区与开城仪式）",
+      "name_en": "Kashgar Old City (East & West Zones)",
+      "aliases_zh": [
+        "喀什老城",
+        "喀什噶尔古城"
+      ],
+      "aliases_en": [
+        "Kashgar Ancient City",
+        "Kashgar Old Town"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市中心（东至吐曼河，南至人民路，北至色满路）",
+      "address_en": "Central Kashgar (between Renmin Rd, Seman Rd & Tuman River), Kashgar, Xinjiang",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=35129"
+        ]
+      },
+      "official_url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=35129",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=35129",
+        "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml",
+        "https://www.yidaiyilu.gov.cn/p/326483.html",
+        "http://www.xjks.gov.cn/kss/c109220/202107/cf5c58abf182416ab062b61d17151980.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "古城内仍居住大量本地维吾尔族家庭，拍摄居民或入户前请礼貌征询同意；喀什作息较北京时间晚约2小时。",
+      "subcategory": "street",
+      "hours_zh": "古城全天24小时免费开放（开城仪式常规约 10:30、18:00，商铺多10:30-23:00营业）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古城全域免费漫步；城内极少数私家百年老宅参观按需单独购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "「不到喀什不算到新疆」，世界最大活态生土建筑迷宫古城，免费开放。",
+      "intro_short_en": "Living 2,000-year-old earthen-brick labyrinth—heart of Uyghur Silk Road culture, free.",
+      "intro_long_zh": "拥有逾两千年历史的喀什古城是国家5A级「景区与居民区合一」的活态丝路街区：迷宫般蜿蜒巷道串联东区空中花园、汗巴扎与西区百年老茶馆、花盆巴扎、铜器与乐器巴扎。地面六角砖指通路、四角砖指死胡同，每日东门歌舞开城仪式热烈动人。",
+      "intro_long_en": "Spanning 3.6 sq km of sun-baked earthen lanes, carved wooden balconies, and living neighborhoods, 5A-rated Kashgar Old City splits into East and West Zones packed with coppersmiths, instrument makers, hat bazaars, teahouses, and vibrant daily opening ceremonies at the East Gate. Free 24/7.",
+      "visit_minutes": 300,
+      "best_time_zh": "清晨10:30看东门开城仪式或傍晚18:00后逛古城看金黄日落光影（夏季22:00方入夜）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_khg_pamir_karakul_stone_city",
+      "city": "kashgar",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "帕米尔高原喀拉库勒湖与塔什库尔干石头城廊道",
+      "name_en": "Pamir Plateau Karakul Lake & Tashkurgan Stone City Corridor",
+      "aliases_zh": [
+        "喀拉库勒湖",
+        "白沙湖",
+        "塔什库尔干石头城",
+        "中巴友谊公路帕米尔段"
+      ],
+      "aliases_en": [
+        "Karakul Lake & Muztagh Ata",
+        "Pamir Tourist Area Stone City"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区塔什库尔干塔吉克自治县及G314中巴公路沿线",
+      "address_en": "Karakoram Highway (G314) via Karakul Lake to Tashkurgan, Kashgar Prefecture, Xinjiang",
+      "address_source": null,
+      "district_zh": "塔什库尔干塔吉克自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "http://www.tskeg.gov.cn/tskeg/c115843/202511/fa901cf0831845f3a3346458fee2ae59.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "http://www.tskeg.gov.cn/tskeg/c115843/202511/fa901cf0831845f3a3346458fee2ae59.shtml",
+        "http://www.tskeg.gov.cn/hd/hd_xjxq?id=609cc7548fda4d52845f91386275ea97&site=6531310001&url=/tskeg/xjxq/new_hd_xjxq.shtml",
+        "http://www.pmrjq.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【双红线提醒】①外籍护照前往须提前2-4周向合规旅行社核实并办妥外国人边境通行手续；②沿线海拔3100-3600米以上，注意防寒防晒与循序适应高原（如有严重不适请及时下撤就医，本条目不提供医疗用药建议）。",
+      "subcategory": "park",
+      "hours_zh": "白沙湖/喀拉库勒湖/石头城旺季(4-10月)多为 08:30-20:00（冬季及风雪天气动态缩短或临闭）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "沿线白沙湖/喀拉库勒湖/石头城各点分项售票（单点约30-50元，以现场为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "沿中巴友谊公路直上帕米尔，仰望7509米慕士塔格雪峰与千年石头城。",
+      "intro_short_en": "Epic Karakoram Highway journey past turquoise Karakul Lake, Muztagh Ata, and Stone City.",
+      "intro_long_zh": "从喀什沿G314中巴友谊公路向西南深入约300公里（单程4-5小时），依次穿越银白沙山倒映碧水的白沙湖、紧依「冰山之父」慕士塔格峰的喀拉库勒湖，终抵5A级帕米尔旅游区千年丝路石头城遗址与阿拉尔金草滩，是无数海外旅行者奔赴喀什的终极梦想。",
+      "intro_long_en": "Tracing the dramatic Karakoram Highway ~300 km southwest of Kashgar, this high-altitude Pamir route links shimmering Baisha Lake, glacier-framed Karakul Lake beneath 7,509m Muztagh Ata, and the 5A-rated ancient Stone City fortress and Golden Grasslands of Tashkurgan. Mandatory border permits apply.",
+      "visit_minutes": 480,
+      "best_time_zh": "5-10月晴朗天安排2天1晚包车/正规跟团慢游，预留高反适应时间",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_khg_sunday_livestock_bazaar",
+      "city": "kashgar",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "喀什牛羊大巴扎（周四与周日活畜集市）",
+      "name_en": "Kashgar Livestock Bazaar (Thursday & Sunday Market)",
+      "aliases_zh": [
+        "喀什星期天大巴扎",
+        "喀什牲畜巴扎",
+        "喀什活畜巴扎"
+      ],
+      "aliases_en": [
+        "Kashgar Sunday Animal Market",
+        "Kashgar Sunday Bazaar"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市东北郊荒地乡314国道旁（距古城约10-12公里）",
+      "address_en": "Off G314 Highway, Huangdi Township (~10-12 km northeast of Old City), Kashgar, Xinjiang",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.kashi.gov.cn/ksdqxzgs/c106692/202602/1b45cdef70744bf1a954640c24b223b5.shtml"
+        ]
+      },
+      "official_url": "https://www.kashi.gov.cn/ksdqxzgs/c106692/202602/1b45cdef70744bf1a954640c24b223b5.shtml",
+      "sources": [
+        "https://www.kashi.gov.cn/ksdqxzgs/c106692/202602/1b45cdef70744bf1a954640c24b223b5.shtml",
+        "https://www.court.gov.cn/zixun/xiangqing/476861.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "场内尘土与牲畜气味浓重，建议穿耐脏防滑鞋；切勿站立在牛马骆驼正后方以免受惊踢伤，近拍商贩请微笑示意。",
+      "subcategory": "market",
+      "hours_zh": "每周四、周日约 10:00-20:00（周日最壮观，最佳体验时段为 11:30-16:00）",
+      "hours_source": null,
+      "intro_short_zh": "丝路千年活态牛羊交易大集，保留袖中捏指议价传统，仅周四与周日开市。",
+      "intro_short_en": "Iconic Silk Road livestock market famous for sleeve-handshake bargaining (Thu & Sun only).",
+      "intro_long_zh": "位于喀什东北郊的牛羊大巴扎是中亚地区极具生命力的传统活畜市场：数以万计的刀郎羊、肥尾羊、牦牛、骆驼与骏马云集一堂，牧民至今保留「袖中握手议价」的默契古风。集市旁更有露天大锅手抓饭、缸子肉与烤包子摊，强烈建议围绕周日排喀什行程。",
+      "intro_long_en": "Held every Thursday and Sunday (with Sunday by far the largest), Kashgar's legendary livestock bazaar brings thousands of herders trading fat-tailed sheep, yaks, camels, and horses via traditional hidden-sleeve handshakes—ringed by smoky cauldrons of fresh lamb polo and skewers. Free entry.",
+      "booking": "none",
+      "booking_channel_zh": null,
+      "duration_minutes": 150,
+      "language_support": false,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_khg_voco_kashgar",
+      "city": "kashgar",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "喀什古城voco酒店",
+      "name_en": "voco Kashgar Ancient Town",
+      "aliases_zh": [
+        "喀什voco酒店",
+        "洲际voco喀什古城"
+      ],
+      "aliases_en": [
+        "IHG voco Kashgar"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市喀什古城核心周边片区",
+      "address_en": "Adjacent to Kashgar Ancient Town, Kashgar, Xinjiang",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/voco/hotels/us/en/kashgar/khgst/hoteldetail/rooms"
+        ]
+      },
+      "official_url": "https://www.ihg.com/voco/hotels/us/en/kashgar/khgst/hoteldetail/rooms",
+      "sources": [
+        "https://www.ihg.com/voco/hotels/us/en/kashgar/khgst/hoteldetail/rooms"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "未核官网正文具体中文门牌故 address_source 留 null；入住请备好护照原件。",
+      "subcategory": "boutique_hotel",
+      "intro_short_zh": "IHG旗下轻奢生活方式voco品牌，紧邻喀什古城，外宾入住无忧。",
+      "intro_short_en": "Stylish IHG voco hotel right by Kashgar Old Town with smooth foreign-guest check-in.",
+      "intro_long_zh": "作为IHG洲际酒店集团落子喀什古城旁的高端生活方式新锐品牌，喀什古城voco酒店兼具明快现代美学与高品质床品设施，步行即可深入喀什古城东西区与汗巴扎，外籍旅客可通过IHG英文官网直接预订并持护照顺畅登记。",
+      "intro_long_en": "Positioned right next to Kashgar Old Town, IHG's upscale voco lifestyle hotel pairs lively contemporary design and plush comfort with easy walking access to the bazaars and reliable international booking for foreign travelers.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "voco Hotels (IHG)",
+        "evidence_zh": "IHG洲际集团官方直营生活方式酒店，英文官网直订并全面支持外籍护照入住登记。",
+        "evidence": [
+          "https://www.ihg.com/voco/hotels/us/en/kashgar/khgst/hoteldetail/rooms"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_khg_xiangfei_garden",
+      "city": "kashgar",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "香妃园（阿帕克霍加墓）",
+      "name_en": "Xiangfei Garden (Abakh Hoja Tomb)",
+      "aliases_zh": [
+        "香妃墓",
+        "阿帕克霍加麻扎"
+      ],
+      "aliases_en": [
+        "Abakh Khoja Mausoleum",
+        "Fragrant Concubine Tomb"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区喀什市浩罕乡香妃路（市区东北郊约5公里）",
+      "address_en": "Xiangfei Road, Haohan Township, Kashgar, Xinjiang (~5 km northeast of Old City)",
+      "address_source": null,
+      "district_zh": "喀什市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml"
+        ]
+      },
+      "official_url": "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml",
+      "sources": [
+        "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "基础观光票与含大型民俗演出套票分开定价故 price_cny 留 null；陵墓殿内庄重请勿喧哗。",
+      "subcategory": "history",
+      "hours_zh": "常规约 09:30-20:30（19:30停止售票，具体以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区窗口或官方渠道购票（基础门票与含演艺套票分档，以现场为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "精美的17世纪绿蓝琉璃穹顶古陵建筑群，融合维吾尔婚俗演艺。",
+      "intro_short_en": "17th-century glazed-tile domed mausoleum blending Silk Road Islamic art and folklore.",
+      "intro_long_zh": "坐落于喀什东北郊约5公里的香妃园以全国重点文保单位「阿帕克霍加墓」为核心，高耸的翠绿与宝蓝琉璃砖穹顶殿堂、雕花礼拜寺与百年古榆相映生辉，园区同时呈现维吾尔庭院建筑与民族婚俗互动演艺。",
+      "intro_long_en": "Five kilometers northeast of Kashgar, 4A-rated Xiangfei Garden centers on the 17th-century Abakh Hoja Mausoleum—a dazzling masterpiece of emerald and cobalt glazed tiles beneath a grand central dome—paired with Uyghur courtyard exhibits and cultural performances.",
+      "visit_minutes": 120,
+      "best_time_zh": "上午或傍晚光线柔和时段拍摄琉璃砖外立面色彩最纯净",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

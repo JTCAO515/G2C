@@ -1,0 +1,654 @@
+{
+  "version": "g2c-places.1",
+  "city": "chaozhou",
+  "places": [
+    {
+      "id": "pl_cz_chaoshan_station",
+      "city": "chaozhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "潮汕站",
+      "name_en": "Chaoshan Railway Station",
+      "aliases_zh": [
+        "高铁潮汕站",
+        "潮州高铁站"
+      ],
+      "aliases_en": [
+        "Chaoshan High-Speed Railway Station",
+        "Chaoshan HSR Station"
+      ],
+      "address_zh": "广东省潮州市潮安区沙溪镇（078县道北侧）",
+      "address_en": "Shaxi Town, Chao'an District, Chaozhou, Guangdong",
+      "address_source": null,
+      "district_zh": "潮安区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://pc.nfnews.com/88/4267073.html"
+        ]
+      },
+      "official_url": "https://pc.nfnews.com/88/4267073.html",
+      "sources": [
+        "https://pc.nfnews.com/88/4267073.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "潮州与汕头均无城市地铁；前往潮州古城买票认准「潮汕站」，若直接前往汕头市区则可优先查直达「汕头站」的车次以省去跨城接驳。外籍旅客请凭实体护照走人工核验或支持护照识读的闸机。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cz_chaozhou_museum",
+      "city": "chaozhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "潮州市博物馆",
+      "name_en": "Chaozhou Museum",
+      "aliases_zh": [
+        "潮博"
+      ],
+      "aliases_en": [
+        "Chaozhou Municipal Museum"
+      ],
+      "address_zh": "广东省潮州市湘桥区潮州大道与福安路交界处（市区人民广场西南角）",
+      "address_en": "Junction of Chaozhou Avenue and Fu'an Road (southwest corner of People's Square), Xiangqiao District, Chaozhou, Guangdong",
+      "address_source": null,
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chaozhoudaily.com/content/202409/02/c25947502.html"
+        ]
+      },
+      "official_url": "https://www.chaozhoudaily.com/content/202409/02/c25947502.html",
+      "sources": [
+        "https://www.chaozhoudaily.com/content/202409/02/c25947502.html",
+        "https://www.prdculture.org.cn/ygawlzxw/bwgk/202603/455cd608068e4884854855077107971a.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方免费公立博物馆（official_only: true, partner_links: false），官方媒体核实咨询电话为 0768-2258880，外籍旅客请携带护照至服务台登记入馆。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:40停止入馆），逢周一闭馆（国家法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费参观，可通过官方微信公众号「潮州市博物馆」提前3天扫码预约，或携有效证件现场核验入馆（咨询电话 0768-2258880）",
+        "booking_url": null
+      },
+      "intro_short_zh": "免费市级综合博物馆，一站系统读懂潮州两千年文脉、木雕、潮绣、陶瓷与民俗。",
+      "intro_short_en": "Free municipal museum offering a structured overview of Chaozhou history.",
+      "intro_long_zh": "位于人民广场西南角的潮州市博物馆是全面认识潮汕地域文明的权威室内场馆。常设展览围绕潮州两千多年建制史、笔架山宋代潮州窑青白瓷、精细绝伦的潮州金漆木雕与潮绣、工夫茶器以及华侨民俗展开，展陈清晰且室内恒温舒适。建议安排在游览潮州古城前或夏日午后避暑时段参观，能为后续逛古巷、品茶、看祠堂打下扎实背景。",
+      "intro_long_en": "Located on the southwest corner of People's Square, Chaozhou Museum provides the clearest curated introduction to over two millennia of Chaoshan heritage. Its galleries trace local archaeology, Song-dynasty Bijia Mountain kiln ceramics, intricate gilded Chaozhou woodcarving, Chaozhou embroidery, Gongfu tea vessels, and folk customs. Admission is free—making it an ideal air-conditioned first stop before exploring the historic lanes.",
+      "visit_minutes": 90,
+      "best_time_zh": "周二至周日上午开馆后或午后避暑时段参观，避开周一闭馆",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cz_chaozhou_west_lake",
+      "city": "chaozhou",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "潮州西湖公园",
+      "name_en": "Chaozhou West Lake Park",
+      "aliases_zh": [
+        "潮州西湖",
+        "西湖葫芦山"
+      ],
+      "aliases_en": [
+        "Chaozhou West Lake",
+        "Hulu Hill West Lake"
+      ],
+      "address_zh": "广东省潮州市湘桥区环城西路与中山路交叉口西侧",
+      "address_en": "West of the junction of Huancheng West Road and Zhongshan Road, Xiangqiao District, Chaozhou, Guangdong",
+      "address_source": null,
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://culture.southcn.com/node_b02a77b893/c033644f7c.shtml",
+      "sources": [
+        "https://culture.southcn.com/node_b02a77b893/c033644f7c.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "免费公立市政公园（official_only: true, partner_links: false）；园内若有小型付费游船等项目以现场公示为准。",
+      "subcategory": "park",
+      "hours_zh": "全天免费开放（参考常规游园时段约 07:00-22:00）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费开放式城市公园，无需购票或预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "古城西北隅的韩江古河道遗址园林，湖山亭榭与历代葫芦山摩崖石刻相映。",
+      "intro_short_en": "Historic lakeside park on a former Han River channel.",
+      "intro_long_zh": "昔为韩江古河道的潮州西湖背倚葫芦山、毗邻老城西北侧，园内串联湖心亭、涵碧楼与葫芦山历代摩崖石刻，展现出典雅温润的岭南山水园林韵味。相比游人如织的牌坊街，西湖更多是本地老人清晨打太极、唱潮曲、喝工夫茶的日常客厅，公园门口斜对面即是老字号潮镇老尾牛杂，非常适合安排一小时轻松漫步与午餐衔接。",
+      "intro_long_en": "Occupying a historic oxbow channel of the Han River on the northwest edge of Chaozhou Old Town, Chaozhou West Lake blends placid water, arched bridges, Hanbi Pavilion, and centuries-old cliff calligraphy carved into neighboring Hulu Hill. Far quieter than Paifang Street, it is where locals practice tai chi, sing Teochew opera tunes, and brew tea by the water—and sits directly across from famous Chaozhen Laowei Beef Offal.",
+      "visit_minutes": 60,
+      "best_time_zh": "清晨07:30-09:30或傍晚日落前后漫步湖畔，清凉惬意且最具本地生活气息",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cz_crowne_plaza_riverside",
+      "city": "chaozhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "潮州腾瑞皇冠假日酒店",
+      "name_en": "Crowne Plaza Chaozhou Riverside",
+      "aliases_zh": [
+        "潮州皇冠假日酒店"
+      ],
+      "aliases_en": [
+        "Crowne Plaza Chaozhou"
+      ],
+      "address_zh": "广东省潮州市湘桥区韩江大桥东桥头北侧（腾瑞中心）",
+      "address_en": "North Area of Hanjiang River Bridge East Part, Xiangqiao District, Chaozhou, Guangdong 521021",
+      "address_source": null,
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/cn/zh/chaozhou/swacg/hoteldetail/directions",
+          "https://www.ihg.com/chaozhou-mainland-china"
+        ]
+      },
+      "official_url": "https://www.ihg.com/crowneplaza/hotels/cn/zh/chaozhou/swacg/hoteldetail/directions",
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/cn/zh/chaozhou/swacg/hoteldetail/directions",
+        "https://www.ihg.com/chaozhou-mainland-china"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "IHG官方目录确认酒店地址与国际品牌归属；国际信用卡具体卡种受理及房价请于IHG官网预订时实时核对。",
+      "subcategory": "hotel",
+      "intro_short_zh": "洲际集团旗下韩江一线江景五星级国际品牌酒店，隔江遥望古城与广济桥。",
+      "intro_short_en": "IHG riverside upscale hotel on the east bank of the Han River.",
+      "intro_long_zh": "位于湘桥区韩江大桥东桥头北侧的潮州腾瑞皇冠假日酒店由洲际酒店集团（IHG）运营管理，配备餐厅、健身中心、泳池及完善的会议休闲设施。相比古城内空间紧凑且车辆限行的传统民宿，该酒店兼具宽敞江景视野、便捷打车上下客条件与成熟的国际化外宾接待标准，跨过韩江大桥或打车短程即可轻松往返牌坊街、广济桥与韩文公祠。",
+      "intro_long_en": "Managed by IHG Hotels & Resorts on the east bank just north of the Hanjiang River Bridge, Crowne Plaza Chaozhou Riverside combines modern international hospitality with sweeping river and old-town skyline views. Unlike tiny guesthouses tucked inside vehicle-restricted ancient alleys, it offers effortless taxi drop-off, English-capable international brand service, dining, pool, and fitness facilities—with Guangji Bridge.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cz_guangji_bridge",
+      "city": "chaozhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "广济桥（湘子桥）",
+      "name_en": "Guangji Bridge (Xiangzi Bridge)",
+      "aliases_zh": [
+        "湘子桥",
+        "潮州广济桥"
+      ],
+      "aliases_en": [
+        "Xiangzi Bridge",
+        "Chaozhou Guangji Bridge"
+      ],
+      "address_zh": "广东省潮州市湘桥区环城东路（潮州古城东门外，广济门城楼对面）",
+      "address_en": "Huancheng East Road, Xiangqiao District, Chaozhou, Guangdong (opposite Guangji Gate Tower)",
+      "address_source": null,
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://govt.chinadaily.com.cn/s/201611/04/WS5b77d3d0498e855160e8835e/guangji-bridge.html"
+        ]
+      },
+      "official_url": "https://www.gdfao.gov.cn/zwgk/zdly/czs/content/post_1333422.html",
+      "sources": [
+        "https://www.gdfao.gov.cn/zwgk/zdly/czs/content/post_1333422.html",
+        "https://govt.chinadaily.com.cn/s/201611/04/WS5b77d3d0498e855160e8835e/guangji-bridge.html",
+        "https://m.itouchtv.cn/article/65db6310cb801ab20fa0f736f85cae98"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方管理国家级重点文物保护单位，仅推荐通过景区官方公众号/现场窗口购票（official_only: true, partner_links: false）。开放时间与灯光秀场次可能随季节及韩江水位调整，出行前请核对官方当日通告。",
+      "subcategory": "history",
+      "hours_zh": "周一至周五 10:00-17:30，周末及法定节假日 09:00-17:30（17:00停止售票及入场，约17:30拆卸中间浮桥；冬令时或汛期可能微调，以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 20,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官方微信公众号「潮州广济桥」或「潮州古城全域通」小程序实名购票，亦可于景区售票窗口凭有效证件现场购票；夜间沿江灯光秀免费观看（不上桥）",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于南宋的中国四大古桥之一，以「十八梭船」启闭浮桥与夜间灯光秀著称。",
+      "intro_short_en": "Song-dynasty pontoon-and-pier marvel across the Han River.",
+      "intro_long_zh": "横跨韩江的广济桥（俗称湘子桥）始建于南宋乾道七年（1171年），全国重点文物保护单位，集梁桥、浮桥、拱桥于一体，被誉为「世界上最早的启闭式桥梁」。东西两段由石墩亭台构成，中段则以十八艘木船连成浮桥；每日傍晚约17:30闭园后拖船会拉开中段梭船让航道通船（「过河拆桥」），夜晚20:00（周五至周日及节假日增设21:30场）上演免费大型江景灯光秀，可于广济楼沿江护栏或韩文公祠对岸观赏。",
+      "intro_long_en": "Spanning the Han River outside Chaozhou's east gate since 1171, Guangji Bridge is celebrated as one of China's Four Great Ancient Bridges and the world's earliest known openable bridge. Stone piers crowned with ornate timber pavilions flank a central pontoon section of 18 wooden boats.",
+      "visit_minutes": 90,
+      "best_time_zh": "下午15:30前购票走桥，17:30在广济楼江畔看浮桥拆卸，20:00看免费夜景灯光秀",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cz_guangji_gate_tower",
+      "city": "chaozhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "广济门城楼（广济楼）",
+      "name_en": "Guangji Gate Tower (Guangji Lou)",
+      "aliases_zh": [
+        "广济楼",
+        "东门楼",
+        "潮州古城墙"
+      ],
+      "aliases_en": [
+        "Guangji Lou",
+        "East Gate Tower Chaozhou"
+      ],
+      "address_zh": "广东省潮州市湘桥区环城东路（广济桥西端，潮州古城东门）",
+      "address_en": "Huancheng East Road, Xiangqiao District, Chaozhou, Guangdong (west end of Guangji Bridge)",
+      "address_source": null,
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gdfao.gov.cn/zwgk/zdly/czs/content/post_1333422.html",
+      "sources": [
+        "https://www.gdfao.gov.cn/zwgk/zdly/czs/content/post_1333422.html",
+        "https://www.moj.gov.cn/pub/sfbgwapp/jryw/202308/t20230814_484391.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方管理古城文物地标（official_only: true, partner_links: false）；本次公开检索未核实到唯一固定官方登楼票价，故 price_cny 留 null，请以现场公示为准。",
+      "subcategory": "history",
+      "hours_zh": "登楼参观约 09:00-17:30（17:00停止入场，以现场公告为准）；外部广场及古城墙外观全天开放",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "城楼外景及滨江长廊免费游览；登楼参观收费及购票方式以现场窗口或官方公众号「潮州文旅」当日公示为准（公开社区参考约10元左右）",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于明代的潮州古城七城门楼之首，东望广济桥与韩江、西接牌坊街。",
+      "intro_short_en": "Ming-era grand east gate tower of Chaozhou Ancient City.",
+      "intro_long_zh": "巍然耸立于韩江西岸的广济门城楼始建于明洪武三年（1370年），为潮州古城七座城门楼之首，重檐歇山顶结构雄伟庄重，连结着绵延滨江的明代古城墙（含下水门、竹木门、上水门段）。白天可登楼俯瞰广济桥「十八梭船」全景与韩江风光，傍晚则是观赏广济桥拆桥与夜间灯光秀的绝佳机位，出城门往西步行数分钟即入牌坊街核心。",
+      "intro_long_en": "Built in 1370 during the early Ming Dynasty, Guangji Gate Tower is the foremost of Chaozhou Ancient City's seven historic gates, linked to surviving riverside sections of the Ming city wall. Facing Guangji Bridge across the Han River to the east and Paifang Street just minutes to the west, the three-story double-eave pavilion offers panoramic river views by day and serves as the classic backdrop for watching the evening bridge light show.",
+      "visit_minutes": 45,
+      "best_time_zh": "16:30登楼或沿滨江古城墙漫步至下水门，顺接17:30拆桥与20:00灯光秀",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cz_hampton_fortune_center",
+      "city": "chaozhou",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "潮州财富中心希尔顿欢朋酒店",
+      "name_en": "Hampton by Hilton Chaozhou Fortune Center",
+      "aliases_zh": [
+        "潮州希尔顿欢朋酒店"
+      ],
+      "aliases_en": [
+        "Hampton Chaozhou Fortune Center"
+      ],
+      "address_zh": "广东省潮州市湘桥区新风路与潮汕路交界处财富中心A区",
+      "address_en": "District A, Fortune Center, Junction of Xinfeng Road and Chaoshan Road, Chaozhou, Guangdong",
+      "address_source": null,
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/swagghx-hampton-chaozhou-fortune-center/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/swagghx-hampton-chaozhou-fortune-center/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/swagghx-hampton-chaozhou-fortune-center/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "希尔顿官网直接核实英文名、地址与品牌配套设施；具体外卡刷卡通道及房价请以Hilton官方预订页实时信息为准。",
+      "subcategory": "hotel",
+      "intro_short_zh": "希尔顿旗下高性价比中高端国际品牌酒店，毗邻潮汕路交通要道并含免费热早餐。",
+      "intro_short_en": "Reliable midscale Hilton property along Chaoshan Road with complimentary hot breakfast.",
+      "intro_long_zh": "位于新风路与潮汕路交界处财富中心A区的潮州财富中心希尔顿欢朋酒店隶属希尔顿集团（Hilton），延续欢朋品牌一致的现代简约客房、免费热早餐、健身中心及标准外宾登记流程。地处潮州市区往来潮汕高铁站与枫溪陶瓷产区的交通轴线上，打车前往潮州古城亦相当便利，非常适合预算适中、重视床品舒适度与外宾友好度的国际旅客。",
+      "intro_long_en": "Situated in Fortune Center District A at the junction of Xinfeng and Chaoshan Roads, Hampton by Hilton Chaozhou Fortune Center delivers dependable international midscale comfort—complete with complimentary hot breakfast, fitness room, and smooth foreign-passport check-in under Hilton standards. Positioned cleanly between Chaoshan High-Speed Railway Station and Chaozhou Old Town, it is a smart value base for independent travelers.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cz_han_wengong_temple",
+      "city": "chaozhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "韩文公祠",
+      "name_en": "Han Wengong Ancestral Hall (Memorial Temple of Han Yu)",
+      "aliases_zh": [
+        "韩祠",
+        "潮州韩文公祠"
+      ],
+      "aliases_en": [
+        "Han Wengong Shrine",
+        "Han Yu Memorial Temple"
+      ],
+      "address_zh": "广东省潮州市湘桥区桥东街道笔架山西麓（韩江东岸，近广济桥东侧出口）",
+      "address_en": "Western foot of Bijia Mountain, Qiaodong Subdistrict, Xiangqiao District, Chaozhou, Guangdong",
+      "address_source": null,
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://culture.southcn.com/node_b02a77b893/c033644f7c.shtml",
+      "sources": [
+        "https://culture.southcn.com/node_b02a77b893/c033644f7c.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方管理免费文物景区（official_only: true, partner_links: false），逢周一闭馆（节假日除外）。外籍旅客请随身携带护照以便实名核验入园。",
+      "subcategory": "history",
+      "hours_zh": "周二至周日 08:30-17:00，逢周一闭馆（法定节假日除外，具体以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，建议通过官方微信公众号「韩文公祠」提前实名预约或携护照/身份证于入口核验入园",
+        "booking_url": null
+      },
+      "intro_short_zh": "中国现存历史最悠久、保存最完整的纪念唐代文豪韩愈专祠，与广济桥隔江相望。",
+      "intro_short_en": "China's oldest surviving memorial shrine to Tang poet-statesman Han Yu.",
+      "intro_long_zh": "坐落于韩江东岸笔架山西麓的韩文公祠，是中国现存历史最久远、保存最完整的纪念唐代文学家与思想家韩愈的专祠（潮州山水「韩江」「韩山」皆因韩愈治潮功绩而改名）。祠宇依山而建、拾级而上（51级石阶寓意韩愈贬潮时51岁），殿内保存历代珍贵碑刻与苏轼《潮州韩文公庙碑》等名篇，登高可一览韩江与广济桥全景，是理解潮州「海滨邹鲁」文教渊源的关键一站。",
+      "intro_long_en": "Built on the green hillside of Bijia Mountain along the east bank of the Han River, this shrine honors Tang-dynasty poet and statesman Han Yu, whose eight-month exile to Chaozhou in 819 AD inspired lasting education and civic reforms—so beloved that locals renamed the river and mountain after him.",
+      "visit_minutes": 60,
+      "best_time_zh": "周二至周日上午或下午由广济桥东行过桥直达，避开周一例行闭馆",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cz_jilue_huang_hall",
+      "city": "chaozhou",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "己略黄公祠",
+      "name_en": "Jilue Huang Ancestral Hall",
+      "aliases_zh": [
+        "黄己略公祠",
+        "潮州木雕一绝"
+      ],
+      "aliases_en": [
+        "Jilüe Huang Gong Ancestral Hall",
+        "Huang Jilue Ancestral Hall"
+      ],
+      "address_zh": "广东省潮州市湘桥区义安路铁巷(近牌坊街)",
+      "address_en": "2 Tiexiang Lane, Yi'an Road, Xiangqiao District, Chaozhou, Guangdong",
+      "address_source": null,
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://tv.cctv.com/2022/05/31/VIDEk1nrAQxbDl4uYwqXtM5J220531.shtml",
+      "sources": [
+        "https://tv.cctv.com/2022/05/31/VIDEk1nrAQxbDl4uYwqXtM5J220531.shtml",
+        "https://culture.southcn.com/node_b02a77b893/c033644f7c.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "官方管理国家级重点文物保护单位（official_only: true, partner_links: false）。开放时段与10元参考票价来自公开旅游资料，请以现场当日公示为准。",
+      "subcategory": "history",
+      "hours_zh": "周二至周日 08:30-17:30，逢周一闭馆（法定节假日除外，以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 10,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "现场售票处或潮州古城官方预约渠道购票（公开社区参考票价约10元，以现场公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "被誉为「潮州木雕第一绝」的清光绪年间宗祠，金漆多层镂通木雕震撼夺目。",
+      "intro_short_en": "Compact Qing-dynasty ancestral hall celebrated as the undisputed pinnacle of gilded.",
+      "intro_long_zh": "建于清光绪十三年（1887年）的己略黄公祠虽仅两进院落，却是全国重点文物保护单位与公认的「潮州木雕第一绝」。步入拜亭与梁架之间，抬头满目皆是采用多层镂通雕、贴金漆画工艺精琢而成的《三国》《水浒》《郭子仪拜寿》等戏曲故事与瑞兽花卉，同时汇聚石雕、砖雕与嵌瓷工艺。体量不大却极耐细看，距牌坊街步行仅数分钟，强烈推荐给热爱中国古典工艺与摄影的国际游客。",
+      "intro_long_en": "Tucked inside a quiet lane off Yi'an Road and completed in 1887, Jilue Huang Ancestral Hall is tiny in footprint yet monumental in craftsmanship—widely hailed as the supreme masterpiece of Chaozhou woodcarving. Look up at the roof beams and brackets to marvel at astonishing multi-tiered, open-work gilded carvings depicting classical operas, mythical beasts, and floral motifs, paired with refined stone carving and inlaid porcelain.",
+      "visit_minutes": 40,
+      "best_time_zh": "周二至周日上午光线柔和时入内观赏梁架金漆木雕细节，避开周一闭馆",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cz_kaiyuan_temple",
+      "city": "chaozhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "潮州开元寺",
+      "name_en": "Chaozhou Kaiyuan Temple",
+      "aliases_zh": [
+        "开元镇国禅寺",
+        "潮州开元镇国禅寺"
+      ],
+      "aliases_en": [
+        "Kaiyuan Zhenguo Chan Temple",
+        "Kaiyuan Temple Chaozhou"
+      ],
+      "address_zh": "广东省潮州市湘桥区开元路(近牌坊街)",
+      "address_en": "32 Kaiyuan Road, Xiangqiao District, Chaozhou, Guangdong",
+      "address_source": null,
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gdfao.gov.cn/zwgk/zdly/czs/content/post_1333422.html",
+      "sources": [
+        "https://www.gdfao.gov.cn/zwgk/zdly/czs/content/post_1333422.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "在用宗教场所及国家级文保单位，免费直接进入（official_only: true, partner_links: false）。入殿请尊重礼仪，避免穿过于暴露的衣物。",
+      "subcategory": "history",
+      "hours_zh": "08:30-17:00（16:30停止入场，具体以寺院现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费免预约开放（国家级文保宗教场所，无需通过第三方购票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于唐开元二十六年（738年）的「粤东第一古刹」，香火绵延千余年。",
+      "intro_short_en": "Tang-dynasty Buddhist monastery founded in 738 AD.",
+      "intro_long_zh": "潮州开元镇国禅寺始建于唐玄宗开元二十六年（公元738年），为中国现存四大开元寺之一及全国重点文物保护单位。寺宇保留了唐代宫殿式对称布局，融合宋、元、明、清历代建筑精髓与绚丽的潮州嵌瓷屋脊，珍藏有宋代大铜钟、元代石香炉及明代金漆木雕千佛塔等历史文物。毗邻喧闹的牌坊街却自成清幽禅境，是国际旅客读懂岭东佛教史与潮汕传统建筑工艺的必访之地。",
+      "intro_long_en": "Founded in 738 AD during Emperor Xuanzong's reign, Kaiyuan Temple is one of China's four surviving Tang-era Kaiyuan monasteries and a National Key Cultural Relic. Its symmetrical courtyard layout layers Tang foundations with Song, Yuan, Ming, and Qing artistry, crowned by colorful Chaoshan inlaid-porcelain (qianci) roof ridges and housing relics including a Song bronze bell, a Yuan stone censer, and a Ming gilded wooden pagoda.",
+      "visit_minutes": 60,
+      "best_time_zh": "上午08:30-10:30香客与团客相对较少，光影打在红墙与屋脊嵌瓷上极佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cz_paifang_street",
+      "city": "chaozhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "潮州牌坊街",
+      "name_en": "Chaozhou Paifang Street (Archway Street)",
+      "aliases_zh": [
+        "牌坊街",
+        "太平路牌坊街"
+      ],
+      "aliases_en": [
+        "Paifang Street",
+        "Taiping Road Archway Street"
+      ],
+      "address_zh": "广东省潮州市湘桥区太平路（潮州古城中心中轴线）",
+      "address_en": "Taiping Road, Xiangqiao District, Chaozhou, Guangdong",
+      "address_source": null,
+      "district_zh": "湘桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.unesco.org/en/creative-cities/chaozhou"
+        ]
+      },
+      "official_url": "https://www.gdfao.gov.cn/zwgk/zdly/czs/content/post_1333422.html",
+      "sources": [
+        "https://www.gdfao.gov.cn/zwgk/zdly/czs/content/post_1333422.html",
+        "https://www.moj.gov.cn/pub/sfbgwapp/jryw/202308/t20230814_484391.html",
+        "https://www.gdwsw.gov.cn/wsgdsdjy/content/post_25803.html",
+        "https://www.unesco.org/en/creative-cities/chaozhou"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "老城区主干道白天与晚间客流密集，建议全程步行或换乘古城观光电瓶车；小摊贩多使用支付宝/微信扫码支付，提前绑定国际银行卡会非常顺手。",
+      "subcategory": "street",
+      "hours_zh": "全天24小时开放（沿街店铺、茶馆与小吃档多在 09:00-22:30 左右营业）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式免费历史步行街，无需购票或预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "23座明清石牌坊与南洋骑楼交织的潮州古城中轴步行街，世界美食之都核心逛吃地标。",
+      "intro_short_en": "Pedestrian spine of Chaozhou Old Town lined with 23 stone memorial arches.",
+      "intro_long_zh": "位于潮州古城太平路至东门街一带的牌坊街，矗立着23座纪念历代潮州贤达与科举功名的明清风格石牌坊，并与中西合璧的南洋骑楼群及51条纵横古街巷相连。作为联合国教科文组织「世界美食之都」潮州最具烟火气的窗口，这里汇聚了工夫茶馆、潮绣与潮州木雕手工艺铺，以及鸭母捻、咸水粿、腐乳饼、潮汕卤鹅等经典小吃；深入两侧的甲第巷、义井巷等支巷还能避开人流，感受本地居民日常。",
+      "intro_long_en": "Running along Taiping Road through the heart of Chaozhou Old Town, Paifang Street showcases 23 monumental stone memorial archways honoring Ming- and Qing-era scholars and officials, framed by early-20th-century Nanyang-style shophouse arcades and 51 traditional side alleys.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午避人流拍石牌坊与古巷，或傍晚17:00至21:30赏亮灯夜景并一站式品尝潮州小吃",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

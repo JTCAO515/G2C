@@ -1,0 +1,884 @@
+{
+  "version": "g2c-places.1",
+  "city": "ganzhou",
+  "places": [
+    {
+      "id": "pl_ganzhou_ancient_pontoon_bridge",
+      "city": "ganzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "赣州古浮桥（东河浮桥）",
+      "name_en": "Ganzhou Ancient Pontoon Bridge",
+      "aliases_zh": [
+        "东河浮桥",
+        "建春门浮桥",
+        "惠民桥"
+      ],
+      "aliases_en": [
+        "Donghe Floating Bridge",
+        "Jianchun Gate Pontoon Bridge",
+        "Huimin Bridge"
+      ],
+      "address_zh": "江西省赣州市章贡区建春门外贡江江面（连接老城与水东镇）",
+      "address_en": "Across the Gong River outside Jianchun Gate, Zhanggong District, Ganzhou, Jiangxi",
+      "address_source": null,
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://dag.ganzhou.gov.cn/gzdaj/c102013/201306/65a97870d3e845978fe9467a42c31020.shtml",
+      "sources": [
+        "https://dag.ganzhou.gov.cn/gzdaj/c102013/201306/65a97870d3e845978fe9467a42c31020.shtml",
+        "https://wlj.ganzhou.gov.cn/whgdxwcblyj/tzgg/202610/3553160a8e524712a5d6d3fad7621ae2.shtml",
+        "https://china.chinadaily.com.cn/a/202412/04/WS674fd02ca310b59111da6f33.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "露天在用通道无固定闭园时刻，hours_zh 留 null；桥面略随水流晃动且有电瓶车通行，拍照时请靠边礼让行人。",
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "全天免费通行，无需购票或预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于宋代、百余只木舟缆绳相连的活态古浮桥，横跨贡江延续至今。",
+      "intro_short_en": "Living Song-era floating bridge of 100+ chained wooden boats still spanning Gong River.",
+      "intro_long_zh": "建春门外的东河浮桥（学名惠民桥）始建于南宋乾道年间，由百余只木船以缆绳相连组成约400米江面通道，历经八百余年至今仍服务当地居民日常往来。从赣州西站打车约30-40分钟可达建春门，步行跨桥能感受轻微江浪起伏，并与宋代古城墙、灶儿巷无缝串联成老城慢游主线。",
+      "intro_long_en": "Built during the Southern Song dynasty outside Jianchun Gate, this ~400-meter pontoon bridge links over 100 wooden boats with iron cables across the Gong River and remains in daily local use. About 30–40 min by taxi from Ganzhou West HSR Station; pair it on foot with the Song City Wall and Zao'er Alley. Watch for motorbikes and occasional temporary openings for passing boats or floodwater.",
+      "visit_minutes": 45,
+      "best_time_zh": "清晨07:00-09:00看本地早市烟火或傍晚日落前后拍江面倒影",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ganzhou_bajing_pavilion",
+      "city": "ganzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "八境台",
+      "name_en": "Bajing Pavilion",
+      "aliases_zh": [
+        "八境公园",
+        "赣州八境台"
+      ],
+      "aliases_en": [
+        "Eight Views Pavilion",
+        "Bajing Terrace",
+        "Bajing Park"
+      ],
+      "address_zh": "江西省赣州市章贡区老城东北隅章江与贡江汇合处（八境公园古城墙上）",
+      "address_en": "Confluence of Zhang & Gong Rivers on the Song City Wall, Zhanggong District, Ganzhou",
+      "address_source": null,
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wlj.ganzhou.gov.cn/whgdxwcblyj/c103357/202211/c278bec049c74d5d904ff6f4a2ab08c4.shtml",
+      "sources": [
+        "https://wlj.ganzhou.gov.cn/whgdxwcblyj/c103357/202211/c278bec049c74d5d904ff6f4a2ab08c4.shtml",
+        "https://dag.ganzhou.gov.cn/gzdaj/c102013/201306/65a97870d3e845978fe9467a42c31020.shtml",
+        "https://wlj.ganzhou.gov.cn/whgdxwcblyj/tzgg/202607/50e4a289d1e142a293f3963c83567f9f.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方4A名录页未单列登台室内的季节性开关门钟点，故 hours_zh 留 null；建议沿古城墙自建春门步行至八境台再衔接郁孤台。",
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "八境公园及外观免费开放，登台开放时段以现场公示为准",
+        "booking_url": null
+      },
+      "intro_short_zh": "雄踞章贡二水汇流处古城墙上的北宋名台，因苏轼题咏《虔州八境图》传世。",
+      "intro_short_en": "Northern Song riverside pavilion where the Zhang and Gong rivers merge into the Gan.",
+      "intro_long_zh": "始建于北宋嘉祐年间，由虔州知州孔宗翰筑台绘《虔州八境图》并请苏轼题诗八首，开创中国“城市八景”文化先河。高台雄踞老城东北角龟角尾城墙上，可俯瞰章江、贡江合流成赣江的壮阔三江口。距郁孤台与涌金门均可沿宋代古城墙步行抵达，从赣州西站打车约35分钟。",
+      "intro_long_en": "Founded in the Northern Song dynasty by Prefect Kong Zonghan and immortalized by poet Su Shi's Eight Views of Qianzhou, this tiered pavilion crowns the northeast corner of the Song City Wall right where the Zhang and Gong rivers merge to form the Gan River. Easily linked on foot along the wall from Yugutai and Jianchun Gate, or ~35 min by taxi from Ganzhou West HSR Station.",
+      "visit_minutes": 60,
+      "best_time_zh": "晴朗午后至日落前登城观三江合流与晚霞亮灯",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ganzhou_confucian_temple",
+      "city": "ganzhou",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "赣州文庙",
+      "name_en": "Ganzhou Confucian Temple",
+      "aliases_zh": [
+        "赣县文庙",
+        "赣州府学文庙"
+      ],
+      "aliases_en": [
+        "Ganzhou Confucius Temple",
+        "Ganzhou Wenmiao"
+      ],
+      "address_zh": "江西省赣州市章贡区厚德路42号",
+      "address_en": "No. 42 Houde Road, Zhanggong District, Ganzhou, Jiangxi",
+      "address_source": "official",
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wlj.ganzhou.gov.cn/whgdxwcblyj/gbdw/202012/03ed3ab49d3c4f0b92f6f0c2fd2f6875.shtml",
+      "sources": [
+        "https://wlj.ganzhou.gov.cn/whgdxwcblyj/gbdw/202012/03ed3ab49d3c4f0b92f6f0c2fd2f6875.shtml",
+        "https://wlj.ganzhou.gov.cn/whgdxwcblyj/tzgg/202607/50e4a289d1e142a293f3963c83567f9f.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "赣州市文广旅局国保单位专页明文核实“厚德路42号”门牌与1777年重建格局；官方页未列固定开放钟点，故 hours_zh 留 null。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费参观，具体入内时段与闭馆调整以现场公示为准",
+        "booking_url": null
+      },
+      "intro_short_zh": "江西现存规模最宏大的清代县学文庙，大成殿罕见采用青花与黄绿釉瓷瓦。",
+      "intro_short_en": "Jiangxi's grandest Qing Confucian temple, prized for rare glazed & blue-and-white tiles.",
+      "intro_long_zh": "位于老城厚德路42号，现存建筑群为清乾隆四十二年（1777年）重建，占地约1.3万平方米，沿中轴保留万仞宫墙、棂星门、泮池、大成殿及魁星阁，并藏有明永乐四年千斤大铜钟。大成殿屋面采用罕见的高温黄绿釉瓷瓦、彩瓷宝顶与青花瓷屋脊，距福寿沟博物馆仅数分钟步程，极适合顺路探访。",
+      "intro_long_en": "Rebuilt in 1777 on No. 42 Houde Road, this National Key Cultural Relic is Jiangxi's largest preserved Qing-era county Confucian temple (~13,000 sqm). Highlights include Lingnan-influenced curved gables, a 1406 Ming bronze bell, and Dacheng Hall's extraordinary high-fired yellow-green glazed tiles and blue-and-white porcelain roof ridges. Just minutes on foot from Fushougou Museum.",
+      "visit_minutes": 45,
+      "best_time_zh": "上午光线柔和时细看大成殿青花瓷屋脊与雕花木栱，顺步串联福寿沟博物馆",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ganzhou_fushougou_museum",
+      "city": "ganzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "赣州福寿沟博物馆",
+      "name_en": "Ganzhou Fushougou Drainage Museum",
+      "aliases_zh": [
+        "福寿沟博物馆",
+        "福寿沟地下排水系统遗址"
+      ],
+      "aliases_en": [
+        "Fushougou Museum",
+        "Ganzhou Ancient Drainage System Museum"
+      ],
+      "address_zh": "江西省赣州市章贡区厚德路北侧罗家巷一带（江南宋城历史文化旅游区内）",
+      "address_en": "Luojia Alley off north Houde Road (Jiangnan Song City), Zhanggong District, Ganzhou",
+      "address_source": null,
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wlj.ganzhou.gov.cn/whgdxwcblyj/gbdw/202012/4d864ad0ab5349fea8c78216c9721e75.shtml",
+      "sources": [
+        "https://wlj.ganzhou.gov.cn/whgdxwcblyj/gbdw/202012/4d864ad0ab5349fea8c78216c9721e75.shtml",
+        "https://wlj.ganzhou.gov.cn/whgdxwcblyj/c103357/202211/c278bec049c74d5d904ff6f4a2ab08c4.shtml",
+        "https://wlj.ganzhou.gov.cn/whgdxwcblyj/c103355/202104/d36e55bbf0de4708a4a795451f7627e4.shtml",
+        "https://www.news.cn/local/20250708/79b289cf9fe84f2fa314e84f7783e3c6/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方文保页未直接列示博物馆具体开门钟点与精确门牌号（第三方常混标厚德路22号与20-7号），严守零编造红线将 hours_zh 与 address_source 留 null；同片区魏家大院（省级文保）可连游。",
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费开放，建议经江南宋城或场馆官方微信预约并携护照原件核验",
+        "booking_url": null
+      },
+      "intro_short_zh": "揭秘千年仍在运转的北宋地下排水与单向水窗工程奇迹，紧邻清代魏家大院。",
+      "intro_short_en": "Museum explaining Ganzhou's still-working Song underground drainage & floodgate marvel.",
+      "intro_long_zh": "福寿沟创设不晚于北宋熙宁年间（知州刘彝主持增设水窗），原管沟总长逾12.6公里，巧妙利用地形高差、城内池塘蓄洪与单向防倒灌“水窗”，令赣州古城历经千年仍“暴雨不涝”。博物馆建于老城厚德路与罗家巷历史原构段旁，紧邻省级文保清代民居群魏家大院，从赣州西站打车约30-35分钟即可一并深度参观。",
+      "intro_long_en": "Dating to at least the Northern Song dynasty, Fushougou (>12.6 km original brick drains) combines gravity grading, retention ponds, and one-way floodgates ('water windows') to keep old Ganzhou flood-free for a millennium—parts still work today. Set along Houde Rd/Luojia Alley beside the Qing-era Wei Family Mansion (~30–35 min by taxi from Ganzhou West HSR); bring your passport and confirm hours locally.",
+      "visit_minutes": 75,
+      "best_time_zh": "周二至周日白天前往（出行前先确认周一是否闭馆），可顺步游览魏家大院与赣州文庙",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ganzhou_guanxi_new_walled_village",
+      "city": "ganzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "关西新围",
+      "name_en": "Guanxi New Walled Village",
+      "aliases_zh": [
+        "关西围景区",
+        "龙南关西新围",
+        "赣南客家围屋"
+      ],
+      "aliases_en": [
+        "Guanxi Xinwei",
+        "Guanxi Hakka Walled House",
+        "Longnan Hakka Weiwu"
+      ],
+      "address_zh": "江西省赣州市龙南市关西镇关西村",
+      "address_en": "Guanxi Village, Guanxi Town, Longnan City, Ganzhou, Jiangxi",
+      "address_source": null,
+      "district_zh": "龙南市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.jxln.gov.cn/lnzf/c103681/202509/339291f127644234b03dbf97406aff2f.shtml",
+      "sources": [
+        "https://www.jxln.gov.cn/lnzf/c103681/202509/339291f127644234b03dbf97406aff2f.shtml",
+        "https://www.jxln.gov.cn/lnxxxgk/lvyouh/202603/0815171becda4813b93024846b6b6ff9.shtml",
+        "https://www.news.cn/local/20250717/58ce14736176496792f8ddef25f7ecee/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "龙南市政府官网与新华网核实376座围屋及关西新围国保地位；官方页未列明实时门票价格与营业时间，严守零编造红线将 price_cny 与 hours_zh 留 null。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口或龙南官方文旅渠道购票（票价以现场公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "龙南“世界围屋之都”代表作，清代“国”字形客家方围城堡，九井十八厅格局严密。",
+      "intro_short_en": "Monumental Qing Hakka square fortress-mansion in Longnan, heart of China's weiwu.",
+      "intro_long_zh": "龙南现存376座客家围屋（占赣南七成以上），其中关西新围建于清嘉庆三年（1798年）、历时29年完工，呈严整“国”字形方围，集宗祠、居室与四角炮楼防卫于一体，被誉为“东方古罗马城堡”。从赣州西站乘赣深高铁至龙南东站约40分钟，出站打车约25-30分钟可达，亦可顺游杨村燕翼围。",
+      "intro_long_en": "Longnan preserves 376 Hakka walled houses (over 70% of Gannan's total), crowned by Guanxi New Walled Village—begun in 1798 and built over 29 years into a vast symmetrical square fortress blending ancestral halls, courtyards, and corner gun towers. Take a ~40-min bullet train on the Ganzhou–Shenzhen HSR from Ganzhou West to Longnan East Station, then a ~25–30 min taxi; bring your passport and confirm current admission at the gate.",
+      "visit_minutes": 120,
+      "best_time_zh": "上午抵龙南东站游览关西新围，下午充裕可包车顺访杨村燕翼围",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ganzhou_hampton_by_hilton_zhangjiang",
+      "city": "ganzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "赣州章江新区希尔顿欢朋酒店",
+      "name_en": "Hampton by Hilton Ganzhou Zhangjiang New Area",
+      "aliases_zh": [
+        "赣州希尔顿欢朋酒店"
+      ],
+      "aliases_en": [
+        "Hampton Ganzhou Zhangjiang New Area"
+      ],
+      "address_zh": "江西省赣州市章贡区赣江源大道与宁都路交汇处",
+      "address_en": "Intersection of Ganjiangyuan Ave & Ningdu Rd, Zhangjiang New Area, Zhanggong, Ganzhou",
+      "address_source": null,
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/kowowhx-hampton-ganzhou-zhangjiang-new-area/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/kowowhx-hampton-ganzhou-zhangjiang-new-area/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/kowowhx-hampton-ganzhou-zhangjiang-new-area/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "遵循不采信第三方实时房价原则，price_band 留 null；亦可选水东镇IHG旗下赣州七鲤古镇皇冠假日酒店（虔东大道188号）作度假备选。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "章江新区CBD希尔顿欢朋酒店，英文官网直订、涉外入住流程规范省心。",
+      "intro_short_en": "Modern Hilton upper-midscale hotel in Zhangjiang CBD with direct English booking.",
+      "intro_long_zh": "位于章贡区章江新区核心商务带（赣江源大道与宁都路交汇处），靠近万象城商圈与赣州市博物馆，打车前往江南宋城古城墙及古浮桥约15-20分钟，往返赣州西站约25-30分钟。作为希尔顿集团全球可查物业（代码kowowhx），配备热早餐、免费Wi-Fi与健身房，对外宾持护照登记入住友好度高。",
+      "intro_long_en": "Located in Ganzhou's modern Zhangjiang New Area CBD near MixC shopping mall and Ganzhou Museum, roughly 15–20 min by taxi from the Song City Wall and 25–30 min from Ganzhou West HSR Station. Directly bookable on Hilton's English portal (property code kowowhx) with hot breakfast, fitness room, and reliable foreign passport check-in; confirm foreign card acceptance on-site or prepay online.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "希尔顿欢朋国际连锁标准，支持Hilton英文官网预订及外宾护照规范登记",
+        "international_brand": "Hilton (Hampton by Hilton)",
+        "evidence_zh": "Hilton全球英文官网物业页（kowowhx）核实在营及国际品牌涉外接待标准",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/kowowhx-hampton-ganzhou-zhangjiang-new-area/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ganzhou_huangjin_airport",
+      "city": "ganzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "赣州黄金机场",
+      "name_en": "Ganzhou Huangjin Airport",
+      "aliases_zh": [
+        "黄金机场",
+        "赣州机场"
+      ],
+      "aliases_en": [
+        "Ganzhou Airport",
+        "KOW Airport"
+      ],
+      "address_zh": "江西省赣州市南康区凤岗镇峨眉村",
+      "address_en": "Emei Village, Fenggang Town, Nankang District, Ganzhou, Jiangxi",
+      "address_source": null,
+      "district_zh": "南康区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ganzhou.gov.cn/zfxxgk/c145218/202312/4998a07f119e4e69a0216b3dd745ca75.shtml",
+      "sources": [
+        "https://www.ganzhou.gov.cn/zfxxgk/c145218/202312/4998a07f119e4e69a0216b3dd745ca75.shtml",
+        "https://swj.ganzhou.gov.cn/gzsswj/c103276/202201/5d351e7890df419a9464483b58d1ead5.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "赣州市政府高铁空港新区规划与市商务局市情页核实枢纽定位；机场无独立HTTPS官网故 official_url 留 null，320路与T2实操由民航网交叉印证。",
+      "hub_type": "airport",
+      "code": "KOW",
+      "terminals": [
+        {
+          "name": "T2航站楼",
+          "note_zh": "主力客运航站楼，办理国内航班值机与到达，出站衔接320路西站专线、D4快线及出租车",
+          "note_en": "Main passenger terminal for domestic departures/arrivals, connecting to Bus 320 (HSR), D4 express bus, and taxis."
+        }
+      ],
+      "to_city_zh": [
+        "空铁联运：到达厅外乘320路点对点公交专线直达赣州西站（约10-15分钟）。",
+        "进城公交：乘D4路快速公交或K6路等前往章贡主城区及章江新区。",
+        "出租车/网约车：前往江南宋城老城区或章江新区约25-35分钟（视路况）。"
+      ],
+      "to_city_en": [
+        "Air-rail transfer: take point-to-point Bus 320 outside Arrivals directly to Ganzhou West HSR Station (~10–15 min).",
+        "City bus: take D4 express bus or K6 toward Zhangjiang New Area and central Zhanggong.",
+        "Taxi/DiDi: ~25–35 min to downtown hotels or the Song City historic quarter."
+      ],
+      "foreigner_tips_zh": [
+        "赣州黄金机场为国内支线机场，外籍旅客请先经广州、深圳、上海或厦门等国际口岸入境后再转乘国内航班或京港高铁抵赣。",
+        "注意赣州市另有瑞金机场（JRJ），购票时请核对机场代码为 KOW（赣州黄金机场）。"
+      ],
+      "foreigner_tips_en": [
+        "KOW is primarily a domestic airport and not a 240h visa-free transit entry port; enter China via Shenzhen, Guangzhou, Shanghai, or Xiamen first.",
+        "Double-check IATA code KOW when booking—Ganzhou also has a separate regional airport in Ruijin (JRJ)."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ganzhou_jin_jiang_international_hotel",
+      "city": "ganzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "赣州锦江国际酒店",
+      "name_en": "Ganzhou Jin Jiang International Hotel",
+      "aliases_zh": [
+        "锦江国际酒店（赣州经开万达广场店）"
+      ],
+      "aliases_en": [
+        "Jinjiang International Hotel Ganzhou"
+      ],
+      "address_zh": "江西省赣州市章贡区金东北路88号",
+      "address_en": "No. 88 Jindong North Road, Zhanggong District, Ganzhou, Jiangxi",
+      "address_source": "official",
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.radissonhotels.com/en-us/hotels/ganzhou-jin-jiang-international-hotel"
+        ]
+      },
+      "official_url": "https://www.radissonhotels.com/en-us/hotels/ganzhou-jin-jiang-international-hotel",
+      "sources": [
+        "https://www.radissonhotels.com/en-us/hotels/ganzhou-jin-jiang-international-hotel"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "遵循不采信第三方实时房价原则，price_band 留 null；外卡刷卡细则未在检索摘要明文确认，foreign_cards 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "章江畔西班牙园林风五星级涉外酒店，直连丽笙全球英文预订网络。",
+      "intro_short_en": "Five-star riverfront garden hotel along the Zhang River on Radisson's global network.",
+      "intro_long_zh": "坐落于章贡区金东北路88号、紧邻章江滨江步道与绿地园林，共设346间带观景阳台的客房与套房，配有室内外泳池、健身中心及主打地道赣南客家菜的中餐厅。酒店纳入Radisson与锦江国际合作英文官网体系，外宾护照登记成熟，打车约15-20分钟抵宋代古城墙、约20-25分钟抵赣州西站。",
+      "intro_long_en": "Set inside landscaped gardens along the Zhangjiang riverfront boardwalk at 88 Jindong North Road, this 346-room five-star hotel features Spanish-inspired architecture, private balconies, indoor and outdoor pools, fitness facilities, and an acclaimed Hakka restaurant. Bookable via Radisson Hotels' English portal (~15–20 min by taxi to the Song City Wall, ~20–25 min to Ganzhou West Station).",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "老牌五星级涉外酒店并接入Radisson全球英文预订体系，外宾护照办理与英语沟通较成熟",
+        "international_brand": "Jin Jiang International / Radisson Hotel Group Partner",
+        "evidence_zh": "Radisson Hotels英文官网专页核实金东北路88号地址、346间客房及涉外直订渠道",
+        "evidence": [
+          "https://www.radissonhotels.com/en-us/hotels/ganzhou-jin-jiang-international-hotel"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ganzhou_museum",
+      "city": "ganzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "赣州市博物馆",
+      "name_en": "Ganzhou Museum",
+      "aliases_zh": [
+        "赣博",
+        "赣州市博物馆新馆"
+      ],
+      "aliases_en": [
+        "Ganzhou Municipal Museum"
+      ],
+      "address_zh": "江西省赣州市章贡区赣康路与长宁路交叉口南侧（城市中央生态公园西侧）",
+      "address_en": "South of Gankang Rd & Changning Rd (west of Central Eco-Park), Zhanggong, Ganzhou",
+      "address_source": null,
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gzsbwg.cn/",
+      "sources": [
+        "https://www.gzsbwg.cn/",
+        "https://www.gzsbwg.cn/about_35/",
+        "https://www.gzsbwg.cn/about_37/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守 ADR-0018 官方独家场馆规范（partner_links: false, official_only: true）；开放时间、限流1万人与禁带饮品条款均直采自官网参观须知页（HTTP 200）。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00-17:00（16:30停止入馆）；周一闭馆（法定假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "微信“赣州市博物馆”官方公众号免费实名预约并出示护照原件",
+        "booking_url": "https://www.gzsbwg.cn/about_37/"
+      },
+      "intro_short_zh": "国家一级免费博物馆，系统解读“客家摇篮”迁徙史、七里镇窑宋瓷与赣南历史。",
+      "intro_short_en": "Free Grade-1 museum tracing Hakka migration, Song Qilizhen ceramics & southern Jiangxi.",
+      "intro_long_zh": "位于章江新区城市中央生态公园西侧，建筑面积2.85万平方米，藏品2万余件（珍贵文物2505件/套）。常设《客家摇篮-赣州》是外国旅客在去龙南看围屋前最值得先读的导论，亦展陈七里镇窑宋代褐釉乳钉罐、东汉谒拜图砖及室内植物园。馆方规定禁带水及饮料入馆（提供免费饮用水），打车距赣州西站约25分钟。",
+      "intro_long_en": "Set beside Central Eco-Park in Zhangjiang New Area, this Grade-1 national museum houses 20,000+ artifacts. Its 'Cradle of the Hakka' gallery provides essential cultural context before visiting Longnan's walled villages, alongside Song-era Qilizhen kiln ceramics and an indoor botanical wing. Strictly free via the official WeChat account (closed Mondays; 16:30 last entry; bring passport; no outside drinks—free water inside).",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周五上午09:30-11:30入馆清静，适合安排在前往龙南围屋之前",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ganzhou_song_city_wall",
+      "city": "ganzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "赣州宋代古城墙",
+      "name_en": "Ganzhou Song Dynasty City Wall",
+      "aliases_zh": [
+        "赣州古城墙",
+        "赣州城墙",
+        "宋代砖城墙"
+      ],
+      "aliases_en": [
+        "Ganzhou Ancient City Wall",
+        "Song Brick City Wall"
+      ],
+      "address_zh": "江西省赣州市章贡区老城区章江与贡江沿岸（建春门、涌金门至八境台段）",
+      "address_en": "Along the Zhang and Gong riverbanks (Jianchun Gate to Bajing Pavilion), Zhanggong, Ganzhou",
+      "address_source": null,
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wlj.ganzhou.gov.cn/whgdxwcblyj/c103357/202211/c278bec049c74d5d904ff6f4a2ab08c4.shtml",
+      "sources": [
+        "https://wlj.ganzhou.gov.cn/whgdxwcblyj/c103357/202211/c278bec049c74d5d904ff6f4a2ab08c4.shtml",
+        "https://wlj.ganzhou.gov.cn/whgdxwcblyj/gbdw/202012/4d864ad0ab5349fea8c78216c9721e75.shtml",
+        "https://www.news.cn/local/20250708/79b289cf9fe84f2fa314e84f7783e3c6/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "露天城垣无固定围栏闭园时刻，hours_zh 留 null；老城墙石砖高低不平，雨天防滑并留意临江护栏安全。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "全天免费开放的露天宋代砖城墙，无需购票或预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "国内罕见完整保存的北宋砖城墙，3.6公里江畔城垣留存历代纪年铭文砖。",
+      "intro_short_en": "China's rare surviving Northern Song brick city wall with stamped historic bricks.",
+      "intro_long_zh": "始建于汉、北宋嘉祐至熙宁年间包砖定型的赣州古城墙全长约3.6公里，与地下福寿沟共同构成古代军事防御与防洪排涝奇迹。最大看点是砖面上清晰可见自北宋熙宁至明清的工匠与纪年铭文（古代“物勒工名”质检实物）。建议自建春门出发，沿江徒步经涌金门、八境台至郁孤台，一次串起整座“活态宋城博物馆”。",
+      "intro_long_en": "Stretching ~3.6 km along the Zhang and Gong rivers, Ganzhou's fortress wall is China's best-preserved Northern Song brick city wall, engineered alongside the Fushougou drains for flood defense. Look closely at the gray bricks to spot stamped dynasty dates and kiln-maker names—an ancient quality-control record. Free 24/7; walk from Jianchun Gate past Yongjin Gate and Bajing Pavilion toward Yugutai (~30–35 min by taxi from Ganzhou West Station).",
+      "visit_minutes": 120,
+      "best_time_zh": "16:00-19:30沿城墙逆时针漫步，吹江风看落日与古城夜景亮灯",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ganzhou_tongtianyan",
+      "city": "ganzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "通天岩风景名胜区",
+      "name_en": "Tongtianyan Grottoes Scenic Area",
+      "aliases_zh": [
+        "通天岩石窟",
+        "江南第一石窟"
+      ],
+      "aliases_en": [
+        "Tongtianyan Caves",
+        "Tongtian Rock Grottoes"
+      ],
+      "address_zh": "江西省赣州市章贡区水西镇黄沙村（赣州城西北郊约6.8公里105国道旁）",
+      "address_en": "Huangsha Village, Shuixi Town (~6.8 km NW via G105), Zhanggong District, Ganzhou",
+      "address_source": null,
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wlj.ganzhou.gov.cn/whgdxwcblyj/c103357/202211/552e233ee7e648a39df0468b30d6e8a4.shtml",
+      "sources": [
+        "https://wlj.ganzhou.gov.cn/whgdxwcblyj/c103357/202211/552e233ee7e648a39df0468b30d6e8a4.shtml",
+        "https://tw.chinadaily.com.cn/a/202409/03/WS66d66cada310a792b3ab9fb3.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "赣州市文广旅局4A景区官方页核实359尊造像、128品题刻及五大岩洞史实；官方页未标注票价与具体闭园时刻，故 price_cny 与 hours_zh 留 null。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口或官方线上渠道购票（票价以现场公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "丹霞林壑间的“江南第一石窟”，留存359尊唐宋造像与王阳明讲学遗迹。",
+      "intro_short_en": "Southern China's largest Song rock-carving site set in lush red-sandstone Danxia hills.",
+      "intro_long_zh": "位于赣州城西北郊约6.8公里、105国道旁，占地6平方公里，集丹霞红岩与石窟艺术于一体。开凿于唐、兴盛于北宋，现存忘归岩、龙虎岩、观心岩、通天岩、翠微岩五处唐宋石龛造像359尊及宋至民国摩崖题刻128品，明代大儒王阳明曾于观心岩结庐讲学。从章贡老城或赣州西站打车均约20-25分钟。",
+      "intro_long_en": "Set in forested red-sandstone Danxia cliffs 6.8 km northwest of central Ganzhou off G105, Tongtianyan preserves 359 Tang-to-Song Buddhist cliff statues and 128 rock inscriptions across five grotto zones—southern China's largest such complex. Ming philosopher Wang Yangming also lectured at Guanxin Cave. ~20–25 min by taxi from downtown or Ganzhou West HSR; bring your passport and confirm seasonal hours and fare at the gate.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午08:30-11:30山林阴凉清爽，避开正午日晒与午后雷阵雨",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ganzhou_west_railway_station",
+      "city": "ganzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "赣州西站",
+      "name_en": "Ganzhou West Railway Station",
+      "aliases_zh": [
+        "高铁赣州西站",
+        "赣州高铁西站"
+      ],
+      "aliases_en": [
+        "Ganzhou West HSR Station",
+        "Ganzhouxi Railway Station"
+      ],
+      "address_zh": "江西省赣州市经开区凤岗镇新时代大道赣州西站",
+      "address_en": "Xinshidai Avenue, Fenggang Town, Ganzhou Economic Dev. Zone, Ganzhou, Jiangxi",
+      "address_source": null,
+      "district_zh": "赣州经开区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.12306.cn/en/faq.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.12306.cn/en/faq.html",
+        "https://www.ganzhou.gov.cn/zfxxgk/c145218/202312/4998a07f119e4e69a0216b3dd745ca75.shtml",
+        "https://www.gz.gov.cn/xw/jrgz/content/mpost_7958208.html",
+        "https://tt.jxnews.com.cn/news/2640028?app=csp"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "广州市政府官网确认赣深高铁广州东—赣州西最快3小时13分；江西新闻客户端确认站内便捷换乘已启用；赣州市无地铁故 nearest_metro 留 null。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出租车/网约车：往章江新区酒店约20-25分钟，往江南宋城老城区约30-35分钟。",
+        "公交接驳：站前枢纽可乘D2路、D10路等快速公交及常规线路进城。",
+        "空铁联运：乘320路点对点公交专线约10-15分钟直达赣州黄金机场。"
+      ],
+      "to_city_en": [
+        "Taxi/DiDi: ~20–25 min to Zhangjiang New Area hotels, ~30–35 min to the Song City old quarter.",
+        "City bus: catch express buses (such as D2/D10) from the station plaza toward downtown.",
+        "To airport: ride Bus 320 directly to Ganzhou Huangjin Airport (KOW) in ~10–15 min."
+      ],
+      "foreigner_tips_zh": [
+        "在12306英文版购票时请选“Ganzhouxi（赣州西）”而非普速“Ganzhou（赣州）”；外籍护照经核验可直接刷护照进出检票闸机。",
+        "中转旅客可走站内便捷换乘通道直达候车厅，无需出站二次安检。"
+      ],
+      "foreigner_tips_en": [
+        "Book 'Ganzhouxi' (Ganzhou West) rather than the older conventional 'Ganzhou' station on 12306 English; verified foreign passports scan directly at e-gates.",
+        "Transferring between HSR trains? Follow the in-station transfer channel (便捷换乘) straight to the waiting hall."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ganzhou_yugutai",
+      "city": "ganzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "郁孤台历史文化街区（郁孤台）",
+      "name_en": "Yugutai Historic Cultural Block & Pavilion",
+      "aliases_zh": [
+        "郁孤台",
+        "郁孤台公园",
+        "江南宋城历史文化街区"
+      ],
+      "aliases_en": [
+        "Yugutai Pavilion",
+        "Jiangnan Song City Historic Quarter"
+      ],
+      "address_zh": "江西省赣州市章贡区老城区西北部贺兰山顶（江南宋城历史文化旅游区内）",
+      "address_en": "Helan Hilltop, NW Old Town (Jiangnan Song City), Zhanggong District, Ganzhou",
+      "address_source": null,
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wlj.ganzhou.gov.cn/whgdxwcblyj/c103357/202211/c278bec049c74d5d904ff6f4a2ab08c4.shtml",
+      "sources": [
+        "https://wlj.ganzhou.gov.cn/whgdxwcblyj/c103357/202211/c278bec049c74d5d904ff6f4a2ab08c4.shtml",
+        "https://jx.chinadaily.com.cn/a/202401/04/WS65960fb6a310af3247ffac44.html",
+        "https://www.news.cn/local/20240609/3294c850d41d4c6f9dbcd3bc6ec49be2/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方4A名录页（2026-02）与新华网、中国日报网核实国家级旅游休闲街区定位；官方页未列登台楼阁精确开关门钟点，故 hours_zh 留 null。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "街区免费开放；登台及夜游演艺以景区现场或官方公众号公示为准",
+        "booking_url": null
+      },
+      "intro_short_zh": "辛弃疾千古名篇诞生地与江南宋城核心夜游街区，登台俯瞰老城与江岸光影。",
+      "intro_short_en": "Hilltop pavilion famed for Xin Qiji's poetry, anchoring lively Jiangnan Song City.",
+      "intro_long_zh": "郁孤台坐落于赣州老城西北贺兰山顶，始建于唐代，南宋词人辛弃疾在此写下“郁孤台下清江水”“青山遮不住，毕竟东流去”而名动天下。如今以郁孤台为核心打造的江南宋城历史文化街区获评国家级旅游休闲街区，聚集非遗馆、阳明书院、茶楼与夜间光影巡游，与宋代古城墙、八境台步行相连，极适合傍晚至夜间沉浸慢游。",
+      "intro_long_en": "Perched atop Helan Hill in northwest old town, Tang-founded Yugutai Pavilion achieved literary immortality through Southern Song poet Xin Qiji's verses on the river below. Today it anchors Jiangnan Song City—a National Tourism & Leisure Quarter filled with restored alleys, intangible-heritage workshops, teahouses, and evening light shows. Walk directly along the Song City Wall to Bajing Pavilion (~30 min by taxi from Ganzhou West Station).",
+      "visit_minutes": 120,
+      "best_time_zh": "17:00后登台看落日，天黑后顺游军门楼与江南宋城夜景演艺",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_ganzhou_zaoer_alley",
+      "city": "ganzhou",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "灶儿巷",
+      "name_en": "Zao'er Alley",
+      "aliases_zh": [
+        "皂儿巷",
+        "灶儿巷历史文化街区"
+      ],
+      "aliases_en": [
+        "Zao'er Lane",
+        "Zaoer Alley Historic Quarter"
+      ],
+      "address_zh": "江西省赣州市章贡区和平路灶儿巷（江南宋城历史文化旅游区内，近建春门）",
+      "address_en": "Zao'er Alley off Heping Road (near Jianchun Gate), Zhanggong District, Ganzhou",
+      "address_source": null,
+      "district_zh": "章贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wlj.ganzhou.gov.cn/whgdxwcblyj/c103357/202211/c278bec049c74d5d904ff6f4a2ab08c4.shtml",
+      "sources": [
+        "https://wlj.ganzhou.gov.cn/whgdxwcblyj/c103357/202211/c278bec049c74d5d904ff6f4a2ab08c4.shtml",
+        "https://wlj.ganzhou.gov.cn/whgdxwcblyj/tzgg/202607/50e4a289d1e142a293f3963c83567f9f.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "开放式居民老巷无固定开关门钟点，hours_zh 留 null；巷内清代院落客家菜馆“董府”适合正餐打卡（具体餐点与营业时间以到店为准）。",
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式明清历史古巷，免费游览，无需预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "建春门畔青石板明清古巷，汇集客家、徽派与骑楼风貌及老宅客家菜馆。",
+      "intro_short_en": "Cobblestone Ming–Qing merchant lane near Jianchun Gate with Hakka & Huizhou facades.",
+      "intro_long_zh": "灶儿巷紧邻建春门与东河古浮桥，宋代即已成街，清初因多住身着皂衣的衙役得名“皂儿巷”并沿谐音至今。巷内保留鹅卵石与青石板路面以及清代至民国时期的赣南客家天井民居、钱庄商号和会馆旧址（清代三进古宅改造的客家菜名店“董府”亦隐身巷中），非常适合与古浮桥、古城墙顺步同游。",
+      "intro_long_en": "Steps inside Jianchun Gate from the Ancient Pontoon Bridge, this narrow stone-paved alley dates back to the Song era and preserves Qing and Republican-era courtyards blending Hakka, Huizhou, and early merchant styles. Quieter and more atmospheric than major commercial streets, it also hides Dong Fu—a celebrated Hakka restaurant inside a restored Qing courtyard—making it a natural walking link between the pontoon bridge and Fushougou Museum.",
+      "visit_minutes": 45,
+      "best_time_zh": "上午09:00-11:00或午后光影斜照青石板与马头墙时漫步，人少好拍",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

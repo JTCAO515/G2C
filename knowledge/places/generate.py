@@ -24,6 +24,8 @@ import placelib  # noqa: E402
 
 # LioHubPack accepts only these cities. One unsupported city would invalidate the whole pack.
 APP_HUB_CITIES = frozenset(('beijing', 'shanghai', 'guangzhou', 'shenzhen', 'chengdu', 'chongqing'))
+# LioPlaces.v1.json bundles only the 25 flagship cities so server-side 100-city expansion causes 0 App bundle bloat.
+APP_BUNDLED_CITIES = frozenset(placelib.APP_BUNDLED_CITIES)
 
 Layout = namedtuple('Layout', 'places_dir server_dir app_path images_path hubs_path required_hub_cities',
                     defaults=(None, None, frozenset()))
@@ -68,12 +70,13 @@ def app_place(entry, thumb):
 
 
 def render_app(docs, thumbs=None):
-    """The App copy for the given city documents; places are ordered city, category, rank (unranked last), id."""
+    """The App copy for bundled flagship cities; places are ordered city, category, rank (unranked last), id."""
     thumbs = thumbs or {}
-    cities = list(placelib.CITIES)
+    cities = list(placelib.APP_BUNDLED_CITIES)
     places = [
         app_place(entry, thumbs.get(entry['id']))
-        for doc in docs for entry in doc['places'] if entry['category'] in APP_CATEGORIES
+        for doc in docs if doc['city'] in APP_BUNDLED_CITIES
+        for entry in doc['places'] if entry['category'] in APP_CATEGORIES
     ]
     places.sort(key=lambda p: (cities.index(p['city']), APP_CATEGORIES.index(p['category']), p['rank'] is None, p['rank'] or 0, p['id']))
     return json.dumps({'version': placelib.APP_VERSION, 'places': places}, ensure_ascii=False, separators=(',', ':')) + '\n'
@@ -131,7 +134,7 @@ def expected(layout=LAYOUT, thumbs=None):
         _require_canonical(path, raw, doc)
         docs.append(doc)
         out[server_copy(layout, doc['city'])] = raw
-    if any(entry['category'] in APP_CATEGORIES for doc in docs for entry in doc['places']):
+    if any(entry['category'] in APP_CATEGORIES for doc in docs if doc['city'] in APP_BUNDLED_CITIES for entry in doc['places']):
         out[layout.app_path] = render_app(docs, thumbs).encode('utf-8')
     hubs = render_hubs(docs, layout.required_hub_cities) if layout.hubs_path else None
     if hubs is not None:

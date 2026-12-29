@@ -1,0 +1,740 @@
+{
+  "version": "g2c-places.1",
+  "city": "dujiangyan",
+  "places": [
+    {
+      "id": "pl_djy_china_panda_garden",
+      "city": "dujiangyan",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "都江堰中华大熊猫苑（中国大熊猫保护研究中心都江堰基地）",
+      "name_en": "China Giant Panda Garden (CCRCGP Dujiangyan Base)",
+      "aliases_zh": [
+        "中华大熊猫苑",
+        "都江堰熊猫乐园",
+        "熊猫乐园"
+      ],
+      "aliases_en": [
+        "Dujiangyan Panda Base",
+        "Panda Paradise Dujiangyan"
+      ],
+      "address_zh": "四川省成都市都江堰市青城山镇石桥村",
+      "address_en": "Shiqiao Village, Qingchengshan Town, Dujiangyan, Chengdu, Sichuan",
+      "address_source": null,
+      "district_zh": "青城山镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.news.cn/local/20260415/2a7288264d7e4bba87592f065a1e5f3a/c.html"
+        ]
+      },
+      "official_url": "https://www.news.cn/local/20260415/2a7288264d7e4bba87592f065a1e5f3a/c.html",
+      "sources": [
+        "https://www.news.cn/local/20260415/2a7288264d7e4bba87592f065a1e5f3a/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方科研基地（partner_links: false）；高频避坑点：外网旧攻略仍推荐此处大熊猫义工或参观，务必主动提醒旅客该基地自2026-04-23起闭园改造，切勿与正常营业的熊猫谷混淆！",
+      "subcategory": "park",
+      "hours_zh": "2026年4月23日起闭园改造中（恢复开放时间待官方另行通知）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": "闭园改造暂停售票，恢复开园与购票通道请待中国大熊猫保护研究中心公告",
+        "booking_url": null
+      },
+      "intro_short_zh": "青城山镇大熊猫基地（2026年4月起闭园升级中，请改去熊猫谷）。",
+      "intro_short_en": "CCRCGP Dujiangyan panda base—CLOSED for upgrades since Apr 2026; visit Panda Valley.",
+      "intro_long_zh": "中国大熊猫保护研究中心都江堰基地（又称中华大熊猫苑/熊猫乐园）位于青城山镇，与玉堂镇的「熊猫谷」分属不同管理体系。据新华网官方通报，该基地已自2026年4月23日起全面闭园改造升级，重开日期待官宣，行前务必改排熊猫谷或成都基地。",
+      "intro_long_en": "Located in Qingchengshan Town under CCRCGP—separate from Panda Valley—this base closed on April 23, 2026 for comprehensive upgrades with no reopening date announced yet. Travelers seeking pandas in Dujiangyan should book Panda Valley (pl_djy_panda_valley) instead and verify reopening notices before visiting.",
+      "visit_minutes": 150,
+      "best_time_zh": "目前闭园改造中暂不可游览；待官方公布复园后再安排上午前往",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_djy_crowne_plaza",
+      "city": "dujiangyan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "都江堰皇冠假日酒店",
+      "name_en": "Crowne Plaza Dujiangyan",
+      "aliases_zh": [
+        "成都都江堰皇冠假日酒店"
+      ],
+      "aliases_en": [
+        "Crowne Plaza Chengdu Dujiangyan"
+      ],
+      "address_zh": "四川省成都市都江堰市都江堰大道片区",
+      "address_en": "Dujiangyan Avenue area, Dujiangyan, Chengdu, Sichuan",
+      "address_source": null,
+      "district_zh": "都江堰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/us/en/dujiangyan,-chengdu/ctudu/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/crowneplaza/hotels/us/en/dujiangyan,-chengdu/ctudu/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/us/en/dujiangyan,-chengdu/ctudu/hoteldetail"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时房价随节假日浮动，未核固定价档故 price_band 留 null。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "洲际旗下市区全服务温泉酒店，便捷衔接都江堰景区与熊猫谷。",
+      "intro_short_en": "IHG upscale hotel with outdoor hot spring pools near central Dujiangyan sights.",
+      "intro_long_zh": "都江堰皇冠假日酒店隶属IHG洲际酒店集团，选址都江堰大道交通便利地段，兼具商务与休闲度假配套，设有室内恒温泳池与特色温泉泡池。官网直订体系对国际旅客友好，比青城山六善更具性价比。",
+      "intro_long_en": "Operated by IHG along Dujiangyan Avenue, Crowne Plaza Dujiangyan pairs international business-and-resort comfort with indoor swimming and outdoor hot spring pools—a reliable upscale base for Dujiangyan Irrigation System and Panda Valley.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "IHG Hotels & Resorts (Crowne Plaza)",
+        "evidence_zh": "IHG 英文官方网站单店页 ctudu 正式上线并面向全球旅客开放直订。",
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/us/en/dujiangyan,-chengdu/ctudu/hoteldetail"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_djy_dujiangyan_station",
+      "city": "dujiangyan",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "都江堰站",
+      "name_en": "Dujiangyan Railway Station",
+      "aliases_zh": [
+        "都江堰高铁站"
+      ],
+      "aliases_en": [
+        "Dujiangyan Intercity Station"
+      ],
+      "address_zh": "四川省成都市都江堰市迎宾大道南侧（城南新城片区）",
+      "address_en": "South of Yingbin Avenue (southern new district), Dujiangyan, Chengdu, Sichuan",
+      "address_source": null,
+      "district_zh": "都江堰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/",
+      "sources": [
+        "https://www.12306.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时城际列车时刻请以铁路12306为准。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "打车或网约车至灌县古城/都江堰景区约10-15分钟，至熊猫谷约20-25分钟。",
+        "站外可换乘公交或都江堰M-TR旅游客运专线衔接景区与融创茂。"
+      ],
+      "to_city_en": [
+        "Taxis reach Guanxian Ancient Town/Irrigation System in 10-15 min and Panda Valley in ~20-25 min.",
+        "Local buses and the M-TR tourist tram link the station to scenic areas and Sunac Mall."
+      ],
+      "foreigner_tips_zh": [
+        "很多外籍旅客按名字买了「都江堰站」，其实去水利工程和自拍大熊猫最方便的是「离堆公园站」（步行即达）。",
+        "若离堆公园站车次售罄，买到都江堰站再打车进景区也非常顺畅，不必焦虑。"
+      ],
+      "foreigner_tips_en": [
+        "Despite the name, Lidui Park Station is closer to the irrigation works and Selfie Panda; use Dujiangyan Station as an easy backup when Lidui trains sell out.",
+        "Depart Chengdu from Xipu Station (Metro Lines 2 & 6) for the fastest ~25-minute ride."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_djy_guanxian_ancient_town",
+      "city": "dujiangyan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "灌县古城",
+      "name_en": "Guanxian Ancient Town",
+      "aliases_zh": [
+        "都江堰古城",
+        "宣化门老城"
+      ],
+      "aliases_en": [
+        "Dujiangyan Old Town"
+      ],
+      "address_zh": "四川省成都市都江堰市灌口街道宣化门至南桥片区（紧邻都江堰景区）",
+      "address_en": "Xuanhua Gate to South Bridge area (adjacent to Dujiangyan Scenic Area), Dujiangyan",
+      "address_source": null,
+      "district_zh": "都江堰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.djy517.com/online.html?channelCode=mpyd"
+        ]
+      },
+      "official_url": "https://www.djy517.com/online.html?channelCode=mpyd",
+      "sources": [
+        "https://www.djy517.com/online.html?channelCode=mpyd"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "从离堆公园高铁站步行约10分钟即达古城核心区，全程平路极适合步行游览。",
+      "subcategory": "street",
+      "hours_zh": "全天免费开放（城内商户与文庙等院落以各自营业时间为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式古城街区，免门票无需预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "紧邻水利工程的免费川西古城，串联西街、文庙与南桥夜景。",
+      "intro_short_en": "Free historic quarter linking Dujiangyan's waterworks, West Street, and South Bridge.",
+      "intro_long_zh": "灌县古城坐落于岷江出山口与玉垒山麓之间，与都江堰景区仅一桥之隔。城内保留宣化门、杨柳河、茶马古道起点西街与文庙街等川西风貌街巷，汇集葱葱卷、甜水面、豆花饭与茶馆，免费畅游且极具慢生活韵味。",
+      "intro_long_en": "Nestled directly beside the Dujiangyan Irrigation System, free-entry Guanxian Ancient Town features Ming-style Xuanhua Gate, willow-lined canals, historic West Street, and Sichuan street eats—the natural evening transition from the waterworks to South Bridge's night lights.",
+      "visit_minutes": 120,
+      "best_time_zh": "下午游完都江堰景区步行出南门逛古城，傍晚吃晚饭并衔接南桥蓝眼泪夜景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_djy_hampton_dujiangyan",
+      "city": "dujiangyan",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "成都都江堰希尔顿欢朋酒店",
+      "name_en": "Hampton by Hilton Chengdu Dujiangyan",
+      "aliases_zh": [
+        "都江堰希尔顿欢朋"
+      ],
+      "aliases_en": [
+        "Hampton Dujiangyan"
+      ],
+      "address_zh": "四川省成都市都江堰市主城片区",
+      "address_en": "Central Dujiangyan, Chengdu, Sichuan",
+      "address_source": null,
+      "district_zh": "都江堰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/ctudghx-hampton-chengdu-dujiangyan/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/ctudghx-hampton-chengdu-dujiangyan/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/ctudghx-hampton-chengdu-dujiangyan/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "另在青城山片区亦有希尔顿惠庭与IHG智选假日可选；实时房价档留 null。",
+      "subcategory": "midscale_hotel",
+      "intro_short_zh": "希尔顿旗下都江堰中高端门店，含早餐、外宾入住流程规范。",
+      "intro_short_en": "Hilton midscale property in Dujiangyan with complimentary breakfast and smooth check-in.",
+      "intro_long_zh": "成都都江堰希尔顿欢朋酒店纳入希尔顿全球官方渠道，提供标准化现代客房、健身房及免费热早餐。相比成都往返折腾，夜宿都江堰既能从容欣赏南桥蓝眼泪夜景，次日一早更能轻松抢先入园熊猫谷看活跃大熊猫。",
+      "intro_long_en": "Listed directly on Hilton.com, Hampton by Hilton Chengdu Dujiangyan provides dependable rooms, free breakfast, and straightforward passport registration—ideal for staying overnight to catch South Bridge at night and visit Panda Valley at opening.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton Honors (Hampton by Hilton)",
+        "evidence_zh": "希尔顿英文官方网站单店页 ctudghx 正式上线并开放外籍宾客直订。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/ctudghx-hampton-chengdu-dujiangyan/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_djy_irrigation_system",
+      "city": "dujiangyan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "都江堰景区",
+      "name_en": "Dujiangyan Irrigation System",
+      "aliases_zh": [
+        "都江堰水利工程",
+        "离堆公园"
+      ],
+      "aliases_en": [
+        "Dujiangyan Waterworks"
+      ],
+      "address_zh": "四川省成都市都江堰市公园路（离堆公园大门/秦堰楼上行入口）",
+      "address_en": "Gongyuan Road (Lidui Park main gate or Qinyan Pavilion upper gate), Dujiangyan",
+      "address_source": null,
+      "district_zh": "都江堰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1001/",
+          "https://www.djy517.com/online.html?channelCode=mpyd"
+        ]
+      },
+      "official_url": "https://www.djy517.com/online.html?channelCode=mpyd",
+      "sources": [
+        "https://whc.unesco.org/en/list/1001/",
+        "https://www.djy517.com/online.html?channelCode=mpyd"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 世界遗产官方预约景区（partner_links: false）；观光车与步云廊扶梯另计费。建议提前听英文导览了解鱼嘴四六分水、二八排沙原理，体验感倍增。",
+      "subcategory": "history",
+      "hours_zh": "旺季（3月1日-11月30日）08:00-18:00（17:30停售）；淡季（12月1日-次年2月底）08:00-17:30（17:00停售）",
+      "hours_source": "https://www.djy517.com/online.html?channelCode=mpyd",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「青城山都江堰」微信公众号或官网 djy517.com 实名预约，外籍持护照核验",
+        "booking_url": "https://www.djy517.com/online.html?channelCode=mpyd"
+      },
+      "intro_short_zh": "公元前256年李冰主持修建的无坝引水奇迹，至今造福成都平原。",
+      "intro_short_en": "UNESCO 256 BC dam-less irrigation engineering still watering the Chengdu Plain.",
+      "intro_long_zh": "都江堰始建于战国秦昭王时期（公元前256年），由蜀郡守李冰父子主持兴建，是世界现存最古老且仍在发挥灌溉与防洪功能的无坝引水工程。核心由鱼嘴分水堤、飞沙堰溢洪道与宝瓶口进水口三大主体组成，配以安澜索桥与二王庙，兼具科学震撼与山水之美。",
+      "intro_long_en": "Engineered by Li Bing in 256 BC and still operating today without blocking the Minjiang River with a dam, UNESCO-listed Dujiangyan splits floodwater and silt via Yuzui (Fish Mouth), Feishayan spillway, and Baopingkou channel. Enter at upper Qinyan Pavilion (Gate 6) and walk downhill to save energy.",
+      "visit_minutes": 180,
+      "best_time_zh": "上午从秦堰楼上行门顺坡游览约3小时，午后顺路逛灌县古城与南桥",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_djy_lidui_park_station",
+      "city": "dujiangyan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "离堆公园站",
+      "name_en": "Lidui Park Railway Station",
+      "aliases_zh": [
+        "都江堰离堆公园站"
+      ],
+      "aliases_en": [
+        "Liduigongyuan Station"
+      ],
+      "address_zh": "四川省成都市都江堰市迎宾路与公园路交汇处（紧邻仰天窝广场）",
+      "address_en": "Near Yangtianwo Square & Gongyuan Road, Dujiangyan, Chengdu, Sichuan",
+      "address_source": null,
+      "district_zh": "都江堰市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/",
+      "sources": [
+        "https://www.12306.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "若该站售罄，可改买「都江堰站」再打车10-15分钟进景区。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出站步行2分钟即至仰天窝广场，步行10-15分钟可达灌县古城与都江堰景区大门。",
+        "站外打车至秦堰楼上行门（6号门）约10分钟，至熊猫谷约15-20分钟。"
+      ],
+      "to_city_en": [
+        "Walk 2 min to Yangtianwo Selfie Panda and 10-15 min to Guanxian Old Town and the Irrigation System.",
+        "Taxis take ~10 min to Qinyan Pavilion upper gate and 15-20 min to Panda Valley."
+      ],
+      "foreigner_tips_zh": [
+        "离堆公园站直达车次节假日极易售罄，请务必提前在12306锁票（尤以傍晚看完蓝眼泪返成都的车次最抢手）。",
+        "犀浦站为国内罕见的地铁与国铁同台/便捷换乘站，但持外籍护照仍须凭12306购票记录走国铁实名检票。"
+      ],
+      "foreigner_tips_en": [
+        "Evening return trains after South Bridge's night lights sell out fast—book round-trip early on 12306.",
+        "At Xipu Station, switch seamlessly from Chengdu Metro to intercity rail using your passport."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_djy_mount_qingcheng_back",
+      "city": "dujiangyan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "青城山后山景区",
+      "name_en": "Mount Qingcheng Back Mountain",
+      "aliases_zh": [
+        "青城后山",
+        "泰安古镇青城后山"
+      ],
+      "aliases_en": [
+        "Back Mountain of Qingcheng"
+      ],
+      "address_zh": "四川省成都市都江堰市青城山镇泰安社区（距前山山门约8公里，门票不通用）",
+      "address_en": "Tai'an Community, Qingchengshan Town (~8 km from Front Mountain), Dujiangyan",
+      "address_source": null,
+      "district_zh": "青城山镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.djy517.com/online.html?channelCode=mpyd"
+        ]
+      },
+      "official_url": "https://www.djy517.com/online.html?channelCode=mpyd",
+      "sources": [
+        "https://www.djy517.com/online.html?channelCode=mpyd"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方景区（partner_links: false）；山内金骊/白云索道及翠映湖渡船另收费，请提前告知旅客青城前山与后山很难同日兼顾。",
+      "subcategory": "park",
+      "hours_zh": "日常约08:00-17:30/18:00（随季节微调，以「青城山都江堰」当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 20,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「青城山都江堰」官方微信公众号或景区入口实名购票",
+        "booking_url": "https://www.djy517.com/online.html?channelCode=mpyd"
+      },
+      "intro_short_zh": "主打飞瀑峡谷与泰安古镇的清幽徒步山谷，门票20元更野趣。",
+      "intro_short_en": "Lush waterfall-and-gorge hiking valley (CNY 20) centered on Tai'an Ancient Town.",
+      "intro_long_zh": "相较人文道观云集的青城前山，青城后山以「清幽自然」著称，门票仅20元且商业气息更淡。从泰安古镇出发，沿五龙沟、飞泉沟、翠映湖渡船与白云群洞徒步环穿，古木蔽日、溪瀑连绵，是夏日避暑与热爱徒步外籍旅客的心头好。",
+      "intro_long_en": "Separate from Front Mountain (8 km away; tickets not interchangeable), Back Mountain (CNY 20) delights hikers with mossy gorges, waterfalls, suspension bridges, and Tai'an Ancient Town. Allow a full half to whole day and wear grippy shoes on damp stone trails.",
+      "visit_minutes": 300,
+      "best_time_zh": "5-10月避暑徒步最佳，早09:00前由青城山站换乘景区直通车抵达泰安古镇",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_djy_mount_qingcheng_front",
+      "city": "dujiangyan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "青城山前山景区",
+      "name_en": "Mount Qingcheng Front Mountain",
+      "aliases_zh": [
+        "青城前山",
+        "青城山"
+      ],
+      "aliases_en": [
+        "Front Mountain of Qingcheng"
+      ],
+      "address_zh": "四川省成都市都江堰市青城山镇青城山路（距青城山高铁站约2公里）",
+      "address_en": "Qingchengshan Road (~2 km from Qingchengshan Station), Dujiangyan, Chengdu",
+      "address_source": null,
+      "district_zh": "青城山镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1001/",
+          "https://www.djy517.com/online.html?channelCode=mpyd"
+        ]
+      },
+      "official_url": "https://www.djy517.com/online.html?channelCode=mpyd",
+      "sources": [
+        "https://whc.unesco.org/en/list/1001/",
+        "https://www.djy517.com/online.html?channelCode=mpyd"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 世界遗产官方预约景区（partner_links: false）；观光车、月城湖船票与索道均另计费，山门距青城山高铁站乘公交101路或打车仅约5-10分钟。",
+      "subcategory": "history",
+      "hours_zh": "旺季（4月1日-10月31日）08:00-17:30（17:00停售）；淡季（11月1日-次年3月31日）08:30-17:00（16:30停售）",
+      "hours_source": "https://www.djy517.com/online.html?channelCode=mpyd",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「青城山都江堰」微信公众号或官网 djy517.com 实名预约",
+        "booking_url": "https://www.djy517.com/online.html?channelCode=mpyd"
+      },
+      "intro_short_zh": "「青城天下幽」世界遗产道教发源地，古木参天、道观隐逸山林。",
+      "intro_short_en": "UNESCO birthplace of Taoism famed for misty cedar trails and ancient temples.",
+      "intro_long_zh": "青城山前山为世界文化遗产核心部分与道教天师道发祥地，素有「青城天下幽」美誉。山间分布建福宫、天然图画、天师洞、朝阳洞、上清宫与老君阁等古建群，可结合月城湖渡船与前山索道上下山，体验古道韵与幽绿森林。",
+      "intro_long_en": "Jointly UNESCO-listed with Dujiangyan, Front Mountain is revered as a cradle of Taoism, celebrated for mist-wrapped forests and historic temples including Jianfu Palace, Tianshi Cave, Shangqing Palace, and Laojun Pavilion. Moon Lake ferry and cable car are extra.",
+      "visit_minutes": 240,
+      "best_time_zh": "春秋或夏日清晨入山，细雨薄雾中「青城天下幽」意境最浓",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_djy_panda_valley",
+      "city": "dujiangyan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "都江堰熊猫谷（成都大熊猫繁育研究基地野放中心）",
+      "name_en": "Dujiangyan Panda Valley",
+      "aliases_zh": [
+        "熊猫谷",
+        "成都大熊猫繁育研究基地都江堰野放繁育研究中心"
+      ],
+      "aliases_en": [
+        "Chengdu Research Base Panda Valley"
+      ],
+      "address_zh": "四川省成都市都江堰市玉堂街道白马村（距都江堰景区约15-20分钟车程）",
+      "address_en": "Baima Village, Yutang Subdistrict (~15-20 min from downtown), Dujiangyan, Sichuan",
+      "address_source": null,
+      "district_zh": "玉堂街道",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://m.panda.org.cn/cn/pandavalley/tickets/",
+          "https://m.panda.org.cn/cn/service/ticket/"
+        ]
+      },
+      "official_url": "https://m.panda.org.cn/cn/pandavalley/tickets/",
+      "sources": [
+        "https://m.panda.org.cn/cn/pandavalley/tickets/",
+        "https://m.panda.org.cn/cn/service/ticket/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方科研预约基地（partner_links: false）；与自2026年4月起闭园改造的「中华大熊猫苑/熊猫乐园」并非同一处，门票不通用！严禁投喂或大声喧哗惊扰小熊猫。",
+      "subcategory": "park",
+      "hours_zh": "夏秋季（5月-10月）07:30-18:00（17:00停入）；冬春季（11月-次年4月）08:00-17:30（16:30停入）；分上午场与下午场",
+      "hours_source": "https://m.panda.org.cn/cn/pandavalley/tickets/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 55,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「熊猫谷」或「成都大熊猫繁育研究基地」官方微信小程序实名分时预约",
+        "booking_url": "https://m.panda.org.cn/cn/pandavalley/tickets/"
+      },
+      "intro_short_zh": "清幽竹林峡谷大熊猫野放基地，看大熊猫与小熊猫、比成都基地人少。",
+      "intro_short_en": "Peaceful forested sanctuary for giant and red pandas—far less crowded than Chengdu Base.",
+      "intro_long_zh": "熊猫谷坐落于都江堰玉堂街道翠绿山谷中，是成都大熊猫繁育研究基地的野放过渡训练基地。相比成都市区基地，这里山林自然感更强、步程轻松且游客少得多，不仅能近距离观察大熊猫进食竹子，还可漫步小熊猫生态放养区。全价55元须提前预约上午场。",
+      "intro_long_en": "Run by the Chengdu Research Base in a wooded valley 15-20 minutes from Dujiangyan, Panda Valley offers lush, natural enclosures for giant pandas plus a walk-through red panda forest with far thinner crowds than Chengdu's main base. Online timed tickets (CNY 55) are required; choose the morning slot when pandas are most active.",
+      "visit_minutes": 150,
+      "best_time_zh": "强烈建议抢上午场08:00-10:30入园，大熊猫吃竹活跃度最高，午后多午睡",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_djy_qingchengshan_station",
+      "city": "dujiangyan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "青城山站",
+      "name_en": "Qingchengshan Railway Station",
+      "aliases_zh": [
+        "青城山高铁站"
+      ],
+      "aliases_en": [
+        "Mount Qingcheng Station"
+      ],
+      "address_zh": "四川省成都市都江堰市青城山镇（距青城山前山山门约2公里）",
+      "address_en": "Qingchengshan Town (~2 km from Front Mountain gate), Dujiangyan, Sichuan",
+      "address_source": null,
+      "district_zh": "青城山镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/",
+      "sources": [
+        "https://www.12306.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时城际列车时刻请以铁路12306为准。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "乘公交101路或打车5-10分钟直达青城山前山山门与六善酒店。",
+        "站外乘景区直通车约30-40分钟可达青城后山泰安古镇，或乘101路返回都江堰市区。"
+      ],
+      "to_city_en": [
+        "Bus 101 or taxis reach Front Mountain Gate and Six Senses in 5-10 minutes.",
+        "Tourist shuttles connect to Back Mountain (Tai'an Town) in 30-40 minutes."
+      ],
+      "foreigner_tips_zh": [
+        "切勿轻信站外无证拉客黑车，请使用正规景区直通车、101路公交或网约车。",
+        "去青城后山建议在站前广场直接乘官方专线中巴，避免绕路议价。"
+      ],
+      "foreigner_tips_en": [
+        "Skip unlicensed touts outside the station—use official shuttles, Bus 101, or ride-hailing.",
+        "Book return trains to Chengdu Xipu ahead on weekends."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_djy_six_senses_qingcheng",
+      "city": "dujiangyan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "青城山六善酒店",
+      "name_en": "Six Senses Qing Cheng Mountain",
+      "aliases_zh": [
+        "成都青城山六善酒店"
+      ],
+      "aliases_en": [
+        "Six Senses Qingcheng"
+      ],
+      "address_zh": "四川省成都市都江堰市青城山镇东软大道片区（毗邻青城山前山山门）",
+      "address_en": "Near Front Mountain Gate, Qingchengshan Town, Dujiangyan, Chengdu, Sichuan",
+      "address_source": null,
+      "district_zh": "青城山镇",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.sixsenses.com/zh/hotels-resorts/asia-the-pacific/china/qing-cheng-mountain/"
+        ]
+      },
+      "official_url": "https://www.sixsenses.com/zh/hotels-resorts/asia-the-pacific/china/qing-cheng-mountain/",
+      "sources": [
+        "https://www.sixsenses.com/zh/hotels-resorts/asia-the-pacific/china/qing-cheng-mountain/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "旺季与节假日庭院套房需提前数周预订；礼宾可协助安排专车往返熊猫谷与成都双流/天府机场，未核固定价档留 null。",
+      "subcategory": "resort",
+      "intro_short_zh": "IHG旗下中国首家六善超奢度假村，坐落青城山麓主打道家康养。",
+      "intro_short_en": "Flagship eco-luxury Six Senses sanctuary at Mount Qingcheng's doorstep.",
+      "intro_long_zh": "青城山六善酒店隶属IHG洲际旗下超奢华康养品牌，以川西庭院木构村落建筑隐于青城山麓，提供有机农场餐桌、六善水疗、太极与道家养生体验及国际顶配多语种管家服务，距青城山高铁站约10分钟车程，是国际高端旅人四川必住标杆。",
+      "intro_long_en": "China's flagship Six Senses resort (IHG) nestles at the foot of Mount Qingcheng in Sichuan courtyard-villa style. Renowned for sustainable luxury, holistic spa rituals, tai chi, organic dining, and fluent international service, it sits just minutes from Qingchengshan Station.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Six Senses / IHG Hotels & Resorts",
+        "evidence_zh": "六善品牌官方网站单店页公开上线并支持全球外籍旅客多语种直订与礼宾安排。",
+        "evidence": [
+          "https://www.sixsenses.com/zh/hotels-resorts/asia-the-pacific/china/qing-cheng-mountain/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

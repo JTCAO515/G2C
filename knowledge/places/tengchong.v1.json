@@ -1,0 +1,464 @@
+{
+  "version": "g2c-places.1",
+  "city": "tengchong",
+  "places": [
+    {
+      "id": "pl_tc_angsana_hot_spring",
+      "city": "tengchong",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "腾冲玛御谷悦椿酒店与温泉村",
+      "name_en": "Angsana Tengchong Hot Spring Village",
+      "aliases_zh": [
+        "腾冲悦椿温泉村",
+        "玛御谷悦椿酒店"
+      ],
+      "aliases_en": [
+        "Angsana Tengchong"
+      ],
+      "address_zh": "云南省保山市腾冲市北海乡玛御谷温泉小镇",
+      "address_en": "Mayugu Hot Spring Town, Beihai Township, Tengchong, Baoshan, Yunnan",
+      "address_source": null,
+      "district_zh": "腾冲市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.angsana.com/cn/china/tengchong"
+        ]
+      },
+      "official_url": "https://www.angsana.com/cn/china/tengchong",
+      "sources": [
+        "https://www.angsana.com/cn/china/tengchong"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "和顺古镇内亦有高端温泉精品酒店（如腾冲和顺柏联酒店），可按偏好在“古镇内住”与“山谷温泉村住”之间选择。",
+      "subcategory": "hot_spring_resort",
+      "intro_short_zh": "悦榕集团旗下玛御谷山谷天然氟化偏硅酸温泉度假村",
+      "intro_short_en": "Banyan Group's mineral hot-spring resort in Mayugu Valley offering dozens of open-air.",
+      "intro_long_zh": "腾冲玛御谷悦椿酒店坐落于距北海湿地不远的田园温泉山谷中，引入优质天然弱碱性氟化偏硅酸地热温泉，兼具悦椿Spa水疗、宽阔室外汤池花园与清净山景客房，距离市区与和顺古镇车程亦较为适中。",
+      "intro_long_en": "Set in picturesque Mayugu Hot Spring Town near Beihai Wetland, Angsana Tengchong channels naturally heated mineral spring water into dozens of landscaped outdoor pools and private suite tubs, backed by international Banyan Group hospitality.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tc_baoshan_hsr_shuttle",
+      "city": "tengchong",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "保山站—腾冲高铁直通巴士接驳枢纽",
+      "name_en": "Baoshan HSR Station — Tengchong Direct Express Bus Link",
+      "aliases_zh": [
+        "保山高铁站腾冲直通车",
+        "腾冲大巴接驳"
+      ],
+      "aliases_en": [
+        "Baoshan Railway Station Shuttle to Tengchong"
+      ],
+      "address_zh": "云南省保山市隆阳区保山客运北站（保山高铁站出站口正对面）⇄ 腾冲市区客运/便捷乘车点（全程车程约2小时）",
+      "address_en": "Baoshan North Bus Station (directly opposite Baoshan Railway Station) ⇄ Tengchong City Bus Hub (~2-hour highway express)",
+      "address_source": null,
+      "district_zh": "腾冲市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.baoshan.gov.cn/info/7835/10061154.htm"
+        ]
+      },
+      "official_url": "https://www.baoshan.gov.cn/info/7835/10061154.htm",
+      "sources": [
+        "https://www.baoshan.gov.cn/info/7835/10061154.htm",
+        "https://www.tchsgz.com/details/w3m-h0yad.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "同行3-4人或携大件行李亦可考虑提前预约正规包车/拼车由保山站直达和顺古镇酒店。",
+      "subcategory": "visitor_center",
+      "hours_zh": "每日多班对接保山站动车时刻（参考发班时段约 09:00-19:05，具体以“保交行”官方公众号当日班次为准）",
+      "hours_source": null,
+      "intro_short_zh": "昆明—大理—保山动车衔接地标腾冲的官方公铁联运走廊",
+      "intro_short_en": "Official rail-to-coach gateway connecting Dali and Kunming trains at Baoshan HSR Station.",
+      "intro_long_zh": "计划串游大理、保山与腾冲的陆路旅客，可乘大瑞铁路动车抵达保山站（大理至保山约1.5小时），出站正对面保山客运北站即发官方直通巴士经杭瑞与保腾高速直达腾冲，车程约2小时、参考票价58元，跨越壮阔怒江与高黎贡山风光带。",
+      "intro_long_en": "Because Tengchong has no railway station yet, overland travelers coming from Dali or Kunming take the train to Baoshan Station and walk straight across to Baoshan North Bus Station for the official ~58 RMB express coach (~2 hours across the Salween River and Gaoligong foothills into Tengchong).",
+      "services_zh": "腾冲暂未通铁路，乘大瑞铁路动车（昆明/大理方向）至最近高铁站“保山站”后，过马路至保山客运北站换乘官方高速直通大巴约2小时直抵腾冲（参考票价约58元）",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tc_gaoligong_mountains",
+      "city": "tengchong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "高黎贡山国家级自然保护区（联合国教科文组织生物圈保护区）",
+      "name_en": "Gaoligong Mountains (UNESCO Biosphere Reserve)",
+      "aliases_zh": [
+        "高黎贡山",
+        "世界物种基因库",
+        "百花岭/界头徒步门户"
+      ],
+      "aliases_en": [
+        "Gaoligongshan Biosphere Reserve"
+      ],
+      "address_zh": "云南省保山市腾冲市东部高黎贡山西麓（如界头镇、五合乡、林家铺等合法开放生态门户片区）",
+      "address_en": "Western slopes of Gaoligong Mountains, eastern Tengchong, Baoshan, Yunnan",
+      "address_source": null,
+      "district_zh": "腾冲市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.unesco.org/en/mab/gaoligong-mountains"
+        ]
+      },
+      "official_url": "https://www.unesco.org/en/mab/gaoligong-mountains",
+      "sources": [
+        "https://www.unesco.org/en/mab/gaoligong-mountains"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "绝不擅入国家级自然保护区核心区；向导费与线路因时长而异，price_cny 留 null；雨季林道湿滑注意防蚊虫与蚂蟥。",
+      "subcategory": "park",
+      "hours_zh": "依各合法开放实验区与当地季节防火管控公告为准",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "须通过合法生态研学机构/持证当地向导预约外围合法轻徒步路线并核实防火期开放状态",
+        "booking_url": null
+      },
+      "intro_short_zh": "联合国教科文组织人与生物圈保护区，横跨巨大垂直海拔落差",
+      "intro_short_en": "UNESCO Man and the Biosphere Reserve celebrated as the 'Gene Bank of Asia,' harboring.",
+      "intro_long_zh": "高黎贡山绵延滇西边陲，以极窄东西跨度呈现出从亚热带干热河谷到高寒雪山的完整立体植被带，栖息着天行长臂猿、滇金丝猴及数百种珍稀鸟类与野生杜鹃。可在腾冲侧合法开放外围林道随专业自然向导体验森林徒步、野溪温泉与古道生态科普。",
+      "intro_long_en": "Designated a UNESCO Biosphere Reserve in 2000, the Gaoligong Mountains pack extraordinary vertical biodiversity into dramatic forested ridges—sheltering Skywalker hoolock gibbons, hundreds of bird species, and ancient rhododendrons. Hire a licensed local eco-guide for permitted buffer/outer-zone day hikes and respect fire-season closures.",
+      "visit_minutes": 360,
+      "best_time_zh": "10月至次年4月干季少蚂蟥且观鸟佳（避开突发森林防火封山令）；3-4月看高山野生杜鹃。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tc_heshun_library",
+      "city": "tengchong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "和顺图书馆",
+      "name_en": "Heshun Library (Historic Rural Library, est. 1928)",
+      "aliases_zh": [
+        "腾冲和顺图书馆"
+      ],
+      "aliases_en": [
+        "Heshun Village Library"
+      ],
+      "address_zh": "云南省保山市腾冲市和顺古镇景区内水碓村上8号三社",
+      "address_en": "Shuidui Village, inside Heshun Ancient Town, Tengchong, Baoshan, Yunnan",
+      "address_source": "official",
+      "district_zh": "腾冲市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.tengchong.gov.cn/info/9382/2811053.htm"
+        ]
+      },
+      "official_url": "https://www.tengchong.gov.cn/info/9382/2811053.htm",
+      "sources": [
+        "https://www.tengchong.gov.cn/info/9382/2811053.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "阅览室为真实使用中的社区图书馆，切勿大声喧哗或近距离打扰阅读居民。",
+      "subcategory": "history",
+      "hours_zh": "08:00-19:30（冬令一般 08:00-19:00，以馆内公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "图书馆免费参观（须先持和顺古镇门票进入景区）",
+        "booking_url": null
+      },
+      "intro_short_zh": "1928年由和顺旅缅华侨集资创办的中国最著名百年乡村图书馆",
+      "intro_short_en": "China's oldest and largest rural library, founded in 1928 by overseas merchants.",
+      "intro_long_zh": "和顺图书馆坐落于和顺古镇水碓村，由旅居缅甸的华侨捐资建于1928年，以传统中式门楼衔接西式拱窗阅览楼与百年桂花庭院，藏书数万册并保存胡适题匾及珍贵民国古籍期刊，是云南边陲崇文重教精神的动人缩影。",
+      "intro_long_en": "Funded in 1928 by Heshun's overseas-Chinese community in Myanmar, this remarkable village library pairs a traditional Chinese gatehouse with a colonnaded Western-influenced reading hall holding tens of thousands of volumes and historic periodicals.",
+      "visit_minutes": 45,
+      "best_time_zh": "上午09:00-11:00阳光洒进古庭院，安静翻阅或观览最惬意。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tc_heshun_town",
+      "city": "tengchong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "和顺古镇景区",
+      "name_en": "Heshun Ancient Town",
+      "aliases_zh": [
+        "腾冲和顺古镇",
+        "和顺侨乡"
+      ],
+      "aliases_en": [
+        "Heshun Old Town"
+      ],
+      "address_zh": "云南省保山市腾冲市和顺镇（距腾冲城区西南约3-4公里）",
+      "address_en": "Heshun Town (~4 km southwest of downtown Tengchong), Tengchong, Baoshan, Yunnan",
+      "address_source": null,
+      "district_zh": "腾冲市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.tchsgz.com/details/w3m-h0yad.html"
+        ]
+      },
+      "official_url": "https://www.tchsgz.com/details/w3m-h0yad.html",
+      "sources": [
+        "https://www.tchsgz.com/details/w3m-h0yad.html",
+        "https://www.tengchong.gov.cn/info/1732/15049.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "咨询电话参考 0875-5158369；镇内火山石坡道较多，住客可联系民宿安排小车或电瓶车接送行李。",
+      "subcategory": "street",
+      "hours_zh": "景区检票与商铺常规约 07:30-22:00（古镇为活态聚落，住客可随时进出）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 55,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“和顺古镇”官方小程序、景区官网（tchsgz.com）或古镇游客中心窗口购票",
+        "booking_url": "https://www.tchsgz.com/details/w3m-h0yad.html"
+      },
+      "intro_short_zh": "拥有600余年历史的西南丝绸古道著名侨乡，稻田荷塘环抱火山石板巷、百年宗祠",
+      "intro_short_en": "600-year-old living Tea Horse Road and overseas-Chinese heritage town surrounded.",
+      "intro_long_zh": "和顺古镇依火山台地缓坡而建，历史上大批和顺男儿经“走夷方”远赴缅甸及东南亚经商致富，返乡兴建了融徽派粉墙、江南宗祠与南洋洋楼元素于一体的独特侨乡聚落。镇内仍生活着数千原住民，节奏舒缓，远离丽江式喧嚣，深得海外慢旅行者钟爱。",
+      "intro_long_en": "Built along a volcanic hillside 4 km from downtown Tengchong, Heshun prospered along the Southern Silk Road into Myanmar. Returning merchants infused traditional courtyard homes and clan halls with subtle Southeast Asian and European flourishes, framing serene rice paddies, lotus ponds, and waterside washing pavilions.",
+      "visit_minutes": 270,
+      "best_time_zh": "全年温和如春（海拔约1,600米）；11月-次年3月晴日干爽温暖，清晨与傍晚野鸭湖光影绝佳。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tc_lost_stone_hyatt",
+      "city": "tengchong",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "腾冲石头纪温泉度假酒店（凯悦臻选·隈研吾设计）",
+      "name_en": "The Lost Stone Villas & Spa Tengchong (Unbound Collection by Hyatt)",
+      "aliases_zh": [
+        "隈研吾石头纪温泉VILLA度假酒店",
+        "腾冲石头纪"
+      ],
+      "aliases_en": [
+        "The Lost Stone Tengchong",
+        "Kengo Kuma Stone Villas"
+      ],
+      "address_zh": "云南省保山市腾冲市滇滩镇云峰山景区内不老谷",
+      "address_en": "Bulao Valley, Yunfeng Mountain Scenic Area, Diantan Town, Tengchong, Baoshan, Yunnan",
+      "address_source": null,
+      "district_zh": "腾冲市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/unbound-collection/zh-CN/tczub-the-lost-stone-villas-and-spa"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/unbound-collection/zh-CN/tczub-the-lost-stone-villas-and-spa",
+      "sources": [
+        "https://www.hyatt.com/unbound-collection/zh-CN/tczub-the-lost-stone-villas-and-spa"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "地理位置清幽偏远（近云峰山与固东银杏村方向），适合预留1-2天纯粹宅度假泡汤。",
+      "subcategory": "resort_hotel",
+      "intro_short_zh": "建筑大师隈研吾以云南六种天然石材拼砌的凯悦臻选奢华别墅群",
+      "intro_short_en": "Architectural masterpiece by Kengo Kuma under Hyatt's Unbound Collection—every stone-clad.",
+      "intro_long_zh": "石头纪隐匿于云峰山原始森林谷地，由国际建筑大师隈研吾历时数年选用腾冲本地火山石、大理石与花岗岩手工拼砌，无一栋外墙纹理雷同。每户别墅配备整块巨石凿刻的庭院私汤泡池，成为全球建筑与温泉旅人的朝圣级目的地。",
+      "intro_long_en": "Nestled in the forested foothills of Yunfeng Mountain, The Lost Stone Villas & Spa showcases Kengo Kuma's tactile masonry using six local Yunnan stones. Each secluded courtyard villa encloses a hand-carved stone soaking pool fed by natural geothermal spring water.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tc_tuofeng_airport",
+      "city": "tengchong",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "腾冲驼峰机场（TCZ）",
+      "name_en": "Tengchong Tuofeng Airport (TCZ)",
+      "aliases_zh": [
+        "腾冲机场",
+        "驼峰机场",
+        "TCZ"
+      ],
+      "aliases_en": [
+        "Tuofeng Airport",
+        "TCZ Airport"
+      ],
+      "address_zh": "云南省保山市腾冲市清水乡（距腾冲城区约12公里，车程约20-30分钟）",
+      "address_en": "Qingshui Township (~12 km from downtown Tengchong), Tengchong, Baoshan, Yunnan",
+      "address_source": null,
+      "district_zh": "腾冲市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.tengchong.gov.cn/info/10881/5657973.htm"
+        ]
+      },
+      "official_url": "https://www.tengchong.gov.cn/info/10881/5657973.htm",
+      "sources": [
+        "https://www.tengchong.gov.cn/info/10881/5657973.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "山地机场偶遇夏季雷雨或大雾可能微调航班，建议中转国际航班预留充裕衔接时间。",
+      "hub_type": "airport",
+      "code": "TCZ",
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_tc_wwii_memorial",
+      "city": "tengchong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "滇西抗战纪念馆与国殇墓园",
+      "name_en": "Western Yunnan Anti-Japanese War Memorial Hall & National Memorial Cemetery",
+      "aliases_zh": [
+        "国殇墓园",
+        "滇西抗战纪念馆",
+        "腾冲抗战纪念馆"
+      ],
+      "aliases_en": [
+        "Tengchong WWII Memorial Museum",
+        "Guoshang Cemetery"
+      ],
+      "address_zh": "云南省保山市腾冲市腾越街道天成社区太极小区2号（来凤山北麓、叠水河畔）",
+      "address_en": "No. 2 Taiji Community, Tiancheng, Tengyue Subdistrict, Tengchong, Baoshan, Yunnan",
+      "address_source": "official",
+      "district_zh": "腾冲市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.tengchong.gov.cn/jzxxnry.jsp?urltype=leadermail.LeaderMailContentUrl&wbtreeid=1091&leadermailid=707A73A84D1320BB38A011B0EF7F9DDB"
+        ]
+      },
+      "official_url": "https://www.tengchong.gov.cn/jzxxnry.jsp?urltype=leadermail.LeaderMailContentUrl&wbtreeid=1091&leadermailid=707A73A84D1320BB38A011B0EF7F9DDB",
+      "sources": [
+        "https://www.tengchong.gov.cn/jzxxnry.jsp?urltype=leadermail.LeaderMailContentUrl&wbtreeid=1091&leadermailid=707A73A84D1320BB38A011B0EF7F9DDB"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方公益纪念馆（official_only: true, partner_links: false）；墓园庄严肃穆，请保持低声肃静、勿嬉戏拍照。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周五 09:00-17:00（16:30停入）；周六至周日 09:00-17:30（17:00停入）；周一闭馆",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "“游云南”App或场馆入口现场扫码实名免费预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "震撼人心的二战滇缅战区历史纪念殿堂与1945年建成的中国远征军烈士陵园",
+      "intro_short_en": "Deeply moving WWII memorial museum and 1945 national cemetery honoring the Chinese.",
+      "intro_long_zh": "滇西抗战纪念馆与始建于1945年的国殇墓园融为一体，通过逾万件真实战地遗物、中国远征军名录墙与满山苍松翠柏间三千余座烈士墓碑（含援华盟军阵亡将士纪念碑），庄严铭记1942-1945年滇西反攻与驼峰航线历史，对欧美与亚洲国际访客均具极高历史震撼力。",
+      "intro_long_en": "Uniting a modern museum with the 1945 hillside cemetery of over 3,000 Chinese Expeditionary Force soldiers—plus a memorial honoring Allied personnel who fell in the 1944 Tengchong campaign—this solemn site illuminates the Burma Road, Flying Tigers, and Hump airlift chapter of World War II.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周日上午参观，避开周一闭馆；建议预留充足时间静心阅读史料。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

@@ -698,13 +698,75 @@ def test_codex_fix_3_d02_curated_coords_backfilled_and_unverified_blocked():
 
 def test_wikivoyage_rejected_as_third_party_and_cross_city_furong_excluded():
     assert 'wikivoyage.org' in placelib.THIRD_PARTY_HOSTS
+    assert 'wikimedia.org' in placelib.THIRD_PARTY_HOSTS
     with pytest.raises(placelib.Invalid, match='third-party'):
         placelib.url('https://en.wikivoyage.org/wiki/Dali', 'sources[0]', official=True)
+    with pytest.raises(placelib.Invalid, match='third-party'):
+        placelib.url('https://commons.wikimedia.org/wiki/File:Example.jpg', 'sources[0]', official=True)
     for city in placelib.CITIES:
-        raw = (placelib.PLACES_DIR / f'{city}.v1.json').read_text(encoding='utf-8')
-        assert 'wikivoyage.org' not in raw.lower(), f'wikivoyage leak in {city}.v1.json'
+        raw = (placelib.PLACES_DIR / f'{city}.v1.json').read_text(encoding='utf-8').lower()
+        assert 'wikivoyage.org' not in raw, f'wikivoyage leak in {city}.v1.json'
+        assert 'wikipedia.org' not in raw, f'wikipedia leak in {city}.v1.json'
+        assert 'wikimedia.org' not in raw, f'wikimedia leak in {city}.v1.json'
     zjj = json.loads((placelib.PLACES_DIR / 'zhangjiajie.v1.json').read_text(encoding='utf-8'))
     assert 'pl_zjj_furong_town_link' not in {p['id'] for p in zjj['places']}
     dl = json.loads((placelib.PLACES_DIR / 'dali.v1.json').read_text(encoding='utf-8'))
     assert 'pl_dl_xizhou_ancient_town' not in {p['id'] for p in dl['places']}
+
+
+def test_batch4_100_cities_server_sync_zero_app_bundle_bloat_and_community_isolation(tmp_path):
+    assert len(placelib.CITIES) == 100
+    assert len(placelib.APP_BUNDLED_CITIES) == 25
+    assert set(placelib.APP_BUNDLED_CITIES) < set(placelib.CITIES)
+
+    # All 100 cities exist canonically and match backend/fact/cj_fact/places_<city>.v1.json byte-for-byte.
+    official_ids: set[str] = set()
+    for city in placelib.CITIES:
+        src = placelib.PLACES_DIR / f'{city}.v1.json'
+        srv = generate.LAYOUT.server_dir / f'places_{city}.v1.json'
+        assert src.is_file(), f'missing city pack {src}'
+        assert srv.is_file(), f'missing server copy {srv}'
+        assert src.read_bytes() == srv.read_bytes(), f'server copy drifted for {city}'
+        doc = json.loads(src.read_text(encoding='utf-8'))
+        official_ids.update(p['id'] for p in doc['places'])
+    assert len(official_ids) == 1646
+
+    # App bundle stays strictly locked to the 25 flagship cities (694 entries, zero Batch-4 bloat).
+    app_doc = json.loads(generate.LAYOUT.app_path.read_text(encoding='utf-8'))
+    assert len(app_doc['places']) == 694
+    assert set(p['city'] for p in app_doc['places']) == set(placelib.APP_BUNDLED_CITIES)
+
+    # Synthetic layout confirms a server-only Batch-4 city (lhasa) syncs to server but stays out of LioPlaces.v1.json.
+    lay = layout(tmp_path)
+    write_city(tmp_path, city_doc(library_entry(C1)))
+    lhasa_entry = library_entry(
+        {
+            **C1,
+            'id': 'pl_ls_demo_spot',
+            'city': 'lhasa',
+            'name_zh': '布达拉宫广场示例',
+            'name_en': 'Potala Square Demo',
+            'aliases_zh': [],
+            'aliases_en': [],
+            'address_zh': '拉萨市城关区北京中路',
+            'address_source': None,
+            'district_zh': '城关区',
+            'nearest_metro': None,
+        },
+        location=None,
+    )
+    lhasa_src = write_city(tmp_path, city_doc(lhasa_entry, city='lhasa'))
+    outputs = generate.expected(lay)
+    assert outputs[generate.server_copy(lay, 'lhasa')] == lhasa_src.read_bytes()
+    app_ids = [p['id'] for p in json.loads(outputs[lay.app_path])['places']]
+    assert app_ids == ['pl_bj_gugong']
+
+    # Batch-4 community & non-official archive stays strictly isolated from official places.
+    archive_path = placelib.PLACES_DIR / 'community' / 'batch4-community-places.v1.json'
+    archive = json.loads(archive_path.read_text(encoding='utf-8'))
+    assert archive['count'] == len(archive['places']) == 474
+    archived_ids = {p['id'] for p in archive['places']}
+    assert {'pl_bs_cbs_north_slope', 'pl_hk_tim_ho_wan_sham_shui_po'} <= archived_ids
+    assert official_ids.isdisjoint(archived_ids)
+
 

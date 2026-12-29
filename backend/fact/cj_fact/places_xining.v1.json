@@ -1,0 +1,163 @@
+{
+  "version": "g2c-places.1",
+  "city": "xining",
+  "places": [
+    {
+      "id": "pl_xn_hgi_chengdong",
+      "city": "xining",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "西宁城东希尔顿花园酒店",
+      "name_en": "Hilton Garden Inn Xining Chengdong",
+      "aliases_zh": [
+        "西宁希尔顿花园"
+      ],
+      "aliases_en": [
+        "Hilton Garden Inn Xining"
+      ],
+      "address_zh": "青海省西宁市城东区八一东路70号",
+      "address_en": "No. 70 Bayi East Road, Chengdong District, Xining, Qinghai, China",
+      "address_source": "official",
+      "district_zh": "城东区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/xnncdgi-hilton-garden-inn-xining-chengdong/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/xnncdgi-hilton-garden-inn-xining-chengdong/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/xnncdgi-hilton-garden-inn-xining-chengdong/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "外卡支付及退改规则以希尔顿官网实时预订页为准。",
+      "subcategory": "select_service_hotel",
+      "intro_short_zh": "位于城东区八一东路的希尔顿花园酒店，靠近机场进城干道与火车站方向。",
+      "intro_short_en": "A modern Hilton Garden Inn on Bayi East Road convenient for Xining airport and railway.",
+      "intro_long_zh": "西宁城东希尔顿花园酒店地处城东区八一东路70号，沿机场高速进出西宁市区及往返西宁站均较为顺路。依托希尔顿官网英文直订体系，提供现代整洁客房与规范的涉外接待标准。",
+      "intro_long_en": "Located along Bayi East Road in Chengdong District, Hilton Garden Inn Xining Chengdong provides clean contemporary rooms, official Hilton English booking, and convenient road links to Caojiabao Airport and Xining Station.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xn_hie_railway",
+      "city": "xining",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "西宁高铁站智选假日酒店",
+      "name_en": "Holiday Inn Express Xining Railway Station",
+      "aliases_zh": [
+        "西宁火车站智选假日"
+      ],
+      "aliases_en": [
+        "IHG Holiday Inn Express Xining"
+      ],
+      "address_zh": "青海省西宁市城东区互助西路145号",
+      "address_en": "No. 145 Huzhu West Road, Chengdong District, Xining, Qinghai, 810006, China",
+      "address_source": "official",
+      "district_zh": "城东区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/holidayinnexpress/hotels/us/en/xining/xnnrw/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/xining/xnnrw/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/holidayinnexpress/hotels/us/en/xining/xnnrw/hoteldetail"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "适合把西宁作为青藏铁路进藏或青海湖环线中转站的国际自由行旅客。",
+      "subcategory": "select_service_hotel",
+      "intro_short_zh": "临近西宁火车站与客运枢纽的IHG智选假日酒店，含免费早餐、涉外入住流程顺畅。",
+      "intro_short_en": "A practical, foreigner-friendly IHG hotel near Xining Railway Station with complimentary.",
+      "intro_long_zh": "西宁高铁站智选假日酒店位于城东区互助西路，靠近西宁火车站、汽车客运中心站与东关清真大寺。依托IHG国际品牌标准化管理，提供免费自助早餐、英文线上直订与可靠的涉外护照登记服务。",
+      "intro_long_en": "Positioned on Huzhu West Road in Chengdong District near Xining Railway Station and Dongguan Mosque, Holiday Inn Express offers dependable IHG international booking, complimentary daily breakfast, and swift access to Qinghai–Tibet Railway departures.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xn_sofitel",
+      "city": "xining",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "西宁新华联雅高索菲特大酒店",
+      "name_en": "Sofitel Xining",
+      "aliases_zh": [
+        "西宁索菲特大酒店",
+        "新华联索菲特"
+      ],
+      "aliases_en": [
+        "Sofitel Xining Xinhualian"
+      ],
+      "address_zh": "青海省西宁市城西区五四西路63号",
+      "address_en": "No. 63 Wusi West Road, Chengxi District, Xining, Qinghai, 810029, China",
+      "address_source": "official",
+      "district_zh": "城西区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://sofitel.accor.com/en/hotels/9567.html"
+        ]
+      },
+      "official_url": "https://sofitel.accor.com/en/hotels/9567.html",
+      "sources": [
+        "https://sofitel.accor.com/en/hotels/9567.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "具体银行卡受理细则及房型配套以雅高官网实时预订页为准。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "西宁旗舰级国际五星索菲特酒店，配备西餐、清真餐厅与恒温泳池，涉外体验极佳。",
+      "intro_short_en": "Xining's flagship international 5-star Sofitel hotel featuring French-Tibetan touches.",
+      "intro_long_zh": "西宁新华联雅高索菲特大酒店坐落于城西区核心五四西路，是青藏高原门户少有的国际顶级品牌奢华酒店。酒店拥有近500间客房、Kwee Zeen全日西餐厅、西北清真特色餐厅及大型室内泳池与健身中心，非常适合作为进藏或环青海湖前的舒适休整基地。",
+      "intro_long_en": "Located on Wusi West Road in Chengxi District, Sofitel Xining is the city's flagship international 5-star sanctuary, pairing nearly 500 refined rooms, an indoor pool, Kwee Zeen international dining, and a dedicated Northwest Halal restaurant for smooth altitude acclimatization.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

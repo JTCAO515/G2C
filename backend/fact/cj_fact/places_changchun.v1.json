@@ -1,0 +1,546 @@
+{
+  "version": "g2c-places.1",
+  "city": "changchun",
+  "places": [
+    {
+      "id": "pl_cc_cgq",
+      "city": "changchun",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "长春龙嘉国际机场（含龙嘉高铁站）",
+      "name_en": "Changchun Longjia International Airport (CGQ & Longjia HSR)",
+      "aliases_zh": [
+        "长春龙嘉机场",
+        "龙嘉站"
+      ],
+      "aliases_en": [
+        "Changchun Airport",
+        "CGQ Airport"
+      ],
+      "address_zh": "吉林省长春市九台区龙嘉街道（东北郊约30公里，室内连廊直通龙嘉高铁站）",
+      "address_en": "Longjia Subdistrict (~30 km northeast of downtown, linked to Longjia HSR), Changchun",
+      "address_source": null,
+      "district_zh": "九台区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.jlairports.com/changchun/contents/29/74.html"
+        ]
+      },
+      "official_url": "https://www.jlairports.com/changchun/contents/29/74.html",
+      "sources": [
+        "https://www.jlairports.com/changchun/contents/29/74.html",
+        "https://www.csair.com/h5/cn/guonei/Changchun/1althunc0ar3i.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "龙嘉站至长春站车次频密，但旺季及早晚高峰仍建议落地前在12306提前购票锁定座位。",
+      "hub_type": "airport",
+      "code": "CGQ",
+      "terminals": [
+        {
+          "name": "T1",
+          "note_zh": "国际/港澳台及部分国内航班，室内地下通道连通龙嘉高铁站",
+          "note_en": "International and select domestic flights; indoor walkway links to Longjia HSR"
+        },
+        {
+          "name": "T2",
+          "note_zh": "主力国内航班航站楼，室内地下连廊步行约10分钟直通龙嘉高铁站",
+          "note_en": "Primary domestic terminal; indoor tunnel connects to Longjia HSR in ~10 min"
+        }
+      ],
+      "to_city_zh": [
+        "首选：经室内地下连廊步行约10分钟至「龙嘉站」，乘长吉城际动车约14-15分钟直达长春站（再换地铁1/3/4号线）。",
+        "备选：乘机场巴士或打车/网约车前往长春市区约40-50分钟（降雪堵车时优先城际高铁）。"
+      ],
+      "to_city_en": [
+        "Best: Walk ~10 min indoors to Longjia Station for a 14-15 min HSR ride straight to downtown Changchun Station.",
+        "Alternative: Airport shuttle buses or taxis reach downtown in 40-50 min (take the train in winter snow)."
+      ],
+      "foreigner_tips_zh": [
+        "「龙嘉站」属机场配套高铁站而非市区站，若在12306买票进城目的地请选「长春站」。",
+        "冬季零下20°C下机走室内连廊换城际高铁既暖和又完全不怕路面结冰误机。"
+      ],
+      "foreigner_tips_en": [
+        "Longjia Station is exclusively the airport HSR stop—book tickets from Longjia to 'Changchun' (not Changchun West) for fastest downtown access.",
+        "The heated indoor tunnel to the train is a lifesaver in sub-zero Northeast winters."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cc_changchun_station",
+      "city": "changchun",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "长春站",
+      "name_en": "Changchun Railway Station",
+      "aliases_zh": [
+        "长春火车站"
+      ],
+      "aliases_en": [
+        "Changchun Main Station"
+      ],
+      "address_zh": "吉林省长春市宽城区人民大街北端（市中心南北广场综合换乘枢纽）",
+      "address_en": "Northern end of Renmin Street, Kuancheng District, central Changchun, Jilin",
+      "address_source": null,
+      "district_zh": "宽城区",
+      "nearest_metro": {
+        "station_zh": "长春站 / 长春站北",
+        "station_en": "Changchun Railway Station / North",
+        "line": "地铁1号线 / 轻轨3号线 / 轻轨4号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/",
+      "sources": [
+        "https://www.12306.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时城际与高铁发车信息以铁路12306官网为准。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "南广场地下换乘地铁1号线（直达香格里拉/凯悦/人民广场）及轻轨3号线（赴伪满皇宫与净月潭）。",
+        "北广场换乘地铁1号线及轻轨4号线；打车至市中心各大酒店仅约10-15分钟。"
+      ],
+      "to_city_en": [
+        "South Square connects to Metro Line 1 (downtown hotels) and Light Rail Line 3 (Imperial Palace & Jingyuetan).",
+        "North Square connects to Metro Line 1 and Light Rail Line 4; taxis reach central hotels in 10-15 minutes."
+      ],
+      "foreigner_tips_zh": [
+        "出行前务必核对12306车票是市中心的「长春站」还是城西的「长春西站」，两站相距约10公里。",
+        "经长春站前往机场只需14分钟城际动车至「龙嘉站」，远快于打车。"
+      ],
+      "foreigner_tips_en": [
+        "Check whether your 12306 ticket uses central 'Changchun' or western 'Changchun West' (~10 km apart).",
+        "Take the 14-minute C-series train directly from here to Longjia Airport instead of battling traffic."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cc_changchun_west_station",
+      "city": "changchun",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "长春西站",
+      "name_en": "Changchun West Railway Station",
+      "aliases_zh": [
+        "长春高铁西站"
+      ],
+      "aliases_en": [
+        "Changchunxi Station"
+      ],
+      "address_zh": "吉林省长春市绿园区西四环路附近（城西高铁新城）",
+      "address_en": "Luyuan District (western Changchun), Jilin",
+      "address_source": null,
+      "district_zh": "绿园区",
+      "nearest_metro": {
+        "station_zh": "长春西站",
+        "station_en": "Changchun West Railway Station",
+        "line": "地铁2号线 / 地铁6号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/",
+      "sources": [
+        "https://www.12306.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时车次及地铁首末班车以12306及长春轨道交通公告为准。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "站内直乘地铁2号线往市中心（文化广场/解放大路换乘1号线约20-25分钟）或乘地铁6号线。",
+        "乘10分钟联络高铁或经地铁2号线换1号线前往「长春站」。"
+      ],
+      "to_city_en": [
+        "Board Metro Line 2 directly inside the station (~20-25 min to downtown Jiefang Road) or Line 6.",
+        "Transfer to Changchun Station via 10-min rail shuttle or Metro Line 2 -> Line 1."
+      ],
+      "foreigner_tips_zh": [
+        "从长春西站去龙嘉机场直达高铁极少，建议乘地铁或联络高铁到「长春站」再换14分钟机场城际，或直接打车。",
+        "哈尔滨冰雪游与长春串联时，两城高铁仅约1小时，多经由长春西站或长春站。"
+      ],
+      "foreigner_tips_en": [
+        "Few trains run directly from Changchun West to Longjia Airport—connect via Changchun Station or taxi.",
+        "Harbin is only ~1 hour away by high-speed rail, making an easy Northeast winter twin-city trip."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cc_hyatt_regency",
+      "city": "changchun",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "长春凯悦酒店",
+      "name_en": "Hyatt Regency Changchun",
+      "aliases_zh": [
+        "长春人民广场凯悦酒店"
+      ],
+      "aliases_en": [
+        "Hyatt Changchun"
+      ],
+      "address_zh": "吉林省长春市朝阳区人民大街人民广场核心商圈",
+      "address_en": "Renmin Street (People's Square area), Chaoyang District, Changchun, Jilin",
+      "address_source": null,
+      "district_zh": "朝阳区",
+      "nearest_metro": {
+        "station_zh": "人民广场站",
+        "station_en": "People's Square Station",
+        "line": "地铁1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/hyatt-regency/zh-CN/cgqhr-hyatt-regency-changchun"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/hyatt-regency/zh-CN/cgqhr-hyatt-regency-changchun",
+      "sources": [
+        "https://www.hyatt.com/hyatt-regency/zh-CN/cgqhr-hyatt-regency-changchun"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "地铁1号线2站直达长春站换乘机场城际，冬季出行极省心；未核固定价档故 price_band 留 null。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "人民大街核心五星凯悦，紧邻地铁1号线与人民广场、外宾口碑佳。",
+      "intro_short_en": "Flagship downtown Hyatt on Renmin Street beside Metro Line 1 and People's Square.",
+      "intro_long_zh": "长春凯悦酒店雄踞城市中轴人民大街人民广场商圈，设计将现代奢华与东北冰雪林海肌理巧妙融合，下楼即连地铁1号线并可轻松衔接长春站与龙嘉机场城际线。提供国际化礼宾、恒温泳池、品悦中餐厅与外币卡全覆盖服务。",
+      "intro_long_en": "Rising along Changchun's grand Renmin Street near People's Square and Metro Line 1, Hyatt Regency Changchun pairs sleek contemporary rooms inspired by Northeast forests with acclaimed dining, an indoor pool, and fluent English concierge care.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "World of Hyatt (Hyatt Regency)",
+        "evidence_zh": "凯悦酒店集团官方网站单店页 cgqhr 正式上线并面向全球外籍旅客开放直订。",
+        "evidence": [
+          "https://www.hyatt.com/hyatt-regency/zh-CN/cgqhr-hyatt-regency-changchun"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cc_imperial_palace_manchukuo",
+      "city": "changchun",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "伪满皇宫博物院",
+      "name_en": "Museum of the Imperial Palace of Manchukuo",
+      "aliases_zh": [
+        "伪满皇宫",
+        "伪满皇宫博物院暨东北沦陷史陈列馆"
+      ],
+      "aliases_en": [
+        "Manchukuo Imperial Palace Museum",
+        "Puppet Emperor's Palace"
+      ],
+      "address_zh": "吉林省长春市宽城区光复北路5号",
+      "address_en": "No. 5 Guangfu North Road, Kuancheng District, Changchun, Jilin",
+      "address_source": "official",
+      "district_zh": "宽城区",
+      "nearest_metro": {
+        "station_zh": "伪满皇宫站",
+        "station_en": "Imperial Palace of Manchukuo Station",
+        "line": "轻轨3号线 / 轻轨4号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201406/t20140604_3108002.html",
+          "https://jl.gov.cn/shengqing/cycb/rwjg/wap.html"
+        ]
+      },
+      "official_url": "https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201406/t20140604_3108002.html",
+      "sources": [
+        "https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201406/t20140604_3108002.html",
+        "https://jl.gov.cn/shengqing/cycb/rwjg/wap.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方预约5A博物院（partner_links: false）；官方门牌「光复北路5号」经吉林省政府网 jl.gov.cn 核实。全价成人票约70-80元随公告微调；wmhg.com.cn 证书问题故采用省文旅厅HTTPS官方页。",
+      "subcategory": "museum",
+      "hours_zh": "旺季（5月1日-10月7日）08:30-17:20（16:10停售）；淡季（10月8日-次年4月30日）08:30-16:50（15:40停售）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 70,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「伪满皇宫博物院」官方微信/支付宝小程序提前实名预约购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "末代皇帝溥仪傀儡宫廷原址5A博物院，长春头号近现代史必看地标。",
+      "intro_short_en": "5A museum at Last Emperor Puyi's 1932–1945 puppet-state palace; booking required.",
+      "intro_long_zh": "伪满皇宫博物院建立在1932-1945年清末代皇帝爱新觉罗·溥仪充当日本傀儡政权执政/皇帝的宫廷遗址之上，完整保留缉熙楼、勤民楼、同德殿与御花园，并配套庄重翔实的东北沦陷史陈列馆。轻轨3/4号线「伪满皇宫站」直达，强烈建议租用英文语音导览。",
+      "intro_long_en": "Preserving the palace where Last Emperor Puyi lived as puppet ruler of Manchukuo (1932–1945), this 5A national first-class museum encompasses Jixi Building, Qinmin Hall, Tongde Hall, and the sobering Museum of the Japanese Occupation of Northeast China. Direct access via Light Rail Lines 3 & 4; advance real-name booking (~CNY 70) required.",
+      "visit_minutes": 180,
+      "best_time_zh": "上午08:30-09:30首批入馆，留足3小时细看宫廷建筑群与东北沦陷史陈列馆",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cc_jilin_provincial_museum",
+      "city": "changchun",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "吉林省博物院",
+      "name_en": "Jilin Provincial Museum",
+      "aliases_zh": [
+        "吉林省博物馆",
+        "东北抗日联军纪念馆（联展）"
+      ],
+      "aliases_en": [
+        "Jilin Museum"
+      ],
+      "address_zh": "吉林省长春市净月高新技术产业开发区永顺路1666号",
+      "address_en": "No. 1666 Yongshun Road, Jingyue High-Tech Zone, Changchun, Jilin",
+      "address_source": "official",
+      "district_zh": "净月区",
+      "nearest_metro": {
+        "station_zh": "长影世纪城站 / 省博物院站",
+        "station_en": "Changying Century City / Provincial Museum",
+        "line": "轻轨3号线 / 地铁6号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201602/t20160225_3107944.html"
+        ]
+      },
+      "official_url": "https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201602/t20160225_3107944.html",
+      "sources": [
+        "https://whhlyt.jl.gov.cn/ggfw/whcg/bwg/201602/t20160225_3107944.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 免费公立博物馆（partner_links: false）；官方门牌「永顺路1666号」经吉林省文旅厅官网核实。jlmuseum.org 证书问题故采用省文旅厅HTTPS官方页。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00-16:30/17:00（提前半小时停止入馆）；周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "「吉林省博物院」官方微信公众号/小程序实名预约，外籍持护照核验入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "国家一级综合馆，珍藏高句丽、渤海、辽金文物与历代古书画。",
+      "intro_short_en": "Free first-class provincial museum displaying Goguryeo, Balhae, and Liao-Jin relics.",
+      "intro_long_zh": "吉林省博物院坐落于净月区永顺路1666号，与吉林省科技馆、中国光学科技馆同处文博综合体。馆藏尤以高句丽与唐渤海国出土文物、辽金契丹女真珍品、张大千及历代名家书画与东北抗联史料享誉学界，免费参观且非常适合与净月潭同日串联。",
+      "intro_long_en": "Located at 1666 Yongshun Road near Jingyuetan Park, Jilin Provincial Museum is one of Northeast China's finest free museums—renowned for Goguryeo, Balhae, and Liao-Jin treasures plus classical paintings and Northeast history. Real-name booking required; closed Mondays.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周日上午或午后，与净月潭国家森林公园组成净月线一日游",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cc_jingyuetan_forest_park",
+      "city": "changchun",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "净月潭国家森林公园",
+      "name_en": "Jingyuetan National Forest Park",
+      "aliases_zh": [
+        "净月潭",
+        "长春净月潭"
+      ],
+      "aliases_en": [
+        "Jingyuetan Park",
+        "Net Moon Pool"
+      ],
+      "address_zh": "吉林省长春市净月高新技术产业开发区净月大街（城东南轻轨3号线直达）",
+      "address_en": "Jingyue Street (Light Rail Line 3 terminus area), Jingyue Zone, Changchun, Jilin",
+      "address_source": null,
+      "district_zh": "净月区",
+      "nearest_metro": {
+        "station_zh": "净月潭公园站",
+        "station_en": "Jingyuetan Park Station",
+        "line": "轻轨3号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ijingyuetan.com/about/menpiaoyuding"
+        ]
+      },
+      "official_url": "https://ijingyuetan.com/about/menpiaoyuding",
+      "sources": [
+        "https://ijingyuetan.com/about/menpiaoyuding"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方5A公园（partner_links: false）；园内环湖观光车、森林索道滑道与滑雪场装备另收费，冬季切记穿防风羽绒与防滑靴。",
+      "subcategory": "park",
+      "hours_zh": "夏季05:00-20:00（游客中心售票08:00-17:00）；冬季06:00-19:00（售票08:30-16:30）",
+      "hours_source": "https://ijingyuetan.com/about/menpiaoyuding",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 30,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「净月潭」官方微信小程序或游客中心凭护照购票（全价30元）",
+        "booking_url": "https://ijingyuetan.com/about/menpiaoyuding"
+      },
+      "intro_short_zh": "轻轨直达的5A级林海碧湖胜地，冬赏瓦萨滑雪节与冰封蓝冰奇观。",
+      "intro_short_en": "Vast 5A forest-and-lake park on Light Rail Line 3, hosting Vasaloppet China skiing.",
+      "intro_long_zh": "净月潭拥有逾百平方公里人工针叶林海与弯月形澄澈湖泊，素称「亚洲第一大人工林海」，从长春站乘轻轨3号线即可直抵正门。夏秋避暑环湖骑行、林间漫步，冬季则化身冰雪乐园，举办瓦萨国际越野滑雪节与壮观的蓝冰冰雕景观。",
+      "intro_long_en": "Directly accessible by Light Rail Line 3 from Changchun Station, 5A-rated Jingyuetan spans massive planted pine forests and a crescent lake (entry CNY 30). Explore by park shuttle or bike in lush summer/autumn, or experience Vasaloppet China cross-country skiing and snow sculptures in winter.",
+      "visit_minutes": 240,
+      "best_time_zh": "12月底至2月赏雪雕与瓦萨滑雪节；9-10月赏红叶林海；园区极大宜乘观光车",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_cc_shangri_la",
+      "city": "changchun",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "长春香格里拉",
+      "name_en": "Shangri-La Changchun",
+      "aliases_zh": [
+        "长春香格里拉大酒店"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Changchun"
+      ],
+      "address_zh": "吉林省长春市朝阳区西安大路与重庆路交汇处（市中心核心商圈）",
+      "address_en": "Xi'an Road & Chongqing Road, central Chaoyang District, Changchun, Jilin",
+      "address_source": null,
+      "district_zh": "朝阳区",
+      "nearest_metro": {
+        "station_zh": "人民广场站",
+        "station_en": "People's Square Station",
+        "line": "地铁1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/cn/changchun/shangrila/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/cn/changchun/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/cn/changchun/shangrila/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "地理位置紧贴重庆路步行商业圈与地铁1号线；未核固定价档故 price_band 留 null。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "长春市中心老牌五星香格里拉，距长春站仅3.7公里、涉外服务成熟。",
+      "intro_short_en": "Classic central five-star Shangri-La ~3.7 km from Changchun Station with warm service.",
+      "intro_long_zh": "长春香格里拉坐落于西安大路与重庆路繁华商圈交汇处，步行可达人民广场与地铁1号线，距长春火车站车程仅约10分钟。作为长春标杆涉外五星酒店，其英语前台、室内泳池健身与精致东北及粤菜餐饮长期深受外籍商旅与家庭客信赖。",
+      "intro_long_en": "Anchored at Xi'an and Chongqing roads just 3.7 km from Changchun Station, Shangri-La Changchun is the city's long-standing five-star international benchmark, known for attentive English-speaking staff, wellness facilities, and refined dining.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Shangri-La Hotels and Resorts",
+        "evidence_zh": "香格里拉集团官方网站长春单店页正式上线并面向全球旅客开放直订。",
+        "evidence": [
+          "https://www.shangri-la.com/cn/changchun/shangrila/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

@@ -1,0 +1,537 @@
+{
+  "version": "g2c-places.1",
+  "city": "wenzhou",
+  "places": [
+    {
+      "id": "pl_wz_jiangxin_island",
+      "city": "wenzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "江心屿景区",
+      "name_en": "Jiangxin Island (Jiangxinyu)",
+      "aliases_zh": [
+        "江心屿",
+        "瓯江蓬莱"
+      ],
+      "aliases_en": [
+        "Jiangxin Islet",
+        "Jiangxinyu Island"
+      ],
+      "address_zh": "浙江省温州市鹿城区望江东路(江心码头乘轮渡上岛)",
+      "address_en": "No. 119 Wangjiang East Road (Jiangxin Ferry Pier), Lucheng District, Wenzhou, Zhejiang",
+      "address_source": null,
+      "district_zh": "鹿城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://news.66wz.com/system/2025/04/27/105682335.shtml",
+      "sources": [
+        "https://news.66wz.com/system/2025/04/27/105682335.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "30元参考票价通常包含往返轮渡；外籍游客建议携带护照原件在码头购票核验。",
+      "subcategory": "history",
+      "hours_zh": "08:00-22:00（约19:30停止售票及入园，以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 30,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“江心屿景区”官方微信公众号或江心码头窗口购票（含往返轮渡）",
+        "booking_url": null
+      },
+      "intro_short_zh": "瓯江江心的诗意古岛，素称“瓯江蓬莱”，汇聚宋代东西双塔",
+      "intro_short_en": "Historic river island in the Ou River featuring twin ancient pagodas, Jiangxin Temple.",
+      "intro_long_zh": "江心屿横卧温州市区北侧的瓯江江心，面积约70公顷，自谢灵运以来便是历代文人咏叹的胜地。岛上古榕参天，保存有唐宋东西双塔、江心寺及见证温州近代通商口岸历史的英国驻温州领事馆旧址，乘坐短途江轮即可往返。",
+      "intro_long_en": "Floating in the middle of the Ou River just north of downtown Wenzhou, Jiangxin Island has inspired Chinese poets since the 5th century. Shaded by ancient banyans, the island combines the iconic East and West Pagodas, Jiangxin Temple, and the preserved Former British Consulate from Wenzhou's treaty-port era.",
+      "visit_minutes": 150,
+      "best_time_zh": "下午4点后登岛，兼看江风日落与双塔灯光夜景。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wz_longwan_airport",
+      "city": "wenzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "温州龙湾国际机场（WNZ）",
+      "name_en": "Wenzhou Longwan International Airport (WNZ)",
+      "aliases_zh": [
+        "温州机场",
+        "龙湾国际机场",
+        "WNZ"
+      ],
+      "aliases_en": [
+        "Wenzhou Airport",
+        "WNZ Airport"
+      ],
+      "address_zh": "浙江省温州市龙湾区机场大道1号",
+      "address_en": "No. 1 Jichang Avenue, Longwan District, Wenzhou, Zhejiang",
+      "address_source": "official",
+      "district_zh": "龙湾区",
+      "nearest_metro": {
+        "station_zh": "机场站",
+        "station_en": null,
+        "line": "温州轨道交通S1线/S2线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.wzair.cn/"
+        ]
+      },
+      "official_url": "https://www.wzair.cn/",
+      "sources": [
+        "https://www.wzair.cn/",
+        "https://www.ndrc.gov.cn/fggz/zcssfz/dffz/201912/t20191227_1216781.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "跨市前往雁荡山可从机场乘S1线至动车南站（温州南站）换乘高铁至雁荡山站，或关注S2线北向接驳。",
+      "hub_type": "airport",
+      "code": "WNZ",
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wz_marriott",
+      "city": "wenzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "温州万豪酒店",
+      "name_en": "Wenzhou Marriott Hotel",
+      "aliases_zh": [
+        "万豪酒店温州"
+      ],
+      "aliases_en": [
+        "Marriott Wenzhou"
+      ],
+      "address_zh": "浙江省温州市鹿城区瓯江路4427号",
+      "address_en": "No. 4427 Oujiang Road, Lucheng District, Wenzhou, Zhejiang 325000",
+      "address_source": "official",
+      "district_zh": "鹿城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/wnzmc-wenzhou-marriott-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/wnzmc-wenzhou-marriott-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/wnzmc-wenzhou-marriott-hotel/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_hotel",
+      "intro_short_zh": "坐落瓯江江畔的国际连锁高端酒店，配备室内泳池与全日制餐厅",
+      "intro_short_en": "Riverfront international Marriott property along Oujiang Road with indoor pool.",
+      "intro_long_zh": "温州万豪酒店位于鹿城区瓯江路4427号，直面瓯江风光，配备现代商务与休闲设施及多语种前台服务，驱车前往江心屿码头、朔门古港与五马街均较为顺畅。",
+      "intro_long_en": "Positioned along Oujiang Road in Lucheng District, Wenzhou Marriott Hotel delivers modern guestrooms, an indoor pool, and international service standards within convenient driving distance of Jiangxin Pier, Shuomen Ancient Port, and Wuma Street.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wz_museum",
+      "city": "wenzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "温州博物馆",
+      "name_en": "Wenzhou Museum",
+      "aliases_zh": [
+        "温州市博物馆"
+      ],
+      "aliases_en": [
+        "Wenzhou Municipal Museum"
+      ],
+      "address_zh": "浙江省温州市鹿城区市府路491号（世纪广场西侧）",
+      "address_en": "Shifu Road (west side of Century Square), Lucheng District, Wenzhou, Zhejiang",
+      "address_source": "official",
+      "district_zh": "鹿城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.wzmuseum.cn/Col/Col50/Index.aspx"
+        ]
+      },
+      "official_url": "https://www.wzmuseum.cn/Col/Col50/Index.aspx",
+      "sources": [
+        "https://www.wzmuseum.cn/Col/Col50/Index.aspx"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方免费公立博物馆，严守商业中立，仅列官方入口。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入馆）；周一闭馆",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "“温州博物馆”官方微信公众号或官网预约（咨询电话 0577-56988690）",
+        "booking_url": "https://www.wzmuseum.cn/Col/Col50/Index.aspx"
+      },
+      "intro_short_zh": "系统呈现东瓯古国、瓯窑青瓷、北宋彩塑与海上丝绸之路温州史的市级核心博物馆。",
+      "intro_short_en": "Wenzhou's flagship municipal museum highlighting Ou celadon ware, Song sculptures.",
+      "intro_long_zh": "温州博物馆位于鹿城区市府路，系统展陈温州5000年文明史，涵盖瓯窑青瓷、北宋白象塔彩塑、温州戏曲南戏源流及近代商埠记忆，是理解温州文化脉络的必访室内场馆。",
+      "intro_long_en": "Located on Shifu Road, Wenzhou Museum traces five millennia of regional history, featuring Ou-kiln celadon ceramics, Northern Song painted sculptures from Baixiang Pagoda, the origins of Southern Opera (Nanxi), and Wenzhou's maritime trading heritage.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周五上午人流较少；雨天或盛夏避暑首选。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wz_nanxi_river",
+      "city": "wenzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "楠溪江风景名胜区（含丽水古街、苍坡古村与竹筏漂流）",
+      "name_en": "Nanxi River Scenic Area (Lishui Street & Ancient Villages)",
+      "aliases_zh": [
+        "楠溪江",
+        "永嘉楠溪江",
+        "丽水古街",
+        "芙蓉古村"
+      ],
+      "aliases_en": [
+        "Nanxijiang",
+        "Nanxi Jiang",
+        "Lishui Ancient Street"
+      ],
+      "address_zh": "浙江省温州市永嘉县岩头镇楠溪江流域片区",
+      "address_en": "Yantou Town & Nanxi River Basin, Yongjia County, Wenzhou, Zhejiang",
+      "address_source": null,
+      "district_zh": "永嘉县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.nxj.cn/"
+        ]
+      },
+      "official_url": "https://www.nxj.cn/",
+      "sources": [
+        "https://www.nxj.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "无单一通票，price_cny 留 null；各独立子景区门票多为30-50元，竹筏漂流另行计费。",
+      "subcategory": "park",
+      "hours_zh": "流域及古村全天开放；收费子景点一般 08:00-17:00",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "各子景点及竹筏漂流码头现场或线上购票",
+        "booking_url": "https://www.nxj.cn/"
+      },
+      "intro_short_zh": "中国山水诗发祥地之一，以清澈溪水竹筏漂流及宋元格局古村落",
+      "intro_short_en": "Pastoral river valley celebrated as a cradle of Chinese landscape poetry.",
+      "intro_long_zh": "位于永嘉县的楠溪江素以清澈见底的溪流、鹅卵石滩林和保存完整的宗族古村闻名。游客可体验舒缓的竹筏漂流，漫步依长廊水塘而建的丽水古街，或探访按“七星八斗”格局规划的芙蓉古村与苍坡古村，与雄奇的雁荡山形成动静互补。",
+      "intro_long_en": "Situated in Yongjia County north of urban Wenzhou, the Nanxi River contrasts Yandang's jagged cliffs with crystal-clear shallows, pebble shoals, and serene historic villages. Visitors drift downstream on bamboo rafts and wander traditional settlements such as Lishui Ancient Street and Furong Village, laid out on classical feng shui principles.",
+      "visit_minutes": 360,
+      "best_time_zh": "4-6月及9-11月；避开汛期暴雨，傍晚游览丽水古街氛围最佳。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wz_shangrila",
+      "city": "wenzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "温州香格里拉大酒店",
+      "name_en": "Shangri-La Wenzhou",
+      "aliases_zh": [
+        "温州香格里拉"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Wenzhou"
+      ],
+      "address_zh": "浙江省温州市鹿城区香源路1号",
+      "address_en": "1 Xiangyuan Road, Wenzhou, Zhejiang 325000",
+      "address_source": "official",
+      "district_zh": "鹿城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/wenzhou/shangrila/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/wenzhou/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/wenzhou/shangrila/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "international_hotel",
+      "intro_short_zh": "温州老牌国际五星豪华酒店，俯瞰瓯江江景，国际客群接待经验成熟",
+      "intro_short_en": "Established international five-star hotel overlooking the Ou River with reliable.",
+      "intro_long_zh": "温州香格里拉大酒店坐落于香源路1号，毗邻瓯江沿岸与会展核心区，提供标准国际五星客房、中餐厅瓯越风味菜品及全天候礼宾服务，适合对外语沟通与涉外接待标准有要求的外籍旅客。",
+      "intro_long_en": "Located at 1 Xiangyuan Road beside the Ou River, Shangri-La Wenzhou offers spacious river-view rooms, local Ou cuisine dining, and polished multilingual hospitality—making it a dependable base for international travelers exploring Wenzhou and Yandang Mountain.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wz_shuomen_port",
+      "city": "wenzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "朔门古港考古遗址公园",
+      "name_en": "Shuomen Ancient Port Archaeological Site Park",
+      "aliases_zh": [
+        "朔门古港遗址",
+        "温州朔门古港"
+      ],
+      "aliases_en": [
+        "Shuomen Ancient Port",
+        "Wenzhou Ancient Port Site"
+      ],
+      "address_zh": "浙江省温州市鹿城区望江东路与解放街交叉口附近（朔门外、北邻瓯江）",
+      "address_en": "Near Wangjiang East Road & Jiefang Street intersection, Lucheng District, Wenzhou, Zhejiang",
+      "address_source": null,
+      "district_zh": "鹿城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.wzmuseum.cn/Art/Art_18/Art_18_11025.aspx"
+        ]
+      },
+      "official_url": "https://www.wzmuseum.cn/Art/Art_18/Art_18_11025.aspx",
+      "sources": [
+        "https://www.wzmuseum.cn/Art/Art_18/Art_18_11025.aspx",
+        "https://tidenews.com.cn/tmh_news.html?id=69e893d6385477000171994a"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "紧邻江心码头与解放街，适合与江心屿、五马街组成鹿城历史一日动线。",
+      "subcategory": "history",
+      "hours_zh": "周二至周日 09:00-20:00（线上预约一般至19:30）；周一闭馆",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "“温州朔门古港考古遗址公园”官方微信公众号实名预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "全国十大考古新发现，罕见完整呈现宋元海丝古城门、木构码头、沉船与瓷片堆积遗址。",
+      "intro_short_en": "Major Maritime Silk Road archaeological park uncovering Song-Yuan city gates.",
+      "intro_long_zh": "朔门古港遗址南依温州古城、北临瓯江，出土了宋元时期瓮城城门、多座木质码头、古沉船及数以吨计的龙泉窑外销青瓷残片，生动实证海上丝绸之路历史，与对岸江心屿隔江相望，非常适合串联游览。",
+      "intro_long_en": "Excavated between Wenzhou's historic northern gate and the Ou River, Shuomen Ancient Port reveals Song- and Yuan-dynasty wharves, shipwrecks, and tons of Longquan export celadon shards—vividly illustrating China's Maritime Silk Road directly opposite Jiangxin Island.",
+      "visit_minutes": 90,
+      "best_time_zh": "可安排在江心屿轮渡前后步行衔接，傍晚灯光与江景俱佳。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wz_south_station",
+      "city": "wenzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "温州南站（高铁与市域铁路S1线枢纽）",
+      "name_en": "Wenzhou South Railway Station (HSR & S1 Rail Hub)",
+      "aliases_zh": [
+        "动车南站",
+        "温州高铁南站"
+      ],
+      "aliases_en": [
+        "Wenzhou South Station",
+        "Wenzhounan Railway Station"
+      ],
+      "address_zh": "浙江省温州市瓯海区南站大道",
+      "address_en": "Nanzhan Avenue, Ouhai District, Wenzhou, Zhejiang",
+      "address_source": null,
+      "district_zh": "瓯海区",
+      "nearest_metro": {
+        "station_zh": "动车南站",
+        "station_en": null,
+        "line": "温州轨道交通S1线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/leftTicket/init"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/leftTicket/init",
+      "sources": [
+        "https://kyfw.12306.cn/otn/leftTicket/init",
+        "https://www.ndrc.gov.cn/fggz/zcssfz/dffz/201912/t20191227_1216781.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "外籍旅客建议预留至少30-45分钟进站安检与护照核验；前往雁荡山可直接购买至“雁荡山站”的高铁票。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_wz_yandangshan",
+      "city": "wenzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "雁荡山风景名胜区（联合国教科文组织世界地质公园）",
+      "name_en": "Yandang Mountain (Yandangshan UNESCO Global Geopark)",
+      "aliases_zh": [
+        "雁荡山",
+        "乐清雁荡山",
+        "雁荡山世界地质公园"
+      ],
+      "aliases_en": [
+        "Mount Yandang",
+        "Yandangshan",
+        "Yandang Mountains"
+      ],
+      "address_zh": "浙江省温州市乐清市雁荡镇响岭头村（雁荡山游客集散中心片区）",
+      "address_en": "Xianglingtou Village, Yandang Town, Yueqing, Wenzhou, Zhejiang",
+      "address_source": null,
+      "district_zh": "乐清市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.unesco.org/en/iggp/yandangshan-unesco-global-geopark"
+        ]
+      },
+      "official_url": "https://www.unesco.org/en/iggp/yandangshan-unesco-global-geopark",
+      "sources": [
+        "https://www.unesco.org/en/iggp/yandangshan-unesco-global-geopark",
+        "https://biodiversity.unesco.org/profile/site/ASCN33/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "price_cny 标注单个核心片区参考门市价（45-50元）；多片区联票约170-200元，景区观光巴士约40元另计。",
+      "subcategory": "park",
+      "hours_zh": "06:30-18:00（灵峰夜景约18:30-21:30，冬令时略早结束，以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 50,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“雁荡山发布”官方微信公众号或景区售票窗口（分景区单买或联票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "联合国教科文组织世界地质公园，以1.2亿年前白垩纪火山流纹岩峰林",
+      "intro_short_en": "UNESCO Global Geopark famous for 120-million-year-old rhyolitic volcanic peaks.",
+      "intro_long_zh": "雁荡山位于温州乐清，2005年列入联合国教科文组织世界地质公园，完整保存了白垩纪破火山口与流纹岩峰林地貌。核心“雁荡三绝”包括灵峰（含日景与月下剪影夜景）、灵岩（飞渡表演与古刹）及落差超190米的大龙湫瀑布。可乘高铁直达雁荡山站后转乘景交巴士游览。",
+      "intro_long_en": "Located in Yueqing under Wenzhou, Yandangshan joined the UNESCO Global Geoparks network in 2005 for its dramatic Cretaceous caldera and towering rhyolite pillars. Its signature Three Wonders—Lingfeng Peak (day and moonlight silhouettes), Lingyan Cliff, and the 190m Dalongqiu Waterfall—are easily reached via high-speed rail to Yandangshan Station and local shuttle buses.",
+      "visit_minutes": 480,
+      "best_time_zh": "春秋季（4-6月、9-11月）气候凉爽且水量适中；建议安排1-2天并留宿观赏灵峰夜景。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

@@ -1,0 +1,617 @@
+{
+  "version": "g2c-places.1",
+  "city": "leshan",
+  "places": [
+    {
+      "id": "pl_lsh_baoguo_temple",
+      "city": "leshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "峨眉山报国寺",
+      "name_en": "Baoguo Temple (Mount Emei)",
+      "aliases_zh": [
+        "报国寺"
+      ],
+      "aliases_en": [
+        "Baoguo Monastery"
+      ],
+      "address_zh": "四川省乐山市峨眉山市名山路南段峨眉山低山区（紧邻报国寺客运中心）",
+      "address_en": "Lower Mount Emei area (near Baoguo Tourist Center), Emeishan, Leshan, Sichuan",
+      "address_source": null,
+      "district_zh": "峨眉山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/779/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/779/",
+      "sources": [
+        "https://whc.unesco.org/en/list/779/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "低山区报国寺（8元）、伏虎寺（6元）香花券均独立于峨眉山大门票；大殿内礼佛请保持安静并尊重宗教习俗。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 8,
+        "closed_weekdays": [],
+        "booking_channel_zh": "寺门现场购买香花券（独立于峨眉山景区大门票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "峨眉山山脚第一大古刹，香火鼎盛，可免买景区大门票单独参观。",
+      "intro_short_en": "Mount Emei's premier foothill monastery, visitable independently for a small fee.",
+      "intro_long_zh": "报国寺始建于明万历年间、康熙帝御题寺额，是峨眉山进山门户与佛教协会驻地。寺内弥勒殿、大雄殿、七佛殿与藏经楼依山递升，紧邻报国寺客运中心与温泉度假区，适合抵峨眉山首日下午轻松慢游，无需抢高山区观光车票。",
+      "intro_long_en": "Founded in the Ming dynasty and named by Emperor Kangxi, Baoguo Temple is Mount Emei's gateway monastery at the mountain base. Rising across four courtyard tiers beside the main transit hub, it makes an easy, atmospheric half-day visit without needing a main mountain ticket.",
+      "visit_minutes": 60,
+      "best_time_zh": "抵达峨眉山首日下午或次日登金顶前清晨听早课，避开节假日正午",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lsh_emeishan_museum",
+      "city": "leshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "峨眉山博物馆",
+      "name_en": "Mount Emei Museum",
+      "aliases_zh": [
+        "峨眉山世界自然与文化遗产博物馆"
+      ],
+      "aliases_en": [
+        "Emeishan Museum"
+      ],
+      "address_zh": "四川省乐山市峨眉山市报国寺景区凤凰湖畔",
+      "address_en": "Beside Fenghuang Lake, Baoguo Temple Area, Emeishan, Leshan, Sichuan",
+      "address_source": null,
+      "district_zh": "峨眉山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/779/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/779/",
+      "sources": [
+        "https://whc.unesco.org/en/list/779/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 免费公立博物馆（partner_links: false）；ems517.com 暂不支持有效HTTPS，故 official_url 留 null。",
+      "subcategory": "museum",
+      "hours_zh": "暑期/节假日09:00-17:30（17:00停入）；常规季09:00-17:00（16:30停入）；周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免门票开放，凭有效身份证件/护照现场扫码或登记入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "免费双遗产专题馆，系统展示峨眉山地质生态与佛教文物。",
+      "intro_short_en": "Free museum near Baoguo Temple showcasing Mount Emei's geology, wildlife, and Buddhism.",
+      "intro_long_zh": "峨眉山博物馆坐落于报国寺片区凤凰湖畔，免费对外开放，系统呈现峨眉山作为世界文化与自然双遗产的地质演变、珍稀动植物标本与明清佛教艺术文物。若遇雨雾天气暂缓登山，这里是理想的免费室内补课站。",
+      "intro_long_en": "Located by Fenghuang Lake near Baoguo Temple, this free museum introduces Mount Emei's dual UNESCO natural and cultural heritage through geology displays, endemic flora/fauna specimens, and Buddhist artifacts—ideal before ascending or on foggy days. Closed Mondays.",
+      "visit_minutes": 75,
+      "best_time_zh": "周二至周日下午抵达峨眉山脚时与报国寺顺路串联",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lsh_emeishan_station",
+      "city": "leshan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "峨眉山站",
+      "name_en": "Emeishan Railway Station",
+      "aliases_zh": [
+        "峨眉山高铁站"
+      ],
+      "aliases_en": [
+        "Mount Emei High-Speed Rail Station"
+      ],
+      "address_zh": "四川省乐山市峨眉山市绥山镇（距报国寺客运中心约5-10分钟车程）",
+      "address_en": "Suishan Town (5-10 min drive from Baoguo Tourist Center), Emeishan, Leshan",
+      "address_source": null,
+      "district_zh": "峨眉山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/",
+      "sources": [
+        "https://www.12306.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时城际班次与成都南/东发车时刻以铁路12306为准。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "打车或网约车至报国寺客运中心、黄湾游客中心及山脚酒店约5-10分钟。",
+        "出站可乘市内公交直达报国寺片区或峨眉山市区。"
+      ],
+      "to_city_en": [
+        "Taxis or ride-hailing reach Baoguo Tourist Center and foothill hotels in 5-10 minutes.",
+        "Local buses connect directly from the station forecourt to Baoguo Temple area."
+      ],
+      "foreigner_tips_zh": [
+        "12306购票务必认准「峨眉山站」（Emeishan），不要误订离景区较远的普速「峨眉站」（Emei）。",
+        "可将「乐山大佛（乐山站）」与「峨眉山（峨眉山站）」用15分钟高铁串联，行程丝滑。"
+      ],
+      "foreigner_tips_en": [
+        "Always book 'Emeishan' station—not the older 'Emei' station farther from the park.",
+        "Pair Leshan Giant Buddha and Mount Emei seamlessly with a 15-minute HSR hop between stations."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lsh_giant_buddha",
+      "city": "leshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "乐山大佛景区",
+      "name_en": "Leshan Giant Buddha Scenic Area",
+      "aliases_zh": [
+        "乐山大佛",
+        "凌云大佛"
+      ],
+      "aliases_en": [
+        "Giant Buddha of Leshan"
+      ],
+      "address_zh": "四川省乐山市市中区凌云路中段（岷江、青衣江、大渡河三江汇流处）",
+      "address_en": "Middle Lingyun Road (confluence of Min, Qingyi & Dadu rivers), Shizhong District, Leshan",
+      "address_source": null,
+      "district_zh": "市中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://whc.unesco.org/en/list/779/",
+          "https://www.leshan.gov.cn/lsswszf/zfxxgkzn/92337825/index.html"
+        ]
+      },
+      "official_url": "https://www.leshan.gov.cn/lsswszf/zfxxgkzn/92337825/index.html",
+      "sources": [
+        "https://whc.unesco.org/en/list/779/",
+        "https://www.leshan.gov.cn/lsswszf/zfxxgkzn/92337825/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 世界遗产官方预约景区（partner_links: false）；带老人、幼儿或赶时间旅客建议优先考虑70元江上游船（pl_lsh_giant_buddha_boat_cruise）代替九曲栈道长时间排队。",
+      "subcategory": "history",
+      "hours_zh": "旺季（4月1日-10月7日）07:30-18:30；淡季（10月8日-次年3月31日）08:00-17:30（提前停止入园，以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「大佛旅游」官方微信小程序实名分时预约，外籍持护照至人工窗核验",
+        "booking_url": null
+      },
+      "intro_short_zh": "唐代开凿的71米世界最大石刻弥勒坐佛，双遗产核心地标。",
+      "intro_short_en": "UNESCO 71-meter Tang-dynasty cliff-carved Maitreya Buddha overlooking three rivers.",
+      "intro_long_zh": "乐山大佛开凿于唐玄宗开元初年（713年），历时90年凿成，通高71米，坐镇岷江、青衣江与大渡河三江汇流处。购80元游山票可沿凌云山至佛头并经陡峭狭窄的九曲栈道下抵佛脚仰观（亦可另乘游船于江面拍全景），成都高铁不到1小时即达。",
+      "intro_long_en": "Carved over 90 years starting in AD 713 at the confluence of three rivers, the 71-meter Leshan Giant Buddha is the world's largest stone-carved Buddha. The CNY 80 hiking ticket includes Lingyun Temple, the narrow cliffside Nine-Turn Plank Road down to the Buddha's feet, and Mahao Cliff Tombs; river cruise tickets are separate.",
+      "visit_minutes": 180,
+      "best_time_zh": "早08:00前抵达北门首批走九曲栈道，大幅避开午间酷暑与数小时排队",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lsh_hampton_emeishan",
+      "city": "leshan",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "峨眉山景区希尔顿欢朋酒店",
+      "name_en": "Hampton by Hilton Emeishan Scenic Area",
+      "aliases_zh": [
+        "峨眉山希尔顿欢朋"
+      ],
+      "aliases_en": [
+        "Hampton Emeishan"
+      ],
+      "address_zh": "四川省乐山市峨眉山市景区片区（近峨眉山高铁站与报国寺客运中心）",
+      "address_en": "Near Mount Emei Scenic Area & Emeishan HSR Station, Emeishan, Leshan",
+      "address_source": null,
+      "district_zh": "峨眉山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/ctulshx-hampton-emeishan-scenic-area/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/ctulshx-hampton-emeishan-scenic-area/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/ctulshx-hampton-emeishan-scenic-area/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时房价受峨眉山旺季与节假日波动，未核固定房价档故留 null。",
+      "subcategory": "midscale_hotel",
+      "intro_short_zh": "紧邻峨眉山站与报国寺的希尔顿欢朋，含早便利、适合清早登山。",
+      "intro_short_en": "Hilton midscale hotel near Emeishan Station and park gate with free breakfast.",
+      "intro_long_zh": "峨眉山景区希尔顿欢朋酒店位于峨眉山脚核心区，紧邻高铁峨眉山站与报国寺换乘点。作为希尔顿荣誉客会官方门店，客房标准化、含免费中西早餐并规范接待外籍住客，非常适合计划次日一早进山登金顶的自由行旅客。",
+      "intro_long_en": "Conveniently positioned near Emeishan HSR Station and the Baoguo tourist gateway, Hampton by Hilton Emeishan Scenic Area offers reliable international rooms, complimentary breakfast, and smooth passport check-in for early-morning Mount Emei ascents.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton Honors (Hampton by Hilton)",
+        "evidence_zh": "希尔顿英文官方网站单店页 ctulshx 正式上线并开放全球旅客直订。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/ctulshx-hampton-emeishan-scenic-area/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lsh_hampton_leshan",
+      "city": "leshan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "乐山市中区希尔顿欢朋酒店",
+      "name_en": "Hampton by Hilton Leshan Shizhong District",
+      "aliases_zh": [
+        "乐山希尔顿欢朋酒店"
+      ],
+      "aliases_en": [
+        "Hampton Leshan"
+      ],
+      "address_zh": "四川省乐山市市中区主城片区",
+      "address_en": "Shizhong District, Leshan, Sichuan",
+      "address_source": null,
+      "district_zh": "市中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/ctulwhx-hampton-leshan-shizhong-district/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/ctulwhx-hampton-leshan-shizhong-district/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/ctulwhx-hampton-leshan-shizhong-district/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "乐山市区另有 IHG 旗下华邑及智选假日酒店可选；未核实时房价档留 null。",
+      "subcategory": "midscale_hotel",
+      "intro_short_zh": "乐山市中区希尔顿官方门店，衔接乐山大佛、高铁站与美食街。",
+      "intro_short_en": "Official Hilton hotel in central Leshan close to rail, food streets, and the Buddha.",
+      "intro_long_zh": "乐山市中区希尔顿欢朋酒店坐落于乐山主城区，纳入希尔顿全球官方预订网络。酒店配备舒适现代客房、健身房及免费热早餐，打车往返乐山高铁站、乐山大佛北门与张公桥美食街均快捷省心，适合以吃玩乐山为重点的国际旅客。",
+      "intro_long_en": "Located in central Shizhong District, Hampton by Hilton Leshan provides international Hilton standards, complimentary hot breakfast, and hassle-free passport check-in within easy taxi reach of Leshan Station, the Giant Buddha, and Zhanggongqiao food street.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton Honors (Hampton by Hilton)",
+        "evidence_zh": "希尔顿英文官方网站单店页 ctulwhx 正式上线并支持外籍旅客直订。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/ctulwhx-hampton-leshan-shizhong-district/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lsh_le_meridien_emei",
+      "city": "leshan",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "峨眉山恒邦艾美度假酒店",
+      "name_en": "Le Méridien Emei Mountain Resort",
+      "aliases_zh": [
+        "峨眉山艾美酒店",
+        "峨眉山艾美度假酒店"
+      ],
+      "aliases_en": [
+        "Le Meridien Emei"
+      ],
+      "address_zh": "四川省乐山市峨眉山市名山路南段（近峨眉山景区门户与峨湖）",
+      "address_en": "South Mingshan Road (near Mount Emei gateway), Emeishan, Leshan, Sichuan",
+      "address_source": null,
+      "district_zh": "峨眉山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ctumd-le-meridien-emei-mountain-resort/rooms/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/ctumd-le-meridien-emei-mountain-resort/rooms/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/ctumd-le-meridien-emei-mountain-resort/rooms/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "旺季及周末湖景房紧俏，建议提前通过万豪官网预订；未核固定价档故 price_band 留 null。",
+      "subcategory": "resort",
+      "intro_short_zh": "万豪旗下峨眉山湖畔五星度假村，距高铁站与景区大门极近。",
+      "intro_short_en": "Flagship Marriott lakeside luxury resort minutes from Emeishan Station and park gate.",
+      "intro_long_zh": "峨眉山恒邦艾美度假酒店坐拥峨湖与山景，融合现代法式美学与川西禅意木构设计，配有室内外泳池、温泉设施与多家餐厅。距峨眉山高铁站和报国寺景区大门仅数分钟车程，是追求舒适体验外籍旅客游览峨眉山的首选据点。",
+      "intro_long_en": "Overlooking serene lake and mountain vistas just minutes from Emeishan HSR Station and the scenic park gate, Marriott's Le Méridien blends contemporary design with Sichuan wood accents, pools, hot spring amenities, and polished English-speaking concierge support.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy (Le Méridien)",
+        "evidence_zh": "万豪国际英文官方网站单店页 ctumd 正式上线并面向全球外籍宾客开放直订。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ctumd-le-meridien-emei-mountain-resort/rooms/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lsh_leshan_museum",
+      "city": "leshan",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "乐山市博物馆（乐山大佛博物馆）",
+      "name_en": "Leshan Museum (Leshan Giant Buddha Museum)",
+      "aliases_zh": [
+        "乐山市博物馆",
+        "乐山大佛博物馆"
+      ],
+      "aliases_en": [
+        "Leshan City Museum"
+      ],
+      "address_zh": "四川省乐山市市中区凌云路（紧邻乐山大佛景区北门）",
+      "address_en": "Lingyun Road (adjacent to Leshan Giant Buddha North Gate), Shizhong District, Leshan",
+      "address_source": null,
+      "district_zh": "市中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.leshan.gov.cn/lsswszf/zfxxgkzn/92337825/index.html"
+        ]
+      },
+      "official_url": "https://www.leshan.gov.cn/lsswszf/zfxxgkzn/92337825/index.html",
+      "sources": [
+        "https://www.leshan.gov.cn/lsswszf/zfxxgkzn/92337825/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "ADR-0018 免费公立博物馆（partner_links: false）；出发前可留意馆方临展与周一闭馆公告。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日约09:00-17:30；周一闭馆（法定节假日除外，具体以馆方当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，通过「大佛旅游」小程序或凭护照现场核验入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "大佛北门旁的免费博物馆，馆藏汉代崖墓陶俑与乐山佛教石刻。",
+      "intro_short_en": "Free museum beside the Buddha's North Gate exhibiting Han cliff-tomb art and Buddhism.",
+      "intro_long_zh": "乐山市博物馆（乐山大佛博物馆）与乐山大佛景区北门相连，由著名建筑师设计，馆藏涵盖岷江流域汉代崖墓石刻、陶瓷、书画与佛教造像艺术。免费参观且空调凉爽，非常适合午后躲避川南湿热并深度了解大佛营造史。",
+      "intro_long_en": "Situated right by the Giant Buddha's North Gate, Leshan Museum showcases Han-dynasty cliff-tomb reliefs, regional ceramics, and Buddhist sculpture history. Free to visit (closed Mondays), it makes an informative, air-conditioned complement before or after seeing the Buddha.",
+      "visit_minutes": 75,
+      "best_time_zh": "周二至周日午间避暑参观，与乐山大佛景区无缝衔接",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lsh_leshan_station",
+      "city": "leshan",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "乐山站",
+      "name_en": "Leshan Railway Station",
+      "aliases_zh": [
+        "乐山高铁站"
+      ],
+      "aliases_en": [
+        "Leshan High-Speed Rail Station"
+      ],
+      "address_zh": "四川省乐山市市中区宝莲路（城西高铁片区）",
+      "address_en": "Baolian Road, Shizhong District, Leshan, Sichuan",
+      "address_source": null,
+      "district_zh": "市中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/",
+      "sources": [
+        "https://www.12306.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时时刻与成都东/南发车安排以铁路12306为准。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "打车或网约车前往乐山大佛北门或张公桥美食街约15-20分钟。",
+        "出站可乘市内公交（如3路）前往大佛景区与老城区，或转乘城际高铁15分钟赴峨眉山站。"
+      ],
+      "to_city_en": [
+        "Taxis or ride-hailing reach the Giant Buddha North Gate or Zhanggongqiao in 15-20 minutes.",
+        "Local buses serve the Buddha area, and 15-minute HSR trains continue directly to Emeishan Station."
+      ],
+      "foreigner_tips_zh": [
+        "成都往返乐山周末与节假日高频售罄，务必提前数日在12306锁定往返票。",
+        "乐山大佛游客中心与火车站周边均提供行李寄存服务，方便成都当日轻装往返。"
+      ],
+      "foreigner_tips_en": [
+        "Weekend trains between Chengdu and Leshan sell out quickly—book round-trip tickets ahead on 12306.",
+        "Luggage storage is available near the station and Buddha visitor center for light day trips."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_lsh_mount_emei",
+      "city": "leshan",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "峨眉山风景名胜区",
+      "name_en": "Mount Emei Scenic Area",
+      "aliases_zh": [
+        "峨眉山",
+        "峨眉山金顶"
+      ],
+      "aliases_en": [
+        "Emeishan",
+        "Mount Emei Golden Summit"
+      ],
+      "address_zh": "四川省乐山市峨眉山市黄湾镇（高山区观光车由报国寺/黄湾等客运中心发车）",
+      "address_en": "Huangwan Town (eco-buses depart Baoguo/Huangwan centers), Emeishan, Leshan",
+      "address_source": null,
+      "district_zh": "峨眉山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://whc.unesco.org/en/list/779/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/779/",
+      "sources": [
+        "https://whc.unesco.org/en/list/779/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 世界遗产官方预约景区（partner_links: false）；ems517.com 暂不支持有效HTTPS故 official_url 留 null。清音阁—生态猴区段野生藏酋猴具抢食习性，切勿外露食物、塑料袋或直视逗猴，可租竹竿防身。",
+      "subcategory": "park",
+      "hours_zh": "全年开放，观光车发车约06:00-16:00随季节微调（具体以「峨眉山景区」当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 160,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「峨眉山旅游官方平台」微信小程序实名分时预约门票与观光车",
+        "booking_url": null
+      },
+      "intro_short_zh": "世界双遗产佛教圣山，登3077米金顶观十方普贤像、云海日出。",
+      "intro_short_en": "UNESCO sacred Buddhist peak (3,077m) famed for Golden Summit clouds and temples.",
+      "intro_long_zh": "峨眉山集佛教文化与垂直生态景观于一体，门票2个自然日有效（旺季1月16日-12月14日160元；淡季12月15日-次年1月15日110元）。经典省力线为乘景区全山观光车（往返约90元）至雷洞坪，徒步至接引殿乘金顶索道（旺季往返约120元）登金顶瞻仰十方普贤金像。",
+      "intro_long_en": "One of China's four sacred Buddhist mountains and a UNESCO mixed heritage site, Mount Emei rises to the 3,077m Golden Summit with its gleaming Samantabhadra statue. Entry (CNY 160 peak / 110 mid-Dec to mid-Jan) lasts two days; eco-buses (~CNY 90 RT, timed booking required) and Golden Summit cable cars (~CNY 120 RT peak) are ticketed separately.",
+      "visit_minutes": 480,
+      "best_time_zh": "安排1.5-2天（宿山脚或雷洞坪/金顶）早起看云海日出；冬春赏雪景但防滑冰",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

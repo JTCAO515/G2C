@@ -1,0 +1,909 @@
+{
+  "version": "g2c-places.1",
+  "city": "yangzhou",
+  "places": [
+    {
+      "id": "pl_yz_bathhouse_sanbaodao",
+      "city": "yangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "扬州传统沐浴与“三把刀”文化体验",
+      "name_en": "Yangzhou Traditional Bathhouse & \"Three Knives\" Culture",
+      "aliases_zh": [
+        "扬州搓背馆",
+        "陆琴脚艺",
+        "扬州三把刀",
+        "水包皮体验"
+      ],
+      "aliases_en": [
+        "Yangzhou Bathhouse",
+        "Yangzhou Three Knives"
+      ],
+      "address_zh": "江苏省扬州市广陵区、邗江区老城及瘦西湖周边传统浴室与修脚名店（如扬州搓背馆、陆琴脚艺等）",
+      "address_en": "Traditional bathhouses & pedicure parlors across central Guangling & Hanjiang districts, Yangzhou",
+      "address_source": null,
+      "district_zh": "广陵区 / 邗江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": false,
+        "foreign_cards": false,
+        "english_service": false,
+        "evidence": [
+          "https://www.zgjssw.gov.cn/shixianchuanzhen/yangzhou/202105/t20210506_7073950.shtml"
+        ]
+      },
+      "official_url": "https://www.zgjssw.gov.cn/shixianchuanzhen/yangzhou/202105/t20210506_7073950.shtml",
+      "sources": [
+        "https://www.zgjssw.gov.cn/shixianchuanzhen/yangzhou/202105/t20210506_7073950.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "不同品牌与项目（普通泡澡搓背、单人包厢、非遗修脚或足底推拿）价位差异较大，price_cny 留 null；各门店多以中文沟通为主且主要支持支付宝/微信。",
+      "subcategory": "craft",
+      "hours_zh": "各浴室与足疗修脚连锁店多为上午至深夜营业（具体以门店公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "体验“晚上水包皮”非遗南派搓背与陆琴脚艺修脚，解码扬州“三把刀”。",
+      "intro_short_en": "Unwind with Yangzhou's heritage bathhouse back-scrubs & master 'Three Knives' pedicures.",
+      "intro_long_zh": "“早上皮包水（喝早茶），晚上水包皮（泡澡）”浓缩了扬州千年慢生活美学，与淮扬厨刀、理发刀并称扬州“三把刀”的修脚刀及细腻刚柔并济的扬州搓背均为非遗代表技艺。本地人气代表包括专注传统非遗搓背的扬州搓背馆，以及由国家级非遗传承人创立的陆琴脚艺连锁店。外宾贴士：传统公共大池分男女裸浴，若不习惯公共浴池，单独预约足浴与专业修脚同样地道舒适。",
+      "intro_long_en": "Yangzhou's motto—'water inside skin in the morning (tea), skin inside water at night (bathing)'—celebrates centuries of wellness craft. Alongside culinary and barber blades, the pedicure knife forms Yangzhou's heritage 'Three Knives,' paired with gentle back scrubs at Yangzhou Cuobeiguan and Luqin Foot Care. Note: traditional bath pools are gender-segregated and nude; choose clothed foot-soak/pedicure parlors if preferred.",
+      "booking": "recommended",
+      "booking_channel_zh": "大众点评/美团或各品牌门店现场预约排号（节假日热门搓背馆排队较久）",
+      "duration_minutes": 90,
+      "language_support": false,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yz_china_grand_canal_museum",
+      "city": "yangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "扬州中国大运河博物馆",
+      "name_en": "Yangzhou China Grand Canal Museum",
+      "aliases_zh": [
+        "中国大运河博物馆",
+        "中运博",
+        "大运塔"
+      ],
+      "aliases_en": [
+        "China Grand Canal Museum",
+        "CGCM"
+      ],
+      "address_zh": "江苏省扬州市广陵区运河三湾生态文化公园内（临大学南路）",
+      "address_en": "Sanwan Ecological Cultural Park (near Daxue South Road), Guangling District, Yangzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "广陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.grandcanalmuseum.cn/visit/",
+          "https://www.grandcanalmuseum.cn/canguan.html"
+        ]
+      },
+      "official_url": "https://www.grandcanalmuseum.cn/visit/",
+      "sources": [
+        "https://www.grandcanalmuseum.cn/visit/",
+        "https://www.grandcanalmuseum.cn/canguan.html",
+        "https://yangzhou.gov.cn/mlyz/yxyz/art/2025/art_d70a37c55bba460f858e31109c663ebe.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守 ADR-0018 官方独家场馆中立红线：partner_links: false、official_only: true，切勿轻信任何第三方黄牛付费代约。官网明确市场化临展及个别展演不列入免费参观范围，并禁带自拍杆、三脚架与打火机。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00-17:00（16:00停止入场）；每周一全天闭馆（国家法定节假日除外）",
+      "hours_source": "https://www.grandcanalmuseum.cn/canguan.html",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "仅限“扬州中国大运河博物馆”官方微信公众号/小程序免费实名预约（提前7天放票，支持护照）",
+        "booking_url": "https://www.grandcanalmuseum.cn/visit/"
+      },
+      "intro_short_zh": "中国大运河百科全书式现象级大馆，免费须提前7天官方实名预约。",
+      "intro_short_en": "Free landmark Grand Canal museum by Sanwan Park; strict 7-day official booking required.",
+      "intro_long_zh": "坐落于扬州三湾湿地公园内的现代巨船造型殿堂级博物馆（由张锦秋院士设计、南京博物院运营），与九层唐风大运塔相映成景。馆内10余座常设及专题展厅以沙飞船登船体验、360度裸眼全景与复古运河街市全方位呈现2500年大运河水利、舟楫与沿岸市井生活，堪称全国最值得专程打卡的新一代博物馆之一。常设展全程免费，但极度抢手，务必提前7天通过官方渠道用护照实名预约。",
+      "intro_long_en": "Shaped like a giant ship beside a nine-story Tang-style pagoda in Sanwan Park, the China Grand Canal Museum (operated by Nanjing Museum) is one of China's finest modern museums. Board full-scale Ming-Qing canal boats, roam recreated streets, and explore 2,500 years of engineering. Permanent galleries are strictly FREE but sell out fast—book 7 days ahead via official WeChat using your passport (closed Mondays).",
+      "visit_minutes": 180,
+      "best_time_zh": "提前7天准点抢约周二至周五上午09:00首批场次；可乘9/56/57/82路公交或打车直达",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yz_courtyard",
+      "city": "yangzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "扬州万怡酒店",
+      "name_en": "Courtyard by Marriott Yangzhou",
+      "aliases_zh": [
+        "万怡酒店扬州"
+      ],
+      "aliases_en": [
+        "Courtyard Yangzhou"
+      ],
+      "address_zh": "江苏省扬州市邗江区文昌中路559号",
+      "address_en": "No. 559 Middle Wenchang Road, Hanjiang District, Yangzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "邗江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ytyyc-courtyard-yangzhou/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/ytyyc-courtyard-yangzhou/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/ytyyc-courtyard-yangzhou/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "扬州无地铁系统，住文昌中路核心带对观光效率提升极大；按规范 price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "文昌中路核心商圈万豪系万怡酒店，步行可达瘦西湖与文昌阁老城。",
+      "intro_short_en": "Modern Marriott Courtyard in central Wenchang CBD, ~15-min walk from Slender West Lake.",
+      "intro_long_zh": "位于邗江区文昌中路559号扬州核心文昌商圈，兼具国际品牌稳妥标准与极佳的老城步游区位——步行约15分钟即可抵达瘦西湖景区与文昌阁地标，打车前往东关街、个园、何园与各大早茶名店均在10分钟左右。隶属万豪旅享家体系，提供 Marriott 全球英文官网直订、国际信用卡担保与外宾护照顺畅登记。",
+      "intro_long_en": "Centrally placed at No. 559 Middle Wenchang Road in downtown Yangzhou's Wenchang CBD, Courtyard by Marriott Yangzhou puts international travelers within an easy ~15-minute walk of Slender West Lake and Wenchang Pavilion, and a short taxi ride from Dongguan Street, Ge Garden, and famed morning teahouses. Backed by Marriott Bonvoy English booking, foreign card acceptance, and smooth passport check-in.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "万豪旅享家标准化英语前台与核心地段兼得，适合无地铁城市步游外宾",
+        "international_brand": "Marriott Bonvoy / Courtyard by Marriott",
+        "evidence_zh": "Marriott 全球英文官网直订页（物业码 ytyyc）核实文昌中路559号地址与外宾接待",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ytyyc-courtyard-yangzhou/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yz_crowne_plaza",
+      "city": "yangzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "扬州皇冠假日酒店",
+      "name_en": "Crowne Plaza Yangzhou",
+      "aliases_zh": [
+        "皇冠假日酒店扬州"
+      ],
+      "aliases_en": [
+        "Crowne Plaza Yangzhou Hotel"
+      ],
+      "address_zh": "江苏省扬州市广陵区文昌东路3号",
+      "address_en": "No. 3 East Wenchang Road, Guangling District, Yangzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "广陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/us/en/yangzhou/nkgcp/hoteldetail/directions"
+        ]
+      },
+      "official_url": "https://www.ihg.com/crowneplaza/hotels/us/en/yangzhou/nkgcp/hoteldetail/directions",
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/us/en/yangzhou/nkgcp/hoteldetail/directions"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采用第三方实时房价，price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "京杭大运河畔IHG皇冠假日酒店，便捷衔接扬州东站与东关街老城。",
+      "intro_short_en": "IHG Crowne Plaza overlooking the Grand Canal between Yangzhou East HSR & Old Town.",
+      "intro_long_zh": "位于广陵区文昌东路3号京杭大运河岸畔，坐拥开阔运河视野，地理位置恰好衔接东部高铁枢纽扬州东站与广陵老城（东关街、个园、何园与中国大运河博物馆）。作为洲际酒店集团（IHG）在扬州布局的高端国际品牌，支持IHG全球英文官网直订、国际信用卡结算、英语前台服务与外宾护照规范入住。",
+      "intro_long_en": "Overlooking the Beijing–Hangzhou Grand Canal at No. 3 East Wenchang Road in Guangling District, Crowne Plaza Yangzhou sits conveniently between Yangzhou East HSR Station and Guangling's historic core (Dongguan Street, Ge Garden, He Garden, and the China Grand Canal Museum). Offers full IHG One Rewards English booking, spacious rooms, international card acceptance, and foreign passport check-in.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "IHG 国际高端商旅标准，往返扬州东站与大运河博物馆打车尤为快捷",
+        "international_brand": "IHG One Rewards / Crowne Plaza",
+        "evidence_zh": "IHG 全球英文官网（物业码 nkgcp）核实文昌东路3号地址与外宾接待",
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/us/en/yangzhou/nkgcp/hoteldetail/directions"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yz_daming_temple",
+      "city": "yangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大明寺与栖灵塔",
+      "name_en": "Daming Temple & Qiling Pagoda",
+      "aliases_zh": [
+        "扬州大明寺",
+        "栖灵塔",
+        "鉴真纪念堂",
+        "平山堂"
+      ],
+      "aliases_en": [
+        "Daming Temple",
+        "Qiling Pagoda"
+      ],
+      "address_zh": "江苏省扬州市邗江区平山堂东路1号",
+      "address_en": "No. 1 Pingshantang East Road, Hanjiang District, Yangzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "邗江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.yangzhou.gov.cn/mlyz/yxyz/art/2025/art_477943fb7203498089fd6f4812a3bc5d.html",
+          "https://yangzhou.gov.cn/xwzx/zwyw/art/2026/art_2b7dd147549e495dae864ec01a2a5381.html"
+        ]
+      },
+      "official_url": "https://www.yangzhou.gov.cn/mlyz/yxyz/art/2025/art_477943fb7203498089fd6f4812a3bc5d.html",
+      "sources": [
+        "https://www.yangzhou.gov.cn/mlyz/yxyz/art/2025/art_477943fb7203498089fd6f4812a3bc5d.html",
+        "https://yangzhou.gov.cn/xwzx/zwyw/art/2026/art_2b7dd147549e495dae864ec01a2a5381.html",
+        "http://tjj.yangzhou.gov.cn/cms_files/webapps/yztjj/nj2020/p12-11.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "扬州市统计年鉴官方名录确认门牌为平山堂东路1号；2026年扬州市政府门票公告确认属市属4A淡旺季景区（旺季不超过48元常规45元、淡季30元），登栖灵塔另收约26元。",
+      "subcategory": "history",
+      "hours_zh": "常规日间约08:00-17:00（春夏季约延至17:30，闭园前30分钟停入，以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 45,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区窗口或官方微信公众号实名购票（大门票旺季45元/淡季30元；登栖灵塔另购登塔票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建南朝的鉴真东渡祖庭与欧阳修平山堂，登九层栖灵塔俯瞰瘦西湖。",
+      "intro_short_en": "5th-century temple of Monk Jianzhen & 9-story Qiling Pagoda overlooking Slender West Lake.",
+      "intro_long_zh": "踞于蜀冈中峰、紧挨瘦西湖北门的“扬州第一名胜”，始建于南朝宋大明年间（457-464年），唐代高僧鉴真曾在此讲律传法并东渡日本。寺内集梁思成主持设计的唐风鉴真纪念堂、北宋欧阳修修建的平山堂、乾隆御碑亭及九层栖灵塔于一体；登临栖灵塔顶可360度俯瞰瘦西湖碧水与扬州古城，游览瘦西湖出北门后顺步即可抵达。",
+      "intro_long_en": "Crowning Shugang Ridge just steps from Slender West Lake's North Gate, Daming Temple dates to 457–464 AD and is revered as the home monastery of Tang master Jianzhen, who brought Buddhism to Japan. Highlights include the Tang-style Jianzhen Memorial Hall (designed by Liang Sicheng), Song poet Ouyang Xiu's Pingshan Hall, and the nine-story Qiling Pagoda offering sweeping panoramas over Slender West Lake (separate pagoda climb ticket).",
+      "visit_minutes": 120,
+      "best_time_zh": "上午游完瘦西湖自北门出园，午后登蜀冈逛大明寺、看平山堂与栖灵塔落日全景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yz_dongguan_street",
+      "city": "yangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "东关街与彩衣街历史街区",
+      "name_en": "Dongguan Street & Caiyi Street Historic District",
+      "aliases_zh": [
+        "东关街",
+        "彩衣街",
+        "东关古渡"
+      ],
+      "aliases_en": [
+        "Dongguan Historic Street",
+        "Dongguan Ancient Ferry"
+      ],
+      "address_zh": "江苏省扬州市广陵区东关街（东至泰州路东关古渡，西至国庆路，毗邻彩衣街）",
+      "address_en": "Dongguan Street (between Taizhou Road and Guoqing Road, beside Caiyi Street), Guangling District, Yangzhou",
+      "address_source": null,
+      "district_zh": "广陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://yzzjj.yangzhou.gov.cn/ztzl/gcbhml/lswhjqhlsdd/art/2022/art_a1171f8f959b4f1ab1802ce75599a6b4.html"
+        ]
+      },
+      "official_url": "https://yzzjj.yangzhou.gov.cn/ztzl/gcbhml/lswhjqhlsdd/art/2022/art_a1171f8f959b4f1ab1802ce75599a6b4.html",
+      "sources": [
+        "https://yzzjj.yangzhou.gov.cn/ztzl/gcbhml/lswhjqhlsdd/art/2022/art_a1171f8f959b4f1ab1802ce75599a6b4.html",
+        "http://tjj.yangzhou.gov.cn/cms_files/webapps/yztjj/nj2020/p12-11.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "东关街主街商铺较集中且节假日人流量极大；买特产与小吃建议多比较，贵重玉器或漆器请通过正规老字号或国有门店选购。",
+      "subcategory": "street",
+      "hours_zh": "历史街区全天24小时免费开放（沿街老字号与小吃商铺通常约09:00-22:00营业）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "街区免门票无需预约；内部个园、盐商旧居与东门城楼等独立景点另行购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "贯穿古运河与老城的明清盐商老街，串联谢馥春、个园南门与彩衣街。",
+      "intro_short_en": "Flagship Ming-Qing salt-merchant pedestrian street linking Ge Garden to the Grand Canal.",
+      "intro_long_zh": "扬州历史城区最具代表性的千年古街，西起国庆路、东至古运河畔东关古渡，完整保留青石板路、明清商铺风貌与谢馥春香粉、四美酱园等中华老字号，以及个园南门与多座两淮盐商宅邸。主街氛围热闹偏观光，想感受更多扬州本土市井小吃烟火气，强烈建议向西拐进相连的彩衣街，傍晚时分还可漫步至东关古渡欣赏古运河灯火。",
+      "intro_long_en": "Stretching from Guoqing Road to the historic Dongguan Ferry on the Grand Canal, this flagstone pedestrian lane embodies Yangzhou's salt-merchant heyday with Qing facades, time-honored craft shops (including Xie Fuchun cosmetics), and direct access to Ge Garden's South Gate. Free 24/7—pair the lively main thoroughfare with adjoining Caiyi Street for more down-to-earth neighborhood snacks, then stroll to the canal pier at dusk.",
+      "visit_minutes": 120,
+      "best_time_zh": "下午游完个园由南门直出东关街，一路逛吃至傍晚灯笼亮起后看东关古渡夜景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yz_ge_garden",
+      "city": "yangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "个园",
+      "name_en": "Ge Garden",
+      "aliases_zh": [
+        "扬州个园"
+      ],
+      "aliases_en": [
+        "Geyuan Garden"
+      ],
+      "address_zh": "江苏省扬州市广陵区盐阜东路10号",
+      "address_en": "No. 10 Yanfu East Road, Guangling District, Yangzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "广陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://yzzjj.yangzhou.gov.cn/ztzl/gcbhml/sjwhycd/art/2022/art_b92c82477eb24644b4f316da15744dcc.html",
+          "https://yangzhou.gov.cn/xwzx/zwyw/art/2026/art_2b7dd147549e495dae864ec01a2a5381.html"
+        ]
+      },
+      "official_url": "https://yzzjj.yangzhou.gov.cn/ztzl/gcbhml/sjwhycd/art/2022/art_b92c82477eb24644b4f316da15744dcc.html",
+      "sources": [
+        "https://yzzjj.yangzhou.gov.cn/ztzl/gcbhml/sjwhycd/art/2022/art_b92c82477eb24644b4f316da15744dcc.html",
+        "https://yangzhou.gov.cn/xwzx/zwyw/art/2026/art_2b7dd147549e495dae864ec01a2a5381.html",
+        "http://tjj.yangzhou.gov.cn/cms_files/webapps/yztjj/nj2020/p12-11.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "扬州市统计年鉴官方名录确认盐阜东路10号；2026年扬州市政府门票公告确认市属4A淡旺季基准（旺季不超过48元常规45元、淡季30元）。",
+      "subcategory": "park",
+      "hours_zh": "日场常规约07:15-17:15（夏令时约延至18:00；夜游开放以景区当季公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 45,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口或官方微信公众号实名购票（旺季45元/淡季30元；夜游另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "中国四大名园与大运河世遗点，以万竿修竹与巧夺天工的“四季假山”闻名。",
+      "intro_short_en": "One of China's Four Great Classical Gardens famed for bamboo & Four Seasons rockeries.",
+      "intro_long_zh": "建于清嘉庆二十三年（1818年）的两淮盐商私家宅园，因园主爱竹且竹叶形似“个”字而得名，占地2.4万平方米，呈典型前宅后园格局。园林精华在于以笋石、太湖石、黄石与宣石匠心叠砌而成的春、夏、秋、冬“四季假山”，一步一景浓缩四季流转，同时完整保存三路盐商住宅与火巷。建议从北门入园依次品味四季假山与住宅，游毕由南门直出东关街。",
+      "intro_long_en": "Built in 1818 by a wealthy Qing salt merchant who named it after the bamboo-leaf shape of the character 'Ge' (个), Ge Garden is both a UNESCO Grand Canal heritage component and one of China's Four Great Classical Gardens. Its masterpiece is the 'Four Seasons Rockeries'—four distinct stone landscapes evoking spring, summer, autumn, and winter—paired with grand residential courtyards. Enter from the North Gate and exit directly onto Dongguan Street.",
+      "visit_minutes": 90,
+      "best_time_zh": "上午08:00-10:00避开旅游团，竹影与假山光影极美，出南门无缝接东关街",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yz_he_garden",
+      "city": "yangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "何园（寄啸山庄）",
+      "name_en": "He Garden (Jixiao Mountain Villa)",
+      "aliases_zh": [
+        "扬州何园",
+        "寄啸山庄"
+      ],
+      "aliases_en": [
+        "Heyuan Garden"
+      ],
+      "address_zh": "江苏省扬州市广陵区徐凝门大街66号",
+      "address_en": "No. 66 Xuningmen Street, Guangling District, Yangzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "广陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.he-garden.net/",
+          "https://yangzhou.gov.cn/xwzx/zwyw/art/2026/art_2b7dd147549e495dae864ec01a2a5381.html"
+        ]
+      },
+      "official_url": "https://www.he-garden.net/",
+      "sources": [
+        "https://www.he-garden.net/",
+        "https://yangzhou.gov.cn/xwzx/zwyw/art/2026/art_2b7dd147549e495dae864ec01a2a5381.html",
+        "http://tjj.yangzhou.gov.cn/cms_files/webapps/yztjj/nj2020/p12-11.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "何园管理处官网 he-garden.net（HTTP 200）及统计年鉴双重核实徐凝门大街66号；2026年市政府公告确认市属4A淡旺季票价标准（旺季不超过48元常规45元、淡季30元）。",
+      "subcategory": "park",
+      "hours_zh": "日场常规约07:30-17:30（旺季约延至18:00，闭园前30分钟停入；夜游以景区公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 45,
+        "closed_weekdays": [],
+        "booking_channel_zh": "何园票务中心（徐凝门大街66号）或“何园”官方微信公众号实名购票（旺季45元/淡季30元）",
+        "booking_url": "https://www.he-garden.net/"
+      },
+      "intro_short_zh": "“晚清第一园”中西合璧豪宅名园，以双层复道回廊与水心亭闻名。",
+      "intro_short_en": "Late-Qing 'First Garden' blending French ironwork, double-decked corridors & water stage.",
+      "intro_long_zh": "原名“寄啸山庄”，由清末官员何芷舠营建，是扬州私家园林的压轴杰作，与北京颐和园、苏州拙政园同列首批国家重点公园。最负盛名的看点包括贯穿全园的1500米双层“复道回廊”、立于池中的戏台水心亭、巧妙引入法式铁艺花窗与百叶窗的中西合璧洋楼玉绣楼，以及清初画僧石涛叠山孤本“片石山房”。即使雨天游览，沿复道回廊亦可干爽赏园。",
+      "intro_long_en": "Praised as the pinnacle of late-Qing garden design, He Garden (Jixiao Mountain Villa) pairs Jiangnan elegance with 19th-century European touches—French ironwork and louvered shutters in Yuxiu Mansion, a 1,500-meter two-story covered corridor linking pavilions, a water-bound opera stage, and painter Shitao's rare 'Pianshi Mountain' rockery. Its sheltered galleries make it ideal even on rainy days.",
+      "visit_minutes": 90,
+      "best_time_zh": "晴朗午后在二层复道回廊俯拍水心亭与花窗光影，或细雨天感受诗意江南园林",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yz_pishi_street",
+      "city": "yangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "皮市街文艺街区",
+      "name_en": "Pishi Street Creative Quarter",
+      "aliases_zh": [
+        "皮市街",
+        "扬州皮市街"
+      ],
+      "aliases_en": [
+        "Pishi Street"
+      ],
+      "address_zh": "江苏省扬州市广陵区皮市街（北接文昌中路，南连广陵路，邻近东关街与何园）",
+      "address_en": "Pishi Street (between Middle Wenchang Road and Guangling Road), Guangling District, Yangzhou",
+      "address_source": null,
+      "district_zh": "广陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://yangzhou.gov.cn/zwgk/yzzx/art/2026/art_9a40dd02b50449bbad527df689d130fe.html"
+        ]
+      },
+      "official_url": "https://yangzhou.gov.cn/zwgk/yzzx/art/2026/art_9a40dd02b50449bbad527df689d130fe.html",
+      "sources": [
+        "https://yangzhou.gov.cn/zwgk/yzzx/art/2026/art_9a40dd02b50449bbad527df689d130fe.html",
+        "https://yzzjj.yangzhou.gov.cn/ztzl/gcbhml/lswhjqhlsdd/art/2022/art_a1171f8f959b4f1ab1802ce75599a6b4.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "上午10:00前多数文艺小店尚未开门，建议安排在下午茶时段或游览何园/东关街之后顺路漫步。",
+      "subcategory": "street",
+      "hours_zh": "街区全天24小时免费开放（独立书店、咖啡馆与文创店铺多在10:00后营业至晚间）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式文艺历史街区，全天免门票无需预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "老城青砖灰瓦间的文艺慢生活小街，集独立书店、咖啡馆与文创小店。",
+      "intro_short_en": "Artsy old-town alley packed with indie bookshops, specialty cafés & lantern-lit studios.",
+      "intro_long_zh": "曾为明清毛皮商肆聚集的广陵老街，经扬州古城有机更新后蜕变为全城最具文艺气质的休闲慢街，正由当地重点推进创建国家级旅游休闲街区。相比游客熙攘的东关街，皮市街节奏更松弛，保留老城民居肌理的同时汇聚了独立书店（如浮生记书店等）、精品手冲咖啡、扬州非遗漆扇与文创邮局，向南步行可衔接广陵路与何园，向北直通文昌中路与东关街。",
+      "intro_long_en": "Once a Ming-Qing furriers' lane in old Guangling, Pishi Street has blossomed into Yangzhou's chillest creative quarter—a slower, artsier counterpoint to bustling Dongguan Street. Stroll past gray-brick residences housing indie bookstores, specialty coffee roasters, craft studios, and cozy bistros, then walk south toward He Garden or north to Wenchang Road and Dongguan Street. Free 24/7, with most boutiques opening from ~10:00 into the evening.",
+      "visit_minutes": 90,
+      "best_time_zh": "午后14:00-18:00逛独立书店与喝下午茶，或傍晚亮灯后避开东关街人潮慢行",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yz_shangri_la",
+      "city": "yangzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "扬州香格里拉",
+      "name_en": "Shangri-La Yangzhou",
+      "aliases_zh": [
+        "扬州香格里拉大酒店",
+        "香格里拉扬州"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Yangzhou"
+      ],
+      "address_zh": "江苏省扬州市邗江区文昌西路472号",
+      "address_en": "472 Wen Chang Xi Lu, Hanjiang District, Yangzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "邗江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/en/yangzhou/shangrila/",
+          "https://www.shangri-la.com/yangzhou/shangrila/about/map-directions/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/en/yangzhou/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/en/yangzhou/shangrila/",
+        "https://www.shangri-la.com/yangzhou/shangrila/about/map-directions/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "位于西区明月湖畔，打车前往瘦西湖、东关街约15-20分钟；按规范 price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "明月湖畔扬州国际顶奢旗舰，近扬州博物馆与扬州站，香宫淮扬菜出众。",
+      "intro_short_en": "Flagship luxury Shangri-La beside Mingyue Lake near Yangzhou Museum & West Rail Station.",
+      "intro_long_zh": "坐落于邗江区文昌西路472号明月湖畔，融扬州江南园林意境与香格里拉亚洲式奢华礼宾于一体，步行即可抵达扬州博物馆（中国雕版印刷博物馆）与明月湖公园，距扬州火车站仅约十余分钟车程。酒店内设广受好评的香宫中餐厅（主打精致淮扬菜与早茶）、健体中心与室内泳池，支持香格里拉全球英文官网直订、国际信用卡与外宾护照入住。",
+      "intro_long_en": "Set beside tranquil Mingyue Lake at 472 Wen Chang Xi Lu in western Yangzhou, Shangri-La Yangzhou is the city's premier luxury international address—steps from the Yangzhou Museum (China Block Printing Museum) and a quick ride from Yangzhou Railway Station. Featuring refined Huaiyang cuisine at Shang Palace, lush garden landscaping, English-fluent concierge staff, direct Shangri-La.com booking, and full foreign card acceptance.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "扬州标杆级国际五星奢华品牌，全英语前台礼宾与餐饮水准极高",
+        "international_brand": "Shangri-La Circle / Shangri-La Hotels",
+        "evidence_zh": "Shangri-La 全球英文官网（HTTP 200实测）及地图指引页核实文昌西路472号与外宾接待",
+        "evidence": [
+          "https://www.shangri-la.com/en/yangzhou/shangrila/",
+          "https://www.shangri-la.com/yangzhou/shangrila/about/map-directions/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yz_slender_west_lake",
+      "city": "yangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "瘦西湖风景区",
+      "name_en": "Slender West Lake Scenic Area",
+      "aliases_zh": [
+        "瘦西湖",
+        "扬州瘦西湖",
+        "五亭桥",
+        "二十四桥"
+      ],
+      "aliases_en": [
+        "Shouxihu",
+        "Slender West Lake"
+      ],
+      "address_zh": "江苏省扬州市邗江区大虹桥路28号",
+      "address_en": "No. 28 Dahongqiao Road, Hanjiang District, Yangzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "邗江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://sxh.yangzhou.gov.cn/",
+          "https://yangzhou.gov.cn/xwzx/zwyw/art/2026/art_2b7dd147549e495dae864ec01a2a5381.html",
+          "https://whc.unesco.org/en/list/1443/maps/"
+        ]
+      },
+      "official_url": "https://sxh.yangzhou.gov.cn/",
+      "sources": [
+        "https://sxh.yangzhou.gov.cn/",
+        "https://yangzhou.gov.cn/xwzx/zwyw/art/2026/art_2b7dd147549e495dae864ec01a2a5381.html",
+        "https://whc.unesco.org/en/list/1443/maps/",
+        "http://tjj.yangzhou.gov.cn/cms_files/webapps/yztjj/nj2020/p12-11.htm",
+        "http://ly.shouxihu.net/page/html/index.php"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "2026-02-05扬州市政府门票公告（HTTP 200）明确瘦西湖旺季100元、淡季60元；注：ly.shouxihu.net HTTPS 证书域名不匹配，故 official_url 引用管委会 HTTPS 官网 sxh.yangzhou.gov.cn，http 旅游网保留于 sources。",
+      "subcategory": "park",
+      "hours_zh": "日场常规约06:00/06:30-17:30；《二分明月忆扬州》夜游另行售票（具体淡旺季时段以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 100,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区窗口或官方微信公众号实名购票（日场旺季100元/淡季60元；游船与夜游另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "扬州头号5A世遗园林水景，“烟花三月”沿长堤赏五亭桥、白塔与二十四桥。",
+      "intro_short_en": "Yangzhou's 5A UNESCO waterway garden famed for Five-Pavilion Bridge & willow-lined banks.",
+      "intro_long_zh": "被誉为“园林之盛，甲于天下”的扬州灵魂地标，以其蜿蜒修长、如诗似画的古典湖上园林格局与杭州西湖齐名，亦为世界文化遗产大运河重要节点。沿长堤春柳步移景异，串联徐园、小金山、钓鱼台、标志性莲花状五亭桥、仿北海白塔与二十四桥。最经典的单向动线为南门进、北门出，不走回头路且北门外步行数分钟即达大明寺。",
+      "intro_long_en": "Yangzhou's quintessential 5A scenic jewel and a UNESCO Grand Canal component, Slender West Lake winds like a classical scroll lined with willows, arched bridges, and Qing pavilions. Walk south-to-north past Long Causeway, Xuyuan Garden, iconic Five-Pavilion Bridge, White Pagoda, and Twenty-Four Bridge, exiting the North Gate minutes from Daming Temple. Day entry: 100 CNY peak / 60 CNY off-peak (boats & night show separate).",
+      "visit_minutes": 240,
+      "best_time_zh": "3月底至4月“烟花三月”琼花、垂柳与桃花最盛；建议07:30前自南门入园避团客，北门出接大明寺",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yz_yangzhou_east_station",
+      "city": "yangzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "扬州东站",
+      "name_en": "Yangzhou East Railway Station",
+      "aliases_zh": [
+        "高铁扬州东站",
+        "扬州东部客运枢纽"
+      ],
+      "aliases_en": [
+        "Yangzhou East HSR Station",
+        "Yangzhoudong Railway Station"
+      ],
+      "address_zh": "江苏省扬州市广陵区生态科技新城烟花三月路（东部综合交通枢纽扬州东站）",
+      "address_en": "Yanhua Sanyue Road, Ecological Science & Technology New City, Guangling District, Yangzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "广陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.12306.cn/en/faq.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://yangzhou.gov.cn/hdjl/zsk/jtcx/art/2025/art_ecf15480cd594e209428e8cba5766f84.html",
+        "https://www.12306.cn/en/index.html",
+        "https://www.12306.cn/en/faq.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "扬州市政府2025-06交通问答页与12306官方核实扬州东站及空港接驳枢纽信息。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出租车或网约车（DiDi，最推荐）：约20-30分钟直达东关街、文昌中路商圈、瘦西湖或中国大运河博物馆。",
+        "公交与机场大巴：站区公交枢纽设多条快线公交进城，紧邻的扬州汽车东站亦停靠扬泰机场东线班车。"
+      ],
+      "to_city_en": [
+        "Taxi or DiDi (most convenient): ~20–30 minutes to Dongguan Street, Wenchang CBD, Slender West Lake, or the China Grand Canal Museum.",
+        "Buses & airport shuttle: express city buses depart from the adjacent bus hub, and the East Line shuttle connects nearby East Bus Station to YTY Airport."
+      ],
+      "foreigner_tips_zh": [
+        "扬州没有地铁，提前在手机安装支付宝/微信内置 DiDi 小程序并绑定外卡，在扬州东站出站按“网约车上车点”标识叫车最省心。",
+        "扬州东站与西区的“扬州站”相距约20余公里，12306购票与返程打车务必核对站名并携护照原件进站。"
+      ],
+      "foreigner_tips_en": [
+        "Because Yangzhou has no subway, set up DiDi inside Alipay/WeChat beforehand and follow signs to the designated ride-hailing pickup zone.",
+        "Yangzhou East (扬州东) and western Yangzhou Station (扬州) are 20+ km apart—double-check your 12306 ticket and carry your physical passport."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yz_yangzhou_station",
+      "city": "yangzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "扬州站",
+      "name_en": "Yangzhou Railway Station",
+      "aliases_zh": [
+        "扬州火车站",
+        "扬州西站枢纽"
+      ],
+      "aliases_en": [
+        "Yangzhou Train Station"
+      ],
+      "address_zh": "江苏省扬州市邗江区文昌西路（扬州西部客运枢纽扬州站）",
+      "address_en": "Wenchang West Road (Western Transport Hub), Hanjiang District, Yangzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "邗江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.12306.cn/en/faq.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://yangzhou.gov.cn/hdjl/zsk/jtcx/art/2025/art_ecf15480cd594e209428e8cba5766f84.html",
+        "https://www.12306.cn/en/index.html",
+        "https://www.12306.cn/en/faq.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "扬州市政府交通问答页与12306官方核实西区枢纽地位；全城无地铁。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出租车或网约车（DiDi）：约10-15分钟抵明月湖商圈（香格里拉），约15-20分钟抵瘦西湖及文昌中路。",
+        "公交与旅游专线：站前公交枢纽多条公交及游1路等旅游专线通往瘦西湖、大明寺与老城片区。"
+      ],
+      "to_city_en": [
+        "Taxi or DiDi: ~10–15 min to Mingyue Lake (Shangri-La) and ~15–20 min to Slender West Lake or Wenchang CBD.",
+        "Buses: city routes and tourist buses from the station hub connect directly to Slender West Lake and the historic quarter."
+      ],
+      "foreigner_tips_zh": [
+        "从南京出发乘宁启线动车可留意停靠“扬州站”还是“扬州东站”——若下榻香格里拉或先游瘦西湖/扬州博物馆，停靠“扬州站”更顺路。",
+        "两站相距逾20公里且无地铁串联，出发前务必核对12306票面站名并携带购票护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "Trains from Nanjing may serve either Yangzhou Station (west) or Yangzhou East (east)—pick western Yangzhou Station if staying at Shangri-La or heading straight to Slender West Lake.",
+        "Allow 30–35 min by taxi between the two stations; always bring your physical booking passport."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yz_yty",
+      "city": "yangzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "扬州泰州国际机场",
+      "name_en": "Yangzhou Taizhou International Airport",
+      "aliases_zh": [
+        "扬泰机场",
+        "扬州机场"
+      ],
+      "aliases_en": [
+        "Yangzhou Airport",
+        "Yangzhou Taizhou Airport"
+      ],
+      "address_zh": "江苏省扬州市江都区丁沟镇空港路（扬州泰州国际机场）",
+      "address_en": "Konggang Road, Dinggou Town, Jiangdu District, Yangzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "江都区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.nia.gov.cn/n897453/c1688948/content.html",
+          "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "https://yangzhou.gov.cn/hdjl/zsk/jtcx/art/2025/art_ecf15480cd594e209428e8cba5766f84.html"
+        ]
+      },
+      "official_url": "https://yangzhou.gov.cn/hdjl/zsk/jtcx/art/2025/art_ecf15480cd594e209428e8cba5766f84.html",
+      "sources": [
+        "https://yangzhou.gov.cn/hdjl/zsk/jtcx/art/2025/art_ecf15480cd594e209428e8cba5766f84.html",
+        "https://www.nia.gov.cn/n897453/c1688948/content.html",
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+        "https://www.xhby.net/content/s67617a87e4b033844ab1f2f7.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "扬州市政府2025-06-17官方交通问答（HTTP 200）核实东/西线空港大巴站点与00:30末班时刻；NIA 2024-12与2026-08官方公告核实YTY 240小时过境免签口岸资格。",
+      "hub_type": "airport",
+      "code": "YTY",
+      "terminals": [
+        {
+          "name": "T1航站楼",
+          "note_zh": "现行运营航站楼，办理国内及国际/地区航班与240小时过境免签口岸边检通关；二期扩建T2航站楼投运进展以机场官方公告为准",
+          "note_en": "Active terminal handling domestic and international/regional flights plus 240h visa-free transit immigration (check official notices for Phase-2 T2 opening)."
+        }
+      ],
+      "to_city_zh": [
+        "机场大巴东线（主力）：扬州市区发车日均13班（06:35-19:00整点发车），经扬州汽车东站、东区候机楼、解放桥、西区候机楼至二十四桥宾馆；机场往市区末班衔接至凌晨00:30。",
+        "机场大巴西线：日均3班衔接西区候机楼与扬州西站片区；现场或通过“巴士管家”小程序购票。",
+        "出租车或网约车（DiDi）：经启扬高速至扬州主城区与瘦西湖片区约40-50分钟。"
+      ],
+      "to_city_en": [
+        "Airport Shuttle East Line (main): 13 daily departures from downtown (06:35–19:00) stopping at East Bus Station, East/West City Terminals, Jiefang Bridge & Ershisiqiao Hotel; inbound buses from YTY operate until 00:30.",
+        "Airport Shuttle West Line: 3 daily buses serving West City Terminal & Yangzhou West Station; tickets sold at counters or via BusButler (巴士管家) mini-program.",
+        "Taxi or DiDi: ~40–50 minutes to central Yangzhou and Slender West Lake via Qiyang Expressway."
+      ],
+      "foreigner_tips_zh": [
+        "符合57国条件的过境旅客持有效期护照及240小时内前往第三国（地区）已定妥座位的联程机票，可在YTY口岸边检办理240小时过境免签。",
+        "若国际航班选择飞抵南京禄口国际机场（NKG）或上海虹桥/浦东机场，亦可再乘高频高铁轻松直达扬州东站（南京至扬州约50分钟）。"
+      ],
+      "foreigner_tips_en": [
+        "Eligible travelers from 57 countries holding confirmed onward tickets within 240 hours can apply for 10-day visa-free transit at YTY immigration.",
+        "For broader international flight frequency, travelers also commonly fly into Nanjing (NKG) or Shanghai (SHA/PVG) and ride high-speed rail directly into Yangzhou East."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

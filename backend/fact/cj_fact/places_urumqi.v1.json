@@ -1,0 +1,725 @@
+{
+  "version": "g2c-places.1",
+  "city": "urumqi",
+  "places": [
+    {
+      "id": "pl_urc_conrad_urumqi",
+      "city": "urumqi",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "乌鲁木齐康莱德酒店",
+      "name_en": "Conrad Urumqi",
+      "aliases_zh": [
+        "美美购物中心康莱德酒店"
+      ],
+      "aliases_en": [
+        "Urumqi Conrad Hotel"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市沙依巴克区友好北路（直连MM美美购物中心）",
+      "address_en": "Youhao North Road (connected to Maison Mode Mall), Shayibak District, Urumqi, Xinjiang",
+      "address_source": null,
+      "district_zh": "沙依巴克区",
+      "nearest_metro": {
+        "station_zh": "八楼",
+        "station_en": "Balou",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/urccici-conrad-urumqi/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/urccici-conrad-urumqi/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/urccici-conrad-urumqi/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "新疆地区酒店实名与安检严格，入住及再次进门请随身携带护照原件。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "友好北路核心顶奢康莱德，近新疆博物馆，外宾接待全疆标杆。",
+      "intro_short_en": "Urumqi's premier luxury Conrad on Youhao North Road near Xinjiang Museum and Metro Line 1.",
+      "intro_long_zh": "坐落于沙依巴克区友好北路核心商圈的乌鲁木齐康莱德酒店直连美美购物中心，紧邻新疆维吾尔自治区博物馆与地铁1号线八楼站，融合丝路美学设计与希尔顿奢华品牌一贯流畅的英语礼宾及外籍护照入住流程，是外宾首站落脚乌市的旗舰之选。",
+      "intro_long_en": "Rising above central Youhao North Road with direct access to Maison Mode Mall and minutes from Xinjiang Regional Museum and Metro Line 1, Conrad Urumqi sets Xinjiang's luxury benchmark with seamless foreign-passport check-in and fluent English hospitality.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Conrad Hotels & Resorts (Hilton)",
+        "evidence_zh": "希尔顿集团旗下康莱德官方旗舰奢华酒店，官网支持英文直订并规范提供外籍护照接待服务。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/urccici-conrad-urumqi/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_urc_grand_bazaar",
+      "city": "urumqi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "新疆国际大巴扎",
+      "name_en": "Xinjiang International Grand Bazaar",
+      "aliases_zh": [
+        "乌鲁木齐国际大巴扎",
+        "二道桥大巴扎"
+      ],
+      "aliases_en": [
+        "Urumqi Grand Bazaar",
+        "Erdaoqiao Grand Bazaar"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市天山区解放南路8号（二道桥片区）",
+      "address_en": "8 Jiefang South Road (Erdaoqiao), Tianshan District, Urumqi, Xinjiang",
+      "address_source": "official",
+      "district_zh": "天山区",
+      "nearest_metro": {
+        "station_zh": "二道桥",
+        "station_en": "Erdaoqiao",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml"
+        ]
+      },
+      "official_url": "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml",
+      "sources": [
+        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "入口安检需配合开包查验并携带护照原件；请理性比价购买干果、藏红花等特产，避免街边强行推销。",
+      "subcategory": "landmark",
+      "hours_zh": "街区全天免费开放；商铺与美食街一般 10:00-22:00 营业（夏夜常延时）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "街区免费开放；丝绸之路观光塔登塔及歌舞宴艺厅另购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "标志性西域建筑地标与丝路手工艺集市，地铁1号线二道桥站直达。",
+      "intro_short_en": "Monumental Islamic-style bazaar square with crafts, dried fruits, and Silk Road Tower.",
+      "intro_long_zh": "坐落于天山区解放南路8号的新疆国际大巴扎集浓郁西域穹顶建筑、丝绸之路观光塔、民族乐器、艾德莱斯绸、干果特产与广场麦西热甫歌舞于一体。街区免费游览，购买干果手信建议多比价或步行至邻近的领馆巷与和田二街觅食更地道实惠。",
+      "intro_long_en": "Right outside Metro Line 1's Erdaoqiao station at 8 Jiefang South Road, the Grand Bazaar anchors downtown Urumqi with terracotta domes, the 80-meter Silk Road Tower, traditional crafts, and lively evening squares. Entry is free; compare prices when buying souvenirs and head to nearby Lingguan Alley or Hetian 2nd Street for local eats.",
+      "visit_minutes": 120,
+      "best_time_zh": "傍晚至日落后亮灯时段氛围最热烈，随后步行逛附近和田二街或领馆巷",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_urc_hie_urumqi_station",
+      "city": "urumqi",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "乌鲁木齐高铁站智选假日酒店",
+      "name_en": "Holiday Inn Express Urumqi Station",
+      "aliases_zh": [
+        "乌鲁木齐站智选假日酒店"
+      ],
+      "aliases_en": [
+        "HIE Urumqi Railway Station"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市头屯河区经开区高铁片区（近乌鲁木齐站与万达广场）",
+      "address_en": "High-Speed Rail District (near Urumqi Station & Wanda Plaza), Toutunhe, Urumqi, Xinjiang",
+      "address_source": null,
+      "district_zh": "头屯河区",
+      "nearest_metro": {
+        "station_zh": "乌鲁木齐站",
+        "station_en": "Urumqi Railway Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/holidayinnexpress/hotels/us/en/urumqi/urcqi/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/urumqi/urcqi/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/holidayinnexpress/hotels/us/en/urumqi/urcqi/hoteldetail"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "适合预算务实或高铁中转旅客；未核官网直出门牌号故 address_source 留 null。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "IHG旗下高铁站旁实用高性价比酒店，外宾护照入住无障碍含早餐。",
+      "intro_short_en": "Reliable IHG midscale stay beside Urumqi HSR Station and Metro Line 2 with free breakfast.",
+      "intro_long_zh": "坐落于高铁片区紧邻乌鲁木齐站与经开万达广场的智选假日酒店隶属洲际集团，彻底免去外籍旅客在疆内寻找可接外宾平价酒店的顾虑，包含免费中西自助早餐，搭乘早晚高铁往返吐鲁番、喀什与伊宁极其省心。",
+      "intro_long_en": "Steps from Urumqi HSR Station, Metro Line 2, and Wanda Plaza, this IHG-managed Holiday Inn Express offers hassle-free foreign-passport check-in, clean modern rooms, and complimentary breakfast for travelers catching early Xinjiang trains.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Holiday Inn Express (IHG)",
+        "evidence_zh": "IHG洲际集团官方直营连锁，英文官网开放外籍旅客预订并规范办理护照登记。",
+        "evidence": [
+          "https://www.ihg.com/holidayinnexpress/hotels/us/en/urumqi/urcqi/hoteldetail"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_urc_hilton_urumqi",
+      "city": "urumqi",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "乌鲁木齐希尔顿酒店",
+      "name_en": "Hilton Urumqi",
+      "aliases_zh": [
+        "红光山希尔顿酒店"
+      ],
+      "aliases_en": [
+        "Urumqi Hilton Hotel"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市米东区红光山路1237号",
+      "address_en": "1237 Hongguang Hill Road, Midong District, Urumqi, Xinjiang",
+      "address_source": "official",
+      "district_zh": "米东区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/ja/hotels/urchhhi-hilton-urumqi/hotel-location/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/ja/hotels/urchhhi-hilton-urumqi/hotel-location/",
+      "sources": [
+        "https://www.hilton.com/ja/hotels/urchhhi-hilton-urumqi/hotel-location/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距老城大巴扎约20-30分钟车程；若偏好步行地铁逛市区可优先选友好北路乌鲁木齐康莱德。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "毗邻新疆国际会展中心的希尔顿全服务五星酒店，涉外接待稳健。",
+      "intro_short_en": "Full-service Hilton beside Xinjiang International Convention Center with English desk.",
+      "intro_long_zh": "位于米东区红光山路1237号的乌鲁木齐希尔顿酒店紧邻新疆国际会展中心，建筑气派、餐饮设施齐全，驱车北赴天山天池方向出城较老城更为顺畅，提供希尔顿国际标准英语前台与外宾接待服务。",
+      "intro_long_en": "Located at 1237 Hongguang Hill Road next to the Xinjiang International Convention Center, Hilton Urumqi delivers dependable full-service five-star comfort, English front-desk support, and an easy northern exit toward Tianshan Heavenly Lake.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton Hotels & Resorts",
+        "evidence_zh": "希尔顿全球官网直营物业，明确支持外籍旅客持护照入住并提供英文接待。",
+        "evidence": [
+          "https://www.hilton.com/ja/hotels/urchhhi-hilton-urumqi/hotel-location/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_urc_hongshan_park",
+      "city": "urumqi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "红山公园",
+      "name_en": "Hongshan Park (Red Hill Park)",
+      "aliases_zh": [
+        "乌鲁木齐红山公园",
+        "红山塔"
+      ],
+      "aliases_en": [
+        "Red Hill Park Urumqi"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市水磨沟区红山路（红山公园正门）",
+      "address_en": "Hongshan Road, Shuimogou District, Urumqi, Xinjiang",
+      "address_source": null,
+      "district_zh": "水磨沟区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml"
+        ]
+      },
+      "official_url": "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml",
+      "sources": [
+        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "注意乌鲁木齐与北京虽同用北京时间，但日出日落较内地晚约2小时，夏季观赏日落请按21:00-22:00规划。",
+      "subcategory": "park",
+      "hours_zh": "夏季约 08:00-22:00；冬季约 09:00-21:00（具体以园方公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "公园大门免费开放；园内远眺楼等个别小景点另行收费",
+        "booking_url": null
+      },
+      "intro_short_zh": "乌鲁木齐象征红砂岩山体公园，登红山塔俯瞰城景遥望博格达雪峰。",
+      "intro_short_en": "Iconic red-sandstone hilltop park overlooking Urumqi and distant Bogda Peak on clear days.",
+      "intro_long_zh": "因山体呈独特紫红色砂砾岩而得名的红山公园是乌鲁木齐的精神地标。免费入园后轻松登阶可达清代九级青砖红山塔、林则徐雕像与悬崖观景平台，天气晴朗时可同时框下现代化乌鲁木齐城景与天际线上皑皑的博格达雪山。",
+      "intro_long_en": "Named for its dramatic reddish sandstone ridge rising over downtown, free-entry Hongshan Park leads past a Qing-era nine-story pagoda and Lin Zexu statue to sweeping lookouts over Urumqi—and snow-capped Bogda Peak on clear afternoons.",
+      "visit_minutes": 90,
+      "best_time_zh": "晴朗傍晚日落前登顶赏雪山晚霞与城市华灯（新疆夏夜日落常在21:30后）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_urc_siluyouyue",
+      "city": "urumqi",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "丝路有约·新疆菜",
+      "name_en": "Silk Road Appointment (Silu Youyue Xinjiang Cuisine)",
+      "aliases_zh": [
+        "丝路有约",
+        "丝路有约万宴城店"
+      ],
+      "aliases_en": [
+        "Siluyouyue Restaurant Urumqi"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市天山区解放北路万宴城及北京中路等门店",
+      "address_en": "Jiefang North Road (Wanyancheng) & Beijing Middle Road branches, Urumqi, Xinjiang",
+      "address_source": null,
+      "district_zh": "天山区",
+      "nearest_metro": {
+        "station_zh": "南门",
+        "station_en": "Nanmen",
+        "line": "1号线 / 2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://siluyouyue.cn/"
+        ]
+      },
+      "official_url": "https://siluyouyue.cn/",
+      "sources": [
+        "https://siluyouyue.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "饭点人气极旺建议提前取号；部分商场分店午市开餐时间按新疆作息约12:30-13:00。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "常规午市约 13:00-16:00、晚市 17:30-22:30（各商场门店以现场为准）",
+      "hours_source": null,
+      "intro_short_zh": "西域美学装潢的口碑新疆菜名店，支持小份点单对独行与双人客友好。",
+      "intro_short_en": "Upscale Silk Road restaurant offering refined Xinjiang classics in smaller portions.",
+      "intro_long_zh": "丝路有约是乌鲁木齐兼具浓郁西域空间氛围与稳定出品的代表性新疆菜品牌，主打和田焖烤羊腿、酥皮烤包子、大盘鸡、黄油卡瓦斯与无花果酸奶凉糕。相比传统大份量新疆馆更便于双人或小团队多点几道招牌菜，晚市常需提前取号。",
+      "intro_long_en": "Blending atmospheric Silk Road pavilion interiors with reliable execution, Silu Youyue lets small groups sample Hotan roasted lamb leg, flaky samsa, Big Plate Chicken, kvass, and fig yogurt desserts without getting overwhelmed by banquet-sized platters.",
+      "cuisine_zh": "精致新疆菜 / 丝路融合菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": true,
+      "reservation_needed": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_urc_tianshan_airport",
+      "city": "urumqi",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "乌鲁木齐天山国际机场（北航站区）",
+      "name_en": "Urumqi Tianshan International Airport (North Terminal)",
+      "aliases_zh": [
+        "乌鲁木齐地窝堡国际机场",
+        "地窝堡机场",
+        "乌鲁木齐机场北航站楼"
+      ],
+      "aliases_en": [
+        "Urumqi Diwopu International Airport",
+        "URC Airport",
+        "Urumqi Airport T4"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市新市区机场片区（务必导航至「北航站楼」）",
+      "address_en": "North Terminal Area, Xinshi District, Urumqi, Xinjiang (navigate to North Terminal)",
+      "address_source": null,
+      "district_zh": "新市区",
+      "nearest_metro": {
+        "station_zh": "国际机场（站内免费换乘机场捷运直达北航站楼）",
+        "station_en": "International Airport (free APM transfer to North Terminal)",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://xj.chinadaily.com.cn/a/202504/17/WS68006df7a310e29a7c4a9b16.html"
+        ]
+      },
+      "official_url": "https://www.wlmq.gov.cn/wlmqs/c119052/202504/6084f71c1f174031a4f735f5aeb099d0.shtml",
+      "sources": [
+        "https://www.wlmq.gov.cn/wlmqs/c119052/202504/6084f71c1f174031a4f735f5aeb099d0.shtml",
+        "https://xj.caac.gov.cn/XJ_DQYW/202504/t20250417_227240.html",
+        "https://xj.chinadaily.com.cn/a/202504/17/WS68006df7a310e29a7c4a9b16.html",
+        "https://www.boznews.cn/sy/yw/202504/t20250411_27879403.html",
+        "https://www.alsk.gov.cn/alsk/c129994/202612/c2b2e15b3ae445b78281bc965669b4c4.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "2026年12月机场年旅客吞吐量已突破3000万人次，为中转喀什、伊宁、阿勒泰等疆内支线的绝对枢纽。",
+      "hub_type": "airport",
+      "code": "URC",
+      "terminals": [
+        {
+          "name": "北航站区（T4航站楼）",
+          "note_zh": "现唯一启用航站楼（3层出发、1层到达），承接全部国内及国际/港澳台航班；经机场捷运无缝衔接地铁1号线，原T1/T2/T3已停用。",
+          "note_en": "Sole active terminal since April 2025 for all domestic and international flights (3F departures, 1F arrivals), linked to Metro Line 1 via free APM shuttle; old T1-T3 are closed."
+        }
+      ],
+      "to_city_zh": [
+        "北航站楼乘免费机场捷运至地铁1号线「国际机场站」，一线直达八楼（近新疆博物馆）、南门（换地铁2号线往乌鲁木齐高铁站）与二道桥（国际大巴扎）。",
+        "1层到达厅外可乘机场快线大巴或出租车/网约车前往市区及乌鲁木齐站（约30-45分钟）。"
+      ],
+      "to_city_en": [
+        "Ride the free airport APM shuttle to Metro Line 1 for direct trips to Balou (Xinjiang Museum), Nanmen (Line 2 transfer to Urumqi HSR Station), and Erdaoqiao (Grand Bazaar).",
+        "Airport express coaches, taxis, and Didi depart outside 1F Arrivals (30-45 minutes to downtown or Urumqi Station)."
+      ],
+      "foreigner_tips_zh": [
+        "打车或导航务必输入「乌鲁木齐天山国际机场北航站楼」，切勿误导至已停用的旧T1/T2/T3航站楼。",
+        "乌鲁木齐机场及疆内安检环节通常较细致，请至少提前2.5-3小时抵达航站楼并随身携带护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "Always direct taxis to 'North Terminal' (北航站楼), not the closed legacy T1/T2/T3 buildings.",
+        "Security screening in Xinjiang is thorough; arrive 2.5-3 hours before departure with your original passport handy."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_urc_tianshan_tianchi",
+      "city": "urumqi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "天山天池风景名胜区（乌鲁木齐周边世界遗产）",
+      "name_en": "Tianshan Tianchi (Heavenly Lake of Tianshan)",
+      "aliases_zh": [
+        "天山天池",
+        "新疆天池"
+      ],
+      "aliases_en": [
+        "Heavenly Lake Xinjiang"
+      ],
+      "address_zh": "新疆维吾尔自治区昌吉回族自治州阜康市准噶尔路501号（距乌鲁木齐约110公里）",
+      "address_en": "501 Junggar Road, Fukang, Changji, Xinjiang (~110 km northeast of Urumqi)",
+      "address_source": "official",
+      "district_zh": "阜康市（乌鲁木齐周边1日游核心）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.yujiantianchi.com/"
+        ]
+      },
+      "official_url": "https://www.yujiantianchi.com/",
+      "sources": [
+        "https://www.yujiantianchi.com/",
+        "http://www.china-npa.org/info/1210.jspx"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "咨询电话 400-8706-110；淡旺季及区间车组合定价不同故 price_cny 留 null；高山海拔约1910米（马牙山索道顶约3056米），务必携带防风衣与墨镜。",
+      "subcategory": "park",
+      "hours_zh": "旺季(4-10月)约 08:00-19:00/20:00；冬春(11-3月)约 09:30-17:30（恶劣天气可能临时闭园）",
+      "hours_source": "https://www.yujiantianchi.com/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官方小程序「寻梦天山做客天池」/官网预约（旺季门票95+区间车60，冬春45+60）",
+        "booking_url": "https://www.yujiantianchi.com/"
+      },
+      "intro_short_zh": "博格达雪峰倒映的世界遗产高山湖泊，乌鲁木齐1.5小时必游一日线。",
+      "intro_short_en": "UNESCO alpine turquoise lake mirroring snow-capped Bogda Peak, 1.5 hours from Urumqi.",
+      "intro_long_zh": "位于博格达峰半山腰的天山天池是距乌鲁木齐最近的5A级世界自然遗产高山冰川湖，雪山、云杉与碧蓝湖水构成经典天山画卷，可乘马牙山索道俯瞰雪峰全貌。须提前线上实名预约并搭乘景区区间车上山，冬春季门票优惠且可赏冰湖雪景。",
+      "intro_long_en": "Ninety minutes northeast of Urumqi beneath 5,445m Bogda Peak, UNESCO-listed Heavenly Lake pairs glacial turquoise waters with spruce forests and panoramic cableways up Maya Mountain. Mandatory online real-name booking plus shuttle bus; check weather before winter trips.",
+      "visit_minutes": 300,
+      "best_time_zh": "晴朗上午出发（下午山顶云雾易起遮挡雪峰），全年备防风保暖外套",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_urc_urumqi_south_station",
+      "city": "urumqi",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "乌鲁木齐南站",
+      "name_en": "Urumqi South Railway Station",
+      "aliases_zh": [
+        "乌鲁木齐老火车站"
+      ],
+      "aliases_en": [
+        "Urumqinan Railway Station"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市沙依巴克区南站路",
+      "address_en": "Nanzhan Road, Shayibak District, Urumqi, Xinjiang",
+      "address_source": null,
+      "district_zh": "沙依巴克区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "暂未直接接入已开通地铁线，往返建议直接打车。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出站乘出租车或网约车前往国际大巴扎、新疆博物馆或南门地铁站约15-25分钟。",
+        "多路公交与BRT可衔接市中心商圈。"
+      ],
+      "to_city_en": [
+        "Taxis and ride-hails reach the Grand Bazaar, Xinjiang Museum, or Nanmen Metro Station in 15-25 minutes.",
+        "City buses and BRT lines serve central districts."
+      ],
+      "foreigner_tips_zh": [
+        "务必核对车票是「乌鲁木齐站」还是「乌鲁木齐南站」，两站并非同一地点。",
+        "带好护照原件并提前抵达办理人工查验与安检。"
+      ],
+      "foreigner_tips_en": [
+        "Confirm whether your ticket says Urumqi South (乌鲁木齐南站) vs. Urumqi Station (乌鲁木齐站).",
+        "Bring your original passport and allow extra time for security checks."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_urc_urumqi_station",
+      "city": "urumqi",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "乌鲁木齐站",
+      "name_en": "Urumqi Railway Station",
+      "aliases_zh": [
+        "乌鲁木齐高铁站",
+        "乌鲁木齐新客站"
+      ],
+      "aliases_en": [
+        "Urumqi HSR Station"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市头屯河区高铁北六路（高铁片区）",
+      "address_en": "Gaotie North 6th Road, Toutunhe District, Urumqi, Xinjiang",
+      "address_source": null,
+      "district_zh": "头屯河区",
+      "nearest_metro": {
+        "station_zh": "乌鲁木齐站",
+        "station_en": "Urumqi Railway Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "http://www.xinhuanet.com/fortune/20261115/0192a2cc897247ff936c114bbc65ee66/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "新华网2026年11月15日官方通车报道确认乌鲁木齐地铁2号线北段与乌鲁木齐站无缝衔接。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "同站无缝换乘乌鲁木齐地铁2号线（运营约07:40-23:30）直达市中心，在「南门站」换乘1号线赴国际大巴扎、博物馆及天山国际机场。",
+        "南北广场配套BRT 5号线、机场快线及网约车/出租车通道。"
+      ],
+      "to_city_en": [
+        "Transfer directly to Metro Line 2 (~07:40-23:30) and switch at Nanmen to Line 1 for the Grand Bazaar, Xinjiang Museum, or Tianshan Airport.",
+        "BRT Line 5, airport express buses, taxis, and Didi operate from North and South plazas."
+      ],
+      "foreigner_tips_zh": [
+        "乌鲁木齐地铁1号线不经过本站，须先乘2号线至「南门站」换乘1号线，切勿听信旧攻略误以为无地铁或1号线直达。",
+        "新疆铁路进站安检与护照实名核验较严谨，建议至少提前45-60分钟抵站并备好护照原件走人工通道。"
+      ],
+      "foreigner_tips_en": [
+        "Take Metro Line 2 from here and change at Nanmen for Line 1 (Line 1 itself does not pass Urumqi Station).",
+        "Allow 45-60 minutes before train departure for thorough security screening and staffed passport checks."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_urc_xinjiang_museum",
+      "city": "urumqi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "新疆维吾尔自治区博物馆",
+      "name_en": "Xinjiang Uygur Autonomous Region Museum",
+      "aliases_zh": [
+        "新疆博物馆",
+        "新博"
+      ],
+      "aliases_en": [
+        "Xinjiang Regional Museum",
+        "Urumqi Museum"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市沙依巴克区西北路581号",
+      "address_en": "581 Xibei Road, Shayibak District, Urumqi, Xinjiang",
+      "address_source": "official",
+      "district_zh": "沙依巴克区",
+      "nearest_metro": {
+        "station_zh": "八楼",
+        "station_en": "Balou",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chinasilkmuseum.com/hzjl/info_211.aspx?itemid=27026"
+        ]
+      },
+      "official_url": "https://www.chinasilkmuseum.com/hzjl/info_211.aspx?itemid=27026",
+      "sources": [
+        "https://www.chinasilkmuseum.com/hzjl/info_211.aspx?itemid=27026",
+        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方独家公益场馆（official_only）；入馆须持护照原件过安检，距阿布拉的馕西北路老店步行/短途可达。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 10:00-18:30（18:00停止入馆，冬季或微调）；每周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "微信公众号「新疆维吾尔自治区博物馆」提前1-7日免费实名预约，持护照原件核验",
+        "booking_url": null
+      },
+      "intro_short_zh": "丝绸之路国宝级大馆，镇馆之宝五星织锦与楼兰/小河古尸震撼世界。",
+      "intro_short_en": "World-class Silk Road museum famed for Tarim Basin mummies and Han dynasty brocade.",
+      "intro_long_zh": "坐落于沙依巴克区西北路581号的新疆维吾尔自治区博物馆是读懂西域丝绸之路历史与多元民族文化的必访殿堂。馆藏禁止出国展出的汉代「五星出东方利中国」织锦护臂、小河公主与楼兰美女干尸、唐代吐鲁番彩绘泥俑与文书简牍令海外旅客叹为观止。",
+      "intro_long_en": "At 581 Xibei Road near Metro Line 1's Balou station, this first-grade museum is essential for understanding Silk Road Xinjiang—housing the famous 'Five Stars Rise in the East' Han brocade armguard, remarkably preserved Tarim Basin mummies (including the Beauty of Xiaohe), and Tang-era Turpan manuscripts. Free with advance booking; closed Mondays.",
+      "visit_minutes": 180,
+      "best_time_zh": "周二至周日上午10:00开馆入场，夏季旅游旺季务必提前数日预约名额",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

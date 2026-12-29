@@ -1,0 +1,818 @@
+{
+  "version": "g2c-places.1",
+  "city": "shenyang",
+  "places": [
+    {
+      "id": "pl_she_918_museum",
+      "city": "shenyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "沈阳“九·一八”历史博物馆",
+      "name_en": "9.18 Historical Museum",
+      "aliases_zh": [
+        "九一八历史博物馆",
+        "918历史博物馆"
+      ],
+      "aliases_en": [
+        "September 18th History Museum"
+      ],
+      "address_zh": "辽宁省沈阳市大东区望花南街46号",
+      "address_en": "46 Wanghua South Street, Dadong District, Shenyang, Liaoning",
+      "address_source": "official",
+      "district_zh": "大东区",
+      "nearest_metro": {
+        "station_zh": "北大营",
+        "station_en": "Beidaying",
+        "line": "4号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wap.lnrbxmt.com/news_details.html?id=482847"
+        ]
+      },
+      "official_url": "https://wap.lnrbxmt.com/news_details.html?id=482847",
+      "sources": [
+        "https://wap.lnrbxmt.com/news_details.html?id=482847",
+        "https://www.lncjxy.com/dwzzb/info/1033/1095.htm",
+        "http://www.81.cn/ss_208539/jdt_208540/16487209.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方独家公益场馆（official_only）；传统官网 918museum.org.cn 仅HTTP，故 official_url 使用官媒HTTPS页。",
+      "subcategory": "museum",
+      "hours_zh": "夏季 09:00-17:00（16:30止入）；冬季 09:00-16:30（16:00止入）；周一闭馆",
+      "hours_source": "https://www.lncjxy.com/dwzzb/info/1033/1095.htm",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "官方微信公众号实名免费预约，持护照/身份证原件核验入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "柳条湖残历碑下的国家级抗战史专题馆，免费实名预约参观。",
+      "intro_short_en": "National museum beside Liutiaohu documenting the 1931 Mukden Incident and WWII history.",
+      "intro_long_zh": "坐落于大东区望花南街46号（柳条湖事变爆发地附近）的沈阳“九·一八”历史博物馆以巨型花岗岩「残历碑」为入口标志，通过大量史料文物与复原场景系统呈现1931年九一八事变及十四年抗战历史，庄严肃穆、免费开放。",
+      "intro_long_en": "Marked by its monumental broken-calendar granite memorial at 46 Wanghua South Street, the 9.18 Historical Museum presents archival exhibits and historical reconstructions chronicling the 1931 Mukden Incident and the 14-year resistance in Northeast China. Free with real-name booking; closed Mondays.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周日上午参观，入馆请保持庄重肃穆",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_she_china_industrial_museum",
+      "city": "shenyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "中国工业博物馆",
+      "name_en": "China Industrial Museum",
+      "aliases_zh": [
+        "沈阳工业博物馆",
+        "铁西工业博物馆"
+      ],
+      "aliases_en": [
+        "Shenyang Industrial Museum"
+      ],
+      "address_zh": "辽宁省沈阳市铁西区卫工北街14号",
+      "address_en": "14 Weigong North Street, Tiexi District, Shenyang, Liaoning",
+      "address_source": "official",
+      "district_zh": "铁西区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ln.gov.cn/web/sqgk/whly/ajjq/sy/2025101511193382804/index.shtml"
+        ]
+      },
+      "official_url": "https://www.ln.gov.cn/web/sqgk/whly/ajjq/sy/2025101511193382804/index.shtml",
+      "sources": [
+        "https://www.ln.gov.cn/web/sqgk/whly/ajjq/sy/2025101511193382804/index.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方公益场馆（official_only）；距地铁站略有步行距离，建议直接打车前往正门。",
+      "subcategory": "museum",
+      "hours_zh": "春夏(4-10月) 09:00-17:00（16:30止入）；秋冬(11-3月) 09:00-16:30（16:00止入）；周一闭馆",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，通常免预约现场扫码登记或持护照原件核验入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "老铸造厂改造的硬核国家级工业馆，定格东北「工业长子」传奇。",
+      "intro_short_en": "Monumental national industrial museum housed in a colossal former Tiexi foundry.",
+      "intro_long_zh": "坐落于铁西老工业区卫工北街14号的中国工业博物馆完整保留了巨型旧铸造车间、天车行吊与重型机床设备，展陈通史馆、铸造馆、机床馆与汽车馆，是外籍旅客读懂中国重工业崛起与东北城市气质的绝佳硬核场馆。",
+      "intro_long_en": "Built inside the cavernous halls of a historic Shenyang foundry at 14 Weigong North Street, China Industrial Museum displays towering overhead cranes, historic machine tools, and early Chinese industrial milestones—an unforgettable window into Dongbei's manufacturing soul. Free entry; closed Mondays.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周日游览，可与铁西红梅文创园顺路串联工业美学半日游",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_she_conrad_shenyang",
+      "city": "shenyang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "沈阳康莱德酒店",
+      "name_en": "Conrad Shenyang",
+      "aliases_zh": [
+        "市府恒隆广场康莱德酒店"
+      ],
+      "aliases_en": [
+        "Shenyang Conrad Hotel"
+      ],
+      "address_zh": "辽宁省沈阳市沈河区青年大街1-1号（市府恒隆广场顶层）",
+      "address_en": "Forum 66, 1-1 Qingnian Avenue, Shenhe District, Shenyang, Liaoning",
+      "address_source": "official",
+      "district_zh": "沈河区",
+      "nearest_metro": {
+        "station_zh": "市府广场",
+        "station_en": "Shifu Square",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/sheyaci-conrad-shenyang/hotel-location/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/sheyaci-conrad-shenyang/hotel-location/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/sheyaci-conrad-shenyang/hotel-location/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "市府广场地铁站步行即达，往返桃仙机场乘2号线全程无须换乘。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "市府恒隆广场云端奢华地标，俯瞰沈阳全城且地铁2号线直达。",
+      "intro_short_en": "Sky-high luxury Conrad atop Forum 66 with panoramic city views and Metro Line 2 access.",
+      "intro_long_zh": "坐落于青年大街1-1号市府恒隆广场高层的沈阳康莱德酒店雄踞城市天际线之巅，88层大堂与全景客房可饱览盛京城景与冬日雪色。直通地铁2号线市府广场站（一线连桃仙机场与沈阳北站），下楼即享恒隆购物与餐饮，英语礼宾水准出众。",
+      "intro_long_en": "Occupying the upper floors of Forum 66 at 1-1 Qingnian Avenue directly on Metro Line 2, Conrad Shenyang delivers soaring skyline vistas, seamless access to Taoxian Airport and Shenyang North, and top-tier English hospitality.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Conrad Hotels & Resorts (Hilton)",
+        "evidence_zh": "希尔顿旗下康莱德奢华直营酒店，官网支持英文预订并提供专业外宾护照登记与英语礼宾。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/sheyaci-conrad-shenyang/hotel-location/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_she_imperial_palace",
+      "city": "shenyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "沈阳故宫博物院",
+      "name_en": "Shenyang Imperial Palace (Mukden Palace)",
+      "aliases_zh": [
+        "沈阳故宫",
+        "盛京皇宫"
+      ],
+      "aliases_en": [
+        "Shenyang Palace Museum",
+        "Imperial Palace of the Qing Dynasty in Shenyang"
+      ],
+      "address_zh": "辽宁省沈阳市沈河区沈阳路171号",
+      "address_en": "171 Shenyang Road, Shenhe District, Shenyang, Liaoning",
+      "address_source": "official",
+      "district_zh": "沈河区",
+      "nearest_metro": {
+        "station_zh": "中街",
+        "station_en": "Zhongjie",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.sypm.org.cn/daolan_1/15.html"
+        ]
+      },
+      "official_url": "https://www.sypm.org.cn/daolan_1/15.html",
+      "sources": [
+        "https://www.sypm.org.cn/daolan_1/15.html",
+        "https://www.sypm.org.cn/daolan_1/19.html",
+        "https://whly.ln.gov.cn/whly/wlzt/lnww/sjwhycd/BF3E60DFFEB54EEA9B2EAA13B7AB2A6E/index.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方独家遗产场馆（official_only），严禁非官方高价代约；外籍持护照原件核验入馆。",
+      "subcategory": "history",
+      "hours_zh": "旺季(4/10-10/10) 08:30-17:00（16:15止入）；淡季(10/11-4/9) 09:00-16:30（15:45止入）；周一闭馆",
+      "hours_source": "https://www.sypm.org.cn/daolan_1/15.html",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 50,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "沈阳故宫博物院官方微信公众号/官网实名分时预约购票",
+        "booking_url": "https://www.sypm.org.cn/daolan_1/19.html"
+      },
+      "intro_short_zh": "世界遗产清初皇宫，融合满汉蒙建筑特色的大政殿与凤凰楼。",
+      "intro_short_en": "UNESCO World Heritage early-Qing palace showcasing Manchu, Han, and Mongol architecture.",
+      "intro_long_zh": "始建于1625年的沈阳故宫坐落于沈河区沈阳路171号，是中国仅存两座完整古代皇宫建筑群之一。帐殿式八角大政殿、十王亭、高台凤凰楼与大清门极具满汉蒙融合建筑特色，冬季红墙白雪景致尤为震撼，步行可达张学良旧居与中街。",
+      "intro_long_en": "Founded in 1625 at 171 Shenyang Road by Nurhaci and Hong Taiji, Mukden Palace is China's only intact imperial palace outside Beijing. Its octagonal Dazheng Hall, Ten Princes Pavilions, and Phoenix Tower blend Manchu, Han, and Mongol styles—especially striking under winter snow.",
+      "visit_minutes": 150,
+      "best_time_zh": "周二至周日开馆第一时间入内避团客；冬季雪后红墙金瓦最佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_she_liaoning_museum",
+      "city": "shenyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "辽宁省博物馆",
+      "name_en": "Liaoning Provincial Museum",
+      "aliases_zh": [
+        "辽博"
+      ],
+      "aliases_en": [
+        "Liaoning Museum"
+      ],
+      "address_zh": "辽宁省沈阳市浑南区智慧三街157号",
+      "address_en": "157 Zhihui 3rd Street, Hunnan District, Shenyang, Liaoning",
+      "address_source": "official",
+      "district_zh": "浑南区",
+      "nearest_metro": {
+        "station_zh": "省博物馆",
+        "station_en": "Provincial Museum",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ln.gov.cn/web/ywdt/tpxx/2025051909355775444/index.shtml"
+        ]
+      },
+      "official_url": "https://www.ln.gov.cn/web/ywdt/tpxx/2025051909355775444/index.shtml",
+      "sources": [
+        "https://www.ln.gov.cn/web/ywdt/tpxx/2025051909355775444/index.shtml",
+        "https://www.lncjxy.com/dwzzb/info/1033/1096.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方独家公益场馆（official_only）；传统官网 lnmuseum.com.cn 为HTTP，故 official_url 使用辽宁省政府HTTPS页。",
+      "subcategory": "museum",
+      "hours_zh": "旺季(4-10月) 09:00-17:00（16:30止入）；淡季(11-3月) 09:00-16:30（16:00止入）；周一及除夕闭馆",
+      "hours_source": "https://www.lncjxy.com/dwzzb/info/1033/1096.htm",
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "常设展免费免预约，持身份证/护照原件安检入馆（特展除外）",
+        "booking_url": null
+      },
+      "intro_short_zh": "新中国首座博物馆，红山玉器、辽瓷与历代名画珍品云集，免预约入馆。",
+      "intro_short_en": "China's first post-1949 museum, famed for Hongshan jade, Liao ceramics, and paintings.",
+      "intro_long_zh": "坐落于浑南区智慧三街157号的辽宁省博物馆藏品近12万件/套，以红山文化玉猪龙、商周青铜器、晋唐宋元书画、宋元缂丝刺绣及辽代陶瓷享誉海内外。常设展免费免预约入馆，且位于地铁2号线赴桃仙机场途中，安排抵离顺游极佳。",
+      "intro_long_en": "At 157 Zhihui 3rd Street right along Airport Metro Line 2, Liaoning Provincial Museum showcases nearly 120,000 artifacts—highlighted by Hongshan jades, Liao dynasty ceramics, silk tapestries, and classical calligraphy. Free walk-in admission with ID/passport; closed Mondays.",
+      "visit_minutes": 180,
+      "best_time_zh": "周二至周日半日深度游，或往返桃仙机场途中乘2号线顺路参观",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_she_shangri_la_shenyang",
+      "city": "shenyang",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "沈阳香格里拉",
+      "name_en": "Shangri-La Shenyang",
+      "aliases_zh": [
+        "沈阳香格里拉大酒店"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Shenyang"
+      ],
+      "address_zh": "辽宁省沈阳市沈河区青年大街115号",
+      "address_en": "115 Qingnian Avenue, Shenhe District, Shenyang, Liaoning",
+      "address_source": "official",
+      "district_zh": "沈河区",
+      "nearest_metro": {
+        "station_zh": "青年公园",
+        "station_en": "Qingnian Park",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/shenyang/shangrila/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/shenyang/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/shenyang/shangrila/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "地铁2号线直通桃仙机场，一站至青年大街换1号线即抵中街沈阳故宫。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "青年大街金廊核心五星地标，毗邻青年公园与地铁2号线。",
+      "intro_short_en": "Polished Shangri-La on Qingnian Avenue beside Qingnian Park and Metro Line 2.",
+      "intro_long_zh": "坐落于青年大街115号的沈阳香格里拉地处沈阳中轴核心商圈，毗邻青年公园湖景与地铁2号线，往返桃仙国际机场、沈阳故宫及沈阳北站动线顺畅，配备口碑夏宫中餐厅与成熟外宾英语服务团队。",
+      "intro_long_en": "Set at 115 Qingnian Avenue overlooking Qingnian Park right along Metro Line 2, Shangri-La Shenyang pairs seasoned English-speaking staff and refined Cantonese-Dongbei dining with smooth connections to the airport and historic core.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Shangri-La Hotels and Resorts",
+        "evidence_zh": "香格里拉官方直营五星酒店，提供全天候英文前台与外籍护照接待服务。",
+        "evidence": [
+          "https://www.shangri-la.com/shenyang/shangrila/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_she_shenyang_marriott",
+      "city": "shenyang",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "沈阳万豪酒店",
+      "name_en": "Shenyang Marriott Hotel",
+      "aliases_zh": [
+        "沈阳北站万豪酒店"
+      ],
+      "aliases_en": [
+        "Marriott Hotel Shenyang"
+      ],
+      "address_zh": "辽宁省沈阳市沈河区北站一路43号",
+      "address_en": "43 First Beizhan Road, Shenhe District, Shenyang, Liaoning",
+      "address_source": "official",
+      "district_zh": "沈河区",
+      "nearest_metro": {
+        "station_zh": "沈阳北站",
+        "station_en": "Shenyang North Railway Station",
+        "line": "2号线 / 4号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/dining/restaurant-bar/shemr-shenyang-marriott-hotel/6830910-the-lounge.mi"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/dining/restaurant-bar/shemr-shenyang-marriott-hotel/6830910-the-lounge.mi",
+      "sources": [
+        "https://www.marriott.com/en-us/dining/restaurant-bar/shemr-shenyang-marriott-hotel/6830910-the-lounge.mi"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "适合赶早晚高铁航班衔接；若以市中心购物夜景为主亦可优先选青年大街的康莱德或香格里拉。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "毗邻沈阳北站高铁枢纽的国际五星万豪，东北环线中转极便。",
+      "intro_short_en": "Full-service Marriott right beside Shenyang North HSR Station for effortless rail links.",
+      "intro_long_zh": "位于沈河区北站一路43号的沈阳万豪酒店步行可达沈阳北站及地铁2/4号线，对乘高铁串游北京—沈阳—大连—哈尔滨的旅客极具区位优势，提供万豪国际标准英语前台与行政酒廊服务。",
+      "intro_long_en": "At 43 First Beizhan Road steps from Shenyang North Railway Station and Metro Lines 2 and 4, Shenyang Marriott offers reliable international Marriott hospitality ideal for rail travelers looping across Northeast China.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Hotels (Marriott Bonvoy)",
+        "evidence_zh": "万豪国际官方直营酒店，支持外籍护照办理入住并提供英文前台服务。",
+        "evidence": [
+          "https://www.marriott.com/en-us/dining/restaurant-bar/shemr-shenyang-marriott-hotel/6830910-the-lounge.mi"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_she_shenyang_north_station",
+      "city": "shenyang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "沈阳北站",
+      "name_en": "Shenyang North Railway Station",
+      "aliases_zh": [
+        "北站",
+        "沈阳高铁北站"
+      ],
+      "aliases_en": [
+        "Shenyangbei Railway Station"
+      ],
+      "address_zh": "辽宁省沈阳市沈河区北站路",
+      "address_en": "Beizhan Road, Shenhe District, Shenyang, Liaoning",
+      "address_source": null,
+      "district_zh": "沈河区",
+      "nearest_metro": {
+        "station_zh": "沈阳北站",
+        "station_en": "Shenyang North Railway Station",
+        "line": "2号线 / 4号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=a8h96rcahn1di&title=%E6%B2%88%E9%98%B3"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "冬季出站建议直接经地下通道换乘地铁，减少室外受寒。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "乘地铁2号线南行直达青年大街与桃仙国际机场（约50分钟），北行直抵北陵公园。",
+        "乘地铁4号线直达皇寺路（老北市、西塔片区）或换乘1号线赴沈阳故宫。"
+      ],
+      "to_city_en": [
+        "Take Metro Line 2 south to Qingnian Street and Taoxian Airport (~50 min), or north to Beiling Park.",
+        "Take Metro Line 4 directly to Lao Beishi and Xita Korea Street."
+      ],
+      "foreigner_tips_zh": [
+        "沈阳北站与沈阳站分属不同方位，叫车务必向司机展示中文「沈阳北站」。",
+        "站旁即有沈阳万豪酒店等国际品牌酒店，早班高铁旅客下榻便捷。"
+      ],
+      "foreigner_tips_en": [
+        "Show drivers 沈阳北站 clearly so you do not end up at Shenyang Station.",
+        "Shenyang Marriott sits right next to the station area, convenient for early HSR departures."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_she_shenyang_station",
+      "city": "shenyang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "沈阳站",
+      "name_en": "Shenyang Railway Station",
+      "aliases_zh": [
+        "沈阳火车站"
+      ],
+      "aliases_en": [
+        "Shenyang Station"
+      ],
+      "address_zh": "辽宁省沈阳市和平区胜利南街（近太原街商圈）",
+      "address_en": "Shengli South Street, Heping District, Shenyang, Liaoning",
+      "address_source": null,
+      "district_zh": "和平区",
+      "nearest_metro": {
+        "station_zh": "沈阳站",
+        "station_en": "Shenyang Railway Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=a8h96rcahn1di&title=%E6%B2%88%E9%98%B3"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "东广场为经典历史红砖建筑外立面，适合拍照打卡。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "乘地铁1号线东行直达中街（沈阳故宫）、青年大街（换2号线往桃仙机场/北陵/省博）。",
+        "东广场临太原街步行街，打车前往西塔朝鲜族风情街约10-15分钟。"
+      ],
+      "to_city_en": [
+        "Ride Metro Line 1 east directly to Zhongjie (Imperial Palace) or Qingnian Street (Line 2 transfer to Taoxian Airport).",
+        "Taiyuan Street is right outside East Square; Xita Korea Street is 10-15 minutes away by taxi."
+      ],
+      "foreigner_tips_zh": [
+        "沈阳有「沈阳站」「沈阳北站」「沈阳南站」三座主要车站，购票与打车务必核对中文站名。",
+        "持护照购票的旅客须带原件，若闸机不识读请走人工核验通道。"
+      ],
+      "foreigner_tips_en": [
+        "Check your 12306 ticket carefully to distinguish Shenyang Station (沈阳站), Shenyang North (沈阳北站), and Shenyang South (沈阳南站).",
+        "Bring the exact passport used for booking and use the staffed channel if e-gates fail to read it."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_she_taoxian_airport",
+      "city": "shenyang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "沈阳桃仙国际机场",
+      "name_en": "Shenyang Taoxian International Airport",
+      "aliases_zh": [
+        "桃仙机场",
+        "沈阳机场"
+      ],
+      "aliases_en": [
+        "Taoxian Airport",
+        "SHE Airport"
+      ],
+      "address_zh": "辽宁省沈阳市浑南区桃仙街道机场路",
+      "address_en": "Airport Road, Taoxian Subdistrict, Hunnan District, Shenyang, Liaoning",
+      "address_source": null,
+      "district_zh": "浑南区",
+      "nearest_metro": {
+        "station_zh": "桃仙机场",
+        "station_en": "Taoxian Airport",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=a8h96rcahn1di&title=%E6%B2%88%E9%98%B3"
+        ]
+      },
+      "official_url": "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=a8h96rcahn1di&title=%E6%B2%88%E9%98%B3",
+      "sources": [
+        "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=a8h96rcahn1di&title=%E6%B2%88%E9%98%B3",
+        "https://jtj.shenyang.gov.cn/xyfw/ky/sytxkyzjj/",
+        "http://epaper.lnd.com.cn/lswbepaper/pad/con/202309/28/content_207675.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "地铁2号线从机场直接路过省博物馆站，可落地直赴或返程顺游辽宁省博物馆。",
+      "hub_type": "airport",
+      "code": "SHE",
+      "terminals": [
+        {
+          "name": "T3",
+          "note_zh": "唯一现用主航站楼，办理全部国内与国际/地区航班，地下一层直连地铁2号线「桃仙机场站」。",
+          "note_en": "Sole active terminal for domestic and international flights, directly linked on B1 to Metro Line 2."
+        }
+      ],
+      "to_city_zh": [
+        "T3地下一层乘地铁2号线（运营约06:00-22:00）直达省博物馆、青年大街（换1号线往中街/沈阳站）与沈阳北站（约50分钟）。",
+        "T3一楼出口可乘机场大巴往沈阳站/沈阳北站，或搭24小时出租车/网约车进城（顺畅约25-35分钟）。"
+      ],
+      "to_city_en": [
+        "Board Metro Line 2 on T3 B1 (roughly 06:00-22:00) direct to Shenyang North (~50 min) or transfer at Qingnian Street to Line 1 for the Imperial Palace and Shenyang Station.",
+        "Airport shuttle buses and 24-hour taxis/Didi connect T3 arrival exits to downtown in 25-35 minutes in light traffic."
+      ],
+      "foreigner_tips_zh": [
+        "旧攻略提及的「浑南有轨电车2号线赴机场」已停运，请勿按旧攻略寻乘有轨电车，直接乘地铁2号线更快捷。",
+        "国际航班一般起飞前45分钟截载、国内航班起飞前30分钟截载，冬季冰雪天请预留富余时间。"
+      ],
+      "foreigner_tips_en": [
+        "Ignore older guides mentioning Hunnan Tram Line 2 to the airport—it has closed; take Metro Line 2 directly from T3 B1.",
+        "Check-in typically closes 45 min before international flights and 30 min before domestic flights."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_she_zhang_xueliang_residence",
+      "city": "shenyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "张学良旧居陈列馆（张氏帅府）",
+      "name_en": "Zhang Xueliang's Former Residence (Marshal Zhang's Mansion)",
+      "aliases_zh": [
+        "大帅府",
+        "张氏帅府",
+        "沈阳大帅府"
+      ],
+      "aliases_en": [
+        "Marshal's Mansion Shenyang"
+      ],
+      "address_zh": "辽宁省沈阳市沈河区朝阳街少帅府巷46号",
+      "address_en": "46 Shaoshuaifu Lane, Chaoyang Street, Shenhe District, Shenyang, Liaoning",
+      "address_source": "official",
+      "district_zh": "沈河区",
+      "nearest_metro": {
+        "station_zh": "中街",
+        "station_en": "Zhongjie",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ln.gov.cn/web/sqgk/whly/ajjq/4ajq/2025101516265721800/index.shtml"
+        ]
+      },
+      "official_url": "https://www.ln.gov.cn/web/sqgk/whly/ajjq/4ajq/2025101516265721800/index.shtml",
+      "sources": [
+        "https://www.ln.gov.cn/web/sqgk/whly/ajjq/4ajq/2025101516265721800/index.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方文博场馆（official_only）；联票口径略有调整故 price_cny 留 null，建议配电子导览深入了解民国历史。",
+      "subcategory": "history",
+      "hours_zh": "常规约 08:30-17:00（冬季或16:30闭馆，周一闭馆或上午休整以官方公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "官方微信公众号实名预约购票（通常约48-50元含联票，以官方为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "东北保存最完整的民国名人府邸群，浓缩奉系百年风云史。",
+      "intro_short_en": "Grand Republican-era mansion complex of warlords Zhang Zuolin and Zhang Xueliang.",
+      "intro_long_zh": "位于沈河区少帅府巷46号的张学良旧居陈列馆曾为张作霖、张学良父子官邸与私宅，集传统三进四合院、罗马风大青楼、欧式小青楼及老虎厅于一体，步行可连游毗邻的赵一荻故居、沈阳金融博物馆与沈阳故宫。",
+      "intro_long_en": "At 46 Shaoshuaifu Lane just a 10-minute walk from the Imperial Palace, this sprawling mansion blends traditional Chinese courtyards with Romanesque brick villas (Daqinglou), illuminating modern Northeast China's pivotal Republican history.",
+      "visit_minutes": 120,
+      "best_time_zh": "与沈阳故宫、中街安排同日步行连游，避开周一",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_she_zhaoling_beiling_park",
+      "city": "shenyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "清昭陵与北陵公园",
+      "name_en": "Zhaoling Tomb & Beiling Park",
+      "aliases_zh": [
+        "北陵公园",
+        "清昭陵"
+      ],
+      "aliases_en": [
+        "Beiling Park Shenyang",
+        "Northern Imperial Tomb"
+      ],
+      "address_zh": "辽宁省沈阳市皇姑区泰山路12号",
+      "address_en": "12 Taishan Road, Huanggu District, Shenyang, Liaoning",
+      "address_source": "official",
+      "district_zh": "皇姑区",
+      "nearest_metro": {
+        "station_zh": "北陵公园",
+        "station_en": "Beiling Park",
+        "line": "2号线",
+        "exit": "E口"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ln.gov.cn/web/sqgk/whly/ajjq/sy/2025101511272963734/"
+        ]
+      },
+      "official_url": "https://www.ln.gov.cn/web/sqgk/whly/ajjq/sy/2025101511272963734/",
+      "sources": [
+        "https://www.ln.gov.cn/web/sqgk/whly/ajjq/sy/2025101511272963734/",
+        "https://whly.ln.gov.cn/whly/wlzt/lnww/sjwhycd/F374F993CC23486F98704923A59CDD59/index.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "公园大门票与昭陵核心区淡旺季票价分档故 price_cny 保守留 null。",
+      "subcategory": "history",
+      "hours_zh": "公园约 05:00-21:00/21:30；清昭陵陵寝核心区约 08:00-17:00（16:30止入）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "公园门券约5元；入清昭陵核心区淡旺季约20-50元（通常含园票，以现场为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "世界遗产皇太极陵寝与古松掩映的城市大公园，地铁2号线直达。",
+      "intro_short_en": "UNESCO Qing imperial tomb of Emperor Hong Taiji set within pine-filled Beiling Park.",
+      "intro_long_zh": "位于皇姑区泰山路12号的北陵公园环抱清「关外三陵」中规模最大的世界文化遗产清昭陵，古松参天、神道石像生庄严古朴，既可深度探访清初皇家陵寝建筑，也是感受沈阳市民晨练、荷塘泛舟与冬雪松林的惬意去处。",
+      "intro_long_en": "Reached straight via Metro Line 2 at 12 Taishan Road, Beiling Park surrounds the UNESCO-listed Zhaoling Tomb of Qing founder Hong Taiji—pairing solemn stone spirit-way sculptures and Ming-Qing palaces with centuries-old pine groves and local park life.",
+      "visit_minutes": 150,
+      "best_time_zh": "清晨体验公园烟火气后入清昭陵；夏季荷花、秋叶与冬雪景致各异",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

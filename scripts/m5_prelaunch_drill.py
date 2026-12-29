@@ -412,21 +412,21 @@ class _FaultAmapPort:
             external_guard.record('amap', self.stream_complete, status_code=200 if self.stream_complete else 502, token=token)
         pois = (
             AmapPoiRecord(
-                amap_id='B03653ZH01',
-                name_zh='珠海渔女',
-                name_en='Zhuhai Fisher Girl Statue',
-                adcode='440402',
-                lat=22.2636,
-                lng=113.5912,
+                amap_id='B03653HZ01',
+                name_zh='惠州西湖',
+                name_en='Huizhou West Lake',
+                adcode='441302',
+                lat=23.0938,
+                lng=114.3982,
                 category='attraction',
             ),
             AmapPoiRecord(
-                amap_id='B03653ZH02',
-                name_zh='横琴生蚝海鲜坊',
-                name_en='Hengqin Oyster Seafood Kitchen',
-                adcode='440402',
-                lat=22.2560,
-                lng=113.5750,
+                amap_id='B03653HZ02',
+                name_zh='东江梅菜扣肉坊',
+                name_en='Dongjiang Hakka Kitchen',
+                adcode='441302',
+                lat=23.1055,
+                lng=114.4050,
                 category='food',
             ),
         )
@@ -982,7 +982,7 @@ def run_all_drills(
                         user_u,
                         req,
                         plan_request=plan_req,
-                        prompt_text='规划珠海三天行程',
+                        prompt_text='规划惠州三天行程',
                         legacy_planning_open=True,
                     )
                     assert out.verified is False and out.verified_block_count == 0, (name, out)
@@ -1006,7 +1006,7 @@ def run_all_drills(
                         user_u,
                         req,
                         plan_request=plan_req,
-                        prompt_text='规划珠海三天行程',
+                        prompt_text='规划惠州三天行程',
                         legacy_planning_open=True,
                     )
                     assert rep_created.idempotent_replay is True, (name, rep_created)
@@ -1050,7 +1050,7 @@ def run_all_drills(
                         journey_id=None,
                         mode='preview',
                         view=ViewGenerationInput(device_alias='ios-fo', view_id='v-fo', revision=10),
-                        legs=[FocusLegInput(leg_no=1, city_key='CN_440400')],
+                        legs=[FocusLegInput(leg_no=1, city_key='CN_441300')],
                         memory_epoch=1,
                         locale='zh',
                         input_ref='in_f1',
@@ -1139,7 +1139,7 @@ def run_all_drills(
                             journey_id=None,
                             mode='preview',
                             view=ViewGenerationInput(device_alias='ios-fo', view_id='v-fo', revision=13),
-                            legs=[FocusLegInput(leg_no=1, city_key='CN_440400')],
+                            legs=[FocusLegInput(leg_no=1, city_key='CN_441300')],
                             memory_epoch=1,
                             locale='zh',
                             input_ref='in_f4',
@@ -1150,7 +1150,7 @@ def run_all_drills(
                             legs=(
                                 DualTrackLegRequest(
                                     leg_no=1,
-                                    city_key='CN_440400',
+                                    city_key='CN_441300',
                                     days=(1, 2),
                                     custom_queries=(f'餐馆 {SENTINEL_ALLERGY}', f'酒店 {SENTINEL_HOTEL_ZH}'),
                                 ),
@@ -1182,7 +1182,7 @@ def run_all_drills(
                 amap_502 = _FaultAmapPort(
                     fail_exc=AmapLookupError(
                         f'HTTP 502 Bad Gateway Authorization: Bearer {sample_jwt} {SENTINEL_HOTEL_EN}',
-                        city_key='CN_440400',
+                        city_key='CN_441300',
                     )
                 )
                 _record_fault_turn(
@@ -1194,7 +1194,7 @@ def run_all_drills(
                         journey_id=None,
                         mode='compare',
                         view=ViewGenerationInput(device_alias='ios-fo', view_id='v-fo', revision=14),
-                        legs=[FocusLegInput(leg_no=1, city_key='CN_440400')],
+                        legs=[FocusLegInput(leg_no=1, city_key='CN_441300')],
                         memory_epoch=1,
                         locale='zh',
                         input_ref='in_f5',

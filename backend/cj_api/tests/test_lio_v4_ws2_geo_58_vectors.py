@@ -317,7 +317,7 @@ class Ws2Geo58VectorsRegressionTests(unittest.TestCase):
         self.assertEqual(geo.ordered_parent_keys, ('CN_440100', 'CN_440600'))
 
         # 2. Plan Guangzhou (Days 1-2, Tier 1) -> Foshan (Day 3, Tier 2 metered Amap POI)
-        # 2a. Guangfo (广州 + 佛山) now runs end-to-end on curated Tier 1 (both cities in 25-city catalog)
+        # 2a. Guangfo (广州 + 佛山) now runs end-to-end on curated Tier 1 (both cities in 100-city catalog)
         planner_t1 = DualTrackPlanner()
         res_guangfo = planner_t1.plan(
             DualTrackPlanRequest(
@@ -339,28 +339,28 @@ class Ws2Geo58VectorsRegressionTests(unittest.TestCase):
         for surface in res_guangfo.rendered.user_visible_text_surfaces():
             self.assertIsNone(re.search(r'CN_\d{6}', surface), msg=f'Leaked code in {surface!r}')
 
-        # 2b. Tier 2 AMap + budget-gate multi-leg flow using genuine Tier 2 city Zhuhai (CN_440400)
+        # 2b. Tier 2 AMap + budget-gate multi-leg flow using genuine non-100-city Tier 2 city Huizhou (CN_441300)
         amap_stub = _StubAmapPort({
-            ('CN_440400', '景点'): (
-                AmapPoiRecord('B0ZHCOUPLE', '珠海渔女', '440402', 22.2636, 113.5912, 'attraction', district_zh='香洲区'),
-                AmapPoiRecord('B0ZHOPERA', '珠海大剧院', '440402', 22.2830, 113.5880, 'attraction', district_zh='香洲区'),
+            ('CN_441300', '景点'): (
+                AmapPoiRecord('B0HZLAKE01', '惠州西湖', '441302', 23.0938, 114.3982, 'attraction', district_zh='惠城区'),
+                AmapPoiRecord('B0HZMUSEUM', '惠州博物馆', '441302', 23.1118, 114.4162, 'attraction', district_zh='惠城区'),
             ),
-            ('CN_440400', '美食'): (
-                AmapPoiRecord('B0ZHOYSTER', '横琴生蚝海鲜坊', '440402', 22.2560, 113.5750, 'food', district_zh='香洲区'),
+            ('CN_441300', '美食'): (
+                AmapPoiRecord('B0HZHAKKA1', '东江酿豆腐菜馆', '441302', 23.1055, 114.4050, 'food', district_zh='惠城区'),
             ),
-            ('CN_440400', '火车站'): (
-                AmapPoiRecord('B0ZHSTATION', '珠海站', '440402', 22.2165, 113.5495, 'hub', district_zh='香洲区', hub_type='rail'),
+            ('CN_441300', '火车站'): (
+                AmapPoiRecord('B0HZSTATION', '惠州站', '441302', 23.1535, 114.4152, 'hub', district_zh='惠城区', hub_type='rail'),
             ),
         })
         budget_gate = InMemoryMeteringBudgetGate(max_calls_per_run=10)
         planner = DualTrackPlanner(amap_port=amap_stub, budget_gate=budget_gate)
         res = planner.plan(
             DualTrackPlanRequest(
-                plan_id='ws2-gz-zh-3d',
+                plan_id='ws2-gz-hz-3d',
                 mode='multi_leg',
                 legs=(
                     DualTrackLegRequest(1, 'CN_440100', (1, 2)),
-                    DualTrackLegRequest(2, 'CN_440400', (3,)),
+                    DualTrackLegRequest(2, 'CN_441300', (3,)),
                 ),
                 start_date=date(2026, 12, 29),
                 pace=PaceProfile.for_level('relaxed'),
@@ -371,10 +371,10 @@ class Ws2Geo58VectorsRegressionTests(unittest.TestCase):
         self.assertEqual(res.track, 'tier2_amap')
         self.assertGreaterEqual(len(res.budget_receipts), 1)
         assert res.rendered is not None
-        self.assertIn('广州 → 珠海 3日行程', res.rendered.title)
-        self.assertIn('珠海渔女', res.rendered.body_markdown)
-        self.assertIn('珠海站 (珠海)', res.rendered.body_markdown)
-        # Zero bare CN_440100 / CN_440400 anywhere in user-visible output!
+        self.assertIn('广州 → 惠州 3日行程', res.rendered.title)
+        self.assertIn('惠州西湖', res.rendered.body_markdown)
+        self.assertIn('惠州站 (惠州)', res.rendered.body_markdown)
+        # Zero bare CN_440100 / CN_441300 anywhere in user-visible output!
         for surface in res.rendered.user_visible_text_surfaces():
             self.assertIsNone(re.search(r'CN_\d{6}', surface), msg=f'Leaked code in {surface!r}')
 
@@ -382,11 +382,11 @@ class Ws2Geo58VectorsRegressionTests(unittest.TestCase):
         closed_gate = InMemoryMeteringBudgetGate(period_open=False)
         res_denied = DualTrackPlanner(amap_port=amap_stub, budget_gate=closed_gate).plan(
             DualTrackPlanRequest(
-                plan_id='ws2-gz-zh-denied',
+                plan_id='ws2-gz-hz-denied',
                 mode='multi_leg',
                 legs=(
                     DualTrackLegRequest(1, 'CN_440100', (1, 2)),
-                    DualTrackLegRequest(2, 'CN_440400', (3,)),
+                    DualTrackLegRequest(2, 'CN_441300', (3,)),
                 ),
             )
         )

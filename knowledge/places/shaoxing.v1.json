@@ -1,0 +1,433 @@
+{
+  "version": "g2c-places.1",
+  "city": "shaoxing",
+  "places": [
+    {
+      "id": "pl_sx_bazi_bridge",
+      "city": "shaoxing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "八字桥历史街区（中国大运河浙东运河世界文化遗产）",
+      "name_en": "Bazi Bridge Historic Area (UNESCO Grand Canal Heritage)",
+      "aliases_zh": [
+        "八字桥",
+        "浙东运河八字桥"
+      ],
+      "aliases_en": [
+        "Bazi Bridge",
+        "Eight-Character Bridge"
+      ],
+      "address_zh": "浙江省绍兴市越城区八字桥直街附近",
+      "address_en": "Near No. 11 Baziqiao Straight Street, Yuecheng District, Shaoxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "越城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/en/list/1443/maps/"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/en/list/1443/maps/",
+      "sources": [
+        "https://whc.unesco.org/en/list/1443/maps/",
+        "https://whc.unesco.org/document/152692"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "可从八字桥步行约10-15分钟衔接书圣故里，周边亦有原生态乌篷船登船点。",
+      "subcategory": "history",
+      "hours_zh": "街区与古桥全天24小时免费开放",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费开放，无需门票",
+        "booking_url": null
+      },
+      "intro_short_zh": "南宋始建、跨越三河交汇处的“中国古代立交桥”",
+      "intro_short_en": "Southern Song multi-directional stone bridge spanning three converging canals—an.",
+      "intro_long_zh": "八字桥始建于南宋，巧妙以两桥斜接呈“八”字形跨越三条汇合河道，同时连通多条陆路巷道，被建筑史学家誉为中国现存最早的古代立交桥。周边片区属于联合国教科文组织世界遗产中国大运河浙东运河段，保留极浓的枕河人家风貌。",
+      "intro_long_en": "Built during the Southern Song dynasty where three narrow canals intersect, Bazi Bridge links multiple alleys and waterways via angled ramps and dual spans, earning renown as China's earliest surviving urban overpass. Part of the UNESCO-listed Eastern Zhejiang section of the Grand Canal, the surrounding lanes remain deeply residential.",
+      "visit_minutes": 60,
+      "best_time_zh": "清晨07:00-09:00可看水乡晨景与居民市井日常，几乎无团客。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sx_crowne_plaza",
+      "city": "shaoxing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "绍兴世茂皇冠假日酒店",
+      "name_en": "Crowne Plaza Shaoxing",
+      "aliases_zh": [
+        "绍兴皇冠假日酒店"
+      ],
+      "aliases_en": [
+        "IHG Crowne Plaza Shaoxing"
+      ],
+      "address_zh": "浙江省绍兴市越城区胜利东路379号（近迪荡新城梅龙湖）",
+      "address_en": "No. 379 Shengli East Road, Yuecheng District, Shaoxing, Zhejiang",
+      "address_source": "official",
+      "district_zh": "越城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/crowneplaza/hotels/us/en/shaoxing/rnxsb/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/crowneplaza/hotels/us/en/shaoxing/rnxsb/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/crowneplaza/hotels/us/en/shaoxing/rnxsb/hoteldetail",
+        "https://www.shimaogroup.com/smlist/wap_view.php?aid=260"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "追求明清古建隐世度假的旅客亦可留意会稽山麓兰亭片区的精品度假酒店（如兰亭璞燊/原安麓片区）。",
+      "subcategory": "international_hotel",
+      "intro_short_zh": "洲际集团旗下国际五星商旅酒店，背依梅龙湖，提供室内恒温泳池及稳定外宾接待服务。",
+      "intro_short_en": "IHG full-service hotel beside Meilong Lake offering heated indoor pool.",
+      "intro_long_zh": "绍兴世茂皇冠假日酒店坐落越城区胜利东路379号，临近迪荡商圈与梅龙湖，配备室内恒温泳池、健身房与多间中西餐厅，前往鲁迅故里、沈园、东湖等核心景点车程均较短。",
+      "intro_long_en": "Situated at 379 Shengli East Road overlooking Meilong Lake, Crowne Plaza Shaoxing pairs international IHG reliability—including an indoor heated pool and multilingual front desk—with short taxi rides to Lu Xun Native Place, Shen Garden, and East Lake.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sx_lanting",
+      "city": "shaoxing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "兰亭景区",
+      "name_en": "Orchid Pavilion (Lanting Scenic Area)",
+      "aliases_zh": [
+        "兰亭",
+        "兰亭书法博物馆"
+      ],
+      "aliases_en": [
+        "Lanting",
+        "Orchid Pavilion Scenic Area"
+      ],
+      "address_zh": "浙江省绍兴市柯桥区兰亭街道兰亭景区",
+      "address_en": "Lanting Subdistrict, Keqiao District, Shaoxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "柯桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.sxlanting.com/guide/play.html"
+        ]
+      },
+      "official_url": "https://www.sxlanting.com/guide/play.html",
+      "sources": [
+        "https://www.sxlanting.com/guide/play.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "如同时游览沈园、东湖、大禹陵，可评估购买绍兴古城旅游联票（约145-160元，多选组合）。",
+      "subcategory": "park",
+      "hours_zh": "08:00-17:20（16:50停止入园，以景区官网当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 70,
+        "closed_weekdays": [],
+        "booking_channel_zh": "兰亭景区官网、“绍兴市文旅集团”官方公众号或现场窗口购票",
+        "booking_url": "https://www.sxlanting.com/guide/play.html"
+      },
+      "intro_short_zh": "东晋“书圣”王羲之曲水流觞并写就“天下第一行书”《兰亭集序》的书法圣地",
+      "intro_short_en": "Bamboo-shaded sanctuary of Chinese calligraphy where Wang Xizhi composed the immortal.",
+      "intro_long_zh": "兰亭坐落于会稽山麓的茂林修竹间，因东晋永和九年王羲之邀名士修禊曲水流觞、挥毫写成《兰亭集序》而享誉东亚文化圈。园内留存鹅池碑、御碑亭、流觞亭及兰亭书法博物馆，环境静谧疏朗，极具东方文人园林意境。",
+      "intro_long_en": "Nestled among lush bamboo groves southwest of central Shaoxing, Orchid Pavilion is revered across East Asia as the birthplace of Wang Xizhi's masterwork calligraphy 'Lanting Ji Xu.' Visitors stroll past the Goose Pond stele, Imperial Stele Pavilion, winding drinking stream, and the Calligraphy Museum.",
+      "visit_minutes": 120,
+      "best_time_zh": "春季（3-5月）竹影新绿或细雨天，曲水流觞氛围极佳。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sx_luxun_native_place",
+      "city": "shaoxing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "绍兴鲁迅故里（含百草园、三味书屋、鲁迅纪念馆）",
+      "name_en": "Lu Xun Native Place (Baicao Garden & Sanwei Study)",
+      "aliases_zh": [
+        "鲁迅故里",
+        "鲁迅故居",
+        "三味书屋",
+        "百草园"
+      ],
+      "aliases_en": [
+        "Lu Xun's Hometown",
+        "Lu Xun Former Residence"
+      ],
+      "address_zh": "浙江省绍兴市越城区鲁迅中路",
+      "address_en": "No. 241 Luxun Middle Road, Yuecheng District, Shaoxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "越城区",
+      "nearest_metro": {
+        "station_zh": "鲁迅故里站",
+        "station_en": null,
+        "line": "绍兴地铁1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://sxwg.sx.gov.cn/",
+      "sources": [
+        "https://sxwg.sx.gov.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方免费预约景区，遵守商业中立原则不挂商业购票链接；步行数分钟即可衔接咸亨酒店与沈园。",
+      "subcategory": "history",
+      "hours_zh": "周二至周日 08:30-21:00（约20:00停止预约、20:30停止入园）；周一 08:30-17:00（16:30停约）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“绍兴市文旅集团”/“绍兴鲁迅纪念馆”官方微信公众号或“游浙里”免费实名预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "中国现代文学巨匠鲁迅的出生地与成长街区，完整保存鲁迅故居、百草园",
+      "intro_short_en": "Preserved Qing-era canal neighborhood and childhood home of China's greatest modern.",
+      "intro_long_zh": "鲁迅故里位于绍兴越城区鲁迅中路，地铁1号线直达。街区完整保留了鲁迅祖居、故居、百草园、三味书屋及鲁迅纪念馆等核心遗存，再现《从百草园到三味书屋》《孔乙己》笔下的晚清江南水乡风貌，免费开放但旺季务必提前实名预约。",
+      "intro_long_en": "Directly accessible via Shaoxing Metro Line 1, Lu Xun Native Place preserves the late-Qing residential compounds, courtyard garden (Baicao Garden), private schoolhouse (Sanwei Study), and museum dedicated to China's seminal 20th-century author. Entry is free with mandatory real-name time-slot reservation.",
+      "visit_minutes": 150,
+      "best_time_zh": "平日早08:30首批入园或晚间18:30后避开白日团客高峰；法定节假日客流极高。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sx_museum",
+      "city": "shaoxing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "绍兴博物馆（新馆）",
+      "name_en": "Shaoxing Museum",
+      "aliases_zh": [
+        "绍兴市博物馆"
+      ],
+      "aliases_en": [
+        "Shaoxing Municipal Museum"
+      ],
+      "address_zh": "浙江省绍兴市越城区偏门直街75号（府山南麓、越王城历史文化保护区内）",
+      "address_en": "No. 75 Pianmen Straight Street, Yuecheng District, Shaoxing, Zhejiang",
+      "address_source": "official",
+      "district_zh": "越城区",
+      "nearest_metro": {
+        "station_zh": "城市广场站",
+        "station_en": null,
+        "line": "绍兴地铁1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://news.museum.cn/museum/c2c502a1-55bb-481c-be83-857a8a432fba"
+        ]
+      },
+      "official_url": "https://sxwg.sx.gov.cn/",
+      "sources": [
+        "https://sxwg.sx.gov.cn/",
+        "https://news.museum.cn/museum/c2c502a1-55bb-481c-be83-857a8a432fba"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "注意新馆地址为偏门直街75号，切勿误走原延安路旧馆。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-16:30（16:00停止入馆）；周一闭馆",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "“绍兴博物馆”官方微信公众号免费实名预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "坐落府山南麓的国家一级博物馆，精粹呈现古越国青铜器、越窑青瓷",
+      "intro_short_en": "Municipal museum at the foot of Fushan Hill showcasing Ancient State of Yue bronzes.",
+      "intro_long_zh": "绍兴博物馆新馆位于府山南麓偏门直街75号，紧邻越王台与仓桥直街。展陈围绕古越文明（大禹治水、越王勾践）、越窑青瓷源流及名士之乡脉络展开，是外籍游客速览绍兴2500年历史背景的理想首站。",
+      "intro_long_en": "Located at the southern foot of Fushan Hill near Cangqiao Straight Street, Shaoxing Museum introduces the ancient Kingdom of Yue, early Yue-kiln celadon ceramics, and the scholarly heritage that shaped Shaoxing across 2,500 years.",
+      "visit_minutes": 100,
+      "best_time_zh": "建议安排在老城步行游首站，与府山公园、仓桥直街顺路串联。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sx_north_station_metro",
+      "city": "shaoxing",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "绍兴北站与绍兴地铁1号线（直连杭州地铁5号线枢纽）",
+      "name_en": "Shaoxing North Railway Station & Shaoxing Metro Line 1 Hub",
+      "aliases_zh": [
+        "绍兴北站",
+        "绍兴地铁1号线",
+        "姑娘桥站换乘"
+      ],
+      "aliases_en": [
+        "Shaoxing North HSR Station",
+        "Shaoxing Metro Line 1"
+      ],
+      "address_zh": "浙江省绍兴市越城区灵芝街道站前大道（绍兴北站）",
+      "address_en": "Zhanqian Avenue, Lingzhi Subdistrict, Yuecheng District, Shaoxing, Zhejiang",
+      "address_source": null,
+      "district_zh": "越城区",
+      "nearest_metro": {
+        "station_zh": "绍兴北站",
+        "station_en": null,
+        "line": "绍兴地铁1号线支线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/leftTicket/init"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/leftTicket/init",
+      "sources": [
+        "https://kyfw.12306.cn/otn/leftTicket/init"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "使用支付宝/微信乘车码或在站内售票机购票即可乘坐绍兴地铁1号线；近邻安昌古镇，适合顺路安排。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_sx_xunbaoji",
+      "city": "shaoxing",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "寻宝记绍兴菜（状元楼店）",
+      "name_en": "Xunbaoji Shaoxing Cuisine (Zhuangyuanlou Branch)",
+      "aliases_zh": [
+        "寻宝记",
+        "寻宝记状元店"
+      ],
+      "aliases_en": [
+        "Xunbaoji Shaoxing Restaurant"
+      ],
+      "address_zh": "浙江省绍兴市越城区府山横街127号（近仓桥直街）",
+      "address_en": "No. 127 Fushan Hengjie (near Cangqiao Straight Street), Yuecheng District, Shaoxing, Zhejiang",
+      "address_source": "official",
+      "district_zh": "越城区",
+      "nearest_metro": {
+        "station_zh": "城市广场站",
+        "station_en": null,
+        "line": "绍兴地铁1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://xbjsxc.com/faq/"
+        ]
+      },
+      "official_url": "https://xbjsxc.com/faq/",
+      "sources": [
+        "https://xbjsxc.com/faq/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "午市 10:30-13:30（周末节假日视客流延至约14:00）；晚市 16:30-20:30",
+      "hours_source": null,
+      "intro_short_zh": "紧邻仓桥直街的绍兴菜代表餐厅，主打绍三鲜、花雕醉蟹",
+      "intro_short_en": "Popular contemporary Shaoxing restaurant near Cangqiao Straight Street serving drunken.",
+      "intro_long_zh": "寻宝记绍兴菜状元楼店位于越城区府山横街，毗邻仓桥直街与府山，环境融汇传统越地书院美学，菜单系统呈现花雕醉味、霉香与蒸菜等绍兴风味，适合希望在舒适环境中一次品尝多道地道绍兴名菜的旅客。",
+      "intro_long_en": "Located steps from Cangqiao Straight Street, Xunbaoji's Zhuangyuanlou branch serves refined local specialties—including Huadiao drunken seafood, braised pork belly with preserved greens, and traditional soup pots—in a warmly styled courtyard dining room.",
+      "cuisine_zh": null,
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

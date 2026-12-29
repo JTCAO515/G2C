@@ -1,0 +1,372 @@
+{
+  "version": "g2c-places.1",
+  "city": "hulunbuir",
+  "places": [
+    {
+      "id": "pl_hlb_antifascist_memorial",
+      "city": "hulunbuir",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "世界反法西斯战争海拉尔纪念园",
+      "name_en": "World Anti-Fascist War Hailar Memorial Park",
+      "aliases_zh": [
+        "海拉尔要塞遗址",
+        "侵华日军海拉尔要塞遗址"
+      ],
+      "aliases_en": [
+        "Hailar Fortress Museum"
+      ],
+      "address_zh": "内蒙古自治区呼伦贝尔市海拉尔区北山（原海拉尔要塞遗址）",
+      "address_en": "Beishan (North Hill), Hailar District, Hulunbuir, Inner Mongolia",
+      "address_source": null,
+      "district_zh": "海拉尔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://m.krzzjn.com/show-1030-76659.html"
+        ]
+      },
+      "official_url": "https://m.krzzjn.com/show-1030-76659.html",
+      "sources": [
+        "https://m.krzzjn.com/show-1030-76659.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距海拉尔市中心车程短，可与呼伦贝尔历史博物馆组合安排为海拉尔半日人文线。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区现场售票处或线上旅游平台购票（具体票价与闭馆日以现场公告为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "依托二战海拉尔要塞地下工事原址建成的历史纪念园，直观呈现东北亚反法西斯战争史实。",
+      "intro_short_en": "A sobering historical complex built atop WWII subterranean fortifications on Hailar's.",
+      "intro_long_zh": "纪念园位于海拉尔市区北山原侵华日军海拉尔要塞遗址之上，由地面战争陈列馆、户外武器装备广场和纵横深邃的地下混凝土坑道工事组成，是海拉尔市区极具历史震撼力的近现代战争遗址参观点。",
+      "intro_long_en": "Occupying the former Japanese Kwantung Army fortified hill north of Hailar, the park combines an exhibition hall and outdoor memorials with preserved deep concrete bunker tunnels explored on foot.",
+      "visit_minutes": 120,
+      "best_time_zh": "全年均可参观；进入地下坑道请备外套并注意脚下湿滑。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hlb_ergun_wetland",
+      "city": "hulunbuir",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "额尔古纳湿地（亚洲第一湿地）",
+      "name_en": "Ergun Wetland (Asia's Premier Wetland)",
+      "aliases_zh": [
+        "根河湿地",
+        "额尔古纳湿地景区"
+      ],
+      "aliases_en": [
+        "Ergun National Wetland Park",
+        "Genhe Wetland"
+      ],
+      "address_zh": "内蒙古自治区呼伦贝尔市额尔古纳市拉布大林街道西北郊",
+      "address_en": "Northwest outskirts of Labudalin, Ergun City, Hulunbuir, Inner Mongolia",
+      "address_source": null,
+      "district_zh": "额尔古纳市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://english.news.cn/20250816/6cd03ce6f2e944fc817bc9e76838a432/c.html"
+        ]
+      },
+      "official_url": "https://english.news.cn/20250816/6cd03ce6f2e944fc817bc9e76838a432/c.html",
+      "sources": [
+        "https://english.news.cn/20250816/6cd03ce6f2e944fc817bc9e76838a432/c.html",
+        "https://english.news.cn/20220627/7cadffcd253d4617967091b796429b93/c.html",
+        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Hailar2/1chv3th4o7j96.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "景区位于额尔古纳市区边缘，可乘景区电瓶车直达山顶主观景台后沿木栈道漫步下山，省力且视角完整。",
+      "subcategory": "park",
+      "hours_zh": "约08:00-17:30（淡旺季微调，以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 65,
+        "closed_weekdays": [],
+        "booking_channel_zh": "“智游呼伦贝尔”官方渠道、主流旅游平台或景区窗口购票（旺季门票参考约65元、淡季约20元，电瓶车另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "中国保存最完好、面积最大的原生态河谷湿地之一",
+      "intro_short_en": "One of China's largest and best-preserved river-valley wetlands.",
+      "intro_long_zh": "额尔古纳湿地位于大兴安岭西北麓与呼伦贝尔草原过渡带，由根河及其支流冲积而成，涵盖森林、灌丛、沼泽与草甸生态，是候鸟迁徙与摄影爱好者的天堂。夏季碧绿如毯，9月中下旬金黄层林尽染，景色极具层次感。",
+      "intro_long_en": "Spanning the transition zone between the Greater Khingan forests and Hulunbuir grasslands, Ergun Wetland protects braided river valleys, shrub islands, and migratory bird habitats. Elevated timber boardwalks lead to sweeping panoramic decks.",
+      "visit_minutes": 120,
+      "best_time_zh": "7-8月看葱郁绿毯，9月中旬赏金秋白桦与红柳湿地色彩最惊艳。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hlb_history_museum",
+      "city": "hulunbuir",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "呼伦贝尔历史博物馆",
+      "name_en": "Hulunbuir History Museum",
+      "aliases_zh": [
+        "呼伦贝尔博物院历史博物馆",
+        "呼伦贝尔民族博物馆新馆"
+      ],
+      "aliases_en": [
+        "Hulunbuir Museum",
+        "Hulunbuir National Museum"
+      ],
+      "address_zh": "内蒙古自治区呼伦贝尔市海拉尔区满都拉街11号",
+      "address_en": "11 Mandula St, Hailar District, Hulunbuir, Inner Mongolia",
+      "address_source": "official",
+      "district_zh": "海拉尔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://hlbelsbwg.hlbebwy.com/introduction"
+        ]
+      },
+      "official_url": "https://hlbelsbwg.hlbebwy.com/introduction",
+      "sources": [
+        "https://hlbelsbwg.hlbebwy.com/introduction",
+        "https://hlbelsbwg.hlbebwy.com/visitService"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距海拉尔火车站约15分钟车程、海拉尔机场约20分钟车程；市区公交4路、104路“学府路中学站”步行可达。",
+      "subcategory": "museum",
+      "hours_zh": "以呼伦贝尔历史博物馆官方参观服务页实时公示为准（通常周一闭馆，法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "呼伦贝尔历史博物馆官方参观服务渠道实名预约免费参观",
+        "booking_url": "https://hlbelsbwg.hlbebwy.com/visitService"
+      },
+      "intro_short_zh": "国家一级博物馆，融合嘎仙洞与蒙古包造型的现代展馆",
+      "intro_short_en": "A National First-Grade Museum in Hailar showcasing northern steppe archaeology and.",
+      "intro_long_zh": "呼伦贝尔历史博物馆于2022年正式对外开放，建筑外观灵感源自拓跋鲜卑祖庭嘎仙洞与传统蒙古包。常设展览系统展现呼伦贝尔自史前时期至近现代的文明演进，深入介绍鲜卑、契丹、蒙古以及鄂温克、鄂伦春、达斡尔等北方多民族交融史。",
+      "intro_long_en": "Opened in 2022, this National First-Grade Museum draws architectural inspiration from Gaxian Cave and traditional yurts. Its galleries trace millennia of human history across the steppe and Greater Khingan forests—from Xianbei and Khitan relics to Mongol, Evenki, Oroqen, and Daur traditions.",
+      "visit_minutes": 120,
+      "best_time_zh": "建议作为抵达海拉尔后的第一站，先了解呼伦贝尔多民族文化背景再深入草原与林区。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hlb_manzhouli_guomen",
+      "city": "hulunbuir",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "满洲里国门景区（中俄陆路口岸）",
+      "name_en": "Manzhouli China–Russia Border Gate Scenic Area",
+      "aliases_zh": [
+        "满洲里国门",
+        "中俄边境旅游区国门景区"
+      ],
+      "aliases_en": [
+        "Manzhouli Guomen",
+        "China-Russia National Gate"
+      ],
+      "address_zh": "内蒙古自治区呼伦贝尔市满洲里市市区西部约9公里中俄边境",
+      "address_en": "China–Russia border, ~9 km west of downtown Manzhouli, Hulunbuir, Inner Mongolia",
+      "address_source": null,
+      "district_zh": "满洲里市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://english.news.cn/20251225/fe1fa15da7f149fa817d9e76ace3b16d/c.html"
+        ]
+      },
+      "official_url": "https://english.news.cn/20251225/fe1fa15da7f149fa817d9e76ace3b16d/c.html",
+      "sources": [
+        "https://english.news.cn/20251225/fe1fa15da7f149fa817d9e76ace3b16d/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "仅参观国门景区不需要俄罗斯签证，但须携带有效护照原件核验入园，严禁越界或违规使用无人机航拍。",
+      "subcategory": "landmark",
+      "hours_zh": "09:00-17:30（通常16:00停止售票，17:00停止入场，以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官方微信公众号“满洲里国门景区”实名预约或现场核验护照购票（成人参考票价约70-80元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "中俄最大陆路口岸的标志性第五代国门，可观中欧班列跨境穿行并远眺俄罗斯后贝加尔斯克",
+      "intro_short_en": "Monumental fifth-generation border gate at China's busiest rail port with Russia.",
+      "intro_long_zh": "满洲里国门景区矗立于中俄边境线旁，汇集第五代国门、41号界碑、历史列车陈列及中俄跨境铁路观景走廊。站在国门观光厅可近距离俯瞰国际铁路轨道与中欧班列通行，并隔界远眺俄罗斯后贝加尔斯克小镇风光。",
+      "intro_long_en": "Overlooking the strategic rail corridor between China and Russia, Manzhouli's 5A-rated Border Gate Scenic Area showcases the towering fifth-generation National Gate, Boundary Marker No. 41, historic railway exhibits, and distant views of Zabaykalsk across the frontier.",
+      "visit_minutes": 90,
+      "best_time_zh": "上午至午后光线通透，适合观景并留意国际货运列车通过国门下方的经典画面。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hlb_manzhouli_shangrila",
+      "city": "hulunbuir",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "满洲里香格里拉大酒店",
+      "name_en": "Shangri-La Manzhouli",
+      "aliases_zh": [
+        "满洲里香格里拉"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Manzhouli"
+      ],
+      "address_zh": "内蒙古自治区呼伦贝尔市满洲里市六道街99号",
+      "address_en": "99 Liudao Street, Manzhouli, Hulunbuir, Inner Mongolia",
+      "address_source": "official",
+      "district_zh": "满洲里市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/cn/manzhouli/shangrila/",
+          "https://www.shangri-la.com/cn/manzhouli/shangrila/about/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/cn/manzhouli/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/cn/manzhouli/shangrila/",
+        "https://www.shangri-la.com/cn/manzhouli/shangrila/about/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方总机 +86 470 396 8888；若需在草原深处安排接送机或包车，亦可向礼宾部咨询当地正规车队。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "满洲里市中心标杆国际五星级酒店，毗邻满洲里站与中苏步行街，外宾接待标准成熟可靠。",
+      "intro_short_en": "Manzhouli's flagship international 5-star hotel on Liudao Street.",
+      "intro_long_zh": "满洲里香格里拉大酒店坐落于满洲里市六道街99号，靠近市区商业中心、中苏步行街与满洲里火车站，距离满洲里西郊机场约20分钟车程。作为呼伦贝尔屈指可数的国际奢华连锁酒店，对习惯国际标准服务的外籍与家庭旅客尤为友好。",
+      "intro_long_en": "Located at 99 Liudao Street close to central shopping avenues and Manzhouli Railway Station, Shangri-La Manzhouli delivers international five-star comfort, reliable multilingual service, and convenient access to the Border Gate and Matryoshka Square.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hlb_morigele_river",
+      "city": "hulunbuir",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "呼伦贝尔大草原·莫尔格勒河景区",
+      "name_en": "Hulunbuir Grassland – Morigele River Scenic Area",
+      "aliases_zh": [
+        "莫日格勒河",
+        "天下第一曲水",
+        "呼伦贝尔大草原核心区"
+      ],
+      "aliases_en": [
+        "Morigele River",
+        "First Winding River Under Heaven",
+        "Hulunbuir Steppe"
+      ],
+      "address_zh": "内蒙古自治区呼伦贝尔市陈巴尔虎旗（距海拉尔市区西北约40-60分钟车程）",
+      "address_en": "Old Barag Banner (Chen Barag Qi), ~40–60 min drive northwest of Hailar, Hulunbuir, Inner Mongolia",
+      "address_source": null,
+      "district_zh": "陈巴尔虎旗",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.meglh.com/"
+        ]
+      },
+      "official_url": "https://www.meglh.com/",
+      "sources": [
+        "https://www.meglh.com/",
+        "https://subsites.chinadaily.com.cn/innermongolia/2026-04/24/c_1178548.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "呼伦贝尔幅员辽阔且草原景点间公共交通极少，绝大多数游客在海拉尔包车带本地司机或参加正规小团游览；夏季注意防蚊虫与强日照。",
+      "subcategory": "park",
+      "hours_zh": "日间观光为主（常规约08:00-18:00，季节调整以景区官方公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "莫尔格勒河景区官方平台/“智游呼伦贝尔”小程序或现场游客中心（基础自然风光及景区区间车/牧民体验套票政策随季节调整）",
+        "booking_url": "https://www.meglh.com/"
+      },
+      "intro_short_zh": "被老舍誉为“天下第一曲水”的呼伦贝尔草原腹地",
+      "intro_short_en": "Heart of the Hulunbuir Steppe, famed for the endlessly meandering Morigele River winding.",
+      "intro_long_zh": "莫尔格勒河发源于大兴安岭西麓，在平坦辽阔的陈巴尔虎草原上形成极其密集的自然河曲，是呼伦贝尔大草原最具代表性的观景核心。登高俯瞰九曲回肠与散落其间的蒙古包与牛羊群，夏季满目苍翠，冬季则化作苍茫林海雪原。",
+      "intro_long_en": "Originating on the western slopes of the Greater Khingan Range, the Morigele River loops dramatically across the flat Hulunbuir prairie. High hill viewpoints overlook sweeping bends, traditional yurts, and nomadic herds; summer brings lush grass while winter hosts snow festivals.",
+      "visit_minutes": 180,
+      "best_time_zh": "6月下旬至8月中旬草色最绿、野花盛开；9月秋意渐浓；建议从海拉尔包车或自驾顺环线游览。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

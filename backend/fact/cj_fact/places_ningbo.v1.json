@@ -1,0 +1,1004 @@
+{
+  "version": "g2c-places.1",
+  "city": "ningbo",
+  "places": [
+    {
+      "id": "pl_nb_ashoka_temple",
+      "city": "ningbo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "阿育王寺",
+      "name_en": "King Ashoka Temple (Ayuwang Temple)",
+      "aliases_zh": [
+        "宁波阿育王寺",
+        "育王寺"
+      ],
+      "aliases_en": [
+        "Ayuwang Temple",
+        "Ashoka Temple Ningbo"
+      ],
+      "address_zh": "浙江省宁波市鄞州区五乡镇太白山麓宝幢（阿育王寺）",
+      "address_en": "Baozhuang at the foot of Taibai Mountain, Wuxiang Town, Yinzhou District, Ningbo",
+      "address_source": null,
+      "district_zh": "鄞州区",
+      "nearest_metro": {
+        "station_zh": "宝幢站",
+        "station_en": "Baozhuang Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.mct.gov.cn/whzx/ggtz/200606/t20060609_694678.htm",
+      "sources": [
+        "https://www.mct.gov.cn/whzx/ggtz/200606/t20060609_694678.htm",
+        "https://news.cnnb.com.cn/system/2008/06/17/005633526.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "在世佛教修行寺院，入殿请衣着端庄、保持肃静且勿拍摄佛像与舍利；若计划联游天童禅寺（同样免费开放），可于地铁1号线宝幢站转公交162路/微55路或打车前往。",
+      "subcategory": "history",
+      "hours_zh": "常规约06:00-16:30/17:00（具体入寺与舍利瞻礼时段以寺院当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免费对外开放，无需预约或购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "始建于西晋的“东南佛国”名刹，中国唯一以阿育王命名的舍利古寺。",
+      "intro_short_en": "Free 3rd-century monastery famed for its Shakyamuni relic stupa, right by Metro Line 1.",
+      "intro_long_zh": "始建于西晋太康三年（公元282年）的阿育王寺是全国重点文物保护单位，也是中国现存唯一以印度阿育王命名的千年古刹，因珍藏释迦牟尼真身舍利及舍利宝塔而闻名中外，在东亚佛教与海上丝绸之路交流史上地位显赫。寺院免费开放、古木参天清幽庄严，乘地铁1号线至宝幢站即可便捷探访，并可换乘公交或打车联游附近的禅宗祖庭天童禅寺。",
+      "intro_long_en": "Founded in 282 CE during the Western Jin dynasty and listed as a National Key Cultural Heritage site, Ayuwang Temple is China's only monastery named after Indian Emperor Ashoka, renowned for enshrining a sacred Shakyamuni Buddha relic stupa. Admission is free and easily reached via Metro Line 1 (Baozhuang Station), with historic Tiantong Chan Temple a short bus or taxi ride further into the hills.",
+      "visit_minutes": 90,
+      "best_time_zh": "上午08:30-11:30清幽参访，顺路于宝幢站转公交或打车联游天童禅寺",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nb_baoguo_temple",
+      "city": "ningbo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "保国寺古建筑博物馆",
+      "name_en": "Baoguo Temple Ancient Architecture Museum",
+      "aliases_zh": [
+        "宁波保国寺",
+        "保国寺"
+      ],
+      "aliases_en": [
+        "Baoguo Temple",
+        "Baoguosi Museum"
+      ],
+      "address_zh": "浙江省宁波市江北区洪塘街道鞍山村灵山南麓",
+      "address_en": "Southern slope of Lingshan, Anshan Village, Hongtang, Jiangbei District, Ningbo",
+      "address_source": null,
+      "district_zh": "江北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/zj/202212/t20221225_938248.html",
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/zj/202212/t20221225_938248.html",
+        "https://zjcs.zwb.ningbo.gov.cn/gDetails?id=d199cdc9-2638-41cd-ad1d-7d44b09af80c"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守 ADR-0018 标记 partner_links: false, official_only: true；因保国寺大殿偶有研究性保养维护工程且周一可能闭馆，行前务必确认当日开放；市区打车约30-40分钟，或乘地铁2号线至倪家堰站转公交332路。",
+      "subcategory": "museum",
+      "hours_zh": "参考约08:00/08:30-16:30/17:00（分淡旺季，周一上午或全天可能闭馆维护，出行前请核对天一阁博物院官方公告）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 20,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "景区窗口或天一阁博物院/保国寺官方渠道购票（常规成人票参考20元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "建于1013年的北宋木构大殿国宝，江南现存最古老完整木建筑。",
+      "intro_short_en": "1013 CE Northern Song wooden hall—oldest intact timber masterpiece south of the Yangtze.",
+      "intro_long_zh": "隐匿于宁波北郊灵山山岙的保国寺古建筑博物馆并非以香火著称，而是建筑史上的超级国宝：其大雄宝殿重建于北宋大中祥符六年（1013年），比《营造法式》还早近百年，是长江以南现存最古老、保存最完整的木结构殿宇，以精巧拼合瓜棱柱、斗拱承托与镂空藻井闻名，对东亚古代木构建筑影响深远。",
+      "intro_long_en": "Tucked into forested Lingshan north of downtown, Baoguo Temple is a pilgrimage site for architecture lovers rather than an active monastery. Its Main Hall—rebuilt in 1013 CE during the Northern Song dynasty, nearly a century before the famed Yingzao Fashi building manual—is the oldest intact wooden structure south of the Yangtze, showcasing ingenious interlocking brackets, segmented melon-ribbed pillars, and three carved caisson ceilings.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周日上午09:00-11:30前往，光线通透便于细看宋代斗拱与藻井细节",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nb_dongqian_lake",
+      "city": "ningbo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "东钱湖旅游度假区与韩岭老街",
+      "name_en": "Dongqian Lake National Resort & Hanling Old Street",
+      "aliases_zh": [
+        "东钱湖",
+        "韩岭老街",
+        "韩岭古村"
+      ],
+      "aliases_en": [
+        "Dongqian Lake",
+        "Hanling Ancient Village"
+      ],
+      "address_zh": "浙江省宁波市鄞州区东钱湖镇（环湖绿道及韩岭老街片区）",
+      "address_en": "Dongqian Lake Town & Hanling Old Street, Yinzhou District, Ningbo, Zhejiang",
+      "address_source": null,
+      "district_zh": "鄞州区",
+      "nearest_metro": {
+        "station_zh": "东钱湖站",
+        "station_en": "Dongqian Lake Station",
+        "line": "4号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://sjfw.mct.gov.cn/site/dataservice/rural?type=54",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/rural?type=54",
+        "https://www.hyatt.com/park-hyatt/en-US/ninph-park-hyatt-ningbo-resort-and-spa",
+        "http://www.dqlaketour.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "dqlaketour.com HTTPS 存在证书主机名不匹配故 official_url 引用文旅部国家级旅游度假区官方数据页并将 http://www.dqlaketour.com/ 保留于 sources；地铁4号线东钱湖站距韩岭老街仍有车程，出站建议打车或乘环湖公交。",
+      "subcategory": "park",
+      "hours_zh": "环湖区域与韩岭老街全天免费开放；沿湖收费景点与韩岭美术馆等场馆一般日间08:30-17:00开放（以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "环湖与韩岭老街免费；小普陀、南宋石刻公园及游船另行购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "浙江最大天然淡水湖度假区，环湖骑行联动千年水乡韩岭老街。",
+      "intro_short_en": "Zhejiang's largest natural lake for cycling, scenic trails & artistic Hanling Old Street.",
+      "intro_long_zh": "被誉为“西子风韵、太湖气魄”的国家级旅游度假区，水域面积约为杭州西湖的三至四倍，适合租单车环湖吹风或下榻湖畔宁波柏悦酒店度假。南岸千年古村“韩岭老街”免门票开放，修旧如旧的水街青砖民居间藏有建筑大师隈研吾设计的韩岭美术馆（另行预约），与湖光山色、湖鲜农家菜相得益彰。",
+      "intro_long_en": "A National Tourist Resort spanning roughly three to four times the size of Hangzhou's West Lake, Dongqian Lake is Ningbo's scenic lakeside escape—reachable directly by Metro Line 4. Cycle the free waterfront greenway and stroll Hanling Old Street, a revitalized thousand-year-old canalside village paired with Kengo Kuma's contemporary Hanling Art Museum, plus paid sub-sites like Southern Song Stone Carvings Park.",
+      "visit_minutes": 240,
+      "best_time_zh": "春秋晴日10:00-17:30环湖骑行+漫步韩岭老街，赏东钱湖日落",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nb_marriott",
+      "city": "ningbo",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "宁波万豪酒店",
+      "name_en": "Ningbo Marriott Hotel",
+      "aliases_zh": [
+        "宁波和义大道万豪酒店"
+      ],
+      "aliases_en": [
+        "Marriott Ningbo",
+        "Ningbo Marriott"
+      ],
+      "address_zh": "浙江省宁波市海曙区和义路188号",
+      "address_en": "No. 188 He Yi Road, Haishu District, Ningbo, Zhejiang",
+      "address_source": "official",
+      "district_zh": "海曙区",
+      "nearest_metro": {
+        "station_zh": "鼓楼站 / 东门口（天一广场）站",
+        "station_en": "Gulou / Dongmenkou (Tianyi Square) Station",
+        "line": "1号线 / 2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ngbmc-ningbo-marriott-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/ngbmc-ningbo-marriott-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/ngbmc-ningbo-marriott-hotel/overview/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采用第三方实时房价，price_band 留 null；同属万豪系且紧邻天一广场的宁波威斯汀酒店（海曙区日新街75号，物业码 ngbwi）亦可作同片区备选。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "姚江畔和义大道万豪五星酒店，步行串游老外滩、鼓楼与天一广场。",
+      "intro_short_en": "Yao Riverfront Marriott on Heyi Avenue, walkable to Old Bund, Drum Tower & Tianyi Square.",
+      "intro_long_zh": "坐落于海曙区和义路188号姚江江畔，紧邻高端滨江商圈和义大道与中山公园，步行过桥即抵宁波老外滩，散步亦可达天一广场、鼓楼步行街与月湖片区。隶属万豪旅享家体系，配备江景客房、室内恒温泳池与多间餐饮，支持全英文官网直订、外宾护照快速入住与国际信用卡支付。",
+      "intro_long_en": "Set along the Yao River at 188 He Yi Road right on Ningbo's upscale Heyi Avenue promenade, Ningbo Marriott Hotel puts the Old Bund just across the river and Tianyi Square, Drum Tower, and Moon Lake within easy walking distance. Offers river-view rooms, heated indoor pool, four dining venues, and full Marriott Bonvoy English service and foreign-card support.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "万豪国际核心五星商旅与观光接待标准，地段居中且英语前台响应迅速",
+        "international_brand": "Marriott Bonvoy (Marriott Hotels)",
+        "evidence_zh": "Marriott全球英文官网直订页（物业码 ngbmc）确认海曙区和义路188号地址与外宾接待",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ngbmc-ningbo-marriott-hotel/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nb_moon_lake_drum_tower",
+      "city": "ningbo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "月湖景区与鼓楼步行街",
+      "name_en": "Moon Lake Scenic Area & Ningbo Drum Tower",
+      "aliases_zh": [
+        "宁波月湖",
+        "宁波鼓楼",
+        "鼓楼沿历史文化街区",
+        "海曙楼"
+      ],
+      "aliases_en": [
+        "Moon Lake Ningbo",
+        "Ningbo Gulou",
+        "Haishu Tower"
+      ],
+      "address_zh": "浙江省宁波市海曙区月湖公园及府桥街鼓楼片区",
+      "address_en": "Moon Lake Park & Drum Tower Quarter, Haishu District, Ningbo, Zhejiang",
+      "address_source": null,
+      "district_zh": "海曙区",
+      "nearest_metro": {
+        "station_zh": "鼓楼站 / 西门口站",
+        "station_en": "Gulou / Ximenkou Station",
+        "line": "1号线 / 2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34894&curId=10",
+      "sources": [
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34894&curId=10",
+        "https://news.cnnb.com.cn/system/2024/05/17/030586953.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "文旅部5A数据页核实天一阁·月湖景区于2018年评定为国家5A，中国宁波网“明州十景”专文核实鼓楼始建821年与1585年重建史实。",
+      "subcategory": "park",
+      "hours_zh": "月湖公园与鼓楼街区全天免费开放；鼓楼城楼及沿街文博小馆一般日间08:30-17:00开放",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "月湖公园与鼓楼片区免费开放，无需购票或预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "5A天一阁畔千年浙东文脉月湖园林，联动唐代肇建的宁波唯一古城楼鼓楼。",
+      "intro_short_en": "Free 5A lakeside scholarly gardens paired with Ningbo's Tang-era Drum Tower.",
+      "intro_long_zh": "紧邻天一阁的月湖自古为浙东学术中心，湖畔亭桥柳岸间散布贺秘监祠、居士林与老宅院，与天一阁共同获评国家5A级景区且全程免费开放。向东步行数分钟即达始建于唐长庆元年（821年）、明万历重建称“海曙楼”的宁波现存唯一古城楼——鼓楼，门楼融合中式飞檐与民国钟楼，穿门而入便是烟火气十足的鼓楼沿传统街巷与小吃铺。",
+      "intro_long_en": "Bordering Tianyi Pavilion as part of Ningbo's 5A scenic area, Moon Lake is a serene, free urban park dotted with historic scholar halls, stone bridges, and shaded lakeside paths. Minutes east stands the Drum Tower (Haishu Tower), originally built in 821 CE as the south gate of Tang-era Mingzhou and topped with a Republican-era clock turret—opening directly onto lively pedestrian lanes packed with local snacks and crafts.",
+      "visit_minutes": 120,
+      "best_time_zh": "参观完天一阁后顺步绕行月湖至鼓楼沿用午餐与下午茶，全程零交通折腾",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nb_nantang_old_street",
+      "city": "ningbo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南塘老街",
+      "name_en": "Nantang Old Street",
+      "aliases_zh": [
+        "宁波南塘老街",
+        "南门三市"
+      ],
+      "aliases_en": [
+        "Nantang Historic Street"
+      ],
+      "address_zh": "浙江省宁波市海曙区南郊路南塘河畔（近宁波火车站）",
+      "address_en": "Nanjiao Road along the Nantang Canal (near Ningbo Railway Station), Haishu District, Ningbo",
+      "address_source": null,
+      "district_zh": "海曙区",
+      "nearest_metro": {
+        "station_zh": "宁波火车站",
+        "station_en": "Ningbo Railway Station",
+        "line": "2号线 / 4号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://news.cnnb.com.cn/system/2024/05/17/030586953.shtml",
+      "sources": [
+        "https://news.cnnb.com.cn/system/2024/05/17/030586953.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "中国宁波网官媒（2024-05-17）“明州十景·南塘旧影”专文核实历史文脉与地理区位；周末客流较密，工作日傍晚体验更佳。",
+      "subcategory": "street",
+      "hours_zh": "街区全天免费开放；沿街老字号与小吃商铺常规约09:30-21:00/22:00营业",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式街区免费游览，无需购票或预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "紧邻宁波站的江南枕河老街，汇集青砖马头墙与地道甬城小吃。",
+      "intro_short_en": "Free canalside heritage street near Ningbo Station lined with classic local eateries.",
+      "intro_long_zh": "沿古代引它山堰清泉入城的南塘河展开，历史上曾是繁华的“南门三市”。街区保留青砖黛瓦、石板路、古石桥与袁牧之故居等老建筑，汇聚缸鸭狗汤圆、南塘油赞子及众多宁波非遗茶食，距宁波火车站步行仅约10-15分钟，傍晚灯笼倒映南塘河极具江南水乡情调。",
+      "intro_long_en": "Stretching along the historic Nantang Canal just a 10–15 minute walk from Ningbo Railway Station, this free pedestrian quarter evokes old Jiangnan market life with black-tile rooftops, stone bridges, and courtyard storefronts. Packed with Ningbo snacks (Gangyagou tangyuan, crispy seaweed youzanzi, steamed rice cakes), it is an effortless first or final stop in town—especially atmospheric under evening lanterns.",
+      "visit_minutes": 90,
+      "best_time_zh": "傍晚17:00-20:30灯笼亮起时漫步南塘河畔并品尝小吃，或衔接高铁出发前顺游",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nb_ngb",
+      "city": "ningbo",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "宁波栎社国际机场",
+      "name_en": "Ningbo Lishe International Airport",
+      "aliases_zh": [
+        "栎社机场",
+        "宁波机场",
+        "宁波栎社机场"
+      ],
+      "aliases_en": [
+        "Lishe Airport",
+        "Ningbo Airport",
+        "NGB Airport"
+      ],
+      "address_zh": "浙江省宁波市海曙区石碶街道宁波栎社国际机场",
+      "address_en": "Shiqi Subdistrict, Haishu District, Ningbo, Zhejiang",
+      "address_source": null,
+      "district_zh": "海曙区",
+      "nearest_metro": {
+        "station_zh": "栎社国际机场站",
+        "station_en": "Lishe International Airport Station",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.nbairport.com/",
+          "https://en.nia.gov.cn/n147418/n147463/c183412/content.html"
+        ]
+      },
+      "official_url": "https://www.nbairport.com/",
+      "sources": [
+        "https://www.nbairport.com/",
+        "https://zjnews.zjol.com.cn/zjnews/zjxw/201912/t20191229_11522809.shtml",
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+        "https://en.nia.gov.cn/n147418/n147463/c183412/content.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "浙江在线官方报道核实T2全面启用及T1停用，宁波机场官网与NIA 2026-08-20公告核实口岸与240小时政策。",
+      "hub_type": "airport",
+      "code": "NGB",
+      "terminals": [
+        {
+          "name": "T2航站楼",
+          "note_zh": "现役唯一客运航站楼，办理全部国内、国际及港澳台航班与240小时过境免签边检，地下直连地铁2号线栎社国际机场站（原T1已停用）",
+          "note_en": "Sole active passenger terminal handling all domestic and international/regional flights plus 240h transit immigration, directly connected underground to Metro Line 2 (old T1 is closed)."
+        }
+      ],
+      "to_city_zh": [
+        "从T2航站楼地下交通中心无缝乘地铁2号线直达宁波火车站、鼓楼、外滩大桥（老外滩），至市中心约25-30分钟（末班车约22:20，以地铁实时公告为准）。",
+        "前往东钱湖：乘地铁2号线至宁波火车站站内换乘地铁4号线直达东钱湖站。",
+        "打车/网约车至天一广场或老外滩约20-30分钟，晚班机抵港衔接极快捷。"
+      ],
+      "to_city_en": [
+        "Walk straight underground from T2 to Metro Line 2 for Ningbo Railway Station, Gulou, and Waitan Bridge/Old Bund (~25–30 min; last train around 22:20).",
+        "To reach Dongqian Lake, ride Metro Line 2 to Ningbo Railway Station and transfer inside to Metro Line 4.",
+        "Taxis and DiDi take ~20–30 minutes to central Tianyi Square or the Old Bund."
+      ],
+      "foreigner_tips_zh": [
+        "切勿轻信旧攻略去T1或寻找航站楼摆渡车——全部航班已在T2运营且地铁2号线直通T2地下，步行即可进站。",
+        "符合57国条件的过境旅客持240小时内联程客票可在NGB口岸办理240小时免签入境，并可跨省游览长三角（浙沪苏皖等规定区域）。"
+      ],
+      "foreigner_tips_en": [
+        "Ignore outdated guides mentioning a shuttle from T1: all flights operate at T2 with direct indoor access to Metro Line 2.",
+        "Eligible travelers from 57 countries with confirmed onward tickets within 240 hours can enter visa-free at NGB and travel across permitted Yangtze Delta regions."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nb_ningbo_museum",
+      "city": "ningbo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "宁波博物院（宁波博物馆）",
+      "name_en": "Ningbo Museum (Ningbo History Museum)",
+      "aliases_zh": [
+        "宁波博物馆",
+        "宁波博物院",
+        "王澍宁波博物馆"
+      ],
+      "aliases_en": [
+        "Ningbo Historic Museum",
+        "Wang Shu Ningbo Museum"
+      ],
+      "address_zh": "浙江省宁波市鄞州区首南中路1000号",
+      "address_en": "No. 1000 Shounan Middle Road, Yinzhou District, Ningbo, Zhejiang",
+      "address_source": "official",
+      "district_zh": "鄞州区",
+      "nearest_metro": {
+        "station_zh": "鄞州区政府站",
+        "station_en": "Yinzhou District Government Station",
+        "line": "3号线 / 5号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.nbmuseum.cn/",
+      "sources": [
+        "https://www.nbmuseum.cn/",
+        "https://www.nbmuseum.cn/art/2010/3/22/art_20526_947.html",
+        "https://www.nbmuseum.cn/col/col20527/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守 ADR-0018 官方独家场馆规范（partner_links: false, official_only: true）；出发前请查看官网 nbmuseum.cn 确认无临时施工闭馆通知（咨询电话0574-82815588）；宁波博物院下辖宁波博物馆（鄞州）与宁波帮博物馆（镇海）两馆区，莫跑错馆区。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周五09:00-17:00（16:00停入）；周末、法定节假日及暑假（暑期周一/周五除外）延长至09:00-21:00（20:00停入）；周一闭馆（法定节假日除外）",
+      "hours_source": "https://www.nbmuseum.cn/art/2010/3/22/art_20526_947.html",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "宁波博物院官网或官方微信公众号免费参观/预约（市场化特展另购票）",
+        "booking_url": "https://www.nbmuseum.cn/"
+      },
+      "intro_short_zh": "普利兹克奖得主王澍设计的“瓦爿墙”建筑杰作，免费展陈河姆渡与海丝史。",
+      "intro_short_en": "Pritzker winner Wang Shu's recycled-tile masterpiece; free galleries & weekend nights.",
+      "intro_long_zh": "中国首位普利兹克建筑奖得主王澍的封神之作：整座建筑以宁波旧城改造拆留的百万块明清青砖、旧瓦、陶片手工砌成震撼人心的“瓦爿墙”，宛若山体与舟楫，建筑本身即世界级展品。馆内常设免费展陈系统梳理7000年河姆渡文明、越窑青瓷、海上丝绸之路与老宁波民俗，周末及节假日夜间延时至21:00，建筑光影格外迷人。",
+      "intro_long_en": "Designed by China's first Pritzker Architecture Prize laureate Wang Shu, Ningbo Museum is an architectural pilgrimage in itself—clad in monumental 'Wa Pan' walls hand-built from recycled Ming-Qing bricks and tiles salvaged from demolished local villages. Inside, free permanent halls trace 7,000-year-old Hemudu culture, Yue celadon, and Maritime Silk Road trade (closed Mondays; open until 21:00 on weekends and holidays).",
+      "visit_minutes": 150,
+      "best_time_zh": "晴朗午后14:30入馆先看室内常设展，傍晚17:00后拍“瓦爿墙”斜阳与建筑夜景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nb_ningbo_station",
+      "city": "ningbo",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "宁波站",
+      "name_en": "Ningbo Railway Station",
+      "aliases_zh": [
+        "宁波火车站",
+        "高铁宁波站"
+      ],
+      "aliases_en": [
+        "Ningbo Train Station",
+        "Ningbo HSR Station"
+      ],
+      "address_zh": "浙江省宁波市海曙区南站东路宁波站",
+      "address_en": "Nanzhan East Road, Haishu District, Ningbo, Zhejiang",
+      "address_source": null,
+      "district_zh": "海曙区",
+      "nearest_metro": {
+        "station_zh": "宁波火车站",
+        "station_en": "Ningbo Railway Station",
+        "line": "2号线 / 4号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.12306.cn/en/faq.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.12306.cn/en/faq.html",
+        "https://tidenews.com.cn/tmh_news.html?id=69e964880c4c3c00016eda12"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "12306官网与浙江潮新闻报道核实宁波站高铁枢纽及地铁2/4号线无缝换乘关系。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地下换乘地铁2号线：往北2-4站即达鼓楼（可转1号线去天一阁/天一广场）与外滩大桥（老外滩），往西南约25分钟直达栎社国际机场。",
+        "地下换乘地铁4号线直达东钱湖站，或在儿童公园站转3号线前往宁波博物院（鄞州区政府站）。",
+        "南广场步行约10-15分钟即可抵达南塘老街。"
+      ],
+      "to_city_en": [
+        "Take Metro Line 2 north 2–4 stops to Gulou (transfer to Line 1 for Tianyi Pavilion/Square) and Waitan Bridge (Old Bund), or southwest ~25 min directly to NGB Airport.",
+        "Take Metro Line 4 directly to Dongqian Lake, or connect to Line 3 for Ningbo Museum.",
+        "Walk ~10–15 minutes from South Square straight to Nantang Old Street."
+      ],
+      "foreigner_tips_zh": [
+        "持12306购票护照原件刷证或走人工验证通道进站，春运与节假日建议提前至少40分钟到站安检。",
+        "站点分南北广场，乘地铁或网约车接驳时注意看清标识指向以免绕行。"
+      ],
+      "foreigner_tips_en": [
+        "Present your original booking passport at 12306 gates (use staffed lanes if scanners fail) and arrive 40+ min early during holidays.",
+        "Follow clear signs for North vs. South Square when meeting taxis or DiDi drivers."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nb_old_bund",
+      "city": "ningbo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "宁波老外滩",
+      "name_en": "Ningbo Old Bund (Lao Waitan)",
+      "aliases_zh": [
+        "老外滩",
+        "三江口老外滩"
+      ],
+      "aliases_en": [
+        "Lao Waitan",
+        "Old Bund Ningbo"
+      ],
+      "address_zh": "浙江省宁波市江北区外马路及中马路片区（三江口北岸）",
+      "address_en": "Waima Road & Zhongma Road (Sanjiangkou Waterfront), Jiangbei District, Ningbo",
+      "address_source": null,
+      "district_zh": "江北区",
+      "nearest_metro": {
+        "station_zh": "外滩大桥站",
+        "station_en": "Waitan Bridge Station",
+        "line": "2号线",
+        "exit": "A口"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://qf.ningbo.gov.cn/qfpt/fwbk/swfw/kfxw/dwmy/art/2025/art_d2038892a411412aad813a6ef96caa85.html",
+      "sources": [
+        "https://qf.ningbo.gov.cn/qfpt/fwbk/swfw/kfxw/dwmy/art/2025/art_d2038892a411412aad813a6ef96caa85.html",
+        "https://news.cnnb.com.cn/system/2024/05/17/030586953.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "宁波政务公开页（2025年）核实老外滩为全国示范步行街，中国宁波网“明州十景”核实1844年开埠史实；北端紧邻免费开放的宁波美术馆（王澍旧港客运站改造作品）可顺路打卡。",
+      "subcategory": "street",
+      "hours_zh": "街区全天免费开放；沿街西餐厅、精酿餐吧与文创空间多营业至23:00或深夜",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式步行街区免费游览，无需预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "1844年开埠的全国示范步行街，欧陆洋房、三江口夜景与滨江餐吧聚集地。",
+      "intro_short_en": "1844 treaty-port waterfront older than Shanghai's Bund, vibrant for riverside nightlife.",
+      "intro_long_zh": "坐落于甬江、姚江、奉化江交汇的“三江口”，1844年开埠的历史比上海外滩还早二十年。街区完好保留近代领事馆、洋行仓库、哥特式天主教堂与宁波商帮旧居，如今转型为全国示范步行街与宁波最具国际化气息的滨江餐饮夜生活地标。傍晚在此吹江风赏三江口摩天灯光秀，还可就近于老外滩码头登船体验三江夜游。",
+      "intro_long_en": "Opened as a treaty port in 1844—twenty years before Shanghai's Bund—Ningbo's Old Bund anchors the Sanjiangkou river confluence with restored 19th-century European warehouses, consulate facades, and the Gothic Jiangbei Catholic Church. Free to roam 24/7 right off Metro Line 2's Waitan Bridge Station, it comes alive after dusk with waterfront bistros, craft-beer patios, and easy access to Sanjiangkou Night Cruise piers.",
+      "visit_minutes": 120,
+      "best_time_zh": "傍晚17:30-22:00赏江畔蓝调时刻、用晚餐并无缝衔接三江夜游游船",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nb_park_hyatt_dongqian",
+      "city": "ningbo",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "宁波柏悦酒店",
+      "name_en": "Park Hyatt Ningbo Resort and Spa",
+      "aliases_zh": [
+        "东钱湖柏悦酒店"
+      ],
+      "aliases_en": [
+        "Park Hyatt Ningbo",
+        "Park Hyatt Dongqian Lake"
+      ],
+      "address_zh": "浙江省宁波市鄞州区东钱湖大堰路188号",
+      "address_en": "No. 188 Dayan Road, Dong Qian Lake, Yinzhou District, Ningbo, Zhejiang",
+      "address_source": "official",
+      "district_zh": "鄞州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/park-hyatt/en-US/ninph-park-hyatt-ningbo-resort-and-spa"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/park-hyatt/en-US/ninph-park-hyatt-ningbo-resort-and-spa",
+      "sources": [
+        "https://www.hyatt.com/park-hyatt/en-US/ninph-park-hyatt-ningbo-resort-and-spa"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范不采用第三方实时房价，price_band 留 null；酒店位于东钱湖度假区，若日程以市中心老外滩/天一阁快节奏打卡为主，建议住万豪或香格里拉，把柏悦留作1-2晚湖畔慢度假。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "东钱湖畔江南水乡古村美学顶奢柏悦度假村，享湖景无边泳池与茶苑。",
+      "intro_short_en": "Iconic lakeside Park Hyatt resort styled after a traditional Jiangnan water village.",
+      "intro_long_zh": "依东钱湖山水走势打造的低密度江南村落式顶奢度假酒店，以粉墙黛瓦、石径水巷、临湖无边际泳池及由古宅改建的茶苑闻名长三角。旗下“钱湖渔港”中餐厅更是品尝高端甬帮海鲜与东钱湖鲜的口碑名店，距韩岭老街仅数分钟车程；支持凯悦英文官网直订、国际信用卡与成熟英语礼宾服务。",
+      "intro_long_en": "Arguably the Yangtze Delta's premier lakeside sanctuary, Park Hyatt Ningbo nestles along a Dongqian Lake peninsula at 188 Dayan Road in low-rise Jiangnan village pavilions with a lakeside infinity pool, serene spa, and historic-courtyard tea house. Renowned for elevated Ningbo seafood at Seafood House and minutes from Hanling Old Street; full World of Hyatt English service and international card support.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "柏悦顶级奢华度假品牌，多语种礼宾、外宾护照接待与国际卡结算极完善",
+        "international_brand": "World of Hyatt (Park Hyatt)",
+        "evidence_zh": "Hyatt全球英文官网直订页（物业码 ninph）确认东钱湖大堰路188号地址与外宾接待",
+        "evidence": [
+          "https://www.hyatt.com/park-hyatt/en-US/ninph-park-hyatt-ningbo-resort-and-spa"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nb_sanjiangkou_night_cruise",
+      "city": "ningbo",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "宁波三江夜游游船体验",
+      "name_en": "Ningbo Sanjiangkou Three-Rivers Night Cruise",
+      "aliases_zh": [
+        "三江夜游",
+        "三江口夜游游船",
+        "老外滩夜游船"
+      ],
+      "aliases_en": [
+        "Three Rivers Night Cruise",
+        "Sanjiang Night Cruise"
+      ],
+      "address_zh": "浙江省宁波市江北区外马路老外滩码头（三江口水域）",
+      "address_en": "Old Bund Pier, Waima Road (Sanjiangkou Waterways), Jiangbei District, Ningbo",
+      "address_source": null,
+      "district_zh": "江北区",
+      "nearest_metro": {
+        "station_zh": "外滩大桥站",
+        "station_en": "Waitan Bridge Station",
+        "line": "2号线",
+        "exit": "A口"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://news.cnnb.com.cn/system/2017/05/17/008636267.shtml",
+      "sources": [
+        "https://news.cnnb.com.cn/system/2017/05/17/008636267.shtml",
+        "https://news.cnnb.com.cn/system/2024/05/16/030586754.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "不同船型、甲板座次与淡旺季票价浮动较大（历史重启价70元至现行不同舱位98-120元不等），未核当前统一官方门市价故 price_cny 留 null；建议提前20分钟携护照到码头核验登船。",
+      "subcategory": "boat_tour",
+      "hours_zh": "晚间固定班次运营（常规约19:00-21:45分班开航，具体航班以当日码头及官方小程序公告为准）",
+      "hours_source": null,
+      "intro_short_zh": "泛舟甬江、姚江与奉化江交汇处，船览老外滩与跨江名桥夜景灯光秀。",
+      "intro_short_en": "Evening river cruise across Sanjiangkou past Old Bund facades and illuminated bridges.",
+      "intro_long_zh": "依托三江口（甬江、姚江、奉化江）黄金水道打造的宁波都市夜景王牌项目。多由老外滩码头登船，全程约60-90分钟依次穿越外滩大桥、江厦桥、灵桥、琴桥与甬江大桥等城市名桥，在露天甲板清风中饱览老外滩欧式老建筑与三江六岸现代摩天楼交相辉映的灯光长卷，视觉观赏性强且几乎无语言门槛。",
+      "intro_long_en": "Ningbo's signature night-sightseeing outing sails across the confluence of the Yong, Yao, and Fenghua rivers (Sanjiangkou). Boarding near the Old Bund pier for a 60–90 minute loop beneath illuminated landmark bridges—Waitan, Jiangxia, Lingqiao, and Qinqiao—passengers enjoy sweeping open-deck skyline views with minimal language barrier. Schedules depend on tides and weather; confirm sailings the same day.",
+      "booking": "recommended",
+      "booking_channel_zh": "老外滩码头现场售票窗口或“三江夜游”官方微信渠道实名购票",
+      "duration_minutes": 75,
+      "language_support": false,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nb_shangri_la",
+      "city": "ningbo",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "宁波香格里拉",
+      "name_en": "Shangri-La Ningbo",
+      "aliases_zh": [
+        "宁波香格里拉大酒店"
+      ],
+      "aliases_en": [
+        "Shangri-La Hotel Ningbo"
+      ],
+      "address_zh": "浙江省宁波市鄞州区豫源街88号",
+      "address_en": "No. 88 Yuyuan Street, Yinzhou District, Ningbo, Zhejiang",
+      "address_source": "official",
+      "district_zh": "鄞州区",
+      "nearest_metro": {
+        "station_zh": "江厦桥东站",
+        "station_en": "Jiangxiaqiao East Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.shangri-la.com/ningbo/shangrila/",
+          "https://www.shangri-la.com/cn/ningbo/shangrila/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/ningbo/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/ningbo/shangrila/",
+        "https://www.shangri-la.com/cn/ningbo/shangrila/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "原属江东区（2016年行政区划调整并入鄞州区），故部分旧地图仍标注江东区，实际位置不变；按规范 price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "直面三江口交汇盛景的香格里拉奢华地标，近地铁1号线江厦桥东站。",
+      "intro_short_en": "Luxury Shangri-La overlooking the Sanjiangkou confluence near Metro Line 1.",
+      "intro_long_zh": "傲立于鄞州区豫源街88号三江口核心岸线，高区客房可将奉化江、姚江、甬江三江交汇与老外滩天际线尽收眼底，步行过桥或乘地铁1号线即可速达天一广场、月湖与天一阁。酒店拥有知名“香宫”中餐厅、完善康体泳池与资深外宾英语礼宾团队，支持香格里拉官网直订与国际信用卡结算。",
+      "intro_long_en": "Commanding prime views over the Sanjiangkou three-river confluence at 88 Yuyuan Street (near Metro Line 1's Jiangxiaqiao East Station), Shangri-La Ningbo is a longtime international luxury mainstay. Walk across Jiangxia Bridge to Tianyi Square or take a quick taxi to Old Bund and Tianyi Pavilion, backed by Shang Palace dining, fluent English concierge, and global card acceptance.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "香格里拉国际旗舰礼宾标准，长期接待跨国商旅与外宾，英语沟通顺畅",
+        "international_brand": "Shangri-La Group",
+        "evidence_zh": "香格里拉全球中英文官网（HTTP 200）核实豫源街88号地址与外宾接待",
+        "evidence": [
+          "https://www.shangri-la.com/ningbo/shangrila/",
+          "https://www.shangri-la.com/cn/ningbo/shangrila/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nb_tianyi_pavilion",
+      "city": "ningbo",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "天一阁博物院",
+      "name_en": "Tianyi Pavilion Museum",
+      "aliases_zh": [
+        "天一阁",
+        "宁波天一阁",
+        "天一阁博物馆"
+      ],
+      "aliases_en": [
+        "Tianyi Pavilion",
+        "Tianyi Ge",
+        "Tianyi Pavilion Library"
+      ],
+      "address_zh": "浙江省宁波市海曙区天一街（月湖西畔天一阁博物院）",
+      "address_en": "Tianyi Street (west bank of Moon Lake), Haishu District, Ningbo, Zhejiang",
+      "address_source": null,
+      "district_zh": "海曙区",
+      "nearest_metro": {
+        "station_zh": "西门口站 / 鼓楼站",
+        "station_en": "Ximenkou / Gulou Station",
+        "line": "1号线 / 2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.tianyige.com.cn/",
+      "sources": [
+        "https://www.tianyige.com.cn/",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34894&curId=10",
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/zj/202310/t20231031_949413.html",
+        "https://news.cnnb.com.cn/system/2024/05/17/030586953.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守 ADR-0018 官方渠道优先（partner_links: false, official_only: true）；天一阁主门通用地址为天一街10号（部分旧文献记为天一街5号），5A景区管委会登记地址为长春路92号；切记周一上午闭馆、下午13:30开园。",
+      "subcategory": "museum",
+      "hours_zh": "5月-10月08:30-17:30（17:00停售）；11月-次年4月08:30-17:00（16:30停售）；每周一上午闭馆，13:30起开放（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 30,
+        "closed_weekdays": [],
+        "booking_channel_zh": "天一阁博物院官网、官方微信公众号或景区游客中心实名购票（30元）",
+        "booking_url": "https://www.tianyige.com.cn/"
+      },
+      "intro_short_zh": "建于1561年的亚洲现存最古老私家藏书楼，5A园林与麻将起源地陈列。",
+      "intro_short_en": "Asia's oldest surviving private library (1561), classical gardens & Mahjong origin hall.",
+      "intro_long_zh": "宁波最具分量的文化名片，始建于明嘉靖四十至四十五年（1561-1566年），原为兵部右侍郎范钦私家藏书楼，取《易经》“天一生水”以水克火之意命名，现藏古籍近30万卷，清代《四库全书》七阁皆仿其形制。园内还涵盖东明草堂、明州碑林、秦氏支祠精美戏台与趣味十足的麻将起源地陈列馆，出园即连免费月湖景区。",
+      "intro_long_en": "Built between 1561 and 1566 by Ming official Fan Qin—named after the I Ching phrase 'Heaven generates water' to guard against fire—Tianyi Pavilion is China and Asia's oldest surviving private library, holding nearly 300,000 ancient volumes and inspiring Qing imperial libraries. Stroll tranquil scholars' gardens, an ornate opera stage, and the Mahjong Origin Hall; note it closes Monday mornings and opens at 13:30.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周五08:30开园首波入园静赏藏书楼与园林，周一请安排13:30之后前往",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nb_tianyi_square",
+      "city": "ningbo",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "天一广场与和义大道商圈",
+      "name_en": "Tianyi Square & Heyi Avenue Shopping District",
+      "aliases_zh": [
+        "天一广场",
+        "和义大道",
+        "东门口商圈"
+      ],
+      "aliases_en": [
+        "Tianyi Square",
+        "Heyi Avenue"
+      ],
+      "address_zh": "浙江省宁波市海曙区中山东路南侧天一广场及姚江畔和义大道",
+      "address_en": "South of Zhongshan East Road (Tianyi Square) & Heyi Avenue, Haishu District, Ningbo",
+      "address_source": null,
+      "district_zh": "海曙区",
+      "nearest_metro": {
+        "station_zh": "东门口（天一广场）站",
+        "station_en": "Dongmenkou (Tianyi Square) Station",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://qf.ningbo.gov.cn/qfpt/zxfw/zc/art/2025/art_595217992.html",
+      "sources": [
+        "https://qf.ningbo.gov.cn/qfpt/zxfw/zc/art/2025/art_595217992.html",
+        "https://news.cnnb.com.cn/system/2024/05/17/030586953.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "宁波政务公开页（2025年）与中国宁波网“明州十景”核实天一广场、和义大道与东门口核心商圈地位；广场南侧紧邻宁波城隍庙步行街可顺路逛食。",
+      "subcategory": "street",
+      "hours_zh": "广场全天免费开放；沿街商场、品牌门店与餐饮通常约10:00-22:00营业",
+      "hours_source": null,
+      "intro_short_zh": "三江口畔宁波核心都市客厅，串联天一广场喷泉商圈与滨江和义大道。",
+      "intro_short_en": "Downtown Ningbo's premier shopping hub linking open-air Tianyi Square & upscale Heyi Ave.",
+      "intro_long_zh": "位于古谚“走遍天下，不如宁波江厦”的东门口核心地段，以开阔露天音乐喷泉广场为核心汇聚大型百货、数码旗舰店、缸鸭狗等本地餐饮名店及国际快时尚；向北跨中山东路即接沿姚江展开的高端奢品滨江长廊“和义大道”，紧邻宁波万豪酒店并隔江遥望老外滩，是购物补给、夜间散步与就餐的最便利据点。",
+      "intro_long_en": "Anchoring central Haishu right at Metro Line 1's Dongmenkou Station, open-air Tianyi Square pairs musical fountains, department stores, and local eateries like Gangyagou with upscale riverside boutiques just north along Heyi Avenue facing the Old Bund. An effortless one-stop hub for shopping, coffee, dining, and evening strolls.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

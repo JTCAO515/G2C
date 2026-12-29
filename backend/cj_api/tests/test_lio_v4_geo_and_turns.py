@@ -94,11 +94,15 @@ class LioV4GeoProjectionTests(unittest.TestCase):
         cls.geo_registry = CanonicalGeoRegistry.load_default()
         cls.official_gate = OfficialExclusiveNeutralityGate.load_default(registry=cls.geo_registry)
 
-    def test_registry_loads_all_25_cities_and_888_curated_places(self) -> None:
-        self.assertEqual(len(self.geo_registry.city_keys), 25)
-        self.assertEqual(self.geo_registry.entity_count, 888)
+    def test_registry_loads_all_100_city_packs_and_1646_curated_places(self) -> None:
+        # 100 city JSON packs map to 98 distinct GB/T 2260 prefecture city_keys
+        # (dujiangyan -> Chengdu CN_510100, yangshuo -> Guilin CN_450300).
+        self.assertEqual(len(self.geo_registry.city_keys), 98)
+        self.assertEqual(self.geo_registry.entity_count, 1646)
         self.assertIsNone(self.geo_registry.get('pl_zjj_furong_town_link'))
         self.assertIsNone(self.geo_registry.get('pl_dl_xizhou_ancient_town'))
+        self.assertIsNone(self.geo_registry.get('pl_bs_cbs_north_slope'))
+        self.assertIsNone(self.geo_registry.get('pl_hk_tim_ho_wan_sham_shui_po'))
         self.assertTrue(self.geo_registry.geo_version.startswith('g2c-places.1+'))
         for city_key in self.geo_registry.city_keys:
             places = self.geo_registry.by_city(city_key)

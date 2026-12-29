@@ -1,0 +1,494 @@
+{
+  "version": "g2c-places.1",
+  "city": "yining",
+  "places": [
+    {
+      "id": "pl_yn_fairfield_yining",
+      "city": "yining",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "伊宁万豪万枫酒店",
+      "name_en": "Fairfield by Marriott Yining",
+      "aliases_zh": [
+        "伊犁伊宁万枫酒店"
+      ],
+      "aliases_en": [
+        "Fairfield Yining"
+      ],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市深圳北路片区",
+      "address_en": "Shenzhen North Road area, Yining, Ili Kazakh Autonomous Prefecture, Xinjiang",
+      "address_source": null,
+      "district_zh": "伊宁市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/yinfi-fairfield-yining/rooms/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/yinfi-fairfield-yining/rooms/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/yinfi-fairfield-yining/rooms/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "6-8月伊犁暑期旺季房源极紧且价格上涨明显，建议提前数周预订；未核固定价档故 price_band 留 null。",
+      "subcategory": "midscale_hotel",
+      "intro_short_zh": "万豪旗下伊宁涉外中高端酒店，客房宽敞现代、往返草原极省心。",
+      "intro_short_en": "Modern Marriott hotel on Shenzhen North Road with seamless foreign guest check-in.",
+      "intro_long_zh": "伊宁万豪万枫酒店坐落于伊宁市深圳北路片区，由万豪国际官方运营，提供现代明亮客房、健身房与标准化西式/中式早餐。对于需以伊宁为基地辐射伊犁河谷草原的外籍自由行旅客，可免去涉外登记沟通顾虑。",
+      "intro_long_en": "Situated along Shenzhen North Road, Fairfield by Marriott Yining delivers crisp international rooms, high-speed Wi-Fi, and dependable passport registration—an effortless staging hotel before heading into the Ili grasslands.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy (Fairfield by Marriott)",
+        "evidence_zh": "万豪英文官方网站单店页 yinfi 正式上线并面向全球宾客开放直订。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/yinfi-fairfield-yining/rooms/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yn_ili_prefecture_museum",
+      "city": "yining",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "伊犁哈萨克自治州博物馆",
+      "name_en": "Ili Kazakh Autonomous Prefecture Museum",
+      "aliases_zh": [
+        "伊犁州博物馆",
+        "伊犁博物馆"
+      ],
+      "aliases_en": [
+        "Ili Prefecture Museum"
+      ],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市飞机场路片区",
+      "address_en": "Feijichang Road area, Yining, Ili Kazakh Autonomous Prefecture, Xinjiang",
+      "address_source": null,
+      "district_zh": "伊宁市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.xjyl.gov.cn/xjylz/c112605/202207/8463627bf30847cdb55b302ad6e390be.shtml"
+        ]
+      },
+      "official_url": "https://www.xjyl.gov.cn/xjylz/c112605/202207/8463627bf30847cdb55b302ad6e390be.shtml",
+      "sources": [
+        "https://www.xjyl.gov.cn/xjylz/c112605/202207/8463627bf30847cdb55b302ad6e390be.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 免费公立博物馆（partner_links: false）；遵循新疆作息上午10:30开馆，请勿按内地09:00习惯过早扑空。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日：夏季约10:30-19:00（18:30停入）；冬季约10:30-18:00（17:30停入）；周一闭馆",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，外籍旅客携护照原件现场登记或按馆方指引预约入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "免费国家二级馆，珍藏昭苏波马古墓镶宝石金面具与草原丝路文物。",
+      "intro_short_en": "Free regional museum featuring the Boma tomb gold mask and Eurasian steppe relics.",
+      "intro_long_zh": "伊犁州博物馆系统展现伊犁河谷从塞人、乌孙、突厥、察合台汗国到清代伊犁将军府与锡伯族西迁的多元历史。镇馆之宝包括波马古墓出土镶嵌红宝石金面具、金杯与草原青铜器，免费参观且距伊宁机场仅数分钟车程。",
+      "intro_long_en": "Tracing Ili's crossroads heritage from Saka and Wusun nomads to the Chagatai Khanate and Qing frontier garrisons, this free museum highlights the jewel-inlaid gold funerary mask from Boma Tomb alongside steppe bronzes. Closed Mondays; convenient near Yining Airport.",
+      "visit_minutes": 90,
+      "best_time_zh": "周二至周日上午抵达伊宁或离境前往机场前顺路免费参观",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yn_intercontinental_yining",
+      "city": "yining",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "伊宁绿发洲际酒店",
+      "name_en": "InterContinental Yining",
+      "aliases_zh": [
+        "伊宁洲际酒店"
+      ],
+      "aliases_en": [
+        "IC Yining"
+      ],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市滨河新区片区",
+      "address_en": "Yining, Ili Kazakh Autonomous Prefecture, Xinjiang",
+      "address_source": null,
+      "district_zh": "伊宁市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/yining/yinng/hoteldetail/dining"
+        ]
+      },
+      "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/yining/yinng/hoteldetail/dining",
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/us/en/yining/yinng/hoteldetail/dining"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "同片区另有IHG旗下伊宁逸衡酒店及希尔顿欢朋可选；夏秋旺季需提前锁定房源，未核固定价档留 null。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "洲际集团伊犁旗舰奢华酒店，融合丝路美学与顶配涉外服务。",
+      "intro_short_en": "Flagship IHG luxury hotel in Yining blending Silk Road aesthetics and global service.",
+      "intro_long_zh": "伊宁绿发洲际酒店是伊犁河谷档次最高的国际奢华酒店之一，建筑与室内设计汲取中亚宫殿与丝路文化灵感，配备高端中西餐厅、健身泳池与国际化礼宾服务，对持护照外籍住客接待成熟，是开启伊犁环线前的理想下榻处。",
+      "intro_long_en": "Representing the pinnacle of international hospitality in the Ili Valley, InterContinental Yining pairs Central Asian–inspired design with polished IHG luxury dining, wellness amenities, and effortless multilingual check-in.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "IHG Hotels & Resorts (InterContinental)",
+        "evidence_zh": "IHG 英文官方网站单店页 yinng 正式上线并面向全球旅客开放直订。",
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/yining/yinng/hoteldetail/dining"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yn_kalajun_grassland",
+      "city": "yining",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "喀拉峻国际生态旅游区",
+      "name_en": "Kalajun Grassland (UNESCO Xinjiang Tianshan)",
+      "aliases_zh": [
+        "喀拉峻草原",
+        "喀拉峻大草原"
+      ],
+      "aliases_en": [
+        "Karajun Grassland"
+      ],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州特克斯县（距伊宁市区约150公里，经特克斯八卦城中转）",
+      "address_en": "Tekes County (~150 km south of Yining), Ili Kazakh Autonomous Prefecture, Xinjiang",
+      "address_source": null,
+      "district_zh": "特克斯县（伊宁联动）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whc.unesco.org/zh/list/1414"
+        ]
+      },
+      "official_url": "https://whc.unesco.org/zh/list/1414",
+      "sources": [
+        "https://whc.unesco.org/zh/list/1414"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 世界自然遗产官方限流景区（partner_links: false）；price_cny 170 为基础门票约80元+区间车约90元参考合计，全域联票（含阔克苏/索道游船）或自驾游票（约200元/人）另计。",
+      "subcategory": "park",
+      "hours_zh": "常规运营季（约4月底-10月底）08:00-22:00（约19:30停止检票，冬季闭园；以「喀拉峻旅游」公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 170,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「喀拉峻旅游」官方微信公众号提前全网实名预约（现场不售票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "世界自然遗产立体高山草原，鲜花台与阔克苏大峡谷风光绝伦。",
+      "intro_short_en": "UNESCO Tianshan alpine meadowland famed for rolling 'Human Body' hills and wildflowers.",
+      "intro_long_zh": "喀拉峻作为世界自然遗产「新疆天山」核心片区，以起伏曼妙的立体草原轮廓、雪山松林、鲜花台五色花海与阔克苏大峡谷「人体草原」光影著称。距伊宁约3小时车程，常宿特克斯八卦城游览，旺季务必提前于官微抢购区间车或自驾名额。",
+      "intro_long_en": "A core component of the UNESCO Xinjiang Tianshan World Natural Heritage site in Tekes County (~3 hr from Yining), Kalajun showcases sculptural rolling ridges, snow-capped peaks, wildflower meadows, and Koksu Grand Canyon. Open late April to late October; online real-name booking is mandatory with no walk-up sales.",
+      "visit_minutes": 420,
+      "best_time_zh": "5月下旬至7月初鲜花台盛放与傍晚斜阳拍立体草原光影最佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yn_kazanqi_folk_village",
+      "city": "yining",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "喀赞其民俗旅游区",
+      "name_en": "Kazanqi Folk Tourism Area",
+      "aliases_zh": [
+        "喀赞其民俗村",
+        "伊犁老城喀赞其"
+      ],
+      "aliases_en": [
+        "Kazanqi Blue Village"
+      ],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市胜利南路以西老城片区",
+      "address_en": "Old Town west of Shengli South Road, Yining, Ili, Xinjiang",
+      "address_source": null,
+      "district_zh": "伊宁市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.yining.gov.cn/yining/tsyn/201603/86a6faddc4554e93a6a14773dc518af8.shtml"
+        ]
+      },
+      "official_url": "https://www.yining.gov.cn/yining/tsyn/201603/86a6faddc4554e93a6a14773dc518af8.shtml",
+      "sources": [
+        "https://www.yining.gov.cn/yining/tsyn/201603/86a6faddc4554e93a6a14773dc518af8.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "请勿未经允许推门闯入非开放居民私宅，拍摄本地人前礼貌示意；与六星街打车仅约10分钟。",
+      "subcategory": "street",
+      "hours_zh": "街区全天免费开放（推荐白天10:00-20:00游览，家访与马车服务以当日营运为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式街区免费漫步，马车与民居家访在游客中心自愿购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "「伊犁蓝」木门花窗交织的维吾尔传统老街区，可乘马车穿巷探访。",
+      "intro_short_en": "Historic Uyghur quarter of vibrant 'Ili Blue' courtyards, carved doors, and horse carts.",
+      "intro_long_zh": "喀赞其意为「铸锅者聚集之地」，保留北疆少见的大片原生态维吾尔族传统庭院街巷。标志性的「伊犁蓝」雕花木门、葡萄拱廊与叮当作响的彩色「哈迪克」马车相映成趣，既可免费穿巷漫拍，也可自愿参加民居家访品果茶与手工冰淇淋。",
+      "intro_long_en": "Historically a cauldron-makers' quarter, Kazanqi preserves Yining's iconic 'Ili Blue' painted wooden doors, vine-shaded alleys, and traditional horse-drawn carriages (hadi). Walking the residential lanes is free; optional carriage rides and courtyard visits are available at the visitor center.",
+      "visit_minutes": 120,
+      "best_time_zh": "上午至午后光线柔和时漫步蓝巷，随后傍晚转战六星街",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yn_nalati_grassland",
+      "city": "yining",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "那拉提旅游风景区",
+      "name_en": "Nalati Grassland Scenic Area",
+      "aliases_zh": [
+        "那拉提草原",
+        "那拉提空中草原"
+      ],
+      "aliases_en": [
+        "Narat Grassland",
+        "Nalati Sky Grassland"
+      ],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州新源县那拉提镇（距伊宁市区约220公里，经伊宁枢纽辐射）",
+      "address_en": "Nalati Town, Xinyuan County (~220 km east of Yining), Ili, Xinjiang",
+      "address_source": null,
+      "district_zh": "新源县（伊宁联动）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.xinyuan.gov.cn/xinyuan/xuny/202207/d8e1dbc4b9a146cbac8eadd26c9d8a96.shtml"
+        ]
+      },
+      "official_url": "https://www.xinyuan.gov.cn/xinyuan/xuny/202207/d8e1dbc4b9a146cbac8eadd26c9d8a96.shtml",
+      "sources": [
+        "https://www.xinyuan.gov.cn/xinyuan/xuny/202207/d8e1dbc4b9a146cbac8eadd26c9d8a96.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方全网预约5A景区（partner_links: false）；自驾进园名额在7-8月极抢手常秒空，若未抢到自驾票可直接购常规区间车票畅游空中草原与河谷线。",
+      "subcategory": "park",
+      "hours_zh": "旺季日常约08:30-21:00（区间车约19:00-20:00停检，随季节调整，以「智游那拉提」公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 95,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「智游那拉提」官方微信小程序实名预约（48小时有效，区间车另购）",
+        "booking_url": null
+      },
+      "intro_short_zh": "世界四大高山河谷草原之一，空中草原、雪岭云杉与毡房成画。",
+      "intro_short_en": "Iconic 5A alpine sky grassland east of Yining; 48-hour ticket via online booking.",
+      "intro_long_zh": "那拉提草原坐落于天山腹地伊犁河谷东端，集「空中草原」「河谷草原」「盘龙古道」三大线路于一体，雪峰、云杉、溪流与哈萨克白色毡房构成经典北疆画卷。旺季大门票约95元且48小时内可多次进出，单条区间车约24-40元另购，紧邻独库公路枢纽。",
+      "intro_long_en": "Set in Xinyuan County ~3.5 hours east of Yining near the Duku Highway junction, 5A-rated Nalati spans Sky Grassland, River Valley, and Panlong trails framed by snow peaks and Kazakh yurts. Peak admission (~CNY 95, valid 48 hours) must be booked online via Zhiyou Nalati; shuttle buses per route are extra.",
+      "visit_minutes": 480,
+      "best_time_zh": "6-9月绿草如茵、山花烂漫且独库公路通车；4-5月可赏顶冰花与野杏花",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yn_yin",
+      "city": "yining",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "伊宁机场",
+      "name_en": "Yining Airport",
+      "aliases_zh": [
+        "伊犁伊宁机场"
+      ],
+      "aliases_en": [
+        "YIN Airport"
+      ],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市飞机场路（距市区仅约5公里）",
+      "address_en": "Feijichang Road (~5 km north of downtown), Yining, Ili, Xinjiang",
+      "address_source": null,
+      "district_zh": "伊宁市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Yining2/1cgg075l2antc.shtml"
+        ]
+      },
+      "official_url": "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Yining2/1cgg075l2antc.shtml",
+      "sources": [
+        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Yining2/1cgg075l2antc.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "无支持HTTPS的独立机场商业门户，航线及国际口岸时刻请以承运航司实时公告为准。",
+      "hub_type": "airport",
+      "code": "YIN",
+      "terminals": null,
+      "to_city_zh": [
+        "打车或网约车前往六星街、喀赞其或市中心酒店仅需约10-15分钟。",
+        "航站楼外可乘公交3路等线路前往市区主要路段。"
+      ],
+      "to_city_en": [
+        "Taxis or ride-hailing take only 10-15 minutes to Liuxing Street, Kazanqi, or downtown hotels.",
+        "City Bus 3 connects the airport road with central Yining."
+      ],
+      "foreigner_tips_zh": [
+        "飞抵伊宁省去乌鲁木齐至伊宁5-6小时车程，是直奔赛里木湖、喀拉峻与那拉提的最省时方案。",
+        "疆内机场安检严格，请务必提前2小时抵达并携护照原件值机。"
+      ],
+      "foreigner_tips_en": [
+        "Flying into YIN saves 5-6 hours overland from Urumqi when prioritizing Ili grasslands.",
+        "Arrive at least 2 hours early for Xinjiang airport security and passport inspection."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yn_yining_station",
+      "city": "yining",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "伊宁站",
+      "name_en": "Yining Railway Station",
+      "aliases_zh": [
+        "伊宁火车站"
+      ],
+      "aliases_en": [
+        "Yining Train Station"
+      ],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市新疆路东北端（城西北片区）",
+      "address_en": "Northwest Yining (Xinjiang Road), Ili Kazakh Autonomous Prefecture, Xinjiang",
+      "address_source": null,
+      "district_zh": "伊宁市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/",
+      "sources": [
+        "https://www.12306.cn/",
+        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Yining2/1cgg075l2antc.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时车次及卧铺发售时刻请以铁路12306官方为准。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "打车或网约车至六星街、喀赞其或市区酒店约15-20分钟。",
+        "站外公交接驳市区，亦可提前预约正规包车/拼车直发赛里木湖、喀拉峻或那拉提。"
+      ],
+      "to_city_en": [
+        "Taxis or ride-hailing reach Liuxing Street, Kazanqi, or central hotels in 15-20 minutes.",
+        "Pre-arranged licensed drivers frequently pick up travelers here for Ili grassland loops."
+      ],
+      "foreigner_tips_zh": [
+        "6-8月乌鲁木齐—伊宁夕发朝至卧铺常开售即秒空，务必提前15天在铁路12306蹲点购票。",
+        "出站后切勿轻信无证揽客黑车，请使用正规出租车、网约车或事先确认资质的包车。"
+      ],
+      "foreigner_tips_en": [
+        "Summer overnight sleepers from Urumqi sell out immediately when 12306 opens 15 days ahead.",
+        "Ignore unlicensed touts outside arrivals; use metered taxis, ride-hailing, or vetted drivers."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

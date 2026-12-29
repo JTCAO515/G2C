@@ -1,0 +1,1147 @@
+{
+  "version": "g2c-places.1",
+  "city": "macau",
+  "places": [
+    {
+      "id": "pl_mo_a_ma_temple",
+      "city": "macau",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "妈阁庙",
+      "name_en": "A-Ma Temple",
+      "aliases_zh": [
+        "妈祖阁"
+      ],
+      "aliases_en": [
+        "Templo de A-Má",
+        "Ma Kok Miu"
+      ],
+      "address_zh": "澳门半岛妈阁庙前地",
+      "address_en": "Barra Square (Largo do Pagode da Barra), Macao Peninsula",
+      "address_source": null,
+      "district_zh": "风顺堂区",
+      "nearest_metro": {
+        "station_zh": "妈阁站",
+        "station_en": "Barra Station",
+        "line": "澳门轻轨氹仔线",
+        "exit": "出站步行约5分钟"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.wh.mo/en/content/visitor/",
+          "https://whc.unesco.org/en/list/1110/"
+        ]
+      },
+      "official_url": "https://www.wh.mo/en/content/visitor/",
+      "sources": [
+        "https://www.wh.mo/en/content/visitor/",
+        "https://whc.unesco.org/en/list/1110/",
+        "https://www.mlm.com.mo/en/route.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "免费参观，入殿请保持安静并留意佛殿内禁止拍摄标示。",
+      "subcategory": "history",
+      "hours_zh": "每日07:00-18:00",
+      "hours_source": "https://www.wh.mo/en/content/visitor/",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "澳门最古老海神古刹兼世遗起点，轻轨妈阁站直达。",
+      "intro_short_en": "Macau's oldest sea-goddess temple (UNESCO site), now directly linked by LRT Barra Station.",
+      "intro_long_zh": "始建于1488年的妈祖古庙，依山面海由山门、石殿、弘仁殿及观音阁构成，也是葡萄牙语“Macau”地名渊源所在。现可由路氹或机场乘澳门轻轨氹仔线跨海直抵妈阁站，由此作为澳门历史城区南端步行起点一路北行至岗顶与议事亭前地。",
+      "intro_long_en": "Dating to 1488 and part of the UNESCO Historic Centre of Macao, A-Ma Temple honors Mazu, protector of seafarers, and gave Macau its Western name. Terraced pavilions climb a boulder-strewn hillside right beside the LRT Taipa Line terminus at Barra Station—an ideal starting point for walking north into Old Macau.",
+      "visit_minutes": 60,
+      "best_time_zh": "清晨08:00-09:30游人少且香火晨光极佳，可避开旅行团大巴",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_antonio_taipa",
+      "city": "macau",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "安东尼奥葡国餐厅（氹仔旧城区）",
+      "name_en": "António Portuguese Restaurant (Taipa Village)",
+      "aliases_zh": [
+        "安东尼奥餐厅",
+        "安东尼奥"
+      ],
+      "aliases_en": [
+        "Restaurante António"
+      ],
+      "address_zh": "澳门氹仔旧城区木铎街18号A-B",
+      "address_en": "18-A to 18-B Rua dos Clérigos, Taipa Village, Macau",
+      "address_source": "official",
+      "district_zh": "嘉模堂区",
+      "nearest_metro": {
+        "station_zh": "排角站",
+        "station_en": "Pai Kok Station",
+        "line": "澳门轻轨氹仔线",
+        "exit": "出站步行约10分钟"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://antoniomacau.com/en/"
+        ]
+      },
+      "official_url": "https://antoniomacau.com/en/",
+      "sources": [
+        "https://antoniomacau.com/en/",
+        "https://www.taipavillagemacau.com/plan-your-visit/cultural-heritage-experience-2/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "澳门元/港币结算，price_per_person_cny 留 null；官网提供英文在线订座。",
+      "subcategory": "portuguese_cuisine",
+      "hours_zh": "每日11:00-22:00（具体午/晚餐时段以官网预订页为准）",
+      "hours_source": "https://antoniomacau.com/en/",
+      "intro_short_zh": "氹仔旧城区米其林推荐葡国菜名店，主打马介休与葡式海鲜饭。",
+      "intro_short_en": "Michelin-recommended Portuguese institution in Taipa Village known for bacalhau & seafood.",
+      "intro_long_zh": "隐身于氹仔旧城区木铎街的经典葡国餐厅，以正宗葡萄牙风味菜肴、招牌马介休球、葡式烩海鲜饭、烤乳猪与丰富葡萄牙酒单闻名，多年来稳居米其林指南推荐榜单。英文与葡语服务流畅，支持国际信用卡，周末与晚市极易满座务必提前经官网订位。",
+      "intro_long_en": "Tucked on Rua dos Clérigos in historic Taipa Village, António has been recommended by the Michelin Guide for consecutive years for classic Portuguese fare—from crispy bacalhau cakes and rich seafood rice to roast suckling pig and Portuguese wines. English service and cards accepted; reserve ahead.",
+      "cuisine_zh": "葡萄牙菜",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_border_gate_gongbei",
+      "city": "macau",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "关闸边检大楼（连接珠海拱北口岸）",
+      "name_en": "Border Gate (Portas do Cerco — to Zhuhai Gongbei)",
+      "aliases_zh": [
+        "关闸口岸",
+        "关闸"
+      ],
+      "aliases_en": [
+        "Portas do Cerco",
+        "Gongbei Border Crossing"
+      ],
+      "address_zh": "澳门半岛北端关闸广场",
+      "address_en": "Praça das Portas do Cerco, Northern Macao Peninsula",
+      "address_source": null,
+      "district_zh": "花地玛堂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.macaotourism.gov.mo/en/article/before-you-travel/travelling-to-macao"
+        ]
+      },
+      "official_url": "https://www.macaotourism.gov.mo/en/article/before-you-travel/travelling-to-macao",
+      "sources": [
+        "https://www.macaotourism.gov.mo/en/article/before-you-travel/travelling-to-macao",
+        "https://en.nia.gov.cn/n147413/c187308/content.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "澳门旅游局及国家移民管理局240小时过境免签口岸细则交叉核实。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "澳门半岛北端步行接珠海拱北与城轨枢纽，非240h免签入境口岸。",
+      "intro_short_en": "Busiest pedestrian crossing to Zhuhai Gongbei/HSR (06:00–01:00); NOT a 240h TWOV port.",
+      "intro_long_zh": "位于澳门半岛最北端，步行通关直连珠海拱北口岸与广珠城际珠海站，是澳珠往来客流量最大的陆路口岸（通关时间06:00至次日01:00）。关闸广场汇聚全澳最多免费度假村“发财车”及市区公交总站。关键提醒：拱北口岸并非中国240小时过境免签入境口岸，适用240小时过境免签的外籍旅客须改由横琴口岸或港珠澳大桥口岸入粤。",
+      "intro_long_en": "At Macau Peninsula's northern tip, the Border Gate (open 06:00–01:00 daily) links pedestrians directly into Zhuhai's Gongbei Port and Zhuhai Railway Station, with major casino free shuttles and public buses waiting outside. Crucial warning: Gongbei is NOT an eligible 240-hour China visa-free transit entry port—use Hengqin or HZMB Port instead.",
+      "services_zh": "澳珠最繁忙步行陆路口岸（06:00-次日01:00），出珠海侧即达珠海高铁站；但拱北口岸不适用中国240小时过境免签入境，免签过境须改走横琴或港珠澳大桥口岸！",
+      "needs_passport": null,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_coloane_village",
+      "city": "macau",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "路环市区（十月初五马路与圣方济各圣堂）",
+      "name_en": "Coloane Village",
+      "aliases_zh": [
+        "路环村",
+        "路环老街"
+      ],
+      "aliases_en": [
+        "Vila de Coloane",
+        "Chapel of St. Francis Xavier"
+      ],
+      "address_zh": "澳门路环十月初五马路及恩尼斯总统前地一带",
+      "address_en": "Avenida de Cinco de Outubro & Largo Eduardo Marques, Coloane, Macau",
+      "address_source": null,
+      "district_zh": "圣方济各堂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.macaotourism.gov.mo/en/article/before-you-travel/travelling-to-macao"
+        ]
+      },
+      "official_url": "https://www.macaotourism.gov.mo/en/article/before-you-travel/travelling-to-macao",
+      "sources": [
+        "https://www.macaotourism.gov.mo/en/article/before-you-travel/travelling-to-macao"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "路环公共巴士仅收现金零钱（MOP/HKD 6不设找赎）或澳门通/MPay，出发前备好零钱。",
+      "subcategory": "street",
+      "hours_zh": "公共街区全天免费开放（圣方济各圣堂及周边餐馆多为日间开放）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "澳门最南端静谧彩墙葡式小渔村，葡挞发源地与慢生活秘境。",
+      "intro_short_en": "Peaceful pastel seaside village in southern Macau far from Cotai's mega-resorts.",
+      "intro_long_zh": "坐落路环岛西南角，与隔水相望的珠海横琴相距仅数百米，保留着澳门难得的宁静老渔村节奏。鹅黄色圣方济各圣堂、十月初五马路海堤小巷、谭公庙、古老图书馆与安德鲁饼店总店皆步行可达，由路氹乘21A/25/26A路巴士约15分钟即达。",
+      "intro_long_en": "Tucked on Macau's quiet southern island, Coloane Village preserves old-world fishing village charm—pastel colonial lanes along Avenida de Cinco de Outubro, the sunny-yellow Chapel of St. Francis Xavier, Tam Kong Temple, and the original Lord Stow's egg tart bakery. Easily reached in ~15 min from Cotai via Bus 21A, 25, or 26A.",
+      "visit_minutes": 120,
+      "best_time_zh": "工作日上午或午后15:00-17:30漫步海滨并买新鲜出炉葡挞",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_grand_lisboa_palace",
+      "city": "macau",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "澳门上葡京综合度假村",
+      "name_en": "Grand Lisboa Palace Resort Macau",
+      "aliases_zh": [
+        "上葡京"
+      ],
+      "aliases_en": [
+        "Grand Lisboa Palace",
+        "GLP Macau"
+      ],
+      "address_zh": "澳门路氹射击路",
+      "address_en": "Rua do Tiro, Cotai, Macau",
+      "address_source": null,
+      "district_zh": "路氹填海区",
+      "nearest_metro": {
+        "station_zh": "东亚运站",
+        "station_en": "East Asian Games Station",
+        "line": "澳门轻轨氹仔线",
+        "exit": "出站步行约8分钟或乘免费穿梭巴"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.grandlisboapalace.com/en/location-and-directions"
+        ]
+      },
+      "official_url": "https://www.grandlisboapalace.com/en/location-and-directions",
+      "sources": [
+        "https://www.grandlisboapalace.com/en/location-and-directions"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范 price_band 留 null，以官网当日澳门元/港币实时房价为准。",
+      "subcategory": "integrated_resort",
+      "intro_short_zh": "路氹中西美学旗舰度假村，汇集卡尔拉格斐与范思哲主题酒店。",
+      "intro_short_en": "Grand Cotai resort uniting Sino-Portuguese gardens with Karl Lagerfeld & Versace hotels.",
+      "intro_long_zh": "坐落路氹射击路、毗邻澳门国际机场与轻轨东亚运站，建筑融合欧洲新古典与中国传统元素，中庭“绿茵胜境花园”免费对外开放拍照极出片。旗下拥有澳门上葡京、THE KARL LAGERFELD及Palazzo Versace三大奢华酒店，并运营往返关闸、横琴口岸、机场与港珠澳大桥口岸的免费穿梭巴士。",
+      "intro_long_en": "Located on Rua do Tiro in Cotai near Macau Airport and LRT East Asian Games Station, Grand Lisboa Palace unites three luxury towers—Grand Lisboa Palace, THE KARL LAGERFELD, and Palazzo Versace—around the public European-style Jardim Secreto garden. Free resort shuttles serve Border Gate, HZMB Port, Hengqin, and MFM Airport.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "全英文礼宾、国际信用卡支付及各大口岸直达穿梭巴士",
+        "international_brand": "SJM Resorts / Grand Lisboa Palace",
+        "evidence_zh": "上葡京官方英文站确认路氹射击路位置、多语服务与穿梭巴士",
+        "evidence": [
+          "https://www.grandlisboapalace.com/en/location-and-directions"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_house_of_dancing_water",
+      "city": "macau",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "《水舞间》（新濠天地水舞间剧院）",
+      "name_en": "House of Dancing Water (City of Dreams)",
+      "aliases_zh": [
+        "新濠天地水舞间"
+      ],
+      "aliases_en": [
+        "The House of Dancing Water"
+      ],
+      "address_zh": "澳门路氹连贯公路新濠天地一楼水舞间剧院",
+      "address_en": "Dancing Water Theater, Level 1, City of Dreams, Estrada do Istmo, Cotai, Macau",
+      "address_source": null,
+      "district_zh": "路氹填海区",
+      "nearest_metro": {
+        "station_zh": "路氹东站",
+        "station_en": "Cotai East Station",
+        "line": "澳门轻轨氹仔线",
+        "exit": "出站步行约5分钟"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.cityofdreamsmacau.com/en/house-of-dancing-water",
+          "https://www.macaotourism.gov.mo/en/events/whatson/12272?month=202510"
+        ]
+      },
+      "official_url": "https://www.cityofdreamsmacau.com/en/house-of-dancing-water",
+      "sources": [
+        "https://www.cityofdreamsmacau.com/en/house-of-dancing-water",
+        "https://www.macaotourism.gov.mo/en/events/whatson/12272?month=202510"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按座位区域分档以澳门元/港币定价，price_cny 留 null；2025年起已焕新重启演出，订票前查官网排期确认非休演日。",
+      "subcategory": "show",
+      "hours_zh": "常规周三至周日每日两场（多为16:30/17:00及19:30/20:00）；逢周一、周二常规休演（以官网购票日历为准）",
+      "hours_source": "https://www.cityofdreamsmacau.com/en/house-of-dancing-water",
+      "intro_short_zh": "新濠天地焕新回归的传奇大型水上特技汇演，零语言门槛。",
+      "intro_short_en": "Reimagined flagship aquatic acrobatics spectacular at City of Dreams; typically Wed–Sun.",
+      "intro_long_zh": "由艺术总监 Giuliano Peparini 全新编排焕新回归的水上巨制，在可瞬间切换水池与陆地的270度圆形剧院内融合高空跳水、杂技、摩托飞跃与声光奇观，全程依靠视觉与音乐叙事、无任何语言障碍。常规周三至周日开演（周一、周二休演），建议提前经新濠天地官网选座并注意前排“水花区”标识。",
+      "intro_long_en": "Reimagined under Artistic Director Giuliano Peparini at City of Dreams' 270-degree aquatic theater, House of Dancing Water pairs high-diving, aerial acrobatics, and transforming water-stage engineering with zero language barrier. Generally staged Wed–Sun (dark Mon–Tue); book ahead online and note splash-zone front rows.",
+      "booking": "required",
+      "booking_channel_zh": "新濠天地官网 cityofdreamsmacau.com 选座购票（接受国际信用卡）",
+      "duration_minutes": 80,
+      "language_support": true,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_hzmb_macao_port",
+      "city": "macau",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "港珠澳大桥澳门边检大楼",
+      "name_en": "HZMB Macao Frontier Post",
+      "aliases_zh": [
+        "大桥澳门口岸",
+        "港珠澳大桥澳门口岸"
+      ],
+      "aliases_en": [
+        "HZMB Macao Port"
+      ],
+      "address_zh": "澳门港珠澳大桥珠澳口岸人工岛澳门边检大楼",
+      "address_en": "Macao Frontier Post, HZMB Artificial Island, Macau",
+      "address_source": null,
+      "district_zh": "新城填海区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hzmbus.com/en",
+          "https://www.macau-airport.com/en/transportation/express-link-service"
+        ]
+      },
+      "official_url": "https://www.hzmbus.com/en",
+      "sources": [
+        "https://www.hzmbus.com/en",
+        "https://www.macau-airport.com/en/transportation/express-link-service",
+        "https://www.macaotourism.gov.mo/en/article/before-you-travel/travelling-to-macao"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "金巴官网、澳门国际机场官网与澳门旅游局核实24小时营运、101X/102X公交及机场值机中心10:00-18:00。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "24小时澳港金巴枢纽与澳珠合作查验口岸，紧邻澳门半岛。",
+      "intro_short_en": "24/7 HZMB bridge gateway linking Macau to Hong Kong via Golden Bus and Zhuhai by foot.",
+      "intro_long_zh": "位于珠澳人工岛南侧，24小时运作，是香港往返澳门最经济灵活的陆路枢纽：乘金巴跨越港珠澳大桥约40分钟直抵香港口岸（接驳香港机场仅约10分钟）；同楼西侧可“合作查验、一次放行”往返珠海口岸。口岸外有24小时101X巴士及102X往路氹，以及免费接驳车往外港/氹仔码头再转酒店发财车。",
+      "intro_long_en": "Operating 24/7 on the HZMB artificial island, Macao Frontier Post is the most flexible overland link between Hong Kong and Macau via 24-hour Golden Buses (~40 min across the bridge) plus direct pedestrian clearance into Zhuhai. Route 101X runs 24/7 into the Peninsula, 102X serves Taipa/Cotai, and an airport check-in counter operates 10:00–18:00.",
+      "services_zh": "24小时开放的澳港/澳珠核心陆桥口岸，金巴全天往返香港口岸（日间MOP/HKD 65），并设澳门机场值机服务中心（10:00-18:00）。",
+      "needs_passport": null,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_lord_stows_bakery_coloane",
+      "city": "macau",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "安德鲁饼店（路环总店）",
+      "name_en": "Lord Stow's Bakery (Coloane Original)",
+      "aliases_zh": [
+        "安德鲁葡挞总店",
+        "安德鲁饼店"
+      ],
+      "aliases_en": [
+        "Lord Stow's Egg Tart",
+        "Lord Stow's Coloane"
+      ],
+      "address_zh": "澳门路环市区戴绅礼街1号地下",
+      "address_en": "1 Rua do Tassara, Coloane Village, Macau",
+      "address_source": "official",
+      "district_zh": "圣方济各堂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://lordstow.com/"
+        ]
+      },
+      "official_url": "https://lordstow.com/",
+      "sources": [
+        "https://lordstow.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "澳门元/港币小额结算，price_per_person_cny 留 null；建议趁热即食。",
+      "subcategory": "bakery",
+      "hours_zh": "每日约07:00-21:00（以官网及门店当日出炉时段为准）",
+      "hours_source": null,
+      "intro_short_zh": "1989年诞生的澳门葡式蛋挞发源总店，酥脆焦糖热辣出炉。",
+      "intro_short_en": "Birthplace of the Macanese egg tart in Coloane Village since 1989.",
+      "intro_long_zh": "英国药剂师 Andrew Stow 于1989年在路环市区创立的传奇饼店，改良传统葡式蛋挞配方并带火全亚洲。路环总店位于戴绅礼街1号，全天分批现烤，酥皮层次酥脆、内馅焦糖奶香浓郁；总店仅提供外带，想坐下喝咖啡可步至隔壁街区的安德鲁花园咖啡馆。",
+      "intro_long_en": "Founded by Andrew Stow in 1989 at 1 Rua do Tassara in Coloane Village, Lord Stow's Bakery created the iconic caramelized Macanese egg tart. Tarts emerge hot and flaky throughout the day for takeaway at the original bakery (sit-down seating is available nearby at Lord Stow's Garden Café).",
+      "cuisine_zh": "澳门葡式烘焙",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": false,
+      "vegetarian_friendly": true,
+      "reservation_needed": false,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_macao_museum_mount_fortress",
+      "city": "macau",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "澳门博物馆与大炮台",
+      "name_en": "Macao Museum & Mount Fortress",
+      "aliases_zh": [
+        "大炮台",
+        "澳门博物馆"
+      ],
+      "aliases_en": [
+        "Fortaleza do Monte",
+        "Museu de Macau"
+      ],
+      "address_zh": "澳门半岛博物馆前地112号（大三巴牌坊东侧山丘）",
+      "address_en": "112 Praceta do Museu de Macau, Mount Fortress, Macao Peninsula",
+      "address_source": "official",
+      "district_zh": "圣安多尼堂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.macaumuseum.gov.mo/en/visit/access",
+          "https://www.wh.mo/en/content/visitor/"
+        ]
+      },
+      "official_url": "https://www.macaumuseum.gov.mo/en/visit/access",
+      "sources": [
+        "https://www.macaumuseum.gov.mo/en/visit/access",
+        "https://www.wh.mo/en/content/visitor/",
+        "https://whc.unesco.org/en/list/1110/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "澳门元定价（成人MOP 15 / 学生MOP 8），price_cny 留 null；属公立博物馆，标记 official_only: true。",
+      "subcategory": "museum",
+      "hours_zh": "澳门博物馆周二至周日10:00-18:00（17:30停售，逢周一闭馆）；大炮台花园每日07:00起开放",
+      "hours_source": "https://www.macaumuseum.gov.mo/en/visit/access",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "现场售票处购票（成人MOP 15，学生MOP 8，12岁以下及65岁以上免费）",
+        "booking_url": "https://www.macaumuseum.gov.mo/en/visit/access"
+      },
+      "intro_short_zh": "大三巴旁17世纪古炮台与三层中西文明博物馆，成人仅MOP 15。",
+      "intro_short_en": "17th-century hilltop fort & Macao Museum right beside Ruins of St. Paul's (MOP 15).",
+      "intro_long_zh": "大炮台建于1617-1626年，紧邻大三巴牌坊右侧，登顶免费俯瞰澳门老城与新葡京天际线（可乘手扶梯轻松上山）。嵌入炮台内部的澳门博物馆分三层系统呈现东西方文明四百余年交汇史与市井民俗，成人仅MOP 15（逢周一休馆），是读懂澳门最精炼的室内展馆。",
+      "intro_long_en": "Built in 1617–1626 immediately east of the Ruins of St. Paul's, Mount Fortress offers sweeping free views over old Macau and Grand Lisboa (escalators save the climb). Inside sits the three-story Macao Museum tracing four centuries of Chinese-Portuguese heritage for just MOP 15 (concessions MOP 8; closed Mondays).",
+      "visit_minutes": 120,
+      "best_time_zh": "上午避晒入馆吹冷气看展，午后步出大炮台平台俯瞰老城",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_macau_tower",
+      "city": "macau",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "澳门旅游塔会展娱乐中心",
+      "name_en": "Macau Tower Convention & Entertainment Centre",
+      "aliases_zh": [
+        "澳门塔",
+        "澳门旅游塔"
+      ],
+      "aliases_en": [
+        "Macau Tower",
+        "Skypark Macau Tower"
+      ],
+      "address_zh": "澳门南湾新填海区澳门旅游塔前地",
+      "address_en": "Largo da Torre de Macau, Macau",
+      "address_source": null,
+      "district_zh": "大堂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.macautower.com.mo/en/"
+        ]
+      },
+      "official_url": "https://www.macautower.com.mo/en/",
+      "sources": [
+        "https://www.macautower.com.mo/en/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "澳门元定价（观光层成人参考MOP 208，蹦极/空中漫步另计），price_cny 留 null。",
+      "subcategory": "landmark",
+      "hours_zh": "常规每日10:00-20:00（周末、节假日或特备活动日营业时间以官网公告为准）",
+      "hours_source": "https://www.macautower.com.mo/en/",
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "澳门旅游塔官网 macautower.com.mo 或现场购票（极限项目须另订）",
+        "booking_url": "https://www.macautower.com.mo/en/"
+      },
+      "intro_short_zh": "338米澳门地标观光塔，233米世界级高空蹦极与360度全景。",
+      "intro_short_en": "338-meter skyline tower offering 360-degree Pearl River views and 233m bungee jumps.",
+      "intro_long_zh": "高338米的澳门半岛南端地标，58楼室内观光廊与61楼室外观景层可360度尽览澳门半岛、氹仔大桥、珠江口与珠海横琴（参考观光层成人MOP 208）。61楼室外另设世界闻名的233米高空蹦极、空中漫步与百步登天极限挑战，60楼拥有360°旋转自助餐厅。",
+      "intro_long_en": "Standing 338 meters tall on Macau's southern waterfront, Macau Tower features 58th- and 61st-floor observation decks (standard adult ~MOP 208) with panoramic views over Macau, Taipa bridges, and Zhuhai, plus 360° revolving dining and adrenaline Skypark experiences including the famous 233m bungy jump and Skywalk.",
+      "visit_minutes": 120,
+      "best_time_zh": "日落前1小时登塔，同赏夕阳、跨海大桥华灯与珠澳夜景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_mandarin_oriental_macau",
+      "city": "macau",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "澳门文华东方酒店",
+      "name_en": "Mandarin Oriental, Macau",
+      "aliases_zh": [
+        "文华东方澳门"
+      ],
+      "aliases_en": [
+        "MO Macau"
+      ],
+      "address_zh": "澳门外港新填海区孙逸仙大马路945号",
+      "address_en": "945 Avenida Dr. Sun Yat-Sen, NAPE, Macau",
+      "address_source": "official",
+      "district_zh": "大堂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.mandarinoriental.com/en/macau/one-central",
+          "https://www.macaotourism.gov.mo/en/accommodation/mandarin-oriental-macau"
+        ]
+      },
+      "official_url": "https://www.mandarinoriental.com/en/macau/one-central",
+      "sources": [
+        "https://www.mandarinoriental.com/en/macau/one-central",
+        "https://www.macaotourism.gov.mo/en/accommodation/mandarin-oriental-macau"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范 price_band 留 null，以文华东方官网当日含税价为准。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "半岛海滨无娱乐场的静谧五星奢华酒店，直望南湾湖与澳门塔。",
+      "intro_short_en": "Serene non-gaming waterfront luxury hotel overlooking Nam Van Lake and Macau Tower.",
+      "intro_long_zh": "位于澳门半岛孙逸仙大马路945号、与壹号广塲高端商场相连，是澳门少有的无娱乐场纯粹奢华精品酒店。客房直面南湾湖、澳门旅游塔及南中国海，配备获奖水疗中心与无边际室外泳池，距澳门历史城区与外港客运码头均仅约5-10分钟车程。",
+      "intro_long_en": "Positioned at 945 Avenida Dr. Sun Yat-Sen connected to One Central Macau, Mandarin Oriental offers a tranquil, non-gaming luxury sanctuary overlooking Nam Van Lake, Macau Tower, and the sea. Features a renowned spa, infinity pool, and rapid road access to both Old Macau heritage sites and the Outer Harbour Ferry Terminal.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "文华东方国际级多语礼宾，主打安静非博彩度假环境",
+        "international_brand": "Mandarin Oriental Hotel Group",
+        "evidence_zh": "文华东方官网与澳门旅游局核实孙逸仙大马路945号地址及五星资质",
+        "evidence": [
+          "https://www.mandarinoriental.com/en/macau/one-central",
+          "https://www.macaotourism.gov.mo/en/accommodation/mandarin-oriental-macau"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_mfm_airport",
+      "city": "macau",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "澳门国际机场",
+      "name_en": "Macau International Airport (MFM)",
+      "aliases_zh": [
+        "澳门机场",
+        "氹仔机场"
+      ],
+      "aliases_en": [
+        "MIA",
+        "Macao Airport"
+      ],
+      "address_zh": "澳门氹仔伟龙马路澳门国际机场",
+      "address_en": "Avenida Wai Long, Taipa, Macau",
+      "address_source": null,
+      "district_zh": "嘉模堂区",
+      "nearest_metro": {
+        "station_zh": "机场站",
+        "station_en": "Airport Station",
+        "line": "澳门轻轨氹仔线",
+        "exit": "天桥直连航站楼"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.macau-airport.com/en/transportation/public-transport",
+          "https://www.mlm.com.mo/en/route.html"
+        ]
+      },
+      "official_url": "https://www.macau-airport.com/en/transportation/public-transport",
+      "sources": [
+        "https://www.macau-airport.com/en/transportation/public-transport",
+        "https://www.mlm.com.mo/en/route.html",
+        "https://www.macau-airport.com/en/transportation/express-link-service"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "澳门国际机场官网与澳门轻轨官网交叉核实。",
+      "hub_type": "airport",
+      "code": "MFM",
+      "terminals": [
+        {
+          "name": "客运大楼 (Passenger Terminal)",
+          "note_zh": "单航站楼高效运作，天桥直通澳门轻轨机场站，北侧停车区为免费酒店穿梭巴及的士/巴士站",
+          "note_en": "Single compact terminal linked by walkway to LRT Airport Station; free resort shuttles, taxis, and buses outside arrivals."
+        }
+      ],
+      "to_city_zh": [
+        "乘澳门轻轨氹仔线（06:30-23:15）约5-10分钟至路氹各站，约25分钟跨海直抵澳门半岛妈阁站。",
+        "乘免费综合度假村穿梭巴士直达威尼斯人、伦敦人、银河、上葡京及新濠天地。",
+        "乘公共巴士AP1往关闸、MT1/MT4往半岛，深夜00:00-06:00可乘N2通宵巴士（车资MOP 6）。"
+      ],
+      "to_city_en": [
+        "Macao LRT Taipa Line (06:30–23:15) links MFM to Cotai resorts in ~5–10 min and Barra (Peninsula) in ~25 min.",
+        "Complimentary resort shuttles run directly outside arrivals to Cotai integrated resorts.",
+        "Public buses AP1 (Border Gate) and overnight N2 (00:00–06:00) serve the city for MOP 6."
+      ],
+      "foreigner_tips_zh": [
+        "的士从机场起步除按表计费外另收机场附加费及大件行李附加费，澳门的士普遍偏好现金（澳门元或港币1:1）。",
+        "经港珠澳大桥来澳转乘当日航班的旅客，可在大桥澳门口岸机场值机中心（10:00-18:00）办理直通快线。"
+      ],
+      "foreigner_tips_en": [
+        "Macau taxis add an airport surcharge and luggage fee and strongly prefer MOP/HKD cash over foreign cards.",
+        "Same-day flyers arriving via HZMB Macao Port can use the airport check-in/Express Link service (10:00–18:00)."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_ruins_of_st_paul",
+      "city": "macau",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大三巴牌坊（圣保禄学院天主之母教堂遗址）",
+      "name_en": "Ruins of St. Paul's",
+      "aliases_zh": [
+        "大三巴",
+        "圣保禄教堂遗址"
+      ],
+      "aliases_en": [
+        "Ruínas de São Paulo",
+        "St. Paul's Ruins"
+      ],
+      "address_zh": "澳门半岛耶稣会纪念广场",
+      "address_en": "Companhia de Jesus Square, Macao Peninsula",
+      "address_source": null,
+      "district_zh": "圣安多尼堂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.wh.mo/en/content/visitor/",
+          "https://whc.unesco.org/en/list/1110/"
+        ]
+      },
+      "official_url": "https://www.wh.mo/en/content/visitor/",
+      "sources": [
+        "https://www.wh.mo/en/content/visitor/",
+        "https://whc.unesco.org/en/list/1110/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "节假日及周末午后新马路与大三巴街常启动单向人潮管制，早起游览体验截然不同。",
+      "subcategory": "history",
+      "hours_zh": "前壁广场24小时免费开放；天主教艺术博物馆与墓室09:00-18:00（17:30停止入场，逢周二14:00起关闭）",
+      "hours_source": "https://www.wh.mo/en/content/visitor/",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "澳门头号世界遗产地标，17世纪巴洛克教堂花岗岩前壁。",
+      "intro_short_en": "Macau's iconic 17th-century UNESCO stone church façade, open free 24/7.",
+      "intro_long_zh": "建于1602-1640年的圣保禄教堂在1835年大火后遗存的宏伟花岗岩前壁，融巴洛克建筑与中式石狮、牡丹、菊花等东方浮雕于一体，是“澳门历史城区”世界遗产的灵魂象征。免费全天可观，后方天主教艺术博物馆与墓室（09:00-18:00，周二下午闭馆）亦免费开放，旁侧恋爱巷与大炮台可一并步行游览。",
+      "intro_long_en": "The dramatic granite façade of the 17th-century Church of Mater Dei, surviving an 1835 fire, stands as the signature emblem of UNESCO's Historic Centre of Macao—fusing Baroque sculpture with Chinese motifs. The façade is accessible free 24/7; the free Museum of Sacred Art and Crypt behind it opens 09:00–18:00 (closed Tuesdays from 14:00).",
+      "visit_minutes": 60,
+      "best_time_zh": "清晨07:30-08:30或20:30亮灯后拍摄空镜，避开11:00-16:30极度拥挤的人流管制高峰",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_senado_square",
+      "city": "macau",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "议事亭前地（澳门历史城区核心）",
+      "name_en": "Senado Square (Largo do Senado)",
+      "aliases_zh": [
+        "喷水池",
+        "议事亭前地"
+      ],
+      "aliases_en": [
+        "Largo do Senado",
+        "Historic Centre of Macao"
+      ],
+      "address_zh": "澳门半岛亚美打利庇卢大马路（新马路）议事亭前地",
+      "address_en": "Largo do Senado, Avenida de Almeida Ribeiro, Macao Peninsula",
+      "address_source": null,
+      "district_zh": "大堂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.wh.mo/en/content/visitor/",
+          "https://whc.unesco.org/en/list/1110/"
+        ]
+      },
+      "official_url": "https://www.wh.mo/en/content/visitor/",
+      "sources": [
+        "https://www.wh.mo/en/content/visitor/",
+        "https://whc.unesco.org/en/list/1110/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "广场全天免费；周边传统手信店与老字号餐饮云集。",
+      "subcategory": "street",
+      "hours_zh": "广场24小时免费开放（周边教堂、市政署与商户多于10:00-20:00开放）",
+      "hours_source": "https://www.wh.mo/en/content/visitor/",
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "葡式黑白波浪碎石步行广场，串联玫瑰堂直通大三巴。",
+      "intro_short_en": "Wave-patterned cobblestone square linking Leal Senado, St. Dominic's & St. Paul's.",
+      "intro_long_zh": "澳门历史城区最具辨识度的城市客厅，由葡萄牙工匠以黑白碎石铺成波浪形广场，四周环绕粉彩新古典主义建筑——市政署大楼、仁慈堂、邮政总局与明黄色的玫瑰圣母堂。自此沿手信街北行约10分钟即可直抵大三巴牌坊，全天免费开放。",
+      "intro_long_en": "Macau's signature pedestrian square, paved in iconic black-and-white Portuguese wave cobblestones and framed by pastel neoclassical landmarks including the Municipal Affairs Bureau (Leal Senado), Holy House of Mercy, and St. Dominic's Church. Open free 24/7, it forms the main walking axis to the Ruins of St. Paul's.",
+      "visit_minutes": 60,
+      "best_time_zh": "清晨欣赏空旷葡式建筑群，或傍晚华灯初上时散步至大三巴",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_taipa_ferry_terminal",
+      "city": "macau",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "氹仔客运码头",
+      "name_en": "Taipa Ferry Terminal",
+      "aliases_zh": [
+        "北安码头",
+        "氹仔码头"
+      ],
+      "aliases_en": [
+        "Pac On Ferry Terminal",
+        "Macau Taipa Ferry Terminal"
+      ],
+      "address_zh": "澳门氹仔北安大马路",
+      "address_en": "Estrada de Pac On, Taipa, Macau",
+      "address_source": null,
+      "district_zh": "嘉模堂区",
+      "nearest_metro": {
+        "station_zh": "氹仔码头站",
+        "station_en": "Taipa Ferry Terminal Station",
+        "line": "澳门轻轨氹仔线",
+        "exit": "出站直连客运大楼"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.turbojet.com.hk/en/routing-sailing-schedule/terminals/taipa-ferry-terminal.aspx",
+          "https://www.mlm.com.mo/en/route.html"
+        ]
+      },
+      "official_url": "https://www.turbojet.com.hk/en/routing-sailing-schedule/terminals/taipa-ferry-terminal.aspx",
+      "sources": [
+        "https://www.turbojet.com.hk/en/routing-sailing-schedule/terminals/taipa-ferry-terminal.aspx",
+        "https://www.mlm.com.mo/en/route.html",
+        "https://www.macaotourism.gov.mo/en/article/before-you-travel/travelling-to-macao"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "喷射飞航官网、澳门轻轨官网与澳门旅游局交叉核实。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "紧邻机场的港澳/深澳高速客轮枢纽，轻轨与路氹发财车无缝衔接。",
+      "intro_short_en": "Major maritime port next to MFM Airport running 1-hour ferries to Hong Kong & Shenzhen.",
+      "intro_long_zh": "位于氹仔北安、紧邻澳门国际机场，由金光飞航（Cotai Water Jet）与喷射飞航（TurboJET）运营高速客轮往返香港上环信德中心港澳码头（航程约55-60分钟）、香港国际机场海天码头及深圳蛇口邮轮母港。客运大楼外直连澳门轻轨“氹仔码头站”及各大路氹度假村免费穿梭巴士，入住路氹酒店首选此码头。",
+      "intro_long_en": "Located at Pac On right beside Macau Airport, Taipa Ferry Terminal hosts high-speed ferries by Cotai Water Jet and TurboJET to Hong Kong's Sheung Wan Ferry Terminal (~55–60 min), HKG SkyPier, and Shenzhen Shekou. Directly connected to Macao LRT Taipa Ferry Terminal Station and complimentary Cotai resort shuttles.",
+      "services_zh": "紧邻澳门国际机场的海上口岸，金光飞航与喷射飞航运营约55-60分钟直达香港上环港澳码头及深圳蛇口，直连澳门轻轨与路氹免费发财车。",
+      "needs_passport": null,
+      "english_support": true,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_taipa_village_cunha",
+      "city": "macau",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "氹仔旧城区与官也街",
+      "name_en": "Taipa Village & Rua do Cunha",
+      "aliases_zh": [
+        "官也街",
+        "龙环葡韵",
+        "氹仔老街"
+      ],
+      "aliases_en": [
+        "Rua do Cunha",
+        "Taipa Houses"
+      ],
+      "address_zh": "澳门氹仔旧城区官也街及嘉模前地一带",
+      "address_en": "Rua do Cunha & Carmo Area, Taipa Village, Macau",
+      "address_source": null,
+      "district_zh": "嘉模堂区",
+      "nearest_metro": {
+        "station_zh": "排角站",
+        "station_en": "Pai Kok Station",
+        "line": "澳门轻轨氹仔线",
+        "exit": "出站步行约8分钟"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.taipavillagemacau.com/plan-your-visit/cultural-heritage-experience-2/"
+        ]
+      },
+      "official_url": "https://www.taipavillagemacau.com/plan-your-visit/cultural-heritage-experience-2/",
+      "sources": [
+        "https://www.taipavillagemacau.com/plan-your-visit/cultural-heritage-experience-2/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "部分传统小吃摊仅收现金（澳门元/港币），建议随身备少量现钞。",
+      "subcategory": "street",
+      "hours_zh": "街区全天免费开放（官也街商户多为10:00-21:00；周边展馆逢周一闭馆）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "氹仔中葡历史街区与官也街美食手信巷，毗邻龙环葡韵。",
+      "intro_short_en": "Charming Sino-Portuguese village and Rua do Cunha food alley steps from Cotai resorts.",
+      "intro_long_zh": "从金碧辉煌的路氹度假村经自动步行系统步行约10分钟，即可步入时光倒流的氹仔旧城区。核心官也街虽仅百余米却云集猪扒包、水蟹粥、杏仁饼与老字号手信；向南穿过彩墙小巷即达薄荷绿色的“龙环葡韵”葡式建筑群、嘉模圣母堂与路氹历史馆。",
+      "intro_long_en": "Just a 10-minute walk via covered travelators from The Venetian and Galaxy, Taipa Village pairs colonial Portuguese lanes and mint-green Taipa Houses villas with Rua do Cunha—Macau's bustling food alley famous for pork chop buns, almond cookies, crab congee, and Portuguese restaurants.",
+      "visit_minutes": 120,
+      "best_time_zh": "上午10:30前逛龙环葡韵并避开官也街午后极端人潮",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_teamlab_supernature",
+      "city": "macau",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "澳门 teamLab 超自然空间",
+      "name_en": "teamLab SuperNature Macao",
+      "aliases_zh": [
+        "teamLab澳门"
+      ],
+      "aliases_en": [
+        "teamLab Macao",
+        "teamLab Venetian Macao"
+      ],
+      "address_zh": "澳门路氹澳门威尼斯人金光会展F馆",
+      "address_en": "Cotai Expo Hall F, The Venetian Macao, Cotai, Macau",
+      "address_source": null,
+      "district_zh": "路氹填海区",
+      "nearest_metro": {
+        "station_zh": "路氹西站",
+        "station_en": "Cotai West Station",
+        "line": "澳门轻轨氹仔线",
+        "exit": "出站步行约10分钟经连廊至威尼斯人"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.teamlab.art/e/macao/",
+          "https://www.venetianmacao.com/entertainment/teamlab.html"
+        ]
+      },
+      "official_url": "https://www.teamlab.art/e/macao/",
+      "sources": [
+        "https://www.teamlab.art/e/macao/",
+        "https://www.venetianmacao.com/entertainment/teamlab.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "澳门元/港币计价（成人MOP/HKD 288、儿童208，茶屋另加58），price_cny 留 null；特定周三闭馆请先查日历。",
+      "subcategory": "interactive",
+      "hours_zh": "每日11:00-19:00（18:15最后入场；特定周三闭馆维护，出发前须查官网开放日历）",
+      "hours_source": "https://www.venetianmacao.com/entertainment/teamlab.html",
+      "intro_short_zh": "威尼斯人5,000㎡巨型沉浸式数字艺术空间，含漂浮花花园。",
+      "intro_short_en": "5,000 sqm immersive digital art museum inside The Venetian Macao (MOP/HKD 288 adult).",
+      "intro_long_zh": "坐落澳门威尼斯人金光会展F馆、挑高8米的超大型常设互动数字美术馆，涵括“漂浮的花园”、无限水晶宇宙、运动森林及光之雕塑等作品。常规成人票MOP/HKD 288、儿童（3-12岁）MOP/HKD 208、2岁及以下免费（茶屋体验另加MOP 58）；因含镜面地面与弹跳区，建议穿平底鞋与裤装。",
+      "intro_long_en": "Occupying 5,000 sqm with 8-meter ceilings inside Cotai Expo Hall F at The Venetian Macao, this permanent teamLab museum immerses visitors in the Floating Flower Garden, Infinite Crystal Universe, and Athletics Forest. Regular admission is MOP/HKD 288 (ages 13+) and 208 (ages 3–12); wear flat shoes and avoid short skirts due to mirrored floors.",
+      "booking": "recommended",
+      "booking_channel_zh": "金光票务/威尼斯人官网或 teamlab.art 预约入场时段",
+      "duration_minutes": 120,
+      "language_support": true,
+      "price_cny": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_mo_venetian_macao",
+      "city": "macau",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "澳门威尼斯人",
+      "name_en": "The Venetian Macao",
+      "aliases_zh": [
+        "威尼斯人酒店",
+        "澳门威尼斯人度假村"
+      ],
+      "aliases_en": [
+        "Venetian Macao Resort"
+      ],
+      "address_zh": "澳门氹仔望德圣母湾大马路",
+      "address_en": "Estrada da Baía de N. Senhora da Esperança, s/n, Taipa, Macao SAR",
+      "address_source": null,
+      "district_zh": "路氹填海区",
+      "nearest_metro": {
+        "station_zh": "路氹西站",
+        "station_en": "Cotai West Station",
+        "line": "澳门轻轨氹仔线",
+        "exit": "出站步行约8分钟"
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.venetianmacao.com/hotel/about-us/contact-us.html"
+        ]
+      },
+      "official_url": "https://www.venetianmacao.com/hotel/about-us/contact-us.html",
+      "sources": [
+        "https://www.venetianmacao.com/hotel/about-us/contact-us.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "按规范 price_band 留 null，以金沙中国官网当日含税价为准；娱乐场区域须年满21周岁方可进入。",
+      "subcategory": "integrated_resort",
+      "intro_short_zh": "路氹地标全套房综合度假村，室内大运河贡多拉与一站式休闲。",
+      "intro_short_en": "Iconic all-suite Cotai mega-resort featuring indoor Venetian canals, shopping & teamLab.",
+      "intro_long_zh": "路氹金光大道最具知名度的全套房综合度假村，全店均设70平方米起跳的复式套房，内建标志性人造蓝天室内运河与贡多拉船、大运河购物中心、teamLab超自然空间及多国餐饮，且有室内空调连廊无缝联通巴黎人与伦敦人，并提供关闸、横琴、机场与码头免费穿梭巴士。",
+      "intro_long_en": "Cotai's flagship all-suite integrated resort featuring spacious split-level suites, indoor Grand Canal gondola rides beneath painted skies, extensive shopping, teamLab SuperNature, and air-conditioned indoor links to The Parisian and The Londoner. Free shuttles connect to major ports and MFM Airport.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "全天候英文前台礼宾与国际信用卡支持，家庭与首次访澳旅客友好",
+        "international_brand": "Sands China / The Venetian",
+        "evidence_zh": "澳门威尼斯人官网确认官方地址、全英文直订及外宾接待服务",
+        "evidence": [
+          "https://www.venetianmacao.com/hotel/about-us/contact-us.html"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

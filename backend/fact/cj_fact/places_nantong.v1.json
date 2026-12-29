@@ -1,0 +1,877 @@
+{
+  "version": "g2c-places.1",
+  "city": "nantong",
+  "places": [
+    {
+      "id": "pl_nantong_abacus_museum",
+      "city": "nantong",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "中国珠算博物馆",
+      "name_en": "China Abacus Museum",
+      "aliases_zh": [
+        "中国南通珠算博物馆"
+      ],
+      "aliases_en": [
+        "Chinese Abacus Museum",
+        "Nantong Abacus Museum"
+      ],
+      "address_zh": "江苏省南通市崇川区濠北路58号",
+      "address_en": "No. 58 Haobei Road, Chongchuan District, Nantong, Jiangsu",
+      "address_source": "official",
+      "district_zh": "崇川区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nantong.gov.cn/2023-05/30/c_890454.htm"
+        ]
+      },
+      "official_url": "https://en.nantong.gov.cn/2023-05/30/c_890454.htm",
+      "sources": [
+        "https://en.nantong.gov.cn/2023-05/30/c_890454.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "南通市政府英文网（HTTP 200）核实濠北路58号馆址、2004年开馆、中外算盘珍藏与互动展厅；日常免费开放及周一闭馆时段结合维基百科与旅行平台信息，节假日请以馆方公告为准。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00-17:00（16:30停止入场），每周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放，常规免预约直接入馆（法定节假日以馆方现场公告为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "全球规模最大的珠算专题博物馆，珍藏世界最大巨型紫檀算盘与人类非遗珠算珍品。",
+      "intro_short_en": "World's largest specialized abacus museum celebrating UNESCO-listed Chinese Zhusuan.",
+      "intro_long_zh": "坐落于濠河北畔的中国珠算博物馆由南通市人民政府与中国珠算心算协会共建，2004年正式开放并经整体升级，建筑将黑白色调江南园林与现代展陈巧妙结合。作为全球规模最大、藏品最丰富的珠算专题馆，馆内完整呈现联合国教科文组织人类非物质文化遗产“中国珠算”的千年演进，既收藏中国历代古籍、象牙玉石算盘及世界最大的巨型紫檀算盘，也展出日本、印度、俄罗斯等多国计算器具，极具跨文化趣味。",
+      "intro_long_en": "Perched on the north bank of the Haohe Moat, the China Abacus Museum (opened 2004, later renovated) is the world's largest museum devoted to the abacus and UNESCO-inscribed Chinese Zhusuan mental calculation. Its black-and-white Jiangnan courtyard architecture houses antique calculating treatises, intricate ivory and jade abacuses, a record-breaking giant rosewood abacus, and historical counting devices from Japan, India, and Russia.",
+      "visit_minutes": 75,
+      "best_time_zh": "周二至周日上午或午后，避开周一闭馆日并可与环濠河北岸漫步串联",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nantong_art_museum",
+      "city": "nantong",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "南通美术馆",
+      "name_en": "Nantong Art Museum",
+      "aliases_zh": [
+        "南通紫琅湖美术馆"
+      ],
+      "aliases_en": [
+        "Nantong Contemporary Art Museum"
+      ],
+      "address_zh": "江苏省南通市崇川区湖东路",
+      "address_en": "No. 66 Hudong Road (Zilang Lake), Chongchuan District, Nantong, Jiangsu",
+      "address_source": null,
+      "district_zh": "崇川区",
+      "nearest_metro": {
+        "station_zh": "大剧院站（南通轨道交通1号线，4号口步行可达）",
+        "station_en": null,
+        "line": null,
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nantong.gov.cn/2024-12/09/c_1051587.htm"
+        ]
+      },
+      "official_url": "https://en.nantong.gov.cn/2024-12/09/c_1051587.htm",
+      "sources": [
+        "https://en.nantong.gov.cn/2024-12/09/c_1051587.htm",
+        "https://jsnews.jschina.com.cn/jsyw/202509/t20250912_s68c38eede4b098d48e96c175.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "南通市政府英文网与中国江苏网（HTTP 200）核实紫琅湖湖东路66号馆址与大型主题展览定位；地铁1号线大剧院站4号口及日常开放时段经检索验证。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00-17:00（16:30停止入场），周一闭馆（法定节假日除外，以官方最新公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "常设公益展免费开放；热门特展或高峰期可通过官方微信公众号提前预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "紫琅湖畔当代艺术地标，与南通大剧院隔湖相望，地铁1号线大剧院站直达。",
+      "intro_short_en": "Modern waterfront art museum on Zilang Lake beside Nantong Grand Theatre.",
+      "intro_long_zh": "坐落于南通新城核心紫琅湖畔、毗邻南通大剧院的现代建筑地标，常年承办高规格中国书画、当代艺术及大运河主题等大型特展，展现“近代第一城”之外的当代城市美学。场馆空间开阔且室内恒温，非常适合作为阴雨天或炎夏午后的清凉文化备选，观展后还可沿紫琅湖滨水公园散步欣赏南通大剧院现代建筑轮廓。交通极顺畅：搭乘南通地铁1号线直达“大剧院站”4号口出站步行即抵，从濠河市中心乘地铁亦无需换乘。",
+      "intro_long_en": "Anchoring Nantong's modern Zilang Lake cultural district next to the Nantong Grand Theatre, Nantong Art Museum showcases contemporary Chinese art, calligraphy, and major touring exhibitions including Grand Canal heritage shows. Spacious and climate-controlled, it makes a serene rainy-day or midday complement to old-town heritage sites, with lakeside walks right outside.",
+      "visit_minutes": 90,
+      "best_time_zh": "周二至周日下午观展，随后沿紫琅湖散步欣赏大剧院日落建筑群",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nantong_blue_calico_museum",
+      "city": "nantong",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "南通蓝印花布博物馆",
+      "name_en": "Nantong Blue Calico Museum",
+      "aliases_zh": [
+        "蓝印花布艺术馆",
+        "南通非遗蓝印花布体验"
+      ],
+      "aliases_en": [
+        "Blue Calico Art Museum",
+        "Nantong Indigo Dyeing Museum"
+      ],
+      "address_zh": "江苏省南通市崇川区濠东路81号",
+      "address_en": "No. 81 Haodong Road, Chongchuan District, Nantong, Jiangsu",
+      "address_source": "official",
+      "district_zh": "崇川区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nantong.gov.cn/2024-09/23/c_1025575.htm",
+          "https://govt.chinadaily.com.cn/s/201807/17/WS5c1a25e8498ee2f0291e420d/nantong-blue-calico-museum.html"
+        ]
+      },
+      "official_url": "https://en.nantong.gov.cn/2018-07/17/c_369249.htm",
+      "sources": [
+        "https://en.nantong.gov.cn/2024-09/23/c_1025575.htm",
+        "https://en.nantong.gov.cn/2018-07/17/c_369249.htm",
+        "https://govt.chinadaily.com.cn/s/201807/17/WS5c1a25e8498ee2f0291e420d/nantong-blue-calico-museum.html",
+        "https://mus.museum.cn/museum/e2bcd0c9-2a1c-4372-9b7f-b399741f1ff1"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "南通市政府英文网、中国日报政务频道及中国博物馆平台 museum.cn（HTTP 200）多重核实地址濠东路81号、09:00-17:00开放时间与国家级非遗属性；手工体验具体收费未核官网统一价故不写入具体金额。",
+      "subcategory": "craft",
+      "hours_zh": "全年每日09:00-17:00（17:00停止入场）",
+      "hours_source": null,
+      "intro_short_zh": "国家级非遗南通蓝印花布传习馆，可赏千件明清古布并体验天然靛蓝印染。",
+      "intro_short_en": "National intangible heritage indigo-dyeing museum & working studio beside the Haohe River.",
+      "intro_long_zh": "由中国工艺美术大师吴元新于1997年创办、毗邻濠河东岸的专题艺术馆，系统收藏与展示数千件民间蓝印花布纹样、古布精品与传统纺车织机。南通蓝印花布印染技艺拥有近千年历史，2006年入选国家级非物质文化遗产名录，全程以天然植物靛蓝与豆粉石灰防染浆手工刻板刮浆浸染。",
+      "intro_long_en": "Founded in 1997 by master artisan Wu Yuanxin along the eastern bank of the Haohe River, this intimate museum-workshop preserves Nantong's nearly 1,000-year-old blue calico tradition (inscribed as China's National Intangible Cultural Heritage in 2006). Inside, browse vintage stenciled textiles and antique looms; outside, lengths of freshly dyed indigo-and-white cotton flutter across traditional courtyard drying racks.",
+      "booking": "none",
+      "booking_channel_zh": "常规展览免费参观；如需参与手工蓝印花布印染体验，收费项目需现场或致电0513-85108771咨询",
+      "duration_minutes": 90,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nantong_haohe_river",
+      "city": "nantong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "濠河风景区",
+      "name_en": "Haohe River Scenic Area",
+      "aliases_zh": [
+        "南通濠河风景名胜区",
+        "濠河夜游",
+        "南通古护城河"
+      ],
+      "aliases_en": [
+        "Haohe Moat",
+        "Hao River Scenic Area"
+      ],
+      "address_zh": "江苏省南通市崇川区环城濠河水域及沿岸",
+      "address_en": "Haohe Moat & Waterfront Ring, Chongchuan District, Nantong, Jiangsu",
+      "address_source": null,
+      "district_zh": "崇川区",
+      "nearest_metro": {
+        "station_zh": "）/ 友谊桥站（1号线）/ 钟秀西路站（2号线）",
+        "station_en": null,
+        "line": "和平桥站（南通轨道交通1/2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nantong.gov.cn/2025-07/30/c_1114151.htm"
+        ]
+      },
+      "official_url": "https://en.nantong.gov.cn/2025-07/30/c_1114151.htm",
+      "sources": [
+        "https://en.nantong.gov.cn/2025-07/30/c_1114151.htm",
+        "https://zt.nantong.gov.cn/zt2025/dtyw/content/7417a466-c632-472f-b743-40b1c52e09d8.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方5A级定位、10公里倒葫芦形态与历史背景由南通市政府中英文官网（S1）核实；游客中心时段与游船参考票价源自旅行平台社区信息，请以码头现场公示为准。外宾标识与外卡支付未获官方明确确认，foreigner_signals 保持 null。",
+      "subcategory": "park",
+      "hours_zh": "景区全域全天24小时免费开放；游客中心参考服务时间08:30-22:00；夜游船多于晚间开班（周一及除夕常规停航，具体班次以现场公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区滨水漫步免门票免预约；白天常规游船参考约56-60元、夜游沉浸演艺船参考约50-130元，可通过“濠河风景区”官方微信公众号或码头窗口购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "环抱南通老城的千年5A古护城河“翡翠项链”，串联博物馆群与璀璨夜游画舫。",
+      "intro_short_en": "1,000-year-old 5A moat encircling old Nantong—emerald parks.",
+      "intro_long_zh": "濠河拥有千余年历史，全长约10公里，呈倒置葫芦状环绕南通主城老区，是国内保存最为完整的古护城河之一，被誉为南通的“翡翠项链”。两岸绿荫步道串联起南通博物苑、中国珠算博物馆、蓝印花布博物馆、寺街西南营与天宁寺等核心地标，非常适合串联一日城市漫步。入夜后古桥亭台与现代天际线灯火倒映水面，搭乘画舫或演艺夜游船尤为惬意。",
+      "intro_long_en": "Looping 10 km around central Nantong in an inverted-gourd silhouette, the 1,000-year-old Haohe River is one of China's best-preserved historic moats and a national 5A scenic area. Free riverside walkways link Nantong Museum, the China Abacus Museum, the Blue Calico Museum, Tianning Temple, and Sijie Historic District into an effortless walking loop.",
+      "visit_minutes": 150,
+      "best_time_zh": "春秋季傍晚17:30-21:00最佳，可先沿河漫步观日落再乘夜游船赏灯景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nantong_holiday_inn_oasis",
+      "city": "nantong",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "南通绿洲国际假日酒店",
+      "name_en": "Holiday Inn Nantong Oasis International",
+      "aliases_zh": [
+        "绿洲国际假日酒店",
+        "南通假日酒店"
+      ],
+      "aliases_en": [
+        "Holiday Inn Nantong Oasis Centre"
+      ],
+      "address_zh": "江苏省南通市崇川区北大街199号",
+      "address_en": "No. 199 North Street (Beidajie), Chongchuan District, Nantong, Jiangsu",
+      "address_source": "official",
+      "district_zh": "崇川区",
+      "nearest_metro": {
+        "station_zh": "2号口）/ 北大街站（2号线1号口）",
+        "station_en": null,
+        "line": "长岸站（南通轨道交通2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/holidayinn/hotels/us/en/nantong/ntgoc/hoteldetail"
+        ]
+      },
+      "official_url": "https://www.ihg.com/holidayinn/hotels/us/en/nantong/ntgoc/hoteldetail",
+      "sources": [
+        "https://www.ihg.com/holidayinn/hotels/us/en/nantong/ntgoc/hoteldetail",
+        "https://www.ihg.com/holidayinn/hotels/cn/zh/nantong/ntgoc/hoteldetail"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "IHG 官方中英文物业页（ntgoc）核实北大街199号地址与国际品牌服务；近邻地铁2号线长岸站与北大街站经旅行平台核实。按规范不记录浮动房价。",
+      "subcategory": "international_hotel",
+      "intro_short_zh": "地铁2号线旁的IHG国际假日酒店，衔接南通站与濠河市区极为顺手，外宾入住省心。",
+      "intro_short_en": "Reliable IHG Holiday Inn right by Metro Line 2—easy transit to Nantong Station & downtown.",
+      "intro_long_zh": "位于崇川区北大街199号，是洲际酒店集团（IHG）在南通老城北翼布局的国际品牌酒店，最大交通优势在于紧邻南通轨道交通2号线长岸站（2号口）与北大街站（1号口），乘地铁向北可快捷衔接国铁南通站，向南几站即达濠河风景区与和平桥换乘枢纽，前往唐闸古镇亦很近。",
+      "intro_long_en": "Located at No. 199 North Street (Beidajie) in Chongchuan District, Holiday Inn Nantong Oasis International combines dependable IHG global standards with standout metro connectivity right beside Nantong Metro Line 2 (Chang'an Station Exit 2 & Beidajie Station Exit 1). Hop Line 2 north directly to Nantong Railway Station, south to the Haohe River and Hepingqiao interchange, or take a short taxi to Tangzha Industrial Heritage Town.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nantong_intercontinental",
+      "city": "nantong",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "南通滨江洲际酒店",
+      "name_en": "InterContinental Nantong",
+      "aliases_zh": [
+        "滨江洲际酒店",
+        "南通洲际酒店"
+      ],
+      "aliases_en": [
+        "InterContinental Nantong by IHG"
+      ],
+      "address_zh": "江苏省南通市崇川区跃龙南路508号",
+      "address_en": "No. 508 Yuelong South Road, Chongchuan District, Nantong, Jiangsu 226004",
+      "address_source": "official",
+      "district_zh": "崇川区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/nantong/ntgha/hoteldetail/directions",
+          "https://www.ihg.com/intercontinental/hotels/us/en/nantong/ntgha/hoteldetail/amenities"
+        ]
+      },
+      "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/nantong/ntgha/hoteldetail/directions",
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/us/en/nantong/ntgha/hoteldetail/directions",
+        "https://www.ihg.com/intercontinental/hotels/us/en/nantong/ntgha/hoteldetail/amenities"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "IHG 官方英文物业页（ntgha）核实英文地址、邮编226004、餐厅与康体配套及国际外宾直订标准；按规范不写入浮动房价。",
+      "subcategory": "luxury_hotel",
+      "intro_short_zh": "滨江狼山畔IHG旗舰奢华酒店，外宾直订友好、国际卡通用",
+      "intro_short_en": "Flagship IHG luxury waterfront hotel near Langshan with English booking, foreign cards.",
+      "intro_long_zh": "坐落于崇川区跃龙南路508号滨江风情带，紧邻狼山风景名胜区与长江生态岸线，是南通外宾口碑最稳妥的国际奢华酒店之选。作为洲际酒店集团（IHG）旗下旗舰物业，酒店提供全球英文官网直订、国际信用卡支付（Visa/MasterCard/AmEx等）、规范外宾护照登记与英语前台服务，并配备彩丰楼中餐厅、全日制西餐厅、日料、室内泳池、健身中心与水疗桑拿等完善设施。",
+      "intro_long_en": "Set along the Yangtze waterfront at No. 508 Yuelong South Road near Langshan Scenic Area, InterContinental Nantong is the city's premier international luxury stay. Backed by IHG's global English booking portal, foreign credit card acceptance, smooth passport check-in, and English-capable service, it features multiple dining venues (including Cai Feng Lou Chinese restaurant, all-day Western dining, and Japanese cuisine) plus an indoor pool.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": null,
+      "accepts_foreigners": true,
+      "foreign_service": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nantong_langshan",
+      "city": "nantong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "狼山风景名胜区",
+      "name_en": "Langshan Mountain Scenic Area",
+      "aliases_zh": [
+        "南通狼山",
+        "狼山森林公园",
+        "广教寺",
+        "支云塔"
+      ],
+      "aliases_en": [
+        "Wolf Mountain",
+        "Langshan Hill",
+        "Guangjiao Temple"
+      ],
+      "address_zh": "江苏省南通市崇川区狼山风景名胜区",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "崇川区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nantong.gov.cn/2026-04/30/c_630777.htm"
+        ]
+      },
+      "official_url": "https://en.nantong.gov.cn/2026-04/30/c_630777.htm",
+      "sources": [
+        "https://en.nantong.gov.cn/2026-04/30/c_630777.htm",
+        "https://en.nantong.gov.cn/2026-10/20/c_1220928.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "4A级地位、1400年佛教历史及滨江景观由南通市政府英文网（S1）核实；精确门牌号未在检索中明确确认故 address_zh 留 null；淡旺季票价与开放时段参考景区票务与旅行社区资料，入园前请以官方最新公示为准。",
+      "subcategory": "park",
+      "hours_zh": "常规约07:30-17:00（约16:30停止入园，具体依季节与入口公示微调）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 70,
+        "closed_weekdays": [],
+        "booking_channel_zh": "通过“南通狼山森林公园”官方微信公众号实名分时预约购票（参考旺季2-5月/9-10月约70元、淡季约50元，含广教寺；索道另计）",
+        "booking_url": null
+      },
+      "intro_short_zh": "濒临长江入海口的千年佛教名山，登广教寺支云塔远眺浩瀚江天。",
+      "intro_short_en": "Storied Buddhist hill overlooking the lower Yangtze.",
+      "intro_long_zh": "海拔约109米的狼山虽不高峻，却凭借屹立江海平原之巅的开阔视野位列南通“五山”之首，也是拥有1400余年历史的中国佛教名山。依山层叠而建的广教寺始建于唐代（669年），山顶标志性的支云塔登高可俯瞰浩荡长江航道与滨江森林花海。景区对含免票在内的各类游客普遍实行实名预约入园，外籍旅客请随身携带护照原件并在微信“南通狼山森林公园”提前预约或现场人工窗口协助办理。",
+      "intro_long_en": "Rising ~109 meters above the flat Yangtze Delta plains, Langshan ('Wolf Mountain') is the centerpiece of Nantong's Five Hills and a Buddhist landmark with over 1,400 years of history. Climb forested steps through tiered Guangjiao Temple (founded 669 AD) to summit Zhiyun Pagoda for wide-open views of Yangtze River shipping lanes and riverside parkland.",
+      "visit_minutes": 150,
+      "best_time_zh": "春秋季晴朗上午（08:00-11:00）登山光线通透且江面视野清晰，秋季山林彩叶尤佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nantong_museum",
+      "city": "nantong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南通博物苑",
+      "name_en": "Nantong Museum",
+      "aliases_zh": [
+        "张謇故居濠南别业",
+        "中国第一座公共博物馆"
+      ],
+      "aliases_en": [
+        "Nantong Museum (1905)",
+        "Haonan Villa"
+      ],
+      "address_zh": "江苏省南通市崇川区濠南路",
+      "address_en": "No. 19 Haonan Road, Chongchuan District, Nantong, Jiangsu",
+      "address_source": null,
+      "district_zh": "崇川区",
+      "nearest_metro": {
+        "station_zh": "友谊桥站（南通轨道交通1号线，4号口向东步行约800米）",
+        "station_en": null,
+        "line": null,
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nantong.gov.cn/2023-03/07/c_864259.htm",
+          "https://en.nantong.gov.cn/2024-10/18/c_1037029.htm"
+        ]
+      },
+      "official_url": "https://en.nantong.gov.cn/2023-03/07/c_864259.htm",
+      "sources": [
+        "https://en.nantong.gov.cn/2023-03/07/c_864259.htm",
+        "https://en.nantong.gov.cn/2024-10/18/c_1037029.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "南通市政府英文官网（S1）与维基百科核实1905年创馆史、张謇与濠南别业；官网 ntmuseum.com 因 HTTPS 握手异常未列入 HTTPS 来源，改用经验证 HTTP 200 的官方英文市政府专页。",
+      "subcategory": "museum",
+      "hours_zh": "园林景观区06:00-18:00（17:30停入）；室内陈列展馆周二至周日09:00-17:00（16:30停入），每周一闭馆（国家法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "主展馆及常规展厅免门票免预约；苑内濠南别业参考门票约10元（现场核实）；节假日高峰建议关注“南通博物苑”官方微信公众号查询分时预约公告",
+        "booking_url": null
+      },
+      "intro_short_zh": "1905年张謇创办的中国第一座公共博物馆，融江南园林、近代建筑与濠南别业于一体。",
+      "intro_short_en": "China's first autonomous public museum (1905), blending garden grounds.",
+      "intro_long_zh": "坐落于濠河之畔的南通博物苑由晚清状元实业家、教育家张謇于1905年创办，是中国博物馆事业的发祥地。全苑独创“苑馆合一”布局，将传统中国园林、植物动物标本园区与南馆、中馆、北馆等早期西式折衷主义展馆巧妙融合，并完整保留张謇旧居“濠南别业”。对外国深度游旅客而言，这里不仅是理解中国近代化转型与实业救国思想的最佳现场课堂，步行即可无缝衔接濠河风光带与蓝印花布博物馆。",
+      "intro_long_en": "Founded in 1905 along the Haohe Moat by scholar-industrialist and reformer Zhang Jian, Nantong Museum is celebrated as China's very first domestically established public museum. Rather than a single building, the leafy campus merges classical Chinese garden pavilions with early 20th-century Western-influenced exhibition halls and Haonan Villa, Zhang Jian's preserved former residence.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周五上午09:00开馆后入苑，先游静谧园林与南中北馆再参观濠南别业",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nantong_railway_station",
+      "city": "nantong",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "南通站",
+      "name_en": "Nantong Railway Station",
+      "aliases_zh": [
+        "南通火车站"
+      ],
+      "aliases_en": [
+        "Nantong Train Station"
+      ],
+      "address_zh": "江苏省南通市崇川区永兴大道（南通火车站）",
+      "address_en": "Yongxing Avenue, Chongchuan District, Nantong, Jiangsu",
+      "address_source": null,
+      "district_zh": "崇川区",
+      "nearest_metro": {
+        "station_zh": "南通火车站（南通轨道交通2号线北广场无缝换乘）",
+        "station_en": null,
+        "line": null,
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.ntrailway.com/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.ntrailway.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "南通轨道交通官网（HTTP 200）、12306英文官网与维基百科核实永兴大道位置及地铁2号线北广场无缝换乘。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nantong_shuihui_garden",
+      "city": "nantong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "水绘园",
+      "name_en": "Shuihui Garden",
+      "aliases_zh": [
+        "如皋水绘园",
+        "水绘园风景区"
+      ],
+      "aliases_en": [
+        "Shuihuiyuan Garden",
+        "Rugao Shuihui Garden"
+      ],
+      "address_zh": "江苏省南通市如皋市碧霞路",
+      "address_en": "No. 299 Bixia Road, Rugao, Nantong, Jiangsu",
+      "address_source": null,
+      "district_zh": "如皋市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nantong.gov.cn/2025-07/17/c_1109736.htm"
+        ]
+      },
+      "official_url": "https://en.nantong.gov.cn/2025-07/17/c_1109736.htm",
+      "sources": [
+        "https://en.nantong.gov.cn/2025-07/17/c_1109736.htm",
+        "https://www.rugao.gov.cn/rgsrmzf/sgkxj/content/fdc6c763-035e-426f-9964-ed274e2a15d1.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "南通市政府英文网与如皋市政府官网（HTTP 200）核实4A级景区、全国文保地位、400年历史及27万平方米规模；门牌碧霞路299号及08:00-17:00开放时段源自旅行平台交叉核实。",
+      "subcategory": "park",
+      "hours_zh": "08:00-17:00（16:30停止入园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "实行免费开放政策，通常需通过水绘园官方微信公众号提前实名预约（具体以景区当日公示为准，外宾携护照现场窗口核验协助）",
+        "booking_url": null
+      },
+      "intro_short_zh": "如皋400年明清徽派水景名园，以冒辟疆与董小宛传奇及如派盆景闻名海内。",
+      "intro_short_en": "400-year-old Ming-Qing waterscape garden in Rugao famed for Huizhou architecture &.",
+      "intro_long_zh": "坐落于如皋古城东北隅的水绘园始建于明代万历年间，占地约27万平方米，为国家4A级景区及全国重点文物保护单位，被古园林大师陈从周誉为“徽派园林海内孤本”。园因明末名士冒辟疆与秦淮才女董小宛栖隐传奇而享誉“天下第一情侣园”，以水为绘，粉墙黛瓦、回廊水榭与百年如派古盆景相映成画，游客密度远低于苏州热门园林，体验极为清幽雅致。",
+      "intro_long_en": "Tucked in the northeast corner of historic Rugao (a county-level city under Nantong), 400-year-old Shuihui Garden is a national 4A landmark and protected heritage site praised by master scholar Chen Congzhou as China's sole surviving grand Huizhou-style waterscape garden.",
+      "visit_minutes": 120,
+      "best_time_zh": "3-4月玉兰花期或9-11月秋高气爽时上午游园，光线柔和且游人稀少",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nantong_sijie_xinanying",
+      "city": "nantong",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "寺街·西南营历史文化街区",
+      "name_en": "Sijie–Xinanying Historic Cultural District",
+      "aliases_zh": [
+        "寺街历史文化街区",
+        "西南营历史文化街区",
+        "南通老城巷弄"
+      ],
+      "aliases_en": [
+        "Sijie Historical Block",
+        "Xinanying Historic District"
+      ],
+      "address_zh": "江苏省南通市崇川区人民中路北侧（寺街与西南营历史文化街区）",
+      "address_en": "North of Renmin Middle Road (Sijie & Xinanying Historic Blocks), Chongchuan District, Nantong",
+      "address_source": null,
+      "district_zh": "崇川区",
+      "nearest_metro": {
+        "station_zh": "和平桥站（南通轨道交通1/2号线，步行约5分钟可达）",
+        "station_en": null,
+        "line": null,
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nantong.gov.cn/2025-07/10/c_1106672.htm"
+        ]
+      },
+      "official_url": "https://en.nantong.gov.cn/2025-07/10/c_1106672.htm",
+      "sources": [
+        "https://en.nantong.gov.cn/2025-07/10/c_1106672.htm",
+        "https://js.chinadaily.com.cn/a/202502/03/WS67a06c39a310be53ce3f4093.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "南通市政府英文网与中国日报江苏频道（HTTP 200）核实街区历史风貌与文旅更新定位；地铁和平桥站步行路线及商铺时段参考旅行社区核实。",
+      "subcategory": "street",
+      "hours_zh": "历史街区全天24小时免费开放；沿街展馆、手作店与小吃商铺参考营业时间约09:00-18:00",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式老城街区，免门票免预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "毗邻天宁寺与濠河的南通老城活态巷弄，保留民国砖雕门楼、市井烟火与非遗小店。",
+      "intro_short_en": "Atmospheric old-town lanes beside Tianning Temple & Haohe—Republican courtyards.",
+      "intro_long_zh": "紧邻人民中路与濠河风景区的寺街和西南营，是南通主城区历史肌理保存最深厚的两大古街区。青石窄巷内交织着明清格局、民国砖雕门楼、传统院落民居以及新近入驻的非遗手作铺、咖啡馆与在地风味小吃，生活气息浓郁而克制，没有过度仿古的商业喧嚣。傍晚时分漫步其间，还能听到临近天宁寺的暮鼓回响与华灯初上的老街光影。",
+      "intro_long_en": "Just steps from the Haohe Moat and Renmin Middle Road, neighboring Sijie and Xinanying form the most atmospheric historic quarters of central Nantong. Narrow lanes preserve Republican-era brick gateways, traditional courtyard homes, local snack stalls, and emerging craft studios alongside everyday neighborhood life. Visit in late afternoon as evening drums sound from nearby Tianning Temple and lanterns warm the alleys.",
+      "visit_minutes": 90,
+      "best_time_zh": "下午15:30-18:30漫步拍摄老巷光影，傍晚顺路逛濠河夜景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nantong_tangzha_town",
+      "city": "nantong",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "唐闸古镇与大生纱厂旧址",
+      "name_en": "Tangzha Ancient Town & Dasheng Cotton Mill Historic Site",
+      "aliases_zh": [
+        "唐闸民族工业风情小镇",
+        "唐闸北市景区",
+        "1895文化创意产业园",
+        "大生纱厂钟楼"
+      ],
+      "aliases_en": [
+        "Tangjiazha Industrial Heritage Town",
+        "Dasheng Cotton Mill",
+        "1895 Cultural & Creative Park"
+      ],
+      "address_zh": "江苏省南通市崇川区唐闸镇河东路与棉机路交叉口附近（通扬运河畔）",
+      "address_en": "Near Hedong Road & Mianji Road (along the Tongyang Canal), Tangzha, Chongchuan District, Nantong",
+      "address_source": null,
+      "district_zh": "崇川区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.nantong.gov.cn/2024-04/25/c_982088.htm"
+        ]
+      },
+      "official_url": "https://en.nantong.gov.cn/2024-04/25/c_982088.htm",
+      "sources": [
+        "https://en.nantong.gov.cn/2024-04/25/c_982088.htm",
+        "https://tzb.nantong.gov.cn/nttzb/ttjd/content/0314aeba-1353-4a46-b1f9-ae3d9f3a8be8.html",
+        "https://cn.chinadaily.com.cn/a/202404/22/WS66261073a3109f7860dda703.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "南通市政府英文网、南通市委统战部官网及中国日报（HTTP 200）核实唐闸近代工业遗产地位与大生纱厂核心遗存；内部小展馆具体闭馆日与收费标准未获官网统一表故保留提示以现场为准。",
+      "subcategory": "history",
+      "hours_zh": "古镇公共街区全天免费开放；内部专题展馆通常约09:00-17:00开放（具体以各馆现场公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古镇街区免大门票免预约；内部个别专题展馆或体验项目可能需现场核实开放与收费政策",
+        "booking_url": null
+      },
+      "intro_short_zh": "“中国近代工业遗存第一镇”，1895年张謇创办大生纱厂开启民族工业活态博物馆。",
+      "intro_short_en": "Living museum of China's 1895 industrial dawn—red-brick Dasheng Cotton Mill.",
+      "intro_long_zh": "地处通扬运河与港闸河交汇处的唐闸古镇，被建筑学界誉为“中国近代工业遗存第一镇”。1895年张謇在此创办大生纱厂，并陆续兴建面粉厂、油厂、码头与工人居住区，构建起中国最早的近代民族工业镇格局。如今漫步其间，仍可见红砖钟楼、大生公事厅、汤家巷老街、大达公电碾米机公司旧址与活化改造的1895文化创意产业园，兼具沧桑工业肌理与静谧运河水乡风貌",
+      "intro_long_en": "Set at the confluence of the Tongyang and Gangzha canals, Tangzha is hailed by Chinese architectural historians as the 'First Town of Modern Chinese Industrial Heritage.' Here in 1895, Zhang Jian built the Dasheng Cotton Mill alongside flour mills, docks, and planned worker quarters—creating an extraordinarily intact industrial ecosystem.",
+      "visit_minutes": 120,
+      "best_time_zh": "午后14:00-17:00漫步运河畔红砖厂区与老街巷，夕阳斜照钟楼与老厂房极具历史质感",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nantong_west_station",
+      "city": "nantong",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "南通西站",
+      "name_en": "Nantong West Railway Station",
+      "aliases_zh": [
+        "高铁南通西站",
+        "南通西高铁站"
+      ],
+      "aliases_en": [
+        "Nantongxi Railway Station",
+        "Nantong West HSR Station"
+      ],
+      "address_zh": "江苏省南通市通州区平潮镇（国铁南通西站综合交通枢纽）",
+      "address_en": "Pingchao Town, Tongzhou District, Nantong, Jiangsu",
+      "address_source": null,
+      "district_zh": "通州区",
+      "nearest_metro": {
+        "station_zh": "南通西站（南通轨道交通1号线无缝换乘）",
+        "station_en": null,
+        "line": null,
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.ntrailway.com/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.ntrailway.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "12306官方平台、南通轨道交通官网（HTTP 200）及维基百科核实沪苏通高铁地位、通州平潮区位及地铁1号线无缝接驳；站内实景英文导视与外卡窗口未单点核实故 foreigner_signals 布尔项保持 null。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_nantong_xingdong_airport",
+      "city": "nantong",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "南通兴东国际机场",
+      "name_en": "Nantong Xingdong International Airport",
+      "aliases_zh": [
+        "南通机场",
+        "兴东机场"
+      ],
+      "aliases_en": [
+        "Nantong Airport",
+        "NTG Airport"
+      ],
+      "address_zh": "江苏省南通市通州区兴东街道",
+      "address_en": "Xingdong Subdistrict, Tongzhou District, Nantong, Jiangsu",
+      "address_source": null,
+      "district_zh": "通州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ntcaac.com/",
+          "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html"
+        ]
+      },
+      "official_url": "https://www.ntcaac.com/",
+      "sources": [
+        "https://www.ntcaac.com/",
+        "https://zp.ntcaac.com/index.php/service/17",
+        "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+        "https://ka.sz.gov.cn/gzcy/ywzsk/tgzy/content/post_12152387.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "南通机场集团官网（HTTP 200）、国家移民管理局与深圳口岸办240小时口岸名录（HTTP 200）交叉核实NTG机场区位、非240小时直接入境口岸资格及江苏允许跨区停留规则。",
+      "hub_type": "airport",
+      "code": "NTG",
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

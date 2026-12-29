@@ -1,0 +1,294 @@
+{
+  "version": "g2c-places.1",
+  "city": "chizhou",
+  "places": [
+    {
+      "id": "pl_chz_guniujiang_shitai",
+      "city": "chizhou",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "石台牯牛降景区（龙门景区）",
+      "name_en": "Shitai Guniujiang Scenic Area (Longmen)",
+      "aliases_zh": [
+        "牯牛降",
+        "西黄山"
+      ],
+      "aliases_en": [
+        "Guniujiang National Nature Reserve",
+        "West Huangshan"
+      ],
+      "address_zh": "安徽省池州市石台县大演乡新农村",
+      "address_en": "Xinnong Village, Dayan Township, Shitai County, Chizhou, Anhui",
+      "address_source": null,
+      "district_zh": "石台县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.guniujiang.com/info.php?class_id=103"
+        ]
+      },
+      "official_url": "https://www.guniujiang.com/info.php?class_id=103",
+      "sources": [
+        "https://www.guniujiang.com/info.php?class_id=103"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "距池州市区约1.5小时车程，需换乘景区内部接驳车入谷。",
+      "subcategory": "park",
+      "hours_zh": "08:00-17:00（17:00停止入园，以官方当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 90,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区官网/微信公众号或现场购票（旺季参考90元、淡季约60元，须另配景区接驳车票）",
+        "booking_url": "https://www.guniujiang.com/info.php?class_id=103"
+      },
+      "intro_short_zh": "被誉为“西黄山”的国家级自然保护区，以翡翠碧潭、严家古村与原始森林溪谷闻名。",
+      "intro_short_en": "Dubbed 'West Huangshan', this lush nature reserve in selenium-rich Shitai County offers.",
+      "intro_long_zh": "石台牯牛降地处黄山山脉向西延伸的主体段，保存完好的中亚热带原始森林生态系统，主游览区龙门景区以清澈碧绿的龙门潭、四叠瀑布、鸳鸯潭以及徽派严家古村著称。周边石台县为知名富硒康养山乡，极适合夏季避暑轻徒步并品尝石台一品锅。",
+      "intro_long_en": "Part of the western extension of the Huangshan range, Shitai Guniujiang protects pristine subtropical forests and crystalline mountain streams. Along the Longmen trail, visitors walk past jade-green Longmen Pool, multi-tier waterfalls, and the historic Yan Family Village in renowned selenium-rich Shitai County.",
+      "visit_minutes": 180,
+      "best_time_zh": "5至10月丰水避暑季溪潭颜色最通透；建议从池州市区包车或自驾往返",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_chz_jiuhuashan_hsr_station",
+      "city": "chizhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "九华山站（池黄高铁站）",
+      "name_en": "Jiuhuashan High-Speed Railway Station",
+      "aliases_zh": [
+        "高铁九华山站"
+      ],
+      "aliases_en": [
+        "Jiuhuashan HSR Station"
+      ],
+      "address_zh": "安徽省池州市青阳县蓉城镇牌楼村",
+      "address_en": "Pailou Village, Rongcheng Town, Qingyang County, Chizhou, Anhui",
+      "address_source": null,
+      "district_zh": "青阳县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.chinanews.com.cn/cj/2020/12-22/9368796.shtml",
+      "sources": [
+        "https://www.chinanews.com.cn/cj/2020/12-22/9368796.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "若需先游览池州市区平天湖、杏花村或池州博物馆，则池州站更为顺路。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_chz_jiuhuashan_scenic",
+      "city": "chizhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "九华山风景名胜区（世界地质公园）",
+      "name_en": "Mount Jiuhua Scenic Area (Jiuhuashan UNESCO Global Geopark)",
+      "aliases_zh": [
+        "九华山",
+        "九华山柯村换乘中心"
+      ],
+      "aliases_en": [
+        "Jiuhuashan",
+        "Mount Jiuhua"
+      ],
+      "address_zh": "安徽省池州市青阳县九华山风景区（柯村游客服务中心换乘入山）",
+      "address_en": "Jiuhuashan Scenic Area (Kecun Visitor Transfer Center), Qingyang County, Chizhou, Anhui",
+      "address_source": null,
+      "district_zh": "青阳县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.unesco.org/en/iggp/jiuhuashan-unesco-global-geopark"
+        ]
+      },
+      "official_url": "https://www.unesco.org/en/iggp/jiuhuashan-unesco-global-geopark",
+      "sources": [
+        "https://www.unesco.org/en/iggp/jiuhuashan-unesco-global-geopark",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34901&curId=10",
+        "https://www.china-npa.org/info/1446.jspx"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "景区官网域名为 www.jiuhuashan.gov.cn；入寺请着装得体、尊重宗教礼仪，多数寺院约17:00关闭殿门。",
+      "subcategory": "park",
+      "hours_zh": "景区全天开放（核心寺庙常规开放08:00-17:00，索道约07:00-17:00，以现场公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 190,
+        "closed_weekdays": [],
+        "booking_channel_zh": "官方渠道或柯村游客服务中心实名购票（旺季参考190元、淡季140元；景区交通车联票另购约50元/人）",
+        "booking_url": null
+      },
+      "intro_short_zh": "中国佛教四大名山之一与联合国教科文组织世界地质公园",
+      "intro_short_en": "One of China's Four Sacred Buddhist Mountains and a UNESCO Global Geopark.",
+      "intro_long_zh": "九华山位于池州市青阳县境内，是地藏王菩萨道场，素有“莲花佛国”“秀甲江南”之誉，并入选联合国教科文组织世界地质公园。山间奇峰竞秀、云雾缭绕，核心区分布化城寺、肉身宝殿、百岁宫、天台寺与花台自然奇峰。除淡季部分时段外，社会车辆通常须停放于山下柯村换乘中心并改乘景区环保巴士进山。",
+      "intro_long_en": "Sacred to Kshitigarbha (Dizang Bodhisattva), Mount Jiuhua rises in dramatic granite peaks above Chizhou's Qingyang County. Nearly 90 Ming- and Qing-era temples nestle inside its mountain basin and along cliff ledges. Most visitors park or arrive at Kecun Visitor Center at the foot of the mountain and transfer onto mandatory eco-buses to reach Jiuhua Street and upper cableways.",
+      "visit_minutes": 480,
+      "best_time_zh": "春赏高山杜鹃、秋观红叶与云海（10-11月最清朗）；避开农历大香期及黄金周极高客流",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_chz_pingtian_lake",
+      "city": "chizhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "平天湖国家湿地公园",
+      "name_en": "Pingtian Lake National Wetland Park",
+      "aliases_zh": [
+        "平天湖风景区",
+        "齐山平天湖"
+      ],
+      "aliases_en": [
+        "Pingtian Lake",
+        "Pingtianhu Wetland"
+      ],
+      "address_zh": "安徽省池州市贵池区平天湖路与秋浦东路沿线",
+      "address_en": "Pingtianhu Road / East Qiupu Road, Guichi District, Chizhou, Anhui",
+      "address_source": null,
+      "district_zh": "贵池区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.chinanews.com.cn/cj/2020/12-22/9368796.shtml",
+      "sources": [
+        "https://www.chinanews.com.cn/cj/2020/12-22/9368796.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "湖岸平天半岛大酒店等临湖住宿视野开阔，适合在池州市区过夜中转的旅客。",
+      "subcategory": "park",
+      "hours_zh": "全天24小时开放（水上项目及内部观光车按运营时间另收费）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "免大门票开放式湖滨生态湿地公园",
+        "booking_url": null
+      },
+      "intro_short_zh": "因李白“水如一匹练，此地即平天”诗句得名的池州城市大湖，水域开阔且免费环湖漫游。",
+      "intro_short_en": "A vast urban freshwater lake named from a poem by Tang poet Li Bai.",
+      "intro_long_zh": "平天湖紧邻池州市区东部，水面宽阔如镜（水域面积约为杭州西湖的1.5倍），唐代诗仙李白泛舟秋浦时曾吟咏“水如一匹练，此地即平天”。湖畔建有望华楼、莲花台、环湖生态绿道及水上栈道，与南侧齐山山影相映，是抵达池州市区后放空看落日与骑行的绝佳免费空间。",
+      "intro_long_en": "Bordering downtown Chizhou, Pingtian Lake spans roughly 1.5 times the area of Hangzhou's West Lake and draws its name from Tang poet Li Bai's verses. Its lakeside greenways, viewing pavilions, and mountain backdrop make it a tranquil, cost-free stop for cycling, birdwatching, or sunset walks.",
+      "visit_minutes": 120,
+      "best_time_zh": "傍晚16:30-19:00观湖面夕照及城市天际线最惬意",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_chz_xinghua_village",
+      "city": "chizhou",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "池州杏花村文化旅游区",
+      "name_en": "Chizhou Xinghua Village Cultural Tourism Area",
+      "aliases_zh": [
+        "杏花村",
+        "杜牧杏花村"
+      ],
+      "aliases_en": [
+        "Apricot Blossom Village"
+      ],
+      "address_zh": "安徽省池州市贵池区杏花大道",
+      "address_en": "No. 108 Xinghua Avenue, Guichi District, Chizhou, Anhui",
+      "address_source": null,
+      "district_zh": "贵池区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.chinanews.com.cn/cj/2020/12-22/9368796.shtml",
+      "sources": [
+        "https://www.chinanews.com.cn/cj/2020/12-22/9368796.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "公开平台对园区门票报价存在40元与88元等不同套餐口径，价格留null，请以入园当日现场政策为准。",
+      "subcategory": "park",
+      "hours_zh": "08:00-17:30（17:00停止入场，以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "现场购票或在线旅游平台购票（不同子区域与活动期票价存在浮动，以当日窗口公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "因唐代诗人杜牧名作《清明》扬名的诗意田园景区，融合酒文化、茶俗与江南杏林风光。",
+      "intro_short_en": "A poetic countryside park immortalized by Tang poet Du Mu's classic Qingming verse.",
+      "intro_long_zh": "池州杏花村文化旅游区位于贵池区西郊，晚唐诗人杜牧任池州刺史时写下“借问酒家何处有，牧童遥指杏花村”的千古绝唱。园区结合江南水乡田园、古井酒坊、十里杏林与徽派诗意景观，适合在池州市区安排半日轻松文化漫步。",
+      "intro_long_en": "Located on the western edge of Chizhou, Xinghua Village draws its literary fame from Tang governor-poet Du Mu's renowned poem 'Qingming'. Its apricot orchards, traditional wine-making exhibits, and quiet waterside lanes make for an easy half-day cultural excursion from downtown.",
+      "visit_minutes": 120,
+      "best_time_zh": "3月下旬至4月中旬清明赏花期意境最佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

@@ -1,0 +1,812 @@
+{
+  "version": "g2c-places.1",
+  "city": "xuzhou",
+  "places": [
+    {
+      "id": "pl_xz_guanyin_airport",
+      "city": "xuzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "徐州观音国际机场",
+      "name_en": "Xuzhou Guanyin International Airport",
+      "aliases_zh": [
+        "观音机场",
+        "徐州机场"
+      ],
+      "aliases_en": [
+        "Xuzhou Airport",
+        "XUZ Airport"
+      ],
+      "address_zh": "江苏省徐州市睢宁县双沟镇（距徐州市中心东南约45公里）",
+      "address_en": "Shuanggou Town, Suining County (approx. 45 km southeast of downtown), Xuzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "睢宁县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.xzairport.com/",
+          "https://www.xzairport.com/chengji.aspx?id=13"
+        ]
+      },
+      "official_url": "https://www.xzairport.com/",
+      "sources": [
+        "https://www.xzairport.com/",
+        "https://www.xzairport.com/chengji.aspx?id=13"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "具体航站楼航班划分与大巴时刻可能随航季调整，出行前请登录官方站点 xzairport.com 核实。",
+      "hub_type": "airport",
+      "code": "XUZ",
+      "terminals": [
+        {
+          "name": "T1",
+          "note_zh": "曾实施改扩建工程；具体当日航班与国际/国内值机分配请以 xzairport.com 实时动态为准。",
+          "note_en": "Renovated terminal building; check xzairport.com or your airline for live terminal assignment."
+        },
+        {
+          "name": "T2",
+          "note_zh": "主要航站楼区域，楼前停车场设空铁接驳专线及市区机场巴士乘车点。",
+          "note_en": "Primary passenger terminal area with curbside stops for rail-link shuttles and city airport buses."
+        }
+      ],
+      "to_city_zh": [
+        "空铁联运：于航站楼楼前停车场乘接驳专线（参考3元，发车配合高铁时刻）至1.5公里外「观音机场站」，乘动车约15分钟达徐州东站再换乘地铁1/6号线。",
+        "机场巴士：往返徐州汽车总站/老火车站（参考票价约25元）及徐州东站方向，咨询电话 0516-83707677，可在「徐州空港巴士」公众号查实时班次。",
+        "出租车/网约车：至徐州东站或市中心车程约45-60分钟（参考车费约100-150元）。"
+      ],
+      "to_city_en": [
+        "Air-Rail transfer: Ride the shuttle bus (~CNY 3, timed to train departures) 1.5 km to Guanyin Airport Railway Station, then take a ~15-min train to Xuzhou East for Metro Lines 1/6.",
+        "Airport Bus: Coaches run to downtown Xuzhou Coach Terminal (~CNY 25) and Xuzhou East; confirm schedules via hotline 0516-83707677.",
+        "Taxi / DiDi: Roughly 45–60 minutes to Xuzhou East or downtown (approx. CNY 100–150)."
+      ],
+      "foreigner_tips_zh": [
+        "空铁接驳车并非每分钟流水发车而是按高铁班次配合运行，赶航班或接驳高铁请至少预留45-60分钟缓冲时间。",
+        "若往返北京、上海、南京、郑州或西安，乘坐京沪/徐兰高铁直达徐州东站往往比飞抵观音机场更省时便捷。"
+      ],
+      "foreigner_tips_en": [
+        "The shuttle between the terminal and Guanyin Airport Railway Station runs on train-matched intervals rather than continuously—build at least 45–60 minutes of buffer.",
+        "For travel from Beijing, Shanghai, Nanjing, Zhengzhou, or Xi'an, direct HSR trains to Xuzhou East are usually faster door-to-door than flying into XUZ."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xz_guishan_han_tomb",
+      "city": "xuzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "龟山汉墓（龟山景区）",
+      "name_en": "Guishan Han Tomb",
+      "aliases_zh": [
+        "龟山景区",
+        "楚襄王刘注墓"
+      ],
+      "aliases_en": [
+        "Turtle Mountain Han Tomb",
+        "Tomb of Liu Zhu, King of Chu"
+      ],
+      "address_zh": "江苏省徐州市鼓楼区襄王北路",
+      "address_en": "3 North Xiangwang Road, Gulou District, Xuzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.news.cn/politics/20250214/ad830c4cb7054d9bae446f3ccf98ccd5/c.html"
+        ]
+      },
+      "official_url": "https://www.news.cn/politics/20250214/ad830c4cb7054d9bae446f3ccf98ccd5/c.html",
+      "sources": [
+        "https://www.news.cn/politics/20250214/ad830c4cb7054d9bae446f3ccf98ccd5/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 国家级文物遗址（official_only: true, partner_links: false）。景区远离地铁线，打车前往最省时；墓道内部偏凉且光线柔和，建议请讲解或租用语音导览以理解「塞石防盗」与「平行误差」等工程奇观，出行前请核对当日票价与开放时间。",
+      "subcategory": "history",
+      "hours_zh": "常规约 08:30-17:00（16:30停止入园，暑期及节假日可能微调，以景区当日公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "龟山景区官方微信公众号或现场窗口购买联票（参考约70-80元，常含龟山汉墓、点石园与圣旨博物馆；咨询电话 0516-85770107）",
+        "booking_url": null
+      },
+      "intro_short_zh": "近乎掏空整座山体的西汉楚王夫妻合葬地宫，两条56米高精度平行甬道堪称古代工程奇迹",
+      "intro_short_en": "Astonishing hollowed-mountain Western Han royal tomb famous for its twin 56-meter.",
+      "intro_long_zh": "龟山汉墓为西汉第六代楚襄王刘注（公元前128—前116年在位）及其夫人的夫妻合葬崖洞墓，由15间宏大墓室与两条长达56米的平行甬道组成。其甬道开凿精度极高、两壁平直如镜、巨型塞石严丝合缝以及神秘「楚王迎宾」影壁等古代工程谜题令建筑史与考古爱好者叹为观止，同园还可顺游点石园石刻艺术馆与圣旨博物馆。",
+      "intro_long_en": "Carved deep inside Guishan Hill for Western Han King Liu Zhu (r. 128–116 BCE) and his consort, this 15-chamber subterranean palace stuns visitors with two 56-meter parallel stone corridors cut to uncanny geometric precision, massive interlocking sealing blocks, and optical rock-wall phenomena. Combo tickets typically also include the neighboring Dianshi Stone Carving Garden and Imperial Edict Museum.",
+      "visit_minutes": 120,
+      "best_time_zh": "上午 09:00-11:30 错峰进入墓道，夏季墓室内清凉宜人",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xz_han_cultural_scenic_area",
+      "city": "xuzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "徐州汉文化景区（狮子山楚王陵与汉兵马俑）",
+      "name_en": "Xuzhou Han Cultural Scenic Area (Lion Mountain Chu King Tomb & Han Terracotta Warriors)",
+      "aliases_zh": [
+        "汉文化景区",
+        "狮子山楚王陵",
+        "徐州汉兵马俑博物馆"
+      ],
+      "aliases_en": [
+        "Han Cultural Scenic Area",
+        "Lion Mountain Han Tomb",
+        "Xuzhou Han Terracotta Army"
+      ],
+      "address_zh": "江苏省徐州市云龙区兵马俑路",
+      "address_en": "1 Bingmayong Road, Yunlong District, Xuzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "云龙区",
+      "nearest_metro": {
+        "station_zh": "乔家湖",
+        "station_en": "Qiaojiahu",
+        "line": "1号线",
+        "exit": "2号口"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.js.news.cn/20230923/8b31fd3eb73c44b787c1f30b0458a214/c.html"
+        ]
+      },
+      "official_url": "https://www.js.news.cn/20230923/8b31fd3eb73c44b787c1f30b0458a214/c.html",
+      "sources": [
+        "https://www.js.news.cn/20230923/8b31fd3eb73c44b787c1f30b0458a214/c.html",
+        "https://js.news.cn/20261007/715158a1cd854654a371a5f847fbe7d7/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 国有遗址公园（official_only: true, partner_links: false）。崖洞墓室内外温差明显、台阶较长，建议穿舒适防滑步行鞋；游览顺序可与徐州博物馆互补（博物馆看精品玉衣，本景区看原址地宫与兵马俑军阵）。出行前请核实最新票价与季节开闭园时间。",
+      "subcategory": "history",
+      "hours_zh": "旺季/夏季约 08:30-17:30（17:00停止入园）；淡季/冬季约 08:30-17:00（16:30停止入园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 90,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区官方微信公众号或现场窗口购联票（官网域名 hwhjq.com；参考联票90元含狮子山楚王陵、汉兵马俑博物馆与汉画长廊，以当日公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "凿山为陵的西汉楚王地宫与数千件彩绘汉兵马俑军阵遗址公园。",
+      "intro_short_en": "Rock-cut Western Han Chu King mausoleum and miniature painted Han terracotta army pits.",
+      "intro_long_zh": "徐州汉文化景区占地约1400亩，将1995年全国十大考古发现——「凿山为藏」、南北长117米的狮子山楚王陵（金缕玉衣原出土地）与1984年发掘的徐州汉兵马俑博物馆、水下兵马俑馆及汉画像石长廊融为一体。相比秦始皇兵马俑的写实威严，西汉楚王的彩绘陶俑体量精巧、神态灵动，配以宏大崖洞地宫，堪称沉浸式两汉考古奇观。",
+      "intro_long_en": "Spanning sprawling landscaped grounds, the Han Cultural Scenic Area unites the colossal rock-cut Lion Mountain Chu King Tomb—where Xuzhou Museum's gold-threaded jade suit was unearthed—with the excavation halls of thousands of painted Western Han terracotta soldiers and cavalry, underwater tomb pits, and a Han stone-relief gallery.",
+      "visit_minutes": 180,
+      "best_time_zh": "上午 09:00 入园避开午间日晒，依次游览狮子山楚王陵地宫与汉兵马俑主馆",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xz_han_stone_relief_museum",
+      "city": "xuzhou",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "徐州汉画像石艺术馆",
+      "name_en": "Xuzhou Han Stone Relief Art Museum",
+      "aliases_zh": [
+        "汉画像石馆",
+        "徐州汉画像石馆"
+      ],
+      "aliases_en": [
+        "Xuzhou Museum of Han Portrait Stones",
+        "Han Stone Relief Museum"
+      ],
+      "address_zh": "江苏省徐州市泉山区云龙湖东路",
+      "address_en": "5-1 East Yunlong Lake Road, Quanshan District, Xuzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "泉山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.news.cn/ci/20260804/517ac7cbdf3449be9692f93a81ef89e4/c.html"
+        ]
+      },
+      "official_url": "https://www.news.cn/ci/20260804/517ac7cbdf3449be9692f93a81ef89e4/c.html",
+      "sources": [
+        "https://www.news.cn/ci/20260804/517ac7cbdf3449be9692f93a81ef89e4/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方免费专题馆（official_only: true, partner_links: false）。距云龙山索道公交站近，可从彭城广场站乘47路/63路/游5路公交前往，或从徐州博物馆打车约10分钟到达；切记周一闭馆。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:00停止入馆）；周一闭馆（法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "免费开放（公开指南显示实行免预约政策，建议携带护照原件并在出行前通过「徐州博物馆」官方渠道确认最新入馆要求）",
+        "booking_url": null
+      },
+      "intro_short_zh": "云龙湖畔「绣在石头上的汉代史诗」，珍藏千余块车马、神话与汉代烤串宴饮画像石。",
+      "intro_short_en": "Lakeside museum housing over 1,000 Han stone reliefs depicting mythology, chariots.",
+      "intro_long_zh": "依云龙山西麓、面朝云龙湖而建的徐州汉画像石艺术馆分南北两馆（南馆由建筑大师关肇邺主持设计），专题收藏与展陈千余块两汉画像石珍品，涵盖伏羲女娲、西王母神话、车马仪仗、百戏杂技及庖厨宴饮（其中即刻画有汉代炭火烤肉串场景），并辅以数字化活化展陈，堪称一部镌刻在青石上的汉代百科全书。",
+      "intro_long_en": "Set between Yunlong Mountain and Yunlong Lake with its sleek South Wing designed by master architect Guan Zhaoye, this specialized museum preserves over 1,000 Han Dynasty stone reliefs. Dubbed an 'epic embroidered in stone,' the carvings vividly record chariots, acrobats, mythic deities, and even Han-era banquet skewers—the visual ancestor of Xuzhou BBQ.",
+      "visit_minutes": 90,
+      "best_time_zh": "周二至周日午后，结合云龙湖东岸散步或云龙山行程顺路参观",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xz_hubu_mountain",
+      "city": "xuzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "户部山古建筑群与戏马台",
+      "name_en": "Hubu Mountain Historic Building Complex & Xima Terrace",
+      "aliases_zh": [
+        "户部山",
+        "戏马台",
+        "项羽戏马台",
+        "户部山古民居"
+      ],
+      "aliases_en": [
+        "Hubushan Ancient Residence Complex",
+        "Horse-Training Terrace",
+        "Xima Terrace"
+      ],
+      "address_zh": "江苏省徐州市云龙区户部山项王路(戏马台)及崔家巷周边古民居群",
+      "address_en": "1 Xiangwang Road (Xima Terrace) & Cuijia Alley Historic Quarter, Hubu Mountain, Yunlong District, Xuzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "云龙区",
+      "nearest_metro": {
+        "station_zh": "户部山",
+        "station_en": "Hubushan",
+        "line": "2号线",
+        "exit": "1号口/4号口"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://cn.chinadaily.com.cn/a/202409/01/WS66d44ff9a310a792b3ab9be8.html",
+          "https://js.cnr.cn/whly/20240102/t20240102_526544817.shtml"
+        ]
+      },
+      "official_url": "https://cn.chinadaily.com.cn/a/202409/01/WS66d44ff9a310a792b3ab9be8.html",
+      "sources": [
+        "https://cn.chinadaily.com.cn/a/202409/01/WS66d44ff9a310a792b3ab9be8.html",
+        "https://js.cnr.cn/whly/20240102/t20240102_526544817.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 国家级历史文化街区与文物古迹（official_only: true, partner_links: false）。山坡石板路阶梯较多，建议穿舒适平底鞋；出行前请现场核对个别大院展馆是否实行联票或周一闭馆安排。",
+      "subcategory": "history",
+      "hours_zh": "户部山古街巷全天开放；戏马台及部分明清大院展馆常规 09:00-17:00（16:30停止入园）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "戏马台免大门票（入口按现场提示扫码登记入园）；户部山街区免费漫步，个别古民居展院如有独立小门票以现场公示为准",
+        "booking_url": null
+      },
+      "intro_short_zh": "西楚霸王项羽公元前206年筑台演兵的戏马台，环抱明清富商青砖四合院群落。",
+      "intro_short_en": "Xiang Yu's 206 BCE Horse-Training Terrace surrounded by Ming-Qing merchant courtyard.",
+      "intro_long_zh": "「欲知彭城千古事，不得不上戏马台。」公元前206年西楚霸王项羽定都彭城，在南山之巅构筑高台观军演马，成为徐州现存最早古迹；明清时期因避黄河水患，徐州户部分司与商贾望族云集此山，形成「有钱人住户部山」的深宅大院格局。崔家、郑家、余家等青石板院落兼具北方合院雄浑与江南园林雅致，是漫步老徐州文脉的核心片区。",
+      "intro_long_en": "Atop Hubu Hill stands Xima Terrace, built in 206 BCE by Western Chu hegemon Xiang Yu to inspect his cavalry—Xuzhou's oldest surviving historic site. Wrapping down the hill is a atmospheric maze of Ming and Qing merchant mansions (including the Cui and Zheng courtyards) blending northern courtyard solidity with Jiangnan refinement, right next to Huilongwo.",
+      "visit_minutes": 120,
+      "best_time_zh": "下午 14:30-17:00 先登戏马台与逛明清古民居，傍晚无缝步行转入隔壁回龙窝赏夜景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xz_huilongwo",
+      "city": "xuzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "回龙窝历史文化街区",
+      "name_en": "Huilongwo Historic Cultural Block",
+      "aliases_zh": [
+        "回龙窝",
+        "徐州回龙窝街区"
+      ],
+      "aliases_en": [
+        "Huilongwo Cultural District"
+      ],
+      "address_zh": "江苏省徐州市云龙区解放路",
+      "address_en": "8 Jiefang Road, Yunlong District, Xuzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "云龙区",
+      "nearest_metro": {
+        "station_zh": "户部山",
+        "station_en": "Hubushan",
+        "line": "2号线",
+        "exit": "4号口"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://js.cnr.cn/whly/20240102/t20240102_526544817.shtml"
+        ]
+      },
+      "official_url": "https://js.cnr.cn/whly/20240102/t20240102_526544817.shtml",
+      "sources": [
+        "https://js.cnr.cn/whly/20240102/t20240102_526544817.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "从地铁2号线「户部山站」4号口步行约5分钟即达；周边老巷亦可顺路寻找正宗徐州地锅鸡（铁锅炖鸡配贴锅面饼）与烙馍卷馓子等本地特色晚餐。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "街区全天免费开放（沿街文创书店、非遗工坊、茶馆与餐厅多于 10:00 后营业至夜间）",
+      "hours_source": null,
+      "intro_short_zh": "青砖黛瓦与红灯笼长廊交织的明清古院文创夜游街区，内藏徐州城墙博物馆。",
+      "intro_short_en": "Restored Ming-Qing courtyard lanes filled with lantern corridors, craft workshops, cafes.",
+      "intro_long_zh": "紧邻户部山古建筑群的回龙窝保留五十余座明清传统青砖院落，并建有呈现古城墙遗脉的徐州城墙博物馆。经活化更新后，古院落化身为独立书店、非遗手作工坊、茶馆咖啡与地道徐州餐馆，华灯初上时千盏国风灯笼点亮飞檐黛瓦，是体验彭城新旧交融夜生活与 Citywalk 的首选街区。",
+      "intro_long_en": "Nestled beside Hubu Mountain, Huilongwo revitalizes over 50 traditional gray-brick Ming and Qing courtyards—along with the Xuzhou City Wall Museum built over ancient rampart remains—into an atmospheric pedestrian quarter of indie bookshops, intangible-heritage craft studios, teahouses, and cafes that glows under rows of glowing lanterns after dusk.",
+      "booking": "none",
+      "booking_channel_zh": null,
+      "duration_minutes": 90,
+      "language_support": null,
+      "price_cny": 0,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xz_hyatt_regency",
+      "city": "xuzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "徐州苏宁凯悦酒店",
+      "name_en": "Hyatt Regency Xuzhou",
+      "aliases_zh": [
+        "苏宁凯悦酒店",
+        "徐州凯悦酒店"
+      ],
+      "aliases_en": [
+        "Suning Hyatt Regency Xuzhou"
+      ],
+      "address_zh": "江苏省徐州市鼓楼区淮海东路29号苏宁广场A塔楼",
+      "address_en": "Tower A, Suning Plaza, 29 East Huaihai Road, Gulou District, Xuzhou, Jiangsu 221005",
+      "address_source": "official",
+      "district_zh": "鼓楼区",
+      "nearest_metro": {
+        "station_zh": "彭城广场",
+        "station_en": "Pengcheng Square",
+        "line": "1号线/2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hyatt.com/content/dam/hotel/propertysites/assets/regency/xuzrx/documents/en_us/home/XUZRXFactSheet.pdf"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/regency/xuzrx/documents/en_us/home/XUZRXFactSheet.pdf",
+      "sources": [
+        "https://www.hyatt.com/content/dam/hotel/propertysites/assets/regency/xuzrx/documents/en_us/home/XUZRXFactSheet.pdf",
+        "https://www.hyatt.com/content/dam/hotel/propertysites/assets/regency/xuzrx/documents/en_us/home/XUZRXFloorPlan.pdf"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "位置居徐州双地铁换乘中枢，下楼即可步行探索丰储街、富国街与两来风等市中心餐饮；办理入住须出示有效护照原件，具体国际信用卡受理类型与实时房价请以凯悦官网预订页为准。",
+      "subcategory": "hotel",
+      "intro_short_zh": "市中心266米苏宁广场高空国际五星酒店，楼下无缝衔接地铁1/2号线彭城广场站。",
+      "intro_short_en": "Sky-high 5-star Hyatt atop downtown Suning Plaza directly above Pengcheng Square Metro.",
+      "intro_long_zh": "坐落于市中心266米地标苏宁广场A塔楼高层的徐州苏宁凯悦酒店，设有42层高空全日餐厅与大堂酒廊、60层享悦中餐厅、恒温室内泳池与24小时健身中心。酒店直连大型商场与地铁1、2号线换乘枢纽彭城广场站，往返徐州东站约35分钟车程或乘1号线直达，一站即抵户部山与回龙窝。",
+      "intro_long_en": "Occupying the upper floors of Xuzhou's landmark 266-meter Suning Plaza Tower A, Hyatt Regency Xuzhou pairs panoramic skyline views from its 42nd-floor lobby and 60th-floor Xiang Yue Chinese Restaurant with an indoor heated pool and 24-hour gym. Direct access to Pengcheng Square Station (Lines 1 & 2) makes reaching Xuzhou East HSR Station and old-town sights effortless.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hyatt Hotels Corporation (Hyatt Regency)",
+        "evidence_zh": "凯悦集团英文官方资料（hyatt.com）直营发布英文酒店概况并面向国际宾客提供涉外标准住宿与礼宾服务。",
+        "evidence": [
+          "https://www.hyatt.com/content/dam/hotel/propertysites/assets/regency/xuzrx/documents/en_us/home/XUZRXFactSheet.pdf"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xz_xuzhou_east_station",
+      "city": "xuzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "徐州东站",
+      "name_en": "Xuzhou East Railway Station",
+      "aliases_zh": [
+        "徐州东高铁站"
+      ],
+      "aliases_en": [
+        "Xuzhoudong Railway Station",
+        "Xuzhou East HSR Station"
+      ],
+      "address_zh": "江苏省徐州市贾汪区（徐州经济技术开发区托管大庙街道）站南路",
+      "address_en": "Zhannan Road, Damiao Subdistrict, Jiawang District (Xuzhou ETDZ), Xuzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "贾汪区",
+      "nearest_metro": {
+        "station_zh": "徐州东站",
+        "station_en": "Xuzhou East Railway Station",
+        "line": "1号线/6号线（站外虚拟换乘）",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+          "https://kyfw.12306.cn/otn/gonggao/checkIdentity.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://kyfw.12306.cn/otn/gonggao/checkIdentity.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "徐州东站站体宏大且分东西站房，出发请提前至少45分钟抵站并核对车票检票口位于西站房还是东站房。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "西广场地下乘徐州地铁1号线直达乔家湖（转公交往汉文化景区）、徐州火车站、彭城广场（市中心/换乘2号线）及徐医附院。",
+        "东广场乘徐州地铁6号线（2025年9月通车）往新城区行政中心、奥体中心及铜山方向；1/6号线站外虚拟换乘须在规定时间（通常30分钟内）使用同卡/码进出。",
+        "乘徐盐高铁动车约15分钟可达「观音机场站」换乘机场接驳专线；打车至市中心彭城广场约25-35分钟。"
+      ],
+      "to_city_en": [
+        "From West Square, ride Metro Line 1 directly to Pengcheng Square (downtown / Line 2 transfer) or Qiaojiahu (for Han Cultural Scenic Area).",
+        "From East Square, ride Metro Line 6 (opened Sept 2025) toward the New District; switching between Lines 1 and 6 requires an out-of-gate virtual transfer across the concourse within ~30 minutes.",
+        "Board a 15-minute high-speed train on the Xuyan line to Guanyin Airport Station for airport transfers, or take a taxi/DiDi ~25–35 min downtown."
+      ],
+      "foreigner_tips_zh": [
+        "订票时请区分高铁主站「徐州东（Xuzhoudong）」与老城区普速/部分城际站「徐州（Xuzhou）」，京沪与郑徐方向高铁几乎全部停靠徐州东站。",
+        "持外国护照可在12306英文版完成在线实名核验；乘车请务必携带护照原件，如自助闸机无法识读请直接走人工检票通道。"
+      ],
+      "foreigner_tips_en": [
+        "Distinguish 'Xuzhoudong (徐州东)'—the main HSR hub—from downtown 'Xuzhou (徐州)' Station when booking on 12306.",
+        "Verify your passport in the English 12306 app and always carry your physical passport; use staffed verification lanes if an automated e-gate rejects it."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xz_xuzhou_museum",
+      "city": "xuzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "徐州博物馆",
+      "name_en": "Xuzhou Museum",
+      "aliases_zh": [
+        "徐博",
+        "乾隆行宫旧址（徐州博物馆）"
+      ],
+      "aliases_en": [
+        "Xuzhou Municipal Museum"
+      ],
+      "address_zh": "江苏省徐州市云龙区和平路118号",
+      "address_en": "118 Heping Road, Yunlong District, Xuzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "云龙区",
+      "nearest_metro": {
+        "station_zh": "师大云龙校区",
+        "station_en": "Jiangsu Normal University Yunlong Campus",
+        "line": "2号线",
+        "exit": "1号口"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://govt.chinadaily.com.cn/s/202105/06/WS647ffc72498ea274927bdcb8/xuzhou-museum.html"
+        ]
+      },
+      "official_url": "https://govt.chinadaily.com.cn/s/202105/06/WS647ffc72498ea274927bdcb8/xuzhou-museum.html",
+      "sources": [
+        "https://govt.chinadaily.com.cn/s/202105/06/WS647ffc72498ea274927bdcb8/xuzhou-museum.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方免费公立馆（official_only: true, partner_links: false）。乘地铁务必认准2号线「师大云龙校区站」1号口（步行约5分钟），切勿错乘3号线远郊「师范大学站」。外籍游客请携护照原件按预约信息核验入馆，并提前在官方平台核实最新放票规则。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:00停止入场，16:55清场）；周一闭馆（国家法定节假日除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "徐州博物馆官方网站（域名已于2026年12月由 xzmuseum.com 变更为 xuzhoumuseum.cn）或「徐州博物馆」官方微信公众号提前7天实名免费",
+        "booking_url": null
+      },
+      "intro_short_zh": "云龙山麓国家一级免费馆，镇馆之宝为西汉狮子山楚王陵金缕玉衣与S形汉舞俑。",
+      "intro_short_en": "Free Grade-1 museum showcasing the Western Han gold-threaded jade burial suit and dancing.",
+      "intro_long_zh": "始建于1959年、坐落于清代乾隆行宫旧址旁的徐州博物馆，是读懂两汉文化发祥地的第一站。主馆设《古彭千秋》《大汉气象》《天工汉玉》《俑秀凝华》《金戈铁马》等七大基本陈列，集中展出狮子山楚王陵出土的金缕玉衣、精绝汉代玉龙佩、S形陶绕襟衣女舞俑及汉代兵器，将徐州「汉代四绝」精华尽收眼底。",
+      "intro_long_en": "Founded in 1959 next to a former Qing imperial traveling palace at the foot of Yunlong Mountain, Xuzhou Museum is the premier gateway to Han Dynasty civilization. Its seven permanent galleries showcase the extraordinary Western Han gold-threaded jade burial suit from Lion Mountain, exquisite imperial jades, graceful S-curved terracotta dancers, and Han weaponry.",
+      "visit_minutes": 150,
+      "best_time_zh": "周二至周五上午 09:00 开馆首批入场，先看「天工汉玉」金缕玉衣展厅再逛行宫旧址",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xz_xzhmu_hospital",
+      "city": "xuzhou",
+      "category": "service",
+      "tier": "backup",
+      "name_zh": "徐州医科大学附属医院（本部）",
+      "name_en": "Affiliated Hospital of Xuzhou Medical University (Main Campus)",
+      "aliases_zh": [
+        "徐医附院",
+        "徐州市第二人民医院"
+      ],
+      "aliases_en": [
+        "Xuzhou Medical University Affiliated Hospital"
+      ],
+      "address_zh": "江苏省徐州市泉山区淮海西路99号",
+      "address_en": "99 West Huaihai Road, Quanshan District, Xuzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "泉山区",
+      "nearest_metro": {
+        "station_zh": "徐医附院",
+        "station_en": "Affiliated Hospital of Xuzhou Medical University",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.jsxyfy.com/",
+          "https://www.xzhmu.edu.cn/fsyy/1.htm"
+        ]
+      },
+      "official_url": "https://www.jsxyfy.com/",
+      "sources": [
+        "https://www.jsxyfy.com/",
+        "https://www.xzhmu.edu.cn/fsyy/1.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "仅提供公开医院位置与应急联络信息，不涉及任何临床医疗或用药建议；外籍旅客挂号请携护照原件及旅行保险信息，并可提前通过酒店前台或翻译工具协助沟通。",
+      "subcategory": "visitor_center",
+      "hours_zh": "急诊24小时接诊；普通门诊排班与挂号规则请以官网 jsxyfy.com 最新公告为准",
+      "hours_source": null,
+      "intro_short_zh": "市中心省属三甲综合医院，地铁1号线徐医附院站直达，设24小时急诊科。",
+      "intro_short_en": "Major Grade-3A public general hospital in central Xuzhou directly served by Metro Line 1.",
+      "intro_long_zh": "徐州医科大学附属医院（简称徐医附院）本部位于泉山区淮海西路99号，距市中心彭城广场仅一站地铁（地铁1号线「徐医附院站」直达），是淮海地区重要的三级甲等综合性公立医院，设有24小时急诊医学科。公开总机/健康服务热线为 0516-85609999，门诊咨询电话 0516-85802116，紧急医疗救援可直拨中国统一急救电话 120。",
+      "intro_long_en": "Located at 99 West Huaihai Road one stop west of Pengcheng Square on Metro Line 1 (Xuyi Fuyuan Station), this major Grade-3A public general hospital provides 24-hour emergency intake. Public switchboard/service hotline: +86 516 8560 9999; outpatient inquiry: +86 516 8580 2116. For life-threatening emergencies anywhere in China, dial 120.",
+      "services_zh": "综合医院急诊（24小时）及各科门诊公开指引；总机 0516-85609999，门诊咨询 0516-85802116，全国急救电话 120。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xz_yunlong_lake",
+      "city": "xuzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "云龙湖风景名胜区",
+      "name_en": "Yunlong Lake Scenic Area",
+      "aliases_zh": [
+        "云龙湖",
+        "云龙湖5A景区"
+      ],
+      "aliases_en": [
+        "Yunlong Lake",
+        "Yunlong Lake 5A Scenic Area"
+      ],
+      "address_zh": "江苏省徐州市泉山区湖中路1号",
+      "address_en": "1 Huzhong Road, Quanshan District, Xuzhou, Jiangsu",
+      "address_source": "official",
+      "district_zh": "泉山区",
+      "nearest_metro": {
+        "station_zh": "师大云龙校区",
+        "station_en": "Jiangsu Normal University Yunlong Campus",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ylhfjq.com/",
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34872&curId=10"
+        ]
+      },
+      "official_url": "https://www.ylhfjq.com/",
+      "sources": [
+        "https://www.ylhfjq.com/",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34872&curId=10"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "湖区面积辽阔，从地铁2号线「师大云龙校区站」步行约10-15分钟可达东岸/云龙山侧，或乘地铁1号线至「韩山站」转公交/打车抵达西岸；环湖观光推荐租借共享单车或乘坐环湖观光车。",
+      "subcategory": "park",
+      "hours_zh": "景区公共湖区全天 00:00-24:00 免费开放（内部收费场馆如水上世界等常规约 08:30-17:30，以官网公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "开放式5A湖区免费免预约游览（湖内收费展馆、游船及夜间演艺另行购票）",
+        "booking_url": "https://www.ylhfjq.com/"
+      },
+      "intro_short_zh": "三面环山一面临城的免费国家5A级城中湖，苏公塔、小南湖与日落长堤风景绝佳。",
+      "intro_short_en": "Free 5A urban lake framed by hills on three sides—ideal for sunset strolls, cycling.",
+      "intro_long_zh": "2016年晋升国家5A级旅游景区的云龙湖核心水域约7.5平方公里，三面环山、一面临城，是徐州最具代表性的城市山水名片。湖岸串联小南湖、苏公塔、徐州音乐厅、滨湖公园与汉画像石艺术馆，白昼适合环湖骑行或泛舟，夜晚可于湖畔欣赏光影与《彭城风华》湖岛实景演艺。",
+      "intro_long_en": "Designated a national 5A scenic area in 2016, Yunlong Lake spans 7.5 sq km of shimmering water ringed by green hills on three sides and downtown Xuzhou on the fourth. Completely free to stroll or cycle, its shoreline links Xiaonanhu gardens, Sugong Pagoda, Xuzhou Concert Hall, the Han Stone Relief Art Museum, and evening lakeside performances.",
+      "visit_minutes": 150,
+      "best_time_zh": "傍晚 16:30-19:30 沿湖东路与湖中路赏夕阳落日与城市亮灯",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_xz_yunlong_mountain",
+      "city": "xuzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "云龙山（放鹤亭与兴化禅寺）",
+      "name_en": "Yunlong Mountain (Fanghe Pavilion & Xinghua Temple)",
+      "aliases_zh": [
+        "云龙山风景区",
+        "放鹤亭",
+        "兴化禅寺"
+      ],
+      "aliases_en": [
+        "Cloud Dragon Mountain",
+        "Crane-Releasing Pavilion"
+      ],
+      "address_zh": "江苏省徐州市泉山区云龙湖东岸云龙山风景区",
+      "address_en": "Yunlong Mountain Scenic Area, East Bank of Yunlong Lake, Quanshan District, Xuzhou, Jiangsu",
+      "address_source": null,
+      "district_zh": "泉山区",
+      "nearest_metro": {
+        "station_zh": "师大云龙校区",
+        "station_en": "Jiangsu Normal University Yunlong Campus",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ylhfjq.com/index.php?c=show&id=505",
+          "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34872&curId=10"
+        ]
+      },
+      "official_url": "https://www.ylhfjq.com/index.php?c=show&id=505",
+      "sources": [
+        "https://www.ylhfjq.com/index.php?c=show&id=505",
+        "https://www.ylhfjq.com/index.php?c=show&id=461",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34872&curId=10"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "可与山脚的徐州博物馆、西麓的汉画像石艺术馆及云龙湖串联为经典「山水+文博」一日动线；索道遇大风或检修停运，请以现场公告为准。",
+      "subcategory": "park",
+      "hours_zh": "山体公共区域全天免费开放（常规推荐游览时段 07:00-21:00；兴化禅寺约 08:00-16:30，云龙山索道约 08:30-17:00，以现场公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "云龙山及放鹤亭免门票；兴化禅寺香花券参考约10元、云龙山索道单程参考约40元，现场另行购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "苏轼《放鹤亭记》诞生地与北魏大石佛所在名山，登顶可一眼尽览云龙湖与彭城全景。",
+      "intro_short_en": "Hilltop landmark famed for Su Shi's 1078 Crane-Releasing Pavilion essay, cableway.",
+      "intro_long_zh": "蜿蜒如游龙的云龙山矗立于云龙湖东畔，自北宋元丰元年（1078年）苏轼知徐州时为隐士张天骥写下传世名篇《放鹤亭记》起即闻名天下。山巅放鹤亭、招鹤亭与历代摩崖石刻文气沛然，东麓兴化禅寺内供有历史悠久的石佛遗存；游人既可自徐州博物馆旁缓步登临观景台，也可搭乘云龙山索道凌空俯瞰湖城交映风光。",
+      "intro_long_en": "Rising beside Yunlong Lake just behind Xuzhou Museum, Yunlong Mountain is immortalized by Song poet-governor Su Shi's 1078 literary classic on the hilltop Crane-Releasing Pavilion (Fanghe Ting). Easy stone trails and a scenic cable car ascend past cliff calligraphy and historic Xinghua Temple to panoramic overlooks across the entire lake and old town.",
+      "visit_minutes": 120,
+      "best_time_zh": "日落前1.5小时于云龙山观景台远眺云龙湖夕阳，或上午逛完徐州博物馆后顺道轻徒步登顶",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

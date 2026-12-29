@@ -1,0 +1,880 @@
+{
+  "version": "g2c-places.1",
+  "city": "haikou",
+  "places": [
+    {
+      "id": "pl_hak_cdf_duty_free",
+      "city": "haikou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "cdf 海口国际免税城",
+      "name_en": "cdf Haikou International Duty-Free Shopping Complex",
+      "aliases_zh": [
+        "海口国际免税城",
+        "中免海口国际免税城",
+        "新海港免税城"
+      ],
+      "aliases_en": [
+        "Haikou International Duty Free City",
+        "CDF Haikou Duty Free"
+      ],
+      "address_zh": "海南省海口市秀英区海色路5号",
+      "address_en": "5 Haise Road, Xiuying District, Haikou, Hainan",
+      "address_source": "official",
+      "district_zh": "秀英区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.cdfg.com.cn/hai-kou-guo-ji-mian-shui-cheng/7858.html"
+        ]
+      },
+      "official_url": "https://www.cdfg.com.cn/hai-kou-guo-ji-mian-shui-cheng/7858.html",
+      "sources": [
+        "https://www.cdfg.com.cn/hai-kou-guo-ji-mian-shui-cheng/7858.html",
+        "https://www.cdfg.com.cn/p/huiyuankashiyongmendian.html",
+        "https://www.csair.com/h5/cn/guonei/Haikou/1anuhkk5ktapf.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方客服热线 0898-96656；选美兰机场提货请提前核对下单截止时限（通常须早于航班起飞数小时至1天）。",
+      "subcategory": "duty_free",
+      "hours_zh": "10:00-22:00（节假日延时以中免官方公告为准）",
+      "hours_source": "https://www.cdfg.com.cn/p/huiyuankashiyongmendian.html",
+      "intro_short_zh": "紧邻新海港的超大型离岛免税旗舰综合体，外籍凭护照可购。",
+      "intro_short_en": "Flagship offshore duty-free megamall near Xinhai Port, open to foreign passport holders.",
+      "intro_long_zh": "位于秀英区海色路5号的cdf海口国际免税城汇聚数百个国际奢品、美妆、腕表及威士忌品牌，内部「天际秘林」中庭极具建筑感。乘飞机、火车或轮渡离岛但不离境的国内外旅客凭护照及离岛行程可享海南离岛免税，支持美兰机场、新海港、海口站提货或合规邮寄。",
+      "intro_long_en": "At 5 Haise Road beside Xinhai Port, cdf Haikou International Duty-Free pairs dramatic atrium architecture with hundreds of luxury, beauty, watch, and spirits boutiques. Departing domestic and foreign travelers with a passport and confirmed air/rail/ferry ticket off Hainan can shop duty-free for port pickup or eligible delivery.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hak_haikou_east_station",
+      "city": "haikou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "海口东站",
+      "name_en": "Haikou East Railway Station",
+      "aliases_zh": [
+        "海口东高铁站",
+        "海口高铁东站"
+      ],
+      "aliases_en": [
+        "Haikoudong Railway Station"
+      ],
+      "address_zh": "海南省海口市龙华区凤翔西路与迎宾大道交汇处",
+      "address_en": "Junction of Fengxiang West Road & Yingbin Avenue, Longhua District, Haikou, Hainan",
+      "address_source": null,
+      "district_zh": "龙华区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://www.mlairport.com/mljc/wap/sylcgt/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "节假日及冬春旺季环岛高铁班次紧俏，建议提前在12306 App购票。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "打车或网约车前往骑楼老街、国兴大道或海口湾约15-30分钟。",
+        "乘海口市域列车可快速往返美兰机场（美兰站）及城西、秀英、长流各站。"
+      ],
+      "to_city_en": [
+        "Taxis and ride-hails reach Qilou Old Street, Guoxing Avenue, or Haikou Bay in 15-30 minutes.",
+        "Suburban S-trains link Haikou East quickly with Meilan Airport and western coastal stops."
+      ],
+      "foreigner_tips_zh": [
+        "海口东站与海口站相距20多公里，打车请向司机展示中文「海口东站」并核对12306车票。",
+        "持护照购票的旅客须携带护照原件；若自助闸机无法读取，请走人工实名核验通道。"
+      ],
+      "foreigner_tips_en": [
+        "Haikou East is over 20 km from Haikou Station; always show drivers 海口东站 and verify your 12306 ticket.",
+        "Carry the original passport used to book; use the staffed gate if automated scanners cannot read it."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hak_haikou_station",
+      "city": "haikou",
+      "category": "hub",
+      "tier": "backup",
+      "name_zh": "海口站（粤海铁路轮渡站）",
+      "name_en": "Haikou Railway Station (Rail Ferry Terminal)",
+      "aliases_zh": [
+        "海口火车站",
+        "海口西站"
+      ],
+      "aliases_en": [
+        "Haikou Station",
+        "Guangdong-Hainan Rail Ferry Station"
+      ],
+      "address_zh": "海南省海口市秀英区粤海大道（近火车轮渡南港码头）",
+      "address_en": "Yuehai Avenue, Xiuying District, Haikou, Hainan (near South Rail Ferry Port)",
+      "address_source": null,
+      "district_zh": "秀英区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "sources": [
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+        "https://www.visitsanya.com/zh/%E8%A1%8C%E7%A8%8B%E8%A7%84%E5%88%92/%E6%97%85%E8%A1%8C%E6%8C%87%E5%8D%97/%E6%8A%B5%E8%BE%BE%E4%B8%8E%E4%BA%A4%E9%80%9A/%E4%B9%98%E7%81%AB%E8%BD%A6%E8%BD%AE%E6%B8%A1?language=chinese_traditional",
+        "http://www.ce.cn/cysc/jtys/tielu/202011/07/t20201107_35983700.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "若自驾或散客乘新海港客滚轮渡过海，须提前在官方小程序实名预约船票。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "乘海口市域列车（S字头）可直达秀英、海口东站及美兰机场，较地面交通更避堵。",
+        "打车前往市区约40-50分钟，紧邻cdf海口国际免税城与新海港客滚轮渡码头。"
+      ],
+      "to_city_en": [
+        "Suburban S-trains link Haikou Station with Haikou East and Meilan Airport without road traffic.",
+        "Taxis take 40-50 minutes to central Haikou; cdf Haikou Duty Free and Xinhai Ferry Port are right nearby."
+      ],
+      "foreigner_tips_zh": [
+        "乘岛内环岛高铁往返三亚通常从海口东站发车，出发前务必核对12306站名切勿跑错。",
+        "跨海火车在南港拆解装船约需1-2小时，期间车厢空调可能短时减弱，属正常作业流程。"
+      ],
+      "foreigner_tips_en": [
+        "Most island-ring trains to Sanya depart from Haikou East, not here—double-check your 12306 station name.",
+        "Cross-strait trains split and roll onto ferries at South Port; brief power/AC pauses during boarding are normal."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hak_hainan_museum",
+      "city": "haikou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "海南省博物馆",
+      "name_en": "Hainan Provincial Museum",
+      "aliases_zh": [
+        "海南博物馆",
+        "海博"
+      ],
+      "aliases_en": [
+        "Hainan Museum"
+      ],
+      "address_zh": "海南省海口市琼山区国兴大道76号",
+      "address_en": "76 Guoxing Avenue, Qiongshan District, Haikou, Hainan",
+      "address_source": "official",
+      "district_zh": "琼山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hainanmuseum.org/"
+        ]
+      },
+      "official_url": "https://www.hainanmuseum.org/",
+      "sources": [
+        "https://www.hainanmuseum.org/",
+        "https://www.hainanmuseum.org/hnbwgcms/node/183",
+        "http://hq.news.cn/20240724/473add10bd8741958fe0ed46992e20fd/c.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方独家公益场馆（official_only），外籍旅客请携带护照原件经人工通道实名登记入馆。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00-17:00（16:30停止入馆）；每周一闭馆（法定节假日除外）",
+      "hours_source": "https://www.hainanmuseum.org/",
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "个人免预约持有效证件原件入馆，团队须官网预约",
+        "booking_url": "https://www.hainanmuseum.org/"
+      },
+      "intro_short_zh": "海南省级综合博物馆，聚焦南海沉船与黎苗文化，免费入馆。",
+      "intro_short_en": "Provincial museum highlighting South China Sea shipwrecks and Li/Miao heritage.",
+      "intro_long_zh": "位于国兴大道76号的海南省博物馆系统展示海南岛历史变迁、华光礁一号南海沉船出水瓷器、黎族织锦与海南黄花梨等珍贵馆藏。个人观众免费免预约，持有效证件原件即可实名入馆，是雨天或午间避暑的深度文化首选。",
+      "intro_long_en": "At 76 Guoxing Avenue, Hainan Provincial Museum showcases South China Sea shipwreck ceramics (Huaguang Reef No. 1), Li ethnic brocade, and Hainan's maritime history. Individual visitors enter free without advance booking upon showing a valid original ID or passport.",
+      "visit_minutes": 150,
+      "best_time_zh": "周二至周日上午开馆后或午后避暑时段，避开周一闭馆日",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hak_hilton_haikou",
+      "city": "haikou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "海口希尔顿酒店",
+      "name_en": "Hilton Haikou",
+      "aliases_zh": [
+        "海口鲁能希尔顿（注意区分美兰店）",
+        "希尔顿海口"
+      ],
+      "aliases_en": [
+        "Haikou Hilton Downtown"
+      ],
+      "address_zh": "海南省海口市龙华区滨海大道109-9号",
+      "address_en": "109-9 Binhai Avenue, Longhua District, Haikou, Hainan",
+      "address_source": "official",
+      "district_zh": "龙华区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/hakhahi-hilton-haikou/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/hakhahi-hilton-haikou/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/hakhahi-hilton-haikou/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "海口另有「海口鲁能希尔顿酒店（Hilton Haikou Meilan）」位于东海岸美兰区近机场，叫车和订房时请区分市中心滨海大道店。",
+      "subcategory": "business_hotel",
+      "intro_short_zh": "海口湾核心高空国际五星酒店，俯瞰海湾且涉外服务成熟。",
+      "intro_short_en": "High-rise Hilton overlooking Haikou Bay with convenient access to Qilou Old Street.",
+      "intro_long_zh": "坐落于龙华区滨海大道109-9号的海口希尔顿酒店雄踞城市天际线，客房可远眺海口湾与世纪大桥，配备行政酒廊与高空餐厅，距骑楼老街、云洞图书馆车程短，是外籍商旅与城市观光首选。",
+      "intro_long_en": "Rising above Haikou Bay at 109-9 Binhai Avenue, Hilton Haikou offers panoramic strait views, an executive lounge, and polished international service minutes from Qilou Old Street and the Wormhole Library.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton Hotels & Resorts",
+        "evidence_zh": "希尔顿全球官方直营酒店，官网提供完整英文预订与外宾护照入住接待。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/hakhahi-hilton-haikou/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hak_intercontinental_seaview",
+      "city": "haikou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "海口华彩洲际酒店",
+      "name_en": "InterContinental Haikou Seaview",
+      "aliases_zh": [
+        "华彩洲际酒店",
+        "海口洲际酒店"
+      ],
+      "aliases_en": [
+        "Haikou InterContinental Seaview"
+      ],
+      "address_zh": "海南省海口市美兰区碧海大道21号",
+      "address_en": "21 Bihai Avenue, Meilan District, Haikou, Hainan",
+      "address_source": "official",
+      "district_zh": "美兰区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/haikou/hakul/hoteldetail/directions"
+        ]
+      },
+      "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/haikou/hakul/hoteldetail/directions",
+      "sources": [
+        "https://www.ihg.com/intercontinental/hotels/us/en/haikou/hakul/hoteldetail/directions"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "由海甸岛过世纪大桥至市区商圈约10-15分钟车程。",
+      "subcategory": "resort",
+      "intro_short_zh": "海甸岛一线海景洲际旗舰，坐拥世纪大桥与海湾日落视野。",
+      "intro_short_en": "Waterfront InterContinental on Haidian Island facing Haikou Bay and Century Bridge.",
+      "intro_long_zh": "位于美兰区碧海大道21号的海口华彩洲际酒店毗邻游艇码头与海口湾，兼具热带度假泳池景观与便捷进城动线，可轻松前往海大南门夜市、骑楼老街与云洞图书馆，外宾接待体系完善。",
+      "intro_long_en": "Set at 21 Bihai Avenue beside Haidian Island's marina, InterContinental Haikou Seaview blends tropical resort pools and bayfront sunsets with easy access to Qilou Old Street and international IHG hospitality.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "InterContinental Hotels & Resorts (IHG)",
+        "evidence_zh": "IHG洲际集团官方旗舰酒店，提供英文前台与外籍护照登记入住服务。",
+        "evidence": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/haikou/hakul/hoteldetail/directions"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hak_meilan_airport",
+      "city": "haikou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "海口美兰国际机场",
+      "name_en": "Haikou Meilan International Airport",
+      "aliases_zh": [
+        "美兰机场",
+        "美兰国际机场"
+      ],
+      "aliases_en": [
+        "Meilan Airport",
+        "HAK Airport"
+      ],
+      "address_zh": "海南省海口市美兰区灵山镇美兰机场路",
+      "address_en": "Meilan Airport Road, Lingshan Town, Meilan District, Haikou, Hainan",
+      "address_source": null,
+      "district_zh": "美兰区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.mlairport.com/mljc/jcjt/"
+        ]
+      },
+      "official_url": "https://www.mlairport.com/mljc/jcjt/",
+      "sources": [
+        "https://www.mlairport.com/mljc/jcjt/",
+        "https://www.mlairport.com/mljc/wap/sylcgt/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方客服热线 0898-966114；铁路购票请使用官方12306 App。",
+      "hub_type": "airport",
+      "code": "HAK",
+      "terminals": [
+        {
+          "name": "T1",
+          "note_zh": "主要承接部分国内航班，经对面交通枢纽中心（GTC）步行约5分钟可达环岛高铁美兰站。",
+          "note_en": "Handles selected domestic flights; 5-minute walk via GTC to Meilan HSR Station."
+        },
+        {
+          "name": "T2",
+          "note_zh": "4F级新航站楼，承接国际/地区及主要国内航班，负一层直连高铁美兰站并设离岛免税提货点。",
+          "note_en": "Modern 4F terminal for international/regional and major domestic flights; B1 links to HSR and duty-free pickup."
+        }
+      ],
+      "to_city_zh": [
+        "地下美兰站乘海口市域列车（S字头）或海南环岛高铁（C字头），一站直达海口东站或直赴文昌、琼海、三亚。",
+        "乘机场巴士或网约车（T1 GTC一层 / T2停车楼指定区域）前往市区，约30-45分钟。"
+      ],
+      "to_city_en": [
+        "Board Hainan Ring HSR (C-trains) or Haikou suburban trains (S-trains) at underground Meilan Station for Haikou East or Sanya.",
+        "Airport buses, taxis, and ride-hails connect T1 GTC and T2 parking levels to central Haikou in 30-45 minutes."
+      ],
+      "foreigner_tips_zh": [
+        "出发前请核对航班在T1还是T2值机；T1与T2间有航站楼摆渡车接驳。",
+        "在cdf免税城线上下单选机场自提的旅客，请预留安检后隔离区提货排队时间并携带护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "Confirm whether your flight departs from T1 or T2 beforehand; shuttle buses connect both terminals.",
+        "If picking up Hainan offshore duty-free purchases airside, allow extra time after security and keep your passport ready."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hak_movie_town",
+      "city": "haikou",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "观澜湖华谊冯小刚电影公社",
+      "name_en": "Mission Hills Huayi Feng Xiaogang Movie Town",
+      "aliases_zh": [
+        "海口电影公社",
+        "观澜湖电影公社",
+        "冯小刚电影公社"
+      ],
+      "aliases_en": [
+        "Haikou Movie Town",
+        "Feng Xiaogang Film Commune"
+      ],
+      "address_zh": "海南省海口市龙华区羊山大道观澜湖片区",
+      "address_en": "Yangshan Avenue, Mission Hills, Longhua District, Haikou, Hainan",
+      "address_source": null,
+      "district_zh": "龙华区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://lyj.haikou.gov.cn/hkslyj/stjs/201506/1c9de315bc154766858ea6c1d12851c9.shtml"
+        ]
+      },
+      "official_url": "https://lyj.haikou.gov.cn/hkslyj/stjs/201506/1c9de315bc154766858ea6c1d12851c9.shtml",
+      "sources": [
+        "https://lyj.haikou.gov.cn/hkslyj/stjs/201506/1c9de315bc154766858ea6c1d12851c9.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "园区按单区或多区组合计票，价格随活动浮动故 price_cny 留 null；距市区约30分钟车程。",
+      "subcategory": "experience",
+      "hours_zh": "约 09:00-22:00（部分子园区闭园时间以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区窗口或官方小程序按单园区/多园区套票购买",
+        "booking_url": null
+      },
+      "intro_short_zh": "大型影视实景街区，复刻民国1942、南洋潮与老北京风貌。",
+      "intro_short_en": "Sprawling film-set theme town recreating 1940s China, Nanyang streets, and old Beijing.",
+      "intro_long_zh": "位于观澜湖度假区的华谊冯小刚电影公社汇聚「江城谣·芳华」「南洋潮」「东方红」等多个主题沉浸式影视街区，适合复古旅拍、观看街头演艺并与观澜湖温泉、高尔夫及免税购物结合安排。",
+      "intro_long_en": "Set inside Mission Hills Haikou, this large-scale movie backlot lets visitors stroll through meticulously built Republican-era, Nanyang-style, and historic Beijing streetscapes with live period performances and retro photo spots.",
+      "visit_minutes": 180,
+      "best_time_zh": "下午15:00入园兼顾日光建筑与夜间亮灯氛围",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hak_qilou_old_street",
+      "city": "haikou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "海口骑楼老街",
+      "name_en": "Haikou Qilou Old Street",
+      "aliases_zh": [
+        "骑楼老街",
+        "中山路骑楼老街"
+      ],
+      "aliases_en": [
+        "Qilou Arcade Streets",
+        "Haikou Arcade Old Street"
+      ],
+      "address_zh": "海南省海口市龙华区与美兰区交界（中山路、博爱路、得胜沙路、水巷口一带）",
+      "address_en": "Zhongshan Rd, Bo'ai Rd, Deshengsha Rd & Shuixiangkou area, Longhua/Meilan, Haikou, Hainan",
+      "address_source": null,
+      "district_zh": "龙华区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wsb.haikou.gov.cn/hkswsb/zwdt/201911/284c9a72fe9b41d8b36aea77713b7e4d.shtml"
+        ]
+      },
+      "official_url": "https://wsb.haikou.gov.cn/hkswsb/zwdt/201911/284c9a72fe9b41d8b36aea77713b7e4d.shtml",
+      "sources": [
+        "https://wsb.haikou.gov.cn/hkswsb/zwdt/201911/284c9a72fe9b41d8b36aea77713b7e4d.shtml",
+        "https://www.zlb.gov.cn/20250714/87f0b8f1ee404ef68ae3774252260609/c.html",
+        "https://www.gqb.gov.cn/news/2024/0829/59052.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "中山路为修缮最集中的步行街，博爱北路与水巷口则保留更浓厚的本地市井生活气息。",
+      "subcategory": "street",
+      "hours_zh": "街区全天免费开放（沿街商户与非遗展馆一般 09:00-21:30 营业）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "中国历史文化名街，百年南洋归侨风格骑楼建筑群。",
+      "intro_short_en": "Historic Nanyang-style colonnaded arcade streets built by returning overseas Chinese.",
+      "intro_long_zh": "海口骑楼老街集中分布于中山路、博爱路、得胜沙路与水巷口一带，为首批中国历史文化名街。百年南洋归侨建筑融中西雕花、女儿墙与遮阳避雨长廊于一体，现已修旧如旧并汇聚非遗展馆、老字号茶铺与文创咖啡馆。",
+      "intro_long_en": "Spanning Zhongshan, Bo'ai, Deshengsha, and Shuixiangkou streets, Haikou's Qilou Old Street preserves century-old arcades built by Hainanese returning from Southeast Asia. Restored whitewashed facades now house heritage halls, local snack shops, tea houses, and indie cafes.",
+      "visit_minutes": 150,
+      "best_time_zh": "傍晚16:30后至20:30，避开正午暴晒且可赏灯光骑楼并顺游水巷口小吃",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hak_ritz_carlton_haikou",
+      "city": "haikou",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "海口丽思卡尔顿酒店",
+      "name_en": "The Ritz-Carlton, Haikou",
+      "aliases_zh": [
+        "观澜湖丽思卡尔顿酒店"
+      ],
+      "aliases_en": [
+        "Ritz-Carlton Haikou Mission Hills"
+      ],
+      "address_zh": "海南省海口市龙华区羊山大道39号",
+      "address_en": "39 Yangshan Boulevard, Longhua District, Haikou, Hainan",
+      "address_source": "official",
+      "district_zh": "龙华区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.ritzcarlton.com/en/hotels/hakrz-the-ritz-carlton-haikou/hotel-stories/"
+        ]
+      },
+      "official_url": "https://www.ritzcarlton.com/en/hotels/hakrz-the-ritz-carlton-haikou/hotel-stories/",
+      "sources": [
+        "https://www.ritzcarlton.com/en/hotels/hakrz-the-ritz-carlton-haikou/hotel-stories/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "位于市区南侧观澜湖片区，如计划频繁游览骑楼老街或海口湾建议选海口希尔顿或华彩洲际。",
+      "subcategory": "resort",
+      "intro_short_zh": "观澜湖高尔夫火山绿地间的奢华度假标杆，毗邻电影公社。",
+      "intro_short_en": "Luxury golf resort retreat in Mission Hills, close to Movie Town and Meilan Airport.",
+      "intro_long_zh": "坐落于龙华区羊山大道39号的海口丽思卡尔顿酒店环抱于观澜湖黑石高尔夫球场之间，建筑典雅宁静，适合高尔夫、温泉康养及亲子静谧度假旅客，前往美兰国际机场亦较便利。",
+      "intro_long_en": "Framed by volcanic rock golf courses at 39 Yangshan Boulevard in Mission Hills, The Ritz-Carlton, Haikou delivers tranquil five-star resort luxury with English-fluent concierge service near Movie Town and Meilan Airport.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "The Ritz-Carlton (Marriott Bonvoy)",
+        "evidence_zh": "万豪旅享家旗下丽思卡尔顿官方奢华度假酒店，常规提供英语礼宾与外宾入住服务。",
+        "evidence": [
+          "https://www.ritzcarlton.com/en/hotels/hakrz-the-ritz-carlton-haikou/hotel-stories/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hak_volcano_geopark",
+      "city": "haikou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "海口火山口公园（雷琼海口火山群世界地质公园）",
+      "name_en": "Haikou Crater Park (Leiqiong Global Geopark)",
+      "aliases_zh": [
+        "雷琼世界地质公园",
+        "石山火山群国家地质公园",
+        "马鞍岭火山口"
+      ],
+      "aliases_en": [
+        "Haikou Volcanic Cluster Global Geopark",
+        "Ma'anling Crater"
+      ],
+      "address_zh": "海南省海口市秀英区石山镇风景路（火山口世界地质公园）",
+      "address_en": "Fengjing Road, Shishan Town, Xiuying District, Haikou, Hainan",
+      "address_source": null,
+      "district_zh": "秀英区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://hkszfj.haikou.gov.cn/hksszglj/qtxx/202405/260a78fcdf444c2a9a012af489155f10.shtml"
+        ]
+      },
+      "official_url": "https://hkszfj.haikou.gov.cn/hksszglj/qtxx/202405/260a78fcdf444c2a9a012af489155f10.shtml",
+      "sources": [
+        "https://hkszfj.haikou.gov.cn/hksszglj/qtxx/202405/260a78fcdf444c2a9a012af489155f10.shtml",
+        "http://www.geopark-leiqiong.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官网 geopark-leiqiong.com 仅支持HTTP故 official_url 留政府HTTPS页；门票淡旺季略有浮动故 price_cny 留 null。",
+      "subcategory": "park",
+      "hours_zh": "08:00-18:00（17:30停止入园，具体以景区当日公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区窗口或官方微信公众号购票（淡旺季约45-54元，以窗口为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "热带第四纪死火山口世界地质公园，可登海口制高点。",
+      "intro_short_en": "UNESCO-recognized Quaternary volcanic crater geopark cloaked in tropical forest.",
+      "intro_long_zh": "距海口市区约15公里的雷琼海口火山群世界地质公园保存了完整的第四纪马鞍岭火山口、玄武岩熔岩流与火山民居石器遗迹。沿火山石阶可直抵火山口底部并登顶海口制高点远眺琼州海峡，周边石山镇还可品尝火山黑山羊与石山壅羊。",
+      "intro_long_en": "About 15 km southwest of downtown, this Global Geopark preserves dormant Quaternary craters, basalt lava formations, and lush tropical foliage. Stone trails wind down into Ma'anling Crater and up to Haikou's highest lookout overlooking the Qiongzhou Strait.",
+      "visit_minutes": 150,
+      "best_time_zh": "上午08:30-11:00，避开热带午后高温与阵雨",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hak_wormhole_library",
+      "city": "haikou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "云洞图书馆（海口湾世纪公园海岸）",
+      "name_en": "Cloudscape of Haikou (Wormhole Library)",
+      "aliases_zh": [
+        "海口云洞图书馆",
+        "海口湾云洞"
+      ],
+      "aliases_en": [
+        "Haikou Wormhole Library",
+        "Haikou Bay Cloudscape"
+      ],
+      "address_zh": "海南省海口市龙华区世纪公园海岸（海口湾畔）",
+      "address_en": "Century Park Waterfront, Haikou Bay, Longhua District, Haikou, Hainan",
+      "address_source": null,
+      "district_zh": "龙华区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://lyj.haikou.gov.cn/hkslyj/xwdt/202606/affafca0adc9423abdd255617ab2fb9a.shtml"
+        ]
+      },
+      "official_url": "https://lyj.haikou.gov.cn/hkslyj/xwdt/202606/affafca0adc9423abdd255617ab2fb9a.shtml",
+      "sources": [
+        "https://lyj.haikou.gov.cn/hkslyj/xwdt/202606/affafca0adc9423abdd255617ab2fb9a.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "若未能约到室内阅读名额，仍可在室外建筑周边免费拍照并沿海岸绿道观赏绝美日落。",
+      "subcategory": "landmark",
+      "hours_zh": "室外草坪全天开放；室内阅读区周二至周日 10:00-22:00，周一闭馆维护",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "室内阅读须在「云洞图书馆」官方公众号免费实名预约；室外草坪免预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "海口湾清水混凝土网红地标建筑，赏世纪大桥海上日落佳处。",
+      "intro_short_en": "Sculptural concrete waterfront library and Haikou Bay's premier sunset viewpoint.",
+      "intro_long_zh": "坐落于海口湾世纪公园海岸的云洞图书馆以流线型清水混凝土孔洞造型闻名，是海口最具辨识度的现代城市美学地标。室内阅读空间免费但限流需提前预约（周一闭馆），外围滨海草坪全天开放，傍晚可眺望世纪大桥与晚霞。",
+      "intro_long_en": "Designed with organic concrete curves and ocean-facing portholes along Haikou Bay, the Wormhole Library is Haikou's signature contemporary landmark. Indoor reading entry is free via advance booking (closed Mondays), while the surrounding sunset lawn is open freely anytime.",
+      "visit_minutes": 90,
+      "best_time_zh": "日落前1小时抵达海口湾草坪，可顺沿外滩步道散步至世纪大桥",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hak_wugongci",
+      "city": "haikou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "五公祠",
+      "name_en": "Five Officials Temple (Wugongci)",
+      "aliases_zh": [
+        "海南第一楼",
+        "五公祠景区"
+      ],
+      "aliases_en": [
+        "Temple of the Five Lords",
+        "Wugong Temple"
+      ],
+      "address_zh": "海南省海口市琼山区海府路（五公祠历史片区）",
+      "address_en": "Haifu Road, Qiongshan District, Haikou, Hainan",
+      "address_source": null,
+      "district_zh": "琼山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://hkszfj.haikou.gov.cn/hksszglj/qtxx/202405/260a78fcdf444c2a9a012af489155f10.shtml"
+        ]
+      },
+      "official_url": "https://hkszfj.haikou.gov.cn/hksszglj/qtxx/202405/260a78fcdf444c2a9a012af489155f10.shtml",
+      "sources": [
+        "https://hkszfj.haikou.gov.cn/hksszglj/qtxx/202405/260a78fcdf444c2a9a012af489155f10.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "medium",
+      "notes": "具体日场/夜场票价及灯光活动随季节调整，未核官方直出固定票价故 price_cny 留 null。",
+      "subcategory": "history",
+      "hours_zh": "日场一般 08:00-18:00（夜游时段以景区当季公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口或官方公众号购票（日场票以现场公示为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "素有「海南第一楼」之称，纪念唐宋五位贬谪名臣与苏东坡。",
+      "intro_short_en": "Historic Ming-Qing complex honoring five exiled Tang-Song officials and poet Su Shi.",
+      "intro_long_zh": "五公祠是海南历史文化核心古迹群，主建筑「海南第一楼」为两层红漆木构楼阁，纪念唐宋时期贬谪海南并推动地方教化的李德裕、李纲、赵鼎、李光、胡铨五位名臣，园内亦含苏公祠、洗心轩及古井碑刻。",
+      "intro_long_en": "Known as the 'First Pavilion of Hainan,' this tranquil complex of red-timber halls, courtyards, and steles commemorates five Tang and Song officials exiled to the island—alongside a dedicated shrine to Song dynasty poet Su Dongpo.",
+      "visit_minutes": 90,
+      "best_time_zh": "上午或傍晚清凉时段，可与海南省博物馆顺路同游",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_hak_yanjiang_chicken",
+      "city": "haikou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "沿江鸡饭店（中华老字号文昌鸡）",
+      "name_en": "Yanjiang Chicken Restaurant (Heritage Wenchang Chicken)",
+      "aliases_zh": [
+        "沿江饭店",
+        "沿江海南菜"
+      ],
+      "aliases_en": [
+        "Yanjiang Wenchang Chicken"
+      ],
+      "address_zh": "海南省海口市龙华区龙昆北路（另于美兰国际机场T2航站楼设分店）",
+      "address_en": "Longkun North Road, Longhua District (plus Meilan Airport T2 branch), Haikou, Hainan",
+      "address_source": null,
+      "district_zh": "龙华区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.mlairport.com/mljc/CYT23F/20220615/280.html"
+        ]
+      },
+      "official_url": "https://www.mlairport.com/mljc/CYT23F/20220615/280.html",
+      "sources": [
+        "https://www.mlairport.com/mljc/CYT23F/20220615/280.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "不吃辣旅客非常友好，招牌白切鸡蘸料中辣椒可另置。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "市区店一般为午晚市至约 21:30；美兰机场T2店配合航班约 06:00-23:00（以门店公示为准）",
+      "hours_source": "https://www.mlairport.com/mljc/CYT23F/20220615/280.html",
+      "intro_short_zh": "中华老字号海南菜名店，主打地道白切文昌鸡与鸡油饭。",
+      "intro_short_en": "Time-honored Hainanese restaurant famed for poached Wenchang chicken and chicken-oil rice.",
+      "intro_long_zh": "沿江鸡饭店是海南最具代表性的老字号文昌鸡餐厅之一，以皮薄骨酥、肉质滑嫩的白切文昌鸡搭配小青桔姜蒜蘸料与香气浓郁的鸡油饭闻名，并在美兰机场T2航站楼设店，方便赶机旅客品尝正宗琼菜。",
+      "intro_long_en": "One of Hainan's classic heritage brands for Wenchang chicken, Yanjiang serves tender poached chicken with calamansi-ginger dipping sauce alongside fragrant chicken-oil rice, with a convenient outpost inside Meilan Airport T2.",
+      "cuisine_zh": "海南菜 / 文昌鸡",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": false,
+      "vegetarian_friendly": false,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

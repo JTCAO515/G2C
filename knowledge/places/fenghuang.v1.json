@@ -1,0 +1,227 @@
+{
+  "version": "g2c-places.1",
+  "city": "fenghuang",
+  "places": [
+    {
+      "id": "pl_fh_ancient_town",
+      "city": "fenghuang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "凤凰古城核心区与沱江吊脚楼",
+      "name_en": "Fenghuang Ancient Town & Tuojiang River Stilt Houses",
+      "aliases_zh": [
+        "凤凰古城",
+        "湘西凤凰",
+        "沱江夜景"
+      ],
+      "aliases_en": [
+        "Phoenix Ancient Town",
+        "Fenghuang Old Town"
+      ],
+      "address_zh": "湖南省湘西土家族苗族自治州凤凰县沱江镇（凤凰古城核心区）",
+      "address_en": "Tuojiang Town, Fenghuang County, Xiangxi Tujia and Miao Autonomous Prefecture, Hunan",
+      "address_source": null,
+      "district_zh": "凤凰县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hunan.gov.cn/topic/2023wznb/sz2023/xxz2023/xxzxsq/202401/t20240128_32636784.html",
+      "sources": [
+        "https://www.hunan.gov.cn/topic/2023wznb/sz2023/xxz2023/xxzxsq/202401/t20240128_32636784.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "古城内石板路起伏且部分路段台阶多，带大件行李建议轻装或请下榻酒店协助接送。",
+      "subcategory": "street",
+      "hours_zh": "古城街区全天24小时免费开放（夜景亮灯通常持续至约23:00）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古城街区免费漫步；若参观内部人文展馆可在“凤凰古城旅游区”官方小程序购九景联票（约128元）",
+        "booking_url": null
+      },
+      "intro_short_zh": "湘西苗族与土家族交融的百年山水边城，青石巷陌与临江木构吊脚楼入夜金灯辉煌",
+      "intro_short_en": "Iconic Miao and Tujia riverside ancient town in western Hunan famed for wooden stilt.",
+      "intro_long_zh": "凤凰古城始建于明清时期，因文学大师沈从文笔下的湘西边城意象闻名海内外。碧绿的沱江穿城而过，两岸层叠的木质吊脚楼、青石板老街与雪桥、虹桥交织出如画景致；清晨江雾如梦，夜晚灯火璀璨，是张家界—芙蓉镇—凤凰湘西黄金线路的收官明珠。",
+      "intro_long_en": "Built during the Ming and Qing dynasties and immortalized in writer Shen Congwen's works, Fenghuang Ancient Town hugs the emerald Tuojiang River with tiers of cantilevered wooden Diaojiaolou stilt houses. Walking its cobblestone lanes and crossing its river bridges is completely free, just ~1 hour by bullet train from Zhangjiajie.",
+      "visit_minutes": 300,
+      "best_time_zh": "强烈建议住一晚：06:00-08:00赏沱江晨雾无喧嚣，19:30-22:30赏两岸灯火夜景。",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fh_maglev_express",
+      "city": "fenghuang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "凤凰磁浮观光快线",
+      "name_en": "Fenghuang Maglev Sightseeing Express",
+      "aliases_zh": [
+        "凤凰磁浮列车",
+        "凤凰磁浮文旅快线"
+      ],
+      "aliases_en": [
+        "Fenghuang Maglev Line"
+      ],
+      "address_zh": "湖南省湘西土家族苗族自治州凤凰县凤凰古城站（高铁站零换乘起点，经迎宾、揽胜至等待站）",
+      "address_en": "Fenghuanggucheng HSR Station to Fenghuang Waiting Station (Ancient Town), Fenghuang County, Xiangxi, Hunan",
+      "address_source": null,
+      "district_zh": "凤凰县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://hunan.voc.com.cn/news/202508/30117422.html"
+        ]
+      },
+      "official_url": "https://hunan.voc.com.cn/news/202508/30117422.html",
+      "sources": [
+        "https://hunan.voc.com.cn/news/202508/30117422.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "如早于10:30或晚于末班磁浮抵达高铁站，站前仍有常规景区接驳大巴与出租车进城；咨询电话参考 0743-2139039。",
+      "subcategory": "interactive",
+      "hours_zh": "参考 10:30-21:30（部分平日可能约19:00收车，周末节假日延至22:00；发车间隔约15-30分钟，以“凤凰磁浮文旅”当日公示为准）",
+      "hours_source": null,
+      "intro_short_zh": "国内首条文旅观光磁浮快线，无缝衔接凤凰高铁站与沱江古城核心区",
+      "intro_short_en": "China's first tourism maglev express linking Fenghuang HSR Station seamlessly to.",
+      "intro_long_zh": "凤凰磁浮观光快线全长9公里余，出高铁凤凰古城站即可零换乘搭乘，高架穿梭翠绿山谷直抵古城核心片区的揽胜站与等待站。对初次到访的海外游客而言，它既是高效免堵车的进城交通，本身也是一项新奇的观光体验。",
+      "intro_long_en": "Connecting Fenghuanggucheng HSR Station directly to four scenic stops—including Lansheng (near the riverside bridge) and Dengdai (near Wanshou Palace)—this sleek elevated maglev line doubles as an effortless traffic-free transfer and aerial sightseeing ride.",
+      "booking": "none",
+      "booking_channel_zh": "“凤凰磁浮文旅”官方微信公众号/小程序或各站现场窗口购票（单程约28元，多日观光通票约68元）",
+      "duration_minutes": 25,
+      "language_support": null,
+      "price_cny": 28,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fh_railway_station",
+      "city": "fenghuang",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "凤凰古城站（张吉怀高铁枢纽）",
+      "name_en": "Fenghuanggucheng Railway Station (HSR Hub)",
+      "aliases_zh": [
+        "凤凰高铁站",
+        "凤凰古城高铁站"
+      ],
+      "aliases_en": [
+        "Fenghuang Old Town HSR Station",
+        "Fenghuanggucheng Station"
+      ],
+      "address_zh": "湖南省湘西土家族苗族自治州凤凰县沱江镇（距古城核心约10公里）",
+      "address_en": "Tuojiang Town (~10 km from Fenghuang Ancient Town), Fenghuang County, Xiangxi, Hunan",
+      "address_source": null,
+      "district_zh": "凤凰县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://kyfw.12306.cn/otn/leftTicket/init"
+        ]
+      },
+      "official_url": "https://kyfw.12306.cn/otn/leftTicket/init",
+      "sources": [
+        "https://kyfw.12306.cn/otn/leftTicket/init"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "注意站名精确为“凤凰古城站”（Fenghuanggucheng），切勿错买至较远的吉首或怀化站。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_fh_tuojiang_boat",
+      "city": "fenghuang",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "沱江泛舟与跳岩（含日游及《湘见·沱江》沉浸式夜游）",
+      "name_en": "Tuojiang River Boat Cruise & Stepping Stones (Day & Night Cruise)",
+      "aliases_zh": [
+        "沱江泛舟",
+        "湘见沱江夜游",
+        "凤凰跳岩"
+      ],
+      "aliases_en": [
+        "Tuojiang River Cruise",
+        "Xiangjian Tuojiang Night Boat"
+      ],
+      "address_zh": "湖南省湘西土家族苗族自治州凤凰县凤凰古城北门码头及跳岩河段",
+      "address_en": "North Gate Boat Pier & Stepping Stones, Tuojiang River, Fenghuang Ancient Town, Hunan",
+      "address_source": null,
+      "district_zh": "凤凰县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://xn--l9qya71got15mlwg7uuo3puj0b.cn/wfez-details.html?id=2&channel=1",
+      "sources": [
+        "https://xn--l9qya71got15mlwg7uuo3puj0b.cn/wfez-details.html?id=2&channel=1"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "price_cny 标注日间单独船票参考85元（已买128元九景联票则含日游）；夜游船需另购夜游票或升级联票。",
+      "subcategory": "boat_tour",
+      "hours_zh": "日游泛舟约 08:00-17:30；夜游船约 19:30-23:30（视季节亮灯与水位调整）",
+      "hours_source": null,
+      "intro_short_zh": "泛舟碧绿沱江穿行百米吊脚楼与虹桥桥洞之下，夜游可赏光影艺术投影与水上苗歌演绎。",
+      "intro_short_en": "Glide along the emerald Tuojiang beneath overhanging stilt houses and Rainbow Bridge.",
+      "intro_long_zh": "从北门码头登木船顺流而下，抬头是依山临水的吊脚楼群、万名塔与虹桥飞檐，低头可见摇曳水草与江畔洗衣景象；入夜后的《湘见·沱江》沉浸式夜游则融合沈从文《边城》叙事与水幕光影艺术，岸边还有著名的双排石墩“跳岩”免费打卡。",
+      "intro_long_en": "Embarking near North Gate Pier, wooden boats drift past overhanging Diaojiaolou balconies, Wanming Pagoda, and the triple stone arches of Hongqiao. After dark, the Xiangjian Tuojiang cruise adds riverside light projections and folk song scenes; nearby, the historic twin-row stepping stones are free to cross.",
+      "booking": "recommended",
+      "booking_channel_zh": "“凤凰古城旅游区”官方公众号/小程序或北门码头售票点",
+      "duration_minutes": 45,
+      "language_support": null,
+      "price_cny": 85,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

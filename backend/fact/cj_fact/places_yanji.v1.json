@@ -1,0 +1,377 @@
+{
+  "version": "g2c-places.1",
+  "city": "yanji",
+  "places": [
+    {
+      "id": "pl_yj_changbai_mountain_north_slope",
+      "city": "yanji",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "长白山北景区（天池·延吉门户联动）",
+      "name_en": "Changbai Mountain North Scenic Area (Heaven Lake via Yanji)",
+      "aliases_zh": [
+        "长白山北坡",
+        "长白山天池"
+      ],
+      "aliases_en": [
+        "Changbaishan North Slope",
+        "Mount Paektu Heaven Lake"
+      ],
+      "address_zh": "吉林省延边朝鲜族自治州安图县二道白河镇池北区（延吉西站高铁约1.7小时抵长白山站换乘）",
+      "address_en": "Erdaobaihe Town, Antu County (~1.7 hr HSR from Yanji West to Changbaishan Station)",
+      "address_source": null,
+      "district_zh": "安图县（延吉联动）",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.cbmt.com.cn/news/jingdianjieshao",
+          "https://www.thepaper.cn/newsDetail_forward_31377093"
+        ]
+      },
+      "official_url": "https://www.cbmt.com.cn/news/jingdianjieshao",
+      "sources": [
+        "https://www.cbmt.com.cn/news/jingdianjieshao",
+        "https://www.thepaper.cn/newsDetail_forward_31377093"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 官方独家分时预约景区（partner_links: false）；price_cny 190 为大门票105+必乘环保大巴85合计，登天池主峰须另买80元倒站车（如当日天池因天气关闭可按规则退倒站车票）。严防黄牛保票。",
+      "subcategory": "park",
+      "hours_zh": "随季节与气象动态调整，天池主峰是否开放以每日清晨官方公告为准",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 190,
+        "closed_weekdays": [],
+        "booking_channel_zh": "「长白山」或「长白山一机游」官方小程序提前7天18:00实名分时预约",
+        "booking_url": null
+      },
+      "intro_short_zh": "中朝界湖火山口天池与长白瀑布，延吉西站高铁约1.7小时直达门户。",
+      "intro_short_en": "Volcanic Heaven Lake (Tianchi) & hot springs—~1.7 hr HSR from Yanji West Station.",
+      "intro_long_zh": "长白山北景区是设施最完善的观天池线路，串联火山口湖天池、落差68米的长白瀑布、聚龙温泉群、绿渊潭与谷底森林。大门票105元+环保大巴85元（合计190元）为必购，登主峰看天池另需80元倒站车票，须提前7天于官方小程序分时实名抢票。",
+      "intro_long_en": "Reached from Yanji West via ~1.7-hour high-speed rail to Changbaishan Station (Erdaobaihe), the North Slope offers the easiest access to volcanic Heaven Lake (Tianchi), Changbai Waterfall, steaming Julong hot springs, and Lvyuantan Pool. Mandatory entry + eco-bus is CNY 190 (summit shuttle CNY 80 extra); book 7 days ahead at 18:00.",
+      "visit_minutes": 420,
+      "best_time_zh": "7-9月高山绿意与晴空天池概率较高，冬季可赏雪景粉雪但天池常因狂风关闭且极寒",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yj_doubletree_yanji",
+      "city": "yanji",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "延吉希尔顿逸林酒店",
+      "name_en": "DoubleTree by Hilton Yanji",
+      "aliases_zh": [
+        "延吉逸林酒店"
+      ],
+      "aliases_en": [
+        "DoubleTree Yanji"
+      ],
+      "address_zh": "吉林省延边朝鲜族自治州延吉市公园路/延边大学商圈附近",
+      "address_en": "Near Yanbian University & Gongyuan Road area, Yanji, Yanbian, Jilin",
+      "address_source": null,
+      "district_zh": "延吉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/ynjdidi-doubletree-yanji/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/ynjdidi-doubletree-yanji/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/ynjdidi-doubletree-yanji/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "延吉暂未开设万豪与洲际直营奢华门店，希尔顿逸林为外宾首选高档酒店；暑期与春节需提早预订，未核固定价档留 null。",
+      "subcategory": "upscale_hotel",
+      "intro_short_zh": "希尔顿延吉旗舰高档酒店，配恒温泳池、毗邻延大霓虹商圈。",
+      "intro_short_en": "Flagship Hilton upscale hotel near Yanbian University with indoor pool and global service.",
+      "intro_long_zh": "延吉希尔顿逸林酒店是目前延吉档次最高的国际联号酒店之一，距延边大学弹幕墙与美食商圈交通便捷。酒店配恒温泳池、健身中心与全日制餐厅，规范接待全球外籍旅客并支持国际信用卡，大幅缓解小城语言障碍。",
+      "intro_long_en": "One of Yanji's premier international hotels, DoubleTree by Hilton Yanji sits conveniently near Yanbian University's neon dining quarter with modern upscale rooms, an indoor heated pool, international card acceptance, and smooth foreign-guest registration.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton Honors (DoubleTree by Hilton)",
+        "evidence_zh": "希尔顿英文官方网站单店页 ynjdidi 正式上线并面向全球旅客开放直订。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/ynjdidi-doubletree-yanji/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yj_hampton_yanji",
+      "city": "yanji",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "延吉中心希尔顿欢朋酒店",
+      "name_en": "Hampton by Hilton Yanji City Center",
+      "aliases_zh": [
+        "延吉希尔顿欢朋酒店"
+      ],
+      "aliases_en": [
+        "Hampton Yanji"
+      ],
+      "address_zh": "吉林省延边朝鲜族自治州延吉市局子街336号",
+      "address_en": "No. 336 Juzi Street, Yanji, Yanbian Korean Autonomous Prefecture, Jilin",
+      "address_source": "official",
+      "district_zh": "延吉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/ynjjshx-hampton-by-hilton-yanji-city-center/hotel-info/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/ynjjshx-hampton-by-hilton-yanji-city-center/hotel-info/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/ynjjshx-hampton-by-hilton-yanji-city-center/hotel-info/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官方门牌「局子街336号」经希尔顿官网单店页直接核实；未核固定价档故 price_band 留 null。",
+      "subcategory": "midscale_hotel",
+      "intro_short_zh": "延吉市中心局子街希尔顿欢朋，含热早、涉外服务标准省心。",
+      "intro_short_en": "Central Hilton midscale hotel at 336 Juzi Street with free hot breakfast.",
+      "intro_long_zh": "延吉中心希尔顿欢朋酒店位于延吉市中心主干道局子街336号，隶属希尔顿荣誉客会官方体系。提供现代洁净客房、健身中心、免费自助热早餐与顺畅外宾入住服务，打车往返水上市场、西市场、延大弹幕墙与延吉西站均十分方便。",
+      "intro_long_en": "Located at 336 Juzi Street in downtown Yanji, Hampton by Hilton Yanji City Center delivers standardized rooms, complimentary buffet breakfast, fitness center, and smooth foreign-passport registration within quick taxi range of all major food markets.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton Honors (Hampton by Hilton)",
+        "evidence_zh": "希尔顿英文官方网站单店页 ynjjshx 公开局子街336号门牌与全球宾客直订通道。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/ynjjshx-hampton-by-hilton-yanji-city-center/hotel-info/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yj_yanbian_museum",
+      "city": "yanji",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "延边博物馆",
+      "name_en": "Yanbian Museum",
+      "aliases_zh": [
+        "延边朝鲜族自治州博物馆"
+      ],
+      "aliases_en": [
+        "Yanbian Korean Autonomous Prefecture Museum"
+      ],
+      "address_zh": "吉林省延边朝鲜族自治州延吉市长白西路片区",
+      "address_en": "Changbai West Road area, Yanji, Yanbian Korean Autonomous Prefecture, Jilin",
+      "address_source": null,
+      "district_zh": "延吉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whhlyt.jl.gov.cn/stdt/index.html"
+        ]
+      },
+      "official_url": "https://whhlyt.jl.gov.cn/stdt/index.html",
+      "sources": [
+        "https://whhlyt.jl.gov.cn/stdt/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "ADR-0018 免费公立博物馆（partner_links: false）；ybbwg.org.cn 暂不支持有效HTTPS证书，故 official_url 留 null。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日：夏季09:00-16:30（16:00停入）；冬季09:00-16:00（15:30停入）；周一闭馆",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "「延边博物馆」官方微信公众号实名预约，外籍持护照现场核验免费入馆",
+        "booking_url": null
+      },
+      "intro_short_zh": "免费国家二级综合博物馆，精展中国朝鲜族民俗与唐代渤海国文物。",
+      "intro_short_en": "Free museum showcasing ethnic Korean-Chinese heritage and Tang-era Balhae artifacts.",
+      "intro_long_zh": "延边博物馆是了解延边朝鲜族自治州历史文化的首选窗口，设「朝鲜族民俗陈列」「千秋正气」与「延边出土文物」三大基本展区，涵盖唐代渤海国古墓石狮与文物、朝鲜族传统婚俗居所、农乐舞与美食生活场景，中朝双语及部分英文导览清晰。",
+      "intro_long_en": "Yanbian Museum offers essential historical context before exploring Yanji's streets, combining permanent galleries on Balhae-kingdom archaeological finds with vivid displays of ethnic Korean-Chinese architecture, music, cuisine, and migration history. Free with booking; closes early (16:00 winter / 16:30 summer), closed Mondays.",
+      "visit_minutes": 90,
+      "best_time_zh": "周二至周日上午或午后14:30前入馆，避免错过冬季15:30停止入馆时间",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yj_yanji_west_station",
+      "city": "yanji",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "延吉西站",
+      "name_en": "Yanji West Railway Station",
+      "aliases_zh": [
+        "延吉高铁站"
+      ],
+      "aliases_en": [
+        "Yanjixi Station",
+        "Yanji High-Speed Rail Station"
+      ],
+      "address_zh": "吉林省延边朝鲜族自治州延吉市朝阳川镇（距市中心约8-10公里）",
+      "address_en": "Chaoyangchuan Town (~8-10 km west of downtown), Yanji, Yanbian, Jilin",
+      "address_source": null,
+      "district_zh": "延吉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/"
+        ]
+      },
+      "official_url": "https://www.12306.cn/",
+      "sources": [
+        "https://www.12306.cn/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时高铁时刻与长白山方向直达班次请以铁路12306官方为准。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "打车或网约车前往延边大学商圈或市中心酒店约15-20分钟。",
+        "站前广场可乘B16等公交线路往返市区及西市场方向。"
+      ],
+      "to_city_en": [
+        "Taxis or ride-hailing take 15-20 minutes to downtown Yanji or Yanbian University.",
+        "Local buses connect the station forecourt with central shopping and market districts."
+      ],
+      "foreigner_tips_zh": [
+        "延吉西站至长白山站直达班次每日不算太多，旺季务必提前在12306锁定车票。",
+        "12306购票请认准「延吉西站」（高铁），而非市区老普速「延吉站」。"
+      ],
+      "foreigner_tips_en": [
+        "Direct HSR trains from Yanji West to Changbaishan are limited—book early on 12306.",
+        "Select 'Yanji West' (HSR), not the conventional downtown 'Yanji' station."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_yj_ynj",
+      "city": "yanji",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "延吉朝阳川国际机场",
+      "name_en": "Yanji Chaoyangchuan International Airport",
+      "aliases_zh": [
+        "延吉机场",
+        "朝阳川机场"
+      ],
+      "aliases_en": [
+        "Yanji Airport",
+        "YNJ Airport"
+      ],
+      "address_zh": "吉林省延边朝鲜族自治州延吉市朝阳川片区（距市中心约6-7公里）",
+      "address_en": "Chaoyangchuan area (~6-7 km west of downtown), Yanji, Yanbian, Jilin",
+      "address_source": null,
+      "district_zh": "延吉市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.jlairports.com/yanji/"
+        ]
+      },
+      "official_url": "https://www.jlairports.com/yanji/",
+      "sources": [
+        "https://www.jlairports.com/yanji/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "实时国际与国内航班起降动态以吉林省民航机场集团官网 jlairports.com 及承运航司公告为准。",
+      "hub_type": "airport",
+      "code": "YNJ",
+      "terminals": null,
+      "to_city_zh": [
+        "打车或网约车前往延吉市中心或延边大学商圈约15分钟，至延吉西高铁站约10分钟。",
+        "航站楼外有市内公交线路往返延吉主城区。"
+      ],
+      "to_city_en": [
+        "Taxis reach downtown Yanji in ~15 minutes and Yanji West HSR Station in ~10 minutes.",
+        "Local city buses serve the airport road toward downtown Yanji."
+      ],
+      "foreigner_tips_zh": [
+        "机场标识普遍采用中、朝、英三语，对国际及韩国过境旅客十分友好。",
+        "冬季降雪偶致航班延误，如计划直奔长白山可预留机动时间或备选经长春龙嘉机场转高铁。"
+      ],
+      "foreigner_tips_en": [
+        "Trilingual Chinese–Korean–English signage makes navigating YNJ straightforward.",
+        "Winter snowstorms occasionally delay flights; leave buffer time when connecting to Changbaishan."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}

@@ -1,0 +1,897 @@
+{
+  "version": "g2c-places.1",
+  "city": "zunyi",
+  "places": [
+    {
+      "id": "pl_zunyi_bingan_ancient_town",
+      "city": "zunyi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "丙安古镇",
+      "name_en": "Bing'an Ancient Town",
+      "aliases_zh": [
+        "赤水丙安古镇",
+        "丙安红军渡口"
+      ],
+      "aliases_en": [
+        "Bingan Ancient Town",
+        "Bing'an Cliff Town"
+      ],
+      "address_zh": "贵州省遵义市赤水市丙安镇（赤水河谷旅游公路旁）",
+      "address_en": "Bing'an Town (along Chishui River Valley Tourist Highway), Chishui, Zunyi, Guizhou",
+      "address_source": null,
+      "district_zh": "赤水市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://djq.csdxcn.com/index/binanguzhen.html",
+      "sources": [
+        "https://djq.csdxcn.com/index/binanguzhen.html",
+        "https://zrzy.guizhou.gov.cn/wzgb/xwzx/xtyw1/202610/t20261027_91033173.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "赤水河谷国家级度假区官网与贵州省自然资源厅2026-10报道核实800米老街及红一军团陈列馆史实；官方页未列馆内固定开关门钟点，故 hours_zh 留 null。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "古镇街区免费开放；馆内展陈开放与收费以现场公示为准",
+        "booking_url": null
+      },
+      "intro_short_zh": "赤水河丹霞峭壁上的悬空吊脚楼古镇，千年川盐古码头与一渡赤水史迹地。",
+      "intro_short_en": "Dramatic wooden stilt-house town clinging to red Danxia cliffs above the Chishui River.",
+      "intro_long_zh": "三面环水的丙安古镇依赤水河畔陡峭红岩绝壁而建，成排明清木质吊脚楼以长木撑起于悬崖之上，通过跨江铁索桥（红军桥）入镇极具视觉震撼。约800米青石板老街留存川盐入黔古码头风貌及红一军团陈列馆、耿飚纪念馆。距赤水市区约30分钟车程，极适合与赤水大瀑布、佛光岩排入同一趟赤水两日线。",
+      "intro_long_en": "Built atop sheer red Danxia cliffs overlooking the Chishui River, Bing'an is a historic Sichuan-salt trading outpost famed for multi-story wooden stilt houses supported by timber poles and entered via a suspension bridge. Its 800-meter stone lane also houses the Red First Army Corps Exhibition Hall from the 1935 Long March. ~30 min by car from Chishui city; easily paired with Chishui Great Waterfall and Foguangyan.",
+      "visit_minutes": 90,
+      "best_time_zh": "清晨薄雾或傍晚在铁索桥头远拍悬崖吊脚楼倒影，避开节假日午间团客",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zunyi_chishui_great_waterfall",
+      "city": "zunyi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "赤水丹霞旅游区·大瀑布",
+      "name_en": "Chishui Danxia Scenic Area — Great Waterfall",
+      "aliases_zh": [
+        "赤水大瀑布",
+        "十丈洞大瀑布",
+        "赤水丹霞大瀑布"
+      ],
+      "aliases_en": [
+        "Chishui Great Waterfall",
+        "Shizhangdong Waterfall",
+        "Chishui Danxia UNESCO Site"
+      ],
+      "address_zh": "贵州省遵义市赤水市两河口镇（赤水丹霞旅游区）",
+      "address_en": "Lianghekou Town, Chishui City (Chishui Danxia Tourist Area), Zunyi, Guizhou",
+      "address_source": null,
+      "district_zh": "赤水市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://shop.csdxcn.com/web/index.html",
+      "sources": [
+        "https://whc.unesco.org/en/list/1335/",
+        "https://shop.csdxcn.com/web/index.html",
+        "https://english.csdxcn.com/Home/Article/ArticleList2?tid=6",
+        "https://m.csdxcn.com/article-list/14",
+        "https://djq.csdxcn.com/index/chishuidanxiatu.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "官网 csdxcn.com 确认单票80元与联票180元，但季节性开关门钟点随游览线路维护动态调整，故 hours_zh 留 null；近瀑水雾极大请做好相机手机防水。",
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "赤水丹霞旅游区官网或售票处实名购票（联票180元，观光车另计）",
+        "booking_url": "https://shop.csdxcn.com/web/index.html"
+      },
+      "intro_short_zh": "世界自然遗产赤水丹霞5A核心奇观，76米高赤壁飞瀑水雾磅礴，常现彩虹。",
+      "intro_short_en": "UNESCO China Danxia 5A centerpiece: a 76m-high red-cliff waterfall in lush forest.",
+      "intro_long_zh": "赤水丹霞2010年随“中国丹霞”列入UNESCO世界自然遗产，大瀑布（十丈洞）高约76米、宽约80米，隐于绿树红岩峡谷之中，水雾弥漫晴日常见彩虹。官网公示单票80元、赤水丹霞旅游区联票180元（园内观光车及谷底垂直电梯另计）。距赤水市区约40分钟车程，建议穿防水防滑鞋并备一次性雨衣，且预留赤水2日行程以免与遵义市区折返劳顿。",
+      "intro_long_en": "Part of UNESCO-listed China Danxia and a 5A Scenic Area, this roaring ~76m-tall, ~80m-wide waterfall plunges down mossy red sandstone cliffs. Official admission is 80 CNY (180 CNY multi-site pass with Foguangyan & Yanziyan; shuttle bus and elevator extra). ~40 min from Chishui city (~3 hrs from downtown Zunyi)—base 2 days in Chishui, pack a raincoat and passport, and verify trail advisories on csdxcn.com.",
+      "visit_minutes": 180,
+      "best_time_zh": "5-10月丰水期气势最盛，晴朗上午入园最易在瀑布水雾中看到彩虹",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zunyi_conference_site",
+      "city": "zunyi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "遵义会议会址（遵义会议纪念馆）",
+      "name_en": "Zunyi Conference Site & Memorial Museum",
+      "aliases_zh": [
+        "遵义会议会址",
+        "遵义会议纪念馆",
+        "遵义会议陈列馆"
+      ],
+      "aliases_en": [
+        "Site of the Zunyi Conference",
+        "Zunyi Meeting Memorial Museum"
+      ],
+      "address_zh": "贵州省遵义市红花岗区子尹路96号",
+      "address_en": "No. 96 Ziyin Road, Honghuagang District, Zunyi, Guizhou",
+      "address_source": "official",
+      "district_zh": "红花岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.zunyihy.cn/",
+      "sources": [
+        "https://www.zunyihy.cn/",
+        "https://www.zunyihy.cn/n167/index.html",
+        "https://www.zunyihy.cn/n274/index.html",
+        "https://movement.gzstv.com/news/detail/62xK3/",
+        "https://www.xinhuanet.com/politics/2021-02/09/c_1127087281.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "严守 ADR-0018 官方独家场馆规范（partner_links: false, official_only: true）；子尹路96号门牌、免费开放及开放时段均直采自遵义会议纪念馆官网导览页（HTTP 200）。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日08:30-17:00（16:30停入；旺季会址及陈列馆夜场延至21:00/20:30停入）；周一闭馆（节假日及寒暑假除外）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "微信“遵义会议纪念馆”公众号或官网免费实名预约，凭护照入馆",
+        "booking_url": "https://www.zunyihy.cn/n167/index.html"
+      },
+      "intro_short_zh": "1935年长征伟大转折发生地，原状保存中西合璧二层小楼与现代历史陈列馆。",
+      "intro_short_en": "Historic 1935 Long March turning-point mansion and free modern museum in old Zunyi.",
+      "intro_long_zh": "坐落于老城核心子尹路96号，会址原为民国砖木结构中西合璧二层公馆，1935年1月中央政治局扩大会议在此召开。景区整合会址小楼、大型遵义会议陈列馆及红军总政治部旧址等多处展馆，免费实名预约入场。从遵义高铁站打车约20-25分钟（或乘26路公交直达），出馆步行数分钟即可至捞沙巷品尝羊肉粉与豆花面。",
+      "intro_long_en": "At 96 Ziyin Road in old Honghuagang, this two-story Sino-Western brick-and-wood mansion hosted the pivotal Jan 1935 Long March conference, paired with a modern exhibition hall and nearby Red Army sites. Strictly free via official WeChat or zunyihy.cn real-name booking (bring passport; closed Mondays outside holidays/school breaks). ~20–25 min by taxi from Zunyi HSR Station, and minutes on foot from Laosha Alley.",
+      "visit_minutes": 120,
+      "best_time_zh": "周二至周五08:30开馆首批入场或旺季晚间错峰参观，顺步逛红军街与捞沙巷",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zunyi_days_inn_conference_site",
+      "city": "zunyi",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "戴斯精选温德姆酒店（遵义会址店）",
+      "name_en": "Days Inn by Wyndham Zunyi Conference Site",
+      "aliases_zh": [
+        "遵义会址戴斯温德姆酒店",
+        "遵义戴斯精选温德姆酒店"
+      ],
+      "aliases_en": [
+        "Days Inn Zunyi Conference Site"
+      ],
+      "address_zh": "贵州省遵义市红花岗区解放路55号",
+      "address_en": "No. 55 Jiefang Road, Honghuagang District, Zunyi, Guizhou",
+      "address_source": "official",
+      "district_zh": "红花岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.wyndhamhotels.com/days-inn/zunyi-china/days-inn-zunyi-conference-site/overview"
+        ]
+      },
+      "official_url": "https://www.wyndhamhotels.com/days-inn/zunyi-china/days-inn-zunyi-conference-site/overview",
+      "sources": [
+        "https://www.wyndhamhotels.com/days-inn/zunyi-china/days-inn-zunyi-conference-site/overview"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "遵循不采信第三方实时房价原则，price_band 留 null；若偏好大型中式园林高星级设施，亦可关注新蒲新区遵义中建建国酒店（距老城较远）。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "温德姆老城核心区涉外酒店，步行可达遵义会议会址与捞沙巷夜市。",
+      "intro_short_en": "Central Wyndham hotel within walking distance of Zunyi Conference Site & Laosha Alley.",
+      "intro_long_zh": "地处红花岗区解放路55号老城核心商圈，步行约3-5分钟即抵遵义会议会址、凤凰山公园及捞沙巷小吃街，往返遵义高铁站打车约20分钟，包车赴海龙屯约40分钟。由温德姆全球英文官网直接挂牌在营，提供免费Wi-Fi、健身中心及中西式餐厅，对外宾持护照入住流程规范友好。",
+      "intro_long_en": "Positioned in central Honghuagang at 55 Jiefang Road, this Wyndham property sits a 3–5 minute walk from the Zunyi Conference Site, Fenghuang Mountain Park, and Laosha Alley's street-food strip—plus ~20 min by taxi from Zunyi HSR Station and ~40 min by car to Hailongtun Fortress. Directly listed on wyndhamhotels.com with Wi-Fi, gym, and on-site dining; ideal downtown base for foreign travelers.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "温德姆国际连锁品牌英文官网直订物业，支持外宾护照规范入住登记",
+        "international_brand": "Wyndham Hotels & Resorts (Days Inn by Wyndham)",
+        "evidence_zh": "Wyndham全球英文官网专页（HTTP 200）核实在营及老城核心区位",
+        "evidence": [
+          "https://www.wyndhamhotels.com/days-inn/zunyi-china/days-inn-zunyi-conference-site/overview"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zunyi_foguangyan",
+      "city": "zunyi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "赤水丹霞旅游区·佛光岩",
+      "name_en": "Foguangyan (Buddha's Light Rock)",
+      "aliases_zh": [
+        "佛光岩景区",
+        "五柱峰景区",
+        "赤水佛光岩"
+      ],
+      "aliases_en": [
+        "Buddha's Glow Rock",
+        "Chishui Danxia Foguangyan"
+      ],
+      "address_zh": "贵州省遵义市赤水市元厚镇（赤水丹霞旅游区）",
+      "address_en": "Yuanhou Town, Chishui City (Chishui Danxia Tourist Area), Zunyi, Guizhou",
+      "address_source": null,
+      "district_zh": "赤水市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://shop.csdxcn.com/web/index.html",
+      "sources": [
+        "https://whc.unesco.org/en/list/1335/",
+        "https://shop.csdxcn.com/web/index.html",
+        "https://english.csdxcn.com/article/0/1004",
+        "https://m.csdxcn.com/article-list/14"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "赤水丹霞官网核实单票80元、联票180元；因季节营业与栈道维护可能临时调整，hours_zh 留 null，行前请查官网或致电0851-22863700。",
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": 80,
+        "closed_weekdays": [],
+        "booking_channel_zh": "赤水丹霞旅游区官网或售票处实名购票（联票180元，观光车另计）",
+        "booking_url": "https://shop.csdxcn.com/web/index.html"
+      },
+      "intro_short_zh": "巨型弧形丹霞红岩绝壁配百米柱状飞瀑，赤水丹霞视觉最具冲击力的标志景观。",
+      "intro_short_en": "Towering crescent-shaped red Danxia cliff sliced by a soaring waterfall in Chishui.",
+      "intro_long_zh": "同属UNESCO世界自然遗产及国家5A赤水丹霞旅游区，以高达数百米、宽逾千米的半圆形丹霞赤壁与居中倾泻而下的白练飞瀑闻名，晴朗午后斜阳映照岩壁宛若火红弧幕，被誉为“世界丹霞之冠”。官网单票80元，与赤水大瀑布、燕子岩合购联票180元（园内往返观光车另计）；距赤水市区约1小时车程，可顺路连游丙安古镇。",
+      "intro_long_en": "A signature sector of the UNESCO China Danxia 5A Scenic Area, Foguangyan showcases a colossal curved red-sandstone amphitheater cliff bisected by a slender high-drop waterfall—glowing crimson under afternoon sun. Official single admission is 80 CNY (or 180 CNY combined Chishui Danxia pass; internal shuttle bus extra). About 1 hour by car from Chishui city; steep forest steps require sturdy shoes and a passport for ticketing.",
+      "visit_minutes": 180,
+      "best_time_zh": "晴朗午后14:00-16:30阳光直照丹霞弧形赤壁，色泽最为浓烈壮观",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zunyi_hailongtun",
+      "city": "zunyi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "海龙屯土司遗址",
+      "name_en": "Hailongtun Tusi Fortress",
+      "aliases_zh": [
+        "海龙屯",
+        "播州海龙囤遗址",
+        "海龙屯景区"
+      ],
+      "aliases_en": [
+        "Hailongtun Fortress",
+        "Hailongtun Tusi Heritage Site",
+        "Bozhou Tusi Ruins"
+      ],
+      "address_zh": "贵州省遵义市汇川区高坪镇海龙屯村（龙岩山巅）",
+      "address_en": "Hailongtun Village (Longyan Mountain summit), Gaoping Town, Huichuan, Zunyi, Guizhou",
+      "address_source": null,
+      "district_zh": "汇川区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://whc.unesco.org/zh/list/1474",
+      "sources": [
+        "https://whc.unesco.org/zh/list/1474",
+        "https://www.xinhuanet.com/politics/2015-07/04/c_127984968.htm",
+        "https://www.xinhuanet.com/mil/2015-07/05/c_127986497_7.htm",
+        "https://cn.chinadaily.com.cn/a/202507/15/WS68764311a3106af2b3c7442d.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "UNESCO世遗官网、国家文物局、新华网与中国日报网（2025-07）核实2015年申遗及6公里城墙九关史实；官方来源未列最新实时票价与闭园钟点，故 price_cny 与 hours_zh 留 null。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "海龙屯景区游客中心现场或官方渠道实名购票（含接驳车套票以现场为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "世界文化遗产中世纪悬崖土司军事城堡，九道险关见证播州杨氏724年兴衰。",
+      "intro_short_en": "UNESCO-listed medieval cliffside Tusi fortress with dramatic stone gates & palace ruins.",
+      "intro_long_zh": "坐落于遵义老城西北约20公里的龙岩山巅，始建于南宋宝祐五年（1257年）、毁于明万历二十八年（1600年）平播之役，2015年列入UNESCO世界文化遗产。遗址现存近6公里环囤城墙、飞虎关三十六步天梯、铜柱铁柱等九道险关及新老王宫基址，地势绝险壮观。从遵义市区打车/包车约40分钟抵游客中心，需徒步攀登陡阶，建议早出发以避开下午停售截止。",
+      "intro_long_en": "Crowning Longyan Mountain ~20 km northwest of downtown Zunyi, this UNESCO World Heritage site (2015) was the Yang Tusi chieftains' mountain stronghold from 1257 until its fall in 1600. Explore 6 km of stone walls, nine cliffside gates (including the steep 36-step Feihu Pass), and palace ruins. Public transit is scarce—take a ~40-min taxi or hired car, wear hiking shoes, bring your passport, and confirm afternoon entry cutoff locally.",
+      "visit_minutes": 210,
+      "best_time_zh": "春秋晴朗上午09:00-10:00抵游客中心从容登囤，避开夏季暴晒与雨雾湿滑石阶",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zunyi_hilton_garden_inn_maotai",
+      "city": "zunyi",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "贵州茅台镇联裕希尔顿花园酒店",
+      "name_en": "Hilton Garden Inn Guizhou Maotai Town",
+      "aliases_zh": [
+        "茅台镇希尔顿花园酒店",
+        "遵义茅台镇希尔顿花园酒店"
+      ],
+      "aliases_en": [
+        "Hilton Garden Inn Maotai Town"
+      ],
+      "address_zh": "贵州省遵义市仁怀市茅台镇河滨路98号",
+      "address_en": "No. 98 Hebin Road, Maotai Town, Renhuai City, Zunyi, Guizhou",
+      "address_source": "official",
+      "district_zh": "仁怀市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/wmtmtgi-hilton-garden-inn-guizhou-maotai-town/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/wmtmtgi-hilton-garden-inn-guizhou-maotai-town/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/wmtmtgi-hilton-garden-inn-guizhou-maotai-town/",
+        "https://www.hilton.com/zh-hans/hotels/wmtmtgi-hilton-garden-inn-guizhou-maotai-town/hotel-location/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "注意核实辨析：“河滨路98号”系本酒店确切门牌，与约500米外茅台酒厂自营的“茅台国际大酒店”分属两家独立酒店；price_band 留 null。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "茅台镇赤水河畔希尔顿花园酒店，俯瞰1915广场并毗邻中国酒文化城。",
+      "intro_short_en": "Hilton Garden Inn overlooking the Chishui River & 1915 Square in iconic Maotai Town.",
+      "intro_long_zh": "坐落于仁怀市茅台镇河滨路98号山坡之上，俯瞰赤水河谷、1915广场与古镇夜景，临近中国酒文化城及仁怀茅台机场（WMT，车程约30分钟），距遵义市区车程约1.5小时。作为希尔顿集团官方直订物业（代码wmtmtgi），设施明亮现代、支持外宾护照规范入住，是体验茅台镇夜色与酱酒文化的省心落脚点。",
+      "intro_long_en": "Perched above the Chishui River at 98 Hebin Road in Maotai Town, this modern Hilton Garden Inn (property code wmtmtgi) overlooks 1915 Square and sits close to the China Liquor Culture City. Directly bookable on hilton.com with standardized foreign passport check-in, Wi-Fi, and on-site dining—~30 min by car from Zunyi Maotai Airport (WMT) and ~1.5 hrs from downtown Zunyi. Distinct from nearby Maotai International Hotel.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "希尔顿花园国际品牌英文官网直订，外宾护照接待与标准化客房体验有保障",
+        "international_brand": "Hilton (Hilton Garden Inn)",
+        "evidence_zh": "Hilton中英文官网物业页（wmtmtgi）核实河滨路98号地址与涉外直订信息",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/wmtmtgi-hilton-garden-inn-guizhou-maotai-town/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zunyi_maotai_liquor_city",
+      "city": "zunyi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "茅台镇·中国酒文化城",
+      "name_en": "Maotai Town & China Liquor Culture City",
+      "aliases_zh": [
+        "中国酒文化城",
+        "中国国酒文化城",
+        "茅台古镇与1915广场"
+      ],
+      "aliases_en": [
+        "China Liquor Culture City",
+        "Moutai Town",
+        "Maotai Wine Culture Museum"
+      ],
+      "address_zh": "贵州省遵义市仁怀市茅台镇河滨中路（赤水河东岸，近1915广场）",
+      "address_en": "Middle Hebin Road (east bank of Chishui River, near 1915 Square), Maotai Town, Renhuai, Zunyi",
+      "address_source": null,
+      "district_zh": "仁怀市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://djq.csdxcn.com/index/jinqujindian/42.html",
+      "sources": [
+        "https://djq.csdxcn.com/index/jinqujindian/42.html",
+        "https://djq.csdxcn.com/index/maotaiguzhen.html",
+        "https://djq.csdxcn.com/index/jinqujindian/41.html",
+        "https://www.moutai.com.cn/mtjt/fzlm/lxwm/index.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "赤水河谷度假区官网核实八大展馆格局与1915广场免费开放及20:00-21:00水舞灯光秀；官方页未列酒文化城实时票价与季节营业钟点，故 price_cny 与 hours_zh 留 null。",
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "茅台镇街区与1915广场免费；中国酒文化城须经官方渠道实名预约购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "赤水河畔中国酱酒圣地，八大展馆全景呈现千年酿酒工艺与茅台发展史。",
+      "intro_short_en": "China's premier baijiu heritage town and eight-hall Moutai liquor culture museum.",
+      "intro_long_zh": "仁怀茅台镇依赤水河而建，空气中常年弥漫酒糟酱香，集古盐道、红军四渡赤水与酱香白酒文化于一体。茅台集团兴建的中国酒文化城占地3万平方米，设酒源、酒技、酒韵、酒俗、酒器、国酒茅台等八大展馆；旁侧1915广场免费开放且夜间有水舞灯光秀。距遵义市区车程约1.5小时、距茅台机场约30分钟，极适合安排1晚夜宿细品河谷灯光。",
+      "intro_long_en": "Straddling the Chishui River in Renhuai, Maotai Town is the birthplace of sauce-aroma Moutai baijiu—the valley carries a light aroma of fermenting sorghum. Kweichow Moutai's 30,000-sqm China Liquor Culture City features eight halls on brewing craft and history, while adjacent 1915 Square is free with a nightly fountain light show. ~1.5 hrs by car from Zunyi or ~30 min from Maotai Airport (WMT); bring your passport.",
+      "visit_minutes": 180,
+      "best_time_zh": "午后参观中国酒文化城，傍晚漫步赤水河两岸看古镇华灯与20:00广场水舞灯光秀",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zunyi_railway_station",
+      "city": "zunyi",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "遵义站",
+      "name_en": "Zunyi Railway Station",
+      "aliases_zh": [
+        "遵义高铁站",
+        "遵义火车站"
+      ],
+      "aliases_en": [
+        "Zunyi HSR Station",
+        "Zunyi High-Speed Railway Station"
+      ],
+      "address_zh": "贵州省遵义市红花岗区长征镇颜村遵义站",
+      "address_en": "Yancun, Changzheng Town, Honghuagang District, Zunyi, Guizhou",
+      "address_source": null,
+      "district_zh": "红花岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.12306.cn/en/index.html",
+          "https://www.12306.cn/en/faq.html"
+        ]
+      },
+      "official_url": "https://www.12306.cn/en/index.html",
+      "sources": [
+        "https://www.12306.cn/en/index.html",
+        "https://www.12306.cn/en/faq.html",
+        "https://www.xinhuanet.com/politics/2018-01/25/c_129798759_10.htm",
+        "https://www.xinhuanet.com/20261016/0623c7a62ef94aeb98b573cbbdecd272/c.html",
+        "https://cn.chinadaily.com.cn/a/202601/27/WS69787142a310942cc499d062.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "12306英文官网、新华网（2026-10）及中国日报网（2026-01）核实渝贵铁路枢纽定位；遵义无地铁故 nearest_metro 留 null。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "公交车：站前可乘25、26、27、303、307路等，其中26路可直达遵义会议会址老城片区。",
+        "出租车/网约车：前往红花岗区老城及会址商圈约20-25分钟。",
+        "机场换乘：站旁高铁客运站经停遵义新舟机场大巴线路A。"
+      ],
+      "to_city_en": [
+        "City bus: Buses 25, 26, 27, 303, and 307 serve downtown—Bus 26 runs directly toward the Zunyi Conference Site.",
+        "Taxi/DiDi: ~20–25 min to central Honghuagang hotels and Laosha Alley.",
+        "Airport transfer: the adjacent coach hub is a stop on Airport Shuttle Route A to Zunyi Xinzhou Airport (ZYI)."
+      ],
+      "foreigner_tips_zh": [
+        "在12306英文版购票请选“Zunyi（遵义）”；若直奔乌江寨过夜，可单独查询更靠近景区的“Zunyinan（遵义南）”。",
+        "前往赤水丹霞、茅台镇或双河洞均无高铁直达，须在遵义站旁客运枢纽转长途班车或提前预约包车。"
+      ],
+      "foreigner_tips_en": [
+        "Book 'Zunyi' on 12306 English for downtown/Hailongtun; book 'Zunyinan' (Zunyi South) if heading straight to Wujiang Village.",
+        "No rail lines reach Chishui Danxia, Maotai Town, or Shuanghe Cave—transfer to intercity coaches at the adjacent bus hub or pre-arrange a private car."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zunyi_shuanghe_cave",
+      "city": "zunyi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "十二背后·双河洞国家地质公园",
+      "name_en": "Shuanghe Cave National Geopark",
+      "aliases_zh": [
+        "双河洞国家地质公园",
+        "十二背后双河洞景区",
+        "亚洲第一长洞"
+      ],
+      "aliases_en": [
+        "Shuanghedong Cave Network",
+        "Shier Beihou Shuanghe Cave"
+      ],
+      "address_zh": "贵州省遵义市绥阳县温泉镇双河村",
+      "address_en": "Shuanghe Village, Wenquan Town, Suiyang County, Zunyi, Guizhou",
+      "address_source": null,
+      "district_zh": "绥阳县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://zrzy.guizhou.gov.cn/wzgb/xwzx/xtyw1/202510/t20251028_88735962.html",
+      "sources": [
+        "https://zrzy.guizhou.gov.cn/wzgb/xwzx/xtyw1/202510/t20251028_88735962.html",
+        "https://whc.unesco.org/en/tentativelists/6840/",
+        "https://cn.chinadaily.com.cn/a/202507/01/WS6863ab0da3106af2b3c71f2f.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "贵州省自然资源厅2025-10官方通报核实439.7公里长度、115个洞口与52具大熊猫遗存；官方页未列各片区实时票价与营业钟点，故 price_cny 与 hours_zh 留 null。",
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区游客中心或官方小程序购票（双河谷与地下裂缝分片区售票）",
+        "booking_url": null
+      },
+      "intro_short_zh": "探明总长439.7公里的亚洲第一长洞，藏有白云岩溶洞、地下暗河与大熊猫化石。",
+      "intro_short_en": "Asia's longest cave network (439.7 km mapped) with underground valleys & karst rifts.",
+      "intro_long_zh": "位于遵义绥阳县温泉镇，经2025年10月第24次中法国际联合科考确认连通总长已达439.7公里、洞口115个，稳居亚洲第一、世界第三长洞及世界最长白云岩洞穴，2025年入选UNESCO世界遗产预备名录，洞内累计发现52具大熊猫古生物遗存。游客常规游览双河谷与地下裂缝两大片区，距遵义市区车程约1.5-2小时，建议包车或自驾往返。",
+      "intro_long_en": "In Suiyang County ~1.5–2 hrs northeast of Zunyi, Shuanghe Cave is Asia's longest and the world's third-longest cave network—439.7 km mapped with 115 entrances after the Oct 2025 Sino-French expedition—and joined UNESCO's Tentative List in 2025 (with 52 giant panda fossil finds). General visitors tour Shuanghe Valley and the Underground Rift; bring grippy shoes, a jacket, and your passport, and verify pricing locally.",
+      "visit_minutes": 240,
+      "best_time_zh": "全年皆宜且夏季绝佳避暑，建议上午出发预留大半日游览地下裂缝与双河谷",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zunyi_sidonggou",
+      "city": "zunyi",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "四洞沟景区",
+      "name_en": "Sidonggou Scenic Area",
+      "aliases_zh": [
+        "赤水四洞沟",
+        "四洞沟瀑布群"
+      ],
+      "aliases_en": [
+        "Four-Cave Valley",
+        "Sidonggou Waterfalls"
+      ],
+      "address_zh": "贵州省遵义市赤水市大同镇（赤水河谷国家级旅游度假区内）",
+      "address_en": "Datong Town (Chishui River Valley National Resort), Chishui City, Zunyi, Guizhou",
+      "address_source": null,
+      "district_zh": "赤水市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://djq.csdxcn.com/index/jinqujindian/37.html",
+      "sources": [
+        "https://djq.csdxcn.com/index/jinqujindian/37.html",
+        "https://djq.csdxcn.com/index/jinqujindian.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "赤水河谷国家级度假区官网专页（HTTP 200）直采核实4A等级、75元门票、30元往返观光车及淡旺季开放时间，未核坐标留 null。",
+      "subcategory": "park",
+      "hours_zh": "旺季（3月-11月）08:00-17:00；淡季（12月-次年3月）08:00-16:30",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 75,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票窗口或官方线上渠道购票（门票75元，往返观光车30元）",
+        "booking_url": "https://djq.csdxcn.com/index/jinqujindian/37.html"
+      },
+      "intro_short_zh": "4公里翠竹丹霞溪谷串联四级瀑布，赤水最清幽平缓的避暑轻徒步秘境。",
+      "intro_short_en": "Serene 4-km bamboo gorge in Chishui linking four tiered Danxia waterfalls.",
+      "intro_long_zh": "位于赤水市大同镇，沿约4公里翠竹掩映的溪谷依次分布水帘洞、月亮潭、飞蛙崖与白龙潭四级形态各异的天然瀑布，配以天生桥与清代石坊，素有“万竹之园”美誉。相比大瀑布与佛光岩的险峻爬升，四洞沟游览节奏更舒缓阴凉；官方公示门票75元、往返观光车30元，距赤水市区仅约25分钟车程。",
+      "intro_long_en": "Just ~25 min from Chishui city in Datong Town, this 4A bamboo-cloaked valley links four distinct tiered waterfalls—Water Curtain Cave, Moon Pool, Flying Frog Cliff, and White Dragon Pool—along a gentler 4-km stream trail than Chishui's steeper cliff sites. Official admission is 75 CNY plus 30 CNY round-trip shuttle bus (hours 08:00–17:00 peak Mar–Nov, 08:00–16:30 off-peak Dec–Mar); bring your passport.",
+      "visit_minutes": 150,
+      "best_time_zh": "夏秋绿竹浓荫、溪水丰沛时上午徒步避暑最为惬意",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zunyi_tucheng_ancient_town",
+      "city": "zunyi",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "土城古镇",
+      "name_en": "Tucheng Ancient Town",
+      "aliases_zh": [
+        "习水土城古镇",
+        "土城四渡赤水纪念馆"
+      ],
+      "aliases_en": [
+        "Tucheng Old Town",
+        "Xishui Tucheng Ancient Town"
+      ],
+      "address_zh": "贵州省遵义市习水县土城镇（赤水河中游）",
+      "address_en": "Tucheng Town (mid-Chishui River), Xishui County, Zunyi, Guizhou",
+      "address_source": null,
+      "district_zh": "习水县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://djq.csdxcn.com/index/tuchenguzhen.html",
+      "sources": [
+        "https://djq.csdxcn.com/index/tuchenguzhen.html",
+        "https://djq.csdxcn.com/index/jinqujindian/45.html",
+        "https://djq.csdxcn.com/index/jinqujindian/46.html",
+        "https://www.xinhuanet.com/politics/2016-09/08/c_1119533573.htm"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "赤水河谷度假区官网（2022页）标土城4A景区55元/四渡赤水纪念馆免费，而近期攻略反映古镇街区免大门票，故 price_cny 留 null 并提示以现场公示为准；展馆09:00-17:00由官网核实。",
+      "subcategory": "history",
+      "hours_zh": "主要展馆09:00-17:00（古镇街区全天开放）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "四渡赤水纪念馆免费；古镇联票与展馆政策以景区现场公示为准",
+        "booking_url": "https://djq.csdxcn.com/index/jinqujindian/45.html"
+      },
+      "intro_short_zh": "赤水河古盐道千年山城与“一渡赤水”发生地，留存川南老街与四渡赤水馆群。",
+      "intro_short_en": "Historic salt-trade river town and 1935 First Crossing of the Chishui River site.",
+      "intro_long_zh": "位于习水县赤水河中游、恰居茅台镇与赤水市之间，曾是“川盐入黔”重要水陆码头，沿山势蜿蜒的褐墙黛瓦古街仍保留十八帮商贸格局与明清民居。1935年1月红军自此西渡拉开“四渡赤水”序幕，镇内建有免费开放的国家一级馆四渡赤水纪念馆及女红军纪念馆等多座展馆，非常适合在茅台—赤水车程中段停靠半日。",
+      "intro_long_en": "Midway between Maotai Town and Chishui along the scenic Chishui River Valley road, Tucheng was a prosperous ancient Sichuan-to-Guizhou salt port and the launching point of the Red Army's famous Four Crossings of the Chishui River in January 1935. Wander its atmospheric tiered timber lanes and visit the free Four Crossings Memorial Museum (09:00–17:00; bring passport; confirm any small-museum combo pass at the gate).",
+      "visit_minutes": 150,
+      "best_time_zh": "上午09:30-12:00趁展馆开放顺游古街与四渡赤水纪念馆，顺路衔接赤水或茅台镇",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zunyi_wujiang_village",
+      "city": "zunyi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "乌江寨国际旅游度假区",
+      "name_en": "Wujiang Village International Tourism Resort",
+      "aliases_zh": [
+        "乌江寨",
+        "遵义乌江寨"
+      ],
+      "aliases_en": [
+        "Wujiangzhai Resort",
+        "Wujiang Village"
+      ],
+      "address_zh": "贵州省遵义市播州区尚嵇镇乌江寨国际旅游度假区",
+      "address_en": "Shangji Town, Bozhou District, Zunyi, Guizhou",
+      "address_source": null,
+      "district_zh": "播州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.wujiangvillage.com/",
+      "sources": [
+        "https://www.wujiangvillage.com/",
+        "https://www.wujiangvillage.com/reserveList/ticketlist"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "乌江寨官网（HTTP 200）设有独立购票页与景区酒店预订入口，但日场/夜场/节假日动态票价及夏冬令时营业钟点随季浮动，严守零编造红线将 price_cny 与 hours_zh 留 null。",
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "recommended",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "乌江寨官网或官方微信小程序实名购票（入住景区合作酒店常含入园门票）",
+        "booking_url": "https://www.wujiangvillage.com/reserveList/ticketlist"
+      },
+      "intro_short_zh": "依山傍水的黔北吊脚楼水乡度假村，晨雾摇橹船与夜间灯火演艺极具氛围感。",
+      "intro_short_en": "Lantern-lit Guizhou riverside resort of stilt houses, rowing boats & evening shows.",
+      "intro_long_zh": "坐落于播州区尚嵇镇喀斯特山谷间，融汇黔北民居、苗侗吊脚楼、染坊手作与摇橹水系，白天清幽如水墨画卷，入夜万盏灯火与水舞、打铁花等民俗演艺极具人气。强烈推荐入住景区内沐山酒店、黔书院酒店等官方住宿以从容欣赏夜景与晨雾。乘高铁至遵义南站出站打车或乘接驳车约20-30分钟即达西寨口，距遵义市区车程约40-50分钟。",
+      "intro_long_en": "In a misty karst valley in Bozhou District, this restored riverside resort pairs northern Guizhou stilt houses, craft workshops, and wooden rowing boats by day with glowing lanterns, water-light projections, and folk shows by night. Staying at on-site hotels (like Mushan or Qianshuyuan) lets you enjoy the quiet morning mist and often includes entry. Ride HSR to Zunyi South Station, then ~20–30 min by taxi/shuttle; bring your passport.",
+      "visit_minutes": 300,
+      "best_time_zh": "午后15:00入园连看日景摇橹船与夜间亮灯演艺，留宿一晚体验清晨山谷薄雾更佳",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    },
+    {
+      "id": "pl_zunyi_xinzhou_airport",
+      "city": "zunyi",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "遵义新舟机场",
+      "name_en": "Zunyi Xinzhou Airport",
+      "aliases_zh": [
+        "新舟机场",
+        "遵义机场"
+      ],
+      "aliases_en": [
+        "Zunyi Airport",
+        "ZYI Airport"
+      ],
+      "address_zh": "贵州省遵义市新蒲新区新舟镇",
+      "address_en": "Xinzhou Town, Xinpu New Area, Zunyi, Guizhou",
+      "address_source": null,
+      "district_zh": "新蒲新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gov.cn/gbgl/dfcd21a5ab834898a4fd65182a3a0bde/files/11eb03aae4c14f94acec094c12312c0a.pdf",
+      "sources": [
+        "https://www.gov.cn/gbgl/dfcd21a5ab834898a4fd65182a3a0bde/files/11eb03aae4c14f94acec094c12312c0a.pdf",
+        "https://cn.chinadaily.com.cn/a/201909/26/WS5d8c1474a31099ab995e266f.html"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "国务院公开文件及中国日报网（HTTPS 200）核实机场枢纽定位；遵义新舟机场官网（zunyiairport.cn）因仅支持HTTP/证书不匹配故 official_url 留 null，但其公共交通页（HTTP 200）已直接核实线路A/B班次。",
+      "hub_type": "airport",
+      "code": "ZYI",
+      "terminals": [
+        {
+          "name": "主航站楼",
+          "note_zh": "办理国内航班值机与到达，航站楼外设机场大巴线路A/B及出租车上客区",
+          "note_en": "Main domestic terminal with Airport Shuttle Routes A/B and taxi stands outside Arrivals."
+        }
+      ],
+      "to_city_zh": [
+        "机场大巴线路A（往返）：遵义机场—新蒲新区—高铁客运站—春天堡客运站（机场官网公示07:00-18:30每30分钟一班，参考20元/人，以现场为准）。",
+        "机场大巴线路B（往返）：遵义机场—凤凰大酒店（机场官网公示08:00-18:00每2小时一班）。",
+        "出租车/网约车：往红花岗老城核心区约45分钟（视路况）。"
+      ],
+      "to_city_en": [
+        "Airport Bus Route A: Airport – Xinpu New Area – HSR Coach Hub – Chuntianbao Station (published 07:00–18:30 every 30 min, ~20 CNY; confirm on-site).",
+        "Airport Bus Route B: Airport – Fenghuang Hotel downtown (published 08:00–18:00 every 2 hrs).",
+        "Taxi/DiDi: ~45 min to central Honghuagang hotels depending on traffic."
+      ],
+      "foreigner_tips_zh": [
+        "遵义有两座机场：新舟机场（ZYI）近市区/海龙屯/乌江寨，茅台机场（WMT）近茅台镇/赤水，购票时务必核对三字码。",
+        "国际过境免签旅客建议经贵阳龙洞堡（KWE）或重庆江北（CKG）入境后换乘渝贵高铁抵遵义站。"
+      ],
+      "foreigner_tips_en": [
+        "Zunyi has two airports: Xinzhou (ZYI) serves downtown/Hailongtun/Wujiang Village, while Maotai (WMT) is much closer to Maotai Town and Chishui.",
+        "For 240h visa-free transit entry, fly into Guiyang (KWE) or Chongqing (CKG) first and ride the fast Chongqing–Guiyang HSR to Zunyi."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      }
+    }
+  ]
+}
