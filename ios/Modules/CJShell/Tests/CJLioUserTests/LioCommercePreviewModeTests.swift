@@ -164,13 +164,14 @@ struct LioCommercePreviewModeTests {
         }
     }
 
-    @Test func build107ReleaseNotesRespectUTF16Budget() throws {
+    @Test func bundledReleaseNotesRespectUTF16Budget() throws {
         let book = try LioBuildUpdates.bundled.get()
-        let current = try book.release(for: 107)
-        let zh = current.whatToTest(.chinese)
-        let en = current.whatToTest(.english)
-        #expect(zh.utf16.count <= 4000, "zh UTF-16 length \(zh.utf16.count) exceeds 4000")
-        #expect(en.utf16.count <= 4000, "en UTF-16 length \(en.utf16.count) exceeds 4000")
+        for release in book.releases {
+            let zh = release.whatToTest(.chinese)
+            let en = release.whatToTest(.english)
+            #expect(zh.utf16.count <= 4000, "build \(release.build) zh UTF-16 length \(zh.utf16.count) exceeds 4000")
+            #expect(en.utf16.count <= 4000, "build \(release.build) en UTF-16 length \(en.utf16.count) exceeds 4000")
+        }
     }
 
     @Test func previewFilesRespectOfflineLoggingAndComplianceHygiene() throws {
