@@ -1,0 +1,63 @@
+{
+  "version": "g2c-scene-pack.1",
+  "scene_pack": "living",
+  "title": {"en": "G2C Living", "zh": "在华长期生活 OS"},
+  "note": "Build 112-B (#B04 G2C Living): Long-term living OS for expats, international students, foreign teachers and long-stay visitors across 8 Chinese cities. Default fail-closed; strictly non-legal/non-tax guidance and honest visa/work compliance.",
+  "languages": ["en", "zh"],
+  "cities": ["beijing", "shanghai", "guangzhou", "shenzhen", "chengdu", "hangzhou", "dali", "sanya"],
+  "knowledge": [],
+  "tools": ["arrival", "show-cards", "translation", "payment-guide", "currency", "nearby", "metro-guide", "taxi", "local-support", "scan"],
+  "flows": [
+    {"id": "thirty-day-newcomer-onboarding",
+     "title": {"en": "30-day China newcomer onboarding", "zh": "落地 30 天安家通关流程"},
+     "steps": [
+       {"en": "Complete 24-hour local police accommodation registration using the landlord collaboration card.",
+        "zh": "落地 24 小时内凭房东协作说明卡完成派出所临时住宿登记。"},
+       {"en": "Register a real-name mainland SIM card with your name matching the passport MRZ exactly.",
+        "zh": "办理实名手机卡，确保英文姓名拼写与空格同护照机读码（MRZ）完全一致。"},
+       {"en": "Open a mainland bank account at an expat-friendly branch with passport, registration form and permit.",
+        "zh": "携带护照、住宿登记表与居留/工作证明前往涉外友好银行网点开户。"},
+       {"en": "Complete Alipay and WeChat Pay high-limit identity verification for rent and utilities.",
+        "zh": "完成支付宝与微信支付大额实名认证，满足交房租与缴水电费额度要求。"}
+     ]},
+    {"id": "lease-red-flag-review",
+     "title": {"en": "Chinese lease 12-point red-flag check", "zh": "中文租房合同 12 项避坑核对"},
+     "steps": [
+       {"en": "Review rent, deposit ratio, payment cycle, utility ownership and early-termination penalties before signing.",
+        "zh": "签约前逐项核对租金、押金比例、付三周期、物业水电归属与提前解约罚则。"},
+       {"en": "Confirm property ownership papers and written landlord cooperation for 24h police registration.",
+        "zh": "核验房屋权属证明，并书面确认房东配合办理 24 小时派出所临时住宿登记。"},
+       {"en": "Use polite Chinese ShowCards to clarify questionable clauses and consult a licensed lawyer if needed.",
+        "zh": "使用礼貌中文出示卡与房东或中介沟通存疑条款，重要争议请咨询中国执业律师。"}
+     ]},
+    {"id": "residence-and-183-day-tracking",
+     "title": {"en": "Residence permit renewal and 183-day stay tracker", "zh": "居留许可续签与 183 天停留追踪"},
+     "steps": [
+       {"en": "Log stay intervals locally on-device to track cumulative days in China per calendar year toward 183 days.",
+        "zh": "在本机记录自然年度内在华停留区间，追踪距离 183 天税务居民参考线的累计天数。"},
+       {"en": "Track Z/X/Q/S residence permit expiry dates with an automatic 30-day advance renewal reminder.",
+        "zh": "记录 Z/X/Q/S 居留许可到期日，提前 30 天触发续签准备提醒。"}
+     ]}
+  ],
+  "risk_rules": [
+    {"id": "non-legal-and-non-tax-advice",
+     "rule": {"en": "Lease red-flag checks and 183-day stay counts are bilingual informational aids only and do not constitute PRC legal, immigration or tax advice.",
+              "zh": "租房合同避坑核对与 183 天停留计算仅作中英对照信息辅助，不构成中国执业法律、移民或税务意见。"}},
+    {"id": "no-digital-nomad-visa-or-illegal-work",
+     "rule": {"en": "Always state honestly that China has no dedicated digital nomad visa and 30-day visa-free entry does not allow local employment in Mainland China.",
+              "zh": "必须如实告知中国目前无专门数字游民签证，30 天免签入境不可从事中国境内本地受雇工作。"}},
+    {"id": "ephemeral-lease-zero-memory",
+     "rule": {"en": "Lease contracts, passport or permit images and bank card numbers never enter long-term memory or AI training pools; scan payloads are ephemeral with at most 24-hour retention.",
+              "zh": "租房合同、护照或居留许可照片及银行卡号严禁进入长期记忆或模型训练池；扫描文本仅作阅后即焚处理（最长 24 小时）。"}},
+    {"id": "local-only-zero-pii-tracking",
+     "rule": {"en": "183-day stay calendars and residence permit reminders are calculated locally without uploading passport PII and clear completely on sign-out or account deletion.",
+              "zh": "183 天日历与居留许可提醒在端侧本地计算、不上传护照隐私，并支持退出登录与注销账号彻底清理。"}}
+  ],
+  "commitments": [
+    {"id": "living-workspace",
+     "upto": {"en": "8-city newcomer checklists, 12-clause lease review rules, daily Chinese reply templates and local 183-day / permit tracking prepared.",
+              "zh": "准备完成：8 城安家通关清单、12 项租房避坑核对规则、日常中文回复模板与本机 183 天及续签追踪。"},
+     "evidence": {"en": "What the resident can view, copy and manage locally in the app.",
+                  "zh": "在华常驻用户在 App 内可见、可复制并可本地管理的清单与卡片。"}}
+  ]
+}

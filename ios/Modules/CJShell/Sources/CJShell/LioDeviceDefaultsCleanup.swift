@@ -19,6 +19,7 @@ public enum LioDeviceDefaultsCleanup {
         "lio.timing.v1",
         "lio.taxi.search-city.v1",
         "lio.taxi.seen-guide.v1",
+        "lio.living.state.v1",
     ]
 
     /// User/account-specific UserDefaults keys cleared immediately on sign-out or A -> B account switch
@@ -34,6 +35,7 @@ public enum LioDeviceDefaultsCleanup {
         "lio.timing.v1",
         "lio.taxi.search-city.v1",
         "lio.taxi.seen-guide.v1",
+        "lio.living.state.v1",
     ]
 
     /// Legacy keys retired by current builds (e.g. `lio.taxi.search-city.v1`, retired when taxi search

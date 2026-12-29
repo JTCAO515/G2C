@@ -1,4 +1,4 @@
-"""Scene packs (ADR-0010 domains: travel, business, sourcing) and their switches (#1737, Build 111-B).
+"""Scene packs (ADR-0010 domains: travel, business, sourcing, living) and their switches (#1737, Build 111-B, Build 112-B).
 
 Not the dialogue-stage ``Scene`` in ``lio_exploration_policy``: a scene pack is
 the domain a task belongs to. Packs and switches are reviewed JSON under
@@ -30,7 +30,7 @@ from cj_strict_json import reject_duplicates
 
 DIRECTORY = Path(__file__).with_name('scene_packs')
 GEO_CATALOG_PATH = Path(__file__).with_name('geo_data') / 'gbt2260_catalog.v1.json'
-PACKS = ('travel', 'business', 'sourcing')
+PACKS = ('travel', 'business', 'sourcing', 'living')
 # The app's tool registry ids (ios/.../LioToolRegistry.swift, #1724); a test keeps them equal.
 KNOWN_TOOLS = frozenset({
     'arrival', 'attraction-booking', 'currency', 'hotels', 'local-support', 'menu-order', 'metro-guide',

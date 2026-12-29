@@ -39,6 +39,8 @@ REQUIRED_BACKEND_DE_MODULES = (
     "backend/cj_api/lio_memory_mask.py",
     "backend/cj_api/commerce/readiness.py",
     "backend/cj_api/commerce/sourcing_pro.py",
+    "backend/cj_api/living_os.py",
+    "backend/feasibility/cj_feasibility/residence_183.py",
     "backend/auth/cj_auth/verification_email_templates.py",
 )
 
@@ -97,6 +99,9 @@ SWEPT_CORE_IOS_FILES = (
     "ios/Modules/CJShell/Sources/CJLioUser/Sourcing/LioSourcingVaultStore.swift",
     "ios/Modules/CJShell/Sources/CJLioUser/Sourcing/LioSourcingCatalog.swift",
     "ios/Modules/CJShell/Sources/CJLioUser/Sourcing/LioSourcingProView.swift",
+    "ios/Modules/CJShell/Sources/CJLioUser/Living/LioLivingModels.swift",
+    "ios/Modules/CJShell/Sources/CJLioUser/Living/LioLivingData.swift",
+    "ios/Modules/CJShell/Sources/CJLioUser/Living/LioLivingView.swift",
 )
 
 BINARY_TEXT_CALL_RE = re.compile(r"\b(?:language|lang|appLanguage|uiLanguage|l)\.text\s*\(")

@@ -40,6 +40,15 @@ public enum LioAccountFolders {
         LioVisaStayCountdownStore.storageDirectory(inMessageDirectory: directory)
     }
 
+    /// On-device `G2C Living` long-term state (`LioLivingStore`, Build 112-B / #B04): dedicated per-account directory
+    /// outside `roadbooks/` so `LioLivingCleanup` leaves the account message folder completely empty on deletion.
+    public static let livingDirectoryName = LioLivingStore.directoryName
+    public static let livingFileName = LioLivingStore.fileName
+
+    public static func living(inMessageDirectory directory: URL) -> URL {
+        LioLivingStore.storageDirectory(inMessageDirectory: directory)
+    }
+
     /// The only file names a roadbook folder may hold; anything else keeps cleanup incomplete.
     public static func isRoadbookFileName(_ name: String) -> Bool {
         // Bytes, not characters: a hex letter followed by a combining mark must not pass.
