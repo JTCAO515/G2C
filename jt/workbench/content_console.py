@@ -42,8 +42,7 @@ def _stamp(seconds: int) -> str:
 
 
 def _select(name, options, label, selected=""):
-    safe = {escape(k, quote=True): escape(v) for k, v in options.items()}
-    return f'<label>{label}<select name="{name}">{pages.select_options(safe, selected)}</select></label>'
+    return f'<label>{label}<select name="{name}">{pages.select_options(options, selected)}</select></label>'
 
 
 def _field(name, value):

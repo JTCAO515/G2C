@@ -380,8 +380,12 @@ def home_page(
 
 
 def select_options(labels, selected: str = "") -> str:
-    return ''.join(f'<option value="{value}"{" selected" if value == selected else ""}>{label}</option>'
-                   for value, label in labels.items())
+    return ''.join(
+        f'<option value="{escape(str(value), quote=True)}"'
+        f'{" selected" if value == selected else ""}>'
+        f'{escape(str(label), quote=True)}</option>'
+        for value, label in labels.items()
+    )
 
 
 def password_fields(label: str = "密码") -> str:

@@ -148,7 +148,7 @@ def _link(filters: dict[str, str], number: int, key: str = "") -> str:
 def _form(filters: dict[str, str]) -> str:
     controls = []
     for name, (label, values) in FILTERS.items():
-        options = pages.select_options({escape(value): escape(value) for value in values}, filters[name])
+        options = pages.select_options({value: value for value in values}, filters[name])
         controls.append(f'<label>{label}<select name="{name}"><option value="">全部</option>{options}</select></label>')
     return f"""
         <form class="panel switch-filters" method="get" action="{PATH}" aria-label="筛选开关">

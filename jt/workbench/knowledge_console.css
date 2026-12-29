@@ -6,6 +6,16 @@
   overflow-wrap: anywhere;
   word-break: break-word;
 }
+.kb .pk-heading > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.kb .pk-badge {
+  white-space: normal;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 .kb-head-actions {
   display: flex;
   flex-wrap: wrap;

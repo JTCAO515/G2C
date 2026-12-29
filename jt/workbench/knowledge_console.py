@@ -187,7 +187,9 @@ ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,191}$")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 _CACHE_LOCK = Lock()
-_SNAPSHOT_CACHE: dict[tuple[str, str, str, str], "KnowledgeSnapshot"] = {}
+# Keyed by (knowledge_root, fact_dir) -> (today_iso, fingerprint, snapshot).
+# Overwrites in-place on day rollover or file change so a 256MB container holds at most 1 snapshot.
+_SNAPSHOT_CACHE: dict[tuple[str, str], tuple[str, str, "KnowledgeSnapshot"]] = {}
 _CACHE_MAX = 8
 
 
@@ -394,12 +396,24 @@ class KnowledgeSnapshot:
     visitor_dir_present: bool
 
 
+def _is_real_int(val: Any) -> bool:
+    return isinstance(val, int) and not isinstance(val, bool)
+
+
+def _is_real_number(val: Any) -> bool:
+    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(val)
+
+
 def _safe_https_url(raw: Any) -> str | None:
-    """Allow strictly `https://` URLs with no credentials, whitespace, or invalid ports."""
+    """Allow strictly `https://` URLs with no credentials, control chars, whitespace, backslashes, or invalid ports."""
     if not isinstance(raw, str):
         return None
     text = raw.strip()
-    if not text or len(text) > 2048 or any(ch.isspace() for ch in text):
+    if (
+        not text
+        or len(text) > 2048
+        or any(ch.isspace() or ord(ch) < 0x20 or ord(ch) == 0x7F for ch in text)
+    ):
         return None
     try:
         parts = urlsplit(text)
@@ -412,6 +426,7 @@ def _safe_https_url(raw: Any) -> str | None:
         or parts.username is not None
         or parts.password is not None
         or "@" in parts.netloc
+        or "\\" in parts.netloc
     ):
         return None
     return text
@@ -641,15 +656,14 @@ def _parse_place_dict(
         )
         if isinstance(pt, dict):
             raw_lat, raw_lng = pt.get("lat"), pt.get("lng")
-            if isinstance(raw_lat, (int, float)) and isinstance(raw_lng, (int, float)):
-                if not (math.isnan(raw_lat) or math.isnan(raw_lng)):
-                    lat, lng = float(raw_lat), float(raw_lng)
+            if _is_real_number(raw_lat) and _is_real_number(raw_lng):
+                lat, lng = float(raw_lat), float(raw_lng)
 
     # Ticket info
     ticket = raw.get("ticket") if isinstance(raw.get("ticket"), dict) else {}
     ticket_booking = _clean_str(ticket.get("booking") or raw.get("booking"))
     raw_price = ticket.get("price_cny") if "price_cny" in ticket else raw.get("price_cny")
-    ticket_price = f"¥{raw_price}" if isinstance(raw_price, (int, float)) else _clean_str(raw_price)
+    ticket_price = f"¥{raw_price}" if _is_real_number(raw_price) else ("" if isinstance(raw_price, bool) else _clean_str(raw_price))
     ticket_closed = _str_tuple(ticket.get("closed_weekdays"))
     ticket_channel = _clean_str(ticket.get("booking_channel_zh") or raw.get("booking_channel_zh"))
     passport_req = ticket.get("passport_required") if isinstance(ticket.get("passport_required"), bool) else (
@@ -683,8 +697,8 @@ def _parse_place_dict(
         or ticket.get("partner_links") is False
         or (not is_community and linked_rule_id is not None)
     )
-    is_lio_pick = bool(raw.get("lio_pick") is True or place_id in editorial_picks)
-    editorial_reason = editorial_picks.get(place_id, "")
+    is_lio_pick = (not is_community) and bool(raw.get("lio_pick") is True or place_id in editorial_picks)
+    editorial_reason = "" if is_community else editorial_picks.get(place_id, "")
 
     # Evidence & freshness
     evidence_type = _clean_str(raw.get("evidence_type"))
@@ -730,8 +744,8 @@ def _parse_place_dict(
             covered_langs.append(lang)
             previews.append(sidecar_map[lang])
 
-    visit_min = raw.get("visit_minutes") if isinstance(raw.get("visit_minutes"), int) else (
-        raw.get("duration_minutes") if isinstance(raw.get("duration_minutes"), int) else None
+    visit_min = raw.get("visit_minutes") if _is_real_int(raw.get("visit_minutes")) else (
+        raw.get("duration_minutes") if _is_real_int(raw.get("duration_minutes")) else None
     )
 
     return PlaceRecord(
@@ -820,7 +834,7 @@ def _load_booking_rules(
         return [], True
 
     review_days = doc.get("review_days")
-    default_review_days = int(review_days) if isinstance(review_days, int) and review_days > 0 else 30
+    default_review_days = int(review_days) if _is_real_int(review_days) and review_days > 0 else 30
 
     rows: list[BookingRuleRecord] = []
     seen_ids: set[str] = set()
@@ -868,7 +882,7 @@ def _load_booking_rules(
                 name_en=_clean_str(name_obj.get("en")),
                 aliases=_str_tuple(raw.get("aliases")),
                 requirement=_clean_str(raw.get("requirement")),
-                window_days=raw.get("window_days") if isinstance(raw.get("window_days"), int) else None,
+                window_days=raw.get("window_days") if _is_real_int(raw.get("window_days")) else None,
                 release_time=_clean_str(raw.get("release_time")),
                 passport=_clean_str(raw.get("passport")),
                 closed_weekdays=_str_tuple(raw.get("closed_weekdays")),
@@ -1295,12 +1309,13 @@ def load_knowledge_snapshot(
     """Read-only, fail-safe dynamic loader for all Go2China knowledge base corpora."""
     root = resolve_knowledge_root(knowledge_root)
     resolved_fact = _resolve_fact_dir(knowledge_root, fact_dir)
+    today_iso = today.isoformat()
     fp = _dir_fingerprint(root, resolved_fact)
-    cache_key = (str(root), str(resolved_fact or ""), today.isoformat(), fp)
+    cache_key = (str(root), str(resolved_fact or ""))
     with _CACHE_LOCK:
         cached = _SNAPSHOT_CACHE.get(cache_key)
-        if cached is not None:
-            return cached
+        if cached is not None and cached[0] == today_iso and cached[1] == fp:
+            return cached[2]
 
     warnings: list[str] = []
 
@@ -1633,9 +1648,9 @@ def load_knowledge_snapshot(
         visitor_dir_present=visitor_dir_present,
     )
     with _CACHE_LOCK:
-        if len(_SNAPSHOT_CACHE) >= _CACHE_MAX:
+        if cache_key not in _SNAPSHOT_CACHE and len(_SNAPSHOT_CACHE) >= _CACHE_MAX:
             _SNAPSHOT_CACHE.clear()
-        _SNAPSHOT_CACHE[cache_key] = snapshot
+        _SNAPSHOT_CACHE[cache_key] = (today_iso, fp, snapshot)
     return snapshot
 
 
@@ -1661,7 +1676,7 @@ def _evidence_badge(evidence_type: str, tier: str = "") -> str:
     if evidence_type == "official_fact":
         return f'<span class="pk-badge pk-badge-ok">官方事实{escape(tier_part)}</span>'
     if evidence_type == "community_experience":
-        return f'<span class="pk-badge pk-badge-s3">社区经验{escape(tier_part)}</span>'
+        return f'<span class="pk-badge kb-badge-s3">社区经验{escape(tier_part)}</span>'
     return f'<span class="pk-badge pk-badge-warn">待核实线索{escape(tier_part)}</span>'
 
 
@@ -1929,10 +1944,10 @@ def _render_places_tab(snapshot: KnowledgeSnapshot, filters: dict[str, str], pag
                 continue
         matched.append(p)
 
-    # Dynamic city & category dropdown options with counts
+    # Dynamic city & category dropdown options scoped strictly to active pool (no S3 bleed into official view).
     city_counts: dict[str, tuple[str, int]] = {}
     cat_counts: dict[str, int] = {}
-    for p in (*snapshot.places, *snapshot.community_places):
+    for p in source_pool:
         czh, c_num = city_counts.get(p.city, (p.city_zh, 0))
         city_counts[p.city] = (czh, c_num + 1)
         cat_counts[p.category] = cat_counts.get(p.category, 0) + 1
@@ -2390,7 +2405,7 @@ def _render_place_detail(session, snapshot: KnowledgeSnapshot, place: PlaceRecor
             + (f'<p class="muted"><strong>内部备注：</strong>{escape(place.notes)}</p>' if place.notes else "")
             + (f'<p class="muted"><strong>审核记录：</strong>{escape(place.review_status)} {escape(place.review_note)}</p>' if (place.review_status or place.review_note) else "")
             + '</section>'
-            if (intro_blocks or place.applicability or place.notes or place.review_note)
+            if (intro_blocks or place.applicability or place.notes or place.review_status or place.review_note)
             else ""
         )
         + '<section class="panel kb-detail-card kb-section"><h2>可溯源官方 / 公开外链</h2>'
@@ -2714,8 +2729,9 @@ def register_knowledge_console(
 
         # Validate dynamic enum values against live snapshot so unknown values fail cleanly with 400.
         if tab == "places":
-            valid_cities = {p.city for p in (*snapshot.places, *snapshot.community_places)}
-            valid_cats = {p.category for p in (*snapshot.places, *snapshot.community_places)}
+            pool = snapshot.community_places if scope == "community" else snapshot.places
+            valid_cities = {p.city for p in pool}
+            valid_cats = {p.category for p in pool}
             if city and city not in valid_cities:
                 raise HTTPException(400, "筛选参数有误。")
             if category and category not in valid_cats:

@@ -6,7 +6,7 @@ import base64
 import hashlib
 import json
 import re
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -203,6 +203,7 @@ def _build_fixture_corpus(root: Path) -> Path:
                 "name_en": "Hutong Noodle Lead",
                 "sources": ["https://www.reddit.com/r/chinatravel/comments/demo"],
                 "checked_on": "2026-12-28",
+                "lio_pick": True,
                 "evidence_type": "community_experience",
                 "source_tier": "S3",
             }],
@@ -477,9 +478,12 @@ def test_real_repo_snapshot_dashboard_card_and_sidebar_navigation():
     assert snap.counts["cities"] >= 14
     assert snap.counts["places"] >= 600
     assert snap.counts["bookings"] >= 15
+    assert snap.counts["domains_entries"] >= 394
+    assert snap.domains_index.status == "verified"
     assert snap.counts["sourcing_entries"] >= 15
     assert snap.counts["visitor_entries"] >= 15
     assert snap.counts["i18n_langs_loaded"] == 8
+    assert not snap.warnings
 
     store = MemoryStore()
     auth = Auth(store, clock=lambda: NOW, monotonic=lambda: NOW)
@@ -560,8 +564,15 @@ def test_full_fixture_tabs_filters_pagination_details_security_and_summary(tmp_p
         p1_ids = set(re.findall(r"<code>(pl_bj_spot_\d{2})</code>", p1.text))
         assert len(p1_ids) == 30
         assert "pl_bj_spot_01" in p1_ids
-        # S3 community lead must NOT leak into official places scope!
+        # S3 community lead must NOT leak into official places scope OR dropdown counts/categories!
         assert "pl_bj_s3_noodle" not in p1.text
+        assert "北京 (beijing, 35)" in p1.text
+        assert "北京 (beijing, 36)" not in p1.text
+        assert "booking_lead" not in p1.text
+        assert "xiamen" not in p1.text
+        # Official view must reject S3-only category/city with 400.
+        assert admin.get(knowledge_console.PATH, params={"tab": "places", "category": "booking_lead"}).status_code == 400
+        assert admin.get(knowledge_console.PATH, params={"tab": "places", "city": "xiamen"}).status_code == 400
 
         p2 = admin.get(knowledge_console.PATH, params={"tab": "places", "city": "beijing", "page": "2"})
         assert p2.status_code == 200
@@ -590,6 +601,11 @@ def test_full_fixture_tabs_filters_pagination_details_security_and_summary(tmp_p
         assert "pl_bj_s3_noodle" in comm.text
         assert "booking_rules.xiamen.nanputuo-temple" in comm.text
         assert "pl_bj_spot_01" not in comm.text
+        # P1-2: S3 community places must NEVER render the official green Lio's Pick badge even if lio_pick=true in JSON!
+        assert 'class="pk-badge kb-badge-pick"' not in comm.text
+        assert 'class="pk-badge kb-badge-s3"' in comm.text
+        assert "pk-badge-s3" not in comm.text
+        assert admin.get(knowledge_console.PATH, params={"tab": "places", "scope": "community", "category": "booking_lead"}).status_code == 200
 
         # Place detail: 8-lang badges & previews, ADR-0018, safe HTTPS URLs only, XSS escaped.
         pd = admin.get(f"{knowledge_console.PATH}/place/beijing/pl_bj_spot_01")
@@ -605,10 +621,13 @@ def test_full_fixture_tabs_filters_pagination_details_security_and_summary(tmp_p
         assert "cred.example.org" not in pd.text
         assert "&lt;script&gt;alert(9)&lt;/script&gt;" in pd.text
 
-        # Community place detail shows S3 isolation banner.
+        # Community place detail shows S3 isolation banner, kb-badge-s3, and NEVER Lio's Pick badge.
         cpd = admin.get(f"{knowledge_console.PATH}/place/beijing/pl_bj_s3_noodle", params={"scope": "community"})
         assert cpd.status_code == 200
         assert "S3 社区隔离（未入官方证据层）" in cpd.text
+        assert 'class="pk-badge kb-badge-s3"' in cpd.text
+        assert "pk-badge-s3" not in cpd.text
+        assert 'class="pk-badge kb-badge-pick"' not in cpd.text
 
         # 3. Bookings tab: freshness ordering (expired -> expiring -> fresh), official_only filter, detail page.
         bk = admin.get(knowledge_console.PATH, params={"tab": "bookings"})
@@ -635,6 +654,8 @@ def test_full_fixture_tabs_filters_pagination_details_security_and_summary(tmp_p
         dm = admin.get(knowledge_console.PATH, params={"tab": "domains"})
         assert dm.status_code == 200
         _assert_strict_csp_and_no_leaks(dm)
+        assert 'class="pk-badge kb-badge-s3"' in dm.text
+        assert "pk-badge-s3" not in dm.text
         assert dm.text.index("care.hospital.beijing-pumch-ims") < dm.text.index("care.wellness.tcm-lead") < dm.text.index("future.ski.harbin-yabuli")
 
         dm_ev = admin.get(knowledge_console.PATH, params={"tab": "domains", "evidence": "unverified_lead"})
@@ -790,6 +811,9 @@ def test_mobile_portrait_css_breakpoints_and_overflow_guards():
     # No unbounded minmax(>200px, ...)
     for match in re.finditer(r"minmax\(\s*(\d+)px\s*,", css):
         assert int(match.group(1)) <= 200, f"unbounded {match.group(0)}"
+    # P1-3: Detail header & long badge wrapping guards on 375px-430px portrait screens.
+    assert re.search(r"\.kb\s+\.pk-heading\s*>\s*div\s*\{[^}]*min-width:\s*0;[^}]*max-width:\s*100%;", css, re.DOTALL)
+    assert re.search(r"\.kb\s+\.pk-badge\s*\{[^}]*white-space:\s*normal;[^}]*max-width:\s*100%;", css, re.DOTALL)
 
     # Every table rendered across all 4 tabs is wrapped in wb-table-scroll / table-panel.
     store = MemoryStore()
@@ -807,6 +831,195 @@ def test_mobile_portrait_css_breakpoints_and_overflow_guards():
             if table_count:
                 scroll_wrappers = res.text.count('class="wb-table-scroll"') + res.text.count("table-panel")
                 assert scroll_wrappers >= table_count, f"unwrapped table on tab={tab}"
+    finally:
+        for client, _ in clients.values():
+            client.close()
+
+
+def test_select_options_stored_html_injection_escaped_across_all_three_tabs(tmp_path):
+    """P0-1 regression: malicious city_zh, category, booking city.zh, and domain_slug are strictly escaped in <select>."""
+    root = tmp_path / "xss-kb"
+    (root / "places").mkdir(parents=True)
+    (root / "attractions").mkdir(parents=True)
+    bad_domain_dir = root / "domains" / 'evil"<img-x>'
+    bad_domain_dir.mkdir(parents=True)
+
+    (root / "places" / "beijing.v1.json").write_text(
+        json.dumps({
+            "version": 1,
+            "city": "beijing",
+            "city_zh": '<img src=x onerror=alert(1)>',
+            "city_en": "Beijing",
+            "places": [{
+                "id": "pl_bj_xss",
+                "city": "beijing",
+                "category": 'food"><svg/onload=alert(2)>',
+                "name_zh": "测试点位",
+                "name_en": "Test Spot",
+                "sources": ["https://www.beijing.gov.cn/"],
+                "checked_on": "2026-12-28",
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (root / "attractions" / "booking-rules.v1.json").write_text(
+        json.dumps({
+            "version": "attraction-booking-rules.1",
+            "review_days": 30,
+            "rules": [{
+                "id": "beijing.xss-rule",
+                "name": {"zh": "测试景区", "en": "Test Venue"},
+                "city": {"zh": '</option><script>alert(3)</script>', "en": "Beijing"},
+                "requirement": "required",
+                "sources": ["https://www.beijing.gov.cn/"],
+                "checked_on": "2026-12-28",
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (bad_domain_dir / "pack.v1.json").write_text(
+        json.dumps({
+            "version": 1,
+            "domain": "evil",
+            "pack_id": "pack-xss",
+            "generated_on": "2026-12-29",
+            "entries": [{
+                "id": "evil.entry.1",
+                "domain": "evil",
+                "subtopic": "test",
+                "cities": ["beijing"],
+                "evidence_type": "official_fact",
+                "source_tier": "S1",
+                "confidence": "high",
+                "checked_on": "2026-12-28",
+                "expires_on": "2027-03-28",
+                "title_zh": "测试条目",
+                "title_en": "Test Entry",
+                "summary_zh": "摘要",
+                "summary_en": "Summary",
+                "sources": ["https://www.beijing.gov.cn/"],
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    app, store = _mount_fixture_app(root)
+    clients = _make_clients(app, store)
+    try:
+        admin, _ = clients[Role.ADMIN]
+
+        r_places = admin.get(knowledge_console.PATH, params={"tab": "places"})
+        assert r_places.status_code == 200
+        _assert_strict_csp_and_no_leaks(r_places)
+        assert "<img " not in r_places.text
+        assert "<svg" not in r_places.text
+        assert "&lt;img src=x onerror=alert(1)&gt;" in r_places.text
+        assert 'value="food&quot;&gt;&lt;svg/onload=alert(2)&gt;"' in r_places.text
+
+        r_bookings = admin.get(knowledge_console.PATH, params={"tab": "bookings"})
+        assert r_bookings.status_code == 200
+        _assert_strict_csp_and_no_leaks(r_bookings)
+        assert "</option><script>" not in r_bookings.text
+        assert "&lt;/option&gt;&lt;script&gt;alert(3)&lt;/script&gt;" in r_bookings.text
+
+        r_domains = admin.get(knowledge_console.PATH, params={"tab": "domains"})
+        assert r_domains.status_code == 200
+        _assert_strict_csp_and_no_leaks(r_domains)
+        assert "<img-x>" not in r_domains.text
+        assert 'value="evil&quot;&lt;img-x&gt;"' in r_domains.text
+    finally:
+        for client, _ in clients.values():
+            client.close()
+
+
+def test_snapshot_cache_overwrites_in_place_across_days_and_p2_hardening(tmp_path):
+    """Verify P1-4 bounded single-slot cache overwrite, P2-1 URL guards, P2-2 numeric guards, and P2-4 review_status."""
+    # P2-1: control chars & backslashes in netloc rejected.
+    assert knowledge_console._safe_https_url("https://example.org/ok") == "https://example.org/ok"
+    for bad_url in (
+        "https://example.org/bell\x07path",
+        "https://example.org/del\x7fpath",
+        "https://example.org/esc\x1b[31m",
+        "https://example.org/nul\x00byte",
+        "https://evil.example\\@good.example/path",
+        "https://evil.example\\path",
+    ):
+        assert knowledge_console._safe_https_url(bad_url) is None, bad_url
+
+    # Build minimal corpus exercising P2-2 (bool / inf / nan) & P2-4 (review_status alone).
+    root = tmp_path / "hardening"
+    (root / "places").mkdir(parents=True)
+    (root / "attractions").mkdir(parents=True)
+    (root / "places" / "beijing.v1.json").write_text(
+        json.dumps({
+            "version": 1,
+            "city": "beijing",
+            "places": [{
+                "id": "pl_bj_edge",
+                "city": "beijing",
+                "category": "attraction",
+                "name_zh": "边界测试点",
+                "name_en": "Edge Place",
+                "location": {"gcj02": {"lat": True, "lng": 116.4}},
+                "visit_minutes": True,
+                "ticket": {"price_cny": False},
+                "sources": ["https://www.beijing.gov.cn/"],
+                "review": {"status": "approved", "note": ""},
+            }, {
+                "id": "pl_bj_inf",
+                "city": "beijing",
+                "category": "attraction",
+                "name_zh": "无穷坐标测试",
+                "name_en": "Inf Coords",
+                "location": {"gcj02": {"lat": float("inf"), "lng": 116.4}},
+                "sources": ["https://www.beijing.gov.cn/"],
+            }],
+        }, ensure_ascii=False, allow_nan=True),
+        encoding="utf-8",
+    )
+    (root / "attractions" / "booking-rules.v1.json").write_text(
+        json.dumps({
+            "version": "attraction-booking-rules.1",
+            "review_days": True,
+            "rules": [{
+                "id": "beijing.edge-rule",
+                "name": {"zh": "测试", "en": "Test"},
+                "city": {"zh": "北京", "en": "Beijing"},
+                "window_days": False,
+                "checked_on": "2026-12-20",
+                "sources": ["https://www.beijing.gov.cn/"],
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    # P1-4: clear cache and roll through 10 consecutive days; cache size stays strictly 1 (in-place overwrite).
+    with knowledge_console._CACHE_LOCK:
+        knowledge_console._SNAPSHOT_CACHE.clear()
+    for offset in range(10):
+        day = TODAY + timedelta(days=offset)
+        snap = knowledge_console.load_knowledge_snapshot(day, knowledge_root=root)
+        assert snap.today == day
+        with knowledge_console._CACHE_LOCK:
+            assert len(knowledge_console._SNAPSHOT_CACHE) == 1
+
+    # P2-2: bool/inf coordinates and bool ints ignored safely.
+    by_id = {p.place_id: p for p in snap.places}
+    assert by_id["pl_bj_edge"].lat is None and by_id["pl_bj_edge"].lng is None
+    assert by_id["pl_bj_edge"].visit_minutes is None
+    assert by_id["pl_bj_edge"].ticket_price == ""
+    assert by_id["pl_bj_inf"].lat is None and by_id["pl_bj_inf"].lng is None
+    assert snap.bookings[0].window_days is None
+    # review_days=True fell back to default 30 days (2026-12-20 + 30d = 2027-01-19).
+    assert snap.bookings[0].expires_on == date(2027, 1, 19)
+
+    # P2-4: place with review_status="approved" and empty note/intros still renders review section!
+    app, store = _mount_fixture_app(root)
+    clients = _make_clients(app, store)
+    try:
+        detail = clients[Role.ADMIN][0].get(f"{knowledge_console.PATH}/place/beijing/pl_bj_edge")
+        assert detail.status_code == 200
+        assert "审核记录：" in detail.text and "approved" in detail.text
     finally:
         for client, _ in clients.values():
             client.close()
