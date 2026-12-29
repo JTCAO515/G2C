@@ -1,0 +1,1290 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "kb31-wheelchair-and-accessible-china",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "access.rail.12306-priority-passenger-booking",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "railway_priority_assistance",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国铁路 12306「特殊重点旅客预约」官方免费轮椅与进出站绿色通道",
+      "title_en": "China Railway 12306 Priority Passenger Service — Free Station Wheelchair & Escort Channel",
+      "summary_zh": "中国铁路 12306 为依靠轮椅、担架等辅助器具行动的病残、高龄行动不便旅客提供官方免费「特殊重点旅客服务」，覆盖站内免费轮椅、优先安检检票、无障碍直梯引导、协助乘降及到站接力出站。持有效车票可通过线上（开车前不晚于6小时）或车站 12306 服务台现场（开车前60分钟以上）办理，外籍护照旅客可线上或线下凭护照原件申请。",
+      "summary_en": "China Railway 12306 provides free official Priority Passenger Assistance for wheelchair-dependent, mobility-impaired, or frail senior rail passengers holding valid tickets, covering free station wheelchairs, priority security and ticket checks, elevator escorts, boarding/alighting assistance, and arrival handoffs. Bookings must be submitted at least 6 hours before departure online/by phone, or at least 60 minutes before departure at the station 12306 service desk with a valid passport.",
+      "applicability": {
+        "who": "持有效铁路车票、因病因残或年老体弱需依靠轮椅/担架等辅助器具行动的旅客（含持有效外国护照的入境旅客）",
+        "when": "全年全国办理客运业务的铁路车站（线上须不晚于开车前 6 小时；车站现场须不晚于开车前 60 分钟）",
+        "conditions": [
+          "旅客须先持有对应车次的有效电子客票，再按行程段分别提交预约（中转换乘须每段单独预约）",
+          "服务范围原则上限于出发站进站口 12306 预约会合点至目的站出站口闸机以内的铁路客运服务区域",
+          "外籍旅客须携带购票与实名核验所用的有效护照原件办理现场身份核验与接洽"
+        ],
+        "limitations": [
+          "12306 英文版界面中部分子功能入口可能不如中文版完整，若线上提交或填报证明材料受阻，建议致电 12306 或提前至少 60 分钟至车站 12306 服务台人工办理",
+          "铁路工作人员通常会在开车前致电联系确认会合点，若无 +86 手机号建议提前在车站 12306 服务台现场确认接站会合位置"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先在 12306 官方渠道购妥有效车票；开车前不晚于 6 小时，通过铁路 12306 官网、12306 App（“温馨服务”→“重点旅客预约”）或拨打 12306 客服热线提交预约，如实填写轮椅需求与接送信息。",
+        "如行程含中转换乘，必须针对每一程车票分别提交重点旅客预约，以便中转站安排站台接力。",
+        "若因语言或无中国手机号导致线上预约不便，可在列车开车前至少 60 分钟直接前往出发站“12306 服务台 / 综合服务中心”出示护照原件与车票订单现场申请免费轮椅及爱心通道服务。",
+        "乘车当日按约定提前抵达出发站进站口“12306 预约旅客会合点”，由铁路工作人员护送经优先通道进站、乘梯、上车，并由列车员对接目的站接车出站。"
+      ],
+      "actionable_steps_en": [
+        "Purchase a valid train ticket first; at least 6 hours before departure, submit a Priority Passenger request via the 12306 website, 12306 App (Warm Services -> Priority Passenger Reservation), or by calling 12306.",
+        "If your itinerary involves a transfer, submit a separate reservation for each train leg so transfer-station staff can coordinate handoffs.",
+        "If foreign-passport online submission or callback phone coordination is difficult, arrive at the departure station's 12306 Service Desk / Integrated Service Center at least 60 minutes before departure with your original passport and ticket details to request free wheelchair escort on site.",
+        "Meet station staff at the designated 12306 Priority Passenger Meeting Point at the entrance for assisted priority security, elevator access, boarding, and arrival-station exit escort."
+      ],
+      "pitfalls_or_warnings": [
+        "12306 重点旅客轮椅接送属于铁路官方免费公益服务，切勿向站外非官方拉客人员付费购买所谓“绿色通道”。",
+        "站外网约车落客点至进站口会合点之间的路段通常超出铁路客运服务区范围，行动不便旅客应安排同行人或请送站车辆停靠就近无障碍落客区。",
+        "开车前 6 小时以内将无法在线提交重点旅客预约，届时只能提早至车站 12306 服务台现场申请（须距开车 60 分钟以上）。"
+      ],
+      "structured_facts": {
+        "service_name_zh": "铁路特殊重点旅客预约服务",
+        "service_fee_cny": 0,
+        "online_cutoff_hours_before_departure": 6,
+        "onsite_cutoff_minutes_before_departure": 60,
+        "hotline": "12306",
+        "service_boundary": "进站口 12306 预约旅客会合点至目的站出站口闸机以内",
+        "transfer_booking_rule": "中转换乘每段行程须分别预约",
+        "foreign_passport_eligible": true,
+        "english_app_online_priority_form_parity": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/specialKeyPassengers.html",
+          "publisher": "中国铁路 12306 官网",
+          "tier": "S1",
+          "excerpt": "明确特殊重点旅客服务对象、站内免费轮椅与协助乘降范围、线上不晚于开车前 6 小时及线下不晚于开车前 60 分钟受理时限。"
+        },
+        {
+          "url": "https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/vipPassengerRulesNew.html",
+          "publisher": "中国铁路 12306 移动端官方规则",
+          "tier": "S1",
+          "excerpt": "载明特殊重点旅客预约须按每段行程分别提交、中转需分段申请及相关证明材料填报规范。"
+        },
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/bjbzdq/bjbzzqyd/202009/t20200910_2057482.html",
+          "publisher": "北京市重点站区管委会",
+          "tier": "S1",
+          "excerpt": "说明重点旅客预约后车站电话核对需求与站内会合接送服务流程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "english_app_online_priority_form_parity"
+      ]
+    },
+    {
+      "id": "access.rail.accessible-carriages-and-boarding",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "railway_accessible_carriage",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国高铁无障碍车厢配置、自带折叠轮椅免费携带规定与站台登车实操",
+      "title_en": "China High-Speed Rail Accessible Carriages, Free Folding Wheelchair Allowance & Boarding Rules",
+      "summary_zh": "复兴号等主流高速动车组普遍设有无障碍车厢（8 编组复兴号常见为 4 号车厢，具体因车型而异），配备加宽车门、轮椅固定停放区、盲文标识与带紧急呼叫按钮的无障碍卫生间。重点旅客代步用折叠式轮椅可免费携带上车，不计入 20 千克/130 厘米免费携带品限额，但站台与车内须采用人力助力模式。",
+      "summary_en": "Mainstream Fuxing high-speed trains include a dedicated accessible carriage (commonly Coach 4 on 8-car formations, varying by train model) equipped with widened doors, a secured wheelchair parking zone, tactile Braille signage, and an accessible restroom with grab bars and emergency call button. Folding wheelchairs used by mobility-impaired passengers are carried free of charge outside the standard 20 kg / 130 cm luggage allowance, and must be manually propelled on platforms and onboard.",
+      "applicability": {
+        "who": "乘坐中国高铁/动车组并自带折叠轮椅或使用无障碍车厢设施的旅客",
+        "when": "全年全国高铁及普速铁路运营班次",
+        "conditions": [
+          "自带折叠式轮椅须为行动不便旅客本人旅行代步使用，免计入普通免费携带品重量与尺寸限额",
+          "在车站站台及列车车厢内使用轮椅时应采取人力助力形式，确保站台与车厢公共安全"
+        ],
+        "limitations": [
+          "12306 线上标准选座界面仅支持靠窗/过道偏好，通常无法直接自助勾选无障碍专座，如需锁定无障碍车厢席位应至车站人工窗口说明或配合重点旅客预约",
+          "电动轮椅锂电池携带/托运须另行符合铁路安全运输与电池额定能量规定，不同编组车型无障碍车厢编号存在差异"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购票时如希望安排在无障碍车厢附近或无障碍席位，优先在 12306 购票后立即提交“重点旅客预约”，或持护照前往车站人工售票窗口说明轮椅需求配席。",
+        "自带折叠式轮椅过安检与进站时无需担心超重收费，但应提前确认电动辅助轮椅的电池铭牌与铁路当期携带标准。",
+        "登车前在站台由预约对接的工作人员协助使用站台渡板或安全引导上车，进入无障碍车厢后请列车员协助固定轮椅安全带。",
+        "使用车厢无障碍卫生间时留意门边电动开关锁止状态及墙面紧急呼叫按钮位置。"
+      ],
+      "actionable_steps_en": [
+        "To sit near or inside the accessible carriage, submit a 12306 Priority Passenger reservation immediately after ticketing, or purchase/adjust seats at a staffed railway ticket window with your passport.",
+        "Bring your personal folding wheelchair through security free of charge outside the 20 kg / 130 cm baggage limit; if using a battery-powered wheelchair, verify current railway lithium-battery rules in advance.",
+        "Have station staff assist with platform-gap boarding and ask onboard attendants to secure the wheelchair in the designated accessible carriage bay.",
+        "Inside the accessible restroom, verify the electric door-lock indicator and note the location of the emergency call button."
+      ],
+      "pitfalls_or_warnings": [
+        "除行动不便旅客代步轮椅外，电动滑板车、平衡车等其他带动力轮式代步工具严禁在车站和列车上使用或受携带限制。",
+        "重联（16 编组）或长编组（17 编组）动车组的无障碍车厢号可能非 4 号车厢，上车前务必以 12306 车次编组信息及站台标识为准。"
+      ],
+      "structured_facts": {
+        "folding_wheelchair_free_carry": true,
+        "excluded_from_20kg_130cm_limit": true,
+        "station_and_onboard_propulsion_rule": "人力助力形式（manual assistance on platforms and onboard）",
+        "common_fuxing_8car_accessible_coach": "4号车厢（以具体车次编组为准）",
+        "accessible_restroom_features": [
+          "加宽移门与轮椅回转空间",
+          "安全扶手",
+          "紧急呼叫按钮",
+          "折叠婴儿护理台"
+        ],
+        "electric_wheelchair_battery_wh_limit": null
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/gsgxdp.html",
+          "publisher": "中国铁路 12306 官网",
+          "tier": "S1",
+          "excerpt": "明确老幼病残孕等特殊重点旅客代步的折叠式轮椅可免费携带，且不计入随身携带品免费重量和体积范围，站台及车上须采取人力助力形式。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/luggage.html",
+          "publisher": "中国铁路 12306 官网",
+          "tier": "S1",
+          "excerpt": "载明铁路旅客免费携带品 20 千克与动车组 130 厘米限额及残疾人代步折叠轮椅豁免规定。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/specialKeyPassengers.html",
+          "publisher": "中国铁路 12306 官网",
+          "tier": "S1",
+          "excerpt": "明确重点旅客乘降协助及车厢内随访关照与无障碍衔接规范。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "electric_wheelchair_battery_wh_limit"
+      ]
+    },
+    {
+      "id": "access.aviation.pek-pkx-prm-wheelchair",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "airport_prm_assistance",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京首都（PEK）与大兴（PKX）国际机场 PRM 特殊旅客轮椅协助预约",
+      "title_en": "Beijing Capital (PEK) & Daxing (PKX) International Airports — PRM Wheelchair Assistance Guide",
+      "summary_zh": "北京首都国际机场（PEK）与大兴国际机场（PKX）均实行「承运航司特服申请为主、机场爱心服务协同为辅」机制。涉及机上轮椅（WCHC）、客梯登机轮椅（WCHS）或电动轮椅托运须提前向承运航司（通常起飞前 24–48 小时以上）提交预约；两机场均设 24 小时服务热线 010-96158，大兴机场另设“兴心相印”无障碍陪伴、自助轮椅借用与停车楼一键召援按钮。",
+      "summary_en": "Both Beijing Capital (PEK) and Beijing Daxing (PKX) International Airports coordinate wheelchair services primarily through the operating airline (required 24–48+ hours before departure for WCHR/WCHS/WCHC or motorized wheelchair check-in) supported by airport-level accessible care. Both hubs use the 24/7 service hotline (+86 10) 96158; PKX additionally provides 'Xing Xin Xiang Yin' free escort services, self-service wheelchair loan stations, and parking-garage one-touch call buttons.",
+      "applicability": {
+        "who": "经北京首都机场（PEK）或大兴机场（PKX）出入境、中转或乘机的轮椅及行动不便旅客（PRM）",
+        "when": "全年 24 小时航站楼服务（航司特服须提前预约）",
+        "conditions": [
+          "需要客舱窄型轮椅（WCHC）、登机阶梯轮椅（WCHS）或自备电动轮椅托运者，必须通过承运航空公司官网/App/热线提前申请",
+          "机场级地面陪伴服务（如大兴“兴心相印”轮椅陪伴）适用于行动不便且未在航司预订特服的符合乘机条件旅客"
+        ],
+        "limitations": [
+          "单架航班载运 WCHC/WCHS 轮椅旅客名额有限，临近起飞申请可能因额满被拒",
+          "涉及急性伤病或特定医疗需求旅客，航司可能要求提供符合标准的医疗诊断证明，具体时限因航司而异"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购票后尽早（建议最迟起飞前 48 小时）通过承运航空公司官网、App 或客服（如国航 95583、东航 95530、南航 95539 等）准确选择轮椅代码类型：WCHR（地面轮椅）、WCHS（登机阶梯轮椅）或 WCHC（机上窄型轮椅）。",
+        "如需机场地面无障碍指引、爱心手环或大兴机场“兴心相印”免费轮椅陪伴，提前拨打北京首都/大兴机场 24 小时官方服务热线 010-96158，或通过大兴机场官方 App/小程序预约。",
+        "出发当日最迟在航班起飞前 2–2.5 小时抵达航站楼爱心值机柜台或问讯处；在大兴机场停车楼无障碍车位下车后可直接按压“一键召援”按钮呼叫协助。",
+        "国际到达提取行李后如需继续前往机场快线或网约车区，向到达层问讯台申请地面轮椅护送至交通换乘中心。"
+      ],
+      "actionable_steps_en": [
+        "Immediately after booking (at least 48 hours before departure recommended), submit a special assistance request directly with your operating airline specifying WCHR (ramp/terminal), WCHS (stairs), or WCHC (cabin wheelchair).",
+        "For terminal-level escort, accessible wristbands, or PKX's free 'Xing Xin Xiang Yin' wheelchair accompaniment, call the 24/7 Beijing airport hotline (+86 10) 96158 or reserve via the official Daxing Airport app/mini-program.",
+        "Arrive at the airline's priority/special-assistance check-in counter at least 2 to 2.5 hours before departure; at PKX accessible parking bays, press the on-site one-touch call button for staff escort.",
+        "Upon international arrival, request assistance from the airline arrival handler or arrivals information desk to bridge baggage claim to the Airport Express or ride-hailing pickup zone."
+      ],
+      "pitfalls_or_warnings": [
+        "仅拨打机场热线不能替代向承运航司申报机上轮椅（WCHC）及电动轮椅锂电池运输审批。",
+        "首都机场 T2/T3 与大兴机场航站楼步行距离极大，切勿高估长者或行动不便旅客从值机到登机口的耐力，建议提前预约 WCHR 轮椅或机场免费电瓶车。"
+      ],
+      "structured_facts": {
+        "airports": [
+          "PEK",
+          "PKX"
+        ],
+        "airport_hotline_pek": "010-96158",
+        "airport_hotline_pkx": "010-96158",
+        "pkx_service_brand": "兴心相印",
+        "iata_wheelchair_codes": [
+          "WCHR",
+          "WCHS",
+          "WCHC"
+        ],
+        "recommended_airline_advance_hours": 48,
+        "recommended_checkin_arrival_hours_before_flight": 2,
+        "pek_terminal_electric_cart_exact_fee_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/livinginbeijing/transportation/airport/202005/t20200516_1899219.html",
+          "publisher": "北京市人民政府官方英文网（english.beijing.gov.cn）",
+          "tier": "S1",
+          "excerpt": "公布首都国际机场 24 小时官方服务热线 (+86 10) 96158 及旅客服务协调通道。"
+        },
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/bjdxgjjc/bjdxgjjcyd/202410/t20241012_3918057.html",
+          "publisher": "北京市重点站区管委会",
+          "tier": "S1",
+          "excerpt": "介绍北京大兴国际机场“兴心相印”特殊旅客服务品牌及针对行动不便与 60 岁以上老人的免费轮椅陪伴措施。"
+        },
+        {
+          "url": "https://webresource.airchina.com.cn/zh-CN/content/travel_info/special_travel_tips/mobility_disorder/cj01/",
+          "publisher": "中国国际航空官网",
+          "tier": "S1",
+          "excerpt": "定义 WCHR、WCHS、WCHC 三类轮椅服务标准、提前预约要求与提前到场值机时限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "pek_terminal_electric_cart_exact_fee_cny"
+      ]
+    },
+    {
+      "id": "access.aviation.pvg-sha-can-tfu-prm-wheelchair",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "airport_prm_assistance",
+      "cities": [
+        "shanghai",
+        "guangzhou",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海浦东/虹桥（PVG/SHA）、广州白云（CAN）、成都天府（TFU）机场 PRM 轮椅预约与联动",
+      "title_en": "Shanghai (PVG/SHA), Guangzhou (CAN) & Chengdu Tianfu (TFU) — PRM Wheelchair Assistance & Transit Handoffs",
+      "summary_zh": "上海浦东/虹桥（热线 021-96990）、广州白云（热线 020-96158，提供“车门到舱门”预约陪护与爱心贴）与成都天府（机场热线 028-86906666，且与成都地铁 18/19 号线联动“地铁+机场”一站式无障碍预约，地铁热线 028-61638000）均支持航司特服与机场爱心通道双轨保障。",
+      "summary_en": "Shanghai Pudong/Hongqiao (hotline 021-96990), Guangzhou Baiyun (hotline 020-96158, featuring 'curb-to-cabin' escort booking and care stickers), and Chengdu Tianfu (airport hotline 028-86906666, plus integrated 'Metro + Airport' barrier-free booking with Chengdu Metro Lines 18/19 via 028-61638000) all provide airline-coordinated PRM wheelchairs and airport-level accessible green channels.",
+      "applicability": {
+        "who": "经上海（PVG/SHA）、广州（CAN）、成都（TFU）航空枢纽乘机或中转的轮椅及高龄行动不便旅客",
+        "when": "全年航班运营时段（航司轮椅服务建议提前 24–48 小时申请）",
+        "conditions": [
+          "机上轮椅（WCHC）及自备电动轮椅托运须优先通过承运航司（如东航、南航、国航或外航）官网/客服申请",
+          "机场地面“车门到舱门”或“地铁+机场”联动陪护须提前致电对应机场/地铁官方热线确认抵达航站楼与会合点"
+        ],
+        "limitations": [
+          "外航在华枢纽可能由地面代理（如浦东/白云机场地服）承接轮椅推扶，国际到达边检排队高峰时交接轮椅可能存在 10–20 分钟等待",
+          "各机场中文小程序线上预约入口对无 +86 手机号的短期外籍游客可能受限，直接致电航司国际客服或机场热线更为稳妥"
+        ]
+      },
+      "actionable_steps_zh": [
+        "首先向承运航空公司在线提交 WCHR/WCHS/WCHC 轮椅服务申请（如东航官网 wheelchair-passenger-apply、南航 specialservice 在线通道或致电外航客服）。",
+        "上海两场（PVG/SHA）可拨打 021-96990 咨询爱心通道及轮椅租借；广州白云（CAN）可拨打 020-96158 预约“车门到舱门”全流程爱心陪护并在问询台领取“爱心贴”。",
+        "成都天府（TFU）出行的旅客可致电机场热线 028-86906666；若需搭乘地铁 18/19 号线往返天府机场，可同步拨打成都地铁 028-61638000 预约“地铁+机场”无缝无障碍接力。",
+        "乘机当日提前至少 2–2.5 小时到达对应航站楼爱心值机柜台，低位柜台与私密安检室可主动向现场工作人员提出使用。"
+      ],
+      "actionable_steps_en": [
+        "Submit WCHR/WCHS/WCHC requests first through your operating airline (e.g., China Eastern or China Southern online special-service portals, or your international carrier's hotline).",
+        "For Shanghai PVG/SHA, call 021-96990 for special-passenger lane and wheelchair assistance; for Guangzhou CAN, call 020-96158 to arrange 'curb-to-cabin' escort and collect a Care Sticker at the information desk.",
+        "For Chengdu TFU, call 028-86906666 for airport PRM support; if connecting via Metro Lines 18 or 19, also call Chengdu Metro at 028-61638000 for the integrated 'Metro + Airport' barrier-free handoff.",
+        "Arrive at least 2–2.5 hours early at the designated special-assistance check-in counter and request low-level counters or private security screening if needed."
+      ],
+      "pitfalls_or_warnings": [
+        "上海虹桥枢纽（SHA）与上海虹桥火车站紧密相连但步行距离长，如涉及“空铁联运”轮椅换乘，须分别预约航空 PRM 与 12306 铁路重点旅客服务。",
+        "成都拥有天府（TFU）与双流（CTU）两座机场，预约接送与机场专线前务必核对登机牌三字码。"
+      ],
+      "structured_facts": {
+        "airports": [
+          "PVG",
+          "SHA",
+          "CAN",
+          "TFU"
+        ],
+        "hotlines": {
+          "shanghai_pvg_sha": "021-96990",
+          "guangzhou_can": "020-96158",
+          "chengdu_tfu": "028-86906666",
+          "chengdu_metro_handoff": "028-61638000"
+        },
+        "guangzhou_curb_to_cabin_service": true,
+        "chengdu_metro_airport_integrated_booking": true,
+        "airline_online_prm_portals": [
+          "https://www.ceair.com/self-service/service-submit/wheelchair-passenger-apply",
+          "https://extra.csair.cn/B2C40/modules/services/specialservice/mobilityassistance/login.html?lang=zh"
+        ],
+        "english_hotline_24h_coverage_verified": null
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html",
+          "publisher": "上海市人民政府官方英文网（english.shanghai.gov.cn）",
+          "tier": "S1",
+          "excerpt": "列明上海机场服务热线 021-96990 及浦东/虹桥机场特殊旅客无障碍与绿色通道协助机制。"
+        },
+        {
+          "url": "https://www.gdairport.com/xwzx/content/post_62.html",
+          "publisher": "广东省机场管理集团官网",
+          "tier": "S1",
+          "excerpt": "介绍广州白云国际机场 020-96158 预约热线、“车门到舱门”全流程爱心陪护、爱心贴及低位柜台与私密安检室设施。"
+        },
+        {
+          "url": "https://jtys.chengdu.gov.cn/cdjtys/c149501/2026-08/31/content_fe59329ea66a420fa7637f30cd838c58.shtml",
+          "publisher": "成都市交通运输局官网",
+          "tier": "S1",
+          "excerpt": "介绍成都地铁 18/19 号线天府机场站“地铁+机场”一站式无障碍预约及 028-61638000 热线联动。"
+        },
+        {
+          "url": "https://www.ceair.com/self-service/service-submit/wheelchair-passenger-apply",
+          "publisher": "中国东方航空官网",
+          "tier": "S1",
+          "excerpt": "东航官方轮椅旅客服务在线申请入口与地面/客舱轮椅预约规则。"
+        },
+        {
+          "url": "https://extra.csair.cn/B2C40/modules/services/specialservice/mobilityassistance/login.html?lang=zh",
+          "publisher": "中国南方航空官网",
+          "tier": "S1",
+          "excerpt": "南航官方行动障碍/轮椅旅客特殊服务线上申请通道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "english_hotline_24h_coverage_verified"
+      ]
+    },
+    {
+      "id": "access.landmark.forbidden-city-accessibility",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "landmark_accessibility",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "故宫博物院无障碍中轴通道、免费轮椅借用与门槛坡道实操",
+      "title_en": "The Palace Museum (Forbidden City) — Accessible Axis Route, Free Wheelchair Loans & Threshold Ramps",
+      "summary_zh": "故宫博物院在午门等处观众服务中心为老、弱、病、残、孕观众免费提供轮椅与童车借用，并在中轴线区域（南起太和门东侧昭德门、北至神武门内）设有无障碍坡道、无障碍卫生间及部分专人操作的登殿升降机/爬楼车；60 岁及以上长者与行动不便观众凭有效证件可走午门爱心通道快速核验入院。",
+      "summary_en": "The Palace Museum provides free wheelchair and stroller loans at its Visitor Service Centers (including Meridian Gate/Wumen), barrier-free ramps along the central axis (from Zhaode Gate east of the Gate of Supreme Harmony north to Shenwu Gate), accessible restrooms, and staff-operated lifts/stair-climbers at select palace platforms. Seniors aged 60+ and mobility-impaired visitors with valid passports may use the dedicated care lane at Meridian Gate.",
+      "applicability": {
+        "who": "前往北京故宫博物院参观的轮椅使用者及行动不便旅客（含持护照外籍观众）",
+        "when": "故宫开放日（常规周一闭馆，法定节假日除外；所有观众均须提前 7 日 20:00 实名预约门票）",
+        "conditions": [
+          "免费借用轮椅须出示有效身份证件原件（外籍观众持护照），按现场指引办理登记并归还",
+          "进院必须先行在官方渠道完成实名制分时预约，现场不售当日票"
+        ],
+        "limitations": [
+          "古建石板路面起伏不平、面积宏大（午门至神武门单程约 1 公里以上），手推轮椅需体力充沛的陪同人员助力",
+          "部分未设坡道的偏殿高门槛、御花园局部石阶或城墙段无法供轮椅独立通行"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前 7 天 20:00 通过故宫博物院官方英文/中文渠道用护照原件实名预约门票；如需提前确认当日无障碍设施状态，致电故宫官方客服热线 400-950-1925。",
+        "参观当日从午门（南门）抵达后，凭护照及预约记录走午门爱心通道免排长队核验入馆。",
+        "在午门观众服务中心/综合服务台凭护照免费借用轮椅（如自备轮椅可直接推行），并参考“数字故宫”无障碍路线指引沿昭德门—中轴线无障碍坡道向神武门单向游览。",
+        "遇有登殿升降设备区域时主动联系现场工作人员协助操作，切勿自行尝试抬轮椅跨越文物门槛。"
+      ],
+      "actionable_steps_en": [
+        "Reserve tickets 7 days in advance at 20:00 via official Palace Museum channels using your passport; call the official hotline 400-950-1925 if you need to confirm current accessible facilities.",
+        "Enter at Meridian Gate (South Gate) and use the designated Care Lane with your original passport to expedite ticket verification.",
+        "Borrow a free wheelchair at the Meridian Gate Visitor Service Center (passport required) and follow the central-axis barrier-free route (via Zhaode Gate north toward Shenwu Gate), consulting the Digital Palace Museum accessibility map.",
+        "Ask on-site staff to operate palace platform lifts or stair-climbers where installed; never attempt to lift a wheelchair over protected wooden thresholds unattended."
+      ],
+      "pitfalls_or_warnings": [
+        "故宫实行“南进北出”（午门进、神武门或东华门出），借用院方轮椅前务必向工作人员确认是否支持神武门异地归还及押金退还方式。",
+        "故宫官方独家售票（official_only: true，partner_links: false），严禁轻信午门外兜售免排队门票或代推轮椅的非法黄牛。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "free_wheelchair_loan": true,
+        "service_hotline": "400-950-1925",
+        "care_lane_entrance": "午门（南门）爱心通道",
+        "accessible_axis_route": "太和门东侧昭德门至神武门内无障碍通道及坡道",
+        "wheelchair_deposit_cny": null,
+        "cross_gate_return_supported": null
+      },
+      "sources": [
+        {
+          "url": "https://young.dpm.org.cn/node/123",
+          "publisher": "故宫博物院官网",
+          "tier": "S1",
+          "excerpt": "明确观众服务中心为老、弱、病、残、孕观众免费提供轮椅、童车借用服务及客服热线 400-950-1925。"
+        },
+        {
+          "url": "https://www.dpm.org.cn/classify_detail/158538.html",
+          "publisher": "故宫博物院官网",
+          "tier": "S1",
+          "excerpt": "介绍故宫中轴线区域南起昭德门、北至神武门内的无障碍通道建设。"
+        },
+        {
+          "url": "https://www.dpm.org.cn/classify_detail/160305.html",
+          "publisher": "故宫博物院官网",
+          "tier": "S1",
+          "excerpt": "说明无障碍坡道、无障碍卫生间洁具及部分登殿区域专人操作升降机/爬楼车配置。"
+        },
+        {
+          "url": "https://www.dpm.org.cn/classify_detail/257034.html",
+          "publisher": "故宫博物院官网",
+          "tier": "S1",
+          "excerpt": "介绍“数字故宫”上线无障碍路线与设施导览服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "wheelchair_deposit_cny",
+        "cross_gate_return_supported"
+      ]
+    },
+    {
+      "id": "access.landmark.mutianyu-great-wall-accessibility",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "landmark_accessibility",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "慕田峪长城无障碍坡道、西线厢式缆车直达 14 号敌楼平台与轮椅边界",
+      "title_en": "Mutianyu Great Wall — Accessible Ramps, Enclosed Gondola to Watchtower 14 & Wheelchair Boundaries",
+      "summary_zh": "慕田峪长城是北京适老化与无障碍改造较为完善的代表性长城段：综合服务区免费提供轮椅与拐杖借用，停车场至检票口及缆车下站沿途铺设防滑无障碍坡道，园区内配备约 8 处无障碍卫生间；搭乘西线封闭式厢式缆车可平稳抵达 14 号敌楼无障碍观景平台，但城墙敌楼之间其余路段多为陡峭石阶，轮椅无法贯通全线。",
+      "summary_en": "Mutianyu is one of Beijing's best-adapted Great Wall sections for low-mobility visitors: its Visitor Service Center lends wheelchairs and walking sticks for free, non-slip accessible ramps connect the parking area to ticket gates and the cable-car base station, and roughly 8 accessible restrooms operate on site. The enclosed West Line gondola reaches a flat accessible viewing platform near Watchtower 14, though steep stone steps prevent wheelchair traversal further along the wall.",
+      "applicability": {
+        "who": "前往北京慕田峪长城的轮椅使用者及低体力银发旅客",
+        "when": "全年开放（冬季结冰或大风天气缆车可能临时停运，须留意当日公告）",
+        "conditions": [
+          "务必选择西线封闭式厢式缆车往返（可由工作人员协助轮椅上下），严禁轮椅或行动不便者选择东线开放式吊椅或滑道",
+          "景区摆渡车与缆车均属独立交通收费项目，需另行购票"
+        ],
+        "limitations": [
+          "14 号敌楼平缓无障碍观景平台之外的长城城墙存在密集高陡台阶，传统轮椅无法自行向前登攀",
+          "从下站前往缆车上站及观景平台之间仍存在少量坡度衔接，建议配备至少 1 名体力较好的同行人或专业向导协助"
+        ]
+      },
+      "actionable_steps_zh": [
+        "通过慕田峪长城官方英文/中文票务入口（en.mutianyugreatwall.com）提前预订门票、景区摆渡车往返票与西线封闭式厢式缆车往返票。",
+        "抵达综合服务区后，如需借用免费轮椅或拐杖，凭有效护照在无障碍服务专区登记借用（押金及归还规则以现场公告为准）。",
+        "沿防滑无障碍坡道前往摆渡车乘车点（上车前告知工作人员折叠轮椅存放需求），抵检票口后直赴西线封闭式厢式缆车乘梯上山。",
+        "抵达 14 号敌楼无障碍观景平台拍照赏景，并使用缆车上/下站及综合服务区配备的无障碍卫生间，游览结束后原路搭乘西线厢式缆车下山。"
+      ],
+      "actionable_steps_en": [
+        "Book entrance tickets, round-trip shuttle bus tickets, and round-trip enclosed West Line cable car tickets via the official Mutianyu portal (en.mutianyugreatwall.com).",
+        "If needed, borrow a free wheelchair or walking stick at the Visitor Service Center accessibility desk with your passport (confirm deposit terms on site).",
+        "Follow the non-slip ramps to the shuttle loading bay (notify staff to stow a folding wheelchair) and proceed to the West Line enclosed gondola.",
+        "Enjoy panoramic views from the flat accessible platform near Watchtower 14, utilize accessible restrooms at the cable-car stations and service area, and return down via the same enclosed gondola."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿为行动不便旅客购买东线吊椅（Chairlift）+ 滑道（Toboggan）套票，该路线无无障碍登乘条件且存在滑行安全风险。",
+        "如旅客核心诉求是在城墙上体验较长距离的坡道推行，可同步对比八达岭长城北一楼专项无障碍坡道后再做决策。"
+      ],
+      "structured_facts": {
+        "official_only": false,
+        "partner_links": false,
+        "free_wheelchair_loan": true,
+        "recommended_lift": "西线封闭式厢式缆车（直达 14 号敌楼无障碍观景平台）",
+        "unsuitable_lift": "东线开放式吊椅与滑道",
+        "accessible_restrooms_count_approx": 8,
+        "wheelchair_traversable_beyond_tower_14": false,
+        "current_wheelchair_deposit_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://en.mutianyugreatwall.com/pdf/one-day",
+          "publisher": "慕田峪长城英文官网",
+          "tier": "S1",
+          "excerpt": "慕田峪长城官方一日游导览指南，说明防滑无障碍坡道、游客服务中心轮椅借用与西线厢式缆车抵达 14 号敌楼路线。"
+        },
+        {
+          "url": "https://en.mutianyugreatwall.com/reservation-center/tickets",
+          "publisher": "慕田峪长城官网（英文版）",
+          "tier": "S1",
+          "excerpt": "官方门票与封闭缆车/摆渡车预订入口及外籍游客购票规则。"
+        },
+        {
+          "url": "https://www.visitbeijing.com.cn/article/4Nif9InJldQ",
+          "publisher": "北京市文旅局文旅北京官网（VisitBeijing）",
+          "tier": "S1",
+          "excerpt": "说明慕田峪长城防滑无障碍坡道、无障碍卫生间与缆车上山适老便利设施。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current_wheelchair_deposit_cny"
+      ]
+    },
+    {
+      "id": "access.landmark.terracotta-warriors-accessibility",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "landmark_accessibility",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "秦始皇帝陵博物院（兵马俑）无障碍通道、电瓶车衔接与展坑观赏规则",
+      "title_en": "Emperor Qinshihuang's Mausoleum Site Museum (Terracotta Warriors) — Wheelchair Access, Shuttles & Pit Viewing",
+      "summary_zh": "秦始皇帝陵博物院（兵马俑）实行全员实名制分时预约，园区主干道及一、二、三号兵马俑坑展厅配备无障碍通道与较平坦观展平台，园区内设景区电瓶车缩短主广场步行距离，游客服务中心配备便民轮椅借用与免费行李寄存。官方票务咨询热线 029-81399174。",
+      "summary_en": "The Terracotta Warriors Museum requires advance real-name timed ticketing for all visitors. Main walkways and Exhibition Pits 1, 2, and 3 provide accessible pathways and largely level viewing galleries; paid on-site electric shuttles reduce long plaza walks, and the Visitor Service Center offers wheelchair loans and free luggage storage. Official hotline: +86 29 8139 9174.",
+      "applicability": {
+        "who": "前往西安秦始皇帝陵博物院（含兵马俑展区与丽山园）的轮椅使用者及行动不便旅客",
+        "when": "全年开放（须提前线上用护照实名分时预约，现场不设常规售票窗口）",
+        "conditions": [
+          "外籍旅客须在官网（bmy.com.cn）或官方微信公众号使用护照实名预约，携带护照原件核验入园",
+          "中国籍残障人士免票规则须凭中国残联核发《残疾证》；持境外残障证的外籍旅客能否享受免票须以景区现场认定为准，建议按年龄政策或标准票提前核实"
+        ],
+        "limitations": [
+          "从第一道检票口至一号坑展厅前广场步行距离较长（且丽山园与兵马俑馆之间需乘坐免费接驳大巴），全程手推轮椅较为耗力",
+          "旅游旺季与节假日一号坑围栏前人群密集，轮椅使用者视线可能被前排站立游客遮挡，建议错峰入馆"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前登录秦始皇帝陵博物院官网（bmy.com.cn）使用外籍护照完成实名分时预约；有特殊协助疑问可致电官方服务热线 029-81399174。",
+        "入园后如携带大件行李可在售票厅东侧行李寄存处办理免费寄存，并在北广场检票口西侧游客服务中心咨询借用免费轮椅（数量有限，先到先得）。",
+        "自第一道检票门进入后优先考虑搭乘景区电瓶车（确认轮椅折叠装载方式）以节省前往一号坑的长距离广场步行体力。",
+        "依次游览一号、二号、三号坑展厅无障碍观览平台，尽量选择清晨开馆第一批或下午 15:00 后错峰靠近围栏观展。"
+      ],
+      "actionable_steps_en": [
+        "Book timed entry in advance at the official website (bmy.com.cn) using your foreign passport; call +86 29 8139 9174 for official visitor inquiries.",
+        "Store large bags for free at the luggage storage east of the ticket hall and inquire about free wheelchair loans (limited supply, first-come first-served) at the Visitor Service Center west of the North Plaza gate.",
+        "Use the paid inner-park electric shuttle from inside the first ticket gate (confirm folding wheelchair stowage with staff) to avoid the long plaza walk to Pit 1.",
+        "Visit the level viewing galleries of Pits 1, 2, and 3; aim for opening hour or after 15:00 so crowds do not obstruct seated wheelchair sightlines."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在景区外围轻信“免预约通道”或私营摆渡黑车，博物院仅认官方实名预约与正规免费馆间摆渡巴士。",
+        "丽山园（铜车马博物馆）包含在同一张主门票内，往返需乘景区免费摆渡巴士，行动不便旅客上下大巴前请向工作人员确认是否具备低地板或折椅协助。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "official_hotline": "029-81399174",
+        "wheelchair_loan_location": "北广场检票口西侧游客服务中心（先到先得）",
+        "inner_park_shuttle_available": true,
+        "foreign_disability_card_free_entry_accepted": null,
+        "shuttle_low_floor_wheelchair_lift_available": null
+      },
+      "sources": [
+        {
+          "url": "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html",
+          "publisher": "秦始皇帝陵博物院官网",
+          "tier": "S1",
+          "excerpt": "公布全员实名制分时预约规则、特殊群体优待条款及官方服务热线 029-81399174。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "foreign_disability_card_free_entry_accepted",
+        "shuttle_low_floor_wheelchair_lift_available"
+      ]
+    },
+    {
+      "id": "access.landmark.nmc-shanghai-museum-accessibility",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "museum_accessibility",
+      "cities": [
+        "beijing",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "中国国家博物馆（NMC）与上海博物馆无障碍直梯、专人引导与轮椅借用规则",
+      "title_en": "National Museum of China (Beijing) & Shanghai Museum — Accessible Elevators, Staff Escorts & Wheelchair Loans",
+      "summary_zh": "中国国家博物馆（免费但须提前 7 日每日 17:00 实名预约，外籍观众可用英文预约页 pcticket.chnmuseum.cn/museum-en/）馆内规范设置 6 部无障碍直梯通达所有展层，并由司梯及一线人员主动协助轮椅启停与固定；上海博物馆官方观众服务中心常规提供轮椅、婴儿车借用、寄物及多语种智能语音导览。",
+      "summary_en": "The National Museum of China (free with real-name reservation 7 days ahead at 17:00; international portal at pcticket.chnmuseum.cn/museum-en/) operates 6 dedicated accessible elevators serving all exhibition levels with proactive staff boarding and wheel-securing assistance. Shanghai Museum's visitor service center offers wheelchair and stroller loans, luggage storage, and multilingual audio guides.",
+      "applicability": {
+        "who": "前往中国国家博物馆（北京天安门东侧）或上海博物馆（人民广场馆/东馆）的轮椅使用者及行动不便旅客",
+        "when": "开馆日（国博周一闭馆，法定节假日除外；具体开放与特展时间以两馆官网当日公告为准）",
+        "conditions": [
+          "中国国家博物馆外籍旅客须提前通过官方英文网页使用护照实名预约，携护照原件由北门观众入口排队核验入馆",
+          "两馆借用轮椅及使用无障碍通道均需配合现场安检与实名登记"
+        ],
+        "limitations": [
+          "国博位于天安门广场周边安检管控区，抵达北门前须预留广场外围安全检查与通行时间（建议预留 30–45 分钟缓冲）",
+          "上海博物馆分人民广场馆与东馆（浦东），出发前务必核对欲看展厅所属馆址及东馆当日闭馆日（两馆错峰闭馆规则以官网为准）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "中国国家博物馆：提前 7 天 17:00 通过官方英文预约页（pcticket.chnmuseum.cn/museum-en/）使用电子邮箱与护照实名预约，参观当日携护照原件从北门入馆。",
+        "进入国博大厅后可直接向志愿服务台或安保人员申请无障碍路线引导，乘坐馆内 6 部无障碍直梯跨层观展，司梯人员将协助轮椅进出与固定。",
+        "上海博物馆：提前通过上海博物馆官网（shanghaimuseum.net）核对人民广场馆与东馆的入馆预约政策，入馆后在服务中心办理轮椅借用与语音导览租借。",
+        "利用两馆大厅智能行李寄存与常温/温水直饮设施减轻随身负重。"
+      ],
+      "actionable_steps_en": [
+        "National Museum of China: Book free entry 7 days ahead at 17:00 via the English portal (pcticket.chnmuseum.cn/museum-en/) using your email and passport, and enter via the North Gate with your original passport.",
+        "Inside NMC, ask service desk staff or attendants to guide you to the 6 accessible elevators serving all floors; elevator staff assist with positioning and securing wheelchairs.",
+        "Shanghai Museum: Confirm current reservation requirements for both the People's Square building and East building on shanghaimuseum.net, then borrow a wheelchair and audio guide at the visitor service desk.",
+        "Use on-site luggage lockers and drinking-water stations to minimize carried weight."
+      ],
+      "pitfalls_or_warnings": [
+        "中国国家博物馆免费向公众开放（official_only: true，partner_links: false），官方严正声明注册勿用虚拟手机号并切勿向第三方付费买预约号。",
+        "天安门周边下车点受交通管制，使用轮椅前往国博应优先选择地铁 1 号线天安门东站（确认无障碍直梯出入口）或在允许落客区预留较长推行距离。"
+      ],
+      "structured_facts": {
+        "official_only": true,
+        "partner_links": false,
+        "nmc_accessible_elevators_count": 6,
+        "nmc_english_booking_url": "https://pcticket.chnmuseum.cn/museum-en/",
+        "nmc_ticket_release_days_ahead": 7,
+        "nmc_ticket_release_time_bj": "17:00",
+        "shanghai_museum_wheelchair_loan": true,
+        "shanghai_museum_wheelchair_deposit_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chnmuseum.cn/zx/gbxw/202608/t20260813_281865.shtml",
+          "publisher": "中国国家博物馆官网",
+          "tier": "S1",
+          "excerpt": "2026 年 8 月官方发布：馆内规范设置 6 部无障碍电梯通往所有参观区域，司梯及一线人员主动协助轮椅固定与通行引导，并配双档饮水机与智能存储柜。"
+        },
+        {
+          "url": "https://pcticket.chnmuseum.cn/museum-en/",
+          "publisher": "中国国家博物馆英文票务官网",
+          "tier": "S1",
+          "excerpt": "面向外籍及境外观众的官方免费实名预约英文直达系统。"
+        },
+        {
+          "url": "https://www.chnmuseum.cn/cg/lybd/",
+          "publisher": "中国国家博物馆官网",
+          "tier": "S1",
+          "excerpt": "载明提前 7 天 17:00 放票、周一闭馆、凭预约证件从北门入馆及禁用虚拟手机号提示。"
+        },
+        {
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/",
+          "publisher": "上海博物馆官网",
+          "tier": "S1",
+          "excerpt": "官方观众服务导引明确馆内提供轮椅借用、婴儿车借用、寄物、咨询及智能语音导览服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shanghai_museum_wheelchair_deposit_cny"
+      ]
+    },
+    {
+      "id": "access.landmark.west-lake-and-major-parks-accessibility",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "park_and_garden_accessibility",
+      "cities": [
+        "hangzhou",
+        "beijing",
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "杭州西湖、北京颐和园与苏州拙政园无障碍游览路线、轮椅借用及游船坡道实操",
+      "title_en": "Hangzhou West Lake, Beijing Summer Palace & Suzhou Humble Administrator's Garden — Accessible Routes & Loans",
+      "summary_zh": "三大经典湖景/园林中，杭州西湖推出无障碍旅游专线、无障碍电瓶车及配铝合金展开坡道的无障碍游船串联三潭印月与花港观鱼；北京颐和园在东宫门等 6 大门区提供免费轮椅借用（需押金，先到先得）并规划两条核心无障碍环线；苏州拙政园明确标注无障碍通道与无障碍卫生间并提供免费行李寄存，但古典石桥与台阶区域仍存通行局限。",
+      "summary_en": "Among China's iconic lakes and gardens, Hangzhou West Lake operates an accessible loop linking Three Pools Mirroring the Moon and Flower Harbor via accessible electric shuttles and excursion boats equipped with folding aluminum wheelchair ramps; Beijing's Summer Palace offers free wheelchair loans (deposit required, first-come) at 6 major gates plus two accessible core loops; Suzhou's Humble Administrator's Garden features signed barrier-free paths, accessible restrooms, and free luggage storage, though historic arched stone bridges limit full garden coverage.",
+      "applicability": {
+        "who": "前往杭州西湖、北京颐和园、苏州拙政园的轮椅使用者及低体力银发旅客",
+        "when": "全年开放（游船与湖面专线受大风/暴雨天气影响可能停航）",
+        "conditions": [
+          "颐和园借用轮椅通常需缴纳押金（官方参考 500 元，支持电子支付或现金）且旺季数量有限",
+          "西湖乘坐无障碍游船需提前确认发船码头及当日无障碍专船班次"
+        ],
+        "limitations": [
+          "颐和园北宫门台阶陡峭且部分门区不宜起借轮椅，轮椅旅客切忌从北宫门入园，应选平缓的东宫门或新建宫门",
+          "拙政园等明清古典江南园林多曲桥、卵石路与陡阶，仅能沿主干平缓通道游览部分景区，无法进入亭台假山深处"
+        ]
+      },
+      "actionable_steps_zh": [
+        "杭州西湖：优先沿湖滨、花港观鱼、白堤/苏堤平缓步道游览，在重点码头或游客服务中心咨询无障碍游船（带铝合金移动坡道）与无障碍观光电瓶车发车点，并按需借用便民轮椅。",
+        "北京颐和园：选乘车辆至地势平缓的东宫门或新建宫门入园，在游客服务中心凭证件与押金借用免费轮椅，沿园方规划的仁寿殿—长廊—石舫—乐寿堂核心平缓无障碍环线游览。",
+        "苏州拙政园：入园前在综合服务厅免费寄存大件行李（参考时段 07:30–16:00），询问服务中心轮椅借用与平缓路线图，严格避开无坡道高拱石桥与假山台阶。"
+      ],
+      "actionable_steps_en": [
+        "Hangzhou West Lake: Stick to level lakeside promenades (Hubin, Flower Harbor, Su/Bai Causeways), ask major piers/visitor centers for accessible shuttle carts and excursion boats with folding aluminum ramps, and borrow a wheelchair if needed.",
+        "Beijing Summer Palace: Enter via the level East Palace Gate or New Palace Gate (avoid steep North Palace Gate), borrow a free wheelchair with deposit at the visitor center, and follow the level accessible core loop (Hall of Benevolence -> Long Corridor -> Marble Boat -> Hall of Joyful Longevity).",
+        "Suzhou Humble Administrator's Garden: Use free luggage storage next to the service hall (typically 07:30–16:00), follow signed accessible routes and accessible restrooms, and bypass arched stone bridges and rockery stairs."
+      ],
+      "pitfalls_or_warnings": [
+        "颐和园佛香阁/万寿山山体区域为连续陡峭石阶，轮椅只能停留在山脚排云门与长廊一线仰观，切勿尝试强行抬轮椅上山。",
+        "西湖为开放式大景区，不同码头归属不同管理处，如租借某服务点轮椅务必确认是否必须原址归还。"
+      ],
+      "structured_facts": {
+        "summer_palace_recommended_gates": [
+          "东宫门",
+          "新建宫门"
+        ],
+        "summer_palace_avoid_gate_for_wheelchair": "北宫门",
+        "summer_palace_wheelchair_deposit_ref_cny": 500,
+        "west_lake_accessible_boat_ramp": true,
+        "suzhou_garden_free_luggage_hours_ref": "07:30-16:00",
+        "west_lake_boat_exact_accessible_schedule": null
+      },
+      "sources": [
+        {
+          "url": "https://www.summerpalace.net.cn/single/detail/508.html",
+          "publisher": "北京市颐和园管理处官网",
+          "tier": "S1",
+          "excerpt": "公布东宫门等 6 大门区免费轮椅借用服务、押金规则及两条核心无障碍游览路线。"
+        },
+        {
+          "url": "https://www.beijing.gov.cn/renwen/sy/whkb/201905/t20190513_1865980.html",
+          "publisher": "北京市人民政府官网",
+          "tier": "S1",
+          "excerpt": "说明颐和园免费轮椅数量有限、先到先得及北宫门台阶较多不宜起借的官方提示。"
+        },
+        {
+          "url": "https://hwyst.hangzhou.com.cn/xwfb/content/2023-10/26/content_8634201.htm",
+          "publisher": "杭州网（杭州市官方新闻发布平台）",
+          "tier": "S2",
+          "excerpt": "报道西湖景区无障碍旅游专线、无障碍电瓶车及配铝合金折叠坡道的无障碍游船串联三潭印月等景点。"
+        },
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/dstx/202508/c1b8b03346fa48c88609dfd2abc416bb.shtml",
+          "publisher": "苏州市人民政府官网",
+          "tier": "S1",
+          "excerpt": "介绍拙政园综合服务厅 7:30-16:00 免费行李寄存及无障碍便民设施优化。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "west_lake_boat_exact_accessible_schedule"
+      ]
+    },
+    {
+      "id": "access.metro.beijing-shanghai-accessible-transit",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "metro_accessibility",
+      "cities": [
+        "beijing",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京地铁与上海地铁无障碍直梯、「爱心预约」接力与站台轮椅渡板实操",
+      "title_en": "Beijing & Shanghai Metro — Accessible Elevators, Advance 'Love Reservation' Escorts & Platform Boarding Ramps",
+      "summary_zh": "北京地铁（热线 010-96165；路网热线 010-96123）与上海地铁（热线 021-64370000；Metro 大都会 App/官网提前 1–48 小时“爱心预约”）均已实现全网车站无障碍渡板配置与跨站一对一接力护送；列车均设有带固定带的轮椅专用停靠区，且上海另外在虹口区曲阳路建有全国首家一站式轮椅服务中心提供租借与维修。",
+      "summary_en": "Both Beijing Subway (hotlines 010-96165 / 010-96123) and Shanghai Metro (hotline 021-64370000; online 'Love Reservation' 1–48 hours ahead via the Metro Daduhui app or website) equip stations network-wide with portable folding boarding ramps and provide station-to-station one-on-one escort handoffs. Trains feature dedicated wheelchair zones with restraints, and Shanghai also opened China's first one-stop wheelchair rental/repair hub on Quyang Road.",
+      "applicability": {
+        "who": "在北京、上海乘坐城市轨道交通的轮椅使用者、视障旅客及行动不便长者",
+        "when": "地铁常规运营时段（官方强烈建议避开工作日早晚高峰 07:00–09:00 与 17:00–19:00）",
+        "conditions": [
+          "上海地铁“爱心预约”线上开放时段为当前时间后 1 小时至 48 小时内，覆盖全网（不含磁浮线及 11 号线花桥段）",
+          "未提前预约亦可到站后按压无障碍“一键呼叫”按钮或向客服中心提出使用无障碍渡板"
+        ],
+        "limitations": [
+          "北京早期建成的 1 号线、2 号线部分老旧站点缺少地面直梯，需依赖工作人员操作轮椅升降平台或爬楼车，通行耗时显著长于新线",
+          "工作日早晚高峰车厢客流极度密集，架设渡板可能需服从指挥等待后续列车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "北京出行：提前致电北京地铁 010-96165（或路网 010-96123）预约跨站接续服务，进站前通过地图/站点详情确认标有轮椅符号的无障碍直梯出入口；抵达现场可按无障碍“一键呼叫”按钮召唤站员架设渡板。",
+        "上海出行：在出行前 1–48 小时通过 Metro 大都会 App“爱心预约”或致电 021-64370000 预约出发站—换乘站—到达站接力服务，并在候车时留意站台屏蔽门标注的无障碍车厢停靠位置。",
+        "尽量错开工作日 07:00–09:00 及 17:00–19:00 高峰；若需往返北京 1/2 号线老站且携电动重型轮椅，建议改乘无障碍新线或直接呼叫网约车。",
+        "在上海如遇自带轮椅故障或临时租借需求，可咨询虹口区曲阳路一站式轮椅服务中心。"
+      ],
+      "actionable_steps_en": [
+        "In Beijing, call 010-96165 (or 010-96123 network-wide) to schedule station-to-station assistance, identify the elevator-equipped station exit in advance, or press the on-site one-touch accessibility call button for boarding ramp deployment.",
+        "In Shanghai, submit a 'Love Reservation' 1–48 hours in advance via the Metro Daduhui app or call 021-64370000 for seamless departure-transfer-arrival handoffs, and wait at the platform screen doors marked with wheelchair icons.",
+        "Avoid weekday rush hours (07:00–09:00 and 17:00–19:00); for legacy Beijing Lines 1 and 2 with heavy electric wheelchairs, consider newer metro lines or door-to-door ride-hailing.",
+        "In Shanghai, visitors needing emergency wheelchair rental or repairs can check the one-stop wheelchair service center on Quyang Road in Hongkou District."
+      ],
+      "pitfalls_or_warnings": [
+        "上海地铁“爱心预约”覆盖不含磁浮线及跨省 11 号线花桥段，乘坐磁浮须提前联系机场与磁浮站工作人员。",
+        "部分大型换乘枢纽（如北京西直门、上海人民广场/世纪大道）通道极长，独自推轮椅换乘体力消耗大，务必申请工作人员全程引导并走内部直梯连廊。"
+      ],
+      "structured_facts": {
+        "beijing_metro_hotlines": [
+          "010-96165",
+          "010-96123"
+        ],
+        "shanghai_metro_hotline": "021-64370000",
+        "shanghai_online_booking_window_hours": "1-48",
+        "shanghai_booking_exclusions": [
+          "磁浮线",
+          "11号线花桥段"
+        ],
+        "folding_boarding_ramps_network_wide": true,
+        "recommended_avoid_peak_hours": "周一至周五 07:00-09:00、17:00-19:00",
+        "shanghai_wheelchair_hub_location": "上海市虹口区曲阳路",
+        "english_operator_availability_metro_hotlines": null
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/specials/beijinglifeonthesubway/publicservices/202206/t20220623_2749499.html",
+          "publisher": "北京市人民政府官方英文网（english.beijing.gov.cn）",
+          "tier": "S1",
+          "excerpt": "官方介绍北京地铁垂直电梯、轮椅升降平台、爬楼车及特殊乘客现场协助公共服务。"
+        },
+        {
+          "url": "https://xinwen.bjd.com.cn/content/s647e994ee4b085a329f09eba.html",
+          "publisher": "北京日报客户端（京报网）",
+          "tier": "S2",
+          "excerpt": "报道北京地铁所辖线路轮椅渡板全覆盖、跨站接续联动机制及 96165 预约与一键呼叫服务。"
+        },
+        {
+          "url": "https://news.cnr.cn/native/gd/20220826/t20220826_525987336.shtml",
+          "publisher": "央广网（CNR）",
+          "tier": "S2",
+          "excerpt": "报道上海地铁全网车站配置三层折叠绝缘无障碍渡板、021-64370000 热线预约及避开早晚高峰提示。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260508/5eaf714728784a0dbcbd5976b1b51152.html",
+          "publisher": "上海市人民政府官方英文网（english.shanghai.gov.cn）",
+          "tier": "S1",
+          "excerpt": "2026 年 5 月发布：上海虹口区曲阳路启用全国首家一站式轮椅服务中心，提供展示、租借、维修与改装服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "english_operator_availability_metro_hotlines"
+      ]
+    },
+    {
+      "id": "access.metro.guangzhou-shenzhen-chengdu-accessible-transit",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "metro_accessibility",
+      "cities": [
+        "guangzhou",
+        "shenzhen",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "广州、深圳、成都地铁无障碍「爱心预约」接力与宽通道闸机实操",
+      "title_en": "Guangzhou, Shenzhen & Chengdu Metro — Accessible 'Love Reservation' Relay & Wide-Gate Transit Guide",
+      "summary_zh": "广州地铁（「爱心直通车」全线网无障碍设施 100% 覆盖）、深圳地铁（热线 0755-88960600 及微信公众号预约；港铁深圳 4/13 号线另支持专属爱心预约页面）与成都地铁（热线 028-61638000 及“地铁+机场”一站式无障碍联动）均提供全流程站间一对一接力、无障碍直梯、无障碍卫生间、列车轮椅固定席位及上下车渡板协助。",
+      "summary_en": "Guangzhou Metro ('Love Express' relay with 100% station barrier-free coverage), Shenzhen Metro (hotline 0755-88960600 and WeChat booking, plus MTR Shenzhen's dedicated Love Reservation portal for Lines 4 and 13), and Chengdu Metro (hotline 028-61638000 with integrated Tianfu Airport barrier-free transfers) all deliver end-to-end station relay escorts, elevators, accessible toilets, wide fare gates, onboard wheelchair bays, and portable boarding ramps.",
+      "applicability": {
+        "who": "在广州、深圳、成都搭乘地铁的轮椅使用者及低行动能力旅客",
+        "when": "每日地铁运营时段（建议至少提前半天预约以确保跨站接力人员就位）",
+        "conditions": [
+          "深圳轨道交通 4 号线与 13 号线由港铁（深圳）运营，跨线乘车可同时通过深圳地铁热线 0755-88960600 或港铁（深圳）官网/小程序提交预约",
+          "外籍残障人士乘坐上述城市地铁的免费优待通常需持中国残联核发《残疾证》，未持中国残疾证者须按常规刷外卡/扫码/单程票进站"
+        ],
+        "limitations": [
+          "各城市地铁官方 App 与微信公众号预约界面以简体中文为主，外籍旅客可通过酒店礼宾协助拨打客服热线预约或到站直接向客服中心求助",
+          "部分早期站点虽设无障碍电梯但仅位于特定编号出入口，进出站前须核对出入口指引"
+        ]
+      },
+      "actionable_steps_zh": [
+        "广州地铁：通过“广州地铁”App 提交“爱心直通车”预约，或直接抵达车站客服中心告知目的站，工作人员将联动换乘与目的站铺设渡板全程接力。",
+        "深圳地铁：提前致电 0755-88960600 或通过“深圳地铁”微信公众号提交爱心预约；乘坐 4/13 号线时可同步使用港铁（深圳）官网/“港铁（深圳）live+”小程序预约站内及线网爱心服务。",
+        "成都地铁：提前拨打 028-61638000 提交无障碍接力预约（往返天府机场可直接声明“地铁+机场”一站式无障碍对接），并在成都地铁 App 站点详情核对无障碍直梯临近出入口。",
+        "进出站一律走加宽无障碍闸机，上车后移至标有轮椅图示的专用区域并拉紧固定装置。"
+      ],
+      "actionable_steps_en": [
+        "Guangzhou Metro: Book the 'Love Express' escort in the Guangzhou Metro app or notify the station customer center upon arrival for coordinated ramp boarding and destination handoff.",
+        "Shenzhen Metro: Call 0755-88960600 or book via the Shenzhen Metro WeChat account; for Lines 4 and 13, use MTR Shenzhen's Love Reservation page or 'MTR Shenzhen live+' mini-program.",
+        "Chengdu Metro: Call 028-61638000 in advance (explicitly request the integrated 'Metro + Airport' service when traveling to/from TFU) and verify elevator exits in the Chengdu Metro app.",
+        "Pass through wide accessible fare gates and secure the wheelchair inside the designated wheelchair-marked carriage bay."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在未确认渡板就位的情况下强行自行推轮椅跨越站台与车厢缝隙，尤其是曲线站台缝隙较大处。",
+        "上述三城地铁均实行进站安全检查，行动不便旅客可直接请安检员引导走无障碍宽通道人工手检。"
+      ],
+      "structured_facts": {
+        "guangzhou_service_name": "爱心直通车",
+        "shenzhen_metro_hotline": "0755-88960600",
+        "mtr_shenzhen_lines": [
+          "4号线",
+          "13号线"
+        ],
+        "chengdu_metro_hotline": "028-61638000",
+        "network_wide_elevators_and_ramps": true,
+        "guangzhou_metro_direct_hotline_verified": null
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_10566207.html",
+          "publisher": "广州市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "公布广州地铁线网无障碍设施全覆盖及“爱心直通车”一对一接力护送、渡板铺设服务。"
+        },
+        {
+          "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12716451.html",
+          "publisher": "深圳市人民政府办公厅官网",
+          "tier": "S1",
+          "excerpt": "公布深圳地铁全线网无障碍设施覆盖、0755-88960600 电话预约、微信爱心预约及无障碍踏板陪伴服务。"
+        },
+        {
+          "url": "https://www.mtrsz.com.cn/frontend/default/src/channel/love_reservation.html",
+          "publisher": "港铁（深圳）官网",
+          "tier": "S1",
+          "excerpt": "提供港铁（深圳）运营线路站内及线网爱心预约官方通道与轮椅协助说明。"
+        },
+        {
+          "url": "https://jtys.chengdu.gov.cn/cdjtys/c149501/2026-08/31/content_fe59329ea66a420fa7637f30cd838c58.shtml",
+          "publisher": "成都市交通运输局官网",
+          "tier": "S1",
+          "excerpt": "载明成都地铁 028-61638000 无障碍预约热线及天府机场“地铁+机场”无缝联动服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "guangzhou_metro_direct_hotline_verified"
+      ]
+    },
+    {
+      "id": "access.community.wheelchair-travel-street-barriers-and-taxis",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "community_wheelchair_realities",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "xian",
+        "chengdu"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍轮椅旅客实测社区经验：城市街道微障碍、网约车替代老地铁与电动/折叠椅选择",
+      "title_en": "Foreign Wheelchair Travelers' Field Notes — Street Curb Barriers, Ride-Hailing vs. Legacy Metro & Chair Strategy",
+      "summary_zh": "来自 WheelchairTravel 及 Reddit r/travelchina 残障外籍旅客的实测经验显示：中国新建高铁、机场、大型商场与新地铁线无障碍水平高，但历史胡同、老城人行道与部分早期地铁站仍存在路缘高差、停放共享单车阻挡坡道或台阶障碍。实践中，搭配滴滴（DiDi）六座商务车/专车点对点接驳、随身携带轻量化可折叠轮椅并预留充裕日程节奏，能显著降低体力消耗。",
+      "summary_en": "Field reports from WheelchairTravel and Reddit r/travelchina note a sharp contrast in China: modern high-speed rail, airports, new malls, and post-2008 metro lines offer strong accessibility, whereas historic hutongs, older sidewalks, and legacy subway stations still feature curb drops, parked bikes blocking ramps, and stairs. Travelers consistently recommend using DiDi MPV/6-seater rides for point-to-point transit, bringing a foldable chair when possible, and limiting schedules to one major attraction per day.",
+      "applicability": {
+        "who": "赴华自由行或家庭同行的外籍轮椅使用者及低行动能力旅客",
+        "when": "全年适用（属社区经验参考，非官方基础设施承诺）",
+        "conditions": [
+          "使用滴滴打车时若携不可折叠电动轮椅，常规轿车后备箱难以容纳，须提前评估专业无障碍包车",
+          "携带标准可折叠手动/轻型电动轮椅呼叫滴滴六座商务车（6-Seater / Premier）通常较易装入后备箱"
+        ],
+        "limitations": [
+          "社区分享基于特定城市与过往年份体验，新建街区改造与临时市政施工会动态改变无障碍通行体验",
+          "中国商业网约车平台尚未在全国常规普及带液压升降踏板的原厂无障碍出租车，重型不可折叠电动轮椅旅客须提前通过本地旅行社预约专业无障碍改装车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "城市内跨区移动若途经北京 1/2 号线等老旧地铁或大型换乘站，优先通过支付宝/微信内置滴滴小程序呼叫六座商务车/专车直达景区正门，减少地下步行与换乘折腾。",
+        "预订酒店前直接邮件核实三项硬指标：大堂入口无台阶坡道、无障碍房型步入式淋浴间（Roll-in Shower）及卫生间门宽与扶手照片，切勿仅凭平台文字标签下单。",
+        "每日最多安排 1 个大型核心景点（如故宫或兵马俑），避开连续爬坡山地城市（如重庆立体坡道或张家界山顶路段），优先选择北京平坦核心区、上海、西安与杭州西湖。",
+        "随身在手机备好中文求助短句（如“请问无障碍电梯在哪里？”“需要帮忙放一下轮椅，谢谢”），一线热心路人与保安普遍乐意协助。"
+      ],
+      "actionable_steps_en": [
+        "Use DiDi (via Alipay/WeChat mini-program) and choose a 6-seater MPV/Premier car to go door-to-door instead of navigating long underground transfers on older metro lines.",
+        "Before booking hotels, email properties to confirm step-free lobby entry, a true roll-in shower, bathroom door width, and grab bars with photos rather than relying solely on OTA accessibility tags.",
+        "Cap itineraries at one major attraction per day and favor flatter cities (Shanghai, Xi'an, Hangzhou lakeside, central Beijing) over steep vertical terrain.",
+        "Keep key Chinese phrases saved on your phone ('Where is the accessible elevator?' / 'Could you help stow this wheelchair?'), as staff and bystanders are generally eager to assist."
+      ],
+      "pitfalls_or_warnings": [
+        "社区实测提醒：老城区人行道边缘偶有共享单车占道或防电动车护栏立柱过窄，推行轮椅时需预留绕行时间并注意路面砖块缝隙。",
+        "本条目为外籍旅客社区经验汇总（S3），具体场馆无障碍硬件与服务以场馆官方当日现场安排为准。"
+      ],
+      "structured_facts": {
+        "community_recommended_flatter_cities": [
+          "上海",
+          "西安",
+          "杭州（西湖沿线）",
+          "北京（现代核心区与无障碍改造地标）"
+        ],
+        "higher_barrier_terrains": [
+          "重庆老城坡道阶梯",
+          "古镇石板拱桥",
+          "长城非无障碍敌楼段"
+        ],
+        "recommended_didi_tier_for_folding_chair": "6座商务车 / 专车（后备箱空间更宽裕）",
+        "hydraulically_equipped_wheelchair_taxi_ubiquitous": false,
+        "average_private_accessible_van_daily_rate_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://wheelchairtravel.org/exploring-beijings-forbidden-city-in-a-wheelchair/",
+          "publisher": "WheelchairTravel.org（无障碍旅行实测社区）",
+          "tier": "S3",
+          "excerpt": "详述轮椅游览故宫中轴坡道、古石板颠簸体感、无障碍入口与北京地铁新旧线路通行差异。"
+        },
+        {
+          "url": "https://wheelchairtravel.org/shanghai-airport/",
+          "publisher": "WheelchairTravel.org（无障碍旅行实测社区）",
+          "tier": "S3",
+          "excerpt": "实测记录上海机场及轨道交通无障碍通道与轮椅换乘体验。"
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1tfjwa0/travelling_china_while_disabled/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "外籍残障旅客讨论在华使用滴滴替代地铁、景区无障碍实况与日程节奏控制经验。"
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1pirvny/wheelchair_friendly_destination_in_china/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "社区探讨中国各主要旅游城市对轮椅旅客的友好度对比与避开高落差地形建议。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "average_private_accessible_van_daily_rate_cny"
+      ]
+    },
+    {
+      "id": "access.services.airport-and-city-wheelchair-equipment-rental",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "mobility_aid_logistics",
+      "cities": [
+        "shanghai",
+        "beijing",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍旅客在华短期轮椅借用、城市专业租借中心与酒店借用核实规则",
+      "title_en": "Short-Term Wheelchair Borrowing, Urban Equipment Centers (e.g. Shanghai Hub) & Hotel Loan Verification",
+      "summary_zh": "中国主要国际机场、高铁站与 5A 级国有景区/国家一级博物馆均配备免费场内轮椅借用（限于场馆/站区内部使用，须原址或指定口归还）；若需跨景点多日随行使用，上海已在虹口区曲阳路启用全国首家一站式轮椅服务中心提供展示、租赁、维修与智能电动轮椅体验，其余城市则需提前通过正规康养租借渠道或中高星酒店礼宾核实短期借用。",
+      "summary_en": "Major Chinese airports, rail stations, 5A public attractions, and top museums offer free on-site wheelchairs (for within-venue use only). For multi-day citywide mobility, Shanghai has launched China's first one-stop wheelchair service center on Quyang Road (Hongkou District) providing rentals, repairs, and smart electric models; in other cities, travelers should arrange folding chairs from home or confirm temporary hotel loans in advance.",
+      "applicability": {
+        "who": "未自带轮椅但在华旅途中临时需要短期借用、租用或维修轮椅的旅客",
+        "when": "全年适用（各场馆与服务中心营业时间以当日公告为准）",
+        "conditions": [
+          "景区、博物馆、车站与机场的免费轮椅通常不可带离本场馆或本客运站范围，且节假日高峰期先到先得",
+          "办理场馆借用或城市租赁通常须出示本人有效护照原件并按规定缴纳押金"
+        ],
+        "limitations": [
+          "多数景区免费轮椅为标准型手推钢架轮椅，尺寸不可定制且推感偏重，对体格较大或需特定坐垫支撑的旅客舒适度有限",
+          "非上海等试点城市缺乏统一的面向外籍散客的英文轮椅日租平台，自带贴合体型的轻型折叠椅最为稳妥"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如旅客全程高度依赖轮椅，强烈建议从母国自带贴合个人尺寸的轻便折叠轮椅（航空按特殊辅具免计入常规托运限额，高铁折叠轮椅亦免计入 20 千克限额）。",
+        "若仅在故宫、颐和园、兵马俑等超大园区需要临时轮椅，入园第一时间凭护照至游客服务中心办理免费借用，切忌走到园区中段体力透支后再返回借椅。",
+        "在上海停留且需要多日租赁、维修或试乘智能轮椅的旅客，可前往虹口区曲阳路一站式轮椅服务中心咨询。",
+        "入住中高星级品牌酒店前提前邮件询问礼宾部是否可预留馆内免费轮椅供酒店及周边短途使用。"
+      ],
+      "actionable_steps_en": [
+        "If wheelchair use is continuous, bring your own properly fitted lightweight folding chair from home (airlines carry personal mobility aids outside standard baggage allowance, and China Railway exempts folding wheelchairs from the 20 kg limit).",
+        "If only needed for sprawling landmarks (Forbidden City, Summer Palace, Terracotta Warriors), borrow a free chair immediately at the entrance visitor center with your passport before fatigue sets in.",
+        "In Shanghai, travelers needing multi-day rental, maintenance, or repair can visit the one-stop wheelchair service center on Quyang Road, Hongkou District.",
+        "Email upscale/international hotel concierges ahead of arrival to check whether an in-house loaner wheelchair can be reserved."
+      ],
+      "pitfalls_or_warnings": [
+        "部分大型景区（如颐和园、故宫）多个门区相距甚远，借用前必须明确是否允许“南门借、北门还”，避免游览结束时不得不折返归还轮椅取回押金。",
+        "自带电动轮椅登机前须核查电池类型（干电池/防漏液电池/锂电池额定瓦时数），提前至少 48 小时向承运航司申报批准。"
+      ],
+      "structured_facts": {
+        "venue_wheelchairs_take_offsite_allowed": false,
+        "shanghai_one_stop_center_district": "上海市虹口区曲阳路",
+        "shanghai_one_stop_center_services": [
+          "展示",
+          "销售",
+          "租借",
+          "维修",
+          "改装"
+        ],
+        "shanghai_center_foreign_passport_rental_deposit_cny": null,
+        "nationwide_standardized_english_rental_chain": false
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20260508/5eaf714728784a0dbcbd5976b1b51152.html",
+          "publisher": "上海市人民政府官方英文网（english.shanghai.gov.cn）",
+          "tier": "S1",
+          "excerpt": "2026 年 5 月发布：上海虹口区曲阳路开设全国首家一站式轮椅服务中心，提供展示、租借、维修与改装服务。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/gsgxdp.html",
+          "publisher": "中国铁路 12306 官网",
+          "tier": "S1",
+          "excerpt": "明确行动不便旅客自带折叠轮椅乘火车免费携带且不计入免费携带品限额。"
+        },
+        {
+          "url": "https://www.summerpalace.net.cn/single/detail/508.html",
+          "publisher": "北京市颐和园管理处官网",
+          "tier": "S1",
+          "excerpt": "示例说明 5A 景区各门区轮椅免费借用、押金及先到先得机制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shanghai_center_foreign_passport_rental_deposit_cny"
+      ]
+    },
+    {
+      "id": "access.rail.station-barrier-free-navigation-and-foreign-passport-gates",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "railway_station_access",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍行动不便旅客高铁站进站通道、护照核验与人工宽闸机实操",
+      "title_en": "Foreign Mobility-Impaired Rail Passengers — Station Entry, Passport Verification & Wide Manual Gates",
+      "summary_zh": "中国高铁站全面实行电子客票实名核验。外籍行动不便或轮椅旅客无需打印纸质车票即可进站，但部分仅识别中国二代身份证的常规窄闸机无法供轮椅与外国护照直接通行；须直接走各进站口与检票口最侧边的「人工检票/护照及无障碍宽通道」，并提前 45–60 分钟到站完成安检与候车直梯转乘。",
+      "summary_en": "China's high-speed rail stations use paperless e-tickets, so foreign mobility-impaired passengers do not need printed tickets to board. However, standard narrow turnstiles often cannot accommodate wheelchairs or non-chip foreign passports; travelers should head directly to the staffed 'Manual / Passport & Wide Accessible Lane' at every entrance and boarding gate, arriving 45–60 minutes early for security and elevator access.",
+      "applicability": {
+        "who": "持外国护照在中国境内乘坐高铁或普速列车的轮椅使用者、拄拐及行动不便旅客",
+        "when": "全年全国铁路客运站运营时段",
+        "conditions": [
+          "乘车前须确保外国护照已在 12306 App 在线或车站人工窗口完成实名身份核验并绑定有效电子客票",
+          "进站核验、安检、候车检票及出站均须随身携带有效护照原件"
+        ],
+        "limitations": [
+          "中国特大型高铁枢纽（如北京南站、上海虹桥站、广州南站、成都东站）体量堪比机场，检票口通常在开车前 15–20 分钟开始检票、开车前 3–5 分钟停止检票",
+          "部分中小车站自动闸机尚不支持外籍护照识读，须主动前往人工通道"
+        ]
+      },
+      "actionable_steps_zh": [
+        "乘车前在 12306 App 核对护照核验状态为“已通过（Verified）”并截图保存中文车次、车厢、座位号与检票口编号。",
+        "最迟在发车前 45–60 分钟抵达高铁站，避开窄型自助刷证闸机，直接向安检口工作人员示意护照与轮椅，走“爱心/人工/无障碍宽通道”优先核验与手检。",
+        "进入候车大厅后寻找重点旅客候车专区（常配低位座椅、饮水与无障碍卫生间），若已预约 12306 重点旅客服务，在开车前约 20–30 分钟由专人优先引导经直梯提前下至站台候车。",
+        "抵达目的站后在车厢内稍候片刻待大客流下完，再在工作人员协助下平稳下车并经站台直梯与人工宽闸机核验护照出站。"
+      ],
+      "actionable_steps_en": [
+        "Verify that your passport status shows 'Verified' in the 12306 app before travel, and screenshot your train number, coach, seat, and boarding gate in Chinese.",
+        "Arrive 45–60 minutes before departure; bypass narrow automated ID turnstiles and proceed directly to the staffed 'Care / Manual / Passport Wide Gate' for passport verification and hand-held security screening.",
+        "Wait in the Priority Passenger Waiting Area inside the concourse; if you reserved 12306 assistance, staff will escort you via elevator onto the platform 20–30 minutes before departure for early boarding.",
+        "At your destination, allow the initial rush to disembark, then exit via platform elevators and the staffed wide manual gate with your passport."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在发车前 15 分钟才抵达大型高铁站，外籍护照人工核验加直梯候梯极易因停止检票而误车。",
+        "自助取票机通常无法识读普通外国护照，如需报销凭证或人工改签须前往人工售票窗口。"
+      ],
+      "structured_facts": {
+        "paper_ticket_required_to_board": false,
+        "recommended_station_arrival_minutes_early": "45-60",
+        "gate_selection_rule": "人工/护照/无障碍宽通道（Manual / Passport & Wide Accessible Lane）",
+        "typical_gate_close_minutes_before_departure": "3-5",
+        "all_stations_passport_egate_compatible": false,
+        "station_priority_waiting_zone_english_signage_uniform": null
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/specialKeyPassengers.html",
+          "publisher": "中国铁路 12306 官网",
+          "tier": "S1",
+          "excerpt": "明确重点旅客优先安检、优先验证、优先检票及直梯引导乘降机制。"
+        },
+        {
+          "url": "https://wb.beijing.gov.cn/home/index/wsjx/202401/t20240115_3535596.html",
+          "publisher": "北京市人民政府外事办公室官网",
+          "tier": "S1",
+          "excerpt": "说明外籍旅客持外国护照在 12306 实名核验、购票与乘车核验官方流程。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/specials/aguidetoworkingandlivinginchinaasbusinessexpatriates2024/dailylifeservices/202404/t20240424_3635102.html",
+          "publisher": "北京市人民政府官方英文网（english.beijing.gov.cn）",
+          "tier": "S1",
+          "excerpt": "外籍人士在华使用 12306 英文平台购票、护照身份认证及铁路出行官方指南。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "station_priority_waiting_zone_english_signage_uniform"
+      ]
+    },
+    {
+      "id": "access.payment.accessible-metro-tap-to-ride-for-seniors-and-disabled",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "accessible_transit_payment",
+      "cities": [
+        "beijing",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京与上海地铁无障碍出行的外卡拍卡（Tap-to-Ride）与一卡通低摩擦过闸指南",
+      "title_en": "Beijing & Shanghai Metro — Contactless Foreign Card Tap-to-Ride & Low-Friction Accessible Fare Payment",
+      "summary_zh": "针对同时面临手部操作不便或手机扫码繁琐的轮椅与银发外籍旅客，北京与上海地铁已开通外籍银行卡（Visa、Mastercard 等）非接触式直接拍卡过闸（Tap-to-Ride），北京另在机场推出面向境外旅客的「Beijing Pass」充值一卡通，上海所有地铁站均配置外卡 POS 机并支持 Metro 大都会/支付宝乘车码，显著减少过闸掏手机扫码负担。",
+      "summary_en": "To reduce fare-gate friction for wheelchair users and senior foreign visitors who struggle with QR-code apps while maneuvering mobility aids, both Beijing and Shanghai metro networks support contactless Tap-to-Ride with international bank cards (Visa/Mastercard). Beijing also offers the rechargeable 'Beijing Pass' transit card at airports, while Shanghai stations all support POS card payments and Alipay/WeChat transit QR codes.",
+      "applicability": {
+        "who": "在北京、上海乘坐地铁的外籍轮椅使用者、银发长者及海外短途旅客",
+        "when": "全年常规地铁运营时段（具体外卡组织支持范围以两市最新通告为准）",
+        "conditions": [
+          "拍卡过闸须使用具备非接触式感应（EMV Contactless）功能的有效国际银行卡，进出站必须刷同一张实体卡或同一台绑定设备",
+          "使用加宽无障碍闸机时，先确认该宽闸机刷卡区贴有外卡拍卡标识"
+        ],
+        "limitations": [
+          "外卡拍卡按标准全价扣费，不自动触发中国本地老年卡或中国残联残疾证的免费优待",
+          "部分非一线城市地铁尚未全面上线国际信用卡直接拍卡，仍需准备支付宝/微信乘车码或现金/实体交通卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "轮椅或拄拐旅客进出北京、上海地铁无障碍宽闸机时，优先使用支持非接触感应的 Visa/Mastercard 实体卡（或将卡片装于挂绳卡套内）单手拍卡过闸，免去停稳轮椅解锁手机找乘车码的步骤。",
+        "在北京停留多日且需兼顾地铁、公交与部分公园支付者，可在首都/大兴机场“Beijing Service”柜台或自助机购买并充值“Beijing Pass”卡。",
+        "在上海各站如需购买单程票或求助，可直接前往人工客服中心使用外卡 POS 机或现金购票。",
+        "确保同卡进、同卡出（切勿进站刷实体卡、出站刷 Apple Pay 同卡号虚拟卡，以免触发单边扣费）。"
+      ],
+      "actionable_steps_en": [
+        "At wide accessible fare gates in Beijing and Shanghai, tap a contactless Visa or Mastercard (kept in a lanyard pouch for one-handed access) instead of stopping your wheelchair to unlock QR transit apps.",
+        "In Beijing, purchase and top up a rechargeable 'Beijing Pass' at the PEK/PKX airport 'Beijing Service' counters or kiosks for seamless metro, bus, and select park payments.",
+        "In Shanghai, every metro station offers POS card machines at service desks if you prefer purchasing single-journey tickets or need staff assistance.",
+        "Always tap the exact same physical card (or the exact same mobile-wallet token) at both entry and exit gates to avoid incomplete-trip penalties."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在进站时用手机绑定的外卡 NFC、出站时改刷实体塑料卡，系统会识别为两张不同卡片导致无法正常出闸。",
+        "部分机场线或磁浮线计费独立于常规地铁网络，拍卡前留意闸机上方屏幕提示。"
+      ],
+      "structured_facts": {
+        "beijing_contactless_foreign_cards": true,
+        "shanghai_contactless_foreign_cards": true,
+        "beijing_visitor_transit_card": "Beijing Pass",
+        "shanghai_all_stations_pos": true,
+        "shanghai_base_fare_cny": 3,
+        "wide_gate_contactless_coverage_100pct_verified": null
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/specials/beijinglifeonthesubway/noticeforpassengers/202206/t20220623_2749418.html",
+          "publisher": "北京市人民政府官方英文网（english.beijing.gov.cn）",
+          "tier": "S1",
+          "excerpt": "官方指南介绍北京地铁数字乘车码、外籍旅客交通卡与乘车须知。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-Transportation/20231214/c727f5e15eff4b8c9340651dd95f3f7c.html",
+          "publisher": "上海市人民政府官方英文网（english.shanghai.gov.cn）",
+          "tier": "S1",
+          "excerpt": "说明上海地铁起步票价 3 元、全站配备外卡 POS 机及国际银行卡拍卡过闸与大都会/支付宝支付方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "wide_gate_contactless_coverage_100pct_verified"
+      ]
+    }
+  ]
+}

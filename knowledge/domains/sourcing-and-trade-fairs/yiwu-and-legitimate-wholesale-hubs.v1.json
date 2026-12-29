@@ -1,0 +1,939 @@
+{
+  "version": 1,
+  "domain": "sourcing_and_trade_fairs",
+  "pack_id": "kb26-yiwu-and-legitimate-wholesale-hubs",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "sourcing.yiwu.international-trade-city-districts-1-to-5",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "yiwu_market_districts_and_hours",
+      "cities": [
+        "yiwu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "义乌国际商贸城1–5区与2025年新开业全球数贸中心（第六代市场）官方分区品类与营业时间",
+      "title_en": "Yiwu International Trade City Districts 1–5 & Global Digital Trade Center (Opened Oct 2025): Categories & Hours",
+      "summary_zh": "由上市国企浙江中国小商品城集团运营的义乌国际商贸城分为1至5区，并已于2025年10月14日在五区以东正式开业第六代标志项目“义乌全球数贸中心”（聚焦时尚珠宝、创意潮玩、智能装备、数字视听等新赛道及自主品牌/IP产品）。常规实体市场全年除农历春节统一休市约两周外，国庆、五一等其余法定假日均正常营业；一般开门时间为08:30，1–4区与全球数贸中心约17:30闭市（部分入口16:30后只出不进），5区约17:00闭市；官方线上平台 Chinagoods（chinagoods.com）全年24小时开放看样对接。",
+      "summary_en": "Operated by listed SOE Zhejiang China Commodities City Group, Yiwu International Trade City spans Districts 1–5 plus the newly opened sixth-generation Yiwu Global Digital Trade Center (opened October 14, 2025 east of District 5, focusing on fashion jewelry, designer toys, smart hardware/drones/robotics, and original-brand/IP lines). Physical markets operate year-round—closing only for ~2 weeks during Lunar New Year while staying open on other public holidays—generally from 08:30 to 17:30 (District 5 closes ~17:00). The official Chinagoods platform (chinagoods.com) mirrors verified stalls 24/7.",
+      "applicability": {
+        "who": "赴义乌开展小商品、家居百货、五金、文体、玩具、饰品及智能消费品B2B批发或OEM采购的境内外买家",
+        "when": "全年常规工作日及非春节节假日（避开腊月廿六至正月十一前后的春节统一休市窗口）",
+        "conditions": [
+          "各区体量庞大（数万个常设商位），出发前应先在官方平台 chinagoods.com 锁定目标区、楼层与商位号",
+          "仅进行合规原厂/白牌/自有品牌采购，严禁采购未经授权的仿牌侵权商品"
+        ],
+        "limitations": [
+          "五一、国庆等节假日期间市场虽正常开放，但部分个体商铺可能轮值或略早打烊；春节前后具体休市与开市日期每年由小商品城集团单独公告"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按官方大区精准规划路线：一区（玩具、仿真花、饰品、工艺品/圣诞用品）、二区（箱包伞具、五金工具/锁具/厨卫、小家电与电子仪表）、三区（文具办公、眼镜、体育户外、化妆品与服装辅料）、四区（袜类、日用百货、鞋帽手套、内衣围巾皮带）、五区（全球进口商品馆、家纺床品、窗帘酒店用品、汽车用品与网商服务）；采购智能装备、原创潮玩与时尚自主品牌延伸至五区以东的“全球数贸中心”。",
+        "每日黄金逛场时段控制在 09:30–16:30（08:30开门后部分摊主09:00左右陆续就位，16:30后部分通道开始只出不进）。",
+        "闭市后或抵义乌前使用官方平台 www.chinagoods.com 检索对应实体商位编号、在线比样并核对认证商户主体。"
+      ],
+      "actionable_steps_en": [
+        "Map sourcing days strictly by district: District 1 (toys, artificial flowers, jewelry, crafts/seasonal decor), District 2 (bags, umbrellas, hardware/tools, small appliances, electronics), District 3 (stationery, eyewear, sports/outdoors, cosmetics, garment trims), District 4 (socks, daily essentials, footwear, hats, belts/scarves), District 5 (imported goods, bedding, curtains/hotel supplies, auto accessories), plus the Global Digital Trade Center east of District 5 (smart gear, designer toys, branded/IP goods).",
+        "Schedule active stall meetings between 09:30 and 16:30 (doors open 08:30, stalls are fully staffed by ~09:00–09:30, and some gates switch to exit-only after 16:30).",
+        "Use the official www.chinagoods.com portal before and after floor hours to bookmark exact booth numbers and verify merchant credentials."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在农历春节休市窗口（通常腊月廿六左右至正月初十/十二）飞赴义乌，绝大多数实体档口与合作工厂均停工放假。",
+        "义乌国际商贸城五个主区加全球数贸中心单边步行跨度极大，一天切忌试图跑完超过1–2个大区。"
+      ],
+      "structured_facts": {
+        "operator": "Zhejiang China Commodities City Group Co., Ltd. (浙江中国小商品城集团)",
+        "official_platform_url": "https://www.chinagoods.com/",
+        "districts_1_to_5_summary": {
+          "district_1": "Toys, artificial flowers, jewelry/hair accessories, festive & home crafts",
+          "district_2": "Bags/luggage, umbrellas, hardware/tools/locks, small appliances, electronics",
+          "district_3": "Stationery/office, eyewear, sports/outdoors, cosmetics, garment accessories",
+          "district_4": "Socks, daily necessities, footwear, hats/gloves, lingerie, belts/scarves",
+          "district_5": "Imported goods, bedding, curtains/textiles, hotel supplies, auto accessories"
+        },
+        "global_digital_trade_center_opened_date": "2025-10-14",
+        "standard_hours": "08:30–17:30 (District 5 typically closes at 17:00)",
+        "annual_closure_window": "Spring Festival only (~2 weeks; exact lunar dates announced annually)",
+        "next_spring_festival_exact_reopen_date": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.chinagoods.com/markets/detail/1/01",
+          "publisher": "义乌小商品城官方平台 Chinagoods",
+          "tier": "S2",
+          "excerpt": "官方展示义乌国际商贸城各区楼层行业布局及实体商位信息。"
+        },
+        {
+          "url": "https://news.chinagoods.com/information/10/20210709094531",
+          "publisher": "Chinagoods 官方资讯",
+          "tier": "S2",
+          "excerpt": "官方发布义乌国际商贸城1–5区营业时间规范及线上线下协同采购指南。"
+        },
+        {
+          "url": "https://www.news.cn/fortune/20251014/dcc09298f936412a9526d19de28aed66/c.html",
+          "publisher": "新华网（官方通讯社）",
+          "tier": "S2",
+          "excerpt": "报道2025年10月14日义乌全球数贸中心（第六代市场）正式开业运营，涵盖时尚珠宝、创意潮玩、智能装备、数字视听等新赛道。"
+        },
+        {
+          "url": "https://cn.chinadaily.com.cn/a/202510/15/WS68ef4806a310c4deea5ec686.html",
+          "publisher": "中国日报网（官媒）",
+          "tier": "S2",
+          "excerpt": "报道义乌全球数贸中心于2025年10月正式投运及联动Chinagoods数字贸易服务生态。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "next_spring_festival_exact_reopen_date"
+      ]
+    },
+    {
+      "id": "sourcing.yiwu.moq-stock-vs-custom-and-pricing-rules",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "yiwu_moq_and_wholesale_mechanics",
+      "cities": [
+        "yiwu"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "义乌国际商贸城档口运作逻辑：现货整箱MOQ vs 贴牌定制MOQ及含税/仓库交货报价常识（社区经验）",
+      "title_en": "Yiwu Stall Mechanics: Ready-Stock Carton MOQ vs. Custom OEM MOQ & Warehouse Pricing Norms (Community Experience)",
+      "summary_zh": "根据国际采购商及义乌本地采购实操经验（非官方强制规则），义乌国际商贸城的实体商位本质上是“常设展厅与接单窗口”而非零售店——多数档口只陈列样品，大货存放在义乌周边仓库或省内外合作工厂。常规现货起订量（MOQ）通常按“1至数个标准外箱（Carton）”起批，且支持同款混色；若涉及定制Logo、彩盒包装或改色（OEM），MOQ会显著抬升至数百至数千件并需额外排产周期。档口首轮口头报价通常为不含增值税发票、义乌本地仓库交货（EXW Yiwu）的人民币出厂/批发价。",
+      "summary_en": "Per overseas buyer and sourcing-practitioner experience (non-official market practice), booths inside Yiwu International Trade City act as permanent sample showrooms rather than retail stores—bulk inventory sits in off-site Yiwu warehouses or regional factories. Ready-stock MOQs typically start at 1–5 master cartons (often allowing mixed colors), whereas custom logo printing, private-label packaging, or color changes raise MOQs sharply and add lead time. Initial stall quotes are normally RMB ex-warehouse (EXW Yiwu) excluding VAT invoices and export freight.",
+      "applicability": {
+        "who": "计划在义乌市场进行多SKU拼箱现货批发或自有品牌小批量定制的境外B2B买家",
+        "when": "现场向义乌国际商贸城档口询价与核算到岸成本阶段",
+        "conditions": [
+          "本条目反映义乌市场通行商业习惯（S3），具体单品起订量、是否可零售拿样及价格条件完全由买卖双方协商并在书面采购单确认"
+        ],
+        "limitations": [
+          "部分高货值机械、灯具或定制工艺品起订量按金额或集装箱比例核算，不能一律套用“1箱起批”假设",
+          "若需开具13%增值税专用发票走一般贸易（0110）出口退税，须在询价第一时间明确说明，不可在付完定金后再要求无偿补票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向档口询价时一次性问清五项关键参数：单价（是否含内盒/外箱包装）、起订量（每箱装数 PCS/CTN 及最低箱数）、单箱毛重与外箱尺寸（用于核算海运CBM体积）、交货期（现货当天/3天送仓还是排产15–30天），以及是否支持开具增值税专票或仅走1039市场采购无票模式。",
+        "明确告知货品最终销往国家/地区（如欧盟CE/RoHS、美国CPSIA/FCC等安全标准），在确认样品前先核实该现货款式是否已有对应检测报告，避免买回低价内销款在目的港被扣关。",
+        "拿样时记明样板费是否可在后续大货下单时抵扣，并将摊位编号、单箱装数与选定款式编号拍照留存，防止送仓时错发混款。"
+      ],
+      "actionable_steps_en": [
+        "Collect five baseline figures at every booth: unit price (and exact packaging included), MOQ (pieces per carton and minimum cartons), carton weight & dimensions (for CBM freight calculation), lead time (ready stock vs. made-to-order), and whether price includes VAT fapiao or assumes 1039 tax-exempt market procurement.",
+        "State your destination market upfront (e.g., EU CE/RoHS, US CPSIA/FCC) so you do not purchase domestic-spec stock that fails destination safety compliance.",
+        "Confirm in writing whether sample charges can be credited toward bulk orders and photograph the booth number, SKU code, and agreed master-carton spec."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿将档口报出的“义乌本地仓库不含税裸价”直接当成“FOB宁波装船价”对比其他供应商，须叠加义乌至宁波/上海内陆拖车、拼箱报关、外贸代理及商检费用后再比价。",
+        "多数B2B档口不接待单件个人旅游零售砍价，若需买单个样品评估，应礼貌说明是“B2B拿样（Sample for order evaluation）”并按合理样板价付款。"
+      ],
+      "structured_facts": {
+        "typical_ready_stock_moq_unit": "1–5 master cartons (varies widely by SKU)",
+        "typical_initial_quote_basis": "RMB EXW Yiwu warehouse, excluding VAT invoice & export logistics",
+        "exact_standard_moq_by_category": null,
+        "is_official_policy": false
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/FulfillmentByAmazon/comments/1qxwcj6/sourcing_in_china_honest_advice_and_local/",
+          "publisher": "Reddit r/FulfillmentByAmazon（社区采购实战经验）",
+          "tier": "S3",
+          "excerpt": "一线卖家分享义乌等批发市场多SKU现货拼箱与定制OEM起订量差异及核算隐性出口成本的实务经验。"
+        },
+        {
+          "url": "https://www.reddit.com/r/dropship/comments/1mulcw2/heres_how_i_verify_if_a_supplier_from_china_is/",
+          "publisher": "Reddit r/dropship（社区采购实战经验）",
+          "tier": "S3",
+          "excerpt": "讨论义乌市场档口与1688/工厂主体核验及区分中间商与源头货源的实操方法。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "exact_standard_moq_by_category"
+      ]
+    },
+    {
+      "id": "sourcing.yiwu.market-procurement-trade-1039-policy",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "market_procurement_1039_policy",
+      "cities": [
+        "yiwu",
+        "guangzhou",
+        "dongguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "市场采购贸易方式（海关监管代码1039）官方政策：单票15万美元限额、免征不退与合规收结汇",
+      "title_en": "China Market Procurement Trade Mode (Customs Code 1039): USD 150k Cap, VAT Exemption & Compliant FX Settlement",
+      "summary_zh": "市场采购贸易方式（海关监管代码“1039”）是由商务部、海关总署、国家税务总局等部门联合推出的合规小商品出口制度：符合条件的经营者在国家认定的市场集聚区（如义乌国际商贸城及全国多个试点市场）内采购商品，单票报关单货值在15万美元（含）以下并在采购地报关出口，依法适用增值税“免征不退”（无进项增值税发票也可合规免税出口）、大类简化归类申报，并支持经备案主体通过正规银行开展合规跨境收结汇。",
+      "summary_en": "Jointly established by MOFCOM, China Customs, and the State Taxation Administration, Market Procurement Trade (Customs Supervision Code 1039) enables compliant export of multi-SKU small commodities sourced in nationally designated market clusters (such as Yiwu and approved hubs nationwide). Single declarations up to USD 150,000 qualify for simplified tariff classification, VAT 'exemption without refund' (allowing compliant export even when small stall vendors cannot issue VAT Special Invoices), and regulated bank FX settlement for registered participants.",
+      "applicability": {
+        "who": "在义乌等国家认定市场采购贸易试点集聚区开展多品种、小批量、多批次合规拼箱出口的境外采购商及境内备案经营者",
+        "when": "全年现行有效（须同步遵守2025年10月1日施行的国家税务总局公告2025年第17号关于代理出口穿透报送实际委托出口方信息的最新税管要求）",
+        "conditions": [
+          "货物必须在国家认定的市场采购贸易集聚区（如义乌）内采购、联网平台完成交易备案并在采购地办理出口报关",
+          "单票报关单商品总值不得超过15万美元（含），且不得属于国家禁止出口或适用出口关税/特定许可证管理的1039负面清单商品"
+        ],
+        "limitations": [
+          "1039模式实行“免征不退”，因此不享受一般贸易出口退税；高货值、单品类且工厂可开具13%增值税专票的大宗订单走一般贸易（0110）退税往往更具税负优势",
+          "严禁将非市场集聚区大货违规伪报为1039或借1039名义隐瞒真实货主进行“买单出口”"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向义乌合规外贸代理确认本批多SKU小商品是否符合1039市场采购负面清单排除条件（非禁限品、非需特殊出口许可证或高出口关税品），并将单票报关货值控制在15万美元以内。",
+        "确保供货商户、市场采购贸易经营者及出口代理均在当地市场采购贸易联网信息平台完成实名备案，所有拼箱货物清单与交易数据经联网系统规范录入。",
+        "将外币或跨境人民币货款汇入经银行及外管合规备案的1039贸易结算对公账户，保留与报关单一致的合同、装箱单与汇款凭证，彻底杜绝通过非持牌非法资金通道或非同名个人私户付款。"
+      ],
+      "actionable_steps_en": [
+        "Verify with a licensed Yiwu export agent that all SKUs in your consolidated shipment are eligible for 1039 (not on the prohibited/licensed negative list) and keep each customs declaration at or below USD 150,000.",
+        "Ensure all stall suppliers, registered market traders, and export agents are formally registered in the official Market Procurement digital platform with transparent transaction records (aligned with STA 2025 No. 17 look-through compliance).",
+        "Wire USD or cross-border RMB payments exclusively to the registered corporate 1039 bank settlement account matching the export documentation—never to personal bank accounts or informal money changers."
+      ],
+      "pitfalls_or_warnings": [
+        "自2025年10月1日国家税务总局公告2025年第17号施行后，包括市场采购贸易在内的代理出口均须如实报送实际委托出口方基础信息与出口金额，切勿轻信“无须真实主体、随便套壳买单出货”的违规中介。",
+        "1039简化申报并不免除知识产权海关保护查验与目的国安全合规认证，侵权商品或违规危险品仍会被海关依法扣留处罚。"
+      ],
+      "structured_facts": {
+        "customs_supervision_code": "1039",
+        "max_value_per_declaration_usd": 150000,
+        "vat_treatment": "Exempt from VAT without input VAT refund (免征不退, STA Announcement 2015 No. 89)",
+        "simplified_classification_rule": "Top 5 items by value declared individually; remaining items may be grouped by HS chapter",
+        "requires_designated_market_cluster": true,
+        "current_year_negative_list_full_hs_codes": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5197815/content.html",
+          "publisher": "国家税务总局法规库（国家税务总局公告2015年第89号）",
+          "tier": "S1",
+          "excerpt": "发布《市场采购贸易方式出口货物免税管理办法（试行）》，明确市场经营户自营或委托以市场采购贸易方式出口的货物免征增值税、不办理出口退税。"
+        },
+        {
+          "url": "https://dgboc.dg.gov.cn/gddgtrade/content?fNodeId=81&fInfoId=1830",
+          "publisher": "东莞市商务局官网（市场采购贸易政策专栏）",
+          "tier": "S1",
+          "excerpt": "系统解读1039市场采购贸易单票15万美元限额、免征不退、简化归类通关与阳光收结汇制度要求。"
+        },
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/zjfg/2025-07/14/content_5709a343ddd6459aa6f75785f2127b6b.shtml",
+          "publisher": "国家税务总局广东省税务局（转引国家税务总局公告2025年第17号）",
+          "tier": "S1",
+          "excerpt": "明确自2025年10月1日起以市场采购贸易等代理方式出口的企业预缴企业所得税时须同步报送实际委托出口方基础信息及出口金额。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current_year_negative_list_full_hs_codes"
+      ]
+    },
+    {
+      "id": "sourcing.yiwu.foreign-trade-agents-and-consolidation-logistics",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "yiwu_agents_and_sea_rail_logistics",
+      "cities": [
+        "yiwu",
+        "ningbo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "义乌合规外贸代理资质核验与“宁波舟山港海铁联运（第六港区）+义新欧中欧班列”出海双通道",
+      "title_en": "Vetting Legitimate Yiwu Export Agents & Dual Export Corridors: Ningbo-Zhoushan Sea-Rail & Yixinou Rail Express",
+      "summary_zh": "境外买家在义乌多档口拼单采购通常依赖合规外贸代理公司完成收货集拼、质检、报关（1039或0110）与订舱。依托国家发改委与交通运输部重点推进的物流枢纽体系，不临海的义乌已构建东西双向出海通道：向东经义乌（苏溪）国际枢纽港与宁波舟山港深度联动，通过海铁联运发挥“第六港区”功能，实现义乌内陆“一次申报、一次查验、一次放行”无缝对接远洋海运；向西依托“义新欧”中欧班列从义乌铁路口岸直通中亚及欧洲多国枢纽。",
+      "summary_en": "Overseas buyers consolidating orders across multiple Yiwu stalls commonly engage licensed foreign trade agencies for warehousing, QC, export declaration (1039 or 0110), and freight booking. Despite being inland, Yiwu operates two major state-backed export arteries: eastward sea-rail intermodal linkage with Ningbo-Zhoushan Port (Yiwu's 'Sixth Port Area' enabling single inland customs declaration, inspection, and release before ocean loading), and westward China–Europe Railway Express ('Yixinou') trains running from Yiwu Railway Port across Central Asia and Europe.",
+      "applicability": {
+        "who": "在义乌整合多家中小供应商拼柜（LCL/FCL）出口至全球海运港口或欧亚铁路枢纽的境外采购商",
+        "when": "选定义乌外贸代理与制定出口物流路径阶段",
+        "conditions": [
+          "委托外贸代理前必须核验其真实营业执照、统一社会信用代码、海关报关单位备案信息及对公银行收款账户",
+          "海铁联运与中欧班列均须如实申报品名、HS编码与危险品属性（锂电池、液体等受铁路/海运严格管控）"
+        ],
+        "limitations": [
+          "中欧班列（义新欧）运价与班期受地缘线路及口岸拥堵影响动态波动，单次订舱须向正规货代索取实时报价与时效承诺",
+          "外贸代理佣金费率属市场化议价（行业无统一定价），本条目不预设具体百分比"
+        ]
+      },
+      "actionable_steps_zh": [
+        "筛选义乌外贸代理时，务必在国家企业信用信息公示系统（gsxt.gov.cn）与海关企业进出口信用信息公示平台（credit.customs.gov.cn）核实其存续状态、海关备案与无失信记录，拒绝无主体资质的“个人黑中介”。",
+        "签署书面中英文《外贸代理/集拼服务协议》，写明佣金计算基数、仓储免费期、入仓点货验货责任、报关监管方式（1039或0110）以及对公账户收付款明细。",
+        "根据目的国与交期对比出口干线：欧美澳非海运大货优先评估义乌–宁波舟山港海铁联运或集装箱卡车直送宁波/上海港；中亚及欧洲内陆高周转高货值货物可评估义乌“义新欧”中欧班列。"
+      ],
+      "actionable_steps_en": [
+        "Verify any Yiwu export agent via gsxt.gov.cn (business registration) and credit.customs.gov.cn (customs registration & clean credit status) before wiring funds or delivering cargo to their warehouse.",
+        "Execute a written bilingual agency agreement specifying transparent service fees, free warehouse storage days, incoming cargo count/QC scope, export declaration code (1039 vs. 0110), and verified corporate bank details.",
+        "Compare Yiwu–Ningbo-Zhoushan sea-rail intermodal or truck-to-Ningbo/Shanghai ocean shipping for global maritime lanes against Yixinou China–Europe Railway Express for Central Asian and European inland destinations."
+      ],
+      "pitfalls_or_warnings": [
+        "警惕报价“0%代理费”的非法中介，其往往通过虚增汇率点差、私下吃档口回扣或使用违规“买单报关”获利，最终导致货权受损或账户涉案冻结。",
+        "切勿在未核实代理仓库实址与入仓单据的情况下，将货款直接全额转给未经核验的私人微信账户。"
+      ],
+      "structured_facts": {
+        "eastward_port_linkage": "Yiwu–Ningbo-Zhoushan Port Sea-Rail Intermodal ('Sixth Port Area' one-stop customs release)",
+        "westward_rail_corridor": "Yixinou (Yiwu–Xinjiang–Europe) China–Europe Railway Express",
+        "mandatory_agent_verification_portals": [
+          "https://www.gsxt.gov.cn/",
+          "https://credit.customs.gov.cn/"
+        ],
+        "standard_agency_commission_rate_pct": null,
+        "current_yixinou_transit_days_to_europe": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ndrc.gov.cn/wsdwhfz/202607/t20260727_1406703.html",
+          "publisher": "中华人民共和国国家发展和改革委员会官网（ndrc.gov.cn）",
+          "tier": "S1",
+          "excerpt": "官方报道义乌依托“义新欧”中欧班列与宁波舟山港海铁联运，构建内陆开放双通道格局。"
+        },
+        {
+          "url": "https://www.mot.gov.cn/xinwen/jiaotongyaowen/202604/t20260430_4204597.html",
+          "publisher": "中华人民共和国交通运输部官网（mot.gov.cn）",
+          "tier": "S1",
+          "excerpt": "官方发布义乌集拼仓与海铁联运衔接宁波舟山港的多式联运提质增效实践。"
+        },
+        {
+          "url": "https://credit.customs.gov.cn/",
+          "publisher": "中国海关企业进出口信用信息公示平台",
+          "tier": "S1",
+          "excerpt": "海关总署官方平台供全球客商实时核验中国外贸代理与报关单位的备案资质与信用等级。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "standard_agency_commission_rate_pct",
+        "current_yixinou_transit_days_to_europe"
+      ]
+    },
+    {
+      "id": "sourcing.guangzhou.zhongda-textile-and-accessories-hub",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "guangzhou_zhongda_textile_hub",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "广州中大纺织商圈（广州国际轻纺城等）正规面料辅料源头采购与剪版色卡流程",
+      "title_en": "Guangzhou Zhongda Textile Commercial Circle: Legitimate Fabric & Trim Sourcing and Swatch Workflow",
+      "summary_zh": "位于广州市海珠区的中大纺织商圈（以广州国际轻纺城、珠江国际纺织城、长江中国纺织城等为核心）是全球规模最大的纺织面料与服装辅料源头集散地之一，距离广交会琶洲展馆仅数站地铁之遥（广州地铁8号线“中大站”直达）。商圈覆盖棉麻丝毛针织梭织面料、蕾丝花边、拉链纽扣、织带及印染打样配套，高度适配服装设计师与品牌买手通过“拿色卡（Color Card）-> 剪样布（1–5米剪版）-> 核实克重门幅与色牢度 -> 订卷/大货排染”的标准B2B流程合规采买。",
+      "summary_en": "Located in Guangzhou's Haizhu District just a few stops from the Canton Fair on Metro Line 8 (Zhongda Station), the Zhongda Textile Commercial Circle—anchored by Guangzhou International Textile City, Pearl River International Textile City, and Changjiang China Textile City—is one of the world's largest legitimate fabric and garment-accessory hubs. Apparel brands and designers source woven/knit fabrics, lace, zippers, buttons, and trims via a standard B2B workflow: collecting swatch color cards, cutting 1–5m sample yardage, verifying GSM/width/colorfastness, and placing roll or dye-lot bulk orders.",
+      "applicability": {
+        "who": "采购服装面料、辅料、拉链纽扣及打样色卡的服装品牌、设计师与OEM服装厂买手",
+        "when": "全年常规营业（避开春节假期；与广交会三期服装纺织展高度互补，可乘地铁8号线直通联动）",
+        "conditions": [
+          "采购面料大货时必须书面确认成分比例、克重（GSM）、有效门幅、缩水率、缸差控制及环保检测要求（如OEKO-TEX或REACH）",
+          "仅采购无版权争议的通用面料、原创花型或已获合法授权的印花图案"
+        ],
+        "limitations": [
+          "商圈内不同市场楼栋分工精细且营业闭市时间存在差异（通常上午09:30后陆续开齐、傍晚18:00左右收市，具体以各商城当日公告为准）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "乘广州地铁8号线至“中大站”（B口或C口出）直达商圈核心，优先从环境规范、导视清晰的“广州国际轻纺城”入手，低楼层常设辅料/拉链/纽扣/蕾丝区，中高层汇聚各品类面料展厅（亦可通过官方平台 wap.gzitn.com 预查）。",
+        "携带目标服装样衣或实物小样布块赴市场比对，先向档口索取带完整成分、克重、门幅及货号的纸质色卡并现场备注档口位置；选定后付费剪取1–5米“剪版布”供成衣打样。",
+        "大货下单前务必确认该款是常备现货卷布还是需工厂现织现染（核对起染量与大货交期），并在采购单写明允许色差等级、缩水率上限及开票/出口单证要求。"
+      ],
+      "actionable_steps_en": [
+        "Ride Guangzhou Metro Line 8 to Zhongda Station (Exit B or C) and start at Guangzhou International Textile City (with online directory support at wap.gzitn.com) for structured zoning of trims/accessories on lower levels and fabrics on upper floors.",
+        "Bring physical garment swatches to match hand-feel and weave; collect labeled color cards noting composition, GSM, usable width, and item code, then purchase 1–5m cut yardage for prototype sewing.",
+        "Before paying for bulk rolls, confirm whether fabric is ready stock or made-to-dye (verifying dye-lot MOQ and lead time) and lock shrinkage, colorfastness, and lab-test requirements into your written purchase order."
+      ],
+      "pitfalls_or_warnings": [
+        "中大商圈人流与货运小推车极度密集，走访时注意避让通道布匹拖车，并随身看管好样品包与手机。",
+        "切勿在未做水洗缩水与色牢度测试的情况下，仅凭手感直接将大货面料发往成衣厂裁剪；剪版阶段剪留一份签字封样留底以防大货“货不对板”。"
+      ],
+      "structured_facts": {
+        "district_zh": "广州市海珠区",
+        "anchor_markets": [
+          "广州国际轻纺城 (Guangzhou International Textile City)",
+          "珠江国际纺织城 (Pearl River International Textile City)",
+          "长江中国纺织城 (Changjiang China Textile City)"
+        ],
+        "nearest_metro": "Guangzhou Metro Line 8 — Zhongda Station (Exits B/C)",
+        "official_market_online_portal": "https://wap.gzitn.com/",
+        "canton_fair_metro_synergy": "Direct on Metro Line 8 to Pazhou / Xingangdong",
+        "exact_stall_hours_all_buildings": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.haizhu.gov.cn/hzdt/ztlm/tzhz/yshj/yshl/content/post_10057289.html",
+          "publisher": "广州市海珠区人民政府官网（haizhu.gov.cn）",
+          "tier": "S1",
+          "excerpt": "官方介绍海珠区中大纺织商圈产业集群规模、国际化营商配套及全球面料辅料枢纽地位。"
+        },
+        {
+          "url": "https://wap.gzitn.com/",
+          "publisher": "广州国际轻纺城官方线上平台（广州国际轻纺网）",
+          "tier": "S2",
+          "excerpt": "广州国际轻纺城官方数字化商贸门户，提供场内面料辅料品牌展厅与分类检索。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "exact_stall_hours_all_buildings"
+      ]
+    },
+    {
+      "id": "sourcing.guangzhou.baima-shisanhang-original-apparel-hubs",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "guangzhou_legitimate_apparel_wholesale",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "广州正规原创服装批发枢纽：流花白马服装市场（中高端品牌/ODM）与十三行新中国大厦（早市快反）",
+      "title_en": "Guangzhou Legitimate Apparel Hubs: Baima Costume Market (Mid-High Brand/ODM) & Shisanhang New China Building (Early Morning Fast-Fashion)",
+      "summary_zh": "广州拥有高度分层的正规原创与自主品牌服装批发体系：位于越秀区流花商圈的“广州白马服装市场”（地铁2/5号线广州火车站）主打中高端成熟原创女装/男装自主品牌批发、加盟及ODM定制；位于荔湾区的“十三行服装商圈”（以十三行路1号新中国大厦为核心，地铁6/8号线文化公园站）主打“短平快”潮流女装批发，属于典型的超早市（约清晨05:00–06:00开门、中午12:00–13:00收市）。严正合规边界：两地采购须严格限定于无侵权原创设计、中国自主品牌授权或白牌换标（Private Label / ODM），严禁涉及任何假冒国际品牌或仿牌商品。",
+      "summary_en": "Guangzhou's legitimate apparel wholesale ecosystem is sharply segmented by tier and hours. Baima Costume Market in Yuexiu's Liuhua area (Metro Lines 2/5, Guangzhou Railway Station) focuses on mid-to-high-end original Chinese brands, boutique wholesale, and ODM/private-label orders. Shisanhang in Liwan—anchored by New China Building at 1 Shisanhang Rd (Metro Lines 6/8, Cultural Park Station)—specializes in rapid-turnaround trend womenswear and operates strictly as an early-morning market (~05:00–06:00 open, closing ~12:00–13:00). Strict compliance rule: source only original designs, authorized domestic brands, or legal private-label/ODM runs—never counterfeit or unauthorized branded goods.",
+      "applicability": {
+        "who": "采购原创设计服装、中国自主时尚品牌授权现货或寻找服装ODM/贴牌代工厂的境外服装买手与精品店采购商",
+        "when": "白马服装市场按日间常规商贸时段营业；十三行新中国大厦务必安排在上午时段（避开午后收市）",
+        "conditions": [
+          "服装出口贴牌须确认洗水标/成分标/尺码表符合目的国法规（如欧美尺码放码与纤维成分真实标注），并确保设计图样与商标无知识产权侵权"
+        ],
+        "limitations": [
+          "十三行低楼层档口以快速现货打包为主，通常不接受单件试穿零售；定制改款或大货贴牌通常需对接新中国大厦高层写字楼展厅或白马品牌展厅",
+          "各市场具体淡旺季开闭市时间以商场管理方实时通知为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按定位精准选场：寻找做工更精致、支持小批量自有品牌贴牌（ODM/Private Label）或中高端自主女装/男装，乘地铁2/5号线至“广州火车站”（G/D口）直奔广州白马服装市场（官网 www.baima-gz.com）；寻找高频更新潮流女装现货，乘地铁6/8号线至“文化公园站”（D口）上午尽早走访十三行新中国大厦。",
+        "走访十三行务必在早上07:00–11:00完成核心选款，因多数低层档口中午12:00–13:00起陆续打包关门；新中国大厦高层写字楼展厅则通常持续至下午。",
+        "洽谈合规ODM订单时，要求工厂出示清晰尺码表、面料成分单、洗水标定制起订量及原创版权声明，避免直接采购带有他人注册商标或不明外文Logo的现货成衣出口。"
+      ],
+      "actionable_steps_en": [
+        "Match market to tier: visit Baima Costume Market (Metro Lines 2/5, Guangzhou Railway Station; www.baima-gz.com) for higher-grade original brands and private-label/ODM runs; visit Shisanhang New China Building (Metro Lines 6/8, Cultural Park Station, Exit D) for rapid-turnaround trend womenswear.",
+        "Arrive at Shisanhang between 07:00 and 11:00—ground/lower wholesale stalls typically close between 12:00 and 13:00, while upper-floor showrooms stay open into the afternoon.",
+        "For compliant export ODM orders, confirm graded international sizing charts, verified fiber composition care labels, private-label MOQs, and clean IP ownership—never buy ready stock bearing third-party registered trademarks."
+      ],
+      "pitfalls_or_warnings": [
+        "绝对红线：任何印有未经授权国际奢侈品或知名运动品牌Logo的服装均属违法侵权商品，不仅在出口海关面临没收与处罚，在目的国海关亦会触发销毁及法律追责，坚决拒绝。",
+        "切勿下午2点后才前往十三行低层档口“看货”，届时整街档口已基本闭市仅剩物流打包作业。"
+      ],
+      "structured_facts": {
+        "baima_location_and_metro": "Yuexiu District, Metro Lines 2 & 5 Guangzhou Railway Station (Exits G/D)",
+        "baima_official_website": "https://www.baima-gz.com/company/6",
+        "shisanhang_anchor_and_metro": "New China Building (No. 1 Shisanhang Rd, Liwan), Metro Lines 6 & 8 Cultural Park Station (Exit D)",
+        "shisanhang_typical_wholesale_hours": "approx. 05:00/06:00–12:00/13:00 (early morning market)",
+        "baima_verified_daily_hours": null,
+        "ip_compliance_mandate": "Original design, authorized domestic brands, or private-label ODM only — zero counterfeits",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.baima-gz.com/company/6",
+          "publisher": "广州白马服装市场官方网站（baima-gz.com）",
+          "tier": "S2",
+          "excerpt": "官方介绍广州白马服装市场在流花商圈的品牌服装批发、原创设计展贸与运营管理定位。"
+        },
+        {
+          "url": "https://www.gz.gov.cn/xw/jrgz/content/post_7788106.html",
+          "publisher": "广州市人民政府门户网站（gz.gov.cn）",
+          "tier": "S1",
+          "excerpt": "官方介绍荔湾区十三行服装批发商圈的历史沿革、现代潮流女装集散转型与规范化治理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "baima_verified_daily_hours"
+      ]
+    },
+    {
+      "id": "sourcing.guangzhou.shiling-huadu-leather-and-luggage-hub",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "guangzhou_shiling_leather_hub",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "广州花都狮岭“中国皮具之都”箱包原辅料与合规OEM/ODM制造产业带实操",
+      "title_en": "Guangzhou Huadu Shiling ('Leather Capital of China'): Raw Materials & Compliant OEM/ODM Bag Manufacturing Hub",
+      "summary_zh": "位于广州市花都区西北部的狮岭镇拥有40余年箱包产业发展史，被正式誉为“中国皮具之都”，集聚数千家箱包皮具生产企业与上万家皮革、PU、五金配件、拉链、织带原辅料商户（含狮岭国际皮革皮具城及中国皮具箱包博物馆）。当地政府已设立“广州市皮革皮具质量基础设施集成服务站（花都狮岭）”及知识产权保护工作站，强力推动自主品牌建设与合法OEM/ODM出海；境外买家到访应严格聚焦原创包袋设计、自有品牌代工与原辅料采购，坚决远离任何仿牌箱包渠道。",
+      "summary_en": "Located in northwest Huadu District, Guangzhou, Shiling Town—officially recognized as the 'Leather Capital of China'—houses thousands of luggage/handbag manufacturers and over ten thousand leather, PU, hardware, zipper, and webbing suppliers (anchored by Shiling International Leather & Leather Goods Market and the China Leather Goods Museum). Local authorities operate dedicated Quality Infrastructure Integrated Service Stations and IP Protection Workstations to support original brands and compliant OEM/ODM exports. Overseas buyers should source strictly original designs, private-label OEM/ODM production, and raw materials, completely avoiding counterfeit bags.",
+      "applicability": {
+        "who": "寻找箱包、背包、拉杆箱、钱包、皮带及皮革五金辅料合规OEM/ODM源头工厂的境外箱包品牌与采购商",
+        "when": "全年常规工作日（毗邻广州白云国际机场，非常适合飞抵或离开白云机场前顺路安排1天实地看厂与挑料）",
+        "conditions": [
+          "所有包袋OEM/ODM打样须使用客户自有注册商标、原创版型或无版权纠纷公模，严禁复刻国际奢侈品经典包型、老花纹样或受保护五金标识",
+          "出口欧美等市场须提前确认皮革/PU环保标准（如REACH重金属/偶氮/邻苯二甲酸酯检测）及野生动物皮料合规证明"
+        ],
+        "limitations": [
+          "狮岭镇距广州市区中心（海珠/越秀）较远，暂无直达镇中心的地铁口，通常需自白云机场或花都区打车/包车或地铁转接驳前往，务必提前预约好目标工厂"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行程编排巧用地理优势：狮岭镇位于花都区，距广州白云国际机场车程显著短于市区，可将“狮岭箱包原辅料市场挑料 + 预约2–3家正规OEM箱包工厂实地验厂”安排在抵穗首日或离穗前一日。",
+        "采购自有品牌箱包时，优先走访具备独立版房（打样室）、明确厂房营业执照及环保/质量检测配合能力的狮岭源头制造企业，并可借助当地官方质量基础设施服务站了解行业检测标准。",
+        "在打样与大货合同中明确写入：PU/真皮厚度与材质说明、五金电镀耐腐蚀测试标准、拉链品牌规格（如正规授权品牌或无标高品质拉链）及严格知识产权合规承诺。"
+      ],
+      "actionable_steps_en": [
+        "Leverage proximity to Guangzhou Baiyun International Airport: schedule Shiling material-market visits and 2–3 pre-booked OEM bag factory audits on your arrival or departure day to avoid cross-city traffic.",
+        "Prioritize legitimate Shiling manufacturers with in-house pattern/sample rooms, verifiable factory business licenses, and export chemical-testing capability (REACH/RoHS/Prop 65).",
+        "Specify leather/PU thickness, hardware plating salt-spray specs, authentic zipper specs, and strict original-IP / non-infringement covenants in your sample and bulk contracts."
+      ],
+      "pitfalls_or_warnings": [
+        "严正合规红线：绝对不要轻信街头拉客人员前往所谓“隐蔽写字楼/暗房”看未经品牌授权的侵权仿冒皮具（含所谓“原单/尾单”）——此类交易严重违法，海关查获将依法没收并追究法律责任，且毫无任何售后或合同法律保障。",
+        "市区三元里/桂花岗皮具商圈同样须坚持仅选原创自主品牌与正规档口，拒绝一切无授权仿牌商品。"
+      ],
+      "structured_facts": {
+        "official_industry_title_zh": "中国皮具之都（广州市花都区狮岭镇）",
+        "local_public_support_stations": [
+          "广州市皮革皮具质量基础设施集成服务站（花都狮岭）",
+          "花都狮岭知识产权保护工作站"
+        ],
+        "airport_proximity_note": "Located in Huadu District near Guangzhou Baiyun International Airport",
+        "shiling_market_exact_hours": null,
+        "ip_compliance_mandate": "Original/private-label OEM/ODM and raw materials only — zero counterfeit or replica bags",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.huadu.gov.cn/zjhd/hdgs/zjfm/content/post_10686330.html",
+          "publisher": "广州市花都区人民政府官网（huadu.gov.cn）",
+          "tier": "S1",
+          "excerpt": "官方介绍狮岭“中国皮具之都”40余年全产业链优势、数字化转型、知识产权保护工作站与自主区域品牌升级。"
+        },
+        {
+          "url": "https://www.huadu.gov.cn/zfxxgkml/gzshdqslzrmzf/content/post_10006556.html",
+          "publisher": "花都区狮岭镇人民政府信息公开（huadu.gov.cn）",
+          "tier": "S1",
+          "excerpt": "官方发布广州市皮革皮具质量基础设施集成服务站（花都狮岭）为企业提供标准、检测、认证与维权一站式服务。"
+        },
+        {
+          "url": "https://www.gz.gov.cn/qx/hdqrmzf/rdzt/yhyshjzcjczt/ysdt/zxdt/content/post_10680010.html",
+          "publisher": "广州市人民政府门户网站（花都区动态）",
+          "tier": "S1",
+          "excerpt": "报道中国皮具箱包博物馆在花都狮岭揭牌及“狮岭皮具”自主品牌建设成果。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "shiling_market_exact_hours"
+      ]
+    },
+    {
+      "id": "sourcing.shenzhen.huaqiangbei-electronics-components-hub",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "shenzhen_huaqiangbei_electronics",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "深圳华强北正规电子元器件与硬件研发打样商圈（赛格电子市场/华强电子世界）采购规范",
+      "title_en": "Shenzhen Huaqiangbei: Legitimate Electronic Components, Prototyping & Hardware Sourcing Guide (SEG & HQ-Mart)",
+      "summary_zh": "位于深圳市福田区的华强北被誉为“中国电子第一街”，核心商业区约1.45平方公里，集聚上万家商事主体及赛格电子市场（SEG）、华强电子世界等数十家专业市场，覆盖超百万种电子元器件（IC芯片、阻容感、传感器、连接器、LED、PCB打样模块及测试工具）与新兴“AI+硬件”创新孵化生态。华强北步行街已获评深圳市首批“国际化商业文旅特色示范街区”，配有多语种导视与AI翻译设备租赁等涉外服务；地铁2/8/7号线“华强北站”及1/6号线“科学馆站”直达，常规黄金商贸时段为10:00–18:30。",
+      "summary_en": "Known as 'China's No. 1 Electronics Street' in Shenzhen's Futian District, Huaqiangbei concentrates over 10,000 commercial entities and dozens of specialized halls—anchored by SEG Electronics Market and HQ-Mart—offering over one million electronic components (ICs, passives, sensors, connectors, LEDs, PCB/module prototyping) alongside an expanding 'AI + Hardware' innovation ecosystem. Designated one of Shenzhen's first Internationalized Commercial Pilot Streets with multilingual signage and translation support, it is directly served by Metro Lines 2/8/7 (Huaqiang North) and Lines 1/6 (Science Museum), with core B2B hours roughly 10:00–18:30.",
+      "applicability": {
+        "who": "采购正规电子元器件、硬件研发打样物料、工业连接器/传感器及合规白牌/自主品牌消费电子的工程师与B2B采购商",
+        "when": "全年常规营业（周日部分专营元器件小档口可能休息或提早打烊，企业级采购优先安排周一至周六10:30–17:30）",
+        "conditions": [
+          "采购芯片/元器件务必携带完整物料清单（BOM）、精确原厂型号（MPN）、封装规格、批次（Date Code）及RoHS环保要求",
+          "严格仅采购原厂授权分销件、合规国产替代件或无版权争议白牌/自主品牌硬件，严禁采购翻新打磨芯片或任何仿冒知名品牌的消费电子产品"
+        ],
+        "limitations": [
+          "华强北同时存在大型正规授权分销商、现货元器件柜台及散货/库存档口，切忌未经资质核验直接把未知柜台的散装IC导入量产BOM"
+        ]
+      },
+      "actionable_steps_zh": [
+        "乘深圳地铁2号线（8号线）或7号线至“华强北站”（D/E口直出华强北步行街），或乘1号线/6号线至“科学馆站”步行至赛格广场（SEG Electronics Market，低楼层集中元器件/IC/传感器/模块）及华强电子世界。",
+        "企业级正规采购优先选择具备独立公司执照、可开具正规增值税发票、提供原厂包装卷带（Tape & Reel）标签及批次溯源的正规元器件分销商，必要时要求先送第三方实验室做X-Ray/开盖真伪检测。",
+        "采购合规消费电子/配件（如充电器、音频、智能穿戴等白牌ODM）时，核实样机是否已通过或可配合完成目的国强制认证（CE/FCC/UL/TELEC及蓝牙BQB/USB-IF合规授权），绝不触碰假冒知名手机/耳机/手表等侵权货品。"
+      ],
+      "actionable_steps_en": [
+        "Arrive via Metro Lines 2/8/7 to Huaqiang North Station (Exits D/E onto the pedestrian mall) or Lines 1/6 to Science Museum Station for SEG Plaza (components, ICs, sensors, tools) and HQ-Mart.",
+        "For production-grade electronic components, deal exclusively with registered corporate distributors who issue formal VAT fapiao, supply sealed original Tape & Reel packaging with verifiable Date/Lot Codes, and permit third-party lab authentication.",
+        "When sourcing white-label or ODM consumer electronics, verify destination compliance certifications (CE, FCC, UL, RoHS, Bluetooth/USB licensing) and strictly avoid counterfeit branded phones, earbuds, or wearables."
+      ],
+      "pitfalls_or_warnings": [
+        "华强北低价现货市场中存在“散新货/拆机件/重新打标IC”风险，关键芯片大货切勿只看柜台口头保证“全新原装”，必须核验原厂授权链路或送专业机构抽检。",
+        "购买便携电子样品准备随身带走或空运寄出时，提前核对锂电池额定能量（Wh）与UN38.3航空运输限制。"
+      ],
+      "structured_facts": {
+        "district_zh": "深圳市福田区华强北街道",
+        "anchor_markets": [
+          "赛格电子市场 / 赛格广场 (SEG Electronics Market)",
+          "华强电子世界 (HQ-Mart)"
+        ],
+        "nearest_metro_stations": [
+          "Huaqiang North Station (Lines 2/8 & 7 — Exits D/E)",
+          "Science Museum Station (Lines 1 & 6)"
+        ],
+        "core_b2b_hours_reference": "approx. 10:00–18:30 (Monday–Saturday optimal for component stalls)",
+        "international_facilities": "Multilingual signage, bilingual maps, AI translation rental points",
+        "individual_mall_holiday_hours": null,
+        "ip_compliance_mandate": "Legitimate components, prototyping parts & compliant ODM/original brands only — zero counterfeit electronics",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.szft.gov.cn/bmxx/hqb/zwxxgk/jgzn/jdgk/",
+          "publisher": "深圳市福田区人民政府官网（华强北街道概况）",
+          "tier": "S1",
+          "excerpt": "官方介绍华强北“中国电子第一街”产业规模、核心商业区及电子元器件与消费电子集散枢纽地位。"
+        },
+        {
+          "url": "https://www.szft.gov.cn/xxgk/ztbd/zzzq/ftdt/content/post_12723873.html",
+          "publisher": "深圳市福田区人民政府官网",
+          "tier": "S1",
+          "excerpt": "官方发布华强北聚集上万家商事主体、超百万种电子元器件及“AI+硬件”创新创业与打样制造生态。"
+        },
+        {
+          "url": "https://www.szft.gov.cn/ftxx/xwdt/ftdt/content/post_12409372.html",
+          "publisher": "深圳市福田区人民政府官网",
+          "tier": "S1",
+          "excerpt": "官方通报华强北步行街入选国际化商业文旅示范街区，配套多语种导视与AI翻译租赁等外商便利设施。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "individual_mall_holiday_hours"
+      ]
+    },
+    {
+      "id": "sourcing.hubs.foshan-shunde-furniture-ceramics-appliances",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "foshan_furniture_and_ceramics_hubs",
+      "cities": [
+        "foshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "佛山顺德乐从家具城与禅城中国陶瓷城：大湾区建材家具工程采购核心产业带",
+      "title_en": "Foshan Furniture (Lecong) & China Ceramics City (Chancheng): GBA Building Materials & Furnishings Hubs",
+      "summary_zh": "紧邻广州的佛山是华南家居、建材与卫浴的绝对源头基地，常与广交会二期（建材家具展）深度联动：顺德区乐从镇沿325国道集聚了全球最大规模之一的家具商贸长廊（代表展贸中心包括罗浮宫国际家具博览中心、顺联家居汇等），覆盖民用、办公及酒店工程家具；禅城区江湾三路的“中国陶瓷城”及中陶城集团旗下中国陶瓷总部则汇聚国内外主流建陶与卫浴品牌，并联动举办春秋两季“佛山陶博会（CeramBath）”，便于境外工程商与建材买家一站式对接出口源头厂家。",
+      "summary_en": "Immediately adjacent to Guangzhou and tightly paired with Canton Fair Phase 2, Foshan anchors South China's furniture and building-materials supply chain. Shunde's Lecong furniture corridor (including Louvre International Furniture Expo Center and Sunlink Furniture City) spans residential, office, and hospitality furnishings at massive scale, while Chancheng's China Ceramics City and China Ceramics Headquarters (operated by CCCG, co-hosting the biannual CeramBath Expo) aggregate leading ceramic tile and sanitary-ware export manufacturers.",
+      "applicability": {
+        "who": "采购整装/酒店工程家具、室内软装、建筑陶瓷砖及卫浴洁具的境外建材进口商、开发商与设计师",
+        "when": "全年常规展贸营业；每年4月与10月恰逢佛山陶博会（CeramBath）与广交会二期同期联动",
+        "conditions": [
+          "大件家具与瓷砖出口须提前核对木质包装薰蒸/IPPC标识、目的国防火阻燃标准（如欧美软体家具阻燃要求）、瓷砖吸水率/防滑等级及卫浴水效/节水认证（如WaterMark/cUPC/CE）"
+        ],
+        "limitations": [
+          "高端展厅（如罗浮宫等）部分门店同时面向高客单零售与工程定制，B2B批量贴牌/集装箱出口须进一步核实背后工厂产能与出口退税资质",
+          "佛山各展贸城体量分散在乐从、禅城、南庄及顺德北滘/龙江，一日内建议专注单一品类片区"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从广州市区出发：乘广佛线/佛山地铁或大湾区城际至佛山禅城/顺德，或由广州南站打车约30–45分钟直抵乐从家具大道（罗浮宫国际家具博览中心等）或禅城江湾三路中国陶瓷城。",
+        "采购酒店工程或住宅整柜家具时，自带CAD图纸/尺寸清单及目的国电压与防火合规要求，要求展厅安排前往顺德龙江/乐从周边配套工厂实看木工、喷漆与软包工艺。",
+        "采购瓷砖卫浴可提前在佛山陶博会官网（cerambath.org）及中陶城集团官网（fscccg.com）筛选出口型建陶卫浴品牌，并核对单箱重量与20尺重柜限重（瓷砖属重货，极易先达限重而非满容积）。"
+      ],
+      "actionable_steps_en": [
+        "Reach Foshan easily from Guangzhou via Guangfo/Foshan Metro, GBA Intercity rail, or a 30–45 min taxi from Guangzhou South Station to Lecong Furniture Avenue or China Ceramics City (Chancheng).",
+        "Bring CAD drawings, dimensions, and destination fire-retardancy/safety standards for hospitality or residential furniture projects, and inspect backing factories in Longjiang/Shunde before finalizing orders.",
+        "For tiles and sanitary ware, shortlist export-ready brands via cerambath.org and fscccg.com, and plan container loads carefully around 20ft heavy-cargo weight limits rather than cubic volume."
+      ],
+      "pitfalls_or_warnings": [
+        "瓷砖和大理石属高密度重货，切勿按常规40尺高柜（40HQ）容积估算运费，通常必须用20尺小柜（20GP）装载且严格受限于目的港公路限重。",
+        "定制实木/板式家具出运前务必确认甲醛释放环保等级（如CARB/TSCA/E0/E1）与防潮防磕碰出口加强木架包装。"
+      ],
+      "structured_facts": {
+        "furniture_hub": "Lecong, Shunde District, Foshan (e.g., Louvre International Furniture Expo Center)",
+        "ceramics_and_sanitary_hub": "China Ceramics City (Chancheng) & China Ceramics Headquarters, Foshan",
+        "official_ceramics_group_url": "https://www.fscccg.com/",
+        "official_cerambath_expo_url": "https://www.cerambath.org/about",
+        "official_louvre_url": "https://www.louvre.cn/",
+        "current_cerambath_exact_dates": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fscccg.com/",
+          "publisher": "佛山中陶城集团官网（中国陶瓷城运营方）",
+          "tier": "S2",
+          "excerpt": "官方介绍中国陶瓷城、中国陶瓷总部展贸平台及佛山建陶卫浴全球商贸服务功能。"
+        },
+        {
+          "url": "https://www.cerambath.org/about",
+          "publisher": "佛山陶博会官网（cerambath.org）",
+          "tier": "S2",
+          "excerpt": "官方介绍佛山陶博会（春秋两季联动中国陶瓷城等三大展馆）及全球陶瓷卫浴采购对接定位。"
+        },
+        {
+          "url": "https://www.louvre.cn/",
+          "publisher": "罗浮宫国际家具博览中心官网（louvre.cn）",
+          "tier": "S2",
+          "excerpt": "官方展示顺德乐从家具商贸地标展馆布局、民用与工程家居采购服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current_cerambath_exact_dates"
+      ]
+    },
+    {
+      "id": "sourcing.hubs.regional-specialized-clusters-yrd",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "yrd_specialized_clusters_keqiao",
+      "cities": [
+        "shaoxing",
+        "yiwu",
+        "hangzhou",
+        "ningbo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "长三角特色源头市场联动：绍兴柯桥中国轻纺城（亚洲最大面料基地）及浙中/浙东产业带协同",
+      "title_en": "Yangtze River Delta Specialized Hubs: Shaoxing Keqiao China Textile City & Zhejiang Industrial Cluster Synergy",
+      "summary_zh": "除义乌小商品中心外，长三角浙江沿线分布着高度垂直的源头制造与批发集群，均可依托高铁与上海、杭州、宁波高效串联。其中位于绍兴柯桥的“中国轻纺城”（官方线上B2B平台：网上轻纺城 qfc.cn）是亚洲规模最大的纺织品专业集散地，汇集数万家经营户并细分为北市场（服装时尚面料）、东市场（针织毛衫）、西市场（里料辅料）及南市场/国际会展中心（家纺窗帘布艺与柯桥纺博会），与广州中大纺织商圈形成中国南北两大核心面料采购双极。",
+      "summary_en": "Beyond Yiwu, Zhejiang's high-speed rail corridor links deeply specialized source clusters with Shanghai, Hangzhou, and Ningbo. Shaoxing's Keqiao China Textile City (official B2B portal: qfc.cn) is Asia's largest textile distribution hub, hosting tens of thousands of merchants organized across North Market (fashion apparel fabrics), East Market (knits/sweaters), West Market (linings/trims), and South Market / Exhibition Center (curtains, home textiles, and Keqiao Textile Expo), pairing with Guangzhou's Zhongda as China's dual national fabric pillars.",
+      "applicability": {
+        "who": "采购大宗服装面料、家纺窗帘布艺或沿浙江高铁线一并考察义乌/柯桥/宁波源头工厂的境外纺织与消费品买家",
+        "when": "全年常规商贸时段（避开春节休市；春秋两季柯桥纺博会期间海外买家集中）",
+        "conditions": [
+          "绍兴柯桥距杭州萧山国际机场及杭州东站车程短，且与义乌、宁波之间高铁衔接密集，适合与华交会或义乌行程合并规划"
+        ],
+        "limitations": [
+          "柯桥更偏重中大批量源头织造与印染面料及家纺窗帘，极小批量单米剪裁零售选择相对少于成衣样板店；具体档口营业时间与纺博会日期以官方通告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先在柯桥中国轻纺城官方线上平台“网上轻纺城（qfc.cn）”检索面料大类与目标市场区（北市场找流行服装梭织/女装面料，东市场找针织毛衫，西市场找辅料里料，南区找窗帘家纺），再赴现场精准对接。",
+        "乘高铁抵达“绍兴北站”（紧邻柯桥主城区）或从杭州萧山国际机场驱车前往柯桥，约30–40分钟即可进入轻纺城核心区。",
+        "若同时考察长三角多个品类，可按“上海（华交会/进博会）-> 杭州/柯桥（面料纺织）-> 义乌（小商品/日百）-> 宁波（深水港/小家电/文具模具）”单向顺路串联，不走回头路。"
+      ],
+      "actionable_steps_en": [
+        "Pre-screen fabric categories on the official Keqiao B2B portal (qfc.cn) and map visits to the right sub-market: North Market (apparel fashion fabrics), East Market (knits), West Market (linings/trims), and South Market (curtains/home textiles).",
+        "Arrive via Shaoxing North HSR Station (adjacent to Keqiao) or drive ~30–40 minutes from Hangzhou Xiaoshan International Airport.",
+        "Chain East China sourcing linearly without backtracking: Shanghai (ECF/CIIE) -> Hangzhou/Keqiao (textiles) -> Yiwu (small commodities) -> Ningbo (export port, small appliances, stationery, tooling)."
+      ],
+      "pitfalls_or_warnings": [
+        "大货面料订染务必提前确认印染厂环保排产周期与色牢度测试报告，旺季（春夏季前与秋冬备货季）染厂排期常延长至2–4周。",
+        "切勿在未核对“米数 vs 码数（Meter vs Yard）”和“门幅克重”换算关系的情况下直接比较不同档口单价。"
+      ],
+      "structured_facts": {
+        "anchor_yrd_textile_hub": "China Textile City, Keqiao, Shaoxing (绍兴柯桥中国轻纺城)",
+        "official_b2b_portal": "https://m.qfc.cn/xh/",
+        "keqiao_submarkets": {
+          "north": "Apparel & trend fashion fabrics",
+          "east": "Knitted & sweater fabrics",
+          "west": "Linings & garment trims",
+          "south_and_expo": "Curtains, home textiles & Keqiao Textile Expo"
+        },
+        "nearest_hsr_station": "Shaoxing North Station (绍兴北站)",
+        "current_keqiao_expo_exact_dates": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://m.qfc.cn/xh/",
+          "publisher": "网上轻纺城（中国轻纺城官方B2B平台）",
+          "tier": "S2",
+          "excerpt": "官方线上平台呈现柯桥中国轻纺城现货面料、家纺窗帘及实体市场商户分类导览。"
+        },
+        {
+          "url": "https://www.yidaiyilu.gov.cn/p/290028.html",
+          "publisher": "中国一带一路网官方门户（yidaiyilu.gov.cn）",
+          "tier": "S1",
+          "excerpt": "官方发布绍兴柯桥中国轻纺城作为亚洲乃至全球最大纺织品面料现货交易市场的规模与5万余种面料全球190余国贸易网络。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current_keqiao_expo_exact_dates"
+      ]
+    },
+    {
+      "id": "sourcing.hubs.anti-counterfeit-ip-compliance-redlines",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "customs_ipr_protection_and_brand_compliance",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "《中华人民共和国知识产权海关保护条例》与品牌授权出口红线（零仿牌合规铁律）",
+      "title_en": "PRC Customs IPR Protection Regulations & Trademark Authorization Redlines (Zero-Counterfeit Compliance)",
+      "summary_zh": "根据国务院颁布施行的《中华人民共和国知识产权海关保护条例》，国家严厉禁止侵犯受中国法律保护的商标专用权、著作权和专利权的货物进出口；无论采取一般贸易（0110）、市场采购（1039）还是跨境电商B2B（9710/9810）出口，发货人及其代理均须如实向海关申报知识产权状况。凡涉及生产或出口带有注册商标的品牌/贴牌（OEM）货物，必须取得商标权利人的有效书面授权，并强烈建议权利人提前在海关总署知识产权保护备案系统中将境内生产/出口企业添加为“合法使用人”，防止货物在出口查验时因涉嫌侵权被扣留、没收或追究法律责任。",
+      "summary_en": "Under the Regulations of the PRC on Customs Protection of Intellectual Property Rights, importing or exporting goods that infringe trademarks, copyrights, or patents protected under PRC law is strictly prohibited across all trade modes (0110, 1039, 9710, 9810). Shippers and agents must truthfully declare IP status to China Customs. Any branded or OEM export bearing a registered trademark requires valid written authorization from the rights holder—and rights holders should register their authorized Chinese manufacturers/exporters as 'legitimate users' in China Customs' IPR Filing System to avoid detention, confiscation, fines, or criminal liability.",
+      "applicability": {
+        "who": "在中国各类批发市场、展会或工厂采购成品及开展OEM/ODM贴牌出口的全体境外买家与品牌方",
+        "when": "选品下单前、委托贴牌加工前及出口报关全流程",
+        "conditions": [
+          "即使境外买家在目的国拥有某商标，若该商标已在中国被第三方在先注册且未获中国权利人授权，在中国口岸出口仍极易触发海关依职权扣留，务必在下单前完成中国商标局（CNIPA）与海关备案检索"
+        ],
+        "limitations": [
+          "本条目提供法定海关知识产权合规基础原则，具体跨境贴牌（OEM）侵权认定与在先商标争议须委托具备资质的中国知识产权执业律师评估"
+        ]
+      },
+      "actionable_steps_zh": [
+        "严守零假货/零仿牌底线：在义乌、广州、深圳及全国各地市场采购时，绝对拒绝购买任何印有未经授权的国际名牌、动漫卡通IP、影视角色或运动品牌标识的商品（含所谓“原单/尾单”等侵权仿冒品）。",
+        "如采购中国本土合规品牌成品出口或委托中国工厂代工自有品牌（OEM）：在量产前核验该品牌商标在中国的注册状态，并备妥加盖公章/权利人签署的《商标注册证》复印件及《商标使用许可/出口授权书》。",
+        "品牌方拥有中国注册商标且频繁从中国出货的，应在海关总署知识产权海关保护备案系统中主动完成商标备案，并将合作的中国工厂和外贸代理公司录入“合法使用人白名单”，确保口岸查验快速核放。"
+      ],
+      "actionable_steps_en": [
+        "Enforce a strict zero-counterfeit policy across all wholesale hubs: never purchase goods bearing unauthorized international brand logos, anime/character IPs, or 'replica / factory-overrun' claims.",
+        "For authorized domestic-brand exports or private-label OEM runs, verify trademark registration status in China before production and maintain signed Trademark Registration Certificates and written Export/Manufacturing Authorization Letters.",
+        "If you own a PRC-registered trademark and source regularly from China, record your mark in China Customs' IPR Filing System and whitelist your authorized Chinese factories and export agents as 'legitimate users' for smooth clearance."
+      ],
+      "pitfalls_or_warnings": [
+        "部分不良档口或中介声称“走1039拼柜或快递包税渠道可以夹带仿牌出境”，这属于严重违法走私/侵权行为——一旦被中国海关或目的国海关查扣，全柜合规货物可能连带延误扣查，且买家将面临货款两空与刑事/行政追责。",
+        "不要忽视外观设计专利和卡通形象著作权侵权（即便未印品牌英文Logo，外形或图案抄袭同样构成侵权被海关查扣）。"
+      ],
+      "structured_facts": {
+        "governing_regulation_zh": "《中华人民共和国知识产权海关保护条例》",
+        "covered_ip_types": [
+          "Trademark exclusive rights (商标专用权)",
+          "Copyright and related rights (著作权)",
+          "Patent rights (专利权)"
+        ],
+        "applies_across_export_modes": [
+          "0110 General Trade",
+          "1039 Market Procurement",
+          "9710 / 9810 Cross-border E-commerce B2B"
+        ],
+        "customs_whitelist_mechanism": "Rights holder registers authorized exporter/factory as 'Legitimate User (合法使用人)' in Customs IPR filing",
+        "current_customs_ipr_filing_processing_days": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://ipr.mofcom.gov.cn/law/detail.shtml?id=2056",
+          "publisher": "商务部中国保护知识产权网（ipr.mofcom.gov.cn）",
+          "tier": "S1",
+          "excerpt": "全文刊载《中华人民共和国知识产权海关保护条例》，明确禁止侵权货物进出口、发货人如实申报义务、海关保护备案及授权许可核验制度。"
+        },
+        {
+          "url": "https://www.cnipa.gov.cn/art/2018/5/9/art_55_126339.html",
+          "publisher": "国家知识产权局官网（cnipa.gov.cn）",
+          "tier": "S1",
+          "excerpt": "官方发布展会及商贸流通领域知识产权保护执法与维权机制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current_customs_ipr_filing_processing_days"
+      ]
+    },
+    {
+      "id": "sourcing.hubs.wholesale-market-floor-negotiation-and-pitfalls",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "wholesale_floor_pitfalls_experience",
+      "cities": [
+        "yiwu",
+        "guangzhou",
+        "shenzhen"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "义乌/广州/华强北实体批发市场防坑实战：避开路边拉客中介、核对规格参数与收据留痕（社区经验）",
+      "title_en": "Wholesale Floor Pitfalls in Yiwu, Guangzhou & Huaqiangbei: Avoiding Street Touts, Spec Drift & Informal Receipts (Community Experience)",
+      "summary_zh": "汇总海外买家在 Reddit 等国际社区分享的实体批发市场踩坑复盘（非官方规则），三大高频坑点包括：一是在市场外围、地铁口或华强北街头听信主动搭讪的“免费导购/低价翻译”而被带往高加价档口甚至违规仿牌暗店；二是在华强北或消费电子柜台未当面拆封验机就先交现金定金，结果遭遇以次充好、区域锁机或配件调包；三是仅凭口头报价和手写无公章便条下单，收货时发现面料克重、元器件批次或包装规格缩水且维权无门。",
+      "summary_en": "Synthesizing real buyer reports across Reddit sourcing communities (non-official experience), three recurring floor pitfalls stand out in Yiwu, Guangzhou, and Huaqiangbei: following unsolicited street touts or 'free guides' outside metro exits into marked-up or shady backroom shops; handing over cash deposits at electronics counters before inspecting sealed/tested units (risking swapped parts or regional firmware traps); and ordering off verbal promises or un-stamped handwritten chits, leading to spec drift in fabric GSM, component reels, or carton quality.",
+      "applicability": {
+        "who": "首次亲自走访义乌国际商贸城、广州纺织服装箱包商圈或深圳华强北的境外个人买手及中小贸易商",
+        "when": "现场看样、询价、拿样与小额试单环节",
+        "conditions": [
+          "本条目为国际采购社区实战风险提示（S3），不代表对任何特定正规市场整体秩序的官方定性"
+        ],
+        "limitations": [
+          "高信誉正规档口往往有透明标价、公司抬头单据与长期复购客户；防坑核心在于建立标准化核验习惯而非一味压低价格"
+        ]
+      },
+      "actionable_steps_zh": [
+        "坚决谢绝地铁口、市场大门外主动上前搭讪的“拉客导购/低价带路翻译”，如需翻译陪同应提前通过透明固定日薪渠道独立聘请，且不让其参与私下拿回扣。",
+        "在华强北等电子市场采购样机或配件时，坚持“先现场通电实测型号/序列号/系统区域版本，确认无误再付款”，拒绝“先交现金定金、伙计去仓库拿货”的非规范交易要求。",
+        "所有拿样及批货交易务必索取写明准确商铺门牌/摊位号、公司全称、品名规格参数（如克重/材质/型号/包装数）、单价总价与交期的正规单据或电子订单，并在微信聊天中用文字复述确认，绝不依赖口头承诺。"
+      ],
+      "actionable_steps_en": [
+        "Politely decline unsolicited street touts or 'free market guides' outside metro stations and market gates; hire independent interpreters on a transparent fixed daily fee when needed.",
+        "In Huaqiangbei electronics halls, test units, check serial numbers/specs, and confirm firmware/regional compatibility before paying—never hand over cash deposits for a runner to fetch an unseen box from 'the warehouse.'",
+        "Record exact booth numbers, Chinese legal company names, material/component specs, packaging counts, and delivery dates on formal receipts and recap them in writing via WeChat rather than relying on verbal assurances."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿一味压榨超出合理成本底线的极端低价——社区普遍反馈，当买家强行把单价压到低于材料成本时，部分不良商家往往通过偷偷减料、降克重或换次级电芯来保利润。",
+        "本条目为社区经验总结（S3），遇涉嫌消费欺诈或违法违规行为应及时保留收据与付款凭证并向市场管理方或12315举报。"
+      ],
+      "structured_facts": {
+        "top_community_floor_pitfalls": [
+          "Unsolicited street touts / kickback guides at metro exits",
+          "Upfront cash deposits before testing electronics in Huaqiangbei",
+          "Handwritten un-stamped receipts lacking GSM / MPN / carton specs",
+          "Extreme price-squeezing triggering silent material downgrades"
+        ],
+        "verified_dispute_rate_pct": null,
+        "is_official_policy": false
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/shenzhen/comments/1w0l1cq/is_this_normal_in_huaqiangbei_or_was_it_a_scam/",
+          "publisher": "Reddit r/shenzhen（社区真实经历）",
+          "tier": "S3",
+          "excerpt": "讨论深圳华强北面对面购买电子设备时要求先交现金定金才拿货、调包配件及区域固件风险的真实防坑案例。"
+        },
+        {
+          "url": "https://www.reddit.com/r/dropship/comments/1mulcw2/heres_how_i_verify_if_a_supplier_from_china_is/",
+          "publisher": "Reddit r/dropship（社区采购经验）",
+          "tier": "S3",
+          "excerpt": "分享核验实体档口执照、1688工厂足迹以及书面锁定规格参数防范货不对板的实务方法。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_dispute_rate_pct"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-"""Comprehensive CI gate for the 8 ingested China vertical domain knowledge packs (394 entries),
+"""Comprehensive CI gate for all 16 ingested China vertical domain knowledge packs (804 entries),
 `knowledge/domains/domainlib.py`, `backend/cj_api/domain_knowledge.py`, and HK container packaging."""
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from cj_api import domain_knowledge as dk
 REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
-from deploy.build import exported, source_context  # noqa: E402
+from deploy.build import ALLOWED_DOMAIN_DIRS, exported, source_context  # noqa: E402
 
 DOMAINS_ROOT = REPO_ROOT / 'knowledge' / 'domains'
 SCHEMA_PATH = DOMAINS_ROOT / 'schema.json'
@@ -28,17 +28,29 @@ INDEX_PATH = DOMAINS_ROOT / 'index.v1.json'
 DOCKERFILE_PATH = REPO_ROOT / 'deploy' / 'Dockerfile'
 
 EXPECTED_DOMAIN_COUNTS = {
-    'policies-and-safety': 57,
-    'transport': 52,
-    'services-and-channels': 48,
+    'accessibility-senior-and-solo-travel': 55,
+    'attractions-booking-master': 62,
+    'care-and-wellness': 45,
     'community-and-pitfalls': 48,
     'corridors-and-decisions': 48,
-    'food-and-allergens': 54,
-    'care-and-wellness': 45,
     'events-cruise-gba': 42,
+    'experiences-nightlife-family': 53,
+    'food-and-allergens': 54,
+    'living-and-expat-ops': 53,
+    'payments-tax-refund-and-shopping': 47,
+    'policies-and-safety': 57,
+    'services-and-channels': 48,
+    'sourcing-and-trade-fairs': 46,
+    'transit-hubs-and-ports-240h': 48,
+    'transport': 52,
+    'winter-ski-and-outdoor': 46,
 }
-EXPECTED_TOTAL_FILES = 31
-EXPECTED_TOTAL_ENTRIES = 394
+EXPECTED_TOTAL_DOMAINS = 16
+EXPECTED_TOTAL_FILES = 63
+EXPECTED_TOTAL_ENTRIES = 804
+EXPECTED_OFFICIAL_FACT_COUNT = 612
+EXPECTED_COMMUNITY_EXPERIENCE_COUNT = 192
+EXPECTED_SOURCE_TIER_COUNTS = {'S1': 553, 'S2': 59, 'S3': 192}
 
 
 def _load_domainlib():
@@ -74,19 +86,22 @@ def _copy_single_domain_fixture(tmp_path: Path, domain_dir: str, filename: str) 
 # 1. Corpus completeness, JSON Schema compliance, single-pass load & index drift
 # ---------------------------------------------------------------------------
 
-def test_all_8_domains_394_entries_pass_domainlib_and_index_zero_drift():
+def test_all_16_domains_804_entries_pass_domainlib_and_index_zero_drift():
     index_doc, packs = domainlib.check_and_load_corpus(DOMAINS_ROOT, require_index=True)
     assert len(packs) == EXPECTED_TOTAL_FILES
-    assert index_doc['total_domains'] == 8
+    assert index_doc['total_domains'] == EXPECTED_TOTAL_DOMAINS
     assert index_doc['total_files'] == EXPECTED_TOTAL_FILES
     assert index_doc['total_entries'] == EXPECTED_TOTAL_ENTRIES
-    assert index_doc['evidence_counts'] == {'official_fact': 255, 'community_experience': 139}
-    assert index_doc['source_tier_counts'] == {'S1': 233, 'S2': 22, 'S3': 139}
+    assert index_doc['evidence_counts'] == {
+        'official_fact': EXPECTED_OFFICIAL_FACT_COUNT,
+        'community_experience': EXPECTED_COMMUNITY_EXPERIENCE_COUNT,
+    }
+    assert index_doc['source_tier_counts'] == EXPECTED_SOURCE_TIER_COUNTS
 
     actual_counts = {d['domain_dir']: d['entry_count'] for d in index_doc['domains']}
     assert actual_counts == EXPECTED_DOMAIN_COUNTS
 
-    # Zero REPORT.md files or unfinished Batch 3 domains in knowledge/domains/.
+    # Zero REPORT.md files or unapproved directories in knowledge/domains/.
     assert list(DOMAINS_ROOT.rglob('REPORT.md')) == []
     subdirs = sorted(p.name for p in DOMAINS_ROOT.iterdir() if p.is_dir() and p.name != '__pycache__')
     assert subdirs == sorted(EXPECTED_DOMAIN_COUNTS.keys())
@@ -102,11 +117,13 @@ def test_all_8_domains_394_entries_pass_domainlib_and_index_zero_drift():
     assert proc.returncode == 0, proc.stderr
     cli_summary = json.loads(proc.stdout)
     assert cli_summary['status'] == 'PASS'
+    assert cli_summary['total_domains'] == EXPECTED_TOTAL_DOMAINS
+    assert cli_summary['total_files'] == EXPECTED_TOTAL_FILES
     assert cli_summary['total_entries'] == EXPECTED_TOTAL_ENTRIES
     assert cli_summary['corpus_sha256'] == index_doc['corpus_sha256']
 
 
-def test_all_31_packs_validate_against_formal_json_schema():
+def test_all_63_packs_validate_against_formal_json_schema():
     schema = json.loads(SCHEMA_PATH.read_text(encoding='utf-8'))
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema)
@@ -208,7 +225,7 @@ def test_corpus_invariants_zero_id_collision_no_s3_escalation_and_100pct_trusted
 
     assert len(seen_ids) == EXPECTED_TOTAL_ENTRIES
     assert len(seen_pack_ids) == EXPECTED_TOTAL_FILES
-    assert total_urls >= 970
+    assert total_urls >= 2000
 
 
 @pytest.mark.parametrize(
@@ -219,6 +236,9 @@ def test_corpus_invariants_zero_id_collision_no_s3_escalation_and_100pct_trusted
         ('https://upload.wikimedia.org/wikipedia/commons/e/e7/doc.pdf', 'crowdsourced_wiki'),
         ('https://baike.baidu.com/item/Shanghai', 'crowdsourced_wiki'),
         ('https://china.fandom.com/wiki/Rail', 'crowdsourced_wiki'),
+        ('https://nightlifeasia.wiki/hangzhou/mao-livehouse-hangzhou', 'crowdsourced_wiki'),
+        ('https://fx.yadingtour.com:10100/', 'explicit port'),
+        ('https://gxqyxygs.scjdglj.gxzf.gov.cn:8443/nb/user_nz/user_nzAction!hgtz.dhtml', 'explicit port'),
         ('https://tw.trip.com/moments/detail/nanjing-9-149031968/', 'third_party_ota'),
         ('https://www.ctrip.com/guides/shanghai', 'third_party_ota'),
         ('https://www.klook.com/activity/1234-shanghai/', 'third_party_ota'),
@@ -410,6 +430,40 @@ def test_care_and_wellness_nonclinical_and_neutrality_redlines(tmp_path):
     with pytest.raises(domainlib.DomainKnowledgeInvalid, match='compliance_boundary'):
         domainlib.load_corpus(root)
 
+    # Cross-domain non-clinical guard: high-altitude pacing & senior 120 IMS emergency card.
+    alt_entry = dk.get_entry_by_id('safety.altitude.itinerary-pacing-nonclinical', as_of='2026-12-29')
+    assert alt_entry is not None
+    assert alt_entry['structured_facts']['compliance_boundary']
+    assert alt_entry['structured_facts']['contains_drug_or_dosage_advice'] is False
+
+    senior_med = dk.get_entry_by_id('senior.emergency.120-and-public-international-medical-card', as_of='2026-12-29')
+    assert senior_med is not None
+    assert senior_med['structured_facts']['compliance_boundary']
+    assert senior_med['structured_facts']['official_only'] is True
+    assert senior_med['structured_facts']['partner_links'] is False
+
+    root_alt, pack_alt = _copy_single_domain_fixture(
+        tmp_path / 'alt', 'winter-ski-and-outdoor', 'high-altitude-permits-and-outdoor-safety.v1.json'
+    )
+    doc_alt = json.loads(pack_alt.read_text(encoding='utf-8'))
+    target_alt = next(e for e in doc_alt['entries'] if e['id'] == 'safety.altitude.itinerary-pacing-nonclinical')
+    del target_alt['structured_facts']['compliance_boundary']
+    pack_alt.write_text(json.dumps(doc_alt, ensure_ascii=False), encoding='utf-8')
+    with pytest.raises(domainlib.DomainKnowledgeInvalid, match='compliance_boundary'):
+        domainlib.load_corpus(root_alt)
+
+    root_sen, pack_sen = _copy_single_domain_fixture(
+        tmp_path / 'sen', 'accessibility-senior-and-solo-travel', 'senior-traveler-discounts-and-pacing.v1.json'
+    )
+    doc_sen = json.loads(pack_sen.read_text(encoding='utf-8'))
+    target_sen = next(
+        e for e in doc_sen['entries'] if e['id'] == 'senior.emergency.120-and-public-international-medical-card'
+    )
+    target_sen['structured_facts']['partner_links'] = True
+    pack_sen.write_text(json.dumps(doc_sen, ensure_ascii=False), encoding='utf-8')
+    with pytest.raises(domainlib.DomainKnowledgeInvalid, match='official_only=true and partner_links=false'):
+        domainlib.load_corpus(root_sen)
+
 
 # ---------------------------------------------------------------------------
 # 4. Backend read-only retrieval module (`backend/cj_api/domain_knowledge.py`)
@@ -442,7 +496,7 @@ def test_load_domain_kb_is_deeply_frozen_and_public_views_are_independent():
 
     # Public APIs return thawed JSON-serializable independent copies; mutating them never pollutes cache.
     domains = dk.list_domains()
-    assert len(domains) == 8
+    assert len(domains) == EXPECTED_TOTAL_DOMAINS
     assert {d['domain_dir']: d['entry_count'] for d in domains} == EXPECTED_DOMAIN_COUNTS
     assert json.dumps(domains, ensure_ascii=False)
     domains[0]['files'].clear()
@@ -476,9 +530,9 @@ def test_bilingual_search_precision_word_boundaries_stopwords_and_anti_dos():
     assert len(en_hits) >= 1
     assert any('240' in (h['title_en'] + h['summary_en']) for h in en_hits[:3])
 
-    # "Xi'an" MUST match Xi'an precisely (apostrophe normalized to 'xian', NEVER splitting out 'an' -> 394/394!)
-    xian_hits = dk.search_domain_entries(query="Xi'an", as_of='2026-12-29', limit=500)
-    assert 15 <= len(xian_hits) <= 80, f"Expected targeted Xi'an matches, got {len(xian_hits)}"
+    # "Xi'an" MUST match Xi'an precisely (apostrophe normalized to 'xian', NEVER splitting out 'an' -> 804/804!)
+    xian_hits = dk.search_domain_entries(query="Xi'an", as_of='2026-12-29', limit=1000)
+    assert 30 <= len(xian_hits) <= 150, f"Expected targeted Xi'an matches, got {len(xian_hits)}"
     assert any('xian' in h['cities'] or '西安' in h['title_zh'] for h in xian_hits[:5])
 
     # Pure stop-word queries return empty (zero false broad matches).
@@ -506,13 +560,57 @@ def test_bilingual_search_precision_word_boundaries_stopwords_and_anti_dos():
     assert med_hits[0]['id'] == 'care.hospital.beijing-pumch-ims'
     assert med_hits[0]['evidence_level'] == 'official_fact'
 
-    # Anti-CPU-DoS bounds: >512 chars or limit >500 fail closed; 512-char CJK query stays bounded and fast.
+    # Anti-CPU-DoS bounds: >512 chars or limit >1000 fail closed; exact 512-char CJK query stays bounded and fast.
     with pytest.raises(dk.DomainKnowledgeError, match='exceeds_max_length'):
         dk.search_domain_entries(query='上' * (dk.MAX_QUERY_CHARS + 1), as_of='2026-12-29')
     with pytest.raises(dk.DomainKnowledgeError, match='invalid_limit'):
         dk.search_domain_entries(limit=dk.MAX_LIMIT + 1, as_of='2026-12-29')
-    bounded_cjk = dk.search_domain_entries(query='上海浦东机场高铁地铁预约' * 40, as_of='2026-12-29', limit=5)
+    exact_512_query = ('上海浦东机场高铁地铁预约离境退税过境免签' * 30)[: dk.MAX_QUERY_CHARS]
+    assert len(exact_512_query) == dk.MAX_QUERY_CHARS
+    bounded_cjk = dk.search_domain_entries(query=exact_512_query, as_of='2026-12-29', limit=5)
     assert len(bounded_cjk) <= 5
+
+
+@pytest.mark.parametrize(
+    'query,domain,expected_top_id,expected_evidence_level',
+    [
+        # 1. transit-hubs-and-ports-240h (240h 过境 65 口岸)
+        ('240小时过境免签 65个适用口岸', 'transit-hubs-and-ports-240h', 'transit240h.policy.240h-65-ports-and-24-provinces-cross-travel', 'official_fact'),
+        ('240-hour transit 65 ports 24 provinces', 'transit_hubs_240h', 'transit240h.policy.240h-65-ports-and-24-provinces-cross-travel', 'official_fact'),
+        # 2. sourcing-and-trade-fairs (广交会 / 义乌 1039)
+        ('广交会 境外采购商证', 'sourcing-and-trade-fairs', 'sourcing.canton_fair.overseas-buyer-pre-registration-and-badge', 'official_fact'),
+        ('Yiwu 1039 market procurement', 'sourcing_and_trade_fairs', 'sourcing.yiwu.market-procurement-trade-1039-policy', 'official_fact'),
+        # 3. payments-tax-refund-and-shopping (离境即买即退 200 元)
+        ('离境退税 即买即退 200元', 'payments-tax-refund-and-shopping', 'taxrefund.instant.nationwide-rollout-and-preauth-rules', 'official_fact'),
+        ('departure tax refund instant 200', 'payments_tax_shopping', 'taxrefund.policy.2025-2026-national-upgrade-200-20000', 'official_fact'),
+        # 4. winter-ski-and-outdoor (12306 雪具便利行 & 高反非临床红线)
+        ('12306 雪具便利行', 'winter-ski-and-outdoor', 'logistics.rail.12306-ski-convenience-and-express', 'official_fact'),
+        ('12306 ski convenience express', 'winter_ski_and_outdoor', 'logistics.rail.12306-ski-convenience-and-express', 'official_fact'),
+        ('高海拔 阶梯适应 非临床', 'winter-ski-and-outdoor', 'safety.altitude.itinerary-pacing-nonclinical', 'official_fact'),
+        ('high altitude acclimatization non-clinical', 'winter_ski_and_outdoor', 'safety.altitude.itinerary-pacing-nonclinical', 'official_fact'),
+        # 5. accessibility-senior-and-solo-travel (轮椅重点旅客预约 & 银发 120 国际医疗部)
+        ('12306 轮椅 特殊重点旅客预约', 'accessibility-senior-and-solo-travel', 'access.rail.12306-priority-passenger-booking', 'official_fact'),
+        ('12306 wheelchair priority passenger', 'accessibility_senior_solo', 'access.rail.12306-priority-passenger-booking', 'official_fact'),
+        ('银发 120 公立三甲国际医疗部', 'accessibility-senior-and-solo-travel', 'senior.emergency.120-and-public-international-medical-card', 'official_fact'),
+        # 6. attractions-booking-master (国家级博物馆 & 主题乐园护照预约)
+        ('三星堆博物馆 外籍护照 放票', 'attractions-booking-master', 'booking_rules.museum.sanxingdui-museum', 'official_fact'),
+        ('Universal Beijing Resort passport', 'booking_rules', 'booking_rules.park_show.universal-beijing-resort', 'official_fact'),
+        # 7. experiences-nightlife-family (亲子熊猫 & 景德镇陶溪川)
+        ('成都大熊猫繁育研究基地 分时预约', 'experiences-nightlife-family', 'experiences.family.chengdu-panda-base-official-guide', 'official_fact'),
+        ('Jingdezhen Taoxichuan Imperial Kiln', 'experiences_nightlife_family', 'experiences.art.jingdezhen-taoxichuan-sculpture-imperial-kiln', 'community_experience'),
+        # 8. living-and-expat-ops (工作许可 & 合法薪酬购汇)
+        ('外国人来华工作许可 证卡融合', 'living-and-expat-ops', 'living.permits.work-permit-ssc-integration-2024', 'official_fact'),
+        ('repatriating after-tax RMB salary SAFE', 'living_and_expat_ops', 'living.repatriation.legal-salary-fx-purchase-and-wire', 'official_fact'),
+    ],
+)
+def test_new_8_domains_representative_bilingual_retrieval(
+    query, domain, expected_top_id, expected_evidence_level
+):
+    hits = dk.search_domain_entries(query=query, domain=domain, as_of='2026-12-29', limit=5)
+    assert len(hits) >= 1
+    assert hits[0]['id'] == expected_top_id
+    assert hits[0]['evidence_level'] == expected_evidence_level
+    assert hits[0]['is_official'] is (expected_evidence_level == 'official_fact')
 
 
 def test_domain_city_region_and_exact_tags_filtering():
@@ -521,15 +619,23 @@ def test_domain_city_region_and_exact_tags_filtering():
     assert len(care_by_dir) == 45
     assert [e['id'] for e in care_by_dir] == [e['id'] for e in care_by_code]
 
-    booking_entries = dk.search_domain_entries(domain='booking_rules', limit=20, as_of='2026-12-29')
-    assert len(booking_entries) == 2
-    assert all(e['domain'] == 'booking_rules' for e in booking_entries)
+    booking_by_dir = dk.search_domain_entries(domain='attractions-booking-master', limit=100, as_of='2026-12-29')
+    booking_by_code = dk.search_domain_entries(domain='booking_rules', limit=100, as_of='2026-12-29')
+    assert len(booking_by_dir) == 64  # 62 in attractions-booking-master + 2 booking_rules entries in events-cruise-gba
+    assert [e['id'] for e in booking_by_dir] == [e['id'] for e in booking_by_code]
+    assert all(e['domain'] == 'booking_rules' for e in booking_by_code)
 
-    # Bilingual city aliases
-    sh_en = dk.search_domain_entries(city='shanghai', limit=200, as_of='2026-12-29')
-    sh_zh = dk.search_domain_entries(city='上海', limit=200, as_of='2026-12-29')
-    assert len(sh_en) >= 100
+    # Bilingual city aliases (including newly ingested ski/heritage/trade cities)
+    sh_en = dk.search_domain_entries(city='shanghai', limit=500, as_of='2026-12-29')
+    sh_zh = dk.search_domain_entries(city='上海', limit=500, as_of='2026-12-29')
+    assert len(sh_en) >= 180
     assert [e['id'] for e in sh_en] == [e['id'] for e in sh_zh]
+
+    for en_city, zh_city in (('altay', '阿勒泰'), ('jingdezhen', '景德镇'), ('daocheng', '稻城'), ('yiwu', '义乌')):
+        c_en = dk.search_domain_entries(city=en_city, limit=100, as_of='2026-12-29')
+        c_zh = dk.search_domain_entries(city=zh_city, limit=100, as_of='2026-12-29')
+        assert len(c_en) >= 2
+        assert [e['id'] for e in c_en] == [e['id'] for e in c_zh]
 
     hk_1 = dk.search_domain_entries(city='hong_kong', limit=100, as_of='2026-12-29')
     hk_2 = dk.search_domain_entries(city='hongkong', limit=100, as_of='2026-12-29')
@@ -572,15 +678,15 @@ def test_evidence_level_honesty_and_authority_ranking():
     assert all(lvl == 'official_fact' for lvl in levels[:first_community])
     assert all(lvl == 'community_experience' for lvl in levels[first_community:])
 
-    community_only = dk.search_domain_entries(evidence_level='community_experience', limit=200, as_of='2026-12-29')
-    assert len(community_only) == 139
+    community_only = dk.search_domain_entries(evidence_level='community_experience', limit=1000, as_of='2026-12-29')
+    assert len(community_only) == EXPECTED_COMMUNITY_EXPERIENCE_COUNT
     for item in community_only:
         assert item['evidence_level'] == 'community_experience'
         assert item['evidence_type'] == 'community_experience'
         assert item['is_official'] is False
 
-    official_only = dk.search_domain_entries(evidence_level='official_fact', limit=300, as_of='2026-12-29')
-    assert len(official_only) == 255
+    official_only = dk.search_domain_entries(evidence_level='official_fact', limit=1000, as_of='2026-12-29')
+    assert len(official_only) == EXPECTED_OFFICIAL_FACT_COUNT
     for item in official_only:
         assert item['evidence_level'] == 'official_fact'
         assert item['is_official'] is True
@@ -589,12 +695,12 @@ def test_evidence_level_honesty_and_authority_ranking():
 
 def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
     # On 2026-12-29 (check date), zero entries are expired.
-    fresh = dk.search_domain_entries(include_expired=False, as_of='2026-12-29', limit=500)
+    fresh = dk.search_domain_entries(include_expired=False, as_of='2026-12-29', limit=1000)
     assert len(fresh) == EXPECTED_TOTAL_ENTRIES
     assert all(e['is_expired'] is False for e in fresh)
 
     with_recheck = [e for e in fresh if e['needs_recheck_fields']]
-    assert len(with_recheck) >= 100
+    assert len(with_recheck) >= 200
 
     # Naive datetime MUST fail closed (aligned with cj_fact.visitor).
     with pytest.raises(dk.DomainKnowledgeError, match='timezone_aware_datetime_required'):
@@ -602,29 +708,40 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
     with pytest.raises(dk.DomainKnowledgeError, match='timezone_aware_datetime_required'):
         dk.get_entry_by_id('care.hospital.beijing-pumch-ims', as_of=datetime(2027, 1, 28, 12, 0))
 
+    # Just before earliest Shanghai expiry midnight (2027-01-21 15:59Z == 2027-01-21 23:59+08:00): zero expired!
+    before_jan22_utc = datetime(2027, 1, 21, 15, 59, tzinfo=timezone.utc)
+    active_before_jan22 = dk.search_domain_entries(include_expired=False, as_of=before_jan22_utc, limit=1000)
+    assert len(active_before_jan22) == EXPECTED_TOTAL_ENTRIES
+
+    # Across Shanghai midnight to 2027-01-22: Xiamen Gaoqi->Xiang'an relocation alert expires first.
+    jan22_utc = datetime(2027, 1, 21, 16, 30, tzinfo=timezone.utc)
+    jan22_sh = datetime(2027, 1, 22, 0, 30, tzinfo=ZoneInfo('Asia/Shanghai'))
+    res_jan22_utc = dk.search_domain_entries(include_expired=True, as_of=jan22_utc, limit=1000)
+    res_jan22_sh = dk.search_domain_entries(include_expired=True, as_of=jan22_sh, limit=1000)
+    assert [(e['id'], e['is_expired'], e['as_of']) for e in res_jan22_utc] == [
+        (e['id'], e['is_expired'], e['as_of']) for e in res_jan22_sh
+    ]
+    expired_jan22 = [e for e in res_jan22_utc if e['is_expired']]
+    assert [e['id'] for e in expired_jan22] == ['transit240h.airport.xmn-relocation-jan2027-and-kmg-changshui']
+
     # Same physical instant in UTC (2027-01-27 16:30Z) and Asia/Shanghai (2027-01-28 00:30+08:00)
     # MUST resolve identically to Shanghai date 2027-01-28.
     utc_instant = datetime(2027, 1, 27, 16, 30, tzinfo=timezone.utc)
     sh_instant = datetime(2027, 1, 28, 0, 30, tzinfo=ZoneInfo('Asia/Shanghai'))
-    mid_utc = dk.search_domain_entries(include_expired=True, as_of=utc_instant, limit=500)
-    mid_sh = dk.search_domain_entries(include_expired=True, as_of=sh_instant, limit=500)
+    mid_utc = dk.search_domain_entries(include_expired=True, as_of=utc_instant, limit=1000)
+    mid_sh = dk.search_domain_entries(include_expired=True, as_of=sh_instant, limit=1000)
     assert [(e['id'], e['is_expired'], e['as_of']) for e in mid_utc] == [
         (e['id'], e['is_expired'], e['as_of']) for e in mid_sh
     ]
     expired_on_jan28 = [e for e in mid_utc if e['is_expired']]
-    assert len(expired_on_jan28) >= 14
+    assert len(expired_on_jan28) == 23
     assert all(e['as_of'] == '2027-01-28' and e['expires_on'] <= '2027-01-28' for e in expired_on_jan28)
 
-    # Just before Shanghai midnight (2027-01-27 15:59Z == 2027-01-27 23:59+08:00): none of the 2027-01-28 entries expired yet!
-    before_midnight_utc = datetime(2027, 1, 27, 15, 59, tzinfo=timezone.utc)
-    active_before = dk.search_domain_entries(include_expired=False, as_of=before_midnight_utc, limit=500)
-    assert len(active_before) == EXPECTED_TOTAL_ENTRIES
-
     # Far future: all entries expired; include_expired=False returns empty.
-    far_all = dk.search_domain_entries(include_expired=True, as_of=date(2028, 1, 1), limit=500)
+    far_all = dk.search_domain_entries(include_expired=True, as_of=date(2028, 1, 1), limit=1000)
     assert len(far_all) == EXPECTED_TOTAL_ENTRIES
     assert all(e['is_expired'] is True for e in far_all)
-    assert dk.search_domain_entries(include_expired=False, as_of='2028-01-01', limit=500) == []
+    assert dk.search_domain_entries(include_expired=False, as_of='2028-01-01', limit=1000) == []
 
 
 @pytest.mark.parametrize(
@@ -643,7 +760,7 @@ def test_expiry_calculation_tz_aware_asia_shanghai_and_needs_recheck_fields():
         {'as_of': datetime(2027, 1, 1, 0, 0)},
         {'limit': 0},
         {'limit': -1},
-        {'limit': 501},
+        {'limit': 1001},
         {'limit': True},
         {'query': 'x' * 513},
         {'include_expired': 'yes'},
@@ -677,13 +794,17 @@ def test_load_domain_kb_fail_closed_on_corrupt_json(tmp_path):
 # ---------------------------------------------------------------------------
 
 def test_deploy_build_whitelist_and_dockerfile_include_domains_and_sourcing(tmp_path):
+    assert len(ALLOWED_DOMAIN_DIRS) == EXPECTED_TOTAL_DOMAINS
+    assert ALLOWED_DOMAIN_DIRS == frozenset(domainlib.DOMAIN_DIR_TO_CODE.keys())
+
     assert exported('knowledge/domains/index.v1.json') is True
     assert exported('knowledge/domains/schema.json') is True
     assert exported('knowledge/domains/domainlib.py') is True
-    assert exported('knowledge/domains/transport/airports-tier1-hubs.v1.json') is True
-    assert exported('knowledge/domains/transport/REPORT.md') is False
+    for d in sorted(EXPECTED_DOMAIN_COUNTS.keys()):
+        assert exported(f'knowledge/domains/{d}/sample-pack.v1.json') is True
+        assert exported(f'knowledge/domains/{d}/REPORT.md') is False
     assert exported('knowledge/domains/README.md') is False
-    assert exported('knowledge/domains/unapproved-batch3/foo.v1.json') is False
+    assert exported('knowledge/domains/unapproved-future-domain/foo.v1.json') is False
     assert exported('knowledge/sourcing/guangzhou.v1.json') is True
     assert exported('knowledge/sourcing/README.md') is False
     assert exported('knowledge/sourcing/validate.py') is False
@@ -696,8 +817,10 @@ def test_deploy_build_whitelist_and_dockerfile_include_domains_and_sourcing(tmp_
         'knowledge/domains/schema.json',
         'knowledge/domains/domainlib.py',
         'knowledge/domains/transport/airports-tier1-hubs.v1.json',
+        'knowledge/domains/transit-hubs-and-ports-240h/visa-free-240h-and-entry-matrix-2026.v1.json',
+        'knowledge/domains/winter-ski-and-outdoor/seasonal-calendar-and-gear-logistics.v1.json',
         'knowledge/domains/transport/REPORT.md',
-        'knowledge/domains/unapproved-batch3/foo.v1.json',
+        'knowledge/domains/unapproved-future-domain/foo.v1.json',
         'knowledge/sourcing/guangzhou.v1.json',
         'knowledge/sourcing/README.md',
         'knowledge/sourcing/validate.py',
@@ -719,7 +842,9 @@ def test_deploy_build_whitelist_and_dockerfile_include_domains_and_sourcing(tmp_
         'knowledge/domains/domainlib.py',
         'knowledge/domains/index.v1.json',
         'knowledge/domains/schema.json',
+        'knowledge/domains/transit-hubs-and-ports-240h/visa-free-240h-and-entry-matrix-2026.v1.json',
         'knowledge/domains/transport/airports-tier1-hubs.v1.json',
+        'knowledge/domains/winter-ski-and-outdoor/seasonal-calendar-and-gear-logistics.v1.json',
         'knowledge/sourcing/guangzhou.v1.json',
     ]
 

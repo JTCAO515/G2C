@@ -1,0 +1,988 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "kb27-driving-pets-family-and-expat-admin",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "living.driving.foreign-license-conversion-subject1",
+      "domain": "living_and_expat_ops",
+      "subtopic": "foreign_driver_license_conversion",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍驾照换领中国正式驾驶证：公安部令第172号、科目一外语考试与互认免试国名单",
+      "title_en": "Converting a Foreign Driver's License to a Full Chinese License: MPS Decree 172, Subject 1 Exam & Mutual-Recognition Countries",
+      "summary_zh": "依据公安部《机动车驾驶证申领和使用规定》（经公安部令第 172 号修订，2025 年 1 月 1 日起施行），持有效境外正式机动车驾驶证及 3 个月以上有效签证/居留证件的外籍人士，可向当地车管所申请换领中国正式小型汽车驾驶证（C1 手动挡 / C2 自动挡，初次发证有效期 6 年）。常规需提交护照/居留许可、临时住宿登记表、境外驾照原件及合规中文翻译件、医疗机构体检证明，并参加计算机**科目一**交通法规理论考试（满分 100 分、90 分合格；全国主要大城市车管所均支持英语考试，部分省会/直辖市涉外考场还支持法/德/日/韩/俄/西/阿等多语种）；持**法国、比利时、阿联酋、塞尔维亚**等与中国签署驾驶证互认换领协议国家的合规驾照者，可按双边协议免试换领对应小型汽车驾照。",
+      "summary_en": "Under China's Provisions on the Application and Use of Motor Vehicle Driving Licenses (as revised by MPS Decree No. 172, effective January 1, 2025), foreign nationals holding a valid foreign driver's license and a China visa/residence permit valid for >3 months may convert it to a full 6-year Chinese Class C1 (manual) or C2 (automatic) license at the local Vehicle Management Office (DMV / 车管所). Applicants submit their passport/residence permit, accommodation registration, foreign license + certified Chinese translation, and a medical exam, then pass the computerized **Subject 1** traffic-law theory test (90/100 to pass; English is widely supported in major cities, with additional languages available at select hubs). Holders of eligible licenses from bilateral mutual-recognition countries (**France, Belgium, UAE, Serbia**) qualify for exam-exempt direct exchange under treaty terms.",
+      "applicability": {
+        "who": "持有效境外正式驾照、计划在华长期自驾且持有有效居留证件或长期签证的外籍人士",
+        "when": "取得有效住宿登记及所需中文翻译件后，按当地车管所涉外窗口预约办理",
+        "conditions": [
+          "境外驾照必须在有效期内且属于正式驾驶证（学习驾照/临时驾照或国际驾照 IDP 本身均不可单独作为换领依据）",
+          "申请换领大型客货车（A/B 类）除科目一外还须考科目二和科目三；普通家用小型车（C1/C2）仅需考科目一（互认协议国免试）",
+          "外语语种支持以具体受理地车管所涉外考场系统配置为准（英语最普及，小语种建议预约前致电当地车管所确认）"
+        ],
+        "limitations": [
+          "中国内地居民持境外驾照换领还须核查取得驾照时在核发国/地区一年内累计居留满 90 日的要求；外籍公民按外籍换领标准核验居留与证件",
+          "各城市对“具备资质的翻译机构”及公证文本认可清单略有差异，务必先查阅当地车管所/交警网公告，避免白花翻译费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【准备翻译与照片】确认当地车管所认可的驾照中文翻译规范（通常须加盖具备资质的翻译公司公章及营业执照复印件，或公证处翻译件），并拍摄白底一寸免冠彩色驾照照片。",
+        "【体检与窗口受理】前往车管所指定或自助体检一体机/县级以上医疗机构完成《机动车驾驶人身体条件证明》（6 个月内有效），携护照、居留许可、住宿登记表、境外驾照原件及中文翻译件赴车管所涉外窗口受理。",
+        "【预约科目一外语考试】受理时明确选择考试语种（如英语）预约科目一上机考试；考前使用合规英文/中文题库熟悉中国交通标志、记分规则与让行法则，考取 90 分及以上即合格。",
+        "【当场或当日领证】科目一通过后，按窗口指引接受警示教育并宣誓领证（工本费通常约 10 元 + 科目一考试费，以当地财政核定为准）；若持法国/比利时/阿联酋/塞尔维亚互认驾照，核验协议材料后免试直接制证。"
+      ],
+      "actionable_steps_en": [
+        "[Prepare Certified Translation & Photos] Check your city DMV's accepted translation format (typically stamped by a licensed PRC translation agency with business-license copy, or notarized) and obtain white-background 1-inch ID photos.",
+        "[Medical Exam & DMV Filing] Complete the driver physical exam (valid 6 months) at an approved clinic or DMV self-service kiosk, then submit your passport, residence permit, accommodation registration, foreign license, and translation at the DMV foreign-affairs counter.",
+        "[Take Subject 1 in English/Foreign Language] Select your preferred exam language (English is standard in major hubs; verify minor languages beforehand) and score >=90/100 on the computerized traffic-law test.",
+        "[Collect Full 6-Year License] After passing (or immediately upon verification for exam-exempt mutual-recognition licenses from France, Belgium, UAE, or Serbia), complete the brief oath/orientation and collect your full Chinese C1/C2 driver's license."
+      ],
+      "pitfalls_or_warnings": [
+        "中国大陆**不承认国际驾照（IDP）**，切勿仅凭海外驾照 + 国际驾照 IDP 直接上路，否则等同于“无证驾驶”，将面临罚款、拘留及保险全额拒赔！",
+        "部分国家/州的纸质驾照未注明准驾车辆挡位或最高座位数，翻译件须如实依据核发地法规对应标注，切勿私自涂改或夸大准驾车型。"
+      ],
+      "structured_facts": {
+        "latest_decree": "公安部令第172号（修订《机动车驾驶证申领和使用规定》，2025年1月1日起施行）",
+        "idp_recognized_in_mainland_china": false,
+        "c1_c2_required_exam": "科目一理论考试（满分100分，90分合格）",
+        "mutual_recognition_exempt_countries": [
+          "法国",
+          "比利时",
+          "阿联酋",
+          "塞尔维亚"
+        ],
+        "initial_license_validity_years": 6,
+        "local_exam_and_card_fee_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://ga.sz.gov.cn/ZWGK/ZCFG/ZCJD/content/post_12054066.html",
+          "publisher": "深圳市公安局官网（公安部令第172号政策解读）",
+          "tier": "S1",
+          "excerpt": "官方发布公安部令第172号修改《机动车驾驶证申领和使用规定》，自2025年1月1日起施行。"
+        },
+        {
+          "url": "https://www.mps.gov.cn/n2256342/n6594994/c8090169/content.html",
+          "publisher": "中华人民共和国公安部官网",
+          "tier": "S1",
+          "excerpt": "官方明确中国已与法国、比利时、阿联酋、塞尔维亚等国实现驾驶证互认换领。"
+        },
+        {
+          "url": "https://zdb.beijing.gov.cn/zwgk/tzgg/202503/P020250514822595020461.pdf",
+          "publisher": "北京市政务公开文件（2025年境外驾照换领指引）",
+          "tier": "S1",
+          "excerpt": "官方列明境外驾照换领中国驾驶证身份证明、身体条件证明、翻译文本与照片材料清单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "local_exam_and_card_fee_cny"
+      ]
+    },
+    {
+      "id": "living.driving.temporary-driving-permit-airports-dmv",
+      "domain": "living_and_expat_ops",
+      "subtopic": "temporary_driving_permit_rules",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "shenzhen",
+        "guangzhou",
+        "chengdu",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "机场与车管所免试申领《临时机动车驾驶许可》：有效期（3个月/1年）、机场窗口与租车边界",
+      "title_en": "Temporary Motor Vehicle Driving Permit at Airports & DMVs: Validity (3 Mo / 1 Yr), Locations & Rental-Car Limits",
+      "summary_zh": "针对短期入境停留且不便参加科目一考试的境外驾照持有人，中国公安交管部门推行免予考试、免予体检的**《临时机动车驾驶许可》**便利措施：入境短期停留（3 个月以内）可申领有效期最长 **3 个月** 的临时许可；停居留时间超过 3 个月的，有效期可延长至 **不超过 1 年**（且不超过签证/居留许可及境外驾照有效期），有效期内可多次入境使用。北京首都机场 T3 一层、北京大兴机场航站楼二层、上海浦东机场（沪航路 805 号）与虹桥机场（空港一路 201 号）等枢纽均设有官方车管办证服务站，工本费一般为 10 元/证。**核心法定边界**：临时驾驶许可仅限驾驶符合准驾车型的**租赁中国机动车或临时入境自有机动车**，且驾车时必须与境外驾照原件及中文翻译件同时随身携带。",
+      "summary_en": "Short-term foreign visitors with a valid overseas driver's license can obtain a **Temporary Motor Vehicle Driving Permit (临时机动车驾驶许可)** with **no written exam and no medical check** (standard card fee CNY 10). Validity is up to **3 months** for short stays, or up to **1 year** if your stay/residence permit exceeds 3 months (capped by your visa/permit and home license expiry; reusable across multiple entries while valid). Dedicated airport DMV stations operate at Beijing Capital T3, Beijing Daxing, Shanghai Pudong (805 Huhang Rd), and Shanghai Hongqiao (201 Konggang 1st Rd), alongside municipal DMVs nationwide. **Critical legal boundary**: a Temporary Permit authorizes driving ONLY **rented PRC vehicles** (or temporarily imported vehicles) of matching class—and must always be carried together with your original foreign license and Chinese translation.",
+      "applicability": {
+        "who": "持有效境外小型汽车/摩托车驾驶证、临时来华商旅或短期居留且拟合法租车自驾的境外人员",
+        "when": "抵境后在机场车管服务站或各地市车管所工作时间办理（材料齐全通常可当场制证）",
+        "conditions": [
+          "须提交：有效入出境身份证件（护照及有效签证/免签入境章）、有效境外机动车驾驶证原件及符合要求的中文翻译文本、2 张一寸白底免冠彩照（部分窗口现场拍）",
+          "按公安部便利措施，申领小型汽车或摩托车临时驾驶许可免予体检、免予科目一考试，但现场通常需参加简短道路交通安全法律法规学习/观看警示教育视频"
+        ],
+        "limitations": [
+          "机场车管服务站的每日开放时间与周末/节假日排班可能动态调整，落地前务必核对当地交管局最新营业时间",
+          "临时驾驶许可不可用于驾驶未办理正规租赁合同的普通私人车辆（具体租车协议要求见租车平台规定）；长期常住建议直接考科目一换领 6 年正式驾照"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【出发前备妥翻译件】在赴华前或抵华后提前备好境外驾照的规范中文翻译件与一寸白底免冠照片 2 张（部分机场窗口现场支持合规辅助翻译或自助拍照，但提前备好最省时）。",
+        "【前往机场或市区车管站】抵京可前往首都机场 T3 航站楼一层或大兴机场二层西出口车管服务站；抵沪可前往浦东机场沪航路 805 号或虹桥机场空港一路 201 号国际机场交警支队办证窗口；广州、深圳、成都等地可通过“交管12123”或当地交警官微查询涉外车管所网点办理。",
+        "【现场学习并领证】提交护照、境外驾照及翻译件，完成现场交通安全法规教育后缴纳约 10 元工本费，即可领取纸质/塑封《临时机动车驾驶许可》。",
+        "【合法租车上路】前往正规租车公司（提车须出示护照原件 + 临时机动车驾驶许可 + 境外驾照原件及翻译件 + 本人名下信用卡/押金），上路驾驶全程务必同时随身携带临时许可与境外驾照原件。"
+      ],
+      "actionable_steps_en": [
+        "[Prepare Translation Ahead] Prepare a clear Chinese translation of your foreign license and two 1-inch white-background photos before visiting the DMV counter to minimize wait time.",
+        "[Visit Airport or City DMV] Use airport stations where open—Beijing Capital T3 1F, Beijing Daxing 2F West Exit, Shanghai Pudong (805 Huhang Rd), or Shanghai Hongqiao (201 Konggang 1st Rd)—or visit the municipal foreign-affairs DMV office in Guangzhou, Shenzhen, Chengdu, or other cities.",
+        "[Complete Orientation & Collect] Submit your passport, foreign license, and translation, watch the brief traffic safety orientation video, pay the CNY 10 fee, and receive your Temporary Driving Permit (often same-day).",
+        "[Rent & Drive Compliantly] Present passport + Temporary Permit + original foreign license + translation + credit card deposit at licensed car-rental agencies, and carry both the Temporary Permit and your original foreign license whenever driving."
+      ],
+      "pitfalls_or_warnings": [
+        "仅持临时驾驶许可却未随身携带“境外驾照原件”开车被交警查验，可能无法完整核验准驾资格——务必将两证放在一起随车携带。",
+        "不要盲目以为 24 小时落地任何航班都能直接在机场柜台立等可取——多数机场车管服务站仅在白天工作时间对外办公，红眼航班抵达需次日或赴市区车管所办理。"
+      ],
+      "structured_facts": {
+        "exam_required": false,
+        "medical_check_required_for_small_cars": false,
+        "validity_short_stay": "最长3个月",
+        "validity_over_3_months_stay": "最长不超过1年（有效期内可多次入境使用）",
+        "verified_card_fee_cny": 10,
+        "verified_airport_counters": [
+          "北京首都国际机场T3航站楼一层车管服务站",
+          "北京大兴国际机场航站楼二层国内到达西出口向西100米车管服务站",
+          "上海浦东国际机场交警支队办证窗口（沪航路805号）",
+          "上海虹桥国际机场交警支队办证窗口（空港一路201号）"
+        ],
+        "permitted_vehicles": "仅限符合准驾车型的中国租赁机动车或临时入境机动车",
+        "airport_counter_daily_hours": null
+      },
+      "sources": [
+        {
+          "url": "https://jtgl.beijing.gov.cn/jgj/93950/jwgk/jsrgl/203470/index.html",
+          "publisher": "北京市公安局公安交通管理局官网",
+          "tier": "S1",
+          "excerpt": "官方发布首都机场T3及大兴机场车管服务站办理临时机动车驾驶许可所需材料（护照、境外驾照及中文翻译、照片）及10元工本费标准。"
+        },
+        {
+          "url": "https://zwdt.sh.gov.cn/govPortals/bsfw/item/ae8eba1d-3550-4eb8-9c0d-d08b5d669ef0",
+          "publisher": "上海市“一网通办”总门户",
+          "tier": "S1",
+          "excerpt": "官方公布上海浦东机场（沪航路805号）与虹桥机场（空港一路201号）临时机动车驾驶许可受理点、10元工本费与办结规则。"
+        },
+        {
+          "url": "https://fdi.mofcom.gov.cn/resource/pdf/wx2024/2024CN.pdf",
+          "publisher": "中华人民共和国商务部《外国商务人士在华工作生活指引》",
+          "tier": "S1",
+          "excerpt": "官方指引明确短期停留申领3个月、停居留超3个月可延长至不超过1年的临时机动车驾驶许可，有效期内可多次入境使用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_counter_daily_hours"
+      ]
+    },
+    {
+      "id": "living.driving.community-car-rental-and-license-tradeoffs",
+      "domain": "living_and_expat_ops",
+      "subtopic": "driving_practical_tradeoffs_community",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍社区自驾实操权衡：临时驾驶许可租车限制 vs 直接考科目一拿 6 年正式驾照",
+      "title_en": "Expat Driving Tradeoffs: Temporary Permit Rental Limits vs. Taking Subject 1 for a Full 6-Year License",
+      "summary_zh": "【社区实操经验，非官方规则】根据在华外籍常住者（Reddit `r/chinalife` 社区）大量亲身对比，尽管临时机动车驾驶许可无需考试看似省事，但其法定用途严格受限于“租赁车辆”且部分中小租车门店或亲友借车场景容易产生核验与保险理赔争议；相比之下，持长期居留许可的外籍常住人士只需花几天刷英文科目一题库、通过 90 分机考，即可用极低成本拿到 6 年期中国正式驾照，不仅能合法驾驶私家车/公司车/任意租车平台车辆，也便于后续购买车辆与使用“交管12123”处理违章。",
+      "summary_en": "[Community practical experience, not official policy] Expats on r/chinalife widely advise long-term residents holding a Residence Permit to skip temporary permits and invest a few days studying the English Subject 1 question bank to earn a full 6-year Chinese driver's license. While Temporary Permits are great for short trips using rental cars, they legally restrict you from driving privately owned vehicles of friends/family and occasionally trigger extra verification at smaller rental desks—whereas a full C1/C2 license unlocks unrestricted domestic driving, car ownership, and smoother insurance compliance.",
+      "applicability": {
+        "who": "持有中国长期居留许可、犹豫申领临时许可还是直接换领正式中国驾照的外籍常住人士",
+        "when": "计划在华租车自驾、购车或长期出行前",
+        "conditions": [
+          "仅在华短期旅游或停留不足 90 天且不具备居留许可者，仅适用临时驾驶许可",
+          "中国对酒后驾驶与醉酒驾驶实行“零容忍”严刑重罚（血液酒精含量 >=20mg/100ml 即属酒驾、>=80mg/100ml 构成危险驾驶刑事犯罪），任何驾照均绝对不可心存侥幸"
+        ],
+        "limitations": [
+          "本条目为外籍社区实操经验总结（S3），不构成法律意见或租车平台商业推荐；不同租车公司对护照新户押金、信用预授权及临时许可受理政策须下单前直接向客服核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【判断居留时长选型】在华停留 <=3 个月且偶发自驾选“临时机动车驾驶许可”；持工作/团聚/学习居留许可计划常住 >=6 个月，强烈建议直接刷题考英语科目一换领 6 年正式 C1/C2 驾照。",
+        "【租车提前双确认】使用国内主流租车平台（如一嗨、神州或正规国际连锁）下单前，先联系人工客服确认“外籍护照 + 临时驾驶许可（或中国正式驾照）”提车所需的信用押金冻结方式（部分门店需实体信用卡或较高额度预授权）。",
+        "【严格遵守严苛交规】牢记中国右舵/左舵规则为靠右行驶、高速限速监控密集、礼让斑马线行人、严禁占用应急车道，以及绝对零容忍的酒驾/醉驾红线（饮酒后直接叫正规代驾或网约车）。"
+      ],
+      "actionable_steps_en": [
+        "[Pick the Right Track] Choose a Temporary Driving Permit for short visits <=3 months; if you hold a Residence Permit for >=6 months, invest a few evenings studying the English Subject 1 test to obtain a full 6-year Chinese license.",
+        "[Pre-Verify Car Rental Policies] Before booking a rental car, message customer service to confirm passport + Temporary Permit (or full license) acceptance and required credit-card security deposit holds.",
+        "[Respect Strict Enforcement] Observe strict camera-enforced speed limits, pedestrian crosswalk right-of-way, emergency-lane bans, and China's zero-tolerance drunk-driving laws (always book a designated driver '代驾' or ride-hail after any alcohol)."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿持临时驾驶许可借开中国朋友或同事的私家车——一旦发生交通事故，可能因超许可限定车辆范围触发交警处罚与商业车险拒赔风险。",
+        "英语科目一题库部分题目中文直译生硬，备考时建议多做整套模拟题熟悉固定英文译法，切忌仅凭欧美驾校直觉裸考。"
+      ],
+      "structured_facts": {
+        "is_official_policy": false,
+        "recommended_for_long_term_residents": "直接参加科目一考试换领6年正式C1/C2驾照",
+        "zero_tolerance_dui_warning": true,
+        "rental_company_exact_deposit_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1kr3dvn/temporary_drivers_permit/",
+          "publisher": "Reddit r/chinalife（外籍常住社区驾驶经验贴）",
+          "tier": "S3",
+          "excerpt": "外籍驾驶人讨论临时驾驶许可仅限租车的边界限制、车管所警示视频流程以及长居者直接考科目一换正式驾照的优势。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "rental_company_exact_deposit_cny"
+      ]
+    },
+    {
+      "id": "living.pets.gacc-import-designated-vs-nondesignated-countries",
+      "domain": "living_and_expat_ops",
+      "subtopic": "gacc_pet_import_requirements",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "携带宠物猫/犬入境中国海关总署（GACC）最新现行要求：指定国家 vs 非指定国家免隔离条件",
+      "title_en": "Importing Pet Dogs & Cats to China (GACC Announcement 2019 No. 5): Designated vs. Non-Designated Countries",
+      "summary_zh": "依据现行有效的海关总署公告 2019 年第 5 号《关于进一步规范携带宠物入境检疫监管工作的公告》，旅客携带入境的宠物仅限家庭驯养的**犬或猫**，且**每人每次限带 1 只**。所有入境宠物均须具备符合国际标准 **ISO 11784 / 11785** 的 15 位数字电子芯片、输出国官方动物检疫机构出具的有效检疫证书以及有效的狂犬病疫苗接种证书。免于 30 天隔离检疫的核心分流规则为：① 来自 **19 个指定国家或地区**（新西兰、澳大利亚、斐济、法属波利尼西亚、美国夏威夷、美国关岛、牙买加、冰岛、英国、爱尔兰、列支敦士登、塞浦路斯、葡萄牙、瑞典、瑞士、日本、新加坡、中国香港、中国澳门）的宠物，具备有效芯片且现场检疫合格即可直接免隔离放行；② 来自**非指定国家或地区**（含美国本土、加拿大、德国、法国等其余全部国家/地区）的宠物，除芯片与官方证书外，还必须额外提供**海关总署采信实验室**出具的**狂犬病抗体滴度检测报告（>= 0.5 IU/ml）**，经现场检疫合格方可免于隔离。",
+      "summary_en": "Under active GACC Announcement 2019 No. 5, inbound travelers may bring **only pet dogs or cats**, strictly limited to **1 pet per passenger passport per entry**. All pets require an **ISO 11784/11785 15-digit numeric microchip**, an official veterinary health/quarantine certificate issued by the exporting government authority, and a valid rabies vaccination certificate. For exemption from 30-day quarantine: (1) pets from **19 Designated Countries/Regions** (New Zealand, Australia, Fiji, French Polynesia, Hawaii, Guam, Jamaica, Iceland, UK, Ireland, Liechtenstein, Cyprus, Portugal, Sweden, Switzerland, Japan, Singapore, Hong Kong, Macao) need only a valid microchip, official certificates, and passing on-site inspection; (2) pets from **Non-Designated Countries/Regions** (including mainland USA, Canada, EU mainland states such as Germany/France, etc.) must ALSO provide a **rabies antibody titer test report (>= 0.5 IU/ml)** from a **GACC-accredited laboratory** plus valid rabies vaccinations to qualify for quarantine exemption.",
+      "applicability": {
+        "who": "计划随身托运或客舱携带家庭宠物犬/猫入境中国内地的外籍及中国籍旅客",
+        "when": "赴华行程启动前至少提前 3–6 个月规划（非指定国家因狂犬病免疫及采血送检周期需留足充足提前量）",
+        "conditions": [
+          "每人（每本护照）每次仅限携带 1 只犬或猫入境；超出数量将被海关依法限期退回或销毁",
+          "非指定国家宠物的狂犬病抗体滴度检测采血时间须在有效狂犬病疫苗接种之后（通常要求两次狂犬疫苗或符合海关总署公告附件采血时序要求），且抗体检测报告有效期自采血日起通常为 1 年（期间须确保狂犬病疫苗持续在有效期内不得断档）",
+          "导盲犬、导听犬、搜救犬具备有效芯片并附使用者证明和专业训练证明且现场检疫合格的，不受来源国限制直接免于隔离"
+        ],
+        "limitations": [
+          "海关总署采信的境外狂犬病抗体检测实验室名单与出发国官方健康证书（通常在出境前 14 天内由官方兽医签发背书）时效要求极为严格，出发前务必登录海关总署官网核对最新采信实验室名录与航司活体宠物运输条款",
+          "本条目为入境行政检疫规则参考，不涉及宠物临床诊疗建议"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【第一步：确认来源地分类】核对宠物出发国/地区是否属于海关总署列明的 19 个指定国家/地区；注意美国夏威夷与关岛属指定地区，但美国本土 48 州及阿拉斯加属于“非指定国家”。",
+        "【第二步：植入 ISO 芯片与疫苗免疫】带宠物至持牌兽医植入符合 ISO 11784/11785 标准的 15 位纯数字电子芯片（若为非标芯片须自备专用读卡器），并按海关要求完成狂犬病灭活疫苗接种（保留完整含芯片号、疫苗批号、接种日期及有效期的官方疫苗接种证书）。",
+        "【第三步：非指定国家加做抗体滴度检测】在确保芯片已植入且狂犬病疫苗合规生效后采血，将血清寄送至**海关总署采信实验室名单**内的正规实验室进行狂犬病抗体滴度检测，取得滴度 >= 0.5 IU/ml 的原始检测报告。",
+        "【第四步：出境前办理官方检疫证书并申报】在乘机前规定窗口（通常 14 天内）由输出国官方动物检疫机构（如美国 USDA、欧盟官方兽医等）签发官方检疫证书，抵华口岸后走海关申报通道如实提交全部原件并填写《携带入境宠物信息登记表》。"
+      ],
+      "actionable_steps_en": [
+        "[Step 1: Verify Country Classification] Check whether your departure point is among GACC's 19 Designated Countries/Regions (note: Hawaii and Guam are designated, while the mainland US is Non-Designated).",
+        "[Step 2: ISO Microchip & Rabies Vaccination] Implant an ISO 11784/11785 15-digit numeric microchip (or carry a compatible reader if non-ISO) and complete compliant rabies vaccination(s) with full documentation showing microchip number, vaccine batch, date, and validity.",
+        "[Step 3: Rabies Antibody Titer Test (Non-Designated)] Draw blood after compliant rabies vaccination and submit the sample strictly to a **GACC-accredited laboratory** to obtain an original titer report showing >= 0.5 IU/ml.",
+        "[Step 4: Official Health Certificate & Customs Declaration] Obtain government veterinary endorsement within the required pre-departure window (commonly within 14 days of entry), fly to China, declare the pet at the Customs Red Channel, and present all original certificates."
+      ],
+      "pitfalls_or_warnings": [
+        "【致命误区】① 一人带两只猫/犬入境必然超限被拒（多只宠物须由多位同行人分别按每人 1 只携带，或走正规商业货运代理清关）；② 芯片植入时间晚于狂犬病疫苗接种日期或抗体采血日期，会导致海关认定该疫苗/检测无法核验对应同一只宠物而被判不合格！",
+        "严禁将非采信实验室的抗体报告当作合格报告使用——出发前务必对照海关总署最新公布名单逐字核验实验室名称与所在国。"
+      ],
+      "structured_facts": {
+        "policy_document": "海关总署公告2019年第5号（截至2026年持续作为核心现行检疫标准执行）",
+        "eligible_species": [
+          "犬 (Dogs)",
+          "猫 (Cats)"
+        ],
+        "max_pets_per_passenger": 1,
+        "microchip_standard": "ISO 11784 / ISO 11785（15位纯数字）",
+        "designated_countries_count": 19,
+        "designated_countries_list": [
+          "新西兰",
+          "澳大利亚",
+          "斐济",
+          "法属波利尼西亚",
+          "美国夏威夷",
+          "美国关岛",
+          "牙买加",
+          "冰岛",
+          "英国",
+          "爱尔兰",
+          "列支敦士登",
+          "塞浦路斯",
+          "葡萄牙",
+          "瑞典",
+          "瑞士",
+          "日本",
+          "新加坡",
+          "中国香港",
+          "中国澳门"
+        ],
+        "non_designated_titer_threshold": ">= 0.5 IU/ml（须由海关总署采信实验室出具）",
+        "latest_accredited_lab_list_dynamic": null
+      },
+      "sources": [
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/201904/30/439338/article.html",
+          "publisher": "中国政府网（转发海关总署公告2019年第5号官方解读）",
+          "tier": "S1",
+          "excerpt": "官方发布海关总署2019年第5号公告自2019年5月1日起施行，规定每人限带1只犬/猫及指定与非指定国家分类检疫免隔离规则。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/lawsandpolicies/202104/t20210407_2346645.html",
+          "publisher": "北京市政府英文官网（转载海关总署携带宠物入境检疫要求）",
+          "tier": "S1",
+          "excerpt": "官方英文列明19个指定国家/地区完整名单、ISO 11784/11785 15位电子芯片、非指定国家 >=0.5 IU/ml 采信实验室狂犬病抗体滴度检测及退回/销毁红线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "latest_accredited_lab_list_dynamic"
+      ]
+    },
+    {
+      "id": "living.pets.gacc-quarantine-ports-and-banned-breeds",
+      "domain": "living_and_expat_ops",
+      "subtopic": "pet_quarantine_ports_and_local_dog_laws",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "进境宠物 10 个具备隔离检疫条件口岸名单及北上深城市禁养犬/养犬登记法规",
+      "title_en": "China's 10 Designated Pet Quarantine Ports & Municipal Dog Registration / Banned Breed Laws (BJ/SH/SZ)",
+      "summary_zh": "宠物入境后涉及两道关键监管：一是**口岸隔离红线**，符合免隔离条件的宠物可从任意开放口岸入境；但若不符合免隔离条件（如缺采信实验室抗体报告或现场检疫需隔离 30 天），**仅允许从海关总署公布的 10 个具备隔离检疫设施的口岸入境**（北京首都机场、北京西站、上海浦东机场、上海虹桥机场、上海火车站、上海国际客运中心、吴淞口国际邮轮码头、乌鲁木齐地窝堡机场、阿拉山口、广州白云机场），从其余口岸入境且需隔离的将被依法限期退回或销毁。二是**落地养犬合规**，北京、上海、深圳等重点城市均实行强制狂犬病免疫、养犬登记及严格的**烈性犬/大型犬禁养名录**（如北京重点管理区对非烈性犬亦限制成年体高不超过 35 厘米且一户一犬），带大型犬赴华前务必提前核查居住城市禁养清单。",
+      "summary_en": "Two crucial pet-compliance gates apply upon arrival in China: (1) **Quarantine Port Rule**—pets meeting full quarantine-exemption rules may enter through any open port, but any pet requiring 30-day quarantine MUST enter strictly through one of GACC's **10 designated quarantine-facility ports** (Beijing Capital Airport, Beijing West Railway Station, Shanghai Pudong Airport, Shanghai Hongqiao Airport, Shanghai Railway Station, Shanghai International Passenger Transport Center, Wusongkou Cruise Terminal, Urumqi Diwopu Airport, Alashankou, and Guangzhou Baiyun Airport); arriving without exemption at a non-designated port results in return or destruction. (2) **Local Dog Laws**—cities like Beijing, Shanghai, and Shenzhen enforce mandatory rabies vaccination, dog licensing, and strict **banned/dangerous breed lists** (e.g., Beijing's key management zones cap adult dog height at <=35 cm and 1 dog per household).",
+      "applicability": {
+        "who": "携带宠物犬/猫入境中国并计划在北上广深等重点城市长期饲养的外籍居民",
+        "when": "规划赴华入境口岸及租房前（决定能否合法落户饲养特定犬种）",
+        "conditions": [
+          "即便宠物满足免隔离条件，若对单证合规性存疑，优先选择上述 10 个具备隔离检疫条件的口岸入境（如首都机场、浦东机场、白云机场）可保留 30 天隔离兜底，避免直接退运",
+          "犬只抵华入住后，须按居住地养犬管理条例定期至指定宠物医院接种狂犬病疫苗、办理养犬登记证/电子犬牌，外出严格牵绳并清理排泄物"
+        ],
+        "limitations": [
+          "各城市禁养犬品种名录、重点管理区与一般管理区范围（如北京五环内外、上海城市化地区）及年度养犬管理服务费标准均由地方人大/公安/城管部门单独公布，务必在带犬赴华前核查拟居城区最新名录"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【选对入境口岸】带宠物飞中国优先落地具备隔离设施的国际航空枢纽（北京首都机场、上海浦东/虹桥机场、广州白云机场），切勿在未 100% 锁定免隔离全套原件前盲目选择无隔离设施的口岸。",
+        "【行前核对禁养犬与身高红线】拟带犬赴北京（重点管理区限高 35 厘米、禁养烈性及大型犬）、上海（严禁烈性犬、城市化地区一户一犬）或深圳（公布 20 余种禁养烈性犬清单）居住的，出发前必须核对犬种与成年肩高是否合规，避免入境后无法办证。",
+        "【租房写入养宠条款】签租房合同前务必征得房东书面同意养宠并写入补充条款。",
+        "【落地及时办狗证】抵华安顿后尽早携带护照、租房合同、宠物免疫证明前往属地公安（北京/上海）或城管街道办（深圳）渠道完成本地养犬登记并领取犬牌。"
+      ],
+      "actionable_steps_en": [
+        "[Choose a Safe Entry Hub] Fly pets into a GACC-designated quarantine-capable hub (Beijing Capital, Shanghai Pudong/Hongqiao, or Guangzhou Baiyun) so that even if a paperwork glitch prevents exemption, 30-day quarantine remains an option instead of mandatory return.",
+        "[Verify Breed & Height Limits Before Flying] Check your destination city's banned breed list and height limits before bringing a dog—e.g., Beijing key zones restrict adult height to <=35 cm and 1 dog/household; Shanghai and Shenzhen enforce strict dangerous-breed bans.",
+        "[Secure Written Landlord Consent] Obtain explicit written permission to keep pets in your lease contract before signing.",
+        "[Register Locally After Arrival] Promptly complete local rabies registration and dog licensing via the municipal police (Beijing/Shanghai) or urban-management/subdistrict portal (Shenzhen), and always leash dogs outdoors."
+      ],
+      "pitfalls_or_warnings": [
+        "金毛、拉布拉多、哈士奇等在欧美常见温顺大型犬，虽非攻击性烈性犬，但在**北京重点管理区（中心城区）因成年体高超过 35 厘米**仍无法办证饲养，带大型犬赴京前务必提前核实居住区域是否属于重点管理区！",
+        "深圳宝安机场、成都天府机场、北京大兴机场并不在 2019 年第 5 号公告附件的 10 个隔离设施口岸名单内，若宠物不符合免隔离条件切勿从这些口岸强行入境。"
+      ],
+      "structured_facts": {
+        "designated_quarantine_ports_count": 10,
+        "designated_quarantine_ports": [
+          "北京首都机场",
+          "北京西站",
+          "上海虹桥国际机场",
+          "上海浦东国际机场",
+          "上海火车站",
+          "上海国际客运中心",
+          "吴淞口国际邮轮码头",
+          "乌鲁木齐地窝堡国际机场",
+          "阿拉山口",
+          "广州白云国际机场"
+        ],
+        "beijing_key_zone_dog_height_limit_cm": 35,
+        "quarantine_duration_days_if_required": 30,
+        "local_annual_dog_license_fee_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://german.beijing.gov.cn/government/lawsandpolicies/202111/P020211112389581286302.doc",
+          "publisher": "北京市人民政府外文官网（转载海关总署具备进境宠物隔离检疫条件口岸名单）",
+          "tier": "S1",
+          "excerpt": "官方列出全国10个具备进境宠物隔离检疫设施的口岸名单（含首都机场、浦东/虹桥机场、白云机场等）。"
+        },
+        {
+          "url": "https://banshi.beijing.gov.cn/pubtask/bhyjs/dog/dog.html",
+          "publisher": "北京市政务服务网（养犬登记办事指南）",
+          "tier": "S1",
+          "excerpt": "官方明确北京市重点管理区一户一犬、禁养烈性犬及体高超过35厘米大型犬、狂犬病强制免疫与养犬登记制度。"
+        },
+        {
+          "url": "https://www.shanghai.gov.cn/nw42237/20200823/0001-42237_1211836.html",
+          "publisher": "上海市人民政府官网（上海市养犬管理条例）",
+          "tier": "S1",
+          "excerpt": "官方公布上海市养犬登记、城市化地区每户限养一条、烈性犬禁养及狂犬病强制免疫规定。"
+        },
+        {
+          "url": "https://cgj.sz.gov.cn/zwgk/ztzl/ztzl1/wmyq/glbf/content/post_9964521.html",
+          "publisher": "深圳市城市管理和综合执法局官网",
+          "tier": "S1",
+          "excerpt": "官方明确深圳市养犬登记、犬只电子芯片标识、禁养烈性犬名录及外出牵绳文明养犬规范。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "local_annual_dog_license_fee_cny"
+      ]
+    },
+    {
+      "id": "living.social-insurance.mandatory-expat-participation-rules",
+      "domain": "living_and_expat_ops",
+      "subtopic": "expat_social_insurance_and_withdrawal",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍在华就业强制参加社会保险（人社部令第16号）与离境个人账户保留/一次性退保规则",
+      "title_en": "Mandatory Social Insurance for Foreign Employees (MOHRSS Decree 16) & Departure Account Withdrawal Rules",
+      "summary_zh": "依据人力资源和社会保障部令第 16 号《在中国境内就业的外国人参加社会保险暂行办法》，在中国境内依法获得工作许可与居留证件（或持永久居留证）并受雇于境内企业或被境外雇主派遣至境内分支机构工作的外籍人员，依法应当参加中国职工基本养老、基本医疗、工伤、失业和生育五项社会保险（除符合双边社保互免协定可免缴对应险种外）。依据该办法第五条，外籍参保人在达到法定领取养老金年龄前离境的，可自主二选一：① **保留个人账户**（日后再来华就业缴费年限可累计合并计算）；或 ② **本人书面申请终止社会保险关系**，将其社会保险**个人账户储存额一次性支付给本人**（通常为养老及医保个人账户余额，不含企业统筹账户部分）。",
+      "summary_en": "Under MOHRSS Decree No. 16 (Interim Measures for the Participation in Social Insurance of Foreigners Employed in China), foreign nationals legally working in Mainland China (whether hired locally or seconded by an overseas parent to a PRC branch/entity) must enroll in China's 5 social insurances—pension, medical, work-injury, unemployment, and maternity—unless exempted on specific branches under a bilateral social security treaty. Under Article 5, foreign workers departing China before retirement age have two options: (1) **preserve their personal account** so contribution years combine if they return to work in China later; or (2) **submit a written application to terminate the social insurance relationship** and receive a **lump-sum payout of their personal account balance** (employee-side individual account funds; employer pooled funds are not refunded).",
+      "applicability": {
+        "who": "在中国内地合法受雇并缴纳社会保险的外籍员工（含拟永久离境结算社保者）",
+        "when": "入职办理社保参保起至离职/离境办理账户处置全周期",
+        "conditions": [
+          "用人单位须自办理就业证件之日起 30 日内为外籍员工办理社会保险登记",
+          "申请永久离境一次性提取个人账户余额时，须已办妥离职手续、取得《外国人来华工作许可注销证明》且仍持有本人有效的中国境内银行卡用于接收退保打款"
+        ],
+        "limitations": [
+          "各地历史执行口径曾存在区域差异（例如上海曾允许协商自愿参保但 2021 年起已逐步与全国强制参保口径接轨），具体缴费基数上下限、个人/单位费率及医疗保险个人账户结清细则以参保地社保中心最新执行口径为准",
+          "住房公积金（Housing Provident Fund）独立于“五险”之外，外籍员工是否缴存及离境提取（可同时提取个人+单位双边缴存余额）依各城市公积金管理中心政策执行；本条目不构成法律或薪酬咨询意见"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【入职核验参保】入职首月与雇主 HR 确认已依法登记“五险”并同步关联“电子社保卡”（2024 年 12 月起与工作许可实现证卡融合），每月通过“电子社保卡”或地方社保小程序核对缴费到账记录。",
+        "【日常使用医保】参保次月起可按参保地规定在定点公立医院普通部（注意：公立医院国际部/特需部一般不纳入基本医保报销）使用医保电子凭证/实体社保卡合规结算。",
+        "【离境决策二选一】永久离开中国前，评估日后是否可能回华工作并累计满法定养老缴费年限：如拟彻底结算，携护照、离职证明、《外国人来华工作许可注销证明》、社保卡及本人中国银行卡前往参保地社保经办大厅提交《终止社会保险关系申请表》办理个人账户一次性退保。",
+        "【别忘查公积金】若雇主为您同步缴存了住房公积金，在离职取得注销证明后另行向当地住房公积金管理中心申请销户提取（通常含个人及雇主缴存全部余额，到账快于养老退保）。"
+      ],
+      "actionable_steps_en": [
+        "[Verify Enrollment] Confirm with HR within your first month that all mandatory social insurance branches are registered and linked to your Electronic Social Security Card (integrated with your Work Permit since Dec 2024), and check monthly contribution records online.",
+        "[Understand Medical Coverage Bounds] Once active, basic medical insurance applies at designated public hospitals' standard departments (note: hospital International Medical Departments/VIP wings are generally excluded from basic social medical insurance).",
+        "[Choose at Departure] Before permanently leaving China, decide whether to keep your account active for potential future return or visit the local Social Insurance Center with your passport, release letter, Work Permit Cancellation Certificate, SSC, and Mainland bank card to apply in writing for a lump-sum personal account payout.",
+        "[Check Housing Provident Fund Separately] If you also contributed to a local Housing Provident Fund (住房公积金), apply separately at the local Housing Fund Center with your release/cancellation letters to withdraw the combined employee + employer balance."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在养老退保与公积金提取款项实际打入您的中国银行卡之前就去注销银行卡——社保中心仅支持划转至本人中国境内银行账户。",
+        "选择一次性提取养老保险个人账户将正式终止在中国的历史参保关系，若多年后再次返华工作，此前缴费年限通常无法恢复累计。"
+      ],
+      "structured_facts": {
+        "legal_basis": "《在中国境内就业的外国人参加社会保险暂行办法》（人力资源和社会保障部令第16号）",
+        "five_statutory_branches": [
+          "职工基本养老保险",
+          "职工基本医疗保险",
+          "工伤保险",
+          "失业保险",
+          "生育保险"
+        ],
+        "departure_lump_sum_withdrawal_scope": "个人账户储存额（不含单位缴纳进入社会统筹账户部分）",
+        "local_contribution_base_cap_cny": null,
+        "disclaimer": "仅作政策信息参考，不构成法律或劳动仲裁意见"
+      },
+      "sources": [
+        {
+          "url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/201112/t20111223_145112.html",
+          "publisher": "中华人民共和国司法部官网（人社部令第16号全文）",
+          "tier": "S1",
+          "excerpt": "第三条及第五条明确在华就业外国人强制参加五项社会保险，以及未达退休年龄离境时保留个人账户或经书面申请一次性支付个人账户储存额的规定。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "local_contribution_base_cap_cny"
+      ]
+    },
+    {
+      "id": "living.social-insurance.bilateral-exemption-agreements",
+      "domain": "living_and_expat_ops",
+      "subtopic": "bilateral_social_security_treaties",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国双边社会保障协定最新生效名单（13国签署、12国生效含吉尔吉斯斯坦2025年10月生效）与免缴办理",
+      "title_en": "China's Bilateral Social Security Agreements: 12 Active Treaties (Incl. Kyrgyzstan Oct 2025) & Exemption Proof",
+      "summary_zh": "为避免跨国派驻及就业人员在两国双重缴纳社会保险费，截至 2026 年底核实，中国已与 **13 个国家** 正式签署双边社会保障协定，其中 **12 个国家的协定已正式生效实施**：**德国、韩国、丹麦、芬兰、加拿大、瑞士、荷兰、西班牙、卢森堡、日本、塞尔维亚、吉尔吉斯斯坦**（中吉社保协定于 **2025 年 10 月 14 日** 正式生效）；**法国**虽于 2016 年 10 月 31 日签署协定，但截至核实日**尚未正式生效实施**。符合生效协定条件的外籍派遣/就业人员，凭母国社保主管机构出具的《参保证明》（Certificate of Coverage）向中国参保地社保机构备案，即可在协定规定期限内免缴对应险种（多为养老保险，部分协定含失业保险；通常**不含**基本医疗、工伤与生育保险）。",
+      "summary_en": "To prevent double social security taxation, verified as of late 2026, China has signed bilateral social security agreements with **13 countries**, of which **12 are currently in force**: **Germany, South Korea, Denmark, Finland, Canada, Switzerland, Netherlands, Spain, Luxembourg, Japan, Serbia, and Kyrgyzstan** (entered into force **October 14, 2025**). Note an important distinction: although China and **France** signed a bilateral agreement on October 31, 2016, it has **not yet entered into force** as of this check. Eligible nationals/secondees from the 12 active treaty countries may present an official Certificate of Coverage (`参保证明`) issued by their home-country social security agency to the local Chinese social insurance bureau to claim exemption on covered branches (typically pension and, for select treaties, unemployment—almost never exempting medical, work-injury, or maternity insurance).",
+      "applicability": {
+        "who": "来自上述 12 个已生效双边社保协定国、被母国企业派驻或依法在华就业并持续在母国参保的外籍人员",
+        "when": "抵华入职办理中国社保登记时（以及免缴到期前需按协定申请延期时）",
+        "conditions": [
+          "必须持有母国法定社保经办机构正式签发的《参保证明》（Certificate of Coverage）原件或官方认可电子件，并向中国用人单位所在地社保机构提交备案审核",
+          "互免险种、适用人群（如仅限派遣人员还是涵盖当地雇佣）以及首次最长免缴期限（常见为 48–72 个月不等）严格因国别协定文本而异，绝不可一概而论"
+        ],
+        "limitations": [
+          "即使符合双边协定免缴养老/失业保险，外籍员工与中国用人单位通常仍须依法参加中国基本医疗保险、工伤保险和生育保险",
+          "法国籍在华员工及尚未与中国签署/生效社保协定国家（如美国、英国、澳大利亚、新加坡等）的公民，目前不能享受双边社保免缴；本条目不构成法律或薪酬税务意见"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【核对国籍与协定条款】确认本人所属参保国是否位于 12 个已生效协定国名单内（德、韩、丹、芬、加、瑞、荷、西、卢、日、塞、吉），并逐条核对中该双边协定涵盖的人群（派遣人员 vs 本地受雇）与具体免缴险种。",
+        "【向母国社保机构申领《参保证明》】赴华前由母国派出企业向母国法定社保经办机构申请签发对应派驻期限的《参保证明》（Certificate of Coverage）。",
+        "【向中国属地社保机构递交免缴备案】入职后由中国境内雇主 HR 携员工护照、工作许可及母国《参保证明》（按当地要求配中文翻译）向属地社保中心提交免缴登记，获批后当月/次月起免扣对应险种。",
+        "【持续参保未豁免险种并紧盯到期日】对协定未涵盖的医疗、工伤、生育保险依法正常参保；在《参保证明》到期前至少提前 2–3 个月确认是否符合协定延期条件并续办证明。"
+      ],
+      "actionable_steps_en": [
+        "[Confirm Active Treaty Coverage] Check whether your home coverage country is among the 12 active treaty states (DE, KR, DK, FI, CA, CH, NL, ES, LU, JP, RS, KG) and verify the exact covered worker categories (secondee vs. local hire) and exempt branches.",
+        "[Obtain Certificate of Coverage Before Relocation] Have your home-country sending employer request an official Certificate of Coverage from your home social security authority covering your assignment dates.",
+        "[File Exemption with Local Chinese Social Security Bureau] Have your PRC employer's HR submit the Certificate of Coverage (with Chinese translation if requested), passport, and work permit details to the local social insurance center.",
+        "[Maintain Non-Exempt Branches & Track Expiry] Continue contributing to non-exempt branches (typically medical, work-injury, and maternity), and apply 2–3 months ahead if requesting a treaty extension before the Certificate expires."
+      ],
+      "pitfalls_or_warnings": [
+        "【常见陈旧攻略纠偏】不少网络文章笼统把“中法社保协定”列入免缴国名单——务必注意中法协定虽于 2016 年签署，但尚未生效实施，不能直接用于免缴！",
+        "部分协定国（如德国、日本、加拿大等）明确区分“母国公司外派人员”与“直接由中国本土公司独立雇佣人员”，后者往往无法取得母国《参保证明》从而不享免缴。"
+      ],
+      "structured_facts": {
+        "signed_countries_total": 13,
+        "in_force_countries_count": 12,
+        "in_force_countries": [
+          "德国",
+          "韩国",
+          "丹麦",
+          "芬兰",
+          "加拿大",
+          "瑞士",
+          "荷兰",
+          "西班牙",
+          "卢森堡",
+          "日本",
+          "塞尔维亚",
+          "吉尔吉斯斯坦（2025年10月14日生效）"
+        ],
+        "signed_not_yet_in_force": [
+          "法国（2016年10月31日签署，截至核实日尚未正式生效）"
+        ],
+        "typically_non_exempt_branches": [
+          "基本医疗保险",
+          "工伤保险",
+          "生育保险"
+        ],
+        "china_outbound_coc_portal": "国家社会保险公共服务平台 (si.12333.gov.cn) / 电子社保卡 / 掌上12333",
+        "disclaimer": "仅作政策信息参考，各国协定具体适用条款以人社部正式文本及属地社保经办机构审核为准"
+      },
+      "sources": [
+        {
+          "url": "https://kg.china-embassy.gov.cn/zjsbwl/202510/t20251014_11733062.htm",
+          "publisher": "中国驻吉尔吉斯斯坦大使馆官网（2025年10月14日）",
+          "tier": "S1",
+          "excerpt": "官方确认《中华人民共和国政府和吉尔吉斯共和国政府社会保险协定》及实施行政协议于2025年10月14日正式生效。"
+        },
+        {
+          "url": "https://fr.china-embassy.gov.cn/zfjl/201610/t20161031_10028658.htm",
+          "publisher": "中国驻法国大使馆官网",
+          "tier": "S1",
+          "excerpt": "官方记录中法社会保障协定于2016年10月31日在京签署（后续仍待双边国内程序完成正式生效）。"
+        },
+        {
+          "url": "https://www.bjhd.gov.cn/zsk/ldrsjc/shbz/202111/t20211116_4495209.shtml",
+          "publisher": "北京市海淀区人民政府官网（社保知识库）",
+          "tier": "S1",
+          "excerpt": "官方介绍双边社会保障协定《参保证明》互免双重缴费制度与适用原则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.family.expat-child-schooling-and-dependent-permits",
+      "domain": "living_and_expat_ops",
+      "subtopic": "foreign_children_schooling_options",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "hangzhou",
+        "chengdu",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍常住家庭随行子女在华就学官方学校类别、学籍管理与招生身份红线",
+      "title_en": "Schooling Options for Foreign Children in China: Accredited International Schools, Bilingual & Public Tracks",
+      "summary_zh": "依据中国教育部关于外籍人员子女学校及 2025 年修订的《中小学生学籍管理办法》等相关规定，合法在华居留的外籍人士随行子女可按家庭教育规划选择三类合规就学路径：① 经省级教育行政部门依法审批设立的**外籍人员子女学校**（纯国际课程体系，**仅招收在华合法居留的外籍人员随行子女，严禁招收中国籍学生**）；② 具备接收外籍学生资质的**民办双语/国际化学校**（义务教育阶段须执行国家课程方案）；③ 经教育、外事、公安部门核准具备接收外国学生资格的**公立中小学**（含部分公立学校经批准设立的国际部）。所有入读本地普通中小学的外籍学生依法持有效身份证件注册规范学籍。",
+      "summary_en": "Under Ministry of Education (MOE) policies and the 2025 revised Measures for School Roll Management (中小学生学籍管理办法), foreign children lawfully residing in China have three accredited schooling tracks: (1) provincially licensed **Schools for Children of Foreign Personnel (外籍人员子女学校)** offering international curricula (IB/AP/A-Level/national systems; **strictly restricted to foreign passport holders—PRC citizens may not enroll**); (2) **licensed private bilingual schools** authorized to admit foreign students (which follow China's national curriculum during compulsory grades 1–9); and (3) **public schools** (or authorized public-school international divisions) approved by local education, foreign-affairs, and public-security bureaus to admit foreign students with formal student-roll registration.",
+      "applicability": {
+        "who": "携学龄子女（幼儿园、小学、初中、高中）来华长期居留的外籍家庭",
+        "when": "抵华前 6–12 个月择校申请及每年春/秋季招生季",
+        "conditions": [
+          "入读外籍人员子女学校须核验家长及子女有效外国护照、在华合法工作/居留证件及所在省市教委核准的学校资质",
+          "若计划申请免税子女教育费津补贴（2023 年第 29 号公告至 2027-12-31 有效），须确认就读学校开具符合雇主财务与税务认可的正式学费收据/发票"
+        ],
+        "limitations": [
+          "各城市外籍人员子女学校具体核准名录、公立学校接收外籍学生片区划分及每学年实时学费均由地方教委及各校单独公布，本条目保持完全商业中立，不推荐具体民办/国际学校品牌"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【查验官方白名单】登录目标居住城市省级/市级教育委员会官网查询最新公示的《外籍人员子女学校名录》及具接收外籍学生资格的公/民办学校名单，确认学校持有合法办学许可证。",
+        "【核对孩子国籍与签证状态】纯外籍人员子女学校对外国护照及有效中国居留许可核验严格；若孩子属于中外跨国婚姻涉及中国国籍认定（持旅行证/户口），须提前向当地教委及目标学校招生办核实是否具备外籍人员子女学校入学资格。",
+        "【同步规划免税教育津贴】如雇佣合同含实报实销子女教育费津补贴，签约前核对目标学校是否提供正规学费票据，并在报销时妥善留存发票与就读证明。",
+        "【留足疫苗与成绩单翻译件】提前备齐子女过往成绩单、转学证明、国际疫苗接种本（小红本/黄本）及经附加证明书（Apostille）认证的出生证明。"
+      ],
+      "actionable_steps_en": [
+        "[Verify Official School Lists] Check your municipal/provincial Education Commission website for the official directory of accredited Schools for Children of Foreign Personnel and schools authorized to admit foreign students.",
+        "[Confirm Passport/Nationality Eligibility] Pure international schools strictly require foreign passports and valid PRC residence permits; mixed-nationality families holding a PRC Travel Document or hukou must verify admissions eligibility directly with the local Education Bureau and school admissions office.",
+        "[Align with Expat Tax Allowance] If your employment package includes tax-exempt children's education reimbursement (valid through Dec 31, 2027), confirm the school issues compliant official tuition invoices/receipts.",
+        "[Prepare Academic & Immunization Records] Bring prior school transcripts, transfer letters, full immunization booklets, and apostilled birth certificates."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿轻信无省级教育行政部门办学许可的“无证国际书院/家庭私塾”，不仅无法保障正规国际课程考评与学籍衔接，还面临被教育主管部门关停清退的风险。",
+        "一线城市头部外籍人员子女学校热门年级常有候补排队（Waitlist），外派家庭应在拿到录用通知后立即启动学位咨询。"
+      ],
+      "structured_facts": {
+        "policy_basis": "教育部关于外籍人员子女学校管理规定、2025年修订《中小学生学籍管理办法》",
+        "foreign_personnel_schools_admit_prc_citizens": false,
+        "foreign_students_eligible_for_local_school_roll": true,
+        "commercial_neutrality": true,
+        "annual_tuition_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.moe.gov.cn/srcsite/A06/s3321/201903/t20190326_375446.html",
+          "publisher": "中华人民共和国教育部官网",
+          "tier": "S1",
+          "excerpt": "官方招生政策明确规定外籍人员子女学校不得招收中国籍学生，规范境内外籍子女基础教育秩序。"
+        },
+        {
+          "url": "https://www.moe.gov.cn/srcsite/A06/jcys_jyzb/202502/t20250207_1177647.html",
+          "publisher": "中华人民共和国教育部官网（2025年修订《中小学生学籍管理办法》）",
+          "tier": "S1",
+          "excerpt": "官方发布2025年修订学籍管理办法，明确获得当地入学资格的境外/外籍学生持有效身份证件办理入学和学籍注册。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "annual_tuition_cny"
+      ]
+    },
+    {
+      "id": "living.family.vital-events-apostille-convention-2023",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hague_apostille_convention_documents",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "《取消外国公文书认证要求的公约》（海牙附加证明书 Apostille）2023年11月7日起在华生效与公文跨国核验",
+      "title_en": "Hague Apostille Convention in China (Effective Nov 7, 2023): Streamlining Foreign Degrees, Marriage & Birth Certificates",
+      "summary_zh": "《取消外国公文书认证要求的公约》（简称海牙公约）已于 **2023 年 11 月 7 日** 正式在中国生效实施。自该日起，中国与其他 120 余个公约缔约国（含美国、英国、欧盟绝大多数成员国、日本、韩国、澳大利亚、新加坡、加拿大等；具体以外交部最新生效国清单为准）之间相互流转使用的公文书——如申请来华工作许可所需的**无犯罪记录证明、最高学位证书**，以及申请团聚/家属居留许可所需的**境外结婚证、子女出生证明**——均**无需再办理繁琐的中国驻外使领馆领事认证（“双认证”）**，改为仅需由文书出具国主管机关签发**附加证明书（Apostille）**即可直接送往中国内地使用；中国内地出具送往缔约国使用的公文书则由外交部或受委托的地方人民政府外事办公室签发带银色国徽印鉴、支持线上核验的附加证明书。",
+      "summary_en": "The Hague Convention Abolishing the Requirement of Legalisation for Foreign Public Documents (**Apostille Convention**) entered into force in China on **November 7, 2023**. For public documents circulating between Mainland China and over 120 other contracting states (including the US, UK, most EU states, Japan, South Korea, Australia, Singapore, Canada, etc.—check MFA's latest treaty roster), traditional multi-step Chinese embassy/consulate legalization is **abolished**. Foreign documents required for China permits—such as **criminal background checks, university diplomas, marriage certificates, and birth certificates**—need only an **Apostille** from the issuing country's designated competent authority. Conversely, Chinese public documents bound for contracting states receive an online-verifiable Apostille from China's MFA or authorized provincial Foreign Affairs Offices.",
+      "applicability": {
+        "who": "需向中国工作许可、公安出入境、法院或学校提交境外公文书，或需将中国无犯罪/结婚/出生公证书送往境外缔约国使用的外籍及中国籍人士",
+        "when": "2023 年 11 月 7 日起持续生效",
+        "conditions": [
+          "仅适用于《公约》缔约国且与中国之间不存在反对保留关系（如个别非缔约国仍须按传统领事双认证流程办理）",
+          "取得境外附加证明书（Apostille）后，提交给中国境内机关使用时仍须按受理部门要求附具合规中文翻译件"
+        ],
+        "limitations": [
+          "附加证明书仅证明公文书上签名、印鉴与签署人身份的真实性，不免除中国用文单位对文书内容本身及签发有效期（如无犯罪记录证明通常限 6 个月内）的实质审查"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【先查是否属缔约国】登录中国外交部或中国领事服务网核对文书出具国是否为《海牙公约》与中国互适的缔约国。",
+        "【境外文书来华使用】在文书签发国向本国法定附加证明书主管机关（如美国联邦/州务卿办公室、英国 FCDO、德国指定州机关等）办理 Apostille，无需再向中国驻当地使领馆递交领事认证申请（中国驻缔约国使领馆已停办相关领事认证）。",
+        "【中国文书出境使用】如离开中国前需将中国无犯罪记录证明、在华出生医学证明或结婚证公证书带回母国使用，先在境内公证处办妥涉外公证书，再向外交部或所在地获授权的省级外事办公室申办中国附加证明书（Apostille）。",
+        "【配齐规范翻译件】境外英文或其他语种文书带到中国使用时，按受理地科技/人社或公安出入境要求备妥有资质机构出具的中文翻译件。"
+      ],
+      "actionable_steps_en": [
+        "[Verify Contracting State Status] Confirm via China's MFA / Consular Service portal that the issuing country is an active Hague Apostille Convention partner with China.",
+        "[Foreign Documents for Use in China] Obtain an Apostille directly from the issuing country's designated competent authority (e.g., US Secretary of State / Department of State, UK FCDO)—do NOT seek Chinese embassy consular legalization, which ended for contracting states on Nov 7, 2023.",
+        "[Chinese Documents for Use Abroad] Before leaving China, notarize Chinese records (e.g., China non-criminal record, birth/marriage certificates) at a PRC notary office, then obtain a Chinese Apostille from MFA or an authorized local Foreign Affairs Office.",
+        "[Add Compliant Translations] Pair foreign-language apostilled documents with certified Chinese translations as required by the receiving PRC agency."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿被过时中介话术误导仍为美/英/欧/澳/加等缔约国文书支付高昂的“领事双认证代办费”——该环节自 2023 年 11 月 7 日起已正式取消！",
+        "离华前若有移民或下一站工作打算，强烈建议在离境前亲自在华办好中国段《无犯罪记录证明》公证及附加证明书（Apostille），离境后跨国补办耗时耗力得多。"
+      ],
+      "structured_facts": {
+        "convention_name": "《取消外国公文书认证要求的公约》（海牙公约）",
+        "china_effective_date": "2023-11-07",
+        "consular_legalization_replaced_by": "附加证明书 (Apostille)",
+        "prc_issuing_authorities": "中华人民共和国外交部及受委托的地方人民政府外事办公室",
+        "online_verification_supported": true
+      },
+      "sources": [
+        {
+          "url": "https://www.mfa.gov.cn/wjbxw_new/202310/t20231023_11165858.shtml",
+          "publisher": "中华人民共和国外交部官网",
+          "tier": "S1",
+          "excerpt": "官方正式公告《取消外国公文书认证要求的公约》于2023年11月7日在中国生效实施，启用附加证明书替代领事认证。"
+        },
+        {
+          "url": "https://us.china-embassy.gov.cn/lsfw/zj/fjzm/",
+          "publisher": "中国驻美国大使馆官网（附加证明书专栏）",
+          "tier": "S1",
+          "excerpt": "官方指南明确2023年11月7日起停办缔约国公文书领事认证，改凭附加证明书（Apostille）直接送往中国内地使用。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.hotlines.12367-nia-immigration-hotline",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotline_12367_immigration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "12367 国家移民管理局 7×24 小时多语种政务服务热线与线上平台",
+      "title_en": "NIA 12367 Hotline: 24/7 Multilingual Official Immigration, Visa & Port Clearance Service",
+      "summary_zh": "**12367** 是国家移民管理局全国统一、**7×24 小时全天候运行**的移民管理政务服务热线（同时配套“移民局12367”APP 及微信/支付宝小程序、网页端 s.nia.gov.cn）。热线覆盖签证与居留许可办理咨询、24 小时住宿登记政策、五星卡应用、过境免签/单免口岸边检政策查询以及移民执法投诉建议；语音服务除中、英双语即时人工应答外，还已陆续开通**俄、日、韩、法**语三方通话实时翻译服务，是外籍人士核实一切中国出入境与居留政策的首选权威直达窗口。",
+      "summary_en": "**12367** is the National Immigration Administration's unified, **24/7 nationwide hotline** (paired with the 'NIA 12367' app, WeChat/Alipay mini-programs, and s.nia.gov.cn). It answers authoritative questions on visas, residence permits, 24-hour accommodation registration, Five-Star Cards, visa-free/transit policies, port clearance, and service complaints. Beyond immediate Chinese and English live agents, 12367 also supports real-time three-party interpretation in **Russian, Japanese, Korean, and French**.",
+      "applicability": {
+        "who": "所有在华或拟赴华需要权威核实出入境、签证、居留许可、住宿登记及边检口岸政策的中外人士",
+        "when": "全年 7×24 小时（含节假日）均可拨打",
+        "conditions": [
+          "中国内地境内直接拨打 `12367`（不加区号，系统智能路由至所在省市移民管理话务中心）；境外拨打可加拨 `+86-10-12367` 或 `+86-<城市区号>-12367`",
+          "咨询涉及特定省市出入境窗口细则（如某城市受理材料或预约号源）时，可向客服说明所在城市以精准转接属地分中心"
+        ],
+        "limitations": [
+          "电话咨询提供权威政策口径解答与投诉受理，具体个案审批结果仍以受理窗口核验原始纸质/电子材料后的正式决定为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【境内直拨】在内地使用手机或固话直接拨打 `12367`，根据语音导航选择中文、英文或俄/日/韩/法多语种服务，按需求选择“边防检查（口岸/免签）”或“出入境证件（签证/居留许可/住宿登记）”。",
+        "【境外直拨】尚未入境中国时如需核实口岸免签、240 小时过境或签证政策，拨打 `+86-10-12367`（或目的地口岸城市区号 + 12367）。",
+        "【线上自助并用】在微信或支付宝搜索官方“移民局12367”小程序，同步实现 24 小时住宿登记线上申报、本人出入境记录 PDF 免费导出（用于 183 天个税核对）及窗口预约。"
+      ],
+      "actionable_steps_en": [
+        "[Dial Inside China] Call `12367` directly from any Mainland phone (no area code needed), choose Chinese, English, or Russian/Japanese/Korean/French, and select Border Inspection (ports/visa-free) or Exit-Entry Permits (visas/residence/registration).",
+        "[Dial from Overseas] Call `+86-10-12367` (or `+86-<city area code>-12367`) before flying to verify port-specific entry or visa-free rules.",
+        "[Use Digital Self-Service] Pair the hotline with the official 'NIA 12367' WeChat/Alipay mini-program to file online accommodation registration and download your official entry/exit history PDF for IIT day-counting."
+      ],
+      "pitfalls_or_warnings": [
+        "凡遇自媒体或论坛上互相矛盾的“最新签证/居留谣言”，切勿轻信，直接花 3 分钟致电 12367 获取官方口径最安全可靠。",
+        "切勿轻信冒充“出入境管理局”要求转账缴纳保证金的诈骗来电——官方 12367 绝不会电话索要银行密码或诱导转账至个人账户。"
+      ],
+      "structured_facts": {
+        "hotline_domestic": "12367",
+        "hotline_overseas_example": "+86-10-12367",
+        "operating_hours": "7×24小时全天候",
+        "verified_languages": [
+          "中文",
+          "英语",
+          "俄语",
+          "日语",
+          "韩语",
+          "法语"
+        ],
+        "official_digital_platform": "s.nia.gov.cn / 移民局12367 APP及微信/支付宝小程序"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1402161/content.html",
+          "publisher": "国家移民管理局官网",
+          "tier": "S1",
+          "excerpt": "官方发布12367移民管理政务服务平台7×24小时全天候受理中外人员出入境咨询与诉求服务。"
+        },
+        {
+          "url": "https://zsj.gz.gov.cn/zwfw/zwfwdt/zwfwxx/content/post_10616986.html",
+          "publisher": "广州市政务服务和数据管理局官网",
+          "tier": "S1",
+          "excerpt": "官方通报12367热线在中英双语基础上覆盖俄、日、韩、法语三方实时翻译服务。"
+        },
+        {
+          "url": "https://www.news.cn/world/20241126/a51d5375e703476cab3fad6dbde469db/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "官媒报道国家移民管理局12367热线扩展多语种外语人工服务能力。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.hotlines.12366-tax-and-12345-municipal-hotlines",
+      "domain": "living_and_expat_ops",
+      "subtopic": "hotlines_12366_12345_and_emergencies",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "hangzhou",
+        "chengdu",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍在华必备政务与应急热线矩阵：12366 税务、12345 市民热线（多语种专席）及 12315/110/120/119",
+      "title_en": "Essential Public & Emergency Hotlines in China: 12366 Tax, 12345 Citizen Service (Multilingual) & 12315/110/120/119",
+      "summary_zh": "除出入境专线 12367 外，外籍常住人士在华解决日常税务、租房消费纠纷及民生求助依赖以下官方热线矩阵：① **12366 纳税服务热线**：解答个人所得税 183 天/六年规则、免税津补贴、APP 注册码、纳税记录开具及房屋租赁发票代开（上海等重点城市已设国际纳税服务中心与英语/多语种人工座席）；② **12345 政务服务便民热线**：地方政府非紧急事务“总客服”，受理租房押金/水电违规加价举报、物业门禁纠纷、垃圾分类与市政公共诉求，北京、上海、广州、深圳、杭州、成都等国际化都市均配有英语或多语种专席；③ **12315** 市场监管消费维权、**12305** 邮政快递申诉；④ 紧急救援 **110**（报警）、**120**（急救）、**119**（火警）、**122**（交通事故）。",
+      "summary_en": "Alongside NIA 12367, foreign residents rely on four core official hotline pillars in Mainland China: (1) **12366 National Tax Service Hotline** for IIT 183-day/six-year rules, tax-exempt allowances, IIT app codes, tax records, and rental fapiao (major hubs such as Shanghai provide English/multilingual international tax desks); (2) **12345 Municipal Citizen Service Hotline**, local government's all-purpose non-emergency line for landlord/utility-overcharge complaints, property management disputes, and public-service issues—offering English or multilingual desks in Beijing, Shanghai, Guangzhou, Shenzhen, Hangzhou, and Chengdu; (3) **12315** Consumer Protection and **12305** Postal/Courier Complaints; and (4) Emergencies: **110** (Police), **120** (Ambulance), **119** (Fire), and **122** (Traffic Accidents).",
+      "applicability": {
+        "who": "所有在中国内地工作、学习、生活及旅行的外籍人士",
+        "when": "遇税务咨询、消费维权、租房/物业/水电纠纷或紧急警情/医疗/消防事件时",
+        "conditions": [
+          "12366 与 12345 在本地直接拨打即接入所在城市分中心；异地拨打须加拨目标城市区号（如 `021-12345`、`010-12366`）",
+          "12345 多语种人工专席的开放时段与覆盖语种因城市而异（例如北京、上海支持英/法/德/日/韩/俄/西/阿等多语种，部分二三线城市以中文与英语为主）"
+        ],
+        "limitations": [
+          "12366 人工座席通常在工作日白天服务时间响应（非工作时间多为智能语音或留言回呼）；各城市 12345 外语专席具体每日值班时段以当地政务公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【分场景精准拨号】出入境签证/居留/住宿登记拨 **12367**；个税/完税证明/租房发票拨 **12366**；租房押金纠纷、水电违规加价、小区强制刷脸门禁、噪音扰民或跨部门政务求助拨 **12345**；商品/预付卡消费欺诈同步拨 **12315**；快递擅自丢柜投诉拨 **12305**。",
+        "【善用 12345 多语种专席】在北京、上海、广州、深圳、杭州、成都拨打 12345 时，听清语音提示按对应数字键转接英语/外语专席；反馈投诉时清晰报出事发精确中文地址、涉事主体名称与关键证据，并索取工单编号跟踪办结回访。",
+        "【紧急求助直接呼救】遇治安威胁拨 **110**、突发急重伤病拨 **120**、火灾或燃气泄漏（在室外安全处）拨 **119**、道路交通事故拨 **122**，并在微信/地图中提前备好本人住址的精准中文文字以防口述误差。"
+      ],
+      "actionable_steps_en": [
+        "[Route to the Right Hotline] Dial **12367** for immigration/visas/police registration; **12366** for IIT/tax records/fapiao; **12345** for landlord/utility-markup/property-gate/municipal complaints; **12315** for consumer disputes; and **12305** for courier complaints.",
+        "[Use 12345 Multilingual Desks] In Beijing, Shanghai, Guangzhou, Shenzhen, Hangzhou, and Chengdu, follow the voice menu for English/foreign-language service; provide exact Chinese addresses and entity names, and note your ticket number for follow-up.",
+        "[Immediate Emergencies] Call **110** (Police), **120** (Medical Ambulance), **119** (Fire/Gas Leak—from outdoors), or **122** (Traffic Accidents), keeping your exact Chinese street address saved on your phone lock screen or notes."
+      ],
+      "pitfalls_or_warnings": [
+        "12345 仅受理非紧急政务咨询与投诉督办，遇正在发生的暴力犯罪、火灾或危及生命的医疗急救切勿拨打 12345，应第一时间直拨 110 / 119 / 120。",
+        "向 12345 或 12315 举报租房水电加价或消费纠纷时，务必提前保存付款流水、合同、聊天记录与现场照片，有完整证据链的工单核查处置效率远高于口头投诉。"
+      ],
+      "structured_facts": {
+        "hotline_matrix": {
+          "immigration_24x7": "12367",
+          "tax_service": "12366",
+          "municipal_citizen_service": "12345",
+          "consumer_market_regulation": "12315",
+          "postal_express_complaints": "12305",
+          "police": "110",
+          "medical_ambulance": "120",
+          "fire_rescue": "119",
+          "traffic_accidents": "122"
+        },
+        "local_12345_foreign_desk_exact_hours": null
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinatax.gov.cn/xwdt/tpxw/202404/t471549.html",
+          "publisher": "国家税务总局上海市税务局官网",
+          "tier": "S1",
+          "excerpt": "官方介绍12366上海国际纳税服务中心为外籍人士及跨境企业提供英语智能语音与多语种“母语答”涉税服务。"
+        },
+        {
+          "url": "https://zwdt.sh.gov.cn/govPortals/column/12366/index.html",
+          "publisher": "上海市“一网通办”门户（12366纳税服务专栏）",
+          "tier": "S1",
+          "excerpt": "官方12366纳税服务热线及线上咨询入口。"
+        },
+        {
+          "url": "https://touch.shio.gov.cn/jsp/jrsh_detail.jsp?id=8243",
+          "publisher": "上海市人民政府新闻办公室官方发布",
+          "tier": "S1",
+          "excerpt": "官方发布上海12345市民服务热线面向外籍人士开通多语种外语专席受理政务与生活求助。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "local_12345_foreign_desk_exact_hours"
+      ]
+    },
+    {
+      "id": "living.admin.expat-departure-offboarding-checklist",
+      "domain": "living_and_expat_ops",
+      "subtopic": "leaving_china_offboarding_sequence_community",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍社区永久离华（Leaving China）收尾顺序清单：社保/公积金退保、薪酬汇出、银行与手机卡防锁死顺序",
+      "title_en": "Expat Community 'Leaving China' Offboarding Sequence: Pension/Housing Fund, FX Remittance, Bank & SIM Order",
+      "summary_zh": "【社区实操经验，非官方规定】根据众多结束在华任期离境的外籍人士（Reddit `r/chinalife` 社区）总结的真实踩坑经验，离华行政收尾最关键的是**严格的先后顺序**：① 先从雇主拿齐盖章《离职证明》与《外国人来华工作许可注销证明》；② 在**本人仍身处中国且中国银行卡/手机号保持正常可用**的前提下，优先申请提取住房公积金（通常 1–3 个工作日到账）与办理养老保险个人账户一次性退保（往往需 2–6 周到账）；③ 同步下载全年度《个人所得税纳税记录》并办妥中国段无犯罪记录公证及海牙附加证明书（Apostille）；④ 等待退保、公积金、退房押金与末月薪资全部入账并分批合规购汇汇出境外后，**最后一步**才决定保留保号或注销中国手机卡与银行卡。",
+      "summary_en": "[Community practical experience, not official policy] Based on hard-won lessons shared on r/chinalife by departing expats, permanently leaving China requires a **strict operational sequence** to avoid trapping funds or getting locked out: (1) obtain your stamped Release Letter (离职证明) and Work Permit Cancellation Certificate (注销证明) from HR first; (2) while **still physically in China with an active Mainland bank card and SIM**, apply for Housing Provident Fund withdrawal (often 1–3 business days) and Social Insurance personal-account lump-sum refund (commonly 2–6 weeks); (3) download full-year IIT Tax Records and notarize/apostille your China non-criminal record while in-country; and (4) wait until final salary, rent deposit, housing fund, and pension refunds all settle and are legally remitted abroad **before** cancelling or downgrading your Mainland bank card and SIM.",
+      "applicability": {
+        "who": "结束在华工作/学习任期、计划永久离开或长期不再返回中国内地的外籍常住人士",
+        "when": "计划离境日之前至少提前 6–8 周启动收尾排期",
+        "conditions": [
+          "办理养老退保、公积金提取及大额薪酬银行购汇高度依赖本人持护照原件在境内现场签字，且退款只能汇入本人中国内地银行卡",
+          "若在养老退保到账前必须先离境，务必提前确认银行卡处于未过期正常状态、开通手机银行国际接收短信验证码（或合规线上薪酬汇款通道）以免资金入账后卡死在境内"
+        ],
+        "limitations": [
+          "本条目为外籍社区实战顺序归纳（S3），不构成法律、税务或财务代理意见；各地社保中心/公积金中心退款审批周期存在显著地区差异"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【第 1 步（离境前 6–8 周）】向雇主确认最后发薪日、个税申报入库日，并确保离职当日取得加盖公章的《离职证明》及系统打印的《外国人来华工作许可注销证明》；同步去出入境按需申请 30 日停留证件留足善后时间。",
+        "【第 2 步（离境前 4–6 周）】本人亲自携护照原件、注销证明、离职证明与中国 I 类银行卡，依次前往当地住房公积金管理中心（提取个人+单位全部余额）与社保经办中心（申请终止养老保险并一次性提取个人账户余额）。",
+        "【第 3 步（离境前 3–4 周）】在“个人所得税”APP 导出并永久保存所有在华工作年度的《个人所得税纳税记录》PDF；如未来可能移居他国，趁本人在华办妥中国《无犯罪记录证明》涉外公证与海牙附加证明书（Apostille）。",
+        "【第 4 步（离境前 1–2 周）】完成租房验收拿回押金、注销宽带；等末月工资、押金及退款落袋后，凭《纳税记录》与劳动合同合规购汇并汇出境外。",
+        "【第 5 步（最后一步）】切勿过早销户！若养老退保或来年 3–6 月年度个税退税尚未入账，保留境内 I 类银行卡及开启国际漫游收短信的低月租保号手机卡，待全部款项清零后再决定关闭。"
+      ],
+      "actionable_steps_en": [
+        "[Step 1: 6–8 Weeks Out] Confirm final payroll/tax-filing dates with HR, obtain both the stamped Release Letter and Work Permit Cancellation Certificate, and request a 30-day Stay Permit at PSB Exit-Entry if you need extra buffer time.",
+        "[Step 2: 4–6 Weeks Out] Visit the local Housing Provident Fund Center (employee + employer balance) and Social Insurance Center (personal pension balance) in person with your passport, release/cancellation letters, and active Mainland Type-I debit card.",
+        "[Step 3: 3–4 Weeks Out] Export and back up all multi-year Personal Income Tax Record Certificates (纳税记录) from the IIT app, and obtain an apostilled Chinese non-criminal record certificate while still physically in China.",
+        "[Step 4: 1–2 Weeks Out] Complete apartment move-out inspection to recover your deposit, cancel home broadband, and remit your documented after-tax RMB funds abroad via your bank or licensed payroll remittance channel.",
+        "[Step 5: Very Last] Never close your Mainland bank card or SIM early—if pension refunds or next spring's IIT annual refund are still pending, keep your Type-I card active and switch your SIM to a low-cost retention plan with international SMS roaming enabled."
+      ],
+      "pitfalls_or_warnings": [
+        "【最惨痛社区踩坑 TOP 1】提前在离境前一天把中国手机号注销或把银行卡销户，结果 3 周后数万元养老保险退保款退汇失败、甚至明年个税汇算退税无卡可收，人在海外几乎无法远程找回！",
+        "【踩坑 TOP 2】离开中国后才想起来新工作/移民签证需要“中国居住期间无犯罪记录证明 + 海牙认证”，人在境外委托代办往往手续繁琐且收费高昂。"
+      ],
+      "structured_facts": {
+        "is_official_policy": false,
+        "recommended_lead_time_weeks": "6-8周",
+        "typical_housing_fund_payout_days": "约1-3个工作日（社区反馈，因城市而异）",
+        "typical_pension_refund_payout_weeks": "约2-6周（社区反馈，因城市而异）",
+        "close_bank_and_sim_last": true,
+        "remote_overseas_withdrawal_guaranteed": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1qoeui0/withdrawing_chinese_social_insurance_after/",
+          "publisher": "Reddit r/chinalife（外籍离华社保与公积金提取实操帖）",
+          "tier": "S3",
+          "excerpt": "外籍离境者总结离职证明前置、住房公积金与养老个人账户退保周期差异及必须保持中国银行卡活跃的实操经验。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1cm1dcj/transferring_money_overseas_new_rules_and/",
+          "publisher": "Reddit r/chinalife（外籍薪酬结汇离境实操讨论）",
+          "tier": "S3",
+          "excerpt": "社区用户分享离境前使用个税纳税记录完成合法人民币薪资购汇汇出的顺序与风控注意事项。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "remote_overseas_withdrawal_guaranteed"
+      ]
+    }
+  ]
+}

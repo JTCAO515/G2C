@@ -1,0 +1,1073 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "kb31-solo-female-and-night-safety",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "safety.transport.late-night-metro-and-night-bus",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "late_night_public_transit",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国一线及新一线城市夜间地铁末班车规律、周末延时运营与夜间公交/网约车衔接",
+      "title_en": "Late-Night Metro Cutoffs, Weekend Extended Service & Night-Bus/Ride-Hailing Handoffs in Major Chinese Cities",
+      "summary_zh": "北京、上海、广州、深圳、成都等城市地铁常规工作日末班车普遍集中于 22:30–23:30 区间（少数核心线路过零点），且上海 1/7/8/9/10/13 号线在周五、周六常态化延时至零点前后，各城在元旦、五一、国庆及大型活动期间亦按公告加开延时或枢纽定点班次。末班车停运后，主要城区开行官方“夜”字头夜班公交（如北京夜 1/夜 6 路等）及机场夜宵巴士，独行旅客亦可无缝衔接正规网约车（滴滴）或官方出租车候车区返程。",
+      "summary_en": "Regular weekday last trains on metro networks in Beijing, Shanghai, Guangzhou, Shenzhen, and Chengdu typically depart between 22:30 and 23:30 (with select trunk lines passing midnight). Shanghai routinely extends Friday/Saturday service on Lines 1, 7, 8, 9, 10, and 13 toward midnight, and all five cities announce targeted holiday extensions. After metro close, municipal night buses and airport night shuttles remain available alongside 24/7 licensed ride-hailing (DiDi) and official taxi stands.",
+      "applicability": {
+        "who": "在北京、上海、广州、深圳、成都夜间独自出行的外籍旅客（含独行女性）",
+        "when": "每晚 22:00 后至次日清晨首班车前（具体单站末班车随方向与线路差异显著）",
+        "conditions": [
+          "换乘站进站须以“最后一程换乘线路的末班车时间”而非出发站末班车时间为准",
+          "部分地铁机场快线或远郊支线收车早于市中心干线，夜间返城前务必通过官方地铁 App 或地图软件实时核对"
+        ],
+        "limitations": [
+          "中国城市地铁并非 24 小时运营，夜间 23:30 后绝大多数线路停运检修",
+          "夜班公交发车间隔较长（常见 20–45 分钟），对不识中文站牌的独行外籍旅客而言，午夜后优先呼叫正规网约车直达酒店门口更省心安全"
+        ]
+      },
+      "actionable_steps_zh": [
+        "夜间外出前，先在官方渠道（北京地铁 bjsubway.com、上海地铁 Metro 大都会 App、广州/深圳/成都地铁官方 App 或港铁深圳官网）确认返程沿线【所有换乘段】的末班车时刻。",
+        "在上海周五、周六夜游时，可善用 1/7/8/9/10/13 号线常态化延时运营窗口；但在其他城市或工作日尽量在 22:30 前进站乘车。",
+        "若错过地铁末班车，优先在灯光明亮的主干道、大型商场正门或酒店门口通过支付宝/微信内嵌滴滴小程序呼叫正规网约车，或搭乘标注明确的官方夜班公交/机场夜宵线。",
+        "深夜乘网约车返程时开启滴滴“自动行程分享”并设定酒店大堂正门为落客点。"
+      ],
+      "actionable_steps_en": [
+        "Before heading out at night, verify the last-train times for EVERY transfer leg on your return route via official transit portals/apps (bjsubway.com, Shanghai Metro Daduhui, Guangzhou/Shenzhen/Chengdu Metro apps, or MTR Shenzhen).",
+        "On Friday and Saturday nights in Shanghai, take advantage of regular extended hours on Lines 1, 7, 8, 9, 10, and 13; otherwise aim to enter metro stations before 22:30.",
+        "If you miss the last train, book a licensed DiDi ride from a well-lit main road, mall entrance, or hotel lobby rather than wandering dark side streets looking for night buses.",
+        "Enable automated trip sharing in DiDi and set the drop-off pin directly at your hotel's main entrance."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在末班车临近时从地铁站口仓促搭乘主动兜客的无证“黑车”或非法电动摩的。",
+        "节假日与大型演唱会后的地铁延时通告常仅针对特定线路或采取“只出不进”模式，务必以当日车站大屏与官方 App 为准。"
+      ],
+      "structured_facts": {
+        "typical_weekday_last_train_window": "22:30-23:30（因线路与方向不同而异）",
+        "metro_24h_operation": false,
+        "shanghai_weekend_extended_lines": [
+          "1号线",
+          "7号线",
+          "8号线",
+          "9号线",
+          "10号线",
+          "13号线"
+        ],
+        "beijing_night_bus_prefix": "夜（如夜1路等）",
+        "city_specific_night_bus_exact_headway_minutes": null
+      },
+      "sources": [
+        {
+          "url": "https://bjsubway.com/en/",
+          "publisher": "北京市地铁运营有限公司官网（英文版）",
+          "tier": "S1",
+          "excerpt": "北京地铁官方英文门户，提供各站首末班车时刻表及客流服务通告查询。"
+        },
+        {
+          "url": "https://www.shhk.gov.cn/xwzx/002008/002008040/20230425/da4060a8-28ce-41ee-bb08-cf66dc614d06.html",
+          "publisher": "上海市虹口区人民政府官网",
+          "tier": "S1",
+          "excerpt": "公布上海地铁 1、7、8、9、10、13 号线周五、周六常态化延时运营至零点前后安排。"
+        },
+        {
+          "url": "https://www.gzw.sh.gov.cn/shgzw_zxzx_gqdt/20260203/55aa58c1cf984e1db92624e9fda30731.html",
+          "publisher": "上海市国资委官网",
+          "tier": "S1",
+          "excerpt": "2026 年 2 月官方发布上海地铁节假日枢纽定点加开与夜间延时运营保障方案。"
+        },
+        {
+          "url": "https://www.mtrsz.com.cn/frontend/default/src/channel/operation_timetable_4line.html",
+          "publisher": "港铁（深圳）官网",
+          "tier": "S1",
+          "excerpt": "公布深圳轨道交通 4 号线各站首末班车时刻表与运营服务时间。"
+        },
+        {
+          "url": "https://www.chengdu.gov.cn/cdsrmzf/c181683/xnzt2026.shtml",
+          "publisher": "成都市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "2026 年成都官方交通出行指南及地铁首末班车查询官方入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "city_specific_night_bus_exact_headway_minutes"
+      ]
+    },
+    {
+      "id": "safety.ridehailing.didi-safety-center-features",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "ridehailing_safety_center",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "滴滴出行（DiDi）官方安全中心实操：行程分享、一键报警 110、加密录音保护与号码保护",
+      "title_en": "DiDi Ride-Hailing Safety Center — Trip Sharing, One-Tap 110 SOS, Encrypted Audio Recording & Number Masking",
+      "summary_zh": "滴滴出行（含独立英文 App 及支付宝/微信内嵌英文滴滴小程序）内置「安全中心（Safety Center）」，提供行程实时分享（可设夜间时段自动向紧急联系人发送定位与车牌）、一键报警呼叫 110（同步显示经纬度、地址与车辆司机信息并通知紧急联系人）、快车/专车行程加密录音（及部分车载设备录像保护）与双向虚拟号码保护，并内置中英文聊天自动翻译功能。",
+      "summary_en": "DiDi (both its standalone international app and the English DiDi mini-programs inside Alipay/WeChat) includes a built-in Safety Center offering live trip sharing (including automatic night-time sharing with emergency contacts), one-tap 110 SOS (displaying live GPS coordinates, address, and driver/vehicle details while alerting emergency contacts), encrypted in-trip audio recording (plus in-car video where equipped), phone-number masking, and auto-translated driver chat.",
+      "applicability": {
+        "who": "在中国境内使用滴滴出行（DiDi）打车的所有外籍旅客，尤其是夜间或独行女性旅客",
+        "when": "全年 24 小时网约车行程",
+        "conditions": [
+          "行程录音与自动行程分享需用户在首次使用时点击授权，并提前在“设置 → 紧急联系人”中录入可信任亲友号码",
+          "外籍用户可用境外手机号登录支付宝/微信滴滴小程序或独立 DiDi App，并绑定国际信用卡扣款"
+        ],
+        "limitations": [
+          "若在支付宝/微信滴滴小程序中使用，部分深层安全菜单界面与独立 DiDi App 位置略有差异，建议落地前提前完成紧急联系人配置",
+          "一键报警将直拨中国公安 110，严禁误触或恶意测试报警"
+        ]
+      },
+      "actionable_steps_zh": [
+        "首次打车前进入滴滴“设置 → 安全与隐私 / 紧急联系人”，添加至少 1 名亲友（或同行人），并勾选开启“夜间时段自动行程分享”与“行程录音保护”授权。",
+        "车辆抵达后上车前，务必核对三项信息与 App 订单完全一致：车牌号、车辆颜色型号、司机头像；确认无误后再拉开车门，优先就座驾驶员后方后排座位。",
+        "行程中如司机走偏路线或需同步位置，点击界面左下角盾牌状“安全中心（Safety Center）”图标，一键通过微信或短信实时分享行程轨迹给亲友。",
+        "遇紧急人身威胁时，立即点击“安全中心 → 一键报警（Emergency / Call 110）”，系统将同时展示当前精准经纬度、中文地址、车牌号并同步短信通知紧急联系人。"
+      ],
+      "actionable_steps_en": [
+        "Before your first ride, open DiDi Settings -> Safety / Emergency Contacts, add trusted contact(s), and enable automatic night-time trip sharing and encrypted audio recording.",
+        "Before entering any car, verify that the license plate, car model/color, and driver photo match the app screen exactly; sit in the rear seat behind the driver.",
+        "During any ride, tap the blue shield 'Safety Center' icon to share your live route, license plate, and ETA with friends or family.",
+        "In an urgent threat, tap Safety Center -> Emergency / Call 110: the screen displays your live GPS coordinates, Chinese address, and vehicle details while simultaneously alerting your emergency contacts."
+      ],
+      "pitfalls_or_warnings": [
+        "若实车车牌与 App 显示不符，或司机在车外要求“取消平台订单改线下微信/现金转账”，坚决拒绝上车并在平台内取消投诉（线下交易脱离平台定位、录音与保险保护）。",
+        "切勿在非紧急情况下试按“一键报警”，避免浪费 110 公共警力或触犯治安管理规定。"
+      ],
+      "structured_facts": {
+        "safety_features": [
+          "行程实时分享与自动分享",
+          "一键报警（110 + 经纬度/车牌展示 + 同步通知紧急联系人）",
+          "行程加密录音保护",
+          "部分车载设备行程录像保护",
+          "虚拟号码隐私保护",
+          "司乘文字聊天自动翻译"
+        ],
+        "english_mini_program_in_alipay_wechat": true,
+        "foreign_phone_number_supported": true,
+        "audio_recording_retention_days_typical": 7,
+        "mini_program_vs_standalone_safety_feature_exact_parity": null
+      },
+      "sources": [
+        {
+          "url": "https://www.didiglobal.com/science/security",
+          "publisher": "滴滴出行官网（DiDi Global）",
+          "tier": "S1",
+          "excerpt": "官方介绍滴滴全流程安全体系、行程分享、加密录音录像保护与实时路线监测技术。"
+        },
+        {
+          "url": "https://www.didiglobal.com/news/newsDetail?id=590&type=blog",
+          "publisher": "滴滴出行官网（DiDi Global）",
+          "tier": "S1",
+          "excerpt": "介绍滴滴安全中心升级功能、一键报警联动机制与紧急联系人自动分享。"
+        },
+        {
+          "url": "https://www.didiglobal.com/news/newsDetail?id=153&type=news",
+          "publisher": "滴滴出行官网（DiDi Global）",
+          "tier": "S1",
+          "excerpt": "说明滴滴在出行中提供行程实时分享及紧急联系人功能配置细节。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/livinginbeijing/transportation/202005/t20200513_1895911.html",
+          "publisher": "北京市人民政府官方英文网（english.beijing.gov.cn）",
+          "tier": "S1",
+          "excerpt": "官方指引外籍人士使用英文版滴滴打车、绑定境外手机号及国际支付方式。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "mini_program_vs_standalone_safety_feature_exact_parity"
+      ]
+    },
+    {
+      "id": "safety.rail.quiet-carriages-and-overnight-sleeper-security",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "rail_quiet_car_and_sleeper_safety",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "高铁「静音车厢」官方选座礼仪规定与夜间卧铺实名安保/乘警巡逻机制",
+      "title_en": "High-Speed Rail 'Quiet Carriages' & Overnight Sleeper Real-Name Security / Train Police Protocols",
+      "summary_zh": "中国铁路在标有「静」字的部分高铁二等座车厢免费提供「静音车厢」意向勾选（不发售无座票、车载广播音量调低至 30%–40%、乘务员轻声服务且停止叫卖、可索取耳塞，乘客须手机静音且接打电话须离席至连接处）。在夜间动卧与普速卧铺列车上，全线执行实名制刷证进站、安检违禁品拦截、每节车厢专职列车员值守及驻车乘警常态化巡逻；须注意卧铺铺位系统随机分配，不按性别分包厢。",
+      "summary_en": "On high-speed trains marked with '静' (Quiet), China Railway offers free Quiet Carriage preference selection in Second Class (no standing tickets sold, announcements lowered to 30–40%, no loud trolley sales, free earplugs on request; phones must be silent and calls taken in the vestibule). On overnight sleepers, strict real-name ID gating, station security screening, dedicated carriage attendants, and onboard railway police patrols maintain high security—though berths are assigned randomly without gender-segregated compartments.",
+      "applicability": {
+        "who": "乘坐中国日间高铁或夜间动卧/普速卧铺的独行旅客及独行女性",
+        "when": "全年全国铁路运行班次（标“静”车次支持静音车厢意向勾选）",
+        "conditions": [
+          "静音车厢属于购票免费意向勾选（亦支持反向勾选“请不要为我分配静音车厢”），受实时余票制约并非绝对保证",
+          "夜间卧铺铺位由 12306 系统随机配售，4 人软卧包厢内可能出现男女混住情况"
+        ],
+        "limitations": [
+          "中国铁路目前未推出全国统一的“女性专属卧铺包厢”选票功能；对男女同厢高度介意的独行女性应优先选择 2 人高级软卧（或同行合订包厢），或改乘日间高速动车组",
+          "静音车厢严禁外放视频/通话，不建议携婴幼儿或需频繁电话办公的旅客勾选"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预订日间高铁时，在 12306 列表中留意带“静”字标识的车次，提交订单时免费勾选“请优先为我分配‘静音车厢’席位”，乘车期间将手机设为静音并使用耳机，接打电话移步车厢连接处。",
+        "预订夜间跨省卧铺时，独行女性优先选择带独立门锁的 4 人软卧（Soft Sleeper）或 2 人高级软卧（Deluxe Sleeper），尽量避开开放式无门的 6 人硬卧；可考虑夜间软卧中铺/上铺以减少过道视线干扰（但须量力评估上下梯便捷度）。",
+        "夜间就寝前将护照、手机与贵重随身小包放入贴身腰包或枕头内侧贴墙位置，大件行李置于铺位下方或车厢监控覆盖行李架；熄灯后软卧包厢门锁可按同厢乘客共识闭合，遇不适或异常行为立即联系车厢值班列车员或呼叫驻车乘警。",
+        "随身备好耳塞与眼罩，以应对卧铺车厢夜间过道常明指示灯或同厢旅客打鼾。"
+      ],
+      "actionable_steps_en": [
+        "On daytime HSR, look for the '静' badge in 12306 and check 'Prioritize Quiet Carriage' at no extra charge; keep devices silent, use headphones, and step into the vestibule for phone calls.",
+        "For overnight sleeper trains, solo female travelers generally prefer 4-berth Soft Sleepers (with lockable compartment door) or 2-berth Deluxe Sleepers over open 6-berth Hard Sleepers; alternatively choose daytime high-speed rail if gender-mixed compartments feel uncomfortable.",
+        "Sleep with your passport, phone, and wallet tucked on the wall side of your pillow or in a body pouch; if anyone behaves inappropriately, alert your carriage attendant or onboard railway police immediately.",
+        "Pack earplugs and an eye mask for corridor nightlights and fellow passengers' snoring."
+      ],
+      "pitfalls_or_warnings": [
+        "不要误以为预订了 4 人软卧包厢就会自动按女性同性别配房；如完全无法接受与异性陌生人同处一室，建议改搭日间高铁或提前确认有 2 人包厢/纵向动卧独立帘隔车次。",
+        "动卧列车停站时间短，切勿在经停中间站下车闲逛导致错过发车。"
+      ],
+      "structured_facts": {
+        "quiet_carriage_extra_fee_cny": 0,
+        "quiet_carriage_standing_tickets_sold": false,
+        "quiet_carriage_announcement_volume_pct": "30-40",
+        "sleeper_gender_segregated_booking_available": false,
+        "onboard_railway_police_and_attendant_patrol": true,
+        "quiet_carriage_coverage_exact_train_count_2026": null
+      },
+      "sources": [
+        {
+          "url": "https://app.xinhuanet.com/news/article.html?articleId=1f092a360e2feace124a8cb49eb775d7",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "介绍 12306 静音车厢“静”字标识、免费勾选规则、不售无座票、广播降音及静音乘车约定。"
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1r2dxyq/sleeper_train_sleeper_1st_class_vs_soft_and_solo/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "独行女性实测对比中国软卧、硬卧与高级软卧安全体验、随机混性别分铺现实及列车员巡逻细节。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "quiet_carriage_coverage_exact_train_count_2026"
+      ]
+    },
+    {
+      "id": "safety.hotel.foreigner-registration-and-access-control",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "hotel_security_and_registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "在华涉外酒店住宿安保规范：24 小时实名登记、电梯刷卡门禁与访客实名核验",
+      "title_en": "Hotel Security & Compliance in China — 24-Hour Registration, Keycard Elevators & Strict Visitor ID Control",
+      "summary_zh": "依据《中华人民共和国出境入境管理法》第 39 条及《旅馆业治安管理办法》，中国境内正规旅馆实行全员 24 小时内实名住宿登记（外籍入住凭护照原件由前台自动上报公安系统，且三部门 2024 年明确旅馆业不得以无涉外资质拒收外籍旅客），同时绝大多数中高星及连锁品牌酒店执行电梯刷卡分层门禁、大堂 24 小时安保监控及外来访客必须在前台登记身份证件方可上楼的制度，为独行女性提供极高的夜间住宿安保底座。",
+      "summary_en": "Under Article 39 of China's Exit and Entry Administration Law and Hotel Security Management Regulations, licensed hotels register all foreign guests with local police within 24 hours via passport scan (and joint 2024 national guidance prohibits refusing foreigners for lacking special licenses). Mainstream mid-to-upscale and branded hotels also enforce keycard-restricted floor elevators, 24-hour lobby staffing/CCTV, and mandatory front-desk ID registration for any outside visitor—giving solo female travelers strong nighttime security.",
+      "applicability": {
+        "who": "在中国境内独自入住酒店、青年旅社或民宿的外籍旅客（特别是独行女性）",
+        "when": "全年全境住宿期间",
+        "conditions": [
+          "入住旅馆须出示有效护照原件；入住非旅馆类私人公寓或亲友住所须于抵达 24 小时内经国家移民管理局线上平台（NIA 12367 App/小程序/s.nia.gov.cn）或当地派出所完成临时住宿登记",
+          "如需外卖送至客房，多数中高端酒店由前台机器人配送上楼，禁止外卖员直接进入客房楼层"
+        ],
+        "limitations": [
+          "极低价无牌民宿或非正规短租公寓可能缺少 24 小时前台值守与刷卡电梯门禁，独行女性应坚决回避"
+        ]
+      },
+      "actionable_steps_zh": [
+        "独行女性选订住宿时，优先选择具备“24 小时人工前台、电梯刷卡控层、实名访客管理与机器人外卖配送”的中高端连锁酒店或国际品牌酒店，选址靠近主干道与地铁站 5–8 分钟步行圈。",
+        "办理入住时请前台低调书写房号而非大声报出，进房后立即检查门锁防盗链/反锁栓及猫眼完好度。",
+        "夜间点外卖直接在下单备注“放酒店前台外卖柜或请机器人送至房间”，无需开门面对陌生配送员。",
+        "如与新结识朋友或向导会面，一律约在酒店一层明亮公共大堂或咖啡区，切勿直接告知房间号或私下绕开前台访客登记。"
+      ],
+      "actionable_steps_en": [
+        "Choose branded mid-to-upscale hotels with 24-hour staffed lobbies, keycard-controlled elevators, visitor ID logging, and robot food-delivery lockers, ideally within a 5–8 minute walk of main roads and metro exits.",
+        "Upon check-in, verify the physical deadbolt/security latch inside your room and avoid stating your room number aloud in busy lobbies.",
+        "For late-night food delivery, note 'Leave at lobby / delivery robot' so couriers never come to your room door.",
+        "Meet newly made acquaintances or local guides in public lobby lounges rather than guest rooms, and respect hotel visitor registration rules."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在非正规渠道租住未履行实名住宿登记的“日租房”，不仅缺乏基本楼层门禁安保，且逾期未办 24 小时住宿登记可能违反《出境入境管理法》面临警告或罚款。",
+        "遇有人敲门自称“客房维护/送东西”且未预先通知时，先致电总台核实身份再开门。"
+      ],
+      "structured_facts": {
+        "hotel_police_registration_mandatory": true,
+        "non_hotel_registration_window_hours": 24,
+        "online_non_hotel_registration_platform": "NIA 12367（App/微信/支付宝小程序/s.nia.gov.cn）",
+        "keycard_elevators_common_in_branded_hotels": true,
+        "visitor_front_desk_id_required": true,
+        "delivery_robot_coverage_rate_pct": null
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147423/n147478/n147715/c158241/content.html",
+          "publisher": "国家移民管理局英文官网（en.nia.gov.cn）",
+          "tier": "S1",
+          "excerpt": "依据《出境入境管理法》第 39 条明确旅馆登记上报义务与非旅馆住所 24 小时内登记法定要求。"
+        },
+        {
+          "url": "https://english.www.gov.cn/services/visitchina/202603/21/content_WS69ce124cc6d00ca5f9a0a368.html",
+          "publisher": "中国政府网英文版（english.www.gov.cn）",
+          "tier": "S1",
+          "excerpt": "2026 年 3 月官方公告全国统一境外人员线上住宿登记（NIA 12367）具有与派出所现场登记同等法律效力。"
+        },
+        {
+          "url": "https://www.news.cn/government/20250716/b8ee6b49c5814c17b007815fd3f6b5d9/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "明确旅馆业不得以无涉外资质拒收外籍人员，并推进住宿登记与安全接待规范。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "delivery_robot_coverage_rate_pct"
+      ]
+    },
+    {
+      "id": "safety.dining.solo-dining-and-night-district-boundaries",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "solo_dining_and_nightlife_safety",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "chengdu",
+        "xian",
+        "guangzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "独行旅客（含女性独行）在华独自就餐、夜市美食与夜间商圈安全边界实操",
+      "title_en": "Solo Dining, Night Markets & Urban Nightlife Boundaries in China — Practical Field Guide",
+      "summary_zh": "据 Reddit r/travelchina 独行旅客（含大量女性独行者）广泛实测反馈：中国大城市独自就餐完全日常且零社交尴尬，扫码点餐（配合支付宝内置翻译）使单人点单极度友好；核心商业区、夜市与步行街至深夜 22:00–24:00 依然灯火通明、人流活跃、公共监控密集。独行安全边界重点在于：在酒吧/夜店坚持看管个人饮品、事先确认公开明码标价菜单、拒绝陌生人临时邀约转场至陌生隐蔽门店，以及饮酒后使用滴滴直接点对点返酒店。",
+      "summary_en": "Solo travelers (including many solo women) on r/travelchina consistently note that dining alone in China carries zero stigma—QR-code ordering (paired with Alipay's built-in translation) makes single-portion meals effortless, and major commercial districts and night markets remain bustling, brightly lit, and heavily monitored past 22:00–24:00. Key personal safety boundaries: keep drinks in sight at bars, verify itemized menus before ordering, decline unsolicited invitations to move to unfamiliar private venues, and take a tracked DiDi straight back to your hotel after drinking.",
+      "applicability": {
+        "who": "在中国城市独自用餐、逛夜市或体验正规清吧/精酿酒吧的独行旅客与女性独行者",
+        "when": "全年傍晚及夜间活动时段（社区经验参考）",
+        "conditions": [
+          "面馆、饺子馆、小笼包、烧烤档、商场食集与一人食火锅天然适配单人份量；部分传统合菜大馆单盘菜量较大，点餐前可核对图片份量",
+          "夜间独行优先留在成熟核心商圈、步行街及口碑公开透明的精酿/清吧"
+        ],
+        "limitations": [
+          "本条目为外籍独行社区高频共识（S3），并不代表任何街区均可放松基本自我防护，深夜仍应避开照明昏暗的偏僻工地或无人城中村背街小巷"
+        ]
+      },
+      "actionable_steps_zh": [
+        "独自用餐善用桌面二维码点餐 + 支付宝/微信内置一键翻译，或提前在点评/地图软件看准图片与公开均价后再入座，轻松点选单人份面食、小吃、简餐或一人食火锅。",
+        "逛正规夜市与美食街时轻装出行，将斜挎小包置于身前，享受小份多样的街头美食；使用手机移动支付避免当众露富数大额现金。",
+        "若独自前往清吧或精酿酒吧小酌，仅选择点评透明、明码标价的正规口碑门店（如上海衡复/静安、北京三里屯/鼓楼等成熟街区口碑店），点单前核对酒水单价，绝不喝脱离视线或陌生人主动递来的开封饮品。",
+        "饮酒后务必通过滴滴正规平台叫车并开启行程分享直返酒店大堂，避免深夜独自在陌生路段步行长距离。"
+      ],
+      "actionable_steps_en": [
+        "Use table QR menus with Alipay/WeChat's built-in translator—or pick noodle shops, dumpling houses, food halls, and solo hotpot counters—to order single portions easily.",
+        "Keep a compact crossbody bag zipped in front at crowded night markets and pay digitally rather than pulling out stacks of cash.",
+        "For solo drinks, stick to transparent, well-reviewed craft-beer pubs or cocktail lounges in established neighborhoods; confirm menu prices before ordering and never accept unattended or opened drinks from strangers.",
+        "Always take a tracked DiDi ride with trip sharing directly to your hotel entrance after drinking rather than walking long distances late at night."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在陌生夜店或路边拉客酒吧轻信“免门票送酒水”或陌生人拼桌邀约，极易陷入高价酒托消费纠纷。",
+        "部分主打热炒的大排档和火锅店在 22:00 后仍有较多聚餐饮酒人群，独行女性如遇醉酒者搭讪礼貌简短拒绝并及时换座或离场即可。"
+      ],
+      "structured_facts": {
+        "solo_dining_cultural_stigma": false,
+        "qr_menu_plus_alipay_translation_effective": true,
+        "typical_major_city_night_market_active_until": "22:00-24:00",
+        "legal_minimum_drinking_age_china": 18,
+        "city_specific_licensed_bar_district_curfew_hours": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1unhak7/solo_travelling_to_china/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "外籍独行旅客反馈中国一线城市深夜步行体感安全、独自就餐零尴尬及公共照明监控环境。"
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1xo7my2/how_do_you_handle_dining_when_traveling_alone/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "分享独行赴华使用支付宝翻译扫码点餐、夜市小份试吃及单人友好餐馆选择经验。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "city_specific_licensed_bar_district_curfew_hours"
+      ]
+    },
+    {
+      "id": "safety.emergency.110-120-119-12367-hotlines",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "official_emergency_and_service_hotlines",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "在华外籍旅客法定急救、报警、出入境与消费维权官方热线全表（110/120/119/12367/12345/12315）",
+      "title_en": "Official Emergency, Immigration & Consumer Protection Hotlines in China (110, 120, 119, 12367, 12345, 12315)",
+      "summary_zh": "外籍旅客在华须牢记六大官方直拨号码：110（公安报警，24 小时，京沪等大城市具备英语接警或三方翻译）、120（医疗急救，24 小时）、119（火警消防，24 小时；122 为交通事故）、12367（国家移民管理局 7×24 小时全球服务平台，支持中英直连及法/俄/日/韩三方翻译，境外拨 +86-12367）、12345（城市政务服务热线，京沪等主要城市设英语坐席，上海按 7 键转英文）及 12315（全国市场监管消费投诉举报，附全国 12315 平台网页/小程序）。",
+      "summary_en": "Essential official hotlines for foreign visitors in China: 110 (Police, 24/7, English dispatch/interpretation in major cities), 120 (Medical Ambulance, 24/7), 119 (Fire, 24/7; 122 for Traffic Accidents), 12367 (National Immigration Administration 24/7 service platform with direct Chinese/English operators and 3-way French/Russian/Japanese/Korean interpretation; +86-12367 from abroad), 12345 (Municipal Government Service Hotline with English options in major hubs, e.g. press 7 in Shanghai), and 12315 (National Consumer Protection & Fraud Complaint Hotline/Platform).",
+      "applicability": {
+        "who": "所有在华短期旅游、商务或长期居留的外籍人士",
+        "when": "110 / 120 / 119 / 12367 / 12345 均实行 7×24 小时运行（12345 外语坐席及 12315 人工接听具体时段因城市略有差异）",
+        "conditions": [
+          "110、120、119 在境内绝大多数移动网络下均可免费直拨",
+          "跨市拨打 12345 或 12315 须在短号前加拨消费/事件发生地城市区号（如北京 010-12315、上海 021-12345）"
+        ],
+        "limitations": [
+          "12315 语音热线主要提供中文服务，外籍旅客遭遇消费欺诈（如黑茶室高价账单或虚假收费）建议在安全脱身并先报 110 固定证据后，通过 www.12315.cn 或微信/支付宝“全国 12315 平台”借助翻译提交书面投诉与举报",
+          "国家移民管理局明确警示：12367 属于被叫咨询热线，绝不会主动外拨恐吓“护照涉案”或索要转账，凡此类来电均为电信诈骗"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前将 110、120、119、12367、12345（含所在城市区号）及本国驻华使领馆 24 小时领保电话提前存入手机通讯录与锁屏紧急信息。",
+        "遇人身威胁、限制自由、暴力索财（如黑茶室/黑车强索巨款）第一时间拨打 110，接通后清晰说出“English please”及附近中文地标或直接递给路过好心市民/酒店工作人员代报地址。",
+        "遇签证、免签停留期、护照遗失补办流程或住宿登记疑问，随时拨打 12367（7×24 小时中英双语，或使用“移民局 12367”App/小程序与邮箱 12367@nia.gov.cn）。",
+        "遇非紧急市政咨询、失物协查或语言求助拨打 12345（上海可按 7 键接通英文）；遇商家价格欺诈留存小票/支付流水后通过 12315 平台（受理决定 7 个工作日内、调解 45 个工作日内）依法维权。"
+      ],
+      "actionable_steps_en": [
+        "Save 110, 120, 119, 12367, 12345, and your embassy's 24/7 consular emergency number in your phone contacts and lock-screen medical ID before departure.",
+        "For immediate physical threats, extortion, or blocked exits (such as coercive tea-house/bar bills), call 110 immediately; say 'English please' and state your nearest Chinese landmark or hand the phone to hotel staff/a helpful bystander to relay the address.",
+        "For visa, transit-exemption, lost-passport procedures, or accommodation registration questions, call 12367 (24/7 English support), use the 'NIA 12367' app/mini-program, or email 12367@nia.gov.cn.",
+        "For non-emergency city assistance or complaints, dial 12345 (press 7 for English in Shanghai); for commercial fraud, keep receipts/payment logs and file via 12315 (www.12315.cn or mini-program; acceptance decision within 7 working days)."
+      ],
+      "pitfalls_or_warnings": [
+        "反诈警告：国家移民管理局官方提醒，任何冒充 12367、公检法或使领馆主动来电称您“签证失效/涉嫌洗钱/要求转账核查”的电话 100% 为诈骗，立即挂断并可主动回拨官方短号核实。",
+        "遇突发人身危险切勿只拨非紧急热线 12345 或 12315，务必直接拨打 110。"
+      ],
+      "structured_facts": {
+        "police": "110",
+        "ambulance": "120",
+        "fire": "119",
+        "traffic_accident": "122",
+        "immigration_nia_24h": "12367",
+        "immigration_nia_email": "12367@nia.gov.cn",
+        "immigration_nia_languages": [
+          "中文",
+          "英语（直连）",
+          "法语/俄语/日语/韩语（三方翻译）"
+        ],
+        "municipal_service": "12345",
+        "consumer_protection": "12315",
+        "consumer_complaint_acceptance_working_days": 7,
+        "consumer_mediation_working_days": 45,
+        "all_tier3_cities_110_direct_english_coverage": null
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147413/c194788/content.html",
+          "publisher": "国家移民管理局英文官网（en.nia.gov.cn）",
+          "tier": "S1",
+          "excerpt": "官方发布 12367 服务平台 7×24 小时中英直连及法/俄/日/韩多语种三方翻译接入规则。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/Enquiry/publish/showQuestion.jsp?MZ=NyvKvOJIiJ92BIahe95J%2BA%3D%3D",
+          "publisher": "国家移民管理局官网",
+          "tier": "S1",
+          "excerpt": "官方反诈提醒：12367 属被叫型咨询热线，不会主动外拨恐吓护照涉案或要求转账。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en/20231223/7b8359d283634bd99b4e7a2c5a89314c.html",
+          "publisher": "上海市人民政府官方英文网（english.shanghai.gov.cn）",
+          "tier": "S1",
+          "excerpt": "介绍上海 12345 政务服务热线与涉外投诉咨询渠道。"
+        },
+        {
+          "url": "https://chengdu.mfa.gov.sg/cn/mission-updates/psa-12345-hotline-cn/",
+          "publisher": "新加坡驻成都总领事馆官网",
+          "tier": "S1",
+          "excerpt": "整理在华常用紧急短号 110、120、119、122 及地方 12345 政务求助热线说明。"
+        },
+        {
+          "url": "https://www.shenyang.gov.cn/zwgk/zwdt/bxgz/202303/t20230315_4413976.html",
+          "publisher": "沈阳市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "说明 12315 消费投诉与举报区分、7 个工作日受理及 45 个工作日调解法定办结时限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "all_tier3_cities_110_direct_english_coverage"
+      ]
+    },
+    {
+      "id": "safety.consular.embassy-assistance-and-passport-loss",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "consular_protection_and_lost_passport",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "chengdu",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍旅客在华领事保护与护照遗失标准四步处置流程（派出所→出入境→使领馆→补办停留证）",
+      "title_en": "Consular Assistance & Lost Passport 4-Step Protocol in China (Police -> PSB Exit-Entry -> Embassy -> Exit Clearance)",
+      "summary_zh": "外籍旅客在华不慎遗失或被盗护照时，无法凭新旅行证直接离境，必须严格遵循法定四步闭环：① 立即赴案发地派出所报案取得《报案回执》；② 携带回执、证件照与护照复印件前往当地公安局出入境管理局申领《外国人护照报失证明》；③ 携报失证明赴本国驻华使领馆补发新护照或紧急旅行证件（ETD）；④ 领到新证件后【务必返回】出入境管理局补办新签证/停留证件或出境许可，方可合法乘机离境。",
+      "summary_en": "If a foreign visitor loses their passport in China, they cannot depart directly on a replacement document alone—a strict 4-step legal sequence applies: (1) report immediately at the local Police Station (派出所) for a Police Report Receipt; (2) visit the municipal PSB Exit-Entry Administration to obtain an official Foreigner's Passport Loss Certificate; (3) apply at your home embassy/consulate for a replacement passport or Emergency Travel Document (ETD); and (4) return to the Exit-Entry Administration to obtain a reissued visa or stay/exit permit before departing China.",
+      "applicability": {
+        "who": "在中国境内遗失/被盗护照或遭遇重大紧急领事事件的外籍旅客",
+        "when": "全年适用（发生遗失后须第一时间启动，避免因签证/停留证衔接延误原定回程航班）",
+        "conditions": [
+          "丢失护照后通常需预留多个工作日完成出入境核查、使领馆签发与补办停留证件，具体耗时因国籍与使领馆效率差异较大",
+          "如所在城市无本国使领馆，持出入境管理局出具的《外国人护照报失证明》（有效期内）通常可用于在中国境内合规入住酒店及乘车前往使领馆所在城市，具体须先拨打 12367 核实"
+        ],
+        "limitations": [
+          "各国驻华使领馆领区划分、急件签发耗时与紧急领保电话各不相同，旅客行前须提前记录本国使领馆官方信息（如美国公民海外紧急线 +1-202-501-4444 与 STEP 登记）",
+          "本国使领馆无法替代中国公安出入境管理部门签发离境所需的停留/签证补办手续"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前预防：将护照首页、中国签证页/入境章页及旅行保险单清晰拍照存加密云盘，并在随身包另放 1 份纸质复印件与 2 张白底免冠证件照；美/澳/英/加等国公民建议行前登记本国领事出行提醒计划（如美国 STEP）。",
+        "第一步（报案）：发现遗失后立即前往遗失地属地公安派出所（可拨 110 询问就近派出所）报案，核对《报案回执》上的英文姓名与护照号无误。",
+        "第二步（开具官方报失证明）：携派出所报案回执、护照复印件、住宿登记表与证件照前往市级公安出入境管理局申办《外国人护照报失证明》（有疑问先致电 12367 确认具体办公网点与材料）。",
+        "第三步与第四步（领馆补证 + 回出入境补签证/停留证）：凭报失证明向本国驻华使领馆申领新护照或紧急旅行证件（ETD），领证后必须第一时间回到中国出入境管理局申请补发签证或停留证件，切勿直接持空白新证件去机场值机。"
+      ],
+      "actionable_steps_en": [
+        "Before travel: store clear scans of your passport bio page and entry stamp in encrypted cloud storage, pack a paper photocopy plus 2 passport photos separately, and register with your home government's travel registry (e.g., U.S. STEP).",
+        "Step 1 (Police Report): Go immediately to the local police station (派出所) covering the area of loss to obtain a Police Report Receipt—verify exact spelling of your name and passport number.",
+        "Step 2 (Exit-Entry Loss Certificate): Bring the police receipt, passport copy, hotel temporary residence slip, and photos to the municipal PSB Exit-Entry Administration to obtain the official Foreigner's Passport Loss Certificate (call 12367 to confirm the exact office).",
+        "Steps 3 & 4 (Embassy + Visa/Exit Transfer): Obtain a replacement passport or ETD from your embassy/consulate, then RETURN to the PSB Exit-Entry Administration to reissue your visa or stay permit—never go straight to the airport with an unstamped replacement passport."
+      ],
+      "pitfalls_or_warnings": [
+        "最常见致命失误：拿到本国使领馆签发的全新护照或紧急旅行证后直接奔赴机场登机，因缺乏中国出入境部门补办的入境/停留许可而被边检拦下误机。",
+        "护照报失证明一般具固定有效期（通常 30 天左右），务必在有效期内完成领馆领证与出入境补签。"
+      ],
+      "structured_facts": {
+        "mandatory_4_step_sequence": [
+          "1. 属地派出所报案取得报案回执",
+          "2. 公安出入境管理局开具《外国人护照报失证明》",
+          "3. 本国驻华使领馆补发新护照或紧急旅行证（ETD）",
+          "4. 返回公安出入境管理局补办签证/停留证件后方可离境"
+        ],
+        "nia_guidance_hotline": "12367",
+        "us_overseas_emergency_line": "+1-202-501-4444",
+        "can_depart_china_without_step4_psb_clearance": false,
+        "psb_reissue_processing_working_days_by_city": null
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147428/n147498/n147780/n147970/c159250/content.html",
+          "publisher": "国家移民管理局英文官网（en.nia.gov.cn）",
+          "tier": "S1",
+          "excerpt": "官方办事指南说明在华外籍人士遗失护照后报失、赴使领馆领新证及返回出入境补办停留/签证法定程序。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/quickguideservices/foreignerswholostpassportinbeijing/index.html",
+          "publisher": "北京市人民政府官方英文网（english.beijing.gov.cn）",
+          "tier": "S1",
+          "excerpt": "官方指南列明在北京遗失护照后赴派出所、北京市公安局出入境接待大厅办理报失证明及材料清单。"
+        },
+        {
+          "url": "https://china.usembassy-china.org.cn/travel-advisory-china-october-2026/",
+          "publisher": "美国驻华大使馆官网",
+          "tier": "S1",
+          "excerpt": "2026 年 10 月更新在华公民领事保护指引、STEP 登记与使领馆应急联络通道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "psb_reissue_processing_working_days_by_city"
+      ]
+    },
+    {
+      "id": "safety.scam.tea-house-and-art-student-gallery",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "tourist_scam_prevention",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "针对独行外籍游客的高频精准避坑：「茶艺室喝茶（Tea House Scam）」与「艺术生画展（Art Student Scam）」",
+      "title_en": "High-Priority Solo Tourist Scam Alerts — 'Tea House Scam' & 'Art Student Gallery Scam'",
+      "summary_zh": "英国外交部（FCDO）、澳大利亚外交部（Smartraveller）与美国海外安全咨询委员会（OSAC）官方安全警示均长期点名中国核心地标周边针对独行外籍游客的两类经典骗局：①「茶艺室/咖啡馆/按摩局」——英语流利的友好陌生人在天安门/王府井/故宫或上海外滩/南京路/人民广场主动搭讪邀约体验“传统茶道”，进店后遭出示高达数千元的离谱天价账单甚至被堵门施压刷卡；②「艺术生画展局」——自称美术学院学生邀请参观附近“免费毕业画展”，入内后实施情绪绑架高价兜售劣质批量字画。",
+      "summary_en": "Official advisories from the UK FCDO, Australia Smartraveller, and U.S. OSAC consistently warn solo foreign visitors in major Chinese tourist zones (Beijing's Tiananmen/Wangfujing/Forbidden City; Shanghai's Bund/Nanjing Road/People's Square) about two recurring scams: (1) the 'Tea House / Bar / Massage Scam,' where friendly English-speaking strangers invite you for a 'traditional tea ceremony' and colluding staff later present an astronomical bill (often thousands of RMB) with intimidation or exit-blocking; and (2) the 'Art Student Exhibition Scam,' luring visitors into backroom galleries for high-pressure sales of mass-produced prints disguised as student art.",
+      "applicability": {
+        "who": "在北京、上海、西安等顶级旅游地标周边独自步行的外籍游客（独行游客尤其容易成为搭讪目标）",
+        "when": "全年日间与晚间景区周边（核心高发带：北京王府井/天安门东/故宫护城河、上海人民广场/南京东路/外滩）",
+        "conditions": [
+          "骗局最显著特征为“素昧平生的陌生人在热门地标外主动攀谈、英语流利、极力引导你【立刻跟着他们】前往一家【他们指定的】附近私密茶室/画廊/酒吧”"
+        ],
+        "limitations": [
+          "正常在街上主动向您求助拍照或您主动问路时提供帮助的中国本地民众绝大多数出于善意，核心分辨红线在于“对方是否试图将你带离公共广场进入特定消费场所”"
+        ]
+      },
+      "actionable_steps_zh": [
+        "建立硬性拒绝红线：任何在热门景区附近主动搭讪并提议“现在一起去旁边喝杯茶/看学生画展/去我朋友酒吧”的陌生人，礼貌而坚定地回答“No, thank you”并立刻径直离开，切忌因顾忌礼貌而妥协跟随。",
+        "若想体验正规中国茶文化或参观画廊，务必自行在地图/点评软件查询公认口碑老字号或公立美术馆独立前往，绝不由街头搭讪者带路。",
+        "入座任何餐饮或茶室前，务必先索要印有明确单价（核清按“杯”还是按“克/泡”计费）的纸质或扫码菜单，无明码标价立即起身离店。",
+        "若已不慎落入天价账单圈套且遭恐吓阻拦，人身安全永远第一：保持冷静、大声向门外吸引注意、第一时间拨打 110 报警（诈骗团伙极度惧怕中国警方介入核查涉外敲诈），同时严防信用卡被重复盗刷并事后留存凭证向 12315 举报。"
+      ],
+      "actionable_steps_en": [
+        "Set a zero-exception rule: if an unsolicited stranger near a major landmark invites you to follow them right now to a nearby teahouse, student art gallery, bar, or massage shop, say a firm 'No, thank you' and walk away immediately.",
+        "If you want a genuine tea ceremony or gallery visit, research and choose reputable establishments independently rather than letting a street acquaintance pick the venue.",
+        "Always inspect a clear, itemized menu (confirming per-cup vs. per-pot/per-gram pricing) before ordering anything; walk out immediately if no priced menu is provided.",
+        "If trapped with an extortive bill or blocked exit, prioritize physical safety, move toward the public doorway, and call 110 immediately (scam operators strongly fear Chinese police enforcement); guard your credit card from skimming and file a follow-up report via 12315."
+      ],
+      "pitfalls_or_warnings": [
+        "英国 FCDO 官方特别警示：茶艺室或按摩骗局除天价账单外，还曾伴随语言威胁、肢体威慑或银行卡欺诈风险，切勿抱侥幸心理以为“看看不买就行”。",
+        "部分搭讪者以“外地来旅游的大学生”“想练习英语”为开场白并表现得极为真诚，切勿仅凭对方年轻斯文的外表降低警惕。"
+      ],
+      "structured_facts": {
+        "official_advisory_verified": true,
+        "high_incidence_zones": [
+          "北京天安门/故宫周边/王府井",
+          "上海外滩/南京东路/人民广场",
+          "西安核心景区步行街周边"
+        ],
+        "scam_archetypes": [
+          "茶艺室天价茶道（Tea House Scam）",
+          "美术生毕业画展高价卖画（Art Student Scam）",
+          "拉客酒吧/高价按摩消费（Bar/Massage Scam）"
+        ],
+        "immediate_enforcement_number": "110",
+        "typical_reported_extorted_bill_cny_range": null
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/foreign-travel-advice/china/safety-and-security",
+          "publisher": "英国外交、联邦及发展事务部（UK FCDO）官网",
+          "tier": "S1",
+          "excerpt": "官方旅行安全提示明确警示在华热门旅游区防范“茶艺品茶（tea tasting）”与“按摩”骗局，指出其常伴随天价索费、威胁、暴力或信用卡欺诈。"
+        },
+        {
+          "url": "https://www.smartraveller.gov.au/while-overseas/protecting-yourself-crime/scams-affect-travellers",
+          "publisher": "澳大利亚外交贸易部（Smartraveller）官网",
+          "tier": "S1",
+          "excerpt": "官方海外反诈指南解析针对旅行者的街头搭讪消费陷阱与拒绝陌生人带往私人场所防范要点。"
+        },
+        {
+          "url": "https://www.osac.gov/Content/Report/77b1dc96-82d6-497f-9836-1c4f67baa024",
+          "publisher": "美国国务院海外安全咨询委员会（OSAC）官网",
+          "tier": "S1",
+          "excerpt": "安全报告记录在华游客遭遇茶艺室、艺术展与酒吧天价账单及被迫刷卡签单的典型手法与应对措施。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "typical_reported_extorted_bill_cny_range"
+      ]
+    },
+    {
+      "id": "safety.scam.unlicensed-taxis-airport-touts-and-bar-overcharging",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "transport_scam_prevention",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "chengdu",
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "机场/高铁站「黑车拉客（Unlicensed Taxis）」与不打表宰客防范及维权指南",
+      "title_en": "Avoiding Unlicensed Taxis & Terminal Touts at Chinese Airports and Rail Stations",
+      "summary_zh": "国际到达大厅与大型高铁站出站通道内，偶尔出现非制服人员低声兜客喊话“Taxi? Didi? Hotel?”——这些均属于无营运资质黑车或违规议价私车。官方安全警示（Smartraveller 等）及枢纽规范明确提醒：正规出租车司机严禁离车进航站楼拉客，独行旅客一律无视室内喊客者，只按头顶官方指示牌前往“出租车排队候车区（Official Taxi Stand）”要求打表并索取机打发票，或前往“网约车指定上车区（E-Hailing Pickup Zone）”通过滴滴下单。",
+      "summary_en": "Unofficial touts occasionally approach arriving passengers inside airport or rail concourses murmuring 'Taxi? Didi? Hotel?'. Official advisories (e.g., Smartraveller) and hub rules stress that licensed drivers never solicit inside terminals: ignore all indoor touts, follow overhead signs strictly to the Official Taxi Stand (insisting on the meter and printed receipt) or the designated E-Hailing Pickup Zone using DiDi.",
+      "applicability": {
+        "who": "抵达中国各大国际机场、高铁站及在热门景区门口打车的外籍旅客（夜间到达与独行女性尤需警惕）",
+        "when": "全年 24 小时交通枢纽出站与夜间打车时段",
+        "conditions": [
+          "正规出租车具备统一涂装、车顶灯牌、车内计价器、副驾前驾驶员服务监督卡及打印正规机打发票（fapiao）功能",
+          "正规网约车仅按平台 App 实时派单与导航计价，车牌号与平台显示严格一致"
+        ],
+        "limitations": [
+          "部分大型枢纽网约车上车区位于特定停车楼层与分区编号（如 B2-A 区），首次到访可能略需步行找寻，但切忌因图省事跟室内喊客黑车离开"
+        ]
+      },
+      "actionable_steps_zh": [
+        "走出机场海关或高铁出站口后，对任何主动贴近询问“Taxi / Didi / Hotel”的人员全程保持沉默、目不斜视径直走过。",
+        "如需乘出租车，沿头顶官方中英文导视牌走至室外正规“出租车候车通道（Taxi）”排队上车；上车前确认顶灯与计价器，要求全程打表（By meter），下车务必索要机打小票（印有车牌号、上下车时间与里程，是遗失物找回与投诉的关键铁证）。",
+        "如需乘网约车，先走到枢纽“网约车上客区（Ride-Hailing / E-Hailing）”再打开滴滴下单，上车前逐位核对车牌与司机头像，全程保留在线订单记录。",
+        "如遇正规出租车拒打表、故意绕路或额外乱收费，保留机打发票并拍摄副驾监督卡与车牌，向当地 12345 政务热线或交通投诉渠道举报；遇强行锁门加价或威胁人身安全，立即拨打 110。"
+      ],
+      "actionable_steps_en": [
+        "Walk past anyone soliciting 'Taxi? Didi? Hotel?' inside airport arrivals or train station exits without engaging.",
+        "For taxis, follow overhead signs to the official outdoor Taxi Stand; verify the taxi roof light and running meter, and always request the printed receipt (which lists the plate number, fare, and timestamps for complaints or lost items).",
+        "For ride-hailing, walk to the signed E-Hailing Pickup Zone before requesting a DiDi, match the plate and driver photo before boarding, and never cancel the app trip to pay cash offline.",
+        "Report metered-taxi refusal or overcharging with your receipt and driver ID photo via local hotline 12345; if threatened or locked in, dial 110 immediately."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在黑车上相信所谓“口头便宜一口价”，常见套路为下车时狡辩报价系“每人价格”或索要外币、高额“过路费/夜间附加费”。",
+        "使用现金支付出租车费时，注意当面清点真伪与找零，优先使用支付宝/微信扫码支付既留电子凭证又无假币隐患。"
+      ],
+      "structured_facts": {
+        "licensed_drivers_solicit_inside_terminals": false,
+        "key_evidence_for_taxi_disputes": [
+          "机打正规发票（fapiao）",
+          "车牌号与副驾服务监督卡照片",
+          "电子支付交易记录"
+        ],
+        "complaint_channels": [
+          "12345（非紧急交通投诉）",
+          "110（人身威胁或强行索财）"
+        ],
+        "airport_specific_ehailing_garage_bay_codes": null
+      },
+      "sources": [
+        {
+          "url": "https://www.smartraveller.gov.au/while-overseas/protecting-yourself-crime/scams-affect-travellers",
+          "publisher": "澳大利亚外交贸易部（Smartraveller）官网",
+          "tier": "S1",
+          "excerpt": "官方警示防范机场与车站无证拉客黑车、拒打表与强推购物回扣陷阱，建议走官方排队通道或正规网约车平台。"
+        },
+        {
+          "url": "https://www.didiglobal.com/science/security",
+          "publisher": "滴滴出行官网（DiDi Global）",
+          "tier": "S1",
+          "excerpt": "说明通过官方网约车平台下单可获透明路线追踪、车牌核验与安全中心全流程保障。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en/20231223/7b8359d283634bd99b4e7a2c5a89314c.html",
+          "publisher": "上海市人民政府官方英文网（english.shanghai.gov.cn）",
+          "tier": "S1",
+          "excerpt": "提供 12345 市政热线作为外籍旅客处理交通与公共服务纠纷的官方投诉入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_specific_ehailing_garage_bay_codes"
+      ]
+    },
+    {
+      "id": "safety.solo.womens-hygiene-and-public-facilities",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "female_travel_practical_facilities",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "女性独行旅客在华实用保障：高铁列车卫生巾供应差异、应急求助与商超便利店采购",
+      "title_en": "Solo Female Practicalities in China — High-Speed Rail Sanitary Pad Supply Realities, Staff Help & Urban Retail",
+      "summary_zh": "据央视网等官媒报道与铁路部门回应，中国高铁目前尚未在全国所有 18 个铁路局车次上实现卫生巾的统一标准化售卖（部分铁路局与试点列车如“昆铁+”线上扫码点单已提供购买，其余车次以现场配备为准）；若在列车上突发经期急需，女性旅客可直接向列车乘务员或列车长求助协调应急备品。城市中 24 小时便利店（全家/罗森/7-Eleven）与屈臣氏等药妆店随处可购卫生巾，但导管式卫生棉条在非一线城市小店较难买到，建议有特定品牌偏好者提前自带。",
+      "summary_en": "Per CCTV and railway customer-service clarifications, sanitary pads are not yet stocked uniformly for sale across all 18 regional China Railway bureaus (though select bureaus/trains have piloted onboard QR ordering). In an onboard emergency, passengers can ask carriage attendants or the train chief for emergency assistance. In cities, 24-hour convenience stores (FamilyMart, Lawson, 7-Eleven) and drugstores widely sell pads, whereas applicator tampons are much less common outside major Tier-1 chains—travelers preferring tampons should pack their own supply.",
+      "applicability": {
+        "who": "在华乘坐长途高铁/卧铺或跨城自由行的女性旅客",
+        "when": "全年适用",
+        "conditions": [
+          "高铁动车组与长途卧铺列车卫生间内均配备垃圾桶与洗手设施，但免费卫生巾并未全路网标配",
+          "城市大型商场、机场与重点高铁站普遍配备独立母婴室及无障碍/第三卫生间"
+        ],
+        "limitations": [
+          "各铁路局客运段车载日用品采供目录存在明显地域差异，切勿默认每趟高铁餐车必定有售卫生巾",
+          "常规中式便利店及县城超市主要售卖护垫与卫生巾，欧美常见导管式棉条（Applicator Tampons）库存稀少"
+        ]
+      },
+      "actionable_steps_zh": [
+        "乘坐高铁或过夜卧铺前，务必在随身日用背包内提前备齐至少 1–2 日用量的卫生用品、湿厕纸与深色收纳袋，不要依赖列车餐车临时购买。",
+        "若在高铁或卧铺车厢内突发经期急需且未携带，第一时间向本车厢乘务员或乘车长轻声求助（可展示中文：“你好，我突发经期急需卫生巾，请问车上有售卖或应急备用吗？”），部分车次可扫码购买或由乘务员协助协调。",
+        "在城市补货时，卫生巾可随时在 24 小时便利店（罗森/全家/7-Eleven）、超市或美团/饿了么即时零售 30 分钟送达酒店前台；若惯用卫生棉条或月经杯，建议从母国备足全程用量，或在京沪等大城市进口超市/屈臣氏/大型连锁药妆提前采购。"
+      ],
+      "actionable_steps_en": [
+        "Pack at least 1–2 days of personal menstrual supplies and pocket tissues in your carry-on before boarding any high-speed or overnight train rather than relying on onboard sales.",
+        "If caught unexpectedly on a train, discreetly ask your carriage attendant or train chief for help (show Chinese text asking whether sanitary pads are sold or available for emergency use); select trains also offer QR seat-delivery.",
+        "In cities, pads are stocked 24/7 at FamilyMart, Lawson, 7-Eleven, supermarkets, and rapid delivery apps; if you specifically use applicator tampons or preferred brands, bring enough from home or check major Tier-1 chains like Watsons."
+      ],
+      "pitfalls_or_warnings": [
+        "部分公共厕所与老旧景区厕所的排污管径较细，卫生用品及湿巾务必投入隔间内垃圾桶，切勿丢入马桶引发堵塞。",
+        "中国大陆部分公厕不提供免费卷纸，随身包常备干湿纸巾是女性独行基本刚需。"
+      ],
+      "structured_facts": {
+        "hsr_nationwide_standardized_pad_sales": false,
+        "hsr_regional_pilots_exist": true,
+        "onboard_attendant_emergency_help_available": true,
+        "urban_24h_convenience_store_pads_ubiquitous": true,
+        "applicator_tampons_widely_available_outside_tier1": false,
+        "exact_railway_bureaus_selling_pads_2026_list": null
+      },
+      "sources": [
+        {
+          "url": "https://news.cctv.com/2022/09/19/ARTIkNI43N0a1bO6NMLbvIAK220919.shtml",
+          "publisher": "央视网（CCTV）",
+          "tier": "S2",
+          "excerpt": "报道铁路 12306 回应高铁卫生巾供应因铁路局与车次存在差异（部分局已试点线上点购），突发急需可向列车乘务员求助。"
+        }
+      ],
+      "conflicts": [
+        "全国 18 个铁路局及不同客运段的列车日用品配备标准不统一，部分列车已试点售卖而部分列车未标配，须提前自备并按车次实际为准。"
+      ],
+      "needs_recheck_fields": [
+        "exact_railway_bureaus_selling_pads_2026_list"
+      ]
+    },
+    {
+      "id": "safety.community.solo-female-china-realities",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "community_solo_female_experience",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "chengdu",
+        "xian",
+        "guangzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍女性独行赴华社区实测体感：深夜治安现实、被好奇合影应对与社交软件约见边界",
+      "title_en": "Solo Female Travelers in China — Community Realities on Night Safety, Photo Requests & Dating-App Boundaries",
+      "summary_zh": "据 Reddit r/travelchina 等国际旅行社区大量女性独行者一手回顾，中国主要旅游城市被广泛评价为全球对独行女性人身安全度极高的目的地之一，街头暴力犯罪与性骚扰发生率极低，女性夜间 22:00–24:00 在核心街区步行通常感觉安稳。实际旅途摩擦主要集中在语言障碍、三四线或景区内偶遇好奇游客/家庭请求合影（可微笑礼貌拒绝）以及使用社交软件线下约见时仍须防备饮品/账单诱导消费陷阱。",
+      "summary_en": "Across r/travelchina and solo-travel communities, female travelers widely describe China's major cities as exceptionally safe against violent crime and street harassment, reporting high comfort walking in central neighborhoods late into the evening. Practical friction centers instead on language navigation, occasional curious photo requests from domestic tourists outside Tier-1 hubs (easily declined with a polite smile), and applying normal urban caution when meeting strangers from dating/social apps (always choosing your own public venue).",
+      "applicability": {
+        "who": "计划独自赴华自由行的外籍女性旅客",
+        "when": "全年适用（属社区一手体验归纳，非官方治安保证）",
+        "conditions": [
+          "社区高频高安全度评价主要针对京沪广深蓉杭西等主流旅游城市核心区、正规高铁、正规网约车与品牌酒店",
+          "基本个人安全习惯（财不露白、深夜选明亮主街、看护个人饮品、向家人分享行程）仍须全程坚持"
+        ],
+        "limitations": [
+          "本条目系海外独行女性社区经验汇总（S3），个体主观体感存在差异；无论整体治安多好，均不应轻信陌生人邀请前往偏僻私密空间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前搞定三大行前数字底座（合规移动网络 + 绑定外卡的支付宝/微信 + 离线中英翻译 App），消除夜晚迷路或无法叫车/支付引发的焦虑感。",
+        "在非一线城市或热门国内团客景区偶遇好奇注视或礼貌请求合影时，若不愿拍照只需微笑摆手说“Bu yao, xie xie（不要，谢谢）”或“No photo, thank you”继续前行即可，绝大多数路人会尊重意愿。",
+        "若使用社交/交友软件在华线下约见本地或外籍人士，务必由【你自己】选定口碑透明的公共咖啡馆或连锁餐厅，切勿由对方带领前往陌生小众酒吧或茶室（防酒托/茶托），且始终自主点单并自行叫滴滴返回。",
+        "着装方面，一线城市与核心景区夏季常规休闲装扮完全自由自然；仅在进入活跃宗教寺庙大殿时建议穿着得体遮肩过膝以示礼貌。"
+      ],
+      "actionable_steps_en": [
+        "Sort out your digital essentials before landing (compliant mobile connectivity, verified Alipay/WeChat Pay with foreign cards, and an offline translation app) so you never feel stranded at night.",
+        "If domestic tourists outside major international hubs ask for a photo and you prefer not to, simply smile, wave a hand, say 'No photo, thank you' (or 'Bu yao, xie xie'), and keep walking.",
+        "If meeting someone from a social or dating app, insist on a well-reviewed public cafe or restaurant of YOUR choosing (never follow a match into an obscure bar or teahouse), order your own drinks, and arrange your own DiDi home.",
+        "Everyday casual attire is widely accepted across Chinese cities; simply dress modestly (covered shoulders/knees) when entering active Buddhist, Daoist, or Islamic places of worship."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿因感受到中国城市整体治安极好而对针对独行游客的“茶艺室/艺术生/黑车/交友酒托”四类精准经济骗局放松警惕。",
+        "深夜在陌生城市打车或独行时，确保手机电量充足（携带 3C 认证合规充电宝），以免没电无法支付与导航。"
+      ],
+      "structured_facts": {
+        "community_reported_violent_crime_risk": "极低（major tourist hubs）",
+        "primary_reported_friction_factors": [
+          "语言障碍",
+          "移动应用与无现金配置门槛",
+          "景区精准消费骗局防范",
+          "部分地区好奇合影请求"
+        ],
+        "dress_code_restrictions_general_cities": "无特殊限制（寺庙等宗教场所建议端庄得体）",
+        "city_level_official_female_safety_index": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1kj9gvt/travelling_around_china_as_a_solo_female_is_it/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "大量外籍独行女性分享在中国各大城市独自夜行、高铁出行及整体安全感的真实体验。"
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1unhak7/solo_travelling_to_china/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "外籍独行旅客总结在华夜游安全体感与行前必备数字工具清单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "city_level_official_female_safety_index"
+      ]
+    },
+    {
+      "id": "safety.legal.local-law-compliance-and-exit-awareness",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "legal_compliance_and_personal_safety",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍独行旅客在华基本法治边界：随身带护照查验、禁拍涉密区、涉毒零容忍与合法维权",
+      "title_en": "Essential Legal Compliance for Foreign Travelers in China — Carrying Passport, Restricted Photography & Zero-Tolerance Laws",
+      "summary_zh": "多国官方旅行警示（UK FCDO、澳大利亚 Smartraveller、美国驻华使馆）与中国《出境入境管理法》共同提醒在华外籍旅客：外出（尤其跨城及重要地标周边）须随身携带有效护照原件备查；严格遵守禁拍标识（军事设施、敏感政府/边检口岸区域严禁拍摄或起飞无人机）；中国对一切违禁麻醉与精神类管制药品实行严格零容忍法律；遇民事/消费纠纷应冷静通过 110、12345 或 12315 依法处理，切忌发生肢体冲突。",
+      "summary_en": "Official advisories (UK FCDO, Australia Smartraveller, U.S. Embassy China) and China's Exit and Entry Administration Law highlight key legal rules for visitors: carry your original passport for ID checks (especially around major landmarks and transit hubs); strictly obey no-photography and no-drone zones near military, border, and sensitive government sites; note China's strict zero-tolerance enforcement on narcotics and controlled substances; and resolve disputes calmly through lawful channels (110, 12345, 12315) without physical altercation.",
+      "applicability": {
+        "who": "所有在中国境内旅行的外籍人士",
+        "when": "全年全境停留期间",
+        "conditions": [
+          "依据中国法律，公安机关人民警察在执行公务时有权查验在华外国人的护照或者其他国际旅行证件",
+          "中国境内放飞民用无人机须严格执行实名登记与空域禁飞区报批规定，北京五环内等核心区及景区普遍禁飞"
+        ],
+        "limitations": [
+          "各国驻华使领馆领事官员可提供探视、通知家属与律师名录等领事协助，但无权干预驻在国依法司法或免除当地法律责任"
+        ]
+      },
+      "actionable_steps_zh": [
+        "每日外出随身携带有效护照原件（同时留存云端清晰电子扫描件备份），配合天安门广场、地铁、高铁及景区安检与核验。",
+        "遵守所有禁拍（No Photography）与禁飞无人机标识，切勿拍摄军事管理区、边防检查通关现场及敏感安保设施。",
+        "绝对远离任何违禁毒品或来路不明的电子烟/糖果制品；携带本国医师开具的常规自用受控类处方药入境前，务必提前向中国海关与本国使领馆核查合规携带上限及英文证明要求。",
+        "在酒吧、街头或消费场所遇口角或账单分歧时，绝对避免推搡或肢体接触，冷静保留影像/票据证据并拨打 110 或 12315 依法处置。"
+      ],
+      "actionable_steps_en": [
+        "Carry your original valid passport daily (with encrypted cloud backups) for landmark, transit, and lawful police ID checks.",
+        "Respect all 'No Photography' and 'No Drone' signs; never photograph military sites, border/immigration checkpoints, or sensitive security facilities.",
+        "Maintain strict avoidance of all prohibited substances; before bringing any controlled prescription items for personal use, verify customs rules and carry original packaging plus an English physician letter.",
+        "Never escalate verbal or billing disputes into physical altercations; stay calm, document receipts/evidence, and call 110 or 12315."
+      ],
+      "pitfalls_or_warnings": [
+        "即使是旅游纠纷中的轻微动手互殴，在治安管理处罚法下双方均可能面临行政拘留或调解赔偿，遇挑衅务必第一时间脱离现场并报警。",
+        "切勿在未确认签证或免签停留期限的情况下逾期滞留；停留期以入境章及 12367 官方核查为准，逾期离境将面临罚款及不良记录。"
+      ],
+      "structured_facts": {
+        "original_passport_required_for_checks": true,
+        "drug_enforcement_policy": "零容忍（zero tolerance）",
+        "sensitive_site_photography_prohibited": true,
+        "embassy_can_override_local_law": false,
+        "city_by_city_drone_nofly_map_live_url": null
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/foreign-travel-advice/china/safety-and-security",
+          "publisher": "英国外交、联邦及发展事务部（UK FCDO）官网",
+          "tier": "S1",
+          "excerpt": "官方安全与法律提示，提醒在华遵守当地法规、证件查验、敏感区域禁拍及合法求助。"
+        },
+        {
+          "url": "https://china.usembassy-china.org.cn/travel-advisory-china-october-2026/",
+          "publisher": "美国驻华大使馆官网",
+          "tier": "S1",
+          "excerpt": "2026 年 10 月在华旅行安全与当地法律法规遵从提示及领事联络信息。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147423/n147478/n147715/c158241/content.html",
+          "publisher": "国家移民管理局英文官网（en.nia.gov.cn）",
+          "tier": "S1",
+          "excerpt": "公示《出境入境管理法》涉外停留、住宿登记及合规在华基本法律义务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "city_by_city_drone_nofly_map_live_url"
+      ]
+    },
+    {
+      "id": "safety.finance.cashless-scam-and-currency-hygiene",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "payment_and_currency_safety",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "独行旅客在华支付防骗与财物安全：核对电子扣款金额、防范假币调包与拒扫陌生私码",
+      "title_en": "Payment & Financial Safety for Solo Travelers — Verifying Digital Charges, Counterfeit Cash Caution & QR Hygiene",
+      "summary_zh": "中国一线与热门旅游城市高度普及支付宝/微信移动支付，大幅降低了独行旅客携带大量现金遭扒窃的风险。防骗关键在于：扫码付款前务必亲自核对屏幕显示的人民币数字与收款商户名称（防小数点误输或非门店私码）；现金支付时仅通过银行/机场持牌兑换点或 ATM 支取人民币，注意当面确认大额百元钞找零防个别不良商贩调包（Smartraveller 警示）；同时警惕冒充 12367 或使领馆的跨境电信诈骗。",
+      "summary_en": "China's widespread Alipay and WeChat Pay ecosystem reduces pickpocketing risk by eliminating the need to carry heavy cash. Key safeguards: verify the exact RMB figure and merchant name on screen before confirming any QR payment, obtain RMB cash strictly from licensed banks/ATMs/airport exchanges and inspect large notes when paying cash (as noted by Smartraveller), and hang up on fraudulent phone calls impersonating 12367 or embassies.",
+      "applicability": {
+        "who": "在华使用支付宝、微信支付外卡或现金消费的独行外籍旅客",
+        "when": "全年日常消费及交通枢纽兑换现金场景",
+        "conditions": [
+          "支付宝与微信外卡绑卡消费可保留完整电子交易流水，遇价格争议可作为 12315 维权铁证",
+          "个人手机应开启指纹/面容解锁与支付密码，切勿将已解锁手机直接递交陌生商贩自行操作输入金额"
+        ],
+        "limitations": [
+          "在人群极度密集的景区入口、老城步行街及地铁换乘口，小额顺手牵羊（如外衣敞口口袋内手机）仍偶有发生，需保持基本防扒意识"
+        ]
+      },
+      "actionable_steps_zh": [
+        "使用支付宝/微信扫码付款时，一律由本人持手机核对屏幕上最终显示的 RMB 金额、商户全称后再输入密码或面容确认，切勿将手机递给陌生店员代输支付密码。",
+        "兑换人民币现金仅通过银行网点、正规银行 ATM 或机场持牌外币兑换柜台，绝不与街头陌生个人私下换汇。",
+        "现金支付 100 元纸钞时当面清点找零；若遇到陌生人主动递来“二维码”要求加好友并先扫预付款，一律拒绝。",
+        "接到任何自称“12367 移民局 / 公安局 / 快递海关 / 使领馆”要求配合转账或下载远程协助软件的陌生来电，立即挂断并自行拨打官方短号核实。"
+      ],
+      "actionable_steps_en": [
+        "Always hold your own phone when scanning QR codes, verify the exact RMB amount and merchant name before biometric/PIN approval, and never hand your unlocked phone to a stranger to tap through payment screens.",
+        "Obtain RMB cash only from licensed banks, official bank ATMs, or authorized airport currency exchange counters—never exchange currency with street individuals.",
+        "Count change immediately when paying with 100 RMB notes, and refuse unsolicited requests to scan personal QR codes for advance deposits.",
+        "Hang up immediately on unsolicited calls claiming to be 12367, police, customs, or an embassy demanding transfers or screen-sharing apps."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在景区外将手机放于宽松外套浅口袋或后裤袋，建议使用带拉链的贴身胸包/斜挎包存放手机与护照。",
+        "在餐厅或酒吧刷国际实体银行卡时，坚持要求店员将 POS 机拿至桌前当面刷卡并核对小票币种与金额，严防卡片离开视线被复制。"
+      ],
+      "structured_facts": {
+        "official_exchange_channels_only": true,
+        "digital_payment_creates_12315_audit_trail": true,
+        "nia_12367_outbound_scam_warning": true,
+        "alipay_wechat_single_tx_fee_waiver_threshold_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.smartraveller.gov.au/while-overseas/protecting-yourself-crime/scams-affect-travellers",
+          "publisher": "澳大利亚外交贸易部（Smartraveller）官网",
+          "tier": "S1",
+          "excerpt": "官方警示旅客在现金交易中防备假币调包、街头换汇风险及银行卡盗刷隐患。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/Enquiry/publish/showQuestion.jsp?MZ=NyvKvOJIiJ92BIahe95J%2BA%3D%3D",
+          "publisher": "国家移民管理局官网",
+          "tier": "S1",
+          "excerpt": "发布防范冒充 12367 外拨实施电信诈骗官方安全警示。"
+        },
+        {
+          "url": "https://www.gov.uk/foreign-travel-advice/china/safety-and-security",
+          "publisher": "英国外交、联邦及发展事务部（UK FCDO）官网",
+          "tier": "S1",
+          "excerpt": "提示防范热门商圈高价账单伴随的信用卡欺诈及保管个人财物与银行卡。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "alipay_wechat_single_tx_fee_waiver_threshold_cny"
+      ]
+    }
+  ]
+}

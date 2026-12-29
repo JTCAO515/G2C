@@ -1,0 +1,1025 @@
+{
+  "version": 1,
+  "domain": "experiences_nightlife_family",
+  "pack_id": "kb23-tea-culture-ich-workshops",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "experiences.tea.unesco-chinese-tea-six-categories",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "tea_culture",
+      "cities": [
+        "nationwide",
+        "hangzhou",
+        "chaozhou",
+        "chengdu",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "联合国教科文组织非遗：中国传统制茶技艺六大茶类与地域品饮体系",
+      "title_en": "UNESCO Intangible Cultural Heritage: China's Six Major Tea Categories & Regional Tea Traditions",
+      "summary_zh": "2022年11月，“中国传统制茶技艺及其相关习俗”正式列入联合国教科文组织人类非物质文化遗产代表作名录（编号 01884）。中国按制作工艺与发酵程度将原叶茶系统划分为绿茶、黄茶、黑茶、白茶、乌龙茶（青茶）和红茶六大类，叠加花茶等再加工茶共计逾 2,000 种茶品，并在杭州西湖龙井、潮州工夫茶、成都盖碗茶与广州早茶等地域场景中形成鲜明社交礼俗。",
+      "summary_en": "Inscribed in November 2022 on the UNESCO Representative List of the Intangible Cultural Heritage of Humanity (File No. 01884), 'Traditional tea processing techniques and associated social practices in China' spans six core categories—green, yellow, dark, white, oolong, and black tea—plus reprocessed scented teas totaling over 2,000 varieties, anchored in living regional customs from Hangzhou Longjing and Chaozhou Gongfu tea to Chengdu gaiwan teahouses and Cantonese yum cha.",
+      "applicability": {
+        "who": "希望系统理解中国茶文化差异、按风味挑选体验城市的外籍旅客",
+        "when": "全年适用（春茶采制以3–5月为高峰，秋茶及发酵茶全年皆宜）",
+        "conditions": [
+          "在华饮茶强调不加糖、不加奶的原叶热泡（区别于现代奶茶饮品）"
+        ],
+        "limitations": [
+          "不同地域冲泡器皿（玻璃杯、盖碗、朱泥小壶、大壶）与水温迥异，初访建议按当地茶馆习惯体验"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按口味选择中国代表性茶体验城市：清香鲜爽绿茶选杭州西湖龙井；高香醇厚乌龙茶选广东潮州凤凰单丛工夫茶；市井慢生活花茶/绿茶盖碗选成都人民公园；茶点社交早茶选广州老字号茶楼。",
+        "品茶时优先使用中英文对照记住六大茶类中文名：绿茶（Green）、白茶（White）、黄茶（Yellow）、乌龙茶（Oolong）、红茶（Black，注意中文称“红茶”而非“黑茶”）、黑茶/普洱（Dark / Pu'er）。",
+        "在正规茶馆或博物馆先试饮再决定是否买干茶，避免因混淆“红茶/黑茶”买错品类。"
+      ],
+      "actionable_steps_en": [
+        "Match destinations to tea styles: Hangzhou for fresh green tea (West Lake Longjing), Chaozhou for aromatic Phoenix Dancong oolong Gongfu tea, Chengdu for relaxed open-air gaiwan tea, and Guangzhou for dim sum yum cha.",
+        "Watch the famous English–Chinese naming trap: Western 'black tea' is called Hongcha (红茶, literally 'red tea') in China, whereas Heicha (黑茶, 'dark tea') refers to post-fermented teas like Pu'er.",
+        "Taste at transparent museums or established teahouses before buying loose-leaf tea to carry home."
+      ],
+      "pitfalls_or_warnings": [
+        "在中文茶店说“Black Tea”直译成“黑茶”会买到普洱/安化黑茶，而非英式认知的红茶（红茶应说 Hongcha / 红茶）。",
+        "切勿在景区街头跟陌生人去所谓“非遗传承免费品茶体验”，正规非遗展示请认准官方博物馆与明码标价茶馆。"
+      ],
+      "structured_facts": {
+        "unesco_inscription_year": 2022,
+        "unesco_nomination_file": "01884",
+        "six_tea_categories": [
+          {
+            "zh": "绿茶",
+            "en": "Green tea"
+          },
+          {
+            "zh": "黄茶",
+            "en": "Yellow tea"
+          },
+          {
+            "zh": "黑茶",
+            "en": "Dark tea (post-fermented, e.g., Pu'er)"
+          },
+          {
+            "zh": "白茶",
+            "en": "White tea"
+          },
+          {
+            "zh": "乌龙茶（青茶）",
+            "en": "Oolong tea"
+          },
+          {
+            "zh": "红茶",
+            "en": "Black tea (called 'red tea' in Chinese)"
+          }
+        ],
+        "distinct_varieties_count": "2000+"
+      },
+      "sources": [
+        {
+          "url": "https://ich.unesco.org/en/RL/traditional-tea-processing-techniques-and-associated-social-practices-in-china-01884",
+          "publisher": "UNESCO Intangible Cultural Heritage (Official)",
+          "tier": "S1",
+          "excerpt": "Inscribed in 2022 (Decision 17.COM 7.b.2, No. 01884), covering China's six traditional tea categories (green, yellow, dark, white, oolong, black) and over 2,000 tea products."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "experiences.tea.hangzhou-longjing-china-national-tea-museum",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "tea_culture",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "杭州西湖龙井茶文化：中国茶叶博物馆（双峰/龙井双馆区）、龙井村与梅家坞实操",
+      "title_en": "Hangzhou West Lake Longjing Tea Culture: China National Tea Museum (Two Campuses), Longjing Village & Meijiawu",
+      "summary_zh": "体验西湖龙井茶文化最正规的起点是中国茶叶博物馆（免费开放，含双峰馆区·西湖区龙井路88号与龙井馆区·西湖区翁家山268号，开放时间 09:00–16:30，16:00止入），可免费了解制茶工艺与茶具史后再漫步免费开放的龙井村与梅家坞梯田茶园（梅灵南路1号）。注意：不同公开来源对中国茶叶博物馆周闭馆日存在周一 vs 周二的差异记载，行前须以官方当日公告为准。",
+      "summary_en": "The most authoritative starting point for West Lake Longjing tea culture is the free China National Tea Museum, split across two scenic West Lake hills campuses: Shuangfeng (88 Longjing Road, tea history/utensils) and Longjing (268 Wengjiashan, surrounded by active plantations), open 09:00–16:30 (last entry 16:00). Pair it with free public walks through Longjing Village and Meijiawu Tea Village (1 Meiling South Road). Note a documented source discrepancy on whether the museum's weekly closure falls on Monday or Tuesday—confirm before visiting.",
+      "applicability": {
+        "who": "喜爱茶园徒步、茶史展览与绿茶品饮的外籍旅客",
+        "when": "全年开放；3月下旬至4月中旬清明前后为春茶采摘炒制黄金期，春秋徒步气候最宜人",
+        "conditions": [
+          "中国茶叶博物馆两馆区及龙井村、梅家坞公共步道均免门票",
+          "山坡茶园徒步穿防滑运动鞋"
+        ],
+        "limitations": [
+          "双峰馆区与龙井馆区之间有山路距离，步行或短途打车衔接",
+          "景区内路边农家私人推销“明前特级西湖龙井”真伪与标价混杂，切勿冲动高价购入"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先赴中国茶叶博物馆双峰馆区（龙井路88号）或龙井馆区（翁家山268号）免费参观（09:00–16:30，16:00止入），系统看懂西湖龙井分级与冲泡法；出发前一天核实当周闭馆日（周一或周二）。",
+        "从龙井村步行经十里琅珰/九溪十八涧茶山步道或直接前往梅家坞茶文化村（西湖区梅灵南路1号），欣赏层叠梯田茶园。",
+        "在龙井村或梅家坞坐下品茶前，先确认按杯/按位收费的明码茶单，不要在未询价情况下让商家开封高档散装茶罐。",
+        "购买西湖龙井干茶优先选择带地理标志保护包装及清晰克重标价的正规品牌门店或馆内文创商店。"
+      ],
+      "actionable_steps_en": [
+        "Start at the free China National Tea Museum—either Shuangfeng Campus (88 Longjing Rd) or Longjing Campus (268 Wengjiashan), open 09:00–16:30 (last entry 16:00); verify the current weekly closure day (Monday vs. Tuesday) before going.",
+        "Walk the public tea-terrace trails of Longjing Village and Meijiawu Tea Village (1 Meiling South Rd) for scenic views at no entry fee.",
+        "Before sitting down for tea in village courtyards, confirm exact per-cup/per-person prices on a printed menu rather than accepting unpriced 'private tastings.'",
+        "If buying West Lake Longjing leaves, favor sealed, clearly labeled packages with explicit gram weights from reputable shops rather than aggressive roadside touts."
+      ],
+      "pitfalls_or_warnings": [
+        "警惕西湖景区内黑车司机或茶村路边大妈热情带路去“自家核心产区茶厂”高价推销所谓明前狮峰龙井，常存在外地绿茶冒充与按两（50克）虚高报价。",
+        "避开未确认闭馆日而在周一或周二扑空中国茶叶博物馆。"
+      ],
+      "structured_facts": {
+        "china_national_tea_museum": {
+          "shuangfeng_campus_address_zh": "浙江省杭州市西湖区龙井路88号",
+          "longjing_campus_address_zh": "浙江省杭州市西湖区翁家山268号",
+          "hours": "09:00-16:30 (last entry 16:00)",
+          "admission_free": true,
+          "closed_weekday_conflict": "Municipal/China Daily pages cite Monday closure; recent visitor guides cite Tuesday closure—verify on official channel prior to visit"
+        },
+        "longjing_village_entry_free": true,
+        "meijiawu_address_zh": "浙江省杭州市西湖区梅灵南路1号"
+      },
+      "sources": [
+        {
+          "url": "https://www.ehangzhou.gov.cn/2024-12/18/c_291997.htm",
+          "publisher": "Hangzhou Municipal Government (eHangzhou Official)",
+          "tier": "S1",
+          "excerpt": "Official municipal feature on China National Tea Museum campuses west of West Lake."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2020-04/16/c_242794.htm",
+          "publisher": "Hangzhou Municipal Government (eHangzhou Official)",
+          "tier": "S1",
+          "excerpt": "Confirms China National Tea Museum Shuangfeng branch at No. 88 Longjing Road, Xihu District, Hangzhou."
+        },
+        {
+          "url": "https://regional.chinadaily.com.cn/ezhejiang/2021-07/19/c_643668.htm",
+          "publisher": "China Daily (eZhejiang)",
+          "tier": "S2",
+          "excerpt": "Lists both Shuangfeng (88 Longjing Rd) and Longjing (268 Wengjiashan) branches of China National Tea Museum with free admission."
+        }
+      ],
+      "conflicts": [
+        "China Daily / older Hangzhou municipal listings state China National Tea Museum closes Mondays, whereas newer 2025/2026 visitor guides report Tuesday closures (except national holidays). Travelers should verify the exact weekly closure day via official WeChat notices before heading up the hill."
+      ],
+      "needs_recheck_fields": [
+        "china_national_tea_museum.closed_weekday_conflict"
+      ]
+    },
+    {
+      "id": "experiences.tea.chengdu-peoples-park-heming-teahouse",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "tea_culture",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "成都人民公园鹤鸣茶社：百年露天竹椅盖碗茶、明码茶价与采耳须知",
+      "title_en": "Chengdu People's Park Heming Tea House: Century-Old Bamboo-Chair Gaiwan Culture, Prices & Ear-Cleaning Notes",
+      "summary_zh": "成都人民公园（青羊区少城路12号/祠堂街9号，免费入园）湖畔的鹤鸣茶社是体验四川市井茶文化最地道且明码标价的百年老茶馆。茶社通常每日 06:30–22:00 营业，白日盖碗茶约 16–35 元/杯（无限免费续热水，早间早茶时段亦有数元平价茶），地铁2号线人民公园站B口步行约200米即达。",
+      "summary_en": "Set lakeside inside free-entry Chengdu People's Park (Qingyang District), century-old Heming Tea House is the quintessential transparent, authentic place to experience Sichuan bamboo-chair gaiwan tea. Open daily roughly 06:30–22:00, daytime gaiwan teas typically cost ~16–35 RMB per bowl with unlimited hot-water refills (with budget early-bird tea around 06:30–08:30), just 200m from Metro Line 2 People's Park Station (Exit B).",
+      "applicability": {
+        "who": "所有希望融入成都本地慢生活、体验高性价比露天盖碗茶的外籍旅客",
+        "when": "全年皆宜；早 06:30–08:30 偏本地老茶客清净氛围，工作日午后最适合悠闲体验；周末节假日一位难求",
+        "conditions": [
+          "人民公园免费进入，鹤鸣茶社先在湖畔找空竹椅落座再看价牌/扫码点茶",
+          "盖碗饮茶用杯盖轻拨浮叶，切勿拿掉盖子直接吞茶叶"
+        ],
+        "limitations": [
+          "传统游动式“采耳（掏耳朵）”服务完全自愿且单独计费（通常约 30–80 元），注重卫生或敏感者可直接礼貌挥手谢绝",
+          "周末晴好天气湖畔核心位需排队候座"
+        ]
+      },
+      "actionable_steps_zh": [
+        "乘成都地铁2号线至人民公园站（B口或A口），步行约200米入园直奔中心湖畔的鹤鸣茶社。",
+        "先找空竹椅坐下，直接向茶社正规服务员点一杯盖碗茶（如碧潭飘雪/茉莉花茶/竹叶青，约 16–35 元，免费不限时续热水）；桌旁放置茶壶盖微开或举手即可召唤添水。",
+        "可配点瓜子、钟水饺或甜水面等园内传统茶点，悠闲观察本地居民打麻将、写地书与公园相亲角。",
+        "若有穿马甲的采耳师傅上前招揽，不感兴趣直接微笑摇头说“不用，谢谢”；如确有体验意愿，务必在开始前当面谈妥确切总价（通常 30–80 元）并确认是否含额外项目。"
+      ],
+      "actionable_steps_en": [
+        "Take Chengdu Metro Line 2 to People's Park Station (Exit B/A) and walk ~200m into the park to lakeside Heming Tea House.",
+        "Claim an open bamboo chair first, then order a covered gaiwan bowl (~16–35 RMB for jasmine, Sanhua, or green tea; unlimited hot water refills included; early-bird basic tea ~3 RMB between 06:30–08:30).",
+        "Use the lid tilted slightly ajar to strain floating tea leaves as you sip, and linger as long as you wish watching locals play mahjong and socialize.",
+        "Traditional ear cleaning (采耳) offered by roaming practitioners is strictly optional (~30–80 RMB): politely decline if you prefer not to, or confirm the exact full price upfront before starting."
+      ],
+      "pitfalls_or_warnings": [
+        "采耳属个人自愿民俗体验，非正规医疗操作；若皮肤敏感或对公共器械卫生有顾虑，请直接拒绝，切勿碍于情面答应。",
+        "周末下午湖畔露天位极度紧张，尽量选工作日或上午 10:00 前到场。"
+      ],
+      "structured_facts": {
+        "address_zh": "四川省成都市青羊区人民公园内（少城路12号 / 祠堂街9号）",
+        "address_en": "Inside People's Park, No. 12 Shaocheng Road / No. 9 Citang Street, Qingyang District, Chengdu",
+        "hours": "Daily ~06:30-22:00",
+        "park_entry_free": true,
+        "tea_price_range_cny": "16-35 (standard daytime gaiwan; ~3 RMB early-bird 06:30-08:30)",
+        "ear_cleaning_optional_range_cny": "30-80 (confirm upfront)",
+        "nearest_metro": "People's Park Station (Metro Line 2, Exit B, ~200m walk)"
+      },
+      "sources": [
+        {
+          "url": "https://www.chinadaily.com.cn/a/202308/08/WS64d197d4a31035260b81ad9f.html",
+          "publisher": "China Daily",
+          "tier": "S2",
+          "excerpt": "Profiles century-old Heming Teahouse inside Chengdu People's Park, bamboo chairs, gaiwan tea ritual, and traditional ear-cleaning heritage."
+        },
+        {
+          "url": "https://chengdu-expat.com/places/he-ming-teahouse/",
+          "publisher": "Chengdu-Expat",
+          "tier": "S3",
+          "excerpt": "Practical local guide to Heming Teahouse in People's Park covering opening hours, gaiwan tea pricing, and Metro Line 2 People's Park access."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "experiences.tea.guangzhou-yum-cha-morning-tea-etiquette",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "tea_culture",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "广州早茶（叹茶）礼仪与老字号指南：叩指礼、烫碗、茶位费与三大西关老店",
+      "title_en": "Guangzhou Yum Cha (Morning Tea) Etiquette & Historic Teahouses: Finger-Tap Thanks, Tea Charge & Xiguan Classics",
+      "summary_zh": "在广州“饮茶（Yum Cha）”是茶水与点心并重的岭南社交仪式：按人头收取的“茶位费”（老字号一般约 10–30+ 元/位，街坊小店约 5–10 元/位）为行业常规而非隐形宰客；他人为你斟茶时弯曲食指与中指轻叩桌面两三下即“叩指礼”致谢；壶盖半掀斜置壶口表示请服务员续开水。推荐老西关三大老字号：陶陶居第十甫路总店（1880年创）、广州酒家文昌南路总店与荔湾湖畔中国最大园林酒家泮溪酒家。",
+      "summary_en": "Guangzhou's yum cha blends tea-drinking with dim sum etiquette: a per-person tea charge (茶位费, ~10–30+ RMB at historic landmarks or ~5–10 RMB at local spots) is standard and covers leaves and unlimited hot water rather than a scam; lightly tap two bent fingers on the table to thank whoever pours your tea (叩指礼); and leave the teapot lid propped ajar to request a hot-water refill. Classic Liwan (Xiguan) landmarks include Tao Tao Ju (Dishifu flagship, est. 1880), Guangzhou Restaurant (Wenchang South Rd), and garden-style Panxi Restaurant by Liwan Lake.",
+      "applicability": {
+        "who": "希望以本地礼仪体验正宗广式早茶的外籍旅客",
+        "when": "全年适用；传统早茶 07:30–11:00 最旺，老字号多全天供应点心，避峰可选工作日早 08:30 前或 14:00 下午茶",
+        "conditions": [
+          "入座先选茶叶（如普洱、铁观音、菊花、乌龙或寿眉），随后扫码或划单点虾饺、红米肠、叉烧包等点心"
+        ],
+        "limitations": [
+          "部分老字号周末上午排队常超 1 小时，可用微信提前取号或早间开市即到",
+          "不同茶叶等级与大厅/包房茶位费标准不同，点茶前看清茶单"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选对老字号总店：去荔湾区老西关打卡陶陶居（第十甫路总店）、广州酒家（文昌南路总店）或岭南亭台水榭风格的泮溪酒家（近荔湾湖公园），体验比普通商场分店更有历史感。",
+        "入座第一件事选茶：常见配点心解腻首选普洱（Pu'er）或铁观音/乌龙（Oolong），服务员会按人数计入茶位费（约 10–30+ 元/位）。",
+        "遵循广式餐桌礼仪：入座可用第一壶滚茶烫洗碗筷并倒进桌边废茶盂；同桌为你倒茶时用弯曲的食指与中指轻敲桌面 2–3 下致谢；茶水喝完将壶盖斜靠在壶口示意续水。",
+        "合理点单：一笼点心通常 3–4 件，两人先点 4–5 笼边吃边加，避免一次点太多凉掉。"
+      ],
+      "actionable_steps_en": [
+        "Pick historic Xiguan (Liwan) flagships over generic mall outlets: Tao Tao Ju (Dishifu Rd flagship, est. 1880), Guangzhou Restaurant (Wenchang South Rd), or scenic garden-pavilion Panxi Restaurant beside Liwan Lake.",
+        "Select your tea first upon seating (Pu'er, Tieguanyin, Jasmine, or Oolong); expect a standard per-person tea charge (~10–30+ RMB at landmarks) covering leaves and refills.",
+        "Practice Cantonese table customs: optionally rinse bowls/chopsticks with initial hot water into the rinse basin, tap two bent fingers lightly on the table 2–3 times when someone pours tea for you, and prop the teapot lid slightly ajar to signal for a hot-water refill.",
+        "Order 4–5 steamer baskets first for two people and add more gradually so dim sum stays piping hot."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿将“茶位费（Cha Wei Fei）”误认为乱收费与服务员争执——这是广州茶楼延续百年的正常收费制度，入座菜单均有明示。",
+        "周末 09:30–11:30 陶陶居与泮溪酒家现场排队极长，建议工作日前往或 08:30 前抵达。"
+      ],
+      "structured_facts": {
+        "tea_charge_standard_cny": "10-30+ per person at historic landmarks; 5-10 at neighborhood spots",
+        "key_etiquette": [
+          "Finger-tap thank you (叩指礼): lightly tap 2 bent fingers 2-3 times on the table when poured tea",
+          "Refill signal: leave teapot lid slightly ajar on the rim",
+          "Optional utensil rinse: swirl hot tea in cup/bowl and pour into table rinse basin"
+        ],
+        "landmark_teahouses": [
+          {
+            "name_zh": "陶陶居（第十甫路总店）",
+            "name_en": "Tao Tao Ju (Dishifu Flagship)",
+            "district": "Liwan (Xiguan), Guangzhou"
+          },
+          {
+            "name_zh": "广州酒家（文昌南路总店）",
+            "name_en": "Guangzhou Restaurant (Wenchang Flagship)",
+            "district": "Liwan (Xiguan), Guangzhou"
+          },
+          {
+            "name_zh": "泮溪酒家",
+            "name_en": "Panxi Restaurant",
+            "district": "Liwan Lake, Guangzhou"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hangchentravel.com/en/travel-guide/guangzhou-morning-tea-dim-sum-etiquette",
+          "publisher": "Hangchen Travel",
+          "tier": "S3",
+          "excerpt": "Explains Cantonese yum cha finger-tap etiquette (Kou Shou Li), per-person tea charge (Cha Wei Fei), and unlimited hot water refills."
+        },
+        {
+          "url": "https://www.travelpalpal.com/city-guides/guangzhou/cantonese-morning-tea",
+          "publisher": "TravelPalPal",
+          "tier": "S3",
+          "excerpt": "Profiles historic Liwan/Xiguan teahouses Tao Tao Ju (Dishifu Road), Guangzhou Restaurant (Wenchang South Road), and Panxi Restaurant."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "experiences.tea.chaozhou-gongfu-tea-paifang-zaiyang",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "tea_culture",
+      "cities": [
+        "chaozhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "潮州工夫茶非遗体验：凤凰单丛、牌坊街骑楼与载阳茶馆潮剧戏曲",
+      "title_en": "Chaozhou Gongfu Tea Heritage: Phoenix Dancong Oolong, Paifang Street & Zaiyang Tea House",
+      "summary_zh": "广东潮州是中国工夫茶（Gongfu Cha）发源核心区，其传统工夫茶艺与凤凰单丛乌龙茶制茶技艺已随2022年联合国教科文组织中国传统茶非遗项目获得世界级认可。工夫茶讲究小容量朱泥壶/盖碗配三只小品茗杯，以“关公巡城、韩信点兵”手法均匀分茶。外籍旅客可在古城牌坊街及邻近义安路/英聚巷的百年骑楼“载阳茶馆”边品凤凰单丛（蜜兰香、鸭屎香等）边欣赏潮剧与潮州弦诗乐现场演出。",
+      "summary_en": "Chaozhou in eastern Guangdong is the heartland of Gongfu Cha—recognized within China's 2022 UNESCO Intangible Cultural Heritage tea inscription—featuring meticulous brewing of volcanic-soil Phoenix Dancong oolong in small clay pots or gaiwans poured evenly across tiny tasting cups. Along historic Paifang Street and adjacent Yingju Lane, century-old restored arcade Zaiyang Tea House lets travelers brew Phoenix Dancong while enjoying traditional tea snacks and live Teochew Opera and string music.",
+      "applicability": {
+        "who": "深度茶文化爱好者、乌龙茶迷及喜爱传统戏曲与古城漫步的外籍旅客",
+        "when": "全年适用（秋冬与初春微凉天气游古城品热茶最惬意）",
+        "conditions": [
+          "乘高铁至潮汕站（Chaoshan Station）再乘网约车或专线约 30–40 分钟抵达潮州古城",
+          "载阳茶馆演出场次时间固定，建议提前确认当晚或下午演出时段及座次价格"
+        ],
+        "limitations": [
+          "潮州古城外语普及度低于北上广深，建议备好翻译软件并提前记好茶叶香型名称（如蜜兰香 Milan Xiang）",
+          "凤凰单丛咖啡因含量较高且多浓香，空腹或对咖啡因敏感者切勿过量饮用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从广州/深圳乘高铁直达潮汕站，换车前往潮州古城牌坊街（石牌坊与民国骑楼步行街）。",
+        "前往牌坊街旁英聚巷内的载阳茶馆（Zaiyang Tea House），核对茶席与演艺套票价格，在百年骑楼中体验一整套凤凰单丛工夫茶冲泡并欣赏潮剧/潮乐表演。",
+        "品尝凤凰单丛时重点体验自然花果香型（如蜜兰香、杏仁香、芝兰香），感受高冲低斟、温杯烫盏与小口慢品的工夫茶节奏。",
+        "游览完毕顺道步行打卡广济桥（湘子桥）与开元寺，品尝潮州牛肉火锅及腐乳饼等工夫茶配茶点。"
+      ],
+      "actionable_steps_en": [
+        "Ride high-speed rail from Guangzhou or Shenzhen to Chaoshan Station, then transfer (~30–40 min) into Chaozhou Ancient City and Paifang Street.",
+        "Visit Zaiyang Tea House (just off Paifang Street on Yingju Lane) to brew local Phoenix Dancong oolong alongside traditional tea pastries and scheduled live Teochew Opera / string-music performances.",
+        "Sample signature naturally aromatic Phoenix Dancong varietals (such as Honey Orchid / Milan Xiang) using the small-pot, three-cup pouring technique.",
+        "Pair your teahouse visit with a walk to nearby Guangji Bridge and Kaiyuan Temple."
+      ],
+      "pitfalls_or_warnings": [
+        "牌坊街主街商业化茶店极多，买凤凰单丛干茶务必先试喝再看清价格是按50克（一两）还是500克（一斤），切勿轻信“百年老枞古树”高价话术。",
+        "晚间浓泡凤凰单丛极易提神影响睡眠，建议安排在上午或下午体验。"
+      ],
+      "structured_facts": {
+        "unesco_tea_heritage_linked": true,
+        "signature_tea": "Phoenix Dancong Oolong (凤凰单丛)",
+        "key_venue": {
+          "name_zh": "载阳茶馆（牌坊街英聚巷）",
+          "name_en": "Zaiyang Tea House (Yingju Lane off Paifang Street)",
+          "features": [
+            "Restored century-old qilou arcade",
+            "Phoenix Dancong Gongfu tea",
+            "Scheduled live Teochew Opera & string music"
+          ]
+        },
+        "hsr_gateway": "Chaoshan Railway Station (潮汕站)"
+      },
+      "sources": [
+        {
+          "url": "https://goguangdong.southcn.com/node_a1b67ce930/647216cb9b.shtml",
+          "publisher": "SouthCN / GoGuangdong (Official Provincial Media)",
+          "tier": "S2",
+          "excerpt": "Covers Chaozhou Gongfu tea and Phoenix Dancong oolong as integral components of China's 2022 UNESCO intangible cultural heritage tea inscription."
+        },
+        {
+          "url": "https://www.czcityofgastronomy.com/videoDetail_en/1479",
+          "publisher": "Chaozhou UNESCO Creative City of Gastronomy Portal",
+          "tier": "S2",
+          "excerpt": "Highlights Chaozhou's Gongfu tea tradition under the November 2022 UNESCO Intangible Cultural Heritage listing."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "key_venue.hours",
+        "key_venue.ticket_price_cny"
+      ]
+    },
+    {
+      "id": "experiences.ich.suzhou-pingtan-teahouses-pingjiang",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ich_workshops",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "苏州评弹书场茶馆实操：平江路茶馆琵琶三弦弹唱与苏州评弹博物馆",
+      "title_en": "Suzhou Pingtan Storytelling & Tea Houses: Pingjiang Road Performances & Suzhou Pingtan Museum",
+      "summary_zh": "苏州评弹是吴侬软语结合琵琶与三弦弹唱的江南国家级非遗曲艺。外籍旅客可免费参观中国苏州评弹博物馆（09:00–16:30/17:00，周一闭馆），随后在平江路历史街区的正规评弹茶馆（如琵琶语、声德堂等）点一盏盖碗碧螺春与茶点，欣赏约 40–45 分钟一节的现场评弹演出（常见下午场约 13:30–16:30 及晚间场）。",
+      "summary_en": "Suzhou Pingtan pairs melodic Wu-dialect storytelling with live pipa and sanxian lute accompaniment. Foreign travelers can combine a free visit to the China Suzhou Pingtan Museum (09:00–16:30/17:00, closed Mondays) with a 40–45 minute live session at established Pingjiang Road teahouses (running afternoon sets ~13:30–16:30 and evening sets), complete with local Biluochun green tea and traditional pastries.",
+      "applicability": {
+        "who": "喜爱传统丝竹音乐、江南水乡氛围与非遗表演艺术的外籍旅客",
+        "when": "全年适用；平江路公共街区 24 小时开放，评弹茶馆一般 09:00–21:30/22:00 营业",
+        "conditions": [
+          "热门评弹茶馆（尤其知名女演员场次）节假日一票难求，建议通过 Klook/Trip.com 或提前到店预约",
+          "评弹使用吴语苏州话演唱，外籍旅客虽听不懂词意但可重点欣赏琵琶三弦旋律与声腔韵味"
+        ],
+        "limitations": [
+          "部分小茶馆无英文字幕，出发前可先了解经典曲目背景（如《声声慢》《秦淮景》）提升代入感",
+          "前排茶座与后排站/座价位差距较大，购票前核清座位等级"
+        ]
+      },
+      "actionable_steps_zh": [
+        "白日先免费参观位于平江路中张家巷附近的中国苏州评弹博物馆（周二至周日约 09:00–16:30，周一闭馆），了解评弹乐器、书台形制与流派背景。",
+        "预订平江路正规评弹茶馆（可通过 Klook 等支持国际卡的平台提前预订含盖碗茶与茶点的评弹场次，如声德堂等，或现场看明码价目表选座）。",
+        "演出期间保持安静、将手机调为静音、关闭相机闪光灯，尊重台上艺人与本地老听客的听书礼仪。",
+        "可与拙政园、狮子林及平江路运河手摇船排成同日江南经典行程。"
+      ],
+      "actionable_steps_en": [
+        "Visit the free China Suzhou Pingtan Museum off Pingjiang Road (Tue–Sun ~09:00–16:30, closed Mondays) to learn the instruments and history first.",
+        "Book a transparent tea-and-performance session (typically 40–45 minutes with covered-bowl tea and snacks) at an established Pingjiang Road Pingtan teahouse via Klook/Trip.com or on-site price boards.",
+        "Keep voices low, silence phones, and disable camera flash during performances.",
+        "Pair seamlessly with Humble Administrator's Garden and a Pingjiang Road canal walk."
+      ],
+      "pitfalls_or_warnings": [
+        "平江路与山塘街部分网红小店门口循环播放录音冒充“现场评弹”，购票前确认是否为真人现场演奏及确切开演时间。",
+        "热门网红评弹场次在周末可能出现加价黄牛，切勿向路边私人买票，走正规平台或门店柜台。"
+      ],
+      "structured_facts": {
+        "pingtan_museum": {
+          "hours": "Tue-Sun 09:00-16:30 (or 17:00 seasonally; last entry ~16:30)",
+          "closed_weekdays": [
+            "Monday (except national holidays)"
+          ],
+          "admission_free": true
+        },
+        "pingjiang_teahouses": {
+          "typical_hours": "Daily ~09:00-21:30/22:00",
+          "performance_slots": "Afternoon (~13:30-16:30) & evening; ~40-45 min per set",
+          "language": "Wu dialect (Suzhou dialect); limited English subtitles"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://english.suzhou.gov.cn/szsenglish/ptbwg/201611/df39f0899698425e9d8cc8f40f6b3a11.shtml",
+          "publisher": "Suzhou Municipal Government (Official)",
+          "tier": "S1",
+          "excerpt": "Official municipal profile of Suzhou Pingtan Museum at No. 3 Zhongzhangjia Lane off Pingjiang Road preserving traditional Suzhou Pingtan heritage."
+        },
+        {
+          "url": "https://govt.chinadaily.com.cn/s/202003/06/WS5e6221bb498ea01b9aea1702/pingjiang-road-historical-and-cultural-block-in-suzhou.html",
+          "publisher": "China Daily Government Portal",
+          "tier": "S2",
+          "excerpt": "Covers Pingjiang Road Historical and Cultural Block in Suzhou, traditional canal-side teahouses, and Suzhou Pingtan storytelling performances."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "pingtan_museum.official_https_url"
+      ]
+    },
+    {
+      "id": "experiences.ich.suzhou-embroidery-silk-museum-zhenhu",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ich_workshops",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "苏绣与丝绸非遗体验：苏州丝绸博物馆（免费）与镇湖中国刺绣艺术馆/绣品街",
+      "title_en": "Suzhou Embroidery (Su Embroidery) & Silk Heritage: Suzhou Silk Museum & Zhenhu Embroidery Street",
+      "summary_zh": "苏州是中国“四大名绣”之首苏绣及江南丝绸核心产地。在苏州市区可免费参观苏州丝绸博物馆（周二至周日 09:00–17:00，16:00止入，周一闭馆），近距离观看古代织机演示与丝绸文史；希望深度观摩双面绣（正反同图或异色异图）大师工作室的旅客，可赴西郊太湖畔的镇湖中国绣品街及中国刺绣艺术馆（约 09:00–16:30 开放）。",
+      "summary_en": "Suzhou is the historic capital of Chinese silk and Su Embroidery (one of China's Four Famous Embroideries). Start in downtown Suzhou at the free Suzhou Silk Museum (Tue–Sun 09:00–17:00, last entry 16:00, closed Mondays) for historic looms and weaving demos, or head west toward Lake Taihu to Zhenhu Embroidery Street and the China Embroidery Art Museum (~09:00–16:30) to see live hand-stitching and double-sided silk embroidery studios.",
+      "applicability": {
+        "who": "对纺织非遗、手工艺大师技法与高品质真丝纪念品感兴趣的外籍旅客",
+        "when": "周二至周日白天（苏州丝绸博物馆周一闭馆，镇湖绣品街工作室多 09:00–17:00 营业）",
+        "conditions": [
+          "苏州丝绸博物馆免费，高峰或节假日建议行前核查是否需官方预约",
+          "镇湖距苏州市中心车程约 45–60 分钟，适合安排半日专程探访"
+        ],
+        "limitations": [
+          "手工双面苏绣工时极长、价格高昂（数百至数万元不等），低价几十元所谓“手工双面绣”几乎均为机绣"
+        ]
+      },
+      "actionable_steps_zh": [
+        "市区便捷首选：周二至周日 09:00–16:00 间免费参观苏州丝绸博物馆（近北寺塔地铁站），观看传统提花织机与丝绸非遗展陈，避免旅游团定点推销购物陷阱。",
+        "深度工艺探访：安排半日打车前往苏州高新区镇湖街道中国绣品街，先看中国刺绣艺术馆（09:00–16:30，16:00止入），再步入沿街正规绣娘工作室近距离观摩劈丝刺绣。",
+        "鉴别与购买：手工苏绣丝线光泽柔和、针脚富有细腻起伏感且背面收针自然；购买前务必要求商家如实告知“机绣”或“纯手工”并开具明码收据。"
+      ],
+      "actionable_steps_en": [
+        "For an accessible downtown visit without sales pressure, tour the free Suzhou Silk Museum (Tue–Sun 09:00–17:00, last entry 16:00, closed Mondays) near Beisita Metro.",
+        "For artisan studios, take a 45–60 min ride west to Zhenhu Embroidery Street and the China Embroidery Art Museum (~09:00–16:30, last entry 16:00) to watch master embroiderers splitting silk threads live.",
+        "Distinguish authentic hand embroidery (organic stitch direction, subtle silk sheen, higher price) from machine-embroidered souvenirs, and verify clearly before purchasing."
+      ],
+      "pitfalls_or_warnings": [
+        "警惕低价一日游团强行带往“丝绸厂购物店”推销高溢价蚕丝被或假冒大师手工绣品，自主前往苏州丝绸博物馆与正规工作室最安全。",
+        "镇湖绣品街位置偏西且傍晚 17:00 后大部分工作室打烊，切勿下午太晚出发。"
+      ],
+      "structured_facts": {
+        "suzhou_silk_museum": {
+          "hours": "Tue-Sun 09:00-17:00 (last entry 16:00)",
+          "closed_weekdays": [
+            "Monday (except national holidays)"
+          ],
+          "admission_free": true
+        },
+        "zhenhu_embroidery": {
+          "museum_hours": "~09:00-16:30 (last entry ~16:00)",
+          "studio_hours": "~09:00-17:00",
+          "distance_from_downtown": "~45-60 min by car"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://govt.chinadaily.com.cn/s/202502/27/WS67c02f94498eec7e1f73071c/suzhou-silk-museum.html",
+          "publisher": "China Daily Government Portal",
+          "tier": "S2",
+          "excerpt": "Official guide to Suzhou Silk Museum: Tue-Sun 09:00-17:00 (last entry 16:00), closed Mondays except national holidays, free admission."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "zhenhu_embroidery.museum_ticket_cny"
+      ]
+    },
+    {
+      "id": "experiences.ich.jingdezhen-pottery-wheel-throwing-shipping",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ich_workshops",
+      "cities": [
+        "jingdezhen"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "景德镇拉坯与青花手绘手作实操：烧窑周期、费用透明度与跨国邮寄避坑",
+      "title_en": "Jingdezhen Wheel-Throwing & Ceramic Painting Workshops: Kiln Firing Timelines & International Shipping",
+      "summary_zh": "在景德镇陶溪川、雕塑瓷厂或三宝国际陶艺村参与 30–90 分钟拉坯或素坯青花手绘体验时，**绝不可能当天带走成品**。湿泥拉坯后需经历自然阴干、修坯、素烧、上釉与 1,200–1,300°C 高温釉烧，常规工作室出窑需 3–7 天（旺季或拼窑可达 1–2 周），连同国际快递（EMS/顺丰/DHL）寄到海外总耗时通常 3–6 周。报名前必须当面核实体验费是否包含修坯、上釉、烧窑及国际邮费。",
+      "summary_en": "When taking a 30–90 minute wheel-throwing or underglaze painting workshop in Jingdezhen (Taoxichuan, Sculpture Porcelain Factory, or Sanbao Village), you cannot take your wet clay piece home the same day. Slow drying, trimming, bisque firing, glazing, and 1,200–1,300°C glaze firing typically take 3–7 days (up to 1–2 weeks in peak season), plus 2–5 days domestic or 7–20 days international courier delivery (3–6 weeks door-to-door). Always confirm upfront whether firing, glaze, and shipping are included or extra.",
+      "applicability": {
+        "who": "计划在景德镇亲手拉坯、捏塑或绘制青花瓷器的外籍个人及亲子旅客",
+        "when": "全年皆宜；强烈建议安排在抵达景德镇的第 1 天进行手作，留足联系与确认余量",
+        "conditions": [
+          "若计划由工作室寄回海外住址，提前准备好准确的英文收件地址、邮编、收件人电话与电子邮箱",
+          "可通过 Klook/Trip.com 预订配英文协助的正规体验课，或现场在陶溪川/三宝村精选口碑工坊"
+        ],
+        "limitations": [
+          "高温烧窑存在极小概率开裂或釉色偏差属陶瓷工艺自然属性",
+          "部分小工作室仅支持发中国大陆顺丰到付，不支持直接发国际包裹——报名前务必问清！"
+        ]
+      },
+      "actionable_steps_zh": [
+        "不要把拉坯课排在行程最后一天；若想当天带走纪念品，优先选择在成品釉上彩贴花（部分工坊低温烤花较快）或直接购买原创艺人成品。",
+        "缴费前向工坊逐项确认 4 笔费用：（1）体验课时费；（2）每件作品的修坯+上釉+烧窑费；（3）泡沫防震打包费；（4）发往你所在国家/中国后续城市酒店的运费及破损赔付规则。",
+        "完成作品后用手机给自己的湿坯底部刻字/签名拍照留证，并互加工作室微信以便跟踪出窑照片与快递单号。",
+        "若行程还在中国国内停留超过 10 天（如随后去上海或北京），也可评估是否寄到中国最后一站酒店前台代收（务必先征得酒店同意），比直发海外更便宜快捷。"
+      ],
+      "actionable_steps_en": [
+        "Schedule pottery workshops early in your Jingdezhen stay rather than your departure day.",
+        "Before paying, confirm in writing whether your quote covers (1) studio instruction, (2) trimming, glazing, and kiln firing per piece, (3) custom foam packaging, and (4) domestic or international shipping plus breakage policy.",
+        "Carve your initials/mark on the base, photograph your finished wet piece, and add the studio's WeChat to receive kiln-unloading photos and tracking numbers.",
+        "If an independent studio only ships domestically within China, confirm before starting—or check if you can ship to your final China hotel (with hotel permission) if your trip lasts 2+ weeks."
+      ],
+      "pitfalls_or_warnings": [
+        "常见隐形加价套路：街边低价广告写“39元拉坯”，实际仅含玩泥巴不含烧窑，若想带走作品，每件修坯+上釉+烧制再收 80–150 元以上——务必先问清全包价。",
+        "国际邮寄易碎瓷器单件运费常高于体验费本身，做足预算心理预期。"
+      ],
+      "structured_facts": {
+        "same_day_takeaway_possible": false,
+        "typical_session_minutes": "30-90",
+        "studio_firing_turnaround_days": "3-7 days typical (up to 1-2 weeks peak)",
+        "shipping_days_domestic": "2-5 days",
+        "shipping_days_international": "7-20 days (3-6 weeks total from workshop to doorstep)",
+        "key_hubs": [
+          "Taoxichuan",
+          "Sculpture Porcelain Factory",
+          "Sanbao Village"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://english.news.cn/20250919/e83ad176230e47b5bf291e8b5c871f49/c.html",
+          "publisher": "Xinhua News Agency",
+          "tier": "S2",
+          "excerpt": "Reports on Jingdezhen ceramic studios, artisan workshops, and ceramic production ecosystems across Taoxichuan and creative districts."
+        },
+        {
+          "url": "https://jingdezhentrips.com/guides/jingdezhen-markets-and-diy",
+          "publisher": "Jingdezhen Trips",
+          "tier": "S3",
+          "excerpt": "Covers DIY pottery and ceramic studios across Taoxichuan, Sculpture Porcelain Factory, and Sanbao Village."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "experiences.ich.beijing-national-ich-museum-cloisonne",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ich_workshops",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京正规非遗与工艺美术体验：中国非物质文化遗产馆（奥林匹克公园）与中国景泰蓝艺术博物馆",
+      "title_en": "Beijing Official Intangible Cultural Heritage Venues: China Intangible Cultural Heritage Museum & Cloisonné Art Museum",
+      "summary_zh": "在北京系统体验权威、零购物套路的传统非遗，首推两座正规机构：位于奥林匹克公园中心区（朝阳区湖景东路16号）的中国工艺美术馆·中国非物质文化遗产馆（免费，须提前最多7天实名预约，周二至周日 09:00–17:00，周一闭馆），常设全国玉雕、牙雕、织锦、木版年画展陈与非遗传承人现场演示；位于北京市珐琅厂内的中国景泰蓝艺术博物馆（09:00–16:30，常规参观免费）则可近距离观看国家级非遗景泰蓝掐丝、点蓝车间工序并参与正规点蓝体验。",
+      "summary_en": "For authoritative, scam-free intangible cultural heritage in Beijing, visit two flagship venues: the China National Arts and Crafts Museum / China Intangible Cultural Heritage Museum at Olympic Park (16 Hujing East Road, Chaoyang; Tue–Sun 09:00–17:00, last entry 16:00, closed Mondays; free with advance real-name booking up to 7 days prior) featuring national craft masterpieces and live artisan demos, and the Cloisonné Art Museum of China inside the Beijing Enamel Factory (09:00–16:30, free general entry) where visitors observe live copper-wire filigree and enamel filling and can join legitimate workshops.",
+      "applicability": {
+        "who": "希望避开胡同旅游陷阱、深度了解中国传统工艺美术与非遗技法的外籍旅客",
+        "when": "中国非遗馆周二至周日 09:00–17:00（16:00止入，周一闭馆）；景泰蓝博物馆约 09:00–16:30",
+        "conditions": [
+          "中国非遗馆实名预约须用护照信息并在入馆时携带护照原件，可与邻近的中国科技馆、鸟巢/水立方组合游览",
+          "景泰蓝点蓝体验课通常单独计费，需现场或提前确认排期"
+        ],
+        "limitations": [
+          "景泰蓝艺术博物馆位于老字号珐琅厂区，参观展厅与车间免费，选购官方文创属完全自愿消费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "参观中国非物质文化遗产馆：乘北京地铁8号线（B口）或15号线（G口）至奥林匹克公园站，步行即达朝阳区湖景东路16号；提前最多 7 天在官网 en.gmfyg.org.cn 或官方微信小程序用护照免费实名预约。",
+        "参观中国景泰蓝艺术博物馆（北京市珐琅厂内，09:00–16:30）：免费参观历史展馆并走进生产车间近距离观看匠人掐丝与点蓝，有兴趣可自费报名官方点蓝手作课。",
+        "两处均比旅游团定点“景泰蓝/玉器购物商场”更透明专业，切勿轻信低价长城一日游附带的所谓“皇室景泰蓝工厂购物站”。"
+      ],
+      "actionable_steps_en": [
+        "Book free real-name admission up to 7 days in advance via en.gmfyg.org.cn/visit.html or the official WeChat mini-program for the China Intangible Cultural Heritage Museum (16 Hujing East Road; Metro Line 8 Exit B or Line 15 Exit G at Olympic Park Station; Tue–Sun 09:00–17:00, last entry 16:00).",
+        "Visit the Cloisonné Art Museum of China inside the Beijing Enamel Factory (~09:00–16:30, free general entry) to watch live cloisonné wire-bending and enameling artisans and optionally book an official hands-on enameling session.",
+        "Avoid cheap bus-tour stops claiming to be 'royal cloisonné factories,' which are high-pressure souvenir shops rather than genuine cultural museums."
+      ],
+      "pitfalls_or_warnings": [
+        "中国非遗馆实行强实名免费预约且周一闭馆，未预约直接前往可能被拒入，务必带护照原件。",
+        "区分“北京市珐琅厂中国景泰蓝艺术博物馆”与郊区旅游大巴途经的高价玉石/景泰蓝购物中心。"
+      ],
+      "structured_facts": {
+        "china_ich_museum": {
+          "official_url": "https://en.gmfyg.org.cn/visit.html",
+          "address_zh": "北京市朝阳区湖景东路16号",
+          "nearest_metro": "Olympic Park Station (Line 8 Exit B / Line 15 Exit G)",
+          "hours": "Tue-Sun 09:00-17:00 (last entry 16:00)",
+          "closed_weekdays": [
+            "Monday (except public holidays)"
+          ],
+          "admission_free": true,
+          "advance_booking_days": 7,
+          "passport_required": true
+        },
+        "cloisonne_art_museum": {
+          "venue": "Beijing Enamel Factory (北京市珐琅厂)",
+          "hours": "~09:00-16:30",
+          "general_admission_free": true,
+          "workshop_fee_cny": null
+        }
+      },
+      "sources": [
+        {
+          "url": "https://en.gmfyg.org.cn/visit.html",
+          "publisher": "Chinese Traditional Culture Museum / China ICH Museum (Official)",
+          "tier": "S1",
+          "excerpt": "Official English visitor guide for No. 16 Hujing East Road, Olympic Park Station (Line 8 Exit B / Line 15 Exit G), free admission with real-name booking."
+        },
+        {
+          "url": "https://govt.chinadaily.com.cn/s/202406/07/WS6662d145498ed2d7b7eafef1/chinese-traditional-culture-museum.html",
+          "publisher": "China Daily Government Portal",
+          "tier": "S2",
+          "excerpt": "Profiles the Chinese Traditional Culture Museum / China ICH Museum in Beijing Olympic Park."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "cloisonne_art_museum.workshop_fee_cny"
+      ]
+    },
+    {
+      "id": "experiences.ich.xian-shadow-puppetry-beilin-rubbing",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "ich_workshops",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "西安正规非遗文化体验：高家大院华县皮影戏与西安碑林博物馆拓印/书院门书法",
+      "title_en": "Xi'an Legitimate ICH Experiences: Gao's Grand Courtyard Shadow Puppetry & Beilin Museum Stele Rubbing",
+      "summary_zh": "在西安除兵马俑外，两类接地气且明码标价的非遗体验最受外籍旅客好评：一是回民街北院门内明清宅院“高家大院”（每日约 09:00–22:30，门票约 15 元，皮影演出多全天轮演、单独小额购票），可近距离观看陕西皮影戏并看老艺人操作驴皮影人；二是西安碑林博物馆（常规约 09:00–18:30，需提前实名预约、门票约 85 元）及其紧邻的书院门文化街，可观看中国古代石碑拓印工艺演示与体验毛笔书法临摹。",
+      "summary_en": "Beyond the Terracotta Warriors, Xi'an shines for two accessible heritage experiences: Gao's Grand Courtyard inside the Muslim Quarter (~09:00–22:30, entry ~15 RMB plus a modest separate show fee) hosting rotating traditional Shaanxi shadow puppetry performances in a preserved Ming–Qing mansion, and the Xi'an Beilin Museum (Forest of Stone Steles, ~09:00–18:30, advance real-name booking required, ~85 RMB) plus adjacent Shuyuanmen Culture Street for traditional stone-stele ink rubbing demos and Chinese calligraphy.",
+      "applicability": {
+        "who": "喜爱中国古典书法、拓印、皮影戏及亲子文化体验的外籍旅客",
+        "when": "全年适用；高家大院晚间灯光下看皮影氛围极佳，碑林博物馆注意 17:00 左右止票",
+        "conditions": [
+          "西安碑林博物馆实行实名提前预约，外籍旅客须带护照原件",
+          "高家大院皮影演出短小精悍（约 15–20 分钟），适合穿插在回民街步行游览中"
+        ],
+        "limitations": [
+          "碑林博物馆扩建与分馆开放区域近年处于动态优化阶段，具体票价与拓印体验开放情况以当日官方公告为准",
+          "书院门沿街售卖的拓片与字画良莠不齐，纯作纪念品讲价选购即可，切勿当作古董投资"
+        ]
+      },
+      "actionable_steps_zh": [
+        "游览回民街北院门时，进入高家大院（约 09:00–22:30，大院门票约 15 元），向售票处确认下一场陕西皮影戏或华阴老腔的开演时间及演出加票费用。",
+        "提前通过官方渠道预约西安碑林博物馆（门票约 85 元，约 17:00 停止售检票，携带护照原件），观赏颜真卿、柳公权等历代书法原碑及馆内传统拓印技艺展示。",
+        "出碑林博物馆即可漫步紧邻的书院门步行街，选购入门毛笔、宣纸或预约正规画室/文创店体验一节 1 小时书法/仿古拓印手作课。"
+      ],
+      "actionable_steps_en": [
+        "While exploring Xi'an's Muslim Quarter (Beiyuanmen), enter Gao's Grand Courtyard (~09:00–22:30, ~15 RMB base entry) and check the next shadow puppetry showtime at the ticket desk.",
+        "Reserve real-name tickets in advance for Xi'an Beilin Museum (~85 RMB, ticket cutoff ~17:00, bring your passport) to see imperial calligraphy steles and traditional ink-rubbing demonstrations.",
+        "Walk right outside Beilin Museum along Shuyuanmen Culture Street to browse calligraphy brushes, paper, and local ink-rubbing/calligraphy workshops."
+      ],
+      "pitfalls_or_warnings": [
+        "书院门街头部分摊贩兜售的“真迹名家字画/百年古碑原拓”均为工艺复刻品，请按普通旅游工艺品合理心态选购。",
+        "高家大院位于人潮密集的北院门主街，注意保管好随身财物并避开强行拉客拍照人员。"
+      ],
+      "structured_facts": {
+        "gaos_grand_courtyard": {
+          "hours": "~09:00-22:30 (last entry ~22:00)",
+          "base_ticket_cny": 15,
+          "shadow_puppet_show": "Rotating daily shows (separate modest show ticket)"
+        },
+        "beilin_museum": {
+          "hours": "~09:00-18:30 (ticket/entry cutoff ~17:00; varies slightly by season)",
+          "full_ticket_cny": 85,
+          "real_name_booking_required": true,
+          "passport_required": true
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.chinaxiantour.com/xian-travel-guide/xian-attractions/gao-family-courtyard.html",
+          "publisher": "China Xian Tour",
+          "tier": "S3",
+          "excerpt": "Notes ~15 RMB base courtyard admission and rotating traditional Shaanxi shadow puppet shows."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "beilin_museum.full_ticket_cny",
+        "gaos_grand_courtyard.shadow_puppet_show_fee_cny"
+      ]
+    },
+    {
+      "id": "experiences.tea.shanghai-huxinting-teahouse-yu-garden",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "tea_culture",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海豫园湖心亭茶楼：百年九曲桥水上亭阁品茶与明码消费策略",
+      "title_en": "Shanghai Yu Garden Huxinting Teahouse: Historic Lake Pavilion Ritual & Transparent Menu Tips",
+      "summary_zh": "矗立于上海豫园九曲桥荷花池中央的湖心亭茶楼是上海现存历史最悠久的地标性茶楼之一，外籍旅客可体验传统中式茶点、评弹/丝竹伴奏与二楼凭窗俯瞰九曲桥的古典视野。因其地处顶级历史景区核心，堂食茶水及礼盒茶存在明显地标溢价；若仅想体验文化氛围可选一楼或二楼看清纸质菜单后按位点茶，若想大量采购平价优质干茶则更适合去正规茶叶专卖店或专业茶叶市场。",
+      "summary_en": "Standing in the middle of Yu Garden's lotus pond via the Zigzag Bridge, Huxinting Teahouse is one of Shanghai's oldest landmark teahouses, offering classic tea rituals, snacks, and traditional music overlooking historic rooftops. Because of its prime heritage setting, menu prices and packaged teas carry a tourist-landmark premium: review the printed menu carefully for the cultural sit-down experience, and buy bulk loose-leaf tea separately at established specialist tea shops or dedicated tea markets.",
+      "applicability": {
+        "who": "游览上海豫园老城厢、想在百年历史木构水亭体验经典下午茶的外籍旅客",
+        "when": "全年日间及傍晚（工作日早间或上午人流相对较少，节假日九曲桥需排队单向通行）",
+        "conditions": [
+          "入座前主动索要印有明确单价的菜单，注意一楼与二楼靠窗观景区的最低消费或茶位标准可能不同"
+        ],
+        "limitations": [
+          "历史景区内不适合作为高性价比大宗购茶地点",
+          "豫园外围南京东路与人民广场属“茶托”高发区，前往湖心亭请自行导航切勿跟随陌生路人"
+        ]
+      },
+      "actionable_steps_zh": [
+        "乘地铁10号线或14号线至豫园站，自行步行进入豫园商城九曲桥即可直接看到池中央的湖心亭茶楼（无需向任何街头带路人付费或同行）。",
+        "进门前核对一楼与二楼当期茶单价格、是否包含传统小茶点及是否按位计费，满意再落座。",
+        "如计划买大量绿茶、乌龙茶或普洱茶饼带回国，体验完湖心亭氛围后，另赴明码标价的专业茶行或天山茶城等正规市场对比试饮选购。"
+      ],
+      "actionable_steps_en": [
+        "Take Metro Line 10 or 14 to Yuyuan Garden Station and walk independently onto the Zigzag Bridge directly to Huxinting Teahouse—ignore any unsolicited guides or friendly strangers outside.",
+        "Check the printed menu prices and any floor-specific (1F vs. 2F window) seat/tea minimums before ordering.",
+        "Treat Huxinting as a heritage cultural sit-down experience; if buying large quantities of tea leaves or tea cakes, visit reputable specialist tea shops or dedicated indoor tea markets with fixed pricing."
+      ],
+      "pitfalls_or_warnings": [
+        "豫园与外滩之间步行路上偶有“热心大学生”搭讪称要带你去“旁边更正宗便宜的老茶馆”，那是经典茶托骗局，务必坚决拒绝。",
+        "湖心亭一楼和二楼价位与茶品配置可能不同，落座前问清价格避免结账落差。"
+      ],
+      "structured_facts": {
+        "location": "Center of Lotus Pond (Zigzag Bridge), Yu Garden, Huangpu District, Shanghai",
+        "nearest_metro": "Yuyuan Garden Station (Line 10 / Line 14)",
+        "hours": null,
+        "tea_set_price_cny": null,
+        "recommended_use": "Heritage atmosphere sit-down tea; avoid for bulk budget tea shopping"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250815/6ff634b100c642ccaefed811cf08d659.html",
+          "publisher": "Shanghai Municipal Government (Official)",
+          "tier": "S1",
+          "excerpt": "Official municipal report on the protective restoration and reopening of the historic Huxinting (Mid-Lake Pavilion) Teahouse at Yu Garden."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20250729/25cfb8bce97d4e798f99ac62986255ff.html",
+          "publisher": "Shanghai Municipal Government (Official)",
+          "tier": "S1",
+          "excerpt": "Official guide to Shanghai heritage tea culture and traditional pavilion tea experiences at Huxinting Teahouse."
+        },
+        {
+          "url": "https://www.shanghaitourism.org/shanghai-scams-to-avoid/",
+          "publisher": "Shanghai Tourism Guide",
+          "tier": "S3",
+          "excerpt": "Warns travelers specifically about Yu Garden, The Bund, and East Nanjing Road tea-house scam solicitation."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hours",
+        "tea_set_price_cny"
+      ]
+    },
+    {
+      "id": "experiences.tea.scam-prevention-tea-shill-redlines",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "tea_safety",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "chengdu",
+        "xian",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "防高价茶托（Cha Tuo）红线指南：“练英语/美术生茶道体验”经典骗局拆解与反制",
+      "title_en": "Tea-House & Art-Student Scam ('Cha Tuo') Prevention Red Lines in Beijing, Shanghai & Major Hubs",
+      "summary_zh": "“茶托骗局（Tea Scam）”及其变种“学生画展骗局”是英美使领馆旅行安全指南重点点名的涉外高发消费骗局，高频出现于北京天安门/王府井/前门、上海外滩/南京东路/人民广场/豫园及各大热门步行街。骗子通常以一男一女或两名年轻“英语/艺术专业学生”形象主动搭讪独行外籍旅客，热情邀约去附近“免费或平价传统茶道体验/学生画展”，带入偏僻小茶室包间后按每口或每克开出数百至数千美元天价账单并恐吓结账。",
+      "summary_en": "Highlighted in official UK FCDO and U.S. Embassy advisories, the 'Tea Scam' (and its 'Art Student Exhibition' variant) targets solo foreign travelers around Beijing's Tiananmen/Wangfujing, Shanghai's Bund/East Nanjing Road/People's Square/Yu Garden, and busy tourist strips. Friendly strangers posing as local students practicing English invite you to a nearby 'traditional tea ceremony' or 'student gallery,' leading you into a private back room where tiny cups of tea generate bills of hundreds or thousands of dollars backed by intimidation.",
+      "applicability": {
+        "who": "所有在中国热门步行街与景区独自或结伴步行的外籍旅客（独行客为最高危目标）",
+        "when": "全年日间与傍晚均可能发生",
+        "conditions": [
+          "凡陌生人主动用流利英语搭讪并在 5–15 分钟内提议“一起去附近某家茶馆/画廊/餐厅”均须立即触发红色警报"
+        ],
+        "limitations": [
+          "真正友善的普通中国路人很少会在旅游区主动坚持带你去某家特定消费小店；礼貌拒绝绝不失礼"
+        ]
+      },
+      "actionable_steps_zh": [
+        "零容忍铁律：只要陌生人在街头主动搭讪并提议带你去“附近的茶馆、茶艺课、画展或小酒吧”，立刻干脆说“No, thank you”并继续大步前行，不要停下来纠缠或觉得不好意思。",
+        "自主选店：想喝中国茶只去你自己提前查好的博物馆茶室（如中国茶叶博物馆）、百年老字号（如鹤鸣茶社、陶陶居、湖心亭）或地图高分透明连锁茶空间。",
+        "绝不进无价单包间：任何茶馆落座后，必须先看到清晰标明“每壶/每位/每杯”人民币总价的纸质菜单；凡是只说“很便宜/一会算”就开始倒茶的，立刻起身离开。",
+        "如已落入陷阱：首要保障人身安全、切勿肢体冲突；立刻拨打 110 报警求助；如因遭威胁被迫刷卡脱身，离开至安全区域后马上拨打 110 报案留底、联系信用卡发卡行申诉欺诈拒付，并致电 12345 投诉涉事门店。"
+      ],
+      "actionable_steps_en": [
+        "Zero-exception rule: If a friendly stranger approaches you on a tourist street speaking good English and suggests going together to a 'nearby tea ceremony,' 'student art show,' or restaurant, say 'No, thank you' and keep walking immediately.",
+        "Always choose your own tea house in advance using maps and verified reviews—stick to public museums, established heritage landmarks (e.g., Heming Tea House, Tao Tao Ju), or transparent storefronts.",
+        "Never enter a private back room without seeing a printed menu listing exact per-pot or per-person RMB prices before a single cup is poured.",
+        "If cornered with an exorbitant bill: keep calm, avoid physical escalation, and call 110 police immediately. If coerced into paying by card for your physical safety, report it to 110 once safe, dispute the fraudulent charge with your bank immediately, and report the venue to 12345."
+      ],
+      "pitfalls_or_warnings": [
+        "经典话术包括：“We are university students visiting from another city, can we take a photo / practice English? Let's go to a traditional tea ceremony together!”",
+        "骗子往往会先假装 AA 付款甚至掏出少量现金迷惑你，随后消失或让你刷卡承担全额天价账单。"
+      ],
+      "structured_facts": {
+        "primary_hotspots": [
+          "Beijing: Tiananmen Square perimeter, Wangfujing, Qianmen, major temples",
+          "Shanghai: The Bund, East Nanjing Road, People's Square, Yu Garden",
+          "Other major tourist pedestrian streets (e.g., Chengdu Chunxi Road)"
+        ],
+        "scam_variants": [
+          "Traditional tea ceremony scam",
+          "Art student exhibition scam",
+          "Bar/KTV shill scam"
+        ],
+        "emergency_numbers": {
+          "police": "110",
+          "municipal_consumer_hotline": "12345"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/foreign-travel-advice/china/safety-and-security",
+          "publisher": "UK Foreign, Commonwealth & Development Office (FCDO)",
+          "tier": "S1",
+          "excerpt": "Explicitly warns travelers about 'tea tasting' invitations by friendly strangers leading to massive bills, intimidation, threats of violence, or credit card fraud."
+        },
+        {
+          "url": "https://china.usembassy-china.org.cn/scams/",
+          "publisher": "U.S. Embassy & Consulates in China (Official)",
+          "tier": "S1",
+          "excerpt": "Details the tea house and art student scams targeting foreign visitors in Chinese tourist hubs."
+        },
+        {
+          "url": "https://www.reddit.com/r/shanghai/comments/11n1pvv/can_anyone_explain_tea_scam_to_me_in_detail_thank/",
+          "publisher": "Reddit (r/shanghai)",
+          "tier": "S3",
+          "excerpt": "Community breakdown of exact street-approach scripts and private-room billing traps used by tea scammers."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "experiences.tea.buying-weights-liang-jin-customs-rules",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "tea_shopping_customs",
+      "cities": [
+        "nationwide",
+        "hangzhou",
+        "shanghai",
+        "chaozhou",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "正规买中国散茶避坑（“两 50g”与“斤 500g”10倍价差）及干茶叶出入境海关须知",
+      "title_en": "Buying Chinese Loose-Leaf Tea (50g Liang vs. 500g Jin Trap) & International Customs Rules for Tea Leaves",
+      "summary_zh": "在中国茶店购买散装干茶，最大标价陷阱在于传统市制重量单位：**1 两（Liang）= 50 克，1 斤（Jin）= 500 克（即 10 两）**。景区高档茶常按“每两（50克）”标价，若误以为是整斤或整罐价，总价会瞬间暴涨 10 倍。携带中国茶叶出入境方面，美国农业部（USDA APHIS）与海关（CBP）等主流海关通常允许旅客携带商业封装干燥纯茶树叶（Camellia sinensis，含绿茶、红茶、乌龙、白茶、普洱等）入境，但**必须如实向海关申报**，且应避免含柑橘皮、果干、种子或不明草本配料的花果拼配茶。",
+      "summary_en": "When buying loose-leaf tea in China, watch the traditional weight trap: **1 Liang (两) = 50 grams** while **1 Jin (斤) = 500 grams (10 liang)**. Premium teas are often priced per 50g liang so sticker prices look lower—ordering a full jin multiplies the bill tenfold. For international customs (e.g., US USDA APHIS / CBP), dried, processed, commercially packaged pure tea leaves from Camellia sinensis (green, black, oolong, white, Pu'er) are generally permitted in passenger baggage, **provided you declare all agricultural/food products** and avoid herbal blends containing prohibited citrus leaves, fruit pieces, or seeds.",
+      "applicability": {
+        "who": "计划在华采购中国原叶茶作为伴手礼并乘国际航班带回国的旅客",
+        "when": "全年适用",
+        "conditions": [
+          "称重装罐前务必当面确认标价对应的是 50g（一两）还是 500g（一斤）并计算准确人民币总价",
+          "保留商业密封原包装及购物小票以备目的国海关查验"
+        ],
+        "limitations": [
+          "各国（美国、欧盟、英国、澳大利亚、新西兰等）生物安全与免税额细则存在差异，赴澳新等农业严检国务必重点申报并核对本国最新海关清单",
+          "本条目以美国 USDA/CBP 官方公开规则为例，具体执行以入境口岸检疫官判定为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "买散茶必问三句话：（1）这个价钱是 50 克（一两）还是 500 克（一斤）？（2）我要买 XX 克，总价一共多少元？（3）包装盒/铁罐是否另收费？确认总价后再让店员称重封口。",
+        "优先选购商业密封、印有明确成分表（100% 茶叶 / Camellia sinensis）及净含量的正规零售包装，便于目的国海关快速放行。",
+        "避开含干陈皮（柑橘皮）、干果块、花苞或草本种子的“代用茶/花果拼配茶”，此类成分在美澳等国海关极易被农业检疫拦截没收。",
+        "返程填写入境申报单时，**务必勾选携带食品/农产品并主动向海关官员声明携带商业包装干茶叶**，主动申报的合规纯茶叶通常直接放行，隐瞒不报则可能面临高额罚款。"
+      ],
+      "actionable_steps_en": [
+        "Before the shop weighs or seals loose tea, confirm three numbers: (1) whether the displayed price is per liang (50g) or per jin (500g), (2) the exact total RMB for the gram weight you want, and (3) whether tins/gift boxes cost extra.",
+        "Choose commercially sealed retail packages clearly labeled as 100% pure tea leaves (Camellia sinensis) rather than unlabeled bulk bags.",
+        "Avoid blends containing dried citrus peel (e.g., stuffed tangerine Pu'er / 小青柑), dried fruit, seeds, or unregulated herbal botanicals, which trigger strict agricultural prohibitions in countries like the US and Australia.",
+        "Always declare dried tea on arrival customs forms (e.g., US CBP declaration) and keep your receipts—declaring permitted pure tea avoids fines."
+      ],
+      "pitfalls_or_warnings": [
+        "小青柑普洱（含柑橘皮）及含水果干/草药的花草茶在部分国家农业检疫中属高风险禁限品，带出国前务必核对目的国检疫规定。",
+        "部分不良茶商在你不注意时直接把高档散茶倒进昂贵礼盒罐称重，切记“未确认总价不让开罐称重”。"
+      ],
+      "structured_facts": {
+        "chinese_weight_units": {
+          "1_liang_grams": 50,
+          "1_jin_grams": 500,
+          "liang_per_jin": 10
+        },
+        "customs_guidance_us_reference": {
+          "pure_camellia_sinensis_dried": "Generally permitted when dried, processed, and commercially packaged",
+          "herbal_citrus_fruit_blends": "Subject to strict agricultural restrictions or prohibition",
+          "declaration_mandatory": true
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.aphis.usda.gov/traveling-with-ag-products/coffee-tea-honey-nuts-spices",
+          "publisher": "USDA APHIS (Official)",
+          "tier": "S1",
+          "excerpt": "Official USDA APHIS guidance stating commercially packaged, dried tea leaves (Camellia sinensis) are generally admissible when declared, while blends with citrus or prohibited plant parts face restrictions."
+        },
+        {
+          "url": "https://www.help.cbp.gov/s/article/Article1124?language=en_US",
+          "publisher": "U.S. Customs and Border Protection (Official)",
+          "tier": "S1",
+          "excerpt": "Official CBP rule requiring travelers to declare all food and agricultural items including tea upon entry."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

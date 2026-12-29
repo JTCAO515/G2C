@@ -1,0 +1,1559 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "kb20-historic-sites-grottoes-and-towns",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "booking_rules.heritage.terracotta-warriors",
+      "domain": "booking_rules",
+      "subtopic": "heritage_grotto_town",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "秦始皇帝陵博物院（兵马俑）官方独家分时预约、120元通票与护照北门核验规则",
+      "title_en": "Emperor Qinshihuang's Mausoleum Site Museum (Terracotta Warriors) Official-Only Timed Booking & Passport Rules",
+      "summary_zh": "秦始皇帝陵博物院（兵马俑）实行全网官方实名分时预约，现场不设售票窗口，未授权任何第三方代售门票。官方渠道为票务官网 bmy.com.cn 及微信公众号「秦始皇帝陵博物院」/「兵马俑票务在线」，常规提前7天（节假日可提前10天）。全年统一成人票120元（含兵马俑1-3号坑及秦始皇陵丽山园，两园间免费乘摆渡车）。实行单向参观且北门为唯一入口，外籍旅客须选护照下单并携原件人票证一致核销入园。",
+      "summary_en": "The Terracotta Warriors Museum requires official-only timed real-name booking (no walk-up booths; no authorized third-party ticket resellers) via bmy.com.cn or the official WeChat accounts '秦始皇帝陵博物院' / '兵马俑票务在线', typically 7 days ahead (up to 10 days for holidays). Flat adult fare is 120 CNY year-round, covering both the Terracotta Pits and Lishan Garden (with free inter-park shuttle). Entry is one-way via North Gate only; foreign visitors enter with their booked original passport.",
+      "applicability": {
+        "who": "所有散客及持外籍护照/港澳台证件入境旅客",
+        "when": "全年开放；旺季（3月16日-11月15日）08:30-17:00检票，淡季（11月16日-次年3月15日）08:30-16:30检票",
+        "conditions": [
+          "仅限官网 bmy.com.cn 或官方微信公众号「秦始皇帝陵博物院」/「兵马俑票务在线」实名预约",
+          "单向参观路线，北门为唯一入口，必须按预约时段到达",
+          "外籍旅客须携带下单所用护照原件核销入园"
+        ],
+        "limitations": [
+          "节假日及暑期极易提前数日售罄，严禁未预约直接赴临潼现场",
+          "丽山园（铜车马博物馆所在）已包含在120元门票内且可免费乘摆渡车，切勿漏游"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前7天（节假日提前10天）登录官方票务网 bmy.com.cn 或关注微信公众号「秦始皇帝陵博物院」实名购票。",
+        "外籍旅客证件类型选择「护照（Passport）」，填妥护照号与姓名，选择具体上午或下午入园时段并完成支付（120元）。",
+        "参观当日携带护照原件按预约时段从「北门」刷护照或经人工通道核销入园，游完兵马俑博物馆后凭同张票免费乘景区摆渡车去丽山园看铜车马。"
+      ],
+      "actionable_steps_en": [
+        "Book 7 days ahead (10 days for holidays) on bmy.com.cn or the official '秦始皇帝陵博物院' WeChat account.",
+        "Select 'Passport' as ID type, enter exact passport details, pick a timed entry window, and pay 120 CNY.",
+        "Bring your original passport to the North Gate ('北门') within your slot, and use the included free shuttle bus afterward to visit Lishan Garden (Bronze Chariots)."
+      ],
+      "pitfalls_or_warnings": [
+        "院方未授权任何第三方代售门票，警惕高价代抢或临潼路边拉客「假兵马俑/八大奇迹馆」。",
+        "地铁9号线华清池站或秦陵西站换乘公交可达，切勿轻信黑车谎称「门票售罄可带入」。"
+      ],
+      "structured_facts": {
+        "venue_slug": "xian.terracotta-warriors",
+        "name": {
+          "zh": "秦始皇帝陵博物院（兵马俑）",
+          "en": "Emperor Qinshihuang's Mausoleum Site Museum (Terracotta Warriors)"
+        },
+        "city": {
+          "zh": "西安",
+          "en": "Xi'an"
+        },
+        "aliases": [
+          "兵马俑",
+          "秦始皇兵马俑博物馆",
+          "Terracotta Army",
+          "Terracotta Warriors"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "direct_passport_scan_or_manual_lane_north_gate",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "秦始皇帝陵博物院官网（bmy.com.cn）/ 微信公众号「秦始皇帝陵博物院」",
+          "name_en": "Official Ticketing Website (bmy.com.cn) & Official WeChat",
+          "url": "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html",
+          "wechat_mini_program": "秦始皇帝陵博物院"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "旺季（3/16-11/15）08:30-17:00停止检票；淡季（11/16-次年3/15）08:30-16:30停止检票",
+        "ticket_price_cny": 120,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html",
+          "publisher": "秦始皇帝陵博物院官网",
+          "tier": "S1",
+          "excerpt": "普通成人票120元（含兵马俑博物馆与丽山园及免费摆渡车）；支持护照、港澳台通行证预约并凭原件核销入园；旺季08:30-17:00检票、淡季08:30-16:30检票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "release_time",
+        "holiday_10_day_advance_dates"
+      ]
+    },
+    {
+      "id": "booking_rules.heritage.longmen-grottoes",
+      "domain": "booking_rules",
+      "subtopic": "heritage_grotto_town",
+      "cities": [
+        "luoyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "洛阳龙门石窟提前7天00:10放票、爽约30天限制与外籍护照票务中心规则",
+      "title_en": "Longmen Grottoes 7-Day 00:10 Release, 30-Day No-Show Penalty & Foreign Passport Counter Rules",
+      "summary_zh": "龙门石窟实行线上实名分时预约（现场不设常规人工售票窗口），唯一官方渠道为微信公众号「龙门石窟」/「龙门石窟官微」及官网 lmsk.cn，支持提前1-7天预约并于每日00:10更新放票。全价90元（含西山石窟、东山石窟、香山寺、白园）。外籍游客如在微信端遇护照录入障碍，可携护照原件赴景区票务中心人工窗口登记购票，并持原件刷闸机或人工通道入园。注意爽约机制：同一自然月爽约2次将被禁止预约30天。",
+      "summary_en": "Longmen Grottoes uses official online timed booking via the '龙门石窟' WeChat account and lmsk.cn (no regular walk-up booths), opening 1-7 days ahead at 00:10 CST daily. Full admission is 90 CNY (covering West Hill Grottoes, East Hill Grottoes, Xiangshan Temple, and Bai Garden). Foreign visitors who cannot register passports via WeChat can bring original passports to the Scenic Ticketing Center manual desk. Two no-shows in a calendar month trigger a 30-day booking ban.",
+      "applicability": {
+        "who": "所有日间与夜游龙门石窟游客（含外籍持护照旅客）",
+        "when": "全年开放；旺季（3月1日-10月31日）08:00-18:00起，淡季（11月1日-次年2月28日）08:00-17:00（16:30停售，17:00停检，18:00清场）；夜游龙门视季节公告开放",
+        "conditions": [
+          "通过「龙门石窟」官方微信提前1-7天预约，或外籍持护照原件赴票务中心窗口人工登记",
+          "行程有变须在规定时间内退票，避免一月内爽约2次触发30天禁约"
+        ],
+        "limitations": [
+          "冬春淡季（11月-次年2月）夜游龙门灯光项目通常暂停或限时开放，行前查 lmsk.cn 公告",
+          "牡丹文化节（4月）及节假日早场极紧张，建议提前5-7天预订"
+        ]
+      },
+      "actionable_steps_zh": [
+        "旺季与4月牡丹文化节提前5-7天（平日提前1-3天）于每日00:10后通过「龙门石窟」官方微信公众号实名预约90元联票。",
+        "外籍旅客如微信系统填写护照号或支付受阻，可携带本人护照原件直接前往龙门石窟景区票务中心人工窗口登记购票。",
+        "携护照原件从西北服务区等入口检票，先游最精华的西山石窟，再过漫水桥看东山石窟与远眺全景。"
+      ],
+      "actionable_steps_en": [
+        "Book the 90 CNY ticket 5-7 days ahead during holidays/April Peony Festival (1-3 days normally) after 00:10 CST via the official '龙门石窟' WeChat account.",
+        "If passport entry or payment fails on WeChat, bring your original passport directly to the Longmen Ticketing Center manual window for foreign-visitor registration.",
+        "Enter with your original passport, start with the flagship West Hill Grottoes, and cross the bridge to East Hill for panoramic views."
+      ],
+      "pitfalls_or_warnings": [
+        "一个自然月累计爽约2次将自次日起30天内禁止预约，不用门票务必提前退订。",
+        "龙门石窟距洛阳龙门高铁站仅约15分钟车程，注意避开非官方高价电瓶车拉客。"
+      ],
+      "structured_facts": {
+        "venue_slug": "luoyang.longmen-grottoes",
+        "name": {
+          "zh": "龙门石窟",
+          "en": "Longmen Grottoes"
+        },
+        "city": {
+          "zh": "洛阳",
+          "en": "Luoyang"
+        },
+        "aliases": [
+          "洛阳龙门石窟",
+          "Longmen Caves"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": "00:10",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_or_passport_scan",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "龙门石窟官网（lmsk.cn）/ 官方微信公众号「龙门石窟」",
+          "name_en": "Longmen Grottoes Official Website (lmsk.cn) & Official WeChat",
+          "url": "https://www.lmsk.cn/",
+          "wechat_mini_program": "龙门石窟"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "旺季（3/1-10/31）08:00-18:00起（夜游另告）；淡季（11/1-2/28）08:00-17:00（16:30停售，17:00停检）",
+        "ticket_price_cny": 90,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.lmsk.cn/",
+          "publisher": "龙门石窟官方网站",
+          "tier": "S1",
+          "excerpt": "龙门石窟全价票90元（含西山石窟、东山石窟、香山寺、白园），淡旺季检票与夜游开放时间公示。"
+        }
+      ],
+      "conflicts": [
+        "部分攻略提及龙门石窟门票2日有效可二次入园，部分条款以当日有效为主；已将 validity_days 按保守1日标注并将二次入园规则列入复核。"
+      ],
+      "needs_recheck_fields": [
+        "two_day_reentry_policy",
+        "night_tour_seasonal_schedule"
+      ]
+    },
+    {
+      "id": "booking_rules.heritage.yungang-grottoes",
+      "domain": "booking_rules",
+      "subtopic": "heritage_grotto_town",
+      "cities": [
+        "datong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "大同云冈石窟提前15天预约、不售当日票与外籍护照窗口核验规则",
+      "title_en": "Yungang Grottoes (Datong) 15-Day Advance Booking, No Same-Day Reservation & Passport Rules",
+      "summary_zh": "云冈石窟实行实名制限流预约制，最多可提前15日（不含当日）通过官方微信小程序「云冈研究院」/「云冈文旅」预约，且严格执行「不提供当日预约」（须至少提前1天订妥）。若外籍护照在境内小程序遇手机号或护照格式限制，可通过支持国际信用卡的正规平台提前登记，或携本人护照原件前往云冈石窟游客中心人工/特殊证件窗口协助办理，当日携护照原件核验入园。",
+      "summary_en": "Yungang Grottoes mandates advance real-name booking up to 15 days ahead (excluding visit day) via the official '云冈研究院' / '云冈文旅' WeChat mini-programs, and does NOT offer same-day online booking (must book at least 1 day prior). If foreign passport holders hit domestic phone/ID limits in WeChat, book via passport-supporting authorized platforms or bring original passports to the Visitor Center special-ID desk; carry original passports for entry.",
+      "applicability": {
+        "who": "所有参观云冈石窟的散客（含外籍持护照/港澳台证件旅客）",
+        "when": "全年开放（7-8月暑期及国庆等假期客流极大，极易提前约满）",
+        "conditions": [
+          "最晚提前1天（最早提前15天不含当日）完成实名预约",
+          "参观当日携带护照原件刷证或走人工通道核验"
+        ],
+        "limitations": [
+          "不提供当日线上预约，切勿当天临时动身再试图线上抢票",
+          "窟内珍贵彩塑与壁画区严禁使用闪光灯"
+        ]
+      },
+      "actionable_steps_zh": [
+        "最迟在参观日前1天（旺季建议提前5-15天）登录「云冈研究院」微信小程序或支持外籍护照的正规平台实名购票。",
+        "如在微信小程序遇外籍护照/境外手机号验证问题，先提前规划正规涉外订票渠道或确认游客中心外宾人工窗口办理。",
+        "游览当日携带护照原件抵达大同云冈石窟游客中心，经检票口或人工通道核验入园。"
+      ],
+      "actionable_steps_en": [
+        "Book at least 1 day ahead (5-15 days in peak seasons) via the official '云冈研究院' WeChat mini-program or a passport-friendly authorized platform.",
+        "If WeChat mini-program verification fails for foreign passports, use an authorized international-card booking channel or visit the Visitor Center special-ID window.",
+        "Present your original passport at the gate or manual verification lane on visit day."
+      ],
+      "pitfalls_or_warnings": [
+        "「不提供当日预约」是大同云冈石窟最容易踩空的规则，哪怕平日也务必至少提前一天预约。",
+        "大同冬季寒冷且风沙大，参观露天石窟前注意防风保暖。"
+      ],
+      "structured_facts": {
+        "venue_slug": "datong.yungang-grottoes",
+        "name": {
+          "zh": "云冈石窟",
+          "en": "Yungang Grottoes"
+        },
+        "city": {
+          "zh": "大同",
+          "en": "Datong"
+        },
+        "aliases": [
+          "大同云冈石窟",
+          "Yungang Caves"
+        ],
+        "requirement": "required",
+        "window_days": 15,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_or_passport_scan",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信小程序「云冈研究院」 / 「云冈文旅」",
+          "name_en": "Official WeChat Mini-Programs '云冈研究院' & '云冈文旅'",
+          "url": "https://app.xinhuanet.com/news/article.html?articleId=554aff2ad27f5390f74b21b58d6ca7e8",
+          "wechat_mini_program": "云冈研究院"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": null,
+        "ticket_price_cny": null,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://app.xinhuanet.com/news/article.html?articleId=554aff2ad27f5390f74b21b58d6ca7e8",
+          "publisher": "新华社客户端",
+          "tier": "S2",
+          "excerpt": "云冈石窟实行实名制提前预约限流，不提供当日预约，通过官方小程序实名购票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "release_time",
+        "peak_offpeak_ticket_price_cny",
+        "opening_hours_zh"
+      ]
+    },
+    {
+      "id": "booking_rules.heritage.leshan-giant-buddha",
+      "domain": "booking_rules",
+      "subtopic": "heritage_grotto_town",
+      "cities": [
+        "leshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "乐山大佛景区登山游山票与游江观佛船票双体系预约及外宾国际窗口规则",
+      "title_en": "Leshan Giant Buddha Dual Ticket System (Mountain Climb vs. River Cruise) & Foreign Service Desk Rules",
+      "summary_zh": "乐山大佛「游山票（登山走九曲栈道近观大佛，成人80元）」与「游江票（乘船约30分钟三江口远眺大佛全景，白天成人70元）」为两套完全独立门票，互不通用！官方唯一线上小程序为微信/支付宝「大佛旅游」（可提前至多14天预约），旺季4/1-10/7约07:30-18:30、淡季10/8-3/31约08:00-17:30。外籍旅客可用护照在线预订，也可直接携护照原件至北/南游客中心或乌尤寺码头国际服务/人工窗口购票换票入园。",
+      "summary_en": "Leshan Giant Buddha sells TWO separate, non-interchangeable tickets: Mountain Climbing (80 CNY; close-up via Nine-Bend Plank Road) and Daytime River Cruise (70 CNY; ~30-min panoramic boat view). Book up to 14 days ahead via the official '大佛旅游' WeChat/Alipay mini-program (peak Apr 1-Oct 7 ~07:30-18:30; off-peak Oct 8-Mar 31 ~08:00-17:30). Foreign visitors can book with passports online or purchase/verify directly with original passports at North/South Visitor Center or Wuyou Pier foreign-service counters.",
+      "applicability": {
+        "who": "所有乐山大佛登山、游江或夜游三江游客（含外籍持护照旅客）",
+        "when": "全年开放（节假日九曲栈道下佛脚常排队2-3小时以上；暴雨涨水时游江航线可能停航）",
+        "conditions": [
+          "游山票（80元）与游江船票（70元）按需分别预约，若两项同日联游建议至少间隔2小时",
+          "外籍旅客携护照原件在「大佛旅游」实名下单后走人工通道，或直接赴售票大厅国际服务窗口办理"
+        ],
+        "limitations": [
+          "九曲栈道陡峭狭窄单向通行，带老人/幼童或节假日怕长时间排队者更适合选游江船票",
+          "夜游凌云山与夜游三江为另行计费的夜间专场项目"
+        ]
+      },
+      "actionable_steps_zh": [
+        "决定游览方式：想近距离摸佛脚选「日游游山票（80元）」，想省力拍大佛全身照选「白天游江船票（70元）」（也可相隔2小时以上两项全玩）。",
+        "旺季提前3-14天通过微信/支付宝官方小程序「大佛旅游」或支持护照的授权平台实名预订。",
+        "游览当日携带护照原件至景区北/南游客中心国际服务窗口核验换票或购票入园。"
+      ],
+      "actionable_steps_en": [
+        "Choose your view: Mountain Ticket (80 CNY) for close-up descent along Nine-Bend Plank Road, Daytime Cruise (70 CNY) for an effortless panoramic river view, or both spaced 2+ hours apart.",
+        "Book 3-14 days ahead in peak seasons via the official '大佛旅游' WeChat/Alipay mini-program or passport-friendly authorized platforms.",
+        "Bring your original passport to the North/South Visitor Center international service counter for verification or on-site ticketing."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿以为买了一张80元游山票就能免费坐船看大佛全景——游山与游江必须分开买票。",
+        "切勿轻信乐山站外野导游或路边低价「看睡佛游船」，认准官方码头与「大佛旅游」渠道。"
+      ],
+      "structured_facts": {
+        "venue_slug": "leshan.leshan-giant-buddha",
+        "name": {
+          "zh": "乐山大佛景区（登山 & 游江）",
+          "en": "Leshan Giant Buddha Scenic Area (Climb & Cruise)"
+        },
+        "city": {
+          "zh": "乐山",
+          "en": "Leshan"
+        },
+        "aliases": [
+          "乐山大佛",
+          "凌云山大佛",
+          "Leshan Giant Buddha"
+        ],
+        "requirement": "recommended",
+        "window_days": 14,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_international_service_window_or_passport_scan",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信/支付宝小程序「大佛旅游」 / 乐山文旅官方平台",
+          "name_en": "Official WeChat/Alipay Mini-Program '大佛旅游' & Leshan Tourism Portal",
+          "url": "https://www.hi-leshan.com/index.php?m=home&c=View&a=index&aid=660",
+          "wechat_mini_program": "大佛旅游"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": "旺季（4/1-10/7）约 07:30-18:30；淡季（10/8-3/31）约 08:00-17:30",
+        "ticket_price_cny": {
+          "mountain_climb_day": 80,
+          "river_cruise_day": 70
+        },
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.hi-leshan.com/index.php?m=home&c=View&a=index&aid=660",
+          "publisher": "乐山官方文旅资讯平台（转引乐山大佛景区公告）",
+          "tier": "S1",
+          "excerpt": "官方指定线上预约小程序为「大佛旅游」，明确游山票与游江船票区分及开放时间。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "release_time",
+        "night_cruise_seasonal_hours_and_price"
+      ]
+    },
+    {
+      "id": "booking_rules.heritage.dujiangyan-irrigation-system",
+      "domain": "booking_rules",
+      "subtopic": "heritage_grotto_town",
+      "cities": [
+        "chengdu",
+        "dujiangyan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "都江堰景区（含青城山前山联动）80元实名分时预约与护照人工通道入园规则",
+      "title_en": "Dujiangyan Irrigation System Official 80 CNY Real-Name Booking & Foreign Passport Lane Rules",
+      "summary_zh": "都江堰景区成人门票80元/人（相邻青城山前山另票80元），实行全网实名分时预约，官方渠道为微信公众号「青城山都江堰」/「悦游都江堰」及官网 djy517.com（同时支持授权OTA）。平日余票宽裕通常可提前1-3天甚至当日订购，节假日建议提前3-7天。外籍游客购票时选「外国护照」或「外国人永久居留身份证」，游览当日携护照原件走人工检票通道核验入园（未用票于截止日次日23:59前可全额退）。",
+      "summary_en": "Dujiangyan Irrigation System (80 CNY adult; nearby Mt. Qingcheng Front Mountain is a separate 80 CNY ticket) operates real-name timed booking via the official '青城山都江堰' WeChat account, djy517.com, or authorized OTAs. Tickets are usually available 1-3 days ahead or same-day on regular weekdays, and 3-7 days ahead is advised for holidays. Foreign visitors book under 'Foreign Passport' and enter via the manual ticket-checking lane with original passports (unused tickets refundable until 23:59 the day after visit date).",
+      "applicability": {
+        "who": "所有都江堰景区散客（含外籍持护照/外国人永久居留证旅客）",
+        "when": "全年开放（节假日及暑期需提前预约以防限流）",
+        "conditions": [
+          "通过「青城山都江堰」公众号、djy517.com 或授权平台选择外国护照实名下单",
+          "携护照原件走人工检票通道核验入园，遇线上障碍可至现场综合服务窗口协助办理"
+        ],
+        "limitations": [
+          "都江堰景区与青城山前山/后山门票互不包含，若成都一日联游须分别购票",
+          "景区内观光车与玉垒阁步云廊扶梯另行收费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "平日提前1-3天（节假日提前3-7天）通过微信公众号「青城山都江堰」、官网 djy517.com 或授权OTA用护照实名购80元门票。",
+        "乘犀浦城际快铁直达「离堆公园站」（最靠近都江堰南桥与离堆大门，比「都江堰站」更近！）。",
+        "抵达检票口后携护照原件走人工检票通道核验入园；如行程取消，在游玩截止日次日23:59前在线申请全额退款。"
+      ],
+      "actionable_steps_en": [
+        "Book the 80 CNY ticket 1-3 days ahead (3-7 days for holidays) via '青城山都江堰' WeChat, djy517.com, or authorized platforms using your passport.",
+        "Take the Chengdu Xipu intercity train to Lidui Park Station ('离堆公园站'), which is much closer to the scenic gate than Dujiangyan Station.",
+        "Present your original passport at the manual inspection lane to enter; unused tickets can be refunded online through 23:59 the day after the booked date."
+      ],
+      "pitfalls_or_warnings": [
+        "成都乘高铁去都江堰请买到「离堆公园站」（出站即步行到仰天窝与南桥），而非较远的「都江堰站」。",
+        "推荐自秦堰楼（6号门）高处进、离堆大门低处出，全程下坡最省体力。"
+      ],
+      "structured_facts": {
+        "venue_slug": "chengdu.dujiangyan-irrigation-system",
+        "name": {
+          "zh": "都江堰景区",
+          "en": "Dujiangyan Irrigation System"
+        },
+        "city": {
+          "zh": "成都（都江堰）",
+          "en": "Chengdu (Dujiangyan)"
+        },
+        "aliases": [
+          "都江堰",
+          "青城山-都江堰",
+          "Dujiangyan"
+        ],
+        "requirement": "recommended",
+        "window_days": 7,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_lane_passport_check",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "都江堰旅游门户网（djy517.com）/ 微信公众号「青城山都江堰」",
+          "name_en": "Dujiangyan Official Portal (djy517.com) & '青城山都江堰' WeChat",
+          "url": "https://www.djy517.com/online.html?channelCode=mpyd",
+          "wechat_mini_program": "青城山都江堰"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": null,
+        "ticket_price_cny": 80,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.djy517.com/online.html?channelCode=mpyd",
+          "publisher": "都江堰旅游官方门户网",
+          "tier": "S1",
+          "excerpt": "都江堰景区成人票80元，支持外国护照与永居证实名购票，游览当日持护照原件走人工检票通道，未用票可于截止日次日23:59前退票。"
+        },
+        {
+          "url": "https://www.djy517.com/channel-details.html?channelCode=gg",
+          "publisher": "都江堰旅游官方门户网",
+          "tier": "S1",
+          "excerpt": "青城山-都江堰景区官方售票与公告频道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "opening_hours_zh",
+        "release_time"
+      ]
+    },
+    {
+      "id": "booking_rules.heritage.shaolin-temple",
+      "domain": "booking_rules",
+      "subtopic": "heritage_grotto_town",
+      "cities": [
+        "dengfeng",
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "嵩山少林景区（少林寺）80元通票预约与外籍护照线下综合窗口换票规则",
+      "title_en": "Songshan Shaolin Scenic Area (Shaolin Temple) 80 CNY Ticket Booking & Foreign Passport Exchange Rules",
+      "summary_zh": "嵩山少林景区成人通票80元（含少林寺常住院、塔林、武术馆表演、三皇寨等，不含观光车与索道），官方渠道为微信公众号「嵩山旅游」与小程序「漫游嵩山」（通常可提前2-7天预约）。关键外籍流程：外籍及港澳台游客须先在官方渠道线上预约，游玩当日携带护照原件至景区线下服务/综合窗口核验并换取纸质入园凭证后入园（24小时官方咨询热线 0371-62745000）。",
+      "summary_en": "Songshan Shaolin Scenic Area adult pass is 80 CNY (covering Shaolin Temple Main Compound, Pagoda Forest, Kung Fu performance hall, and Sanhuangzhai, excluding shuttle buses and cableways). Official booking opens 2-7 days ahead via the '嵩山旅游' WeChat account or '漫游嵩山' mini-program. Foreign passport holders must book online first and then present original passports at the on-site service/comprehensive window to exchange for physical entry tickets (24h helpline +86-371-62745000).",
+      "applicability": {
+        "who": "所有参观嵩山少林景区的散客（含外籍持护照/港澳台证件旅客）",
+        "when": "全年开放；旺季（3-11月）约07:30-18:00，淡季（12-2月）约08:00-17:30（闭园前约1小时停售停入）",
+        "conditions": [
+          "通过「嵩山旅游」公众号或「漫游嵩山」小程序提前2-7天预约",
+          "外籍护照预约成功后须携带护照原件赴景区线下服务窗口换取入园凭证"
+        ],
+        "limitations": [
+          "通票不含景区内电瓶车及嵩杨/少林索道费用",
+          "武术馆每日固定整点场次表演，旺季须提前到场排队占座"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前2-7天在微信搜索官方公众号「嵩山旅游」或小程序「漫游嵩山」预约少林景区80元通票。",
+        "游玩当日携带本人护照原件抵达登封嵩山少林景区游客中心，先到线下综合服务窗口核验护照并换取纸质入园凭证。",
+        "入园后优先查看当日武术馆表演时刻表，依次游览常住院、塔林及视体能乘索道游三皇寨（官方热线 0371-62745000）。"
+      ],
+      "actionable_steps_en": [
+        "Reserve the 80 CNY Shaolin Scenic Area pass 2-7 days ahead via the official '嵩山旅游' WeChat account or '漫游嵩山' mini-program.",
+        "Bring your original passport to the on-site comprehensive service window to verify and collect your paper entry pass.",
+        "Check daily Kung Fu showtimes upon entry, then explore the Main Monastery, Pagoda Forest, and optional cableway to Sanhuangzhai (helpline +86-371-62745000)."
+      ],
+      "pitfalls_or_warnings": [
+        "少林景区距郑州和洛阳均约1-1.5小时车程，注意避开非正规黑车与寺外强推高价香火的摊贩。",
+        "外籍旅客不要直接冲向二代身份证自动闸机，必须先到服务窗口换票核验。"
+      ],
+      "structured_facts": {
+        "venue_slug": "zhengzhou.shaolin-temple",
+        "name": {
+          "zh": "嵩山少林景区（少林寺）",
+          "en": "Songshan Shaolin Scenic Area (Shaolin Temple)"
+        },
+        "city": {
+          "zh": "登封（郑州）",
+          "en": "Dengfeng (Zhengzhou)"
+        },
+        "aliases": [
+          "少林寺",
+          "嵩山少林寺",
+          "Shaolin Monastery"
+        ],
+        "requirement": "recommended",
+        "window_days": 7,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_exchange",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信公众号「嵩山旅游」 / 小程序「漫游嵩山」",
+          "name_en": "Official WeChat '嵩山旅游' & Mini-Program '漫游嵩山'",
+          "url": "https://www.jfdaily.com/news/detail?id=954170",
+          "wechat_mini_program": "漫游嵩山"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": "旺季（3-11月）约 07:30-18:00；淡季（12-2月）约 08:00-17:30（闭园前约1小时停入）",
+        "ticket_price_cny": 80,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.jfdaily.com/news/detail?id=954170",
+          "publisher": "上观新闻 / 解放日报（权威媒体转引嵩山景区官方规则）",
+          "tier": "S2",
+          "excerpt": "官方预约渠道为「嵩山旅游」公众号与「漫游嵩山」小程序（提前2-7天），外籍及港澳台游客预约后须携护照原件至线下服务窗口核验换票，官方咨询电话 0371-62745000 / 0371-62745599。"
+        },
+        {
+          "url": "https://www.jiemian.com/article/13094361.html",
+          "publisher": "界面新闻",
+          "tier": "S2",
+          "excerpt": "外籍及港澳台游客预约嵩山少林景区后须持有效证件原件于线下窗口换取入园凭证。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "release_time",
+        "shuttle_and_cableway_prices_cny"
+      ]
+    },
+    {
+      "id": "booking_rules.heritage.pingyao-ancient-city",
+      "domain": "booking_rules",
+      "subtopic": "heritage_grotto_town",
+      "cities": [
+        "pingyao",
+        "jinzhong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "平遥古城免费入城与125元22景点3日通票实名预约及护照购票规则",
+      "title_en": "Pingyao Ancient City Free Street Entry, 125 CNY 3-Day 22-Site Pass & Foreign Passport Rules",
+      "summary_zh": "平遥古城实行「进城免费、景点通票收费」政策：进入古城街巷、商铺及住宿免费（节假日需免费实名入城预约）；登古城墙、参观日升昌票号、古县衙、文庙等城内22处景点须购古城通票（成人125元，首次激活起3日有效，每处景点限入1次，不含单点零售）。城外双林寺（35元）、镇国寺（25元）及情景剧《又见平遥》（周一休演）均需另购。外籍旅客可用护照在官方小程序「平遥古城景区官方服务平台」或城门售票窗口人工购买，凭护照原件走人工通道验票。",
+      "summary_en": "Pingyao Ancient City is free to enter for strolling, dining, and staying (free real-name entry registration applies during peaks), while visiting the 22 walled historic sites (City Wall, Rishengchang Draft Bank, County Yamen, Confucian Temple, etc.) requires the 125 CNY All-In-One Pass valid for 3 consecutive days (one entry per site; no individual site tickets). Shuanglin Temple (35 CNY), Zhenguo Temple (25 CNY), and the 'Encore Pingyao' show (dark Mondays) are ticketed separately. Foreign visitors can book via '平遥古城景区官方服务平台' or buy directly at city-gate counters with original passports.",
+      "applicability": {
+        "who": "所有游览平遥古城核心景点的散客（含外籍持护照旅客）",
+        "when": "全年开放；冬季运营约08:00-17:30（闭馆前15分钟停检），夏季通常延至18:00后",
+        "conditions": [
+          "城内22个景点统一凭125元3日通票参观，实名制一人一证",
+          "外籍旅客携护照原件在线下单或于古城门售票处人工办理，各景点走人工通道核验"
+        ],
+        "limitations": [
+          "22个景点每个仅限刷证/扫码进入1次，不可重复进入同一景点",
+          "城外双林寺与镇国寺不在125元通票范围内，且部分古建殿宇偶有修缮半封闭"
+        ]
+      },
+      "actionable_steps_zh": [
+        "仅逛古城大街与夜景可免费进城（节假日提前在「平遥古城景区官方服务平台」完成免费入城预约）；需登城墙与看票号/县衙则买125元3日通票。",
+        "外籍旅客若在微信小程序录入护照或支付遇阻，可直接携带护照原件前往迎薰门（大南门）等城门官方售票窗口人工购票，或通过支持护照的授权国际OTA预订。",
+        "3天有效期内合理分配22处景点（每个景点仅限进1次），每次入点务必随身携带护照原件与门票凭证。"
+      ],
+      "actionable_steps_en": [
+        "Walk the ancient streets free (complete free entry registration on '平遥古城景区官方服务平台' during holidays), or buy the 125 CNY 3-day pass to access the 22 interior sights.",
+        "If passport checkout fails on WeChat, buy directly with your original passport at any major city-gate official ticket booth (e.g., South Gate / Yingxun Gate) or via passport-friendly authorized OTAs.",
+        "Pace your 22 sites over 3 days (remembering single-entry-per-site) and carry your original passport at every checkpoint."
+      ],
+      "pitfalls_or_warnings": [
+        "城内22处景点不单卖门票（不能只买古城墙或只买日升昌票号单票），必须买125元通票。",
+        "若同时观看《又见平遥》室内情景剧，注意该剧通常每周一休演且需单独提前订座。"
+      ],
+      "structured_facts": {
+        "venue_slug": "jinzhong.pingyao-ancient-city",
+        "name": {
+          "zh": "平遥古城",
+          "en": "Pingyao Ancient City"
+        },
+        "city": {
+          "zh": "平遥（晋中）",
+          "en": "Pingyao (Jinzhong)"
+        },
+        "aliases": [
+          "平遥",
+          "Pingyao Old Town"
+        ],
+        "requirement": "recommended",
+        "window_days": 7,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_or_manual_lane_passport_check",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信小程序「平遥古城景区官方服务平台」 / 城门官方售票处",
+          "name_en": "Official Mini-Program '平遥古城景区官方服务平台' & City Gate Ticket Booths",
+          "url": "https://www.jcgov.gov.cn/mljc/yzjc/rdtj/202009/t20200925_1215243.shtml",
+          "wechat_mini_program": "平遥古城景区官方服务平台"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": "冬季约 08:00-17:30（闭馆前15分钟停检）；夏季通常延至 18:00 后；古城街区全天免费开放",
+        "ticket_price_cny": {
+          "ancient_city_22_sites_pass": 125,
+          "shuanglin_temple_separate": 35,
+          "zhenguo_temple_separate": 25
+        },
+        "validity_days": 3
+      },
+      "sources": [
+        {
+          "url": "https://www.jcgov.gov.cn/mljc/yzjc/rdtj/202009/t20200925_1215243.shtml",
+          "publisher": "晋城市人民政府官网（山西文旅官方信息）",
+          "tier": "S1",
+          "excerpt": "平遥古城实行进城免费、景点实名预约通票政策，官方指定平台为「平遥古城景区官方服务平台」。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "summer_exact_closing_time",
+        "shuanglin_zhenguo_renovation_status"
+      ]
+    },
+    {
+      "id": "booking_rules.heritage.gulangyu-ferry-foreign-passport",
+      "domain": "booking_rules",
+      "subtopic": "ferry",
+      "cities": [
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "厦门鼓浪屿轮渡外籍护照提前15天09:00官方购票、直刷护照登船与码头区分规则",
+      "title_en": "Xiamen Gulangyu Ferry Foreign Passport 15-Day 09:00 Official Booking, Direct Passport Boarding & Pier Rules",
+      "summary_zh": "前往鼓浪屿须购厦门轮渡有限公司官方往返船票（严禁黄牛及假冒「鼓浪屿轮渡」小程序），个人散客唯一官方主入口为微信/支付宝小程序「屿见厦门」（官网 xmferry.com 仅限旅行社团队注册）。船票提前15天（含当日）于每日09:00放票，包含往返程（回程20天内有效、不限班次）。外籍旅客可用实名认证的支付宝账号登录「屿见厦门」选护照下单，成功后通常无需换纸质票、直接携护照原件在东渡客运码头（邮轮中心厦鼓码头）刷护照登船赴三丘田或内厝澳码头。",
+      "summary_en": "Reaching Gulangyu Island requires official round-trip ferry tickets from Xiamen Ferry Co. via the official '屿见厦门' WeChat/Alipay mini-program (xmferry.com web portal is for travel agencies only). Tickets open 15 days ahead (inclusive) at 09:00 CST daily and cover the return trip within 20 days. Foreign passport holders can log into '屿见厦门' via a verified Alipay account, enter passport details, and board directly at Dongdu Cruise Center Pier ('邮轮中心厦鼓码头') to Sanqiutian or Neicuo'ao Pier by scanning original passports (no paper pickup usually required).",
+      "applicability": {
+        "who": "所有登鼓浪屿的境外持护照与非厦门市民游客",
+        "when": "全年开航（台风或大雾等气象预警时停航退票；节假日白天船票极易提前数日售罄）",
+        "conditions": [
+          "通过唯一官方散客小程序「屿见厦门」（微信/支付宝）提前15天于09:00实名购票",
+          "外籍游客白天须从「东渡客运码头（邮轮中心厦鼓码头）」发船（中山路对面的「轮渡码头」白天仅限厦门市民，仅17:50/18:50后夜间航线面向游客）",
+          "登船严格核验人、证、票一致，须携带下单所用护照原件"
+        ],
+        "limitations": [
+          "鼓浪屿船票仅含往返轮渡交通，岛上日光岩/菽庄花园/风琴博物馆等景点联票须另行购买",
+          "节假日码头现场基本无当日余票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前15天（旺季及周末务必定闹钟）于北京时间 09:00 用实名支付宝或微信打开官方小程序「屿见厦门」。",
+        "添加乘船人时选「护照（Passport）」并准确输入英文姓名与护照号，白天航线选择「邮轮中心厦鼓码头（东渡）」至「三丘田码头」（最靠近核心老街区）或「内厝澳码头」。",
+        "乘船当日提前40分钟携带护照原件抵达东渡邮轮中心厦鼓码头，直接刷护照原件过闸机登船（遇特殊护照无法识别时走人工窗口核验）；回程20天内任选对应码头返程无需再买票。"
+      ],
+      "actionable_steps_en": [
+        "15 days ahead at 09:00 CST, open the official '屿见厦门' mini-program inside verified Alipay or WeChat.",
+        "Add passenger using 'Passport' ID; for daytime trips, book Dongdu Cruise Center Pier ('邮轮中心厦鼓码头') to Sanqiutian Pier (closest to main heritage area) or Neicuo'ao Pier.",
+        "Arrive at Dongdu Pier 40 minutes early with your original passport to scan directly through boarding gates (or use the manual counter if needed); return ferry is valid any time within 20 days."
+      ],
+      "pitfalls_or_warnings": [
+        "最大踩坑是白天跑去中山路对面的「厦门轮渡码头」（市民专用），游客白天必须去「东渡邮轮中心厦鼓码头」，跑错极易误船！",
+        "切勿轻信码头门口高价兜售「环岛游+上岛」的黄牛船，认准厦门轮渡有限公司官方「屿见厦门」小程序。"
+      ],
+      "structured_facts": {
+        "venue_slug": "xiamen.gulangyu-ferry",
+        "name": {
+          "zh": "厦门鼓浪屿轮渡（外籍官方通道）",
+          "en": "Xiamen Gulangyu Official Ferry (Foreign Passport Channel)"
+        },
+        "city": {
+          "zh": "厦门",
+          "en": "Xiamen"
+        },
+        "aliases": [
+          "鼓浪屿船票",
+          "厦门轮渡",
+          "邮轮中心厦鼓码头",
+          "Gulangyu Island Ferry"
+        ],
+        "requirement": "required",
+        "window_days": 15,
+        "release_time": "09:00",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "direct_passport_scan_at_ferry_gate",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信/支付宝官方小程序「屿见厦门」 / 厦门轮渡有限公司官网（xmferry.com）",
+          "name_en": "Official Mini-Program '屿见厦门' & Xiamen Ferry Co. (xmferry.com)",
+          "url": "https://www.xmferry.com/wybm/wshlk/wlgpp/index.htm",
+          "wechat_mini_program": "屿见厦门"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "东渡邮轮中心日间航线 + 轮渡码头夜间航线（具体首末班次见「屿见厦门」当日船期）",
+        "ticket_price_cny": null,
+        "validity_days": 20
+      },
+      "sources": [
+        {
+          "url": "https://www.xmferry.com/wybm/wshlk/wlgpp/index.htm",
+          "publisher": "厦门轮渡有限公司官网",
+          "tier": "S1",
+          "excerpt": "提前15天每日09:00通过官方小程序「屿见厦门」售票，外籍游客可用支付宝实名登录后凭护照购票并直接刷护照原件乘船，船票含往返且回程20天内有效。"
+        },
+        {
+          "url": "https://www.xmferry.com/wybm/wshlk/chch/index.htm",
+          "publisher": "厦门轮渡有限公司官网",
+          "tier": "S1",
+          "excerpt": "实名制乘船与人、证、票一致检票乘船须知。"
+        },
+        {
+          "url": "https://m.xmferry.com/wx/gd/yk/31427.htm",
+          "publisher": "厦门轮渡有限公司官方公告",
+          "tier": "S1",
+          "excerpt": "官网主要面向旅行社团队购票，个人散客统一通过官方移动端小程序购票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ticket_price_cny_by_cabin_tier",
+        "night_ferry_summer_winter_switch_time"
+      ]
+    },
+    {
+      "id": "booking_rules.heritage.chengde-mountain-resort",
+      "domain": "booking_rules",
+      "subtopic": "heritage_grotto_town",
+      "cities": [
+        "chengde"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "承德避暑山庄及周围寺庙实名分时预约与外籍护照丽正门窗口办理规则",
+      "title_en": "Chengde Mountain Resort & Outlying Temples Real-Name Booking & Foreign Passport Lizheng Gate Rules",
+      "summary_zh": "承德避暑山庄及周围寺庙（普宁寺、小布达拉宫等）实行实名分时预约制，官方渠道为微信公众号/小程序「避暑山庄及周围寺庙」及官网 bishushanzhuang.com.cn。常规建议提前1-3天，7-8月暑期旺季及节假日可提前7天预约并极易售罄。由于国内小程序对外籍护照号兼容度有限，外籍旅客若线上操作遇阻，可通过支持护照的授权国际OTA（如Trip.com）预订，或携护照原件赴正门「丽正门」游客服务中心综合人工窗口现场协助预约购票与核验入园。",
+      "summary_en": "Chengde Mountain Resort and Outlying Temples enforce timed real-name booking via the official '避暑山庄及周围寺庙' WeChat account and bishushanzhuang.com.cn (book 1-3 days ahead normally, up to 7 days in Jul-Aug summer peak and holidays). Because domestic mini-program forms can reject foreign passports, international travelers should book via passport-supporting authorized platforms (e.g., Trip.com) or bring original passports to the Lizheng Gate Visitor Center manual desk for on-site assistance.",
+      "applicability": {
+        "who": "所有游览承德避暑山庄及外八庙（普宁寺、普陀宗乘之庙等）的散客（含外籍持护照旅客）",
+        "when": "全年开放（7-8月避暑旺季及国庆客流最高，冬季执行淡季票价且山区游览车路线可能缩减）",
+        "conditions": [
+          "旺季提前最多7天通过「避暑山庄及周围寺庙」官方平台或授权OTA预约",
+          "外籍旅客携护照原件经丽正门游客中心综合窗口协助办理或核验入园"
+        ],
+        "limitations": [
+          "避暑山庄与周围寺庙（如普宁寺、普陀宗乘之庙）可选单票或联票，园内环山车/游船/环湖电瓶车另行购票",
+          "国内部分官方小程序需+86手机号或身份证，外宾优先使用授权国际平台或预留丽正门人工窗口办理时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "7-8月暑期及节假日提前5-7天（平日提前1-3天）访问 bishushanzhuang.com.cn 或关注「避暑山庄及周围寺庙」公众号查询当季放票与联票方案。",
+        "外籍旅客若在微信小程序无法用护照直接下单，可改用支持护照实名的授权国际平台提前锁票，或携护照原件赴丽正门游客服务中心综合人工窗口协助购票。",
+        "入园当日务必携带护照原件核验，避暑山庄面积极大建议预留至少半天并按需选购环山车票。"
+      ],
+      "actionable_steps_en": [
+        "Check bishushanzhuang.com.cn or the official '避暑山庄及周围寺庙' WeChat account 5-7 days ahead in summer/holidays (1-3 days normally) for single vs. combo temple passes.",
+        "If passport checkout fails in WeChat, book through an authorized passport-friendly platform or visit the Lizheng Gate ('丽正门') Visitor Center manual desk with your original passport.",
+        "Carry your original passport for gate verification and budget at least half a day plus optional mountain-loop bus tickets for the vast imperial grounds."
+      ],
+      "pitfalls_or_warnings": [
+        "承德暑期（7-8月）为全国热门避暑地，热门入园时段常售罄，切勿节假日无计划临时前往。",
+        "北京朝阳站乘京哈高铁至承德南站仅约1小时，注意「承德南站」距避暑山庄约25分钟车程。"
+      ],
+      "structured_facts": {
+        "venue_slug": "chengde.mountain-resort",
+        "name": {
+          "zh": "承德避暑山庄及周围寺庙",
+          "en": "Chengde Mountain Resort and Outlying Temples"
+        },
+        "city": {
+          "zh": "承德",
+          "en": "Chengde"
+        },
+        "aliases": [
+          "避暑山庄",
+          "承德离宫",
+          "Chengde Imperial Summer Resort"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_at_lizheng_gate_or_ota_passport",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "承德避暑山庄官网（bishushanzhuang.com.cn）/ 微信公众号「避暑山庄及周围寺庙」",
+          "name_en": "Chengde Mountain Resort Website (bishushanzhuang.com.cn) & Official WeChat",
+          "url": "https://www.bishushanzhuang.com.cn/",
+          "wechat_mini_program": "承德避暑山庄及其周围寺庙景区"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": null,
+        "ticket_price_cny": null,
+        "validity_days": null
+      },
+      "sources": [
+        {
+          "url": "https://www.bishushanzhuang.com.cn/",
+          "publisher": "承德避暑山庄及周围寺庙景区官网",
+          "tier": "S1",
+          "excerpt": "承德避暑山庄及周围寺庙景区官方门户、实名预约入口与票务公告。"
+        }
+      ],
+      "conflicts": [
+        "非官方资讯中提及的每日放票时刻存在07:00与20:00不同版本，官方主页未固定单一放票分钟点，故 release_time 置 null 并列为待复核。"
+      ],
+      "needs_recheck_fields": [
+        "release_time",
+        "peak_offpeak_ticket_price_cny",
+        "opening_hours_zh"
+      ]
+    },
+    {
+      "id": "booking_rules.heritage.qufu-three-confucian-sites",
+      "domain": "booking_rules",
+      "subtopic": "heritage_grotto_town",
+      "cities": [
+        "qufu",
+        "jining"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "曲阜明故城三孔旅游区（孔庙/孔府/孔林）140元联票实名预约与护照核验规则",
+      "title_en": "Qufu Three Confucian Sites (Temple, Mansion & Cemetery) 140 CNY Combo Ticket & Passport Rules",
+      "summary_zh": "根据山东省发改委与济宁孔子文旅官方定价，曲阜三孔联票为140元/人（涵盖孔庙80元、孔府60元、孔林10元，联票多日有效、每景点限入1次；颜庙、周公庙等配套景点免费开放）。官方预约渠道为微信公众号「曲阜三孔景区」及济宁孔子文旅官网 jnkzwljt.com（亦支持授权OTA）。平日支持随买随用或提前1-2天预约，节假日建议提前3-7天。外籍旅客可用护照下单并携原件经人工通道核验，或直接携护照原件在景区窗口现场购票。",
+      "summary_en": "Under official Shandong DRC tariffs, the Qufu Three Confucian Sites combo ticket costs 140 CNY (covering Temple of Confucius 80 CNY, Kong Family Mansion 60 CNY, and Cemetery of Confucius 10 CNY; valid over multiple days with one entry per site, while Yan Temple and Duke of Zhou Temple are free). Book via the official '曲阜三孔景区' WeChat account, jnkzwljt.com, or authorized OTAs (same-day/1-2 days ahead on weekdays; 3-7 days for holidays). Foreign visitors verify via manual lanes or buy on-site with original passports.",
+      "applicability": {
+        "who": "所有参观孔庙、孔府、孔林的散客（含外籍持护照旅客）",
+        "when": "全年开放（孔庙晨钟开城仪式约08:00，节假日及祭孔大典期间客流大）",
+        "conditions": [
+          "购买140元三孔联票或单点票均实行实名登记",
+          "外籍游客须携带护照原件至人工售票窗口或人工检票通道核验入园"
+        ],
+        "limitations": [
+          "三孔联票每个景点仅限进入1次，孔林面积广大且距孔府约2公里需乘电瓶车或公交",
+          "联票有效天数在省发改委文件与部分在线渠道间存在2日与7日表述差异，按2日内完成最稳妥"
+        ]
+      },
+      "actionable_steps_zh": [
+        "平日提前1-2天（节假日提前3-7天）通过微信公众号「曲阜三孔景区」或支持护照的授权平台实名购买140元三孔联票。",
+        "若外籍护照在微信端填写不便，可直接携带护照原件前往曲阜万仞宫墙（南门）游客中心官方售票窗口现场实名购买。",
+        "建议上午先观孔庙开城仪式并游孔庙、孔府，下午赴孔林（携护照原件走各处人工检票通道）。"
+      ],
+      "actionable_steps_en": [
+        "Book the 140 CNY Three Sites combo pass 1-2 days ahead (3-7 days for holidays) via '曲阜三孔景区' WeChat or passport-supporting authorized platforms.",
+        "Alternatively, bring your original passport directly to the official ticket counter at the South Gate ('万仞宫墙') Visitor Center for on-site purchase.",
+        "Tour the Temple of Confucius and Kong Mansion in the morning and Cemetery of Confucius in the afternoon, presenting your original passport at manual checkpoints."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿轻信景区外拉客三轮车或「免门票带进孔庙」黑导游，三孔实行严格实名验票。",
+        "曲阜东站（京沪高铁）距三孔景区约30分钟车程，可乘K01路公交或网约车直达。"
+      ],
+      "structured_facts": {
+        "venue_slug": "qufu.three-confucian-sites",
+        "name": {
+          "zh": "曲阜明故城三孔旅游区（孔庙/孔府/孔林）",
+          "en": "Qufu Three Confucian Sites (Temple, Mansion & Cemetery)"
+        },
+        "city": {
+          "zh": "曲阜（济宁）",
+          "en": "Qufu (Jining)"
+        },
+        "aliases": [
+          "曲阜三孔",
+          "孔庙孔府孔林",
+          "Temple of Confucius Qufu"
+        ],
+        "requirement": "recommended",
+        "window_days": 7,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_or_manual_lane_passport_check",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信公众号「曲阜三孔景区」 / 济宁孔子文旅集团官网（jnkzwljt.com）",
+          "name_en": "'曲阜三孔景区' Official WeChat & Jining Confucius Culture Tourism Portal",
+          "url": "https://www.jnkzwljt.com/index.php?c=category&id=44",
+          "wechat_mini_program": "曲阜三孔景区"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": null,
+        "ticket_price_cny": {
+          "combo_three_sites": 140,
+          "temple": 80,
+          "mansion": 60,
+          "cemetery": 10
+        },
+        "validity_days": 2
+      },
+      "sources": [
+        {
+          "url": "https://www.jnkzwljt.com/index.php?c=category&id=44",
+          "publisher": "济宁孔子文化旅游集团官网",
+          "tier": "S1",
+          "excerpt": "曲阜三孔景区官方票务公告与游览服务入口。"
+        }
+      ],
+      "conflicts": [
+        "三孔联票有效期在山东省级文件（7日有效）与部分线上售票页（2日有效）之间存在口径差异，已按保守2日标注并在 needs_recheck_fields 列明。"
+      ],
+      "needs_recheck_fields": [
+        "combo_ticket_validity_2_vs_7_days",
+        "opening_hours_zh"
+      ]
+    },
+    {
+      "id": "booking_rules.heritage.wuzhen-water-town",
+      "domain": "booking_rules",
+      "subtopic": "heritage_grotto_town",
+      "cities": [
+        "tongxiang",
+        "jiaxing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "乌镇景区（西栅/东栅/东西栅联票）官方购票、景区内住宿多次出入与护照核验规则",
+      "title_en": "Wuzhen Water Town (West/East Scenic Zones) Official Ticketing, In-Park Hotel Re-Entry & Passport Rules",
+      "summary_zh": "乌镇分西栅（150元，夜景最精华、全天运营至晚间）与东栅（110元，原生态日间古镇），东西栅联票190元。官方渠道为「乌镇旅游官方商城」小程序及 ewuzhen.com（客服 +86-573-88731088）。重要住宿联动：入住乌镇旅业旗下西栅景区内官方酒店/民宿的游客，凭护照原件在西栅游客服务中心办理入住登记时可享门票优惠并在住宿期间凭房卡与证件多次出入西栅；外籍散客若线上小程序护照录入不便，可携护照原件至东/西栅游客中心人工窗口购票或通过授权国际平台预订。",
+      "summary_en": "Wuzhen is divided into West Scenic Zone (150 CNY, famed for night views) and East Scenic Zone (110 CNY, daytime traditional town), with a 190 CNY East+West combo. Book officially via ewuzhen.com or the '乌镇旅游官方商城' mini-program (helpline +86-573-88731088). Guests staying at official Wuzhen Tourism hotels inside West Scenic Zone check in at the West Visitor Center with original passports for discounted tickets and unlimited re-entry during their stay; day-trip foreign visitors can book via authorized passport-friendly platforms or at on-site manual counters.",
+      "applicability": {
+        "who": "所有乌镇东栅/西栅日游及西栅景区内住宿游客（含外籍持护照旅客）",
+        "when": "全年开放（10月下旬乌镇戏剧节期间与法定节假日客流极大，住宿与演出须提前数周锁定）",
+        "conditions": [
+          "东西栅单票与联票实行实名入园，外籍旅客须携带本人有效护照原件",
+          "入住西栅景区内酒店的外宾必须出示护照原件于游客服务中心大前台办理住宿登记及多次出入凭证"
+        ],
+        "limitations": [
+          "普通日游门票（非景区内住客）出园后不可二次入园；且东西栅联票一般限当日使用（住客按入住政策办理）",
+          "世界互联网大会等重大政务会议期间西栅可能临时闭园或限流，行前必查官方公告"
+        ]
+      },
+      "actionable_steps_zh": [
+        "决定行程：仅半日/夜游选西栅150元，一整天两区同游选东西栅联票190元（先上午逛东栅，下午至夜晚逛西栅）。",
+        "若入住西栅景区内官方酒店/民宿，直接抵达西栅游客服务中心出示护照原件办理入住、购买住宿优惠票及录入多次出入权益（勿提前按散客全价重复购票）。",
+        "日游外籍旅客通过 ewuzhen.com / 授权国际平台或直接携护照原件在西栅/东栅人工窗口购票，经人工通道核验入园（官方热线 +86-573-88731088）。"
+      ],
+      "actionable_steps_en": [
+        "Pick West Zone (150 CNY) for afternoon/night views or the East+West Combo (190 CNY) for a full day (tour East in the morning, West in the afternoon/evening).",
+        "If staying at an official hotel inside West Zone, present your original passport at the West Visitor Center front desk for check-in, resident ticket discounts, and multi-entry access.",
+        "Day-trip foreign visitors can buy via ewuzhen.com, authorized international platforms, or on-site manual ticket counters with original passports (helpline +86-573-88731088)."
+      ],
+      "pitfalls_or_warnings": [
+        "每年秋季乌镇举办世界互联网大会或重大峰会前后，西栅可能实行临时封闭安保，务必出发前核实官网公告。",
+        "非西栅景区内的镇外民宿不能享受西栅多次出入权益，预订酒店时务必区分「西栅景区内官方管理酒店」与「景区外民宿」。"
+      ],
+      "structured_facts": {
+        "venue_slug": "jiaxing.wuzhen-water-town",
+        "name": {
+          "zh": "乌镇景区（西栅 / 东栅）",
+          "en": "Wuzhen Water Town (West & East Scenic Zones)"
+        },
+        "city": {
+          "zh": "桐乡（嘉兴）",
+          "en": "Tongxiang (Jiaxing)"
+        },
+        "aliases": [
+          "乌镇西栅",
+          "乌镇东栅",
+          "Wuzhen Ancient Town"
+        ],
+        "requirement": "recommended",
+        "window_days": null,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_or_manual_lane_passport_check",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "乌镇旅游官方预订网（ewuzhen.com）/ 小程序「乌镇旅游官方商城」",
+          "name_en": "Wuzhen Official E-Ticketing (ewuzhen.com) & Mini-Program",
+          "url": "https://m.ewuzhen.com/ticket/detail?ticketId=255770694283907073&parkId=214432045038940161",
+          "wechat_mini_program": "乌镇旅游官方商城"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": null,
+        "ticket_price_cny": {
+          "west_zone": 150,
+          "east_zone": 110,
+          "east_west_combo": 190
+        },
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://m.ewuzhen.com/ticket/detail?ticketId=255770694283907073&parkId=214432045038940161",
+          "publisher": "乌镇旅游官方预订网（ewuzhen.com）",
+          "tier": "S1",
+          "excerpt": "乌镇西栅150元、东栅110元、东西栅联票190元实名制购票与入园须知。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "opening_hours_zh",
+        "world_internet_conference_annual_closure_dates"
+      ]
+    },
+    {
+      "id": "booking_rules.heritage.hongcun-ancient-village",
+      "domain": "booking_rules",
+      "subtopic": "heritage_grotto_town",
+      "cities": [
+        "huangshan",
+        "yixian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "安徽宏村景区3日有效多次进出与外籍护照原件严核规则",
+      "title_en": "Hongcun Ancient Village 3-Day Multi-Entry Ticket & Strict Original Passport Rules",
+      "summary_zh": "世界文化遗产宏村景区实行实名制门票（旺季3-11月线上预购参考94元/现场104元，淡季12-2月约80元），最大亮点为自首次入园起连续3天内有效且可凭原证件多次进出，非常便于入住村内徽派民宿赏清晨薄雾与静谧夜景。官方平台为「黄山旅游官方平台」及黟县当地「徽黄游」小程序（亦支持授权国际OTA）。外籍游客必须携带实体护照原件核验入村，不接受照片或复印件；如线上不便可直接携护照在宏村游客中心人工窗口购票。",
+      "summary_en": "UNESCO-listed Hongcun Village sells real-name tickets (~94 CNY online / 104 CNY at gate in peak Mar-Nov; ~80 CNY Dec-Feb) valid for 3 consecutive days with unlimited re-entry—ideal when staying inside the village for quiet sunrise/evening views. Book via '黄山旅游官方平台', '徽黄游', authorized international OTAs, or directly at the Visitor Center manual desk. Foreign travelers MUST present original physical passports (photos/copies rejected).",
+      "applicability": {
+        "who": "所有进入宏村古村落游览或入住村内民宿的散客（含外籍持护照旅客）",
+        "when": "全年全天开放（村落24小时可出入住，但日间07:30-17:30游客及写生团最密集）",
+        "conditions": [
+          "实名制购票，首次核验起连续3日有效并可多次进出",
+          "外籍游客必须携带实体护照原件（严禁仅凭电子照片或复印件）"
+        ],
+        "limitations": [
+          "与黄山风景区（距汤口约1小时车程）及西递古村分别独立售票",
+          "线上预购价通常略低于现场窗口全价"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前在「黄山旅游官方平台」（huangshan.com.cn）、本地「徽黄游」小程序或支持护照的国际平台实名预订门票，或直接携护照原件至宏村游客中心人工窗口购票。",
+        "首次入村时携带护照原件完成检票核验（同时登记3日有效多次进出信息）。",
+        "若在村内徽派民宿住1晚，可于次日06:30-08:00旅游团抵达前独享南湖与月沼晨景。"
+      ],
+      "actionable_steps_en": [
+        "Book online via '黄山旅游官方平台' (huangshan.com.cn), '徽黄游', or passport-friendly authorized platforms—or buy on-site at the Hongcun Visitor Center manual window.",
+        "Present your original physical passport upon first entry to activate 3-day multi-entry access.",
+        "Consider staying one night inside the village to photograph South Lake and Moon Pond before day-tour buses arrive after 08:30."
+      ],
+      "pitfalls_or_warnings": [
+        "宏村检票口不接受护照照片或复印件，未带实体护照原件将无法核验。",
+        "不要误以为买了黄山风景区门票就包含宏村门票，两者完全独立。"
+      ],
+      "structured_facts": {
+        "venue_slug": "huangshan.hongcun-ancient-village",
+        "name": {
+          "zh": "宏村景区",
+          "en": "Hongcun Ancient Village"
+        },
+        "city": {
+          "zh": "黟县（黄山）",
+          "en": "Yi County (Huangshan)"
+        },
+        "aliases": [
+          "皖南古村落宏村",
+          "宏村",
+          "Hongcun Village"
+        ],
+        "requirement": "recommended",
+        "window_days": null,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_or_passport_scan",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "黄山旅游官方平台（huangshan.com.cn）/ 小程序「徽黄游」",
+          "name_en": "Huangshan Tourism Official Platform (huangshan.com.cn) & '徽黄游'",
+          "url": "https://www.huangshan.com.cn/",
+          "wechat_mini_program": "黄山旅游官方平台"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": "全天开放（核心古民居院落一般约 07:30-17:30 开放参观）",
+        "ticket_price_cny": {
+          "peak_online_ref": 94,
+          "peak_gate_ref": 104,
+          "offpeak_ref": 80
+        },
+        "validity_days": 3
+      },
+      "sources": [
+        {
+          "url": "https://www.huangshan.com.cn/",
+          "publisher": "黄山旅游官方平台（官网）",
+          "tier": "S1",
+          "excerpt": "黄山及宏村、西递等徽州重点5A景区官方综合服务与实名票务平台。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "exact_offpeak_online_vs_gate_price"
+      ]
+    },
+    {
+      "id": "booking_rules.heritage.jingdezhen-imperial-kiln-museum",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "jingdezhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "景德镇御窑博物馆（陶阳里内）官方免费预约、22:00夜游闭馆与外籍护照规则",
+      "title_en": "Jingdezhen Imperial Kiln Museum (Inside Taoyangli) Official Free Booking, 22:00 Night Hours & Passport Rules",
+      "summary_zh": "网红地标景德镇御窑博物馆坐落于「陶阳里历史文化旅游区」内：博物馆本身免费参观但须通过唯一官方渠道微信小程序「畅游景德镇」实名预约（提前3天含当天，常见每日00:00释放新名额；未授权任何第三方收费代约），而日间进入外围陶阳里景区须另购陶阳里大门票（参考约50-53元）。全馆超长开放至夜间：周二至周日09:00-22:00（21:30停止入场），每周一闭馆（法定节假日除外）。外籍游客在「畅游景德镇」选护照填报并携护照原件核验入馆。",
+      "summary_en": "The acclaimed Jingdezhen Imperial Kiln Museum sits inside the Taoyangli Historic Cultural Area: museum admission itself is FREE but requires official-only real-name booking via the '畅游景德镇' WeChat mini-program (opens 3 days ahead including today, typically at 00:00 CST; zero authorized third-party agents), whereas daytime entry to surrounding Taoyangli requires a separate scenic-area ticket (~50-53 CNY). Exceptionally long hours: Tue-Sun 09:00-22:00 (last entry 21:30), closed Mondays except public holidays. Foreign visitors select 'Passport' in the mini-program and bring original passports.",
+      "applicability": {
+        "who": "所有参观景德镇御窑博物馆及陶阳里历史文化旅游区的散客（含外籍持护照旅客）",
+        "when": "周二至周日 09:00-22:00（21:30停止入场）；每周一闭馆（法定节假日正常开放）",
+        "conditions": [
+          "御窑博物馆名额须通过唯一官方小程序「畅游景德镇」免费实名预约（提前3天含当天）",
+          "白天入园须同步购买外围「陶阳里历史文化旅游区」景区门票",
+          "外籍旅客须携带护照原件核验（如线上手机验证码受阻可请酒店前台或游客中心工作人员协助）"
+        ],
+        "limitations": [
+          "不要与「景德镇中国陶瓷博物馆」（另址，需单独预约且周一闭馆）混淆",
+          "瓷博会及国庆/五一等假期名额极紧俏"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前2-3天（含当天）于每日00:00打开唯一官方微信小程序「畅游景德镇」，点击「景德镇御窑博物馆」用护照实名免费预约时段（强烈推荐17:30-21:00傍晚至夜间时段，砖拱灯光夜景最出片）。",
+        "若白天进入，同步在「畅游景德镇」或陶阳里入口购买陶阳里历史文化旅游区大门票（约50-53元）。",
+        "参观当日避开周一闭馆日，携带护照原件核验入园进馆（如未约到线上票，可尝试在御窑厂南门或馆口扫码申领现场余票，但不保证节假日有票）。"
+      ],
+      "actionable_steps_en": [
+        "Up to 3 days ahead (inclusive, around 00:00 CST), open the official '畅游景德镇' WeChat mini-program and book a free '景德镇御窑博物馆' slot using Passport ID (sunset/evening 17:30-21:00 offers dramatic illuminated brick-vault architecture).",
+        "For daytime entry, purchase the surrounding Taoyangli Historic Area ticket (~50-53 CNY) as well.",
+        "Avoid Mondays (closed except holidays) and bring your original passport for verification (on-site QR walk-in quota may exist on slow days but is never guaranteed on peaks)."
+      ],
+      "pitfalls_or_warnings": [
+        "博物院严正声明未授权任何第三方代预约，切勿花钱购买「御窑博物馆收费代约」。",
+        "别把「御窑博物馆（在陶阳里，夜游开到22:00）」与「景德镇中国陶瓷博物馆（另址，17:00闭馆）」混为一谈。"
+      ],
+      "structured_facts": {
+        "venue_slug": "jingdezhen.imperial-kiln-museum",
+        "name": {
+          "zh": "景德镇御窑博物馆（陶阳里内）",
+          "en": "Jingdezhen Imperial Kiln Museum (Taoyangli)"
+        },
+        "city": {
+          "zh": "景德镇",
+          "en": "Jingdezhen"
+        },
+        "aliases": [
+          "御窑博物馆",
+          "陶阳里御窑厂",
+          "Imperial Kiln Museum"
+        ],
+        "requirement": "required",
+        "window_days": 3,
+        "release_time": "00:00",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_lane_or_passport_check",
+        "closed_weekdays": [
+          "monday"
+        ],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信小程序「畅游景德镇」 / 景德镇市人民政府及御窑博物院公告",
+          "name_en": "Official WeChat Mini-Program '畅游景德镇' & Jingdezhen Gov Notices",
+          "url": "https://www.jdz.gov.cn/zwzx/jrcd/t1051135.shtml",
+          "wechat_mini_program": "畅游景德镇"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "周二至周日 09:00-22:00（21:30停止入场）；每周一闭馆（法定节假日正常开放）",
+        "ticket_price_cny": {
+          "museum_entry": 0,
+          "taoyangli_scenic_area_day_ref": 53
+        },
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.jdz.gov.cn/zwzx/jrcd/t1051135.shtml",
+          "publisher": "景德镇市人民政府官网",
+          "tier": "S1",
+          "excerpt": "景德镇御窑博物馆通过官方平台提前3天（含当天）实名预约，周一闭馆（法定节假日除外）。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "taoyangli_evening_free_entry_hours",
+        "exact_taoyangli_ticket_price_cny"
+      ]
+    },
+    {
+      "id": "booking_rules.heritage.tengwang-pavilion",
+      "domain": "booking_rules",
+      "subtopic": "heritage_grotto_town",
+      "cities": [
+        "nanchang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "南昌滕王阁旅游区日游50元登阁预约、北园免费区与外籍护照窗口办理规则",
+      "title_en": "Nanchang Tengwang Pavilion 50 CNY Tower Entry, Free North Park & Foreign Passport Desk Rules",
+      "summary_zh": "江南三大名楼之一滕王阁实行「外围北园及滨江公共园区免费开放、核心主阁登阁购票」模式：日游登阁成人全价50元（夏令4-10月约08:00-18:30、冬令11-3月约08:00-18:00，闭园前约45分钟停入；夜间实景演出《寻梦滕王阁》另售约168元起，夜游停入约21:00）。官方微信小程序为「TengWangGe」/公众号「twg1989」（咨询电话 0791-86702036）。每人每天每证限购1张，外籍护照如线上不便，可直接携护照原件至东门或南门人工服务窗口登记购票入园。",
+      "summary_en": "Nanchang's Tengwang Pavilion opens its expanded North Garden and riverside grounds for free while charging 50 CNY (adult) to enter and climb the main pavilion tower (daytime approx. 08:00-18:30 Apr-Oct / 08:00-18:00 Nov-Mar; separate tickets from ~168 CNY for the evening 'Dreaming of Tengwang Pavilion' show, night cutoff ~21:00). Official channels include the 'TengWangGe' WeChat mini-program (helpline +86-791-86702036). Foreign travelers who cannot enter passport details online can register and buy directly with original passports at East Gate or South Gate service windows.",
+      "applicability": {
+        "who": "所有登临滕王阁主阁或观看夜游演出的游客（含外籍持护照旅客）",
+        "when": "全年开放（节假日高峰执行分时限流预约，平日一般支持当日及现场购票）",
+        "conditions": [
+          "实名制购票，每张有效证件每日限购1张",
+          "外籍旅客携护照原件在东门或南门人工服务窗口登记、购票及核验入园"
+        ],
+        "limitations": [
+          "《寻梦滕王阁》夜游实景演出与日游登阁门票分开售卖",
+          "背诵《滕王阁序》免票等特色活动以景区当日规则与现场考核为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "节假日提前1-3天通过微信小程序「TengWangGe」或授权OTA预约50元登阁票；外籍护照如线上受限，直接携护照原件前往东门或南门人工服务窗口实名购票。",
+        "区分日游登阁（17:15-17:45停止入园）与夜游灯光/《寻梦滕王阁》演出（另票），合理安排入园时间。",
+        "免费漫步新开放的滕王阁北园及赣江滨水区欣赏阁楼全景。"
+      ],
+      "actionable_steps_en": [
+        "Book 1-3 days ahead for holidays via the 'TengWangGe' WeChat mini-program or authorized OTAs (50 CNY), or bring your original passport directly to East/South Gate manual service windows.",
+        "Keep daytime tower hours (last entry ~17:15-17:45) separate from the separately ticketed evening show 'Dreaming of Tengwang Pavilion'.",
+        "Enjoy the free-access North Garden and Gan River waterfront for exterior views of the pavilion."
+      ],
+      "pitfalls_or_warnings": [
+        "主阁景区日游清场与夜游场次独立检票，买了日游票不可直接留下看《寻梦滕王阁》夜演。",
+        "务必携带护照原件（东门/南门人工窗口核验）。"
+      ],
+      "structured_facts": {
+        "venue_slug": "nanchang.tengwang-pavilion",
+        "name": {
+          "zh": "滕王阁旅游区",
+          "en": "Tengwang Pavilion Scenic Area"
+        },
+        "city": {
+          "zh": "南昌",
+          "en": "Nanchang"
+        },
+        "aliases": [
+          "滕王阁",
+          "Prince Teng Pavilion"
+        ],
+        "requirement": "recommended",
+        "window_days": 3,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_at_east_or_south_gate",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信小程序「TengWangGe」 / 微信公众号「滕王阁旅游区」（twg1989）",
+          "name_en": "Official WeChat Mini-Program 'TengWangGe' & Official Ticket Counters",
+          "url": "https://jx.chinadaily.com.cn/a/202402/05/WS65c0cd62a31026469ab179fc.html",
+          "wechat_mini_program": "TengWangGe"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": "夏令（4/1-10/31）约 08:00-18:30（17:45停入）；冬令（11/1-3/31）约 08:00-18:00（17:15停入）；夜游约至 22:00（21:00停入）",
+        "ticket_price_cny": {
+          "day_pavilion": 50,
+          "night_show_from": 168
+        },
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://jx.chinadaily.com.cn/a/202402/05/WS65c0cd62a31026469ab179fc.html",
+          "publisher": "中国日报网江西频道",
+          "tier": "S2",
+          "excerpt": "滕王阁景区北园及滨江外围拓展区域免费向公众开放，核心主阁登阁实行购票参观。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "release_time",
+        "recite_preface_free_entry_foreign_eligibility"
+      ]
+    },
+    {
+      "id": "booking_rules.heritage.dazu-rock-carvings",
+      "domain": "booking_rules",
+      "subtopic": "heritage_grotto_town",
+      "cities": [
+        "chongqing",
+        "dazu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "重庆大足石刻（宝顶山/北山）提前7天预约与外籍护照人工窗口规则",
+      "title_en": "Dazu Rock Carvings (Chongqing) 7-Day Booking & Foreign Passport Ticket Desk Rules",
+      "summary_zh": "世界文化遗产重庆大足石刻（核心为宝顶山石刻与北山石刻，另含数字展示中心球幕电影）全面实行实名预约制，官方渠道为微信公众号「大足石刻」/「大足石刻研究院」、小程序「惠游大足」及研究院官网 dzskyjy.cn。通常提前7天（00:00前后放票），节假日极抢手。由于境内小程序主要适配大陆身份证，外籍旅客建议通过支持护照的授权国际平台提前预订，或携护照原件至景区人工售票窗口协助购票与核验入园。",
+      "summary_en": "UNESCO-listed Dazu Rock Carvings (anchored by Baodingshan and Beishan plus the 8K dome cinema) uses real-name advance booking up to 7 days ahead via the official '大足石刻' WeChat account, '惠游大足' mini-program, and dzskyjy.cn. Because domestic mini-programs primarily validate Mainland Chinese IDs, foreign passport holders should book via passport-supporting authorized international platforms or bring original passports to the on-site manual ticket window for assistance.",
+      "applicability": {
+        "who": "所有参观大足石刻宝顶山、北山及数字影院的散客（含外籍持护照旅客）",
+        "when": "全年开放（春节、五一、国庆等节假日须提前7天抢票）",
+        "conditions": [
+          "通过官方「大足石刻」平台、授权国际OTA或携护照原件在人工窗口实名购票",
+          "参观当日携带护照原件核验入园"
+        ],
+        "limitations": [
+          "宝顶山石刻与北山石刻相距约20-30分钟车程，时间有限时优先游最震撼的宝顶山（千手观音、卧佛所在）",
+          "重庆主城乘高铁至「大足南站」后仍需约40分钟接驳车程赴宝顶山"
+        ]
+      },
+      "actionable_steps_zh": [
+        "节假日提前7天、平日提前1-3天通过支持护照的授权国际平台或联系「大足石刻」官方客服确认外宾购票渠道（若平日赴现场，可携护照原件在宝顶山游客中心人工窗口购票）。",
+        "根据时间选择「宝顶山单票」或「宝顶山+北山联票」（如想看球幕电影选含影院套票）。",
+        "参观当日携带护照原件核验入园，并预留好从重庆主城/大足南站往返交通时间。"
+      ],
+      "actionable_steps_en": [
+        "Book 7 days ahead for holidays (1-3 days normally) via a passport-supporting authorized platform, or buy with your original passport at the Baodingshan Visitor Center manual counter on regular days.",
+        "Choose Baodingshan only (essential highlight: Thousand-Hand Guanyin & Reclining Buddha) or the Baodingshan + Beishan combo (optional dome cinema add-on).",
+        "Bring your original passport for gate verification and allow ~40 min transfer from Dazu South HSR Station to Baodingshan."
+      ],
+      "pitfalls_or_warnings": [
+        "大足石刻分散在五山，若只剩半天时间务必锁定「宝顶山石刻」（千万不要跑错到规模较小的北山却漏了宝顶山）。",
+        "节假日大足石刻极易触发限流，外宾节假日务必提前通过授权渠道锁票勿临时赌现场。"
+      ],
+      "structured_facts": {
+        "venue_slug": "chongqing.dazu-rock-carvings",
+        "name": {
+          "zh": "大足石刻（宝顶山 / 北山）",
+          "en": "Dazu Rock Carvings (Baodingshan & Beishan)"
+        },
+        "city": {
+          "zh": "重庆（大足）",
+          "en": "Chongqing (Dazu)"
+        },
+        "aliases": [
+          "大足宝顶山石刻",
+          "大足石刻研究院",
+          "Dazu Grottoes"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_or_ota_passport",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "大足石刻研究院官网（dzskyjy.cn）/ 微信公众号「大足石刻」/ 小程序「惠游大足」",
+          "name_en": "Academy of Dazu Rock Carvings (dzskyjy.cn) & Official WeChat '大足石刻'",
+          "url": "https://www.dzskyjy.cn/web/column/col5008937.html",
+          "wechat_mini_program": "惠游大足"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": null,
+        "ticket_price_cny": null,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.dzskyjy.cn/web/column/col5008937.html",
+          "publisher": "大足石刻研究院官网",
+          "tier": "S1",
+          "excerpt": "大足石刻研究院官方开放服务、票务政策与参观须知专栏。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "release_time",
+        "peak_offpeak_ticket_price_cny",
+        "opening_hours_zh"
+      ]
+    },
+    {
+      "id": "booking_rules.heritage.maijishan-grottoes",
+      "domain": "booking_rules",
+      "subtopic": "heritage_grotto_town",
+      "cities": [
+        "tianshui"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "天水麦积山石窟 A型窟区栈道票（80元）vs B型票官方实名分时预约与护照规则",
+      "title_en": "Maijishan Grottoes (Tianshui) Type A Cliff-Walkway Ticket (80 CNY) vs. Type B & Passport Rules",
+      "summary_zh": "中国四大石窟之一的麦积山石窟（敦煌研究院管辖「一院六地」成员）实行官方实名制分时限流预约，官方渠道为麦积山石窟艺术研究所官网 mjssk.cn 及官方微信「麦积山旅游」（票务咨询 0938-2655291 / 2655292），严禁第三方高价代抢。最关键票种区分：A型票（全价80元）才包含攀登悬崖石窟栈道近观造像壁画，B型票（25元）仅含山林景区不含登崖看窟！外籍旅客选护照填写英文姓名与护照号，当日携原件核验入园；强降雨等恶劣天气石窟栈道可能临时闭窟退票。",
+      "summary_en": "Maijishan Grottoes—one of China's Four Great Grottoes, managed under Dunhuang Academy—uses official-only timed booking via mjssk.cn and the '麦积山旅游' WeChat account (helpline +86-938-2655291 / 2655292). CRITICAL TICKET SPLIT: Only Type A (80 CNY) includes climbing the cliffside walkways to view the sculpted caves; Type B (25 CNY) covers only outer forest grounds with NO cave-cliff access! Foreign visitors book with Passport ID and bring original passports; cliff walkways close during heavy rain with refunds.",
+      "applicability": {
+        "who": "所有参观天水麦积山石窟的散客（含外籍持护照旅客）",
+        "when": "全年开放（强降雨、地质预警或冰冻天气可能临时关闭崖体栈道并全额退票）",
+        "conditions": [
+          "看石窟造像务必认准「A型票（80元）」，提前1-7天通过官方渠道实名分时预约",
+          "外籍旅客携护照原件至景区入口或综合服务窗口核验入园",
+          "特窟参观须现场另行向石窟研究所申请并付费"
+        ],
+        "limitations": [
+          "旺季与节假日A型窟区栈道票限量极紧，切勿误买B型票导致只能山脚远望",
+          "悬崖凌空栈道高度陡峭，恐高者需心理准备；窟内严禁拍照"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前3-7天通过麦积山石窟官方渠道（m.mjssk.cn / 官方微信公众号「麦积山旅游」）实名预约，务必确认勾选「A型票（含石窟栈道，80元）」而非B型票。",
+        "外籍旅客证件选「护照（Foreign Passport）」准确录入信息；如遇线上兼容问题可拨打 0938-2655291 / 2655292 咨询或赴现场综合服务窗口协助。",
+        "游览当日携带护照原件按预约时段核验入园（游客中心至窟区山下需另乘景区观光车），出发前务必关注天水降雨预警。"
+      ],
+      "actionable_steps_en": [
+        "3-7 days ahead, book via official Maijishan channels (m.mjssk.cn / '麦积山旅游' WeChat) and verify you select Type A (80 CNY, includes cave walkways)—NOT Type B.",
+        "Enter exact foreign passport details (call +86-938-2655291 / 2655292 or use the on-site service desk if online passport verification fails).",
+        "Bring your original passport for timed entry (shuttle bus from visitor center to cliff base is extra) and check rain alerts beforehand."
+      ],
+      "pitfalls_or_warnings": [
+        "买成25元B型票只能逛外围山林、完全不能登悬崖栈道看石窟，这是麦积山最常见的买票失误。",
+        "属敦煌研究院体系，未授权第三方代理高价票；遇雨天容易因文物防潮临时闭窟。"
+      ],
+      "structured_facts": {
+        "venue_slug": "tianshui.maijishan-grottoes",
+        "name": {
+          "zh": "麦积山石窟",
+          "en": "Maijishan Grottoes"
+        },
+        "city": {
+          "zh": "天水",
+          "en": "Tianshui"
+        },
+        "aliases": [
+          "天水麦积山",
+          "麦积山石窟艺术研究所",
+          "Maijishan Caves"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_or_passport_scan",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "麦积山石窟艺术研究所官网（mjssk.cn）/ 敦煌研究院专页 / 微信「麦积山旅游」",
+          "name_en": "Maijishan Grottoes Institute (mjssk.cn) & Dunhuang Academy Page",
+          "url": "https://m.mjssk.cn/travelGuide.html",
+          "wechat_mini_program": "麦积山旅游"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": null,
+        "ticket_price_cny": {
+          "type_a_caves_walkway": 80,
+          "type_b_park_only": 25
+        },
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.dha.ac.cn/skxl/mjssk.htm",
+          "publisher": "敦煌研究院官网（麦积山石窟专页）",
+          "tier": "S1",
+          "excerpt": "麦积山石窟A型票80元（含石窟栈道）、B型票25元（不含石窟栈道），票务咨询电话 0938-2655291 / 2655292。"
+        },
+        {
+          "url": "https://m.mjssk.cn/travelGuide.html",
+          "publisher": "麦积山石窟艺术研究所官网",
+          "tier": "S1",
+          "excerpt": "麦积山石窟官方参观攻略、分时实名预约与天气临时闭窟须知。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "release_time",
+        "opening_hours_zh",
+        "shuttle_bus_price_cny"
+      ]
+    }
+  ]
+}

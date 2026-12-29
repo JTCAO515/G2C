@@ -1,0 +1,1117 @@
+{
+  "version": 1,
+  "domain": "accessibility_senior_solo",
+  "pack_id": "kb31-senior-traveler-discounts-and-pacing",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "senior.policy.national-baseline-foreign-passport-distinction",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "senior_ticket_policy_baseline",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍 60+/65+/70+ 长者在华景区门票优待的法律边界：区分「护照适用」与「仅限公民/户籍」",
+      "title_en": "Legal Baseline for Foreign Seniors (60+/65+/70+) at Chinese Attractions — Passport Eligibility vs. Citizenship/Hukou Limits",
+      "summary_zh": "《中华人民共和国老年人权益保障法》第 59 条要求博物馆、公园与旅游景点对老年人免费或优惠开放，但该法第 2 条界定“老年人”为“60 周岁以上的公民”。因此，全国并不存在“所有景区对外籍护照老人一律免费”的统一铁律：部分国家级与一线热门国有景区（如故宫、颐和园、天坛、八达岭、兵马俑、成都大熊猫基地、黄山、豫园、拙政园等）明确将优待延伸至持外国护照的长者，但也有景区区分本地户籍/中国籍（如慕田峪 60–64 岁）或城市公交优待卡仅限本地常住；且所有景区老年优待几乎均不含摆渡车、索道与缆车。",
+      "summary_en": "While Article 59 of China's Law on the Protection of the Rights and Interests of the Elderly mandates free or discounted entry for seniors at public museums, parks, and attractions, Article 2 defines 'elderly' as PRC citizens aged 60+. Consequently, there is no blanket nationwide rule guaranteeing free entry for foreign passport holders: many flagship public sites (Forbidden City, Summer Palace, Temple of Heaven, Badaling, Terracotta Warriors, Chengdu Panda Base, Huangshan, Yu Garden, Humble Administrator's Garden) explicitly extend age discounts/waivers to foreign passports, whereas other sites restrict free entry to local hukou or Chinese IDs—and internal shuttles/cable cars almost never offer senior discounts.",
+      "applicability": {
+        "who": "年满 60 周岁、65 周岁或 70 周岁以上持外国护照赴华旅游的银发长者及随行家属",
+        "when": "全年全国国有 A 级景区与公立博物馆（具体细则因省市与单家景区动态调整）",
+        "conditions": [
+          "享受任何年龄段优惠或免票均须出示本人有效护照原件核验出生日期（手机照片或复印件通常无效）",
+          "绝大多数热门 5A 景区与公立博物馆对免票/半价老年票同样实行提前线上实名分时预约"
+        ],
+        "limitations": [
+          "切忌以偏概全假设“60 岁以上外籍一律免费”：部分景区 60–64 岁收全价（如兵马俑）、部分仅半价（如故宫、豫园）、部分区分户籍（如慕田峪）",
+          "景区内环保车、索道、缆车、游船、观光电梯等二次交通项目通常由独立运输企业运营，极少享受老年票减免"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前逐一核对目标景区的官方购票公告，重点确认三项要素：① 年龄门槛（60 / 65 / 70 周岁）；② 优惠幅度（免费 / 半价 / 全价）；③ 是否明确接受“外国护照（Passport）”。",
+        "切勿因免票就直接空手前往景区现场，务必提前在景区官方英文网站或官方微信/支付宝小程序用护照信息锁定“0 元老年票”或“老年半价票”。",
+        "游览当日全程随身携带有效护照原件，检票时主动寻找“人工核验通道 / 护照专用通道（Manual / Passport Lane）”。",
+        "做行程预算时，将索道、摆渡车、景交车与园中园小门票一律按成人全价计入预算。"
+      ],
+      "actionable_steps_en": [
+        "Check each attraction's official ticketing notice before booking for three specifics: age threshold (60, 65, or 70), discount tier (free, half-price, or full-price), and explicit acceptance of foreign passports.",
+        "Never assume free admission means walk-in entry—pre-book '0 RMB Senior Tickets' or 'Half-Price Senior Tickets' online with passport details via official portals whenever timed reservations apply.",
+        "Carry your original physical passport every day and head to the 'Manual / Passport Verification Lane' at turnstiles.",
+        "Budget full adult fares for all internal shuttle buses, cable cars, gondolas, boats, and separately ticketed sub-enclosures."
+      ],
+      "pitfalls_or_warnings": [
+        "市面上不少非官方攻略笼统宣称“中国所有景区 60 岁以上免票”或“外籍老人完全没有优惠”，两种极端说法均不准确，易导致现场预算偏差或漏预约拒入。",
+        "发改委明令国有景区不得对中外游客设置歧视性双轨成人票价，但基于本国社保/财政补贴的地方福利性免票项目（如户籍敬老优待）不当然自动适用于短期外籍游客。"
+      ],
+      "structured_facts": {
+        "legal_basis": "《中华人民共和国老年人权益保障法》第2条、第59条；国家发改委《关于完善国有景区门票价格形成机制降低重点国有景区门票价格的指导意见》（发改价格〔2018〕951号）",
+        "blanket_foreign_senior_free_entry_rule_exists": false,
+        "common_age_thresholds": [
+          60,
+          65,
+          70
+        ],
+        "physical_passport_original_mandatory": true,
+        "secondary_transport_usually_discounted": false,
+        "uniform_national_foreign_senior_database": null
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/rkjcyjtfzs/c100148/201212/f071262169b84ddb8f34cbd1186c76df.shtml",
+          "publisher": "国家卫生健康委员会官网",
+          "tier": "S1",
+          "excerpt": "公布《中华人民共和国老年人权益保障法》全文：第 2 条界定老年人为六十周岁以上的公民，第 59 条规定博物馆、公园、旅游景点等应对老年人免费或优惠开放。"
+        },
+        {
+          "url": "https://www.ndrc.gov.cn/xxgk/jianyitianfuwen/qgrddbjyfwgk/202301/t20230113_1346563.html",
+          "publisher": "国家发展和改革委员会官网",
+          "tier": "S1",
+          "excerpt": "载明发改委持续督促政府定价国有景区严格落实老年人等特定群体门票减免优惠政策。"
+        },
+        {
+          "url": "https://www.ctnews.com.cn/chanye/m/content/2026-01/27/content_183431.html",
+          "publisher": "中国旅游报（文旅部主管行业官媒）",
+          "tier": "S2",
+          "excerpt": "2026 年 1 月报道各地落实老年群体景区门票优待及探索不分地域/国籍普惠实践的差异现状。"
+        }
+      ],
+      "conflicts": [
+        "法律原文第 2 条面向“公民”，而实际执行中大量重点国有景区（如故宫、颐和园、黄山等）已主动将优待扩大至持外国护照的同龄外籍旅客，但少数景区仍区分户籍/国籍，需逐景核实。"
+      ],
+      "needs_recheck_fields": [
+        "uniform_national_foreign_senior_database"
+      ]
+    },
+    {
+      "id": "senior.tickets.beijing-attractions-foreign-seniors",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "senior_attraction_tickets",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "北京核心景区（故宫、颐和园、天坛、八达岭、慕田峪、国博）外籍 60+/65+ 长者门票实核",
+      "title_en": "Beijing Flagship Attractions (Forbidden City, Summer Palace, Temple of Heaven, Great Wall, NMC) — Foreign Senior Ticket Verification",
+      "summary_zh": "实核北京六大核心地标对外籍持护照长者的真实票价规则：故宫博物院 60 岁及以上享大门票半价（旺季 30 元/淡季 20 元，须预约）；颐和园与天坛公园 60 岁及以上不分国籍免大门票（不含园中园独立小景点）；八达岭长城 60 岁及以上免大门票（须提前预约 0 元票，不含缆车/摆渡车）；中国国家博物馆全龄免费但须实名预约；慕田峪长城 60–64 岁免费仅限北京户籍，非京籍及外籍长者执行严格区分（常为半价或成人全价，须以官方系统及现场窗口为准）。",
+      "summary_en": "Verified foreign-passport senior policies across Beijing's top six landmarks: Palace Museum offers half-price admission for ages 60+ (30 RMB peak / 20 RMB off-peak, advance booking required); Summer Palace and Temple of Heaven grant free main-park entry to ages 60+ regardless of nationality (excluding inner sub-sites); Badaling Great Wall offers free wall entry for ages 60+ (0 RMB advance reservation required, excluding cable cars/shuttles); National Museum of China is free for all with reservation; Mutianyu Great Wall limits 60–64 free entry to Beijing hukou holders, with non-local/foreign seniors subject to half-price or standard adult rules that must be confirmed on the official ticketing system.",
+      "applicability": {
+        "who": "赴北京游览核心地标的 60 周岁及以上持外国护照长者",
+        "when": "全年淡旺季（故宫旺季通常 4–10 月、淡季 11–3 月；具体门票政策以各景区官方渠道实时公示为准）",
+        "conditions": [
+          "故宫、八达岭、国博均实行严格提前实名预约制，即使半价或 0 元免票亦须用护照提前锁定名额",
+          "颐和园根据北京市 12345 官方答复（2025-09），60 岁及以上外籍长者可直接凭护照原件核验免大门票入园，但园内佛香阁、德和园等独立小景点仍需另购"
+        ],
+        "limitations": [
+          "慕田峪长城官方英文/中文系统对非京籍与外籍 60+/65+ 长者存在不同执行口径，外籍长者切忌默认免票",
+          "长城摆渡车、缆车、索道与滑道对所有长者均无免费优待"
+        ]
+      },
+      "actionable_steps_zh": [
+        "故宫博物院：提前 7 天 20:00 用护照预订 60 岁以上半价老年票（30/20 元），参观当日凭护照原件走午门爱心通道核验入园。",
+        "颐和园与天坛公园：携带护照原件，按 60 岁及以上免大门票规则经护照/人工核验通道入园；如需进入佛香阁、祈年殿等独立收费园中园，在园内窗口核实是否另购优惠票或全价票。",
+        "八达岭长城：提前通过官方渠道用护照预约“60 岁以上老人 0 元免票”，并另行购买所需缆车或摆渡车全价票。",
+        "慕田峪长城：登录官方英文票务页面（en.mutianyugreatwall.com）实测当前外籍护照 60+/65+ 可选票种，若系统未显示外籍老年优惠，则按系统标准票购买或提前致电景区人工确认。"
+      ],
+      "actionable_steps_en": [
+        "Palace Museum: Book a 60+ half-price ticket (30/20 RMB) 7 days ahead at 20:00 with your passport, and enter via the Meridian Gate Care Lane with the original passport.",
+        "Summer Palace & Temple of Heaven: Bring your original passport for 60+ free main-park entry via the passport/manual lane; verify inner sub-enclosure fees (e.g., Tower of Buddhist Incense, Hall of Prayer for Good Harvests) on site.",
+        "Badaling Great Wall: Pre-book a 0 RMB 60+ senior ticket online using your passport, and purchase cable car/shuttle tickets separately at standard rates.",
+        "Mutianyu Great Wall: Check live foreign-passport senior options on en.mutianyugreatwall.com; do not assume Beijing-hukou free-entry rules apply to foreign passports."
+      ],
+      "pitfalls_or_warnings": [
+        "故宫 60+ 外籍长者为【半价】而非免费，切勿误买全价票或误以为免票未预约直接到场。",
+        "故宫与国博为官方独家预约场馆（official_only: true，partner_links: false），所有优惠均只通过官方渠道兑现。"
+      ],
+      "structured_facts": {
+        "official_only_venues": [
+          "故宫博物院",
+          "中国国家博物馆"
+        ],
+        "partner_links": false,
+        "palace_museum_60plus_foreign": "半价（旺季30元/淡季20元，须提前7天20:00预约）",
+        "summer_palace_60plus_foreign": "免大门票（凭护照原件核验，不含园中园小景点）",
+        "temple_of_heaven_60plus_foreign": "免大门票（凭护照原件核验，独立内殿另行核实）",
+        "badaling_60plus_foreign": "免大门票（须提前预约0元票，不含缆车摆渡车）",
+        "nmc_all_ages_foreign": "免费（须提前7天17:00官方预约）",
+        "mutianyu_60plus_foreign_exact_tier": null
+      },
+      "sources": [
+        {
+          "url": "https://www.dpm.org.cn/singles_detail/257830.html",
+          "publisher": "故宫博物院官网",
+          "tier": "S1",
+          "excerpt": "官方票务政策规定 60 周岁及以上老年人凭有效证件享受门票半价优惠（旺季 30 元、淡季 20 元）。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/12345hotline/faqs/all/202509/t20250925_4210199.html",
+          "publisher": "北京市人民政府官方英文网（12345 热点答复）",
+          "tier": "S1",
+          "excerpt": "2025 年 9 月官方答复明确 60 岁及以上外籍游客凭护照原件享颐和园免大门票政策。"
+        },
+        {
+          "url": "https://www.summerpalace.net.cn/single/detail/512.html",
+          "publisher": "北京市颐和园管理处官网",
+          "tier": "S1",
+          "excerpt": "公示 60 周岁及以上老年人凭有效证件免收公园大门票政策（不含园中园）。"
+        },
+        {
+          "url": "https://s.visitbeijing.com.cn/attraction/101414",
+          "publisher": "北京市文旅局文旅北京官网（VisitBeijing）",
+          "tier": "S1",
+          "excerpt": "公示慕田峪长城 60 周岁以上京籍免票、外埠 60 岁以上半价（20 元）及缆车摆渡车无老人优惠规则。"
+        },
+        {
+          "url": "https://en.mutianyugreatwall.com/reservation-center/tickets",
+          "publisher": "慕田峪长城英文官网",
+          "tier": "S1",
+          "excerpt": "慕田峪官方外籍购票页面，用于实时核对护照适用票种与交通票价。"
+        }
+      ],
+      "conflicts": [
+        "慕田峪长城中文旅游资讯中对非京籍与外籍 60–64 岁/65+ 岁是否同享半价或免票存在口径差异，外籍旅客须以慕田峪英文官网实时购票界面及现场人工窗口判定为准。"
+      ],
+      "needs_recheck_fields": [
+        "mutianyu_60plus_foreign_exact_tier"
+      ]
+    },
+    {
+      "id": "senior.tickets.shanghai-hangzhou-suzhou-foreign-seniors",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "senior_attraction_tickets",
+      "cities": [
+        "shanghai",
+        "hangzhou",
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "上海、杭州、苏州核心公立景区（豫园、上海博物馆、灵隐飞来峰、拙政园）外籍长者票务实核",
+      "title_en": "Shanghai, Hangzhou & Suzhou Attractions (Yu Garden, Shanghai Museum, Lingyin Feilaifeng, Humble Administrator's Garden) — Foreign Senior Rules",
+      "summary_zh": "实核江南核心地标 2025–2026 现行官方政策：上海豫园 60 周岁及以上（含 70+）凭外国护照均享半价（旺季 20 元/淡季 15 元，无全免）；上海博物馆常设展免费；杭州灵隐飞来峰景区（含灵隐寺、永福寺、韬光寺）已于 2025 年 12 月 1 日起正式实行全面免门票预约制，且 70 周岁及以上长者免票且免预约、凭护照原件走绿色通道直入；苏州拙政园 60–69 岁半价、70 周岁及以上免票，均支持外国护照核验。",
+      "summary_en": "Verified 2025–2026 official rules for Jiangnan landmarks: Shanghai Yu Garden grants half-price tickets (20 RMB peak / 15 RMB off-peak, no full waiver) to foreign passport holders aged 60+ (including 70+); Shanghai Museum permanent galleries are free; Hangzhou's Lingyin Feilaifeng Scenic Area (including Lingyin, Yongfu, and Taoguang Temples) abolished admission fees nationwide starting December 1, 2025, requiring advance timed reservations—while seniors aged 70+ enjoy both free and reservation-exempt green-lane entry with their passport; Suzhou's Humble Administrator's Garden provides half-price entry for ages 60–69 and free entry for ages 70+ with original passport.",
+      "applicability": {
+        "who": "前往上海、杭州、苏州经典公立景区与博物馆的 60+/70+ 外籍长者",
+        "when": "2025年12月起及 2026年现行政策（灵隐飞来峰退约与爽约规则以最新官方公告为准）",
+        "conditions": [
+          "杭州灵隐飞来峰 60–69 岁游客虽免票但必须提前在“杭州灵隐飞来峰”支付宝/微信小程序实名预约；若无法成行须在入园前 1 日 17:00 前退约，首次爽约暂停预约资格 30 日",
+          "70 周岁及以上长者游览杭州灵隐飞来峰可凭有效护照原件免预约经绿色通道核验入园"
+        ],
+        "limitations": [
+          "上海豫园老年优待统一为 60+ 半价，70+ 岁同样为半价而非免费",
+          "苏州古典园林部分官方微信小程序对境外证件录入支持度偶有波动，如线上预约受阻建议预留时间至现场人工窗口凭护照办理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "上海豫园：提前用外国护照实名购买 60+ 老年半价票（旺季 20 元/淡季 15 元），入园时出示护照原件核验。",
+        "杭州灵隐飞来峰（含灵隐寺）：60–69 岁游客务必提前在支付宝/微信“杭州灵隐飞来峰”小程序用护照预约上午场或下午场（行程变更须提前 1 日 17:00 前退约以免被记爽约）；70 岁及以上长者可直接带护照原件走绿色通道免预约入园。",
+        "苏州拙政园：60–69 岁凭护照购半价票，70 岁及以上凭护照原件核验免票入园；错开周末与节假日高峰，入园前善用综合服务厅免费行李寄存。",
+        "上海博物馆（人民广场馆/东馆）：通过官网确认预约规则，免费参观常设展并按需在服务台借用轮椅。"
+      ],
+      "actionable_steps_en": [
+        "Shanghai Yu Garden: Purchase a 60+ half-price ticket (20 RMB peak / 15 RMB off-peak) with your foreign passport and present the original passport at entry.",
+        "Hangzhou Lingyin Feilaifeng (incl. Lingyin Temple): Visitors aged 60–69 must reserve a free AM/PM timed slot via the 'Hangzhou Lingyin Feilaifeng' Alipay/WeChat mini-program (cancel before 17:00 the day prior to avoid a 30-day no-show suspension); seniors aged 70+ can enter reservation-free via the green lane with their original passport.",
+        "Suzhou Humble Administrator's Garden: Present your original passport for half-price entry (ages 60–69) or free entry (ages 70+), and use the free luggage storage at the visitor hall.",
+        "Shanghai Museum: Verify booking rules on shanghaimuseum.net for free permanent galleries and on-site wheelchair loans."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿相信过时攻略中“灵隐飞来峰需买 45 元大门票+30 元灵隐寺香花券”的旧信息，2025 年 12 月 1 日起已实行“双免”预约制，任何向游客收费代买灵隐门票者均属违规欺诈。",
+        "杭州灵隐飞来峰实行严格信用惩戒：预约后未在入园前 1 日 17:00 前取消且未到场，首次爽约将被暂停预约资格 30 天。"
+      ],
+      "structured_facts": {
+        "yu_garden_60plus_foreign": "半价（旺季20元/淡季15元；70+同享半价，不免票）",
+        "lingyin_feilaifeng_free_effective_date": "2025-12-01",
+        "lingyin_feilaifeng_60_69_rule": "免票但须提前实名分时预约",
+        "lingyin_feilaifeng_70plus_rule": "免票且免预约（凭护照原件走绿色通道）",
+        "lingyin_cancel_deadline": "入园前1日 17:00（首次爽约暂停预约30天）",
+        "humble_administrators_garden_60_69_foreign": "半价",
+        "humble_administrators_garden_70plus_foreign": "免票",
+        "humble_administrators_garden_online_passport_free_slot_supported": null
+      },
+      "sources": [
+        {
+          "url": "https://www.shhuangpu.gov.cn/xw/001015/20250908/3864adb1-e5af-473d-8e59-fda35dd7db16.html",
+          "publisher": "上海市黄浦区人民政府官网",
+          "tier": "S1",
+          "excerpt": "公示豫园景区 60 周岁及以上老年人半价优惠及实名购票支持有效身份证件规则。"
+        },
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2025-11/20/content_9127903.htm",
+          "publisher": "杭州政协/杭州市官方发布平台",
+          "tier": "S1",
+          "excerpt": "公告 2025 年 12 月 1 日起灵隐飞来峰景区（含灵隐寺等）全面免门票实行实名分时预约。"
+        },
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2026-12/01/content_9378999.htm",
+          "publisher": "杭州政协/杭州市官方发布平台",
+          "tier": "S1",
+          "excerpt": "2026 年 12 月官方信息确认 70 周岁及以上老年人免票且免预约入园，以及退约与爽约暂停机制。"
+        },
+        {
+          "url": "https://www.news.cn/local/20251119/6cc1e4a98a6448249f60cb9727d721bb/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "报道杭州灵隐飞来峰景区取消 45 元大门票及香花券实行“双免”预约制。"
+        },
+        {
+          "url": "https://www.suzhou.gov.cn/szsrmzf/dstx/202508/c1b8b03346fa48c88609dfd2abc416bb.shtml",
+          "publisher": "苏州市人民政府官网",
+          "tier": "S1",
+          "excerpt": "公布苏州拙政园便民游览服务与管理细则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "humble_administrators_garden_online_passport_free_slot_supported"
+      ]
+    },
+    {
+      "id": "senior.tickets.xian-chengdu-huangshan-zhangjiajie-foreign-seniors",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "senior_attraction_tickets",
+      "cities": [
+        "xian",
+        "chengdu",
+        "huangshan",
+        "zhangjiajie"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "西安兵马俑、成都大熊猫基地、黄山与张家界外籍 60+/65+ 长者门票政策核实",
+      "title_en": "Terracotta Warriors, Chengdu Panda Base, Huangshan & Zhangjiajie — Foreign Senior Ticket Verification",
+      "summary_zh": "四大中西部热点景区对 60–64 岁与 65+ 岁年龄线划分差异显著：西安秦始皇帝陵博物院（兵马俑）仅 65 周岁及以上免费，60–64 岁须购成人全价票（120 元）；成都大熊猫繁育研究基地（含熊猫谷）60 周岁及以上即免门票且支持外籍护照免预约走护照专用通道核验入园；黄山风景区与张家界国有核心景区普遍执行 60–64 岁首道大门票半价、65 周岁及以上免首道大门票（均支持外籍护照，但不含索道、电梯与环保车）。",
+      "summary_en": "Age cutoffs vary sharply across major western/central China icons: Xi'an's Terracotta Warriors offers free entry only for ages 65+ (ages 60–64 pay full 120 RMB adult fare); Chengdu Research Base of Giant Panda Breeding grants free entry to ages 60+ with original foreign passport via the dedicated Passport & Other Documents lane (reservation-exempt for seniors, though younger companions must pre-book); Huangshan and Zhangjiajie state-owned parks generally grant half-price main admission for ages 60–64 and free main admission for ages 65+ with foreign passports, excluding all cable cars, elevators, and shuttle buses.",
+      "applicability": {
+        "who": "前往西安兵马俑、成都大熊猫基地、黄山、张家界的 60 周岁及以上外籍长者",
+        "when": "全年淡旺季（黄山与张家界冬游季与平旺季票价基数不同）",
+        "conditions": [
+          "所有景区核验优惠均必须出示有效护照原件（人证合一）",
+          "兵马俑、黄山、张家界均要求享受免票/半价的长者提前线上用护照实名预约对应票种，切勿无预约空降现场"
+        ],
+        "limitations": [
+          "黄山（云谷/玉屏/太平索道及景区换乘车）与张家界（环保车、百龙天梯、天门山索道等）内部交通费用占游览总支出比例极高，60+/65+ 长者一般须另行购票",
+          "张家界、黄山山岳步道垂直落差大、台阶极多，高龄或膝关节不适长者应慎选徒步路段并充分利用索道/电梯"
+        ]
+      },
+      "actionable_steps_zh": [
+        "西安兵马俑：核对年龄——满 65 周岁者通过 bmy.com.cn 用护照预约免费票；60–64 周岁者须正常预约成人全价票（120 元），切勿误选免票导致现场无法入园。",
+        "成都大熊猫基地：满 60 周岁外籍长者携护照原件走“护照及其他证件通道（Lane for Passport & Other Documents）”核验免费入园；未满 60 岁同行亲友仍须提前线上预约购票。",
+        "黄山风景区：提前在“黄山旅游官方平台”用护照预约 60–64 岁半价票（参考平旺季半价 95 元/冬游季 75 元）或 65+ 岁 0 元免票，并另行全价购买索道及换乘车票。",
+        "张家界核心景区：通过官方渠道用护照预约 60–64 岁首道大门票半价或 65+ 岁免票，并在窗口核实当日环保车、索道及电梯的适用票价。"
+      ],
+      "actionable_steps_en": [
+        "Terracotta Warriors: If aged 65+, reserve a free ticket on bmy.com.cn with your passport; if aged 60–64, book a standard 120 RMB adult ticket to avoid entry denial.",
+        "Chengdu Panda Base: Seniors aged 60+ present their original passport at the 'Lane for Passport & Other Documents' for free entry; younger companions must still book online in advance.",
+        "Huangshan: Pre-book 60–64 half-price (approx. 95 RMB peak / 75 RMB winter) or 65+ free main admission via the official Huangshan platform using your passport, and purchase full-price cable car and shuttle tickets separately.",
+        "Zhangjiajie: Reserve 60–64 half-price or 65+ free main park entry with your passport and verify exact shuttle, cable-car, and Bailong Elevator fares at official ticket counters."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿将兵马俑（65 岁才免、60–64 岁全价）与成都熊猫基地（60 岁即免）混淆，订票前务必以护照公历出生日期精确核算周岁。",
+        "黄山实行全网分时预约且现场不售票，65 岁以上免票老人同样必须提前线上锁定 0 元预约名额。"
+      ],
+      "structured_facts": {
+        "terracotta_warriors_60_64": "全价（120元）",
+        "terracotta_warriors_65plus": "免门票（须提前用护照线上实名预约）",
+        "chengdu_panda_base_60plus": "免门票（持护照原件走护照通道，免预约）",
+        "huangshan_60_64_main_ticket": "半价（平旺季参考95元/冬游季75元，须提前预约）",
+        "huangshan_65plus_main_ticket": "免首道大门票（须提前预约0元票，不含索道与换乘车）",
+        "zhangjiajie_60_64_main_ticket": "首道大门票半价（不含环保车/索道/电梯）",
+        "zhangjiajie_65plus_main_ticket": "首道大门票免费（环保车/索道/电梯以现场为准）",
+        "zhangjiajie_65plus_shuttle_discount_foreign_verified": null
+      },
+      "sources": [
+        {
+          "url": "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html",
+          "publisher": "秦始皇帝陵博物院官网",
+          "tier": "S1",
+          "excerpt": "官网票务页面明确 65 周岁及以上老人免费政策及全员实名预约规则。"
+        },
+        {
+          "url": "https://m.panda.org.cn/cn/pandavalley/tickets/",
+          "publisher": "成都大熊猫繁育研究基地官网",
+          "tier": "S1",
+          "excerpt": "公布 60 周岁及以上老年人免票及外籍护照核验入园通道规则。"
+        },
+        {
+          "url": "https://www.panda.org.cn/yd/service/",
+          "publisher": "成都大熊猫繁育研究基地官网",
+          "tier": "S1",
+          "excerpt": "公布园区游客服务与特殊人群核验指南。"
+        },
+        {
+          "url": "https://www.huangshan.com.cn/detail/ticket?id=7019&m_id=730&page=1",
+          "publisher": "黄山旅游发展股份有限公司（黄山景区官网）",
+          "tier": "S1",
+          "excerpt": "公布黄山风景区 60–64 岁半价、65 岁以上免大门票及索道/换乘车不参与老年优待政策。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "zhangjiajie_65plus_shuttle_discount_foreign_verified"
+      ]
+    },
+    {
+      "id": "senior.tickets.public-transit-senior-cards-limits",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "public_transit_senior_eligibility",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "大城市公交地铁敬老卡对短期外籍长者的真实限制（北京养老助残卡 vs 上海敬老津贴改革）",
+      "title_en": "Urban Senior Transit Cards vs. Short-Term Foreign Visitors — Beijing Senior Card & Shanghai Cash-Subsidy Reform",
+      "summary_zh": "短期访华的 60+/65+/70+ 外籍长者一般无法享受中国城市的本地公交地铁免费乘车优待：北京市「北京通—养老助残卡」仅免费乘坐地面公交（不含地铁），且外籍申请者须持外国人永久居留证或满足 6 个月以上常住登记等条件；上海市更已于 2016 年 5 月起全面取消原 70 岁以上免费乘车制度，改为仅面向上海户籍 65 岁以上老人的现金“老年综合津贴”。短期外籍银发旅客乘公交地铁须按常规购票、刷外卡或扫码。",
+      "summary_en": "Short-term foreign senior visitors are generally ineligible for local free senior transit cards in Chinese cities. Beijing's 'Beijing Tong Senior & Disability Card' covers ground buses only (not the subway) and requires foreign applicants to hold Permanent Residence or 6+ months of local residence registration. Shanghai abolished free senior bus/metro transit in May 2016 in favor of a cash allowance restricted strictly to Shanghai-hukou residents aged 65+. Foreign senior tourists must pay standard fares via contactless cards, transit QR codes, or regular transit passes.",
+      "applicability": {
+        "who": "在中国一线及主要旅游城市搭乘公交、地铁的短期外籍 60+/65+/70+ 长者",
+        "when": "全年现行地方政策",
+        "conditions": [
+          "短期免签或旅游签证入境的外籍长者无本地户籍或居住证，不满足地方福利敬老卡申领门槛",
+          "在上海，无论本地户籍还是外地/外籍长者，乘坐公交地铁均无基于年龄的免费乘车优待"
+        ],
+        "limitations": [
+          "极少数二三线城市偶有面向不限户籍 65+/70+ 老人免费乘公交的举措，但验票多依赖国内身份证刷卡，短期外籍旅客仍应按正常购票做准备"
+        ]
+      },
+      "actionable_steps_zh": [
+        "不要花时间在银行或社区网点尝试为短期旅游的外籍长者申办北京通—养老助残卡或上海敬老卡。",
+        "在北京、上海乘坐地铁直接采用 Visa/Mastercard 非接触外卡拍卡过闸、购买 Beijing Pass / 上海公共交通卡，或在支付宝/微信开通对应城市乘车码。",
+        "乘坐地铁与公交时仍可正常礼貌就座车厢内“老弱病残孕爱心专座”，并在需要轮椅或上下车帮助时免费使用地铁无障碍爱心预约服务。"
+      ],
+      "actionable_steps_en": [
+        "Do not spend travel time attempting to apply for local municipal senior welfare cards (such as Beijing's Senior Card or Shanghai's Senior Allowance Card) during a short tourist stay.",
+        "Pay regular fares seamlessly using contactless Visa/Mastercard Tap-to-Ride (in Beijing/Shanghai), a regular Beijing Pass or Shanghai Public Transportation Card, or Alipay/WeChat transit QR codes.",
+        "Foreign seniors remain fully welcome to use onboard priority seating ('Care Seats') and free metro accessibility/escort services."
+      ],
+      "pitfalls_or_warnings": [
+        "即便拥有北京通—养老助残卡的本地常住老人，乘坐北京地铁亦不免费（仅免地面常规公交，且不含定制公交/旅游专线）。",
+        "切勿听信“70 岁以上持护照可在上海免费坐地铁”的过时传言，该政策已于 2016 年废止。"
+      ],
+      "structured_facts": {
+        "beijing_senior_card_covers_metro": false,
+        "beijing_senior_card_covers_ground_bus": true,
+        "beijing_senior_card_short_term_tourist_eligible": false,
+        "shanghai_free_senior_transit_abolished_year": 2016,
+        "shanghai_senior_allowance_foreign_tourist_eligible": false,
+        "other_cities_foreign_passport_free_bus_uniform": null
+      },
+      "sources": [
+        {
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/bmzt/ylzck/",
+          "publisher": "北京市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "公布北京通—养老助残卡申领条件（京籍、持居住证外埠及持永居/长期居留登记外籍老人）与延期管理规范。"
+        },
+        {
+          "url": "https://mzj.beijing.gov.cn/art/2018/11/29/art_10690_504.html",
+          "publisher": "北京市民政局官网",
+          "tier": "S1",
+          "excerpt": "说明养老助残卡优待限于北京市域内地面常规公交免费，不包含地铁及定制/旅游公交。"
+        },
+        {
+          "url": "https://www.shanghai.gov.cn/nw12344/20240207/007114e744bc43e7a4cfecd422837f2a.html",
+          "publisher": "上海市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "明确上海自 2016 年 5 月起取消 70 岁以上免费乘车制度，改为仅向上海户籍 65 岁以上老人发放老年综合津贴。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "other_cities_foreign_passport_free_bus_uniform"
+      ]
+    },
+    {
+      "id": "senior.rail.lower-berth-and-senior-seating-12306",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "railway_senior_seating",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "12306 针对 60 岁及以上长者的「自动优先配售下铺」与高铁靠过道选座实操",
+      "title_en": "China Railway 12306 — Automatic Lower-Berth Priority for Seniors 60+ & Aisle Seating Strategy",
+      "summary_zh": "在卧铺余票充足的情况下，铁路 12306 售票系统会自动识别年满 60 周岁的老年旅客（按实名核验证件出生日期，含已核验外国护照）并优先分配下铺；多人同行同一订单时，系统会自动尽量为长者与同行人分配相邻座位或铺位。乘坐日间高铁则可在 12306 在线选座优先勾选过道座（C/D），方便起身活动与往返卫生间。",
+      "summary_en": "When sleeper inventory permits, China Railway's 12306 system automatically recognizes verified passengers aged 60+ (by date of birth on verified IDs, including foreign passports) and prioritizes assigning lower berths; when traveling on the same order with companions, it also prioritizes adjacent seats or berths. On daytime high-speed trains, passengers can select aisle seats (C or D) online for easier mobility and restroom access.",
+      "applicability": {
+        "who": "年满 60 周岁及以上在中国乘坐卧铺列车或高速动车组的银发旅客（含已实名核验的外国护照旅客）",
+        "when": "全年全国铁路 12306 官方渠道购票",
+        "conditions": [
+          "下铺自动优先配售前提为提交订单时该车次对应席别仍有下铺余票",
+          "带有“铺”字标识的部分车次另支持旅客在 12306 在线自主选铺"
+        ],
+        "limitations": [
+          "若在春运、五一、国庆等高峰期临近发车购票且下铺已售罄，系统无法保证必定分配到下铺",
+          "在线选座不支持直接指定紧邻卫生间的具体排号，仅支持字母席位偏好（如二等座 C/D 靠过道，一等座 C/D 靠过道）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前 15 天车票开售第一时间登录 12306 App（外籍旅客可使用英文版并提前完成护照在线核验），将长者与同行亲友放在【同一笔订单】内提交，以触发“60 岁优先下铺 + 同行连座”系统算法。",
+        "预订夜班动卧或普速卧铺时，优先选择 4 人包厢软卧（Soft Sleeper）或 2 人高级软卧，并在带“铺”字标识车次中直接确认下铺。",
+        "预订日间高铁时，长者优先勾选二等座/一等座的 C 或 D 靠过道席位（一等座 2+2 布局空间更宽敞，对银发长者更为舒适）。",
+        "若使用 12306 中文 App 自行操作，可在“我的”页面切换至大字体、简明布局的“敬老版”界面。"
+      ],
+      "actionable_steps_en": [
+        "Book as soon as tickets open (15 days before departure) via the 12306 app with a pre-verified passport, placing senior travelers and companions in the SAME order to trigger automatic 60+ lower-berth priority and adjacent seating.",
+        "For overnight journeys, prefer 4-berth Soft Sleepers or 2-berth Deluxe Sleepers over open 6-berth Hard Sleepers, and confirm lower berths on trains marked with online berth selection.",
+        "On daytime high-speed trains, select aisle seats (C or D) and consider First Class (2+2 layout) for wider legroom and easier standing/walking.",
+        "Chinese-reading seniors using the Chinese 12306 app can toggle 'Senior Mode' (敬老版) for larger fonts and simplified navigation."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿将 60 岁长者与陪同子女拆成两笔独立订单购买，否则系统不会联动分配相邻铺位/座位。",
+        "普速硬卧上铺爬梯陡峭且无护栏抓握难度大，若下铺已售罄切勿勉强为高龄长者硬买上铺，应优先改选日间高铁或候补下铺。"
+      ],
+      "structured_facts": {
+        "auto_lower_berth_age_threshold": 60,
+        "companion_adjacent_allocation": true,
+        "online_berth_selection_indicator": "铺",
+        "recommended_hsr_aisle_letters": [
+          "C",
+          "D"
+        ],
+        "ticket_presale_window_days": 15,
+        "foreign_passport_online_berth_selection_ui_parity": null
+      },
+      "sources": [
+        {
+          "url": "https://news.cctv.com/2021/03/12/ARTI2zp6kUAQVdlaAFrtkNlE210312.shtml",
+          "publisher": "央视网（CCTV）",
+          "tier": "S2",
+          "excerpt": "报道铁路 12306 针对年满 60 周岁老年旅客自动优先配售下铺及同行人相邻席位分配便民机制。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/regist/init",
+          "publisher": "中国铁路 12306 官网",
+          "tier": "S1",
+          "excerpt": "12306 官方注册与外国护照证件录入规范入口。"
+        },
+        {
+          "url": "https://wb.beijing.gov.cn/home/index/wsjx/202401/t20240115_3535596.html",
+          "publisher": "北京市人民政府外事办公室官网",
+          "tier": "S1",
+          "excerpt": "说明外籍旅客在 12306 在线核验外国护照并直接购买铁路车票操作指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "foreign_passport_online_berth_selection_ui_parity"
+      ]
+    },
+    {
+      "id": "senior.rail.12306-senior-points-and-booking-support",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "railway_senior_loyalty_boundary",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "12306「铁路畅行」60 岁以上老年常旅客 15 倍积分政策与外籍护照适用边界实核",
+      "title_en": "12306 Senior Frequent Traveler 15x Points Policy — Crucial ID Distinction (Permanent Residence vs. Tourist Passport)",
+      "summary_zh": "国铁集团推出年满 60 周岁「铁路畅行」常旅客会员乘车享票面金额 15 倍积分（普通会员为 5 倍，首次累积满 10,000 积分后按 100 积分抵 1 元兑换车票）。但经实核官方公告，该会员证件范围明确列明居民身份证、港澳台证件及「外国人永久居留身份证」，普通短期外籍旅游护照并不直接适用该 15 倍积分计划；外籍长者仍可同等使用车站人工现金窗口与无障碍服务。",
+      "summary_en": "China State Railway Group offers 15x ticket-value loyalty points (vs. 5x standard; 100 points = 1 RMB once 10,000 points are reached) for 'Railway Changxing' frequent-traveler members aged 60+. Crucially, official notices list eligible documents as PRC Resident ID, Hong Kong/Macau/Taiwan permits, and Foreign Permanent Resident ID Card—meaning ordinary short-term foreign tourist passports are NOT covered by this 15x points tier. Foreign seniors still enjoy full access to staffed station windows (accepting cash/cards) and priority services.",
+      "applicability": {
+        "who": "年满 60 周岁及以上搭乘中国铁路的外籍永居持卡人（可享 15 倍积分）与短期外国护照游客（不享 15 倍积分）",
+        "when": "2025 年 4 月 1 日起实施并延续至 2026 年现行规则",
+        "conditions": [
+          "享受 15 倍积分须先在 12306 激活成为“铁路畅行”常旅客会员且持法定适用证件（含外国人永久居留身份证）",
+          "积分首次累积达 10,000 分时具备兑换资格，按 100 积分 = 1 元抵扣指定车次票款"
+        ],
+        "limitations": [
+          "持普通外国短期旅游护照（无中国永居五星卡）的外籍银发游客，不可假设能注册并享受 15 倍老年积分",
+          "全国铁路人工售票窗口依法保留现金支付通道，方便不熟悉移动支付的外籍长者购票改签"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若外籍长者持有《外国人永久居留身份证》（五星卡）且年满 60 周岁，在购票乘车前务必先于 12306 App 激活“铁路畅行”常旅客会员，即可自动按票面 15 倍累积积分。",
+        "若外籍长者仅持普通外国短期旅游护照，无需在 12306 反复尝试注册常旅客积分账户，直接正常购票并利用 60+ 自动优先下铺与重点旅客预约服务即可。",
+        "不习惯线上退改签的外籍长者，可携护照原件前往任意火车站人工售票窗口办理购票、改签、退票及现金支付。"
+      ],
+      "actionable_steps_en": [
+        "If the senior traveler holds a Chinese Foreign Permanent Resident ID Card and is 60+, activate 'Railway Changxing' membership in the 12306 app before boarding to earn 15x points.",
+        "If traveling on an ordinary foreign tourist passport without Chinese Permanent Residence, skip the loyalty signup and focus on 60+ automatic lower-berth priority and Priority Passenger assistance.",
+        "Seniors uncomfortable with mobile apps can buy, change, or refund tickets in person with their original passport (including RMB cash payment) at any staffed station ticket window."
+      ],
+      "pitfalls_or_warnings": [
+        "严防部分自媒体将“60 岁 15 倍积分”误传为“外籍老人坐高铁享 85 折现金优惠”：该政策本质为乘车后返积分（并非购票直接立减），且仅限适用证件会员。",
+        "积分有效期内未达 10,000 分门槛将无法首次起兑，短期单次出行价值有限。"
+      ],
+      "structured_facts": {
+        "senior_points_multiplier": 15,
+        "standard_member_multiplier": 5,
+        "first_redemption_threshold_points": 10000,
+        "points_to_cny_rate": "100积分 = 1元人民币",
+        "foreign_permanent_resident_id_eligible": true,
+        "ordinary_foreign_tourist_passport_eligible": false,
+        "station_cash_ticket_window_retained": true,
+        "future_expansion_to_ordinary_foreign_passport": null
+      },
+      "sources": [
+        {
+          "url": "https://www.news.cn/politics/20250317/781c6b45d2bb43c9bacf7d3bb72a1c94/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "2025 年 3 月权威发布国铁集团 60 周岁及以上老年常旅客会员 15 倍积分政策，明确列举适用证件含身份证、港澳台证件及外国人永久居留身份证。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/specialKeyPassengers.html",
+          "publisher": "中国铁路 12306 官网",
+          "tier": "S1",
+          "excerpt": "官方确认老年及行动不便旅客在线下 12306 服务台与车站窗口可获同等人工帮扶。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "future_expansion_to_ordinary_foreign_passport"
+      ]
+    },
+    {
+      "id": "senior.pacing.multi-city-low-fatigue-itinerary",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "itinerary_pacing",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "xian",
+        "hangzhou",
+        "chengdu"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍银发长者赴华慢节奏防疲劳行程设计原则（城市选型、日均强度与高铁替代短途航班）",
+      "title_en": "Low-Fatigue Multi-City Itinerary Pacing for Foreign Senior Travelers in China",
+      "summary_zh": "综合 Reddit r/chinatravel 与 r/chinalife 携年迈父母游华的实测经验，外籍长者赴华最常见的耗竭诱因并非安全问题，而是“低估中国核心景点与地铁站的物理尺度”。最佳实践为：单城连住 3–4 晚、每日只排 1 个大型景点 + 下午回酒店休整、城际 4–5 小时以内优先搭高铁一等座替代安检冗长的国内航班、优先组合北京/上海/西安/杭州/成都等平地资源丰富城市，并严格避开五一/国庆黄金周与酷暑寒潮。",
+      "summary_en": "Traveler reports across r/chinatravel and r/chinalife consistently find that exhaustion—not safety—is the top risk for senior visitors in China, driven by underestimating the vast physical scale of attractions and subway interchanges. Best practices include staying 3–4 nights per city, limiting plans to one major landmark per morning with afternoon rest, choosing First Class high-speed rail over short domestic flights (for journeys under 4–5 hours), favoring flatter hubs (Beijing, Shanghai, Xi'an, Hangzhou, Chengdu), and avoiding May Day/National Day Golden Weeks and peak summer heat.",
+      "applicability": {
+        "who": "60 岁以上外籍银发自由行旅客及陪同父母出行家庭",
+        "when": "春秋季（4–5 月避开五一、9 月中下旬至 11 月初避开国庆）为最适宜慢游窗口",
+        "conditions": [
+          "每日核心步行规划建议控制在 1 个超大景区（故宫/颐和园/兵马俑单点即易达 8,000–12,000 步）",
+          "城市内优先利用滴滴点对点直达替代长距离地铁地下换乘"
+        ],
+        "limitations": [
+          "本条目为外籍社区真实实践经验归纳（S3），个体体能差异极大，行程密度须以长者本人日常步行能力为基准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按“每城至少 3–4 晚、10–14 天最多涵盖 2–3 座城市”的上限编排路线，拒绝“7 天打卡 5 城”的拉练式行程。",
+        "每日采用“上午 1 个核心景点 + 午餐后回酒店午休 1.5–2 小时 + 傍晚平缓河畔/美食街散步”的节奏，把高体力消耗景点（如故宫、长城）间隔安排。",
+        "城际跨省优先选用 2–5 小时高铁一等座（如北京—西安、北京—上海、上海—杭州/苏州），免去机场提前 2 小时值机与远郊往返奔波。",
+        "酒店优先选在景区或核心商圈附近、带电梯与无烟安静楼层的品牌酒店，方便长者随时回房休息。"
+      ],
+      "actionable_steps_en": [
+        "Cap itineraries at 2–3 cities per 10–14 day trip (minimum 3–4 nights per city) to avoid constant packing and transit fatigue.",
+        "Follow a 'one major morning sight + 1.5–2 hour hotel rest after lunch + gentle evening stroll' rhythm, placing high-effort days (Forbidden City, Great Wall) on non-consecutive days.",
+        "Favor First Class high-speed rail over domestic flights for 2–5 hour corridors (e.g., Beijing–Xi'an, Beijing–Shanghai, Shanghai–Hangzhou/Suzhou) to skip early airport check-ins and remote airport transfers.",
+        "Book centrally located elevator-equipped hotels so seniors can easily return mid-day for rest."
+      ],
+      "pitfalls_or_warnings": [
+        "切忌将张家界天门山/武陵源、黄山、重庆魔幻阶梯与华山等重度爬坡目的地连续堆叠在银发首游行程中。",
+        "中国 7–8 月江南与京津冀常现 35–40°C 高温高湿，五一（5 月 1–5 日）与国庆（10 月 1–7 日）景区极度拥挤，银发团应尽量避开。"
+      ],
+      "structured_facts": {
+        "recommended_max_major_sights_per_day": 1,
+        "recommended_min_nights_per_city": 3,
+        "preferred_intercity_mode_under_5h": "高铁一等座（High-Speed Rail First Class）",
+        "best_shoulder_seasons": [
+          "4月（避开清明）",
+          "5月中旬后（避开五一）",
+          "9月中下旬",
+          "10月中旬至11月初（避开国庆）"
+        ],
+        "recommended_peak_periods_to_avoid": [
+          "春节假期",
+          "五一黄金周",
+          "7-8月暑期酷暑",
+          "国庆黄金周"
+        ],
+        "private_driver_city_day_rate_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1mmqujn/travel_to_china_with_seniors_best_itinerary/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "携银发长者赴华行程设计经验：每日最多 1 个主景点、高铁替代短途航班及避免过度排程。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1u3jpoj/good_destinations_for_seniors_relatively/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "对比杭州西湖、西安、上海等平缓友好城市与张家界、重庆等陡坡山地对长者的体力要求。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1f001ef/travelling_with_elderly/",
+          "publisher": "Reddit r/chinalife",
+          "tier": "S3",
+          "excerpt": "分享带年迈长辈在华用滴滴点对点接驳减少地铁步行及规划坐便卫生间的实用策略。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "private_driver_city_day_rate_cny"
+      ]
+    },
+    {
+      "id": "senior.accessibility.museum-audio-guides-seating-and-restrooms",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "on_site_comfort_and_restrooms",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "xian",
+        "hangzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "银发旅客在华核心痛点应对：坐便马桶（西式厕位）寻找规律、电瓶车省力动线与英文导览器",
+      "title_en": "Senior Comfort Playbook — Locating Western Sit-Down Toilets, Park Shuttles & Multilingual Audio Guides",
+      "summary_zh": "外籍银发旅客在华最常见的日常困扰是户外景点及老旧公厕普遍以蹲便为主，对膝关节、髋关节或平衡能力较弱的长者极不友好。实操规律：大型景区与地铁站的「第三卫生间 / 无障碍卫生间」几乎必然配备带扶手的坐式马桶，此外品牌酒店大堂、大型购物中心、高铁车厢及连锁咖啡馆均稳定配备坐便器；同时善用景区内部电瓶车与官方多语种语音导览可大幅减少站立与走回头路时间。",
+      "summary_en": "A top daily hurdle for foreign seniors in China is that outdoor parks and older public restrooms predominantly use squat toilets, posing balance and knee-strain challenges. Reliable strategy: the 'Accessible / Third Restroom' (无障碍卫生间 / 第三卫生间) at major attractions and metro stations almost always contains a Western sit-down toilet with grab bars; upscale hotel lobbies, modern shopping malls, high-speed trains, and international coffee chains also reliably offer sit-down toilets. Pairing inner-park shuttles with official audio guides further cuts standing fatigue.",
+      "applicability": {
+        "who": "存在膝髋不便、无法使用蹲便器或需要频繁歇脚的银发外籍旅客",
+        "when": "全年全境旅游日间活动",
+        "conditions": [
+          "景区与街区公厕卫生纸供应并不稳定，务必每日随身携带便携纸巾包与免洗洗手液",
+          "景区内观光摆渡车/电瓶车大多需现场扫码或现金另购小额车票"
+        ],
+        "limitations": [
+          "传统老城区胡同、部分中小餐馆及乡镇公路服务区可能完全没有坐式马桶，须提前在出发酒店或邻近商场解决",
+          "本条目结合社区高频实测经验（S3），具体厕所设施以现场维护状态为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "进入景区、博物馆或地铁站公厕时，优先寻找标有轮椅/家庭图标的“无障碍卫生间 / 第三卫生间”（几乎均配坐式马桶及防滑扶手），无需勉强进入常规蹲厕隔间。",
+        "城市漫步途中需找坐式卫生间时，优先就近进入大型现代化购物中心、国际品牌酒店一层大堂或星巴克等连锁咖啡门店。",
+        "每日出门随身携带小包干纸巾、湿巾与零钱，并在手机保存中文提示卡“请问哪里有坐便器（马桶）或无障碍卫生间？”。",
+        "游览超大景区（兵马俑、颐和园、西湖等）时，见景区正规电瓶车或摆渡船果断乘坐，并在故宫/上海博物馆等场馆入口租用英文智能语音导览器以便自主掌握停顿与休息节奏。"
+      ],
+      "actionable_steps_en": [
+        "At attractions, museums, and metro stations, look immediately for the wheelchair/family-signed 'Accessible / Third Restroom', which nearly always provides a Western sit-down toilet with grab bars.",
+        "During city walks, plan restroom breaks around modern shopping malls, upscale hotel lobbies, or international coffee chains for reliable sit-down toilets.",
+        "Carry pocket tissues and hand sanitizer every day, and keep a saved Chinese note asking: 'Where is a sit-down toilet or accessible restroom?'",
+        "Use official electric park shuttles/boats at sprawling sites and rent official English audio guides at museums so seniors can rest and pace themselves independently."
+      ],
+      "pitfalls_or_warnings": [
+        "部分户外景区公厕门口会张贴提醒老年人久蹲起立防头晕的安全告示，膝关节或血压敏感长者切忌勉强使用无扶手蹲厕。",
+        "部分无障碍卫生间偶尔被上锁防杂物占用，遇锁门可直接请保洁员或工作人员协助开启。"
+      ],
+      "structured_facts": {
+        "reliable_western_toilet_locations": [
+          "景区/地铁无障碍卫生间（第三卫生间）",
+          "中高端酒店大堂",
+          "现代化大型购物中心",
+          "国际连锁咖啡馆",
+          "高铁动车组无障碍卫生间"
+        ],
+        "carry_own_tissue_recommended": true,
+        "english_audio_guides_available_at_major_museums": true,
+        "average_museum_audio_guide_fee_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1f001ef/travelling_with_elderly/",
+          "publisher": "Reddit r/chinalife",
+          "tier": "S3",
+          "excerpt": "详述带老年人在华寻找西式坐便马桶的商场/酒店/连锁咖啡策略及提前规划路线经验。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1mmqujn/travel_to_china_with_seniors_best_itinerary/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "讨论中国大型景点尺度、坐厕分布与利用景区摆渡/轮椅协助减少长者疲劳的实操经验。"
+        },
+        {
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/service/",
+          "publisher": "上海博物馆官网",
+          "tier": "S1",
+          "excerpt": "确认官方观众服务台提供轮椅借用与智能终端语音导览租借。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "average_museum_audio_guide_fee_cny"
+      ]
+    },
+    {
+      "id": "senior.emergency.120-and-public-international-medical-card",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "nonclinical_emergency_navigation",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "chengdu",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "银发旅客在华 120 急救与公立三甲国际医疗部行政紧急联络卡（严格非临床）",
+      "title_en": "Senior Travelers in China — 120 Emergency & Public Tertiary International Medical Dept Administrative Contact Card (Strictly Non-Clinical)",
+      "summary_zh": "本条目仅提供行政导航与公开急救/预约入口，严禁任何临床诊断或用药建议。突发危急重症须第一时间拨打全国医疗急救热线 120（或就近前往公立医院 24 小时急诊科，急救遵循“先救治、后补办手续”）；非危急日常就医可预约四大门户公立三甲国际医疗部公开窗口：北京协和国际医疗部（010-69156698 / 010-69156699）、上海华山/瑞金国际医疗试点（经上海市政府英文网查询）、广州中山一院国际部（020-87332200 转 8225）及成都华西医院综合咨询（028-85422114）。",
+      "summary_en": "Strictly non-clinical administrative navigation only (zero diagnostic, drug, or dosage guidance). For acute life-threatening emergencies, dial 120 nationwide or proceed straight to the nearest 24/7 public hospital Emergency Department (ER). For non-urgent scheduled care, public Grade-A Tertiary international departments include Beijing PUMCH IMS (010-69156698 / 010-69156699), Shanghai's designated public international medical hospitals (e.g., Huashan/Ruijin via english.shanghai.gov.cn), Guangzhou FAH-SYSU (020-87332200 ext. 8225), and Chengdu West China Hospital (028-85422114).",
+      "applicability": {
+        "who": "在华旅行的外籍银发长者及随行照护家属（行政联络与就医准备用途）",
+        "when": "120 与公立急诊 7×24 小时；公立国际医疗部一般为常规预约制门诊时段",
+        "conditions": [
+          "所有院方建档、就诊与急诊登记均须携带有效护照原件",
+          "公立医院国际医疗部实行市场调节价且不纳入中国基本医保，需自费或提前核对国际商业旅行医疗保险直付/理赔要求"
+        ],
+        "limitations": [
+          "国际医疗部多为日间预约制，切勿在突发急重症时等待国际部预约而延误 120 或急诊抢救",
+          "本条目严格排除一切临床诊疗、疾病判断与药物剂量指导，任何个人慢性病出行准备与常备药携行须在出发前直接向本国执业医师咨询"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出行前准备一张中英文双语「行政应急联络卡」随身放于护照夹内，注明：本人护照姓名/号码、居住酒店中文全称与详细地址、本国及在华紧急联系人电话、国际旅行医疗保险公司 24 小时全球救援电话及保单号、以及由本国医师出具的既往病史与过敏史英文/中文对照摘要。",
+        "突发危及生命的紧急状况，立即拨打 120（接线时清晰报出中文酒店名或路名；可请酒店前台或身边中文路人协助报点），或直接乘车前往就近大型公立三甲医院 24 小时急诊科。",
+        "非危急情况需要英语友好门诊，按所在城市通过官方公开渠道预约：北京协和国际医疗部（010-69156698 / 010-69156699；北京 12345 英文就医指南 english.beijing.gov.cn）、上海华山/瑞金等官方名录（english.shanghai.gov.cn）、广州中山一院国际医疗部（020-87332200 转 8225）、成都华西医院总咨询（028-85422114）。",
+        "就诊缴费后妥善留存正规电子医疗票据、费用清单与加盖院方公章的英文/中文就诊记录，供回国向国际商业旅行保险理赔使用。"
+      ],
+      "actionable_steps_en": [
+        "Carry a bilingual Emergency Administrative Card in your passport sleeve listing your passport name/number, hotel name and full street address in Chinese characters, emergency family contacts, travel medical insurance policy number & 24/7 assistance hotline, and a physician-prepared summary of allergies/medical history.",
+        "For sudden acute emergencies, immediately dial 120 (ask hotel staff or a bystander to relay your exact Chinese address if needed) or head directly to the nearest major public hospital's 24/7 Emergency Department.",
+        "For non-urgent English-friendly outpatient appointments, contact official public hospital channels: Beijing PUMCH IMS (010-69156698 / 010-69156699; english.beijing.gov.cn), Shanghai's designated public international medical hospitals (english.shanghai.gov.cn), Guangzhou FAH-SYSU (020-87332200 ext. 8225), or Chengdu West China Hospital (028-85422114).",
+        "Retain official itemized medical invoices, receipts, and stamped discharge/visit summaries for travel insurance reimbursement."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁通过非官方中介或“号贩子”高价买号；本知识库严守商业中立，仅收录公立三甲官方公开窗口（official_only: true，partner_links: false）。",
+        "切勿在旅途中自行停用或调整本国执业医师开具的日常维持方案；跨境携带个人自用处方药须提前核对海关申报规范并保留原包装与英文处方证明。"
+      ],
+      "structured_facts": {
+        "compliance_boundary": "strictly_non_clinical_administrative_navigation_only",
+        "official_only": true,
+        "partner_links": false,
+        "national_medical_emergency_number": "120",
+        "public_ims_hotlines": {
+          "beijing_pumch_ims": "010-69156698 / 010-69156699",
+          "guangzhou_fah_sysu_ims": "020-87332200 转 8225",
+          "chengdu_west_china_general": "028-85422114"
+        },
+        "passport_required_for_registration": true,
+        "verified_consultation_fee_cny": null,
+        "direct_billing_insurer_live_roster": null
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/quickguideservices/medicalguide/index.html",
+          "publisher": "北京市人民政府官方英文网（english.beijing.gov.cn）",
+          "tier": "S1",
+          "excerpt": "官方发布北京 120 医疗急救电话、24 小时医院急诊、涉外国际医疗部名录及外卡/商保支付指引。"
+        },
+        {
+          "url": "https://www.pumch.cn/department_ims/detail/18647.html",
+          "publisher": "北京协和医院官网",
+          "tier": "S1",
+          "excerpt": "公布北京协和医院国际医疗部特约门诊预约电话 010-69156698 与官方总机 010-69156114。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20240923/85f2a95e516c42ce95643d1c9a39f59a.html",
+          "publisher": "上海市人民政府官方英文网（english.shanghai.gov.cn）",
+          "tier": "S1",
+          "excerpt": "介绍上海华山医院、瑞金医院等公立医院国际医疗旅游试点窗口及涉外服务。"
+        },
+        {
+          "url": "https://www.fahsysu.org.cn/en/basic/5855",
+          "publisher": "中山大学附属第一医院英文官网",
+          "tier": "S1",
+          "excerpt": "公布广州中山一院国际医疗部/特诊公开预约电话 (020) 87332200 转 8225 等行政入口。"
+        },
+        {
+          "url": "https://www.wchscu.cn/public/suggestions/442.html",
+          "publisher": "四川大学华西医院官网",
+          "tier": "S1",
+          "excerpt": "公布成都华西医院门诊综合咨询电话 028-85422114 及官方线上预约渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_consultation_fee_cny",
+        "direct_billing_insurer_live_roster"
+      ]
+    },
+    {
+      "id": "senior.community.pacing-stairs-and-packing-tips",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "community_senior_field_notes",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "xian",
+        "chengdu"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍银发旅客赴华实测装备与沟通清单：台阶古建、折叠拐杖凳、无现金备份与向导沟通",
+      "title_en": "Foreign Seniors in China Field Checklist — Historic Steps, Folding Cane-Stools, Cashless Backups & Guide Pacing",
+      "summary_zh": "据 Reddit r/chinatravel 与 r/chinalife 多位携 65–80 岁父母游华的外籍用户总结，行前细微准备往往决定整趟旅程的舒适度：包括防滑缓冲运动鞋（应对古建筑磨损光滑石板与阶梯）、轻便折叠手杖/拐杖凳、手机预先配置并验证好的支付宝与微信外卡免密、少量人民币现金备份（应对部分人工窗口），以及提前与包车司机或私导明确“拒绝赶点购物、每日步行上限与随时可歇脚”原则。",
+      "summary_en": "Travelers on r/chinatravel and r/chinalife who toured China with parents aged 65–80 emphasize small pre-trip preparations that transform comfort: grippy cushioned walking shoes for polished ancient flagstones, a lightweight folding cane or cane-stool, pre-verified Alipay/WeChat Pay accounts linked to foreign cards plus small RMB cash backup, and explicit upfront agreements with private drivers or guides establishing low-pressure pacing, zero shopping detours, and frequent seated rest breaks.",
+      "applicability": {
+        "who": "65 岁以上外籍银发长者及同行照护子女/伴侣",
+        "when": "全年适用（属社区经验分享，非官方政策）",
+        "conditions": [
+          "携带折叠手杖上飞机或高铁时，建议确认非锐利金属登山杖形态并按安检要求检查（常规医疗辅助手杖通常允许随身携带）",
+          "同行家属建议各自手机均绑定好支付宝/微信并保留一份长者护照首页纸质复印件作遗失备份"
+        ],
+        "limitations": [
+          "社区分享侧重自由行及包车散客场景，参团游客则需在报名合同中白纸黑字核实每日步数强度、索道含费及无购物条款"
+        ]
+      },
+      "actionable_steps_zh": [
+        "鞋履与助行装备：准备一双磨合充分、鞋底防滑抓地力强的平底运动鞋（古宫殿与老城青石板雨后极滑），膝部或腰背易疲劳者可携带轻便折叠助行手杖或便携折叠小坐凳。",
+        "支付与饮水细节：出发前在母国完成支付宝与微信外卡实名绑定并做小额测试；随身备少量 100/20/10 元人民币零钱；习惯温热饮水的长者可带轻型保温杯（中国高铁站、机场与博物馆普遍提供免费热水直饮）。",
+        "如聘请本地包车司机或英语私导，行前书面约定“严格按长者节奏随时停靠、不进任何返佣购物店、车辆尽量停靠景区最近正规落客点”。",
+        "将酒店中文名片与当日景点中文名打印在随身大字卡片上，万一与同行人走散可直接向警察、保安或酒店前台出示求助。"
+      ],
+      "actionable_steps_en": [
+        "Footwear & aids: Pack well-broken-in, high-grip walking shoes (worn flagstones become slippery in rain) plus a lightweight folding cane or compact folding seat-cane if standing is tiring.",
+        "Payments & hydration: Verify foreign-card Alipay and WeChat Pay before departing home, keep modest RMB cash notes on hand, and carry a light insulated flask (free hot drinking water dispensers are ubiquitous in Chinese airports, trains, and museums).",
+        "If hiring a private car or guide, confirm in writing: unhurried senior pacing, closest lawful drop-off points, and strictly zero commissioned shopping stops.",
+        "Carry a large-print card showing the hotel's Chinese name, address, and phone number in case companions are briefly separated."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在景区门口临时雇佣非正规拉客人员包车或带路，不仅节奏不可控，更易陷入高价玉石/茶叶购物陷阱。",
+        "本条目为外籍旅客社区经验汇总（S3），涉及任何个人身体状况或慢病出行适配须在出发前遵从本国执业医师建议。"
+      ],
+      "structured_facts": {
+        "free_hot_water_dispensers_common_in_transit": true,
+        "recommended_shoe_feature": "高防滑抓地平底运动鞋",
+        "large_print_chinese_hotel_card_recommended": true,
+        "standard_private_guide_senior_tip_norm_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1f001ef/travelling_with_elderly/",
+          "publisher": "Reddit r/chinalife",
+          "tier": "S3",
+          "excerpt": "外籍家庭分享带老年父母在华应对古建台阶、鞋履选择、私导沟通节奏与卫生间规划的一手体验。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1mmqujn/travel_to_china_with_seniors_best_itinerary/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "分享带银发父母游华时利用包车、轮椅协助与精简每日行程避免体力透支的实战经验。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "standard_private_guide_senior_tip_norm_cny"
+      ]
+    },
+    {
+      "id": "senior.booking.foreign-passport-museum-and-park-entry-lanes",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "senior_passport_entry_logistics",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "xian",
+        "hangzhou",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍长者持外国护照在热门景区与博物馆的人工核验、爱心通道与实名一致规范",
+      "title_en": "Foreign Seniors Entering Major Attractions — Passport Name Matching, Manual Lanes & Care Channels",
+      "summary_zh": "中国一线与热门 5A 景区普遍采用中国二代身份证直刷闸机，但绝大多数闸机需将外籍护照引导至「人工核验通道 / 护照专用通道」或「老年人爱心通道」（如故宫午门爱心通道、成都大熊猫基地护照专用通道、杭州灵隐飞来峰 70+ 绿色通道）。预约录入姓名拼写与顺序必须与护照机读区完全一致，且入园必须携实体护照原件。",
+      "summary_en": "While China's major attractions optimize automated turnstiles for Chinese national ID cards, foreign seniors are routed through dedicated 'Manual / Passport Lanes' or 'Senior Care Lanes' (such as the Palace Museum Meridian Gate Care Lane, Chengdu Panda Base Passport Lane, and Hangzhou Lingyin 70+ Green Lane). Name spelling and order during online booking must match the passport exactly, and the original physical passport is mandatory at entry.",
+      "applicability": {
+        "who": "持外国护照在华预约并进入博物馆、公园及 5A 景区的 60+/65+/70+ 外籍长者",
+        "when": "全年适用",
+        "conditions": [
+          "线上预约填写的证件号码、英文姓与名（含空格与顺序）必须与实体护照个人信息页严格一致",
+          "现场验票只认有效护照原件（或外国人永久居留身份证原件），手机拍照截图原则上不予放行"
+        ],
+        "limitations": [
+          "若随行亲友为中国籍使用身份证自动闸机，长者持外国护照须改走旁侧人工/护照通道，双方可在闸机内侧提前约定会合点以免失散"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在线为外籍长者填报任何景区或博物馆实名预约单时，严格逐字对照实体护照核对护照号、姓（Surname）、名（Given Name）及出生日期（系统依出生日期核定 60/65/70 岁资格）。",
+        "如发现微信小程序对外国护照或境外手机号兼容性不佳，第一时间切换至场馆官方英文网页端（如故宫 intl.dpm.org.cn、国博 pcticket.chnmuseum.cn/museum-en/）。",
+        "抵达景区检票口后，直接向身着制服的检票员展示护照原件并询问“Passport / Senior Lane”，走人工通道或爱心通道核验，切勿在仅限二代身份证的自助闸机前长时间空等。",
+        "与同行家人约好“如分走不同闸机，统一在闸机后方 5 米处等候会合”。"
+      ],
+      "actionable_steps_en": [
+        "When submitting any attraction or museum reservation, enter the passport number, exact surname/given name, and date of birth precisely as printed on the passport (age eligibility is checked against DOB).",
+        "If a Chinese WeChat mini-program rejects a foreign passport or phone number, switch to the venue's official English web portal (e.g., intl.dpm.org.cn for the Palace Museum, pcticket.chnmuseum.cn/museum-en/ for NMC).",
+        "At entrance gates, show your physical passport to uniformed staff and proceed directly to the Passport/Manual or Senior Care Lane rather than queueing at Chinese-ID-only e-gates.",
+        "If family members use different gate types, agree beforehand to regroup immediately inside the turnstiles."
+      ],
+      "pitfalls_or_warnings": [
+        "预约时把姓与名填反、漏填中间名或输错一位护照字母，极易导致现场人工核验失败且热门场馆当日无余票可补。",
+        "部分热门景点（如故宫、天安门广场、兵马俑）实行多重安检与核验，切勿将护照遗忘在酒店保险箱内。"
+      ],
+      "structured_facts": {
+        "physical_passport_required": true,
+        "photo_copy_accepted_at_gate": false,
+        "dedicated_passport_or_care_lanes_examples": [
+          "故宫午门爱心通道",
+          "成都大熊猫基地护照及其他证件通道",
+          "杭州灵隐飞来峰 70+ 绿色通道"
+        ],
+        "passport_egate_read_support_nationwide_pct": null
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/12345hotline/faqs/all/202506/t20250620_4117980.html",
+          "publisher": "北京市人民政府官方英文网（12345 热点答复）",
+          "tier": "S1",
+          "excerpt": "2025 年 6 月官方说明外籍观众使用护照原件通过国际版入口预订并核验进入故宫博物院规则。"
+        },
+        {
+          "url": "https://pcticket.chnmuseum.cn/museum-en/",
+          "publisher": "中国国家博物馆英文票务官网",
+          "tier": "S1",
+          "excerpt": "面向外籍观众的官方英文实名预约与护照核验入馆系统。"
+        },
+        {
+          "url": "https://m.panda.org.cn/cn/pandavalley/tickets/",
+          "publisher": "成都大熊猫繁育研究基地官网",
+          "tier": "S1",
+          "excerpt": "载明 60 岁以上持外国护照长者核验护照原件经专用通道入园安排。"
+        },
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2026-12/01/content_9378999.htm",
+          "publisher": "杭州政协/杭州市官方发布平台",
+          "tier": "S1",
+          "excerpt": "载明 70 周岁及以上长者凭有效证件原件走绿色通道免预约入园。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "passport_egate_read_support_nationwide_pct"
+      ]
+    },
+    {
+      "id": "senior.hospitality.hotel-accessibility-and-senior-room-requests",
+      "domain": "accessibility_senior_solo",
+      "subtopic": "senior_accommodation_standards",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "银发外籍旅客在华酒店接待权益（不得以无涉外资质拒收）与适老化选房核查",
+      "title_en": "Senior Foreign Travelers' Hotel Rights (No Refusal Policy) & Age-Friendly Room Checklist",
+      "summary_zh": "依据公安部、商务部、国家移民管理局 2024 年联合回应及《出境入境管理法》第 39 条，中国境内旅馆业不得以“无涉外资质”为由拒绝接待外籍旅客，入住时由酒店前台依法完成 24 小时内住宿登记即可。对银发长者而言，选房应优先确认有全楼直梯、无浴缸高跨门槛的步入式淋浴间、防滑垫与近电梯低楼层，避免入住无电梯的历史老宅或步梯民宿。",
+      "summary_en": "Under joint 2024 guidance from China's Ministry of Public Security, Ministry of Commerce, and National Immigration Administration (alongside Article 39 of the Exit and Entry Administration Law), hotels in China may not refuse foreign guests on the grounds of lacking 'foreign-guest qualification,' and the hotel handles mandatory 24-hour registration at check-in. For senior travelers, prioritize properties with full elevator access, walk-in showers (avoiding high tub walls), non-slip mats, and quiet rooms close to elevators rather than walk-up heritage guesthouses.",
+      "applicability": {
+        "who": "在中国城市及景区周边入住酒店或合规旅馆的外籍银发长者",
+        "when": "全年适用",
+        "conditions": [
+          "办理入住须出示每位入住人的有效护照原件供前台扫描上传至公安住宿登记系统",
+          "如入住非旅馆类私人住宅或亲友家，须在抵达后 24 小时内通过国家移民局线上平台（NIA 12367）或派出所完成临时住宿登记"
+        ],
+        "limitations": [
+          "尽管政策明确不得以无涉外资质拒收，部分偏远县城或低价小型旅社仍可能因前台不熟悉护照录入或缺乏英语服务造成办理缓慢，银发旅客仍优先选正规连锁或星级酒店",
+          "古镇特色客栈与老城四合院多为无电梯木质楼梯或高门槛，不适合膝关节及平衡功能较弱的长者"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预订酒店时优先选择现代中高星连锁或国际品牌酒店，明确筛查“电梯直达客房层”“干湿分离步入式淋浴（非浴缸跨入）”及“24 小时前台”。",
+        "预订备注中用中英文写明需求：“长者入住，请安排靠近电梯、安静禁烟房间，并提供浴室防滑垫/淋浴凳（如有）”。",
+        "抵达前台时直接递交护照原件，由酒店依法在 24 小时内完成公安住宿登记；如需后续签证延期或备案，可请前台顺手打印一份《境外人员临时住宿登记表》。",
+        "如在合规酒店无故遭遇以“不接待外宾”为由拒住，可即时拨打当地 12345 政务热线或国家移民管理局 12367 咨询反映。"
+      ],
+      "actionable_steps_en": [
+        "Choose modern mid-to-upscale chains or international brands with full elevator access, walk-in showers (avoiding high-walled bathtubs), and 24-hour reception.",
+        "Add a bilingual booking note requesting a quiet, non-smoking room near the elevator plus a non-slip bathroom mat or shower stool if available.",
+        "Present original passports for every guest at check-in so the hotel files mandatory 24-hour registration automatically; request a printed registration slip if needed for visa errands.",
+        "If an otherwise lawful hotel refuses check-in citing lack of foreign-guest eligibility, contact local hotline 12345 or the 24/7 NIA 12367 platform for guidance."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在古镇或景区老宅仅凭漂亮照片预订民宿，很多二三层木楼既无电梯又伴随陡窄楼梯与潮湿石阶，对银发长者跌倒风险极高。",
+        "部分酒店默认不提供浴室防滑垫或需单独向客房部索取，入住第一晚洗澡前务必先检查地面防滑与夜间起夜地脚灯。"
+      ],
+      "structured_facts": {
+        "hotels_may_refuse_for_no_foreign_license": false,
+        "legal_registration_window_hours": 24,
+        "legal_basis": "《中华人民共和国出境入境管理法》第39条；2024年公安部/商务部/国家移民局联合回应",
+        "nationwide_online_registration_for_non_hotels": true,
+        "walk_in_shower_standard_in_all_hotels": null
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147423/n147478/n147715/c158241/content.html",
+          "publisher": "国家移民管理局英文官网（en.nia.gov.cn）",
+          "tier": "S1",
+          "excerpt": "载明《出境入境管理法》第 39 条旅馆住宿登记义务及非旅馆住所 24 小时内登记规定。"
+        },
+        {
+          "url": "https://english.www.gov.cn/services/visitchina/202603/21/content_WS69ce124cc6d00ca5f9a0a368.html",
+          "publisher": "中国政府网英文版（english.www.gov.cn）",
+          "tier": "S1",
+          "excerpt": "2026 年 3 月官方发布国家移民管理局全国统一境外人员线上住宿登记服务及 12367 平台入口。"
+        },
+        {
+          "url": "https://www.news.cn/government/20250716/b8ee6b49c5814c17b007815fd3f6b5d9/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "报道旅馆业不得以无涉外资质拒收外籍旅客及提升涉外住宿登记数字化便利化进展。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "walk_in_shower_standard_in_all_hotels"
+      ]
+    }
+  ]
+}

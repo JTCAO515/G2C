@@ -1,0 +1,1038 @@
+{
+  "version": 1,
+  "domain": "transit_hubs_240h",
+  "pack_id": "kb29-gba-hk-macau-crossings-ferries",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "transit240h.gba.hk-west-kowloon-hsr-colocation",
+      "domain": "transit_hubs_240h",
+      "subtopic": "hk_west_kowloon_hsr",
+      "cities": [
+        "hong_kong",
+        "shenzhen",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "香港西九龙高铁站「一地两检」完整动线：B1实名检票、B3双边检与截票时限",
+      "title_en": "Hong Kong West Kowloon High-Speed Rail Station Co-Location ('One Place, Two Checks'): B1–B4 Clearance Flow and Cutoffs",
+      "summary_zh": "广深港高铁香港西九龙站实行「一地两检」，离港旅客须在同一站内依次完成B1层实名验证与检票（开车前30分钟截止）、B1行李安检、B3层香港出境与内地入境双边检（香港入境处已全面取消旅客填写出入境申报表），再于B3候车区经开车前15分钟开放、5分钟关闭的检票闸机下至B4层月台登车。港铁建议普通旅客提前45-60分钟（最早可于开车前90分钟办理），持外国护照走人工通道或旺季出行须进一步提早。",
+      "summary_en": "Hong Kong West Kowloon Station operates co-location immigration clearance inside one complex. Departing passengers complete real-name ticket verification at B1 (strictly closes 30 minutes before departure), baggage security at B1, Hong Kong exit and Mainland entry immigration sequentially at B3 (HK Immigration abolished paper arrival/departure cards), then board at B4 via gates opening 15 minutes and closing 5 minutes prior to departure. MTR advises allowing 45–60 minutes (earliest entry 90 min prior), and longer for passport manual lanes or holidays.",
+      "applicability": {
+        "who": "搭乘广深港高速铁路往返香港西九龙站与中国内地各城市的全部中外旅客",
+        "when": "全年常规运营（节假日及周末高峰人流密集）",
+        "conditions": [
+          "实名验证及B1进站检票于列车开出前30分钟停止办理，逾期无法进站",
+          "乘车人必须携带购票时所用的原件护照或有效法定证件（不支持仅凭护照照片进站）"
+        ],
+        "limitations": [
+          "一旦错过B1层开车前30分钟截止时间，即使车票尚未发车也无法入闸通往B3边检",
+          "车厢行李尺寸及重量受广深港高铁跨境行李规定约束，超大行李须按规定办理托运"
+        ]
+      },
+      "actionable_steps_zh": [
+        "至少在列车发车前45-60分钟抵达西九龙站B1层票务大堂（持外国护照走人工台、周末节假日建议提前75-90分钟；办理240小时过境免签建议提前90-120分钟）。",
+        "在B1层凭购票护照原件经自助或人工通道完成实名验证及检票（务必在开车前30分钟前完成），随后通过X光行李安检。",
+        "乘扶梯下至B3层离港大堂，依次办理香港出境与内地入境边检手续（已提前在网上填报NIA外国人入境卡可大幅提速）。",
+        "通关后留在B3候车区留意车次检票口（开车前15分钟开放、5分钟关闭），验票下至B4月台登车。"
+      ],
+      "actionable_steps_en": [
+        "Arrive at West Kowloon Station B1 Ticketing Concourse at least 45–60 minutes before departure (75–90 minutes on weekends/holidays for passport manual counters; 90–120 minutes if applying for 240h TWOV).",
+        "Complete real-name verification and ticket check at B1 with your original passport strictly before the 30-minute pre-departure cutoff, then clear X-ray baggage screening.",
+        "Descend to B3 Departure Concourse to clear Hong Kong exit immigration followed by Mainland entry immigration (pre-filing the NIA digital arrival card speeds up clearance).",
+        "Wait in the B3 departure lounge until boarding gates open 15 minutes before departure (gates close 5 minutes prior) and proceed to B4 platforms."
+      ],
+      "pitfalls_or_warnings": [
+        "绝不可按内地普通高铁“提前15分钟到站”的习惯对待西九龙站——B1层检票口在开车前30分钟准时关闭！",
+        "香港与内地两地边检在B3层串联，任何一方排队拥堵都会直接压缩登车时间，持外国护照者务必避开贴线到达。"
+      ],
+      "structured_facts": {
+        "station_name": "Hong Kong West Kowloon Station (香港西九龙站)",
+        "clearance_mode": "Co-location (一地两检)",
+        "earliest_checkin_minutes_before_departure": 90,
+        "b1_verification_cutoff_minutes_before_departure": 30,
+        "b3_boarding_gate_open_minutes_before_departure": 15,
+        "b3_boarding_gate_close_minutes_before_departure": 5,
+        "hk_paper_arrival_departure_card_required": false,
+        "recommended_arrival_minutes": {
+          "regular_passport": "60-90",
+          "twov_240h_applicant": "90-120"
+        },
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.highspeed.mtr.com.hk/tc/guide/process-departure.html",
+          "publisher": "港铁高速铁路官网（MTR High Speed Rail）",
+          "tier": "S1",
+          "excerpt": "官方详述B1实名验证检票（开车前30分钟截止）、安检、B3双边检及开车前15分钟开闸/5分钟关闸全流程。"
+        },
+        {
+          "url": "https://www.highspeed.mtr.com.hk/res/pdf/Service_Guide_SC.pdf",
+          "publisher": "港铁高速铁路官方乘客指南（PDF）",
+          "tier": "S1",
+          "excerpt": "列明B1至B4楼层布局、跨境实名验证与持护照旅客提早到站建议。"
+        },
+        {
+          "url": "https://www.immd.gov.hk/publications/a_report_2024/tc/chapter3.html",
+          "publisher": "香港特别行政区入境事务处（ImmD）",
+          "tier": "S1",
+          "excerpt": "确认香港入境处已全面取消旅客填写及提交纸质出入境申报表安排。"
+        },
+        {
+          "url": "https://www.immd.gov.hk/publications/a_report_2023/sc/chapter3.html",
+          "publisher": "香港特别行政区入境事务处（ImmD）",
+          "tier": "S1",
+          "excerpt": "广深港高铁西九龙站管制站「一地两检」法定通关架构说明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.gba.hk-west-kowloon-240h-twov-entry-nov2025",
+      "domain": "transit_hubs_240h",
+      "subtopic": "hk_west_kowloon_240h_entry",
+      "cities": [
+        "hong_kong",
+        "shenzhen",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "香港西九龙站口岸240小时过境免签入境实操（2025年11月5日正式新增）",
+      "title_en": "Entering Mainland China via HK West Kowloon HSR Under 240-Hour Visa-Free Transit (Added Nov 5, 2025)",
+      "summary_zh": "自2025年11月5日起，广深港高铁西九龙站口岸正式纳入国家移民管理局240小时过境免签适用口岸（全国65口岸之一）。符合57国条件的旅客可持护照与240小时内前往第三国/地区（不得返回香港！例如经澳门、台湾或飞往外国）的联程客票，在B3层内地口岸区外国人专窗申办临时入境许可。港铁明确提醒：240h申请须现场审验，强烈建议至少提前90-120分钟到站。",
+      "summary_en": "Effective November 5, 2025, West Kowloon Station Port joined NIA's 65 designated 240-hour visa-free transit ports. Citizens of the 57 eligible countries departing Hong Kong by high-speed rail may apply at B3 Mainland Port Area foreign inspection counters if holding a confirmed ticket exiting Mainland China within 240 hours to a third country/region OTHER than Hong Kong (e.g., Macao, Taiwan, or an overseas flight). MTR strongly recommends arriving 90–120 minutes before departure.",
+      "applicability": {
+        "who": "拟从香港乘高铁入境内地并使用240小时过境免签的57国公民（如美国、墨西哥、印尼、越南等非30天单免国籍）",
+        "when": "2025年11月5日起生效，2026年现行有效",
+        "conditions": [
+          "因入境前始发地区为香港，离境内地的下一程目的地C绝不能是香港，须为澳门、台湾或第三国（如飞往新加坡/日本/美国等）",
+          "须持已确定日期和座位的离境联程机票、国际列车票或船票，建议随身携带打印版及内地酒店订单"
+        ],
+        "limitations": [
+          "西九龙站B3内地口岸区现场核审240h材料耗时显著长于普通通关，若在开车前60分钟内才到站极易误车",
+          "仅凭香港->深圳->香港往返高铁票无法使用240h过境免签"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实行程满足“香港 -> 乘高铁入境内地 -> 经65个适用口岸离境赴澳门/台湾/外国”逻辑（严禁香港进、香港出）。",
+        "出行前打印好离开中国内地的确认联程机票/船票/跨境车票及内地酒店预订单，并在线填报NIA外国人入境卡。",
+        "至少提前90-120分钟到达西九龙站B1完成检票安检，随后下至B3层先办香港出境，再前往内地口岸区“外国人240小时过境免签/临时入境许可”专用柜台接受查验。",
+        "获贴临时入境许可后迅速前往B3候车区登车（若遇审批耗时过长导致错过原车次，按跨境高铁规则办理改签）。"
+      ],
+      "actionable_steps_en": [
+        "Verify your route follows Hong Kong -> Mainland China (via West Kowloon HSR) -> Macao, Taiwan, or a third country (HK -> Mainland -> HK is strictly disqualified under 240h TWOV).",
+        "Print your confirmed onward ticket out of Mainland China plus hotel bookings, and pre-submit the NIA online arrival card.",
+        "Arrive at West Kowloon Station at least 90–120 minutes early, clear B1 verification/security and B3 Hong Kong exit, then proceed to the Mainland Port Area foreign inspection counter for 240h TWOV processing.",
+        "Once your Temporary Entry Permit is issued, proceed immediately to B3 boarding gates."
+      ],
+      "pitfalls_or_warnings": [
+        "最常见错误：购买“香港西九龙 -> 广州南”高铁票，同时打算3天后“广州南 -> 香港西九龙”回香港——这构成HK->内地->HK闭环，西九龙边检会依法拒绝240h过境免签！合法替代方案是改经横琴/港珠澳大桥离境赴澳门（HK->内地->Macau）或直接从广州/深圳飞往第三国。",
+        "如果您的护照本身享受中国30天单方面免签或互免签证（如英、加、澳、法、德、日、韩、新、泰、马等），在西九龙直接走30天免签即可往返香港，无需申请240h过境免签！"
+      ],
+      "structured_facts": {
+        "port_name": "West Kowloon Station Port (广深港高铁西九龙站口岸)",
+        "added_to_240h_twov_date": "2025-11-05",
+        "entry_region_counted_as": "Hong Kong SAR",
+        "hk_mainland_hk_loop_allowed_under_240h": false,
+        "hk_mainland_macau_allowed_under_240h": true,
+        "recommended_arrival_buffer_minutes": "90-120",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.highspeed.mtr.com.hk/res/pdf/China-240-Hr-Visa-Free-Transit-TC.pdf",
+          "publisher": "港铁高速铁路官方240小时过境免签指引（PDF）",
+          "tier": "S1",
+          "excerpt": "官方详述西九龙站B3内地口岸区240小时过境免签办理步骤、强烈建议提前90-120分钟到站及第三地区规则。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147413/c187308/content.html",
+          "publisher": "National Immigration Administration (English Portal)",
+          "tier": "S1",
+          "excerpt": "Effective November 5, 2025, West Kowloon Station Port was formally added to China's 240-hour visa-free transit port list."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.gba.sz-luohu-and-futian-rail-crossings",
+      "domain": "transit_hubs_240h",
+      "subtopic": "shenzhen_hk_rail_ports",
+      "cities": [
+        "shenzhen",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳罗湖口岸与福田口岸（落马洲支线）：通关时间、东铁线与深圳地铁无缝衔接",
+      "title_en": "Shenzhen Luohu & Futian (Lok Ma Chau Spur Line) Rail Crossings: Hours, MTR East Rail, and Shenzhen Metro Links",
+      "summary_zh": "罗湖口岸（06:30-24:00）与福田口岸/落马洲支线（06:30-22:30）是深港间唯一由香港港铁东铁线与深圳地铁直接轨道接驳的两大纯旅检陆路口岸。罗湖衔接深圳地铁1号线及深圳火车站（广深城际），福田衔接深圳地铁4号线与10号线（直抵福田CBD与深圳北高铁站）。两口岸实行两地两检且目前均不在240小时过境免签入境口岸名单内，适用30天免签、互免或持有效签证外籍旅客。",
+      "summary_en": "Luohu Port (06:30–24:00) and Futian / Lok Ma Chau Spur Line Port (06:30–22:30) are the two passenger-only land crossings directly connected to Hong Kong's MTR East Rail Line and Shenzhen Metro. Luohu connects to Shenzhen Metro Line 1 and Shenzhen Railway Station (Guangzhou–Shenzhen intercity); Futian connects to Shenzhen Metro Lines 4 and 10 (Futian CBD and Shenzhen North HSR). Neither port is a 240-hour TWOV entry port; foreign travelers must hold 30-day/mutual visa-free eligibility or a valid visa.",
+      "applicability": {
+        "who": "持有效中国签证或享30天单方面免签/互免签证、经港铁往返香港与深圳的外籍旅客",
+        "when": "罗湖 06:30-24:00；福田 06:30-22:30（如遇大型节假日延时以深港官方公告为准）",
+        "conditions": [
+          "港铁东铁线北行分岔前往“罗湖”和“落马洲（福田）”，上车前务必看清列车终点显示屏",
+          "两口岸均为“两地两检”，需先后经过香港管制站、跨境天桥与深圳边检大楼"
+        ],
+        "limitations": [
+          "罗湖与福田口岸均不可办理240小时过境免签入境（须改走西九龙高铁、港珠澳大桥、横琴、琶洲、蛇口/机场等适用口岸）",
+          "福田口岸22:30即闭关，晚间过境易扑空，22:00后应改选罗湖（至24:00）或皇岗（24小时）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在香港搭乘港铁东铁线北行：往深圳老城区/广深城际深圳站选“罗湖”终点车（06:30-24:00）；往福田CBD/会展中心/深圳北站选“落马洲”终点车直达福田口岸（06:30-22:30）。",
+        "持外国护照旅客在深港两侧走“访客/外国人”人工查验通道（已备案香港e道或内地快捷通道的常旅客除外），并提前填妥NIA线上入境卡。",
+        "过关进入深圳后，罗湖口岸地下直通地铁1号线“罗湖站”并步行可达深圳火车站；福田口岸直通地铁4号线与10号线“福田口岸站”。"
+      ],
+      "actionable_steps_en": [
+        "Board the northbound MTR East Rail Line in Hong Kong, checking platform signs carefully for 'Lo Wu' (06:30–24:00, linking to Luohu & Shenzhen Railway Station) vs. 'Lok Ma Chau' (06:30–22:30, linking to Futian CBD & Metro Lines 4/10).",
+        "Use Visitor / Foreigner manual immigration lanes on both sides (unless enrolled in e-Channels) and have your NIA online arrival card ready.",
+        "Upon clearing Shenzhen customs, transfer directly inside to Metro Line 1 at Luohu or Metro Lines 4 & 10 at Futian Checkpoint Station."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿持240小时过境免签行程（非30天免签护照）坐东铁去罗湖或福田试图入境内地——两口岸不在65个240h入境口岸内，将被边检劝返香港！",
+        "周末上午（09:30-12:00）北上及周日晚间（18:00-21:30）南下客流极高，持外国护照走人工通道排队可能达30-60分钟以上。"
+      ],
+      "structured_facts": {
+        "luohu_port": {
+          "hours": "06:30-24:00",
+          "hk_rail": "MTR East Rail Line — Lo Wu Station",
+          "sz_rail": "Shenzhen Metro Line 1 (Luohu) & Shenzhen Railway Station",
+          "eligible_for_240h_twov_entry": false
+        },
+        "futian_port": {
+          "hours": "06:30-22:30",
+          "hk_rail": "MTR East Rail Line — Lok Ma Chau Station",
+          "sz_rail": "Shenzhen Metro Lines 4 & 10 (Futian Checkpoint)",
+          "eligible_for_240h_twov_entry": false
+        },
+        "clearance_mode": "Separate two-side inspection (两地两检)",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://ka.sz.gov.cn/ztzl/tgzn/index.html",
+          "publisher": "深圳市人民政府口岸办公室",
+          "tier": "S1",
+          "excerpt": "官方公示罗湖口岸（06:30-24:00）与福田口岸（06:30-22:30）旅检通关时间及交通指引。"
+        },
+        {
+          "url": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/dt/index.html",
+          "publisher": "深圳市人民政府官网",
+          "tier": "S1",
+          "excerpt": "罗湖口岸衔接地铁1号线、福田口岸衔接地铁4/10号线官方交通目录。"
+        },
+        {
+          "url": "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/index.html",
+          "publisher": "Hong Kong Transport Department (TD)",
+          "tier": "S1",
+          "excerpt": "Official Hong Kong land cross-boundary transport guide for Lo Wu and Lok Ma Chau Spur Line rail control points."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.gba.sz-bay-colocation-metro13-and-liantang",
+      "domain": "transit_hubs_240h",
+      "subtopic": "shenzhen_hk_road_ports",
+      "cities": [
+        "shenzhen",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳湾口岸（一地两检+地铁13号线全线开通）与莲塘/香园围口岸通关衔接指南",
+      "title_en": "Shenzhen Bay Port (Co-Location + Metro Line 13) and Liantang / Heung Yuen Wai Port: Hours and Transit Connections",
+      "summary_zh": "深圳湾口岸（旅检06:30-24:00）实行「一地两检」，香港侧由B2P/B3X专线巴士衔接屯门与天水围，深圳侧随着地铁13号线南段（2024年12月底）及二期北延段（2026年6月）陆续开通，彻底告别无地铁直达历史，步行约百米即达13号线深圳湾口岸站！莲塘/香园围口岸（07:00-22:00）为深圳东部现代口岸，香港侧乘B7/B8接驳粉岭/大埔/沙田，深圳侧地下直通地铁2/8号线莲塘口岸站。",
+      "summary_en": "Shenzhen Bay Port (passenger hours 06:30–24:00) operates co-location clearance, served by Hong Kong bus routes B2P/B3X and — following the Dec 2024 south opening and June 2026 north extension — direct Shenzhen Metro Line 13 right outside the terminal (~100m walk). Liantang / Heung Yuen Wai Port (07:00–22:00) serves eastern Shenzhen via HK bus routes B7/B8 and direct underground Shenzhen Metro Lines 2/8.",
+      "applicability": {
+        "who": "前往深圳南山/前海/科技园（选深圳湾）或罗湖东/盐田（选莲塘）的免签或持签跨境旅客",
+        "when": "深圳湾旅检 06:30-24:00；莲塘 07:00-22:00（2026年地铁13号线全线贯通运行）",
+        "conditions": [
+          "两口岸均不在240小时过境免签入境口岸清单内，适用全国30天单免、互免或持有效签证外籍旅客",
+          "香港侧往返深圳湾与香园围均依赖专营口岸巴士、跨境直通巴或的士，香港侧无直达港铁站"
+        ],
+        "limitations": [
+          "深圳湾口岸货检为24小时，但旅检常规在24:00关闭（节假日特别通宵安排除外）",
+          "深圳湾口岸跨境私家车/跨境巴在节假日高峰拥堵明显，步行经旅检大楼+地铁13号线往往比坐直通巴更稳妥"
+        ]
+      },
+      "actionable_steps_zh": [
+        "往返深圳南山/后海/科技园/宝安：经香港B3X（屯门市中心）或B2P（天水围/元朗）及市区跨境直通巴抵深圳湾口岸，在一栋联检大楼内完成「一地两检」，出大楼步行约百米由B/C口进深圳地铁13号线深圳湾口岸站。",
+        "往返香港新界东（粉岭/上水/大埔/沙田）与深圳罗湖东/盐田：乘香港B7或B8巴士抵香园围管制站，过关至莲塘口岸后经地下通道直入深圳地铁2/8号线莲塘口岸站。",
+        "留意莲塘口岸22:00闭关与深圳湾24:00闭关时限，深夜出行须改走24小时皇岗口岸。"
+      ],
+      "actionable_steps_en": [
+        "For Nanshan, Qianhai, or Bao'an in Shenzhen: take HK Bus B3X/B2P or cross-boundary coaches to Shenzhen Bay Port, clear co-location immigration inside one building, and walk ~100m to Metro Line 13 (Exits B/C).",
+        "For eastern New Territories (Fanling/Tai Po/Sha Tin) to eastern Luohu or Yantian: take HK Bus B7 or B8 to Heung Yuen Wai, cross into Liantang Port, and connect underground to Shenzhen Metro Lines 2/8.",
+        "Respect the 22:00 closing time at Liantang and 24:00 passenger closing at Shenzhen Bay; switch to 24-hour Huanggang Port overnight."
+      ],
+      "pitfalls_or_warnings": [
+        "2024年前大量英文攻略称“深圳湾口岸没有地铁、只能打车或坐公交”——该信息已过时！地铁13号线南段（2024年底）与北延段（2026年6月）均已通车，直连高新中并可换乘1/2/9/11号线。",
+        "切勿将深圳湾口岸“货检24小时”误当成“旅检24小时”。"
+      ],
+      "structured_facts": {
+        "shenzhen_bay_port": {
+          "passenger_hours": "06:30-24:00",
+          "clearance_mode": "Co-location (一地两检)",
+          "sz_metro": "Line 13 Shenzhen Bay Checkpoint Station (South opened Dec 2024; North Ext opened June 2026)",
+          "hk_buses": [
+            "B2P",
+            "B3X"
+          ],
+          "eligible_for_240h_twov_entry": false
+        },
+        "liantang_heung_yuen_wai_port": {
+          "passenger_hours": "07:00-22:00",
+          "sz_metro": "Lines 2 & 8 Liantang Checkpoint Station",
+          "hk_buses": [
+            "B7",
+            "B8"
+          ],
+          "eligible_for_240h_twov_entry": false
+        },
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://ka.sz.gov.cn/ztzl/tgzn/index.html",
+          "publisher": "深圳市人民政府口岸办公室",
+          "tier": "S1",
+          "excerpt": "官方公示深圳湾口岸（旅检06:30-24:00）与莲塘口岸（07:00-22:00）通关时间。"
+        },
+        {
+          "url": "https://www.sz.gov.cn/cn/xxgk/bmtx/content/post_12867348.html",
+          "publisher": "深圳市人民政府官网",
+          "tier": "S1",
+          "excerpt": "确认深圳地铁13号线二期北延段于2026年6月开通，与既有深圳湾口岸南段全线贯通。"
+        },
+        {
+          "url": "https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/index.html",
+          "publisher": "Hong Kong Transport Department (TD)",
+          "tier": "S1",
+          "excerpt": "Official Hong Kong bus connections (B2P, B3X, B7, B8) for Shenzhen Bay and Heung Yuen Wai control points."
+        }
+      ],
+      "conflicts": [
+        "旧版指南常标注深圳湾口岸无地铁接驳；自2024年底及2026年6月地铁13号线分期通车后，深圳湾口岸已实现步行百米直连地铁13号线。"
+      ],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.gba.sz-huanggang-new-building-24h-oct2026",
+      "domain": "transit_hubs_240h",
+      "subtopic": "shenzhen_hk_24h_port",
+      "cities": [
+        "shenzhen",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "深圳新皇岗口岸（2026年10月12日新联检大楼启用）：24小时纯旅检与「合作查验、一次放行」",
+      "title_en": "New Shenzhen Huanggang Port (Opened Oct 12, 2026): 24-Hour Passenger-Only Crossing and Joint Inspection",
+      "summary_zh": "深港核心24小时口岸皇岗口岸迎来历史性升级：2025年12月21日零时起正式取消货检功能转型为纯旅检口岸；重建后的全新皇岗口岸联检大楼已于2026年10月12日06:30正式启用（原临时旅检楼同步停用）。新口岸继续实行24小时通关，并创新采用「合作查验、一次放行」通关模式，旅客排一次队即可办妥深港双边查验，为深夜跨港/抵深首要陆路通道。",
+      "summary_en": "Shenzhen's flagship 24-hour land crossing, Huanggang Port, underwent a historic overhaul: cargo clearance permanently ceased on December 21, 2025 (becoming passenger-only), and the brand-new Huanggang Joint Inspection Building officially opened at 06:30 on October 12, 2026 (replacing the temporary hall). Operating 24 hours a day, the new complex adopts 'Joint Inspection, One-Time Release' for single-queue clearance, making it the primary overnight HK–Shenzhen land gateway.",
+      "applicability": {
+        "who": "需在深夜（24:00-06:30）或全天候经陆路往返香港与深圳的持签及30天免签/互免旅客",
+        "when": "24小时全天候运行（新联检大楼自2026年10月12日启用）",
+        "conditions": [
+          "香港侧无直达港铁站，深夜与常规时段经新田公共交通交汇处搭乘24小时“皇巴士”（Lok Ma Chau–Huanggang Shuttle Bus）或通宵跨境直通巴士衔接香港市区",
+          "深圳侧紧邻深圳地铁7号线皇岗口岸站（注意地铁夜间收车后须改乘出租车/网约车）"
+        ],
+        "limitations": [
+          "皇岗口岸目前不在65个240小时过境免签入境口岸清单内，非全国免签护照须持有效签证",
+          "外籍普通护照游客使用“合作查验、一次放行”具体自助与人工分流细则须遵从现场边检引导，常规短期游客通常经人工联合通道通行"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在罗湖（24:00）、深圳湾（24:00）、福田（22:30）及莲塘（22:00）闭关后往返深港，统一改走24小时开放的新皇岗口岸。",
+        "从香港市区（旺角、湾仔、佐敦、荃湾等）搭乘通宵跨境直通巴直抵皇岗口岸，或前往新田（落马洲）换乘24小时皇巴士过桥抵新联检大楼。",
+        "在新皇岗联检大楼按现场“访客/外国人”引导通道完成合作查验；入境深圳后若深圳地铁7号线已停运，直接在口岸指定出租车/网约车上客区离场。"
+      ],
+      "actionable_steps_en": [
+        "When Luohu (24:00), Shenzhen Bay (24:00), Futian (22:30), or Liantang (22:00) are closed, route via 24-hour New Huanggang Port.",
+        "Board overnight cross-boundary coaches from Mong Kok/Wan Chai/Jordan/Tsuen Wan directly to Huanggang, or take the 24-hour Yellow Bus shuttle from San Tin Public Transport Interchange.",
+        "Follow Foreigner / Visitor directional lanes inside the new Joint Inspection Building; after clearing into Shenzhen late at night (after Metro Line 7 closes), exit to official taxi or ride-hailing pickup bays."
+      ],
+      "pitfalls_or_warnings": [
+        "2026年10月12日前的旧指南均描述“皇岗临时旅检楼+货车拥堵+传统两地两检”，新联检大楼投用后动线已全面升级且货检已于2025年底取消。",
+        "切勿将“落马洲港铁站（对应福田口岸，22:30闭关）”与“落马洲皇岗皇巴士（24小时）”混为一谈！"
+      ],
+      "structured_facts": {
+        "port_name": "New Huanggang Port (新皇岗口岸)",
+        "operating_hours": "00:00-24:00 (24 hours)",
+        "cargo_clearance_cancelled_date": "2025-12-21",
+        "new_joint_building_opened_date": "2026-10-12",
+        "clearance_mode": "Joint Inspection, One-Time Release (合作查验、一次放行)",
+        "hk_24h_shuttle": "Lok Ma Chau–Huanggang Shuttle Bus ('Yellow Bus') from San Tin PTI & 24h cross-border coaches",
+        "sz_metro": "Shenzhen Metro Line 7 (Huanggang Checkpoint Station; closes overnight)",
+        "eligible_for_240h_twov_entry": false,
+        "verified_yellow_bus_fare_hkd": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://ka.sz.gov.cn/ztzl/hgkazt/index.html",
+          "publisher": "深圳市人民政府口岸办公室（皇岗口岸专题）",
+          "tier": "S1",
+          "excerpt": "官方发布皇岗口岸2025年12月21日取消货检转型纯旅检口岸及重建启用权威资讯。"
+        },
+        {
+          "url": "https://ka.sz.gov.cn/ztzl/hgkazt/news/content/post_13131072.html",
+          "publisher": "深圳市人民政府口岸办公室",
+          "tier": "S1",
+          "excerpt": "说明新皇岗口岸实施“合作查验、一次放行”查验模式与旅客一站式通关升级。"
+        },
+        {
+          "url": "https://htcz.sz.gov.cn/gkmlpt/content/13/13044/post_13044031.html",
+          "publisher": "深圳市福田区政府河套深港科技创新合作区专题网",
+          "tier": "S1",
+          "excerpt": "确认新皇岗口岸继续维持24小时通关服务及纯旅检定位。"
+        }
+      ],
+      "conflicts": [
+        "2025年及2026年秋前旧资料仍以临时旅检楼和客货混行描述皇岗口岸；自2026年10月12日起全新联检大楼已正式启用并实行合作查验。"
+      ],
+      "needs_recheck_fields": [
+        "verified_yellow_bus_fare_hkd"
+      ]
+    },
+    {
+      "id": "transit240h.gba.hzmb-24h-golden-bus-and-240h-port",
+      "domain": "transit_hubs_240h",
+      "subtopic": "hzmb_bridge_shuttle",
+      "cities": [
+        "hong_kong",
+        "zhuhai",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "港珠澳大桥（HZMB）24小时穿梭巴士（金巴）票价支付与240小时过境免签口岸规则",
+      "title_en": "Hong Kong–Zhuhai–Macao Bridge (HZMB) 24-Hour Shuttle Bus ('Golden Bus'): Fares, Payment Methods, and 240h TWOV Port Status",
+      "summary_zh": "港珠澳大桥穿梭巴士（金巴）24小时全天候开行“港珠线”与“港澳线”，日间（06:00-23:59）繁忙5分钟一班、非繁忙10-15分钟一班，夜间（00:00-05:59）15-30分钟一班。票价统一：港澳出发日间HK$/MOP 65、夜间70；珠海出发日间CNY 58、夜间63（珠海口岸支持Visa/Mastercard、银联、微信/支付宝及现金）。尤为关键的是，港珠澳大桥口岸已于2025年11月5日正式纳入240小时过境免签65个适用口岸！",
+      "summary_en": "The HZMB Shuttle Bus ('Golden Bus') runs 24/7 on both Hong Kong–Zhuhai and Hong Kong–Macao routes (5–15 min daytime, 15–30 min overnight). Adult fares are HK$/MOP 65 daytime (06:00–23:59) and HK$/MOP 70 overnight (00:00–05:59) from HK/Macao, or CNY 58 daytime / CNY 63 overnight from Zhuhai (Visa/Mastercard, UnionPay, WeChat/Alipay, and cash accepted at Zhuhai Port). Critically, HZMB Port joined NIA's 65 eligible 240-hour visa-free transit ports on November 5, 2025.",
+      "applicability": {
+        "who": "全天候往返香港（紧邻香港机场）、珠海与澳门的中外旅客及经港珠澳大桥使用240h过境免签的57国旅客",
+        "when": "全年24小时运营（港珠澳大桥口岸自2025年11月5日起适用240h过境免签）",
+        "conditions": [
+          "乘“港珠线”入境内地使用240h过境免签时，须持有240小时内前往澳门、台湾或第三国（不能返回香港！）的确认联程客票",
+          "经香港机场抵港转乘金巴赴珠海/澳门，须先入境香港提取行李再乘机场巴士B4/的士约10-15分钟赴港珠澳大桥香港口岸（注：香港机场海天中转大楼另设免入境香港的直通澳门转驳巴，属独立空陆联运产品）"
+        ],
+        "limitations": [
+          "金巴为口岸间点对点穿梭巴士，抵珠海公路口岸后仍须换乘公交、机场快线或出租车前往珠海市区/高铁站",
+          "如遇台风八号及以上风球，港珠澳大桥与金巴会临时停运"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对出发口岸与支付工具：香港口岸支持八达通、微信、支付宝、云闪付、POS刷卡及港币现金；珠海口岸支持Visa/Mastercard、银联、微信/支付宝及人民币现金。",
+        "规划240h过境免签经典闭环替代路线：例如“香港 -> 乘金巴经港珠澳大桥口岸办240h入境珠海/大湾区/跨省游 -> 经横琴或大桥口岸出境赴澳门（或从广州/深圳飞往第三国）”，完美满足A（香港）!= C（澳门/外国）。",
+        "深夜（00:00-05:59）乘车按夜间票价购票（HK$70 / CNY 63），预留15-30分钟候车与双侧通关时间。"
+      ],
+      "actionable_steps_en": [
+        "Prepare accepted payment methods: HK Port takes Octopus, WeChat Pay, Alipay, UnionPay, POS cards, and HKD cash; Zhuhai Port accepts Visa/Mastercard, UnionPay, WeChat Pay, Alipay, and CNY cash.",
+        "Leverage HZMB Port's 240h TWOV status (since Nov 5, 2025) for valid third-region loops: e.g., Hong Kong -> HZMB Golden Bus into Zhuhai/Mainland China -> exit to Macao via Hengqin/HZMB (or fly out to a third country), satisfying A (HK) != C (Macao/foreign country).",
+        "Budget HK$70 / CNY 63 for overnight departures (00:00–05:59) and allow 15–30 minutes between buses plus border clearance time."
+      ],
+      "pitfalls_or_warnings": [
+        "区分两个完全不同的动线：乘金巴走“港珠线”须先入境香港再去大桥香港口岸；若想从香港机场下机后“免入境香港直接乘车赴澳门”，须走机场禁区内“海天中转大楼澳门直驳巴士”，不可误出香港入境大厅！",
+        "香港与澳门出发的金巴分“往珠海”和“往澳门/香港”不同登车闸口，购票与排队时务必看清路线标牌。"
+      ],
+      "structured_facts": {
+        "service_name": "HZMB Shuttle Bus (港珠澳大桥穿梭巴士 / 金巴)",
+        "operates_24h": true,
+        "headway_minutes": {
+          "daytime_peak": 5,
+          "daytime_offpeak": "10-15",
+          "overnight_0000_0559": "15-30"
+        },
+        "adult_fares": {
+          "from_hk_or_macau_day_0600_2359": "HK$/MOP 65",
+          "from_hk_or_macau_night_0000_0559": "HK$/MOP 70",
+          "from_zhuhai_day_0600_2359": "CNY 58",
+          "from_zhuhai_night_0000_0559": "CNY 63"
+        },
+        "concession_discount": "50% off for children <12 or <1.2m, seniors >=65, disabled; free for <3 & <0.95m without seat",
+        "zhuhai_port_foreign_cards": [
+          "Visa",
+          "Mastercard",
+          "UnionPay"
+        ],
+        "hzmb_port_added_to_240h_twov_date": "2025-11-05",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hzmbus.com/hk/message.html?tab=1",
+          "publisher": "港珠澳大桥穿梭巴士官网（HZMBUS）",
+          "tier": "S1",
+          "excerpt": "官方公示24小时运营班次、日夜间65/70港币及58/63人民币票价、优惠票规则与三地口岸支付方式（珠海支持Visa/Mastercard）。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147413/c187308/content.html",
+          "publisher": "National Immigration Administration (English Portal)",
+          "tier": "S1",
+          "excerpt": "Confirms Hong Kong-Zhuhai-Macao Bridge Port was added to China's 240-hour visa-free transit port roster effective November 5, 2025."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.gba.zhuhai-gongbei-and-hengqin-24h-joint",
+      "domain": "transit_hubs_240h",
+      "subtopic": "zhuhai_macau_land_ports",
+      "cities": [
+        "zhuhai",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "珠海拱北口岸与横琴口岸（24小时+合作查验+240h过境免签口岸）外籍通关对比",
+      "title_en": "Zhuhai Gongbei Port vs. 24-Hour Hengqin Port (Joint Inspection & 240h TWOV Port): Foreign Passport Clearance Guide",
+      "summary_zh": "珠澳陆路通行的两大外籍主力口岸定位迥异：拱北口岸（紧邻城轨珠海站与澳门关闸）并非24小时开放，通关时间为06:00-次日01:00且不在240小时过境免签口岸清单内；横琴口岸（衔接澳门路氹金光大道与横琴城轨）实行24小时全天候通关、已于2025年11月5日正式纳入240小时过境免签口岸，并实行「合作查验、一次放行」——合资格长居/多次签证外籍人士备案后可走合作快捷通道，普通外籍游客走人工通道。",
+      "summary_en": "Zhuhai's two main Macao crossings for foreign passport holders serve distinct roles: Gongbei Port (next to Zhuhai Rail Station and Macao Barrier Gate) is NOT 24 hours (06:00–01:00 next day) and is NOT a 240h TWOV entry port. Hengqin Port (linking Cotai Strip and Hengqin rail) operates 24/7, joined NIA's 240-hour visa-free transit ports on November 5, 2025, and operates 'Joint Inspection, One-Time Release' (enrolled long-term foreign residents/multi-visa holders may use joint e-channels; regular tourists use manual lanes).",
+      "applicability": {
+        "who": "持外国护照往返珠海与澳门的旅游、商务及240小时过境免签旅客",
+        "when": "拱北 06:00-次日01:00；横琴 00:00-24:00（横琴240h口岸自2025年11月5日生效）",
+        "conditions": [
+          "横琴口岸与港珠澳大桥珠澳大厅“合作查验自助通道”仅面向完成珠澳双方备案的特定外籍人士（持外国护照+中国永居证，或电子护照+6个月以上中国居留许可/6个月以上多次有效中国签证，年满7岁且身高>=1.2米，且符合澳门免签/入境条件）",
+          "不符合自助备案条件的普通外国游客在拱北与横琴均可正常走人工查验通道"
+        ],
+        "limitations": [
+          "从澳门经横琴口岸办理240小时过境免签入境内地时，下一程离境目的地C不可为澳门，须为香港、台湾或外国",
+          "拱北口岸早晚通勤及周末客流极其拥挤，人工通道排队明显长于横琴口岸"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若行程涉及240小时过境免签入境珠海/广东（如澳门 -> 横琴 -> 广州/深圳飞往外国或经西九龙/大桥赴香港），或凌晨01:00-06:00跨境，务必选择24小时开放的横琴口岸（不要去拱北或青茂）。",
+        "若持30天免签或有效中国签证且目的地为澳门半岛/珠海高铁站，可在06:00-次日01:00经拱北口岸人工通道过关（错开08:00-10:30与17:30-20:00通勤峰）。",
+        "常驻大湾区且持6个月以上居留许可/多次签证/中国永居证的外籍人士，可提前赴珠澳备案点采集指纹面相，解锁横琴及大桥珠澳厅合作快捷通道。"
+      ],
+      "actionable_steps_en": [
+        "Choose 24-hour Hengqin Port whenever entering Mainland China on 240-hour TWOV from Macao (with onward departure to HK, Taiwan, or a third country) or crossing between 01:00 and 06:00.",
+        "For Macao Peninsula or Zhuhai High-Speed Rail Station trips with 30-day visa-free status or a Chinese visa, Gongbei Port operates 06:00–01:00 (avoid 08:00–10:30 and 17:30–20:00 commuter peaks).",
+        "Eligible foreign residents (holding PRC Permanent Resident ID or e-passport + 6m+ residence permit/multi-entry visa) may register biometrics at Macao/Mainland enrollment desks to use Hengqin's Joint Inspection e-Channels."
+      ],
+      "pitfalls_or_warnings": [
+        "拱北口岸虽紧邻24小时青茂口岸，但01:00拱北关门后，持外国护照者绝对不能转去青茂口岸！凌晨珠澳通行对外国护照仅剩横琴口岸（与港珠澳大桥珠澳厅，视夜间接驳而定）。",
+        "使用合作快捷通道的外籍备案人士必须使用备案时登记的同一本外国护照。"
+      ],
+      "structured_facts": {
+        "gongbei_port": {
+          "hours": "06:00-01:00 (next day)",
+          "operates_24h": false,
+          "foreign_passport_allowed": true,
+          "eligible_for_240h_twov_entry": false
+        },
+        "hengqin_port": {
+          "hours": "00:00-24:00 (24 hours)",
+          "operates_24h": true,
+          "clearance_mode": "Joint Inspection, One-Time Release (合作查验、一次放行)",
+          "foreign_passport_manual_lane_allowed": true,
+          "foreign_joint_echannel_eligible_groups": [
+            "Foreign passport + PRC Foreign Permanent Resident ID",
+            "Foreign e-passport + >=6m PRC Residence Permit",
+            "Foreign e-passport + >=6m multiple-entry Chinese visa"
+          ],
+          "eligible_for_240h_twov_entry": true,
+          "added_to_240h_twov_date": "2025-11-05"
+        },
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.mo/zh-hans/news/789024/",
+          "publisher": "澳门特别行政区政府入口网站",
+          "tier": "S1",
+          "excerpt": "官方发布横琴口岸24小时合作查验及扩展合资格外籍人士使用合作快捷通道规定。"
+        },
+        {
+          "url": "https://www.gdhmo.gov.cn/xwzx/hzjl/shfz/content/post_123232.html",
+          "publisher": "广东省人民政府港澳事务办公室",
+          "tier": "S1",
+          "excerpt": "确认横琴口岸旅检大厅及车道24小时开放与智能通关优化措施。"
+        },
+        {
+          "url": "https://www.cnbayarea.org.cn/news/focus/content/post_1267285.html",
+          "publisher": "粤港澳大湾区门户网（广东省政府官方）",
+          "tier": "S1",
+          "excerpt": "详列横琴及港珠澳大桥珠澳厅允许年满7岁且身高1.2米以上合资格外籍护照持有人备案使用合作查验自助通道条件。"
+        },
+        {
+          "url": "https://www.fsm.gov.mo/psp/cht/psp_top7_sm_21.html",
+          "publisher": "澳门特别行政区治安警察局（CPSP）",
+          "tier": "S1",
+          "excerpt": "官方列明拱北（关闸）与横琴口岸通关时间与外籍人士通关渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.gba.zhuhai-qingmao-port-foreigner-ban-warning",
+      "domain": "transit_hubs_240h",
+      "subtopic": "zhuhai_qingmao_restriction",
+      "cities": [
+        "zhuhai",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "【高危禁入预警】珠海青茂口岸（24小时）：严禁持外国护照人士通行！",
+      "title_en": "[CRITICAL RESTRICTION] Zhuhai Qingmao Port (24h): Strictly Closed to Foreign Passport Holders",
+      "summary_zh": "尽管青茂口岸距城轨珠海站仅数百米且实行24小时通关，但根据澳门治安警察局及珠海边检总站官方规定，青茂口岸为纯步行合作快捷查验口岸，仅限持有效电子往来港澳通行证的内地居民及持回乡证（含非中国籍）与港澳身份证的港澳居民通行。持外国护照的外籍人士、持中国护照内地居民及台湾居民一律不能经青茂口岸通关！",
+      "summary_en": "Although Qingmao Port sits steps from Zhuhai Railway Station and operates 24 hours a day, official Macao Public Security Police Force (CPSP) and Zhuhai Border Inspection rules strictly restrict Qingmao to eligible Mainland residents holding electronic Exit-Entry Permits and HK/Macao residents holding Home Return Permits (including non-Chinese HK/Macao PRs with the card). Foreign passport holders, Chinese passport holders, and Taiwan residents CANNOT cross via Qingmao Port.",
+      "applicability": {
+        "who": "所有持外国护照（无非中国籍港澳居民来往内地通行证）计划往返珠海与澳门的旅客",
+        "when": "2026年现行有效（全年全时段适用）",
+        "conditions": [
+          "青茂口岸不设车道，且不向普通外国护照开放步行人工过关通道"
+        ],
+        "limitations": [
+          "唯一例外：持有“港澳居民来往内地通行证（非中国籍）”并配有效香港永久性居民身份证/澳门居民身份证且已完成两地备案的港澳外籍永久性居民可按卡证规则通行；普通海外访客一律禁行"
+        ]
+      },
+      "actionable_steps_zh": [
+        "凡持外国护照往返珠澳，直接将青茂口岸从行程备选中彻底剔除，切勿因地图显示“距离珠海站最近且24小时开放”而误闯。",
+        "日间（06:00-次日01:00）选拱北口岸或横琴口岸；深夜（01:00-06:00）或需申办240小时过境免签时，统一选24小时横琴口岸或港珠澳大桥口岸。"
+      ],
+      "actionable_steps_en": [
+        "Remove Qingmao Port from all foreign-passport Zhuhai–Macao routing options despite its 24-hour status and proximity to Zhuhai Railway Station.",
+        "Use Gongbei (06:00–01:00) or Hengqin (24h) during daytime; use 24-hour Hengqin Port or HZMB Port overnight and for all 240-hour TWOV entries."
+      ],
+      "pitfalls_or_warnings": [
+        "极高频翻车点：大量深夜坐高铁抵珠海站的外籍游客看到“青茂口岸24小时直连珠海站”便拉行李前往，结果在口岸入口被劝返，被迫临时打车约30-40分钟改道横琴口岸！"
+      ],
+      "structured_facts": {
+        "port_name": "Qingmao Port (青茂口岸)",
+        "operates_24h": true,
+        "foreign_passport_allowed": false,
+        "chinese_passport_allowed": false,
+        "eligible_documents_only": [
+          "Mainland residents with authorized electronic EEP (电子往来港澳通行证)",
+          "Macao residents with Home Return Permit (incl. non-Chinese PR card) + Macao ID",
+          "Hong Kong PRs with Home Return Permit (incl. non-Chinese PR card) + HK Permanent ID (enrolled)"
+        ],
+        "recommended_alternatives_for_foreign_passports": [
+          "Hengqin Port (24h, supports 240h TWOV)",
+          "Gongbei Port (06:00-01:00)",
+          "HZMB Port (24h, supports 240h TWOV)"
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.fsm.gov.mo/pSp/cht/psp_top7_sm_14_3.html",
+          "publisher": "澳门特别行政区治安警察局（CPSP）",
+          "tier": "S1",
+          "excerpt": "明确界定青茂口岸适用人群范围，持外国护照者不在允许通行范围内。"
+        },
+        {
+          "url": "https://www.fsm.gov.mo/psp/cht/psp_top7_sm_1_7_s.html",
+          "publisher": "澳门特别行政区治安警察局（CPSP）",
+          "tier": "S1",
+          "excerpt": "详述青茂口岸仅限合资格内地电子往来港澳通行证持有人与港澳回乡证持有人通关，并指引其他证件人士改道关闸/横琴/港珠澳大桥。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.gba.shekou-cruise-homeport-skypier-ferry",
+      "domain": "transit_hubs_240h",
+      "subtopic": "skypier_sea_air_ferry",
+      "cities": [
+        "shenzhen",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳蛇口邮轮母港直通香港机场海天中转大楼（SkyPier）：30分钟海空联运与上游值机规则",
+      "title_en": "Shenzhen Shekou Cruise Homeport to HKIA SkyPier Ferry: 30-Min Sea-Air Transfer and Upstream Check-In Rules",
+      "summary_zh": "深圳蛇口邮轮母港是大湾区航线最密、航程最短（约30分钟）直通香港国际机场海天中转大楼（SkyPier）的快船枢纽。选乘参与“海天联运”合作航司的旅客，可在蛇口码头完成上游预办登机、领取登机牌及托运行李直挂至最终目的地；抵海天中转大楼后无需办理香港出入境及海关手续，乘捷运直达登机口。反向从香港机场落地转船赴蛇口亦免入境香港，由机场中转柜台后台直接提取托运行李送上船。",
+      "summary_en": "Shenzhen Shekou Cruise Homeport offers the GBA's most frequent and shortest (~30-minute) high-speed ferry directly into Hong Kong International Airport's airside SkyPier Terminal. Passengers flying participating airlines can complete upstream flight check-in, collect boarding passes, and through-check bags to their final destination at Shekou, then transfer straight to HKIA boarding gates without Hong Kong immigration or customs. Inbound HKIA arrivals transferring to Shekou likewise skip Hong Kong immigration while staff transfer baggage airside.",
+      "applicability": {
+        "who": "往返深圳与香港国际机场（HKIA）搭乘参与海天联运合作航司国际航班的中转旅客",
+        "when": "每日多班常规运营（台风或恶劣海况可能停航）",
+        "conditions": [
+          "严格限转机旅客使用：须持当日（或指定次日凌晨）已确认机位的有效国际机票、有效快船票及目的地签证/护照",
+          "反向从香港机场转船赴蛇口时，下机后绝对不可办理香港入境手续，须直接前往E2中转区购票/领票并交出行李牌由机场转运托运行李"
+        ],
+        "limitations": [
+          "不适用于非参与海天联运合作名单的航空公司（例如部分低成本航司）或候补/员工待命票",
+          "不可用蛇口-香港机场快船进入香港市区；如计划顺游香港，须改乘蛇口-香港上环港澳码头普通客轮或走陆路口岸",
+          "蛇口邮轮母港目前不在65个240小时过境免签入境口岸内（但符合30天免签/互免/签证及15天邮轮团签规则）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购票前在香港国际机场官网核实所乘航空公司是否支持蛇口码头“上游值机/行李直挂”及最低中转时间（一般要求航班起飞前至少90-150分钟抵港，且开航前至少60分钟抵达蛇口码头办理手续）。",
+        "前往深圳蛇口邮轮母港（深圳地铁12号线太子湾站附近）国际出发柜台，出示护照、机票确认单及船票，完成值机、行李托运直挂及内地出境边检后登船。",
+        "约30分钟抵达HKIA海天中转大楼，通过机场安检并搭乘空侧旅客捷运直达登机口；若机票已预缴香港离境税，离境后28天内通过apdtrefund.hk线上申退。",
+        "反向从香港机场飞抵转船赴深圳时：切勿过香港入境关！直接前往一号客运大楼E2区海天客运码头柜台出示行李牌交由地勤捞取托运行李并登船（须于开航前至少60分钟办妥）。"
+      ],
+      "actionable_steps_en": [
+        "Verify on hongkongairport.com that your airline participates in SkyPier upstream check-in at Shekou and confirm required Minimum Connection Time (typically arrive at Shekou >= 60 min before sailing and choose a ferry arriving >= 90–150 min before flight departure).",
+        "At Shekou Cruise Homeport, check in for your flight, drop through-checked luggage, clear Mainland exit immigration, and board the ~30-minute ferry.",
+        "Arrive airside at HKIA SkyPier, clear security, ride the airside APM to your departure gate, and submit any HK APDT refund online via apdtrefund.hk within 28 days.",
+        "For HKIA-to-Shekou arrivals: DO NOT clear Hong Kong immigration! Go straight to the SkyPier transfer desk in Terminal 1 Area E2 (at least 60 minutes before sailing) with your baggage claim tags so staff transfer your bags directly to the ferry."
+      ],
+      "pitfalls_or_warnings": [
+        "不可逆错误：从海外飞抵香港机场后，一旦误跟着人流办理香港入境去提取行李，您将彻底无法返回海天中转大楼乘船去蛇口，只能改走陆路口岸或市区客船！",
+        "切勿在未核对“合作航司清单”的情况下直接购买蛇口->香港机场船票，非合作航司无法办理上游值机且可能被码头拒登船。"
+      ],
+      "structured_facts": {
+        "port_name": "Shenzhen Shekou Cruise Homeport (深圳蛇口邮轮母港)",
+        "sailing_time_minutes": 30,
+        "upstream_checkin_and_baggage_through_check": true,
+        "hk_immigration_bypassed": true,
+        "strict_transit_only_no_hk_city_entry": true,
+        "recommended_arrival_at_port_minutes_before_sailing": 60,
+        "typical_flight_mct_minutes": "90-150 (varies by airline)",
+        "verified_ferry_fare_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page",
+          "publisher": "Hong Kong International Airport (Airport Authority HK)",
+          "tier": "S1",
+          "excerpt": "Official SkyPier ferry transfer eligibility, upstream check-in, participating airlines, and strict transit-only / no HK immigration rule."
+        },
+        {
+          "url": "https://ka.sz.gov.cn/ztzl/yhyshjgzyd/zxzx/content/post_11285721.html",
+          "publisher": "深圳市人民政府口岸办公室",
+          "tier": "S1",
+          "excerpt": "确认蛇口邮轮母港约30分钟直达香港机场海天中转大楼、免香港出入境及上游值机行李直挂。"
+        },
+        {
+          "url": "https://h5.cmskchp.com/weixin/pager/5101",
+          "publisher": "招商蛇口邮轮母港官方指引（S2）",
+          "tier": "S2",
+          "excerpt": "蛇口邮轮母港海空联运托运行李直挂与开航前值机截止官方提示。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_ferry_fare_cny"
+      ]
+    },
+    {
+      "id": "transit240h.gba.dongguan-humen-and-gz-pazhou-skypier",
+      "domain": "transit_hubs_240h",
+      "subtopic": "skypier_sea_air_ferry",
+      "cities": [
+        "dongguan",
+        "guangzhou",
+        "hong_kong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "东莞虎门与广州琶洲港澳客运口岸直通香港机场海天中转大楼（含琶洲240h过境免签口岸）",
+      "title_en": "Dongguan Humen & Guangzhou Pazhou Ferry Terminals to HKIA SkyPier (Including Pazhou's 240h TWOV Entry Status)",
+      "summary_zh": "除蛇口外，东莞虎门港澳客运码头（航程约90分钟）与毗邻广交会展馆的广州琶洲港澳客运口岸（航程约2小时）均开行直通香港国际机场海天中转大楼（SkyPier）的海空联运快船，支持合作航司上游值机、行李直挂与免香港边检直达登机口。重大利好：广州琶洲客运港口岸已于2025年11月5日正式纳入240小时过境免签65个适用口岸，极大便利广交会及广州中心区国际客商经香港机场水路入出境！",
+      "summary_en": "Alongside Shekou, Dongguan Humen Ferry Terminal (~90-minute sailing) and downtown Guangzhou Pazhou Ferry Terminal (adjacent to the Canton Fair Complex, ~2-hour sailing) operate direct sea-air ferries to HKIA SkyPier with upstream flight check-in, baggage through-check, and Hong Kong immigration bypass for participating airlines. Crucially, Guangzhou Pazhou Ferry Terminal was added to NIA's 65 eligible 240-hour visa-free transit ports on November 5, 2025 — a major gateway for Canton Fair travelers.",
+      "applicability": {
+        "who": "往返东莞/广州中心区（含广交会客商）与香港国际机场搭乘合作航司国际航班的旅客，以及经琶洲使用240h过境免签的57国旅客",
+        "when": "每日按固定船期运行（班次少于蛇口，须提前查表预订）；琶洲240h口岸自2025年11月5日生效",
+        "conditions": [
+          "须选乘HKIA海天联运合作航司并满足抵港后至航班起飞的最低衔接时限（虎门联网值机航司一般要求至少80-110分钟、非值机合作航司至少120分钟）",
+          "经香港机场反向转船抵琶洲办理240h过境免签时，须持离开中国内地前往第三国/地区（非香港）的确认联程客票"
+        ],
+        "limitations": [
+          "虎门与琶洲每日直通香港机场船班数量远少于蛇口（通常每日仅数班），错过当日船班往往需改道陆路或蛇口",
+          "虎门港澳客运码头目前不在65个240小时过境免签入境口岸内（广州琶洲与中山港在65口岸内）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "广州中心区/广交会客商优先核查广州琶洲港澳客运口岸船期（约2小时直抵HKIA海天中转大楼），提前确认所乘航司是否已接入琶洲上游值机。",
+        "东莞及周边旅客经虎门港澳客运码头（代号ZTI，约90分钟直抵HKIA）出行时，建议至少在开航前60-90分钟抵码头办理托运与内地出境，并确保船抵HKIA时间早于航班起飞至少80-120分钟（视航司要求）。",
+        "57国广交会/商旅旅客若经香港机场飞抵并乘琶洲快船入境广州，可在琶洲口岸申办240小时过境免签，须备妥离开内地前往澳门/台湾/外国的确认联程机票或船票。"
+      ],
+      "actionable_steps_en": [
+        "Travelers in central Guangzhou or attending the Canton Fair can check daily schedules at Guangzhou Pazhou Ferry Terminal (~2h directly to HKIA SkyPier) and confirm airline upstream check-in support.",
+        "Passengers departing Dongguan Humen Ferry Terminal (port code ZTI, ~90 min to HKIA) should arrive at least 60–90 minutes before sailing and ensure ferry arrival precedes flight departure by 80–120 minutes depending on the airline.",
+        "Citizens of the 57 TWOV nations arriving into HKIA and taking the Pazhou ferry into Guangzhou may apply for 240-hour visa-free transit at Pazhou Port if holding confirmed onward departure from Mainland China to a third country/region other than Hong Kong."
+      ],
+      "pitfalls_or_warnings": [
+        "琶洲与虎门班次密度远低于蛇口，且恶劣天气易停航，严禁把航班与当日最后一班快船卡得过紧。",
+        "虎门码头不支持240小时过境免签入境（仅中山港与广州琶洲港于2025年11月5日加入粤港水运240h口岸名单），无30天免签/签证的外籍旅客不可指望经虎门水路入境。"
+      ],
+      "structured_facts": {
+        "dongguan_humen_terminal": {
+          "port_code": "ZTI",
+          "sailing_time_minutes": 90,
+          "flight_mct_minutes_range": "80-120 (airline-dependent)",
+          "eligible_for_240h_twov_entry": false,
+          "verified_daily_sailings": null,
+          "verified_fare_cny": null
+        },
+        "guangzhou_pazhou_terminal": {
+          "location_landmark": "Adjacent to Canton Fair Complex, Haizhu District, Guangzhou",
+          "sailing_time_minutes": 120,
+          "eligible_for_240h_twov_entry": true,
+          "added_to_240h_twov_date": "2025-11-05",
+          "verified_daily_sailings": null,
+          "verified_fare_cny": null
+        },
+        "hk_immigration_bypassed": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/sc/transport/mainland-connection/ferry-transfer.page",
+          "publisher": "香港国际机场官网（机管局）",
+          "tier": "S1",
+          "excerpt": "官方列明东莞虎门、广州琶洲、深圳蛇口、中山等海天客运码头快船转驳与上游值机服务。"
+        },
+        {
+          "url": "https://www.cnbayarea.org.cn/news/focus/content/post_1252597.html",
+          "publisher": "粤港澳大湾区门户网（广东省政府官方）",
+          "tier": "S1",
+          "excerpt": "介绍广州琶洲港澳客运口岸位于市区毗邻广交会、约两小时直达香港机场海天中转大楼。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147413/c187308/content.html",
+          "publisher": "National Immigration Administration (English Portal)",
+          "tier": "S1",
+          "excerpt": "Confirms Guangzhou Pazhou Ferry Terminal and Zhongshan Passenger Port were added to China's 240-hour visa-free transit ports on Nov 5, 2025."
+        },
+        {
+          "url": "https://www.dgtba.org/list_20/1142.html",
+          "publisher": "东莞市台湾同胞投资企业协会（引述虎门港澳客运码头官方指引，S2）",
+          "tier": "S2",
+          "excerpt": "列明东莞虎门至香港机场快船单程约90分钟、上游值机与行李直挂规则。"
+        },
+        {
+          "url": "https://www.cathaypacific.com/cx/zh_TW/inspiration/travel/how-to-get-to-humen-ferry-terminal-from-hong-kong-airport.html",
+          "publisher": "国泰航空官网（S2）",
+          "tier": "S2",
+          "excerpt": "说明经虎门码头海空联运往返香港机场免香港出入境手续直入禁区流程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "dongguan_humen_terminal.verified_daily_sailings",
+        "dongguan_humen_terminal.verified_fare_cny",
+        "guangzhou_pazhou_terminal.verified_daily_sailings",
+        "guangzhou_pazhou_terminal.verified_fare_cny"
+      ]
+    },
+    {
+      "id": "transit240h.gba.hkia-skypier-apdt-hk200-online-refund-2025",
+      "domain": "transit_hubs_240h",
+      "subtopic": "hkia_departure_tax_refund",
+      "cities": [
+        "hong_kong",
+        "shenzhen",
+        "guangzhou",
+        "dongguan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "香港机场离境税（APDT）最新规则：2025年10月起涨至HK$200，海天快船旅客须28天内线上退税",
+      "title_en": "HKIA Air Passenger Departure Tax (APDT) Update: Raised to HK$200 (Oct 1, 2025) and Mandatory 28-Day Online Refund via apdtrefund.hk",
+      "summary_zh": "重大税费与退税流程更新：自2025年10月1日起购票的香港飞机乘客离境税（APDT）已由原HK$120调升至HK$200。经蛇口、虎门、琶洲、中山、澳门等快船直抵香港国际机场海天中转大楼（SkyPier）且全程不入境香港的转机旅客依法豁免此税；若机票出票时已预缴该税，因海天现场现金退税柜台已逐步停用转型，合资格旅客须于航班离港日起28个历日内通过香港官方统一线上平台（apdtrefund.hk）提交退税申请。",
+      "summary_en": "CRITICAL FEE & PROCESS UPDATE: Effective for tickets purchased on or after October 1, 2025, Hong Kong's Air Passenger Departure Tax (APDT) increased from HK$120 to HK$200. Airside SkyPier ferry transfer passengers from Shekou, Humen, Pazhou, Zhongshan, or Macao who never clear Hong Kong immigration remain exempt. As on-site SkyPier cash refund counters have been phased out, eligible passengers whose tickets included APDT must submit claims online via the official platform (apdtrefund.hk) within 28 calendar days of departure.",
+      "applicability": {
+        "who": "经内地/澳门快船或指定免入境空陆转驳抵HKIA海天中转大楼乘机离港、且机票已含香港飞机乘客离境税的旅客",
+        "when": "2025年10月1日起购票适用HK$200税率，2026年现行有效",
+        "conditions": [
+          "须满足法定豁免条件（如经海天快船直抵禁区且未入境香港）",
+          "机票税费明细中确实已征收香港离境税（税项代码通常为HK）",
+          "必须在离境航班起飞之日起28个历日内通过apdtrefund.hk提交申请并上传电子客票/登机牌/船票等凭证"
+        ],
+        "limitations": [
+          "若购票时通过海空联运套票渠道原本就未征收香港离境税，则不可重复申退",
+          "逾期超过28天可能无法通过在线快捷平台办理，须另按民航处书面申请规定核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "妥善保留纸质或电子登机牌、含税费明细的机票行程单（确认已收HK$200/原HK$120离境税）以及内地码头至HKIA海天中转大楼的船票凭证。",
+        "不要指望在海天中转大楼现场领取现金退税——航班起飞后28个历日内登录香港民航处与机管局官方线上退税平台 https://www.apdtrefund.hk/ 提交申请。",
+        "按页面指引上传身份与行程凭证并选择退税收款方式，保存申请编号以便追踪审核进度。"
+      ],
+      "actionable_steps_en": [
+        "Retain your flight boarding pass, e-ticket tax breakdown showing HK APDT was paid (HK$200 for tickets bought from Oct 1, 2025), and your SkyPier ferry ticket receipt.",
+        "Do not expect an on-site cash refund counter at SkyPier; submit your claim online at https://www.apdtrefund.hk/ within 28 calendar days of your departure flight.",
+        "Upload the required proof of transfer and select your refund payout method, saving your application reference number."
+      ],
+      "pitfalls_or_warnings": [
+        "90%旧版大湾区攻略仍写“抵达海天中转大楼后凭退税券现场领120港币现金”——2025年10月1日后税额已升至HK$200且全面转向apdtrefund.hk 28天内线上退税！",
+        "切勿在抵达目的地后随手丢弃海天快船船票与登机牌存根，否则线上退税审核将因缺少凭证被拒。"
+      ],
+      "structured_facts": {
+        "tax_name": "Hong Kong Air Passenger Departure Tax (APDT / 香港飞机乘客离境税)",
+        "previous_rate_hkd": 120,
+        "current_rate_hkd": 200,
+        "rate_increase_effective_date": "2025-10-01",
+        "skypier_airside_ferry_exempt": true,
+        "official_refund_portal": "https://www.apdtrefund.hk/",
+        "online_claim_deadline_calendar_days": 28,
+        "onsite_cash_refund_phased_out": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/passenger-guide/departures/air-passenger-departure-tax.page",
+          "publisher": "Hong Kong International Airport (Airport Authority HK)",
+          "tier": "S1",
+          "excerpt": "Confirms HK$200 APDT rate for tickets purchased on or after Oct 1, 2025, exemption rules, and 28-calendar-day online refund deadline."
+        },
+        {
+          "url": "https://www.apdtrefund.hk/",
+          "publisher": "Hong Kong Air Passenger Departure Tax Refund Platform (Official)",
+          "tier": "S1",
+          "excerpt": "Official unified digital refund portal for eligible HKIA exempt/transfer passengers."
+        },
+        {
+          "url": "https://www.cad.gov.hk/english/departure_tax.html",
+          "publisher": "Civil Aviation Department, Hong Kong SAR Government",
+          "tier": "S1",
+          "excerpt": "Statutory exemptions from Air Passenger Departure Tax for airside transfer passengers."
+        }
+      ],
+      "conflicts": [
+        "大量2025年前攻略仍标注退税额HK$120及海天中转大楼现场现金领取；截至2026年，税率已于2025年10月1日调升至HK$200并切换为apdtrefund.hk 28天内线上退税。"
+      ],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.gba.hk-macau-transit-routing-pitfalls",
+      "domain": "transit_hubs_240h",
+      "subtopic": "gba_cross_border_community_pitfalls",
+      "cities": [
+        "hong_kong",
+        "macau",
+        "shenzhen",
+        "zhuhai",
+        "guangzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-04-28",
+      "update_cadence": "quarterly",
+      "title_zh": "【社区实操】港澳+大湾区多口岸串联240h过境与海空联运高频翻车避坑清单",
+      "title_en": "[Community Experience] Greater Bay Area Multi-Border 240h TWOV & SkyPier Routing Pitfalls",
+      "summary_zh": "汇总海外旅客社区（r/chinatravel、r/Chinavisa、Wikivoyage）在大湾区多口岸串联中的高频实操坑点（非官方规则）：包括误用罗湖/福田/深圳湾等非240h陆路口岸入境、从香港进内地却未订赴澳门/外国联程票导致无法构成第三地区、忘记海天快船必须乘合作航司且不能先过香港入境关、以及在珠海站深夜误走禁外国护照的青茂口岸。合理设计“香港 -> 西九龙/大桥/琶洲 -> 内地 -> 横琴赴澳门或内地飞外国”是社区最稳妥的240h闭环方案。",
+      "summary_en": "Curated non-official community pitfalls from r/chinatravel, r/Chinavisa, and Wikivoyage for multi-border GBA itineraries: attempting 240h TWOV entry via non-eligible Shenzhen land ports (Luohu/Futian/Shenzhen Bay), forgetting that entering from HK requires exiting to Macao/Taiwan/a foreign country rather than returning to HK, clearing Hong Kong immigration accidentally before a SkyPier ferry, and attempting Qingmao Port with a foreign passport. The community-proven 240h GBA pattern is HK -> West Kowloon/HZMB/Pazhou -> Mainland -> exit via Hengqin/HZMB to Macao or fly out to a third country.",
+      "applicability": {
+        "who": "计划串联香港、澳门与广东大湾区城市的外籍自由行与商务旅客（尤其持美国等非30天单免护照者）",
+        "when": "2025年11月新增广东5个240h口岸后的现行实操场景",
+        "conditions": [
+          "所有240h法定资格仍须严格以国家移民管理局与香港/澳门入境部门当日核准为准"
+        ],
+        "limitations": [
+          "社区经验不能替代边检官方裁量；具体口岸现场排队时长与合作航司清单会随季调整"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【社区实操建议】非30天免签国籍（如美国护照）做大湾区深度游，采用“香港 -> 广深港高铁西九龙站（或港珠澳大桥/琶洲快船）办240h入境 -> 深圳/广州/跨省游 -> 提前买好赴澳门的船票或横琴/大桥跨境巴士票/飞第三国机票出境 -> 从澳门再乘金巴回香港机场返程”，完美避开A->中国->A回路限制。",
+        "【社区实操建议】若从香港乘高铁西九龙办240h入境且计划由横琴陆路去澳门离境，务必提前买好明确日期与班次的离境客票（如跨境大巴或船票，或更稳妥的深圳/广州/上海飞第三国机票），因为西九龙内地边检需要查验“有确定日期与座位的离境联程客票”。",
+        "【社区实操建议】走海天快船往返香港机场时，务必全程紧盯“Transit / Mainland Ferries (E2)”标识，绝不踏入“Hong Kong Arrivals”通道。"
+      ],
+      "actionable_steps_en": [
+        "[Community Tip] For non-30-day-exempt passports (e.g., US) touring the GBA: route Hong Kong -> West Kowloon HSR / HZMB / Pazhou ferry (240h TWOV entry) -> Shenzhen/Guangzhou/cross-province -> confirmed onward ticket to Macao or a third country -> return from Macao to HKG via Golden Bus if flying home from Hong Kong.",
+        "[Community Tip] When entering via West Kowloon HSR on 240h TWOV with plans to exit into Macao, carry a pre-booked dated/seated onward ticket (such as a cross-border ferry/coach ticket or flight out of China) so Mainland immigration at B3 can verify confirmed onward travel.",
+        "[Community Tip] For HKIA SkyPier transfers, follow 'Transit / Ferries to Mainland (E2)' signs strictly and never enter the 'Hong Kong Arrivals' immigration hall."
+      ],
+      "pitfalls_or_warnings": [
+        "本条目为社区实操经验总结（S3），非官方政策承诺；若对“陆路赴澳门口岸车票能否作为240h联程客票凭证”存疑，最零风险做法是提前致电NIA 12367热线或持有确定航班号/船班号的离境客票。",
+        "切勿在西九龙、港珠澳大桥或横琴口岸临场才打开手机订离境票，边检现场信号与出票延迟极易导致误车或审查受阻。"
+      ],
+      "structured_facts": {
+        "community_proven_gba_240h_pattern": "HK -> West Kowloon HSR / HZMB / Pazhou -> Mainland China -> Confirmed Onward Ticket to Macao / Taiwan / Third Country",
+        "top_gba_failure_modes": [
+          "Attempting 240h TWOV at Luohu/Futian/Shenzhen Bay/Huanggang/Liantang",
+          "Booking HK -> Mainland -> HK loop on 240h TWOV",
+          "Attempting Qingmao Port with a foreign passport",
+          "Accidentally clearing HK immigration before HKIA SkyPier ferry"
+        ],
+        "verified_coach_ticket_acceptance_consistency": null,
+        "non_official_disclaimer": true
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/Chinavisa/comments/1mi0or4/can_i_use_chinas_240hour_visafree_transit_with/",
+          "publisher": "Reddit r/Chinavisa (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Traveler discussion of HK/Macau third-region routing, confirmed onward tickets, and GBA entry/exit combinations under 240h TWOV."
+        },
+        {
+          "url": "https://www.reddit.com/r/Chinavisa/comments/1iy344e/are_separate_tickets_allowed_for_chinas_240hour/",
+          "publisher": "Reddit r/Chinavisa (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Real traveler feedback on using Hong Kong and Macao as distinct third regions and carrying printed confirmations."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_coach_ticket_acceptance_consistency"
+      ]
+    }
+  ]
+}

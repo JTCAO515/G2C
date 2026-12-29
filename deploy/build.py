@@ -13,8 +13,11 @@ SUFFIXES=('.py','.sql','.json','.md','.toml','.lock','.yaml','.conf','.Dockerfil
 # are installed on the host by host-files.py from a source checkout, never from the image, and stay out.
 RUNTIME_DATA=frozenset({'backend/auth/cj_auth/common_passwords.txt'})
 ALLOWED_DOMAIN_DIRS=frozenset({
-    'care-and-wellness','community-and-pitfalls','corridors-and-decisions','events-cruise-gba',
-    'food-and-allergens','policies-and-safety','services-and-channels','transport',
+    'accessibility-senior-and-solo-travel','attractions-booking-master','care-and-wellness',
+    'community-and-pitfalls','corridors-and-decisions','events-cruise-gba',
+    'experiences-nightlife-family','food-and-allergens','living-and-expat-ops',
+    'payments-tax-refund-and-shopping','policies-and-safety','services-and-channels',
+    'sourcing-and-trade-fairs','transit-hubs-and-ports-240h','transport','winter-ski-and-outdoor',
 })
 
 

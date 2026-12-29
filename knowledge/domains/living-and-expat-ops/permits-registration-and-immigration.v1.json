@@ -1,0 +1,1081 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "kb27-permits-registration-and-immigration",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "living.permits.work-permit-abc-classification",
+      "domain": "living_and_expat_ops",
+      "subtopic": "work_permit_classification",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外国人来华工作许可 A/B/C 三类分级标准与全国统一管理服务系统",
+      "title_en": "China Foreigner's Work Permit A/B/C Tier Classification & National Service System",
+      "summary_zh": "中国对来华工作外国人实行“鼓励高端、控制一般、限制低端”的 A、B、C 三类分级管理：A 类（外国高端人才，无数量、年龄、学历及工作经历硬性限制，享受绿色通道与容缺受理，计点积分一般 85 分及以上或符合国际奖项/高管/人才计划标准）；B 类（外国专业人才，常规要求学士及以上学位、2 年及以上相关工作经历且一般不超过 60 周岁，或计点积分达 60 分及以上）；C 类（其他外国人员，满足国内劳动力市场临时性/季节性或政府间交流项目需求并受配额管控）。全流程通过全国统一的“外国人来华工作管理服务系统”办理。",
+      "summary_en": "China manages foreign workers under a three-tier system—Category A (High-Level Foreign Talents), Category B (Foreign Professionals), and Category C (Other Foreign Personnel)—administered via the unified National Service System for Foreigners Working in China. Category A faces no quota, age, degree, or experience caps and receives fast-track processing (e.g., >=85 points or recognized international honors/executive criteria); Category B generally requires a bachelor's degree or above, >=2 years of relevant work experience, and age <=60 (or >=60 points); Category C covers quota-controlled temporary, seasonal, or intergovernmental exchange personnel.",
+      "applicability": {
+        "who": "拟在中国境内合法受雇的外籍个人及其境内聘用单位",
+        "when": "首次申办来华工作许可、境内转聘或工作许可延期前",
+        "conditions": [
+          "申请人须年满 18 周岁、身体健康、无犯罪记录、境内有确定的合法用人单位且从事紧缺/符合岗位需求的职业",
+          "聘用单位须先在“外国人来华工作管理服务系统”完成单位注册审核，再为外籍员工线上申报"
+        ],
+        "limitations": [
+          "具体计点积分细则、地区紧缺职业加分及应届外籍硕士毕业生直聘放宽政策由各省市主管部门在国家框架下公布实施",
+          "本条目仅作政策信息参考，不构成移民或法律意见，个案资格以受理地外国人来华工作管理部门审核结论为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "由境内聘用单位登录国家“外国人来华工作管理服务系统”（fuwu.most.gov.cn）或地方政务服务网“一网通办”外国人来华工作专区完成用人单位账号核验。",
+        "结合申请人学历、薪酬水平、工作年限、汉语水平及所获国际资质，对照《外国人来华工作分类标准（试行）》自查属于 A、B 或 C 类，并确认走“直接认定”或“计点积分”路径。",
+        "准备无犯罪记录证明、最高学位证书（缔约国公文书按《取消外国公文书认证要求的公约》办理附加证明书 Apostille）、2 年相关工作资历证明、体检证明及劳动合同等材料在线上传。",
+        "审核通过后在线下载《外国人工作许可通知》，凭通知向中国驻外使领馆申办 Z 字工作签证入境（或符合境内直接申办条件的按当地窗口指引办理）。"
+      ],
+      "actionable_steps_en": [
+        "Have your PRC sponsoring employer register and verify its corporate account on the National Service System for Foreigners Working in China (fuwu.most.gov.cn) or the local municipal e-government portal.",
+        "Assess eligibility for Category A, B, or C against the official Classification Criteria (direct-track credentials vs. the points scoring rubric covering salary, degree, experience, Chinese proficiency, and age).",
+        "Prepare required supporting documents—such as criminal record check, highest degree diploma (with Hague Apostille if issued by a Convention state), 2-year work reference letters, medical checkup, and employment contract—for online upload.",
+        "Upon approval, download the Notification Letter of Foreigner's Work Permit to apply for a Z visa at a Chinese embassy/consulate abroad (or follow local in-country filing rules if eligible)."
+      ],
+      "pitfalls_or_warnings": [
+        "未取得工作许可及工作类居留证件即在华开始领薪或实质履职，属于《出境入境管理法》禁止的非法就业行为。",
+        "A/B/C 类的市场化薪酬倍数标准（如社会平均工资 6 倍或 4 倍）随各城市年度社平工资动态调整，切勿套用往年固定金额。"
+      ],
+      "structured_facts": {
+        "tiers": {
+          "A": "外国高端人才（无数量/年龄/学历硬限，积分通常 >= 85 分或符合国际大奖/高管/人才计划等标准）",
+          "B": "外国专业人才（常规学士及以上 + 2 年相关经历 + 一般 <= 60 周岁，或积分 >= 60 分）",
+          "C": "其他外国人员（临时性/季节性/政府间协议项目，受配额限制）"
+        },
+        "national_portal_domain": "fuwu.most.gov.cn",
+        "local_salary_threshold_cny": null,
+        "disclaimer": "仅作信息参考，不构成法律或移民代理意见"
+      },
+      "sources": [
+        {
+          "url": "https://fuwu.most.gov.cn/r/cms/zwpt/web/pdf/wgrlhzq/20180731103648_983.pdf",
+          "publisher": "科学技术部政务服务平台（外国人来华工作分类标准试行原文）",
+          "tier": "S1",
+          "excerpt": "官方发布外国人来华工作 A、B、C 三类分类标准及计点积分要素。"
+        },
+        {
+          "url": "https://fuwu.most.gov.cn/html/sqtj/20200526/123123505.html",
+          "publisher": "科学技术部政务服务平台",
+          "tier": "S1",
+          "excerpt": "明确外国人来华工作许可申请基本条件及 A/B/C 类准入路径。"
+        },
+        {
+          "url": "https://zwdt.sh.gov.cn/govPortals/bsfw/item/9ccbb3ae-107d-47f1-a8e4-e43b8ce49bf6",
+          "publisher": "上海市“一网通办”总门户",
+          "tier": "S1",
+          "excerpt": "列明上海市外国人来华工作许可 A/B/C 分类受理指南与材料要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "local_salary_threshold_cny"
+      ]
+    },
+    {
+      "id": "living.permits.work-permit-ssc-integration-2024",
+      "domain": "living_and_expat_ops",
+      "subtopic": "work_permit_ssc_integration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外国人工作许可证与社会保障卡“证卡融合”新规（2024年12月1日起全国实施）",
+      "title_en": "Integration of Foreigner's Work Permit & Social Security Card (Effective Dec 1, 2024)",
+      "summary_zh": "依据《人力资源社会保障部关于做好外国人工作许可证与社会保障卡融合集成工作的通知》（人社部发〔2024〕75号），自 2024 年 12 月 1 日起，全国正式实施外国人工作许可证与社会保障卡融合集成（“证卡融合”）：不再发放新的实体《外国人工作许可证》，工作许可信息直接加载至实体或电子社会保障卡，业务全程网办；入境后取消原线下换领实体工作许可证环节，持《外国人工作许可通知》或加载工作许可信息的电子社保卡即可申办工作类居留许可；既有未到期实体证按“不变不换”原则继续有效。",
+      "summary_en": "Under MOHRSS Notice No. [2024] 75, China implemented nationwide integration of the Foreigner's Work Permit and Social Security Card ('Zheng-Ka Ronghe') starting December 1, 2024. Physical Work Permit cards are no longer newly issued; instead, work permit data is embedded into the Social Security Card and Electronic Social Security Card (e-SSC) via fully online processing. Upon entry with a Z visa, applicants skip the old physical permit pickup step and use the Notification Letter or e-SSC directly for Residence Permit application, while valid pre-existing physical permits remain usable under the 'no change, no replacement' principle.",
+      "applicability": {
+        "who": "2024 年 12 月 1 日及以后新申办、延期或变更来华工作许可的外籍在华工作人员",
+        "when": "2024 年 12 月 1 日起持续生效",
+        "conditions": [
+          "申请人入境后须下载“电子社保卡”APP，使用姓名、工作许可号码或社会保障号码完成实名实人认证以领取加载工作许可信息的电子社保卡",
+          "2024 年 12 月 1 日前已申领且仍在有效期内的实体《外国人工作许可证》继续有效，待延期或变更时切换为电子证照"
+        ],
+        "limitations": [
+          "部分银行或地方办事窗口若尚未熟悉电子社保卡工作许可展示页面，建议同时备好系统打印版《外国人工作许可通知》或电子证照二维码以利核验",
+          "实体社保卡的金融功能激活仍须按参保地合作银行网点规则办理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "境外获批后自行在系统下载《外国人工作许可通知》并申办 Z 字签证入境，无需再预约线下窗口领取实体工作许可证。",
+        "入境后在手机应用商店下载官方“电子社保卡”APP，完成外籍人士实名实人注册，激活并查看加载有个人工作许可信息的电子社保卡。",
+        "持护照、Z 字签证、《外国人工作许可通知》或加载工作许可信息的电子社保卡，在入境 30 日内前往公安机关出入境管理部门申办工作类居留许可。",
+        "若持有 2024 年 12 月 1 日前的有效实体工作许可证，无需刻意提前换证，可在下次延期或信息变更时自动过渡至“证卡融合”电子证照，或在系统主动选择换发电子证照。"
+      ],
+      "actionable_steps_en": [
+        "After overseas approval, download the Notification Letter of Foreigner's Work Permit and enter China on a Z visa—no in-person appointment to collect a physical work permit card is required.",
+        "Upon arrival, install the official Electronic Social Security Card ('电子社保卡') app, complete identity verification, and retrieve your e-SSC displaying integrated work permit details.",
+        "Bring your passport, Z visa, Notification Letter, or integrated e-SSC to the local PSB Exit-Entry Administration within 30 days of entry to apply for your Work Residence Permit.",
+        "If you hold a valid physical work permit issued prior to Dec 1, 2024, keep using it until renewal or modification, or opt in online to switch to the electronic credential."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿轻信过时网络攻略去寻找“入境后15天内必领实体工作证卡片”的旧流程；现行核心环节已改为线上全程办理与领取电子社保卡。",
+        "电子社保卡注册时所填护照姓名拼写顺序及证件号必须与工作许可系统完全一致，否则可能无法关联加载工作许可信息。"
+      ],
+      "structured_facts": {
+        "policy_document": "人社部发〔2024〕75号",
+        "effective_date": "2024-12-01",
+        "new_physical_work_permit_issued": false,
+        "legacy_card_policy": "不变不换（有效期内继续有效，延期或变更时过渡）",
+        "electronic_credential_app": "电子社保卡 APP",
+        "online_processing": true
+      },
+      "sources": [
+        {
+          "url": "https://www.most.gov.cn/dfkj/tj/zxdt/202501/t20250114_192894.html",
+          "publisher": "中华人民共和国科学技术部官网",
+          "tier": "S1",
+          "excerpt": "官方发布 2024 年 12 月 1 日起实施外国人工作许可证与社会保障卡融合集成成效与电子社保卡一卡通应用。"
+        },
+        {
+          "url": "https://banshi.beijing.gov.cn/pubtask/bhyjs/wgrlhxk/wgrlhxk.html",
+          "publisher": "北京市政务服务网",
+          "tier": "S1",
+          "excerpt": "明确人社部发〔2024〕75号自2024年12月1日起实施证卡融合、取消实体证发放、全程网办与“不变不换”原则。"
+        },
+        {
+          "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_11892559.html",
+          "publisher": "深圳市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "介绍深圳市落地外国人来华工作许可与社保卡“证卡融合”一卡通服务。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.permits.z-visa-to-residence-permit-30day-window",
+      "domain": "living_and_expat_ops",
+      "subtopic": "residence_permit_initial_conversion",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "持 Z/Q1/X1/S1 签证入境后 30 日内申办居留证件法定窗口",
+      "title_en": "Mandatory 30-Day Window to Convert Z/Q1/X1/S1 Visas into a Residence Permit",
+      "summary_zh": "依据《中华人民共和国出境入境管理法》第三十条，所持签证注明入境后需要办理居留证件的外国人（如工作类 Z 签、家庭团聚类 Q1 签、长期学习类 X1 签、长期私人事务类 S1 签等），应当自入境之日起 30 日内，向拟居留地县级以上地方人民政府公安机关出入境管理机构申请办理外国人居留证件；同时须在入境 24 小时内完成临时住宿登记并按规定采集指纹等生物识别信息。",
+      "summary_en": "Under Article 30 of the Exit and Entry Administration Law of the PRC, foreign nationals holding visas specifying post-entry residence permit conversion—including Z (work), Q1 (family reunion), X1 (long-term study), and S1 (long-term private affairs/dependents)—must apply for a Foreigner's Residence Permit at the local county-or-above PSB Exit-Entry Administration within 30 calendar days of entry. Applicants must also complete 24-hour accommodation registration and submit biometric data such as fingerprints.",
+      "applicability": {
+        "who": "持 Z、Q1、X1、S1、J1 等长期定居/工作/学习类签证初次入境中国内地的外籍人士",
+        "when": "自入境之日起 30 日历日内（以入境边检验讫章或电子记录日期起算）",
+        "conditions": [
+          "签证页通常印有“入境后30日内办理居留证件（Must apply for residence permit within 30 days of entry）”提示",
+          "首次申请 1 年期及以上居留证件的年满 18 周岁申请人通常须提交境内卫生检疫部门（国际旅行卫生保健中心）出具的《境外人员体格检查记录验证证明》或体检证明"
+        ],
+        "limitations": [
+          "30 日期限包含周末与法定节假日，切勿拖至最后数日，因出入境体检出报告与预约窗口均需提前排期",
+          "工作类居留证件有效期最短为 90 日、最长为 5 年；非工作类居留证件有效期最短为 180 日、最长为 5 年（《出境入境管理法》第三十条）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入境后 24 小时内第一时间完成酒店或旅馆外临时住宿登记，获取《境外人员临时住宿登记表》。",
+        "第 1 周内预约并前往当地国际旅行卫生保健中心（卫生检疫部门）完成入境体检或境外体检报告核验（如属于首次申请 1 年以上居留证的法定情形）。",
+        "同步与雇主（工作类）、学校（学习类）或亲属（团聚类）集齐对应证明材料：工作许可通知/电子社保卡、录用单位公函、录取与 JW201/202 电子表或亲属关系公证/附加证明书。",
+        "务必在入境第 30 日届满前，本人携护照原件前往拟居留地公安机关出入境管理机构受理窗口面审、留存指纹并领取带照片的《受理回执》。"
+      ],
+      "actionable_steps_en": [
+        "Complete Temporary Accommodation Registration within 24 hours of arrival (automatically via hotel or online/PSB for private housing) and obtain the registration form.",
+        "Within week 1, schedule and complete the physical examination or overseas medical-report verification at the local International Travel Healthcare Center if required for a 1-year+ initial residence permit.",
+        "Gather category-specific documents with your employer, university, or family sponsor (Work Permit Notification/e-SSC, company cover letter, JW201/202, or apostilled family relationship certificates).",
+        "Submit your passport and complete packet in person at the local PSB Exit-Entry hall well before day 30, provide fingerprints, and collect the official stamped receipt slip (受理回执)."
+      ],
+      "pitfalls_or_warnings": [
+        "Z/Q1/X1/S1 签证本身通常仅单次入境有效，在换发居留许可完成前切勿擅自出境，否则签证失效需重新在境外申请。",
+        "超过入境 30 日未提交居留证件申请将构成非法居留，按《出境入境管理法》第七十八条面临警告或每日 500 元（总额不超过 1 万元）罚款甚至拘留。"
+      ],
+      "structured_facts": {
+        "legal_basis": "《中华人民共和国出境入境管理法》第三十条、第三十一条",
+        "filing_deadline_days_after_entry": 30,
+        "work_residence_permit_validity_range": "90日至5年",
+        "non_work_residence_permit_validity_range": "180日至5年",
+        "biometrics_required": true,
+        "official_processing_fee_cny": null,
+        "disclaimer": "仅作法定程序信息参考，不构成法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741547/c1013311/content.html",
+          "publisher": "国家移民管理局官网（中华人民共和国出境入境管理法全文）",
+          "tier": "S1",
+          "excerpt": "第三十条规定所持签证注明入境后需要办理居留证件的，应当自入境之日起三十日内向公安机关出入境管理机构申请；工作类居留证最短90日、非工作类最短180日、最长5年。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1792630/content.html",
+          "publisher": "国家移民管理局官网（外国人签证证件签发延期换发补发服务指南）",
+          "tier": "S1",
+          "excerpt": "官方列明工作、学习、团聚、私人事务等各类外国人居留证件受理条件、生物识别信息采集及审批时限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "official_processing_fee_cny"
+      ]
+    },
+    {
+      "id": "living.permits.residence-permit-renewal-30day-rule",
+      "domain": "living_and_expat_ops",
+      "subtopic": "residence_permit_renewal",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "工作/团聚/学习类居留许可提前 30 日续签规则（《出境入境管理法》第32条）",
+      "title_en": "30-Day Advance Renewal Rule for Work, Family & Study Residence Permits (Article 32)",
+      "summary_zh": "依据《中华人民共和国出境入境管理法》第三十二条，在中国境内居留的外国人申请延长居留期限的，应当在居留证件有效期限届满 30 日前向居留地县级以上地方人民政府公安机关出入境管理机构提出申请，并提交与居留事由相应的续签材料。受理期间公安机关收存护照原件并出具法定《受理回执》，申请人凭受理回执可在境内合法停留，审批时限一般为 15 个工作日内（各地可能更短）。",
+      "summary_en": "Under Article 32 of the Exit and Entry Administration Law, foreign nationals wishing to extend their Residence Permit (work, family reunion, study, or private affairs) must submit their renewal application to the local PSB Exit-Entry Administration at least 30 days before the current permit expires. While the PSB holds the physical passport during processing (statutorily up to 15 working days for residence permits), the official receipt slip (受理回执) serves as proof of lawful stay in China.",
+      "applicability": {
+        "who": "持有中国工作类、团聚类、学习类、私人事务类有效外国人居留证件且拟继续在华居留的外籍人士",
+        "when": "现行居留证件有效期届满前至少 30 日（工作类须先提前在人社/科技系统完成工作许可延期）",
+        "conditions": [
+          "工作类续签须在工作许可有效期届满前先办妥工作许可延期（通常须在许可到期前 30 日以上线上提交）",
+          "须持有最新的有效《境外人员临时住宿登记表》与有效期充足的护照"
+        ],
+        "limitations": [
+          "若护照剩余有效期不足目标续签时长，建议先向所属国驻华使领馆换发新护照，再一并办理居留许可延期",
+          "审批期间护照被收存，无法出境（如确有紧急出境需求须向受理机关咨询撤件或分段办理）；本条目不构成法律意见"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前 60 天启动倒排日程：先核查护照剩余有效期与空白签证页，再由用人单位在“外国人来华工作管理服务系统”办理工作许可延期（团聚/学习类则向亲属或高校准备续签证明与住宿登记表）。",
+        "务必在居留证件有效期届满 30 日前，通过地方公安出入境微信公众号、政务网或“移民局12367”平台预约续签窗口。",
+        "按预约时间携护照、最新《境外人员临时住宿登记表》、延期后的工作许可电子证照信息（或学校/亲属材料）及标准照片到场提交。",
+        "妥善保管公安机关签发的带照片《受理回执》（勿塑封损坏），待领证日期凭回执取回贴有新居留许可的护照，并在取证后核查是否需更新住宿登记及银行 KYC 信息。"
+      ],
+      "actionable_steps_en": [
+        "Start preparing 60 days ahead: check remaining passport validity and blank pages, and for work permits have your employer file the online Work Permit extension first (for family/study permits, obtain updated sponsor or university letters).",
+        "Book an appointment via the local PSB Exit-Entry WeChat account, municipal portal, or NIA 12367 platform so your filing occurs at least 30 days before your current Residence Permit expires.",
+        "Attend the appointment with your passport, updated Temporary Accommodation Registration form, renewed work permit details (or family/school documents), and compliant ID photos.",
+        "Keep the stamped photo receipt slip (受理回执) intact until passport collection; upon receiving the new permit, update accommodation registration and bank/tax KYC dates as needed."
+      ],
+      "pitfalls_or_warnings": [
+        "工作类居留许可续签卡点往往不在公安窗口，而在前置的工作许可延期（若距工作许可到期不足 30 日提交可能触发系统驳回或按新办处理），务必提前沟通雇主 HR。",
+        "不予延长居留期限的，依法应当在原有效期内按期离境，切勿滞留。"
+      ],
+      "structured_facts": {
+        "legal_basis": "《中华人民共和国出境入境管理法》第三十二条、《外国人入境出境管理条例》",
+        "advance_filing_days": 30,
+        "statutory_decision_limit_working_days": 15,
+        "receipt_slip_legal_stay": true,
+        "international_travel_allowed_during_processing": false,
+        "disclaimer": "仅作政策信息参考，不构成法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741547/c1013311/content.html",
+          "publisher": "国家移民管理局官网（中华人民共和国出境入境管理法全文）",
+          "tier": "S1",
+          "excerpt": "第三十二条：申请延长居留期限的，应当在居留证件有效期限届满三十日前向居留地县级以上地方人民政府公安机关出入境管理机构提出申请。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n794014/n1050181/n1050479/c1014161/content.html",
+          "publisher": "国家移民管理局官网（中华人民共和国外国人入境出境管理条例）",
+          "tier": "S1",
+          "excerpt": "明确护照被收存期间可凭受理回执在中国境内合法停留，及居留证件审批时限不超过十五个工作日。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.permits.accommodation-registration-24h-law",
+      "domain": "living_and_expat_ops",
+      "subtopic": "accommodation_registration_law",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外国人 24 小时临时住宿登记法定义务与重登触发情形（《出境入境管理法》第39条）",
+      "title_en": "Mandatory 24-Hour Temporary Accommodation Registration Rule (Article 39)",
+      "summary_zh": "依据《中华人民共和国出境入境管理法》第三十九条，外国人在旅馆住宿的，由旅馆按规定报送住宿登记；在旅馆以外的其他住所（自购房、租赁公寓、亲友家、非旅馆业民宿等）居住或者住宿的，应当在入住后 24 小时内由本人或者留宿人向居住地公安机关办理登记（可通过全国统一的“移民局12367”线上平台、地方警务平台或属地派出所办理）。未按规定办理的，依据第七十六条可处警告并可并处 2000 元以下罚款。",
+      "summary_en": "Under Article 39 of the Exit and Entry Administration Law, licensed hotels automatically file accommodation registration for foreign guests; however, any foreigner staying in non-hotel premises (rented apartments, owned homes, friends'/relatives' residences, or unlicensed homestays) must register with local police within 24 hours of check-in—either in person or via official online channels (including NIA 12367 or municipal police portals). Under Article 76, failure to register carries a warning and a potential fine of up to CNY 2,000.",
+      "applicability": {
+        "who": "在中国内地所有旅馆以外住所居住或留宿的外籍人士（含持旅游、探亲、商务、学习、工作及永居证件者）",
+        "when": "每次入住非旅馆住所后 24 小时内，以及更换住所、换发新护照、换发新签证/居留许可或再次入境返回原住所后 24 小时内",
+        "conditions": [
+          "正规持牌酒店/宾馆在前台刷证入住时即自动完成系统申报，无需重复线上填报",
+          "租房、借住亲友家、自购住宅或未接入旅馆业系统的短租房均必须主动在 24 小时内申报"
+        ],
+        "limitations": [
+          "部分省市对持长期居留证件者在原登记地址不变且仅短期出境返回后是否须重登有差异化便利举措，但出于审慎合规建议在每次出入境或换证后通过线上系统核验更新",
+          "本条目为法律条文普及，不构成法律意见"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认住所性质：如入住酒店，向礼宾/前台确认已录入公安旅馆业系统；如入住出租屋、亲友家或自有住房，立即启动 24 小时倒计时。",
+        "准备好护照首页、有效签证/居留许可页、最近一次入境章页以及房屋租赁合同/房产证/留宿人身份证件。",
+        "优先通过国家移民管理局“移民局12367”APP/微信/支付宝小程序或地方公安官方线上申报系统提交；如线上无法匹配标准门牌地址，及时前往属地派出所综合窗口线下办理。",
+        "下载保存审核通过的电子版《境外人员临时住宿登记表》（或妥善留存纸质盖章件），以便后续办理居留许可、银行开户、驾照换领等业务时查验。"
+      ],
+      "actionable_steps_en": [
+        "Determine your lodging type: licensed hotels register you automatically at check-in; for private apartments, friends' homes, or self-owned residences, start the 24-hour clock immediately.",
+        "Prepare photos/copies of your passport bio page, current visa/residence permit, latest entry stamp, and housing proof (lease contract, property deed, or host ID).",
+        "Submit via the official NIA 12367 app/WeChat/Alipay mini-program or your city's police self-registration portal; if the address fails to match online, visit the local police station (派出所) in person.",
+        "Save the approved electronic Registration Form of Temporary Residence (or stamped paper slip), as it is required for residence permit renewals, driver's license applications, and some banking tasks."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿以为“租房第一次登过就一劳永逸”：更换护照号、续签居留许可、更换租房地址或境外返华后忘记更新登记，是最常见的行政警告/罚款诱因。",
+        "如短租平台民宿未取得旅馆业特种行业许可证，前台不会自动报送公安系统，入住人或房东必须按非旅馆住所自行在 24 小时内登记。"
+      ],
+      "structured_facts": {
+        "legal_basis": "《中华人民共和国出境入境管理法》第三十九条、第七十六条",
+        "deadline_hours": 24,
+        "statutory_max_fine_cny": 2000,
+        "hotel_auto_registered": true,
+        "re_registration_triggers": [
+          "首次入住非旅馆住所",
+          "变更居住地址",
+          "换发新护照或新签证/居留证件",
+          "出境后重新入境返回（以属地最新规则为准，建议核验更新）"
+        ],
+        "disclaimer": "仅作法律法规信息参考，不构成法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741547/c1013311/content.html",
+          "publisher": "国家移民管理局官网（中华人民共和国出境入境管理法全文）",
+          "tier": "S1",
+          "excerpt": "第三十九条明确旅馆报送义务及旅馆外住所入住后24小时内由本人或留宿人向居住地公安机关办理登记的法定义务。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147413/c196926/content.html",
+          "publisher": "国家移民管理局英文官网（NIA）",
+          "tier": "S1",
+          "excerpt": "官方英文公告说明外国人旅馆外住宿 24 小时登记要求及国家移民管理局统一线上办理渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.permits.online-registration-beijing-shanghai",
+      "domain": "living_and_expat_ops",
+      "subtopic": "online_accommodation_registration_bj_sh",
+      "cities": [
+        "beijing",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京与上海外国人 24 小时临时住宿登记官方线上申报入口",
+      "title_en": "Official Online 24-Hour Accommodation Registration Portals: Beijing & Shanghai",
+      "summary_zh": "北京与上海均已建成成熟的 7×24 小时外国人旅馆外住宿登记官方线上自助申报体系，且同时兼容国家移民管理局全国统一“移民局12367”线上平台。上海可通过上海市公安局出入境电子政务平台“境外人员住宿登记自助申报系统”、“一网通办”或“随申办”国际版/APP/小程序在线填报并获取电子登记表；北京可通过北京市公安局网上住宿登记系统、“北京公安出入境”微信公众号、北京市政府国际版门户指引或“移民局12367”在线申报，支持多语种界面。",
+      "summary_en": "Both Beijing and Shanghai operate mature 24/7 official online self-registration portals for non-hotel foreign accommodation alongside the national NIA 12367 system. In Shanghai, foreign residents can file via the Shanghai PSB Self-Help Declaration System, Shanghai Government Online-Offline ('一网通办'), or the 'Suishenban' (随申办) International app/mini-program. In Beijing, applicants can file via the Beijing PSB online accommodation registration portal (supporting multiple languages), the '北京公安出入境' WeChat account, the English Beijing municipal portal guide, or NIA 12367.",
+      "applicability": {
+        "who": "在北京或上海旅馆以外住所（租房、自有房、亲友家）居住的外籍人士或留宿人",
+        "when": "入住后 24 小时内（7×24 小时全天候开放线上提交）",
+        "conditions": [
+          "须确保住所具备合法标准门牌地址，并提供租赁合同、房产证明或留宿人身份说明",
+          "北京地方线上系统通常需要中国内地手机号接收短信验证码；上海自助系统支持手机号或邮箱注册"
+        ],
+        "limitations": [
+          "若个别老旧胡同、城中村、拆迁过渡房或新建未入库楼盘在线上无法检索到标准门牌地址，须携带原件前往属地派出所线下窗口兜底办理",
+          "审核通过后请确认页面状态显示已办结并下载保存电子回执，仅“已提交”不代表已通过审核"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【上海路径】通过“随申办”APP/微信/支付宝小程序（国际版首页提供 Accommodation Registration 入口）、上海“一网通办”门户搜索“境外人员住宿登记申报服务”，或使用“移民局12367”小程序上传护照页、入境章与地址证明，审核通过后直接下载 PDF 电子《境外人员住宿登记表》。",
+        "【北京路径】通过北京市政府英文门户（english.beijing.gov.cn）指引进入北京市公安局网上住宿登记入口、“北京公安出入境”微信公众号菜单栏“资讯指南—网上住宿登记办理”，或通过“移民局12367”小程序填报并上传护照、免冠照及租房合同/房产证。",
+        "提交后在系统“我的记录”或进度查询中跟踪审核状态，若因照片模糊或地址格式被退回，须在 24 小时时限内按提示补正或直接赴属地派出所窗口办理。"
+      ],
+      "actionable_steps_en": [
+        "[Shanghai] Use the 'Suishenban' (随申办) app/WeChat/Alipay mini-program (International homepage -> Accommodation Registration), Shanghai '一网通办' portal, or NIA 12367 mini-program; upload passport bio page, entry stamp, and lease/address proof, then download the approved electronic form.",
+        "[Beijing] Access the Beijing PSB online accommodation registration channel via the Beijing Municipal Portal (english.beijing.gov.cn), the '北京公安出入境' WeChat account ('资讯指南' -> '网上住宿登记办理'), or NIA 12367; upload passport, headshot photo, and lease/property proof.",
+        "Track approval status under 'My Records'—if rejected for blurry images or address mismatch, correct immediately or complete registration in person at the local police station within the 24-hour window."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在非官方中介网站输入护照号和住址信息；只认准 `.gov.cn` 官方域名及“随申办”“北京公安出入境”“移民局12367”等认证政务平台。",
+        "首次在新租住址登记时，建议让房东提前配合核对产权证标准门牌表述（精确到幢/单元/室），可大幅降低线上退件率。"
+      ],
+      "structured_facts": {
+        "shanghai_official_channels": [
+          "上海市“一网通办”门户（zwdt.sh.gov.cn）境外人员住宿登记申报服务",
+          "“随申办”APP / 微信 / 支付宝小程序（含国际版）",
+          "国家移民管理局“移民局12367”平台（s.nia.gov.cn 及小程序）"
+        ],
+        "beijing_official_channels": [
+          "北京市公安局网上住宿登记系统（通过 english.beijing.gov.cn 及“北京公安出入境”官微进入）",
+          "国家移民管理局“移民局12367”平台（s.nia.gov.cn 及小程序）"
+        ],
+        "offline_fallback": "居住地所属公安派出所综合窗口",
+        "beijing_local_portal_requires_cn_mobile": true
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/grzsdjsjzc/20240823/e4dd3d2df80448f59145f133fec0dd71.html",
+          "publisher": "上海市人民政府官网",
+          "tier": "S1",
+          "excerpt": "官方发布上海市境外人员 24 小时住宿登记线上自助申报与线下派出所兜底办理指引。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-OnlineServices/20231210/6f0c6f35a9fd482cb4dacaa25b28c339.html",
+          "publisher": "上海市政府英文网（International Services Shanghai）",
+          "tier": "S1",
+          "excerpt": "官方英文指南介绍通过上海市公安局出入境系统与“随申办”国际版线上自助办理住宿登记流程。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202401/t20240122_3542279.html",
+          "publisher": "北京市政府国际版门户（Beijing Municipal Government）",
+          "tier": "S1",
+          "excerpt": "官方英文发布北京市外国人网上住宿登记申报渠道（含“北京公安出入境”官微与在线平台）。"
+        },
+        {
+          "url": "https://gaj.beijing.gov.cn/wsgs/gkgs/202004/P020200420392859403306.pdf",
+          "publisher": "北京市公安局官网",
+          "tier": "S1",
+          "excerpt": "官方说明北京市境外人员临时住宿登记适用情形、材料及变更重登要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.permits.online-registration-guangzhou-shenzhen-hangzhou-chengdu",
+      "domain": "living_and_expat_ops",
+      "subtopic": "online_accommodation_registration_gz_sz_hz_cd",
+      "cities": [
+        "guangzhou",
+        "shenzhen",
+        "hangzhou",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "广州、深圳、杭州、成都外国人 24 小时住宿登记全国统一与本地线上入口",
+      "title_en": "Official Online 24-Hour Accommodation Registration: Guangzhou, Shenzhen, Hangzhou & Chengdu",
+      "summary_zh": "国家移民管理局已在全国范围内全面推行外国人旅馆外住宿登记网上办理服务：在广州、深圳、杭州、成都居住的外籍人士或留宿人，均可直接通过全国统一的“国家移民管理局政务服务网站（s.nia.gov.cn）”、“移民局12367”APP 及微信/支付宝小程序“外国人服务—住宿登记”模块 24 小时在线填报，并获取同等法律效力的电子登记凭证；同时可辅以地方政务指引（如杭州“浙里办”/“警察叔叔”、深圳公安及区级涉外服务中心指引、广州 12345/出入境指引、成都“成都出入境”官微指引）。",
+      "summary_en": "The National Immigration Administration (NIA) has rolled out unified nationwide online accommodation registration across China, fully covering Guangzhou, Shenzhen, Hangzhou, and Chengdu. Foreign residents or their hosts can file within 24 hours via the NIA Government Service website (s.nia.gov.cn) or the 'NIA 12367' app and WeChat/Alipay mini-programs ('Foreigner Service' -> 'Accommodation Registration') to obtain a legally valid electronic registration form, supplemented by local municipal guidance portals in each city.",
+      "applicability": {
+        "who": "在广州、深圳、杭州、成都及其他内地城市非旅馆住所居住的外籍人士或留宿人",
+        "when": "入住后 24 小时内",
+        "conditions": [
+          "在某一新住所首次使用国家移民管理局系统申报时，官方通常建议由熟悉房屋信息的留宿人（房东/亲友，中国公民或合法在华境外人员均可）选择“留宿人代为登记”，自有房产或后续登记可由本人自助提交",
+          "若因特殊地址无法通过线上校验，须及时前往属地公安派出所线下窗口办理"
+        ],
+        "limitations": [
+          "各城市地方微信小程序名称与菜单路径不定期迭代升级，跨城迁居时优先以全国统一的“移民局12367”平台作为首选入口，可减少地方系统兼容问题"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【首选全国统一入口（广深杭蓉通用）】打开微信或支付宝搜索官方“移民局12367”小程序，或访问 s.nia.gov.cn / 下载“移民局12367”APP，注册登录后进入“外国人服务—住宿登记”。",
+        "首次入住新租房或亲友家时，优先邀请留宿人/房东在系统中选择代为登记（或在房东提供标准地址及产权/租赁信息后由本人按系统提示上传护照资料页、入境页与房屋地址）。",
+        "【地方辅助入口参考】杭州可在“浙里办”APP/浙江政务服务网检索“境外人员住宿登记/警察叔叔”；深圳可查阅深圳公安/罗湖等国际化街区官方指引；广州、成都可同步关注当地政务网及公安出入境官微公告确认属地派出所线下兜底窗口。",
+        "审核通过后立即下载电子《境外人员临时住宿登记表》备份至手机和云端。"
+      ],
+      "actionable_steps_en": [
+        "[Primary Nationwide Channel for GZ/SZ/HZ/CD] Open the official 'NIA 12367' WeChat/Alipay mini-program, 'NIA 12367' app, or s.nia.gov.cn, sign in, and go to 'Foreigner Service' -> 'Accommodation Registration'.",
+        "For your first registration at a new private address, have your host/landlord assist via the host-filing option where prompted, uploading your passport bio page, entry stamp, and exact standard address.",
+        "[Local Supplements] Consult local portals if needed—Hangzhou via 'Zheliban' (浙里办) / Police services, Shenzhen via municipal/district international service guides, and Guangzhou/Chengdu via municipal PSB Exit-Entry announcements for in-person fallback stations.",
+        "Save the approved digital registration certificate locally and in cloud backup immediately upon approval."
+      ],
+      "pitfalls_or_warnings": [
+        "在城中村自建房（尤其广州、深圳部分区域）租房时，须提前确认房屋编码及房东是否配合录入公安系统，否则既无法线上过审也会影响后续居留许可办理。",
+        "任何要求支付“住宿登记代办费”的商业链接均非官方渠道，官方线上与派出所线下住宿登记均免费。"
+      ],
+      "structured_facts": {
+        "unified_national_portal": "https://s.nia.gov.cn",
+        "unified_mini_program_and_app": "移民局12367（APP / 微信小程序 / 支付宝小程序）",
+        "registration_fee_cny": 0,
+        "cities_covered": [
+          "guangzhou",
+          "shenzhen",
+          "hangzhou",
+          "chengdu",
+          "nationwide"
+        ],
+        "local_supplementary_channels": {
+          "hangzhou": "浙江政务服务网 / 浙里办 APP（警察叔叔境外人员模块）",
+          "shenzhen": "深圳公安官微及各区国际化街区官方指引",
+          "guangzhou": "广州市人民政府门户/12345政务指引及属地派出所",
+          "chengdu": "国家移民管理局12367平台及成都公安出入境官方指引"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://s.nia.gov.cn/mps/zcjd/202601/t20260750_1011.html",
+          "publisher": "国家移民管理局政务服务平台",
+          "tier": "S1",
+          "excerpt": "官方发布全国统一外国人住宿登记网上办理操作解读与“移民局12367”申报指引。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1771613/content.html",
+          "publisher": "国家移民管理局官网",
+          "tier": "S1",
+          "excerpt": "明确在全国推行外国人旅馆外住宿登记可通过 s.nia.gov.cn 与移民局12367 App及小程序办理。"
+        },
+        {
+          "url": "https://www.gz.gov.cn/gz12345/kmInterfGov/kmPointDetail?id=140293",
+          "publisher": "广州市人民政府门户网站（12345政务知识库）",
+          "tier": "S1",
+          "excerpt": "官方说明广州市境外人员旅馆外 24 小时临时住宿登记法定要求与办理渠道。"
+        },
+        {
+          "url": "https://www.szlh.gov.cn/English/Luohu-International-Block/Luohu-Services-Center/Newcomer/content/post_9623623.html",
+          "publisher": "深圳市罗湖区人民政府英文网",
+          "tier": "S1",
+          "excerpt": "官方英文发布深圳新抵外籍人士住宿登记线上及社区窗口办理流程。"
+        },
+        {
+          "url": "https://www.hzzx.gov.cn/cshz/content/2023-01/09/content_8443860.htm",
+          "publisher": "杭州市政协/杭州政务公开信息",
+          "tier": "S1",
+          "excerpt": "介绍杭州外籍人士依托浙江政务服务网/“浙里办”及警务平台办理线上政务与住宿登记指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.permits.five-star-card-overview-and-scenarios",
+      "domain": "living_and_expat_ops",
+      "subtopic": "five_star_card_scenarios",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "新版外国人永久居留身份证（“五星卡”）18 位编码与高频民生应用场景",
+      "title_en": "New Foreign Permanent Resident ID Card ('Five-Star Card'): 18-Digit Format & Verified Scenarios",
+      "summary_zh": "国家移民管理局自 2023 年 12 月 1 日起正式签发启用新版中华人民共和国外国人永久居留身份证（因加入体现国家标识的五星元素而俗称“五星卡”），采用与居民身份证相衔接的 18 位证件号码与升级防伪芯片。在中国境内，五星卡可作为法定个人身份证件单独使用、无须再出示外国护照，已全面适配铁路 12306、国内民航乘机、酒店住宿登记、银行/证券/保险金融业务、通信手机开户及“国家政务服务平台”“个人所得税”“交管12123”等高频政务与互联网应用。",
+      "summary_en": "Launched by the National Immigration Administration on December 1, 2023, the new Foreign Permanent Resident ID Card (nicknamed the 'Five-Star Card' for its five-star national emblem motif) uses an 18-digit ID numbering format aligned with domestic ID systems and upgraded chip security. Within China, it serves as a standalone legal ID without needing to present a foreign passport, and is integrated across Railway 12306, domestic flights, hotel check-ins, banking/securities/insurance, telecom SIM registration, and core e-government apps including the National Government Service Platform, Personal Income Tax app, and Traffic Management 12123.",
+      "applicability": {
+        "who": "已获准在中国永久居留并持有新版“五星卡”的外籍人士",
+        "when": "2023 年 12 月 1 日启用以来在中国内地全场景日常工作与生活",
+        "conditions": [
+          "出入境中国国境时，须同时出示有效的“五星卡”与本人有效外国护照（无需另办中国签证）",
+          "在中国境内办理公共服务与商业身份核验时，可单独出示“五星卡”刷证通行"
+        ],
+        "limitations": [
+          "如持卡人早年使用旧版 15 位永居证或护照在银行、税务、社保或 12306 开户，换领 18 位“五星卡”后需主动到相关机构办理证件关联/信息变更，以免历史账户与新证号不匹配",
+          "个别基层商户或老旧终端若未升级读卡固件，仍可能需人工录入或联系客服协助"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【交通出行】在“铁路 12306”APP 及国内航空公司渠道选择“外国人永久居留身份证”注册认证购票，进站乘车和国内航班安检登机可直接刷“五星卡”通行。",
+        "【金融与税务】携“五星卡”单独办理银行开户、证券/保险业务及登录“个人所得税”APP；若原为护照开户，请至开户行网点办理主证件由护照变更为五星卡或双证关联。",
+        "【生活与政务】凭“五星卡”在酒店前台直接刷证登记、办理三大运营商实名手机卡/宽带，并注册使用“交管12123”“国家政务服务平台”等线上政务服务。",
+        "【跨境通行】国际出入境时务必同时随身携带“五星卡”原件和有效外国护照。"
+      ],
+      "actionable_steps_en": [
+        "[Transport] Register on Railway 12306 and domestic airline platforms using 'Foreign Permanent Resident ID Card' and swipe the Five-Star Card directly at station e-gates and domestic airport security.",
+        "[Finance & Tax] Use the Five-Star Card standalone for bank/securities/insurance services and direct login to the Personal Income Tax app; if existing accounts were opened with a passport, visit your bank branch to link or update your primary ID.",
+        "[Daily & Gov Services] Use the card for hotel check-ins, telecom SIM/broadband registration, and online apps such as Traffic Management 12123 and the National Government Service Platform.",
+        "[Cross-Border Travel] Always carry both your Five-Star Card and a valid foreign passport when crossing Chinese immigration borders (no visa required)."
+      ],
+      "pitfalls_or_warnings": [
+        "境内刷卡无需护照，但出入境边检口岸必须“五星卡 + 有效护照”并用，切勿仅带五星卡赴机场搭国际航班。",
+        "从旧版 15 位永居证换领新版 18 位“五星卡”后，国家移民管理局支持新旧证件关联核验，但仍建议主动同步更新银行、医保、公积金与个税档案。"
+      ],
+      "structured_facts": {
+        "launch_date": "2023-12-01",
+        "id_number_digits": 18,
+        "standalone_domestic_id": true,
+        "international_border_requires_passport": true,
+        "verified_scenarios": [
+          "铁路12306购票与刷证乘车",
+          "国内民航购票、安检与登机",
+          "国内旅馆酒店刷证入住登记",
+          "银行、保险、证券、期货等金融业务",
+          "通信手机卡与宽带实名办理",
+          "个人所得税APP、交管12123、国家政务服务平台登录"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741435/n907688/n1609188/n1609195/c1610195/content.html",
+          "publisher": "国家移民管理局官网",
+          "tier": "S1",
+          "excerpt": "官方详解新版外国人永久居留身份证（“五星卡”）可单独使用，全面覆盖12306、民航、酒店、银行证券保险、通信、个人所得税及交管12123等场景。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1599039/content.html",
+          "publisher": "国家移民管理局官网",
+          "tier": "S1",
+          "excerpt": "正式宣布签发启用新版“五星卡”，说明其法定身份证件效力、防伪升级及旧版证件过渡安排。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.permits.five-star-card-application-and-renewal",
+      "domain": "living_and_expat_ops",
+      "subtopic": "five_star_card_eligibility_renewal",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外国人永久居留资格法定申请类别、居留时长要求及旧版换领五星卡规则",
+      "title_en": "China Permanent Residence Eligibility Categories, Physical Stay Rules & Upgrading to the Five-Star Card",
+      "summary_zh": "依据《外国人在中国永久居留审批管理办法》，遵守中国法律、身体健康、无犯罪记录的外国人可通过直接投资类、高级任职/职称类（连续任职满 4 年且 4 年内累计居留不少于 3 年、纳税良好）、突出贡献类或亲属投靠类（配偶婚龄及在华连续居留均满 5 年且每年不少于 9 个月、未满 18 周岁未婚子女、年满 60 周岁投靠境内直系亲属等）申请永久居留。成年人证件有效期 10 年、未成年人 5 年；旧版永居证有效期内仍可继续使用，持证人也可适时向公安机关出入境管理机构申请换发新版“五星卡”。",
+      "summary_en": "Under the Measures for the Administration of Examination and Approval of Foreigners' Permanent Residence in China, law-abiding, healthy foreign nationals with no criminal record may apply via direct investment, senior executive/academic employment (4 consecutive years, >=3 years stay in China, good tax record), major/special contribution, or family reunion (e.g., spouse married >=5 years with >=5 consecutive years residence and >=9 months/year in China, unmarried minors under 18, or seniors >=60 joining direct relatives). Cards are valid 10 years for adults (5 years for minors). Valid legacy PR cards remain valid, and holders may apply to upgrade to the Five-Star Card.",
+      "applicability": {
+        "who": "符合永久居留资格条件拟初次申办的外籍人士，或已持旧版永居证拟换领/到期换发“五星卡”的持证人",
+        "when": "满足对应类别法定连续年限与纳税要求后，或旧证到期前/自愿申请升级换发时",
+        "conditions": [
+          "向设区的市级人民政府公安机关或直辖市公安分、县局出入境管理部门提交申请",
+          "已取得永久居留资格者须满足在华居留时长维持要求（通常每年累计居留不少于 3 个月；确有实际需要不能满 3 个月的须报省级公安机关批准，但 5 年内累计居留不得少于 1 年）"
+        ],
+        "limitations": [
+          "除国家统一办法外，北京、上海、粤港澳大湾区、自贸试验区等重点区域还另行实施面向外籍高层次人才、外籍华人博士及高薪稳税人员的市场化便利申办通道，具体门槛须以受理地公安出入境最新指南为准",
+          "本条目仅作政策信息参考，不构成移民法律意见"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照《外国人在中国永久居留审批管理办法》及长期居留地公安出入境发布的人才便利细则（如薪资纳税类、博士类），确认自身适用的申请路径。",
+        "提前备齐近 4–5 年完税记录（个人所得税纳税记录）、无犯罪记录证明（含附加证明书 Apostille 或领事认证）、体检证明、工作/婚姻/亲属关系证明及房产/生活保障证明。",
+        "若已持有在有效期内的旧版 15 位外国人永久居留身份证，可自愿选择适时预约当地公安出入境大厅提交换发“五星卡”申请（无需等到旧证到期）。",
+        "获批持卡后留意“每年累计居留不少于 3 个月 / 5 年内累计不少于 1 年”的法定资格维持底线，如确需长期离境提前向公安出入境履行报批手续。"
+      ],
+      "actionable_steps_en": [
+        "Match your profile against both the national Permanent Residence Measures and any local municipal talent tracks (e.g., Beijing/Shanghai/GBA salary-and-tax or PhD channels) via the local PSB Exit-Entry Bureau.",
+        "Assemble multi-year official tax records, apostilled/legalized clean criminal record certificates, medical exam reports, and employment/marriage/housing proofs.",
+        "If you hold a valid legacy 15-digit PR card, you may continue using it until expiry or voluntarily book an appointment at your local PSB Exit-Entry office to upgrade to the 18-digit Five-Star Card.",
+        "Maintain permanent residence eligibility after approval by observing the physical stay requirement (generally >=3 months/year, or with prior provincial PSB approval, >=1 year cumulative over 5 years)."
+      ],
+      "pitfalls_or_warnings": [
+        "永久居留资格虽属长期身份，但若未经批准长期未达到法定在华居留时长底线，可能面临注销永久居留资格的风险。",
+        "境外无犯罪记录证明及亲属关系文书通常有签发时效限制（常见为 6 个月内有效），切忌过早办理导致递交时过期。"
+      ],
+      "structured_facts": {
+        "legal_basis": "《外国人在中国永久居留审批管理办法》",
+        "card_validity_years": {
+          "adult_18_plus": 10,
+          "minor_under_18": 5
+        },
+        "stay_maintenance_requirement": "每年累计居留不少于3个月；经批准未能满3个月的，5年内须累计居留不少于1年",
+        "legacy_card_valid_until_expiry": true,
+        "local_talent_track_salary_threshold_cny": null,
+        "disclaimer": "仅作政策信息参考，不构成法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741547/c1295837/content.html",
+          "publisher": "国家移民管理局官网（外国人在中国永久居留审批管理办法）",
+          "tier": "S1",
+          "excerpt": "官方原文列明投资、任职、突出贡献、配偶及亲属投靠等永久居留法定申请条件与受理机关。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/Enquiry/publish/showQuestion.jsp?MZ=GmavGrWWYjmp2HI4KCti2w==",
+          "publisher": "国家移民管理局官网（政策问答）",
+          "tier": "S1",
+          "excerpt": "官方解答永久居留外国人每年及五年内累计在华居留时限与报批规定。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1599039/content.html",
+          "publisher": "国家移民管理局官网",
+          "tier": "S1",
+          "excerpt": "明确旧版永居证有效期内可继续使用，持证人可适时申请换发新版“五星卡”。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "local_talent_track_salary_threshold_cny"
+      ]
+    },
+    {
+      "id": "living.permits.passport-replacement-and-visa-transfer-10day",
+      "domain": "living_and_expat_ops",
+      "subtopic": "passport_change_10day_rule",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "在华换发新护照或护照遗失后 10 日内办理居留证件登记事项变更（第33条）",
+      "title_en": "Mandatory 10-Day Residence Permit Update After Renewing or Replacing a Passport in China (Article 33)",
+      "summary_zh": "依据《中华人民共和国出境入境管理法》第三十三条，外国人居留证件的登记项目包含持有人姓名、居留事由、护照或其他国际旅行证件号码等；一旦登记事项发生变更（如在华向所属国驻华使领馆换发新护照导致护照号变更），持证件人应当自登记事项发生变更之日起 10 日内，向居留地县级以上地方人民政府公安机关出入境管理机构申请办理居留证件变更/换发。如在华遗失护照，须先向遗失地公安出入境申报领取《护照报失证明》，再赴使领馆补办新照并及时补办签证或居留证件。",
+      "summary_en": "Under Article 33 of the Exit and Entry Administration Law, a Foreigner's Residence Permit records key particulars including passport number and name. Whenever those particulars change—most commonly when renewing a passport at a foreign embassy/consulate inside China—the holder must apply to update/re-issue the Residence Permit at the local PSB Exit-Entry Bureau within 10 calendar days of the new passport's issue/receipt date. If a passport is lost in China, report it immediately to PSB Exit-Entry for a Loss Confirmation Certificate before obtaining a replacement passport and re-issuing the permit.",
+      "applicability": {
+        "who": "持有中国居留证件并在中国境内换发、补发护照或变更姓名/居留事由的外籍人士",
+        "when": "新护照签发或实际领取之日（或登记事项变更之日）起 10 日内",
+        "conditions": [
+          "须同时携带新护照原件、旧护照原件（若使领馆已回收旧护照则须提供使领馆出具的换发/补发证明照会）以及更新后的临时住宿登记表",
+          "工作类居留许可持有人还须先或同步在“外国人来华工作管理服务系统”办理工作许可护照号码信息变更"
+        ],
+        "limitations": [
+          "若使领馆邮寄新护照耗时较长导致“签发日期”距实际收到日接近或超过 10 天，务必保留使领馆领取回执或快递签收凭证，并在拿到新照后第一时间到出入境说明",
+          "逾期未办变更可被处警告或罚款；本条目不构成法律意见"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【正常在华换照】领取新护照后立即保存使领馆签收单/邮寄面单，并务必确保旧护照（含现行有效中国居留许可页）退回手中不被销毁。",
+        "在 24 小时内使用新护照号更新临时住宿登记（如属地要求），并通知雇主 HR 在“外国人来华工作管理服务系统”提交工作许可护照号变更。",
+        "自变更起 10 日内携新旧护照、最新住宿登记表、单位公函（或亲属/学校证明）及签证证件申请表，前往当地公安出入境大厅将居留许可转贴/换发至新护照。",
+        "【护照遗失应急】立即赴属地公安出入境报失获取《外国人护照报失证明》（一般 30 日有效），凭证明赴使领馆补发新护照后，尽快赴出入境补办居留证件。",
+        "完成居留证换发后，记得携带新旧护照依次更新银行、税务（个税APP）、社保及 12306 的护照号码记录。"
+      ],
+      "actionable_steps_en": [
+        "[Routine In-China Renewal] Keep the embassy pickup receipt or courier delivery slip proving when you received the new passport, and ensure your old passport (containing the active Residence Permit) is returned intact.",
+        "Update Temporary Accommodation Registration with your new passport number within 24 hours where required, and have your employer update your passport number in the Work Permit system.",
+        "Within 10 days, bring both old and new passports, updated accommodation registration, employer/sponsor letter, and application form to the local PSB Exit-Entry hall to transfer/re-issue the Residence Permit into the new passport.",
+        "[Lost Passport Emergency] File a loss report at PSB Exit-Entry for the Passport Loss Confirmation Certificate (typically valid 30 days), obtain a replacement passport from your embassy, and immediately re-issue your residence permit.",
+        "After PSB re-issuance, bring old and new passports to update KYC records at your bank, tax office, social security, and Railway 12306."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在拿到新护照后未经公安出入境转签，就试图“新旧护照并用”长期拖延不换居留证——境内换照必须遵守第 33 条的 10 日法定变更时限。",
+        "换发新护照后若未同步去银行更新证件号，可能触发银行反洗钱风控导致手机银行转账和微信/支付宝绑卡支付被临时中止。"
+      ],
+      "structured_facts": {
+        "legal_basis": "《中华人民共和国出境入境管理法》第三十三条",
+        "change_reporting_deadline_days": 10,
+        "must_retain_old_passport_or_embassy_note": true,
+        "downstream_systems_to_update": [
+          "临时住宿登记",
+          "外国人来华工作管理服务系统/电子社保卡",
+          "中国境内开户银行 KYC",
+          "个人所得税 APP / 税务档案",
+          "铁路 12306"
+        ],
+        "disclaimer": "仅作法定程序信息参考，不构成法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n794014/n1050181/n1050479/c1013311/content.html",
+          "publisher": "国家移民管理局官网（中华人民共和国出境入境管理法）",
+          "tier": "S1",
+          "excerpt": "第三十三条明确护照号码属于居留证件法定登记项目，发生变更的应当自变更之日起十日内向公安机关出入境管理机构申请办理变更。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1792630/content.html",
+          "publisher": "国家移民管理局官网（外国人签证证件服务指南）",
+          "tier": "S1",
+          "excerpt": "官方列明外国人换发新护照或护照遗失后申请居留证件换发、补发所需材料（新旧护照、使领馆证明、报失证明及住宿登记等）。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.permits.employer-transfer-and-stay-visa-buffer",
+      "domain": "living_and_expat_ops",
+      "subtopic": "employer_transfer_and_stay_permit",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "在华更换雇主的工作许可注销衔接与离职 30 日停留证件（人道/善后缓冲）规则",
+      "title_en": "Changing Employers in China: Work Permit Cancellation & 30-Day Stay Permit Buffer Rules",
+      "summary_zh": "外籍员工与原用人单位解除劳动关系后，原单位须按规定在系统办理工作许可注销并出具《外国人来华工作许可注销证明》。若在境内直接转聘新雇主，须在原工作类居留许可有效期内完成新工作许可申办，并及时赴公安出入境办理居留证件单位变更（期间在旧证注销后、新证获批前严禁提前到新单位上班）；若离职后不再续聘或需处理离境善后，应向公安出入境交验护照、注销证明等材料注销工作居留许可，并申请停留期不超过 30 日的停留证件后按期离境。",
+      "summary_en": "Upon terminating employment, the departing employer must cancel the foreign employee's Work Permit online and provide the official Cancellation Certificate (外国人来华工作许可注销证明). To transfer directly to a new PRC employer in-country, the new employer must secure a new Work Permit while the existing residence permit remains valid, followed promptly by PSB Residence Permit transfer (working during the gap between cancellation and new approval is illegal). If departing China or winding up affairs after termination, the foreigner must cancel the Work Residence Permit at PSB Exit-Entry and may apply for a Stay Permit (停留证件) valid for up to 30 days.",
+      "applicability": {
+        "who": "在华合法持工作许可与工作类居留许可、计划跳槽转聘或离职离境的外籍雇员",
+        "when": "与原雇主劳动合同到期或提前解除前后",
+        "conditions": [
+          "原雇主应依法在劳动关系终止后及时办理工作许可注销，不得无理扣押护照或拒开《外国人来华工作许可注销证明》及离职证明",
+          "转聘新雇主若跨岗位大类或原工作居留许可已失效，可能需按新办流程或先转停留证件再办理"
+        ],
+        "limitations": [
+          "停留证件（俗称人道/善后停留签）单次签发最长不超过 30 日且通常不可用于工作，是否准予签发及具体天数由公安出入境审核决定",
+          "各省市对注销证明开具后须在多少天内到公安出入境办理居留变更/注销的实操口径略有差异，建议离职前先致电 12367 确认；本条目不构成法律意见"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【离职前同步排期】在向原雇主递交辞呈前，确认新雇主是否具备聘用外籍人员资质及预计审批周期，避免原居留许可到期与新许可审批“断档”。",
+        "【获取双证明】离职当日或最迟按法定期限从原单位取得盖章版《离职证明》与系统打印的《外国人来华工作许可注销证明》（同时也是社保退保、公积金提取的必需凭证）。",
+        "【路径 A：境内转聘】由新雇主立即在“外国人来华工作管理服务系统”提交境内转聘申请；获批新工作许可/电子社保卡信息后，务必在 10 日内前往公安出入境办理居留许可单位信息变更。",
+        "【路径 B：离职离境或缓冲】如暂未落实新雇主或准备离境，携护照、注销证明、住宿登记表前往公安出入境注销原工作类居留许可，并申请不超过 30 日的停留证件以合法办理退租、税务及资金汇出等收尾事务。"
+      ],
+      "actionable_steps_en": [
+        "[Coordinate Before Resigning] Confirm your new employer's foreign-hiring eligibility and processing timeline before resigning so your permit validity does not lapse mid-transfer.",
+        "[Collect Both Official Letters] Obtain both the stamped Employment Release Letter (离职证明) and the system-generated Work Permit Cancellation Certificate (外国人来华工作许可注销证明)—also needed for pension and housing fund withdrawals.",
+        "[Track A: In-Country Transfer] Have the new employer submit the transfer application immediately in the Work Permit system; once approved, visit PSB Exit-Entry within 10 days to update the employer on your Residence Permit.",
+        "[Track B: Departure / Winding Up] If not transferring immediately, visit PSB Exit-Entry with your passport, cancellation certificate, and accommodation slip to cancel your Work Residence Permit and apply for a Stay Permit (up to 30 days) to settle tax, banking, and lease checkout legally."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁“空档期试岗”：旧工作许可注销后、新雇主工作许可与居留变更尚未批复前，即便已签新合同也不得提前到岗办公，否则构成非法就业。",
+        "切勿误以为“原工作居留许可贴纸还有半年有效期，离职后就能继续安心待到到期”——居留事由终止后必须依法变更或转为停留证件，否则存在被认定违规居留的风险。"
+      ],
+      "structured_facts": {
+        "key_document": "外国人来华工作许可注销证明",
+        "stay_permit_max_days": 30,
+        "work_allowed_on_stay_permit": false,
+        "work_allowed_during_transfer_gap": false,
+        "inquiry_hotline": "12367",
+        "disclaimer": "仅作政策信息参考，不构成法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://s.nia.gov.cn/mps/mbbszy/wgrcrj/201903/t20190316_1015.html",
+          "publisher": "国家移民管理局政务服务平台",
+          "tier": "S1",
+          "excerpt": "官方发布外国人居留事由变更及申请换发居留证件或办理停留证件办事指引。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1792656/content.html",
+          "publisher": "国家移民管理局官网（外国人停留证件签发服务指南）",
+          "tier": "S1",
+          "excerpt": "明确外国人居留事由终止因人道或善后原因需要继续停留的，可交验护照与相关证明申请停留期不超过30日的停留证件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.permits.expat-practical-timeline-and-pitfalls",
+      "domain": "living_and_expat_ops",
+      "subtopic": "renewal_receipt_and_practical_pitfalls",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍常住社区实操经验：居留许可续签收存护照期间凭《受理回执》国内出行与避坑指南",
+      "title_en": "Expat Community Practical Guide: Domestic Travel on PSB Renewal Receipt Slip & Common Pitfalls",
+      "summary_zh": "【社区实操经验，非官方规定】根据在华外籍常住者（如 Reddit `r/chinalife` 社区）大量近期实测反馈，提交居留许可续签后护照被出入境收存的 7–15 个工作日内，持公安机关出具的带照片《受理回执》（常俗称“黄单/白单”）通常可在国内正常乘坐高铁和国内航班，但无法刷自助闸机，须走人工值机/人工检票通道并预留额外核验时间；同时建议尽量避免在审证期间跨城入住外地酒店以免触发跨区住宿登记信息刷新干扰原受理地核查，且切勿对回执塑封。",
+      "summary_en": "[Community practical experience, not official policy] Based on frequent expat reports on r/chinalife, during the 7–15 working days while your physical passport is held by PSB Exit-Entry for Residence Permit renewal, the stamped photo pickup receipt (受理回执, often called the 'yellow slip') is generally accepted for domestic flights and high-speed trains—provided you use staffed manual check-in/ticket lanes rather than automated e-gates and arrive early. Experienced residents also caution against laminating the slip (it must be surrendered at pickup) and advise avoiding unnecessary out-of-city hotel stays mid-processing to prevent address-registration conflicts.",
+      "applicability": {
+        "who": "护照正在公安出入境窗口办理居留许可延期/换发期间、有临时中国国内差旅需求的外籍常住人士",
+        "when": "递交护照领取《受理回执》至取回新居留许可之间的审理窗口期",
+        "conditions": [
+          "仅限中国内地国内航班、高铁/普通列车出行，绝对不可用于出境、前往港澳台或国际中转",
+          "需提前确认所乘航司值机柜台与入住酒店前台接受公安出入境《受理回执》"
+        ],
+        "limitations": [
+          "本条目为外籍社区真实实操经验汇总（S3），并非民航/铁路/公安统一强制执行细则；部分中小机场或县级酒店工作人员对回执不熟悉，可能需主管复核或致电确认，务必预留充足余量"
+        ]
+      },
+      "actionable_steps_zh": [
+        "递交护照前，先用手机高清拍摄护照首页、现行有效居留许可页及最近一次入境章，并随身携带彩色打印件作为辅助核对资料。",
+        "收到公安出入境签发的带照片《受理回执》后，用透明文件袋保护即可，切勿热塑封（取证时通常需收回原件或盖章核销）。",
+        "乘国内航班或高铁时，至少比平时提前 30–45 分钟到达机场/车站，直接前往人工值机柜台、人工安检与人工检票通道办理，避免在自助刷证闸机排队受阻。",
+        "如需在审证期间入住酒店，下单前务必致电酒店前台明确告知“护照正在公安出入境续签、目前仅持带照片受理回执”，确认可正常登记后再预订。",
+        "如非刚性差旅，尽量将重要出差安排在取回护照并重新核验临时住宿登记之后。"
+      ],
+      "actionable_steps_en": [
+        "Before surrendering your passport, take clear photos and carry color printouts of your passport bio page, current residence permit, and latest entry stamp as supplementary reference.",
+        "Keep the stamped PSB receipt slip in a removable plastic sleeve—never laminate it, as Exit-Entry officers typically collect or stamp it upon passport pickup.",
+        "Arrive 30–45 minutes earlier than usual for domestic flights or trains and head straight to manual check-in, manual security, and staffed ticket gates rather than automated scanners.",
+        "If an overnight hotel stay is unavoidable while your passport is held, phone the hotel front desk in advance to confirm they can check you in using the PSB receipt slip.",
+        "Whenever possible, schedule non-urgent domestic trips and all international flights only after retrieving your renewed passport."
+      ],
+      "pitfalls_or_warnings": [
+        "购票时务必确保机票/车票上的护照号、英文姓名拼写顺序与《受理回执》完全一致；若本次属于换发新护照同步转签，需核对回执上印的是新护照号还是旧护照号。",
+        "切勿在取回新居留许可前预订不可退改的国际机票，以免因补件或节假日顺延导致无法按期取照。"
+      ],
+      "structured_facts": {
+        "is_official_policy": false,
+        "typical_psb_hold_window_working_days": "7-15（因城市与签证类别而异）",
+        "domestic_rail_air_manual_lane_required": true,
+        "laminate_receipt_recommended": false,
+        "exact_airline_acceptance_uniform": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1lcfp5x/travel_without_passport/",
+          "publisher": "Reddit r/chinalife（在华外籍常住社区实测帖）",
+          "tier": "S3",
+          "excerpt": "外籍居民分享护照在出入境续签期间凭受理回执走高铁和国内航班人工通道、携带护照复印件及避免塑封回执的经验。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1htbkjy/is_it_true_that_you_can_fly_within_china_with_the/",
+          "publisher": "Reddit r/chinalife（在华外籍常住社区实测帖）",
+          "tier": "S3",
+          "excerpt": "社区用户实测反馈凭公安出入境受理回执乘坐中国国内航班的可行性、主管复核耗时及审证期外地酒店入住注意事项。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "exact_airline_acceptance_uniform"
+      ]
+    },
+    {
+      "id": "living.permits.family-reunion-and-study-permit-basics",
+      "domain": "living_and_expat_ops",
+      "subtopic": "family_and_study_residence_permits",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "团聚类（Q1）、私人事务类（S1）与学习类（X1）居留许可核心要件及就业禁区",
+      "title_en": "Family Reunion (Q1), Dependent (S1) & Study (X1) Residence Permits: Core Requirements & Work Restrictions",
+      "summary_zh": "依据国家移民管理局外国人签证证件服务指南，团聚类居留证件面向中国公民或具有中国永久居留资格外国人的家庭成员（如配偶、父母、子女等），私人事务类面向在华工作/学习外国人的随行配偶、父母、未满 18 周岁子女等，学习类面向在华高校长期学习的留学生。三类非工作居留证件原则上均**不得直接从事受雇工作**；高校在读外国留学生若需勤工助学或校外实习，须依法经所在高校同意并向公安出入境申请在学习类居留证件上加注“勤工助学”或“实习”等信息。",
+      "summary_en": "Per NIA official service guides, Family Reunion Residence Permits (from Q1) serve family members of PRC citizens or PR holders; Private Affairs/Dependent Residence Permits (from S1) serve accompanying spouses, parents, and minor children (<18) of foreign workers/students; and Study Residence Permits (from X1) serve long-term international students. None of these non-work permits authorize direct regular employment—international students wishing to take part-time work-study or off-campus internships must obtain university approval and an official PSB annotation ('勤工助学' or '实习') on their Study Residence Permit.",
+      "applicability": {
+        "who": "在华长期探亲团聚的外籍亲属、外籍员工随行家属及长期来华外国留学生",
+        "when": "入境后 30 日内首次换发或每年/每周期到期前 30 日续签",
+        "conditions": [
+          "团聚/私人事务类须提交经公证或附加证明书（Apostille）认证的婚姻/出生/亲属关系证明，以及被探望人身份证件/永居证/工作居留许可",
+          "学习类须提交接收院校出具的录取通知书、注明学习期限的函件及最新住宿登记表"
+        ],
+        "limitations": [
+          "持团聚（Q1）、随行家属（S1）或未加注的学习（X1）居留许可从事兼职教学、自由职业或企业受雇均属非法就业，须另行由雇主申办工作许可并转签工作类居留许可",
+          "本条目仅作政策信息参考，不构成法律意见"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【团聚/随行家属】出发前先确认境外结婚证、出生证明是否来自《海牙取消认证公约》缔约国，如是则在文书出具国办理附加证明书（Apostille），并备妥符合受理地要求的中文翻译件。",
+        "【留学生】入学报到后按高校国际学生办公室统一排期完成体检验证、住宿登记及 X1 转学习类居留许可，切勿错过入境 30 日红线。",
+        "【就业/实习合规切换】若家属拿到境内工作录用，先由用人单位申办外国人来华工作许可再转签工作类居留许可；若留学生拟校外实习，先向高校外事处申请同意函并到公安出入境办理居留证加注。"
+      ],
+      "actionable_steps_en": [
+        "[Family / Dependents] Before arriving, verify whether your marriage or birth certificate was issued in a Hague Apostille Convention state; obtain an Apostille in the issuing country plus a compliant Chinese translation.",
+        "[Students] Follow your university's International Student Office schedule upon arrival for medical check verification, accommodation registration, and X1-to-Study Residence Permit conversion within 30 days.",
+        "[Lawful Work / Internship Switching] Accompanying spouses hired locally must secure a Work Permit and convert to a Work Residence Permit before starting work; students seeking off-campus internships must obtain school approval and PSB permit annotation first."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿轻信“持配偶团聚居留许可就可以兼职做外教/远程接中国公司私单”的误导说法——中国法律严格按居留许可事由区分就业权限，无工作许可或法定加注即属非法就业。",
+        "外籍员工更换雇主或注销工作居留许可时，随行家属持有的 S1 私人事务类居留许可往往与主申请人绑定，须同步规划随行家属证件变更或离境。"
+      ],
+      "structured_facts": {
+        "legal_basis": "《中华人民共和国出境入境管理法》第三十条、第四十一条、第四十三条",
+        "direct_employment_permitted": false,
+        "student_internship_requires_psb_annotation": true,
+        "non_work_permit_min_validity_days": 180,
+        "foreign_civil_docs_apostille_since": "2023-11-07",
+        "disclaimer": "仅作政策信息参考，不构成法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1792630/content.html",
+          "publisher": "国家移民管理局官网（外国人签证证件签发延期换发补发服务指南）",
+          "tier": "S1",
+          "excerpt": "官方列明团聚类、私人事务类及学习类居留证件签发条件、亲属关系证明及高校函件要求。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741547/c1013311/content.html",
+          "publisher": "国家移民管理局官网（中华人民共和国出境入境管理法）",
+          "tier": "S1",
+          "excerpt": "第四十一条及第四十三条明确外国人在华工作须取得工作许可和工作类居留证件，留学生勤工助学须按规定经批准加注。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.permits.newborn-foreign-infant-60day-registration",
+      "domain": "living_and_expat_ops",
+      "subtopic": "newborn_registration_60day_law",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "在中国境内出生外籍婴儿 60 日内停居留登记法定期限（《出境入境管理法》第40条）",
+      "title_en": "Mandatory 60-Day Registration for Foreign Infants Born in China (Article 40)",
+      "summary_zh": "依据《中华人民共和国出境入境管理法》第四十条，在中国境内出生的外国婴儿，其父母或者代理人应当在婴儿出生 60 日内，持该婴儿的《出生医学证明》以及父母的护照等证件，到父母停留居留地县级以上地方人民政府公安机关出入境管理机构为其办理停留或者居留登记。待从所属国驻华使领馆为婴儿申领护照后，再及时向公安出入境为其申办与父母一致的停留或居留证件。",
+      "summary_en": "Under Article 40 of the Exit and Entry Administration Law, when a foreign national infant is born inside China, the parents or authorized representative must register the newborn's stay or residence with the local county-or-above PSB Exit-Entry Administration within 60 calendar days of birth, presenting the official Medical Certificate of Birth (出生医学证明) and both parents' passports. Once the infant's foreign passport is issued by their embassy/consulate, parents must promptly apply for a matching Stay or Residence Permit for the baby.",
+      "applicability": {
+        "who": "父母双方均为外籍（或确认婴儿仅具有外国国籍且在中国内地出生）的新生儿家庭",
+        "when": "自婴儿在华出生之日起 60 日历日内",
+        "conditions": [
+          "须先在分娩医院办理官方《出生医学证明》（注意按外籍护照拼写规范准确登记婴儿姓名）",
+          "即便使领馆尚未办妥婴儿护照，也必须先在出生 60 日内凭《出生医学证明》到公安出入境完成出生停居留登记，切勿为等护照而拖延逾期"
+        ],
+        "limitations": [
+          "若父母一方为中国公民且未定居国外，依据《国籍法》婴儿可能被认定具有中国国籍（涉及国籍冲突/出入境通行证而非外国人居留登记），须提前向出入境部门核实国籍认定口径",
+          "本条目仅作行政流程参考，不构成国籍或法律意见"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分娩后尽早按医院指引办理《出生医学证明》，仔细核对父母护照号与婴儿英文/中文姓名拼写。",
+        "同步向所属国驻华使领馆预约办理婴儿出生登记及首本外国护照。",
+        "无论使领馆护照是否已拿到，务必在婴儿出生 60 日内携《出生医学证明》、父母护照及居留证件、临时住宿登记表，前往父母居留地公安机关出入境管理机构完成外籍婴儿出生停留/居留登记。",
+        "拿到婴儿新护照后，第一时间赴公安出入境为婴儿贴签与父母同步的居留证件或停留证件，并同步为婴儿更新家庭临时住宿登记。"
+      ],
+      "actionable_steps_en": [
+        "Obtain the hospital-issued Medical Certificate of Birth (出生医学证明) promptly after delivery, verifying exact spelling of both parents' passport numbers and the baby's name.",
+        "Simultaneously apply at your embassy/consulate in China to register the birth and obtain the baby's first passport.",
+        "Whether or not the baby's passport has arrived yet, visit the local PSB Exit-Entry Bureau within 60 calendar days of birth with the birth certificate, parents' passports/residence permits, and accommodation registration to complete statutory birth registration.",
+        "Once the baby's passport is issued, return promptly to PSB Exit-Entry to obtain the baby's Residence/Stay Permit and add the baby to your household accommodation registration."
+      ],
+      "pitfalls_or_warnings": [
+        "最常见的错误是“等外国使馆寄回宝宝护照再一起去公安局”，若使馆制照超过 60 天将直接导致出生登记逾期受罚——务必先凭《出生医学证明》在 60 天内完成第一步登记。",
+        "父母一方为中籍、一方为外籍的跨国婚姻家庭，切勿直接套用外籍婴儿路径，应先致电 12367 确认是否适用中国国籍认定及《出入境通行证》流程。"
+      ],
+      "structured_facts": {
+        "legal_basis": "《中华人民共和国出境入境管理法》第四十条、《外国人入境出境管理条例》",
+        "registration_deadline_days_from_birth": 60,
+        "can_register_before_baby_passport_issued": true,
+        "required_hospital_document": "出生医学证明",
+        "disclaimer": "仅作行政程序信息参考，不构成国籍或法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741547/c1013311/content.html",
+          "publisher": "国家移民管理局官网（中华人民共和国出境入境管理法全文）",
+          "tier": "S1",
+          "excerpt": "第四十条：在中国境内出生的外国婴儿，其父母或者代理人应当在婴儿出生六十日内，持该婴儿的出生证明到父母停留居留地县级以上地方人民政府公安机关出入境管理机构办理停留或者居留登记。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741445/n741604/n1787224/n1795789/c1792656/content.html",
+          "publisher": "国家移民管理局官网（外国人停留证件签发服务指南）",
+          "tier": "S1",
+          "excerpt": "明确在中国境内出生的外国婴儿凭出生证明、婴儿护照及父母护照申办与父母一致停留证件的规范。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

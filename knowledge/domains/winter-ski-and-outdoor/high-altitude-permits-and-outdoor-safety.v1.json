@@ -1,0 +1,916 @@
+{
+  "version": 1,
+  "domain": "winter_ski_and_outdoor",
+  "pack_id": "kb28-high-altitude-permits-and-outdoor-safety",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "safety.permit.tibet-travel-permit-ttp",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "tibet_travel_permit",
+      "cities": [
+        "lhasa",
+        "tibet"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "西藏进藏函（入藏旅游批准函 / Tibet Travel Permit）官方申办条件与组织旅游规定",
+      "title_en": "Tibet Travel Permit (TTP) — Official Eligibility, Agency-Only Application & Organized Travel Requirements",
+      "summary_zh": "根据中国官方旅游及涉外管理规定，外国护照持有者及台湾同胞前往西藏自治区旅游不允许个人自由行，必须通过具备涉外接待资质的西藏本地旅行社安排有组织的团队或包车行程（配随团导游），并由旅行社代向主管部门申办“外国人/台湾同胞入藏旅游批准函”（简称进藏函，TTP）。中国香港、澳门特区居民持回乡证/特区护照进藏无需进藏函；外交官与外国记者无法通过普通旅游渠道办理，须经外事主管部门另行审批。",
+      "summary_en": "Under official PRC tourism and foreign-affairs regulations, foreign passport holders and Taiwan residents cannot travel independently in the Tibet Autonomous Region (TAR). Travel must be arranged as an organized tour (group or private with a licensed guide) through an authorized Tibet-based travel agency, which applies on the traveler's behalf for the Tibet Travel Permit (TTP). Hong Kong and Macao residents traveling with Home Return Permits do not need a TTP, whereas foreign diplomats and journalists cannot obtain tourist TTPs and must apply through Foreign Affairs Offices.",
+      "applicability": {
+        "who": "计划前往西藏自治区（拉萨、林芝、日喀则、山南、阿里等）旅游的外籍人士及台湾同胞",
+        "when": "全年适用（具体审批时限与节庆期间政策以西藏自治区文旅及外事部门当季执行口径为准）",
+        "conditions": [
+          "须先具备有效中国入境资格（有效中国签证或适用单方面/互免签证停留资格；西藏不在中国240小时过境免签适用省区名录内）",
+          "须委托具备涉外资质的正规西藏本地旅行社提前提交护照首页及签证/在职证明等材料代办，不可个人直接向主管部门申请"
+        ],
+        "limitations": [
+          "持工作（Z）、商务（M）或学习（X）签证者除护照与签证页外，通常须额外提交在华雇主或就读院校盖章证明",
+          "进藏航班及进藏火车登机/乘车核验原件或复印件要求因口岸与时期动态收紧，务必提前与地接旅行社确认纸质原件寄送至内地中转城市酒店的衔接时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实入境签证与停留期：确认中国签证或免签可停留天数足以覆盖内地中转+西藏全程，切勿试图以240小时过境免签前往西藏。",
+        "提前委托具备涉外资质的西藏旅行社：一般常规行程（拉萨、日喀则等）建议至少提前15—20天以上确定路线并提交清晰护照与签证扫描件；涉及阿里/珠峰等深度边境地区须预留3—4周以上。",
+        "安排纸质原件交接：将内地出发城市（如成都、北京、西宁等）中转酒店地址与抵离日期提供给旅行社，确保在登机或搭乘青藏铁路列车前签收核验所需的纸质进藏函原件。",
+        "全程遵从团进团出：入藏后随团导游将统一配合酒店、景区与沿途检查站核验进藏函，行程结束后依规交回存档，切勿私自脱团前往未批复地区。"
+      ],
+      "actionable_steps_en": [
+        "Confirm you hold a valid Chinese visa or eligible mutual/unilateral visa-free stay long enough for your full itinerary—do not rely on 240-hour transit visa-free entry, which excludes Tibet.",
+        "Engage a licensed Tibet-based travel agency well in advance (commonly 15–20+ days ahead for Lhasa/Shigatse routes, and 3–4+ weeks for Ngari/Mt. Kailash or border corridors) and submit passport and visa/employment letter scans as required.",
+        "Coordinate delivery of the physical original TTP to your mainland gateway hotel (e.g., Chengdu, Beijing, or Xining) before boarding your flight or Qinghai–Tibet train to Lhasa.",
+        "Remain with your authorized guide and itinerary throughout Tibet; do not attempt independent side trips outside approved prefectures."
+      ],
+      "pitfalls_or_warnings": [
+        "个人无法自行向西藏旅游部门官网或窗口申请进藏函，也绝不可仅凭普通中国旅游签证尝试直接购买拉萨机票或裸证登车，无有效进藏函将被机场/车站直接拒载。",
+        "外国新闻记者、外交人员或政府官员不得隐瞒身份按普通游客申办旅游进藏函，须严格走外事办公室专项审批通道。"
+      ],
+      "structured_facts": {
+        "permit_name_zh": "外国人及台湾同胞入藏旅游批准函（进藏函）",
+        "permit_name_en": "Tibet Travel Permit (TTP)",
+        "independent_foreign_travel_allowed": false,
+        "direct_individual_application_allowed": false,
+        "application_channel": "须由具备涉外接待资质的西藏本地旅行社代办",
+        "exempt_groups": [
+          "中国香港、澳门居民（持港澳居民来往内地通行证）",
+          "中国护照持有者"
+        ],
+        "covered_by_240h_twov": false,
+        "special_occupations_separate_channel": [
+          "外国驻华外交官",
+          "外国常驻及临时来华记者（须经外事办公室审批）"
+        ],
+        "verified_official_processing_fee_cny": null,
+        "verified_exact_2026_processing_days": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.gwytb.gov.cn/zccs/bszn/ly/ldl_61222/201706/t20170606_11795570.htm",
+          "publisher": "中共中央台湾工作办公室、国务院台湾事务办公室官网",
+          "tier": "S1",
+          "excerpt": "明确外籍游客及台湾同胞进藏须有组织、有计划地组团旅游，由具备资质的旅行社代办入藏旅游批准函及相关边境通行手续。"
+        },
+        {
+          "url": "https://www.gdfao.gov.cn/bsfw/wsgl/media/content/post_307755.html",
+          "publisher": "广东省人民政府外事办公室官网",
+          "tier": "S1",
+          "excerpt": "载明外国记者赴西藏采访须依专门外事管理规定向西藏自治区外事办公室申请专项进藏批准函。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741547/c1013311/content.html",
+          "publisher": "国家移民管理局官网（《中华人民共和国出境入境管理法》）",
+          "tier": "S1",
+          "excerpt": "法定明确外国人在中国境内应遵守法律规定，未经批准不得进入限制外国人进入的区域。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_official_processing_fee_cny",
+        "verified_exact_2026_processing_days"
+      ]
+    },
+    {
+      "id": "safety.permit.border-pass-and-aliens-travel-permit",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "border_and_aliens_travel_permits",
+      "cities": [
+        "kashgar",
+        "altay",
+        "lhasa",
+        "tibet"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "2026年电子边境管理区通行证新规与外籍人士《外国人旅行证》（新疆/西藏边境区域）实核",
+      "title_en": "2026 Electronic Border Pass Reform & Foreigner Travel Permits (Aliens' Travel Permit) for Xinjiang & Tibet Border Zones",
+      "summary_zh": "根据国家移民管理局2026年第2号公告，自2026年4月15日起全国正式启用电子边境管理区通行证并停发纸质新证。需高度区分证件主体：年满16周岁中国内地居民可通过“移民局12367”线上申办3个月内电子边防证，而外国人、港澳台居民及华侨必须前往县级以上公安机关出入境管理机构或指定派出所现场申请；且依《中华人民共和国边境管理区通行证管理办法》第7条，外国人前往未对外国人开放的边境管理区须持公安机关签发的《中华人民共和国外国人旅行证》。",
+      "summary_en": "Under National Immigration Administration (NIA) Announcement No. 2 of 2026, China replaced newly issued paper border passes with the Electronic Border Management Area Pass starting April 15, 2026. Crucially, while mainland Chinese citizens aged 16+ can apply online via the 'NIA 12367' app for 3-month passes, foreign nationals, Hong Kong/Macao/Taiwan residents, and overseas Chinese MUST apply in person at a county-level or higher Public Security Bureau (PSB) Exit-Entry Administration office or designated police station. Furthermore, under Article 7 of the Border Management Area Pass Measures, foreigners entering non-open border zones require a PSB-issued PRC Aliens' Travel Permit (外国人旅行证).",
+      "applicability": {
+        "who": "计划前往新疆帕米尔高原（塔什库尔干县/喀拉库勒湖）、阿勒泰喀纳斯边境村落（白哈巴等）或西藏拉萨以外边境地区（日喀则珠峰、阿里、林芝、山南等）的外籍及港澳台旅客",
+        "when": "2026年4月15日起全面施行电子化边境通行证新规，动态管控以属地公安出入境即时公告为准",
+        "conditions": [
+          "外籍人士绝不可使用中国内地居民线上12367电子边防证通道，须现场向县级以上公安出入境部门申请或经合规旅行社代办审批",
+          "在西藏拉萨以外区域（如日喀则/珠峰大本营、山南、林芝及阿里冈仁波齐等），除进藏函外还须由西藏地接旅行社依路线统一代办《外国人旅行证》（ATP）及涉军/边防批复"
+        ],
+        "limitations": [
+          "边境口岸、军事敏感区及部分边境村落（如中哈/中巴/中尼/中印沿线特定区域）对外国人的开放状态会随安全、气象或口岸建设动态调整，无永久自动开放保障"
+        ]
+      },
+      "actionable_steps_zh": [
+        "区分内地居民与外籍办证路径：外籍旅客赴新疆塔什库尔干（帕米尔高原）等边境管理区，须在喀什等前置城市提前携带有效护照与签证前往县级以上公安出入境管理机构或通过具备边境游资质的正规旅行社核实并现场办理通行证件。",
+        "西藏拉萨以外边境线全权由地接社报批：赴珠峰大本营、林芝、山南或阿里地区须提前数周将行程锁定并交由西藏合规旅行社同步申报进藏函、公安《外国人旅行证》及必要的军区/边防审批文件。",
+        "出发前核验最新动态：拨打国家移民管理局24小时服务热线 12367 或咨询目的地县级公安出入境部门，核实拟前往的具体边境县、湖泊或村落（如白哈巴村、红其拉甫周边等）当日是否对外国护照开放。"
+      ],
+      "actionable_steps_en": [
+        "Do not attempt to use the Chinese-citizen online NIA 12367 border pass app: for Xinjiang border zones such as Tashkurgan (Pamir Plateau), apply in person with your physical passport and visa at the county-level+ PSB Exit-Entry office (e.g., in Kashgar) or via a licensed travel agency.",
+        "For Tibet prefectures outside Lhasa (Shigatse/Everest Base Camp, Nyingchi, Shannan, Ngari/Mt. Kailash), let your licensed Tibet travel agency process your Aliens' Travel Permit (PSB permit) and any required military/border clearances alongside your TTP.",
+        "Call NIA's 24-hour service line 12367 or check with local PSB Exit-Entry offices before departure to confirm whether specific border counties or villages (e.g., Baihaba, Khunjerab approaches) are currently open to foreign passport holders."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在未办妥边境通行/《外国人旅行证》的情况下盲目包车冲向塔什库尔干检查站或喀纳斯白哈巴边境卡点，无有效证件将被边防检查站当场劝返甚至依规查处。",
+        "部分边境地区如遇口岸施工、极端天气或安保活动会临时暂停签发通行证，务必留足行程弹性。"
+      ],
+      "structured_facts": {
+        "electronic_border_pass_effective_date": "2026-04-15",
+        "issuing_announcement": "国家移民管理局2026年第2号公告（2026-04-02公布）",
+        "foreigner_online_12367_eligible": false,
+        "foreigner_application_requirement": "须前往县级以上公安机关出入境管理机构或指定派出所现场申请；进入未对外国人开放边境区须持《中华人民共和国外国人旅行证》（《边境管理区通行证管理办法》第7条）",
+        "nia_service_hotline": "12367",
+        "verified_local_psb_office_hours_kashgar": null,
+        "verified_permit_fee_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1775717/content.html",
+          "publisher": "国家移民管理局官网",
+          "tier": "S1",
+          "excerpt": "2026年第2号公告明确自2026年4月15日起启用电子边境管理区通行证，停发纸质新证；港澳台居民、华侨、外国人须前往县级以上公安机关出入境管理机构或指定派出所现场申请。"
+        },
+        {
+          "url": "https://gat.xinjiang.gov.cn/gat/flfg/201211/18457c6396b244bf96fe207f883150a6/files/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E8%BE%B9%E5%A2%83%E7%AE%A1%E7%90%86%E5%8C%BA%E9%80%9A%E8%A1%8C%E8%AF%81%E7%AE%A1%E7%90%86%E5%8A%9E%E6%B3%95-20201109200852145.pdf",
+          "publisher": "新疆维吾尔自治区公安厅官网",
+          "tier": "S1",
+          "excerpt": "《中华人民共和国边境管理区通行证管理办法》第七条明确外国人、无国籍人前往未对外国人开放的边境管理区，须持公安机关签发的《中华人民共和国外国人旅行证》。"
+        },
+        {
+          "url": "https://www.tskeg.gov.cn/tskeg/c115843/202511/fa901cf0831845f3a3346458fee2ae59.shtml",
+          "publisher": "塔什库尔干塔吉克自治县人民政府官网",
+          "tier": "S1",
+          "excerpt": "官方发布帕米尔高原边境旅游安全提示及合规进出边境管理区提醒。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_local_psb_office_hours_kashgar",
+        "verified_permit_fee_cny"
+      ]
+    },
+    {
+      "id": "safety.permit.restricted-areas-legal-redlines",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "foreign_access_redlines",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "外籍人士在华限制进入与需批复区域法定红线（《出境入境管理法》第44条与240小时过境免签边界）",
+      "title_en": "Restricted Areas & Legal Boundaries for Foreign Travelers in China (Exit-Entry Law Art. 44 & 240-Hour TWOV Scope)",
+      "summary_zh": "《中华人民共和国出境入境管理法》第四十四条明文规定：“未经批准，外国人不得进入限制外国人进入的区域。”外籍户外及冰雪旅行者必须客观核实三道合规边界：一是军事管理区、保密设施周边及未对外国人开放的边境/特定县域严禁未经批复擅入；二是自然保护区与国家公园核心保护区依法对中外人员一律禁入；三是中国240小时过境免签政策（截至2025年11月扩大至55国公民、24个省区市65个口岸）仅限规定省区跨省停留，新疆与西藏均不在适用范围内。",
+      "summary_en": "Article 44 of the Exit and Entry Administration Law of the PRC stipulates that foreigners shall not enter areas restricted to foreigners without approval. Inbound ski and outdoor travelers must respect three objective legal lines: (1) military zones, sensitive installations, and non-open border/restricted counties require prior government authorization; (2) core protection zones of national parks and nature reserves are closed to all unauthorized entrants; and (3) China's 240-hour transit visa-free policy (covering 55 countries across 24 provinces and 65 ports as of November 2025) does NOT include Xinjiang or Tibet.",
+      "applicability": {
+        "who": "计划深入中国西部高原、边境地区、滑雪大区或偏远山地县域的全体外籍旅客",
+        "when": "全年长期有效（240小时过境免签口岸与停留省区清单按国家移民管理局最新公告动态更新）",
+        "conditions": [
+          "拟赴非传统大城市或边境/少数民族偏远县份前，须核实所持签证类型及目标县市是否属对外国人开放区域",
+          "使用240小时过境免签入境者须严格停留在国家移民管理局核定的24个省（区、市）允许活动区域内，严禁超区进入新疆或西藏"
+        ],
+        "limitations": [
+          "部分具体非开放县域、景区局部涉密路段或临时管控区域不会提前在海外旅游攻略中同步公示，必须以属地公安出入境及现场执法检查站指示为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对签证与停留地域：如目的地包含新疆（阿勒泰/喀纳斯/帕米尔）或西藏，务必行前办妥常规中国旅游签证（L字）或确认所属国籍享有双边/单方面免签入境资格，切勿试图持240小时过境免签前往。",
+        "行前通过官方热线核实偏远目的地：对靠近国境线、军事设施或冷门县域的徒步与自驾目的地，出发前致电国家移民管理局 12367 或目的地公安局出入境管理部门确认外籍人员准入要求。",
+        "遵守检查站与住宿实名法定义务：途经公安检查站主动配合核验护照原件，切勿拍摄军事设施、边防检查站或哨所；入住偏远城镇优先确认酒店具备涉外住宿登记能力并在24小时内按法完成住宿登记。"
+      ],
+      "actionable_steps_en": [
+        "Verify visa scope before booking domestic flights: obtain a standard Chinese visa or confirm bilateral/unilateral visa-free eligibility before traveling to Xinjiang (Altay/Kanas/Kashgar) or Tibet, as neither is covered by the 240-hour transit visa-free policy.",
+        "Confirm openness of remote border or minority counties in advance by calling NIA 12367 or contacting the local PSB Exit-Entry office.",
+        "Cooperate promptly with passport checks at highway checkpoints, never photograph military sites or border checkpoints, and stay at lodging able to complete mandatory 24-hour foreigner accommodation registration."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿相信网络传言或过时摘要声称“240小时过境免签已覆盖新疆乌鲁木齐/喀什口岸”；经核对国家移民管理局2024年12月及2025年11月第4号官方公告原文，240小时过境免签的24个省区市不包含新疆与西藏。",
+        "擅自进入未对外国人开放区域或未经批准跨出过境免签停留范围，将依《出境入境管理法》面临警告、罚款、拘留或限期出境等行政处罚。"
+      ],
+      "structured_facts": {
+        "primary_law": "《中华人民共和国出境入境管理法》第四十四条",
+        "twov_240h_verified_scope_nov_2025": "55国公民，24个省（自治区、直辖市）65个对外开放口岸（2025-11-05新增广东5个口岸）",
+        "xinjiang_in_240h_twov": false,
+        "tibet_in_240h_twov": false,
+        "nia_hotline": "12367",
+        "verified_complete_county_level_nonopen_list": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741547/c1013311/content.html",
+          "publisher": "国家移民管理局官网",
+          "tier": "S1",
+          "excerpt": "《中华人民共和国出境入境管理法》第四十四条明确规定：“未经批准，外国人不得进入限制外国人进入的区域。”"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1751080/content.html",
+          "publisher": "国家移民管理局官网（2025年第4号公告，2025-11-03）",
+          "tier": "S1",
+          "excerpt": "明确2025年11月5日起240小时过境免签扩展至55国公民、24个省（区、市）65个口岸（新增广东5口岸），新疆与西藏不在24个适用省区范围内。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1688948/content.html",
+          "publisher": "国家移民管理局官网（2024-12-17公告）",
+          "tier": "S1",
+          "excerpt": "公布全面放宽优化240小时过境免签政策及允许停留活动区域基本规则。"
+        }
+      ],
+      "conflicts": [
+        "部分非官方旅行网站或自动化检索摘要误称新疆口岸已纳入240小时过境免签；经实测查验国家移民管理局2024年12月及2025年11月原文公告，240小时过境免签覆盖24省65口岸，不包含新疆或西藏。"
+      ],
+      "needs_recheck_fields": [
+        "verified_complete_county_level_nonopen_list"
+      ]
+    },
+    {
+      "id": "safety.altitude.itinerary-pacing-nonclinical",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "high_altitude_itinerary_safety",
+      "cities": [
+        "garze",
+        "aba",
+        "diqing",
+        "lhasa",
+        "altay"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "高海拔行程节奏与阶梯式适应非临床安全准备指南（零诊疗与零用药推荐）",
+      "title_en": "High-Altitude Itinerary Pacing & Non-Clinical Preparation Guide (Logistics & Safety Only — No Medical/Drug Advice)",
+      "summary_zh": "前往川西（四姑娘山镇约3200米、稻城亚丁3800—4700米）、滇西北（香格里拉约3300米、雨崩约3200米）、西藏（拉萨约3650米以上）及新疆高海拔雪场（可可托海山顶3100米）时，科学规划海拔梯度是降低高原不适风险的首要非临床措施。本条目严格遵守非临床红线，不涉及任何疾病诊断、具体药品名或剂量推荐，仅汇总应急与户外安全通则中的阶梯适应、低海拔住宿、防寒节律及遇不适果断下撤送医流程。",
+      "summary_en": "When traveling to China's high-altitude trekking and ski destinations—Western Sichuan (Siguniang ~3,200 m; Yading 3,800–4,700 m), Northwest Yunnan (Shangri-La ~3,300 m; Yubeng ~3,200 m), Tibet (Lhasa ~3,650 m+), or Koktokay summit (3,100 m)—smart itinerary pacing is the primary non-clinical safeguard. Strictly adhering to non-clinical boundaries (zero diagnoses, zero medication names or dosages), this guide covers stepwise elevation gain, sleeping lower, rest/hydration logistics, pre-trip physician clearance, and immediate descent plus professional medical care if severe discomfort arises.",
+      "applicability": {
+        "who": "计划前往海拔2500米以上山地景区、高原徒步线路或高海拔雪场的境内外旅客",
+        "when": "全年适用（高海拔低氧与低温叠加在秋冬季尤为明显）",
+        "conditions": [
+          "本条目仅为行程节奏与户外后勤安全通识，绝不替代执业医师个体评估",
+          "凡有心肺基础状况、近期感冒发热或个人健康顾虑者，出行前须直接咨询本人执业医师确认是否适宜前往高海拔地区"
+        ],
+        "limitations": [
+          "严禁在未获执业医师当面指导的情况下盲目自行购服或调整任何处方药/非处方药",
+          "高海拔个体适应差异极大，体能强壮者亦可能出现明显高原不适，不可因日常运动习惯而跳过适应期"
+        ]
+      },
+      "actionable_steps_zh": [
+        "设计阶梯式上升路线：尽量避免从平原直接飞抵4000米以上高海拔机场并立即徒步；建议先经中海拔枢纽（如丽江约2400米、香格里拉镇约2900米或四姑娘山镇约3200米）过渡停留1—2天后再向3800—4700米区域推进。",
+        "遵循“白天可登高、夜间住低处”原则：例如游览稻城亚丁优先入住海拔约2900米的香格里拉镇而非约4000米的亚丁村，减轻夜间睡眠期间的低氧负荷。",
+        "控制首48小时活动节律：初抵高原前1—2日放缓步行速度、避免剧烈跑跳与过重负重，保持充足水分、温和饮食、充分休息与头部躯干保暖，避免饮酒及首晚过热长时间洗浴。",
+        "行前专业评估与果断下撤底线：出发前向本人执业医师完成行前健康评估（如行前出现感冒或发烧应暂缓进入高海拔山区）；行程中若出现持续加重的不适症状，严禁继续上升或硬撑，应立即停止活动、优先转移至更低海拔区域并及时拨打 120 或前往正规公立医院急诊。"
+      ],
+      "actionable_steps_en": [
+        "Build a stepwise ascent profile: avoid flying straight from sea level into >4,000 m airports and hiking immediately; spend 1–2 transitional days in mid-elevation gateways (such as Lijiang ~2,400 m, Shangri-La Town ~2,900 m, or Siguniangshan Town ~3,200 m) before moving above 3,800–4,700 m.",
+        "Apply the 'visit higher, sleep lower' logistics principle: for example, sleep in Shangri-La Town (~2,900 m) rather than higher Yading Village (~4,000 m) to support nighttime recovery.",
+        "Keep Days 1–2 low-intensity: walk slowly, avoid heavy exertion and alcohol, prioritize hydration, rest, and warmth, and defer high-altitude entry if you have an active respiratory illness or fever.",
+        "Consult your own licensed physician before travel for personal clearance; if significant discomfort worsens at altitude, stop ascending immediately, descend to a lower elevation without delay, and call 120 or visit a licensed hospital."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在身体明显不适时抱有“睡一觉或咬牙登顶就好”的侥幸心理；迅速降低海拔高度并对接专业医疗机构是高原突发不适的最可靠安全底线。",
+        "切勿轻信社交平台上未经执业医师核实的非正规“防高反神药偏方”或自行叠加用药，一切个体健康与用药决策必须严格遵从执业医师当面指导。"
+      ],
+      "structured_facts": {
+        "compliance_boundary": "non_clinical_itinerary_and_safety_logistics_only",
+        "key_hub_elevations_m_approx": {
+          "lijiang": 2400,
+          "daocheng_shangrila_town": 2900,
+          "koktokay_ski_summit": 3100,
+          "siguniangshan_town": 3200,
+          "yubeng_village": 3200,
+          "shangrila_city": 3300,
+          "lhasa": 3650,
+          "yading_long_route_high_point": 4700
+        },
+        "recommended_acclimatization_buffer_days": "海拔3000米以上每抬升约1000米建议预留1-2天阶梯适应",
+        "emergency_medical_number_china": "120",
+        "contains_drug_or_dosage_advice": false,
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.news.cn/politics/20250403/c485a4ed23c444f8b450b3d7041d0c42/c.html",
+          "publisher": "新华网（户外登山安全指南）",
+          "tier": "S2",
+          "excerpt": "强调登山徒步前行前健康评估、量力而行、结伴同行、严禁带病进山及遇突发状况立即中止行程并求救的安全原则。"
+        },
+        {
+          "url": "https://www.news.cn/politics/2023-07/18/c_1129754868.htm",
+          "publisher": "新华网（户外安全攻略）",
+          "tier": "S2",
+          "excerpt": "汇总山地徒步体能节律控制、极端天气避险及不盲目涉险等基础户外安全规范。"
+        },
+        {
+          "url": "https://www.sgns.cn/info/notice/3225-2019-11-29-01-24-02-rest-23",
+          "publisher": "四姑娘山景区官方网站",
+          "tier": "S1",
+          "excerpt": "官方提示高海拔山区户外活动前须做好适应准备、科学规划路线并严禁高风险盲目深入。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "safety.winter.extreme-cold-layering-and-ice-traction",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "extreme_cold_and_traction_safety",
+      "cities": [
+        "altay",
+        "harbin",
+        "baishan",
+        "jilin",
+        "zhangjiakou",
+        "huangshan",
+        "garze"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "冬季极寒与冰雪山地装备防寒分层、冰面防滑（冰爪）及防失温户外常识",
+      "title_en": "Extreme-Cold Winter Layering, Ice Traction (Microspikes/Crampons) & Hypothermia Prevention Basics",
+      "summary_zh": "中国北方雪区（阿勒泰、哈尔滨亚布力、长白山、崇礼）及冬春季高海拔山地（黄山、华山、稻城亚丁）常出现-15℃至-30℃低温叠加山脊强风，“风寒效应”与潮湿出汗极易诱发失温，结冰石阶与压实雪面亦是高发滑坠隐患。户外安全通则强调“洋葱式三层穿衣（严禁贴身纯棉）”、“热脱冷穿湿即换”、按地形正确配备防滑冰爪与登山杖，以及低温电子设备保暖与纸质凭证备份。",
+      "summary_en": "Northern Chinese ski hubs (Altay, Yabuli, Changbaishan, Chongli) and winter mountain parks (Huangshan, Huashan, Yading) routinely drop to -15°C to -30°C with strong ridge windchill, where sweat-soaked layers rapidly trigger hypothermia and icy stairs cause frequent slips. Standard outdoor safety practice centers on 3-layer moisture-managing dressing (avoiding cotton base layers), active temperature regulation, matching microspikes or crampons to terrain, and protecting phone batteries while carrying paper passport/itinerary backups.",
+      "applicability": {
+        "who": "11月至次年4月赴中国北方雪场、东北雾凇区或高海拔冰雪山地游览徒步的境内外游客",
+        "when": "冬季及春初冰雪结冰期（海拔越高、日落后降温越剧烈）",
+        "conditions": [
+          "本条目为户外装备物理防护与常规应急常识，不替代专业医疗急救指导"
+        ],
+        "limitations": [
+          "简易硅胶防滑冰爪仅适用于景区结冰石阶与缓坡积雪，绝不可替代专业绑带式高齿冰爪用于陡峭硬冰坡或冰川技术地形"
+        ]
+      },
+      "actionable_steps_zh": [
+        "落实三层着装原则：贴身层选速干合成纤维或美利奴羊毛（严禁穿吸汗不干的纯棉内衣）；中层选抓绒或羽绒保暖层；外层选防风防水透气硬壳冲锋衣裤，并配齐防风帽、护脸、防水保暖手套及羊毛袜。",
+        "动态防失温管理：爬坡或剧烈滑行前提前微减衣物避免大汗淋漓，一旦停歇立即套上保暖羽绒层并躲避直吹寒风；随身常备轻量化铝箔急救保温毯、高热量干粮与保温杯热饮。",
+        "正确选用冰爪与防滑步态：游览冬季黄山/华山/亚丁等结冰步道配戴结实防滑冰爪并辅以登山杖支撑（注意民航/铁路禁随身携带冰爪，须提前托运或在景区山下正规商铺购买）；下坡放低重心、小步稳踏。",
+        "应对低温电子设备掉电：零下20℃以下智能手机极易骤然关机，建议将手机贴近内层保暖口袋存放，随身携带带清晰3C标识的合规充电宝，并准备纸质护照原件与酒店地址卡片。"
+      ],
+      "actionable_steps_en": [
+        "Dress in three functional layers: moisture-wicking synthetic or merino wool base (never pure cotton next to skin), fleece/down mid-layer insulation, and a windproof/waterproof outer shell, plus insulated gloves, neck gaiter, warm hat, and wool socks.",
+        "Prevent hypothermia proactively: vent or shed a layer before sweating on climbs, add a down layer immediately when stopping, shelter from wind, and carry a compact foil emergency blanket, high-calorie snacks, and a hot thermos.",
+        "Wear appropriate traction cleats (microspikes) on icy park stairs at Huangshan, Huashan, or Yading with trekking poles for stability (note: pack crampons/poles in checked luggage or buy locally, as they are barred from flight/rail cabins).",
+        "Guard against cold-induced battery shutdown below -20°C by keeping phones in an inner chest pocket, carrying a CCC-marked power bank, and keeping paper copies of hotel addresses alongside your physical passport."
+      ],
+      "pitfalls_or_warnings": [
+        "户外一旦发现同伴出现剧烈寒颤、反应迟钝或言语不清等疑似失温征兆，须立即转移至避风干燥庇护处、更换干燥保暖衣物并使用保温毯隔寒，同时立即拨打 120 / 119 求援；严禁给疑似失温人员饮酒或剧烈搓揉四肢。",
+        "北方与高海拔冬季日照时间短（如部分地区17:00左右即天黑降温），所有户外徒步务必预留充足返程余量，切勿摸黑滞留冰面山道。"
+      ],
+      "structured_facts": {
+        "compliance_boundary": "non_clinical_outdoor_gear_and_cold_safety_only",
+        "three_layer_system": [
+          "排汗层：速干合成纤维/美利奴羊毛（忌纯棉）",
+          "保暖层：抓绒/羽绒/棉服",
+          "防护层：防风防水透气硬壳外衣"
+        ],
+        "traction_matching": {
+          "scenic_icy_stairs_and_gentle_snow": "防滑链/简易多齿冰爪（Microspikes）+ 登山杖",
+          "steep_hard_ice_technical_terrain": "硬底高帮登山靴配专业10-12齿冰爪（须持证向导带领）"
+        },
+        "cold_electronics_mitigation": "手机贴身内袋保暖 + 清晰3C标识充电宝 + 纸质关键信息备份",
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.news.cn/politics/20250403/c485a4ed23c444f8b450b3d7041d0c42/c.html",
+          "publisher": "新华网（户外登山徒步安全指南）",
+          "tier": "S2",
+          "excerpt": "官方安全科普指出登山防寒着装、根据冷热动态增减衣物、防范失温及恶劣冰雪天气果断中止行程核心准则。"
+        },
+        {
+          "url": "https://www.news.cn/politics/2023-07/18/c_1129754868.htm",
+          "publisher": "新华网（户外安全攻略）",
+          "tier": "S2",
+          "excerpt": "明确户外切忌纯棉贴身内衣导致吸汗失温，强调分层穿衣、防滑装备与极端天气避险措施。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "safety.drone.caac-uom-registration-and-airspace",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "drone_registration_and_airspace",
+      "cities": [
+        "nationwide",
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国民航无人机实名登记（UOM系统）与《无人驾驶航空器飞行管理暂行条例》核心合规规定",
+      "title_en": "China Drone Registration (CAAC UOM System) & Airspace Rules under the Interim UAV Regulations",
+      "summary_zh": "依据国务院、中央军委第761号令《无人驾驶航空器飞行管理暂行条例》（2024年1月1日正式施行），中国境内所有民用无人驾驶航空器所有者须依法在中国民用航空局唯一官方平台——UOM系统（https://uom.caac.gov.cn 及“UOM”APP）完成实名登记并将登记二维码牢固粘贴于机身显著位置。适飞空域内微型机真高上限50米、轻型/小型机上限120米；进入管制空域飞行须于拟飞行前1日12时前通过UOM提交申请。北京市亦于2026年5月1日起实施地方专门《北京市无人驾驶航空器管理规定》。",
+      "summary_en": "Under State Council/CMC Decree No. 761 (Interim Regulations on the Flight Management of Unmanned Aircraft, effective January 1, 2024), all civil drone owners in China must complete real-name registration on the CAAC UOM platform (https://uom.caac.gov.cn or the UOM app) and affix the printed QR registration label visibly to the aircraft body. Unregulated airspace ceilings are 50 m AGL for micro drones and 120 m AGL for light/small drones; flights in controlled airspace require an approved UOM application filed before 12:00 one day prior. Beijing also enacted its dedicated municipal UAV regulation effective May 1, 2026.",
+      "applicability": {
+        "who": "计划携带消费级航拍无人机（含250克以下轻量机型）入境中国并拟在合规空域拍摄的外籍及国内飞手",
+        "when": "2024年1月1日起全国长期施行；北京地方新规自2026年5月1日起施行",
+        "conditions": [
+          "起飞前必须完成民航UOM系统实名登记（含SN序列号）并粘贴实名二维码标志（建议不小于2cm×2cm）",
+          "每次起飞前必须通过UOM官方空域图核查所在位置属“适飞空域”还是“管制空域”，不得仅依赖无人机厂商自带电子围栏图"
+        ],
+        "limitations": [
+          "UOM平台目前以中文界面为主，短信验证码与实名核验通常需要中国大陆手机号（+86）及与护照完全一致的姓名格式，外籍短期游客操作门槛较高",
+          "部分省市（如北京全域及部分重点城市）在国家条例外还设有地方公安备案或全域管制要求"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵达后第一时间办理+86手机号并登录UOM：访问 https://uom.caac.gov.cn 或下载官方“UOM”APP，使用护照信息完成实名认证，填报无人机品牌、型号与机身序列号（SN码）。",
+        "打印并粘贴登记标志：审核通过后将UOM生成的唯一登记编号与二维码打印成不干胶标签，牢固粘贴于无人机机身明显处。",
+        "起飞前查空域与按时申报：在UOM空域查询界面核实目标点是否处于适飞空域（轻型/小型机真高≤120米、微型机≤50米）；若需在管制空域飞行，须于拟飞前1日12:00前通过UOM在线提交飞行活动申请，获批（一般前1日21:00前答复）后方可起飞。",
+        "遵守航空锂电池携带红线：乘坐中国境内及国际航班时，无人机锂电池须卸下并全部放入随身手提行李（严禁托运）且符合航空额定能量上限。"
+      ],
+      "actionable_steps_en": [
+        "Obtain a mainland China (+86) mobile number upon arrival, then register your account and drone serial number (SN) using exact passport details at https://uom.caac.gov.cn or via the official UOM mobile app.",
+        "Print the generated registration QR code/number label (at least 2 cm × 2 cm) and affix it securely to a visible surface of the drone body.",
+        "Check official airspace layers on UOM before every launch (≤120 m AGL for light/small drones, ≤50 m for micro drones in unregulated airspace); for controlled airspace, submit a flight plan on UOM before 12:00 one day in advance and wait for approval.",
+        "Always pack drone lithium batteries in carry-on cabin luggage (never in checked bags) when flying."
+      ],
+      "pitfalls_or_warnings": [
+        "北京市行政区域对室外无人机实施极其严格的管制空域管理，2026年5月1日地方新规施行后监管覆盖飞行、销售、运输与存储全环节，赴京切勿抱侥幸心理私飞。",
+        "未完成UOM实名登记即升空属于违法行为，公安机关可责令改正并处200元以下罚款，情节严重的处2000元以上2万元以下罚款。"
+      ],
+      "structured_facts": {
+        "official_platform_url": "https://uom.caac.gov.cn/",
+        "core_national_regulation": "《无人驾驶航空器飞行管理暂行条例》（国务院、中央军委第761号令，2024-01-01施行）",
+        "beijing_local_regulation_effective_date": "2026-05-01",
+        "unregulated_ceiling_agl_m": {
+          "micro": 50,
+          "light_and_small": 120
+        },
+        "controlled_airspace_application_deadline": "拟飞行前1日12:00前通过UOM提交（通常前1日21:00前答复）",
+        "unregistered_flight_fine_cny": "200元以下；情节严重处2000元至20000元",
+        "foreign_operator_requires_mainland_sms_typical": true,
+        "verified_english_uom_interface_launch_date": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://uom.caac.gov.cn/",
+          "publisher": "中国民用航空局民用无人驾驶航空器综合管理平台（UOM）",
+          "tier": "S1",
+          "excerpt": "中国民航局唯一官方民用无人机实名登记、空域查询与飞行活动申请门户。"
+        },
+        {
+          "url": "https://www.xinhuanet.com/20260109/2c736a7f3ac141cf896049fa959d32fd/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "解读2026年无人机合规飞行、实名登记与“黑飞”入法核心监管要求。"
+        },
+        {
+          "url": "https://kfqgw.beijing.gov.cn/zmhdkfq/hygq/202603/t20260330_4569458.html",
+          "publisher": "北京经济技术开发区管委会官网（北京市政府门户）",
+          "tier": "S1",
+          "excerpt": "官方发布《北京市无人驾驶航空器管理规定》于2026年3月27日通过、2026年5月1日起正式施行。"
+        },
+        {
+          "url": "https://support.dji.com/help/content?customId=zh-cn03400006730&spaceId=34&re=cn&lang=zh-CN",
+          "publisher": "大疆创新官方支持中心（引述民航UOM登记流程）",
+          "tier": "S2",
+          "excerpt": "详述民航UOM平台实名登记、SN码填报及机身粘贴二维码操作流程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_english_uom_interface_launch_date"
+      ]
+    },
+    {
+      "id": "safety.drone.no-fly-zones-and-2026-penalties",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "drone_no_fly_and_penalties",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "国家公园、自然保护区、景区与边境无人机禁飞红线及2026年新《治安管理处罚法》拘留处罚",
+      "title_en": "Drone No-Fly Zones (National Parks, Reserves, Borders & Scenic Areas) & 2026 Public Security Detention Penalties",
+      "summary_zh": "自2026年1月1日起施行的最新修订版《中华人民共和国治安管理处罚法》首次将无人机违反空域管理规定“黑飞”正式纳入妨害公共安全行为，情节较重者可处5日以上10日以下行政拘留！同时，国家公园核心保护区、自然保护区、国界线/边境线向我方一侧一定范围、机场净空区、军事管理区、不可移动文物及人员密集的重点5A山地景区均属法定管制空域或管理禁飞区，未经空管与管理机构双重审批严禁起飞。",
+      "summary_en": "Effective January 1, 2026, China's newly revised Public Security Administration Punishments Law explicitly classifies unauthorized drone airspace violations ('black flying') as endangering public safety, introducing 5 to 10 days of administrative detention for serious offenses alongside fines and equipment seizure. National park core protection zones, nature reserves, border strips, airport approaches, military areas, heritage monuments, and crowded scenic parks are heavily restricted or blanket no-fly zones where launching without official airspace and park authorization is strictly illegal.",
+      "applicability": {
+        "who": "计划在中国国家公园、雪场、名山景区（黄山、华山、张家界、亚丁、四姑娘山等）及新疆/西藏边境带使用航拍无人机的全体飞手",
+        "when": "2026年1月1日起新《治安管理处罚法》与《国家公园法》同步生效后全链条从严执法",
+        "conditions": [
+          "即便无人机已在UOM实名登记且重量低于250克，进入法定管制空域或景区明令禁飞区仍必须事先获批，否则即构成违法飞行"
+        ],
+        "limitations": [
+          "许多5A山地景区及滑雪场基于索道缆绳安全、游客隐私、文物与野生动物保护，在安检门即禁止携带无人机入园或设现场寄存点"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实双重许可：在任何山地景区、滑雪场或自然保护地放飞前，既要通过UOM查询是否属法定管制空域（尤其喀纳斯/禾木/塔县/西藏等边境带和机场周边），也要事先核实景区管理方的禁飞规定。",
+        "远离生态敏感与人群区域：严禁在国家公园核心保护区、野生动物栖息地、滑雪缆车/索道下方及景区观景台人群密集处起降无人机。",
+        "遵守入园禁带与现场劝阻：若景区入口安检明确禁止携带无人机入园，应配合使用景区官方寄存服务或留存酒店，切勿藏匿带入“偷飞”。"
+      ],
+      "actionable_steps_en": [
+        "Verify dual compliance before every flight: check both UOM official airspace boundaries (especially near Xinjiang/Tibet borders and airports) and the specific scenic park or ski resort's internal drone ban.",
+        "Never fly over national park core zones, wildlife habitats, ski lift/cableway lines, or crowded scenic viewpoints.",
+        "If a scenic park bans drones at security gates, leave the aircraft at your hotel or official luggage storage rather than attempting covert launches."
+      ],
+      "pitfalls_or_warnings": [
+        "2026年1月1日起，在禁飞区或未经批准的管制空域“黑飞”已不再只是口头警告或小额罚款，情节较重可依法处5至10日行政拘留并没收设备，外籍人员违法记录还将影响后续签证与在华居留。",
+        "滑雪场缆车索道密集且山区切变风强，无人机撞击缆绳或伤及滑雪者将引发严重民事与公共安全追责。"
+      ],
+      "structured_facts": {
+        "revised_public_security_law_effective": "2026-01-01",
+        "serious_airspace_violation_detention": "处五日以上十日以下行政拘留",
+        "statutory_controlled_or_prohibited_zones": [
+          "真高120米以上空域及机场净空保护区",
+          "国界线、实际控制线、边境线向我方一侧一定范围",
+          "军事禁区、军事管理区及涉密设施周边",
+          "国家公园核心保护区与各级自然保护区核心区",
+          "重要不可移动文物周边及景区明令禁飞人流密集区"
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.xinhuanet.com/20260109/2c736a7f3ac141cf896049fa959d32fd/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "报道2026年1月1日起新修订《治安管理处罚法》正式将无人机“黑飞”违反空域管理规定纳入妨害公共安全行为并规定行政拘留罚则。"
+        },
+        {
+          "url": "https://ga.sz.gov.cn/ZWGK/QT/GZDT_1/content/post_13001917.html",
+          "publisher": "深圳市公安局官网",
+          "tier": "S1",
+          "excerpt": "公安机关警示天空不是法外之地，详述违规飞行管制空域的没收、罚款及拘留法律后果。"
+        },
+        {
+          "url": "https://www.thepaper.cn/newsDetail_forward_32271164",
+          "publisher": "澎湃新闻（政务发布转引）",
+          "tier": "S2",
+          "excerpt": "详解2026年无人机法规变化，明确违反空域管理规定情节较重处5日以上10日以下拘留及UOM查图申报要求。"
+        },
+        {
+          "url": "https://www.forestry.gov.cn/c/www/lcdt/655353.jhtml",
+          "publisher": "国家林业和草原局官网",
+          "tier": "S1",
+          "excerpt": "载明《国家公园法》2026年1月1日正式施行及核心保护区严格分区管控制度。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "safety.ecology.national-park-law-and-nature-reserves-2026",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "national_park_ecology_law",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "2026年《国家公园法》与新修订《自然保护区条例》（国务院令第830号）生态红线与高额处罚",
+      "title_en": "China's 2026 National Park Law & Revised Nature Reserves Regulation (Decree 830) — Core Zone Bans & 100k RMB Fines",
+      "summary_zh": "2026年成为中国自然保护地法治化里程碑年份：《中华人民共和国国家公园法》自2026年1月1日起正式施行，随后国务院第830号令公布的新修订《中华人民共和国自然保护区条例》自2026年3月15日起施行。两部法规统一确立“核心保护区”与“一般控制区”两级分区管控，大幅提高生态违法成本——未经批准在核心保护区开展规定以外活动（含违规徒步、露营、穿越）罚款上限由旧版5000元跃升至最高10万元，造成生态破坏最高可罚100万至500万元，严重者还可触犯《刑法》第342条之一“破坏自然保护地罪”。",
+      "summary_en": "2026 marked a major tightening of China's conservation laws: the National Park Law took effect January 1, 2026, followed by the newly revised Regulations on Nature Reserves (State Council Decree No. 830, promulgated February 3, 2026) effective March 15, 2026. Both laws enforce strict two-tier zoning (Core Protection Zones vs. General Control Zones) and sharply raise penalties: unauthorized entry or activities (such as wild trekking or camping) in Core Protection Zones now carry fines up to 100,000 CNY (up 20-fold from the 1994 5,000 CNY cap), ecological destruction carries 1M–5M CNY fines, and severe offenses trigger Criminal Law Article 342-1.",
+      "applicability": {
+        "who": "进入中国三江源、大熊猫、东北虎豹、海南热带雨林、武夷山等国家公园及全国各级自然保护区（如太白山、亚丁、四姑娘山、羌塘、罗布泊等）的境内外访客",
+        "when": "《国家公园法》2026年1月1日起施行；新修订《自然保护区条例》2026年3月15日起施行",
+        "conditions": [
+          "仅允许在“一般控制区”内划定的合法开放游览路线与访客区域活动，核心保护区原则上禁止一切未经依法批准的人员进入"
+        ],
+        "limitations": [
+          "许多经典山地景区外围直接与国家级自然保护区核心保护区接壤，跨越景区围栏或离开标示栈道即可能踏入违法红线"
+        ]
+      },
+      "actionable_steps_zh": [
+        "严守分区边界：只在官方划定的一般控制区合法游步道与开放景区内活动，绝不翻越警示牌、铁丝网或跟随非正规轨迹踏入核心保护区。",
+        "践行“无痕山林（LNT）”法定义务：将全部随身垃圾（含果皮、包装纸、电池及废弃气罐）完整带出山外；严禁采摘高原野生植物（如雪莲、杜鹃等）、采集岩石标本或惊扰投喂野生动物。",
+        "服从管理机构劝阻与检查：进入国家公园或自然保护区生态体验区须配合实名预约与现场巡护检查；不服从管理机构劝阻扰乱公共秩序的，公安机关可依法给予治安管理处罚。"
+      ],
+      "actionable_steps_en": [
+        "Stay strictly on official trails within designated General Control Zones and open scenic corridors; never bypass fences or warning signs into Core Protection Zones.",
+        "Practice strict Leave No Trace: pack out all trash (including food wrappers, biodegradable peels, batteries, and empty canisters), never pick alpine flora or collect rocks, and never feed or approach wildlife.",
+        "Comply with park rangers and real-name entry checks; refusing management directives or disrupting park order can result in Public Security administrative penalties."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿以旧版《自然保护区条例》“最高罚5000元”的过时认知低估违规穿越后果；2026年3月15日起新条例将核心区违规活动罚款上限提升至10万元，且已有多起万元级重罚实案落地。",
+        "国家公园与自然保护区内严禁擅自修筑营地构筑物、砍伐树木或野外生火，造成生态破坏将面临百万元级罚款及生态修复民事赔偿。"
+      ],
+      "structured_facts": {
+        "national_park_law_effective": "2026-01-01",
+        "revised_nature_reserves_reg_decree": "国务院令第830号（2026-02-03公布，2026-03-15施行，共5章48条）",
+        "zoning_framework": [
+          "核心保护区（严禁未经批准进入及开展规定外活动）",
+          "一般控制区（在核定开放区域内依规开展生态游览）"
+        ],
+        "core_zone_violation_fine_ceiling_cny": 100000,
+        "illegal_construction_fine_range_cny": "10万至100万元",
+        "ecological_damage_fine_range_cny": "100万至500万元",
+        "criminal_law_reference": "《刑法》第三百四十二条之一（破坏自然保护地罪，最高五年以下有期徒刑或拘役）",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.forestry.gov.cn/c/www/lcdt/655353.jhtml",
+          "publisher": "国家林业和草原局政府网",
+          "tier": "S1",
+          "excerpt": "官方发布《中华人民共和国国家公园法》将于2026年1月1日起正式施行及相关分区管控与生态保护制度。"
+        },
+        {
+          "url": "https://paper.people.com.cn/rmrb/pc/content/202601/07/content_30130258.html",
+          "publisher": "人民日报（电子版）",
+          "tier": "S1",
+          "excerpt": "刊发《中华人民共和国国家公园法》权威法律文本及核心保护区/一般控制区管理规定。"
+        },
+        {
+          "url": "https://meeb.sz.gov.cn/gkmlpt/content/13/13021/post_13021675.html",
+          "publisher": "深圳市生态环境局官网（转自司法部、自然资源部、国家林草局联合答记者问）",
+          "tier": "S1",
+          "excerpt": "确认国务院第830号令公布修订后的《中华人民共和国自然保护区条例》（共5章48条），自2026年3月15日起施行并与国家公园法衔接。"
+        },
+        {
+          "url": "https://www.court.gov.cn/zixun/xiangqing/452491.html",
+          "publisher": "中华人民共和国最高人民法院官网",
+          "tier": "S1",
+          "excerpt": "发布人民法院守护以国家公园为主体的自然保护地生态环境典型案例及破坏自然保护地刑事/民事司法追责标准。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "safety.rescue.china-emergency-numbers-and-mountain-sos",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "emergency_rescue_procedures",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "中国户外与景区紧急求助流程（110/119/120/112分工联动）与山地S.T.O.P.定位自救规范",
+      "title_en": "China Outdoor & Scenic Park Emergency Rescue — 110/119/120/112 Coordination & S.T.O.P. Mountain SOS Protocol",
+      "summary_zh": "在中国山地景区、滑雪场或户外徒步中遭遇迷路、被困、外伤或恶劣天气险情时，须准确调用官方应急救援分工：110（公安报警，牵头失联人员搜救与多部门联动）、119（应急管理部领导下的国家综合性消防救援队伍，承担悬崖/山地/水域专业搜救主力）、120（医疗急救）及112（无SIM服务/弱信号时依托任意可用基站呼救）。如身处正规景区，还应同步拨打景区应急救援值班电话并报出身边救援桩号与手机GPS经纬度，同时遵循S.T.O.P.原地避险原则等待搜救。",
+      "summary_en": "When lost, stranded, injured, or caught in severe weather in China's mountains or ski resorts, use official emergency channels accurately: 110 (Police — missing-person intake and multi-agency search coordination), 119 (National Fire & Rescue Service under the Ministry of Emergency Management — primary technical mountain/cliff rescue force), 120 (medical ambulance), and 112 (weak-signal / cross-carrier mobile emergency fallback). Inside managed parks, also contact the park's rescue hotline, report nearby trail rescue-pole numbers or smartphone GPS coordinates, and follow the S.T.O.P. stay-put survival protocol.",
+      "applicability": {
+        "who": "在中国境内参与滑雪、国家公园游览或户外徒步并需掌握突发应急求助流程的境内外旅客",
+        "when": "全年7×24小时全天候有效",
+        "conditions": [
+          "偏远县级110/119/120接线中心普遍以中文为主，外籍游客建议在手机备忘录预先存好中英文双语定位求助模板及当前景区救援电话"
+        ],
+        "limitations": [
+          "高海拔深山或峡谷底部常存在移动通信盲区，切勿完全依赖常规手机网络信号；进入高风险合法路线前须备离线地图并将行程告知留守联系人"
+        ]
+      },
+      "actionable_steps_zh": [
+        "第一时间正确拨号并精准报位：迷路或失联拨 110，悬崖被困/山地技术搜救拨 119，严重外伤或急症拨 120（三部门在重大山地险情中会联动协同）；若身处正规景区同步拨打门票背面的景区24小时救援电话。",
+        "提取并发送精确坐标：立即打开手机指南针或地图应用截图/抄录当前经纬度（北纬/东经），同时寻找附近景区步道的救援标桩编号、电线杆编号或显眼地理标志；信号极弱时优先通过短信向亲友及警方发送文字坐标（短信比语音更易穿透弱信号）。",
+        "执行S.T.O.P.原地避险原则：一旦确认迷路或天色将暗，立即停止盲目乱走或冒险下切溪谷（Stop），冷静评估现状（Think），观察寻找避风无落石庇护点（Observe），制定保暖等待方案（Plan）。",
+        "省电与求救信号配合：手机开启极速省电模式、贴身保暖防低温掉电；听到搜救声音或见无人机时，用高频口哨（国际通用短吹6声间隔1分钟重复）或手电筒发出三短三长三短SOS光信号并展示鲜艳外衣。"
+      ],
+      "actionable_steps_en": [
+        "Dial the right line immediately: 110 for police/missing-person coordination, 119 for technical mountain/cliff fire-and-rescue teams, 120 for urgent medical ambulances (the agencies cross-dispatch on major rescues), plus the scenic park's printed 24-hour rescue number if inside a managed park.",
+        "Share exact coordinates: read latitude/longitude from your phone's compass or map app and note any numbered scenic rescue poles or landmarks; under weak reception, send coordinates via SMS (more reliable than voice calls).",
+        "Follow S.T.O.P. (Stop, Think, Observe, Plan): stop wandering or blindly descending gorges once lost or approaching dusk, shelter from wind and rockfall, and preserve body heat and energy.",
+        "Conserve phone battery in low-power mode inside a warm inner pocket, and signal approaching rescuers or drones with a whistle (6 short blasts per minute), flashlight SOS flashes, or bright outer garments."
+      ],
+      "pitfalls_or_warnings": [
+        "盲目沿溪谷下切寻路或夜幕降临后强行摸黑赶路是山地迷路导致坠崖和失温的首要诱因，确认迷失方向后原地避险比盲目移动安全得多。",
+        "国家救援力量秉持生命至上原则实施救援，但依据《旅游法》第82条，凡因违规擅入未开发未开放区域引发的搜救，事后将依法面临有偿救援费用追偿与行政处罚。"
+      ],
+      "structured_facts": {
+        "emergency_numbers": {
+          "police_search_coordination": "110",
+          "fire_and_mountain_technical_rescue": "119",
+          "medical_ambulance": "120",
+          "weak_signal_mobile_emergency_fallback": "112"
+        },
+        "lost_protocol": "S.T.O.P.（停下 Stop、思考 Think、观察 Observe、规划 Plan）",
+        "weak_signal_tip": "短信发送经纬度坐标成功率高于语音通话；景区内优先报出救援桩/步游道编号",
+        "verified_nationwide_english_119_coverage": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.mem.gov.cn/jg/",
+          "publisher": "中华人民共和国应急管理部官网",
+          "tier": "S1",
+          "excerpt": "官方明确国家综合性消防救援队伍（119）承担自然灾害及山地/应急综合救援主力职责。"
+        },
+        {
+          "url": "https://ga.sz.gov.cn/ZWGK/QT/YJGJ/content/post_8981042.html",
+          "publisher": "深圳市公安局官网",
+          "tier": "S1",
+          "excerpt": "官方应急指引明确110、119、120突发事件求助分工及报警报清地点、人数与险情的标准化流程。"
+        },
+        {
+          "url": "https://www.news.cn/politics/20250403/c485a4ed23c444f8b450b3d7041d0c42/c.html",
+          "publisher": "新华网（户外登山安全指南）",
+          "tier": "S2",
+          "excerpt": "汇总山地迷路停止盲目移动、保持通信电量、利用定位与哨子/灯光求救及配合专业救援规范。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_nationwide_english_119_coverage"
+      ]
+    },
+    {
+      "id": "safety.insurance.high-altitude-and-ski-policy-checklist",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "outdoor_insurance_admin_checklist",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "高海拔徒步与滑雪专项旅行保险行政核查清单（免责条款、海拔上限与救援报案红线）",
+      "title_en": "High-Altitude Trekking & Ski Travel Insurance Checklist — Exclusions, Altitude Caps & Rescue Dispatch Rules",
+      "summary_zh": "国家金融监督管理总局（原银保监会）及各地派出机构持续发布消费风险提示：普通旅游意外险通常将滑雪（尤其是道外野雪）及高海拔山地徒步列为“高风险运动责任免除”。前往川西、云南、西藏或各大雪场的旅客（含在四姑娘山办理户外报备的登山者），投保前须逐项核查保单的专项运动扩展条款、承保海拔上限、雪道边界界定及紧急救援垫付与24小时报案流程。如遇国内保单理赔纠纷可拨打金融消费投诉热线 12378。",
+      "summary_en": "China's National Financial Regulatory Administration (NFRA) repeatedly cautions consumers that standard travel policies routinely exclude 'high-risk sports' such as skiing (especially off-piste) and high-altitude trekking. Travelers heading to Sichuan, Yunnan, Tibet, or major ski resorts—including hikers required to show proof of coverage for Mount Siguniang outdoor registration—must verify explicit sports riders, maximum covered elevation, piste boundaries, and direct-billing emergency evacuation procedures before departure. Domestic insurance disputes can be escalated via NFRA's consumer hotline 12378.",
+      "applicability": {
+        "who": "计划在中国参与滑雪、高海拔徒步或登山活动并需核查境外/境内商业旅行险条款的旅客",
+        "when": "行前投保核对阶段（切勿在抵达高海拔或事故发生后补买）",
+        "conditions": [
+          "本条目仅作金融消费合规与保单条款行政核查清单，严守商业中立、不推荐任何具体保险公司或代理渠道"
+        ],
+        "limitations": [
+          "绝大多数商业户外险均将“擅自进入国家明令禁止的未开发保护区核心区或违法违规穿越”列为免责情形，合法合规行进是保单有效的前提"
+        ]
+      },
+      "actionable_steps_zh": [
+        "逐条核验四项核心条款：① 是否明确扩展承保“滑雪”及“高海拔徒步/登山”等高风险运动；② 承保最高海拔上限（如3000米、4000米、5000米或6000米，确保覆盖稻城亚丁约4700米、西藏或四姑娘山大二峰实际高度）；③ 滑雪责任是否仅限商业雪场开放压雪道（道外野雪是否免责）；④ 是否含紧急搜救、医疗运送及送返额度与垫付机制。",
+        "记录24小时救援报案热线：将保单英文/中文电子副本与24小时国际救援机构直拨电话离线保存至手机并打印纸质件；绝大多数保单要求发生需专业救援或住院事件时第一时间通知指定救援热线核备。",
+        "如实告知并核实真伪：通过持牌正规保险公司官方渠道投保并核验电子保单真伪，警惕非持牌机构借旅游团捆绑低质或不符场景的普通意外险；如在华涉及国内保险消费争议，可拨打 12378 金融消保热线反映。"
+      ],
+      "actionable_steps_en": [
+        "Audit four policy clauses in writing before purchase: (1) explicit inclusion of skiing and high-altitude trekking/mountaineering; (2) altitude ceiling (e.g., 3,000 m vs. 4,500 m vs. 5,000 m+ to cover Yading ~4,700 m or Tibet); (3) groomed-piste vs. off-piste skiing restrictions; and (4) search-and-rescue / medical evacuation caps and direct-payment mechanisms.",
+        "Save your policy number and 24-hour emergency assistance hotline offline and on paper—many insurers require prompt notification to their designated assistance center before authorizing private evacuation expenses.",
+        "Buy only through licensed insurers (never unlicensed tour-bundled riders), verify policy authenticity, and note NFRA hotline 12378 for consumer complaints involving domestic Chinese insurers."
+      ],
+      "pitfalls_or_warnings": [
+        "普通综合旅游险经常对超过3000米海拔活动或滑雪运动直接免责，切勿未读免责条款即以为“买了旅游险就全包”。",
+        "在未提前通知保单指定24小时救援热线的情况下自行高价雇佣第三方商业救援，事后可能面临保险公司以费用无法核实为由拒赔风险。"
+      ],
+      "structured_facts": {
+        "compliance_boundary": "neutral_administrative_insurance_checklist_only",
+        "regulator_consumer_hotline": "12378（国家金融监督管理总局银行保险消费者投诉维权热线）",
+        "mandatory_policy_checks": [
+          "高风险运动专项扩展（滑雪/山地徒步/登山）",
+          "明确承保最高海拔米数上限",
+          "压雪道内与道外野雪界限",
+          "搜救及医疗转运额度、垫付条件与24小时报案时限"
+        ],
+        "illegal_traverse_coverage_exclusion_typical": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.nfra.gov.cn/branch/liaoning/view/pages/common/ItemDetail.html?docId=1272392&itemId=1688",
+          "publisher": "国家金融监督管理总局辽宁监管局官网",
+          "tier": "S1",
+          "excerpt": "官方发布旅游保险消费风险提示，警示远离不规范旅游捆绑保险推销，提醒通过正规持牌渠道核验保单保障范围。"
+        },
+        {
+          "url": "https://www.nfra.gov.cn/branch/shenzhen/view/pages/common/ItemDetail.html?docId=636336&itemId=1038&generaltype=0",
+          "publisher": "国家金融监督管理总局深圳监管局官网",
+          "tier": "S1",
+          "excerpt": "官方金融消保提示强调投保人应重点阅读高风险运动免责条款与保障条件，切实保障合法理赔权益。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "safety.community.xinjiang-tibet-checkpoints-and-permits-reality",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "community_permits_and_checkpoints_notes",
+      "cities": [
+        "kashgar",
+        "altay",
+        "lhasa",
+        "tibet"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "社区实操经验：外籍游客新疆自由行检查站核验、喀什办塔县边防证与新藏陆路跨区红线实测",
+      "title_en": "Community Field Notes — Xinjiang Independent Travel Checkpoints, Kashgar Frontier Permits & Xinjiang–Tibet Overland Warning",
+      "summary_zh": "综合海外旅行社区（Reddit r/traveltochinamainland、r/shanghai 等2025—2026年外籍亲历者实测，属非官方社区经验）：与西藏须全程参团不同，新疆主要城市及滑雪区（乌鲁木齐、阿勒泰、喀什等）允许持有效中国签证或免签资格的外国游客独立旅行；但沿公路及进出城镇频繁设有公安核验检查站，外籍护照需人工登记耗时较长；前往帕米尔高原塔什库尔干须先在喀什办妥边境通行证；社区高度一致建议切勿尝试从南疆经G219新藏线自助陆路直穿进入西藏，而应分两段经内地枢纽飞/乘火车持进藏函入藏。",
+      "summary_en": "Synthesizing 2025–2026 international traveler reports on Reddit (r/traveltochinamainland, r/shanghai — non-official community experience), unlike Tibet's mandatory guided-tour regime, foreign visitors with a valid Chinese visa or visa-free entry can travel independently across major Xinjiang hubs (Urumqi, Altay, Kashgar). However, highway security checkpoints routinely require manual foreign-passport registration (adding road buffer time), Tashkurgan requires obtaining a frontier permit in Kashgar beforehand, and seasoned travelers strongly advise against attempting independent overland crossings from southern Xinjiang into Tibet via G219—split Xinjiang and Tibet into separate legs via mainland hubs with a pre-issued TTP instead.",
+      "applicability": {
+        "who": "计划将新疆（阿勒泰/喀纳斯/喀什帕米尔）与西藏纳入同一次中国西部探险行程的外籍独立旅行者",
+        "when": "全年参考（检查站管控与地方办证细则存在动态调整，一切以现场公安边防与官方通告为准）",
+        "conditions": [
+          "本条目属于社区实操经验分享（S3），不构成官方出入境承诺"
+        ],
+        "limitations": [
+          "喀什现场办理塔县边防证的受理窗口位置、工本费及审批时长可能随2026年电子边防证改革发生微调，抵达喀什后须先向酒店或当地公安出入境部门核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "新疆公路行程预留检查站缓冲：规划阿勒泰、伊犁或喀什至帕米尔高原公路车程时，为沿途检查站外籍护照人工扫描、拍照核验及常规行程问询额外预留30—60分钟缓冲时间。",
+        "喀什前置办理帕米尔通行证：计划沿中巴友谊公路经喀拉库勒湖前往塔什库尔干县的外籍游客，须在喀什预留约半天至1个工作日前往指定公安出入境窗口或通过本地合规旅行社办妥边境通行手续，未获证切勿出发。",
+        "将新疆与西藏拆分为独立航/铁行程：切勿试图自行从和田/叶城沿G219新藏线背包或租车直穿西藏阿里，极易在边境军事检查站被直接劝返耽误数日；应先完成新疆段后飞往成都/西宁等门户城市，领取进藏函原件再按正规西藏团组入藏。"
+      ],
+      "actionable_steps_en": [
+        "Build 30–60 minutes of extra buffer into Xinjiang road transfers for manual foreign-passport scanning and brief itinerary checks at highway checkpoints.",
+        "Budget half a day to one business day in Kashgar to obtain your Tashkurgan frontier permit at the designated PSB office (or via a licensed local agency) before driving south past Oytagh/Karakul Lake.",
+        "Never attempt an independent overland G219 crossing from southern Xinjiang into western Tibet (Ngari); complete Xinjiang first, return to a mainland hub (e.g., Chengdu or Xining), collect your physical TTP, and enter Tibet on an authorized tour."
+      ],
+      "pitfalls_or_warnings": [
+        "在新疆或高原检查站接受核验时务必保持耐心配合、备妥酒店订单与行程记录，严禁对检查站执勤设施拍照录像。",
+        "社区个案具有时效性，2026年4月15日全国启用电子边境管理区通行证后，外籍人员现场办理窗口与材料要求务必以当地公安机关当日公示为准。"
+      ],
+      "structured_facts": {
+        "evidence_boundary": "non_official_community_experience_s3",
+        "xinjiang_independent_travel_general": true,
+        "tibet_independent_travel_general": false,
+        "xinjiang_to_tibet_independent_g219_advisable": false,
+        "recommended_kashgar_permit_buffer_days": "0.5-1个工作日（社区经验参考，以当地公安为准）",
+        "verified_2026_kashgar_psb_fee_cny": null,
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/traveltochinamainland/comments/1tk2jn7/visiting_xinjiang_as_a_foreigner_in_2026_solo/",
+          "publisher": "Reddit r/traveltochinamainland（2026年外籍独行新疆实测社区帖）",
+          "tier": "S3",
+          "excerpt": "2026年外籍游客实测分享新疆独立旅行可行性、喀什办理塔什库尔干边防证耗时及严禁试图自助陆路穿越新藏线的实战教训。"
+        },
+        {
+          "url": "https://www.reddit.com/r/shanghai/comments/ne43gc/any_foreigners_toured_xinjiang_recently_looking/",
+          "publisher": "Reddit r/shanghai（外籍在华旅客新疆经验帖）",
+          "tier": "S3",
+          "excerpt": "分享外籍旅客在新疆公路检查站人工护照查验流程、时间预留与住宿核验实操体验。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_2026_kashgar_psb_fee_cny"
+      ]
+    }
+  ]
+}

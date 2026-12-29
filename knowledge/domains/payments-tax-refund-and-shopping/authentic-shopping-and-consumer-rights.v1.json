@@ -1,0 +1,899 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "kb30-authentic-shopping-and-consumer-rights",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "shopping.rights.consumer-law-2024-price-marking-triple-damages",
+      "domain": "payments_tax_shopping",
+      "subtopic": "consumer_protection_law",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "《消费者权益保护法实施条例》（2024）与明码标价规定：外籍同等受保护与欺诈“退一赔三”",
+      "title_en": "China Consumer Protection Regulations (2024) & Transparent Pricing Law: Equal Foreigner Rights & Triple Damages",
+      "summary_zh": "外籍旅客在中国境内消费享有与中国公民完全同等的法定消费者权益保护。根据《中华人民共和国消费者权益保护法》、2024年7月1日起施行的国务院令第778号《消费者权益保护法实施条例》及国家市场监管总局令第56号《明码标价和禁止价格欺诈规定》，所有经营者必须真实准确、货签对位、醒目明码标价（严禁低标高结、模糊计价单位、隐瞒附加费用或虚构原价）；若经营者存在故意欺诈行为（如以次充好、以假充真、虚假宣传诱导消费），依据《消保法》第55条，消费者有权主张“退一赔三”（增加赔偿金额为价款三倍，不足500元的按500元赔付）。",
+      "summary_en": "Foreign visitors enjoy full, equal statutory consumer protection under Chinese law. Under the Consumer Rights Protection Law, its Implementing Regulations (State Council Order No. 778, effective July 1, 2024), and SAMR Order No. 56 (Provisions on Clear Price Marking and Prohibition of Price Fraud), merchants must display accurate, unambiguous prices matching each item—bait-and-switch pricing, hidden surcharges, and deceptive unit quotes are illegal. Where intentional merchant fraud is established, Article 55 entitles consumers to a full refund plus triple compensation (with a statutory minimum penalty of CNY 500).",
+      "applicability": {
+        "who": "所有在中国境内实体商店、餐厅、景区或线上平台消费的境内外消费者",
+        "when": "2024年7月1日实施条例生效后持续有效",
+        "conditions": [
+          "主张“退一赔三”须证明经营者存在主观欺诈行为（如故意以化纤冒充100%真丝或虚构原价/调包菜单）；普通无欺诈质量瑕疵则适用法定修理、更换、退货（三包）规则",
+          "网购合资格商品通常适用7日无理由退货（定制、鲜活易腐、拆封影响卫生或已激活数字化商品等法定例外情形除外）"
+        ],
+        "limitations": [
+          "市场监管部门行政调解无强制执行力；如商户拒不履行赔偿，消费者可依法申请仲裁或向人民法院起诉（境外旅客需考量停留时间成本，因此行前避坑与当场留证尤为关键）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在餐厅、茶馆、水果摊、特产店或按摩理发店消费前，先确认书面价目表或价签，特别核实计价单位（如“元/50克”还是“元/500克”、“元/份”还是“元/位”），并用手机拍下价签或菜单留存。",
+        "发现商家结账金额高于标示价格（低标高结）、私加未告知服务费或商品材质与标签严重不符时，立即拍照录像留证并索要正式发票/付款凭证。",
+        "第一时间先在现场通过门店店长或商场客服中心要求按明码标价退款或更正；协商不成时直接通过12345英文热线或全国12315平台投诉维权。"
+      ],
+      "actionable_steps_en": [
+        "Before ordering or buying at restaurants, tea shops, fruit stalls, or specialty shops, verify the written price list—especially the pricing unit (per 50 g vs. per 500 g, per dish vs. per person)—and snap a photo of the menu or price tag.",
+        "If charged more than the marked price, billed undisclosed fees, or sold misrepresented merchandise, photograph the evidence and retain your official receipt/digital payment record.",
+        "Escalate first to the store manager or mall customer service desk for immediate resolution; if unresolved, file a complaint via the multilingual 12345 hotline or the 12315 platform."
+      ],
+      "pitfalls_or_warnings": [
+        "不要在没有看清书面价签的情况下任由店员称重切块（常见于景区切果、干货、药材或散装茶叶），一旦切开极易引发价格争议。",
+        "短期旅游外籍旅客切忌因怕麻烦而放弃留存价签照片与支付记录——完整证据链是12345/12315快速介入督促退款的关键。"
+      ],
+      "structured_facts": {
+        "implementing_regulation_order": "国务院令第778号《中华人民共和国消费者权益保护法实施条例》（2024年7月1日施行）",
+        "price_marking_regulation": "市场监管总局令第56号《明码标价和禁止价格欺诈规定》（2022年7月1日施行）",
+        "fraud_statutory_compensation": "退一赔三（不足500元按500元赔付，《消保法》第55条）",
+        "equal_protection_for_foreign_visitors": true,
+        "average_12315_mediation_days": null
+      },
+      "sources": [
+        {
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202403/t20240320_1068830.shtml",
+          "publisher": "国务院（生态环境部政务公开转发国务院令第778号全文）",
+          "tier": "S1",
+          "excerpt": "官方全文发布《中华人民共和国消费者权益保护法实施条例》（自2024年7月1日起施行），细化明码标价、预付式消费、网购退货与欺诈追责义务。"
+        },
+        {
+          "url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/202305/t20230511_478601.html",
+          "publisher": "中华人民共和国司法部法规库（市场监管总局令第56号）",
+          "tier": "S1",
+          "excerpt": "明文规定经营者明码标价义务及严禁低标高结、虚假折价、模糊计价单位等价格欺诈行为。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "average_12315_mediation_days"
+      ]
+    },
+    {
+      "id": "shopping.rights.12315-and-multilingual-12345-complaints",
+      "domain": "payments_tax_shopping",
+      "subtopic": "complaint_hotlines_12315_12345",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍旅客在华消费维权实战通道：全国12315、北上广深多语种12345热线与110紧急分工",
+      "title_en": "Filing Consumer Complaints as a Foreign Visitor: 12315, Multilingual 12345 Hotlines & 110 Police Escalation",
+      "summary_zh": "外籍旅客在华遇消费纠纷时有两条官方行政维权主通道与一条紧急求助热线：（1）当地12345政务服务便民热线（已整合原12301旅游投诉，全天候24小时运营）：北京12345支持含英语在内的多语种外语服务，上海12345支持18种外语服务，对于未持有中国内地手机号的外籍旅客是最无障碍的英文投诉入口（外地或漫游手机拨打须加区号，如北京+86-10-12345、上海+86-21-12345）；（2）12315市场监管消费维权热线及全国12315平台（网站/微信小程序）：专责假冒伪劣、价格欺诈、计量作弊与合同消费纠纷；（3）110报警电话：若遭遇人身威胁、限制离开或强行刷卡敲诈（如茶托/酒托胁迫），立即直接拨打110报警。",
+      "summary_en": "Foreign travelers in China have two administrative dispute channels and one emergency line: (1) Local 12345 Government Service Hotline (24/7, now also absorbing tourism complaints): major hubs provide dedicated foreign-language support—including English and 8+ languages in Beijing and 18 foreign languages in Shanghai—making 12345 the easiest phone channel for visitors without a mainland SIM (dial +86 + city area code + 12345, e.g., +86-10-12345 for Beijing, +86-21-12345 for Shanghai); (2) 12315 Market Regulation Hotline & National 12315 Platform for product fraud, pricing violations, and merchant disputes; and (3) 110 Police immediately if physically intimidated, blocked from leaving, or coerced into paying.",
+      "applicability": {
+        "who": "在中国大陆遭遇商品质量问题、价格欺诈、景区强迫消费或服务纠纷的境外旅客",
+        "when": "24小时全年可拨打12345/110；事发当日或保留完整凭证后尽快提交",
+        "conditions": [
+          "使用境外漫游手机拨打12345或12315时务必加上中国国家码+86及事发城市区号（去掉区号首位0），例如上海拨+86-21-12345、北京拨+86-10-12345",
+          "全国12315线上网站/小程序注册常需境内手机号实名验证，若无内地手机号优先直接拨打当地12345英文专席或请酒店礼宾部协助登记"
+        ],
+        "limitations": [
+          "中小城市12345/12315夜间外语坐席覆盖可能不如一线城市完善，必要时可使用实时翻译工具或请入住酒店前台协助准确报出商户中文名称与地址"
+        ]
+      },
+      "actionable_steps_zh": [
+        "拨打投诉热线前备妥五项核心证据：商户准确中文名称与门店地址（可拍门头及营业执照照片）、事发精确日期时间、发票/小票及支付宝/微信/银行卡扣款截图、标价牌/缺陷实物照片视频、本人护照号与可接听/收邮件的联系方式。",
+        "常规退换货争议、虚假标价、景区购物纠纷或旅游投诉：优先拨打当地+86-(城市区号)-12345选择英语坐席立案转办市场监管或文旅部门；也可在境内手机号可用时通过“全国12315”微信小程序在线提交图文证据。",
+        "遇到限制人身自由、威胁恐吓、强迫高价结账等突发安全事件：无需纠缠辩论，直接拨打110报警（或高声向周围路人/商场保安求助）。"
+      ],
+      "actionable_steps_en": [
+        "Prepare five key items before calling: the merchant's exact Chinese name and street address (photograph the storefront and posted business license), date/time, payment/fapiao screenshots, photos/videos of price tags or defects, and your passport number plus reachable contact details.",
+        "For pricing disputes, defective goods, or tourism complaints, dial +86 + city area code + 12345 and select English service (or submit written evidence via the National 12315 Mini Program if you have a mainland phone number).",
+        "If anyone blocks your exit, threatens you, or coerces you into paying an extortionate bill, call 110 (Police) immediately without arguing."
+      ],
+      "pitfalls_or_warnings": [
+        "投诉最常卡壳的原因是记不清涉事商户准确中文名称与位置（尤其在景区或步行街小店）——离店前务必拍下店招或扫码收款记录中的商户全称！",
+        "切勿在事发时将商品原物或唯一纸质收据交给涉事商家“拿去看看”而不留影印/拍照备份。"
+      ],
+      "structured_facts": {
+        "beijing_12345_dial": "+86-10-12345（多语种外语服务）",
+        "shanghai_12345_dial": "+86-21-12345（24小时支持18种外语服务）",
+        "national_consumer_hotline": "12315",
+        "emergency_police_hotline": "110",
+        "tourism_hotline_12301_integrated_into_12345": true,
+        "tier3_city_24h_english_12345_coverage": null
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/quickguideservices/consumerrights/index.html",
+          "publisher": "北京市人民政府英文官网（外籍消费者维权指南）",
+          "tier": "S1",
+          "excerpt": "官方指南列明北京12345多语种热线（+86-10-12345）受理消费维权投诉流程及所需材料清单。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en/20231223/7b8359d283634bd99b4e7a2c5a89314c.html",
+          "publisher": "上海市人民政府英文官网（上海12345多语种热线指南）",
+          "tier": "S1",
+          "excerpt": "官方明确上海12345热线全天候运行并提供18种外语服务，协助外籍人士处理消费与公共服务诉求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "tier3_city_24h_english_12345_coverage"
+      ]
+    },
+    {
+      "id": "shopping.rights.fapiao-invoice-vs-receipt-verification",
+      "domain": "payments_tax_shopping",
+      "subtopic": "fapiao_invoice_verification",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "正规增值税发票/数电发票与普通小票区别、国税官网查验及售后/退税留存实务",
+      "title_en": "Official VAT Invoices (Fapiao / e-Fapiao) vs. Informal Receipts: Verification on STA Portal & Retention Tips",
+      "summary_zh": "在中国购物消费时，POS签购单或手写白条“收据/小票（Receipt/Shouju）”并非法定税务发票；唯有经税务机关监制或通过全面数字化电子发票系统开具的增值税普通发票/数电发票（Fapiao，数电票具20位全国统一发票号码），才是办理离境退税、公司差旅报销、大牌电子产品“三包”保修以及12315消费欺诈维权的法定核心凭证。任何单位与个人均可免费登录国家税务总局“全国增值税发票查验平台”（https://inv-veri.chinatax.gov.cn）输入发票号码、开票日期及不含税金额/校验码核验真伪。",
+      "summary_en": "In China, a cash-register slip or handwritten receipt (收据/小票) is NOT an official tax invoice. Only an official VAT invoice or fully digitalized e-invoice (数电发票 / Fapiao, bearing a unified 20-digit national invoice number) serves as legally binding proof for departure tax refunds, corporate expense reimbursement, mainland electronics warranty claims, and 12315 consumer disputes. Anyone can verify invoice authenticity for free on the State Taxation Administration's National VAT Invoice Verification Platform (https://inv-veri.chinatax.gov.cn).",
+      "applicability": {
+        "who": "在华购买高价值商品、申请离境退税、办理国行数码保修或需公费报销的外籍旅客",
+        "when": "结账付款当时（建议当场索取，切勿拖延至离境后补开）",
+        "conditions": [
+          "合法经营商户依法有义务向消费者如实开具发票，不得以“打折商品不开票”“需另加税点才开票”为由拒绝（遇拒开发票可向税务机关12366举报）",
+          "购买用于离境退税的商品时，开票抬头须填写旅客本人护照英文姓名且商品明细须逐项清晰列明，不可笼统开成“日用品/礼品一批”"
+        ],
+        "limitations": [
+          "刚开出的数电发票偶尔存在数小时税务数据同步延迟，查验平台通常对同一张发票每日限查验次数，如短时查不到可数小时后复查"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购买数码电子、珠宝玉石、名茶丝绸瓷器或任何拟办理离境退税/报销的商品时，结账前明确向店员索要“增值税普通发票（数电发票PDF或纸质打印件）”。",
+        "核对发票四大要素：销售方准确法定公司名称、商品具体品名规格型号（如手机序列号/茶叶品级/材质成分）、含税总金额及开票日期。",
+        "收到PDF或纸质发票后，立即将其保存在手机离线文件夹或云盘中；高额消费可登录国家税务总局全国增值税发票查验平台（https://inv-veri.chinatax.gov.cn）核对发票真伪与票面信息是否一致。"
+      ],
+      "actionable_steps_en": [
+        "Before paying for electronics, jewelry, specialty tea/silk/porcelain, or any item intended for tax refund or expense reporting, explicitly request an official VAT Fapiao (paper or digital e-fapiao PDF).",
+        "Check four details on the invoice immediately: the seller's registered legal company name, specific itemized description/model, VAT-inclusive total, and issue date.",
+        "Save the digital PDF or a high-res photo in an offline album, and for high-value purchases verify authenticity via the STA National VAT Invoice Verification Platform (https://inv-veri.chinatax.gov.cn)."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿接受商家开具的无税务监制章的“收款收据”替代正规发票，既无法申请离境退税，也往往不被品牌售后认可为官方保修购机凭证。",
+        "若商家表示“开发票要另加10%税点”，属于违反中国税收征管法规的行为，应坚决拒绝购买或拨打12366税务热线反映。"
+      ],
+      "structured_facts": {
+        "official_verification_portal": "https://inv-veri.chinatax.gov.cn",
+        "digital_fapiao_number_digits": 20,
+        "tax_hotline_for_invoice_refusal": "12366",
+        "informal_receipt_accepted_for_tax_refund": false,
+        "daily_verification_query_cap_per_invoice": 5
+      },
+      "sources": [
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/zjfg/2017-01/05/content_b611644aa41b436483e66a9b17e1b9ce.shtml",
+          "publisher": "国家税务总局广东省税务局官网（全国增值税发票查验平台公告）",
+          "tier": "S1",
+          "excerpt": "官方公告明确所有单位与个人可通过https://inv-veri.chinatax.gov.cn免费查验增值税普通发票与电子发票真伪。"
+        },
+        {
+          "url": "https://xinwen.bjd.com.cn/content/s6743255ee4b0840b5f9e57bb.html",
+          "publisher": "北京日报客户端（数电发票消费者实用指南）",
+          "tier": "S2",
+          "excerpt": "详解全面数字化电子发票（数电发票）20位全国统一号码特征及消费者查验留存流程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "shopping.electronics.voltage-220v-plugs-ccc-and-flight-powerbank",
+      "domain": "payments_tax_shopping",
+      "subtopic": "electronics_voltage_plugs_ccc_flights",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "在华选购数码家电电力与安全标准：220V/50Hz、A/I型插头、3C认证及民航充电宝禁令",
+      "title_en": "Buying Electronics in China: 220V/50Hz Power, Type A/I Plugs (GB 1002), CCC Mark & CAAC Flight Power-Bank Rule",
+      "summary_zh": "中国大陆民用电网标准为220V、50Hz，遵循国家强制标准GB 1002（及最新修订GB 1002-2024）与GB 2099，主要使用两脚扁型不接地插头（Type A，两片扁脚无孔）与三脚八字扁型接地插头（Type I，与澳新插头外观相似但标准略有差异）。手机、笔记本、相机充电器多为100–240V全球宽电压（回北美/日本仅需插头转换器），但电吹风、咖啡机、电饭煲、卷发棒等220V单电压小家电带回110–120V国家将无法正常工作。此外，中国上市销售的合规数码电源与充电宝须具清晰3C（CCC）强制认证标识——尤其注意中国民航局于2025年6月26日发布紧急通知：自2025年6月28日起，严禁旅客携带没有3C标识、3C标识不清晰或属于召回型号/批次的充电宝乘坐中国境内航班！",
+      "summary_en": "Mainland China's electrical grid runs on 220V at 50Hz under national standards GB 1002 / GB 2099, using ungrounded two-flat-pin Type A plugs (without holes) and grounded three-angled-flat-pin Type I plugs. While most phone/laptop/camera chargers support universal 100–240V (needing only a plug adapter abroad), single-voltage 220V domestic appliances (hair dryers, kettles, rice cookers) will NOT work properly in 110–120V countries (US, Canada, Japan) without a heavy step-up transformer. All compliant mainland electronics and power banks must carry the CCC (3C) safety mark—and critically, per CAAC's June 26, 2025 directive effective June 28, 2025, power banks lacking a clear 3C mark or belonging to recalled models/batches are STRICTLY BANNED on domestic flights within China.",
+      "applicability": {
+        "who": "计划在中国购买数码电子产品、充电宝或小家电带回本国，或将在华搭乘中国国内航班的境外旅客",
+        "when": "全年适用；民航局境内航班充电宝3C硬核查自2025年6月28日起严格执行",
+        "conditions": [
+          "购买任何家用电器前务必查看机身铭牌Input电压标示：写有“100-240V ~ 50/60Hz”者可全球通用，仅标“220V ~ 50Hz”者仅适用于220–240V电网国家",
+          "随身携带充电宝搭乘中国国内航班须同时满足：清晰3C标识、非召回批次、清晰标注额定能量≤100Wh（100–160Wh须航司审批）、严禁托运且飞行中禁用"
+        ],
+        "limitations": [
+          "外籍旅客从海外自带的未印中国3C标识（仅印UL/CE/PSE）的充电宝，在乘坐中国境内国内航班过安检时同样面临被拦下暂存或弃置的风险——如需在中国境内坐国内航班，建议抵达后直接在正规商超购买带清晰3C标识的品牌充电宝"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购买吹风机、电动牙刷底座、按摩仪、咖啡机等电器前，先翻看机身或电源适配器铭牌，确认是“100–240V”宽电压还是“220V”单电压；北美/日本/台湾地区旅客勿买单电压220V大功率加热电器。",
+        "购买插头为Type I（八字三脚）的笔记本/相机充电线时，核对回国后是否只需更换一根标准“米老鼠/8字尾线”或配优质转换插头。",
+        "只要行程包含中国境内国内航班，出发安检前务必检查充电宝外壳是否印有清晰可辨的“CCC”椭圆标识且不在品牌召回清单内；海外购入的无3C充电宝切勿带去中国国内航班安检以免被扣留，可在华正规渠道购买带清晰3C标的≤100Wh充电宝。"
+      ],
+      "actionable_steps_en": [
+        "Inspect the power nameplate on any appliance before buying: '100–240V ~ 50/60Hz' works globally with a simple plug adapter, whereas '220V ~ 50Hz' appliances should not be bought for 110–120V home grids (US/Canada/Japan).",
+        "Check whether a Type I (3-pin angled) or Type A (2-pin flat) power adapter uses a detachable standard cord that can easily be swapped back home.",
+        "If taking ANY domestic flight inside China, verify your power bank has a crisp, legible 'CCC' mark, is not a recalled batch, shows Wh <=100Wh, and is kept in carry-on luggage—foreign-bought power banks without a CCC mark risk confiscation at domestic flight security checkpoints."
+      ],
+      "pitfalls_or_warnings": [
+        "自2025年6月28日起，北京/上海/广州/成都等全国机场国内航班安检对充电宝“无3C标识或标识磨损不清”执行一刀切拦截，大量从海外自带Anker/Belkin等无中国3C标充电宝的旅客在转乘国内段时被迫现场弃置！",
+        "切勿在夜市或非正规小摊购买无3C标识、虚标容量的杂牌充电宝与充电头，既存在火灾隐患又无法登机。"
+      ],
+      "structured_facts": {
+        "grid_voltage_v": 220,
+        "grid_frequency_hz": 50,
+        "plug_standards": "GB 1002（Type A 两脚扁型无孔、Type I 三脚八字扁型接地）",
+        "mandatory_safety_mark": "CCC（中国强制性产品认证 / 3C认证）",
+        "caac_powerbank_3c_ban_effective_date": "2025-06-28",
+        "caac_powerbank_max_wh_no_approval": 100,
+        "caac_powerbank_checked_baggage_allowed": false
+      },
+      "sources": [
+        {
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=F8C9E208891B7BB5AF1B3E64933693C2",
+          "publisher": "国家市场监督管理总局国家标准全文公开系统（GB 1002）",
+          "tier": "S1",
+          "excerpt": "正式发布中国家用和类似用途单相插头插座型式、基本参数和尺寸国家强制性标准GB 1002。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202506/t20250628_4131163.html",
+          "publisher": "北京市人民政府英文官网（转引中国民用航空局2025年6月28日新规）",
+          "tier": "S1",
+          "excerpt": "官方发布自2025年6月28日起中国民航局严禁旅客携带没有3C标识、3C标识不清晰或属于召回型号/批次的充电宝乘坐中国境内航班。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "shopping.electronics.mainland-warranty-apple-dji-boundaries",
+      "domain": "payments_tax_shopping",
+      "subtopic": "mainland_electronics_warranty_specs",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "在华采购国行数码电子产品保修边界（Apple/DJI区域联保限制）与硬件/系统规格差异核查",
+      "title_en": "Mainland China ('Guohang') Electronics Warranty Limits (Apple/DJI Regional Rules) & Spec Checks",
+      "summary_zh": "中国大陆官方行货（“国行”）电子产品依法享有中国“三包”消费保修保障，但外籍旅客买回本国使用前必须核实两大限制：（1）保修地域绑定：如Apple明确中国大陆专属“三包”仅限大陆地区购买且多国售后对跨境iPhone/硬件可能因版本零部件差异受限或需查验原始发票；DJI（大疆）明确其标准硬件保修与DJI Care随心换原则上遵循购买地区域原则、不提供无条件全球免费联保，跨境维修常受射频法规与地区版本制约；（2）国行硬件与系统规格差异：在华购买智能手机、无人机或智能手表前，须当场确认蜂窝5G频段兼容性、实体双SIM卡与eSIM支持情况、以及海外Google服务/本地应用生态与无线电合规标准是否匹配归国使用需求。",
+      "summary_en": "Officially distributed mainland China electronics ('Guohang' / 国行) carry strong statutory domestic 'Sanbao' warranties inside China, but foreign travelers taking devices home must verify two crucial constraints: (1) Regional Warranty Restrictions—Apple specifies that China's extended statutory Sanbao rights apply only inside mainland China and cross-border service can be constrained by regional component differences and proof-of-purchase rules, while DJI explicitly binds standard warranty and DJI Care Refresh to the region of purchase without unconditional global warranty coverage; and (2) Regional Hardware/Software Specs—before buying smartphones, wearables, or drones in China, check 5G band compatibility, physical SIM vs. eSIM support, and home-country ecosystem/radio compliance.",
+      "applicability": {
+        "who": "计划在中国大陆品牌旗舰店或免税/退税店购买手机、相机、无人机、笔记本电脑等高价数码产品的境外旅客",
+        "when": "下单付款及拆封激活前",
+        "conditions": [
+          "务必通过品牌直营旗舰店（如Apple Store、品牌官网直营店）或大型授权零售商购买，并索取注明设备唯一序列号（SN/IMEI）的正规增值税发票",
+          "如需申请离境退税，切记电子产品在出境海关验核前不可拆封开机激活"
+        ],
+        "limitations": [
+          "各电子品牌（如Apple、DJI、Sony、Lenovo、华为、小米等）的具体跨国联保覆盖国家名单及新款机型eSIM支持随机型迭代快速变动，须在购机当日核查目标型号官方条款"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选购高价数码产品（特别是手机、无人机、运动相机、微单）前，直接查阅该品牌官网的“全球/区域保修条款（Warranty Policy）”或现场询问官方店员：本型号带回我的居住国后是否享有官方免费保修？",
+        "若是购买智能手机，购买前核对目标国行型号是否支持本国运营商5G/4G频段、是否支持eSIM或仅实体SIM卡，以及所需常用海外应用是否可正常安装使用。",
+        "购机务必索要正规增值税发票（且如有条件让店员在发票备注栏写明SN/IMEI序列号），同时保留原厂包装盒与保修卡，退税离境前切勿撕毁原厂塑封。"
+      ],
+      "actionable_steps_en": [
+        "Before purchasing phones, drones, cameras, or laptops, verify on the manufacturer's official warranty page whether your specific model qualifies for warranty service in your home country (and whether paid protection plans like DJI Care Refresh or AppleCare+ transfer across regions).",
+        "For mainland-version smartphones, check home-carrier 4G/5G band support, physical SIM vs. eSIM hardware, and essential app compatibility before paying.",
+        "Buy only from official flagship or authorized stores, obtain a formal VAT Fapiao (ideally noting the device serial/IMEI), and keep the box factory-sealed until after departure tax-refund customs clearance."
+      ],
+      "pitfalls_or_warnings": [
+        "购买大疆无人机或便携影像设备时，在境内购买并绑定的中国大陆版DJI Care随心换通常无法在欧美澳日直接免费置换，务必事先评估售后风险。",
+        "在华购买未获目的地国认证频段的无人机或无线电发射设备，带回本国使用可能受当地航空或无线电法规限制。"
+      ],
+      "structured_facts": {
+        "apple_sanbao_restricted_to_mainland_purchases": true,
+        "dji_standard_warranty_global_unconditional": false,
+        "dji_care_refresh_region_locked": true,
+        "tax_refund_requires_factory_sealed_unactivated": true,
+        "brand_specific_model_esim_and_band_matrix_2026": null
+      },
+      "sources": [
+        {
+          "url": "https://www.apple.com.cn/support/warranties/index.html",
+          "publisher": "Apple 中国大陆官方支持（硬件保修与三包规定）",
+          "tier": "S1",
+          "excerpt": "官方明确中国大陆三包规定仅适用于中国大陆购买的Apple产品，以及保修对购买凭证与区域条款的限制。"
+        },
+        {
+          "url": "https://m.dji.com/cn/warranty_policies",
+          "publisher": "DJI 大疆创新官方保修政策页面",
+          "tier": "S1",
+          "excerpt": "官方阐明大疆硬件保修服务原则上遵循购买地区政策、非无条件全球联保及跨境受射频与地区版本制约。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "brand_specific_model_esim_and_band_matrix_2026"
+      ]
+    },
+    {
+      "id": "shopping.authentic.chinese-tea-gi-verification-and-weight-pricing",
+      "domain": "payments_tax_shopping",
+      "subtopic": "authentic_tea_gi_and_pricing",
+      "cities": [
+        "hangzhou",
+        "beijing",
+        "shanghai",
+        "chengdu",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "采购正品中国名茶防坑指南：西湖龙井地理标志“证明标N/Q”溯源与警惕50克/500克计价陷阱",
+      "title_en": "Buying Authentic Chinese Tea: West Lake Longjing GI Seals (N/Q Labels), Digital Traceability & 50 g vs. 500 g Pricing",
+      "summary_zh": "采购西湖龙井、武夷岩茶、洞庭碧螺春、普洱等中国名茶时，最权威的正品识别抓手是国家知识产权局核准的“地理标志专用标志（GI红标）”与产地官方防伪溯源系统。以杭州《西湖龙井茶产地证明标识管理办法》为例，凡在168平方公里保护区产销的真正西湖龙井，外包装显著位置必须加贴杭州市官方“证明标N（茶农用）”或“证明标Q（授权企业用）”数字化防伪溯源标，手机扫码即可核查产地茶村与授权企业。同时，外籍旅客在实体茶行必须高度警惕“50克（一两）vs 500克（一斤）”标价单位混淆，以及景区无标散茶高价虚标。",
+      "summary_en": "When shopping for famous Chinese teas (West Lake Longjing, Wuyi rock tea, Biluochun, Pu'er), verify authenticity via China's official Geographical Indication (GI) red emblem and regional traceability seals. Under Hangzhou's official West Lake Longjing Origin Certification Measures, genuine Longjing from the protected 168 km² production zone MUST carry either the 'N' (tea farmer) or 'Q' (licensed enterprise) anti-counterfeit QR label linked to the municipal traceability database. Equally critical, always check whether quoted prices are per 50 g (一两) or per 500 g (一斤) to avoid sudden 10x billing surprises.",
+      "applicability": {
+        "who": "计划在杭州龙井村/茶行或全国各大城市老字号茶庄、连锁品牌店购买中国茶叶的外籍旅客",
+        "when": "全年适用（明前春茶每年3–5月为高峰，溢价极高，务必严核溯源）",
+        "conditions": [
+          "只有产地在西湖风景名胜区及西湖区划定保护区内的龙井才可合法标注“西湖龙井”，周边产区依法只能称“浙江龙井”或“钱塘/越州龙井”",
+          "散装称重茶叶与预包装茶叶同样适用《明码标价和禁止价格欺诈规定》，必须清晰标明计价重量单位"
+        ],
+        "limitations": [
+          "携带中国茶叶回国时需同时核对本国海关植物产品入境申报规定（多数国家允许商业密封干燥茶叶入境，但澳大利亚/新西兰等要求如实申报检查）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "优先选择持有国家地理标志授权的知名茶企直营店、博物馆官方文创店或大型商场品牌专柜，避免跟随景区路口陌生揽客人员去“亲戚家私房茶园”。",
+        "买“西湖龙井”时当场检查包装盒显著位置是否贴有国家GI红标及杭州官方“证明标N”或“证明标Q”，用微信/支付宝扫码并核对刮开涂层的防伪码是否首次查询、产地与所购品牌一致。",
+        "在实体茶庄试饮前先问清两件事：（1）试饮是否完全免费？（2）价签数字对应的是每50克（1两）、每100克还是每500克（1斤）？确认总价后再让店员封装称重。",
+        "保留带清晰品名与克重的正规商业发票，并将茶叶保持原厂商业密封袋装好以便归国入境检疫查验。"
+      ],
+      "actionable_steps_en": [
+        "Buy tea from licensed brand flagships, reputable time-honored tea houses, or major department stores rather than following street touts near West Lake or scenic areas to private 'family farms.'",
+        "For authentic West Lake Longjing, look for both the national GI red emblem and Hangzhou's official 'N' or 'Q' origin label; scan the QR code and verify the scratch-off code in the official traceability system before paying.",
+        "Before sitting down to taste or letting staff scoop loose tea, confirm upfront: (1) whether tasting is free, and (2) whether listed prices are per 50 g (两), per 100 g, or per 500 g (斤).",
+        "Keep tea in factory-sealed commercial pouches with clear labeling and an official invoice for smooth home-country customs/quarantine clearance."
+      ],
+      "pitfalls_or_warnings": [
+        "极高频误解：中国传统茶行常按“一两（50克）”或“半斤（250克）”标价，看到标价“380元”误以为是一大罐500克，结果称了半斤结账近两千元！",
+        "景区周边以“免费品茶”拉客后轮番推销数千元一罐无标散茶，属于典型高溢价营销套路，随时可礼貌起身离开并拒绝强卖。"
+      ],
+      "structured_facts": {
+        "xihu_longjing_protected_area_sqkm": 168,
+        "xihu_longjing_official_labels": [
+          "证明标N（茶农专用）",
+          "证明标Q（授权茶企专用）",
+          "国家知识产权局地理标志专用标志（GI红标）"
+        ],
+        "weight_units_to_watch": {
+          "1_liang_grams": 50,
+          "1_jin_grams": 500
+        },
+        "seasonal_spring_tea_market_price_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://zfgb.hangzhou.gov.cn/upload/default/bigfile/2025/06/03/20250603_46c1c20bcb583a096d227bffb7562ec1.pdf",
+          "publisher": "杭州市人民政府公报（2025年6月3日刊载《西湖龙井茶产地证明标识管理办法》）",
+          "tier": "S1",
+          "excerpt": "官方规章明确168平方公里保护区范围、“证明标N/Q”双轨防伪标识强制加贴与数字化溯源查验规范。"
+        },
+        {
+          "url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/202305/t20230511_478601.html",
+          "publisher": "中华人民共和国司法部法规库（《明码标价和禁止价格欺诈规定》）",
+          "tier": "S1",
+          "excerpt": "强制要求经营者明晰标示商品计价单位与规格，严禁利用模糊单位诱骗消费者。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "seasonal_spring_tea_market_price_cny"
+      ]
+    },
+    {
+      "id": "shopping.authentic.silk-cashmere-gb5296-fiber-labels",
+      "domain": "payments_tax_shopping",
+      "subtopic": "authentic_silk_cashmere_standards",
+      "cities": [
+        "hangzhou",
+        "suzhou",
+        "shanghai",
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "采购正品真丝与羊绒核验法：查验GB/T 5296.4强制纺织品成分标与避开化纤“仿真丝”",
+      "title_en": "Buying Authentic Silk & Cashmere: Verifying GB/T 5296.4 Textile Fiber Labels & Avoiding Synthetic Lookalikes",
+      "summary_zh": "中国对上市销售的纺织品和服装实行严格标签标识规范（《消费品使用说明 第4部分：纺织品和服装》GB/T 5296.4-2012及丝绸服装标准GB/T 18132等）。正品真丝丝巾、睡衣、服饰及山羊绒制品的吊牌及缝制水洗标上，必须明确标注纤维成分及精确含量（例如“100%桑蚕丝”或“100%山羊绒”）、制造商名称与地址、安全技术类别（GB 18401）及洗涤维护符号。市面上俗称“仿真丝”“冰丝”“牛奶丝”的产品实际为聚酯纤维/再生纤维素等化学纤维，绝非天然蚕丝。",
+      "summary_en": "All compliant apparel and textiles sold in China follow national labeling standards (GB/T 5296.4-2012 for textile instructions and GB/T 18132 for silk garments). Genuine silk scarves, apparel, and cashmere goods must carry both a hangtag and a sewn-in care label stating exact fiber composition (e.g., '100% 桑蚕丝' for 100% mulberry silk, or '100% 山羊绒' for 100% cashmere), manufacturer name/address, GB 18401 safety category, and care symbols. Terms like 'imitation silk' (仿真丝), 'ice silk' (冰丝), or 'milk silk' (牛奶丝) denote synthetic polyester or regenerated fibers—not real silk.",
+      "applicability": {
+        "who": "在杭州、苏州、上海、北京等地选购丝绸围巾、蚕丝被或羊绒衫的外籍旅客",
+        "when": "全年适用",
+        "conditions": [
+          "合法标签必须同时在缝制耐久性水洗标上清晰印明纤维成分与含量，切勿仅凭口头承诺“纯真丝”付款",
+          "购买蚕丝被（桑蚕丝/柞蚕丝）时，正规产品均留有检测口可查看内部长丝纤维并附带明确标注“填充物成分：100%桑蚕丝（长丝绵/中长丝绵）”与净重的合格证"
+        ],
+        "limitations": [
+          "切勿在商店内自行用火烧线头测试真伪（既危险又损坏商品），应通过正规品牌渠道、缝制GB/T 5296.4成分标及发票列明材质来保障维权依据"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选购丝绸或羊绒制品时，翻开内侧缝制水洗标与吊牌，逐字核对是否明确标注“100%桑蚕丝（Mulberry Silk）”或“100%山羊绒（Cashmere）”，同时检查制造商厂名厂址、执行标准与安全类别是否齐全。",
+        "遇到无中文水洗标、无厂名厂址的“三无”摊位丝巾，或者水洗标写着“100%聚酯纤维（Polyester）”却口头叫卖“真丝/仿真丝”的商户，直接放弃购买。",
+        "购买高价蚕丝被或丝绸成衣时，要求商家在正规增值税发票品名中明确写清“100%桑蚕丝”等材质描述，一旦事后送检发现虚假标注，可凭发票直接依法主张《消保法》第55条“退一赔三”。",
+        "避开低价旅游团强制停留的封闭式“丝绸工厂展示厅”，优先选择市中心正规百货商场专柜、中华老字号直营店或博物馆文创商店。"
+      ],
+      "actionable_steps_en": [
+        "Inspect the sewn-in care label (not just removable stickers) for explicit wording: '100% 桑蚕丝' (100% Mulberry Silk) or '100% 山羊绒' (100% Cashmere), plus manufacturer details, standard code, and GB 18401 safety class.",
+        "Walk away from unlabelled street stalls or any item labeled '100% 聚酯纤维' (polyester) being verbally pitched as 'real silk' or 'ice silk.'",
+        "For expensive silk quilts or garments, ensure the official VAT invoice specifies the exact fiber content ('100% mulberry silk') so you have airtight proof under China's triple-damages fraud rule if misrepresented.",
+        "Avoid closed-door 'factory showroom' stops pushed by budget tour buses; buy from transparent department stores, museum shops, or established retail brands."
+      ],
+      "pitfalls_or_warnings": [
+        "“冰丝（Ice Silk）”、“仿真丝”、“雪纺丝”本质均为粘胶/聚酯等化纤材质，价格远低于天然桑蚕丝，切勿按真丝高价买单。",
+        "若标签写“桑蚕丝”但售价低得离谱（如二三十元一条大披肩）且无正规厂名水洗标，极可能是化纤冒充。"
+      ],
+      "structured_facts": {
+        "labeling_standard": "GB/T 5296.4-2012《消费品使用说明 第4部分：纺织品和服装》",
+        "silk_garment_standard": "GB/T 18132《丝绸服装》",
+        "authentic_chinese_label_keywords": [
+          "100%桑蚕丝（100% Mulberry Silk）",
+          "100%山羊绒（100% Cashmere）"
+        ],
+        "synthetic_misleading_terms_to_avoid": [
+          "仿真丝",
+          "冰丝",
+          "牛奶丝",
+          "聚酯纤维（Polyester）"
+        ],
+        "verified_avg_retail_price_per_scarf_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=E143935EB536F1260D189F833BA98302",
+          "publisher": "国家市场监督管理总局国家标准全文公开系统（GB/T 5296.4-2012）",
+          "tier": "S1",
+          "excerpt": "官方发布纺织品和服装使用说明国家标准，规范纤维成分、含量标注、制造者信息与洗涤维护符号。"
+        },
+        {
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202403/t20240320_1068830.shtml",
+          "publisher": "国务院令第778号《消费者权益保护法实施条例》",
+          "tier": "S1",
+          "excerpt": "保障消费者对商品真实成分信息的知情权及遭遇虚假标注欺诈时的法定维权赔偿途径。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_avg_retail_price_per_scarf_cny"
+      ]
+    },
+    {
+      "id": "shopping.authentic.jingdezhen-porcelain-gi-and-export-packaging",
+      "domain": "payments_tax_shopping",
+      "subtopic": "authentic_jingdezhen_porcelain",
+      "cities": [
+        "jingdezhen",
+        "beijing",
+        "shanghai",
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "采购正品景德镇瓷器与国货文创：地理标志授权、现代工艺品与文物出境界限及防损打包",
+      "title_en": "Buying Authentic Jingdezhen Porcelain: GI Verification, Contemporary Art vs. Antiques & Safe Export Shipping",
+      "summary_zh": "“景德镇瓷器”为国家地理标志保护产品，受国家知识产权局及江西省监管部门专门保护，仅经核准的景德镇本地合规陶瓷企业方可在产品及包装上合法使用“景德镇瓷器”地理标志专用标志。外籍旅客采购景德镇青花、玲珑、粉彩或颜色釉瓷器时，应优先选择景德镇官方陶瓷博物馆文创店、陶溪川等正规创意街区工作室、获地理标志授权品牌专柜或大型城市正规百货/博物馆商店；同时务必索要标明“现代陶瓷工艺品”的正规发票，避免出境海关误判为受限文物，并为易碎瓷器安排专业防震打包或直邮国际快递。",
+      "summary_en": "'Jingdezhen Porcelain' (景德镇瓷器) is a nationally protected Geographical Indication product enforced by CNIPA and Jiangxi authorities—only officially approved local ceramic producers may apply the GI mark. Foreign visitors purchasing blue-and-white, famille rose, celadon, or studio ceramics should buy from museum shops, licensed Jingdezhen GI brands, established creative districts (such as Taoxichuan), or reputable department stores, obtain a formal invoice stating 'contemporary porcelain craft' (preventing export confusion with restricted antiques), and use professional shockproof crating or tracked international shipping.",
+      "applicability": {
+        "who": "前往景德镇或在北京、上海、杭州等城市采购中式瓷器茶具与工艺品的外籍旅客",
+        "when": "全年适用",
+        "conditions": [
+          "选购用于直接盛放食物或热茶的瓷器茶具与餐具，应确认产品符合食品接触用陶瓷制品安全卫生要求（切勿用纯装饰摆件瓷器盛装酸性热饮）",
+          "高价值手绘大师作品建议向工作室索取作者落款收藏证书与注明品名材质的正规发票"
+        ],
+        "limitations": [
+          "市场上存在部分外地贴花工业瓷冒充“景德镇纯手工青花”现象，切勿在缺乏凭证的景区流动摊位为高价“大师孤品”盲目买单"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核查品牌瓷器包装或店铺资质是否具备“景德镇瓷器”地理标志专用标志授权，或在景德镇陶溪川文创街区、景德镇中国陶瓷博物馆商店及大型博物馆正规文创区选购明码标价作品。",
+        "下单时向商家确认所购瓷器属于“食品接触用日用餐具/茶具”还是“纯陈设艺术摆件”，并索要明确写明“现代工艺瓷器”的正规发票以顺畅通过出境海关。",
+        "体积较大或成套易碎瓷器切忌直接用衣物包裹塞进普通软壳托运行李箱：现场请瓷行使用定制泡沫格+双层纸箱/木架专业打包，或直接通过顺丰国际、中国邮政EMS、DHL等正规国际物流保价寄回本国（注意：若直接邮寄出境则不符合本人随身携带的离境退税条件）。"
+      ],
+      "actionable_steps_en": [
+        "Shop at Jingdezhen GI-authorized brands, ceramic museum gift shops, Taoxichuan creative studios, or fixed-price urban department/museum stores rather than unverified roadside stalls claiming 'masterpiece antiques.'",
+        "Confirm whether pieces are food-safe tableware or decorative-only art, and request an official invoice specifying 'contemporary porcelain craft' for smooth export clearance.",
+        "Never wrap delicate sets loosely in soft checked luggage: request custom foam-insert double-boxing for carry-on, or ship insured via DHL/EMS/SF International (note: courier-shipped items do NOT qualify for passenger Departure Tax Refund, which requires personal exit carry)."
+      ],
+      "pitfalls_or_warnings": [
+        "注意离境退税冲突：若将高价瓷器委托快递公司直接寄回本国，因为不是旅客本人随身/随行托运离境，将无法办理离境退税！",
+        "切勿在古玩摊位购买摊主宣称“明清老窑出土瓷器”的物品——若是真文物则涉嫌非法携带文物出境，若是现代做旧品则属于高价欺诈。"
+      ],
+      "structured_facts": {
+        "national_gi_product": "景德镇瓷器（国家地理标志保护产品）",
+        "export_status_contemporary_porcelain": "现代工艺瓷器不属于文物，合理自用凭发票可合法携带出境",
+        "courier_shipping_eligible_for_tax_refund": false,
+        "average_international_courier_fee_cny_per_kg": null
+      },
+      "sources": [
+        {
+          "url": "https://jdz.gov.cn/zwzx/jrcd/t1011148.shtml",
+          "publisher": "景德镇市人民政府官网",
+          "tier": "S1",
+          "excerpt": "官方介绍“景德镇瓷器”地理标志专用标志核准授权企业管理与品质保护规范。"
+        },
+        {
+          "url": "https://ipr.mofcom.gov.cn/article/gnxw/zfbm/zfbmdf/jx/202409/1987919.html",
+          "publisher": "商务部中国保护知识产权网（2024年9月）",
+          "tier": "S1",
+          "excerpt": "官方报道江西及景德镇推进“景德镇瓷器”地理标志知识产权全链条保护与打击冒用产地侵权。"
+        },
+        {
+          "url": "https://zwgk.mct.gov.cn/zfxxgkml/zcfg/bmgz/202012/t20201204_905298.html",
+          "publisher": "中华人民共和国文化和旅游部官网（《文物进出境审核管理办法》）",
+          "tier": "S1",
+          "excerpt": "区分建国后现代工艺品/复仿制品与须经火漆鉴定许可的受限文物出境边界。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "average_international_courier_fee_cny_per_kg"
+      ]
+    },
+    {
+      "id": "shopping.authentic.jade-jewelry-ngtc-and-anti-forced-shopping",
+      "domain": "payments_tax_shopping",
+      "subtopic": "jade_ngtc_and_tourism_law_art35",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "珠宝玉石权威鉴定（NGTC国检官网核验）与《旅游法》第35条严禁低价团强迫购物",
+      "title_en": "Jade & Jewelry Verification via NGTC Official Certificates & Tourism Law Art. 35 Ban on Forced Shopping Tours",
+      "summary_zh": "外籍旅客在华购买翡翠、和田玉、珍珠或足金首饰时，须牢记两条官方合规防线：（1）权威证书验真：要求高价珠宝玉石附带国家级权威机构如国家珠宝玉石首饰检验集团有限公司（NGTC，官网https://www.ngtc.com.cn/）或具备CMA/CNAS资质的权威检测机构出具的鉴定证书，付款前必须亲自登录机构官方网站输入证书编号与防伪码核对实物照片、总质量（克重）及“天然未处理翡翠（官方结论标明‘翡翠’或‘翡翠（天然）’而非‘翡翠（处理）’）”等真实结论；（2）严禁强迫购物：依据《中华人民共和国旅游法》第三十五条，旅行社严禁以不合理低价组织旅游并通过指定购物场所、安排另行付费项目获取回扣——导游甩团、锁门或言语胁迫进玉石/丝绸/乳胶店消费均属违法。",
+      "summary_en": "Foreign travelers purchasing jade, pearls, or gold jewelry in China should rely on two official safeguards: (1) Official Certificate Verification—insist on a certificate from an accredited national lab such as the National Gemstone Testing Center (NGTC, https://www.ngtc.com.cn/), and verify the certificate number, verification code, photo, exact gram weight, and natural vs. treated classification directly on NGTC's official website before paying; and (2) Ban on Forced Shopping—Article 35 of China's Tourism Law strictly prohibits travel agencies from running 'unreasonably low-price tours,' designating specific kickback shopping venues, or coercing tourists into buying jade, silk, or souvenirs.",
+      "applicability": {
+        "who": "计划在华购买珠宝玉石，或报团参加中国境内一日游/多日游的外籍旅客",
+        "when": "报团签约前、玉石珠宝付款前及遭遇旅游强迫消费时",
+        "conditions": [
+          "核验NGTC证书时，必须手动在浏览器输入官网域名https://www.ngtc.com.cn/查询，切勿直接扫陌生纸质卡片上可能指向山寨钓鱼网站的未知二维码",
+          "跟团旅游若需安排购物或自费项目，依法必须经双方协商一致或由旅游者主动要求并写入书面补充协议，且不得影响其他不参加购物游客的正常行程"
+        ],
+        "limitations": [
+          "NGTC等国家质检机构仅对玉石珠宝的物理化学材质真伪与处理状态出具科学鉴定结论，不对艺术市场价格或投资升值空间作估值背书"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购买翡翠、和田玉、珍珠等高价饰品时，优先选择大型百货正规品牌专柜；付款前手动打开NGTC官网（https://www.ngtc.com.cn/）核验附带证书编号与防伪码，逐项比对照片、总重及是否经过酸洗注胶染色处理。",
+        "购买黄金首饰认准正规贵金属印记（如足金Au999、18K Au750）及明确克重单价与工费标示，避免按“一口价”高溢价误买轻克重饰品。",
+        "报名城市一日游或跨城跟团游前，警惕价格远低于机票+酒店+门票正常成本的“超低价团”；签约确认“纯玩无购物”条款并保留旅游合同与行程单。",
+        "如在旅途中遭遇导游强行带入封闭玉石/药材/丝绸购物店、不买东西不让上车或言语胁迫，保持冷静并私下开启手机录音录像留证，第一时间拨打12345热线（严重限制人身自由时拨110）举报。"
+      ],
+      "actionable_steps_en": [
+        "When buying jade or jewelry, shop at reputable department store counters and manually type https://www.ngtc.com.cn/ into your browser to verify the certificate number, security code, item photo, weight, and natural/treated status before paying.",
+        "For gold jewelry, verify standard purity hallmarks (e.g., Au999, Au750) and transparent per-gram gold weight plus craftsmanship fees rather than opaque 'fixed-price' pieces.",
+        "Avoid suspiciously cheap tours priced below basic ticket/transport costs; confirm written 'no-shopping' clauses in your tour contract before paying.",
+        "If a tour guide coerces you into a kickback shop or threatens to abandon tourists who decline to buy, discreetly record evidence and report immediately via 12345 (or call 110 if detained/threatened)."
+      ],
+      "pitfalls_or_warnings": [
+        "千万不要直接扫描不明旅游定点商店证书上的二维码核验——不法商家曾伪造仿冒查询网页，必须手动访问官方域名https://www.ngtc.com.cn/！",
+        "即使玉石确实是天然材质（如低档玉髓、石英岩或廉价和田玉俄料/韩料），旅游定点店仍可能按数倍至十倍暴利标价销售；NGTC证书证明“真材”但不代表“物有所值”。"
+      ],
+      "structured_facts": {
+        "official_gem_lab_url": "https://www.ngtc.com.cn/",
+        "tourism_law_anti_forced_shopping_article": "《中华人民共和国旅游法》第三十五条",
+        "ngtc_certifies_market_price_value": false,
+        "manual_url_entry_recommended_over_unknown_qr": true,
+        "statutory_return_period_for_forced_tour_shopping_days": 30
+      },
+      "sources": [
+        {
+          "url": "https://www.ngtc.com.cn/",
+          "publisher": "国家珠宝玉石首饰检验集团有限公司（NGTC）官方网站",
+          "tier": "S1",
+          "excerpt": "提供国家级珠宝玉石鉴定证书编号与防伪码公开在线查验服务。"
+        },
+        {
+          "url": "https://www.mct.gov.cn/whzx/whyw/202505/t20250509_959869.htm",
+          "publisher": "中华人民共和国文化和旅游部官网（2025年5月9日）",
+          "tier": "S1",
+          "excerpt": "部署专项整治“不合理低价游”及强迫或变相强迫购物等违反《旅游法》第三十五条行为，畅通12345举报维权。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "shopping.compliance.zero-counterfeit-and-border-ip-risks",
+      "domain": "payments_tax_shopping",
+      "subtopic": "intellectual_property_customs_compliance",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "严守零侵权合规红线：中国《知识产权海关保护条例》与欧美等目的国海关查扣罚款风险",
+      "title_en": "Zero-Counterfeit Compliance: China Customs IP Protection Law & Home-Country Border Seizure/Fine Risks",
+      "summary_zh": "外籍旅客在华购物应严守零假冒侵权商品红线，只选购正品中国本土原创品牌、博物馆文创、地理标志特产与品牌官方授权商品。依据中国《知识产权海关保护条例》（国务院令修订现行有效），国家禁止侵犯商标权、著作权和专利权的货物进出境，个人携带或邮寄超出自用合理数量的侵权物品一律按侵权货物予以扣留、没收并处行政罚款乃至追究刑事责任；此外，带回欧美等目的国时同样面临严厉边境执法——美国海关与边境保护局（CBP）依据19 U.S.C. § 1526可扣押没收侵权商品并影响Global Entry等信任旅客资格，欧盟成员国（如法国、意大利等）更可对个人行李中查获的侵权商品当场没收并处高额行政罚款。",
+      "summary_en": "Foreign travelers should strictly avoid purchasing trademark-infringing or counterfeit merchandise in China and choose authentic domestic brands, museum goods, GI specialties, and authorized retail instead. Under China's Regulations on Customs Protection of Intellectual Property Rights, importing or exporting IP-infringing goods is prohibited, and personal luggage or parcels exceeding narrow personal-use thresholds are treated as infringing cargo subject to seizure, confiscation, and fines. Returning home carries further legal peril: U.S. Customs and Border Protection (CBP) seizes trademark-infringing goods under 19 U.S.C. § 1526 (risking penalties and loss of Trusted Traveler status), while EU states (notably France and Italy) enforce on-the-spot confiscation and steep fines even on personal tourist baggage.",
+      "applicability": {
+        "who": "所有在华购物并计划携带或邮寄物品出境归国的外籍旅客",
+        "when": "全年适用（覆盖中国出境海关查验、国际邮递查验及目的国入境海关查验）",
+        "conditions": [
+          "合法自用采购请认准品牌直营门店、官方授权专柜、大型正规商超、市内免税店及带完整增值税发票的正规渠道"
+        ],
+        "limitations": [
+          "各国海关对旅客行李中侵权物品的执法豁免界限与罚金倍数差异显著（例如美国19 CFR § 148.55虽设极窄的单件30天豁免但多件即全扣，而部分欧洲国家零容忍直接重罚），因此零购买侵权商品是唯一零风险合规做法"
+        ]
+      },
+      "actionable_steps_zh": [
+        "坚决拒绝任何主动搭讪拉客前往“隐蔽后室/地下铺面/私人展厅”推销廉价国际奢侈品牌箱包、手表、球鞋或耳机的行为。",
+        "优先发掘并购买具备清晰自主知识产权的中国优秀国货品牌、国家非遗手工艺品、地理标志农产品与正规博物馆授权文创产品。",
+        "保存所购高价品牌商品的正规增值税发票与官方包装凭证，以便离境退税及归国入境海关核验来源合法性。"
+      ],
+      "actionable_steps_en": [
+        "Decline any street touts inviting you to back rooms, hidden showrooms, or unmarked stalls offering cut-price international luxury bags, watches, sneakers, or electronics.",
+        "Choose authentic Chinese original brands, certified intangible cultural heritage crafts, GI-certified local specialties, and licensed museum merchandise.",
+        "Keep official VAT invoices and authorized store receipts for brand-name purchases to demonstrate lawful provenance at both Chinese departure and home-country arrival customs."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿轻信推销人员“机场安检不管、放托运行李就行”的误导——安全检查（安检）只查违禁危险品，真正扣留没收并记录不良入境档案的是海关（Customs）查验环节！",
+        "通过国际快递将侵犯商标权的物品寄回欧美日澳极易在目的国海关被开箱销毁，收件人还可能收到品牌方律师函或海关罚单。"
+      ],
+      "structured_facts": {
+        "china_ip_law": "《中华人民共和国知识产权海关保护条例》（WIPO Lex登记现行版本）",
+        "us_cbp_statutory_basis": "19 U.S.C. § 1526 / 19 CFR § 148.55",
+        "eu_border_enforcement_risk": "欧盟及法意等成员国海关可对入境侵权物品实施查扣、没收及高额行政罚款",
+        "recommended_compliance_stance": "严守零侵权商品红线，仅购正规授权渠道及正品国货",
+        "country_specific_fine_schedule_all_countries": null
+      },
+      "sources": [
+        {
+          "url": "https://www.wipo.int/wipolex/en/legislation/details/23009",
+          "publisher": "世界知识产权组织法律数据库（WIPO Lex：中国《知识产权海关保护条例》）",
+          "tier": "S1",
+          "excerpt": "权威收录中国《知识产权海关保护条例》，明确国家禁止侵犯商标权、著作权及专利权的货物进出境及个人超自用合理数量按侵权货物处理。"
+        },
+        {
+          "url": "https://ipr.mofcom.gov.cn/article/bzzn/jjzn/hgbh/200812/507583_1.html",
+          "publisher": "商务部中国保护知识产权网",
+          "tier": "S1",
+          "excerpt": "阐述中国海关对涉嫌侵犯知识产权进出境物品的扣留、调查与没收执法程序。"
+        },
+        {
+          "url": "https://www.help.cbp.gov/s/article/Article1858?language=en_US",
+          "publisher": "美国海关与边境保护局官网（U.S. CBP）",
+          "tier": "S1",
+          "excerpt": "官方明确携带侵犯美国注册商标商品入境面临CBP查扣没收与民事处罚的法定边界。"
+        },
+        {
+          "url": "https://taxation-customs.ec.europa.eu/news/eu-detains-record-196-million-counterfeit-items-worth-eur-63-billion-2025-2026-10-22_en",
+          "publisher": "欧盟委员会税务与海关联盟总司官网（2026年10月22日）",
+          "tier": "S1",
+          "excerpt": "官方通报欧盟边境严厉查扣侵权假冒商品的最新执法数据与合规警示。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "country_specific_fine_schedule_all_countries"
+      ]
+    },
+    {
+      "id": "shopping.safety.tea-bar-scam-formula-and-emergency-defense",
+      "domain": "payments_tax_shopping",
+      "subtopic": "tea_bar_scam_prevention",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "hangzhou",
+        "xian",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "核心景区“茶托/酒托/画廊托”高价宰客防骗公式与突发胁迫应对（多国使领馆联合警示）",
+      "title_en": "Preventing Tea House, Bar & Art Gallery Scams in Tourist Hubs: Recognition Formula & Emergency Response",
+      "summary_zh": "英国外交部（FCDO）、澳大利亚外交贸易部（Smartraveller）与美国驻华使领馆均长期公开警示外籍独行旅客防范北京（天安门/王府井/故宫周边）、上海（外滩/南京路/人民广场）及部分热门景区偶发的“茶托（Tea House Scam）”“酒托（Bar Scam）”及“艺术生画展托”高价宰客套路。其标准化剧本为：讲流利英语的热情陌生人主动搭讪，以“练习英语”“体验传统茶艺”“参观学生画展”或“找家安静酒吧小酌”为由带往其选定的偏僻茶室/酒吧，不给清晰价目表即连续上茶/酒水并最终索要数千元至上万元天价账单，甚至伴有言语恐吓。",
+      "summary_en": "Official travel advisories from the UK FCDO, Australian Smartraveller, and the U.S. Embassy in China consistently warn foreign visitors—especially solo travelers—against classic 'Tea House,' 'Bar,' and 'Art Student Gallery' overcharging scams near iconic areas like Tiananmen/Wangfujing in Beijing or the Bund/Nanjing Road in Shanghai. The textbook pattern: friendly, English-speaking strangers strike up conversation, invite you to 'practice English,' try a 'traditional tea ceremony,' or visit a 'student exhibition' at a secluded venue they choose, serve multiple rounds without clear pricing, and then present an exorbitant bill totaling thousands of RMB—sometimes backed by intimidation.",
+      "applicability": {
+        "who": "在热门地标、步行街、地铁口或夜市周边游览的独行或小群体外籍旅客",
+        "when": "全年全时段（日间常见茶托/画廊托，晚间酒吧街常见酒托）",
+        "conditions": [
+          "中国总体社会治安极佳，但此类针对外籍游客的特定商业宰客套路仍须保持清醒防范"
+        ],
+        "limitations": [
+          "绝大多数中国普通市民热情友好；识别关键不在于拒绝正常礼貌交谈，而在于绝不跟随刚认识的陌生人前往对方指定的不明消费场所"
+        ]
+      },
+      "actionable_steps_zh": [
+        "牢记防骗铁律公式：【热门景区陌生人主动用流利英语搭讪】+【提议一起去附近某家茶馆/酒吧/画廊/按摩店】= 立即礼貌拒绝（“No, thank you”）并径直离开。",
+        "如果想体验中国茶艺或小酌，永远由自己提前通过地图/口碑自主选定透明公开的知名连锁店或酒店茶室，绝不让刚偶遇的陌生人决定消费地点。",
+        "进入任何陌生茶馆或酒吧坐下点单前，先索要清晰印明单价与计价单位（每杯/每壶/每克）的书面菜单并拍照；如果对方支支吾吾不给价目表就直接端茶倒酒，立刻起身离场。",
+        "若不幸已陷入高价胁迫结账场景：切勿与多人发生肢体冲突，第一时间直接用手机拨打110报警（或大声坚持“Call 110 police”），同时悄悄录音保留天价账单与交易记录；若为保人身安全被迫先付款，离场后立即就近前往派出所报案并联系发卡行挂失/争议拒付。"
+      ],
+      "actionable_steps_en": [
+        "Apply the Golden Defense Formula: [Friendly English-speaking stranger approaches unsolicited near a major landmark] + [Suggests walking to a nearby tea house, bar, gallery, or massage shop they know] = Politely say 'No, thank you' and keep walking.",
+        "If you want a tea ceremony or drink, always research and choose a transparent, well-reviewed venue yourself—never let an impromptu stranger pick the venue.",
+        "Never consume a single sip without first seeing and photographing a printed menu showing exact per-cup/per-pot prices; if staff refuse to show prices or pour unrequested rounds, leave immediately.",
+        "If confronted with an extortionate bill or intimidation, do not fight physically—dial 110 (Police) immediately (often just stating you are calling 110 deters scammers). If forced to pay for immediate physical safety, go straight to the nearest police station afterward and file a bank card dispute."
+      ],
+      "pitfalls_or_warnings": [
+        "此类套路在交友软件上同样存在“酒托”变种（刚匹配即约去对方指定的特定冷门酒吧），防范原则完全相同：首次见面只去自己选定的公开知名连锁咖啡馆或商场餐厅。",
+        "切勿在陌生小店把自己的银行卡交给服务员带离视线刷卡，或任由对方操作你的手机支付宝/微信输入密码。"
+      ],
+      "structured_facts": {
+        "scam_formula": "地标陌生热情搭讪 + 借口练英语/品茶/看学生画展 + 带往对方选定隐蔽场所 + 模糊标价连上多轮 + 天价账单胁迫",
+        "high_risk_landmark_examples_from_advisories": [
+          "北京天安门周边与王府井步行街",
+          "上海外滩与南京路步行街"
+        ],
+        "immediate_emergency_action": "人身受阻或遇敲诈立即拨打110报警",
+        "annual_incident_count_official_stat": null
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/foreign-travel-advice/china/safety-and-security",
+          "publisher": "英国外交、联邦及发展事务部官网（UK FCDO）",
+          "tier": "S1",
+          "excerpt": "官方旅行安全提示明确警示在华热门旅游区防范陌生人邀约品茶、泡吧或按摩后遭遇天价账单与胁迫。"
+        },
+        {
+          "url": "https://www.smartraveller.gov.au/destinations/asia/china",
+          "publisher": "澳大利亚外交贸易部官网（Smartraveller）",
+          "tier": "S1",
+          "excerpt": "官方警示骗子常以“练习英语”为由邀约外籍旅客前往茶馆或酒吧随后索要巨额费用。"
+        },
+        {
+          "url": "https://china.usembassy-china.org.cn/scams/",
+          "publisher": "美国驻华大使馆及领事馆官网（Scams Advisory）",
+          "tier": "S1",
+          "excerpt": "官方专题详解茶馆骗局、画廊骗局与酒吧宰客的识别特征及遇险应对步骤。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "annual_incident_count_official_stat"
+      ]
+    },
+    {
+      "id": "shopping.community.fixed-price-vs-bargaining-and-zhe-discounts",
+      "domain": "payments_tax_shopping",
+      "subtopic": "community_shopping_etiquette_discounts",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "在华购物文化实操：一口价场所vs传统集市议价礼仪，以及极易看反的中国“折”折扣算法",
+      "title_en": "Shopping Etiquette in China: Fixed-Price Retail vs. Market Bargaining & How Chinese 'Zhe (折)' Discounts Work",
+      "summary_zh": "依据Wikivoyage与中国旅行社区长期总结，外籍旅客在中国购物常遇到两类文化认知差：（1）是否可以讲价：现代购物中心、连锁超市、便利店、品牌直营店、博物馆文创店、药店、餐厅与机场免税店全部实行严格明码一口价，不可讨价还价；仅在无统一价签的传统工艺集市、旅游纪念品小摊或部分独立批发小店可友好议价；（2）极易算反的中国“折（zhé）”折扣标识：中国标示“8折”代表“按原价80%付款（即20% OFF）”，“6.5折”代表“付原价65%（即35% OFF）”，与英文“80% OFF”恰恰相反！",
+      "summary_en": "Per Wikivoyage and seasoned China traveler guides, two practical cultural nuances save foreign shoppers awkwardness and money: (1) Bargaining boundaries—shopping malls, supermarkets, convenience stores, brand flagships, museum shops, pharmacies, restaurants, and duty-free stores are strictly fixed-price; polite bargaining applies only at unmarked traditional craft markets, souvenir stalls, and independent wholesale shops; and (2) Decoding Chinese 'Zhe (折)' discounts—Chinese discount signs show the percentage you PAY, NOT the percentage deducted: '8折' means you pay 80% (20% OFF), and '6.5折' means you pay 65% (35% OFF)—the exact inverse of Western '80% off' signs!",
+      "applicability": {
+        "who": "首次在中国商场、步行街、传统市场及文创市集购物的境外旅客",
+        "when": "全年日常购物与节假日促销期间",
+        "conditions": [
+          "使用手机计算器直接向摊主输入心理价位数字，是跨越语言障碍礼貌议价的最清晰方式"
+        ],
+        "limitations": [
+          "属于S3社区文化经验指引，不同城市集市摊主的报价水分与议价空间差异较大，切勿生搬硬套单一砍价比例"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看到商场促销牌写“全场8折”“7.5折”“5折”时，迅速套用换算公式：实际折扣力度 = (10 - 折数) × 10%（例如8折=减20%，7.5折=减25%，5折=半价50% OFF，2折=减80%）。",
+        "在购物中心、便利店、连锁品牌店、正规博物馆文创店及餐厅直接按标价结账，无需尝试讲价。",
+        "在允许议价的传统纪念品摊位或旧货市场，先横向走两三家摸清大致行情，始终保持微笑与礼貌；若对方不接受你的出价，温和道谢离开即可，切勿在讲定价格成交后再反悔或发脾气。"
+      ],
+      "actionable_steps_en": [
+        "Translate Chinese '折' (zhé) signs instantly using: Percent Off = (10 - number) × 10%. So '8折' = 20% off (pay 80%), '7.5折' = 25% off, '5折' = 50% off, and '2折' = 80% off.",
+        "Pay marked prices without bargaining in malls, supermarkets, brand stores, museum shops, pharmacies, and restaurants.",
+        "At traditional souvenir or craft stalls where bargaining is normal, compare two or three stalls first, use your phone calculator to negotiate politely with a smile, and only make an offer you genuinely intend to pay if accepted."
+      ],
+      "pitfalls_or_warnings": [
+        "高频误读：不少欧美旅客看到中国商场挂出巨大红色“8折”招牌误以为是“80% OFF”大清仓，结账才发现只打了20%折扣！",
+        "在传统集市议价时，一旦摊主同意了你开出的价格，在礼仪上就应当履约购买，避免只为试探底价而随意喊价。"
+      ],
+      "structured_facts": {
+        "zhe_discount_examples": {
+          "9折": "10% OFF（按原价90%付款）",
+          "8折": "20% OFF（按原价80%付款）",
+          "6.5折": "35% OFF（按原价65%付款）",
+          "5折": "50% OFF（半价）"
+        },
+        "fixed_price_venues": [
+          "大型购物中心与百货专柜",
+          "连锁超市与便利店",
+          "博物馆官方文创商店",
+          "免税店与正规药店",
+          "明码标价餐厅与咖啡馆"
+        ],
+        "typical_market_bargaining_ratio_pct": null
+      },
+      "sources": [
+        {
+          "url": "https://ninchanese.com/blog/2014/02/28/understand-discounts-in-chinese/",
+          "publisher": "Ninchanese (Chinese Language & Culture Guide)",
+          "tier": "S3",
+          "excerpt": "详细解释中国零售折扣“折（zhe）”换算方式（例如8折=实付80%即20% off、7折=30% off、5折=半价），帮助国际旅客避免看反折扣比例。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1ulr7xs/how_to_bargain_what_are_tshirtssouvenirs_actually/",
+          "publisher": "Reddit r/chinatravel (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "国际旅客社区实操讨论：区分明码标价的现代商超/品牌店（不议价）与传统旅游集市小摊的温和议价边界。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1ty91mb/realistic_advice_from_someone_currently_traveling/",
+          "publisher": "Reddit r/chinatravel (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "在华旅客一手经验分享：商场明码实价购物、线上线下比价以及移动支付日常结账习惯。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "typical_market_bargaining_ratio_pct"
+      ]
+    }
+  ]
+}

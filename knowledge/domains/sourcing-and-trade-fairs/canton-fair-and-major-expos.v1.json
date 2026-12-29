@@ -1,0 +1,993 @@
+{
+  "version": 1,
+  "domain": "sourcing_and_trade_fairs",
+  "pack_id": "kb26-canton-fair-and-major-expos",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "sourcing.canton_fair.three-phase-schedule-and-categories",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "canton_fair_schedule_and_categories",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "广交会（中国进出口商品交易会）春季/秋季三期固定展期与品类划分",
+      "title_en": "Canton Fair Spring & Autumn Three-Phase Schedule and Product Category Structure",
+      "summary_zh": "中国进出口商品交易会（广交会）每年春、秋两季在广州琶洲广交会展馆举办，每届固定拆分为三期，每期展出5天、期与期之间设3天换展休整期。以2026年第139届（春季：4月15日–5月5日）和第140届（秋季：10月15日–11月4日）为例：第一期聚焦先进制造与机电电子五金，第二期聚焦品质家居与建材礼品家具，第三期聚焦美好生活与服装纺织玩具健康及食品。",
+      "summary_en": "The China Import and Export Fair (Canton Fair) runs twice a year (Spring and Autumn) at the Canton Fair Complex in Pazhou, Guangzhou, structured into three 5-day phases with 3-day changeovers between phases. In 2026 (139th Spring: April 15–May 5; 140th Autumn: October 15–November 4), Phase 1 covers advanced manufacturing, electronics, appliances, machinery, vehicles, and hardware; Phase 2 covers homeware, building materials, furniture, and gifts; Phase 3 covers textiles, apparel, footwear, toys, healthcare, office supplies, and food.",
+      "applicability": {
+        "who": "计划赴广州采购中国源头出口商品的境外采购商及国际贸易团队",
+        "when": "每年春季（4月中旬–5月上旬）与秋季（10月中旬–11月上旬）线下展期",
+        "conditions": [
+          "同一境外采购商证在同届三期及往届/后续多届广交会通用，但不同期展出的行业品类完全切换，务必按目标品类锁定对应期数订票订房",
+          "每届具体展区分布图（A/B/C/D区对应展馆号）以广交会官网开馆前发布的当届《展区分布图》为准"
+        ],
+        "limitations": [
+          "换展期间（如春季4月20–22日、4月28–30日）线下展馆不对普通采购商开放参观，仅允许布撤展人员入内"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先对照目标采购品类锁定对应展期：机电/消费电子/家电/五金工具/照明/新能源车辆选第一期；建材卫浴/家具/餐厨日用/礼品工艺/园艺选第二期；服装纺织/鞋包/玩具孕婴童/办公文具/医药保健/食品选第三期。",
+        "参考2026年标准日程规划航班与停留窗口（第139届春季：一期4月15–19日、二期4月23–27日、三期5月1–5日；第140届秋季：一期10月15–19日、二期10月23–27日、三期10月31日–11月4日）；2027年及后续届次出行前须在官网二次核对具体起止日。",
+        "提前在广交会官网检索目标展商所在的A/B/C/D区展馆编号，将同一大区的展位排在同一天走访，避免跨区长距离折返耗费体力。"
+      ],
+      "actionable_steps_en": [
+        "Match your target product line to the correct phase before booking flights: Phase 1 for electronics, appliances, machinery, hardware, lighting, and vehicles; Phase 2 for building materials, furniture, housewares, ceramics, and gifts; Phase 3 for apparel, textiles, shoes, bags, toys, healthcare, office goods, and food.",
+        "Use the 2026 cadence as baseline planning (139th Spring: P1 Apr 15–19, P2 Apr 23–27, P3 May 1–5; 140th Autumn: P1 Oct 15–19, P2 Oct 23–27, P3 Oct 31–Nov 4) and re-confirm exact dates for upcoming sessions on cantonfair.org.cn before issuing non-refundable tickets.",
+        "Map shortlisted exhibitors to Areas A, B, C, and D via the official exhibitor directory ahead of arrival and group daily booth visits by hall zone to avoid exhausting cross-complex walks."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在不知情的情况下按“第一期”日程预订行程却计划采购服装、箱包或家具，到馆后会发现目标行业尚未开馆。",
+        "三期之间的3天换展休整期无法进馆看展，跨期采购商可将该3天安排为珠三角周边工厂（佛山、东莞、深圳）实地验厂窗口。"
+      ],
+      "structured_facts": {
+        "venue_name_zh": "中国进出口商品交易会展馆（琶洲展馆，A/B/C/D区）",
+        "venue_address_zh": "广东省广州市海珠区阅江中路380号/382号",
+        "verified_2026_spring_139th": {
+          "phase_1": "2026-04-15 to 2026-04-19",
+          "phase_2": "2026-04-23 to 2026-04-27",
+          "phase_3": "2026-05-01 to 2026-05-05"
+        },
+        "verified_2026_autumn_140th": {
+          "phase_1": "2026-10-15 to 2026-10-19",
+          "phase_2": "2026-10-23 to 2026-10-27",
+          "phase_3": "2026-10-31 to 2026-11-04"
+        },
+        "phase_themes": {
+          "phase_1": "Advanced Manufacturing (electronics, appliances, machinery, hardware, lighting, vehicles)",
+          "phase_2": "Quality Home Life (building materials, furniture, housewares, kitchenware, ceramics, gifts)",
+          "phase_3": "Better Life (apparel, textiles, shoes, bags, toys, medical/health, office supplies, food)"
+        },
+        "verified_2027_session_exact_dates": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.cantonfair.org.cn/",
+          "publisher": "中国进出口商品交易会（广交会）官方网站",
+          "tier": "S1",
+          "excerpt": "广交会官方主站发布春秋两季展期、三期主题品类及展馆分区官方指引。"
+        },
+        {
+          "url": "https://cospub.cantonfair.org.cn/461100754573217792/1772444977466-6467b271-5b42-491e-a018-48efd58f7300.pdf",
+          "publisher": "广交会官方公告文件（cospub.cantonfair.org.cn）",
+          "tier": "S1",
+          "excerpt": "官方发布第139届及2026年度广交会三期线下展览安排与采购商参会指引。"
+        },
+        {
+          "url": "https://gd.china-embassy.gov.cn/eng/fwxx_1/jhhz/202602/t20260224_11862233.htm",
+          "publisher": "中国驻外使馆官方网站",
+          "tier": "S1",
+          "excerpt": "官方通报2026年第139届广交会于4月15日至5月5日分三期举办及境外采购商线上预注册渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_2027_session_exact_dates"
+      ]
+    },
+    {
+      "id": "sourcing.canton_fair.overseas-buyer-pre-registration-and-badge",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "canton_fair_buyer_badge",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "广交会境外采购商证（Buyer Badge）官方线上预注册、多届通用与补办费用规范",
+      "title_en": "Canton Fair Overseas Buyer Badge: Free Online Pre-Registration, Multi-Session Reuse & Replacement Fee",
+      "summary_zh": "境外采购商（持外国护照、港澳居民来往内地通行证、台湾居民来往大陆通行证等法定有效境外证件）可全年通过广交会官网采购商服务系统（BEST / 广交会App）免费完成线上预注册并获取办证回执二维码。首次办证免费；该IC卡采购商证支持多届长期通用，往届持证人无需重新办证即可直接安检入馆；若遗失或忘带需现场补办，官方收取200元人民币（或250港元）/证的补办服务费，原证即时作废。",
+      "summary_en": "Overseas buyers holding valid foreign passports or HK/Macao/Taiwan travel permits can complete free online pre-registration year-round via the official Canton Fair Buyer Service System (BEST) or Canton Fair App to receive a QR-code registration receipt. First-time badge issuance via pre-registration is free, and the physical IC badge remains valid across multiple future sessions without re-application. If a badge is lost or forgotten, re-issuance carries an official service fee of RMB 200 (or HKD 250) per card and immediately invalidates the old badge.",
+      "applicability": {
+        "who": "持有效外国护照、港澳回乡证、台胞证或符合广交会官方界定的海外华侨证件的境外采购商",
+        "when": "全年开放线上账号预注册与资质核验；展期前完成可免除现场长时间排队",
+        "conditions": [
+          "现场换取实体证须携带与预注册完全一致的本人有效旅行证件原件、预注册回执二维码及公司名片",
+          "仅允许持证本人使用，严禁转借、涂改或倒卖采购商证件"
+        ],
+        "limitations": [
+          "仅持有中国内地居民身份证的人员不能申领“境外采购商证”，须按境内采购商政策另行办理",
+          "未预注册直接到现场临时登记不仅排队耗时较长，且不享受线上邀请函申领功能"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前至少提前2–4周登录广交会官方网站（cantonfair.org.cn）或官方App进入境外采购商预注册入口，注册个人账号并准确上传有效护照信息页与免冠证件照。",
+        "预审核通过后，保存系统生成的办证回执及二维码（建议同时截屏存手机相册并打印一份纸质件备用）。",
+        "若是往届已办理过境外采购商证的“老采购商”，出发前务必检查实体IC卡是否随身携带——直接带旧证即可免排队刷证入馆，节省200元人民币补办费。",
+        "首次领证时务必携带护照原件、预注册回执码及至少一张印有本人姓名与境外公司名称的纸质名片前往远端办证点或展馆办证处换领。"
+      ],
+      "actionable_steps_en": [
+        "Register 2–4 weeks before departure on the official Canton Fair portal (cantonfair.org.cn) or Canton Fair App, uploading a clear passport bio-page scan and passport-style photo.",
+        "Once pre-approved, save both a screenshot and a printed copy of your pre-registration QR receipt.",
+        "If you already hold a Canton Fair Overseas Buyer IC Badge from a previous session, bring the physical card with you—it remains valid across sessions and saves both queuing time and the RMB 200 replacement fee.",
+        "For first-time pickup, present your original passport, QR pre-registration receipt, and a printed company business card at an official badge counter."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁轻信非官方代理商或社交平台宣称的“付费代办快速海外采购商证”；官方线上预注册和首次远端换证完全免费。",
+        "一旦办理遗失补办，旧IC卡在系统内自动注销失效，不可将旧卡交由同行同事冒用入馆。"
+      ],
+      "structured_facts": {
+        "official_portal_url": "https://www.cantonfair.org.cn/",
+        "online_pre_registration_fee_cny": 0,
+        "badge_multi_session_reusable": true,
+        "lost_or_forgotten_replacement_fee_cny": 200,
+        "lost_or_forgotten_replacement_fee_hkd": 250,
+        "required_pickup_documents": [
+          "Original valid overseas passport / HK-Macao-Taiwan travel permit",
+          "Online pre-registration return receipt / QR code",
+          "Company business card"
+        ],
+        "on_site_walkin_unregistered_fee_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://hk.cantonfair.org.cn/en/commondetail.aspx?oid=29302",
+          "publisher": "广交会驻香港办事处官网（hk.cantonfair.org.cn）",
+          "tier": "S1",
+          "excerpt": "官方明确境外采购商证遗失或忘带补办收取RMB 200 / HKD 250手续费，补办后原证立即失效。"
+        },
+        {
+          "url": "https://hk.cantonfair.org.cn/cn/commondetail.aspx?oid=58195",
+          "publisher": "广交会驻香港办事处官网（hk.cantonfair.org.cn）",
+          "tier": "S1",
+          "excerpt": "说明往届境外采购商证多届通用免重办、线上预注册免费及远端办证渠道指引。"
+        },
+        {
+          "url": "https://cmsfile.cantonfair.org.cn/fileserver/hk/2025-03/202503211147474747419.pdf",
+          "publisher": "广交会官方办证指南PDF（cantonfair.org.cn）",
+          "tier": "S1",
+          "excerpt": "列明境外采购商注册所需护照、证件照及回执二维码核验要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "on_site_walkin_unregistered_fee_cny"
+      ]
+    },
+    {
+      "id": "sourcing.canton_fair.airport-hotel-and-venue-badge-pickup",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "canton_fair_remote_badge_counters",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "广交会境外采购商广州口岸、白云机场、合作酒店与琶洲展馆现场换证全点位",
+      "title_en": "Canton Fair Remote Badge Pickup: Baiyun Airport, Pazhou Ferry Port, Designated Hotels & Venue Offices",
+      "summary_zh": "为分流广交会开馆首日琶洲展馆现场的密集人流，主办方联合广州市政府在全市设立多处官方远端办证点，覆盖广州白云国际机场（T1/T2等航站楼，含T3新航站楼启用后的动态布点以当届公告为准）、琶洲港澳客运口岸入境到达大厅、广交会驻香港办事处以及广州市内数十家指定合作酒店。在机场、口岸或酒店完成免费换证后，抵达琶洲展馆可直接刷证通过安检入馆。",
+      "summary_en": "To eliminate opening-day queues at the Pazhou Complex, Canton Fair organizers and Guangzhou municipal authorities operate official remote badge registration counters across Guangzhou Baiyun International Airport terminals, the Pazhou Hong Kong–Macao Passenger Port arrival hall, the Canton Fair Hong Kong Representative Office, and dozens of designated partner hotels in Guangzhou. Buyers who collect badges at these remote counters bypass venue registration lines entirely.",
+      "applicability": {
+        "who": "已完成广交会线上预注册并需领取实体采购商证的境外新采购商",
+        "when": "每届广交会开馆前数日至展期结束（各远端柜台具体每日服务时段及24小时窗口安排按当届官方公告执行）",
+        "conditions": [
+          "白云机场、琶洲港澳客运口岸及广州指定合作酒店的办证点一般均接受已预注册的境外采购商免费换证，不限于必须入住该合作酒店（以现场柜台引导为准）",
+          "如选择经香港入境，可在抵穗前先前往广交会驻香港办事处提前领妥实体证"
+        ],
+        "limitations": [
+          "各届合作酒店名单、白云机场T1/T2/T3航站楼具体柜台编号及夜间值守时间会随届次动态调整，出发前必须在cantonfair.org.cn核对当届清单"
+        ]
+      },
+      "actionable_steps_zh": [
+        "乘国际航班直飞广州者：下机入境后在白云机场航站楼到达区寻找“广交会境外采购商报到点（Canton Fair Overseas Buyers Registration）”官方标识柜台，当场出示护照原件、预注册二维码和名片领取实体证。",
+        "经香港国际机场海天码头或香港中港城乘高速客船直达琶洲者：下船进入琶洲港澳客运口岸入境大厅即可在口岸广交会专属服务柜台一站式换证，随后步行约10分钟即可到达广交会展馆。",
+        "已入住或临近广州官方指定合作酒店者：可于开馆前一日下午或晚间前往酒店大堂广交会报到台领证，避开首日早09:00–11:30展馆现场办证高峰。",
+        "仅在未能于远端点领证时，再前往琶洲展馆现场的境外采购商报到办证处（A/B/C/D区指定报到处）排队办理。"
+      ],
+      "actionable_steps_en": [
+        "Arriving via Guangzhou Baiyun International Airport: follow terminal signage to the official Canton Fair Overseas Buyers Registration counter in the arrivals area and collect your badge immediately upon landing using your passport, QR receipt, and business card.",
+        "Arriving by ferry from Hong Kong International Airport SkyPier or China Ferry Terminal: collect your badge right inside the Pazhou Hong Kong–Macao Passenger Port arrival hall, roughly a 10-minute walk from the exhibition halls.",
+        "Staying in downtown Guangzhou: check the official current-session partner hotel list on cantonfair.org.cn and pick up your badge the evening before Day 1 to bypass morning registration bottlenecks.",
+        "Use the on-site Pazhou Complex registration offices only as a fallback, as queues peak heavily between 09:00 and 11:30 on Day 1 of each phase."
+      ],
+      "pitfalls_or_warnings": [
+        "部分酒店远端办证点仅在各期开展前一天至开展中段开放，末期可能提前撤柜，请务必核对当届官网开放日期表。",
+        "切勿在未确认真伪的非官方路边摊位递交护照原件扫描，仅在带有广交会官方标识的机场、口岸、指定酒店及展馆柜台办理。"
+      ],
+      "structured_facts": {
+        "official_remote_pickup_channels": [
+          "Guangzhou Baiyun International Airport arrival counters",
+          "Pazhou Hong Kong–Macao Passenger Port arrival hall",
+          "Designated Guangzhou cooperative hotels",
+          "Canton Fair Hong Kong Representative Office"
+        ],
+        "pazhou_ferry_port_walk_to_complex_minutes": "approx. 10 minutes",
+        "current_session_exact_hotel_list": null,
+        "baiyun_t3_counter_exact_booth_location": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zt/136zgjckspjyh/content/post_9937296.html",
+          "publisher": "广州市人民政府门户网站（广交会专题）",
+          "tier": "S1",
+          "excerpt": "官方发布广交会白云机场、琶洲港澳客运口岸及广州数十家指定酒店境外采购商远端办证服务点布局。"
+        },
+        {
+          "url": "https://www.gdhmo.gov.cn/xwzx/hzjl/shfz/content/post_94401.html",
+          "publisher": "广东省人民政府港澳事务办公室官网",
+          "tier": "S1",
+          "excerpt": "官方确认琶洲港澳客运口岸直通香港并设广交会境外客商服务，步行即可便捷衔接琶洲展馆。"
+        },
+        {
+          "url": "https://hk.cantonfair.org.cn/cn/commondetail.aspx?oid=58195",
+          "publisher": "广交会驻香港办事处官网",
+          "tier": "S1",
+          "excerpt": "确认驻港办及广州远端办证点为境外采购商提供免排队前置办证通道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current_session_exact_hotel_list",
+        "baiyun_t3_counter_exact_booth_location"
+      ]
+    },
+    {
+      "id": "sourcing.canton_fair.invitation-letter-and-m-visa",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "canton_fair_visa_and_240h_transit",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "广交会官方邀请函与M字商贸签证 vs 240小时过境免签（含2025年新增琶洲客运港口岸）",
+      "title_en": "Canton Fair Official Invitation Letters & M-Visa vs. 240-Hour Visa-Free Transit (Including Pazhou Ferry Port)",
+      "summary_zh": "需办理中国商贸签证（M字签证）的境外采购商，在广交会官网采购商服务系统完成预注册后可免费在线生成官方《广交会邀请函》提交中国驻外使领馆或签证申请中心。若采购商属于符合中国单方面免签/互免签证国家公民，或符合国家移民管理局240小时（10天）过境免签政策且持联程赴第三国（地区）客票，则可依法免签入境从事短期商贸洽谈；特别注意自2025年11月5日起，广州琶洲客运港（与白云机场、西九龙高铁站等）已正式纳入全国65个240小时过境免签适用入境口岸。",
+      "summary_en": "Overseas buyers requiring a Chinese Business (M) Visa can generate an official Canton Fair Invitation Letter free of charge inside their BEST pre-registration account for embassy or visa-center submission. Eligible nationals may alternatively enter for short-term business under unilateral/mutual visa-free agreements or China's 240-hour (10-day) Visa-Free Transit policy (requiring a confirmed onward ticket to a third country/region). Crucially, effective November 5, 2025, the National Immigration Administration added Guangzhou Pazhou Passenger Port (alongside Baiyun Airport and West Kowloon HSR) to China's 65 eligible 240-hour visa-free transit entry ports.",
+      "applicability": {
+        "who": "计划赴广州参加广交会并开展短期商贸采购、验厂的外籍采购商",
+        "when": "2025年11月5日新政生效后及2026–2027年持续适用（具体免签国别清单按中国外交部与国家移民管理局最新公告为准）",
+        "conditions": [
+          "240小时过境免签严格要求行程构成“A国/地区 -> 中国内地指定口岸 -> C国/地区（含香港、澳门、台湾）”第三地联程路径，且须持已确定日期和座位的联程机票/船票/车票",
+          "240小时过境免签允许在规定停留区域内开展短期旅游、商务、访问等活动，但不可从事工作、学习或新闻采访"
+        ],
+        "limitations": [
+          "若行程计划在中国停留超过10天（如连看广交会多期并赴义乌/深圳验厂），或国籍不在单方面免签/240小时过境免签适用名单内，仍必须提前申领正式M字商贸签证",
+          "单方面免签国家及240小时过境免签国别动态调整，出发前务必核对nia.gov.cn及中国驻当地使领馆最新公告"
+        ]
+      },
+      "actionable_steps_zh": [
+        "首先核对本人护照国籍是否属于中国现行单方面免签、互免签证或240小时过境免签适用范围，并核算本次看展+验厂总停留天数。",
+        "如停留超过10天或需常规签证：在广交会官网完成境外采购商预注册 -> 在线免费下载官方《广交会邀请函》 -> 连同护照及所在公司派遣函提交中国驻外使领馆或签证申请中心申办M字签证。",
+        "如符合240小时过境免签并计划经香港转乘高速客船直抵琶洲：务必提前订妥离境前往第三国/地区（与来程出发地不同，例如“伦敦 -> 香港 -> 琶洲港入境 -> 广州白云机场飞东京/新加坡”）的确定日期座位客票，并打印行程单备口岸边检核验。"
+      ],
+      "actionable_steps_en": [
+        "Verify whether your passport nationality qualifies for China's unilateral/mutual visa-free policy or 240-hour Visa-Free Transit, and calculate your total stay including post-fair factory visits.",
+        "If staying longer than 10 days or requiring a visa: complete pre-registration on cantonfair.org.cn, download the free official Invitation Letter from your account, and apply for an M-Visa at the Chinese Embassy/Consulate or Visa Application Center.",
+        "If entering under 240-hour Visa-Free Transit via Baiyun Airport or Pazhou Ferry Port (added Nov 5, 2025): ensure your routing strictly connects two different countries/regions before and after Mainland China (e.g., arriving from Hong Kong and departing to a third country such as Singapore, Japan, or Europe) with confirmed dated onward tickets."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿误以为“香港 -> 琶洲港入境 -> 广州回香港”满足240小时过境免签——起终点同为香港属于往返而非赴第三国/地区，边检依法不予签发过境免签临时入境许可。",
+        "广交会现场办证点无法出具用于签证申请的官方邀请函，M签邀请函必须提前通过官网系统线上生成。"
+      ],
+      "structured_facts": {
+        "visa_type_for_trade_fairs": "M Visa (Business/Trade)",
+        "official_invitation_letter_fee_cny": 0,
+        "transit_visa_free_duration_hours": 240,
+        "pazhou_ferry_port_240h_effective_date": "2025-11-05",
+        "nationwide_240h_ports_count_after_2025_11_05": 65,
+        "guangzhou_verified_240h_ports": [
+          "Guangzhou Baiyun International Airport",
+          "Guangzhou Pazhou Passenger Port (Pazhou Ferry Terminal)"
+        ],
+        "current_unilateral_visa_free_country_list": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1751080/content.html",
+          "publisher": "国家移民管理局官网（2025年10项创新举措公告）",
+          "tier": "S1",
+          "excerpt": "明确自2025年11月5日起增加广州琶洲客运港、横琴、港珠澳大桥、中山港、西九龙站等5个口岸为240小时过境免签入境口岸，全国适用口岸增至65个。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局官网（240小时过境免签政策解读）",
+          "tier": "S1",
+          "excerpt": "规定240小时过境免签适用联程赴第三国（地区）旅客，允许在规定区域内从事旅游、商务、访问等活动。"
+        },
+        {
+          "url": "https://gd.china-embassy.gov.cn/eng/fwxx_1/jhhz/202602/t20260224_11862233.htm",
+          "publisher": "中国驻外使馆官方网站",
+          "tier": "S1",
+          "excerpt": "官方发布第139届广交会境外采购商邀请函申领及注册通道指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current_unilateral_visa_free_country_list"
+      ]
+    },
+    {
+      "id": "sourcing.canton_fair.pazhou-complex-metro-airport-and-shuttle",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "canton_fair_transport_hub",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "广交会琶洲展馆轨道交通升级：地铁8号线/11号线环线、琶洲直达白云机场T3城际铁路与港澳水上口岸",
+      "title_en": "Canton Fair Pazhou Complex Transit: Metro Lines 8 & 11, Direct Pazhou–Baiyun T3 Intercity Rail & Ferry Port",
+      "summary_zh": "广交会琶洲展馆（A/B/C/D区）已形成“双地铁+大湾区城际直达+水上口岸”立体交通网：地铁方面除传统的广州地铁8号线（新港东站直达A区、琶洲站直达B/C区）外，广州首条地铁环线11号线也已接入琶洲站；城际铁路方面，随着广州东环城际与琶莲城际于2025年9月29日开通及白云机场T3航站楼配套白云机场东站于2025年10月30日启用，从琶洲站乘城际快线最快约30分钟即可直达白云机场T3；此外，毗邻展馆的琶洲港澳客运口岸提供直达香港中港城及香港国际机场海天码头的高速客船。",
+      "summary_en": "The Canton Fair Complex in Pazhou (Areas A–D) is served by a multi-modal hub: Guangzhou Metro Line 8 (Xingangdong Station for Area A; Pazhou Station for Areas B/C) plus Guangzhou's Loop Line 11 (Pazhou Station). In addition, following the September 29, 2025 opening of the Guangzhou East Ring and Palian Intercity lines and the October 30, 2025 opening of Baiyun Airport Terminal 3 (Baiyun Airport East Intercity Station), intercity express trains link Pazhou Station to Baiyun Airport T3 in as fast as ~30 minutes. Nearby Pazhou Ferry Port also runs direct high-speed ferries to Hong Kong China Ferry Terminal and HKIA SkyPier.",
+      "applicability": {
+        "who": "往返广交会琶洲展馆、广州白云国际机场（T1/T2/T3）、广州南站及香港的境内外采购商",
+        "when": "2025年底新线全面贯通后及2026–2027年广交会期间常态适用",
+        "conditions": [
+          "白云机场国际及国内航班分布于T1/T2/T3航站楼，出发前须先核对所乘航司的准确航站楼再选择城际站（白云机场东站对应T3、白云机场北站对应T2、白云机场南站对应T1）",
+          "广交会散馆高峰期（17:00–19:00）阅江中路及展馆周边地面道路严重拥堵，强烈优先使用地铁或城际轨道交通"
+        ],
+        "limitations": [
+          "地铁8号线与11号线在琶洲站部分阶段实行地面连廊/蓝色换乘闸机换乘安排，进出站及换乘须留意广州地铁当日现场客流管控引导",
+          "琶洲港澳客运口岸每日船班时刻与直挂行李合作航司清单以口岸官方实时公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "前往展馆A区优先乘地铁8号线至“新港东站”（A口出）；前往B区、C区及D区周边乘地铁8号线或11号线至“琶洲站”，按站内展区导向牌步行入馆。",
+        "往返白云机场：优先查询“广东城际”广州东环城际列车（琶洲站直达白云机场东站/T3最快约30分钟，并可衔接白云机场北/南站），支持全国交通一卡通、羊城通及铁路12306/城际多元支付；亦可搭乘广交会期间官方开通的机场专线巴士或地铁3号线转8号线（地铁换乘约需1.5小时）。",
+        "经香港国际机场抵离广州且搭乘合作航司者：提前预订琶洲港澳客运口岸往返香港海天码头高速客船，在口岸即可直接办理行李托运/入境换证并步行约10分钟抵达展馆。"
+      ],
+      "actionable_steps_en": [
+        "Take Metro Line 8 to Xingangdong Station (Exit A) for Complex Area A, or Line 8 / Loop Line 11 to Pazhou Station for Areas B and C, following in-station hall signage.",
+        "For Baiyun Airport transfers: check Guangdong Intercity Guangzhou East Ring express trains from Pazhou Station (linking directly to Baiyun Airport East Station / T3 in as fast as ~30 minutes, with access to T1/T2 stations), or use official Canton Fair airport shuttle buses; standard Metro Line 3 to Line 8 takes roughly 90 minutes.",
+        "For Hong Kong transfers: book high-speed ferries via Pazhou Hong Kong–Macao Passenger Port (direct to HKIA SkyPier or China Ferry Terminal), located roughly a 10-minute walk from the complex."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在散馆高峰（17:30前后）在展馆大门口拦截无运营资质的“黑车”或议价出租车；如确需网约车/出租车，应前往展馆指定的官方出租车上客点或乘地铁外移2–3站后再叫车。",
+        "白云机场T3航站楼已于2025年10月30日正式启用，旧攻略仅标注T1/T2易导致跑错航站楼误机，务必按机票航站楼精准匹配城际/地铁站点。"
+      ],
+      "structured_facts": {
+        "metro_lines_serving_complex": [
+          "Guangzhou Metro Line 8 (Xingangdong / Pazhou)",
+          "Guangzhou Metro Line 11 (Pazhou)"
+        ],
+        "intercity_east_ring_and_palian_opened_date": "2025-09-29",
+        "baiyun_airport_t3_and_east_station_opened_date": "2025-10-30",
+        "pazhou_to_baiyun_t3_intercity_fastest_minutes": 30,
+        "metro_airport_to_pazhou_approx_minutes": 90,
+        "ferry_port_name_zh": "琶洲港澳客运口岸",
+        "current_intercity_fare_cny": null,
+        "current_ferry_daily_sailings_count": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zt/zzyyzq/bmdt/content/post_10463673.html",
+          "publisher": "广州市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "官方通报2025年9月29日12时广州东环城际与琶莲城际正式开通运营，形成大湾区城际网络化运营格局。"
+        },
+        {
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_10450434.html",
+          "publisher": "广州市人民政府门户网站（交通服务）",
+          "tier": "S1",
+          "excerpt": "官方确认通过城际铁路从琶洲站可最快约30分钟直达白云机场相关站点，高效服务广交会客流。"
+        },
+        {
+          "url": "https://m.gmw.cn/2025-10/30/content_1304204732.htm",
+          "publisher": "光明网（官媒报道）",
+          "tier": "S2",
+          "excerpt": "报道广州白云国际机场T3航站楼及配套城际白云机场东站于2025年10月30日正式启用。"
+        },
+        {
+          "url": "https://www.gdwc.gov.cn/downpc/bmdh/jg/jt/gzdt/content/post_2236550.html",
+          "publisher": "广东省政府部门便民导航",
+          "tier": "S1",
+          "excerpt": "列明广州地铁8号线新港东/琶洲站及11号线琶洲站赴广交会展馆的轨道出行指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current_intercity_fare_cny",
+        "current_ferry_daily_sailings_count"
+      ]
+    },
+    {
+      "id": "sourcing.canton_fair.online-platform-and-on-site-services",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "canton_fair_digital_and_ip_services",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "广交会常态化线上平台与展馆现场知识产权/贸易纠纷投诉接待站官方服务",
+      "title_en": "Canton Fair Year-Round Online Platform & On-Site IP / Trade Dispute Complaint Center",
+      "summary_zh": "广交会官网（cantonfair.org.cn）除线下展期外已实现全年常态化线上运营，境外采购商可随时检索官方核验参展商、发起供采对接与预约展位洽谈。线下开展期间，广交会在展馆A/B/C/D区均设有“知识产权和贸易纠纷投诉接待站”，由国家及省市知识产权专家和华南国际经济贸易仲裁委员会等调解专家现场进驻，受理当届线下展品涉嫌专利/商标/版权侵权投诉及在广交会签约引发的贸易履约纠纷调解。",
+      "summary_en": "Beyond the physical sessions, the official Canton Fair digital platform (cantonfair.org.cn) operates year-round for verified exhibitor lookup, sourcing requests, and booth appointment scheduling. During physical fairs, the Canton Fair operates dedicated Intellectual Property and Trade Dispute Complaint Centers across Areas A–D staffed by government IP experts and commercial mediation specialists (including SCIA/South China International Economic and Trade Arbitration experts) to process on-site IP infringement complaints and trade-contract mediation.",
+      "applicability": {
+        "who": "在线寻源、开展现场维权或处理广交会签约履约争议的境外采购商及知识产权权利人",
+        "when": "线上平台及线上知识产权投诉系统全年24小时开放；现场接待站于每届线下展期同步驻场办公",
+        "conditions": [
+          "线下知识产权投诉必须由持有效广交会证件的权利人或其已办理“投诉代理人证件”的授权代表，先在线上系统上传材料并携原件到对应展区接待站核验，不接受单纯电话或电邮投诉",
+          "现场知识产权投诉仅受理当届当期展馆内展品、包装或展位展示物涉嫌侵权的争议"
+        ],
+        "limitations": [
+          "投诉接待站主要依据《广交会涉嫌侵犯知识产权的投诉及处理办法》采取撤展、整改、通报或扣减展位等展会行政/自律措施，涉及经济赔偿诉求仍需通过调解、仲裁或法院诉讼解决"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前利用广交会官方线上平台按HS编码或关键词筛选目标供应商，核对其实体展位号并提前预约展期面谈时段，同时可核查企业参展年限与官方认证标签。",
+        "如权利人在展馆现场发现展位陈列涉嫌侵犯中国有效专利、商标或著作权的展品，立即记录准确展位号、展商名称并保留现场证据，通过广交会官网知识产权投诉系统提交《提请投诉书》，随后携带权属证明原件前往所在展区（A/B/C/D区）投诉接待站现场核对。",
+        "如就广交会签约订单产生质量或履约争议，可前往展馆指定区域（如A区、B区）的贸易纠纷投诉工作点申请由进驻调解专家介入调解，展后亦可通过官网渠道向大会反映监控。"
+      ],
+      "actionable_steps_en": [
+        "Use cantonfair.org.cn year-round before flying to search exhibitors by keyword or HS code, confirm exact booth numbers, verify participation history, and schedule booth meetings in advance.",
+        "If an IP rights holder spots suspected patent, trademark, or copyright infringement at a booth, record the booth number and exhibitor details, submit the formal complaint via the Canton Fair online IP complaint portal, and present original ownership documents in person at the zone's Complaint Center (Areas A–D).",
+        "For contract or quality disputes arising from Canton Fair orders, seek on-site commercial mediation at the Trade Dispute Complaint desk or lodge a post-fair follow-up via the official Canton Fair portal."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在展位现场与展商发生肢体冲突或擅自强行拿走展品作为“证据”，应通过官方投诉接待站按法定程序固证处理。",
+        "拟在中国展馆发起专利或商标投诉的境外品牌方，务必提前备妥经中国国家知识产权局（CNIPA）登记或依法受中国法律保护的有效权属文件，避免仅凭境外单一法域注册证无法满足当场立案条件。"
+      ],
+      "structured_facts": {
+        "official_digital_platform": "https://www.cantonfair.org.cn/",
+        "online_ip_complaint_availability": "24/7 year-round",
+        "on_site_ip_desks_coverage": [
+          "Area A",
+          "Area B",
+          "Area C",
+          "Area D"
+        ],
+        "on_site_mediation_partner": "South China International Economic and Trade Arbitration / official mediation specialists",
+        "phone_or_email_only_ip_complaint_accepted": false,
+        "respondent_objection_window_working_days": 1,
+        "on_site_luggage_storage_exact_fee_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://cief.cantonfair.org.cn/cn/exhibitor/CodeofConduct/index.aspx?oid=55705",
+          "publisher": "广交会官网（知识产权保护和贸易纠纷处理专题）",
+          "tier": "S1",
+          "excerpt": "官方发布线上24小时知识产权投诉入口及线下A/B/C/D区知识产权和贸易纠纷投诉接待站工作规则。"
+        },
+        {
+          "url": "https://cospub.cantonfair.org.cn/461100754573217792/1728553000373-cd259f2b-254a-45ef-b437-b549efd03475.pdf",
+          "publisher": "广交会官方管理办法PDF（cantonfair.org.cn）",
+          "tier": "S1",
+          "excerpt": "详述现场核对原件、专家进驻研判、撤展整改处罚以及联合调解专家处理广交会签约贸易纠纷的程序。"
+        },
+        {
+          "url": "https://ipr.mofcom.gov.cn/article/gnxw/zfbm/zfbmdf/gd/202310/1981968.html",
+          "publisher": "商务部中国保护知识产权网（ipr.mofcom.gov.cn）",
+          "tier": "S1",
+          "excerpt": "确认国家及省市知识产权局专家驻点广交会投诉接待站提供权威侵权研判支撑。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "on_site_luggage_storage_exact_fee_cny"
+      ]
+    },
+    {
+      "id": "sourcing.expos.ciie-shanghai-buyer-registration-and-access",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "ciie_shanghai_official_rules",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "中国国际进口博览会（CIIE 上海进博会）定位区分、专业观众提前实名审核与国展中心交通",
+      "title_en": "China International Import Expo (CIIE, Shanghai): Import Focus, Mandatory Advance Registration & NECC Transit",
+      "summary_zh": "中国国际进口博览会（进博会 / CIIE）每年11月5日–10日在上海国家会展中心（青浦区崧泽大道333号）举办，是全球首个以“进口”为主题的国家级展会，核心面向海外品牌向中国市场出口及中国采购团进口采购——与以“中国制造出口采购”为主的广交会方向截然不同。专业观众与采购商必须提前数月通过官网（ciie.org）、官方App或小程序完成实名预注册与主办方审核，原则上不接受现场临时报名领证。",
+      "summary_en": "The China International Import Expo (CIIE) takes place annually November 5–10 at the National Exhibition and Convention Center (NECC, 333 Songze Ave, Shanghai). Unlike the export-oriented Canton Fair, CIIE is China's flagship national trade expo dedicated strictly to *imports into China*—connecting international brands with Chinese trading delegations and buyers. All professional visitors must complete advance real-name online registration and organizer approval via ciie.org, the CIIE App, or WeChat Mini-Program; on-site walk-in registration is generally not available.",
+      "applicability": {
+        "who": "计划向中国市场推广进口产品的海外企业，或以专业观众身份考察国际供应链的境内外商贸买家",
+        "when": "每年11月5日–10日举办；专业观众线上注册通常于当年5月下旬起启动并设截止日期",
+        "conditions": [
+          "必须通过官方线上渠道（www.ciie.org、CIIE App或官方微信小程序）提前完成实名登记、交易团归属申报及资格审核",
+          "审核通过后方可获发进博会证件并使用官方线上供需对接平台预约展商会议"
+        ],
+        "limitations": [
+          "若外籍采购商的核心目标是寻找中国本土工厂出口代工（OEM/ODM），进博会并非主要源头出口展会，应优先选择广交会、义博会或行业垂直出口展",
+          "进博会期间上海国家会展中心周边实施严格交通管制，严禁无专用车证社会车辆驶入核心区"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认自身业务方向：向中国销售海外商品/服务或对接大型跨国品牌中国总部首选进博会（CIIE）；从中国采购出口货源则首选广交会或对应产业带专业展。",
+        "计划以专业观众/境外专业买家身份观展者，务必在当年夏季至早秋期间登录 www.ciie.org 提交实名注册与审核材料（往届观众常可通过官方邮件获得一键复登通道），切勿等到11月临开展才申请。",
+        "抵沪观展优先乘坐上海地铁2号线或17号线直达“国家会展中心站”，避开展期地面安检管制拥堵；并随身携带有效护照原件与进博会实名证件配合多道安检核验。"
+      ],
+      "actionable_steps_en": [
+        "Confirm trade direction first: attend CIIE if you are selling international goods/services into China or meeting multinational China HQs; choose Canton Fair or regional export expos if sourcing Chinese-manufactured exports.",
+        "Register well in advance (typically opening around late May for November) at www.ciie.org, via the CIIE App, or Mini-Program; wait for formal organizer approval before booking non-refundable travel.",
+        "Access NECC via Shanghai Metro Line 2 or Line 17 ('National Exhibition and Convention Center' Station) to bypass perimeter traffic restrictions, and carry your original passport alongside your approved CIIE badge."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在未通过官网审核并拿到有效进博会证件的情况下直接前往上海国家会展中心试图“现场买票入场”——进博会实行严格全员实名预审制，无证无法进入核心安检区。",
+        "不要混淆“上海国家会展中心（NECC，虹桥/青浦，地铁2/17号线，办进博会）”与“上海新国际博览中心（SNIEC，浦东花木，地铁7号线，办华交会等商业展）”，两座展馆横跨上海市区东西两端。"
+      ],
+      "structured_facts": {
+        "official_website": "https://www.ciie.org/",
+        "annual_fixed_dates": "November 5–10 annually",
+        "verified_2026_edition": "9th CIIE (2026-11-05 to 2026-11-10)",
+        "venue_name_zh": "国家会展中心（上海）",
+        "venue_address_zh": "上海市青浦区崧泽大道333号",
+        "trade_direction": "Import into China (opposite of Canton Fair export sourcing)",
+        "on_site_walkin_registration_allowed": false,
+        "nearest_metro_lines": [
+          "Shanghai Metro Line 2",
+          "Shanghai Metro Line 17"
+        ],
+        "current_year_visitor_registration_cutoff_date": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ciie.org/zbh/en/news/notice/20260914/64002.html",
+          "publisher": "中国国际进口博览会官网（ciie.org）",
+          "tier": "S1",
+          "excerpt": "官方发布第9届进博会（2026年11月5日–10日，上海崧泽大道333号国家会展中心）专业观众线上注册、往届一键报名及线上供需对接平台通知。"
+        },
+        {
+          "url": "https://www.ciie.org/",
+          "publisher": "中国国际进口博览会官网",
+          "tier": "S1",
+          "excerpt": "进博会官方门户明确国家级进口主题展定位、官网/App/小程序三大唯一官方注册入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current_year_visitor_registration_cutoff_date"
+      ]
+    },
+    {
+      "id": "sourcing.expos.yiwu-fair-overseas-buyer-guide",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "yiwu_fair_official_guide",
+      "cities": [
+        "yiwu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "中国义乌国际小商品博览会（义博会）展期、境外采购商免费预注册与商贸城联动攻略",
+      "title_en": "China Yiwu International Commodities Fair (Yiwu Fair): Dates, Free Overseas Buyer Registration & Market Linkage",
+      "summary_zh": "中国义乌国际小商品博览会（义博会）固定于每年10月21日–24日在义乌国际博览中心举办（2025年第31届、2026年第32届均在10月21–24日），恰逢广交会秋季一期与二期之间的换展衔接窗口。展会聚焦五金机电、日用消费品、电子电器、工艺礼品、玩具、文化办公与体育休闲等日用消费品源头供应链；境外采购商通过义博会官方英文门户预注册可免费换证入场，并可无缝联动距展馆不远的义乌国际商贸城实体市场同步采购。",
+      "summary_en": "The China Yiwu International Commodities Fair (Yiwu Fair) runs annually October 21–24 at the Yiwu International Expo Center (verified for both the 31st edition in 2025 and 32nd in 2026), neatly overlapping the changeover window between Autumn Canton Fair Phases 1 and 2. Focused on hardware, daily consumer goods, electronics, crafts, toys, stationery, and sporting goods, it offers free admission for pre-registered overseas buyers via en.yiwufair.com and pairs directly with visits to Yiwu International Trade City.",
+      "applicability": {
+        "who": "采购日用消费品、五金、文体、玩具、礼品及小家电的境外B2B买家与跨境电商选品团队",
+        "when": "每年10月21日–24日（前3日通常为08:30–17:00，末日24日提前至14:00左右闭馆，具体以当届官网公告为准）",
+        "conditions": [
+          "境外采购商须通过官方入口在线填写护照及企业信息完成预注册，并携带护照原件、名片与确认回执码至展馆境外采购商登记处免费换领贸易证件"
+        ],
+        "limitations": [
+          "义博会末日（10月24日）下午多数展商提前撤展，核心商务洽谈应集中安排在10月21日–23日"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在规划秋季中国采购行程时，可将“广州广交会一期（10月15–19日）-> 飞/乘高铁赴义乌逛义博会（10月21–24日）及义乌国际商贸城 -> 视需要返回广交会二/三期”串联成高效采购环线。",
+        "出发前访问义博会官方英文门户（en.yiwufair.com）的Overseas Buyer Badge入口在线免费预注册，保存邮件发送的确认回执/二维码。",
+        "抵达义乌国际博览中心后，前往“Overseas Buyers Registration Spot（境外采购商登记处）”出示护照原件、名片和预注册回执码换领免费买家证；若已持有有效广交会采购商证，亦可向现场外商服务台咨询是否适用当届快捷核验通道。",
+        "预留至少1–2天在义博会前后走访义乌国际商贸城1–5区及2025年新开的全球数贸中心，对比展馆新品与常设档口现货起订量（MOQ）。"
+      ],
+      "actionable_steps_en": [
+        "Consider linking Autumn Canton Fair Phase 1 (Oct 15–19) with the Yiwu Fair (Oct 21–24) and Yiwu International Trade City in one continuous sourcing loop.",
+        "Pre-register free online at en.yiwufair.com/buyer/badge/ using your passport and company details, and save the confirmation email/QR code.",
+        "At Yiwu International Expo Center, go to the Overseas Buyers Registration Spot with your original passport, business card, and pre-registration receipt to pick up your free trade badge.",
+        "Concentrate booth visits on Oct 21–23 (as booths close early on Oct 24 around 14:00) and budget extra days to cross-check permanent stalls at Yiwu International Trade City."
+      ],
+      "pitfalls_or_warnings": [
+        "10月下旬义博会叠加秋季外贸旺季，义乌国际商贸城及博览中心周边酒店房源紧张且价格上涨，务必提前预订。",
+        "切勿在10月24日下午才抵达义博会主会场，展馆通常于14:00左右闭馆撤展。"
+      ],
+      "structured_facts": {
+        "official_english_portal": "https://en.yiwufair.com/",
+        "official_buyer_badge_page": "https://en.yiwufair.com/buyer/badge/",
+        "annual_fixed_dates": "October 21–24 annually",
+        "verified_editions": [
+          "31st Yiwu Fair: 2025-10-21 to 2025-10-24",
+          "32nd Yiwu Fair: 2026-10-21 to 2026-10-24"
+        ],
+        "venue_name_zh": "义乌国际博览中心",
+        "overseas_buyer_admission_fee_cny": 0,
+        "expo_shuttle_routes_current_year": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://en.yiwufair.com/buyer/badge/",
+          "publisher": "中国义乌国际小商品博览会官网（en.yiwufair.com）",
+          "tier": "S1",
+          "excerpt": "官方发布境外采购商免费线上预注册流程、现场Overseas Buyers Registration Spot所需护照与名片换证指南。"
+        },
+        {
+          "url": "https://en.yiwufair.com/Enews/t50313.html",
+          "publisher": "中国义乌国际小商品博览会官网",
+          "tier": "S1",
+          "excerpt": "官方公布义博会每年10月21日–24日在义乌国际博览中心举办的展期与展品大类信息。"
+        },
+        {
+          "url": "https://en.yiwufair.com/Enews/t50312.html",
+          "publisher": "中国义乌国际小商品博览会官网",
+          "tier": "S1",
+          "excerpt": "官方提供境外采购商线上登记系统入口及参会服务说明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "expo_shuttle_routes_current_year"
+      ]
+    },
+    {
+      "id": "sourcing.expos.chtf-shenzhen-high-tech-fair-guide",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "chtf_shenzhen_official_guide",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "中国国际高新技术成果交易会（高交会 / CHTF）深圳宝安新馆迁址纠偏与境外买家入场实操",
+      "title_en": "China Hi-Tech Fair (CHTF, Shenzhen): Venue Shift to Shenzhen World (Bao'an) & Overseas Buyer Entry Rules",
+      "summary_zh": "被誉为“中国科技第一展”的中国国际高新技术成果交易会（高交会 / CHTF）通常于每年11月中旬在深圳举办，聚焦人工智能与机器人、半导体集成电路、消费电子、储能电池、低空经济、智能制造与高端医疗器械。关键最新纠偏：近年高交会主会场已由旧版攻略常提及的福田深圳会展中心迁至位于宝安区的“深圳国际会展中心（宝安展馆，展城路1号）”，须乘深圳地铁12号线或20号线至“国展站”/“国展北站”直达；外籍及港澳台访客须提前通过唯一官网 chtf.com 预登记，并到南登录大厅人工服务柜台核验护照入场。",
+      "summary_en": "Held annually around mid-November in Shenzhen, the China Hi-Tech Fair (CHTF) showcases AI, robotics, semiconductors, consumer electronics, energy storage/batteries, low-altitude economy, smart manufacturing, and medtech. Critical current-venue correction: CHTF has relocated its main venue from the older Futian Convention Center to Shenzhen World Exhibition & Convention Center (Bao'an, No. 1 Zhancheng Rd), accessible via Shenzhen Metro Lines 12 and 20 ('Guozhan' / 'Guozhanbei' stations). Foreign and HK/Macao/Taiwan visitors must pre-register at chtf.com and complete passport verification at the South Lobby Manual Service Counter.",
+      "applicability": {
+        "who": "采购消费电子、AI硬件、机器人、新能源储能与工业科技方案的境外科技买家与投资机构",
+        "when": "每年11月中旬（具体每年3–5天展期以官网 chtf.com 公告为准）",
+        "conditions": [
+          "仅通过高交会唯一官方网站（www.chtf.com）完成实名登记、购票或专业买家预审",
+          "持外国护照、港澳回乡证或台胞证的国际访客，到馆后须携原件前往南登录大厅人工服务柜台办理实名核验入场"
+        ],
+        "limitations": [
+          "深圳国际会展中心（宝安）距福田中心区及华强北较远（地铁车程约1小时以上），切勿误按旧攻略预订福田展馆周边并假设步行可达",
+          "专业买家免费预登记窗口期与现场收费标准随每届主办公告更新"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前务必在唯一官网 www.chtf.com 核实当届准确日期、门票/专业观众免费预登记截止时间及同期“全球采购对接大会”报名入口。",
+        "预订酒店与交通时严格认准“深圳国际会展中心（宝安区福海街道展城路1号，英文 Shenzhen World Exhibition & Convention Center）”，紧邻深圳宝安国际机场，便于衔接香港或国际航班。",
+        "乘地铁12号线或20号线至“国展站”（C1/C2口直达南登录大厅）或“国展北站”（直达北登录大厅）；外籍与港澳台访客优先在“国展站”下车直奔南登录大厅人工服务柜台出示护照原件完成核验。"
+      ],
+      "actionable_steps_en": [
+        "Confirm current-session dates, free pre-registration deadlines, and Global Sourcing Matchmaking sign-ups strictly on the sole official website (www.chtf.com).",
+        "Confirm venue location as Shenzhen World Exhibition & Convention Center (Bao'an, 1 Zhancheng Rd)—near Shenzhen Bao'an International Airport—not the older Futian Convention Center.",
+        "Ride Shenzhen Metro Line 12 or Line 20 to Guozhan Station (Exits C1/C2 directly into the South Lobby) where foreign and HK/Macao/Taiwan visitors complete passport verification at the Manual Service Counter."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿将“深圳会展中心（福田，地铁1/4号线会展中心站）”与“深圳国际会展中心（宝安，地铁12/20号线国展站）”混淆，两座展馆相距约40公里。",
+        "高交会官网明确提示谨防第三方非官方票务或展位网站误导，所有证件与公告均以 www.chtf.com 为准。"
+      ],
+      "structured_facts": {
+        "official_website": "https://www.chtf.com/",
+        "current_venue_name_zh": "深圳国际会展中心（宝安展馆）",
+        "current_venue_name_en": "Shenzhen World Exhibition & Convention Center (Bao'an)",
+        "current_venue_address_zh": "深圳市宝安区福海街道和平社区展城路1号",
+        "nearest_metro_stations": [
+          "Guozhan Station (Lines 12 & 20 — Exits C1/C2 to South Lobby)",
+          "Guozhanbei Station (Lines 12 & 20 — North Lobby)"
+        ],
+        "foreign_visitor_verification_desk": "South Lobby Manual Service Counter (南登录大厅人工服务柜台)",
+        "next_edition_exact_dates_and_ticket_price_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.chtf.com/",
+          "publisher": "中国国际高新技术成果交易会官方网站（chtf.com）",
+          "tier": "S1",
+          "excerpt": "官方主站发布高交会核心科技展区、全球采购对接大会及唯一官方入口提示。"
+        },
+        {
+          "url": "https://www.chtf.com/canguanzhiyin/ruchangxuzhiX/",
+          "publisher": "高交会官网（入场须知与交通指引）",
+          "tier": "S1",
+          "excerpt": "明确展馆为深圳国际会展中心（宝安区展城路1号）、地铁12/20号线国展站/国展北站以及港澳台和外籍国际访客须至南登录大厅人工服务柜台办理入场核验。"
+        },
+        {
+          "url": "https://www.news.cn/tech/20251114/6ed5676e5f9340d9a5a4603c8dbdf21c/c.html",
+          "publisher": "新华网（官方通讯社报道）",
+          "tier": "S2",
+          "excerpt": "官方报道高交会在深圳国际会展中心举办，汇聚AI机器人、半导体、低空经济与高端制造前沿成果。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "next_edition_exact_dates_and_ticket_price_cny"
+      ]
+    },
+    {
+      "id": "sourcing.expos.east-china-fair-and-specialized-sector-fairs",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "east_china_fair_and_sector_expos",
+      "cities": [
+        "shanghai",
+        "guangzhou",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "中国华东进出口商品交易会（华交会 / ECF）3月开年采购档期与长三角/珠三角垂直展会协同",
+      "title_en": "East China Fair (ECF, Shanghai SNIEC) March Sourcing Window & Specialized Sector Fair Calendar Synergy",
+      "summary_zh": "中国华东进出口商品交易会（华交会 / ECF）由上海、江苏、浙江、安徽、福建、江西、山东及南京、宁波九省市商务主管部门联合主办，固定于每年3月1日–4日在上海新国际博览中心（SNIEC）举办（2025年第33届、2026年第34届均如期于3月1–4日举行），主打服装服饰、纺织面料、家庭用品、装饰礼品及跨境电商，是农历春节后最早的大型官方出口采购展。买家可将其与4月春季广交会、10月秋季广交会/义博会及11月深圳高交会组成全年分季采购日历。",
+      "summary_en": "Co-hosted by commerce authorities of nine East China provinces and municipalities (Shanghai, Jiangsu, Zhejiang, Anhui, Fujian, Jiangxi, Shandong, Nanjing, and Ningbo), the East China Fair (ECF) runs annually March 1–4 at the Shanghai New International Expo Centre (SNIEC; verified for 33rd in 2025 and 34th in 2026). Focusing on apparel, textiles, home products, gifts, and cross-border e-commerce, ECF serves as China's earliest major post-Spring Festival export fair and anchors an annual sourcing calendar alongside Canton Fair (Apr/Oct), Yiwu Fair (Oct), and CHTF (Nov).",
+      "applicability": {
+        "who": "采购华东地区服装、家纺、日用百货、礼品工艺及跨境电商快反货源的境外B2B采购商",
+        "when": "每年3月1日–4日（紧接中国春节假期复工之后，早于春季广交会约6周）",
+        "conditions": [
+          "境外专业采购商通过官网（www.ecf.org.cn）或驻外招展/代表机构通道预登记领证",
+          "展馆位于浦东新区龙阳路2345号上海新国际博览中心（SNIEC，近地铁7号线花木路站或2号线/磁浮龙阳路站）"
+        ],
+        "limitations": [
+          "华交会以轻工纺织与日用消费品为核心，机电重工、消费电子与半导体并非其主轴展区",
+          "第35届（2027年）及后续届次的具体线上注册开启日期与展馆号分布需在官网实时核对"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若采购轻工纺织、服装或日用家居且希望在春季广交会之前抢先锁定华东源头工厂当年新品排期，可安排3月1日–4日赴上海参加华交会，并在展后顺路乘高铁1–1.5小时延伸考察绍兴柯桥、苏州盛泽或义乌/宁波产区。",
+        "提前登录华交会唯一官网（www.ecf.org.cn）完成境外买家预注册，避开现场登记队列。",
+        "往返浦东机场与上海新国际博览中心（SNIEC）可乘磁浮列车至龙阳路站换乘短驳或地铁7号线一站至花木路站，高效连接陆家嘴及虹桥高铁枢纽。"
+      ],
+      "actionable_steps_en": [
+        "Use the March 1–4 East China Fair to lock in post-Lunar New Year East China textile, apparel, and home-goods capacity ahead of April's Canton Fair, then extend via 1–1.5h HSR trips to Keqiao, Yiwu, or Ningbo.",
+        "Complete overseas buyer pre-registration on the official ECF website (www.ecf.org.cn) before arrival.",
+        "Access SNIEC (2345 Longyang Rd, Pudong) via Metro Line 7 (Huamu Rd Station) or via Maglev/Metro Line 2 to Longyang Rd Station from Pudong International Airport."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在3月初刚过春节复工窗口假设所有华东中小工厂都已恢复100%满产交付，洽谈时应具体确认一线工人返岗率与首批打样周期。",
+        "认准上海新国际博览中心（SNIEC，浦东）而非上海国家会展中心（NECC，青浦），避免打车或订房跑错城区。"
+      ],
+      "structured_facts": {
+        "official_website": "https://www.ecf.org.cn/",
+        "annual_fixed_dates": "March 1–4 annually",
+        "verified_editions": [
+          "33rd ECF: 2025-03-01 to 2025-03-04",
+          "34th ECF: 2026-03-01 to 2026-03-04"
+        ],
+        "venue_name_zh": "上海新国际博览中心（SNIEC）",
+        "core_product_categories": [
+          "Garments & apparel",
+          "Textiles & fabrics",
+          "Home products",
+          "Gifts & decorations",
+          "Cross-border e-commerce"
+        ],
+        "2027_35th_ecf_registration_open_date": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.ecf.org.cn/",
+          "publisher": "中国华东进出口商品交易会（华交会）官方网站",
+          "tier": "S1",
+          "excerpt": "华交会官方门户，由华东九省市商务部门联合主办，提供展期公告及专业买家注册通道。"
+        },
+        {
+          "url": "https://www.ecf.jp/about/",
+          "publisher": "华交会日本事务局官方页面（ecf.jp）",
+          "tier": "S2",
+          "excerpt": "详细说明华交会主办九省市架构、上海新国际博览中心（SNIEC）展馆定位及服装/纺织/家居/礼品/跨境电商五大核心展区。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "2027_35th_ecf_registration_open_date"
+      ]
+    },
+    {
+      "id": "sourcing.canton_fair.hotel-surge-and-crowd-logistics-playbook",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "canton_fair_community_logistics",
+      "cities": [
+        "guangzhou",
+        "foshan"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "海外买家广交会实操避坑：琶洲酒店溢价替代选址、8号线通勤与高强度逛展装备清单（社区经验）",
+      "title_en": "Overseas Buyer Canton Fair Playbook: Hotel Surge Alternatives, Line 8 Commute & Floor Logistics (Community Experience)",
+      "summary_zh": "结合海外采购商在 Reddit 等国际商贸社区的一线实战分享（非官方规则），广交会展期琶洲展馆步行圈内酒店房价普遍上涨至平日2–3倍且周边晚间餐饮选择相对单一。经验买家通常会沿广州地铁8号线向市区外移数站、选择天河/珠江新城（不少酒店提供免费广交会接驳大巴），或跨城入住佛山广佛线地铁沿线（如千灯湖片区）以显著降低住宿成本；同时强烈建议轻装携带小型拉杆箱/折叠拖车、舒适运动鞋，并用拍照+微信二维码建档替代收集沉重纸质画册。",
+      "summary_en": "Based on seasoned overseas buyer consensus on international forums such as Reddit (non-official community experience), hotels within walking distance of the Pazhou Complex routinely surge 2–3x during Canton Fair weeks and offer limited evening dining. Experienced buyers save substantially by booking several stops away along Metro Line 8, in Tianhe/Zhujiang New Town (where many hotels run complimentary fair shuttles), or along the Guangfo Metro corridor in neighboring Foshan (e.g., Qiandenghu). Buyers also report logging 20,000–25,000 steps daily and advise rolling carry-ons plus digital QR/photo catalog capture over hauling paper brochures.",
+      "applicability": {
+        "who": "首次或高频赴广州参加广交会、希望控制差旅预算并提升单日看展效率的境外采购商",
+        "when": "每届广交会三期开展前后的高客流高峰周",
+        "conditions": [
+          "本条目属于国际采购商公开社区实战经验汇总，并非主办方或政府官方政策，具体酒店价格与接驳大巴班次须以预订平台及酒店实查为准"
+        ],
+        "limitations": [
+          "选择佛山广佛线沿线住宿虽可压缩房费，但单程地铁换乘时间较长（通常45–60分钟以上），需在预算与每日通勤体力之间权衡",
+          "免费酒店接驳班车在早晚高峰仍可能遭遇阅江中路地面堵车，赶关键预约会议时地铁往往更可控"
+        ]
+      },
+      "actionable_steps_zh": [
+        "至少提前2–3个月比价锁房：优先筛选广州地铁8号线或11号线换乘方便站点（如海珠西段、天河/珠江新城带免费班车酒店），或预算敏感时考察佛山广佛线地铁口酒店。",
+        "提前下载并绑定实名支付工具（支付宝/微信支付国际卡及广州地铁乘车码），避免散馆高峰在地铁站排长队购买单程票；若使用网约车，优先通过App呼叫明码标价的快车/专车而非展馆门外路边揽客车辆。",
+        "逛展装备按日均2万步以上标准配置：穿已磨合的轻便运动鞋、带大容量合规移动电源（登机前核对3C/Wh限额）、准备小号四轮拉杆箱存放必拿实物样品；对普通目录优先扫展商二维码或拍照存云端并备注展位号。"
+      ],
+      "actionable_steps_en": [
+        "Book accommodation 2–3 months ahead: compare Metro Line 8 / Line 11 transit stops, Tianhe/Zhujiang New Town hotels offering free fair shuttles, or Foshan Guangfo-line stops for lower rates.",
+        "Set up Alipay/WeChat Pay transit QR codes before arrival so you never queue for metro tokens during the 17:30 exit crush; avoid street-tout cabs outside the gates.",
+        "Prepare for 20,000–25,000 steps per day: wear broken-in sneakers, carry a small rolling cabin case for physical samples, and photograph booth numbers next to business cards/QR codes instead of collecting kilos of paper catalogs."
+      ],
+      "pitfalls_or_warnings": [
+        "社区实测提醒：非官方实测反馈，晚间17:00–19:00展馆周边叫车排队常超40–60分钟，可先乘地铁8号线坐出2–3站到客村/磨碟沙外围再打车或就餐。",
+        "本条为海外社区经验（S3），酒店价格波动幅度与具体班车政策不具官方保证。"
+      ],
+      "structured_facts": {
+        "community_reported_daily_steps": "20,000–25,000 steps/day",
+        "community_hotel_alternatives": [
+          "Stops along Guangzhou Metro Line 8 / Line 11",
+          "Tianhe / Zhujiang New Town hotels with fair shuttles",
+          "Foshan Guangfo Metro line (e.g., Qiandenghu area)"
+        ],
+        "verified_average_surge_hotel_rate_cny": null,
+        "is_official_policy": false
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/GuangzhouGuide/comments/1tafofi/canton_fair_firsttime_visitor_guide_where_to_stay/",
+          "publisher": "Reddit r/GuangzhouGuide（社区实战经验）",
+          "tier": "S3",
+          "excerpt": "海外采购商讨论琶洲展馆周边酒店2–3倍溢价，建议沿地铁8号线或天河区订房并利用酒店班车。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1xbkhxe/china_tips_for_a_very_lastminute_canton_fair_visit/",
+          "publisher": "Reddit r/chinatravel（社区实战经验）",
+          "tier": "S3",
+          "excerpt": "分享广交会临行前预注册换证、地铁8号线避开地面堵车及展馆高峰通勤实操经验。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_average_surge_hotel_rate_cny"
+      ]
+    },
+    {
+      "id": "sourcing.expos.pre-fair-supplier-verification-and-followup",
+      "domain": "sourcing_and_trade_fairs",
+      "subtopic": "expo_supplier_screening_experience",
+      "cities": [
+        "guangzhou",
+        "shanghai",
+        "shenzhen",
+        "yiwu"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "展会现场快速甄别源头工厂 vs 贸易公司与展后跟进避坑实操（社区经验）",
+      "title_en": "Trade Fair Booth Screening: Spotting Direct Factories vs. Trading Companies & Post-Fair Follow-Up (Community Experience)",
+      "summary_zh": "综合国际采购社区（Reddit等）的真实复盘经验（非官方规则），中国大型外贸展会上几乎所有展位都会口头自称“源头工厂”，但实际相当比例为贸易公司或代理展位。实战买家通常通过四步在3分钟内完成初筛：核对中文营业执照全称与经营范围、追问模具归属/设备吨位/原料配方等技术细节、询问工厂具体所在城市并提出展后突击验厂，以及严守“展馆内只交换信息与小额拿样，绝不在展位仓促支付大额定金”的纪律。",
+      "summary_en": "Across international buyer forums on Reddit (non-official community experience), seasoned importers note that almost every booth claims to be a direct factory even when operating as a trading company. Practical floor screening relies on four checks: inspecting the full Chinese company name and business license scope, probing technical specifics (machine tonnage, tooling/mold ownership, raw-material specs, peak-season line capacity), asking the factory's exact city and testing willingness for a post-fair visit, and never wiring bulk deposits on the expo floor.",
+      "applicability": {
+        "who": "在广交会、华交会、义博会、高交会等中国大型展会上进行供应商初筛的境外B2B采购商",
+        "when": "展位现场洽谈阶段及展后1–2周跟进验厂阶段",
+        "conditions": [
+          "本条目为国际采购社区实战经验（S3），并非展会主办方官方准入标准；合法贸易公司在小批量多SKU整合采购场景中同样具有合规商业价值，重点在于信息透明而非一概排斥"
+        ],
+        "limitations": [
+          "仅凭英文公司名中含“Industrial”或“Technology”不能可靠判断是否为工厂，最终必须结合国家企业信用信息公示系统（gsxt.gov.cn）与实地验厂交叉验证"
+        ]
+      },
+      "actionable_steps_zh": [
+        "拍照记录展位上方楣板标注的准确中文公司全称与展位号，并与名片微信绑定的企业认证主体核对；同时留意中文名中是否含“制造/实业/厂/科技生产”还是“进出口/商贸/贸易”，并观察展位产品跨度是否过于杂乱。",
+        "在展位直接抛出2–3个具体工艺问题（如注塑机吨位、关键原料牌号、开模周期及模具归属权、旺季产能上限），观察对方是能现场给出工程参数还是反复含糊回应“什么都能做”。",
+        "若对方声称是珠三角或长三角工厂，当场礼貌询问工厂所在镇区并提议展后换展间隙前往实地参观，观察对方是否爽快安排及是否临时更换公司抬头。",
+        "展位现场只做样品记录、报价收集与名片拍照（将名片与对应样品放在一起合拍一张照片防止回去张冠李戴），大额订单务必在展后完成工商核验、正式双语合同与验厂后再打款。"
+      ],
+      "actionable_steps_en": [
+        "Photograph the booth fascia showing the exact Chinese legal entity name and booth number alongside the salesperson's business card and sample item so records never get mixed up after the show.",
+        "Ask concrete manufacturing questions on the floor—raw material grades, machine tonnage, mold ownership/storage, and peak-season line capacity—rather than relying on generic 'yes, we can do anything' replies.",
+        "Ask where the physical plant is located and propose a post-fair factory visit during the phase changeover window to gauge transparency.",
+        "Keep expo-floor transactions strictly to sample fees or follow-up appointments; reserve bulk deposits until post-fair legal entity checks (gsxt.gov.cn), formal bilingual contracts, and audits are complete."
+      ],
+      "pitfalls_or_warnings": [
+        "警惕在展馆现场以“仅限展会最后一天特价”施压要求用现金或个人微信/支付宝立即支付大额定金的推销话术。",
+        "部分实力工厂也会委托关联进出口子公司参展（工贸一体），不可单靠公司名称含“进出口”一刀切误判，应核查两家公司的股权/法定代表人关联及生产场地实证。"
+      ],
+      "structured_facts": {
+        "community_screening_pillars": [
+          "Full Chinese legal name & business license scope check",
+          "Deep technical/tooling/capacity questioning",
+          "Factory physical city & post-fair visit willingness test",
+          "Zero bulk deposits paid on expo floor"
+        ],
+        "recommended_photo_method": "Photograph booth sign + business card + product sample in one frame",
+        "verified_share_of_trading_companies_at_expos": null,
+        "is_official_policy": false
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/guangzhou/comments/1sgh0ee/first_canton_fair_phase_2_3_looking_for_practical/",
+          "publisher": "Reddit r/guangzhou（社区实战经验）",
+          "tier": "S3",
+          "excerpt": "采购商分享广交会现场通过追问原材料、产线能力与工厂选址区分真实工厂与贸易公司的实战提问策略。"
+        },
+        {
+          "url": "https://www.reddit.com/r/guangzhou/comments/1vmktgq/first_time_at_canton_fair_phase_1_oct_1518/",
+          "publisher": "Reddit r/guangzhou（社区实战经验）",
+          "tier": "S3",
+          "excerpt": "分享广交会一期选品时追问模具归属、设备能力、起订量及后续验厂安排的实用经验。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_share_of_trading_companies_at_expos"
+      ]
+    }
+  ]
+}

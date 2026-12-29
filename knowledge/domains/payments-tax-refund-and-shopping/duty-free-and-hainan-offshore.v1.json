@@ -1,0 +1,826 @@
+{
+  "version": 1,
+  "domain": "payments_tax_shopping",
+  "pack_id": "kb30-duty-free-and-hainan-offshore",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "dutyfree.hainan.offshore-100k-quota-and-2025-upgrade",
+      "domain": "payments_tax_shopping",
+      "subtopic": "hainan_offshore_core_policy",
+      "cities": [
+        "sanya",
+        "haikou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "海南离岛免税10万元年度额度与2025年11月新政（外籍离岛且离境纳入与47类扩容）",
+      "title_en": "Hainan Offshore Duty-Free CNY 100,000 Annual Quota & Nov 2025 Upgrade (Outbound Foreigners & 47 Categories)",
+      "summary_zh": "根据财政部、海关总署、税务总局2025年10月15日联合发布的《关于调整海南离岛旅客免税购物政策的公告》（公告2025年第9号，自2025年11月1日起执行），海南离岛免税维持每人每年10万元人民币免税购物总额度、不限购买次数，同时实施四项重大调整：（1）购物年龄门槛由16周岁调整为年满18周岁；（2）正式允许“离岛且离境旅客”（年满18周岁、持有效护照/出入境证件且已购从海南离境机票或船票并实际离境的中外旅客）享受每年10万元免税额度；（3）免税商品扩容至47类（新增宠物用品、便携乐器，扩大扫地机器人/吸尘器、数码相机、微型无人机及平板键鼠配件）；（4）允许国产丝巾、服装、鞋帽、咖啡、陶瓷、茶等国货入离岛免税店视同出口退免税销售。",
+      "summary_en": "Under Announcement No. 9 of 2025 jointly issued by MOF, GACC, and STA (effective November 1, 2025), Hainan's Offshore Duty-Free program maintains the CNY 100,000 annual duty-free quota per traveler with unlimited trips while introducing four major upgrades: (1) minimum shopping age raised from 16 to 18; (2) 'departing Hainan and exiting China' passengers—including foreign visitors aged 18+ holding valid passports and confirmed international air/sea tickets leaving Hainan—are now eligible for the CNY 100,000 quota; (3) eligible merchandise expanded from 45 to 47 categories (adding pet supplies, portable musical instruments, robot vacuums, digital cameras, mini drones, and tablet accessories); and (4) domestic Chinese silk scarves, apparel, coffee, ceramics, and tea sold in Hainan duty-free shops qualify for VAT/consumption tax exemption.",
+      "applicability": {
+        "who": "年满18周岁、持有效护照或其他法定身份证件，乘飞机、火车或轮船离开海南本岛前往中国内地或直接从海南出境的国内外旅客",
+        "when": "2025年11月1日起施行并延续至2026年全岛封关运作后",
+        "conditions": [
+          "须持有真实有效的离岛机票、火车票或船票（含离岛且离境国际航班/邮轮船票），且实际完成离岛",
+          "单件商品若免税额度充足不再设8,000元旧门槛，统一按年度10万元人民币总额度及单次限购数量管控"
+        ],
+        "limitations": [
+          "未满18周岁旅客不再具备海南离岛免税购物资格（2025年11月1日前为16周岁，务必留意新门槛）",
+          "离岛免税免征进口关税、进口环节增值税和消费税，不可与离境退税（TAX FREE）叠加重复退税"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认自己已年满18周岁并已订妥从海口美兰、三亚凤凰、琼海博鳌机场或海南火车站/港口离岛（或直飞离境）的实名票据。",
+        "携带有效护照原件前往海南经批准的离岛免税实体店（如三亚国际免税城、海口国际免税城等）或官方批准的线上销售窗口选购47类免税商品（含新增国货茶瓷丝绸与数码微单/无人机品类）。",
+        "结账时出示护照原件并核对系统绑定的离岛航班/船次/车次信息，留意剩余的年度10万元人民币额度及单次件数上限。"
+      ],
+      "actionable_steps_en": [
+        "Confirm you are at least 18 years old and hold a confirmed air, rail, or ferry ticket departing Hainan (either to mainland China or internationally).",
+        "Bring your original valid passport to licensed Hainan offshore duty-free malls (e.g., in Sanya or Haikou) or approved online duty-free portals to shop across the 47 eligible categories.",
+        "Present your passport at checkout, verify your exact departure flight/ship/train details in the store system, and track your remaining CNY 100,000 annual allowance."
+      ],
+      "pitfalls_or_warnings": [
+        "如行程取消并未实际离岛，或改签航班/港口未及时在免税店系统更新离岛信息，将导致提货失败或被迫退单。",
+        "切勿在海南非免税普通商场将“离境退税（TAX FREE）”与“离岛免税（Offshore Duty-Free）”混淆——两者政策渠道、额度与提货点完全不同。"
+      ],
+      "structured_facts": {
+        "policy_announcement": "财政部 海关总署 税务总局公告2025年第9号（2025年10月15日发布，2025年11月1日执行）",
+        "annual_quota_cny": 100000,
+        "annual_trip_limit": "不限次数（Unlimited trips within annual quota）",
+        "minimum_age_years_since_nov2025": 18,
+        "previous_minimum_age_years": 16,
+        "outbound_international_passengers_eligible_since_nov2025": true,
+        "total_product_categories": 47,
+        "domestic_goods_added_duty_free": [
+          "丝巾",
+          "服装服饰",
+          "鞋帽",
+          "咖啡",
+          "陶瓷制品",
+          "茶"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202510/17/538615/article.html",
+          "publisher": "中国政府网（财政部、海关总署、税务总局公告2025年第9号全文）",
+          "tier": "S1",
+          "excerpt": "官方全文规定自2025年11月1日起离岛免税商品扩容至47类、年龄调至18周岁、允许离岛且离境旅客享10万元额度及6类国货入店退免税。"
+        },
+        {
+          "url": "https://online.customs.gov.cn/static/pages/guides/000629015000/000629015000.html",
+          "publisher": "海关总署互联网+政务服务平台（海南离岛免税监管办事指南）",
+          "tier": "S1",
+          "excerpt": "列明离岛旅客使用有效身份证件（含外国护照）及离岛行程信息的海关核验与监管程序。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "dutyfree.hainan.single-trip-quantity-caps",
+      "domain": "payments_tax_shopping",
+      "subtopic": "hainan_quantity_limits",
+      "cities": [
+        "sanya",
+        "haikou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "海南离岛免税单次限购数量明细（化妆品30件、手机4部、酒类1,500毫升）与超额征税",
+      "title_en": "Hainan Offshore Duty-Free Per-Trip Quantity Limits (30 Cosmetics, 4 Phones, 1,500 ml Alcohol) & Excess Duty",
+      "summary_zh": "即使在每人每年10万元人民币总额度内，海南离岛免税仍对部分高频重点商品实施“每人每次离岛”单次数量上限控制（以公告附件《离岛免税商品品类及每人每次购买数量范围》为准）：化妆品每人每次限购30件（套盒按内含实际单品件数累计）、手机（手持式无线电话机）每人每次限购4部、酒类每人每次合计限购不超过1,500毫升。除上述特定品类外，其余绝大多数品类不设单次件数上限，仅受年度10万元额度及合理自用原则约束；超出额度或数量的部分须经海关审核后照章征收进境物品进口税。",
+      "summary_en": "Even within the CNY 100,000 annual allowance, Hainan Offshore Duty-Free enforces strict per-trip quantity caps on key high-demand categories per the official MOF/GACC/STA schedule: cosmetics are capped at 30 items per trip (gift sets count by individual component pieces inside), mobile phones at 4 units per trip, and alcoholic beverages at 1,500 ml total per trip. Most other categories among the 47 product groups have no single-trip piece cap beyond the annual CNY 100,000 value ceiling. Purchases exceeding quantity or value limits are subject to standard import duties assessed by Customs.",
+      "applicability": {
+        "who": "在海南离岛免税店购物的中外旅客（含离岛至内地及离岛且离境旅客）",
+        "when": "每次离岛购物结账时由联网系统实时校验",
+        "conditions": [
+          "多件化妆品礼盒（如“水乳精华3件套”）按包装内实际包含的3件单品计入30件上限，而非按1套计算",
+          "酒类1,500毫升上限涵盖啤酒、红酒、清酒、洋酒及发酵饮料合计容量"
+        ],
+        "limitations": [
+          "2025年11月新增及调整的微型无人机、数码相机、宠物用品、便携乐器等47类商品中个别细项的每人每次具体件数限制须以官方最新附件PDF逐条核对"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在三亚或海口离岛免税店选购护肤化妆品礼盒时，先向导购确认礼盒内共折算几件单品，避免结账时触及30件上限导致退货重刷。",
+        "购买免税酒水时确保总容量不超过1,500毫升，并同时遵守目的地国家/地区（如直接离境赴海外）入境海关的免税酒类限额与航司锂电池/液体托运要求。",
+        "如需购买高价单品或接近10万元年度上限，请提前通过免税店系统查询本人当年已用额度，超出免税额部分将按进境物品综合税率补税。"
+      ],
+      "actionable_steps_en": [
+        "When buying cosmetic gift sets, ask sales staff how many individual pieces the set counts as toward your 30-piece per-trip cap before paying.",
+        "Keep total duty-free alcohol purchases within 1,500 ml per trip, and also check your home country's inbound alcohol allowance if flying internationally out of Hainan.",
+        "Verify your remaining annual CNY 100,000 balance at checkout before purchasing luxury items, as any excess value or quantity incurs import tax."
+      ],
+      "pitfalls_or_warnings": [
+        "不要忽视化妆套装“按内含单品件数计算”的规则——买6个5件套就已用满30件单次限额。",
+        "直接从海南飞往海外的“离岛且离境”旅客，买到的免税商品虽在海南免税放行，抵达目的国机场时仍须遵守目的国海关自身的入境免税额度规定。"
+      ],
+      "structured_facts": {
+        "cosmetics_per_trip_limit_pieces": 30,
+        "cosmetics_gift_set_counting_rule": "按包装内所含实际商品件数计算",
+        "mobile_phones_per_trip_limit_units": 4,
+        "alcohol_per_trip_limit_ml": 1500,
+        "excess_handling_rule": "超出免税额度或数量限制部分经海关审核照章征收进境物品进口税",
+        "mini_drone_specific_unit_cap_pdf_detail": null
+      },
+      "sources": [
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5243696/5243696/files/%E7%A6%BB%E5%B2%9B%E5%85%8D%E7%A8%8E%E5%95%86%E5%93%81%E5%93%81%E7%B1%BB%E5%8F%8A%E6%AF%8F%E4%BA%BA%E6%AF%8F%E6%AC%A1%E8%B4%AD%E4%B9%B0%E6%95%B0%E9%87%8F%E8%8C%83%E5%9B%B4.pdf",
+          "publisher": "国家税务总局法规库（财政部/海关总署/税务总局官方附件PDF）",
+          "tier": "S1",
+          "excerpt": "官方权威附表明确47类海南离岛免税商品明细及化妆品30件、手机4部、酒类1,500毫升等每人每次限购数量。"
+        },
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202510/17/538615/article.html",
+          "publisher": "中国政府网（公告2025年第9号）",
+          "tier": "S1",
+          "excerpt": "明确2025年11月1日起执行新版47类离岛免税商品品类及每人每次购买数量范围附件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "mini_drone_specific_unit_cap_pdf_detail"
+      ]
+    },
+    {
+      "id": "dutyfree.hainan.pickup-modes-for-foreign-passports",
+      "domain": "payments_tax_shopping",
+      "subtopic": "hainan_pickup_methods",
+      "cities": [
+        "sanya",
+        "haikou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍持护照旅客海南离岛免税提货方式全解（口岸提货、即购即提、担保即提与离境限制）",
+      "title_en": "Hainan Duty-Free Pickup Modes for Foreign Passport Holders: Port Pickup, Buy & Take, Guarantee & Take",
+      "summary_zh": "海南离岛免税提供多种提货方式，但外籍旅客必须严格区分自身行程类型（离岛赴中国内地 vs 从海南直接离境赴海外）：（1）口岸指定区域提货（最通用）：免税店将商品送至离岛机场、火车站或港口隔离区指定提货点，旅客凭护照与购物凭证现场提取并一次性随身携带离岛——根据2025年第9号公告，“离岛且离境旅客”（直接飞往海外/港澳台）仅限采用此口岸指定区域提货方式；（2）“即购即提”（仅限赴内地离岛旅客，公告2023年第25号）：购买单价不超过2万元（不含）且在海关指定清单内的日用消费品，付完款可当场拿走，离岛时免海关核验；（3）“担保即提”（赴内地离岛旅客）：单价5万元（含）以上高档大件商品，向海关提交相当于进口税的担保金后现场提货，离岛时经海关核验未使用商品后退还担保金。",
+      "summary_en": "Hainan Offshore Duty-Free offers multiple pickup channels, but foreign visitors must match their departure route: (1) Airport/Port/Station Isolation-Area Pickup—the universal default, and per Announcement No. 9 [2025] the ONLY permitted pickup mode for 'departing Hainan and exiting China' international passengers, who collect orders airside/portside with their passport and shopping voucher; (2) 'Buy & Take' (即购即提, Announcement No. 25 [2023])—for passengers flying/sailing to mainland China buying eligible everyday items priced under CNY 20,000, allowing immediate in-store pickup with no exit customs check; and (3) 'Guarantee & Take' (担保即提)—for items priced at CNY 50,000+, allowing immediate pickup after posting an import-tax deposit refundable upon exit customs verification of the unused item.",
+      "applicability": {
+        "who": "持外国护照在海南离岛免税店购物的外籍旅客",
+        "when": "免税店下单结算选择提货方式时及离岛当日",
+        "conditions": [
+          "选择机场/港口隔离区提货须留意免税店的截单时间（通常至少在航班起飞前数小时，三亚/海口跨城提货需更早下单，具体以门店公告为准）",
+          "“离岛且离境旅客”（直接从海南飞海外/港澳台）依法仅能在机场/港口码头指定区域提货，不得选用即购即提、担保即提或邮寄送达"
+        ],
+        "limitations": [
+          "“邮寄送达”仅限收件地址位于海南省外中国内地地址且收件人、支付人与购买人须均为旅客本人，不寄往海外地址",
+          "三亚凤凰/海口美兰机场各免税店最新提前下单截止小时数未在本次法规原文中固定，以现场门店实时公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如果你从海南乘国内航班/轮渡/火车前往中国内地其他城市（如飞上海、北京、广州）：购买2万元以下清单内商品（如化妆品、香水、箱包、手表、手机等）可直接选“即购即提”当场带走；其他大件或高价品选“机场/港口隔离区提货”或“担保即提”。",
+        "如果你直接从海口或三亚乘国际航班/邮轮飞离中国（离岛且离境）：下单时按规定选择“机场/港口指定区域提货”，并在离岛当日携带护照原件、登机牌与购物凭证提前到隔离区免税提货处排队领取。",
+        "选择机场提货时务必提前确认各免税店对本场航班的截单截止时间（同城一般提前数小时、异地机场提货往往需提前1天），切忌起飞前临时下单。"
+      ],
+      "actionable_steps_en": [
+        "If departing Hainan for another mainland Chinese city (e.g., Beijing or Shanghai), you may choose 'Buy & Take' (即购即提) for eligible items priced under CNY 20,000, or standard airport/port isolation pickup (or 'Guarantee & Take' for CNY 50,000+ items).",
+        "If flying or sailing directly out of China from Hainan, select airport/port designated-area pickup (the only permitted option for international exiters) and bring your passport, boarding pass, and shopping voucher to the airside pickup desk early.",
+        "Always check the store's order cutoff time for your departure airport—cross-city orders (e.g., shopping in Sanya but flying out of Haikou) require much earlier cutoff deadlines."
+      ],
+      "pitfalls_or_warnings": [
+        "选择“担保即提”购买5万元以上高价品后，严禁在海南岛内拆封使用，且离岛时必须主动到海关指定核验点交验实物，否则担保金不予退还！",
+        "高峰节假日（如春节、寒暑期）三亚凤凰与海口美兰机场隔离区免税提货窗口排队长龙常见，务必至少多预留45–60分钟。"
+      ],
+      "structured_facts": {
+        "outbound_international_only_pickup_mode": "仅限机场、港口码头指定区域提货并一次性随身携带离境",
+        "buy_and_take_price_ceiling_cny": 20000,
+        "guarantee_and_take_price_floor_cny": 50000,
+        "mail_delivery_overseas_allowed": false,
+        "airport_pickup_cutoff_hours_by_store": null
+      },
+      "sources": [
+        {
+          "url": "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/jckss/202303/t466610.html",
+          "publisher": "国家税务总局上海市税务局官网（海关总署/财政部/税务总局公告2023年第25号）",
+          "tier": "S1",
+          "excerpt": "官方全文规定海南离岛免税新增“即购即提”（单价不含2万元以下清单内商品）与“担保即提”（单价含5万元以上商品提交进口税担保）两种提货方式。"
+        },
+        {
+          "url": "https://app.www.gov.cn/govdata/gov/202510/17/538615/article.html",
+          "publisher": "中国政府网（财政部/海关总署/税务总局公告2025年第9号）",
+          "tier": "S1",
+          "excerpt": "明确“离岛且离境旅客”凭购物凭证仅能在机场、港口码头指定区域提货并一次性随身携带离岛。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "airport_pickup_cutoff_hours_by_store"
+      ]
+    },
+    {
+      "id": "dutyfree.hainan.ftp-closure-2025-and-anti-daigou-redline",
+      "domain": "payments_tax_shopping",
+      "subtopic": "hainan_ftp_closure_and_anti_smuggling",
+      "cities": [
+        "sanya",
+        "haikou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "海南自贸港2025年12月18日全岛封关后离岛免税政策延续与严禁“套代购”法律红线",
+      "title_en": "Post-Dec 18, 2025 Hainan FTP Island-Wide Customs Closure Continuity & Strict Anti-Resale ('Taodaigou') Ban",
+      "summary_zh": "海南自由贸易港已于2025年12月18日正式启动全岛封关运作，实行“一线放开、二线管住、岛内自由”的海关特殊监管制度。全岛封关运作后，面向国内外旅客的海南离岛免税购物政策继续保留并叠加2025年11月新政持续实施（10万元额度、47类商品等不变）。同时，海关、公安与司法机关持续严厉打击利用离岛免税额度进行有偿代买、转售牟利的“套代购”走私违法犯罪——外籍旅客严禁出借本人护照、行程信息或免税额度帮他人代购转卖，违者将面临没收商品、追缴税款、暂停离岛免税购物资格、失信惩戒乃至刑事追责。",
+      "summary_en": "Hainan Free Trade Port officially launched island-wide special customs operations on December 18, 2025 ('freer access at the first line, regulated control at the second line, free flow within the island'). The Hainan Offshore Duty-Free policy for both domestic and foreign visitors remains fully in force alongside its November 2025 upgrades. At the same time, China Customs and judicial authorities strictly prosecute 'taodaigou' (using personal duty-free quotas to buy for resale or lending one's passport/quota for a fee)—offenders face confiscation, back taxes, multi-year bans from Hainan duty-free shopping, credit penalties, and potential criminal smuggling prosecution.",
+      "applicability": {
+        "who": "所有在海南旅游消费或被陌生人/导游搭讪请求“帮忙刷额度带货”的外籍旅客",
+        "when": "2025年12月18日全岛封关后全年适用",
+        "conditions": [
+          "海南离岛免税商品法定属性为“消费者个人使用的最终商品”，不得进入国内市场再次销售"
+        ],
+        "limitations": [
+          "海南全岛封关后关于自贸港其他企业级“零关税”进口货物与个人旅客离岛免税属于两套不同海关监管体系，普通观光游客切勿混淆"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在海南旅游时，所有离岛免税消费均须由本人亲自使用本人护照、本人支付工具购买并仅供个人自用或合理馈赠亲友。",
+        "遇到机场、免税城外或社交群组中任何陌生人提出“付报酬借用你的护照/免税额度买化妆品或手机”或“免费包机票住宿条件是帮忙提货”，必须立即严词拒绝并远离。",
+        "保留个人离岛免税购物电子/纸质凭证，离岛进内地经“二线”口岸时如实配合海关监管。"
+      ],
+      "actionable_steps_en": [
+        "Use your passport and Hainan duty-free quota exclusively for genuine personal purchases paid by yourself.",
+        "Immediately refuse any stranger, tout, or online offer promising cash, discounts, or 'free trips' in exchange for borrowing your passport/quota or picking up duty-free bags for someone else.",
+        "Retain your official duty-free receipts and cooperate truthfully with Customs inspection when departing Hainan."
+      ],
+      "pitfalls_or_warnings": [
+        "中国司法实践对有偿出借离岛免税额度或帮人代提转卖（“套代购”）已多次追究走私普通货物物品罪刑事责任——外籍人士同样适用中国刑法与海关法，绝不可心存侥幸！",
+        "不要被“全岛封关后海南离岛免税已经取消”的网络谣言误导，截至2026年底10万元离岛免税政策与47类目录仍在持续执行。"
+      ],
+      "structured_facts": {
+        "hainan_ftp_island_closure_date": "2025-12-18",
+        "offshore_duty_free_continued_post_closure": true,
+        "secondary_resale_prohibited": true,
+        "quota_lending_illegal_smuggling_risk": true,
+        "administrative_ban_years_for_violation": 3
+      },
+      "sources": [
+        {
+          "url": "https://www.ndrc.gov.cn/wsdwhfz/202512/t20251224_1402604.html",
+          "publisher": "国家发展和改革委员会官网（2025年12月24日）",
+          "tier": "S1",
+          "excerpt": "官方确认海南自由贸易港于2025年12月18日正式启动全岛封关运作，实施“一线放开、二线管住、岛内自由”制度。"
+        },
+        {
+          "url": "https://www.court.gov.cn/xinshidai/xiangqing/484411.html",
+          "publisher": "中华人民共和国最高人民法院官网",
+          "tier": "S1",
+          "excerpt": "权威阐述海南自贸港封关运作法治保障及严厉打击离岛免税“套代购”走私的司法红线。"
+        },
+        {
+          "url": "https://online.customs.gov.cn/static/pages/guides/000629015000/000629015000.html",
+          "publisher": "海关总署互联网+政务服务平台",
+          "tier": "S1",
+          "excerpt": "明确离岛免税商品须为个人自用最终商品，严禁二次销售或违规参与套代购。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "dutyfree.downtown.five-ministry-policy-60-day-rule",
+      "domain": "payments_tax_shopping",
+      "subtopic": "downtown_duty_free_policy",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "xian",
+        "wuhan",
+        "tianjin",
+        "changsha",
+        "fuzhou",
+        "xiamen",
+        "qingdao",
+        "dalian",
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "财政部等五部门市内免税店新政（财关税〔2024〕19号）：60日内出境与“市内选购、口岸提货”",
+      "title_en": "Five-Ministry Downtown Duty-Free Policy (Document No. 19 [2024]): 60-Day Exit Window & Port Pickup Rule",
+      "summary_zh": "财政部、商务部、文化和旅游部、海关总署、税务总局联合印发《关于完善市内免税店政策的通知》（财关税〔2024〕19号，自2024年10月1日起施行）：规范现有北京、上海、青岛、大连、厦门、三亚等市内免税店并明确在广州、成都、深圳、天津、武汉、西安、长沙、福州8个城市各新设1家市内免税店。所有即将于60日（含）内搭乘航空运输工具或国际邮轮出境的旅客（含外籍及中国籍旅客），凭有效护照/出入境证件与已购出境机票/邮轮票，可享“市内提前购买、口岸出境隔离区提货并一次性携带出境”服务；市内免税店免税购物不设固定总金额封顶，但须符合海关个人合理自用规定。",
+      "summary_en": "Under the Five-Ministry Notice on Improving Downtown Duty-Free Shop Policies (Cai Guan Shui [2024] No. 19, effective October 1, 2024), China upgraded existing downtown duty-free stores (in Beijing, Shanghai, Qingdao, Dalian, Xiamen, Sanya, etc.) and approved one new downtown duty-free store each in eight cities: Guangzhou, Chengdu, Shenzhen, Tianjin, Wuhan, Xi'an, Changsha, and Fuzhou. Both foreign and Chinese travelers holding valid exit documents and confirmed international flight or cruise tickets departing within 60 days may purchase duty-free goods downtown and collect them inside the exit port's isolated departure area to carry directly abroad. No fixed RMB spending cap applies at checkout, subject to reasonable personal use and destination customs limits.",
+      "applicability": {
+        "who": "持有效出入境证件（含外国护照）且已购买60日（含）内离境国际机票或国际邮轮船票的境内外旅客",
+        "when": "2024年10月1日起施行，2025–2026年各城市新店陆续建成开业",
+        "conditions": [
+          "出境交通工具限定为“航空运输工具或国际邮轮”（不含普通跨境陆路汽车或未纳入指定口岸提货点的铁路口岸）",
+          "必须采用“市内提前购买、口岸出境隔离区提货”方式，免税商品不可在市内门店当场带走"
+        ],
+        "limitations": [
+          "旅客须确保购买城市与实际乘机/乘邮轮出境口岸设有配套的免税提货点，并留足商店配送至口岸的提前下单截单时间",
+          "市内免税店鼓励同时销售国潮国货与进口精品；部分门店内还划分了面向普通大众的“有税区”（有税区商品可当场带走且支持办理离境退税）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认自己已出票的国际离境航班或国际邮轮在未来60天以内，并随身携带本人有效护照原件及电子/纸质出境机票行程单前往市内免税店。",
+        "在市内免税店购物时分清“免税区（需核验护照机票、机场/邮轮口岸隔离区提货）”与“有税区（当场带走，可申请离境退税）”。",
+        "下单前向店员核实最晚配送截单时间（通常至少在出境航班起飞前数小时至24小时，视门店与机场距离而定）及口岸隔离区具体提货柜台位置。",
+        "离境当日过安检与边检后，凭护照、登机牌与购物凭证在口岸隔离区指定提货点一次性提取商品并直接携带出境。"
+      ],
+      "actionable_steps_en": [
+        "Bring your original valid passport and confirmed international air or cruise ticket departing within 60 days when visiting a Chinese downtown duty-free store.",
+        "Distinguish clearly between the store's 'Duty-Free Zone' (collected airside at your exit port—never handed over in-store) and any adjacent 'Tax-Paid Zone' (take-home goods eligible for standard Departure Tax Refund).",
+        "Confirm the exact order cutoff deadline and airside pickup desk location for your departure airport before paying.",
+        "On departure day, clear immigration and security, then present your passport, boarding pass, and pickup voucher at the airside pickup point to collect your items and take them abroad."
+      ],
+      "pitfalls_or_warnings": [
+        "不要指望在市内免税店“免税区”付完钱当场拿走商品在旅途中穿戴使用——法定必须经海关监管配送至出境口岸隔离区提取！",
+        "如果临时改签或取消国际航班，务必第一时间联系市内免税店客服变更提货航班或办理退货。"
+      ],
+      "structured_facts": {
+        "policy_document": "《关于完善市内免税店政策的通知》（财关税〔2024〕19号，2024年10月1日施行）",
+        "exit_ticket_window_days": 60,
+        "eligible_exit_modes": [
+          "国际航空航班",
+          "国际邮轮"
+        ],
+        "pickup_mode": "市内提前购买，口岸出境隔离区提货并一次性携带出境",
+        "fixed_rmb_purchase_cap": "无固定金额上限（须符合个人合理自用及目的国海关免税限额）",
+        "eight_new_approved_cities": [
+          "广州",
+          "成都",
+          "深圳",
+          "天津",
+          "武汉",
+          "西安",
+          "长沙",
+          "福州"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.mct.gov.cn/preview/whhlyqyzcxxfw/ss/202408/t20240828_954932.html",
+          "publisher": "中华人民共和国文化和旅游部官网（转发财关税〔2024〕19号）",
+          "tier": "S1",
+          "excerpt": "官方政策明确自2024年10月1日起在广州、成都、深圳、天津、武汉、西安、长沙、福州8市各新设1家市内免税店，销售对象为60日内出境中外旅客，实行市内购买口岸提货。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "dutyfree.downtown.city-rollout-2025-2026-coverage",
+      "domain": "payments_tax_shopping",
+      "subtopic": "downtown_duty_free_city_status",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "2025–2026重点城市市内免税店落地实况核实（北上广深成已落地/升级，杭州暂未列入首批8城）",
+      "title_en": "2025–2026 Downtown Duty-Free Rollout Status: Shenzhen, Guangzhou, Chengdu, Shanghai, Beijing vs. Hangzhou",
+      "summary_zh": "截至2025年底至2026年，五部门市内免税店新政已在重点入境门户城市密集开业落地：深圳首家市内免税店于2025年8月26日在福田区深业上城开业；广州首家市内免税店于2025年8月26日在天河CBD广州友谊国金商店开业；成都首家市内免税店于2025年9月25日在锦江区春熙路仁恒置地广场开业；上海国药中服市内免税店于2025年12月27日在静安区南京西路商圈重装启幕。北京原有市内免税与首都机场口岸免税体系持续升级推进；而杭州并未列入财关税〔2024〕19号首批8个新设城市名单，赴杭外籍旅客在市区采购主要使用“离境退税（含即买即退）”并可于杭州萧山机场（HGH T4）使用口岸免税店。",
+      "summary_en": "By late 2025–2026, flagship downtown duty-free stores under China's five-ministry policy opened across major hubs: Shenzhen's first store opened August 26, 2025 at UpperHills (Futian); Guangzhou's first store opened August 26, 2025 at Guangzhou Friendship IFC (Tianhe CBD); Chengdu's first store opened September 25, 2025 at Yanlord Landmark (Chunxi Road); and Shanghai's CNSC Downtown Duty-Free reopened December 27, 2025 in Jing'an (West Nanjing Road). Beijing continues upgrading its downtown and airport duty-free network. Importantly, Hangzhou was NOT among the eight newly designated cities in Document No. 19 [2024]—foreign visitors in Hangzhou should use downtown Departure Tax Refund shops and Hangzhou Xiaoshan Airport (HGH T4) duty-free stores.",
+      "applicability": {
+        "who": "计划在北京、上海、广州、深圳、成都、杭州核心商圈逛免税店的出境旅客",
+        "when": "2025年8月–12月密集开业并在2026年常态化运营（城市扩张名单随部委后续批复动态更新）",
+        "conditions": [
+          "深圳、广州、成都、上海新开/重装市内免税店普遍采取“免税区（60日内出境口岸提货）+有税区（面向所有消费者，支持离境退税/即买即退）”双轨模式，并设有国潮文创与科技精品专区"
+        ],
+        "limitations": [
+          "北京现有市内免税店新址重装进展及杭州未来是否获批增设市内免税店属于动态政策事项，相关字段标为null待复核",
+          "具体各店当日营业时间与最晚机场提货截单时间请以到店前官方查询为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "深圳出发（经SZX机场等）旅客可前往福田区深业上城市内免税店；广州出发（经CAN机场）可前往天河区广州友谊国金商店市内免税店；成都出发（经TFU机场）可前往锦江区春熙路仁恒置地广场市内免税店；上海出发（经PVG/SHA）可前往静安区南京西路商圈国药中服市内免税店。",
+        "行程在杭州但希望享受免税/退税的外籍旅客，切勿空跑寻找尚未批复开业的“杭州市内免税店”，应直接选择杭州官方离境退税商店并在萧山机场T4免税区补购。",
+        "到店前先确认自己出境机场是否在所逛市内免税店的指定口岸提货范围内（通常限同城国际机场/邮轮港提货）。"
+      ],
+      "actionable_steps_en": [
+        "Visit the official downtown duty-free locations matching your exit city: UpperHills in Futian (Shenzhen), Guangzhou Friendship IFC in Tianhe (Guangzhou), Yanlord Landmark on Chunxi Road (Chengdu), or CNSC West Nanjing Road in Jing'an (Shanghai).",
+        "If visiting Hangzhou, rely on downtown Departure Tax Refund (TAX FREE) stores and Hangzhou Xiaoshan Airport (HGH T4) airside duty-free rather than searching for an unapproved downtown duty-free mall.",
+        "Always confirm before buying that your departure airport/cruise terminal is a supported pickup point for that specific downtown store."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在A城市市内免税店购买免税商品却期望在B城市机场提货——市内免税店免税商品通常仅配送至本市指定国际口岸隔离区提货点！",
+        "以上所列门店均为五部门新政下各城市唯一或首批政府官宣落地的合规市内免税运营场所，本知识库不涉及任何商业返佣。"
+      ],
+      "structured_facts": {
+        "shenzhen_store_verified": "深圳福田区深业上城（2025年8月26日开业）",
+        "guangzhou_store_verified": "广州天河区CBD广州友谊国金商店（2025年8月26日开业）",
+        "chengdu_store_verified": "成都锦江区春熙路仁恒置地广场（2025年9月25日开业）",
+        "shanghai_store_verified": "上海静安区南京西路商圈国药中服市内免税店（2025年12月27日重装启幕）",
+        "hangzhou_in_2024_no19_8_city_list": false,
+        "hangzhou_downtown_df_opening_date": null,
+        "beijing_new_downtown_df_flagship_status_2026": null
+      },
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12348849.html",
+          "publisher": "深圳市人民政府官网（2025年8月）",
+          "tier": "S1",
+          "excerpt": "官方发布深圳首家市内免税店于2025年8月26日在福田区深业上城正式开业，融合免税、退税与有税模式。"
+        },
+        {
+          "url": "https://czj.gz.gov.cn/gkmlpt/content/10/10419/post_10419558.html",
+          "publisher": "广州市财政局官网（2025年8月）",
+          "tier": "S1",
+          "excerpt": "官方通报广州首家市内免税店于2025年8月26日在天河CBD广州友谊国金商店开业。"
+        },
+        {
+          "url": "https://www.cdfg.com.cn/cheng-du-shou-jia-shi-nei-mian-shui-dian-zheng-shi-jie-mu-zhu-li-guo-ji-xiao-fei-zhong-xin-cheng-shi/7976.html",
+          "publisher": "中国免税品（集团）有限责任公司官网（2025年9月25日）",
+          "tier": "S1",
+          "excerpt": "官宣四川成都首家市内免税店于2025年9月25日在春熙路仁恒置地广场正式开业。"
+        },
+        {
+          "url": "https://www.jingan.gov.cn/rmtzx/003008/003008004/20251230/0b59cc98-d7bc-49f9-8454-0815fab5d362.html",
+          "publisher": "上海市静安区人民政府官网（2025年12月30日）",
+          "tier": "S1",
+          "excerpt": "官方报道国药中服上海市内免税店于2025年12月27日在静安南京西路商圈重装开业。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hangzhou_downtown_df_opening_date",
+        "beijing_new_downtown_df_flagship_status_2026"
+      ]
+    },
+    {
+      "id": "dutyfree.customs.inbound-personal-allowance-and-arrival-df",
+      "domain": "payments_tax_shopping",
+      "subtopic": "customs_inbound_value_allowances",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国海关进境个人物品限值与口岸进境免税店额度：外籍非居民2,000元 vs 居民5,000/8,000元",
+      "title_en": "China Customs Inbound Duty-Free Value Limits: CNY 2,000 for Foreign Non-Residents vs. CNY 5,000/8,000 for Residents",
+      "summary_zh": "根据中国海关总署进境行李物品现行监管规定，进境旅客携带个人合理自用物品的免税限值严格区分“非居民旅客”与“居民旅客”：（1）外籍等进境非居民旅客携带“拟留在中国境内”的个人物品（如送给中国亲友的礼品），总值在2,000元人民币以内（含）予以免税放行（旅途中随身使用并在离境时原物带出的个人相机、笔记本电脑等属于暂时进境自用物品，超价值需如实申报以备复带出境）；（2）自其他国家/地区进境的中国居民旅客免税额度为5,000元人民币，如在设有口岸进境免税店的口岸购物，可额外增加3,000元（合计总值不超过8,000元人民币）；（3）自香港、澳门进境且年满18周岁的居民旅客免税额度为12,000元人民币（含口岸进境免税店合计15,000元）。",
+      "summary_en": "China Customs enforces different inbound duty-free value caps for non-residents versus Chinese residents: (1) Foreign non-resident travelers carrying personal articles intended to remain inside China (such as gifts for hosts or friends) receive a CNY 2,000 duty-free allowance—higher-value personal gear brought strictly for temporary use during the trip and taken back out should be declared if exceeding thresholds; (2) Chinese residents arriving from overseas countries have a CNY 5,000 allowance, plus up to CNY 3,000 additional at airport arrival duty-free shops (CNY 8,000 combined); and (3) adult Chinese residents entering from Hong Kong or Macao have a CNY 12,000 allowance (CNY 15,000 combined with arrival duty-free).",
+      "applicability": {
+        "who": "所有乘国际航班、轮船或陆路口岸进入中国大陆的中外旅客",
+        "when": "抵达中国入境口岸通过海关行李查验通道（红/绿通道）时",
+        "conditions": [
+          "超出规定免税限值但仍属合理自用的物品，仅对超出部分征收关税、增值税、消费税；但不可分割的单件高价物品（如单只高价手表、箱包）须全额征税",
+          "经常出入境人员（15日内进境超过1次）及未满18周岁未成年人仅免税放行旅途必需物品"
+        ],
+        "limitations": [
+          "机场口岸“进境免税店”主要面向抵达中国后消费，其3,000元叠加免税额政策系针对进境居民旅客设置；外籍非居民旅客拟留境内的免税总值上限仍按2,000元人民币核定"
+        ]
+      },
+      "actionable_steps_zh": [
+        "外籍旅客赴华探亲或商务拜访携带打算留在中国境内的伴手礼时，确保礼品总价值控制在2,000元人民币以内；若超过2,000元，入境时主动选择红色“申报通道（Goods to Declare）”依法纳税放行。",
+        "携带高价值自用专业器材（如高端单反相机、镜头、贵重仪器）入境且计划离境时带回本国者，建议入境走红色通道主动书面申报登记，避免出境或复入境时产生归属争议。",
+        "若未携带任何超限额、禁限物品或需申报现钞，直接走绿色“无申报通道（Nothing to Declare）”有序通关。"
+      ],
+      "actionable_steps_en": [
+        "When bringing gifts intended to stay in China as a foreign non-resident visitor, keep their combined value at or below CNY 2,000—or declare them voluntarily in the Red Channel (Goods to Declare) and pay applicable duty.",
+        "If bringing expensive professional equipment you plan to take back out of China, consider declaring it at the Red Channel upon arrival so its temporary import status is documented.",
+        "If you carry nothing exceeding personal allowances, restricted lists, or cash thresholds, proceed through the Green Channel (Nothing to Declare)."
+      ],
+      "pitfalls_or_warnings": [
+        "许多外籍旅客误把适用于中国居民的“5,000元/8,000元”额度当成自己的额度——外籍非居民拟留境内的免税限额是2,000元人民币！",
+        "单件不可分割的高价值礼品（例如价值5,000元的单瓶名酒或单一皮具）若超限额，海关将按全额价格而非超出部分征税。"
+      ],
+      "structured_facts": {
+        "non_resident_gifts_remaining_in_china_limit_cny": 2000,
+        "resident_overseas_limit_cny": 5000,
+        "resident_with_arrival_duty_free_total_cny": 8000,
+        "resident_hk_macao_adult_limit_cny": 12000,
+        "resident_hk_macao_with_arrival_df_total_cny": 15000,
+        "indivisible_single_item_over_limit_rule": "不可分割的单件物品超出免税限值须全额征税",
+        "frequent_traveler_definition": "15日以内进境超过一次"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-CustomsRegulations/20231212/9a3c7f512d464e0798be3fc76c8dd6f2.html",
+          "publisher": "上海市人民政府英文官网（中国海关进境通关指南）",
+          "tier": "S1",
+          "excerpt": "官方清晰列出非居民旅客拟留境内个人物品2,000元限值、中国居民5,000元限值以及红/绿通道申报规则。"
+        },
+        {
+          "url": "https://npc.chinaport.gov.cn/npcdeclhome/home/pages/notice/%E7%AE%A1%E9%99%90%E7%9B%AE%E5%BD%95.html",
+          "publisher": "中国国际贸易单一窗口（海关总署进出境管制法规指引）",
+          "tier": "S1",
+          "excerpt": "公开中国海关进出境旅客行李物品分类监管及申报规定。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "dutyfree.customs.alcohol-and-tobacco-limits",
+      "domain": "payments_tax_shopping",
+      "subtopic": "customs_alcohol_tobacco_quotas",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国海关进出境免税烟酒限额（一般国际400支/1.5升 vs 港澳200支/0.75升）",
+      "title_en": "China Customs Duty-Free Tobacco & Alcohol Limits (400 Cigarettes / 1.5L General vs. 200 / 0.75L HK/Macao)",
+      "summary_zh": "中国海关对进境成年旅客（年满18周岁）携带烟草制品与酒精饮料实行严格免税限量管理：（1）自港澳以外其他国家和地区进境的普通旅客：免税限带香烟（含加热卷烟）400支（或雪茄20支/部分历史英文页仍载旧口径100支，请以最新2024年底海关总署公告为准，或烟丝500克），以及酒精含量12度（含）以上的酒精饮料1,500毫升（1.5升）；（2）自香港、澳门进境的旅客：免税限量减半，为香烟200支（或雪茄10支/烟丝250克）及12度以上酒精饮料750毫升（0.75升）；（3）15日内多次往返的经常出入境人员与未满18周岁未成年人受到更严限制（未成年人不享烟酒免税额度）。",
+      "summary_en": "China Customs applies strict duty-free quotas to adult inbound travelers (aged 18+): (1) Arriving from overseas countries outside Hong Kong/Macao: up to 400 cigarettes (including heated tobacco) or 500 g tobacco (note: cigar limits were updated under late-2024 Customs measures—confirm exact cigar/e-cigarette piece limits before carrying cigars or vapes) plus up to 1,500 ml (1.5 L) of alcoholic beverages at 12% ABV or above; (2) Arriving from Hong Kong or Macao: half allowance—200 cigarettes and 750 ml (0.75 L) of alcohol >=12% ABV; (3) Minors under 18 receive zero tobacco/alcohol allowance, and frequent travelers (more than once in 15 days) face sharply reduced limits.",
+      "applicability": {
+        "who": "进入中国大陆（或经香港/澳门口岸转入内地）的外籍及中国籍旅客",
+        "when": "入境中国口岸海关查验及购买机场免税烟酒时",
+        "conditions": [
+          "出境时在机场出境免税店购买烟酒不受中国入境限额约束，但必须严格遵守抵达目的国（如新加坡、澳大利亚、美国、欧盟、日本等）的海关免税烟酒限额",
+          "旅客随身带入的免税烟酒总价值同时计入个人整体免税限额"
+        ],
+        "limitations": [
+          "上海英文旧版指南（2023年12月）仍写雪茄100支，而2024年底《进境物品关税、增值税、消费税征收办法》配套规定将雪茄免税额调整为20支（港澳10支）并对电子烟设专项限量——本条目已显式标明该口径差异（conflicts），携带雪茄或电子烟前务必按最新公告执行"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从欧美、日韩、东南亚等非港澳直飞进入中国大陆时，随身及机场免税购买的烟酒控制在400支香烟（2条）和1,500毫升12度以上烈酒/葡萄酒（常见为两瓶750毫升）以内。",
+        "若行程经由香港或澳门入境中国内地（如飞抵香港后乘高铁/渡轮/大巴过深圳湾或福田口岸），务必按“自港澳进境”减半标准控制在200支香烟（1条）和750毫升酒类（1瓶）以内！",
+        "超出上述免税限量但属合理自用的，必须走红色申报通道主动申报并缴纳税款；切勿心存侥幸走无申报绿通道。"
+      ],
+      "actionable_steps_en": [
+        "When flying directly into mainland China from overseas (outside Hong Kong/Macao), stay within 400 cigarettes (2 cartons) and 1,500 ml of alcohol >=12% ABV (typically two 750 ml bottles).",
+        "If entering mainland China via Hong Kong or Macao (by rail, ferry, or land port), follow the halved Hong Kong/Macao limit: 200 cigarettes (1 carton) and 750 ml (1 bottle) of alcohol.",
+        "If carrying quantities above the duty-free quota for personal use, declare them proactively in the Red Channel and pay applicable duties rather than risking seizure in the Green Channel."
+      ],
+      "pitfalls_or_warnings": [
+        "高频踩坑：不少海外旅客先飞抵香港玩两天，在机场免税店买了2瓶威士忌和2条烟，随后过境深圳时因适用“港澳进境750毫升/200支”减半标准而被海关拦下补税或退运！",
+        "电子烟（烟具及烟弹/烟油）同样纳入中国海关专项限量监管（常见为烟具2个、烟弹/烟液有严格容量上限），切勿成箱携带入境。"
+      ],
+      "structured_facts": {
+        "general_inbound_cigarettes_limit": 400,
+        "general_inbound_alcohol_12abv_limit_ml": 1500,
+        "hk_macao_inbound_cigarettes_limit": 200,
+        "hk_macao_inbound_alcohol_12abv_limit_ml": 750,
+        "minors_under_18_allowed": false,
+        "frequent_traveler_15days_alcohol_allowed": false,
+        "vape_exact_cartridge_limit_2026": null
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-CustomsRegulations/20231212/9a3c7f512d464e0798be3fc76c8dd6f2.html",
+          "publisher": "上海市人民政府英文官网（中国海关进境指南）",
+          "tier": "S1",
+          "excerpt": "官方明确一般国际进境旅客400支香烟、500克烟丝及1,500毫升12度以上酒精饮料免税限量与红通道申报义务。"
+        },
+        {
+          "url": "https://ka.sz.gov.cn/ztzl/yhkayshjrgcs/news/content/post_12284067.html",
+          "publisher": "深圳市人民政府口岸办公室官网",
+          "tier": "S1",
+          "excerpt": "发布经深圳口岸（含港澳方向）通关旅客携带限量物品与合规申报须知。"
+        }
+      ],
+      "conflicts": [
+        "雪茄免税限量存在新旧口径差异：2023年上海英文门户旧版页面仍列100支，而2024年底海关总署新配套征收办法已调整为一般旅客20支（自港澳10支），请以海关总署最新现行标准从严掌握。"
+      ],
+      "needs_recheck_fields": [
+        "vape_exact_cartridge_limit_2026"
+      ]
+    },
+    {
+      "id": "dutyfree.customs.cash-declaration-20k-rmb-5k-usd",
+      "domain": "payments_tax_shopping",
+      "subtopic": "customs_cash_declaration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "semiannual",
+      "title_zh": "中国海关进出境现金铁律：人民币现钞20,000元硬上限与外币等值5,000美元申报线",
+      "title_en": "China Customs Cash Limits: Hard CNY 20,000 RMB Ceiling & USD 5,000 Foreign Currency Declaration Threshold",
+      "summary_zh": "根据《中华人民共和国国家货币出入境管理办法》、中国人民银行与国家外汇管理局及中国海关总署规定：（1）人民币现钞：无论入境还是出境，每人每次最多仅可携带20,000元人民币现钞——这是法定绝对最高限额（并非“申报即可无限带”），超额携带海关不予放行并可能处罚；（2）外币现钞（美元、欧元、英镑、日元、港币等折合美元合计）：入境携带无上限，但折合超过5,000美元须主动走红色通道向海关书面申报；出境携带在等值5,000美元以内免证放行，等值5,000至10,000美元（含）须凭银行签章的《携带外汇出境许可证》（或最近一次入境时的海关书面申报单原件）放行，超过10,000美元原则上不得携带出境（特殊情形须外汇局审批）。",
+      "summary_en": "Under PBOC, SAFE, and China Customs currency regulations: (1) RMB Cash—both inbound and outbound travelers face a strict statutory ceiling of CNY 20,000 per person per trip (this is a hard cap, NOT merely a declaration threshold; excess RMB cannot be cleared simply by declaring it); (2) Foreign Currency Cash (combined across all non-RMB notes converted to USD)—inbound has no upper cap, but amounts exceeding the equivalent of USD 5,000 MUST be declared in writing at the Red Channel; outbound up to USD 5,000 requires no permit, USD 5,000–10,000 requires a bank-issued Carrying Foreign Exchange Permit (携带证) or the prior inbound Customs declaration slip, and exceeding USD 10,000 is generally prohibited without SAFE branch approval.",
+      "applicability": {
+        "who": "所有进出中国大陆口岸的中外旅客",
+        "when": "经国际机场、港口或深港/珠澳陆路口岸出入境通关时",
+        "conditions": [
+          "15天内多次往返或当天多次往返的频繁出入境旅客，外币现钞出境免证额度大幅收紧（例如15天内第二次及以上出境通常限等值1,000美元以内）",
+          "如果入境时带了超5,000美元外币并做了海关书面申报，离境时可凭该份加盖海关验讫章的申报单原件将未花完的原外币复带出境"
+        ],
+        "limitations": [
+          "上述限额仅针对实体纸币/硬币现钞，不限制旅客携带境外银行卡或移动支付账户内资金"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出入境时盘点钱包与行李中全部人民币纸币总额，确保绝对不超过20,000元人民币（特别注意机场离境退税若领了大额人民币现金，加原余钞别超20,000元！）。",
+        "如入境中国时随身携带折合超过5,000美元的外币现金，抵达口岸务必主动走红色“申报通道”填写《进出境旅客行李物品申报单》，并妥善保存海关盖章返还的旅客联直至离境。",
+        "出境时如需携带超过等值5,000美元的外币现金（且无入境申报单对应），须提前向存款或购汇银行申领《携带外汇出境许可证》，或改用银行电汇/银行卡结算。"
+      ],
+      "actionable_steps_en": [
+        "Count all RMB notes before both entering and leaving China to ensure you carry no more than CNY 20,000 total (watch out if collecting a large RMB cash tax refund at the airport on top of leftover pocket cash!).",
+        "If bringing more than USD 5,000 equivalent in foreign cash into China, proactively declare it at the Red Channel and keep the Customs-stamped copy until you exit.",
+        "Never attempt to exit China with more than USD 5,000 equivalent in foreign cash without either your prior inbound declaration slip or a bank/SAFE Carrying Permit."
+      ],
+      "pitfalls_or_warnings": [
+        "最大误区：把人民币20,000元当成“超了申报就行”的门槛——其实20,000元是国家货币出入境绝对限额，超额携带即使申报也不予放行！",
+        "未申报携带大额现金走绿色无申报通道被查获，将面临海关滞留调查及按违规金额比例处以罚款。"
+      ],
+      "structured_facts": {
+        "rmb_hard_cap_in_and_out_cny": 20000,
+        "rmb_exceeding_allowed_with_declaration": false,
+        "foreign_cash_inbound_declaration_threshold_usd": 5000,
+        "foreign_cash_outbound_no_permit_limit_usd": 5000,
+        "foreign_cash_outbound_bank_permit_range_usd": "5000-10000",
+        "foreign_cash_outbound_above_10k_requires": "国家外汇管理局分支局特批《携带证》（原则上不得携带）"
+      },
+      "sources": [
+        {
+          "url": "https://www.safe.gov.cn/tianjin/2024/0430/2466.html",
+          "publisher": "国家外汇管理局天津市分局官网（2024年4月30日）",
+          "tier": "S1",
+          "excerpt": "官方明确携带外币现钞进出境5,000美元、10,000美元分档及银行/外汇局《携带证》申领与多次往返限制规定。"
+        },
+        {
+          "url": "https://ka.sz.gov.cn/ztzl/yhkayshjrgcs/news/content/post_12284067.html",
+          "publisher": "深圳市人民政府口岸办公室官网",
+          "tier": "S1",
+          "excerpt": "权威提示进出境旅客人民币20,000元绝对上限及外币超5,000美元红通道申报义务。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-CustomsRegulations/20231212/9a3c7f512d464e0798be3fc76c8dd6f2.html",
+          "publisher": "上海市人民政府英文官网（海关进境指南）",
+          "tier": "S1",
+          "excerpt": "英文官方指南明确列示20,000元人民币与等值5,000美元外币现钞海关管制红线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "dutyfree.customs.cultural-relics-endangered-species-prohibitions",
+      "domain": "payments_tax_shopping",
+      "subtopic": "customs_prohibited_restricted_souvenirs",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "中国海关出境纪念品禁限红线：禁止象牙及濒危物种、文物出境须“火漆印”与许可证",
+      "title_en": "China Customs Export Prohibitions for Souvenirs: Zero Ivory/CITES Wildlife & Mandatory Wax Seal for Antiques",
+      "summary_zh": "依据《中华人民共和国禁止、限制进出境物品表》（海关总署令第43号）、《文物进出境审核管理办法》及CITES公约与《野生动物保护法》，外籍旅客在华购买艺术品、古玩或传统工艺纪念品出境时必须严守两条高压红线：（1）象牙及濒危野生动植物制品（含象牙雕件/字画象牙轴、犀角、穿山甲鳞片、玳瑁、红珊瑚、部分濒危红木与沉香等）除持有国家濒管办合法允许进出口证明书外，绝对禁止携带或邮寄进出境；（2）中国对珍贵文物禁止出境，一般文物（通常涉及1949年以前旧物等法定审核年代标准）限制出境——必须提前经文物进出境审核机构鉴定准许、加盖完好“文物出境火漆标识（火漆印）”并凭《文物出境许可证》交海关验放；建国后制作的现代工艺瓷器/字画复仿制品不属于文物范畴，保留正规发票即可自用合理携带。",
+      "summary_en": "Under GACC Order No. 43 (List of Prohibited and Restricted Articles), the Administrative Measures for Cultural Relics Entry/Exit Review, and CITES regulations, travelers buying souvenirs or art in China must observe two strict export red lines: (1) Ivory and endangered species products (ivory carvings/scroll rollers, rhino horn, pangolin, hawksbill tortoiseshell, protected coral/rosewood, etc.) are strictly prohibited from import/export without a valid CITES permit—violations trigger confiscation and criminal prosecution; (2) Precious cultural relics are banned from export and ordinary antiques/cultural relics are restricted—they MUST be pre-approved by a Cultural Relics Entry-Exit Review Office, stamped with an intact official wax seal (火漆印), and accompanied by a Cultural Relics Export Permit. Modern post-1949 crafts and museum replicas are not cultural relics and can be exported freely in reasonable personal quantities with receipts.",
+      "applicability": {
+        "who": "在华逛古玩市场（如潘家园、东台路旧货等）、艺术画廊、中药材店或瓷器工作室的外籍旅客",
+        "when": "购买高价值艺术品/古玩前及携带或邮寄离境时",
+        "conditions": [
+          "凡商家宣称为“清代/民国/百年老物件”的瓷器、玉器、字画、铜器或旧家具，出境前均须向省级文物进出境审核管理处申请鉴定核验",
+          "海运/空运邮寄或随身托运贵重中药材（如冬虫夏草、野山参、麝香成分制品等）亦受中国海关及目的国动植物检疫双重管制"
+        ],
+        "limitations": [
+          "即便某物品在中国合法允许出境（如部分传统草药或食品干货），抵达澳大利亚、新西兰、美国、欧盟等国时仍可能被目的国生物安全海关没收或罚款"
+        ]
+      },
+      "actionable_steps_zh": [
+        "绝对不要购买任何宣称含有象牙（包括“古董象牙”或“旧象牙画轴”）、犀角、玳瑁、虎骨、穿山甲、野生红珊瑚或来源不明的濒危动植物原料工艺品。",
+        "如果购买当代景德镇瓷器、现代书画或博物馆官方文创复仿制品，务必要求商家开具明确标注“现代工艺品/当代作品”的正规发票，避免出境海关误判为未经鉴定的文物。",
+        "如确实在合法文物商店购入拟携带出境的一般文物，必须由商店或本人提前送交当地国家文物局授权的文物进出境审核机构鉴定，确认加贴完好火漆印并取得《文物出境许可证》，出境走红色通道交海关查验。"
+      ],
+      "actionable_steps_en": [
+        "Never buy any item claimed to contain ivory (including 'antique' ivory or scroll rollers), rhino horn, tortoiseshell, pangolin, or uncertified CITES-listed timber/coral/wildlife materials.",
+        "When buying modern Jingdezhen ceramics, contemporary calligraphy, or museum replicas, obtain an official invoice clearly describing the piece as contemporary craft so Customs does not mistake it for an uncertified antique.",
+        "For any genuine antique from a licensed relic dealer, ensure it undergoes official Cultural Relics Entry-Exit Review, receives an intact red wax seal (火漆印) and Export Permit, and is declared in the Red Channel upon exit."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿轻信古玩摊贩“这是老物件但你塞行李箱里海关看不出来”的怂恿——私带未经鉴定许可的真文物出境涉嫌走私文物罪；而若对方卖的是现代做旧赝品，则属于消费欺诈！",
+        "购买含濒危动植物成分的传统纪念品或贵重中药材不仅违反中国海关出口管制，在欧美澳新入境时也极易触发高额检疫罚款。"
+      ],
+      "structured_facts": {
+        "ivory_and_cites_ban": "绝对禁止无证贸易、携带或邮寄进出境（查获即没收，情节严重追究刑事责任）",
+        "precious_cultural_relics_export": "严禁出境",
+        "ordinary_cultural_relics_requirement": "须经文物进出境审核机构鉴定准许、加盖完好火漆标识（火漆印）并持《文物出境许可证》交海关验放",
+        "modern_post_1949_crafts_status": "不属于文物范畴，合理自用可携带出境（建议保留发票，必要时可开具文物复仿制品证明）",
+        "customs_order_reference": "海关总署令第43号《中华人民共和国禁止、限制进出境物品表》"
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/bgt/gwywj2/201612/3773cd8b3f1d4d1881ada0c0f47f88d2.shtml",
+          "publisher": "国务院办公厅（国家卫健委政务公开转发：全面停止商业性加工销售象牙及制品通知）",
+          "tier": "S1",
+          "excerpt": "官方明确全面禁止商业性加工销售象牙及制品活动，严禁违法交易与携带。"
+        },
+        {
+          "url": "https://zwgk.mct.gov.cn/zfxxgkml/zcfg/bmgz/202012/t20201204_905298.html",
+          "publisher": "中华人民共和国文化和旅游部官网（《文物进出境审核管理办法》）",
+          "tier": "S1",
+          "excerpt": "法定明确文物出境审核程序、火漆标识（火漆印）加盖、《文物出境许可证》核发及复仿制品区分规则。"
+        },
+        {
+          "url": "https://npc.chinaport.gov.cn/npcdeclhome/home/pages/notice/%E7%AE%A1%E9%99%90%E7%9B%AE%E5%BD%95.html",
+          "publisher": "中国国际贸易单一窗口（海关总署令第43号管限目录）",
+          "tier": "S1",
+          "excerpt": "正式列明珍贵文物、濒危动植物禁止出境，一般文物、贵重中药材、金银及货币限制出境。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "dutyfree.community.tax-refund-vs-downtown-vs-hainan-choice",
+      "domain": "payments_tax_shopping",
+      "subtopic": "channel_comparison_community",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "sanya",
+        "haikou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "实操对比：离境退税（净退约9%）vs 市内免税店 vs 海南离岛免税，外籍旅客怎么选？",
+      "title_en": "Practical Traveler Comparison: Departure Tax Refund (~9% Net) vs. Downtown Duty-Free vs. Hainan Offshore Duty-Free",
+      "summary_zh": "结合Wikivoyage与中国跨境购物旅客社区2025–2026年实战经验，三种免退税体系定位截然不同：（1）常规“离境退税（含即买即退）”覆盖全国最多商场、品牌专卖店与国货名店（门槛仅200元），最适合采购中国本土国货精品、茶叶丝绸瓷器、数码产品及百货服饰，净省约9%（6%），但须在机场办理海关验核；（2）“市内免税店”（北上广深成等）最适合采购进口免税美妆、香水、洋酒与奢侈品，直接免去进口关税+消费税+增值税（折扣力度通常远超9%退税），且省去机场排队挑货压力，但仅限60日内乘国际航班/邮轮出境者且须在口岸隔离区提货；（3）“海南离岛免税”适合赴三亚/海口度假旅客，47类全免税且含国货退免税，但须实际进出海南岛。",
+      "summary_en": "Based on Wikivoyage and 2025–2026 cross-border traveler discussions, China's three tax-free channels serve distinct shopping needs: (1) Departure Tax Refund (including Instant Refund) has the widest store network nationwide from CNY 200 up—best for authentic Chinese brands, electronics, apparel, tea, silk, and ceramics (~9% net savings), requiring exit customs clearance; (2) Downtown Duty-Free Shops (Shanghai, Shenzhen, Guangzhou, Chengdu, etc.) are best for imported cosmetics, fragrance, spirits, and luxury goods because they strip out import duty, consumption tax, and VAT altogether—available only to international air/cruise exiters within 60 days with airside port pickup; and (3) Hainan Offshore Duty-Free gives vacationers in Sanya/Haikou deep duty-free savings across 47 categories up to CNY 100,000/year.",
+      "applicability": {
+        "who": "计划在华进行较大额度购物并希望最大化合法免退税优惠的境外自由行旅客",
+        "when": "行程规划与比价阶段",
+        "conditions": [
+          "高税率进口奢侈品或欧美日韩大牌美妆在免税店的价格优势通常显著大于普通有税商场退9%税，但在国内购买前仍应与旅客母国/中转机场免税价横向比价"
+        ],
+        "limitations": [
+          "属于S3社区综合经验与消费选型参考，单品实际标价、门店促销活动及汇率波动均会导致最终价差变化"
+        ]
+      },
+      "actionable_steps_zh": [
+        "买中国本土国货（茶、丝绸、瓷器、国产潮牌、国产数码/无人机）或百货专柜常规商品：优先找挂有“TAX FREE”标志的离境退税/即买即退商店，满200元即享净退约9%。",
+        "买进口免税美妆、香水、洋酒及精品箱包且将从深圳、广州、成都、上海等城市乘国际航班出境：可提前几天在市内免税店从容比价试色下单，离境日直接在机场隔离区提货登机（不占托运行李额，但仍须遵守航司手提件数与中转液体密封袋规定）。",
+        "无论选择哪种渠道，购买大牌进口商品前先用手机核对本国或中转枢纽（如香港/新加坡/仁川/东京）免税价，避免因中国含税专柜定价偏高而出现“退完9%仍比本国贵”的情况。"
+      ],
+      "actionable_steps_en": [
+        "For authentic Chinese products (tea, silk, Jingdezhen ceramics, domestic tech/fashion) and everyday department store shopping, use 'TAX FREE' departure/instant tax-refund stores (CNY 200 minimum, ~9% net return).",
+        "For imported cosmetics, fragrances, spirits, and luxury accessories when departing internationally from Shenzhen, Guangzhou, Chengdu, or Shanghai, shop calmly at a Downtown Duty-Free store and pick up airside after immigration (check connecting-flight liquid seal rules!).",
+        "Before buying international luxury or imported electronics in mainland China, compare the post-refund price against your home country or transit hub—imported brands sometimes carry higher mainland base prices even after a 9% refund."
+      ],
+      "pitfalls_or_warnings": [
+        "在机场隔离区提取市内免税店或海南免税店购买的超100毫升液体（香水、护肤品、酒水）后，如果后续还要在海外中转机场重新过安检，务必确保店员将其封入符合ICAO标准的防篡改透明免税液体袋（STEB）且把小票放于袋内可见位置，否则中转安检会直接没收！",
+        "切勿在行程最后一天临时冲进市内免税店，错过送货至机场的截单时间会导致无法下单。"
+      ],
+      "structured_facts": {
+        "departure_tax_refund_best_for": "全国广泛门店、满200元起、国货/服装/百货/数码（净退约9%/6%）",
+        "downtown_duty_free_best_for": "60日内国际航班/邮轮出境者购买进口免税美妆/酒水/精品（口岸提货，免关税+消费税+增值税）",
+        "hainan_offshore_best_for": "赴三亚/海口度假旅客，47类免税含6类国货（年额度10万元）",
+        "live_cross_channel_price_spread_pct": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravelpal/comments/1us9ou8/ultimate_guide_to_chinas_tourist_tax_refund/",
+          "publisher": "Reddit r/chinatravelpal 公开旅客攻略",
+          "tier": "S3",
+          "excerpt": "外籍旅客实测比较离境退税净回报率、机场动线与免税渠道选择心得。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "live_cross_channel_price_spread_pct"
+      ]
+    }
+  ]
+}
