@@ -86,12 +86,6 @@
       },
       "sources": [
         {
-          "url": "https://en.wikivoyage.org/wiki/China",
-          "publisher": "Wikivoyage",
-          "tier": "S3",
-          "excerpt": "Eastern and central China feature short, pleasant spring transitions ideal for sightseeing."
-        },
-        {
           "url": "https://en.bjhd.gov.cn/workinginhaidian/supportingservices/publicholidays/202512/t20251211_4797062.shtml",
           "publisher": "Beijing Haidian District Government",
           "tier": "S1",
@@ -302,12 +296,6 @@
           "excerpt": "Official 2027 Mid-Autumn (Sep 15) and National Day Golden Week (Oct 1-7) calendar."
         },
         {
-          "url": "https://en.wikivoyage.org/wiki/China",
-          "publisher": "Wikivoyage",
-          "tier": "S3",
-          "excerpt": "Autumn delivers the most comfortable nationwide sightseeing conditions across eastern, central, and northern China."
-        },
-        {
           "url": "https://www.reddit.com/r/chinatravel/comments/1vosu8j/trip_report_from_an_american_traveling_with/",
           "publisher": "Reddit r/chinatravel",
           "tier": "S3",
@@ -402,12 +390,6 @@
         }
       },
       "sources": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Harbin",
-          "publisher": "Wikivoyage",
-          "tier": "S3",
-          "excerpt": "Harbin January averages -24°C to -12°C, powering the Ice and Snow Sculpture Festival."
-        },
         {
           "url": "https://www.chinadaily.com.cn/a/202610/13/WS6acd984de4b06d4aa05627c4.html",
           "publisher": "China Daily",

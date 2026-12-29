@@ -4,7 +4,7 @@
   "total_domains": 8,
   "total_files": 31,
   "total_entries": 394,
-  "corpus_sha256": "1418e2d67986661cc0d9c4cb998bbe578b20f71c48de43d179f4d001ac1668c9",
+  "corpus_sha256": "7b7496df105d0c13cf13314cf2234a3090e916961f2c723dec4f301ea5a62792",
   "evidence_counts": {
     "official_fact": 255,
     "community_experience": 139
@@ -35,7 +35,7 @@
             "official_fact": 10,
             "community_experience": 1
           },
-          "sha256": "acf618665cd970b74bb1b754d42e12a0070f127137c000d1f4d3a2437773ff95"
+          "sha256": "ed450a93ab1ace04d392c9648b414b7587a92d450a5a77d704ea68b9997e5e0e"
         },
         {
           "path": "care-and-wellness/peizhen-administrative-escort-standards.v1.json",
@@ -47,7 +47,7 @@
             "official_fact": 9,
             "community_experience": 2
           },
-          "sha256": "c5e330787e756e9cc427e7318f3c488c45e4f5bc8c467fdbc887f8570e010c1e"
+          "sha256": "028d5b31b3f6338bdaa2b9b4bd77c176a51cad943c6eec0f25700309acddcadd"
         },
         {
           "path": "care-and-wellness/public-international-medical-depts.v1.json",
@@ -71,7 +71,7 @@
             "official_fact": 10,
             "community_experience": 1
           },
-          "sha256": "34052c1c6544fd09bc89e05481df62f3f3c32b0e959ea520744fb73304f68e6e"
+          "sha256": "b8e43d643c10f194d9af5f2fbe8a00bb10c55c1e2d9f42cf5eb65d2720291b2f"
         }
       ]
     },
@@ -95,7 +95,7 @@
             "official_fact": 2,
             "community_experience": 10
           },
-          "sha256": "0b3813685350ec3764e828468b80749ac6d83369c810b496907308ed27521b34"
+          "sha256": "a72a72e61e22fa5ff85cb344e81e4cb36c6b8c679dc6b391dc7b2e3fe5edc8c2"
         },
         {
           "path": "community-and-pitfalls/dining-qr-menus-and-allergens.v1.json",
@@ -107,7 +107,7 @@
             "official_fact": 0,
             "community_experience": 12
           },
-          "sha256": "982fbee2a4dba803238f09efc6fe0f7365b761f1760e508a7176396a97f5ca10"
+          "sha256": "6fedd61ecb4f728ce14026a88513eb08ae5aca931162515dc635e7bf004bdc6b"
         },
         {
           "path": "community-and-pitfalls/scams-touts-and-phishing.v1.json",
@@ -155,7 +155,7 @@
             "official_fact": 7,
             "community_experience": 5
           },
-          "sha256": "9b2f7495732d1ff6bd5084bbd0aaf3ebd1fd1ce0fe8d1693a4ba031468663e51"
+          "sha256": "ee3ed435c6efa825d51c213ec96216681a1a72313716e4a8cc5aa01142c52961"
         },
         {
           "path": "corridors-and-decisions/layover-flash-corridors-6-24h.v1.json",
@@ -167,7 +167,7 @@
             "official_fact": 9,
             "community_experience": 3
           },
-          "sha256": "734d6ebdfd86a517936df80dab11570c88130b2f937a23d8f2ed59e61fea0867"
+          "sha256": "2ac4357efaab584265a8fe34909dfda40e60922143e0730e65c6cb167f235565"
         },
         {
           "path": "corridors-and-decisions/seasonal-weather-and-crowd-matrix.v1.json",
@@ -179,7 +179,7 @@
             "official_fact": 6,
             "community_experience": 6
           },
-          "sha256": "aef7be749aa1e027608c87e1b2cf21d6d84dedd403a00a28c6b204cd3975e793"
+          "sha256": "273df2856a15ea4fee4e49562961d2e410086ab9dd9159825ac6f074f328f7e3"
         },
         {
           "path": "corridors-and-decisions/traveler-persona-decision-trees.v1.json",
@@ -191,7 +191,7 @@
             "official_fact": 7,
             "community_experience": 5
           },
-          "sha256": "d87a01c39ee8453c625baadb27565757ff13d800d313c9d45a6150edf0fc1c17"
+          "sha256": "73c6e841ec10d39a28ad2ccbdb7ba3711c182f089e03937146067dfebd237bbe"
         }
       ]
     },
@@ -263,7 +263,7 @@
             "official_fact": 3,
             "community_experience": 10
           },
-          "sha256": "d35e6205dbf9e8f89042ef21bdceae19dfe5e18232b772b00ab7a5f8f9035fb1"
+          "sha256": "7f81e73566e11700f41f58772f37c9138154577376d57b6b737a376ee97950df"
         },
         {
           "path": "food-and-allergens/regional-cuisine-allergen-matrix.v1.json",
@@ -275,7 +275,7 @@
             "official_fact": 2,
             "community_experience": 13
           },
-          "sha256": "686c64fc93bdef8f34f993f443bc4e13db0bb71fedf9fe0a8f76d6170a5f52f5"
+          "sha256": "1aca882f39ad79b1e064e926d938c2de474463354963be8672e1c0c017b47639"
         },
         {
           "path": "food-and-allergens/street-food-hotpot-and-beverage-safety.v1.json",
@@ -299,7 +299,7 @@
             "official_fact": 1,
             "community_experience": 12
           },
-          "sha256": "3d8f8d5f0322351716123a5c1efe88d8bda614cdb008d5746be818bf8be6f413"
+          "sha256": "a89c14c6971f1ac3c51ebaa80c97d6ad2ba4bea84e68f80779fee290d3d029e6"
         }
       ]
     },
@@ -419,7 +419,7 @@
             "official_fact": 8,
             "community_experience": 4
           },
-          "sha256": "697f5b629ee3c1e71b10d34f04a4e65b864090a446a6bc2d35781f706a233806"
+          "sha256": "f5da16a9570a4c75977bb74eb694e8a79c7ffb2f4f6a744a181795436ad50ea2"
         }
       ]
     },
@@ -443,7 +443,7 @@
             "official_fact": 9,
             "community_experience": 2
           },
-          "sha256": "34ceefaed44cf90f282f4a4d3e7a044abb50a98545e5bc611535732cb5d0f302"
+          "sha256": "1f25d2d7920542029e4ca90a161cf18855214c4bd1bd5f4d33d46beeac6ec8cc"
         },
         {
           "path": "transport/airports-tier1-hubs.v1.json",
@@ -455,7 +455,7 @@
             "official_fact": 14,
             "community_experience": 1
           },
-          "sha256": "27e2f2f31f52bfa134f0dae691bae3e81b43bcc12d36d45ae57b27a8bbf0f58b"
+          "sha256": "384c099c5e8343c1057a3adc6aea5dd9e865e0c0499471a1dd206bb50326d2d7"
         },
         {
           "path": "transport/hsr-mega-stations-guide.v1.json",
@@ -467,7 +467,7 @@
             "official_fact": 12,
             "community_experience": 2
           },
-          "sha256": "1ba776fa0dd8536e95e658f82079b12f6514f2e2ed0d5f3036bddea7b095a28a"
+          "sha256": "42c9d6f3cc147bce0106472d5eac11f0dfc1e8e649bf5a2b21fe4c8cbb0492b3"
         },
         {
           "path": "transport/metro-didi-and-ferry.v1.json",

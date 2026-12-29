@@ -8,7 +8,9 @@
       "id": "food_allergens.cuisine.gb7718-labeling-and-allergy-card",
       "domain": "food_and_allergens",
       "subtopic": "allergen_law_and_protocol",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -52,8 +54,20 @@
       "structured_facts": {
         "standard_code": "GB 7718-2025",
         "effective_date": "2027-03-16",
-        "mandatory_8_allergens_zh": ["含麸质的谷物及其制品", "甲壳纲类动物及其制品", "鱼类及其制品", "蛋类及其制品", "花生及其制品", "大豆及其制品", "乳及其制品（含乳糖）", "坚果及其果仁制品"],
-        "voluntary_notable_allergens_zh": ["芝麻及其制品", "交叉污染预防性提示"],
+        "mandatory_8_allergens_zh": [
+          "含麸质的谷物及其制品",
+          "甲壳纲类动物及其制品",
+          "鱼类及其制品",
+          "蛋类及其制品",
+          "花生及其制品",
+          "大豆及其制品",
+          "乳及其制品（含乳糖）",
+          "坚果及其果仁制品"
+        ],
+        "voluntary_notable_allergens_zh": [
+          "芝麻及其制品",
+          "交叉污染预防性提示"
+        ],
         "restaurant_mandatory_menu_labeling": false,
         "allergy_card_template_zh": "我有严重食物过敏，会危及生命。请不要在我的食物中加入：[具体过敏原，如花生、花生油、芝麻、香油、大豆、酱油、虾蟹、蚝油、小麦、坚果、牛奶]。请用彻底清洗的干净锅具和器具单独制作。如果后厨不确定配料或无法避免交叉污染，请直接告诉我，我会换菜或取消，非常感谢！",
         "emergency_number_china": "120",
@@ -74,13 +88,17 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["gb7718_2025_enforcement_notices_post_2027_03"]
+      "needs_recheck_fields": [
+        "gb7718_2025_enforcement_notices_post_2027_03"
+      ]
     },
     {
       "id": "food_allergens.cuisine.celiac-wheat-soy-sauce-gluten",
       "domain": "food_and_allergens",
       "subtopic": "gluten_and_wheat_allergen",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -121,9 +139,25 @@
         "传统镇江香醋、山西老陈醋及绍兴黄酒/料酒发酵曲种常含小麦或大麦，不可默认无麸质。"
       ],
       "structured_facts": {
-        "primary_allergens": ["wheat", "gluten", "barley"],
-        "high_risk_condiments_zh": ["生抽/老抽/酱油", "郫县豆瓣酱", "甜面酱", "蚝油", "陈醋/香醋", "料酒/黄酒", "含水解小麦蛋白的鸡精"],
-        "cross_contact_hotspots": ["共用煮面锅（米粉与小麦面同煮）", "共用炒锅残留酱油", "共用炸锅（面糊裹炸）"],
+        "primary_allergens": [
+          "wheat",
+          "gluten",
+          "barley"
+        ],
+        "high_risk_condiments_zh": [
+          "生抽/老抽/酱油",
+          "郫县豆瓣酱",
+          "甜面酱",
+          "蚝油",
+          "陈醋/香醋",
+          "料酒/黄酒",
+          "含水解小麦蛋白的鸡精"
+        ],
+        "cross_contact_hotspots": [
+          "共用煮面锅（米粉与小麦面同煮）",
+          "共用炒锅残留酱油",
+          "共用炸锅（面糊裹炸）"
+        ],
         "verified_gf_dedicated_chain_nationwide": null
       },
       "sources": [
@@ -147,7 +181,11 @@
       "id": "food_allergens.cuisine.sichuan",
       "domain": "food_and_allergens",
       "subtopic": "regional_cuisine_matrix",
-      "cities": ["chengdu", "chongqing", "nationwide"],
+      "cities": [
+        "chengdu",
+        "chongqing",
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -198,8 +236,18 @@
           "lard_or_beef_tallow": "moderate_to_high",
           "broad_bean_fava": "very_high"
         },
-        "signature_high_risk_dishes_zh": ["口水鸡（花生碎/芝麻/红油）", "担担面（芝麻酱/花生碎/酱油/肉末）", "宫保鸡丁（花生/酱油）", "麻婆豆腐（郫县豆瓣酱/大豆/小麦/常含肉末）", "夫妻肺片（红油/芝麻/花生碎）"],
-        "common_cooking_oils_zh": ["菜籽油", "花生油或调和油", "熟猪油/牛油（部分传统菜与火锅）"]
+        "signature_high_risk_dishes_zh": [
+          "口水鸡（花生碎/芝麻/红油）",
+          "担担面（芝麻酱/花生碎/酱油/肉末）",
+          "宫保鸡丁（花生/酱油）",
+          "麻婆豆腐（郫县豆瓣酱/大豆/小麦/常含肉末）",
+          "夫妻肺片（红油/芝麻/花生碎）"
+        ],
+        "common_cooking_oils_zh": [
+          "菜籽油",
+          "花生油或调和油",
+          "熟猪油/牛油（部分传统菜与火锅）"
+        ]
       },
       "sources": [
         {
@@ -207,12 +255,6 @@
           "publisher": "True China Travel",
           "tier": "S3",
           "excerpt": "Sichuan dishes heavily rely on peanut/rapeseed oil, chili oils, sesame paste in Dan Dan noodles, and peanut garnishes masked by intense spice."
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Doubanjiang",
-          "publisher": "Wikipedia",
-          "tier": "S3",
-          "excerpt": "Sichuan doubanjiang is a fermented paste made from broad beans (fava beans), soybeans, wheat flour, salt, and chilies."
         }
       ],
       "conflicts": [],
@@ -222,7 +264,12 @@
       "id": "food_allergens.cuisine.cantonese",
       "domain": "food_and_allergens",
       "subtopic": "regional_cuisine_matrix",
-      "cities": ["guangzhou", "shenzhen", "hongkong", "nationwide"],
+      "cities": [
+        "guangzhou",
+        "shenzhen",
+        "hongkong",
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -273,8 +320,18 @@
           "lard_or_beef_tallow": "moderate_to_high",
           "fish_derivatives": "high"
         },
-        "signature_high_risk_dishes_zh": ["白灼菜心/蚝油生菜（蚝油/花生油）", "云吞面（虾仁/大地鱼汤底/小麦碱水面）", "萝卜糕/芋头糕（虾米/腊肠/猪油）", "叉烧酥/蛋挞（猪油/蛋奶/小麦）", "清蒸鱼（蒸鱼豉油含小麦大豆/热花生油泼香）"],
-        "common_cooking_oils_zh": ["压榨花生油", "熟猪油（点心与传统小炒）", "芝麻油（少量提香）"]
+        "signature_high_risk_dishes_zh": [
+          "白灼菜心/蚝油生菜（蚝油/花生油）",
+          "云吞面（虾仁/大地鱼汤底/小麦碱水面）",
+          "萝卜糕/芋头糕（虾米/腊肠/猪油）",
+          "叉烧酥/蛋挞（猪油/蛋奶/小麦）",
+          "清蒸鱼（蒸鱼豉油含小麦大豆/热花生油泼香）"
+        ],
+        "common_cooking_oils_zh": [
+          "压榨花生油",
+          "熟猪油（点心与传统小炒）",
+          "芝麻油（少量提香）"
+        ]
       },
       "sources": [
         {
@@ -297,7 +354,9 @@
       "id": "food_allergens.cuisine.beijing",
       "domain": "food_and_allergens",
       "subtopic": "regional_cuisine_matrix",
-      "cities": ["beijing"],
+      "cities": [
+        "beijing"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -346,8 +405,18 @@
           "lard_or_beef_tallow": "high",
           "tree_nuts": "moderate_to_high"
         },
-        "signature_high_risk_dishes_zh": ["铜锅涮肉麻酱小料（芝麻酱+花生酱二八酱/腐乳/韭菜花）", "北京烤鸭配甜面酱与春饼（小麦/大豆）", "老北京炸酱面（小麦面/干黄酱与甜面酱）", "麻酱烧饼/驴打滚/艾窝窝（芝麻/黄豆面/核桃仁/猪油）"],
-        "common_cooking_oils_zh": ["大豆油/玉米油", "花生油", "香油/芝麻油", "熟猪油（酥皮糕点）"]
+        "signature_high_risk_dishes_zh": [
+          "铜锅涮肉麻酱小料（芝麻酱+花生酱二八酱/腐乳/韭菜花）",
+          "北京烤鸭配甜面酱与春饼（小麦/大豆）",
+          "老北京炸酱面（小麦面/干黄酱与甜面酱）",
+          "麻酱烧饼/驴打滚/艾窝窝（芝麻/黄豆面/核桃仁/猪油）"
+        ],
+        "common_cooking_oils_zh": [
+          "大豆油/玉米油",
+          "花生油",
+          "香油/芝麻油",
+          "熟猪油（酥皮糕点）"
+        ]
       },
       "sources": [
         {
@@ -370,7 +439,9 @@
       "id": "food_allergens.cuisine.shanghainese-benbang",
       "domain": "food_and_allergens",
       "subtopic": "regional_cuisine_matrix",
-      "cities": ["shanghai"],
+      "cities": [
+        "shanghai"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -418,8 +489,19 @@
           "lard_or_beef_tallow": "very_high",
           "tree_nuts": "moderate"
         },
-        "signature_high_risk_dishes_zh": ["四喜烤麸（纯小麦面筋/酱油/常含花生）", "葱油开洋拌面（干虾仁/酱油/小麦面）", "蟹粉小笼/清炒河虾仁（蟹/虾/小麦皮）", "上海菜饭/八宝饭（传统含猪油，八宝饭常含核桃瓜子果仁）", "本帮红烧肉/油焖笋（老抽生抽/黄酒）"],
-        "common_cooking_oils_zh": ["大豆油/菜籽油", "熟猪油", "花生油（部分店铺）", "香油"]
+        "signature_high_risk_dishes_zh": [
+          "四喜烤麸（纯小麦面筋/酱油/常含花生）",
+          "葱油开洋拌面（干虾仁/酱油/小麦面）",
+          "蟹粉小笼/清炒河虾仁（蟹/虾/小麦皮）",
+          "上海菜饭/八宝饭（传统含猪油，八宝饭常含核桃瓜子果仁）",
+          "本帮红烧肉/油焖笋（老抽生抽/黄酒）"
+        ],
+        "common_cooking_oils_zh": [
+          "大豆油/菜籽油",
+          "熟猪油",
+          "花生油（部分店铺）",
+          "香油"
+        ]
       },
       "sources": [
         {
@@ -442,7 +524,11 @@
       "id": "food_allergens.cuisine.hunan",
       "domain": "food_and_allergens",
       "subtopic": "regional_cuisine_matrix",
-      "cities": ["changsha", "zhangjiajie", "nationwide"],
+      "cities": [
+        "changsha",
+        "zhangjiajie",
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -491,8 +577,19 @@
           "lard_or_beef_tallow": "very_high",
           "fish_derivatives": "moderate"
         },
-        "signature_high_risk_dishes_zh": ["手撕包菜（传统猪油/猪油渣/酱油）", "辣椒炒肉（生抽老抽/豆豉/部分用猪油）", "剁椒鱼头（鱼类/豆豉/蒸鱼豉油）", "长沙臭豆腐（发酵大豆/复炸油锅）", "烟熏腊肉炒烟笋（熏猪肉油脂）"],
-        "common_cooking_oils_zh": ["菜籽油", "花生油或调和油", "熟猪油", "茶籽油（部分中高端湘菜馆）"]
+        "signature_high_risk_dishes_zh": [
+          "手撕包菜（传统猪油/猪油渣/酱油）",
+          "辣椒炒肉（生抽老抽/豆豉/部分用猪油）",
+          "剁椒鱼头（鱼类/豆豉/蒸鱼豉油）",
+          "长沙臭豆腐（发酵大豆/复炸油锅）",
+          "烟熏腊肉炒烟笋（熏猪肉油脂）"
+        ],
+        "common_cooking_oils_zh": [
+          "菜籽油",
+          "花生油或调和油",
+          "熟猪油",
+          "茶籽油（部分中高端湘菜馆）"
+        ]
       },
       "sources": [
         {
@@ -515,7 +612,13 @@
       "id": "food_allergens.cuisine.northwest",
       "domain": "food_and_allergens",
       "subtopic": "regional_cuisine_matrix",
-      "cities": ["xian", "lanzhou", "urumqi", "yinchuan", "xining"],
+      "cities": [
+        "xian",
+        "lanzhou",
+        "urumqi",
+        "yinchuan",
+        "xining"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -564,8 +667,17 @@
           "lard_or_beef_tallow": "low_in_halal_mutton_tallow_used",
           "dairy_and_tree_nuts": "moderate_to_high"
         },
-        "signature_high_risk_dishes_zh": ["麻酱凉皮/擀面皮（小麦/面筋/芝麻酱/芝麻辣油）", "兰州牛肉面/Biangbiang面/羊肉泡馍/馕（高密度小麦麸质，烤馕表面常撒芝麻）", "牛奶鸡蛋醪糟（牛奶/鸡蛋/花生碎/黑芝麻）", "新疆酸奶粽子/玛仁糖切糕（乳制品/核桃/巴旦木/花生/芝麻）"],
-        "common_cooking_oils_zh": ["菜籽油", "羊尾油/牛羊脂", "香油/芝麻油"]
+        "signature_high_risk_dishes_zh": [
+          "麻酱凉皮/擀面皮（小麦/面筋/芝麻酱/芝麻辣油）",
+          "兰州牛肉面/Biangbiang面/羊肉泡馍/馕（高密度小麦麸质，烤馕表面常撒芝麻）",
+          "牛奶鸡蛋醪糟（牛奶/鸡蛋/花生碎/黑芝麻）",
+          "新疆酸奶粽子/玛仁糖切糕（乳制品/核桃/巴旦木/花生/芝麻）"
+        ],
+        "common_cooking_oils_zh": [
+          "菜籽油",
+          "羊尾油/牛羊脂",
+          "香油/芝麻油"
+        ]
       },
       "sources": [
         {
@@ -588,7 +700,12 @@
       "id": "food_allergens.cuisine.dongbei",
       "domain": "food_and_allergens",
       "subtopic": "regional_cuisine_matrix",
-      "cities": ["harbin", "shenyang", "changchun", "dalian"],
+      "cities": [
+        "harbin",
+        "shenyang",
+        "changchun",
+        "dalian"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -637,8 +754,18 @@
           "lard_or_beef_tallow": "high",
           "tree_nuts": "moderate"
         },
-        "signature_high_risk_dishes_zh": ["东北蘸酱菜（黄豆大酱/鸡蛋酱）", "东北大拉皮（常配麻酱与蒜汁/酱油）", "松仁玉米（松子仁树坚果/常加牛奶或炼乳提香）", "铁锅炖/杀猪菜（酱油/大豆油/猪油/锅边玉米小麦贴饼）", "锅包肉（复炸油锅/粮食醋/部分店混小麦粉）"],
-        "common_cooking_oils_zh": ["大豆油", "玉米油", "熟猪油"]
+        "signature_high_risk_dishes_zh": [
+          "东北蘸酱菜（黄豆大酱/鸡蛋酱）",
+          "东北大拉皮（常配麻酱与蒜汁/酱油）",
+          "松仁玉米（松子仁树坚果/常加牛奶或炼乳提香）",
+          "铁锅炖/杀猪菜（酱油/大豆油/猪油/锅边玉米小麦贴饼）",
+          "锅包肉（复炸油锅/粮食醋/部分店混小麦粉）"
+        ],
+        "common_cooking_oils_zh": [
+          "大豆油",
+          "玉米油",
+          "熟猪油"
+        ]
       },
       "sources": [
         {
@@ -661,7 +788,12 @@
       "id": "food_allergens.cuisine.yunnan",
       "domain": "food_and_allergens",
       "subtopic": "regional_cuisine_matrix",
-      "cities": ["kunming", "dali", "lijiang", "xishuangbanna"],
+      "cities": [
+        "kunming",
+        "dali",
+        "lijiang",
+        "xishuangbanna"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -709,7 +841,12 @@
           "minimum_stir_fry_minutes": 20,
           "leftovers_or_cold_reheat_safe": false,
           "alcohol_window_avoid_hours": 24,
-          "high_risk_groups_advised_to_avoid": ["老人", "儿童", "孕妇", "肠胃耐受差人群"]
+          "high_risk_groups_advised_to_avoid": [
+            "老人",
+            "儿童",
+            "孕妇",
+            "肠胃耐受差人群"
+          ]
         },
         "allergen_risk_levels": {
           "peanut_and_peanut_oil": "moderate_high_in_dai_cuisine",
@@ -719,8 +856,18 @@
           "lard_or_beef_tallow": "high",
           "dairy_goat_cheese": "high_in_dali_lijiang"
         },
-        "signature_high_risk_dishes_zh": ["炒见手青/野生菌火锅（未熟透致毒风险）", "大理烤乳扇/煎乳饼（乳制品）", "鲜花饼（小麦/猪油/食用玫瑰/蜂蜜）", "傣味舂菜与蘸水（花生碎/鱼露/虾酱）", "过桥米线（大骨鸡汤/鸡油猪油/生肉片需滚汤烫熟）"],
-        "common_cooking_oils_zh": ["菜籽油", "熟猪油", "火腿油脂"]
+        "signature_high_risk_dishes_zh": [
+          "炒见手青/野生菌火锅（未熟透致毒风险）",
+          "大理烤乳扇/煎乳饼（乳制品）",
+          "鲜花饼（小麦/猪油/食用玫瑰/蜂蜜）",
+          "傣味舂菜与蘸水（花生碎/鱼露/虾酱）",
+          "过桥米线（大骨鸡汤/鸡油猪油/生肉片需滚汤烫熟）"
+        ],
+        "common_cooking_oils_zh": [
+          "菜籽油",
+          "熟猪油",
+          "火腿油脂"
+        ]
       },
       "sources": [
         {
@@ -743,7 +890,11 @@
       "id": "food_allergens.cuisine.fujian",
       "domain": "food_and_allergens",
       "subtopic": "regional_cuisine_matrix",
-      "cities": ["xiamen", "fuzhou", "quanzhou"],
+      "cities": [
+        "xiamen",
+        "fuzhou",
+        "quanzhou"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -793,8 +944,18 @@
           "fish_derivatives": "very_high",
           "lard_or_beef_tallow": "moderate_to_high"
         },
-        "signature_high_risk_dishes_zh": ["沙茶面（花生酱/虾米/鱼干/芝麻/小麦碱面）", "佛跳墙（鲍鱼海参干贝鱼翅等海产/绍兴酒）", "海蛎煎（牡蛎/鸡蛋/鱼露或酱油）", "福州鱼丸/扁肉燕（鱼肉/虾油鱼露/猪骨汤）", "红糟鸡/红糟肉（红曲米酒糟）"],
-        "common_cooking_oils_zh": ["花生油", "植物调和油", "熟猪油（拌面与传统点心）"]
+        "signature_high_risk_dishes_zh": [
+          "沙茶面（花生酱/虾米/鱼干/芝麻/小麦碱面）",
+          "佛跳墙（鲍鱼海参干贝鱼翅等海产/绍兴酒）",
+          "海蛎煎（牡蛎/鸡蛋/鱼露或酱油）",
+          "福州鱼丸/扁肉燕（鱼肉/虾油鱼露/猪骨汤）",
+          "红糟鸡/红糟肉（红曲米酒糟）"
+        ],
+        "common_cooking_oils_zh": [
+          "花生油",
+          "植物调和油",
+          "熟猪油（拌面与传统点心）"
+        ]
       },
       "sources": [
         {
@@ -817,7 +978,12 @@
       "id": "food_allergens.cuisine.chaoshan",
       "domain": "food_and_allergens",
       "subtopic": "regional_cuisine_matrix",
-      "cities": ["shantou", "chaozhou", "shenzhen", "guangzhou"],
+      "cities": [
+        "shantou",
+        "chaozhou",
+        "shenzhen",
+        "guangzhou"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -867,8 +1033,18 @@
           "fish_derivatives": "very_high",
           "lard_or_beef_tallow": "high"
         },
-        "signature_high_risk_dishes_zh": ["潮汕沙茶酱（干虾米/比目鱼干/花生/芝麻）", "潮汕生腌虾蟹血蛤（高危甲壳贝类过敏+弧菌寄生虫风险）", "潮汕砂锅海鲜粥（虾蟹/干贝/部分店加花生酱）", "潮汕蚝烙（牡蛎/蛋/鱼露/猪油煎制）", "潮汕红桃粿/菜粿（部分含花生碎/虾米）"],
-        "common_cooking_oils_zh": ["压榨花生油", "葱头猪油/熟猪油", "蒜头油"]
+        "signature_high_risk_dishes_zh": [
+          "潮汕沙茶酱（干虾米/比目鱼干/花生/芝麻）",
+          "潮汕生腌虾蟹血蛤（高危甲壳贝类过敏+弧菌寄生虫风险）",
+          "潮汕砂锅海鲜粥（虾蟹/干贝/部分店加花生酱）",
+          "潮汕蚝烙（牡蛎/蛋/鱼露/猪油煎制）",
+          "潮汕红桃粿/菜粿（部分含花生碎/虾米）"
+        ],
+        "common_cooking_oils_zh": [
+          "压榨花生油",
+          "葱头猪油/熟猪油",
+          "蒜头油"
+        ]
       },
       "sources": [
         {
@@ -891,7 +1067,11 @@
       "id": "food_allergens.cuisine.anhui",
       "domain": "food_and_allergens",
       "subtopic": "regional_cuisine_matrix",
-      "cities": ["huangshan", "hefei", "hongcun"],
+      "cities": [
+        "huangshan",
+        "hefei",
+        "hongcun"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -939,8 +1119,16 @@
           "fish_derivatives": "high",
           "lard_or_beef_tallow": "very_high"
         },
-        "signature_high_risk_dishes_zh": ["徽州臭鳜鱼（淡水鱼/酱油/料酒）", "徽州毛豆腐（发酵大豆/常配辣酱）", "黄山烧饼（小麦/猪油肥肉/白芝麻）", "胡适一品锅/问政山笋（火腿/猪肉/高汤/酱油）"],
-        "common_cooking_oils_zh": ["菜籽油", "熟猪油"]
+        "signature_high_risk_dishes_zh": [
+          "徽州臭鳜鱼（淡水鱼/酱油/料酒）",
+          "徽州毛豆腐（发酵大豆/常配辣酱）",
+          "黄山烧饼（小麦/猪油肥肉/白芝麻）",
+          "胡适一品锅/问政山笋（火腿/猪肉/高汤/酱油）"
+        ],
+        "common_cooking_oils_zh": [
+          "菜籽油",
+          "熟猪油"
+        ]
       },
       "sources": [
         {
@@ -963,7 +1151,12 @@
       "id": "food_allergens.cuisine.shandong",
       "domain": "food_and_allergens",
       "subtopic": "regional_cuisine_matrix",
-      "cities": ["qingdao", "jinan", "yantai", "weihai"],
+      "cities": [
+        "qingdao",
+        "jinan",
+        "yantai",
+        "weihai"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -1011,8 +1204,18 @@
           "fish_derivatives": "high",
           "lard_or_beef_tallow": "moderate_to_high"
         },
-        "signature_high_risk_dishes_zh": ["爆炒腰花/葱烧海参（花生油/酱油/高汤勾芡）", "虾酱炒蛋/胶东辣炒蛤蜊（发酵虾酱/贝类）", "糖醋鲤鱼（鱼类/小麦面糊/花生油宽油复炸）", "煎饼卷大葱（小麦或杂粮煎饼/甜面酱/部分蘸虾酱）", "鲅鱼水饺（鱼肉/小麦皮/猪肥肉）"],
-        "common_cooking_oils_zh": ["压榨花生油（绝对主流）", "大葱油", "熟猪油/鸡油"]
+        "signature_high_risk_dishes_zh": [
+          "爆炒腰花/葱烧海参（花生油/酱油/高汤勾芡）",
+          "虾酱炒蛋/胶东辣炒蛤蜊（发酵虾酱/贝类）",
+          "糖醋鲤鱼（鱼类/小麦面糊/花生油宽油复炸）",
+          "煎饼卷大葱（小麦或杂粮煎饼/甜面酱/部分蘸虾酱）",
+          "鲅鱼水饺（鱼肉/小麦皮/猪肥肉）"
+        ],
+        "common_cooking_oils_zh": [
+          "压榨花生油（绝对主流）",
+          "大葱油",
+          "熟猪油/鸡油"
+        ]
       },
       "sources": [
         {
@@ -1035,7 +1238,14 @@
       "id": "food_allergens.cuisine.allergy-emergency-and-safer-fallbacks",
       "domain": "food_and_allergens",
       "subtopic": "safer_fallbacks_and_preparedness",
-      "cities": ["beijing", "shanghai", "guangzhou", "shenzhen", "chengdu", "nationwide"],
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -1076,9 +1286,19 @@
         "若进食后出现呼吸困难、喉咙发紧、全身风团、头晕休克等疑似严重过敏反应，应立即启动个人医生预备的应急方案并拨打 120 或由酒店协助紧急送医。"
       ],
       "structured_facts": {
-        "lower_risk_fallbacks": ["国际连锁四五星酒店餐厅（可约见厨师长核对）", "带厨房服务式公寓 + 大型商超自购", "单人清水锅底可控涮菜（严格避开自助调料台）", "自带密封安全应急口粮"],
+        "lower_risk_fallbacks": [
+          "国际连锁四五星酒店餐厅（可约见厨师长核对）",
+          "带厨房服务式公寓 + 大型商超自购",
+          "单人清水锅底可控涮菜（严格避开自助调料台）",
+          "自带密封安全应急口粮"
+        ],
         "china_emergency_medical_number": "120",
-        "allergy_card_must_include": ["会危及生命（明确严重度）", "具体过敏原中文标准名及衍生油酱", "要求干净锅具/器具", "允许店方坦诚拒单的退路条款"],
+        "allergy_card_must_include": [
+          "会危及生命（明确严重度）",
+          "具体过敏原中文标准名及衍生油酱",
+          "要求干净锅具/器具",
+          "允许店方坦诚拒单的退路条款"
+        ],
         "verified_local_retail_autoinjector_availability": null
       },
       "sources": [

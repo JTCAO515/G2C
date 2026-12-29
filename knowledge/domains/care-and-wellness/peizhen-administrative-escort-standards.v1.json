@@ -600,12 +600,6 @@
           "publisher": "Reddit r/chinatravelhelp（公开社区帖子）",
           "tier": "S3",
           "excerpt": "外籍访客详述中国公立医院挂号、建档、排队叫号、分步缴费及翻译辅助的实操动线经验。"
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/China",
-          "publisher": "Wikivoyage（开放旅行维基社区）",
-          "tier": "S3",
-          "excerpt": "面向来华旅客介绍中国医院门诊与急诊行政就医常识。"
         }
       ],
       "conflicts": [],
@@ -811,12 +805,6 @@
           "publisher": "Reddit r/chinatravelhelp（公开社区帖子）",
           "tier": "S3",
           "excerpt": "外籍访客建议赴公立医院前携带护照原件、提前备好翻译软件与中英书面基础沟通信息。"
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/China",
-          "publisher": "Wikivoyage（开放旅行维基社区）",
-          "tier": "S3",
-          "excerpt": "提醒来华游客提前备妥保险联络方式与基本医疗应对常识。"
         }
       ],
       "conflicts": [],

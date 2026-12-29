@@ -8,7 +8,9 @@
       "id": "food_allergens.veg.vegan-vs-lacto-ovo-vs-buddhist-jingsu",
       "domain": "food_and_allergens",
       "subtopic": "vegetarian_taxonomy",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -74,7 +76,9 @@
       "id": "food_allergens.veg.hidden-chicken-bouillon-and-bone-stocks",
       "domain": "food_and_allergens",
       "subtopic": "hidden_animal_ingredients",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -112,7 +116,12 @@
         "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
       ],
       "structured_facts": {
-        "hidden_non_veg_seasonings_zh": ["鸡精 / 鸡粉", "浓汤宝", "猪骨高汤 / 鸡架汤", "上汤（常含火腿/骨汤/皮蛋）"],
+        "hidden_non_veg_seasonings_zh": [
+          "鸡精 / 鸡粉",
+          "浓汤宝",
+          "猪骨高汤 / 鸡架汤",
+          "上汤（常含火腿/骨汤/皮蛋）"
+        ],
         "qingtang_means_vegetarian": false,
         "msg_vs_chicken_powder_note": "纯味精（谷氨酸钠）多为粮食发酵制得，但中餐馆更常用复合鸡精/鸡粉（含动物提取物）"
       },
@@ -137,7 +146,9 @@
       "id": "food_allergens.veg.hidden-lard-oyster-sauce-and-dried-shrimp",
       "domain": "food_and_allergens",
       "subtopic": "hidden_animal_ingredients",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -176,7 +187,12 @@
         "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
       ],
       "structured_facts": {
-        "hidden_hazards_zh": ["熟猪油（青菜提亮与点心起酥）", "蚝油（牡蛎软体动物提取）", "虾皮 / 海米 / 开洋（干虾仁）", "鱼露 / 虾油（闽菜与潮汕菜常见）"],
+        "hidden_hazards_zh": [
+          "熟猪油（青菜提亮与点心起酥）",
+          "蚝油（牡蛎软体动物提取）",
+          "虾皮 / 海米 / 开洋（干虾仁）",
+          "鱼露 / 虾油（闽菜与潮汕菜常见）"
+        ],
         "regular_restaurant_oyster_sauce_is_vegan": false
       },
       "sources": [
@@ -200,7 +216,9 @@
       "id": "food_allergens.veg.hidden-minced-pork-classic-traps",
       "domain": "food_and_allergens",
       "subtopic": "dish_level_pitfalls",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -268,7 +286,9 @@
       "id": "food_allergens.veg.mock-meat-soy-gluten-nut-allergens",
       "domain": "food_and_allergens",
       "subtopic": "mock_meat_allergen_overlap",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -307,8 +327,18 @@
         "部分现代素食馆的“素肉排/素奶酪”可能采用腰果奶酪、杏仁奶或花生酱调制，坚果过敏者须逐道核对。"
       ],
       "structured_facts": {
-        "dominant_mock_meat_bases_zh": ["大豆组织蛋白 / 腐竹 / 油豆皮（大豆过敏原）", "烤麸 / 油面筋 / 谷朊粉（高浓度小麦麸质）", "香菇脚 / 魔芋 / 芋头"],
-        "common_veg_kitchen_allergens": ["soy", "wheat_gluten", "peanut_oil", "sesame", "tree_nuts"]
+        "dominant_mock_meat_bases_zh": [
+          "大豆组织蛋白 / 腐竹 / 油豆皮（大豆过敏原）",
+          "烤麸 / 油面筋 / 谷朊粉（高浓度小麦麸质）",
+          "香菇脚 / 魔芋 / 芋头"
+        ],
+        "common_veg_kitchen_allergens": [
+          "soy",
+          "wheat_gluten",
+          "peanut_oil",
+          "sesame",
+          "tree_nuts"
+        ]
       },
       "sources": [
         {
@@ -331,7 +361,9 @@
       "id": "food_allergens.veg.beijing-ecosystem",
       "domain": "food_and_allergens",
       "subtopic": "city_vegetarian_hub",
-      "cities": ["beijing"],
+      "cities": [
+        "beijing"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -392,13 +424,18 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["kings_joy_michelin_star_annual_update", "venue_operating_hours"]
+      "needs_recheck_fields": [
+        "kings_joy_michelin_star_annual_update",
+        "venue_operating_hours"
+      ]
     },
     {
       "id": "food_allergens.veg.shanghai-ecosystem",
       "domain": "food_and_allergens",
       "subtopic": "city_vegetarian_hub",
-      "cities": ["shanghai"],
+      "cities": [
+        "shanghai"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -473,13 +510,18 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["yufo_temple_admission_policy", "venue_operating_hours"]
+      "needs_recheck_fields": [
+        "yufo_temple_admission_policy",
+        "venue_operating_hours"
+      ]
     },
     {
       "id": "food_allergens.veg.chengdu-wenshu-ecosystem",
       "domain": "food_and_allergens",
       "subtopic": "city_vegetarian_hub",
-      "cities": ["chengdu"],
+      "cities": [
+        "chengdu"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -536,13 +578,17 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["xiangyuan_current_buffet_hours_and_price"]
+      "needs_recheck_fields": [
+        "xiangyuan_current_buffet_hours_and_price"
+      ]
     },
     {
       "id": "food_allergens.veg.hangzhou-temple-noodles",
       "domain": "food_and_allergens",
       "subtopic": "city_vegetarian_hub",
-      "cities": ["hangzhou"],
+      "cities": [
+        "hangzhou"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -581,8 +627,14 @@
       ],
       "structured_facts": {
         "city": "hangzhou",
-        "key_temple_venues_zh": ["灵隐寺十方苑素面馆（西湖区飞来峰灵隐寺内）", "上天竺法喜寺素斋堂"],
-        "signature_local_veg_items_zh": ["罗汉素面 / 菌菇素面（含小麦/酱油）", "杭州素烧鹅（油豆皮大豆制品）"],
+        "key_temple_venues_zh": [
+          "灵隐寺十方苑素面馆（西湖区飞来峰灵隐寺内）",
+          "上天竺法喜寺素斋堂"
+        ],
+        "signature_local_veg_items_zh": [
+          "罗汉素面 / 菌菇素面（含小麦/酱油）",
+          "杭州素烧鹅（油豆皮大豆制品）"
+        ],
         "verified_exact_ticket_and_hours": null
       },
       "sources": [
@@ -600,13 +652,17 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["lingyin_feilaifeng_ticket_and_shifangyuan_hours"]
+      "needs_recheck_fields": [
+        "lingyin_feilaifeng_ticket_and_shifangyuan_hours"
+      ]
     },
     {
       "id": "food_allergens.veg.guangzhou-dafosi-and-cantonese-pitfalls",
       "domain": "food_and_allergens",
       "subtopic": "city_vegetarian_hub",
-      "cities": ["guangzhou"],
+      "cities": [
+        "guangzhou"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -664,13 +720,18 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["dafosi_buffet_hours_and_price"]
+      "needs_recheck_fields": [
+        "dafosi_buffet_hours_and_price"
+      ]
     },
     {
       "id": "food_allergens.veg.nanjing-jiming-and-suzhou-xiyuan",
       "domain": "food_and_allergens",
       "subtopic": "city_vegetarian_hub",
-      "cities": ["nanjing", "suzhou"],
+      "cities": [
+        "nanjing",
+        "suzhou"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -708,33 +769,49 @@
         "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
       ],
       "structured_facts": {
-        "cities": ["nanjing", "suzhou"],
-        "landmark_venues_zh": ["南京鸡鸣寺百味斋（地铁 3/4 号线鸡鸣寺站）", "苏州西园寺素面馆与素包窗口（姑苏区留园路西园弄）"],
+        "cities": [
+          "nanjing",
+          "suzhou"
+        ],
+        "landmark_venues_zh": [
+          "南京鸡鸣寺百味斋（地铁 3/4 号线鸡鸣寺站）",
+          "苏州西园寺素面馆与素包窗口（姑苏区留园路西园弄）"
+        ],
         "flavor_profile": "江浙净素甜鲜口，不含五辛",
         "verified_exact_2026_prices_cny": null
       },
       "sources": [
         {
-          "url": "https://tw.trip.com/moments/detail/nanjing-9-149031968/",
-          "publisher": "Trip.com Travel Moments",
+          "url": "https://www.happycow.net/reviews/ji-ming-temple-vegetarian-diet-nanjing-11385",
+          "publisher": "HappyCow",
           "tier": "S3",
-          "excerpt": "Traveler guide to Nanjing Jiming Temple Baiweizhai vegetarian noodles, terrace views over Xuanwu Lake, and Metro Line 3/4 access."
+          "excerpt": "Community reviews of Ji Ming Temple Vegetarian Diet (Baiweizhai) in Nanjing highlighting Buddhist vegetarian noodles, mock-meat dishes, and scenic location inside the temple grounds."
         },
         {
-          "url": "https://travelnews.qunar.com/ugc/suzhou-xiyuan-temple-5-yuan-5311",
-          "publisher": "去哪儿攻略社区",
+          "url": "https://thenanjinger.com/visiting-nanjing/local-reviews/jimingsi-vegetarian-restaurant-2/",
+          "publisher": "The Nanjinger",
           "tier": "S3",
-          "excerpt": "Details Suzhou Xiyuan Temple's Guanyin vegetarian noodles (mushrooms, bamboo shoots, wheat gluten) and popular vegan vegetable/red-bean buns."
+          "excerpt": "Local review of Jiming Temple's Baiweizhai vegetarian dining in Nanjing noting mock-meat specialties, temple noodle bowls, and Xuanwu Lake views."
+        },
+        {
+          "url": "https://www.happycow.net/reviews/xi-yuan-vegetarian-suzhou-18447",
+          "publisher": "HappyCow",
+          "tier": "S3",
+          "excerpt": "Community reviews of Xi Yuan Vegetarian inside Suzhou's Xiyuan Temple praising affordable Suzhou-style vegan noodles with mushrooms, bamboo shoots, and tofu."
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["temple_ticket_and_noodle_prices"]
+      "needs_recheck_fields": [
+        "temple_ticket_and_noodle_prices"
+      ]
     },
     {
       "id": "food_allergens.veg.ordering-phrases-and-discovery-apps",
       "domain": "food_and_allergens",
       "subtopic": "ordering_cards_and_tools",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -771,7 +848,11 @@
         "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
       ],
       "structured_facts": {
-        "discovery_tools": ["HappyCow", "素食雷达（微信生态/国内高覆盖）", "大众点评 / 高德地图（搜索词：净素、纯素、素食自助、寺庙素斋）"],
+        "discovery_tools": [
+          "HappyCow",
+          "素食雷达（微信生态/国内高覆盖）",
+          "大众点评 / 高德地图（搜索词：净素、纯素、素食自助、寺庙素斋）"
+        ],
         "ordering_cards_zh": {
           "strict_vegan": "我是纯素食者（Vegan），不吃任何肉类、肉末、鱼虾海鲜、鸡蛋、牛奶/奶制品和蜂蜜。请务必不要放猪油、牛油、鸡精、鸡粉、骨头汤/肉汤、蚝油、鱼露和虾皮。请用纯植物油和盐/普通酱油制作。如果不确定请告诉我，谢谢！",
           "lacto_ovo": "我是蛋奶素食者，可以吃鸡蛋和牛奶，但不吃任何肉类、肉末、鱼虾海鲜。请不要放猪油、鸡精、鸡粉、骨头汤/肉汤、蚝油、鱼露和虾皮。谢谢！",
@@ -799,7 +880,9 @@
       "id": "food_allergens.veg.bakery-mooncakes-and-travel-snacks",
       "domain": "food_and_allergens",
       "subtopic": "packaged_snacks_and_pastries",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -838,7 +921,14 @@
       ],
       "structured_facts": {
         "standard_code": "GB 7718-2025（2027-03-16 正式实施）",
-        "non_vegan_label_terms_zh": ["猪油 / 猪脂", "黄油 / 奶油 / 乳粉 / 乳清粉 / 酪蛋白酸钠", "鸡蛋 / 蛋液 / 咸蛋黄", "明胶 / 食用明胶", "蜂蜜", "肉松 / 鸡精 / 鸡肉粉 / 虾粉 / 木鱼花"]
+        "non_vegan_label_terms_zh": [
+          "猪油 / 猪脂",
+          "黄油 / 奶油 / 乳粉 / 乳清粉 / 酪蛋白酸钠",
+          "鸡蛋 / 蛋液 / 咸蛋黄",
+          "明胶 / 食用明胶",
+          "蜂蜜",
+          "肉松 / 鸡精 / 鸡肉粉 / 虾粉 / 木鱼花"
+        ]
       },
       "sources": [
         {

@@ -8,7 +8,12 @@
       "id": "community_pitfalls.connectivity.airport-wifi-sms-deadlock-and-kiosk",
       "domain": "community_pitfalls",
       "subtopic": "connectivity_esim",
-      "cities": ["beijing", "shanghai", "guangzhou", "chengdu"],
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "chengdu"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -51,7 +56,11 @@
           "beijing_daxing_pkx": "BDIA-FREE-WIFI (passport-photo portal login)",
           "beijing_capital_pek": "AIRPORT-FREE-WIFI-NEW (passport-scanning kiosks)"
         },
-        "fallback_methods": ["Passport-photo upload on captive portal", "Physical passport Wi-Fi kiosk printer", "Pre-installed travel eSIM / carrier roaming"]
+        "fallback_methods": [
+          "Passport-photo upload on captive portal",
+          "Physical passport Wi-Fi kiosk printer",
+          "Pre-installed travel eSIM / carrier roaming"
+        ]
       },
       "sources": [
         {
@@ -80,7 +89,9 @@
       "id": "community_pitfalls.connectivity.carrier-locked-phone-esim-failure",
       "domain": "community_pitfalls",
       "subtopic": "connectivity_esim",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -121,7 +132,10 @@
       "structured_facts": {
         "iphone_check_path": "Settings -> General -> About -> Carrier Lock -> must say 'No SIM restrictions'",
         "typical_unlock_wait_hours": "24-72",
-        "locked_phone_alternatives": ["Home carrier international roaming pass", "Older unlocked backup phone / portable pocket Wi-Fi"]
+        "locked_phone_alternatives": [
+          "Home carrier international roaming pass",
+          "Older unlocked backup phone / portable pocket Wi-Fi"
+        ]
       },
       "sources": [
         {
@@ -144,7 +158,9 @@
       "id": "community_pitfalls.connectivity.iphone-regional-esim-hardware-difference",
       "domain": "community_pitfalls",
       "subtopic": "connectivity_esim",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -192,12 +208,6 @@
           "publisher": "Reddit r/travelchina",
           "tier": "S3",
           "excerpt": "Community clarification distinguishing mainland dual-physical-SIM iPhones from unlocked international eSIM models and dual-SIM bank SMS configuration."
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/Staying_connected_in_China",
-          "publisher": "Wikivoyage",
-          "tier": "S3",
-          "excerpt": "Travel reference explaining mobile connectivity options, physical SIMs, and roaming settings in mainland China."
         }
       ],
       "conflicts": [],
@@ -207,7 +217,9 @@
       "id": "community_pitfalls.connectivity.no-chinese-86-number-app-walls",
       "domain": "community_pitfalls",
       "subtopic": "connectivity_esim",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -245,8 +257,19 @@
         "切勿在美团下单时随意编造假 11 位手机号，否则外卖骑手联系不上且找不到对应房间，餐品可能被直接放失或取消。"
       ],
       "structured_facts": {
-        "works_without_86": ["Alipay (verified foreign passport)", "WeChat Pay", "Didi inside Alipay", "Amap / Apple Maps", "Trip.com"],
-        "often_blocked_without_86": ["Meituan food delivery calls", "Fengchao smart lockers", "Some restaurant waitlist & loyalty mini-programs", "SMS-only public Wi-Fi"]
+        "works_without_86": [
+          "Alipay (verified foreign passport)",
+          "WeChat Pay",
+          "Didi inside Alipay",
+          "Amap / Apple Maps",
+          "Trip.com"
+        ],
+        "often_blocked_without_86": [
+          "Meituan food delivery calls",
+          "Fengchao smart lockers",
+          "Some restaurant waitlist & loyalty mini-programs",
+          "SMS-only public Wi-Fi"
+        ]
       },
       "sources": [
         {
@@ -269,7 +292,9 @@
       "id": "community_pitfalls.payment.foreign-card-bank-fraud-decline",
       "domain": "community_pitfalls",
       "subtopic": "payment_traps",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -333,7 +358,9 @@
       "id": "community_pitfalls.payment.200-rmb-threshold-and-3-percent-fee",
       "domain": "community_pitfalls",
       "subtopic": "payment_traps",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -405,7 +432,9 @@
       "id": "community_pitfalls.payment.personal-qr-vs-merchant-qr-rejection",
       "domain": "community_pitfalls",
       "subtopic": "payment_traps",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -441,8 +470,16 @@
         "中国法律规定任何商户不得拒收人民币现金，但街边小摊常缺少零钱找零，因此务必随身备好小面额纸币。"
       ],
       "structured_facts": {
-        "foreign_card_supported": ["Registered merchant QR codes", "Major mini-programs (Didi, transit, chains)", "Commercial POS/online checkout"],
-        "foreign_card_restricted": ["Peer-to-peer personal transfers", "WeChat Red Packets", "Unverified personal collection QR codes"],
+        "foreign_card_supported": [
+          "Registered merchant QR codes",
+          "Major mini-programs (Didi, transit, chains)",
+          "Commercial POS/online checkout"
+        ],
+        "foreign_card_restricted": [
+          "Peer-to-peer personal transfers",
+          "WeChat Red Packets",
+          "Unverified personal collection QR codes"
+        ],
         "recommended_cash_backup_cny": "200-500 in small denominations"
       },
       "sources": [
@@ -466,7 +503,9 @@
       "id": "community_pitfalls.payment.pre-trip-kyc-verification-delay",
       "domain": "community_pitfalls",
       "subtopic": "payment_traps",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -505,7 +544,12 @@
       ],
       "structured_facts": {
         "recommended_setup_lead_days": "7-14 days pre-departure",
-        "widely_supported_cards": ["Visa", "Mastercard", "JCB", "Discover"],
+        "widely_supported_cards": [
+          "Visa",
+          "Mastercard",
+          "JCB",
+          "Discover"
+        ],
         "commonly_unsupported_card": "American Express (reported unsupported for standard Alipay/WeChat binding)"
       },
       "sources": [
@@ -529,7 +573,9 @@
       "id": "community_pitfalls.payment.atm-dcc-conversion-and-card-network",
       "domain": "community_pitfalls",
       "subtopic": "payment_traps",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -567,8 +613,18 @@
       ],
       "structured_facts": {
         "always_choose_currency": "CNY / RMB (Decline Conversion)",
-        "recommended_atm_banks": ["Bank of China (中国银行)", "ICBC (中国工商银行)", "China Construction Bank (中国建设银行)"],
-        "atm_network_logos": ["Plus", "Cirrus", "Visa", "Mastercard", "UnionPay"]
+        "recommended_atm_banks": [
+          "Bank of China (中国银行)",
+          "ICBC (中国工商银行)",
+          "China Construction Bank (中国建设银行)"
+        ],
+        "atm_network_logos": [
+          "Plus",
+          "Cirrus",
+          "Visa",
+          "Mastercard",
+          "UnionPay"
+        ]
       },
       "sources": [
         {
@@ -591,7 +647,9 @@
       "id": "community_pitfalls.maps.google-maps-gcj02-gps-offset",
       "domain": "community_pitfalls",
       "subtopic": "maps_navigation",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -631,7 +689,11 @@
       "structured_facts": {
         "coordinate_mismatch": "WGS-84 (Google Maps) vs GCJ-02 (Mainland China standard)",
         "typical_offset_meters": "100-500",
-        "recommended_apps": ["Amap (Gaode Maps, English mode available)", "Apple Maps (iOS, uses Amap data in China)", "MetroMan (subways)"]
+        "recommended_apps": [
+          "Amap (Gaode Maps, English mode available)",
+          "Apple Maps (iOS, uses Amap data in China)",
+          "MetroMan (subways)"
+        ]
       },
       "sources": [
         {
@@ -660,7 +722,9 @@
       "id": "community_pitfalls.maps.english-search-wrong-city-and-didi-pickup",
       "domain": "community_pitfalls",
       "subtopic": "maps_navigation",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -699,9 +763,18 @@
         "机场出发层（Departures）高架桥通常严禁网约车停车接客，定位在该处几乎必被司机要求取消。"
       ],
       "structured_facts": {
-        "common_duplicate_poi_names": ["People's Square (人民广场)", "Zhongshan Park (中山公园)", "Nanjing Road (南京路)", "Atour / JI Hotel / Hanting chains"],
+        "common_duplicate_poi_names": [
+          "People's Square (人民广场)",
+          "Zhongshan Park (中山公园)",
+          "Nanjing Road (南京路)",
+          "Atour / JI Hotel / Hanting chains"
+        ],
         "airport_pickup_sign_zh": "网约车上车点 (Wǎngyuēchē Shàngchēdiǎn)",
-        "sanity_check_before_booking": ["City prefix", "Distance in km", "Estimated RMB fare"]
+        "sanity_check_before_booking": [
+          "City prefix",
+          "Distance in km",
+          "Estimated RMB fare"
+        ]
       },
       "sources": [
         {
@@ -730,7 +803,9 @@
       "id": "community_pitfalls.apps.shared-powerbank-deposit-manual-refund",
       "domain": "community_pitfalls",
       "subtopic": "payment_traps",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",

@@ -12,6 +12,10 @@ SUFFIXES=('.py','.sql','.json','.md','.toml','.lock','.yaml','.conf','.Dockerfil
 # password method would refuse to start). deploy/hk host files (*.service, *.timer, *.sh, Caddyfile, *.example)
 # are installed on the host by host-files.py from a source checkout, never from the image, and stay out.
 RUNTIME_DATA=frozenset({'backend/auth/cj_auth/common_passwords.txt'})
+ALLOWED_DOMAIN_DIRS=frozenset({
+    'care-and-wellness','community-and-pitfalls','corridors-and-decisions','events-cruise-gba',
+    'food-and-allergens','policies-and-safety','services-and-channels','transport',
+})
 
 
 def exported(path):
@@ -26,7 +30,7 @@ def exported(path):
     if path.parts[:2]==('knowledge','domains'):
         if len(path.parts)==3:
             return path.name in ('index.v1.json','schema.json','domainlib.py')
-        return len(path.parts)==4 and path.name.endswith('.v1.json')
+        return len(path.parts)==4 and path.parts[2] in ALLOWED_DOMAIN_DIRS and path.name.endswith('.v1.json')
     return path.suffix in SUFFIXES or path.name=='Dockerfile' or path.as_posix() in RUNTIME_DATA
 
 

@@ -8,7 +8,9 @@
       "id": "food_allergens.halal.qingzhen-signage-and-regulations",
       "domain": "food_and_allergens",
       "subtopic": "halal_identification_and_law",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -46,8 +48,15 @@
       ],
       "structured_facts": {
         "chinese_halal_term": "清真 (Qīngzhēn)",
-        "primary_regulators": ["各级民族宗教事务部门（民委/民宗局）", "市场监督管理部门（SAMR/地方市监局）"],
-        "key_statutory_requirements": ["严禁猪肉及其制品与非清真油脂", "牛羊肉合规清真渠道采购", "专用加工器具与存储隔离"],
+        "primary_regulators": [
+          "各级民族宗教事务部门（民委/民宗局）",
+          "市场监督管理部门（SAMR/地方市监局）"
+        ],
+        "key_statutory_requirements": [
+          "严禁猪肉及其制品与非清真油脂",
+          "牛羊肉合规清真渠道采购",
+          "专用加工器具与存储隔离"
+        ],
         "arabic_script_always_present": false,
         "alcohol_free_universally_guaranteed_in_all_chains": false
       },
@@ -57,12 +66,6 @@
           "publisher": "中华人民共和国司法部（地方清真食品管理政府规章库）",
           "tier": "S1",
           "excerpt": "规范清真食品标识审批与监制，严禁伪造、转借或擅自滥用清真标志，禁止携带禁忌食品进入清真场所。"
-        },
-        {
-          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/%E9%99%95%E8%A5%BF%E7%9C%81%E6%B8%85%E7%9C%9F%E9%A3%9F%E5%93%81%E7%94%9F%E4%BA%A7%E7%BB%8F%E8%90%A5%E7%AE%A1%E7%90%86%E6%9D%A1%E4%BE%8B.pdf",
-          "publisher": "陕西省人大常委会《陕西省清真食品生产经营管理条例》",
-          "tier": "S1",
-          "excerpt": "明确县级以上民族事务行政主管部门统筹实施清真食品监管，规定专用厂房库房、专用器械器具及规范使用“清真”标识。"
         },
         {
           "url": "https://mzzjw.beijing.gov.cn/zwgk/2024zcjd/",
@@ -78,7 +81,9 @@
       "id": "food_allergens.halal.han-restaurant-shared-wok-and-lard-risk",
       "domain": "food_and_allergens",
       "subtopic": "cross_contamination_risk",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -116,7 +121,13 @@
         "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
       ],
       "structured_facts": {
-        "non_halal_hidden_hazards_zh": ["共用炒锅与炸锅猪肉油脂残留", "熟猪油（猪脂）炒菜与点心起酥", "猪大骨高汤（面条/米线/汤品底汤）", "非清真屠宰鸡牛羊肉", "烹饪料酒/黄酒"],
+        "non_halal_hidden_hazards_zh": [
+          "共用炒锅与炸锅猪肉油脂残留",
+          "熟猪油（猪脂）炒菜与点心起酥",
+          "猪大骨高汤（面条/米线/汤品底汤）",
+          "非清真屠宰鸡牛羊肉",
+          "烹饪料酒/黄酒"
+        ],
         "no_pork_request_equals_halal": false
       },
       "sources": [
@@ -140,7 +151,9 @@
       "id": "food_allergens.halal.lanzhou-ecosystem",
       "domain": "food_and_allergens",
       "subtopic": "city_halal_hub",
-      "cities": ["lanzhou"],
+      "cities": [
+        "lanzhou"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -180,7 +193,13 @@
       ],
       "structured_facts": {
         "city": "lanzhou",
-        "signature_halal_dishes_zh": ["兰州清真牛肉面", "手抓羊肉", "烤羊肉串", "牛奶鸡蛋醪糟（含奶/蛋/花生/芝麻）", "灰豆子/热冬果"],
+        "signature_halal_dishes_zh": [
+          "兰州清真牛肉面",
+          "手抓羊肉",
+          "烤羊肉串",
+          "牛奶鸡蛋醪糟（含奶/蛋/花生/芝麻）",
+          "灰豆子/热冬果"
+        ],
         "zhengning_road_100_percent_halal": false,
         "typical_beef_noodle_peak_window": "早市至午市（多数传统店午后收摊，具体以单店为准）",
         "verified_exact_hours": null
@@ -206,13 +225,17 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["zhengning_road_seasonal_operating_hours"]
+      "needs_recheck_fields": [
+        "zhengning_road_seasonal_operating_hours"
+      ]
     },
     {
       "id": "food_allergens.halal.xian-muslim-quarter",
       "domain": "food_and_allergens",
       "subtopic": "city_halal_hub",
-      "cities": ["xian"],
+      "cities": [
+        "xian"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -254,9 +277,20 @@
       ],
       "structured_facts": {
         "city": "xian",
-        "authentic_sub_alleys_zh": ["大皮院", "西羊市", "洒金桥（早市强推）", "学习巷"],
+        "authentic_sub_alleys_zh": [
+          "大皮院",
+          "西羊市",
+          "洒金桥（早市强推）",
+          "学习巷"
+        ],
         "tourist_heavy_strip_zh": "北院门主街",
-        "signature_halal_dishes_zh": ["羊肉泡馍/小炒泡馍", "腊牛肉夹馍（清真牛肉版）", "肉丸胡辣汤", "甑糕", "碳烤羊肉串"],
+        "signature_halal_dishes_zh": [
+          "羊肉泡馍/小炒泡馍",
+          "腊牛肉夹馍（清真牛肉版）",
+          "肉丸胡辣汤",
+          "甑糕",
+          "碳烤羊肉串"
+        ],
         "alcohol_commonly_prohibited_inside": true
       },
       "sources": [
@@ -286,7 +320,9 @@
       "id": "food_allergens.halal.beijing-niujie-and-peking-duck",
       "domain": "food_and_allergens",
       "subtopic": "city_halal_hub",
-      "cities": ["beijing"],
+      "cities": [
+        "beijing"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -328,7 +364,12 @@
       "structured_facts": {
         "city": "beijing",
         "core_hub_zh": "西城区牛街（牛街礼拜寺周边）",
-        "notable_qingzhen_venues_zh": ["聚宝源（铜锅涮肉）", "洪记小吃（牛肉包子/烤串/清真小吃）", "鸿宾楼（老字号清真菜与烤鸭）", "紫光园（大众清真连锁与烤鸭）"],
+        "notable_qingzhen_venues_zh": [
+          "聚宝源（铜锅涮肉）",
+          "洪记小吃（牛肉包子/烤串/清真小吃）",
+          "鸿宾楼（老字号清真菜与烤鸭）",
+          "紫光园（大众清真连锁与烤鸭）"
+        ],
         "mainstream_peking_duck_halal": false,
         "verified_exact_hours": null
       },
@@ -353,13 +394,18 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["niujie_mosque_renovation_visitor_access"]
+      "needs_recheck_fields": [
+        "niujie_mosque_renovation_visitor_access"
+      ]
     },
     {
       "id": "food_allergens.halal.xinjiang-urumqi-and-kashgar",
       "domain": "food_and_allergens",
       "subtopic": "city_halal_hub",
-      "cities": ["urumqi", "kashgar"],
+      "cities": [
+        "urumqi",
+        "kashgar"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -398,9 +444,23 @@
         "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
       ],
       "structured_facts": {
-        "cities": ["urumqi", "kashgar"],
-        "key_halal_areas_zh": ["乌鲁木齐新疆国际大巴扎", "乌鲁木齐领馆巷/和田二街", "喀什古城美食街（汗巴扎周边）"],
-        "signature_halal_dishes_zh": ["羊肉抓饭（Polo）", "馕坑烤包子（Samsa）", "拉条子（Laghman）", "大盘鸡配皮带面", "红柳烤羊肉串", "缸子肉/鸽子汤"],
+        "cities": [
+          "urumqi",
+          "kashgar"
+        ],
+        "key_halal_areas_zh": [
+          "乌鲁木齐新疆国际大巴扎",
+          "乌鲁木齐领馆巷/和田二街",
+          "喀什古城美食街（汗巴扎周边）"
+        ],
+        "signature_halal_dishes_zh": [
+          "羊肉抓饭（Polo）",
+          "馕坑烤包子（Samsa）",
+          "拉条子（Laghman）",
+          "大盘鸡配皮带面",
+          "红柳烤羊肉串",
+          "缸子肉/鸽子汤"
+        ],
         "local_meal_schedule_offset_note": "使用北京时间，但日常午晚餐普遍比东部城市晚约 1.5–2 小时"
       },
       "sources": [
@@ -436,7 +496,9 @@
       "id": "food_allergens.halal.guangzhou-xiaobei-and-huaisheng",
       "domain": "food_and_allergens",
       "subtopic": "city_halal_hub",
-      "cities": ["guangzhou"],
+      "cities": [
+        "guangzhou"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -476,8 +538,16 @@
       ],
       "structured_facts": {
         "city": "guangzhou",
-        "primary_halal_hubs_zh": ["越秀区小北/宝汉直街（地铁5号线小北站，国际中东/非洲/西北清真集聚）", "越秀区光塔路怀圣寺周边（传统回族及西北清真老街区）"],
-        "canton_fair_peak_months": [4, 5, 10, 11],
+        "primary_halal_hubs_zh": [
+          "越秀区小北/宝汉直街（地铁5号线小北站，国际中东/非洲/西北清真集聚）",
+          "越秀区光塔路怀圣寺周边（传统回族及西北清真老街区）"
+        ],
+        "canton_fair_peak_months": [
+          4,
+          5,
+          10,
+          11
+        ],
         "mainstream_cantonese_dim_sum_halal": false
       },
       "sources": [
@@ -501,7 +571,9 @@
       "id": "food_allergens.halal.shanghai-mosques-and-chains",
       "domain": "food_and_allergens",
       "subtopic": "city_halal_hub",
-      "cities": ["shanghai"],
+      "cities": [
+        "shanghai"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -541,8 +613,15 @@
       ],
       "structured_facts": {
         "city": "shanghai",
-        "key_mosque_anchors_zh": ["黄浦区小桃园清真寺", "普陀区沪西清真寺"],
-        "notable_halal_ecosystems_zh": ["清真兰州牛肉面馆（全市广布）", "新疆维吾尔风味连锁与实体店", "中东/土耳其/南亚清真西餐"],
+        "key_mosque_anchors_zh": [
+          "黄浦区小桃园清真寺",
+          "普陀区沪西清真寺"
+        ],
+        "notable_halal_ecosystems_zh": [
+          "清真兰州牛肉面馆（全市广布）",
+          "新疆维吾尔风味连锁与实体店",
+          "中东/土耳其/南亚清真西餐"
+        ],
         "single_centralized_muslim_quarter": false,
         "friday_outdoor_market_permanently_guaranteed": null
       },
@@ -552,22 +631,20 @@
           "publisher": "LocalShanghai",
           "tier": "S3",
           "excerpt": "Covers Xiaotaoyuan Mosque, Huxi Mosque Friday Halal market traditions, and dispersed Shanghai halal dining options."
-        },
-        {
-          "url": "https://www.traveloka.com/en-my/explore/culinary/mly-halal-food-in-shanghai/590768",
-          "publisher": "Traveloka Culinary Guide",
-          "tier": "S3",
-          "excerpt": "Lists Shanghai mosque-adjacent halal dining and Uyghur chain Yershari across Shanghai malls."
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["huxi_mosque_friday_market_current_municipal_rules"]
+      "needs_recheck_fields": [
+        "huxi_mosque_friday_market_current_municipal_rules"
+      ]
     },
     {
       "id": "food_allergens.halal.yiwu-middle-eastern-hub",
       "domain": "food_and_allergens",
       "subtopic": "city_halal_hub",
-      "cities": ["yiwu"],
+      "cities": [
+        "yiwu"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -607,7 +684,12 @@
       "structured_facts": {
         "city": "yiwu",
         "core_halal_corridor_zh": "稠州北路（临近义乌国际商贸城/福田市场及宾王商圈）",
-        "cuisine_variety": ["土耳其清真菜", "也门/叙利亚/黎巴嫩阿拉伯菜", "新疆/回族中式清真菜", "南亚巴基斯坦/印度清真菜"],
+        "cuisine_variety": [
+          "土耳其清真菜",
+          "也门/叙利亚/黎巴嫩阿拉伯菜",
+          "新疆/回族中式清真菜",
+          "南亚巴基斯坦/印度清真菜"
+        ],
         "multilingual_menus_common": true,
         "verified_exact_hours": null
       },
@@ -632,7 +714,9 @@
       "id": "food_allergens.halal.chain-traps-xibei-and-lanzhou-franchises",
       "domain": "food_and_allergens",
       "subtopic": "chain_restaurant_pitfalls",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -671,15 +755,14 @@
       "structured_facts": {
         "xibei_is_halal": false,
         "verify_each_lanzhou_franchise_individually": true,
-        "red_flag_menu_items_in_non_halal_lookalikes_zh": ["猪肉火腿肠/午餐肉", "红烧肉/卤肉饭", "啤酒/白酒", "猪骨汤锅底"]
+        "red_flag_menu_items_in_non_halal_lookalikes_zh": [
+          "猪肉火腿肠/午餐肉",
+          "红烧肉/卤肉饭",
+          "啤酒/白酒",
+          "猪骨汤锅底"
+        ]
       },
       "sources": [
-        {
-          "url": "https://docs.feishu.cn/article/wiki/BrDbwpKsGixcKTkFaGOcCwWsnqh",
-          "publisher": "公开餐饮清真属性整理（飞书公开文档）",
-          "tier": "S3",
-          "excerpt": "明确指出西贝莜面村虽主打西北牛羊肉与莜面，但属于大众综合性餐饮连锁，并非清真餐厅。"
-        },
         {
           "url": "https://www.halal-navi.com/blog/en/can-muslims-eat-in-china-qingzhen-explained-2026/",
           "publisher": "Halal Navi",
@@ -694,7 +777,9 @@
       "id": "food_allergens.halal.high-speed-rail-and-aviation-moml",
       "domain": "food_and_allergens",
       "subtopic": "transit_halal_meals",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -760,13 +845,17 @@
         }
       ],
       "conflicts": [],
-      "needs_recheck_fields": ["airline_specific_moml_cutoff_hours"]
+      "needs_recheck_fields": [
+        "airline_specific_moml_cutoff_hours"
+      ]
     },
     {
       "id": "food_allergens.halal.convenience-store-label-decoding",
       "domain": "food_and_allergens",
       "subtopic": "packaged_food_label_decoding",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -805,9 +894,26 @@
       ],
       "structured_facts": {
         "standard_code": "GB 7718-2025（2027-03-16 正式实施，现行过渡期并行 GB 7718-2011）",
-        "non_halal_label_keywords_zh": ["猪肉", "猪油", "猪脂", "明胶 / 食用明胶", "起酥油（未标植物源）", "食用酒精 / 料酒 / 朗姆酒", "肉松 / 火腿 / 培根"],
-        "plant_gelling_safe_terms_zh": ["果胶", "琼脂", "卡拉胶", "魔芋粉"],
-        "recognized_imported_halal_logos": ["JAKIM (Malaysia)", "MUI / BPJPH (Indonesia)", "GCC / Turkish Halal marks"]
+        "non_halal_label_keywords_zh": [
+          "猪肉",
+          "猪油",
+          "猪脂",
+          "明胶 / 食用明胶",
+          "起酥油（未标植物源）",
+          "食用酒精 / 料酒 / 朗姆酒",
+          "肉松 / 火腿 / 培根"
+        ],
+        "plant_gelling_safe_terms_zh": [
+          "果胶",
+          "琼脂",
+          "卡拉胶",
+          "魔芋粉"
+        ],
+        "recognized_imported_halal_logos": [
+          "JAKIM (Malaysia)",
+          "MUI / BPJPH (Indonesia)",
+          "GCC / Turkish Halal marks"
+        ]
       },
       "sources": [
         {
@@ -830,7 +936,9 @@
       "id": "food_allergens.halal.ordering-phrases-and-allergy-overlap",
       "domain": "food_and_allergens",
       "subtopic": "ordering_phrases_and_allergy_overlap",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -868,9 +976,20 @@
         "清真烧烤与羊肉串干料、新疆大盘鸡辣油、牛肉面辣子常含白芝麻或花生碎，过敏者须提前问清。"
       ],
       "structured_facts": {
-        "map_search_keywords_zh": ["清真餐厅", "清真", "清真牛肉面", "清真火锅"],
+        "map_search_keywords_zh": [
+          "清真餐厅",
+          "清真",
+          "清真牛肉面",
+          "清真火锅"
+        ],
         "halal_verification_card_zh": "请问这里是正宗清真（Halal）餐厅吗？我是穆斯林，严禁猪肉、猪油、非清真肉类、动物明胶及任何酒精/料酒。如无法确认请直接告诉我，谢谢！",
-        "high_overlap_allergens_in_qingzhen_food": ["wheat_gluten", "sesame", "peanut", "tree_nuts", "dairy"]
+        "high_overlap_allergens_in_qingzhen_food": [
+          "wheat_gluten",
+          "sesame",
+          "peanut",
+          "tree_nuts",
+          "dairy"
+        ]
       },
       "sources": [
         {

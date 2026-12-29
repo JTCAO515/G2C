@@ -8,7 +8,9 @@
       "id": "transport.airport.tfu.arrival-rail-night-bus",
       "domain": "transport",
       "subtopic": "airport_arrival_transfer",
-      "cities": ["chengdu"],
+      "cities": [
+        "chengdu"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
@@ -80,12 +82,6 @@
           "excerpt": "Chengdu Metro network-wide contactless tap-to-ride with overseas Visa, Mastercard, American Express, and UnionPay cards."
         },
         {
-          "url": "https://en.wikipedia.org/wiki/Line_18_(Chengdu_Metro)",
-          "publisher": "Wikipedia (Supplementary Route Reference)",
-          "tier": "S3",
-          "excerpt": "Chengdu Metro Line 18 high-speed airport corridor (up to 140 km/h) linking South Railway Station and Tianfu International Airport T1 & T2."
-        },
-        {
           "url": "https://www.chinaairlinetravel.com/airport-guide/chengdu-tianfu/metro.html",
           "publisher": "China Airline Travel (Supplementary Timetable Reference)",
           "tier": "S3",
@@ -102,7 +98,9 @@
       "id": "transport.airport.tfu.luggage-storage-and-checkin-buffer",
       "domain": "transport",
       "subtopic": "airport_luggage_storage",
-      "cities": ["chengdu"],
+      "cities": [
+        "chengdu"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -180,7 +178,9 @@
       "id": "transport.airport.ctu.arrival-metro-interairport-and-storage",
       "domain": "transport",
       "subtopic": "airport_arrival_transfer",
-      "cities": ["chengdu"],
+      "cities": [
+        "chengdu"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -219,7 +219,10 @@
       ],
       "structured_facts": {
         "iata": "CTU",
-        "metro_lines": ["Line 10 (T1 & T2 B2)", "Line 19 (East of T2 — direct express to TFU in ~30 min)"],
+        "metro_lines": [
+          "Line 10 (T1 & T2 B2)",
+          "Line 19 (East of T2 — direct express to TFU in ~30 min)"
+        ],
         "metro_hours_approx": "06:00-23:00",
         "luggage_storage": {
           "t2_location": "Terminal 2, behind Check-in Counters N and P",
@@ -255,7 +258,9 @@
       "id": "transport.airport.xiy.t5-arrival-metro14-and-storage",
       "domain": "transport",
       "subtopic": "airport_arrival_transfer",
-      "cities": ["xian"],
+      "cities": [
+        "xian"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
@@ -347,7 +352,9 @@
       "id": "transport.airport.hgh.t4-arrival-line19-and-storage",
       "domain": "transport",
       "subtopic": "airport_arrival_transfer",
-      "cities": ["hangzhou"],
+      "cities": [
+        "hangzhou"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -388,7 +395,11 @@
       ],
       "structured_facts": {
         "iata": "HGH",
-        "metro_lines": ["Line 19 (Airport Express)", "Line 1", "Line 7"],
+        "metro_lines": [
+          "Line 19 (Airport Express)",
+          "Line 1",
+          "Line 7"
+        ],
         "metro_line_19": {
           "duration_to_hangzhou_east_min": "23-35",
           "last_train_to_tiaoxi_hangzhou_west": "23:14",
@@ -436,7 +447,9 @@
       "id": "transport.airport.ckg.t3-t2-rail-night-and-storage",
       "domain": "transport",
       "subtopic": "airport_arrival_transfer",
-      "cities": ["chongqing"],
+      "cities": [
+        "chongqing"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
@@ -477,15 +490,23 @@
       ],
       "structured_facts": {
         "iata": "CKG",
-        "active_terminals": ["T3 (T3A/T3B — international & main domestic)", "T2 (select domestic)"],
+        "active_terminals": [
+          "T3 (T3A/T3B — international & main domestic)",
+          "T2 (select domestic)"
+        ],
         "crt_line_10": {
-          "serves": ["T3", "T2"],
+          "serves": [
+            "T3",
+            "T2"
+          ],
           "duration_to_chongqing_north_min": 20,
           "last_train_t3_approx": "22:53",
           "last_train_t2_approx": "22:50"
         },
         "crt_line_3": {
-          "serves": ["T2 only"],
+          "serves": [
+            "T2 only"
+          ],
           "last_train_t2_approx": "22:30"
         },
         "airport_bus_k01": {
@@ -508,12 +529,6 @@
           "excerpt": "Chongqing launches one-stop SF Express luggage storage, parcel delivery, and smart lockers (up to 28-inch suitcases) at Jiangbei Airport T3 and major hubs."
         },
         {
-          "url": "https://en.wikipedia.org/wiki/Line_10_(Chongqing_Rail_Transit)",
-          "publisher": "Wikipedia (Supplementary Route Reference)",
-          "tier": "S3",
-          "excerpt": "CRT Line 10 serves both Jiangbei Airport T2 and T3 and connects directly to Chongqing North Station North and South Squares."
-        },
-        {
           "url": "https://www.chinaairlinetravel.com/airport-guide/chongqing-jiangbei/luggage.html",
           "publisher": "China Airline Travel (Supplementary Timetable & Storage Reference)",
           "tier": "S3",
@@ -531,7 +546,9 @@
       "id": "transport.airport.kmg.arrival-line6-bus-and-storage",
       "domain": "transport",
       "subtopic": "airport_arrival_transfer",
-      "cities": ["kunming"],
+      "cities": [
+        "kunming"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -599,12 +616,6 @@
           "excerpt": "Kunming Changshui Airport Metro Line 6 on B2, Konggang Express Airport Buses on B1 (CNY 25 to Kunming Station / South Station; WeChat '云南空港快线')."
         },
         {
-          "url": "https://en.wikipedia.org/wiki/Line_6_(Kunming_Metro)",
-          "publisher": "Wikipedia (Supplementary Route Reference)",
-          "tier": "S3",
-          "excerpt": "Kunming Metro Line 6 spans 25.3 km with 8 stations linking Tangzixiang (Lines 1/2), Juhua (Line 4), East Coach Station (Line 3), and Kunming Airport."
-        },
-        {
           "url": "https://travel.stackexchange.com/questions/142313/storing-luggage-at-kunming-changshui-airport",
           "publisher": "Travel StackExchange (Supplementary Field Report)",
           "tier": "S3",
@@ -621,7 +632,9 @@
       "id": "transport.airport.nkg.arrival-s1-bus-and-storage",
       "domain": "transport",
       "subtopic": "airport_arrival_transfer",
-      "cities": ["nanjing"],
+      "cities": [
+        "nanjing"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
@@ -687,12 +700,6 @@
           "excerpt": "Official media coverage of Nanjing Metro/Nanjing South smart luggage locker hourly and 24-hour cap pricing (~CNY 4–6/hr, ~40–60/day)."
         },
         {
-          "url": "https://en.wikipedia.org/wiki/Line_S1_(Nanjing_Metro)",
-          "publisher": "Wikipedia (Supplementary Route Reference)",
-          "tier": "S3",
-          "excerpt": "Nanjing Metro Line S1 connects Nanjing South Railway Station and Lukou International Airport (~35–36 km, ~35 min)."
-        },
-        {
           "url": "https://www.travelchinaguide.com/cityguides/jiangsu/nanjing/subway-line-s1.htm",
           "publisher": "TravelChinaGuide (Supplementary Timetable Reference)",
           "tier": "S3",
@@ -715,7 +722,9 @@
       "id": "transport.airport.xmn.t3-t4-transit-storage-and-gulangyu",
       "domain": "transport",
       "subtopic": "airport_arrival_transfer",
-      "cities": ["xiamen"],
+      "cities": [
+        "xiamen"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -800,7 +809,9 @@
       "id": "transport.airport.regional.tfu-ctu-confusion-and-transfer-pitfalls",
       "domain": "transport",
       "subtopic": "airport_transfer_pitfalls",
-      "cities": ["chengdu"],
+      "cities": [
+        "chengdu"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -861,7 +872,14 @@
       "id": "transport.airport.regional.security-buffer-and-hsr-alternative",
       "domain": "transport",
       "subtopic": "airport_checkin_buffer",
-      "cities": ["xian", "hangzhou", "chongqing", "kunming", "nanjing", "xiamen"],
+      "cities": [
+        "xian",
+        "hangzhou",
+        "chongqing",
+        "kunming",
+        "nanjing",
+        "xiamen"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "medium",

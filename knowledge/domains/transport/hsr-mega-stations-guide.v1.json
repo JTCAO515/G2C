@@ -8,7 +8,9 @@
       "id": "transport.hsr.general.foreigner-passport-verification-and-gates",
       "domain": "transport",
       "subtopic": "hsr_foreigner_boarding",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -88,7 +90,9 @@
       "id": "transport.hsr.general.platform-color-markers-and-seat-lights",
       "domain": "transport",
       "subtopic": "hsr_platform_navigation",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
@@ -162,7 +166,9 @@
       "id": "transport.hsr.shanghai-hongqiao.layout-metro-and-airport-link",
       "domain": "transport",
       "subtopic": "hsr_station_guide",
-      "cities": ["shanghai"],
+      "cities": [
+        "shanghai"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -203,7 +209,12 @@
       ],
       "structured_facts": {
         "station_zh": "上海虹桥站",
-        "metro_lines": ["Line 2", "Line 10", "Line 17", "Airport Link Line (to PVG)"],
+        "metro_lines": [
+          "Line 2",
+          "Line 10",
+          "Line 17",
+          "Airport Link Line (to PVG)"
+        ],
         "walkway_to_sha_t2": "800m indoor B1 corridor (~10-15 min); T1 NOT walkable",
         "english_indoor_nav": "SH MaaS (Suishenxing) WeChat/Alipay mini-program",
         "didi_pickup_zones": "P9 / P10 Parking Garages (follow 网约车 signage)",
@@ -236,7 +247,9 @@
       "id": "transport.hsr.beijing-south-and-west.metro-and-transfer",
       "domain": "transport",
       "subtopic": "hsr_station_guide",
-      "cities": ["beijing"],
+      "cities": [
+        "beijing"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -277,14 +290,33 @@
       "structured_facts": {
         "beijing_south": {
           "station_zh": "北京南站",
-          "metro_lines": ["Line 4", "Line 14"],
-          "primary_corridors": ["Shanghai", "Hangzhou", "Nanjing", "Tianjin", "Jinan"],
+          "metro_lines": [
+            "Line 4",
+            "Line 14"
+          ],
+          "primary_corridors": [
+            "Shanghai",
+            "Hangzhou",
+            "Nanjing",
+            "Tianjin",
+            "Jinan"
+          ],
           "foreign_card_metro_tap": true
         },
         "beijing_west": {
           "station_zh": "北京西站",
-          "metro_lines": ["Line 7", "Line 9"],
-          "primary_corridors": ["Xi'an", "Chengdu", "Wuhan", "Guangzhou", "Hong Kong West Kowloon", "Daxing Airport"],
+          "metro_lines": [
+            "Line 7",
+            "Line 9"
+          ],
+          "primary_corridors": [
+            "Xi'an",
+            "Chengdu",
+            "Wuhan",
+            "Guangzhou",
+            "Hong Kong West Kowloon",
+            "Daxing Airport"
+          ],
           "foreign_card_metro_tap": true
         }
       },
@@ -315,7 +347,9 @@
       "id": "transport.hsr.beijing-chaoyang.line3-metro-and-transfer",
       "domain": "transport",
       "subtopic": "hsr_station_guide",
-      "cities": ["beijing"],
+      "cities": [
+        "beijing"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -356,9 +390,20 @@
       "structured_facts": {
         "station_zh": "北京朝阳站",
         "subway_line_3_opened_on": "2024-12-15",
-        "metro_lines": ["Line 3"],
-        "key_interchanges": ["Tuanjiehu (Line 10)", "Workers' Stadium (Line 17)", "Dongsishitiao (Line 2)"],
-        "primary_corridors": ["Harbin", "Shenyang", "Changchun", "Chengde"],
+        "metro_lines": [
+          "Line 3"
+        ],
+        "key_interchanges": [
+          "Tuanjiehu (Line 10)",
+          "Workers' Stadium (Line 17)",
+          "Dongsishitiao (Line 2)"
+        ],
+        "primary_corridors": [
+          "Harbin",
+          "Shenyang",
+          "Changchun",
+          "Chengde"
+        ],
         "foreign_card_metro_tap": true
       },
       "sources": [
@@ -382,7 +427,9 @@
       "id": "transport.hsr.guangzhou-south.layout-metro-and-hk-xrl",
       "domain": "transport",
       "subtopic": "hsr_station_guide",
-      "cities": ["guangzhou"],
+      "cities": [
+        "guangzhou"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -428,7 +475,12 @@
           "1F": "Arrival Hall & Ground Transport",
           "B1": "Metro Concourse"
         },
-        "metro_lines": ["Guangzhou Line 2", "Guangzhou Line 7", "Guangzhou Line 22 (160 km/h express)", "Foshan Line 2"],
+        "metro_lines": [
+          "Guangzhou Line 2",
+          "Guangzhou Line 7",
+          "Guangzhou Line 22 (160 km/h express)",
+          "Foshan Line 2"
+        ],
         "security_free_hsr_to_metro_transfer": true,
         "foreign_card_metro_tap": true,
         "hk_west_kowloon_border_check_location": "Hong Kong West Kowloon Station (co-location)"
@@ -460,7 +512,9 @@
       "id": "transport.hsr.shenzhen-north.layout-metro-and-hk-xrl",
       "domain": "transport",
       "subtopic": "hsr_station_guide",
-      "cities": ["shenzhen"],
+      "cities": [
+        "shenzhen"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -501,10 +555,18 @@
       ],
       "structured_facts": {
         "station_zh": "深圳北站",
-        "plazas": ["East Plaza", "West Plaza"],
+        "plazas": [
+          "East Plaza",
+          "West Plaza"
+        ],
         "metro_lines": {
-          "elevated": ["Line 4 (MTR Shenzhen)", "Line 6"],
-          "underground": ["Line 5"]
+          "elevated": [
+            "Line 4 (MTR Shenzhen)",
+            "Line 6"
+          ],
+          "underground": [
+            "Line 5"
+          ]
         },
         "hk_west_kowloon_duration_min": 18,
         "hk_flexi_trip_eligible": true,
@@ -537,7 +599,9 @@
       "id": "transport.hsr.chengdu-east.squares-metro-and-storage",
       "domain": "transport",
       "subtopic": "hsr_station_guide",
-      "cities": ["chengdu"],
+      "cities": [
+        "chengdu"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
@@ -581,7 +645,10 @@
           "east": "Long-distance coach station & main city bus hub",
           "west": "Primary drop-off, taxis & TFU Airport Bus No. 2"
         },
-        "metro_lines": ["Line 2", "Line 7"],
+        "metro_lines": [
+          "Line 2",
+          "Line 7"
+        ],
         "tfu_connections": [
           "Metro Line 7 -> South Station -> Line 18 (~60-65 min, ~CNY 11)",
           "Direct HSR to Tianfu Airport Station (~27-35 min)",
@@ -617,7 +684,9 @@
       "id": "transport.hsr.xian-north.squares-metro14-airport-link",
       "domain": "transport",
       "subtopic": "hsr_station_guide",
-      "cities": ["xian"],
+      "cities": [
+        "xian"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
@@ -657,7 +726,10 @@
       ],
       "structured_facts": {
         "station_zh": "西安北站",
-        "squares": ["North Square", "South Square"],
+        "squares": [
+          "North Square",
+          "South Square"
+        ],
         "metro_lines": {
           "Line 2": "Bell Tower, Yongningmen (South Gate), Xiaozhai",
           "Line 4": "Xi'an Railway Station, Daming Palace, Big Wild Goose Pagoda",
@@ -673,18 +745,6 @@
           "excerpt": "Xi'an Metro Line 14 links Xi'an North Railway Station directly with Xi'an Xianyang International Airport Terminal 5 (~30+ min)."
         },
         {
-          "url": "https://en.wikipedia.org/wiki/Line_14_(Xi%27an_Metro)",
-          "publisher": "Wikipedia (Supplementary Route Reference)",
-          "tier": "S3",
-          "excerpt": "Xi'an Metro Line 14 connects Airport West (T1–T3), Airport T5, Xi'an North Railway Station, and Heshao."
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Line_4_(Xi%27an_Metro)",
-          "publisher": "Wikipedia (Supplementary Route Reference)",
-          "tier": "S3",
-          "excerpt": "Xi'an Metro Line 4 links Xi'an North Railway Station with historic Xi'an Railway Station, Daming Palace, and Big Wild Goose Pagoda."
-        },
-        {
           "url": "https://www.chinaairlinetravel.com/railway-station/xian-north/departures.html",
           "publisher": "China Airline Travel (Supplementary Station Guide)",
           "tier": "S3",
@@ -698,7 +758,9 @@
       "id": "transport.hsr.hangzhou-east.squares-line19-and-didi-zones",
       "domain": "transport",
       "subtopic": "hsr_station_guide",
-      "cities": ["hangzhou"],
+      "cities": [
+        "hangzhou"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -739,8 +801,16 @@
       ],
       "structured_facts": {
         "station_zh": "杭州东站",
-        "squares": ["East Square", "West Square"],
-        "metro_lines": ["Line 1", "Line 4", "Line 6", "Line 19 (Airport Express to HGH in ~23-35 min)"],
+        "squares": [
+          "East Square",
+          "West Square"
+        ],
+        "metro_lines": [
+          "Line 1",
+          "Line 4",
+          "Line 6",
+          "Line 19 (Airport Express to HGH in ~23-35 min)"
+        ],
         "direct_foreign_card_metro_tap": false,
         "didi_pickup_rule": "B1 numbered underground e-hailing zones/pillars only (curbside strictly fined)"
       },
@@ -771,7 +841,9 @@
       "id": "transport.hsr.chongqing-north-and-west.squares-and-crt-transfer",
       "domain": "transport",
       "subtopic": "hsr_station_guide",
-      "cities": ["chongqing"],
+      "cities": [
+        "chongqing"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
@@ -813,14 +885,24 @@
       "structured_facts": {
         "chongqing_north": {
           "station_zh": "重庆北站",
-          "south_square_crt": ["Line 3", "Line 10", "Loop Line"],
-          "north_square_crt": ["Line 10", "Line 4"],
+          "south_square_crt": [
+            "Line 3",
+            "Line 10",
+            "Loop Line"
+          ],
+          "north_square_crt": [
+            "Line 10",
+            "Line 4"
+          ],
           "airport_direct_line": "CRT Line 10 to CKG T2 & T3 (~20 min)",
           "internal_north_south_connected": true
         },
         "chongqing_west": {
           "station_zh": "重庆西站",
-          "crt_lines": ["Line 5", "Loop Line"]
+          "crt_lines": [
+            "Line 5",
+            "Loop Line"
+          ]
         },
         "inter_station_direct_rail": "CRT Loop Line (Chongqing North South Square <-> Chongqing West, ~37-55 min)"
       },
@@ -830,12 +912,6 @@
           "publisher": "iChongqing (Chongqing International Communication Center)",
           "tier": "S2",
           "excerpt": "Chongqing major transit hubs including railway and airport stations with integrated one-stop luggage and locker services."
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Line_10_(Chongqing_Rail_Transit)",
-          "publisher": "Wikipedia (Supplementary Route Reference)",
-          "tier": "S3",
-          "excerpt": "CRT Line 10 serves both Chongqing North Station North Square (Line 4) and South Square (Line 3 & Loop Line), plus Jiangbei Airport T2/T3."
         }
       ],
       "conflicts": [],
@@ -845,7 +921,9 @@
       "id": "transport.hsr.nanjing-south.tiers-metro-s1-and-storage",
       "domain": "transport",
       "subtopic": "hsr_station_guide",
-      "cities": ["nanjing"],
+      "cities": [
+        "nanjing"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S2",
       "confidence": "high",
@@ -891,8 +969,16 @@
           "1F": "Arrivals, Buses & Taxis",
           "B1_B2": "Metro Concourse & Underground E-hailing Garages"
         },
-        "squares": ["North Square", "South Square"],
-        "metro_lines": ["Line 1", "Line 3", "Line S1 (to NKG Airport ~35 min, ~CNY 8)", "Line S3"],
+        "squares": [
+          "North Square",
+          "South Square"
+        ],
+        "metro_lines": [
+          "Line 1",
+          "Line 3",
+          "Line S1 (to NKG Airport ~35 min, ~CNY 8)",
+          "Line S3"
+        ],
         "smart_lockers_reference_cny": "4-6/hour, ~40-60/24h cap"
       },
       "sources": [
@@ -901,12 +987,6 @@
           "publisher": "Jiangsu Broadcasting Corporation (荔枝新闻 / JSTV)",
           "tier": "S2",
           "excerpt": "Nanjing South Railway Station and metro smart luggage locker rates (~CNY 4/5/6 per hour by size, ~40–60/24h cap)."
-        },
-        {
-          "url": "https://en.wikipedia.org/wiki/Line_S1_(Nanjing_Metro)",
-          "publisher": "Wikipedia (Supplementary Route Reference)",
-          "tier": "S3",
-          "excerpt": "Metro Line S1 directly connects Nanjing South Railway Station with Nanjing Lukou International Airport (~35 min)."
         }
       ],
       "conflicts": [],
@@ -916,7 +996,9 @@
       "id": "transport.hsr.mega-stations.passport-gate-and-luggage-tips",
       "domain": "transport",
       "subtopic": "hsr_community_tips",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -977,7 +1059,12 @@
       "id": "transport.hsr.mega-stations.didi-pickup-vs-official-taxi",
       "domain": "transport",
       "subtopic": "hsr_ground_transport_pitfalls",
-      "cities": ["guangzhou", "beijing", "hangzhou", "shanghai"],
+      "cities": [
+        "guangzhou",
+        "beijing",
+        "hangzhou",
+        "shanghai"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -1015,7 +1102,11 @@
         "一律无视到达大厅通道里主动拦路拉客的“黑车/假滴滴”。"
       ],
       "structured_facts": {
-        "highest_friction_hubs_reported": ["Guangzhou South (P3/P5)", "Beijing South", "Hangzhou East"],
+        "highest_friction_hubs_reported": [
+          "Guangzhou South (P3/P5)",
+          "Beijing South",
+          "Hangzhou East"
+        ],
         "key_didi_workaround": "Walk to bay first + send pillar photo in in-app chat",
         "key_fallback": "Regulated official Taxi Queue (出租车) or Metro"
       },

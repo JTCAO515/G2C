@@ -8,7 +8,9 @@
       "id": "community_pitfalls.dining.qr-menu-hidden-tea-tableware-tissue-fees",
       "domain": "community_pitfalls",
       "subtopic": "dining_qr_fees",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -52,7 +54,13 @@
           "sterilized_tableware_canjufei": "1-3 per set",
           "tissue_pack_zhijinfei": "1-2 per pack"
         },
-        "chinese_cart_terms": ["茶位费", "餐具费", "消毒餐具", "纸巾", "湿巾"]
+        "chinese_cart_terms": [
+          "茶位费",
+          "餐具费",
+          "消毒餐具",
+          "纸巾",
+          "湿巾"
+        ]
       },
       "sources": [
         {
@@ -81,7 +89,9 @@
       "id": "community_pitfalls.dining.hotpot-sauce-bar-and-pot-base-charges",
       "domain": "community_pitfalls",
       "subtopic": "dining_qr_fees",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -146,7 +156,9 @@
       "id": "community_pitfalls.dining.wechat-miniprogram-vip-recharge-and-phone-wall",
       "domain": "community_pitfalls",
       "subtopic": "dining_qr_fees",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -185,8 +197,19 @@
         "点击微信\"允许获取手机号\"时，若微信绑定的为海外号码，部分商家后台仍会报错无法登录。"
       ],
       "structured_facts": {
-        "avoid_buttons_zh": ["立即充值", "充200送50", "开通付费会员", "一键储值"],
-        "safe_dismiss_buttons_zh": ["跳过", "暂不", "游客访问", "拒绝", "直接支付"],
+        "avoid_buttons_zh": [
+          "立即充值",
+          "充200送50",
+          "开通付费会员",
+          "一键储值"
+        ],
+        "safe_dismiss_buttons_zh": [
+          "跳过",
+          "暂不",
+          "游客访问",
+          "拒绝",
+          "直接支付"
+        ],
         "fallback": "Scan same QR with Alipay or ask waiter for manual ordering"
       },
       "sources": [
@@ -216,7 +239,9 @@
       "id": "community_pitfalls.dining.qr-menu-translation-alipay-vs-wechat",
       "domain": "community_pitfalls",
       "subtopic": "dining_qr_fees",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -285,7 +310,9 @@
       "id": "community_pitfalls.dining.seafood-liang-vs-jin-unit-shock",
       "domain": "community_pitfalls",
       "subtopic": "dining_qr_fees",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -353,7 +380,9 @@
       "id": "community_pitfalls.dining.no-tipping-culture-and-bill-splitting",
       "domain": "community_pitfalls",
       "subtopic": "dining_qr_fees",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -414,7 +443,9 @@
       "id": "community_pitfalls.allergens.peanut-oil-and-cross-contamination",
       "domain": "community_pitfalls",
       "subtopic": "allergens_dietary",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -433,7 +464,8 @@
           "仅口头询问\"有没有花生\"而未核实食用油品类与共锅情况"
         ],
         "limitations": [
-          "社区餐饮实操避坑信息，不构成任何医疗诊断或临床建议；严重过敏旅客出行前务必咨询本人主治医生制定个人安全预案"
+          "社区餐饮实操避坑信息，不构成任何医疗诊断或临床建议；严重过敏旅客出行前务必咨询本人主治医生制定个人安全预案",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
         ]
       },
       "actionable_steps_zh": [
@@ -450,10 +482,17 @@
       ],
       "pitfalls_or_warnings": [
         "不要假定所有\"非川菜\"都不用花生油——广东/福建家庭菜与部分中餐馆普遍偏好压榨花生油增香。",
-        "许多自制辣椒油、拌面酱、宫保类及凉拌菜均含碎花生或与坚果共线加工。"
+        "许多自制辣椒油、拌面酱、宫保类及凉拌菜均含碎花生或与坚果共线加工。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
       ],
       "structured_facts": {
-        "high_risk_cuisines": ["Sichuan", "Hunan", "street food / night markets", "dim sum & traditional pastries"],
+        "high_risk_cuisines": [
+          "Sichuan",
+          "Hunan",
+          "street food / night markets",
+          "dim sum & traditional pastries"
+        ],
         "mandarin_allergy_card_template": "我有致命的花生和坚果过敏，不能吃任何花生、花生油、花生酱、核桃、腰果、杏仁等坚果，也不能用沾过花生的锅或油。如果后厨不确定，请直接告诉我，没关系！谢谢！",
         "emergency_ambulance": "120",
         "medical_disclaimer": "Non-clinical dining safety guidance only; consult your physician for personal emergency plans."
@@ -485,7 +524,9 @@
       "id": "community_pitfalls.allergens.sesame-oil-paste-and-chili-oil-traps",
       "domain": "community_pitfalls",
       "subtopic": "allergens_dietary",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -504,7 +545,8 @@
           "未在中文过敏卡中同时写出\"芝麻\"\"香油\"\"麻油\"\"麻酱\"四个同义/衍生词"
         ],
         "limitations": [
-          "社区经验总结，非医疗建议；实际门店配方随时可变，务必逐店核对"
+          "社区经验总结，非医疗建议；实际门店配方随时可变，务必逐店核对",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
         ]
       },
       "actionable_steps_zh": [
@@ -518,11 +560,26 @@
         "Avoid sesame-heavy staples such as Beijing hotpot majiang dips, Wuhan hot dry noodles, dandan noodles, chili-oil wontons, and sesame-topped flatbreads."
       ],
       "pitfalls_or_warnings": [
-        "很多国内服务员听到\"不要芝麻\"只联想到整粒芝麻，却忽略了后厨最后滴入汤碗的几滴\"香油\"。"
+        "很多国内服务员听到\"不要芝麻\"只联想到整粒芝麻，却忽略了后厨最后滴入汤碗的几滴\"香油\"。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
       ],
       "structured_facts": {
-        "chinese_sesame_terms": ["芝麻", "香油", "麻油", "芝麻酱", "麻酱", "辣椒油/红油"],
-        "common_hidden_dishes": ["wonton soup", "cold smashed cucumber", "dumpling fillings", "chili oil blends", "flatbreads & pastries"]
+        "chinese_sesame_terms": [
+          "芝麻",
+          "香油",
+          "麻油",
+          "芝麻酱",
+          "麻酱",
+          "辣椒油/红油"
+        ],
+        "common_hidden_dishes": [
+          "wonton soup",
+          "cold smashed cucumber",
+          "dumpling fillings",
+          "chili oil blends",
+          "flatbreads & pastries"
+        ]
       },
       "sources": [
         {
@@ -545,7 +602,9 @@
       "id": "community_pitfalls.allergens.hidden-shellfish-dried-shrimp-oyster-sauce",
       "domain": "community_pitfalls",
       "subtopic": "allergens_dietary",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -564,7 +623,8 @@
           "点选港式/粤式点心、白灼青菜、XO酱炒饭或清汤类菜肴"
         ],
         "limitations": [
-          "社区餐饮实操提醒，非医疗建议；若对微量贝类提取物高度敏感，仅靠去掉表面虾皮并不足以保证安全"
+          "社区餐饮实操提醒，非医疗建议；若对微量贝类提取物高度敏感，仅靠去掉表面虾皮并不足以保证安全",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
         ]
       },
       "actionable_steps_zh": [
@@ -578,10 +638,19 @@
         "Be cautious with dim sum, dumplings, and 'vegetable' buns (such as chive/egg pockets), which frequently include dried shrimp for flavor."
       ],
       "pitfalls_or_warnings": [
-        "在中国传统餐饮习惯中，蚝油和虾皮常被视作\"调料\"而非\"海鲜主料\"，仅问\"有没有海鲜\"往往会得到否定的误导回答。"
+        "在中国传统餐饮习惯中，蚝油和虾皮常被视作\"调料\"而非\"海鲜主料\"，仅问\"有没有海鲜\"往往会得到否定的误导回答。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
       ],
       "structured_facts": {
-        "hidden_seafood_ingredients_zh": ["蚝油 (oyster sauce)", "虾皮 / 虾米 (dried shrimp)", "鱼露 (fish sauce)", "干贝 / 瑶柱 (dried scallop)", "XO酱 (XO sauce)", "沙茶酱 (shacha sauce)"]
+        "hidden_seafood_ingredients_zh": [
+          "蚝油 (oyster sauce)",
+          "虾皮 / 虾米 (dried shrimp)",
+          "鱼露 (fish sauce)",
+          "干贝 / 瑶柱 (dried scallop)",
+          "XO酱 (XO sauce)",
+          "沙茶酱 (shacha sauce)"
+        ]
       },
       "sources": [
         {
@@ -604,7 +673,9 @@
       "id": "community_pitfalls.allergens.hidden-gluten-soy-sauce-vinegar-mock-meat",
       "domain": "community_pitfalls",
       "subtopic": "allergens_dietary",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -640,10 +711,19 @@
       ],
       "pitfalls_or_warnings": [
         "中文\"无麸质\"在普通餐馆几乎无人知晓，服务员可能误以为你只是\"不吃面条\"，照样往米饭或青菜里倒含小麦的生抽。",
-        "许多米线/米粉店会把纯米粉和小麦面条放在同一口滚水锅里烫煮，造成严重交叉污染。"
+        "许多米线/米粉店会把纯米粉和小麦面条放在同一口滚水锅里烫煮，造成严重交叉污染。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
       ],
       "structured_facts": {
-        "hidden_gluten_sources_zh": ["生抽 / 老抽 (soy sauce)", "蚝油 (oyster sauce)", "豆瓣酱 / 甜面酱 (fermented bean/wheat pastes)", "老陈醋 / 香醋 (many grain vinegars)", "面筋 / 烤麸 / 素鸡 (seitan mock meats)", "淀粉勾芡 / 炸粉 (batters)"],
+        "hidden_gluten_sources_zh": [
+          "生抽 / 老抽 (soy sauce)",
+          "蚝油 (oyster sauce)",
+          "豆瓣酱 / 甜面酱 (fermented bean/wheat pastes)",
+          "老陈醋 / 香醋 (many grain vinegars)",
+          "面筋 / 烤麸 / 素鸡 (seitan mock meats)",
+          "淀粉勾芡 / 炸粉 (batters)"
+        ],
         "safe_communication_tip": "List wheat, flour, soy sauce, and noodles explicitly rather than using only '麸质'"
       },
       "sources": [
@@ -667,7 +747,9 @@
       "id": "community_pitfalls.dietary.vegetarian-vegan-lard-broth-and-minced-pork",
       "domain": "community_pitfalls",
       "subtopic": "allergens_dietary",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -704,9 +786,26 @@
         "所谓\"清汤面\"\"阳春面\"底汤常含猪油或高汤。"
       ],
       "structured_facts": {
-        "hidden_animal_ingredients_zh": ["猪油 (pork lard)", "肉末 (minced pork)", "骨汤 / 鸡汤 (bone/chicken broth)", "鸡精 (chicken seasoning)", "蚝油 (oyster sauce)", "虾皮 (dried shrimp)"],
-        "safe_search_keywords": ["素食", "斋菜", "寺庙素面", "HappyCow"],
-        "classic_trap_dishes": ["麻婆豆腐 (Mapo Tofu)", "干煸四季豆 (Dry-fried Green Beans)", "鱼香茄子 (Yuxiang Eggplant)", "素菜汤面 (Noodle soups with bone broth/lard)"]
+        "hidden_animal_ingredients_zh": [
+          "猪油 (pork lard)",
+          "肉末 (minced pork)",
+          "骨汤 / 鸡汤 (bone/chicken broth)",
+          "鸡精 (chicken seasoning)",
+          "蚝油 (oyster sauce)",
+          "虾皮 (dried shrimp)"
+        ],
+        "safe_search_keywords": [
+          "素食",
+          "斋菜",
+          "寺庙素面",
+          "HappyCow"
+        ],
+        "classic_trap_dishes": [
+          "麻婆豆腐 (Mapo Tofu)",
+          "干煸四季豆 (Dry-fried Green Beans)",
+          "鱼香茄子 (Yuxiang Eggplant)",
+          "素菜汤面 (Noodle soups with bone broth/lard)"
+        ]
       },
       "sources": [
         {
@@ -735,7 +834,9 @@
       "id": "community_pitfalls.dietary.halal-qingzhen-verification-and-han-kitchen-risk",
       "domain": "community_pitfalls",
       "subtopic": "allergens_dietary",
-      "cities": ["nationwide"],
+      "cities": [
+        "nationwide"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "high",
@@ -775,8 +876,18 @@
       ],
       "structured_facts": {
         "halal_search_keyword_zh": "清真 (Qīngzhēn)",
-        "reliable_nationwide_options": ["Lanzhou Beef Noodles (兰州牛肉面)", "Xinjiang restaurants (新疆菜)", "Hui Halal chains (e.g., Ziguang Garden 紫光园 in Beijing)"],
-        "key_halal_hubs": ["Niujie (Beijing)", "Muslim Quarter (Xi'an)", "Xining", "Yinchuan", "Urumqi"]
+        "reliable_nationwide_options": [
+          "Lanzhou Beef Noodles (兰州牛肉面)",
+          "Xinjiang restaurants (新疆菜)",
+          "Hui Halal chains (e.g., Ziguang Garden 紫光园 in Beijing)"
+        ],
+        "key_halal_hubs": [
+          "Niujie (Beijing)",
+          "Muslim Quarter (Xi'an)",
+          "Xining",
+          "Yinchuan",
+          "Urumqi"
+        ]
       },
       "sources": [
         {

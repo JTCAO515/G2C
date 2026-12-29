@@ -8,7 +8,9 @@
       "id": "transport.airport.pvg.arrival-and-city-transfer",
       "domain": "transport",
       "subtopic": "airport_arrival_transfer",
-      "cities": ["shanghai"],
+      "cities": [
+        "shanghai"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -103,12 +105,6 @@
           "publisher": "Shanghai Pudong New Area Government Official English Portal",
           "tier": "S1",
           "excerpt": "Shanghai Maglev connects Pudong International Airport directly to Longyang Road Metro Station in under 8 minutes."
-        },
-        {
-          "url": "https://www.shanghai-airport.com/bus.php",
-          "publisher": "Shanghai Airport Transport Guide",
-          "tier": "S3",
-          "excerpt": "Pudong Airport Night Bus starts at 23:00 (T1) and 23:05 (T2) until 45 minutes after the last arriving flight, fares CNY 16–34."
         }
       ],
       "conflicts": [],
@@ -121,7 +117,9 @@
       "id": "transport.airport.pvg.luggage-storage-and-terminals",
       "domain": "transport",
       "subtopic": "airport_luggage_storage",
-      "cities": ["shanghai"],
+      "cities": [
+        "shanghai"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -212,7 +210,9 @@
       "id": "transport.airport.sha.arrival-terminals-and-storage",
       "domain": "transport",
       "subtopic": "airport_arrival_transfer",
-      "cities": ["shanghai"],
+      "cities": [
+        "shanghai"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -254,10 +254,19 @@
       "structured_facts": {
         "iata": "SHA",
         "t1_t2_walkable": false,
-        "t1_t2_transfer_options": ["Free inter-terminal shuttle bus", "Metro Line 10 (2 stops)"],
+        "t1_t2_transfer_options": [
+          "Free inter-terminal shuttle bus",
+          "Metro Line 10 (2 stops)"
+        ],
         "metro_lines": {
-          "t1": ["Line 10"],
-          "t2": ["Line 2", "Line 10", "Airport Link Line"]
+          "t1": [
+            "Line 10"
+          ],
+          "t2": [
+            "Line 2",
+            "Line 10",
+            "Airport Link Line"
+          ]
         },
         "airport_link_to_pvg": {
           "station": "Hongqiao Airport Terminal 2",
@@ -303,7 +312,9 @@
       "id": "transport.airport.pek.arrival-express-and-night",
       "domain": "transport",
       "subtopic": "airport_arrival_transfer",
-      "cities": ["beijing"],
+      "cities": [
+        "beijing"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -390,7 +401,9 @@
       "id": "transport.airport.pek.luggage-storage-and-transit",
       "domain": "transport",
       "subtopic": "airport_luggage_storage",
-      "cities": ["beijing"],
+      "cities": [
+        "beijing"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -465,7 +478,9 @@
       "id": "transport.airport.pkx.arrival-express-and-caoqiao",
       "domain": "transport",
       "subtopic": "airport_arrival_transfer",
-      "cities": ["beijing"],
+      "cities": [
+        "beijing"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -516,7 +531,10 @@
           "pkx_last_train_mon_sat": "23:00",
           "pkx_last_train_sun": "23:30",
           "caoqiao_first_last_approx": "05:30-22:30",
-          "caoqiao_metro_interchanges": ["Line 10", "Line 19"],
+          "caoqiao_metro_interchanges": [
+            "Line 10",
+            "Line 19"
+          ],
           "foreign_card_tap": true
         },
         "caoqiao_city_terminal": {
@@ -555,7 +573,9 @@
       "id": "transport.airport.pkx.luggage-storage-and-late-night",
       "domain": "transport",
       "subtopic": "airport_luggage_storage",
-      "cities": ["beijing"],
+      "cities": [
+        "beijing"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "medium",
@@ -598,7 +618,10 @@
         "late_night_window": "23:00-06:00 (23:30-06:00 Sun)",
         "night_bus_available": true,
         "night_bus_exact_timetable": null,
-        "luggage_storage_types": ["Staffed left-luggage counters", "Self-service smart lockers"],
+        "luggage_storage_types": [
+          "Staffed left-luggage counters",
+          "Self-service smart lockers"
+        ],
         "luggage_storage_exact_tariff_cny": null,
         "luggage_storage_exact_locations": null,
         "hotline": "+86-10-96158"
@@ -628,7 +651,9 @@
       "id": "transport.airport.can.t2-t3-restructure-and-transfer",
       "domain": "transport",
       "subtopic": "airport_arrival_transfer",
-      "cities": ["guangzhou"],
+      "cities": [
+        "guangzhou"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -717,7 +742,9 @@
       "id": "transport.airport.can.luggage-storage-and-night-bus",
       "domain": "transport",
       "subtopic": "airport_luggage_storage",
-      "cities": ["guangzhou"],
+      "cities": [
+        "guangzhou"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "medium",
@@ -759,7 +786,10 @@
         "iata": "CAN",
         "night_bus_available": true,
         "night_bus_exact_timetable": null,
-        "luggage_storage_available_terminals": ["T2", "T3"],
+        "luggage_storage_available_terminals": [
+          "T2",
+          "T3"
+        ],
         "luggage_storage_exact_locations_t3": null,
         "luggage_storage_exact_tariff_cny": null,
         "id_required": "Original passport",
@@ -791,7 +821,9 @@
       "id": "transport.airport.szx.arrival-metro-and-night-bus",
       "domain": "transport",
       "subtopic": "airport_arrival_transfer",
-      "cities": ["shenzhen"],
+      "cities": [
+        "shenzhen"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -878,7 +910,10 @@
       "id": "transport.airport.szx.fuyong-ferry-cross-border",
       "domain": "transport",
       "subtopic": "airport_cross_border_ferry",
-      "cities": ["shenzhen", "macau"],
+      "cities": [
+        "shenzhen",
+        "macau"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -954,7 +989,9 @@
       "id": "transport.airport.hkg.airport-express-and-night-bus",
       "domain": "transport",
       "subtopic": "airport_arrival_transfer",
-      "cities": ["hongkong"],
+      "cities": [
+        "hongkong"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -1016,7 +1053,10 @@
           }
         },
         "in_town_checkin": {
-          "stations": ["Hong Kong Station", "Kowloon Station"],
+          "stations": [
+            "Hong Kong Station",
+            "Kowloon Station"
+          ],
           "window": "24 hours to 90 minutes before departure (participating airlines)",
           "max_bag_kg": 32,
           "max_bag_cm": "145x100x85"
@@ -1059,7 +1099,9 @@
       "id": "transport.airport.hkg.luggage-storage-and-skypier-boundary",
       "domain": "transport",
       "subtopic": "airport_luggage_storage",
-      "cities": ["hongkong"],
+      "cities": [
+        "hongkong"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -1132,7 +1174,13 @@
       "id": "transport.airport.tier1.caac-3c-powerbank-domestic-transfer",
       "domain": "transport",
       "subtopic": "airport_security_rules",
-      "cities": ["nationwide", "beijing", "shanghai", "guangzhou", "shenzhen"],
+      "cities": [
+        "nationwide",
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen"
+      ],
       "evidence_type": "official_fact",
       "source_tier": "S1",
       "confidence": "high",
@@ -1217,7 +1265,12 @@
       "id": "transport.airport.tier1.late-night-touts-and-didi-pitfalls",
       "domain": "transport",
       "subtopic": "airport_late_night_transfer",
-      "cities": ["shanghai", "beijing", "guangzhou", "shenzhen"],
+      "cities": [
+        "shanghai",
+        "beijing",
+        "guangzhou",
+        "shenzhen"
+      ],
       "evidence_type": "community_experience",
       "source_tier": "S3",
       "confidence": "medium",
@@ -1257,7 +1310,10 @@
       ],
       "structured_facts": {
         "community_reported_tout_quotes_cny": "400-750 (vs ~150-200 normal metered/DiDi range)",
-        "recommended_late_night_apps": ["DiDi Mini Program in Alipay", "DiDi Mini Program in WeChat"],
+        "recommended_late_night_apps": [
+          "DiDi Mini Program in Alipay",
+          "DiDi Mini Program in WeChat"
+        ],
         "municipal_complaint_hotline": "12345"
       },
       "sources": [
@@ -1272,12 +1328,6 @@
           "publisher": "Reddit r/travelchina",
           "tier": "S3",
           "excerpt": "First-hand 1 AM Shanghai Pudong arrival advice: avoiding terminal touts, locating DiDi pickup garages, and verifying metered official taxis."
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/Shanghai_Pudong_International_Airport",
-          "publisher": "Wikivoyage",
-          "tier": "S3",
-          "excerpt": "Community guide to PVG ~40 km distance from downtown, Maglev/Metro Line 2/Airport Link connectivity, and late-night ground transfer precautions."
         }
       ],
       "conflicts": [],

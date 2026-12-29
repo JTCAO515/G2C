@@ -174,12 +174,6 @@
       },
       "sources": [
         {
-          "url": "https://en.wikipedia.org/wiki/Shanghai_maglev_train",
-          "publisher": "Wikipedia (Shanghai Maglev Train)",
-          "tier": "S3",
-          "excerpt": "Links PVG and Longyang Road (Metro Lines 2, 7, 16, 18) over ~30 km in ~8 minutes at 300 km/h regular top speed."
-        },
-        {
           "url": "https://www.shanghaitourism.org/shanghai-maglev-train/",
           "publisher": "Shanghai Tourism Guide",
           "tier": "S3",
@@ -365,12 +359,6 @@
       },
       "sources": [
         {
-          "url": "https://en.wikipedia.org/wiki/Capital_Airport_Express",
-          "publisher": "Wikipedia (Capital Airport Express)",
-          "tier": "S3",
-          "excerpt": "Connects PEK T2/T3 with Sanyuanqiao, Dongzhimen, and Beixinqiao at speeds up to 110 km/h."
-        },
-        {
           "url": "https://english.beijing.gov.cn/latest/news/202506/t20250616_4114250.html",
           "publisher": "Beijing Municipal Government",
           "tier": "S1",
@@ -381,12 +369,6 @@
           "publisher": "Reddit r/travel",
           "tier": "S3",
           "excerpt": "Beijing layover consensus warns against rushing the Great Wall on short layovers, favoring central hutongs instead."
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/Beijing",
-          "publisher": "Wikivoyage",
-          "tier": "S3",
-          "excerpt": "Dongcheng hutongs and Lama Temple cluster offer high cultural density near Dongzhimen/Beixinqiao."
         }
       ],
       "conflicts": [],

@@ -818,12 +818,6 @@
           "publisher": "Reddit r/chinatravelhelp（公开社区帖子）",
           "tier": "S3",
           "excerpt": "外籍旅客分享持护照使用中国公立医院门诊挂号、小程序及翻译软件应对语言门槛的实操经验。"
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/China",
-          "publisher": "Wikivoyage（开放旅行维基社区）",
-          "tier": "S3",
-          "excerpt": "概述在华外国访客使用120急救、公立医院自费属性及及时联系旅行保险公司的通用旅行常识。"
         }
       ],
       "conflicts": [],

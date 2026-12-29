@@ -934,12 +934,6 @@
           "publisher": "Reddit r/chinatravel",
           "tier": "S3",
           "excerpt": "Experienced travelers strongly advise slowing down to 3-4 nights per base rather than rushing 6+ cities."
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/China",
-          "publisher": "Wikivoyage",
-          "tier": "S3",
-          "excerpt": "Overview of China's major gateway hubs versus regional Silk Road and Yunnan overland trails."
         }
       ],
       "conflicts": [],
@@ -1014,12 +1008,6 @@
           "publisher": "China Daily",
           "tier": "S2",
           "excerpt": "Ministry of Public Security directive stating hotels across China must not refuse foreign nationals on grounds of lacking registration capability."
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_China",
-          "publisher": "Wikivoyage",
-          "tier": "S3",
-          "excerpt": "China high-speed rail classes (G/D trains and high-speed sleepers) offer fast city-center travel superior to short-haul flying."
         }
       ],
       "conflicts": [],

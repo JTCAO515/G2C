@@ -118,12 +118,6 @@
           "publisher": "State Council English Portal (english.www.gov.cn)",
           "tier": "S1",
           "excerpt": "Official overview of China's 240-hour visa-free transit policy and cross-provincial travel allowance."
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_China",
-          "publisher": "Wikivoyage",
-          "tier": "S3",
-          "excerpt": "China's high-speed rail network (G-trains 300-350 km/h, D-trains 200-250 km/h) serves as the primary city-center intercity link."
         }
       ],
       "conflicts": [],
@@ -231,12 +225,6 @@
         "ticket_prices_cny": null
       },
       "sources": [
-        {
-          "url": "https://en.wikivoyage.org/wiki/Beijing",
-          "publisher": "Wikivoyage",
-          "tier": "S3",
-          "excerpt": "Beijing imperial highlights including Forbidden City, Tiananmen Square, Temple of Heaven, hutongs, and Mutianyu/Badaling Great Wall."
-        },
         {
           "url": "https://english.beijing.gov.cn/specials/ticketing/museums/202407/t20240719_3752962.html",
           "publisher": "Beijing Municipal Government",
@@ -347,12 +335,6 @@
           "publisher": "Shanghai Municipal Government",
           "tier": "S1",
           "excerpt": "Shanghai Metro supports contactless bank card tap-and-go and Alipay/WeChat Pay transit QR codes across the network."
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_China",
-          "publisher": "Wikivoyage",
-          "tier": "S3",
-          "excerpt": "High-speed G-trains connect Beijing and Shanghai seamlessly city-center to city-center without airport delays."
         }
       ],
       "conflicts": [],
@@ -550,12 +532,6 @@
       },
       "sources": [
         {
-          "url": "https://en.wikivoyage.org/wiki/Chengdu",
-          "publisher": "Wikivoyage",
-          "tier": "S3",
-          "excerpt": "Chengdu has a humid subtropical climate with spring and autumn best for sightseeing, anchored by the Giant Panda Breeding Base and HSR links."
-        },
-        {
           "url": "https://www.reddit.com/r/chinatravel/comments/1yexyu6/17_nights_in_china_with_an_11yearoldwhere_between/",
           "publisher": "Reddit r/chinatravel",
           "tier": "S3",
@@ -690,12 +666,6 @@
           "publisher": "U.S. CDC Yellow Book",
           "tier": "S1",
           "excerpt": "Gradual ascent above 2,500m, limiting sleeping elevation gain above 3,000m, and light exertion during the first 48 hours reduce altitude illness risk."
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/Yunnan",
-          "publisher": "Wikivoyage",
-          "tier": "S3",
-          "excerpt": "Classic Yunnan tourist trail runs Kunming -> Dali -> Lijiang -> Shangri-La across diverse ethnic heritage and alpine terrain."
         }
       ],
       "conflicts": [],
@@ -940,12 +910,6 @@
           "publisher": "China Daily Hong Kong",
           "tier": "S2",
           "excerpt": "Mogao Caves visitor capacity management, Class A vs emergency ticket tiers, and conservation rules."
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/China",
-          "publisher": "Wikivoyage",
-          "tier": "S3",
-          "excerpt": "Silk Road route across Xi'an, Gansu (Zhangye, Dunhuang), and Northwest China."
         }
       ],
       "conflicts": [],
@@ -1040,12 +1004,6 @@
           "publisher": "China Daily",
           "tier": "S2",
           "excerpt": "Harbin Ice and Snow World covers over 1 million sq meters with super ice slides, Ferris wheel, and seasonal winter operations."
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/Harbin",
-          "publisher": "Wikivoyage",
-          "tier": "S3",
-          "excerpt": "Harbin January averages drop between -24°C and -12°C, requiring heavy winter layering for the Ice and Snow Festival."
         },
         {
           "url": "https://www.reddit.com/r/chinatravel/comments/1y1qkf4/going_to_harbin_or_the_northeast_this_winter_from/",
@@ -1218,22 +1176,10 @@
       },
       "sources": [
         {
-          "url": "https://en.wikivoyage.org/wiki/Guilin",
-          "publisher": "Wikivoyage",
-          "tier": "S3",
-          "excerpt": "Guilin serves as the karst gateway to the Li River, Yangshuo cycling/climbing, and Longsheng Rice Terraces, with major HSR hubs."
-        },
-        {
           "url": "https://www.reddit.com/r/chinatravel/comments/1ycs25k/3_weeks_in_china_in_august_2027_beijing_to/",
           "publisher": "Reddit r/chinatravel",
           "tier": "S3",
           "excerpt": "Community travelers highlight Yangshuo/Guilin for slower-paced countryside cycling and bamboo rafting within multi-week China routes."
-        },
-        {
-          "url": "https://en.wikivoyage.org/wiki/Rail_travel_in_China",
-          "publisher": "Wikivoyage",
-          "tier": "S3",
-          "excerpt": "High-speed rail network connects southwest and southern hubs via frequent G/D services."
         }
       ],
       "conflicts": [],

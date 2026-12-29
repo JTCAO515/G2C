@@ -665,12 +665,6 @@
       },
       "sources": [
         {
-          "url": "https://en.wikivoyage.org/wiki/China",
-          "publisher": "Wikivoyage (China Travel Guide)",
-          "tier": "S3",
-          "excerpt": "Practical guidance on foreign card ATM acceptance at major Chinese banks, cashless payment dominance, and emergency cash buffers."
-        },
-        {
           "url": "https://www.reddit.com/r/chinalife/comments/1kli00a/can_use_an_international_bank_card_at_a_foreign/",
           "publisher": "Reddit r/chinalife (Community Experience)",
           "tier": "S3",

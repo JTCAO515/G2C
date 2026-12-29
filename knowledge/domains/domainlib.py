@@ -3,22 +3,24 @@
 
 Enforces fail-closed Schema B invariants across all vertical domain knowledge packs:
   1. Strict JSON parsing with duplicate-key rejection (no silent last-key-wins).
-  2. Exact root and entry contract (`schema.json` parity) with globally unique `pack_id` and `entry.id`.
-  3. Evidence stratification: only `official_fact` and `community_experience` are admitted; `S3` is
+  2. Symlink and path-traversal rejection under the domains root.
+  3. Exact root and entry contract (`schema.json` parity) with globally unique `pack_id` and `entry.id`.
+  4. Evidence stratification: only `official_fact` and `community_experience` are admitted; `S3` is
      strictly forbidden from escalating into `official_fact` (`official_fact` requires `source_tier`
      in `S1`/`S2` and at least one `S1`/`S2` source record).
-  4. Strict `https://` direct source URL verification (no credentials, ports, spaces, search-engine
-     result URLs, or synthetic placeholder hosts).
-  5. Strict ISO calendar dates (`YYYY-MM-DD`) with `expires_on > checked_on`.
-  6. Compliance and safety redlines:
+  5. Strict `https://` direct source URL verification:
+     - Blocks credentials, explicit ports, whitespace, raw IP literals, placeholder hosts, search
+       result URLs, crowdsourced wikis, third-party OTAs, AI redirect wrappers, URL shorteners,
+       personal/unverified cloud docs, impostor airport domains, and affiliate/tracking query params.
+  6. Strict ISO calendar dates (`YYYY-MM-DD`) with `expires_on > checked_on`.
+  7. Compliance and safety redlines:
      - Zero VPN / GFW circumvention tool recommendations;
      - Zero counterfeit / replica / knockoff market or goods promotion;
      - Zero clinical prescription, dosing, or diagnostic treatment directives;
      - Mandatory non-clinical `compliance_boundary` across `care-and-wellness` and ADR-0018
        `official_only=true` / `partner_links=false` across public hospital international departments;
-     - Mandatory kitchen cross-contamination / on-site verification safety disclaimer on allergen entries.
-  7. Deterministic `index.v1.json` manifest with per-file entry counts, evidence distribution, and
-     SHA-256 digests (`--write` to generate, `--check` to verify zero drift).
+     - Mandatory explicit cross-contamination / cross-contact safety disclaimer on allergen entries.
+  8. Deterministic `index.v1.json` manifest with single-pass read/verify (`--write` / `--check`).
 
 Usage:
   python3 knowledge/domains/domainlib.py --check
@@ -30,12 +32,13 @@ import argparse
 from dataclasses import dataclass
 from datetime import date
 import hashlib
+import ipaddress
 import json
 from pathlib import Path
 import re
 import sys
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlsplit
 
 DOMAINS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = DOMAINS_DIR.parents[1]
@@ -90,6 +93,73 @@ FORBIDDEN_SEARCH_PATTERNS: tuple[str, ...] = (
 FORBIDDEN_HOSTS: frozenset[str] = frozenset((
     'localhost', '127.0.0.1', '0.0.0.0', 'example.com', 'example.org', 'example.net', 'example.invalid',
 ))
+
+# Hardcoded source provenance blocklists (matched on exact host or subdomain suffix).
+FORBIDDEN_WIKI_DOMAINS: tuple[str, ...] = (
+    'wikipedia.org',
+    'wikivoyage.org',
+    'wikimedia.org',
+    'baike.baidu.com',
+    'baike.com',
+    'fandom.com',
+)
+FORBIDDEN_OTA_DOMAINS: tuple[str, ...] = (
+    'trip.com',
+    'ctrip.com',
+    'klook.com',
+    'getyourguide.com',
+    'viator.com',
+    'qunar.com',
+    'traveloka.com',
+    'booking.com',
+    'agoda.com',
+    'expedia.com',
+    'hotels.com',
+    'fliggy.com',
+    'tuniu.com',
+    'ly.com',
+    'elong.com',
+    'airbnb.com',
+    'kayak.com',
+    'trivago.com',
+    'makemytrip.com',
+)
+FORBIDDEN_AI_REDIRECT_DOMAINS: tuple[str, ...] = (
+    'vertexaisearch.cloud.google.com',
+    'grounding.googleapis.com',
+)
+FORBIDDEN_SHORTENER_DOMAINS: tuple[str, ...] = (
+    'bit.ly',
+    't.co',
+    'tinyurl.com',
+    'goo.gl',
+    'ow.ly',
+    'rb.gy',
+    'shorturl.at',
+    'dwz.cn',
+    'url.cn',
+    'is.gd',
+    'buff.ly',
+)
+FORBIDDEN_UNTRUSTED_DOC_OR_IMPOSTOR_DOMAINS: tuple[str, ...] = (
+    'docs.feishu.cn',
+    'feishu.cn',
+    'docs.google.com',
+    'notion.site',
+    'shanghai-airport.com',  # unofficial impostor; official Shanghai Airport domain is shanghaiairport.com
+)
+FORBIDDEN_DOMAIN_CATEGORIES: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ('crowdsourced_wiki', FORBIDDEN_WIKI_DOMAINS),
+    ('third_party_ota', FORBIDDEN_OTA_DOMAINS),
+    ('ai_redirect_wrapper', FORBIDDEN_AI_REDIRECT_DOMAINS),
+    ('url_shortener', FORBIDDEN_SHORTENER_DOMAINS),
+    ('untrusted_personal_doc_or_impostor', FORBIDDEN_UNTRUSTED_DOC_OR_IMPOSTOR_DOMAINS),
+)
+FORBIDDEN_AFFILIATE_QUERY_EXACT: frozenset[str] = frozenset((
+    'aff', 'aff_id', 'affid', 'affiliate', 'affiliate_id', 'allianceid', 'sid', 'ref',
+    'partner_id', 'ouid', 'click_id', 'fbclid', 'gclid',
+))
+FORBIDDEN_AFFILIATE_QUERY_PREFIXES: tuple[str, ...] = ('utm_', 'aff_', 'affiliate_')
 
 # Compliance redlines (zero false positives on legitimate customs/scam/non-clinical disclaimers).
 FORBIDDEN_VPN_RE = re.compile(
@@ -147,9 +217,9 @@ ALLERGEN_STRICT_FILES: frozenset[str] = frozenset((
 ALLERGEN_SUBTOPIC_MARKERS: tuple[str, ...] = (
     'allergen', 'allergy', 'gluten', 'celiac', 'peanut', 'sesame', 'shellfish', 'nut_allerg',
 )
+# Tightened allergen disclaimer guard: requires explicit cross-contamination / cross-contact language.
 ALLERGEN_DISCLAIMER_RE = re.compile(
-    r'(?:交叉污染|交叉接触|过敏卡|现场核对|核查配料|逐店核对|确认配料|非医疗建议|不构成任何医疗诊断|'
-    r'cross-contamination|cross-contact|allergy\s+card|verify\s+ingredients|not\s+medical\s+advice)',
+    r'(?:交叉污染|交叉接触|cross[- ]?contamination|cross[- ]?contact)',
     re.IGNORECASE,
 )
 
@@ -238,6 +308,10 @@ def _check_non_empty_str_list(
     return cleaned
 
 
+def _host_matches_domain(host: str, domain: str) -> bool:
+    return host == domain or host.endswith('.' + domain)
+
+
 def validate_https_url(url: Any, *, context: str, errors: list[str]) -> None:
     if not isinstance(url, str) or not url.strip() or url != url.strip():
         errors.append(f'{context}: URL must be a non-empty trimmed string, got {url!r}')
@@ -255,14 +329,36 @@ def validate_https_url(url: Any, *, context: str, errors: list[str]) -> None:
     if parts.port is not None:
         errors.append(f'{context}: URL must not specify an explicit port: {url!r}')
         return
-    host = (parts.hostname or '').lower()
-    if not host or '.' not in host or host in FORBIDDEN_HOSTS or host.endswith('.invalid'):
+    host = (parts.hostname or '').lower().rstrip('.')
+    if not host:
+        errors.append(f'{context}: URL host is missing: {url!r}')
+        return
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        pass
+    else:
+        errors.append(f'{context}: raw IP host forbidden as source: {url!r}')
+        return
+    if '.' not in host or host in FORBIDDEN_HOSTS or host.endswith('.invalid'):
         errors.append(f'{context}: URL host is invalid or placeholder: {url!r}')
         return
+    for category, blocked_domains in FORBIDDEN_DOMAIN_CATEGORIES:
+        for domain in blocked_domains:
+            if _host_matches_domain(host, domain):
+                errors.append(f'{context}: forbidden source domain ({category}:{domain}): {url!r}')
+                return
     low = url.lower()
     for bad in FORBIDDEN_SEARCH_PATTERNS:
         if bad in low:
             errors.append(f'{context}: search-result page URL forbidden as source: {url!r}')
+            return
+    for qkey, _ in parse_qsl(parts.query, keep_blank_values=True):
+        qkl = qkey.lower()
+        if qkl in FORBIDDEN_AFFILIATE_QUERY_EXACT or any(
+            qkl.startswith(prefix) for prefix in FORBIDDEN_AFFILIATE_QUERY_PREFIXES
+        ):
+            errors.append(f'{context}: forbidden affiliate/tracking query parameter {qkey!r}: {url!r}')
             return
 
 
@@ -438,20 +534,16 @@ def validate_entry(
                     f'{ctx}: public international medical dept entry must enforce official_only=true and partner_links=false'
                 )
 
-    # Domain-specific allergen cross-contamination safety disclaimer guard.
+    # Domain-specific allergen cross-contamination / cross-contact safety disclaimer guard.
     if _needs_allergen_disclaimer(rel_path, entry):
         safety_texts = []
         if isinstance(entry.get('pitfalls_or_warnings'), list):
             safety_texts.extend(s for s in entry['pitfalls_or_warnings'] if isinstance(s, str))
         if isinstance(app, dict) and isinstance(app.get('limitations'), list):
             safety_texts.extend(s for s in app['limitations'] if isinstance(s, str))
-        if rel_path not in ALLERGEN_STRICT_FILES:
-            for field in ('actionable_steps_zh', 'actionable_steps_en'):
-                if isinstance(entry.get(field), list):
-                    safety_texts.extend(s for s in entry[field] if isinstance(s, str))
         if not ALLERGEN_DISCLAIMER_RE.search('\n'.join(safety_texts)):
             errors.append(
-                f'{ctx}: allergen entry missing mandatory kitchen cross-contamination / verification safety disclaimer'
+                f'{ctx}: allergen entry missing mandatory cross-contamination / cross-contact safety disclaimer'
             )
 
 
@@ -508,16 +600,36 @@ def validate_pack_document(
         )
 
 
+def _check_safe_path(path: Path, root_resolved: Path, *, label: str, errors: list[str]) -> bool:
+    if path.is_symlink():
+        errors.append(f'symlink forbidden under domains root: {label}')
+        return False
+    try:
+        resolved = path.resolve(strict=True)
+    except OSError as exc:
+        errors.append(f'unresolvable path under domains root ({label}): {exc}')
+        return False
+    if not resolved.is_relative_to(root_resolved):
+        errors.append(f'path escapes domains root: {label}')
+        return False
+    return True
+
+
 def discover_pack_files(root: Path = DOMAINS_DIR) -> tuple[list[tuple[str, Path]], list[str]]:
-    """Return sorted (domain_dir, path) tuples and any directory-hygiene errors."""
+    """Return sorted (domain_dir, path) tuples and any directory-hygiene / symlink errors."""
     root = Path(root)
     errors: list[str] = []
+    if root.is_symlink():
+        return [], [f'domains root must not be a symlink: {root}']
     if not root.is_dir():
         return [], [f'domains root does not exist: {root}']
+    root_resolved = root.resolve()
 
     packs: list[tuple[str, Path]] = []
     for child in sorted(root.iterdir()):
         if child.name.startswith('.') or child.name == '__pycache__':
+            continue
+        if not _check_safe_path(child, root_resolved, label=child.name, errors=errors):
             continue
         if child.is_file():
             if child.name not in (INDEX_FILENAME, SCHEMA_FILENAME, 'domainlib.py'):
@@ -532,6 +644,9 @@ def discover_pack_files(root: Path = DOMAINS_DIR) -> tuple[list[tuple[str, Path]
         domain_files = sorted(p for p in child.iterdir() if not p.name.startswith('.'))
         v1_files = []
         for path in domain_files:
+            rel_label = f'{domain_dir}/{path.name}'
+            if not _check_safe_path(path, root_resolved, label=rel_label, errors=errors):
+                continue
             if path.is_file() and path.name.endswith('.v1.json'):
                 v1_files.append(path)
             else:
@@ -602,9 +717,8 @@ def load_corpus(root: Path = DOMAINS_DIR) -> list[LoadedPack]:
     return loaded
 
 
-def build_index(root: Path = DOMAINS_DIR) -> dict[str, Any]:
-    """Validate corpus and compute deterministic `index.v1.json` manifest."""
-    packs = load_corpus(root)
+def build_index_from_packs(packs: list[LoadedPack]) -> dict[str, Any]:
+    """Compute deterministic `index.v1.json` manifest from already-loaded, validated packs."""
     evidence_counts = {ev: 0 for ev in VALID_EVIDENCE_TYPES}
     source_tier_counts = {tier: 0 for tier in VALID_SOURCE_TIERS}
     by_domain: dict[str, list[LoadedPack]] = {}
@@ -667,6 +781,11 @@ def build_index(root: Path = DOMAINS_DIR) -> dict[str, Any]:
     }
 
 
+def build_index(root: Path = DOMAINS_DIR) -> dict[str, Any]:
+    """Validate corpus and compute deterministic `index.v1.json` manifest."""
+    return build_index_from_packs(load_corpus(root))
+
+
 def render_index(index_doc: dict[str, Any]) -> str:
     return json.dumps(index_doc, ensure_ascii=False, indent=2) + '\n'
 
@@ -678,14 +797,24 @@ def write_index(root: Path = DOMAINS_DIR) -> dict[str, Any]:
     return index_doc
 
 
-def check_corpus(root: Path = DOMAINS_DIR, *, require_index: bool = True) -> dict[str, Any]:
-    """Validate all packs and verify `index.v1.json` has zero drift."""
+def check_and_load_corpus(
+    root: Path = DOMAINS_DIR,
+    *,
+    require_index: bool = True,
+) -> tuple[dict[str, Any], list[LoadedPack]]:
+    """Single-pass read/validate returning `(index_doc, loaded_packs)` with zero double-read/TOCTOU."""
     root = Path(root)
-    expected = build_index(root)
+    packs = load_corpus(root)
+    expected = build_index_from_packs(packs)
     if require_index:
+        root_resolved = root.resolve()
         index_path = root / INDEX_FILENAME
+        if index_path.is_symlink():
+            raise DomainKnowledgeInvalid(f'symlink forbidden for deterministic index: {index_path}')
         if not index_path.is_file():
             raise DomainKnowledgeInvalid(f'missing deterministic index file: {index_path}')
+        if not index_path.resolve(strict=True).is_relative_to(root_resolved):
+            raise DomainKnowledgeInvalid(f'index path escapes domains root: {index_path}')
         raw = index_path.read_bytes()
         # Reject duplicate keys or malformed JSON in index itself.
         parse_strict_json_bytes(raw, context=INDEX_FILENAME)
@@ -693,7 +822,13 @@ def check_corpus(root: Path = DOMAINS_DIR, *, require_index: bool = True) -> dic
             raise DomainKnowledgeInvalid(
                 f'{INDEX_FILENAME} is out of date; regenerate with `python3 knowledge/domains/domainlib.py --write`'
             )
-    return expected
+    return expected, packs
+
+
+def check_corpus(root: Path = DOMAINS_DIR, *, require_index: bool = True) -> dict[str, Any]:
+    """Validate all packs and verify `index.v1.json` has zero drift."""
+    index_doc, _ = check_and_load_corpus(root, require_index=require_index)
+    return index_doc
 
 
 def main(argv: list[str] | None = None) -> int:

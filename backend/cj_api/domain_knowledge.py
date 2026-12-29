@@ -9,18 +9,20 @@ touching any external network or paid API:
                            include_expired=True, as_of=None, limit=20)`
 
 Key guarantees:
+  - Deeply frozen process-level cache (`MappingProxyType` + `tuple` recursively) preventing any
+    caller from mutating cached KB structures; all public APIs return thawed independent copies.
+  - Single-pass verified read via `domainlib.check_and_load_corpus()` eliminating TOCTOU/double-read.
   - Fail-closed on missing/tampered/corrupted `index.v1.json` or `.v1.json` packs, duplicate JSON
-    keys, duplicate entry IDs, S3 escalation into `official_fact`, or invalid query filters.
+    keys, duplicate entry IDs, S3 escalation into `official_fact`, unknown domain, naive datetime,
+    invalid evidence_level/tags/limits, or oversized queries.
   - Strict evidence honesty: `community_experience` is NEVER disguised as `official_fact`; every
     returned record explicitly exposes `evidence_level`, `is_official`, `source_tier`, `is_expired`
-    (relative to `as_of`), and `needs_recheck_fields`.
-  - Authority-aware bilingual ranking: matches Chinese and English keywords, domain slugs/codes,
-    city/region aliases, and normalized tags; ranks `official_fact` ahead of `community_experience`
-    on comparable relevance.
+    (relative to `as_of` in `Asia/Shanghai`), and `needs_recheck_fields`.
+  - Authority-aware bilingual ranking with stop-word filtering, ASCII word-boundary matching, exact
+    normalized tag matching, and bounded query complexity (anti-CPU-DoS).
 """
 from __future__ import annotations
 
-import copy
 from dataclasses import dataclass
 from datetime import date, datetime
 from functools import lru_cache
@@ -28,6 +30,7 @@ import hashlib
 import importlib.util
 from pathlib import Path
 import re
+import sys
 from types import MappingProxyType
 from typing import Any, Iterable, Mapping
 from zoneinfo import ZoneInfo
@@ -37,12 +40,21 @@ DEFAULT_DOMAINS_ROOT = REPO_ROOT / 'knowledge' / 'domains'
 SHANGHAI_TZ = ZoneInfo('Asia/Shanghai')
 
 VALID_EVIDENCE_LEVELS: frozenset[str] = frozenset(('official_fact', 'community_experience'))
+MAX_QUERY_CHARS = 512
+MAX_QUERY_TERMS = 64
+MAX_LIMIT = 500
+
 _TIER_RANK: dict[str, int] = {'S1': 3, 'S2': 2, 'S3': 1}
 _CONFIDENCE_RANK: dict[str, int] = {'high': 3, 'medium': 2, 'low': 1}
 _NATIONWIDE_CANONICAL = 'nationwide'
 
 _STOP_TAGS: frozenset[str] = frozenset((
     'and', 'or', 'the', 'of', 'for', 'in', 'to', 'vs', 'with', 'on', 'at', 'by', 'v1', 'general',
+))
+_ENGLISH_STOP_WORDS: frozenset[str] = frozenset((
+    'a', 'an', 'the', 'and', 'or', 'of', 'to', 'in', 'on', 'at', 'by', 'for', 'with', 'from',
+    'as', 'is', 'are', 'was', 'were', 'be', 'been', 'it', 'its', 'this', 'that', 'these', 'those',
+    'can', 'do', 'does', 'if', 'no', 'not', 'vs', 'how', 'what', 'when', 'where', 'who', 'why',
 ))
 
 # Bidirectional city/region aliases covering all 75 ingested city slugs plus common bilingual names.
@@ -144,6 +156,7 @@ _REGION_CITY_SETS: dict[str, frozenset[str]] = {
     '长三角': frozenset(('shanghai', 'hangzhou', 'suzhou', 'nanjing', 'wenzhou', 'zhoushan')),
 }
 
+_APOSTROPHE_IN_WORD_RE = re.compile(r"(?<=[a-z0-9])['’](?=[a-z0-9])")
 _SPLIT_TOKEN_RE = re.compile(r'[\s,，、;；/|·]+')
 _ASCII_TOKEN_RE = re.compile(r'[a-z0-9]+')
 _CJK_RUN_RE = re.compile(r'[\u4e00-\u9fff]+')
@@ -155,6 +168,26 @@ class DomainKnowledgeError(ValueError):
     """Fail-closed error raised on invalid KB data, tampered index, or illegal query arguments."""
 
 
+def _deep_freeze(value: Any) -> Any:
+    """Recursively freeze dicts/lists so cached KB structures cannot be mutated in-process."""
+    if isinstance(value, Mapping):
+        return MappingProxyType({k: _deep_freeze(v) for k, v in value.items()})
+    if isinstance(value, list):
+        return tuple(_deep_freeze(item) for item in value)
+    if isinstance(value, tuple):
+        return tuple(_deep_freeze(item) for item in value)
+    return value
+
+
+def _deep_thaw(value: Any) -> Any:
+    """Recursively convert frozen structures into fresh JSON-serializable native dict/list copies."""
+    if isinstance(value, Mapping):
+        return {k: _deep_thaw(v) for k, v in value.items()}
+    if isinstance(value, (tuple, list)):
+        return [_deep_thaw(item) for item in value]
+    return value
+
+
 @lru_cache(maxsize=1)
 def _load_domainlib():
     lib_path = DEFAULT_DOMAINS_ROOT / 'domainlib.py'
@@ -164,10 +197,34 @@ def _load_domainlib():
     if spec is None or spec.loader is None:
         raise DomainKnowledgeError(f'unusable_domainlib:{lib_path}')
     module = importlib.util.module_from_spec(spec)
-    import sys
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     return module
+
+
+def _normalize_ascii_text(text: str) -> str:
+    return _APOSTROPHE_IN_WORD_RE.sub('', text.casefold())
+
+
+def _extract_ascii_tokens(text: str) -> frozenset[str]:
+    return frozenset(_ASCII_TOKEN_RE.findall(_normalize_ascii_text(text)))
+
+
+def _ascii_token_variants(token: str) -> tuple[str, ...]:
+    """Return exact token plus safe singular/plural variants for length >= 4 English words."""
+    variants = [token]
+    if len(token) >= 4 and token.isalpha():
+        if token.endswith('ies') and len(token) >= 5:
+            variants.append(token[:-3] + 'y')
+        elif token.endswith('y') and token[-2] not in 'aeiou':
+            variants.append(token[:-1] + 'ies')
+        if token.endswith('es') and len(token) >= 5:
+            variants.append(token[:-2])
+        if token.endswith('s') and not token.endswith('ss'):
+            variants.append(token[:-1])
+        else:
+            variants.append(token + 's')
+    return tuple(dict.fromkeys(variants))
 
 
 def _normalize_city_key(value: str) -> str:
@@ -261,6 +318,10 @@ class IndexedEntry:
     summary_blob: str
     meta_blob: str
     body_blob: str
+    title_tokens: frozenset[str]
+    summary_tokens: frozenset[str]
+    meta_tokens: frozenset[str]
+    body_tokens: frozenset[str]
     raw_entry: Mapping[str, Any]
 
     def to_public_dict(
@@ -269,7 +330,7 @@ class IndexedEntry:
         as_of: date,
         relevance_score: float | None = None,
     ) -> dict[str, Any]:
-        payload = copy.deepcopy(dict(self.raw_entry))
+        payload = _deep_thaw(self.raw_entry)
         is_expired = as_of >= self.expires_on
         # Explicit honesty & retrieval metadata: community_experience is NEVER disguised as official_fact.
         payload['evidence_level'] = self.evidence_level
@@ -306,12 +367,15 @@ def _resolve_root(root: str | Path | None) -> Path:
 
 
 def _parse_as_of(as_of: date | datetime | str | None) -> date:
+    """Resolve `as_of` to an `Asia/Shanghai` calendar date; naive datetimes fail closed."""
     if as_of is None:
         return datetime.now(SHANGHAI_TZ).date()
     if isinstance(as_of, bool):
         raise DomainKnowledgeError('invalid_as_of:bool')
     if isinstance(as_of, datetime):
-        return as_of.date()
+        if as_of.tzinfo is None or as_of.utcoffset() is None:
+            raise DomainKnowledgeError('invalid_as_of:timezone_aware_datetime_required')
+        return as_of.astimezone(SHANGHAI_TZ).date()
     if isinstance(as_of, date):
         return as_of
     if isinstance(as_of, str):
@@ -333,12 +397,11 @@ def _load_domain_kb_cached(resolved_root: str, verify_index: bool) -> DomainKnow
 
     domainlib = _load_domainlib()
     try:
-        index_doc = domainlib.check_corpus(root_path, require_index=verify_index)
-        loaded_packs = domainlib.load_corpus(root_path)
+        # Single-pass load & index verification eliminates double-read and TOCTOU window.
+        index_doc, loaded_packs = domainlib.check_and_load_corpus(root_path, require_index=verify_index)
     except domainlib.DomainKnowledgeInvalid as exc:
         raise DomainKnowledgeError(str(exc)) from exc
 
-    # Double-check SHA-256 integrity of every indexed file against loaded bytes.
     indexed_files = {
         f['path']: f['sha256']
         for d in index_doc['domains']
@@ -365,9 +428,9 @@ def _load_domain_kb_cached(resolved_root: str, verify_index: bool) -> DomainKnow
                 pack_domain=pack.domain,
                 pack_id=pack.pack_id,
             )
-            title_blob = f"{entry['title_zh']} {entry['title_en']}".casefold()
-            summary_blob = f"{entry['summary_zh']} {entry['summary_en']}".casefold()
-            meta_blob = ' '.join((
+            title_blob = _normalize_ascii_text(f"{entry['title_zh']} {entry['title_en']}")
+            summary_blob = _normalize_ascii_text(f"{entry['summary_zh']} {entry['summary_en']}")
+            meta_blob = _normalize_ascii_text(' '.join((
                 eid,
                 pack.domain_dir,
                 pack.domain,
@@ -375,7 +438,7 @@ def _load_domain_kb_cached(resolved_root: str, verify_index: bool) -> DomainKnow
                 entry['subtopic'],
                 *entry['cities'],
                 *tags,
-            )).casefold()
+            )))
             body_parts: list[str] = [
                 *entry['actionable_steps_zh'],
                 *entry['actionable_steps_en'],
@@ -386,7 +449,7 @@ def _load_domain_kb_cached(resolved_root: str, verify_index: bool) -> DomainKnow
                 *entry['applicability']['limitations'],
                 *_flatten_json_strings(entry['structured_facts']),
             ]
-            body_blob = ' '.join(body_parts).casefold()
+            body_blob = _normalize_ascii_text(' '.join(body_parts))
             rec = IndexedEntry(
                 entry_id=eid,
                 domain_dir=pack.domain_dir,
@@ -406,23 +469,27 @@ def _load_domain_kb_cached(resolved_root: str, verify_index: bool) -> DomainKnow
                 summary_blob=summary_blob,
                 meta_blob=meta_blob,
                 body_blob=body_blob,
-                raw_entry=MappingProxyType(copy.deepcopy(entry)),
+                title_tokens=_extract_ascii_tokens(title_blob),
+                summary_tokens=_extract_ascii_tokens(summary_blob),
+                meta_tokens=_extract_ascii_tokens(meta_blob),
+                body_tokens=_extract_ascii_tokens(body_blob),
+                raw_entry=_deep_freeze(entry),
             )
             indexed_entries.append(rec)
             entries_by_id[eid] = rec
 
-    # Verify corpus digest integrity against index.
     hasher = hashlib.sha256()
     for path_key in sorted(indexed_files):
         hasher.update(f'{path_key}:{indexed_files[path_key]}\n'.encode('utf-8'))
     if hasher.hexdigest() != index_doc['corpus_sha256']:
         raise DomainKnowledgeError('index_corpus_sha256_mismatch')
 
-    frozen_domains = tuple(MappingProxyType(copy.deepcopy(d)) for d in index_doc['domains'])
+    frozen_index = _deep_freeze(index_doc)
+    frozen_domains = frozen_index['domains']
     return DomainKnowledgeBase(
         root=root_path,
         corpus_sha256=index_doc['corpus_sha256'],
-        index=MappingProxyType(copy.deepcopy(index_doc)),
+        index=frozen_index,
         domains=frozen_domains,
         entries=tuple(indexed_entries),
         entries_by_id=MappingProxyType(entries_by_id),
@@ -435,7 +502,7 @@ def clear_domain_kb_cache() -> None:
 
 
 def load_domain_kb(root: str | Path | None = None, *, verify_index: bool = True) -> DomainKnowledgeBase:
-    """Load and cache the verified read-only domain knowledge base."""
+    """Load and cache the deeply frozen read-only domain knowledge base."""
     if not isinstance(verify_index, bool):
         raise DomainKnowledgeError('invalid_verify_index:bool_required')
     resolved = _resolve_root(root)
@@ -443,9 +510,9 @@ def load_domain_kb(root: str | Path | None = None, *, verify_index: bool = True)
 
 
 def list_domains(*, root: str | Path | None = None) -> list[dict[str, Any]]:
-    """Return read-only metadata summaries for all ingested vertical domains."""
+    """Return independent read-only metadata summaries for all ingested vertical domains."""
     kb = load_domain_kb(root=root)
-    return [copy.deepcopy(dict(domain_info)) for domain_info in kb.domains]
+    return [_deep_thaw(domain_info) for domain_info in kb.domains]
 
 
 def get_entry_by_id(
@@ -465,10 +532,16 @@ def get_entry_by_id(
     return rec.to_public_dict(as_of=effective_as_of)
 
 
-def _match_domain(rec: IndexedEntry, domain_filter: str, domainlib: Any) -> bool:
+def _normalize_and_validate_domain(domain_filter: str, domainlib: Any) -> tuple[str, str]:
     clean = domain_filter.strip().casefold()
     as_dir = clean.replace('_', '-')
     as_code = domainlib.DOMAIN_DIR_TO_CODE.get(as_dir, clean.replace('-', '_'))
+    if as_dir not in domainlib.DOMAIN_DIR_TO_CODE and as_code not in domainlib.ALLOWED_ENTRY_DOMAINS:
+        raise DomainKnowledgeError(f'unknown_domain:{domain_filter!r}')
+    return as_dir, as_code
+
+
+def _match_domain(rec: IndexedEntry, as_dir: str, as_code: str) -> bool:
     return (
         rec.domain_dir == as_dir
         or rec.pack_domain == as_code
@@ -498,52 +571,115 @@ def _match_city(
     return False, 0.0
 
 
-def _score_query(rec: IndexedEntry, query: str) -> float:
-    q = re.sub(r'\s+', ' ', query.strip()).casefold()
-    if not q:
+def _compile_query(query: str) -> tuple[str, re.Pattern[str] | None, tuple[str, ...], tuple[str, ...]]:
+    """Compile bounded bilingual query terms (ASCII exact-word tokens + CJK runs/bigrams)."""
+    normalized = re.sub(r'\s+', ' ', _normalize_ascii_text(query.strip()))
+    if not normalized:
+        return '', None, (), ()
+
+    has_cjk = _CJK_RUN_RE.search(normalized) is not None
+    phrase_pattern: re.Pattern[str] | None = None
+    if not has_cjk and (' ' in normalized or '-' in normalized):
+        phrase_pattern = re.compile(r'(?<![a-z0-9])' + re.escape(normalized) + r'(?![a-z0-9])')
+
+    ascii_terms: list[str] = []
+    seen_ascii: set[str] = set()
+    cjk_terms: list[str] = []
+    seen_cjk: set[str] = set()
+
+    def _total_terms() -> int:
+        return len(ascii_terms) + len(cjk_terms)
+
+    segments = [seg for seg in _SPLIT_TOKEN_RE.split(normalized) if seg]
+    for seg in segments:
+        if _total_terms() >= MAX_QUERY_TERMS:
+            break
+        for tok in _ASCII_TOKEN_RE.findall(seg):
+            if _total_terms() >= MAX_QUERY_TERMS:
+                break
+            if tok in _ENGLISH_STOP_WORDS:
+                continue
+            if len(tok) < 2 and not tok.isdigit():
+                continue
+            if tok not in seen_ascii:
+                seen_ascii.add(tok)
+                ascii_terms.append(tok)
+        for cjk_run in _CJK_RUN_RE.findall(seg):
+            if _total_terms() >= MAX_QUERY_TERMS:
+                break
+            if len(cjk_run) >= 2:
+                if cjk_run not in seen_cjk:
+                    seen_cjk.add(cjk_run)
+                    cjk_terms.append(cjk_run)
+                if len(cjk_run) > 2:
+                    for i in range(len(cjk_run) - 1):
+                        if _total_terms() >= MAX_QUERY_TERMS:
+                            break
+                        bigram = cjk_run[i : i + 2]
+                        if bigram not in seen_cjk:
+                            seen_cjk.add(bigram)
+                            cjk_terms.append(bigram)
+            elif len(segments) == 1 and cjk_run not in seen_cjk:
+                seen_cjk.add(cjk_run)
+                cjk_terms.append(cjk_run)
+
+    return normalized, phrase_pattern, tuple(ascii_terms), tuple(cjk_terms)
+
+
+def _score_query(
+    rec: IndexedEntry,
+    normalized_query: str,
+    phrase_pattern: re.Pattern[str] | None,
+    ascii_terms: tuple[str, ...],
+    cjk_terms: tuple[str, ...],
+) -> float:
+    if not normalized_query or (not ascii_terms and not cjk_terms):
         return 0.0
 
     score = 0.0
-    # Full phrase exact match receives strong priority.
-    if q in rec.title_blob:
-        score += 30.0
-    if q in rec.meta_blob:
-        score += 18.0
-    if q in rec.summary_blob:
-        score += 16.0
-    if q in rec.body_blob:
-        score += 8.0
-
-    # Tokenize bilingual segments (ASCII words/numbers + CJK runs + CJK bigrams for long CJK runs).
-    segments = [seg for seg in _SPLIT_TOKEN_RE.split(q) if seg]
-    terms: list[str] = []
-    seen_terms: set[str] = set()
-
-    def _add_term(term: str) -> None:
-        if term and term not in seen_terms:
-            seen_terms.add(term)
-            terms.append(term)
-
-    for seg in segments:
-        if len(seg) >= 2:
-            _add_term(seg)
-        for ascii_tok in _ASCII_TOKEN_RE.findall(seg):
-            if len(ascii_tok) >= 2 or ascii_tok.isdigit():
-                _add_term(ascii_tok)
-        for cjk_run in _CJK_RUN_RE.findall(seg):
-            if len(cjk_run) >= 2:
-                _add_term(cjk_run)
-                if len(cjk_run) > 2:
-                    for i in range(len(cjk_run) - 1):
-                        _add_term(cjk_run[i : i + 2])
-            elif len(segments) == 1:
-                _add_term(cjk_run)
-
-    if not terms:
-        return score
+    # Full phrase exact match (word-bounded for pure ASCII multi-word queries; direct for CJK).
+    if phrase_pattern is not None:
+        if phrase_pattern.search(rec.title_blob):
+            score += 30.0
+        if phrase_pattern.search(rec.meta_blob):
+            score += 18.0
+        if phrase_pattern.search(rec.summary_blob):
+            score += 16.0
+        if phrase_pattern.search(rec.body_blob):
+            score += 8.0
+    elif cjk_terms:
+        if normalized_query in rec.title_blob:
+            score += 30.0
+        if normalized_query in rec.meta_blob:
+            score += 18.0
+        if normalized_query in rec.summary_blob:
+            score += 16.0
+        if normalized_query in rec.body_blob:
+            score += 8.0
 
     matched_terms = 0
-    for term in terms:
+    total_terms = len(ascii_terms) + len(cjk_terms)
+
+    for term in ascii_terms:
+        variants = _ascii_token_variants(term)
+        weight = 1.5 if len(term) >= 3 else 1.0
+        hit = False
+        if any(v in rec.title_tokens for v in variants):
+            score += 7.0 * weight
+            hit = True
+        if any(v in rec.meta_tokens for v in variants):
+            score += 4.5 * weight
+            hit = True
+        if any(v in rec.summary_tokens for v in variants):
+            score += 4.0 * weight
+            hit = True
+        if any(v in rec.body_tokens for v in variants):
+            score += 2.0 * weight
+            hit = True
+        if hit:
+            matched_terms += 1
+
+    for term in cjk_terms:
         weight = 1.5 if len(term) >= 3 else 1.0
         hit = False
         if term in rec.title_blob:
@@ -561,11 +697,9 @@ def _score_query(rec: IndexedEntry, query: str) -> float:
         if hit:
             matched_terms += 1
 
-    # Require full phrase match OR at least one meaningful term hit (and for multi-term queries,
-    # reward high coverage while preventing single-bigram noise from outranking true matches).
     if matched_terms == 0:
         return score
-    coverage = matched_terms / len(terms)
+    coverage = matched_terms / total_terms
     score += coverage * 10.0
     return score
 
@@ -586,17 +720,20 @@ def search_domain_entries(
     """Search verified vertical domain knowledge entries locally (zero network / fail-closed).
 
     Parameters:
-      - query: optional Chinese or English keywords.
-      - domain: optional domain directory slug (e.g. 'policies-and-safety') or domain code
-                (e.g. 'policies_safety', 'events_cruise_gba', 'booking_rules').
+      - query: optional Chinese or English keywords (max 512 chars).
+      - domain: optional validated domain directory slug (e.g. 'policies-and-safety') or domain
+                code (e.g. 'policies_safety', 'events_cruise_gba', 'booking_rules'). Unknown
+                domains fail closed with DomainKnowledgeError.
       - city: optional English slug, Chinese city name, or region alias (e.g. 'shanghai', '上海',
               'hong_kong', '香港', 'gba', 'nationwide').
-      - tags: optional tag string or iterable of tag strings (AND match across normalized tags).
+      - tags: optional tag string or non-empty iterable of tag strings (exact normalized token AND
+              match; Mapping/bytes/empty collections fail closed with DomainKnowledgeError).
       - evidence_level: optional strict filter ('official_fact' or 'community_experience').
                         Unknown or illegal values raise DomainKnowledgeError (fail-closed).
       - include_expired: when False, excludes entries with `as_of >= expires_on`.
-      - as_of: optional reference date (`date` or `YYYY-MM-DD`); defaults to Asia/Shanghai today.
-      - limit: maximum results to return (positive integer, default 20).
+      - as_of: optional reference date (`date`, timezone-aware `datetime`, or `YYYY-MM-DD`);
+               defaults to Asia/Shanghai today. Naive `datetime` raises DomainKnowledgeError.
+      - limit: maximum results to return (integer 1..500, default 20).
     """
     if evidence_level is not None:
         if not isinstance(evidence_level, str) or evidence_level not in VALID_EVIDENCE_LEVELS:
@@ -607,10 +744,13 @@ def search_domain_entries(
         raise DomainKnowledgeError('invalid_include_expired:bool_required')
     if not isinstance(include_nationwide, bool):
         raise DomainKnowledgeError('invalid_include_nationwide:bool_required')
-    if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
-        raise DomainKnowledgeError(f'invalid_limit:{limit!r}; positive integer required')
-    if query is not None and not isinstance(query, str):
-        raise DomainKnowledgeError(f'invalid_query_type:{type(query).__name__}')
+    if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1 or limit > MAX_LIMIT:
+        raise DomainKnowledgeError(f'invalid_limit:{limit!r}; integer in 1..{MAX_LIMIT} required')
+    if query is not None:
+        if not isinstance(query, str):
+            raise DomainKnowledgeError(f'invalid_query_type:{type(query).__name__}')
+        if len(query) > MAX_QUERY_CHARS:
+            raise DomainKnowledgeError(f'invalid_query:exceeds_max_length:{MAX_QUERY_CHARS}')
     if domain is not None and (not isinstance(domain, str) or not domain.strip()):
         raise DomainKnowledgeError(f'invalid_domain:{domain!r}')
     if city is not None and (not isinstance(city, str) or not city.strip()):
@@ -623,6 +763,8 @@ def search_domain_entries(
             if not norm:
                 raise DomainKnowledgeError('invalid_tags:blank_tag')
             required_tags.append(norm)
+        elif isinstance(tags, (Mapping, bytes, bytearray, memoryview)):
+            raise DomainKnowledgeError(f'invalid_tags_type:{type(tags).__name__}')
         elif isinstance(tags, Iterable):
             for item in tags:
                 if not isinstance(item, str) or not item.strip():
@@ -631,14 +773,21 @@ def search_domain_entries(
                 if not norm:
                     raise DomainKnowledgeError(f'invalid_tag_item:{item!r}')
                 required_tags.append(norm)
+            if not required_tags:
+                raise DomainKnowledgeError('invalid_tags:non_empty_tags_required')
         else:
             raise DomainKnowledgeError(f'invalid_tags_type:{type(tags).__name__}')
 
     effective_as_of = _parse_as_of(as_of)
-    kb = load_domain_kb(root=root)
     domainlib = _load_domainlib()
+    domain_pair: tuple[str, str] | None = None
+    if domain is not None:
+        domain_pair = _normalize_and_validate_domain(domain, domainlib)
+
+    kb = load_domain_kb(root=root)
 
     query_clean = query.strip() if query is not None else ''
+    compiled_query = _compile_query(query_clean) if query_clean else None
     scored: list[tuple[tuple[Any, ...], float, IndexedEntry]] = []
 
     for rec in kb.entries:
@@ -647,30 +796,24 @@ def search_domain_entries(
         is_expired = effective_as_of >= rec.expires_on
         if not include_expired and is_expired:
             continue
-        if domain is not None and not _match_domain(rec, domain, domainlib):
+        if domain_pair is not None and not _match_domain(rec, domain_pair[0], domain_pair[1]):
             continue
         city_bonus = 0.0
         if city is not None:
             matched_city, city_bonus = _match_city(rec, city, include_nationwide=include_nationwide)
             if not matched_city:
                 continue
-        if required_tags:
-            if not all(
-                tag in rec.tags_set or any(tag in candidate for candidate in rec.tags)
-                for tag in required_tags
-            ):
-                continue
+        if required_tags and not all(tag in rec.tags_set for tag in required_tags):
+            continue
 
         is_official = rec.evidence_level == 'official_fact'
         tier_rank = _TIER_RANK.get(rec.source_tier, 0)
         conf_rank = _CONFIDENCE_RANK.get(rec.confidence, 0)
 
-        if query_clean:
-            rel_score = _score_query(rec, query_clean)
+        if compiled_query is not None:
+            rel_score = _score_query(rec, *compiled_query)
             if rel_score <= 0.0:
                 continue
-            # Relevance dominates, while official_fact gets a clean authority boost so official
-            # policy/facts rank ahead of community anecdotes on comparable relevance.
             authority_bonus = (6.0 if is_official else 0.0) + (tier_rank * 0.5)
             total_score = rel_score + authority_bonus + city_bonus
             sort_key = (
@@ -683,8 +826,6 @@ def search_domain_entries(
             )
             scored.append((sort_key, total_score, rec))
         else:
-            # Filter-only listing: authoritative official_fact first (S1 > S2 > S3), then non-expired,
-            # higher city specificity, higher confidence, deterministic ID.
             total_score = (10.0 if is_official else 0.0) + tier_rank + city_bonus
             sort_key = (
                 0 if is_official else 1,
