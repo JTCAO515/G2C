@@ -3411,6 +3411,604 @@ fieldset.choice legend em {
   text-align: start;
 }
 
+/* #B05 China Sim — 5-Minute China Survival Sandbox */
+.sim-disclaimer {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--amber-soft);
+  border: 1px solid rgba(138, 90, 24, 0.25);
+  color: var(--amber);
+  font-size: 0.9rem;
+}
+
+.sim-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sim-mode-group,
+.sim-toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sim-mode-group button[aria-pressed="true"] {
+  background: var(--plum);
+  color: #ffffff;
+  border-color: var(--plum);
+}
+
+.sim-hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sim-hud-item {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sim-hud-item span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.sim-hud-item strong {
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.sim-feedback {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.sim-feedback--success {
+  background: var(--verified-soft);
+  border-color: rgba(30, 122, 86, 0.3);
+  color: var(--verified);
+}
+
+.sim-feedback--easter_egg {
+  background: var(--gold-soft);
+  border-color: rgba(176, 125, 47, 0.38);
+  color: #70490f;
+}
+
+.sim-feedback--mistake {
+  background: var(--crimson-soft);
+  border-color: rgba(194, 63, 60, 0.32);
+  color: var(--crimson);
+}
+
+.sim-stage {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sim-stage-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.sim-stage-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--crimson);
+  background: var(--crimson-soft);
+  padding: 4px 10px;
+  border-radius: var(--pill);
+  margin-bottom: 8px;
+}
+
+.sim-stage-title {
+  margin: 0 0 6px;
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  line-height: 1.28;
+}
+
+.sim-stage-caption {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.sim-scene-art {
+  width: 120px;
+  height: 72px;
+  flex: 0 0 auto;
+}
+
+.sim-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.sim-step-pill {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: var(--pill);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.sim-step-pill.is-active {
+  background: var(--plum);
+  color: #ffffff;
+  border-color: var(--plum);
+  font-weight: 600;
+}
+
+.sim-step-pill.is-done {
+  background: var(--verified-soft);
+  color: var(--verified);
+  border-color: rgba(30, 122, 86, 0.3);
+  font-weight: 600;
+}
+
+.sim-voice-bubble {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: #faf6ef;
+  border: 1px solid #e4dacb;
+  margin-bottom: 14px;
+}
+
+.sim-voice-zh {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.sim-step-prompt {
+  margin: 0 0 14px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sim-card-panel {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sim-mock-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.04rem;
+}
+
+.sim-mock-amount {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.sim-alert-note {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.sim-perfect-note {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--verified-soft);
+  color: var(--verified);
+  font-weight: 600;
+}
+
+.sim-ticket-chip {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #e8f5ee;
+  color: #145c42;
+  font-weight: 700;
+}
+
+.sim-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.sim-choice-btn {
+  width: 100%;
+  min-height: 52px;
+  text-align: start;
+  justify-content: flex-start;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.sim-dish-btn {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.sim-dish-zh {
+  font-size: 1.05rem;
+}
+
+.sim-dish-warn {
+  font-size: 0.84rem;
+  color: var(--crimson);
+  font-weight: 600;
+}
+
+.sim-dish-safe {
+  font-size: 0.84rem;
+  color: var(--verified);
+  font-weight: 600;
+}
+
+.sim-color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.sim-color-btn {
+  min-height: 54px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 10px 12px;
+}
+
+.sim-color--blue { background: #1f4f99; }
+.sim-color--yellow { background: #9b6c08; }
+.sim-color--green { background: #145c42; }
+.sim-color--purple { background: #642966; }
+.sim-color--orange { background: #b84a16; }
+
+.sim-fee-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px dashed rgba(194, 63, 60, 0.45);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.sim-brightface-preview {
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 2px solid var(--crimson);
+}
+
+.sim-brightface-zh {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  line-height: 1.45;
+  font-weight: 700;
+  color: #1f1a15;
+}
+
+.sim-ref-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sim-ref-pill {
+  padding: 6px 12px;
+  border-radius: var(--pill);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.sim-code-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sim-muted-note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.sim-pii-warn {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--crimson-soft);
+  color: var(--crimson);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.sim-complete-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, 340px);
+  gap: 20px;
+  align-items: start;
+}
+
+.sim-complete-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sim-stamp-controls {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+
+.sim-stamp-controls h3 {
+  margin: 0 0 12px;
+}
+
+.sim-input-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sim-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.sim-field input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--plum-line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.96rem;
+}
+
+.sim-stamp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sim-conversion-box {
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  border: 1px solid var(--plum-line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sim-conversion-box p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.sim-passport-preview {
+  aspect-ratio: 9 / 16;
+  background: linear-gradient(155deg, #faf6ef, #f2e7dc);
+  border: 2px solid #e4dacb;
+  border-radius: 26px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-md);
+}
+
+.sim-passport-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sim-passport-brand {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--crimson);
+}
+
+.sim-passport-badge {
+  font-size: 1.35rem;
+  line-height: 1.15;
+  color: #1f1a15;
+}
+
+.sim-passport-traveler {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #564e47;
+}
+
+.sim-passport-seal {
+  align-self: center;
+  width: 158px;
+  height: 158px;
+  border-radius: 50%;
+  border: 4px solid #c0352b;
+  background: rgba(192, 53, 43, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-7deg);
+}
+
+.sim-seal-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #c0352b;
+}
+
+.sim-seal-rank {
+  font-size: 3.1rem;
+  line-height: 1;
+  color: #c0352b;
+}
+
+.sim-seal-top {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #145c42;
+}
+
+.sim-passport-headline {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #1f1a15;
+}
+
+.sim-passport-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sim-passport-stat {
+  background: #ffffff;
+  border: 1px solid #e4dacb;
+  border-radius: 12px;
+  padding: 8px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sim-passport-stat span {
+  font-size: 0.66rem;
+  color: #564e47;
+}
+
+.sim-passport-stat strong {
+  font-size: 0.95rem;
+  color: #1f1a15;
+}
+
+.sim-passport-qr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e4dacb;
+}
+
+.sim-passport-qr-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8rem;
+}
+
+.sim-passport-qr-holder {
+  width: 78px;
+  height: 78px;
+  flex: 0 0 78px;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 3px;
+  border: 1px solid #e4dacb;
+}
+
+.sim-passport-qr-holder svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .sim-complete-grid {
+    grid-template-columns: 1fr;
+  }
+  .sim-passport-preview {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .sim-hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sim-code-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sim-input-grid {
+    grid-template-columns: 1fr;
+  }
+  .sim-stage-head {
+    flex-direction: column;
+  }
+}
+
 @media (max-width: 900px) {
   .concierge-tier-grid {
     grid-template-columns: 1fr;

@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { getToolChromeCopy } from '../data/tools-chrome';
+import { CHINA_SIM_UI } from '../data/china-sim-i18n';
+import { TOOLS_UI } from '../data/tools-ui';
+import { BRIGHT_FACE_ALLERGY_ZH } from '../lib/china-sim';
+import {
+  PAGE_LOCALES,
+  SITE_URL,
+  TOOL_LOCALES,
+  TOOL_SELECT_LOCALE_ORDER,
+  alternateLinksForSubpath,
+  canonicalUrl,
+  localizedSubpath,
+  toolLangRoutesFor,
+} from '../data/seo';
+import type { ToolLocale } from '../data/guides-types';
+
+interface Props {
+  locale: ToolLocale;
+}
+
+const { locale } = Astro.props;
+const siteCopy = getToolChromeCopy(locale);
+const toolsUi = TOOLS_UI[locale];
+const copy = CHINA_SIM_UI[locale];
+const subpath = '/sim';
+const canonical = canonicalUrl(localizedSubpath(locale, subpath));
+const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
+const langRoutes = toolLangRoutesFor(subpath);
+const homeHref = PAGE_LOCALES[locale].path;
+const toolsHref = localizedSubpath(locale, '/tools');
+const meta = PAGE_LOCALES[locale];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'Go2China',
+      url: `${SITE_URL}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/assets/g2c-logo.png`,
+        width: 192,
+        height: 192,
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: 'Go2China',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@type': 'WebApplication',
+      '@id': `${canonical}#webapp`,
+      url: canonical,
+      name: copy.heading,
+      description: copy.seoDesc,
+      applicationCategory: 'TravelApplication',
+      operatingSystem: 'All',
+      inLanguage: meta.htmlLang,
+      dateModified: '2026-12-29',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Go2China', item: canonicalUrl(homeHref) },
+        { '@type': 'ListItem', position: 2, name: copy.heading, item: canonical },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      inLanguage: meta.htmlLang,
+      isPartOf: { '@id': `${canonical}#webapp` },
+      mainEntity: copy.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+  ],
+};
+---
+<BaseLayout
+  locale={locale}
+  title={copy.seoTitle}
+  description={copy.seoDesc}
+  canonical={canonical}
+  alternates={alternates}
+  langRoutes={langRoutes}
+  jsonLd={jsonLd}
+>
+  <Header copy={siteCopy} homeHref={homeHref} langOptions={TOOL_SELECT_LOCALE_ORDER} />
+  <main class="wrap doc-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={homeHref}>{toolsUi.homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={toolsHref}>{toolsUi.toolsLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{copy.heading}</span>
+    </nav>
+
+    <article class="doc-card sim-shell" data-china-sim-root data-sim-locale={locale}>
+      <div class="doc-meta-row">
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>{copy.eyebrow}</span>
+        <span class="verified-chip">{copy.chipBadge}</span>
+      </div>
+      <h1>{copy.heading}</h1>
+      <p class="doc-lede">{copy.lede}</p>
+
+      <aside class="sim-disclaimer" role="note">
+        <strong>{copy.disclaimer}</strong>
+      </aside>
+
+      <div class="sim-toolbar">
+        <div class="sim-mode-group" role="group" aria-label={copy.modeLabel}>
+          <button type="button" class="btn btn-glass btn-sm" id="sim-mode-full5" aria-pressed="true">
+            {copy.modeFull5}
+          </button>
+          <button type="button" class="btn btn-glass btn-sm" id="sim-mode-quick4" aria-pressed="false">
+            {copy.modeQuick4}
+          </button>
+        </div>
+        <div class="sim-toolbar-right">
+          <button type="button" class="btn btn-glass btn-sm" id="sim-sound-toggle" aria-pressed="true">
+            {copy.soundOnBtn}
+          </button>
+          <button type="button" class="btn btn-glass btn-sm" id="sim-restart-btn">
+            {copy.restartBtn}
+          </button>
+        </div>
+      </div>
+
+      <div class="sim-hud" aria-label="Simulation metrics">
+        <div class="sim-hud-item">
+          <span>{copy.progressLabel}</span>
+          <strong id="sim-hud-progress" dir="ltr">1/5</strong>
+        </div>
+        <div class="sim-hud-item">
+          <span>{copy.timerLabel}</span>
+          <strong id="sim-hud-timer" dir="ltr">1:00 / 0:00</strong>
+        </div>
+        <div class="sim-hud-item">
+          <span>{copy.scoreLabel}</span>
+          <strong id="sim-hud-score" dir="ltr">0</strong>
+        </div>
+        <div class="sim-hud-item">
+          <span>{copy.mistakesLabel}</span>
+          <strong id="sim-hud-mistakes" dir="ltr">0</strong>
+        </div>
+      </div>
+
+      <div class="sim-feedback sim-feedback--idle" id="sim-feedback-box" role="status" aria-live="polite">
+        {copy.feedback.ready}
+      </div>
+
+      <section class="sim-stage" id="sim-stage-mount" aria-live="polite">
+        <p class="sim-step-prompt">{copy.levels.pay_scan.step0Prompt}</p>
+      </section>
+
+      <section class="doc-section">
+        <h2>{copy.tableHeading}</h2>
+        <div class="method-table-wrap">
+          <table class="method-table">
+            <thead>
+              <tr>
+                {copy.tableHeaders.map((h) => <th>{h}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {copy.tableRows.map((row) => (
+                <tr>
+                  <td><strong>{row[0]}</strong></td>
+                  <td>{row[1]}</td>
+                  <td>{row[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="tool-callout">
+        <h2>{copy.starterPackCta}</h2>
+        <p>{copy.starterPackDesc}</p>
+        <div class="guide-cta-actions">
+          <a class="btn btn-primary btn-sm" href="/start">{copy.starterPackCta} <span class="dir-arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-glass btn-sm" href={toolsHref}>{toolsUi.toolsLabel} <span class="dir-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </aside>
+
+      <section class="doc-section">
+        <h2>{copy.faqHeading}</h2>
+        <div class="faq-list">
+          {copy.faqs.map((item) => (
+            <details class="faq-item" open>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <dialog id="sim-brightface-dialog" class="driver-modal allergy-modal" aria-label={copy.l3BtnShowBrightFace}>
+    <div class="driver-modal-card allergy-modal-card">
+      <p class="allergy-modal-zh" id="sim-brightface-zh" lang="zh-CN" dir="ltr">{BRIGHT_FACE_ALLERGY_ZH}</p>
+      <p class="result-meta">{copy.l3BrightFaceHint}</p>
+      <div class="allergy-actions" style="justify-content:center;">
+        <button type="button" class="btn btn-primary" id="sim-brightface-confirm">{copy.l3BrightFaceDoneBtn}</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script is:inline id="sim-i18n-data" type="application/json" set:html={JSON.stringify(copy).replace(/</g, '\\u003c')} />
+  <script src="../scripts/china-sim-client.ts"></script>
+  <Footer copy={siteCopy} />
+</BaseLayout>

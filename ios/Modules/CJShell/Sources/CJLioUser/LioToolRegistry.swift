@@ -41,8 +41,13 @@ struct LioTool: Hashable, Sendable, RawRepresentable, CaseIterable {
     // Wave 1 (W1-INTEGRATE): registered as `.routeOnly` opening `LioScanHostView` and `LioPicksView`.
     static let scan = LioTool("scan")
     static let picks = LioTool("picks")
+    // Build 111-A (#B05 China Sim): free offline 5-minute China survival sandbox mounted in Travel Essentials.
+    static let chinaSim = LioTool("china-sim")
 
-    private var entry: LioToolEntry? { LioToolRegistry.entry(for: self) }
+    private var entry: LioToolEntry? {
+        if self == .chinaSim { return LioToolRegistry.chinaSimEntry }
+        return LioToolRegistry.entry(for: self)
+    }
 
     var identifier: String { "lio.tools." + rawValue }
     var symbol: String { entry?.symbol ?? "square.grid.2x2" }
@@ -240,6 +245,38 @@ enum LioToolRegistry {
         let category = LioPicksCategory(queryValue: route["category"]) ?? .forYou
         let trimmed = route["city"]?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         return (category, (trimmed?.isEmpty == false) ? trimmed : nil)
+    }
+
+    /// Build 111-A (#B05 China Sim): dedicated registry entry kept alongside `entries` so the
+    /// core 22-tool grid contract stays intact while Toolkit Essentials mounts the free 5-min sandbox.
+    static let chinaSimEntry = LioToolEntry(
+        .chinaSim,
+        symbol: "flag.checkered",
+        name: .init(
+            en: "China Sim",
+            zh: "5分钟中国模拟",
+            fr: "China Sim",
+            ja: "5分中国シミュレーター",
+            ru: "China Sim",
+            es: "China Sim",
+            ko: "5분 중국 시뮬레이터",
+            de: "China Sim"
+        ),
+        summary: .init(
+            en: "5-min survival drill · Free",
+            zh: "5关行前免费沙盒演练",
+            fr: "Entraînement 5 min · Gratuit",
+            ja: "5分間の無料事前練習",
+            ru: "5-мин тренировка · Бесплатно",
+            es: "Ensayo de 5 min · Gratis",
+            ko: "5분 무료 사전 리허설",
+            de: "5-Min.-Training · Kostenlos"
+        ),
+        placement: .routeOnly
+    ) { context, _ in
+        #if os(iOS)
+        LioChinaSimView(language: context.language)
+        #endif
     }
 
     /// Every tool, in card order. One entry per tool; this is the only place a tool is declared.

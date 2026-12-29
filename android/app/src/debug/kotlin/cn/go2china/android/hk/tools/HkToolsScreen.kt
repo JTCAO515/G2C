@@ -54,6 +54,7 @@ internal enum class Page(val zh: String, val en: String, val hint: String = "", 
     Lookup("航班车次", "Flight / Train"),
     Shop("购物", "Shop"),
     Esim("中国 eSIM", "China eSIM", "eUICC 兼容检测与机场实体卡兜底", "eUICC guard & airport physical SIM fallback"),
+    ChinaSim("5分钟中国模拟", "China Sim", "5关行前免费生存演练", "5-min survival drill · Free"),
     Request("", "");
 
     fun title(zh: Boolean) = if (zh) this.zh else en
@@ -226,6 +227,7 @@ internal fun ToolContent(kit: Toolkit, route: Route, checklist: Checklist? = nul
                     Page.Face -> FaceToFace()
                     Page.Shop -> ShopNote()
                     Page.Esim -> EsimStorePanel()
+                    Page.ChinaSim -> ChinaSimPanel()
                     Page.Request -> ToolPage(route.tool!!, route.initial)
                     Page.Currency -> ToolPage(Tool.Currency)
                     Page.Menu -> ToolPage(Tool.Menu)
@@ -252,7 +254,7 @@ internal val quick = listOf(Page.Scan, Page.Translate, Page.Ride, Page.Transport
 private fun Toolkit.Home(checklist: Checklist?) {
     val groups = listOf(
         t("支付与换汇", "Money & Payments") to listOf(Page.Payment, Page.Currency),
-        t("出行与网络", "Getting around & Connectivity") to listOf(Page.Metro, Page.Reminders, Page.Esim),
+        t("出行与网络", "Getting around & Connectivity") to listOf(Page.ChinaSim, Page.Metro, Page.Reminders, Page.Esim),
         t("餐饮与体验", "Dining & experiences") to listOf(Page.Menu, Page.Sights),
         t("沟通与出示", "Communication") to listOf(Page.Cards, Page.Face),
         t("帮助与便利", "Help & essentials") to listOf(Page.Essentials, Page.Help),

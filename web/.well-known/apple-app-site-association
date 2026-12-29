@@ -67,6 +67,26 @@
             "comment": "Keep localized web micro-tools in browser until native handoff ships"
           },
           {
+            "/": "/sim",
+            "exclude": true,
+            "comment": "Keep zero-login English China Sim sandbox instant-play in browser"
+          },
+          {
+            "/": "/sim/*",
+            "exclude": true,
+            "comment": "Keep China Sim subpaths in browser"
+          },
+          {
+            "/": "/*/sim",
+            "exclude": true,
+            "comment": "Keep localized zero-login China Sim sandboxes instant-play in browser"
+          },
+          {
+            "/": "/*/sim/*",
+            "exclude": true,
+            "comment": "Keep localized China Sim subpaths in browser"
+          },
+          {
             "/": "/t/*",
             "comment": "Shared interactive trip links (Universal Link clone to app)"
           },
