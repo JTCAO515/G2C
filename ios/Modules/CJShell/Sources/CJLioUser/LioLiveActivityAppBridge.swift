@@ -34,7 +34,9 @@ public nonisolated enum LioLiveActivityDestination: Equatable, Hashable, Sendabl
             return nil
         }
         switch normalized {
-        case LioLiveActivityDeepLink.driverCard, LioLiveActivityDeepLink.pickupArrival:
+        case LioLiveActivityDeepLink.driverCard,
+             LioLiveActivityDeepLink.pickupArrival,
+             LioLiveActivityDeepLink.layoverTurnback:
             self = .driverCard
         case LioLiveActivityDeepLink.nextStop, LioLiveActivityDeepLink.attractionEntry:
             self = .nextStop
@@ -452,6 +454,55 @@ enum LioLiveActivitySnapshotBuilder {
             rawRemainingStayDays: stayCountdown?.remainingDays ?? 0,
             language: language,
             deepLinkURL: LioLiveActivityDeepLink.pickupArrival,
+            updatedAt: now
+        )
+    }
+
+    /// Builds a strictly zero-PII layover return-to-airport turnback redline snapshot (`layoverTurnback`).
+    /// Carries ONLY airport/terminal code, Chinese terminal label, and turnback countdown (zero passport/PNR/name).
+    static func buildLayoverTurnback(
+        hubCode: String,
+        terminalCode: String,
+        terminalNameZH: String,
+        turnbackClockLabel: String,
+        minutesUntilTurnback: Int?,
+        language: LioLanguage,
+        now: Date = .now
+    ) -> LioJourneyLiveActivitySnapshot {
+        let cleanHub = LioLiveActivityPrivacyGuard.stripPII(hubCode.uppercased(), maxLength: 8)
+        let cleanTerm = LioLiveActivityPrivacyGuard.stripPII(terminalCode, maxLength: 8)
+        let titleCandidate = cleanTerm.isEmpty ? cleanHub : "\(cleanHub) \(cleanTerm)"
+        let safeZH = LioLiveActivityPrivacyGuard.stripPII(
+            terminalNameZH,
+            maxLength: LioJourneyLiveActivitySnapshot.maxSecondarySubtitleLength
+        )
+        let safeClock = LioLiveActivityPrivacyGuard.stripPII(turnbackClockLabel, maxLength: 16)
+        let countdown: String = {
+            if let mins = minutesUntilTurnback {
+                let short = shortStopCountdown(minutesAway: mins, time: safeClock)
+                return safeClock.isEmpty ? short : "\(safeClock) · \(short)"
+            }
+            return safeClock
+        }()
+        let progress: Double = {
+            guard let mins = minutesUntilTurnback else { return 0.5 }
+            let clamped = min(max(Double(mins), 0), 360)
+            return 1 - (clamped / 360)
+        }()
+        let targetEpoch: TimeInterval? = minutesUntilTurnback.map { mins in
+            now.addingTimeInterval(TimeInterval(max(0, mins) * 60)).timeIntervalSince1970
+        }
+        return LioJourneyLiveActivitySnapshot.redacted(
+            kind: .layoverTurnback,
+            primaryTitle: titleCandidate.isEmpty ? LioLiveActivityCopy.kindLabel(.layoverTurnback, language: language) : titleCandidate,
+            secondarySubtitle: safeZH.isEmpty ? nil : safeZH,
+            transitCode: nil,
+            progress: progress,
+            countdownTargetEpoch: targetEpoch,
+            countdownLabel: countdown,
+            rawRemainingStayDays: 0,
+            language: language,
+            deepLinkURL: LioLiveActivityDeepLink.layoverTurnback,
             updatedAt: now
         )
     }

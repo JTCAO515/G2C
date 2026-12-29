@@ -617,6 +617,11 @@ public nonisolated struct LioSharedQuickJourneyState: Codable, Equatable, Hashab
                     return "您好，请问去\(safeZH)怎么走？谢谢！"
                 }
                 return "您好，请问检票口或登机口怎么走？谢谢！"
+            case .layoverTurnback:
+                if let safeZH {
+                    return "师傅您好，我要赶国际航班，请送我到\(safeZH)，谢谢！"
+                }
+                return "师傅您好，我要赶国际航班，请送我到国际出发航站楼，谢谢！"
             case .nextStop, .visaStayCountdown:
                 if let safeZH {
                     return "师傅您好，请问去\(safeZH)怎么走？谢谢！"
