@@ -1,0 +1,897 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "kb07-logistics-sf-luggage-and-mail",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "services_channels.logistics.courier-real-name-open-box-rule",
+      "domain": "services_channels",
+      "subtopic": "courier_compliance",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国寄递“实名收寄 + 开箱验视 + 过机安检”法定规则（外籍护照适用说明）",
+      "title_en": "Mandatory Real-Name Verification, Open-Box Inspection & X-Ray Screening for Couriers in China",
+      "summary_zh": "依据中国国家邮政局及交通运输部寄递安全法规，所有国内及跨境快递（含顺丰、中国邮政 EMS、京东等）均强制执行“实名收寄、开箱验视、过机安检”三项制度：外籍人士须出示有效护照原件登记，且寄件前不要提前封死箱子或拉链，快递员依法必须当面查看箱内物品后才可封箱收寄。",
+      "summary_en": "Under State Post Bureau and Ministry of Transport regulations, all domestic and international couriers in China (including SF Express and China Post EMS) enforce three mandatory checks: real-name registration (foreign passports are accepted), physical open-box inspection, and X-ray security screening. Do not tape boxes shut or lock suitcases before the courier arrives.",
+      "applicability": {
+        "who": "在中国内地通过顺丰、中国邮政 EMS 或其他持牌快递寄送行李、包裹或样品的外籍旅客与商务人士",
+        "when": "每次交寄国内或国际快件时",
+        "conditions": [
+          "必须由寄件人当面出示有效护照原件（或外国人永久居留身份证）完成实名信息核验",
+          "外箱或行李箱在快递员验视前须保持可开启状态"
+        ],
+        "limitations": [
+          "若拒绝配合开箱验视或未带证件原件，快递员依法必须拒收",
+          "含违禁液体、气雾剂、散装锂电池/充电宝的包裹会被当场拒收或在分拨中心过机安检拦截退回"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预约快递上门取件或前往快递网点前，保持纸箱未封口、行李箱密码锁打开，方便快递员逐项核验内装物品。",
+        "随身准备好有效护照原件供快递员现场查验录入实名系统。",
+        "提前将充电宝、备用锂电池、打火机、香水/喷雾及贵重证件现金从托寄行李中取出随身携带。",
+        "验视完成并由快递员当面加贴封条/加固包装后，索取或核对电子运单号并截图保存。"
+      ],
+      "actionable_steps_en": [
+        "Leave cardboard boxes untaped and suitcases unlocked until the courier completes the mandatory open-box visual check.",
+        "Have your original physical passport ready for courier real-name scanning/entry.",
+        "Remove power banks, spare lithium batteries, lighters, aerosols/perfumes, passports, and cash to carry with you personally.",
+        "Once inspection and sealing finish, save a screenshot of the 12-digit tracking/waybill number."
+      ],
+      "pitfalls_or_warnings": [
+        "不要把快递员要求开箱检查误解为刻意刁难，这是中国法律强制执行的寄递安全合规步骤。",
+        "部分快递员无法自行在小程序端手动录入外籍护照号时，可改为由酒店前台协助下单或前往顺丰/中国邮政实体营业点人工核验。"
+      ],
+      "structured_facts": {
+        "three_mandatory_checks": [
+          "real_name_registration",
+          "open_box_inspection",
+          "xray_security_screening"
+        ],
+        "foreign_passport_legally_accepted": true,
+        "pre_sealed_parcels_accepted": false
+      },
+      "sources": [
+        {
+          "url": "https://english.www.gov.cn/news/202305/15/content_WS6461936ac6d03ffcca6ed081.html",
+          "publisher": "The State Council of the PRC (english.www.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official release highlighting China's nationwide courier real-name registration, open-box inspection, and machine security screening enforcement."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-FAQs-StudyinShanghai/20250925/3c88e77555e84dd3b515eaa0c9b02ca9.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official guidance on postal security inspection and outbound/inbound mail compliance for foreign residents and students."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.logistics.sf-express-hotel-to-hotel-luggage",
+      "domain": "services_channels",
+      "subtopic": "domestic_luggage_shipping",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "顺丰同城/跨城行李直寄酒店实操（绕开外籍小程序填单卡点）",
+      "title_en": "Shipping Luggage Hotel-to-Hotel via SF Express (Avoiding Foreign Passport/Phone Mini-Program Friction)",
+      "summary_zh": "据海外旅客社区高频实测，通过顺丰速运（SF Express）将大件行李直接从当前酒店跨城寄往下一家酒店（通常 24–48 小时达）可大幅减轻乘高铁换乘负担；因顺丰微信/支付宝小程序默认字段常要求 18 位中国身份证或 +86 手机号，最省心做法是直接请当前酒店前台代下单，快递员上门时本人出示护照完成实名核验即可。",
+      "summary_en": "Frequently recommended on r/chinalife and r/travelchina, shipping heavy suitcases hotel-to-hotel via SF Express (typically 24–48 hours inter-city) eliminates hauling bags on high-speed trains. Because the SF mini-program often expects a Chinese ID or +86 phone number, the smoothest method is asking your current hotel front desk to book pickup while you show your physical passport to the courier.",
+      "applicability": {
+        "who": "多城市跳点游、携大件行李乘高铁或游览景区（如张家界/黄山）希望轻装出行的境外旅客",
+        "when": "离开当前酒店前或需提前 1–2 天将行李寄往下一站城市酒店时",
+        "conditions": [
+          "发件前务必先与下一站目的地酒店书面/在线确认是否接受并代管住客提前到达的行李",
+          "需向顺丰快递员出示护照原件并配合开箱验视"
+        ],
+        "limitations": [
+          "本条目为社区实操经验；部分无 24 小时前台的小型民宿或独立公寓可能拒绝代收未入住客人行李",
+          "跨省含锂电池或陆运件（顺丰标快/特快）时效与运费按重量体积及航线实时计价，旺季或恶劣天气可能顺延"
+        ]
+      },
+      "actionable_steps_zh": [
+        "寄出前先通过 Trip.com 站内信或邮件联系下一站酒店，确认“是否可代收并寄存预抵住客的顺丰行李”，并获取酒店精准中文地址与前台收件电话。",
+        "将行李箱带至当前酒店大堂，请礼宾部或前台协助用酒店顺丰账号下单，绕开外籍手机号和护照格式在小程序报错的问题。",
+        "在行李箱显著位置挂上清晰标签，写明护照全名、入住日期、预订号及中文提示：“住客行李，请代收保管（Guest Luggage — Please Hold for Check-in）”。",
+        "取出箱内所有充电宝、笔记本/相机备用锂电池、现金及证件，保持箱锁开启待顺丰小哥当面验视并出示护照实名登记。",
+        "用支付宝/微信或现金结清运费，务必拍照留存 12 位顺丰运单号以便实时追踪签收状态。"
+      ],
+      "actionable_steps_en": [
+        "Message your destination hotel in advance (via Trip.com chat or email) to confirm they accept pre-arrival guest luggage, and copy their exact Chinese street address and front-desk phone number.",
+        "Bring your suitcase to your current hotel lobby and ask reception to schedule the SF Express pickup using their desk account to avoid mini-program ID/phone validation errors.",
+        "Attach a clear tag displaying your full passport name, check-in date, booking confirmation number, and the Chinese note: '住客行李，请代收保管'.",
+        "Remove all power banks, loose lithium batteries, laptops, cash, and travel documents, leave the bag unlocked for courier inspection, and present your original passport.",
+        "Pay by Alipay, WeChat Pay, or cash, and photograph the 12-digit waybill number to track delivery."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在未提前告知目的地酒店的情况下盲目寄出，否则快递员致电酒店查无当晚入住记录时可能被拒收退回。",
+        "大件行李跨城如选择陆运特惠件耗时可达 2–4 天，行程紧凑时务必明确选择顺丰特快（次日/隔日达）并留出缓冲时间。"
+      ],
+      "structured_facts": {
+        "typical_intercity_transit_hours": "24-48",
+        "hotel_front_desk_booking_recommended": true,
+        "bilingual_luggage_tag_note_zh": "住客行李，请代收保管",
+        "domestic_rate_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1cyo2ba/question_about_sending_with_sf_as_a_foreigner/",
+          "publisher": "Reddit r/chinalife (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Foreign residents and travelers share steps for sending luggage via SF Express with passport real-name verification and hotel desk assistance."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1xbiktd/luggage_forwarding_services/",
+          "publisher": "Reddit r/travelchina (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Practical discussion of hotel-to-hotel luggage forwarding in China via SF Express and railway luggage services."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "domestic_rate_cny"
+      ]
+    },
+    {
+      "id": "services_channels.logistics.airport-left-luggage-pek-pkx-pvg",
+      "domain": "services_channels",
+      "subtopic": "airport_storage",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京首都/大兴与上海浦东机场官方行李寄存柜台、智能柜与中转免费政策",
+      "title_en": "Official Airport Luggage Storage Counters & Smart Lockers at PEK, PKX & PVG",
+      "summary_zh": "北京首都（PEK）、北京大兴（PKX）与上海浦东（PVG）等国际枢纽均设有官方人工行李寄存柜台或智能行李寄存柜（北京大兴公共区智能柜支持扫码存包，中柜约 ¥3/2 小时日封顶 ¥18、大柜约 ¥5/2 小时日封顶 ¥30；上海浦东 T1/T2 到达与出发层均设人工寄存处，T2 出发层 A 岛旁 24 小时开放）。人工寄存均须出示护照原件过检登记。",
+      "summary_en": "Major Chinese hubs—including PEK, PKX, and PVG—operate official staffed left-luggage counters and/or smart lockers. Beijing Daxing (PKX) offers public-area smart lockers (medium ~RMB 3/2 hrs capped at RMB 18/day; large ~RMB 5/2 hrs capped at RMB 30/day), while Shanghai Pudong (PVG) runs staffed counters across T1 and T2 (with 24-hour service near T2 Departures Island A). Original passports are required at staffed desks.",
+      "applicability": {
+        "who": "在京沪穗机场长中转（含过境免签进城游览）或抵离衔接间隙需临时寄存行李的旅客",
+        "when": "航站楼人工柜台营业时段或 24 小时智能寄存柜开放时段",
+        "conditions": [
+          "人工行李寄存必须出示有效护照原件并配合行李安检机扫描",
+          "自助智能柜扫码支付需已配置支付宝或微信支付"
+        ],
+        "limitations": [
+          "违禁危险品、易腐食品、活体及未妥善声明的高额现金珠宝不可寄存",
+          "过境免签旅客免费行李寄存权益属于各机场阶段性政策，适用航站楼、件数与时长（如 24 小时内免费 1 件）须在现场问讯台或寄存柜台当场核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "北京大兴机场（PKX）：可在国内转国际走廊、国内混流候机区 A10 附近、二层东侧问讯处旁或 P1/P2 停车楼找到智能寄存柜，用支付宝/微信扫码存包；或使用官方人工寄存服务。",
+        "上海浦东机场（PVG）：T1 可前往 3F 出发层 4–5 号门间或 1F 到达层 7 号门对面（06:00–24:00）；T2 可前往 3F 出发层 A 岛旁（24 小时）或 2F 到达层 2A 出口旁（06:00–24:00），官方客服热线 `021-96990`。",
+        "北京首都机场（PEK）及上海浦东/虹桥机场过境免签进城游览前，可先在到达厅问讯处核实当日是否提供中转免签旅客免费寄存服务，并备好护照与临时入境许可页。",
+        "取包前预留至少 15–20 分钟缓冲时间，以免高峰时段人工寄存处排队耽误值机安检。"
+      ],
+      "actionable_steps_en": [
+        "At Beijing Daxing (PKX), use QR-operated smart lockers along transfer corridors, near domestic gate A10, near Level 2 East Information, or in P1/P2 garages, or check staffed storage desks.",
+        "At Shanghai Pudong (PVG), visit staffed counters at T1 (3F Departures Doors 4–5 or 1F Arrivals opposite Door 7, 06:00–24:00) or T2 (3F Departures near Island A, 24 hrs; or 2F Arrivals near Exit 2A, 06:00–24:00); official airport hotline: 021-96990.",
+        "If entering Beijing or Shanghai on visa-free transit for a layover tour, ask the arrival information desk whether free 24-hour transit baggage storage is currently available with your passport and temporary entry permit.",
+        "Allow 15–20 extra minutes to retrieve stored luggage before check-in cutoffs during peak hours."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在自助智能柜存包后忘记截屏保存开柜密码/订单页面，跨航站楼取包前务必确认寄存所在的具体航站楼（T1 还是 T2）。",
+        "部分机场人工寄存计费按件且按尺寸阶梯计价，超重/超大箱费率更高，存包前先向柜员确认总价。"
+      ],
+      "structured_facts": {
+        "pkx_smart_locker_medium_cny": "3 per 2h (daily cap 18)",
+        "pkx_smart_locker_large_cny": "5 per 2h (daily cap 30)",
+        "pvg_t2_24h_counter_location": "T2 3F Departures Hall near Check-in Island A",
+        "pvg_official_hotline": "021-96990",
+        "pek_exact_current_daily_rate_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/livinginbeijing/easyliving/202504/t20250411_4062635.html",
+          "publisher": "Beijing Municipal Government Official Portal (english.beijing.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official guide listing Beijing Daxing Airport (PKX) smart locker locations, medium/large hourly pricing (3/5 RMB per 2 hours), and daily caps (18/30 RMB)."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Shanghai airport transit and luggage storage guide detailing PVG T1/T2 counter locations, operating hours, and the 021-96990 airport hotline."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "pek_exact_current_daily_rate_cny"
+      ]
+    },
+    {
+      "id": "services_channels.logistics.china-railway-qingzhuangxing-luggage",
+      "domain": "services_channels",
+      "subtopic": "rail_luggage_delivery",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "hangzhou",
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "铁路 12306 官方“轻装行”同城行李门到站/站到门服务规则",
+      "title_en": "China Railway 12306 Official 'Travel Light' (轻装行) Same-City Luggage Delivery Service",
+      "summary_zh": "中国铁路通过中铁快运推出官方“轻装行”服务，覆盖全国主要高铁枢纽站（服务范围一般为距车站 35 公里内同城区域）：已购票旅客可在铁路 12306 App 或微信小程序预约“出发地门到站”或“到达站到目的地门”的行李接送，支持送到站内寄存柜或直接送至站台交接，但注意该服务为同城接驳而非跨省跨城托运。",
+      "summary_en": "Operated via China Railway Express and bookable inside the official Railway 12306 app/mini-program, 'Travel Light' (轻装行) provides same-city door-to-station and station-to-door luggage pickup/delivery within roughly 35 km of major participating railway stations. Travelers with valid train tickets can choose locker drop-off or platform handoff—note that it covers local station transfers, not cross-city shipping.",
+      "applicability": {
+        "who": "已购妥参与试点火车站车票、希望轻装往返酒店与高铁站之间的中外旅客",
+        "when": "发车前按预约截止时间提前下单，或列车抵达前提前预约接驳",
+        "conditions": [
+          "必须已持有开通“轻装行”服务的对应火车站有效车票",
+          "收寄地址须在对应车站约 35 公里同城服务半径内，且单件行李符合铁路随身携带重量尺寸与安检规定"
+        ],
+        "limitations": [
+          "仅提供同城“门到站”与“站到门”两段式接驳，不会帮你把行李跨城运到另一省份（跨城寄行李请改用顺丰等快递）",
+          "预约页面以中文界面为主，外籍旅客可配合翻译工具或请酒店前台协助下单；具体定价以 12306 实时展示为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在铁路 12306 App 购妥车票后，搜索或点击车票订单页中的“轻装行”服务入口（亦可通过“中铁快运”微信小程序进入）。",
+        "根据行程选择“出发旅客（门到站：送到车站服务柜或直接送到指定站台）”或“到达旅客（站到门：站台或服务柜交接后直达酒店）”。",
+        "核对预约截单时间与单件行李限重限尺标准，移除违禁品，留好酒店详细地址与联络方式。",
+        "若行程需要从 A 城市直接把行李寄去 B 城市酒店且本人不随车带箱，请改用顺丰速运而非“轻装行”。"
+      ],
+      "actionable_steps_en": [
+        "After purchasing a ticket in the Railway 12306 app, search for '轻装行' (or open the luggage service option on your ticket order / China Railway Express mini-program).",
+        "Select either 'Door-to-Station' (pickup from hotel to station locker or platform handoff) or 'Station-to-Door' (dropoff at station/platform for delivery to your local hotel).",
+        "Verify booking cutoff windows and standard railway size/weight rules, and provide accurate Chinese hotel address details.",
+        "If you want your bag shipped between two different cities without taking it aboard the train at all, use SF Express instead of '轻装行'."
+      ],
+      "pitfalls_or_warnings": [
+        "最大误区：把“轻装行”误当成跨城托运行李，实际到达出发站后行李仍需随你乘车带走（除非你在到达站再订一段站到门）。",
+        "务必留足预约提前量，临近开车前下单可能超出当日同城取件截单时间。"
+      ],
+      "structured_facts": {
+        "service_name_zh": "轻装行",
+        "service_radius_km": 35,
+        "booking_channel": "Railway 12306 App / Mini-program & China Railway Express",
+        "cross_city_shipping_included": false,
+        "service_fee_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250701/d117d4dd1bef48aabeaa0fce8b51a28f.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Shanghai announcement detailing China Railway's 'Travel Light' (轻装行) door-to-station and station-to-door luggage service within 35 km of major stations via 12306."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1xbiktd/luggage_forwarding_services/",
+          "publisher": "Reddit r/travelchina (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Travelers clarify how 12306 station luggage services work alongside hotel-to-hotel SF Express."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "service_fee_cny"
+      ]
+    },
+    {
+      "id": "services_channels.logistics.metro-and-mall-smart-lockers",
+      "domain": "services_channels",
+      "subtopic": "urban_luggage_lockers",
+      "cities": [
+        "shanghai",
+        "shenzhen",
+        "beijing",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海/深圳等城市地铁站及商圈景点行李寄存柜（丰巢/小铁）使用指南",
+      "title_en": "Using Self-Service Luggage Lockers (Hive Box / XiaoIron) at Metro Stations & Shopping Hubs",
+      "summary_zh": "上海地铁已在人民广场、南京东路、豫园、陆家嘴、虹桥火车站及上海火车站等核心景点与枢纽站点系统部署丰巢（Hive Box）与小铁（XiaoIron）自助行李寄存柜，大格可容纳约 28 寸行李箱，支持英日韩多语言界面并通过微信/支付宝扫码存取，且可在“Metro大都会”App 实时查询各站点空柜情况；深圳等城市地铁站与大型商圈亦有广泛覆盖。",
+      "summary_en": "Shanghai Metro deploys Hive Box (丰巢) and XiaoIron (小铁) smart luggage lockers across major tourist and transit stations—including People's Square, East Nanjing Road, Yuyuan Garden, Lujiazui, Hongqiao Railway Station, and Shanghai Railway Station. Lockers support up to ~28-inch suitcases, offer English/Japanese/Korean interfaces via WeChat/Alipay QR scan, and show live vacancy inside the official 'Metro大都会' app.",
+      "applicability": {
+        "who": "退房后至航班/高铁发车前希望在商圈景点（如外滩、豫园、人民广场）轻装游览的自由行旅客",
+        "when": "仅限地铁运营时段内存取（切忌跨末班车停运后取包）",
+        "conditions": [
+          "需已绑定可用的支付宝或微信支付用于扫码开柜与结算",
+          "地铁站内寄存柜大多位于安检门与闸机内的付费区（Paid Zone）"
+        ],
+        "limitations": [
+          "因多数地铁站寄存柜位于收费区内，若仅存包不乘车进出闸机可能按最低单程票价扣费，且地铁收车后夜间无法入站取包",
+          "北京、广州地铁付费区内统一部署密度低于上海与深圳，常见于高铁站、大型商场及地铁口周边寄存点，建议在支付宝/微信搜索“丰巢存包柜”或“小铁寄存”查实时点位"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在上海可提前在“Metro大都会”App 点击“服务 > 行李寄存”查看目标站点是否有空余中/大格口，避免拖箱到站发现满柜。",
+        "过地铁安检并刷码/刷卡进站后，按站厅指引找到丰巢或小铁寄存柜，将屏幕语言切换为 English。",
+        "用微信或支付宝扫描屏幕二维码，按箱体大小选择 Small（背包）、Medium（约 20 寸登机箱）或 Large（约 28 寸托运箱）并授权支付。",
+        "存入并确认柜门扣紧锁死，截图留存取件二维码/订单，务必在当日地铁末班车运营结束前返回原站点取出行李。"
+      ],
+      "actionable_steps_en": [
+        "In Shanghai, check live locker availability by size in the official 'Metro大都会' app under Service > Storage Cabinet before heading to busy tourist stations.",
+        "Pass metro security and fare gates (most station lockers sit inside the paid area), then switch the locker touchscreen to English.",
+        "Scan the QR code using WeChat or Alipay, pick Small (backpack), Medium (~20-inch carry-on), or Large (~28-inch suitcase), and confirm storage.",
+        "Verify the locker door latches securely, screenshot your retrieval code, and collect your bag well before the metro closes for the night."
+      ],
+      "pitfalls_or_warnings": [
+        "千万注意地铁末班车停运时间！行李存在地铁收费区内若错过末班车关闭入口，需等到次日首班车开放才能取回，易导致误机。",
+        "节假日和周末 11:00–16:00 热门景区地铁站（如南京东路、豫园）大格口极易爆满，建议早上尽早存包或先寄存于原酒店前台（通常免费）。"
+      ],
+      "structured_facts": {
+        "major_operators": [
+          "Hive Box (丰巢)",
+          "XiaoIron (小铁)"
+        ],
+        "shanghai_metro_live_check_app": "Metro大都会 (Metro Metropolis)",
+        "max_suitcase_size_large_locker_inches": 28,
+        "multilingual_ui_shanghai": [
+          "Chinese",
+          "English",
+          "Japanese",
+          "Korean"
+        ],
+        "overnight_access_inside_metro": false,
+        "hourly_rate_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Luggagestorage/20260813/943dd60dd8f24fe69c58a43f39880d53.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Shanghai municipal guide on checking real-time luggage locker availability in Metro大都会, multilingual interfaces, and scanning with WeChat/Alipay."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-EasyShanghai/20240726/03e801d21cbf4b12b5cbf898fd71f05e.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Details Shanghai Metro luggage locker rollout at major stations including People's Square, East Nanjing Road, Yuyuan Garden, and Hongqiao."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "hourly_rate_cny"
+      ]
+    },
+    {
+      "id": "services_channels.logistics.sf-international-samples-customs-invoice",
+      "domain": "services_channels",
+      "subtopic": "international_shipping",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "顺丰国际（SF International）寄商务样品/包裹回国的报关单证与申报规范",
+      "title_en": "Shipping Business Samples & Parcels Abroad via SF International: Commercial Invoice & Customs Declaration",
+      "summary_zh": "通过顺丰国际（sf-international.com）从中国内地寄送商务样品或个人物品回国，必须准备详实准确的英文商业发票/形式发票（Commercial / Proforma Invoice），逐项列明具体品名、材质、用途、数量、真实单价与 HS 编码；严禁仅笼统填写“Samples（样品）”或“Gifts（礼品）”或恶意低报货值，B2B 正式出口还须配齐装箱单、贸易合同及盖章出口委托书。",
+      "summary_en": "Shipping commercial samples or personal parcels abroad from China via SF International requires an accurate English Commercial/Proforma Invoice detailing exact item descriptions, materials, intended use, quantities, true commercial values, and HS codes. Vague descriptions like 'samples' or 'gifts' or undervaluation trigger customs holds; formal B2B exports also require packing lists, sales contracts, and a stamped Export POA.",
+      "applicability": {
+        "who": "广交会/展会采购商、外贸访客及需寄大件纪念品回国的在华外籍人士",
+        "when": "从中国内地通过顺丰国际（或 DHL/FedEx/UPS 等国际快递）向海外寄件时",
+        "conditions": [
+          "发件人须携有效护照原件通过实名核验与开箱安检",
+          "商业发票须准确填写收寄双方完整英文姓名、地址、邮编与可接通电话"
+        ],
+        "limitations": [
+          "目的地国家海关独立征收进口关税及增值税，即便标注“无商业价值样品”仍可能按目的国规则征税或要求收件人提供 EORI/税号",
+          "含商标品牌物品须能证明合法购买来源，仿牌侵权商品将被中国海关直接扣留查处"
+        ]
+      },
+      "actionable_steps_zh": [
+        "通过顺丰国际官网（sf-international.com）或英文客服确认目的地国家清关要求，获取对应商业发票模板。",
+        "如实逐行填写品名（例如写“100% Cotton Men's Woven T-shirt Sample”而非笼统写“Sample”或“Clothes”）、材质、数量、单价、总价、原产地（Made in China）及 6–10 位 HS Code。",
+        "若是 B2B 样品/货物，一并备妥装箱单（Packing List）、销售合同及加盖发件企业公章的出口报关委托书（POA）；若是个人购物纪念品，保留购物小票或线上订单截图以备海关核价。",
+        "打印运单与多份商业发票装入透明贴袋附于外箱，寄件前保持纸箱未封口以供顺丰网点验视与护照实名登记。"
+      ],
+      "actionable_steps_en": [
+        "Check destination-country clearance rules on sf-international.com and prepare a typed English Commercial or Proforma Invoice.",
+        "Describe every item specifically (e.g., '100% Cotton Men's Knit T-Shirt Sample', not 'sample' or 'gift'), including material, quantity, true unit value, currency, country of origin, and HS code.",
+        "For B2B shipments, attach a Packing List, Sales Contract, and company-stamped SF Export Power of Attorney (POA); for personal souvenirs, keep shopping receipts or order screenshots.",
+        "Print the waybill plus multiple invoice copies for the exterior pouch, leave the carton open for courier inspection, and present your original passport."
+      ],
+      "pitfalls_or_warnings": [
+        "低报货值（如把 300 美元样品虚报为 5 美元）或笼统写“Gifts”是导致中国出口查验扣件及目的国高额罚款的头号原因。",
+        "收件人海外电话缺失或漏填邮编会导致清关通知无法送达而产生高额仓储费或退运。"
+      ],
+      "structured_facts": {
+        "official_portal": "https://www.sf-international.com/us/en/support/customsClearance/declarationNotice",
+        "required_invoice_fields": [
+          "sender_receiver_full_contact",
+          "specific_item_description_and_material",
+          "quantity_and_unit_value",
+          "currency",
+          "hs_code",
+          "country_of_origin"
+        ],
+        "vague_labels_rejected": [
+          "gifts",
+          "samples",
+          "accessories"
+        ],
+        "international_shipping_rates_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.sf-international.com/us/en/support/customsClearance/declarationNotice",
+          "publisher": "SF International (Official Customs Clearance Guide)",
+          "tier": "S1",
+          "excerpt": "Official SF International declaration notice specifying accurate content descriptions, true valuation, and customs clearance documentation."
+        },
+        {
+          "url": "https://www.sf-international.com/tw/en/support/customsClearance/uploadPhotos?sysCode=EOS-TW-WEB",
+          "publisher": "SF International (Official Clearance Portal)",
+          "tier": "S1",
+          "excerpt": "Official SF International document upload specification for commercial invoices, B2B export POA, and B2C shopping receipts."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "international_shipping_rates_cny"
+      ]
+    },
+    {
+      "id": "services_channels.logistics.sf-international-prohibited-items",
+      "domain": "services_channels",
+      "subtopic": "shipping_restrictions",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "国际航空快件（顺丰国际/UPS/EMS）严禁寄递与高危退运物品清单",
+      "title_en": "Prohibited & Restricted Items for Outbound International Air Couriers from China",
+      "summary_zh": "顺丰国际及中国邮政 EMS、UPS 等航空快件严格执行民航安全及海关禁限规定：易燃易爆品（香水、酒精、喷雾、指甲油、打火机）、散装锂电池与充电宝、现金/护照/有价证券、活体动植物及种子土壤、未经专门审批的药品/粉末液体、管制刀具、仿冒侵权品及未获文物出境许可的古董均禁止普通国际快件寄递。",
+      "summary_en": "SF International, China Post EMS, and global air couriers strictly prohibit flammable liquids (perfume, alcohol, nail polish, aerosols), loose lithium batteries and power banks, cash, passports, live plants/seeds/soil, unapproved medicines or unidentified powders/liquids, controlled knives, counterfeit goods, and uncertified cultural relics on standard outbound air express lanes.",
+      "applicability": {
+        "who": "拟从中国内地向海外邮寄纪念品、个人行李或商务样品的所有寄件人",
+        "when": "打包国际快递前逐件自检",
+        "conditions": [
+          "同时须满足中国出境规定、国际航空安全规章及目的地国家入境检疫三重要求"
+        ],
+        "limitations": [
+          "含内置电池的合格电子产品、茶叶、预包装食品或化妆品能否寄往特定国家受航线与目的国检疫限制，发件前须单独向承运商核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打包国际包裹前先排查并移除所有充电宝、散装电池、香水、防晒喷雾、含酒精护肤品及打火机。",
+        "切勿在任何国际快递包裹内夹带现金、信用卡、护照原件或难以补办的官方证件原件。",
+        "邮寄干茶、预包装零食或电子样品前，提前通过顺丰国际或 UPS 官网禁限寄查询工具核实目的国准入规则（如美欧澳对肉类、种子、中药材成分检疫极严）。",
+        "如拟寄送含磁铁元件或带内置锂电池的商务样品，提前向快递客服咨询是否需要 UN38.3 电池测试报告或磁检报告。"
+      ],
+      "actionable_steps_en": [
+        "Before packing an outbound international box, remove all power banks, loose batteries, perfumes, aerosol sprays, alcohol-based cosmetics, and lighters.",
+        "Never place cash, bank cards, passports, or original government certificates inside international courier parcels.",
+        "Check destination-country quarantine rules before shipping tea, packaged snacks, herbal products, or cosmetics (meat, seeds, and soil are widely banned).",
+        "For commercial electronics with built-in lithium batteries or magnets, ask the carrier beforehand whether battery/magnetic safety documentation is required."
+      ],
+      "pitfalls_or_warnings": [
+        "夹带单瓶香水或 1 个充电宝即可导致整箱包裹在航空安检被退回，且国际退件或安检复检费用常需寄件人自行承担。",
+        "切勿尝试通过国际快件寄送任何假冒知名商标商品，海关查获将依法没收并追究责任。"
+      ],
+      "structured_facts": {
+        "prohibited_categories": [
+          "flammable_liquids_perfumes_aerosols",
+          "loose_lithium_batteries_and_power_banks",
+          "cash_cards_passports",
+          "medicines_and_unidentified_powders",
+          "plants_seeds_soil_perishables",
+          "weapons_and_controlled_knives",
+          "counterfeit_ip_infringing_goods",
+          "uncertified_cultural_relics"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://htm.sf-express.com/tw/en/dynamic_function/restricted_delivery/Prohibited_Items_Air/",
+          "publisher": "SF Express Official Air Express Prohibited Items List",
+          "tier": "S1",
+          "excerpt": "Official SF Express air-shipment prohibited list covering flammables, aerosols, currency, drugs, plants, weapons, and restricted valuables."
+        },
+        {
+          "url": "https://www.sf-international.com/cms/cms-service/admin/file/get/762389c370e0408f8748d0ecf4ced37a1284083109817618432.pdf?downloadName=SF_Prohibited%20Items%20and%20Packaging%20Guidelines",
+          "publisher": "SF International (Official PDF Guidelines)",
+          "tier": "S1",
+          "excerpt": "SF International Prohibited Items and Packaging Guidelines covering dangerous goods, currency, perishables, and packaging standards."
+        },
+        {
+          "url": "https://www.ups.com/cn/en/support/shipping-support/shipping-special-care-regulated-items/prohibited-items",
+          "publisher": "UPS China Official Support",
+          "tier": "S1",
+          "excerpt": "Official China outbound/inbound courier prohibited items and destination compliance rules."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.logistics.china-customs-postal-limits-2024",
+      "domain": "services_channels",
+      "subtopic": "customs_mail_limits",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国海关个人寄递物品限值规则（出境 ¥1,000/¥800 与 2024 进境 ¥2,000 新规）",
+      "title_en": "China Customs Personal Postal Value Limits (Outbound RMB 1,000/800 & Updated Inbound RMB 2,000)",
+      "summary_zh": "根据中国海关总署 2024 年第 176 号公告及现行个人邮递物品监管规定：寄往中国内地以外（非港澳台）国家的出境个人邮包每次限值仍为 1,000 元人民币、寄往港澳台每次限值 800 元人民币；而自非港澳台境外寄入中国内地的进境个人邮包限值已上调至 2,000 元人民币（港澳台寄入仍为 800 元）。若包裹内仅有一件不可分割的自用物品，超限值经海关审核确属个人自用仍可按个人物品通关；进境应征税额 ≤ 50 元免征。",
+      "summary_en": "Under China Customs rules (including the 2024 GACC Announcement No. 176 update), outbound personal postal parcels sent from mainland China remain capped at RMB 1,000 per shipment (or RMB 800 to Hong Kong, Macao, and Taiwan), while inbound personal parcels from overseas (outside HK/Macao/Taiwan) were raised to RMB 2,000 per shipment (RMB 800 from HK/Macao/Taiwan). Single indivisible items for verified personal use may still clear as personal articles; inbound calculated duty of RMB 50 or less is waived.",
+      "applicability": {
+        "who": "通过中国邮政 EMS 或国际快递以“个人自用邮递物品”名义收寄跨境包裹的旅客与在华外籍居民",
+        "when": "从中国寄送个人纪念品/衣物回国，或让家人从海外寄个人物品至中国时",
+        "conditions": [
+          "须严格符合“自用、合理数量”原则，不得包含明显商业批量货品",
+          "多件物品总值超过限值须办理退运或按正式商业货物报关（缴商业关税并由报关行清关）"
+        ],
+        "limitations": [
+          "非居民旅客随身携带进境并拟留在中国境内的自用免税物品限值为 2,000 元人民币，与邮寄限值属不同监管类别",
+          "向海外寄送商务样品如超个人限值或属企业贸易性质，应走商业快件正式报关而非个人邮包通道"
+        ]
+      },
+      "actionable_steps_zh": [
+        "从中国邮寄多件个人纪念品/衣物回国时，尽量控制单箱申报总值在 1,000 元人民币以内（寄港澳台 800 元以内），超额多件可合理分箱分别邮寄。",
+        "若邮寄单件高价不可分割个人物品（如一台自用物品或一件工艺品），务必在单箱内仅放该单一物品，并保留正规购买发票备查。",
+        "让海外亲友寄个人物品进中国内地时，确认非港澳台起运单箱总值控制在 2,000 元人民币以内，并提前向承运商（如顺丰国际）上传收件人护照信息配合清关。",
+        "若系外贸商业样品，直接按 B2B 正式商业发票流程走商业快件申报，切勿混入个人邮包通道逃避限值。"
+      ],
+      "actionable_steps_en": [
+        "When mailing multi-item personal souvenirs or clothes out of China, keep each parcel's declared value within RMB 1,000 (RMB 800 to HK/Macao/Taiwan) or split into separate parcels.",
+        "If sending one indivisible item exceeding the cap, pack it alone in the parcel and retain purchase receipts to prove personal use.",
+        "When receiving personal parcels from outside HK/Macao/Taiwan into China, stay within the RMB 2,000 per-shipment limit and upload your passport copy via the courier's clearance portal if requested.",
+        "For commercial business samples, declare formally via B2B commercial invoice channels rather than personal mail limits."
+      ],
+      "pitfalls_or_warnings": [
+        "常见混淆：2024 年底上调至 2,000 元的是“境外寄入中国内地”的进境个人邮包限值，中国内地寄往海外的出境个人邮包仍执行 1,000 元（非港澳台）/ 800 元（港澳台）限值。",
+        "进境包裹若申报超过 2,000 元且内含多件物品，海关将要求退运或委托报关公司按货物报关，成本高且耗时长。"
+      ],
+      "structured_facts": {
+        "outbound_personal_mail_limit_other_cny": 1000,
+        "outbound_personal_mail_limit_hmt_cny": 800,
+        "inbound_personal_mail_limit_other_cny": 2000,
+        "inbound_personal_mail_limit_hmt_cny": 800,
+        "inbound_duty_waiver_threshold_cny": 50,
+        "single_indivisible_item_exception": true,
+        "non_resident_inbound_luggage_duty_free_cny": 2000
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-FAQs-StudyinShanghai/20250925/3c88e77555e84dd3b515eaa0c9b02ca9.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Shanghai FAQ summarizing updated China Customs personal postal limits (2,000 RMB inbound / 1,000 RMB outbound for non-HK/Macao/Taiwan; 800 RMB for HK/Macao/Taiwan; 50 RMB duty exemption)."
+        },
+        {
+          "url": "https://english.www.gov.cn/services/visitchina/202008/04/content_WS5f2905dec6d029c1c26372f0.html",
+          "publisher": "The State Council of the PRC (english.www.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Visit China customs postal and baggage guidance on personal-use reasonable quantities and single-item exceptions."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-FAQs-LivinginShanghai/20231214/bf71137c7df04bc2b087b1dbaa26436f.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Confirms RMB 2,000 duty-free personal-use threshold for non-resident passengers' inbound baggage remaining in China."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.logistics.china-customs-outbound-prohibited-goods",
+      "domain": "services_channels",
+      "subtopic": "customs_export_controls",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国海关出境行李与邮包严禁携带/邮寄物品（文物古董、濒危物种、知识产权红线）",
+      "title_en": "China Customs Outbound Prohibitions: Cultural Relics, Endangered Species & Counterfeit Goods",
+      "summary_zh": "中国海关严禁旅客通过随身行李或国际邮包携带、邮寄未经文物部门审核颁发出境许可（火漆印与出境许可证）的珍贵文物与古董、象牙/犀牛角/红木等濒危野生动植物制品（CITES 管制）、侵犯知识产权的假冒仿牌商品、管制毒品武器以及超额未申报现金离境。",
+      "summary_en": "China Customs strictly prohibits exporting uncertified cultural relics/antiques (lacking official heritage export permits and wax seals), endangered wildlife and plant products (such as ivory, rhino horn, or protected rare woods under CITES), counterfeit/IP-infringing goods, narcotics/weapons, and undeclared excess currency via luggage or mail.",
+      "applicability": {
+        "who": "离境中国或在华购买古玩工艺品、传统中药材或纪念品拟带回/寄回本国的所有境外旅客",
+        "when": "在古玩市场购物、打包托运行李或交寄国际包裹离境前",
+        "conditions": [
+          "购买具有年代感的古玩字画或旧工艺品，若属文物范畴必须经国家/省级文物进出境审核机构鉴定并加盖火漆印及出具《文物出境许可证》"
+        ],
+        "limitations": [
+          "除中国海关出境管制外，旅客仍须核查目的地国家海关的入境检疫与关税法规"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购买瓷器、玉器、古籍字画等古玩时，选择正规持牌商店并明确索取销售发票；若商家宣称系历史古物，须核实是否具备文物部门出境鉴定火漆印与官方出境许可，无证切勿擅自夹带离境。",
+        "严禁购买、携带或邮寄任何含象牙、玳瑁、犀角、虎骨、沉香或受 CITES 保护珍稀动植物成分的工艺品与传统药材制品。",
+        "切勿购买或邮寄假冒知名品牌服装、箱包、手表或盗版音像制品，海关查验可依法没收并处以罚款。",
+        "出境随身现金严守人民币 20,000 元与外币现钞等值 5,000 美元免申报红线。"
+      ],
+      "actionable_steps_en": [
+        "When buying antiques, calligraphy, or vintage ceramics, shop at licensed dealers, retain official receipts, and verify an official cultural-heritage export permit and wax seal before attempting to take genuine antiques out of China.",
+        "Never buy, carry, or mail items made from ivory, tortoiseshell, rhino horn, rare protected woods, or CITES-listed wildlife/botanical derivatives.",
+        "Avoid purchasing or mailing counterfeit branded merchandise or pirated media, which Customs seizes under IP enforcement.",
+        "Respect the RMB 20,000 and USD 5,000 equivalent cash-carrying thresholds on departure."
+      ],
+      "pitfalls_or_warnings": [
+        "不要轻信古玩摊贩“随便放托运行李/寄 EMS 不会查”的说法，走私或违规携带珍贵文物出境属严重违法行为。",
+        "部分传统中成药或动物成分补品不仅可能触犯出境濒危物种保护，也常在欧美澳入境时被高额罚款。"
+      ],
+      "structured_facts": {
+        "cultural_relic_export_permit_required": true,
+        "cites_endangered_species_prohibited": true,
+        "counterfeit_goods_prohibited": true
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-FAQs-StudyinShanghai/20250925/3c88e77555e84dd3b515eaa0c9b02ca9.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official summary of China Customs prohibited outbound/inbound items including cultural relics, endangered species, and regulated goods."
+        },
+        {
+          "url": "https://english.www.gov.cn/services/visitchina/202008/04/content_WS5f2905dec6d029c1c26372f0.html",
+          "publisher": "The State Council of the PRC (english.www.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Visit China customs guidance on prohibited export articles and cultural heritage export restrictions."
+        },
+        {
+          "url": "https://www.ups.com/cn/en/support/shipping-support/shipping-special-care-regulated-items/prohibited-items",
+          "publisher": "UPS China Official Support",
+          "tier": "S1",
+          "excerpt": "Confirms outbound prohibitions on counterfeit/IP-infringing items, antiques without clearance, and wildlife products."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.logistics.hsr-carryon-baggage-size-weight",
+      "domain": "services_channels",
+      "subtopic": "rail_baggage_rules",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国高铁（G/D/C）随身行李重量与 130cm 尺寸上限及大箱应对",
+      "title_en": "China High-Speed Rail (G/D/C) Carry-On Baggage Weight & 130 cm Size Limits",
+      "summary_zh": "中国铁路官方规定每位成人免费携带品限重 20 公斤（儿童 10 公斤、外交人员 35 公斤）；动车组高铁（G/D/C 字头）每件外部长宽高之和不得超过 130 厘米（普速 Z/T/K 列车为 160 厘米），且高铁不设航空式托运行李舱，大件超规行李应提前通过顺丰速运等快递跨城寄送。残障人士折叠轮椅及婴儿推车不受此尺寸重量计入限制。",
+      "summary_en": "Under official China Railway regulations, free carry-on weight allowances are 20 kg per adult (10 kg per child, 35 kg for diplomatic personnel). On high-speed EMU trains (G, D, C), each bag's combined length + width + height must not exceed 130 cm (160 cm on conventional Z/T/K trains). High-speed trains have no checked-baggage hold—ship oversized suitcases via SF Express. Folding wheelchairs and baby strollers are exempt.",
+      "applicability": {
+        "who": "携带拉杆箱乘坐中国高铁或普速火车的所有旅客",
+        "when": "打包赴华旅行箱及规划跨城高铁行程时",
+        "conditions": [
+          "130 厘米为外部长 + 宽 + 高总和（约合标准 20–24 寸行李箱范围；28–30 寸超大托运箱长宽高之和常达 150–158 厘米，已超出高铁名义标准）"
+        ],
+        "limitations": [
+          "站台与车厢大件行李架空间有限，发车前 15 分钟较晚登车时大件行李架常已放满，28 寸大箱既放不上头顶行李架又易在严格查验车站受阻"
+        ]
+      },
+      "actionable_steps_zh": [
+        "多城市高铁游优先选择 20–24 寸拉杆箱（外径三边之和 ≤ 130 cm、单箱 ≤ 20 kg），可轻松通过安检并放入头顶行李架或车厢连接处大件架。",
+        "若携带 28 寸及以上超大托运箱，提前将大箱通过顺丰速运从酒店直寄下一站酒店，或预留宽裕时间提前排队首批登车抢占车厢两端大件行李架。",
+        "注意杆状物品（如三脚架、滑雪杖、鱼竿）高铁限长 130 厘米（普速 200 厘米），折叠后超长需改走快递。",
+        "同时遵守铁路安检液态与电池规则：单块充电宝标志清晰且额定能量不超过 100 Wh，发胶/防晒喷雾等自喷压力容器单瓶限 ≤ 150 ml（具体以车站当日安检公告为准）。"
+      ],
+      "actionable_steps_en": [
+        "For multi-city high-speed rail itineraries, pack in a 20–24 inch suitcase (L+W+H ≤ 130 cm, ≤ 20 kg) that fits comfortably on overhead racks.",
+        "If carrying a 28-inch or oversized suitcase, ship it hotel-to-hotel via SF Express—or board early at gate opening to claim limited end-of-car oversized racks.",
+        "Keep rod-shaped items (tripods, poles) within 130 cm on G/D/C trains (200 cm on conventional trains).",
+        "Follow station security rules for aerosols and clearly labeled power banks (≤ 100 Wh)."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿以为高铁像飞机一样能在站台办“大箱托运”——高铁动车组无行包托运车厢。",
+        "携带 28 寸以上大箱乘高铁时，虽然部分车站日常较少逐件拿尺测量，但高峰期或严格安检站有权按规定拦截要求改寄快递。"
+      ],
+      "structured_facts": {
+        "adult_weight_limit_kg": 20,
+        "child_weight_limit_kg": 10,
+        "diplomat_weight_limit_kg": 35,
+        "hsr_gdc_lwh_limit_cm": 130,
+        "conventional_train_lwh_limit_cm": 160,
+        "rod_length_limit_hsr_cm": 130,
+        "wheelchair_stroller_exempt": true
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250701/d117d4dd1bef48aabeaa0fce8b51a28f.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Shanghai release referencing China Railway passenger baggage regulations and the 'Travel Light' luggage handling service."
+        },
+        {
+          "url": "https://english.www.gov.cn/2025special/bizexpatsinchina2025",
+          "publisher": "The State Council of the PRC (english.www.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official 2025 guide for foreign visitors and business travelers covering domestic railway travel essentials."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.logistics.caac-powerbank-3c-and-100wh-rules",
+      "domain": "services_channels",
+      "subtopic": "aviation_battery_rules",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "中国民航（CAAC）国内航班充电宝强制 3C 认证标识与 100Wh 随身携带红线",
+      "title_en": "CAAC Strict Domestic Flight Rules: Mandatory 3C Mark & 100 Wh Carry-On Limits for Power Banks",
+      "summary_zh": "根据中国民航局（CAAC）与航司官方安全规定，乘坐中国内地国内航班（含国际联程的国内衔接段），严禁携带无 3C（中国强制性产品认证 / CCC）标识、3C 标识模糊不清或属于被召回型号批次的充电宝登机，欧美日 CE/FCC/UL 标志不可替代 3C 认证；且所有合规充电宝严禁托运、仅限随身携带（≤ 100 Wh 免航司审批限 2 块，100–160 Wh 须航司提前批准，> 160 Wh 严禁携带），航程中全程严禁使用。",
+      "summary_en": "Under strict Civil Aviation Administration of China (CAAC) regulations enforced on all domestic flights inside mainland China (including domestic connecting legs of international itineraries), passengers are prohibited from carrying power banks lacking a clear, legible 3C (CCC) certification mark or belonging to recalled batches—foreign CE, FCC, or UL marks do NOT substitute for 3C. Compliant power banks must go in carry-on luggage only (≤ 100 Wh allowed up to 2 pieces; 100–160 Wh requires airline approval; > 160 Wh banned) and must remain turned off throughout the flight.",
+      "applicability": {
+        "who": "计划在中国内地乘坐任何国内航班（或国际抵达后转乘国内航班）的所有中外旅客",
+        "when": "通过中国内地机场国内出发安检通道时",
+        "conditions": [
+          "机身外壳须印有清晰可辨的“CCC / 3C”认证图标及清晰的额定能量（Wh）或电压与毫安时参数",
+          "不得属于监管部门公布的召回缺陷批次"
+        ],
+        "limitations": [
+          "海外购买的 Anker/Belkin/Apple 等充电宝若外壳仅印有 CE/FCC/UL 而无 3C 标志，在中国国内航班安检将被拦截放弃，无法寄放航空快递（航空快递亦禁运散装充电宝）",
+          "该强制 3C 查验适用于中国国内航班，国际直飞离境段以具体出发机场及承运航司最新安检通告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发赴华前仔细检查随身充电宝外壳是否印有清晰的“CCC”椭圆 3C 标识及额定能量（≤ 100 Wh，约合 3.7V 下的 27,000 mAh）。",
+        "若行程包含中国国内航班而你的海外充电宝没有 3C 标识，建议将其留在家中，抵达中国后在品牌数码店或便利店花约 ¥80–¥150 现买一块带清晰 3C 标识的新充电宝，或在街头租用美团/怪兽共享充电宝。",
+        "安检前务必将充电宝与备用锂电池从托运行李中全部取出放入随身背包，绝不放进托运箱或顺丰航空件。",
+        "登机后全程保持充电宝关闭状态，严禁在机舱内给手机充电或用座椅接口给充电宝充电。"
+      ],
+      "actionable_steps_en": [
+        "Before traveling, inspect your power bank casing for a sharp, legible oval 'CCC' (3C) mark and a clearly printed Wh rating (≤ 100 Wh, roughly ≤ 27,000 mAh at 3.7V).",
+        "If your itinerary includes domestic flights within China and your home power bank lacks a 3C mark, leave it at home and buy an inexpensive 3C-certified power bank in China—or rent shared power banks at cafes/malls.",
+        "Always carry power banks in cabin baggage—never pack them in checked suitcases or air-shipped luggage.",
+        "Keep power banks switched off during the entire flight; charging devices with a power bank in flight is strictly prohibited."
+      ],
+      "pitfalls_or_warnings": [
+        "超高频踩坑：海外旅客常携带无 3C 标的昂贵磁吸充电宝乘国内航班，在安检口被当场拦下，既不能托运也无法通过顺丰空运寄走，只能现场自弃或找机场临时寄存。",
+        "无铭牌、参数磨损模糊或外壳鼓包的充电宝一律禁止携带登机。"
+      ],
+      "structured_facts": {
+        "domestic_flights_3c_mark_mandatory": true,
+        "foreign_marks_ce_fcc_ul_accepted_as_substitute": false,
+        "carry_on_no_approval_max_wh": 100,
+        "carry_on_airline_approval_range_wh": "100-160",
+        "max_pieces_per_passenger": 2,
+        "checked_baggage_allowed": false,
+        "in_flight_use_allowed": false
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-MobileAndInternet/20250807/163f513d5ed343efb1932932cad43a68.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Shanghai notice explaining CAAC's strict 3C certification requirement for power banks on domestic flights in China."
+        },
+        {
+          "url": "https://www.csair.com/mcms/mcmsNewSite/en/us/build/index.html?page=lithiumbattery",
+          "publisher": "China Southern Airlines (Official Baggage Policy)",
+          "tier": "S1",
+          "excerpt": "Official airline policy detailing CAAC 3C mark requirement, 100 Wh / 160 Wh limits, 2-piece cap, carry-on-only mandate, and ban on in-flight charging."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.logistics.receiving-taobao-parcels-at-hotels",
+      "domain": "services_channels",
+      "subtopic": "hotel_parcel_receiving",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍住客在酒店收取淘宝/京东/国内快递实操与快递柜无 +86 取件码避坑",
+      "title_en": "Receiving Taobao/JD Parcels at Chinese Hotels Without a +86 Number (Avoiding Smart Locker Traps)",
+      "summary_zh": "据 r/chinatravel 旅客社区总结，无中国内地 +86 手机号的游客网购（淘宝/京东）或收国内样品时，切忌投递至丰巢（Fengchao）或菜鸟驿站智能柜，因为快递柜自动发往境外号码的取件码短信几乎必然丢失，且超 18 小时产生滞留费；正确做法是提前与酒店确认代收，地址填酒店完整中文地址 + 入住人姓名 +“请放前台”，并使用酒店同意提供的收件联络电话。",
+      "summary_en": "According to r/chinatravel experience, tourists without a +86 number should avoid having Taobao/JD parcels dropped into Hive Box (丰巢) or Cainiao smart lockers because automated pickup-code SMS messages rarely deliver to foreign numbers and overstay fees start after ~18 hours. Instead, pre-confirm parcel holding with your hotel, use the hotel's Chinese address plus '请放在前台' (Leave at front desk), and track delivery inside the shopping app.",
+      "applicability": {
+        "who": "无本地 +86 手机号但计划在淘宝/京东网购或接收国内商务样品寄往酒店的外籍旅客",
+        "when": "入住酒店前 2–4 天至在店期间网购下单时",
+        "conditions": [
+          "下单前须先联系酒店确认免费代收政策，并询问可填写的 11 位大陆收件手机号格式"
+        ],
+        "limitations": [
+          "本条目为社区实操经验；贵重电子产品或京东/顺丰高价件常需当面电联核对收货口令，无 +86 号码易导致派送失败，不建议网购高价物品寄酒店"
+        ]
+      },
+      "actionable_steps_zh": [
+        "下单前通过订房平台消息或邮件询问酒店：“是否可代收住客快递？若我无中国手机号，下单能否填写酒店前台收件电话？”",
+        "填写收货信息时，收件人栏写“护照英文全名（Check-in 月/日）”，详细地址写酒店标准中文地址并在末尾注明“住客快递，请放在前台，勿放快递柜（Guest Parcel — Leave at Front Desk, No Locker）”。",
+        "优先挑选发货地距离所在城市较近的店铺（如住上海选江浙沪发货），提前 2–4 天下单，避免离店当天包裹仍在途。",
+        "紧盯淘宝/购物 App 物流轨迹，显示“已签收（Delivered）”后凭护照姓名及下单手机号后 4 位到酒店礼宾部/前台领取。"
+      ],
+      "actionable_steps_en": [
+        "Ask your hotel beforehand whether they hold guest parcels and confirm which 11-digit mainland reception phone number you may enter on Taobao/JD.",
+        "Format the recipient as your passport name plus check-in date, enter the hotel's exact Chinese address, and append '请放在前台，勿放快递柜' (Leave at front desk; do not put in locker).",
+        "Order from nearby warehouses 2–4 days before arrival so parcels arrive comfortably before checkout.",
+        "Monitor tracking inside the shopping app; once marked '已签收' (Delivered), show your name and the last 4 digits of the order phone number at reception."
+      ],
+      "pitfalls_or_warnings": [
+        "若快递员擅自将包裹投入街边丰巢柜而你收不到取件短信，需请酒店前台或通过淘宝客服联系快递员取出重派，耗时费力。",
+        "避免在离店前 24 小时才下单或购买需要签收口令的高价数码产品。"
+      ],
+      "structured_facts": {
+        "smart_locker_sms_reliable_for_foreign_numbers": false,
+        "typical_locker_free_window_hours": 18,
+        "recommended_delivery_note_zh": "请放在前台，勿放快递柜",
+        "recommended_lead_time_days": "2-4"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1ogkv1a/parcel_locker_or_pickup_for_taobao_packages/",
+          "publisher": "Reddit r/chinatravel (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Travelers advise delivering Taobao parcels to hotel reception instead of parcel lockers when lacking a +86 number."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1y1wylj/using_express_delivery_lockers_in_china_my/",
+          "publisher": "Reddit r/chinatravel (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Details SMS pickup-code failures on international numbers at Fengchao/Cainiao lockers and the 18-hour free storage cutoff."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

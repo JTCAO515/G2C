@@ -1,0 +1,893 @@
+{
+  "version": 1,
+  "domain": "food_and_allergens",
+  "pack_id": "kb15-halal-and-muslim-dining-china",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "food_allergens.halal.qingzhen-signage-and-regulations",
+      "domain": "food_and_allergens",
+      "subtopic": "halal_identification_and_law",
+      "cities": ["nationwide"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国“清真（Qingzhen）”官方管理框架、标识识别与防“清真泛化”政策实操",
+      "title_en": "China's Official Qingzhen (Halal) Food Governance, Signage Recognition & Anti-Generalization Rules",
+      "summary_zh": "在中国，符合伊斯兰教饮食习俗的食品与餐馆法定统称为“清真”（Qingzhen），由各级人民政府民族宗教事务部门牵头、市场监管等部门协同依地方《清真食品管理条例》监督管理，要求专用原料采购、专器专用与隔离猪肉及其制品。近年各地推行招牌规范化并治理“清真泛化”，部分城市（如北京等地）的合规清真餐馆招牌以规范中文“清真”字样为主，未必悬挂阿拉伯文或新月图案。",
+      "summary_en": "In China, Halal food and restaurants are officially termed 'Qingzhen' (清真) and supervised jointly by local Ethnic and Religious Affairs authorities and Market Regulation administrations under provincial regulations requiring dedicated ingredients, separate cookware, and strict pork exclusion. Following recent signage standardization and anti-generalization policies, legitimate Qingzhen restaurants in cities like Beijing often display standardized Chinese '清真' signs without Arabic script or crescent icons.",
+      "applicability": {
+        "who": "赴华穆斯林旅客及需核实清真餐饮资质的外籍游客",
+        "when": "全年中国内地各省市就餐与商超选购",
+        "conditions": [
+          "各省市法规细则存在地方差异（如陕西、甘肃设有省级《清真食品管理条例》，北京采取民宗与市监协同及规范化商业标识管理）"
+        ],
+        "limitations": [
+          "中国“清真”法规侧重少数民族饮食习俗保障（不含猪肉及猪油、合规牛羊肉采购与器具隔离），部分大众化清真餐厅可能不完全等同于马来西亚 JAKIM/印尼 MUI 等境外宗教机构细则（如个别门店是否允许自带或售卖酒精需现场核实）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "进店先认准店招或店内公示的规范中文“清真”字样及当地主管部门监制/备案标识，切勿只以是否出现阿拉伯文“حلال”或绿色招牌作为唯一判断标准。",
+        "若对酒类禁售、屠宰来源有严格要求，入座前直接向店员或店主核实：“请问这里是正宗清真餐厅吗？店内卖酒吗？（Qingzhen ma? Mai jiu ma?）”。",
+        "切勿携带外购非清真食物（尤以猪肉制品为甚）或酒精饮品进入任何清真餐馆，这是中国各地清真管理法规与传统习俗的共同禁忌。"
+      ],
+      "actionable_steps_en": [
+        "Look primarily for the Chinese characters '清真' (Qingzhen) on storefronts and displayed compliance plaques rather than relying solely on Arabic script (حلال) or green signboards, which have been standardized in many cities.",
+        "If you follow strict standards regarding alcohol exclusion or ritual slaughter sourcing, politely ask staff before ordering: 'Is this a genuine Qingzhen restaurant, and do you serve alcohol?' (请问是正宗清真吗？卖酒吗？).",
+        "Never bring outside non-halal food (especially pork products) or alcohol into a Qingzhen restaurant."
+      ],
+      "pitfalls_or_warnings": [
+        "仅凭菜名含“牛肉/羊肉/西北/新疆风味”不可判定为清真餐厅，必须确认“清真”招牌与门店资质。",
+        "部分旅游景区的非清真摊贩可能口头宣称“没有猪肉”，但并不具备清真专用灶具与定点清真肉源。",
+        "不同穆斯林旅客对“店内禁酒”的严格程度不同，商业购物中心内的部分时尚新疆菜/清真品牌可能售卖啤酒，严守教规者须入座前确认。"
+      ],
+      "structured_facts": {
+        "chinese_halal_term": "清真 (Qīngzhēn)",
+        "primary_regulators": ["各级民族宗教事务部门（民委/民宗局）", "市场监督管理部门（SAMR/地方市监局）"],
+        "key_statutory_requirements": ["严禁猪肉及其制品与非清真油脂", "牛羊肉合规清真渠道采购", "专用加工器具与存储隔离"],
+        "arabic_script_always_present": false,
+        "alcohol_free_universally_guaranteed_in_all_chains": false
+      },
+      "sources": [
+        {
+          "url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/200308/t20030807_134392.html",
+          "publisher": "中华人民共和国司法部（地方清真食品管理政府规章库）",
+          "tier": "S1",
+          "excerpt": "规范清真食品标识审批与监制，严禁伪造、转借或擅自滥用清真标志，禁止携带禁忌食品进入清真场所。"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/%E9%99%95%E8%A5%BF%E7%9C%81%E6%B8%85%E7%9C%9F%E9%A3%9F%E5%93%81%E7%94%9F%E4%BA%A7%E7%BB%8F%E8%90%A5%E7%AE%A1%E7%90%86%E6%9D%A1%E4%BE%8B.pdf",
+          "publisher": "陕西省人大常委会《陕西省清真食品生产经营管理条例》",
+          "tier": "S1",
+          "excerpt": "明确县级以上民族事务行政主管部门统筹实施清真食品监管，规定专用厂房库房、专用器械器具及规范使用“清真”标识。"
+        },
+        {
+          "url": "https://mzzjw.beijing.gov.cn/zwgk/2024zcjd/",
+          "publisher": "北京市民族宗教事务委员会",
+          "tier": "S1",
+          "excerpt": "北京市民族宗教事务部门政策解读与依法规范清真食品经营及商业标识管理公开栏。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.halal.han-restaurant-shared-wok-and-lard-risk",
+      "domain": "food_and_allergens",
+      "subtopic": "cross_contamination_risk",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "汉餐馆共锅与隐形猪油风险：为何在普通中餐馆说“不要猪肉”并不等于清真",
+      "title_en": "Shared Woks & Hidden Lard in Han Restaurants: Why Saying 'No Pork' Is Not Halal",
+      "summary_zh": "普通汉餐馆（含绝大多数川菜、湘菜、粤菜、本帮菜、江浙菜及街边炒菜店）以猪肉为最常见日常肉类，且猛火炒锅、油炸锅、切菜案板与高汤锅均与猪肉高度共用，炒青菜和点心更常直接使用熟猪油或猪骨汤，加上鸡牛肉来源并非清真屠宰且常加料酒（酒精）。因此穆斯林旅客在非清真餐馆仅点“牛肉菜”或“素菜”无法满足清真要求。",
+      "summary_en": "Mainstream Han Chinese restaurants cook pork continuously in shared woks, fryers, and cutting boards, commonly use pork lard (猪油) and pork bone stock even in vegetable or noodle dishes, season with cooking wine (料酒), and source non-halal slaughtered beef/poultry. Ordering a beef or vegetable dish and saying 'no pork' in a regular restaurant does not produce a Halal meal.",
+      "applicability": {
+        "who": "严格遵循清真饮食（Halal）的赴华穆斯林旅客",
+        "when": "全年全国非清真餐厅与街头大排档",
+        "conditions": [
+          "针对常规非清真中餐馆的通行后厨作业方式"
+        ],
+        "limitations": [
+          "社区与旅行者实操经验总结；如身处偏远无清真餐馆区域，仅能退而选择未加工鲜果、密封清真认证包装零食或纯海鲜/净素寺庙餐（视个人教法尺度而定）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "严守清真饮食时，优先锁定带“清真”标识的回族/维吾尔族/撒拉族/东乡族等清真餐馆，切勿尝试在普通川湘粤菜馆通过“去掉猪肉”点菜。",
+        "若因同团聚餐无法避开非清真场所，切勿食用非清真鸡鸭牛羊肉、任何红烧/高汤菜或油炸点心，可提前准备清真简餐或仅选用未切开自剥水果与瓶装饮品。",
+        "如同时伴有花生、芝麻等食物过敏，即便在清真餐馆也需出示中文过敏卡核对配料——无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。"
+      ],
+      "actionable_steps_en": [
+        "For strict Halal compliance, dine exclusively at marked Qingzhen (清真) restaurants rather than attempting to customize dishes at mainstream Han Chinese restaurants.",
+        "If accompanying a group to a non-Halal venue, avoid non-halal meats, broths, fried items, and stir-fries; rely on pre-arranged Halal meals or whole self-peeled fruits and sealed beverages.",
+        "If you also have food allergies (such as sesame or peanuts), remember that cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "pitfalls_or_warnings": [
+        "普通中餐馆的“炒青菜”“素面”“蛋炒饭”极易使用猪油、猪骨汤或刚炒过回锅肉/猪肉丝的未深度清洗铁锅。",
+        "多数汉餐馆的牛肉、鸡肉菜品使用非清真屠宰肉源，并常规加入含酒精的料酒去腥。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "non_halal_hidden_hazards_zh": ["共用炒锅与炸锅猪肉油脂残留", "熟猪油（猪脂）炒菜与点心起酥", "猪大骨高汤（面条/米线/汤品底汤）", "非清真屠宰鸡牛羊肉", "烹饪料酒/黄酒"],
+        "no_pork_request_equals_halal": false
+      },
+      "sources": [
+        {
+          "url": "https://www.halaltravelchina.com/halaltravel/halal-food-china-complete-guide",
+          "publisher": "Halal Travel China",
+          "tier": "S3",
+          "excerpt": "Explains why standard Han restaurants heavily use pork lard and bone broths, advising Muslim travelers to seek verified Qingzhen kitchens."
+        },
+        {
+          "url": "https://halalchinatrips.com/travel-guide/halal-food-planning/halal-food-in-china/",
+          "publisher": "Halal China Trips",
+          "tier": "S3",
+          "excerpt": "Details shared cookware and lard risks in mainstream restaurants and recommends dedicated Lanzhou/Xinjiang/Hui Qingzhen establishments."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.halal.lanzhou-ecosystem",
+      "domain": "food_and_allergens",
+      "subtopic": "city_halal_hub",
+      "cities": ["lanzhou"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "兰州清真餐饮生态：牛肉面“早午市”作息规律、手抓羊肉与正宁路夜市混合摊位避坑",
+      "title_en": "Lanzhou Halal Dining Ecosystem: Morning-Peak Beef Noodles, Hand-Grabbed Lamb & Zhengning Road Mixed-Stall Caveat",
+      "summary_zh": "兰州是中国清真牛肉面的发源地，市内清真餐饮高度普及（如马子禄等老牌牛肉面及南关民族风味一条街）。实操两大核心细节：正宗本地牛肉面馆多主营早市至午后（约 14:00 左右打烊，晚间仅少数门店营业）；热门正宁路夜市虽汇集大量回族清真摊位（牛奶鸡蛋醪糟、烤羊肉串），但整条街属混合商业夜市，并非 100% 全街清真，仍须逐摊认准“清真”标识。",
+      "summary_en": "Lanzhou is the birthplace of China's Halal beef noodles, with Qingzhen dining widely available across the city. Two vital local nuances: authentic Lanzhou beef noodle shops primarily serve breakfast through early afternoon (many close mid-afternoon, with only select shops open late), and while Zhengning Road Night Market hosts many Hui Halal stalls (milk-egg-laozao, lamb skewers), it is a mixed commercial market—not 100% Halal—so travelers must check for '清真' signs at each individual stall.",
+      "applicability": {
+        "who": "到访甘肃兰州的穆斯林及西北美食旅客",
+        "when": "牛肉面最佳时段为 06:30–13:30；正宁路夜市高峰为夏秋 21:00 后",
+        "conditions": [
+          "社区旅游指南整理，具体门店营业时间与夜市摊位布局随季节调整"
+        ],
+        "limitations": [
+          "正宁路夜市人流极密且含非清真摊贩；兰州牛奶鸡蛋醪糟含牛奶、鸡蛋、花生与芝麻，过敏者须核对",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "体验正宗兰州清真牛肉面请安排在早餐或午餐时段，点单时可指定面型粗细（初尝推荐“二细”或“三细”），按需加一份“肉蛋双飞”（加牛肉与卤蛋）。",
+        "晚间寻找严格坐堂清真晚餐时，除核对夜市摊位“清真”牌外，可前往南关民族风味一条街或主城区挂牌清真手抓羊肉馆。",
+        "在正宁路夜市排队购买牛奶鸡蛋醪糟前，除确认摊位清真标识外，对乳制品、鸡蛋、花生、芝麻过敏者请务必回避。"
+      ],
+      "actionable_steps_en": [
+        "Plan authentic Lanzhou beef noodles for breakfast or lunch; choose your noodle width at the counter ('erxi' 二细 or 'sanxi' 三细 are great defaults) and add extra beef and egg ('rou dan shuang fei' 肉蛋双飞) if desired.",
+        "For evening sit-down Halal meals, verify individual stall '清真' plaques at Zhengning Road Night Market or visit dedicated Qingzhen sit-down venues such as Nanguan Ethnic Food Street.",
+        "Note that Zhengning Road's famous milk-egg-laozao contains dairy, egg, peanuts, and sesame—skip it if allergic to any of those triggers."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿误以为正宁路夜市所有摊位均为清真，须逐摊查看“清真”标识并与摊主确认。",
+        "外地游客常在傍晚前往老牌牛肉面馆吃闭门羹，需提前核对门店是否仅做早午市。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "city": "lanzhou",
+        "signature_halal_dishes_zh": ["兰州清真牛肉面", "手抓羊肉", "烤羊肉串", "牛奶鸡蛋醪糟（含奶/蛋/花生/芝麻）", "灰豆子/热冬果"],
+        "zhengning_road_100_percent_halal": false,
+        "typical_beef_noodle_peak_window": "早市至午市（多数传统店午后收摊，具体以单店为准）",
+        "verified_exact_hours": null
+      },
+      "sources": [
+        {
+          "url": "https://muslimtravelchina.com/blog/posts/lanzhou-muslim-travel-guide-halal-food-mosques-culture/",
+          "publisher": "Muslim Travel China",
+          "tier": "S3",
+          "excerpt": "Overview of Lanzhou's Hui Muslim culinary culture, Qingzhen beef noodles, and halal dining districts."
+        },
+        {
+          "url": "https://traverse-china.com/gansu-muslim-friendly-silk-road-travel-guide/",
+          "publisher": "Traverse China",
+          "tier": "S3",
+          "excerpt": "Notes Zhengning Road Night Market is mixed commercial despite dense Hui stalls and recommends verifying green Qingzhen signage or Nanguan Ethnic Food Street."
+        },
+        {
+          "url": "https://www.reddit.com/r/EatingHalal/comments/1y4ml8x/lanzhous_best_24hour_halal_beef_noodles_part_1/",
+          "publisher": "Reddit r/EatingHalal",
+          "tier": "S3",
+          "excerpt": "Community report confirming traditional Lanzhou beef noodles are primarily daytime fare while noting select late-night shops."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["zhengning_road_seasonal_operating_hours"]
+    },
+    {
+      "id": "food_allergens.halal.xian-muslim-quarter",
+      "domain": "food_and_allergens",
+      "subtopic": "city_halal_hub",
+      "cities": ["xian"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "西安回民街清真生态：北院门主街游客区 vs 大皮院/西羊市/洒金桥本地正宗回坊",
+      "title_en": "Xi'an Muslim Quarter Halal Guide: Beiyuanmen Tourist Strip vs. Authentic Dapiyuan, Xiyangshi & Sajinqiao Alleys",
+      "summary_zh": "西安回民街并非单一街道，而是以西安化觉巷清真大寺为核心的整片回坊街区，核心街巷传统为清真无猪肉、普遍禁酒环境。实用避坑原则：鼓楼后方的北院门主街高度商业化且同质化严重，适合傍晚散步打卡；真正高口碑的回族老店与本地日常清真餐饮集中在大皮院、西羊市（羊肉泡馍、腊牛肉夹馍、烤肉）及西侧洒金桥早市（肉丸胡辣汤、甑糕）。",
+      "summary_en": "Xi'an's Muslim Quarter (Huimin Jie) is a sprawling historic Hui neighborhood anchored by the Great Mosque, where core alleys are traditionally pork-free and alcohol-free. For better authenticity and value, treat the main Beiyuanmen strip behind the Drum Tower as a brief walk-through, and head to parallel alleys Dapiyuan and Xiyangshi for sit-down mutton paomo and beef roujiamo, or Sajinqiao (Line 1 Metro) between 07:30 and 10:30 for the authentic local Hui breakfast market.",
+      "applicability": {
+        "who": "到访西安的穆斯林旅客与清真美食探索者",
+        "when": "洒金桥早市约 07:30–10:30 最佳；大皮院/西羊市午晚餐至深夜活跃",
+        "conditions": [
+          "回坊外围新开商业店铺可能混杂非回族经营者，点餐前仍须认准“清真”招牌"
+        ],
+        "limitations": [
+          "社区旅行指南与本地经验汇总；回坊面食、泡馍、麻酱凉皮含高密度小麦与芝麻，过敏者须谨慎",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "规划动线建议：从钟楼/广济街进入，快速游览北院门与化觉巷清真大寺，正餐深入大皮院、西羊市或庙后街，清晨专程乘地铁 1 号线至“洒金桥站”体验本地回族早市。",
+        "吃羊肉泡馍时遵循本地体验：先自行将饦饦馍掰成黄豆粒大小再交由后厨煮制；赶时间可选“小炒泡馍”。",
+        "注意区分西安“腊牛肉夹馍”（回坊清真，牛肉卤制）与汉民街区的“腊汁肉夹馍”（猪肉制作，非清真），在回坊外切勿误点。",
+        "尊重回坊清真习俗，不在店内饮酒或外带猪肉类食品。"
+      ],
+      "actionable_steps_en": [
+        "Structure your route from Bell Tower/Guangjijie through Beiyuanmen and the Great Mosque, then shift to Dapiyuan or Xiyangshi for sit-down meals, and visit Sajinqiao (Metro Line 1) early morning (07:30–10:30) for local Hui breakfast.",
+        "For authentic Yangrou Paomo (羊肉泡馍), tear the dense flatbread into pea-sized bits before handing the bowl to the kitchen—or order stir-fried Xiaochao Paomo for a faster meal.",
+        "Distinguish Hui-style Cured Beef Roujiamo (腊牛肉夹馍, Halal) inside the Muslim Quarter from mainstream Xi'an Pork Roujiamo (腊汁肉夹馍, non-Halal) sold outside the quarter.",
+        "Respect the alcohol-free norm inside traditional Hui restaurants in the quarter."
+      ],
+      "pitfalls_or_warnings": [
+        "北院门主街高价网红大串与部分翻新旅游摊档性价比偏低，且外围临街商圈存在非清真商家，务必认准“清真”标识。",
+        "西安市回坊之外常见的“肉夹馍”“油泼面”默认多为猪肉臊子或非清真后厨，穆斯林旅客务必辨别。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "city": "xian",
+        "authentic_sub_alleys_zh": ["大皮院", "西羊市", "洒金桥（早市强推）", "学习巷"],
+        "tourist_heavy_strip_zh": "北院门主街",
+        "signature_halal_dishes_zh": ["羊肉泡馍/小炒泡馍", "腊牛肉夹馍（清真牛肉版）", "肉丸胡辣汤", "甑糕", "碳烤羊肉串"],
+        "alcohol_commonly_prohibited_inside": true
+      },
+      "sources": [
+        {
+          "url": "https://www.gochinatravel.org/en/xian/xian-muslim-quarter",
+          "publisher": "GoChinaTravel",
+          "tier": "S3",
+          "excerpt": "Explains the layout of Xi'an's Muslim Quarter distinguishing touristy Beiyuanmen from authentic Dapiyuan and Sajinqiao."
+        },
+        {
+          "url": "https://halalchinatrips.com/travel-guide/china-travel-tips/xian-muslim-quarter-guide/",
+          "publisher": "Halal China Trips",
+          "tier": "S3",
+          "excerpt": "Covers Hui-run halal norms, signature beef/lamb specialties, and mosque proximity in Xi'an."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinaexplorer/comments/1w55swx/xian_locals_guide_to_the_muslim_quarter/",
+          "publisher": "Reddit r/chinaexplorer",
+          "tier": "S3",
+          "excerpt": "Local insights on early-morning Sajinqiao stalls, alcohol-free Hui restaurants, and skipping overpriced main-strip stalls."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.halal.beijing-niujie-and-peking-duck",
+      "domain": "food_and_allergens",
+      "subtopic": "city_halal_hub",
+      "cities": ["beijing"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "北京牛街清真美食生态与合规清真北京烤鸭实操指南",
+      "title_en": "Beijing Niujie Muslim Quarter Ecosystem & Where to Find Authentic Halal Peking Duck",
+      "summary_zh": "西城区牛街（以千年古刹牛街礼拜寺为地标）是北京历史最悠久的回族清真美食中心，聚集聚宝源（铜锅手切涮羊肉）、洪记小吃（牛肉包子、烤串、爆肚、炸糕）及牛街清真超市等高口碑老字号。同时，穆斯林旅客切勿误食普通烤鸭店，北京拥有鸿宾楼、紫光园等知名清真老字号/连锁提供清真北京烤鸭。",
+      "summary_en": "Niujie (Ox Street) in Xicheng District, anchored by the historic Niujie Mosque, is Beijing's premier Hui Muslim food district—home to Jubaoyuan (copper-pot lamb hotpot), Hongji Snack Shop (beef buns, skewers, traditional pastries), and the Niujie Muslim Supermarket. For Muslim travelers wanting Peking duck, avoid mainstream roast duck chains and visit established Qingzhen institutions such as Hongbinlou (鸿宾楼) or the citywide Ziguangyuan (紫光园) chain.",
+      "applicability": {
+        "who": "赴北京旅游的穆斯林旅客及寻访老北京清真美食者",
+        "when": "全年适用（聚宝源等热门老店饭点排队极长，建议错峰）",
+        "conditions": [
+          "北京近年规范商业招牌，部分牛街老店门头已精简为纯中文“清真”字样，仍为正宗回族清真经营"
+        ],
+        "limitations": [
+          "聚宝源麻酱蘸料与牛街糕点高频含芝麻、花生、坚果与小麦，过敏旅客须高度警惕",
+          "牛街礼拜寺修缮与非穆斯林游客参观政策可能动态调整，入寺前须核实当日门岗规定并着装得体",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "前往牛街聚宝源堂食铜锅涮羊肉建议避开 12:00–13:30 与 18:00–20:00 峰值，或提前线上/现场取号；排队间隙可在洪记小吃和牛街清真超市采购现制牛肉包子与清真点心。",
+        "想品尝清真北京烤鸭时，优先选择老字号鸿宾楼或分店众多的紫光园（烤鸭与奶皮子酸奶热门），入座前确认门店“清真”标识及当日酒水政策。",
+        "参观牛街礼拜寺须注意着装遮盖肩膝、保持肃静，礼拜时段勿打扰祈祷人群。"
+      ],
+      "actionable_steps_en": [
+        "For Jubaoyuan copper-pot lamb hotpot on Niujie, arrive well ahead of lunch/dinner rush hours (12:00–13:30 / 18:00–20:00) to avoid multi-hour waits, or sample takeaway beef baozi and snacks at Hongji and Niujie Muslim Supermarket.",
+        "For Halal Peking Duck, choose verified Qingzhen venues like historic Hongbinlou or the widespread Ziguangyuan chain rather than mainstream duck chains, and confirm on-site alcohol/ingredient policies if strictly observant.",
+        "Dress modestly and verify current visitor access rules at the gate before entering Niujie Mosque."
+      ],
+      "pitfalls_or_warnings": [
+        "全聚德、四季民福、大董等主流知名北京烤鸭店均非清真餐厅，穆斯林旅客切勿因“鸭肉不是猪肉”而误食。",
+        "牛街麻酱烧饼、涮肉麻酱小料及清真糕点常含芝麻、花生、核桃与面粉，过敏旅客须提前确认。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "city": "beijing",
+        "core_hub_zh": "西城区牛街（牛街礼拜寺周边）",
+        "notable_qingzhen_venues_zh": ["聚宝源（铜锅涮肉）", "洪记小吃（牛肉包子/烤串/清真小吃）", "鸿宾楼（老字号清真菜与烤鸭）", "紫光园（大众清真连锁与烤鸭）"],
+        "mainstream_peking_duck_halal": false,
+        "verified_exact_hours": null
+      },
+      "sources": [
+        {
+          "url": "https://www.halal-navi.com/blog/en/halal-food-beijing-niujie-muslim-travel-guide-2026/",
+          "publisher": "Halal Navi",
+          "tier": "S3",
+          "excerpt": "Covers Niujie Mosque, Jubaoyuan copper-pot mutton hotpot queues, and Hui culinary landmarks along Niujie."
+        },
+        {
+          "url": "https://halalchinatrips.com/travel-guide/halal-food-planning/halal-food-in-beijing/",
+          "publisher": "Halal China Trips",
+          "tier": "S3",
+          "excerpt": "Highlights certified Halal Peking Duck options in Beijing including historic Hongbinlou and Ziguangyuan."
+        },
+        {
+          "url": "https://www.beijingtourism.org/beijing-for-muslim-travelers/",
+          "publisher": "Beijing Tourism Guide",
+          "tier": "S3",
+          "excerpt": "Practical overview of Qingzhen dining markers and Muslim-friendly neighborhoods in Beijing."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["niujie_mosque_renovation_visitor_access"]
+    },
+    {
+      "id": "food_allergens.halal.xinjiang-urumqi-and-kashgar",
+      "domain": "food_and_allergens",
+      "subtopic": "city_halal_hub",
+      "cities": ["urumqi", "kashgar"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "新疆清真餐饮生态（乌鲁木齐与喀什）：维吾尔/回/哈萨克清真主场、大巴扎与古城礼仪",
+      "title_en": "Xinjiang Halal Ecosystem (Urumqi & Kashgar): Uyghur/Hui/Kazakh Halal Dominance, Grand Bazaar & Old City Etiquette",
+      "summary_zh": "新疆是中国清真饮食最自然普及的区域，乌鲁木齐（新疆国际大巴扎、领馆巷、和田二街）与喀什古城（汗巴扎/美食街、百年老茶馆周边）以维吾尔、回、哈萨克等民族清真餐饮为主导，招牌包括羊肉抓饭、馕坑烤包子、缸子肉、红柳烤肉、拉条子与大盘鸡。注意：乌鲁木齐新城区及热门商圈亦存在非清真汉餐馆与酒吧街，严格守戒者仍须看“清真”标识并辨别是否售酒。",
+      "summary_en": "Xinjiang is China's easiest region for Halal dining, with Urumqi (Grand Bazaar, Lingguan Alley, Hetian 2nd Street) and Kashgar Old City dominated by Uyghur, Hui, and Kazakh Qingzhen cuisine—polo rice pilaf, tandoor samsa, lamb skewers, laghman noodles, and big-plate chicken. Note that modern commercial zones in Urumqi also host non-Halal Han restaurants and alcohol-serving venues, so observant travelers should still verify '清真' signs and alcohol policies.",
+      "applicability": {
+        "who": "前往乌鲁木齐、喀什、伊犁、吐鲁番的穆斯林与丝路美食旅客",
+        "when": "全年适用（夏秋季瓜果与夜市最为丰盛，新疆实际用餐作息比北京时间晚约 2 小时）",
+        "conditions": [
+          "全区统一使用北京时间，但本地午餐常在 13:30–15:00、晚餐在 20:00–22:00 进行"
+        ],
+        "limitations": [
+          "喀什老城小巷摊点部分以现金与扫码并存，且坚果、芝麻馕、乳制品与小麦极高频出现，过敏者须核查",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "乌鲁木齐寻味除新疆国际大巴扎外，强烈建议深入领馆巷（手抓饭、烤包子）与和田二街体验高口碑本地清真馆；喀什可在古城美食街与艾提尕尔清真寺周边品尝缸子肉、鸽子汤、现榨石榴汁与馕坑烤肉。",
+        "遵守本地清真文化礼仪：严禁将猪肉制品或外部酒类带入清真餐馆，勿在清真饭馆内询问或讨论猪肉。",
+        "在乌鲁木齐现代商场或夜市就餐时，若严守禁酒原则，入座前先留意餐桌是否有啤酒并向店员确认“清真、无酒”。"
+      ],
+      "actionable_steps_en": [
+        "In Urumqi, pair the Grand Bazaar with local favorites like Lingguan Alley and Hetian 2nd Street; in Kashgar, explore Old City food alleys near Id Kah Mosque for tandoor samsa, mutton polo, pigeon soup, and fresh pomegranate juice.",
+        "Follow local cultural respect: never bring pork or outside alcohol into traditional Uyghur or Hui eateries, and avoid discussing pork inside Halal venues.",
+        "In Urumqi's modern shopping districts or tourist night markets, still check for the '清真' plaque and verify alcohol-free policies if strictly observant."
+      ],
+      "pitfalls_or_warnings": [
+        "乌鲁木齐部分川菜、湘菜或混合型夜市大排档并非清真，切勿因身处新疆便跳过检查“清真”标识。",
+        "新疆烤馕表面常撒白芝麻/黑芝麻，干果酸奶与切糕含大量巴旦木、核桃、花生与乳制品，过敏旅客须主动核对。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "cities": ["urumqi", "kashgar"],
+        "key_halal_areas_zh": ["乌鲁木齐新疆国际大巴扎", "乌鲁木齐领馆巷/和田二街", "喀什古城美食街（汗巴扎周边）"],
+        "signature_halal_dishes_zh": ["羊肉抓饭（Polo）", "馕坑烤包子（Samsa）", "拉条子（Laghman）", "大盘鸡配皮带面", "红柳烤羊肉串", "缸子肉/鸽子汤"],
+        "local_meal_schedule_offset_note": "使用北京时间，但日常午晚餐普遍比东部城市晚约 1.5–2 小时"
+      },
+      "sources": [
+        {
+          "url": "https://halalchinatrips.com/destinations/urumqi/",
+          "publisher": "Halal China Trips",
+          "tier": "S3",
+          "excerpt": "Guide to Urumqi Grand Bazaar and local halal Xinjiang dishes."
+        },
+        {
+          "url": "https://halalchinatrips.com/destinations/kashgar/",
+          "publisher": "Halal China Trips",
+          "tier": "S3",
+          "excerpt": "Overview of Kashgar Old City halal food culture, tandoor ovens, and Silk Road dining."
+        },
+        {
+          "url": "https://www.farwestchina.com/cuisine/uyghur-food-best-xinjiang-recommendations/",
+          "publisher": "Far West China",
+          "tier": "S3",
+          "excerpt": "Detailed breakdown of Uyghur halal dishes including polo, samsa, laghman, and local dining etiquette."
+        },
+        {
+          "url": "https://mizwad.app/guides/halal-food-kashgar/",
+          "publisher": "Mizwad Halal Travel Guide",
+          "tier": "S3",
+          "excerpt": "Highlights Kashgar Old City food lanes, Century-Old Teahouse, pilaf spots, and Qingzhen signage checks."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.halal.guangzhou-xiaobei-and-huaisheng",
+      "domain": "food_and_allergens",
+      "subtopic": "city_halal_hub",
+      "cities": ["guangzhou"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "广州清真餐饮生态：小北宝汉直街国际穆斯林商圈与怀圣寺光塔路千年清真街区",
+      "title_en": "Guangzhou Halal Dining Ecosystem: Xiaobei International Muslim Hub & Historic Huaisheng Mosque / Guangta Road",
+      "summary_zh": "广州作为海上丝路千年商埠，拥有中国南方最成熟的国际与本土融合清真餐饮生态：地铁 5 号线小北站周边的登峰/宝汉直街聚集大量阿拉伯、土耳其、也门、埃及、非洲及中国西北清真餐馆；越秀区光塔路怀圣寺（中国现存最古老清真寺之一）周边则分布着传统粤式/回族老牌清真饭店（如回民饭店及新疆/兰州清真馆），对参加广交会的外籍穆斯林客商尤为友好。",
+      "summary_en": "As a historic Maritime Silk Road trading port, Guangzhou hosts southern China's richest Halal dining scene. Around Xiaobei Metro Station (Line 5, Baohan Street/Dengfeng), Middle Eastern, Turkish, Yemeni, Egyptian, African, and Northwestern Chinese Halal restaurants cluster densely; meanwhile, historic Guangta Road near Huaisheng Mosque in Yuexiu District offers traditional Chinese-Muslim and Cantonese-influenced Halal dining—ideal for Canton Fair visitors.",
+      "applicability": {
+        "who": "到访广州旅游或参加广交会（Canton Fair）的外籍穆斯林旅客",
+        "when": "全年适用（广交会春秋两季 4–5 月及 10–11 月晚间小北商圈极度繁忙，建议提前订位）",
+        "conditions": [
+          "社区旅游指南汇总，具体餐厅营业状态以高德/大众点评实时信息为准"
+        ],
+        "limitations": [
+          "广州主流早茶酒楼与烧腊店普遍使用猪油、叉烧及非清真肉类，不可与光塔路清真酒家混淆",
+          "中东菜常含芝麻酱（Tahini/Hummus）与开心果/核桃，过敏旅客须现场核对；无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "乘地铁 5 号线至“小北站”步行至宝汉直街一带，可一站式找到中东烤肉、也门焖饭、土耳其餐、南亚清真餐与西北牛肉面。",
+        "游览北京路/越秀老城时，可步行前往光塔路怀圣寺周边品尝本土老牌清真菜与兰州/新疆面食；注意广式清真早茶需专程确认清真挂牌门店。",
+        "广交会期间琶洲展馆周边清真选择相对有限，建议预留地铁通勤至小北或提前在高德地图搜索“清真餐厅”确认可外送/就近堂食点。"
+      ],
+      "actionable_steps_en": [
+        "Take Metro Line 5 to Xiaobei Station and walk toward Baohan Street for dense Middle Eastern, Turkish, Yemeni, African, and Chinese Qingzhen eateries.",
+        "When sightseeing in Yuexiu Old Town, visit Guangta Road around Huaisheng Mosque for traditional Hui and Xinjiang Halal dining.",
+        "During the Canton Fair, allow time to commute from Pazhou Complex to Xiaobei or pre-locate verified Qingzhen venues via Amap ('清真餐厅')."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在广州普通早茶酒楼误以为“虾饺/牛肉丸/肠粉”符合清真，传统广式茶楼肉馅常混猪肥膘且点心用猪油。",
+        "小北中东餐馆广泛使用芝麻酱（鹰嘴豆泥）、坚果（巴克拉瓦/开心果）及花生油，坚果/芝麻过敏者须特别警惕。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "city": "guangzhou",
+        "primary_halal_hubs_zh": ["越秀区小北/宝汉直街（地铁5号线小北站，国际中东/非洲/西北清真集聚）", "越秀区光塔路怀圣寺周边（传统回族及西北清真老街区）"],
+        "canton_fair_peak_months": [4, 5, 10, 11],
+        "mainstream_cantonese_dim_sum_halal": false
+      },
+      "sources": [
+        {
+          "url": "https://halalchinatrips.com/travel-guide/halal-food-planning/xiaobei-muslim-street-guangzhou/",
+          "publisher": "Halal China Trips",
+          "tier": "S3",
+          "excerpt": "Details Guangzhou's Xiaobei / Baohan Street international Muslim quarter and Huaisheng Mosque Guangta Road area."
+        },
+        {
+          "url": "https://www.islamichina.com/guangzhou-halal-restaurants.html",
+          "publisher": "IslamiChina",
+          "tier": "S3",
+          "excerpt": "Lists traditional Chinese Muslim restaurants near Huaisheng Mosque and halal options across Guangzhou."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.halal.shanghai-mosques-and-chains",
+      "domain": "food_and_allergens",
+      "subtopic": "city_halal_hub",
+      "cities": ["shanghai"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "上海清真餐饮生态：小桃园与沪西清真寺周五集市、连锁新疆/西北清真品牌与分散选点法",
+      "title_en": "Shanghai Halal Dining Ecosystem: Xiaotaoyuan & Huxi Mosque Friday Market, Xinjiang Chains & Dispersed City Navigation",
+      "summary_zh": "上海没有单一连片“回民街”，清真餐饮呈多点分布：黄浦区小桃园清真寺（上海最大清真寺）周边分布传统兰州/回族小馆；普陀区沪西清真寺外传统周五礼拜日周边常聚集清真烤串与新疆小吃氛围（具体摆摊管制随城管与市容动态变化，出行前需确认）；全市各大商圈广泛分布耶里夏丽（Yershari）等新疆风味连锁、清真牛肉面馆及静安/徐汇中东、土耳其、南亚清真餐厅。",
+      "summary_en": "Unlike Xi'an or Beijing, Shanghai has no single mega-Muslim quarter; Halal dining is distributed around mosques and commercial districts. Key anchors include Xiaotaoyuan Mosque (Huangpu, Shanghai's largest mosque), Huxi Mosque (Putuo, famous for Friday Halal food gatherings—subject to municipal street-vending rules), citywide Uyghur/Xinjiang chains like Yershari, ubiquitous Lanzhou beef noodle shops, and international Middle Eastern/Turkish/South Asian Halal restaurants.",
+      "applicability": {
+        "who": "到访上海商务或旅游的外籍穆斯林旅客",
+        "when": "全年适用（沪西清真寺周边周五午间主麻日最热闹，但室外摊位开放情况受市政管理动态影响）",
+        "conditions": [
+          "社区旅游指南汇总；上海商业综合体内部分时尚新疆餐厅售卖酒水，严守无酒准则者需入座前询问"
+        ],
+        "limitations": [
+          "上海本帮菜、生煎、小笼包普遍含猪肉与猪油，切勿混同",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "利用高德地图或百度地图直接搜索中文关键词“清真餐厅”，结合当前所在商圈筛选带明确“清真”牌匾的门店。",
+        "若行程覆盖老城厢/豫园一带，可顺访小桃园清真寺周边回族馆；若周五在普陀区，可先核实沪西清真寺周边当日清真小吃摊或街边清真店营业状态。",
+        "在大型购物中心选择新疆连锁（如耶里夏丽）或中东/土耳其餐厅时，提前向服务员确认肉类清真来源及是否禁酒。"
+      ],
+      "actionable_steps_en": [
+        "Search '清真餐厅' on Amap or Baidu Maps near your exact neighborhood, as Shanghai's Halal spots are dispersed across districts.",
+        "Pair Old Town/Yu Garden sightseeing with Qingzhen eateries near Xiaotaoyuan Mosque, or check Friday dining options around Huxi Mosque in Putuo.",
+        "At mall-based Xinjiang or international Middle Eastern restaurants, confirm Halal meat sourcing and alcohol policies directly with staff."
+      ],
+      "pitfalls_or_warnings": [
+        "沪西清真寺外周五露天清真集市规模受上海市政与节假日管理政策调整影响，勿盲目长途空跑，可优先锁定周边固定实体清真门店。",
+        "上海外滩/南京路/新天地热门本帮馆与点心铺基本均为非清真，且本帮菜大量使用猪油与黄酒。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "city": "shanghai",
+        "key_mosque_anchors_zh": ["黄浦区小桃园清真寺", "普陀区沪西清真寺"],
+        "notable_halal_ecosystems_zh": ["清真兰州牛肉面馆（全市广布）", "新疆维吾尔风味连锁与实体店", "中东/土耳其/南亚清真西餐"],
+        "single_centralized_muslim_quarter": false,
+        "friday_outdoor_market_permanently_guaranteed": null
+      },
+      "sources": [
+        {
+          "url": "https://localshanghai.com/halal-food-shanghai-restaurants-mosques-guide/",
+          "publisher": "LocalShanghai",
+          "tier": "S3",
+          "excerpt": "Covers Xiaotaoyuan Mosque, Huxi Mosque Friday Halal market traditions, and dispersed Shanghai halal dining options."
+        },
+        {
+          "url": "https://www.traveloka.com/en-my/explore/culinary/mly-halal-food-in-shanghai/590768",
+          "publisher": "Traveloka Culinary Guide",
+          "tier": "S3",
+          "excerpt": "Lists Shanghai mosque-adjacent halal dining and Uyghur chain Yershari across Shanghai malls."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["huxi_mosque_friday_market_current_municipal_rules"]
+    },
+    {
+      "id": "food_allergens.halal.yiwu-middle-eastern-hub",
+      "domain": "food_and_allergens",
+      "subtopic": "city_halal_hub",
+      "cities": ["yiwu"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "义乌国际清真餐饮生态：稠州北路中东/阿拉伯/土耳其美食集群与福田市场周边实操",
+      "title_en": "Yiwu International Halal Dining Hub: Chouzhou North Road Middle Eastern/Turkish Cluster Near Futian Market",
+      "summary_zh": "浙江义乌因汇集庞大的中东、北非、中亚及南亚国际采购商社群，拥有全中国密度最高的正宗国际清真餐饮集群，高度集中在国际商贸城（福田市场）西侧与南侧的稠州北路及宾王一带。沿街密布土耳其烤肉、也门/叙利亚/黎巴嫩阿拉伯餐厅（如苏坦土耳其餐厅 Sultan、Beyti 等）、清真超市及中国新疆/宁夏清真餐厅，部分门店提供阿语、英语、中文三语菜单。",
+      "summary_en": "Home to China's largest Middle Eastern, North African, Central Asian, and South Asian merchant diaspora, Yiwu boasts the country's densest concentration of authentic international Halal dining—centered along Chouzhou North Road (稠州北路) right next to the Yiwu International Trade Market (Futian Market). Expect Turkish, Yemeni, Syrian, Lebanese, South Asian, and Xinjiang Halal restaurants (e.g., Sultan Turkish Restaurant, Beyti, Yusuf), many offering trilingual Arabic/English/Chinese menus.",
+      "applicability": {
+        "who": "前往浙江义乌国际商贸城采购、参展或经停的外籍穆斯林旅客",
+        "when": "全年适用（春秋商贸旺季及广交会前后晚餐时段极度火爆）",
+        "conditions": [
+          "社区与义乌商贸指南整理，具体单店菜单及营业时间以现场为准"
+        ],
+        "limitations": [
+          "中东/地中海清真菜高频使用芝麻酱（Tahini）、开心果、核桃、松子、腰果及小麦薄饼，过敏体质者须逐项核对",
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "住在国际商贸城（福田市场）或宾王片区的旅客，步行或短途打车前往稠州北路即可轻松选择土耳其、阿拉伯、巴基斯坦、印度或新疆清真餐厅。",
+        "义乌大型商贸市场内部采购时段较长，可在市场各区清真餐厅窗口或周边提前核实“清真”标识，或从稠州北路清真超市采购进口清真零食。",
+        "如同时对芝麻、坚果或乳制品过敏，点中东前菜拼盘（Hummus/Baba Ganoush 含芝麻酱）、烤肉配酸奶及甜点（Baklava 含开心果/核桃）前务必逐一确认。"
+      ],
+      "actionable_steps_en": [
+        "Head to Chouzhou North Road near Futian International Trade Market for dense, authentic Turkish, Yemeni, Syrian, Lebanese, South Asian, and Xinjiang Halal dining.",
+        "Stock up on imported Halal-certified snacks at Middle Eastern grocery shops along Chouzhou North Road before full-day sourcing trips or train rides.",
+        "If allergic to sesame, tree nuts, or dairy, verify Middle Eastern staples—hummus and baba ganoush contain tahini (sesame), and baklava contains pistachios/walnuts."
+      ],
+      "pitfalls_or_warnings": [
+        "义乌老城区与义乌站周边亦存在大量浙江本土汉餐馆（含火腿/猪肉/黄酒），离开稠州北路清真集群后仍须看清“清真”招牌。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "city": "yiwu",
+        "core_halal_corridor_zh": "稠州北路（临近义乌国际商贸城/福田市场及宾王商圈）",
+        "cuisine_variety": ["土耳其清真菜", "也门/叙利亚/黎巴嫩阿拉伯菜", "新疆/回族中式清真菜", "南亚巴基斯坦/印度清真菜"],
+        "multilingual_menus_common": true,
+        "verified_exact_hours": null
+      },
+      "sources": [
+        {
+          "url": "https://goldenshiny.com/halal-restaurants-in-yiwu/",
+          "publisher": "GoldenShiny Yiwu Guide",
+          "tier": "S3",
+          "excerpt": "Identifies Chouzhou North Road near Yiwu International Trade Market as the epicenter of Arabic, Turkish, and Xinjiang halal restaurants."
+        },
+        {
+          "url": "https://unionyiwu.com/yiwu-restaurant/",
+          "publisher": "UnionYiwu Trade Guide",
+          "tier": "S3",
+          "excerpt": "Lists notable Middle Eastern and Turkish halal restaurants around Chouzhou North Road including Sultan Restaurant."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.halal.chain-traps-xibei-and-lanzhou-franchises",
+      "domain": "food_and_allergens",
+      "subtopic": "chain_restaurant_pitfalls",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "清真连锁品牌常见误判避坑：西贝莜面村并非清真餐厅，现代商业化拉面连锁亦须逐店核验",
+      "title_en": "Halal Chain Pitfalls: Xibei Oat Noodle Village Is NOT Halal, and Modernized Noodle Franchises Require Verification",
+      "summary_zh": "外籍穆斯林旅客极易被“西北菜/蒙古牛羊肉/草原风味”招牌误导。重要澄清：全国商场高频出现的“西贝莜面村”（Xibei）虽主打羊肉串、牛大骨与西北面食，但其定位为大众综合性汉餐连锁，**并非清真餐厅**，未按清真规范运营且菜单常含非清真肉类/酒类。同样，部分商场内的现代时尚化“兰州拉面”新锐连锁（如部分资本化连锁品牌）未必持有官方清真资质或可能售酒，进店前必须核实门店“清真”牌匾。",
+      "summary_en": "Foreign Muslim travelers frequently mistake 'Northwestern' or 'Mongolian lamb' mall chains for Halal venues. Critical warning: Xibei Oat Noodle Village (西贝莜面村), ubiquitous in Chinese malls with lamb skewers and beef ribs, is a mainstream Han restaurant chain and is NOT Halal. Likewise, some modern mall-based 'Lanzhou-style' noodle franchises are non-Muslim-owned or serve alcohol/non-Halal items—always verify an actual '清真' sign at each store.",
+      "applicability": {
+        "who": "在中国大型购物中心及机场/高铁商业区觅食的外籍穆斯林旅客",
+        "when": "全年全国商场与交通枢纽商业区",
+        "conditions": [
+          "基于公开餐饮属性说明与穆斯林旅客避坑经验，新锐连锁餐饮门店资质可能按城市与加盟主体分化"
+        ],
+        "limitations": [
+          "不涵盖全部连锁清单，通用铁律为“不看菜系名，只看门店实挂‘清真’牌并当面核实”"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看到主打西北菜、蒙古烤肉、羊蝎子、牛肉面但门口未悬挂“清真”二字的商场连锁（典型如西贝莜面村），严守清真者应直接排除。",
+        "走进街边或商场“兰州牛肉面 / 兰州拉面”店时，先确认门头或收银台是否悬挂“清真”牌并核实是否由传统清真经营者运作、是否售卖猪肉类配菜（如部分改良店售卖猪肉卤蛋/火腿肠/红烧肉盖饭）或啤酒。",
+        "辨别“清真新疆菜”与“非清真新疆/川味融合烧烤”，重点看门头“清真”标识并直接问店员：“全部肉都是清真的吗？有猪肉或酒吗？”。"
+      ],
+      "actionable_steps_en": [
+        "Do not assume any Northwestern, Mongolian lamb, or beef-noodle mall chain (notably Xibei / 西贝莜面村) is Halal unless it explicitly displays a legitimate '清真' sign.",
+        "Even at 'Lanzhou Beef Noodle' storefronts, check for a '清真' plaque and glance at the menu to confirm no pork side dishes, pork sausages, or alcohol are sold.",
+        "Ask directly before ordering: 'Are all meats Halal? Do you serve pork or alcohol?' (请问所有肉都是清真的吗？卖猪肉或酒吗？)."
+      ],
+      "pitfalls_or_warnings": [
+        "西贝莜面村（Xibei）不是清真餐厅！切勿因其主打西北羊肉、牛大骨和莜面而误入。",
+        "部分高速公路服务区、景区美食广场及商场美食城挂“兰州拉面”或“新疆烤肉”字样的摊位并非清真承包商，存在猪肉或非清真原料混用风险。",
+        "内蒙/草原系涮羊肉连锁（如部分大众火锅品牌）虽主推羊肉，但若未挂“清真”牌则常售卖午餐肉、毛肚配猪骨锅底或酒类，不可默认清真。"
+      ],
+      "structured_facts": {
+        "xibei_is_halal": false,
+        "verify_each_lanzhou_franchise_individually": true,
+        "red_flag_menu_items_in_non_halal_lookalikes_zh": ["猪肉火腿肠/午餐肉", "红烧肉/卤肉饭", "啤酒/白酒", "猪骨汤锅底"]
+      },
+      "sources": [
+        {
+          "url": "https://docs.feishu.cn/article/wiki/BrDbwpKsGixcKTkFaGOcCwWsnqh",
+          "publisher": "公开餐饮清真属性整理（飞书公开文档）",
+          "tier": "S3",
+          "excerpt": "明确指出西贝莜面村虽主打西北牛羊肉与莜面，但属于大众综合性餐饮连锁，并非清真餐厅。"
+        },
+        {
+          "url": "https://www.halal-navi.com/blog/en/can-muslims-eat-in-china-qingzhen-explained-2026/",
+          "publisher": "Halal Navi",
+          "tier": "S3",
+          "excerpt": "Advises Muslim travelers to verify authentic Qingzhen signage and check whether modern franchises serve alcohol or non-halal items."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.halal.high-speed-rail-and-aviation-moml",
+      "domain": "food_and_allergens",
+      "subtopic": "transit_halal_meals",
+      "cities": ["nationwide"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国高铁（12306）与民航（MOML）清真餐预订实操与备粮策略",
+      "title_en": "Halal Meals on China High-Speed Rail (12306) & Domestic/International Flights (MOML)",
+      "summary_zh": "中国民航主流航司（如国航、南航等）支持在起飞前至少 24 小时免费预订国际标准代码为 **MOML**（Muslim Meal，清真餐）的特殊餐食；中国高铁（动车组）部分车次备有清真冷链盒饭，且 12306 App 支持部分途经大站的网络订餐配送，但车上清真盒饭常库存极少或并非每班次均配备，长途乘车务必提前查看 12306 订餐并随身自备清真干粮。",
+      "summary_en": "Major Chinese airlines (including Air China and China Southern) offer complimentary **MOML** (Muslim Meal) special meals when pre-ordered at least 24 hours before departure. On China High-Speed Rail, select trains stock limited Qingzhen boxed meals and the Railway 12306 app supports en-route station meal delivery on eligible routes, but on-board Halal stock is small and not guaranteed on every train—always pre-check 12306 and pack backup Halal snacks.",
+      "applicability": {
+        "who": "搭乘中国境内/国际航班及中国高铁跨城出行的穆斯林旅客",
+        "when": "航班起飞前 ≥ 24 小时申请；高铁乘车前通过 12306 App 核查当日车次餐食",
+        "conditions": [
+          "部分廉价航空（无免费餐食）或短途无正餐时段航班可能不提供 MOML 热餐，以航司购票页规则为准",
+          "高铁 12306 互联网订餐通常需在配送站开车前 1 小时左右截止下单"
+        ],
+        "limitations": [
+          "动车组随车清真盒饭数量极有限，严禁等到上车后再临时指望现场购买"
+        ]
+      },
+      "actionable_steps_zh": [
+        "乘机：购票后立即（最迟起飞前 24 小时，部分国际航线或外站需 48 小时）通过航司官网、官方 App 或客服申请“穆斯林餐 / 清真餐（MOML）”，登机后向乘务员再次确认座位号与特餐标签。",
+        "乘高铁：打开铁路 12306 App 进入“餐饮·特产”，输入车次与日期查看该车次随车自营餐食及途经车站商家是否有带“清真”标识的餐食可提前预订。",
+        "兜底准备：无论飞短途还是坐 4 小时以上高铁，上车前在出发城市清真店买好馕、牛肉干、清真糕点或自备密封认证零食与水果，车厢提供免费开水。"
+      ],
+      "actionable_steps_en": [
+        "Flights: Request MOML (Muslim Meal) via the airline website, app, or hotline at least 24 hours before departure (48 hours on select routes), and reconfirm with cabin crew upon boarding.",
+        "High-Speed Rail: Check the Railway 12306 app's dining section ('餐饮·特产') by train number and date for eligible Qingzhen boxed meals or en-route station delivery.",
+        "Always board trains with backup Halal snacks (naan, verified snacks, whole fruit); hot boiled water dispensers are free in train carriages."
+      ],
+      "pitfalls_or_warnings": [
+        "民航 MOML 特殊餐食绝不能在登机后临时向乘务员索要，逾期未申请将无法调配。",
+        "高铁普速列车部分车次设有清真餐席或清真盒饭，但动车组多数班次仅配备少量清真盒饭，易在首轮售卖即告罄。",
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "航司与铁路特殊餐食配餐厨房同样无法保证绝对无坚果/小麦/乳制品交叉污染，严重过敏旅客须提前向航司申报并核对包装配料。"
+      ],
+      "structured_facts": {
+        "airline_special_meal_code": "MOML",
+        "airline_min_advance_hours": 24,
+        "rail_booking_platform": "铁路 12306 App（餐饮·特产）",
+        "onboard_hsr_halal_stock_guaranteed": false
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/dining.html",
+          "publisher": "中国铁路 12306 官网",
+          "tier": "S1",
+          "excerpt": "官方动车组互联网订餐及车厢餐饮服务公告，说明车次配餐与途经站订餐规则。"
+        },
+        {
+          "url": "https://www.csair.com/hk/zh/tourguide/flight_service/tour/teshu/",
+          "publisher": "中国南方航空官网",
+          "tier": "S1",
+          "excerpt": "官方特殊餐食说明，列明穆斯林餐（MOML）不含猪肉、猪油及酒精，需在起飞前按规定时限提前预订。"
+        },
+        {
+          "url": "https://m.airchina.com/c/invoke/tscs@pg",
+          "publisher": "中国国际航空官网",
+          "tier": "S1",
+          "excerpt": "国航官方特殊餐食服务申请入口与清真餐（MOML）预订指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["airline_specific_moml_cutoff_hours"]
+    },
+    {
+      "id": "food_allergens.halal.convenience-store-label-decoding",
+      "domain": "food_and_allergens",
+      "subtopic": "packaged_food_label_decoding",
+      "cities": ["nationwide"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "中国便利店与超市预包装食品清真识标指南（GB 7718 配料表排查猪油、明胶与酒精）",
+      "title_en": "Decoding Chinese Convenience Store Labels for Halal Compliance (GB 7718: Lard, Gelatin & Alcohol)",
+      "summary_zh": "中国内地销售的预包装食品均受国家标准 GB 7718 规范，须按加入量递减顺序完整标示“配料表”。但在 7-Eleven、全家、罗森等便利店中，绝大多数本土零食并无国内清真认证，糕点、软糖、酸奶及即食便当常暗藏猪油（猪脂）、食用明胶（多源于猪皮/非清真牛骨）、动物源起酥油及食用酒精/朗姆酒，需逐字核对配料表或选购带国际认证标志的进口商品。",
+      "summary_en": "Under China's GB 7718 standard, all prepackaged foods must list every ingredient in descending order by weight under '配料表'. Because mainstream snacks at 7-Eleven, FamilyMart, and Lawson rarely carry domestic Halal certification, travelers must scan labels for pork/lard (猪肉/猪油/猪脂), gelatin (明胶, typically non-Halal animal origin unless specified plant/fish), unspecified shortening (起酥油), and alcohol/rum (酒精/料酒/朗姆酒), or choose imported snacks bearing JAKIM/MUI logos.",
+      "applicability": {
+        "who": "在中国商超与便利店购买零食、面包、饮品的外籍穆斯林旅客",
+        "when": "全年全国便利店与超市采购",
+        "conditions": [
+          "依据 GB 7718 强制配料表标示制度；进口食品外包装依法须贴有合规中文配料标签"
+        ],
+        "limitations": [
+          "部分食品添加剂（如单双甘油脂肪酸酯、香精载体）在普通配料表中未必标明动物或植物来源，极严格守戒者应优先选带明确清真标志的商品"
+        ]
+      },
+      "actionable_steps_zh": [
+        "用手机拍照翻译（微信扫一扫翻译等）对准包装背面“配料表”，重点排查红线关键词：猪肉、猪油、猪脂、明胶/食用明胶、动物性起酥油、酒精、食用酒精、料酒、朗姆酒、肉松。",
+        "选购软糖、棉花糖、果冻、慕斯与布丁时，若出现“明胶/食用明胶”且未注明植物胶（果胶/琼脂/卡拉胶），建议直接放弃。",
+        "优先前往大型超市进口食品区或清真专区，认准马来西亚 JAKIM、印尼 MUI/BPJPH、中东/土耳其官方清真标志或中国宁夏/新疆/甘肃正规“清真”标识预包装食品。"
+      ],
+      "actionable_steps_en": [
+        "Use camera translation on the '配料表' (ingredient list) to scan for red-flag terms: 猪肉 (pork), 猪油/猪脂 (lard), 明胶/食用明胶 (gelatin), 起酥油 (shortening without '植物' vegetable qualifier), 酒精/料酒/朗姆酒 (alcohol/cooking wine/rum), and 肉松 (pork floss).",
+        "Skip gummies, marshmallows, jellies, and mousses listing '明胶' (gelatin) unless explicitly plant-based (果胶 pectin, 琼脂 agar, 卡拉胶 carrageenan).",
+        "Check supermarket import aisles or ethnic Halal grocers for recognized JAKIM, MUI/BPJPH, Turkish/Middle Eastern, or domestic Qingzhen-labeled prepackaged snacks."
+      ],
+      "pitfalls_or_warnings": [
+        "便利店热柜关东煮（汤底常含猪骨/木鱼花且与猪肉丸同锅煮）、鲜肉包、三明治（常含培根/火腿/蛋黄酱）均非清真。",
+        "看似纯甜味的凤梨酥、老婆饼、桃酥、绿豆糕、鲜花饼与蛋黄酥极常使用猪油起酥。",
+        "预包装食品如含八大类致敏物质，亦须按 GB 7718 核对配料表与致敏物质提示；若在便利店购买现制热食，无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card."
+      ],
+      "structured_facts": {
+        "standard_code": "GB 7718-2025（2027-03-16 正式实施，现行过渡期并行 GB 7718-2011）",
+        "non_halal_label_keywords_zh": ["猪肉", "猪油", "猪脂", "明胶 / 食用明胶", "起酥油（未标植物源）", "食用酒精 / 料酒 / 朗姆酒", "肉松 / 火腿 / 培根"],
+        "plant_gelling_safe_terms_zh": ["果胶", "琼脂", "卡拉胶", "魔芋粉"],
+        "recognized_imported_halal_logos": ["JAKIM (Malaysia)", "MUI / BPJPH (Indonesia)", "GCC / Turkish Halal marks"]
+      },
+      "sources": [
+        {
+          "url": "https://www.nhc.gov.cn/sps/c100087/202509/bc824a504ec34c27883da73f14c20d44.shtml",
+          "publisher": "中华人民共和国国家卫生健康委员会",
+          "tier": "S1",
+          "excerpt": "GB 7718 规范预包装食品必须如实按递减顺序完整标示配料表及强制致敏物质提示。"
+        },
+        {
+          "url": "https://app.xinhuanet.com/news/article.html?articleId=0d63c23cefc0b2e2c38e9aa03c2b38dd",
+          "publisher": "新华社",
+          "tier": "S2",
+          "excerpt": "解读新版预包装食品标签通则配料表完整标示与八大类致敏物质强制标示要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "food_allergens.halal.ordering-phrases-and-allergy-overlap",
+      "domain": "food_and_allergens",
+      "subtopic": "ordering_phrases_and_allergy_overlap",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "清真点餐高频实用中文短语、地图找店关键词与“清真+过敏”叠加避坑提示",
+      "title_en": "Essential Qingzhen Ordering Phrases, Map Search Keywords & Halal + Food Allergy Overlap Warnings",
+      "summary_zh": "在中国全境找清真餐最稳妥的方法是在高德地图/百度地图/大众点评直接输入中文“清真餐厅”或“清真”，并结合点餐短语确认无猪肉、无猪油、无酒精。同时特别提醒兼有食物过敏的穆斯林旅客：中国清真餐饮虽然天然无猪肉，但高频使用小麦面食、芝麻酱/芝麻、花生碎、坚果与鲜奶/酸奶。无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+      "summary_en": "The most reliable way to locate Halal meals anywhere in China is searching '清真餐厅' or '清真' in Amap, Baidu Maps, or Dianping, paired with clear Mandarin verification phrases. Crucially, Muslim travelers who also have food allergies must note that while Chinese Qingzhen restaurants exclude pork, they heavily use wheat, sesame paste/seeds, crushed peanuts, tree nuts, and dairy. Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+      "applicability": {
+        "who": "所有赴华穆斯林旅客，尤其同时患有坚果/花生/芝麻/小麦/乳制品过敏者",
+        "when": "全行程找店与现场点餐",
+        "conditions": [
+          "大众点评/高德部分商家标签由用户或商户自填，到店仍须肉眼核对门头“清真”标识"
+        ],
+        "limitations": [
+          "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在导航与点评 App 直接复制搜索关键词：`清真餐厅`、`清真牛肉面`、`新疆清真`、`清真火锅`。",
+        "向店员出示双确认中文沟通卡：“请问这里是正宗清真餐厅吗？我是穆斯林，不吃猪肉、猪油、动物明胶，也不喝酒或含酒精的菜。请问店里所有肉都是清真的吗？”",
+        "如同时存在过敏（如花生、芝麻、坚果、小麦、乳蛋白），务必在同一沟通卡下方叠加具体过敏原与干净锅具要求，警惕清真涮肉麻酱、清真凉皮、烤馕芝麻与新疆坚果酸奶。"
+      ],
+      "actionable_steps_en": [
+        "Search Amap, Baidu Maps, or Dianping using exact Chinese keywords: 清真餐厅 (Halal restaurant), 清真牛肉面 (Halal beef noodles), 新疆清真 (Xinjiang Halal), or 清真火锅 (Halal hotpot).",
+        "Show a concise Chinese confirmation card asking whether the venue is strictly Qingzhen, pork/lard/gelatin-free, and alcohol-free.",
+        "If you also have severe allergies, combine your Halal check with an explicit Chinese allergy card, watching closely for sesame paste, crushed peanuts, wheat noodles/naan, tree nuts, and yogurt."
+      ],
+      "pitfalls_or_warnings": [
+        "无法保证餐厅后厨无交叉污染，严重过敏须现场核对配料并出示中文过敏卡。",
+        "Cross-contamination in restaurant kitchens cannot be ruled out; travelers with severe allergies must verify ingredients on-site and present a Chinese-language allergy card.",
+        "地图软件上偶尔会将主打羊肉的非清真馆（如部分川味羊肉汤或西贝）混入模糊推荐结果，到店必须亲自核实“清真”字样。",
+        "清真烧烤与羊肉串干料、新疆大盘鸡辣油、牛肉面辣子常含白芝麻或花生碎，过敏者须提前问清。"
+      ],
+      "structured_facts": {
+        "map_search_keywords_zh": ["清真餐厅", "清真", "清真牛肉面", "清真火锅"],
+        "halal_verification_card_zh": "请问这里是正宗清真（Halal）餐厅吗？我是穆斯林，严禁猪肉、猪油、非清真肉类、动物明胶及任何酒精/料酒。如无法确认请直接告诉我，谢谢！",
+        "high_overlap_allergens_in_qingzhen_food": ["wheat_gluten", "sesame", "peanut", "tree_nuts", "dairy"]
+      },
+      "sources": [
+        {
+          "url": "https://www.gochinatravel.org/en/guides/vegetarian-halal-and-allergies-in-china",
+          "publisher": "GoChinaTravel",
+          "tier": "S3",
+          "excerpt": "Provides practical Qingzhen recognition tips, map keyword guidance, and allergy card precautions across China."
+        },
+        {
+          "url": "https://halalchinatrips.com/travel-guide/halal-food-planning/halal-food-in-china/",
+          "publisher": "Halal China Trips",
+          "tier": "S3",
+          "excerpt": "Recommends searching 清真餐厅 on Baidu Maps or Amap and confirming halal status directly with staff."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

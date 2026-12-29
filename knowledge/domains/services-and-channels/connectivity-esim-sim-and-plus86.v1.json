@@ -1,0 +1,927 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "kb07-connectivity-esim-sim-and-plus86",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "services_channels.connectivity.airport-tourist-sim-counters",
+      "domain": "services_channels",
+      "subtopic": "local_sim",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国主要国际机场短期旅游实体 SIM 卡官方办理网点与资费档位",
+      "title_en": "Official Airport Tourist Physical SIM Card Counters, Locations & Short-Term Plans (PEK, PKX, PVG, CAN, TFU)",
+      "summary_zh": "北京首都（PEK）、北京大兴（PKX）、上海浦东（PVG）、广州白云（CAN）及成都天府（TFU）等主要国际机场到达厅均设有中国移动、中国联通或中国电信官方服务柜台（含北京“Beijing Service”、上海国际服务专窗），凭本人护照原件即可当场实名办理 7/15/30 天短期旅游实体 SIM 卡，获得含流量与本地通话的 +86 号码。",
+      "summary_en": "Major international arrival halls at Beijing Capital (PEK), Beijing Daxing (PKX), Shanghai Pudong (PVG), Guangzhou Baiyun (CAN), and Chengdu Tianfu (TFU) host official China Mobile, China Unicom, and China Telecom desks (plus integrated municipal service desks). Foreign visitors can register with their original physical passport on arrival for 7-, 15-, or 30-day prepaid tourist SIMs with a local +86 number.",
+      "applicability": {
+        "who": "需要本地 +86 手机号通话、收验证码且持有无锁实体 SIM 卡槽手机的入境旅客",
+        "when": "抵达国际机场入境通关后、离开到达大厅前办理",
+        "conditions": [
+          "必须出示本人有效护照原件（不接受手机照片或复印件）并现场拍照实名核验",
+          "手机须为无网络锁（Unlocked）且具备实体 nano-SIM 卡槽并支持中国 4G/5G 频段"
+        ],
+        "limitations": [
+          "各航站楼不同运营商柜台营业时间不一致（部分如 PVG 主专窗 24 小时，部分如 PKX 专窗约 20:00 关闭），深夜红眼航班抵达需提前核实营业时段或先备漫游方案",
+          "官方套餐价目随促销季度调整，下单前务必核对柜台公示的纸质价目表"
+        ]
+      },
+      "actionable_steps_zh": [
+        "通关取完行李步出到达禁区（Landside）后，寻找“Beijing Service”、上海国际服务专窗或中国移动/联通/电信官方标识柜台。",
+        "向工作人员确认自身停留天数，对比柜台明码标价的 7 天、15 天或 30 天短期预付费套餐（常见官方档位含 10GB–60GB 流量及 80–300 分钟本地通话）。",
+        "出示护照原件配合实名录入与人脸拍摄，请店员协助插卡并当场测试 4G/5G 上网、外呼及接收短信正常后再离开。",
+        "用手机拍下包装卡套上的 +86 手机号码、PUK 码及套餐到期/自动失效说明，防止后续遗忘号码。"
+      ],
+      "actionable_steps_en": [
+        "After clearing customs into the public arrivals hall (landside), look for official China Mobile, China Unicom, China Telecom booths or municipal desks ('Beijing Service' / Shanghai international counters).",
+        "Review the laminated official price sheet for 7-, 15-, or 30-day prepaid tourist packages matching your stay length.",
+        "Present your original physical passport for mandatory real-name registration and compliance photo, then insert and test data, voice, and SMS before leaving the desk.",
+        "Photograph the SIM card holder showing your +86 number, PUK code, and plan expiry terms."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在到达厅外向无证流动兜售人员购买他人名下预激活 SIM 卡，既违反实名制规定又随时面临停机风险。",
+        "部分机场柜台外卡 POS 机偶有不稳定，建议提前备好支付宝/微信或少量人民币现金支付购卡费。"
+      ],
+      "structured_facts": {
+        "covered_airports": [
+          "PEK",
+          "PKX",
+          "PVG",
+          "CAN",
+          "TFU"
+        ],
+        "carriers": [
+          "China Mobile",
+          "China Unicom",
+          "China Telecom"
+        ],
+        "original_passport_required": true,
+        "typical_plan_durations_days": [
+          7,
+          15,
+          30
+        ],
+        "typical_price_range_cny": null,
+        "exact_counter_hours": null
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/quickguideservices/purchasingsimcards/",
+          "publisher": "Beijing Municipal Government Official Portal (english.beijing.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official guide on purchasing short-term tourist SIM cards at Beijing Capital (PEK), Daxing (PKX), and carrier halls with original passport."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/specials/beijingservice/pek/sim/",
+          "publisher": "Beijing Municipal Government — Beijing Service (PEK)",
+          "tier": "S1",
+          "excerpt": "Details on PEK airport tourist SIM card service desk, real-name passport registration, and short-term plans."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20240315/91afe032075741a192f2a84a90924e0b.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official guide for international travelers acquiring short-term Chinese SIM cards at Shanghai Pudong Airport and operator halls."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "typical_price_range_cny",
+        "exact_counter_hours"
+      ]
+    },
+    {
+      "id": "services_channels.connectivity.china-mainland-iphone-cha-esim",
+      "domain": "services_channels",
+      "subtopic": "device_compatibility",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "国行 iPhone（CH/A）与海外版 eSIM 硬件及开通限制避坑（Apple 官方口径）",
+      "title_en": "China Mainland iPhone (CH/A) vs. International eSIM Hardware & Activation Rules (Apple Support)",
+      "summary_zh": "根据 Apple 官方技术文档，中国大陆版（型号尾缀 CH/A）旧款机型（如 iPhone 15/16 等传统双实体卡机型）仅配双实体 nano-SIM 卡槽且完全不具备 eSIM 硬件；仅特定新款国行核准机型（如 Apple 官方清单列明的 iPhone Air / iPhone 17e / iPhone Duo / iPhone 18 Pro 系列对应型号）支持国行运营商到店实名开通 eSIM，且海外购买的 iPhone 无法直接安装中国内地运营商的本地 eSIM。",
+      "summary_en": "Per Apple Support, legacy China mainland iPhone models (ending in CH/A) feature dual physical nano-SIM slots with no eSIM hardware. Only specific newer China-mainland-approved models listed by Apple support local carrier eSIMs (requiring in-store ID activation at China Mobile, China Unicom, or China Telecom), and iPhones purchased outside mainland China cannot install a mainland Chinese carrier eSIM profile.",
+      "applicability": {
+        "who": "持有中国大陆版（CH/A）iPhone 或拟在华使用 eSIM 的海外 iPhone 用户",
+        "when": "购买海外漫游 eSIM 或规划赴华实体卡/eSIM 方案前",
+        "conditions": [
+          "通过“设置 > 通用 > 关于本机”核对型号尾缀（CH/A）及是否存在 EID 号码"
+        ],
+        "limitations": [
+          "Apple 官方明确指出：在中国大陆以外购买的 iPhone 机型无法安装中国大陆本地运营商的 eSIM 配置文件",
+          "支持 eSIM 的特定国行新机型在中国大陆境内通常无法安装境外旅游 eSIM，且办理内地运营商 eSIM 须本人携带证件前往实体营业厅"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发或购卡前打开 iPhone 的 Settings（设置）> General（通用）> About（关于本机），查看 Model Number（型号号码）末位字符及下方是否列出 EID。",
+        "若你的手机是无 EID 的国行 CH/A 双实体卡机型，切勿购买纯 eSIM 流量套餐，应使用实体漫游 SIM 卡或内地实体 SIM 卡。",
+        "若你持有海外购买的国际版 iPhone，切勿指望在内地营业厅为该机开通“中国移动/联通/电信本地 eSIM”；需要本地 +86 号码时须使用物理 nano-SIM 卡槽，或使用国际漫游 eSIM 获取数据。",
+        "若持有 Apple 官方清单内的特定国行 eSIM 新机型并需办理内地 eSIM，须携带有效证件原件前往三大运营商实体营业厅由柜员协助核验激活。"
+      ],
+      "actionable_steps_en": [
+        "Before buying any eSIM plan, check Settings > General > About for your Model Number suffix (CH/A indicates mainland China) and check whether an EID number is listed.",
+        "If you use a legacy CH/A iPhone with no EID, do not purchase eSIM-only travel plans—use physical nano-SIM cards instead.",
+        "If you bring an internationally purchased iPhone to China, do not expect mainland carrier stores to provision a domestic Chinese eSIM onto it; use a physical nano-SIM slot for a local +86 number or use an international roaming eSIM for data.",
+        "For specific newer China-mainland eSIM-eligible iPhone models, visit an official mainland carrier store in person with ID for eSIM activation."
+      ],
+      "pitfalls_or_warnings": [
+        "常见踩坑：误买 eSIM 后才发现手中的国行 CH/A 旧款 iPhone 没有 EID 无法扫码安装，且多数 eSIM 订单一经出码不予退款。",
+        "同样常见踩坑：海外版 iPhone 用户误以为三大运营商已全面对海外版 iPhone 开放本地 eSIM 办理，实则 Apple 官方明确限定仅特定中国大陆核准型号可装内地运营商 eSIM。"
+      ],
+      "structured_facts": {
+        "cha_legacy_models_esim_supported": false,
+        "cha_approved_esim_models_apple_doc": [
+          "iPhone Air (A3518)",
+          "iPhone 17e (A3635)",
+          "iPhone Duo (A3721)",
+          "iPhone 18 Pro (A3715)",
+          "iPhone 18 Pro Max (A3718)"
+        ],
+        "overseas_iphone_can_install_mainland_carrier_esim": false,
+        "cha_esim_max_profiles": 2,
+        "verification_path_ios": "Settings > General > About (Model Number & EID)"
+      },
+      "sources": [
+        {
+          "url": "https://support.apple.com/en-us/123879",
+          "publisher": "Apple Support (Official Documentation)",
+          "tier": "S1",
+          "excerpt": "Lists exact China mainland iPhone models supporting eSIM, notes in-store carrier ID check requirement, and states iPhones bought outside China mainland cannot install mainland carrier eSIM profiles."
+        },
+        {
+          "url": "https://support.apple.com/en-us/108898",
+          "publisher": "Apple Support (Official Documentation)",
+          "tier": "S1",
+          "excerpt": "Official Apple guide on Using Dual SIM with two nano-SIM cards for China mainland, Hong Kong, and Macao physical dual-SIM models."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "cha_approved_esim_models_apple_doc"
+      ]
+    },
+    {
+      "id": "services_channels.connectivity.us-esim-only-and-carrier-lock",
+      "domain": "services_channels",
+      "subtopic": "device_compatibility",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "美版无卡槽 iPhone（eSIM-Only）与运营商锁网机（Carrier Lock）赴华避坑",
+      "title_en": "US eSIM-Only iPhones (No Physical SIM Tray) & Carrier-Locked Phone Pitfalls in China",
+      "summary_zh": "自 iPhone 14 起，所有美国市场发售的 iPhone 均已取消实体 SIM 卡槽、仅支持 eSIM；同时若手机系通过海外运营商分期/合约购买且尚未解锁（Carrier Locked），将无法加载任何第三方漫游 eSIM 或本地 SIM 卡。出发前必须在手机设置中确认显示“No SIM restrictions（无 SIM 卡限制）”。",
+      "summary_en": "Starting with iPhone 14, all US-market iPhones have no physical SIM tray and rely exclusively on eSIM. Furthermore, any carrier-financed or locked smartphone cannot load third-party international roaming eSIMs or local Chinese SIMs. Travelers must verify 'No SIM restrictions' in device settings before leaving home.",
+      "applicability": {
+        "who": "持有美版 iPhone 14 及更新机型、或持有美国/加拿大/日本/欧洲合约锁网机的来华旅客",
+        "when": "出发赴华前至少提前 1–2 周检查并联系原运营商申请解锁",
+        "conditions": [
+          "iPhone 检查路径：Settings > General > About > Carrier Lock（运营商锁）"
+        ],
+        "limitations": [
+          "美版无实体卡槽 iPhone 无法在机场插中国内地实体 nano-SIM 卡，也无法安装中国内地本地运营商 eSIM",
+          "只有原销售/合约运营商有权解除设备网络锁，抵达中国后无法现场由中国运营商代解"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开 iPhone 的 Settings > General > About，下滑查看 Carrier Lock（网络运营商锁）一栏。",
+        "确认状态明确显示为“No SIM restrictions”（无 SIM 卡限制）；若显示具体运营商名称（如 AT&T / Verizon / T-Mobile 等），立即联系该运营商按政策申请永久解锁或临时国际旅行解锁。",
+        "若你持美版无实体卡槽的已解锁 iPhone，提前在家中购买并安装合资格的国际漫游 eSIM，或直接开通本国运营商的官方国际漫游包。",
+        "若手机无法解锁（仍在分期合约期内），抵达中国前唯一稳妥的数据联网方案是开通本国原运营商官方国际漫游日包，或在机场租赁移动随身 Wi-Fi（Pocket Wi-Fi）设备。"
+      ],
+      "actionable_steps_en": [
+        "Open Settings > General > About on your iPhone and scroll down to Carrier Lock.",
+        "Confirm it reads 'No SIM restrictions'. If a carrier name appears, contact that carrier well before travel to request an official unlock.",
+        "If you carry an unlocked US eSIM-only iPhone, purchase and install a compatible international roaming eSIM before departure or activate your home carrier's international roaming pass (since you cannot insert a Chinese physical SIM).",
+        "If your device remains carrier-locked, rely on your home carrier's official roaming plan or rent a portable Pocket Wi-Fi hotspot at your arrival airport."
+      ],
+      "pitfalls_or_warnings": [
+        "高频严重踩坑：持美版 iPhone 14/15/16/17 抵达机场排队买好中国联通/移动实体卡后，才发现手机侧面根本没有 SIM 卡槽。",
+        "锁网机即便扫码购买了境外旅游 eSIM 也会在安装时报错“SIM Not Supported / 无法添加蜂窝号码”，行前务必自检 Carrier Lock。"
+      ],
+      "structured_facts": {
+        "us_esim_only_since_model": "iPhone 14",
+        "ios_lock_check_path": "Settings > General > About > Carrier Lock",
+        "unlocked_status_text": "No SIM restrictions",
+        "dual_esim_supported_us_models": true,
+        "can_use_chinese_physical_sim": false
+      },
+      "sources": [
+        {
+          "url": "https://support.apple.com/en-us/118669",
+          "publisher": "Apple Support (Official Documentation)",
+          "tier": "S1",
+          "excerpt": "Official 'About eSIM on iPhone' guide detailing Dual eSIM storage and eSIM-only US models without physical SIM trays."
+        },
+        {
+          "url": "https://support.apple.com/en-us/109316",
+          "publisher": "Apple Support (Official Documentation)",
+          "tier": "S1",
+          "excerpt": "Official guide 'How to unlock your iPhone for use with a different carrier' explaining Settings > General > About > Carrier Lock ('No SIM restrictions')."
+        },
+        {
+          "url": "https://support.apple.com/en-us/118227",
+          "publisher": "Apple Support (Official Documentation)",
+          "tier": "S1",
+          "excerpt": "Apple guide on using eSIM while traveling internationally with unlocked iPhones."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.connectivity.roaming-esim-vs-local-sim-tradeoffs",
+      "domain": "services_channels",
+      "subtopic": "connectivity_decision",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "海外漫游 eSIM 流量卡 vs 中国机场实体 SIM 卡决策对比（社区实操总结）",
+      "title_en": "International Roaming eSIM vs. Local Airport Physical SIM: Practical Comparison",
+      "summary_zh": "据海外旅行社区实操共识，短期 1–3 周自由行若核心诉求是落地即有数据联网、免排队实名手续且手机支持 eSIM，购买正规国际漫游数据 eSIM 或本国运营商漫游包最省心；但若需要本地 +86 手机号拨打酒店/司机电话、点外卖、注册深度本地小程序或停留超过 1 个月，办理中国本地实体 SIM 卡（或“漫游 eSIM + 本地卡”双卡组合）更实用。",
+      "summary_en": "Community consensus on r/chinatravel and r/travelchina shows that for 1–3 week trips, an international roaming data eSIM or home-carrier roaming pass offers instant landing connectivity without airport counter queues. However, if you need local +86 voice calls, domestic SMS codes for food delivery/lockers, or stay over a month, a local Chinese physical SIM—or a dual-SIM setup combining both—is markedly more practical.",
+      "applicability": {
+        "who": "出发前权衡漫游 eSIM、本国漫游包与机场实体 SIM 卡的来华旅客",
+        "when": "行前规划通信预算与手机配置阶段",
+        "conditions": [
+          "选用漫游 eSIM 须先确认手机已解锁且具备 eSIM 硬件（非旧款 CH/A 机型）",
+          "选用本地实体 SIM 须具备物理 nano-SIM 卡槽且到柜台携护照原件办理"
+        ],
+        "limitations": [
+          "本条目为社区实操权衡经验，资费与漫游合作网络（多接入中国移动或中国联通基站）因具体发卡服务商而异",
+          "绝大多数纯数据旅游 eSIM 不分配任何语音/短信号码，不能收发 +86 短信"
+        ]
+      },
+      "actionable_steps_zh": [
+        "1–2 周经典旅游行程（主要用支付宝、微信、高德/苹果地图、滴滴小程序、Trip.com）：优先在出发前安装正规海外漫游 eSIM（或开通本国漫游包），落地开机自动连网。",
+        "3 周以上商务考察、深度自由行或需高频外卖/快递/本地通话：在机场柜台或市区营业厅办理本地实体 +86 SIM 卡，或采用“海外漫游 eSIM 做数据 + 本地实体 SIM 收发 +86 短信语音”的双卡组合。",
+        "多人家庭出游或携带锁网机时，可考虑在机场租赁随身 Pocket Wi-Fi 共享上网，但需留意设备充电续航与离境归还柜台位置。",
+        "无论选哪种方案，均建议在出发前在稳定 Wi-Fi 环境下提前下载好所有必备 App 并完成登录核验。"
+      ],
+      "actionable_steps_en": [
+        "For 1–2 week sightseeing trips centered on Alipay, WeChat, Alipay-embedded DiDi, and Trip.com, pre-install a roaming data eSIM (or enable your home carrier roaming pass) for instant connectivity at touchdown.",
+        "For 3+ week stays, business visits, or heavy local app/phone usage, get a local physical +86 SIM at the airport or flagship carrier store—or run a dual-SIM combo (roaming eSIM for data + local SIM for +86 voice/SMS).",
+        "For families or carrier-locked phones, an airport-rented Pocket Wi-Fi lets multiple devices connect, though you must manage battery life and return logistics.",
+        "Regardless of connectivity choice, install and verify all essential travel apps on home Wi-Fi before boarding."
+      ],
+      "pitfalls_or_warnings": [
+        "不要在登机后落地才尝试首次下载安装 eSIM 配置文件，安装 eSIM 需要稳定网络环境，应出发前在家连 Wi-Fi 完成安装并仅在落地后开启该线路的数据漫游（Data Roaming）。",
+        "购买数据 eSIM 前核对是否有每日高速流量降速阈值（Fair Usage Policy），避免标称“无限流量”实际用满 1–2GB 即降为低速。"
+      ],
+      "structured_facts": {
+        "roaming_esim_has_plus86_number": false,
+        "local_sim_has_plus86_number": true,
+        "local_sim_requires_in_person_passport": true,
+        "recommended_short_stay_option": "international_roaming_esim_or_home_roaming",
+        "recommended_long_or_local_heavy_option": "local_physical_sim_or_dual_sim"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1wwmvj6/do_you_actually_need_a_chinese_phone_number_when/",
+          "publisher": "Reddit r/travelchina (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Travelers compare data-only roaming eSIMs against local physical SIMs and summarize when a +86 number actually matters."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1ye61pb/is_an_sim_mandatory_to_order_in_china/",
+          "publisher": "Reddit r/chinatravel (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Community reports explaining how data eSIMs handle everyday travel smoothly while local SIMs are needed for certain domestic-only services."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.connectivity.dual-sim-configuration-travelers",
+      "domain": "services_channels",
+      "subtopic": "device_configuration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "双卡（双实体 SIM / eSIM + 实体 SIM）防天价漫游费配置指南",
+      "title_en": "Dual SIM / Dual eSIM Setup to Keep Home 2FA SMS Active Without Roaming Bill Shock",
+      "summary_zh": "依据 Apple 官方国际旅行双卡配置指引，旅客在华启用旅行 eSIM 或中国本地 SIM 作为蜂窝数据主线路时，可同时保持本国主号码开启以接收银行 3D Secure 与登录短信验证码，但务必关闭本国主号码的数据漫游（Data Roaming）及“允许切换蜂窝数据（Allow Cellular Data Switching）”，防止后台偷跑昂贵国际漫游流量费。",
+      "summary_en": "Following Apple's official Dual SIM travel guidance, travelers can assign a travel eSIM or local Chinese SIM to Cellular Data while keeping their home line active solely for incoming banking 2FA SMS—provided Data Roaming on the home line and 'Allow Cellular Data Switching' are both turned OFF to avoid accidental roaming charges.",
+      "applicability": {
+        "who": "在华期间同时使用本国主号与旅行 eSIM 或中国本地 SIM 的双卡智能手机用户",
+        "when": "登机前及航班落地开启蜂窝网络时",
+        "conditions": [
+          "设备支持 Dual SIM Dual Standby（实体 SIM + eSIM、双 eSIM 或双实体 nano-SIM）",
+          "本国运营商允许海外免费接收短信（建议行前确认资费，注意勿主动接听或回拨语音电话/发短信，以免触发按日漫游包扣费）"
+        ],
+        "limitations": [
+          "部分欧美运营商的自动国际日包（如 TravelPass）只要发送一条短信、接听一通电话或产生极微量数据流量即自动触发当日费用，务必关闭主号数据漫游且勿接听陌生来电"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在手机“蜂窝网络（Cellular / Mobile Service）”中为两张卡清晰命名（例如 Primary-Home 与 Travel-China）。",
+        "将 Cellular Data（蜂窝数据）明确指定给 Travel-China 线路，并开启 Travel-China 线路的 Data Roaming（若是漫游 eSIM）。",
+        "关闭“Allow Cellular Data Switching（允许切换蜂窝数据）”，防止 Travel-China 信号瞬间变弱时手机自动切回本国主卡跑漫游流量。",
+        "点进 Primary-Home 本国主卡设置，确认其 Data Roaming（数据漫游）处于关闭（OFF）状态，仅保留语音/短信注册以接收银行 2FA 短信。",
+        "若使用 iMessage / FaceTime，提前确认收发地址包含你的 Apple ID 邮箱与主号码，避免换卡后丢失联系。"
+      ],
+      "actionable_steps_en": [
+        "Label your two lines clearly in Cellular/Mobile settings (e.g., 'Home' and 'China Travel').",
+        "Set Cellular Data to the 'China Travel' line and turn ON Data Roaming for that line (if using an international roaming eSIM).",
+        "Turn OFF 'Allow Cellular Data Switching' so the phone never falls back to your home carrier's roaming data when signal dips.",
+        "Open your 'Home' line settings and ensure Data Roaming is OFF while leaving the line turned ON to receive incoming bank/app SMS codes.",
+        "Do not answer voice calls or send outgoing SMS on the Home line if your carrier triggers automatic daily roaming passes upon outbound usage."
+      ],
+      "pitfalls_or_warnings": [
+        "最常见的账单惨案原因：未关闭“允许切换蜂窝数据（Allow Cellular Data Switching）”，导致进地铁隧道断网瞬间手机自动用本国主卡触发高价国际漫游日包。",
+        "部分运营商在开启 Wi-Fi Calling 时仍可能按本国资费处理收发短信，行前建议向本国运营商确认漫游收短信是否触发日包。"
+      ],
+      "structured_facts": {
+        "allow_cellular_data_switching": false,
+        "home_line_data_roaming": false,
+        "travel_esim_data_roaming": true,
+        "ios_settings_path": "Settings > Cellular > Cellular Data"
+      },
+      "sources": [
+        {
+          "url": "https://support.apple.com/en-us/118227",
+          "publisher": "Apple Support (Official Documentation)",
+          "tier": "S1",
+          "excerpt": "Official Apple instructions for using Dual SIM / eSIM abroad, assigning travel line to Cellular Data, and turning off Allow Cellular Data Switching and home Data Roaming."
+        },
+        {
+          "url": "https://support.apple.com/en-us/108898",
+          "publisher": "Apple Support (Official Documentation)",
+          "tier": "S1",
+          "excerpt": "Official Dual SIM Dual Standby settings guide for selecting default voice and cellular data lines."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.connectivity.apps-working-without-plus86",
+      "domain": "services_channels",
+      "subtopic": "no_plus86_apps",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "无 +86 手机号可正常注册与接收验证码的核心在华旅行 App 清单",
+      "title_en": "Essential China Travel Apps That Accept Overseas Phone Numbers Without a +86 SIM",
+      "summary_zh": "据海外旅客社区大量实测，无中国内地 +86 号码完全可以完成绝大多数旅游核心操作：Alipay、WeChat、支付宝内置滴滴打车（DiDi）小程序、铁路 12306（邮箱/海外号注册核验）及 Trip.com 均支持用境外手机号注册与收验证码；关键前提是在出发前完成注册核验，避免落地后再首次收国际短信。",
+      "summary_en": "Confirmed extensively by r/chinatravel and r/travelchina travelers, a +86 phone number is not required for core travel tasks: Alipay, WeChat, the DiDi mini-program inside Alipay, Railway 12306 (via email/overseas phone), and Trip.com all support overseas numbers. The critical rule is completing initial signup and SMS verification before departing home.",
+      "applicability": {
+        "who": "仅使用国际漫游数据 eSIM 或本国漫游卡、不办理本地 +86 SIM 的短期旅客",
+        "when": "出发前筹备与 1–3 周短期自由行全程",
+        "conditions": [
+          "所有核心 App 应在出发前连本国网络完成注册、短信验证与护照/外卡绑定"
+        ],
+        "limitations": [
+          "本条目为社区实测清单，个别第三方小程序或地方景点预约系统的海外短信网关偶有延迟或失败",
+          "使用支付宝内滴滴打车绑定海外号时，中国司机无法直拨你的境外号码，须依赖小程序内实时翻译聊天与预设快捷短语联系"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前依次注册并核验 Alipay（支付宝）与 WeChat（微信），绑定本国手机号与境外银行卡。",
+        "打车无需下载独立中文滴滴 App：直接打开支付宝内建的 DiDi Travel（滴滴出行）小程序，全英文界面、自动继承支付宝付款且支持内置翻译聊天（可一键发送“我不会说中文，请勿致电”）。",
+        "高铁票可直接在官方 Railway 12306 英文版 App 用电子邮箱 + 护照核验购票，或通过 Trip.com（支持境外卡、多语言客服与护照直刷进站）订票。",
+        "导航优先使用 Apple Maps（iOS 在华内置高德底图，英文搜索准确）或 Amap（高德地图英文版）/ Baidu Maps，日常查路线无需 +86 账号。"
+      ],
+      "actionable_steps_en": [
+        "Register and verify Alipay and WeChat with your home phone number and foreign cards before departing for China.",
+        "For ride-hailing, use the built-in DiDi mini-program inside Alipay—it provides an English UI, automatic Alipay billing, and auto-translated driver chat (including quick replies noting you cannot take local calls).",
+        "Book high-speed trains via the official Railway 12306 English app (using email + passport verification) or Trip.com for seamless foreign-card checkout.",
+        "Use Apple Maps (which uses local mapping data inside China) or Amap's English interface for navigation without needing a +86 account."
+      ],
+      "pitfalls_or_warnings": [
+        "若使用支付宝内滴滴叫车，务必在明显地标或酒店门口定位上车并开启 App 内消息通知，因为司机无法拨通境外号码。",
+        "出发前未注册微信/支付宝而在中国机场首次尝试注册，国际验证码短信偶有收不到或延迟超时。"
+      ],
+      "structured_facts": {
+        "works_with_overseas_number": [
+          "Alipay",
+          "WeChat",
+          "DiDi (via Alipay mini-program)",
+          "Railway 12306 (email + overseas phone)",
+          "Trip.com"
+        ],
+        "didi_driver_can_call_foreign_number": false,
+        "pre_departure_setup_critical": true
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1t8q0to/alipay_and_wechat_etc/",
+          "publisher": "Reddit r/chinatravel (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Travelers confirm registering Alipay and WeChat with overseas numbers before departure works smoothly without a +86 SIM."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1il1gph/do_i_need_a_chinese_phone_number_to_use_a_lot_of/",
+          "publisher": "Reddit r/travelchina (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Details using Alipay DiDi mini-program with built-in translated chat when drivers cannot call overseas phone numbers."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1yae3ma/china_mainland_phone_number/",
+          "publisher": "Reddit r/travelchina (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Breakdown of 12306, Trip.com, Alipay, and WeChat usability without a mainland Chinese phone number."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.connectivity.services-requiring-plus86-workarounds",
+      "domain": "services_channels",
+      "subtopic": "no_plus86_workarounds",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "强依赖 +86 短信验证码的本地场景清单与无号合规应对方案",
+      "title_en": "Local China Services That Commonly Require a +86 Number & Practical Workarounds",
+      "summary_zh": "社区实测反馈，美团外卖、部分热门餐厅小程序在线排号、街边共享单车（美团/哈啰部分入口）、丰巢/菜鸟快递柜取件短信以及部分小众景区分时预约仍高度依赖中国内地 +86 手机号接收验证码或接听配送电话。短期无号旅客可通过酒店前台协助收餐、支付宝官方国际入口扫码或现场取号规避障碍。",
+      "summary_en": "Community reports indicate that hyper-local domestic services—such as Meituan food delivery, certain popular restaurant virtual-queue mini-programs, some street bike-share registrations, smart parcel locker pickup SMS, and niche venue booking portals—often require a +86 number. Short-term visitors can work around these via hotel front-desk coordination, Alipay integrated mini-programs, or in-person queuing.",
+      "applicability": {
+        "who": "未办理本地 +86 手机号但在华需要点外卖、骑共享单车或热门餐厅排队的旅客",
+        "when": "旅途中遇到小程序弹窗仅允许填写 11 位大陆手机号（1xx-xxxx-xxxx）时",
+        "conditions": [
+          "须遵守真实登记原则，切勿使用网络非正规一次性接码平台绑定支付或实名账号"
+        ],
+        "limitations": [
+          "本条目为旅客社区汇总的实操变通经验；是否允许填写酒店前台号码收外卖须先征得酒店同意",
+          "共享单车支持外籍护照与海外号的程度随平台版本更新存在变化，支付宝内 HelloBike 入口成功率通常高于独立 App"
+        ]
+      },
+      "actionable_steps_zh": [
+        "酒店点外卖无 +86 号码时：先征得酒店前台同意，下单填写酒店前台指定外卖联络号码（并备注房间号及“请放前台/机器人配送，客人无法接听电话”），或请礼宾部代下单后用支付宝当场结清。",
+        "热门网红餐厅遇到微信排号小程序仅限大陆手机号时：直接到店门口找迎宾台出示护照或请店员手动登记纸质/台面排号，切勿盲目在门外反复尝试 overseas number 报错。",
+        "街边共享单车优先通过支付宝内置“扫一扫”尝试解锁哈啰单车（HelloBike）并完成外籍实名授权，避免去下仅支持大陆身份证的独立客户端。",
+        "若行程中高频依赖外卖、快递柜、国内景区预约或商务本地联络，直接选择机场本地 +86 SIM 卡或合规一卡双号方案最省心。"
+      ],
+      "actionable_steps_en": [
+        "For hotel food delivery without a +86 number, ask the front desk first if you may list their reception phone number with a delivery note ('Leave at front desk / robot delivery; guest cannot answer calls'), or ask concierge staff to help place the order.",
+        "If a trendy restaurant's WeChat queue mini-program rejects overseas numbers, walk directly to the host stand and ask staff to enter you manually on their terminal.",
+        "For shared bicycles, try scanning HelloBike via Alipay's built-in scanner rather than standalone Chinese bike apps that gatekeep behind local IDs.",
+        "If your itinerary relies heavily on deliveries, lockers, or local appointments, get a local +86 airport SIM or a lawful cross-border 1-Card-2-Number plan."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁使用来路不明的网上虚拟接码平台接收短信注册支付、出行或住宿账号，极易导致账号盗用或因实名不符被封号。",
+        "外卖若填错或乱填他人手机号会导致骑手联系不上而取消配送，务必提前和酒店前台沟通确认。"
+      ],
+      "structured_facts": {
+        "commonly_plus86_gated_services": [
+          "Meituan food delivery",
+          "Certain restaurant virtual queue mini-programs",
+          "Standalone shared-bike apps",
+          "Smart parcel locker SMS pickup codes",
+          "Certain municipal/niche attraction portals"
+        ],
+        "hotel_front_desk_delivery_workaround": true
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1ye61pb/is_an_sim_mandatory_to_order_in_china/",
+          "publisher": "Reddit r/chinatravel (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Details hotel front-desk delivery workaround and restaurant mini-program queuing limitations without a +86 phone number."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1yae3ma/china_mainland_phone_number/",
+          "publisher": "Reddit r/travelchina (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Lists Meituan, shared bikes, and domestic SMS-gated mini-programs as the main services requiring a +86 mainland number."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.connectivity.one-card-two-number-lawful-options",
+      "domain": "services_channels",
+      "subtopic": "cross_border_plus86",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "合规境外副号与“一卡双号”方案（CMHK/CMLink、中国联通香港 CUniq 实名规则）",
+      "title_en": "Lawful Cross-Border +86 Number Options: CMHK/CMLink & China Unicom HK CUniq (1-Card-2-Number)",
+      "summary_zh": "常驻海外但频繁往返中国内地的旅客及商务人士，可通过中国移动香港（CMHK / CMLink）或中国联通香港（CUniq）等官方运营商合规办理“一卡双号 / 一卡多号（1-Card-2-Number）”业务，在同一张卡上绑定一个合规中国内地 +86 副号用于接收内地验证码与通话；按中国《电话用户真实身份信息登记规定》，内地副号必须完成实名登记方可正常激活使用。",
+      "summary_en": "Frequent business travelers and overseas residents can obtain a lawful mainland +86 secondary number via official cross-border '1-Card-2-Number' / '1-Card-Multi-Number' services from China Mobile Hong Kong (CMHK / CMLink) or China Unicom Hong Kong (CUniq). Under China's Telephone Users Real Identity Information Registration Requirements, the mainland +86 component must complete real-name verification to remain active.",
+      "applicability": {
+        "who": "经常往返中国内地与海外/港澳、需要在境外长期稳定接收 +86 银行及 App 短信验证码的商旅及外籍人士",
+        "when": "出发赴华前提前在线申领或在港澳官方门市办理",
+        "conditions": [
+          "内地副号必须按运营商官方指引上传有效证件完成中国内地实名登记",
+          "每人同一运营商集团名下合规登记的中国内地手机号总数通常上限为 5 个"
+        ],
+        "limitations": [
+          "不同运营商及具体套餐对外国护照线上实名登记的支持范围不同（部分 CUniq / 港澳卡种的内地副号线上实名仅支持回乡证/内地身份证/台胞证，外国护照持有人下单前务必在官方条款中核对是否支持 Foreign Passport）",
+          "未按期完成内地实名登记将导致 +86 副号被内地侧停用，但不影响原香港主号"
+        ]
+      },
+      "actionable_steps_zh": [
+        "访问中国移动香港（hk.chinamobile.com）、CMLink（global.cmlink.com）或中国联通 CUniq（store.cuniq.com）官方网站，筛选支持大中华漫游数据及内地 +86 副号的套餐。",
+        "下单前务必逐条核对官方实名登记要求，确认你所持证件类型（如外国护照 vs 回乡证/台胞证）被该产品的内地副号实名通道受理。",
+        "收到 SIM/eSIM 并激活后，严格通过运营商官方 App、官网安全门户或官方门市提交证件完成香港实名与内地副号实名认证。",
+        "妥善记录每月最低保号月费并开启自动扣款，防止欠费销号导致关联的中国银行或 App 无法找回。"
+      ],
+      "actionable_steps_en": [
+        "Check official China Mobile Hong Kong (hk.chinamobile.com), CMLink (global.cmlink.com), or China Unicom CUniq (store.cuniq.com) websites for Greater China roaming plans with a mainland +86 secondary number.",
+        "Before paying, verify in the product's official terms that your specific ID document (e.g., foreign passport vs. Home Return Permit) is accepted for mainland +86 real-name registration.",
+        "Complete mandatory real-name registration exclusively through the carrier's official app, verified web portal, or physical store.",
+        "Set up auto-pay for monthly maintenance fees so your +86 number is never recycled while linked to Chinese banks or apps."
+      ],
+      "pitfalls_or_warnings": [
+        "警惕电信诈骗：正规运营商绝不会通过陌生来电要求转账或提供银行密码以“完成实名登记”，一切实名操作均应通过官方 App 或官网渠道进行。",
+        "部分一卡双号产品对外国护照仅开放香港号码实名而不开放内地 +86 副号实名，购卡前务必核实以免白买。"
+      ],
+      "structured_facts": {
+        "official_cross_border_providers": [
+          "China Mobile Hong Kong (CMHK 1CMN)",
+          "CMLink",
+          "China Unicom Hong Kong (CUniq 1C2N)"
+        ],
+        "mainland_real_name_registration_mandatory": true,
+        "max_mainland_numbers_per_id_per_operator": 5,
+        "foreign_passport_acceptance_varies_by_product": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hk.chinamobile.com/en/home/realNameNotice/realNameNotice",
+          "publisher": "China Mobile Hong Kong (Official Policy)",
+          "tier": "S1",
+          "excerpt": "Official CMHK notice detailing mandatory Mainland China real-name registration requirements for Mainland China 1-Card-Multi-Number services and anti-phishing warnings."
+        },
+        {
+          "url": "https://www.hk.chinamobile.com/en/home/roaming/china-1cmn-vas",
+          "publisher": "China Mobile Hong Kong (Official Product Page)",
+          "tier": "S1",
+          "excerpt": "Official China 1-Card-Multi-Number value-added service rules including operator limits per ID document."
+        },
+        {
+          "url": "https://global.cmlink.com/en/real-name-result",
+          "publisher": "China Mobile CMLink Global Official Portal",
+          "tier": "S1",
+          "excerpt": "Official CMLink real-name verification portal for cross-border SIM services."
+        },
+        {
+          "url": "https://store.cuniq.com/en/terms/terms-and-conditions",
+          "publisher": "China Unicom CUniq Official eStore",
+          "tier": "S1",
+          "excerpt": "Official CUniq terms detailing real-name registration obligations for mainland secondary numbers."
+        },
+        {
+          "url": "https://www.ofca.gov.hk/filemanager/ofca/en/content_1547/CMLink_iAMSmart.pdf",
+          "publisher": "Office of the Communications Authority (OFCA, Hong Kong SAR)",
+          "tier": "S1",
+          "excerpt": "Official regulatory guide for Hong Kong real-name SIM registration with CMLink."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "foreign_passport_acceptance_varies_by_product"
+      ]
+    },
+    {
+      "id": "services_channels.connectivity.airport-public-wifi-passport-kiosks",
+      "domain": "services_channels",
+      "subtopic": "public_wifi",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "无 +86 号码连接中国国际机场免费 Wi-Fi（护照自助取号机与在线核验）",
+      "title_en": "Connecting to Free Airport Wi-Fi in China Without a +86 Number (Passport Kiosks & Online Login)",
+      "summary_zh": "中国多数咖啡馆与车站公共 Wi-Fi 需中国手机号收短信登录，但北京首都（PEK）、北京大兴（PKX）、上海浦东（PVG）及广州白云（CAN）等大型国际机场均配备“Wi-Fi 护照自助取号机（Wi-Fi Kiosk）”，外籍旅客扫描护照即可打印/显示临时登录账号密码；北京大兴机场亦支持在登录页直接拍照上传护照页线上核验上网。",
+      "summary_en": "While public Wi-Fi at cafés and train stations often requires a Chinese SMS code, major international airports—including PEK, PKX, PVG, and CAN—offer self-service passport Wi-Fi kiosks that scan your passport and generate a login code. Beijing Daxing (PKX) also supports direct passport-photo login on its Wi-Fi portal.",
+      "applicability": {
+        "who": "落地机场尚未激活数据套餐、且无 +86 手机号的国际抵达/转机旅客",
+        "when": "在 PEK、PKX、PVG、CAN 等国际机场航站楼候机或到达期间",
+        "conditions": [
+          "需随身携带实体护照供自助机读取或拍照核验"
+        ],
+        "limitations": [
+          "机场 SSID 名称及自助取号机具体点位可能随航站楼改造微调，以现场指示牌及问讯台指引为准",
+          "机场免费公共 Wi-Fi 属于开放网络，不建议在未加密环境下操作敏感网银密码，且仍建议以个人蜂窝数据为主"
+        ]
+      },
+      "actionable_steps_zh": [
+        "打开手机 Wi-Fi 连接官方免费网络：北京首都机场连接 `AIRPORT-FREE-WIFI-NEW`，北京大兴机场连接 `BDIA-FREE-WIFI`，上海浦东机场连接 `#AirportPVG-Free-WiFi`，广州白云机场连接 `AIRPORT-FREE-WIFI`。",
+        "若连接后未自动弹出认证网页，打开浏览器尝试访问任意普通网页触发认证门户（Captive Portal）。",
+        "无 +86 手机号时，前往航站楼登机口、到达厅或问讯台附近的“Free Wi-Fi 取号机”，将护照信息页朝下置于扫描区获取临时账号与密码，回填至认证页登录。",
+        "在北京大兴机场（PKX）可直接在认证页面选择护照在线认证拍照登录，或在到达厅“Beijing Service”综合柜台请工作人员协助连网；在上海浦东机场亦可通过微信内“上海机场”小程序一键认证。"
+      ],
+      "actionable_steps_en": [
+        "Join the official airport SSID: 'AIRPORT-FREE-WIFI-NEW' at PEK, 'BDIA-FREE-WIFI' at PKX, '#AirportPVG-Free-WiFi' at PVG, or 'AIRPORT-FREE-WIFI' at CAN.",
+        "If the login portal does not open automatically, launch Safari or Chrome and open a non-cached web address to trigger the captive portal.",
+        "Without a +86 phone number, locate a self-service Wi-Fi kiosk near gates, arrivals, or information desks, scan your passport bio-page, and enter the printed login code on the portal.",
+        "At Beijing Daxing (PKX), you can alternatively upload a photo of your passport directly on the login page or ask staff at the Beijing Service desk; at PVG, WeChat users can also authenticate via the Shanghai Airports mini-program."
+      ],
+      "pitfalls_or_warnings": [
+        "市区高铁站、商场、星巴克以外的本地咖啡店公共 Wi-Fi 往往仅支持中国大陆手机号短信登录，不要把市区公共 Wi-Fi 当作稳定联网替代方案。",
+        "机场 Wi-Fi 单次登录通常有定时重连限制，转机期间建议拍照留存取号机打印的小票。"
+      ],
+      "structured_facts": {
+        "known_ssids": {
+          "PEK": "AIRPORT-FREE-WIFI-NEW",
+          "PKX": "BDIA-FREE-WIFI",
+          "PVG": "#AirportPVG-Free-WiFi",
+          "CAN": "AIRPORT-FREE-WIFI"
+        },
+        "passport_kiosk_available": true,
+        "pkx_direct_passport_upload_login": true
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/latest/specials/essentialtipsfornewarrivals/getconnected/202408/t20240830_3785643.html",
+          "publisher": "Beijing Municipal Government Official Portal (english.beijing.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official guide on accessing free Wi-Fi at Beijing airports using self-service passport Wi-Fi dispensers without a local phone number."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202512/t20251205_4322494.html",
+          "publisher": "Beijing Municipal Government Official Portal (english.beijing.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official update on Beijing Daxing International Airport (PKX) free Wi-Fi login via online passport verification."
+        },
+        {
+          "url": "https://www.reddit.com/r/beijing/comments/18kmzj1/wifi_in_daxing_pkx/",
+          "publisher": "Reddit r/beijing (Community Verification)",
+          "tier": "S3",
+          "excerpt": "Travelers confirm locating passport Wi-Fi kiosks inside Beijing Daxing Airport terminals."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "known_ssids"
+      ]
+    },
+    {
+      "id": "services_channels.connectivity.telecom-real-name-quota-and-halls",
+      "domain": "services_channels",
+      "subtopic": "telecom_compliance",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国内地手机卡实名登记法定要求、单人办卡上限与自营营业厅选择",
+      "title_en": "Mainland China SIM Real-Name Registration Law, 5-Card Limit & Self-Operated Flagship Halls",
+      "summary_zh": "按中国电信实名制规定，所有中国内地手机卡（含短期旅游卡与长期套餐卡）均须本人凭有效护照原件或外国人永久居留身份证（五星卡）现场完成人像比对与实名登记，同一证件在每家基础运营商名下通常最多登记 5 个号码。市区办卡务必前往运营商大型“自营营业厅（Self-operated Business Hall）”，街边小型代理店通常无权录入外国护照。",
+      "summary_en": "Under mainland China's mandatory telecom real-name registration rules, every domestic SIM card requires in-person verification using an original passport or Foreign Permanent Resident ID Card (Five-Star Card) plus live photo capture. Individuals are generally capped at 5 numbers per carrier group. In city centers, always visit a major self-operated flagship business hall (自营营业厅), as small franchise shops often cannot process foreign passports.",
+      "applicability": {
+        "who": "计划在机场外（市区）办理中国移动、中国联通或中国电信手机卡的短期访客与长期外籍居民",
+        "when": "首次市区开卡、补办 SIM 卡、更名或办理过户时",
+        "conditions": [
+          "必须本人携护照原件或外国人永久居留身份证原件到场，不可代办",
+          "中国联通 4G/5G 频段历史上对部分海外机型兼容性较好，但当前三大运营商主流 4G/5G 频段均可兼容多数现代无锁旗舰机"
+        ],
+        "limitations": [
+          "偏远社区小型合作营业厅可能缺少外籍护照识读设备或英文服务，建议优先去市中心旗舰营业厅"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若未在机场购卡而需在市区办理，在地图 App 搜索“中国移动营业厅（自营）”“中国联通旗舰营业厅”或“中国电信主营业厅”，优先选择市中心或外籍聚居区大型自营网点。",
+        "携带本人有效护照原件（常驻外籍人士建议一并携带居留许可页及近期住宿登记表备用）。",
+        "在柜台录入信息时，当场核对屏幕打印单上的姓名拼写、空格顺序（须与护照机读区 MRZ 完全一致）及护照号码。",
+        "确认每月基础套餐资费、是否含最低消费合约期（合约期）以及离境注销渠道后再签字激活。"
+      ],
+      "actionable_steps_en": [
+        "When buying a SIM in the city, search maps for a major self-operated flagship branch (自营营业厅) of China Mobile, China Unicom, or China Telecom rather than small authorized corner dealers.",
+        "Bring your original physical passport (plus residence permit or accommodation registration if staying long term).",
+        "Before signing or completing facial capture, inspect the clerk's printout to confirm your name spelling, spacing (matching your passport MRZ), and passport number are exact.",
+        "Confirm monthly fees, contract lock-in terms (if any), and cancellation procedures before activation."
+      ],
+      "pitfalls_or_warnings": [
+        "营业厅录错护照姓名空格或颠倒姓/名顺序，将直接导致后续该手机号无法与内地银行卡或 12306 完成三要素核验。",
+        "若以往来华曾办过未注销的旧手机卡，可能会占用同一运营商的 5 张实名配额或遗留欠费黑名单。"
+      ],
+      "structured_facts": {
+        "accepted_foreign_ids": [
+          "Original Foreign Passport",
+          "Foreign Permanent Resident ID Card (Five-Star Card)"
+        ],
+        "max_numbers_per_id_per_carrier": 5,
+        "third_party_registration_allowed": false,
+        "recommended_store_type": "carrier_self_operated_flagship_hall"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/specials/aguidetoworkingandlivinginchinaasbusinessexpatriates2024/dailylifeservices/202404/t20240424_3635136.html",
+          "publisher": "Beijing Municipal Government Official Portal (english.beijing.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official expatriate guide explaining passport/Five-Star Card real-name SIM registration at official carrier business halls."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-ExpatServices-Videos-WhatsNew/20240625/663baa772073458895e5b57eea2009b5.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Shanghai official guide on choosing official carrier service halls for foreign passport SIM registration."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-LearnChinese/20240130/840c25f3be5d4d50a4d34f49a1873a99.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Practical overview of major Chinese carriers (China Mobile, China Unicom, China Telecom) and device compatibility."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.connectivity.carrier-english-hotlines-and-cancellation",
+      "domain": "services_channels",
+      "subtopic": "customer_service",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "三大运营商英文客服热线（10086/10010/10000）与离境销户指引",
+      "title_en": "Official English Carrier Hotlines (10086 / 10010 / 10000) & Pre-Departure SIM Cancellation",
+      "summary_zh": "中国移动（10086）、中国联通（10010）与中国电信（10000）均设有官方客户服务热线并支持英文菜单/英文客服转接（境外或漫游拨打需加拨 +86 及当地区号或对应国际漫游服务号）。办理了按月扣费的长期套餐卡离开中国前，务必前往自营营业厅正式办理销户并结清账单，避免持续欠费影响未来在华开卡信用。",
+      "summary_en": "China Mobile (10086), China Unicom (10010), and China Telecom (10000) provide official customer service hotlines with English support menus. If you hold a recurring monthly mainland SIM plan and are leaving China permanently, formally cancel the line at a self-operated carrier hall before departure to avoid accruing unpaid monthly fees and carrier blacklisting.",
+      "applicability": {
+        "who": "持有中国内地 SIM 卡需要查询套餐、开通国际漫游或离境销户的外籍旅客与外籍居民",
+        "when": "在华通信故障咨询或永久离境前 1–3 天",
+        "conditions": [
+          "本地拨打直接拨 5 位短号；使用非本地号或境外漫游拨打时需加拨 +86 与号码归属地区号"
+        ],
+        "limitations": [
+          "短期预付费机场旅游卡（如 7/15/30 天固定到期卡）一般到期自动停止服务，但仍须在购卡时确认是否会自动转入月租套餐",
+          "外籍护照用户往往无法在运营商 App 内线上自助销户或改低价套餐，通常需本人携护照到线下自营营业厅办理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "拨打对应运营商官方热线：中国移动 `10086`、中国联通 `10010`、中国电信 `10000`，根据语音提示选择 English 英文服务。",
+        "询问客服确认你的套餐是“到期自动失效的预付费旅游卡”还是“按月自动扣费的常规套餐”。",
+        "若为常规月租套餐且永久离开中国，提前将银行卡、支付宝、微信、航司与各类网站上的绑定手机号换绑或解绑。",
+        "携本人护照原件及 SIM 卡前往运营商自营营业厅结清当月账单并办理正式销户（销户/Cancellation），索取纸质回执保留。"
+      ],
+      "actionable_steps_en": [
+        "Dial the official hotline for your carrier: China Mobile (10086), China Unicom (10010), or China Telecom (10000), and follow the prompt for English service.",
+        "Confirm whether your plan is a fixed-expiry prepaid tourist card or a recurring monthly postpaid/prepaid subscription.",
+        "Before permanent cancellation, unbind or update the +86 number on your Chinese bank accounts, Alipay, WeChat, and airline/app profiles.",
+        "Visit a self-operated carrier hall with your original passport to settle any remaining balance, formally cancel the SIM, and keep the printed cancellation receipt."
+      ],
+      "pitfalls_or_warnings": [
+        "直接拔卡丢弃而不注销常规月租套餐，可能导致连续欠费数月并被记入该运营商黑名单，下次来华将无法以同一护照再办卡。",
+        "销户前务必先更改微信/支付宝/银行预留手机，因为已注销的 +86 号码一段时间后会被运营商重新投放市场给他人使用。"
+      ],
+      "structured_facts": {
+        "china_mobile_hotline": "10086",
+        "china_unicom_hotline": "10010",
+        "china_telecom_hotline": "10000",
+        "in_person_cancellation_usually_required_for_foreigners": true
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/quickguideservices/purchasingsimcards/",
+          "publisher": "Beijing Municipal Government Official Portal (english.beijing.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Lists official telecom operator support channels and guidance on purchasing and managing tourist SIM cards in Beijing."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-ExpatServices-Videos-WhatsNew/20240625/663baa772073458895e5b57eea2009b5.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official expat telecom guide covering China Mobile, China Unicom, and China Telecom service halls and hotlines."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.connectivity.keeping-plus86-number-abroad",
+      "domain": "services_channels",
+      "subtopic": "roaming_sms_preservation",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "离华期间保留 +86 号码收银行/微信验证码实操（慎选“停机保号”）",
+      "title_en": "Keeping a Chinese +86 SIM Alive Abroad for SMS OTPs (Why Number-Suspension Plans Break 2FA)",
+      "summary_zh": "据 r/chinalife 外籍留学生与外教群体经验，寒暑假或出差离境期间若需继续接收中国银行、微信、支付宝等短信验证码，切勿办理约 5 元/月的“停机保号（Suspension）”，因为停机状态下完全无法接收任何短信；正确做法是离境前在自营营业厅将套餐降级为低价正常在网套餐（常见约 8–30 元/月档位）并确保开通国际漫游（接收短信通常免费）。",
+      "summary_en": "Per r/chinalife student and expat experience, if you leave China temporarily and still need +86 SMS verification codes for Chinese banks or WeChat, do NOT enroll in the ~RMB 5/month 'suspension/number-hold' (停机保号) service—it cuts off network registration and blocks all incoming SMS. Instead, downgrade at a carrier hall before departure to a low-cost active monthly plan (~RMB 8–30/month) with international roaming enabled.",
+      "applicability": {
+        "who": "暂时离开中国（假期回国、外派或商务返程）但需保留内地银行/微信绑定 +86 手机号接收验证码的外籍人士",
+        "when": "离境前至少提前 1–2 周（部分套餐降档于次月 1 日生效）",
+        "conditions": [
+          "原套餐无未到期的合约锁定期（合约期）",
+          "已开通国际漫游权限（部分运营商默认关闭或要求账户预存一定话费余额方可开通国际漫游）"
+        ],
+        "limitations": [
+          "本条目为社区实操经验；8 元保号套餐等最低档位因省份、运营商及年度资费调整存在较大差异，且外籍护照常需柜台人工办理降档",
+          "在海外保持开机收短信时，务必关闭该中国卡的数据漫游并勿接听来电/外发短信，防止触发国际漫游扣费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "离境前 2 周携护照前往运营商自营营业厅（或拨打英文客服热线确认权限），申请取消不必要的高价流量包并降档至当地在售的最低“正常在网（Active）”月租套餐。",
+        "同步确认该号码已开通“国际及港澳台漫游（International Roaming）”权限，询问清楚境外接收中国内地短信是否免费及需保持的最低预存余额。",
+        "提前通过支付宝或微信给手机号多充入覆盖离境期间月租的话费余额，防止欠费停机。",
+        "抵达海外后仅将该卡保持在网用于接收 SMS 验证码，同时务必在手机设置里关闭该中国 SIM 卡的数据漫游（Data Roaming = OFF）。"
+      ],
+      "actionable_steps_en": [
+        "1–2 weeks before leaving China, visit a self-operated carrier hall with your passport to downgrade to the lowest-cost active (non-suspended) monthly plan available in your province.",
+        "Confirm that International Roaming is enabled on the line and ask whether any minimum credit balance is required to keep roaming active.",
+        "Pre-load sufficient credit via Alipay/WeChat to cover monthly fees for your entire absence so the line never suspends for non-payment.",
+        "Once abroad, keep Data Roaming OFF on the Chinese SIM and avoid answering calls or sending SMS so you only receive free incoming 2FA texts."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿听信“办 5 元停机保号就能收短信”的误传：停机保号（停机保号）状态下手机无网络信号，所有银行和 App 短信验证码都收不到。",
+        "套餐变更往往在下个自然月 1 日生效，且若原套餐有 1–2 年合约期，需先结清违约金方可降档。"
+      ],
+      "structured_facts": {
+        "suspension_plan_receives_sms": false,
+        "active_low_tier_plan_typical_range_cny": null,
+        "international_roaming_activation_required": true,
+        "plan_change_usually_effective": "first_day_of_next_billing_month"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1xu3ee7/cheapest_china_unicom_plan_to_keep_my_number/",
+          "publisher": "Reddit r/chinalife (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Expats warn that ~5 RMB suspension plans cut off SMS reception, recommending a minimal active monthly plan (~8–30 RMB depending on province/carrier) with roaming enabled."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/sxu5iy/anyone_else_get_this_text_from_their_phone_company/",
+          "publisher": "Reddit r/chinalife (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Discussion of carrier real-name compliance texts and keeping Chinese numbers active while traveling outside China."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "active_low_tier_plan_typical_range_cny"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,946 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "kb07-payments-alipay-wechat-cards",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "services_channels.payments.alipay-foreign-card-binding",
+      "domain": "services_channels",
+      "subtopic": "mobile_payments",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "支付宝绑定境外银行卡全流程（支持卡组织与实名核验）",
+      "title_en": "Linking International Bank Cards to Alipay (Supported Networks & Passport Verification)",
+      "summary_zh": "境外旅客无需中国内地银行账户，可直接使用境外手机号注册支付宝，完成护照实名认证后直接绑定境外发行的 Visa、Mastercard、JCB、Discover 及 Diners Club 信用卡或借记卡，用于中国内地绝大多数商户扫码支付。",
+      "summary_en": "Foreign visitors do not need a mainland Chinese bank account to use Alipay. You can register with an overseas mobile number, complete passport real-name verification, and directly link overseas-issued Visa, Mastercard, JCB, Discover, or Diners Club cards for merchant QR payments across China.",
+      "applicability": {
+        "who": "持有效外国护照及境外银行卡的短期来华旅客与商务人士",
+        "when": "建议出发赴华前完成注册、实名核验与绑卡测试",
+        "conditions": [
+          "需持有能正常接收国际短信验证码的境外手机号或中国内地手机号",
+          "绑定的境外银行卡须开通境外消费及 3D Secure（或发卡行在线验证）功能"
+        ],
+        "limitations": [
+          "仅支持日常消费类商户收款，不支持个人转账、发红包或理财投资",
+          "部分境外预付卡、虚拟卡及非直发 American Express 卡可能无法通过绑定校验，以支付宝 App 实时核验为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在出发前通过官方应用商店下载 Alipay（支付宝）App，选择国际版界面并使用本国手机号接收短信验证码完成注册。",
+        "进入 Account（我的）> Settings（设置）> Account and Security（账号与安全）完成护照信息扫描与人脸识别实名认证。",
+        "进入 Account > Bank Cards（银行卡）> Add Bank Card，输入境外 Visa/Mastercard/JCB/Discover/Diners Club 卡号、有效期、CVV 与账单信息。",
+        "按发卡行提示完成 3D Secure 或短信验证码授权，随后设置 6 位支付宝支付密码。",
+        "建议同时绑定 2 张不同发卡行或不同卡组织的免外币交易费（0% FTF）卡片作为主备卡，避免单卡触发境外风控。"
+      ],
+      "actionable_steps_en": [
+        "Download the official Alipay app before departing for China, switch to the English/international interface, and sign up with your overseas mobile number via SMS OTP.",
+        "Open Account > Settings > Account and Security to scan your passport data page and complete facial real-name verification.",
+        "Go to Account > Bank Cards > Add Bank Card and enter your overseas Visa, Mastercard, JCB, Discover, or Diners Club details.",
+        "Complete your issuing bank's 3D Secure or SMS verification prompt and set a 6-digit Alipay payment PIN.",
+        "Link two backup cards from different issuers or networks—ideally with 0% foreign transaction fees—so a single issuer block does not disrupt daily spending."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿落地后再临时首次注册支付宝：机场弱网或国际漫游短信延迟易导致注册验证失败。",
+        "部分小额消费虽支持简化验证，但未完成完整护照核验将面临更低交易限额或风控拦截。",
+        "除支付宝平台手续费规则外，发卡行自身可能加收 1%–3% 的境外交易费（Foreign Transaction Fee）。"
+      ],
+      "structured_facts": {
+        "supported_networks": [
+          "Visa",
+          "Mastercard",
+          "JCB",
+          "Discover",
+          "Diners Club"
+        ],
+        "chinese_bank_account_required": false,
+        "overseas_phone_supported": true,
+        "passport_verification_required_for_full_limits": true,
+        "p2p_transfer_supported_with_foreign_card": false,
+        "official_english_hotline": null
+      },
+      "sources": [
+        {
+          "url": "https://english.www.gov.cn/news/202403/15/content_WS65f3bcb1c6d0868f4e8e51b5.html",
+          "publisher": "The State Council of the PRC (english.www.gov.cn) / PBOC Guide",
+          "tier": "S1",
+          "excerpt": "PBOC Guide to Payment Services in China confirming overseas visitors can register Alipay with overseas phone numbers and link international bank cards."
+        },
+        {
+          "url": "https://english.bjchy.gov.cn/overseas-bank-cards-accepted-weixin-pay-and-alipay",
+          "publisher": "Beijing Chaoyang District Government Official Portal",
+          "tier": "S1",
+          "excerpt": "Lists Alipay supported overseas card networks (Visa, Mastercard, JCB, Discover, Diners Club) and 200 RMB fee waiver rule."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-BankingServices/20231215/fe3a293d065f40e0a7f740aa88edb050.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official municipal payment guide detailing Alipay international card linking steps for foreign visitors."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "supported_networks",
+        "official_english_hotline"
+      ]
+    },
+    {
+      "id": "services_channels.payments.wechat-pay-foreign-card-binding",
+      "domain": "services_channels",
+      "subtopic": "mobile_payments",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "微信支付（Weixin Pay）绑定境外银行卡流程与支持卡组织",
+      "title_en": "Linking International Bank Cards to WeChat Pay (Weixin Pay)",
+      "summary_zh": "微信支付（Weixin Pay）支持境外访客直接使用本国手机号注册微信并绑定境外发行的 Visa、Mastercard、American Express、JCB、Discover、Diners Club 及境外银联卡，适用于线下商户扫码、小程序点单及交通出行。",
+      "summary_en": "WeChat Pay (Weixin Pay) allows foreign travelers to register WeChat with an overseas phone number and bind foreign-issued Visa, Mastercard, American Express, JCB, Discover, Diners Club, and international UnionPay cards for merchant QR payments, mini-programs, and transit.",
+      "applicability": {
+        "who": "持有效外国护照及境外银行卡的来华短期旅客、商务人士及外籍常驻人员",
+        "when": "强烈建议出发前至少提前 1–2 周完成微信账号注册、实名与绑卡",
+        "conditions": [
+          "新注册微信账号有时需要已有资深微信用户协助扫码验证",
+          "启用 Pay and Services（服务）需在 Me > Settings > General > Tools 中开启或通过绑卡引导激活"
+        ],
+        "limitations": [
+          "绑定的境外卡不可用于个人对个人转账（Transfer）、发微信红包（Red Packet）或群收款",
+          "微信支付对境外卡执行独立的平台交易限额与风控策略，与国家监管上限不完全等同"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前安装 WeChat 并用本国手机号注册；若触发好友辅助验证，提前联系已使用微信的亲友或同事扫码确认。",
+        "打开 Me（我）> Services（服务）> Wallet（钱包）> Bank Cards（银行卡）> Add a Bank Card（添加银行卡）。",
+        "同意国际卡服务协议，按页面引导填写护照姓名、证件号、有效期并上传护照信息页完成身份验证。",
+        "输入 Visa、Mastercard、American Express、JCB、Discover 或 Diners Club 卡片信息并完成发卡行验证。",
+        "设置 6 位微信支付密码，并将该境外卡设为默认扣款方式。"
+      ],
+      "actionable_steps_en": [
+        "Install WeChat and register with your home mobile number well before departure; if prompted for security friend verification, ask an existing WeChat user to assist.",
+        "Navigate to Me > Services > Wallet > Bank Cards > Add a Bank Card.",
+        "Accept the international card service terms and submit your passport bio-page details and identity verification.",
+        "Enter your Visa, Mastercard, American Express, JCB, Discover, or Diners Club card details and finish issuer verification.",
+        "Set your 6-digit WeChat Pay PIN and confirm the card appears as an active payment source."
+      ],
+      "pitfalls_or_warnings": [
+        "刚注册的新微信号若立即高频大额支付，容易触发账号临时安全限制，建议出发前提前注册并保持正常使用记录。",
+        "与支付宝相比，微信支付明确支持 American Express（美国运通）卡绑定，是美运持卡人的优先渠道之一。",
+        "首次绑卡用户若享有临时免手续费活动（如首绑限时额度优惠），须以微信支付端内当期公告为准，不可假定永久有效。"
+      ],
+      "structured_facts": {
+        "supported_networks": [
+          "Visa",
+          "Mastercard",
+          "American Express",
+          "JCB",
+          "Discover",
+          "Diners Club",
+          "UnionPay International"
+        ],
+        "chinese_bank_account_required": false,
+        "overseas_phone_supported": true,
+        "p2p_transfer_supported_with_foreign_card": false,
+        "first_time_promo_fee_waiver": "Platform promotions vary by period; verify current banner inside WeChat Pay Wallet"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/specials/paymentservices/news/202505/t20250528_4100629.html",
+          "publisher": "Beijing Municipal Government Official Portal (english.beijing.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official payment service guide confirming WeChat Pay supports Visa, Mastercard, American Express, JCB, Discover, Diners Club, and UnionPay international cards."
+        },
+        {
+          "url": "https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html",
+          "publisher": "The State Council of the PRC (english.www.gov.cn)",
+          "tier": "S1",
+          "excerpt": "PBOC payment facilitation guidance covering Weixin Pay international card binding and identity verification."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "first_time_promo_fee_waiver"
+      ]
+    },
+    {
+      "id": "services_channels.payments.200-rmb-fee-waiver-rule",
+      "domain": "services_channels",
+      "subtopic": "fees_and_fx",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "支付宝/微信外卡支付单笔 ≤ ¥200 免 3% 手续费规则详解",
+      "title_en": "Alipay & WeChat Pay Foreign Card 3% Fee Waiver Rule (≤ RMB 200 per Transaction)",
+      "summary_zh": "支付宝与微信支付对绑定境外银行卡的消费实行统一阶梯费率：单笔消费金额 ≤ 200 元人民币时，免收平台 3% 国际卡服务费（0%）；单笔消费金额 > 200 元人民币时，对整笔交易金额收取 3% 平台服务费（并非仅对超出 200 元的部分收取）。",
+      "summary_en": "Both Alipay and WeChat Pay waive their 3% international card processing fee on any single transaction of RMB 200 or less (0% platform fee). If a single payment exceeds RMB 200, a 3% platform service fee applies to the entire transaction amount, not just the excess above RMB 200.",
+      "applicability": {
+        "who": "通过支付宝或微信支付使用境外银行卡付款的消费者",
+        "when": "适用于全中国内地支持外卡受理的线下/线上商户交易",
+        "conditions": [
+          "按单笔结算金额判定是否超过 200 元人民币，并非 200 元交易上限",
+          "确认输入支付密码前，付款页会明确展示是否收取 3% 服务费及具体金额"
+        ],
+        "limitations": [
+          "发卡行自行收取的境外交易费（FTF）及卡组织汇率点差不受此免除政策影响",
+          "平台如推出新户限时满减或提额免手续费促销，以当期 App 结算页显示为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "日常餐饮、地铁、打车、便利店等 ≤ 200 元的消费可放心直接用外卡版支付宝/微信支付，享受 0% 平台费。",
+        "支付超过 200 元的账单前，先查看确认支付界面的“Service Fee / 手续费”行，核对实际加收金额。",
+        "在大型酒店、商场或高价餐厅结账（明显超过 200 元）时，优先询问前台能否直接在 POS 机刷/挥实体 Visa/Mastercard 卡，避免叠加 3% 移动支付外卡服务费。",
+        "搭配发卡行本身 0% Foreign Transaction Fee 的旅行信用卡/多币种借记卡使用，避免 3% 平台费再叠加发卡行 2%–3% 外币费。"
+      ],
+      "actionable_steps_en": [
+        "Use linked foreign cards freely on everyday purchases at or below RMB 200 (metro, snacks, taxis, casual meals) to pay 0% platform fee.",
+        "Before entering your PIN on payments over RMB 200, inspect the confirmation screen line showing the exact 3% service fee.",
+        "For larger hotel folios, upscale dining, or mall purchases above RMB 200, ask whether the merchant's POS terminal accepts direct physical tap/swipe of your Visa or Mastercard to avoid the 3% wallet surcharge.",
+        "Pair Alipay/WeChat Pay with a home card that charges 0% foreign transaction fees so you do not stack issuer FX fees on top of the 3% platform fee."
+      ],
+      "pitfalls_or_warnings": [
+        "常见误区：单笔 201 元会被收取整笔的 3%（约 6.03 元），而不是只对超出 200 元的 1 元收 3%。",
+        "200 元是“免手续费门槛”而非“消费上限”，大额仍可支付只是会产生 3% 平台服务费。"
+      ],
+      "structured_facts": {
+        "fee_free_threshold_cny": 200,
+        "fee_rate_above_threshold_pct": 3.0,
+        "fee_calculation_basis": "entire_transaction_amount",
+        "issuer_ftf_waived": false
+      },
+      "sources": [
+        {
+          "url": "https://english.bjchy.gov.cn/overseas-bank-cards-accepted-weixin-pay-and-alipay",
+          "publisher": "Beijing Chaoyang District Government Official Portal",
+          "tier": "S1",
+          "excerpt": "Single transactions of 200 RMB or below using linked overseas bank cards on Alipay and WeChat Pay are exempt from the 3% international card service fee."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/specials/paymentservices/news/202505/t20250528_4100629.html",
+          "publisher": "Beijing Municipal Government Official Portal (english.beijing.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Confirms the 200 RMB single-transaction fee waiver threshold and 3% fee above 200 RMB for international cards linked to Chinese payment apps."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "fee_free_threshold_cny",
+        "fee_rate_above_threshold_pct"
+      ]
+    },
+    {
+      "id": "services_channels.payments.split-payment-200-rmb-tips",
+      "domain": "services_channels",
+      "subtopic": "fees_and_fx",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "超 ¥200 账单拆单避 3% 手续费实操与防风控经验",
+      "title_en": "Splitting Bills Over RMB 200 to Avoid the 3% Fee: Community Tips & Risk-Control Limits",
+      "summary_zh": "据海外旅客社区实测经验，在独立餐厅、小商户或手工店结账略高于 200 元时，经商家同意分 2 笔扫码可免除 3% 手续费；但自动化结算渠道无法拆单，且短时间内在同一商户连续高频拆单（如 1 分钟内连扫 3 笔以上 200 元）可能触发平台或发卡行反风控锁卡。",
+      "summary_en": "Travelers on r/chinatravel report that independent restaurants and small shops often allow splitting a bill slightly over RMB 200 into two separate QR scans to stay fee-free. However, automated checkouts cannot be split, and rapid-fire identical splits at the same merchant can trigger anti-fraud or structuring blocks.",
+      "applicability": {
+        "who": "使用外卡版支付宝/微信支付且希望减少 3% 服务费支出的自由行旅客",
+        "when": "单笔消费在 201–400 元区间的人工收银小商户场景",
+        "conditions": [
+          "须征得商家收银员明确同意，且商家支持手动输入金额或分单收款"
+        ],
+        "limitations": [
+          "本条目为海外旅客社区实操经验汇总，非支付宝/微信官方推荐规则；商家有权拒绝拆单",
+          "12306 火车票、滴滴打车、连锁超市自助收银、线上酒店预订等固定金额系统无法拆单",
+          "高频拆单可能触发平台风控或境外发卡行重复扣款拦截，需谨慎控制次数"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若在独立餐厅或个体商铺消费 250–380 元，可礼貌询问收银员“可以分开扫两次吗？（Can we split into two payments?）”。",
+        "拆单尽量控制在最多 2 笔（例如将 360 元拆为 180 + 180 元），避免 1 分钟内在同一商户连刷 3 笔及以上相同金额。",
+        "若多人同行，可由同行伙伴分别支付各自 ≤ 200 元的份额，或 1 笔用支付宝、1 笔用微信支付分散通道。",
+        "若金额明显较大（如 800 元以上），优先刷实体外卡 POS 机、付现金或直接接受 3% 服务费，勿强行拆成多笔 200 元以免账号被风控暂停。"
+      ],
+      "actionable_steps_en": [
+        "At independent restaurants or shops with totals around RMB 250–380, politely ask the cashier if you can split the bill into two separate scans.",
+        "Keep splits to at most two transactions (e.g., RMB 180 + RMB 180) rather than firing three or more rapid RMB 200 charges at the same terminal.",
+        "When traveling with companions, split across different people's accounts—or use Alipay for one half and WeChat Pay for the other.",
+        "For large bills (e.g., over RMB 800), ask to tap/swipe your physical card on a POS terminal, pay cash, or absorb the 3% fee rather than risking a wallet security freeze."
+      ],
+      "pitfalls_or_warnings": [
+        "社区多起案例显示：同一张外卡在 60 秒内对同一商户连续扫码 3 笔 200 元，极易被境外发卡行判为重复盗刷（duplicate fraud）而锁卡。",
+        "勿向收银排长队的连锁店或严格按单开票的商户强求拆单。"
+      ],
+      "structured_facts": {
+        "practical_split_cap_reported": 2,
+        "works_on_automated_checkouts": false,
+        "alternative_for_large_bills": [
+          "direct_pos_foreign_card",
+          "cash_cny"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1mdxji0/payment_fees_in_wechat_pay_for_more_than_200rmb/",
+          "publisher": "Reddit r/chinatravel (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Travelers share practical experience asking merchants to split bills above RMB 200 on WeChat Pay and Alipay to avoid the 3% surcharge."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1xx1kg3/alipay_pay_3_fee_if_200_rmb_or_more_transaction/",
+          "publisher": "Reddit r/chinatravel (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Discussion clarifying the 200 RMB threshold applies to the full transaction above 200 RMB and outlining when splitting works vs fails."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1wrxqvi/what_things_will_cost_me_over_200_rmb_per/",
+          "publisher": "Reddit r/travelchina (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Community breakdown of common travel expenses exceeding RMB 200 (hotels, high-speed trains, group dinners) and payment alternatives."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.payments.pboc-transaction-limits-tiers",
+      "domain": "services_channels",
+      "subtopic": "limits_and_compliance",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "外籍移动支付单笔/年累计交易限额（央行监管上限与平台实操差异）",
+      "title_en": "Foreign Mobile Payment Limits: PBOC Regulatory Ceiling vs. Platform-Specific Caps",
+      "summary_zh": "中国人民银行自 2024 年 3 月起将境外来华人员移动支付监管限额从单笔 1,000 美元、年累计 10,000 美元大幅提升至单笔 5,000 美元、年累计 50,000 美元；但支付宝与微信支付在实操中仍会依据护照实名等级及自身风控设定独立限额（例如微信外卡常见单笔限额低于监管上限），需以 App 实时额度页为准。",
+      "summary_en": "Since March 2024, the People's Bank of China (PBOC) raised the regulatory ceiling for foreign visitors' mobile payments from USD 1,000 to USD 5,000 per transaction and from USD 10,000 to USD 50,000 annually. In practice, Alipay and WeChat Pay still enforce their own verification tiers and internal risk limits, so travelers should verify their live in-app caps before large purchases.",
+      "applicability": {
+        "who": "使用境外银行卡绑定中国内地移动支付平台的大额消费或商务访客",
+        "when": "支付酒店房费、大额购物、展会服务或长途交通费用前",
+        "conditions": [
+          "享受高额交易上限必须先完成完整护照实名认证（简化免验身份仅适用于极小额消费）",
+          "单笔支付仍受发卡行自身单日/单笔信用额度制约"
+        ],
+        "limitations": [
+          "央行 5,000 / 50,000 美元为政策允许上限，不代表每个未充分核验账户或所有平台默认即刻放开至该数值",
+          "部分第三方资料及社区反馈显示微信支付外卡实操单笔/年额可能以人民币计价并低于 5,000 美元（如单笔约 ¥6,500、年累计约 ¥65,000 档位），具体以微信支付端内提示为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前务必在支付宝与微信支付内上传护照照片页并完成人脸识别，解锁完整实名额度。",
+        "计划支付超过 5,000 元人民币的单笔大额账单（如高端酒店押金/房费）时，优先在酒店前台刷实体 Visa/Mastercard 信用卡，不依赖扫码支付。",
+        "若在微信支付遇到单笔限额提示，可尝试改用支付宝或与酒店协商直接 POS 刷卡。",
+        "长期旅居或高频大额采购的外籍人士，持合规居留证件后应尽快开立中国内地银行借记卡，彻底脱离境外卡限额与 3% 手续费体系。"
+      ],
+      "actionable_steps_en": [
+        "Complete full passport scan and facial verification in both Alipay and WeChat Pay before travel to unlock full verified tiers.",
+        "For single charges above RMB 5,000 (such as upscale hotel stays or deposits), pay directly by physical Visa/Mastercard on a POS terminal rather than relying on QR wallets.",
+        "If WeChat Pay hits a lower single-transaction cap, switch to Alipay or request a direct card-terminal checkout.",
+        "Long-term residents holding eligible visas/residence permits should open a domestic Chinese debit account to move beyond foreign-card limits and the 3% surcharge."
+      ],
+      "pitfalls_or_warnings": [
+        "不要将央行政策上限误当成“免护照验证即可用”的默认额度；未完成护照实名的简化账户限额很低。",
+        "酒店预授权押金通常会占用发卡行信用额度数日至数周，建议实体信用卡与移动支付分开准备。"
+      ],
+      "structured_facts": {
+        "pboc_single_txn_limit_usd": 5000,
+        "pboc_annual_cumulative_limit_usd": 50000,
+        "pboc_previous_single_limit_usd": 1000,
+        "pboc_previous_annual_limit_usd": 10000,
+        "policy_effective_month": "2024-03",
+        "platform_wechat_practical_single_cap_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://english.www.gov.cn/news/202403/02/content_WS65e26742c6d0868f4e8e4881.html",
+          "publisher": "The State Council of the PRC (english.www.gov.cn)",
+          "tier": "S1",
+          "excerpt": "PBOC announcement raising single-transaction limit for foreigners using mobile payments from $1,000 to $5,000 and annual cumulative limit from $10,000 to $50,000."
+        },
+        {
+          "url": "https://govt.chinadaily.com.cn/s/202403/15/WS664b42af498ed2d7b7eae10f/pboc-releases-guide-to-payment-services-for-foreigners.html",
+          "publisher": "China Daily / Government Release",
+          "tier": "S2",
+          "excerpt": "Coverage of the PBOC Guide to Payment Services in China confirming streamlined verification for small payments and raised verified limits."
+        }
+      ],
+      "conflicts": [
+        "PBOC regulatory ceiling is USD 5,000 single / USD 50,000 annual, whereas several third-party guides report WeChat Pay enforcing internal RMB caps (e.g., RMB 6,500 single / RMB 65,000 annual depending on verification tier); exact live cap must be checked inside the WeChat Pay app."
+      ],
+      "needs_recheck_fields": [
+        "platform_wechat_practical_single_cap_cny"
+      ]
+    },
+    {
+      "id": "services_channels.payments.p2p-personal-qr-restrictions",
+      "domain": "services_channels",
+      "subtopic": "troubleshooting",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "外卡无法向个人收款码转账/发红包的原因与现场应对",
+      "title_en": "Why Foreign Cards Fail on Personal QR Codes & P2P Transfers (and On-Site Workarounds)",
+      "summary_zh": "根据大量旅客实测反馈，绑定境外银行卡的支付宝与微信支付仅限向已登记的“商业/商户收款码”付款；一旦扫描路边摊贩、私人导游或朋友的“个人收款码”或尝试发红包/个人转账，系统会直接拒付。可通过切换“被扫付款码”、换另一个支付 App 或备少量人民币现金解决。",
+      "summary_en": "Widely reported across r/chinatravel and r/China, foreign cards linked to Alipay or WeChat Pay only work for registered commercial/merchant QR codes. Scanning a personal QR code (street stalls, private drivers, friends) or sending P2P transfers/Red Packets is blocked due to card-network and AML rules.",
+      "applicability": {
+        "who": "仅绑定境外银行卡、账户内无人民币零钱余额的来华旅客",
+        "when": "在夜市小摊、菜市场、个体包车、民宿押金或与朋友 AA 拼账时",
+        "conditions": [
+          "商户码与个人码外观相似，往往在点击支付扣款时才提示不支持国际卡"
+        ],
+        "limitations": [
+          "本条目为社区高频避坑经验，具体哪些小微收款码被归类为“商户码”由支付平台动态判定",
+          "不建议向陌生人提供的个人微信号预付大额行程或酒店定金"
+        ]
+      },
+      "actionable_steps_zh": [
+        "遇到扫码提示“当前交易不支持使用国际银行卡”时，先判断对方是否出示了个人收款码，询问商家是否有“商家收款码”。",
+        "尝试反转扫码方向：打开你自己的支付宝/微信“付款码（Pay/Receive）”，让商家用扫码枪或手机扫你，部分小微商户在被扫通道下可正常通过外卡。",
+        "若微信支付被拒，立即换用支付宝扫码（或反向切换），两家平台对同一小微商户的签约状态可能不同。",
+        "随身常备 100–300 元小面额人民币现金（含 10/20/50 元纸币），专门兜底仅支持个人码的街边摊与偏远地区小店。",
+        "严禁通过聊天窗口里的个人收款码向酒店或代理预付定金，应要求走正规平台订单或到店 POS 机支付。"
+      ],
+      "actionable_steps_en": [
+        "When a scan returns an error stating international cards are unsupported, ask whether the vendor has a registered merchant QR code instead of a personal transfer code.",
+        "Reverse the scan flow: open your own dynamic 'Pay' barcode and let the vendor scan you, which routes through merchant acquiring and often succeeds at micro-merchants.",
+        "Switch between WeChat Pay and Alipay immediately, as a small vendor may hold a registered merchant account on one platform but only a personal code on the other.",
+        "Always carry RMB 100–300 in small physical notes as a fallback for cash-or-personal-QR street stalls and rural taxis.",
+        "Never pay hotel or tour deposits to a personal QR code sent via chat; insist on an official booking platform link or front-desk terminal."
+      ],
+      "pitfalls_or_warnings": [
+        "反复对个人码尝试外卡扣款可能引发发卡行风控拦截，试 1 次报错后应直接切换渠道或改用现金。",
+        "支付宝/微信余额（零钱）若收到合规亲友转入的人民币，用余额消费不受个人码外卡限制，但需先完成实名认证方可收款与使用余额。"
+      ],
+      "structured_facts": {
+        "merchant_qr_supported": true,
+        "personal_qr_p2p_supported": false,
+        "red_packet_supported_with_foreign_card": false,
+        "recommended_backup_cash_cny": "100-300"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/China/comments/1v3vxn3/why_your_wechat_pay_transfer_is_failing_the/",
+          "publisher": "Reddit r/China (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Explains why foreign credit cards linked to WeChat Pay fail on personal QR codes, P2P transfers, and Hongbao due to commercial-only restrictions."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1v3vuim/why_your_wechat_pay_transfer_is_failing_the/",
+          "publisher": "Reddit r/chinatravel (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Community troubleshooting on merchant QR vs personal QR errors and using cash or switching apps as workarounds."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.payments.declined-card-fraud-block-troubleshooting",
+      "domain": "services_channels",
+      "subtopic": "troubleshooting",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "外卡支付频遭拒付/发卡行风控锁卡与核验解锁排查清单",
+      "title_en": "Troubleshooting Foreign Card Declines, Home-Bank Fraud Blocks & Wallet Verification Freezes",
+      "summary_zh": "境外旅客在华连续支付数笔后偶发外卡全面拒付，常见原因有三类：境外发卡行将中国收单网关（Ant Group/Tenpay）误判为盗刷、漏收发卡行 App/短信 3D Secure 确认弹窗、或支付平台触发二次护照/人脸核验。出发前向发卡行报备行程并准备双卡双平台是最稳妥的防拒付方案。",
+      "summary_en": "When foreign cards suddenly fail even at legitimate merchants in China, community troubleshooting points to three root causes: home-bank automated fraud blocks on Chinese gateways (Ant/Tenpay), missed 3D Secure app/SMS prompts, or a secondary passport/selfie check inside Alipay/WeChat. Pre-notifying your bank and carrying backup cards across both apps prevents lockouts.",
+      "applicability": {
+        "who": "在华使用境外信用卡/借记卡通过支付宝、微信或实体 POS 消费的旅客",
+        "when": "出发前筹备期及在华突发连续支付失败时",
+        "conditions": [
+          "境外银行 App 推送或短信 OTP 需保证漫游数据或短信接收畅通"
+        ],
+        "limitations": [
+          "本条目为社区实测排障指南，各发卡行风控策略和 3DS 验证方式因国家与银行而异"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前通过本国银行 App 或客服登记赴华旅行报备（Travel Notice），并明确告知将在中国通过 Alipay / WeChat Pay 消费。",
+        "确保本国主卡手机号已开启国际短信接收（多数运营商海外收短信免费），或将发卡行 2FA 验证切换为手机银行 App 推送，防止卡死在 3D Secure 验证环节。",
+        "突发拒付时，先打开本国银行 App 查看是否有“确认该笔境外交易（Yes, this was me）”弹窗或短信待回复。",
+        "同步检查支付宝/微信站内消息，若提示需上传手持护照照或补拍护照原件做二次核验，立即按端内提示提交审核。",
+        "现场快速脱困：切换至第二张不同发卡行的备用卡、换用另一支付 App，或使用实体银行卡/备用现金先完成结账。"
+      ],
+      "actionable_steps_en": [
+        "Set a China travel notice with your home bank before departure and confirm that Alipay/WeChat Pay gateway charges are permitted.",
+        "Ensure your home SIM can receive international 2FA SMS (or enable in-app push approvals in your banking app) so 3D Secure challenges do not time out.",
+        "When a decline occurs, immediately check your home bank app or SMS for an automated fraud-confirmation prompt before retrying.",
+        "Check Alipay/WeChat in-app notifications for secondary identity verification requests (such as passport re-scan or selfie verification) and submit them promptly.",
+        "At the register, switch immediately to a backup card from a different bank, try the alternate wallet app, or pay with a physical card or backup CNY cash."
+      ],
+      "pitfalls_or_warnings": [
+        "首次拒付后切忌连续多次重复提交同一笔交易，连刷失败会升级发卡行永久冻卡或触发微信/支付宝风险保护。",
+        "若微信提示账户功能受限且需上传资料申诉，先仔细阅读提示是否仅限制转账功能而不影响正常消费。"
+      ],
+      "structured_facts": {
+        "top_decline_causes": [
+          "home_bank_fraud_block",
+          "missed_3ds_or_sms_otp",
+          "incomplete_passport_kyc",
+          "personal_qr_code_restriction"
+        ],
+        "recommended_backup_setup": "2_foreign_cards_different_issuers_across_both_alipay_and_wechat"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1okdndm/wechat_and_alipay_getting_declined_after_a_few/",
+          "publisher": "Reddit r/chinatravel (Community Troubleshooting)",
+          "tier": "S3",
+          "excerpt": "Travelers report sudden declines after several payments caused by home-bank fraud alerts, 3DS verification prompts, or Alipay/WeChat secondary verification."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1m1cvxu/has_anyone_else_had_this_issue_with_the/",
+          "publisher": "Reddit r/travelchina (Community Troubleshooting)",
+          "tier": "S3",
+          "excerpt": "Community reports on resolving wallet verification notices and differentiating transfer blocks from merchant payment ability."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.payments.refunds-fx-and-chargeback-rules",
+      "domain": "services_channels",
+      "subtopic": "refunds_and_disputes",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "外卡移动支付退款到账周期、3% 手续费退还与防拒付争议常识",
+      "title_en": "International Card Refund Timelines, 3% Service Fee Refund Rules & Chargeback Reality",
+      "summary_zh": "通过外卡版支付宝/微信完成消费后发生商家退款时，本金原路退回原境外银行卡，一般需 3–10 个工作日入账，并按退款当日汇率折算；平台手续费的退还规则依平台协议（全额退款常按比例退回平台服务费，但发卡行外币费与汇率差通常无法弥补）。因已公开披露 3% 手续费条款，直接向发卡行发起 Chargeback 拒付极难成功。",
+      "summary_en": "Refunds on foreign cards used via Alipay or WeChat Pay return to the original card, typically posting in 3–10 business days at the refund-date exchange rate. Platform fee handling follows gateway terms (full/partial refunds generally return proportional platform service fees on Alipay, though issuer foreign transaction fees and FX spread differences remain non-recoverable). Filing a bank chargeback over the disclosed 3% fee rarely succeeds.",
+      "applicability": {
+        "who": "在华使用外卡扫码消费后需要退货、取消门票/酒店或处理错扣账单的旅客",
+        "when": "发生商家退款、重复扣款或账单争议时",
+        "conditions": [
+          "须保留支付平台交易单号（Transaction ID）及商家退款凭证截图"
+        ],
+        "limitations": [
+          "跨境退款入账时长取决于卡组织与境外发卡行清算周期，无法实时到账",
+          "不同支付渠道与发卡行对退货手续费和外币费的退回政策存在差异，以结算账单与当期协议为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "申请退款后，要求商家通过原交易发起“原路退款（Original Refund）”，切勿接受现金私下折退却不留凭据，以免后续对账不清。",
+        "在支付宝/微信账单详情页截图保存商户订单号、平台交易号和“已退款（Refunded）”状态。",
+        "耐心等待 3–10 个工作日核对境外银行卡账单，注意入账金额可能因退款当日汇率波动出现微小差额。",
+        "若发生明显未交付服务或重复扣款，先通过支付宝/微信英文客服提交订单争议凭证，优先走平台调解；避免滥用银行 Chargeback 导致支付账号被永久风控封禁。"
+      ],
+      "actionable_steps_en": [
+        "Request an official original-path refund from the merchant through the payment platform and verify the 'Refunded' status inside your transaction record.",
+        "Save screenshots of the merchant order number, Alipay/WeChat transaction ID, and refund confirmation.",
+        "Allow 3–10 business days for the credit to appear on your overseas card statement, expecting minor variance from refund-date exchange rates.",
+        "For billing errors or undelivered goods, open a dispute with Alipay/WeChat English customer support first rather than immediately initiating a bank chargeback, which can permanently restrict your wallet account."
+      ],
+      "pitfalls_or_warnings": [
+        "因“不知情 3% 国际卡服务费”向发卡行提起拒付（Chargeback）通常会被驳回，且可能引发支付宝/微信账号封停或欠款冻结。",
+        "退款按退款日汇率计算，且发卡行原本收取的外币交易费往往不予退还。"
+      ],
+      "structured_facts": {
+        "typical_refund_posting_business_days": "3-10",
+        "refund_fx_rate_basis": "refund_processing_date",
+        "alipay_3pct_fee_refund_policy": "Proportional reimbursement under platform terms; verify live in-app refund receipt",
+        "issuer_ftf_typically_refunded": false
+      },
+      "sources": [
+        {
+          "url": "https://docs.alipayplus.com/alipayplus/alipayplus/integration_cashier_acq_unified/refund?version=durian",
+          "publisher": "Ant International / Alipay+ Official Documentation",
+          "tier": "S1",
+          "excerpt": "Official Alipay+ acquiring refund specification describing original-method refund processing and settlement rules."
+        },
+        {
+          "url": "https://english.bjchy.gov.cn/overseas-bank-cards-accepted-weixin-pay-and-alipay",
+          "publisher": "Beijing Chaoyang District Government Official Portal",
+          "tier": "S1",
+          "excerpt": "Notes Alipay international card 3% service fee policy and proportional fee reimbursement on refunds."
+        }
+      ],
+      "conflicts": [
+        "Official Alipay guidance notes proportional reimbursement of the 3% service fee upon refund, whereas some community/third-party summaries report the 3% fee or FX spread as effectively non-recoverable on certain platforms/issuers; travelers should inspect the exact refunded amount on their bank statement."
+      ],
+      "needs_recheck_fields": [
+        "alipay_3pct_fee_refund_policy"
+      ]
+    },
+    {
+      "id": "services_channels.payments.atm-cash-withdrawal-and-dcc",
+      "domain": "services_channels",
+      "subtopic": "atm_and_cash",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "外卡在中国 ATM 取现攻略：四大行选机、4/6 位密码与拒绝 DCC 陷阱",
+      "title_en": "Foreign Card ATM Withdrawals in China: Bank Selection, PIN Quirks & Declining DCC",
+      "summary_zh": "根据 Wikivoyage 与 Reddit 社区长期实测，外籍旅客使用境外 Visa/Mastercard 借记卡在华取现应优先选择中国银行（BOC）、工商银行（ICBC）、建设银行（CCB）或农业银行（ABC）带对应卡组织标识的 ATM；单笔上限常为 ¥2,500–¥3,000，且屏幕弹出货币转换提示时务必拒绝 DCC、选择以人民币（CNY）记账。",
+      "summary_en": "Per Wikivoyage and r/chinalife/r/shanghai reports, foreign Visa/Mastercard/Plus/Cirrus debit cards work most reliably at ATMs operated by China's 'Big Four' banks (Bank of China, ICBC, CCB, ABC) displaying matching network logos. Single withdrawals usually cap at RMB 2,500–3,000, and you should always decline Dynamic Currency Conversion (DCC) and choose CNY.",
+      "applicability": {
+        "who": "需要在华提取少量应急人民币现金的境外银行卡持卡人",
+        "when": "抵达机场或市区大银行网点需要备现时",
+        "conditions": [
+          "须先核对 ATM 机身贴标是否含 Visa/Plus、Mastercard/Cirrus、JCB 或 Amex 标识",
+          "发卡行须开通境外 ATM 取现权限"
+        ],
+        "limitations": [
+          "本条目为旅客社区汇总经验；不同银行支行单台 ATM 的单笔上限与是否收取本地机具费可能随时调整",
+          "农村信用社与地方小商业银行 ATM 普遍仅支持国内银联卡，外卡易被退卡"
+        ]
+      },
+      "actionable_steps_zh": [
+        "优先前往中国银行（BOC）或工商银行（ICBC）网点或国际机场到达大厅的 ATM，确认机具贴有你的卡组织徽标后再插卡。",
+        "选择 English 英文界面；若本国卡为 4 位 PIN 码，直接输入 4 位后按 Confirm/Enter（多数大行 ATM 支持 4 位直接确认；少数旧机具若强制 6 位，社区反映可在前面补 00 尝试，但若 1 次报错切勿连续试错以免吞卡）。",
+        "屏幕若询问是否按本国货币结算（Dynamic Currency Conversion / With Conversion），坚决选择“Without Conversion / Charge in CNY (RMB)”，由本国发卡行按卡组织汇率结算。",
+        "单笔取现一般控制在 2,500–3,000 元以内；日常应急备 500–1,000 元即可，无需携带过多现金。"
+      ],
+      "actionable_steps_en": [
+        "Use ATMs at Bank of China (BOC), ICBC, CCB, or ABC branches—or major airport arrival halls—and verify your card network sticker (Visa/Plus, Mastercard/Cirrus, JCB) before inserting the card.",
+        "Switch the screen to English; enter your normal 4-digit PIN and press Confirm/Enter (do not repeatedly guess alternate PIN formats after a rejection to avoid card retention).",
+        "If offered Dynamic Currency Conversion (billing in your home currency), always decline conversion and select billing in local CNY/RMB.",
+        "Keep single withdrawals within RMB 2,500–3,000 (or withdraw RMB 500–1,000 as an emergency cash buffer alongside mobile wallets)."
+      ],
+      "pitfalls_or_warnings": [
+        "接受 ATM 动态货币转换（DCC）按本国货币扣款通常会产生隐形高额汇率加成。",
+        "尽量使用境外借记卡而非信用卡在 ATM 取现，信用卡取现往往立即按高息计收预借现金费用。",
+        "连续输错密码或超时未取卡可能导致 ATM 吞卡，建议在银行营业时间于网点附设 ATM 取现，便于万一吞卡立即凭护照找大堂经理处理。"
+      ],
+      "structured_facts": {
+        "most_reliable_atm_banks": [
+          "Bank of China (BOC)",
+          "ICBC",
+          "China Construction Bank (CCB)",
+          "Agricultural Bank of China (ABC)"
+        ],
+        "typical_per_withdrawal_limit_cny": "2500-3000",
+        "dcc_recommendation": "always_decline_and_bill_in_cny",
+        "local_atm_operator_fee_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/China",
+          "publisher": "Wikivoyage (China Travel Guide)",
+          "tier": "S3",
+          "excerpt": "Practical guidance on foreign card ATM acceptance at major Chinese banks, cashless payment dominance, and emergency cash buffers."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1kli00a/can_use_an_international_bank_card_at_a_foreign/",
+          "publisher": "Reddit r/chinalife (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Travelers confirm Bank of China and ICBC ATMs work reliably with Visa/Mastercard, note 4-digit vs 6-digit PIN behavior, and advise avoiding rural banks."
+        },
+        {
+          "url": "https://www.reddit.com/r/shanghai/comments/1tsns9a/shanghai_atm_withdrawal/",
+          "publisher": "Reddit r/shanghai (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Reports per-transaction ATM withdrawal limits (~2,500–3,000 RMB) and choosing CNY over DCC."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "local_atm_operator_fee_cny"
+      ]
+    },
+    {
+      "id": "services_channels.payments.cash-exchange-customs-and-reexchange",
+      "domain": "services_channels",
+      "subtopic": "cash_and_fx_regulation",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外币兑换、出入境携带现金限额及离境未用完人民币兑回规则",
+      "title_en": "Currency Exchange, Customs Cash Carrying Limits & Re-Exchanging Unused RMB Before Departure",
+      "summary_zh": "根据中国海关与国家外汇管理局（SAFE）规定，进出境旅客每人每次可免申报携带人民币现钞不超过 20,000 元、外币现钞折合不超过 5,000 美元；境外个人保留原始银行兑换水单（24 个月内有效）可凭护照将未用完人民币兑回外币，无水单时市区银行每日限额等值 500 美元、离境机场关内每日限额等值 1,000 美元。",
+      "summary_en": "Under China Customs and SAFE regulations, travelers may carry up to RMB 20,000 in Chinese currency or foreign currency cash equivalent to USD 5,000 across the border without declaration. Unused RMB can be converted back into foreign currency with your passport and original exchange receipt (valid 24 months); without a receipt, daily limits are USD 500 equivalent at city banks or USD 1,000 equivalent at airport departure zones.",
+      "applicability": {
+        "who": "携带外币现钞入境兑换或在离境前需处理剩余人民币现钞的外籍旅客",
+        "when": "出入境通关、机场/银行柜台换汇及离境前结汇时",
+        "conditions": [
+          "办理外币现钞兑换及人民币兑回均须出示本人有效护照原件",
+          "大额结汇或无水单大额兑回需遵守银行反洗钱与外汇额度审核"
+        ],
+        "limitations": [
+          "机场特许外币兑换网点汇率点差或手续费通常高于市区商业银行网点",
+          "超过人民币 20,000 元现钞原则上不得随身携带出入境（并非简单申报即可放行）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出入境时将随身人民币现金控制在 20,000 元以内、外币现钞控制在等值 5,000 美元以内；若携带超额需主动走红色申报通道向海关申报。",
+        "在机场或中国银行等网点换汇后，务必妥善保管纸质《兑换水单（Exchange Receipt）》至少至离境。",
+        "若行程结束时有大量未用完人民币现钞，在离境前凭护照 + 原始兑换水单（24 个月内有效）在银行或机场兑换点按水单原额上限兑回。",
+        "若剩余人民币来自 ATM 取现而无兑换水单，可在市区银行凭护照按每日等值 500 美元上限、或在国际机场出境隔离区内按每日等值 1,000 美元上限兑回。"
+      ],
+      "actionable_steps_en": [
+        "Keep physical cash within RMB 20,000 and USD 5,000 equivalent in foreign currency when crossing Chinese borders; declare excess foreign currency at Customs red channels.",
+        "Always retain the original bank or exchange-booth receipt (兑换水单) until leaving China.",
+        "Present your passport and original exchange receipt (valid for 24 months) to reconvert unused RMB back into foreign currency up to the original exchanged amount.",
+        "Without a receipt (e.g., cash withdrawn from ATMs), you may reconvert up to USD 500 equivalent per day at city bank branches, or up to USD 1,000 equivalent per day at airside departure exchange counters."
+      ],
+      "pitfalls_or_warnings": [
+        "机场兑换柜台虽便捷但常收取单笔固定手续费且汇率较差，小额应急换汇后再用市区大行 ATM 或移动支付通常更划算。",
+        "不要将兑换水单随手丢弃，否则 ATM 取现以外的大额现金在离境时将受限于 1,000 美元无水单上限。"
+      ],
+      "structured_facts": {
+        "customs_rmb_cash_limit_cny": 20000,
+        "customs_fx_cash_no_declare_limit_usd": 5000,
+        "exchange_receipt_validity_months": 24,
+        "reexchange_no_receipt_city_daily_usd": 500,
+        "reexchange_no_receipt_airport_daily_usd": 1000
+      },
+      "sources": [
+        {
+          "url": "https://www.safe.gov.cn/en/2010/1230/714.html",
+          "publisher": "State Administration of Foreign Exchange (SAFE)",
+          "tier": "S1",
+          "excerpt": "Official SAFE individual foreign exchange rules specifying 24-month validity of exchange receipts and USD 500 / USD 1,000 daily reconversion caps without receipts."
+        },
+        {
+          "url": "https://english.www.gov.cn/news/202403/15/content_WS65f3bcb1c6d0868f4e8e51b5.html",
+          "publisher": "The State Council of the PRC (english.www.gov.cn) / PBOC",
+          "tier": "S1",
+          "excerpt": "Official PBOC payment guide detailing cash exchange outlets, RMB acceptance, and customs cash limits for foreign visitors."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.payments.ecny-digital-rmb-foreigners",
+      "domain": "services_channels",
+      "subtopic": "digital_rmb",
+      "cities": [
+        "shanghai",
+        "beijing",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "hangzhou",
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "数字人民币（e-CNY）外籍旅客注册、外卡充值与余额退回指南",
+      "title_en": "Setting Up the Official e-CNY (Digital RMB) App with an Overseas Phone & Foreign Card",
+      "summary_zh": "数字人民币（e-CNY）App 官方支持全球 210 多个国家和地区的手机号注册，外籍游客无需中国银行账户即可开立指定运营机构（如中国银行、工商银行等）的匿名/低等级电子钱包，并通过 Visa 或 Mastercard 随用随充，离境前可将钱包余额退回原外卡。",
+      "summary_en": "The official e-CNY app supports registration with mobile numbers from over 210 countries and regions. Foreign visitors can open a basic digital wallet through participating state banks (e.g., BOC, ICBC) without a local bank account, top up via Visa or Mastercard, and refund unused balances back to their foreign card before departing.",
+      "applicability": {
+        "who": "到访数字人民币试点城市的短期境外访客（可作为支付宝/微信之外的官方备用支付工具）",
+        "when": "抵达中国内地数字人民币试点城市后使用（部分海外应用商店区域下载或激活受地理位置影响）",
+        "conditions": [
+          "需下载官方“e-CNY（数字人民币）”App（iOS App Store 或 Google Play）",
+          "低等级匿名钱包有较低余额与单笔限额，大额使用需实名升级"
+        ],
+        "limitations": [
+          "线下商户普及度明显低于支付宝与微信支付，建议作为备用而非唯一支付手段",
+          "部分国家/地区应用商店账号或境外网络环境下可能遇到定位或试点地区限制"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在官方应用商店搜索下载“e-CNY”App，选择英文界面并使用本国手机号接收短信验证码注册。",
+        "点击 Open/Add e-CNY Wallets，选择支持境外外卡充值的运营银行（如中国银行 Bank of China、工商银行 ICBC 等）开立基础钱包。",
+        "在钱包管理页选择 Top Up（充值），绑定境外 Visa 或 Mastercard 卡按需小额充值（支持随用随充）。",
+        "在标有数字人民币（e-CNY）标识的商户、地铁或景点扫码付款。",
+        "行程结束离境前，在 App 内将未用完的钱包余额退回至原境外银行卡。"
+      ],
+      "actionable_steps_en": [
+        "Download the official 'e-CNY' app from the Apple App Store or Google Play and register using your overseas phone number via SMS OTP.",
+        "Tap 'Open/Add e-CNY Wallets' and select an authorized bank supporting international card top-ups (such as Bank of China or ICBC).",
+        "Fund the wallet on demand using a Visa or Mastercard via the top-up menu.",
+        "Scan or show your e-CNY QR code at merchants and transit points displaying the digital RMB logo.",
+        "Before leaving China, transfer any remaining unused e-CNY wallet balance back to your linked overseas bank card."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在未配置支付宝/微信支付的情况下仅依赖 e-CNY，小微商户及打车小程序绝大多数仍以支付宝/微信为主流。",
+        "留意单笔与余额限额，不要一次性超额充入不必要的大额资金。"
+      ],
+      "structured_facts": {
+        "overseas_phone_countries_supported": "210+",
+        "supported_topup_cards": [
+          "Visa",
+          "Mastercard"
+        ],
+        "chinese_bank_account_required": false,
+        "unused_balance_refundable_to_card": true
+      },
+      "sources": [
+        {
+          "url": "https://english.www.gov.cn/news/202403/18/content_WS65f82454c6d0868f4e8e534d.html",
+          "publisher": "The State Council of the PRC (english.www.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official guide on downloading the e-CNY app, signing up with mobile numbers from over 210 countries/regions, and topping up via Visa/Mastercard."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-PaymentMethods/20240313/6f4e58272f1a4cea9aec59c518915bdf.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Shanghai municipal guide explaining e-CNY wallet setup and foreign card funding for international visitors."
+        },
+        {
+          "url": "https://www.ehangzhou.gov.cn/2023-10/09/c_287161.htm",
+          "publisher": "Hangzhou Municipal Government Official Portal",
+          "tier": "S1",
+          "excerpt": "Confirms Visa and Mastercard recharge-before-use support for e-CNY wallets held by overseas visitors."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.payments.metro-contactless-tap-and-city-passes",
+      "domain": "services_channels",
+      "subtopic": "transit_and_prepaid_cards",
+      "cities": [
+        "beijing",
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京/上海地铁外卡直刷过闸与 Beijing Pass / Shanghai Pass 实体预付卡（含 TourCard 说明）",
+      "title_en": "Beijing & Shanghai Metro Contactless Foreign Card Tap-to-Ride, City Passes & Legacy TourCard Context",
+      "summary_zh": "北京地铁全网与上海地铁全网（含市域线及磁浮线）均已正式支持境外发行的非接 Visa、Mastercard、American Express、JCB 及银联卡直接挥卡过闸；此外两市分别推出可跨全国 300+ 交通联合城市刷地铁公交的实体预付卡 Beijing Pass 与 Shanghai Pass，适合偏好不绑定手机钱包或为老人/儿童备卡的旅客。",
+      "summary_en": "Both Beijing Subway and Shanghai Metro (including suburban rail and Maglev) officially support contactless tap-to-ride directly at turnstiles with overseas Visa, Mastercard, American Express, JCB, and UnionPay cards. For travelers preferring a physical prepaid card without mobile wallet binding, Beijing Pass and Shanghai Pass work on transit across 300+ China T-Union cities plus designated local attractions and shops.",
+      "applicability": {
+        "who": "到访北京、上海及跨城乘公交地铁的境外旅客（尤其适合无手机支付的老人、儿童或偏好实体卡者）",
+        "when": "全天候地铁运营时段及合作景区/商超营业时段",
+        "conditions": [
+          "直接挥卡过闸的外卡必须带有非接触式（Contactless）芯片标识并开通小额免密境外功能",
+          "进闸与出闸必须使用完全同一张实体卡或同一台手机钱包设备"
+        ],
+        "limitations": [
+          "Beijing Pass 与 Shanghai Pass 的交通联合功能全国 300+ 城市互通，但景区门票与商超消费仅限发卡城市指定商户",
+          "早期上海银行联合支付宝推出的 TourCard 虚拟预付卡虽曾用于弥补外卡受理缺口，现行官方指引已优先推荐直接绑定境外银行卡至支付宝/微信支付，避免额外预付充值手续费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在北京地铁或上海地铁（含磁浮线）进站时，认准支持银行卡闪付的闸机感应区，直接轻触带非接标识的 Visa/Mastercard/Amex/JCB 实体卡（上海地铁亦支持绑定合资格外卡的 Apple Pay 等手机钱包）进出站。",
+        "若希望使用实体预付卡，可在北京首都/大兴机场“Beijing Service”柜台或指定地铁站购买 Beijing Pass，或在浦东/虹桥机场及上海指定地铁站购买 Shanghai Pass（最高储值 1,000 元，按 10 元整数倍充值）。",
+        "注意实体预付卡遗失不挂失，建议按行程分次适度充值。",
+        "除刷外卡/实体卡外，也可直接在支付宝“出行（Transport）”模块申领各城市电子公交地铁码，无需实体卡片。"
+      ],
+      "actionable_steps_en": [
+        "At Beijing Subway or Shanghai Metro gates, tap any contactless-enabled Visa, Mastercard, Amex, JCB, or UnionPay card directly on the reader—and always tap out with the exact same card or device.",
+        "To use a physical prepaid pass instead, purchase a Beijing Pass at PEK/PKX service desks or designated subway stations, or a Shanghai Pass at PVG/SHA airport counters or designated metro stations (top up in RMB 10 increments up to RMB 1,000).",
+        "Load modest balances as needed because physical city passes are non-refundable if lost.",
+        "Alternatively, activate the Transport QR code inside Alipay linked to your foreign card for city transit nationwide."
+      ],
+      "pitfalls_or_warnings": [
+        "进站刷实体卡、出站改刷同卡号 Apple Pay 会被闸机视为不同介质导致扣费异常，务必“同卡同设备进出”。",
+        "不要盲目先开通带充值服务费的虚拟预付卡（如旧版 TourCard 方案），先测试直接绑卡至支付宝/微信，单笔 ≤ 200 元可享 0% 平台费。"
+      ],
+      "structured_facts": {
+        "beijing_metro_tap_networks": [
+          "Visa",
+          "Mastercard",
+          "American Express",
+          "JCB",
+          "UnionPay"
+        ],
+        "shanghai_metro_tap_networks": [
+          "Visa",
+          "Mastercard",
+          "American Express",
+          "JCB",
+          "UnionPay"
+        ],
+        "beijing_pass_tunion_cities": "300+",
+        "shanghai_pass_tunion_cities": "330+",
+        "shanghai_pass_max_balance_cny": 1000
+      },
+      "sources": [
+        {
+          "url": "https://wb.beijing.gov.cn/en/express/202508/t20250828_4186027.html",
+          "publisher": "Foreign Affairs Office of Beijing Municipal Government (wb.beijing.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Confirms full Beijing Subway contactless acceptance for Visa, Mastercard, American Express, JCB, and UnionPay cards."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250627/d8f21f2e7d3b45a5b03757e35039b806.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Announces Shanghai Metro full-network contactless foreign bank card tap-to-ride across urban rail and Maglev."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/specials/beijingservice/pek/trafficone/",
+          "publisher": "Beijing Municipal Government Official Portal",
+          "tier": "S1",
+          "excerpt": "Official Beijing Pass guide detailing purchase at airport/subway stations and nationwide transit interoperability."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-Transportation/20251011/632be9c7566740d68d16f6777eef7a70.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Shanghai Pass overview covering transit in 330+ cities, local attractions, and top-up rules."
+        },
+        {
+          "url": "https://render.alipay.com/p/c/k0mtcsgi/1572520436172.html",
+          "publisher": "Alipay Official Page",
+          "tier": "S1",
+          "excerpt": "Alipay TourCard / international prepaid card program reference issued with Bank of Shanghai."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

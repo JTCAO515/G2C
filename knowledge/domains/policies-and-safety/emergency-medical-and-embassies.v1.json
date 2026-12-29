@@ -1,0 +1,1230 @@
+{
+  "version": 1,
+  "domain": "policies_safety",
+  "pack_id": "kb05-emergency-medical-and-embassies",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "policies_safety.emergency.china-emergency-hotlines-110-120-119-122-12367",
+      "domain": "policies_safety",
+      "subtopic": "emergency_hotlines",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国紧急求助与官方服务电话全景（110 / 120 / 119 / 122 / 12367 / 12345）",
+      "title_en": "China Emergency & Public Service Hotlines (110, 120, 119, 122, 12367, 12345)",
+      "summary_zh": "中国内地紧急救助电话全国免费直拨（多数手机无本地 SIM 卡亦可拨打紧急号）：110 公安报警（盗抢、纠纷、人身安全危机）；120 医疗急救救护车（全国公共急救主网络；北京另设 999 辅助急救线，但全国统一首选 120）；119 火警与灾害救援；122 道路交通事故报警（有伤员须同步拨 120）；12367 国家移民管理局 24 小时中英双语出入境政策与紧急咨询热线；12345 各地政务服务便民热线（北上广深等大城市提供多语种人工转接，用于非紧急市政/消费求助）。",
+      "summary_en": "China's toll-free emergency numbers can be dialed directly from phones nationwide: 110 for Police (crime, theft, threats, personal safety); 120 for Medical Ambulance (primary nationwide public emergency medical network; Beijing also has 999, but 120 is standard nationwide); 119 for Fire and Rescue; 122 for Traffic Accidents (call 120 too if anyone is injured); 12367 for the 24/7 bilingual (Chinese/English) National Immigration Administration hotline; and 12345 for municipal citizen/visitor service hotlines (multilingual support available in major cities such as Beijing and Shanghai for non-emergency issues).",
+      "applicability": {
+        "who": "所有在中国内地旅行或居留的外籍旅客",
+        "when": "7×24 小时全天候紧急或政务求助场景",
+        "conditions": [
+          "直接拨打短号（无需加拨 +86 或区号，如在内地手机号/本地漫游手机拨打）",
+          "在语言不通的危急场合，迅速向身旁酒店前台、保安、地铁工作人员或路人求助代报精准中文位置"
+        ],
+        "limitations": [
+          "110/120/119/122 接警中心以中文为主；北上广深等一线城市常设外语坐席或翻译转接，但二三线城市与郊县不保证实时英语接听",
+          "12367 提供 24 小时中英双语服务，但仅处理移民出入境咨询，不代替 110/120 紧急派警派车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵华前把 `110`（公安）、`120`（急救）、`119`（火警）、`122`（交警）、`12367`（移民局中英双语）存入手机通讯录并记在纸质应急卡上。",
+        "突发危及生命的急症立即拨打 `120`，清晰报出所在地的中文地址或让身旁酒店人员/路人接过电话报门牌号与附近地标。",
+        "遇治安事件或失窃立即拨打 `110`，并记住用手机打开地图展示当前精确中文路名。"
+      ],
+      "actionable_steps_en": [
+        "Save 110 (Police), 120 (Ambulance), 119 (Fire), 122 (Traffic), and 12367 (NIA 24/7 bilingual) in your phone and on a backup paper card before arriving.",
+        "For life-threatening medical emergencies, dial 120 immediately and either read your Chinese address or hand the phone to a nearby hotel clerk, security guard, or bystander to give the exact location.",
+        "For theft, assault, or urgent safety incidents, dial 110 and have your current Chinese street address ready on a map screen."
+      ],
+      "pitfalls_or_warnings": [
+        "不要拨打 911 或 999（除北京 999 外全国急救号为 120），以免延误黄金抢救时间。",
+        "切勿在非紧急状态下占用 110/120 线路；签证、住宿登记及护照遗失流程咨询请拨 `12367`。"
+      ],
+      "structured_facts": {
+        "police": "110",
+        "ambulance_medical": "120",
+        "beijing_secondary_medical": "999",
+        "fire_rescue": "119",
+        "traffic_accident": "122",
+        "immigration_24_7_bilingual": "12367",
+        "municipal_non_emergency_hotline": "12345"
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-EmergencyNumbers/20241210/cbc5280b9f96440a93234bfc5e0c1023.html",
+          "publisher": "International Services Shanghai",
+          "tier": "S1",
+          "excerpt": "Official directory of China's emergency numbers: 110 Police, 120 Ambulance, 119 Fire, 122 Traffic, and municipal support hotlines."
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
+          "publisher": "National Immigration Administration (NIA English)",
+          "tier": "S1",
+          "excerpt": "Official reference to the 24/7 bilingual NIA 12367 service platform and hotline."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.emergency.police-report-receipt-and-language-escalation",
+      "domain": "policies_safety",
+      "subtopic": "emergency_police_report",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍旅客遭遇失窃、纠纷或事故时 110 报案与索取《报警回执》实操指引",
+      "title_en": "Filing a 110 Police Report in China & Obtaining a Police Receipt for Insurance or Passport Claims",
+      "summary_zh": "外籍旅客在华遭遇财物失窃、护照遗失、诈骗、人身侵害或交通事故时，应立即拨打 110 或前往事发地辖区公安派出所（若发生在火车站/列车上则前往车站铁路派出所，发生在机场则前往机场公安）报案。完成登记后，务必向民警索取加盖派出所公章的纸质《报警回执》（受案回执/报案证明），该文件既是后续向出入境管理部门申办《护照报失证明》的前置凭证，也是向海外旅行保险公司理赔失窃财物的必需证明。",
+      "summary_en": "If a foreign visitor experiences theft, passport loss, fraud, assault, or a traffic incident in China, dial 110 immediately or go to the local Public Security Bureau police station (派出所) covering the incident location (railway police for train stations/trains, airport police for airports). Always request an official stamped Police Report Receipt (报警回执 / 受案回执)—this receipt is mandatory both for applying for a Passport Loss Confirmation at Exit-Entry Administration and for filing overseas travel insurance claims.",
+      "applicability": {
+        "who": "在华遭遇财物失窃、遗失证件、安全威胁或事故的外籍旅客",
+        "when": "事发后第一时间",
+        "conditions": [
+          "须向案发地/遗失地有管辖权的派出所报案，而非事后跨城回另一城市才报案",
+          "提供尽可能准确的案发时间、地点、涉事车牌/订单号或丢失物品清单"
+        ],
+        "limitations": [
+          "基层派出所不一定全天候配备流利英语民警，可借助翻译软件、酒店前台协助或在大型城市拨打 110/12345 申请外语翻译支持",
+          "若遇拘留或重大刑事/人身安全事件，外籍公民依法有权要求通知本国驻华使领馆提供领事探视与协助"
+        ]
+      },
+      "actionable_steps_zh": [
+        "确认安全后立即拨打 110 或步行至事发地所属派出所（在滴滴/出租车遗失物品时同步保留订单截图与车牌号）。",
+        "配合警方做笔录时核对护照号、姓名拼写及丢失物品明细无误，离开前务必领取带公章的《报警回执》并拍照留存电子备份。",
+        "如涉证件遗失，携《报警回执》推进后续出入境管理处《护照报失证明》与驻华使领馆补证流程；如涉财物理赔，保留回执原件给保险公司。"
+      ],
+      "actionable_steps_en": [
+        "Once safe, dial 110 or visit the police station with jurisdiction over where the loss/incident occurred (bring ride-hailing trip screenshots or plate numbers if lost in a car).",
+        "Check that your passport number, spelling of your name, and itemized lost property are accurately recorded, and obtain the stamped Police Report Receipt (报警回执) before leaving.",
+        "Photograph the receipt immediately; use it for Exit-Entry passport loss confirmation and/or travel insurance claims."
+      ],
+      "pitfalls_or_warnings": [
+        "不要离开事发城市几天后再异地报案，异地派出所往往因无管辖权无法出具原案发地失窃/遗失证明。",
+        "如果语言障碍导致无法读懂中文笔录，签字前务必要求通过翻译确认内容完全准确。"
+      ],
+      "structured_facts": {
+        "emergency_police_number": "110",
+        "key_document_name_zh": "报警回执 / 受案回执",
+        "key_document_name_en": "Stamped Police Report Receipt",
+        "jurisdiction_rule": "File with the police station covering the incident/loss location (or railway/airport police if on rail/air property)"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/quickguideservices/foreignerswholostpassportinbeijing/index.html",
+          "publisher": "Beijing Municipal Government English Portal",
+          "tier": "S1",
+          "excerpt": "Official guide confirming immediate reporting to the local police station where loss occurred to obtain a police loss receipt."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-EmergencyNumbers/20241210/cbc5280b9f96440a93234bfc5e0c1023.html",
+          "publisher": "International Services Shanghai",
+          "tier": "S1",
+          "excerpt": "Official Shanghai public safety and 110 police reporting guidance for international visitors."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.medical.public-hospital-imc-access-and-billing-guide",
+      "domain": "policies_safety",
+      "subtopic": "medical_hospital_imc_general",
+      "cities": ["national", "beijing", "shanghai", "guangzhou", "shenzhen", "chengdu", "hangzhou"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国三甲医院国际医疗部（IMC）就诊挂号、急诊分流与费用结算须知（非诊疗建议）",
+      "title_en": "Accessing Public Tier-3 Hospital International Medical Departments (IMC) & Emergency Rooms (Logistics Only)",
+      "summary_zh": "中国一线与新一线核心城市的大型公立三甲医院大多设有“国际医疗部 / 国际医疗中心（IMC / IMD）”，配备双语/多语种医护导诊、预约制独立诊区，并对接多家国际商业医疗保险直付（Direct Billing）或提供英文发票与病历摘要供事后理赔。重要分流原则：1）危及生命的急性创伤、胸痛、呼吸困难或昏迷应立即拨打 120 或直奔医院 24 小时急诊科（Emergency Department），切勿等待国际部工作日预约；2）非危急不适可通过国际医疗部英文电话或官方微信公众号预约，就诊务必携带本人护照原件与商业保险卡；3）中国公立医院普遍实行“先缴费、后检查/治疗”，国际部普遍支持银联/Visa/Mastercard、支付宝、微信及人民币现金。本条目仅为就医流程与公开入口指南，绝不提供任何疾病诊断或用药建议。",
+      "summary_en": "Major Grade-3 Class-A public hospitals in China's gateway cities operate dedicated International Medical Departments/Centers (IMC/IMD) offering bilingual care, appointment-based clinics, international credit card/mobile payment acceptance, and either direct billing with partner insurers or official English invoices/summaries for reimbursement. Key triage rule: for life-threatening emergencies, dial 120 or go directly to the 24/7 Emergency Department rather than waiting for an IMC weekday appointment. Bring your original passport and travel insurance details; Chinese hospitals generally require upfront payment before tests or procedures unless insurer direct billing is pre-confirmed. Logistics guide only—no clinical, diagnostic, or medication advice.",
+      "applicability": {
+        "who": "在华需要就医的外籍短期旅客及外派人员",
+        "when": "非危急门诊预约（多为工作日白天）或 24 小时急诊求助",
+        "conditions": [
+          "挂号、开具医疗发票及保险理赔文件均须出示本人有效护照原件",
+          "拟使用国际商保直付（Direct Billing）时，就诊前须先致电医院国际部及保险公司确认是否在合作直付名单内"
+        ],
+        "limitations": [
+          "多数公立医院国际医疗部夜间或周末不开放普通门诊，夜间突发急症应直接前往三甲医院 24 小时急诊科或拨打 120",
+          "本条目严格仅提供公开医院入口与行政结算流程，不涉及任何临床诊疗或药品选择建议"
+        ]
+      },
+      "actionable_steps_zh": [
+        "区分紧急程度：危急情况立刻拨打 `120` 或直赴最近三甲医院 24 小时急诊；非危急不适优先致电所在城市三甲医院国际医疗部预约英语门诊。",
+        "携护照原件、海外保险单号及直付卡（如有）、既往病史/过敏史英文摘要前往就诊。",
+        "挂号前台主动告知“需要用于海外保险理赔的英文版诊断证明、收费明细清单与正式医院发票（Fapiao）”，离院前核对姓名与护照号一致。"
+      ],
+      "actionable_steps_en": [
+        "Triage first: for severe or life-threatening symptoms, call 120 or go directly to a Tier-3 hospital's 24/7 Emergency Room; for non-emergency care, book an appointment at a Tier-3 IMC.",
+        "Bring your original passport, travel insurance policy/direct-billing card, and a written summary of any allergies or medical history.",
+        "Tell the registration desk upfront that you need official stamped hospital receipts (fapiao), itemized bills, and an English medical summary for insurance reimbursement."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在突发高危急症时等待国际部次日预约或耗费数小时寻找英文诊所，第一时间拨打 120 或去最近三甲医院急诊。",
+        "国际部诊费高于公立普通门诊，无商保直付时需先自行垫付并留好全部正式发票回执再向海外保险公司报销。"
+      ],
+      "structured_facts": {
+        "emergency_ambulance_number": "120",
+        "passport_required_for_registration": true,
+        "upfront_payment_standard_without_direct_billing": true,
+        "insurance_claim_documents": ["official stamped hospital invoice (fapiao)", "itemized billing statement", "medical summary"],
+        "logistics_only_no_clinical_advice": true
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/quickguideservices/medicalguide/index.html",
+          "publisher": "Beijing Municipal Government English Portal",
+          "tier": "S1",
+          "excerpt": "Official English medical guide for foreigners on passport registration, international medical departments, payment methods (cards/Alipay/WeChat/direct billing), and emergency access."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-Hospitals/index.html",
+          "publisher": "International Services Shanghai",
+          "tier": "S1",
+          "excerpt": "Official Shanghai directory of Tier-3 public hospitals offering international medical services and multilingual clinics."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.medical.beijing-tier3-hospital-imc-pumch-and-cjfh",
+      "domain": "policies_safety",
+      "subtopic": "medical_hospital_imc_city",
+      "cities": ["beijing"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京三甲医院国际医疗部公开入口：北京协和医院与中日友好医院",
+      "title_en": "Beijing Tier-3 Hospital International Medical Departments: PUMCH & China-Japan Friendship Hospital",
+      "summary_zh": "北京两家具代表性的国家顶级公立三甲医院国际医疗部公开入口如下（仅提供官方公开地址、预约电话与官网入口，不提供任何诊疗或用药建议）：1）北京协和医院国际医疗部（PUMCH International Medical Services）：东单院区位于北京市东城区王府井帅府园一号（西单院区位于西城区大木仓胡同 41 号），官方预约咨询电话 +86-10-69156699，官网 `https://www.pumch.cn/en/medical_care.html`；2）中日友好医院国际部（China-Japan Friendship Hospital International Department）：位于北京市朝阳区樱花园东街 2 号，国际部前台电话 +86-10-84205121，官网 `https://www.zryhyy.com.cn/`。另有北京朝阳医院、北京友谊医院、北大人民医院等亦在北京市政府英文官网医疗名录中设有国际医疗部。",
+      "summary_en": "Two flagship Grade-3 Class-A public hospital International Medical Departments in Beijing (public directory and booking logistics only—no clinical advice): (1) Peking Union Medical College Hospital (PUMCH) International Medical Services — Dongdan Main Campus at No. 1 Shuaifuyuan, Wangfujing, Dongcheng District (Xidan Campus at No. 41 Damucang Hutong, Xicheng District), appointment line +86-10-69156699, official English portal https://www.pumch.cn/en/medical_care.html; (2) China-Japan Friendship Hospital International Department — No. 2 Yinghuayuan East Street, Chaoyang District, international desk +86-10-84205121, website https://www.zryhyy.com.cn/. Additional Beijing public IMDs (such as Chao-yang Hospital and Friendship Hospital) are listed on the official Beijing municipal portal.",
+      "applicability": {
+        "who": "在北京需要通过公立三甲医院国际医疗部预约就诊或查官方入口的外籍旅客",
+        "when": "非危急预约就诊请先致电确认出诊时段；危急情况直接拨打 120 或前往 24 小时急诊",
+        "conditions": [
+          "须携带有效护照原件，部分热门科室需提前电话或通过医院官方渠道预约"
+        ],
+        "limitations": [
+          "具体门诊排班、节假日值班与直付保险清单动态调整，出发前务必致电医院国际部确认",
+          "严禁将本条作为任何医学诊疗建议，危及生命急症立即拨打 120"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在王府井/市中心区域就医可优先致电北京协和医院国际医疗部（+86-10-69156699）确认门诊时段与预约方式。",
+        "在朝阳区/使馆区附近可致电中日友好医院国际部（+86-10-84205121）或通过北京市政府英文门户查看完整涉外三甲医院名录。",
+        "夜间或紧急状况直接拨打 120 并前往就近三甲医院 24 小时急诊大厅。"
+      ],
+      "actionable_steps_en": [
+        "Near central Beijing/Wangfujing, call PUMCH International Medical Services (+86-10-69156699) to check clinic availability and booking requirements.",
+        "Near Chaoyang/embassy districts, call China-Japan Friendship Hospital International Department (+86-10-84205121) or consult Beijing's official municipal hospital directory.",
+        "For urgent after-hours care or emergencies, call 120 or go straight to a 24/7 hospital Emergency Department."
+      ],
+      "pitfalls_or_warnings": [
+        "协和医院分东单与西单院区，打车或预约时务必确认所挂科室所属院区。",
+        "切勿轻信医院门口无证“黄牛挂号”，一切通过医院官方电话、官网或医院官方微信公众号预约。"
+      ],
+      "structured_facts": {
+        "hospitals": [
+          {
+            "name_zh": "北京协和医院国际医疗部",
+            "name_en": "Peking Union Medical College Hospital (PUMCH) International Medical Services",
+            "address_zh": "北京市东城区帅府园一号（东单院区）；西城区大木仓胡同41号（西单院区）",
+            "address_en": "No. 1 Shuaifuyuan, Wangfujing, Dongcheng District, Beijing (Dongdan Campus)",
+            "phone": "+86-10-69156699",
+            "official_url": "https://www.pumch.cn/en/medical_care.html",
+            "hours": null
+          },
+          {
+            "name_zh": "中日友好医院国际部",
+            "name_en": "China-Japan Friendship Hospital International Department",
+            "address_zh": "北京市朝阳区樱花园东街2号",
+            "address_en": "No. 2 Yinghuayuan East Street, Chaoyang District, Beijing",
+            "phone": "+86-10-84205121",
+            "official_url": "https://www.zryhyy.com.cn/zryh/c100007/lxfs.shtml",
+            "hours": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.pumch.cn/en/medical_care.html",
+          "publisher": "Peking Union Medical College Hospital (Official)",
+          "tier": "S1",
+          "excerpt": "Official PUMCH English medical care page listing Dongdan/Xidan campus addresses and international appointment hotline +86-10-69156699."
+        },
+        {
+          "url": "https://www.pumch.cn/en/detail/43294.html",
+          "publisher": "Peking Union Medical College Hospital (Official)",
+          "tier": "S1",
+          "excerpt": "Official PUMCH International Medical Services overview."
+        },
+        {
+          "url": "https://www.zryhyy.com.cn/zryh/c100007/lxfs.shtml",
+          "publisher": "中日友好医院官网",
+          "tier": "S1",
+          "excerpt": "中日友好医院官方联系方式页面：北京市朝阳区樱花园东街 2 号，国际部联系电话 +86-10-84205121。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/quickguideservices/medicalguide/majormedicalinstitutions/",
+          "publisher": "Beijing Municipal Government English Portal",
+          "tier": "S1",
+          "excerpt": "Official directory of major Beijing Tier-3 public hospitals with International Medical Departments."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["hospitals.phone", "hospitals.hours"]
+    },
+    {
+      "id": "policies_safety.medical.shanghai-tier3-hospital-imc-huashan-and-ruijin",
+      "domain": "policies_safety",
+      "subtopic": "medical_hospital_imc_city",
+      "cities": ["shanghai"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海三甲医院国际医疗部公开入口：华山医院国际医疗中心与瑞金医院国际医疗部",
+      "title_en": "Shanghai Tier-3 Hospital International Medical Departments: Huashan & Ruijin Hospitals",
+      "summary_zh": "上海两家核心公立三甲医院国际医疗部公开入口如下（仅限官方机构入口与就医物流指引，不含任何诊疗/用药建议）：1）复旦大学附属华山医院国际医疗中心（Huashan Hospital Worldwide Medical Center）：上海市静安区乌鲁木齐中路 12 号 1 号楼 8 层，官网 `https://www.huashan.org.cn/`（注：静安总院国际医疗部以成人综合科室为主，常规不含儿科与产科）；2）上海交通大学医学院附属瑞金医院国际医疗部（Ruijin Hospital International Medical Department）：上海市黄浦区瑞金二路 197 号，官网 `https://www.rjh.com.cn/`，支持官方微信公众号“瑞金医院国际医疗部”及现场护照自助机预约。完整涉外医院名录可查上海市政府英文官网 `https://english.shanghai.gov.cn/en-Hospitals/index.html`。",
+      "summary_en": "Two leading Grade-3 Class-A public hospital International Medical Departments in central Shanghai (directory and access logistics only—no clinical advice): (1) Fudan University Huashan Hospital Worldwide Medical Center — 8F, Building 1, No. 12 Middle Wulumuqi Road, Jing'an District, website https://www.huashan.org.cn/ (note: the Jing'an main campus international clinic focuses on adult specialties and does not typically cover pediatrics or OB/GYN); (2) Ruijin Hospital International Medical Department — No. 197 Ruijin 2nd Road, Huangpu District, website https://www.rjh.com.cn/, bookable via its official WeChat account or passport self-service kiosks. See Shanghai's official directory at https://english.shanghai.gov.cn/en-Hospitals/index.html.",
+      "applicability": {
+        "who": "在上海需要通过公立三甲医院国际医疗部就诊的外籍旅客",
+        "when": "非危急预约就诊先核对官网/预约号；危急情况直接拨打 120 或去最近三甲急诊",
+        "conditions": [
+          "携带护照原件，若带儿童或需产科就诊请提前致电确认目标院区是否开设对应国际门诊"
+        ],
+        "limitations": [
+          "两院国际部具体分机直拨电话与各时段营业时间在本次核查中存在多版本口径，建议通过医院官网或上海市政府英文医疗名录页实时核对后再拨打",
+          "不提供任何医疗诊疗建议"
+        ]
+      },
+      "actionable_steps_zh": [
+        "前往前打开上海市政府官方英文医疗名录 `https://english.shanghai.gov.cn/en-Hospitals/index.html` 或华山/瑞金官网核对最新国际部预约电话与接诊科室。",
+        "携护照原件前往静安区乌鲁木齐中路 12 号（华山）或黄浦区瑞金二路 197 号（瑞金）国际医疗部。",
+        "如系夜间突发急症或儿童紧急状况，直接拨打 120 或前往就近开设 24 小时对应急诊的三甲医院。"
+      ],
+      "actionable_steps_en": [
+        "Verify current IMC appointment numbers and open departments via https://english.shanghai.gov.cn/en-Hospitals/index.html or the official Huashan/Ruijin websites before traveling.",
+        "Bring your physical passport to No. 12 Middle Wulumuqi Rd (Huashan) or No. 197 Ruijin 2nd Rd (Ruijin).",
+        "For after-hours emergencies or urgent pediatric cases, dial 120 or go directly to a 24/7 Emergency Department with the relevant specialty."
+      ],
+      "pitfalls_or_warnings": [
+        "华山医院静安总院国际医疗部通常不含儿科和妇产科，携儿童就诊前务必先电话确认合适医院。",
+        "打车前往时同时备好准确中文院区与门牌号（瑞金二路 197 号 / 乌鲁木齐中路 12 号），避免被司机送到郊区分院。"
+      ],
+      "structured_facts": {
+        "hospitals": [
+          {
+            "name_zh": "复旦大学附属华山医院国际医疗中心",
+            "name_en": "Huashan Hospital Affiliated to Fudan University – Worldwide Medical Center",
+            "address_zh": "上海市静安区乌鲁木齐中路12号1号楼8层",
+            "address_en": "8F, Building 1, No. 12 Middle Wulumuqi Road, Jing'an District, Shanghai",
+            "phone": null,
+            "official_url": "https://www.huashan.org.cn/",
+            "hours": null
+          },
+          {
+            "name_zh": "上海交通大学医学院附属瑞金医院国际医疗部",
+            "name_en": "Ruijin Hospital – International Medical Department",
+            "address_zh": "上海市黄浦区瑞金二路197号",
+            "address_en": "No. 197 Ruijin 2nd Road, Huangpu District, Shanghai",
+            "phone": null,
+            "official_url": "https://www.rjh.com.cn/",
+            "hours": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-Hospitals/index.html",
+          "publisher": "International Services Shanghai",
+          "tier": "S1",
+          "excerpt": "Official Shanghai Municipal Government hospital portal listing Huashan Hospital, Ruijin Hospital, and other international medical services."
+        },
+        {
+          "url": "https://www.huashan.org.cn/",
+          "publisher": "复旦大学附属华山医院官网",
+          "tier": "S1",
+          "excerpt": "华山医院官方网站及主院区公开就诊入口。"
+        },
+        {
+          "url": "https://www.rjh.com.cn/",
+          "publisher": "上海交通大学医学院附属瑞金医院官网",
+          "tier": "S1",
+          "excerpt": "瑞金医院官方网站及国际医疗部公开就诊入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["hospitals.phone", "hospitals.hours"]
+    },
+    {
+      "id": "policies_safety.medical.guangzhou-tier3-hospital-imc-fahsysu",
+      "domain": "policies_safety",
+      "subtopic": "medical_hospital_imc_city",
+      "cities": ["guangzhou"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "广州三甲医院国际医疗部公开入口：中山大学附属第一医院国际医疗中心",
+      "title_en": "Guangzhou Tier-3 Hospital International Medical Center: First Affiliated Hospital of Sun Yat-sen University",
+      "summary_zh": "广州核心公立三甲医院国际医疗部公开入口：中山大学附属第一医院国际医疗中心（The First Affiliated Hospital of Sun Yat-sen University – International Medical Center），位于广东省广州市越秀区中山二路 58 号，医院英文官网公开预约总机为 +86-20-87332200（转分机 8225），官方英文指引页 `https://www.fahsysu.org.cn/en/basic/5855`。危急情况请直接拨打 120 或前往 24 小时急诊科；本条目仅提供公开机构与预约通道信息，不含任何诊疗或用药建议。",
+      "summary_en": "Flagship Grade-3 Class-A public hospital International Medical Center in Guangzhou (directory logistics only—no clinical advice): The First Affiliated Hospital of Sun Yat-sen University (FAH-SYSU) International Medical Center, located at No. 58 Zhongshan Second Road, Yuexiu District, Guangzhou. Official switchboard +86-20-87332200 (ext. 8225); official English service guide at https://www.fahsysu.org.cn/en/basic/5855. For life-threatening emergencies, call 120 or proceed directly to the 24/7 Emergency Department.",
+      "applicability": {
+        "who": "在广州（如广交会商旅或观光期间）需要公立三甲涉外医疗服务的外籍旅客",
+        "when": "非危急预约请提前致电确认；危急状况直拨 120",
+        "conditions": [
+          "携带护照原件与保险凭证，预约前核实分院院区（越秀总院位于中山二路 58 号）"
+        ],
+        "limitations": [
+          "国际医疗中心接诊时段与分机安排可能随节假日微调，到院前请先致电确认",
+          "不提供任何医疗诊断或用药建议"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前致电 +86-20-87332200（转 8225）或打开官网英文页 `https://www.fahsysu.org.cn/en/basic/5855` 核对国际医疗中心预约流程与开放时段。",
+        "告知出租车/网约车前往“越秀区中山二路 58 号中山一院”。",
+        "携护照原件挂号并索取正式发票与就诊小结供保险理赔。"
+      ],
+      "actionable_steps_en": [
+        "Call +86-20-87332200 (ext. 8225) or check https://www.fahsysu.org.cn/en/basic/5855 to confirm IMC hours and appointment availability.",
+        "Direct your taxi or ride-hail to No. 58 Zhongshan Second Road, Yuexiu District (中山一院).",
+        "Bring your passport to register and collect official stamped receipts for travel insurance."
+      ],
+      "pitfalls_or_warnings": [
+        "中山大学附属医院在广州有多家（中山一院、中山二院、中山三院等），注意准确核对“中山大学附属第一医院（越秀区中山二路 58 号）”。"
+      ],
+      "structured_facts": {
+        "hospitals": [
+          {
+            "name_zh": "中山大学附属第一医院国际医疗中心",
+            "name_en": "The First Affiliated Hospital of Sun Yat-sen University – International Medical Center",
+            "address_zh": "广东省广州市越秀区中山二路58号",
+            "address_en": "No. 58 Zhongshan Second Road, Yuexiu District, Guangzhou, Guangdong",
+            "phone": "+86-20-87332200 ext. 8225",
+            "official_url": "https://www.fahsysu.org.cn/en/basic/5855",
+            "hours": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.fahsysu.org.cn/en/basic/5855",
+          "publisher": "The First Affiliated Hospital of Sun Yat-sen University (Official)",
+          "tier": "S1",
+          "excerpt": "Official English hospital page listing No. 58 Zhongshan Second Road, Yuexiu District, Guangzhou and appointment phone +86-20-87332200 ext. 8225."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["hospitals.hours"]
+    },
+    {
+      "id": "policies_safety.medical.shenzhen-tier3-hospital-imc-hku-szh",
+      "domain": "policies_safety",
+      "subtopic": "medical_hospital_imc_city",
+      "cities": ["shenzhen"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳三甲医院国际医疗中心公开入口：香港大学深圳医院国际医疗中心（IMC）",
+      "title_en": "Shenzhen Tier-3 Hospital International Medical Center: HKU-Shenzhen Hospital (HKU-SZH IMC)",
+      "summary_zh": "深圳面向国际与跨境旅客的公立三甲代表机构为香港大学深圳医院（The University of Hong Kong-Shenzhen Hospital, HKU-SZH）及其国际医疗中心（IMC），地址位于广东省深圳市福田区海园一路 1 号，官方网站英文入口 `https://www.hku-szh.org/en/`，医院官方总咨询电话 +86-755-86913333（香港政府长者医疗券公开页面核验；IMC 预约专线请以医院官网最新公告为准）。该院引入港式管理模式并提供多语种服务及跨境商保对接。危急情况立即拨打 120 或直赴 24 小时急诊科；本条目仅限机构入口与行政须知，不含任何医疗/用药建议。",
+      "summary_en": "Shenzhen's flagship public Grade-3 Class-A hospital for international and cross-border visitors is The University of Hong Kong-Shenzhen Hospital (HKU-SZH) and its International Medical Center (IMC), located at No. 1 Haiyuan 1st Road, Futian District, Shenzhen. Official English website: https://www.hku-szh.org/en/; general hospital inquiry line +86-755-86913333 (verified via official HK government contact page; check the hospital website for direct IMC booking hours/lines). For life-threatening emergencies, dial 120 or go directly to the 24/7 Emergency Department. Directory logistics only—no clinical advice.",
+      "applicability": {
+        "who": "在深圳（含经香港西九龙/福田/罗湖/深圳湾口岸入境的国际商旅人士）需要三甲涉外医疗服务者",
+        "when": "非危急就医提前预约；危急情况直拨 120",
+        "conditions": [
+          "持有效护照原件预约挂号，若需国际商业保险直付须事先在官网或电话确认合作保险公司"
+        ],
+        "limitations": [
+          "国际医疗中心（IMC）直拨预约分机及具体各科室开诊时段须以 `https://www.hku-szh.org/en/` 实时信息为准",
+          "严禁视本条为任何诊疗建议"
+        ]
+      },
+      "actionable_steps_zh": [
+        "访问 `https://www.hku-szh.org/en/` 或拨打医院总机 +86-755-86913333 查询国际医疗中心（IMC）最新预约方式与英语门诊安排。",
+        "前往深圳市福田区海园一路 1 号（地铁深圳湾公园站附近）并携带护照原件及保险信息。",
+        "突发危急急症直接拨打 `120` 或直赴医院急诊科。"
+      ],
+      "actionable_steps_en": [
+        "Check https://www.hku-szh.org/en/ or call +86-755-86913333 to confirm current IMC booking instructions and clinic hours.",
+        "Go to No. 1 Haiyuan 1st Road, Futian District, Shenzhen (near Shenzhen Bay Park Metro Station) with your passport and insurance card.",
+        "Call 120 or proceed straight to the 24/7 Emergency Department for urgent/severe conditions."
+      ],
+      "pitfalls_or_warnings": [
+        "HKU-SZH 同时设有普通公立全科门诊（按预约分诊制运行）与国际医疗中心（IMC，较高诊费但双语预约与商保直付更便利），挂号前注意区分。"
+      ],
+      "structured_facts": {
+        "hospitals": [
+          {
+            "name_zh": "香港大学深圳医院国际医疗中心（IMC）",
+            "name_en": "The University of Hong Kong-Shenzhen Hospital (HKU-SZH) – International Medical Center",
+            "address_zh": "广东省深圳市福田区海园一路1号",
+            "address_en": "No. 1 Haiyuan 1st Road, Futian District, Shenzhen, Guangdong",
+            "phone_general": "+86-755-86913333",
+            "phone_imc_direct": null,
+            "official_url": "https://www.hku-szh.org/en/",
+            "hours": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.hku-szh.org/en/",
+          "publisher": "The University of Hong Kong-Shenzhen Hospital (Official)",
+          "tier": "S1",
+          "excerpt": "Official English portal of HKU-SZH covering hospital departments and International Medical Center (IMC) entry."
+        },
+        {
+          "url": "https://www.hcv.gov.hk/en/shenzhen/contact.html",
+          "publisher": "Hong Kong SAR Government (Health Care Voucher Scheme Official Contact)",
+          "tier": "S1",
+          "excerpt": "Official government listing verifying HKU-SZH Futian District location and general inquiry phone +86-755-86913333."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["hospitals.phone_imc_direct", "hospitals.hours"]
+    },
+    {
+      "id": "policies_safety.medical.chengdu-tier3-hospital-imc-west-china",
+      "domain": "policies_safety",
+      "subtopic": "medical_hospital_imc_city",
+      "cities": ["chengdu"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "成都三甲医院国际医疗中心公开入口：四川大学华西医院",
+      "title_en": "Chengdu Tier-3 Hospital International Medical Center: West China Hospital, Sichuan University",
+      "summary_zh": "成都及西南地区最高级别公立三甲医院国际医疗入口为四川大学华西医院（West China Hospital, Sichuan University）国际医疗中心，主院区地址为四川省成都市武侯区国学巷 37 号，官网 `https://www.wchscu.cn/`。医院官网公开涉外急诊联系电话 +86-28-85422776（具体国际部常规预约分机与出诊时间请以医院官网最新公告为准）。危急状况直接拨打 120 或前往 24 小时急诊科；本条目仅为公开就医入口信息，严禁作为任何临床诊疗或用药建议。",
+      "summary_en": "Southwest China's flagship Grade-3 Class-A public hospital for international patients is West China Hospital, Sichuan University in Chengdu, located at No. 37 Guoxue Alley, Wuhou District, Chengdu (official website https://www.wchscu.cn/). Official hospital notices list +86-28-85422776 for international emergency contact (verify routine IMC appointment numbers and clinic schedules via the official portal). For life-threatening emergencies, dial 120 or go straight to the 24/7 Emergency Room. Directory logistics only—no clinical advice.",
+      "applicability": {
+        "who": "在成都或经四川中转川西/重庆行程中需三甲涉外医疗服务的外籍旅客",
+        "when": "非危急预约提前核实官网排班；危急情况直拨 120",
+        "conditions": [
+          "携带护照原件及保险单，华西医院主院区位于武侯区国学巷 37 号（另设有温江、上锦、天府等分院，切勿走错院区）"
+        ],
+        "limitations": [
+          "国际医疗中心非急诊门诊预约分机及具体商保直付名单须在到院前通过官网或现场确认",
+          "不含任何医疗诊疗或药物建议"
+        ]
+      },
+      "actionable_steps_zh": [
+        "优先查看华西医院官网 `https://www.wchscu.cn/` 获取最新国际医疗中心预约通道；涉外紧急联络可致电 +86-28-85422776 或直接拨打 120。",
+        "打车前往时明确告知司机“武侯区国学巷 37 号华西医院主院区”。",
+        "携护照原件办理就诊，并在缴费窗口索要正规发票与费用清单用于旅行险理赔。"
+      ],
+      "actionable_steps_en": [
+        "Check https://www.wchscu.cn/ for current International Medical Center booking rules; for urgent international inquiries call +86-28-85422776 or dial 120 directly.",
+        "Tell your driver specifically 'No. 37 Guoxue Alley, Wuhou District (West China Hospital Main Campus)' to avoid branch campuses.",
+        "Register with your original passport and keep official stamped receipts and billing statements for insurance reimbursement."
+      ],
+      "pitfalls_or_warnings": [
+        "华西医院日常就诊人流量极大，非急症切勿盲目直接去普通大厅排长队，应先通过官网核实国际医疗部预约流程。",
+        "注意区分华西医院（综合医院）与华西第二医院（妇产/儿童专科医院）以及华西口腔医院，同属四川大学但分处不同楼栋/院区。"
+      ],
+      "structured_facts": {
+        "hospitals": [
+          {
+            "name_zh": "四川大学华西医院（国际医疗中心）",
+            "name_en": "West China Hospital, Sichuan University (International Medical Center)",
+            "address_zh": "四川省成都市武侯区国学巷37号",
+            "address_en": "No. 37 Guoxue Alley, Wuhou District, Chengdu, Sichuan",
+            "phone_emergency_intl": "+86-28-85422776",
+            "phone_imc_booking": null,
+            "official_url": "https://www.wchscu.cn/About_Us.html",
+            "hours": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.wchscu.cn/About_Us.html",
+          "publisher": "West China Hospital, Sichuan University (Official)",
+          "tier": "S1",
+          "excerpt": "Official hospital English overview confirming main campus address at No. 37 Guoxue Alley, Wuhou District, Chengdu."
+        },
+        {
+          "url": "https://www.wchscu.cn/details/50466.html",
+          "publisher": "West China Hospital, Sichuan University (Official)",
+          "tier": "S1",
+          "excerpt": "Official hospital notice citing +86-28-85422776 for international emergency contact."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["hospitals.phone_imc_booking", "hospitals.hours"]
+    },
+    {
+      "id": "policies_safety.medical.hangzhou-tier3-hospital-imc-srrsh-and-zju1",
+      "domain": "policies_safety",
+      "subtopic": "medical_hospital_imc_city",
+      "cities": ["hangzhou"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "杭州三甲医院国际医疗部公开入口：浙大邵逸夫医院与浙大一院",
+      "title_en": "Hangzhou Tier-3 Hospital International Medical Centers: Sir Run Run Shaw Hospital & ZJU First Hospital",
+      "summary_zh": "杭州面向外籍旅客的两家核心公立三甲医院国际医疗公开入口为：1）浙江大学医学院附属邵逸夫医院（Sir Run Run Shaw Hospital, SRRSH）国际医疗中心/国际保健中心，庆春主院区位于杭州市上城区庆春东路 3 号，官网 `https://www.srrsh.com/`，长期采用国际化医院管理模式，提供多语种门诊预约及国际商业保险直付对接；2）浙江大学医学院附属第一医院（浙大一院）国际保健中心及涉外医疗平台，官网 `https://www.zy91.com/`。由于两院均设多院区且国际部预约电话与接诊排班随院区动态调整，出发前务必通过官网或酒店协助确认准确院区与实时预约热线；危急状况立即拨打 120。本条目严守非诊疗红线，不含任何医疗/用药建议。",
+      "summary_en": "Two flagship Grade-3 Class-A public hospitals with international medical services in Hangzhou (directory logistics only—no clinical advice): (1) Sir Run Run Shaw Hospital (SRRSH), Zhejiang University School of Medicine — International Healthcare Center, Qingchun Main Campus at No. 3 East Qingchun Road, Shangcheng District, official site https://www.srrsh.com/, well known for internationally aligned hospital operations, multilingual care, and commercial insurance direct-billing support; (2) The First Affiliated Hospital, Zhejiang University School of Medicine (FAHZU), official site https://www.zy91.com/. Both operate multiple campuses—confirm the exact campus, appointment line, and clinic hours on their official sites before going. For emergencies, dial 120 immediately.",
+      "applicability": {
+        "who": "在杭州需要公立三甲涉外医疗服务的外籍旅客",
+        "when": "非危急就医提前经官网预约；危急情况直拨 120",
+        "conditions": [
+          "携护照原件挂号并事先核实院区（邵逸夫医院分庆春、钱塘等院区；浙大一院分庆春、总部一期/余杭、之江等院区）"
+        ],
+        "limitations": [
+          "本次核查仅确认官方主站及邵逸夫庆春院区主址，未直接从医院官方页面核实到最新国际部直拨分机与营业时间，相关字段标为 null 待人工复核",
+          "不提供任何医疗诊断、处方或用药建议"
+        ]
+      },
+      "actionable_steps_zh": [
+        "通过官网 `https://www.srrsh.com/`（邵逸夫医院）或 `https://www.zy91.com/`（浙大一院）或请酒店前台协助查询最新国际保健中心预约热线与所在院区。",
+        "确认院区地址（如邵逸夫庆春主院区：杭州市上城区庆春东路 3 号）后携护照原件及保险单前往。",
+        "遇到急性重病或外伤，立即拨打 `120` 或前往就近三甲医院 24 小时急诊科。"
+      ],
+      "actionable_steps_en": [
+        "Verify the current International Healthcare Center phone line and target campus on https://www.srrsh.com/ or https://www.zy91.com/ (or ask your hotel concierge to call ahead).",
+        "Bring your physical passport and insurance policy to the confirmed campus (e.g., SRRSH Qingchun Campus at No. 3 East Qingchun Road).",
+        "Dial 120 immediately or head to a 24/7 Emergency Department for severe or urgent medical incidents."
+      ],
+      "pitfalls_or_warnings": [
+        "杭州两家浙大附属三甲医院均在郊区（钱塘区、余杭区等）建有大型分院，打车务必核实准确院区名称，避免误跑 30 公里外分院。"
+      ],
+      "structured_facts": {
+        "hospitals": [
+          {
+            "name_zh": "浙江大学医学院附属邵逸夫医院（国际医疗中心/国际保健中心）",
+            "name_en": "Sir Run Run Shaw Hospital (SRRSH), Zhejiang University School of Medicine",
+            "address_zh": "浙江省杭州市上城区庆春东路3号（庆春院区）",
+            "address_en": "No. 3 East Qingchun Road, Shangcheng District, Hangzhou (Qingchun Campus)",
+            "phone": null,
+            "official_url": "https://www.srrsh.com/",
+            "hours": null
+          },
+          {
+            "name_zh": "浙江大学医学院附属第一医院（国际保健中心）",
+            "name_en": "The First Affiliated Hospital, Zhejiang University School of Medicine (FAHZU)",
+            "address_zh": null,
+            "address_en": null,
+            "phone": null,
+            "official_url": "https://www.zy91.com/",
+            "hours": null
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.srrsh.com/",
+          "publisher": "浙江大学医学院附属邵逸夫医院官网",
+          "tier": "S1",
+          "excerpt": "邵逸夫医院官方网站及多院区涉外医疗/国际保健中心公开入口。"
+        },
+        {
+          "url": "https://www.zy91.com/",
+          "publisher": "浙江大学医学院附属第一医院官网",
+          "tier": "S1",
+          "excerpt": "浙大一院官方网站及国际保健中心公开入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["hospitals.phone", "hospitals.hours", "hospitals[1].address_zh"]
+    },
+    {
+      "id": "policies_safety.emergency.lost-passport-3-step-replacement-and-exit-visa",
+      "domain": "policies_safety",
+      "subtopic": "emergency_lost_passport",
+      "cities": ["national", "beijing", "shanghai"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍旅客在华护照遗失/被盗全流程应急处置（报案→补证→补办停留签证方能离境）",
+      "title_en": "Lost or Stolen Foreign Passport in China: Mandatory 3-Step Police, Embassy & Exit-Entry Procedure",
+      "summary_zh": "外籍旅客在中国内地遗失或被盗护照后，绝不能仅凭使领馆新发的应急旅行证件直接去机场离境——必须依次完成三道法定程序：1）立即向遗失地公安派出所报案取得《报警回执》，并前往当地市级公安机关出入境管理部门开具官方《护照报失证明》（同时确认有效住宿登记）；2）携《护照报失证明》、身份备份材料与证件照联系本国驻华使领馆申请补发新护照或紧急旅行证件（ETD/归国渡航书）；3）拿到新证件后，必须回到中国公安出入境管理部门（PSB Exit-Entry Administration）为新证件补办中国停留签证/出境签证（通常须在报失证明注明的 30 日有效期内完成），贴签后方可合法出境。",
+      "summary_en": "If your foreign passport is lost or stolen in mainland China, you CANNOT fly out with only an embassy-issued emergency travel document—you must complete a mandatory three-step legal sequence: (1) report the loss immediately at the local police station for a stamped Police Receipt, then obtain an official 'Confirmation of Reporting the Loss of Passport' (护照报失证明) from the municipal Public Security Bureau (PSB) Exit-Entry Administration (with valid accommodation registration); (2) apply at your country's embassy or consulate in China for a replacement passport or Emergency Travel Document (ETD); (3) return to the Chinese PSB Exit-Entry Administration with your new document to transfer/issue a Chinese stay/exit visa (generally within the 30-day validity window of the loss confirmation) before airport departure.",
+      "applicability": {
+        "who": "在中国内地遗失、损毁或被盗抢护照的所有外籍旅客",
+        "when": "发现护照丢失后立即启动（整个三步流程通常需数个工作日，务必及时改签国际航班）",
+        "conditions": [
+          "步骤二（使领馆补证）与步骤三（中国公安出入境补办签证/停留证件）缺一不可",
+          "须确保最近一晚酒店/住所的 24 小时住宿登记凭证在手（补办报失证明与停留签证时必查）"
+        ],
+        "limitations": [
+          "没有中国出入境管理部门在新证件上补发的有效停留/出境签证（即使原本是免签入境），机场边检将无法放行离境",
+          "各地出入境办证受理时长（一般约 5–7 个工作日，紧急情况可说明申请加急由官方裁定）以当地公安出入境部门现场答复为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "第 1 步（公安报案与报失证明）：立即到遗失地派出所拿《报警回执》，并向入住酒店打印住宿登记单，随后携带回执、住宿登记与护照首页复印件/照片到当地公安局出入境管理大厅开具《护照报失证明》（同时可拨 `12367` 确认地址）。",
+        "第 2 步（使领馆补证）：联系本国驻华大使馆或最近领区总领馆预约加急办理新护照或紧急旅行证件（ETD）。",
+        "第 3 步（出入境补办停留/离境签证）：拿到使领馆新证件后立刻赴当地公安出入境管理大厅，提交新证件与《护照报失证明》申请补发停留签证/出境许可；取回贴签新证件后再前往机场离境。"
+      ],
+      "actionable_steps_en": [
+        "Step 1 (Police & Loss Confirmation): Get a stamped Police Report Receipt at the local police station, request your hotel's accommodation registration slip, and visit the municipal PSB Exit-Entry office for a 'Confirmation of Reporting the Loss of Passport' (call 12367 for bilingual directions).",
+        "Step 2 (Embassy/Consulate): Contact your country's embassy or nearest consulate in China to obtain a replacement passport or Emergency Travel Document (ETD).",
+        "Step 3 (Chinese Exit/Stay Visa): Take your new travel document and loss confirmation back to Chinese PSB Exit-Entry Administration to obtain a stay/exit visa before attempting to board your departure flight."
+      ],
+      "pitfalls_or_warnings": [
+        "最大误区：拿到大使馆紧急旅行证件（ETD）后直接打车去机场试图离境——因为新证件上没有入境章与中国停留许可，边检会当场拦下导致直接误机！",
+        "护照报失证明通常注明 30 日有效窗口，逾期未办妥新证件及停留手续可能触发非法居留处罚。"
+      ],
+      "structured_facts": {
+        "mandatory_steps_count": 3,
+        "step_1": "Local Police Receipt + Municipal PSB Exit-Entry Passport Loss Confirmation (护照报失证明)",
+        "step_2": "Home Embassy/Consulate Replacement Passport or Emergency Travel Document (ETD)",
+        "step_3": "Chinese PSB Exit-Entry Stay/Exit Visa Issuance on New Document",
+        "loss_confirmation_typical_window_days": 30,
+        "can_exit_china_with_embassy_etd_alone": false,
+        "bilingual_guidance_hotline": "12367"
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147428/n147498/n147780/n147970/c159250/content.html",
+          "publisher": "National Immigration Administration (NIA English)",
+          "tier": "S1",
+          "excerpt": "Official NIA procedure for foreigners who lose their passports in China, requiring local PSB Exit-Entry reporting, embassy reissuance, and stay/exit visa re-application."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/quickguideservices/foreignerswholostpassportinbeijing/index.html",
+          "publisher": "Beijing Municipal Government English Portal",
+          "tier": "S1",
+          "excerpt": "Step-by-step official guide on Police report, Passport Loss Confirmation, Embassy replacement, and PSB visa reissuance."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-VisaApplication/20240614/c021075430d44ecab87e871289c99c82.html",
+          "publisher": "International Services Shanghai",
+          "tier": "S1",
+          "excerpt": "Official Shanghai Exit-Entry guide noting the 30-day window and mandatory stay-permit transfer onto replacement travel documents."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.emergency.embassy-us-china-consular-assistance",
+      "domain": "policies_safety",
+      "subtopic": "emergency_embassy_consular",
+      "cities": ["beijing", "shanghai", "guangzhou", "shenyang", "wuhan"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "美国驻华使领馆领事保护与美国公民紧急求助官方入口",
+      "title_en": "U.S. Embassy & Consulates in China: Official Emergency Consular Assistance",
+      "summary_zh": "美国公民在华遭遇护照遗失/被盗、住院、被拘留、严重事故或突发危机，可通过美国驻华大使馆及上海、广州、沈阳、武汉总领事馆美国公民服务处（ACS）获取领事协助。美国驻北京大使馆地址：北京市朝阳区安家楼路 55 号（100600），工作时间及非工作时间 24 小时紧急电话均为 `+86-10-8531-4000`，电子邮箱 `BeijingACS@state.gov`；美国国务院全球海外紧急领保 24 小时热线为 `+1-202-501-4444`。官网紧急服务页：`https://china.usembassy-china.org.cn/services/emergency-contact/`。",
+      "summary_en": "U.S. citizens facing emergencies in China (lost/stolen passport, hospitalization, arrest/detention, crime, or crisis) can contact American Citizen Services (ACS) at the U.S. Embassy in Beijing or Consulates General in Shanghai, Guangzhou, Shenyang, and Wuhan. U.S. Embassy Beijing: No. 55 An Jia Lou Road, Chaoyang District, Beijing 100600; 24/7 emergency & main phone +86-10-8531-4000; email BeijingACS@state.gov. Global 24/7 State Department Overseas Citizens Services hotline: +1-202-501-4444. Official emergency contact page: https://china.usembassy-china.org.cn/services/emergency-contact/.",
+      "applicability": {
+        "who": "在中国内地旅行或居留的美国公民",
+        "when": "24/7 紧急领事事件或工作日紧急护照补办",
+        "conditions": [
+          "按所在省份对应领区联系北京大使馆或上海/广州/沈阳/武汉总领馆 ACS",
+          "补办紧急护照须准备 DS-11/DS-64 表格、证件照、身份证明及公安报案记录（补证后仍须到中国公安出入境补办出境签证）"
+        ],
+        "limitations": [
+          "使领馆不代付医疗费、律师费或机票款，且无权干预中国当地司法执法程序"
+        ]
+      },
+      "actionable_steps_zh": [
+        "紧急情况立即致电美国驻北京大使馆 `+86-10-8531-4000` 或登录 `https://china.usembassy-china.org.cn/services/emergency-contact/` 查对应领区总领馆紧急电话。",
+        "护照丢失时先向当地派出所报案并到中国出入境开具报失证明，同时在线预约美领馆 ACS 紧急护照服务。",
+        "行前建议登记 STEP（Smart Traveler Enrollment Program）以接收使领馆安全提醒。"
+      ],
+      "actionable_steps_en": [
+        "For emergencies, call U.S. Embassy Beijing at +86-10-8531-4000 (or check the regional Consulate General number on https://china.usembassy-china.org.cn/services/emergency-contact/).",
+        "For a lost passport, file a local police report and PSB loss confirmation while booking an emergency ACS passport appointment.",
+        "Enroll in STEP before travel to receive official Embassy security alerts."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在拿到美国紧急护照后直接去机场，必须先到中国公安出入境管理部门办理离境/停留签证。"
+      ],
+      "structured_facts": {
+        "embassy_address_en": "No. 55 An Jia Lou Road, Chaoyang District, Beijing 100600",
+        "beijing_emergency_phone": "+86-10-8531-4000",
+        "beijing_acs_email": "BeijingACS@state.gov",
+        "global_24_7_state_dept_phone": "+1-202-501-4444",
+        "consulates_general_mainland": ["Shanghai", "Guangzhou", "Shenyang", "Wuhan"],
+        "official_emergency_url": "https://china.usembassy-china.org.cn/services/emergency-contact/"
+      },
+      "sources": [
+        {
+          "url": "https://china.usembassy-china.org.cn/services/emergency-contact/",
+          "publisher": "U.S. Embassy & Consulates in China (Official)",
+          "tier": "S1",
+          "excerpt": "Official U.S. Embassy Beijing address (55 An Jia Lou Rd), 24/7 emergency phone +86-10-8531-4000, BeijingACS@state.gov, and regional consulate contacts."
+        },
+        {
+          "url": "https://china.usembassy-china.org.cn/services/",
+          "publisher": "U.S. Embassy & Consulates in China (Official)",
+          "tier": "S1",
+          "excerpt": "Official American Citizen Services portal covering emergency passport replacement and consular support in China."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["beijing_emergency_phone"]
+    },
+    {
+      "id": "policies_safety.emergency.embassy-uk-china-consular-and-etd",
+      "domain": "policies_safety",
+      "subtopic": "emergency_embassy_consular",
+      "cities": ["beijing", "shanghai", "guangzhou", "chongqing", "wuhan"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "英国驻华使领馆领事保护与紧急旅行证件（ETD）官方办理指引",
+      "title_en": "British Embassy & Consulates in China: Consular Support & Emergency Travel Document (ETD)",
+      "summary_zh": "英国公民在华遇紧急领事需求（含护照遗失/被盗、突发重病、被捕等），可通过英国外交、联邦及发展事务部（FCDO）24 小时全球领保热线 `+44 20 7008 5000` 或英国驻华官方门户 `https://www.gov.uk/world/china` 联系北京大使馆及上海、广州、重庆、武汉总领事馆。护照遗失且需紧急离境者，须先到当地派出所拿报案回执并到中国出入境管理处办理《护照报失证明》，再通过 GOV.UK 在线申请英国紧急旅行证件（Emergency Travel Document, ETD：`https://www.gov.uk/travel-urgently-from-abroad-without-uk-passport`），获发 ETD 后须再回到中国出入境管理处办理离境签证。",
+      "summary_en": "British nationals in China needing urgent consular help can contact the UK Foreign, Commonwealth & Development Office (FCDO) 24/7 global line at +44 20 7008 5000 or reach the British Embassy in Beijing and Consulates General in Shanghai, Guangzhou, Chongqing, and Wuhan via https://www.gov.uk/world/china. If your British passport is lost or stolen and you must travel urgently, obtain a local police receipt and PSB Passport Loss Confirmation, apply online on GOV.UK for an Emergency Travel Document (ETD, https://www.gov.uk/travel-urgently-from-abroad-without-uk-passport, covering up to 5 transit destinations), and then visit Chinese PSB Exit-Entry to obtain an exit/stay visa before flying.",
+      "applicability": {
+        "who": "在中国内地旅行或居留的英国公民",
+        "when": "24/7 紧急领事援助或护照遗失申办 ETD",
+        "conditions": [
+          "ETD 须提前在 GOV.UK 线上提交申请并缴费，且限定用于申请时申报的特定回国/下一段航程（最多经停 5 国）",
+          "须事先核实中转国及最终目的地是否承认英国 ETD"
+        ],
+        "limitations": [
+          "ETD 申请费用以 GOV.UK 当日官方收费页为准（本次查得非官方摘要提及 £125，费用字段已标待复核以 GOV.UK 实时页为准）",
+          "单凭英国 ETD 无中国公安出入境签证无法通过中国机场边检离境"
+        ]
+      },
+      "actionable_steps_zh": [
+        "紧急援助拨打 FCDO 24 小时电话 `+44 20 7008 5000` 或查阅 `https://www.gov.uk/world/passports-and-emergency-travel-documents-china`。",
+        "护照丢失先完成“派出所报警回执 → 市出入境大厅《护照报失证明》”，再在线提交 GOV.UK ETD 申请并按指引赴使领馆领取。",
+        "领到 ETD 后务必回到中国公安出入境管理大厅为 ETD 贴办停留/离境签证再乘机。"
+      ],
+      "actionable_steps_en": [
+        "For urgent assistance call the 24/7 FCDO hotline at +44 20 7008 5000 or consult https://www.gov.uk/world/passports-and-emergency-travel-documents-china.",
+        "Complete the local police receipt and PSB Passport Loss Confirmation, then apply online via GOV.UK for an Emergency Travel Document.",
+        "After collecting your ETD, obtain a Chinese exit/stay visa at the local PSB Exit-Entry office before going to the airport."
+      ],
+      "pitfalls_or_warnings": [
+        "ETD 仅支持既定行程路线，申请前不要买需要经过不承认英国 ETD 的第三国转机航班。"
+      ],
+      "structured_facts": {
+        "fcdo_24_7_phone": "+44 20 7008 5000",
+        "etd_max_transit_countries": 5,
+        "etd_fee_gbp": null,
+        "official_china_portal": "https://www.gov.uk/world/china",
+        "official_etd_url": "https://www.gov.uk/travel-urgently-from-abroad-without-uk-passport"
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.uk/world/passports-and-emergency-travel-documents-china",
+          "publisher": "UK Government (GOV.UK / FCDO)",
+          "tier": "S1",
+          "excerpt": "Official UK guidance on lost passports, PSB Passport Loss Confirmation, and Emergency Travel Documents in China."
+        },
+        {
+          "url": "https://www.gov.uk/world/china",
+          "publisher": "UK Government (GOV.UK)",
+          "tier": "S1",
+          "excerpt": "Official portal for the British Embassy Beijing and Consulates General in China."
+        },
+        {
+          "url": "https://www.gov.uk/travel-urgently-from-abroad-without-uk-passport",
+          "publisher": "UK Government (GOV.UK)",
+          "tier": "S1",
+          "excerpt": "Official GOV.UK Emergency Travel Document online application and eligibility rules."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["etd_fee_gbp"]
+    },
+    {
+      "id": "policies_safety.emergency.embassy-canada-and-australia-china-consular",
+      "domain": "policies_safety",
+      "subtopic": "emergency_embassy_consular",
+      "cities": ["beijing", "shanghai", "guangzhou", "chongqing", "chengdu"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "加拿大与澳大利亚驻华使领馆 24 小时领事保护官方入口",
+      "title_en": "Embassy of Canada & Australian Embassy in China: 24/7 Official Consular Contacts",
+      "summary_zh": "1）加拿大公民：加拿大驻北京大使馆电话 `+86-10-5139-4000`（官方主页 `https://www.international.gc.ca/country-pays/china-chine/index.aspx?lang=eng`），并在上海、广州、重庆设总领事馆；加拿大全球事务部渥太华 24 小时紧急值守中心电话 `+1-613-996-8885`（支持对方付费电话），邮箱 `sos@international.gc.ca`。2）澳大利亚公民：澳大利亚驻北京大使馆总机 `+86-10-5140-4111`（按 1 转紧急领事服务），并在上海、广州、成都、沈阳设总领事馆；澳大利亚外交贸易部（DFAT）24 小时领事应急中心（CEC）全球海外直拨热线 `+61-2-6261-3305`，官网 `https://china.embassy.gov.au/bjng/Consular1_4.html` 及 `https://www.smartraveller.gov.au/destinations/asia`。",
+      "summary_en": "(1) Canadian citizens: Embassy of Canada in Beijing +86-10-5139-4000 (portal https://www.international.gc.ca/country-pays/china-chine/index.aspx?lang=eng; Consulates General in Shanghai, Guangzhou, Chongqing); Global Affairs Canada 24/7 Emergency Watch and Response Centre +1-613-996-8885 (collect calls accepted) or sos@international.gc.ca. (2) Australian citizens: Australian Embassy Beijing +86-10-5140-4111 (select option 1 for consular emergencies; Consulates General in Shanghai, Guangzhou, Chengdu, Shenyang); 24/7 Consular Emergency Centre (CEC) +61-2-6261-3305; portals https://china.embassy.gov.au/bjng/Consular1_4.html and https://www.smartraveller.gov.au/destinations/asia.",
+      "applicability": {
+        "who": "在华旅行或居留的加拿大及澳大利亚公民",
+        "when": "24/7 紧急领事援助与证件遗失求助",
+        "conditions": [
+          "遗失护照后同样须先完成中国公安报案与《护照报失证明》，领到新证件后再赴中国公安出入境办理停留/出境签证"
+        ],
+        "limitations": [
+          "具体总领馆办公时段与紧急证件预约要求须以官网页面实时公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "加拿大公民紧急求助：拨打 `+86-10-5139-4000` 或 24/7 应急中心 `+1-613-996-8885` / 致信 `sos@international.gc.ca`。",
+        "澳大利亚公民紧急求助：拨打 `+86-10-5140-4111`（按 1）或 24/7 领事应急中心 `+61-2-6261-3305`。",
+        "行前分别在 ROCA（加拿大）或 Smartraveller（澳大利亚）订阅中国安全更新。"
+      ],
+      "actionable_steps_en": [
+        "Canadians: call +86-10-5139-4000 or the 24/7 Emergency Watch and Response Centre at +1-613-996-8885 (sos@international.gc.ca).",
+        "Australians: call +86-10-5140-4111 (option 1) or the 24/7 Consular Emergency Centre at +61-2-6261-3305.",
+        "Subscribe to travel alerts before departure via ROCA (Canada) or Smartraveller (Australia)."
+      ],
+      "pitfalls_or_warnings": [
+        "非工作时间拨打使馆座机时请按语音提示转接本国 24 小时全球领保中心，勿挂断等待人工回拨。"
+      ],
+      "structured_facts": {
+        "canada_beijing_phone": "+86-10-5139-4000",
+        "canada_24_7_ewrc_phone": "+1-613-996-8885",
+        "canada_24_7_email": "sos@international.gc.ca",
+        "australia_beijing_phone": "+86-10-5140-4111",
+        "australia_24_7_cec_phone": "+61-2-6261-3305"
+      },
+      "sources": [
+        {
+          "url": "https://www.international.gc.ca/country-pays/china-chine/beijing.aspx?lang=eng",
+          "publisher": "Global Affairs Canada (Official)",
+          "tier": "S1",
+          "excerpt": "Official Embassy of Canada in Beijing contact details (+86-10-5139-4000) and emergency consular assistance instructions."
+        },
+        {
+          "url": "https://www.international.gc.ca/country-pays/china-chine/index.aspx?lang=eng",
+          "publisher": "Global Affairs Canada (Official)",
+          "tier": "S1",
+          "excerpt": "Official Canada-China consular mission directory."
+        },
+        {
+          "url": "https://china.embassy.gov.au/bjng/Consular1_4.html",
+          "publisher": "Australian Embassy China (Official)",
+          "tier": "S1",
+          "excerpt": "Official Australian Embassy Beijing consular emergency guidance (+86-10-5140-4111)."
+        },
+        {
+          "url": "https://www.smartraveller.gov.au/destinations/asia",
+          "publisher": "Australian Government DFAT Smartraveller",
+          "tier": "S1",
+          "excerpt": "Official 24-hour Consular Emergency Centre contact (+61-2-6261-3305) and Asia travel advisories."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.emergency.embassy-eu-france-germany-spain-italy-consular",
+      "domain": "policies_safety",
+      "subtopic": "emergency_embassy_consular",
+      "cities": ["beijing", "shanghai", "guangzhou", "chengdu", "shenyang", "wuhan"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "欧盟主要国家（法、德、西、意）驻华使领馆紧急入口与欧盟公民无设馆领保互助原则",
+      "title_en": "Major EU Embassies in China (France, Germany, Spain, Italy) & EU Unrepresented-Citizen Consular Protection",
+      "summary_zh": "欧盟公民在华遇紧急事件，首先联系本国驻华使领馆：1）法国驻华使领馆紧急页面 `https://cn.diplomatie.gouv.fr/fr/urgence`；2）德国驻华使领馆（北京大使馆及上海/广州/成都/沈阳总领馆）应急入口 `https://china.diplo.de/cn-de/ueber-uns/botschaft/1213932-1213932`；3）西班牙驻北京使领馆官网 `https://www.exteriores.gob.es/Embajadas/pekin/es/Paginas/index.aspx`（总机 `+86-10-6532-0780`，24 小时领保紧急手机 `+86-139-1146-1886`）；4）意大利驻北京大使馆 `https://ambpechino.esteri.it/it/chi-siamo/la-rete-consolare/`（总机 `+86-10-8532-7600`，非办公时段及节假日紧急手机 `+86-139-0103-2957`）。根据《欧盟运行条约》第 20/23 条及《欧盟领事保护指令》，如某欧盟成员国公民在华所在城市或地区无本国使领馆（“无代表公民”），依法有权向当地任何其他欧盟成员国使领馆申请同等待遇领保协助及签发欧盟紧急旅行证件（EU ETD）。",
+      "summary_en": "EU citizens facing emergencies in China should contact their national mission first: (1) France: https://cn.diplomatie.gouv.fr/fr/urgence; (2) Germany (Beijing Embassy + Shanghai, Guangzhou, Chengdu, Shenyang Consulates): https://china.diplo.de/cn-de/ueber-uns/botschaft/1213932-1213932; (3) Spain (Beijing): https://www.exteriores.gob.es/Embajadas/pekin/es/Paginas/index.aspx (general +86-10-6532-0780, 24h emergency +86-139-1146-1886); (4) Italy (Beijing): https://ambpechino.esteri.it/it/chi-siamo/la-rete-consolare/ (general +86-10-8532-7600, after-hours/holiday emergency +86-139-0103-2957). Under EU Treaty Articles 20(2)(c) & 23 and the EU Consular Protection Directive, any EU citizen who is unrepresented locally may seek equal consular assistance—including an EU Emergency Travel Document—from any other EU Member State's embassy or consulate.",
+      "applicability": {
+        "who": "在华旅行或居留的所有欧盟 27 国公民",
+        "when": "24/7 紧急领事事件、严重事故或护照遗失",
+        "conditions": [
+          "24 小时紧急值班手机严格限于危及生命、重大事故、被捕或紧急失证等真正领保急案，勿用于普通签证/咨询",
+          "补领欧盟紧急旅行证件（EU ETD）后，离开中国内地前仍须赴中国公安出入境管理部门办理离境签证"
+        ],
+        "limitations": [
+          "法、德使馆各领区实时值班手机号以官网紧急页实时公布为准（不在此硬编码以免换号失效）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "法、德、西、意公民立即打开各自使馆官方应急网页查所在领区（北京/上海/广州/成都等）的实时紧急值班电话。",
+        "所在城市没有本国总领馆的欧盟小国公民（如在成都、广州或上海突遇失证危机），可依据欧盟领保互助原则向当地法国、德国、意大利或西班牙等任一欧盟成员国总领馆求助。",
+        "失证后同步完成中国当地派出所报案、出入境《护照报失证明》及补办离境签证。"
+      ],
+      "actionable_steps_en": [
+        "Open your embassy's official emergency page to get the live duty number for your consular district (Beijing, Shanghai, Guangzhou, Chengdu, etc.).",
+        "If your EU home state has no consulate in your current Chinese city, invoke EU Consular Protection at any other EU Member State consulate present locally.",
+        "Always pair embassy document issuance with the Chinese local police report, PSB loss confirmation, and PSB exit visa."
+      ],
+      "pitfalls_or_warnings": [
+        "使领馆紧急值班手机号常会定期轮换，务必以各使馆官网实时发布号码为最终依据。"
+      ],
+      "structured_facts": {
+        "france_emergency_url": "https://cn.diplomatie.gouv.fr/fr/urgence",
+        "germany_emergency_url": "https://china.diplo.de/cn-de/ueber-uns/botschaft/1213932-1213932",
+        "spain_beijing_emergency_phone": "+86-139-1146-1886",
+        "spain_beijing_general_phone": "+86-10-6532-0780",
+        "italy_beijing_emergency_phone": "+86-139-0103-2957",
+        "italy_beijing_general_phone": "+86-10-8532-7600",
+        "eu_unrepresented_citizen_protection_applies": true
+      },
+      "sources": [
+        {
+          "url": "https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/democracy-eu-citizenship-anti-corruption/consular-protection_en",
+          "publisher": "European Commission (Official)",
+          "tier": "S1",
+          "excerpt": "Official EU legal framework granting unrepresented EU citizens equal consular protection and EU ETDs from any EU Member State embassy/consulate."
+        },
+        {
+          "url": "https://cn.diplomatie.gouv.fr/fr/urgence",
+          "publisher": "Ambassade de France en Chine (Official)",
+          "tier": "S1",
+          "excerpt": "Official French Embassy in China emergency consular contact hub."
+        },
+        {
+          "url": "https://china.diplo.de/cn-de/ueber-uns/botschaft/1213932-1213932",
+          "publisher": "Deutsche Vertretungen in China (Official)",
+          "tier": "S1",
+          "excerpt": "Official German Embassy & Consulates in China emergency assistance directory."
+        },
+        {
+          "url": "https://www.exteriores.gob.es/Embajadas/pekin/es/Paginas/index.aspx",
+          "publisher": "Embajada de España en Pekín (Official)",
+          "tier": "S1",
+          "excerpt": "Official Spanish Embassy Beijing contact page listing general phone +86-10-6532-0780 and 24h emergency line +86-139-1146-1886."
+        },
+        {
+          "url": "https://ambpechino.esteri.it/it/chi-siamo/la-rete-consolare/",
+          "publisher": "Ambasciata d'Italia a Pechino (Official)",
+          "tier": "S1",
+          "excerpt": "Official Italian Embassy Beijing consular network page listing switchboard +86-10-8532-7600 and emergency line +86-139-0103-2957."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["spain_beijing_emergency_phone", "italy_beijing_emergency_phone"]
+    },
+    {
+      "id": "policies_safety.emergency.embassy-apac-japan-korea-singapore-nz-consular",
+      "domain": "policies_safety",
+      "subtopic": "emergency_embassy_consular",
+      "cities": ["beijing", "shanghai", "guangzhou", "chengdu", "qingdao", "shenyang"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "亚太主要国家（日本、韩国、新加坡、新西兰）驻华使领馆领保与紧急补证官方入口",
+      "title_en": "Major Asia-Pacific Embassies in China (Japan, South Korea, Singapore, New Zealand) Consular Portals",
+      "summary_zh": "亚太主要客源国驻华官方领保与护照补办入口：1）日本驻华大使馆（`https://www.cn.emb-japan.go.jp/consular/joho091218.htm`）：公民遗失护照须先经中国派出所报案并取得公安出入境《护照报失证明》，再携材料向所在领区使领馆申办紧急回国《归国渡航书》或补发护照；2）韩国驻华大使馆官方门户 `https://overseas.mofa.go.kr/cn-zh/index.do`（按领区提供紧急旅行证明书与领保协助）；3）新加坡驻北京大使馆 `https://beijing.mfa.gov.sg/consular-services/`（总机 `+86-10-6532-1115`，非工作时间紧急手机 `+86-139-1075-5251`，新加坡外交部 24 小时值班中心 `+65-6379-8800`）；4）新西兰驻北京大使馆（北京市朝阳区日坛东二街 1 号，总机 `+86-10-8532-7000`，官网 `https://www.mfat.govt.nz/en/embassies` 及 SafeTravel `https://www.safetravel.govt.nz/`）。",
+      "summary_en": "Official consular portals in China for major Asia-Pacific visitor nationalities: (1) Japan (https://www.cn.emb-japan.go.jp/consular/joho091218.htm) — lost-passport nationals must obtain a local police receipt and PSB Passport Loss Confirmation before applying for a Travel Document for Return to Japan (归国渡航书) or replacement passport; (2) South Korea (https://overseas.mofa.go.kr/cn-zh/index.do) — regional consular emergency and travel-certificate portal; (3) Singapore Embassy Beijing (https://beijing.mfa.gov.sg/consular-services/; switchboard +86-10-6532-1115, after-hours emergency +86-139-1075-5251, MFA 24/7 Duty Office +65-6379-8800); (4) New Zealand Embassy Beijing (No. 1 Ritan Dong Er Jie, Chaoyang District, +86-10-8532-7000, https://www.mfat.govt.nz/en/embassies & https://www.safetravel.govt.nz/).",
+      "applicability": {
+        "who": "在华旅行或居留的日本、韩国、新加坡及新西兰公民",
+        "when": "24/7 紧急领保事件或护照遗失补办",
+        "conditions": [
+          "所有国家公民领到紧急回国证件后，均须再到中国公安出入境管理部门办理停留/出境签证后方可离境"
+        ],
+        "limitations": [
+          "日本、韩国驻华领区细分（上海、广州、重庆、成都、青岛、沈阳、大连等），办证前须确认所处省份对应的总领馆",
+          "韩国使领馆及新西兰 MFAT 全球热线具体直拨号以官网实时页为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "日本公民：先办理中国派出所报案与出入境《护照报失证明》，再查 `cn.emb-japan.go.jp` 确认对应领区总领馆窗口申办《归国渡航书》。",
+        "新加坡公民：非工作时间紧急事件直接致电驻京紧急线 `+86-139-1075-5251` 或新加坡外交部 24/7 中心 `+65-6379-8800`（上海领区查 `shanghai.mfa.gov.sg`）。",
+        "韩国与新西兰公民：登录各自官方驻华使馆门户查询最近总领馆应急联络电话与护照补发材料清单。"
+      ],
+      "actionable_steps_en": [
+        "Japanese nationals: complete the local police report and PSB loss confirmation first, then consult cn.emb-japan.go.jp for your regional consulate's Return Travel Document desk.",
+        "Singaporeans: for after-hours emergencies call +86-139-1075-5251 (Beijing) or MFA's 24/7 Duty Office at +65-6379-8800 (check shanghai.mfa.gov.sg if in East China).",
+        "South Korean and New Zealand nationals: consult overseas.mofa.go.kr/cn-zh/index.do or mfat.govt.nz / safetravel.govt.nz for live regional emergency hotlines."
+      ],
+      "pitfalls_or_warnings": [
+        "日本公民申办《归国渡航书》通常需提供户籍誊本/电子户籍信息或身份核实材料，出行前在加密云端留存扫描件可大幅加快领馆核验。"
+      ],
+      "structured_facts": {
+        "japan_official_consular_url": "https://www.cn.emb-japan.go.jp/consular/joho091218.htm",
+        "south_korea_official_url": "https://overseas.mofa.go.kr/cn-zh/index.do",
+        "singapore_beijing_emergency_phone": "+86-139-1075-5251",
+        "singapore_mfa_24_7_phone": "+65-6379-8800",
+        "singapore_beijing_general_phone": "+86-10-6532-1115",
+        "new_zealand_beijing_phone": "+86-10-8532-7000",
+        "new_zealand_beijing_address_zh": "北京市朝阳区日坛东二街1号"
+      },
+      "sources": [
+        {
+          "url": "https://www.cn.emb-japan.go.jp/consular/joho091218.htm",
+          "publisher": "Embassy of Japan in China (Official)",
+          "tier": "S1",
+          "excerpt": "Official Japanese Embassy China consular guidance on emergency assistance and passport loss procedures."
+        },
+        {
+          "url": "https://overseas.mofa.go.kr/cn-zh/index.do",
+          "publisher": "Embassy of the Republic of Korea in China (Official)",
+          "tier": "S1",
+          "excerpt": "Official South Korean Embassy in China portal for consular services and regional missions."
+        },
+        {
+          "url": "https://beijing.mfa.gov.sg/consular-services/",
+          "publisher": "Embassy of the Republic of Singapore in Beijing (Official)",
+          "tier": "S1",
+          "excerpt": "Official Singapore Embassy Beijing consular page listing +86-10-6532-1115 and emergency line +86-139-1075-5251."
+        },
+        {
+          "url": "https://shanghai.mfa.gov.sg/consular-services/",
+          "publisher": "Consulate-General of Singapore in Shanghai (Official)",
+          "tier": "S1",
+          "excerpt": "Official Singapore MFA 24-hour Duty Office number +65-6379-8800 and East China consular services."
+        },
+        {
+          "url": "https://www.mfat.govt.nz/en/embassies",
+          "publisher": "New Zealand Ministry of Foreign Affairs and Trade (Official)",
+          "tier": "S1",
+          "excerpt": "Official MFAT embassy directory listing New Zealand Embassy Beijing address and +86-10-8532-7000."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["singapore_beijing_emergency_phone"]
+    },
+    {
+      "id": "policies_safety.medical.community-hospital-visit-and-insurance-fapiao-tips",
+      "domain": "policies_safety",
+      "subtopic": "emergency_medical_community_tips",
+      "cities": ["national", "beijing", "shanghai"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "【社区经验】外籍旅客在华医院就诊单据收集与海外旅行险理赔避坑（非诊疗建议）",
+      "title_en": "[Community Experience] Hospital Billing, Official Fapiao Receipts & Travel Insurance Claims in China (Logistics Only)",
+      "summary_zh": "据 Reddit `r/travelchina` 与 `r/chinalife` 旅客分享的就医行政实操经验：1）中国公立三甲医院国际部（IMC）的费用远低于西方私立医院或外资诊所（如和睦家等高价私立机构无直付时自费非常昂贵），且比普通公立门诊排队短、有英文沟通环境；2）最容易影响海外旅行险报销的疏漏是“只留了支付宝/微信扣款截图”——海外保险公司普遍不认移动支付截图，必须当场在医院收费处打印加盖医院红章的正式医疗发票（Fapiao）、费用明细清单及医生出具的英文/双语就诊记录。本条仅为行政与理赔单据经验，绝不含任何医疗/用药建议。",
+      "summary_en": "Travelers on Reddit's r/travelchina and r/chinalife share key administrative tips when visiting a hospital in China: (1) International Medical Departments (IMCs) inside top public Tier-3 hospitals offer English support and shorter queues at far lower out-of-pocket costs than international private hospitals (which can approach Western prices without direct billing); (2) never rely solely on an Alipay or WeChat Pay screenshot for travel insurance reimbursement—insurers typically require the hospital's official red-stamped invoice (fapiao), itemized billing statement, and visit summary. Administrative experience only; contains no clinical or medication advice.",
+      "applicability": {
+        "who": "持有海外旅行医疗险、需在华医院就诊并事后报销的外籍旅客",
+        "when": "2024–2026 年旅客社区实测经验",
+        "conditions": [
+          "仅涉及就医行政、语言与保险单据经验，不构成任何临床或医疗建议"
+        ],
+        "limitations": [
+          "S3 社区经验；各海外保险公司对英文翻译公证、预先授权（pre-authorization）及住院报备的要求各异，就医前应先拨打保单上的 24 小时全球救援电话"
+        ]
+      },
+      "actionable_steps_zh": [
+        "非危急就医前先拨打海外旅行险 24 小时客服确认推荐合作医院与理赔所需单据清单。",
+        "到达医院挂号前台第一步即明确声明“需要正式盖章医疗发票（Fapiao）与费用明细供国际保险理赔”。",
+        "离院前逐项清点四件套并拍照备份：正式盖章发票、收费明细清单、检查/化验报告单与盖章病历小结。"
+      ],
+      "actionable_steps_en": [
+        "For non-life-threatening care, call your travel insurer's 24/7 assistance line first to confirm partner facilities and required claim documents.",
+        "Inform the hospital registration/billing desk upfront that you need official stamped fapiao invoices and itemized breakdowns for international insurance reimbursement.",
+        "Before leaving the hospital, collect and photograph four items: stamped official invoice (fapiao), itemized bill, test/lab reports, and stamped visit summary."
+      ],
+      "pitfalls_or_warnings": [
+        "微信/支付宝电子付款记录通常无法通过海外保险公司审核，离院后跨城再补打医院红章发票极其困难。"
+      ],
+      "structured_facts": {
+        "alipay_wechat_screenshot_usually_sufficient_for_insurance": false,
+        "essential_claim_packet": ["official stamped hospital fapiao", "itemized billing statement", "diagnostic/lab reports", "stamped visit summary"],
+        "logistics_only_no_clinical_advice": true
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1dsxsq8/daughter_is_going_to_china_in_august_insight/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Community comparison of public hospital international departments versus private international clinics and advice on obtaining official stamped fapiao receipts for travel insurance."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.emergency.community-lost-phone-and-passport-cashless-backup",
+      "domain": "policies_safety",
+      "subtopic": "emergency_medical_community_tips",
+      "cities": ["national", "shanghai", "beijing"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "【社区经验】无现金环境下手机/护照丢失应急自救与离线冗余备份清单",
+      "title_en": "[Community Experience] Surviving a Lost Phone or Passport in Cashless China: Offline Backup Checklist",
+      "summary_zh": "据 Reddit `r/chinalife` 与 `r/shanghai` 亲历者总结：中国高度依赖手机（支付宝/微信/地图/网约车/电子客票），一旦在网约车、高铁站或街头同时遗失手机或护照，极易陷入“打不了车、付不了钱、查不到电话”的连锁瘫痪。社区高效自救要点包括：1）若刚遗落在滴滴/出租车上，立刻请酒店前台或路人通过滴滴客服/车牌追踪联系司机，黄金响应期找回率很高；2）出行前务必把物理备用现金（如 500–1,000 元人民币）、一张独立存放的实体国际银行卡，以及一张纸质应急卡（写明护照号、入境日期、酒店中文地址、大使馆电话、保险救援电话与家人电话）与手机分开存放，同时在加密云端备份护照首页与入境章高清照。本条属社区防灾经验。",
+      "summary_en": "Firsthand stories on Reddit's r/chinalife and r/shanghai highlight how losing a phone in cashless China can abruptly cut off payments, maps, ride-hailing, and embassy contacts. Key community survival tips: (1) if you left your phone or passport in a Didi or taxi, ask a hotel concierge or passerby to contact Didi support immediately with trip details—quick response yields high recovery rates; (2) separate your backups from your phone and main wallet by carrying RMB 500–1,000 emergency cash, a spare physical bank card, and a paper card listing your passport number, hotel Chinese address, embassy phone, insurer hotline, and family contact, plus encrypted cloud copies of your passport bio page and China entry stamp. Community preparedness tips only.",
+      "applicability": {
+        "who": "所有赴华自由行外籍旅客（尤其独行旅客）",
+        "when": "行前防灾准备及突发丢手机/丢护照现场",
+        "conditions": [
+          "仅属社区个人应急防灾经验，具体报案与补证程序仍须严格遵守中国公安与驻华使领馆官方要求"
+        ],
+        "limitations": [
+          "S3 社区经验；如果手机设置了境外短信双重验证（2FA），丢手机后登录云端账号可能受阻，因此纸质备份卡尤为关键"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前打印一张折叠纸质应急卡放进大行李箱内袋（与随身手机分离）：包含护照首页复印件、本国驻华使馆电话、保险 24h 热线、紧急联系人及首晚酒店中文名地址。",
+        "随身或行李箱单独备存 500–1,000 元人民币应急现钞及一张备用实体银行卡，以防手机遗失或移动支付临时风控。",
+        "若物品遗落在火车站或网约车，第一时间找车站铁路民警（或 12306 失物招领）及请酒店/路人协助联系网约车平台客服。"
+      ],
+      "actionable_steps_en": [
+        "Keep a folded paper emergency sheet inside your luggage (separate from your phone/daypack) containing a passport bio-page copy, embassy number, insurer 24/7 hotline, family phone, and hotel Chinese address.",
+        "Stow RMB 500–1,000 in backup cash and a spare physical card separately in case your phone is lost or a mobile wallet freezes.",
+        "If an item is left in a Didi or at a train station, act within minutes via hotel staff/Didi support or the railway station police office."
+      ],
+      "pitfalls_or_warnings": [
+        "不要把护照、手机、全部银行卡和全部现金装进同一个随身斜挎包！",
+        "不要把护照原件备份只存在需要手机短信验证码才能登录的云盘里，纸质备份卡在丢手机时最可靠。"
+      ],
+      "structured_facts": {
+        "recommended_backup_cash_cny": "500-1000",
+        "separate_storage_items": ["spare physical card", "paper passport copy & emergency contact sheet", "backup RMB cash"],
+        "lost_in_didi_first_action": "Contact Didi support immediately via hotel staff or web login with ride time/route"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/xwqsfj/what_would_happen_if_you_lost_your_phone_passport/",
+          "publisher": "Reddit r/chinalife",
+          "tier": "S3",
+          "excerpt": "Community breakdown of cashless survival steps, paper backups, and backup cash if both phone and passport go missing in China."
+        },
+        {
+          "url": "https://www.reddit.com/r/shanghai/comments/1x8y9jv/lost_passports_on_didi_ride/",
+          "publisher": "Reddit r/shanghai",
+          "tier": "S3",
+          "excerpt": "Firsthand experience recovering passports left in a Didi ride through immediate driver/platform outreach and police support."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1uqwdbc/lost_passport_at_train_station/",
+          "publisher": "Reddit r/chinalife",
+          "tier": "S3",
+          "excerpt": "Traveler account of reporting a lost passport to railway police at a train station and obtaining a police loss receipt."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

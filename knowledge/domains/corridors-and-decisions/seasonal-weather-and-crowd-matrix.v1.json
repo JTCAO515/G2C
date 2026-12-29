@@ -1,0 +1,1160 @@
+{
+  "version": 1,
+  "domain": "corridors_decisions",
+  "pack_id": "kb09-seasonal-weather-and-crowd-matrix",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "seasonal.calendar.spring-mar-may",
+      "domain": "corridors_decisions",
+      "subtopic": "seasonal_regional_window",
+      "cities": [
+        "shanghai",
+        "hangzhou",
+        "suzhou",
+        "beijing",
+        "xian",
+        "chengdu",
+        "kunming",
+        "guilin"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-05-29",
+      "update_cadence": "seasonal",
+      "title_zh": "春季（3–5 月）全国分区域最佳旅行窗口与避坑矩阵",
+      "title_en": "Spring (Mar–May) Regional Travel Window & Pitfall Matrix Across China",
+      "summary_zh": "3-5月是中国第二黄金旅行季：江南（苏杭沪）、成渝、云南与桂林百花盛开气温宜人；华北与西安4月中至5月最舒爽但3-4月偶发春季沙尘暴；全季最大避坑是清明3天小假与5月1-5日五一极端拥堵。",
+      "summary_en": "March–May is China's second prime travel season: Jiangnan, Chengdu, Yunnan, and Guilin bloom in mild temperatures, while Beijing and Xi'an shine from mid-April through May (watch March–April northern dust storms and May 1–5 Labor Day peak crowds).",
+      "applicability": {
+        "who": "计划3-5月入境中国的自由行或跟团旅客",
+        "when": "3月1日-5月31日（重点避开清明4月初与五一5月1-5日）",
+        "conditions": [
+          "3月华北仍较干冷（早晚近0-5°C），优先选华南、西南与江南",
+          "4月中旬-4月底及5月6日-5月底是京西沪黄金三角全年性价比与气候双高窗口"
+        ],
+        "limitations": [
+          "华南（广州/香港）3-4月偶有「回南天」高湿凝露，桂林5月下旬开始进入强降雨风险期",
+          "春季各城花期（樱花/油菜花/牡丹）受当年气温浮动约1-2周"
+        ]
+      },
+      "actionable_steps_zh": [
+        "3月选点：优先云南（昆大丽）、成渝、杭州/苏州/武汉赏春或广深港大湾区，暂缓东北（融雪泥泞期）与高海拔川西（仍严寒）。",
+        "4月选点：中旬起全面解锁「京-西-沪」黄金三角与黄山/洛阳，避开清明3天小长假（2026年4月4-6日；2027年4月3-5日）。",
+        "5月选点：避开5月1-5日五一高峰（红线），利用5月6日-31日错峰畅游北京、西安、张家界、丝路河西走廊与桂林。",
+        "穿衣策略：采用「轻便内搭+可脱卸抓绒/针织+防风防泼水薄冲锋衣」应对华北大风昼夜温差与江南春雨。"
+      ],
+      "actionable_steps_en": [
+        "March Picks: Focus on Yunnan, Chengdu/Chongqing, Jiangnan blossoms, or GBA; skip Northeast China (muddy thaw) and high Tibetan-border passes.",
+        "April Picks: Mid-to-late April opens prime weather for Beijing–Xi'an–Shanghai and Huangshan; avoid Qingming 3-day weekend (Apr 4-6, 2026; Apr 3-5, 2027).",
+        "May Picks: Steer clear of May 1-5 Labor Day surge; May 6-31 delivers top shoulder-season weather across North China, Silk Road, Zhangjiajie, and Guilin.",
+        "Layering: Pack breathable layers plus a windproof/water-resistant shell for northern gusts and Jiangnan spring showers."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿把清明与五一假期的「调休补班周末」误当作普通双休日——五一调休后的首个工作日反而是客流骤降红利日。",
+        "3-4月华北/西北遇冷空气大风常伴扬沙与浮尘，备好防尘口罩与室内备选博物馆清单。"
+      ],
+      "structured_facts": {
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "green_list_regions": [
+          "Jiangnan (Shanghai/Suzhou/Hangzhou)",
+          "Yunnan",
+          "Chengdu/Chongqing",
+          "Beijing/Xi'an (mid-Apr to May)"
+        ],
+        "caution_regions": [
+          "Northeast (Mar muddy thaw)",
+          "North/Northwest (Mar-Apr sandstorms)",
+          "Guilin (late-May heavy rain onset)"
+        ],
+        "blackout_dates": {
+          "2026": [
+            "2026-04-04..2026-04-06",
+            "2026-05-01..2026-05-05"
+          ],
+          "2027": [
+            "2027-04-03..2027-04-05",
+            "2027-05-01..2027-05-05"
+          ]
+        }
+      },
+      "sources": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/China",
+          "publisher": "Wikivoyage",
+          "tier": "S3",
+          "excerpt": "Eastern and central China feature short, pleasant spring transitions ideal for sightseeing."
+        },
+        {
+          "url": "https://en.bjhd.gov.cn/workinginhaidian/supportingservices/publicholidays/202512/t20251211_4797062.shtml",
+          "publisher": "Beijing Haidian District Government",
+          "tier": "S1",
+          "excerpt": "Official 2026 public holidays: Qingming Apr 4-6, Labor Day May 1-5 (make-up workday May 9)."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202611/t20261109_4937887.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "Official 2027 public holidays: Qingming Apr 3-5, Labor Day May 1-5 (make-up workday May 8)."
+        },
+        {
+          "url": "https://www.chinadaily.com.cn/a/202602/21/WS69991d74a310d6866eb39b58.html",
+          "publisher": "China Daily",
+          "tier": "S2",
+          "excerpt": "Spring sandstorm alerts typically impact Northwest and North China during cold front passages."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "seasonal.calendar.summer-jun-aug",
+      "domain": "corridors_decisions",
+      "subtopic": "seasonal_regional_window",
+      "cities": [
+        "kunming",
+        "dali",
+        "lijiang",
+        "shangrila",
+        "guiyang",
+        "harbin",
+        "chongqing",
+        "shanghai",
+        "beijing"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-05-29",
+      "update_cadence": "seasonal",
+      "title_zh": "夏季（6–8 月）全国分区域避暑红榜与高温梅雨酷暑黑榜",
+      "title_en": "Summer (Jun–Aug) Regional Cool-Escape Green List vs. Extreme Heat & Monsoon Caution List",
+      "summary_zh": "夏季全国气候与客流双重极端分化：避暑红榜首推云南高原、贵州喀斯特、川西高原、内蒙古/东北与青海；黑榜预警重庆/武汉/南京/吐鲁番/华东华南38-40°C+高温高湿、6-7月长江梅雨、7-9月东南台风，以及7月中至8月下旬国内中小学生暑期客流高峰。",
+      "summary_en": "Summer splits China into cool highland escapes (Yunnan, Guizhou, Western Sichuan, Qinghai, Northeast/Inner Mongolia) versus 38-40°C+ heatwaves (Chongqing, Wuhan, Nanjing, Turpan), Yangtze Meiyu rains (Jun-Jul), coastal typhoons, and surging school-holiday crowds (mid-Jul to late Aug).",
+      "applicability": {
+        "who": "受限于欧美/澳新暑假只能在6-8月赴华的亲子家庭、学生与教师旅客",
+        "when": "6月1日-8月31日",
+        "conditions": [
+          "若必须在7-8月游北京/西安/上海/重庆，务必启用「早出（07:30-11:30）+午休室内（12:00-16:00）+夜游（17:30后）」避暑作息",
+          "云南/贵州夏季虽凉爽但属雨季，每日午后易有阵雨，须备轻便雨衣与防滑鞋"
+        ],
+        "limitations": [
+          "近年夏季高温热浪频发，官方气象局与疾控部门会联合发布黄色/橙色/红色高温健康预警",
+          "7-8月全国热门博物馆（故宫/国博/陕历博/南博/三星堆）门票竞争强度接近黄金周"
+        ]
+      },
+      "actionable_steps_zh": [
+        "红榜避暑走廊：首选「昆明—大理—丽江—香格里拉」「贵阳—荔波—黔东南」「成都—九寨沟/川西」或东北长白山/内蒙古草原，白天气温舒适。",
+        "高温黑榜替代：7-8月尽量把重庆、武汉、南京、吐鲁番调出高强度户外行程，或压缩户外时段转入室内博物馆/夜景。",
+        "梅雨与台风规避：6月中旬-7月中旬长江中下游（沪苏杭宁黄山）持续闷湿多雨，建议6月先北上华北/西北，待7月下旬出梅后再下华东（同时关注东南沿海台风路径）。",
+        "暑期早订策略：7-8月高铁票开售（提前15天）与顶级场馆放票（提前7-14天）须卡准放票分钟抢购。"
+      ],
+      "actionable_steps_en": [
+        "Green-List Cool Corridors: Prioritize Yunnan highlands, Guizhou karst, Jiuzhaigou/Western Sichuan, Qinghai, or Northeast/Inner Mongolia.",
+        "Heat-Trap Mitigation: Skip or heavily limit daytime walking in Chongqing, Wuhan, Nanjing, and Turpan; run an early-morning + midday indoor siesta + evening schedule in Beijing/Xi'an/Shanghai.",
+        "Rain & Storm Timing: Avoid Yangtze Delta during peak Meiyu (mid-Jun to mid-Jul) and monitor CMA typhoon warnings along Southeast coasts.",
+        "Peak-Summer Booking: Set exact alarms for 15-day HSR releases and 7-to-14-day official museum/park drops."
+      ],
+      "pitfalls_or_warnings": [
+        "重庆、四川盆地、湖北与新疆吐鲁番7-8月常突破40°C高温，户外暴走极易引发热射病或中暑。",
+        "暑期国内研学团密集，北京清华/北大、故宫、国博、陕历博与张家界缆车排队常达数小时。"
+      ],
+      "structured_facts": {
+        "months": [
+          6,
+          7,
+          8
+        ],
+        "cool_escape_green_list": [
+          "Yunnan",
+          "Guizhou",
+          "Jiuzhaigou/Western Sichuan",
+          "Qinghai",
+          "Northeast/Inner Mongolia"
+        ],
+        "extreme_heat_caution_cities": [
+          "Chongqing",
+          "Wuhan",
+          "Nanjing",
+          "Turpan",
+          "Xi'an (midday)",
+          "Guangzhou/HK (humid)"
+        ],
+        "weather_hazards": [
+          "Yangtze Meiyu (Jun-Jul)",
+          "40C+ heatwaves (Jul-Aug)",
+          "Southeast coastal typhoons (Jul-Sep)"
+        ],
+        "school_summer_crowd_peak": "Mid-July to late August"
+      },
+      "sources": [
+        {
+          "url": "https://www.chinadaily.com.cn/a/202607/14/WS6a563d57a310986e2b4653bd.html",
+          "publisher": "China Daily",
+          "tier": "S2",
+          "excerpt": "China Meteorological Administration and disease control agencies issue yellow/orange/red heatwave alerts as Sichuan, Chongqing, Hubei, and Xinjiang surpass 40°C."
+        },
+        {
+          "url": "https://www.chinadaily.com.cn/a/202606/23/WS6a39cbf9a310986e2b4614ce.html",
+          "publisher": "China Daily",
+          "tier": "S2",
+          "excerpt": "Meiyu (plum rain) season brings persistent downpours, humidity, and urban waterlogging across the Yangtze basin in June-July."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1yd6bip/itinerary_for_july_august_2027/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "July-August trip planners warn Chongqing, Wuhan, and Nanjing are stifling furnaces and advise a midday siesta schedule."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "seasonal.calendar.autumn-sep-nov",
+      "domain": "corridors_decisions",
+      "subtopic": "seasonal_regional_window",
+      "cities": [
+        "beijing",
+        "xian",
+        "shanghai",
+        "hangzhou",
+        "chengdu",
+        "jiuzhaigou",
+        "kunming",
+        "dunhuang",
+        "guangzhou",
+        "hong_kong"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-05-29",
+      "update_cadence": "seasonal",
+      "title_zh": "秋季（9–11 月）全国第一黄金旅行窗口与国庆切分策略",
+      "title_en": "Autumn (Sep–Nov) China's #1 Prime Travel Window & National Day Split Strategy",
+      "summary_zh": "9月中旬至11月中旬公认为全中国全年气候最稳、晴天率最高、色彩最惊艳的黄金季（除10月1-7日国庆黄金周外）：北方天高气爽、西北胡杨与丝路绝佳、10月中下旬九寨沟彩林封神、10月下旬起大湾区与华南彻底告别酷暑。",
+      "summary_en": "Mid-September through mid-November is China's best all-around weather and foliage window (strictly excluding Oct 1-7 National Day Golden Week): crisp skies in Beijing/Xi'an, golden Silk Road, peak autumn foliage in Jiuzhaigou/Sichuan (mid-to-late Oct), and cool comfort across Jiangnan and GBA.",
+      "applicability": {
+        "who": "所有类型入境旅客（尤其推荐首次访华者、银发长辈与摄影爱好者首选本窗口）",
+        "when": "最佳两段：9月10日-9月28日 与 10月9日-11月20日",
+        "conditions": [
+          "严禁把跨城核心游览落在10月1日-7日国庆黄金周（以及9月30日出城高峰与10月7日返程高峰）",
+          "9月中下旬若临近中秋节（2026年9月25-27日）可能出现拼假提前出游潮"
+        ],
+        "limitations": [
+          "10月下旬九寨沟、北京香山/慕田峪红叶季及新疆喀纳斯9月下旬虽避开国庆，但属局部赏秋旺季，酒店与车票仍须提前2-4周预订",
+          "11月中旬后东北与西北进入严寒，华北早晚逼近0°C"
+        ]
+      },
+      "actionable_steps_zh": [
+        "窗口A（9月中旬-9月底）：主攻丝绸之路河西走廊（敦煌/张掖）、新疆北疆初秋、北京与西安；在9月29日前离境或转入香港/海外，完美避开国庆。",
+        "窗口B（10月9日-11月上旬，全年天花板）：10月8-9日国庆返程结束后客流断崖回落，依次覆盖北京红叶银杏+长城、九寨沟/川西巅峰彩林（约10月15-31日）、江南桂花秋韵（沪苏杭黄山）与桂林龙脊秋收梯田。",
+        "窗口C（11月上中旬-11月底）：南方与大湾区（香港/广州/深圳/澳门）、云南与成渝气温20°C左右晴爽无台风，适合暖秋慢游。"
+      ],
+      "actionable_steps_en": [
+        "Window A (Mid-to-Late Sep): Ideal for Silk Road Hexi Corridor, Northern Xinjiang early autumn, Beijing, and Xi'an; exit Mainland China or move to low-crowd bases before Sep 30.",
+        "Window B (Oct 9 – Early Nov, Peak Window of the Year): Immediately after Golden Week crowds collapse, combine Beijing autumn foliage, peak Jiuzhaigou/Sichuan fall colors (mid-to-late Oct), Jiangnan osmanthus season, and golden Longsheng terraces.",
+        "Window C (November): Prime dry, ~20°C weather across Hong Kong, Guangzhou, Shenzhen, Yunnan, and Chengdu."
+      ],
+      "pitfalls_or_warnings": [
+        "2026年中秋节（9月25-27日）紧邻国庆（10月1-7日），国内请3天年假即可拼出超长连休，9月28-30日即会提前进入高客流与高票价期。",
+        "九寨沟10月下旬彩林高峰期门票仍会提前售罄，务必提前14天在官方通道锁票。"
+      ],
+      "structured_facts": {
+        "months": [
+          9,
+          10,
+          11
+        ],
+        "prime_sweet_spots": [
+          "Sep 10 - Sep 28",
+          "Oct 9 - Nov 20"
+        ],
+        "absolute_avoid_dates": {
+          "2026": "2026-10-01..2026-10-07",
+          "2027": "2027-10-01..2027-10-07"
+        },
+        "peak_foliage_windows": {
+          "jiuzhaigou_and_western_sichuan": "Mid-to-late October",
+          "beijing_great_wall_and_ginkgo": "Late October to early November"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://en.bjhd.gov.cn/workinginhaidian/supportingservices/publicholidays/202512/t20251211_4797062.shtml",
+          "publisher": "Beijing Haidian District Government",
+          "tier": "S1",
+          "excerpt": "Official 2026 Mid-Autumn (Sep 25-27) and National Day Golden Week (Oct 1-7) calendar."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202611/t20261109_4937887.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "Official 2027 Mid-Autumn (Sep 15) and National Day Golden Week (Oct 1-7) calendar."
+        },
+        {
+          "url": "https://en.wikivoyage.org/wiki/China",
+          "publisher": "Wikivoyage",
+          "tier": "S3",
+          "excerpt": "Autumn delivers the most comfortable nationwide sightseeing conditions across eastern, central, and northern China."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1vosu8j/trip_report_from_an_american_traveling_with/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Travelers strongly endorse late October through November outside Golden Week for relaxed, low-crowd trips."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "seasonal.calendar.winter-dec-feb",
+      "domain": "corridors_decisions",
+      "subtopic": "seasonal_regional_window",
+      "cities": [
+        "harbin",
+        "beijing",
+        "kunming",
+        "dali",
+        "guangzhou",
+        "hong_kong",
+        "sanya",
+        "xiamen"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-05-29",
+      "update_cadence": "seasonal",
+      "title_zh": "冬季（12–2 月）南北双极分化矩阵（东北冰雪 vs 暖冬避寒 vs 淡季错峰古迹）",
+      "title_en": "Winter (Dec–Feb) North-South Split Matrix: Ice Festival vs. Warm South vs. Off-Peak Imperial Sites",
+      "summary_zh": "冬季中国呈现清晰三大主题玩法：①12月下旬-2月中旬哈尔滨/长白山极致冰雪季；②云南、大湾区（港深广澳）、海南三亚与厦门15-25°C暖冬避寒；③北京/西安/敦煌淡季门票降价且客流大幅减少（须避开春节及春运高峰）。",
+      "summary_en": "Winter splits into three distinct high-value tracks: (1) Northeast Ice & Snow (Harbin/Changbai, late Dec–mid Feb); (2) Warm Southern Sun (Yunnan, GBA, Hainan, Xiamen at ~15-25°C); and (3) Uncrowded off-peak heritage in Beijing/Xi'an/Dunhuang (avoiding Spring Festival/Chunyun).",
+      "applicability": {
+        "who": "冬季假期（圣诞/元旦/南半球暑假）赴华的国际旅客",
+        "when": "12月1日-2月28日（重点核对当年春节日期：2026年2月15-23日，2027年2月5-13日）",
+        "conditions": [
+          "北方室内（北京/西安/哈尔滨）普遍有集中供暖，室外极冷但室内常达22-26°C，穿衣须方便随时脱卸",
+          "长江流域（上海/杭州/南京/成都/重庆）无集中供暖，冬季湿冷体感刺骨，选酒店务必核实独立空调制热与地暖"
+        ],
+        "limitations": [
+          "冬季白昼短（哈尔滨16:00即天黑、北京约17:00天黑），每日户外景点数量须压缩约25%",
+          "张家界与黄山冬季偶遇结冰封路或大雾白茫茫，高海拔西北/川西部分山口积雪封闭"
+        ]
+      },
+      "actionable_steps_zh": [
+        "冰雪线：锁定12月25日-次年1月底（避开春节溢价），直奔哈尔滨冰雪大世界+亚布力+北京故宫雪景。",
+        "暖冬避寒线：选择香港—广州—佛山—深圳（12-22°C）、云南昆大丽+西双版纳、厦门鼓浪屿或海南三亚，无台风且日照充足。",
+        "文化抄底线：12月及1月上中旬畅游北京、西安与敦煌，享受酒店淡季价与极短排队（敦煌莫高窟淡季票更易约、故宫淡季错峰舒适）。",
+        "春节避险：围绕春节前后15天启动春运，2026年2月与2027年1月下旬-2月中旬务必避开热门返乡铁路干线。"
+      ],
+      "actionable_steps_en": [
+        "Ice & Snow Track: Target Dec 25 – late Jan (before Spring Festival price surge) for Harbin Ice and Snow World + winter Beijing.",
+        "Warm South Track: Enjoy mild 15-25°C, typhoon-free weather in Hong Kong/Guangzhou/Shenzhen, Yunnan (Kunming/Dali/Xishuangbanna), Xiamen, or Sanya.",
+        "Off-Peak Culture Track: December and early January bring lower hotel rates and shorter queues at Beijing, Xi'an, and Dunhuang.",
+        "Spring Festival Guardrail: Avoid peak Chunyun rail corridors surrounding Lunar New Year (2026 holiday: Feb 15-23; 2027 holiday: Feb 5-13)."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿低估华东与川渝「湿冷无暖气」的体感温度：5°C高湿室内往往比北方-10°C有暖气的酒店更难熬。",
+        "哈尔滨12月20日之前冰雪大世界可能仍在施工或刚试运营，赴冰雕节切忌定得过早。"
+      ],
+      "structured_facts": {
+        "months": [
+          12,
+          1,
+          2
+        ],
+        "three_winter_tracks": {
+          "ice_and_snow": [
+            "Harbin",
+            "Yabuli",
+            "Changbai Mountain"
+          ],
+          "warm_south": [
+            "Hong Kong",
+            "Guangzhou",
+            "Shenzhen",
+            "Yunnan",
+            "Xiamen",
+            "Sanya"
+          ],
+          "offpeak_heritage": [
+            "Beijing",
+            "Xi'an",
+            "Dunhuang"
+          ]
+        },
+        "central_heating_divide": "North of Qinling-Huaihe line has central heating indoors; Yangtze/South relies on hotel AC/underfloor heating",
+        "spring_festival_holidays": {
+          "2026": "2026-02-15..2026-02-23",
+          "2027": "2027-02-05..2027-02-13"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://en.wikivoyage.org/wiki/Harbin",
+          "publisher": "Wikivoyage",
+          "tier": "S3",
+          "excerpt": "Harbin January averages -24°C to -12°C, powering the Ice and Snow Sculpture Festival."
+        },
+        {
+          "url": "https://www.chinadaily.com.cn/a/202610/13/WS6acd984de4b06d4aa05627c4.html",
+          "publisher": "China Daily",
+          "tier": "S2",
+          "excerpt": "Harbin Ice and Snow World seasonal winter operations and indoor pavilion."
+        },
+        {
+          "url": "https://en.bjhd.gov.cn/workinginhaidian/supportingservices/publicholidays/202512/t20251211_4797062.shtml",
+          "publisher": "Beijing Haidian District Government",
+          "tier": "S1",
+          "excerpt": "Official 2026 Spring Festival 9-day holiday: Feb 15-23."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202611/t20261109_4937887.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "Official 2027 Spring Festival 9-day holiday: Feb 5-13."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "seasonal.crowd.chunyun-spring-festival",
+      "domain": "corridors_decisions",
+      "subtopic": "holiday_crowd_matrix",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "chengdu",
+        "xian",
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "event_driven",
+      "title_zh": "春运（40 天）与春节假期（9 天）出行红黑榜与反向红利策略",
+      "title_en": "Chunyun (40-Day Travel Rush) & Spring Festival Holiday: Crowd Matrix & Reverse-Flow Strategy",
+      "summary_zh": "春运横跨除夕前约15天至节后约25天（共40天），为全球最大规模跨区域人员流动（2026春节官方9天假：2月15-23日；2027春节官方9天假：2月5-13日）。除夕至初二一线大城街头清静但小餐馆/独立商铺大量歇业，初三起热门旅游地与返程干线全面爆满。",
+      "summary_en": "Chunyun spans ~40 days around Lunar New Year (official 9-day Spring Festival holidays: Feb 15-23, 2026; Feb 5-13, 2027). Big cities quiet down on Eve through Day 2 (many small eateries close), while tourist landmarks and return rail routes surge from Day 3 onward.",
+      "applicability": {
+        "who": "行程落在1月下旬-3月上旬（农历腊月十五至正月廿五）的入境旅客",
+        "when": "2026年约1月底-3月初（核心2月15-23日）；2027年约1月中旬-2月下旬（核心2月5-13日）",
+        "conditions": [
+          "节前7-10天由「北上广深→中西部/东北」方向火车票一票难求；节后初五-初八反向「中西部→北上广深」一票难求",
+          "除夕夜与大年初一诸多家庭独立餐馆、个体小店歇业，连锁商场、酒店餐厅与便利店正常营业"
+        ],
+        "limitations": [
+          "具体春运起止40天日期由交通运输部于每年冬季正式公布",
+          "部分博物馆在除夕当天闭馆或提前闭馆（如故宫历年常规除夕闭馆，须以当年公告核实）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "黑榜规避：尽量避免在除夕前5天从北上广深乘高铁去成都/重庆/西安/武汉/郑州等劳务返乡大省，亦避免初五至初八返程高峰跨省坐火车。",
+        "红榜反向红利：利用「反向春运」——除夕前逆向飞入上海、北京、广州或深圳，机票往往大幅打折，除夕-初二可感受难得清静的魔都/帝都与庙会年味（餐饮备选大型商场与高星酒店）。",
+        "初三-初七防堵：此阶段国内家庭出游井喷（哈尔滨、三亚、西安、大理、杭州极度拥挤），此时段宜坚守单一城市深度游或逛冷门社区公园。",
+        "抢票纪律：12306提前15天开售瞬间即抢，同步开启官方候补购票，并提前确认目标博物馆除夕/初一开放公告。"
+      ],
+      "actionable_steps_en": [
+        "Avoid Peak Flows: Do not book outbound trains from Beijing/Shanghai/Guangzhou toward inland provinces 5-7 days before Eve, nor inbound returns on Days 5-8.",
+        "Leverage Reverse-Chunyun: Flying INTO Beijing, Shanghai, or Guangzhou just before Eve often yields lower fares and unusually calm streets on Eve through Day 2 (plan meals around malls/hotel restaurants as indie shops close).",
+        "Survive Days 3-7: Domestic holidaymakers flood Harbin, Sanya, Xi'an, Dali, and Hangzhou; stay rooted in one hub rather than hopping provinces.",
+        "Booking Discipline: Book rail tickets the minute the 15-day window opens on 12306 and double-check museum Eve/Day 1 closures."
+      ],
+      "pitfalls_or_warnings": [
+        "除夕与初一许多街头小馆与地方夜市停业，不要把网红独立老店探店排在除夕和初一。",
+        "春节期间热门旅游城市（三亚/哈尔滨/大理/丽江/西安）酒店价格可较平日上涨2-4倍。"
+      ],
+      "structured_facts": {
+        "chunyun_duration_days": 40,
+        "official_spring_festival_windows": {
+          "2026": {
+            "holiday": "2026-02-15..2026-02-23",
+            "days": 9,
+            "makeup_workdays": [
+              "2026-02-14",
+              "2026-02-28"
+            ]
+          },
+          "2027": {
+            "holiday": "2027-02-05..2027-02-13",
+            "days": 9,
+            "makeup_workdays": [
+              "2027-01-31",
+              "2027-02-14"
+            ]
+          }
+        },
+        "phase_dynamics": {
+          "pre_eve_7d": "Extreme outbound rail shortage from Tier-1 cities",
+          "eve_to_day2": "Quiet Tier-1 streets, many small shops/eateries closed, some museums closed on Eve",
+          "day3_to_day7": "Extreme tourist-site crowding & hotel surge in Harbin/Sanya/Xi'an/Yunnan"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://english.www.gov.cn/news/202501/28/content_WS67981869c6d0868f4e8ef3b5.html",
+          "publisher": "State Council English Portal (english.www.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official 40-day Chunyun Spring Festival travel rush transport coordination."
+        },
+        {
+          "url": "https://english.www.gov.cn/news/202602/22/content_WS699a5258c6d00ca5f9a09330.html",
+          "publisher": "State Council English Portal (english.www.gov.cn)",
+          "tier": "S1",
+          "excerpt": "2026 Chunyun record multi-billion cross-regional passenger trips."
+        },
+        {
+          "url": "https://en.bjhd.gov.cn/workinginhaidian/supportingservices/publicholidays/202512/t20251211_4797062.shtml",
+          "publisher": "Beijing Haidian District Government",
+          "tier": "S1",
+          "excerpt": "Official 2026 Spring Festival 9-day schedule (Feb 15-23)."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202611/t20261109_4937887.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "Official 2027 Spring Festival 9-day schedule (Feb 5-13)."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1yd4z4d/solo_hijabi_china_9_day_itinerary/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Community consensus warning of Spring Festival rail sell-outs, closed small shops on CNY days, and tourist surges."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "seasonal.crowd.may-day-golden-week",
+      "domain": "corridors_decisions",
+      "subtopic": "holiday_crowd_matrix",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "hangzhou",
+        "xian",
+        "chongqing",
+        "zhangjiajie"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "event_driven",
+      "title_zh": "五一劳动节 5 天连休（5 月 1–5 日）拥挤红黑榜与调休错峰战术",
+      "title_en": "May Day / Labor Day 5-Day Holiday (May 1–5): Crowd Red/Green Matrix & Make-Up Workday Hack",
+      "summary_zh": "2026与2027年五一均为5天官方连休（5月1日-5日，含前后调休补班），因全中国气候最佳叠加5天时长，成为密度不亚于国庆的「人山人海」高峰。杭州西湖、故宫、西安兵马俑、重庆洪崖洞与张家界进入极限预警；紧随其后的调休补班周末（如5月8/9日）客流断崖回落，是绝佳错峰红利。",
+      "summary_en": "Both 2026 and 2027 run 5-day Labor Day breaks (May 1–5). Peak nationwide spring weather drives 'people mountain, people sea' congestion at West Lake, Forbidden City, Terracotta Army, Hongyadong, and Zhangjiajie—while the make-up workday weekend right after (May 8/9) sees crowds plummet.",
+      "applicability": {
+        "who": "4月底至5月中旬在华旅行的国际旅客",
+        "when": "高危峰段：4月30日下午至5月5日晚（2026补班5月9日周六；2027补班5月8日周六）",
+        "conditions": [
+          "五一期间周一闭馆规则通常暂停（多数国立博物馆正常开放），但门票开售即秒空",
+          "4月30日傍晚至5月1日上午为出城铁路/高速拥堵极限，5月5日下午为返城极限"
+        ],
+        "limitations": [
+          "热门网红景区在5月1-4日可能临时实施只出不进限流与外围交通管制"
+        ]
+      },
+      "actionable_steps_zh": [
+        "最优解（避峰）：把国际行程错开在4月15-28日或5月6-25日，直接跳过5月1-5日。",
+        "若行程不可避免覆盖5月1-5日：①坚守单一非极端网红城市（如上海/广州冷门艺术区、香港郊野/离岛或二三线小众古镇），绝不在5月1日与5月5日乘跨省高铁；②每天改逛社区公园、现代美术馆或早07:00前先抢占清晨1.5小时空窗。",
+        "调休红利战术：利用补班周六（2026年5月9日 / 2027年5月8日）全国上班族照常办公的特点，把原本人满为患的热门景区排在5月6日-9日畅游。"
+      ],
+      "actionable_steps_en": [
+        "Best Strategy: Schedule China travel April 15-28 or May 6-25 to bypass May 1-5 entirely.",
+        "If Locked into May 1-5: Anchor yourself in one city (avoid intercity HSR on Apr 30-May 1 and May 5), trade top-tier icons for local neighborhood parks/museums/malls, or visit open landmarks before 07:00.",
+        "Make-Up Workday Hack: Because domestic workers report to offices on the post-holiday make-up Saturday (May 9, 2026 / May 8, 2027), May 6-9 delivers dramatically lighter queues."
+      ],
+      "pitfalls_or_warnings": [
+        "社区强烈劝退带婴幼儿推车或轮椅长辈在5月1-5日挤西湖断桥、洪崖洞、长城或兵马俑，排队与限流极易导致严重疲惫。",
+        "5月1-4日景区周边酒店常较平日涨价1.5-3倍，若必须出行须提前至少4-6周锁房。"
+      ],
+      "structured_facts": {
+        "official_may_day_windows": {
+          "2026": {
+            "holiday": "2026-05-01..2026-05-05",
+            "days": 5,
+            "makeup_workday": "2026-05-09"
+          },
+          "2027": {
+            "holiday": "2027-05-01..2027-05-05",
+            "days": 5,
+            "makeup_workday": "2027-05-08"
+          }
+        },
+        "extreme_crowd_blacklist": [
+          "Hangzhou West Lake",
+          "Beijing Forbidden City & Great Wall",
+          "Xi'an Terracotta Army",
+          "Chongqing Hongyadong",
+          "Zhangjiajie Wulingyuan"
+        ],
+        "lower_stress_alternatives": [
+          "Hong Kong outlying islands/trails",
+          "Shanghai/Guangzhou neighborhood districts & galleries",
+          "Staying fixed in one city without HSR hops"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://en.bjhd.gov.cn/workinginhaidian/supportingservices/publicholidays/202512/t20251211_4797062.shtml",
+          "publisher": "Beijing Haidian District Government",
+          "tier": "S1",
+          "excerpt": "2026 Labor Day holiday: May 1-5 (5 days), make-up workday Saturday May 9."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202611/t20261109_4937887.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "2027 Labor Day holiday: May 1-5 (5 days), make-up workday Saturday May 8."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1ybkf6c/2_weeks_in_china_during_may_holiday/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Travelers confirm May 1-5 features severe crowds/traffic while make-up workdays immediately afterward bring steep drops in crowds."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "seasonal.crowd.summer-vacation-jul-aug",
+      "domain": "corridors_decisions",
+      "subtopic": "holiday_crowd_matrix",
+      "cities": [
+        "beijing",
+        "xian",
+        "shanghai",
+        "chengdu",
+        "jiuzhaigou",
+        "zhangjiajie"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-05-29",
+      "update_cadence": "seasonal",
+      "title_zh": "暑期（7 月中旬–8 月下旬）研学亲子客流红黑榜与错峰指南",
+      "title_en": "Summer School Vacation (Mid-Jul – Late Aug) Family & Study-Tour Crowd Matrix",
+      "summary_zh": "国内中小学暑假（约7月10日-8月25日）叠加海内外家庭休假，使北京/西安/成都博物馆、主题乐园（上海迪士尼/北京环球）与九寨沟/张家界连续6周高位运转，虽不如国庆瞬时熔断，但实名门票抢票难度与排队时间仍处全年次高。",
+      "summary_en": "China's nationwide school break (~Jul 10 – Aug 25) brings six continuous weeks of heavy family and study-tour traffic across Beijing/Xi'an museums, theme parks, Jiuzhaigou, and Zhangjiajie, creating fierce ticket drops for top official-only venues.",
+      "applicability": {
+        "who": "7-8月访华的亲子家庭、学生与所有需预约国家一级博物馆的旅客",
+        "when": "约7月10日-8月28日（8月25日后国内返校，8月底客流明显回落）",
+        "conditions": [
+          "所有顶级博物馆（故宫/国博/陕历博/三星堆/南京博物院）与九寨沟须按放票精确时间点提前7-14天实名抢票",
+          "工作日（周二至周四）较周五至周日排队时间缩短约20-35%"
+        ],
+        "limitations": [
+          "8月上旬常为暑期客流最高峰，且叠加华北强对流雷雨与华南台风",
+          "主题乐园与动物园午后酷热排队体验差，须高度依赖早入场"
+        ]
+      },
+      "actionable_steps_zh": [
+        "卡点预约纪律：将故宫（提前7天）、国博、陕历博、莫高窟（提前30天）、九寨沟（提前14天）与12306高铁票（提前15天）的放票时刻换算成本地时区设闹钟。",
+        "周中优先原则：将主题乐园（上海迪士尼/北京环球）、张家界天门山与大熊猫基地排在周二-周四，周末留给城市漫步或室内艺术展。",
+        "空间分流：北京用慕田峪/金山岭替代八达岭长城；西安用碑林/大唐西市补充难约的陕历博；成都大熊猫基地开园第一批入场并午后撤离。"
+      ],
+      "actionable_steps_en": [
+        "Alarm-Clock Booking: Convert official ticket drop times (7d Palace Museum/NMC, 14d Jiuzhaigou, 15d HSR, 30d Mogao Caves) into your home timezone.",
+        "Midweek Targeting: Schedule theme parks, Zhangjiajie cable cars, and Chengdu Panda Base on Tue–Thu to dodge domestic weekenders.",
+        "Crowd-Smart Substitutions: Choose Mutianyu/Jinshanling over Badaling Great Wall, enter Panda Base at opening, and shift walking to evening hours."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿临行前3天才查故宫、陕历博、莫高窟或九寨沟门票——7-8月大概率全线售罄。",
+        "暑期官方独家场馆坚持official_only: true，切勿轻信高价第三方「包进」黄牛承诺。"
+      ],
+      "structured_facts": {
+        "peak_dates_approx": "July 10 – August 25",
+        "most_competitive_bookings": [
+          "Palace Museum",
+          "National Museum of China",
+          "Shaanxi History Museum",
+          "Mogao Caves",
+          "Jiuzhaigou",
+          "Shanghai Disneyland"
+        ],
+        "best_weekdays": [
+          "Tuesday",
+          "Wednesday",
+          "Thursday"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1ycs25k/3_weeks_in_china_in_august_2027_beijing_to/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "August travelers highlight heavy school-holiday crowds and instant sell-outs on 7-day attraction and 15-day rail booking windows."
+        },
+        {
+          "url": "https://www.chinadaily.com.cn/a/202508/22/WS68a8328da310851ffdb4f9f7.html",
+          "publisher": "China Daily",
+          "tier": "S2",
+          "excerpt": "Jiuzhaigou enforces strict daily capacity caps during summer vacation peaks."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1yd6bip/itinerary_for_july_august_2027/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Community guidance on coping with July-August family crowds and midday heat."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "seasonal.crowd.national-day-golden-week",
+      "domain": "corridors_decisions",
+      "subtopic": "holiday_crowd_matrix",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "xian",
+        "hangzhou",
+        "chengdu",
+        "chongqing",
+        "zhangjiajie",
+        "guilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "event_driven",
+      "title_zh": "国庆黄金周（10 月 1–7 日）全年极限拥挤红黑榜与绕峰决策",
+      "title_en": "National Day Golden Week (Oct 1–7): China's Peak Crowd Redline & Survival Playbook",
+      "summary_zh": "10月1日至7日（2026、2027均为7天官假）为中国全年单周旅游拥挤度绝对天花板：全国核心5A景区与高铁站达到设计承载极限、酒店溢价2-4倍、高速公路拥堵。国际旅客头号决策是**尽量绕开10月1-7日**，把黄金秋游落在9月下旬或10月9日之后。",
+      "summary_en": "October 1–7 (official 7-day holiday in both 2026 and 2027) marks China's absolute annual peak for domestic tourism crowding, sold-out trains, 2-4x hotel pricing, and scenic-area capacity caps. Inbound travelers should shift trips to late September or after Oct 8 whenever possible.",
+      "applicability": {
+        "who": "计划9月底至10月中旬赴华的所有国际旅客",
+        "when": "2026年10月1-7日（补班9月20日、10月10日）；2027年10月1-7日（补班9月26日、10月9日）",
+        "conditions": [
+          "若假期只能落在10月初，优先将10月1-6日安排在香港/澳门/周边海外国家，10月8日起再入境中国内地",
+          "必须在内地度过国庆者，严守「零跨省移动+避开顶级5A+提前2个月锁房」原则"
+        ],
+        "limitations": [
+          "10月1日-5日故宫、外滩、西湖、兵马俑、张家界、黄山、九寨沟均处于极限人流与交通管制状态",
+          "10月1日及7日全国高铁票开售数秒内即告售罄"
+        ]
+      },
+      "actionable_steps_zh": [
+        "首选方案（错开黄金周）：将入境日期定在10月8日或9日——10月9/10日调休补班后全国景区瞬间恢复空旷，同时完整享受10月全年最佳秋色。",
+        "折中方案（跨境绕峰）：若10月初已放假，10月1-6日先游日本/韩国/新加坡或香港离岛，10月7日晚或8日飞入北京/上海/成都开启内地行程。",
+        "保底生存方案（必须在内地过国庆）：全程锁定单一城市不坐跨省高铁；避开外滩/故宫/西湖等核心地标，改逛城市郊野公园、当代艺术区、小众老街与美食商圈；任何必须去的景点提前卡秒抢实名票。"
+      ],
+      "actionable_steps_en": [
+        "Top Choice (Shift Dates): Land Oct 8 or 9—crowds collapse right as domestic workers return for the make-up Saturday, leaving China's best autumn weather nearly crowd-free.",
+        "Split-Region Hack: Spend Oct 1-6 outside the Mainland (e.g., Japan, Korea, or Hong Kong outlying trails), then enter Beijing/Shanghai/Chengdu from Oct 8.",
+        "In-Country Survival Mode: Stay fixed in one city with zero HSR transfers Oct 1-7; skip AAAAA icons for local parks, galleries, and dining neighborhoods; book hotels 6-8 weeks early."
+      ],
+      "pitfalls_or_warnings": [
+        "带幼童推车或银发轮椅旅客在10月1-6日切勿强闯外滩、天安门、西湖或兵马俑，极端人流不仅毫无体验且存在挤压疲惫风险。",
+        "国庆期间上海外滩、重庆解放碑等核心夜景带常于傍晚启动地铁飞站（甩站不停）与单向步行管制。"
+      ],
+      "structured_facts": {
+        "official_national_day_windows": {
+          "2026": {
+            "holiday": "2026-10-01..2026-10-07",
+            "days": 7,
+            "makeup_workdays": [
+              "2026-09-20",
+              "2026-10-10"
+            ]
+          },
+          "2027": {
+            "holiday": "2027-10-01..2027-10-07",
+            "days": 7,
+            "makeup_workdays": [
+              "2027-09-26",
+              "2027-10-09"
+            ]
+          }
+        },
+        "crowd_relief_date": "October 8-9 onward",
+        "intercity_rail_risk": "Extreme sell-out on Sep 30 – Oct 2 and Oct 6 – Oct 7"
+      },
+      "sources": [
+        {
+          "url": "https://en.bjhd.gov.cn/workinginhaidian/supportingservices/publicholidays/202512/t20251211_4797062.shtml",
+          "publisher": "Beijing Haidian District Government",
+          "tier": "S1",
+          "excerpt": "Official 2026 National Day Golden Week: Oct 1-7; make-up workdays Sep 20 and Oct 10."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202611/t20261109_4937887.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "Official 2027 National Day Golden Week: Oct 1-7; make-up workdays Sep 26 and Oct 9."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1lihr09/is_the_golden_week_that_unsurvivable/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Community Golden Week survival guidance: stay put in one city, avoid AAAAA landmarks, and shift to neighborhood sights."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "seasonal.hazard.meiyu-and-typhoon",
+      "domain": "corridors_decisions",
+      "subtopic": "weather_hazard_decision_tree",
+      "cities": [
+        "shanghai",
+        "hangzhou",
+        "suzhou",
+        "huangshan",
+        "guangzhou",
+        "shenzhen",
+        "hong_kong",
+        "xiamen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "华东梅雨季（6–7 月）与东南沿海台风季（7–9 月）预警分级与穿衣应急决策树",
+      "title_en": "Yangtze Meiyu Rainy Season (Jun–Jul) & Coastal Typhoon (Jul–Sep) Warning Tiers & Gear Decision Tree",
+      "summary_zh": "中国气象局对台风与暴雨实行蓝→黄→橙→红四级预警（红色最高，对应应急响应IV→I级）。华东6-7月梅雨闷湿连阴雨需备速干防滑装备；东南沿海7-9月遇橙/红色台风预警时，高铁停运、渡轮停航、景区关闭与航班大面积取消属常态，须立刻切室内预案并留足离境弹性。",
+      "summary_en": "China's Meteorological Administration uses a four-tier color warning scale (Blue -> Yellow -> Orange -> Red, Red highest). Meiyu rains soak the Yangtze basin in June–July, while Orange/Red typhoon warnings along Southeast coasts (Jul–Sep) trigger rail suspensions, ferry halts, and flight cancellations.",
+      "applicability": {
+        "who": "6-9月到访华东（沪苏杭宁黄山）与东南/华南沿海（厦门/广深港/海南）的旅客",
+        "when": "梅雨季通常6月中旬-7月中旬；台风高发季7月-9月下旬（偶延至10月）",
+        "conditions": [
+          "收到气象台台风/暴雨橙色或红色预警时，严禁前往海滩、山地峡谷（如黄山/武夷山/香港麦理浩径）或出海坐船",
+          "铁路因台风官方停运车次在12306可免手续费全额退票"
+        ],
+        "limitations": [
+          "香港采用独立的香港天文台风球分级（1/3/8/9/10号风球），挂8号风球时全港公共交通大面积停运、机场航班严峻延误",
+          "每年入梅、出梅日期与台风登陆点高度随机，须临行前72小时持续追踪官方天气预警"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预警决策树：蓝色/黄色预警→正常市区行程但改室内备份+紧盯航班/高铁动态；橙色/红色预警（或香港8号及以上风球）→立即取消所有海岛/登山/户外及跨城车船，留守酒店室内待解除。",
+        "高铁与航班应急：12306 App开启消息推送，遇台风前24-48小时可提前免费改签避开登陆时段；国际回程航班如落台风季，尽量前一晚抵达离境枢纽城避免当日动车停运误机。",
+        "梅雨防潮穿衣装备：摒弃纯棉牛仔裤与帆布鞋（阴雨极难干透），选速干衣裤+轻薄透气防泼水外套+防滑涉水凉鞋或Gore-Tex徒步鞋+防风折叠伞+手机/护照防水袋。",
+        "室内B计划库：上海（上海博物馆东馆/浦东美术馆/静安商圈）、杭州（中国丝绸博物馆/南宋德寿宫遗址）、广州（广东省博物馆/南越王博物院）、香港（M+/故宫文化博物馆，注意8号风球亦闭馆）。"
+      ],
+      "actionable_steps_en": [
+        "Warning Action Tree: Blue/Yellow -> continue urban sightseeing with indoor backups and monitor transit; Orange/Red (or HK Signal 8+) -> cancel all hikes, ferries, beaches, and intercity transfers and shelter indoors.",
+        "Transit Buffer: Enable 12306/airline alerts; arrive in your international departure hub city the night before during typhoon season so a coastal HSR halt cannot strand you.",
+        "Meiyu Packing: Skip heavy denim and canvas sneakers (they stay damp); pack quick-dry clothes, breathable rain shell, non-slip waterproof footwear, windproof umbrella, and waterproof pouch for passport/phone.",
+        "Indoor Backups: Pre-save museum/mall alternatives in Shanghai, Hangzhou, Guangzhou, and Hong Kong."
+      ],
+      "pitfalls_or_warnings": [
+        "强降雨及台风过境后24小时内山区仍存在滑坡与落石次生灾害风险，切勿见雨停就立刻进山徒步。",
+        "夏季高温叠加暴雨时室外极闷，厚重不透气塑料雨衣易导致闷热虚脱。"
+      ],
+      "structured_facts": {
+        "cma_warning_tiers_ascending": [
+          "Blue (Tier 1)",
+          "Yellow (Tier 2)",
+          "Orange (Tier 3)",
+          "Red (Tier 4 - Highest)"
+        ],
+        "emergency_response_levels_ascending": [
+          "Level IV",
+          "Level III",
+          "Level II",
+          "Level I (Maximum)"
+        ],
+        "meiyu_typical_window": "Mid-June to mid-July (Yangtze River basin)",
+        "typhoon_peak_window": "July to September (Southeast & South China coast)"
+      },
+      "sources": [
+        {
+          "url": "https://www.chinadaily.com.cn/a/202606/23/WS6a39cbf9a310986e2b4614ce.html",
+          "publisher": "China Daily",
+          "tier": "S2",
+          "excerpt": "Meiyu plum rain season occurs in June-July across the Yangtze basin with prolonged downpours, flooding, and landslide risks."
+        },
+        {
+          "url": "https://www.chinadaily.com.cn/a/202608/27/WS6a8f74c4e4b06d4aa055aa68.html",
+          "publisher": "China Daily",
+          "tier": "S2",
+          "excerpt": "China's standardized four-tier color-coded weather warning system: Blue, Yellow, Orange, and Red."
+        },
+        {
+          "url": "https://www.chinadailyhk.com/hk/article/637629",
+          "publisher": "China Daily Hong Kong",
+          "tier": "S2",
+          "excerpt": "Orange/Red typhoon warnings and corresponding emergency response mobilization tiers."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "seasonal.hazard.spring-sandstorm-and-aqi",
+      "domain": "corridors_decisions",
+      "subtopic": "weather_hazard_decision_tree",
+      "cities": [
+        "beijing",
+        "xian",
+        "lanzhou",
+        "zhangye",
+        "dunhuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "华北与西北春季沙尘（3–5 月）预警应对与防护装备指南",
+      "title_en": "North & Northwest China Spring Sandstorms (Mar–May): Official Warnings & Protective Gear Guide",
+      "summary_zh": "受春季冷空气大风横扫戈壁与干旱沙源地影响，3-5月华北（北京/西安）与西北（甘肃敦煌/张掖/新疆/内蒙古）偶发扬沙或沙尘暴，中央气象台同步发布蓝/黄/橙/红四级沙尘预警。沙尘通常随冷锋过境持续1-2天即明显散去，预留室内弹性与基础物理防尘装备即可从容应对。",
+      "summary_en": "Spring cold fronts sweeping arid basins trigger occasional blowing dust or sandstorms across Northwest and North China (Mar–May), tracked via China's 4-tier color warning system. Events typically pass within 1–2 days; basic physical dust protection and indoor schedule flexibility manage disruption cleanly.",
+      "applicability": {
+        "who": "3-5月造访北京、西安及丝路河西走廊（兰州/张掖/嘉峪关/敦煌）的旅客",
+        "when": "3月上旬至5月中旬（以3月下旬-4月最易发）",
+        "conditions": [
+          "沙尘天气下戈壁公路能见度骤降，包车赴敦煌雅丹/玉门关或张掖丹霞须听从交警与景区临时管控",
+          "本条目仅涉及行程切换与物理防护装备，严守非医疗红线：有基础呼吸道敏感者出发前请咨询本人医生"
+        ],
+        "limitations": [
+          "沙尘持续时间与强度取决于冷空气路径，一般1-3天内随风转清，非全月持续现象"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前与当地监测：关注中央气象台/本地气象官方预警与实时AQI，遇沙尘黄色及以上预警立即把长城/鸣沙山/丹霞等纯户外日与博物馆室内日对调。",
+        "物理防尘装备：随身备密合度良好的防颗粒物口罩（如N95/KN95级别）、防风太阳镜或护目镜（避免隐形眼镜进沙磨眼）、防风头巾/冲锋衣帽及高保湿护唇膏。",
+        "器材与交通保护：沙尘日切勿在戈壁户外更换相机镜头以防细沙入传感器；西北荒漠自驾/包车遇沙尘暴降低车速或就近入服务区避险，勿强行赶路。"
+      ],
+      "actionable_steps_en": [
+        "Alert-Driven Swap: Monitor official NMC dust warnings and live AQI; if a Yellow+ sandstorm alert hits, swap open-air days (Great Wall, Mingsha dunes, Danxia) with indoor museums.",
+        "Physical Gear: Carry well-fitted particulate masks (N95/KN95), wrap-around sunglasses/goggles (avoid contact lenses in blowing dust), windproof hood/scarf, and moisturizing lip balm.",
+        "Camera & Road Safety: Never change camera lenses outdoors during dust events; pause desert highway transfers if visibility drops under official advisories."
+      ],
+      "pitfalls_or_warnings": [
+        "沙尘天佩戴隐形眼镜易因细尘滞留角膜引发眼部不适，建议改戴框架眼镜加防风镜。",
+        "鸣沙山与雅丹地貌遇强风沙尘可能临时闭园或停飞沙漠观光项目，河西走廊建议预留半天弹性缓冲。"
+      ],
+      "structured_facts": {
+        "peak_months": [
+          3,
+          4,
+          5
+        ],
+        "most_affected_corridors": [
+          "Hexi Silk Road (Dunhuang/Zhangye/Jiayuguan)",
+          "Beijing & North China",
+          "Inner Mongolia / Xinjiang"
+        ],
+        "typical_event_duration_days": [
+          1,
+          2
+        ],
+        "medical_disclaimer": "Non-medical travel/gear guidance only; travelers with respiratory conditions should consult their physician prior to departure."
+      },
+      "sources": [
+        {
+          "url": "https://www.chinadaily.com.cn/a/202602/21/WS69991d74a310d6866eb39b58.html",
+          "publisher": "China Daily",
+          "tier": "S2",
+          "excerpt": "National Meteorological Center issues four-tier color warnings for spring strong winds and sandstorms across Northwest and North China."
+        },
+        {
+          "url": "https://english.www.gov.cn/news/page_35.html",
+          "publisher": "State Council English Portal (english.www.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official government environmental and meteorological news coverage on spring sandstorms and shelterbelt mitigation."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "seasonal.hazard.high-altitude-acclimatization",
+      "domain": "corridors_decisions",
+      "subtopic": "weather_hazard_decision_tree",
+      "cities": [
+        "lhasa",
+        "shangrila",
+        "daocheng",
+        "jiuzhaigou",
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "semiannual",
+      "title_zh": "高海拔目的地（拉萨/香格里拉/稻城亚丁/九寨沟/玉龙雪山）行程阶梯适应与安全下撤决策树",
+      "title_en": "High-Altitude Destinations (Lhasa, Shangri-La, Daocheng Yading, Jiuzhaigou): Gradual Ascent & Descent Safety Tree",
+      "summary_zh": "依据美国CDC黄皮书、英国NHS与香港卫生署旅游健康服务官方指南：海拔2500米以上即可能出现高原反应（与体能好坏无关），核心防控是「阶梯式抬升过夜海拔」「3000米以上每日睡眠海拔增幅≤500米」「抵高原首48小时轻活动+禁酒+足量补水」，出现严重警示信号时必须立即向低海拔下撤并拨打120就医（本条目仅提供非临床行程与环境适应指引）。",
+      "summary_en": "Grounded in U.S. CDC Yellow Book, UK NHS, and Hong Kong Travel Health Service guidance: altitude illness can begin above 2,500m regardless of fitness. Rely on gradual sleeping-elevation ascent (<=500m/day above 3,000m), 48h light activity, hydration, avoiding alcohol, and immediate descent + emergency care (120) if severe symptoms arise (non-clinical travel pacing guidance only).",
+      "applicability": {
+        "who": "前往香格里拉（~3280m）、拉萨（~3650m）、稻城亚丁（~3700-4600m）、九寨沟/黄龙（~2000-3550m）或玉龙雪山的旅客",
+        "when": "全年适用（冬季寒冷干燥会加重高原体能消耗）",
+        "conditions": [
+          "出发前有心肺基础疾病、贫血或妊娠旅客须提前咨询本人执业医生进行出行医学评估",
+          "拉萨/西藏行程须另行通过正规旅行社办理入藏函（Tibet Travel Permit）"
+        ],
+        "limitations": [
+          "合规说明：本条目仅提供行程海拔节奏与安全下撤行为指南，不提供任何临床医疗或用药建议",
+          "体格健壮与年轻并不能免疫高原反应，切忌盲目自信"
+        ]
+      },
+      "actionable_steps_zh": [
+        "阶梯行程设计：优先选择铁路逐级升高（如昆明1900m→大理2000m→丽江2400m→香格里拉3280m），避免从海平面直接飞入4000米+机场（如稻城亚丁机场海拔约4411米，直飞极易高反，建议飞抵后立刻乘车下撤至低海拔的香格里拉镇约2900m过夜）。",
+        "3000米以上睡眠法则：按CDC/NHS公开建议，睡眠海拔超3000米后每日过夜海拔增幅不超过500米，且每抬升约1000米安排1个休整适应日，遵循「高处游览、低处住宿（Climb High, Sleep Low）」。",
+        "抵高原首48小时行为准则：仅做慢步轻度游览、避免剧烈跑跳与过劳；少量多次补水并吃清淡高碳水餐食；首48小时严禁饮酒（酒精抑制呼吸妨碍自然适应）。",
+        "安全止损与急救下撤：若出现轻微头痛、乏力或恶心，停止继续升高海拔并原地休息观察；若症状24小时无改善或加重，或出现意识模糊、步态不稳、静息时严重气短或持续咳泡沫痰等危重警示信号，**立即向低海拔下撤（下降300-1000米）并拨打急救电话120送往正规医院**。"
+      ],
+      "actionable_steps_en": [
+        "Staircase Routing: Ascend incrementally by rail (e.g., Kunming 1,900m -> Dali 2,000m -> Lijiang 2,400m -> Shangri-La 3,280m); avoid sleeping at >4,000m on Night 1 (e.g., if flying into Daocheng Yading Airport, drive immediately down to ~2,900m Shangri-La Town to sleep).",
+        "Sleeping Elevation Cap: Above 3,000m, increase sleeping elevation by no more than 500m per day with a rest day every ~1,000m gained ('climb high, sleep low').",
+        "First 48h Pacing: Keep activity gentle, hydrate consistently, eat light high-carbohydrate meals, and strictly avoid alcohol for at least 48 hours.",
+        "Stop-Loss & Emergency Descent: Do NOT ascend further with mild headache/nausea; if symptoms persist/worsen or red flags appear (confusion, loss of coordination, severe shortness of breath at rest, persistent wet cough), descend urgently by 300-1,000m and call 120 for emergency medical care."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁隐瞒不适继续「咬牙登顶」或乘车前往更高海拔垭口——延误下撤是高原旅途最大安全隐患。",
+        "本指南仅覆盖非临床行程规划；行前健康评估与个人应急准备请务必提前咨询执业医师。"
+      ],
+      "structured_facts": {
+        "onset_threshold_m": 2500,
+        "max_daily_sleeping_gain_above_3000m": 500,
+        "rest_day_per_elevation_gain_m": 1000,
+        "initial_low_exertion_no_alcohol_hours": 48,
+        "emergency_descent_drop_m": [
+          300,
+          1000
+        ],
+        "china_emergency_medical_number": "120",
+        "non_clinical_travel_guidance_only": true
+      },
+      "sources": [
+        {
+          "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html",
+          "publisher": "U.S. CDC Yellow Book",
+          "tier": "S1",
+          "excerpt": "Gradual ascent above 2,500m, <=500m/day sleeping elevation gain above 3,000m, climb high/sleep low, light activity and no alcohol for first 48h."
+        },
+        {
+          "url": "https://www.nhs.uk/conditions/altitude-sickness/",
+          "publisher": "UK National Health Service (NHS)",
+          "tier": "S1",
+          "excerpt": "Do not ascend with altitude sickness symptoms; descend immediately if symptoms worsen or severe red flags (confusion, unsteadiness, resting breathlessness) occur."
+        },
+        {
+          "url": "https://www.travelhealth.gov.hk/english/environmental_health_risk/high_altitude.html",
+          "publisher": "Hong Kong Department of Health Travel Health Service",
+          "tier": "S1",
+          "excerpt": "Official high-altitude acclimatization pacing and hydration guidelines."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "seasonal.hazard.extreme-cold-and-heat-gear",
+      "domain": "corridors_decisions",
+      "subtopic": "weather_hazard_gear_tree",
+      "cities": [
+        "harbin",
+        "beijing",
+        "chongqing",
+        "wuhan",
+        "nanjing",
+        "guangzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-05-29",
+      "update_cadence": "seasonal",
+      "title_zh": "极寒冰雪（-20°C 至 -30°C）与极端酷暑（40°C+ 高湿）分层穿衣与电子设备保命清单",
+      "title_en": "Extreme Cold (-20°C to -30°C) & Extreme Heat (40°C+) Layering & Electronics Protection Checklist",
+      "summary_zh": "汇总实测极寒（哈尔滨冬季）与极热（重庆/武汉/华南盛夏）环境下的装备决策树：极寒遵循「禁纯棉贴身+美利奴/功能速干+抓绒+长款防风羽绒+大半码雪地靴+手机内袋暖宝宝+密封袋防结露」；极暑遵循「UPF防晒伞+电解质补水+早出午休夜游+便携风扇」。",
+      "summary_en": "Field-tested packing & gear rules for China's temperature extremes: sub-zero Harbin (-20°C to -30°C) demands zero-cotton merino/thermal layering, oversized winter boots, inner-pocket phone warmers, and ziplock anti-condensation bags; 40°C+ summer furnaces demand UV umbrellas, breathable fabrics, hydration, and midday shelter.",
+      "applicability": {
+        "who": "冬季赴东北/北疆冰雪游或夏季赴长江流域/华南/吐鲁番酷暑游的国际旅客",
+        "when": "极寒：12月-2月；极暑：7月-8月",
+        "conditions": [
+          "极寒重装（如长羽绒服/雪地靴）若平时居住热带且回国无用，可直接飞抵北京/哈尔滨后于当地商圈（如索菲亚教堂周边或优衣库/波司登门店）现买",
+          "充电宝乘中国境内航班须标明清晰额定能量（常规≤100Wh免批准，严禁托运，须随身携带）"
+        ],
+        "limitations": [
+          "个体耐寒耐热差异大，严寒下静止观冰雕（如冰雪大世界排队）比滑雪运动更易失温，须多加一层保暖"
+        ]
+      },
+      "actionable_steps_zh": [
+        "极寒三层穿衣（-20°C至-30°C）：贴身层选美利奴羊毛或超暖功能保暖内衣（绝对禁止纯棉吸汗结冰）→中间层抓绒/羊毛衫+羽绒裤/加绒防风裤→外层防风过膝重羽绒+防风雪裤；耳罩帽+面罩围脖+「触屏薄内手套+厚连指手套」双层手部防护。",
+        "极寒鞋袜铁律：雪地靴买大半码至一码，留足空气保温层与厚羊毛袜空间——鞋子过紧压迫血流会令脚趾迅速冻僵。",
+        "极寒电子设备保命法：①手机与充电宝全程放羽绒服最内侧贴身口袋，仅拍照瞬间掏出；②可在手机壳外贴暖宝宝减缓锂电池骤降关机；③从-25°C室外进入暖气商场/酒店前，先将手机与相机装入拉链密封袋（ziplock）待回温至室温再取出，防内部结露受损。",
+        "极端酷暑策略（38-40°C+）：随身带黑胶晴雨两用UV伞（中国街头夏季撑伞极为普遍）、轻薄速干浅色长袖、定时补充含盐/电解质饮品、12:00-16:00转入冷气商场/博物馆或回酒店午休。"
+      ],
+      "actionable_steps_en": [
+        "Extreme Cold Layering (-20°C to -30°C): Zero cotton next to skin—use merino/ultra-warm thermal base + fleece/wool mid + windproof long down coat & snow pants; wear touchscreen liner gloves inside thick mittens plus ear-covering hat and face buff.",
+        "Boot Sizing Rule: Buy winter boots 0.5–1 size larger to accommodate thick merino socks without restricting blood flow.",
+        "Cold-Weather Tech Survival: Store phone/power bank in an inner body-heat pocket; optionally place a chemical warmer against the phone case; seal cameras/phones in a ziplock bag BEFORE entering warm indoor spaces to stop moisture condensation.",
+        "Extreme Heat Strategy (38–40°C+): Carry a compact UV umbrella (widely used across China), wear airy quick-dry clothes, hydrate regularly, and move indoors 12:00–16:00."
+      ],
+      "pitfalls_or_warnings": [
+        "哈尔滨室外手机可能数分钟内从60%直接掉电关机，务必保留1张离线纸质酒店中文地址卡以防手机断电无法打车。",
+        "酷暑高温预警（≥40°C）期间切勿正午暴晒爬坡（如重庆山城步道/吐鲁番火焰山），如有头晕恶心立刻进空调场所降温并求助。"
+      ],
+      "structured_facts": {
+        "extreme_cold_threshold_c": -20,
+        "extreme_heat_threshold_c": 38,
+        "cold_tech_rules": [
+          "Inner jacket pocket storage",
+          "Optional hand-warmer on case",
+          "Sealed ziplock bag before entering warm indoors"
+        ],
+        "cabin_powerbank_carry_rule": "Carry-on only with clear Wh label (never in checked luggage)"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1y1qkf4/going_to_harbin_or_the_northeast_this_winter_from/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Detailed Harbin -20°C to -30°C layering: zero cotton, upsized boots for blood circulation, mitten+liner combo, ziplock anti-condensation bag."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1yfifts/survival_check_winter_trip_to_harbin/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Harbin winter reports on rapid lithium phone drain, hand-warmer case trick, and buying affordable winter gear locally."
+        },
+        {
+          "url": "https://www.chinadaily.com.cn/a/202607/14/WS6a563d57a310986e2b4653bd.html",
+          "publisher": "China Daily",
+          "tier": "S2",
+          "excerpt": "Official 40°C+ heatwave advisories across central, western, and southern China."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

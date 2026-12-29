@@ -1,0 +1,794 @@
+{
+  "version": 1,
+  "domain": "community_pitfalls",
+  "pack_id": "kb08-connectivity-apps-and-payment-traps",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "community_pitfalls.connectivity.airport-wifi-sms-deadlock-and-kiosk",
+      "domain": "community_pitfalls",
+      "subtopic": "connectivity_esim",
+      "cities": ["beijing", "shanghai", "guangzhou", "chengdu"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "机场公共 Wi-Fi 验证码\"假联网死锁\"与护照拍照/自助取号机解法",
+      "title_en": "Airport Wi-Fi SMS Captive-Portal Deadlock & Passport Verification Solutions",
+      "summary_zh": "中国内地公共 Wi-Fi 实行实名认证，海外游客连上机场 Wi-Fi 后常停留在认证页（看似满格信号实则断网），且海外手机号经常收不到认证短信。北京大兴（PKX）、北京首都（PEK）、上海浦东/虹桥等国际枢纽均提供护照在线拍照认证或实体护照自助 Wi-Fi 取号机作为免短信替代方案。",
+      "summary_en": "Public Wi-Fi in mainland China requires real-name authentication, leaving newly landed travelers stuck on a captive portal when foreign SIMs fail to receive SMS verification codes. Major hubs (PKX, PEK, PVG, SHA) offer passport-photo portal authentication or physical passport-scanning Wi-Fi credential kiosks as SMS-free alternatives.",
+      "applicability": {
+        "who": "未提前开通国际漫游或旅游 eSIM、落地依赖机场免费 Wi-Fi 的海外游客",
+        "when": "抵达中国国际机场通关、填报线上入境卡或叫车前",
+        "conditions": [
+          "连接机场免费 Wi-Fi 后无法打开网页且国外手机号收不到 OTP 短信",
+          "手机关闭了漫游短信接收或处于纯 Wi-Fi 飞行模式"
+        ],
+        "limitations": [
+          "不同机场及航站楼认证方式有所差异：部分机场支持网页直接拍护照信息页登录，部分需找实体取号机；二三线城市及部分商场/酒店公共 Wi-Fi 仍可能仅支持中国 +86 短信"
+        ]
+      },
+      "actionable_steps_zh": [
+        "最稳妥方案：出发前购买并安装支持中国内地数据的国际漫游套餐或合规旅游 eSIM，落地开机即联网，完全避开机场 Wi-Fi 认证死锁。",
+        "若需使用北京大兴（BDIA-FREE-WIFI）或上海浦东/虹桥机场免费 Wi-Fi，打开认证页后选择英文界面及\"护照认证（Passport）\"选项，按提示拍摄护照资料页即可快速联网。",
+        "若在北京首都机场（AIRPORT-FREE-WIFI-NEW）等设自助取号机的航站楼，留意行李厅/候机区附近的\"Wi-Fi 取号机\"，扫描实体护照打印临时账号密码登录。",
+        "切勿等到落地连机场 Wi-Fi 才首次注册支付宝、微信或下载高德地图，所有核心应用与验证务必在出发前完成。"
+      ],
+      "actionable_steps_en": [
+        "Best practice: activate an international roaming pass or travel eSIM before flying so you have immediate cellular data upon landing.",
+        "At hubs like Beijing Daxing (BDIA-FREE-WIFI) or Shanghai Pudong/Hongqiao, switch the captive portal to English and choose Passport-photo authentication instead of SMS.",
+        "At airports with credential dispensers (such as Beijing Capital's AIRPORT-FREE-WIFI-NEW kiosks), scan your physical passport to print a temporary username and password slip.",
+        "Never rely on airport Wi-Fi to perform initial Alipay, WeChat, or map app setup—complete all app installations and identity checks before departure."
+      ],
+      "pitfalls_or_warnings": [
+        "部分手机浏览器不会自动弹出认证门户（Captive Portal），可手动访问非加密测试页或打开浏览器重新触发登录页。",
+        "自助 Wi-Fi 取号机分布在到达通廊与行李厅局部位置，落地疲惫时较难寻找，可直接向问询台（Information Desk）求助。"
+      ],
+      "structured_facts": {
+        "verified_airport_ssids": {
+          "beijing_daxing_pkx": "BDIA-FREE-WIFI (passport-photo portal login)",
+          "beijing_capital_pek": "AIRPORT-FREE-WIFI-NEW (passport-scanning kiosks)"
+        },
+        "fallback_methods": ["Passport-photo upload on captive portal", "Physical passport Wi-Fi kiosk printer", "Pre-installed travel eSIM / carrier roaming"]
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202512/t20251205_4322494.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "Official guide confirming Beijing Daxing Airport's BDIA-FREE-WIFI allows foreign visitors to authenticate via passport-page photo upload."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/specials/essentialtipsfornewarrivals/getconnected/202408/t20240830_3785643.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "Official arrival connectivity guide covering airport free Wi-Fi options and mobile access for international visitors."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1rw85eu/the_whole_gettingonlineinchina_thing_is_still_way/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Traveler reports describing SMS verification failures on public Wi-Fi and recommending pre-flight eSIM activation."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.connectivity.carrier-locked-phone-esim-failure",
+      "domain": "community_pitfalls",
+      "subtopic": "connectivity_esim",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "运营商锁网机（Carrier-Locked）错买旅游 eSIM 无法激活陷阱",
+      "title_en": "Buying a Travel eSIM on a Carrier-Locked Phone That Cannot Activate It",
+      "summary_zh": "许多北美及其他地区分期合约购入的手机（如 AT&T、T-Mobile、Verizon 等合约机）处于运营商网络锁状态，即便机型本身支持 eSIM 硬件，也会在扫描旅游 eSIM 二维码时直接报错拒绝安装，导致买好的套餐彻底作废且落地断网。",
+      "summary_en": "Phones purchased on carrier installment plans (e.g., AT&T, T-Mobile, Verizon) are frequently SIM-locked. Even if the model supports eSIM hardware, a carrier lock blocks installing or activating any third-party travel eSIM profile—wasting the purchase and leaving travelers offline.",
+      "applicability": {
+        "who": "持有分期付款合约机或未确认是否已解锁的海外智能手机用户",
+        "when": "行前选购中国内地数据 eSIM 套餐前",
+        "conditions": [
+          "iPhone 设置显示\"SIM 卡受限（SIM locked）\"，或 Android 运营商锁未解除",
+          "出发前一天才临时申请运营商解锁（审核生效往往需要 24–72 小时）"
+        ],
+        "limitations": [
+          "社区常见设备限制案例；各海外运营商临时旅行解锁政策不同，须直接向所属运营商核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购买任何旅游 eSIM 前，先检查手机锁状态：iPhone 打开\"设置 → 通用 → 关于本机 → 运营商锁\"，必须明确显示\"无 SIM 卡限制（No SIM restrictions）\"；Android 用户请联系原运营商核实。",
+        "若手机已锁定且仍在领分期补贴不愿提前结清，直接开通原籍运营商的国际漫游日票/月包套餐（如国际漫游数据通行证），勿再购买第三方 eSIM。",
+        "若计划提前结清余款申请解锁，务必至少在出发前 5–7 天完成申请并重启确认已解锁。",
+        "也可携带一台闲置的无锁旧手机作为随身热点机，使用实体本地卡或旅游 eSIM 为主力锁网机提供 Wi-Fi。"
+      ],
+      "actionable_steps_en": [
+        "Before buying any eSIM, check lock status: on iPhone go to Settings → General → About → Carrier Lock and confirm it reads 'No SIM restrictions' (for Android, verify with your carrier).",
+        "If your device is locked on an installment promo you don't want to forfeit, use your home carrier's official international roaming pass instead of buying a third-party eSIM.",
+        "If paying off a phone to unlock it, do so at least 5–7 days before flying because carrier unlock processing can take 24–72 hours.",
+        "Alternatively, bring an older unlocked backup phone to use as a travel hotspot."
+      ],
+      "pitfalls_or_warnings": [
+        "大多数旅游 eSIM 一旦下单发码，因用户自身手机锁网导致无法安装通常不予退款。",
+        "出发前安装 eSIM 需在稳定 Wi-Fi 下进行，并留意该套餐是\"安装即计时\"还是\"连入目的地基站才计时\"。"
+      ],
+      "structured_facts": {
+        "iphone_check_path": "Settings -> General -> About -> Carrier Lock -> must say 'No SIM restrictions'",
+        "typical_unlock_wait_hours": "24-72",
+        "locked_phone_alternatives": ["Home carrier international roaming pass", "Older unlocked backup phone / portable pocket Wi-Fi"]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1v6m8sh/esim_in_china_phone_has_to_be_unlocked/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Traveler reports confirming carrier-locked phones reject travel eSIM activation and warning that unlocking takes 24-72 hours."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1si4zk3/carrier_lock_on_personal_phone_necessary_to_have/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Community discussion weighing home carrier international roaming vs paying off a locked phone before traveling to China."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.connectivity.iphone-regional-esim-hardware-difference",
+      "domain": "community_pitfalls",
+      "subtopic": "connectivity_esim",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国内地/港澳版手机硬件不支持 eSIM 与国际版双卡漫游设置混淆",
+      "title_en": "Mainland/HK Dual-Physical-SIM iPhone Hardware Limits vs. International eSIM Setup",
+      "summary_zh": "许多旅客看到苹果官网注明\"中国内地不支持 eSIM\"而误以为国际版手机在中国也不能用旅游 eSIM；实际上该限制针对的是中国内地及部分港澳销售的双实体卡槽硬件机型（无 eSIM 模块），而已解锁的海外版 iPhone/Android 可正常在华使用境外运营商漫游型旅游 eSIM，并可同时保留主卡仅收银行验证短信。",
+      "summary_en": "Travelers often misread Apple documentation stating eSIM is unsupported in mainland China: that hardware limitation applies to dual-physical-SIM models sold in mainland China (and certain HK/Macao models), whereas unlocked international iPhones and eSIM-capable Androids can use international roaming travel eSIMs in China while keeping the home SIM active solely for bank 2FA SMS.",
+      "applicability": {
+        "who": "不确定自身机型是否支持旅游 eSIM 或持有亚太/内地购入版手机的旅客",
+        "when": "行前规划手机数据及银行短信双卡配置时",
+        "conditions": [
+          "手机购自中国内地或部分港澳渠道（仅配双实体 SIM 卡槽、无 eSIM 菜单）",
+          "双卡同时开启数据漫游导致原籍主卡产生天价漫游流量费"
+        ],
+        "limitations": [
+          "社区设备实操汇总；具体机型硬件支持列表以手机厂商官网型号说明为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确认手机\"蜂窝网络\"菜单内是否存在\"添加 eSIM（Add eSIM）\"选项；若手机购自中国内地且无此选项，改用原卡国际漫游、租随身 Wi-Fi 或抵达机场购买实体 SIM 卡。",
+        "使用已解锁国际版手机配旅游 eSIM 时，将\"蜂窝数据\"切换至旅游 eSIM 并开启其\"数据漫游\"；同时**务必关闭原籍主卡的数据漫游**，但保持主卡线路开启以便接收银行 3-D Secure 交易验证短信（接收短信多数运营商免费，发短信和接听来电另计，具体以所属运营商为准）。",
+        "关闭\"允许切换蜂窝数据（Allow Cellular Data Switching）\"，防止主卡在信号波动时意外偷跑高额漫游流量。"
+      ],
+      "actionable_steps_en": [
+        "Verify your phone actually shows 'Add eSIM' under Cellular/Mobile settings; if using a dual-physical-SIM mainland-model phone without eSIM hardware, use a physical SIM, carrier roaming, or pocket Wi-Fi.",
+        "On an unlocked eSIM phone, assign Cellular Data to the travel eSIM (with Data Roaming ON for the eSIM only) while keeping your home SIM's Data Roaming OFF so you can still receive banking 2FA texts without data charges.",
+        "Disable 'Allow Cellular Data Switching' so your phone never falls back onto your home SIM for background data."
+      ],
+      "pitfalls_or_warnings": [
+        "若忘记关闭原籍主卡的数据漫游或未关\"允许切换蜂窝数据\"，落地几分钟就可能触发原籍运营商高昂的按日/按 MB 漫游账单。"
+      ],
+      "structured_facts": {
+        "dual_sim_checklist": [
+          "Travel eSIM: Cellular Data = ON, Data Roaming = ON",
+          "Home SIM: Voice/SMS = ON (for bank 2FA), Data Roaming = OFF",
+          "Allow Cellular Data Switching = OFF"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1kjdiaj/iphones_and_esims/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Community clarification distinguishing mainland dual-physical-SIM iPhones from unlocked international eSIM models and dual-SIM bank SMS configuration."
+        },
+        {
+          "url": "https://en.wikivoyage.org/wiki/Staying_connected_in_China",
+          "publisher": "Wikivoyage",
+          "tier": "S3",
+          "excerpt": "Travel reference explaining mobile connectivity options, physical SIMs, and roaming settings in mainland China."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.connectivity.no-chinese-86-number-app-walls",
+      "domain": "community_pitfalls",
+      "subtopic": "connectivity_esim",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "纯流量 eSIM 缺少 +86 手机号：美团外卖、丰巢存包柜与部分小程序受阻",
+      "title_en": "Missing +86 Chinese Phone Number Blocking Meituan Delivery, Smart Lockers & Some Mini-Programs",
+      "summary_zh": "短期赴华旅客使用纯数据 eSIM 虽能正常用支付宝、微信支付、高德与滴滴，但在使用美团外卖（骑手需直拨本地号码确认送达）、丰巢等自助智能存包柜、部分景点/餐厅小程序排号或公共 Wi-Fi 时，常会遇到硬性要求中国内地 +86 手机号的门槛。",
+      "summary_en": "While a data-only travel eSIM handles Alipay, WeChat Pay, Amap, and Didi fine for short trips, lacking a local +86 voice/SMS number blocks Meituan food delivery (drivers call local numbers on arrival), Fengchao smart luggage lockers, and certain restaurant/attraction queue mini-programs.",
+      "applicability": {
+        "who": "仅使用纯流量旅游 eSIM 或原籍号码漫游、未办理本地 +86 手机卡的海外旅客",
+        "when": "全年，需点外卖、车站外自助存包或线上排队取号时",
+        "conditions": [
+          "尝试使用美团/饿了么送餐至酒店或使用丰巢/地铁自助存包柜",
+          "小程序表单校验固定要求 11 位中国大陆手机号"
+        ],
+        "limitations": [
+          "社区经验总结；若停留 2 周以上或高频依赖本地生活服务，抵达机场办理带 +86 号码的短期游客 SIM 卡可显著减少摩擦"
+        ]
+      },
+      "actionable_steps_zh": [
+        "寄存行李避开强制 +86 验证的丰巢智能柜：优先免费寄存在已预订酒店前台，或使用高铁站/机场人工寄存处，或尝试支付宝内\"LuggaGo\"等对海外用户较友好的寄存小程序。",
+        "想在酒店点外卖时，若美团因无 +86 号码无法下单，可先尝试支付宝内外卖小程序或礼貌请酒店前台协助下单并在前台代收。",
+        "部分网红餐厅线上排队取号如遇 +86 验证墙，直接到店向前台人工取纸质排号条。",
+        "若行程超过两周或需频繁跨城寄送行李（如顺丰速运），可考虑抵达机场营业厅凭护照办理短期中国内地实体电话卡（带 +86 号码）。"
+      ],
+      "actionable_steps_en": [
+        "For luggage storage without a +86 number, leave bags for free at your hotel front desk, use manned railway station/airport left-luggage counters, or check Alipay's LuggaGo mini-program instead of Fengchao smart lockers.",
+        "For hotel food delivery when Meituan requires a local phone call, check Alipay delivery mini-programs or politely ask your hotel reception to assist.",
+        "If an online restaurant queue demands a +86 SMS, walk up to the host desk for a manual paper queue ticket.",
+        "For stays longer than 2 weeks or heavy local app usage, consider picking up a passport-registered short-term local SIM with a +86 number at the airport."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在美团下单时随意编造假 11 位手机号，否则外卖骑手联系不上且找不到对应房间，餐品可能被直接放失或取消。"
+      ],
+      "structured_facts": {
+        "works_without_86": ["Alipay (verified foreign passport)", "WeChat Pay", "Didi inside Alipay", "Amap / Apple Maps", "Trip.com"],
+        "often_blocked_without_86": ["Meituan food delivery calls", "Fengchao smart lockers", "Some restaurant waitlist & loyalty mini-programs", "SMS-only public Wi-Fi"]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1wzmnvj/do_tourists_need_a_local_number_for_their_trip_to/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Community breakdown of which China apps work smoothly without a +86 number vs where Meituan and local mini-programs fail."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1cyqsh1/storing_luggage_for_day_trips/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Traveler reports noting Fengchao smart lockers require a Chinese number and recommending hotel reception or manned station luggage counters."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.payment.foreign-card-bank-fraud-decline",
+      "domain": "community_pitfalls",
+      "subtopic": "payment_traps",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "支付宝/微信绑境外信用卡后触发发卡行风控秒拒与锁卡避坑",
+      "title_en": "Foreign Credit Card Fraud Blocks & Sudden Declines on Alipay/WeChat Pay",
+      "summary_zh": "境外银行常将通过支付宝或微信扫码发起的中国内地小额/连续支付识别为\"无卡远程跨境交易（Card-Not-Present）\"，极易在收银台前触发自动反欺诈风控并直接锁卡，而支付 App 仅显示笼统失败提示，旅客往往搞不清是 App 故障还是银行锁卡。",
+      "summary_en": "Overseas card issuers frequently flag Alipay and WeChat Pay QR transactions originating in mainland China as suspicious remote cross-border activity, triggering instant automated declines or card freezes right at checkout—while the wallet only displays a generic error.",
+      "applicability": {
+        "who": "绑定境外 Visa/Mastercard/JCB 等银行卡在华扫码消费的旅客",
+        "when": "抵华首日及连续高频小额消费期间最易触发",
+        "conditions": [
+          "行前未报备发卡行赴华行程",
+          "未保留原籍手机号接收银行 3-D Secure 短信/App 推送确认",
+          "只绑定了单一银行的一张卡"
+        ],
+        "limitations": [
+          "社区经验总结；风控触发阈值完全取决于海外发卡行自身风控策略，因银行而异"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前通过银行 App 或客服报备中国旅行日期，并告知将通过 Alipay / WeChat Pay 进行消费。",
+        "同时开通并实名认证支付宝和微信支付两大钱包，且分别绑定至少两张不同发卡行的无境外货币转换费信用卡/借记卡（如 Visa + Mastercard 双备份）。",
+        "保持原籍 SIM 卡可接收银行风控验证短信（关闭其数据漫游），同时确保发卡行官方 App 已登录并开启推送通知以便一键批准可疑交易。",
+        "抵达后第一时间在便利店或自动售货机做一笔小额（如几元人民币）测试支付，提前排雷，避免在酒店前台或餐厅大额结账时临时被拒。"
+      ],
+      "actionable_steps_en": [
+        "Set a China travel notice with your bank ahead of departure and confirm your card supports overseas mobile-wallet billing.",
+        "Verify BOTH Alipay and WeChat Pay and link at least two cards from different issuers (e.g., one Visa and one Mastercard, ideally zero-FX) as mutual backups.",
+        "Keep your home SIM active for 3-D Secure fraud-alert texts (data roaming OFF) and keep your banking app logged in with push notifications enabled.",
+        "Run a tiny test purchase (e.g., bottled water at a convenience store) on Day 1 to clear any initial bank fraud trigger before dining or hotel check-in."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在首次扫码被拒后连续疯狂重试 4–5 次，这极易触发发卡行硬锁卡（需拨打国际长途人工解封）。",
+        "部分海外银行借记卡对跨境线上通道默认关闭，出发前需在网银内开启国际线上交易权限。"
+      ],
+      "structured_facts": {
+        "recommended_redundancy": "2 wallets (Alipay + WeChat Pay) x 2 cards from different issuers + small RMB cash backup",
+        "common_trigger": "Rapid consecutive QR payments flagged as remote cross-border fraud by overseas issuers"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1y2p3tl/linking_a_foreign_visa_to_alipay_in_china_takes_5/",
+          "publisher": "Reddit r/chinalife",
+          "tier": "S3",
+          "excerpt": "Traveler guide recommending a Day-1 small test transaction and active home SIM for bank 3-D Secure verification codes."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1v3vuim/why_your_wechat_pay_transfer_is_failing_the/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Community troubleshooting of foreign card declines, issuer fraud triggers, and wallet error messages in China."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.payment.200-rmb-threshold-and-3-percent-fee",
+      "domain": "community_pitfalls",
+      "subtopic": "payment_traps",
+      "cities": ["nationwide"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "支付宝/微信绑外卡单笔超 200 元全额收 3% 手续费及 5,000 美元限额规则",
+      "title_en": "Alipay & WeChat Pay 200 RMB Fee Waiver Threshold (3% Full-Amount Fee Above) & $5,000 Limit",
+      "summary_zh": "根据中国人民银行指导及官方公布的便利外籍来华人员支付政策，外籍实名用户绑定国际卡后，单笔交易限额已提升至 5,000 美元、年累计 50,000 美元；单笔 200 元人民币及以下免收平台 3% 国际卡手续费，但单笔超过 200 元（如 201 元）将对整笔金额（而非超出部分）收取 3% 手续费。",
+      "summary_en": "Under People's Bank of China-guided policies, passport-verified international users on Alipay and WeChat Pay have raised limits of $5,000 per transaction and $50,000 annually. Single purchases at or below 200 RMB incur 0% platform fee, whereas any single payment exceeding 200 RMB triggers a 3% international card fee on the ENTIRE transaction amount.",
+      "applicability": {
+        "who": "通过支付宝或微信支付绑定海外 Visa/Mastercard/JCB/Discover 等银行卡消费的境外游客",
+        "when": "全年全国商户扫码与小程序支付",
+        "conditions": [
+          "单笔扫码或小程序消费超过 200 元人民币（例如 201 元即按全额 201 元计收 3%）",
+          "已完成护照实名身份认证（未实名账户限额远低于 $5,000）"
+        ],
+        "limitations": [
+          "两大平台偶尔会面向新绑卡用户推出限时优惠减免活动（如首期日限额免手续费），具体以支付确认页实时显示的费用明细为准；此外发卡行自身的外币交易费（FX fee）另计"
+        ]
+      },
+      "actionable_steps_zh": [
+        "日常单笔 200 元以下消费（地铁、公交、咖啡、快餐、短途滴滴）放心使用支付宝/微信，平台 0% 手续费。",
+        "遇到 200–400 元的餐厅聚餐或购物账单时，可礼貌询问收银员是否方便分两笔（每笔 ≤ 200 元）扫码支付，社区反馈大多数门店收银员习以为常并愿意配合。",
+        "大额支出（如国际连锁酒店房费、12306 官网/App 购票、大型商场免税购物）优先直接在 POS 机或官方平台输入外币信用卡直刷/直付，避开钱包层 3% 额外加收。",
+        "绑定免境外货币转换费（0% FX fee）的信用卡，避免\"钱包 3% + 发卡行 3%\"双重叠加。"
+      ],
+      "actionable_steps_en": [
+        "Use Alipay/WeChat freely for everyday purchases ≤ 200 RMB (metro, snacks, casual meals, short Didi rides) with 0% wallet fee.",
+        "For restaurant or shop bills slightly above 200 RMB (e.g., 220–380 RMB), politely ask the cashier to split into two separate scans of ≤ 200 RMB—most local cashiers are accustomed to this.",
+        "For major expenses (hotels, direct 12306 rail bookings, upscale retail), pay directly with your physical Visa/Mastercard where accepted to bypass the wallet's 3% fee.",
+        "Link a zero-foreign-transaction-fee card so you don't stack bank FX fees on top of the 3% wallet surcharge."
+      ],
+      "pitfalls_or_warnings": [
+        "最常见误解是以为只对超出 200 元的差额收 3%——实际只要达到 200.01 元即按全额收取 3%。",
+        "支付确认弹窗会清晰列明本次手续费金额，点击输入密码前请瞄一眼核实。"
+      ],
+      "structured_facts": {
+        "fee_waiver_threshold_cny": 200,
+        "above_threshold_fee_pct": 3,
+        "fee_calculation_basis": "full transaction amount once > 200 CNY",
+        "verified_single_txn_limit_usd": 5000,
+        "verified_annual_limit_usd": 50000
+      },
+      "sources": [
+        {
+          "url": "https://english.www.gov.cn/news/202403/01/content_WS65e1dacdc6d0868f4e8e487b.html",
+          "publisher": "State Council of the People's Republic of China (Gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official PBOC announcement raising single-transaction limits to $5,000 and annual limits to $50,000 for overseas visitors on mobile payment platforms."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/specials/paymentservices/news/202505/t20250528_4100629.html",
+          "publisher": "Beijing Municipal Government",
+          "tier": "S1",
+          "excerpt": "Official guide detailing the 200 RMB fee exemption threshold, 3% fee above 200 RMB, and promotional fee waivers for international card linkages."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1wxb6wk/12306_over_rmb_200_is_3_applicable_when_purchase/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Traveler tips on paying directly by foreign card on 12306 rather than routing over-200 RMB tickets through mobile wallets."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.payment.personal-qr-vs-merchant-qr-rejection",
+      "domain": "community_pitfalls",
+      "subtopic": "payment_traps",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "街边小摊\"个人收款码\"与个人转账不支持境外信用卡支付报错",
+      "title_en": "Personal P2P QR Codes & Small Street Stalls Rejecting Linked Foreign Credit Cards",
+      "summary_zh": "支付宝和微信支付绑定的境外银行卡主要支持正规注册的商业商户码消费，无法用于给个人微信号发红包、个人转账，且扫描部分无营业执照街边摊/夜市小贩贴出的\"个人静态收款码\"时常直接报错提示不支持国际卡付款。",
+      "summary_en": "Foreign credit/debit cards bound to Alipay and WeChat Pay work at registered commercial merchant QR codes, but are blocked for personal peer-to-peer transfers, red packets, and certain micro-vendors/street stalls displaying unverified personal collection QR codes.",
+      "applicability": {
+        "who": "仅依赖绑定境外银行卡、账户内无人民币余额的海外游客",
+        "when": "全年，逛夜市、农贸市场、独立小摊或向私人向导付款时",
+        "conditions": [
+          "扫描个人头像型收款码或试图进行微信/支付宝点对点转账",
+          "钱包内没有人民币零钱余额"
+        ],
+        "limitations": [
+          "社区常见实操限制；微信与支付宝持续扩大个体工商户收款码对外卡的支持范围，实际能否刷过取决于摊主是否已升级为经营码"
+        ]
+      },
+      "actionable_steps_zh": [
+        "随身常备 200–500 元人民币现金（含 10/20/50 元零钞），专用于街头小摊个人收款码报错、手机没电或网络中断时的兜底。",
+        "遇到扫码提示不支持当前银行卡时，先尝试切换支付宝/微信另一平台，或询问摊主是否有\"商家收款码（Merchant QR）\"，部分摊主同时备有微信经营码与支付宝商业码。",
+        "若需向本地朋友、私人包车司机转账，提前商定现金支付或通过正规平台下单，勿默认绑定外卡就能直接点对点微信转账。"
+      ],
+      "actionable_steps_en": [
+        "Always carry 200–500 RMB in physical cash (including small 10/20/50 RMB bills) as a fallback for personal-QR street stalls, dead phone batteries, or glitches.",
+        "If one wallet rejects a stall's QR code, try the other app (Alipay vs. WeChat) or ask if they have a registered merchant QR code.",
+        "Do not assume a linked foreign card can send peer-to-peer WeChat transfers to friends or private drivers—arrange cash or platform checkout instead."
+      ],
+      "pitfalls_or_warnings": [
+        "中国法律规定任何商户不得拒收人民币现金，但街边小摊常缺少零钱找零，因此务必随身备好小面额纸币。"
+      ],
+      "structured_facts": {
+        "foreign_card_supported": ["Registered merchant QR codes", "Major mini-programs (Didi, transit, chains)", "Commercial POS/online checkout"],
+        "foreign_card_restricted": ["Peer-to-peer personal transfers", "WeChat Red Packets", "Unverified personal collection QR codes"],
+        "recommended_cash_backup_cny": "200-500 in small denominations"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1v3vuim/why_your_wechat_pay_transfer_is_failing_the/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Community breakdown explaining why personal P2P transfers and personal static QR codes block linked international credit cards."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1y2p3tl/linking_a_foreign_visa_to_alipay_in_china_takes_5/",
+          "publisher": "Reddit r/chinalife",
+          "tier": "S3",
+          "excerpt": "Traveler advice detailing merchant vs personal QR differences and keeping small RMB cash backup."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.payment.pre-trip-kyc-verification-delay",
+      "domain": "community_pitfalls",
+      "subtopic": "payment_traps",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "落地后才注册支付宝/微信实名认证导致卡审、短信超时与不支持运通卡",
+      "title_en": "Waiting Until Arrival to Verify Alipay/WeChat Identity & Unsupported Card Networks",
+      "summary_zh": "许多海外游客直到飞抵中国机场才临时下载支付宝和微信绑定护照与信用卡，结果因机场网络不稳、海外短信验证码延迟或护照实名审核耗时数小时甚至需人工复核而被卡在机场寸步难行；此外美国运通卡（Amex）在常规扫码绑卡渠道普遍不受支持。",
+      "summary_en": "Waiting until landing in China to install and verify Alipay and WeChat Pay frequently backfires due to flaky airport Wi-Fi, delayed overseas SMS codes, and passport/selfie identity verification taking hours to clear. Additionally, travelers note American Express is generally unsupported for standard wallet binding.",
+      "applicability": {
+        "who": "所有赴华前准备移动支付的海外旅客",
+        "when": "出发前 1–2 周完成最佳",
+        "conditions": [
+          "计划落地后在机场临时下载、扫码注册及上传护照自拍认证",
+          "仅携带 American Express 信用卡而未备 Visa 或 Mastercard"
+        ],
+        "limitations": [
+          "社区经验汇总；平台对各卡组织（Visa/Mastercard/JCB/Discover/Diners Club）支持范围可能随合作扩展而变化，以 App 绑卡页实时提示为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "至少在登机前 1–2 周在家中稳定网络环境下下载官方蓝色图标 Alipay 与 WeChat，用本国手机号注册并完成护照扫描与人脸自拍实名认证（Identity Verification）。",
+        "提前绑定 Visa 或 Mastercard（信用/借记卡均可），不要指望 American Express 作为主力绑定卡。",
+        "微信新注册账号偶会触发好友辅助验证或安全冻结，务必提前数周注册并正常保持登录状态，切勿落地前一天突击建号。",
+        "提前在支付宝\"出行（Transport）\"中了解目的地城市地铁公交乘车码开通入口，减少落地手忙脚乱。"
+      ],
+      "actionable_steps_en": [
+        "Download official Alipay (blue 支 icon) and WeChat 1–2 weeks before departure, register with your home mobile number, and finish passport + selfie Identity Verification at home.",
+        "Link Visa or Mastercard cards; do not rely on American Express as your primary wallet card.",
+        "Create and verify your WeChat account well ahead of time to avoid last-minute security blocks or friend-verification prompts.",
+        "Familiarize yourself with Alipay's 'Transport' tab for city metro/bus QR codes before flying."
+      ],
+      "pitfalls_or_warnings": [
+        "微信新号若刚注册便频繁加陌生人或短时高频异常操作，极易被系统风控临时封禁且解封流程繁琐。"
+      ],
+      "structured_facts": {
+        "recommended_setup_lead_days": "7-14 days pre-departure",
+        "widely_supported_cards": ["Visa", "Mastercard", "JCB", "Discover"],
+        "commonly_unsupported_card": "American Express (reported unsupported for standard Alipay/WeChat binding)"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/traveltochinamainland/comments/1ul2lwp/how_early_should_i_set_up_alipay_and_wechat/",
+          "publisher": "Reddit r/traveltochinamainland",
+          "tier": "S3",
+          "excerpt": "Traveler consensus advising completing Alipay and WeChat passport verification at home well before flying to avoid SMS and review delays."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinaexplorer/comments/1w0kl07/how_to_set_up_alipay_before_your_china_trip_a/",
+          "publisher": "Reddit r/chinaexplorer",
+          "tier": "S3",
+          "excerpt": "Step-by-step pre-trip Alipay setup report noting Visa/Mastercard compatibility and American Express limitations."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.payment.atm-dcc-conversion-and-card-network",
+      "domain": "community_pitfalls",
+      "subtopic": "payment_traps",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "ATM 取现与刷卡\"动态货币转换（DCC）\"高汇损陷阱及取现银行选择",
+      "title_en": "ATM & POS Dynamic Currency Conversion (DCC) Markup Trap & Foreign-Card ATM Selection",
+      "summary_zh": "境外旅客在中国机场或酒店刷外币卡及 ATM 取现时，终端常弹出\"按本国货币（USD/EUR/GBP）结算\"或\"按当地货币（CNY/RMB）结算\"二选一界面；选本国货币即触发动态货币转换（DCC），会按极差汇率隐性加收高额汇损。另并非所有中小银行 ATM 均受理 Visa/Mastercard，应认准国有大行网点。",
+      "summary_en": "When using foreign cards at Chinese ATMs or hotel POS terminals, screens frequently offer to bill in your home currency (USD/EUR/GBP) vs. local RMB (CNY). Accepting your home currency triggers Dynamic Currency Conversion (DCC) at a poor markup rate. Additionally, smaller domestic bank ATMs may reject foreign networks, so stick to major national bank ATMs.",
+      "applicability": {
+        "who": "在华使用境外借记卡 ATM 取现或使用实体外币信用卡刷卡的旅客",
+        "when": "全年，机场到达厅 ATM 及涉外酒店前台刷卡常见",
+        "conditions": [
+          "ATM 或 POS 机屏幕提示\"With Conversion / 锁定本国货币汇率\"",
+          "在地方城商行或农商行小网点尝试插入纯 Visa/Mastercard 借记卡"
+        ],
+        "limitations": [
+          "社区经验总结；各银行单笔取现限额与是否免收本行跨境取现费取决于发卡行与具体 ATM 机型"
+        ]
+      },
+      "actionable_steps_zh": [
+        "凡遇 ATM 或 POS 机询问结算币种，永远选择**当地货币人民币（CNY / RMB）**并拒绝汇率转换（Decline Conversion / Without Conversion），由发卡行按卡组织中间汇率结算。",
+        "ATM 取现优先寻找中国银行（Bank of China）、中国工商银行（ICBC）、中国建设银行（CCB）或汇丰/花旗等贴有 Visa/Plus、Mastercard/Cirrus 或 UnionPay 标识的大型银行机器。",
+        "尽量使用免境外 ATM 手续费的借记卡（如欧美常见的免全球 ATM 费旅行借记卡），一次性取出够用的 300–800 元备用现金即可，无需大量囤积现钞。"
+      ],
+      "actionable_steps_en": [
+        "Whenever an ATM or card terminal asks to charge in your home currency vs. local currency, ALWAYS select CNY / RMB ('Without Conversion' / 'Decline Conversion').",
+        "Use ATMs operated by major banks—such as Bank of China, ICBC, or China Construction Bank—displaying Plus, Cirrus, Visa, Mastercard, or UnionPay logos.",
+        "Withdraw only a modest emergency cash cushion (e.g., 300–800 RMB) using a zero-foreign-ATM-fee debit card where available."
+      ],
+      "pitfalls_or_warnings": [
+        "部分 ATM 的 DCC 选项会把\"接受高汇损转换\"按钮做成醒目绿色，而把\"按人民币结算\"做成灰色小按钮，务必仔细阅读再按。",
+        "机场人工货币兑换柜台通常同时收取较高点差与固定手续费，多数情况下远不如大行 ATM 按 CNY 直接取现划算。"
+      ],
+      "structured_facts": {
+        "always_choose_currency": "CNY / RMB (Decline Conversion)",
+        "recommended_atm_banks": ["Bank of China (中国银行)", "ICBC (中国工商银行)", "China Construction Bank (中国建设银行)"],
+        "atm_network_logos": ["Plus", "Cirrus", "Visa", "Mastercard", "UnionPay"]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1qghk1j/us_debit_cards_and_atms_in_china_fees_limits/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Traveler reports on using major bank ATMs (Bank of China, ICBC, CCB), zero-fee debit cards, and avoiding DCC markups."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1u0xgsd/using_unionpay_card_abroad_very_conserned/",
+          "publisher": "Reddit r/chinalife",
+          "tier": "S3",
+          "excerpt": "Community discussion of ATM card network logos (UnionPay/Plus/Cirrus) and currency conversion handling."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.maps.google-maps-gcj02-gps-offset",
+      "domain": "community_pitfalls",
+      "subtopic": "maps_navigation",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "Google Maps 在中国内地因 GCJ-02 坐标系偏移 100–500 米且路网滞后",
+      "title_en": "Google Maps 100–500m GCJ-02 Coordinate Offset & Outdated Transit Data in China",
+      "summary_zh": "中国内地合规数字地图须采用 GCJ-02 坐标系，而 Google Maps 使用全球 WGS-84 坐标且内地商户/地铁数据长期未更新，导致在华使用 Google Maps 时蓝色定位点常偏移 100–500 米（偏进河里或隔一条街），地铁线路与已关停店铺信息严重失真。",
+      "summary_en": "Mainland Chinese digital maps legally use the GCJ-02 coordinate system while Google Maps uses WGS-84 and maintains stale mainland POI/transit data. As a result, Google Maps blue-dot pins frequently drift 100–500 meters off actual streets or into rivers, and metro lines or business listings are often outdated.",
+      "applicability": {
+        "who": "习惯在海外使用 Google Maps 步行导航与查地铁换乘的游客",
+        "when": "全年全国步行、公交及地铁导航",
+        "conditions": [
+          "依赖 Google Maps 寻找小巷餐厅、酒店入口或最新地铁出入口",
+          "将 Google Maps 经纬度直接复制给国内网约车或地图应用"
+        ],
+        "limitations": [
+          "社区技术经验总结；香港与澳门不受中国内地 GCJ-02 偏移规则影响，Google Maps 在港澳可正常精准导航"
+        ]
+      },
+      "actionable_steps_zh": [
+        "彻底放弃在内地用 Google Maps 导航，改用**高德地图（Amap）**——高德现已支持英文界面，且内置实时公交地铁、出入口指引和打车聚合功能。",
+        "iPhone 用户可直接使用系统自带的**Apple Maps（苹果地图）**，其在中国内地底层原生接入高德数据与 GCJ-02 纠偏，英文界面友好且定位精准。",
+        "乘坐各地铁线路可搭配英文友好应用 **MetroMan** 查询最新线路图、首末班车与换乘站。",
+        "务必在出发前先下载并打开高德地图切换好英文界面，熟悉基本搜索操作。"
+      ],
+      "actionable_steps_en": [
+        "Switch off Google Maps in mainland China and use Amap (Gaode Maps / 高德地图), which offers an English UI mode, accurate real-time transit exits, and integrated ride-hailing.",
+        "iPhone users can rely directly on Apple Maps, which automatically switches to Amap's GCJ-02 corrected data inside mainland China while keeping a clean English interface.",
+        "Pair with MetroMan for crisp English subway routing, transfer times, and first/last train schedules.",
+        "Note that Hong Kong and Macao do not have the mainland GCJ-02 offset—the issue applies specifically to mainland China."
+      ],
+      "pitfalls_or_warnings": [
+        "不要依据 Google Maps 步行导航去赶高铁或找隐藏在胡同/写字楼里的酒店，极易走到完全相反的街区甚至找不到入口。"
+      ],
+      "structured_facts": {
+        "coordinate_mismatch": "WGS-84 (Google Maps) vs GCJ-02 (Mainland China standard)",
+        "typical_offset_meters": "100-500",
+        "recommended_apps": ["Amap (Gaode Maps, English mode available)", "Apple Maps (iOS, uses Amap data in China)", "MetroMan (subways)"]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/GoogleMaps/comments/1j08qs1/google_maps_mapped_beijing_or_maybe_all_of_china/",
+          "publisher": "Reddit r/GoogleMaps",
+          "tier": "S3",
+          "excerpt": "Technical community thread documenting WGS-84 vs GCJ-02 misalignment causing 100–500m GPS drift on Google Maps in mainland China."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1jnpse0/planning_a_trip_to_china_can_i_trust_google_maps/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Travelers explaining why Apple Maps (backed by Amap inside China) and Amap/MetroMan outperform Google Maps."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1pzlbg7/which_map_app_to_use_in_china/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Community comparison of Amap's English interface, Apple Maps, and Baidu Maps for foreign visitors."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.maps.english-search-wrong-city-and-didi-pickup",
+      "domain": "community_pitfalls",
+      "subtopic": "maps_navigation",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "高德/百度地图英文拼音搜索\"同名串城\"与机场网约车上车点定位漂移",
+      "title_en": "Amap/Baidu English-Search Wrong-City Mismatches & Airport Didi Pickup Pin Drift",
+      "summary_zh": "在高德、百度或滴滴内输入英文名或拼音搜索酒店、景点或连锁店（如 Hilton、Atour、Nanjing Road、People's Square 等全国重名地标）时，极易误选中其他城市或远郊同名分店；另在大型机场航站楼内直接点滴滴默认定位，容易把上车点标到禁停出发层导致司机无法接驾或被取消。",
+      "summary_en": "Searching Amap, Baidu Maps, or Didi in English/Pinyin frequently matches identically named hotels, streets, or landmarks in a different district or entirely different city (e.g., 'People's Square' or chain hotels). Meanwhile, booking Didi from inside an airport terminal without walking to the official ride-hailing garage often drops pins on restricted curbs, causing cancellations.",
+      "applicability": {
+        "who": "使用英文或拼音在高德/百度/滴滴搜地址及在大型机场呼叫网约车的海外旅客",
+        "when": "全年日常跨区打车与机场接驳",
+        "conditions": [
+          "仅输入英文关键词而不核对搜索结果下方的城市、行政区与直线距离",
+          "在航站楼内部就急忙呼叫滴滴，未沿指示牌走到官方网约车上车点"
+        ],
+        "limitations": [
+          "社区常见导航与打车实操踩坑；不同机场网约车上车区楼层与编号（如 P1/P2 停车楼某通道）随时调整，以现场标牌与滴滴内置步行指引为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前从酒店确认单复制**完整官方中文地址（含城市名与区名）**保存到手机备忘录，在高德、百度和滴滴中直接粘贴汉字搜索，不要仅靠英文词瞎选第一个结果。",
+        "点击导航或呼叫滴滴前，务必核对三要素：目的地所在**城市名**、**预计距离（km）**和**车费预估**——若市区打车却显示 500 公里或上千元，立刻说明搜串城了！",
+        "在大型国际机场使用滴滴时，先跟随头顶官方指示牌走到指定**\"网约车上车点（Ride-hailing / E-hailing Pickup Zone）\"**并看清停车楼/柱号，再在滴滴内选择对应的预设上车点下单。",
+        "若机场网约车候车区过于复杂或沟通困难，果断改走旁边有调度员值守的官方出租车排队区。"
+      ],
+      "actionable_steps_en": [
+        "Copy the exact official Chinese (Hanzi) address including city and district from your hotel booking confirmation and paste it directly into Amap, Baidu Maps, or Didi.",
+        "Before hitting Go or Confirm Ride, double-check the city name, estimated distance (km), and fare estimate—an unexpected multi-hundred-km distance means you selected a namesake POI in another city.",
+        "At major airports, walk to the signposted 'Ride-hailing / Didi Pickup Zone' (网约车上车点) FIRST, check the garage/pillar number, and select that exact preset pickup pin in Didi.",
+        "If an airport's e-hailing garage feels overwhelming after a long flight, switch to the official staffed taxi queue right outside arrivals."
+      ],
+      "pitfalls_or_warnings": [
+        "高德/百度内搜索拼音如 \"Nanjing Lu\"（南京路）或 \"Zhongshan Park\"（中山公园），几乎中国每座大城市都有同名道路或公园。",
+        "机场出发层（Departures）高架桥通常严禁网约车停车接客，定位在该处几乎必被司机要求取消。"
+      ],
+      "structured_facts": {
+        "common_duplicate_poi_names": ["People's Square (人民广场)", "Zhongshan Park (中山公园)", "Nanjing Road (南京路)", "Atour / JI Hotel / Hanting chains"],
+        "airport_pickup_sign_zh": "网约车上车点 (Wǎngyuēchē Shàngchēdiǎn)",
+        "sanity_check_before_booking": ["City prefix", "Distance in km", "Estimated RMB fare"]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/15u4tpt/can_google_maps_be_wrong_regarding_roads_in_china/",
+          "publisher": "Reddit r/chinalife",
+          "tier": "S3",
+          "excerpt": "Community advice emphasizing pasting exact Chinese Hanzi addresses rather than relying on English keywords that route to wrong districts or cities."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1g4eb8b/how_to_use_didi_from_the_shanghai_pudong_airport/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Step-by-step traveler tips on following overhead ride-hailing signs to designated airport Didi pickup zones rather than curbside pins."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/198bdwn/best_navigation_app_or_website_for_china/",
+          "publisher": "Reddit r/chinalife",
+          "tier": "S3",
+          "excerpt": "Community comparison of Amap and Baidu Maps workflows using copied Chinese destination names."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.apps.shared-powerbank-deposit-manual-refund",
+      "domain": "community_pitfalls",
+      "subtopic": "payment_traps",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "共享充电宝无芝麻信用预扣 99 元押金及归还后需手动点\"退押金\"",
+      "title_en": "Shared Power Bank 99 RMB Deposit & Manual Refund Trap for Foreign Users",
+      "summary_zh": "海外游客因无国内芝麻信用分，扫码租借街边共享充电宝（美团、怪兽、街电、来电等）通常会被预扣约 99 元人民币押金。不少游客归还后误以为押金会自动秒退，但部分小程序需重新进入订单页手动点击\"退押金\"；另若机柜已满或未插紧咔哒锁死，会持续按小时计费直至扣光全部 99 元押金。",
+      "summary_en": "Without a domestic Zhima Credit score, international tourists renting shared power banks via Alipay/WeChat are usually charged a ~99 RMB refundable deposit. Returning the pack does not always auto-refund the deposit—some mini-programs require reopening order history to manually tap 'Refund Deposit' (退押金)—and failing to seat the pack until it clicks keeps the meter running up to the full 99 RMB cap.",
+      "applicability": {
+        "who": "在商场、餐厅或地铁站扫码租借共享充电宝的海外旅客",
+        "when": "全年城市游览途中",
+        "conditions": [
+          "支付宝/微信无国内信用免押资格而被收取 ~99 元押金",
+          "归还后未等待小程序弹出\"归还成功\"通知或未手动申请退押金"
+        ],
+        "limitations": [
+          "社区高频体验总结；不同品牌计费单价（常约 3–6 元/小时，景区更高）、每日封顶及自动退押机制各异，以租借页实时规则为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "归还充电宝时务必对准同品牌机柜空槽用力推到底，听到机械\"咔哒\"锁止声并看到手机小程序弹出**\"归还成功/订单已结束\"**通知后再离开。",
+        "归还结算后，如 1–2 天内未收到约 99 元押金原路退回，打开当时扫码的支付宝/微信对应品牌小程序 → 进入\"我的订单/个人中心\" → 找到**\"退押金\"**按钮手动发起退款。",
+        "尽量在还车/去机场前提前归还，若不小心带到异地或带出国未还，系统扣满 99 元押金即视作买断该充电宝（不退押金）。",
+        "若行程含中国内地国内航班，更推荐自带带清晰 3C 标志的自有充电宝，避免临时满街找空位还机柜。"
+      ],
+      "actionable_steps_en": [
+        "Return the power bank to ANY cabinet of the exact same brand, push firmly until it clicks and locks, and wait for the in-app 'Returned / Order Ended' confirmation before walking away.",
+        "If your ~99 RMB deposit does not return automatically within 24–48 hours, reopen that brand's mini-program in Alipay/WeChat, open Past Orders/Wallet, and manually tap 退押金 (Refund Deposit).",
+        "Return the unit before heading to the airport—leaving the city with it forfeits the full 99 RMB deposit permanently.",
+        "Remember you must match the exact brand logo when returning; slots from competing brands will not accept it."
+      ],
+      "pitfalls_or_warnings": [
+        "热门夜市、高铁站或深夜餐饮街的共享充电宝机柜经常全满无空槽可还，建议在电量充至 70%–80% 时顺路看到空位就先还。",
+        "注意辨别机柜上是否有后贴的假二维码贴纸，优先认准品牌原厂固定码。"
+      ],
+      "structured_facts": {
+        "typical_foreigner_deposit_cny": 99,
+        "manual_refund_button_zh": "退押金 (Tuì Yājīn)",
+        "return_rule": "Must return to same brand's cabinet and confirm in-app order completion"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1g2po5h/anyone_know_how_long_it_takes_to_get_your_deposit/",
+          "publisher": "Reddit r/chinalife",
+          "tier": "S3",
+          "excerpt": "Travelers explaining why 99 RMB shared power bank deposits often stay held until manually refunded inside the mini-program order history."
+        },
+        {
+          "url": "https://www.reddit.com/r/China/comments/1fstfva/china_power_bank_rentals/",
+          "publisher": "Reddit r/China",
+          "tier": "S3",
+          "excerpt": "Community guidance on 99 RMB deposits for users without Zhima Credit and forfeiting the deposit if unreturned."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

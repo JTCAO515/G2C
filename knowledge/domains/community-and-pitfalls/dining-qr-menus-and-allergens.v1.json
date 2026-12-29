@@ -1,0 +1,799 @@
+{
+  "version": 1,
+  "domain": "community_pitfalls",
+  "pack_id": "kb08-dining-qr-menus-and-allergens",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "community_pitfalls.dining.qr-menu-hidden-tea-tableware-tissue-fees",
+      "domain": "community_pitfalls",
+      "subtopic": "dining_qr_fees",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "扫码点单隐藏基础费：茶位费、塑封消毒餐具费与桌放付费纸巾",
+      "title_en": "Hidden Table QR Charges: Tea-Seat Fee, Wrapped Tableware & Paid Tissue Packs",
+      "summary_zh": "在中国内地餐厅扫码点餐时，账单常自动带出游客未主动勾选的小额收费项目：茶位费（多见于粤菜/茶楼，通常约 2–5 元/人）、塑封消毒餐具费（拆开即收约 1–3 元/套）以及桌面上摆放的独立包装纸巾/湿巾（拆封收约 1–2 元/包）。这些属于本地常见明码收费而非诈骗，但常令不知情的海外游客误解。",
+      "summary_en": "When ordering via table QR codes in China, bills routinely auto-add small local charges unfamiliar to overseas visitors: per-person tea/seating fees (茶位费, often 2–5 RMB, especially at Cantonese/dim sum venues), plastic-wrapped sterilized tableware (餐具费, 1–3 RMB/set once unwrapped), and table tissue/wet-wipe packs (纸巾费, 1–2 RMB if opened).",
+      "applicability": {
+        "who": "在中国内地中低端及中端餐厅扫码点餐的海外游客",
+        "when": "全年日常堂食",
+        "conditions": [
+          "通过微信/支付宝扫描桌角二维码进入点餐小程序",
+          "拆封了桌上塑封碗筷或独立小包纸巾"
+        ],
+        "limitations": [
+          "不同城市和餐厅标准差异较大；部分地区消协规定商家应提供免费普通餐具供选择，但实际是否默认自动计入购物车因店而异"
+        ]
+      },
+      "actionable_steps_zh": [
+        "随身常备一包袖珍纸巾与湿巾（既可省下桌放纸巾费，也是中国公共卫生间刚需）。",
+        "扫码提交订单前，在购物车底部核对是否被自动加入了\"纸巾\"\"湿巾\"\"茶位费\"或\"餐具费\"；若未拆封桌上的收费纸巾，可直接减至 0 或请服务员拿走。",
+        "若不想为塑封消毒餐具付费，可在未拆封前礼貌询问服务员是否有免费普通餐具（\"有免费餐具吗？\"）。",
+        "粤菜早茶/茶楼的茶位费（茶芥）属行业惯例，按就座人数计费，属正常消费无需惊慌。"
+      ],
+      "actionable_steps_en": [
+        "Always carry your own pocket tissues and wet wipes—you will avoid table tissue charges and also need them for public restrooms.",
+        "Review the bottom of your QR ordering cart before paying; if you have not opened the table's tissue pack, set its quantity to 0 or ask staff to remove it.",
+        "Before tearing open plastic-wrapped tableware, you may ask staff if free standard tableware is available, though the 1–3 RMB fee is minor.",
+        "At Cantonese dim sum halls, expect a normal per-person tea fee (茶位费) as standard dining practice rather than a tourist scam."
+      ],
+      "pitfalls_or_warnings": [
+        "一旦撕开塑封餐具膜或独立小包纸巾，即便几乎未使用，系统/店员通常仍会照常计费。",
+        "小程序首页选择\"就餐人数\"（如填 2 人）后，茶位费和餐具费会自动按该人数乘算，误选人数会导致多算基础费。"
+      ],
+      "structured_facts": {
+        "typical_fees_cny": {
+          "tea_seat_fee_chaweifei": "2-5 per person (higher in upscale Cantonese tea houses)",
+          "sterilized_tableware_canjufei": "1-3 per set",
+          "tissue_pack_zhijinfei": "1-2 per pack"
+        },
+        "chinese_cart_terms": ["茶位费", "餐具费", "消毒餐具", "纸巾", "湿巾"]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1xw37xo/formalities_before_travelling_to_china/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Travelers explaining plastic-wrapped off-site sterilized tableware fees and carrying personal pocket tissues in Chinese restaurants."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1wxb40q/travelling_to_china_in_october_any_tips_welcome/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Community tip warning not to assume branded napkin/tissue packets sitting on restaurant tables are complimentary."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1x4w2kt/traveling_to_beijing_on_friday_for_30_days_am_i/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Discussion of small table napkin/wet-wipe charges automatically added to QR mini-program dining bills."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.dining.hotpot-sauce-bar-and-pot-base-charges",
+      "domain": "community_pitfalls",
+      "subtopic": "dining_qr_fees",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "火锅店自助小料台按人头计费与锅底叠加收费提醒",
+      "title_en": "Hotpot DIY Sauce Bar Per-Person Fees & Separate Broth Base Charges",
+      "summary_zh": "在海底捞及各地川渝/铜锅涮肉火锅店，自助调料台（小料台/油碟费，通常约 7–15 元/人）与锅底费（单锅/鸳鸯锅/四宫格）均单独计价，并非随点菜免费赠送；外籍游客若在平板或小程序漏看，常对结账多出的基础费感到意外。",
+      "summary_en": "At hotpot chains (such as Haidilao) and local Sichuan/Beijing hotpot spots, the DIY condiment/fruit station (小料费/油碟费, typically 7–15 RMB per person) and the soup base (锅底) are billed separately from meats and vegetables.",
+      "applicability": {
+        "who": "首次体验中式火锅的海外游客",
+        "when": "全年堂食火锅",
+        "conditions": [
+          "使用自助蘸料台、水果台或小菜台",
+          "点选鸳鸯锅或多拼锅底"
+        ],
+        "limitations": [
+          "社区常见价格区间（7–15 元/人）会因城市与品牌档次浮动，以店内平板/菜单标价为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "点单时先看\"锅底（Soup Base）\"和\"小料/油碟（Dipping Sauce/Condiment Bar）\"栏目的明确单价。",
+        "确认自助小料费通常包含无限续加蘸料、部分水果与凉菜，如同行有人完全不碰小料台可提前告知服务员少算 1 份。",
+        "若怕辣或有坚果/芝麻过敏，优先选择\"鸳鸯锅（清汤+微辣）\"或番茄/菌汤清锅，并在小料台谨慎避开芝麻酱和花生碎。"
+      ],
+      "actionable_steps_en": [
+        "Check the separate line-item prices for Soup Base (锅底) and Condiment Bar (小料费/油碟费) on the tablet or QR menu before ordering dishes.",
+        "Note that the condiment fee typically covers unlimited sauces plus fruit/side snacks; if someone in your group will not use it, inform the server upfront.",
+        "For milder spice or allergy management, opt for a split pot (鸳鸯锅) with clear/tomato broth and inspect DIY sauce jars carefully for sesame paste or crushed peanuts."
+      ],
+      "pitfalls_or_warnings": [
+        "自助小料台普遍有花生碎、芝麻酱、香油与沙茶酱（含海鲜/花生），严防相邻勺子交叉污染。",
+        "部分品牌四宫格锅底若全选收费汤底而非清水格，锅底总价可能高于单锅。"
+      ],
+      "structured_facts": {
+        "typical_sauce_bar_fee_cny": "7-15 per person",
+        "chinese_menu_terms": {
+          "sauce_bar": "小料费 / 自助调料 / 油碟",
+          "broth_base": "锅底",
+          "split_pot": "鸳鸯锅"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1uri63a/how_much_to_tip_in_shanghai_for_tour_guide_driver/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Community dining overview clarifying China's transparent pricing model alongside standard hotpot condiment and table fees."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1vo2wwf/travelling_with_a_peanut_allergy_in_china/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Traveler discussion highlighting customizable hotpot broth control while warning about peanut and sesame sauces at condiment stations."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.dining.wechat-miniprogram-vip-recharge-and-phone-wall",
+      "domain": "community_pitfalls",
+      "subtopic": "dining_qr_fees",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "餐厅小程序\"会员充值弹窗\"与\"强制绑定+86手机号\"陷阱",
+      "title_en": "Restaurant Mini-Program VIP Recharge Popups & +86 Phone Number Walls",
+      "summary_zh": "不少连锁餐厅的微信点餐小程序会高频弹出\"充 200 送 50\"\"成为会员领券\"等大按钮弹窗，引导误点储值卡充值（离店/离境后极难退款），或强制要求绑定中国内地 +86 手机号接收短信验证码导致纯流量 eSIM 旅客卡死在首页。",
+      "summary_en": "Many chain restaurant WeChat mini-programs trigger aggressive full-screen popups promoting prepaid VIP balances (e.g., 'Top up 200 RMB get 50 free'—hard to refund once you leave) or mandatory +86 SMS phone verification walls that trap data-only eSIM tourists.",
+      "applicability": {
+        "who": "无中国 +86 手机号或看不懂中文弹窗按钮的海外游客",
+        "when": "全年，商场连锁餐饮、奶茶咖啡与快餐店尤为常见",
+        "conditions": [
+          "扫码进入小程序后弹出会员注册、储值优惠或手机号授权遮罩层",
+          "海外手机号无法接收验证码或系统拒绝非 +86 区号"
+        ],
+        "limitations": [
+          "各家餐饮 SaaS 界面布局不同，部分极少数商家确实完全关闭了游客模式，需依赖店员人工代点"
+        ]
+      },
+      "actionable_steps_zh": [
+        "切勿点击醒目彩色按钮办理\"充值/储值会员（充值/开通会员）\"——游客仅吃一顿饭，余额难以退还。",
+        "仔细寻找弹窗角落极小的关闭叉号（×）或灰色小字：\"跳过\"\"暂不登录\"\"取消\"\"游客访问\"\"直接买单\"。",
+        "若微信小程序强制索要 +86 手机号，尝试改用支付宝扫同一个桌码，部分餐厅支付宝小程序拦截较少。",
+        "一旦被弹窗或短信墙卡住，直接把手机界面出示给服务员，店员通常十分乐意用员工端直接帮你人工点餐或跳过弹窗。"
+      ],
+      "actionable_steps_en": [
+        "Never tap bright promotional buttons for 'Recharge / Top Up / VIP Membership' (充值/开通会员)—unused prepaid balances are very difficult for short-term visitors to refund.",
+        "Look for small corner 'X' buttons or faint grey text reading 跳过 (Skip), 暂不登录 (Not now), or 游客访问 (Guest).",
+        "If WeChat blocks you with a +86 SMS wall, try scanning the exact same table QR code with Alipay instead.",
+        "If completely stuck, simply show the screen to a waiter—staff routinely bypass popups or take your order manually on their handheld device."
+      ],
+      "pitfalls_or_warnings": [
+        "部分点餐结账页会默认勾选\"开通付费会员卡/买代金券包\"，支付前务必核对应付总额是否与所点菜品价格一致。",
+        "点击微信\"允许获取手机号\"时，若微信绑定的为海外号码，部分商家后台仍会报错无法登录。"
+      ],
+      "structured_facts": {
+        "avoid_buttons_zh": ["立即充值", "充200送50", "开通付费会员", "一键储值"],
+        "safe_dismiss_buttons_zh": ["跳过", "暂不", "游客访问", "拒绝", "直接支付"],
+        "fallback": "Scan same QR with Alipay or ask waiter for manual ordering"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1s8rouc/wechat_number_verification_needed_for_trip/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Travelers detailing restaurant mini-program phone verification walls and how to bypass or get waiter help."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1vg6pv5/do_i_need_a_chinese_mobile_phone_number/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Community feedback confirming restaurant staff readily place orders manually when foreign phones cannot clear SMS popups."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1fqsz2l/i_am_confused_do_i_need_a_chinese_number_or_not/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Discussion of +86 SMS barriers in loyalty/ordering mini-programs for travelers using international eSIMs."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.dining.qr-menu-translation-alipay-vs-wechat",
+      "domain": "community_pitfalls",
+      "subtopic": "dining_qr_fees",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "全中文扫码菜单翻译技巧（支付宝 vs 微信差异）与辣度/份量误点避坑",
+      "title_en": "Translating Chinese QR Menus (Alipay vs. WeChat) & Avoiding Portion/Spice Mishaps",
+      "summary_zh": "多数餐厅桌码支持微信与支付宝双扫，但支付宝内置小程序一键整页翻译通常比微信更流畅直观；微信需点右上角\"...\"开启翻译或截图翻译。此外，机器直译常将菜名翻得晦涩，且川湘菜的\"微辣\"对海外旅客往往已经极辣。",
+      "summary_en": "Most table QR codes work in both Alipay and WeChat, but travelers report Alipay's built-in mini-program translation is generally smoother than WeChat's (which requires tapping the top-right '...' menu or translating screenshots). Machine translations of dish names can also obscure organ meats, bones, or intense spice levels.",
+      "applicability": {
+        "who": "不识中文且独立扫码点餐的海外旅客",
+        "when": "全年日常点餐",
+        "conditions": [
+          "餐厅不提供英文纸质菜单，仅提供全中文小程序菜单",
+          "在川菜、湘菜、贵州菜或麻辣烫店自选辣度"
+        ],
+        "limitations": [
+          "部分餐厅小程序仅开发了微信版本，支付宝扫码可能无法打开；微信和支付宝翻译入口位置会随版本更新调整"
+        ]
+      },
+      "actionable_steps_zh": [
+        "优先用支付宝（Alipay）扫桌码，点击悬浮翻译图标一键翻译全菜单；若仅支持微信，点小程序右上角\"...\"寻找\"翻译\"，或截图用系统/翻译软件识别。",
+        "结合菜单图片与大众点评热销榜（必点菜）下单，避开看不清食材的纯文字特色菜（如内脏、鸡爪、鸭血等）。",
+        "在川湘黔餐厅点单时，吃辣能力一般者请勾选\"免辣（No spice）\"或\"微微辣\"——当地标准\"微辣\"通常已相当辛辣。",
+        "多人聚餐注意中餐多为共享大盘菜，通常按\"人数 + 1\"道菜起步，避免按西餐每人一道主菜误点过量。"
+      ],
+      "actionable_steps_en": [
+        "Try scanning the table QR code with Alipay first to use its built-in mini-program translation button; if WeChat-only, tap the top-right '...' menu for Translate or use screenshot translation.",
+        "Cross-check dish photos rather than relying on literal machine translations (which can mask offal, bones, or blood tofu).",
+        "At Sichuan, Hunan, or Guizhou restaurants, select 免辣 (no spice) or 微微辣 (ultra-mild) if sensitive—local 'mild' (微辣) can still be fiery.",
+        "Remember Chinese dishes are typically family-style; start with fewer plates and add more via QR later rather than over-ordering."
+      ],
+      "pitfalls_or_warnings": [
+        "部分商家在小程序里把\"必选规格\"（如辣度、冰量、配菜）隐藏在弹窗底部，漏选会导致无法加入购物车。",
+        "中餐烧烤（串）小程序有时按\"一手（5串/10串）\"起卖，点\"2\"可能直接端上来 20 串。"
+      ],
+      "structured_facts": {
+        "spice_terms_zh": {
+          "no_spice": "免辣 / 不辣",
+          "extra_mild": "微微辣",
+          "mild": "微辣",
+          "medium": "中辣",
+          "hot": "特辣"
+        },
+        "portion_trap_zh": "一手 / 一份 (often 5–10 skewers per order at BBQ shops)"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/ChineseLanguage/comments/1is1lrz/how_to_order_food_when_traveling/",
+          "publisher": "Reddit r/ChineseLanguage",
+          "tier": "S3",
+          "excerpt": "Traveler breakdown comparing Alipay's built-in QR menu translation with WeChat mini-programs and screenshot translation workflows."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1pl7m2s/about_asking_for_food_in_china/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Practical community tips for navigating QR-code ordering, translating Chinese menus, and managing backup payment options."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.dining.seafood-liang-vs-jin-unit-shock",
+      "domain": "community_pitfalls",
+      "subtopic": "dining_qr_fees",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "海鲜、牛羊肉与农贸市场\"按两（50g）\"而非\"按斤（500g）\"计价十倍账单落差",
+      "title_en": "Liang (50g) vs. Jin (500g) Weight-Unit Sticker Shock at Seafood & Meat Venues",
+      "summary_zh": "中国内地传统市制重量单位中 1 斤（Jin）= 500 克，1 两（Liang）= 50 克（1/10 斤）。许多活海鲜池、高级和牛/烤肉或茶叶店标价为\"每两（50g）\"，海外游客误以为是整份或每斤价格，最终点一整只蟹或鱼后账单飙升至预期十倍。",
+      "summary_en": "China uses traditional weight units where 1 jin (斤) = 500g and 1 liang (两) = 50g (one-tenth of a jin). Live seafood tanks, specialty meats, and tea shops frequently list prices per liang (50g); mistaking the figure for a whole dish or per-500g price can multiply a bill tenfold.",
+      "applicability": {
+        "who": "在海鲜池现挑、烤肉店或特产茶叶/坚果店按重量点单的海外游客",
+        "when": "全年",
+        "conditions": [
+          "菜单或水产池标签写有\"元/两\"或\"/50g\"、\"时价\"",
+          "未确认单只预估重量与总价即让店员直接下锅或切分包装"
+        ],
+        "limitations": [
+          "社区常见计价单位常识；香港及澳门传统斤两标准（1斤≈604.8g、16两为1斤）与中国内地（1斤=500g、10两为1斤）不同，跨境时需区分"
+        ]
+      },
+      "actionable_steps_zh": [
+        "点活海鲜、切糕、茶叶或干果前，先辨认标价牌上的汉字是\"/份\"\"/斤（500g）\"还是\"/两（50g）\"。",
+        "看到\"时价（Market Price）\"务必先问清当日单价，并要求店员现场称重、用计算器按出整道菜最终人民币总价，确认同意后再宰杀烹饪。",
+        "不要凭空指着水箱里的大龙虾、帝王蟹或大石斑鱼直接点头，一只往往重达 1–3 斤（10–30 两）。"
+      ],
+      "actionable_steps_en": [
+        "Before ordering weighed items (live seafood, loose tea, specialty snacks), check whether the unit is /份 (portion), /斤 (500g), or /两 (50g).",
+        "For 'market price' (时价) seafood, ask staff to weigh the live item and type the exact final total in RMB on a calculator before killing or cooking it.",
+        "Do not simply point at large crabs, lobsters, or whole fish in tanks without confirming total weight—a single item can weigh 10–30 liang."
+      ],
+      "pitfalls_or_warnings": [
+        "茶叶店、特产切糕、花果干摊位极易出现\"每两标价\"导致一袋结账数百元的情况，装袋切块前必须先谈好总金额（如\"只要 50 元\"）。"
+      ],
+      "structured_facts": {
+        "mainland_weight_units": {
+          "1_jin_grams": 500,
+          "1_liang_grams": 50,
+          "liang_per_jin": 10
+        },
+        "chinese_price_labels": {
+          "per_50g": "元/两 or 元/50g",
+          "per_500g": "元/斤 or 元/500g",
+          "market_price": "时价"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.chinadaily.com.cn/a/202307/05/WS64a580e3a310bf8a75d6d6e6.html",
+          "publisher": "China Daily",
+          "tier": "S2",
+          "excerpt": "Reporting on coastal seafood pricing transparency and weighing practices enforced by Chinese market regulators."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1uri63a/how_much_to_tip_in_shanghai_for_tour_guide_driver/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Traveler dining guide emphasizing mainland China's upfront menu pricing norms and checking weighed-item units."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.dining.no-tipping-culture-and-bill-splitting",
+      "domain": "community_pitfalls",
+      "subtopic": "dining_qr_fees",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "中国内地无小费惯例与多人聚餐分账实操提醒",
+      "title_en": "No-Tipping Norm in Mainland China & Group Bill-Splitting Friction",
+      "summary_zh": "中国内地日常餐厅、咖啡馆、酒吧及出租车均不实行小费制，账单明码标价即最终应付额；留现金在桌上常会被服务员追出来归还。另许多中餐厅习惯按整桌统一结算，不擅长美式逐道拆单（split check）。",
+      "summary_en": "Mainland China does not have a tipping culture at restaurants, cafes, bars, or taxis—menu prices are final, and cash left on a table is often chased back to you as forgotten change. Additionally, most Chinese restaurants settle one consolidated bill per table rather than splitting checks by individual dish.",
+      "applicability": {
+        "who": "习惯欧美小费及按人拆单文化的海外游客",
+        "when": "全年堂食及乘坐交通工具",
+        "conditions": [
+          "在普通餐厅、夜市、出租车结账时犹豫是否留 15%–20% 小费",
+          "多人同行希望服务员按每个人吃过的菜分别开多张账单"
+        ],
+        "limitations": [
+          "极少数涉外高端五星酒店西餐厅或高档 Fine Dining 会标注固定 10%–15% 服务费（已在账单内）；独立英文私人导游/包车司机若服务极佳，部分海外游客会自愿给小费但并非强制"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在普通中餐厅、火锅店、咖啡馆、理发店和出租车均无需支付小费，直接按账单金额扫码支付即可。",
+        "多人同行聚餐时，推荐由一人先整桌付款，事后同行间用各自常用转账软件私下平摊；若单笔超 200 元想省支付宝/微信 3% 外卡手续费，可在收银台礼貌询问拆成两笔扫商户码支付。",
+        "高端西餐厅或五星酒店如已在菜单小字注明\"另收 10%–15% 服务费\"，属于透明服务费，此外仍无需额外再给小费。"
+      ],
+      "actionable_steps_en": [
+        "Do not tip at regular restaurants, hotpot venues, coffee shops, bars, or taxis—simply pay the exact billed total.",
+        "For group meals, have one person settle the single table check and reconcile privately later—or politely ask the cashier to ring two separate scans under 200 RMB each to avoid the 3% international card wallet fee.",
+        "At upscale international hotel restaurants that automatically add a 10%–15% service charge, no extra tip is expected on top."
+      ],
+      "pitfalls_or_warnings": [
+        "在街头若有人以\"小费/服务费\"名义向外国游客强行额外索要大额现金，极可能属于宰客或非正规行为。"
+      ],
+      "structured_facts": {
+        "tipping_expected_regular_dining": false,
+        "tipping_expected_taxis": false,
+        "upscale_hotel_service_charge": "Sometimes 10%-15% explicitly printed on menu"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1uri63a/how_much_to_tip_in_shanghai_for_tour_guide_driver/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Traveler consensus confirming mainland China has no tipping culture for restaurants, bars, or taxis, with only optional exceptions for private English guides/drivers."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1mdxji0/payment_fees_in_wechat_pay_for_more_than_200rmb/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Community reports that cashiers are generally accommodating when asked to split a payment above 200 RMB into two scans."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.allergens.peanut-oil-and-cross-contamination",
+      "domain": "community_pitfalls",
+      "subtopic": "allergens_dietary",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "花生油、碎花生与共锅炒菜导致的严重花生/坚果过敏避坑",
+      "title_en": "Peanut Oil, Crushed Peanuts & Shared-Wok Cross-Contamination Risks",
+      "summary_zh": "中国内地日常餐饮对严重食物过敏及\"微量交叉污染\"的认知普遍低于欧美。广东等南方菜系常用花生油炒菜，川湘菜、凉菜、串串与糕点普遍使用碎花生、花生酱或混合炒油，且街边摊与小餐馆几乎均共用铁锅与炸油。",
+      "summary_en": "Mainland Chinese restaurants generally have limited familiarity with severe food allergies and trace cross-contamination. Peanut oil is common in southern/Cantonese kitchens, crushed peanuts and peanut paste appear widely in Sichuan dishes, cold plates, and pastries, and street stalls use shared woks and frying oil.",
+      "applicability": {
+        "who": "患有中重度花生或树坚果过敏的海外游客",
+        "when": "全年全国堂食与街头小吃",
+        "conditions": [
+          "品尝川菜、湘菜、粤菜小馆、街头烧烤、油炸小吃或糕点",
+          "仅口头询问\"有没有花生\"而未核实食用油品类与共锅情况"
+        ],
+        "limitations": [
+          "社区餐饮实操避坑信息，不构成任何医疗诊断或临床建议；严重过敏旅客出行前务必咨询本人主治医生制定个人安全预案"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前准备清晰有力的中文过敏卡（纸质塑封+手机离线截图），写明严禁花生、花生油、坚果及要求洗锅换油，并务必加上\"保面子退路条款\"：\"如果厨房不确定或共锅，请直接告诉我，绝没关系，我会改点其他菜\"。",
+        "沟通时用开放式提问替代封闭提问：问\"你们炒菜用什么油？辣椒油里有什么配料？\"，防止服务员为促成下单随口答\"没有\"。",
+        "重度过敏者强烈建议完全避开街边小摊、大排档及川湘重油辣菜；优先选择配料透明的清蒸粤菜、大型国际品牌连锁店、星级酒店餐厅或带厨房的公寓酒店自炊。",
+        "提前了解目的地附近设国际医疗部的三甲医院位置，记牢中国急救电话 120，并按个人医生建议随身携带个人应急用品与应急联络卡。"
+      ],
+      "actionable_steps_en": [
+        "Carry a clear Mandarin allergy card (laminated plus offline phone screenshot) listing peanuts, peanut oil, and tree nuts, and include a face-saving exit clause: 'If the kitchen is unsure or shares woks/oil, please tell me honestly so I can order something else.'",
+        "Ask open-ended questions ('What cooking oil do you use?' / 'What is in this chili sauce?') instead of yes/no questions that prompt polite reassurance.",
+        "For severe allergies, skip street food and heavy Sichuan/Hunan kitchens; favor transparent steamed dishes, major international chains, upscale hotel dining, or serviced apartments with kitchens.",
+        "Note China's emergency ambulance number (120), identify nearby major hospitals with international clinics in advance, and follow your own physician's pre-travel safety plan."
+      ],
+      "pitfalls_or_warnings": [
+        "不要假定所有\"非川菜\"都不用花生油——广东/福建家庭菜与部分中餐馆普遍偏好压榨花生油增香。",
+        "许多自制辣椒油、拌面酱、宫保类及凉拌菜均含碎花生或与坚果共线加工。"
+      ],
+      "structured_facts": {
+        "high_risk_cuisines": ["Sichuan", "Hunan", "street food / night markets", "dim sum & traditional pastries"],
+        "mandarin_allergy_card_template": "我有致命的花生和坚果过敏，不能吃任何花生、花生油、花生酱、核桃、腰果、杏仁等坚果，也不能用沾过花生的锅或油。如果后厨不确定，请直接告诉我，没关系！谢谢！",
+        "emergency_ambulance": "120",
+        "medical_disclaimer": "Non-clinical dining safety guidance only; consult your physician for personal emergency plans."
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1vo2wwf/travelling_with_a_peanut_allergy_in_china/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Detailed traveler report on peanut oil usage, asking open-ended oil questions, and avoiding street woks in China."
+        },
+        {
+          "url": "https://www.reddit.com/r/traveltochinamainland/comments/1tsfkmn/eating_in_china_with_severe_allergies_nuts_soy/",
+          "publisher": "Reddit r/traveltochinamainland",
+          "tier": "S3",
+          "excerpt": "Community guide on regional cuisine risks (Sichuan vs Cantonese), face-saving allergy cards, and severe nut allergy management."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1yeox89/traveling_in_beijing_with_food_allergies/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "First-hand Beijing dining advice on kitchen cross-contamination realities and relying on verified chains or apartment kitchens when needed."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.allergens.sesame-oil-paste-and-chili-oil-traps",
+      "domain": "community_pitfalls",
+      "subtopic": "allergens_dietary",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "隐形香油（芝麻油）、麻酱与红油中的芝麻过敏陷阱",
+      "title_en": "Hidden Sesame Oil (Xiangyou), Sesame Paste (Majiang) & Chili Oil Allergen Traps",
+      "summary_zh": "在中文餐饮语境中，\"香油\"就是芝麻油，极易在出锅前淋入清汤、馄饨、凉菜、饺子馅与拌面中提香；北方涮肉与热干面/担担面常用麻酱（芝麻酱），市售及自制红油辣椒亦常撒白芝麻或含芝麻油，菜单文字往往不会单独列出。",
+      "summary_en": "In Chinese kitchens, 'xiangyou' (香油, literally 'fragrant oil') is pure sesame oil routinely drizzled into clear soups, wontons, dumplings, cold dishes, and noodles right before serving; sesame paste (麻酱) and toasted sesame seeds also appear unmarked in sauces, chili oil, and baked goods.",
+      "applicability": {
+        "who": "芝麻过敏的海外游客",
+        "when": "全年全国日常餐饮",
+        "conditions": [
+          "点选看似清淡的馄饨汤、紫菜蛋花汤、凉拌黄瓜、蒸饺或面食",
+          "未在中文过敏卡中同时写出\"芝麻\"\"香油\"\"麻油\"\"麻酱\"四个同义/衍生词"
+        ],
+        "limitations": [
+          "社区经验总结，非医疗建议；实际门店配方随时可变，务必逐店核对"
+        ]
+      },
+      "actionable_steps_zh": [
+        "中文过敏卡务必把中文常用别称全部列全：\"芝麻（白芝麻/黑芝麻）、香油、麻油、芝麻酱（麻酱）、芝麻糊\"，不能只翻译一个\"Sesame\"。",
+        "点清汤馄饨、米线、汤面、拍黄瓜或凉菜时，额外提醒\"千万不要淋香油，不要撒芝麻\"。",
+        "避开北京铜锅涮肉麻酱碟、武汉热干面、川式担担面/口水鸡/红油抄手以及表面常撒芝麻的烧饼/油条/煎饼。"
+      ],
+      "actionable_steps_en": [
+        "List every common Chinese sesame synonym on your allergy card: 芝麻 (sesame), 香油 (sesame oil), 麻油 (sesame oil), 芝麻酱/麻酱 (sesame paste).",
+        "Explicitly specify 'no xiangyou drizzle and no sesame seeds' even on seemingly plain wonton soups, noodle bowls, or cucumber salads.",
+        "Avoid sesame-heavy staples such as Beijing hotpot majiang dips, Wuhan hot dry noodles, dandan noodles, chili-oil wontons, and sesame-topped flatbreads."
+      ],
+      "pitfalls_or_warnings": [
+        "很多国内服务员听到\"不要芝麻\"只联想到整粒芝麻，却忽略了后厨最后滴入汤碗的几滴\"香油\"。"
+      ],
+      "structured_facts": {
+        "chinese_sesame_terms": ["芝麻", "香油", "麻油", "芝麻酱", "麻酱", "辣椒油/红油"],
+        "common_hidden_dishes": ["wonton soup", "cold smashed cucumber", "dumpling fillings", "chili oil blends", "flatbreads & pastries"]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/traveltochinamainland/comments/1ud1clp/traveling_china_with_severe_food_allergies_nuts/",
+          "publisher": "Reddit r/traveltochinamainland",
+          "tier": "S3",
+          "excerpt": "Community breakdown highlighting ubiquitous sesame oil, sesame paste, and sesame-containing chili oils in Chinese cooking."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1f1kqyy/food_allergy/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Traveler advice on writing precise Mandarin allergen cards rather than relying on single-word English translations."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.allergens.hidden-shellfish-dried-shrimp-oyster-sauce",
+      "domain": "community_pitfalls",
+      "subtopic": "allergens_dietary",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "素菜与清汤里的隐形海鲜：虾皮、蚝油、鱼露与干贝提鲜",
+      "title_en": "Hidden Shellfish in 'Vegetable' Dishes & Soups: Dried Shrimp, Oyster Sauce & Scallop Stock",
+      "summary_zh": "许多看似纯蔬菜或蛋花汤的中餐菜品（如白灼生菜、蒜蓉芥蓝、冬瓜汤、小馄饨、炒青菜、扬州炒饭）习惯用蚝油（牡蛎提取）、虾皮（干小虾）、虾仁、干贝/瑶柱或 XO 酱提鲜，甲壳类与贝类过敏者极易误食。",
+      "summary_en": "Many seemingly vegetable-only Chinese dishes and light soups (e.g., blanched greens, winter melon soup, wonton broth, fried rice) routinely use oyster sauce (蚝油), tiny dried shrimp (虾皮), dried scallop (干贝), fish sauce (鱼露), or XO sauce as umami seasonings—posing hidden risks for shellfish allergies.",
+      "applicability": {
+        "who": "对甲壳类（虾/蟹）或软体贝类（蚝/蛤/干贝）过敏的海外游客",
+        "when": "全年全国餐饮，尤其广东、福建、江浙及沿海菜系高发",
+        "conditions": [
+          "误以为菜单上只写蔬菜名的菜品不含海鲜成分",
+          "点选港式/粤式点心、白灼青菜、XO酱炒饭或清汤类菜肴"
+        ],
+        "limitations": [
+          "社区餐饮实操提醒，非医疗建议；若对微量贝类提取物高度敏感，仅靠去掉表面虾皮并不足以保证安全"
+        ]
+      },
+      "actionable_steps_zh": [
+        "中文过敏卡需明确列出所有隐形海鲜调味品：\"所有虾、蟹、贝类、虾皮、虾米、蚝油、鱼露、瑶柱/干贝、XO酱、沙茶酱\"。",
+        "点清炒青菜时专门叮嘱\"只用盐和蒜清炒，绝对不要放蚝油和虾皮\"。",
+        "避开易含隐形海鲜馅料的点心（如虾饺、烧卖、韭菜盒子/素馅包子常混入虾皮提鲜）。"
+      ],
+      "actionable_steps_en": [
+        "Explicitly list hidden seafood seasonings on your Mandarin card: 虾/蟹/贝类 (shrimp/crab/shellfish), 虾皮/虾米 (dried shrimp), 蚝油 (oyster sauce), 鱼露 (fish sauce), 干贝/瑶柱 (dried scallop), XO酱.",
+        "When ordering stir-fried or blanched greens, request salt and garlic only—no oyster sauce and no dried shrimp.",
+        "Be cautious with dim sum, dumplings, and 'vegetable' buns (such as chive/egg pockets), which frequently include dried shrimp for flavor."
+      ],
+      "pitfalls_or_warnings": [
+        "在中国传统餐饮习惯中，蚝油和虾皮常被视作\"调料\"而非\"海鲜主料\"，仅问\"有没有海鲜\"往往会得到否定的误导回答。"
+      ],
+      "structured_facts": {
+        "hidden_seafood_ingredients_zh": ["蚝油 (oyster sauce)", "虾皮 / 虾米 (dried shrimp)", "鱼露 (fish sauce)", "干贝 / 瑶柱 (dried scallop)", "XO酱 (XO sauce)", "沙茶酱 (shacha sauce)"]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1yeox89/traveling_in_beijing_with_food_allergies/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Travelers warning that oyster sauce and fish sauce act like universal umami enhancers even in plain vegetable dishes."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1q3ad4z/vegetarian/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Community reports noting dried shrimp and oyster sauce regularly appear inside vegetable stir-fries and light soups."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.allergens.hidden-gluten-soy-sauce-vinegar-mock-meat",
+      "domain": "community_pitfalls",
+      "subtopic": "allergens_dietary",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "乳糜泻 / 严格无麸质（Gluten-Free）避坑：含小麦酱油、陈醋与素肉面筋",
+      "title_en": "Celiac & Strict Gluten-Free Traps: Wheat-Brewed Soy Sauce, Vinegars & Seitan Mock Meat",
+      "summary_zh": "中式传统生抽、老抽、豆瓣酱、甜面酱及部分黑醋普遍以小麦酿造，素菜馆常见\"素鸡/素鸭/烤麸\"实质为小麦面筋（seitan），加之多数中餐馆不了解\"无麸质/乳糜泻\"概念，严格无麸质旅客在外就餐难度极高。",
+      "summary_en": "Traditional Chinese soy sauces (生抽/老抽), bean pastes (豆瓣酱), sweet flour sauces, and some dark vinegars are brewed with wheat, while Buddhist mock meats (烤麸/面筋) are pure wheat gluten. Because celiac disease is rarely understood in mainland kitchens, strict gluten-free dining requires major precautions.",
+      "applicability": {
+        "who": "乳糜泻（Celiac）患者及严格无麸质饮食的海外旅客",
+        "when": "全年全国就餐",
+        "conditions": [
+          "计划在常规中餐厅点选任何带酱汁、红烧、卤味、勾芡或素肉菜品",
+          "未自备安全应急食品或预订带简易厨房的住宿"
+        ],
+        "limitations": [
+          "社区实操避坑汇总，不构成医疗指导；普通餐厅即便按要求不放酱油，铁锅与煮面水仍存在高概率麸质交叉接触"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若属重度乳糜泻，强烈建议预订带厨房的公寓酒店，在大型商超/进口超市自购白米、鲜肉、鸡蛋与蔬果自炊，并从出发地托运少量个人耐受的应急干粮。",
+        "在外点餐时避开一切酱油（生抽/老抽）、蚝油、豆瓣酱、甜面酱、麦芽糖、啤酒、小麦面条、饺子、包子及素菜馆面筋类仿荤菜。",
+        "相对风险较低的选择为：白米饭、清蒸原味鱼/鸡（明确嘱咐不淋蒸鱼豉油）、纯盐蒜清炒青菜、白水火锅涮鲜肉蔬菜（不用酱料台），但务必与后厨确认是否共用煮面锅。",
+        "准备写明\"不能吃小麦、面粉、酱油、醋、面筋、淀粉勾芡\"的中文饮食说明卡，而非仅说\"无麸质\"（绝大多数店员听不懂\"麸质\"二字）。"
+      ],
+      "actionable_steps_en": [
+        "For severe celiac disease, book apartment hotels with kitchens, shop at well-labeled supermarkets, and pack safe fallback snacks from home.",
+        "Avoid soy sauce (生抽/老抽), oyster sauce, doubanjiang, dark vinegars, wheat noodles, dumplings, buns, and vegetarian mock meats made from wheat gluten (面筋/烤麸).",
+        "Lower-risk options include plain steamed rice, unseasoned steamed fish/poultry (explicitly without soy sauce), salt-only stir-fried greens, and plain-broth hotpot—always checking against shared noodle-boiling water.",
+        "On your Mandarin card, spell out specific banned items (小麦 wheat, 面粉 flour, 酱油 soy sauce, 面筋 gluten) rather than relying solely on the technical word '麸质' (gluten)."
+      ],
+      "pitfalls_or_warnings": [
+        "中文\"无麸质\"在普通餐馆几乎无人知晓，服务员可能误以为你只是\"不吃面条\"，照样往米饭或青菜里倒含小麦的生抽。",
+        "许多米线/米粉店会把纯米粉和小麦面条放在同一口滚水锅里烫煮，造成严重交叉污染。"
+      ],
+      "structured_facts": {
+        "hidden_gluten_sources_zh": ["生抽 / 老抽 (soy sauce)", "蚝油 (oyster sauce)", "豆瓣酱 / 甜面酱 (fermented bean/wheat pastes)", "老陈醋 / 香醋 (many grain vinegars)", "面筋 / 烤麸 / 素鸡 (seitan mock meats)", "淀粉勾芡 / 炸粉 (batters)"],
+        "safe_communication_tip": "List wheat, flour, soy sauce, and noodles explicitly rather than using only '麸质'"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1ncfeyn/advice_for_travelling_with_coeliac_and_peanut/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Travelers detailing why wheat-brewed soy sauce and cross-contamination make strict celiac dining very challenging and advising serviced apartments."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1f1kqyy/food_allergy/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Community notes on translating gluten/wheat avoidance into concrete Chinese ingredients like soy sauce and flour."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.dietary.vegetarian-vegan-lard-broth-and-minced-pork",
+      "domain": "community_pitfalls",
+      "subtopic": "allergens_dietary",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "素食 / 纯素旅客踩雷：猪油炒青菜、骨汤底、鸡精与隐形肉末",
+      "title_en": "Vegetarian & Vegan Hidden-Meat Traps: Lard, Bone Broth, Chicken Powder & Minced Pork",
+      "summary_zh": "在普通中餐馆说\"吃素（不要肉）\"往往会被理解为\"不要大块肉\"，但厨师仍可能用猪油炒青菜、用猪骨/鸡骨高汤煮素面和素菜汤、撒鸡精/蚝油/虾皮，或在麻婆豆腐、干煸四季豆、鱼香茄子等常见菜里加少量肉末提味。",
+      "summary_en": "Saying 'no meat' at regular Chinese restaurants is often interpreted as 'no big chunks of meat,' while kitchens still stir-fry greens in pork lard (猪油), use pork/chicken bone broth for noodle soups, add chicken bouillon (鸡精) or oyster sauce, or toss minced pork into tofu and vegetable dishes like Mapo Tofu or dry-fried green beans.",
+      "applicability": {
+        "who": "严格素食（Vegetarian）及纯素（Vegan）海外游客",
+        "when": "全年全国日常饮食",
+        "conditions": [
+          "在非专业素食馆点选蔬菜、豆腐、汤面或素包子",
+          "仅口头说\"我吃素\"而未明确排除猪油、肉汤与肉末"
+        ],
+        "limitations": [
+          "社区经验汇总；部分佛教素食馆遵循\"净素\"（同时不含葱蒜韭菜五辛，且通常不含蛋奶），但极少数奶素/蛋素菜品仍需确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "最省心且可靠的方法是直接寻找专业佛教素食馆或寺庙斋堂（在地图、大众点评、小红书搜索\"素食\"\"斋菜\"，或使用 HappyCow 国际 App）。",
+        "在普通中餐厅点菜时出示具体排除卡：\"我是严格素食者，请不要放肉、肉末、猪油、肉汤、骨汤、鸡汤、鸡精、蚝油、虾皮或火腿。\"",
+        "注意素包子/蔬菜馅饺子面皮或拌馅偶尔会用猪油增香，汤面类务必问清汤底是否为骨汤或鸡汤，必要时改点清炒纯素配白米饭。"
+      ],
+      "actionable_steps_en": [
+        "Prioritize dedicated Buddhist vegetarian restaurants (素食 / 斋菜) and temple noodle halls—search 素食 on Amap/Dianping or use HappyCow.",
+        "At regular restaurants, show a specific Mandarin card excluding minced meat (肉末), pork lard (猪油), bone/chicken broth (骨汤/鸡汤), chicken powder (鸡精), oyster sauce (蚝油), and dried shrimp (虾皮).",
+        "Be especially wary of classic 'vegetable/tofu' dishes that traditionally include minced pork (e.g., Mapo Tofu, dry-fried green beans, braised eggplant) and noodle soup bases."
+      ],
+      "pitfalls_or_warnings": [
+        "湖南、四川、江西及江浙部分传统小馆炒时蔬极偏爱加一勺熟猪油，香气扑鼻但绝非纯素。",
+        "所谓\"清汤面\"\"阳春面\"底汤常含猪油或高汤。"
+      ],
+      "structured_facts": {
+        "hidden_animal_ingredients_zh": ["猪油 (pork lard)", "肉末 (minced pork)", "骨汤 / 鸡汤 (bone/chicken broth)", "鸡精 (chicken seasoning)", "蚝油 (oyster sauce)", "虾皮 (dried shrimp)"],
+        "safe_search_keywords": ["素食", "斋菜", "寺庙素面", "HappyCow"],
+        "classic_trap_dishes": ["麻婆豆腐 (Mapo Tofu)", "干煸四季豆 (Dry-fried Green Beans)", "鱼香茄子 (Yuxiang Eggplant)", "素菜汤面 (Noodle soups with bone broth/lard)"]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/vegan_travel/comments/1uoxhk3/my_experience_3_weeks_in_china_as_a_vegan/",
+          "publisher": "Reddit r/vegan_travel",
+          "tier": "S3",
+          "excerpt": "Three-week vegan China trip report detailing hidden lard, chicken powder, minced pork, and finding safe meals via Dianping and Buddhist venues."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1c9sgf9/being_a_vegetarian_in_china/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Community guide on bone broth bases and hidden pork seasonings in regular Chinese restaurants."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1y4c1pu/vegetarian_restaurant_recommendations_please/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Traveler recommendations emphasizing Buddhist vegetarian restaurants, temple canteens, and HappyCow coverage across major Chinese cities."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "community_pitfalls.dietary.halal-qingzhen-verification-and-han-kitchen-risk",
+      "domain": "community_pitfalls",
+      "subtopic": "allergens_dietary",
+      "cities": ["nationwide"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "清真（Halal）餐馆识别与普通汉餐馆\"点牛肉/素菜\"共锅猪油风险",
+      "title_en": "Identifying Certified Halal (Qingzhen) Venues vs. Non-Halal Kitchen Cross-Contamination",
+      "summary_zh": "中国各大城市遍布回族、维吾尔族等经营的正规清真（清真 / Halal）餐馆（如兰州牛肉面、新疆餐厅、清真老字号），门头常挂绿底\"清真\"或阿拉伯文标志，厨房严格禁绝猪肉；但切勿在普通非清真汉餐馆或大众连锁火锅店尝试\"只点牛肉或青菜\"，极易接触猪油、猪骨汤及共锅交叉污染。",
+      "summary_en": "Dedicated Halal (清真, Qīngzhēn) restaurants run by Hui and Uyghur communities—such as Lanzhou beef noodle shops and Xinjiang grills—are widely available across China and strictly exclude pork. However, trying to eat 'no-pork' at regular non-Halal restaurants or mainstream hotpot chains carries high risks of hidden lard, pork broth, and shared woks.",
+      "applicability": {
+        "who": "遵守清真饮食规范的穆斯林海外游客",
+        "when": "全年全国就餐",
+        "conditions": [
+          "需要避免猪肉、猪油、非清真屠宰肉类及厨房交叉污染",
+          "在非清真商圈或景点附近寻找餐饮"
+        ],
+        "limitations": [
+          "社区旅行经验总结；个别无官方认证标识但自称西北风味的街边烧烤摊未必全部严格清真（如是否售卖啤酒），严格遵守者建议先确认门头\"清真\"标志及是否售酒"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在高德地图或大众点评直接搜索汉字\"清真\"，定位周边带绿底\"清真\"牌匾或阿拉伯文标志的专属餐馆。",
+        "全中国普及度最高的可靠清真选择是回族经营的\"兰州牛肉面/兰州拉面\"及正规新疆菜馆；在北京牛街、西安回民街、西宁、银川、乌鲁木齐等地选择尤为丰富。",
+        "切勿在普通汉餐馆、街边小吃摊或常规连锁火锅店以为\"不点猪肉就安全\"——普通厨房普遍共锅炒猪肉且常用猪油、料酒与猪骨高汤。",
+        "购买超市零食或糕点时，用翻译软件核对配料表是否含\"猪油/起酥油/动物油/明胶/酒精\"，或认准包装上的清真标志。"
+      ],
+      "actionable_steps_en": [
+        "Search the characters 清真 directly in Amap or Dianping to locate dedicated Halal eateries displaying the green 清真 sign or Arabic script.",
+        "Rely on ubiquitous Hui-run Lanzhou beef noodle shops (兰州牛肉面) and authentic Xinjiang restaurants nationwide, plus renowned Halal hubs like Beijing's Niujie or Xi'an's Muslim Quarter.",
+        "Avoid trying to 'customize' dishes at regular non-Halal Han restaurants or mainstream hotpot chains where pork, lard, cooking wine, and bone stocks share woks and prep surfaces.",
+        "For packaged snacks and bakery items, translate ingredient labels to check for lard (猪油), gelatin, or alcohol."
+      ],
+      "pitfalls_or_warnings": [
+        "部分主打\"川味牛油火锅\"虽写\"牛油\"，但店里仍供应午餐肉、猪脑、酥肉（猪肉）等菜品且厨房不具备清真隔离。",
+        "一些中式传统糕点（如部分苏式月饼、桃酥）配方中使用猪油起酥。"
+      ],
+      "structured_facts": {
+        "halal_search_keyword_zh": "清真 (Qīngzhēn)",
+        "reliable_nationwide_options": ["Lanzhou Beef Noodles (兰州牛肉面)", "Xinjiang restaurants (新疆菜)", "Hui Halal chains (e.g., Ziguang Garden 紫光园 in Beijing)"],
+        "key_halal_hubs": ["Niujie (Beijing)", "Muslim Quarter (Xi'an)", "Xining", "Yinchuan", "Urumqi"]
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/traveltochinamainland/comments/1td2noj/vegetarian_and_halal_survival_guide_for_china/",
+          "publisher": "Reddit r/traveltochinamainland",
+          "tier": "S3",
+          "excerpt": "Detailed survival guide on identifying green Qingzhen signage, Lanzhou/Xinjiang safe havens, and avoiding lard/shared woks at regular Han restaurants."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1u455mj/halal_vegetarian_food_eaters_how_did_you_survive/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Travelers sharing how searching 清真 on Amap and relying on Hui-run Lanzhou noodle shops makes Halal dining straightforward nationwide."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

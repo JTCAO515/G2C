@@ -18,6 +18,8 @@ COPY contracts/ui/AnswerBlock-v2.schema.json ./contracts/ui/AnswerBlock-v2.schem
 COPY contracts/ui/place-thumbs.v1.json ./contracts/ui/place-thumbs.v1.json
 COPY knowledge/places/*.v1.json knowledge/places/city-boxes.amap.json ./knowledge/places/
 COPY knowledge/attractions/booking-rules.v1.json ./knowledge/attractions/booking-rules.v1.json
+COPY knowledge/sourcing/*.v1.json ./knowledge/sourcing/
+COPY knowledge/domains ./knowledge/domains
 RUN uv sync --locked --no-dev
 ENV PATH="/app/.venv/bin:$PATH" PYTHONPATH="/app:/app/scripts" PYTHONDONTWRITEBYTECODE=1
 RUN useradd --uid 10001 --create-home cj

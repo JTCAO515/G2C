@@ -1,0 +1,862 @@
+{
+  "version": 1,
+  "domain": "policies_safety",
+  "pack_id": "kb05-customs-tax-refund-and-caac",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "policies_safety.customs.departure-tax-refund-rates-and-200rmb-threshold",
+      "domain": "policies_safety",
+      "subtopic": "customs_tax_refund",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "中国离境退税核心规则：11%/8% 退税率、¥200 起退门槛与 90 天离境时限",
+      "title_en": "China Departure Tax Refund Core Rules: 11%/8% Rates, RMB 200 Minimum & 90-Day Limit",
+      "summary_zh": "在中国境内连续居住不超过 183 天的外国人和港澳台同胞（境外旅客），在备案的退税商店同一天同一家店购买退税物品满 200 元人民币（2025 年 4 月 26 日起由原 500 元下调），即可申请离境退税。适用 13% 增值税率的商品退税率为 11%，适用 9% 增值税率的商品退税率为 8%；退税代理机构可按规定扣除必要手续费（通常约 2%，净到手约 9% 或 6%）。物品须尚未启用或消费，购买日至离境日不超过 90 天，并由本人随身携带或随行托运出境。",
+      "summary_en": "Overseas visitors (foreign nationals and Hong Kong, Macao, and Taiwan residents staying in mainland China for no more than 183 consecutive days) can claim a departure VAT refund when spending at least RMB 200 on the same day at the same registered tax-refund shop (lowered from RMB 500 on April 26, 2025). Statutory refund rates are 11% for goods taxed at 13% VAT and 8% for goods taxed at 9% VAT, minus a necessary agency handling fee (typically ~2%, yielding roughly 9% or 6% net). Goods must remain unused/unconsumed, be taken out personally or as accompanied baggage, and exit within 90 days of purchase.",
+      "applicability": {
+        "who": "在中国内地连续居住不超过 183 天的外籍旅客及港澳台同胞",
+        "when": "2025-04-26 起执行 ¥200 起退标准",
+        "conditions": [
+          "须在挂有“退税商店（TAX FREE）”官方标识的备案商店购物",
+          "同一境外旅客同一日在同一退税商店购买退税物品金额合计 ≥200 元人民币",
+          "退税物品尚未启用或消费，且自购买日起 90 天内由本人随身携带或随行托运出境"
+        ],
+        "limitations": [
+          "食品餐饮消耗品、酒店住宿、服务消费以及《中华人民共和国禁止、限制进出境物品表》所列禁止限制出境物品不可退税",
+          "最终实得金额为法定退税率（11% 或 8%）扣除退税代理机构手续费后的净额"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购物结账前确认门店为备案离境退税商店，并向店员出示本人护照原件。",
+        "单日同店消费满 200 元人民币后，索取增值税发票与《境外旅客购物离境退税申请单》（支持无纸化电子开具）。",
+        "离境前切勿拆封使用所购退税商品，于离境口岸先完成海关验核声明，再到隔离区内退税代理机构领取人民币退税款。"
+      ],
+      "actionable_steps_en": [
+        "Before paying, confirm the store is a registered Tax Free shop and present your original passport at checkout.",
+        "Once your same-day purchases at the same store reach RMB 200, request the VAT invoice and Departure Tax Refund Application Form (electronic paperless forms are supported).",
+        "Keep the goods unused and unopened until departure; declare at the port's Customs tax-refund desk first, then collect your RMB refund from the refund agency inside the restricted departure area."
+      ],
+      "pitfalls_or_warnings": [
+        "同一天在不同退税商店的消费不能合并凑满 200 元，必须是同一天、同一家退税商店满 200 元。",
+        "不要将待退税衣物穿在身上或拆封使用化妆品/电子产品，否则海关抽验发现已启用将直接拒批退税。"
+      ],
+      "structured_facts": {
+        "min_spend_cny": 200,
+        "min_spend_effective_date": "2025-04-26",
+        "previous_min_spend_cny": 500,
+        "max_consecutive_stay_days_eligibility": 183,
+        "standard_departure_window_days": 90,
+        "gross_refund_rate_standard_pct": 11,
+        "gross_refund_rate_reduced_pct": 8,
+        "typical_agency_handling_fee_pct": 2,
+        "refund_currency": "CNY"
+      },
+      "sources": [
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html",
+          "publisher": "国家税务总局（STA）",
+          "tier": "S1",
+          "excerpt": "关于优化离境退税政策的通知：2025 年 4 月 26 日起将离境退税起退点由 500 元下调至 200 元，现金退税限额上调至 20,000 元。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5236506/content.html",
+          "publisher": "国家税务总局（STA）",
+          "tier": "S1",
+          "excerpt": "境外旅客购物离境退税管理办法：183 天连续居住上限、90 天离境时限、未启用未消费及 11%/8% 退税率规定。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20250813/0d748ad7eec4436bba3ad195f60588bc.html",
+          "publisher": "International Services Shanghai",
+          "tier": "S1",
+          "excerpt": "Official English guide covering RMB 200 minimum spend, 11%/8% rates, RMB 20,000 cash limit, and unused goods requirement."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.customs.departure-tax-refund-2026-paperless-and-sampling",
+      "domain": "policies_safety",
+      "subtopic": "customs_tax_refund",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "2026-07-01 起离境退税无纸化、海关分层抽验与 ¥20,000 现金/转账规则",
+      "title_en": "Paperless Departure Tax Refund (Since July 1, 2026), Tiered Customs Checks & RMB 20,000 Cash Cap",
+      "summary_zh": "自 2026 年 7 月 1 日起，中国离境退税支持无纸化电子办理并实行海关分层验核：单笔退税销售额 1 万元人民币以下的申请单按一定比例随机抽取实物验核，1 万元及以上的逐单验核实物。旅客离境时仍须主动前往口岸海关退税验核点申报（拟托运物品在海关验核完成或确认免验前严禁先行托运）。退税款以人民币支付：退税额 ≤20,000 元可选现金或银行转账；超过 20,000 元的整笔通过银行转账发放。",
+      "summary_en": "Effective July 1, 2026, China permits paperless departure tax refund processing and uses tiered Customs verification: applications under RMB 10,000 in refund-eligible sales are subject to random physical spot-checks, while claims of RMB 10,000 or more undergo mandatory physical inspection. Travelers must still proactively report to the port's Customs tax-refund desk before checking in any refund-eligible luggage. Refunds are paid in RMB: claims up to RMB 20,000 may be received in cash or bank transfer, whereas claims above RMB 20,000 must be paid entirely via bank transfer.",
+      "applicability": {
+        "who": "在中国设有离境退税代理机构的开放口岸办理离境退税的境外旅客",
+        "when": "2026-07-01 起施行无纸化及分层验核规则",
+        "conditions": [
+          "无论在内地哪座城市购物，均在实际离境且设有退税代理机构的口岸办理",
+          "需要托运的退税物品，必须在办理行李托运前先完成海关退税申报与验核（或系统确认免实物验核）"
+        ],
+        "limitations": [
+          "并非所有中国小型口岸均设有退税代理机构，离境前须核实离境机场/港口是否支持离境退税",
+          "随机抽验不等于免申报——跳过海关验核点直接过安检将无法在隔离区内领款"
+        ]
+      },
+      "actionable_steps_zh": [
+        "抵达离境机场后，先不要交运装有退税商品的托运行李；携护照、商品、退税申请单（电子或纸质）及发票前往出发大厅海关退税验核点/自助端主动申报。",
+        "由海关确认是否抽中实物查验：≥1 万元申请单必查实物；<1 万元按系统随机抽查，确认放行并完成验核签章/电子核销后再办理值机托运。",
+        "通过出境边检与安检进入隔离区后，前往指定退税代理柜台凭护照领取人民币退税款（≤20,000 元可选现金或银行卡/移动支付转账，>20,000 元须银行转账）。"
+      ],
+      "actionable_steps_en": [
+        "At your departure airport, do NOT check in baggage containing tax-refund goods yet; go first to the landside Customs tax-refund desk/kiosk with your passport, goods, form, and invoice.",
+        "Complete Customs declaration: claims of RMB 10,000+ require physical inspection, while claims under RMB 10,000 are randomly sampled; only check in your suitcase after Customs confirms clearance.",
+        "After clearing exit immigration and security, visit the airside tax-refund agency desk with your passport to receive your RMB payout (cash or transfer up to RMB 20,000; bank transfer only above RMB 20,000)."
+      ],
+      "pitfalls_or_warnings": [
+        "致命失误：先办值机把退税奢侈品或电子产品托运进货舱，再去海关验核点——若被抽中或满 1 万元必查实物，因无法出示实物将直接失去全部退税资格。",
+        "切勿误以为“无纸化”或“<1 万元随机抽验”就不需要去海关柜台报到。"
+      ],
+      "structured_facts": {
+        "paperless_and_sampling_effective_date": "2026-07-01",
+        "random_sampling_threshold_cny": 10000,
+        "mandatory_inspection_at_or_above_cny": 10000,
+        "cash_refund_max_cny": 20000,
+        "above_20000_payout_method": "bank_transfer_only",
+        "must_declare_before_baggage_checkin": true
+      },
+      "sources": [
+        {
+          "url": "https://www.gov.cn/zhengce/zhengceku/202605/content_7069242.htm",
+          "publisher": "中国政府网（国务院政策文件库）",
+          "tier": "S1",
+          "excerpt": "关于离境退税无纸化办理及海关分类验核（1 万元以下随机抽验、1 万元及以上逐单验核）的官方政策文件（2026 年 7 月 1 日起实施）。"
+        },
+        {
+          "url": "https://www.gov.cn/zhengce/zhengceku/202607/content_7075798.htm",
+          "publisher": "中国政府网（国务院政策文件库）",
+          "tier": "S1",
+          "excerpt": "2026 年离境退税优化实施配套细则与海关验核操作口径。"
+        },
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html",
+          "publisher": "国家税务总局（STA）",
+          "tier": "S1",
+          "excerpt": "退税额不超过 2 万元可选现金或银行转账，超过 2 万元整笔采用银行转账。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.customs.departure-tax-refund-instant-28d-preauth",
+      "domain": "policies_safety",
+      "subtopic": "customs_tax_refund",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "离境退税“即买即退”办理条件、28 天离境红线与信用卡预授权追回机制",
+      "title_en": "Refund-Upon-Purchase (Instant Tax Refund): 28-Day Departure Deadline & Credit Card Pre-Auth Clawback",
+      "summary_zh": "中国已在全国推广离境退税“即买即退”服务：境外旅客在试点商店或市内集中退付点购物后，签订协议书并办理本人信用卡预授权担保，即可当场领取等额人民币预付退税款。但“即买即退”离境期限大幅短于普通退税的 90 天——须在 28 天内按协议约定的日期与口岸离境，并在离境时照常完成海关验核及退税代理机构解除预授权。若逾期、未从约定口岸离境或海关验核不通过，退税代理机构将通过信用卡预授权自动追回已领款项。",
+      "summary_en": "Under China's nationwide 'Refund-Upon-Purchase' (即买即退) scheme, overseas visitors at participating stores or urban refund centers can receive their RMB refund immediately upon signing an agreement and placing a credit card pre-authorization hold. However, the exit deadline is much stricter than standard 90-day refunds: you must depart within 28 days in accordance with the agreed date and port, complete Customs verification at departure, and have the refund agency release the card hold. Failing to depart on time, exiting via a non-agreed port, or failing Customs inspection triggers automatic clawback via the credit card pre-authorization.",
+      "applicability": {
+        "who": "持有可用国际信用卡并计划在 28 天内离境、在“即买即退”试点商店购物的境外旅客",
+        "when": "2025–2026 年全国推广及 2026 年 7 月配套新规实施期间",
+        "conditions": [
+          "必须持有本人有效信用卡用于办理等额人民币预授权担保",
+          "必须签订《离境退税“即买即退”服务协议书》，并按协议约定期限（不超过 28 天）和约定离境口岸离境",
+          "离境时仍必须主动到口岸海关验核点及退税代理机构完成核销解冻"
+        ],
+        "limitations": [
+          "跨省/跨市异地离境核销是否适用，须以签署的协议条款及当地税务部门最新公告为准，切勿想当然认为任意口岸均可核销",
+          "若按期离境但商品已拆封使用导致海关验核不通过，已领款项会被追回且该笔购物不再退税"
+        ]
+      },
+      "actionable_steps_zh": [
+        "仅当确定 28 天内离境且确定离境口岸符合协议约定时，才选择“即买即退”；若行程超过 28 天或离境城市未定，请选择普通离境退税（90 天有效）。",
+        "现场保留好协议书、退税申请单及发票，注意记录协议注明的最后离境日与允许离境口岸。",
+        "离境当天务必按普通流程先找海关申报验核，再赴隔离区内退税代理柜台提交核验单解除信用卡预授权。"
+      ],
+      "actionable_steps_en": [
+        "Choose Refund-Upon-Purchase only if you are certain to depart China within 28 days through an agreed port; otherwise use ordinary departure tax refund (valid up to 90 days).",
+        "Keep the signed agreement, application form, and invoice, and double-check the exact deadline and eligible exit port(s) written on your agreement.",
+        "On departure day, complete Customs verification and present the verified record to the port's refund agency so your credit card pre-authorization is formally released."
+      ],
+      "pitfalls_or_warnings": [
+        "拿到现金≠流程结束！离境时若忘记去海关验核与代理柜台核销，信用卡预授权将在到期后直接扣款追回全部退税款。",
+        "因未从约定口岸或超过 28 天离境被追回款项的，若实际离境仍在 90 天内，可按普通离境退税重新审核；但若系海关验核不通过被追回，则永久丧失该笔退税。"
+      ],
+      "structured_facts": {
+        "instant_refund_max_departure_days": 28,
+        "credit_card_preauth_required": true,
+        "customs_verification_still_mandatory": true,
+        "clawback_on_missed_deadline_or_failed_check": true
+      },
+      "sources": [
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5239603/content.html",
+          "publisher": "国家税务总局（STA）",
+          "tier": "S1",
+          "excerpt": "国家税务总局关于推广境外旅客购物离境退税“即买即退”服务措施的公告：信用卡预授权担保、离境核验与追回机制。"
+        },
+        {
+          "url": "https://www.gov.cn/zhengce/zhengceku/202607/content_7075798.htm",
+          "publisher": "中国政府网（国务院政策文件库）",
+          "tier": "S1",
+          "excerpt": "离境退税“即买即退”28 天离境约定期限及逾期/异地口岸处理规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.customs.red-green-channel-allowances-and-prohibited",
+      "domain": "policies_safety",
+      "subtopic": "customs_baggage_cash",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国海关进出境红绿通道、烟酒免税限额与禁限携带物品清单",
+      "title_en": "China Customs Red/Green Channels, Duty-Free Allowances & Prohibited/Restricted Items",
+      "summary_zh": "进出境旅客携有应向海关申报物品的，须选择“申报通道”（红色通道）书面申报；无申报物品者走“无申报通道”（绿色通道）。非居民旅客拟留在中国境内的个人自用物品免税限额为总值 2,000 元人民币；一般旅客入境烟酒免税限额为酒精饮料（酒精度 ≥12%）1,500 毫升、香烟 400 支（或雪茄 100 支、烟丝 500 克，港澳旅客另有较严短期标准）。严禁携带武器仿真武器、毒品及违禁精神麻醉品、动植物检疫禁入物（新鲜水果蔬菜、生熟肉类、奶蛋制品、土壤种子）、侵权仿冒品及未获批的文物与濒危物种制品进出境。",
+      "summary_en": "Passengers carrying declarable goods must use the 'Goods to Declare' (Red Channel); those without declarable items use the Green Channel. Non-resident visitors have a duty-free allowance of RMB 2,000 for personal items intended to remain in China, plus standard inbound tobacco/alcohol allowances of 1,500 ml of alcohol (>=12% ABV) and 400 cigarettes (or 100 cigars / 500 g tobacco; stricter rules apply to frequent Hong Kong/Macao travelers). Strictly prohibited or restricted items include weapons/imitation weapons, illegal narcotics, quarantine-banned animal/plant products (fresh fruits, vegetables, meat, eggs, seeds, soil), counterfeit goods, unapproved cultural relics, and endangered wildlife products.",
+      "applicability": {
+        "who": "所有从航空、海港、铁路及陆路口岸进出中国内地的国际与地区旅客",
+        "when": "每次进出境通关时",
+        "conditions": [
+          "任何不确定是否涉检或超额的物品均应主动选择红色申报通道咨询海关关员",
+          "个人随身旅行自用合理数量物品（如个人手机、相机、笔记本电脑，离境时将复带出境）原则上按自用合理数量放行"
+        ],
+        "limitations": [
+          "来自香港、澳门或 15 天内多次进出境旅客的烟酒与免税额标准低于普通国际旅客，须按海关专门公告执行",
+          "出境携带文物须有国家文物出境鉴定火漆印及许可证明；购买象牙、珊瑚等濒危物种制品严禁携带出入境"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前清空随身包内的新鲜水果、三明治肉类、牛肉干、坚果种子等食品，切勿带下国际航班入境。",
+        "若携带高价值摄影器材、专业设备、拟留在国内的礼品（超 ¥2,000）或超量烟酒，落地提取行李后主动走红色通道填写申报单。",
+        "购买古玩字画等疑似文物商品准备带离中国前，务必核实是否取得合法文物出境许可。"
+      ],
+      "actionable_steps_en": [
+        "Discard all fresh fruit, meat snacks, sandwiches, dairy/egg items, and seeds before disembarking your flight into China.",
+        "If carrying high-value professional gear, gifts staying in China worth over RMB 2,000, or excess alcohol/tobacco, proceed to the Red Channel after baggage claim.",
+        "Before taking antiques or artworks out of China, ensure they have official cultural-relic export clearance if applicable."
+      ],
+      "pitfalls_or_warnings": [
+        "很多旅客在飞机上留着没吃完的苹果、火腿三明治下机被检疫犬拦下，轻则没收重则罚款。",
+        "携带管制刀具、仿真玩具枪或防狼喷雾入境中国均属严重违规甚至涉嫌违法。"
+      ],
+      "structured_facts": {
+        "non_resident_gifts_remaining_limit_cny": 2000,
+        "alcohol_allowance_ml_12pct_plus": 1500,
+        "cigarettes_allowance_sticks": 400,
+        "cigars_allowance_sticks": 100,
+        "tobacco_allowance_grams": 500,
+        "quarantine_banned_examples": ["fresh fruits and vegetables", "meat and meat products", "eggs and dairy", "seeds and soil"]
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-CustomsRegulations/20231212/9a3c7f512d464e0798be3fc76c8dd6f2.html",
+          "publisher": "International Services Shanghai (China Customs Guide)",
+          "tier": "S1",
+          "excerpt": "Official China Customs clearance guide covering Red/Green channels, RMB 2,000 non-resident allowance, alcohol/tobacco quotas, and prohibited/restricted lists."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20240516/632357dc3fbe483c923a5c296795b618.html",
+          "publisher": "International Services Shanghai",
+          "tier": "S1",
+          "excerpt": "Official English summary of China Customs passenger declaration obligations and quarantine prohibitions."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["cigars_allowance_sticks"]
+    },
+    {
+      "id": "policies_safety.customs.cash-currency-20000rmb-5000usd-declaration",
+      "domain": "policies_safety",
+      "subtopic": "customs_baggage_cash",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "进出境现金申报红线：人民币 ¥20,000 限额与外币折合 US$5,000 申报",
+      "title_en": "China Customs Cash Limits: RMB 20,000 Cap & US$5,000 Foreign Currency Declaration",
+      "summary_zh": "中国海关对进出境旅客携带现钞实行严格额度管理：1）人民币现钞每人每次进出境限额均为 20,000 元，超出部分严禁携带出入境；2）外币现钞折合超过 5,000 美元（含等值欧元、英镑、日元等）入境时必须向海关书面申报；若携带超过等值 5,000 美元外币现钞出境，须凭本人入境时海关签章的书面申报单或银行/外汇局签发的《携带外汇出境许可证》放行。",
+      "summary_en": "China Customs enforces strict cash controls for both inbound and outbound travelers: (1) RMB cash is strictly capped at RMB 20,000 per person per trip in either direction; (2) foreign currency cash equivalent to more than US$5,000 must be declared in writing on entry. To take more than US$5,000 equivalent in foreign cash out of China, you must present either your Customs-stamped inbound declaration form or an official Foreign Currency Carry Permit issued by a bank or SAFE.",
+      "applicability": {
+        "who": "所有进出中国内地的国际及港澳台旅客",
+        "when": "每次入境及出境过海关时",
+        "conditions": [
+          "仅计算实际携带的纸币/硬币现钞（不含银行卡、信用卡余额及移动支付账户余额）",
+          "多种外币现钞按当日折算汇率合并计算是否超过等值 5,000 美元"
+        ],
+        "limitations": [
+          "人民币超过 20,000 元即使主动申报也不允许直接超额携行出入境",
+          "如入境携带超 5,000 美元外币现钞未走红通道申报，离境带回剩余超额现钞时将因无入境申报凭据而受阻并面临处罚"
+        ]
+      },
+      "actionable_steps_zh": [
+        "普通短期旅行尽量使用绑定国际卡的支付宝/微信支付或 ATM 按需取现，避免携带大额纸币。",
+        "如确需携带等值 >5,000 美元外币现钞入境，抵华务必走红色申报通道填报并妥善保管海关签章回执至离境。",
+        "出境前清点随身人民币现钞，确保每人不超过 20,000 元；多余人民币可在银行或机场正规兑换点换回外币或存入卡内。"
+      ],
+      "actionable_steps_en": [
+        "For routine travel, rely on Alipay/WeChat Pay linked to international cards or local ATM withdrawals rather than carrying large cash sums.",
+        "If bringing more than US$5,000 equivalent in foreign currency cash into China, declare it in the Red Channel and keep the Customs-stamped copy until you exit.",
+        "Count your RMB cash before departure so you never carry over RMB 20,000 per person across the border."
+      ],
+      "pitfalls_or_warnings": [
+        "未申报超额携行现钞出入境被海关查获，可能面临行政罚款及现钞暂扣。",
+        "离境退税若领取接近 20,000 元现金，叠加上原有随身人民币现金可能意外突破 20,000 元出境上限，大额退税建议直接选择银行转账。"
+      ],
+      "structured_facts": {
+        "rmb_cash_limit_inbound_cny": 20000,
+        "rmb_cash_limit_outbound_cny": 20000,
+        "foreign_currency_declaration_threshold_usd": 5000,
+        "stamped_entry_declaration_required_for_reexport": true
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-CustomsRegulations/20231212/9a3c7f512d464e0798be3fc76c8dd6f2.html",
+          "publisher": "International Services Shanghai (China Customs Guide)",
+          "tier": "S1",
+          "excerpt": "Official guide detailing the RMB 20,000 cash limit and the US$5,000 equivalent foreign currency declaration rule for inbound and outbound passengers."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20240516/632357dc3fbe483c923a5c296795b618.html",
+          "publisher": "International Services Shanghai",
+          "tier": "S1",
+          "excerpt": "Inbound travelers intending to re-export over US$5,000 equivalent in foreign currency cash must declare on entry and keep the endorsed form."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.customs.personal-medication-declaration-compliance",
+      "domain": "policies_safety",
+      "subtopic": "customs_medication_compliance",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "携带个人自用药品进出境海关合规与管控成分申报须知（非医疗建议）",
+      "title_en": "Customs Compliance for Carrying Personal Medication into China (Regulatory Only)",
+      "summary_zh": "旅客进出中国内地携带个人自用药品须遵循“自用、合理数量”原则，并保留原厂药盒、药房标签及英文/国际通用成分名。根据中国《麻醉药品和精神药品管理条例》及相关海关规定，携带有中国管制麻醉药品或第一、二类精神药品成分的个人治疗药物，必须携带正规医疗机构出具的诊断证明书、医生签字处方及本人身份证明，数量严格受单张处方最大用量或合理行程用量限制，并在入境时主动走红色通道向海关申报。本条目仅为海关监管通关合规说明，不提供任何用药或诊疗建议。",
+      "summary_en": "Travelers bringing personal medication into China must carry only reasonable quantities for personal use in original pharmacy-labeled packaging showing the generic active ingredient name. Under China's Regulations on the Administration of Narcotic Drugs and Psychotropic Substances and China Customs rules, personal medications containing controlled narcotic or Category I/II psychotropic substances require an official medical diagnosis certificate, a physician-signed prescription, and your passport, are strictly capped in quantity, and must be proactively declared in the Red Channel. This entry covers Customs regulatory compliance only and provides no medical or clinical advice.",
+      "applicability": {
+        "who": "因个人健康需要携带日常或长期个人药物入境中国的旅客",
+        "when": "出发前筹备及抵华通关申报时",
+        "conditions": [
+          "保留原厂包装与清晰药房标签，切勿将药品拆散混装进无标签分药盒",
+          "涉及麻醉或精神类管制活性成分时，必须准备医疗机构诊断书、有效处方并在入境红通道主动申报"
+        ],
+        "limitations": [
+          "各国常见合法药物的有效成分可能在中国被列入管制麻醉/精神药品目录（如部分强效镇痛类、镇静催眠类或注意力缺陷相关管制成分），出发前务必向原开方医生及中国海关/使领馆核实合法性",
+          "本条目绝不构成医疗、用药或临床建议，具体健康与用药事宜请咨询执业医师"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前向您的主治医生确认所携药物的国际非专利通用化学名（INN），核查是否涉及中国麻醉药品或第一/二类精神药品管制清单。",
+        "请原医疗机构出具包含患者姓名（与护照一致）、诊断说明、通用成分名与行程所需数量的英文证明文件并随身携带。",
+        "所有自用药品保持原包装随身携带（避免托运遗失）；涉及受控成分或不确定是否需申报时，入境主动走红色申报通道交由海关验核。"
+      ],
+      "actionable_steps_en": [
+        "Before travel, ask your prescribing clinician for the exact international non-proprietary (generic) chemical names of your medications and verify whether any ingredient falls under China's controlled narcotic/psychotropic lists.",
+        "Carry a signed clinic/hospital letter and copy of your prescription matching your passport name, alongside all medications in their original pharmacy packaging.",
+        "Keep essential personal medications in carry-on luggage, and proactively use the Red Channel on arrival whenever carrying controlled substances or when unsure."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁携带任何含大麻/THC 成分的制品（含大麻油、软糖、CBD 类含受控成分制品）入境中国，中国对大麻类实行严格零容忍禁毒法律。",
+        "切勿在未准备医生证明与主动申报的情况下携带受控精神/麻醉类成分入境，以免触发海关扣留或法律风险。"
+      ],
+      "structured_facts": {
+        "principle": "reasonable_quantity_for_personal_use",
+        "original_packaging_required": true,
+        "controlled_substances_require_red_channel": true,
+        "required_documents_for_controlled_meds": ["passport", "medical_diagnosis_certificate", "physician_signed_prescription"],
+        "regulatory_scope_only_no_medical_advice": true
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20240516/632357dc3fbe483c923a5c296795b618.html",
+          "publisher": "International Services Shanghai (Customs Compliance Guide)",
+          "tier": "S1",
+          "excerpt": "Official guidance on bringing personal medications into China, original packaging, controlled narcotic/psychotropic restrictions, and Red Channel declaration."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-CustomsRegulations/20231212/9a3c7f512d464e0798be3fc76c8dd6f2.html",
+          "publisher": "International Services Shanghai",
+          "tier": "S1",
+          "excerpt": "China Customs prohibitions on addictive narcotics and controlled psychotropic substances without proper medical authorization and declaration."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.customs.drone-interim-regulation-uom-registration",
+      "domain": "policies_safety",
+      "subtopic": "customs_drone_uom",
+      "cities": ["national", "beijing"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍旅客携带无人机入境中国法规、民航局 UOM 实名登记与禁飞区红线",
+      "title_en": "China Drone Regulations: CAAC UOM Real-Name Registration & Controlled Airspace Rules",
+      "summary_zh": "依据国务院、中央军委公布的《无人驾驶航空器飞行管理暂行条例》（2024 年 1 月 1 日起施行），中国境内所有民用无人驾驶航空器（无论重量大小，包括 250 克以下微型无人机）均必须完成所有者实名登记方可飞行，实名登记统一在中国民航局民用无人驾驶航空器综合管理平台（UOM：`https://uom.caac.gov.cn/`）办理并粘贴登记二维码。微型/轻型无人机仅可在公布的适飞空域内按限高合规飞行，进入管制空域（含机场净空区、军事设施、铁路线、政府机关、人员密集场所及核心城市管制区）必须事先申报批准；北京市行政区域实行极其严格的无人机禁飞管控。",
+      "summary_en": "Under China's Interim Regulations on the Administration of Unmanned Aircraft Flights (effective January 1, 2024), ALL civil drones regardless of weight—including sub-250 g micro drones—must complete real-name owner registration via the Civil Aviation Administration of China's UOM platform (https://uom.caac.gov.cn/) and affix the registration QR label before flying. Micro and light drones may only operate within published unrestricted airspace under statutory altitude limits; flying in controlled airspace (airports, military sites, railways, government buildings, crowded public venues, and major urban controlled zones) requires prior approval. Beijing enforces near-total municipal drone prohibitions.",
+      "applicability": {
+        "who": "计划携带消费级或专业级无人机入境中国内地并在境内起飞的外籍旅客",
+        "when": "2024-01-01 起全国持续实施，2026 年配套电子围栏与远程识别要求持续从严",
+        "conditions": [
+          "起飞前必须在 CAAC UOM 平台使用本人护照实名登记无人机型号与序列号（SN）并粘贴打印二维码",
+          "每次起飞前均须核对 UOM 官方空域图及景区/地方公安管理公告，管制空域未经批准绝对禁飞"
+        ],
+        "limitations": [
+          "UOM 平台目前主要为中文界面，且实名注册与登录验证通常需要中国内地手机号（+86）接收短信验证码",
+          "航拍无人机电池须遵循民航锂电池随身携带规定（严禁托运，注意 Wh 限制）",
+          "未经登记“黑飞”或擅闯管制空域可面临没收设备、最高 20,000 元罚款甚至行政拘留"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前评估是否真有必要携带无人机：若主要行程为北京、上海中心城区或著名古建景区，多数核心区域禁飞且登记门槛高，建议审慎决定。",
+        "确需携带并在适飞区航拍的旅客，抵华后先获取可用内地手机号（+86）并在 `https://uom.caac.gov.cn/`（或 UOM 官方 App）使用护照信息完成实名登记、打印并粘贴登记二维码于机身。",
+        "每次起飞前同时检查 UOM 官方空域地图与景区现场禁飞告示（厂商 App 绿区不等于景区允许起飞），严禁在北京市行政区域、机场周边、高铁沿线与人群上方起飞。"
+      ],
+      "actionable_steps_en": [
+        "Assess whether bringing a drone is worthwhile: major city centers (especially Beijing) and many scenic parks prohibit drone takeoffs even when registered.",
+        "If bringing a drone, register it under your passport on the CAAC UOM portal (https://uom.caac.gov.cn/) or official UOM app (typically requiring a +86 mainland phone number for SMS verification) and affix the registration QR sticker to the aircraft.",
+        "Before every flight, check both the official UOM airspace map and local scenic-area rules—never assume a green zone in a manufacturer's app overrides local bans."
+      ],
+      "pitfalls_or_warnings": [
+        "北京全域管控极严，切勿在北京市内尝试起飞无人机；部分重点安检点对未报备无人机管控严格。",
+        "不要借用他人身份证代为登记无人机，遇警方核查持有人与实名登记信息不符可能引发违规处理。"
+      ],
+      "structured_facts": {
+        "regulation_name": "Interim Regulations on the Administration of Unmanned Aircraft Flights (Order No. 761)",
+        "effective_date": "2024-01-01",
+        "sub_250g_registration_required": true,
+        "official_platform_url": "https://uom.caac.gov.cn/",
+        "beijing_strict_no_fly_control": true
+      },
+      "sources": [
+        {
+          "url": "https://www.moj.gov.cn/pub/sfbgw/gwxw/xwyw/202306/t20230629_481598.html",
+          "publisher": "中华人民共和国司法部（MOJ）",
+          "tier": "S1",
+          "excerpt": "《无人驾驶航空器飞行管理暂行条例》（国务院、中央军委第 761 号令）权威解读：2024 年 1 月 1 日起施行，实行全类别实名登记与适飞/管制空域分类管理。"
+        },
+        {
+          "url": "https://uom.caac.gov.cn/",
+          "publisher": "中国民航局民用无人驾驶航空器综合管理平台（UOM）",
+          "tier": "S1",
+          "excerpt": "中国民航局官方无人机实名登记与空域申报唯一国家综合管理平台。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.aviation.caac-2025-06-28-3c-powerbank-ban",
+      "domain": "policies_safety",
+      "subtopic": "aviation_caac_3c_powerbank",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "2025-06-28 起中国民航局（CAAC）境内航班充电宝 3C 标识强制安检禁令",
+      "title_en": "CAAC Mandatory 3C (CCC) Power Bank Security Rule on China Domestic Flights (Effective June 28, 2025)",
+      "summary_zh": "中国民用航空局（CAAC）于 2025 年 6 月 26 日发布紧急通知，自 2025 年 6 月 28 日起，严格禁止旅客携带没有 3C（中国强制性产品认证，CCC）标识、3C 标识不清晰、或属于被召回型号/批次的充电宝乘坐中国境内航班。海外购买的国际品牌充电宝（即便带有 CE、FCC、UL、PSE 等认证标识）若机身未印有清晰 CCC/3C 标识，在国内航班安检口将被一律拦停，不得随身携带亦不得托运。",
+      "summary_en": "Under an emergency directive issued by the Civil Aviation Administration of China (CAAC) on June 26, 2025, effective June 28, 2025, passengers are strictly prohibited from carrying power banks onto any mainland China domestic flight if they lack a valid China Compulsory Certification (3C / CCC) logo, have a faded or unreadable 3C mark, or belong to a manufacturer-recalled model or batch. Foreign-market power banks bearing only CE, FCC, UL, or PSE marks—without a clear 3C logo—will be refused at domestic airport security checkpoints and cannot be checked in either.",
+      "applicability": {
+        "who": "所有搭乘中国内地国内航班（含国际抵华后衔接国内段转机）的旅客",
+        "when": "2025-06-28 起长期严格执行",
+        "conditions": [
+          "充电宝机身必须印有清晰可辨的“CCC”（椭圆 3C）强制认证标志及清晰额定能量（Wh）/容量参数",
+          "型号与生产批次不得属于监管部门或品牌方已公布召回、暂停/撤销 3C 证书的清单"
+        ],
+        "limitations": [
+          "本禁令系 CAAC 针对境内航班的强制安全规定；欧美日澳本土购买的 Anker、Belkin、Apple 等版本通常不含 3C 标识，极易在国内段被拦",
+          "充电宝严禁办理行李托运，因此安检口被拦后只能选择自弃、办理机场付费暂存（若原机场返程）或通过机场快递寄送（需确认快递对锂电池及地址受理范围）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前检查您的充电宝外壳：若无清晰“CCC”椭圆标志，且行程包含中国国内航班，切勿携带昂贵的无 3C 海外充电宝飞国内段。",
+        "需要在中国境内乘机旅行的旅客，建议抵华后在正规电商平台或线下品牌门店购买带清晰 3C 标识且非召回批次的合规充电宝。",
+        "若不慎携无 3C 充电宝抵达国内安检口被拦，当场询问机场是否提供暂存服务（适合原机场往返）或合规快递服务；如无替代方式只能当场自弃。"
+      ],
+      "actionable_steps_en": [
+        "Inspect your power bank's casing before flying: if it lacks a clear oval 'CCC' mark and your China trip includes any domestic flights, leave expensive foreign power banks at home.",
+        "Buy an affordable, clearly 3C-marked (non-recalled) power bank locally upon arriving in China if you will take domestic flights.",
+        "If stopped at domestic security with a non-3C power bank, ask immediately about airport paid storage (if returning through the same airport) or domestic courier options; otherwise it must be surrendered."
+      ],
+      "pitfalls_or_warnings": [
+        "头号国际游客高频踩坑：乘国际航班飞抵北京/上海时顺利带进中国，但两天后飞西安/成都/桂林国内段时在安检口被当场拦截自弃！",
+        "即使印有 3C 标识，若外壳磨损模糊、容量字迹磨花或属于召回批次，同样禁止带上国内航班。"
+      ],
+      "structured_facts": {
+        "effective_date": "2025-06-28",
+        "announcement_date": "2025-06-26",
+        "scope": "mainland_china_domestic_flights",
+        "mandatory_mark": "3C (CCC - China Compulsory Certification)",
+        "ce_fcc_ul_accepted_as_substitute": false,
+        "recalled_batches_banned": true,
+        "checked_baggage_allowed": false
+      },
+      "sources": [
+        {
+          "url": "https://www.caac.gov.cn/PHONE/XWZX/MHYW/202506/t20250626_227805.html",
+          "publisher": "中国民用航空局（CAAC）",
+          "tier": "S1",
+          "excerpt": "民航局发布紧急通知：自 2025 年 6 月 28 日起禁止旅客携带没有 3C 标识、3C 标识不清晰、被召回型号或批次的充电宝乘坐境内航班。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202506/t20250628_4131163.html",
+          "publisher": "Beijing Municipal Government English Portal",
+          "tier": "S1",
+          "excerpt": "Official English news confirming China's June 28, 2025 domestic flight ban on non-3C, illegibly labeled, and recalled power banks."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-MobileAndInternet/20250807/163f513d5ed343efb1932932cad43a68.html",
+          "publisher": "International Services Shanghai",
+          "tier": "S1",
+          "excerpt": "Official traveler advisory on 3C power bank checks, Wh capacity rules, and carry-on requirements at Shanghai airports."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.aviation.caac-lithium-battery-wh-limits-and-inflight",
+      "domain": "policies_safety",
+      "subtopic": "aviation_caac_security",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "中国民航（CAAC）锂电池与充电宝额定能量（Wh）限制、严禁托运及机上禁用规则",
+      "title_en": "CAAC Power Bank & Lithium Battery Watt-Hour (Wh) Limits, Carry-On Rule & In-Flight Ban",
+      "summary_zh": "乘坐中国民航航班（除境内航班须额外满足 3C 认证外），所有充电宝与备用锂电池必须随身携带或放在手提行李内，严禁放入托运行李。额定能量 ≤100Wh（3.7V 下约 27,000mAh）无需航空公司批准；>100Wh 且 ≤160Wh 须经航空公司预先批准且每人限带 2 块；>160Wh 或机身无清晰额定能量/电压与容量标识的严禁携带。飞行全程必须关闭充电宝电源，严禁在飞机上使用充电宝给电子设备充电或利用客舱电源给充电宝充电。",
+      "summary_en": "On all civil aviation flights in China (in addition to the 3C mark mandate on domestic flights), power banks and spare lithium batteries must be carried in cabin baggage or on your person and are strictly forbidden in checked luggage. Units rated at <=100Wh (~27,000mAh at 3.7V) require no airline approval; units rated >100Wh up to 160Wh require prior airline approval and are capped at 2 units per passenger; units >160Wh or lacking legible Wh/voltage/mAh markings are strictly prohibited. Power banks must stay switched off throughout the flight and may not be used to charge devices or be recharged onboard.",
+      "applicability": {
+        "who": "所有搭乘中国境内及中国出发国际/地区民航航班的旅客",
+        "when": "全年民航安检与客舱运行期间",
+        "conditions": [
+          "充电宝必须为旅客个人自用且放置于随身/手提行李中",
+          "必须清晰标示额定能量（Wh），或标示电压（V）与容量（mAh）供安检按 Wh = V × mAh / 1000 核算"
+        ],
+        "limitations": [
+          "飞行途中全程禁止使用充电宝（与其他国家允许机上用充电宝的惯例不同，中国航司客舱严格执行机上禁用）",
+          "境内航班叠加适用 2025-06-28 起实施的 3C 强制标识与非召回批次要求"
+        ]
+      },
+      "actionable_steps_zh": [
+        "值机托运行李前务必取出箱内所有充电宝、相机备用锂电池与无人机备用电池，全部装入随身背包过安检。",
+        "核对充电宝机身标注的 Wh 数值（不要超过 100Wh；100–160Wh 须提前到值机柜台向航司申请批准贴标）。",
+        "登机后全程保持充电宝关闭状态，如需飞行途中给手机充电请改用座椅自带 USB/交流电源接口。"
+      ],
+      "actionable_steps_en": [
+        "Remove all power banks, spare camera batteries, and drone batteries from checked suitcases before bag drop and carry them in your cabin bag.",
+        "Confirm the casing clearly prints Wh <=100Wh (or obtain airline check-in approval for 100–160Wh units, max 2).",
+        "Keep power banks completely switched off during the flight; use aircraft seat power outlets instead if you need to charge a device."
+      ],
+      "pitfalls_or_warnings": [
+        "将充电宝误放入托运行李会导致行李开箱截留，严重者延误托运或误机。",
+        "许多欧美旅客习惯在飞行中用充电宝给手机充电，在中国航司航班上会被乘务员立即制止，请提前了解并配合。"
+      ],
+      "structured_facts": {
+        "checked_baggage_prohibited": true,
+        "no_approval_max_wh": 100,
+        "airline_approval_range_wh": "100-160",
+        "airline_approval_max_units": 2,
+        "strictly_prohibited_over_wh": 160,
+        "inflight_use_prohibited": true,
+        "unlabeled_prohibited": true
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-MobileAndInternet/20250807/163f513d5ed343efb1932932cad43a68.html",
+          "publisher": "International Services Shanghai",
+          "tier": "S1",
+          "excerpt": "Official guidance on <=100Wh, 100-160Wh airline approval, >160Wh prohibition, carry-on only, and in-flight charging ban."
+        },
+        {
+          "url": "https://www.ceair.com/global/en_USD/Announcement/ScheduledGuidelines/boardingCheckin/",
+          "publisher": "China Eastern Airlines (Official)",
+          "tier": "S1",
+          "excerpt": "Official airline lithium battery and power bank carriage guidelines under CAAC rules."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.aviation.caac-domestic-liquids-cosmetics-and-lighters",
+      "domain": "policies_safety",
+      "subtopic": "aviation_caac_security",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国民航国内航班火种（打火机/火柴）全面禁令与随身液态物品/化妆品限制",
+      "title_en": "CAAC Domestic Flight Total Ban on Lighters/Matches & Strict Carry-On Liquid/Cosmetic Limits",
+      "summary_zh": "乘坐中国民航航班，任何打火机、火柴、点烟器及火种均严禁随身携带且严禁托运（与欧美部分国家允许随身带 1 只普通打火机的习惯不同）。对于国内航班随身液态物品，原则上禁止随身携带液态饮料及一般液体，但旅行自用化妆品允许每种限带 1 件、单体容器容积不超过 100 毫升（看瓶身标称容积而非剩余量）并须开瓶/独立检查；牙膏与剃须膏每种限带 1 件且净含量不超过 100 克/100 毫升；超量液态物品须办理托运。",
+      "summary_en": "On civil flights in China, all lighters, matches, and fire-starters are strictly prohibited BOTH in carry-on/on your person AND in checked baggage (unlike some countries that allow one lighter in your pocket). For mainland domestic flights, general liquids and beverages cannot be carried in the cabin; personal-use cosmetics are permitted at a maximum of one item per type in containers with a labeled capacity not exceeding 100 ml (judged by printed container capacity, not remaining volume), and toothpaste/shaving cream are capped at one item each up to 100 g/100 ml. Larger containers must be checked.",
+      "applicability": {
+        "who": "所有从中国内地机场出发搭乘国内或国际航班的旅客",
+        "when": "全年机场安检环节",
+        "conditions": [
+          "液态容器限额按瓶身标注的总容积判定（如 150ml 瓶子只剩 30ml 液体仍不允许随身携带）",
+          "打火机和火柴在随身和托运行李中均为零容忍违禁品"
+        ],
+        "limitations": [
+          "婴儿同行所需的液态乳制品及糖尿病等患者必需液态药品，须向安检主动申报经核验确认安全后放行",
+          "从中国出发的国际/地区航班随身液体执行国际通行 ≤100ml 单瓶且装入 1 个 ≤1L 可密封透明袋规则"
+        ]
+      },
+      "actionable_steps_zh": [
+        "过安检前彻底检查外套口袋、随身包与托运行李箱，将所有打火机、火柴（含纪念品 Zippo 打火机）提前取出丢弃或寄放。",
+        "乘坐国内航班时，将 >100ml 包装的防晒喷雾、爽肤水、洗发水等提前放入托运行李，随身仅留容器标称 ≤100ml 的单件自用化妆品。",
+        "水杯须在安检口前倒空，通过安检后可在候机厅饮水机免费接取温水或热水。"
+      ],
+      "actionable_steps_en": [
+        "Empty all lighters and matches—including souvenir or unloaded lighters—from pockets, carry-ons, and checked suitcases before security.",
+        "Pack toiletries or sprays in containers labeled larger than 100 ml into checked luggage; keep only personal cosmetics in <=100 ml containers (one per category) in carry-on.",
+        "Empty reusable water bottles before the security belt and refill at airside drinking fountains past security."
+      ],
+      "pitfalls_or_warnings": [
+        "把打火机放进托运行李箱会被安检广播点名开箱取走，可能耽误航班甚至面临治安处罚。",
+        "国内航班安检按容器印刷容量（非实际剩余量）判断 100ml 上限，半瓶 150ml 护肤水无法随身过检。"
+      ],
+      "structured_facts": {
+        "lighters_matches_carryon_allowed": false,
+        "lighters_matches_checked_allowed": false,
+        "domestic_cosmetic_max_container_ml": 100,
+        "domestic_cosmetic_max_per_type": 1,
+        "judged_by_container_labeled_capacity": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hfairport.com/uploadfiles/2019/11/20191104172004076.pdf",
+          "publisher": "中国民航机场安检公告（依据民航局禁止随身携带及托运物品规定）",
+          "tier": "S1",
+          "excerpt": "明确规定打火机、火柴等火种禁止随身携带和托运，以及国内航班自用化妆品每种限带一件且单体容器容积不超过 100ml。"
+        },
+        {
+          "url": "https://www.ceair.com/global/en_USD/Announcement/ScheduledGuidelines/boardingCheckin/",
+          "publisher": "China Eastern Airlines (Official)",
+          "tier": "S1",
+          "excerpt": "Official cabin baggage liquid limits and prohibited dangerous goods notice under CAAC rules."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.customs.community-tax-refund-airport-kiosk-timing",
+      "domain": "policies_safety",
+      "subtopic": "customs_aviation_community_tips",
+      "cities": ["shanghai", "beijing", "guangzhou"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "【社区经验】机场离境退税排队耗时、先走安检前自助机/海关点避坑经验",
+      "title_en": "[Community Experience] Airport Tax Refund Kiosk Sequence, Timing Buffer & Cash Handling Tips",
+      "summary_zh": "根据 Reddit `r/travelchina` 与 `r/chinatravelpal` 旅客实操反馈，浦东（PVG）、白云（CAN）等大型国际机场办理离境退税最常见的翻车点是：旅客忘记在安检/值机前的陆侧海关验核点或自助终端登记，直接过安检后到隔离区退税柜台排长队才被告知必须退回陆侧验核导致来不及。同时，社区建议有退税单的旅客比常规国际航班提前额外 45–60 分钟到机场，并在办理现金退税时提前考虑如何花掉或兑换领到的人民币现金。",
+      "summary_en": "Travelers on Reddit's r/travelchina and r/chinatravelpal report that the most frequent tax-refund mistake at major hubs like Shanghai Pudong (PVG) and Guangzhou Baiyun (CAN) is skipping the landside Customs desk or self-service kiosk before security—only to wait in a long airside refund line and be turned away. Reviewers recommend arriving an extra 45–60 minutes early when claiming tax refunds, keeping packaging intact even when under RMB 10,000, and planning how to use or exchange RMB cash payouts before boarding.",
+      "applicability": {
+        "who": "计划在浦东、首都、大兴、白云等大型国际机场现场办理离境退税的外籍旅客",
+        "when": "2025–2026 年旅客社区实测经验",
+        "conditions": [
+          "仅反映旅客现场操作经验与排队规律，具体口岸柜台位置与开放时间以机场当日公告为准"
+        ],
+        "limitations": [
+          "S3 社区经验，不同机场航站楼（如 PVG T1 vs T2）的自助机普及度与退税转账选项差异明显，深夜红眼航班时段部分人工退税柜台可能排队慢或仅支持自助/转账"
+        ]
+      },
+      "actionable_steps_zh": [
+        "有离境退税单据时，按起飞前至少 3.5 小时抵达机场预留充裕时间。",
+        "进航站楼后先按“离境退税海关验核 / Tax Refund Customs”指示找到陆侧验核柜台或自助机完成核验，再去航司柜台办值机托运。",
+        "领取退税款时若临近登机不想带大量人民币现金离境，优先询问柜台是否支持银行卡或支付宝/微信转账退税。"
+      ],
+      "actionable_steps_en": [
+        "Arrive at least 3.5 hours before an international departure if you plan to process departure tax refunds.",
+        "Locate the landside Customs tax-refund desk or kiosk immediately upon entering the terminal—before baggage drop and security.",
+        "If you prefer not to carry leftover RMB cash onto your flight, ask the airside refund counter about card or digital transfer payout options."
+      ],
+      "pitfalls_or_warnings": [
+        "红眼凌晨航班出发的旅客，如依赖现场领现金退税，建议提前了解该航站楼退税柜台是否 24 小时值守。",
+        "不要将免税店免税商品与市内退税商店发票混为一谈，机场免税店购物本身已免税不可重复申请离境退税。"
+      ],
+      "structured_facts": {
+        "recommended_extra_airport_buffer_minutes": 60,
+        "most_common_mistake": "Skipping landside Customs verification/kiosk before passing security"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1xj83l0/tax_refund_in_china/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Travelers warn not to skip the pre-security Customs/kiosk step before lining up at airside refund counters, and note RMB cash payout handling."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravelpal/comments/1us9ou8/ultimate_guide_to_chinas_tourist_tax_refund/",
+          "publisher": "Reddit r/chinatravelpal",
+          "tier": "S3",
+          "excerpt": "Community synthesis of China's upgraded RMB 200 threshold, paperless workflow, and <RMB 10,000 random check experience."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.aviation.community-3c-powerbank-transit-and-rail-difference",
+      "domain": "policies_safety",
+      "subtopic": "customs_aviation_community_tips",
+      "cities": ["national"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "【社区经验】无 3C 海外充电宝飞国内段被没收实录与高铁安检实测差异",
+      "title_en": "[Community Experience] Non-3C Foreign Power Banks Confiscated on Domestic Flights vs. High-Speed Rail",
+      "summary_zh": "Reddit `r/travelchina` 与 `r/chinatravel` 2025–2026 年密集反馈：2025-06-28 CAAC 新规实施后，中国所有国内航班安检对 3C 标识查验极为严格——即使是国际知名品牌（Anker/Belkin 等）海外版只要缺少 3C 标志几乎都会在境内段安检被没收。相比之下，多数旅客实测搭乘纯国际出入境直飞航班以及中国高铁（高铁主要查单块 ≤100Wh 与标志清晰）时，海外非 3C 充电宝目前通常仍可通行，但部分大站高铁偶有抽检。本条属社区实测经验，不能替代机场或铁路现场执法标准。",
+      "summary_en": "Extensive 2025–2026 reports on Reddit's r/travelchina and r/chinatravel confirm that mainland domestic airport checkpoints strictly confiscate foreign-bought power banks (even major brands like Anker or Belkin) lacking a clear 3C logo. In contrast, travelers report that direct international flights into/out of China and high-speed trains (which primarily enforce the <=100Wh clear-label rule) are generally more lenient toward non-3C foreign units, though spot checks can occur at major hubs. Community observation only; security staff have final discretion.",
+      "applicability": {
+        "who": "携带海外版充电宝计划在华跨城旅行的国际游客",
+        "when": "2025-06-28 CAAC 3C 新规实施后的社区持续反馈",
+        "conditions": [
+          "仅作行前装备决策参考，所有中国境内航班安检均应按强制 3C 标准准备"
+        ],
+        "limitations": [
+          "S3 社区经验；机场和火车站现场安检口政策可能随时收紧，切勿拿昂贵海外充电宝去赌国内机场安检放行"
+        ]
+      },
+      "actionable_steps_zh": [
+        "如果全程仅靠高铁跨城且国际直飞往返（不坐任何中国国内航班），带清晰标示 ≤100Wh 的海外充电宝风险较低；一旦包含任何国内段航班，务必不带昂贵非 3C 充电宝。",
+        "需要在华搭乘国内航班的旅客，落地后可在便利店租用共享充电宝（支付宝/微信扫码）或在小米之家、电商平台购买百元内带清晰 3C 标识的本土充电宝。"
+      ],
+      "actionable_steps_en": [
+        "If your itinerary uses only direct international flights and high-speed trains (zero domestic flights), a clearly labeled <=100Wh foreign power bank typically passes; if you have ANY domestic flight, leave non-3C power banks at home.",
+        "For trips with domestic flights, rely on widely available shared power bank kiosks (via Alipay/WeChat) or buy an inexpensive 3C-certified power bank locally upon arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "不要轻信“只要是知名大牌或磁吸 MagSafe 充电宝就能免查 3C”的说法，社区多名旅客报告高价 MagSafe 充电宝同样在国内机场被拦。"
+      ],
+      "structured_facts": {
+        "domestic_flight_enforcement": "strict_3c_required",
+        "hsr_primary_focus_reported": "clear_label_and_max_100wh",
+        "local_alternative": "buy_local_3c_unit_or_rent_shared_powerbank"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1y5ojcv/power_bank_to_bring/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Travelers share confiscation experiences for non-3C foreign power banks on domestic legs and advise buying a cheap 3C unit in China."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1q44k0s/dont_lose_your_power_bank_to_the_chinese_airport/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Firsthand warnings about foreign-market power banks passing international arrival but getting confiscated on domestic flights."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1u2lrv2/will_my_powerbank_be_confiscated_flightroadtrain/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Community comparison of power bank enforcement across domestic flights versus high-speed trains."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.customs.community-foreigner-drone-uom-sim-hurdles",
+      "domain": "policies_safety",
+      "subtopic": "customs_aviation_community_tips",
+      "cities": ["national"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "【社区经验】外籍游客实名登记 CAAC UOM 无人机的 +86 手机号门槛与常见避坑",
+      "title_en": "[Community Experience] Foreigners' Practical Hurdles Registering Drones on CAAC UOM (+86 SIM Requirement)",
+      "summary_zh": "据 Reddit `r/travelchina` 等航拍旅客社区分享，外籍游客在 CAAC UOM 平台完成无人机实名登记的最大实操障碍并非护照本身，而是平台为纯中文界面且短信核验高度依赖中国内地 `+86` 手机号（境外漫游号或纯数据 eSIM 通常收不到验证码）。社区强烈警示不要将无人机挂靠在陌生代办或中国朋友个人身份证名下飞行，以免发生空域事件或警察抽查时登记人与操控人不一致引发法律责任纠纷。",
+      "summary_en": "Drone travelers on Reddit's r/travelchina note that the main practical barrier for foreigners registering a drone on CAAC's UOM system is that the portal is Chinese-only and requires SMS verification via a mainland China +86 mobile number (data-only travel eSIMs and most roaming numbers fail verification). Community members strongly caution against registering a drone under someone else's Chinese ID, as police spot checks or airspace incidents require the registration to match the actual operator's passport.",
+      "applicability": {
+        "who": "考虑携轻型/微型无人机赴华航拍的短期外籍旅客",
+        "when": "2024–2026 年实测社区经验",
+        "conditions": [
+          "仅反映用户实操困难与避坑建议，具体法定要求以《无人驾驶航空器飞行管理暂行条例》及 UOM 官网为准"
+        ],
+        "limitations": [
+          "S3 社区经验，UOM 平台对境外手机号或英文界面的支持情况可能随版本更新改变，行前请以官网实测为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若行程仅 1–2 周且以大城市观光为主，优先考虑不带无人机，避免在办理本地 SIM 卡、中文实名登记与景区禁飞区上耗费大量精力。",
+        "若专门赴川西、新疆、广西喀斯特等自然风光区航拍，抵达机场第一时间办理带 `+86` 号码的短期中国实体 SIM 卡，使用本人护照在 UOM 平台完成登记并随身携带二维码与护照。"
+      ],
+      "actionable_steps_en": [
+        "For short 1–2 week city-focused trips, consider leaving your drone at home given the +86 SIM hurdle, Chinese-only UOM registration, and widespread urban/scenic bans.",
+        "If bringing a drone for scenic rural landscapes, purchase a local +86 SIM card upon arrival, register strictly under your own passport on UOM, and verify local park rules before launching."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在热门 5A 景区、古镇及市区公园内未经许可偷飞，保安与反制设备普遍存在，现场拦截成本极高。"
+      ],
+      "structured_facts": {
+        "main_foreigner_hurdle": "Chinese-only UOM UI and +86 mainland SMS requirement",
+        "register_under_other_person_id_risk": "high_legal_and_spotcheck_risk"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1x3sl7e/china_drone_registration_under_someone_elses_name/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Travelers discuss UOM registration barriers for foreigners without a +86 number and warn against registering a drone under another person's ID."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["main_foreigner_hurdle"]
+    }
+  ]
+}

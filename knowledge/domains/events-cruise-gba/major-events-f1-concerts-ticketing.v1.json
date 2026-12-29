@@ -1,0 +1,1062 @@
+{
+  "version": 1,
+  "domain": "events_cruise_gba",
+  "pack_id": "kb18-major-events-f1-concerts-ticketing",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "events.policy.strong-real-name-96-notice",
+      "domain": "booking_rules",
+      "subtopic": "strong_real_name_regulation",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "中国5000人以上大型演出“强实名”与85%公开售票官方规范（文旅市场发〔2023〕96号）",
+      "title_en": "China's Official 'Strong Real-Name' Ticketing Mandate for Major Performances (5,000+ Capacity)",
+      "summary_zh": "文化和旅游部与公安部于2023年9月12日联合印发《关于进一步加强大型营业性演出活动规范管理促进演出市场健康有序发展的通知》（文旅市场发〔2023〕96号），明确规定观众人数在5000人以上的大型营业性演出实行实名购票和实名入场制度：每场演出每个身份证件只能购买一张门票，购票人与入场人身份信息必须一致；面向市场公开销售门票不得低于核准观众数量的85%，其余15%须在演出前24小时完成实名绑定并实名入场；同时要求主办方建立合理梯次退票机制。",
+      "summary_en": "Issued jointly on September 12, 2023 by China's Ministry of Culture and Tourism and Ministry of Public Security (Notice No. 96), commercial performances with over 5,000 attendees must enforce strict real-name ticketing and entry ('strong real-name'): one ticket per valid ID per show, with the buyer's and attendee's identity matching at the gate. At least 85% of approved capacity must be sold publicly, the remaining 15% must be real-name bound at least 24 hours before showtime, and organizers must publish tiered refund policies.",
+      "applicability": {
+        "who": "计划在中国内地观看5000人以上大型演唱会、音乐节及参照执行强实名制的大型体育赛事的所有境内外观众",
+        "when": "2023年9月12日通知印发后持续执行",
+        "conditions": [
+          "每个有效身份证件（含外国护照、回乡证、台胞证、港澳台居民居住证、中国居民身份证）每场限购1张门票",
+          "入场必须核验原件与本人面部一致（人证合一）"
+        ],
+        "limitations": [
+          "具体每场演出的可退票截止节点、手续费梯度及外籍护照通道细则由各场演出主办方在《购票须知》中细化公示，并不全国一刀切"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购票前务必逐条阅读演出详情页的《购票须知》，确认是否为“电子票强实名不可转赠”以及可免费退票/阶梯扣费退票的时间窗口。",
+        "多人结伴观演时，提前将每位同行人的真实姓名与有效证件号全部录好，单笔订单为每人分别绑定各自证件。",
+        "演出当日只带购票时绑定的那一本实体有效证件原件入场，切勿使用不同证件或电子照片。"
+      ],
+      "actionable_steps_en": [
+        "Read the specific event's Ticketing Terms before checkout to confirm whether tickets are non-transferable strong real-name e-tickets and note the exact tiered refund deadlines.",
+        "When buying for a group, pre-register each attendee's exact legal name and passport/ID number so each ticket binds to its actual holder.",
+        "Bring the exact physical ID/passport used during purchase on event day—digital photos or alternative IDs will be rejected."
+      ],
+      "pitfalls_or_warnings": [
+        "强实名演出普遍不支持购票后转赠或更改观演人信息；若临时无法观演，只能按主办方公布的梯次退票规则在截止日前申请官方退票。",
+        "不可用同一本护照在多个平台（如大麦+猫眼）重复购买同一场次门票，否则可能触发系统自动退单并扣除手续费。"
+      ],
+      "structured_facts": {
+        "policy_document_number": "文旅市场发〔2023〕96号",
+        "issued_date": "2023-09-12",
+        "capacity_threshold_attendees": 5000,
+        "max_tickets_per_id_per_show": 1,
+        "min_public_sale_ratio_percent": 85,
+        "remaining_ticket_binding_deadline_hours_before_show": 24,
+        "tiered_refund_mechanism_required": true
+      },
+      "sources": [
+        {
+          "url": "https://zwgk.mct.gov.cn/zfxxgkml/scgl/202309/t20230912_947197.html",
+          "publisher": "中华人民共和国文化和旅游部官网 (MCT)",
+          "tier": "S1",
+          "excerpt": "文旅部、公安部联合印发文旅市场发〔2023〕96号通知：5000人以上大型营业性演出实行实名购票实名入场，一证一票，公开售票不低于85%，建立梯次退票机制。"
+        },
+        {
+          "url": "https://www.thepaper.cn/newsDetail_forward_24594848",
+          "publisher": "澎湃新闻 (Policy Text Report)",
+          "tier": "S2",
+          "excerpt": "全文刊载两部门关于大型演出公开售票不低于85%、其余15%须演出前24小时实名绑定及严格打击黄牛的细则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "events.f1.shanghai-gp-ticketing-passport",
+      "domain": "booking_rules",
+      "subtopic": "f1_shanghai_ticketing",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "event_driven",
+      "title_zh": "上海 F1 中国大奖赛官方购票渠道与外籍护照实名入场核验",
+      "title_en": "F1 Chinese Grand Prix (Shanghai): Official Ticketing Channels & Foreign Passport Gate Verification",
+      "summary_zh": "F1 中国大奖赛在上海国际赛车场举办，由上海久事体育（Juss Sports）担任本地主办与运营方。赛事全面实行严格电子票实名制：海外观众可通过 Formula 1 官方票务站点（ticketing.formula1.com）、授权国际代理或久事体育官方平台购票，购票或激活电子票时须准确绑定观赛人全名与有效护照号码；正赛及排位赛入场时外籍观众须携带实体护照原件经现场人工服务区/核验通道与人脸核对入场。",
+      "summary_en": "Promoted locally by Shanghai Juss Sports at the Shanghai International Circuit, the Formula 1 Chinese Grand Prix enforces strict real-name digital ticketing. International spectators should purchase through official F1 ticketing channels (ticketing.formula1.com), authorized international agents, or official Juss Sports platforms, registering their exact legal name and passport number. On race weekend, foreign spectators must bring their physical passport to clear identity and face-matching verification at manual service lanes.",
+      "applicability": {
+        "who": "赴上海观看 F1 中国大奖赛（练习赛、冲刺赛/排位赛、正赛）的境外及港澳台观众",
+        "when": "每年春季赛期（具体赛历与开票日期以 F1 与久事体育当年官方公告为准）",
+        "conditions": [
+          "所有门票均与特定观赛人证件强绑定，入场须持购票登记之实体护照原件"
+        ],
+        "limitations": [
+          "各看台（主看台 A/H/K 等及草地票）票价、三日套票与单日票退换条款每年均会微调，以开票当日官方条款为准",
+          "非官方二级转卖渠道购入的他人姓名门票无法在闸机或人工口变更身份，存在直接拒入风险"
+        ]
+      },
+      "actionable_steps_zh": [
+        "开票前关注 F1 官网赛历与久事体育官方发布渠道，海外外卡用户可优先通过 ticketing.formula1.com 国际官方通道或支持外卡的官方授权渠道下单。",
+        "填写观赛人资料时，英文姓名拼写、顺序及护照号必须与实体护照机读区完全一致，切勿漏填中间名或输错字母数字（如 O 与 0）。",
+        "赛前提前截图或离线缓存电子票订单信息，比赛日随身携带实体护照原件。",
+        "抵达赛场检票口后，直接寻找外籍护照“人工服务区/人工核验通道”配合证件扫描与人脸核验，勿在仅支持二代身份证的自动闸机前空排。"
+      ],
+      "actionable_steps_en": [
+        "Monitor formula1.com and Juss Sports announcements for ticket release dates; overseas cardholders can purchase via ticketing.formula1.com or official authorized platforms.",
+        "Enter your full legal name and passport number exactly matching the passport machine-readable zone, avoiding O/0 typos or omitted middle names.",
+        "Save offline confirmation copies ahead of race day and carry the exact physical passport used at registration.",
+        "Head directly to the manual service / passport verification lanes at circuit entry gates rather than mainland ID-only turnstiles."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在赛场外向黄牛购买声称“可刷脸/可借证件进”的门票，一旦核验不符将被安保直接拒绝入场且不退费。",
+        "三天套票须由同一实名绑定人使用，不能拆给不同朋友分天观赛。"
+      ],
+      "structured_facts": {
+        "venue_zh": "上海国际赛车场",
+        "venue_en": "Shanghai International Circuit",
+        "local_promoter": "Shanghai Juss Sports Development (久事体育)",
+        "official_international_ticket_portal": "https://ticketing.formula1.com/china/",
+        "real_name_passport_mandatory": true,
+        "physical_passport_required_at_gate": true,
+        "next_season_ticket_price_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.formula1.com/en/latest/article/helpful-information-when-visiting-the-shanghai-international-circuit-for-the-chinese-grand-prix.5fZ7hgCOeEJQzeEwIj68sK",
+          "publisher": "Formula 1 Official Website",
+          "tier": "S1",
+          "excerpt": "Official spectator guide covering digital real-name tickets, mandatory physical passport verification at Shanghai International Circuit, and transport access."
+        },
+        {
+          "url": "https://ticketing.formula1.com/china/",
+          "publisher": "F1 Official Ticket Store",
+          "tier": "S1",
+          "excerpt": "Official international ticketing channel for the Formula 1 Chinese Grand Prix requiring passport registration."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-SportsEvents/20240417/d2e84d3e710b47219dd6d0db7d1629f6.html",
+          "publisher": "Shanghai Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Municipal spectator guide stating foreign passport holders must bring physical passports to manual service areas at Shanghai International Circuit."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "next_season_ticket_price_cny"
+      ]
+    },
+    {
+      "id": "events.f1.shanghai-circuit-metro11-access",
+      "domain": "transport",
+      "subtopic": "f1_shanghai_transport",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "上海国际赛车场地铁11号线直达与F1正赛散场客流分流实操",
+      "title_en": "Shanghai International Circuit: Metro Line 11 Access & Post-Race Crowd Dispersal",
+      "summary_zh": "上海国际赛车场位于嘉定区伊宁路2000号（距市中心约30公里），赛期周边高速及地面道路实行严格交通管制。官方强烈推荐搭乘上海地铁11号线直达“上海赛车场站”（或邻站“白银路站”），自江苏路/市中心换乘单程约45–50分钟，可彻底避开地面拥堵。周日正赛结束后数万观众集中返城，11号线实行蛇形栏杆分批限流，建议提前备好乘车码并错峰离开。",
+      "summary_en": "Located at No. 2000 Yining Road in Jiading District (~30 km northwest of central Shanghai), the Shanghai International Circuit sees heavy highway controls on race weekends. Official guides strongly recommend Shanghai Metro Line 11 directly to Shanghai Circuit Station (or adjacent Baiyin Road Station), taking roughly 45–50 minutes from central Shanghai while bypassing road gridlock. After Sunday's race, expect organized switchback queuing at Line 11 gates.",
+      "applicability": {
+        "who": "前往上海国际赛车场观赛的境内外观众",
+        "when": "F1 中国大奖赛（周五至周日）及其他大型赛车活动期间",
+        "conditions": [
+          "地铁11号线在嘉定新城站分叉为“嘉定北”支线与“花桥”支线，前往“上海赛车场站”务必确认列车终点方向为“花桥”支线（或至嘉定新城站同台换乘花桥方向列车）"
+        ],
+        "limitations": [
+          "若误乘“嘉定北”方向列车并在白银路站下车，仍需再步行或打车/换乘前往赛场，会多耗费时间",
+          "正赛刚结束的30–60分钟内赛场外打车几乎无法就近接单"
+        ]
+      },
+      "actionable_steps_zh": [
+        "乘地铁11号线往赛场时，登车前看清站台显示屏与车厢方向，必须乘坐“花桥方向”列车方可直达“上海赛车场站”；若上了“嘉定北方向”列车，在“嘉定新城站”下车原地等下一班花桥方向列车。",
+        "出站后按看台区域（水景广场/主看台/H与K看台）指引步行入场，周末正赛建议比发车时间提前至少2小时抵达上海赛车场站以留足步行与安检时间。",
+        "周日正赛冲线后若不想立即排长队挤地铁，可在水景广场 Fan Zone 停留30–45分钟或错峰观览颁奖仪式后再有序进站；进站前先在手机打开支付宝/微信上海地铁乘车码或备妥交通卡/非接银行卡。",
+        "赛场周边高架与伊宁路赛期交通管制严密，不建议赛后在赛场门口直接叫网约车回市中心。"
+      ],
+      "actionable_steps_en": [
+        "On Shanghai Metro Line 11, verify the train destination is 'Huaqiao' (花桥) to reach Shanghai Circuit Station directly; if you board a 'Jiading North' train, alight at Jiading Xincheng to transfer to a Huaqiao-bound train.",
+        "Arrive at Shanghai Circuit Station at least 2 hours before Sunday lights-out to accommodate walking to distant grandstands and thorough security checks.",
+        "After the checkered flag, either stay 30–45 minutes at the Water View Plaza Fan Zone to let initial surge queues clear, or follow staff switchbacks patiently with your transit QR code already loaded.",
+        "Avoid trying to hail taxis or DiDi directly outside the circuit gates immediately post-race due to perimeter road closures."
+      ],
+      "pitfalls_or_warnings": [
+        "地铁11号线分叉误乘“嘉定北”方向是首次去上赛场观众最常犯的错误，牢记“花桥方向→上海赛车场站”。",
+        "正赛当日赛场内部步行距离极长（从地铁口到部分远端看台步行可达15–25分钟），务必穿舒适步行鞋。"
+      ],
+      "structured_facts": {
+        "address_zh": "上海市嘉定区伊宁路2000号",
+        "address_en": "No. 2000 Yining Road, Jiading District, Shanghai",
+        "recommended_metro_line": "Shanghai Metro Line 11 (Huaqiao branch)",
+        "primary_station": "Shanghai Circuit Station (上海赛车场站)",
+        "secondary_station": "Baiyin Road Station (白银路站, Jiading North branch)",
+        "metro_time_from_downtown_min": "45-50",
+        "race_day_extra_train_schedule": null
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-SportsEvents/20240417/d2e84d3e710b47219dd6d0db7d1629f6.html",
+          "publisher": "Shanghai Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official municipal transit guide recommending Metro Line 11 to Shanghai Circuit Station or Baiyin Road Station for No. 2000 Yining Road."
+        },
+        {
+          "url": "https://www.formula1.com/en/latest/article/helpful-information-when-visiting-the-shanghai-international-circuit-for-the-chinese-grand-prix.5fZ7hgCOeEJQzeEwIj68sK",
+          "publisher": "Formula 1 Official Website",
+          "tier": "S1",
+          "excerpt": "Metro Line 11 to Shanghai Circuit Station takes roughly 45–50 minutes from central Shanghai and is the most efficient route to the track."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "race_day_extra_train_schedule"
+      ]
+    },
+    {
+      "id": "events.f1.shanghai-prohibited-items-checklist",
+      "domain": "policies_safety",
+      "subtopic": "major_sports_security_rules",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "上海F1大奖赛与大师赛安检禁带/限带物品官方清单与观赛装备",
+      "title_en": "Shanghai F1 & International Sports Events: Official Prohibited Items & Spectator Packing Checklist",
+      "summary_zh": "依据上海国际赛车场 F1 中国大奖赛及上海劳力士大师赛等国际大赛官方观众须知，现场实施严格开包及金属探测安检：严禁携带打火机与火柴、玻璃瓶/易碎容器、外带酒精饮料、长柄尖头雨伞、无人机、哨子/气喇叭/扩音器、未经许可的旗杆及商业宣传品；专业可换镜头相机（单反/微单长焦）与三脚架/独脚架受严格限制或禁止入场。允许携带折叠雨衣、防晒帽、耳塞及合规非玻璃小包装饮水（F1场内设免费饮水补给点）。",
+      "summary_en": "Official spectator security notices for major Shanghai international events (F1 Chinese Grand Prix and Rolex Shanghai Masters) enforce thorough bag and metal-detector screening. Strictly prohibited items include lighters/matches, glass containers, outside alcohol, long-handled/pointed umbrellas, drones, whistles/air horns/loudhailers, flagpoles, and unauthorized promotional materials; professional interchangeable-lens cameras and tripods/monopods are restricted or barred without accreditation. Spectators are encouraged to bring rain ponchos, sun hats, ear protection, and non-glass water bottles (free water refill stations operate inside the F1 circuit).",
+      "applicability": {
+        "who": "进入上海国际赛车场（F1）及旗忠网球中心（大师赛）观赛的所有持票观众",
+        "when": "赛期全天安检入场时执行",
+        "conditions": [
+          "具体每届赛事对瓶装饮料容积、折叠伞及相机镜头长度的微调，以当届赛前官方观众须知为准"
+        ],
+        "limitations": [
+          "违禁品在安检口被查出后通常需自行弃置且不提供返还保障，切勿携带贵重违禁器材赌运气"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看雨天预报时直接携带一次性轻便雨衣，切勿带长柄伞（既易被安检没收，在看台撑伞也会遮挡后排视线而被工作人员制止）。",
+        "仅携带智能手机或紧凑型不可换镜头小相机，不带可换镜头单反、长焦镜头、独脚架、三脚架或无人机。",
+        "吸烟观众离店前将打火机、火柴留在酒店；F1 现场引擎声浪大，建议自备耳塞（尤其携带儿童观赛时），并随身带空塑料水杯/非玻璃水瓶利用场内免费饮水点。"
+      ],
+      "actionable_steps_en": [
+        "Pack a lightweight rain poncho instead of a long-handled umbrella—long umbrellas are barred at security and open umbrellas block grandstand sightlines.",
+        "Bring only a smartphone or compact fixed-lens camera; leave DSLRs, interchangeable lenses, tripods, monopods, and drones at your hotel.",
+        "Leave lighters and matches behind before heading to the venue; pack ear protection (especially for children at F1) and a non-glass reusable bottle for free water refill points."
+      ],
+      "pitfalls_or_warnings": [
+        "带强烈异味食物（如榴莲、臭豆腐）或硬质可投掷大件食品/玻璃罐装饮品会被安检拦截。",
+        "外籍观众不要把欧美部分赛道“允许自带折叠椅/啤酒冰桶进草地”的习惯带到上海赛场，中国大型赛事禁止外带酒精与大件违禁物。"
+      ],
+      "structured_facts": {
+        "strictly_prohibited": [
+          "lighters and matches",
+          "glass bottles and fragile containers",
+          "outside alcoholic beverages",
+          "long-handled or pointed umbrellas",
+          "drones (UAVs)",
+          "whistles, air horns, drums, loudhailers",
+          "flagpoles and unauthorized commercial banners"
+        ],
+        "camera_restriction": "Interchangeable-lens cameras (DSLR/mirrorless), standalone lenses, tripods, and monopods restricted/prohibited without media accreditation",
+        "recommended_items": [
+          "physical passport",
+          "rain poncho",
+          "ear protection",
+          "sunscreen and cap",
+          "non-glass water bottle"
+        ],
+        "f1_free_water_refills": true
+      },
+      "sources": [
+        {
+          "url": "https://www.formula1.com/en/latest/article/helpful-information-when-visiting-the-shanghai-international-circuit-for-the-chinese-grand-prix.5fZ7hgCOeEJQzeEwIj68sK",
+          "publisher": "Formula 1 Official Website",
+          "tier": "S1",
+          "excerpt": "Official visitor guidance noting non-glass drink allowances, free water refill stations inside the circuit, weather gear, and security screening."
+        },
+        {
+          "url": "https://en.rolexshanghaimasters.com/en/faqs/prohibited-items",
+          "publisher": "Rolex Shanghai Masters Official Website",
+          "tier": "S1",
+          "excerpt": "Official prohibited-items list covering lighters, glass containers, drones, noise-making devices, unauthorized professional camera gear/tripods, and pungent foods."
+        },
+        {
+          "url": "https://touch.shio.gov.cn/jsp/jrsh_detail_mobile_en.jsp?id=20260312203413394",
+          "publisher": "Information Office of Shanghai Municipality (shio.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Shanghai municipal spectator notice reiterating prohibited items including long-handled umbrellas and safety rules for major Shanghai sports events."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "events.tennis.rolex-shanghai-masters-guide",
+      "domain": "transport",
+      "subtopic": "tennis_shanghai_masters",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "上海劳力士大师赛（旗忠网球中心）购票、护照入场与无直达地铁接驳实操",
+      "title_en": "Rolex Shanghai Masters (Qizhong Arena): Foreign Passport Entry & Official Shuttle / Taxi Transit",
+      "summary_zh": "上海劳力士大师赛是亚洲唯一的 ATP1000 大师赛，每年秋季在闵行区马桥镇久事体育场馆旗忠网球中心（距市中心约30公里）举办。场馆无直达地铁，官方通常在地铁1号线莘庄站南广场与颛桥站开通赛事定制接驳专线，赛后亦开行返市区专线（如至上海体育馆）；打车/网约车需导航至指定落客点（通常位于元江路中青路交叉口附近）。观众普遍由2号门入场，外籍观众首次进场须持购票登记的实体护照原件完成人脸/证件核验。",
+      "summary_en": "Held every autumn at Qizhong Forest Sports City Arena in Minhang District (~30 km southwest of downtown), the Rolex Shanghai Masters is Asia's sole ATP Masters 1000 tournament. Because no metro line reaches the venue directly, organizers operate dedicated shuttle buses from Metro Line 1 Xinzhuang Station (South Square) and Zhuanqiao Station, plus post-match return shuttles to downtown hubs like Shanghai Stadium; taxis/DiDi drop off near Yuanjiang Road and Zhongqing Road. General spectators typically enter via Gate 2, and foreign visitors must bring their physical passport for first-entry facial/ID verification.",
+      "applicability": {
+        "who": "前往上海旗忠网球中心观看上海劳力士大师赛的境内外球迷",
+        "when": "每年秋季（通常涵盖10月上旬国庆黄金周及中旬，以 ATP 赛历为准）",
+        "conditions": [
+          "官方实名电子票绑定护照，现场须携带实体护照原件",
+          "赛事定制专线班次、发车点及票价以当届官方交通公告为准"
+        ],
+        "limitations": [
+          "夜场比赛若打满三盘可能拖至23:00后结束，此时地铁1号线末班车临近收车，须密切留意官方散场专线发车末班与打车排队"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前通过久事体育官方通道或授权国际购票平台凭护照实名购票，国庆黄金周期间中央球场（A/S区）票务紧俏需尽早锁定。",
+        "去程交通：优先乘地铁1号线至莘庄站南广场换乘官方赛事接驳大巴，或在非高峰期直接乘滴滴至“元江路中青路”指定落客区，切勿指望纯靠普通郊区公交。",
+        "抵达后按指示前往2号门，携实体护照原件完成证件与人脸核验入场；观赛遵循网球礼仪，仅在局间休息（换边）时进出看台，拍照关闭闪光灯并手机静音。",
+        "看夜场球赛前，提前查清当日赛后直达市区的返程专线发车位置，避免23:00后在马桥郊区长时间等网约车。"
+      ],
+      "actionable_steps_en": [
+        "Book real-name tickets early via official Juss Sports channels or authorized international partners using your exact passport details, especially for Golden Week dates.",
+        "Take Metro Line 1 to Xinzhuang Station (South Square) for tournament shuttle buses, or take a taxi/DiDi directly to the official drop-off near Yuanjiang Road and Zhongqing Road.",
+        "Enter via Gate 2 with your physical passport for first-entry verification; observe tennis etiquette (enter/exit seats only on changeovers, phones silent, no flash).",
+        "For night sessions that can run past 23:00, confirm the post-match downtown shuttle pickup zone before play ends so you are not stranded in suburban Minhang."
+      ],
+      "pitfalls_or_warnings": [
+        "旗忠网球中心远离市区且无地铁直达，散场高峰打车排队可达30–60分钟，未提前了解官方专线很容易延误回城。",
+        "中央球场虽然配有白玉兰可开合屋顶，但外场（2/3号馆及练习场）为露天球场，秋季温差大且偶有阵雨，须备薄外套与防晒用品。"
+      ],
+      "structured_facts": {
+        "venue_zh": "久事体育场馆旗忠网球中心",
+        "venue_en": "Qizhong Forest Sports City Arena",
+        "district": "Minhang District, Shanghai (~30 km southwest of downtown)",
+        "direct_metro_available": false,
+        "typical_shuttle_hubs": [
+          "Xinzhuang Station South Square (Metro Line 1)",
+          "Zhuanqiao Station (Metro Line 5)"
+        ],
+        "typical_taxi_dropoff": "Intersection of Yuanjiang Road & Zhongqing Road (元江路中青路)",
+        "main_spectator_gate": "Gate 2 (2号门)",
+        "next_edition_shuttle_fare_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-MajorConsumerEvents/20250926/771e591142c5455cb5105000dfb60471.html",
+          "publisher": "Shanghai Municipal People's Government",
+          "tier": "S1",
+          "excerpt": "Official guide to Rolex Shanghai Masters covering Gate 2 entry, mandatory physical passport verification, Xinzhuang/Zhuanqiao shuttle routes, return shuttles to Shanghai Stadium, and Yuanjiang/Zhongqing taxi drop-off."
+        },
+        {
+          "url": "https://www.citynewsservice.cn/articles/shanghaidaily/news/big-guide-to-rolex-shanghai-masters-2025-5nq59gjn",
+          "publisher": "City News Service / Shanghai Daily",
+          "tier": "S2",
+          "excerpt": "Detailed English spectator guide covering Qizhong Arena gates, shuttle logistics, and real-name entry procedures."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "next_edition_shuttle_fare_cny"
+      ]
+    },
+    {
+      "id": "events.tennis.china-open-beijing-guide",
+      "domain": "transport",
+      "subtopic": "tennis_china_open_beijing",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "中国网球公开赛（北京国家网球中心）地铁8号线直达与护照核验实操",
+      "title_en": "China Open (Beijing National Tennis Center): Subway Line 8 Direct Access & Real-Name Passport Entry",
+      "summary_zh": "中国网球公开赛每年秋季（涵盖国庆黄金周）在北京朝阳区奥林匹克公园内的国家网球中心（钻石球场、莲花球场等）举办。与上海旗忠不同，北京国家网球中心拥有极佳的轨道交通直达条件：北京地铁8号线“林萃桥站”紧邻网球中心西门区域。赛期逢黄金周，林萃路及奥林匹克公园周边实行严格交通管制，官方强烈倡议乘地铁绿色出行，并须持购票登记之实体护照原件刷证/走人工通道核验入场。",
+      "summary_en": "Held every autumn overlapping China's National Day Golden Week at the China National Tennis Center (Diamond and Lotus Courts) in Beijing's Olympic Green, the China Open enjoys direct rapid-transit access via Beijing Subway Line 8 at Lincuiqiao Station near the western gates. Because Golden Week brings strict perimeter traffic controls along Lincui Road, official guides strongly urge taking Subway Line 8 and bringing the exact physical passport linked to your real-name e-ticket for gate verification.",
+      "applicability": {
+        "who": "前往北京观看中国网球公开赛（WTA1000 / ATP500）的境内外球迷",
+        "when": "每年9月下旬至10月上旬（覆盖中国国庆黄金周）",
+        "conditions": [
+          "实行严格实名制电子票，外籍观众须凭实体护照核验入场",
+          "部分核心封闭看台（如钻石/莲花球场内场）对婴幼儿/低龄儿童身高有入场限制，购票前需核对当届官方票务说明"
+        ],
+        "limitations": [
+          "国庆黄金周（10月1日–7日）期间奥林匹克公园整体客流量极大，鸟巢/奥森游人与网球观众叠加，安检与地铁进站排队明显拉长"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前通过中网官方渠道或授权平台使用护照信息实名购票，区分散票（欢享票/外场票）与钻石球场日/夜场对号入座票。",
+        "优先搭乘北京地铁8号线至“林萃桥站”，出站按中网现场指示步行入园，避开林萃路赛期拥堵与网约车禁停管制。",
+        "入园前准备好实体护照原件，按标识走外籍护照核验通道；国庆赛期建议提前45–60分钟抵站过安检。",
+        "若同时安排鸟巢/水立方游览，两地相距约2.7公里，可直接沿地铁8号线仅坐数站衔接，无需绕路打车。"
+      ],
+      "actionable_steps_en": [
+        "Purchase real-name tickets via official China Open channels using your exact passport info, distinguishing grounds passes from reserved Diamond Court day/night sessions.",
+        "Take Beijing Subway Line 8 directly to Lincuiqiao Station and follow event signage to the gates, bypassing Golden Week traffic restrictions on Lincui Road.",
+        "Bring your physical passport for manual/passport gate verification and arrive 45–60 minutes early during Golden Week.",
+        "If combining with the Bird's Nest (~2.7 km southeast), hop directly along Subway Line 8 rather than fighting event road traffic."
+      ],
+      "pitfalls_or_warnings": [
+        "北京10月初昼夜温差大，钻石球场夜场开敞时体感较冷，务必带防风外套。",
+        "切勿轻信场外“低价转让欢享票/内场票”黄牛，强实名核验不通过无法进园。"
+      ],
+      "structured_facts": {
+        "venue_zh": "北京国家网球中心（钻石球场/莲花球场）",
+        "venue_en": "China National Tennis Center (Olympic Green, Chaoyang District)",
+        "closest_subway_station": "Lincuiqiao Station (Beijing Subway Line 8 / 林萃桥站)",
+        "distance_to_birdsnest_km": 2.7,
+        "real_name_passport_required": true,
+        "next_edition_ticket_prices_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.chinaopen.com/en/contents/353/90.html",
+          "publisher": "China Open Official Website (chinaopen.com)",
+          "tier": "S1",
+          "excerpt": "Official China Open spectator travel advisory urging green public transit to the National Tennis Center during Golden Week peak crowds."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/travellinginbeijing/transportation/",
+          "publisher": "Beijing Municipal Government Portal (english.beijing.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Beijing public transit guide supporting English subway navigation across Line 8 and Olympic Green venues."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "next_edition_ticket_prices_cny"
+      ]
+    },
+    {
+      "id": "events.ticketing.damai-maoyan-foreign-passport",
+      "domain": "community_pitfalls",
+      "subtopic": "damai_maoyan_foreign_booking",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "hangzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "大麦（Damai）与猫眼（Maoyan）外籍护照实名抢票与观演人预填实操",
+      "title_en": "Buying China Concert Tickets on Damai & Maoyan with a Foreign Passport: Setup & Pre-Fill Strategy",
+      "summary_zh": "中国内地大型演唱会门票主要由大麦网（Damai）和猫眼演出（Maoyan）两大平台发售，热门场次常在开票60秒内售罄。根据海外乐迷在 Reddit 等社区的大量实战反馈：猫眼独立 App 通常对国际手机号与护照注册更友好；大麦则掌握最多体育场头部演出，若独立 App 注册受限于内地手机号验证，许多外籍观众会直接通过已完成护照实名认证的支付宝或微信内置“大麦小程序”登录下单，并在开票前务必提前录好“观演人”护照信息。",
+      "summary_en": "Major concerts in Mainland China sell primarily through Damai and Maoyan, with top stadium shows frequently selling out in under 60 seconds. Community reports on Reddit note that Maoyan's standalone app tends to accept international phone numbers more smoothly, while Damai controls the largest share of stadium tours; foreign fans without a Mainland phone number often bypass standalone Damai login hurdles by using the Damai mini-program inside a passport-verified Alipay or WeChat account and pre-saving attendee passport details well before the drop.",
+      "applicability": {
+        "who": "持外国护照或港澳台通行证、计划在中国内地抢购大型演唱会/音乐节门票的观众",
+        "when": "演出正式开票前至少提前24–72小时完成准备",
+        "conditions": [
+          "支付宝或微信已完成护照实名认证并成功绑定可用支付方式",
+          "目标演出《购票须知》支持外国护照/回乡证/台胞证购票"
+        ],
+        "limitations": [
+          "两平台界面以中文为主，外籍用户需配合手机翻译工具或支付宝内置翻译插件操作",
+          "个别极热门场次可能临时限制证件类型或要求上传护照照片人工审核，以单场详情页公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先完成支付宝（Alipay）护照实名认证并绑好外卡，在支付宝首页搜索“大麦”或“猫眼演出”进入官方小程序（同时可下载猫眼 App 备用）。",
+        "进入“我的 → 观演人/常用联系人”，提前添加观演人：证件类型选“护照（Passport）”，姓名按实体护照机读区精确拼写，核对护照号每一位字母数字并保存。",
+        "开票前在演出页面使用“抢票攻略/预选场次、票档与观演人”功能，勾选默认观演人与实名协议，避免开票瞬间手动输入超时。",
+        "开票倒计时结束瞬间提交订单后，直接走已预绑好的支付宝免密/快捷扣款完成支付；若首轮显示“缺货登记”，切勿立即关闭页面，可在开票后5–15分钟内持续刷新拾取未付款释放的回流票。"
+      ],
+      "actionable_steps_en": [
+        "Complete passport identity verification and international card linking in Alipay first, then open the official Damai or Maoyan mini-program inside Alipay (also install Maoyan standalone app as backup).",
+        "Navigate to Profile -> Attendees/Contacts well before release day, select 'Passport', enter your exact full legal name and passport number, and save it.",
+        "Use the event page's pre-selection tool before tickets go live to pre-select show date, price tier, and saved attendee.",
+        "At drop time, check out immediately via your pre-linked Alipay payment method; if sold out instantly, keep refreshing for 5–15 minutes to catch unpaid orders released back into inventory."
+      ],
+      "pitfalls_or_warnings": [
+        "大麦和猫眼订单一经付款锁座，强实名场次几乎无法修改姓名拼写错误或护照号输错——填错一个字符就可能在检票口被拒入。",
+        "抢票期间勿在多台设备同时高频刷新同一账号，以免触发平台反爬虫风控弹验证码或临时限制下单。"
+      ],
+      "structured_facts": {
+        "primary_platforms": [
+          "Damai (大麦)",
+          "Maoyan (猫眼演出)"
+        ],
+        "recommended_overseas_entry_path": "Official Damai/Maoyan mini-program inside passport-verified Alipay or WeChat",
+        "pre_save_attendee_passport_required_for_speed": true,
+        "typical_hot_show_sellout_window_sec": 60,
+        "unpaid_ticket_release_window_min": "5-15"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1rlp34l/buying_tickets_for_a_concert_in_beijing/",
+          "publisher": "Reddit r/travelchina (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Foreign concertgoer accounts on linking foreign passports in Damai/Maoyan, using verified Alipay, and pre-filling attendee info before rapid sellouts."
+        },
+        {
+          "url": "https://www.reddit.com/r/BanGDream/comments/1m6ny9r/how_to_attend_a_bang_dream_concert_in_china_as_a/",
+          "publisher": "Reddit r/BanGDream (Community Guide)",
+          "tier": "S3",
+          "excerpt": "Step-by-step foreign fan walkthrough comparing Maoyan international phone support versus Damai registration hurdles."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1endkti/does_%E5%A4%A7%E9%BA%A6_do_etickets/",
+          "publisher": "Reddit r/travelchina (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Experiences with Damai electronic tickets linked to foreign passports and venue verification."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "events.ticketing.manual-lane-entry-passport",
+      "domain": "community_pitfalls",
+      "subtopic": "venue_passport_verification",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "强实名演出与大赛现场“人工通道（Manual Lane）”外籍护照核验入场流程",
+      "title_en": "Entering Strong Real-Name China Events with a Foreign Passport: The Manual Verification Lane",
+      "summary_zh": "中国大型体育场馆的自助检票闸机普遍为读取内地二代居民身份证非接芯片而设计，持外国护照、港澳回乡证或台胞证的观众大多无法直接刷自动闸机。根据官方赛事须知与海外观众社区经验，持护照入场需在初检与终检口主动寻找“人工通道（人工核验口）”，同步出示实体护照原件与平台电子票二维码，由工作人员核验护照照片页、电子订单并配合人脸核对后放行，建议比普通观众多预留30–45分钟。",
+      "summary_en": "Automated venue turnstiles in Mainland China are built primarily to read RFID chips in Mainland Resident ID cards, meaning foreign passports and HK/Macao/Taiwan permits typically cannot clear standard self-service gates. Official notices and attendee reports advise heading straight to the 'Manual Lane' (人工通道) with both your physical passport and live e-ticket QR code so staff can inspect your photo page and verify your face against the booking; arrive 30–45 minutes earlier than local attendees.",
+      "applicability": {
+        "who": "持外国护照、港澳居民来往内地通行证或台湾居民来往大陆通行证参加中国内地强实名演出/赛事的观众",
+        "when": "演出或比赛当日开场检票时段（一般为开演前1.5–2小时开启检票）",
+        "conditions": [
+          "必须携带与购票信息完全一致的实体有效证件原件"
+        ],
+        "limitations": [
+          "部分场馆仅在少数特定检票口（例如东门或主入口一侧）设外籍人工核验终端，若走错区域入口可能需绕行场馆外围"
+        ]
+      },
+      "actionable_steps_zh": [
+        "到场前先在手机大麦/猫眼/久事体育小程序打开“票夹”，确认电子票二维码能正常加载，同时记下座位区对应的入场门号（如“东门/看台2号口”）。",
+        "抵达对应门区外围时，第一时间向穿反光背心的安保/志愿者出示护照并询问“护照人工通道在哪里（Where is the Manual Lane for passports?）”，免得在自动身份证长队白排20分钟。",
+        "排至人工通道后，翻开护照资料页并同屏展示电子票动态二维码，摘下口罩、墨镜与帽子配合人脸比对核验。",
+        "部分大型演唱会仅一次有效入场（中途离场不可二次复入），入场前务必确认所需物品带齐。"
+      ],
+      "actionable_steps_en": [
+        "Open your e-ticket wallet inside Damai/Maoyan/Juss Sports before reaching the gate, verifying the dynamic QR code loads and noting your assigned entrance gate.",
+        "Upon reaching the perimeter, immediately show your passport to staff and ask for '人工通道' (Manual Lane) to avoid waiting 20 minutes in an ID-card-only line.",
+        "Present your open passport bio page alongside the live e-ticket QR code, removing sunglasses, hats, or masks for face matching.",
+        "Note that most concerts enforce single-entry (no re-entry once exited), so gather everything you need before scanning in."
+      ],
+      "pitfalls_or_warnings": [
+        "绝大多数强实名电子票采用动态刷新二维码，截图往往无效；现场万人同连基站网络极易拥堵，请提前保持电量充足并在外围信号较好时先行加载票夹页面。",
+        "护照照片复印件、手机拍的护照图、驾驶证或学生证在强实名人工通道均不被认可。"
+      ],
+      "structured_facts": {
+        "target_gate_label_zh": "人工通道 / 港澳台及外籍人士核验通道",
+        "target_gate_label_en": "Manual Lane / Passport Verification Channel",
+        "required_documents": [
+          "Original physical passport matching the booking",
+          "Live e-ticket QR code in official app/mini-program"
+        ],
+        "recommended_extra_arrival_buffer_min": "30-45",
+        "re_entry_usually_allowed": false
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1endkti/does_%E5%A4%A7%E9%BA%A6_do_etickets/",
+          "publisher": "Reddit r/travelchina (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Attendee reports confirming foreign passport holders must use the manual lane (人工通道) with physical passport and e-ticket QR code."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1rlp34l/buying_tickets_for_a_concert_in_beijing/",
+          "publisher": "Reddit r/travelchina (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Real-world Beijing concert entry accounts detailing physical passport inspection at manual gates."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "events.ticketing.anti-scalper-and-refund-rules",
+      "domain": "policies_safety",
+      "subtopic": "anti_scalping_and_refunds",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "大型演出防黄牛红线与官方梯次退票/回流候补规则",
+      "title_en": "Anti-Scalping Red Lines & Official Tiered Refund / Re-Release Windows in China",
+      "summary_zh": "在文旅部、公安部〔2023〕96号通知的强实名与85%公开售票监管框架下，所有合规大型演出均严打倒票炒票，其余15%工作/邀请票亦须演出前24小时实名绑定。官方明确要求建立梯次退票机制，退票后门票统一回流至官方平台二次公开发售。任何社交平台、二手交易群或场馆门口兜售的“可后改护照名”“内部邀请函包进”“代拍先付定金”均属极高风险骗局，买到非本人实名票在闸机将被直接拦截。",
+      "summary_en": "Under the MCT/MPS Notice No. 96 framework requiring strong real-name entry and 85%+ public sales (with the remaining 15% real-name bound 24 hours before showtime), official tiered refund windows return canceled seats exclusively to authorized ticketing platforms for official re-release. Social-media posts, chat-group sellers, or venue touts promising 'post-purchase passport name swaps', 'internal invite guarantees', or 'face-scan bypass' are major scam red flags—mismatched tickets are refused at the gate with no refund.",
+      "applicability": {
+        "who": "所有未在首轮抢到票、寻找补票或需办理退票的境内外观众",
+        "when": "演出预售、二开回流及演出当日全周期",
+        "conditions": [
+          "仅大麦、猫眼、票星球、久事体育、赛事官网等主办方白名单渠道所售实名票具备入场法律与技术保障"
+        ],
+        "limitations": [
+          "梯次退票扣费比例与停止退票日（常见为开售初期免费退、随后收20%–50%手续费、演前数日停止退票）依各场主办方公示条款执行，非固定单一标准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "首轮未抢到票时，点击官方平台“缺货登记/开售提醒”，重点蹲守两类正规放票节点：① 开票后5–15分钟未支付释放票；② 临近免费退票/低手续费退票截止后的官方“二开/三开”回流票。",
+        "严禁向私人账号通过微信/支付宝直接转账或扫码买票，严禁将自己的护照照片与身份信息交给陌生“代拍”以防身份盗用或勒索。",
+        "若行程有变需要退票，第一时间打开原购票平台订单页核对梯次退票时间轴，在低费率节点前线上发起官方退票。"
+      ],
+      "actionable_steps_en": [
+        "If the initial drop sells out, enable official restock notifications and monitor only two legitimate release windows: unpaid carts released 5–15 minutes post-drop, and official secondary releases after tiered refund cutoffs.",
+        "Never send direct peer-to-peer WeChat/Alipay transfers to private resellers, and never share passport bio-page photos with unverified 'proxy buyers'.",
+        "If your plans change, check your original order's tiered refund schedule immediately and submit refunds directly inside the official platform before fee brackets rise or close."
+      ],
+      "pitfalls_or_warnings": [
+        "强实名演出普遍“不可转赠、不可换人”，宣称“演前24小时可以录你的护照进内部票”的黄牛常见套路是收款拉黑或在演前最后一刻反悔坐地起价。",
+        "部分场馆周边黄牛会向不熟悉强实名的外籍游客兜售伪造纸质纪念票或已核销二维码，进不了初检即作废。"
+      ],
+      "structured_facts": {
+        "official_public_sale_floor_percent": 85,
+        "non_public_ticket_bind_deadline_hours": 24,
+        "post_purchase_name_change_typically_allowed": false,
+        "legitimate_secondary_supply": "Official platform re-release of refunded tickets only",
+        "exact_refund_fee_schedule": null
+      },
+      "sources": [
+        {
+          "url": "https://zwgk.mct.gov.cn/zfxxgkml/scgl/202309/t20230912_947197.html",
+          "publisher": "中华人民共和国文化和旅游部官网 (MCT)",
+          "tier": "S1",
+          "excerpt": "明确要求大型营业性演出建立梯次退票机制，实名购票实名入场，剩余15%门票须演出前24小时实名绑定以遏制黄牛炒票。"
+        },
+        {
+          "url": "https://www.thepaper.cn/newsDetail_forward_24594848",
+          "publisher": "澎湃新闻 (Policy Text Report)",
+          "tier": "S2",
+          "excerpt": "完整报道文旅部、公安部严打大型演出黄牛炒票、落实梯次退票与强实名入场核验的监管要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "exact_refund_fee_schedule"
+      ]
+    },
+    {
+      "id": "events.venues.shanghai-stadium-mbarena-dispersal",
+      "domain": "transport",
+      "subtopic": "concert_venue_dispersal",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海两大热门演出场馆（上海体育场 & 梅赛德斯-奔驰文化中心）地铁散场管控实操",
+      "title_en": "Shanghai Major Concert Venues (Shanghai Stadium & Mercedes-Benz Arena): Metro Dispersal & Gate Controls",
+      "summary_zh": "上海大型演唱会高度集中在徐家汇体育公园的上海体育场（室外万人体育场）与浦东世博区的梅赛德斯-奔驰文化中心（18,000座室内馆）。上海体育场联动地铁1/4号线上海体育馆站、4号线上海体育场站及11号线上海游泳馆站，大型演出散场常实施零陵路人车分流、部分站口临时“只进不出/只出不进”及地铁延时加开空车；梅奔中心直连地铁8号线中华艺术宫站（4号口）及7/8号线耀华路站，散场沿世博大道设单向疏散通道。",
+      "summary_en": "Shanghai's flagship concert venues are Shanghai Stadium (Xujiahui Sports Park) and Mercedes-Benz Arena (Pudong Expo area, 18,000 capacity). For major shows at Shanghai Stadium, authorities coordinate Lines 1, 4, and 11 across Shanghai Indoor Stadium, Shanghai Stadium, and Shanghai Swimming Center stations—implementing Lingling Road pedestrian-vehicle separation, one-way exit/entry gate controls, and extended late-night extra trains. Mercedes-Benz Arena connects directly to China Art Museum Station (Line 8, Exit 4) and nearby Yaohua Road Station (Lines 7 & 8) with managed one-way dispersal along Shibo Avenue.",
+      "applicability": {
+        "who": "在上海体育场或梅赛德斯-奔驰文化中心观看大型演唱会的观众",
+        "when": "演出当日18:00后入场高峰与21:30–23:00散场高峰",
+        "conditions": [
+          "具体哪一个出入口临时关闭或设为“只进不出”，及是否加开末班延点列车，以演出前上海地铁与上海公安官方通告为准"
+        ],
+        "limitations": [
+          "散场30–45分钟内零陵路/世博大道临近路段通常禁止社会车辆及网约车停靠接人"
+        ]
+      },
+      "actionable_steps_zh": [
+        "上海体育场散场：听从现场大喇叭与民警指引走向当前开放的“进站口”（1/4号线上海体育馆站、4号线上海体育场站或11号线上海游泳馆站），不要执着返回入场时的原出入口（该口可能已改为“只出不进”或临时封闭）。",
+        "梅奔中心散场：若8号线中华艺术宫站4号口排队过长，可沿指示多步行约10分钟至7/8号线换乘站“耀华路站”进站，客流分流更快。",
+        "如计划打车/叫滴滴回酒店，切勿在场馆外护栏边下单，至少向外步行800米–1公里越过交通管制区（如徐家汇商圈外围或耀华路南侧）后再叫车。"
+      ],
+      "actionable_steps_en": [
+        "At Shanghai Stadium post-show, follow police signage to whichever entrances are open across Shanghai Indoor Stadium (Lines 1/4), Shanghai Stadium (Line 4), and Shanghai Swimming Center (Line 11)—your arrival exit may have switched to exit-only or closed.",
+        "At Mercedes-Benz Arena, if China Art Museum Station (Line 8, Exit 4) is heavily backed up, walk ~10 minutes to Yaohua Road Station (Lines 7 & 8) for smoother boarding.",
+        "If calling DiDi/taxis, walk 800 m–1 km beyond the perimeter traffic cordon before placing your pickup pin."
+      ],
+      "pitfalls_or_warnings": [
+        "地铁延时加开列车通常只覆盖特定换乘大站且末班仍有截止时间，住远郊或赶次日早班机的观众务必提前确认当晚各换乘线末班车时间。",
+        "散场切忌在马路中央追赶黑车或高价电动摩的，安全隐患极高。"
+      ],
+      "structured_facts": {
+        "shanghai_stadium_metro_stations": [
+          "Shanghai Indoor Stadium (Lines 1 & 4 / 上海体育馆站)",
+          "Shanghai Stadium (Line 4 / 上海体育场站)",
+          "Shanghai Swimming Center (Line 11 / 上海游泳馆站)"
+        ],
+        "mercedes_benz_arena_capacity": 18000,
+        "mercedes_benz_arena_metro_stations": [
+          "China Art Museum (Line 8, Exit 4 / 中华艺术宫站)",
+          "Yaohua Road (Lines 7 & 8 / 耀华路站)"
+        ],
+        "road_cordon_shanghai_stadium": "Lingling Road pedestrian-vehicle separation during major concerts",
+        "event_specific_last_train_extension": null
+      },
+      "sources": [
+        {
+          "url": "https://www.mercedes-benzarena.com/en/trafficguide.html",
+          "publisher": "Mercedes-Benz Arena Official Website",
+          "tier": "S1",
+          "excerpt": "Official traffic guide identifying Metro Line 8 China Art Museum Station (Exit 4) and nearby Yaohua Road Station (Lines 7 & 8) for Mercedes-Benz Arena."
+        },
+        {
+          "url": "https://www.shanghai.gov.cn/nw17239/20251107/cf20bae9dda642b28dc801cfa8b7a220.html",
+          "publisher": "上海市人民政府官网 (shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "官方发布上海体育场等大型演艺活动交通疏导与地铁联动保障举措。"
+        },
+        {
+          "url": "https://www.citynewsservice.cn/articles/shanghaidaily/news/300000-fans-shanghai-metro-to-add-extra-trains-for-teens-in-times-concert-crowds-env0ovem",
+          "publisher": "City News Service / Shanghai Daily",
+          "tier": "S2",
+          "excerpt": "Report on Shanghai Metro deploying extra late-night trains on Lines 1, 4, and 11 alongside station gate controls for major Shanghai Stadium concerts."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "event_specific_last_train_extension"
+      ]
+    },
+    {
+      "id": "events.venues.beijing-birdsnest-wukesong-dispersal",
+      "domain": "transport",
+      "subtopic": "concert_venue_dispersal",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京两大演艺地标（国家体育场鸟巢 & 华熙LIVE五棵松）地铁散场避堵实操",
+      "title_en": "Beijing Major Concert Venues (Bird's Nest & Wukesong Arena): Subway Access & Post-Show Crowd Strategy",
+      "summary_zh": "北京国家体育场（鸟巢）位于朝阳区奥林匹克公园，由地铁8号线“奥体中心站”与8/15号线“奥林匹克公园站”服务；大型演唱会散场时奥体中心站极易实施限流或临时封站甩站，观众可向南步行至“北土城站”换乘8/10号线避堵。华熙LIVE·五棵松体育馆位于海淀区西四环附近，由地铁1号线“五棵松站”B1口直达，散场客流密集时可先在紧邻的华熙LIVE商圈错峰用餐休息30分钟再乘地铁离场。",
+      "summary_en": "Beijing National Stadium (Bird's Nest) in Olympic Green is served by Subway Line 8 (Olympic Sports Center Station) and Lines 8/15 (Olympic Park Station); during major concert exits, Olympic Sports Center Station frequently enforces crowd controls or temporary skip-stops, so walking south to Beitucheng Station (Lines 8 & 10) offers a reliable relief route. Wukesong Arena sits at Huaxi LIVE in Haidian District directly outside Subway Line 1 Wukesong Station (Exit B1), where lingering 30 minutes in the adjacent dining plaza helps avoid initial station bottlenecks.",
+      "applicability": {
+        "who": "前往北京鸟巢或华熙LIVE五棵松观看大型演唱会或体育赛事的观众",
+        "when": "大型演出日入场及散场时段",
+        "conditions": [
+          "鸟巢演出日周边北辰路、国家体育场南路等常实施交通管制，强烈优先地铁出行"
+        ],
+        "limitations": [
+          "奥体中心站是否临时封站、北京地铁1/8/10号线是否延时运营均按单场演出前北京地铁官方通告动态执行"
+        ]
+      },
+      "actionable_steps_zh": [
+        "鸟巢看演出：按门票看台方位选择下车站——偏南区/外围安检可选8号线奥体中心站，偏北区/水立方侧选8/15号线奥林匹克公园站。",
+        "鸟巢散场避坑：如演出结束奥体中心站临时封站或排队极长，果断沿中轴景观大道向南步行约15–20分钟至“北土城站”（8号线/10号线换乘）或向北走“奥林匹克公园站”，顺畅换乘返回城内。",
+        "五棵松看演出：乘地铁1号线至五棵松站B1口直通华熙LIVE下沉广场及场馆；散场如不赶末班地铁，可在华熙广场先吃宵夜错峰半小时，再轻松进1号线或至西四环外围叫滴滴。"
+      ],
+      "actionable_steps_en": [
+        "For Bird's Nest arrival, use Olympic Sports Center Station (Line 8) for southern gates or Olympic Park Station (Lines 8/15) for northern gates/Water Cube side.",
+        "If Olympic Sports Center Station closes or backs up after the Bird's Nest show, walk 15–20 minutes south to Beitucheng Station (Lines 8 & 10) or north to Olympic Park Station.",
+        "For Wukesong Arena, take Line 1 to Wukesong Station (Exit B1); post-show, wait out the 30-minute subway rush at Huaxi LIVE dining plaza before boarding Line 1 (watch last-train cutoffs) or walking out to call DiDi."
+      ],
+      "pitfalls_or_warnings": [
+        "北京地铁常规末班车时间多在22:45–23:30左右（具体视线路与站位不同），若遇延时加开未覆盖换乘支线，错峰等待切勿错过末班换乘车。",
+        "鸟巢外围广场开阔且冬季风大，提前查好门票入场检票口方位，避免绕着体育场白走1–2公里。"
+      ],
+      "structured_facts": {
+        "birdsnest_primary_stations": [
+          "Olympic Sports Center (Line 8 / 奥体中心站)",
+          "Olympic Park (Lines 8 & 15 / 奥林匹克公园站)"
+        ],
+        "birdsnest_dispersal_backup_station": "Beitucheng Station (Lines 8 & 10 / 北土城站)",
+        "wukesong_station": "Wukesong Station (Line 1, Exit B1 / 五棵松站)",
+        "event_specific_subway_extension": null
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/travellinginbeijing/transportation/",
+          "publisher": "Beijing Municipal Government Portal",
+          "tier": "S1",
+          "excerpt": "Official Beijing public transportation guide covering Subway Lines 1, 8, 10, and 15 serving major Olympic and Haidian venues."
+        },
+        {
+          "url": "https://r.visitbeijing.com.cn/line/33",
+          "publisher": "Visit Beijing (Beijing Municipal Bureau of Culture and Tourism)",
+          "tier": "S1",
+          "excerpt": "Official Beijing tourism guide identifying Huaxi LIVE Wukesong Arena direct access via Subway Line 1 Wukesong Station."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "event_specific_subway_extension"
+      ]
+    },
+    {
+      "id": "events.venues.shenzhen-guangzhou-arena-dispersal",
+      "domain": "transport",
+      "subtopic": "concert_venue_dispersal",
+      "cities": [
+        "shenzhen",
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "大湾区演出热点（深圳大运中心 & 广州宝能演艺中心）地铁接驳与散场管控",
+      "title_en": "GBA Major Concert Hubs (Shenzhen Universiade Sports Centre & Guangzhou Baoneng Arena): Metro Access & Crowd Control",
+      "summary_zh": "深广两地大型演唱会频次极高且吸引大量港澳观众北上观演。深圳大运中心（龙岗区）由深圳地铁16号线“大运中心站”（C口）及3/14号线“大运站”（3/11/12/13口步行）服务，大型演出日场馆内部车位及部分出入口常实行预约或限流管控；广州宝能国际体育演艺中心（黄埔区）紧邻广州地铁6/7号线“萝岗站”，散场时萝岗站多个出入口常规切换为“只出不进”或分段限流，官方均强力建议乘地铁往返。",
+      "summary_en": "Major concerts in Shenzhen and Guangzhou draw heavy cross-border crowds from Hong Kong and Macao. Shenzhen Universiade Sports Centre (Longgang District) is served by Metro Line 16 (Universiade Centre Station, Exit C) and Lines 3/14 (Universiade Station, walkable via Exits 3/11/12/13), with strict event-day parking and gate controls. Guangzhou Baoneng International Sports Arena (Huangpu District) sits adjacent to Luogang Station (Metro Lines 6 & 7), where multiple exits routinely switch to exit-only or metered entry post-show—making metro transit vastly more reliable than curb ride-hailing.",
+      "applicability": {
+        "who": "前往深圳大运中心或广州宝能演艺中心看演唱会的境内外及港澳北上观众",
+        "when": "大型演唱会举办日（多为周五至周日晚间）",
+        "conditions": [
+          "深圳与广州地铁均已支持国际外卡（Visa/Mastercard/Amex/JCB）非接拍卡直接进出闸机"
+        ],
+        "limitations": [
+          "两座场馆均位于非传统中心城区（深圳龙岗、广州黄埔萝岗），港澳观众看演唱会后若拟当日深夜返港，必须提前核对各深港口岸闭关时间（如福田22:30、罗湖/深圳湾24:00），超时只能改走24小时皇岗口岸或留宿一晚"
+        ]
+      },
+      "actionable_steps_zh": [
+        "赴深圳大运中心：从市区或福田口岸北上可乘快线14号线至“大运站”转16号线一站抵“大运中心站”C口，或直接自大运站步行前往，彻底避开龙翔大道堵车。",
+        "赴广州宝能演艺中心：乘广州地铁6号线或7号线至“萝岗站”出站步行即达；散场遵循站内广播与警员引导前往指定“进站口”，勿强闯“只出不进”出入口。",
+        "港澳当日往返观演观众：鉴于演唱会多于22:00–22:30结束且大运/萝岗返口岸车程约45–90分钟，极易错过福田（22:30）甚至罗湖/深圳湾（24:00）末班关口，强烈建议提前订深圳/广州酒店住一晚或预留经24小时皇岗口岸返港预案。"
+      ],
+      "actionable_steps_en": [
+        "For Shenzhen Universiade Sports Centre, ride Express Line 14 to Universiade Station and transfer one stop on Line 16 to Universiade Centre Station (Exit C), or walk from Universiade Station.",
+        "For Guangzhou Baoneng Arena, take Metro Line 6 or 7 to Luogang Station; post-show, follow staff signs to open entry-only gates rather than blocked exit-only staircases.",
+        "Hong Kong/Macao concertgoers planning a same-night return should note that shows finish around 22:00–22:30 from outer districts—likely missing Futian (22:30) and cutting Lo Wu/Shenzhen Bay (24:00) tight; book an overnight stay or plan to return via 24-hour Huanggang Port."
+      ],
+      "pitfalls_or_warnings": [
+        "深圳大运中心与广州宝能周边外地网约车散场溢价与堵车严重，不要指望22:30看完全场后叫车狂飙赶23:30罗湖口岸。",
+        "深圳大运站与大运中心站站名一字之差，快线14号线停“大运站”，16号线才直达“大运中心站”。"
+      ],
+      "structured_facts": {
+        "shenzhen_universiade_metro": [
+          "Universiade Centre Station (Line 16, Exit C / 大运中心站)",
+          "Universiade Station (Lines 3 & 14 / 大运站)"
+        ],
+        "guangzhou_baoneng_metro": "Luogang Station (Lines 6 & 7 / 萝岗站)",
+        "contactless_foreign_cards_on_metro": true,
+        "event_specific_shuttle_routes": null
+      },
+      "sources": [
+        {
+          "url": "https://www.sz.gov.cn/szzt2010/szwtt/wthd/content/post_12867336.html",
+          "publisher": "深圳市人民政府官网 (sz.gov.cn)",
+          "tier": "S1",
+          "excerpt": "深圳大运中心大型演艺与文体活动官方交通与公共出行保障信息。"
+        },
+        {
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_9409437.html",
+          "publisher": "广州市人民政府官网 (gz.gov.cn)",
+          "tier": "S1",
+          "excerpt": "广州地铁7号线二期（大学城南—燕山）2023年12月28日正式开通，在萝岗站与6号线实现通道换乘直通广州南站与顺德。"
+        },
+        {
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_9389264.html",
+          "publisher": "广州市人民政府官网 (gz.gov.cn)",
+          "tier": "S1",
+          "excerpt": "官方发布广州地铁6号线与7号线在萝岗站的换乘衔接与黄埔片区轨交服务说明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "event_specific_shuttle_routes"
+      ]
+    },
+    {
+      "id": "events.venues.concert-security-banned-items",
+      "domain": "community_pitfalls",
+      "subtopic": "concert_security_checklist",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-04-28",
+      "update_cadence": "quarterly",
+      "title_zh": "中国大型演唱会安检避坑：专业相机、充电宝上限、饮水与寄存痛点",
+      "title_en": "China Stadium Concert Security Pitfalls: Cameras, Power Banks, Drinks & Lack of Storage Lockers",
+      "summary_zh": "中国大型演唱会的安检严格程度通常高于海外同级场馆。综合北京鸟巢、五棵松、上海及深圳等场馆常态规定与观众实测反馈：严禁携带专业单反/微单及可换镜头设备、三脚架/自拍杆、任何外带瓶装/罐装水与保温杯、长柄雨伞、打火机及未经批准的大尺寸发光灯牌；充电宝普遍限 20,000 mAh 以内且机身必须印有清晰容量参数与 3C 认证标识、无鼓包破损；此外，大型体育场馆现场几乎无充足行李寄存柜，切勿背旅行双肩包或拉行李箱赴现场。",
+      "summary_en": "Security screening at Chinese stadium concerts is generally stricter than at Western venues. Across Bird's Nest, Wukesong, Shanghai, and Shenzhen arenas, standard enforcement bars DSLRs/mirrorless cameras with detachable lenses, tripods/selfie sticks, all outside bottled/canned drinks and insulated flasks, long umbrellas, lighters, and unauthorized oversized LED signs. Power banks are typically capped at 20,000 mAh with clearly legible capacity/3C markings and undamaged casings. Critically, venues have very limited or no bag-check lockers, so attendees must travel light.",
+      "applicability": {
+        "who": "前往中国内地体育场、室内体育馆观看演唱会或音乐节的所有观众",
+        "when": "演出入场安检环节",
+        "conditions": [
+          "个别演出方（尤其是日韩/欧美巡演或特定场馆）会额外禁止一切充电宝或限定入场包袋尺寸，出发前须以该场官方《观演须知》为准"
+        ],
+        "limitations": [
+          "本条目反映主流大型场馆通用实践，具体限制以演出前24–48小时主办方推送的最终安检清单为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "轻装赴场：只带小斜挎包/随身包，装实体护照原件、手机、1只≤20,000mAh且3C标清晰的合规充电宝、纸巾与折叠雨衣。",
+        "将行李箱、大双肩包、保温杯、专业相机、自拍杆及长柄伞提前寄存在酒店或附近大型商场/火车站正规存包柜，切勿带到场馆门口临时碰运气。",
+        "进检票口前喝完外带矿泉水或直接弃置空瓶，入场后在场馆内正规零售点购买纸杯装饮用水（部分演出连塑料瓶盖都会被现场拧下没收）。"
+      ],
+      "actionable_steps_en": [
+        "Pack ultra-light in a small crossbody bag: physical passport, phone, one undamaged power bank <=20,000 mAh with clear capacity/3C print, tissues, and a foldable poncho.",
+        "Leave suitcases, large backpacks, thermoses, professional cameras, selfie sticks, and long umbrellas at your hotel or transit lockers—never expect reliable venue storage.",
+        "Finish outside bottled drinks before the security line and buy beverages inside the concourse (staff often remove bottle caps inside stadiums)."
+      ],
+      "pitfalls_or_warnings": [
+        "无清晰容量/3C字样或外壳磨损模糊的充电宝在安检口大概率会被要求当场丢弃，绝无通融余地。",
+        "部分场馆外路边存在收费高昂且无监管的“私人代存摊位”，存在财物遗失或散场找不到摊主的高风险，严禁将相机/护照等贵重品交予路边私人看管。"
+      ],
+      "structured_facts": {
+        "typical_power_bank_cap_mah": 20000,
+        "power_bank_clear_3c_label_required": true,
+        "outside_bottled_drinks_allowed": false,
+        "dslr_and_selfie_sticks_allowed": false,
+        "reliable_venue_luggage_lockers": false,
+        "show_specific_extra_bans": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/BanGDream/comments/1m6ny9r/how_to_attend_a_bang_dream_concert_in_china_as_a/",
+          "publisher": "Reddit r/BanGDream (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Firsthand foreign concertgoer reports on strict Chinese concert security checks, prohibited bottles/cameras/lightboards, and traveling light without luggage."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1rlp34l/buying_tickets_for_a_concert_in_beijing/",
+          "publisher": "Reddit r/travelchina (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Beijing stadium concert attendees sharing bag-check limitations and security screening rules."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "show_specific_extra_bans"
+      ]
+    },
+    {
+      "id": "events.ticketing.overseas-payment-failure-troubleshooting",
+      "domain": "community_pitfalls",
+      "subtopic": "overseas_ticketing_payment",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "境外观众大麦/猫眼抢票扣款失败与海外手机号验证排查实操",
+      "title_en": "Troubleshooting Overseas Payment Declines & Phone Verification on Damai/Maoyan Ticket Drops",
+      "summary_zh": "海外粉丝在抢购中国演唱会或大赛门票时，最常见的失利原因并非没抢到座，而是最后付款环节触发发卡行3DS短信风控超时、单笔超额被拒，或在独立 App 卡死于内地手机号短信验证。社区经验总结核心防坑法：开票前提前通过支付宝/微信完成实名认证与双外卡绑定并做一次小额交易测试，优先经支付宝内嵌官方小程序下单，并确保发卡行已开启境外在线交易通知与App内批准功能。",
+      "summary_en": "Overseas fans buying China concert or sports tickets often lose secured seats during the final checkout seconds due to bank 3DS verification timeouts, international card anti-fraud blocks, or SMS login errors on standalone domestic apps. Community best practices emphasize completing Alipay/WeChat passport verification with two linked backup cards, running a small test payment beforehand, checking out inside Alipay's official mini-programs, and enabling in-app push approvals with your card issuer before drop time.",
+      "applicability": {
+        "who": "在境外或刚抵华、使用非中国大陆银行卡与境外手机号抢票的旅客",
+        "when": "抢票前1–3天测试准备与开票付款瞬间",
+        "conditions": [
+          "适用于大麦、猫眼、久事体育等支持支付宝/微信支付结算的中国票务平台"
+        ],
+        "limitations": [
+          "单张国际信用卡经支付宝/微信支付存在单笔/日累计限额（且超过200元人民币单笔交易平台可能加收3%服务费），购买高价内场 VIP 票（如1500–3000+元）时尤易触及发卡行风控拦截"
+        ]
+      },
+      "actionable_steps_zh": [
+        "至少在开票前24小时致电或通过手机银行 App 通知发卡行即将向中国商户（Alipay/WeChat Pay）发起大额人民币在线支付，防止首次大额扣款被风控秒拒。",
+        "在支付宝内绑定至少两张不同发卡行的 Visa/Mastercard 信用卡，将高额度且支持手机银行 App 一键确认（而非慢速国际漫游短信OTP）的卡设为首选扣款卡。",
+        "优先通过已完成实名认证的支付宝/微信内置大麦或猫眼官方小程序下单，避开独立 App 反复要求内地+86手机号验证的障碍。",
+        "若目标赛事提供官方英文国际渠道（如 F1 的 ticketing.formula1.com 或赛事授权的 Trip.com/Klook），外卡直付稳定性通常高于抢秒杀的内地小程序。"
+      ],
+      "actionable_steps_en": [
+        "At least 24 hours before ticket release, alert your card issuer (or enable international online spend in-app) for a larger RMB charge via Alipay/WeChat Pay to prevent instant fraud blocks.",
+        "Link at least two Visa/Mastercard cards from different issuers inside Alipay, prioritizing one that supports instant in-app biometric approval rather than slow international SMS OTPs.",
+        "Check out via the official Damai or Maoyan mini-program inside passport-verified Alipay/WeChat to avoid standalone +86 phone verification snags.",
+        "Where an official international channel exists (such as ticketing.formula1.com for F1 or authorized international partners for tennis), compare its foreign-card reliability before drop time."
+      ],
+      "pitfalls_or_warnings": [
+        "高价位内场演唱会票若订单超时未付款（通常锁单时间仅数分钟），座位将立刻释放且不可申诉找回。",
+        "使用支付宝/微信绑国际卡购买超200元人民币演出票时，需提前知晓平台可能收取3%外卡手续费及发卡行货币转换费。"
+      ],
+      "structured_facts": {
+        "alipay_wechat_foreign_card_fee_threshold_cny": 200,
+        "recommended_backup_cards_count": 2,
+        "common_failure_causes": [
+          "Bank 3DS / anti-fraud block on high-value RMB charge",
+          "Slow or undelivered international SMS OTP",
+          "Standalone domestic app +86 mobile verification hurdle"
+        ],
+        "exact_order_lock_minutes_by_event": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/BanGDream/comments/1m6ny9r/how_to_attend_a_bang_dream_concert_in_china_as_a/",
+          "publisher": "Reddit r/BanGDream (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Overseas ticket buyers documenting Damai phone verification snags, Maoyan compatibility, and Alipay foreign-card checkout preparation."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1rlp34l/buying_tickets_for_a_concert_in_beijing/",
+          "publisher": "Reddit r/travelchina (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Practical insights on ensuring Alipay verification and foreign card authorization before concert drops."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "exact_order_lock_minutes_by_event"
+      ]
+    }
+  ]
+}

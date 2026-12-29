@@ -1,0 +1,934 @@
+{
+  "version": 1,
+  "domain": "services_channels",
+  "pack_id": "kb07-expat-banking-housing-registration",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "services_channels.expat.24h-police-residence-registration-law",
+      "domain": "services_channels",
+      "subtopic": "police_registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍人士 24 小时临时住宿登记法定要求（《出境入境管理法》第 39 条）",
+      "title_en": "Mandatory 24-Hour Temporary Residence Registration for Foreigners (Exit & Entry Law Art. 39)",
+      "summary_zh": "根据《中华人民共和国出境入境管理法》第 39 条，外籍人士入住中国内地正规旅馆/酒店时由酒店前台自动向公安机关联网申报；若居住在私人住宅、租赁公寓、短租民宿或亲友家中，本人或留宿人必须在入住后 24 小时内向居住地公安机关（派出所或官方线上申报系统）办理临时住宿登记，逾期不办可能面临警告或最高人民币 2,000 元罚款。（本条目仅为公开政策与生活办事常识整理，不构成执业法律或移民建议。）",
+      "summary_en": "Under Article 39 of China's Exit and Entry Administration Law, licensed hotels automatically register foreign guests with police at check-in. Anyone staying in a private residence, rented apartment, private short-term rental, or friend's home must register with the local police station (or an official municipal online portal) within 24 hours of arrival; failure to register can result in a warning or fines up to RMB 2,000. (Informational overview only; not formal legal or immigration advice.)",
+      "applicability": {
+        "who": "所有在中国内地停留且未入住联网涉外酒店的短期访客、探亲人士、留学生及常驻外籍人士",
+        "when": "首次抵达私人住址、每次更换住址、换发新护照/新签证或每次从境外重新入境中国返回原住址后的 24 小时内",
+        "conditions": [
+          "入住正规旅馆由旅馆自动代报，建议入住时核实前台已扫描护照并可索要登记确认",
+          "住私人住宅必须自行或由房东/留宿人陪同在 24 小时内申报并留存《境外人员临时住宿登记表》"
+        ],
+        "limitations": [
+          "免责声明：本条目为公开法规与实务常识汇总，不构成正式法律、出入境或执业律师建议；遇逾期或特殊情形请直接咨询当地公安出入境部门或专业法律人士",
+          "个别偏远农村或特定辖区执行细节以属地派出所最新要求为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "落地入住朋友家、Airbnb/私人短租或长租公寓当天，立即通过所在城市官方线上申报入口或携带材料前往所属辖区派出所办理《境外人员临时住宿登记表》。",
+        "现场前往派出所时备齐：本人护照原件及最新入境章页、租房合同（或留宿人房产证及身份证原件/复印件）。",
+        "办结后务必保存纸质盖章版或官方电子版登记表（PDF/截图），后续申请居留许可、签证延期、开办银行卡或考取中国驾照均常须核验该表。",
+        "牢记触发重新登记的四大情形：换搬新家、更换新护照、获批新签证/居留许可、以及每次出境后再次入境回到同一套住宅，均需在 24 小时内更新登记。"
+      ],
+      "actionable_steps_en": [
+        "On the day you arrive at a private apartment, friend's home, or private short-term rental, register immediately via your city's official online portal or at the local police station (派出所) governing that address.",
+        "For in-person filing, bring your original passport (bio page + visa/latest entry stamp), signed lease or host invitation, and landlord/host ID plus property ownership proof.",
+        "Download or keep the stamped Registration Form of Temporary Residence—you will need it for residence permits, visa extensions, bank accounts, and driving licenses.",
+        "Re-register within 24 hours every time you move, renew a passport, receive a new visa/residence permit, or re-enter China from abroad—even if returning to the same apartment."
+      ],
+      "pitfalls_or_warnings": [
+        "高频误区：以为“首次入住登记过一次，以后出国回来住在同一套房子就不用再登了”——按各地实务，每次重新入境或换新证件后均应及时更新住宿登记。",
+        "若因不可抗力或不知情超过 24 小时未登记，应立即主动前往属地派出所说明情况补办，切勿拖延至续签居留许可当天才暴露违规记录。"
+      ],
+      "structured_facts": {
+        "legal_basis": "Exit and Entry Administration Law of the PRC, Article 39",
+        "registration_deadline_hours": 24,
+        "statutory_max_fine_cny": 2000,
+        "hotels_auto_register": true,
+        "legal_advice_disclaimer": "Informational overview only; not formal legal or immigration advice."
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147413/c196926/content.html",
+          "publisher": "National Immigration Administration (NIA)",
+          "tier": "S1",
+          "excerpt": "Official NIA guidance on mandatory 24-hour accommodation registration under Article 39 and digital registration channels."
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147423/n147478/n147715/c158241/content.html",
+          "publisher": "National Immigration Administration (NIA)",
+          "tier": "S1",
+          "excerpt": "Official NIA Q&A on temporary residence registration duties for foreigners staying in private housing vs hotels."
+        },
+        {
+          "url": "https://www.china-briefing.com/news/temporary-residence-registration-in-china-a-guide-for-foreign-residents-and-visitors/",
+          "publisher": "China Briefing (Dezan Shira & Associates)",
+          "tier": "S2",
+          "excerpt": "Detailed guide on Article 39 compliance, re-registration triggers, and keeping the Registration Form of Temporary Residence."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.expat.online-accommodation-registration-portals",
+      "domain": "services_channels",
+      "subtopic": "police_registration",
+      "cities": [
+        "shanghai",
+        "beijing",
+        "guangzhou",
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北上广深及全国外籍住宿登记官方线上自助申报入口汇总",
+      "title_en": "Official Online Self-Registration Portals for Foreigner Accommodation (NIA, Shanghai, Beijing, Guangdong)",
+      "summary_zh": "无需全部跑腿去派出所排队：国家移民管理局已推出“移民局 12367”App/微信及支付宝小程序（s.nia.gov.cn），上海可通过“随申办”国际版及境外人员住宿登记自助申报系统全流程网办，北京可通过北京市公安局网上住宿登记平台（zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/）或“北京公安出入境”微信端办理，广东/深圳亦有省市级政务小程序支持线上申报并下载电子凭证。",
+      "summary_en": "Many major Chinese cities allow foreigners staying in private housing to complete 24-hour residence registration online without visiting a police station: nationwide via the NIA 12367 app/mini-programs, in Shanghai via the Suishenban (随申办) International app/self-help web portal, in Beijing via the Beijing PSB online portal (zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/), and in Guangdong/Shenzhen via provincial digital service mini-programs.",
+      "applicability": {
+        "who": "居住在支持线上住宿登记城市的私人住宅、出租屋或亲友家中的外籍人士",
+        "when": "入住或再次入境后 24 小时内",
+        "conditions": [
+          "须备好清晰护照资料页照片、有效签证/居留许可页照片、最新入境口岸与日期及精确中文门牌地址",
+          "多数地方线上系统需要一个可接收验证码的中国内地手机号"
+        ],
+        "limitations": [
+          "免责声明：本条目为公开政务入口整理，不构成法律建议；若线上系统识别失败、地址未入库或审核被退回，仍须在 24 小时内携原件赴属地派出所人工办理",
+          "部分城市或特定类型房屋（如集体宿舍、涉外产权特殊房源）首次登记仍可能要求线下核验"
+        ]
+      },
+      "actionable_steps_zh": [
+        "上海：打开“随申办（Suishenban）”App 切换至 International 英文版，依次进入 Other Services > Accommodation Registration，或经 english.shanghai.gov.cn 进入境外人员住宿登记自助申报系统提交材料并下载电子回执。",
+        "北京：访问北京市公安局在线申报平台 `zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/`，或在微信关注“北京公安出入境”> 咨询指南 > 网上住宿登记办理。",
+        "全国及其他试点城市：通过“移民局 12367”App / 微信或支付宝小程序查询本地是否支持线上直报；广东/深圳地区可在“粤省事”等地方公安出入境服务入口办理。",
+        "提交后及时跟进审核状态，确认收到“审核通过”通知并立即保存电子版《临时住宿登记表》PDF。"
+      ],
+      "actionable_steps_en": [
+        "Shanghai: Open the Suishenban (随申办) app in International mode (Other Services > Accommodation Registration) or access the Self-Help Declaration portal via english.shanghai.gov.cn.",
+        "Beijing: Register via the Beijing Municipal PSB portal (zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/) or the '北京公安出入境' official WeChat account under Online Accommodation Registration.",
+        "Nationwide / Guangdong: Check the 'NIA 12367' app/mini-programs (s.nia.gov.cn) or provincial platforms such as Yue Sheng Shi (粤省事) in Guangdong.",
+        "Monitor approval status promptly and save the generated electronic Registration Form PDF; if rejected or unsupported for your address, go to the local police station in person before 24 hours expire."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿以为“提交完线上表单就万事大吉”：如未等审核通过且被系统因照片模糊或门牌号错误退回，未及时重提仍可能构成逾期未登记。",
+        "部分系统上传的租房地址须与房产证标准地址一致，填写前先核对房东房产证上的规范门牌号。"
+      ],
+      "structured_facts": {
+        "national_channel": "NIA 12367 App / WeChat & Alipay Mini-programs",
+        "shanghai_channel": "Suishenban (随申办) International App & Self-help Declaration System",
+        "beijing_portal_url": "https://zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/",
+        "electronic_certificate_generated": true,
+        "legal_advice_disclaimer": "Informational overview only; not formal legal or immigration advice."
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147413/c196926/content.html",
+          "publisher": "National Immigration Administration (NIA)",
+          "tier": "S1",
+          "excerpt": "Official NIA guide describing online accommodation registration channels including NIA 12367 app and mini-programs."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-OnlineServices/20231210/6f0c6f35a9fd482cb4dacaa25b28c339.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Shanghai step-by-step instructions for online overseas personnel accommodation registration via Suishenban."
+        },
+        {
+          "url": "https://is.tsinghua.edu.cn/sdfgsadf/VRP/Guide_to_Registering_Accommodation_Online.htm",
+          "publisher": "Tsinghua University International Students & Scholars Center",
+          "tier": "S1",
+          "excerpt": "Official Beijing online registration guide citing Beijing PSB portal zwfw.gaj.beijing.gov.cn/zsdj/zsdj-q/ and WeChat channel."
+        },
+        {
+          "url": "https://www.szpsq.gov.cn/english/Life/Accommodation/content/post_11234794.html",
+          "publisher": "Shenzhen Pingshan District Government Official Portal",
+          "tier": "S1",
+          "excerpt": "Official Shenzhen guidance on 24-hour accommodation registration requirements and temporary residence certificate use."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.expat.landlord-registration-document-checklist",
+      "domain": "services_channels",
+      "subtopic": "housing_and_registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "租房签约前房东核验与协助 24h 派出所住宿登记材料清单",
+      "title_en": "Pre-Lease Landlord Verification & 24-Hour Police Registration Cooperation Checklist",
+      "summary_zh": "依据中国租赁管理与涉外住宿登记官方要求，外籍人士签租房合同支付定金前，务必先核对房东本人身份证原件与房屋不动产权证（房产证）姓名一致，并明确确认该房屋可依法为外籍租客办理 24 小时派出所临时住宿登记及（按需）租赁合同备案。若房东或中介以“怕麻烦/不用去派出所登记”为由推诿，切勿签约付款。（本条目为生活办事常识，不构成执业法律建议。）",
+      "summary_en": "Before paying a deposit or signing an apartment lease in China, foreign tenants should inspect the landlord's original ID against the Property Ownership Certificate (房产证) and explicitly confirm the landlord will cooperate with mandatory 24-hour police residence registration (and lease filing where required). Walk away immediately if a landlord or agent suggests skipping police registration. (Informational guidance only; not formal legal advice.)",
+      "applicability": {
+        "who": "准备在中国内地租住长租公寓或民宅的外籍工作人士、外教及留学生",
+        "when": "看房议价及正式签署租赁合同支付任何款项之前",
+        "conditions": [
+          "线下派出所登记或部分城市线上登记常要求核验租房合同、房东身份证复印件及不动产权证复印件"
+        ],
+        "limitations": [
+          "免责声明：本条目仅为租房办事核验常识，不构成执业律师法律意见；涉及大额长约或特殊房源建议咨询专业法律人士",
+          "各区派出所对是否必须房东本人亲自陪同到场或仅需复印件/委托书要求不一，签约前可先致电对应辖区派出所确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "签约交钱前要求查看房东身份证原件与《不动产权证书/房产证》原件，确认产权人姓名、房屋地址与合同完全一致；若由受托人代签，还须核验书面授权委托书。",
+        "直接询问房东并写入租赁合同补充条款：“房东保证该房屋符合涉外租赁登记条件，并在签约入住 24 小时内配合租客提供所需产权及身份材料完成公安机关临时住宿登记。”",
+        "向房东索取清晰复印件（可标注“仅供办理境外人员临时住宿登记使用”防滥用）：房东身份证正反面、房产证主要信息页、以及双方签字盖章的租赁合同原件。",
+        "如通过正规连锁长租平台或大型中介（如链家/贝壳、自如等）租房，签约前同样明确询问由谁在 24 小时内协助完成派出所或线上住宿登记。"
+      ],
+      "actionable_steps_en": [
+        "Inspect the landlord's original government ID and original Property Ownership Certificate (房产证) before paying any money, confirming the owner name and exact street address match the lease.",
+        "Add an explicit written clause to the lease stating that the property is legally eligible for foreign tenant registration and the landlord agrees to provide required documents/cooperation within 24 hours of move-in.",
+        "Obtain copies (watermarked 'For Police Residence Registration Only') of the landlord's ID and property deed pages alongside your signed lease contract.",
+        "If renting through a major agency or corporate housing provider, confirm in writing who assists with the 24-hour registration filing."
+      ],
+      "pitfalls_or_warnings": [
+        "致命雷区：部分违建隔断房、商改住公寓或未缴税房东可能声称“外籍不用去派出所登记”，一旦无法取得住宿登记表，你将直接面临续签居留许可失败及行政罚款风险。",
+        "切勿在未验明产权证原件前通过微信先向陌生“看房中介”或“房东”转账大额定金。"
+      ],
+      "structured_facts": {
+        "required_landlord_docs": [
+          "Landlord ID Card",
+          "Property Ownership Certificate (房产证 / 不动产权证)",
+          "Signed Lease Contract"
+        ],
+        "written_registration_clause_recommended": true,
+        "legal_advice_disclaimer": "Informational overview only; not formal legal advice."
+      },
+      "sources": [
+        {
+          "url": "https://en.moj.gov.cn/2025-08/07/c_1115214.htm",
+          "publisher": "Ministry of Justice of the PRC (Housing Leasing Regulation)",
+          "tier": "S1",
+          "excerpt": "State Council Housing Leasing Regulation requiring landlords to present identity and legal ownership/leasing rights proof to tenants."
+        },
+        {
+          "url": "https://wb.beijing.gov.cn/en/policy_release/others_1/202404/t20240411_3616216.html",
+          "publisher": "Foreign Affairs Office of Beijing Municipal Government (wb.beijing.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Beijing municipal guidance detailing passport, lease contract, and landlord ownership documents needed for foreigner residence registration."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-FAQs-TravelinShanghai/20231225/ae178747b46741f8857f6f93ba8c4a6c.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Shanghai FAQ covering landlord cooperation and documentation for private-residence accommodation registration."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.expat.bank-account-opening-documents-crs",
+      "domain": "services_channels",
+      "subtopic": "banking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍人士在中国内地银行开户必备材料、签证门槛与 CRS 税号（TIN）申报",
+      "title_en": "Opening a Personal RMB Bank Account in China: Documents, Visa Eligibility & CRS/TIN Requirements",
+      "summary_zh": "据上海、北京官方指引及主要商业银行（中国银行、工商银行、建设银行、汇丰中国等）开户规范，外籍人士本人亲临支行开立常规功能人民币借记卡账户，通常需备齐：有效护照原件（或外国人永久居留身份证）、长期签证或居留许可（Z/X1/Q/R/S 等，持短期 L 旅游签一般难以开立全功能账户）、本人实名注册的 +86 手机号、《境外人员临时住宿登记表》、工作许可/在学证明，以及符合共同申报准则（CRS）的本国纳税人识别号（TIN）。",
+      "summary_en": "Per Shanghai/Beijing municipal guidelines and major banks (BOC, ICBC, CCB, HSBC China), opening a full-feature personal RMB debit account in person requires: an original valid passport (or Five-Star Permanent Resident Card), a long-term visa or residence permit (Z, X1, Q, R, S—short-term tourist L visas are generally ineligible for standard accounts), a real-name registered +86 mobile number, Temporary Residence Registration, work/student proof, and your home-country Tax Identification Number (TIN) for CRS tax residency declaration.",
+      "applicability": {
+        "who": "在中国内地工作、留学、创业或长期团聚居住拟开立本地银行卡的外籍人士",
+        "when": "取得中国内地实名 +86 手机号与《境外人员临时住宿登记表》之后",
+        "conditions": [
+          "必须本人亲临物理银行网点办理，不支持非居民纯线上远程开户",
+          "须现场签署《个人税收居民身份声明文件（CRS）》并填写本国税务居民纳税人识别号（TIN / SSN / NINO 等）"
+        ],
+        "limitations": [
+          "不同银行甚至同一银行的不同支行反欺诈审核松紧不一，个别支行可能额外要求劳动合同、在职证明或限定初始非柜面转账日限额",
+          "短期旅游（L 签）或免签停留访客通常无法开立常规全功能储蓄卡，建议直接使用外卡绑定支付宝/微信支付"
+        ]
+      },
+      "actionable_steps_zh": [
+        "优先按顺序办妥前置项：先完成 24 小时住宿登记 → 再到运营商自营营业厅办妥本人护照实名 +86 手机卡 → 最后前往银行开户。",
+        "选择市中心、使馆区、外企/高校集中区域的大型中国银行（BOC）、工商银行（ICBC）、招商银行（CMB）或外资行支行，提前致电确认当天是否受理外籍开户。",
+        "带齐核心资料袋：护照原件、有效长期签证/居留许可、工作许可/劳动合同（或高校录取与在读证明）、《境外人员临时住宿登记表》原件、实名 +86 手机，以及记好本国纳税识别号（TIN，如美国 SSN 等）。",
+        "开户时主动向柜员申请开通手机银行（Mobile Banking）与快捷支付功能，并核实非柜面转账日限额是否满足日常房租与绑定支付宝/微信需求。"
+      ],
+      "actionable_steps_en": [
+        "Follow the optimal dependency order: complete 24-hour police registration first, register a real-name +86 SIM card second, and visit the bank third.",
+        "Choose a major downtown, university-district, or expat-area branch of Bank of China, ICBC, CCB, CMB, or HSBC China, and call ahead to confirm branch-level document policies.",
+        "Bring your physical passport, valid long-term visa/residence permit, work permit/employment letter (or university enrollment letter), Temporary Residence Registration form, active real-name +86 phone, and your home Tax Identification Number (TIN).",
+        "Request mobile banking activation and verify your initial daily online/digital transfer cap so rent payments and Alipay/WeChat Pay work smoothly."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿拿着无本地 +86 实名手机号的纯数据 eSIM 去银行开户，银行风控短信校验强制要求本人名下中国内地手机号。",
+        "受反电诈管控影响，新开账户初期网银/支付宝单日转账限额可能被设为较低额度（如 ¥5,000–¥10,000），付首笔“押一付三”房租前务必向柜员确认额度或携带劳动合同申请提额。"
+      ],
+      "structured_facts": {
+        "in_person_required": true,
+        "tourist_l_visa_typically_eligible_for_full_account": false,
+        "real_name_plus86_sim_required": true,
+        "crs_tin_declaration_required": true,
+        "core_documents": [
+          "Original Passport or Five-Star Card",
+          "Long-term Visa / Residence Permit",
+          "Real-name +86 Mobile Number",
+          "Temporary Residence Registration Form",
+          "Work Permit / Employment or Enrollment Proof",
+          "Home Tax Identification Number (TIN)"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-FAQHome/20231211/6f3c01f0ab144fa99b84c7c2da50cc89.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Shanghai FAQ detailing required identity, visa, residence, phone, and tax-residency documents for foreigners opening Chinese bank accounts."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-BankingServices/20231215/eb8861160880437daba33cc89df8a393.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Shanghai banking guide covering passport and Five-Star Permanent Resident ID Card acceptance at commercial banks."
+        },
+        {
+          "url": "https://www.hsbc.com.cn/content/dam/hsbc/cn/docs/mandatory-info/instructions-for-services-for-foreigners-entering-china-en.pdf",
+          "publisher": "HSBC China (Official Regulatory Service Guide)",
+          "tier": "S1",
+          "excerpt": "Official bank instructions detailing account opening eligibility, passport/Five-Star Card verification, and banking services for foreigners in China."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.expat.bank-mrz-passport-name-mismatch",
+      "domain": "services_channels",
+      "subtopic": "banking",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "涉外银行开户 MRZ 护照姓名一致性排雷（防支付宝/微信/12306/个税绑卡失败）",
+      "title_en": "Avoiding Bank Account MRZ Passport Name Mismatches (Preventing Alipay, WeChat Pay & IIT Failures)",
+      "summary_zh": "据 r/chinalife 外籍常驻社区最高频踩坑反馈，中国银行/工商银行等旧核心系统由柜员手工录入外籍姓名时，极易出现姓与名倒置、漏空格（如 `SMITHJOHN`）、大小写差异或截断中间名，导致与护照机读区（MRZ）实名信息逐字符比对失败，直接卡死微信支付、支付宝、12306 绑卡及未来工资购汇个税匹配。开户当下必须要求严格按 MRZ 格式录入并拍照留存银行打印的姓名回执。",
+      "summary_en": "One of the most frequent frustrations reported on r/chinalife is a 'Name Mismatch' blocking Chinese debit cards from binding to WeChat Pay, Alipay, 12306, or matching payroll tax records. This occurs when bank tellers type names backwards, drop spaces (e.g., 'SMITHJOHN'), or truncate middle names instead of matching the passport's Machine-Readable Zone (MRZ). Always insist on exact MRZ order/spacing at account opening and photograph the bank's printed profile slip.",
+      "applicability": {
+        "who": "准备在中国内地银行开户，或已开户却无法将本地借记卡绑定到微信支付/支付宝的外籍人士",
+        "when": "坐在银行柜台办理开户录入信息当场，或排查绑卡实名报错时",
+        "conditions": [
+          "中国金融实名通道要求银行户名、支付平台实名姓名、手机号实名姓名与个税申报姓名逐字符（含顺序与空格）严格一致"
+        ],
+        "limitations": [
+          "本条目为社区广泛验证的实务排雷经验；不同银行核心系统对超长姓名字符数上限与空格处理存在技术差异",
+          "部分中小支行柜员可能最初声称“系统无法改名”，往往需要礼貌升级找大堂经理或前往涉外大支行协助更正"
+        ]
+      },
+      "actionable_steps_zh": [
+        "开户柜台递交护照时，主动指着护照照片页底部的机读区（MRZ，`SURNAME<<FIRST<MIDDLE`），明确请柜员按全大写标准顺序 `SURNAME FIRSTNAME MIDDLENAME`（保留词间空格，不随意省略中间名或颠倒顺序）录入。",
+        "离开柜台前，务必仔细核对银行开户回执单及手机银行 App 个人资料页上的精确英文户名字符串，当场拍照留存。",
+        "若事后绑定微信支付/支付宝报姓名不符，先按银行回执单上的精确字符组合（如核对空格与姓/名顺序）核查差在哪里；支付宝客服有时支持提交银行开户回执做人工复核，微信支付则极度严格依赖底层字符一致。",
+        "若确实是银行将姓与名录反或漏空格，携带护照与开户卡返回开户行（优先找大堂经理说明“因姓名顺序与护照 MRZ 不符导致无法使用微信支付/发薪及个税汇款”），申请客户信息更正，改完后等待约 24 小时同步再重新绑卡。",
+        "同步将完全一致的银行户名格式提供给公司 HR/财务用于个税（IIT）申报与运营商实名登记，做到“银行 + 电信 + 微信/支付宝 + 个税”四端完全同串。"
+      ],
+      "actionable_steps_en": [
+        "At the bank counter, point to your passport's bottom MRZ line ('SURNAME<<FIRST<MIDDLE') and ask the teller to enter your name in standard all-caps 'SURNAME FIRSTNAME MIDDLENAME' format with spaces.",
+        "Before leaving the branch, inspect and photograph your exact recorded English name on the printed account opening receipt and inside the mobile banking app.",
+        "If card binding later fails, compare the bank receipt character-by-character against your passport MRZ and wallet KYC profile; Alipay English support occasionally performs manual review with bank receipts, whereas WeChat Pay is strictly automated.",
+        "If the bank reversed or merged your name, return to the branch, escalate politely to the Lobby Manager (大堂经理) explaining you cannot use mobile payments or match tax records, request a profile correction, and wait 24 hours for network sync.",
+        "Give that exact same formatted string to your employer HR (for IIT payroll tax filings) and your mobile carrier so all four systems match identically."
+      ],
+      "pitfalls_or_warnings": [
+        "不要离开银行柜台时顺手把开户回执扔掉——它是证明银行后台精确拼写的唯一直观凭据。",
+        "千万不要等到准备汇款回国办购汇时才发现“银行户名与个税纳税记录姓名不一致”，届时银行合规岗会直接暂停汇款直至更正。"
+      ],
+      "structured_facts": {
+        "recommended_name_order": "SURNAME FIRSTNAME MIDDLENAME (all-caps matching passport MRZ)",
+        "four_systems_requiring_exact_alignment": [
+          "Chinese Bank Account",
+          "Alipay / WeChat Pay KYC",
+          "Chinese Mobile Carrier Real-Name Record",
+          "Employer IIT Tax Payroll Filing"
+        ],
+        "bank_correction_sync_hours": 24
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/16uyt8q/wechat_verfication_first_namelast_name_issue/",
+          "publisher": "Reddit r/chinalife (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Expats document WeChat Pay binding failures caused by First/Last name order mismatches between Chinese bank accounts and passport MRZ."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/76hwpb/using_alipay_with_icbc_account/",
+          "publisher": "Reddit r/chinalife (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Details checking exact spacing (with/without spaces) on bank counter printouts to resolve Alipay/ICBC binding errors."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/yi0s9k/getting_a_bank_account_that_connects_to_weixin/",
+          "publisher": "Reddit r/chinalife (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Practical tips on requesting exact passport MRZ format at account opening to avoid WeChat Pay verification blocks."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.expat.salary-remittance-and-iit-tax-records",
+      "domain": "services_channels",
+      "subtopic": "remittance_and_tax",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍合法税后薪酬跨境汇款（SAFE 规则与个人所得税 APP 完税证明开具）",
+      "title_en": "Remitting Taxed Expat Salary Out of China (SAFE Rules & Official Bilingual IIT Tax Records)",
+      "summary_zh": "根据国家外汇管理局（SAFE）及上海/北京税务与政务指引，外籍人士在中国合法工作取得的税后净工资可 100% 合规购汇并跨境电汇回国（不受普通年度个人 5 万美元便利化额度限制）；前往银行办理购汇汇款时须携带护照、有效居留许可、劳动合同/工资单以及通过官方“个人所得税（IIT）”App 或电子税务局下载的双语《个人所得税纳税记录》。单笔对外支付等值超过 5 万美元时还须按规定完成在线税务备案。（本条目为公开流程常识，不构成执业税务或法律建议。）",
+      "summary_en": "Under SAFE rules and official municipal guidance, legally employed expats can convert and wire 100% of their verified net after-tax Chinese salary abroad (separate from standard personal FX quotas). Banks require your original passport, valid work residence permit, employment contract/payslips, and official bilingual Individual Income Tax Payment Records (个人所得税纳税记录) downloaded from the official IIT App or e-Tax portal. Single outbound transfers exceeding USD 50,000 equivalent also require online tax record-filing. (Informational overview only; not formal tax or legal advice.)",
+      "applicability": {
+        "who": "在中国内地持合法工作许可与工作类居留许可、由用人单位依法代扣代缴个税的外籍雇员",
+        "when": "定期将人民币工资存款兑换外币并电汇至海外本人账户时",
+        "conditions": [
+          "首次注册“个人所得税”App 须先携护照到当地办税服务厅领取注册码（或通过外国人永久居留身份证直接注册）",
+          "汇出金额不得超过完税记录对应的合法税后净收入累计余额"
+        ],
+        "limitations": [
+          "免责声明：本条目仅为外籍薪酬购汇公开办事常识，不构成注册税务师、会计师或律师意见；复杂股权激励、跨境双重征税或大额资产转移请咨询持牌财税顾问",
+          "银行柜员会逐字符核对护照、银行账户、劳动合同与个税完税记录上的英文姓名一致性，不符将被暂缓受理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "携护照原件前往公司所属区办税服务厅获取“个人所得税（IIT）”App 专属注册码，完成注册登录。",
+        "在官方“个人所得税”App 选择“纳税记录开具（Get Tax Payment Records）”（或登录上海市/北京市自然人电子税务局网页端），选择拟汇款薪酬对应的月份区间，生成带二维码的官方中英文《个人所得税纳税记录》PDF 并打印（同时备好密码）。",
+        "准备银行购汇合规材料包：护照原件、有效工作类居留许可（或五星卡）、劳动合同与盖章工资收入证明、官方个税纳税记录、以及海外收款银行名称、地址、SWIFT/BIC 与 IBAN/账号。",
+        "前往工资发放行或常用大型银行涉外网点办理购汇与跨境 SWIFT 电汇；如单笔汇款超过等值 50,000 美元，先按国家税务总局/SAFE 规定在线填写《服务贸易等项目对外支付税务备案表》。"
+      ],
+      "actionable_steps_en": [
+        "Visit your local tax bureau service hall with your passport to obtain a registration code for the official Individual Income Tax (IIT / 个人所得税) app (or register directly with a Five-Star Card).",
+        "In the IIT app (or municipal e-Tax portal), open '纳税记录开具' (Get Tax Payment Records), select the relevant payroll months, and download/print the official bilingual QR-coded PDF.",
+        "Bring to your bank branch: original passport, valid work residence permit, employment contract and stamped payslips/income statement, official IIT tax payment record, and full overseas beneficiary SWIFT/BIC + IBAN/account details.",
+        "Complete RMB-to-FX conversion and SWIFT wire at the bank counter; if any single transfer exceeds USD 50,000 equivalent, complete the online Service Trade & Other Items Tax Record-Filing Form first."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿通过私人地下换汇群或陌生人“对敲”换汇：此类渠道违法且极易导致境内外银行卡因涉案资金被司法冻结。",
+        "用“个人所得税”App 下载完税证明时建议连接中国内地常规网络，并提前核对公司 HR 申报个税时的英文姓名拼写是否与银行卡户名完全一致。"
+      ],
+      "structured_facts": {
+        "after_tax_salary_remittance_cap_pct": 100,
+        "single_transfer_tax_filing_threshold_usd": 50000,
+        "official_tax_app_zh": "个人所得税 (IIT App)",
+        "key_tax_document_zh": "个人所得税纳税记录",
+        "tax_and_legal_advice_disclaimer": "Informational overview only; not formal tax, accounting, or legal advice."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-TaxRecordsandCertificates/20231212/a699e93bf5a64aef99edcc286b5c299d.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Shanghai guide on obtaining bilingual Individual Income Tax Payment Records (个人所得税纳税记录) via the IIT app and municipal tax portal."
+        },
+        {
+          "url": "https://www.safe.gov.cn/en/2010/1230/714.html",
+          "publisher": "State Administration of Foreign Exchange (SAFE)",
+          "tier": "S1",
+          "excerpt": "Official SAFE framework governing foreign individuals' foreign exchange purchase and remittance of legitimate RMB income with tax documentation."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.expat.housing-leasing-regulation-deposits",
+      "domain": "services_channels",
+      "subtopic": "housing_regulation",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国《住房租赁条例》（2025）押金条款、产权核验与租客法定保护要点",
+      "title_en": "China Housing Leasing Regulation (2025): Statutory Safeguards on Deposits, Ownership Proof & Tenant Rights",
+      "summary_zh": "根据国务院发布、司法部英文网（en.moj.gov.cn）公示的《住房租赁条例》（2025 年 8 月发布）：收取押金的租赁合同必须明确约定押金数额、返还时间及扣减押金的具体情形；出租人依法应出示身份证明及房屋权属/出租权利证明；严禁将厨房、卫生间、阳台、过道、地下储藏室或车库等非居住空间单独出租用于居住；非经承租人同意或法定紧急情形，出租人不得擅自进入租赁住房，亦严禁暴力、威胁或非法断水断电逼迁。（本条目仅为公开法规摘要，不构成执业法律建议。）",
+      "summary_en": "Under China's State Council Housing Leasing Regulation (published August 2025 via the Ministry of Justice), leases involving a security deposit must explicitly specify the deposit amount, return timeframe, and exact deduction conditions. Landlords must verify identity and legal leasing authority; kitchens, bathrooms, balconies, hallways, and garages cannot be rented out as bedrooms; and landlords are barred from entering without tenant consent (absent legal emergency) or using coercive eviction tactics. (Informational summary only; not formal legal advice.)",
+      "applicability": {
+        "who": "在中国内地签署住宅租赁合同的所有中外租客",
+        "when": "起草、审核租赁合同及退租结清押金时参考",
+        "conditions": [
+          "法规明确要求的押金返还期限与扣减情形须落实到书面合同条款中方最便于维权"
+        ],
+        "limitations": [
+          "免责声明：本条目为公开行政法规常识摘编，不构成正式法律意见或律师代理建议；如遇重大租赁违约或诉讼，请咨询中国执业律师或向当地住建部门/12345 反映",
+          "各城市对单间最低人均居住面积与最大居住人数另有地方具体标准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照《住房租赁条例》逐条审阅拟签租房合同：确认写清押金金额（押金）、退租交接后多少日内返还（如 7–15 日内）、以及何种客观损坏才可按凭证扣款。",
+        "现场核验出租人身份证原件及合法权属/转租授权证明，拒绝厨房、阳台、客厅违规隔断或储藏室改装房源（此类房源不仅违法，也往往无法通过 24 小时涉外派出所登记）。",
+        "要求合同明确房东进门看房/维修须提前通知并征得租客同意，并写明大件家电结构维修由房东承担、日常耗材由租客承担的责任分界。",
+        "保存完整书面合同、转账流水与沟通截图；若遇房东无故克扣押金或非法断水断电逼迁，及时保留证据并通过 12345、住建部门或报警（110）维权。"
+      ],
+      "actionable_steps_en": [
+        "Check that your written lease explicitly states the exact security deposit amount, the return deadline after checkout (e.g., 7–15 days), and specific objective grounds for deductions.",
+        "Inspect the landlord's ID and ownership/sublease proof, and reject illegally partitioned balconies, kitchens, hallways, or storage rooms (which also typically fail police registration).",
+        "Confirm the lease states landlord entry requires prior notice/consent and clearly allocates major appliance repairs vs. minor consumables.",
+        "Keep copies of the signed lease, payment receipts, and WeChat records; escalate unlawful lockouts or utility cutoffs to 110 or deposit disputes via 12345 / local housing authorities."
+      ],
+      "pitfalls_or_warnings": [
+        "在双语（中英文）租房合同发生表述分歧时，中国司法与行政调解实务通常以中文条款为准，签字前务必请信得过的中文人士核对关键违约与押金条款。",
+        "切勿在合同未约定清晰“退押金时限与扣款标准”的情况下仓促签约。"
+      ],
+      "structured_facts": {
+        "regulation_name_zh": "住房租赁条例",
+        "published_date_moj": "2025-08-07",
+        "mandatory_deposit_contract_elements": [
+          "exact_deposit_amount",
+          "return_timeframe",
+          "specific_deduction_conditions"
+        ],
+        "prohibited_living_spaces": [
+          "kitchens",
+          "bathrooms",
+          "balconies",
+          "hallways",
+          "garages"
+        ],
+        "unauthorized_landlord_entry_prohibited": true,
+        "legal_advice_disclaimer": "Informational summary only; not formal legal advice."
+      },
+      "sources": [
+        {
+          "url": "https://en.moj.gov.cn/2025-08/07/c_1115214.htm",
+          "publisher": "Ministry of Justice of the PRC (en.moj.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official English release of China's Housing Leasing Regulation detailing deposit terms, ownership verification, prohibited non-residential living spaces, and ban on unauthorized entry or coercive eviction."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.expat.rental-deposit-and-sublessor-pitfalls",
+      "domain": "services_channels",
+      "subtopic": "housing_pitfalls",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍租房“押一付三”、二房东（转租）与退房扣押金实务避坑清单",
+      "title_en": "Expat Apartment Renting Pitfalls: 'Deposit-1 Pay-3', Unauthorized Sublessors (二房东) & Move-In Evidence",
+      "summary_zh": "综合 r/chinalife 外籍长居社区经验，中国城市常见起租付款为“押一付三”（入住一次付清 1 个月押金 + 3 个月首期房租，共 4 个月资金）；外籍租客最易踩坑的是未经原房东书面同意的“二房东（转租人）”、口头承诺不写入中文合同、以及入住未留存全屋瑕疵照片视频导致退房被任意克扣押金。（本条目为社区生活避坑常识，不构成执业法律建议。）",
+      "summary_en": "Based on r/chinalife expat experience, standard urban leases commonly require 'Deposit-1, Pay-3' (押一付三 — 4 months of rent upfront). Major pitfalls include unauthorized sublessors (二房东) whose primary lease bans subletting, verbal promises omitted from the Chinese contract text, and failing to document pre-existing wear at move-in, leading to unfair deposit deductions at checkout. (Community informational tips only; not formal legal advice.)",
+      "applicability": {
+        "who": "首次在中国一线及新一线城市租房的外籍职场人士、外教及留学生",
+        "when": "找房签约、入住交接与提前退租/到期退房全周期",
+        "conditions": [
+          "建议新到中国的租客优先选用大型持牌中介（如链家/贝壳）或规范化长租机构（如自如），慎选陌生微信群私人转租帖"
+        ],
+        "limitations": [
+          "免责声明：本条目为社区生活经验总结，不构成执业法律建议；遇复杂合同纠纷请咨询专业律师",
+          "中介佣金比例（通常在半个月至一个月房租区间，由租客或双方分担）因城市和机构而异，须签约前书面确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前准备好至少 4–5 个月租金的流动性预算（覆盖“押一付三” + 中介费，部分高端房源可能要求“押二付三”），所有款项优先通过实名银行转账并注明“某小区某室房租/押金”留存电子凭证。",
+        "遇到自称房东却拿不出对应本人姓名的房产证者（即“二房东”），必须要求查看原房东与其签署的主租约、主租约明确允许转租（允许转租）的条款、以及原房东身份证与房产证复印件；拿不出来直接放弃。",
+        "入住当天逐房拍摄带时间水印的高清视频与特写照片，完整记录墙面划痕、地板污渍、家具瑕疵、家电运行状况以及水、电、燃气表初始读数，并发在微信群里请房东/中介文字确认。",
+        "提前与房东在合同里确认清楚物业费（物业费）、取暖费（北方城市）、宽带费由谁承担，以及若需提前解约（例如工作变动）是否允许转租找下家或扣款比例。",
+        "确认清楚能否开具房租发票（增值税发票，供公司报销住房补贴使用）以及开票税点由谁承担，并写入合同。"
+      ],
+      "actionable_steps_en": [
+        "Budget 4–5 months of rent upfront (1-month deposit + 3-month rent + any agency fee) and pay via traceable bank transfer labeled with the apartment address and purpose rather than untracked cash.",
+        "If dealing with a sublessor (二房东), insist on seeing the primary lease with written subleasing permission plus copies of the actual owner's ID and property deed—walk away if they cannot produce them.",
+        "On move-in day, record timestamped video and close-up photos of all existing wall/floor marks, appliances, and water/electricity/gas meter readings, and send them to the landlord/agent on WeChat for written acknowledgment.",
+        "Clarify in the written contract who pays property management fees (物业费), winter heating (in northern cities), internet, and any fapiao tax cost if your employer reimburses housing.",
+        "Confirm early-termination / break-clause terms in writing before signing."
+      ],
+      "pitfalls_or_warnings": [
+        "非法二房东一旦跑路或遭原房东解约，租客不仅可能被原房东依法清退，且预付的 3 个月租金和押金极难追回。",
+        "口头微信聊天中房东随口答应的“随时可退”或“免收磨损费”若未写入合同补充条款，退房争议时极易扯皮。"
+      ],
+      "structured_facts": {
+        "common_upfront_payment_pattern": "押一付三 (1 month deposit + 3 months rent)",
+        "sublessor_term_zh": "二房东",
+        "chinese_text_prevails_in_bilingual_disputes": true,
+        "legal_advice_disclaimer": "Community informational tips only; not formal legal advice."
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/traveltochinamainland/comments/1uid2mv/finding_a_longterm_shanghai_apartment_under_5000/",
+          "publisher": "Reddit r/traveltochinamainland (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Discusses standard 押一付三 upfront structure, reputable agency platforms (Lianjia/Beike, Ziroom), and deposit protection tips."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/6uuley/renting_an_apartment/",
+          "publisher": "Reddit r/chinalife (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Community guide on verifying landlord ID against the property deed (房产证) and securing police registration."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1j7x3tl/foreigners_cant_rent_in_some_shared_apartments/",
+          "publisher": "Reddit r/chinalife (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Warns about landlords or unauthorized shared setups refusing foreigner police registration and advises confirming registration upfront."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.expat.student-teacher-longterm-sim-pitfalls",
+      "domain": "services_channels",
+      "subtopic": "expat_telecom",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "留学生/外教长期手机卡实名避坑：自营大厅、隐形合约期与换护照防停机",
+      "title_en": "Long-Term SIM Pitfalls for International Students & Foreign Teachers: Contracts, MRZ Name & Passport Renewal",
+      "summary_zh": "据 r/chinalife 留学生与外教群体实测总结，长期居华办理中国移动/联通/电信校园卡或普通套餐有三大隐形坑：一是非自营校园摊点/代理办卡常捆绑 1–2 年隐形合约期（合约期），提前毕业或离华解约须付高额违约金；二是柜员错录护照姓名空格导致无法绑定银行与 12306；三是换发新护照后未主动去营业厅更新实名信息，触发旧护照号失效自动停机并连带锁死银行与微信验证码。",
+      "summary_en": "International students and foreign teachers on r/chinalife flag three major long-term SIM pitfalls: (1) campus promo stalls or franchise agents bundling hidden 1–2 year contract lock-ins (合约期) with steep early-termination penalties; (2) clerks mistyping passport name spacing, breaking bank/12306 verification; and (3) sudden automatic SIM suspension after passport renewal if you fail to update your new passport number at a main carrier hall.",
+      "applicability": {
+        "who": "持 X1/X2 学生签、Z 工作签在中国高校、国际学校或企业长期学习工作的外籍人士",
+        "when": "新生报到/入职首次办卡、续约宽带捆绑套餐以及换领新护照后",
+        "conditions": [
+          "长期用卡应优先选择三大运营商直营大型营业厅（自营营业厅），明确要求无合约锁定期的按月常规套餐"
+        ],
+        "limitations": [
+          "本条目为外籍留学生与外教社区实操经验总结，具体校园卡资费、解约违约金规则及各省系统风控策略因运营商与地区而异"
+        ]
+      },
+      "actionable_steps_zh": [
+        "新生开学季警惕校门口流动推销摊点，优先携带护照原件前往正规大型“自营营业厅”开卡，当面确认：“套餐是否有合约期（合约期）？能否按月随时无违约金取消或降档？”",
+        "避免为了“免费送宽带/视频会员”盲目签署 12–24 个月捆绑协议，若学期或合同短于 2 年会面临高额解约赔款。",
+        "录入实名资料时盯紧柜员屏幕，确保英文姓名拼写、顺序及空格与护照机读区（MRZ）及银行卡完全一致。",
+        "在华期间一旦向本国使领馆换领了新护照（护照号变更）并办好新居留许可，立即在 1 周内携带新旧两本护照前往运营商自营营业厅手动更新实名档案，切勿等运营商系统自动核销旧护照直接停机。"
+      ],
+      "actionable_steps_en": [
+        "During campus orientation, skip unofficial pop-up stalls and open your line at a self-operated flagship carrier hall, explicitly asking: 'Is there any contract lock-in period (合约期), and can I cancel or downgrade month-to-month without penalty?'",
+        "Decline 'free broadband' or streaming bundles tied to 12–24 month contracts unless you are certain you will stay the entire term.",
+        "Verify the clerk enters your exact passport MRZ name spelling and spacing before completing facial capture.",
+        "Whenever you renew your passport in China, visit a flagship carrier hall within a week with both your old and new passports to migrate your real-name profile before automated checks suspend your SIM."
+      ],
+      "pitfalls_or_warnings": [
+        "最危险连锁反应：新护照换发后未及时去运营商更新实名 → 某天突遭停机 → 收不到银行和微信短信验证码 → 日常支付与网银全部瘫痪。",
+        "切勿用他人（如中国室友或中介）身份证代办手机卡，既违反实名制规定，后续解约、补卡、改套餐和银行三要素认证全都会被卡死。"
+      ],
+      "structured_facts": {
+        "common_hidden_contract_length_months": "12-24",
+        "passport_renewal_requires_carrier_update": true,
+        "recommended_hall_type_zh": "自营营业厅"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1y9dhhm/china_mobile_made_an_error_with_my_name_and_now/",
+          "publisher": "Reddit r/chinalife (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Illustrates how a carrier spelling/spacing error on a foreign passport name disrupts banking and digital payment verification."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/sxu5iy/anyone_else_get_this_text_from_their_phone_company/",
+          "publisher": "Reddit r/chinalife (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Expats warn about carrier real-name re-verification SMS alerts and abrupt SIM deactivation after passport renewals if not updated in-store."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1xu3ee7/cheapest_china_unicom_plan_to_keep_my_number/",
+          "publisher": "Reddit r/chinalife (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Covers carrier contract constraints and plan downgrades for foreign passport holders."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.expat.residence-permit-30day-and-work-card",
+      "domain": "services_channels",
+      "subtopic": "immigration_and_work_permit",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "Z/X1 签证入境 30 天内申办居留许可及“证卡融合”（工作许可集成社保卡）要点",
+      "title_en": "30-Day Residence Permit Rule After Z/X1 Arrival & Work Permit–Social Security Card Integration",
+      "summary_zh": "根据国家移民管理局（NIA）与人社部及上海官方指引，持 Z（工作）、X1（长期学习）等需办理居留证件的签证入境中国后，必须在入境之日起 30 日内备齐体检证明、24 小时住宿登记表及单位/高校证明向当地公安出入境管理部门申请《外国人居留许可》；同时中国已推行外国人工作许可证与社会保障卡“证卡融合集成”，取消传统实体外国人工作许可证卡片，改为通过电子社保卡及实体社保卡（如上海“聚英卡”）集成承载工作许可信息。（本条目仅为公开政务常识，不构成执业移民或法律建议。）",
+      "summary_en": "Under NIA rules, foreigners entering China on Z (work), X1 (long-term study), or other residence-convertible visas must apply for a Foreigner's Residence Permit at the local PSB Exit-Entry Administration within 30 days of arrival (with health check, 24-hour accommodation registration, and employer/university documents). Simultaneously, China has integrated the Foreigner's Work Permit into the Social Security Card system (phasing out standalone physical work permit cards in favor of the electronic Social Security Card and physical Join-in/Social Security cards). (Informational overview only; not formal immigration or legal advice.)",
+      "applicability": {
+        "who": "持 Z 签、X1 签、Q1 签、S1 签或 J1 签新抵华的外籍员工、外教、高层次人才及长期留学生",
+        "when": "入境后 30 日内首次申办居留许可，及居留许可到期前至少提前 30 日办理延期",
+        "conditions": [
+          "递交居留许可申请期间，护照原件将由出入境窗口暂收制证（一般 7–15 个工作日），期间凭出入境出具的《受理回执》可在中国境内正常乘高铁、国内航班及住酒店，但不可出境"
+        ],
+        "limitations": [
+          "免责声明：本条目仅为公开出入境与人社政策常识梳理，不构成移民代理或执业法律建议；签证类别转换、超期滞留或跨省换雇主请务必直接咨询属地出入境管理局或专业移民律师",
+          "电子社保卡与实体社保卡（如上海“聚英卡”/Join-in Card）申领流程因城市略有差异，须由用人单位 HR 同步在系统完成工作许可信息注册"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入境第 1 天即完成 24 小时临时住宿登记（酒店自动报或私人住宅 24h 内网报/去派出所），妥善保管登记表。",
+        "入境第 1 周内尽早预约并前往当地国际旅行卫生保健中心完成法定涉外健康体检（通常需空腹且出报告需数个工作日）。",
+        "配合雇主 HR 通过官方系统完成外国人工作许可信息登记，并在官方电子社保卡 App 下载绑定集成工作许可信息的电子社保卡（及按城市申领实体社保卡，如上海“聚英卡”）。",
+        "在入境满 30 天红线前（建议最迟第 20 天前）携带护照原件、住宿登记表、体检报告、单位公函及工作许可信息前往市/区出入境管理大厅递交居留许可申请，受理后妥善保管带照片的纸质《受理回执》。",
+        "日后每次居留许可延期，务必在原居留许可有效期届满前至少 30 日启动续签，切勿拖到最后一周。"
+      ],
+      "actionable_steps_en": [
+        "Complete your 24-hour Temporary Residence Registration immediately upon arrival and retain the official certificate.",
+        "Book your mandatory medical examination at the designated International Travel Healthcare Center within your first week (fasting required; reports take several business days).",
+        "Coordinate with your employer HR to register your digital work permit information under the integrated Social Security Card system and activate your electronic Social Security Card (plus physical Join-in/Social Security card where issued).",
+        "Submit your Residence Permit application at the local PSB Exit-Entry Administration well before Day 30 (ideally by Day 20) and keep the stamped yellow/white Acceptance Receipt while your passport is being processed.",
+        "Start future residence permit renewals at least 30 days prior to expiration."
+      ],
+      "pitfalls_or_warnings": [
+        "超过入境 30 天未提交居留许可申请即构成非法居留，面临每日罚款甚至遣返风险，务必预留体检出报告与材料补正的缓冲时间。",
+        "护照送交出入境办证期间切勿预订国际航班出境；境内乘火车/飞机/住酒店须随身携带出入境盖章的原件受理回执。"
+      ],
+      "structured_facts": {
+        "residence_permit_application_deadline_days": 30,
+        "recommended_renewal_lead_days": 30,
+        "standalone_physical_work_permit_phased_out": true,
+        "integrated_card_system": "Electronic & Physical Social Security Card (证卡融合 / Join-in Card)",
+        "legal_advice_disclaimer": "Informational overview only; not formal immigration or legal advice."
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147423/n147478/n147715/c158270/content.html",
+          "publisher": "National Immigration Administration (NIA)",
+          "tier": "S1",
+          "excerpt": "Official NIA guide detailing the 30-day statutory deadline to apply for a Foreigner's Residence Permit after entering on residence-convertible visas."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-joinincard/index.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Shanghai portal detailing the integration of the Foreigner's Work Permit into China's electronic and physical Social Security Card (Join-in Card)."
+        },
+        {
+          "url": "https://www.china-briefing.com/news/foreigners-work-permit-china-latest-changes/",
+          "publisher": "China Briefing (Dezan Shira & Associates)",
+          "tier": "S2",
+          "excerpt": "Explains China's nationwide MHRSS integration of the Foreigner's Work Permit into the Social Security Card framework."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.expat.post-renewal-passport-address-updates",
+      "domain": "services_channels",
+      "subtopic": "lifecycle_sync",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "换新护照、搬家或续签后“公安 + 银行 + 运营商 + 支付”同步更新清单",
+      "title_en": "Post-Renewal & Moving Synchronization Checklist: Police, Banks, Telecom & Mobile Wallets",
+      "summary_zh": "据在华常驻外籍社区广泛总结，外籍人士最常见的“生活系统连环锁死”发生在换发新护照（护照号变化）、续签居留许可或搬家后只更新了一处而漏改其他机构。换领新护照后必须按先后顺序依次同步更新：24h 派出所住宿登记 → 出入境居留许可转移 → 手机运营商自营厅 → 中国各开户银行网点 → 支付宝/微信/12306/个税 App，防止银行账户被冻结或手机卡遭停机。（本条目为生活办事顺序参考，不构成法律建议。）",
+      "summary_en": "Experienced expats on r/chinalife emphasize that passport renewals (which change your passport number), visa renewals, or apartment moves trigger cascading lockouts unless updated across every linked system in sequence: 24-hour police registration → PSB residence permit transfer → telecom flagship hall → Chinese bank branches → Alipay/WeChat/12306/IIT app. Skipping bank or telecom updates risks sudden account freezes or SIM deactivation. (Informational checklist only; not formal legal advice.)",
+      "applicability": {
+        "who": "在华长期生活期间换发新护照、换发居留许可或搬换住址的外籍人士",
+        "when": "领到新护照、新居留贴纸或搬入新公寓后的 24 小时至 2 周内",
+        "conditions": [
+          "去银行与运营商更新新护照号时，务必同时携带新护照原件与已剪角/作废的旧护照原件，以及出入境或使领馆衔接证明（如有）"
+        ],
+        "limitations": [
+          "本条目为社区长期生活排障顺序总结，具体银行是否允许跨支行更新护照号或必须回原开户支行因各行规定而异"
+        ]
+      },
+      "actionable_steps_zh": [
+        "第 1 步（24 小时内）：取得新护照、新居留许可或搬入新住址后，24 小时内立即重新办理《境外人员临时住宿登记表》。",
+        "第 2 步（10 日内/依法限期）：如换发新护照，在法定期限内（一般自领取新护照起 10 日内，以属地出入境规定为准）向公安出入境部门申请将有效居留许可转移/换发至新护照，并同步通知单位 HR 更新工作许可与个税档案。",
+        "第 3 步（紧接着办）：携带新、旧两本护照前往中国移动/联通/电信自营营业厅更新实名护照号，防止旧证件号过期触发自动停机。",
+        "第 4 步（紧接着办）：携带新、旧两本护照与银行卡前往中国各开户银行网点更新客户身份有效期及新护照号，避免银行反洗钱系统因原护照过期而暂停网银和快捷支付。",
+        "第 5 步（线上完成）：在支付宝、微信支付、铁路 12306 与个人所得税 App 内核对或更新新护照信息，并测试一笔小额支付确认通路全部畅通。"
+      ],
+      "actionable_steps_en": [
+        "Step 1 (Within 24 hours): Re-file your Temporary Residence Registration online or at your local police station whenever you get a new passport, new residence permit, or new address.",
+        "Step 2 (Promptly per PSB deadline): Transfer your valid residence permit to your new passport at the PSB Exit-Entry Administration (typically within 10 days of receiving a new passport—verify local PSB deadline) and notify HR to update your work permit and IIT payroll record.",
+        "Step 3: Bring both old and new passports to your telecom carrier's flagship business hall to migrate your real-name SIM record before automated deactivation.",
+        "Step 4: Bring both old and new passports plus debit cards to each Chinese bank branch to update your passport number and expiry date before AML rules freeze mobile/card transfers.",
+        "Step 5: Update passport details in Alipay, WeChat Pay, Railway 12306, and the IIT app, then run a small test transaction."
+      ],
+      "pitfalls_or_warnings": [
+        "旧护照剪角作废后千万不要收进仓库或寄回老家——在华跑银行、社保、税务和运营商做新旧护照关联核验时，柜员几乎都会要求同时查验旧护照原件。",
+        "部分银行在原护照到期日次日即自动冻结非柜面交易（含支付宝/微信扣款），建议在旧护照到期前及新护照到手后第一时间完成银行证件展期。"
+      ],
+      "structured_facts": {
+        "bring_both_old_and_new_passports": true,
+        "recommended_update_sequence": [
+          "24h Police Registration",
+          "PSB Residence Permit & Employer HR/Work Permit",
+          "Telecom Flagship Hall",
+          "Chinese Bank Branches",
+          "Alipay / WeChat / 12306 / IIT App"
+        ],
+        "legal_advice_disclaimer": "Informational checklist only; not formal legal or immigration advice."
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/sxu5iy/anyone_else_get_this_text_from_their_phone_company/",
+          "publisher": "Reddit r/chinalife (Community Experience)",
+          "tier": "S3",
+          "excerpt": "Expats document needing to proactively update telecom and banking real-name records with old and new passports to avoid abrupt service blocks."
+        },
+        {
+          "url": "https://www.china-briefing.com/news/temporary-residence-registration-in-china-a-guide-for-foreign-residents-and-visitors/",
+          "publisher": "China Briefing (Dezan Shira & Associates)",
+          "tier": "S2",
+          "excerpt": "Notes re-registration triggers including new passports, updated residence permits, address changes, and re-entries into China."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "services_channels.expat.12345-hotline-dispute-channels",
+      "domain": "services_channels",
+      "subtopic": "public_services_and_disputes",
+      "cities": [
+        "shanghai",
+        "beijing",
+        "guangzhou",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "12345 政务服务便民热线多语种维权与租房/消费纠纷转办渠道",
+      "title_en": "Using China's 12345 Multilingual Citizen Service Hotline for Housing, Deposit & Consumer Disputes",
+      "summary_zh": "12345 是中国各主要城市的非紧急政务便民与投诉总热线（上海、北京均设 24 小时多语种英文专席，整合了原 12315 消费者维权转办通道）。外籍旅客或常驻人士如遇房东无故拒退押金、黑中介违约、商家欺客消费纠纷或公共服务疑难，可直接致电 `12345`（外地号加拨区号如 `021-12345`、`010-12345`）立案派单至住建局或市场监管局调解处理；若遇人身安全威胁或非法撬锁强行驱逐，须立即拨打 `110` 报警。（本条目为公共服务指引，不构成执业法律建议。）",
+      "summary_en": "China's 12345 Citizen Service Hotline is the primary non-emergency government inquiry and dispute-routing channel nationwide, featuring 24/7 English and multilingual support in major hubs like Shanghai and Beijing (and integrating 12315 consumer protection referrals). Foreigners facing deposit withholding, rental agency disputes, or unfair consumer practices can call 12345 (prefix with city code such as 021-12345 or 010-12345 if dialing from out of town) to generate an official work order to local housing or market supervision bureaus. For urgent safety threats or illegal lockouts, call 110 police immediately. (Informational overview only; not formal legal advice.)",
+      "applicability": {
+        "who": "在华遭遇租房押金争议、物业问题、消费维权或政务咨询需求的短期旅客与外籍居民",
+        "when": "非紧急民事/消费纠纷需要政府部门介入调解或查处时（24 小时可拨打）",
+        "conditions": [
+          "拨打前先整理好合同、支付凭证、商户准确中文名称与地址及微信沟通记录截图",
+          "外地手机卡或跨市拨打需加拨所在城市区号（北京 010、上海 021、广州 020、成都 028）"
+        ],
+        "limitations": [
+          "免责声明：12345 属于行政投诉转办与调解桥梁，不能替代人民法院诉讼或执业律师法律代理；本条目不构成法律建议",
+          "部分城市 12345 微信/政务小程序端要求大陆身份证实名登录，外籍护照用户直接拨打语音电话请求英文坐席通常最顺畅",
+          "三四线城市 12345 英文坐席覆盖率不如京沪，建议可请懂中文的朋友协助接听或准备简洁中文事件概要"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在当地直接拨打 `12345`（若使用外省市号码则加拨区号，如上海 `021-12345`、北京 `010-12345`、广州 `020-12345`），按语音提示转接 English 英文服务。",
+        "清晰说明事发区县、涉事房屋地址或商家完整中文名、诉求金额及核心经过，并记下坐席提供的工单编号（Work Order Number）。",
+        "保持电话畅通以便辖区住房保障/房屋管理局、街道办事处或市场监督管理局工作人员回访核实材料（按要求补充合同或转账截图）。",
+        "如遇房东擅自换锁、砸门威胁或人身财物紧急侵害，切勿只等 12345 派单，立即拨打 `110` 报警并留存报警回执。"
+      ],
+      "actionable_steps_en": [
+        "Dial 12345 locally (or prefix the city area code if using an out-of-city SIM: 021-12345 Shanghai, 010-12345 Beijing, 020-12345 Guangzhou) and select English service.",
+        "Provide the district, exact Chinese address or merchant name, dispute amount, and key facts, and record your official work order number.",
+        "Keep your phone reachable for follow-up calls from the district Housing Authority, sub-district mediation office, or Market Supervision Administration, and prepare lease/payment screenshots.",
+        "For immediate physical safety threats, harassment, or illegal lockouts, dial 110 (police) immediately rather than waiting for 12345 routing."
+      ],
+      "pitfalls_or_warnings": [
+        "12345 受理后一般通过属地部门开展行政调解或执法检查；若对方拒不接受行政调解，重大经济纠纷仍需依法向人民法院提起民事诉讼或咨询中国执业律师。",
+        "切勿在缺乏合同、收据或转账记录的情况下口头投诉，完整书面/电子证据链决定调解成功率。"
+      ],
+      "structured_facts": {
+        "citizen_service_hotline": "12345",
+        "emergency_police_hotline": "110",
+        "city_area_codes": {
+          "beijing": "010",
+          "shanghai": "021",
+          "guangzhou": "020",
+          "chengdu": "028"
+        },
+        "multilingual_24_7_confirmed_cities": [
+          "shanghai",
+          "beijing"
+        ],
+        "legal_advice_disclaimer": "Informational overview only; not formal legal advice."
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en/20231223/7b8359d283634bd99b4e7a2c5a89314c.html",
+          "publisher": "International Services Shanghai (english.shanghai.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official guide to Shanghai's 24/7 multilingual 12345 public service hotline for foreign residents and visitors."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/quickguideservices/consumerrights/fileacomplaintbycalling/202312/t20231225_3509706.html",
+          "publisher": "Beijing Municipal Government Official Portal (english.beijing.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official Beijing guide on calling 12345 in foreign languages to file consumer and service complaints."
+        },
+        {
+          "url": "https://english.www.gov.cn/news/202412/06/content_WS675265f7c6d0868f4e8edb78.html",
+          "publisher": "The State Council of the PRC (english.www.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official report highlighting Beijing's 24/7 12345 multilingual service across English and other major international languages."
+        },
+        {
+          "url": "https://chengdu.mfa.gov.sg/mission-updates/psa-12345-hotline/",
+          "publisher": "Consulate-General of Singapore in Chengdu (MFA Singapore)",
+          "tier": "S2",
+          "excerpt": "Consular public service advisory explaining how foreign nationals use the 12345 hotline for local inquiries and consumer/public service issues."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

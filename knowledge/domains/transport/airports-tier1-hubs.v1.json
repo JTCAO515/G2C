@@ -1,0 +1,1287 @@
+{
+  "version": 1,
+  "domain": "transport",
+  "pack_id": "kb06-airports-tier1-hubs",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "transport.airport.pvg.arrival-and-city-transfer",
+      "domain": "transport",
+      "subtopic": "airport_arrival_transfer",
+      "cities": ["shanghai"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海浦东国际机场（PVG）国际到达进城：磁悬浮、市域机场线、地铁2号线与深夜夜宵巴士",
+      "title_en": "Shanghai Pudong Airport (PVG) City Transfers: Maglev, Airport Link Line, Metro Line 2 & Late-Night Bus",
+      "summary_zh": "浦东机场（PVG）距离上海市中心约40公里，白天可通过磁悬浮（约8分钟至龙阳路，单程50元、凭当日机票40元）、市域机场线（约40分钟直达虹桥2号航站楼，全程26元）或地铁2号线（约60–75分钟至人民广场）进城；22:30后轨道陆续停运，深夜国际到达可乘23:00起发的守航夜宵线（T1 23:00 / T2 23:05起至末班航班后45分钟，16–34元）或正规出租车/网约车。",
+      "summary_en": "Shanghai Pudong Airport (PVG, ~40 km east of downtown) connects to the city by Maglev (~8 min to Longyang Rd, CNY 50 or CNY 40 with same-day flight ticket), the Airport Link Line (~40 min direct to Hongqiao T2, CNY 26 full fare), and Metro Line 2 (~60–75 min to People's Square). After rail closes around 22:15–23:00, late-night arrivals rely on the Overnight Airport Bus (starting 23:00 T1 / 23:05 T2 until 45 min after the last flight, CNY 16–34) or official taxis/DiDi.",
+      "applicability": {
+        "who": "经上海浦东国际机场 T1 / T2 国际及港澳台到达的旅客",
+        "when": "全天（轨道交通覆盖约 06:00–22:30，守航夜宵线覆盖 23:00 至末班航班结束后 45 分钟）",
+        "conditions": [
+          "磁悬浮单程 40 元优惠须出示当日登机牌或机票凭证",
+          "市域机场线共设 7 站（浦东1号2号航站楼—上海国际旅游度假区—康桥东—三林南—景洪路—中春路—虹桥2号航站楼），适合前往迪士尼或虹桥枢纽"
+        ],
+        "limitations": [
+          "地铁2号线全程末班车与区段末班车时刻随运行图微调，22:00 后抵港旅客需以现场站厅屏显为准",
+          "守航夜宵线发车间隔约 45 分钟，客满可能提前发车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入境提取行李后，按航站楼中央连廊标识前往交通中心（连接 T1 与 T2 的磁悬浮、地铁2号线及市域机场线站厅）。",
+        "赶时间进浦西/陆家嘴且在 07:02–21:42 之间：选磁悬浮至龙阳路（8分钟），出示当日登机牌享 40 元单程票，再换乘地铁 2/7/16/18 号线。",
+        "前往虹桥枢纽（高铁/虹桥T2）或上海迪士尼且在 06:00–22:15 之间：直接乘坐市域机场线（每约15分钟一班，全程约40分钟、最高票价26元）。",
+        "预算优先且在 22:15 前抵达：乘地铁 2 号线直达陆家嘴、南京东路、人民广场及静安寺（约60–75分钟，4–9元）。",
+        "22:30 后出关：步行至 B1/到达层巴士售票点购买守航夜宵线车票（T1 23:00 / T2 23:05 起发，经停龙阳路、世纪大道、人民广场、静安寺至虹桥东交通中心），或按官方标识前往出租车排队区/网约车停车楼上客点。"
+      ],
+      "actionable_steps_en": [
+        "After immigration and baggage claim, follow signs to the central transport walkway linking T1 and T2 for Maglev, Metro Line 2, and the Airport Link Line.",
+        "For speed into Pudong/Puxi between 07:02 and 21:42: take the Maglev to Longyang Road (~8 min; show same-day boarding pass for CNY 40 instead of CNY 50), then transfer to Metro Lines 2, 7, 16, or 18.",
+        "For Hongqiao Hub (HSR/SHA T2) or Shanghai Disney between 06:00 and 22:15: board the Airport Link Line (~15 min intervals, ~40 min end-to-end, CNY 26 full fare).",
+        "For budget direct downtown access before ~22:15: take Metro Line 2 straight to Lujiazui, East Nanjing Road, People's Square, and Jing'an Temple (~60–75 min, CNY 4–9).",
+        "After 22:30: buy a ticket for the Overnight Airport Bus (starts 23:00 T1 / 23:05 T2, stops at Longyang Rd, Century Ave, People's Square, Jing'an Temple, and Hongqiao East Transport Center; CNY 16–34) or follow official signs to the taxi rank or designated DiDi garage."
+      ],
+      "pitfalls_or_warnings": [
+        "磁悬浮 21:42 从浦东发末班车，仅到龙阳路而非市中心，换乘地铁 2 号线仍需二次过安检/检票。",
+        "市域机场线东端覆盖 PVG T1/T2，西端仅接虹桥 T2 与虹桥火车站，去虹桥 T1 需再乘地铁 10 号线或免费摆渡车。",
+        "深夜 23:00 后切勿听信到达厅内拉客人员，仅使用官方守航巴士、正规出租车排队通道或支付宝/微信内滴滴网约车。"
+      ],
+      "structured_facts": {
+        "iata": "PVG",
+        "distance_to_downtown_km": 40,
+        "maglev": {
+          "hours_from_pvg": "07:02-21:42",
+          "hours_from_longyang_rd": "06:45-21:40",
+          "duration_min": 8,
+          "fare_standard_cny": 50,
+          "fare_with_same_day_flight_cny": 40,
+          "fare_roundtrip_7day_cny": 80,
+          "fare_vip_oneway_cny": 100
+        },
+        "airport_link_line": {
+          "hours_from_pvg": "06:00-22:15",
+          "hours_from_hongqiao_t2": "05:45-22:00",
+          "headway_min": 15,
+          "duration_min": 40,
+          "fare_min_cny": 4,
+          "fare_full_cny": 26,
+          "stations_count": 7
+        },
+        "metro_line_2": {
+          "approx_hours": "06:00-22:30",
+          "duration_to_peoples_square_min": "60-75",
+          "fare_range_cny": "4-9"
+        },
+        "night_bus": {
+          "start_time_t1": "23:00",
+          "start_time_t2": "23:05",
+          "end_rule": "45 minutes after the last arriving flight",
+          "headway_min": 45,
+          "fare_range_cny": "16-34"
+        },
+        "airport_hotline": null
+      },
+      "sources": [
+        {
+          "url": "https://english.pudong.gov.cn/chinashftz/2025-01/02/c_1062367.htm",
+          "publisher": "Shanghai Pudong New Area Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Airport Link Line full journey fare 26 yuan (starting at 4 yuan), ~40 minutes at up to 160 km/h across 7 stations between Hongqiao T2 and Pudong T1 & T2."
+        },
+        {
+          "url": "https://cmp.whlyj.sh.gov.cn/CMPEN/news_view.ac?id=647a71c88d0043e181abdded7b137bb5",
+          "publisher": "Shanghai Municipal Administration of Culture and Tourism",
+          "tier": "S1",
+          "excerpt": "Extended Shanghai Airport Link Line operating hours with approximately 15-minute intervals."
+        },
+        {
+          "url": "https://english.pudong.gov.cn/2017-07/19/c_84852_2.htm",
+          "publisher": "Shanghai Pudong New Area Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Shanghai Maglev connects Pudong International Airport directly to Longyang Road Metro Station in under 8 minutes."
+        },
+        {
+          "url": "https://www.shanghai-airport.com/bus.php",
+          "publisher": "Shanghai Airport Transport Guide",
+          "tier": "S3",
+          "excerpt": "Pudong Airport Night Bus starts at 23:00 (T1) and 23:05 (T2) until 45 minutes after the last arriving flight, fares CNY 16–34."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.metro_line_2.approx_hours",
+        "structured_facts.airport_hotline"
+      ]
+    },
+    {
+      "id": "transport.airport.pvg.luggage-storage-and-terminals",
+      "domain": "transport",
+      "subtopic": "airport_luggage_storage",
+      "cities": ["shanghai"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海浦东机场（PVG）经核实航站楼行李寄存点、24小时柜台与地铁智能柜",
+      "title_en": "Shanghai Pudong Airport (PVG) Verified Terminal Luggage Storage Locations, 24h Counter & Metro Lockers",
+      "summary_zh": "上海政府外事及入境服务官方指引核实：浦东机场 T1（出发3楼4–5号门间、到达1楼7号门对面，06:00–24:00）与 T2（出发3楼A岛附近24小时营业、到达2楼国际到达2A出口旁06:00–24:00）均设有陆侧人工行李寄存点；所有寄存行李须过X光安检并凭护照登记。此外龙阳路等主要上海地铁换乘站也配备智能寄存柜。",
+      "summary_en": "Verified via Shanghai Municipal Government official inbound guides: PVG operates staffed landside luggage storage in T1 (3F Departures between Doors 4–5 and 1F Arrivals opposite Door 7, 06:00–24:00) and T2 (3F Departures near Check-in Island A open 24 hours; 2F Arrivals beside International Arrivals Exit 2A, 06:00–24:00). Passport registration and X-ray screening are mandatory. Smart lockers are also available at key Shanghai Metro interchanges such as Longyang Road.",
+      "applicability": {
+        "who": "在浦东机场中转、过境免签短途进城或早到/晚离的旅客",
+        "when": "T2 出发层 A 岛柜台 24 小时开放；其余 3 处人工柜台一般为 06:00–24:00",
+        "conditions": [
+          "全部 4 处航站楼官方人工寄存点均位于安检前公共陆侧区域",
+          "必须携带有效护照原件登记，并配合行李 X 光安检"
+        ],
+        "limitations": [
+          "具体按件/尺寸分档费率参考约 25–50 元/24小时（来自非官方旅游资料，须以现场柜台价目表为准）",
+          "24:00 后抵达 T1 的旅客若需寄存，需步行至 T2 出发层 A 岛 24 小时柜台"
+        ]
+      },
+      "actionable_steps_zh": [
+        "T1 到达旅客（06:00–24:00）：出关后在 1 楼到达厅找到 7 号门对面行李寄存处；出发旅客前往 3 楼 4–5 号门之间柜台。",
+        "T2 到达旅客（06:00–24:00）：在 2 楼国际到达 2A 出口旁直接寄存；若在凌晨 00:00–06:00 需要寄存或取件，请乘电梯上至 T2 3 楼出发厅 A 值机岛旁 24 小时柜台。",
+        "办理寄存时主动出示护照原件，将行李通过柜台 X 光机安检，妥善保存纸质取件凭单（支持支付宝、微信支付及现金）。",
+        "若计划乘磁悬浮到市区再轻装游玩，也可在龙阳路、人民广场、南京东路、陆家嘴、静安寺等上海地铁站内使用小铁/丰巢智能寄存柜。"
+      ],
+      "actionable_steps_en": [
+        "T1 arrivals (06:00–24:00): use the left-luggage counter on 1F Arrivals opposite Door 7; departing passengers use 3F Departures between Doors 4 and 5.",
+        "T2 arrivals (06:00–24:00): use the counter on 2F next to International Arrivals Exit 2A; between 00:00 and 06:00, take the elevator to T2 3F Departures near Check-in Island A (24-hour counter).",
+        "Present your original passport, pass every bag through X-ray security screening, and retain the claim receipt; Alipay, WeChat Pay, and cash are accepted.",
+        "Alternatively, ride the Maglev/Metro into the city and use smart lockers (XiaoIron / Hive Box mini-programs) at Longyang Road, People's Square, East Nanjing Road, Lujiazui, or Jing'an Temple metro stations."
+      ],
+      "pitfalls_or_warnings": [
+        "T1 柜台与 T2 到达层柜台午夜 24:00 关门，切勿把过夜取件寄存在非 24 小时点位导致次日凌晨无法取包。",
+        "严禁寄存易燃易爆物品、违禁品或未标明容量的破损锂电池，寄存前须现场过 X 光机。"
+      ],
+      "structured_facts": {
+        "iata": "PVG",
+        "counters": [
+          {
+            "terminal": "T1",
+            "location": "1F Arrivals Hall, opposite Door 7 (landside)",
+            "hours": "06:00-24:00"
+          },
+          {
+            "terminal": "T1",
+            "location": "3F Departures Hall, between Doors 4 and 5 (landside)",
+            "hours": "06:00-24:00"
+          },
+          {
+            "terminal": "T2",
+            "location": "2F Arrivals Hall, next to International Arrivals Exit 2A (landside)",
+            "hours": "06:00-24:00"
+          },
+          {
+            "terminal": "T2",
+            "location": "3F Departures Hall, near Check-in Island A (landside)",
+            "hours": "24/7"
+          }
+        ],
+        "reference_rate_range_cny_per_24h": "25-50 (unverified exact official tariff tiers)",
+        "official_exact_tariff_table": null,
+        "id_required": "Original passport",
+        "xray_required": true
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html",
+          "publisher": "Shanghai Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "PVG T1 (1F Arrivals opposite Door 7, 3F Departures between Doors 4-5, 06:00-24:00) and T2 (2F Arrivals next to Exit 2A, 06:00-24:00; 3F Departures near Island A, 24 hours)."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-EasyShanghai/20240726/03e801d21cbf4b12b5cbf898fd71f05e.html",
+          "publisher": "Shanghai Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Shanghai Metro self-service smart lockers (XiaoIron and Hive Box) available at Longyang Road, Hongqiao Airport T2, Hongqiao Railway Station, People's Square, East Nanjing Road, Lujiazui, and Jing'an Temple."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.official_exact_tariff_table"
+      ]
+    },
+    {
+      "id": "transport.airport.sha.arrival-terminals-and-storage",
+      "domain": "transport",
+      "subtopic": "airport_arrival_transfer",
+      "cities": ["shanghai"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海虹桥国际机场（SHA）T1/T2 隔离提醒、市域机场线接浦东与行李寄存",
+      "title_en": "Shanghai Hongqiao Airport (SHA): T1 vs T2 Separation, PVG Airport Link Line & Luggage Storage",
+      "summary_zh": "虹桥机场 T1（主营国际/港澳台短途如日韩港台航线及春秋航空）与 T2（主营国内干线并直连虹桥火车站）分处跑道东西两侧，无法步行互通，必须乘免费摆渡车或地铁10号线（2站）。T2 站可乘市域机场线 40 分钟（26元）直达浦东机场；T1 出发层 6 号门对面还为符合过境免签政策的旅客提供单件最多72小时免费寄存服务。",
+      "summary_en": "Hongqiao Airport T1 (handling international/regional flights such as Japan, Korea, HK/Macau/Taiwan plus Spring Airlines) and T2 (domestic mainline flights, directly attached to Hongqiao Railway Station) sit on opposite sides of the airfield with NO pedestrian walkway; transfer via free airport shuttle or Metro Line 10 (2 stops). T2 connects to PVG via the Airport Link Line (~40 min, CNY 26). T1 also offers free 1-piece transit luggage storage (up to 72h) for eligible visa-free transit travelers.",
+      "applicability": {
+        "who": "由虹桥 T1 国际/区域航班抵港、或在虹桥 T2 与虹桥高铁站/浦东机场间联程中转的旅客",
+        "when": "全年全天（市域机场线 T2 发车 05:45–22:00；地铁10号线/2号线覆盖常规运营时段）",
+        "conditions": [
+          "T1 仅通地铁 10 号线；T2 通地铁 2 号线、10 号线、市域机场线且室内步行 10–15 分钟直达虹桥火车站",
+          "T1 免费 72 小时单件寄存仅限符合中国过境免签条件的旅客（需出示护照及临时入境许可）"
+        ],
+        "limitations": [
+          "SHA T1 与 T2 之间切勿预留过短中转时间，需计入提取行李、摆渡或地铁换乘及二次值机安检",
+          "T1/T2 付费寄存点具体营业起止及精确价格档位随航季微调"
+        ]
+      },
+      "actionable_steps_zh": [
+        "降落前务必核对航站楼：飞往/来自东京羽田、首尔金浦、台北松山、香港、澳门的航班大多在 T1，国内干线多在 T2。",
+        "T1 进城：直接下楼乘地铁 10 号线直达新天地、豫园、南京东路；若要去 T2 或虹桥火车站，乘坐地铁 10 号线坐 2 站，或乘陆侧免费航站楼摆渡巴士。",
+        "T2 转浦东机场（PVG）：在 05:45–22:00 之间步行至市域机场线虹桥2号航站楼站，约 40 分钟（26元）直达浦东 T1/T2。",
+        "行李寄存：符合过境免签政策的 T1 旅客可前往出发层 6 号门对面行李服务中心申请免费 1 件寄存（最长 72 小时）；常规付费寄存可使用 T1/T2 人工柜台，或在 T2 与虹桥火车站连廊及地铁站使用智能寄存柜。"
+      ],
+      "actionable_steps_en": [
+        "Verify your terminal before arrival: regional international flights (e.g., Tokyo Haneda, Seoul Gimpo, Taipei Songshan, HK, Macau) typically use T1, while most domestic flights use T2.",
+        "From T1 to downtown: take Metro Line 10 directly to Xintiandi, Yuyuan Garden, and East Nanjing Road. To reach T2 or Hongqiao Railway Station, ride Metro Line 10 (2 stops) or board the free inter-terminal shuttle bus.",
+        "From T2 to Pudong Airport (PVG): between 05:45 and 22:00, take the Airport Link Line (~40 min, CNY 26 full fare) directly to PVG T1/T2.",
+        "For luggage storage: eligible visa-free transit passengers at T1 can use the free single-piece storage (up to 72h) opposite Gate 6 on the Departure Floor; regular passengers can use paid T1/T2 counters or smart lockers in the T2–Hongqiao Railway Station corridor and metro stations."
+      ],
+      "pitfalls_or_warnings": [
+        "虹桥 T1 与 T2 隔着跑道，绝对无法步行穿越，打车或滴滴前往虹桥机场时务必在目的地明确标注“1号航站楼”或“2号航站楼”。",
+        "市域机场线末班车 22:00 从虹桥 T2 发车，错过后跨场去浦东只能乘夜间巴士或打车（约 50–70 分钟）。"
+      ],
+      "structured_facts": {
+        "iata": "SHA",
+        "t1_t2_walkable": false,
+        "t1_t2_transfer_options": ["Free inter-terminal shuttle bus", "Metro Line 10 (2 stops)"],
+        "metro_lines": {
+          "t1": ["Line 10"],
+          "t2": ["Line 2", "Line 10", "Airport Link Line"]
+        },
+        "airport_link_to_pvg": {
+          "station": "Hongqiao Airport Terminal 2",
+          "hours": "05:45-22:00",
+          "duration_min": 40,
+          "fare_cny": 26
+        },
+        "luggage_storage": {
+          "t1_free_transit": "Departure Floor opposite Gate 6 (1 piece, up to 72h for eligible visa-free transit passengers)",
+          "t1_paid_hours_approx": "07:00-20:30",
+          "t2_paid_location": "1F Arrivals opposite Gate 1 + T2-HSR corridor & Metro smart lockers",
+          "paid_exact_tariff_table": null
+        },
+        "late_night_metro_last_train": null
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-EasyShanghai/20240726/03e801d21cbf4b12b5cbf898fd71f05e.html",
+          "publisher": "Shanghai Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Hongqiao Airport T2 and Hongqiao Railway Station metro connections (Lines 2/10/17) and self-service smart lockers."
+        },
+        {
+          "url": "https://english.pudong.gov.cn/chinashftz/2025-01/02/c_1062367.htm",
+          "publisher": "Shanghai Pudong New Area Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Shanghai Airport Link Line links Hongqiao Airport Terminal 2 directly with Pudong Airport T1/T2 in ~40 minutes for 26 yuan."
+        },
+        {
+          "url": "https://www.meet-in-shanghai.net/en/traffic/hai-guide-how-to-use-hongqiao-airports-new-free-luggage-storage-service-455053/",
+          "publisher": "Shanghai Municipal Administration of Culture and Tourism (Meet-in-Shanghai)",
+          "tier": "S1",
+          "excerpt": "Complimentary single-piece luggage storage (up to 72 hours) for eligible visa-free transit passengers at Hongqiao Airport T1 Departure Floor opposite Gate 6."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.luggage_storage.paid_exact_tariff_table",
+        "structured_facts.late_night_metro_last_train"
+      ]
+    },
+    {
+      "id": "transport.airport.pek.arrival-express-and-night",
+      "domain": "transport",
+      "subtopic": "airport_arrival_transfer",
+      "cities": ["beijing"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京首都国际机场（PEK）首都机场线时刻、25元票价与深夜机场巴士进城",
+      "title_en": "Beijing Capital Airport (PEK): Capital Airport Express Timetable, CNY 25 Fare & Night Buses",
+      "summary_zh": "首都国际机场（PEK）国际航班主要停靠 T3 与 T2。首都机场线单程统一票价 25 元，约 16–20 分钟直达三元桥（换10/12号线）、东直门（换2/13号线）及北新桥（换5号线），支持境外 Visa/Mastercard/JCB/AmEx 拍卡进站；T3 进城末班车约 22:52、T2 约 23:10。错过末班后可乘公主坟夜班线（00:00起至末班航班）或正规出租车/滴滴。",
+      "summary_en": "Beijing Capital Airport (PEK, Terminals 2 and 3) connects to downtown via the Capital Airport Express (CNY 25 flat fare, ~16–20 min to Sanyuanqiao, Dongzhimen, and Beixinqiao; accepts foreign contactless Visa/Mastercard/JCB/AmEx cards at turnstiles). Last inbound trains depart around 22:52 from T3 and 23:10 from T2. After rail closes, overnight airport buses (such as the Gongzhufen Night Line starting at 00:00 until final flights) and 24/7 taxis/DiDi serve arrivals.",
+      "applicability": {
+        "who": "经北京首都国际机场 T2 或 T3 抵达并前往北京市区的旅客",
+        "when": "首都机场线约 06:22–23:10；夜班机场巴士覆盖午夜至末班航班抵达",
+        "conditions": [
+          "T3 机场线站台位于 3 号停车楼（GTC）2 层；T2 站台位于地下 2 层（B2）",
+          "可直接刷境外非接触式 Visa / Mastercard / JCB / AmEx 银行卡或支付宝/微信乘车码过闸"
+        ],
+        "limitations": [
+          "首都机场线为环线单向停靠（进城方向先 T3 后 T2，去机场方向先 T2 后 T3），上车前留意终点方向",
+          "夜班机场巴士线路和发车间隔（部分路线约 2 小时或客满发车）随客流调整，须在到达厅巴士柜台核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "T3 国际抵达旅客（停靠 T3-E 卫星厅）：先乘免费捷运小火车（APM）至 T3-C 主楼办理入境、提行李和海关查验，全程通常需 40–75 分钟。",
+        "在 22:45（T3）或 23:05（T2）前出关：按“机场快轨 / Airport Express”标识前往 T3 3号停车楼2层或 T2 B2 层，直接用境外非接触式银行卡或乘车码拍卡进站（25元）。",
+        "在三元桥站（换10号线去国贸/三里屯）、东直门站（换2/13号线）或北新桥站（换5号线）换乘市区地铁（注意市区地铁末班车多在 23:00–23:30）。",
+        "23:10 后出关：在到达层巴士售票柜台确认公主坟/西单等夜班线发车时间，或直接沿黄色官方标识步行至室外正规出租车排队通道/指定网约车停车楼上客区。"
+      ],
+      "actionable_steps_en": [
+        "If arriving at T3-E (international concourse), ride the automated people mover (APM) to T3-C for immigration, baggage claim, and customs (budget 40–75 minutes).",
+        "If clearing customs before ~22:45 (T3) or ~23:05 (T2), follow signs for 'Airport Express' (T3 Parking Garage 3 Level 2; T2 Level B2) and tap a contactless Visa/Mastercard/JCB/AmEx card or transit QR code (CNY 25).",
+        "Transfer at Sanyuanqiao (Line 10), Dongzhimen (Lines 2/13), or Beixinqiao (Line 5), keeping in mind downtown subway lines mostly close around 23:00–23:30.",
+        "After 23:10, check the arrival-hall bus counter for overnight lines (e.g., Gongzhufen Night Line from 00:00) or follow official yellow signage to the regulated taxi stand or designated DiDi pickup garage."
+      ],
+      "pitfalls_or_warnings": [
+        "T3-E 到 T3-C 捷运加上国际边检往往耗时超 1 小时，21:45 后落地的国际航班极易错过 22:52 的首都机场线末班车。",
+        "严禁搭乘到达厅内主动搭讪的黑车；北京 12345 市民热线支持英文投诉，乘坐出租车时务必确认打表并留存电子支付记录。"
+      ],
+      "structured_facts": {
+        "iata": "PEK",
+        "capital_airport_express": {
+          "fare_flat_cny": 25,
+          "duration_min": "16-20",
+          "headway_min": "10-12",
+          "t3_first_last_to_city": "06:22-22:52",
+          "t2_first_last_to_city": "06:36-23:10",
+          "dongzhimen_first_last_to_pek": "06:00-22:30",
+          "beixinqiao_first_last_to_pek": "05:56-22:26",
+          "foreign_card_tap": true
+        },
+        "night_bus": {
+          "example_route": "Gongzhufen Night Line (starts 00:00 until last flight)",
+          "exact_current_routes_and_fares": null
+        },
+        "t2_t3_free_shuttle": true
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/travellinginbeijing/transportation/airport/202207/t20220729_2781606.html",
+          "publisher": "Beijing Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Beijing Capital Airport late-night shuttle bus service including Gongzhufen Night Line starting at 00:00 until the end of final flights."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202506/t20250616_4114250.html",
+          "publisher": "Beijing Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Beijing Subway entire rail network (including Airport Express routes) supports contactless Visa, Mastercard, overseas JCB, American Express, and UnionPay cards."
+        },
+        {
+          "url": "https://www.chinaairlinetravel.com/airport-guide/beijing-international-airport/airport-express-railway.htm",
+          "publisher": "China Airline Travel (Supplementary Timetable Reference)",
+          "tier": "S3",
+          "excerpt": "Capital Airport Express boarding locations (T3 Parking Garage 3 Level 2, T2 B2), CNY 25 flat fare, first/last train times T3 06:22–22:52 and T2 06:36–23:10."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.night_bus.exact_current_routes_and_fares",
+        "structured_facts.capital_airport_express.t3_first_last_to_city"
+      ]
+    },
+    {
+      "id": "transport.airport.pek.luggage-storage-and-transit",
+      "domain": "transport",
+      "subtopic": "airport_luggage_storage",
+      "cities": ["beijing"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京首都机场（PEK）24小时行李寄存点、过境免签免费寄存与安检暂存",
+      "title_en": "Beijing Capital Airport (PEK): 24h Luggage Storage, Free Visa-Free Transit Storage & Security Item Holding",
+      "summary_zh": "北京首都机场 T2（1层到达厅7号门附近）与 T3（2层到达公共区西侧）均提供 24 小时人工行李寄存服务，普通收费参考约 20–50 元/24小时（依尺寸）。符合过境免签政策的国际中转旅客凭护照及临时入境许可可申请免费寄存 1 件行李（最长约3天）；此外机场对安检受限物品（如非3C充电宝）提供专门暂存服务。",
+      "summary_en": "Beijing Capital Airport operates 24-hour staffed left-luggage counters at T2 (1F Arrivals near Gate 7) and T3 (2F Public Arrivals West), with typical daily fees around CNY 20–50 by bag size. Eligible visa-free transit passengers can store 1 piece of luggage free of charge (typically up to 3 days) with their passport and temporary entry permit. PEK also offers dedicated temporary storage for security-restricted items.",
+      "applicability": {
+        "who": "在首都机场转机进城短游（如长城/市区半日游）或需暂存安检受限物品的旅客",
+        "when": "24 小时全天候开放",
+        "conditions": [
+          "办理寄存须携带原件护照并通过 X 光机检查",
+          "过境免签免费寄存限 1 件且须出示临时入境许可"
+        ],
+        "limitations": [
+          "按尺寸细分的最新官方价目表需在现场柜台确认",
+          "安检受限物品（如超规液体或无3C充电宝）暂存期限和领取位置须遵循首都机场现场安检暂存单要求"
+        ]
+      },
+      "actionable_steps_zh": [
+        "T3 到达旅客：在 T3-C 2 层到达大厅公共区向西侧步行，按“行李寄存 / Left Luggage”标识前往 24 小时柜台。",
+        "T2 到达旅客：在 1 层到达厅 7 号门附近找到 24 小时行李寄存柜台。",
+        "符合 240 小时过境免签入境的旅客，主动向工作人员出示护照与临时入境许可，询问单件免费寄存额度。",
+        "若因国内转机安检被拦下无 3C 标识充电宝等合规可暂存物品，当场向安检员咨询首都机场官方免费/短期暂存或快递寄送渠道。"
+      ],
+      "actionable_steps_en": [
+        "At T3, walk to the west side of the 2F Public Arrival Area in T3-C and follow 'Left Luggage' signage to the 24-hour counter.",
+        "At T2, go to the 24-hour Left Luggage counter on 1F Arrivals near Gate 7.",
+        "If entering under China's 240-hour visa-free transit policy, present your passport and temporary entry permit to request complimentary 1-piece storage.",
+        "If an item (such as an uncertified power bank before a domestic leg) is stopped at security, ask the officer immediately about PEK's official temporary holding or courier options."
+      ],
+      "pitfalls_or_warnings": [
+        "不要在安检通道随意丢弃贵重物品前未询问暂存服务——北京首都机场设有官方安检暂存流程，但通常要求原机场取回或办理顺丰邮寄（注意锂电池航空禁寄规则）。",
+        "跨 T2 与 T3 取行李需乘坐免费摆渡车，预留至少 30–40 分钟。"
+      ],
+      "structured_facts": {
+        "iata": "PEK",
+        "counters": [
+          {
+            "terminal": "T2",
+            "location": "1F Arrivals Hall, near Gate 7",
+            "hours": "24/7"
+          },
+          {
+            "terminal": "T3",
+            "location": "2F Public Arrival Area, West side (T3-C)",
+            "hours": "24/7"
+          }
+        ],
+        "free_transit_storage": "1 piece free (typically up to 3 days) for eligible visa-free transit passengers",
+        "security_restricted_item_storage": true,
+        "reference_rate_range_cny_per_24h": "20-50 (exact official size tiers unverified)",
+        "official_exact_tariff_table": null
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/livinginbeijing/easyliving/202507/t20250725_4158751.html",
+          "publisher": "Beijing Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official guidance on Beijing Capital Airport temporary storage for security-restricted items and baggage services."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.official_exact_tariff_table"
+      ]
+    },
+    {
+      "id": "transport.airport.pkx.arrival-express-and-caoqiao",
+      "domain": "transport",
+      "subtopic": "airport_arrival_transfer",
+      "cities": ["beijing"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京大兴国际机场（PKX）大兴机场线、草桥城市航站楼国际值机与轨道衔接",
+      "title_en": "Beijing Daxing Airport (PKX): Daxing Airport Express, Caoqiao City Terminal Check-In & Rail Links",
+      "summary_zh": "大兴国际机场（PKX）位于北京南部，大兴机场线约 19–22 分钟直达草桥站（普通座 35 元 / 商务座 50 元，发车间隔 8.5–10 分钟），周一至周六大兴发末班 23:00、周日延至 23:30，且支持境外 Visa/Mastercard/JCB/AmEx 拍卡过闸。草桥站可无缝换乘地铁 10 号线与 19 号线，并设有城市航站楼，支持参与航司的国内及国际航班提前办票与行李托运。",
+      "summary_en": "Beijing Daxing Airport (PKX) connects to downtown Caoqiao Station in 19–22 minutes via the Daxing Airport Express (CNY 35 standard / CNY 50 business; every 8.5–10 min). Last trains from PKX depart at 23:00 Mon–Sat and 23:30 on Sundays, and turnstiles accept foreign contactless Visa/Mastercard/JCB/AmEx cards. Caoqiao connects to Subway Lines 10 and 19 and hosts a City Terminal offering advance check-in and remote customs-supervised baggage drop for participating domestic and international airlines.",
+      "applicability": {
+        "who": "经北京大兴国际机场进出港的国际与国内旅客",
+        "when": "大兴机场线约 06:00–23:00（周日至 23:30）；草桥城市航站楼一般约 07:00–20:00",
+        "conditions": [
+          "草桥城市航站楼国际行李托运须在远程海关监管下办理，仅限支持该服务的参与航司，且通常在航班起飞前 90 分钟至 2 小时截止办理",
+          "大兴机场 B1/B2 综合交通中心同时接入京雄城际高铁（通往北京西站及雄安）"
+        ],
+        "limitations": [
+          "周一至周六 23:00 后（周日 23:30 后）大兴机场线停运，必须切换夜班巴士或打车",
+          "草桥城市航站楼参与航司名单会动态更新，出发前须致电 +86-10-96158 或查询大兴机场官网确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "国际到达大兴机场后，乘电梯下至地下 B1/B2 层综合交通中心，沿“轨道交通大兴机场线”标识进站。",
+        "直接使用境外非接触式 Visa/Mastercard/JCB/AmEx 银行卡、Apple Pay 或支付宝/微信乘车码刷卡进站（至草桥 35 元普通座）。",
+        "19 分钟抵草桥站后，换乘地铁 19 号线（快速北上金融街/平安里/积水潭）或地铁 10 号线环线前往国贸、三里屯等区域。",
+        "返程轻装逛北京：若所乘航司参与草桥城市航站楼服务，可在起飞前数小时（通常 07:00–20:00 窗口内、最晚早于起飞 90–120 分钟）直接在草桥站办登机牌并托运行李，随后轻装乘大兴机场线前往机场。"
+      ],
+      "actionable_steps_en": [
+        "Upon international arrival at PKX, descend to the B1/B2 Ground Transportation Center and follow signs to the Daxing Airport Express.",
+        "Tap a contactless Visa/Mastercard/JCB/AmEx card, Apple Pay, or Alipay/WeChat transit QR code at the gate (CNY 35 standard class to Caoqiao).",
+        "Arrive at Caoqiao in ~19 minutes and transfer to Subway Line 19 (fast north-south corridor) or Line 10 (loop line to CBD/Guomao/Sanlitun).",
+        "On departure, if your airline participates in the Caoqiao City Terminal (typically 07:00–20:00, closing 90–120 min pre-flight), check in and drop baggage at Caoqiao before riding the Express hands-free to PKX."
+      ],
+      "pitfalls_or_warnings": [
+        "大兴机场距离市中心约 46 公里，高峰期地面打车极易堵车且费用高昂，在 23:00 前强烈优先选择大兴机场线 + 地铁 19 号线。",
+        "草桥站换乘地铁 10/19 号线末班车约在 23:00–23:30 左右，赶周日 23:30 延长末班大兴机场线到草桥后可能需要从草桥改乘滴滴进酒店。"
+      ],
+      "structured_facts": {
+        "iata": "PKX",
+        "daxing_airport_express": {
+          "duration_min": "19-22",
+          "headway_min": "8.5-10",
+          "fare_standard_cny": 35,
+          "fare_business_cny": 50,
+          "fare_daxing_xincheng_cny": 10,
+          "pkx_first_train": "06:00",
+          "pkx_last_train_mon_sat": "23:00",
+          "pkx_last_train_sun": "23:30",
+          "caoqiao_first_last_approx": "05:30-22:30",
+          "caoqiao_metro_interchanges": ["Line 10", "Line 19"],
+          "foreign_card_tap": true
+        },
+        "caoqiao_city_terminal": {
+          "supports_international_bag_drop": true,
+          "approx_hours": "07:00-20:00",
+          "cutoff_before_flight_min": "90-120 (airline-dependent)"
+        },
+        "hotline": "+86-10-96158"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/livinginbeijing/transportation/beijingsubway/202411/t20241110_3937243.html",
+          "publisher": "Beijing Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Daxing Airport Express last train from Daxing Airport extended to 23:30 on Sundays (23:00 Mon-Sat)."
+        },
+        {
+          "url": "https://wb.beijing.gov.cn/en/center_for_international_exchanges/information/202406/t20240625_3726357.html",
+          "publisher": "Foreign Affairs Office of the People's Government of Beijing Municipality",
+          "tier": "S1",
+          "excerpt": "Caoqiao City Terminal at Caoqiao Station supports both domestic and international flight check-in and remote customs-supervised baggage drop."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202506/t20250616_4114250.html",
+          "publisher": "Beijing Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Contactless foreign bank cards (Visa, Mastercard, JCB, AmEx) supported network-wide including airport express lines."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.caoqiao_city_terminal.approx_hours"
+      ]
+    },
+    {
+      "id": "transport.airport.pkx.luggage-storage-and-late-night",
+      "domain": "transport",
+      "subtopic": "airport_luggage_storage",
+      "cities": ["beijing"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京大兴机场（PKX）深夜进城方案与航站楼行李寄存指引",
+      "title_en": "Beijing Daxing Airport (PKX): Late-Night Post-23:00 Transfer & Terminal Luggage Storage Guide",
+      "summary_zh": "23:00（周日 23:30）大兴机场线停运后，抵港旅客可改乘机场夜间巴士（如夜间市区专线）或前往地面交通中心 24 小时正规出租车通道与指定网约车停车楼上客区。大兴机场航站楼内设有人工寄存柜台与自助智能寄存柜，北京市政平台已纳入重点枢纽寄存服务清单；详细实时格口价目需现场核对或拨打 96158。",
+      "summary_en": "After the Daxing Airport Express closes at 23:00 (23:30 Sundays), late-night PKX arrivals can take official overnight airport buses into urban Beijing or use 24/7 regulated taxi queues and designated ride-hailing (DiDi) garage pickup zones. PKX provides both staffed left-luggage counters and self-service smart lockers inside the terminal; verify current tariff tiers on-site or via +86-10-96158.",
+      "applicability": {
+        "who": "深夜 23:00 后抵达 PKX 或在 PKX 中转寄存行李的旅客",
+        "when": "23:00–次日 06:00 深夜进城时段；寄存服务覆盖常规及中转时段",
+        "conditions": [
+          "大兴机场距核心市区（天安门/国贸/王府井）约 45–60 公里，夜间打车车程通常 50–70 分钟",
+          "网约车不可在航站楼到达车道边直接停靠，必须按标识前往指定停车楼网约车上客区"
+        ],
+        "limitations": [
+          "大兴机场人工/智能行李寄存精确收费档位与夜间巴士实时发车表未在公开官方英文页提供固定表格，需现场核验"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若预计 22:15 后落地 PKX：提前在手机备好酒店中文地址与已绑定外卡的支付宝/微信滴滴小程序。",
+        "出关后先确认大兴机场线是否已过末班（周一至周六 23:00 / 周日 23:30）；若已停运，优先到地面交通层巴士售票点核对最近一班机场夜班线发车时间及落客点。",
+        "多人同行或带大件行李：按“网约车 / E-hailing”或“出租车 / Taxi”标识步行至官方指定上客点，切勿理会沿途私车拉客。",
+        "需在航站楼寄存行李：按航站楼内“行李寄存 / Baggage Storage”指引或咨询问询台定位人工柜台与自助智能柜，凭护照办理；遇变动可拨打 24 小时热线 +86-10-96158。"
+      ],
+      "actionable_steps_en": [
+        "For flights landing after 22:15 at PKX, prepare your hotel's Chinese address and a linked Alipay/WeChat DiDi mini-program in advance.",
+        "Upon exiting customs, verify if the Airport Express has closed (23:00 Mon–Sat / 23:30 Sun). If closed, check the ground transport bus desk for the next overnight city shuttle departure and drop-off points.",
+        "For groups or heavy luggage, follow official signs to the regulated Taxi Stand or designated E-hailing/DiDi parking pickup zone; ignore all indoor solicitors.",
+        "For baggage storage, follow terminal 'Baggage Storage' signs to staffed counters or smart lockers (bring passport), or call the 24-hour airport hotline +86-10-96158."
+      ],
+      "pitfalls_or_warnings": [
+        "大兴机场单体航站楼面积巨大，国际到达通关步行至地下交通层或停车楼网约车区通常需 15–25 分钟。",
+        "部分夜班机场巴士仅停靠市内主干道站点，凌晨下车后可能仍需短途叫滴滴到酒店。"
+      ],
+      "structured_facts": {
+        "iata": "PKX",
+        "late_night_window": "23:00-06:00 (23:30-06:00 Sun)",
+        "night_bus_available": true,
+        "night_bus_exact_timetable": null,
+        "luggage_storage_types": ["Staffed left-luggage counters", "Self-service smart lockers"],
+        "luggage_storage_exact_tariff_cny": null,
+        "luggage_storage_exact_locations": null,
+        "hotline": "+86-10-96158"
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/livinginbeijing/easyliving/202504/t20250411_4062635.html",
+          "publisher": "Beijing Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official guide confirming luggage storage and smart locker facilities at Beijing Daxing International Airport and major transit hubs."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/livinginbeijing/transportation/beijingsubway/202411/t20241110_3937243.html",
+          "publisher": "Beijing Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Daxing Airport Express last train schedules defining the late-night fallback window."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.night_bus_exact_timetable",
+        "structured_facts.luggage_storage_exact_tariff_cny",
+        "structured_facts.luggage_storage_exact_locations"
+      ]
+    },
+    {
+      "id": "transport.airport.can.t2-t3-restructure-and-transfer",
+      "domain": "transport",
+      "subtopic": "airport_arrival_transfer",
+      "cities": ["guangzhou"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "广州白云国际机场（CAN）2025–2026重大航站楼重构：T3启用、T1停运改造与地铁/城际进城",
+      "title_en": "Guangzhou Baiyun Airport (CAN) 2025–2026 Major Restructure: T3 Open, T1 Closed & Metro/Intercity Access",
+      "summary_zh": "重大最新变化！广州白云机场 T3 航站楼已于 2025 年 10 月 30 日启用，国际及地区航班已于 2026 年 1 月 22 日前整体转场至 T3；老 T1 航站楼已于 2026 年 5 月 7 日正式关闭改造，地铁 3 号线“机场南站”及城际“白云机场南站”同步暂停停靠！当前主力运行 T2（南航等，直连地铁3号线机场北站，末班约23:15）与 T3（国际及非南航国内航司，配城际白云机场东站 + 高增地铁站接驳专车 + 24小时T2↔T3免费穿梭巴士）。",
+      "summary_en": "CRITICAL 2025–2026 UPDATE: Guangzhou Baiyun Airport Terminal 3 (T3) opened Oct 30, 2025, with international flights relocated to T3 by Jan 22, 2026. Terminal 1 (T1) officially closed for renovation on May 7, 2026, and Metro Line 3 'Airport South Station' plus Baiyun Airport South intercity station are temporarily suspended (trains pass without stopping). Active terminals are T2 (China Southern & partners, Metro Line 3 Airport North Station, last train ~23:15) and T3 (international & other domestic carriers, served by Baiyun Airport East intercity rail, Gaozeng Metro Line 3/9 shuttle buses, and free 24-hour T2↔T3 shuttles).",
+      "applicability": {
+        "who": "2026 年 5 月后经广州白云国际机场（CAN）进出港或中转的所有国际及国内旅客",
+        "when": "2026 年 5 月 7 日起至 T1 改造完成前全周期适用",
+        "conditions": [
+          "切勿参考旧攻略前往 T1 或在地铁 3 号线机场南站下车（该站已飞站停靠）",
+          "广州地铁全网已支持境外 Visa / Mastercard / AmEx / JCB 非接触式拍卡过闸"
+        ],
+        "limitations": [
+          "T3 目前通过城际铁路（白云机场东站）或地铁高增站接驳专车衔接市区地铁，较 T2 直上地铁 3 号线需多预留 15–25 分钟换乘缓冲",
+          "各航司具体航站楼归属仍以机票/航司短信最新通知为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "登机/到达前首先确认航站楼：绝大多数国际航班及国航、东航、深航、海航等国内航司现均在 T3；南方航空及少量合作航司在 T2；T1 暂停服务。",
+        "T3 国际抵达进城：优先选择 T3 综合交通中心城际铁路（白云机场东站）或乘机场接驳巴士至地铁 3/9 号线高增站，再转乘地铁进市区（天河/珠江新城）；也可乘 24 小时免费跨楼穿梭巴士前往 T2 换乘地铁 3 号线。",
+        "T2 抵达进城：直接步行至地铁 3 号线“机场北站”（往体育西路方向首班约 06:00、末班约 23:15），可直接用境外非接触式 Visa/Mastercard/AmEx/JCB 卡或乘车码过闸。",
+        "T2 与 T3 跨楼中转：可使用 24 小时免费航站楼穿梭巴士，或搭乘城际铁路往返白云机场北站（T2）与白云机场东站（T3），务必为跨楼转机预留充足缓冲时间。"
+      ],
+      "actionable_steps_en": [
+        "Verify your terminal before departure/arrival: international carriers and Air China/China Eastern/Shenzhen Airlines/Hainan Airlines now operate from T3; China Southern and select partners remain at T2; T1 is closed for renovation.",
+        "From T3 to downtown: use intercity rail at Baiyun Airport East Station (inside T3's transport center), take the dedicated shuttle bus to Gaozeng Metro Station (Lines 3/9), or ride the free 24-hour inter-terminal shuttle to T2 for Metro Line 3.",
+        "From T2 to downtown: walk directly to Metro Line 3 'Airport North Station' (toward Tiyu Xilu, ~06:00–23:15) and tap a contactless Visa/Mastercard/AmEx/JCB card or transit QR code.",
+        "For T2↔T3 transfers: take the free 24-hour inter-terminal shuttle bus or the intercity train between Baiyun Airport North (T2) and Baiyun Airport East (T3)."
+      ],
+      "pitfalls_or_warnings": [
+        "旧版旅游攻略和地图可能仍标注国际航班在 T1 或指示乘地铁 3 号线至机场南站——2026 年 5 月 7 日起 T1 已关闭、机场南站飞站不停！",
+        "经 T3 乘地铁高增站接驳线赶航班时，务必比传统 T2 直达地铁多留 20–30 分钟缓冲。"
+      ],
+      "structured_facts": {
+        "iata": "CAN",
+        "t3_opened_on": "2025-10-30",
+        "international_moved_to_t3_by": "2026-01-22",
+        "t1_closed_for_renovation_on": "2026-05-07",
+        "airport_south_metro_station_status": "Temporarily closed (trains pass without stopping since 2026-05-07)",
+        "active_terminals": {
+          "T2": "China Southern & partners (9 Air, Loong Air, Chengdu Airlines); Metro Line 3 Airport North Station",
+          "T3": "International/regional flights & Air China, China Eastern, Shenzhen Airlines, Hainan Airlines, etc.; Baiyun Airport East intercity rail + Gaozeng Metro shuttle"
+        },
+        "metro_line_3_airport_north_last_train_approx": "23:15",
+        "t2_t3_shuttle": "Free 24-hour inter-terminal shuttle bus + intercity rail link",
+        "hotline": "+86-20-96158"
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/guangzhouinternational/home/headline/content/post_10509533.html",
+          "publisher": "Guangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Guangzhou Baiyun International Airport Terminal 3 opened October 30, 2025 with Baiyun Airport East intercity rail station."
+        },
+        {
+          "url": "https://www.eguangzhou.gov.cn/gzservice/content/post_40759.html",
+          "publisher": "Guangzhou Municipal Government Service Portal (eGuangzhou)",
+          "tier": "S1",
+          "excerpt": "International and regional flights transitioned to Terminal 3 by January 22, 2026."
+        },
+        {
+          "url": "https://www.gz.gov.cn/guangzhouinternational/home/bulletin/content/post_10800520.html",
+          "publisher": "Guangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Terminal 1 closed for comprehensive renovation on May 7, 2026, relocating remaining airlines to Terminal 3."
+        },
+        {
+          "url": "https://www.gz.gov.cn/guangzhouinternational/visitors/travellinginGZ/content/post_10808184.html",
+          "publisher": "Guangzhou Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Ground transport guidance for accessing Terminal 3 via Gaozeng Metro Station shuttle bus and inter-terminal transfers."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.airport_south_metro_station_status",
+        "structured_facts.metro_line_3_airport_north_last_train_approx"
+      ]
+    },
+    {
+      "id": "transport.airport.can.luggage-storage-and-night-bus",
+      "domain": "transport",
+      "subtopic": "airport_luggage_storage",
+      "cities": ["guangzhou"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "广州白云机场（CAN）深夜空港快线、T2/T3 行李寄存与 24 小时服务热线",
+      "title_en": "Guangzhou Baiyun Airport (CAN): Overnight Airport Buses, T2/T3 Luggage Storage & 24h Hotline",
+      "summary_zh": "地铁 3 号线机场北站约 23:15 停运后，广州白云机场提供配合末班航班抵港的深夜空港快线巴士（通往广州火车站、天河等核心区）及 T2/T3 24 小时正规出租车/网约车上客区。T2 与 T3 均设有官方人工行李寄存处（须凭护照登记并过 X 光安检）；因 2026 年 T3 新投运及 T1 关闭，精确柜台编号与价目表建议以现场或热线 +86-20-96158 为准。",
+      "summary_en": "After Metro Line 3 closes around 23:15, Guangzhou Baiyun Airport operates late-night Airport Express buses synced to final flight arrivals (toward Guangzhou Railway Station, Tianhe, and downtown), alongside 24/7 regulated taxi ranks and ride-hailing zones at T2 and T3. Staffed left-luggage counters operate in active terminals (passport + X-ray required); because T3 opened recently and T1 closed in May 2026, verify exact counter bays and tariffs on-site or via +86-20-96158.",
+      "applicability": {
+        "who": "23:00 后抵港或需在广州白云机场 T2/T3 寄存行李的中转旅客",
+        "when": "深夜进城 23:15–次日 06:00；寄存柜台依航站楼日常及航班时段运行",
+        "conditions": [
+          "寄存行李必须出示护照原件并通过 X 光安检",
+          "T1 现已停运改造，所有寄存与巴士乘车均须前往 T2 或 T3 对应地面交通中心"
+        ],
+        "limitations": [
+          "T3 新航站楼寄存柜台精确楼层门号与最新分档费率未在公开官网给出完整英文价目表，已标注需复核"
+        ]
+      },
+      "actionable_steps_zh": [
+        "23:00 后抵达 T3 或 T2：先前往到达层/地面交通中心空港快线售票柜台，查询往天河、越秀或广州火车站的夜班大巴班次。",
+        "若酒店不在夜班大巴沿线或同行 2–4 人：直接沿官方标识前往 T2/T3 室外正规出租车排队通道或指定网约车上客区叫滴滴。",
+        "行李寄存：抵港后循“行李寄存 / Left Luggage”标识或向机场问询台确认 T2/T3 当前寄存点位置，带好护照原件配合过 X 光安检并保留凭单。",
+        "中转时间紧或有疑问时，直接拨打白云机场 24 小时客服热线 +86-20-96158 或查阅官网 baiyunairport.com。"
+      ],
+      "actionable_steps_en": [
+        "When landing after 23:00 at T3 or T2, check the Airport Express bus desk in the Ground Transportation Center for overnight routes to Tianhe, Yuexiu, or Guangzhou Railway Station.",
+        "For hotels off the bus corridor or groups of 2–4, follow official signage to the regulated taxi stand or designated e-hailing/DiDi pickup zone.",
+        "For baggage storage, follow 'Left Luggage' signage in T2 or T3 (do not go to closed T1), bring your original passport for X-ray screening and registration, and keep the claim ticket.",
+        "For live counter locations or terminal questions, call the 24-hour airport hotline +86-20-96158 or check baiyunairport.com."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿轻信任何标注“T1 行李寄存”或“T1 机场大巴站”的过期网页信息，T1 自 2026 年 5 月 7 日起关闭改造。",
+        "广交会（4月/10月）期间白云机场深夜出租车和网约车排队可能较长，建议提前备好空港快线或酒店接机方案。"
+      ],
+      "structured_facts": {
+        "iata": "CAN",
+        "night_bus_available": true,
+        "night_bus_exact_timetable": null,
+        "luggage_storage_available_terminals": ["T2", "T3"],
+        "luggage_storage_exact_locations_t3": null,
+        "luggage_storage_exact_tariff_cny": null,
+        "id_required": "Original passport",
+        "xray_required": true,
+        "hotline": "+86-20-96158"
+      },
+      "sources": [
+        {
+          "url": "https://www.baiyunairport.com/",
+          "publisher": "Guangzhou Baiyun International Airport Official Website",
+          "tier": "S1",
+          "excerpt": "Official Guangzhou Baiyun Airport portal and 24-hour customer service hotline (+86-20-96158)."
+        },
+        {
+          "url": "https://www.cnbayarea.org.cn/english/Headlines/content/post_1309595.html",
+          "publisher": "Guangdong-Hong Kong-Macao Greater Bay Area Official Portal",
+          "tier": "S2",
+          "excerpt": "Phase III expansion and integrated ground transportation operations for Guangzhou Baiyun International Airport Terminal 3."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.night_bus_exact_timetable",
+        "structured_facts.luggage_storage_exact_locations_t3",
+        "structured_facts.luggage_storage_exact_tariff_cny"
+      ]
+    },
+    {
+      "id": "transport.airport.szx.arrival-metro-and-night-bus",
+      "domain": "transport",
+      "subtopic": "airport_arrival_transfer",
+      "cities": ["shenzhen"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳宝安国际机场（SZX）地铁11号线午夜末班、24小时机场快线与24小时寄存",
+      "title_en": "Shenzhen Bao'an Airport (SZX): Metro Line 11 Midnight Last Train, 24h Night Buses & 24h Luggage Storage",
+      "summary_zh": "深圳宝安国际机场（T3）轨道与深夜衔接体验在内地一线机场中尤为友好：地铁 11 号线快线位于地面交通中心（GTC）B1层，往岗厦北（福田中心）末班车达 00:02、往碧头达 00:05，且全网支持境外 Visa/Mastercard/AmEx/JCB 拍卡过闸（含11号线商务车厢核验机）。午夜后仍有覆盖福田、罗湖、南山等区的 24 小时机场快线夜间专线（GTC 2楼16/17号门外乘车）；T3 4楼出发厅 A 岛尽头提供 24 小时官方行李寄存。",
+      "summary_en": "Shenzhen Bao'an International Airport (SZX, Terminal 3) offers late rail hours and 24-hour bus fallback: Metro Line 11 Express (B1 Ground Transportation Center) runs until 00:02 toward Gangxia North (Futian CBD) and 00:05 toward Bitou, and Shenzhen Metro accepts foreign contactless Visa/Mastercard/AmEx/JCB cards network-wide (including Line 11 Business Class validators). Past midnight, 24-hour overnight Airport Express buses depart outside GTC 2F Doors 16/17 to Futian, Luohu, Nanshan, and outer districts. Official 24/7 luggage storage is located at the end of Check-in Island A on T3 4F Departures.",
+      "applicability": {
+        "who": "经深圳宝安国际机场 T3 国际或国内到达的旅客",
+        "when": "地铁 11 号线运营至约 00:02；机场夜班快线与 T3 4F 行李寄存均 24 小时运行",
+        "conditions": [
+          "地铁 11 号线普通车厢与商务车厢分车厢检票，如进商务车厢须在站台商务核验机二次拍卡/扫码（票价为普通座的3倍）",
+          "机场快线夜间车次按末班抵达航班动态加密，可通过“优点出行”或“深圳机场快线”微信服务购票"
+        ],
+        "limitations": [
+          "24 小时行李寄存精确按尺寸分档费率未在公开英文官网明列，须现场确认",
+          "00:02 后虽然 11 号线个别区间车仍发至机场北，但无法直达市区福田/南山，深夜进城须坐机场快线或出租车/滴滴"
+        ]
+      },
+      "actionable_steps_zh": [
+        "00:00 前出关：从 T3 到达厅步行进入地面交通中心（GTC），乘扶梯下至 B1 层搭乘地铁 11 号线（往岗厦北方向），约 30 分钟可达福田/车公庙，直接刷境外非接触式银行卡或支付宝/微信乘车码进站。",
+        "00:02 后抵港：前往 GTC 2 楼 16 号门或 17 号门外机场快线乘车点，现场购票或通过小程序购票乘坐通宵机场快线前往福田、罗湖、南山等区；或按标识前往正规出租车/滴滴上客区。",
+        "如需在机场寄存行李：乘电梯上至 T3 4 楼出发大厅，前往 A 值机岛尽头的 24 小时官方行李寄存柜台办理（咨询电话 +86-755-23456789）。"
+      ],
+      "actionable_steps_en": [
+        "If exiting customs before midnight, walk to the Ground Transportation Center (GTC), descend to B1, and board Metro Line 11 toward Gangxia North (Futian CBD); tap a foreign contactless Visa/Mastercard/AmEx/JCB card or transit QR code.",
+        "After 00:02, go outside GTC 2F Door 16 or Door 17 for 24-hour overnight Airport Express buses to Futian, Luohu, Nanshan, and other districts (tickets available at counters or via the Shenzhen Airport Express / Youdian Chuxing mini-program), or take an official taxi/DiDi.",
+        "For 24/7 luggage storage, take the elevator to T3 4F Departures and proceed to the end of Check-in Island A (airport hotline: +86-755-23456789)."
+      ],
+      "pitfalls_or_warnings": [
+        "乘坐地铁 11 号线时，务必避开站台标有“商务车厢 / Business Class”的车厢，误入未核验会被补票或罚款。",
+        "若计划连夜过关去香港，地铁和大多数陆路口岸 22:30–24:00 关闭，仅皇岗口岸为 24 小时通关。"
+      ],
+      "structured_facts": {
+        "iata": "SZX",
+        "metro_line_11": {
+          "station_location": "GTC Level B1",
+          "last_train_to_gangxia_north": "00:02",
+          "last_train_to_bitou": "00:05",
+          "foreign_card_tap": true
+        },
+        "night_bus": {
+          "service": "24-hour dynamic overnight Airport Express lines",
+          "boarding_location": "GTC 2F outside Door 16 / Door 17",
+          "exact_fares_cny": null
+        },
+        "luggage_storage": {
+          "location": "T3 4F Departures Hall, near the end of Check-in Island A",
+          "hours": "24/7",
+          "exact_tariff_cny": null
+        },
+        "hotline": "+86-755-23456789"
+      },
+      "sources": [
+        {
+          "url": "https://www.szairport.com/szairporten/lwszsq/tiaoz.shtml",
+          "publisher": "Shenzhen Bao'an International Airport Official Website",
+          "tier": "S1",
+          "excerpt": "Official Shenzhen Airport Metro Line 11 connection and last train details (00:02 toward Gangxia North)."
+        },
+        {
+          "url": "https://www.sz.gov.cn/en_szgov/news/notices/content/post_10940871.html",
+          "publisher": "Shenzhen Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Overnight Shenzhen Airport Express buses covering Futian, Luohu, Nanshan, Bao'an, Longhua, Longgang, Guangming, and Pingshan."
+        },
+        {
+          "url": "https://www.szairport.com/szairporten/blss/202008/19dbd978bb8748b28b3c641ce3ebd8c8.shtml",
+          "publisher": "Shenzhen Bao'an International Airport Official Website",
+          "tier": "S1",
+          "excerpt": "24-hour luggage storage near the end of Island A on the 4th floor of Terminal 3 Departure Hall; hotline +86-755-23456789."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.night_bus.exact_fares_cny",
+        "structured_facts.luggage_storage.exact_tariff_cny"
+      ]
+    },
+    {
+      "id": "transport.airport.szx.fuyong-ferry-cross-border",
+      "domain": "transport",
+      "subtopic": "airport_cross_border_ferry",
+      "cities": ["shenzhen", "macau"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳机场码头（福永码头）空海联运：接驳巴士 M590 与澳门氹仔航线实操",
+      "title_en": "Shenzhen Airport Ferry Terminal (Fuyong): M590 Shuttle & Cross-Border Ferry to Macau",
+      "summary_zh": "深圳宝安机场紧邻深圳机场码头（原福永码头），提供直达澳门氹仔客运码头等珠江口高速客轮航线。旅客可从 T3 地面交通中心（GTC）2 楼 16 号门外乘坐接驳公交 M590（运营时间约 07:00–21:30）或打车 4–5 分钟直达码头。船班随季节调整，购票前需核对深圳机场官方客船时刻表并预留出境边检时间。",
+      "summary_en": "Adjacent to SZX Terminal 3, the Shenzhen Airport Ferry Terminal (formerly Fuyong Ferry Terminal) operates high-speed cross-border passenger ferries to destinations including Macau Taipa Ferry Terminal. Connect from GTC 2F outside Gate 16 via shuttle bus M590 (~07:00–21:30) or a 4–5 minute taxi ride. Always verify daily sailings on Shenzhen Airport's official ferry portal and allow time for exit immigration.",
+      "applicability": {
+        "who": "经深圳宝安机场落地后直接乘船前往澳门或珠江西岸的旅客",
+        "when": "日间及傍晚（M590 接驳公交约 07:00–21:30，具体船班随航季动态调整）",
+        "conditions": [
+          "跨境乘船前往澳门需在深圳机场码头办理中国内地出境边检，请确认所持护照符合澳门免签/入境要求及后续返内地签证次数",
+          "建议至少提前 45–60 分钟抵达码头取票并办理出境手续"
+        ],
+        "limitations": [
+          "如航班延误错过末班船，需改走陆路（深圳湾口岸/皇岗口岸）或港珠澳大桥口岸",
+          "实时船票价格与航班停航（如台风天气）须以官方“深圳机场发布”或深圳机场官网公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前在深圳机场官网客船频道或官方微信“深圳机场发布”确认当日深圳机场码头—澳门氹仔航班时间并购票。",
+        "航班抵达 T3 后，前往地面交通中心（GTC）2 楼 16 号门外搭乘公交接驳线 M590（约 07:00–21:30 运行），或直接打车 4–5 分钟前往机场码头。",
+        "凭护照原件在码头换票/验票，完成行李安检及中国出境边检后登船。",
+        "抵达澳门氹仔客运码头后办理澳门入境手续，换乘轻轨或酒店穿梭巴士进入澳门市区/路氹。"
+      ],
+      "actionable_steps_en": [
+        "Confirm daily sailings and book tickets in advance via Shenzhen Airport's official ferry page or WeChat account ('深圳机场发布').",
+        "After arriving at SZX T3, head outside GTC 2F Gate 16 for bus M590 (~07:00–21:30), or take a 4–5 minute taxi to the Shenzhen Airport Ferry Terminal.",
+        "Bring your original passport for ticket check, baggage security, and Mainland China exit immigration.",
+        "Clear Macau entry immigration at Taipa Ferry Terminal and connect via Macau LRT or hotel shuttles."
+      ],
+      "pitfalls_or_warnings": [
+        "部分持单次入境中国签证的旅客若乘船离开深圳进入澳门，可能无法再返回内地——请务必核实自身签证/免签入境次数！",
+        "台风及大雾天气高速客轮可能临时停航，建议预留陆路备选方案。"
+      ],
+      "structured_facts": {
+        "iata": "SZX",
+        "ferry_terminal_name_zh": "深圳机场码头（原福永码头）",
+        "connector_bus": {
+          "route": "M590",
+          "pickup_location": "GTC 2F outside Gate 16",
+          "approx_hours": "07:00-21:30"
+        },
+        "taxi_transfer_min": "4-5",
+        "verified_cross_border_route": "Shenzhen Airport Ferry Terminal <-> Macau Taipa Ferry Terminal",
+        "exact_fare_cny": null,
+        "exact_daily_sailings": null
+      },
+      "sources": [
+        {
+          "url": "https://www.szairport.com/szairport/kechuan/zlm_tt.shtml",
+          "publisher": "Shenzhen Bao'an International Airport Official Website",
+          "tier": "S1",
+          "excerpt": "Official Shenzhen Airport Ferry Terminal schedules and cross-border sailings including Macau Taipa."
+        },
+        {
+          "url": "https://www.szairport.com/szairporten/bashi/zlm_tt.shtml",
+          "publisher": "Shenzhen Bao'an International Airport Official Website",
+          "tier": "S1",
+          "excerpt": "Public bus line M590 runs between GTC (outside Gate 16, 2F) and Shenzhen Airport Ferry Terminal (~07:00–21:30)."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "structured_facts.exact_fare_cny",
+        "structured_facts.exact_daily_sailings"
+      ]
+    },
+    {
+      "id": "transport.airport.hkg.airport-express-and-night-bus",
+      "domain": "transport",
+      "subtopic": "airport_arrival_transfer",
+      "cities": ["hongkong"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "香港国际机场（HKG）机场快线票价末班车、市区预办登机与城巴 A21/N21 通宵线",
+      "title_en": "Hong Kong International Airport (HKG): Airport Express Fares/Last Train, In-Town Check-In & A21/N21 Buses",
+      "summary_zh": "香港国际机场（HKG）机场快线每 10 分钟一班，24 分钟直达香港站（八达通/非接触卡 HK$120、单程票 HK$130）、22 分钟至九龙站（HK$105/HK$115）、14 分钟至青衣站（HK$73/HK$80），机场发往市区末班车为 00:48。香港站与九龙站提供参与航司的市区预办登机（航班起飞前 24 小时至 90 分钟）。预算优先或凌晨 00:48 后抵达可选城巴日间 A21（HK$34.6）或通宵 N21（HK$23.8）直达旺角/尖沙咀。",
+      "summary_en": "HKG's MTR Airport Express runs every 10 minutes: 24 min to Hong Kong Station (HK$120 Octopus/contactless, HK$130 ticket), 22 min to Kowloon Station (HK$105 / HK$115), and 14 min to Tsing Yi (HK$73 / HK$80), with the last city-bound train departing the Airport at 00:48. In-Town Check-In is available at Hong Kong and Kowloon Stations for participating airlines (24h to 90 min pre-flight). For budget or post-00:48 travel to Mong Kok/Tsim Sha Tsui, take Citybus A21 (daytime, HK$34.6) or N21 (overnight, HK$23.8).",
+      "applicability": {
+        "who": "经香港国际机场（HKG）出入境进入香港市区或由市区前往 HKG 乘机的旅客",
+        "when": "机场快线 05:54–00:48（机场发）；通宵 N 线巴士覆盖凌晨至清晨",
+        "conditions": [
+          "机场快线支持八达通、非接触式银行卡/二维码及单程票；使用同一八达通/电子支付当日往返市区与机场通常可享免费返程优惠",
+          "市区预办登机需持有机场快线有效车票并确认所乘航司参与该服务（标准行李限重 32kg、尺寸 145×100×85cm 以内）"
+        ],
+        "limitations": [
+          "部分廉价航空及非合作航司不支持香港站/九龙站市区预办登机，须提前在 MTR 官网核对航司名单",
+          "城巴 N21 通宵线停站较多，前往尖沙咀车程明显长于机场快线"
+        ]
+      },
+      "actionable_steps_zh": [
+        "机场抵港且时间在 05:54–00:48 之间：出接机大堂后直行进入同层机场快线站台（无需提前过闸，到站下车拍八达通/非接触式外卡/二维码出站扣费）。",
+        "前往香港西九龙高铁站转乘内地高铁：乘机场快线 22 分钟至九龙站，按室内标识步行约 10–15 分钟经圆方商场/连廊直达香港西九龙站。",
+        "预算敏感或 00:48 后抵达九龙核心区（旺角/油麻地/尖沙咀）：步行至地面运输中心巴士总站，日间乘城巴 A21（HK$34.6），午夜后乘通宵线 N21（HK$23.8）。",
+        "返程轻装游玩：若所乘航司支持市区预办登机，提前在起飞前 24 小时至 90 分钟前往香港站或九龙站自助值机并托运行李，随后轻装游览市区再乘机场快线赴机场。"
+      ],
+      "actionable_steps_en": [
+        "Between 05:54 and 00:48, walk straight from Arrivals onto the Airport Express platform (no entry turnstile at the airport; pay on exit at Tsing Yi, Kowloon, or Hong Kong Station via Octopus, contactless bank card, QR code, or ticket).",
+        "To connect to Mainland High-Speed Rail, take the Airport Express 22 minutes to Kowloon Station and follow indoor walkways (10–15 min) directly to Hong Kong West Kowloon Station.",
+        "For budget daytime or post-00:48 overnight travel to Mong Kok/Tsim Sha Tsui, head to the Ground Transportation Centre for Citybus A21 (HK$34.6) or overnight N21 (HK$23.8).",
+        "On departure, check if your airline participates in In-Town Check-In at Hong Kong or Kowloon Station (24h to 90 min pre-flight) to drop bags early and explore hands-free."
+      ],
+      "pitfalls_or_warnings": [
+        "机场快线进站口在机场不设闸机，切勿误以为免费——出站闸机处会一次性扣除全程车费。",
+        "香港市区出租车按色分区：市区红的（港岛/九龙及多数地区）、新界绿的、大屿山蓝的，且大件后备箱行李与隧道费另计。"
+      ],
+      "structured_facts": {
+        "iata": "HKG",
+        "airport_express": {
+          "headway_min": 10,
+          "airport_first_last_to_city": "05:54-00:48",
+          "hong_kong_stn_first_last": "05:50-00:48",
+          "kowloon_stn_first_last": "05:53-00:52",
+          "tsing_yi_first_last": "06:00-00:59",
+          "fares_hkd": {
+            "hong_kong_octopus_contactless": 120,
+            "hong_kong_single_ticket": 130,
+            "kowloon_octopus_contactless": 105,
+            "kowloon_single_ticket": 115,
+            "tsing_yi_octopus_contactless": 73,
+            "tsing_yi_single_ticket": 80
+          },
+          "duration_min": {
+            "hong_kong": 24,
+            "kowloon": 22,
+            "tsing_yi": 14
+          }
+        },
+        "in_town_checkin": {
+          "stations": ["Hong Kong Station", "Kowloon Station"],
+          "window": "24 hours to 90 minutes before departure (participating airlines)",
+          "max_bag_kg": 32,
+          "max_bag_cm": "145x100x85"
+        },
+        "citybus_examples_hkd": {
+          "A21_daytime": 34.6,
+          "N21_overnight": 23.8
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/timetable_index.html",
+          "publisher": "MTR Corporation Official Website",
+          "tier": "S1",
+          "excerpt": "Airport Express first/last train schedules (05:54–00:48 from Airport, 05:50–00:48 from Hong Kong Station) and journey durations (24/22/14 min)."
+        },
+        {
+          "url": "https://www.mtr.com.hk/en/customer/services/complom_checkin.html",
+          "publisher": "MTR Corporation Official Website",
+          "tier": "S1",
+          "excerpt": "In-Town Check-in baggage limits (145x100x85 cm, up to 32 kg) and station locations."
+        },
+        {
+          "url": "https://www.hongkongairport.com/en/baggage/airport-express-check-in.page",
+          "publisher": "Hong Kong International Airport Official Website",
+          "tier": "S1",
+          "excerpt": "In-Town Check-In service at Hong Kong and Kowloon Stations for participating airlines."
+        },
+        {
+          "url": "https://opsportal.hongkongairport.com/Transportation",
+          "publisher": "Hong Kong International Airport Official Transport Portal",
+          "tier": "S1",
+          "excerpt": "Citybus A21 daytime adult fare HK$34.6 and overnight N21 adult fare HK$23.8."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transport.airport.hkg.luggage-storage-and-skypier-boundary",
+      "domain": "transport",
+      "subtopic": "airport_luggage_storage",
+      "cities": ["hongkong"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "香港国际机场（HKG）T1 官方行李寄存收费锚点（HK$14/时·HK$165/日）与海天中转大楼边界",
+      "title_en": "Hong Kong International Airport (HKG): T1 Official Baggage Storage Rates (HK$14/hr, HK$165/day) & SkyPier Boundary",
+      "summary_zh": "香港国际机场 T1 5 楼非禁区到达层（由顺丰速运运营）提供官方行李寄存服务，每日 05:30–01:30 开放，标准行李（30公斤以内、长宽高总和 199 厘米以内）核实收费锚点为每件每小时 HK$14、每日 HK$165（24小时内按较低档计费）。特别提醒：海天中转大楼（SkyPier）严格仅限不入境香港的大湾区空海/空陆过境转乘旅客，不可用于入境游览香港或使用陆侧寄存。",
+      "summary_en": "HKG's official landside Baggage Storage counter on Terminal 1 Level 5 (operated by S.F. Express) runs daily 05:30–01:30 with verified standard rates of HK$14/hour or HK$165/day per item (under 30 kg and 199 cm total dimensions; charged at the lower applicable tier per 24h). IMPORTANT: SkyPier Terminal is strictly for air-sea/air-land Greater Bay Area transit passengers bypassing Hong Kong immigration—you cannot use SkyPier if originating/terminating in urban Hong Kong or accessing T1 landside storage.",
+      "applicability": {
+        "who": "在香港国际机场过境入境短游或等待酒店入住/晚班机的旅客",
+        "when": "每日 05:30–01:30（01:30–05:30 期间关闭，不可存取）",
+        "conditions": [
+          "标准价适用于重量 30 公斤以下且长宽高之和 199 厘米以下的常规行李",
+          "必须先通过香港入境检查并提取行李后，方可使用 T1 5 楼陆侧寄存处"
+        ],
+        "limitations": [
+          "凌晨 01:30–05:30 红眼航班抵达/出发旅客无法在此柜台办理存取",
+          "使用海天中转大楼（SkyPier）直达蛇口/琶洲/澳门的旅客不经过香港入境大厅，无法前往 T1 陆侧寄存处"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入境香港并提取托运行李后，在 T1 5 楼接机大堂（非禁区）沿“行李寄存 / Baggage Storage”指示牌前往顺丰运营的官方寄存柜台。",
+        "确认寄存时长：不足 12 小时按每小时 HK$14 计费更划算，满 12–24 小时自动按每日封顶 HK$165 计费。",
+        "务必核对返程取件时间早于 01:30 或晚于 05:30，避免闭店导致误机。",
+        "若行程为“飞抵 HKG 立即乘快船赴深圳蛇口/广州琶洲/澳门”：切勿过香港入境关口！下机后直接按“内地/澳门快船转乘（E2转机区）”指示牌前往海天中转大楼。"
+      ],
+      "actionable_steps_en": [
+        "After clearing Hong Kong immigration and collecting baggage, stay on T1 Level 5 Arrivals (non-restricted landside) and follow 'Baggage Storage' signs to the S.F. Express counter.",
+        "Budget HK$14/hour for short layovers (capped at HK$165 per 24-hour day for standard items <30 kg and <199 cm).",
+        "Confirm your pickup falls strictly within the 05:30–01:30 operating window.",
+        "If transferring directly by ferry to Shekou, Pazhou, or Macau via SkyPier, DO NOT clear Hong Kong immigration—follow 'Ferries to Mainland/Macao (Transfer Area E2)' signage airside."
+      ],
+      "pitfalls_or_warnings": [
+        "不要在飞抵 HKG 计划乘 SkyPier 快船时误走香港入境通道——一旦过关入境，将失去 SkyPier 禁区转船资格，必须改走陆路口岸或市区渡轮！",
+        "T1 寄存柜台并非 24 小时营业（01:30–05:30 关闭），红眼航班旅客切勿寄放急需物品。"
+      ],
+      "structured_facts": {
+        "iata": "HKG",
+        "baggage_storage": {
+          "location": "Level 5, Terminal 1 (non-restricted arrivals area)",
+          "operator": "S.F. Express",
+          "hours": "05:30-01:30 daily",
+          "hourly_rate_hkd": 14,
+          "daily_rate_hkd": 165,
+          "standard_weight_limit_kg": 30,
+          "standard_dimension_limit_cm": 199
+        },
+        "skypier_landside_access": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongairport.com/en/passenger-guide/airport-facilities-services/baggage-storage",
+          "publisher": "Hong Kong International Airport Official Website",
+          "tier": "S1",
+          "excerpt": "Official Baggage Storage at Terminal 1 Level 5 (non-restricted area): HK$14 hourly, HK$165 daily per piece."
+        },
+        {
+          "url": "https://www.hongkongairport.com/en/transport/mainland-connection/ferry-transfer.page",
+          "publisher": "Hong Kong International Airport Official Website",
+          "tier": "S1",
+          "excerpt": "SkyPier Terminal ferry services are strictly for air-sea transfer passengers staying within the restricted area without clearing Hong Kong immigration."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transport.airport.tier1.caac-3c-powerbank-domestic-transfer",
+      "domain": "transport",
+      "subtopic": "airport_security_rules",
+      "cities": ["nationwide", "beijing", "shanghai", "guangzhou", "shenzhen"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "中国民航局（CAAC）国内航班充电宝强制 3C（CCC）认证新规（国际转国内极易被扣！）",
+      "title_en": "CAAC Mandatory CCC (3C) Power Bank Rule on China Domestic Flights (Major International-to-Domestic Transfer Trap)",
+      "summary_zh": "自 2025 年 6 月 28 日起，中国民航局（CAAC）紧急规定全面禁止旅客携带无“CCC（3C）”认证标识、标识模糊不清或属被召回批次的充电宝乘坐中国内地境内航班（含国际抵港后的国内联程航班！）。即便在海外购买的知名品牌（仅含 CE/FCC/UL 标识）也无法通过国内航班安检，极易被现场扣留；且充电宝严禁托运、额定能量须 ≤100Wh（100–160Wh须航司批准）。",
+      "summary_en": "Effective June 28, 2025, the Civil Aviation Administration of China (CAAC) strictly bans power banks lacking a clear factory-printed China Compulsory Certification (CCC / 3C) mark, with faded/illegible markings, or from recalled batches on ALL Mainland China domestic flights—including domestic connecting legs after international arrival. Overseas-bought global brands showing only CE, FCC, UKCA, or UL marks are NOT accepted at domestic airport security. Power banks remain carry-on only (≤100Wh freely; 100–160Wh with airline approval; >160Wh banned).",
+      "applicability": {
+        "who": "搭乘任何中国内地国内航班（含从 PVG/PEK/PKX/CAN/SZX 入境后转乘国内航班）的国际与国内旅客",
+        "when": "2025 年 6 月 28 日起持续执行",
+        "conditions": [
+          "仅针对中国内地境内民航安检；高铁动车目前主要查验清晰 Wh 标识及 ≤100Wh，不强制查验 3C 标识",
+          "充电宝只能随身携带，绝对禁止放入托运行李，飞行途中须保持关闭"
+        ],
+        "limitations": [
+          "不同机场对无 3C 充电宝的暂存期限（如首都机场提供短期暂存）与顺丰陆运邮寄支持度存在差异，锂电池通常不可走航空快递"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发来华前检查你的海外充电宝外壳：若仅有 CE/FCC/UL 而无清晰椭圆形“CCC”标志，切勿带去搭乘中国内地国内航班。",
+        "若行程包含内地国内段飞行（如上海飞成都/西安）：落地首站后可在机场便利店、商场或电商购买一块带有清晰 3C 标识且 ≤100Wh（≤20,000mAh）的合规充电宝，或优先选择高铁替代中短途国内航班。",
+        "过国内安检时将充电宝提前单独拿出放入安检筐，避免因反复开包耽误登机。",
+        "若高价海外充电宝在国内安检被拦：立即向安检员询问机场官方“安检物品暂存”（适用于同机场返程取回）或合规陆运寄送选项，勿急于直接丢弃。"
+      ],
+      "actionable_steps_en": [
+        "Inspect your power bank casing before flying to China: if it only bears CE/FCC/UL marks without a legible oval 'CCC' logo, do NOT bring it onto Mainland China domestic flights.",
+        "If your itinerary includes domestic flights within China, either buy an inexpensive CCC-certified power bank (≤100Wh) locally after arriving, or take High-Speed Rail instead of domestic flights.",
+        "Remove power banks separately into the security tray at domestic checkpoints to prevent delays.",
+        "If an expensive non-CCC power bank is flagged, ask immediately about official airport temporary storage (if returning via the same airport) before surrendering it."
+      ],
+      "pitfalls_or_warnings": [
+        "很多外国旅客国际段顺利带入中国，却在 PVG/PEK/PKX/CAN 转乘国内联程航班过二次安检时被没收高价 Anker/Belkin 海外版充电宝。",
+        "严禁将无 3C 充电宝偷偷塞进托运行李试图蒙混过关——托运行李 X 光查出锂电池不仅会被开箱强制取出，还可能导致行李滞留或延误登机。"
+      ],
+      "structured_facts": {
+        "effective_date": "2025-06-28",
+        "scope": "All Mainland China domestic flights (including domestic connecting legs)",
+        "mandatory_mark": "Clear, legible oval CCC (3C) certification logo",
+        "foreign_marks_accepted": false,
+        "recalled_batches_banned": true,
+        "capacity_rules_wh": {
+          "free_carry_on_max_wh": 100,
+          "airline_approval_range_wh": "100-160",
+          "prohibited_over_wh": 160
+        },
+        "checked_baggage_allowed": false,
+        "hsr_3c_mandatory": false
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202506/t20250628_4131163.html",
+          "publisher": "Beijing Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "CAAC safety notice effective June 28, 2025 banning uncertified (no CCC mark), unclearly labeled, or recalled power banks on domestic flights."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-MobileAndInternet/20250807/163f513d5ed343efb1932932cad43a68.html",
+          "publisher": "Shanghai Municipal Government Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official power bank aviation carry-on capacity limits (≤100Wh freely, >160Wh strictly prohibited, switched off during flight)."
+        },
+        {
+          "url": "https://www.channelnewsasia.com/east-asia/china-ban-power-bank-uncertified-domestic-flights-fire-risk-5206791",
+          "publisher": "Channel NewsAsia (CNA)",
+          "tier": "S2",
+          "excerpt": "China bans power banks lacking 3C certification or from recalled batches on domestic flights starting June 28, 2025."
+        },
+        {
+          "url": "https://research.hktdc.com/en/article/MjA0OTU2NTUyNg",
+          "publisher": "HKTDC Research",
+          "tier": "S2",
+          "excerpt": "Regulatory summary of CAAC mandatory 3C mark and recall enforcement for power banks on mainland domestic flights."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transport.airport.tier1.late-night-touts-and-didi-pitfalls",
+      "domain": "transport",
+      "subtopic": "airport_late_night_transfer",
+      "cities": ["shanghai", "beijing", "guangzhou", "shenzhen"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-04-28",
+      "update_cadence": "seasonal",
+      "title_zh": "【社区实操避坑】一线枢纽机场（PVG/PEK/PKX）深夜抵港：边检误末班、防黑车拉客与滴滴找车技巧",
+      "title_en": "[Community Tips] Tier-1 Hubs (PVG/PEK/PKX) Late-Night Arrivals: Immigration Delays, Taxi Touts & DiDi Garage Tips",
+      "summary_zh": "综合 Reddit `r/travelchina` 与 `r/chinatravel` 旅客实测：深夜抵港若遇多架宽体机叠加，入境边检与指纹采集极易耗时 30–60 分钟以上而错过地铁/机场快线末班车。凌晨出关时务必无视航站楼内一切主动搭讪报价（常漫天要价 400–750 元，正常仅 150–200 元），首选支付宝/微信内滴滴小程序并按实体标识找地下停车楼网约车上客区；若坐官方出租车，上车前核实打表、拍下服务监督卡并以电子支付留痕。",
+      "summary_en": "Consensus from Reddit `r/travelchina` and `r/chinatravel`: late-night international arrival banks frequently cause 30–60+ min immigration delays, causing travelers to miss last metro/airport express trains. Past midnight, ignore EVERYONE approaching you inside the terminal offering rides (touts quote CNY 400–750 for CNY 150–200 trips). Prefer DiDi inside Alipay/WeChat for upfront pricing, follow physical 'E-hailing' signs into the parking garage (indoor GPS drifts), or if using an official taxi rank, insist on the meter, photograph the dashboard driver ID, and pay digitally.",
+      "applicability": {
+        "who": "22:00 后抵港、首次入境中国的自由行外籍旅客",
+        "when": "22:00–次日 05:30 深夜及凌晨抵达时段",
+        "conditions": [
+          "出发前须已在境外完成支付宝/微信绑定外卡并备好落地即可联网的漫游数据或 eSIM",
+          "提前将酒店中文名称与完整中文地址截图保存于相册"
+        ],
+        "limitations": [
+          "社区经验帖存在个体差异与时效性，价格区间仅作参考，具体路况、监管力度和停车楼上客区编号随机场改造而变动"
+        ]
+      },
+      "actionable_steps_zh": [
+        "21:30 后落地的国际航班，心理预期直接按“错过最后一班地铁/机场线”做预案，提前在起飞前确认酒店中文地址截图与电子支付状态。",
+        "过海关走入公共到达厅后，对任何轻声询问“Taxi / DiDi / Hotel?”的人员一律礼貌摇头不停步，直接径直走向官方标识区域。",
+        "使用支付宝/微信内滴滴小程序叫车时，先走到机场指定的网约车停车楼上客区（室内 GPS 易漂移，按现场柱号定位）再下单，或下单后立刻拍一张柱号照片在聊天窗发给司机。",
+        "如选择官方出租车排队通道：上车即确认司机按下计价器（拒绝一口价），拍下副驾前仪表台上的司机服务监督卡或车牌，抵达后用支付宝/微信付款保留账单；遇拒打表或绕路可拨打当地 12345（如北京 12345 提供英文坐席）。"
+      ],
+      "actionable_steps_en": [
+        "For international flights landing after 21:30, plan assuming you will miss the last rail connection; save a screenshot of your hotel's Chinese name and address before boarding.",
+        "Once landside, walk past anyone whispering 'Taxi?' or 'DiDi?' without engaging—go straight to official signage.",
+        "When ordering DiDi via Alipay/WeChat, walk to the designated e-hailing parking garage zone BEFORE confirming pickup (indoor GPS bounces), select the pillar/zone code, and snap a photo of your pillar to send in-app to the driver.",
+        "If taking an official airport taxi, verify the meter starts immediately (refuse flat-rate quotes), snap a photo of the dashboard driver permit, and pay via Alipay/WeChat for a digital trail; report overcharging to municipal hotline 12345 (English available in Beijing)."
+      ],
+      "pitfalls_or_warnings": [
+        "社区高发投诉：部分深夜不良出租车司机会在未关稳后备箱或催促下车时拒绝打表、索要 500–750 元高价，务必上车前确认打表并在付款前核对计价器金额。",
+        "切勿在滴滴行程中同意司机“取消平台订单改私下扫个人二维码付款”，脱离平台后将失去计价与安全保障。"
+      ],
+      "structured_facts": {
+        "community_reported_tout_quotes_cny": "400-750 (vs ~150-200 normal metered/DiDi range)",
+        "recommended_late_night_apps": ["DiDi Mini Program in Alipay", "DiDi Mini Program in WeChat"],
+        "municipal_complaint_hotline": "12345"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1xm3vxl/late_transfer_from_beijing_daxing_to_city_center/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Traveler reports on late-night immigration queues at Beijing airports causing missed last trains and comparing DiDi vs official taxi."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1mlt1r3/taxi_at_1am_pvg/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "First-hand 1 AM Shanghai Pudong arrival advice: avoiding terminal touts, locating DiDi pickup garages, and verifying metered official taxis."
+        },
+        {
+          "url": "https://en.wikivoyage.org/wiki/Shanghai_Pudong_International_Airport",
+          "publisher": "Wikivoyage",
+          "tier": "S3",
+          "excerpt": "Community guide to PVG ~40 km distance from downtown, Maglev/Metro Line 2/Airport Link connectivity, and late-night ground transfer precautions."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

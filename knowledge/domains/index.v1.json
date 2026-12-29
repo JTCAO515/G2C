@@ -1,0 +1,487 @@
+{
+  "version": "g2c-domain-knowledge-index.1",
+  "schema": "schema.json",
+  "total_domains": 8,
+  "total_files": 31,
+  "total_entries": 394,
+  "corpus_sha256": "1418e2d67986661cc0d9c4cb998bbe578b20f71c48de43d179f4d001ac1668c9",
+  "evidence_counts": {
+    "official_fact": 255,
+    "community_experience": 139
+  },
+  "source_tier_counts": {
+    "S1": 233,
+    "S2": 22,
+    "S3": 139
+  },
+  "domains": [
+    {
+      "domain_dir": "care-and-wellness",
+      "domain": "care_and_wellness",
+      "file_count": 4,
+      "entry_count": 45,
+      "evidence_counts": {
+        "official_fact": 41,
+        "community_experience": 4
+      },
+      "files": [
+        {
+          "path": "care-and-wellness/health-checkup-logistics-and-insurance.v1.json",
+          "pack_id": "kb16-health-checkup-logistics-and-insurance",
+          "domain": "care_and_wellness",
+          "generated_on": "2026-12-29",
+          "entry_count": 11,
+          "evidence_counts": {
+            "official_fact": 10,
+            "community_experience": 1
+          },
+          "sha256": "acf618665cd970b74bb1b754d42e12a0070f127137c000d1f4d3a2437773ff95"
+        },
+        {
+          "path": "care-and-wellness/peizhen-administrative-escort-standards.v1.json",
+          "pack_id": "kb16-peizhen-administrative-escort-standards",
+          "domain": "care_and_wellness",
+          "generated_on": "2026-12-29",
+          "entry_count": 11,
+          "evidence_counts": {
+            "official_fact": 9,
+            "community_experience": 2
+          },
+          "sha256": "c5e330787e756e9cc427e7318f3c488c45e4f5bc8c467fdbc887f8570e010c1e"
+        },
+        {
+          "path": "care-and-wellness/public-international-medical-depts.v1.json",
+          "pack_id": "kb16-public-international-medical-depts",
+          "domain": "care_and_wellness",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 12,
+            "community_experience": 0
+          },
+          "sha256": "a30ed826da62b4730e6f850cdc68f8bc68236b3437cb629928adc9f21e0d4b9d"
+        },
+        {
+          "path": "care-and-wellness/tcm-cultural-wellness-nonclinical.v1.json",
+          "pack_id": "kb16-tcm-cultural-wellness-nonclinical",
+          "domain": "care_and_wellness",
+          "generated_on": "2026-12-29",
+          "entry_count": 11,
+          "evidence_counts": {
+            "official_fact": 10,
+            "community_experience": 1
+          },
+          "sha256": "34052c1c6544fd09bc89e05481df62f3f3c32b0e959ea520744fb73304f68e6e"
+        }
+      ]
+    },
+    {
+      "domain_dir": "community-and-pitfalls",
+      "domain": "community_pitfalls",
+      "file_count": 4,
+      "entry_count": 48,
+      "evidence_counts": {
+        "official_fact": 11,
+        "community_experience": 37
+      },
+      "files": [
+        {
+          "path": "community-and-pitfalls/connectivity-apps-and-payment-traps.v1.json",
+          "pack_id": "kb08-connectivity-apps-and-payment-traps",
+          "domain": "community_pitfalls",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 2,
+            "community_experience": 10
+          },
+          "sha256": "0b3813685350ec3764e828468b80749ac6d83369c810b496907308ed27521b34"
+        },
+        {
+          "path": "community-and-pitfalls/dining-qr-menus-and-allergens.v1.json",
+          "pack_id": "kb08-dining-qr-menus-and-allergens",
+          "domain": "community_pitfalls",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 0,
+            "community_experience": 12
+          },
+          "sha256": "982fbee2a4dba803238f09efc6fe0f7365b761f1760e508a7176396a97f5ca10"
+        },
+        {
+          "path": "community-and-pitfalls/scams-touts-and-phishing.v1.json",
+          "pack_id": "kb08-scams-touts-and-phishing",
+          "domain": "community_pitfalls",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 3,
+            "community_experience": 9
+          },
+          "sha256": "93f54a8ef4f7f2c3ea10bda099f70084edf2e39e0f1e54e5abcbdb30a3d06fa3"
+        },
+        {
+          "path": "community-and-pitfalls/transport-tickets-and-hotels-pitfalls.v1.json",
+          "pack_id": "kb08-transport-tickets-and-hotels-pitfalls",
+          "domain": "community_pitfalls",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 6,
+            "community_experience": 6
+          },
+          "sha256": "c2f299cf3a3383ce86d20ba248eac3ba25e2d82d683c765593a9d90347408550"
+        }
+      ]
+    },
+    {
+      "domain_dir": "corridors-and-decisions",
+      "domain": "corridors_decisions",
+      "file_count": 4,
+      "entry_count": 48,
+      "evidence_counts": {
+        "official_fact": 29,
+        "community_experience": 19
+      },
+      "files": [
+        {
+          "path": "corridors-and-decisions/classic-corridors-7-14-30d.v1.json",
+          "pack_id": "kb09-classic-corridors-7-14-30d",
+          "domain": "corridors_decisions",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 7,
+            "community_experience": 5
+          },
+          "sha256": "9b2f7495732d1ff6bd5084bbd0aaf3ebd1fd1ce0fe8d1693a4ba031468663e51"
+        },
+        {
+          "path": "corridors-and-decisions/layover-flash-corridors-6-24h.v1.json",
+          "pack_id": "kb09-layover-flash-corridors-6-24h",
+          "domain": "corridors_decisions",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 9,
+            "community_experience": 3
+          },
+          "sha256": "734d6ebdfd86a517936df80dab11570c88130b2f937a23d8f2ed59e61fea0867"
+        },
+        {
+          "path": "corridors-and-decisions/seasonal-weather-and-crowd-matrix.v1.json",
+          "pack_id": "kb09-seasonal-weather-and-crowd-matrix",
+          "domain": "corridors_decisions",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 6,
+            "community_experience": 6
+          },
+          "sha256": "aef7be749aa1e027608c87e1b2cf21d6d84dedd403a00a28c6b204cd3975e793"
+        },
+        {
+          "path": "corridors-and-decisions/traveler-persona-decision-trees.v1.json",
+          "pack_id": "kb09-traveler-persona-decision-trees",
+          "domain": "corridors_decisions",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 7,
+            "community_experience": 5
+          },
+          "sha256": "d87a01c39ee8453c625baadb27565757ff13d800d313c9d45a6150edf0fc1c17"
+        }
+      ]
+    },
+    {
+      "domain_dir": "events-cruise-gba",
+      "domain": "events_cruise_gba",
+      "file_count": 3,
+      "entry_count": 42,
+      "evidence_counts": {
+        "official_fact": 32,
+        "community_experience": 10
+      },
+      "files": [
+        {
+          "path": "events-cruise-gba/cruise-port-visa-free-shore-excursions.v1.json",
+          "pack_id": "kb18-cruise-port-visa-free-shore-excursions",
+          "domain": "events_cruise_gba",
+          "generated_on": "2026-12-29",
+          "entry_count": 14,
+          "evidence_counts": {
+            "official_fact": 9,
+            "community_experience": 5
+          },
+          "sha256": "45690a9166f7c810fd3769cb9098932a7079a9ce9e88b573ebc21f9c64a2cb75"
+        },
+        {
+          "path": "events-cruise-gba/gba-hk-macau-northbound-guide.v1.json",
+          "pack_id": "kb18-gba-hk-macau-northbound-guide",
+          "domain": "events_cruise_gba",
+          "generated_on": "2026-12-29",
+          "entry_count": 14,
+          "evidence_counts": {
+            "official_fact": 13,
+            "community_experience": 1
+          },
+          "sha256": "56b3b8178cb3012b2b80eeb7e71b882fcbd7c838bd926a156c43b017ca63cbc0"
+        },
+        {
+          "path": "events-cruise-gba/major-events-f1-concerts-ticketing.v1.json",
+          "pack_id": "kb18-major-events-f1-concerts-ticketing",
+          "domain": "events_cruise_gba",
+          "generated_on": "2026-12-29",
+          "entry_count": 14,
+          "evidence_counts": {
+            "official_fact": 10,
+            "community_experience": 4
+          },
+          "sha256": "9fe6bbeaecbf4a6a7f77ce3106164a79e91724227d6a28539ee1baf5f647bd31"
+        }
+      ]
+    },
+    {
+      "domain_dir": "food-and-allergens",
+      "domain": "food_and_allergens",
+      "file_count": 4,
+      "entry_count": 54,
+      "evidence_counts": {
+        "official_fact": 16,
+        "community_experience": 38
+      },
+      "files": [
+        {
+          "path": "food-and-allergens/halal-and-muslim-dining-china.v1.json",
+          "pack_id": "kb15-halal-and-muslim-dining-china",
+          "domain": "food_and_allergens",
+          "generated_on": "2026-12-29",
+          "entry_count": 13,
+          "evidence_counts": {
+            "official_fact": 3,
+            "community_experience": 10
+          },
+          "sha256": "d35e6205dbf9e8f89042ef21bdceae19dfe5e18232b772b00ab7a5f8f9035fb1"
+        },
+        {
+          "path": "food-and-allergens/regional-cuisine-allergen-matrix.v1.json",
+          "pack_id": "kb15-regional-cuisine-allergen-matrix",
+          "domain": "food_and_allergens",
+          "generated_on": "2026-12-29",
+          "entry_count": 15,
+          "evidence_counts": {
+            "official_fact": 2,
+            "community_experience": 13
+          },
+          "sha256": "686c64fc93bdef8f34f993f443bc4e13db0bb71fedf9fe0a8f76d6170a5f52f5"
+        },
+        {
+          "path": "food-and-allergens/street-food-hotpot-and-beverage-safety.v1.json",
+          "pack_id": "kb15-street-food-hotpot-and-beverage-safety",
+          "domain": "food_and_allergens",
+          "generated_on": "2026-12-29",
+          "entry_count": 13,
+          "evidence_counts": {
+            "official_fact": 10,
+            "community_experience": 3
+          },
+          "sha256": "148ed4e439a52f12ec73369248f1ed02c7b7c3e7183a9ff833a90251d9a9acdd"
+        },
+        {
+          "path": "food-and-allergens/vegetarian-vegan-buddhist-dining.v1.json",
+          "pack_id": "kb15-vegetarian-vegan-buddhist-dining",
+          "domain": "food_and_allergens",
+          "generated_on": "2026-12-29",
+          "entry_count": 13,
+          "evidence_counts": {
+            "official_fact": 1,
+            "community_experience": 12
+          },
+          "sha256": "3d8f8d5f0322351716123a5c1efe88d8bda614cdb008d5746be818bf8be6f413"
+        }
+      ]
+    },
+    {
+      "domain_dir": "policies-and-safety",
+      "domain": "policies_safety",
+      "file_count": 4,
+      "entry_count": 57,
+      "evidence_counts": {
+        "official_fact": 48,
+        "community_experience": 9
+      },
+      "files": [
+        {
+          "path": "policies-and-safety/customs-tax-refund-and-caac.v1.json",
+          "pack_id": "kb05-customs-tax-refund-and-caac",
+          "domain": "policies_safety",
+          "generated_on": "2026-12-29",
+          "entry_count": 13,
+          "evidence_counts": {
+            "official_fact": 10,
+            "community_experience": 3
+          },
+          "sha256": "6214959fa67142559a7385d9ff1ae331e700bede5b30bc5432c7eb70b2f0ad22"
+        },
+        {
+          "path": "policies-and-safety/emergency-medical-and-embassies.v1.json",
+          "pack_id": "kb05-emergency-medical-and-embassies",
+          "domain": "policies_safety",
+          "generated_on": "2026-12-29",
+          "entry_count": 17,
+          "evidence_counts": {
+            "official_fact": 15,
+            "community_experience": 2
+          },
+          "sha256": "3f8fdc29b688c2bbe4bdc3f728cea4026e4a34b31f27d0950a089d740291219b"
+        },
+        {
+          "path": "policies-and-safety/hsr-12306-passport-rules.v1.json",
+          "pack_id": "kb05-hsr-12306-passport-rules",
+          "domain": "policies_safety",
+          "generated_on": "2026-12-29",
+          "entry_count": 13,
+          "evidence_counts": {
+            "official_fact": 10,
+            "community_experience": 3
+          },
+          "sha256": "6c2d6ce86fce2e84de92d4205467445d4d2e9f0257c1d8d00b4e9f92107e16eb"
+        },
+        {
+          "path": "policies-and-safety/visa-free-and-transit-240h.v1.json",
+          "pack_id": "kb05-visa-free-and-transit-240h",
+          "domain": "policies_safety",
+          "generated_on": "2026-12-29",
+          "entry_count": 14,
+          "evidence_counts": {
+            "official_fact": 13,
+            "community_experience": 1
+          },
+          "sha256": "abb8cb6346981aa6386630b34df2b3cc32e54b5161210d57a223257fa9a79682"
+        }
+      ]
+    },
+    {
+      "domain_dir": "services-and-channels",
+      "domain": "services_channels",
+      "file_count": 4,
+      "entry_count": 48,
+      "evidence_counts": {
+        "official_fact": 34,
+        "community_experience": 14
+      },
+      "files": [
+        {
+          "path": "services-and-channels/connectivity-esim-sim-and-plus86.v1.json",
+          "pack_id": "kb07-connectivity-esim-sim-and-plus86",
+          "domain": "services_channels",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 8,
+            "community_experience": 4
+          },
+          "sha256": "1d1983c4dd5550b7c24bacd844c5d3bdd18fb38c05af3f6b5caf9b69d3b5f587"
+        },
+        {
+          "path": "services-and-channels/expat-banking-housing-registration.v1.json",
+          "pack_id": "kb07-expat-banking-housing-registration",
+          "domain": "services_channels",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 8,
+            "community_experience": 4
+          },
+          "sha256": "ed6da83b5710bc7a45c0f4af5c608e9f9211de14d6675137d362bf8de0c6d182"
+        },
+        {
+          "path": "services-and-channels/logistics-sf-luggage-and-mail.v1.json",
+          "pack_id": "kb07-logistics-sf-luggage-and-mail",
+          "domain": "services_channels",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 10,
+            "community_experience": 2
+          },
+          "sha256": "9d115bd4372b4eabe7d76ee6d29b97711ce04ca0fdaa4abb1b21a5e8c2b7237d"
+        },
+        {
+          "path": "services-and-channels/payments-alipay-wechat-cards.v1.json",
+          "pack_id": "kb07-payments-alipay-wechat-cards",
+          "domain": "services_channels",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 8,
+            "community_experience": 4
+          },
+          "sha256": "697f5b629ee3c1e71b10d34f04a4e65b864090a446a6bc2d35781f706a233806"
+        }
+      ]
+    },
+    {
+      "domain_dir": "transport",
+      "domain": "transport",
+      "file_count": 4,
+      "entry_count": 52,
+      "evidence_counts": {
+        "official_fact": 44,
+        "community_experience": 8
+      },
+      "files": [
+        {
+          "path": "transport/airports-regional-hubs.v1.json",
+          "pack_id": "kb06-airports-regional-hubs",
+          "domain": "transport",
+          "generated_on": "2026-12-29",
+          "entry_count": 11,
+          "evidence_counts": {
+            "official_fact": 9,
+            "community_experience": 2
+          },
+          "sha256": "34ceefaed44cf90f282f4a4d3e7a044abb50a98545e5bc611535732cb5d0f302"
+        },
+        {
+          "path": "transport/airports-tier1-hubs.v1.json",
+          "pack_id": "kb06-airports-tier1-hubs",
+          "domain": "transport",
+          "generated_on": "2026-12-29",
+          "entry_count": 15,
+          "evidence_counts": {
+            "official_fact": 14,
+            "community_experience": 1
+          },
+          "sha256": "27e2f2f31f52bfa134f0dae691bae3e81b43bcc12d36d45ae57b27a8bbf0f58b"
+        },
+        {
+          "path": "transport/hsr-mega-stations-guide.v1.json",
+          "pack_id": "kb06-hsr-mega-stations",
+          "domain": "transport",
+          "generated_on": "2026-12-29",
+          "entry_count": 14,
+          "evidence_counts": {
+            "official_fact": 12,
+            "community_experience": 2
+          },
+          "sha256": "1ba776fa0dd8536e95e658f82079b12f6514f2e2ed0d5f3036bddea7b095a28a"
+        },
+        {
+          "path": "transport/metro-didi-and-ferry.v1.json",
+          "pack_id": "kb06-metro-didi-and-ferry",
+          "domain": "transport",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 9,
+            "community_experience": 3
+          },
+          "sha256": "bdf3f2ce903c9f9220184948fe5c453fbecbc114874787af584f4c90323ffc97"
+        }
+      ]
+    }
+  ]
+}

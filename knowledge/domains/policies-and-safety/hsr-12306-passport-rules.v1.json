@@ -1,0 +1,857 @@
+{
+  "version": 1,
+  "domain": "policies_safety",
+  "pack_id": "kb05-hsr-12306-passport-rules",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "policies_safety.rail.12306-foreign-passport-registration-verification",
+      "domain": "policies_safety",
+      "subtopic": "rail_12306_verification",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "12306 外籍护照账号注册、英文版切换与线上/线下身份核验流程",
+      "title_en": "Railway 12306 Foreign Passport Registration, English UI & Online/Station Identity Verification",
+      "summary_zh": "中国铁路实行严格实名制购票。外籍旅客可通过中国铁路官方英文网站（`www.12306.cn/en`）或官方 Railway 12306 App（可在设置中切换为英文界面）使用护照注册账号并添加乘车人。填写的姓（Surname）、名（Given Names）、护照号、国籍、出生日期及有效期必须与护照信息页严格一致。系统支持线上上传护照信息页照片进行身份核验（状态更新为“已通过 / Verified”后方可网购与改签）；如线上显示“待核验”或“未通过”，可持本人护照原件前往中国任意火车站人工售票窗口当场免费办理身份核验。",
+      "summary_en": "China Railway requires strict real-name verification for all rail tickets. Foreign travelers can register and add passengers via the official Railway 12306 English portal (www.12306.cn/en) or the Railway 12306 app (English UI selectable in settings). Nationality, surname, given names, passport number, date of birth, and expiry date must match the passport bio page exactly. Identity verification can be completed online by uploading a clear photo of the passport information page; once status shows 'Verified (已通过)', online booking and changes unlock. If online verification fails or remains pending, take your original passport to any staffed railway station ticket window in China for free in-person verification.",
+      "applicability": {
+        "who": "持外国普通护照拟自行在铁路 12306 官方渠道购票的旅客",
+        "when": "行前准备阶段（建议至少提前 1–2 周注册核验）或抵华后车站窗口核验",
+        "conditions": [
+          "每名同行外籍旅客均须单独录入并完成身份核验，方可被加入“常用乘车人”下单购票",
+          "注册接收验证需有效电子邮箱（外籍旅客可使用境外邮箱）"
+        ],
+        "limitations": [
+          "线上人工照片复核通常需 1–5 个工作日，临行当天临时注册可能来不及线上核验通过",
+          "姓名拼写、大小写或中英文顺序一旦录入错误导致“未通过”，可能需重新提交或至车站窗口重置"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前 1–2 周下载官方“铁路12306 / Railway 12306”App 并切换至 English 界面，使用邮箱注册账号并选择证件类型“Foreign Passport（外国护照）”。",
+        "严格对照护照信息页录入姓、名、护照号、国籍及有效期；若提示待核验，按指引拍摄清晰的护照信息页（必要时含手持护照自拍）提交线上人工审核。",
+        "收到“已通过 / Verified”状态即可自由在官方 12306 购票；若始终未通过，抵华后携护照原件到任意火车站售票大厅人工窗口几分钟即可完成现场核验。"
+      ],
+      "actionable_steps_en": [
+        "Install the official Railway 12306 app (or open www.12306.cn/en) 1–2 weeks before your trip, switch to English, register with email, and choose 'Foreign Passport'.",
+        "Enter surname, given names, passport number, nationality, and expiry exactly as printed on the bio page; if prompted, upload a clear passport bio-page photo for manual online verification.",
+        "Once status changes to 'Verified', book directly on 12306; if online review fails, bring your physical passport to any staffed railway station ticket window in China for quick manual verification."
+      ],
+      "pitfalls_or_warnings": [
+        "不要在临近开车前 1 天才首次注册 12306，线上人工复核队列可能需要数个工作日。",
+        "更新/换发新护照后，旧护照号下的历史核验信息不能直接用于新护照乘车，须按新护照号重新登记核验。"
+      ],
+      "structured_facts": {
+        "official_english_portal": "https://www.12306.cn/en/faq.html",
+        "online_passport_photo_verification_supported": true,
+        "station_window_fallback_free": true,
+        "manual_online_review_typical_working_days": "1-5",
+        "verified_status_required_before_booking": true
+      },
+      "sources": [
+        {
+          "url": "https://www.12306.cn/en/faq.html",
+          "publisher": "China Railway 12306 Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official English FAQ on foreign passport registration, identity verification, online review, and e-ticketing."
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/checkIdentity.html",
+          "publisher": "中国铁路 12306 官网",
+          "tier": "S1",
+          "excerpt": "铁路 12306 身份信息核验官方须知：已通过/待核验/未通过状态说明及车站售票窗口核验兜底流程。"
+        },
+        {
+          "url": "https://www.highspeed.mtr.com.hk/en/latest-news/ticketing-via-12306-account-registration.html",
+          "publisher": "MTR High Speed Rail (Official Operator)",
+          "tier": "S1",
+          "excerpt": "Official step-by-step guide to creating and verifying a 12306 account in English."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.rail.12306-booking-window-payment-and-waitlist",
+      "domain": "policies_safety",
+      "subtopic": "rail_12306_ticketing",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "12306 15 天预售期、国际卡/移动支付方式与官方候补购票规则",
+      "title_en": "12306 15-Day Booking Window, International Payment Options & Official Waitlist",
+      "summary_zh": "中国铁路车票常规提前 15 天（含发车当日）在 12306 官网、App 及各授权渠道同步放票（不同始发车站每日起售时间不同，从 08:00 至 18:00 整点/半点错峰开售）。12306 官方渠道零代购手续费，支持支付宝、微信支付（含绑定国际卡的支付宝/微信）以及官方页面支持的国际银行卡支付。热门车次售罄时，可直接在 12306 提交免费“候补购票（Waitlist）”预付票款排队，有退票、改签或增开车次时系统按排队顺序优先自动兑现。",
+      "summary_en": "China Railway opens standard ticket sales 15 days in advance (including travel day) across 12306 and authorized channels, with staggered daily release times depending on the departure station. Official 12306 charges zero booking service fees and accepts Alipay, WeChat Pay (including wallets linked to international cards), and supported international bank cards. When a train sells out, verified 12306 accounts can join the official Waitlist (候补购票) by pre-paying the fare so the system automatically fulfills seats in queue order whenever cancellations or extra trains open.",
+      "applicability": {
+        "who": "已完成 12306 身份核验的外籍旅客",
+        "when": "出发前 15 天内购票或热门节假日（春运、五一、国庆、暑运）抢票",
+        "conditions": [
+          "须先完成乘车人身份核验方可在 12306 提交购票与候补订单",
+          "订单生成后须在系统倒计时（通常 20–45 分钟内，以页面显示为准）完成支付，超时自动取消席位"
+        ],
+        "limitations": [
+          "部分外籍国际卡直接走银行卡通道可能触发发卡行 3DS 验证失败，使用绑好国际卡的支付宝/微信支付通常成功率更高",
+          "官方预售期为 15 天；第三方平台显示的“提前 30 天预约”实质为代为在 15 天放票时抢票，并非提前锁定官方车票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在 12306 App 查询始发车站的具体每日起售时间，于出发前第 15 天开售第一时间下单购买热门线路（如京沪、川渝、张家界、桂林）。",
+        "支付时优先选用已绑定国际卡的支付宝/微信支付，或使用 12306 支持的 Visa/Mastercard 通道。",
+        "遇到车票售罄切勿轻信高价黄牛，直接在 12306 提交多车次/多席别组合的官方“候补购票”，并设置截止兑现时间。"
+      ],
+      "actionable_steps_en": [
+        "Check your departure station's exact daily ticket-release hour in the 12306 app and book right at release 15 days before travel for high-demand routes.",
+        "Pay via Alipay/WeChat Pay linked to your international card or supported international credit cards directly on 12306 for zero service fees.",
+        "If sold out, submit an official 12306 Waitlist order covering multiple trains/seat classes rather than paying unofficial resellers."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在第三方平台提前 1 个月下“预约单”后就误以为车票已出票——必须等到发车前 15 天确认出票成功拿到具体车厢座位号。",
+        "同一账号单日连续取消订单达上限可能触发当日购票锁定，下单前请确认车次与乘车人信息。"
+      ],
+      "structured_facts": {
+        "advance_sale_days": 15,
+        "official_booking_service_fee_cny": 0,
+        "supported_payments": ["Alipay", "WeChat Pay", "Supported international cards (Visa/Mastercard/etc., subject to channel checkout)"],
+        "official_waitlist_available": true
+      },
+      "sources": [
+        {
+          "url": "https://www.12306.cn/en/faq.html",
+          "publisher": "China Railway 12306 Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official 12306 FAQ on advance booking window, online payment methods, and zero-fee official ticketing."
+        },
+        {
+          "url": "https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/orderWarmTips.html",
+          "publisher": "中国铁路 12306 官方购票提示",
+          "tier": "S1",
+          "excerpt": "12306 官方下单支付时限、电子客票及退款退回原支付通道规则说明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["supported_payments"]
+    },
+    {
+      "id": "policies_safety.rail.12306-passport-eticket-gates-and-manual-lane",
+      "domain": "policies_safety",
+      "subtopic": "rail_12306_boarding",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍护照无纸化电子客票、护照识别自助闸机与人工验票通道乘车规则",
+      "title_en": "Paperless E-Tickets for Foreign Passports: Passport-Reader E-Gates vs. Staffed Manual Lanes",
+      "summary_zh": "中国内地高铁及普速铁路已全面实行电子客票，购票成功后电子客票直接与购票护照号绑定，无需换取纸质车票即可凭护照原件进站、检票、乘车和出站。大型高铁站和部分主要车站已配备支持读取外籍护照信息页的自助检票闸机（标识含护照图标）；若闸机不支持外国护照读取或读取失败，旅客只需直接前往每个检票口旁必设的“人工验票通道（Manual Channel）”出示护照原件，由车站工作人员核验放行。",
+      "summary_en": "Mainland China's rail network operates fully paperless e-tickets linked directly to the passport number used at purchase—no paper ticket pickup is needed. You must carry your original physical passport to enter the station, pass boarding gates, ride, and exit. Many major stations feature automated e-gates capable of scanning foreign passport bio pages; whenever an automated gate does not support foreign passports or fails to scan, proceed directly to the Staffed Manual Lane (人工通道) next to every gate block and show your physical passport.",
+      "applicability": {
+        "who": "持外国护照乘坐中国内地高铁、动车及普速列车的所有旅客",
+        "when": "每次进站、候车检票及到站出站环节",
+        "conditions": [
+          "必须携带与购票信息一致的本人有效护照原件（护照照片、手机截图或复印件不能代替原件乘车）",
+          "无论通过 12306 还是正规代理渠道购票，电子客票均统一绑定在同一护照号下"
+        ],
+        "limitations": [
+          "部分中小车站的自助闸机仅识别中国二代身份证与永居证，外籍护照在中小站应默认直接排最侧边人工通道",
+          "如需公司报销，须在乘车前后通过官方渠道申请电子发票或按规定在车站办理报销凭证（“行程信息提示单”仅作乘车提醒，非乘车凭据亦非报销发票）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购票后将车次、发车时间、检票口（候车室）、车厢号与座位号截图保存在手机相册（电子客票无纸质票面，核对车厢座位全靠订单信息）。",
+        "进站与检票时手持护照原件翻至信息页：看见带“护照”图标的自助闸机可平放信息页扫描过闸；若不确定或机器报错，直接走向同组闸机最左侧/最右侧的“人工通道”。",
+        "出站同样需刷护照原件或走人工通道核验出站，请勿在下车后把护照收进托运箱底层。"
+      ],
+      "actionable_steps_en": [
+        "Screenshot your train number, departure time, car number, and seat number on your phone, since you will not hold a paper boarding ticket.",
+        "Open your original passport to the photo/bio page at entry and boarding gates: scan at passport-marked automated gates if present, or go straight to the staffed Manual Lane (人工通道) on the edge of the gate bank.",
+        "Keep your passport handy after arrival because you must also scan or present it to pass the exit gates."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁只带护照照片/复印件去火车站：无护照原件无法过闸，须在车站公安制证窗口耗时核查甚至无法乘车。",
+        "不要在检票口排错纯身份证自助队卡死后慌张——任何检票口边都有人工通道，工作人员几秒即可人工核放。"
+      ],
+      "structured_facts": {
+        "paper_ticket_required": false,
+        "original_physical_passport_mandatory": true,
+        "passport_photo_or_copy_accepted_at_gate": false,
+        "manual_staffed_lane_available_at_all_gates": true
+      },
+      "sources": [
+        {
+          "url": "https://www.12306.cn/en/faq.html",
+          "publisher": "China Railway 12306 Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official explanation of paperless e-tickets, boarding with original passport at automated passport-reading gates or manual inspection lanes."
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/checkIdentity.html",
+          "publisher": "中国铁路 12306 官网",
+          "tier": "S1",
+          "excerpt": "实名制验票进站须持购票所用有效身份证件原件。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.rail.hsr-checkin-cutoff-and-security-timing",
+      "domain": "policies_safety",
+      "subtopic": "rail_12306_boarding",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "高铁发车前停止检票时间红线（通常提前 3–5 分钟）与大站安检进站预留",
+      "title_en": "High-Speed Rail Gate Closing Cutoff (Typically 3–5 Minutes Pre-Departure) & Security Buffer",
+      "summary_zh": "中国高铁站均设有类似机场的实名核验与行李 X 光安检环节，且检票闸机在发车前自动严格关闭——绝大多数内地高铁站于发车前 15–20 分钟开始检票，发车前 3–5 分钟停止检票（具体以车站大屏和 12306 订单提示为准，一旦停检闸机锁定且无法重开）。北京南、上海虹桥、广州南、西安北、成都东等超大型枢纽站步行距离长、节假日安检排队久，建议至少提前 40–60 分钟到达车站，常规时段亦应提前至少 30 分钟到站。",
+      "summary_en": "All Chinese railway stations require real-name ID screening and airport-style X-ray baggage security before reaching the waiting hall. Boarding gates typically open 15–20 minutes prior to departure and strictly close 3–5 minutes before departure (exact cutoff varies by station and is displayed on station boards/12306); once gates shut they will not reopen. For mega-hubs such as Beijing South, Shanghai Hongqiao, Guangzhou South, Xi'an North, and Chengdu East, arrive 40–60 minutes ahead (and at least 30 minutes even at quieter stations).",
+      "applicability": {
+        "who": "所有在中国内地搭乘高铁、动车或普速列车的旅客",
+        "when": "每次乘车及同站换乘前",
+        "conditions": [
+          "所有进站行李均须通过 X 光机安检，液体饮料常需开盖试喝或过液检仪",
+          "须预留从地铁口/落客区步行至人工实名通道、安检口与远端检票口的时间"
+        ],
+        "limitations": [
+          "各车站停检时间存在差异（部分枢纽或跨境西九龙站停检显著更早），必须以 12306 订单提示及车站现场广播大屏为准",
+          "站内快捷换乘（同站不出站转下一趟高铁）常规建议预留至少 20–30 分钟，跨站换乘（如上海站转上海虹桥）须预留 90 分钟以上"
+        ]
+      },
+      "actionable_steps_zh": [
+        "普通车站提前 30–45 分钟、超大型枢纽站及周末/节假日提前 45–60 分钟抵达车站落客区。",
+        "进候车厅后先看中央大屏或 12306“车站大屏”确认检票口编号（如 A12 / B12）并提前走到检票口人工通道附近等候。",
+        "若不慎赶到检票口时已停止检票，切勿硬闯闸机；立即打开 12306 App 或去售票窗口办理“开车后当日改签”。"
+      ],
+      "actionable_steps_en": [
+        "Arrive at the station drop-off 30–45 minutes before departure for normal stations and 45–60 minutes ahead for mega-hubs or holidays.",
+        "Check the central departure board or 12306 live station screen for your gate number (e.g., A12/B12) and wait near the manual lane.",
+        "If gates have already closed when you arrive, do not push through turnstiles—immediately use 12306 or a ticket window for a same-day post-departure ticket change."
+      ],
+      "pitfalls_or_warnings": [
+        "不要把欧洲“提前 3 分钟冲上站台”的乘车习惯套用到中国高铁——中国高铁站面积庞大且发车前 3–5 分钟闸机彻底锁死。",
+        "注意同一城市往往有多个高铁站（如上海站、上海虹桥、上海南、上海松江；北京西、北京南、北京丰台、北京朝阳），出发前务必核对准确站名！"
+      ],
+      "structured_facts": {
+        "typical_gate_open_minutes_before_departure": "15-20",
+        "typical_gate_close_minutes_before_departure": "3-5",
+        "recommended_arrival_minutes_standard": "30-45",
+        "recommended_arrival_minutes_megahub_or_holiday": "45-60",
+        "airport_style_security_required": true
+      },
+      "sources": [
+        {
+          "url": "https://www.12306.cn/en/faq.html",
+          "publisher": "China Railway 12306 Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official boarding guidance requiring security checks, real-name verification, and arriving ahead of gate closure."
+        },
+        {
+          "url": "https://www.highspeed.mtr.com.hk/en/ticket/ticket-type.html",
+          "publisher": "MTR High Speed Rail (Official Operator)",
+          "tier": "S1",
+          "excerpt": "Official high-speed rail passenger boarding and gate cutoff reference."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": ["typical_gate_close_minutes_before_departure"]
+    },
+    {
+      "id": "policies_safety.rail.12306-refund-fee-tiers",
+      "domain": "policies_safety",
+      "subtopic": "rail_12306_refund_change",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "12306 铁路退票阶梯费率规则（8 天免费 / 5% / 10% / 20% 与开车后限制）",
+      "title_en": "12306 Train Ticket Refund Fee Tiers (Free >=8 Days / 5% / 10% / 20% & Post-Departure Rule)",
+      "summary_zh": "中国内地铁路客票退票费按退票时间距票面发车时间的间隔实行四档阶梯费率：开车前 8 天（含）以上免费（0%）；开车前 48 小时以上、不足 8 天收票面价 5%；开车前 24 小时以上、不足 48 小时收 10%；开车前不足 24 小时收 20%（最低按 2 元计收，尾数按 0.5 元进舍规则）。发车后原则上不办理退票（不可抗力或铁路责任停运/晚点等法定例外除外，铁路原因停运免收退票费）。通过 12306 线上支付退票款原路退回原支付渠道。",
+      "summary_en": "Mainland China Railway refund fees follow a four-tier schedule based on time before scheduled departure: 0% (free) at 8 days (192 hours) or more; 5% from 48 hours up to under 8 days; 10% from 24 hours up to under 48 hours; and 20% under 24 hours before departure (minimum RMB 2 fee when applicable). Tickets are generally non-refundable after departure (except railway-caused cancellations or statutory force majeure, where 100% fee-free refunds apply). Refunds for online 12306 purchases return automatically to the original payment method.",
+      "applicability": {
+        "who": "持中国内地铁路电子客票拟办理退票的所有旅客",
+        "when": "发车前随时可在线退票（已打印报销凭证或现金购票需按规定交回凭证）",
+        "conditions": [
+          "按票面发车时刻精确倒推小时数确定适用档位（含跨零点精确到分钟）",
+          "在线支付退票直接退回原支付方式（国际卡/支付宝/微信到账周期通常 1–15 个工作日视发卡行而定）"
+        ],
+        "limitations": [
+          "反套利规则：若在距开车 48 小时至 8 天内改签至 8 天以后的列车，随后在距新车发车 8 天以上退票，仍按 5% 核收退票费；改签至春运期间车次退票一律按 20% 核收",
+          "广深港跨境高铁（往返香港西九龙站）适用单独的跨境退票费率与截止时间规则，不同于内地普通阶梯表",
+          "部分第三方渠道及社区提及 12306 误购 30 分钟限时免费退票规则，请下单时以 12306 官网实时退票须知页面为准（已列入待复核字段）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若行程确定变更，尽量在发车前 8 天以上退票（0 手续费），或至少在 48 小时 / 24 小时节点前完成操作以降低阶梯扣费。",
+        "在 12306 App“订单 / Orders”中直接点击退票即可，无需跑火车站（前提是未打印纸质报销凭证且非现金购买）。",
+        "若遇恶劣天气或铁路原因导致列车停运，在 30 天内可全额免手续费退票。"
+      ],
+      "actionable_steps_en": [
+        "Cancel at least 8 days (192 hours) before departure for a 100% free refund, or before the 48-hour / 24-hour cutoffs to minimize fees.",
+        "Process refunds directly inside the 12306 app under Orders without visiting a station (unless you paid cash or already printed a reimbursement voucher).",
+        "If China Railway cancels your train due to weather or operational disruptions, claim a 100% fee-free refund within the official notice window."
+      ],
+      "pitfalls_or_warnings": [
+        "不要试图通过“发车前 24 小时改签到 10 天后再退票”来逃避退票费——12306 系统内置反套利计费规则，仍会照常扣除相应比例费用。",
+        "错过列车发车时间后无法退票，但可利用“开车后改签”政策挽回部分损失（详见改签规则条目）。"
+      ],
+      "structured_facts": {
+        "fee_8_days_or_more_pct": 0,
+        "fee_48h_to_8d_pct": 5,
+        "fee_24h_to_48h_pct": 10,
+        "fee_under_24h_pct": 20,
+        "after_departure_refundable": false,
+        "railway_cancellation_fee_pct": 0,
+        "mistake_30min_free_refund_rule_verified_s1": null
+      },
+      "sources": [
+        {
+          "url": "https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/orderWarmTips.html",
+          "publisher": "中国铁路 12306 官方退票须知",
+          "tier": "S1",
+          "excerpt": "明确退票费 8 天及以上免费、48 小时以上不足 8 天 5%、24 小时以上不足 48 小时 10%、不足 24 小时 20% 阶梯标准及原路退款。"
+        },
+        {
+          "url": "https://govt.chinadaily.com.cn/s/202508/13/WS689c2f0f498edec913ce09c5/how-to-change-and-refund-a-train-ticket-in-china.html",
+          "publisher": "China Daily Government Portal",
+          "tier": "S2",
+          "excerpt": "Official English summary of China Railway's tiered refund fees and post-change refund rules."
+        }
+      ],
+      "conflicts": [
+        "Secondary portals mention a 30-minute accidental-purchase free cancellation rule when >=4 hours before departure, while standard 12306 FAQ/orderWarmTips lists the four-tier schedule; left as null in structured_facts pending direct S1 verification."
+      ],
+      "needs_recheck_fields": ["mistake_30min_free_refund_rule_verified_s1"]
+    },
+    {
+      "id": "policies_safety.rail.12306-ticket-change-reschedule-rules",
+      "domain": "policies_safety",
+      "subtopic": "rail_12306_refund_change",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "12306 铁路车票改签规则：免费改签窗口、开车后当日改签与跨日改签费率",
+      "title_en": "12306 Ticket Change (Reschedule) Rules: Free Windows, Same-Day Missed Train & Next-Day Fees",
+      "summary_zh": "每张铁路车票可办理一次改签（变更乘车日期、车次、席别或同城到站，视余票情况，票价差额多退少补）。根据现行扩大改签范围规则：1）开车前 48 小时以上：免费改签预售期内任意车次；2）开车前 24–48 小时内：改签票面日期当日及之前车次免费，改签票面日期之后车次按票价较低者收 5% 改签费；3）开车前不足 24 小时：改签当日及之前车次免费，改签次日及以后车次收 15% 改签费；4）开车后（误车兜底）：改签发车当日 24:00 前其他车次免费，改签次日及以后车次收 40% 改签费（开车后改签的车票不可再退票）。",
+      "summary_en": "Each mainland China train ticket may be changed once (date, train, seat class, or arrival station within the same city, subject to availability, paying or receiving any fare difference). Under current expanded reschedule rules: (1) >48 hours before departure: free change to any train within the 15-day window; (2) 24–48 hours before departure: free to an earlier or same-day train (by 24:00), or 5% fee of the lower fare to a later date; (3) <24 hours before departure: free to an earlier or same-day train, or 15% fee to a later date; (4) after departure (missed train safety net): free change to another train departing the same day (by 24:00), or 40% fee to a subsequent date. Tickets changed after departure cannot be refunded.",
+      "applicability": {
+        "who": "持中国内地铁路电子客票需调整车次或错过发车时间的旅客",
+        "when": "发车前或误车后当日 24:00 前",
+        "conditions": [
+          "每张车票仅限改签 1 次；改签成功生成新票后原票作废",
+          "新票价高于原票须先补付新票款/差价，原票款原路退回；新票价低于原票按规退还差价"
+        ],
+        "limitations": [
+          "开车后改签的车票绝对不可办理退票",
+          "如已打印纸质报销凭证或部分特殊跨日改签场景，须前往车站人工窗口办理",
+          "仅在目标车次有剩余席位（含无座）时方可改签成功，春运/节假日当天末班车售罄时无法强行改签"
+        ]
+      },
+      "actionable_steps_zh": [
+        "发现赶不上高铁时切勿慌张重买全价票！立即打开 12306 App 尝试改签当天晚些时候发车的其他车次（当日 24:00 前改签 0 改签费）。",
+        "如线上提示无法改签或已开车超过系统操作限制，立即携护照原件前往发站售票大厅“改签/退票”窗口请工作人员办理当日改签或跨日改签。",
+        "注意：使用支付宝/微信或国际卡办理改签时，系统常先收新票全款再原路退旧票款，请确保银行卡/钱包有足够临时额度。"
+      ],
+      "actionable_steps_en": [
+        "If you are going to miss your train, do NOT immediately abandon the ticket and buy a brand-new full-price ticket—open 12306 and reschedule to a later same-day train before 24:00 for zero change fee.",
+        "If the app restricts online modification after departure, go immediately to the departure station's ticket change counter with your passport.",
+        "Ensure your card or Alipay/WeChat has temporary headroom, because 12306 often charges the new ticket upfront and refunds the original ticket back to your card."
+      ],
+      "pitfalls_or_warnings": [
+        "每张车票只能改签一次，改签前务必核准新的发车时间、车站名与席别。",
+        "改签至次日或更晚日期（尤其发车后跨日改签高达 40% 改签费），有时在发车前不足 24 小时直接退票（20% 退票费）重买反而比误车后跨日改签（40%）更划算！"
+      ],
+      "structured_facts": {
+        "max_changes_per_ticket": 1,
+        "change_over_48h_fee_pct": 0,
+        "change_24h_to_48h_same_or_earlier_day_fee_pct": 0,
+        "change_24h_to_48h_later_date_fee_pct": 5,
+        "change_under_24h_same_or_earlier_day_fee_pct": 0,
+        "change_under_24h_later_date_fee_pct": 15,
+        "change_after_departure_same_day_fee_pct": 0,
+        "change_after_departure_later_date_fee_pct": 40,
+        "ticket_changed_after_departure_refundable": false
+      },
+      "sources": [
+        {
+          "url": "https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/changeAtWindow.html",
+          "publisher": "中国铁路 12306 官方改签规则",
+          "tier": "S1",
+          "excerpt": "铁路 12306 改签次数、开车前/开车后当日 24:00 前改签及开车后改签车票不可退票等官方规定。"
+        },
+        {
+          "url": "https://govt.chinadaily.com.cn/s/202508/13/WS689c2f0f498edec913ce09c5/how-to-change-and-refund-a-train-ticket-in-china.html",
+          "publisher": "China Daily Government Portal",
+          "tier": "S2",
+          "excerpt": "English summary of China Railway's 0% / 5% / 15% / 40% change fee matrix and missed-train same-day reschedule rules."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.rail.hsr-luggage-weight-and-130cm-size-limits",
+      "domain": "policies_safety",
+      "subtopic": "rail_12306_luggage_prohibited",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "高铁及普速列车免费携带行李重量与尺寸规定（成人 20kg / 动车组 ≤130cm）",
+      "title_en": "China Railway Free Carry-On Luggage Limits (20 kg Adult / 130 cm Sum on High-Speed Trains)",
+      "summary_zh": "乘坐中国内地动车组（G/D/C 字头高铁动车），每人免费携带行李重量限额为成人 20 千克、儿童 10 千克、外交人员 35 千克；每件物品外部长、宽、高之和不超过 130 厘米（普通旅客列车每件不超过 160 厘米，杆状物品不超过 200 厘米），且每件重量不超过 20 千克。残疾人代步用折叠式轮椅及折叠婴儿推车可免费携带，不计入上述重量和尺寸限额。",
+      "summary_en": "On mainland China high-speed EMU trains (G/D/C trains), free carry-on baggage weight limits are 20 kg per adult, 10 kg per child, and 35 kg per diplomat; each piece may not exceed 130 cm in combined length + width + height or 20 kg in weight (conventional K/T/Z trains allow up to 160 cm per piece and 200 cm for rod-shaped items). Folding wheelchairs for passengers with disabilities and folding baby strollers travel free and do not count toward these limits.",
+      "applicability": {
+        "who": "所有乘坐中国内地高铁、动车组及普速列车的旅客",
+        "when": "每次乘车进站及车厢放置行李时",
+        "conditions": [
+          "130 厘米指单件行李箱长 + 宽 + 高外部总尺寸（含轮子与拉杆外廓，大体对应标准 24 英寸及以下行李箱）",
+          "车厢内行李须放置于座位上方行李架或车厢连接处大件行李存放处，严禁阻塞过道与车门"
+        ],
+        "limitations": [
+          "超重或超大行李可能被拒绝随身带上动车组，需提前安排行李寄送或快递（如顺丰寄送至下一家酒店）",
+          "大件 28–30 英寸托运箱三边和通常达 150–160 厘米，已超出动车组 130 厘米官方标准，遇大站严检或高峰期可能被要求托运/快递"
+        ]
+      },
+      "actionable_steps_zh": [
+        "计划频繁乘高铁跨城旅行的旅客，优先携带 20–24 英寸标准行李箱（三边之和通常 ≤130cm）且单箱控重在 20kg 以内。",
+        "如确有 28 英寸超大箱，可考虑使用国内快递服务直接将大箱从前一家酒店寄往下一家酒店，轻装坐高铁。",
+        "携带 24 英寸大箱登车时尽量提前排队检票上车，以抢占车厢两端大件行李架空间。"
+      ],
+      "actionable_steps_en": [
+        "For multi-city high-speed rail trips, pack a 20–24 inch suitcase (typically <=130 cm linear dimensions) kept under 20 kg.",
+        "If traveling with oversized 28–30 inch suitcases, consider shipping large bags between hotels via domestic courier services to avoid dimension checks and crowded racks.",
+        "Board promptly when gates open if carrying larger suitcases so you can secure space in the dedicated end-of-car large luggage racks."
+      ],
+      "pitfalls_or_warnings": [
+        "28 英寸以上大型行李箱超出 130cm 法定动车标准，不仅可能被查验受阻，且放不进高铁头顶行李架，车厢连接处大件位在满员车次极快占满。"
+      ],
+      "structured_facts": {
+        "adult_free_weight_kg": 20,
+        "child_free_weight_kg": 10,
+        "diplomat_free_weight_kg": 35,
+        "emu_hsr_max_sum_cm": 130,
+        "conventional_train_max_sum_cm": 160,
+        "conventional_train_rod_max_cm": 200,
+        "folding_wheelchair_stroller_exempt": true
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/luggage.html",
+          "publisher": "中国铁路 12306 官网",
+          "tier": "S1",
+          "excerpt": "明确成人 20kg、儿童 10kg、外交人员 35kg 免费携带重量及动车组每件长宽高之和不超过 130 厘米、普速 160 厘米规定。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.rail.nra-prohibited-and-restricted-items-catalog",
+      "domain": "policies_safety",
+      "subtopic": "rail_12306_luggage_prohibited",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "国家铁路局禁止、限制携带和托运物品目录（刀具 60mm / 喷雾 150ml / 充电宝 100Wh / 酒类）",
+      "title_en": "China Railway Prohibited & Restricted Items Catalog (Knives >60 mm, Aerosols 150 ml, Power Banks 100Wh, Alcohol)",
+      "summary_zh": "依据国家铁路局与公安部联合发布的《铁路旅客禁止、限制携带和托运物品目录》（2022 年 7 月 1 日起施行），进站乘车严禁携带管制刀具、易燃易爆品、酒精体积百分含量 >70% 或散装无标识酒类及自热食品发热包等违禁危险品；限制随身携带物品有严格上限：1）日用刀具/剪刀/水果刀刀刃长度超过 60 毫米禁止随身携带；2）自喷压力容器（防晒喷雾、发胶、摩丝、空气清新剂等）单体容器容积不超过 150 毫升、每种限 1 件、累计不超过 600 毫升；3）充电宝与锂电池须标志清晰且单块额定能量 ≤100Wh；4）标志清晰且原包装密封完好的酒类（24%–70% ABV）累计携带不超过 3,000 毫升；普通打火机限带 2 个。",
+      "summary_en": "Under the National Railway Administration and Ministry of Public Security's Catalog of Prohibited and Restricted Items for Railway Passengers (effective July 1, 2022), strict caps govern carry-on items through station security: (1) everyday knives, fruit knives, scissors, or multi-tools with blades longer than 60 mm are prohibited in carry-on (controlled knives are banned outright); (2) self-pressurized aerosol cans (sunscreen spray, hairspray, deodorant spray) are capped at 150 ml per container (labeled capacity, one per type) and 600 ml total; (3) power banks/lithium batteries must have clear markings and <=100Wh per unit; (4) factory-sealed, clearly labeled alcohol between 24% and 70% ABV is capped at 3,000 ml (>70% ABV or unsealed/homemade alcohol is banned). Up to 2 ordinary lighters are allowed on trains (unlike flights).",
+      "applicability": {
+        "who": "所有进入中国内地火车站接受安检的旅客",
+        "when": "2022-07-01 起全国火车站持续执行",
+        "conditions": [
+          "喷雾类容积按瓶身标称总容量判定，而非剩余液体量",
+          "酒类必须包装密封完好且清晰标明酒精度，散装米酒/自酿酒一律禁带"
+        ],
+        "limitations": [
+          "高铁动车组全列严禁吸烟（含电子烟），违者触发烟雾报警导致列车降速或停车，将面临铁路公安罚款与信用惩戒",
+          "瑞士军刀等带锁刃或超 60mm 刃长多功能刀极易在安检口被扣留，切勿随身带进火车站"
+        ]
+      },
+      "actionable_steps_zh": [
+        "乘火车前排查包内瑞士军刀、水果刀、大号剪刀及 >150ml 标称容量的防晒喷雾/发胶/止汗喷雾，避免在火车站安检口被迫自弃。",
+        "检查充电宝外壳容量印刷清晰且单块 ≤100Wh（约 27,000mAh）。",
+        "购买白酒等伴手礼随车携带时，保持原厂塑封完整且总容量 ≤3,000ml、酒精度 ≤70%。"
+      ],
+      "actionable_steps_en": [
+        "Before heading to a train station, remove Swiss Army knives, fruit knives, scissors with blades >60 mm, and aerosol spray cans labeled over 150 ml.",
+        "Confirm each power bank has legible markings and does not exceed 100Wh.",
+        "Keep gift bottles of baijiu/spirits factory-sealed, <=70% ABV, and within 3,000 ml total."
+      ],
+      "pitfalls_or_warnings": [
+        "高频误区：旅客刚坐完长途国际航班下机转高铁，随身带着 200ml 标称瓶的喷雾防晒霜或瑞士军刀，结果在高铁安检口被没收！",
+        "高铁站允许携带最多 2 个普通打火机，但绝对严禁在高铁车厢及洗手间内吸烟或抽电子烟。"
+      ],
+      "structured_facts": {
+        "effective_date": "2022-07-01",
+        "carryon_blade_max_mm": 60,
+        "aerosol_max_per_can_ml": 150,
+        "aerosol_total_max_ml": 600,
+        "powerbank_max_wh_per_unit": 100,
+        "sealed_alcohol_24_to_70_abv_max_ml": 3000,
+        "alcohol_over_70_abv_prohibited": true,
+        "hsr_smoking_and_vaping_strictly_banned": true
+      },
+      "sources": [
+        {
+          "url": "https://www.nra.gov.cn/xxgk/gkml/ztjg/gfzd/zcjd/202205/t20220527_326567.shtml",
+          "publisher": "国家铁路局（NRA）",
+          "tier": "S1",
+          "excerpt": "《铁路旅客禁止、限制携带和托运物品目录》官方政策解读：刀具 60mm、自喷压力容器 150ml/累计 600ml、锂电池 100Wh、酒类 3000ml 规定。"
+        },
+        {
+          "url": "https://www.12306.cn/mormhweb/zxdt/202206/t20220617_37625.html",
+          "publisher": "中国铁路 12306 官网",
+          "tier": "S1",
+          "excerpt": "2022 年 7 月 1 日起施行的新版铁路旅客禁止、限制携带和托运物品目录完整公告。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.rail.crossborder-hk-west-kowloon-luggage-and-fare-rules",
+      "domain": "policies_safety",
+      "subtopic": "rail_12306_crossborder_hk",
+      "cities": ["hongkong", "shenzhen", "guangzhou"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "广深港跨境高铁（往返香港西九龙）特殊行李、无托运及跨境越站规则",
+      "title_en": "Cross-Border Hong Kong West Kowloon HSR: Luggage Limits, No Checked Baggage & Over-Riding Rules",
+      "summary_zh": "乘坐广深港高铁跨境往返香港西九龙站与内地车站，免费携带行李标准同样为成人 20 千克、儿童 10 千克、外交人员 35 千克，每件长宽高之和不超过 130 厘米，但跨境列车**不办理行李托运业务**，超出免费重量部分按每千克 20 元人民币收取运费。跨境车票的退票、改签截止时间及无票/越站乘车至西九龙站的加收罚款规则独立于内地普通高铁，须严格按广深港跨境客运细则执行，切勿在未持有效跨境车票情况下自行“先上车后补票”越站前往香港西九龙。",
+      "summary_en": "On cross-border Guangzhou–Shenzhen–Hong Kong High-Speed Rail trains to/from Hong Kong West Kowloon Station, free carry-on limits remain 20 kg (adult), 10 kg (child), and 35 kg (diplomat) with a 130 cm linear size cap per piece—but NO checked baggage service is available, and excess weight is charged at RMB 20 per kg. Cross-border tickets also follow distinct refund/change rules and strict penalties for boarding without a valid cross-border ticket or over-riding to Hong Kong West Kowloon; never attempt to extend a mainland ticket onboard into Hong Kong.",
+      "applicability": {
+        "who": "搭乘往返香港西九龙站跨境高铁的所有旅客",
+        "when": "跨境购票、进站、乘车及退改签时",
+        "conditions": [
+          "必须提前购妥终到站为“香港西九龙”的跨境电子客票并确保护照满足香港及内地双方通关条件",
+          "所有随身行李均须满足 130cm / 20kg 标准，现场无铁路托运服务"
+        ],
+        "limitations": [
+          "跨境车票退改签截止时间及费用标准按广深港跨境专规执行（以 12306/港铁高铁官网实时提示为准）",
+          "严禁买短乘长越站至西九龙站，否则抵站后除补票外将面临香港铁路附例高额附加费处罚"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对跨境车票终点站确实为“香港西九龙（Hong Kong West Kowloon）”，切勿买成深圳福田或深圳北再试图车上补票去香港。",
+        "严格控制行李尺寸在 130cm 及 20kg 以内，超重将按 ¥20/kg 补收且无法办理铁路托运。",
+        "计划退票或改签跨境车票时，提前查看 12306 或港铁高速铁路官网标注的跨境退改截止时限。"
+      ],
+      "actionable_steps_en": [
+        "Verify your ticket explicitly lists 'Hong Kong West Kowloon' as the destination; never board on a Shenzhen ticket planning to pay the extension onboard.",
+        "Keep every suitcase within 130 cm and 20 kg total since cross-border trains offer no checked baggage and charge RMB 20/kg for excess weight.",
+        "Check cross-border-specific refund and reschedule deadlines on 12306 or the MTR High Speed Rail site before changing plans."
+      ],
+      "pitfalls_or_warnings": [
+        "内地高铁常见的“先买短途再车上补票”在往返香港西九龙的跨境列车上绝对禁止，将触发跨境高额附加费甚至滞留遣返处理。"
+      ],
+      "structured_facts": {
+        "checked_baggage_available": false,
+        "excess_weight_fee_cny_per_kg": 20,
+        "adult_free_weight_kg": 20,
+        "max_sum_cm": 130,
+        "onboard_extension_to_west_kowloon_allowed": false
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/gsgxdp.html",
+          "publisher": "中国铁路 12306 官网（广深港高铁跨境旅客运输组织规则）",
+          "tier": "S1",
+          "excerpt": "广深港跨境高铁免费携带重量、130cm 尺寸、不办理行李托运及超重每千克 20 元规定。"
+        },
+        {
+          "url": "https://www.highspeed.mtr.com.hk/tc/guide/carriage-of-luggage.html",
+          "publisher": "港铁高速铁路（MTR High Speed Rail）",
+          "tier": "S1",
+          "excerpt": "香港西九龙跨境高铁随身行李尺寸重量限制与无托运服务官方指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.rail.12306-seat-selection-silent-carriage-and-child-age-rules",
+      "domain": "policies_safety",
+      "subtopic": "rail_12306_ticketing",
+      "cities": ["national"],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "12306 在线选座（A/F 靠窗）、儿童按年龄优惠票（6 岁/14 岁）与静音车厢规范",
+      "title_en": "12306 Seat Codes (A/F Window), Age-Based Child Tickets (Under 6 / 6–13) & Silent Carriages",
+      "summary_zh": "中国铁路已取消旧版按身高售儿童票，全面改按乘车当日实际年龄实行实名制儿童票规则：1）年满 6 周岁且未满 14 周岁须购买儿童优惠票（享独立座位，二等/一等座一般约成人公布票价 5 折）；2）未满 6 周岁且不单独占座的儿童可免费随行（每名成年持票旅客限免费带 1 名，但仍须在 12306 提前申明绑定免费乘车儿童护照信息！）；3）年满 14 周岁须购全价票。高铁二等座 3+2 布局中 A/F 为靠窗、C/D 为靠过道、B 为中间座。部分标有“静”字车次提供静音车厢，要求手机静音、外放戴耳机、接电话离开车厢。",
+      "summary_en": "China Railway uses age-based (not height-based) child ticket rules based on age on travel day: (1) children under 6 travel free without an individual seat (limit 1 free child per paying adult, and you MUST still declare and bind the child's passport in 12306 beforehand); (2) children aged 6 to under 14 (6–13) must buy a Child Discount Ticket (~50% off adult fare, with their own seat); (3) travelers aged 14 and above pay full adult fare. On standard 3+2 Second Class HSR layouts, A and F are window seats, C and D are aisle, and B is middle. Trains marked with '静' offer Silent Carriages requiring muted phones, headphones for audio, and stepping outside for phone calls.",
+      "applicability": {
+        "who": "携带未成年子女出行或在 12306 选座/选乘静音车厢的外籍家庭与商务旅客",
+        "when": "通过 12306 购票及选座时",
+        "conditions": [
+          "免费随行的 6 岁以下儿童同样必须携带本人有效护照原件并提前在订单中添加免费儿童申报，否则无法过闸",
+          "选择静音车厢须自觉遵守静音约定，带易哭闹婴幼儿出行的家庭建议避开静音车厢"
+        ],
+        "limitations": [
+          "余票充足时方可在 12306 免费选座（A/B/C/D/F）；余票紧张时系统自动分配席位",
+          "一位成人携带超过 1 名未满 6 周岁儿童时，超出名额须购买儿童优惠票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "带 6 岁以下宝宝免票乘车时，购完大人票后务必在 12306 订单详情中点击“免费乘车儿童申报”绑定宝宝护照，乘车带好宝宝护照原件。",
+        "购票选座时按需勾选 A/F（靠窗看风景）或 C/D（靠过道方便起身）；商务办公或喜静旅客可优先勾选带“静”字标识的静音车厢。",
+        "车厢内遗失物品可立即打开 12306 App“温馨服务 -> 遗失物品查找”填报车次、座位与物品特征，或拨打铁路客服 12306。"
+      ],
+      "actionable_steps_en": [
+        "When traveling with a free child under age 6, register the child's passport under the adult order's free-child declaration in 12306 and carry the child's physical passport.",
+        "Select A/F for window views or C/D for aisle access when seat selection is active; choose carriages labeled '静' only if you can keep devices muted and avoid loud conversation.",
+        "If you leave an item onboard, file a lost-and-found report immediately inside the 12306 app or call 12306 with your train and seat number."
+      ],
+      "pitfalls_or_warnings": [
+        "最容易漏办的步骤：家长知道 6 岁以下免费，却没在 12306 里做免费儿童申报或忘带孩子护照原件，导致在火车站进站口被拦。",
+        "带年幼好动儿童误选静音车厢容易在车上引发尴尬或被乘务员请至车厢连接处安抚。"
+      ],
+      "structured_facts": {
+        "free_child_max_age_exclusive": 6,
+        "free_child_passport_declaration_required": true,
+        "child_discount_age_range": "6-13",
+        "full_adult_fare_min_age": 14,
+        "second_class_window_seats": ["A", "F"],
+        "second_class_aisle_seats": ["C", "D"],
+        "silent_carriage_tag": "静",
+        "railway_service_hotline": "12306"
+      },
+      "sources": [
+        {
+          "url": "https://www.highspeed.mtr.com.hk/en/ticket/ticket-type.html",
+          "publisher": "MTR High Speed Rail (Official Operator)",
+          "tier": "S1",
+          "excerpt": "Official age-based child ticket criteria: under 6 free (no seat, 1 per adult), aged 6 to under 14 child discount ticket, 14+ adult fare."
+        },
+        {
+          "url": "https://www.12306.cn/en/faq.html",
+          "publisher": "China Railway 12306 Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official English FAQ on seat selection, passenger age rules, and lost-item services on China Railway."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.rail.community-12306-passport-middle-name-verification-fixes",
+      "domain": "policies_safety",
+      "subtopic": "rail_12306_community_tips",
+      "cities": ["national"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "【社区经验】12306 外籍护照中间名格式、收不到验证邮件与核验失败应对经验",
+      "title_en": "[Community Experience] Fixing 12306 Middle-Name Format Errors, Missing Verification Emails & Rejections",
+      "summary_zh": "据 Reddit `r/chinatravel` 与 `r/travelchina` 旅客大量实操经验，外籍人士注册 12306 最常卡在两点：1）姓名中间名（Middle Name）填写格式不符——社区建议严格参照护照底部机读码（MRZ `<<<` 行）拼写规则，将名字与中间名按 `SURNAME FIRSTNAME MIDDLENAME` 空格分隔录入，全大写且不含连字符或重音符号；2）部分海外邮箱（如部分私有域或过滤较严的邮箱）收不到 12306 确认邮件，可查垃圾箱或换用主流邮箱并尝试退出重登刷新审核状态（有时虽弹窗报错但次日已自动变“已通过”）。如线上仍受阻，落地车站人工窗口几分钟即可解决。本条属社区经验。",
+      "summary_en": "Travelers on Reddit's r/chinatravel and r/travelchina report two frequent 12306 onboarding hurdles: (1) middle-name formatting—users advise matching the passport's bottom Machine Readable Zone (MRZ) in uppercase without diacritics or hyphens, placing a space between given and middle names; and (2) missing verification emails or UI error popups—checking spam folders, switching email providers, or logging out and back in the next day often reveals the account actually verified. If online review still fails, any staffed railway station window in China resolves it in minutes. Community experience only.",
+      "applicability": {
+        "who": "持含中间名、连字符或特殊字母外籍护照注册官方 12306 的旅客",
+        "when": "2024–2026 年海外社区实测反馈",
+        "conditions": [
+          "仅作排障参考，最终姓名录入标准以 12306 系统实时校验提示及车站窗口为准"
+        ],
+        "limitations": [
+          "S3 社区经验；部分旅客反馈省略中间名也能过人工闸机，但为避免与航司/高安全核验冲突，仍建议尽量与护照 MRZ 保持一致"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对照护照底部机读区（MRZ）全大写英文字母录入姓名，去掉重音符（如 é->E、ü->U）及多余标点。",
+        "上传护照照片时避免灯光反光遮挡 MRZ 机读码与护照号；提交后若报错，间隔 12–24 小时退出重新登录查看审核状态。",
+        "如临出发前仍卡在验证邮件或照片驳回，可先评估使用授权 OTA（如 Trip.com）买首程票，抵华后顺便在车站人工窗口完成 12306 账号现场核验。"
+      ],
+      "actionable_steps_en": [
+        "Match the uppercase ASCII letters in your passport's bottom MRZ strip, stripping accents and punctuation.",
+        "Avoid glare over the MRZ and passport number when photographing the bio page; if an error appears, log out and check status again after 12–24 hours.",
+        "If stuck right before travel, book your first leg via an authorized OTA if needed and have a station ticket counter verify your 12306 account in person once in China."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在连续验证失败后反复用同一护照号抢注多个 12306 账号，可能导致证件号被系统锁定，只能去车站窗口解绑。"
+      ],
+      "structured_facts": {
+        "recommended_name_reference": "Passport bottom MRZ (uppercase ASCII, no diacritics)",
+        "ultimate_fallback": "In-person verification at any Chinese railway station ticket window"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1k7r059/guide_to_getting_verified_on_12306_train_app/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Community walkthrough on MRZ-aligned passport name entry, photo upload tips, and logout/login refresh tricks."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1v53692/cant_verify_12306_account_email_never_arrives/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Travelers troubleshooting missing 12306 verification emails across overseas email providers."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1yclzun/issue_with_passport_details_on_12306_while_in/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Firsthand reports confirming station ticket windows can rapidly fix or reset passport verification mismatches."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.rail.community-12306-vs-tripcom-booking-and-boarding",
+      "domain": "policies_safety",
+      "subtopic": "rail_12306_community_tips",
+      "cities": ["national"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "【社区经验】官方 12306 vs Trip.com 购高铁票对比与闸机一致体验",
+      "title_en": "[Community Experience] Official Railway 12306 vs. Trip.com: Fees, Waitlists & Identical Boarding",
+      "summary_zh": "据 Reddit `r/chinatravel` 与 `r/travelchina` 广泛共识：无论通过官方 12306 还是 Trip.com 购买中国高铁票，在火车站进站刷护照/走人工通道的乘车体验完全一致（均为绑定同一护照号的电子客票，无需取纸质票）。两者核心权衡在于：官方 12306 零服务费且在春运/黄金周官方候补排队优先级更高，适合多程跨城旅客；Trip.com 省去了 12306 护照核验烦恼、国际卡支付更顺畅且提供英文客服，但每张票通常收取一定代理服务费（社区反馈常见约每票几美元至 10 美元左右，以平台实时展示为准）。本条属客观社区对比，不含商业推荐偏置。",
+      "summary_en": "Travelers on Reddit's r/chinatravel and r/travelchina emphasize that station boarding is identical whether you book on official Railway 12306 or Trip.com—both issue paperless e-tickets linked to your passport. The practical trade-off is cost and waitlist priority versus convenience: official 12306 charges zero booking fees and gives direct official waitlist access during peak holidays, whereas Trip.com skips 12306 account-verification friction, smoothly handles foreign cards, and offers English support for a per-ticket booking fee (commonly reported around a few to ~US$10 per ticket, check live checkout pricing). Neutral community comparison.",
+      "applicability": {
+        "who": "正在决定直接注册 12306 还是通过海外 OTA 购买高铁票的首次赴华旅客",
+        "when": "2025–2026 年旅客社区实测经验",
+        "conditions": [
+          "仅反映旅客主观权衡经验；具体第三方服务费与退改附加政策以平台实时页面为准"
+        ],
+        "limitations": [
+          "S3 社区经验；高频多程旅客（如行程 6–10 段高铁）通过代理每票付服务费累计成本较高，且热门时段第三方“抢票预约”并非 100% 保证出票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若行程包含 3 段以上高铁或正值五一/国庆/春运，强烈建议出发前 2 周花 10 分钟完成官方 12306 注册核验以省下全部代购费并享官方候补。",
+        "若仅坐 1–2 趟短途高铁且 12306 账号核验反复受阻，可直接对比正规渠道含税费总价后再下单。",
+        "无论在哪买票，下单后都确认拿到车次、发车时间与具体车厢座位号，乘车一律带护照原件进站。"
+      ],
+      "actionable_steps_en": [
+        "If taking 3+ train legs or traveling during Golden Week/Chinese New Year, invest 10 minutes two weeks early to verify official 12306 for zero fees and official waitlists.",
+        "If taking only 1–2 short legs and 12306 verification stalls, compare total checkout cost on an authorized English platform before booking.",
+        "Regardless of channel, verify your confirmed car and seat number after issuance and always board with your physical passport."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在第三方平台购票后误以为还要去窗口换取纸质车票而耽误进站时间。",
+        "通过代理买票如需开车后紧急改签，有时在车站人工窗口比线上客服更快。"
+      ],
+      "structured_facts": {
+        "boarding_experience_identical": true,
+        "official_12306_service_fee_cny": 0,
+        "third_party_typical_tradeoff": "Easier foreign card/onboarding vs per-ticket booking fee and lower peak waitlist priority"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1fi6wig/12306_verification/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Travelers compare 12306 verification hurdles against Trip.com convenience and confirm identical passport manual-lane boarding."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1k7r059/guide_to_getting_verified_on_12306_train_app/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Discussion of 12306 zero-fee savings and direct official waitlist advantages for multi-leg itineraries."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "policies_safety.rail.community-hsr-security-and-station-boarding-tips",
+      "domain": "policies_safety",
+      "subtopic": "rail_12306_community_tips",
+      "cities": ["beijing", "shanghai", "guangzhou", "chengdu", "xian"],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "【社区经验】外籍旅客高铁大站走人工通道、站台找车厢与大件行李放置实操技巧",
+      "title_en": "[Community Experience] Practical Tips for Foreigners at Mega HSR Stations: Manual Lanes, Platform Colors & Luggage Racks",
+      "summary_zh": "据 Reddit `r/chinatravel` 与 `r/travelchina` 老手分享：1）即使部分大站已有支持护照的自助闸机，许多外籍旅客反馈仍优先直接排检票口最边上的人工通道最稳妥省时，避免护照芯片/光学页读取失败卡住后方长队；2）下站台找车厢时注意看站台地标颜色（如蓝标、黄标、绿标、紫标）与候车屏播报的颜色对应，可精准站在对应车厢门口；3）车厢首尾大件行李架空间有限，如携带 24 英寸大箱且上车稍晚，也可把较轻箱包放头顶行李架或与乘务员沟通妥善安置。本条属社区实操技巧。",
+      "summary_en": "Experienced travelers on Reddit's r/chinatravel and r/travelchina share three practical HSR station tips: (1) even where passport-enabled e-gates exist, heading straight to the staffed manual lane on the far side of the gate bank avoids optical-scan jams in fast-moving queues; (2) check the color-coded car markers painted on the platform (blue, yellow, green, purple) matching the overhead digital board for your train so you wait right by your carriage door; (3) board promptly with large suitcases to grab end-of-car luggage rack space, as overhead racks fit standard carry-ons best. Community tips only.",
+      "applicability": {
+        "who": "首次在中国大型高铁站乘车的外籍旅客",
+        "when": "全年日常及节假日乘车场景",
+        "conditions": [
+          "仅属旅客现场提效经验，服从现场车站工作人员引导与安全规范"
+        ],
+        "limitations": [
+          "S3 社区经验，不同车站闸机新旧型号与站台标线样式略有差异"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前 10 分钟站在检票口最侧边人工验票通道队头附近，护照翻至照片页握在手里。",
+        "过闸下电梯到达站台后，先抬头看站台 LED 屏显示的车次对应的地标颜色（如“绿色 8 车厢”），按颜色走到对应车厢号排队。",
+        "高铁停靠中途小站通常仅 2–3 分钟，到站前提前 5 分钟收拾行李并移至车门处准备下车。"
+      ],
+      "actionable_steps_en": [
+        "Position yourself near the far-side Manual Lane 10 minutes before boarding with your passport open to the photo page.",
+        "On the platform, look up at the LED board to see which colored floor marker corresponds to your train and stand at your carriage number.",
+        "Intermediate stops can be as short as 2–3 minutes—gather bags and move toward the vestibule 5 minutes before your arrival stop."
+      ],
+      "pitfalls_or_warnings": [
+        "中途站停车时间极短（常仅 2 分钟），切勿等到列车停稳才开始从头顶取大件行李，以免来不及下车坐过站！"
+      ],
+      "structured_facts": {
+        "typical_intermediate_stop_minutes": "2-3",
+        "platform_car_locating_method": "Match overhead LED color code to painted floor car numbers"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1fi6wig/12306_verification/",
+          "publisher": "Reddit r/travelchina",
+          "tier": "S3",
+          "excerpt": "Travelers recommend heading straight to the manual gate channel with a physical foreign passport to avoid scanner errors."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1u2lrv2/will_my_powerbank_be_confiscated_flightroadtrain/",
+          "publisher": "Reddit r/chinatravel",
+          "tier": "S3",
+          "excerpt": "Community reports on railway station security screening speeds and baggage checks compared to domestic airports."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}
