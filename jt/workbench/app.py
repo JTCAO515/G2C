@@ -23,7 +23,7 @@ from jt.common import CaseExecution, Severity
 from jt.playbook.workflow import StaffAction
 from jt.synthetic import generate_dataset
 
-from . import beta_user_pages, beta_users, billing_console, case_pages, commerce_console, concierge_console, daily_questions, dashboard, early_access, facts_console, feedback_console, growth_console, hk_desk_pages, operations_pages, pages, queue_pages, redeem_pages, server_switches
+from . import beta_user_pages, beta_users, billing_console, case_pages, commerce_console, concierge_console, daily_questions, dashboard, early_access, facts_console, feedback_console, growth_console, hk_desk_pages, knowledge_console, operations_pages, pages, queue_pages, redeem_pages, server_switches
 from .auth import SESSION_LIFETIME, AccessDenied, AccountAction, Auth, AuthenticationRequired, InvalidAccount
 from .billing_console import BillingClient, BillingStore
 from .cases import CaseWorkspace, workbench_audit
@@ -53,6 +53,7 @@ from .rbac import (
     BETA_READ_ROLES,
     DASHBOARD_READ_ROLES,
     FEEDBACK_READ_ROLES,
+    KNOWLEDGE_READ_ROLES,
     OPS_DEMO_ROLES,
     QUEUE_READ_ROLES,
     QUEUE_REVIEW_ROLES,
@@ -214,6 +215,7 @@ def create_app(
     review_rehearsal: bool = False, review_materials: Path | None = None,
     hk_release: bool = False, picks: PicksStore | None = None,
     demo_routes: bool | None = None, facts_desk: bool = True,
+    knowledge_desk: bool = True,
     ops_metrics: OpsMetricsClient | None = None,
     early_access_store: EarlyAccessStore | None = None,
     early_access_hmac_key: bytes | None = None,
@@ -268,6 +270,8 @@ def create_app(
         register_picks_console(app, auth, origin, picks)
     if facts_desk:
         facts_console.register_facts_console(app, auth)
+    if knowledge_desk:
+        knowledge_console.register_knowledge_console(app, auth)
     if early_access_store is not None:
         app.state.early_access = early_access_store
         early_access.register_early_access_routes(
@@ -337,6 +341,7 @@ def create_app(
             demo_routes=enable_demo,
             picks_desk=picks is not None,
             facts_desk=facts_desk,
+            knowledge_desk=knowledge_desk,
             early_access_desk=early_access_store is not None,
             feedback_desk=feedback_desk_on,
             concierge_desk=concierge_desk_on,
@@ -435,6 +440,14 @@ def create_app(
                 facts_counts = facts_console.load_facts_snapshot(today).counts
             except Exception:
                 facts_counts = None
+        knowledge_counts = None
+        if knowledge_desk and session.role in KNOWLEDGE_READ_ROLES:
+            try:
+                from .picks_protocol import china_today
+                today_kb = date.fromisoformat(china_today(now))
+                knowledge_counts = knowledge_console.load_knowledge_snapshot(today_kb).counts
+            except Exception:
+                knowledge_counts = None
         snapshot = None
         if ops_metrics is not None and session.role in DASHBOARD_READ_ROLES:
             try:
@@ -465,6 +478,8 @@ def create_app(
             picks_desk=picks is not None,
             facts_desk=facts_desk,
             early_access_desk=early_access_store is not None,
+            knowledge_counts=knowledge_counts,
+            knowledge_desk=knowledge_desk,
             dq_report=dq_report,
         )
 

@@ -116,6 +116,7 @@ class MobilePortraitTest(unittest.TestCase):
     def test_authenticated_routes_render_collapsible_drawer_csp_and_scrollable_tables(self) -> None:
         admin_routes = (
             ("/", False),
+            ("/admin/knowledge", False),
             ("/admin/picks", False),
             ("/admin/picks/corrections", False),
             ("/admin/facts", False),

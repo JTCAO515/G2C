@@ -22,6 +22,7 @@ from .rbac import (
     FACTS_READ_ROLES,
     FEEDBACK_READ_ROLES,
     GROWTH_READ_ROLES,
+    KNOWLEDGE_READ_ROLES,
     OPS_DEMO_ROLES,
     PICKS_READ_ROLES,
     QUEUE_READ_ROLES,
@@ -37,6 +38,7 @@ STYLE += "\n" + Path(__file__).with_name("content_console.css").read_text(encodi
 STYLE += "\n" + Path(__file__).with_name("app_review.css").read_text(encoding="utf-8")
 STYLE += "\n" + Path(__file__).with_name("picks_console.css").read_text(encoding="utf-8")
 STYLE += "\n" + Path(__file__).with_name("facts_console.css").read_text(encoding="utf-8")
+STYLE += "\n" + Path(__file__).with_name("knowledge_console.css").read_text(encoding="utf-8")
 STYLE += "\n" + Path(__file__).with_name("commerce_console.css").read_text(encoding="utf-8")
 STYLE_HASH = base64.b64encode(hashlib.sha256(STYLE.encode()).digest()).decode()
 CSP = (
@@ -116,6 +118,7 @@ class NavContext:
     demo_routes: bool = True
     picks_desk: bool = False
     facts_desk: bool = True
+    knowledge_desk: bool = True
     early_access_desk: bool = False
     feedback_desk: bool = False
     concierge_desk: bool = False
@@ -164,6 +167,12 @@ def _nav_groups(session: Session, ctx: NavContext) -> list[tuple[str, list[tuple
         groups.append(("用户与准入", user_items))
 
     cms_items: list[tuple[str, str, str]] = []
+    if ctx.knowledge_desk and role in KNOWLEDGE_READ_ROLES:
+        cms_items.append((
+            "/admin/knowledge",
+            "知识库全景",
+            "全景浏览、检索与保鲜监控：城市地点库、Lio's Picks、景区预约规则与全垂直域知识库",
+        ))
     if ctx.picks_desk and role in PICKS_READ_ROLES:
         cms_items.append(("/admin/picks", "门店核实", "Lio's Picks 分店推荐、事实核实与双人复核撤章"))
     if ctx.facts_desk and role in FACTS_READ_ROLES:
@@ -234,6 +243,7 @@ def page(
             demo_routes=base_ctx.demo_routes,
             picks_desk=base_ctx.picks_desk or picks_desk,
             facts_desk=base_ctx.facts_desk,
+            knowledge_desk=base_ctx.knowledge_desk,
             early_access_desk=base_ctx.early_access_desk,
             feedback_desk=base_ctx.feedback_desk,
             concierge_desk=base_ctx.concierge_desk,
@@ -326,13 +336,14 @@ def login_page(csrf: str, *, failed: bool = False) -> HTMLResponse:
 def home_page(
     session: Session, *, content_desk: bool = False, review_desk: bool = False,
     hk_release: bool = False, picks_desk: bool = False, facts_desk: bool = True,
-    demo_routes: bool = True,
+    knowledge_desk: bool = True, demo_routes: bool = True,
 ) -> HTMLResponse:
     ctx = _NAV_CONTEXT.get() or NavContext(
         path="/",
         demo_routes=demo_routes,
         picks_desk=picks_desk,
         facts_desk=facts_desk,
+        knowledge_desk=knowledge_desk,
         hk_release=hk_release,
         content_actors=(session.username, "") if content_desk else None,
         review_visible=(lambda _s: review_desk) if review_desk else None,
@@ -369,8 +380,12 @@ def home_page(
 
 
 def select_options(labels, selected: str = "") -> str:
-    return ''.join(f'<option value="{value}"{" selected" if value == selected else ""}>{label}</option>'
-                   for value, label in labels.items())
+    return ''.join(
+        f'<option value="{escape(str(value), quote=True)}"'
+        f'{" selected" if value == selected else ""}>'
+        f'{escape(str(label), quote=True)}</option>'
+        for value, label in labels.items()
+    )
 
 
 def password_fields(label: str = "密码") -> str:

@@ -104,3 +104,55 @@ def test_bare_or_wrong_admin_socket_directory_does_not_opt_in(tmp_path, owner):
     origin = f'JT_WORKBENCH_BETA_FRONTEND_ORIGIN={ORIGIN}\n'
     code, files, env = reinstall(tmp_path / 'origin', images=origin, admin_socket=owner)
     assert code != 0 and files == [] and env == origin
+
+
+def test_workbench_packaging_and_install_include_knowledge_assets_and_smoke_check():
+    install_text = INSTALL.read_text(encoding='utf-8')
+    for required in (
+        '$source_dir/knowledge/places',
+        '$source_dir/knowledge/places/i18n',
+        '$source_dir/knowledge/attractions/booking-rules.v1.json',
+        '$source_dir/knowledge/domains/index.v1.json',
+        '$source_dir/knowledge/sourcing',
+        '$source_dir/knowledge/visitor/entries',
+    ):
+        assert required in install_text, f'missing in install.sh: {required}'
+
+    dockerfile = (ROOT / 'jt/workbench/Dockerfile').read_text(encoding='utf-8')
+    assert "not Path('/workbench/knowledge/domains/index.v1.json').is_file()" not in dockerfile
+    for required in (
+        'AS knowledge-stage',
+        'is_real_dir = lambda d: d.is_dir() and not d.is_symlink()',
+        'COPY --from=knowledge-stage /stage/knowledge ./knowledge',
+        'places',
+        'i18n',
+        'community',
+        'attractions/booking-rules.v1.json',
+        'domains/index.v1.json',
+        'sourcing',
+        'visitor',
+        'USER 10031:10031',
+        'load_knowledge_snapshot',
+        "snap.counts['places'] > 0",
+        "snap.counts['bookings'] > 0",
+        "snap.counts['domains_entries'] > 0",
+        "snap.domains_index.status == 'verified'",
+        "snap.counts['i18n_langs_loaded'] == 8",
+        "snap.counts['sourcing_entries'] > 0",
+        "snap.counts['visitor_entries'] > 0",
+        "not snap.warnings",
+    ):
+        assert required in dockerfile, f'missing in jt/workbench/Dockerfile: {required}'
+
+    readme = (ROOT / 'deploy/hk/jt-workbench/README.md').read_text(encoding='utf-8')
+    for required in (
+        'knowledge/places/',
+        'knowledge/places/i18n/',
+        'knowledge/places/community/',
+        'knowledge/attractions/booking-rules.v1.json',
+        'knowledge/domains/',
+        'knowledge/sourcing/',
+        'knowledge/visitor/entries/',
+        '/admin/knowledge',
+    ):
+        assert required in readme, f'missing in deploy/hk/jt-workbench/README.md: {required}'

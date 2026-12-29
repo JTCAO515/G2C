@@ -12,12 +12,13 @@ from zoneinfo import ZoneInfo
 
 from fastapi.responses import HTMLResponse
 
-from . import daily_questions, facts_console, pages
+from . import daily_questions, facts_console, knowledge_console, pages
 from .ops_metrics import OverviewSnapshot
 from .rbac import (
     DASHBOARD_READ_ROLES,
     EARLY_ACCESS_READ_ROLES,
     FACTS_READ_ROLES,
+    KNOWLEDGE_READ_ROLES,
     PICKS_READ_ROLES,
     ROLE_DESCRIPTIONS,
     ROLE_LABELS,
@@ -64,6 +65,8 @@ def render_dashboard_page(
     picks_desk: bool,
     facts_desk: bool,
     early_access_desk: bool,
+    knowledge_counts: dict[str, int] | None = None,
+    knowledge_desk: bool = True,
     dq_report: daily_questions.DailyThreeQuestions | None = None,
 ) -> HTMLResponse:
     role_label = ROLE_LABELS.get(session.role, session.role.value)
@@ -73,6 +76,7 @@ def render_dashboard_page(
         demo_routes=demo_routes,
         picks_desk=picks_desk,
         facts_desk=facts_desk,
+        knowledge_desk=knowledge_desk,
         early_access_desk=early_access_desk,
     )
     sections_html = []
@@ -91,6 +95,22 @@ def render_dashboard_page(
 
     # Operational todo cards (real local state only, RBAC-gated links).
     todo_cards: list[str] = []
+    if knowledge_desk and session.role in KNOWLEDGE_READ_ROLES:
+        if knowledge_counts is not None:
+            kc = knowledge_counts
+            warn_cls = " dash-todo-warn" if kc.get("freshness_alerts", 0) > 0 else ""
+            todo_cards.append(
+                f'<a class="panel dash-todo{warn_cls}" href="{knowledge_console.PATH}">'
+                f'<span class="dash-todo-title">知识库全景（只读治理中心）</span>'
+                f'<strong>{kc["cities"]} 城 · {kc["places"]} 地点 · {kc["bookings"]} 预约规则</strong>'
+                f'<span class="fc-sub">专项条目 {kc["all_domain_entries"]} 条 · 到期预警 {kc["freshness_alerts"]} 条 →</span></a>'
+            )
+        else:
+            todo_cards.append(
+                f'<a class="panel dash-todo" href="{knowledge_console.PATH}">'
+                f'<span class="dash-todo-title">知识库全景（只读治理中心）</span>'
+                f'<strong>暂不可用</strong><span class="fc-sub">进入知识库全景中心 →</span></a>'
+            )
     if facts_desk and session.role in FACTS_READ_ROLES:
         if facts_counts is not None:
             todo_cards.append(
