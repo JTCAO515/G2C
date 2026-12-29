@@ -1979,6 +1979,7 @@ private struct DevelopmentVerificationTransport: ClientTransport {
             try LioRoadbookCleanup.erase(in: captured[0])
             try LioPaymentReadinessCleanup.erase(in: captured[0])
             try LioVisaStayCountdownCleanup.erase(in: captured[0])
+            try LioLivingCleanup.erase(in: captured[0])
             try LioTripHomeCleanup.erase(in: captured[0])
             try LioPassportCleanup.erase(in: captured[0])
             try LioLocationConsentCleanup.erase(in: captured[0])

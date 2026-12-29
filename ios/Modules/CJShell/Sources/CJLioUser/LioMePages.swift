@@ -1338,6 +1338,12 @@ struct LioMeHomePage: View {
                         }
                         .buttonStyle(.plain)
                     }
+                    NavigationLink {
+                        LioLivingView(language: language)
+                    } label: {
+                        LioLivingEntryTile(language: language)
+                    }
+                    .buttonStyle(.plain)
                     if LioMeInvitationDraft.sharingEnabled(.current) || LioMePreview.enabled {
                         NavigationLink {
                             LioMeInvitePage(language: language, signature: name, owner: pages.profile?.owner)

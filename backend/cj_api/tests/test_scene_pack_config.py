@@ -1,4 +1,4 @@
-"""Scene packs and switches (#1737, ADR-0010, Build 111-B): format, GB/T 2260 cities, defaults, travel unchanged."""
+"""Scene packs and switches (#1737, ADR-0010, Build 111-B, Build 112-B): format, GB/T 2260 cities, defaults, travel unchanged."""
 import json
 from pathlib import Path
 import re
@@ -29,14 +29,20 @@ class ScenePackTests(unittest.TestCase):
         path.write_text(json.dumps(data))
 
     def test_shipped_packs_and_switches_load(self):
-        travel, business, sourcing = (config.load_pack(name) for name in config.PACKS)
+        travel, business, sourcing, living = (config.load_pack(name) for name in config.PACKS)
         self.assertEqual(
-            (travel.cities, business.cities, sourcing.cities),
-            ((), ('guangzhou',), ('guangzhou', 'shenzhen', 'foshan', 'yiwu')),
+            (travel.cities, business.cities, sourcing.cities, living.cities),
+            (
+                (),
+                ('guangzhou',),
+                ('guangzhou', 'shenzhen', 'foshan', 'yiwu'),
+                ('beijing', 'shanghai', 'guangzhou', 'shenzhen', 'chengdu', 'hangzhou', 'dali', 'sanya'),
+            ),
         )
         self.assertEqual(set(travel.tools), config.KNOWN_TOOLS)
         self.assertLessEqual(set(business.tools), config.KNOWN_TOOLS)
         self.assertLessEqual(set(sourcing.tools), config.KNOWN_TOOLS)
+        self.assertLessEqual(set(living.tools), config.KNOWN_TOOLS)
 
     def test_known_cities_backed_by_gbt2260_catalog_nationwide(self):
         # Replaced hardcoded 7-city set with full GB/T 2260 catalog + verified county hubs (yiwu).
@@ -46,9 +52,12 @@ class ScenePackTests(unittest.TestCase):
             ('shanghai', '310000'),
             ('guangzhou', '440100'),
             ('shenzhen', '440300'),
+            ('chengdu', '510100'),
             ('foshan', '440600'),
             ('yiwu', '330782'),
             ('hangzhou', '330100'),
+            ('dali', '532900'),
+            ('sanya', '460200'),
             ('lhasa', '540100'),
         ):
             self.assertTrue(config.is_known_city(slug), slug)
@@ -58,12 +67,25 @@ class ScenePackTests(unittest.TestCase):
 
     def test_everything_new_starts_off_and_travel_stays_on(self):
         switches = config.load_switches()
-        self.assertEqual(switches.scene_packs, {'travel': True, 'business': False, 'sourcing': False})
+        self.assertEqual(
+            switches.scene_packs,
+            {'travel': True, 'business': False, 'sourcing': False, 'living': False},
+        )
         self.assertEqual(
             switches.cities,
             {
                 'business': {'guangzhou': False},
                 'sourcing': {'guangzhou': False, 'shenzhen': False, 'foshan': False, 'yiwu': False},
+                'living': {
+                    'beijing': False,
+                    'shanghai': False,
+                    'guangzhou': False,
+                    'shenzhen': False,
+                    'chengdu': False,
+                    'hangzhou': False,
+                    'dali': False,
+                    'sanya': False,
+                },
             },
         )
         self.assertFalse(switches.human_service or switches.payments or switches.medical)
@@ -72,9 +94,12 @@ class ScenePackTests(unittest.TestCase):
         self.assertEqual([pack.name for pack in config.active_packs()], ['travel'])
         business = config.load_pack('business')
         sourcing = config.load_pack('sourcing')
+        living = config.load_pack('living')
         self.assertFalse(config.city_enabled(business, 'guangzhou'))
         for hub in ('guangzhou', 'shenzhen', 'foshan', 'yiwu'):
             self.assertFalse(config.city_enabled(sourcing, hub))
+        for city in ('beijing', 'shanghai', 'guangzhou', 'shenzhen', 'chengdu', 'hangzhou', 'dali', 'sanya'):
+            self.assertFalse(config.city_enabled(living, city))
         self.assertTrue(config.city_enabled(config.load_pack('travel'), 'beijing'))
 
     def test_business_and_sourcing_need_both_pack_and_city_switch(self):
@@ -98,6 +123,21 @@ class ScenePackTests(unittest.TestCase):
         self.assertTrue(config.city_enabled(sourcing, 'yiwu', switches, self.directory))
         self.assertTrue(config.city_enabled(sourcing, 'foshan', switches, self.directory))
         self.assertFalse(config.city_enabled(sourcing, 'shenzhen', switches, self.directory))
+
+        self.edit('switches.json', lambda d: d['scene_packs'].update(living=True))
+        living = config.load_pack('living', self.directory)
+        switches = config.load_switches(self.directory)
+        self.assertEqual(
+            [p.name for p in config.active_packs(switches, self.directory)],
+            ['travel', 'business', 'sourcing', 'living'],
+        )
+        self.assertFalse(config.city_enabled(living, 'dali', switches, self.directory))
+        self.edit('switches.json', lambda d: d['cities']['living'].update(dali=True, sanya=True))
+        switches = config.load_switches(self.directory)
+        self.assertTrue(config.city_enabled(living, 'dali', switches, self.directory))
+        self.assertTrue(config.city_enabled(living, 'sanya', switches, self.directory))
+        self.assertFalse(config.city_enabled(living, 'beijing', switches, self.directory))
+        self.assertFalse(config.city_enabled(living, 'yiwu', switches, self.directory))
 
     def test_only_listed_runtime_modules_read_packs_so_build57_behaviour_is_unchanged(self):
         # Each ticket that reads packs adds its own module here; any other reader still fails this test.
@@ -135,6 +175,8 @@ class ScenePackTests(unittest.TestCase):
             ('switches.json', lambda d: d.update(payments='no'), 'scene_switches_flags_invalid'),
             ('switches.json', lambda d: d['cities']['business'].update(shenzhen=False), 'scene_switches_cities_invalid'),
             ('switches.json', lambda d: d['cities']['sourcing'].update(beijing=False), 'scene_switches_cities_invalid'),
+            ('living.json', lambda d: d.update(cities=['mars-base']), 'scene_pack_cities_invalid'),
+            ('switches.json', lambda d: d['cities']['living'].update(yiwu=False), 'scene_switches_cities_invalid'),
         ]
         for name, change, error in cases:
             with self.subTest(error=error, name=name):
