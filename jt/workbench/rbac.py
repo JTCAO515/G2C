@@ -43,6 +43,7 @@ PICKS_WRITE_ROLES = frozenset({Role.ADMIN, Role.CONTENT})
 PICKS_EXPORT_ROLES = frozenset({Role.ADMIN, Role.CONTENT, Role.AUDITOR})
 
 FACTS_READ_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.CONTENT, Role.AUDITOR})
+KNOWLEDGE_READ_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.CONTENT, Role.SUPPORT, Role.AUDITOR})
 
 DASHBOARD_READ_ROLES = frozenset({Role.ADMIN, Role.OPS, Role.CONTENT, Role.SUPPORT, Role.AUDITOR})
 

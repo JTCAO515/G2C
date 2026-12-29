@@ -1,0 +1,812 @@
+"""Comprehensive tests for `/admin/knowledge` Knowledge Base Panoramic Console (#2740)."""
+
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import re
+from datetime import date, datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import pytest
+from fastapi.testclient import TestClient
+
+from jt.workbench import knowledge_console, pages
+from jt.workbench.app import SESSION_COOKIE, create_app
+from jt.workbench.auth import Auth
+from jt.workbench.rbac import KNOWLEDGE_READ_ROLES
+from jt.workbench.security import new_token, token_digest
+from jt.workbench.store import Account, AuditAction, MemoryStore, Role, Session
+
+
+ORIGIN = "https://127.0.0.1:8443"
+TODAY = date(2026, 12, 29)
+NOW = int(datetime(2026, 12, 29, 12, 0, tzinfo=ZoneInfo("Asia/Shanghai")).timestamp())
+WORKBENCH_DIR = Path(__file__).resolve().parents[1]
+
+
+def _make_clients(app, store: MemoryStore, *, now: int = NOW) -> dict[Role, tuple[TestClient, str]]:
+    clients: dict[Role, tuple[TestClient, str]] = {}
+    for role in Role:
+        username = f"kb-{role.value}"
+        store.save_account(Account(username, role))
+        tok, csrf = new_token(), new_token()
+        store.save_session(token_digest(tok), Session(username, role, csrf, now + 7200, now + 900))
+        client = TestClient(app, base_url=ORIGIN, follow_redirects=False)
+        client.cookies.set(SESSION_COOKIE, tok)
+        clients[role] = (client, csrf)
+    return clients
+
+
+def _assert_strict_csp_and_no_leaks(res) -> None:
+    csp = res.headers["content-security-policy"]
+    assert "default-src 'none'" in csp
+    assert "'unsafe-inline'" not in csp
+    assert res.headers["cache-control"] == "no-store"
+    match = re.search(r"<style>(.*?)</style>", res.text, re.DOTALL)
+    assert match is not None
+    expected_hash = base64.b64encode(hashlib.sha256(match.group(1).encode("utf-8")).digest()).decode()
+    assert f"style-src 'sha256-{expected_hash}'" in csp
+    assert "<script" not in res.text.lower()
+    assert re.search(r"\sstyle\s*=", res.text, re.IGNORECASE) is None
+    home_user = Path.home().name
+    assert home_user not in res.text
+    assert ("/" + "Users/") not in res.text
+    assert ("file:" + "///") not in res.text
+
+
+def _build_fixture_corpus(root: Path) -> Path:
+    """Create a complete synthetic knowledge tree covering places, i18n, picks, community S3,
+    booking rules, domains (+ verified SHA-256 index.v1.json), sourcing, and visitor entries."""
+    (root / "places" / "i18n").mkdir(parents=True)
+    (root / "places" / "picks").mkdir(parents=True)
+    (root / "places" / "community").mkdir(parents=True)
+    (root / "attractions").mkdir(parents=True)
+    (root / "domains" / "care-and-wellness").mkdir(parents=True)
+    (root / "domains" / "custom-future-domain").mkdir(parents=True)
+    (root / "sourcing").mkdir(parents=True)
+    (root / "visitor" / "entries").mkdir(parents=True)
+
+    # 35 Beijing places to exercise 30-per-page pagination, plus Lio's Pick, official_only, missing coords, unsafe URLs.
+    bj_places = []
+    for idx in range(1, 36):
+        pid = f"pl_bj_spot_{idx:02d}"
+        is_first = idx == 1
+        is_second = idx == 2
+        bj_places.append({
+            "id": pid,
+            "city": "beijing",
+            "category": "attraction" if idx % 2 == 1 else "food",
+            "subcategory": "museum" if is_first else "local",
+            "name_zh": "故宫博物院" if is_first else f"北京测试点位{idx:02d}",
+            "name_en": "The Palace Museum" if is_first else f"Beijing Spot {idx:02d}",
+            "aliases_zh": ["紫禁城"] if is_first else [],
+            "aliases_en": ["Forbidden City"] if is_first else [],
+            "district_zh": "东城区" if is_first else "朝阳区",
+            "address_zh": "北京市东城区景山前街4号" if is_first else f"北京市朝阳区测试路{idx}号",
+            "address_en": "4 Jingshan Front St, Beijing" if is_first else "",
+            "nearest_metro": {"station_zh": "天安门东站", "station_en": "Tiananmen East", "line": "Line 1"},
+            "hours_zh": "08:30-17:00",
+            "ticket": {
+                "booking": "required" if is_first else "not_required",
+                "passport_required": True if is_first else None,
+                "price_cny": 60 if is_first else None,
+                "closed_weekdays": ["monday"] if is_first else [],
+                "booking_channel_zh": "故宫博物院官方小程序" if is_first else None,
+                "booking_url": "https://ticket.dpm.org.cn/" if is_first else None,
+            },
+            "official_url": "javascript:alert(1)" if is_second else ("https://www.dpm.org.cn/" if is_first else None),
+            "sources": [
+                "https://www.dpm.org.cn/Visit.html",
+                "javascript:alert('xss')",
+                "data:text/html,<script>alert(1)</script>",
+                "http://insecure.example.org/page",
+                "https://user:secret@cred.example.org/bad",
+            ] if is_first else ["https://whlyj.beijing.gov.cn/"],
+            "foreigner_signals": {
+                "english_signage": True if is_first else None,
+                "foreign_cards": True if is_first else None,
+                "english_service": True if is_first else None,
+                "evidence": ["https://www.dpm.org.cn/en/"] if is_first else [],
+            },
+            "intro_short_zh": "明清皇家宫殿建筑群 <script>alert(9)</script>" if is_first else f"测试简介 {idx}",
+            "intro_short_en": "Imperial palace complex" if is_first else f"Test intro {idx}",
+            "intro_long_zh": "中文长简介" if is_first else "",
+            "intro_long_en": "Long English intro" if is_first else "",
+            "location": None if is_second else {"gcj02": {"lat": 39.9163, "lng": 116.3972}, "coord_source": "official"},
+            "lio_pick": is_first,
+            "partner_links": False if is_first else True,
+            "official_only": True if is_first else False,
+            "checked_on": "2026-12-20",
+            "confidence": "high",
+            "review": {"status": "approved", "note": "官方复核完成"},
+        })
+    (root / "places" / "beijing.v1.json").write_text(
+        json.dumps({"version": "g2c-places.1", "city": "beijing", "places": bj_places}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    # Dynamic city not hardcoded anywhere (e.g. zhangjiajie + custom future city 'pingyao').
+    (root / "places" / "pingyao.v1.json").write_text(
+        json.dumps({
+            "version": 1,
+            "city": "pingyao",
+            "city_zh": "平遥",
+            "city_en": "Pingyao",
+            "places": [{
+                "id": "pl_py_ancient_city",
+                "city": "pingyao",
+                "category": "attraction",
+                "name_zh": "平遥古城",
+                "name_en": "Ancient City of Pingyao",
+                "sources": ["https://whc.unesco.org/en/list/812"],
+                "checked_on": "2026-12-28",
+                "location": {"gcj02": {"lat": 37.202, "lng": 112.176}},
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    # Aggregate LioPlaces.v1.json should be excluded from city discovery.
+    (root / "places" / "LioPlaces.v1.json").write_text(
+        json.dumps({"version": "g2c-places-app.1", "places": [{"id": "should_ignore", "city": "fake"}]}),
+        encoding="utf-8",
+    )
+
+    # 6 i18n sidecar languages for pl_bj_spot_01 (full 8-lang coverage).
+    for lang, label in (
+        ("fr", "Cité interdite"),
+        ("ja", "故宮博物院（紫禁城）"),
+        ("ru", "Запретный город"),
+        ("es", "Ciudad Prohibida"),
+        ("ko", "자금성"),
+        ("de", "Verbotene Stadt"),
+    ):
+        (root / "places" / "i18n" / f"LioPlacesI18n.{lang}.v1.json").write_text(
+            json.dumps({
+                "schema": "g2c-places-i18n.1",
+                "lang": lang,
+                "entries": {
+                    "pl_bj_spot_01": {
+                        "name": label,
+                        "aliases": [f"alias-{lang}"],
+                        "intro_short": f"Intro in {lang}",
+                        "review_status": "verified",
+                    }
+                },
+            }, ensure_ascii=False),
+            encoding="utf-8",
+        )
+
+    # Picks overlay marks pl_bj_spot_03 as Lio's Pick.
+    (root / "places" / "picks" / "beijing.overlay.v1.json").write_text(
+        json.dumps({
+            "entries": {
+                "pl_bj_spot_03": {"editorial_recommended": True, "editorial_reason": "Picked by editorial team"}
+            }
+        }),
+        encoding="utf-8",
+    )
+
+    # S3 community isolated files (both places and bookings archive formats).
+    (root / "places" / "community" / "batch1-community-places.v1.json").write_text(
+        json.dumps({
+            "schema": "g2c-community-places-archive.1",
+            "evidence_layer": "unofficial_community_experience_s3",
+            "places": [{
+                "id": "pl_bj_s3_noodle",
+                "city": "beijing",
+                "category": "food",
+                "name_zh": "胡同私房炸酱面（社区线索）",
+                "name_en": "Hutong Noodle Lead",
+                "sources": ["https://www.reddit.com/r/chinatravel/comments/demo"],
+                "checked_on": "2026-12-28",
+                "evidence_type": "community_experience",
+                "source_tier": "S3",
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (root / "places" / "community" / "batch1-community-bookings.v1.json").write_text(
+        json.dumps({
+            "schema": "g2c-community-bookings-archive.1",
+            "evidence_layer": "unofficial_community_experience_s3",
+            "entries": [{
+                "id": "booking_rules.xiamen.nanputuo-temple",
+                "cities": ["xiamen"],
+                "subtopic": "temple",
+                "title_zh": "厦门南普陀寺社区预约线索",
+                "title_en": "Nanputuo Temple Community Booking Lead",
+                "summary_zh": "需通过微信小程序提前预约",
+                "summary_en": "Reserve via WeChat mini-program",
+                "sources": [{"url": "https://example.org/lead", "publisher": "Community", "tier": "S3"}],
+                "checked_on": "2026-12-28",
+                "expires_on": "2027-02-26",
+                "structured_facts": {"partner_links": False, "official_only": True},
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    # Attraction booking rules: 1 expired, 1 expiring within 14d, 1 fresh.
+    (root / "attractions" / "booking-rules.v1.json").write_text(
+        json.dumps({
+            "version": "attraction-booking-rules.1",
+            "review_days": 30,
+            "rules": [
+                {
+                    "id": "beijing.palace-museum",
+                    "name": {"zh": "故宫博物院", "en": "The Palace Museum"},
+                    "city": {"zh": "北京", "en": "Beijing"},
+                    "aliases": ["故宫", "Forbidden City"],
+                    "requirement": "required",
+                    "window_days": 7,
+                    "release_time": "20:00",
+                    "passport": "accepted",
+                    "closed_weekdays": ["monday"],
+                    "open_on_public_holidays": True,
+                    "limits": {"zh": ["每人每日限约 1 张"], "en": ["One ticket per ID per day"]},
+                    "notes": {"zh": ["仅官方渠道放票"], "en": ["Official channel only"]},
+                    "official_channel": {"name": {"zh": "故宫官方购票", "en": "Palace Ticketing"}, "url": "https://ticket.dpm.org.cn/"},
+                    "partner_links": False,
+                    "sources": ["https://ticket.dpm.org.cn/", "javascript:alert(2)"],
+                    "checked_on": "2026-11-20",  # +30d = 2026-12-20 -> expired on 2026-12-29
+                },
+                {
+                    "id": "xian.shaanxi-history-museum",
+                    "name": {"zh": "陕西历史博物馆", "en": "Shaanxi History Museum"},
+                    "city": {"zh": "西安", "en": "Xi'an"},
+                    "aliases": ["陕历博"],
+                    "requirement": "required",
+                    "window_days": 5,
+                    "release_time": "17:00",
+                    "passport": "accepted",
+                    "closed_weekdays": ["monday"],
+                    "open_on_public_holidays": True,
+                    "limits": {"zh": ["每日分时段放票"], "en": ["Timed slots"]},
+                    "notes": {"zh": ["持护照现场人工换票"], "en": ["Bring physical passport"]},
+                    "official_channel": {"name": {"zh": "陕历博官网", "en": "SXHM"}, "url": "https://www.sxhm.com/"},
+                    "partner_links": False,
+                    "sources": ["https://www.sxhm.com/"],
+                    "checked_on": "2026-12-05",  # +30d = 2027-01-04 -> expiring (6d)
+                },
+                {
+                    "id": "shanghai.disneyland",
+                    "name": {"zh": "上海迪士尼乐园", "en": "Shanghai Disneyland"},
+                    "city": {"zh": "上海", "en": "Shanghai"},
+                    "aliases": ["迪士尼"],
+                    "requirement": "recommended",
+                    "window_days": 30,
+                    "release_time": "08:00",
+                    "passport": "accepted",
+                    "closed_weekdays": [],
+                    "open_on_public_holidays": True,
+                    "limits": {"zh": ["实名入园"], "en": ["ID required"]},
+                    "notes": {"zh": ["支持官方 App 购票"], "en": ["Official app booking"]},
+                    "official_channel": {"name": {"zh": "上海迪士尼官网", "en": "SHDR"}, "url": "https://www.shanghaidisneyresort.com/"},
+                    "partner_links": True,
+                    "sources": ["https://www.shanghaidisneyresort.com/"],
+                    "checked_on": "2026-12-25",  # +30d = 2027-01-24 -> fresh
+                },
+            ],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    # Vertical domain packs + verified SHA-256 index.v1.json
+    care_pack = {
+        "version": 1,
+        "domain": "care_and_wellness",
+        "pack_id": "kb16-public-ims",
+        "generated_on": "2026-12-29",
+        "entries": [
+            {
+                "id": "care.hospital.beijing-pumch-ims",
+                "domain": "care_and_wellness",
+                "subtopic": "public_international_medical_department",
+                "cities": ["beijing"],
+                "tags": ["hospital", "ims"],
+                "evidence_type": "official_fact",
+                "source_tier": "S1",
+                "confidence": "high",
+                "checked_on": "2026-12-01",
+                "expires_on": "2026-12-25",  # expired
+                "update_cadence": "quarterly",
+                "title_zh": "北京协和医院国际医疗部公开导航",
+                "title_en": "PUMCH International Medical Services Navigation",
+                "summary_zh": "提供官方预约入口与外宾服务窗口，不涉及临床诊疗建议。",
+                "summary_en": "Public administrative navigation only; no clinical advice.",
+                "applicability": {
+                    "who": "外籍访客及常住人士",
+                    "when": "工作日预约时段",
+                    "conditions": ["携带有效护照原件"],
+                    "limitations": ["市场调节价不走国内基本医保"],
+                },
+                "actionable_steps_zh": ["访问 ims.pumch.cn 查询出诊信息"],
+                "actionable_steps_en": ["Visit ims.pumch.cn for schedules"],
+                "pitfalls_or_warnings": ["严禁通过非官方中介买号"],
+                "structured_facts": {
+                    "official_only": True,
+                    "partner_links": False,
+                    "compliance_boundary": "non_clinical_public_navigation_only",
+                },
+                "sources": [
+                    {"url": "https://ims.pumch.cn/index.html", "publisher": "协和官网", "tier": "S1", "excerpt": "官方入口"},
+                    {"url": "javascript:alert(3)", "publisher": "BadJS", "tier": "S1", "excerpt": "must strip"},
+                ],
+                "conflicts": ["西单与东单院区窗口电话有差异，已以东单主区为准"],
+                "needs_recheck_fields": ["verified_consultation_fee_cny"],
+            },
+            {
+                "id": "care.wellness.tcm-lead",
+                "domain": "care_and_wellness",
+                "subtopic": "wellness",
+                "cities": ["shanghai"],
+                "evidence_type": "unverified_lead",
+                "source_tier": "S4",
+                "confidence": "low",
+                "checked_on": "2026-12-20",
+                "expires_on": "2027-01-05",  # expiring within 14d
+                "update_cadence": "monthly",
+                "title_zh": "待核实康养线索",
+                "title_en": "Unverified Wellness Lead",
+                "summary_zh": "待人工二次复核",
+                "summary_en": "Pending review",
+                "applicability": "仅内部跟进",
+                "actionable_steps_zh": [],
+                "actionable_steps_en": [],
+                "pitfalls_or_warnings": [],
+                "structured_facts": {},
+                "sources": [{"url": "https://wsjkw.sh.gov.cn/", "publisher": "上海卫健委", "tier": "S1", "excerpt": ""}],
+                "conflicts": [],
+                "needs_recheck_fields": [],
+            },
+        ],
+    }
+    future_pack = {
+        "version": 1,
+        "domain": "custom_future",
+        "pack_id": "kb99-future-pack",
+        "generated_on": "2026-12-29",
+        "entries": [
+            {
+                "id": "future.ski.harbin-yabuli",
+                "domain": "custom_future",
+                "subtopic": "winter_ski",
+                "cities": ["harbin", "national"],
+                "tags": ["ski", "winter"],
+                "evidence_type": "community_experience",
+                "source_tier": "S3",
+                "confidence": "medium",
+                "checked_on": "2026-12-28",
+                "expires_on": "2027-03-28",  # fresh
+                "update_cadence": "seasonal",
+                "title_zh": "亚布力滑雪高铁接驳社区实测",
+                "title_en": "Yabuli Ski HSR Transfer Community Notes",
+                "summary_zh": "从哈尔滨站乘高铁至亚布力西站后转接驳车。",
+                "summary_en": "Take HSR from Harbin to Yabuli West then transfer shuttle.",
+                "applicability": {"who": "冬季滑雪旅客", "when": "11 月至次年 3 月", "conditions": [], "limitations": []},
+                "actionable_steps_zh": ["提前在 12306 购票"],
+                "actionable_steps_en": ["Book HSR via 12306 early"],
+                "pitfalls_or_warnings": ["旺季周末车票紧张"],
+                "structured_facts": {},
+                "sources": [{"url": "https://www.12306.cn/index/", "publisher": "12306", "tier": "S1", "excerpt": ""}],
+                "conflicts": [],
+                "needs_recheck_fields": [],
+            }
+        ],
+    }
+    p1 = root / "domains" / "care-and-wellness" / "public-ims.v1.json"
+    p2 = root / "domains" / "custom-future-domain" / "winter-ski.v1.json"
+    b1 = json.dumps(care_pack, ensure_ascii=False, indent=2).encode("utf-8")
+    b2 = json.dumps(future_pack, ensure_ascii=False, indent=2).encode("utf-8")
+    p1.write_bytes(b1)
+    p2.write_bytes(b2)
+    h1 = hashlib.sha256(b1).hexdigest()
+    h2 = hashlib.sha256(b2).hexdigest()
+    ch = hashlib.sha256()
+    ch.update(f"care-and-wellness/public-ims.v1.json:{h1}\n".encode("utf-8"))
+    ch.update(f"custom-future-domain/winter-ski.v1.json:{h2}\n".encode("utf-8"))
+    (root / "domains" / "index.v1.json").write_text(
+        json.dumps({
+            "version": "g2c-domain-knowledge-index.1",
+            "total_domains": 2,
+            "total_files": 2,
+            "total_entries": 3,
+            "corpus_sha256": ch.hexdigest(),
+            "domains": [
+                {"domain_dir": "care-and-wellness", "files": [{"path": "care-and-wellness/public-ims.v1.json", "sha256": h1}]},
+                {"domain_dir": "custom-future-domain", "files": [{"path": "custom-future-domain/winter-ski.v1.json", "sha256": h2}]},
+            ],
+        }, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+    # Sourcing & Visitor entries
+    (root / "sourcing" / "guangzhou.v1.json").write_text(
+        json.dumps({
+            "version": "g2c-sourcing-markets.1",
+            "hub_id": "guangzhou",
+            "city_slug": "guangzhou",
+            "reviewed_on": "2026-12-29",
+            "review_by": "2027-03-29",
+            "verification_status": "curated_baseline_verify_onsite",
+            "compliance": {"counterfeit_excluded": True, "adr_0010_advisory_only": True},
+            "markets": [{
+                "id": "gz.baima",
+                "name_zh": "广州白马服装市场",
+                "name_en": "Guangzhou Baima Garment Market",
+                "category": "apparel_oem_odm",
+                "address_zh": "广州市越秀区站南路16号",
+                "metro_zh": "地铁2号线广州火车站",
+                "hours_zh": "09:00-17:30",
+                "buyer_tips_zh": ["询问贴牌起订量"],
+                "buyer_tips_en": ["Confirm private-label MOQ"],
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    (root / "visitor" / "entries" / "city-services.json").write_text(
+        json.dumps([{
+            "id": "visitor.beijing.metro-bank-card",
+            "topic": "transport",
+            "cities": ["beijing"],
+            "text_zh": "北京城市轨道可用受理标识对应的境外银行卡拍卡过闸。",
+            "text_en": "Accepted overseas bank cards can be tapped at Beijing rail gates.",
+            "source_urls": ["https://www.beijing.gov.cn/"],
+            "checked_on": "2026-12-23",
+            "expires_on": "2027-01-22",
+        }], ensure_ascii=False),
+        encoding="utf-8",
+    )
+    return root
+
+
+def _mount_fixture_app(knowledge_root: Path, *, fact_dir: Path | None = None):
+    store = MemoryStore()
+    auth = Auth(store, clock=lambda: NOW, monotonic=lambda: NOW)
+    app = create_app(auth, knowledge_desk=False, facts_desk=True)
+    knowledge_console.register_knowledge_console(app, auth, knowledge_root=knowledge_root, fact_dir=fact_dir)
+    return app, store
+
+
+def test_real_repo_snapshot_dashboard_card_and_sidebar_navigation():
+    snap = knowledge_console.load_knowledge_snapshot(TODAY)
+    assert snap.counts["cities"] >= 14
+    assert snap.counts["places"] >= 600
+    assert snap.counts["bookings"] >= 15
+    assert snap.counts["sourcing_entries"] >= 15
+    assert snap.counts["visitor_entries"] >= 15
+    assert snap.counts["i18n_langs_loaded"] == 8
+
+    store = MemoryStore()
+    auth = Auth(store, clock=lambda: NOW, monotonic=lambda: NOW)
+    app = create_app(auth, demo_routes=False, facts_desk=True, knowledge_desk=True)
+    clients = _make_clients(app, store)
+    try:
+        admin, _ = clients[Role.ADMIN]
+        home = admin.get("/")
+        assert home.status_code == 200
+        _assert_strict_csp_and_no_leaks(home)
+        # Dashboard KPI card + top link inside 内容与事实 group.
+        assert "知识库全景（只读治理中心）" in home.text
+        assert f'{snap.counts["cities"]} 城 · {snap.counts["places"]} 地点 · {snap.counts["bookings"]} 预约规则' in home.text
+        kb_pos = home.text.index('href="/admin/knowledge"')
+        facts_pos = home.text.index('href="/admin/facts"')
+        assert kb_pos < facts_pos
+
+        res = admin.get(knowledge_console.PATH)
+        assert res.status_code == 200
+        _assert_strict_csp_and_no_leaks(res)
+        assert "知识库全景" in res.text
+        assert "北京" in res.text
+        assert admin.post(knowledge_console.PATH).status_code == 405
+    finally:
+        for client, _ in clients.values():
+            client.close()
+
+
+def test_rbac_matrix_audit_and_readonly_across_all_knowledge_routes(tmp_path):
+    root = _build_fixture_corpus(tmp_path)
+    app, store = _mount_fixture_app(root)
+    clients = _make_clients(app, store)
+    anon = TestClient(app, base_url=ORIGIN, follow_redirects=False)
+    routes = (
+        knowledge_console.PATH,
+        knowledge_console.SUMMARY_JSON_PATH,
+        f"{knowledge_console.PATH}/place/beijing/pl_bj_spot_01",
+        f"{knowledge_console.PATH}/booking/beijing.palace-museum",
+        f"{knowledge_console.PATH}/entry/care.hospital.beijing-pumch-ims",
+    )
+    try:
+        for route in routes:
+            assert anon.get(route).status_code == 401, route
+        for role, (client, _csrf) in clients.items():
+            expected = 200 if role in KNOWLEDGE_READ_ROLES else 403
+            for route in routes:
+                assert client.get(route).status_code == expected, f"{role} on {route}"
+        # Every allowed actor recorded VIEW audit events.
+        actors = {ev.actor for ev in store.audit_events() if ev.action is AuditAction.VIEW}
+        assert actors == {f"kb-{r.value}" for r in KNOWLEDGE_READ_ROLES}
+    finally:
+        anon.close()
+        for client, _ in clients.values():
+            client.close()
+
+
+def test_full_fixture_tabs_filters_pagination_details_security_and_summary(tmp_path):
+    root = _build_fixture_corpus(tmp_path)
+    app, store = _mount_fixture_app(root)
+    clients = _make_clients(app, store)
+    try:
+        admin, _ = clients[Role.ADMIN]
+
+        # 1. Overview tab: 6 KPIs, verified SHA-256 index, dynamic city & domain matrices.
+        ov = admin.get(knowledge_console.PATH)
+        assert ov.status_code == 200
+        _assert_strict_csp_and_no_leaks(ov)
+        assert "SHA-256 校验通过" in ov.text
+        assert "ADR-0018 零佣金官方专属" in ov.text
+        assert "tab=places&amp;city=pingyao" in ov.text
+        assert "tab=domains&amp;domain=custom-future-domain" in ov.text
+
+        # 2. Places tab: pagination (30 + 5), search, filters, S3 isolation, ADR-0018, missing coords.
+        p1 = admin.get(knowledge_console.PATH, params={"tab": "places", "city": "beijing", "page": "1"})
+        assert p1.status_code == 200
+        _assert_strict_csp_and_no_leaks(p1)
+        assert "显示第 1–30 条 · 共 <strong>35</strong> 条 · 第 1 / 2 页" in p1.text
+        p1_ids = set(re.findall(r"<code>(pl_bj_spot_\d{2})</code>", p1.text))
+        assert len(p1_ids) == 30
+        assert "pl_bj_spot_01" in p1_ids
+        # S3 community lead must NOT leak into official places scope!
+        assert "pl_bj_s3_noodle" not in p1.text
+
+        p2 = admin.get(knowledge_console.PATH, params={"tab": "places", "city": "beijing", "page": "2"})
+        assert p2.status_code == 200
+        assert "显示第 31–35 条 · 共 <strong>35</strong> 条 · 第 2 / 2 页" in p2.text
+        p2_ids = set(re.findall(r"<code>(pl_bj_spot_\d{2})</code>", p2.text))
+        assert len(p2_ids) == 5
+        assert p1_ids.isdisjoint(p2_ids)
+        assert len(p1_ids | p2_ids) == 35
+
+        picks_only = admin.get(knowledge_console.PATH, params={"tab": "places", "scope": "lio_picks"})
+        assert picks_only.status_code == 200
+        assert "当前匹配 <strong>2</strong> 个地点" in picks_only.text  # pl_bj_spot_01 + overlay pl_bj_spot_03
+
+        off_only = admin.get(knowledge_console.PATH, params={"tab": "places", "scope": "official_only"})
+        assert off_only.status_code == 200
+        assert "pl_bj_spot_01" in off_only.text and "零佣金 · 官方专属" in off_only.text
+
+        no_coords = admin.get(knowledge_console.PATH, params={"tab": "places", "scope": "missing_coords"})
+        assert no_coords.status_code == 200
+        assert "当前匹配 <strong>1</strong> 个地点" in no_coords.text and "pl_bj_spot_02" in no_coords.text
+
+        comm = admin.get(knowledge_console.PATH, params={"tab": "places", "scope": "community"})
+        assert comm.status_code == 200
+        _assert_strict_csp_and_no_leaks(comm)
+        assert "S3 社区隔离（未入官方证据层）" in comm.text
+        assert "pl_bj_s3_noodle" in comm.text
+        assert "booking_rules.xiamen.nanputuo-temple" in comm.text
+        assert "pl_bj_spot_01" not in comm.text
+
+        # Place detail: 8-lang badges & previews, ADR-0018, safe HTTPS URLs only, XSS escaped.
+        pd = admin.get(f"{knowledge_console.PATH}/place/beijing/pl_bj_spot_01")
+        assert pd.status_code == 200
+        _assert_strict_csp_and_no_leaks(pd)
+        assert "8 / 8" in pd.text
+        assert "Cité interdite" in pd.text and "Verbotene Stadt" in pd.text
+        assert "ADR-0018 零佣金官方专属" in pd.text
+        assert "https://www.dpm.org.cn/" in pd.text
+        assert "javascript:" not in pd.text.lower()
+        assert "data:text/html" not in pd.text.lower()
+        assert "insecure.example.org" not in pd.text
+        assert "cred.example.org" not in pd.text
+        assert "&lt;script&gt;alert(9)&lt;/script&gt;" in pd.text
+
+        # Community place detail shows S3 isolation banner.
+        cpd = admin.get(f"{knowledge_console.PATH}/place/beijing/pl_bj_s3_noodle", params={"scope": "community"})
+        assert cpd.status_code == 200
+        assert "S3 社区隔离（未入官方证据层）" in cpd.text
+
+        # 3. Bookings tab: freshness ordering (expired -> expiring -> fresh), official_only filter, detail page.
+        bk = admin.get(knowledge_console.PATH, params={"tab": "bookings"})
+        assert bk.status_code == 200
+        _assert_strict_csp_and_no_leaks(bk)
+        pos_exp = bk.text.index("beijing.palace-museum")
+        pos_soon = bk.text.index("xian.shaanxi-history-museum")
+        pos_fresh = bk.text.index("shanghai.disneyland")
+        assert pos_exp < pos_soon < pos_fresh
+
+        bk_off = admin.get(knowledge_console.PATH, params={"tab": "bookings", "official_only": "1"})
+        assert bk_off.status_code == 200
+        assert "当前匹配 <strong>2</strong> 条规则" in bk_off.text
+        assert "shanghai.disneyland" not in bk_off.text
+
+        bk_det = admin.get(f"{knowledge_console.PATH}/booking/beijing.palace-museum")
+        assert bk_det.status_code == 200
+        _assert_strict_csp_and_no_leaks(bk_det)
+        assert "One ticket per ID per day" in bk_det.text
+        assert "https://ticket.dpm.org.cn/" in bk_det.text
+        assert "javascript:" not in bk_det.text.lower()
+
+        # 4. Domains tab: freshness ordering, evidence & domain filters, detail page.
+        dm = admin.get(knowledge_console.PATH, params={"tab": "domains"})
+        assert dm.status_code == 200
+        _assert_strict_csp_and_no_leaks(dm)
+        assert dm.text.index("care.hospital.beijing-pumch-ims") < dm.text.index("care.wellness.tcm-lead") < dm.text.index("future.ski.harbin-yabuli")
+
+        dm_ev = admin.get(knowledge_console.PATH, params={"tab": "domains", "evidence": "unverified_lead"})
+        assert dm_ev.status_code == 200
+        assert "care.wellness.tcm-lead" in dm_ev.text and "care.hospital.beijing-pumch-ims" not in dm_ev.text
+
+        ed = admin.get(f"{knowledge_console.PATH}/entry/care.hospital.beijing-pumch-ims")
+        assert ed.status_code == 200
+        _assert_strict_csp_and_no_leaks(ed)
+        assert "PUMCH International Medical Services Navigation" in ed.text
+        assert "verified_consultation_fee_cny" in ed.text
+        assert "西单与东单院区窗口电话有差异" in ed.text
+        assert "https://ims.pumch.cn/index.html" in ed.text
+        assert "javascript:" not in ed.text.lower()
+
+        # Visitor entry detail links to /admin/facts.
+        vd = admin.get(f"{knowledge_console.PATH}/entry/visitor.beijing.metro-bank-card")
+        assert vd.status_code == 200 and "/admin/facts" in vd.text
+
+        # Unknown detail IDs return 404.
+        assert admin.get(f"{knowledge_console.PATH}/place/beijing/does-not-exist").status_code == 404
+        assert admin.get(f"{knowledge_console.PATH}/booking/no.such.rule").status_code == 404
+        assert admin.get(f"{knowledge_console.PATH}/entry/no.such.entry").status_code == 404
+
+        # 5. summary.json: exact counts, verified index, sorted alerts, zero PII.
+        sj = admin.get(knowledge_console.SUMMARY_JSON_PATH)
+        assert sj.status_code == 200
+        payload = sj.json()
+        assert payload["version"] == "g2c-knowledge-summary.1"
+        assert payload["counts"]["cities"] == 2
+        assert payload["counts"]["places"] == 36
+        assert payload["counts"]["domains_entries"] == 3
+        assert payload["counts"]["s3_isolated_total"] == 2
+        assert payload["domains_index"]["status"] == "verified"
+        alert_states = [a["state"] for a in payload["expiring_alerts"]]
+        assert alert_states == sorted(alert_states, key=lambda s: 0 if s == "expired" else 1)
+        assert "@" not in json.dumps(payload)
+
+        # 6. Strict query parameter allowlist (400 on invalid / unknown / duplicate params).
+        for bad_url in (
+            f"{knowledge_console.PATH}?tab=bogus",
+            f"{knowledge_console.PATH}?extra=1",
+            f"{knowledge_console.PATH}?tab=overview&q=test",
+            f"{knowledge_console.PATH}?tab=places&page=0",
+            f"{knowledge_console.PATH}?tab=places&page=-1",
+            f"{knowledge_console.PATH}?tab=places&page=abc",
+            f"{knowledge_console.PATH}?tab=places&page=10001",
+            f"{knowledge_console.PATH}?tab=places&scope=invalid",
+            f"{knowledge_console.PATH}?tab=places&city=unknown_city",
+            f"{knowledge_console.PATH}?tab=places&category=unknown_cat",
+            f"{knowledge_console.PATH}?tab=places&q=a&q=b",
+            f"{knowledge_console.PATH}?tab=bookings&freshness=stale",
+            f"{knowledge_console.PATH}?tab=bookings&official_only=true",
+            f"{knowledge_console.PATH}?tab=domains&evidence=rumor",
+            f"{knowledge_console.PATH}?tab=domains&domain=nonexistent",
+            f"{knowledge_console.SUMMARY_JSON_PATH}?extra=1",
+            f"{knowledge_console.PATH}/place/beijing/pl_bj_spot_01?scope=bogus",
+            f"{knowledge_console.PATH}/booking/beijing.palace-museum?x=1",
+            f"{knowledge_console.PATH}/entry/care.hospital.beijing-pumch-ims?x=1",
+        ):
+            assert admin.get(bad_url).status_code == 400, f"expected 400 for {bad_url}"
+
+        # XSS search query escaped.
+        xss = admin.get(knowledge_console.PATH, params={"tab": "places", "q": "<script>alert(1)</script>"})
+        assert xss.status_code == 200 and "<script>" not in xss.text
+    finally:
+        for client, _ in clients.values():
+            client.close()
+
+
+def test_missing_dirs_corrupt_json_and_index_mismatch_degrade_safely_never_500(tmp_path):
+    # 1. Completely empty root -> 200 everywhere, 0 counts, never 500.
+    empty_root = tmp_path / "empty"
+    empty_root.mkdir()
+    app_empty, store_empty = _mount_fixture_app(empty_root)
+    clients_empty = _make_clients(app_empty, store_empty)
+    try:
+        admin, _ = clients_empty[Role.ADMIN]
+        for tab in ("overview", "places", "bookings", "domains"):
+            res = admin.get(knowledge_console.PATH, params={"tab": tab})
+            assert res.status_code == 200, tab
+            _assert_strict_csp_and_no_leaks(res)
+        assert "尚未入仓" in admin.get(knowledge_console.PATH).text
+        sj = admin.get(knowledge_console.SUMMARY_JSON_PATH).json()
+        assert sj["counts"]["places"] == 0 and sj["counts"]["domains_entries"] == 0
+    finally:
+        for client, _ in clients_empty.values():
+            client.close()
+
+    # 2. Corrupt JSON files + tampered index.v1.json + symlink escape -> warning strip shown, healthy files preserved, never 500.
+    mixed = _build_fixture_corpus(tmp_path / "mixed")
+    (mixed / "places" / "broken.v1.json").write_text("{invalid json", encoding="utf-8")
+    (mixed / "domains" / "care-and-wellness" / "corrupt.v1.json").write_text("not-json", encoding="utf-8")
+    outside = tmp_path / "outside.json"
+    outside.write_text('{"city": "evil", "places": []}', encoding="utf-8")
+    (mixed / "places" / "symlinked.v1.json").symlink_to(outside)
+
+    app_mixed, store_mixed = _mount_fixture_app(mixed)
+    clients_mixed = _make_clients(app_mixed, store_mixed)
+    try:
+        admin, _ = clients_mixed[Role.ADMIN]
+        res = admin.get(knowledge_console.PATH)
+        assert res.status_code == 200
+        _assert_strict_csp_and_no_leaks(res)
+        assert "数据加载告警" in res.text
+        assert "places/broken.v1.json" in res.text
+        assert "domains/care-and-wellness/corrupt.v1.json" in res.text
+        assert "places/symlinked.v1.json" in res.text
+        assert "SHA-256 校验漂移" in res.text
+        # Healthy places still rendered!
+        sj = admin.get(knowledge_console.SUMMARY_JSON_PATH).json()
+        assert sj["counts"]["places"] == 36
+        assert sj["domains_index"]["status"] == "mismatch"
+    finally:
+        for client, _ in clients_mixed.values():
+            client.close()
+
+    # 3. Booking rules fallback to fact_dir when knowledge/attractions/booking-rules.v1.json is absent.
+    fb_root = tmp_path / "fb-knowledge"
+    fb_fact = tmp_path / "fb-fact"
+    fb_root.mkdir()
+    fb_fact.mkdir()
+    (fb_fact / "attraction_booking_rules.v1.json").write_text(
+        json.dumps({
+            "version": "attraction-booking-rules.1",
+            "review_days": 30,
+            "rules": [{
+                "id": "chengdu.panda-base",
+                "name": {"zh": "成都大熊猫繁育研究基地", "en": "Chengdu Panda Base"},
+                "city": {"zh": "成都", "en": "Chengdu"},
+                "requirement": "required",
+                "partner_links": True,
+                "sources": ["https://www.panda.org.cn/"],
+                "checked_on": "2026-12-20",
+            }],
+        }, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    snap_fb = knowledge_console.load_knowledge_snapshot(TODAY, knowledge_root=fb_root, fact_dir=fb_fact)
+    assert snap_fb.counts["bookings"] == 1
+    assert snap_fb.bookings[0].rule_id == "chengdu.panda-base"
+
+
+def test_mobile_portrait_css_breakpoints_and_overflow_guards():
+    css = (WORKBENCH_DIR / "knowledge_console.css").read_text(encoding="utf-8")
+    assert css.strip()[:40] in pages.STYLE
+    assert "@media (max-width: 680px)" in css
+    assert re.search(r"\.kb-tabs\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)", css, re.DOTALL)
+    assert "min-height: 44px;" in css
+    assert "overflow-wrap: anywhere;" in css
+    assert "word-break: break-word;" in css
+    assert ".kb-stack-table" in css
+    # No unbounded minmax(>200px, ...)
+    for match in re.finditer(r"minmax\(\s*(\d+)px\s*,", css):
+        assert int(match.group(1)) <= 200, f"unbounded {match.group(0)}"
+
+    # Every table rendered across all 4 tabs is wrapped in wb-table-scroll / table-panel.
+    store = MemoryStore()
+    auth = Auth(store, clock=lambda: NOW, monotonic=lambda: NOW)
+    app = create_app(auth, facts_desk=True, knowledge_desk=True)
+    clients = _make_clients(app, store)
+    try:
+        admin, _ = clients[Role.ADMIN]
+        for tab in ("overview", "places", "bookings", "domains"):
+            res = admin.get(knowledge_console.PATH, params={"tab": tab})
+            assert res.status_code == 200
+            _assert_strict_csp_and_no_leaks(res)
+            assert 'viewport-fit=cover' in res.text
+            table_count = res.text.count("<table")
+            if table_count:
+                scroll_wrappers = res.text.count('class="wb-table-scroll"') + res.text.count("table-panel")
+                assert scroll_wrappers >= table_count, f"unwrapped table on tab={tab}"
+    finally:
+        for client, _ in clients.values():
+            client.close()

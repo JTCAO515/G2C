@@ -104,3 +104,41 @@ def test_bare_or_wrong_admin_socket_directory_does_not_opt_in(tmp_path, owner):
     origin = f'JT_WORKBENCH_BETA_FRONTEND_ORIGIN={ORIGIN}\n'
     code, files, env = reinstall(tmp_path / 'origin', images=origin, admin_socket=owner)
     assert code != 0 and files == [] and env == origin
+
+
+def test_workbench_packaging_and_install_include_knowledge_assets_and_smoke_check():
+    install_text = INSTALL.read_text(encoding='utf-8')
+    assert '$source_dir/knowledge/places' in install_text
+    assert '$source_dir/knowledge/attractions/booking-rules.v1.json' in install_text
+    assert '$source_dir/knowledge/visitor/entries' in install_text
+
+    dockerfile = (ROOT / 'jt/workbench/Dockerfile').read_text(encoding='utf-8')
+    for required in (
+        'AS knowledge-stage',
+        'COPY --from=knowledge-stage /stage/knowledge ./knowledge',
+        'places',
+        'i18n',
+        'community',
+        'attractions/booking-rules.v1.json',
+        'domains/index.v1.json',
+        'sourcing',
+        'visitor',
+        'USER 10031:10031',
+        'load_knowledge_snapshot',
+        "snap.counts['places'] > 0",
+        "snap.counts['domains_entries'] > 0",
+    ):
+        assert required in dockerfile, f'missing in jt/workbench/Dockerfile: {required}'
+
+    readme = (ROOT / 'deploy/hk/jt-workbench/README.md').read_text(encoding='utf-8')
+    for required in (
+        'knowledge/places/',
+        'knowledge/places/i18n/',
+        'knowledge/places/community/',
+        'knowledge/attractions/booking-rules.v1.json',
+        'knowledge/domains/',
+        'knowledge/sourcing/',
+        'knowledge/visitor/entries/',
+        '/admin/knowledge',
+    ):
+        assert required in readme, f'missing in deploy/hk/jt-workbench/README.md: {required}'

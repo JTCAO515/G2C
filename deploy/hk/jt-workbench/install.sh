@@ -27,6 +27,7 @@ case "$caps" in
   *) exit 1 ;;
 esac
 [[ -r $bundle/compose.yaml && -r $config && ! -L $config && -S $root/local-pg-socket/.s.PGSQL.5432 ]]
+[[ -d $source_dir/knowledge/places && -r $source_dir/knowledge/attractions/booking-rules.v1.json && -d $source_dir/knowledge/visitor/entries ]]
 [[ -x /usr/lib/systemd/systemd-socket-proxyd && -x /usr/bin/setpriv ]]
 awk '/^MemTotal:/{total=$2} /^MemAvailable:/{available=$2} END{exit !(available > total/5+512*1024)}' /proc/meminfo
 [[ $(df -Pm "$root" | awk 'END{print $4}') -ge 4096 ]]
