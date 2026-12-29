@@ -5,6 +5,8 @@ import Footer from './Footer.astro';
 import { getToolChromeCopy } from '../data/tools-chrome';
 import { TOOLS_UI } from '../data/tools-ui';
 import { LAYOVER_FLASH_UI } from '../data/layover-flash-i18n';
+import arrivalRulesRaw from '../data/facts/arrival_rules.snapshot.json';
+import type { ArrivalRulesData } from '../lib/visa-checker';
 import {
   LAYOVER_HUBS,
   LAYOVER_HUB_ORDER,
@@ -31,7 +33,7 @@ const { locale } = Astro.props;
 const siteCopy = getToolChromeCopy(locale);
 const toolsUi = TOOLS_UI[locale];
 const copy = LAYOVER_FLASH_UI[locale];
-const isZh = locale === 'zh';
+const arrivalRules = arrivalRulesRaw as ArrivalRulesData;
 const subpath = '/layover';
 const canonical = canonicalUrl(localizedSubpath(locale, subpath));
 const alternates = alternateLinksForSubpath(subpath, TOOL_LOCALES);
@@ -41,18 +43,39 @@ const toolsHref = localizedSubpath(locale, '/tools');
 const visaHref = localizedSubpath(locale, '/tools/visa-free-checker');
 const meta = PAGE_LOCALES[locale];
 
-// Server-rendered deterministic default: PVG T2 08:00 -> 18:00 (10h layover, checked through + storage)
-const initialEval = evaluateLayoverFlash({
-  hubCode: 'PVG',
-  terminal: 'T2',
-  arrivalClock: '08:00',
-  nextDepartureClock: '18:00',
-  arrivalDelayMins: 0,
-  liveTransferMins: LAYOVER_HUBS.PVG.defaultLiveTransferMins,
-  bagsCheckedThrough: true,
-  usesLuggageStorage: true,
-  isRoundtripACnA: false,
-});
+let regionDisplay: Intl.DisplayNames | null = null;
+try {
+  regionDisplay = new Intl.DisplayNames([meta.htmlLang], { type: 'region' });
+} catch {
+  regionDisplay = null;
+}
+
+const sortedCountries = [...arrivalRules.countries]
+  .map((c) => ({
+    code: c.code,
+    label: locale === 'zh' ? c.name.zh : regionDisplay?.of(c.code) || c.name.en,
+  }))
+  .sort((a, b) => a.label.localeCompare(b.label, meta.htmlLang));
+
+// Server-rendered deterministic default: PVG T2 08:00 -> 18:00 (US passport, 10h layover, checked through + storage)
+const initialEval = evaluateLayoverFlash(
+  {
+    hubCode: 'PVG',
+    terminal: 'T2',
+    arrivalClock: '08:00',
+    nextDepartureClock: '18:00',
+    arrivalDelayMins: 0,
+    liveTransferMins: LAYOVER_HUBS.PVG.defaultLiveTransferMins,
+    bagsCheckedThrough: true,
+    usesLuggageStorage: true,
+    isRoundtripACnA: false,
+    nationalityCode: 'US',
+  },
+  arrivalRules,
+);
+
+const initialHubCopy = copy.hubs[initialEval.hub.code];
+const initialTerminalNote = initialHubCopy.terminalNotes[initialEval.terminal] || '';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -148,25 +171,24 @@ const jsonLd = {
       <p class="doc-lede">{copy.lede}</p>
 
       <aside class="layover-disclaimer" role="note">
-        <strong>{copy.borderDisclaimer}</strong>
+        <strong id="layover-disclaimer-text">
+          {initialEval.hub.isMainlandCn ? copy.borderDisclaimer : copy.hkgDisclaimer}
+        </strong>
       </aside>
 
       <section class="doc-section layover-form-panel">
         <h2>{copy.formTitle}</h2>
         <div class="layover-hub-pills" role="group" aria-label={copy.hubLabel} id="layover-hub-pills">
-          {LAYOVER_HUB_ORDER.map((code) => {
-            const h = LAYOVER_HUBS[code];
-            return (
-              <button
-                type="button"
-                class="btn btn-glass btn-sm layover-hub-btn"
-                data-hub-code={code}
-                aria-pressed={code === 'PVG' ? 'true' : 'false'}
-              >
-                <span dir="ltr">{code}</span> · {isZh ? h.cityZh : h.cityEn}
-              </button>
-            );
-          })}
+          {LAYOVER_HUB_ORDER.map((code) => (
+            <button
+              type="button"
+              class="btn btn-glass btn-sm layover-hub-btn"
+              data-hub-code={code}
+              aria-pressed={code === 'PVG' ? 'true' : 'false'}
+            >
+              <span dir="ltr">{code}</span> · {copy.hubs[code].city}
+            </button>
+          ))}
         </div>
 
         <div class="layover-input-grid">
@@ -176,6 +198,17 @@ const jsonLd = {
               {initialEval.hub.terminals.map((term) => (
                 <option value={term} selected={term === initialEval.terminal}>{term}</option>
               ))}
+            </select>
+          </label>
+          <label class="layover-field">
+            <span>{copy.nationalityLabel}</span>
+            <select id="layover-nationality">
+              {sortedCountries.map((c) => (
+                <option value={c.code} selected={c.code === 'US'}>
+                  {c.label} ({c.code})
+                </option>
+              ))}
+              <option value="OTHER">{copy.nationalityOtherOption}</option>
             </select>
           </label>
           <label class="layover-field">
@@ -211,6 +244,10 @@ const jsonLd = {
           </label>
         </div>
 
+        <p class="layover-terminal-note" id="layover-terminal-note" hidden={!initialTerminalNote}>
+          {initialTerminalNote}
+        </p>
+
         <div class="layover-check-row">
           <label class="layover-check">
             <input type="checkbox" id="layover-bags-through" checked />
@@ -236,11 +273,15 @@ const jsonLd = {
         <div class="layover-kpi-grid">
           <div class="layover-kpi layover-kpi--redline">
             <span>{copy.turnbackRedlineLabel}</span>
-            <strong id="layover-out-turnback" dir="ltr">{initialEval.latestTurnbackClock}</strong>
+            <strong id="layover-out-turnback" dir={initialEval.latestTurnbackClock ? 'ltr' : 'auto'}>
+              {initialEval.latestTurnbackClock ?? copy.turnbackInfeasibleLabel}
+            </strong>
           </div>
           <div class="layover-kpi">
             <span>{copy.turnbackAlertLabel}</span>
-            <strong id="layover-out-alert" dir="ltr">{initialEval.turnbackAlertClock}</strong>
+            <strong id="layover-out-alert" dir={initialEval.turnbackAlertClock ? 'ltr' : 'auto'}>
+              {initialEval.turnbackAlertClock ?? copy.turnbackInfeasibleLabel}
+            </strong>
           </div>
           <div class="layover-kpi">
             <span>{copy.earliestCityLabel}</span>
@@ -265,7 +306,7 @@ const jsonLd = {
             {copy.driverCardBtn}
           </button>
           <span class="layover-express-chip" id="layover-express-summary">
-            {isZh ? initialEval.hub.expressNameZh : initialEval.hub.expressNameEn} · {copy.lastTrainLabel}: <strong dir="ltr">{initialEval.hub.lastExpressToAirport}</strong>
+            {initialHubCopy.expressName} · {copy.lastTrainLabel}: <strong dir="ltr">{initialEval.hub.lastExpressToAirport}</strong>
           </span>
         </div>
       </section>
@@ -274,31 +315,37 @@ const jsonLd = {
         <h2>{copy.airsideHeading}</h2>
         <p>{copy.airsideIntro}</p>
         <div class="layover-card-grid" id="layover-airside-list">
-          {initialEval.hub.airsideOptions.map((opt) => (
-            <div class="layover-mini-card">
-              <strong>{isZh ? opt.nameZh : opt.nameEn}</strong>
-              <p class="layover-meta">{opt.location}</p>
-              <p>{isZh ? opt.detailZh : opt.detailEn}</p>
-              <p class="layover-price-anchor">{opt.priceAnchor} · {opt.sellerName}</p>
-            </div>
-          ))}
+          {initialEval.hub.airsideOptions.map((opt) => {
+            const locAir = initialHubCopy.airside[opt.id];
+            return (
+              <div class="layover-mini-card">
+                <strong>{locAir?.name || opt.id}</strong>
+                <p class="layover-meta" dir="ltr">{opt.location}</p>
+                <p>{locAir?.detail || ''}</p>
+                <p class="layover-price-anchor" dir="ltr">{opt.priceAnchor} · {opt.sellerName}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
       <section class="doc-section" id="layover-luggage-section">
         <h2>{copy.luggageHeading}</h2>
         <div class="layover-card-grid" id="layover-luggage-list">
-          {initialEval.hub.luggageSpots.map((spot) => (
-            <div class="layover-mini-card">
-              <div class="layover-mini-head">
-                <strong dir="ltr">{spot.terminal}</strong>
-                {spot.qrLockerSupported && <span class="verified-chip">{copy.luggageQrBadge}</span>}
+          {initialEval.hub.luggageSpots.map((spot) => {
+            const locLug = initialHubCopy.luggage[spot.id];
+            return (
+              <div class="layover-mini-card">
+                <div class="layover-mini-head">
+                  <strong dir="ltr">{spot.terminal}</strong>
+                  {spot.qrLockerSupported && <span class="verified-chip">{copy.luggageQrBadge}</span>}
+                </div>
+                <p>{locLug?.location || ''}</p>
+                <p class="layover-meta" dir="ltr">{spot.hours} · {spot.priceAnchor}</p>
+                <p class="layover-meta">{locLug?.qrNote || ''}</p>
               </div>
-              <p>{isZh ? spot.locationZh : spot.locationEn}</p>
-              <p class="layover-meta" dir="ltr">{spot.hours} · {spot.priceAnchor}</p>
-              <p class="layover-meta">{isZh ? spot.qrNoteZh : spot.qrNoteEn}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -307,20 +354,23 @@ const jsonLd = {
         <div class="layover-card-grid" id="layover-routes-list">
           {initialEval.hub.microRoutes.map((route) => {
             const isRec = initialEval.recommendedRoute?.tierHours === route.tierHours;
+            const locRoute = initialHubCopy.routes[route.id];
             return (
               <div class={`layover-mini-card ${isRec ? 'layover-mini-card--active' : ''}`}>
                 <div class="layover-mini-head">
                   <strong dir="ltr">{route.tierHours}h</strong>
                   {isRec && <span class="verified-chip">{copy.routeRecommendedBadge}</span>}
                 </div>
-                <h3>{isZh ? route.titleZh : route.titleEn}</h3>
-                <p class="layover-meta">{isZh ? route.corridorZh : route.corridorEn}</p>
-                <p class="layover-meta">{copy.routeRadiusLabel}: ≤{route.maxRadiusFromExpressMins} min</p>
+                <h3>{locRoute?.title || route.id}</h3>
+                <p class="layover-meta">{locRoute?.corridor || ''}</p>
+                <p class="layover-meta">
+                  {copy.routeRadiusLabel}: <span dir="ltr">≤{route.maxRadiusFromExpressMins} min</span>
+                </p>
                 <ul class="layover-stops">
-                  {(isZh ? route.stopsZh : route.stopsEn).map((st) => <li>{st}</li>)}
+                  {(locRoute?.stops || []).map((st) => <li>{st}</li>)}
                 </ul>
                 <p class="layover-meta">
-                  <strong>{copy.routeFoodLabel}:</strong> {isZh ? route.foodHighlightZh : route.foodHighlightEn}
+                  <strong>{copy.routeFoodLabel}:</strong> {locRoute?.food || ''}
                 </p>
               </div>
             );
@@ -342,14 +392,17 @@ const jsonLd = {
               </tr>
             </thead>
             <tbody id="layover-unbundled-tbody">
-              {initialEval.unbundledItems.map((item) => (
-                <tr>
-                  <td><strong>{isZh ? item.titleZh : item.titleEn}</strong></td>
-                  <td>{item.sellerName}</td>
-                  <td dir="ltr">{item.priceAnchor}</td>
-                  <td>{isZh ? item.termsZh : item.termsEn}</td>
-                </tr>
-              ))}
+              {initialEval.unbundledItems.map((item) => {
+                const locItem = copy.unbundledItems[item.itemId];
+                return (
+                  <tr>
+                    <td><strong>{locItem?.title || item.itemId}</strong></td>
+                    <td dir="ltr">{item.sellerName}</td>
+                    <td dir="ltr">{item.priceAnchor}</td>
+                    <td>{locItem?.terms || ''}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -396,6 +449,7 @@ const jsonLd = {
   </dialog>
 
   <script is:inline id="layover-i18n-data" type="application/json" set:html={JSON.stringify(copy).replace(/</g, '\\u003c')} />
+  <script is:inline id="layover-rules-data" type="application/json" set:html={JSON.stringify(arrivalRules).replace(/</g, '\\u003c')} />
   <script src="../scripts/layover-flash-client.ts"></script>
   <Footer copy={siteCopy} />
 </BaseLayout>

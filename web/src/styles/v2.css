@@ -4167,6 +4167,16 @@ fieldset.choice legend em {
   margin: 0 0 14px;
 }
 
+.layover-terminal-note {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f5efe6;
+  border: 1px solid #dfd3c0;
+  font-size: 0.88rem;
+  color: #362e26;
+}
+
 .layover-driver-actions {
   display: flex;
   flex-wrap: wrap;

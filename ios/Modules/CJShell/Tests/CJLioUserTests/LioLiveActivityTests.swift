@@ -1200,11 +1200,17 @@ struct LioLiveActivityTests {
         #expect(taintedLayover.secondarySubtitle == nil)
         #expect(!LioLiveActivityPrivacyGuard.containsForbiddenPII(taintedLayover.countdownLabel))
 
+        LioTransitFlashPinnedTerminalStore.shared.save(
+            LioTransitFlashPinnedTerminal(hub: .can, terminal: "T3")
+        )
         #expect(route.open(LioLiveActivityDeepLink.layoverTurnback))
-        #expect(route.pending == .driverCard)
+        #expect(route.pending == .layoverTurnback)
         #expect(route.pendingURL == LioLiveActivityDeepLink.layoverTurnback)
-        #expect(route.take() == .driverCard)
+        #expect(route.take() == .layoverTurnback)
         #expect(route.pendingURL == nil)
+
+        route.clear()
+        #expect(LioTransitFlashPinnedTerminalStore.shared.load() == nil)
     }
 
     @Test @MainActor func germanLockScreenPIILabelsAreStrictlyRedacted() throws {

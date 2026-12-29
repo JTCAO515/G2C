@@ -67,11 +67,15 @@ _MIN_UNBOUND_TRANSFER_PICKUP_OFFSET_SECONDS = -30 * 60
 _MAX_UNBOUND_TRANSFER_PICKUP_OFFSET_SECONDS = 4 * 3600
 _MAX_NUMBERED_TRANSFER_PICKUP_WINDOW_SECONDS = 6 * 3600
 _HUB_CODE_RE = re.compile(r'^[A-Z]{3}$')
-_LAYOVER_CONGESTION_MULTIPLIER = 1.35
+_LAYOVER_CONGESTION_NUM = 135
+_LAYOVER_CONGESTION_DEN = 100
 _LAYOVER_MIN_NET_CITY_WINDOW_MINS = 210
+_LAYOVER_MAX_DURATION_MINS = 1440
 _LAYOVER_TURNBACK_ALERT_LEAD_MINS = 30
 _LAYOVER_INBOUND_EXIT_CHECKED_MINS = 45
 _LAYOVER_INBOUND_EXIT_RECLAIM_MINS = 75
+_LAYOVER_INBOUND_MATCH_BEFORE_SECONDS = 6 * 3600
+_LAYOVER_INBOUND_MATCH_AFTER_SECONDS = 12 * 3600
 _LAYOVER_DEFAULT_TRANSFER_MINS: dict[str, int] = {
     'PVG': 38,
     'PKX': 42,
@@ -166,8 +170,10 @@ class GraphEvent:
             raise ValueError('delay_minutes must be a non-negative integer')
         if self.free_wait_minutes is not None and (type(self.free_wait_minutes) is not int or self.free_wait_minutes < 0):
             raise ValueError('free_wait_minutes must be a non-negative integer')
-        if self.live_transfer_minutes is not None and (type(self.live_transfer_minutes) is not int or self.live_transfer_minutes <= 0):
-            raise ValueError('live_transfer_minutes must be a positive integer')
+        if self.live_transfer_minutes is not None and (
+            type(self.live_transfer_minutes) is not int or not (15 <= self.live_transfer_minutes <= 150)
+        ):
+            raise ValueError('live_transfer_minutes must be an integer in [15, 150]')
         if type(self.intl_checkin_security_buffer_minutes) is not int or self.intl_checkin_security_buffer_minutes < 0:
             raise ValueError('intl_checkin_security_buffer_minutes must be a non-negative integer')
         if type(self.luggage_pickup_minutes) is not int or self.luggage_pickup_minutes < 0:
@@ -1413,21 +1419,94 @@ def _layover_recommended_tier(net_window_mins: int) -> str | None:
 
 
 def _check_rule_5_layover_turnback(trip_events: Sequence[GraphEvent]) -> list[GraphConflict]:
-    """Rule 5 (#B01 Transit Flash): inbound flight delay compresses net city window & fail-closed turnback checks."""
+    """Rule 5 (#B01 Transit Flash): inbound flight cancel/delay window compression & fail-closed turnback checks."""
     conflicts: list[GraphConflict] = []
     layovers = [e for e in trip_events if e.kind == 'layover_turnback' and _is_active(e)]
     if not layovers:
         return conflicts
 
-    active_flights, _cancelled = _resolve_latest_flights(trip_events)
+    active_flights, cancelled_flight_groups = _resolve_latest_flights(trip_events)
 
     for node in layovers:
         hub_label = node.hub_code or 'CN'
         terminal_label = node.terminal_code or ''
         hub_display = f'{hub_label} {terminal_label}'.strip()
+        is_hkg = node.hub_code == 'HKG'
+        outbound_norm = _norm_text(node.outbound_flight_number) if node.outbound_flight_number else ''
 
-        # 5a. Fail-closed A -> CN -> A roundtrip check (ineligible for 240h transit).
-        if node.is_roundtrip_a_cn_a:
+        # 5a. Check whether a bound or matching inbound flight was cancelled (fail-closed critical alert).
+        cancelled_inbound_rep: GraphEvent | None = None
+        for _inst_key, cancelled_rep, group in cancelled_flight_groups:
+            if not all(_cities_compatible(m, node) for m in group):
+                continue
+            group_event_ids = {e.event_id for e in group}
+            group_flight_numbers = {_norm_text(e.flight_number) for e in group if e.flight_number}
+            if outbound_norm and outbound_norm in group_flight_numbers and not (
+                node.bound_flight_event_id in group_event_ids or bool(node.bound_flight_instance_id)
+            ):
+                continue
+            explicit_match = (
+                (node.bound_flight_event_id in group_event_ids)
+                or (
+                    bool(node.bound_flight_instance_id)
+                    and any(_flight_binding_matches(m, node) for m in group)
+                )
+            )
+            if (node.bound_flight_event_id or node.bound_flight_instance_id) and not explicit_match:
+                continue
+            number_match = bool(node.flight_number and _norm_text(node.flight_number) in group_flight_numbers)
+            if node.flight_number and group_flight_numbers and not number_match and not explicit_match:
+                continue
+            if not explicit_match and not number_match:
+                dated_members = [m for m in group if m.scheduled_arrival_at is not None]
+                if not dated_members or node.scheduled_arrival_at is None:
+                    continue
+                ref_arr = dated_members[-1].scheduled_arrival_at
+                delta_s = (ref_arr - node.scheduled_arrival_at).total_seconds()
+                if not (-_LAYOVER_INBOUND_MATCH_BEFORE_SECONDS <= delta_s <= _LAYOVER_INBOUND_MATCH_AFTER_SECONDS):
+                    continue
+            cancelled_inbound_rep = cancelled_rep
+            break
+
+        if cancelled_inbound_rep is not None:
+            ids = (cancelled_inbound_rep.event_id, node.event_id)
+            conflicts.append(
+                GraphConflict(
+                    conflict_id=_conflict_id('RULE_5_LAYOVER_TURNBACK', 'LAYOVER_INBOUND_FLIGHT_CANCELLED', ids),
+                    rule_id='RULE_5_LAYOVER_TURNBACK',
+                    code='LAYOVER_INBOUND_FLIGHT_CANCELLED',
+                    severity='critical',
+                    affected_event_ids=ids,
+                    summary_en=(
+                        f'Inbound flight {cancelled_inbound_rep.flight_number or cancelled_inbound_rep.event_id} '
+                        f'for {hub_display} layover is {cancelled_inbound_rep.status}; reconfirm connection before planning any city outing.'
+                    ),
+                    summary_zh=(
+                        f'{hub_display} 中转关联的前序抵达航班 {cancelled_inbound_rep.flight_number or cancelled_inbound_rep.event_id} '
+                        f'状态为 {cancelled_inbound_rep.status}，请立即改签并取消进城微旅行计划。'
+                    ),
+                    suggestion_card={
+                        'title_en': 'Inbound layover flight cancelled',
+                        'title_zh': '前序中转航班已取消',
+                        'hub_code': node.hub_code,
+                        'terminal_code': node.terminal_code,
+                        'flight_status': cancelled_inbound_rep.status,
+                        'can_enter_city': False,
+                        'recommended_actions': [
+                            'Contact the operating airline to rebook your inbound and onward flights immediately.',
+                            'Do not book city activities or transfers until replacement arrival & departure times are confirmed.',
+                        ],
+                        'fallback_channels': ['airline_rebooking_desk', 'airside_lounge'],
+                        'border_discretion_notice': 'Temporary entry is subject to on-site airport immigration discretion.',
+                        'block_new_order': True,
+                        'must_reconcile_first': False,
+                    },
+                )
+            )
+            continue
+
+        # 5b. Fail-closed A -> CN -> A roundtrip check on Mainland CN hubs (ineligible for 240h transit).
+        if node.is_roundtrip_a_cn_a and not is_hkg:
             ids = (node.event_id,)
             conflicts.append(
                 GraphConflict(
@@ -1466,18 +1545,43 @@ def _check_rule_5_layover_turnback(trip_events: Sequence[GraphEvent]) -> list[Gr
         if node.next_departure_at is None:
             continue
 
-        # Find bound or compatible inbound flight to propagate arrival delays automatically.
+        # Pair inbound flight accurately: respect explicit bindings, exclude outbound_flight_number,
+        # and when unbound pick ONLY the single closest arrival flight inside the same-day window before next_departure_at.
+        explicit_bound = bool(node.bound_flight_event_id or node.bound_flight_instance_id)
         matched_flight: GraphEvent | None = None
+        unbound_candidates: list[tuple[float, str, GraphEvent]] = []
         for flt in active_flights:
             if not _flight_binding_matches(flt, node):
                 continue
             if not _cities_compatible(flt, node):
                 continue
+            flt_norm = _norm_text(flt.flight_number) if flt.flight_number else ''
+            if not explicit_bound and outbound_norm and flt_norm == outbound_norm:
+                continue
             if node.flight_number and flt.flight_number:
-                if _norm_text(node.flight_number) != _norm_text(flt.flight_number):
+                if _norm_text(node.flight_number) != flt_norm:
                     continue
-            matched_flight = flt
-            break
+            if explicit_bound or (node.flight_number and flt.flight_number):
+                matched_flight = flt
+                break
+            # Unbound matching requires arrival timestamp within [-6h, +12h] of node.scheduled_arrival_at
+            # and strictly before node.next_departure_at.
+            flt_ref_arr = flt.scheduled_arrival_at or flt.estimated_arrival_at
+            if flt_ref_arr is None or flt_ref_arr >= node.next_departure_at:
+                continue
+            if node.scheduled_arrival_at is not None:
+                delta_s = (flt_ref_arr - node.scheduled_arrival_at).total_seconds()
+                if not (-_LAYOVER_INBOUND_MATCH_BEFORE_SECONDS <= delta_s <= _LAYOVER_INBOUND_MATCH_AFTER_SECONDS):
+                    continue
+                unbound_candidates.append((abs(delta_s), flt.event_id, flt))
+            else:
+                gap_s = (node.next_departure_at - flt_ref_arr).total_seconds()
+                if 0 < gap_s <= _LAYOVER_MAX_DURATION_MINS * 60:
+                    unbound_candidates.append((gap_s, flt.event_id, flt))
+
+        if matched_flight is None and unbound_candidates:
+            unbound_candidates.sort(key=lambda item: (item[0], item[1]))
+            matched_flight = unbound_candidates[0][2]
 
         sched_arr = node.scheduled_arrival_at or (matched_flight.scheduled_arrival_at if matched_flight else None)
         flight_delay_min = _flight_delay_minutes(matched_flight) if matched_flight else 0
@@ -1500,13 +1604,52 @@ def _check_rule_5_layover_turnback(trip_events: Sequence[GraphEvent]) -> list[Gr
         effective_arr = max(candidate_eff_arrs, key=lambda dt: dt.astimezone(timezone.utc))
         baseline_arr = sched_arr if sched_arr is not None else (effective_arr - timedelta(minutes=delay_min))
 
+        affected_ids = (matched_flight.event_id, node.event_id) if matched_flight else (node.event_id,)
+
+        # 5c. Guard > 24h layover ceiling (Transit Flash applies strictly to <= 24h transits).
+        scheduled_layover_mins = int((node.next_departure_at - baseline_arr).total_seconds() // 60)
+        if scheduled_layover_mins > _LAYOVER_MAX_DURATION_MINS:
+            conflicts.append(
+                GraphConflict(
+                    conflict_id=_conflict_id('RULE_5_LAYOVER_TURNBACK', 'LAYOVER_EXCEEDS_24H_WINDOW', affected_ids),
+                    rule_id='RULE_5_LAYOVER_TURNBACK',
+                    code='LAYOVER_EXCEEDS_24H_WINDOW',
+                    severity='high',
+                    affected_event_ids=affected_ids,
+                    summary_en=(
+                        f'Connection at {hub_display} spans {scheduled_layover_mins} min (> 24h); '
+                        'use standard multi-day Trip planning and check full visa/240h stay rules.'
+                    ),
+                    summary_zh=(
+                        f'{hub_display} 中转间隔 {scheduled_layover_mins} 分钟（超过 24 小时），'
+                        '已超出闪电中转适用范围，请切换至标准多日行程规划并核验完整签证/240h 停留期。'
+                    ),
+                    suggestion_card={
+                        'title_en': 'Over 24h — switch to standard Trip planner',
+                        'title_zh': '超过 24 小时：请使用标准行程规划',
+                        'hub_code': node.hub_code,
+                        'terminal_code': node.terminal_code,
+                        'scheduled_layover_minutes': scheduled_layover_mins,
+                        'can_enter_city': False,
+                        'recommended_actions': [
+                            'Switch to standard Trip mode and verify multi-day hotel & 240h/visa stay limits.',
+                        ],
+                        'fallback_channels': ['standard_trip_planner'],
+                        'block_new_order': False,
+                        'must_reconcile_first': False,
+                    },
+                )
+            )
+            continue
+
         transfer_mins = node.live_transfer_minutes or _LAYOVER_DEFAULT_TRANSFER_MINS.get(node.hub_code or '', 42)
-        buffered_return_mins = math.ceil(transfer_mins * _LAYOVER_CONGESTION_MULTIPLIER)
+        buffered_return_mins = (transfer_mins * _LAYOVER_CONGESTION_NUM + _LAYOVER_CONGESTION_DEN - 1) // _LAYOVER_CONGESTION_DEN
         total_return_deduction = (
             node.intl_checkin_security_buffer_minutes + buffered_return_mins + node.luggage_pickup_minutes
         )
         latest_turnback_at = node.next_departure_at - timedelta(minutes=total_return_deduction)
         turnback_alert_at = latest_turnback_at - timedelta(minutes=_LAYOVER_TURNBACK_ALERT_LEAD_MINS)
+        turnback_feasible = latest_turnback_at > effective_arr
 
         inbound_exit_mins = (
             _LAYOVER_INBOUND_EXIT_CHECKED_MINS if node.bags_checked_through else _LAYOVER_INBOUND_EXIT_RECLAIM_MINS
@@ -1516,14 +1659,13 @@ def _check_rule_5_layover_turnback(trip_events: Sequence[GraphEvent]) -> list[Gr
 
         original_net_mins = max(0, int((latest_turnback_at - orig_city_arr).total_seconds() // 60))
         compressed_net_mins = max(0, int((latest_turnback_at - eff_city_arr).total_seconds() // 60))
-        affected_ids = (matched_flight.event_id, node.event_id) if matched_flight else (node.event_id,)
 
         tz = _local_tz(node.local_tz_offset_hours)
-        turnback_local_iso = latest_turnback_at.astimezone(tz).isoformat()
-        alert_local_iso = turnback_alert_at.astimezone(tz).isoformat()
+        turnback_local_iso = latest_turnback_at.astimezone(tz).isoformat() if turnback_feasible else None
+        alert_local_iso = turnback_alert_at.astimezone(tz).isoformat() if turnback_feasible else None
 
-        # 5b. Fail-closed when net spendable city window drops below 3.5h (210 min).
-        if compressed_net_mins < _LAYOVER_MIN_NET_CITY_WINDOW_MINS:
+        # 5d. Fail-closed when net spendable city window drops below 3.5h (210 min).
+        if compressed_net_mins < _LAYOVER_MIN_NET_CITY_WINDOW_MINS or not turnback_feasible:
             conflicts.append(
                 GraphConflict(
                     conflict_id=_conflict_id('RULE_5_LAYOVER_TURNBACK', 'LAYOVER_DELAY_COLLAPSED_CITY_WINDOW', affected_ids),
@@ -1562,7 +1704,7 @@ def _check_rule_5_layover_turnback(trip_events: Sequence[GraphEvent]) -> list[Gr
                     },
                 )
             )
-        # 5c. Inbound delay compresses city window while remaining >= 210 min -> emit tightened plan alert.
+        # 5e. Inbound delay compresses city window while remaining >= 210 min -> emit tightened plan alert.
         elif delay_min > 0 and compressed_net_mins < original_net_mins:
             tier = _layover_recommended_tier(compressed_net_mins)
             orig_tier = _layover_recommended_tier(original_net_mins)

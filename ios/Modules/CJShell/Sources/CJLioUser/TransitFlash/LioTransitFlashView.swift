@@ -2,9 +2,10 @@
 import SwiftUI
 
 /// Native iOS `#B01 Transit Flash` screen (6–24h international layover turnback OS).
-/// Zero network/LLM requirement, full 8-language `.pick(...)`, WCAG AA contrast via `LioTheme`,
-/// pure Simplified Chinese BrightFace terminal driver card (zero double greeting),
-/// and one-tap zero-PII Lock Screen Live Activity push.
+/// Free L0 planning tool: zero network/LLM requirement, full 8-language `.pick(...)`,
+/// WCAG AA contrast via `LioTheme`, real `LioArrivalRules` passport eligibility on Mainland hubs,
+/// independent HKSAR disclaimer on HKG, pure Simplified Chinese BrightFace terminal driver card
+/// (zero double greeting), and fail-closed zero-PII Lock Screen Live Activity push.
 struct LioTransitFlashView: View {
     let language: LioLanguage
 
@@ -13,6 +14,7 @@ struct LioTransitFlashView: View {
 
     @State private var hub: LioTransitFlashHub = .pvg
     @State private var terminal: String = LioTransitFlashHub.pvg.defaultTerminal
+    @State private var nationalityCode: String = "US"
     @State private var arrivalHour: Int = 8
     @State private var arrivalMinute: Int = 0
     @State private var departureHour: Int = 18
@@ -26,11 +28,31 @@ struct LioTransitFlashView: View {
     @State private var showsDriverCard: Bool = false
     @State private var liveActivityBanner: String?
 
+    private struct CountryOption: Identifiable {
+        let code: String
+        let label: String
+        var id: String { code }
+    }
+
+    private var countryOptions: [CountryOption] {
+        guard let rules = try? LioArrivalRules.bundled() else { return [] }
+        let locale = Locale(identifier: language.bcp47)
+        return rules.countries
+            .map { country in
+                let localized = language == .chinese
+                    ? country.name.zh
+                    : (locale.localizedString(forRegionCode: country.code) ?? country.name.en)
+                return CountryOption(code: country.code, label: "\(localized) (\(country.code))")
+            }
+            .sorted { $0.label.localizedStandardCompare($1.label) == .orderedAscending }
+    }
+
     private var evaluation: LioTransitFlashEvaluation {
         LioTransitFlashEngine.evaluate(
             LioTransitFlashInput(
                 hub: hub,
                 terminal: terminal,
+                nationalityCode: nationalityCode,
                 arrivalMinutesOfDay: arrivalHour * 60 + arrivalMinute,
                 nextDepartureMinutesOfDay: departureHour * 60 + departureMinute,
                 arrivalDelayMinutes: arrivalDelayMinutes,
@@ -47,7 +69,7 @@ struct LioTransitFlashView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
                 headerSection
-                borderDisclaimerBanner
+                borderDisclaimerBanner(eval)
                 inputsSection
                 turnbackRedlineCard(eval)
                 if !eval.canEnterCity {
@@ -87,12 +109,14 @@ struct LioTransitFlashView: View {
         }
     }
 
-    private var borderDisclaimerBanner: some View {
+    private func borderDisclaimerBanner(_ eval: LioTransitFlashEvaluation) -> some View {
         HStack(alignment: .top, spacing: LioTheme.Spacing.xs) {
             Image(systemName: "exclamationmark.shield.fill")
                 .foregroundStyle(LioTheme.vermilion)
                 .accessibilityHidden(true)
-            Text(LioTransitFlashCopy.borderDisclaimer(language))
+            Text(eval.usesHKGSARRules
+                ? LioTransitFlashCopy.hkgDisclaimer(language)
+                : LioTransitFlashCopy.borderDisclaimer(language))
                 .font(.caption.weight(.medium))
                 .foregroundStyle(LioTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
@@ -141,6 +165,7 @@ struct LioTransitFlashView: View {
                             in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
                         )
                     }
+                    .accessibilityAddTraits(selected ? .isSelected : [])
                     .accessibilityIdentifier("lio.transit-flash.hub.\(item.rawValue)")
                 }
             }
@@ -160,10 +185,46 @@ struct LioTransitFlashView: View {
                                 .font(.caption.weight(.bold))
                                 .foregroundStyle(selected ? LioTheme.onVermilion : LioTheme.ink)
                                 .padding(.horizontal, LioTheme.Spacing.sm)
-                                .frame(minHeight: 36)
+                                .frame(minWidth: 44, minHeight: 44)
                                 .background(selected ? LioTheme.vermilion : LioTheme.surfaceSunken, in: Capsule())
                         }
+                        .accessibilityAddTraits(selected ? .isSelected : [])
+                        .accessibilityIdentifier("lio.transit-flash.terminal.\(term)")
                     }
+                }
+            }
+
+            if let transitNote = LioTransitFlashCopy.terminalTransitNote(hub: hub, terminal: terminal, language: language) {
+                Text(transitNote)
+                    .font(.caption)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(LioTheme.Spacing.xs)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(
+                        LioTheme.surfaceSunken,
+                        in: RoundedRectangle(cornerRadius: LioTheme.Radius.small, style: .continuous)
+                    )
+                    .accessibilityIdentifier("lio.transit-flash.terminal-note")
+            }
+
+            if hub.isMainlandChina {
+                HStack(spacing: LioTheme.Spacing.xs) {
+                    Text(LioTransitFlashCopy.nationalityLabel(language))
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(LioTheme.ink)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                    Spacer(minLength: LioTheme.Spacing.xs)
+                    Picker(LioTransitFlashCopy.nationalityLabel(language), selection: $nationalityCode) {
+                        ForEach(countryOptions) { option in
+                            Text(option.label).tag(option.code)
+                        }
+                        Text(LioTransitFlashCopy.nationalityOtherLabel(language)).tag("OTHER")
+                    }
+                    .pickerStyle(.menu)
+                    .tint(LioTheme.porcelain)
+                    .accessibilityIdentifier("lio.transit-flash.nationality-picker")
                 }
             }
 
@@ -180,14 +241,14 @@ struct LioTransitFlashView: View {
                 idPrefix: "departure"
             )
 
-            Stepper(value: $arrivalDelayMinutes, in: 0...480, step: 15) {
+            Stepper(value: $arrivalDelayMinutes, in: LioTransitFlashEngine.minArrivalDelayMinutes...LioTransitFlashEngine.maxArrivalDelayMinutes, step: 15) {
                 Text(LioTransitFlashCopy.delayStepperLabel(arrivalDelayMinutes, language))
                     .font(.subheadline)
                     .foregroundStyle(LioTheme.ink)
                     .monospacedDigit()
             }
 
-            Stepper(value: $liveTransferMinutes, in: 15...150, step: 5) {
+            Stepper(value: $liveTransferMinutes, in: LioTransitFlashEngine.minLiveTransferMinutes...LioTransitFlashEngine.maxLiveTransferMinutes, step: 5) {
                 Text(LioTransitFlashCopy.transferStepperLabel(liveTransferMinutes, language))
                     .font(.subheadline)
                     .foregroundStyle(LioTheme.ink)
@@ -208,13 +269,15 @@ struct LioTransitFlashView: View {
             }
             .tint(LioTheme.jade)
 
-            Toggle(isOn: $isRoundtripACnA) {
-                Text(LioTransitFlashCopy.roundtripToggle(language))
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(isRoundtripACnA ? LioTheme.vermilion : LioTheme.ink)
+            if hub.isMainlandChina {
+                Toggle(isOn: $isRoundtripACnA) {
+                    Text(LioTransitFlashCopy.roundtripToggle(language))
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(isRoundtripACnA ? LioTheme.vermilion : LioTheme.ink)
+                }
+                .tint(LioTheme.vermilion)
+                .accessibilityIdentifier("lio.transit-flash.roundtrip-toggle")
             }
-            .tint(LioTheme.vermilion)
-            .accessibilityIdentifier("lio.transit-flash.roundtrip-toggle")
         }
         .padding(LioTheme.Spacing.md)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
@@ -248,8 +311,8 @@ struct LioTransitFlashView: View {
                     Text(verbatim: "+15m")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(LioTheme.ink)
-                        .padding(.horizontal, LioTheme.Spacing.xs)
-                        .frame(minHeight: 32)
+                        .padding(.horizontal, LioTheme.Spacing.sm)
+                        .frame(minWidth: 44, minHeight: 44)
                         .background(LioTheme.surfaceSunken, in: Capsule())
                 }
                 .accessibilityIdentifier("lio.transit-flash.\(idPrefix).min")
@@ -274,8 +337,8 @@ struct LioTransitFlashView: View {
                         Text(verbatim: "+15m")
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(LioTheme.ink)
-                            .padding(.horizontal, LioTheme.Spacing.xs)
-                            .frame(minHeight: 32)
+                            .padding(.horizontal, LioTheme.Spacing.sm)
+                            .frame(minWidth: 44, minHeight: 44)
                             .background(LioTheme.surfaceSunken, in: Capsule())
                     }
                 }
@@ -286,6 +349,7 @@ struct LioTransitFlashView: View {
     private func turnbackRedlineCard(_ eval: LioTransitFlashEvaluation) -> some View {
         let accent = eval.canEnterCity ? LioTheme.jade : LioTheme.vermilion
         let cols = typeSize.isAccessibilitySize ? 1 : 2
+        let infeasibleText = LioTransitFlashCopy.turnbackInfeasibleLabel(language)
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             HStack(spacing: LioTheme.Spacing.xs) {
                 Image(systemName: eval.canEnterCity ? "checkmark.seal.fill" : "hand.raised.fill")
@@ -308,12 +372,12 @@ struct LioTransitFlashView: View {
             ) {
                 kpiBox(
                     label: LioTransitFlashCopy.turnbackRedlineLabel(language),
-                    value: eval.latestTurnbackClock,
+                    value: eval.latestTurnbackClock ?? infeasibleText,
                     tint: LioTheme.vermilion
                 )
                 kpiBox(
                     label: LioTransitFlashCopy.turnbackAlertLabel(language),
-                    value: eval.turnbackAlertClock,
+                    value: eval.turnbackAlertClock ?? infeasibleText,
                     tint: LioTheme.gold
                 )
                 kpiBox(
@@ -354,7 +418,7 @@ struct LioTransitFlashView: View {
             } label: {
                 Label(LioTransitFlashCopy.pushLiveActivityButton(language), systemImage: "clock.badge.exclamationmark")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(LioTheme.porcelain)
+                    .foregroundStyle(eval.canPinLiveActivity ? LioTheme.porcelain : LioTheme.inkSecondary)
                     .frame(maxWidth: .infinity, minHeight: 46)
                     .padding(.horizontal, LioTheme.Spacing.sm)
                     .background(
@@ -366,9 +430,16 @@ struct LioTransitFlashView: View {
                             .stroke(LioTheme.hairline, lineWidth: LioTheme.outlineWidth)
                     }
             }
+            .disabled(!eval.canPinLiveActivity)
+            .opacity(eval.canPinLiveActivity ? 1 : 0.6)
             .accessibilityIdentifier("lio.transit-flash.pin-live-activity")
 
-            if let liveActivityBanner {
+            if !eval.canPinLiveActivity {
+                Text(LioTransitFlashCopy.liveActivityBlockedAirsideNotice(language))
+                    .font(.caption)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if let liveActivityBanner {
                 Text(liveActivityBanner)
                     .font(.caption)
                     .foregroundStyle(LioTheme.inkSecondary)
@@ -413,9 +484,10 @@ struct LioTransitFlashView: View {
                 .foregroundStyle(LioTheme.vermilion)
             ForEach(eval.airsideOptions) { option in
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-                    Text(language == .chinese ? option.nameZH : option.nameEN)
+                    Text(LioTransitFlashCopy.airsideOptionName(id: option.id, language: language))
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(verbatim: "\(option.priceAnchor) · \(option.sellerName)")
                         .font(.caption)
                         .foregroundStyle(LioTheme.inkSecondary)
@@ -449,7 +521,7 @@ struct LioTransitFlashView: View {
                                 .background(LioTheme.surfaceSunken, in: Capsule())
                         }
                     }
-                    Text(language == .chinese ? spot.locationZH : spot.locationEN)
+                    Text(LioTransitFlashCopy.luggageLocation(id: spot.id, language: language))
                         .font(.footnote)
                         .foregroundStyle(LioTheme.ink)
                         .fixedSize(horizontal: false, vertical: true)
@@ -491,12 +563,11 @@ struct LioTransitFlashView: View {
                             .monospacedDigit()
                             .foregroundStyle(LioTheme.inkSecondary)
                     }
-                    Text(language == .chinese ? route.corridorZH : route.corridorEN)
+                    Text(LioTransitFlashCopy.routeCorridor(hub: eval.hub, tier: route.tier, language: language))
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(LioTheme.ink)
                         .fixedSize(horizontal: false, vertical: true)
-                    let stops = language == .chinese ? route.stopsZH : route.stopsEN
-                    Text(stops.joined(separator: " · "))
+                    Text(LioTransitFlashCopy.routeStops(hub: eval.hub, tier: route.tier, language: language))
                         .font(.caption)
                         .foregroundStyle(LioTheme.inkSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -549,14 +620,20 @@ struct LioTransitFlashView: View {
 
     @MainActor
     private func pinTurnbackLiveActivity(_ eval: LioTransitFlashEvaluation) async {
-        let snapshot = eval.liveActivitySnapshot(language: language)
+        guard eval.canPinLiveActivity, let snapshot = eval.liveActivitySnapshot(language: language, now: .now) else {
+            liveActivityBanner = LioTransitFlashCopy.liveActivityBlockedAirsideNotice(language)
+            return
+        }
         guard let controller = liveActivityController else {
             liveActivityBanner = LioTransitFlashCopy.liveActivityUnavailableNotice(language)
             return
         }
-        let outcome = await controller.startOrUpdate(snapshot: snapshot)
+        let outcome = await controller.startOrUpdate(snapshot: snapshot, now: .now)
         switch outcome {
         case .started, .updated, .deduplicated:
+            LioTransitFlashPinnedTerminalStore.shared.save(
+                LioTransitFlashPinnedTerminal(hub: eval.hub, terminal: eval.terminal)
+            )
             liveActivityBanner = LioTransitFlashCopy.liveActivityPinnedNotice(language)
         default:
             liveActivityBanner = LioTransitFlashCopy.liveActivityUnavailableNotice(language)

@@ -1,53 +1,134 @@
 """Transit Flash (#B01): 6-24h international layover dynamic turnback & 240h eligibility engine.
 
-Pure deterministic module (no DB, HTTP, LLM, or wall-clock I/O):
-  - Supports 6 international transit hubs: PVG, PKX, PEK, CAN, TFU, HKG.
-  - Reuses `cj_feasibility.visa_stay.evaluate` for official 30-day visa-free & 240-hour transit
-    eligibility checks backed by `arrival_rules.v1.json`.
-  - Computes conservative, fail-closed return turnback deadlines:
+Pure deterministic module (no DB, HTTP, or LLM I/O):
+  - Supports 6 international transit hubs: PVG, PKX, PEK, CAN (T2/T3), TFU, HKG.
+  - Reuses `cj_feasibility.visa_stay.evaluate` against `arrival_rules.v1.json` for official
+    30-day visa-free & 240-hour transit checks on Mainland CN hubs; HKG uses independent HKSAR
+    immigration guidance (never conflated with Mainland 240h TWOV).
+  - Computes conservative, fail-closed return turnback deadlines using exact integer math:
+        buffered_return = (live_transfer_mins * 135 + 99) // 100
         latest_turnback = next_departure
                           - intl_checkin_security_buffer(150m)
-                          - ceil(live_transfer_mins * 1.35)
+                          - buffered_return
                           - luggage_pickup(20m)
   - Fail-Closed Compliance Redlines:
-      1. If itinerary is roundtrip `A -> CN -> A` (ineligible for 240h third-country transit) OR
-         net spendable city window < 3.5h (210 minutes), forcibly advises staying airside and
-         returns terminal lounges / hourly rest / airside dining instead of city outings.
-      2. Always carries explicit border-discretion & non-guarantee disclaimers.
-      3. Strictly follows ADR-0018 §4.3 anti-unlicensed-bundling rules: every transport, luggage
-         counter, eSIM, or lounge item is itemized separately with its own seller and terms
-         (never combined into a single bundled package price).
-      4. Zero PII: never accepts or outputs passport numbers, PNR codes, or passenger names.
+      1. Layovers exceeding 24h (> 1440 min) fail closed to standard Trip planning.
+      2. Mainland CN hubs fail closed when itinerary is `A -> CN -> A` (including airport/alias
+         normalization such as NRT/HND -> JP, UK -> GB, HKG -> HK), when origin/onward is a
+         domestic Mainland CN leg (`CN`), when nationality is missing/unverified/not covered
+         by 30d visa-free or 240h transit, or when `net_city_window_mins < 210` (< 3.5h).
+      3. `HK/MO/TW` are explicitly recognized as valid third-country/region legs under 240h TWOV.
+      4. `stay_days` is always computed from `(dep.date() - arr.date()).days + 1` (never hardcoded to 1),
+         and `today` defaults to real Beijing calendar date (never impersonated by `arrival_at.date()`).
+      5. L0 free tool & ADR-0018 §4.3 unbundled disclosure: lists only independent third-party
+         field services with separate sellers/terms (zero fictitious digital SKUs, zero bundled totals).
+      6. Zero PII: never accepts or outputs passport numbers, PNR codes, or passenger names.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
-import math
-from typing import Any, Mapping, Sequence
+from typing import Any, Mapping
 
 from . import visa_stay as vs
 
 BEIJING = timezone(timedelta(hours=8))
 
 DEFAULT_INTL_CHECKIN_SECURITY_BUFFER_MINS = 150
-DEFAULT_CONGESTION_MULTIPLIER = 1.35
+CONGESTION_NUMERATOR = 135
+CONGESTION_DENOMINATOR = 100
 DEFAULT_LUGGAGE_PICKUP_MINS = 20
 MIN_NET_CITY_WINDOW_MINS = 210  # 3.5 hours hard fail-closed floor
+MAX_LAYOVER_MINS = 1440  # 24 hours hard fail-closed ceiling for Transit Flash
 TURNBACK_ALERT_LEAD_MINS = 30
 INBOUND_EXIT_CHECKED_THROUGH_MINS = 45
 INBOUND_EXIT_RECLAIM_BAGS_MINS = 75
+
+# Unified cross-platform input bounds (aligned with Web & iOS)
+MIN_ARRIVAL_DELAY_MINS = 0
+MAX_ARRIVAL_DELAY_MINS = 480
+MIN_LIVE_TRANSFER_MINS = 15
+MAX_LIVE_TRANSFER_MINS = 150
 
 DISCLAIMER_ZH = '临时入境许可是否放行以机场边检现场最终裁量为准；返程倒计时仅为确定性辅助估算，非航班准点或值机放行担保。'
 DISCLAIMER_EN = (
     'Temporary entry approval is strictly subject to on-site airport immigration officer discretion. '
     'The turnback countdown is a deterministic planning estimate, not a flight-punctuality or boarding guarantee.'
 )
-ADR_0018_UNBUNDLED_NOTE_ZH = '合规拆单声明（ADR-0018）：交通、行李寄存、eSIM 与贵宾厅均由各自独立服务方单独计价与退改，绝不打包合成总价售卖。'
-ADR_0018_UNBUNDLED_NOTE_EN = (
-    'ADR-0018 unbundled disclosure: airport rail, luggage counters, eSIMs, transfers, and lounges are priced '
-    'and governed independently by each seller and are never bundled into a combined package price.'
+HKG_IMMIGRATION_NOTICE_ZH = '香港国际机场适用香港特别行政区独立出入境政策（不适用中国内地240小时过境免签），是否免签入境及停留天数以香港入境事务处现场裁量为准。'
+HKG_IMMIGRATION_NOTICE_EN = (
+    'Hong Kong International Airport is governed by independent Hong Kong SAR immigration rules '
+    '(not Mainland China 240-hour TWOV). Entry eligibility is decided on site by Hong Kong Immigration.'
 )
+ADR_0018_UNBUNDLED_NOTE_ZH = '合规拆单声明（ADR-0018）：本计算器免费使用；机场快线、行李寄存、通信流量、接送机与贵宾厅均由各自独立服务方单独计价与退改，绝不打包合成总价售卖。'
+ADR_0018_UNBUNDLED_NOTE_EN = (
+    'ADR-0018 unbundled disclosure: this calculator is free. Airport rail, luggage counters, connectivity, '
+    'transfers, and lounges are priced and governed independently by each third-party seller and are never bundled.'
+)
+
+# Normalize airport IATA codes and common country aliases to ISO-2 region codes for A->CN->A & CN domestic detection.
+# HK / MO / TW remain distinct third regions under China's 240h transit policy.
+_REGION_ALIAS_MAP: dict[str, str] = {
+    # Mainland China (domestic leg — NOT an international third region)
+    'CHN': 'CN', 'PRC': 'CN', 'CHINA': 'CN',
+    'PVG': 'CN', 'SHA': 'CN', 'PEK': 'CN', 'PKX': 'CN', 'CAN': 'CN', 'TFU': 'CN', 'CTU': 'CN',
+    'SZX': 'CN', 'CKG': 'CN', 'XIY': 'CN', 'HGH': 'CN', 'NKG': 'CN', 'WUH': 'CN', 'KMG': 'CN',
+    'XMN': 'CN', 'TAO': 'CN', 'DLC': 'CN', 'CSX': 'CN', 'HAK': 'CN', 'SYX': 'CN',
+    # Hong Kong / Macao / Taiwan (distinct third regions eligible under 240h TWOV)
+    'HKG': 'HK', 'HONGKONG': 'HK',
+    'MFM': 'MO', 'MACAU': 'MO', 'MACAO': 'MO',
+    'TPE': 'TW', 'TSA': 'TW', 'KHH': 'TW', 'RMQ': 'TW', 'TAIWAN': 'TW',
+    # Major overseas countries & international gateway airport codes
+    'USA': 'US', 'JFK': 'US', 'LAX': 'US', 'SFO': 'US', 'ORD': 'US', 'SEA': 'US', 'DFW': 'US', 'EWR': 'US', 'DTW': 'US',
+    'UK': 'GB', 'GBR': 'GB', 'LHR': 'GB', 'LGW': 'GB', 'MAN': 'GB',
+    'CAN_COUNTRY': 'CA', 'YVR': 'CA', 'YYZ': 'CA', 'YUL': 'CA',
+    'JPN': 'JP', 'NRT': 'JP', 'HND': 'JP', 'KIX': 'JP', 'FUK': 'JP', 'NGO': 'JP', 'CTS': 'JP',
+    'KOR': 'KR', 'ICN': 'KR', 'GMP': 'KR', 'PUS': 'KR', 'CJU': 'KR',
+    'SGP': 'SG', 'SIN': 'SG',
+    'THA': 'TH', 'BKK': 'TH', 'DMK': 'TH', 'HKT': 'TH', 'CNX': 'TH',
+    'MYS': 'MY', 'KUL': 'MY', 'PEN': 'MY',
+    'VNM': 'VN', 'SGN': 'VN', 'HAN': 'VN', 'DAD': 'VN',
+    'PHL': 'PH', 'MNL': 'PH',
+    'IDN': 'ID', 'CGK': 'ID', 'DPS': 'ID',
+    'AUS': 'AU', 'SYD': 'AU', 'MEL': 'AU', 'BNE': 'AU', 'PER': 'AU',
+    'NZL': 'NZ', 'AKL': 'NZ',
+    'FRA': 'DE', 'MUC': 'DE', 'BER': 'DE', 'DEU': 'DE',
+    'CDG': 'FR', 'ORY': 'FR', 'NCE': 'FR',
+    'AMS': 'NL', 'NLD': 'NL',
+    'MAD': 'ES', 'BCN': 'ES', 'ESP': 'ES',
+    'FCO': 'IT', 'MXP': 'IT', 'ITA': 'IT',
+    'ZRH': 'CH', 'GVA': 'CH', 'CHE': 'CH',
+    'SVO': 'RU', 'DME': 'RU', 'LED': 'RU', 'RUS': 'RU',
+    'DXB': 'AE', 'AUH': 'AE', 'ARE': 'AE',
+    'DOH': 'QA', 'QAT': 'QA',
+    'IST': 'TR', 'SAW': 'TR', 'TUR': 'TR',
+    'DEL': 'IN', 'BOM': 'IN', 'BLR': 'IN', 'IND': 'IN',
+}
+
+
+def normalize_region_token(raw: str | None) -> str:
+    """Normalize a country/region or major gateway airport code to an uppercase ISO-2 region token."""
+    if not raw or not isinstance(raw, str):
+        return ''
+    cleaned = raw.strip().upper().replace(' ', '').replace('-', '').replace('_', '')
+    if not cleaned:
+        return ''
+    if cleaned in _REGION_ALIAS_MAP:
+        return _REGION_ALIAS_MAP[cleaned]
+    return cleaned
+
+
+def ceil_congested_transfer_mins(live_transfer_mins: int) -> int:
+    """Exact integer ceiling for `live_transfer_mins * 1.35` (avoids IEEE-754 float drift like 180*1.35=243.00000000000003)."""
+    return (live_transfer_mins * CONGESTION_NUMERATOR + CONGESTION_DENOMINATOR - 1) // CONGESTION_DENOMINATOR
+
+
+def _default_arrival_rules() -> Mapping[str, Any] | None:
+    try:
+        from cj_fact import arrival
+        return arrival.load_rules()
+    except Exception:
+        return None
 
 
 @dataclass(frozen=True)
@@ -167,6 +248,8 @@ class LayoverHubSpec:
     terminals: tuple[str, ...]
     driver_card_main_zh: Mapping[str, str]
     driver_card_address_zh: Mapping[str, str]
+    terminal_transit_note_en: Mapping[str, str]
+    terminal_transit_note_zh: Mapping[str, str]
     express_name_en: str
     express_name_zh: str
     default_live_transfer_mins: int
@@ -196,6 +279,14 @@ HUBS: dict[str, LayoverHubSpec] = {
         driver_card_address_zh={
             'T1': '上海市浦东新区迎宾高速6000号（1号航站楼出发层）',
             'T2': '上海市浦东新区迎宾高速6000号（2号航站楼出发层）',
+        },
+        terminal_transit_note_en={
+            'T1': 'Walk via T1–T2 central walkway to Maglev & Metro Line 2 station.',
+            'T2': 'Walk directly from T2 concourse to Maglev & Metro Line 2 station.',
+        },
+        terminal_transit_note_zh={
+            'T1': '经T1与T2中央连廊步行前往磁悬浮与地铁2号线车站。',
+            'T2': '由T2大厅步行直达磁悬浮与地铁2号线车站。',
         },
         express_name_en='Shanghai Maglev + Metro Line 2',
         express_name_zh='上海磁悬浮 + 地铁2号线',
@@ -282,8 +373,8 @@ HUBS: dict[str, LayoverHubSpec] = {
                 name_en='PVG T2 Hourly Transit Rest Pods & Dazhong Airport Hotel',
                 name_zh='浦东机场中转钟点休息舱 / 大众空港宾馆',
                 location='T1–T2 Walkway & T2 Airside',
-                detail_en='Private nap pods or 4-hour transit rooms between T1 and T2 without clearing customs.',
-                detail_zh='免出境短时睡眠舱或连廊钟点房，适合红眼与短中转补觉。',
+                detail_en='Private nap pods or 4-hour transit rooms between T1 and T2 without leaving the airport.',
+                detail_zh='短时睡眠舱或连廊钟点房，适合红眼与短中转补觉。',
                 price_anchor='RMB 180–450 / 3–4h',
                 seller_name='Independent Airport Hotel / Rest Pod Operator',
             ),
@@ -292,7 +383,7 @@ HUBS: dict[str, LayoverHubSpec] = {
                 name_en='T2 Airside Shanghainese Xiaolongbao & Yunnan Noodles',
                 name_zh='浦东T2候机区本帮小笼与云南米线餐区',
                 location='T2 Intl Departures Central Food Court',
-                detail_en='Accepts Alipay/WeChat Pay and international cards; zero immigration risk.',
+                detail_en='Accepts Alipay/WeChat Pay and international cards; zero misconnection risk.',
                 detail_zh='支持支付宝/微信及国际卡付款，零误机风险。',
                 price_anchor='RMB 55–120 / meal',
                 seller_name='Airport Terminal Restaurants',
@@ -314,6 +405,12 @@ HUBS: dict[str, LayoverHubSpec] = {
         },
         driver_card_address_zh={
             'Main': '北京市大兴区榆垡镇苑景路北京大兴国际机场（4层国际出发）',
+        },
+        terminal_transit_note_en={
+            'Main': 'Take Daxing Airport Express on B1 straight to Caoqiao Station (19 min).',
+        },
+        terminal_transit_note_zh={
+            'Main': '在航站楼B1层直乘大兴机场线，19分钟直达草桥站。',
         },
         express_name_en='Daxing Airport Express -> Caoqiao Station',
         express_name_zh='大兴机场线 -> 草桥站',
@@ -337,14 +434,14 @@ HUBS: dict[str, LayoverHubSpec] = {
             MicroRoutePlan(
                 tier_hours=2.5,
                 min_net_window_mins=210,
-                title_en='South Axis Tea & Courtyard Sprint (Caoqiao Direct)',
-                title_zh='草桥南中轴茶歇闪电线',
+                title_en='South Axis Tea & Niujie Snacks Sprint (Caoqiao Direct)',
+                title_zh='草桥南中轴与牛街小吃闪电线',
                 corridor_en='PKX Daxing Express -> Caoqiao Station (19 min) -> Line 19',
                 corridor_zh='大兴机场线 -> 草桥站（19分钟）-> 19号线',
                 max_radius_from_express_mins=12,
                 stops_en=('Caoqiao Park & South Axis Walk', 'Niujie Halal Snacks (2 stops on Line 19)'),
                 stops_zh=('草桥公园南中轴漫步', '牛街传统清真小吃（19号线直达两站）'),
-                food_highlight_en='Freshly steamed Niujie lamb skewers & sweet sesame pastries',
+                food_highlight_en='Freshly grilled Niujie lamb skewers & sweet Beijing sesame pastries',
                 food_highlight_zh='牛街现烤羊肉串与老北京糖火烧、豌豆黄',
             ),
             MicroRoutePlan(
@@ -424,6 +521,14 @@ HUBS: dict[str, LayoverHubSpec] = {
         driver_card_address_zh={
             'T2': '北京市顺义区首都机场2号航站楼（二层国际出发）',
             'T3': '北京市顺义区首都机场3号航站楼（四层国际出发）',
+        },
+        terminal_transit_note_en={
+            'T2': 'Board Capital Airport Express at T2 basement station to Dongzhimen / Beixinqiao.',
+            'T3': 'Board Capital Airport Express at T3 GTC to Dongzhimen / Beixinqiao.',
+        },
+        terminal_transit_note_zh={
+            'T2': '在2号航站楼地下站乘首都机场线直达东直门/北新桥。',
+            'T3': '在3号航站楼交通中心乘首都机场线直达东直门/北新桥。',
         },
         express_name_en='Capital Airport Express -> Dongzhimen / Beixinqiao',
         express_name_zh='首都机场线 -> 东直门 / 北新桥',
@@ -536,21 +641,29 @@ HUBS: dict[str, LayoverHubSpec] = {
         airport_zh='广州白云国际机场',
         is_mainland_cn=True,
         default_terminal='T2',
-        terminals=('T1', 'T2'),
+        terminals=('T2', 'T3'),
         driver_card_main_zh={
-            'T1': '广州白云国际机场1号航站楼（国际出发）',
             'T2': '广州白云国际机场2号航站楼（国际出发）',
+            'T3': '广州白云国际机场3号航站楼（国际出发）',
         },
         driver_card_address_zh={
-            'T1': '广东省广州市白云区机场大道白云国际机场1号航站楼（三层国际出发）',
             'T2': '广东省广州市白云区机场大道白云国际机场2号航站楼（三层国际出发）',
+            'T3': '广东省广州市白云区广州白云国际机场3号航站楼（国际出发层）',
         },
-        express_name_en='Guangzhou Metro Line 3 North Extension -> Zhujiang New Town',
-        express_name_zh='广州地铁3号线北延段 -> 珠江新城',
+        terminal_transit_note_en={
+            'T2': 'From T2, take Metro Line 3 directly at Airport North Station. Confirm T2 vs T3 with your airline (old T1 closed).',
+            'T3': 'From T3 GTC, take intercity rail at Baiyun Airport East (白云机场东) or shuttle bus to Gaozeng Metro Station. Confirm T2 vs T3 with your airline.',
+        },
+        terminal_transit_note_zh={
+            'T2': 'T2 可在机场北站直乘地铁3号线（旧T1已关闭转场，返程请按航司确认T2或T3）。',
+            'T3': 'T3 综合交通中心连接城际「白云机场东」站，或乘接驳公交至高增站换地铁（T2与T3进城方式不同，请先确认航站楼）。',
+        },
+        express_name_en='T2 Metro Line 3 (Airport North) / T3 Intercity Rail (白云机场东) & Gaozeng Shuttle',
+        express_name_zh='T2 地铁3号线（机场北站）/ T3 城际「白云机场东」站与高增接驳公交',
         default_live_transfer_mins=45,
-        last_express_to_airport='23:00 (Zhujiang New Town -> Airport North T2 / South T1)',
-        express_fare_anchor='RMB 7–8 (Metro Line 3 direct)',
-        express_operator='Guangzhou Metro',
+        last_express_to_airport='23:00 (Metro Line 3 -> T2 Airport North; verify T3 intercity / Gaozeng shuttle hours on site)',
+        express_fare_anchor='RMB 7–8 Metro Line 3 (T2) / Intercity or Gaozeng shuttle tariff (T3)',
+        express_operator='Guangzhou Metro & Guangdong Intercity Rail',
         luggage_spots=(
             LuggageStorageSpot(
                 terminal='T2',
@@ -563,24 +676,24 @@ HUBS: dict[str, LayoverHubSpec] = {
                 qr_note_zh='三层云集市与一层到达厅支持支付宝/微信扫码开柜及人工寄存。',
             ),
             LuggageStorageSpot(
-                terminal='T1',
-                location_en='T1 3F Departures Gates 4 & 12 / 1F Arrivals Gate 20',
-                location_zh='1号航站楼三层出发4号门、12号门 / 一层到达20号门',
-                hours='05:30–23:30',
-                price_anchor='RMB 15–45 / bag / day',
+                terminal='T3',
+                location_en='T3 GTC Transport Center & Departures Hall Left-Luggage (follow on-site airport signage)',
+                location_zh='3号航站楼综合交通中心及出发大厅行李寄存区（按航站楼现场导视确认柜位）',
+                hours='Verify posted T3 hours on site (smart lockers 24h)',
+                price_anchor='RMB 15–45 / bag / day (verify on-site tariff)',
                 qr_locker_supported=True,
-                qr_note_en='Staffed counter and QR lockers accept Alipay and WeChat Pay.',
-                qr_note_zh='人工柜台与扫码柜均支持支付宝/微信支付。',
+                qr_note_en='Confirm T3 vs T2 terminal before storing bags; Alipay/WeChat Pay accepted at lockers & counters.',
+                qr_note_zh='寄存前务必确认下程为T3还是T2；智能柜与柜台支持支付宝/微信付款。',
             ),
         ),
         micro_routes=(
             MicroRoutePlan(
                 tier_hours=2.5,
                 min_net_window_mins=210,
-                title_en='Zhujiang New Town Express Dim Sum Run',
+                title_en='Zhujiang New Town Express Dim Sum Sprint',
                 title_zh='珠江新城极速早茶闪电线',
-                corridor_en='CAN Airport North/South -> Metro Line 3 Direct -> Zhujiang New Town',
-                corridor_zh='白云机场 -> 地铁3号线直达 -> 珠江新城站',
+                corridor_en='CAN T2 Line 3 (Airport North) / T3 Gaozeng Shuttle -> Zhujiang New Town',
+                corridor_zh='白云T2地铁3号线（机场北）/ T3城际或高增接驳 -> 珠江新城',
                 max_radius_from_express_mins=10,
                 stops_en=('Flower City Square CBD', 'Cantonese Dim Sum Tea House (Exit B/D)'),
                 stops_zh=('花城广场中轴线', '珠江新城老字号粤式茶楼'),
@@ -592,34 +705,34 @@ HUBS: dict[str, LayoverHubSpec] = {
                 min_net_window_mins=270,
                 title_en='Dian Dou De Dim Sum + Canton Tower Riverfront',
                 title_zh='珠江新城 + 点都德早茶 + 广州塔滨江线',
-                corridor_en='CAN -> Metro Line 3 Direct -> Zhujiang New Town -> Canton Tower (1 stop)',
-                corridor_zh='白云机场 -> 地铁3号线直达 -> 珠江新城 + 广州塔',
+                corridor_en='CAN T2/T3 Rail Axis -> Zhujiang New Town -> Canton Tower (1 stop)',
+                corridor_zh='白云T2/T3轨道轴线 -> 珠江新城 + 广州塔',
                 max_radius_from_express_mins=15,
                 stops_en=('Dian Dou De Cantonese Dim Sum', 'Flower City Square & Opera House', 'Canton Tower Pearl Riverfront'),
                 stops_zh=('点都德粤式早茶', '花城广场与广州大剧院', '广州塔珠江滨江步道'),
                 food_highlight_en='Dian Dou De signature Dim Sum feast + Cantonese milk tea',
-                food_highlight_zh='点都德经典点心拼盘与港式/广式丝袜奶茶',
+                food_highlight_zh='点都德经典点心拼盘与广式丝袜奶茶',
             ),
             MicroRoutePlan(
                 tier_hours=7.0,
                 min_net_window_mins=420,
                 title_en='CBD Dim Sum + Canton Tower + Shamian / Yongqingfang',
                 title_zh='早茶 + 广州塔 + 沙面/永庆坊深度微旅行',
-                corridor_en='CAN -> Metro Line 3 -> Zhujiang New Town -> Line 1 Shamian / Huangsha',
-                corridor_zh='白云机场 -> 3号线珠江新城 -> 1号线沙面/永庆坊',
+                corridor_en='CAN T2/T3 -> Line 3 Zhujiang New Town -> Line 1 Shamian / Huangsha',
+                corridor_zh='白云T2/T3 -> 3号线珠江新城 -> 1号线沙面/永庆坊',
                 max_radius_from_express_mins=15,
                 stops_en=('Zhujiang New Town Dim Sum', 'Canton Tower Riverfront', 'Shamian Island & Cantonese Roast Goose'),
                 stops_zh=('珠江新城早茶', '广州塔滨江', '沙面欧陆建筑群与广式烧鹅'),
-                food_highlight_en='Morning Dim Sum + crispy roast goose & double-skin milk pudding',
+                food_highlight_en='Morning Dim Sum + crispy roast goose & Shunde double-skin milk pudding',
                 food_highlight_zh='早茶点心 + 脆皮烧鹅与顺德双皮奶',
             ),
         ),
         airside_options=(
             AirsideOption(
                 category='lounge',
-                name_en='CAN T2 International Premium Lounge (Showers & Dim Sum)',
-                name_zh='白云机场T2国际出发贵宾厅（含淋浴与粤点）',
-                location='T2 Intl Airside East/West Concourse',
+                name_en='CAN T2 / T3 International Premium Lounge (Showers & Dim Sum)',
+                name_zh='白云机场T2/T3国际出发贵宾厅（含淋浴与粤点）',
+                location='T2 / T3 Intl Airside Concourse',
                 detail_en='Freshly steamed Cantonese dim sum, hot showers and quiet lounge seating.',
                 detail_zh='提供现蒸广式茶点、独立淋浴间与舒适休息区。',
                 price_anchor='RMB 200–350 / 3h (or DragonPass / Priority Pass)',
@@ -627,9 +740,9 @@ HUBS: dict[str, LayoverHubSpec] = {
             ),
             AirsideOption(
                 category='rest',
-                name_en='CAN T2 Airport Sleep Pods & Hourly Transit Rooms',
-                name_zh='白云T2航站楼睡眠舱与钟点休息室',
-                location='T2 GTC & Airside Rest Zone',
+                name_en='CAN T2 / T3 Airport Sleep Pods & Hourly Transit Rooms',
+                name_zh='白云T2/T3航站楼睡眠舱与钟点休息室',
+                location='T2 / T3 GTC & Airside Rest Zone',
                 detail_en='Private nap pods billed hourly for 3–6 hour overnight or tight connections.',
                 detail_zh='按小时计费独立睡眠舱，适合3-6小时短中转休息。',
                 price_anchor='RMB 120–320 / 3h',
@@ -637,9 +750,9 @@ HUBS: dict[str, LayoverHubSpec] = {
             ),
             AirsideOption(
                 category='dining',
-                name_en='T2 Airside Cantonese Roast Goose & Wonton Noodle Court',
-                name_zh='白云T2候机区广式烧腊与云吞面食街',
-                location='T2 Intl Departures Central Atrium',
+                name_en='T2 / T3 Airside Cantonese Roast Goose & Wonton Noodle Court',
+                name_zh='白云T2/T3候机区广式烧腊与云吞面食街',
+                location='T2 / T3 Intl Departures Atrium',
                 detail_en='Authentic Cantonese roast meats, rice noodle rolls and milk tea airside.',
                 detail_zh='隔离区内即可品尝正宗广式烧鹅饭、肠粉与鲜虾云吞面。',
                 price_anchor='RMB 48–110 / meal',
@@ -664,6 +777,14 @@ HUBS: dict[str, LayoverHubSpec] = {
         driver_card_address_zh={
             'T1': '四川省成都市简阳市空港大道天府国际机场1号航站楼（四层国际出发）',
             'T2': '四川省成都市简阳市空港大道天府国际机场2号航站楼（四层国际出发）',
+        },
+        terminal_transit_note_en={
+            'T1': 'Walk via indoor GTC walkway to Metro Line 18 Express (33 min to South Railway Station).',
+            'T2': 'Walk via indoor GTC walkway to Metro Line 18 Express (33 min to South Railway Station).',
+        },
+        terminal_transit_note_zh={
+            'T1': '经室内GTC连廊乘地铁18号线快车，33分钟直达火车南站。',
+            'T2': '经室内GTC连廊乘地铁18号线快车，33分钟直达火车南站。',
         },
         express_name_en='Chengdu Metro Line 18 Express -> South Railway Station',
         express_name_zh='成都地铁18号线直达快车 -> 火车南站',
@@ -717,18 +838,18 @@ HUBS: dict[str, LayoverHubSpec] = {
                 max_radius_from_express_mins=15,
                 stops_en=('Chunxi Rd Giant Climbing Panda', 'Taikoo Li Open-Air Courtyard', 'Daci Temple Covered-Bowl Tea'),
                 stops_zh=('春熙路爬墙熊猫地标', '成都太古里古今街区', '大慈寺禅茶盖碗茶'),
-                food_highlight_en='Gaiwan jasmine tea at Daci Temple + mild or mala Sichuan snack platter',
-                food_highlight_zh='大慈寺竹椅盖碗茶 + 兔头/红糖糍粑/担担面拼盘',
+                food_highlight_en='Gaiwan jasmine tea at Daci Temple + brown-sugar rice cakes & Dan Dan noodles (mild or spicy)',
+                food_highlight_zh='大慈寺竹椅盖碗茶 + 红糖糍粑与担担面小吃拼盘（可选微辣/不辣）',
             ),
             MicroRoutePlan(
                 tier_hours=7.0,
                 min_net_window_mins=420,
-                title_en='Taikoo Li + People\'s Park Teahouse + Kuanzhai Alley',
+                title_en="Taikoo Li + People's Park Teahouse + Kuanzhai Alley",
                 title_zh='太古里 + 人民公园鹤鸣茶社 + 宽窄巷子深度线',
-                corridor_en='TFU -> Line 18 Express -> Line 1/2 -> Chunxi Rd -> People\'s Park -> Kuanzhai Alley',
+                corridor_en="TFU -> Line 18 Express -> Line 1/2 -> Chunxi Rd -> People's Park -> Kuanzhai Alley",
                 corridor_zh='天府机场 -> 18号线快车 -> 太古里 -> 人民公园 -> 宽窄巷子',
                 max_radius_from_express_mins=15,
-                stops_en=('Taikoo Li & Daci Temple', 'People\'s Park Heming Bamboo Teahouse', 'Kuanzhai Alley Heritage Lanes'),
+                stops_en=('Taikoo Li & Daci Temple', "People's Park Heming Bamboo Teahouse", 'Kuanzhai Alley Heritage Lanes'),
                 stops_zh=('太古里与大慈寺', '人民公园百年鹤鸣茶社', '宽窄巷子青砖院落'),
                 food_highlight_en='Heming Teahouse Gaiwan tea + Sichuan hotpot or non-spicy Kung Pao Chicken',
                 food_highlight_zh='鹤鸣茶社盖碗茶 + 成都特色川菜或微辣火锅',
@@ -782,6 +903,12 @@ HUBS: dict[str, LayoverHubSpec] = {
         },
         driver_card_address_zh={
             'T1': '香港大屿山赤鱲角香港国际机场一号客运大楼（七层离境大堂）',
+        },
+        terminal_transit_note_en={
+            'T1': 'Step straight from T1 Arrivals Hall onto Airport Express (24 min to Hong Kong Station). Governed by independent HKSAR immigration rules.',
+        },
+        terminal_transit_note_zh={
+            'T1': '一号客运大楼接机大堂直连机场快线（24分钟直达香港站）。香港适用特区独立出入境政策。',
         },
         express_name_en='Hong Kong Airport Express -> Kowloon / Hong Kong Station',
         express_name_zh='香港机场快线 -> 九龙站 / 香港站',
@@ -838,7 +965,7 @@ HUBS: dict[str, LayoverHubSpec] = {
                 max_radius_from_express_mins=15,
                 stops_en=('Central Mid-Levels Escalator & Egg Tarts', 'Victoria Peak Panorama', 'Star Ferry & Harbour Sunset'),
                 stops_zh=('中环半山扶梯与蛋挞', '太平山顶俯瞰维港全景', '天星小轮维港日落'),
-                food_highlight_en='Flaky Bakehouse egg tarts, roasted goose & classic milk tea',
+                food_highlight_en='Flaky egg tarts, charcoal roast goose & classic HK milk tea',
                 food_highlight_zh='中环酥皮蛋挞、炭火烧鹅与丝袜奶茶',
             ),
         ),
@@ -895,32 +1022,16 @@ def _select_micro_route(hub: LayoverHubSpec, net_city_window_mins: int) -> Micro
     return max(eligible, key=lambda r: r.tier_hours)
 
 
-def _build_unbundled_items(hub: LayoverHubSpec, can_enter_city: bool) -> list[dict[str, Any]]:
-    """Build ADR-0018 §4.3 compliant separate-seller itemized estimates (never bundled)."""
-    items: list[UnbundledServiceItem] = [
-        UnbundledServiceItem(
-            item_id='layover_pass_digital',
-            category='digital_tool',
-            title_en='Layover Pass (24h Turnback Clock & Micro-Route Guide)',
-            title_zh='24小时闪电中转通行证（返程红线与微路线导览）',
-            seller_name='Go2China (Digital Guide)',
-            price_anchor='USD 4.99 iOS IAP / USD 3.99 Web (optional)',
-            terms_en='Standalone 24h non-renewing digital guide; separate from any transport or venue ticket.',
-            terms_zh='独立24小时不续费数字导览，不含交通、景点门票或餐饮代订。',
-        ),
-    ]
+def _build_unbundled_items(
+    hub: LayoverHubSpec,
+    can_enter_city: bool,
+    *,
+    include_esim_item: bool = True,
+) -> list[dict[str, Any]]:
+    """Build ADR-0018 §4.3 compliant separate-seller physical/third-party estimates (L0 free tool, never bundled)."""
+    items: list[UnbundledServiceItem] = []
     if can_enter_city:
-        items.extend((
-            UnbundledServiceItem(
-                item_id='esim_24h_short',
-                category='connectivity',
-                title_en='24h Transit Short-Pack eSIM (1–3 GB Data)',
-                title_zh='24小时过境短包 eSIM（1–3GB 数据流量）',
-                seller_name='Licensed eSIM Carrier Partner (HK Entity)',
-                price_anchor='USD 2.99–4.99 (estimate)',
-                terms_en='Sold separately under carrier terms; verify unlocked non-CH/A eSIM hardware before purchase.',
-                terms_zh='由持牌通信伙伴独立售卖；购买前请确认手机无锁且非国行双卡无eSIM机型。',
-            ),
+        items.append(
             UnbundledServiceItem(
                 item_id='airport_express_public',
                 category='public_transit',
@@ -930,7 +1041,9 @@ def _build_unbundled_items(hub: LayoverHubSpec, can_enter_city: bool) -> list[di
                 price_anchor=hub.express_fare_anchor,
                 terms_en='Paid directly to the public rail/metro operator at station gates or via official transport QR.',
                 terms_zh='直接在轨道交通站点或官方乘车码向运营商独立购票。',
-            ),
+            )
+        )
+        items.append(
             UnbundledServiceItem(
                 item_id='airport_luggage_storage',
                 category='luggage_storage',
@@ -940,7 +1053,22 @@ def _build_unbundled_items(hub: LayoverHubSpec, can_enter_city: bool) -> list[di
                 price_anchor=hub.luggage_spots[0].price_anchor,
                 terms_en='Paid directly at airport baggage counter or smart locker; subject to terminal operating hours.',
                 terms_zh='于机场寄存点现场独立计费，以航站楼当日公示收费与营业时间为准。',
-            ),
+            )
+        )
+        if include_esim_item:
+            items.append(
+                UnbundledServiceItem(
+                    item_id='esim_24h_short',
+                    category='connectivity',
+                    title_en='24h Transit Short-Pack eSIM (1–3 GB Data)',
+                    title_zh='24小时过境短包 eSIM（1–3GB 数据流量）',
+                    seller_name='Licensed eSIM Carrier Partner (HK Entity)',
+                    price_anchor='USD 2.99–4.99 (estimate)',
+                    terms_en='Sold separately under carrier terms; verify unlocked non-CH/A eSIM hardware before purchase.',
+                    terms_zh='由持牌通信伙伴独立售卖；购买前请确认手机无锁且非国行双卡无eSIM机型。',
+                )
+            )
+        items.append(
             UnbundledServiceItem(
                 item_id='private_transfer_optional',
                 category='private_transfer',
@@ -950,8 +1078,8 @@ def _build_unbundled_items(hub: LayoverHubSpec, can_enter_city: bool) -> list[di
                 price_anchor='USD 75–160 (estimate, 2–4 travelers)',
                 terms_en='Contracted and refunded solely under the external transfer supplier terms.',
                 terms_zh='由第三方持牌接送机供应商独立履约、收款与退改。',
-            ),
-        ))
+            )
+        )
     else:
         items.extend((
             UnbundledServiceItem(
@@ -962,7 +1090,7 @@ def _build_unbundled_items(hub: LayoverHubSpec, can_enter_city: bool) -> list[di
                 seller_name=hub.airside_options[0].seller_name,
                 price_anchor=hub.airside_options[0].price_anchor,
                 terms_en='Direct walk-in or lounge membership entry under the lounge operator terms.',
-                terms_zh='按贵宾厅运营商或龙腾/PP权益规则现场独立核验使用。',
+                terms_zh='按贵宾厅运营商或龙腾/PP权益规则现场独立使用。',
             ),
             UnbundledServiceItem(
                 item_id='airside_rest_optional',
@@ -983,6 +1111,7 @@ def evaluate_layover_flash(
     hub_code: str,
     arrival_at: datetime,
     next_departure_at: datetime,
+    arrival_delay_mins: int = 0,
     live_transfer_mins: int | None = None,
     bags_checked_through: bool = True,
     uses_luggage_storage: bool = True,
@@ -994,25 +1123,10 @@ def evaluate_layover_flash(
     rules: Mapping[str, Any] | None = None,
     today: date | None = None,
     intl_checkin_security_buffer_mins: int = DEFAULT_INTL_CHECKIN_SECURITY_BUFFER_MINS,
-    congestion_multiplier: float = DEFAULT_CONGESTION_MULTIPLIER,
     luggage_pickup_mins: int | None = None,
+    include_esim_item: bool = True,
 ) -> dict[str, Any]:
-    """Evaluate a 6–24h international layover and return a deterministic, zero-PII Transit Flash plan.
-
-    Turnback formula (exact specification):
-        latest_turnback = next_departure
-                          - intl_checkin_security_buffer(150m)
-                          - ceil(live_transfer_mins * 1.35)
-                          - luggage_pickup(20m)
-
-    Fail-closed redlines:
-        - `A -> CN -> A` (same origin & onward country/region, or `is_roundtrip_a_cn_a=True`)
-          forcibly discourages leaving the airport and pivots to airside lounge/rest/dining.
-        - `net_city_window_mins < 210` (< 3.5h) forcibly discourages leaving the airport.
-        - When `rules` and `nationality` are supplied for a Mainland CN hub, delegates to
-          `visa_stay.evaluate` (with `stay_days=1`, `onward=not effective_a_cn_a`) and fails
-          closed unless outcome is `VISA_FREE` or `TRANSIT`.
-    """
+    """Evaluate a 6–24h international layover and return a deterministic, zero-PII Transit Flash plan."""
     norm_hub = (hub_code or '').strip().upper()
     if norm_hub not in HUBS:
         raise ValueError(f'unsupported layover hub: {hub_code!r}; supported: {SUPPORTED_HUB_CODES}')
@@ -1023,85 +1137,140 @@ def evaluate_layover_flash(
     if dep <= arr:
         raise ValueError('next_departure_at must be strictly later than arrival_at')
 
-    if intl_checkin_security_buffer_mins < 0:
-        raise ValueError('intl_checkin_security_buffer_mins must be non-negative')
-    if congestion_multiplier < 1.0:
-        raise ValueError('congestion_multiplier must be >= 1.0')
+    if type(arrival_delay_mins) is not int or not (MIN_ARRIVAL_DELAY_MINS <= arrival_delay_mins <= MAX_ARRIVAL_DELAY_MINS):
+        raise ValueError(f'arrival_delay_mins must be an integer in [{MIN_ARRIVAL_DELAY_MINS}, {MAX_ARRIVAL_DELAY_MINS}]')
+    if type(intl_checkin_security_buffer_mins) is not int or intl_checkin_security_buffer_mins < 0:
+        raise ValueError('intl_checkin_security_buffer_mins must be a non-negative integer')
 
-    transfer_mins = hub.default_live_transfer_mins if live_transfer_mins is None else int(live_transfer_mins)
-    if transfer_mins <= 0:
-        raise ValueError('live_transfer_mins must be positive')
+    transfer_mins = hub.default_live_transfer_mins if live_transfer_mins is None else live_transfer_mins
+    if type(transfer_mins) is not int or not (MIN_LIVE_TRANSFER_MINS <= transfer_mins <= MAX_LIVE_TRANSFER_MINS):
+        raise ValueError(f'live_transfer_mins must be an integer in [{MIN_LIVE_TRANSFER_MINS}, {MAX_LIVE_TRANSFER_MINS}]')
 
     if luggage_pickup_mins is None:
         effective_luggage_pickup = DEFAULT_LUGGAGE_PICKUP_MINS if (uses_luggage_storage or not bags_checked_through) else 0
     else:
-        if luggage_pickup_mins < 0:
-            raise ValueError('luggage_pickup_mins must be non-negative')
-        effective_luggage_pickup = int(luggage_pickup_mins)
+        if type(luggage_pickup_mins) is not int or luggage_pickup_mins < 0:
+            raise ValueError('luggage_pickup_mins must be a non-negative integer')
+        effective_luggage_pickup = luggage_pickup_mins
 
     resolved_terminal = (terminal or hub.default_terminal).strip()
     if resolved_terminal not in hub.terminals:
         resolved_terminal = hub.default_terminal
 
-    # Detect A -> CN -> A roundtrip (explicit flag or matching non-empty origin & onward ISO/region codes).
-    norm_origin = (origin_region or '').strip().upper()
-    norm_onward = (onward_region or '').strip().upper()
-    effective_a_cn_a = bool(is_roundtrip_a_cn_a) or (bool(norm_origin) and norm_origin == norm_onward)
+    effective_arr = arr + timedelta(minutes=arrival_delay_mins)
+    scheduled_layover_mins = int((dep - arr).total_seconds() // 60)
+    total_layover_mins = max(0, int((dep - effective_arr).total_seconds() // 60))
 
-    # Exact deterministic turnback calculation (conservative ceil on congested return transfer).
-    buffered_return_transfer_mins = int(math.ceil(transfer_mins * congestion_multiplier))
+    # Exact integer ceiling for 1.35x congestion factor (zero IEEE-754 drift).
+    buffered_return_transfer_mins = ceil_congested_transfer_mins(transfer_mins)
     total_return_deduction_mins = (
         intl_checkin_security_buffer_mins + buffered_return_transfer_mins + effective_luggage_pickup
     )
     latest_turnback = dep - timedelta(minutes=total_return_deduction_mins)
     turnback_alert_at = latest_turnback - timedelta(minutes=TURNBACK_ALERT_LEAD_MINS)
+    turnback_is_feasible = latest_turnback > effective_arr
 
     inbound_exit_mins = INBOUND_EXIT_CHECKED_THROUGH_MINS if bags_checked_through else INBOUND_EXIT_RECLAIM_BAGS_MINS
-    earliest_city_arrival = arr + timedelta(minutes=inbound_exit_mins + transfer_mins)
+    earliest_city_arrival = effective_arr + timedelta(minutes=inbound_exit_mins + transfer_mins)
+    net_city_window_mins = max(0, int((latest_turnback - earliest_city_arrival).total_seconds() // 60))
 
-    total_layover_mins = int((dep - arr).total_seconds() // 60)
-    raw_net_window_mins = int((latest_turnback - earliest_city_arrival).total_seconds() // 60)
-    net_city_window_mins = max(0, raw_net_window_mins)
+    # Normalize origin/onward tokens (airport IATA codes & country aliases; HK/MO/TW kept distinct from CN).
+    norm_origin = normalize_region_token(origin_region)
+    norm_onward = normalize_region_token(onward_region)
+    domestic_cn_leg = hub.is_mainland_cn and (norm_origin == 'CN' or norm_onward == 'CN')
+    effective_a_cn_a = hub.is_mainland_cn and (
+        bool(is_roundtrip_a_cn_a) or (bool(norm_origin) and norm_origin == norm_onward)
+    )
 
-    # Delegate 240h / 30-day eligibility check to `visa_stay.evaluate` when rules + nationality are provided.
-    transit_eligibility: dict[str, Any] = {
-        'checked': False,
-        'outcome': 'hkg_sar_immigration' if not hub.is_mainland_cn else 'not_evaluated',
-        'reason': None,
-        'policy_id': None,
-        'is_roundtrip_a_cn_a': effective_a_cn_a,
-        'border_discretion_required': True,
-    }
-    visa_fail_closed = False
-    if hub.is_mainland_cn and rules is not None and nationality:
-        check_today = today or arr.date()
-        outcome, reason, policy, _limit = vs.evaluate(
-            rules,
-            nationality.strip().upper(),
-            arr.date(),
-            stay_days=1,
-            onward=not effective_a_cn_a,
-            today=check_today,
-        )
-        transit_eligibility = {
-            'checked': True,
-            'outcome': outcome,
-            'reason': reason,
-            'policy_id': policy['id'] if policy else None,
-            'is_roundtrip_a_cn_a': effective_a_cn_a,
-            'border_discretion_required': True,
-        }
-        if outcome not in (vs.VISA_FREE, vs.TRANSIT):
-            visa_fail_closed = True
-
-    # Fail-closed gate evaluation.
     block_reasons: list[str] = []
-    if effective_a_cn_a:
-        block_reasons.append('roundtrip_a_cn_a_ineligible_for_transit')
-    if net_city_window_mins < MIN_NET_CITY_WINDOW_MINS:
+
+    # 1. Fail-closed > 24h ceiling (Transit Flash is strictly 6–24h; >24h belongs to standard Trip planner).
+    if scheduled_layover_mins > MAX_LAYOVER_MINS or total_layover_mins > MAX_LAYOVER_MINS:
+        block_reasons.append('layover_exceeds_24h_use_standard_trip')
+
+    # 2. Mainland CN 240h / 30d immigration fail-closed checks (HKG uses independent HKSAR immigration rules).
+    stay_days = max(1, (dep.date() - arr.date()).days + 1)
+    if not hub.is_mainland_cn:
+        transit_eligibility: dict[str, Any] = {
+            'checked': True,
+            'jurisdiction': 'HK_SAR',
+            'outcome': 'hkg_sar_independent_immigration',
+            'reason': None,
+            'policy_id': None,
+            'stay_days': stay_days,
+            'origin_region': norm_origin or None,
+            'onward_region': norm_onward or None,
+            'is_roundtrip_a_cn_a': False,
+            'border_discretion_required': True,
+            'notice_en': HKG_IMMIGRATION_NOTICE_EN,
+            'notice_zh': HKG_IMMIGRATION_NOTICE_ZH,
+        }
+    else:
+        if domestic_cn_leg:
+            block_reasons.append('domestic_cn_leg_not_international_transit')
+        if effective_a_cn_a:
+            block_reasons.append('roundtrip_a_cn_a_ineligible_for_transit')
+
+        norm_nat = normalize_region_token(nationality)
+        effective_rules = rules if rules is not None else _default_arrival_rules()
+        check_today = today if today is not None else datetime.now(BEIJING).date()
+
+        if not norm_nat or norm_nat == 'OTHER':
+            transit_eligibility = {
+                'checked': False,
+                'jurisdiction': 'MAINLAND_CN',
+                'outcome': 'check_official',
+                'reason': 'nationality_required',
+                'policy_id': None,
+                'stay_days': stay_days,
+                'origin_region': norm_origin or None,
+                'onward_region': norm_onward or None,
+                'is_roundtrip_a_cn_a': effective_a_cn_a,
+                'border_discretion_required': True,
+            }
+            block_reasons.append('nationality_not_verified_fail_closed')
+        elif effective_rules is None:
+            transit_eligibility = {
+                'checked': False,
+                'jurisdiction': 'MAINLAND_CN',
+                'outcome': 'check_official',
+                'reason': 'rules_unavailable',
+                'policy_id': None,
+                'stay_days': stay_days,
+                'origin_region': norm_origin or None,
+                'onward_region': norm_onward or None,
+                'is_roundtrip_a_cn_a': effective_a_cn_a,
+                'border_discretion_required': True,
+            }
+            block_reasons.append('arrival_rules_unavailable_fail_closed')
+        else:
+            outcome, reason, policy, _limit = vs.evaluate(
+                effective_rules,
+                norm_nat,
+                arr.date(),
+                stay_days=stay_days,
+                onward=not (effective_a_cn_a or domestic_cn_leg),
+                today=check_today,
+            )
+            transit_eligibility = {
+                'checked': True,
+                'jurisdiction': 'MAINLAND_CN',
+                'outcome': outcome,
+                'reason': reason,
+                'policy_id': policy['id'] if policy else None,
+                'stay_days': stay_days,
+                'origin_region': norm_origin or None,
+                'onward_region': norm_onward or None,
+                'is_roundtrip_a_cn_a': effective_a_cn_a,
+                'border_discretion_required': True,
+            }
+            if outcome not in (vs.VISA_FREE, vs.TRANSIT):
+                suffix = f'{outcome}:{reason}' if reason else outcome
+                block_reasons.append(f'visa_check_failed:{suffix}')
+
+    # 3. Minimum 3.5h (210 min) net spendable city window redline.
+    if net_city_window_mins < MIN_NET_CITY_WINDOW_MINS or not turnback_is_feasible:
         block_reasons.append('net_city_window_below_3_5h')
-    if visa_fail_closed:
-        block_reasons.append(f"visa_check_failed:{transit_eligibility['outcome']}")
 
     can_enter_city = len(block_reasons) == 0
     recommended_route = _select_micro_route(hub, net_city_window_mins) if can_enter_city else None
@@ -1115,13 +1284,18 @@ def evaluate_layover_flash(
         'airport_zh': hub.airport_zh,
         'is_mainland_cn': hub.is_mainland_cn,
         'terminal': resolved_terminal,
+        'terminal_transit_note_en': hub.terminal_transit_note_en[resolved_terminal],
+        'terminal_transit_note_zh': hub.terminal_transit_note_zh[resolved_terminal],
         'arrival_at': arr.isoformat(),
+        'effective_arrival_at': effective_arr.isoformat(),
         'next_departure_at': dep.isoformat(),
+        'arrival_delay_mins': arrival_delay_mins,
+        'scheduled_layover_mins': scheduled_layover_mins,
         'total_layover_mins': total_layover_mins,
         'formula_breakdown': {
             'intl_checkin_security_buffer_mins': intl_checkin_security_buffer_mins,
             'live_transfer_mins': transfer_mins,
-            'congestion_multiplier': congestion_multiplier,
+            'congestion_multiplier': CONGESTION_NUMERATOR / CONGESTION_DENOMINATOR,
             'buffered_return_transfer_mins': buffered_return_transfer_mins,
             'luggage_pickup_mins': effective_luggage_pickup,
             'total_return_deduction_mins': total_return_deduction_mins,
@@ -1129,8 +1303,9 @@ def evaluate_layover_flash(
             'outbound_to_city_mins': transfer_mins,
         },
         'earliest_city_arrival_at': earliest_city_arrival.isoformat(),
-        'latest_turnback_at': latest_turnback.isoformat(),
-        'turnback_alert_at': turnback_alert_at.isoformat(),
+        'latest_turnback_at': latest_turnback.isoformat() if turnback_is_feasible else None,
+        'turnback_alert_at': turnback_alert_at.isoformat() if turnback_is_feasible else None,
+        'turnback_is_feasible': turnback_is_feasible,
         'net_city_window_mins': net_city_window_mins,
         'min_required_city_window_mins': MIN_NET_CITY_WINDOW_MINS,
         'can_enter_city': can_enter_city,
@@ -1155,17 +1330,18 @@ def evaluate_layover_flash(
             'note': '我要赶国际航班，请走最快路线。',
             'closing': '谢谢！',
         },
-        'unbundled_items': _build_unbundled_items(hub, can_enter_city),
+        'unbundled_items': _build_unbundled_items(hub, can_enter_city, include_esim_item=include_esim_item),
         'unbundled_compliance': {
             'adr_reference': 'ADR-0018 §4.3',
+            'free_l0_tool': True,
             'separate_sellers_only': True,
             'combined_package_price_prohibited': True,
             'note_en': ADR_0018_UNBUNDLED_NOTE_EN,
             'note_zh': ADR_0018_UNBUNDLED_NOTE_ZH,
         },
         'disclaimers': {
-            'border_discretion_en': DISCLAIMER_EN,
-            'border_discretion_zh': DISCLAIMER_ZH,
+            'border_discretion_en': DISCLAIMER_EN if hub.is_mainland_cn else HKG_IMMIGRATION_NOTICE_EN,
+            'border_discretion_zh': DISCLAIMER_ZH if hub.is_mainland_cn else HKG_IMMIGRATION_NOTICE_ZH,
         },
     }
 

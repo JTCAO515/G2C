@@ -25,6 +25,7 @@ public enum LioLiveActivityFeature {
 /// Strictly allowlisted parameter-free destinations reachable from Lock Screen & Dynamic Island taps.
 public nonisolated enum LioLiveActivityDestination: Equatable, Hashable, Sendable {
     case driverCard
+    case layoverTurnback
     case nextStop
     case transit
     case visaStay
@@ -35,9 +36,10 @@ public nonisolated enum LioLiveActivityDestination: Equatable, Hashable, Sendabl
         }
         switch normalized {
         case LioLiveActivityDeepLink.driverCard,
-             LioLiveActivityDeepLink.pickupArrival,
-             LioLiveActivityDeepLink.layoverTurnback:
+             LioLiveActivityDeepLink.pickupArrival:
             self = .driverCard
+        case LioLiveActivityDeepLink.layoverTurnback:
+            self = .layoverTurnback
         case LioLiveActivityDeepLink.nextStop, LioLiveActivityDeepLink.attractionEntry:
             self = .nextStop
         case LioLiveActivityDeepLink.transitCountdown:
@@ -52,6 +54,7 @@ public nonisolated enum LioLiveActivityDestination: Equatable, Hashable, Sendabl
     public var url: URL {
         switch self {
         case .driverCard: LioLiveActivityDeepLink.driverCard
+        case .layoverTurnback: LioLiveActivityDeepLink.layoverTurnback
         case .nextStop: LioLiveActivityDeepLink.nextStop
         case .transit: LioLiveActivityDeepLink.transitCountdown
         case .visaStay: LioLiveActivityDeepLink.visaStayCountdown
@@ -189,6 +192,7 @@ public final class LioLiveActivityRoute {
         pendingURL = nil
         pendingQuickAction = nil
         interactiveStore?.clearAll()
+        LioTransitFlashPinnedTerminalStore.shared.clear()
     }
 }
 

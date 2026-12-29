@@ -117,6 +117,7 @@ struct LioTripHome: View {
     @State private var hotel: LioStayHotel?
     @State private var reminders: Set<String> = []
     @State private var sheet: Sheet?
+    @State private var layoverTurnbackDriver: LioTransitFlashPinnedTerminal?
     @State private var showsMedicalCard = false
     @State private var confirmsEnd = false
     @State private var shownDone: Set<LioTripStage> = []
@@ -578,6 +579,18 @@ struct LioTripHome: View {
             }
             .sheet(isPresented: isHotelCardDriverPresented) { hotelCardDriverSheet }
             .sheet(isPresented: isNextStopDriverPresented) { nextStopDriverSheet }
+            .sheet(item: $layoverTurnbackDriver) { target in
+                LioShowCardSheet(
+                    language: language,
+                    content: LioTransitFlashEngine.driverShowCardContent(
+                        hub: target.hub,
+                        terminal: target.terminal,
+                        language: language
+                    ),
+                    title: LioTransitFlashCopy.driverCardTitle(language),
+                    identifierPrefix: "lio.transit-flash.live-activity-driver"
+                )
+            }
             .sheet(item: $presentedStopPass, onDismiss: {
                 if let nextCard = pendingPublicShowCard {
                     pendingPublicShowCard = nil
@@ -3104,7 +3117,8 @@ struct LioTripHome: View {
             return
         }
         guard let snapshot else {
-            if liveActivityController.hasActiveActivity {
+            if liveActivityController.hasActiveActivity,
+               liveActivityController.currentSnapshot?.kind != .layoverTurnback {
                 _ = await liveActivityController.endCurrent(immediate: true)
             }
             return
@@ -3120,6 +3134,14 @@ struct LioTripHome: View {
         _ = LioLiveActivityRoute.shared.take()
         path = []
         switch destination {
+        case .layoverTurnback:
+            let pinned = LioTransitFlashPinnedTerminalStore.shared.load()
+                ?? LioTransitFlashPinnedTerminal.parse(primaryTitle: liveActivityController?.currentSnapshot?.primaryTitle)
+            if tools.showCards, let pinned {
+                layoverTurnbackDriver = pinned
+            } else {
+                liveActivityScrollTarget = "lio.trip-home.now"
+            }
         case .driverCard:
             tabSession.select(.now)
             if tools.showCards,
