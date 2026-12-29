@@ -86,7 +86,7 @@
       "notes": "如仅游览青州古城与青州博物馆，亦可考虑入住青州当地酒店以减少往返车程。",
       "subcategory": "luxury_hotel",
       "intro_short_zh": "潍坊奎文核心商圈的雅高旗下国际五星级酒店，毗邻万达广场与世界风筝博物馆",
-      "intro_short_en": "Weifang's flagship Accor international 5-star hotel in central Kuiwen District beside.",
+      "intro_short_en": "Weifang's flagship Accor 5-star hotel in central Kuiwen near the Kite Museum.",
       "intro_long_zh": "潍坊富力铂尔曼酒店坐落于奎文区福寿东街，楼下即达万达广场商圈，打车前往潍坊世界风筝博物馆与十笏园均十分快捷，是国际商旅人士以及四月来潍参加国际风筝会的海外游客首选下榻酒店之一。",
       "intro_long_en": "Rising above central Kuiwen District next to Wanda Plaza, Pullman Weifang provides modern upscale rooms, international dining, and convenient taxi connections to the World Kite Museum, Shihu Garden, and railway hubs.",
       "star": null,
@@ -130,7 +130,7 @@
           "https://govt.chinadaily.com.cn/s/202202/19/WS6210616c498e6a12c121f750/qingzhou-ancient-town.html"
         ]
       },
-      "official_url": "https://govt.chinadaily.com.cn/s/202202/19/WS6210616c498e6a12c121f750/qingzhou-ancient-town.html",
+      "official_url": null,
       "sources": [
         "https://govt.chinadaily.com.cn/s/202202/19/WS6210616c498e6a12c121f750/qingzhou-ancient-town.html"
       ],
@@ -148,7 +148,7 @@
         "booking_channel_zh": "古城主街免门票免预约；内部多景点联票参考约31.5元，可通过“青州古城旅游景区”公众号或现场购买（咨询电话参考：0536-3231079）",
         "booking_url": null
       },
-      "intro_short_zh": "古九州之一、保存完好的5A级明清活态古城，串联昭德古街、偶园",
+      "intro_short_zh": "古九州之一、保存完好的5A级明清活态古城，串联昭德古街与偶园。",
       "intro_short_en": "A living 5A-rated Ming–Qing ancient town in historic Qingzhou.",
       "intro_long_zh": "青州古城延续千年“海岱都会”文脉，保留完整的明清格局与百余条古街巷，涵盖首批中国历史文化名街昭德古街、清代园林偶园、青州府贡院、万年桥及真教寺。城内至今仍有大量原住民居住，烟火气浓厚，街巷间可品尝老字号隆盛清真糕点与清真牛肉烧饼。",
       "intro_long_en": "Once one of ancient China's Nine Provinces, Qingzhou Ancient City preserves Ming and Qing street grids still inhabited by local families. Highlights include Zhaode Ancient Street, classical Ouyuan Garden, the imperial examination hall, historic mosques, and renowned Longsheng traditional halal pastries.",
@@ -213,7 +213,7 @@
         "booking_channel_zh": "官方微信公众号“青州博物馆”提前3天每日07:00实名分时预约（咨询电话：0536-3266200；部分特展或数智项目另费）",
         "booking_url": "https://mus.museum.cn/museum/462609b7-90fb-42bc-a954-4962bd926b08"
       },
-      "intro_short_zh": "中国首批国家一级馆中唯一的县级博物馆，以“青州微笑”龙兴寺彩绘佛教造像与唯一存世",
+      "intro_short_zh": "首批国家一级馆中唯一的县级馆，以龙兴寺彩绘佛像与明代状元卷闻名。",
       "intro_short_en": "China's only county-level National First-Grade Museum.",
       "intro_long_zh": "青州博物馆新馆于2023年启用，馆藏珍贵文物6万余件。镇馆三宝举世瞩目：龙兴寺遗址窖藏出土的北魏至北齐贴金彩绘佛教造像（以温润神秘的“青州微笑”名扬国际艺术史）、海内孤本明万历二十六年赵秉忠殿试状元卷，以及东汉“宜子孙”玉璧。",
       "intro_long_en": "Housed since 2023 in a monumental Han–Tang style new complex, Qingzhou Museum holds over 60,000 artifacts. Its crown jewels are the exquisite painted limestone Buddhist statues from the Longxing Temple hoard (celebrated globally for the serene 'Qingzhou Smile'), the 1598 Zhuangyuan imperial examination paper of Zhao Bingzhong, and the Eastern Han 'Yizisun' jade bi disc.",
@@ -341,7 +341,7 @@
         "World Kite Museum"
       ],
       "address_zh": "山东省潍坊市奎文区行政街",
-      "address_en": "66 Xingzheng St, Kuiwen District, Weifang, Shandong",
+      "address_en": "Xingzheng St, Kuiwen District, Weifang, Shandong",
       "address_source": null,
       "district_zh": "奎文区",
       "nearest_metro": null,
@@ -351,7 +351,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://www.sdxc.gov.cn/sy/tp/202609/t20260911_18106430.htm",
+      "official_url": null,
       "sources": [
         "https://www.sdxc.gov.cn/sy/tp/202609/t20260911_18106430.htm",
         "https://shandong.chinadaily.com.cn/weifang/2025-03/26/c_1080990.htm"
@@ -373,8 +373,8 @@
         "booking_url": null
       },
       "intro_short_zh": "中国首座大型风筝专业博物馆，仿龙头蜈蚣风筝造型",
-      "intro_short_en": "China's first major museum dedicated to kites, shaped like a traditional dragon-head.",
-      "intro_long_zh": "建于1989年的潍坊世界风筝博物馆坐落于市区白浪河畔行政街66号，屋顶采用传统龙头蜈蚣风筝流线造型。馆内分设十余个展厅，系统呈现中国古代墨子鲁班风筝溯源、京津潍南四大风筝流派、历届潍坊国际风筝会珍品以及世界各地特色风筝。",
+      "intro_short_en": "China's first major kite museum, shaped like a traditional dragon-head centipede kite.",
+      "intro_long_zh": "建于1989年的潍坊世界风筝博物馆坐落于市区白浪河畔行政街，屋顶采用传统龙头蜈蚣风筝流线造型。馆内分设十余个展厅，系统呈现中国古代墨子鲁班风筝溯源、京津潍南四大风筝流派、历届潍坊国际风筝会珍品以及世界各地特色风筝。",
       "intro_long_en": "Opened in 1989 in central Weifang, the World Kite Museum showcases over two millennia of Chinese kite history, regional craftsmanship, and international entries from the annual Weifang International Kite Festival inside a building modeled after a dragon-centipede kite.",
       "visit_minutes": 90,
       "best_time_zh": "全年适合室内参观（避开周一闭馆）；每年4月国际风筝会期间尤为热闹。",
@@ -415,7 +415,7 @@
           "https://shandong.chinadaily.com.cn/weifang/2025-03/26/c_1080990.htm"
         ]
       },
-      "official_url": "https://www.sdxc.gov.cn/sy/tp/202609/t20260911_18106430.htm",
+      "official_url": null,
       "sources": [
         "https://www.sdxc.gov.cn/sy/tp/202609/t20260911_18106430.htm",
         "https://shandong.chinadaily.com.cn/weifang/2025-03/26/c_1080990.htm"
@@ -459,7 +459,7 @@
         "Zhucheng Dinosaur National Geopark Museum"
       ],
       "address_zh": "山东省潍坊市诸城市密州西路(恐龙公园内)",
-      "address_en": "3 West Mizhou Rd (inside Dinosaur Park), Zhucheng, Weifang, Shandong",
+      "address_en": "West Mizhou Rd (inside Dinosaur Park), Zhucheng, Weifang, Shandong",
       "address_source": null,
       "district_zh": "诸城市",
       "nearest_metro": null,
@@ -471,7 +471,7 @@
           "https://shandong.chinadaily.com.cn/weifang/2025-03/26/c_1080990.htm"
         ]
       },
-      "official_url": "https://shandong.chinadaily.com.cn/weifang/2025-03/26/c_1080990.htm",
+      "official_url": null,
       "sources": [
         "https://shandong.chinadaily.com.cn/weifang/2025-03/26/c_1080990.htm"
       ],
@@ -489,8 +489,8 @@
         "booking_channel_zh": "官方微信公众号“诸城恐龙之旅”、主流平台或现场窗口购票（单馆参考原价约60元，含暴龙馆通票约80-100元）",
         "booking_url": null
       },
-      "intro_short_zh": "“中国龙城”白垩纪恐龙化石殿堂，陈列高9.1米",
-      "intro_short_en": "Paleontology landmark in 'China's Dinosaur City' showcasing massive Late Cretaceous.",
+      "intro_short_zh": "“中国龙城”白垩纪恐龙化石殿堂，陈列巨型鸭嘴龙骨架化石。",
+      "intro_short_en": "Paleontology landmark in 'China's Dinosaur City' with giant Cretaceous fossils.",
       "intro_long_zh": "诸城因蕴藏世界罕见高密度晚白垩世恐龙化石群而闻名全球。诸城恐龙博物馆是中国首座县级恐龙博物馆，内设鸭嘴龙厅、神妙龙骨厅与恐龙蛋/足迹展厅，镇馆之宝“巨大诸城龙”骨架体格极为震撼，非常适合亲子科普研学。",
       "intro_long_en": "Built in Zhucheng—home to one of the world's richest Late Cretaceous dinosaur bonebeds—this museum displays towering fossil skeletons, bone walls, eggs, and tracks, headlined by a colossal 9.1 m tall, 16.6 m long giant hadrosaur mount.",
       "visit_minutes": 120,

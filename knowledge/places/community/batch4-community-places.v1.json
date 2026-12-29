@@ -2,8 +2,8 @@
   "schema": "g2c-community-places-archive.1",
   "evidence_layer": "unofficial_community_experience_s3",
   "ingested_on": "2026-12-29",
-  "note": "Strictly isolated S3 community_experience leads, cross-prefecture entries, unverified-foreign-guest hotels, and entries without independent S1/S2 official URLs from Knowledge Factory Batch 4 (75 expansion cities). NEVER merged into official placelib *.v1.json, LioPlaces.v1.json, or Docker production context.",
-  "count": 474,
+  "note": "Strictly isolated S3 community_experience leads, cross-prefecture entries, unverified-foreign-guest hotels, and entries without independent verified HTTPS S1/S2 official sources from Knowledge Factory Batch 4 (75 expansion cities). NEVER merged into official placelib *.v1.json, LioPlaces.v1.json, or Docker production context.",
+  "count": 485,
   "places": [
     {
       "source_file": "places-new/iconic-mountains-and-islands/altay.v1.json",
@@ -1330,6 +1330,55 @@
         "reviewed_on": "2026-12-29",
         "note": "Trip.com与Wikivoyage核实地址与参考门票，标注S3社区经验。"
       }
+    },
+    {
+      "id": "pl_bh_beihai_station",
+      "city": "beihai",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "北海站（高铁站）",
+      "name_en": "Beihai Railway Station",
+      "aliases_zh": [
+        "北海高铁站"
+      ],
+      "aliases_en": [
+        "Beihai HSR Station"
+      ],
+      "address_zh": "广西壮族自治区北海市银海区北京路（市区中心地段）",
+      "address_en": "Beijing Road, Yinhai District (central city), Beihai, Guangxi",
+      "address_source": null,
+      "district_zh": "银海区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Beihai2/1chn6a6tq31sv.shtml",
+      "sources": [
+        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Beihai2/1chn6a6tq31sv.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "外籍旅客可持护照原件核验进站。",
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      },
+      "isolation_reason": "airline_tourism_guide_only_csair",
+      "source_file": "beihai.v1.json"
     },
     {
       "source_file": "places-new/iconic-mountains-and-islands/beihai.v1.json",
@@ -4835,6 +4884,69 @@
       }
     },
     {
+      "id": "pl_dlc_tram_201",
+      "city": "dalian",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "大连201路百年有轨电车",
+      "name_en": "Dalian Historic Tram Line 201",
+      "aliases_zh": [
+        "201路有轨电车",
+        "大连老电车"
+      ],
+      "aliases_en": [
+        "Dalian Vintage Streetcar 201",
+        "Route 201 Tram"
+      ],
+      "address_zh": "辽宁省大连市兴工街至海之韵公园沿线（途经大连火车站、民主广场、三八广场）",
+      "address_en": "Xinggong Street to Haizhiyun Park via Dalian Station & Sanba Square, Dalian, Liaoning",
+      "address_source": null,
+      "district_zh": "中山区",
+      "nearest_metro": {
+        "station_zh": "大连站",
+        "station_en": "Dalian Railway Station",
+        "line": "3号线 / 5号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "http://www.dalianbus.com/sngj/gjxl_bus201.asp"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "http://www.dalianbus.com/sngj/gjxl_bus201.asp"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "dalianbus.com 为HTTP故 official_url 留 null；普通车在兴工街—海之韵间部分区段需在华乐广场换乘，乘车请留意站牌及分段票价提示。",
+      "subcategory": "cultural_walk",
+      "hours_zh": "常规公交运营时段（清早至晚间，复古木质车厢班次间隔较普通车稍长）",
+      "hours_source": null,
+      "intro_short_zh": "穿梭大连百年老街的活态有轨电车，木质复古车厢极具怀旧感。",
+      "intro_short_en": "Historic streetcar line running vintage wooden carriages through central Dalian.",
+      "intro_long_zh": "始建于1909年的大连有轨电车网络至今仍在日常运行，其中201路串联兴工街、大连火车站、民主广场、三八广场至海之韵公园方向，保留了深绿木质地板与黄铜把手的复古车厢，花1-2元即可慢速穿行城市老建筑之间。",
+      "intro_long_en": "Operating since 1909, Dalian's Tram Line 201 still runs restored dark-green wooden streetcars alongside modern trams past Dalian Station and historic squares—an atmospheric CNY 1-2 ride through the old city.",
+      "booking": "none",
+      "booking_channel_zh": null,
+      "duration_minutes": 45,
+      "language_support": false,
+      "price_cny": 2,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      },
+      "isolation_reason": "http_only_no_verified_https_official_source",
+      "source_file": "dalian.v1.json"
+    },
+    {
       "source_file": "places-new/frontier-coastal-north/dalian.v1.json",
       "isolation_reason": "non_official_layer:community_experience:S3",
       "id": "pl_dlc_xiding_dumplings",
@@ -4902,6 +5014,73 @@
         "reviewed_on": "2026-12-29",
         "note": "Wallpaper*专题报道与大连美食指南核实喜鼎海胆水饺特色，标S3社区体验，未核实时人均价留null。"
       }
+    },
+    {
+      "id": "pl_dlc_xinghai_square",
+      "city": "dalian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大连星海广场",
+      "name_en": "Xinghai Square",
+      "aliases_zh": [
+        "星海广场",
+        "星海湾广场"
+      ],
+      "aliases_en": [
+        "Xinghai Bay Square"
+      ],
+      "address_zh": "辽宁省大连市沙河口区中山路南侧星海湾畔",
+      "address_en": "Xinghai Bay, South of Zhongshan Road, Shahekou District, Dalian, Liaoning",
+      "address_source": null,
+      "district_zh": "沙河口区",
+      "nearest_metro": {
+        "station_zh": "星海广场",
+        "station_en": "Xinghai Square",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/dalian2/1c28vnvrjqqlj.shtml"
+        ]
+      },
+      "official_url": "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/dalian2/1c28vnvrjqqlj.shtml",
+      "sources": [
+        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/dalian2/1c28vnvrjqqlj.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "海边风大，春秋及冬季游览务必携带防风外套。",
+      "subcategory": "landmark",
+      "hours_zh": "全天24小时免费开放（夏秋季晚间音乐喷泉以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "亚洲超大型海滨圆形广场，远眺星海湾跨海大桥与山巅城堡。",
+      "intro_short_en": "Vast seaside circular square facing the Xinghai Bay Cross-Sea Bridge and hillside castle.",
+      "intro_long_zh": "南临黄海星海湾的星海广场是大连最具代表性的开放式滨海地标，广场开阔壮丽，可喂海鸥、眺望星海湾跨海大桥与半山一方城堡酒店，亦是徒步或驱车游览滨海路的起点。地铁1号线「星海广场站」出站步行即达。",
+      "intro_long_en": "Opening onto the Yellow Sea, Xinghai Square is one of Asia's largest urban plazas, framed by the sweeping Xinghai Bay Cross-Sea Bridge and the Bavarian-style Castle Hotel on the hill above. Easily reached on Metro Line 1.",
+      "visit_minutes": 120,
+      "best_time_zh": "日落前1小时至夜晚，赏跨海大桥晚霞及亮灯夜景",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      },
+      "isolation_reason": "airline_tourism_guide_only_csair",
+      "source_file": "dalian.v1.json"
     },
     {
       "source_file": "places-new/frontier-coastal-north/dalian.v1.json",
@@ -7783,6 +7962,68 @@
       }
     },
     {
+      "id": "pl_gy_jiaxiu_pavilion",
+      "city": "guiyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "甲秀楼",
+      "name_en": "Jiaxiu Pavilion (First Scholar's Tower)",
+      "aliases_zh": [
+        "贵阳甲秀楼",
+        "翠微园"
+      ],
+      "aliases_en": [
+        "Jiaxiu Tower Guiyang"
+      ],
+      "address_zh": "贵州省贵阳市南明区翠微巷（南明河鳌矶石上）",
+      "address_en": "Cuiwei Lane on the Nanming River, Nanming District, Guiyang, Guizhou",
+      "address_source": null,
+      "district_zh": "南明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Guiyang2/1c2c0ggveiihh.shtml"
+        ]
+      },
+      "official_url": "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Guiyang2/1c2c0ggveiihh.shtml",
+      "sources": [
+        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Guiyang2/1c2c0ggveiihh.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "南岸对岸步道与浮玉桥两侧是拍摄甲秀楼水中倒影的经典机位。",
+      "subcategory": "landmark",
+      "hours_zh": "约 08:30-22:00（外围南明河两岸观景全天开放，以现场公告为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "矗立南明河巨石上的明代三层古阁，贵阳文脉地标与夜景名片。",
+      "intro_short_en": "Ming-dynasty three-story timber pavilion on the Nanming River, Guiyang's illuminated icon.",
+      "intro_long_zh": "始建于明万历年间的甲秀楼矗立于南明河鳌矶石上，以浮玉桥连缀两岸与明清江南风翠微园，历经四百余年仍为贵阳城市灵魂地标。免费开放，日落后飞檐亮起金灯倒映碧波，步行或短途打车即可顺游青云市集夜宵。",
+      "intro_long_en": "First erected in 1598 atop a giant rock in the Nanming River, three-tiered Jiaxiu Pavilion connects across Fuyu Bridge to tranquil Cuiwei Garden. Free to visit, it shines brightest after dusk when golden lights shimmer across the river.",
+      "visit_minutes": 75,
+      "best_time_zh": "日落蓝调时刻至21:00赏南明河金灯倒影，随后顺游青云市集",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      },
+      "isolation_reason": "airline_tourism_guide_only_csair",
+      "source_file": "guiyang.v1.json"
+    },
+    {
       "source_file": "places-new/frontier-coastal-north/guiyang.v1.json",
       "isolation_reason": "non_official_layer:community_experience:S3",
       "id": "pl_gy_lao_kaili_sour_soup_fish",
@@ -7845,6 +8086,67 @@
         "reviewed_on": "2026-12-29",
         "note": "SCMP与Wikivoyage贵阳指南核实酸汤鱼风味与蘸水注意事项，标S3社区体验。"
       }
+    },
+    {
+      "id": "pl_gy_qingyan_ancient_town",
+      "city": "guiyang",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "青岩古镇",
+      "name_en": "Qingyan Ancient Town",
+      "aliases_zh": [
+        "贵阳青岩古镇"
+      ],
+      "aliases_en": [
+        "Qingyan Old Town"
+      ],
+      "address_zh": "贵州省贵阳市花溪区青岩镇",
+      "address_en": "Qingyan Town, Huaxi District, Guiyang, Guizhou",
+      "address_source": null,
+      "district_zh": "花溪区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Guiyang2/1c2c0ggveiihh.shtml"
+        ]
+      },
+      "official_url": "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Guiyang2/1c2c0ggveiihh.shtml",
+      "sources": [
+        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Guiyang2/1c2c0ggveiihh.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "贵州常年对部分特定群体实行门票减免优惠，实际购票以景区窗口当日公告为准。",
+      "subcategory": "history",
+      "hours_zh": "古镇街区全天开放；内部小景点一般 08:30-17:00（以现场公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": 10,
+        "closed_weekdays": [],
+        "booking_channel_zh": "景区售票处或官方平台购票（首道门票约10元，通票约60元以窗口为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "600年明代屯堡石头古镇，青石板背街城墙与卤猪脚闻名。",
+      "intro_short_en": "600-year-old Ming stone town known for flagstone alleys, ramparts, and pork trotters.",
+      "intro_long_zh": "始建于明洪武年间的青岩古镇以层层页岩片石垒砌的背街巷道、定广门城墙、赵状元府邸以及佛道天主教堂并存的多元古建闻名，镇内软糯入味的青岩状元卤猪脚、玫瑰冰粉与糕粑稀饭极具贵州地方风味。",
+      "intro_long_en": "Founded in 1378 as a Ming military outpost south of Guiyang, 5A-rated Qingyan Ancient Town preserves stacked-slate stone lanes (Beijie), defensive walls, and diverse temples—plus famous spiced braised pork trotters and rose ice jelly.",
+      "visit_minutes": 180,
+      "best_time_zh": "上午游览避开午后团客高峰，下午顺路打卡车程约15分钟的花溪夜郎谷",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      },
+      "isolation_reason": "airline_tourism_guide_only_csair",
+      "source_file": "guiyang.v1.json"
     },
     {
       "source_file": "places-new/frontier-coastal-north/guiyang.v1.json",
@@ -13044,6 +13346,73 @@
       }
     },
     {
+      "id": "pl_khg_pamir_karakul_stone_city",
+      "city": "kashgar",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "帕米尔高原喀拉库勒湖与塔什库尔干石头城廊道",
+      "name_en": "Pamir Plateau Karakul Lake & Tashkurgan Stone City Corridor",
+      "aliases_zh": [
+        "喀拉库勒湖",
+        "白沙湖",
+        "塔什库尔干石头城",
+        "中巴友谊公路帕米尔段"
+      ],
+      "aliases_en": [
+        "Karakul Lake & Muztagh Ata",
+        "Pamir Tourist Area Stone City"
+      ],
+      "address_zh": "新疆维吾尔自治区喀什地区塔什库尔干塔吉克自治县及G314中巴公路沿线",
+      "address_en": "Karakoram Highway (G314) via Karakul Lake to Tashkurgan, Kashgar Prefecture, Xinjiang",
+      "address_source": null,
+      "district_zh": "塔什库尔干塔吉克自治县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "http://www.tskeg.gov.cn/tskeg/c115843/202511/fa901cf0831845f3a3346458fee2ae59.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "http://www.tskeg.gov.cn/tskeg/c115843/202511/fa901cf0831845f3a3346458fee2ae59.shtml",
+        "http://www.tskeg.gov.cn/hd/hd_xjxq?id=609cc7548fda4d52845f91386275ea97&site=6531310001&url=/tskeg/xjxq/new_hd_xjxq.shtml",
+        "http://www.pmrjq.com/"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "【双红线提醒】①外籍护照前往须提前2-4周向合规旅行社核实并办妥外国人边境通行手续；②沿线海拔3100-3600米以上，注意防寒防晒与循序适应高原（如有严重不适请及时下撤就医，本条目不提供医疗用药建议）。",
+      "subcategory": "park",
+      "hours_zh": "白沙湖/喀拉库勒湖/石头城旺季(4-10月)多为 08:30-20:00（冬季及风雪天气动态缩短或临闭）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": true,
+        "price_cny": null,
+        "closed_weekdays": [],
+        "booking_channel_zh": "沿线白沙湖/喀拉库勒湖/石头城各点分项售票（单点约30-50元，以现场为准）",
+        "booking_url": null
+      },
+      "intro_short_zh": "沿中巴友谊公路直上帕米尔，仰望7509米慕士塔格雪峰与千年石头城。",
+      "intro_short_en": "Epic Karakoram Highway journey past turquoise Karakul Lake, Muztagh Ata, and Stone City.",
+      "intro_long_zh": "从喀什沿G314中巴友谊公路向西南深入约300公里（单程4-5小时），依次穿越银白沙山倒映碧水的白沙湖、紧依「冰山之父」慕士塔格峰的喀拉库勒湖，终抵5A级帕米尔旅游区千年丝路石头城遗址与阿拉尔金草滩，是无数海外旅行者奔赴喀什的终极梦想。",
+      "intro_long_en": "Tracing the dramatic Karakoram Highway ~300 km southwest of Kashgar, this high-altitude Pamir route links shimmering Baisha Lake, glacier-framed Karakul Lake beneath 7,509m Muztagh Ata, and the 5A-rated ancient Stone City fortress and Golden Grasslands of Tashkurgan. Mandatory border permits apply.",
+      "visit_minutes": 480,
+      "best_time_zh": "5-10月晴朗天安排2天1晚包车/正规跟团慢游，预留高反适应时间",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      },
+      "isolation_reason": "http_only_no_verified_https_official_source",
+      "source_file": "kashgar.v1.json"
+    },
+    {
       "source_file": "places-new/frontier-coastal-north/kashgar.v1.json",
       "isolation_reason": "non_official_layer:community_experience:S3",
       "id": "pl_khg_uyghur_cuisine_spots",
@@ -14628,6 +14997,60 @@
         "reviewed_on": "2026-12-29",
         "note": "Wikivoyage 与公开拉萨导览核实开放时段（偏上午）与50元参考票价。"
       }
+    },
+    {
+      "id": "pl_ls_gonggar_airport",
+      "city": "lhasa",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "拉萨贡嘎国际机场（LXA·入藏函核验航空门户）",
+      "name_en": "Lhasa Gonggar International Airport (LXA — 3,570m)",
+      "aliases_zh": [
+        "拉萨机场",
+        "贡嘎机场",
+        "LXA"
+      ],
+      "aliases_en": [
+        "Gonggar Airport",
+        "LXA Airport"
+      ],
+      "address_zh": "西藏自治区山南市贡嘎县甲竹林镇（拉萨市区西南约60余公里，经机场高速约1-1.5小时）",
+      "address_en": "Gyazuling Town, Gonggar County, Shannan (~60 km southwest of downtown Lhasa), Tibet Autonomous Region",
+      "address_source": null,
+      "district_zh": "贡嘎县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.gov.uk/foreign-travel-advice/china/regional-risks"
+        ]
+      },
+      "official_url": "https://www.gov.uk/foreign-travel-advice/china/regional-risks",
+      "sources": [
+        "https://www.gov.uk/foreign-travel-advice/china/regional-risks"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "直飞入藏海拔攀升极快，抵拉萨当天切记仅安排入住休息、补充温水、避免饮酒与剧烈活动。",
+      "hub_type": "airport",
+      "code": "LXA",
+      "terminals": null,
+      "to_city_zh": null,
+      "to_city_en": null,
+      "foreigner_tips_zh": null,
+      "foreigner_tips_en": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      },
+      "isolation_reason": "foreign_advisory_only_gov_uk_removed",
+      "source_file": "lhasa.v1.json"
     },
     {
       "source_file": "places-new/scenic-towns-and-highlands/lhasa.v1.json",
@@ -17042,6 +17465,70 @@
         "reviewed_on": "2026-12-29",
         "note": "社区美食反馈与 Wikivoyage 平遥背景核实南大街高口碑晋菜与代表菜品，标注 S3。"
       }
+    },
+    {
+      "id": "pl_py_jings_residence",
+      "city": "pingyao",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "平遥锦宅（明清古院设计精品酒店）",
+      "name_en": "Jing's Residence Pingyao",
+      "aliases_zh": [
+        "锦宅",
+        "平遥锦宅酒店"
+      ],
+      "aliases_en": [
+        "Jings Residence"
+      ],
+      "address_zh": "山西省晋中市平遥古城东大街16号",
+      "address_en": "16 East Street, Pingyao Ancient City, Jinzhong, Shanxi",
+      "address_source": "official",
+      "district_zh": "平遥县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://www.secret-retreats.com/hotels/greater-china/pingyao-shanxi/jings-residence"
+        ]
+      },
+      "official_url": "https://www.secret-retreats.com/hotels/greater-china/pingyao-shanxi/jings-residence",
+      "sources": [
+        "https://www.secret-retreats.com/hotels/greater-china/pingyao-shanxi/jings-residence"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "注：酒店独立域名 jingsresidence.com 为 HTTP，已选用 HTTPS Secret Retreats 官方联盟页作为主源；price_band 留 null。",
+      "subcategory": "boutique_courtyard",
+      "intro_short_zh": "260年清代晋商老宅修缮的顶流设计院落酒店，外宾口碑第一。",
+      "intro_short_en": "Secret Retreats heritage boutique hotel inside a 260-year-old Qing merchant mansion.",
+      "intro_long_zh": "隐匿于平遥古城东大街16号、距市楼与南大街仅数步之遥，由一座清代丝绸商贾四合院以极简当代东方美学重塑，保留雕花垂花门、灰砖影壁与静谧竹庭，同时升级现代卫浴、地暖与高标准隔音。隶属 Secret Retreats 国际精品酒店联盟，英语接待流畅，可代为安排高铁接站、双林寺与王家大院包车。",
+      "intro_long_en": "Tucked behind an understated doorway at 16 East Street inside the ancient walls, Jing's Residence restores a 260-year-old Qing silk merchant's courtyard house with minimalist luxury, modern heating, a serene courtyard restaurant, and fluent English concierge services under the Secret Retreats collection.",
+      "star": null,
+      "price_band": null,
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": true,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": "Secret Retreats 国际联盟精品古院，流利英文管家与外宾专属行程礼宾",
+        "international_brand": "Secret Retreats",
+        "evidence_zh": "Secret Retreats 官网与锦宅官网确认东大街16号清代古院及全英文外宾服务",
+        "evidence": [
+          "https://www.secret-retreats.com/hotels/greater-china/pingyao-shanxi/jings-residence"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      },
+      "isolation_reason": "affiliate_booking_alliance_only_secret_retreats",
+      "source_file": "pingyao.v1.json"
     },
     {
       "source_file": "places-new/gba-and-hidden-gems/pingyao.v1.json",
@@ -22340,6 +22827,74 @@
       }
     },
     {
+      "id": "pl_urc_grand_bazaar",
+      "city": "urumqi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "新疆国际大巴扎",
+      "name_en": "Xinjiang International Grand Bazaar",
+      "aliases_zh": [
+        "乌鲁木齐国际大巴扎",
+        "二道桥大巴扎"
+      ],
+      "aliases_en": [
+        "Urumqi Grand Bazaar",
+        "Erdaoqiao Grand Bazaar"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市天山区解放南路8号（二道桥片区）",
+      "address_en": "8 Jiefang South Road (Erdaoqiao), Tianshan District, Urumqi, Xinjiang",
+      "address_source": "official",
+      "district_zh": "天山区",
+      "nearest_metro": {
+        "station_zh": "二道桥",
+        "station_en": "Erdaoqiao",
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml"
+        ]
+      },
+      "official_url": "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml",
+      "sources": [
+        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "入口安检需配合开包查验并携带护照原件；请理性比价购买干果、藏红花等特产，避免街边强行推销。",
+      "subcategory": "landmark",
+      "hours_zh": "街区全天免费开放；商铺与美食街一般 10:00-22:00 营业（夏夜常延时）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "街区免费开放；丝绸之路观光塔登塔及歌舞宴艺厅另购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "标志性西域建筑地标与丝路手工艺集市，地铁1号线二道桥站直达。",
+      "intro_short_en": "Monumental Islamic-style bazaar square with crafts, dried fruits, and Silk Road Tower.",
+      "intro_long_zh": "坐落于天山区解放南路8号的新疆国际大巴扎集浓郁西域穹顶建筑、丝绸之路观光塔、民族乐器、艾德莱斯绸、干果特产与广场麦西热甫歌舞于一体。街区免费游览，购买干果手信建议多比价或步行至邻近的领馆巷与和田二街觅食更地道实惠。",
+      "intro_long_en": "Right outside Metro Line 1's Erdaoqiao station at 8 Jiefang South Road, the Grand Bazaar anchors downtown Urumqi with terracotta domes, the 80-meter Silk Road Tower, traditional crafts, and lively evening squares. Entry is free; compare prices when buying souvenirs and head to nearby Lingguan Alley or Hetian 2nd Street for local eats.",
+      "visit_minutes": 120,
+      "best_time_zh": "傍晚至日落后亮灯时段氛围最热烈，随后步行逛附近和田二街或领馆巷",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      },
+      "isolation_reason": "airline_tourism_guide_only_csair",
+      "source_file": "urumqi.v1.json"
+    },
+    {
       "source_file": "places-new/frontier-coastal-north/urumqi.v1.json",
       "isolation_reason": "non_official_layer:community_experience:S3",
       "id": "pl_urc_hetian_second_street",
@@ -22400,6 +22955,68 @@
         "reviewed_on": "2026-12-29",
         "note": "国泰航空新疆美食专题与Wikivoyage核实和田二街美食夜游体验，标S3社区经验。"
       }
+    },
+    {
+      "id": "pl_urc_hongshan_park",
+      "city": "urumqi",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "红山公园",
+      "name_en": "Hongshan Park (Red Hill Park)",
+      "aliases_zh": [
+        "乌鲁木齐红山公园",
+        "红山塔"
+      ],
+      "aliases_en": [
+        "Red Hill Park Urumqi"
+      ],
+      "address_zh": "新疆维吾尔自治区乌鲁木齐市水磨沟区红山路（红山公园正门）",
+      "address_en": "Hongshan Road, Shuimogou District, Urumqi, Xinjiang",
+      "address_source": null,
+      "district_zh": "水磨沟区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml"
+        ]
+      },
+      "official_url": "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml",
+      "sources": [
+        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "注意乌鲁木齐与北京虽同用北京时间，但日出日落较内地晚约2小时，夏季观赏日落请按21:00-22:00规划。",
+      "subcategory": "park",
+      "hours_zh": "夏季约 08:00-22:00；冬季约 09:00-21:00（具体以园方公示为准）",
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": false,
+        "price_cny": 0,
+        "closed_weekdays": [],
+        "booking_channel_zh": "公园大门免费开放；园内远眺楼等个别小景点另行收费",
+        "booking_url": null
+      },
+      "intro_short_zh": "乌鲁木齐象征红砂岩山体公园，登红山塔俯瞰城景遥望博格达雪峰。",
+      "intro_short_en": "Iconic red-sandstone hilltop park overlooking Urumqi and distant Bogda Peak on clear days.",
+      "intro_long_zh": "因山体呈独特紫红色砂砾岩而得名的红山公园是乌鲁木齐的精神地标。免费入园后轻松登阶可达清代九级青砖红山塔、林则徐雕像与悬崖观景平台，天气晴朗时可同时框下现代化乌鲁木齐城景与天际线上皑皑的博格达雪山。",
+      "intro_long_en": "Named for its dramatic reddish sandstone ridge rising over downtown, free-entry Hongshan Park leads past a Qing-era nine-story pagoda and Lin Zexu statue to sweeping lookouts over Urumqi—and snow-capped Bogda Peak on clear afternoons.",
+      "visit_minutes": 90,
+      "best_time_zh": "晴朗傍晚日落前登顶赏雪山晚霞与城市华灯（新疆夏夜日落常在21:30后）",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      },
+      "isolation_reason": "airline_tourism_guide_only_csair",
+      "source_file": "urumqi.v1.json"
     },
     {
       "source_file": "places-new/frontier-coastal-north/urumqi.v1.json",
@@ -30313,6 +30930,69 @@
         "reviewed_on": "2026-12-29",
         "note": "Wikivoyage 与官方通告交叉核实淡旺季35/70元门票、按车型120/180元自驾新制及日限1万辆在线预约，坐标留 null。"
       }
+    },
+    {
+      "id": "pl_yn_yin",
+      "city": "yining",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "伊宁机场",
+      "name_en": "Yining Airport",
+      "aliases_zh": [
+        "伊犁伊宁机场"
+      ],
+      "aliases_en": [
+        "YIN Airport"
+      ],
+      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市飞机场路（距市区仅约5公里）",
+      "address_en": "Feijichang Road (~5 km north of downtown), Yining, Ili, Xinjiang",
+      "address_source": null,
+      "district_zh": "伊宁市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Yining2/1cgg075l2antc.shtml"
+        ]
+      },
+      "official_url": "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Yining2/1cgg075l2antc.shtml",
+      "sources": [
+        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Yining2/1cgg075l2antc.shtml"
+      ],
+      "checked_on": "2026-12-29",
+      "confidence": "high",
+      "notes": "无支持HTTPS的独立机场商业门户，航线及国际口岸时刻请以承运航司实时公告为准。",
+      "hub_type": "airport",
+      "code": "YIN",
+      "terminals": null,
+      "to_city_zh": [
+        "打车或网约车前往六星街、喀赞其或市中心酒店仅需约10-15分钟。",
+        "航站楼外可乘公交3路等线路前往市区主要路段。"
+      ],
+      "to_city_en": [
+        "Taxis or ride-hailing take only 10-15 minutes to Liuxing Street, Kazanqi, or downtown hotels.",
+        "City Bus 3 connects the airport road with central Yining."
+      ],
+      "foreigner_tips_zh": [
+        "飞抵伊宁省去乌鲁木齐至伊宁5-6小时车程，是直奔赛里木湖、喀拉峻与那拉提的最省时方案。",
+        "疆内机场安检严格，请务必提前2小时抵达并携护照原件值机。"
+      ],
+      "foreigner_tips_en": [
+        "Flying into YIN saves 5-6 hours overland from Urumqi when prioritizing Ili grasslands.",
+        "Arrive at least 2 hours early for Xinjiang airport security and passport inspection."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "kb-ingest-batch4",
+        "reviewed_on": "2026-12-29",
+        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
+      },
+      "isolation_reason": "airline_tourism_guide_only_csair",
+      "source_file": "yining.v1.json"
     },
     {
       "source_file": "places-new/coastal-culture-and-trade/yiwu.v1.json",

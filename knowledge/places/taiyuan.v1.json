@@ -90,11 +90,10 @@
           "https://app.xinhuanet.com/news/article.html?articleId=13a08874447a82ab6cbe02529061965d"
         ]
       },
-      "official_url": "https://app.xinhuanet.com/news/article.html?articleId=13a08874447a82ab6cbe02529061965d",
+      "official_url": null,
       "sources": [
         "https://app.xinhuanet.com/news/article.html?articleId=13a08874447a82ab6cbe02529061965d",
-        "https://www.thepaper.cn/newsDetail_forward_34082684",
-        "http://www.sx.xinhuanet.com/shanxiold/lytd/tsjd/051c01.htm"
+        "https://www.sx.xinhuanet.com/shanxiold/lytd/tsjd/051c01.htm"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -218,10 +217,10 @@
           "https://www.news.cn/culture/20241030/c132b131b6964134b41a96dda9175cf1/c.html"
         ]
       },
-      "official_url": "https://www.news.cn/culture/20241030/c132b131b6964134b41a96dda9175cf1/c.html",
+      "official_url": null,
       "sources": [
         "https://www.news.cn/culture/20241030/c132b131b6964134b41a96dda9175cf1/c.html",
-        "http://www.xinhuanet.com/culture/20231221/c59ac49303394e158c2f0b6ceb8784d7/c.html"
+        "https://www.xinhuanet.com/culture/20231221/c59ac49303394e158c2f0b6ceb8784d7/c.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -342,7 +341,7 @@
           "https://jp.news.cn/20240707/2a631a6df2d54083b3cfaf4c2ce0fe6a/c.html"
         ]
       },
-      "official_url": "https://jp.news.cn/20240707/2a631a6df2d54083b3cfaf4c2ce0fe6a/c.html",
+      "official_url": null,
       "sources": [
         "https://jp.news.cn/20240707/2a631a6df2d54083b3cfaf4c2ce0fe6a/c.html"
       ],
@@ -404,7 +403,7 @@
           "https://jp.news.cn/20240707/2a631a6df2d54083b3cfaf4c2ce0fe6a/c.html"
         ]
       },
-      "official_url": "https://jp.news.cn/20240707/2a631a6df2d54083b3cfaf4c2ce0fe6a/c.html",
+      "official_url": null,
       "sources": [
         "https://jp.news.cn/20240707/2a631a6df2d54083b3cfaf4c2ce0fe6a/c.html",
         "http://www.jccq.gov.cn/mobile/zwzx_mobile/sxyw_mobile/202504/t20250415_2129672.shtml"
@@ -474,7 +473,7 @@
       "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
       "sources": [
         "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
-        "http://www.news.cn/local/20250222/4c29306374be4a4f8b8a6ba8f51ecb81/c.html"
+        "https://www.news.cn/local/20250222/4c29306374be4a4f8b8a6ba8f51ecb81/c.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -541,7 +540,7 @@
       "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
       "sources": [
         "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
-        "http://www.news.cn/local/20250222/4c29306374be4a4f8b8a6ba8f51ecb81/c.html"
+        "https://www.news.cn/local/20250222/4c29306374be4a4f8b8a6ba8f51ecb81/c.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -604,13 +603,12 @@
         "foreign_cards": null,
         "english_service": true,
         "evidence": [
-          "https://www.csair.com/sg/zh/tourguide/airport_service/airports_info/domestic/1chfcgb8pcac5.shtml"
+          "https://www.news.cn/local/20250222/4c29306374be4a4f8b8a6ba8f51ecb81/c.html"
         ]
       },
-      "official_url": "https://www.csair.com/sg/zh/tourguide/airport_service/airports_info/domestic/1chfcgb8pcac5.shtml",
+      "official_url": null,
       "sources": [
-        "https://www.csair.com/sg/zh/tourguide/airport_service/airports_info/domestic/1chfcgb8pcac5.shtml",
-        "http://www.news.cn/local/20250222/4c29306374be4a4f8b8a6ba8f51ecb81/c.html"
+        "https://www.news.cn/local/20250222/4c29306374be4a4f8b8a6ba8f51ecb81/c.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",

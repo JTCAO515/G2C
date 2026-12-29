@@ -361,7 +361,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://news.cnnb.com.cn/system/2024/05/17/030586953.shtml",
+      "official_url": null,
       "sources": [
         "https://news.cnnb.com.cn/system/2024/05/17/030586953.shtml"
       ],
@@ -777,7 +777,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://news.cnnb.com.cn/system/2017/05/17/008636267.shtml",
+      "official_url": null,
       "sources": [
         "https://news.cnnb.com.cn/system/2017/05/17/008636267.shtml",
         "https://news.cnnb.com.cn/system/2024/05/16/030586754.shtml"
@@ -919,7 +919,7 @@
       "confidence": "high",
       "notes": "严守 ADR-0018 官方渠道优先（partner_links: false, official_only: true）；天一阁主门通用地址为天一街10号（部分旧文献记为天一街5号），5A景区管委会登记地址为长春路92号；切记周一上午闭馆、下午13:30开园。",
       "subcategory": "museum",
-      "hours_zh": "5月-10月08:30-17:30（17:00停售）；11月-次年4月08:30-17:00（16:30停售）；每周一上午闭馆，13:30起开放（法定节假日除外）",
+      "hours_zh": "5月-10月08:30-17:30（17:00停售）；11月-次年4月08:30-17:00（16:30停售）；每周一上午维护，13:30起开放（法定节假日全天开放）",
       "hours_source": null,
       "ticket": {
         "booking": "recommended",

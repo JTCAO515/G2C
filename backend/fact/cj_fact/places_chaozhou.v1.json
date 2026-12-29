@@ -30,7 +30,7 @@
           "https://pc.nfnews.com/88/4267073.html"
         ]
       },
-      "official_url": "https://pc.nfnews.com/88/4267073.html",
+      "official_url": null,
       "sources": [
         "https://pc.nfnews.com/88/4267073.html"
       ],
@@ -79,7 +79,7 @@
           "https://www.chaozhoudaily.com/content/202409/02/c25947502.html"
         ]
       },
-      "official_url": "https://www.chaozhoudaily.com/content/202409/02/c25947502.html",
+      "official_url": null,
       "sources": [
         "https://www.chaozhoudaily.com/content/202409/02/c25947502.html",
         "https://www.prdculture.org.cn/ygawlzxw/bwgk/202603/455cd608068e4884854855077107971a.shtml"
@@ -141,7 +141,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://culture.southcn.com/node_b02a77b893/c033644f7c.shtml",
+      "official_url": null,
       "sources": [
         "https://culture.southcn.com/node_b02a77b893/c033644f7c.shtml"
       ],
@@ -213,7 +213,7 @@
       "intro_short_zh": "洲际集团旗下韩江一线江景五星级国际品牌酒店，隔江遥望古城与广济桥。",
       "intro_short_en": "IHG riverside upscale hotel on the east bank of the Han River.",
       "intro_long_zh": "位于湘桥区韩江大桥东桥头北侧的潮州腾瑞皇冠假日酒店由洲际酒店集团（IHG）运营管理，配备餐厅、健身中心、泳池及完善的会议休闲设施。相比古城内空间紧凑且车辆限行的传统民宿，该酒店兼具宽敞江景视野、便捷打车上下客条件与成熟的国际化外宾接待标准，跨过韩江大桥或打车短程即可轻松往返牌坊街、广济桥与韩文公祠。",
-      "intro_long_en": "Managed by IHG Hotels & Resorts on the east bank just north of the Hanjiang River Bridge, Crowne Plaza Chaozhou Riverside combines modern international hospitality with sweeping river and old-town skyline views. Unlike tiny guesthouses tucked inside vehicle-restricted ancient alleys, it offers effortless taxi drop-off, English-capable international brand service, dining, pool, and fitness facilities—with Guangji Bridge.",
+      "intro_long_en": "Managed by IHG Hotels & Resorts on the east bank just north of the Hanjiang River Bridge, Crowne Plaza Chaozhou Riverside combines modern international hospitality with sweeping river and old-town skyline views. Unlike tiny guesthouses inside car-restricted alleys, it offers easy taxi drop-off, English-capable service, dining, pool, and fitness facilities just minutes from Guangji Bridge.",
       "star": null,
       "price_band": null,
       "hotel_class": null,
@@ -430,7 +430,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://culture.southcn.com/node_b02a77b893/c033644f7c.shtml",
+      "official_url": null,
       "sources": [
         "https://culture.southcn.com/node_b02a77b893/c033644f7c.shtml"
       ],
@@ -481,7 +481,7 @@
         "Huang Jilue Ancestral Hall"
       ],
       "address_zh": "广东省潮州市湘桥区义安路铁巷(近牌坊街)",
-      "address_en": "2 Tiexiang Lane, Yi'an Road, Xiangqiao District, Chaozhou, Guangdong",
+      "address_en": "Tiexiang Lane, Yi'an Road, Xiangqiao District, Chaozhou, Guangdong",
       "address_source": null,
       "district_zh": "湘桥区",
       "nearest_metro": null,
@@ -491,7 +491,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://tv.cctv.com/2022/05/31/VIDEk1nrAQxbDl4uYwqXtM5J220531.shtml",
+      "official_url": null,
       "sources": [
         "https://tv.cctv.com/2022/05/31/VIDEk1nrAQxbDl4uYwqXtM5J220531.shtml",
         "https://culture.southcn.com/node_b02a77b893/c033644f7c.shtml"
@@ -513,7 +513,7 @@
         "booking_url": null
       },
       "intro_short_zh": "被誉为「潮州木雕第一绝」的清光绪年间宗祠，金漆多层镂通木雕震撼夺目。",
-      "intro_short_en": "Compact Qing-dynasty ancestral hall celebrated as the undisputed pinnacle of gilded.",
+      "intro_short_en": "Compact Qing ancestral hall celebrated as the pinnacle of gilded woodcarving.",
       "intro_long_zh": "建于清光绪十三年（1887年）的己略黄公祠虽仅两进院落，却是全国重点文物保护单位与公认的「潮州木雕第一绝」。步入拜亭与梁架之间，抬头满目皆是采用多层镂通雕、贴金漆画工艺精琢而成的《三国》《水浒》《郭子仪拜寿》等戏曲故事与瑞兽花卉，同时汇聚石雕、砖雕与嵌瓷工艺。体量不大却极耐细看，距牌坊街步行仅数分钟，强烈推荐给热爱中国古典工艺与摄影的国际游客。",
       "intro_long_en": "Tucked inside a quiet lane off Yi'an Road and completed in 1887, Jilue Huang Ancestral Hall is tiny in footprint yet monumental in craftsmanship—widely hailed as the supreme masterpiece of Chaozhou woodcarving. Look up at the roof beams and brackets to marvel at astonishing multi-tiered, open-work gilded carvings depicting classical operas, mythical beasts, and floral motifs, paired with refined stone carving and inlaid porcelain.",
       "visit_minutes": 40,
@@ -543,7 +543,7 @@
         "Kaiyuan Temple Chaozhou"
       ],
       "address_zh": "广东省潮州市湘桥区开元路(近牌坊街)",
-      "address_en": "32 Kaiyuan Road, Xiangqiao District, Chaozhou, Guangdong",
+      "address_en": "Kaiyuan Road, Xiangqiao District, Chaozhou, Guangdong",
       "address_source": null,
       "district_zh": "湘桥区",
       "nearest_metro": null,

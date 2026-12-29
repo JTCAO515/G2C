@@ -482,13 +482,13 @@
         "closed_weekdays": [
           1
         ],
-        "booking_channel_zh": "官网/官方微信/支付宝提前5天（不含当天）每晚20:00实名预约，支持护照",
+        "booking_channel_zh": "官网/官方微信/支付宝提前7天每晚20:00实名预约，支持护照",
         "booking_url": "https://www.hnmuseum.com/en"
       },
-      "intro_short_zh": "免费必看两千年前马王堆汉墓辛追夫人与素纱单衣，提前5天20:00官方实名抢票。",
-      "intro_short_en": "Free world-class museum of Mawangdui Han Tombs & Lady Dai; book 5d ahead at 20:00.",
-      "intro_long_zh": "中国顶级国家一级博物馆，坐落于东风路50号烈士公园旁。镇馆核心“长沙马王堆汉墓陈列”展出2100余年前惊世保存的辛追夫人湿尸、重仅49克的素纱单衣、T形帛画与漆器珍宝，另设“湖南人——三湘历史文化陈列”。基本陈列全程免费，须提前5天（不含当天）于每晚20:00通过官方渠道以护照实名预约，入馆务必携带护照原件。",
-      "intro_long_en": "Changsha's top cultural highlight displays the 2,100-year-old Mawangdui Han Dynasty Tombs—including preserved Lady Dai (Xin Zhui), the 49-gram gauze gown, T-shaped silk banner, and lacquerware. Permanent galleries are strictly FREE via official channels only: book 5 days ahead (excluding visit day) at 20:00 Beijing Time using your passport, and bring the original passport for entry (closed Mondays).",
+      "intro_short_zh": "免费必看两千年前马王堆汉墓辛追夫人与素纱单衣，提前7天20:00官方实名抢票。",
+      "intro_short_en": "Free world-class museum of Mawangdui Han Tombs & Lady Dai; book 7d ahead at 20:00.",
+      "intro_long_zh": "中国顶级国家一级博物馆，坐落于东风路50号烈士公园旁。镇馆核心“长沙马王堆汉墓陈列”展出2100余年前惊世保存的辛追夫人湿尸、重仅49克的素纱单衣、T形帛画与漆器珍宝，另设“湖南人——三湘历史文化陈列”。基本陈列全程免费，须提前7天于每晚20:00通过官方渠道以护照实名预约，入馆务必携带护照原件。",
+      "intro_long_en": "Changsha's top cultural highlight displays the 2,100-year-old Mawangdui Han Dynasty Tombs—including preserved Lady Dai (Xin Zhui), the 49-gram gauze gown, T-shaped silk banner, and lacquerware. Permanent galleries are strictly FREE via official channels only: book 7 days ahead at 20:00 Beijing Time using your passport, and bring the original passport for entry (closed Mondays).",
       "visit_minutes": 180,
       "best_time_zh": "周二至周五09:00首场入馆直奔三楼马王堆展厅；若遇周一闭馆可先去长沙简牍博物馆",
       "location": null,

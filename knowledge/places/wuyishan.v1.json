@@ -150,7 +150,7 @@
           "https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202407/t20240709_6480849.htm"
         ]
       },
-      "official_url": "https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202407/t20240709_6480849.htm",
+      "official_url": null,
       "sources": [
         "https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202407/t20240709_6480849.htm"
       ],
@@ -227,8 +227,8 @@
         "booking_channel_zh": "“中国武夷山”官方微信公众号/小程序实名预约（常态免大门票期须购景区观光车票：1日约70元至3日约95元；九曲溪竹筏另购）",
         "booking_url": null
       },
-      "intro_short_zh": "世界文化自然双遗产与中国首批国家公园，以“碧水丹山”丹霞奇峰",
-      "intro_short_en": "A UNESCO Mixed Heritage site and National Park celebrated for red Danxia sandstone.",
+      "intro_short_zh": "世界文化自然双遗产与中国首批国家公园，以“碧水丹山”丹霞奇峰闻名。",
+      "intro_short_en": "UNESCO Mixed Heritage site and National Park famed for red Danxia sandstone cliffs.",
       "intro_long_zh": "武夷山于1999年入选《世界遗产名录》，并被列入中国首批国家公园，保存着同纬度面积最大、最完整的中亚热带原生森林生态系统。主景区涵盖天游峰、九曲溪、武夷宫、大红袍、水帘洞、一线天与虎啸岩等精华片区，内部禁行社会车辆，必须凭实名证件购景区环保观光车通票串联游览。",
       "intro_long_en": "Inscribed by UNESCO in 1999, Mount Wuyi protects one of the most intact subtropical forest ecosystems at its latitude alongside dramatic Danxia cliffs and the historical cradle of Zhu Xi's Neo-Confucianism. Private vehicles are banned inside the core scenic area; visitors ride mandatory eco-shuttle buses linking Tianyou Peak, Nine-Bend River, Wuyi Palace, and the Da Hong Pao tea cliffs.",
       "visit_minutes": 480,
@@ -289,7 +289,7 @@
         "booking_url": null
       },
       "intro_short_zh": "“武夷第一胜地”，沿绝壁攀登八百余级石阶至顶，可俯瞰九曲溪大拐弯与云海群峰。",
-      "intro_short_en": "Known as the premier viewpoint of Mount Wuyi, rewarding a steep climb of 800+ cliffside.",
+      "intro_short_en": "Premier viewpoint of Mount Wuyi, rewarding an 800-step cliff climb with river views.",
       "intro_long_zh": "天游峰独出群峰、三面环水，明代旅行家徐霞客赞其“不临溪而能尽九溪之胜”。游客可从南入口乘景区环保车抵天游峰站点，沿依崖开凿的石阶拾级而上（单行上山、后山下山），登顶一览亭即可将碧绿如带的九曲溪竹筏与丹霞绝壁尽收眼底，雨后初晴更易邂逅云海奇观。",
       "intro_long_en": "Rising sheer above the Sixth Bend, Tianyou Peak earned praise from Ming geographer Xu Xiake for commanding the entire river panorama without descending to the water. Climbing more than 800 steep sandstone steps leads to the summit pavilion overlooking bamboo rafts drifting far below and misty peaks stretching to the horizon.",
       "visit_minutes": 150,

@@ -989,7 +989,7 @@
       "confidence": "high",
       "notes": "部分传统小吃摊仅收现金（澳门元/港币），建议随身备少量现钞。",
       "subcategory": "street",
-      "hours_zh": "街区全天免费开放（官也街商户多为10:00-21:00；周边展馆逢周一闭馆）",
+      "hours_zh": "街区全天免费开放（官也街商户多为10:00-21:00；周边个别展馆一般周二至周日开放）",
       "hours_source": null,
       "ticket": {
         "booking": "none",
@@ -1056,7 +1056,7 @@
       "confidence": "high",
       "notes": "澳门元/港币计价（成人MOP/HKD 288、儿童208，茶屋另加58），price_cny 留 null；特定周三闭馆请先查日历。",
       "subcategory": "interactive",
-      "hours_zh": "每日11:00-19:00（18:15最后入场；特定周三闭馆维护，出发前须查官网开放日历）",
+      "hours_zh": "每日11:00-19:00（18:15最后入场；个别周三例行维护休展，出发前须查官网开放日历）",
       "hours_source": "https://www.venetianmacao.com/entertainment/teamlab.html",
       "intro_short_zh": "威尼斯人5,000㎡巨型沉浸式数字艺术空间，含漂浮花花园。",
       "intro_short_en": "5,000 sqm immersive digital art museum inside The Venetian Macao (MOP/HKD 288 adult).",

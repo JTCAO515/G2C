@@ -18,7 +18,7 @@
         "Eight-Character Bridge"
       ],
       "address_zh": "浙江省绍兴市越城区八字桥直街附近",
-      "address_en": "Near No. 11 Baziqiao Straight Street, Yuecheng District, Shaoxing, Zhejiang",
+      "address_en": "Near Baziqiao Straight Street, Yuecheng District, Shaoxing, Zhejiang",
       "address_source": null,
       "district_zh": "越城区",
       "nearest_metro": null,
@@ -50,7 +50,7 @@
         "booking_url": null
       },
       "intro_short_zh": "南宋始建、跨越三河交汇处的“中国古代立交桥”",
-      "intro_short_en": "Southern Song multi-directional stone bridge spanning three converging canals—an.",
+      "intro_short_en": "Southern Song multi-directional stone bridge spanning three converging canals.",
       "intro_long_zh": "八字桥始建于南宋，巧妙以两桥斜接呈“八”字形跨越三条汇合河道，同时连通多条陆路巷道，被建筑史学家誉为中国现存最早的古代立交桥。周边片区属于联合国教科文组织世界遗产中国大运河浙东运河段，保留极浓的枕河人家风貌。",
       "intro_long_en": "Built during the Southern Song dynasty where three narrow canals intersect, Bazi Bridge links multiple alleys and waterways via angled ramps and dual spans, earning renown as China's earliest surviving urban overpass. Part of the UNESCO-listed Eastern Zhejiang section of the Grand Canal, the surrounding lanes remain deeply residential.",
       "visit_minutes": 60,
@@ -164,7 +164,7 @@
         "booking_url": "https://www.sxlanting.com/guide/play.html"
       },
       "intro_short_zh": "东晋“书圣”王羲之曲水流觞并写就“天下第一行书”《兰亭集序》的书法圣地",
-      "intro_short_en": "Bamboo-shaded sanctuary of Chinese calligraphy where Wang Xizhi composed the immortal.",
+      "intro_short_en": "Bamboo-shaded calligraphy sanctuary where Wang Xizhi composed his famed Preface.",
       "intro_long_zh": "兰亭坐落于会稽山麓的茂林修竹间，因东晋永和九年王羲之邀名士修禊曲水流觞、挥毫写成《兰亭集序》而享誉东亚文化圈。园内留存鹅池碑、御碑亭、流觞亭及兰亭书法博物馆，环境静谧疏朗，极具东方文人园林意境。",
       "intro_long_en": "Nestled among lush bamboo groves southwest of central Shaoxing, Orchid Pavilion is revered across East Asia as the birthplace of Wang Xizhi's masterwork calligraphy 'Lanting Ji Xu.' Visitors stroll past the Goose Pond stele, Imperial Stele Pavilion, winding drinking stream, and the Calligraphy Museum.",
       "visit_minutes": 120,
@@ -196,7 +196,7 @@
         "Lu Xun Former Residence"
       ],
       "address_zh": "浙江省绍兴市越城区鲁迅中路",
-      "address_en": "No. 241 Luxun Middle Road, Yuecheng District, Shaoxing, Zhejiang",
+      "address_en": "Luxun Middle Road, Yuecheng District, Shaoxing, Zhejiang",
       "address_source": null,
       "district_zh": "越城区",
       "nearest_metro": {
@@ -229,8 +229,8 @@
         "booking_channel_zh": "“绍兴市文旅集团”/“绍兴鲁迅纪念馆”官方微信公众号或“游浙里”免费实名预约",
         "booking_url": null
       },
-      "intro_short_zh": "中国现代文学巨匠鲁迅的出生地与成长街区，完整保存鲁迅故居、百草园",
-      "intro_short_en": "Preserved Qing-era canal neighborhood and childhood home of China's greatest modern.",
+      "intro_short_zh": "中国现代文学巨匠鲁迅的成长街区，完整保存鲁迅故居、百草园与三味书屋。",
+      "intro_short_en": "Preserved Qing-era canal neighborhood and childhood home of writer Lu Xun.",
       "intro_long_zh": "鲁迅故里位于绍兴越城区鲁迅中路，地铁1号线直达。街区完整保留了鲁迅祖居、故居、百草园、三味书屋及鲁迅纪念馆等核心遗存，再现《从百草园到三味书屋》《孔乙己》笔下的晚清江南水乡风貌，免费开放但旺季务必提前实名预约。",
       "intro_long_en": "Directly accessible via Shaoxing Metro Line 1, Lu Xun Native Place preserves the late-Qing residential compounds, courtyard garden (Baicao Garden), private schoolhouse (Sanwei Study), and museum dedicated to China's seminal 20th-century author. Entry is free with mandatory real-name time-slot reservation.",
       "visit_minutes": 150,
@@ -296,8 +296,8 @@
         "booking_channel_zh": "“绍兴博物馆”官方微信公众号免费实名预约",
         "booking_url": null
       },
-      "intro_short_zh": "坐落府山南麓的国家一级博物馆，精粹呈现古越国青铜器、越窑青瓷",
-      "intro_short_en": "Municipal museum at the foot of Fushan Hill showcasing Ancient State of Yue bronzes.",
+      "intro_short_zh": "坐落府山南麓的国家一级博物馆，精粹呈现古越国青铜器与越窑青瓷。",
+      "intro_short_en": "Municipal museum below Fushan Hill showcasing Ancient State of Yue bronzes & celadon.",
       "intro_long_zh": "绍兴博物馆新馆位于府山南麓偏门直街75号，紧邻越王台与仓桥直街。展陈围绕古越文明（大禹治水、越王勾践）、越窑青瓷源流及名士之乡脉络展开，是外籍游客速览绍兴2500年历史背景的理想首站。",
       "intro_long_en": "Located at the southern foot of Fushan Hill near Cangqiao Straight Street, Shaoxing Museum introduces the ancient Kingdom of Yue, early Yue-kiln celadon ceramics, and the scholarly heritage that shaped Shaoxing across 2,500 years.",
       "visit_minutes": 100,
@@ -410,8 +410,8 @@
       "subcategory": "local_cuisine",
       "hours_zh": "午市 10:30-13:30（周末节假日视客流延至约14:00）；晚市 16:30-20:30",
       "hours_source": null,
-      "intro_short_zh": "紧邻仓桥直街的绍兴菜代表餐厅，主打绍三鲜、花雕醉蟹",
-      "intro_short_en": "Popular contemporary Shaoxing restaurant near Cangqiao Straight Street serving drunken.",
+      "intro_short_zh": "紧邻仓桥直街的绍兴菜代表餐厅，主打绍三鲜、花雕醉蟹与黄酒风味。",
+      "intro_short_en": "Popular Shaoxing restaurant near Cangqiao Street serving Shaoxing wine classics.",
       "intro_long_zh": "寻宝记绍兴菜状元楼店位于越城区府山横街，毗邻仓桥直街与府山，环境融汇传统越地书院美学，菜单系统呈现花雕醉味、霉香与蒸菜等绍兴风味，适合希望在舒适环境中一次品尝多道地道绍兴名菜的旅客。",
       "intro_long_en": "Located steps from Cangqiao Straight Street, Xunbaoji's Zhuangyuanlou branch serves refined local specialties—including Huadiao drunken seafood, braised pork belly with preserved greens, and traditional soup pots—in a warmly styled courtyard dining room.",
       "cuisine_zh": null,

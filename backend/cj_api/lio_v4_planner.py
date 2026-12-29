@@ -1,4 +1,4 @@
-"""G2C v4 (Build 109 Phase 3-A) — Dual-Track Planning Engine (Tier 1 14-City Fast Track + Tier 2 Amap POI Dynamic Whitelist).
+"""G2C v4 (Build 109 Phase 3-A) — Dual-Track Planning Engine (Tier 1 100-City Fast Track + Tier 2 Amap POI Dynamic Whitelist).
 
 Implements Spec §2.1, §2.2, §4, §5, §7 Phase 3, and Adversarial Tests #01, #02, #03, #04, #21, #24, #25, #27:
 - **Zero-compromise `VERIFY_BEFORE_EMIT` iron rule**:
@@ -8,12 +8,12 @@ Implements Spec §2.1, §2.2, §4, §5, §7 Phase 3, and Adversarial Tests #01, 
   official-exclusive venue neutrality all pass atomically. If Day 1 is valid while Day 3 violates
   cross-city rules or suffers a supplier drop, the ENTIRE plan fails closed (`verified=False`,
   `verified_block_count=0`, `rendered=None`, `downgraded_to_consult=False`, Case #24).
-- **Tier 1 Fast Track (14 curated cities, 639 verified places; budget 2.5–4.5s)**:
+- **Tier 1 Fast Track (100 curated city packs / 98 prefectures; budget 2.5–4.5s)**:
   Cached, SHA-256 version-stamped read-only index over `knowledge/places/*.v1.json` +
   `knowledge/attractions/booking-rules.v1.json`. Deterministic local feasibility solver (hard
   constraints first -> soft preference ranking -> fixed tie-break order) + <=120-token compact
   candidate selection vector codec (`encode_compact_vector` / `decode_compact_vector`).
-- **Tier 2 Long-Tail & Custom Track (all-China coverage outside 14 cities or niche venues; budget 4.0–6.0s)**:
+- **Tier 2 Long-Tail & Custom Track (all-China coverage outside curated Tier 1 cities or sparse/niche venues; budget 4.0–6.0s)**:
   Injectable `AmapPoiLookupPort` strictly wrapped by `MeteringBudgetGatePort` (every outbound
   call pre-checked & reserved before hitting Amap; impossible to bypass; explicit error on failure
   with ZERO silent supplier switching or legacy-chain fallback). Concurrent fan-out populates a
@@ -868,7 +868,7 @@ class Tier1PlaceRecord:
 
 
 class Tier1CatalogIndex:
-    """Immutable, version-stamped read-only index of all 14 curated Tier 1 cities (639 places)."""
+    """Immutable, version-stamped read-only index of all 100 curated Tier 1 city packs (98 prefectures)."""
 
     def __init__(
         self,
@@ -920,7 +920,13 @@ class Tier1CatalogIndex:
         min_visits: int = 1,
         require_hub: bool = False,
     ) -> bool:
-        """True iff the curated catalog holds enough verified visitable places (and hub if needed) for a Tier 1 plan."""
+        """True iff the curated catalog holds enough verified visitable places (and hub if needed) for a Tier 1 plan.
+
+        Sparse official-hotel-only or single-attraction city packs (e.g., Hohhot CN_150100, Xining CN_630100,
+        or 1-attraction provincial capitals on multi-day itineraries) remain indexed in `self._by_city` for
+        lookup/entity grounding while returning False here so `DualTrackPlanner` routes those itineraries
+        cleanly to metered `tier2_amap` rather than failing on insufficient Tier 1 sightseeing candidates.
+        """
         try:
             ck = city_key_for_slug(city_key_or_slug)
         except ValueError:
@@ -2298,7 +2304,7 @@ def _soft_score(
 
 
 class DualTrackPlanner:
-    """Build 109 Phase 3-A Dual-Track Planning Engine (Tier 1 14-city + Tier 2 Amap POI)."""
+    """Build 109 Phase 3-A Dual-Track Planning Engine (Tier 1 100-city + Tier 2 Amap POI)."""
 
     def __init__(
         self,

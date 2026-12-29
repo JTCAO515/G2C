@@ -230,8 +230,7 @@
       },
       "official_url": "https://czjc.changzhou.gov.cn/",
       "sources": [
-        "https://czjc.changzhou.gov.cn/",
-        "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=a9nt3q7f6509b&title=%E5%B8%B8%E5%B7%9E"
+        "https://czjc.changzhou.gov.cn/"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -425,7 +424,7 @@
       "confidence": "high",
       "notes": "与天宁禅寺、红梅公园及双桂坊美食街均在步行/共享单车10分钟生活圈内，地铁文化宫站直达。",
       "subcategory": "street",
-      "hours_zh": "街区全天免费开放；内部名人故居与展馆一般周二至周日09:00-17:00（16:30停入，周一闭馆）",
+      "hours_zh": "街区全天免费开放；内部名人故居与展馆一般周二至周日09:00-17:00开放（16:30停入）",
       "hours_source": null,
       "ticket": {
         "booking": "none",

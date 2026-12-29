@@ -5,7 +5,7 @@ Implements spec §2.1, §2.2, and §8 (#01, #03, #21, #24, #27):
   projected onto a canonical entity carrying `(canonical_id, city_key, adcode, admin_parent_chain,
   geo_version, leg_no)` resolved from `CanonicalGeoRegistry`.
 - **Two-tier canonical registry**:
-  - Tier 1: All 14 curated cities (639 verified places) loaded from `knowledge/places/*.v1.json`
+  - Tier 1: All 100 curated city packs (98 GB/T 2260 prefectures) loaded from `knowledge/places/*.v1.json`
     plus bounding-box cross-checks from `knowledge/places/city-boxes.amap.json`.
   - Tier 2: Dynamic per-turn Amap POI canonical whitelist derived strictly from verified 6-digit
     PRC GB/T 2260 `adcode` + finite coordinates inside China bounds and city bounding boxes (with
@@ -665,7 +665,7 @@ class Tier2AmapPoiInput:
 
 
 class CanonicalGeoRegistry:
-    """Immutable Tier 1 (14 curated cities, 639 places) + per-turn Tier 2 Amap POI whitelist."""
+    """Immutable Tier 1 (100 curated city packs) + per-turn Tier 2 Amap POI whitelist."""
 
     def __init__(
         self,

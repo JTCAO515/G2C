@@ -20,7 +20,7 @@
         "Memorial Temple of Lord Bao"
       ],
       "address_zh": "安徽省合肥市包河区芜湖路",
-      "address_en": "No. 72 Wuhu Road, Baohe District, Hefei, Anhui",
+      "address_en": "Wuhu Road, Baohe District, Hefei, Anhui",
       "address_source": null,
       "district_zh": "包河区",
       "nearest_metro": null,
@@ -30,7 +30,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://www.cnr.cn/ah/ygkx/20240426/t20240426_526681997.shtml",
+      "official_url": null,
       "sources": [
         "https://www.cnr.cn/ah/ygkx/20240426/t20240426_526681997.shtml"
       ],
@@ -100,7 +100,7 @@
       "notes": "官方联系电话+86 551 6282 1234；外卡受理细则以凯悦官网预订页为准。",
       "subcategory": "luxury_hotel",
       "intro_short_zh": "坐落于华润大厦高层的云端奢华酒店，俯瞰天鹅湖全景并直通万象城。",
-      "intro_short_en": "A sky-high luxury hotel atop Hefei's China Resources Tower overlooking Swan Lake and.",
+      "intro_short_en": "Sky-high luxury hotel atop Hefei's China Resources Tower overlooking Swan Lake.",
       "intro_long_zh": "合肥君悦酒店占据蜀山区潜山路华润大厦43层及以上空间（空中大堂位于55层），可俯瞰天鹅湖与政务区天际线，且邻近安徽博物院蜀山馆与万象城购物中心。提供凯悦官方英文预订及国际化餐饮礼宾服务。",
       "intro_long_en": "Occupying floors 43 and above of the landmark China Resources Building with a 55th-floor sky lobby, Grand Hyatt Hefei offers sweeping views of Swan Lake, direct access to The MixC shopping mall, and polished international service close to Anhui Museum.",
       "star": null,
@@ -204,7 +204,7 @@
       "notes": "具体银行卡受理范围及接机服务以香格里拉官网实时公告为准。",
       "subcategory": "luxury_hotel",
       "intro_short_zh": "位于庐阳区的国际五星级酒店，前往老城核心景点与合肥站交通便利。",
-      "intro_short_en": "An international 5-star Shangri-La property in Luyang District with convenient access.",
+      "intro_short_en": "International 5-star Shangri-La in Luyang District with easy downtown access.",
       "intro_long_zh": "合肥香格里拉大酒店坐落于庐阳区濉溪路，毗邻老城区商圈，前往淮河路步行街、逍遥津公园与李鸿章故居均较为便捷。提供国际品牌标准的多语种接待、官方英文网站预订及全套商务康体设施。",
       "intro_long_en": "Located on Suixi Road in Luyang District, Shangri-La Hefei pairs reliable international 5-star hospitality with straightforward road access to Hefei's historic center, Huaihe Road, and Xiaoyaojin Park.",
       "star": null,
@@ -236,7 +236,7 @@
         "Tongqinglou Restaurant"
       ],
       "address_zh": "安徽省合肥市蜀山区安庆西路(长丰路店;市内另有多家分店)",
-      "address_en": "No. 366 Anqing West Road, Shushan District, Hefei, Anhui (multiple branches citywide)",
+      "address_en": "Anqing West Road, Shushan District, Hefei, Anhui (multiple branches citywide)",
       "address_source": null,
       "district_zh": "蜀山区",
       "nearest_metro": null,
@@ -259,7 +259,7 @@
       "hours_zh": "10:30-14:00，16:30-21:00（参考营业时段，各分店略有差异）",
       "hours_source": null,
       "intro_short_zh": "享誉安徽的中华老字号徽菜名店，以臭鳜鱼、红烧肉与精致点心著称。",
-      "intro_short_en": "Anhui's flagship time-honored restaurant group renowned for Mandarin fish, braised pork.",
+      "intro_short_en": "Anhui's time-honored restaurant group renowned for Mandarin fish and braised pork.",
       "intro_long_zh": "同庆楼是发源于安徽的中华老字号大型餐饮品牌，在合肥市区布局多家交通便利的门店（如长丰路店、包河万达店等）。招牌菜包括臭鳜鱼、同庆楼红烧肉与传统小笼包，就餐环境宽敞卫生，适合初尝徽菜的国际旅客。",
       "intro_long_en": "One of Anhui's most celebrated time-honored culinary brands, Tongqinglou serves refined Hui cuisine across several comfortable Hefei branches. Signature specialties include fermented Stinky Mandarin Fish (chouguiyu), braised pork belly, and handmade xiaolongbao.",
       "cuisine_zh": null,

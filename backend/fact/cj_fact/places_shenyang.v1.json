@@ -34,11 +34,11 @@
           "https://wap.lnrbxmt.com/news_details.html?id=482847"
         ]
       },
-      "official_url": "https://wap.lnrbxmt.com/news_details.html?id=482847",
+      "official_url": null,
       "sources": [
         "https://wap.lnrbxmt.com/news_details.html?id=482847",
         "https://www.lncjxy.com/dwzzb/info/1033/1095.htm",
-        "http://www.81.cn/ss_208539/jdt_208540/16487209.html"
+        "https://www.81.cn/ss_208539/jdt_208540/16487209.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -502,8 +502,7 @@
       },
       "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
       "sources": [
-        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
-        "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=a8h96rcahn1di&title=%E6%B2%88%E9%98%B3"
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -569,8 +568,7 @@
       },
       "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
       "sources": [
-        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
-        "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=a8h96rcahn1di&title=%E6%B2%88%E9%98%B3"
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -633,12 +631,11 @@
         "foreign_cards": null,
         "english_service": true,
         "evidence": [
-          "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=a8h96rcahn1di&title=%E6%B2%88%E9%98%B3"
+          "https://jtj.shenyang.gov.cn/xyfw/ky/sytxkyzjj/"
         ]
       },
-      "official_url": "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=a8h96rcahn1di&title=%E6%B2%88%E9%98%B3",
+      "official_url": null,
       "sources": [
-        "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=a8h96rcahn1di&title=%E6%B2%88%E9%98%B3",
         "https://jtj.shenyang.gov.cn/xyfw/ky/sytxkyzjj/",
         "http://epaper.lnd.com.cn/lswbepaper/pad/con/202309/28/content_207675.html"
       ],

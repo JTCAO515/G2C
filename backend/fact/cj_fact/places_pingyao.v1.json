@@ -316,68 +316,6 @@
       }
     },
     {
-      "id": "pl_py_jings_residence",
-      "city": "pingyao",
-      "category": "hotel",
-      "tier": "main",
-      "name_zh": "平遥锦宅（明清古院设计精品酒店）",
-      "name_en": "Jing's Residence Pingyao",
-      "aliases_zh": [
-        "锦宅",
-        "平遥锦宅酒店"
-      ],
-      "aliases_en": [
-        "Jings Residence"
-      ],
-      "address_zh": "山西省晋中市平遥古城东大街16号",
-      "address_en": "16 East Street, Pingyao Ancient City, Jinzhong, Shanxi",
-      "address_source": "official",
-      "district_zh": "平遥县",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": true,
-        "foreign_cards": true,
-        "english_service": true,
-        "evidence": [
-          "https://www.secret-retreats.com/hotels/greater-china/pingyao-shanxi/jings-residence"
-        ]
-      },
-      "official_url": "https://www.secret-retreats.com/hotels/greater-china/pingyao-shanxi/jings-residence",
-      "sources": [
-        "https://www.secret-retreats.com/hotels/greater-china/pingyao-shanxi/jings-residence"
-      ],
-      "checked_on": "2026-12-29",
-      "confidence": "high",
-      "notes": "注：酒店独立域名 jingsresidence.com 为 HTTP，已选用 HTTPS Secret Retreats 官方联盟页作为主源；price_band 留 null。",
-      "subcategory": "boutique_courtyard",
-      "intro_short_zh": "260年清代晋商老宅修缮的顶流设计院落酒店，外宾口碑第一。",
-      "intro_short_en": "Secret Retreats heritage boutique hotel inside a 260-year-old Qing merchant mansion.",
-      "intro_long_zh": "隐匿于平遥古城东大街16号、距市楼与南大街仅数步之遥，由一座清代丝绸商贾四合院以极简当代东方美学重塑，保留雕花垂花门、灰砖影壁与静谧竹庭，同时升级现代卫浴、地暖与高标准隔音。隶属 Secret Retreats 国际精品酒店联盟，英语接待流畅，可代为安排高铁接站、双林寺与王家大院包车。",
-      "intro_long_en": "Tucked behind an understated doorway at 16 East Street inside the ancient walls, Jing's Residence restores a 260-year-old Qing silk merchant's courtyard house with minimalist luxury, modern heating, a serene courtyard restaurant, and fluent English concierge services under the Secret Retreats collection.",
-      "star": null,
-      "price_band": null,
-      "hotel_class": "luxury",
-      "accepts_foreigners": true,
-      "foreign_service": {
-        "english_front_desk": true,
-        "foreign_guest_share": null,
-        "foreign_guest_experience": "Secret Retreats 国际联盟精品古院，流利英文管家与外宾专属行程礼宾",
-        "international_brand": "Secret Retreats",
-        "evidence_zh": "Secret Retreats 官网与锦宅官网确认东大街16号清代古院及全英文外宾服务",
-        "evidence": [
-          "https://www.secret-retreats.com/hotels/greater-china/pingyao-shanxi/jings-residence"
-        ]
-      },
-      "location": null,
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "kb-ingest-batch4",
-        "reviewed_on": "2026-12-29",
-        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
-      }
-    },
-    {
       "id": "pl_py_pingyao_railway_station",
       "city": "pingyao",
       "category": "hub",

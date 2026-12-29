@@ -69,72 +69,6 @@
       }
     },
     {
-      "id": "pl_urc_grand_bazaar",
-      "city": "urumqi",
-      "category": "attraction",
-      "tier": "main",
-      "name_zh": "新疆国际大巴扎",
-      "name_en": "Xinjiang International Grand Bazaar",
-      "aliases_zh": [
-        "乌鲁木齐国际大巴扎",
-        "二道桥大巴扎"
-      ],
-      "aliases_en": [
-        "Urumqi Grand Bazaar",
-        "Erdaoqiao Grand Bazaar"
-      ],
-      "address_zh": "新疆维吾尔自治区乌鲁木齐市天山区解放南路8号（二道桥片区）",
-      "address_en": "8 Jiefang South Road (Erdaoqiao), Tianshan District, Urumqi, Xinjiang",
-      "address_source": "official",
-      "district_zh": "天山区",
-      "nearest_metro": {
-        "station_zh": "二道桥",
-        "station_en": "Erdaoqiao",
-        "line": "1号线",
-        "exit": null
-      },
-      "foreigner_signals": {
-        "english_signage": true,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml"
-        ]
-      },
-      "official_url": "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml",
-      "sources": [
-        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml"
-      ],
-      "checked_on": "2026-12-29",
-      "confidence": "high",
-      "notes": "入口安检需配合开包查验并携带护照原件；请理性比价购买干果、藏红花等特产，避免街边强行推销。",
-      "subcategory": "landmark",
-      "hours_zh": "街区全天免费开放；商铺与美食街一般 10:00-22:00 营业（夏夜常延时）",
-      "hours_source": null,
-      "ticket": {
-        "booking": "none",
-        "passport_required": false,
-        "price_cny": 0,
-        "closed_weekdays": [],
-        "booking_channel_zh": "街区免费开放；丝绸之路观光塔登塔及歌舞宴艺厅另购票",
-        "booking_url": null
-      },
-      "intro_short_zh": "标志性西域建筑地标与丝路手工艺集市，地铁1号线二道桥站直达。",
-      "intro_short_en": "Monumental Islamic-style bazaar square with crafts, dried fruits, and Silk Road Tower.",
-      "intro_long_zh": "坐落于天山区解放南路8号的新疆国际大巴扎集浓郁西域穹顶建筑、丝绸之路观光塔、民族乐器、艾德莱斯绸、干果特产与广场麦西热甫歌舞于一体。街区免费游览，购买干果手信建议多比价或步行至邻近的领馆巷与和田二街觅食更地道实惠。",
-      "intro_long_en": "Right outside Metro Line 1's Erdaoqiao station at 8 Jiefang South Road, the Grand Bazaar anchors downtown Urumqi with terracotta domes, the 80-meter Silk Road Tower, traditional crafts, and lively evening squares. Entry is free; compare prices when buying souvenirs and head to nearby Lingguan Alley or Hetian 2nd Street for local eats.",
-      "visit_minutes": 120,
-      "best_time_zh": "傍晚至日落后亮灯时段氛围最热烈，随后步行逛附近和田二街或领馆巷",
-      "location": null,
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "kb-ingest-batch4",
-        "reviewed_on": "2026-12-29",
-        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
-      }
-    },
-    {
       "id": "pl_urc_hie_urumqi_station",
       "city": "urumqi",
       "category": "hotel",
@@ -252,66 +186,6 @@
           "https://www.hilton.com/ja/hotels/urchhhi-hilton-urumqi/hotel-location/"
         ]
       },
-      "location": null,
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "kb-ingest-batch4",
-        "reviewed_on": "2026-12-29",
-        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
-      }
-    },
-    {
-      "id": "pl_urc_hongshan_park",
-      "city": "urumqi",
-      "category": "attraction",
-      "tier": "main",
-      "name_zh": "红山公园",
-      "name_en": "Hongshan Park (Red Hill Park)",
-      "aliases_zh": [
-        "乌鲁木齐红山公园",
-        "红山塔"
-      ],
-      "aliases_en": [
-        "Red Hill Park Urumqi"
-      ],
-      "address_zh": "新疆维吾尔自治区乌鲁木齐市水磨沟区红山路（红山公园正门）",
-      "address_en": "Hongshan Road, Shuimogou District, Urumqi, Xinjiang",
-      "address_source": null,
-      "district_zh": "水磨沟区",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml"
-        ]
-      },
-      "official_url": "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml",
-      "sources": [
-        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml"
-      ],
-      "checked_on": "2026-12-29",
-      "confidence": "high",
-      "notes": "注意乌鲁木齐与北京虽同用北京时间，但日出日落较内地晚约2小时，夏季观赏日落请按21:00-22:00规划。",
-      "subcategory": "park",
-      "hours_zh": "夏季约 08:00-22:00；冬季约 09:00-21:00（具体以园方公示为准）",
-      "hours_source": null,
-      "ticket": {
-        "booking": "none",
-        "passport_required": false,
-        "price_cny": 0,
-        "closed_weekdays": [],
-        "booking_channel_zh": "公园大门免费开放；园内远眺楼等个别小景点另行收费",
-        "booking_url": null
-      },
-      "intro_short_zh": "乌鲁木齐象征红砂岩山体公园，登红山塔俯瞰城景遥望博格达雪峰。",
-      "intro_short_en": "Iconic red-sandstone hilltop park overlooking Urumqi and distant Bogda Peak on clear days.",
-      "intro_long_zh": "因山体呈独特紫红色砂砾岩而得名的红山公园是乌鲁木齐的精神地标。免费入园后轻松登阶可达清代九级青砖红山塔、林则徐雕像与悬崖观景平台，天气晴朗时可同时框下现代化乌鲁木齐城景与天际线上皑皑的博格达雪山。",
-      "intro_long_en": "Named for its dramatic reddish sandstone ridge rising over downtown, free-entry Hongshan Park leads past a Qing-era nine-story pagoda and Lin Zexu statue to sweeping lookouts over Urumqi—and snow-capped Bogda Peak on clear afternoons.",
-      "visit_minutes": 90,
-      "best_time_zh": "晴朗傍晚日落前登顶赏雪山晚霞与城市华灯（新疆夏夜日落常在21:30后）",
       "location": null,
       "rank": null,
       "review": {
@@ -619,7 +493,7 @@
       "official_url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
       "sources": [
         "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
-        "http://www.xinhuanet.com/fortune/20261115/0192a2cc897247ff936c114bbc65ee66/c.html"
+        "https://www.xinhuanet.com/fortune/20261115/0192a2cc897247ff936c114bbc65ee66/c.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -687,8 +561,7 @@
       },
       "official_url": "https://www.chinasilkmuseum.com/hzjl/info_211.aspx?itemid=27026",
       "sources": [
-        "https://www.chinasilkmuseum.com/hzjl/info_211.aspx?itemid=27026",
-        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Wulumuqi/1c295dvkokm9p.shtml"
+        "https://www.chinasilkmuseum.com/hzjl/info_211.aspx?itemid=27026"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",

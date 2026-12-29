@@ -89,7 +89,7 @@
           "https://www.chinaservicesinfo.com/s/202105/20/WS60a6432a498e7a02c6f6bdb0/confucius-museum.html"
         ]
       },
-      "official_url": "https://www.chinaservicesinfo.com/s/202105/20/WS60a6432a498e7a02c6f6bdb0/confucius-museum.html",
+      "official_url": null,
       "sources": [
         "https://www.chinaservicesinfo.com/s/202105/20/WS60a6432a498e7a02c6f6bdb0/confucius-museum.html"
       ],
@@ -110,7 +110,7 @@
         "booking_url": null
       },
       "intro_short_zh": "集中收藏孔府传世档案、礼乐器物与明清服饰的国家一级博物馆，现代展陈清晰易懂。",
-      "intro_short_en": "A modern national first-class museum displaying Kong family archives, ritual bronzes.",
+      "intro_short_en": "Modern Grade-1 museum displaying Kong family archives, ritual bronzes, and relics.",
       "intro_long_zh": "孔子博物馆坐落于曲阜城南孔子大道中轴延长线上，馆藏以孔府旧藏文物为主体，涵盖商周青铜礼器、战国玉器、历代《圣迹图》、孔府档案及明清衣冠服饰。馆内展陈设计融合多媒体互动，能为国际游客在参观三孔前后提供系统的历史背景与思想脉络。",
       "intro_long_en": "Aligned with the southern axis of Qufu's historic core, the Confucius Museum houses artifacts passed down through the Kong Family Mansion—including Shang and Zhou ritual bronzes, Ming and Qing ceremonial attire, and extensive archival documents. Its clear thematic galleries make it an ideal companion visit before or after exploring the Three Confucian Sites.",
       "visit_minutes": 120,
@@ -140,7 +140,7 @@
         "Kong Miao"
       ],
       "address_zh": "山东省济宁市曲阜市南马道西街",
-      "address_en": "No. 17 West Nanmadao Street, Qufu, Jining, Shandong",
+      "address_en": "West Nanmadao Street, Qufu, Jining, Shandong",
       "address_source": null,
       "district_zh": "曲阜市",
       "nearest_metro": null,
@@ -172,7 +172,7 @@
         "booking_url": null
       },
       "intro_short_zh": "始建于公元前478年的祭孔本庙与世界文化遗产核心",
-      "intro_short_en": "Built in 478 BC and UNESCO-inscribed in 1994, Qufu's Temple of Confucius is.",
+      "intro_short_en": "Founded in 478 BC and UNESCO-listed in 1994, Qufu's premier shrine to Confucius.",
       "intro_long_zh": "曲阜孔庙始建于公元前478年（孔子逝世次年），经两千余年历代帝王不断修缮扩建，现存建筑逾百座，与故宫、岱庙并称中国三大古建筑群。景区以九进院落中轴对称布局展开，核心看点包括杏坛、十三碑亭、历代帝王石碑及大成殿十根深浮雕盘龙石柱，是理解儒家礼制与传统官式木构建筑的必访地标。",
       "intro_long_en": "First established in 478 BC by the Duke of Lu to honor Confucius, this monumental complex spans nine courtyards and more than 100 historic buildings. Highlights include the Apricot Pavilion, thirteen imperial stele pavilions, centuries-old cypresses, and the Great Hall of Perfection (Dacheng Hall) framed by ten deeply carved stone dragon pillars.",
       "visit_minutes": 120,
@@ -316,7 +316,7 @@
         "Mount Ni Cultural Resort"
       ],
       "address_zh": "山东省济宁市曲阜市圣像路(鲁源游客服务中心)",
-      "address_en": "No. 9 Shengxiang Road (Luyuan Visitor Center), Qufu, Jining, Shandong",
+      "address_en": "Shengxiang Road (Luyuan Visitor Center), Qufu, Jining, Shandong",
       "address_source": null,
       "district_zh": "曲阜市",
       "nearest_metro": null,
@@ -448,7 +448,7 @@
       "notes": "距曲阜东站约20分钟车程，距尼山圣境约30至40分钟车程。",
       "subcategory": "hotel",
       "intro_short_zh": "紧邻明故城护城河的国际五星级酒店，步行可达三孔景区，设香宫中餐厅供应孔府菜。",
-      "intro_short_en": "An international luxury hotel right beside Qufu's old-town moat within walking distance.",
+      "intro_short_en": "International luxury hotel beside Qufu's old-town moat, walkable to the Three Kongs.",
       "intro_long_zh": "曲阜香格里拉位于市中心春秋中路3号，毗邻古护城河与三孔核心区，建筑融合儒家传统元素与现代庭院园林风格。作为国际连锁品牌酒店，其前厅英语接待、国际卡支付及香宫中餐厅孔府菜品口碑稳定，非常适合海外自由行与家庭旅客作为曲阜落脚点。",
       "intro_long_en": "Positioned along Qufu's historic moat on Middle Chunqiu Road, Shangri-La Qufu blends modern comfort with traditional courtyard aesthetics just a short walk from the Temple of Confucius. With English-speaking staff, international payment acceptance, tranquil gardens, and Kongfu specialties at Shang Palace, it is one of the smoothest bases in town for overseas visitors.",
       "star": null,

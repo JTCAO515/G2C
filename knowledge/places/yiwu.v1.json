@@ -18,7 +18,7 @@
         "Yiwu International Airport"
       ],
       "address_zh": "浙江省金华市义乌市北苑街道民航路",
-      "address_en": "No. 201 Minhang Road, Beiyuan Subdistrict, Yiwu, Jinhua, Zhejiang",
+      "address_en": "Minhang Road, Beiyuan Subdistrict, Yiwu, Jinhua, Zhejiang",
       "address_source": null,
       "district_zh": "北苑街道",
       "nearest_metro": null,
@@ -31,7 +31,7 @@
           "https://regional.chinadaily.com.cn/ezhejiang/2026-09/04/c_1211295.htm"
         ]
       },
-      "official_url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3549/site/attach/0/cb01551767a0425da9ab41d877d98cba.pdf",
+      "official_url": null,
       "sources": [
         "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3549/site/attach/0/cb01551767a0425da9ab41d877d98cba.pdf",
         "https://regional.chinadaily.com.cn/ezhejiang/2026-07/28/c_1200794.htm",
@@ -83,7 +83,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3605/site/attach/0/10f8eab5c1f140759d7a5c99f9b89f3c.pdf",
+      "official_url": null,
       "sources": [
         "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3605/site/attach/0/10f8eab5c1f140759d7a5c99f9b89f3c.pdf",
         "https://zj.chinadaily.com.cn/a/202308/07/WS64d05b6aa3109d7585e4826b.html",
@@ -134,7 +134,7 @@
         "Yiwu Fair Venue"
       ],
       "address_zh": "浙江省金华市义乌市江东街道宗泽东路",
-      "address_en": "No. 59 Zongze East Road, Jiangdong Subdistrict, Yiwu, Jinhua, Zhejiang",
+      "address_en": "Zongze East Road, Jiangdong Subdistrict, Yiwu, Jinhua, Zhejiang",
       "address_source": null,
       "district_zh": "江东街道",
       "nearest_metro": null,
@@ -146,7 +146,7 @@
           "https://cn.chinadaily.com.cn/a/202609/08/WS6a9fc547e4b09a165c788b66.html"
         ]
       },
-      "official_url": "https://cn.chinadaily.com.cn/a/202609/08/WS6a9fc547e4b09a165c788b66.html",
+      "official_url": null,
       "sources": [
         "https://cn.chinadaily.com.cn/a/202609/08/WS6a9fc547e4b09a165c788b66.html",
         "https://www.news.cn/fortune/20251014/dcc09298f936412a9526d19de28aed66/c.html"
@@ -259,7 +259,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3549/site/attach/0/6026003b97bd449f916b77db25486214.pdf",
+      "official_url": null,
       "sources": [
         "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3549/site/attach/0/6026003b97bd449f916b77db25486214.pdf",
         "https://china.chinadaily.com.cn/a/202412/22/WS67680e7fa310b59111daa391.html",
@@ -308,7 +308,7 @@
         "Marriott Hotel Yiwu"
       ],
       "address_zh": "浙江省金华市义乌市福田街道福田路",
-      "address_en": "No. 188 Futian Road, Futian Subdistrict, Yiwu, Zhejiang 322000",
+      "address_en": "Futian Road, Futian Subdistrict, Yiwu, Zhejiang 322000",
       "address_source": null,
       "district_zh": "福田街道",
       "nearest_metro": null,
@@ -330,8 +330,8 @@
       "subcategory": "international_brand",
       "intro_short_zh": "紧邻国际商贸城与福田湿地公园的万豪国际旗舰商务酒店。",
       "intro_short_en": "Flagship Marriott business hotel on Futian Road next to the International Trade City.",
-      "intro_long_zh": "义乌万豪酒店坐落于福田路188号，毗邻义乌国际商贸城商圈，便于每日早间步行或短途打车往返各采购区。酒店隶属万豪国际集团，提供成熟英语前台接待、国际商旅会议配套与外宾护照入住登记，义博会与春秋采购旺季建议尽早锁定房态。",
-      "intro_long_en": "Situated at 188 Futian Road right beside Yiwu International Trade City, Yiwu Marriott Hotel is a core base for international buyers and exhibitors. Operated by Marriott International with English-speaking front desk service and direct booking via Marriott.com, it fills quickly during October's Yiwu Fair and peak sourcing seasons.",
+      "intro_long_zh": "义乌万豪酒店坐落于福田路，毗邻义乌国际商贸城商圈，便于每日早间步行或短途打车往返各采购区。酒店隶属万豪国际集团，提供成熟英语前台接待、国际商旅会议配套与外宾护照入住登记，义博会与春秋采购旺季建议尽早锁定房态。",
+      "intro_long_en": "Situated on Futian Road right beside Yiwu International Trade City, Yiwu Marriott Hotel is a core base for international buyers and exhibitors. Operated by Marriott International with English-speaking front desk service and direct booking via Marriott.com, it fills quickly during October's Yiwu Fair and peak sourcing seasons.",
       "star": null,
       "price_band": null,
       "hotel_class": "luxury",
@@ -361,7 +361,7 @@
         "Yiwu Municipal Museum"
       ],
       "address_zh": "浙江省金华市义乌市城中北路(原馆址,新馆文化区块位于江东街道清波路附近)",
-      "address_en": "No. 126 Chengzhong North Road (original site; new cultural complex near Qingbo Road, Jiangdong Subdistrict), Yiwu, Zhejiang",
+      "address_en": "Chengzhong North Road (original site; new cultural complex near Qingbo Road, Jiangdong Subdistrict), Yiwu, Zhejiang",
       "address_source": null,
       "district_zh": "稠城街道",
       "nearest_metro": null,
@@ -371,9 +371,8 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://zcps.rlsbt.zj.gov.cn/028/client/index6page1.jsp?column1=8ad500539f43e2ef019f46085a4b40a3",
+      "official_url": null,
       "sources": [
-        "https://zcps.rlsbt.zj.gov.cn/028/client/index6page1.jsp?column1=8ad500539f43e2ef019f46085a4b40a3",
         "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3549/site/attach/0/782a849b491d4c69b1d7e2ca8d0445f8.pdf",
         "https://cn.chinadaily.com.cn/a/202410/08/WS67050af5a310b59111d9cf2f.html"
       ],
@@ -395,8 +394,8 @@
       },
       "intro_short_zh": "义乌公立历史文化博物馆，展示乌伤古史与商贸脉络（出发前核实展馆状态）。",
       "intro_short_en": "Yiwu's public history museum and sister art museum (verify active hall before visiting).",
-      "intro_long_zh": "义乌市博物馆（与义乌市美术馆合并运行）是了解义乌从新石器时代、古「乌伤」文化到近代手工业与商贸史的官方公立文博窗口，常规实行免费实名参观与周一闭馆。公开资料显示城中北路126号老馆处于暂停开放/场馆调整阶段，江东清波路文化区块的义乌美术馆已开放，出发前请先致电0579-85540405确认当前开放展厅。",
-      "intro_long_en": "Yiwu Museum (administered together with Yiwu Art Museum) preserves local ceramics, bronzes, calligraphy, and heritage tracing Yiwu's evolution into a trade center. Admission is free (closed Mondays), but public listings note the older 126 Chengzhong North Rd building paused operations during transition toward the new Qingbo Rd cultural complex—call 0579-85540405 to confirm active galleries.",
+      "intro_long_zh": "义乌市博物馆（与义乌市美术馆合并运行）是了解义乌从新石器时代、古「乌伤」文化到近代手工业与商贸史的官方公立文博窗口，常规实行免费实名参观与周一闭馆。公开资料显示城中北路老馆处于暂停开放/场馆调整阶段，江东清波路文化区块的义乌美术馆已开放，出发前请先致电0579-85540405确认当前开放展厅。",
+      "intro_long_en": "Yiwu Museum (administered together with Yiwu Art Museum) preserves local ceramics, bronzes, calligraphy, and heritage tracing Yiwu's evolution into a trade center. Admission is free (closed Mondays), though the older Chengzhong North Rd venue paused operations during transition toward the new Qingbo Rd cultural complex—call 0579-85540405 to confirm active galleries.",
       "visit_minutes": 90,
       "best_time_zh": "周二至周日出行前先电话核实当前开放馆址与特展排期",
       "location": null,
@@ -423,7 +422,7 @@
         "Yiwu High-Speed Railway Station"
       ],
       "address_zh": "浙江省金华市义乌市后宅街道北站大道",
-      "address_en": "No. 333 North Station Avenue, Houzhai Subdistrict, Yiwu, Jinhua, Zhejiang",
+      "address_en": "North Station Avenue, Houzhai Subdistrict, Yiwu, Jinhua, Zhejiang",
       "address_source": null,
       "district_zh": "后宅街道",
       "nearest_metro": {
@@ -762,8 +761,8 @@
         "ZJU4H",
         "Fourth Affiliated Hospital of ZJU"
       ],
-      "address_zh": "浙江省金华市义乌市商城大道N1号",
-      "address_en": "No. N1 Shangcheng Avenue, Yiwu, Jinhua, Zhejiang",
+      "address_zh": "浙江省金华市义乌市商城大道",
+      "address_en": "Shangcheng Avenue, Yiwu, Jinhua, Zhejiang",
       "address_source": null,
       "district_zh": "福田街道",
       "nearest_metro": null,
@@ -772,13 +771,11 @@
         "foreign_cards": null,
         "english_service": true,
         "evidence": [
-          "https://cn.chinadaily.com.cn/a/202509/12/WS68c3e756a310f072577482b6.html",
-          "https://zhaopin.zju4h.cn/apply/getaboutUs.action"
+          "https://cn.chinadaily.com.cn/a/202509/12/WS68c3e756a310f072577482b6.html"
         ]
       },
-      "official_url": "https://zhaopin.zju4h.cn/apply/getaboutUs.action",
+      "official_url": null,
       "sources": [
-        "https://zhaopin.zju4h.cn/apply/getaboutUs.action",
         "https://cn.chinadaily.com.cn/a/202509/12/WS68c3e756a310f072577482b6.html"
       ],
       "checked_on": "2026-12-29",
@@ -789,8 +786,8 @@
       "hours_source": null,
       "intro_short_zh": "浙大直属三甲医院，设国际门诊、多语种导诊与24小时急诊。",
       "intro_short_en": "ZJU-affiliated Grade-A tertiary hospital with an International Clinic and 24/7 emergency.",
-      "intro_long_zh": "浙江大学医学院附属第四医院（浙大四院）位于商城大道N1号，紧邻国际商贸城片区，是浙江大学直属省级三级甲等综合医院。院内设有国际门诊、国际医疗部及多语种导诊服务，并支持部分国际商业保险对接与24小时急诊。外籍旅客就诊请携带护照原件及保险凭证；紧急情况请直接拨打120急救电话或医院总机0579-89979999。",
-      "intro_long_en": "Located at No. N1 Shangcheng Avenue near the Trade City, ZJU4H is a provincial Grade-A tertiary hospital affiliated with Zhejiang University. It operates a dedicated International Clinic with multilingual assistance, international insurance coordination, and 24/7 emergency care. Bring your passport and insurance card; call 120 for emergencies or 0579-89979999 for general inquiries.",
+      "intro_long_zh": "浙江大学医学院附属第四医院（浙大四院）位于商城大道，紧邻国际商贸城片区，是浙江大学直属省级三级甲等综合医院。院内设有国际门诊、国际医疗部及多语种导诊服务，并支持部分国际商业保险对接与24小时急诊。外籍旅客就诊请携带护照原件及保险凭证；紧急情况请直接拨打120急救电话或医院总机0579-89979999。",
+      "intro_long_en": "Located on Shangcheng Avenue near the Trade City, ZJU4H is a provincial Grade-A tertiary hospital affiliated with Zhejiang University. It operates a dedicated International Clinic with multilingual assistance, international insurance coordination, and 24/7 emergency care. Bring your passport and insurance card; call 120 for emergencies or 0579-89979999 for general inquiries.",
       "services_zh": "三级甲等综合医院、国际门诊与国际医疗部、24小时急诊（紧急拨120）",
       "needs_passport": true,
       "english_support": true,

@@ -50,7 +50,7 @@
         "booking_url": "https://www.jygcsbwg.cn/"
       },
       "intro_short_zh": "呈现戈壁钢城崛起史与丝路雄关城市变迁的现代化地标展馆，免费向公众开放。",
-      "intro_short_en": "A modern free-admission museum chronicling Jiayuguan's transformation from ancient Silk.",
+      "intro_short_en": "Modern free museum chronicling Jiayuguan's story from Silk Road pass to oasis city.",
       "intro_long_zh": "嘉峪关城市博物馆坐落于雄关广场东侧，以现代化展陈方式讲述嘉峪关因酒钢镜铁山矿业而兴的城市建设史、戈壁生态治理历程与丝路关城人文脉络，适合作为雨雪大风天的室内备选景点。",
       "intro_long_en": "Located on the east side of Xiongguan Square, the Jiayuguan City Museum presents the region's modern history—how iron mining and steelmaking built a green city in the Gobi—alongside Silk Road heritage displays.",
       "visit_minutes": 60,
@@ -91,7 +91,7 @@
           "https://gansu.gansudaily.com.cn/system/2024/07/15/031032375.shtml"
         ]
       },
-      "official_url": "https://gansu.gansudaily.com.cn/system/2024/07/15/031032375.shtml",
+      "official_url": null,
       "sources": [
         "https://gansu.gansudaily.com.cn/system/2024/07/15/031032375.shtml"
       ],
@@ -109,7 +109,7 @@
         "booking_channel_zh": "景区免费入园；登“碧海明珠”海豚塔观景台参考票价约30元",
         "booking_url": null
       },
-      "intro_short_zh": "引入祁连山雪水建成的戈壁城市绿洲4A景区，拥有7公里环湖步道与93米海豚塔雪山观",
+      "intro_short_zh": "引祁连雪水建成的戈壁绿洲4A景区，拥有7公里环湖步道与海豚塔观景台。",
       "intro_short_en": "A 4A-rated oasis park fed by Qilian glacial meltwater.",
       "intro_long_zh": "东湖生态旅游景区是嘉峪关规模最大的城市生态工程，以“三湖、五岛、九桥”格局展现戈壁水韵，同时也是国家级铁人三项赛场。晴日登上标志性的“碧海明珠”海豚塔或漫步湖畔栈道，可向南清晰远眺祁连山皑皑雪峰。",
       "intro_long_en": "Fed by Qilian Mountain meltwater, Donghu Ecological Scenic Area transforms desert terrain into lakes, islands, and a 7 km walking and cycling loop. On clear days, the park and its 93-meter Dolphin Tower provide crisp southward views of the Qilian peaks.",
@@ -231,7 +231,7 @@
         "booking_url": "https://www.fangte.com/active/introduction/silkroad/"
       },
       "intro_short_zh": "以丝绸之路与长城文化为核心的高科技沉浸式主题乐园",
-      "intro_short_en": "A large high-tech cultural theme park centered on Silk Road legends, Great Wall heritage.",
+      "intro_short_en": "High-tech cultural theme park centered on Silk Road legends and Great Wall heritage.",
       "intro_long_zh": "嘉峪关方特丝路神画将丝路历史、敦煌艺术与华夏神话融入现代声光电和动感影院技术，打造《丝路奇遇》《女娲补天》《梁祝》等大型室内外项目，尤其适合亲子家庭及希望以娱乐化方式感受河西文化的旅客。",
       "intro_long_en": "Blending Silk Road lore, Great Wall stories, and Chinese mythology with indoor motion theaters and dark rides, Fantawild Silk Road Dreamland is a popular full-day family stop near Jiayuguan Fort.",
       "visit_minutes": 300,
@@ -273,7 +273,7 @@
           "https://whc.unesco.org/en/list/438/"
         ]
       },
-      "official_url": "https://www.gswbj.gov.cn/a/2024/03/04/19832.html",
+      "official_url": null,
       "sources": [
         "https://www.gswbj.gov.cn/a/2024/03/04/19832.html",
         "https://whc.unesco.org/en/list/438/"
@@ -337,7 +337,7 @@
           "https://whc.unesco.org/en/list/438/"
         ]
       },
-      "official_url": "https://whc.unesco.org/en/list/438/",
+      "official_url": null,
       "sources": [
         "https://whc.unesco.org/en/list/438/",
         "https://www.gswbj.gov.cn/a/2024/03/04/19832.html",
@@ -463,7 +463,7 @@
           "https://www.chinadaily.com.cn/a/202406/06/WS6661765ba31082fc043cb46c.html"
         ]
       },
-      "official_url": "https://www.gswbj.gov.cn/a/2026/12/23/30640.html",
+      "official_url": null,
       "sources": [
         "https://www.gswbj.gov.cn/a/2026/12/23/30640.html",
         "https://www.gswbj.gov.cn/a/2024/03/04/19832.html",
@@ -512,7 +512,7 @@
         "Jiayuguan Nan Station"
       ],
       "address_zh": "甘肃省嘉峪关市文殊镇雄关大道(距市中心约8公里)",
-      "address_en": "1 Xiongguan Ave, Wenshu Town (~8 km from downtown), Jiayuguan, Gansu",
+      "address_en": "Xiongguan Ave, Wenshu Town (~8 km from downtown), Jiayuguan, Gansu",
       "address_source": null,
       "district_zh": "文殊镇",
       "nearest_metro": null,
@@ -561,7 +561,7 @@
         "Jiayuguan Train Station"
       ],
       "address_zh": "甘肃省嘉峪关市迎宾路(市区西南部)",
-      "address_en": "1 Yingbin Rd, southwest downtown Jiayuguan, Gansu",
+      "address_en": "Yingbin Rd, southwest downtown Jiayuguan, Gansu",
       "address_source": null,
       "district_zh": "市区西南部",
       "nearest_metro": null,
@@ -624,7 +624,7 @@
           "https://www.chinadaily.com.cn/a/202406/06/WS6661765ba31082fc043cb46c.html"
         ]
       },
-      "official_url": "https://www.gswbj.gov.cn/a/2024/03/04/19832.html",
+      "official_url": null,
       "sources": [
         "https://www.gswbj.gov.cn/a/2024/03/04/19832.html",
         "https://www.chinadaily.com.cn/a/202406/06/WS6661765ba31082fc043cb46c.html"
@@ -643,8 +643,8 @@
         "booking_channel_zh": "景区售票处现场购票或通过主流旅游平台预订（参考票价约31元）",
         "booking_url": null
       },
-      "intro_short_zh": "被誉为“地下画廊”的魏晋十六国砖室壁画墓群，留存《驿使图》与古代烧烤等生动丝路生",
-      "intro_short_en": "Known as the Underground Art Gallery, these 3rd–5th century brick tombs preserve vivid.",
+      "intro_short_zh": "被誉为“地下画廊”的魏晋砖室壁画墓群，留存《驿使图》等丝路生活画卷。",
+      "intro_short_en": "Underground Art Gallery of 3rd–5th century brick tombs with vivid Silk Road murals.",
       "intro_long_zh": "新城魏晋壁画墓群分布于嘉峪关市东北新城镇戈壁之上，出土数百幅魏晋十六国时期彩绘画像砖。壁画内容高度写实，涵盖农耕、采桑、狩猎、宴饮、烤肉及中国邮政标志原型《驿使图》，被学界誉为河西走廊与丝绸之路社会生活的百科全书。",
       "intro_long_en": "Scattered across the Gobi northeast of Jiayuguan, the Xincheng tombs date to the 3rd–5th centuries and feature hundreds of painted clay bricks depicting farming, silk harvesting, feasting, skewered-meat roasting, and the iconic Postal Courier painting.",
       "visit_minutes": 60,

@@ -3,58 +3,6 @@
   "city": "lhasa",
   "places": [
     {
-      "id": "pl_ls_gonggar_airport",
-      "city": "lhasa",
-      "category": "hub",
-      "tier": "main",
-      "name_zh": "拉萨贡嘎国际机场（LXA·入藏函核验航空门户）",
-      "name_en": "Lhasa Gonggar International Airport (LXA — 3,570m)",
-      "aliases_zh": [
-        "拉萨机场",
-        "贡嘎机场",
-        "LXA"
-      ],
-      "aliases_en": [
-        "Gonggar Airport",
-        "LXA Airport"
-      ],
-      "address_zh": "西藏自治区山南市贡嘎县甲竹林镇（拉萨市区西南约60余公里，经机场高速约1-1.5小时）",
-      "address_en": "Gyazuling Town, Gonggar County, Shannan (~60 km southwest of downtown Lhasa), Tibet Autonomous Region",
-      "address_source": null,
-      "district_zh": "贡嘎县",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": true,
-        "foreign_cards": null,
-        "english_service": true,
-        "evidence": [
-          "https://www.gov.uk/foreign-travel-advice/china/regional-risks"
-        ]
-      },
-      "official_url": "https://www.gov.uk/foreign-travel-advice/china/regional-risks",
-      "sources": [
-        "https://www.gov.uk/foreign-travel-advice/china/regional-risks"
-      ],
-      "checked_on": "2026-12-29",
-      "confidence": "high",
-      "notes": "直飞入藏海拔攀升极快，抵拉萨当天切记仅安排入住休息、补充温水、避免饮酒与剧烈活动。",
-      "hub_type": "airport",
-      "code": "LXA",
-      "terminals": null,
-      "to_city_zh": null,
-      "to_city_en": null,
-      "foreigner_tips_zh": null,
-      "foreigner_tips_en": null,
-      "location": null,
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "kb-ingest-batch4",
-        "reviewed_on": "2026-12-29",
-        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
-      }
-    },
-    {
       "id": "pl_ls_jokhang_temple",
       "city": "lhasa",
       "category": "attraction",
@@ -69,7 +17,7 @@
         "Jokhang Monastery"
       ],
       "address_zh": "西藏自治区拉萨市城关区八廓西街",
-      "address_en": "No. 2 Barkhor West Street, Chengguan District, Lhasa, Tibet Autonomous Region",
+      "address_en": "Barkhor West Street, Chengguan District, Lhasa, Tibet Autonomous Region",
       "address_source": null,
       "district_zh": "城关区",
       "nearest_metro": null,
@@ -130,7 +78,7 @@
         "Jewel Park Lhasa"
       ],
       "address_zh": "西藏自治区拉萨市城关区罗布林卡路",
-      "address_en": "No. 21 Norbulingka Road, Chengguan District, Lhasa, Tibet Autonomous Region",
+      "address_en": "Norbulingka Road, Chengguan District, Lhasa, Tibet Autonomous Region",
       "address_source": null,
       "district_zh": "城关区",
       "nearest_metro": null,
@@ -161,7 +109,7 @@
         "booking_url": null
       },
       "intro_short_zh": "始建于18世纪的高原藏式夏宫与“宝贝园林”，林木繁茂、地势平缓，紧邻西藏博物馆",
-      "intro_short_en": "18th-century UNESCO-listed Tibetan summer palace set amid flat.",
+      "intro_short_en": "18th-century UNESCO-listed Tibetan summer palace set amid flat shaded gardens.",
       "intro_long_zh": "罗布林卡藏语意为“宝贝园林”，是世界海拔最高、规模最大的传统藏式园林宫殿群，内有格桑颇章、金色颇章、达旦明久颇章等精美建筑与壁画。因全园平坦且植被含氧氛围舒爽，非常适合安排在抵拉萨前两日与相邻的西藏博物馆轻松串联。",
       "intro_long_en": "Meaning 'Jewel Park,' Norbulingka served as the Dalai Lamas' traditional summer retreat from the 18th century onward and joined the UNESCO Potala ensemble in 2001. Its flat, leafy pathways and frescoed pavilions right next to the Tibet Museum make it a gentle, restorative half-day stroll at altitude.",
       "visit_minutes": 120,
@@ -214,8 +162,8 @@
       "hours_source": null,
       "intro_short_zh": "拉萨三级甲等综合公立医院与西藏急救中心所在地",
       "intro_short_en": "Lhasa's flagship Grade-A tertiary public hospital and Tibet Emergency Center.",
-      "intro_long_zh": "西藏自治区人民医院位于城关区林廓北路18号，是拉萨应对高海拔急症最核心的公立三甲医院。拉萨平均海拔约3,650米，非医疗安全常识包括：（1）抵藏前24-48小时放慢步行节奏、保证充足睡眠与温水摄入，避免剧烈运动、饮酒及暴饮暴食，初抵头两日尽量避免过长时间热水沐浴与受凉感冒",
-      "intro_long_en": "Located at 18 Linkuo North Road, Tibet Autonomous Region People's Hospital is Lhasa's primary Grade-3A public hospital and emergency center for acute high-altitude evaluation (emergency number: 120; switchboard: 0891-6371462). Non-medical altitude safety guidance for Lhasa (~3,650m): rest quietly for the first 24–48 hours, stay hydrated, avoid alcohol and heavy exertion, keep warm.",
+      "intro_long_zh": "西藏自治区人民医院位于城关区林廓北路18号，是拉萨应对高海拔急症的核心公立三甲医院（急救120、总机0891-6371462）。拉萨海拔约3,650米，非医疗安全常识包括：抵藏首1-2日放慢步速、保证睡眠与温水摄入、避免饮酒与剧烈运动；如出现严重头痛、呕吐或意识模糊，请立即就医或下撤至低海拔地区。",
+      "intro_long_en": "Located at 18 Linkuo North Road, Tibet Autonomous Region People's Hospital is Lhasa's primary Grade-3A public hospital for acute high-altitude evaluation (emergency: 120; switchboard: 0891-6371462). Non-medical safety reminders at ~3,650 m: rest quietly for 24–48 hours, stay hydrated, avoid alcohol and heavy exertion, and seek urgent care or descend if severe symptoms occur.",
       "services_zh": "【纯公开紧急就医地址与非医疗安全常识，零药物/处方推荐】拉萨规模最大的三级甲等综合公立医院，院内设有急诊科、高原病专科与西藏急救中心",
       "needs_passport": null,
       "english_support": null,
@@ -259,14 +207,13 @@
       "official_url": "https://wlt.xizang.gov.cn/xccx/lytg/202507/t20250727_492008.html",
       "sources": [
         "https://whc.unesco.org/en/list/707/",
-        "https://wlt.xizang.gov.cn/xccx/lytg/202507/t20250727_492008.html",
-        "https://www.gov.uk/foreign-travel-advice/china/regional-risks"
+        "https://wlt.xizang.gov.cn/xccx/lytg/202507/t20250727_492008.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
       "notes": "官方独家预约场馆（official_only: true, partner_links: false）；严禁携带液体、打火机及违禁物品进安检；无任何医疗用药建议，仅提示缓行防劳累。",
       "subcategory": "history",
-      "hours_zh": "旺季（5-10月）09:00开馆-15:40停止入馆；淡季（11-4月）09:30开馆-15:20停止入馆；常规周一闭馆（以官方平台实时公告为准）",
+      "hours_zh": "旺季（5-10月）09:00-15:40停入；淡季（11-4月）09:30-15:20停入（按淡旺季与官方平台实时公告开放）",
       "hours_source": null,
       "ticket": {
         "booking": "required",
@@ -429,8 +376,8 @@
       "confidence": "high",
       "notes": "高海拔安全提醒：抵拉萨头1-2天请避免剧烈游泳或高强度热浴，以静养适应为主；外籍入住须持有效入藏函。",
       "subcategory": "international_hotel",
-      "intro_short_zh": "毗邻八廓街的万豪奢华藏式庭院度假酒店，拥有眺望布达拉宫的露台、室内金箔泳池",
-      "intro_short_en": "Ultra-luxury Marriott Tibetan-courtyard resort near Barkhor Street featuring heated.",
+      "intro_short_zh": "毗邻八廓街的万豪奢华藏式庭院酒店，坐拥布宫景观露台与金箔泳池。",
+      "intro_short_en": "Ultra-luxury Marriott Tibetan-courtyard resort near Barkhor with golden heated pool.",
       "intro_long_zh": "拉萨瑞吉度假酒店坐落城关区江苏路22号，步行可达八廓街，设计致敬藏地传统大院与静谧水景。酒店配备完善地暖、客房供氧设施及标志性金箔恒温泳池，英文管家与国际支付服务成熟。",
       "intro_long_en": "Set at 22 Jiangsu Road within easy reach of Barkhor Street and Jokhang Temple, The St. Regis Lhasa Resort blends serene Tibetan courtyard architecture with radiant floor heating, oxygen-equipped rooms, a striking gold-tiled indoor pool, and signature St. Regis hospitality.",
       "star": null,
@@ -493,7 +440,7 @@
         "booking_channel_zh": "西藏博物馆官网（tibetmuseum.com.cn）或“西藏博物馆”官方微信公众号免费实名预约",
         "booking_url": "https://www.tibetmuseum.com.cn/"
       },
-      "intro_short_zh": "西藏首座国家级现代化综合博物馆，馆藏金瓶掣签金瓶、元明清封赐金印",
+      "intro_short_zh": "西藏首座国家级现代综合博物馆，珍藏金瓶掣签金瓶与历代封赐金印。",
       "intro_short_en": "Tibet's premier modern national museum beside Norbulingka featuring imperial seals.",
       "intro_long_zh": "西藏博物馆新馆紧邻罗布林卡东侧，建筑融藏式红白美学与现代展陈空间于一体，中英展签规范清晰。馆内平缓舒适、冬暖夏凉，对初抵拉萨、需要避免剧烈日晒与攀爬的国际游客而言，是系统理解藏地历史与艺术的绝佳室内首站。",
       "intro_long_en": "Directly east of Norbulingka, the renovated Tibet Museum presents clear bilingual exhibitions covering plateau prehistory, historic imperial seals, rare thangkas, manuscripts, and traditional crafts in a comfortable, level indoor setting ideal for early acclimatization days.",
@@ -535,15 +482,13 @@
         "foreign_cards": null,
         "english_service": true,
         "evidence": [
-          "https://www.gov.uk/foreign-travel-advice/china/regional-risks",
           "https://www.xizang.gov.cn/"
         ]
       },
       "official_url": "https://www.xizang.gov.cn/",
       "sources": [
         "https://www.xizang.gov.cn/",
-        "https://wlt.xizang.gov.cn/xccx/lytg/202507/t20250727_492008.html",
-        "https://www.gov.uk/foreign-travel-advice/china/regional-risks"
+        "https://wlt.xizang.gov.cn/xccx/lytg/202507/t20250727_492008.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -552,9 +497,9 @@
       "hours_zh": "无个人直办窗口；建议至少提前20–45天通过有涉藏接待资质的正规旅行社提交护照与签证材料代办",
       "hours_source": null,
       "intro_short_zh": "外籍及台湾旅客入藏强制法定前置手续：严禁无许可自由行",
-      "intro_short_en": "Mandatory legal prerequisite for foreign passport holders and Taiwan residents entering.",
-      "intro_long_zh": "根据西藏自治区现行涉外旅游管理规定与多国官方旅行提示：（1）除持有有效中国签证（或符合适用免签政策）外，外籍旅客必须持有由西藏旅游主管部门核发的“入藏旅游批准函”（Tibet Travel Permit），个人无法在政府网站直接申办，必须通过具涉藏接待资质的正规旅行社预订包含导游与用车的核准行程代为申请",
-      "intro_long_en": "Under Tibet Autonomous Region regulations and official government travel advisories (including UK FCDO guidance): (1) Foreign passport holders—even those eligible for China's visa-free entry—must hold an approved Tibet Travel Permit (TTB Permit) in addition to lawful China entry status.",
+      "intro_short_en": "Mandatory legal permit prerequisite for foreign passport holders entering Tibet.",
+      "intro_long_zh": "根据西藏自治区现行涉外旅游管理规定：（1）除持有有效中国签证或适用免签资格外，外籍旅客须持有西藏旅游主管部门核发的“入藏旅游批准函”（Tibet Travel Permit），不可个人网申，须由具涉藏资质的正规旅行社代办核准行程；（2）未持纸质原件无法登机或乘火车入藏，行程与高反适应请提前规划。",
+      "intro_long_en": "Under Tibet Autonomous Region regulations: (1) Foreign passport holders—even those eligible for China's visa-free entry—must obtain an official Tibet Travel Permit (TTB Permit) via a licensed Tibet travel agency as part of an approved guided itinerary; independent travel is not permitted. (2) Original permits are checked before boarding flights or trains to Tibet; allow 2–4 weeks ahead.",
       "services_zh": "【强制前置合规】所有非中国内地居民身份的外籍护照持有人（含免签入境中国大陆的外籍人士）及台湾同胞进入西藏自治区均必须提前获批入藏函",
       "needs_passport": null,
       "english_support": true,

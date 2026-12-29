@@ -37,7 +37,7 @@
       "notes": "嘉兴市区同级国际品牌另可选嘉兴希尔顿酒店（南湖区云东路969号）。",
       "subcategory": "international_hotel",
       "intro_short_zh": "嘉兴主城区高标准国际五星酒店，配备室内泳池与行政酒廊",
-      "intro_short_en": "Full-service Marriott property in downtown Jiaxing with indoor pool and international.",
+      "intro_short_en": "Full-service Marriott in downtown Jiaxing with an indoor pool and English service.",
       "intro_long_zh": "嘉兴万豪酒店位于南湖区秦逸路418号，提供万豪品牌标准化的现代客房、健身中心、室内泳池与多语种礼宾服务，适合希望以嘉兴主城为据点、轻松辐射南湖、月河、西塘与海宁盐官的国际旅客。",
       "intro_long_en": "Situated in Nanhu District, Jiaxing Marriott Hotel provides international dining, an indoor pool, and multilingual service standards for travelers using Jiaxing city as a hub for Nanhu Lake, Yuehe Old Street, and nearby water towns.",
       "star": null,
@@ -100,8 +100,8 @@
         "booking_channel_zh": "濮院时尚古镇官网（puyuantown.com）或官方微信小程序预约",
         "booking_url": "https://www.puyuantown.com/"
       },
-      "intro_short_zh": "格局宏阔的宋韵江南古镇新地标，融合唐宋规制福善寺、古银杏树",
-      "intro_short_en": "Expansive Song-aesthetic canal town blending grand temple courtyards, ancient ginkgos.",
+      "intro_short_zh": "格局宏阔的宋韵江南古镇新地标，融合唐宋规制福善寺与古银杏树。",
+      "intro_short_en": "Expansive Song-style canal town blending grand temple courtyards and ancient ginkgos.",
       "intro_long_zh": "濮院历史上以“日出万匹绸”闻名江南，修缮开放后的濮院时尚古镇体量宽敞疏朗，以宋代美学与禅意庭院为基调，核心亮点包括宋韵福善寺与近千年双银杏、北更楼与漱芳禅园，客流相较乌镇更从容，适合建筑摄影与慢节奏度假。",
       "intro_long_en": "Historically famed as a silk-weaving powerhouse, the restored Puyuan Fashion Historic Town pairs spacious Song-dynasty timber aesthetics—highlighted by Fushan Temple's ancient ginkgo trees and Zen water gardens—with fashion exhibitions and lighter crowds than neighboring Wuzhen.",
       "visit_minutes": 240,
@@ -229,7 +229,7 @@
         "Wufangzhai Zongzi"
       ],
       "address_zh": "浙江省嘉兴市南湖区建国南路(及南湖路南湖天地门店)",
-      "address_en": "No. 286 Jianguo South Road (and Nanhu Tiandi, No. 171 Nanhu Road), Nanhu District, Jiaxing, Zhejiang",
+      "address_en": "Jianguo South Road (and Nanhu Tiandi, Nanhu Road), Nanhu District, Jiaxing, Zhejiang",
       "address_source": null,
       "district_zh": "南湖区",
       "nearest_metro": null,
@@ -241,7 +241,7 @@
           "https://www.wufangzhai.com/investor-relations"
         ]
       },
-      "official_url": "https://www.wufangzhai.com/investor-relations",
+      "official_url": null,
       "sources": [
         "https://www.wufangzhai.com/investor-relations"
       ],
@@ -251,8 +251,8 @@
       "subcategory": "local_cuisine",
       "hours_zh": null,
       "hours_source": null,
-      "intro_short_zh": "始于1921年的“江南粽子大王”中华老字号，现蒸蛋黄鲜肉粽",
-      "intro_short_en": "Iconic 1921 heritage brand celebrated across China for freshly steamed Jiaxing.",
+      "intro_short_zh": "始于1921年的“江南粽子大王”中华老字号，主打现蒸蛋黄鲜肉粽。",
+      "intro_short_en": "Iconic 1921 heritage brand celebrated across China for freshly steamed zongzi.",
       "intro_long_zh": "五芳斋创设于嘉兴老城，是中国最具代表性的百年粽子老字号。到访嘉兴建国南路总店或南湖天地门店，可品尝刚出锅糯润油香的招牌大肉粽、蛋黄肉粽与咸豆浆，体验正宗嘉禾早餐文化。",
       "intro_long_en": "Founded in Jiaxing in 1921, Wufangzhai is synonymous with Chinese zongzi. Visiting its downtown Jiaxing restaurants lets travelers taste piping-hot braised pork and salted-egg-yolk sticky-rice dumplings straight from the steamer rather than supermarket packs.",
       "cuisine_zh": null,
@@ -318,7 +318,7 @@
         "booking_url": "https://m.ewuzhen.com/ticket/detail?ticketId=255761210962563074&parkId=214432045038940161"
       },
       "intro_short_zh": "保留较多原住民烟火与民俗作坊的乌镇传统日游区",
-      "intro_short_en": "Daytime historic quarter of Wuzhen retaining local residents, writer Mao Dun's residence.",
+      "intro_short_en": "Daytime historic quarter of Wuzhen retaining local residents and Mao Dun's residence.",
       "intro_long_zh": "相比偏重夜间度假的西栅，东栅更完整保留了乌镇原生态生活格局与历史展馆，涵盖现代作家茅盾故居、江南百床馆、三白酒坊与传统高杆船、皮影戏等民俗展示，适合上午安排半日游览后乘免费班车转赴西栅。",
       "intro_long_en": "More compact and residential than Xizha, Wuzhen's East Scenic Zone focuses on daytime heritage sightseeing: the former residence of literary icon Mao Dun, the Hundred-Bed Museum, traditional Sanbai distillery, and live shadow-puppetry. Free shuttle buses connect East and West zones.",
       "visit_minutes": 150,
@@ -367,8 +367,8 @@
       "confidence": "high",
       "notes": "旺季及周末房源紧俏，建议提前通过官方渠道预订并核对房费是否包含西栅门票。",
       "subcategory": "boutique_hotel",
-      "intro_short_zh": "推窗见水巷的乌镇西栅旗舰度假酒店，自带免费行李托运",
-      "intro_short_en": "Flagship canal-side resort inside Wuzhen Xizha offering luggage transfer from the visitor.",
+      "intro_short_zh": "推窗见水巷的乌镇西栅旗舰度假酒店，享景区免费行李托运。",
+      "intro_short_en": "Flagship canal-side resort inside Wuzhen Xizha with luggage transfer from the gate.",
       "intro_long_zh": "乌镇枕水度假酒店紧邻西市河南岸与游客服务中心，由江南传统水乡院落群改建而成，兼具现代卫浴暖气与临河古韵。住客无需拖行李走石板路（游客中心可托运至房间），更能独享清晨09:00前无日游团客的水乡晨雾。",
       "intro_long_en": "Built across traditional courtyard residences along Xizha's main canal, Wuzhen Waterside Resort lets overnight guests experience lantern-lit evenings and misty pre-9:00 AM lanes before day-trippers arrive, with complimentary luggage forwarding from the main entrance.",
       "star": null,
@@ -492,7 +492,7 @@
         "booking_channel_zh": "免费开放，无需门票",
         "booking_url": null
       },
-      "intro_short_zh": "依京杭大运河而兴的嘉兴市中心活态老街，水巷花鸟市场、古酱园",
+      "intro_short_zh": "依京杭大运河而兴的嘉兴市中心活态老街，汇集水巷花鸟市与古酱园。",
       "intro_short_en": "Jiaxing's atmospheric downtown canal quarter beside the UNESCO Grand Canal.",
       "intro_long_zh": "月河因河道蜿蜒“其水弯曲抱城如月”得名，紧贴千年京杭大运河，是嘉兴市区保存最完整的明清鱼骨状街巷。街区内包含嘉兴粽子文化博物馆、花鸟古玩市集与运河游船码头，全天免票，适合嘉兴市区夜游觅食。",
       "intro_long_en": "Named for the crescent-shaped canal hugging old Jiaxing along the UNESCO-listed Grand Canal, Yuehe Historic District preserves traditional fishbone alleys, stone bridges, a lively flower-and-bird market, the Zongzi Culture Museum, and lantern-lit canal restaurants—all with free entry.",

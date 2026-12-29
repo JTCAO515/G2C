@@ -784,7 +784,7 @@
       "confidence": "high",
       "notes": "景区门票参考约50元档但随日/夜场或联票调整故 price_cny 留 null；入园须实名出示护照。",
       "subcategory": "history",
-      "hours_zh": "常规08:30-22:00（御窑博物馆周一闭馆，老街区与遗址夜游亮灯开放，以景区当日公告为准）",
+      "hours_zh": "常规08:30-22:00（老街区与遗址夜游亮灯开放，园内御窑博物馆逢周一休展，以景区当日公告为准）",
       "hours_source": null,
       "ticket": {
         "booking": "recommended",

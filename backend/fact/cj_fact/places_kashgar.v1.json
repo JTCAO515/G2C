@@ -30,7 +30,7 @@
           "http://www.tskeg.gov.cn/tskeg/c115843/202511/fa901cf0831845f3a3346458fee2ae59.shtml"
         ]
       },
-      "official_url": "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml",
+      "official_url": null,
       "sources": [
         "http://www.tskeg.gov.cn/tskeg/c115843/202511/fa901cf0831845f3a3346458fee2ae59.shtml",
         "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml"
@@ -454,7 +454,7 @@
         "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=35129",
         "https://www.xjks.gov.cn/kss/c109219/202612/ad47dfeb5d1c4968a37840d7662bd40b.shtml",
         "https://www.yidaiyilu.gov.cn/p/326483.html",
-        "http://www.xjks.gov.cn/kss/c109220/202107/cf5c58abf182416ab062b61d17151980.shtml"
+        "https://www.xjks.gov.cn/kss/c109220/202107/cf5c58abf182416ab062b61d17151980.shtml"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -476,71 +476,6 @@
       "intro_long_en": "Spanning 3.6 sq km of sun-baked earthen lanes, carved wooden balconies, and living neighborhoods, 5A-rated Kashgar Old City splits into East and West Zones packed with coppersmiths, instrument makers, hat bazaars, teahouses, and vibrant daily opening ceremonies at the East Gate. Free 24/7.",
       "visit_minutes": 300,
       "best_time_zh": "清晨10:30看东门开城仪式或傍晚18:00后逛古城看金黄日落光影（夏季22:00方入夜）",
-      "location": null,
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "kb-ingest-batch4",
-        "reviewed_on": "2026-12-29",
-        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
-      }
-    },
-    {
-      "id": "pl_khg_pamir_karakul_stone_city",
-      "city": "kashgar",
-      "category": "attraction",
-      "tier": "main",
-      "name_zh": "帕米尔高原喀拉库勒湖与塔什库尔干石头城廊道",
-      "name_en": "Pamir Plateau Karakul Lake & Tashkurgan Stone City Corridor",
-      "aliases_zh": [
-        "喀拉库勒湖",
-        "白沙湖",
-        "塔什库尔干石头城",
-        "中巴友谊公路帕米尔段"
-      ],
-      "aliases_en": [
-        "Karakul Lake & Muztagh Ata",
-        "Pamir Tourist Area Stone City"
-      ],
-      "address_zh": "新疆维吾尔自治区喀什地区塔什库尔干塔吉克自治县及G314中巴公路沿线",
-      "address_en": "Karakoram Highway (G314) via Karakul Lake to Tashkurgan, Kashgar Prefecture, Xinjiang",
-      "address_source": null,
-      "district_zh": "塔什库尔干塔吉克自治县",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "http://www.tskeg.gov.cn/tskeg/c115843/202511/fa901cf0831845f3a3346458fee2ae59.shtml"
-        ]
-      },
-      "official_url": null,
-      "sources": [
-        "http://www.tskeg.gov.cn/tskeg/c115843/202511/fa901cf0831845f3a3346458fee2ae59.shtml",
-        "http://www.tskeg.gov.cn/hd/hd_xjxq?id=609cc7548fda4d52845f91386275ea97&site=6531310001&url=/tskeg/xjxq/new_hd_xjxq.shtml",
-        "http://www.pmrjq.com/"
-      ],
-      "checked_on": "2026-12-29",
-      "confidence": "high",
-      "notes": "【双红线提醒】①外籍护照前往须提前2-4周向合规旅行社核实并办妥外国人边境通行手续；②沿线海拔3100-3600米以上，注意防寒防晒与循序适应高原（如有严重不适请及时下撤就医，本条目不提供医疗用药建议）。",
-      "subcategory": "park",
-      "hours_zh": "白沙湖/喀拉库勒湖/石头城旺季(4-10月)多为 08:30-20:00（冬季及风雪天气动态缩短或临闭）",
-      "hours_source": null,
-      "ticket": {
-        "booking": "none",
-        "passport_required": true,
-        "price_cny": null,
-        "closed_weekdays": [],
-        "booking_channel_zh": "沿线白沙湖/喀拉库勒湖/石头城各点分项售票（单点约30-50元，以现场为准）",
-        "booking_url": null
-      },
-      "intro_short_zh": "沿中巴友谊公路直上帕米尔，仰望7509米慕士塔格雪峰与千年石头城。",
-      "intro_short_en": "Epic Karakoram Highway journey past turquoise Karakul Lake, Muztagh Ata, and Stone City.",
-      "intro_long_zh": "从喀什沿G314中巴友谊公路向西南深入约300公里（单程4-5小时），依次穿越银白沙山倒映碧水的白沙湖、紧依「冰山之父」慕士塔格峰的喀拉库勒湖，终抵5A级帕米尔旅游区千年丝路石头城遗址与阿拉尔金草滩，是无数海外旅行者奔赴喀什的终极梦想。",
-      "intro_long_en": "Tracing the dramatic Karakoram Highway ~300 km southwest of Kashgar, this high-altitude Pamir route links shimmering Baisha Lake, glacier-framed Karakul Lake beneath 7,509m Muztagh Ata, and the 5A-rated ancient Stone City fortress and Golden Grasslands of Tashkurgan. Mandatory border permits apply.",
-      "visit_minutes": 480,
-      "best_time_zh": "5-10月晴朗天安排2天1晚包车/正规跟团慢游，预留高反适应时间",
       "location": null,
       "rank": null,
       "review": {

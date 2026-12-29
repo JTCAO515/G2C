@@ -198,66 +198,6 @@
       }
     },
     {
-      "id": "pl_gy_jiaxiu_pavilion",
-      "city": "guiyang",
-      "category": "attraction",
-      "tier": "main",
-      "name_zh": "甲秀楼",
-      "name_en": "Jiaxiu Pavilion (First Scholar's Tower)",
-      "aliases_zh": [
-        "贵阳甲秀楼",
-        "翠微园"
-      ],
-      "aliases_en": [
-        "Jiaxiu Tower Guiyang"
-      ],
-      "address_zh": "贵州省贵阳市南明区翠微巷（南明河鳌矶石上）",
-      "address_en": "Cuiwei Lane on the Nanming River, Nanming District, Guiyang, Guizhou",
-      "address_source": null,
-      "district_zh": "南明区",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Guiyang2/1c2c0ggveiihh.shtml"
-        ]
-      },
-      "official_url": "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Guiyang2/1c2c0ggveiihh.shtml",
-      "sources": [
-        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Guiyang2/1c2c0ggveiihh.shtml"
-      ],
-      "checked_on": "2026-12-29",
-      "confidence": "high",
-      "notes": "南岸对岸步道与浮玉桥两侧是拍摄甲秀楼水中倒影的经典机位。",
-      "subcategory": "landmark",
-      "hours_zh": "约 08:30-22:00（外围南明河两岸观景全天开放，以现场公告为准）",
-      "hours_source": null,
-      "ticket": {
-        "booking": "none",
-        "passport_required": false,
-        "price_cny": 0,
-        "closed_weekdays": [],
-        "booking_channel_zh": null,
-        "booking_url": null
-      },
-      "intro_short_zh": "矗立南明河巨石上的明代三层古阁，贵阳文脉地标与夜景名片。",
-      "intro_short_en": "Ming-dynasty three-story timber pavilion on the Nanming River, Guiyang's illuminated icon.",
-      "intro_long_zh": "始建于明万历年间的甲秀楼矗立于南明河鳌矶石上，以浮玉桥连缀两岸与明清江南风翠微园，历经四百余年仍为贵阳城市灵魂地标。免费开放，日落后飞檐亮起金灯倒映碧波，步行或短途打车即可顺游青云市集夜宵。",
-      "intro_long_en": "First erected in 1598 atop a giant rock in the Nanming River, three-tiered Jiaxiu Pavilion connects across Fuyu Bridge to tranquil Cuiwei Garden. Free to visit, it shines brightest after dusk when golden lights shimmer across the river.",
-      "visit_minutes": 75,
-      "best_time_zh": "日落蓝调时刻至21:00赏南明河金灯倒影，随后顺游青云市集",
-      "location": null,
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "kb-ingest-batch4",
-        "reviewed_on": "2026-12-29",
-        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
-      }
-    },
-    {
       "id": "pl_gy_kempinski_guiyang",
       "city": "guiyang",
       "category": "hotel",
@@ -357,7 +297,7 @@
       "official_url": "https://www.gzgyairport.com/contents/43/66.html",
       "sources": [
         "https://www.gzgyairport.com/contents/43/66.html",
-        "http://gz.people.com.cn/n2/2021/1216/c393087-35053331.html"
+        "https://gz.people.com.cn/n2/2021/1216/c393087-35053331.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -433,17 +373,16 @@
           "https://www.gywb.cn/pages/web/2026/04/29/f99d86c25d164ca3863eb2d72fa0c4b1.html"
         ]
       },
-      "official_url": "https://www.gywb.cn/pages/web/2026/04/29/f99d86c25d164ca3863eb2d72fa0c4b1.html",
+      "official_url": null,
       "sources": [
-        "https://www.gywb.cn/pages/web/2026/04/29/f99d86c25d164ca3863eb2d72fa0c4b1.html",
-        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Guiyang2/1c2c0ggveiihh.shtml"
+        "https://www.gywb.cn/pages/web/2026/04/29/f99d86c25d164ca3863eb2d72fa0c4b1.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
       "notes": "防猴提示：野生猕猴会抢夺塑料袋、奶茶杯及未拉拉链的背包，请勿主动投喂、近拍或直视挑逗猕猴。",
       "subcategory": "park",
       "hours_zh": "07:00-20:00（19:30停止入园；大熊猫馆约10:00-17:00，以园方公示为准）",
-      "hours_source": "https://www.gywb.cn/pages/web/2026/04/29/f99d86c25d164ca3863eb2d72fa0c4b1.html",
+      "hours_source": null,
       "ticket": {
         "booking": "required",
         "passport_required": true,
@@ -458,65 +397,6 @@
       "intro_long_en": "An extraordinary downtown mountain forest reached by Metro Line 3, Qianlingshan blends misty karst trails, Qing-era Hongfu Temple, a giant panda house, and troops of bold free-roaming macaques. Park entry is free with advance real-name booking.",
       "visit_minutes": 180,
       "best_time_zh": "清晨08:00-10:30入园看晨练与熊猫，切忌携带外露食物与塑料袋",
-      "location": null,
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "kb-ingest-batch4",
-        "reviewed_on": "2026-12-29",
-        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
-      }
-    },
-    {
-      "id": "pl_gy_qingyan_ancient_town",
-      "city": "guiyang",
-      "category": "attraction",
-      "tier": "main",
-      "name_zh": "青岩古镇",
-      "name_en": "Qingyan Ancient Town",
-      "aliases_zh": [
-        "贵阳青岩古镇"
-      ],
-      "aliases_en": [
-        "Qingyan Old Town"
-      ],
-      "address_zh": "贵州省贵阳市花溪区青岩镇",
-      "address_en": "Qingyan Town, Huaxi District, Guiyang, Guizhou",
-      "address_source": null,
-      "district_zh": "花溪区",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Guiyang2/1c2c0ggveiihh.shtml"
-        ]
-      },
-      "official_url": "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Guiyang2/1c2c0ggveiihh.shtml",
-      "sources": [
-        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Guiyang2/1c2c0ggveiihh.shtml"
-      ],
-      "checked_on": "2026-12-29",
-      "confidence": "high",
-      "notes": "贵州常年对部分特定群体实行门票减免优惠，实际购票以景区窗口当日公告为准。",
-      "subcategory": "history",
-      "hours_zh": "古镇街区全天开放；内部小景点一般 08:30-17:00（以现场公示为准）",
-      "hours_source": null,
-      "ticket": {
-        "booking": "none",
-        "passport_required": true,
-        "price_cny": 10,
-        "closed_weekdays": [],
-        "booking_channel_zh": "景区售票处或官方平台购票（首道门票约10元，通票约60元以窗口为准）",
-        "booking_url": null
-      },
-      "intro_short_zh": "600年明代屯堡石头古镇，青石板背街城墙与卤猪脚闻名。",
-      "intro_short_en": "600-year-old Ming stone town known for flagstone alleys, ramparts, and pork trotters.",
-      "intro_long_zh": "始建于明洪武年间的青岩古镇以层层页岩片石垒砌的背街巷道、定广门城墙、赵状元府邸以及佛道天主教堂并存的多元古建闻名，镇内软糯入味的青岩状元卤猪脚、玫瑰冰粉与糕粑稀饭极具贵州地方风味。",
-      "intro_long_en": "Founded in 1378 as a Ming military outpost south of Guiyang, 5A-rated Qingyan Ancient Town preserves stacked-slate stone lanes (Beijie), defensive walls, and diverse temples—plus famous spiced braised pork trotters and rose ice jelly.",
-      "visit_minutes": 180,
-      "best_time_zh": "上午游览避开午后团客高峰，下午顺路打卡车程约15分钟的花溪夜郎谷",
       "location": null,
       "rank": null,
       "review": {

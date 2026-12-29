@@ -189,9 +189,9 @@ class Tier1CatalogAndSolverTests(unittest.TestCase):
         cls.catalog = get_tier1_catalog()
         cls.planner = DualTrackPlanner(catalog=cls.catalog)
 
-    def test_real_tier1_catalog_loads_all_100_city_packs_1646_places_cached_and_versioned(self) -> None:
+    def test_real_tier1_catalog_loads_all_100_city_packs_1629_places_cached_and_versioned(self) -> None:
         self.assertEqual(len(self.catalog.city_keys), 98)
-        self.assertEqual(self.catalog.place_count, 1646)
+        self.assertEqual(self.catalog.place_count, 1629)
         self.assertTrue(self.catalog.catalog_version.startswith('g2c-tier1-catalog.1+'))
         # Read-only cache hit returns the exact same immutable catalog instance
         self.assertIs(get_tier1_catalog(), self.catalog)
@@ -254,6 +254,54 @@ class Tier1CatalogAndSolverTests(unittest.TestCase):
                 pace='relaxed',
             )
             self.assertEqual(self.planner.select_track(sparse_req), 'tier2_amap')
+
+        # P1-1: Shared-prefecture packs (dujiangyan->Chengdu CN_510100, yangshuo->Guilin CN_450300)
+        # carry ZERO physical duplicates in packed multi-day itineraries and preserve verified GCJ-02 coords.
+        for dup_id in (
+            'pl_djy_irrigation_system',
+            'pl_djy_guanxian_ancient_town',
+            'pl_ys_yulong_bamboo_rafting',
+            'pl_ys_banyan_tree_yangshuo',
+            'pl_ys_yangshuo_sugar_house',
+            'pl_ys_yangshuo_railway',
+        ):
+            self.assertIsNone(self.catalog.get(dup_id), dup_id)
+
+        cd_dujiangyan = self.catalog.get('pl_cd_dujiangyan')
+        assert cd_dujiangyan is not None
+        self.assertEqual(cd_dujiangyan.entity.coord_status, 'verified')
+        self.assertIsNotNone(cd_dujiangyan.entity.lat)
+        self.assertIsNotNone(cd_dujiangyan.entity.lng)
+
+        for slug, days in (('guilin', (1, 2, 3, 4)), ('yangshuo', (1, 2, 3)), ('chengdu', (1, 2, 3, 4, 5))):
+            packed_res = self.planner.plan(
+                DualTrackPlanRequest(
+                    plan_id=f'p1-1-dedup-{slug}',
+                    mode='single_city',
+                    legs=(DualTrackLegRequest(leg_no=1, city_key=slug, days=days),),
+                    pace='packed',
+                    start_date=date(2026, 12, 29),
+                    locale='zh',
+                )
+            )
+            self.assertTrue(packed_res.verified, msg=f'{slug} packed failed: {packed_res.violations}')
+            entity_ids = [e.canonical_id for e in packed_res.verified_entities]
+            self.assertEqual(len(entity_ids), len(set(entity_ids)), msg=f'duplicate entities in {slug}: {entity_ids}')
+            yulong_rafting_hits = [e for e in packed_res.verified_entities if '遇龙河' in e.name_zh and '竹筏' in e.name_zh]
+            self.assertLessEqual(len(yulong_rafting_hits), 1, msg=f'duplicate Yulong rafting in {slug}: {yulong_rafting_hits}')
+
+        # P1-3 / P2-2: Open districts and Potala Palace (closed_weekdays: []) must NOT be falsely marked closed on Mondays.
+        for open_pid in (
+            'pl_ls_potala_palace',
+            'pl_czh_qingguo_lane',
+            'pl_jdz_taoyangli_historic_district',
+            'pl_mo_taipa_village_cunha',
+            'pl_mo_teamlab_supernature',
+            'pl_nb_tianyi_pavilion',
+        ):
+            rec = self.catalog.get(open_pid)
+            assert rec is not None, open_pid
+            self.assertEqual(rec.closed_weekdays, frozenset(), msg=f'false closed_weekdays on {open_pid}: {rec.closed_weekdays}')
 
     def test_tier1_hard_constraints_wheelchair_closed_day_dietary_allergy_and_determinism(self) -> None:
         # 1. Closed Monday hard constraint: start_date=2026-12-28 (Monday), must_include pl_bj_gugong
@@ -1825,7 +1873,7 @@ class R1AdversarialHardeningTests(unittest.TestCase):
             for raw in json.loads(pack_path.read_text(encoding='utf-8')).get('places', ()):
                 if raw.get('category') == 'experience' and raw.get('booking') == 'required':
                     json_exp_req.add(raw['id'])
-        self.assertEqual(len(json_exp_req), 38)
+        self.assertEqual(len(json_exp_req), 37)
         for pid in json_exp_req:
             rec = self.catalog.get(pid)
             assert rec is not None

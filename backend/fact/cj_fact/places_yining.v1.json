@@ -213,7 +213,7 @@
           "https://whc.unesco.org/zh/list/1414"
         ]
       },
-      "official_url": "https://whc.unesco.org/zh/list/1414",
+      "official_url": null,
       "sources": [
         "https://whc.unesco.org/zh/list/1414"
       ],
@@ -368,67 +368,6 @@
       }
     },
     {
-      "id": "pl_yn_yin",
-      "city": "yining",
-      "category": "hub",
-      "tier": "main",
-      "name_zh": "伊宁机场",
-      "name_en": "Yining Airport",
-      "aliases_zh": [
-        "伊犁伊宁机场"
-      ],
-      "aliases_en": [
-        "YIN Airport"
-      ],
-      "address_zh": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市飞机场路（距市区仅约5公里）",
-      "address_en": "Feijichang Road (~5 km north of downtown), Yining, Ili, Xinjiang",
-      "address_source": null,
-      "district_zh": "伊宁市",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": true,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Yining2/1cgg075l2antc.shtml"
-        ]
-      },
-      "official_url": "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Yining2/1cgg075l2antc.shtml",
-      "sources": [
-        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Yining2/1cgg075l2antc.shtml"
-      ],
-      "checked_on": "2026-12-29",
-      "confidence": "high",
-      "notes": "无支持HTTPS的独立机场商业门户，航线及国际口岸时刻请以承运航司实时公告为准。",
-      "hub_type": "airport",
-      "code": "YIN",
-      "terminals": null,
-      "to_city_zh": [
-        "打车或网约车前往六星街、喀赞其或市中心酒店仅需约10-15分钟。",
-        "航站楼外可乘公交3路等线路前往市区主要路段。"
-      ],
-      "to_city_en": [
-        "Taxis or ride-hailing take only 10-15 minutes to Liuxing Street, Kazanqi, or downtown hotels.",
-        "City Bus 3 connects the airport road with central Yining."
-      ],
-      "foreigner_tips_zh": [
-        "飞抵伊宁省去乌鲁木齐至伊宁5-6小时车程，是直奔赛里木湖、喀拉峻与那拉提的最省时方案。",
-        "疆内机场安检严格，请务必提前2小时抵达并携护照原件值机。"
-      ],
-      "foreigner_tips_en": [
-        "Flying into YIN saves 5-6 hours overland from Urumqi when prioritizing Ili grasslands.",
-        "Arrive at least 2 hours early for Xinjiang airport security and passport inspection."
-      ],
-      "location": null,
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "kb-ingest-batch4",
-        "reviewed_on": "2026-12-29",
-        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
-      }
-    },
-    {
       "id": "pl_yn_yining_station",
       "city": "yining",
       "category": "hub",
@@ -456,8 +395,7 @@
       },
       "official_url": "https://www.12306.cn/",
       "sources": [
-        "https://www.12306.cn/",
-        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Yining2/1cgg075l2antc.shtml"
+        "https://www.12306.cn/"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",

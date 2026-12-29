@@ -18,7 +18,7 @@
         "Baoning Ancient City"
       ],
       "address_zh": "四川省南充市阆中市阆水中路",
-      "address_en": "No. 33 Langshui Middle Road, Langzhong, Nanchong, Sichuan",
+      "address_en": "Langshui Middle Road, Langzhong, Nanchong, Sichuan",
       "address_source": null,
       "district_zh": "保宁街道",
       "nearest_metro": null,
@@ -28,7 +28,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35053&curId=10",
+      "official_url": null,
       "sources": [
         "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35053&curId=10",
         "https://govt.chinadaily.com.cn/s/201812/17/WS5c173148498ee2f0291e3ea1/langzhong-ancient-city-nanchong.html",
@@ -79,7 +79,7 @@
         "Baba Tomb & Mosque"
       ],
       "address_zh": "四川省南充市阆中市蟠龙路(蟠龙山南麓)",
-      "address_en": "No. 5 Panlong Road, Southern Foot of Panlong Mountain, Langzhong, Nanchong, Sichuan",
+      "address_en": "Panlong Road, Southern Foot of Panlong Mountain, Langzhong, Nanchong, Sichuan",
       "address_source": null,
       "district_zh": "保宁街道",
       "nearest_metro": null,
@@ -89,7 +89,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://www.xinhuanet.com/politics/2018-01/26/c_1122321319.htm",
+      "official_url": null,
       "sources": [
         "https://www.xinhuanet.com/politics/2018-01/26/c_1122321319.htm"
       ],
@@ -110,7 +110,7 @@
       "intro_short_zh": "始建于清康熙年间的全国重点文保清真寺与拱北建筑群",
       "intro_short_en": "Qing Dynasty Sufi Islamic mosque and shrine (National Key Cultural Heritage Site).",
       "intro_long_zh": "坐落于阆中东北郊蟠龙山南麓的巴巴寺始建于清康熙年间，是中国伊斯兰教苏非派嘎德忍耶教门极具影响力的清真寺与拱北（圣墓）建筑群，为纪念清初来阆中传教的“西来上人”阿卜董拉希而建。整座寺园依山就势，层层叠院、松柏古木参天，将飞檐斗拱、川北木构亭台、青砖照壁与伊斯兰教拱北、礼拜大殿浑然融为一体，建筑美学与多元丝路宗教史价值极高，对深度文化旅行者而言是一处少见且极静谧的宝藏遗址。",
-      "intro_long_en": "Tucked against the southern slope of Panlong Mountain just northeast of Langzhong Ancient City, Baba Mosque dates to the Kangxi reign of the Qing Dynasty and serves as a major shrine (gonbad) of China's Qadiriyya Sufi Hui Muslim tradition. Honoring the 17th-century missionary Abd Allah, the tranquil tiered hillside complex fuses classical Sichuanese wooden pavilions, upturned eaves.",
+      "intro_long_en": "Tucked against the southern slope of Panlong Mountain just northeast of Langzhong Ancient City, Baba Mosque dates to the Kangxi reign of the Qing Dynasty and serves as a major shrine (gonbad) of China's Qadiriyya Sufi Hui Muslim tradition. Honoring the 17th-century missionary Abd Allah, the serene tiered hillside complex fuses Sichuanese wooden pavilions, upturned eaves, and gardens.",
       "visit_minutes": 60,
       "best_time_zh": "上午09:00-11:30清幽静谧，避开周五主麻礼拜高峰时段参观更从容",
       "location": null,
@@ -138,7 +138,7 @@
         "Baoning Vinegar Expo Park"
       ],
       "address_zh": "四川省南充市阆中市保宁街道公园路",
-      "address_en": "No. 63 Gongyuan Road, Baoning Subdistrict, Langzhong, Nanchong, Sichuan",
+      "address_en": "Gongyuan Road, Baoning Subdistrict, Langzhong, Nanchong, Sichuan",
       "address_source": null,
       "district_zh": "保宁街道",
       "nearest_metro": null,
@@ -148,7 +148,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://www.ihchina.cn/project_details/23748.html",
+      "official_url": null,
       "sources": [
         "https://www.ihchina.cn/project_details/23748.html",
         "https://www.chinanews.com.cn/hr/2023/10-27/10101900.shtml",
@@ -194,7 +194,7 @@
         "Chuanbei Circuit Government Office"
       ],
       "address_zh": "四川省南充市阆中市古城区阆水中路(阆中古城内)",
-      "address_en": "No. 33 Langshui Middle Road, Langzhong Ancient City, Nanchong, Sichuan",
+      "address_en": "Langshui Middle Road, Langzhong Ancient City, Nanchong, Sichuan",
       "address_source": null,
       "district_zh": "保宁街道",
       "nearest_metro": null,
@@ -204,7 +204,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://www.sctyzx.gov.cn/nc/202311/54300582.html",
+      "official_url": null,
       "sources": [
         "https://www.sctyzx.gov.cn/nc/202311/54300582.html",
         "https://www.scge.gov.cn/html/website/outsite/xinwenzhongxin/xueyuantiandi/nw91353.html"
@@ -223,8 +223,8 @@
         "booking_channel_zh": "古城景区售票窗口购买单票或使用阆中古城一票通联票",
         "booking_url": null
       },
-      "intro_short_zh": "清代分巡川北道道台衙门遗址与复建官署群，生动展现明清地方行政",
-      "intro_short_en": "Restored Qing Dynasty regional yamen (administrative & judicial office) for Northern.",
+      "intro_short_zh": "清代分巡川北道道台衙门遗址与复建官署群，生动展现明清地方治理。",
+      "intro_short_en": "Restored Qing regional administrative and judicial yamen for Northern Sichuan.",
       "intro_long_zh": "明清时期阆中曾为保宁府治所与川北道驻地，清顺治至康熙初年更一度充当四川省会，川北道署即原川北道台统筹军政、刑名与民治的最高地方衙署。现存复建官署严格遵循前朝后寝、左文右武的传统衙门中轴格局，依次呈现大门、仪门、大堂、二堂、三堂与后花园，馆内通过器物、文书与公堂陈设展示清代地方官制、司法问案程序及廉政政德文化。",
       "intro_long_en": "During the Ming and Qing dynasties, Langzhong served as the administrative capital of Northern Sichuan (and briefly as the provisional capital of Sichuan Province in the early Qing). Chuanbei Daoshu recreates the official compound (yamen) of the circuit intendant who oversaw regional administration and justice.",
       "visit_minutes": 50,
@@ -263,7 +263,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://sichuan.scol.com.cn/ggxw/202312/82429204.html",
+      "official_url": null,
       "sources": [
         "https://sichuan.scol.com.cn/ggxw/202312/82429204.html",
         "https://nanchong.scol.com.cn/lzs/202205/58522126.html"
@@ -304,7 +304,7 @@
         "Langzhong Imperial Examination Hall"
       ],
       "address_zh": "四川省南充市阆中市古城区学道街",
-      "address_en": "No. 78 Xuedao Street, Ancient City Area, Langzhong, Nanchong, Sichuan",
+      "address_en": "Xuedao Street, Ancient City Area, Langzhong, Nanchong, Sichuan",
       "address_source": null,
       "district_zh": "保宁街道",
       "nearest_metro": null,
@@ -314,7 +314,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35053&curId=10",
+      "official_url": null,
       "sources": [
         "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35053&curId=10",
         "https://www.xinhuanet.com/politics/2018-01/26/c_1122321319.htm",
@@ -336,7 +336,7 @@
       },
       "intro_short_zh": "全国重点文物保护单位、国内保存最完整的清代科举考棚之一",
       "intro_short_en": "One of China's best-preserved Qing Dynasty imperial examination compounds.",
-      "intro_long_zh": "坐落于阆中古城学道街78号的清代四川贡院（国保名录称“川北道贡院”）清初曾承接四川省乡试，是全国现存极少数原构完好的古代科举考场遗址。院落由大门、龙门、廊道式考舍号房、至公堂、监考官舍与科举文物展厅构成，游客可直观走入当年考生吃住作答数日的狭窄号房，并参观科举试卷、夹带小抄展品与情景复原，对外国游客理解中国延续逾千年的科举选官制度极具视觉冲击力。",
+      "intro_long_zh": "坐落于阆中古城学道街的清代四川贡院（国保名录称“川北道贡院”）清初曾承接四川省乡试，是全国现存极少数原构完好的古代科举考场遗址。院落由大门、龙门、廊道式考舍号房、至公堂、监考官舍与科举文物展厅构成，游客可直观走入当年考生吃住作答数日的狭窄号房，并参观科举试卷、夹带小抄展品与情景复原，对外国游客理解中国延续逾千年的科举选官制度极具视觉冲击力。",
       "intro_long_en": "Located on Xuedao Street in southern Langzhong Ancient City, the Qing-era Sichuan Imperial Examination Hall (officially Chuanbei Dao Gongyuan, a National Key Cultural Heritage Site) is one of China's rarest intact civil service exam compounds. Passing through the symbolic Dragon Gate, visitors can step inside rows of narrow wooden exam cubicles where candidates ate, slept, and wrote essays under strict proctoring.",
       "visit_minutes": 60,
       "best_time_zh": "上午09:00-11:00或午后15:00-17:00，偶有科举情景展演可顺路观摩",
@@ -375,7 +375,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://www.xinhuanet.com/politics/2018-01/26/c_1122321319.htm",
+      "official_url": null,
       "sources": [
         "https://www.xinhuanet.com/politics/2018-01/26/c_1122321319.htm",
         "https://sc.chinadaily.com.cn/a/201907/01/WS5d1971c4a3108375f8f2d597.html"
@@ -475,7 +475,7 @@
         "Tiangong Temple"
       ],
       "address_zh": "四川省南充市阆中市天宫镇天宫街",
-      "address_en": "No. 1 Tiangong Street, Tiangong Town, Langzhong, Nanchong, Sichuan",
+      "address_en": "Tiangong Street, Tiangong Town, Langzhong, Nanchong, Sichuan",
       "address_source": null,
       "district_zh": "天宫镇",
       "nearest_metro": null,
@@ -485,7 +485,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://www.xinhuanet.com/politics/2018-01/26/c_1122321319.htm",
+      "official_url": null,
       "sources": [
         "https://www.xinhuanet.com/politics/2018-01/26/c_1122321319.htm",
         "https://sc.chinadaily.com.cn/a/201907/01/WS5d1971c4a3108375f8f2d597.html"
@@ -504,8 +504,8 @@
         "booking_channel_zh": "景区入口窗口购票或主流旅游平台预约（社区参考价约40元，具体以现场公示为准）",
         "booking_url": null
       },
-      "intro_short_zh": "坐落于阆中西南群山环抱的4A级景区，为纪念唐代天文学家与堪舆名家袁天罡",
-      "intro_short_en": "4A heritage sanctuary in the hills southwest of Langzhong honoring Tang Dynasty.",
+      "intro_short_zh": "阆中西南群山环抱的4A级景区，为纪念唐代天文堪舆名家袁天罡而建。",
+      "intro_short_en": "4A hillside sanctuary southwest of Langzhong honoring Tang astronomer Yuan Tiangang.",
       "intro_long_zh": "位于阆中市西南约20余公里天宫镇的天宫院是国家4A级旅游景区及全国重点文物保护单位，四周九山环拱如莲瓣，传为唐代著名天文学家、历算家与堪舆名家袁天罡、李淳风晚年归隐与安葬之所。景区以明清木构古刹天宫院及淳风祠为核心，串联天文历法、传统堪舆文化展陈与川北农耕古村田园风光，适合已完成古城主线、仍有半天时间深入川北乡野与古代天文地理文化脉络的深度旅行者。",
       "intro_long_en": "Set amid nine encircling hills roughly 20–25 km southwest of Langzhong Ancient City in Tiangong Town, Tiangongyuan is a 4A scenic area and National Key Cultural Heritage Site dedicated to Tang Dynasty astronomers and traditional geomancy scholars Yuan Tiangang and Li Chunfeng, who retired here.",
       "visit_minutes": 120,
@@ -535,7 +535,7 @@
         "Temple of Zhang Fei"
       ],
       "address_zh": "四川省南充市阆中市古城区西街",
-      "address_en": "No. 59 West Street, Ancient City Area, Langzhong, Nanchong, Sichuan",
+      "address_en": "West Street, Ancient City Area, Langzhong, Nanchong, Sichuan",
       "address_source": null,
       "district_zh": "保宁街道",
       "nearest_metro": null,
@@ -545,7 +545,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35053&curId=10",
+      "official_url": null,
       "sources": [
         "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=35053&curId=10",
         "https://www.xinhuanet.com/politics/2018-01/26/c_1122321319.htm"
@@ -566,8 +566,8 @@
       },
       "intro_short_zh": "纪念蜀汉名将张飞的明清古祠与墓冢建筑群，保存山门、敌万楼、大殿、后殿与张飞墓亭",
       "intro_short_en": "Ming–Qing memorial complex and tomb dedicated to Shu Han general Zhang Fei.",
-      "intro_long_zh": "位于阆中古城西街59号的汉桓侯祠（俗称张飞庙）是为纪念镇守阆中七年并最终殉难于此的蜀汉名将张飞而建的全国重点文物保护单位，距今已有逾1700年祭祀历史，现存主体多为明清重建的四合庭院式古建筑。中轴线依次展开山门、敌万楼、左右牌坊、大殿、后殿、墓亭与张飞墓冢，古柏森然，碑刻林立，既呈现三国演义里威猛武将形象，也展示史料中治理地方的巴西太守生平。",
-      "intro_long_en": "Located on West Street inside Langzhong Ancient City, Han Huanhou Temple honors General Zhang Fei of the Shu Han Kingdom, who defended and administered Langzhong for seven years before his assassination in 221 CE. Protected as a Major Historical and Cultural Site at the National Level, the serene Ming–Qing complex leads through ceremonial gates, the Diwan Pavilion, main and rear halls, ancient cypress courtyards, calligraphy steles.",
+      "intro_long_zh": "位于阆中古城西街的汉桓侯祠（俗称张飞庙）是为纪念镇守阆中七年并最终殉难于此的蜀汉名将张飞而建的全国重点文物保护单位，距今已有逾1700年祭祀历史，现存主体多为明清重建的四合庭院式古建筑。中轴线依次展开山门、敌万楼、左右牌坊、大殿、后殿、墓亭与张飞墓冢，古柏森然，碑刻林立，既呈现三国演义里威猛武将形象，也展示史料中治理地方的巴西太守生平。",
+      "intro_long_en": "Located on West Street inside Langzhong Ancient City, Han Huanhou Temple honors General Zhang Fei of the Shu Han Kingdom, who defended and administered Langzhong for seven years before his death in 221 CE. Protected as a National Key Cultural Heritage Site, the serene Ming–Qing complex leads through ceremonial gates, Diwan Pavilion, main halls, ancient cypress courtyards, and steles.",
       "visit_minutes": 75,
       "best_time_zh": "上午08:30-10:30避开旅行团高峰，光线斜照古柏与木构殿宇拍照极佳",
       "location": null,

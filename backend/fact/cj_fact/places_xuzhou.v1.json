@@ -96,7 +96,7 @@
         "Tomb of Liu Zhu, King of Chu"
       ],
       "address_zh": "江苏省徐州市鼓楼区襄王北路",
-      "address_en": "3 North Xiangwang Road, Gulou District, Xuzhou, Jiangsu",
+      "address_en": "North Xiangwang Road, Gulou District, Xuzhou, Jiangsu",
       "address_source": null,
       "district_zh": "鼓楼区",
       "nearest_metro": null,
@@ -108,7 +108,7 @@
           "https://www.news.cn/politics/20250214/ad830c4cb7054d9bae446f3ccf98ccd5/c.html"
         ]
       },
-      "official_url": "https://www.news.cn/politics/20250214/ad830c4cb7054d9bae446f3ccf98ccd5/c.html",
+      "official_url": null,
       "sources": [
         "https://www.news.cn/politics/20250214/ad830c4cb7054d9bae446f3ccf98ccd5/c.html"
       ],
@@ -127,7 +127,7 @@
         "booking_url": null
       },
       "intro_short_zh": "近乎掏空整座山体的西汉楚王夫妻合葬地宫，两条56米高精度平行甬道堪称古代工程奇迹",
-      "intro_short_en": "Astonishing hollowed-mountain Western Han royal tomb famous for its twin 56-meter.",
+      "intro_short_en": "Hollowed-mountain Western Han royal tomb famed for its twin 56-meter precision tunnels.",
       "intro_long_zh": "龟山汉墓为西汉第六代楚襄王刘注（公元前128—前116年在位）及其夫人的夫妻合葬崖洞墓，由15间宏大墓室与两条长达56米的平行甬道组成。其甬道开凿精度极高、两壁平直如镜、巨型塞石严丝合缝以及神秘「楚王迎宾」影壁等古代工程谜题令建筑史与考古爱好者叹为观止，同园还可顺游点石园石刻艺术馆与圣旨博物馆。",
       "intro_long_en": "Carved deep inside Guishan Hill for Western Han King Liu Zhu (r. 128–116 BCE) and his consort, this 15-chamber subterranean palace stuns visitors with two 56-meter parallel stone corridors cut to uncanny geometric precision, massive interlocking sealing blocks, and optical rock-wall phenomena. Combo tickets typically also include the neighboring Dianshi Stone Carving Garden and Imperial Edict Museum.",
       "visit_minutes": 120,
@@ -159,7 +159,7 @@
         "Xuzhou Han Terracotta Army"
       ],
       "address_zh": "江苏省徐州市云龙区兵马俑路",
-      "address_en": "1 Bingmayong Road, Yunlong District, Xuzhou, Jiangsu",
+      "address_en": "Bingmayong Road, Yunlong District, Xuzhou, Jiangsu",
       "address_source": null,
       "district_zh": "云龙区",
       "nearest_metro": {
@@ -176,7 +176,7 @@
           "https://www.js.news.cn/20230923/8b31fd3eb73c44b787c1f30b0458a214/c.html"
         ]
       },
-      "official_url": "https://www.js.news.cn/20230923/8b31fd3eb73c44b787c1f30b0458a214/c.html",
+      "official_url": null,
       "sources": [
         "https://www.js.news.cn/20230923/8b31fd3eb73c44b787c1f30b0458a214/c.html",
         "https://js.news.cn/20261007/715158a1cd854654a371a5f847fbe7d7/c.html"
@@ -226,7 +226,7 @@
         "Han Stone Relief Museum"
       ],
       "address_zh": "江苏省徐州市泉山区云龙湖东路",
-      "address_en": "5-1 East Yunlong Lake Road, Quanshan District, Xuzhou, Jiangsu",
+      "address_en": "East Yunlong Lake Road, Quanshan District, Xuzhou, Jiangsu",
       "address_source": null,
       "district_zh": "泉山区",
       "nearest_metro": null,
@@ -238,7 +238,7 @@
           "https://www.news.cn/ci/20260804/517ac7cbdf3449be9692f93a81ef89e4/c.html"
         ]
       },
-      "official_url": "https://www.news.cn/ci/20260804/517ac7cbdf3449be9692f93a81ef89e4/c.html",
+      "official_url": null,
       "sources": [
         "https://www.news.cn/ci/20260804/517ac7cbdf3449be9692f93a81ef89e4/c.html"
       ],
@@ -259,7 +259,7 @@
         "booking_url": null
       },
       "intro_short_zh": "云龙湖畔「绣在石头上的汉代史诗」，珍藏千余块车马、神话与汉代烤串宴饮画像石。",
-      "intro_short_en": "Lakeside museum housing over 1,000 Han stone reliefs depicting mythology, chariots.",
+      "intro_short_en": "Lakeside museum housing 1,000+ Han stone reliefs of mythology, chariots, and daily life.",
       "intro_long_zh": "依云龙山西麓、面朝云龙湖而建的徐州汉画像石艺术馆分南北两馆（南馆由建筑大师关肇邺主持设计），专题收藏与展陈千余块两汉画像石珍品，涵盖伏羲女娲、西王母神话、车马仪仗、百戏杂技及庖厨宴饮（其中即刻画有汉代炭火烤肉串场景），并辅以数字化活化展陈，堪称一部镌刻在青石上的汉代百科全书。",
       "intro_long_en": "Set between Yunlong Mountain and Yunlong Lake with its sleek South Wing designed by master architect Guan Zhaoye, this specialized museum preserves over 1,000 Han Dynasty stone reliefs. Dubbed an 'epic embroidered in stone,' the carvings vividly record chariots, acrobats, mythic deities, and even Han-era banquet skewers—the visual ancestor of Xuzhou BBQ.",
       "visit_minutes": 90,
@@ -292,7 +292,7 @@
         "Xima Terrace"
       ],
       "address_zh": "江苏省徐州市云龙区户部山项王路(戏马台)及崔家巷周边古民居群",
-      "address_en": "1 Xiangwang Road (Xima Terrace) & Cuijia Alley Historic Quarter, Hubu Mountain, Yunlong District, Xuzhou, Jiangsu",
+      "address_en": "Xiangwang Road (Xima Terrace) & Cuijia Alley Historic Quarter, Hubu Mountain, Yunlong District, Xuzhou, Jiangsu",
       "address_source": null,
       "district_zh": "云龙区",
       "nearest_metro": {
@@ -310,7 +310,7 @@
           "https://js.cnr.cn/whly/20240102/t20240102_526544817.shtml"
         ]
       },
-      "official_url": "https://cn.chinadaily.com.cn/a/202409/01/WS66d44ff9a310a792b3ab9be8.html",
+      "official_url": null,
       "sources": [
         "https://cn.chinadaily.com.cn/a/202409/01/WS66d44ff9a310a792b3ab9be8.html",
         "https://js.cnr.cn/whly/20240102/t20240102_526544817.shtml"
@@ -330,7 +330,7 @@
         "booking_url": null
       },
       "intro_short_zh": "西楚霸王项羽公元前206年筑台演兵的戏马台，环抱明清富商青砖四合院群落。",
-      "intro_short_en": "Xiang Yu's 206 BCE Horse-Training Terrace surrounded by Ming-Qing merchant courtyard.",
+      "intro_short_en": "Xiang Yu's 206 BCE Horse-Training Terrace framed by Ming-Qing merchant courtyards.",
       "intro_long_zh": "「欲知彭城千古事，不得不上戏马台。」公元前206年西楚霸王项羽定都彭城，在南山之巅构筑高台观军演马，成为徐州现存最早古迹；明清时期因避黄河水患，徐州户部分司与商贾望族云集此山，形成「有钱人住户部山」的深宅大院格局。崔家、郑家、余家等青石板院落兼具北方合院雄浑与江南园林雅致，是漫步老徐州文脉的核心片区。",
       "intro_long_en": "Atop Hubu Hill stands Xima Terrace, built in 206 BCE by Western Chu hegemon Xiang Yu to inspect his cavalry—Xuzhou's oldest surviving historic site. Wrapping down the hill is a atmospheric maze of Ming and Qing merchant mansions (including the Cui and Zheng courtyards) blending northern courtyard solidity with Jiangnan refinement, right next to Huilongwo.",
       "visit_minutes": 120,
@@ -359,7 +359,7 @@
         "Huilongwo Cultural District"
       ],
       "address_zh": "江苏省徐州市云龙区解放路",
-      "address_en": "8 Jiefang Road, Yunlong District, Xuzhou, Jiangsu",
+      "address_en": "Jiefang Road, Yunlong District, Xuzhou, Jiangsu",
       "address_source": null,
       "district_zh": "云龙区",
       "nearest_metro": {
@@ -376,7 +376,7 @@
           "https://js.cnr.cn/whly/20240102/t20240102_526544817.shtml"
         ]
       },
-      "official_url": "https://js.cnr.cn/whly/20240102/t20240102_526544817.shtml",
+      "official_url": null,
       "sources": [
         "https://js.cnr.cn/whly/20240102/t20240102_526544817.shtml"
       ],
@@ -387,7 +387,7 @@
       "hours_zh": "街区全天免费开放（沿街文创书店、非遗工坊、茶馆与餐厅多于 10:00 后营业至夜间）",
       "hours_source": null,
       "intro_short_zh": "青砖黛瓦与红灯笼长廊交织的明清古院文创夜游街区，内藏徐州城墙博物馆。",
-      "intro_short_en": "Restored Ming-Qing courtyard lanes filled with lantern corridors, craft workshops, cafes.",
+      "intro_short_en": "Restored Ming-Qing courtyard lanes filled with lantern corridors, workshops, and cafes.",
       "intro_long_zh": "紧邻户部山古建筑群的回龙窝保留五十余座明清传统青砖院落，并建有呈现古城墙遗脉的徐州城墙博物馆。经活化更新后，古院落化身为独立书店、非遗手作工坊、茶馆咖啡与地道徐州餐馆，华灯初上时千盏国风灯笼点亮飞檐黛瓦，是体验彭城新旧交融夜生活与 Citywalk 的首选街区。",
       "intro_long_en": "Nestled beside Hubu Mountain, Huilongwo revitalizes over 50 traditional gray-brick Ming and Qing courtyards—along with the Xuzhou City Wall Museum built over ancient rampart remains—into an atmospheric pedestrian quarter of indie bookshops, intangible-heritage craft studios, teahouses, and cafes that glows under rows of glowing lanterns after dusk.",
       "booking": "none",
@@ -446,7 +446,7 @@
       "notes": "位置居徐州双地铁换乘中枢，下楼即可步行探索丰储街、富国街与两来风等市中心餐饮；办理入住须出示有效护照原件，具体国际信用卡受理类型与实时房价请以凯悦官网预订页为准。",
       "subcategory": "hotel",
       "intro_short_zh": "市中心266米苏宁广场高空国际五星酒店，楼下无缝衔接地铁1/2号线彭城广场站。",
-      "intro_short_en": "Sky-high 5-star Hyatt atop downtown Suning Plaza directly above Pengcheng Square Metro.",
+      "intro_short_en": "Sky-high 5-star Hyatt atop Suning Plaza directly above Pengcheng Square Metro.",
       "intro_long_zh": "坐落于市中心266米地标苏宁广场A塔楼高层的徐州苏宁凯悦酒店，设有42层高空全日餐厅与大堂酒廊、60层享悦中餐厅、恒温室内泳池与24小时健身中心。酒店直连大型商场与地铁1、2号线换乘枢纽彭城广场站，往返徐州东站约35分钟车程或乘1号线直达，一站即抵户部山与回龙窝。",
       "intro_long_en": "Occupying the upper floors of Xuzhou's landmark 266-meter Suning Plaza Tower A, Hyatt Regency Xuzhou pairs panoramic skyline views from its 42nd-floor lobby and 60th-floor Xiang Yue Chinese Restaurant with an indoor heated pool and 24-hour gym. Direct access to Pengcheng Square Station (Lines 1 & 2) makes reaching Xuzhou East HSR Station and old-town sights effortless.",
       "star": null,
@@ -575,7 +575,7 @@
           "https://govt.chinadaily.com.cn/s/202105/06/WS647ffc72498ea274927bdcb8/xuzhou-museum.html"
         ]
       },
-      "official_url": "https://govt.chinadaily.com.cn/s/202105/06/WS647ffc72498ea274927bdcb8/xuzhou-museum.html",
+      "official_url": null,
       "sources": [
         "https://govt.chinadaily.com.cn/s/202105/06/WS647ffc72498ea274927bdcb8/xuzhou-museum.html"
       ],
@@ -596,7 +596,7 @@
         "booking_url": null
       },
       "intro_short_zh": "云龙山麓国家一级免费馆，镇馆之宝为西汉狮子山楚王陵金缕玉衣与S形汉舞俑。",
-      "intro_short_en": "Free Grade-1 museum showcasing the Western Han gold-threaded jade burial suit and dancing.",
+      "intro_short_en": "Free Grade-1 museum housing a Western Han gold-threaded jade burial suit & figurines.",
       "intro_long_zh": "始建于1959年、坐落于清代乾隆行宫旧址旁的徐州博物馆，是读懂两汉文化发祥地的第一站。主馆设《古彭千秋》《大汉气象》《天工汉玉》《俑秀凝华》《金戈铁马》等七大基本陈列，集中展出狮子山楚王陵出土的金缕玉衣、精绝汉代玉龙佩、S形陶绕襟衣女舞俑及汉代兵器，将徐州「汉代四绝」精华尽收眼底。",
       "intro_long_en": "Founded in 1959 next to a former Qing imperial traveling palace at the foot of Yunlong Mountain, Xuzhou Museum is the premier gateway to Han Dynasty civilization. Its seven permanent galleries showcase the extraordinary Western Han gold-threaded jade burial suit from Lion Mountain, exquisite imperial jades, graceful S-curved terracotta dancers, and Han weaponry.",
       "visit_minutes": 150,
@@ -724,7 +724,7 @@
         "booking_url": "https://www.ylhfjq.com/"
       },
       "intro_short_zh": "三面环山一面临城的免费国家5A级城中湖，苏公塔、小南湖与日落长堤风景绝佳。",
-      "intro_short_en": "Free 5A urban lake framed by hills on three sides—ideal for sunset strolls, cycling.",
+      "intro_short_en": "Free 5A urban lake framed by hills on three sides—ideal for sunset strolls & cycling.",
       "intro_long_zh": "2016年晋升国家5A级旅游景区的云龙湖核心水域约7.5平方公里，三面环山、一面临城，是徐州最具代表性的城市山水名片。湖岸串联小南湖、苏公塔、徐州音乐厅、滨湖公园与汉画像石艺术馆，白昼适合环湖骑行或泛舟，夜晚可于湖畔欣赏光影与《彭城风华》湖岛实景演艺。",
       "intro_long_en": "Designated a national 5A scenic area in 2016, Yunlong Lake spans 7.5 sq km of shimmering water ringed by green hills on three sides and downtown Xuzhou on the fourth. Completely free to stroll or cycle, its shoreline links Xiaonanhu gardens, Sugong Pagoda, Xuzhou Concert Hall, the Han Stone Relief Art Museum, and evening lakeside performances.",
       "visit_minutes": 150,
@@ -794,7 +794,7 @@
         "booking_url": null
       },
       "intro_short_zh": "苏轼《放鹤亭记》诞生地与北魏大石佛所在名山，登顶可一眼尽览云龙湖与彭城全景。",
-      "intro_short_en": "Hilltop landmark famed for Su Shi's 1078 Crane-Releasing Pavilion essay, cableway.",
+      "intro_short_en": "Hilltop landmark famed for Su Shi's Crane-Releasing Pavilion, cableway, and lake views.",
       "intro_long_zh": "蜿蜒如游龙的云龙山矗立于云龙湖东畔，自北宋元丰元年（1078年）苏轼知徐州时为隐士张天骥写下传世名篇《放鹤亭记》起即闻名天下。山巅放鹤亭、招鹤亭与历代摩崖石刻文气沛然，东麓兴化禅寺内供有历史悠久的石佛遗存；游人既可自徐州博物馆旁缓步登临观景台，也可搭乘云龙山索道凌空俯瞰湖城交映风光。",
       "intro_long_en": "Rising beside Yunlong Lake just behind Xuzhou Museum, Yunlong Mountain is immortalized by Song poet-governor Su Shi's 1078 literary classic on the hilltop Crane-Releasing Pavilion (Fanghe Ting). Easy stone trails and a scenic cable car ascend past cliff calligraphy and historic Xinghua Temple to panoramic overlooks across the entire lake and old town.",
       "visit_minutes": 120,

@@ -50,7 +50,7 @@
         "booking_url": "https://tsgw.taian.gov.cn/"
       },
       "intro_short_zh": "历代帝王封禅祭祀泰山神的皇家宫殿式古建筑群，藏有宋代巨幅壁画《泰山神启跸回銮图》",
-      "intro_short_en": "An imperial palace-style temple complex at the base of Mount Tai where emperors offered.",
+      "intro_short_en": "Imperial palace-style temple at Mount Tai base where emperors offered sacrifices.",
       "intro_long_zh": "岱庙坐落于泰安市区南部、泰山南麓中轴起点，与北京故宫、曲阜孔庙并称中国三大古建筑群，素有“不到岱庙，枉登泰山”之说。庙内红墙黄瓦、城堞森严，主体建筑宋天贶殿内保存宏伟的宋代道教壁画，院内遍布汉柏唐槐与秦泰山刻石、汉张迁碑等国宝级石刻碑林。",
       "intro_long_en": "Enclosed by fortress-like red walls in downtown Tai'an, Dai Temple served as the ceremonial staging palace for emperors preparing to ascend Mount Tai. Its centerpiece Tiankuang Hall preserves monumental Song-dynasty wall paintings, while the courtyards shelter ancient cypresses and priceless stelae including Qin-dynasty engravings.",
       "visit_minutes": 90,
@@ -104,7 +104,7 @@
       "subcategory": "cultural_walk",
       "hours_zh": "24小时开放（须提前线上分时预约入园）",
       "hours_source": null,
-      "intro_short_zh": "泰山最经典的历代帝王封禅古御道徒步起点，串联万仙楼、斗母宫、经石峪",
+      "intro_short_zh": "泰山最经典的历代帝王封禅古御道徒步起点，串联万仙楼、斗母宫与经石峪。",
       "intro_short_en": "The historic foot-pilgrimage trailhead of Mount Tai.",
       "intro_long_zh": "红门是泰山人文遗迹最密集的传统步游线起点。从红门宫出发经万仙楼、斗母宫、壶天阁、中天门，再挑战陡峭的十八盘直抵南天门，全程约9.5公里、7800余级石阶，一般需步行4至6小时。也是泰山标志性夜爬看日出的常规起点，沿途设夜间照明与补给小店。",
       "intro_long_en": "Starting at Hongmen Palace, the Red Gate path follows the traditional imperial pilgrimage stairway up roughly 9.5 km and 7,863 stone steps to South Heaven Gate. Taking 4 to 6 hours on foot, it passes ancient arches, pavilions, and stone inscriptions before culminating in the steep Eighteen Bends (Shibapan) climb.",
@@ -215,7 +215,7 @@
           "https://whlyj.taian.gov.cn/art/2023/9/27/art_334292_10298869.html"
         ]
       },
-      "official_url": "https://whlyj.taian.gov.cn/art/2023/9/27/art_334292_10298869.html",
+      "official_url": null,
       "sources": [
         "https://whlyj.taian.gov.cn/art/2023/9/27/art_334292_10298869.html"
       ],
@@ -262,7 +262,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://whlyj.taian.gov.cn/art/2023/9/27/art_334292_10298869.html",
+      "official_url": null,
       "sources": [
         "https://whlyj.taian.gov.cn/art/2023/9/27/art_334292_10298869.html"
       ],
@@ -386,7 +386,7 @@
       "subcategory": "visitor_center",
       "hours_zh": "旅游专线车一般日间运营（参考06:00-17:00，旺季部分时段延长，以官方当日公告为准）",
       "hours_source": null,
-      "intro_short_zh": "泰山西路最省力的乘车进山口，乘官方旅游专线巴士约20至30分钟即可直达半山腰中天",
+      "intro_short_zh": "泰山西路最省力的乘车进山口，乘官方专线巴士约20至30分钟直达中天门。",
       "intro_short_en": "The most time-saving Mount Tai entrance, operating scenic shuttle buses up the mountain.",
       "intro_long_zh": "天外村游客中心位于泰山南麓西侧，是“乘车+索道/徒步”轻松游泰山的核心集散枢纽。游客检票后换乘景区盘山旅游大巴，沿途可远眺黑龙潭与竹林寺谷地，约20至30分钟即可抵达海拔约847米的中天门，随后无缝衔接中天门索道或十八盘徒步段。",
       "intro_long_en": "Situated on the western side of Mount Tai's base, Tianwai Village is the gateway for an assisted ascent. Official shuttle buses wind up the scenic mountain road in 20–30 minutes directly to Mid-Heaven Gate (Zhongtianmen), eliminating the lower half of the stairway climb for families, seniors, or day-trippers.",
@@ -441,7 +441,7 @@
       "subcategory": "interactive",
       "hours_zh": "参考06:30-17:30（淡旺季与恶劣天气动态调整，以当日现场及官方通知为准）",
       "hours_source": null,
-      "intro_short_zh": "泰山半山腰核心中转节点与高空索道，可从海拔847米的中天门凌空跨越十八盘直抵南天",
+      "intro_short_zh": "泰山半山腰核心中转节点与高空索道，可从中天门凌空跨越十八盘直抵南天门。",
       "intro_short_en": "The pivotal midway station and aerial cableway soaring above the steep Eighteen Bends.",
       "intro_long_zh": "中天门是红门徒步线与天外村乘车线的交汇点，也是决定体力分配的关键分水岭。在此既可挑战最险峻的云步桥与十八盘石阶，也可搭乘中天门索道凌空俯瞰深壑松涛，数分钟直抵南天门西侧，大幅降低上下山膝盖负荷，深受家庭与一日游旅客青睐。",
       "intro_long_en": "Where the Red Gate footpath meets the Tianwai Village shuttle road, Mid-Heaven Gate serves as Mount Tai's strategic midpoint. Travelers can either tackle the strenuous Eighteen Bends stairs or ride the Zhongtianmen Cableway directly to South Heaven Gate, gliding over rugged granite cliffs and saving significant knee strain on descent.",

@@ -17,7 +17,7 @@
         "Chengde Medical University Affiliated Hospital"
       ],
       "address_zh": "河北省承德市双桥区南营子大街",
-      "address_en": "No. 36 Nanyingzi Street, Shuangqiao District, Chengde, Hebei",
+      "address_en": "Nanyingzi Street, Shuangqiao District, Chengde, Hebei",
       "address_source": null,
       "district_zh": "双桥区",
       "nearest_metro": null,
@@ -40,8 +40,8 @@
       "hours_source": null,
       "intro_short_zh": "承德市中心省直三甲综合医院，紧邻避暑山庄核心区。",
       "intro_short_en": "Grade-A tertiary public hospital in central Chengde near the Mountain Resort.",
-      "intro_long_zh": "承德医学院附属医院（本部）位于双桥区南营子大街36号，是承德地区主要省级三级甲等综合医院，距离避暑山庄与市区酒店车程便捷。外籍旅客如需紧急就医请直接前往急诊或拨打120急救电话（院内急诊电话0314-2060999、就医咨询0314-2279596），挂号时请携带护照原件，必要时提前准备翻译辅助。",
-      "intro_long_en": "Located at No. 36 Nanyingzi Street in downtown Shuangqiao District near the Mountain Resort, the Affiliated Hospital of Chengde Medical University is Chengde's main provincial Grade-A tertiary hospital. For urgent care, go directly to the emergency room or dial 120 (emergency desk: 0314-2060999; general inquiry: 0314-2279596). Bring your original passport; English desk coverage is not confirmed.",
+      "intro_long_zh": "承德医学院附属医院（本部）位于双桥区南营子大街，是承德地区主要省级三级甲等综合医院，距离避暑山庄与市区酒店车程便捷。外籍旅客如需紧急就医请直接前往急诊或拨打120急救电话（院内急诊电话0314-2060999、就医咨询0314-2279596），挂号时请携带护照原件，必要时提前准备翻译辅助。",
+      "intro_long_en": "Located on Nanyingzi Street in downtown Shuangqiao District near the Mountain Resort, the Affiliated Hospital of Chengde Medical University is Chengde's main provincial Grade-A tertiary hospital. For urgent care, go directly to the emergency room or dial 120 (emergency desk: 0314-2060999; general inquiry: 0314-2279596). Bring your original passport; English desk coverage is not confirmed.",
       "services_zh": "三级甲等综合医院、急诊急救（紧急拨120或0314-2060999）",
       "needs_passport": true,
       "english_support": null,
@@ -78,7 +78,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://wenwu.hebei.gov.cn/system/2024/03/04/030278980.shtml",
+      "official_url": null,
       "sources": [
         "https://wenwu.hebei.gov.cn/system/2024/03/04/030278980.shtml",
         "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/heibei/202307/t20230704_945593.html"
@@ -249,7 +249,7 @@
           "https://r.visitbeijing.com.cn/attraction/818"
         ]
       },
-      "official_url": "https://www.chinadaily.com.cn/a/202605/09/WS69feaac6a310d6866eb47b07.html",
+      "official_url": null,
       "sources": [
         "https://www.chinadaily.com.cn/a/202605/09/WS69feaac6a310d6866eb47b07.html",
         "https://www.chinadaily.com.cn/a/202501/10/WS67807366a310f1265a1da036.html",
@@ -492,7 +492,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://whly.hebei.gov.cn/c/2026-03-30/584772.html",
+      "official_url": null,
       "sources": [
         "https://whly.hebei.gov.cn/c/2026-03-30/584772.html",
         "https://cn.chinadaily.com.cn/a/202402/20/WS65d5a2f5a3109f7860dd2792.html"
@@ -531,7 +531,7 @@
         "Big Buddha Temple Chengde"
       ],
       "address_zh": "河北省承德市双桥区普宁路(避暑山庄东北侧武烈河畔)",
-      "address_en": "No. 1 Puning Road (northeast of Mountain Resort), Shuangqiao District, Chengde, Hebei",
+      "address_en": "Puning Road (northeast of Mountain Resort), Shuangqiao District, Chengde, Hebei",
       "address_source": null,
       "district_zh": "双桥区",
       "nearest_metro": null,
@@ -669,7 +669,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://s.visitbeijing.com.cn/attraction/119816",
+      "official_url": null,
       "sources": [
         "https://s.visitbeijing.com.cn/attraction/119816",
         "https://www.bishushanzhuang.com.cn/"
@@ -730,7 +730,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://english.www.gov.cn/news/202506/22/content_WS68574834c6d0868f4e8f3852.html",
+      "official_url": null,
       "sources": [
         "https://english.www.gov.cn/news/202506/22/content_WS68574834c6d0868f4e8f3852.html",
         "https://www.forestry.gov.cn/c/www/xtq/144427.jhtml",

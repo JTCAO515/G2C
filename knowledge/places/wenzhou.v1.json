@@ -18,7 +18,7 @@
         "Jiangxinyu Island"
       ],
       "address_zh": "浙江省温州市鹿城区望江东路(江心码头乘轮渡上岛)",
-      "address_en": "No. 119 Wangjiang East Road (Jiangxin Ferry Pier), Lucheng District, Wenzhou, Zhejiang",
+      "address_en": "Wangjiang East Road (Jiangxin Ferry Pier), Lucheng District, Wenzhou, Zhejiang",
       "address_source": null,
       "district_zh": "鹿城区",
       "nearest_metro": null,
@@ -28,7 +28,7 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://news.66wz.com/system/2025/04/27/105682335.shtml",
+      "official_url": null,
       "sources": [
         "https://news.66wz.com/system/2025/04/27/105682335.shtml"
       ],
@@ -46,8 +46,8 @@
         "booking_channel_zh": "“江心屿景区”官方微信公众号或江心码头窗口购票（含往返轮渡）",
         "booking_url": null
       },
-      "intro_short_zh": "瓯江江心的诗意古岛，素称“瓯江蓬莱”，汇聚宋代东西双塔",
-      "intro_short_en": "Historic river island in the Ou River featuring twin ancient pagodas, Jiangxin Temple.",
+      "intro_short_zh": "瓯江江心的诗意古岛，素称“瓯江蓬莱”，汇聚宋代东西双塔与古寺。",
+      "intro_short_en": "Historic Ou River island featuring twin Song-era pagodas and Jiangxin Temple.",
       "intro_long_zh": "江心屿横卧温州市区北侧的瓯江江心，面积约70公顷，自谢灵运以来便是历代文人咏叹的胜地。岛上古榕参天，保存有唐宋东西双塔、江心寺及见证温州近代通商口岸历史的英国驻温州领事馆旧址，乘坐短途江轮即可往返。",
       "intro_long_en": "Floating in the middle of the Ou River just north of downtown Wenzhou, Jiangxin Island has inspired Chinese poets since the 5th century. Shaded by ancient banyans, the island combines the iconic East and West Pagodas, Jiangxin Temple, and the preserved Former British Consulate from Wenzhou's treaty-port era.",
       "visit_minutes": 150,
@@ -218,7 +218,7 @@
         "booking_url": "https://www.wzmuseum.cn/Col/Col50/Index.aspx"
       },
       "intro_short_zh": "系统呈现东瓯古国、瓯窑青瓷、北宋彩塑与海上丝绸之路温州史的市级核心博物馆。",
-      "intro_short_en": "Wenzhou's flagship municipal museum highlighting Ou celadon ware, Song sculptures.",
+      "intro_short_en": "Wenzhou's flagship municipal museum highlighting Ou celadon and Song sculptures.",
       "intro_long_zh": "温州博物馆位于鹿城区市府路，系统展陈温州5000年文明史，涵盖瓯窑青瓷、北宋白象塔彩塑、温州戏曲南戏源流及近代商埠记忆，是理解温州文化脉络的必访室内场馆。",
       "intro_long_en": "Located on Shifu Road, Wenzhou Museum traces five millennia of regional history, featuring Ou-kiln celadon ceramics, Northern Song painted sculptures from Baixiang Pagoda, the origins of Southern Opera (Nanxi), and Wenzhou's maritime trading heritage.",
       "visit_minutes": 120,
@@ -281,7 +281,7 @@
         "booking_channel_zh": "各子景点及竹筏漂流码头现场或线上购票",
         "booking_url": "https://www.nxj.cn/"
       },
-      "intro_short_zh": "中国山水诗发祥地之一，以清澈溪水竹筏漂流及宋元格局古村落",
+      "intro_short_zh": "中国山水诗发祥地之一，以清澈溪水竹筏漂流及宋元古村落闻名。",
       "intro_short_en": "Pastoral river valley celebrated as a cradle of Chinese landscape poetry.",
       "intro_long_zh": "位于永嘉县的楠溪江素以清澈见底的溪流、鹅卵石滩林和保存完整的宗族古村闻名。游客可体验舒缓的竹筏漂流，漫步依长廊水塘而建的丽水古街，或探访按“七星八斗”格局规划的芙蓉古村与苍坡古村，与雄奇的雁荡山形成动静互补。",
       "intro_long_en": "Situated in Yongjia County north of urban Wenzhou, the Nanxi River contrasts Yandang's jagged cliffs with crystal-clear shallows, pebble shoals, and serene historic villages. Visitors drift downstream on bamboo rafts and wander traditional settlements such as Lishui Ancient Street and Furong Village, laid out on classical feng shui principles.",
@@ -331,7 +331,7 @@
       "notes": null,
       "subcategory": "international_hotel",
       "intro_short_zh": "温州老牌国际五星豪华酒店，俯瞰瓯江江景，国际客群接待经验成熟",
-      "intro_short_en": "Established international five-star hotel overlooking the Ou River with reliable.",
+      "intro_short_en": "Established 5-star hotel overlooking the Ou River with reliable international service.",
       "intro_long_zh": "温州香格里拉大酒店坐落于香源路1号，毗邻瓯江沿岸与会展核心区，提供标准国际五星客房、中餐厅瓯越风味菜品及全天候礼宾服务，适合对外语沟通与涉外接待标准有要求的外籍旅客。",
       "intro_long_en": "Located at 1 Xiangyuan Road beside the Ou River, Shangri-La Wenzhou offers spacious river-view rooms, local Ou cuisine dining, and polished multilingual hospitality—making it a dependable base for international travelers exploring Wenzhou and Yandang Mountain.",
       "star": null,
@@ -518,7 +518,7 @@
         "booking_channel_zh": "“雁荡山发布”官方微信公众号或景区售票窗口（分景区单买或联票）",
         "booking_url": null
       },
-      "intro_short_zh": "联合国教科文组织世界地质公园，以1.2亿年前白垩纪火山流纹岩峰林",
+      "intro_short_zh": "联合国教科文组织世界地质公园，以1.2亿年前火山流纹岩峰林奇观闻名。",
       "intro_short_en": "UNESCO Global Geopark famous for 120-million-year-old rhyolitic volcanic peaks.",
       "intro_long_zh": "雁荡山位于温州乐清，2005年列入联合国教科文组织世界地质公园，完整保存了白垩纪破火山口与流纹岩峰林地貌。核心“雁荡三绝”包括灵峰（含日景与月下剪影夜景）、灵岩（飞渡表演与古刹）及落差超190米的大龙湫瀑布。可乘高铁直达雁荡山站后转乘景交巴士游览。",
       "intro_long_en": "Located in Yueqing under Wenzhou, Yandangshan joined the UNESCO Global Geoparks network in 2005 for its dramatic Cretaceous caldera and towering rhyolite pillars. Its signature Three Wonders—Lingfeng Peak (day and moonlight silhouettes), Lingyan Cliff, and the 190m Dalongqiu Waterfall—are easily reached via high-speed rail to Yandangshan Station and local shuttle buses.",

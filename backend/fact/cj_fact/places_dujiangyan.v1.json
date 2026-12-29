@@ -31,7 +31,7 @@
           "https://www.news.cn/local/20260415/2a7288264d7e4bba87592f065a1e5f3a/c.html"
         ]
       },
-      "official_url": "https://www.news.cn/local/20260415/2a7288264d7e4bba87592f065a1e5f3a/c.html",
+      "official_url": null,
       "sources": [
         "https://www.news.cn/local/20260415/2a7288264d7e4bba87592f065a1e5f3a/c.html"
       ],
@@ -187,66 +187,6 @@
       }
     },
     {
-      "id": "pl_djy_guanxian_ancient_town",
-      "city": "dujiangyan",
-      "category": "attraction",
-      "tier": "main",
-      "name_zh": "灌县古城",
-      "name_en": "Guanxian Ancient Town",
-      "aliases_zh": [
-        "都江堰古城",
-        "宣化门老城"
-      ],
-      "aliases_en": [
-        "Dujiangyan Old Town"
-      ],
-      "address_zh": "四川省成都市都江堰市灌口街道宣化门至南桥片区（紧邻都江堰景区）",
-      "address_en": "Xuanhua Gate to South Bridge area (adjacent to Dujiangyan Scenic Area), Dujiangyan",
-      "address_source": null,
-      "district_zh": "都江堰市",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": true,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://www.djy517.com/online.html?channelCode=mpyd"
-        ]
-      },
-      "official_url": "https://www.djy517.com/online.html?channelCode=mpyd",
-      "sources": [
-        "https://www.djy517.com/online.html?channelCode=mpyd"
-      ],
-      "checked_on": "2026-12-29",
-      "confidence": "high",
-      "notes": "从离堆公园高铁站步行约10分钟即达古城核心区，全程平路极适合步行游览。",
-      "subcategory": "street",
-      "hours_zh": "全天免费开放（城内商户与文庙等院落以各自营业时间为准）",
-      "hours_source": null,
-      "ticket": {
-        "booking": "none",
-        "passport_required": false,
-        "price_cny": 0,
-        "closed_weekdays": [],
-        "booking_channel_zh": "开放式古城街区，免门票无需预约",
-        "booking_url": null
-      },
-      "intro_short_zh": "紧邻水利工程的免费川西古城，串联西街、文庙与南桥夜景。",
-      "intro_short_en": "Free historic quarter linking Dujiangyan's waterworks, West Street, and South Bridge.",
-      "intro_long_zh": "灌县古城坐落于岷江出山口与玉垒山麓之间，与都江堰景区仅一桥之隔。城内保留宣化门、杨柳河、茶马古道起点西街与文庙街等川西风貌街巷，汇集葱葱卷、甜水面、豆花饭与茶馆，免费畅游且极具慢生活韵味。",
-      "intro_long_en": "Nestled directly beside the Dujiangyan Irrigation System, free-entry Guanxian Ancient Town features Ming-style Xuanhua Gate, willow-lined canals, historic West Street, and Sichuan street eats—the natural evening transition from the waterworks to South Bridge's night lights.",
-      "visit_minutes": 120,
-      "best_time_zh": "下午游完都江堰景区步行出南门逛古城，傍晚吃晚饭并衔接南桥蓝眼泪夜景",
-      "location": null,
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "kb-ingest-batch4",
-        "reviewed_on": "2026-12-29",
-        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
-      }
-    },
-    {
       "id": "pl_djy_hampton_dujiangyan",
       "city": "dujiangyan",
       "category": "hotel",
@@ -298,68 +238,6 @@
           "https://www.hilton.com/en/hotels/ctudghx-hampton-chengdu-dujiangyan/"
         ]
       },
-      "location": null,
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "kb-ingest-batch4",
-        "reviewed_on": "2026-12-29",
-        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
-      }
-    },
-    {
-      "id": "pl_djy_irrigation_system",
-      "city": "dujiangyan",
-      "category": "attraction",
-      "tier": "main",
-      "name_zh": "都江堰景区",
-      "name_en": "Dujiangyan Irrigation System",
-      "aliases_zh": [
-        "都江堰水利工程",
-        "离堆公园"
-      ],
-      "aliases_en": [
-        "Dujiangyan Waterworks"
-      ],
-      "address_zh": "四川省成都市都江堰市公园路（离堆公园大门/秦堰楼上行入口）",
-      "address_en": "Gongyuan Road (Lidui Park main gate or Qinyan Pavilion upper gate), Dujiangyan",
-      "address_source": null,
-      "district_zh": "都江堰市",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": true,
-        "foreign_cards": null,
-        "english_service": true,
-        "evidence": [
-          "https://whc.unesco.org/en/list/1001/",
-          "https://www.djy517.com/online.html?channelCode=mpyd"
-        ]
-      },
-      "official_url": "https://www.djy517.com/online.html?channelCode=mpyd",
-      "sources": [
-        "https://whc.unesco.org/en/list/1001/",
-        "https://www.djy517.com/online.html?channelCode=mpyd"
-      ],
-      "checked_on": "2026-12-29",
-      "confidence": "high",
-      "notes": "ADR-0018 世界遗产官方预约景区（partner_links: false）；观光车与步云廊扶梯另计费。建议提前听英文导览了解鱼嘴四六分水、二八排沙原理，体验感倍增。",
-      "subcategory": "history",
-      "hours_zh": "旺季（3月1日-11月30日）08:00-18:00（17:30停售）；淡季（12月1日-次年2月底）08:00-17:30（17:00停售）",
-      "hours_source": "https://www.djy517.com/online.html?channelCode=mpyd",
-      "ticket": {
-        "booking": "required",
-        "passport_required": true,
-        "price_cny": 80,
-        "closed_weekdays": [],
-        "booking_channel_zh": "「青城山都江堰」微信公众号或官网 djy517.com 实名预约，外籍持护照核验",
-        "booking_url": "https://www.djy517.com/online.html?channelCode=mpyd"
-      },
-      "intro_short_zh": "公元前256年李冰主持修建的无坝引水奇迹，至今造福成都平原。",
-      "intro_short_en": "UNESCO 256 BC dam-less irrigation engineering still watering the Chengdu Plain.",
-      "intro_long_zh": "都江堰始建于战国秦昭王时期（公元前256年），由蜀郡守李冰父子主持兴建，是世界现存最古老且仍在发挥灌溉与防洪功能的无坝引水工程。核心由鱼嘴分水堤、飞沙堰溢洪道与宝瓶口进水口三大主体组成，配以安澜索桥与二王庙，兼具科学震撼与山水之美。",
-      "intro_long_en": "Engineered by Li Bing in 256 BC and still operating today without blocking the Minjiang River with a dam, UNESCO-listed Dujiangyan splits floodwater and silt via Yuzui (Fish Mouth), Feishayan spillway, and Baopingkou channel. Enter at upper Qinyan Pavilion (Gate 6) and walk downhill to save energy.",
-      "visit_minutes": 180,
-      "best_time_zh": "上午从秦堰楼上行门顺坡游览约3小时，午后顺路逛灌县古城与南桥",
       "location": null,
       "rank": null,
       "review": {

@@ -300,8 +300,7 @@
       },
       "official_url": "https://www.jinshitan.com/",
       "sources": [
-        "https://www.jinshitan.com/",
-        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/dalian2/1c28vnvrjqqlj.shtml"
+        "https://www.jinshitan.com/"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -579,132 +578,6 @@
       "intro_long_en": "Set in a rocky cove at 9 Binhai Middle Road and served by Metro Line 5, Tiger Beach Ocean Park is Dalian's classic 5A marine complex featuring polar exhibits, a coral pavilion, and coastal trails linking straight to Fisherman's Wharf.",
       "visit_minutes": 240,
       "best_time_zh": "上午09:00入园错开旅行团高峰，下午顺游渔人码头",
-      "location": null,
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "kb-ingest-batch4",
-        "reviewed_on": "2026-12-29",
-        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
-      }
-    },
-    {
-      "id": "pl_dlc_tram_201",
-      "city": "dalian",
-      "category": "experience",
-      "tier": "main",
-      "name_zh": "大连201路百年有轨电车",
-      "name_en": "Dalian Historic Tram Line 201",
-      "aliases_zh": [
-        "201路有轨电车",
-        "大连老电车"
-      ],
-      "aliases_en": [
-        "Dalian Vintage Streetcar 201",
-        "Route 201 Tram"
-      ],
-      "address_zh": "辽宁省大连市兴工街至海之韵公园沿线（途经大连火车站、民主广场、三八广场）",
-      "address_en": "Xinggong Street to Haizhiyun Park via Dalian Station & Sanba Square, Dalian, Liaoning",
-      "address_source": null,
-      "district_zh": "中山区",
-      "nearest_metro": {
-        "station_zh": "大连站",
-        "station_en": "Dalian Railway Station",
-        "line": "3号线 / 5号线",
-        "exit": null
-      },
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "http://www.dalianbus.com/sngj/gjxl_bus201.asp"
-        ]
-      },
-      "official_url": null,
-      "sources": [
-        "http://www.dalianbus.com/sngj/gjxl_bus201.asp"
-      ],
-      "checked_on": "2026-12-29",
-      "confidence": "high",
-      "notes": "dalianbus.com 为HTTP故 official_url 留 null；普通车在兴工街—海之韵间部分区段需在华乐广场换乘，乘车请留意站牌及分段票价提示。",
-      "subcategory": "cultural_walk",
-      "hours_zh": "常规公交运营时段（清早至晚间，复古木质车厢班次间隔较普通车稍长）",
-      "hours_source": null,
-      "intro_short_zh": "穿梭大连百年老街的活态有轨电车，木质复古车厢极具怀旧感。",
-      "intro_short_en": "Historic streetcar line running vintage wooden carriages through central Dalian.",
-      "intro_long_zh": "始建于1909年的大连有轨电车网络至今仍在日常运行，其中201路串联兴工街、大连火车站、民主广场、三八广场至海之韵公园方向，保留了深绿木质地板与黄铜把手的复古车厢，花1-2元即可慢速穿行城市老建筑之间。",
-      "intro_long_en": "Operating since 1909, Dalian's Tram Line 201 still runs restored dark-green wooden streetcars alongside modern trams past Dalian Station and historic squares—an atmospheric CNY 1-2 ride through the old city.",
-      "booking": "none",
-      "booking_channel_zh": null,
-      "duration_minutes": 45,
-      "language_support": false,
-      "price_cny": 2,
-      "location": null,
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "kb-ingest-batch4",
-        "reviewed_on": "2026-12-29",
-        "note": "Verified S1/S2 official_fact ingested from Knowledge Factory Batch 4; unverified coordinates kept null pending AMap verification"
-      }
-    },
-    {
-      "id": "pl_dlc_xinghai_square",
-      "city": "dalian",
-      "category": "attraction",
-      "tier": "main",
-      "name_zh": "大连星海广场",
-      "name_en": "Xinghai Square",
-      "aliases_zh": [
-        "星海广场",
-        "星海湾广场"
-      ],
-      "aliases_en": [
-        "Xinghai Bay Square"
-      ],
-      "address_zh": "辽宁省大连市沙河口区中山路南侧星海湾畔",
-      "address_en": "Xinghai Bay, South of Zhongshan Road, Shahekou District, Dalian, Liaoning",
-      "address_source": null,
-      "district_zh": "沙河口区",
-      "nearest_metro": {
-        "station_zh": "星海广场",
-        "station_en": "Xinghai Square",
-        "line": "1号线",
-        "exit": null
-      },
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/dalian2/1c28vnvrjqqlj.shtml"
-        ]
-      },
-      "official_url": "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/dalian2/1c28vnvrjqqlj.shtml",
-      "sources": [
-        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/dalian2/1c28vnvrjqqlj.shtml"
-      ],
-      "checked_on": "2026-12-29",
-      "confidence": "high",
-      "notes": "海边风大，春秋及冬季游览务必携带防风外套。",
-      "subcategory": "landmark",
-      "hours_zh": "全天24小时免费开放（夏秋季晚间音乐喷泉以现场公告为准）",
-      "hours_source": null,
-      "ticket": {
-        "booking": "none",
-        "passport_required": false,
-        "price_cny": 0,
-        "closed_weekdays": [],
-        "booking_channel_zh": null,
-        "booking_url": null
-      },
-      "intro_short_zh": "亚洲超大型海滨圆形广场，远眺星海湾跨海大桥与山巅城堡。",
-      "intro_short_en": "Vast seaside circular square facing the Xinghai Bay Cross-Sea Bridge and hillside castle.",
-      "intro_long_zh": "南临黄海星海湾的星海广场是大连最具代表性的开放式滨海地标，广场开阔壮丽，可喂海鸥、眺望星海湾跨海大桥与半山一方城堡酒店，亦是徒步或驱车游览滨海路的起点。地铁1号线「星海广场站」出站步行即达。",
-      "intro_long_en": "Opening onto the Yellow Sea, Xinghai Square is one of Asia's largest urban plazas, framed by the sweeping Xinghai Bay Cross-Sea Bridge and the Bavarian-style Castle Hotel on the hill above. Easily reached on Metro Line 1.",
-      "visit_minutes": 120,
-      "best_time_zh": "日落前1小时至夜晚，赏跨海大桥晚霞及亮灯夜景",
       "location": null,
       "rank": null,
       "review": {

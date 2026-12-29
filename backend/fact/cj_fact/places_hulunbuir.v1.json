@@ -29,7 +29,7 @@
           "https://m.krzzjn.com/show-1030-76659.html"
         ]
       },
-      "official_url": "https://m.krzzjn.com/show-1030-76659.html",
+      "official_url": null,
       "sources": [
         "https://m.krzzjn.com/show-1030-76659.html"
       ],
@@ -48,7 +48,7 @@
         "booking_url": null
       },
       "intro_short_zh": "依托二战海拉尔要塞地下工事原址建成的历史纪念园，直观呈现东北亚反法西斯战争史实。",
-      "intro_short_en": "A sobering historical complex built atop WWII subterranean fortifications on Hailar's.",
+      "intro_short_en": "Historical memorial built atop WWII subterranean fortifications on Hailar's north hill.",
       "intro_long_zh": "纪念园位于海拉尔市区北山原侵华日军海拉尔要塞遗址之上，由地面战争陈列馆、户外武器装备广场和纵横深邃的地下混凝土坑道工事组成，是海拉尔市区极具历史震撼力的近现代战争遗址参观点。",
       "intro_long_en": "Occupying the former Japanese Kwantung Army fortified hill north of Hailar, the park combines an exhibition hall and outdoor memorials with preserved deep concrete bunker tunnels explored on foot.",
       "visit_minutes": 120,
@@ -90,11 +90,10 @@
           "https://english.news.cn/20250816/6cd03ce6f2e944fc817bc9e76838a432/c.html"
         ]
       },
-      "official_url": "https://english.news.cn/20250816/6cd03ce6f2e944fc817bc9e76838a432/c.html",
+      "official_url": null,
       "sources": [
         "https://english.news.cn/20250816/6cd03ce6f2e944fc817bc9e76838a432/c.html",
-        "https://english.news.cn/20220627/7cadffcd253d4617967091b796429b93/c.html",
-        "https://www.csair.com/h5/cn/tourism_strategy/guonei_lvyougonglve/Hailar2/1chv3th4o7j96.shtml"
+        "https://english.news.cn/20220627/7cadffcd253d4617967091b796429b93/c.html"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -175,7 +174,7 @@
         "booking_url": "https://hlbelsbwg.hlbebwy.com/visitService"
       },
       "intro_short_zh": "国家一级博物馆，融合嘎仙洞与蒙古包造型的现代展馆",
-      "intro_short_en": "A National First-Grade Museum in Hailar showcasing northern steppe archaeology and.",
+      "intro_short_en": "National First-Grade Museum in Hailar showcasing northern steppe archaeology.",
       "intro_long_zh": "呼伦贝尔历史博物馆于2022年正式对外开放，建筑外观灵感源自拓跋鲜卑祖庭嘎仙洞与传统蒙古包。常设展览系统展现呼伦贝尔自史前时期至近现代的文明演进，深入介绍鲜卑、契丹、蒙古以及鄂温克、鄂伦春、达斡尔等北方多民族交融史。",
       "intro_long_en": "Opened in 2022, this National First-Grade Museum draws architectural inspiration from Gaxian Cave and traditional yurts. Its galleries trace millennia of human history across the steppe and Greater Khingan forests—from Xianbei and Khitan relics to Mongol, Evenki, Oroqen, and Daur traditions.",
       "visit_minutes": 120,
@@ -217,7 +216,7 @@
           "https://english.news.cn/20251225/fe1fa15da7f149fa817d9e76ace3b16d/c.html"
         ]
       },
-      "official_url": "https://english.news.cn/20251225/fe1fa15da7f149fa817d9e76ace3b16d/c.html",
+      "official_url": null,
       "sources": [
         "https://english.news.cn/20251225/fe1fa15da7f149fa817d9e76ace3b16d/c.html"
       ],
@@ -353,8 +352,8 @@
         "booking_channel_zh": "莫尔格勒河景区官方平台/“智游呼伦贝尔”小程序或现场游客中心（基础自然风光及景区区间车/牧民体验套票政策随季节调整）",
         "booking_url": "https://www.meglh.com/"
       },
-      "intro_short_zh": "被老舍誉为“天下第一曲水”的呼伦贝尔草原腹地",
-      "intro_short_en": "Heart of the Hulunbuir Steppe, famed for the endlessly meandering Morigele River winding.",
+      "intro_short_zh": "被老舍誉为“天下第一曲水”的呼伦贝尔草原腹地与蜿蜒河曲胜景。",
+      "intro_short_en": "Heart of the Hulunbuir Steppe famed for the endlessly meandering Morigele River.",
       "intro_long_zh": "莫尔格勒河发源于大兴安岭西麓，在平坦辽阔的陈巴尔虎草原上形成极其密集的自然河曲，是呼伦贝尔大草原最具代表性的观景核心。登高俯瞰九曲回肠与散落其间的蒙古包与牛羊群，夏季满目苍翠，冬季则化作苍茫林海雪原。",
       "intro_long_en": "Originating on the western slopes of the Greater Khingan Range, the Morigele River loops dramatically across the flat Hulunbuir prairie. High hill viewpoints overlook sweeping bends, traditional yurts, and nomadic herds; summer brings lush grass while winter hosts snow festivals.",
       "visit_minutes": 180,

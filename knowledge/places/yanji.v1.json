@@ -27,14 +27,12 @@
         "foreign_cards": null,
         "english_service": true,
         "evidence": [
-          "https://www.cbmt.com.cn/news/jingdianjieshao",
-          "https://www.thepaper.cn/newsDetail_forward_31377093"
+          "https://www.cbmt.com.cn/news/jingdianjieshao"
         ]
       },
       "official_url": "https://www.cbmt.com.cn/news/jingdianjieshao",
       "sources": [
-        "https://www.cbmt.com.cn/news/jingdianjieshao",
-        "https://www.thepaper.cn/newsDetail_forward_31377093"
+        "https://www.cbmt.com.cn/news/jingdianjieshao"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -213,7 +211,7 @@
           "https://whhlyt.jl.gov.cn/stdt/index.html"
         ]
       },
-      "official_url": "https://whhlyt.jl.gov.cn/stdt/index.html",
+      "official_url": null,
       "sources": [
         "https://whhlyt.jl.gov.cn/stdt/index.html"
       ],

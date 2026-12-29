@@ -721,15 +721,44 @@ def test_batch4_100_cities_server_sync_zero_app_bundle_bloat_and_community_isola
 
     # All 100 cities exist canonically and match backend/fact/cj_fact/places_<city>.v1.json byte-for-byte.
     official_ids: set[str] = set()
+    batch4_cities = [c for c in placelib.CITIES if c not in placelib.APP_BUNDLED_CITIES]
     for city in placelib.CITIES:
         src = placelib.PLACES_DIR / f'{city}.v1.json'
         srv = generate.LAYOUT.server_dir / f'places_{city}.v1.json'
         assert src.is_file(), f'missing city pack {src}'
         assert srv.is_file(), f'missing server copy {srv}'
         assert src.read_bytes() == srv.read_bytes(), f'server copy drifted for {city}'
-        doc = json.loads(src.read_text(encoding='utf-8'))
+        raw_text = src.read_text(encoding='utf-8')
+        doc = json.loads(raw_text)
         official_ids.update(p['id'] for p in doc['places'])
-    assert len(official_ids) == 1646
+        if city in batch4_cities:
+            low = raw_text.lower()
+            for forbidden in (
+                'gov.uk/foreign-travel-advice', 'csair.com', 'thepaper.cn',
+                'zhaopin.zju4h.cn', 'zcps.rlsbt.zj.gov.cn', 'secret-retreats.com',
+                'chnmus.net/content/redirect?',
+            ):
+                assert forbidden not in low, f'forbidden url/token {forbidden!r} in {city}.v1.json'
+            for entry in doc['places']:
+                assert any(u.startswith('https://') for u in entry['sources']), f'{city}/{entry["id"]} missing https source'
+                if entry.get('address_source') is None and entry.get('address_en'):
+                    import re
+                    assert not re.search(r'\bNo\.?\s*[A-Za-z]?\d', entry['address_en'], re.I), (
+                        f'unverified door number in address_en: {city}/{entry["id"]}: {entry["address_en"]}'
+                    )
+    assert len(official_ids) == 1629
+    # P1-1: dujiangyan/yangshuo physical duplicates removed in favor of existing chengdu/guilin records.
+    for dup_id in (
+        'pl_djy_irrigation_system', 'pl_djy_guanxian_ancient_town',
+        'pl_ys_yulong_bamboo_rafting', 'pl_ys_banyan_tree_yangshuo',
+        'pl_ys_yangshuo_sugar_house', 'pl_ys_yangshuo_railway',
+    ):
+        assert dup_id not in official_ids
+    # P1-3: Hunan Museum aligned to booking-rules.v1.json (7-day booking window).
+    cs_doc = json.loads((placelib.PLACES_DIR / 'changsha.v1.json').read_text(encoding='utf-8'))
+    hnm = next(p for p in cs_doc['places'] if p['id'] == 'pl_cs_hunan_museum')
+    assert '提前7天' in hnm['ticket']['booking_channel_zh']
+    assert 'book 7d ahead' in hnm['intro_short_en']
 
     # App bundle stays strictly locked to the 25 flagship cities (694 entries, zero Batch-4 bloat).
     app_doc = json.loads(generate.LAYOUT.app_path.read_text(encoding='utf-8'))
@@ -764,9 +793,9 @@ def test_batch4_100_cities_server_sync_zero_app_bundle_bloat_and_community_isola
     # Batch-4 community & non-official archive stays strictly isolated from official places.
     archive_path = placelib.PLACES_DIR / 'community' / 'batch4-community-places.v1.json'
     archive = json.loads(archive_path.read_text(encoding='utf-8'))
-    assert archive['count'] == len(archive['places']) == 474
+    assert archive['count'] == len(archive['places']) == 485
     archived_ids = {p['id'] for p in archive['places']}
-    assert {'pl_bs_cbs_north_slope', 'pl_hk_tim_ho_wan_sham_shui_po'} <= archived_ids
+    assert {'pl_bs_cbs_north_slope', 'pl_hk_tim_ho_wan_sham_shui_po', 'pl_ls_gonggar_airport', 'pl_py_jings_residence'} <= archived_ids
     assert official_ids.isdisjoint(archived_ids)
 
 

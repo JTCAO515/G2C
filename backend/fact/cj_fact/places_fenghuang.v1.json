@@ -48,7 +48,7 @@
         "booking_url": null
       },
       "intro_short_zh": "湘西苗族与土家族交融的百年山水边城，青石巷陌与临江木构吊脚楼入夜金灯辉煌",
-      "intro_short_en": "Iconic Miao and Tujia riverside ancient town in western Hunan famed for wooden stilt.",
+      "intro_short_en": "Iconic Miao and Tujia riverside ancient town in western Hunan famed for stilt houses.",
       "intro_long_zh": "凤凰古城始建于明清时期，因文学大师沈从文笔下的湘西边城意象闻名海内外。碧绿的沱江穿城而过，两岸层叠的木质吊脚楼、青石板老街与雪桥、虹桥交织出如画景致；清晨江雾如梦，夜晚灯火璀璨，是张家界—芙蓉镇—凤凰湘西黄金线路的收官明珠。",
       "intro_long_en": "Built during the Ming and Qing dynasties and immortalized in writer Shen Congwen's works, Fenghuang Ancient Town hugs the emerald Tuojiang River with tiers of cantilevered wooden Diaojiaolou stilt houses. Walking its cobblestone lanes and crossing its river bridges is completely free, just ~1 hour by bullet train from Zhangjiajie.",
       "visit_minutes": 300,
@@ -89,7 +89,7 @@
           "https://hunan.voc.com.cn/news/202508/30117422.html"
         ]
       },
-      "official_url": "https://hunan.voc.com.cn/news/202508/30117422.html",
+      "official_url": null,
       "sources": [
         "https://hunan.voc.com.cn/news/202508/30117422.html"
       ],
@@ -100,7 +100,7 @@
       "hours_zh": "参考 10:30-21:30（部分平日可能约19:00收车，周末节假日延至22:00；发车间隔约15-30分钟，以“凤凰磁浮文旅”当日公示为准）",
       "hours_source": null,
       "intro_short_zh": "国内首条文旅观光磁浮快线，无缝衔接凤凰高铁站与沱江古城核心区",
-      "intro_short_en": "China's first tourism maglev express linking Fenghuang HSR Station seamlessly to.",
+      "intro_short_en": "China's first tourism maglev linking Fenghuang HSR Station to the ancient town.",
       "intro_long_zh": "凤凰磁浮观光快线全长9公里余，出高铁凤凰古城站即可零换乘搭乘，高架穿梭翠绿山谷直抵古城核心片区的揽胜站与等待站。对初次到访的海外游客而言，它既是高效免堵车的进城交通，本身也是一项新奇的观光体验。",
       "intro_long_en": "Connecting Fenghuanggucheng HSR Station directly to four scenic stops—including Lansheng (near the riverside bridge) and Dengdai (near Wanshou Palace)—this sleek elevated maglev line doubles as an effortless traffic-free transfer and aerial sightseeing ride.",
       "booking": "none",

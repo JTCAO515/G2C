@@ -53,7 +53,7 @@
       },
       "intro_short_zh": "雄踞黄渤海交界的生态列岛，集九丈崖海蚀绝壁、月牙湾球石滩与黄渤海分界线于一体。",
       "intro_short_en": "Ecological archipelago bridging the Bohai and Yellow Seas.",
-      "intro_long_zh": "由32座岛屿组成的长岛（长山列岛）隔海峡与蓬莱阁相望，须在蓬莱港（海港路11号附近）乘渡轮约40–50分钟登岛。南北长山核心旅游区串联壮阔的九丈崖海蚀悬崖日落、洁白鹅卵石铺就的月牙湾，以及烽山林海公园清晰可辨的黄海与渤海自然分界线，生态静谧且渔家海鲜丰美。",
+      "intro_long_zh": "由32座岛屿组成的长岛（长山列岛）隔海峡与蓬莱阁相望，须在蓬莱港（海港路附近）乘渡轮约40–50分钟登岛。南北长山核心旅游区串联壮阔的九丈崖海蚀悬崖日落、洁白鹅卵石铺就的月牙湾，以及烽山林海公园清晰可辨的黄海与渤海自然分界线，生态静谧且渔家海鲜丰美。",
       "intro_long_en": "Lying across the strait from Penglai Pavilion, the Changdao (Changshan) archipelago is reached by a 40–50 minute ferry from Penglai Port. Its main North and South Changshan islands showcase towering Jiuzhang sea cliffs at sunset, the glistening pebble beach of Crescent Bay, and the visible convergence of the Bohai and Yellow Seas at Linhai Park.",
       "visit_minutes": 360,
       "best_time_zh": "6月至9月海况平稳且适合登岛避暑观夕阳；大风季节行前务必核查蓬莱港实时通航状态",
@@ -82,7 +82,7 @@
         "Changyu 1892 Historic Cellar"
       ],
       "address_zh": "山东省烟台市芝罘区大马路",
-      "address_en": "No. 56 Dama Road, Zhifu District, Yantai, Shandong",
+      "address_en": "Dama Road, Zhifu District, Yantai, Shandong",
       "address_source": null,
       "district_zh": "芝罘区",
       "nearest_metro": null,
@@ -118,7 +118,7 @@
         "booking_url": "https://www.cymuseum.cn/daolan/"
       },
       "intro_short_zh": "1892年中国近代葡萄酒工业发源地，亚洲唯一OIV国际葡萄·葡萄酒城的核心地标。",
-      "intro_short_en": "Birthplace of industrial Chinese winemaking (1892) with a century-old subterranean oak.",
+      "intro_short_en": "Birthplace of industrial Chinese winemaking (1892) with a century-old oak barrel cellar.",
       "intro_long_zh": "依托爱国华侨张弼士于1892年创办的张裕酿酒公司旧址建成的中国第一座专业葡萄酒文化博物馆，也是烟台获国际葡萄与葡萄酒组织（OIV）授予「亚洲唯一国际葡萄·葡萄酒城」称号的历史见证。馆内核心亮点为始建于1894年、深达地下7米的百年地下大酒窖，珍藏三只1908年法国橡木桶「亚洲桶王」，并呈现1915年巴拿马万国博览会金奖史料及品酒体验。",
       "intro_long_en": "Occupying the original 1892 site of China's oldest industrial winery founded by Zhang Bishi, this museum anchors Yantai's designation by the OIV as Asia's only International Vine and Wine City. Highlights include the 1894 underground cellar (7 meters deep, naturally ~14°C year-round), three massive 15-ton 1908 French oak 'Barrel Kings,' 1915 Panama-Pacific gold medal heritage, and optional guided tastings.",
       "visit_minutes": 120,
@@ -294,7 +294,7 @@
       "hours_zh": "全天24小时免费开放（夏季海滨浴场救生与冲淋配套通常集中于7月至9月中旬）",
       "hours_source": null,
       "intro_short_zh": "沙质细腻的黄渤海新区长滩，以沙滩上的巨型「孤独的鲸」艺术雕塑闻名。",
-      "intro_short_en": "Wide sandy beach in Yantai's western coast famous for the giant 'Lonely Whale' beach.",
+      "intro_short_en": "Wide sandy beach on Yantai's western coast famed for the giant 'Lonely Whale' artwork.",
       "intro_long_zh": "绵延于烟台黄渤海新区海滨路的金沙滩沙细水清、坡缓浪稳，是烟台最具代表性的开阔天然浴场之一。沙滩上的标志性公共艺术装置「孤独的鲸」雕塑半卧沙面、面向大海，串联周边的时光塔、后沙广场与海滨绿道，成为烟台西线海岸漫步与观日落的必访地标。",
       "intro_long_en": "Stretching along Haibin Road in Yantai's western Huang-Bohai New Area, Golden Beach offers fine sand and gentle surf backed by coastal promenades and resort hotels. Its centerpiece public art installation—'The Lonely Whale' sculpture resting on the sand facing the sea—pairs seamlessly with nearby Time Tower for breezy seaside walks and sunset photography.",
       "booking": "none",
@@ -349,7 +349,7 @@
       "notes": "若偏好西部金沙滩纯度假海滩环境，烟台亦拥有万豪旗下烟台金沙滩喜来登度假酒店（海滨路88号，marriott.com直订）；未核实时房价档留null。",
       "subcategory": "hotel",
       "intro_short_zh": "芝罘滨海高空地标希尔顿酒店，步行即达张裕酒文化博物馆与烟台山。",
-      "intro_short_en": "Downtown waterfront Hilton skyscraper steps from Changyu Wine Museum, Chaoyang Street.",
+      "intro_short_en": "Downtown waterfront Hilton skyscraper steps from Changyu Museum and Chaoyang Street.",
       "intro_long_zh": "坐落于芝罘区大马路53号世茂天际高层的烟台世茂希尔顿酒店俯瞰芝罘湾与黄海天际线，与张裕酒文化博物馆仅一街之隔，步行可达滨海广场、朝阳街与烟台山景区。配备高空海景客房、室内泳池及国际标准外宾服务，无论是商旅还是首次造访烟台的国际休闲旅客皆十分顺手。",
       "intro_long_en": "Occupying upper floors of Yantai's coastal landmark tower at 53 Dama Road, Hilton Yantai overlooks the Yellow Sea and Yantai Harbor right across from the Changyu Wine Culture Museum. Its walkable downtown location puts Chaoyang Street, Yantai Mountain, and seaside restaurants at your doorstep, paired with international hospitality and English-speaking staff.",
       "star": null,
@@ -401,14 +401,12 @@
         "foreign_cards": null,
         "english_service": null,
         "evidence": [
-          "https://www.ytairport.com.cn/index/Page/index.html?cate=9",
-          "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=ak0addipedn81&title=%E7%83%9F%E5%8F%B0"
+          "https://www.ytairport.com.cn/index/Page/index.html?cate=9"
         ]
       },
       "official_url": "https://www.ytairport.com.cn/index/Page/index.html?cate=9",
       "sources": [
-        "https://www.ytairport.com.cn/index/Page/index.html?cate=9",
-        "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=ak0addipedn81&title=%E7%83%9F%E5%8F%B0"
+        "https://www.ytairport.com.cn/index/Page/index.html?cate=9"
       ],
       "checked_on": "2026-12-29",
       "confidence": "high",
@@ -465,7 +463,7 @@
         "Penglai Water City"
       ],
       "address_zh": "山东省烟台市蓬莱区北关路",
-      "address_en": "No. 1 Beiguan Road, Penglai District, Yantai, Shandong",
+      "address_en": "Beiguan Road, Penglai District, Yantai, Shandong",
       "address_source": null,
       "district_zh": "蓬莱区",
       "nearest_metro": null,
@@ -498,7 +496,7 @@
         "booking_url": "https://www.yantai.gov.cn/art/2025/10/27/art_43277_3294179.html"
       },
       "intro_short_zh": "始建于北宋1061年的中国古代四大名楼之一，悬崖观黄渤海分界与明代蓬莱水城。",
-      "intro_short_en": "11th-century Song-era cliffside pavilion famed for Eight Immortals lore and Ming naval.",
+      "intro_short_en": "11th-century Song cliffside pavilion famed for Eight Immortals lore and naval history.",
       "intro_long_zh": "雄踞蓬莱丹崖山巅的蓬莱阁始建于北宋嘉祐六年（1061年），与黄鹤楼、岳阳楼、滕王阁并称中国古代四大名楼，因「八仙过海」传说、秦皇汉武求仙遗韵及罕见海市蜃楼奇观闻名中外。景区联票涵盖蓬莱阁古建筑群、明代抗倭海防要塞蓬莱水城、戚继光纪念馆及古船博物馆，凭崖远眺可见黄海与渤海交汇海景。",
       "intro_long_en": "Built in 1061 atop Danya Cliff overlooking where the Bohai and Yellow Seas meet, Penglai Pavilion ranks among China's Four Great Ancient Towers and anchors the Taoist legend of the Eight Immortals. Admission spans the multi-tiered pavilion complex, the well-preserved Ming-era Penglai Water City naval fortress, and maritime history halls.",
       "visit_minutes": 210,
@@ -529,7 +527,7 @@
         "Suochengli Ancient Street"
       ],
       "address_zh": "山东省烟台市芝罘区所城里大街(南大街南侧片区)",
-      "address_en": "No. 57 Suochengli Street (south of Nanda Street), Zhifu District, Yantai, Shandong",
+      "address_en": "Suochengli Street (south of Nanda Street), Zhifu District, Yantai, Shandong",
       "address_source": null,
       "district_zh": "芝罘区",
       "nearest_metro": null,
@@ -562,7 +560,7 @@
         "booking_url": null
       },
       "intro_short_zh": "始建于明洪武三十一年（1398年）的海防千户所旧址，青砖灰瓦与胶东非遗烟火气。",
-      "intro_short_en": "Ming-era 1398 coastal defense garrison preserved as cobbled courtyards, folk crafts.",
+      "intro_short_en": "Ming-era 1398 coastal garrison preserved as cobbled courtyards and folk craft lanes.",
       "intro_long_zh": "所城里原为明洪武三十一年（1398年）为抵御倭寇修建的「奇山守御千户所」城池，是烟台市区历史最早的城市发祥地。街区完整保留了传统的十字大街与青砖灰瓦胶东民居院落，如今引入胶东大鼓、剪纸泥塑等非遗空间、特色茶馆与烟台焖子等风味小吃，与西洋风情的朝阳街形成鲜明对比。",
       "intro_long_en": "Founded in 1398 as the Qishan Coastal Defense Garrison to guard against maritime raids, Suochengli is the historical root of urban Yantai. Its restored gray-brick Jiaodong courtyard lanes now host intangible heritage workshops, folk arts, teahouses, and local street treats such as pan-fried Yantai menzi (sweet-potato starch cakes with sesame-garlic sauce).",
       "visit_minutes": 90,
@@ -592,7 +590,7 @@
         "Horse-Raising Island"
       ],
       "address_zh": "山东省烟台市牟平区天马路(经养马岛跨海大桥上岛)",
-      "address_en": "No. 99 Tianma Road, Muping District (connected via cross-sea bridge), Yantai, Shandong",
+      "address_en": "Tianma Road, Muping District (connected via cross-sea bridge), Yantai, Shandong",
       "address_source": null,
       "district_zh": "牟平区",
       "nearest_metro": null,
@@ -625,7 +623,7 @@
         "booking_url": null
       },
       "intro_short_zh": "跨海大桥直连的玻璃海礁石小岛，晴日环岛骑行赏后海悬崖与海蚀地貌。",
-      "intro_short_en": "Bridge-linked coastal island prized for clear turquoise coves, sea cliffs.",
+      "intro_short_en": "Bridge-linked coastal island prized for clear turquoise coves and dramatic sea cliffs.",
       "intro_long_zh": "位于烟台牟平区北部海域的养马岛相传因秦始皇东巡曾在此养马而得名，由跨海大桥直连陆地，免门票即可环岛游览。岛屿北岸（后海）遍布海蚀礁石、悬崖栈道与清澈蓝绿海水，沿环岛路依次经过莲花夕照、秦风崖、獐岛与海岛日记咖啡海岸，晴朗天气下海水层次极佳。",
       "intro_long_en": "Legend links this scenic island in Muping District to Emperor Qin Shi Huang's royal horse pastures. Accessible free via a cross-sea bridge (no ferry needed), Yangma Island's northern coast reveals dramatic sea-eroded cliffs, boardwalks, and translucent teal water on sunny days—best explored along its coastal loop by shuttle bus, e-bike, or car.",
       "visit_minutes": 210,
@@ -656,7 +654,7 @@
         "Yantaishan Park"
       ],
       "address_zh": "山东省烟台市芝罘区历新路",
-      "address_en": "No. 7 Lixin Road, Zhifu District, Yantai, Shandong",
+      "address_en": "Lixin Road, Zhifu District, Yantai, Shandong",
       "address_source": null,
       "district_zh": "芝罘区",
       "nearest_metro": null,
@@ -780,7 +778,7 @@
         "Bohai Ferry Yantai Port"
       ],
       "address_zh": "山东省烟台市芝罘区环海路(烟台港客运站)",
-      "address_en": "No. 2 Huanhai Road, Zhifu District, Yantai, Shandong",
+      "address_en": "Huanhai Road, Zhifu District, Yantai, Shandong",
       "address_source": null,
       "district_zh": "芝罘区",
       "nearest_metro": null,
@@ -808,8 +806,8 @@
       "hours_source": null,
       "intro_short_zh": "跨越渤海海峡往返大连的主力客滚轮渡码头，单程约6至7小时，日夜多班。",
       "intro_short_en": "Main Bohai Strait car-and-passenger ferry terminal linking Yantai and Dalian (~6–7 hours).",
-      "intro_long_zh": "位于芝罘区环海路2号的烟台港客运站（隶属山东省港口集团烟台港体系）是跨越渤海海峡往返辽宁大连（大连湾新港/大连港方向）的黄金水上通道，由大型豪华客滚轮执航，提供散席及多等级卧铺客舱，单程航时约6–7小时。紧邻烟台火车站，免去绕行陆路千余公里的舟车劳顿，深受串游胶东半岛与东北地区的旅客青睐。",
-      "intro_long_en": "At 2 Huanhai Road near downtown Yantai Railway Station, Yantai Port Passenger Terminal operates daily daytime and overnight Ro-Pax cruise ferries across the Bohai Strait to Dalian (~6–7 hours), saving a massive overland detour around the Bohai Sea. Large vessels offer seating lounges and private/shared sleeping cabins; real-name passport registration is required.",
+      "intro_long_zh": "位于芝罘区环海路的烟台港客运站（隶属山东省港口集团烟台港体系）是跨越渤海海峡往返辽宁大连（大连湾新港/大连港方向）的黄金水上通道，由大型豪华客滚轮执航，提供散席及多等级卧铺客舱，单程航时约6–7小时。紧邻烟台火车站，免去绕行陆路千余公里的舟车劳顿，深受串游胶东半岛与东北地区的旅客青睐。",
+      "intro_long_en": "Along Huanhai Road near downtown Yantai Railway Station, Yantai Port Passenger Terminal operates daily daytime and overnight Ro-Pax cruise ferries across the Bohai Strait to Dalian (~6–7 hours), saving a massive overland detour around the Bohai Sea. Large vessels offer seating lounges and private/shared sleeping cabins; real-name passport registration is required.",
       "services_zh": "华东连接东北的渤海海峡主力海上客滚轮渡枢纽，每日多班日航与夜航往返大连（航程约6–7小时）；实行实名制购票登船，大风海况可能临时停航",
       "needs_passport": null,
       "english_support": null,
@@ -837,7 +835,7 @@
         "Yantai Train Station"
       ],
       "address_zh": "山东省烟台市芝罘区北马路(北马路与大海阳路交汇处)",
-      "address_en": "No. 135 Beima Road, Zhifu District, Yantai, Shandong",
+      "address_en": "Beima Road, Zhifu District, Yantai, Shandong",
       "address_source": null,
       "district_zh": "芝罘区",
       "nearest_metro": null,

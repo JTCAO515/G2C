@@ -81,7 +81,7 @@
         "Hilton Xigaze"
       ],
       "address_zh": "西藏自治区日喀则市桑珠孜区上海中路",
-      "address_en": "12 Middle Shanghai Rd, Samzhubze District, Shigatse, Tibet 857000",
+      "address_en": "Middle Shanghai Rd, Samzhubze District, Shigatse, Tibet 857000",
       "address_source": null,
       "district_zh": "桑珠孜区",
       "nearest_metro": null,
@@ -103,9 +103,9 @@
       "notes": "【S1合规与非临床高反安全提示】1) 外籍旅客入住必须持有有效护照及报备行程一致的入藏函（Tibet Travel Permit），切勿脱离旅行社私自订房改线（市区同类四星藏式涉外供氧酒店另可备选日喀则格萨尔酒店贵宾楼）；2) 弥散供氧环境有助提升夜间休息舒适度，但不可替代渐进式海拔适应与专业医疗评估，如出现持续加重高反症状应立即联系前台/导游并前往医院或拨打120。",
       "subcategory": "luxury_hotel",
       "intro_short_zh": "日喀则标杆国际五星级涉外酒店，融合藏式美学与客房弥散供氧系统",
-      "intro_short_en": "Shigatse's premier foreign-guest licensed international 5-star hotel on Middle Shanghai.",
-      "intro_long_zh": "日喀则希尔顿酒店坐落于桑珠孜区上海中路12号，地处市区核心地带，驱车前往扎什伦布寺与日喀则市人民医院均十分便捷。酒店客房普遍配置弥散式供氧系统与加湿设备，并具备成熟的外宾接待流程，是前往珠峰前后在海拔3,836米休整的安心之选。",
-      "intro_long_en": "Located at 12 Middle Shanghai Road in central Samzhubze District, Hilton Shigatse combines international five-star hospitality and Tibetan design with in-room diffused oxygen and humidification—making it a reliable acclimatization base before or after Everest Base Camp.",
+      "intro_short_en": "Shigatse's premier foreign-guest licensed 5-star hotel with in-room diffused oxygen.",
+      "intro_long_zh": "日喀则希尔顿酒店坐落于桑珠孜区上海中路，地处市区核心地带，驱车前往扎什伦布寺与日喀则市人民医院均十分便捷。酒店客房普遍配置弥散式供氧系统与加湿设备，并具备成熟的外宾接待流程，是前往珠峰前后在海拔3,836米休整的安心之选。",
+      "intro_long_en": "Located on Middle Shanghai Road in central Samzhubze District, Hilton Shigatse combines international five-star hospitality and Tibetan design with in-room diffused oxygen and humidification—making it a reliable acclimatization base before or after Everest Base Camp.",
       "star": null,
       "price_band": null,
       "hotel_class": null,
@@ -147,7 +147,7 @@
           "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
         ]
       },
-      "official_url": "https://en.nia.gov.cn/n147418/n147468/c221388/content.html",
+      "official_url": null,
       "sources": [
         "https://en.nia.gov.cn/n147418/n147468/c221388/content.html",
         "https://www.gwytb.gov.cn/zccs/bszn/ly/ldl_61222/201706/t20170606_11795570.htm"
@@ -201,7 +201,7 @@
           "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
         ]
       },
-      "official_url": "https://www.shhk.gov.cn/xwzx/002008/002008040/20230317/3269011c-8f4b-4ae5-906a-685ca50ecf70.html",
+      "official_url": null,
       "sources": [
         "https://www.shhk.gov.cn/xwzx/002008/002008040/20230317/3269011c-8f4b-4ae5-906a-685ca50ecf70.html",
         "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
@@ -368,7 +368,7 @@
           "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
         ]
       },
-      "official_url": "https://wlt.xizang.gov.cn/xccx/lytg/202604/t20260409_534079.html",
+      "official_url": null,
       "sources": [
         "https://wlt.xizang.gov.cn/xccx/lytg/202604/t20260409_534079.html",
         "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
@@ -429,7 +429,7 @@
           "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
         ]
       },
-      "official_url": "https://www.xizang.gov.cn/xwzx_406/qxxw/201812/t20181217_26411.html",
+      "official_url": null,
       "sources": [
         "https://www.xizang.gov.cn/xwzx_406/qxxw/201812/t20181217_26411.html",
         "https://id.china-embassy.gov.cn/chn/zggk/zgxz/zcfj/200404/t20040421_2344925.htm",
@@ -492,7 +492,7 @@
           "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
         ]
       },
-      "official_url": "https://ro.china-embassy.gov.cn/ljzg/zgxz/xzjj/200402/t20040213_2908058.htm",
+      "official_url": null,
       "sources": [
         "https://ro.china-embassy.gov.cn/ljzg/zgxz/xzjj/200402/t20040213_2908058.htm",
         "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
@@ -512,7 +512,7 @@
         "booking_url": null
       },
       "intro_short_zh": "始建于11世纪的夏鲁派祖庭，西藏罕见的汉式绿色琉璃瓦飞檐与藏式白墙合璧建筑典范",
-      "intro_short_en": "An 11th-century monastery famed for its rare fusion of Han green-glazed pagoda roofs.",
+      "intro_short_en": "11th-century monastery famed for fusing Han green-glazed roofs with Tibetan walls.",
       "intro_long_zh": "夏鲁寺距日喀则市区东南约20公里，创建于北宋年间，元代获朝廷拨款重修，由汉藏工匠共同营建出重檐歇山顶绿琉璃瓦与藏式夯土殿堂融为一体的奇特风貌，并保存着极其珍贵的早期元代藏传佛教壁画，游人稀少而氛围静谧。",
       "intro_long_en": "Located 20 km southeast of Shigatse, Shalu Monastery was rebuilt with Yuan imperial patronage by both Han and Tibetan artisans—producing green-glazed sweeping Chinese tiled roofs atop traditional Tibetan courtyard walls and exquisite early murals.",
       "visit_minutes": 75,
@@ -616,7 +616,7 @@
           "https://en.nia.gov.cn/n147418/n147468/c221388/content.html"
         ]
       },
-      "official_url": "https://en.nia.gov.cn/n147418/n147468/c221388/content.html",
+      "official_url": null,
       "sources": [
         "https://en.nia.gov.cn/n147418/n147468/c221388/content.html",
         "https://wlt.xizang.gov.cn/xccx/lytg/202604/t20260409_534079.html"
