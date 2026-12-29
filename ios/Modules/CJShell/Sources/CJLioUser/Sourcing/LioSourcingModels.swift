@@ -179,12 +179,28 @@ public struct LioSourcingCopy: Equatable, Hashable, Sendable {
 /// Structured floor highlight inside a sourcing wholesale market.
 public struct LioSourcingFloor: Identifiable, Equatable, Hashable, Sendable {
     public let id: String
-    public let floorLabel: String
+    public let floorLabel: LioSourcingCopy
     public let focus: LioSourcingCopy
 
-    public init(id: String, floorLabel: String, focus: LioSourcingCopy) {
+    public init(id: String, floorLabel: LioSourcingCopy, focus: LioSourcingCopy) {
         self.id = id
         self.floorLabel = floorLabel
+        self.focus = focus
+    }
+
+    /// Convenience initializer for language-neutral floor codes (e.g. `F1–F4`, `B2–F3`).
+    public init(id: String, floorCode: String, focus: LioSourcingCopy) {
+        self.id = id
+        self.floorLabel = LioSourcingCopy(
+            en: floorCode,
+            zh: floorCode,
+            fr: floorCode,
+            ja: floorCode,
+            ru: floorCode,
+            es: floorCode,
+            ko: floorCode,
+            de: floorCode
+        )
         self.focus = focus
     }
 }
@@ -206,13 +222,15 @@ public struct LioSourcingTransitCard: Identifiable, Equatable, Hashable, Sendabl
             metro.text(language),
             note.text(language),
         ]
+        // `.driver` presentation already supplies the greeting ("师傅您好，请送我到：") and closing ("谢谢！"),
+        // so `leadZH` stays nil and `noteZH` omits duplicate greetings/thanks.
         return LioShowCardContent(
-            leadZH: "师傅您好，请带我去这个市场：",
+            leadZH: nil,
             mainZH: nameZH,
             detailsZH: ["地址：\(addressZH)"],
             english: [name.en, metro.en],
-            noteZH: "请按导航路线行驶，谢谢。",
-            noteEN: "Please follow navigation to this wholesale market. Thank you.",
+            noteZH: "请按导航路线行驶。",
+            noteEN: "Please follow navigation to this wholesale hub.",
             presentation: .driver,
             gloss: useGloss ? glossLines : [],
             glossLanguage: useGloss ? language : .english
@@ -236,12 +254,12 @@ public struct LioSourcingMarket: Identifiable, Equatable, Hashable, Sendable {
         let useGloss = language != .english && language != .chinese
         let glossLines = [name.text(language), metro.text(language), hours.text(language)]
         return LioShowCardContent(
-            leadZH: "师傅您好，请带我去这个采购市场：",
+            leadZH: nil,
             mainZH: nameZH,
             detailsZH: ["地址：\(addressZH)"],
             english: [name.en, metro.en],
-            noteZH: "请停在方便下车的正门入口，谢谢。",
-            noteEN: "Please drop me off at the main entrance. Thank you.",
+            noteZH: "请停在方便下车的正门入口。",
+            noteEN: "Please drop me off at the main entrance.",
             presentation: .driver,
             gloss: useGloss ? glossLines : [],
             glossLanguage: useGloss ? language : .english
@@ -331,12 +349,25 @@ public struct LioSourcingSampleRecord: Identifiable, Codable, Equatable, Hashabl
             .map(\.badgeLabel)
     }
 
+    public static func isValidPhotoReferenceID(_ raw: String) -> Bool {
+        // Strictly single-segment lowercase safe filename (blocks `/`, `\`, `..`, whitespace, control chars).
+        guard !raw.isEmpty, raw.count <= 80, !raw.contains(".."), !raw.contains("/"), !raw.contains("\\") else {
+            return false
+        }
+        return raw.range(of: #"^sample-[a-z0-9][a-z0-9-]{0,63}\.(?:enc|jpg)$"#, options: .regularExpression) != nil
+    }
+
     public func validate() throws {
         let title = productTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !title.isEmpty, title.count <= Self.maxTextLength else {
             throw LioSourcingVaultFailure.invalidRecord
         }
-        let shortFields = [marketName, boothNumber, supplierName, wechatNote, photoReferenceID ?? ""]
+        if let photoRef = photoReferenceID {
+            guard Self.isValidPhotoReferenceID(photoRef) else {
+                throw LioSourcingVaultFailure.invalidRecord
+            }
+        }
+        let shortFields = [marketName, boothNumber, supplierName, wechatNote]
         guard shortFields.allSatisfy({ $0.count <= Self.maxTextLength && $0.utf8.count <= Self.maxTextLength * 4 }) else {
             throw LioSourcingVaultFailure.invalidRecord
         }
@@ -352,6 +383,92 @@ public struct LioSourcingSampleRecord: Identifiable, Codable, Equatable, Hashabl
         guard moq >= 0, moq <= 10_000_000, leadTimeDays >= 0, leadTimeDays <= 3650 else {
             throw LioSourcingVaultFailure.invalidRecord
         }
+    }
+}
+
+/// Allocation-free locale-tolerant numeric parser supporting both `.` and `,` decimal separators
+/// (for French, German, Russian, and Spanish `.decimalPad` keyboards) while failing closed on malformed input.
+public enum LioSourcingNumberParser {
+    public static func parseNonNegativeDecimal(_ raw: String) -> Double? {
+        let cleaned = raw
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: " ", with: "")
+            .replacingOccurrences(of: "\u{00A0}", with: "")
+            .replacingOccurrences(of: "\u{202F}", with: "")
+        guard !cleaned.isEmpty else { return nil }
+        // Only ASCII digits, comma, and dot are accepted.
+        guard cleaned.unicodeScalars.allSatisfy({ ($0 >= "0" && $0 <= "9") || $0 == "." || $0 == "," }) else {
+            return nil
+        }
+
+        let commaCount = cleaned.filter { $0 == "," }.count
+        let dotCount = cleaned.filter { $0 == "." }.count
+        let normalized: String
+
+        if commaCount > 0 && dotCount > 0 {
+            guard let lastComma = cleaned.lastIndex(of: ","),
+                  let lastDot = cleaned.lastIndex(of: ".") else { return nil }
+            if lastComma > lastDot {
+                // European format e.g. `1.234,50`
+                guard commaCount == 1 else { return nil }
+                let parts = cleaned.split(separator: ",", omittingEmptySubsequences: false)
+                guard parts.count == 2, isValidGroupedInteger(String(parts[0]), separator: ".") else { return nil }
+                normalized = parts[0].replacingOccurrences(of: ".", with: "") + "." + parts[1]
+            } else {
+                // US/UK format e.g. `1,234.50`
+                guard dotCount == 1 else { return nil }
+                let parts = cleaned.split(separator: ".", omittingEmptySubsequences: false)
+                guard parts.count == 2, isValidGroupedInteger(String(parts[0]), separator: ",") else { return nil }
+                normalized = parts[0].replacingOccurrences(of: ",", with: "") + "." + parts[1]
+            }
+        } else if commaCount > 0 {
+            if commaCount == 1 {
+                normalized = cleaned.replacingOccurrences(of: ",", with: ".")
+            } else if isValidGroupedInteger(cleaned, separator: ",") {
+                normalized = cleaned.replacingOccurrences(of: ",", with: "")
+            } else {
+                return nil
+            }
+        } else if dotCount > 0 {
+            if dotCount == 1 {
+                normalized = cleaned
+            } else if isValidGroupedInteger(cleaned, separator: ".") {
+                normalized = cleaned.replacingOccurrences(of: ".", with: "")
+            } else {
+                return nil
+            }
+        } else {
+            normalized = cleaned
+        }
+
+        guard !normalized.hasPrefix("."), !normalized.hasSuffix("."),
+              let value = Double(normalized), value.isFinite, value >= 0 else {
+            return nil
+        }
+        return value
+    }
+
+    public static func parseNonNegativeInt(_ raw: String) -> Int? {
+        let cleaned = raw
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: " ", with: "")
+            .replacingOccurrences(of: "\u{00A0}", with: "")
+        guard !cleaned.isEmpty,
+              cleaned.unicodeScalars.allSatisfy({ $0 >= "0" && $0 <= "9" }),
+              let value = Int(cleaned), value >= 0 else {
+            return nil
+        }
+        return value
+    }
+
+    private static func isValidGroupedInteger(_ text: String, separator: Character) -> Bool {
+        let groups = text.split(separator: separator, omittingEmptySubsequences: false)
+        guard groups.count >= 2,
+              let first = groups.first, !first.isEmpty, first.count <= 3,
+              groups.dropFirst().allSatisfy({ $0.count == 3 }) else {
+            return false
+        }
+        return true
     }
 }
 
@@ -385,6 +502,11 @@ public enum LioSourcingCSVExporter {
             .replacingOccurrences(of: "\r\n", with: " ")
             .replacingOccurrences(of: "\r", with: " ")
             .replacingOccurrences(of: "\n", with: " ")
+            .replacingOccurrences(of: "\u{0085}", with: " ")
+            .replacingOccurrences(of: "\u{2028}", with: " ")
+            .replacingOccurrences(of: "\u{2029}", with: " ")
+            .replacingOccurrences(of: "\u{000B}", with: " ")
+            .replacingOccurrences(of: "\u{000C}", with: " ")
         let firstVisible = cleaned.unicodeScalars.first { scalar in
             let cat = scalar.properties.generalCategory
             if cat == .format || cat == .control || cat == .spaceSeparator || cat == .lineSeparator || cat == .paragraphSeparator {

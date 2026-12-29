@@ -299,6 +299,7 @@ struct CJProbeRoot: View {
                 LioMenuSettings(shell: shell)
             }
             .lioMedicalCardStorage(localMedicalCardPreview)
+            .lioSourcingVault(localSourcingVaultPreview)
             .lioToolServices(LioToolServices().with(previewProfileSource))
             .task {
                 LioContentPrewarmer.startBackgroundPrewarm()
@@ -380,6 +381,14 @@ struct CJProbeRoot: View {
               let applicationID = try? DevelopmentKeychainIdentity.read() else { return nil }
         return try? LocalMedicalCardVault(applicationIdentifier: applicationID)
             .storage(for: .init(environment: identity, account: identity), isCurrent: { true })
+    }
+
+    private var localSourcingVaultPreview: LioSourcingVaultModel? {
+        guard let value = ProcessInfo.processInfo.environment["G2C_LIO_SOURCING_VAULT_FIXTURE"],
+              let identity = UUID(uuidString: value),
+              let applicationID = try? DevelopmentKeychainIdentity.read() else { return nil }
+        return try? LioSourcingVault(applicationIdentifier: applicationID)
+            .model(for: .init(environment: identity, account: identity), isCurrent: { true })
     }
 
     private var localSupportDraftPreview: LocalSupportDraftStorage? {

@@ -365,6 +365,8 @@ class CommerceSwitches:
         if supplier not in self.enabled_suppliers:
             return False
         if is_affiliate:
+            if PRODUCT_CATEGORY_SWITCH.get(product) == SWITCH_SOURCING_PRO_ENABLED:
+                return self.affiliate_enabled and self.sourcing_pro_enabled
             return self.affiliate_enabled
         return self.category_enabled(product)
 

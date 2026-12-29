@@ -15,6 +15,8 @@ under Jinhua ``CN_330700``). Validation fails closed: unknown keys, unknown tool
 or cities, missing English/Chinese text or a switch for a pack that does not
 exist raise.
 """
+from __future__ import annotations
+
 from dataclasses import dataclass
 from datetime import date
 from functools import lru_cache

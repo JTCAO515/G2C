@@ -95,6 +95,7 @@ _TRANSIT_DAYS_BY_DEST: Mapping[str, tuple[int, int]] = {
     'GB': (5, 8),
     'DE': (5, 9),
     'FR': (5, 9),
+    'ES': (5, 9),
 }
 MockLogisticsScenario = Literal['success', 'timeout_unknown', 'rejected']
 

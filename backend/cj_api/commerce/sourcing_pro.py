@@ -33,7 +33,7 @@ from typing import Any, Literal, Mapping
 from urllib.parse import urlencode, urlsplit, urlunsplit
 
 from cj_fact.policy import FactFailure
-from cj_fact.sourcing import assert_no_counterfeit_content, load_all_sourcing_hubs
+from cj_fact.sourcing import SOURCING_HUB_IDS, assert_no_counterfeit_content, load_all_sourcing_hubs
 
 from .orders.pii_guard import assert_no_sensitive_data, generate_safe_opaque_id
 from .registry import (
@@ -691,9 +691,15 @@ def build_sourcing_partner_referral(
     clean_id = (partner_id or '').strip().lower()
     spec = SOURCING_PARTNERS.get(clean_id)
     if spec is None:
-        raise SourcingProError(f'unknown sourcing partner: {partner_id!r}')
+        raise SourcingProError('unknown_sourcing_partner')
+    normalized_hub_id: str | None = None
     if hub_id is not None:
+        assert_no_sensitive_data(hub_id, context='partner_referral.hub_id')
         assert_adr_0010_sourcing_boundaries(hub_id, context='partner_referral.hub_id')
+        candidate_hub = hub_id.strip().lower()
+        if candidate_hub not in SOURCING_HUB_IDS:
+            raise SourcingProError('invalid_sourcing_hub')
+        normalized_hub_id = candidate_hub
 
     source_env = os.environ if env is None else env
     switches = CommerceSwitches.from_env(source_env)
@@ -726,7 +732,7 @@ def build_sourcing_partner_referral(
         'services': list(spec.services),
         'summary_en': spec.summary_en,
         'summary_zh': spec.summary_zh,
-        'hub_id': hub_id,
+        'hub_id': normalized_hub_id,
         'g2c_endorsement': False,
         'g2c_credit_guarantee': False,
         'adr_0010_boundaries': dict(ADR_0010_SOURCING_BOUNDARIES),

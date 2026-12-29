@@ -168,7 +168,7 @@ public enum LioSourcingShowCardKind: String, CaseIterable, Identifiable, Sendabl
             )
             return makeCard(
                 language: language,
-                leadZH: "老板您好，我想了解供货资质：",
+                leadZH: "您好，老板，我想了解供货资质：",
                 mainZH: "请问您是源头工厂，还是贸易档口？",
                 detailsZH: ["1. 工厂位于哪个城市？", "2. 支持换标贴牌定制（OEM / ODM）吗？"],
                 english: "Are you a direct factory or trading booth? Where is your factory located, and do you support OEM/ODM?",
@@ -189,7 +189,7 @@ public enum LioSourcingShowCardKind: String, CaseIterable, Identifiable, Sendabl
             )
             return makeCard(
                 language: language,
-                leadZH: "老板您好，这款产品我想询价：",
+                leadZH: "您好，老板，这款产品我想询价：",
                 mainZH: "起订量（MOQ）和 EXW / FOB 怎么报？",
                 detailsZH: ["1. 首单小批量测款最低几件起拿？", "2. 返单 300 件以上，EXW 厂价 / FOB 离岸价是多少？", "3. 报价是否含税与英文中性包装？"],
                 english: "What is your MOQ for a first test batch, and your EXW / FOB quote for 300+ units (tax & neutral packaging)?",
@@ -210,7 +210,7 @@ public enum LioSourcingShowCardKind: String, CaseIterable, Identifiable, Sendabl
             )
             return makeCard(
                 language: language,
-                leadZH: "老板您好，关于拿样与交期：",
+                leadZH: "您好，老板，关于拿样与交期：",
                 mainZH: "请问打样费多少？大货交期几天？",
                 detailsZH: ["1. 现货样品今天可以带走吗？", "2. 打样费下大货时能否抵扣货款？", "3. 定制打样和批量大货各需几天？"],
                 english: "How much is a sample, can it be credited on a bulk order, and how many days for sampling vs bulk production?",
@@ -231,7 +231,7 @@ public enum LioSourcingShowCardKind: String, CaseIterable, Identifiable, Sendabl
             )
             return makeCard(
                 language: language,
-                leadZH: "老板您好，出口合规文件确认：",
+                leadZH: "您好，老板，出口合规文件确认：",
                 mainZH: "能提供 CE / FCC / UL / RoHS 检测报告吗？",
                 detailsZH: ["1. 现有报告是否在有效期内、与本型号一致？", "2. 能否提供英文说明书和材质成分说明？", "3. 大货出运前我们可安排持牌第三方验货（如 QIMA / SGS）。"],
                 english: "Can you provide valid CE / FCC / UL / RoHS lab reports, material specs, and allow third-party pre-shipment QC?",
@@ -252,7 +252,7 @@ public enum LioSourcingShowCardKind: String, CaseIterable, Identifiable, Sendabl
             )
             return makeCard(
                 language: language,
-                leadZH: "老板您好，方便加一下联系方式：",
+                leadZH: "您好，老板，方便加一下联系方式：",
                 mainZH: "麻烦您扫我的微信码，或发我企业微信",
                 detailsZH: ["海外微信号连续主动加人容易受限。", "请把您的【档口号 + 产品编号 + 报价】发给我，方便我回去精准核对！"],
                 english: "Overseas WeChat accounts hit add limits easily. Please scan my QR or share WeCom plus your booth number and quote.",
@@ -482,6 +482,42 @@ public enum LioSourcingCatalog {
             )
         ),
         LioSourcingTransitCard(
+            id: "gz.transit.baiyun-airport",
+            hub: .guangzhou,
+            nameZH: "广州白云国际机场（T1/T2）",
+            addressZH: "广州市白云区机场大道",
+            name: LioSourcingCopy(
+                en: "Guangzhou Baiyun International Airport (T1/T2)",
+                zh: "广州白云国际机场（T1/T2）",
+                fr: "Aéroport international de Guangzhou Baiyun (T1/T2)",
+                ja: "広州白雲国際空港（T1/T2）",
+                ru: "Международный аэропорт Гуанчжоу Байюнь (T1/T2)",
+                es: "Aeropuerto Internacional de Cantón Baiyun (T1/T2)",
+                ko: "광저우 바이윈 국제공항 (T1/T2)",
+                de: "Internationaler Flughafen Guangzhou Baiyun (T1/T2)"
+            ),
+            metro: LioSourcingCopy(
+                en: "Metro Line 3 North Extension (Airport South T1 / Airport North T2)",
+                zh: "地铁3号线北延段（机场南 T1 / 机场北 T2）",
+                fr: "Métro Ligne 3 Nord (Airport South T1 / Airport North T2)",
+                ja: "地下鉄3号線北延伸（機場南T1 / 機場北T2）",
+                ru: "Метро линия 3 Север (Аэропорт Юг T1 / Аэропорт Север T2)",
+                es: "Metro Línea 3 Norte (Airport South T1 / Airport North T2)",
+                ko: "지하철 3호선 북연장 (공항남 T1 / 공항북 T2)",
+                de: "U-Bahn Linie 3 Nord (Airport South T1 / Airport North T2)"
+            ),
+            note: LioSourcingCopy(
+                en: "Allow 50–75 minutes to central apparel and textile wholesale districts.",
+                zh: "前往市区服装及面料批发商圈建议预留 50–75 分钟车程。",
+                fr: "Prévoyez 50–75 min vers les quartiers de gros textiles et vêtements.",
+                ja: "市内の衣料・生地卸売エリアまでは50〜75分を目安にしてください。",
+                ru: "Закладывайте 50–75 мин до центральных оптовых рынков одежды и тканей.",
+                es: "Calcula 50–75 min hasta los mercados mayoristas centrales de moda y textiles.",
+                ko: "시내 의류·원단 도매 상권까지 50–75분 여유를 두세요.",
+                de: "Plane 50–75 Min. zu den zentralen Bekleidungs- und Textilmärkten ein."
+            )
+        ),
+        LioSourcingTransitCard(
             id: "sz.transit.huaqiangbei",
             hub: .shenzhen,
             nameZH: "华强北电子商圈",
@@ -515,6 +551,42 @@ public enum LioSourcingCatalog {
                 es: "14 min en tren de alta velocidad desde Hong Kong West Kowloon a Futian + 2 paradas.",
                 ko: "홍콩 서구룡에서 고속철 14분(푸톈역) 후 지하철 2호선 2정거장.",
                 de: "14 Min. per Hochgeschwindigkeitszug ab Hongkong West Kowloon nach Futian + 2 U-Bahn-Stationen."
+            )
+        ),
+        LioSourcingTransitCard(
+            id: "sz.transit.shuibei",
+            hub: .shenzhen,
+            nameZH: "深圳水贝珠宝商圈",
+            addressZH: "深圳市罗湖区贝丽北路 / 水贝一路一带",
+            name: LioSourcingCopy(
+                en: "Shenzhen Shuibei Jewelry District",
+                zh: "深圳水贝珠宝商圈",
+                fr: "Quartier bijouterie de Shuibei (Shenzhen)",
+                ja: "深圳・水貝ジュエリー街",
+                ru: "Ювелирный квартал Шуйбэй (Шэньчжэнь)",
+                es: "Distrito de joyería Shuibei (Shenzhen)",
+                ko: "선전 수이베이 주얼리 상권",
+                de: "Schmuckviertel Shuibei (Shenzhen)"
+            ),
+            metro: LioSourcingCopy(
+                en: "Metro Line 7 (Shuibei) or Lines 3 & 7 (Tianbei)",
+                zh: "地铁7号线 水贝站 / 地铁3号线、7号线 田贝站",
+                fr: "Métro Ligne 7 (Shuibei) ou Lignes 3 & 7 (Tianbei)",
+                ja: "地下鉄7号線（水貝）または3・7号線（田貝）",
+                ru: "Метро линия 7 (Шуйбэй) или линии 3 и 7 (Тяньбэй)",
+                es: "Metro Línea 7 (Shuibei) o Líneas 3 y 7 (Tianbei)",
+                ko: "지하철 7호선(수이베이) 또는 3·7호선(톈베이)",
+                de: "U-Bahn Linie 7 (Shuibei) oder Linien 3 & 7 (Tianbei)"
+            ),
+            note: LioSourcingCopy(
+                en: "Check customs declaration rules and carry-on transit insurance for high-value jewelry samples.",
+                zh: "大宗珠宝样品出境请提前确认海关申报要求与随身保险。",
+                fr: "Vérifiez les règles de déclaration en douane et l'assurance pour les échantillons de valeur.",
+                ja: "高額ジュエリーサンプルの国外持ち出しは税関申告と保険を事前確認してください。",
+                ru: "Заранее уточните таможенное декларирование и страховку для ювелирных образцов.",
+                es: "Comprueba las normas de declaración aduanera y el seguro para muestras de joyería.",
+                ko: "고가 주얼리 샘플 반출 전 세관 신고 규정과 보험을 확인하세요.",
+                de: "Prüfe vorab Zollanmeldung und Versicherung für hochwertige Schmuckmuster."
             )
         ),
         LioSourcingTransitCard(
@@ -631,7 +703,7 @@ public enum LioSourcingCatalog {
             floors: [
                 LioSourcingFloor(
                     id: "gz.shisanhang.f1-3",
-                    floorLabel: "B2–F3",
+                    floorCode: "B2–F3",
                     focus: LioSourcingCopy(
                         en: "Fast-turn women's fashion, ready-stock basics & pack wholesale",
                         zh: "快时尚女装、现货基础款与小批量混批",
@@ -645,7 +717,7 @@ public enum LioSourcingCatalog {
                 ),
                 LioSourcingFloor(
                     id: "gz.shisanhang.f4-20",
-                    floorLabel: "F4–F20",
+                    floorCode: "F4–F20",
                     focus: LioSourcingCopy(
                         en: "Design studio showrooms & private-label OEM/ODM lines",
                         zh: "写字楼设计展厅与品牌代工（OEM/ODM）",
@@ -709,7 +781,7 @@ public enum LioSourcingCatalog {
             floors: [
                 LioSourcingFloor(
                     id: "gz.baima.f1-4",
-                    floorLabel: "F1–F4",
+                    floorCode: "F1–F4",
                     focus: LioSourcingCopy(
                         en: "Mid-to-upper women's collections & studio garment sampling",
                         zh: "中高端成熟女装、设计师品牌档口与打样",
@@ -723,7 +795,7 @@ public enum LioSourcingCatalog {
                 ),
                 LioSourcingFloor(
                     id: "gz.baima.f5-8",
-                    floorLabel: "F5–F8",
+                    floorCode: "F5–F8",
                     focus: LioSourcingCopy(
                         en: "Men's tailored lines, knitwear & export OEM showrooms",
                         zh: "精品男装、大衣针织与出口贴牌展厅",
@@ -787,7 +859,7 @@ public enum LioSourcingCatalog {
             floors: [
                 LioSourcingFloor(
                     id: "gz.shahe.f1-4",
-                    floorLabel: "F1–F4",
+                    floorCode: "F1–F4",
                     focus: LioSourcingCopy(
                         en: "High-volume value basics, denim, tees & e-commerce fast stock",
                         zh: "高性价比走量基础款、牛仔裤、T 恤与跨境电商现货",
@@ -851,7 +923,7 @@ public enum LioSourcingCatalog {
             floors: [
                 LioSourcingFloor(
                     id: "gz.zhongda.f1-3",
-                    floorLabel: "F1–F3",
+                    floorCode: "F1–F3",
                     focus: LioSourcingCopy(
                         en: "Woven/knit fabrics, activewear textiles, linen, denim & swatch cards",
                         zh: "梭织/针织面料、运动功能布、亚麻牛仔与色卡专区",
@@ -865,7 +937,16 @@ public enum LioSourcingCatalog {
                 ),
                 LioSourcingFloor(
                     id: "gz.zhongda.trims",
-                    floorLabel: "B1 & Trims",
+                    floorLabel: LioSourcingCopy(
+                        en: "B1 & Trims",
+                        zh: "B1 及辅料区",
+                        fr: "B1 & Mercerie",
+                        ja: "B1・副資材",
+                        ru: "B1 и фурнитура",
+                        es: "B1 y fornituras",
+                        ko: "B1 및 부자재",
+                        de: "B1 & Zubehör"
+                    ),
                     focus: LioSourcingCopy(
                         en: "Zippers, buttons, hangtags, webbing & embroidery accessories",
                         zh: "拉链、纽扣、吊牌、织带与刺绣辅料",
@@ -929,7 +1010,7 @@ public enum LioSourcingCatalog {
             floors: [
                 LioSourcingFloor(
                     id: "gz.guihuagang.f1-3",
-                    floorLabel: "F1–F3",
+                    floorCode: "F1–F3",
                     focus: LioSourcingCopy(
                         en: "Independent-design handbags, commuter packs & travel luggage",
                         zh: "自主设计女包、商务背包、旅行箱与真皮/素皮制品",
@@ -943,7 +1024,7 @@ public enum LioSourcingCatalog {
                 ),
                 LioSourcingFloor(
                     id: "gz.guihuagang.f4-11",
-                    floorLabel: "F4–F11",
+                    floorCode: "F4–F11",
                     focus: LioSourcingCopy(
                         en: "Factory-direct private-label OEM/ODM showrooms & sample rooms",
                         zh: "工厂直营写字楼展厅、OEM/ODM 贴牌定制与打样工作室",
@@ -1009,7 +1090,7 @@ public enum LioSourcingCatalog {
             floors: [
                 LioSourcingFloor(
                     id: "sz.seg.f1-2",
-                    floorLabel: "F1–F2",
+                    floorCode: "F1–F2",
                     focus: LioSourcingCopy(
                         en: "ICs, passives, connectors, sensors & electromechanical counters",
                         zh: "IC 芯片、阻容、连接器、传感器与开关现货柜台",
@@ -1023,7 +1104,7 @@ public enum LioSourcingCatalog {
                 ),
                 LioSourcingFloor(
                     id: "sz.seg.f3-10",
-                    floorLabel: "F3–F10",
+                    floorCode: "F3–F10",
                     focus: LioSourcingCopy(
                         en: "Dev boards, test meters, power modules & small-batch PCBA offices",
                         zh: "开发板、测试仪表、电源方案与小批量 PCBA 接单处",
@@ -1087,7 +1168,7 @@ public enum LioSourcingCatalog {
             floors: [
                 LioSourcingFloor(
                     id: "sz.hqew.f1-2",
-                    floorLabel: "F1–F2",
+                    floorCode: "F1–F2",
                     focus: LioSourcingCopy(
                         en: "LED lighting, charging accessories, cables & power adapters",
                         zh: "LED 照明、充电配件、线材连接器与电源适配器",
@@ -1101,7 +1182,7 @@ public enum LioSourcingCatalog {
                 ),
                 LioSourcingFloor(
                     id: "sz.hqew.f3-6",
-                    floorLabel: "F3–F6",
+                    floorCode: "F3–F6",
                     focus: LioSourcingCopy(
                         en: "Smart-home modules, security & consumer electronics OEM/ODM",
                         zh: "智能家居模块、安防与消费电子 OEM/ODM 贴牌展厅",
@@ -1165,7 +1246,7 @@ public enum LioSourcingCatalog {
             floors: [
                 LioSourcingFloor(
                     id: "sz.shuibei.b1-2",
-                    floorLabel: "B1–F2",
+                    floorCode: "B1–F2",
                     focus: LioSourcingCopy(
                         en: "Fine gold, 18K & 925 silver priced by spot weight + crafting fee",
                         zh: "足金、18K 金与 925 银饰（实时金价 × 克重 + 工费）",
@@ -1179,7 +1260,7 @@ public enum LioSourcingCatalog {
                 ),
                 LioSourcingFloor(
                     id: "sz.shuibei.f3-5",
-                    floorLabel: "F3–F5",
+                    floorCode: "F3–F5",
                     focus: LioSourcingCopy(
                         en: "Lab-grown diamonds, gemstones, pearls & bespoke OEM studios",
                         zh: "培育钻石、彩宝珍珠裸石与海外独立品牌定制工作室",
@@ -1245,7 +1326,7 @@ public enum LioSourcingCatalog {
             floors: [
                 LioSourcingFloor(
                     id: "fs.louvre.f1-3",
-                    floorLabel: "F1–F3",
+                    floorCode: "F1–F3",
                     focus: LioSourcingCopy(
                         en: "Modern sofas, solid-wood dining, upholstered beds & design galleries",
                         zh: "现代沙发、实木餐厅、软体床具与设计品牌馆",
@@ -1259,7 +1340,7 @@ public enum LioSourcingCatalog {
                 ),
                 LioSourcingFloor(
                     id: "fs.louvre.f4-6",
-                    floorLabel: "F4–F6",
+                    floorCode: "F4–F6",
                     focus: LioSourcingCopy(
                         en: "Lighting, hospitality contract suites & export trade service desk",
                         zh: "灯饰软装、户外家具、酒店工程定制与外贸服务区",
@@ -1323,7 +1404,16 @@ public enum LioSourcingCatalog {
             floors: [
                 LioSourcingFloor(
                     id: "fs.sunlink.north",
-                    floorLabel: "North F1–F4",
+                    floorLabel: LioSourcingCopy(
+                        en: "North F1–F4",
+                        zh: "北区 F1–F4",
+                        fr: "Nord F1–F4",
+                        ja: "北館 F1–F4",
+                        ru: "Север F1–F4",
+                        es: "Norte F1–F4",
+                        ko: "북관 F1–F4",
+                        de: "Nord F1–F4"
+                    ),
                     focus: LioSourcingCopy(
                         en: "Residential furniture, dining sets & factory-direct wholesale halls",
                         zh: "中高档民用家具、餐桌椅与源头工厂直营批发馆",
@@ -1337,7 +1427,16 @@ public enum LioSourcingCatalog {
                 ),
                 LioSourcingFloor(
                     id: "fs.sunlink.south",
-                    floorLabel: "South F1–F4",
+                    floorLabel: LioSourcingCopy(
+                        en: "South F1–F4",
+                        zh: "南区 F1–F4",
+                        fr: "Sud F1–F4",
+                        ja: "南館 F1–F4",
+                        ru: "Юг F1–F4",
+                        es: "Sur F1–F4",
+                        ko: "남관 F1–F4",
+                        de: "Süd F1–F4"
+                    ),
                     focus: LioSourcingCopy(
                         en: "Commercial office, cafe/restaurant seating & export volume lines",
                         zh: "商用办公、餐厅咖啡馆桌椅与高性价比出口款",
@@ -1401,7 +1500,16 @@ public enum LioSourcingCatalog {
             floors: [
                 LioSourcingFloor(
                     id: "fs.longjiang.materials",
-                    floorLabel: "Material Halls",
+                    floorLabel: LioSourcingCopy(
+                        en: "Material Halls",
+                        zh: "材料展馆",
+                        fr: "Halls matériaux",
+                        ja: "資材館",
+                        ru: "Залы материалов",
+                        es: "Naves materiales",
+                        ko: "자재 전시관",
+                        de: "Materialhallen"
+                    ),
                     focus: LioSourcingCopy(
                         en: "Upholstery fabrics, foam, hinges, solid-wood frames & export packing",
                         zh: "沙发面料、海绵、五金铰链、实木框架与出口包装材料",
@@ -1433,7 +1541,7 @@ public enum LioSourcingCatalog {
             id: "yw.futian-d1",
             hub: .yiwu,
             nameZH: "义乌国际商贸城一区",
-            addressZH: "义乌市稠州北路与福田路交叉口（国际商贸城一区）",
+            addressZH: "义乌市稠州北路与福田路交叉口（一区）",
             name: LioSourcingCopy(
                 en: "Yiwu Trade City — District 1",
                 zh: "义乌国际商贸城一区",
@@ -1467,7 +1575,7 @@ public enum LioSourcingCatalog {
             floors: [
                 LioSourcingFloor(
                     id: "yw.d1.f1-4",
-                    floorLabel: "F1–F4",
+                    floorCode: "F1–F4",
                     focus: LioSourcingCopy(
                         en: "F1 flowers & toys · F2–F3 fashion jewelry & crafts · F4 factory outlets",
                         zh: "1楼仿真花与玩具 · 2–3楼饰品工艺品 · 4楼工厂直销馆",
@@ -1531,7 +1639,7 @@ public enum LioSourcingCatalog {
             floors: [
                 LioSourcingFloor(
                     id: "yw.d2.f1-4",
-                    floorLabel: "F1–F4",
+                    floorCode: "F1–F4",
                     focus: LioSourcingCopy(
                         en: "F1 bags & umbrellas · F2 hardware & tools · F3–F4 kitchenware & small appliances",
                         zh: "1楼箱包雨具 · 2楼五金工具 · 3–4楼厨卫小家电与数码配件",
@@ -1595,7 +1703,7 @@ public enum LioSourcingCatalog {
             floors: [
                 LioSourcingFloor(
                     id: "yw.d3.f1-4",
-                    floorLabel: "F1–F4",
+                    floorCode: "F1–F4",
                     focus: LioSourcingCopy(
                         en: "Stationery, sports gear, beauty tools/packaging & garment trims",
                         zh: "文具办公、户外运动、美妆包材工具与服装拉链辅料",
@@ -1659,7 +1767,7 @@ public enum LioSourcingCatalog {
             floors: [
                 LioSourcingFloor(
                     id: "yw.d4.f1-4",
-                    floorLabel: "F1–F4",
+                    floorCode: "F1–F4",
                     focus: LioSourcingCopy(
                         en: "Socks, daily necessities, home organizers, scarves, hats & knitwear",
                         zh: "袜业、日用百货收纳、鞋帽围巾与针织家居服",
@@ -1723,7 +1831,7 @@ public enum LioSourcingCatalog {
             floors: [
                 LioSourcingFloor(
                     id: "yw.d5.f1-4",
-                    floorLabel: "F1–F4",
+                    floorCode: "F1–F4",
                     focus: LioSourcingCopy(
                         en: "Imported pavilion, bedding/home textiles, auto & pet supplies",
                         zh: "进口馆、床品家纺、汽车用品、宠物用品与酒店布草",
@@ -1787,7 +1895,16 @@ public enum LioSourcingCatalog {
             floors: [
                 LioSourcingFloor(
                     id: "yw.d6.dtc",
-                    floorLabel: "DTC & Designer",
+                    floorLabel: LioSourcingCopy(
+                        en: "DTC & Designer",
+                        zh: "设计 & DTC",
+                        fr: "DTC & Design",
+                        ja: "DTC・デザイン",
+                        ru: "DTC и дизайн",
+                        es: "DTC y diseño",
+                        ko: "DTC·디자인",
+                        de: "DTC & Design"
+                    ),
                     focus: LioSourcingCopy(
                         en: "Original-IP collectibles, desk lifestyle goods & DTC brand showrooms",
                         zh: "自主 IP 潮玩盲盒、设计感桌面好物与跨境 DTC 选品展厅",
@@ -1801,7 +1918,16 @@ public enum LioSourcingCatalog {
                 ),
                 LioSourcingFloor(
                     id: "yw.d6.smart",
-                    floorLabel: "Smart & Digital",
+                    floorLabel: LioSourcingCopy(
+                        en: "Smart & Digital",
+                        zh: "智能 & 数贸",
+                        fr: "Smart & Digital",
+                        ja: "スマート・デジタル",
+                        ru: "Умные и цифровые",
+                        es: "Smart y digital",
+                        ko: "스마트·디지털",
+                        de: "Smart & Digital"
+                    ),
                     focus: LioSourcingCopy(
                         en: "Smart hardware, AI gadgets & cross-border digital trade desks",
                         zh: "消费级智能硬件、AI 小工具与数字化跨境贸易对接区",

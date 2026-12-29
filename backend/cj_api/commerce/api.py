@@ -495,7 +495,7 @@ class InternationalParcelQuoteRequest(BaseModel):
     weight_kg: float = Field(gt=0, le=70.0)
     declared_category: str = Field(min_length=1, max_length=80)
     item_description: str = Field(min_length=1, max_length=300)
-    declared_value_minor: int = Field(ge=0)
+    declared_value_minor: int = Field(ge=0, le=100_000_000)
     currency: str = Field(default='CNY', min_length=3, max_length=3)
     sender_handover_note: str = Field(default='', max_length=300)
     remark: str = Field(default='', max_length=300)
@@ -560,7 +560,7 @@ class SourcingSampleEstimateRequest(BaseModel):
     weight_kg: float = Field(gt=0.0, le=70.0)
     sample_category: str = Field(min_length=1, max_length=80)
     item_description: str = Field(min_length=1, max_length=300)
-    declared_value_minor: int = Field(ge=0)
+    declared_value_minor: int = Field(ge=0, le=100_000_000)
     currency: str = Field(default='CNY', min_length=3, max_length=3)
     sender_handover_note: str = Field(
         default='Market booth or hotel front desk pickup (no room number)',
@@ -3224,28 +3224,32 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
         request: Request,
         surface: str = Query(default='ios_native', max_length=32),
         locale: str = Query(default='en', max_length=16),
-    ) -> dict[str, object]:
+    ) -> JSONResponse:
         caller = _require_caller(services, request)
         _enforce_rate_limit(services, 'sourcing_pro_read', caller.user_id)
         if surface not in ('ios_native', 'web_checkout'):
             raise HTTPException(status_code=400, detail='invalid_sourcing_surface')
-        return build_sourcing_pro_catalog_snapshot(
-            surface=surface,
-            env=services.env_provider(),
-            locale=locale,
+        return JSONResponse(
+            status_code=200,
+            content=build_sourcing_pro_catalog_snapshot(
+                surface=surface,
+                env=services.env_provider(),
+                locale=locale,
+            ),
+            headers={'Cache-Control': 'private, no-store'},
         )
 
     @app.post('/v1/commerce/sourcing-pro/sample-shipping/estimate')
     def estimate_sourcing_sample_shipping(
         request: Request,
         body: SourcingSampleEstimateRequest,
-    ) -> dict[str, object]:
+    ) -> JSONResponse:
         caller = _require_caller(services, request)
         _enforce_rate_limit(services, 'sourcing_pro_action', caller.user_id)
         env = services.env_provider()
         sf_adapter = services.logistics_adapters.get(SUPPLIER_ID_INTERNATIONAL)
         try:
-            return estimate_sample_shipping_bridge(
+            payload = estimate_sample_shipping_bridge(
                 SampleShipmentBridgeRequest(
                     origin_city=body.origin_city,
                     destination_country=body.destination_country,
@@ -3271,16 +3275,23 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             raise HTTPException(status_code=400, detail='invalid_sample_shipment_request') from exc
         except SupplierNotConfiguredError as exc:
             raise HTTPException(status_code=503, detail='logistics_supplier_not_configured') from exc
+        except (LogisticsError, EsimSupplierError) as exc:
+            raise HTTPException(status_code=502, detail='logistics_supplier_unavailable') from exc
+        return JSONResponse(
+            status_code=200,
+            content=payload,
+            headers={'Cache-Control': 'private, no-store'},
+        )
 
     @app.post('/v1/commerce/sourcing-pro/partner-referrals')
     def create_sourcing_partner_referral(
         request: Request,
         body: SourcingPartnerReferralRequest,
-    ) -> dict[str, object]:
+    ) -> JSONResponse:
         caller = _require_caller(services, request)
         _enforce_rate_limit(services, 'sourcing_pro_action', caller.user_id)
         try:
-            return build_sourcing_partner_referral(
+            payload = build_sourcing_partner_referral(
                 body.partner_id,
                 env=services.env_provider(),
                 locale=body.locale,
@@ -3288,8 +3299,16 @@ def register_commerce_routes(app: FastAPI, services: CommerceServices) -> None:
             )
         except SourcingComplianceError as exc:
             raise HTTPException(status_code=400, detail='sourcing_compliance_rejected') from exc
+        except SensitiveDataError as exc:
+            raise HTTPException(status_code=400, detail='prohibited_sensitive_data') from exc
         except SourcingProError as exc:
-            raise HTTPException(status_code=400, detail=str(exc)) from exc
+            code = str(exc) if str(exc) in ('unknown_sourcing_partner', 'invalid_sourcing_hub') else 'invalid_sourcing_partner_request'
+            raise HTTPException(status_code=400, detail=code) from exc
+        return JSONResponse(
+            status_code=200,
+            content=payload,
+            headers={'Cache-Control': 'private, no-store'},
+        )
 
 
 def create_commerce_app(services: CommerceServices) -> FastAPI:

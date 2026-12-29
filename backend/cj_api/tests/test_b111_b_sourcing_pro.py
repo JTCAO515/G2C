@@ -486,6 +486,180 @@ class ResidualPolishAndGermanParityTests(unittest.TestCase):
         # Still catches real German vouching!
         self.assertTrue(lio_safety._vouches_i18n('Das Gericht ist garantiert ohne Erdnüsse.', 'de'))
 
+    def test_r1_p1_7_capability_registry_sourcing_affiliates_cannot_bypass_sourcing_pro_switch(self) -> None:
+        cap = registry.CapabilityRegistry()
+        for supplier, product in (
+            ('qima_affiliate', 'sourcing_inspection'),
+            ('sgs_affiliate', 'sourcing_inspection'),
+            ('freightos_affiliate', 'sourcing_freight'),
+            ('flexport_affiliate', 'sourcing_freight'),
+        ):
+            # Only affiliate=on, sourcing_pro=off -> MUST fail closed!
+            aff_only = registry.CommerceSwitches.from_env({
+                registry.SWITCH_ENABLED: 'on',
+                registry.SWITCH_AFFILIATE_ENABLED: 'on',
+                registry.SWITCH_SOURCING_PRO_ENABLED: 'off',
+                registry.SWITCH_SUPPLIERS_ENABLED: supplier,
+            })
+            self.assertFalse(
+                aff_only.new_sales_allowed(supplier, product, is_affiliate=True),
+                f'{supplier}/{product} bypassed CJ_COMMERCE_SOURCING_PRO_ENABLED=off',
+            )
+            self.assertFalse(
+                cap.is_action_allowed(
+                    supplier=supplier,
+                    product=product,
+                    channel='in_app_safari',
+                    legal_entity='HK',
+                    action='affiliate_redirect',
+                    switches=aff_only,
+                ),
+            )
+            # Both affiliate=on AND sourcing_pro=on -> allowed!
+            both_on = registry.CommerceSwitches.from_env({
+                registry.SWITCH_ENABLED: 'on',
+                registry.SWITCH_AFFILIATE_ENABLED: 'on',
+                registry.SWITCH_SOURCING_PRO_ENABLED: 'on',
+                registry.SWITCH_SUPPLIERS_ENABLED: supplier,
+            })
+            self.assertTrue(both_on.new_sales_allowed(supplier, product, is_affiliate=True))
+            self.assertTrue(
+                cap.is_action_allowed(
+                    supplier=supplier,
+                    product=product,
+                    channel='in_app_safari',
+                    legal_entity='HK',
+                    action='affiliate_redirect',
+                    switches=both_on,
+                ),
+            )
+
+        # Preserve SP-P1-4: travel L1 affiliate still works with affiliate=on and transport=off.
+        travel_aff = registry.CommerceSwitches.from_env({
+            registry.SWITCH_ENABLED: 'on',
+            registry.SWITCH_AFFILIATE_ENABLED: 'on',
+            registry.SWITCH_TRANSPORT_ENABLED: 'off',
+            registry.SWITCH_SUPPLIERS_ENABLED: 'tripcom_affiliate',
+        })
+        self.assertTrue(travel_aff.new_sales_allowed('tripcom_affiliate', 'flight', is_affiliate=True))
+
+    def test_r1_p1_6_and_p2_http_hardening_no_reflection_cache_control_502_and_es_transit(self) -> None:
+        from cj_api.commerce.suppliers.esim.base import EsimSupplierError
+        from cj_api.commerce.suppliers.logistics.sf_express import (
+            LogisticsError,
+            estimate_international_transit_days,
+        )
+
+        # P2: Spain transit days aligned with iOS catalog.
+        self.assertEqual(estimate_international_transit_days('ES'), (5, 9))
+
+        env = {
+            registry.SWITCH_ENABLED: 'on',
+            registry.SWITCH_SOURCING_PRO_ENABLED: 'on',
+            registry.SWITCH_AFFILIATE_ENABLED: 'on',
+            registry.SWITCH_LOGISTICS_ENABLED: 'on',
+            registry.SWITCH_SUPPLIERS_ENABLED: 'sf_international,qima_affiliate',
+        }
+
+        class _BoomSfAdapter:
+            def __init__(self, exc: Exception) -> None:
+                self._exc = exc
+
+            def quote_international_parcel(self, _req: object) -> object:
+                raise self._exc
+
+        for boom_exc in (LogisticsError('sf_upstream_503'), EsimSupplierError('upstream_timeout')):
+            services = CommerceServices(
+                env_provider=lambda: env,
+                auth_verifier=lambda _req: CallerIdentity(user_id='buyer_r1'),
+                logistics_adapters={'sf_international': _BoomSfAdapter(boom_exc)},
+            )
+            client = TestClient(create_commerce_app(services))
+            resp_502 = client.post(
+                '/v1/commerce/sourcing-pro/sample-shipping/estimate',
+                json={
+                    'origin_city': 'Guangzhou',
+                    'destination_country': 'ES',
+                    'weight_kg': 1.5,
+                    'sample_category': 'textile',
+                    'item_description': 'Cotton swatches',
+                    'declared_value_minor': 5000,
+                },
+            )
+            self.assertEqual(resp_502.status_code, 502)
+            self.assertEqual(resp_502.json()['detail'], 'logistics_supplier_unavailable')
+
+        services_ok = CommerceServices(
+            env_provider=lambda: env,
+            auth_verifier=lambda _req: CallerIdentity(user_id='buyer_r1'),
+        )
+        client_ok = TestClient(create_commerce_app(services_ok))
+
+        # Cache-Control: private, no-store on all 3 authenticated routes.
+        r_cat = client_ok.get('/v1/commerce/sourcing-pro/catalog?surface=ios_native&locale=de')
+        self.assertEqual(r_cat.status_code, 200)
+        self.assertEqual(r_cat.headers.get('cache-control'), 'private, no-store')
+
+        r_ref = client_ok.post(
+            '/v1/commerce/sourcing-pro/partner-referrals',
+            json={'partner_id': 'qima', 'hub_id': 'guangzhou', 'locale': 'de'},
+        )
+        self.assertEqual(r_ref.status_code, 200)
+        self.assertEqual(r_ref.headers.get('cache-control'), 'private, no-store')
+
+        r_est = client_ok.post(
+            '/v1/commerce/sourcing-pro/sample-shipping/estimate',
+            json={
+                'origin_city': 'Shenzhen',
+                'destination_country': 'ES',
+                'weight_kg': 2.0,
+                'sample_category': 'electronics',
+                'item_description': 'LED controller board',
+                'declared_value_minor': 8000,
+            },
+        )
+        self.assertEqual(r_est.status_code, 200)
+        self.assertEqual(r_est.headers.get('cache-control'), 'private, no-store')
+
+        # Unbounded declared_value_minor rejected at validation layer (422).
+        r_huge = client_ok.post(
+            '/v1/commerce/sourcing-pro/sample-shipping/estimate',
+            json={
+                'origin_city': 'Shenzhen',
+                'destination_country': 'US',
+                'weight_kg': 2.0,
+                'sample_category': 'electronics',
+                'item_description': 'LED board',
+                'declared_value_minor': 999_999_999,
+            },
+        )
+        self.assertEqual(r_huge.status_code, 422)
+
+        # partner_id MUST NOT be reflected in error detail!
+        r_bad_partner = client_ok.post(
+            '/v1/commerce/sourcing-pro/partner-referrals',
+            json={'partner_id': '<script>evil</script>', 'hub_id': 'yiwu'},
+        )
+        self.assertEqual(r_bad_partner.status_code, 400)
+        self.assertEqual(r_bad_partner.json()['detail'], 'unknown_sourcing_partner')
+        self.assertNotIn('script', r_bad_partner.text.lower())
+
+        # Invalid hub_id rejected with fixed code.
+        r_bad_hub = client_ok.post(
+            '/v1/commerce/sourcing-pro/partner-referrals',
+            json={'partner_id': 'qima', 'hub_id': 'mars_city'},
+        )
+        self.assertEqual(r_bad_hub.status_code, 400)
+        self.assertEqual(r_bad_hub.json()['detail'], 'invalid_sourcing_hub')
+
+        # Sensitive data (e.g. passport number) inside hub_id rejected via PII guard!
+        r_pii_hub = client_ok.post(
+            '/v1/commerce/sourcing-pro/partner-referrals',
+            json={'partner_id': 'qima', 'hub_id': 'passport E12345678'},
+        )
+        self.assertEqual(r_pii_hub.status_code, 400)
+        self.assertEqual(r_pii_hub.json()['detail'], 'prohibited_sensitive_data')
+
 
 if __name__ == '__main__':
     unittest.main()
