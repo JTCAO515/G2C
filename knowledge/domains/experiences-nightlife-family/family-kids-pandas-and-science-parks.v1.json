@@ -1,0 +1,1119 @@
+{
+  "version": 1,
+  "domain": "experiences_nightlife_family",
+  "pack_id": "kb23-family-kids-pandas-science-parks",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "experiences.family.chengdu-panda-base-official-guide",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_pandas",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "成都大熊猫繁育研究基地官方实操：上下午分时预约、儿童免票标准、观光车与推车坡道",
+      "title_en": "Chengdu Research Base of Giant Panda Breeding: Timed Morning/Afternoon Booking, Child Policy, Shuttles & Strollers",
+      "summary_zh": "成都大熊猫繁育研究基地（官网 panda.org.cn）实行全网实名分时预约制，**无常规现场现金售票窗口**，外籍旅客须提前最多 14 天通过官方微信小程序或 Trip.com 等授权平台使用护照购票（成人 55 元，6周岁以下或身高 1.3 米以下儿童免票且须携带证件原件）。园区严格区分上午场（3–10月 07:30–12:00；11–2月 08:00–12:00）与下午场（12:00–17:00/16:30），务必抢上午场看熊猫晨间进食；园区逾 3 平方公里且多坡道，建议结合约 30 元观光车通行。",
+      "summary_en": "The Chengdu Research Base of Giant Panda Breeding (panda.org.cn) enforces mandatory advance real-name timed ticketing with no standard walk-up ticket windows. Foreign visitors can book up to 14 days ahead using passport details via the official WeChat mini-program or authorized platforms like Trip.com (adult 55 RMB; children under age 6 or under 1.3m free with physical passport/ID). Entry splits strictly into Morning (Mar–Oct 07:30–12:00; Nov–Feb 08:00–12:00) and Afternoon (12:00–17:00/16:30)—always book Morning for active feeding. Spanning 3+ sq km with hilly slopes, strollers are allowed/rentable, and the ~30 RMB internal shuttle bus saves kids' legs.",
+      "applicability": {
+        "who": "带儿童或首次在成都近距离观赏大熊猫的外籍家庭旅客",
+        "when": "全年开放；3–10月早 07:30 开园，11–2月早 08:00 开园；07:30–10:00 熊猫活跃度最高",
+        "conditions": [
+          "全员（含免票儿童）必须携带护照原件核验入园",
+          "上午票与下午票不可互换，下午票无法提前在上午入园"
+        ],
+        "limitations": [
+          "节假日及周末上午场极易提前售罄，须尽早预订",
+          "网红大熊猫“花花”（6号别墅）排队时长在旺季极长，带低龄幼童家庭可优先游览月亮/太阳产房及新区熊猫馆分散客流"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前 7–14 天通过官方渠道或 Trip.com 为全员实名预订**上午场（Morning Slot）**门票（成人 55 元；学生凭学生证及护照 27 元；6岁以下或 1.3m 以下儿童及 60+ 长者免费但须带护照原件）。",
+        "开园第一时间（07:30/08:00）刷护照入园，趁气温凉爽与喂食时间观赏大熊猫进食竹子与玩耍；午后天气转热熊猫普遍回室内睡觉。",
+        "园区面积超大且有大量爬坡，带推车家庭虽可推行 paved 步道但较耗体力，建议购园内观光车日票（约 30 元，6岁以下或 1.3m 以下儿童免费；上车时须折叠婴儿车）。",
+        "备好轻便折叠推车、防晒防蚊用品及儿童零食水壶，园区全线禁烟、禁止闪光灯拍照及大声喧哗惊扰熊猫。"
+      ],
+      "actionable_steps_en": [
+        "Book the **Morning entry slot** 7–14 days in advance via the official WeChat mini-program or Trip.com using every family member's passport (adult 55 RMB; students 27 RMB; children under 6 or under 1.3m and seniors 60+ free—still bring kids' physical passports).",
+        "Arrive right at opening (07:30 Mar–Oct; 08:00 Nov–Feb) when giant pandas are awake and feeding; afternoons are mostly naptime.",
+        "Budget for the internal sightseeing shuttle pass (~30 RMB unlimited rides; free for kids under 6 or under 1.3m) because the 3+ sq km park covers 7–8 km of hilly paved paths—fold compact strollers before boarding shuttles.",
+        "Bring sun protection, water, and snacks; strictly avoid camera flash, shouting, or leaning over enclosure barriers."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿未提前在线预订直接打车到门口买票——无常规散客现场购票窗，旺季当场扑空率极高。",
+        "购买下午场门票的游客 12:00 前不予提前放行，且午后熊猫大概率熟睡，务必优先锁上午票。"
+      ],
+      "structured_facts": {
+        "official_url": "https://www.panda.org.cn/en/service/ticket/",
+        "advance_booking_days": 14,
+        "onsite_walkup_window": false,
+        "hours_mar_oct": "Morning 07:30-12:00; Afternoon 12:00-17:00 (park clears 18:00)",
+        "hours_nov_feb": "Morning 08:00-12:00; Afternoon 12:00-16:30 (park clears 17:30)",
+        "adult_ticket_cny": 55,
+        "student_ticket_cny": 27,
+        "free_child_rule": "Under age 6 OR under 1.3m height (bring original passport)",
+        "shuttle_bus_cny": 30,
+        "stroller_allowed": true,
+        "stroller_terrain_note": "Paved but hilly (7-8 km full circuit); compact foldable stroller recommended"
+      },
+      "sources": [
+        {
+          "url": "https://www.panda.org.cn/en/service/ticket/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding (Official)",
+          "tier": "S1",
+          "excerpt": "Official ticketing rules: online real-name booking up to 14 days ahead, no regular walk-up windows, Mar-Oct (07:30-12:00 / 12:00-17:00) and Nov-Feb (08:00-12:00 / 12:00-16:30) slots, free under age 6 or 1.3m."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "experiences.family.dujiangyan-panda-valley-guide",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_pandas",
+      "cities": [
+        "chengdu",
+        "dujiangyan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "都江堰熊猫谷：清幽林间替代之选、小熊猫散放区、犀浦城际高铁接驳与推车须知",
+      "title_en": "Dujiangyan Panda Valley: Quieter Forested Alternative, Red Panda Walkthrough & HSR Transit from Chengdu",
+      "summary_zh": "成都大熊猫繁育研究基地都江堰野放繁育研究中心（俗称“熊猫谷”）距成都市区约 50 公里，游客密度远低于市区熊猫基地，林荫溪谷环境清凉且设有深受小朋友喜爱的小熊猫生态散放区。实行强制线上实名预约（成人 55 元，6岁以下或 1.3m 以下免票），夏季（5–10月）07:30–18:00、冬季（11–4月）08:00–17:30 开放，可从成都犀浦站乘城际动车约 30 分钟抵都江堰站再打车前往。",
+      "summary_en": "Operated by the Chengdu Panda Base about 50 km northwest in Dujiangyan, Panda Valley offers a far calmer, shaded mountain-valley setting than the urban Panda Base plus a beloved free-roaming red panda zone. Mandatory advance online real-name booking applies via the official '熊猫谷' WeChat mini-program or Trip.com/Klook (adult 55 RMB; free under age 6 or under 1.3m; physical passport required at turnstiles). Open May–Oct 07:30–18:00 and Nov–Apr 08:00–17:30, easily reached via a ~30-minute HSR train from Chengdu Xipu Station to Dujiangyan plus a short taxi.",
+      "applicability": {
+        "who": "希望避开市区熊猫基地摩肩接踵人群、同时计划游览都江堰水利工程或青城山的亲子家庭",
+        "when": "全年开放；上午 08:00–10:30 熊猫进食最活跃",
+        "conditions": [
+          "强制线上实名预购，须携带预订时使用的护照原件入园",
+          "小熊猫散放区严格禁止投喂、追逐或触摸小熊猫"
+        ],
+        "limitations": [
+          "熊猫谷地处山谷，步栈道含部分台阶与陡坡，带婴幼儿建议用婴儿背带或极轻便折叠推车",
+          "大熊猫数量少于市区基地，但单只观赏视线与舒适度往往更高"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前通过官方微信小程序“熊猫谷”或支持护照预订的国际平台（Trip.com / Klook）购票（成人 55 元），核对无误后带齐每位成员的护照原件。",
+        "从成都乘地铁2号线至犀浦站同台换乘城际动车至都江堰站或青城山站（约 30 分钟），出站后用滴滴打车约 15–20 分钟即达熊猫谷。",
+        "优先上午参观大熊猫别墅，随后慢步穿越小熊猫生态散放区——提醒小朋友保持安静距离，切勿伸手喂食或突然跑动。",
+        "午后可顺游距离不远的都江堰水利工程景区或灌县古城，傍晚乘动车轻松返回成都市区。"
+      ],
+      "actionable_steps_en": [
+        "Book real-name tickets in advance via the official '熊猫谷' WeChat mini-program or Trip.com/Klook (adult 55 RMB) and carry every visitor's original physical passport for turnstile entry.",
+        "Take Chengdu Metro Line 2 to Xipu Station, transfer seamlessly to a ~30-min intercity HSR train to Dujiangyan Station, and take a short DiDi to Panda Valley.",
+        "Explore the giant panda enclosures first in the morning, then stroll through the red panda walkthrough zone—brief kids strictly not to touch, chase, or feed the animals.",
+        "Pair the morning visit with nearby Dujiangyan Irrigation System or Mount Qingcheng before taking the evening HSR back to Chengdu."
+      ],
+      "pitfalls_or_warnings": [
+        "小熊猫看似温顺但属野生动物，绝对禁止手喂、抚摸或用闪光灯贴脸拍摄。",
+        "成都犀浦至都江堰动车节假日极易售罄，建议提前 2–3 天在 12306 买好往返车票。"
+      ],
+      "structured_facts": {
+        "official_url": "https://m.panda.org.cn/en/pandavalley/tickets/",
+        "hours_may_oct": "07:30-18:00 (last entry 17:00)",
+        "hours_nov_apr": "08:00-17:30 (last entry 16:30)",
+        "adult_ticket_cny": 55,
+        "free_child_rule": "Under age 6 OR under 1.3m height (original passport required)",
+        "real_name_booking_mandatory": true,
+        "transit_from_chengdu": "HSR Xipu Station -> Dujiangyan Station (~30 min) + short taxi"
+      },
+      "sources": [
+        {
+          "url": "https://m.panda.org.cn/en/pandavalley/tickets/",
+          "publisher": "Chengdu Research Base of Giant Panda Breeding — Panda Valley (Official)",
+          "tier": "S1",
+          "excerpt": "Official Panda Valley ticket policy confirming mandatory advance online real-name booking and no regular walk-up foreign ticket sales."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "experiences.family.wolong-shenshuping-panda-base",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_pandas",
+      "cities": [
+        "chengdu",
+        "aba"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "卧龙中华大熊猫苑（神树坪基地）：福宝家园、海拔 1,700 米山地环境与包车往返实操",
+      "title_en": "Wolong Shenshuping Giant Panda Base (Home of Fu Bao): 1,700m Highland Setting & Chengdu Day-Trip Logistics",
+      "summary_zh": "中国大熊猫保护研究中心卧龙神树坪基地（卧龙中华大熊猫苑）地处四川卧龙国家级自然保护区深山之中，海拔约 1,700 米，是 2024 年从韩国归国明星大熊猫“福宝（Fu Bao）”的新家园，生态环境最贴近野生大熊猫原生栖息地。基地常规约 09:00–16:30 开放入园（17:00 清场，成人票约 55 元，须提前网上实名预订），距成都市区约 120–130 公里（车程约 2.5–3 小时），亲子家庭强烈建议包车或参正规小团早出往返。",
+      "summary_en": "Managed by the China Conservation and Research Center for the Giant Panda (CCRCGP) deep inside Wolong National Nature Reserve (~1,700m elevation, 120–130 km northwest of Chengdu), Shenshuping Giant Panda Base is the lush highland home of celebrity giant panda Fu Bao (who returned from South Korea in April 2024). Gates open roughly 09:00–16:30 (clears 17:00; adult ~55 RMB; advance online passport booking required). Because public buses are infrequent and mountain drives take ~2.5–3 hours each way, families should book a private car charter or vetted day transfer departing Chengdu early.",
+      "applicability": {
+        "who": "福宝粉丝、向往原生高山森林生态且孩子可承受单程 2.5 小时山路车程的亲子家庭",
+        "when": "全年开放；建议 06:30–07:00 从成都出发，力争 09:30–11:30 抵达赶上熊猫晨间活跃喂食时段",
+        "conditions": [
+          "提前使用护照线上购票并随身带护照原件",
+          "海拔约 1,700 米，昼夜温差大且多阵雨，为孩子备好防风保暖外套与雨具"
+        ],
+        "limitations": [
+          "公共交通班次有限且换乘繁琐，不适合携带大件推车乘长途班车折腾",
+          "福宝馆区遇节假日可能实施限时分流排队观赏"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前预订正规包车或含往返接送及门票的日游产品（如 Klook/Trip.com 授权产品），约定早上 06:30–07:00 从成都酒店出发。",
+        "行前核实景区门票及护照实名信息（成人约 55 元，入园时间约 09:00–16:30，17:00 闭园清场）。",
+        "抵达后第一时间先看内环及福宝所在区域（上午活跃期），午后可参观科普宣教区域与幼年/成年熊猫山林外场。",
+        "因山谷海拔约 1,700 米（一般不引发明显高反，但气温比成都低 5–10°C 且盘山路多弯），为儿童备好加厚外衣、保温杯热水与车程零食。"
+      ],
+      "actionable_steps_en": [
+        "Book a private car charter or reliable day transfer (e.g., via Klook/Trip.com) departing Chengdu around 06:30–07:00 so you arrive during morning panda feeding hours.",
+        "Confirm online passport-linked tickets ahead of time (~55 RMB adult; entry ~09:00–16:30, park clears 17:00) and carry original passports.",
+        "Head straight to Fu Bao's enclosure and upper hillside habitats upon arrival while temperatures are cool and pandas are active.",
+        "Pack warm layers, rain jackets, and travel snacks—at ~1,700m elevation, mountain weather is noticeably cooler and wetter than downtown Chengdu."
+      ],
+      "pitfalls_or_warnings": [
+        "不要指望现场临时买票或靠成都市区网约车单程前往——卧龙返程极难直接叫到回成都的滴滴，必须提前锁定往返包车或正规大巴。",
+        "雨季（7–8月）山路偶尔出现临时交通管制，出发前晚向司机确认路况。"
+      ],
+      "structured_facts": {
+        "elevation_meters": 1700,
+        "distance_from_chengdu_km": "120-130 (~2.5-3 hours drive each way)",
+        "notable_resident": "Giant panda Fu Bao (public debut June 2024)",
+        "hours": "Entry ~09:00-16:30 (ticket sales ~08:50; park clears 17:00)",
+        "adult_ticket_cny": 55,
+        "passport_required": true,
+        "recommended_transit": "Private car charter or vetted day transfer from Chengdu"
+      },
+      "sources": [
+        {
+          "url": "https://english.www.gov.cn/news/202406/13/content_WS666a5d08c6d0868f4e8e80d4.html",
+          "publisher": "State Council of the PRC (Official)",
+          "tier": "S1",
+          "excerpt": "Official report on giant panda Fu Bao's public debut at the Wolong Shenshuping Giant Panda Base under CCRCGP in June 2024."
+        },
+        {
+          "url": "https://english.news.cn/20240528/0950ad33acd84910b61cd8350cc8762d/c.html",
+          "publisher": "Xinhua News Agency",
+          "tier": "S2",
+          "excerpt": "Covers Fu Bao's transition and specialized habitat care at Wolong Shenshuping base in Sichuan."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "child_free_policy_exact"
+      ]
+    },
+    {
+      "id": "experiences.family.shanghai-natural-history-museum",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_science_museums",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "上海自然博物馆：周二闭馆提醒、提前7天 09:30 实名抢票与免票儿童护照预约规则",
+      "title_en": "Shanghai Natural History Museum: Tuesday Closure, 7-Day 09:30 Booking & Free Child Passport Registration",
+      "summary_zh": "位于静安雕塑公园内的上海自然博物馆是华东亲子必去世界级自然科普馆，以恐龙化石、生命长河标本群及出色双语导览闻名。**关键避坑：该馆每周二闭馆（非法定节假日），并非周一！** 常规开放时间 09:00–17:00（16:00止入），成人票 30 元，身高 1.3 米（含）以下或 6 周岁（含）以下儿童免票，但**免票儿童仍必须提前 7 天 09:30 在官方系统用护照实名预约 0 元票**。",
+      "summary_en": "Set inside Jing'an Sculpture Park, the Shanghai Natural History Museum is one of China's best family museums, showcasing dinosaur skeletons, massive wildlife displays, and strong bilingual signage. **Critical trap: it closes on TUESDAYS (not Mondays!), except national holidays.** Open 09:00–17:00 (last entry 16:00; adult 30 RMB). Children 1.3m or under OR aged 6 and under enter free, **but free children still MUST be booked with a 0-RMB passport-linked reservation** when tickets drop 7 days ahead at 09:30 AM.",
+      "applicability": {
+        "who": "携带 3–14 岁儿童的亲子家庭及自然科普爱好者",
+        "when": "周三至周一 09:00–17:00（16:00止入）；周二闭馆（法定节假日除外）",
+        "conditions": [
+          "所有游客（含免票婴幼儿）须提前 7 天 09:30 通过官方微信小程序“上海科技馆自然博物馆天文馆”或官网渠道用护照预约",
+          "入馆须携带每位成人与儿童的护照原件核验"
+        ],
+        "limitations": [
+          "周末与寒暑假门票在 09:30 开售后数分钟内即告售罄",
+          "4D 影院及部分互动剧场需入馆后再预约或另购小额影票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前 7 天定好北京时间 09:25 闹钟，在官方微信小程序提前填好全员（含免票娃！）护照信息，09:30 准点抢购成人票（30 元）及 0 元儿童免票。",
+        "牢记该馆**周二闭馆**，因此上海行程中可把周一（绝大多数上海美术馆闭馆日）正好留给上海自然博物馆！",
+        "乘地铁13号线至自然博物馆站直达，入口携带护照原件过闸或走人工通道；馆内电梯完善，支持推车，可顺着螺旋坡道从上往下轻松游览。",
+        "建议预留 3–4 小时，参观后可直接在馆外静安雕塑公园草坪让孩子撒欢放电。"
+      ],
+      "actionable_steps_en": [
+        "Pre-fill passport profiles for every adult AND every free child in the official Shanghai Science & Technology / Natural History / Astronomy Museum WeChat mini-program, then book right at 09:30 AM CST 7 days before your visit (adult 30 RMB; free children must hold a 0-RMB reservation).",
+        "Use the Tuesday closure strategically: schedule Shanghai Natural History Museum on a **Monday** when almost all other Shanghai art museums are closed.",
+        "Ride Metro Line 13 directly to Natural History Museum Station; bring every family member's physical passport. The spiraling ramp and elevators are very stroller-friendly—start from the top floor and work downward.",
+        "Budget 3–4 hours indoors plus outdoor playtime in surrounding Jing'an Sculpture Park."
+      ],
+      "pitfalls_or_warnings": [
+        "最常见翻车点一：以为免票宝宝不需要预约，带到门口因未约 0 元票被系统限流拒入！",
+        "最常见翻车点二：误按惯例以为周一闭馆而把行程排在周二导致扑空。"
+      ],
+      "structured_facts": {
+        "official_url": "https://www.snhm.org.cn/cgfw/wssp.htm",
+        "hours": "Wed-Mon 09:00-17:00 (last entry 16:00)",
+        "closed_weekdays": [
+          "Tuesday (except national holidays)"
+        ],
+        "adult_ticket_cny": 30,
+        "free_child_rule": "Height <= 1.3m OR age <= 6 years (mandatory 0-RMB advance passport reservation required)",
+        "advance_booking_days": 7,
+        "ticket_release_time_cst": "09:30",
+        "nearest_metro": "Natural History Museum Station (Metro Line 13)",
+        "stroller_friendly": true
+      },
+      "sources": [
+        {
+          "url": "https://www.snhm.org.cn/cgfw/wssp.htm",
+          "publisher": "Shanghai Natural History Museum (Official)",
+          "tier": "S1",
+          "excerpt": "Official Shanghai Natural History Museum online ticketing and visitor admission portal."
+        },
+        {
+          "url": "https://www.shanghaitourism.org/shanghai-natural-history-museum/",
+          "publisher": "Shanghai Tourism Guide",
+          "tier": "S3",
+          "excerpt": "Confirms 09:00-17:00 hours (last entry 16:00), Tuesday closure, 30 RMB adult fee, 7-day 09:30 ticket release, and mandatory reservation for free children <= 1.3m or <= age 6."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "experiences.family.shanghai-astronomy-museum",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_science_museums",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "上海天文馆（临港）：提前7天 09:30 高难度抢票、球幕影院单独购票与地铁16号线 90 分钟通勤",
+      "title_en": "Shanghai Astronomy Museum (Lingang): Competitive 09:30 Ticket Drop, Separate Dome Cinema & Metro Line 16 Transit",
+      "summary_zh": "位于浦东新区临港大道380号（近滴水湖）的上海天文馆是全球建筑规模最大的天文馆，周二至周日 09:30–17:00 开放（16:00止入），**周一闭馆**（与自然博物馆不同！）。全网实名预售无现场票窗，成人基础票 30 元，身高 1.3 米以下或 6 周岁以下免票儿童亦须预约；门票提前 7 天 09:30 开抢极易秒空，且馆内 8K 球幕影院（约 40 元）须单独抢购并绑定场次。",
+      "summary_en": "Located at 380 Lingang Avenue in Pudong near Dishui Lake, the Shanghai Astronomy Museum is the world's largest planetarium. Open Tue–Sun 09:30–17:00 (last entry 16:00) and **closed Mondays** (unlike the Natural History Museum), it has zero on-site ticket windows: adult tickets (30 RMB) and mandatory 0-RMB free-child reservations (<=1.3m or <=age 6) drop 7 days prior at 09:30 AM CST and sell out within minutes on weekends. The 8K Dome Cinema (~40 RMB) requires a separate timed add-on ticket booked simultaneously. Plan ~75–90 minutes each way from downtown via Metro Line 16.",
+      "applicability": {
+        "who": "喜爱航天、宇宙科普与建筑奇观的学龄亲子家庭（5岁以上收获最大）",
+        "when": "周二至周日 09:30–17:00（16:00止入）；周一闭馆（法定节假日除外）",
+        "conditions": [
+          "全员须凭护照提前 7 天 09:30 线上实名抢票并带护照原件入馆",
+          "提前预留往返约 3 小时的上海市区—临港交通时间"
+        ],
+        "limitations": [
+          "球幕影院票量更少且不支持现场临时加购，需与主门票同步锁定",
+          "距离上海市区遥远，不适合行程紧凑的 1–2 日短途客"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前 7 天在北京时间 09:30 整准时登录“上海科技馆自然博物馆天文馆”官方微信小程序，使用预先录入的全员护照信息抢购 30 元基础门票（含免票儿童 0 元预约），并同时加选 40 元球幕影院场次。",
+        "通勤路线：乘地铁16号线至滴水湖站（3号或4号口，尽量选 16 号线大站车/直达车省时），出站步行约 700–800 米（10–15分钟）到达，从市中心单程请留足 75–90 分钟。",
+        "携带所有成员的实体护照原件刷闸/走人工核验通道入馆；馆内无障碍坡道与直梯宽敞，推车友好。",
+        "临港周边商业相对集中于滴水湖畔，建议自带儿童轻食水杯，或在馆内餐厅错峰午休。"
+      ],
+      "actionable_steps_en": [
+        "Set an alarm for 09:25 AM CST exactly 7 days ahead and book at 09:30 AM sharp on the official WeChat mini-program using pre-saved passport info for adults (30 RMB), free kids (0 RMB reservation), and optional 8K Dome Cinema add-ons (~40 RMB).",
+        "Take Shanghai Metro Line 16 (catch express trains where available) to Dishui Lake Station (Exit 3 or 4) and walk ~700–800m (10–15 min); allow 75–90 minutes each way from central Shanghai.",
+        "Bring every visitor's original physical passport for turnstile/staffed-lane verification.",
+        "Budget a full day given the long transit, and consider combining with a lakeside walk at Dishui Lake."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在未买到门票的情况下长途乘 90 分钟地铁到临港碰运气——现场绝对不售票！",
+        "千万别把球幕影院留到入馆后再买，热门时段开售后几分钟即售罄。"
+      ],
+      "structured_facts": {
+        "official_url": "https://en.sstm.org.cn/tickets/policy",
+        "address_zh": "上海市浦东新区临港大道380号",
+        "address_en": "No. 380 Lingang Avenue, Pudong New Area, Shanghai",
+        "hours": "Tue-Sun 09:30-17:00 (last entry 16:00)",
+        "closed_weekdays": [
+          "Monday (except national holidays)"
+        ],
+        "adult_ticket_cny": 30,
+        "dome_cinema_separate_ticket_cny": 40,
+        "free_child_rule": "Height <= 1.3m OR age <= 6 years (mandatory 0-RMB advance passport reservation)",
+        "advance_booking_days": 7,
+        "ticket_release_time_cst": "09:30",
+        "nearest_metro": "Dishui Lake Station (Line 16, Exit 3/4, ~700-800m walk; ~75-90 min from downtown)"
+      },
+      "sources": [
+        {
+          "url": "https://en.sstm.org.cn/tickets/policy",
+          "publisher": "Shanghai Science & Technology Museum Network (Official)",
+          "tier": "S1",
+          "excerpt": "Official ticketing framework covering the Shanghai Science & Technology Museum, Natural History Museum, and Shanghai Astronomy Museum."
+        },
+        {
+          "url": "https://www.shanghaitourism.org/shanghai-astronomy-museum/",
+          "publisher": "Shanghai Tourism Guide",
+          "tier": "S3",
+          "excerpt": "Confirms 09:30-17:00 hours (last entry 16:00), Monday closure, 30 RMB adult ticket, 7-day 09:30 release, and Line 16 Dishui Lake Station access."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "experiences.family.shanghai-disney-child-stroller-rules",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_theme_parks",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "上海迪士尼度假区亲子实操：按年龄购儿童票（3岁以下免/3–11岁儿童票）、推车尺寸禁令（禁露营车）、童车交换与母婴中心",
+      "title_en": "Shanghai Disney Resort Family Guide: Age-Based Child Tickets, Stroller Limits (110×80cm, No Wagons), Rider Switch & Baby Care",
+      "summary_zh": "上海迪士尼已全面实施**按入园当日年龄**核定的儿童票标准（不再以身高作为购票门槛）：3周岁以下免票（但实行实名制，免票幼童仍须凭护照登记）；3–11周岁（含）购儿童票；16周岁以下须由16周岁及以上人士陪同入园。携带自备婴儿车严守尺寸红线——**展开尺寸不得超过长 110cm × 宽 80cm，且露营车、拉杆拖车、三轮童车及行李箱推车一律禁止入园**。园内提供推车租借、童车/轮换乘骑（Rider Switch）及米奇大街完整母婴护理中心。",
+      "summary_en": "Shanghai Disney Resort enforces a strictly **age-based child ticket policy** (height is no longer used for ticket eligibility): children under age 3 on visit day enter free (still require passport registration under real-name rules), ages 3–11 inclusive qualify for Child Tickets, and guests under 16 must be accompanied by an adult 16+. Personal strollers must not exceed **110 cm long × 80 cm wide**; **wagons, stroller wagons, pull-carts, trikes, and ride-on stroller suitcases are strictly banned** in the park and indoor Disneytown. On-site stroller rentals (ages 3–7, max 35 kg / 1.33m), Rider Switch, and a full Baby Care Center on Mickey Avenue support families seamlessly.",
+      "applicability": {
+        "who": "携带婴幼儿或学龄儿童游览上海迪士尼度假区的外籍家庭",
+        "when": "全年适用（避开中国法定节假日与7–8月暑期周末可大幅缩短排队）",
+        "conditions": [
+          "全员（含3岁以下免票幼童）凭护照原件实名购票/预约并入园，下载英文版 Shanghai Disney Resort 官方 App 绑定门票看实时排队与领预约等候卡",
+          "游乐项目本身仍按安全身高线（如 97cm/102cm/122cm 等）执行乘骑限制"
+        ],
+        "limitations": [
+          "门票实行动态多级定价，具体当日票价以官方 App 购票日历为准",
+          "自备推车超 110×80cm 或为露营推车将在安检门外直接被拦下无法带入"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购票按孩子**入园当日实际年龄**选票（3岁以下免票但须在系统登记护照；3–11岁买儿童票；12岁及以上买成人票），入园日带齐所有人的实体护照原件。",
+        "检查婴儿车合规性：长≤110cm、宽≤80cm、四轮手推款式（切勿带露营拖车或儿童滑板车/三轮车）；如不想自带，入园后直接租用官方童车（适用3–7岁、限重35kg、身高≤1.33m）。",
+        "遇到小娃达不到身高要求的刺激项目（如创极速光轮、飞跃地平线等），在项目入口主动向演职人员申请 **Rider Switch（轮换乘骑）**：一位家长排队体验完后，另一位照看孩子的家长可快速补位乘骑无需重排整条长队。",
+        "需要冲泡奶粉、哺乳或换尿布时，直奔入口附近米奇大街的 **Baby Care Center（护婴中心）**，免费使用私密哺乳室、热饮水机、温奶器、尿布台及儿童餐椅。"
+      ],
+      "actionable_steps_en": [
+        "Purchase tickets strictly by each child's **age on the visit date** (under 3 free with mandatory passport registration; 3–11 Child Ticket; 12+ Standard) and bring physical passports for gate entry and Shanghai Disney App linking.",
+        "Verify your personal stroller is <=110 cm long and <=80 cm wide with 4 wheels—leave wagons, pull-carts, trikes, and stroller suitcases behind—or rent an official park stroller (for ages 3–7, max 35 kg / 1.33m).",
+        "Use **Rider Switch** at height-restricted rides: ask a Cast Member at the entrance so one parent waits with the child while the other rides, then swap via the expedited line without queuing twice.",
+        "Visit the **Baby Care Center** on Mickey Avenue (near First Aid) for private nursing rooms, bottle warmers, hot water dispensers, changing tables, and high chairs."
+      ],
+      "pitfalls_or_warnings": [
+        "不要误信旧博客说“1.0米以下免票/1.0–1.4米儿童票”——上海迪士尼已切换为严格按年龄核定，入园核验儿童护照出生日期！",
+        "露营车/折叠拖车（Stroller Wagons）在上海迪士尼园区及迪士尼小镇室内均严格禁入，切勿携带以免滞留寄存。"
+      ],
+      "structured_facts": {
+        "official_url": "https://www.shanghaidisneyresort.com/en/announcement/new-standard-and-others-pricing-policy",
+        "child_ticket_policy": {
+          "basis": "strictly_age_based_on_visit_day",
+          "free_tier": "Under age 3 (passport registration still required)",
+          "child_tier": "Ages 3-11 inclusive",
+          "minor_accompaniment": "Guests under 16 must be accompanied by guest aged 16+"
+        },
+        "stroller_rules": {
+          "max_dimensions_cm": {
+            "length": 110,
+            "width": 80
+          },
+          "prohibited": [
+            "Wagons and stroller wagons",
+            "Pull-carts",
+            "Trikes / 3-or-fewer-wheel strollers",
+            "Stroller suitcases"
+          ],
+          "rental_limits": "Ages 3-7, max 35 kg, max height 1.33m"
+        },
+        "family_services": [
+          "Rider Switch",
+          "Baby Care Center (Mickey Avenue)",
+          "English official app"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaidisneyresort.com/en/announcement/new-standard-and-others-pricing-policy",
+          "publisher": "Shanghai Disney Resort (Official)",
+          "tier": "S1",
+          "excerpt": "Official age-based admission policy: under age 3 free on day of visit, ages 3-11 eligible for Child Ticket."
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20241121/16891d39bb1e4c0aa66e65254027adc3.html",
+          "publisher": "Shanghai Municipal Government (Official)",
+          "tier": "S1",
+          "excerpt": "Confirms Shanghai Disney Resort's age-based child ticketing criteria and real-name ID verification."
+        },
+        {
+          "url": "https://www.shanghaidisneyresort.com/disneytown-rules",
+          "publisher": "Shanghai Disney Resort (Official)",
+          "tier": "S1",
+          "excerpt": "Official rules prohibiting wagons, stroller wagons, carts, trikes, and towed wheeled carriers."
+        },
+        {
+          "url": "https://www.citynewsservice.cn/articles/cns/city-news/shanghai-disney-resort-bans-wagons-and-carts-zmpqbpn3",
+          "publisher": "City News Service Shanghai",
+          "tier": "S2",
+          "excerpt": "Reports the 110 cm length by 80 cm width maximum stroller dimension rule and ban on wagons/carts at Shanghai Disney Resort."
+        },
+        {
+          "url": "https://www.shanghaidisneyresort.com/experience/guest-service/stroller-rental",
+          "publisher": "Shanghai Disney Resort (Official)",
+          "tier": "S1",
+          "excerpt": "Official stroller rental specs: for children aged 3-7, up to 35 kg and 1.33m tall."
+        },
+        {
+          "url": "https://www.shanghaidisneyresort.com/experience/guest-service/rider-switch",
+          "publisher": "Shanghai Disney Resort (Official)",
+          "tier": "S1",
+          "excerpt": "Official Rider Switch service allowing adults to take turns riding height-restricted attractions."
+        },
+        {
+          "url": "https://www.shanghaidisneyresort.com/experience/guest-service/baby-care-center",
+          "publisher": "Shanghai Disney Resort (Official)",
+          "tier": "S1",
+          "excerpt": "Official Baby Care Center services including private nursing rooms and diaper changing stations."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "experiences.family.universal-beijing-resort-family-guide",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_theme_parks",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "北京环球度假区亲子全攻略：儿童年龄票（3岁以下免/3–11岁）、推车规则、儿童交替游玩与实体护照硬门槛",
+      "title_en": "Universal Beijing Resort Family Guide: Child Ticket Ages (Under 3 / 3–11), Strollers, Child Swap & Mandatory Physical Passports",
+      "summary_zh": "北京环球度假区（地铁7号线/八通线环球度假区站直达）按入园当日年龄核定儿童票：**3周岁以下免票**（入园须备好护照供查验年龄），**3–11周岁（含）购儿童票**（通常较标准成人票约75折）。所有外籍游客（含儿童）购票绑定护照后，入园闸机**强制查验实体护照原件，照片或复印件一律拒入**。园区支持自备后推式婴儿车（适用7岁及以下随行儿童，严禁拉杆露营拖车）并在好莱坞园区入口右侧提供单/双人推车租借，以及全园主要项目的“儿童交替游玩（Child Swap）”服务。",
+      "summary_en": "Directly served by Beijing Metro Line 7 and Batong Line (Universal Resort Station), Universal Beijing Resort bases child tickets strictly on visit-day age: **under 3 free** (carry ID/passport to verify age) and **ages 3–11 inclusive** eligible for Child Tickets (~25% off standard fares). Under strict ID-linked entry, **every foreign guest must present their original physical passport—photos, copies, and screenshots are refused at turnstiles**. Push-from-behind personal strollers (for accompanied kids aged 7 and under) are allowed while pull-behind wagons/carts are banned; single/double rentals are located just inside Hollywood on the right, and **Child Swap** family waiting areas are offered at height-restricted rides.",
+      "applicability": {
+        "who": "喜爱哈利波特、小黄人、功夫熊猫与变形金刚主题的亲子家庭",
+        "when": "全年开放；春秋气候最佳，冬季北京户外寒冷，园内功夫熊猫盖世之地为全室内恒温区最适合躲寒/躲雨",
+        "conditions": [
+          "所有家庭成员必须携带预订时所用的**实体护照原件**刷证入园",
+          "提前下载英文版 Universal Beijing Resort 官方 App 查看排队时长与演出时间表"
+        ],
+        "limitations": [
+          "禁止携带折叠露营拖车（Pull-behind wagons）入园",
+          "具体单日动态票价与优速通价格随淡旺季大幅波动"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前通过北京环球度假区官方英文 App/官网或授权平台（Trip.com/Klook）以每个人的护照实名购票（3岁以下免票但请随身带幼童护照；3–11岁买儿童票）。",
+        "出发前反复检查：**全员实体护照原件**已在包中（护照截图、电子照片和复印件均无法通过闸机与人工验票！）。",
+        "推车选择：自带须为供7岁及以下随行儿童使用的标准手推式婴儿车（绝不能带拉杆露营拖车）；如需租车，入园后立即往右侧“好莱坞大道租赁服务处”租用单人或双人童车。",
+        "遇到小娃不能坐的热门刺激项目（如霸天虎过山车、哈利波特禁忌之旅），向入口工作人员申请 **Child Swap（儿童交替游玩）**，在专属亲子候车室轮流照看孩子，第二位家长免二次排长队。",
+        "雨雪或酷暑天优先安排全室内的“功夫熊猫盖世之地”和小黄人乐园室内区。"
+      ],
+      "actionable_steps_en": [
+        "Book passport-linked tickets in advance via the Universal Beijing Resort official app/site or authorized partners (under 3 free; 3–11 Child Ticket).",
+        "Double-check before leaving your hotel that **every adult and child's original physical passport** is in hand—copies and phone screenshots are strictly rejected at the gate.",
+        "Bring only a standard push-from-behind stroller (for accompanied children <= age 7; no pull-behind wagons or utility carts), or rent a single/double stroller just inside the park on the right at Hollywood Rental Service Center.",
+        "Ask attraction Team Members for **Child Swap** on height-restricted rides so parents can trade off in a dedicated family waiting room without queueing twice.",
+        "Use the fully indoor Kung Fu Panda Land of Awesomeness to shelter young kids from Beijing's summer heat or winter wind."
+      ],
+      "pitfalls_or_warnings": [
+        "绝对红线：忘记带小孩或大人任何一人的实体护照原件，现场即使有护照照片也会被拒绝入园！",
+        "大型推车/露营车与非陪童代步推车将被安检拦截在城市大道外。"
+      ],
+      "structured_facts": {
+        "official_url": "https://www.universalbeijingresort.com/en/contact/faq",
+        "nearest_metro": "Universal Resort Station (Beijing Metro Line 7 / Batong Line)",
+        "child_ticket_policy": {
+          "free_tier": "Under age 3 on day of visit (carry physical passport/ID for verification)",
+          "child_tier": "Ages 3-11 inclusive (~25% off standard adult price)"
+        },
+        "physical_passport_mandatory": true,
+        "stroller_rules": {
+          "personal_stroller": "Allowed if pushed from behind and for accompanied child aged 7 or under",
+          "prohibited": [
+            "Pull-behind wagons",
+            "Utility carts"
+          ],
+          "rental_location": "Rental Service Center in Hollywood (just inside entrance on the right; single & double)"
+        },
+        "family_services": [
+          "Child Swap",
+          "Nursing rooms",
+          "Indoor Kung Fu Panda Land"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/en/news/341.html",
+          "publisher": "Universal Beijing Resort (Official)",
+          "tier": "S1",
+          "excerpt": "Official ticket category rules defining Child Tickets (ages 3-11 inclusive) and free entry for children under age 3."
+        },
+        {
+          "url": "https://www.universalbeijingresort.com/en/contact/faq",
+          "publisher": "Universal Beijing Resort (Official)",
+          "tier": "S1",
+          "excerpt": "Official FAQ detailing push-from-behind stroller requirements (for kids <= age 7), prohibition of pull-behind wagons/carts, and ID verification."
+        },
+        {
+          "url": "https://www.universalbeijingresort.com/en/service/stroller-wheelchair-rental-hollywood",
+          "publisher": "Universal Beijing Resort (Official)",
+          "tier": "S1",
+          "excerpt": "Official stroller rental center location inside Hollywood on the right side of the entrance."
+        },
+        {
+          "url": "https://mychina.guide/questions/must-i-use-the-same-passport-to-book-and-enter-universal-studios-beijing",
+          "publisher": "MyChina Guide",
+          "tier": "S3",
+          "excerpt": "Confirms that the same physical passport used during ticket booking must be presented at Universal Beijing Resort turnstiles."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "experiences.family.beijing-china-science-tech-museum",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_science_museums",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "北京中国科学技术馆：提前7天 18:00 放票、儿童科学乐园分场单独购票与 8岁/1.3m 免票规则",
+      "title_en": "China Science and Technology Museum (Beijing): 18:00 Ticket Drop, Separate Children's Science Park Sessions & Free Under-8/1.3m Rule",
+      "summary_zh": "位于北京奥林匹克公园的中国科学技术馆（官网 cstm.cdstm.cn）是全国亲子互动科普殿堂，全网实行强实名线上预约且**无现场现金购票窗**，门票提前 7 天于每日 **18:00（北京时间）**准点放票。主展厅对 **8周岁（含）以下或身高 1.3 米（含）以下儿童免票**（每位购票成人最多可带 3 名免票儿童，但免票儿童仍须提前线上预约 0 元实名票）；地下一层“儿童科学乐园”须**单独购买专用门票**且严格分上午场（09:30–12:50）与下午场（13:40–17:00，中午 12:50–13:40 清场闭馆）。",
+      "summary_en": "Located in Beijing Olympic Park (cstm.cdstm.cn), the China Science and Technology Museum (CSTM) uses strict advance real-name online ticketing with zero on-site cash windows; tickets release **7 days ahead daily at 18:00 (6:00 PM) Beijing time**. The Main Exhibition Hall is **free for children aged 8 and under OR 1.3m and under** (up to 3 free children per paying adult, **mandatory 0-RMB online passport reservation required**). The basement-level **Children's Science Park** requires a **separate dedicated ticket** split into non-interchangeable Morning (09:30–12:50) and Afternoon (13:40–17:00) sessions with a 50-minute midday clearance (12:50–13:40).",
+      "applicability": {
+        "who": "3–14 岁儿童亲子家庭（3–8岁强烈建议加订 B1 层儿童科学乐园，8岁以上专注 1–4 层主展厅）",
+        "when": "周二至周日开放（周一闭馆，法定节假日除外）；务必提前 7 天 18:00 抢票",
+        "conditions": [
+          "仅认官方官网（cstm.cdstm.cn）及官方微信小程序/服务号“中国科学技术馆”，官方明确声明未授权第三方平台倒票",
+          "所有大人及免票儿童均须持护照原件核验入馆"
+        ],
+        "limitations": [
+          "儿童科学乐园上午场 12:20 停止检票、下午场 16:30 停止检票，且上下午不可混用",
+          "暑假与周末 18:00 放票后极快售罄"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前 7 天设好 **17:55 闹钟**，通过中国科技馆官网（cstm.cdstm.cn）或官方微信小程序提前录好全员护照，18:00 准点抢购主展厅票（8岁及以下或 1.3m 及以下儿童务必同步勾选 0 元免票！）。",
+        "若孩子在 3–8 岁，额外单独抢购 B1 层“儿童科学乐园”门票，并看清上午场（09:30–12:50，12:20止入）或下午场（13:40–17:00，16:30止入），中午 12:50–13:40 须清场离厅。",
+        "乘地铁8号线/15号线奥林匹克公园站步行可达，入馆带好全员护照原件；馆内电梯宽敞，适合带轻便推车。",
+        "可与步行距离内的中国非物质文化遗产馆及奥林匹克公园鸟巢/水立方组成“北京奥森亲子一日游”。"
+      ],
+      "actionable_steps_en": [
+        "Set an alarm for 17:55 CST 7 days ahead and book right at **18:00** exclusively via official channels (cstm.cdstm.cn or official WeChat mini-program '中国科学技术馆')—be sure to reserve 0-RMB passport-linked tickets for free kids (<= age 8 or <= 1.3m).",
+        "For kids aged 3–8, book the **Children's Science Park (B1)** separately, choosing either the Morning session (09:30–12:50, check-in cutoff 12:20) or Afternoon session (13:40–17:00, check-in cutoff 16:30); sessions are not interchangeable and clear out 12:50–13:40.",
+        "Arrive via Olympic Park Metro Station (Line 8 / Line 15) with physical passports for every family member.",
+        "Pair easily with the adjacent China Intangible Cultural Heritage Museum and Bird's Nest/Water Cube plaza."
+      ],
+      "pitfalls_or_warnings": [
+        "官方明确不授权第三方代理倒卖，勿信黄牛高价票；同时切勿忘记给 8 岁以下免费儿童预约 0 元实名票！",
+        "不要以为买了主展厅门票就能直接进 B1 儿童科学乐园——两张票完全独立，且儿童科学乐园中午强制清场 50 分钟。"
+      ],
+      "structured_facts": {
+        "official_url": "https://cstm.cdstm.cn/ykfw/yygp/index.html",
+        "official_only": true,
+        "partner_links": false,
+        "advance_booking_days": 7,
+        "ticket_release_time_cst": "18:00",
+        "onsite_cash_window": false,
+        "main_hall_free_child_rule": "Age <= 8 years OR height <= 1.3m (max 3 free kids per paying adult; mandatory 0-RMB online reservation)",
+        "childrens_science_park": {
+          "separate_ticket_required": true,
+          "morning_session": "09:30-12:50 (sales stop 11:50; check-in deadline 12:20)",
+          "midday_clearance": "12:50-13:40",
+          "afternoon_session": "13:40-17:00 (sales stop 16:00; check-in deadline 16:30)"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://cstm.cdstm.cn/ykfw/yygp/index.html",
+          "publisher": "China Science and Technology Museum (Official)",
+          "tier": "S1",
+          "excerpt": "Official real-name booking notice: 7-day advance release at 18:00, no onsite cash sales, unauthorized third-party resellers prohibited, separate Children's Science Park timed sessions."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/travellinginbeijing/museums/202603/t20260323_4563774.html",
+          "publisher": "Beijing Municipal Government (Official)",
+          "tier": "S1",
+          "excerpt": "Confirms Children's Science Park morning (9:30-12:50, cutoff 12:20) and afternoon (13:40-17:00, cutoff 16:30) sessions with midday clearance 12:50-13:40 and passport reservation rules."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "main_hall_adult_ticket_cny",
+        "childrens_science_park.ticket_cny"
+      ]
+    },
+    {
+      "id": "experiences.family.guangzhou-chimelong-safari-park",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_theme_parks",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "广州长隆野生动物世界：身高/年龄儿童票、推车及防走失牵引绳禁令、自带婴儿辅食特例",
+      "title_en": "Guangzhou Chimelong Safari Park: Child Height/Age Rules, Stroller & Anti-Lost Leash Bans, Baby Food Exceptions",
+      "summary_zh": "广州长隆野生动物世界（地铁3号线/7号线汉溪长隆站接驳）是亚洲规模最大的野生动物主题乐园之一，含免费搭乘的开放式乘车区小火车与空中缆车。常规儿童票适用身高 1.0–1.5 米（或 3–11周岁），身高 1.0 米以下或 3 周岁以下儿童由一名购票成人免费携行1名（注意长隆正逐步向年龄核验过渡，购票前务必核对当日适用标准）。官方入园须知明确：**禁止携带手拉露营车、滑板车及儿童防走失牵引绳入园**；为保护动物禁带普通外食，但**允许携带婴儿配方奶粉、婴儿辅食及适量个人饮用水**。",
+      "summary_en": "Accessible via Guangzhou Metro Line 3/7 (Hanxi Changlong Station plus resort shuttle), Chimelong Safari Park combines huge walk-through wildlife habitats with included mini-train safari rides and aerial cable cars. Standard child tickets cover 1.0m–1.5m height (or ages 3–11), with one child under 1.0m or under age 3 free per paying adult (note Chimelong's transition toward age-based verification—check exact booking-date criteria). Official rules allow standard baby strollers (rentals available inside) but **strictly ban pull-carts/wagons, scooters, and child anti-lost leashes**; outside food is restricted to protect animals, **with explicit exceptions for infant formula, baby food, and reasonable drinking water**.",
+      "applicability": {
+        "who": "带 2–12 岁孩子看大熊猫三胞胎、考拉、长颈鹿及自驾/小火车动物群的亲子家庭",
+        "when": "全年开放；秋冬至初春最舒适，夏季湿热务必早开园入场并备防晒风扇",
+        "conditions": [
+          "携带儿童护照原件以备身高/年龄核验",
+          "入园后可在入口游客服务中心租借园内单/双人推车，或自备合规轻便折叠推车"
+        ],
+        "limitations": [
+          "游园步行量极大，建议北门进先坐小火车再走步行区+缆车省体力",
+          "严禁在扶梯上推行婴儿车，严禁自带零食投喂动物"
+        ]
+      },
+      "actionable_steps_zh": [
+        "购票时核对所选出行日期适用“身高（1.0m以下免 / 1.0–1.5m儿童）”还是更新后的“年龄（3岁以下免 / 3–11岁儿童）”规则（每名购票成人限免带1名符合条件幼童），并带齐儿童护照原件。",
+        "准备轻便折叠推车或入园即在入口处租用长隆官方推车；**切勿携带折叠露营拖车、儿童平衡车或手腕防走失牵引绳**（安检直接禁入，防止扶梯与设施缠绕风险）。",
+        "食物打包：普通外卖与成人零食在安检处限制带入，但带宝宝的家长可放心携带**婴儿奶粉、成品辅食及个人饮用水**。",
+        "推荐高效省腿路线：从北门入园先乘免费小火车穿越五大洲放养区（推车在候车区按指引停放或折叠），随后游览青龙山/白虎山/大熊猫中心并搭乘免费空中缆车。"
+      ],
+      "actionable_steps_en": [
+        "Verify at booking whether your visit date uses dual height/age criteria (under 1.0m or under 3 free, limit 1 per paying adult; 1.0–1.5m or ages 3–11 child ticket) or updated age-only verification, and bring children's physical passports.",
+        "Bring a compact folding pushchair or rent a park stroller near the entrance—**leave wagons, scooters, and child anti-lost leash harnesses at your hotel**, as Chimelong strictly bans them for escalator/turnstile safety.",
+        "Pack infant formula, baby food, and personal drinking water freely (these are explicitly exempted from Chimelong's outside-food restriction).",
+        "Enter via the North Gate to ride the included safari mini-train early before queues build, then combine walking zones with the included aerial cable car."
+      ],
+      "pitfalls_or_warnings": [
+        "许多外国家长习惯给学步娃戴防走失腕带/牵引绳（Child Safety Leashes），但长隆官方明确禁止此类牵引绳入园，请提前收起改用防走失联系手环。",
+        "切勿带大包水果零食入园，既会被安检拦截也严禁私自投喂野生动物。"
+      ],
+      "structured_facts": {
+        "official_url": "https://www.chimelong.com/gz/safaripark/notice/",
+        "nearest_metro": "Hanxi Changlong Station (Guangzhou Metro Line 3 / Line 7) + resort shuttle",
+        "child_ticket_rule": "Under 1.0m or under age 3 free (1 per paying adult); 1.0m-1.5m or ages 3-11 child ticket (verify age-based transition at booking)",
+        "stroller_policy": {
+          "standard_pushchairs_allowed": true,
+          "rental_available": true,
+          "prohibited_items": [
+            "Unpowered pull-carts/wagons",
+            "Scooters & balance boards",
+            "Child safety leash ropes ('anti-lost ropes')"
+          ]
+        },
+        "outside_food_policy": "Restricted to protect animals; infant formula, baby food, and personal drinking water explicitly permitted"
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/gz/safaripark/notice/",
+          "publisher": "Chimelong Safari Park Guangzhou (Official)",
+          "tier": "S1",
+          "excerpt": "Official park notice prohibiting pull-carts, scooters, and child safety leash ropes, and specifying outside food restrictions with baby food/water exceptions."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "child_ticket_exact_2027_age_cutover_date"
+      ]
+    },
+    {
+      "id": "experiences.family.zhuhai-chimelong-ocean-kingdom-spaceship",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_theme_parks",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "珠海横琴长隆海洋王国与长隆飞船乐园：室内外雨热双配、110×80cm 推车红线与 2027 年龄票过渡",
+      "title_en": "Zhuhai Chimelong Ocean Kingdom & Spaceship Park: Indoor/Outdoor Strategy, 110×80cm Stroller Rules & 2027 Age Transition",
+      "summary_zh": "珠海横琴长隆度假区坐拥室外海洋主题大园“海洋王国”（常规约 10:00–21:00，含鲸鲨馆与大型过山车，游乐身高门槛约 90–132cm）与巨型全室内恒温“长隆飞船乐园”（常规约 10:00–18:00，含室内虎鲸剧场、水族馆与 70–90cm 即可玩的低龄友好设施，是雨天或盛夏绝佳避暑备选）。官方明确允许**尺寸不超过长 110cm × 宽 80cm 的标准婴儿推车**入园，严禁露营拖车、带轮骑行行李箱，**严禁推车上扶梯（必须乘直梯）**。重要更新：2027 年 1 月 4 日起购票将重点实行年龄核验证件标准，务必随身带儿童护照。",
+      "summary_en": "In Hengqin (Zhuhai, minutes from Macau and connected via Zhuhai Changlong HSR Station), Chimelong pairs expansive outdoor **Ocean Kingdom** (~10:00–21:00; whale shark aquarium and thrill coasters with ride minimums ~90–132 cm) with colossal all-indoor climate-controlled **Chimelong Spaceship Park** (~10:00–18:00; multi-level marine habitats and toddler-friendly rides starting at 70–90 cm—ideal for rain or summer heat). Official rules allow standard strollers **up to 110 cm long × 80 cm wide**, ban camping wagons and ride-on suitcases, and **strictly forbid strollers on escalators** (elevators required). Important: tickets purchased from January 4, 2027 shift primarily to age-based ID verification—carry kids' passports.",
+      "applicability": {
+        "who": "结合港澳珠大湾区行程、携带婴幼儿或学龄儿童的外籍家庭",
+        "when": "全年开放；海洋王国常规约 10:00–21:00，飞船乐园常规约 10:00–18:00（以当日官方小程序为准）",
+        "conditions": [
+          "乘城际铁路直达“珠海长隆站”或经横琴口岸从澳门过关后短途打车抵达",
+          "所有大型行李超过 56×36×23cm（20寸）禁止带入园内，需先寄存"
+        ],
+        "limitations": [
+          "露营车、拉杆拖车、自拍三脚架与无人机一律禁入",
+          "普通外食受限，仅允许婴儿奶粉、辅食及适量个人饮水"
+        ]
+      },
+      "actionable_steps_zh": [
+        "合理分配双园节奏：带 2–6 岁低龄幼童或遇大雨/高温天，优先全室内空调的“长隆飞船乐园”（设施身高门槛低至 70–90cm）；学龄大娃与爱看夜场烟花秀的家庭安排“海洋王国”玩至晚间烟花结束。",
+        "严守推车与安检红线：自带婴儿车不得超过长 110cm × 宽 80cm（也可园内租借）；严禁带露营拖车与骑行箱；在多层室内飞船乐园切换楼层时**绝对不要把推车推上扶梯，一律寻找直梯**。",
+        "带齐所有儿童护照原件（尤其临近及跨越 2027 年 1 月 4 日年龄制票务标准切换期，避免仅按身高购票造成验票纠纷）。",
+        "将推车停放在剧场与游乐设施外的指定推车停放区，贵重物品与护照随身背走。"
+      ],
+      "actionable_steps_en": [
+        "Match parks to weather and ages: choose fully indoor air-conditioned **Spaceship Park** (~10:00–18:00, gentle rides from 70–90 cm) for toddlers, rainstorms, or summer heat, and **Ocean Kingdom** (~10:00–21:00, rides ~90–132 cm) for full-day outdoor thrills and evening fireworks.",
+        "Keep personal strollers within **110 cm × 80 cm** (or rent inside); leave camping wagons, ride-on suitcases, and luggage larger than 56×36×23 cm outside; and **always use elevators—never escalators—with strollers**.",
+        "Carry every child's original physical passport, especially with Chimelong's transition to primary age-based ID verification for tickets purchased starting January 4, 2027.",
+        "Park strollers only in designated stroller bays outside theaters/rides and keep passports and valuables on your person."
+      ],
+      "pitfalls_or_warnings": [
+        "长隆官方明确严禁推婴儿车乘扶梯、严禁带露营车与儿童骑行行李箱入园。",
+        "2027 年 1 月 4 日起购票进入以年龄核验为主的新规则阶段，请务必在购票页仔细核对最新儿童免票与儿童票条款并带娃护照原件。"
+      ],
+      "structured_facts": {
+        "official_urls": [
+          "https://www.chimelong.com/zh/zh-park-science/notice/",
+          "https://www.chimelong.com/zh/oceankingdom/notice/"
+        ],
+        "typical_hours": {
+          "ocean_kingdom": "~10:00-21:00",
+          "spaceship_park": "~10:00-18:00"
+        },
+        "stroller_rules": {
+          "max_dimensions_cm": {
+            "length": 110,
+            "width": 80
+          },
+          "escalators_strictly_forbidden": true,
+          "prohibited": [
+            "Camping wagons / pull-carts",
+            "Ride-on suitcases",
+            "Tricycles / skateboards",
+            "Luggage > 56x36x23cm"
+          ]
+        },
+        "ticket_policy_update": "Tickets purchased starting 2027-01-04 rely primarily on age verification with official ID/passport (free tier historically under age 3 or under 1.0m, 1 per paying adult)"
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/zh/zh-park-science/notice/",
+          "publisher": "Chimelong Spaceship Park Zhuhai (Official)",
+          "tier": "S1",
+          "excerpt": "Official notice specifying 110cm x 80cm stroller limit, strict ban on wagons/ride-on suitcases, mandatory elevator use (no strollers on escalators), and luggage > 56x36x23cm ban."
+        },
+        {
+          "url": "https://www.chimelong.com/zh/oceankingdom/notice/",
+          "publisher": "Chimelong Ocean Kingdom Zhuhai (Official)",
+          "tier": "S1",
+          "excerpt": "Official park entry notice covering outside food restrictions (baby food/water allowed), prohibited carts/drones/tripods, and turnstile entry."
+        },
+        {
+          "url": "https://www.chimelong.com/zh/zh-park-science/",
+          "publisher": "Chimelong Spaceship Park Zhuhai (Official)",
+          "tier": "S1",
+          "excerpt": "Official Spaceship Park visitor hours and indoor marine/attraction overview."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ticket_policy_update"
+      ]
+    },
+    {
+      "id": "experiences.family.china-child-ticket-height-vs-age-guide",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_ticketing_rules",
+      "cities": [
+        "nationwide",
+        "beijing",
+        "shanghai",
+        "chengdu",
+        "guangzhou",
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "中国亲子景区“身高 vs 年龄”儿童票总对照表与儿童护照随身铁律",
+      "title_en": "China Attractions Child Ticket Matrix (Height vs. Age Dual Rules) & Carrying Kids' Original Passports",
+      "summary_zh": "外籍家长带娃游中国最容易踩坑的是“身高制”与“年龄制”并存的票务差异：高铁 12306、上海迪士尼和北京环球影城已全面实行**纯年龄制**（看护照出生日期，不论孩子多高）；而公立博物馆、熊猫基地与部分传统景区多实行**年龄与身高双轨就宽原则**（如 6岁以下或 1.3m 以下免票，中国科技馆宽至 8岁或 1.3m 以下）。此外，几乎所有实名制场馆即使对幼童免票，也要求**提前预约 0 元票并随身携带孩子本人的实体护照原件**。",
+      "summary_en": "Foreign families in China often trip over China's mix of **age-only** vs. **dual age/height** child ticket rules: China Railway (12306), Shanghai Disney Resort, and Universal Beijing Resort are **strictly age-based** (measured by passport birthdate regardless of height), whereas state museums and panda bases commonly apply **dual 'age OR height' thresholds** (e.g., <= age 6 or <= 1.3m free at Chengdu Panda Base and Shanghai Natural History/Astronomy Museums; <= age 8 or <= 1.3m at Beijing CSTM). Across almost all real-name venues, **even free infants/toddlers need a 0-RMB reservation and must carry their own physical passport**.",
+      "applicability": {
+        "who": "所有带 0–14 岁儿童赴华旅游的家庭",
+        "when": "全年适用；购票前逐个场馆核对最新政策（尤其 2027 年长隆等乐园向年龄制过渡）",
+        "conditions": [
+          "切勿将儿童护照锁在酒店保险箱，每天出门必须全员携带护照原件"
+        ],
+        "limitations": [
+          "游乐设施的**安全乘骑身高线**（如 90cm/102cm/122cm/132cm）永远以穿鞋实测身高为准，与是否买了儿童票无关"
+        ]
+      },
+      "actionable_steps_zh": [
+        "速查核心场馆免票与儿童票门槛：高铁 12306（<6岁免票无座须申报 / 6–13岁优惠 / 14+成人）；上海迪士尼 & 北京环球（<3岁免 / 3–11岁儿童票）；成都熊猫基地/熊猫谷 & 上海自然/天文馆（<=6岁或<=1.3m免）；北京中国科技馆主展厅（<=8岁或<=1.3m免）；长隆（传统<1.0m或<3岁免、1.0–1.5m或3–11岁儿童票，2027年1月4日起新购票转向年龄核验）。",
+        "切记“免票≠免预约”：上海自然博物馆、上海天文馆、北京中国科技馆、上海迪士尼等场馆，必须为免票幼童一并在线预约 0 元名额。",
+        "高个子低龄外籍儿童利好：在实行“年龄或身高满足其一即可”或“纯年龄制”的场馆，即使 5 岁孩子身高超过 1.3 米，出示护照证明年龄仍可享受对应免票或优惠！",
+        "给每个家庭成员备齐防水护照套，每次出酒店前逐本清点全员护照原件。"
+      ],
+      "actionable_steps_en": [
+        "Reference key official tiers: China Railway 12306 (<6 free lap-child must be declared, 6–13 discount, 14+ adult); Shanghai Disney & Universal Beijing (<3 free, 3–11 child ticket); Chengdu Panda Base/Valley & Shanghai Natural History/Astronomy (<=6 yrs or <=1.3m free); Beijing CSTM Main Hall (<=8 yrs or <=1.3m free); Chimelong (<1.0m or <3 free, 1.0–1.5m or 3–11 child, transitioning to age verification from Jan 4, 2027).",
+        "Remember 'Free != No Reservation': Shanghai Natural History Museum, Shanghai Astronomy Museum, Beijing CSTM, and Shanghai Disney still require advance 0-RMB passport registration for free toddlers.",
+        "Benefit for tall young kids: at age-based or 'age OR height' venues, showing your child's passport birthdate guarantees the age-eligible tier even if they exceed the Chinese height bar.",
+        "Keep every family member's physical passport in your daypack every day—never leave kids' passports in the hotel safe."
+      ],
+      "pitfalls_or_warnings": [
+        "漏给免票娃约 0 元票或漏带孩子护照原件，是在华亲子游被景区/高铁拦在门外的头号原因。",
+        "切勿把“儿童购票年龄门槛”与“过山车安全身高门槛”混淆，游乐项目安全杆只认实测身高。"
+      ],
+      "structured_facts": {
+        "policy_matrix": [
+          {
+            "venue": "China Railway (12306)",
+            "basis": "Age only",
+            "free": "<6 (lap, must declare, 1 per adult)",
+            "child": "6-13 discount; 14+ adult"
+          },
+          {
+            "venue": "Shanghai Disney Resort",
+            "basis": "Age only",
+            "free": "<3 (passport registration required)",
+            "child": "3-11 inclusive"
+          },
+          {
+            "venue": "Universal Beijing Resort",
+            "basis": "Age only",
+            "free": "<3 (bring passport)",
+            "child": "3-11 inclusive"
+          },
+          {
+            "venue": "Chengdu Panda Base / Panda Valley",
+            "basis": "Age OR height",
+            "free": "<6 OR <1.3m (bring passport)",
+            "child": "Students discounted with ID"
+          },
+          {
+            "venue": "Shanghai Natural History & Astronomy Museums",
+            "basis": "Age OR height",
+            "free": "<=6 OR <=1.3m (0-RMB reservation mandatory)",
+            "child": "Concession above threshold"
+          },
+          {
+            "venue": "China Science & Technology Museum (Beijing)",
+            "basis": "Age OR height",
+            "free": "<=8 OR <=1.3m (0-RMB reservation mandatory, max 3/adult)",
+            "child": "Concession under 18"
+          },
+          {
+            "venue": "Chimelong Resorts (GZ/ZH)",
+            "basis": "Dual -> Age-based (from 2027-01-04)",
+            "free": "<3 OR <1.0m (1 per paying adult)",
+            "child": "3-11 OR 1.0-1.5m"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.12306.cn/en/faq.html",
+          "publisher": "China Railway 12306 (Official)",
+          "tier": "S1",
+          "excerpt": "Official age-based railway child ticket brackets: under 6 free without seat, 6 to under 14 discount, 14+ adult."
+        },
+        {
+          "url": "https://www.shanghaidisneyresort.com/en/announcement/new-standard-and-others-pricing-policy",
+          "publisher": "Shanghai Disney Resort (Official)",
+          "tier": "S1",
+          "excerpt": "Official age-based child admission policy: under 3 free, ages 3-11 child ticket."
+        },
+        {
+          "url": "https://www.universalbeijingresort.com/en/news/341.html",
+          "publisher": "Universal Beijing Resort (Official)",
+          "tier": "S1",
+          "excerpt": "Official age-based child admission policy: under 3 free, ages 3-11 child ticket."
+        },
+        {
+          "url": "https://www.panda.org.cn/en/service/ticket/",
+          "publisher": "Chengdu Panda Base (Official)",
+          "tier": "S1",
+          "excerpt": "Official free admission threshold for children under age 6 or under 1.3m height."
+        },
+        {
+          "url": "https://cstm.cdstm.cn/ykfw/yygp/index.html",
+          "publisher": "China Science and Technology Museum (Official)",
+          "tier": "S1",
+          "excerpt": "Official free admission and mandatory reservation rule for children <= age 8 or <= 1.3m."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "experiences.family.stroller-metro-nursing-security-practical",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_accessibility",
+      "cities": [
+        "nationwide",
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-27",
+      "update_cadence": "semiannual",
+      "title_zh": "带推车与婴幼儿游华无障碍实操：地铁直梯、安检过机、商场母婴室与滴滴无安全座椅现状",
+      "title_en": "Traveling China with Strollers & Infants: Metro Elevators, X-Ray Security, Mall Nursing Rooms & DiDi Reality",
+      "summary_zh": "基于大量海外带娃旅客实测反馈：中国一线城市现代商场母婴室（母婴室 Muyingshi）设施极佳、干净且常配温水与尿布台；但地铁站每站必过安检、无障碍直梯有时绕路或排队较久，且普通滴滴网约车几乎不配备儿童安全座椅。因此最省心的装备组合是**“可单手秒折叠的轻量登机伞车（如 Yoyo/Butterfly 级别）+ 婴儿背带”**，遇到长城、古镇石阶或山地景区直接切换背带。",
+      "summary_en": "Traveler consensus across China's Tier-1 cities highlights both big wins and real friction for parents with infants: mid-to-upscale Chinese shopping malls have remarkably clean, well-equipped nursing/baby-care rooms (母婴室), while metro stations require bag X-ray checks at every entrance, elevators can be tucked away with queues, and standard DiDi cars rarely carry child car seats. The gold-standard gear setup is a **compact one-hand-fold travel stroller (e.g., Yoyo/Butterfly class) paired with a baby carrier** for stairs, old towns, and mountain parks.",
+      "applicability": {
+        "who": "携带 0–4 岁婴幼儿及推车赴华旅行的外籍家庭",
+        "when": "全年适用",
+        "conditions": [
+          "随身携带可快速拆卸的妈咪包以便安检过机",
+          "如极度依赖特定品牌奶粉或敏感肌纸尿裤，建议自带足量（主流大城市商超如山姆/屈臣氏虽易买到常规品牌但未必有海外同款）"
+        ],
+        "limitations": [
+          "普通滴滴与出租车极少配婴儿安全座椅；如必须使用安全座椅，需提前预订专业亲子包车服务或自带便携式增高垫/轻便座椅",
+          "中国公共场合敞开哺乳较少见，建议用哺乳巾或优先寻找附近大商场/交通枢纽母婴室"
+        ]
+      },
+      "actionable_steps_zh": [
+        "装备选型：带一台**单手一键折叠轻便旅行伞车**（切勿带欧美重型大轮越野推车！），并额外备一条舒适婴儿背带用于长城、石板古镇、熊猫谷山坡或地铁无电梯出口。",
+        "过地铁与高铁安检：提前将推车挂袋卸下准备过 X 光机；若车内宝宝醒着通常须抱出折叠推车过机，若宝宝熟睡可礼貌示意安检员，多数站点安检员会改为人工手检推车而让你抱娃或推车走侧通道。",
+        "找直梯与母婴室：在地铁站认准轮椅/直梯标识（中文“无障碍电梯”）；在外急需喂奶或换尿布，直接就近步入任何中高端大型购物中心找“母婴室（Muyingshi）”，通常整洁免费且配热水机。",
+        "善用短途滴滴减负：携带婴儿车加背包换乘多条地铁极耗精力，大城市非高峰时段用支付宝/微信内英文版滴滴直达门口往往便宜又省力（若需儿童安全座椅则须提前约专车/包车）。"
+      ],
+      "actionable_steps_en": [
+        "Pack an ultra-light **one-hand-fold travel stroller** (skip bulky full-size prams) plus a baby carrier for stair-heavy sights like the Great Wall, ancient towns, or hilly parks.",
+        "At metro, rail, and attraction X-ray checkpoints, keep diaper bags easy to unclip for the belt; expect to fold empty strollers through X-ray, though guards often manually wand/inspect strollers if a baby is asleep.",
+        "For clean diaper changes and nursing, duck into the nearest mid-to-upscale shopping mall and follow signs for the **Baby Care / Nursing Room (母婴室)**—most provide changing tables, private chairs, and hot water dispensers.",
+        "Use DiDi when multi-line metro transfers with a stroller get exhausting, noting that standard rideshare cars do not provide baby car seats (pre-book a private family transfer if a car seat is mandatory for you)."
+      ],
+      "pitfalls_or_warnings": [
+        "绝不要把重型美式双人越野推车带进中国地铁早晚高峰——既难挤进无障碍电梯，也常在迪士尼/长隆超出 110×80cm 红线。",
+        "路人（尤其友善长辈）看到可爱外国宝宝常会微笑招手或想轻摸脸颊/合影，如不希望接触可直接礼貌摆手微笑避开。"
+      ],
+      "structured_facts": {
+        "recommended_gear": [
+          "Compact one-hand-fold travel stroller (<=110x80cm)",
+          "Soft baby carrier for stairs/old towns",
+          "Lightweight nursing cover"
+        ],
+        "mall_nursing_rooms_quality": "High in Tier-1/Tier-2 malls (look for 母婴室)",
+        "standard_didi_car_seats_available": false,
+        "security_check_norm": "Every metro, train station, and major attraction screens bags; strollers folded for X-ray or manually inspected"
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1he1qie/traveling_to_china_in_feb_with_baby/",
+          "publisher": "Reddit (r/travelchina)",
+          "tier": "S3",
+          "excerpt": "Parent trip reports highlighting compact travel strollers, baby carriers for stairs, friendly locals, and carrying nursing covers."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1g7musk/is_shanghai_baby_friendly/",
+          "publisher": "Reddit (r/travelchina)",
+          "tier": "S3",
+          "excerpt": "Details clean mall nursing rooms (Muyingshi), metro elevator queues, stroller X-ray security checks, and switching to DiDi for convenience."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "experiences.family.china-railway-12306-child-tickets",
+      "domain": "experiences_nightlife_family",
+      "subtopic": "family_transit",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "中国高铁（12306）亲子儿童票官方年龄规则：6岁以下免票须申报、6–13岁优惠票与儿童护照人工检票",
+      "title_en": "China High-Speed Rail (12306) Official Age-Based Child Ticket Rules & Foreign Passport Boarding",
+      "summary_zh": "自 2023 年 1 月 1 日起，中国铁路 12306 全面按**乘车当日周岁年龄**而非身高划分儿童票：**未满 6 周岁**每名购票成人可免费携带 1 名不单独占座的儿童（须在 12306 订单中关联儿童护照提前申报“免费乘车儿童”，超出 1 名或需单独占座则须购儿童优惠票）；**年满 6 周岁且未满 14 周岁**购买儿童优惠票（二等座/一等座一般约成人公布票价 5 折并占独立座位）；**年满 14 周岁**购全价成人票。所有儿童（含免票婴儿）均须登记本人实体护照原件并在车站走人工通道核验进站。",
+      "summary_en": "Since January 1, 2023, China Railway (12306) applies strictly **age-based** child ticket rules calculated on the travel date: **under age 6** travels free (1 per ticketed adult, sharing the adult's seat/lap—**must be declared in advance** linked to the child's own passport; extra under-6 kids or a dedicated seat require a discounted child ticket); **ages 6 to under 14** purchase a Child Discount Ticket (typically ~50% off standard Second/First Class seat fares with their own seat); and **age 14+** pays full adult fare. Every child—even a free infant—must travel with their own physical passport.",
+      "applicability": {
+        "who": "乘坐中国高铁/动车跨城旅行的亲子外籍家庭",
+        "when": "全年适用（春运、五一、国庆及暑期建议开票即买，确保一家人选到相邻连座）",
+        "conditions": [
+          "即使是免费乘车的婴儿，也必须用宝宝本人的护照号单独添加为乘车人并提交免费乘车申报",
+          "儿童票须与同行成人车次、日期、席别一致且到站不得远于成人"
+        ],
+        "limitations": [
+          "商务座或高速动卧儿童优惠比例略高于5折（如约7–8折），以 12306 实际结算页为准",
+          "部分高铁站自助闸机识别外籍护照灵敏度不一，带娃过闸建议直接走人工核验通道"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在官方英文版 **Railway 12306** App（或 Trip.com）中将所有家庭成员（含 6 岁以下免票宝宝）逐一按护照信息页添加至“常用乘车人（My Passengers）”。",
+        "按乘车当日年龄购票：6–13 岁直接选“Child”优惠票随成人订单一并下单；14 岁及以上选成人票。",
+        "带 6 岁以下免费儿童：先完成成人车票支付，随后立即在 12306 订单管理页点击**“免费乘车儿童申报（Register Free Child）”**绑定孩子护照；若未提前线上申报，开车前须到车站人工售票窗补办，切勿直接裸奔进站。",
+        "乘车日提前至少 40–60 分钟到达高铁站，备齐全员实体护照原件，过实名验证与检票闸机时优先直接走向带工作人员值守的**人工通道（Manual Channel）**，快速高效且方便推折叠婴儿车通过。"
+      ],
+      "actionable_steps_en": [
+        "Add every family member—including under-6 infants—under 'My Passengers' in the official English Railway 12306 app (or Trip.com) using each person's exact foreign passport details and birth date.",
+        "Select Child Discount tickets for children aged 6–13 and Adult tickets for ages 14+ when checking out together so seats are grouped.",
+        "For one free child under 6 sharing your seat, purchase the adult ticket first, then immediately select **'Register Free Child'** in your 12306 order management menu linked to the child's passport (if you forget, visit the station ticket counter before boarding).",
+        "Arrive 40–60 minutes early with every physical passport and head straight to the **staffed manual lane** at ID checks and boarding gates for smooth passport verification and stroller clearance."
+      ],
+      "pitfalls_or_warnings": [
+        "最容易遗漏步骤：买了大人票却忘了在 12306 订单里给 6 岁以下宝宝提交“免费儿童申报”，到了实名进站口会卡住并被迫临时跑去售票厅排队补登记！",
+        "切勿在 12306 上把宝宝名字挂在父母护照号下面——每个婴儿都必须使用自己的独立护照号。"
+      ],
+      "structured_facts": {
+        "official_url": "https://www.12306.cn/en/faq.html",
+        "policy_effective_since": "2023-01-01",
+        "basis": "age_on_travel_date",
+        "age_tiers": {
+          "under_6": "Free without separate seat (max 1 per paying adult; advance passport declaration mandatory); extra kids or own seat need child discount ticket",
+          "age_6_to_under_14": "Child discount ticket (~50% off adult 2nd/1st class fare with dedicated seat)",
+          "age_14_and_over": "Full adult ticket"
+        },
+        "own_physical_passport_required_for_infants": true,
+        "recommended_gate_lane": "Staffed manual channel"
+      },
+      "sources": [
+        {
+          "url": "https://www.12306.cn/en/faq.html",
+          "publisher": "China Railway 12306 (Official)",
+          "tier": "S1",
+          "excerpt": "Official 12306 English FAQ establishing age-based child ticket brackets: under 6 free without seat, 6 to under 14 child discount, 14+ adult."
+        },
+        {
+          "url": "https://govt.chinadaily.com.cn/s/202501/20/WS678db121498eec7e1f72da92/tips-for-high-speed-train-travel-with-children.html",
+          "publisher": "China Daily Government Portal",
+          "tier": "S2",
+          "excerpt": "Official summary reminding parents to declare free children under age 6 in advance on 12306 or at the station counter."
+        },
+        {
+          "url": "https://www.highspeed.mtr.com.hk/en/ticket/ticket-type.html",
+          "publisher": "MTR High Speed Rail (Official)",
+          "tier": "S1",
+          "excerpt": "Confirms cross-boundary and mainland HSR child ticket age thresholds and discounted seat entitlement."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

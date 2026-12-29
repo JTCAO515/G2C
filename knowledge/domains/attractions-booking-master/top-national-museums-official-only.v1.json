@@ -1,0 +1,1610 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "kb20-top-national-museums-official-only",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "booking_rules.museum.sanxingdui-museum",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "deyang",
+        "guanghan",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "三星堆博物馆提前5天20:00放票、全年除除夕外无周一闭馆与入境护照专道规则",
+      "title_en": "Sanxingdui Museum 5-Day 20:00 Drop, Open Mondays & Official Inbound Passport Channel Rules",
+      "summary_zh": "三星堆博物馆实行官方独家实名预约（未授权任何第三方代售门票或讲解票），提前5天于每日20:00准时释放日间票与延时票（黄金周/小长假提前5天一次性放出）。全馆仅每年除夕闭馆一天，周一正常开放！外籍及港澳台入境旅客须通过官网 sxd.cn 或官方微信小程序的「入境游客购票通道」用护照实名购票，当日携护照原件核验入馆。",
+      "summary_en": "Sanxingdui Museum operates official-only real-name booking (no authorized third-party agents for tickets or guides). Daytime and extended-hours tickets release 5 days ahead at 20:00 CST daily (holiday quotas release all at once 5 days ahead). Unlike most Chinese museums, it stays OPEN on Mondays (closing only on Lunar New Year's Eve). Foreign visitors use the dedicated 'Inbound Visitor Ticket Channel' on sxd.cn or the official WeChat mini-program with original passports.",
+      "applicability": {
+        "who": "所有散客及持外籍护照/港澳台证件入境旅客",
+        "when": "全年开放（仅除夕闭馆一天，周一照常开放）；陈列馆08:30-18:00（17:00停检），修复馆09:00-18:00；暑期及节假日设延时夜场至20:00（17:00-18:00检票）",
+        "conditions": [
+          "仅限官方微信小程序「三星堆博物馆」、官网 sxd.cn 或官方抖音号购票",
+          "外籍护照须走官方「入境游客购票通道」实名下单并携带护照原件核验"
+        ],
+        "limitations": [
+          "延时票不含修复馆（三号馆）夜间开放",
+          "周末、寒暑假及节假日20:00放票后数分钟内常售罄"
+        ]
+      },
+      "actionable_steps_zh": [
+        "参观日前5天于北京时间 19:55 前登录「三星堆博物馆」官方微信小程序或 sxd.cn，进入「入境游客购票通道」预先录好护照姓名与护照号。",
+        "20:00 准点抢购上午场或下午场门票（暑期/小长假若日间票售罄，可改抢延时票）。",
+        "参观当日携带下单护照原件抵达广汉三星堆博物馆（成都东站高铁至广汉北站约18分钟），按预约时段检票入馆。"
+      ],
+      "actionable_steps_en": [
+        "5 days before your visit, open the official '三星堆博物馆' WeChat mini-program or sxd.cn before 19:55 CST and pre-fill passport info under the Inbound Visitor Ticket Channel.",
+        "Book your morning or afternoon slot promptly at 20:00 CST (or try extended evening slots during summer/holidays).",
+        "Bring your original passport to Sanxingdui Museum in Guanghan (18 min by HSR from Chengdu East to Guanghan North) and enter during your booked time window."
+      ],
+      "pitfalls_or_warnings": [
+        "馆方严正声明未授权任何第三方平台销售门票或官方讲解票，警惕高价代抢与所谓「含票讲解团」。",
+        "不要误以为三星堆周一闭馆——它仅除夕闭馆，是成都周边周一最稳妥的顶级博物馆行程。"
+      ],
+      "structured_facts": {
+        "venue_slug": "deyang.sanxingdui-museum",
+        "name": {
+          "zh": "三星堆博物馆",
+          "en": "Sanxingdui Museum"
+        },
+        "city": {
+          "zh": "广汉（德阳 / 成都周边）",
+          "en": "Guanghan (Deyang / near Chengdu)"
+        },
+        "aliases": [
+          "三星堆",
+          "三星堆新馆",
+          "Sanxingdui"
+        ],
+        "requirement": "required",
+        "window_days": 5,
+        "release_time": "20:00",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "dedicated_inbound_channel_passport_verify",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "annual_closure_days": [
+          "lunar_new_years_eve"
+        ],
+        "official_channel": {
+          "name_zh": "三星堆博物馆官网（sxd.cn）/ 微信小程序「三星堆博物馆」",
+          "name_en": "Sanxingdui Museum Official Site (sxd.cn) & WeChat Mini-Program",
+          "url": "https://www.sxd.cn/Guide?classify=100&type=102",
+          "wechat_mini_program": "三星堆博物馆"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "陈列馆 08:30-18:00（17:00停止检票）；修复馆 09:00-18:00；除夕闭馆一天，周一正常开放",
+        "ticket_price_cny": null,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.sxd.cn/Guide?classify=100&type=102",
+          "publisher": "三星堆博物馆官网",
+          "tier": "S1",
+          "excerpt": "每日20:00放票，提前5天预约日间票与延时票；除夕闭馆一天，周一正常开放；特设「入境游客购票通道」，未授权任何第三方代售门票或讲解票。"
+        },
+        {
+          "url": "https://www.sxd.cn/detail?id=242",
+          "publisher": "三星堆博物馆官网",
+          "tier": "S1",
+          "excerpt": "三星堆博物馆官方实名制票务公告与入馆须知。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ticket_price_cny",
+        "extended_hours_seasonal_dates"
+      ]
+    },
+    {
+      "id": "booking_rules.museum.henan-museum",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "zhengzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "河南博物院官方免费实名预约、17:00/14:00分批放票与护照人工通道规则",
+      "title_en": "Henan Museum Official Free Real-Name Booking, 17:00/14:00 Drops & Passport Manual Lane Rules",
+      "summary_zh": "河南博物院常设展免费但须提前通过官方微信公众号或 chnmus.net 实名预约，禁止第三方代约。常规日间票提前3-5天于每日17:00放票；试行延时开放期间（周二至周日延至20:30，19:30停止入馆），17:00-20:30延时票提前2天于每日14:00单独放票。每周一闭馆（法定节假日除外）。外籍旅客凭护照线上预约后须携原件走人工通道核验入馆。",
+      "summary_en": "Henan Museum offers free permanent galleries with mandatory official-only real-name booking via its WeChat account or chnmus.net. Regular slots open 3-5 days ahead at 17:00 CST daily; during trial extended evening hours (until 20:30, last entry 19:30), 17:00-20:30 evening slots open 2 days ahead at 14:00 CST. Closed Mondays (except public holidays). Foreign visitors book with passport details and enter via the manual verification lane with original passports.",
+      "applicability": {
+        "who": "所有散客及持外籍护照/港澳台证件/外国人永久居留证观众",
+        "when": "周二至周日开放（每周一闭馆，法定节假日除外）",
+        "conditions": [
+          "须通过「河南博物院」官方微信公众号或官网 chnmus.net 免费实名预约",
+          "外籍护照预约成功后须携带护照原件经人工通道核验入馆"
+        ],
+        "limitations": [
+          "延时开放（延至20:30）属试行/阶段性安排，出发前须查 chnmus.net 最新公告",
+          "华夏古乐演出等馆内特色付费体验需另行抢购"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前3-5天于北京时间 17:00 登录「河南博物院」官方微信公众号，选择证件类型为「护照」并填写准确姓名与护照号抢约常设展门票。",
+        "若日间票约满，在试行延时开放期可提前2天于每日 14:00 抢约 17:00-20:30 延时时段。",
+        "参观当日携预约所用护照原件，按预约时段前往入口人工核验通道入馆。"
+      ],
+      "actionable_steps_en": [
+        "3-5 days ahead at 17:00 CST, book free admission on the official '河南博物院' WeChat account using 'Passport' as ID type.",
+        "If daytime slots sell out during extended-hours operations, try the 17:00-20:30 evening release at 14:00 CST two days ahead.",
+        "Bring your original passport on the day and use the manual verification lane during your reserved time slot."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿轻信黄牛或第三方平台高价打包票；基础展馆门票严格免费且仅官方发放。",
+        "周一闭馆（法定节假日除外），郑州行程切勿把河南博物院排在周一。"
+      ],
+      "structured_facts": {
+        "venue_slug": "zhengzhou.henan-museum",
+        "name": {
+          "zh": "河南博物院",
+          "en": "Henan Museum"
+        },
+        "city": {
+          "zh": "郑州",
+          "en": "Zhengzhou"
+        },
+        "aliases": [
+          "河南省博物馆",
+          "豫博",
+          "Henan Provincial Museum"
+        ],
+        "requirement": "required",
+        "window_days": 5,
+        "release_time": "17:00",
+        "evening_slot_release_time": "14:00",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_lane_passport_check",
+        "closed_weekdays": [
+          "monday"
+        ],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "河南博物院官网（chnmus.net）/ 微信公众号「河南博物院」",
+          "name_en": "Henan Museum Website (chnmus.net) & Official WeChat '河南博物院'",
+          "url": "https://www.chnmus.net/ch/service/index.html",
+          "wechat_mini_program": "河南博物院"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "周二至周日 09:00-20:30（试行延时，19:30停止入馆；非延时时段通常为09:00-17:00）；周一闭馆（法定节假日除外）",
+        "ticket_price_cny": 0,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.chnmus.net/ch/service/index.html",
+          "publisher": "河南博物院官网",
+          "tier": "S1",
+          "excerpt": "支持二代身份证、护照、港澳台通行证及外国人永久居留身份证五类有效证件实名预约，护照等非二代证须持原件走人工通道核验。"
+        },
+        {
+          "url": "https://www.chnmus.net/ch/information/notice/details.html?id=7400058784204197888",
+          "publisher": "河南博物院官网",
+          "tier": "S1",
+          "excerpt": "试行延时开放至20:30（19:30停止入馆），延时时段17:00-20:30提前2天每日14:00放票。"
+        },
+        {
+          "url": "https://www.chnmus.net/ch/institution/index.html",
+          "publisher": "河南博物院官网",
+          "tier": "S1",
+          "excerpt": "河南博物院官方门户与开闭馆基础信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "extended_hours_permanent_vs_trial_status",
+        "window_days_exact_3_vs_5"
+      ]
+    },
+    {
+      "id": "booking_rules.museum.hubei-provincial-museum",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "wuhan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "湖北省博物馆提前5天17:18放票与外籍护照官方免费预约规则",
+      "title_en": "Hubei Provincial Museum 5-Day 17:18 Drop & Foreign Passport Official Booking Rules",
+      "summary_zh": "湖北省博物馆实行免费全员实名分时预约，官方渠道为官网预约端 pcticket.hbww.org.cn 及「湖北省博物馆」微信公众号/小程序，严禁第三方收费代约。最多提前5天（含当天）于每日 17:18 准点放票（当日如有余票16:00前可约）；每周一（法定节假日除外）及除夕闭馆，常规09:00-17:00开放（16:00停入）。外籍旅客支持使用护照实名预约并携原件经人工通道核验入馆。",
+      "summary_en": "Hubei Provincial Museum (home to the Sword of Goujian and Zeng Hou Yi chime bells) requires free official-only real-name timed booking via pcticket.hbww.org.cn or its official WeChat account/mini-program. Tickets release up to 5 days ahead (including today) at exactly 17:18 CST daily. Closed Mondays (except public holidays) and Lunar New Year's Eve; regular hours 09:00-17:00 (last entry 16:00). Foreign visitors book with passport details and present original passports for manual verification.",
+      "applicability": {
+        "who": "所有散客及持外籍护照/港澳台证件/外国人永久居留证观众",
+        "when": "周二至周日 09:00-17:00（16:00停止入馆）；每周一（法定节假日除外）及除夕闭馆",
+        "conditions": [
+          "须提前最多5天（含当天）于每日17:18在官方渠道免费实名预约",
+          "外籍旅客须携带预约所用护照原件走人工核验通道入馆"
+        ],
+        "limitations": [
+          "编钟古乐演奏演出须在成功预约入馆门票后另行购票预约场次",
+          "节假日与周末17:18放票极易秒空"
+        ]
+      },
+      "actionable_steps_zh": [
+        "参观日前第4-5天于北京时间 17:15 前登录「湖北省博物馆」官方微信公众号或 pcticket.hbww.org.cn 预填护照信息。",
+        "17:18 准点刷新抢约免费入馆门票（如计划观看编钟演奏，入馆门票约妥后尽早加购演出场次）。",
+        "参观当日携带护照原件按预约时段到馆，经人工核验通道安检入馆。"
+      ],
+      "actionable_steps_en": [
+        "Pre-fill passport info on the official '湖北省博物馆' WeChat account or pcticket.hbww.org.cn before 17:15 CST, 5 days ahead (inclusive of visit day).",
+        "Grab your free admission slot promptly at 17:18 CST (and separately book the chime-bell concert if desired).",
+        "Bring your original passport during your booked slot and enter through the manual verification lane."
+      ],
+      "pitfalls_or_warnings": [
+        "放票时间是独特的 17:18（不是整点17:00或18:00），设闹钟务必精确到17:15。",
+        "切勿在第三方渠道购买所谓「省博代抢免排队票」，馆方全员免费官方预约。"
+      ],
+      "structured_facts": {
+        "venue_slug": "wuhan.hubei-provincial-museum",
+        "name": {
+          "zh": "湖北省博物馆",
+          "en": "Hubei Provincial Museum"
+        },
+        "city": {
+          "zh": "武汉",
+          "en": "Wuhan"
+        },
+        "aliases": [
+          "鄂博",
+          "湖北博物馆",
+          "Hubei Museum"
+        ],
+        "requirement": "required",
+        "window_days": 5,
+        "release_time": "17:18",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_lane_passport_check",
+        "closed_weekdays": [
+          "monday"
+        ],
+        "open_on_public_holidays": true,
+        "annual_closure_days": [
+          "lunar_new_years_eve"
+        ],
+        "official_channel": {
+          "name_zh": "湖北省博物馆官方预约网（pcticket.hbww.org.cn）/ 微信公众号「湖北省博物馆」",
+          "name_en": "Hubei Provincial Museum Official Booking Site & WeChat Account",
+          "url": "https://pcticket.hbww.org.cn/",
+          "wechat_mini_program": "湖北省博物馆"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "周二至周日 09:00-17:00（16:00停止入馆）；周一（法定节假日除外）及除夕闭馆",
+        "ticket_price_cny": 0,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://pcticket.hbww.org.cn/",
+          "publisher": "湖北省博物馆官方预约系统",
+          "tier": "S1",
+          "excerpt": "湖北省博物馆免费实名预约唯一官方网页入口，周一（法定节假日除外）及除夕闭馆，周二至周日09:00-17:00开放（16:00停止入馆）。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "chime_bell_performance_ticket_price_cny",
+        "holiday_night_opening_schedule"
+      ]
+    },
+    {
+      "id": "booking_rules.museum.hunan-museum",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "changsha"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "湖南博物院（湖南省博物馆）20:00官方放票、爽约90天限制与护照核验规则",
+      "title_en": "Hunan Museum 20:00 Official Ticket Drop, 90-Day No-Show Penalty & Passport Rules",
+      "summary_zh": "湖南博物院基本陈列（含马王堆汉墓陈列）免费但全员强制官方实名分时预约，现场不设售票窗口，官方渠道为「湖南博物院」微信公众号、官方支付宝小程序及官网 hnmuseum.com。每日20:00放票（提前7天不含当天，部分阶段公告曾为提前5-7天，建议提前7天起即20:00关注）；每日23:00-次日01:00系统维护。周一闭馆（法定节假日顺延）。外籍护照须在线实名预约并携原件经人工通道核验；爽约或参观当日退票累计3次将被限制预约90天。",
+      "summary_en": "Hunan Museum (Mawangdui Han Tombs) offers free permanent galleries requiring official-only timed real-name booking (no walk-up tickets) via its WeChat account, Alipay mini-program, or hnmuseum.com. New tickets release daily at 20:00 CST up to 7 days ahead (system maintenance runs 23:00-01:00). Closed Mondays (postponed if Monday is a public holiday). Foreign passport holders bring original passports to the manual lane; 3 no-shows or same-day cancellations trigger a 90-day booking ban.",
+      "applicability": {
+        "who": "所有散客（含14周岁及以下未成年人由成人代约）及外籍持护照/港澳台证件旅客",
+        "when": "周二至周日 09:00-17:00（16:00停止入馆）；每周一闭馆（法定节假日顺延）",
+        "conditions": [
+          "仅限官方微信公众号、官方支付宝小程序或 hnmuseum.com 预约",
+          "外籍护照预约成功后须携带护照原件（不接受照片或复印件）经人工通道核验",
+          "未满14周岁儿童须由已预约成人代约，每名成人最多携2名儿童"
+        ],
+        "limitations": [
+          "爽约或当日退票累计3次将在90天内被禁止预约，行程有变须提前退票",
+          "特展可能另行收费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前7天于北京时间 19:55 前在「湖南博物院」微信公众号或官方支付宝小程序中预存护照姓名与护照号（避开23:00-01:00维护时段）。",
+        "20:00 准点抢约免费基本陈列门票；若无法按时参观务必在参观日前或规定截止前取消退票以免计入爽约。",
+        "参观当日携带预约所用护照原件（不可仅凭电子照片）到馆走人工通道核验入馆。"
+      ],
+      "actionable_steps_en": [
+        "Pre-save passport details in the official '湖南博物院' WeChat account or Alipay mini-program before 19:55 CST, 7 days ahead (avoiding 23:00-01:00 maintenance).",
+        "Book your free permanent-exhibition slot promptly at 20:00 CST; cancel ahead of time if plans change to avoid the 3-strike 90-day ban.",
+        "Bring your original physical passport (photos/copies are rejected) to the manual verification lane on visit day."
+      ],
+      "pitfalls_or_warnings": [
+        "湖南博物院是全国抢票难度最高的省级博物馆之一，切勿轻信收费代抢，基本陈列门票严格免费。",
+        "切勿在周一下午或未预约状态下直接前往现场，现场无临时排队入馆通道。"
+      ],
+      "structured_facts": {
+        "venue_slug": "changsha.hunan-museum",
+        "name": {
+          "zh": "湖南博物院（湖南省博物馆）",
+          "en": "Hunan Museum"
+        },
+        "city": {
+          "zh": "长沙",
+          "en": "Changsha"
+        },
+        "aliases": [
+          "湖南省博物馆",
+          "湘博",
+          "马王堆汉墓博物馆",
+          "Hunan Provincial Museum"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": "20:00",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_lane_passport_check",
+        "closed_weekdays": [
+          "monday"
+        ],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "湖南博物院官网（hnmuseum.com）/ 微信公众号及支付宝小程序「湖南博物院」",
+          "name_en": "Hunan Museum Website (hnmuseum.com), Official WeChat & Alipay Mini-Program",
+          "url": "https://www.hnmuseum.com/",
+          "wechat_mini_program": "湖南博物院"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "周二至周日 09:00-17:00（16:00停止入馆）；每周一闭馆（法定节假日顺延）",
+        "ticket_price_cny": 0,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.hnmuseum.com/",
+          "publisher": "湖南博物院官网",
+          "tier": "S1",
+          "excerpt": "湖南博物院官方门户，提供官方实名预约指引与开闭馆公告。"
+        },
+        {
+          "url": "https://wwj.hunan.gov.cn/wwj/c100310/c100311/202307/t20230725_29409780.html",
+          "publisher": "湖南省文物局官网",
+          "tier": "S1",
+          "excerpt": "湖南博物院实行官方实名制免费分时预约，提前预填身份信息于放票时刻准时预约。"
+        },
+        {
+          "url": "https://m.voc.com.cn/xhn/news/202504/28896987.html",
+          "publisher": "华声在线（湖南官方媒体）",
+          "tier": "S2",
+          "excerpt": "湖南博物院官方微信公众号、支付宝小程序实名预约规则与携带有效证件原件核验入馆说明。"
+        }
+      ],
+      "conflicts": [
+        "不同阶段指南中预售窗口分别提及提前7天（不含当天）与提前5天（含当天），均于20:00放票；建议按7天窗口提前关注官方小程序日历。"
+      ],
+      "needs_recheck_fields": [
+        "window_days_5_vs_7_current_setting",
+        "holiday_extended_hours"
+      ]
+    },
+    {
+      "id": "booking_rules.museum.nanjing-museum",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "nanjing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "南京博物院提前7天18:00全量放票与外籍护照历史馆人工窗口核验规则",
+      "title_en": "Nanjing Museum 7-Day 18:00 Release & Foreign Passport History-Hall Manual Desk Rules",
+      "summary_zh": "南京博物院实行全员实名制免费预约（不设现场直接领票），官方小程序「南京博物院」提前7天（不含当日）于每日18:00一次性释放全部门票。分为上午场（09:00-13:00，首次入馆须13:00前）和下午场（12:00-16:00），错过时段谢绝入馆；每周一闭馆（法定节假日除外）。外籍护照及外国人永久居留证持有者须先在线实名预约，参观当日携护照原件及预约凭证前往「历史馆人工窗口」核验入馆。",
+      "summary_en": "Nanjing Museum mandates free official-only real-name booking via the '南京博物院' WeChat mini-program (no walk-up tickets), releasing all slots 7 days ahead (excluding today) at 18:00 CST daily. Entry splits strictly into morning (09:00-13:00) and afternoon (12:00-16:00) windows; late arrivals are refused. Closed Mondays (except public holidays). Foreign passport holders must book online first and present original passports plus booking confirmation at the History Hall Manual Desk.",
+      "applicability": {
+        "who": "所有散客及持外籍护照/港澳台证件/外国人永久居留证观众",
+        "when": "周二至周日 09:00-17:00（16:00停止入馆）；每周一全天闭馆（法定节假日除外）",
+        "conditions": [
+          "提前7天（不含当日）于每日18:00通过官方微信小程序「南京博物院」实名预约",
+          "持护照观众预约成功后，参观当日须携护照原件与预约凭证赴「历史馆人工窗口」核验"
+        ],
+        "limitations": [
+          "上午场必须在13:00前完成首次入馆，错过所约上下午场次无法入馆",
+          "爽约将触发违约限制预约权限（如7天内2次或30天内5次未履约）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "参观日前7天（不含当日）17:55 前登录微信小程序「南京博物院」，在常用联系人中预填外籍护照姓名与护照号。",
+        "18:00 准点抢约上午场（09:00-13:00）或下午场（12:00-16:00）免费门票。",
+        "参观当日携带护照原件及预约成功截图，按时段抵达南京博物院「历史馆人工窗口」完成人工核验后入馆。"
+      ],
+      "actionable_steps_en": [
+        "7 days ahead (excluding visit day), open the official '南京博物院' WeChat mini-program before 17:55 CST and pre-save passport details under frequent contacts.",
+        "Book your morning (09:00-13:00) or afternoon (12:00-16:00) slot promptly at 18:00 CST.",
+        "Bring your original passport and booking screenshot to the History Hall Manual Desk ('历史馆人工窗口') during your booked slot for check-in."
+      ],
+      "pitfalls_or_warnings": [
+        "南京博物院未授权第三方收费预约，严防付费代抢；且网页端已停用预约，须使用官方微信小程序。",
+        "切勿走错场次时间：约上午场若超过13:00抵达将无法入馆。"
+      ],
+      "structured_facts": {
+        "venue_slug": "nanjing.nanjing-museum",
+        "name": {
+          "zh": "南京博物院",
+          "en": "Nanjing Museum"
+        },
+        "city": {
+          "zh": "南京",
+          "en": "Nanjing"
+        },
+        "aliases": [
+          "南博",
+          "Nanjing Museum"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": "18:00",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_at_history_hall",
+        "closed_weekdays": [
+          "monday"
+        ],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信小程序「南京博物院」 / 官网 njmuseum.com",
+          "name_en": "Official WeChat Mini-Program '南京博物院' / njmuseum.com",
+          "url": "https://www.njmuseum.com/",
+          "wechat_mini_program": "南京博物院"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "周二至周日 09:00-17:00（16:00停止入馆）；每周一闭馆（法定节假日除外）",
+        "ticket_price_cny": 0,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.njmuseum.com/",
+          "publisher": "南京博物院官网",
+          "tier": "S1",
+          "excerpt": "南京博物院官方网站及官方参观服务入口。"
+        },
+        {
+          "url": "https://www.xhby.net/content/s669868a9e4b03f2293aa7e38.html",
+          "publisher": "新华报业网（江苏省官方权威媒体）",
+          "tier": "S2",
+          "excerpt": "南京博物院提前7天（不含当日）每日18:00一次性释放门票，分上午场（09:00-13:00）与下午场（12:00-16:00），持护照及永居证者须携原件与预约凭证至历史馆人工窗口核验。"
+        },
+        {
+          "url": "https://m.gmw.cn/2023-09/30/content_1303528970.htm",
+          "publisher": "光明网",
+          "tier": "S2",
+          "excerpt": "南京博物院外籍及港澳台观众持护照/通行证预约及历史馆人工窗口核验说明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "no_show_penalty_exact_threshold"
+      ]
+    },
+    {
+      "id": "booking_rules.museum.suzhou-museum-main",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "suzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "苏州博物馆本馆提前7天08:00官方免费预约与本馆/西馆防混淆规则",
+      "title_en": "Suzhou Museum (Main Branch) 7-Day 08:00 Official Free Booking & Main vs. West Branch Rules",
+      "summary_zh": "贝聿铭设计的苏州博物馆本馆实行免费全员实名分时预约，官方渠道为「苏州博物馆全预约」微信小程序及官网 szmuseum.com（未授权任何第三方收费代约）。提前7天（含当天）预约，系统服务及放票时段为每日08:00-23:00（本馆08:00起放票极快售罄）；每周一闭馆（法定节假日除外），周二至周日09:00-17:00（16:00停入）。外籍游客支持护照实名预约并携原件核验入馆。",
+      "summary_en": "I.M. Pei's Suzhou Museum (Main Branch) mandates free official-only timed booking via the '苏州博物馆全预约' WeChat mini-program or szmuseum.com (no third-party agents). Bookings open 7 days ahead (inclusive of today) when the system opens daily at 08:00 CST (service hours 08:00-23:00). Closed Mondays (except public holidays); open Tue-Sun 09:00-17:00 (last entry 16:00). Foreign passports are accepted online and verified in original form at entry.",
+      "applicability": {
+        "who": "所有散客及持外籍护照/港澳台证件入境旅客",
+        "when": "周二至周日 09:00-17:00（16:00停止入馆）；每周一闭馆（国家法定节假日除外）",
+        "conditions": [
+          "提前7天于每日08:00起通过官网 szmuseum.com 或「苏州博物馆全预约」小程序预约",
+          "务必区分「苏州博物馆本馆（姑苏区东北街）」与「苏州博物馆西馆（高新区）」",
+          "携预约所用护照原件核验入馆"
+        ],
+        "limitations": [
+          "本馆节假日及周末08:00开抢后数分钟内即约满，若未抢到可转约相距较远但余票宽松的苏博西馆"
+        ]
+      },
+      "actionable_steps_zh": [
+        "参观日前7天（含当天）于北京时间 07:55 前登录「苏州博物馆全预约」小程序或 szmuseum.com，预填护照信息。",
+        "08:00 准点抢约「苏州博物馆本馆」时段（若计划同日游隔壁拙政园，先锁苏博再配拙政园时段）。",
+        "参观当日携带护照原件按预约时段入馆核验。"
+      ],
+      "actionable_steps_en": [
+        "Before 07:55 CST, 7 days ahead (inclusive), open '苏州博物馆全预约' mini-program or szmuseum.com and pre-fill passport info.",
+        "Book the Main Branch ('本馆', not West Branch '西馆') promptly at 08:00 CST; lock this before booking adjacent Humble Administrator's Garden.",
+        "Bring your original passport to verify admission during your booked slot."
+      ],
+      "pitfalls_or_warnings": [
+        "馆方反复声明未授权任何第三方代预约平台，严禁购买付费代约或黄牛高价票。",
+        "苏博本馆与苏博西馆相距超过10公里，预约时切勿误点成西馆。"
+      ],
+      "structured_facts": {
+        "venue_slug": "suzhou.suzhou-museum-main",
+        "name": {
+          "zh": "苏州博物馆本馆",
+          "en": "Suzhou Museum (Main Branch)"
+        },
+        "city": {
+          "zh": "苏州",
+          "en": "Suzhou"
+        },
+        "aliases": [
+          "苏博本馆",
+          "苏州博物馆",
+          "I.M. Pei Museum"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": "08:00",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "direct_gate_or_manual_lane",
+        "closed_weekdays": [
+          "monday"
+        ],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "苏州博物馆官网（szmuseum.com）/ 微信小程序「苏州博物馆全预约」",
+          "name_en": "Suzhou Museum Official Website & WeChat Mini-Program '苏州博物馆全预约'",
+          "url": "https://www.szmuseum.com/News/Index/OpenGuide",
+          "wechat_mini_program": "苏州博物馆全预约"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "周二至周日 09:00-17:00（16:00停止入馆）；每周一闭馆（法定节假日除外）",
+        "ticket_price_cny": 0,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.szmuseum.com/News/Index/OpenGuide",
+          "publisher": "苏州博物馆官网",
+          "tier": "S1",
+          "excerpt": "本馆周二至周日09:00-17:00开放（16:00停入），周一闭馆（法定节假日除外），提前7天实名分时预约。"
+        },
+        {
+          "url": "https://www.szmuseum.com/Other/ReservationTip",
+          "publisher": "苏州博物馆官网",
+          "tier": "S1",
+          "excerpt": "预约系统每日08:00-23:00开放服务，支持提前7天（含当天）实名预约与有效证件核验。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "booking_rules.museum.shaanxi-history-museum-qinhan",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "xian",
+        "xianyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "陕西历史博物馆秦汉馆周二闭馆、平日免预约与高峰期官方预约规则",
+      "title_en": "Shaanxi History Museum Qin-Han Branch Tuesday Closure, Walk-In Policy & Peak Booking Rules",
+      "summary_zh": "陕西历史博物馆秦汉馆（位于西咸新区秦汉新城，与市区小寨东路本馆独立、门票互不通用）常规每周二闭馆（法定节假日除外，本馆则是周一闭馆，两馆错峰闭馆！）。常规平日实行刷有效身份证件直接免预约入馆（外籍持护照需经南门等指定人工窗口核验登记）；但法定节假日及超大客流高峰可能恢复「陕西历史博物馆」官方公众号提前5天（每日17:30放票）分时预约，行前务必复查当期公告。",
+      "summary_en": "Shaanxi History Museum's Qin-Han Branch (Xixian New Area, separate from the downtown Xiaozhai Main Branch with non-interchangeable tickets) closes on TUESDAYS (except public holidays—staggered against the Main Branch's Monday closure!). On regular non-peak days, visitors walk in free without advance reservation using valid ID (foreign passport holders verify at the manual desk such as South Gate); during peak holidays, official WeChat timed booking (5 days ahead at 17:30 CST) may be reinstated—always check official notices first.",
+      "applicability": {
+        "who": "所有散客及持外籍护照/外国人永久居留证/港澳台证件观众",
+        "when": "常规周三至次周一开放（每周二闭馆，法定节假日除外；部分惠民旺季可能临时取消周二闭馆）",
+        "conditions": [
+          "平日免预约携护照原件至人工窗口核验换取入馆凭证（持外国人永久居留身份证可直接刷证）",
+          "节假日高峰如恢复预约制，仅限通过官方微信公众号「陕西历史博物馆」选择「秦汉馆」预约"
+        ],
+        "limitations": [
+          "距西安市区较远（可乘地铁14号线至秦宫站换乘接驳），切勿与市区本馆混淆",
+          "本馆与秦汉馆门票严格互不通用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前1周查看「陕西历史博物馆」微信公众号及 sxhm.com，确认参观日秦汉馆是「免预约直接刷证入馆」还是「节假日预约制」（若需预约则提前5天于17:30抢票）。",
+        "合理利用错峰闭馆规则：周一市区本馆闭馆时可去秦汉馆，周二秦汉馆闭馆时去本馆。",
+        "参观当日携带护照原件（若为永居证可直接刷闸机），至秦汉馆人工窗口核验入馆。"
+      ],
+      "actionable_steps_en": [
+        "One week before visiting, check the official '陕西历史博物馆' WeChat account or sxhm.com to verify whether Qin-Han Branch is currently walk-in or holiday-reservation mode (5 days ahead at 17:30 CST if required).",
+        "Leverage staggered closures: visit Qin-Han Branch on Mondays when the downtown Main Branch is closed, and avoid Qin-Han on Tuesdays.",
+        "Bring your original passport (or PRC Permanent Resident ID for automated gates) and check in at the manual verification desk."
+      ],
+      "pitfalls_or_warnings": [
+        "秦汉馆闭馆日是周二（不是周一！），许多游客按惯例以为周二开馆结果吃闭门羹。",
+        "切勿误以为约到或去了秦汉馆就能进市区本馆，两馆完全独立且相距约1小时车程。"
+      ],
+      "structured_facts": {
+        "venue_slug": "xian.shaanxi-history-museum-qinhan",
+        "name": {
+          "zh": "陕西历史博物馆秦汉馆",
+          "en": "Shaanxi History Museum (Qin-Han Branch)"
+        },
+        "city": {
+          "zh": "西安（西咸新区）",
+          "en": "Xi'an (Xixian New Area)"
+        },
+        "aliases": [
+          "陕历博秦汉馆",
+          "秦汉馆",
+          "Shaanxi History Museum Qin-Han"
+        ],
+        "requirement": "walk_in_weekdays_required_holidays",
+        "window_days": 5,
+        "release_time": "17:30",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_exchange_passport_or_pr_card_gate",
+        "closed_weekdays": [
+          "tuesday"
+        ],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信公众号「陕西历史博物馆」 / 官网 sxhm.com",
+          "name_en": "'陕西历史博物馆' Official WeChat & sxhm.com",
+          "url": "https://www.sxhm.com/index.php",
+          "wechat_mini_program": "陕西历史博物馆"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "常规约 08:30-18:00 或 09:00-17:30（闭馆前1小时停止入馆，随淡旺季微调）；每周二闭馆（法定节假日除外）",
+        "ticket_price_cny": 0,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.sxhm.com/index.php",
+          "publisher": "陕西历史博物馆官网",
+          "tier": "S1",
+          "excerpt": "陕西历史博物馆本馆与秦汉馆官方门户与公告发布渠道。"
+        },
+        {
+          "url": "https://www.news.cn/20250330/c6f23d780f8b4001b5524e815fc1f346/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "陕西历史博物馆秦汉馆闭馆调整、免预约便利措施及官方公告报道。"
+        }
+      ],
+      "conflicts": [
+        "不同季节与节假日之间，秦汉馆在「刷证免预约」与「提前5天17:30预约」及「是否临时取消周二闭馆」之间存在动态切换，已标明出发前必查官方微信号。"
+      ],
+      "needs_recheck_fields": [
+        "current_holiday_reservation_mode",
+        "opening_hours_seasonal_exact"
+      ]
+    },
+    {
+      "id": "booking_rules.museum.luoyang-museum",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "luoyang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "洛阳博物馆 2026年10月19日起闭馆改造约一年重要公告与恢复后官方预约规则",
+      "title_en": "Luoyang Museum Year-Long Renovation Closure (From 2026-10-19) & Standard Official Booking Rules",
+      "summary_zh": "重要闭馆预警：根据河南省文旅厅及洛阳博物馆官方公告，因场馆基础设施与文保展陈整体更新改造，洛阳博物馆已于 2026年10月19日起所有区域暂停对外开放，预计闭馆改造周期约一年（覆盖2026年底至2027年大部分时段），期间暂停接待一切游客！计划访洛游客可改去正常开放的二里头夏都遗址博物馆、洛阳古墓博物馆或隋唐大运河文化博物馆。正常开放期实行官方免费提前3天07:00实名预约，周一闭馆，支持护照原件核验。",
+      "summary_en": "CRITICAL CLOSURE ALERT: Per official Henan Culture & Tourism and Luoyang Museum notices, ALL areas of Luoyang Museum closed for comprehensive infrastructure and exhibition upgrades starting 2026-10-19 for approximately one year (closed as of 2026-12-29; reopening date TBA). Travelers in Luoyang should pivot to open alternatives like Erlitou Site Museum, Luoyang Ancient Tombs Museum, or Sui-Tang Grand Canal Museum. Under normal operations, it is free official-only booking 3 days ahead at 07:00 CST, closed Mondays.",
+      "applicability": {
+        "who": "所有计划前往洛阳参观博物馆的境内外游客",
+        "when": "2026年10月19日起暂停对外开放（预计闭馆约1年，恢复开馆日期以官方后续公告为准）",
+        "conditions": [
+          "当前处于闭馆改造期，切勿前往现场或轻信任何「代约洛阳博物馆」骗局",
+          "待官方公告重新开放后，恢复提前3天（含当天）官方免费实名预约制，持护照原件核验（不支持电子身份证/照片）"
+        ],
+        "limitations": [
+          "具体重新开馆日期尚未最终确定，须持续月度追踪河南省文旅厅及洛阳博物馆官微"
+        ]
+      },
+      "actionable_steps_zh": [
+        "当前（2026年底至2027年改造期内）请直接跳过洛阳博物馆，改安排正常开放的二里头夏都遗址博物馆、洛阳古墓博物馆、汉魏洛阳故城遗址博物馆或隋唐大运河文化博物馆。",
+        "若行程定在2027年下半年之后，出行前通过「洛阳博物馆」官方微信公众号或河南省文旅厅官网确认是否已公告恢复开馆。",
+        "恢复开馆后，参考常规规则提前3天（07:00放票）用护照原件信息在官方免费预约，周一避开闭馆日。"
+      ],
+      "actionable_steps_en": [
+        "During the ~1-year renovation closure (from 2026-10-19), do not visit Luoyang Museum; substitute open Luoyang museums (Erlitou Site Museum, Ancient Tombs Museum, Sui-Tang Grand Canal Museum).",
+        "For trips in late 2027 or later, verify reopening status via the official Luoyang Museum WeChat account or Henan Culture & Tourism notices.",
+        "Once reopened, follow standard official-only free real-name booking (3 days ahead at 07:00 CST, closed Mondays, original physical passport required)."
+      ],
+      "pitfalls_or_warnings": [
+        "截至2026-12-29洛阳博物馆全域闭馆改造中！任何宣称能带入或代抢洛阳博物馆门票的第三方均系虚假信息。",
+        "常规开放期内洛阳博物馆亦未授权任何第三方代理预约，且严禁仅凭证件照片入馆。"
+      ],
+      "structured_facts": {
+        "venue_slug": "luoyang.luoyang-museum",
+        "name": {
+          "zh": "洛阳博物馆",
+          "en": "Luoyang Museum"
+        },
+        "city": {
+          "zh": "洛阳",
+          "en": "Luoyang"
+        },
+        "aliases": [
+          "洛博",
+          "Luoyang Museum"
+        ],
+        "requirement": "closed_renovation",
+        "window_days": 3,
+        "release_time": "07:00",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_lane_passport_check",
+        "closed_weekdays": [
+          "monday"
+        ],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信公众号「洛阳博物馆」 / 河南省文化和旅游厅官网",
+          "name_en": "Official WeChat '洛阳博物馆' / Henan Provincial Dept. of Culture & Tourism",
+          "url": "https://hct.henan.gov.cn/2026/10-13/3436843.html",
+          "wechat_mini_program": "洛阳博物馆"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "2026-10-19起全域闭馆改造约1年（恢复前暂不开放；常规开放期为周二至周日09:00-17:00或延时至19:00，周一闭馆）",
+        "ticket_price_cny": 0,
+        "validity_days": 1,
+        "special_status_2026": "2026年10月19日起全域闭馆改造，预计工期约一年，暂停对外接待游客"
+      },
+      "sources": [
+        {
+          "url": "https://hct.henan.gov.cn/2026/10-13/3436843.html",
+          "publisher": "河南省文化和旅游厅官网",
+          "tier": "S1",
+          "excerpt": "官方公告：洛阳博物馆自2026年10月19日起所有区域暂停对外开放，预计闭馆改造周期一年左右，建议游客前往二里头夏都遗址博物馆、洛阳古墓博物馆等正常开放场馆。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "reopening_date_after_2026_renovation",
+        "post_renovation_booking_rules"
+      ]
+    },
+    {
+      "id": "booking_rules.museum.shanxi-museum",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "taiyuan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "山西博物院官方免费预约、取消二维码防黄牛与外籍护照南门核验规则",
+      "title_en": "Shanxi Museum Official Free Booking, Anti-Scalper Physical-ID Rule & Foreign Passport Entry",
+      "summary_zh": "山西博物院免费开放且未授权任何第三方代约，常规每周一闭馆（法定节假日除外），周二至周日09:00-17:00（16:00停入）。观众可提前3日（含当天）通过「山西博物院」官方微信服务号实名预约；为打击黄牛已取消入馆二维码，须持有效证件原件核验。根据官方对外籍来华人员便利政策，外籍持护照观众既可线上预约，也可凭有效护照原件至主馆南门登记核验入馆（陪同的中国普通成人仍须提前预约；咨询电话 0351-8789188）。",
+      "summary_en": "Shanxi Museum is free and official-only (no third-party agents), open Tue-Sun 09:00-17:00 (last entry 16:00) and closed Mondays except public holidays. Online bookings open 3 days ahead (inclusive) via the official '山西博物院' WeChat account; entry QR codes have been phased out against scalpers so physical ID originals are mandatory. Under official foreigner-facilitation rules, foreign passport holders may book online or register at the Main Hall South Gate with original passports (accompanying regular Chinese adults still need reservations; helpline +86-351-8789188).",
+      "applicability": {
+        "who": "所有散客及外籍来华持护照/港澳台证件观众",
+        "when": "周二至周日 09:00-17:00（16:00停止入馆）；每周一闭馆（国家法定节假日除外）",
+        "conditions": [
+          "官方免费预约仅通过「山西博物院」微信服务号，提前3天（含当天）",
+          "取消入馆二维码，必须携带护照原件（或外国人永久居留身份证原件）核验入馆",
+          "外籍来华人员持有效护照原件可在主馆南门按便利通道登记核验（行前建议致电 0351-8789188 复核）"
+        ],
+        "limitations": [
+          "外籍免预约登记仅限外籍本人及优待群体，随行的中国籍普通成年人仍需按时抢约",
+          "不同季节公告中线上放票时刻存在 07:00 与 20:00 调整差异，故 release_time 置 null 并标注核查"
+        ]
+      },
+      "actionable_steps_zh": [
+        "优先提前3日登录「山西博物院」官方微信服务号，用护照信息完成免费实名预约。",
+        "若遇节假日线上名额紧张或系统护照录入不便，提前致电官方服务热线 0351-8789188 确认当日外籍来华人员主馆南门现场登记政策。",
+        "参观当日务必携带护照原件（已取消二维码入馆），从主馆南门安检核验入馆，一层入口提供免费自助存包。"
+      ],
+      "actionable_steps_en": [
+        "Attempt free real-name booking 3 days ahead via the official '山西博物院' WeChat service account using your passport.",
+        "If online slots are tight or passport entry fails, call +86-351-8789188 to confirm current on-site South Gate registration for foreign visitors.",
+        "Bring your original physical passport (QR-code admission is discontinued) to the Main Hall South Gate; free self-service lockers are available on Floor 1."
+      ],
+      "pitfalls_or_warnings": [
+        "院方已取消电子二维码入馆以打击黄牛，未带护照原件仅有截图将被拒之门外。",
+        "切勿轻信任何第三方收费预约渠道。"
+      ],
+      "structured_facts": {
+        "venue_slug": "taiyuan.shanxi-museum",
+        "name": {
+          "zh": "山西博物院",
+          "en": "Shanxi Museum"
+        },
+        "city": {
+          "zh": "太原",
+          "en": "Taiyuan"
+        },
+        "aliases": [
+          "晋博",
+          "山西省博物馆",
+          "Shanxi Provincial Museum"
+        ],
+        "requirement": "required",
+        "window_days": 3,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "south_gate_foreign_passport_registration_or_online",
+        "closed_weekdays": [
+          "monday"
+        ],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "官方微信服务号「山西博物院」",
+          "name_en": "Official WeChat Service Account '山西博物院'",
+          "url": "https://cbgc.scol.com.cn/news/6693893",
+          "wechat_mini_program": "山西博物院"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "周二至周日 09:00-17:00（16:00停止入馆）；每周一闭馆（法定节假日除外）",
+        "ticket_price_cny": 0,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://cbgc.scol.com.cn/news/6693893",
+          "publisher": "川观新闻（转引山西博物院开放与预约公告）",
+          "tier": "S2",
+          "excerpt": "山西博物院周二至周日09:00-17:00开放（16:00停止入馆），每周一闭馆（法定节假日除外），通过官方微信免费预约。"
+        }
+      ],
+      "conflicts": [
+        "不同阶段公开信息中每日放票时刻分别标注07:00与20:00，因此 release_time 保留 null，并在 needs_recheck_fields 标注核对官方公众号当期放票时间。"
+      ],
+      "needs_recheck_fields": [
+        "release_time",
+        "south_gate_foreign_walkin_policy_during_national_holidays"
+      ]
+    },
+    {
+      "id": "booking_rules.museum.jiangxi-provincial-museum",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "nanchang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "江西省博物馆平日散客免预约、节假日官方预约与外籍护照绿色通道规则",
+      "title_en": "Jiangxi Provincial Museum Weekday Walk-In, Holiday Booking & Foreign Passport Green-Lane Rules",
+      "summary_zh": "江西省博物馆免费开放且严禁第三方收费代约，常规周二至周日09:00-17:00（16:00停入），每周一闭馆（法定节假日除外）。常规非节假日散客实行「免预约凭证入馆」，外籍持护照观众可携护照原件走入口绿色通道核验入馆；但在国家法定节假日及寒暑假等客流高峰，馆方会临时恢复提前7天（含当天）官方实名预约（官网 jxmuseum.cn 或「江西省博物馆」公众号「约·服务」），行前需查公告。",
+      "summary_en": "Jiangxi Provincial Museum is free and official-only, open Tue-Sun 09:00-17:00 (last entry 16:00) and closed Mondays except public holidays. On regular non-holiday days, individual visitors enjoy walk-in admission without reservation—foreign visitors bring original passports to the green-lane verification counter. During national holidays and peak school breaks, advance official booking (up to 7 days ahead via jxmuseum.cn or the official WeChat account) may be reinstated.",
+      "applicability": {
+        "who": "所有散客及持外籍护照/港澳台证件观众",
+        "when": "周二至周日 09:00-17:00（16:00停入）；周一闭馆（法定节假日除外）",
+        "conditions": [
+          "常规非节假日散客免预约，外籍旅客携护照原件走入口绿色通道核验入馆",
+          "法定节假日及寒暑假大客流期按公告通过 jxmuseum.cn 或「江西省博物馆」公众号提前免费预约"
+        ],
+        "limitations": [
+          "团队参观及人工讲解始终需提前官方预约",
+          "馆内一楼虽设自助预约机，但节假日高峰期满额即止"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前查 jxmuseum.cn 或「江西省博物馆」微信公众号确认参观日是否属节假日/寒暑假须预约时段。",
+        "非节假日直接携带护照原件至新馆入口绿色通道核验安检入馆；若逢法定节假日则提前7天通过官方渠道用护照实名免费预约。",
+        "避开周一闭馆日，最晚在16:00停止入馆前抵达。"
+      ],
+      "actionable_steps_en": [
+        "Check jxmuseum.cn or the official '江西省博物馆' WeChat account ahead of your visit to verify whether holiday reservation rules apply.",
+        "On regular weekdays/non-holidays, walk in with your original passport via the green-lane manual counter; on major holidays, reserve free up to 7 days ahead via official channels.",
+        "Avoid Mondays (closed except public holidays) and arrive before 16:00 last entry."
+      ],
+      "pitfalls_or_warnings": [
+        "博物馆严格免费且未授权任何第三方代预约，切勿花钱购买黄牛代约服务。",
+        "注意区分「江西省博物馆」（赣江北大道新馆）与老馆旧址。"
+      ],
+      "structured_facts": {
+        "venue_slug": "nanchang.jiangxi-provincial-museum",
+        "name": {
+          "zh": "江西省博物馆",
+          "en": "Jiangxi Provincial Museum"
+        },
+        "city": {
+          "zh": "南昌",
+          "en": "Nanchang"
+        },
+        "aliases": [
+          "赣博",
+          "江博",
+          "Jiangxi Museum"
+        ],
+        "requirement": "walk_in_weekdays_required_holidays",
+        "window_days": 7,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "green_lane_passport_check",
+        "closed_weekdays": [
+          "monday"
+        ],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "江西省博物馆官网（jxmuseum.cn）/ 微信公众号「江西省博物馆」",
+          "name_en": "Jiangxi Provincial Museum Website (jxmuseum.cn) & Official WeChat",
+          "url": "https://www.jxmuseum.cn/",
+          "wechat_mini_program": "江西省博物馆"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "周二至周日 09:00-17:00（16:00停止入馆）；每周一闭馆（法定节假日除外）",
+        "ticket_price_cny": 0,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.jxmuseum.cn/",
+          "publisher": "江西省博物馆官网",
+          "tier": "S1",
+          "excerpt": "江西省博物馆官方门户，发布开闭馆时间、免预约政策及节假日官方预约公告。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "holiday_release_time_exact",
+        "summer_extended_hours"
+      ]
+    },
+    {
+      "id": "booking_rules.museum.fujian-museum",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "fuzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "福建博物院常设展免预约、周末夜间延时开放与外籍护照入馆规则",
+      "title_en": "Fujian Museum Walk-In Permanent Galleries, Weekend Evening Hours & Passport Entry Rules",
+      "summary_zh": "福建博物院免费向公众开放，根据福建省文旅厅与馆方规定，常规常设展览实行散客免预约入馆，无须提前抢票；外籍游客携带有效护照原件至入口人工窗口登记核验即可安检入馆。每周一闭馆（法定节假日除外），周二至周五09:00-18:00（17:30停入），周末及法定节假日延时开放至20:00（19:30停入）。若举办热门特展或遇超大客流，以官网 fjbwy.com 及「福建博物院」官方微信号公告为准。",
+      "summary_en": "Fujian Museum offers free walk-in admission for permanent exhibitions with no advance booking required under provincial culture & tourism rules; foreign visitors simply present original passports at the entrance manual counter for registration. Closed Mondays (except public holidays); open Tue-Fri 09:00-18:00 (last entry 17:30) and extended until 20:00 (last entry 19:30) on weekends and public holidays. Special exhibitions or peak caps are announced on fjbwy.com and official WeChat.",
+      "applicability": {
+        "who": "所有散客及持外籍护照/港澳台证件观众",
+        "when": "周二至周五 09:00-18:00（17:30停入），周末及法定节假日 09:00-20:00（19:30停入）；每周一闭馆（法定节假日除外）",
+        "conditions": [
+          "常设展览免预约，外籍观众须携带有效护照原件于入口登记核验",
+          "仅当举办特定收费特展或高峰限流时通过官方公众号预约"
+        ],
+        "limitations": [
+          "周末夜间延时及特展规则可能随季节微调，行前建议浏览官方公众号公告"
+        ]
+      },
+      "actionable_steps_zh": [
+        "避开周一闭馆日，直接携带护照原件前往福州市西湖公园旁的福建博物院。",
+        "在入口处向工作人员出示护照原件完成实名登记与安检后免费入馆参观。",
+        "若行程安排在周末或法定节假日，可利用延时开放至20:00的晚间时段错峰参观。"
+      ],
+      "actionable_steps_en": [
+        "Avoid Mondays (closed except public holidays) and go directly to Fujian Museum beside West Lake Park in Fuzhou with your original passport.",
+        "Present your original passport at the entrance manual counter for quick registration and security screening.",
+        "On weekends and public holidays, take advantage of extended evening hours until 20:00 (last entry 19:30)."
+      ],
+      "pitfalls_or_warnings": [
+        "常设展免费且免预约，切勿在非官方平台为「福建博物院预约名额」付费。"
+      ],
+      "structured_facts": {
+        "venue_slug": "fuzhou.fujian-museum",
+        "name": {
+          "zh": "福建博物院（福建省博物馆）",
+          "en": "Fujian Museum"
+        },
+        "city": {
+          "zh": "福州",
+          "en": "Fuzhou"
+        },
+        "aliases": [
+          "福建省博",
+          "福建省博物馆",
+          "Fujian Provincial Museum"
+        ],
+        "requirement": "recommended",
+        "window_days": null,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "walk_in_manual_passport_registration",
+        "closed_weekdays": [
+          "monday"
+        ],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "福建博物院官网（fjbwy.com）/ 微信公众号「福建博物院」",
+          "name_en": "Fujian Museum Official Website (fjbwy.com) & WeChat '福建博物院'",
+          "url": "https://www.fjbwy.com/",
+          "wechat_mini_program": "福建博物院"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "周二至周五 09:00-18:00（17:30停止入馆）；周末及法定节假日 09:00-20:00（19:30停止入馆）；周一闭馆（法定节假日除外）",
+        "ticket_price_cny": 0,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.fjbwy.com/",
+          "publisher": "福建博物院官网",
+          "tier": "S1",
+          "excerpt": "福建博物院官方网站，提供开放公告与展览服务信息。"
+        },
+        {
+          "url": "https://wlt.fujian.gov.cn/hdjl/wdxd/202502/t20250221_6766732.htm",
+          "publisher": "福建省文化和旅游厅官网",
+          "tier": "S1",
+          "excerpt": "官方明确福建博物院常规常设展览实行免费免预约参观，持有效证件安检入馆。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "special_exhibition_booking_notice"
+      ]
+    },
+    {
+      "id": "booking_rules.museum.dunhuang-academy-grottoes",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "dunhuang",
+        "guazhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "敦煌研究院「一院六地」石窟体系（榆林窟/西千佛洞/敦煌石窟陈列中心）官方预约与外宾讲解规则",
+      "title_en": "Dunhuang Academy Grotto Network (Yulin Caves, Western Thousand-Buddha Caves & Exhibition Center) Official Rules",
+      "summary_zh": "敦煌研究院统管「一院六地」（莫高窟、瓜州榆林窟、敦煌西千佛洞、天水麦积山石窟、永靖炳灵寺石窟、庆阳北石窟寺），所有院属石窟均严守官方直营、未授权任何第三方代理。莫高窟与瓜州榆林窟依托「莫高窟参观预约网」及官网 dha.ac.cn 管理，外宾游览榆林窟按规定购含外语讲解的外宾票；西千佛洞常作为莫高窟姊妹窟及售罄备选。遇降雨、沙尘暴等极端天气，石窟为文物安全会紧急闭窟并全额退票。",
+      "summary_en": "Dunhuang Academy manages six major grotto sites (Mogao, Yulin, Western Thousand-Buddha, Maijishan, Bingling Temple, North Grotto Temple) strictly via official channels (dha.ac.cn / mgk.org.cn) with zero authorized third-party agents. Yulin Caves (Guazhou) includes foreign-language docent fees for international tickets; Western Thousand-Buddha Caves serves as a sister-site alternative when Mogao sells out. All grottoes close immediately during rain or sandstorms to protect murals, issuing full refunds.",
+      "applicability": {
+        "who": "计划深度参观敦煌研究院下属各石窟及敦煌石窟文物保护研究陈列中心的外籍与境内游客",
+        "when": "全年开放（极端降雨、沙尘暴等气象条件下临时闭窟保护壁画）",
+        "conditions": [
+          "严守官方唯一渠道（dha.ac.cn / mgk.org.cn / 官方微信服务号）实名购票，外籍护照须携原件人证票核验",
+          "榆林窟、西千佛洞特窟参观名额通常需现场视开放情况另行申请"
+        ],
+        "limitations": [
+          "榆林窟位于酒泉瓜州县，距敦煌市区约170公里（单程约2.5小时），须独立规划往返包车或交通",
+          "所有实体洞窟内部严禁拍照与使用闪光灯"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前访问敦煌研究院官网 dha.ac.cn 核查莫高窟、榆林窟、西千佛洞当季开放时间、票价及天气闭窟预警。",
+        "通过官方微信服务号「莫高窟参观预约网」及「Ticket Booking」外宾通道预订莫高窟或榆林窟门票，按实际外宾票种填写护照号。",
+        "若莫高窟A类票售罄，可搭配西千佛洞与瓜州榆林窟弥补深度壁画塑像体验；当日务必携护照原件入窟。"
+      ],
+      "actionable_steps_en": [
+        "Check Dunhuang Academy's official portal (dha.ac.cn) before departure for current hours, tariffs, and weather-closure alerts across Mogao, Yulin, and Western Thousand-Buddha Caves.",
+        "Use the official '莫高窟参观预约网' WeChat account ('Ticket Booking' for foreign passports) to book official tickets—never third-party resellers.",
+        "Pair Western Thousand-Buddha Caves or Yulin Caves (2.5h drive in Guazhou) if Mogao Type A sells out, and carry your original passport for every cave entry."
+      ],
+      "pitfalls_or_warnings": [
+        "敦煌研究院严禁任何第三方商业机构代理门票或兜售所谓「内部特窟渠道」。",
+        "石窟壁画极怕潮湿与风沙，若遇敦煌降雨或大风沙尘，请第一时间查看 dha.ac.cn 或官方微信退改通告，切勿白跑一趟。"
+      ],
+      "structured_facts": {
+        "venue_slug": "dunhuang.dunhuang-academy-grottoes",
+        "name": {
+          "zh": "敦煌研究院（榆林窟 / 西千佛洞 / 莫高窟体系）",
+          "en": "Dunhuang Academy Grottoes Network"
+        },
+        "city": {
+          "zh": "敦煌 / 瓜州",
+          "en": "Dunhuang / Guazhou"
+        },
+        "aliases": [
+          "榆林窟",
+          "西千佛洞",
+          "敦煌石窟文物保护研究陈列中心",
+          "Dunhuang Academy",
+          "Yulin Grottoes"
+        ],
+        "requirement": "required",
+        "window_days": 30,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "official_passport_booking_and_original_check",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "敦煌研究院官网（dha.ac.cn）/ 莫高窟参观预约网（mgk.org.cn）",
+          "name_en": "Dunhuang Academy Official Website (dha.ac.cn) & Mogao Reservation Portal",
+          "url": "https://www.dha.ac.cn/",
+          "wechat_mini_program": "莫高窟参观预约网"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "按各石窟淡旺季及每日场次执行（详见 dha.ac.cn 实时公告）",
+        "ticket_price_cny": null,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.dha.ac.cn/",
+          "publisher": "敦煌研究院官网",
+          "tier": "S1",
+          "excerpt": "敦煌研究院官方总网，涵盖莫高窟、榆林窟、西千佛洞、麦积山石窟等「一院六地」开放与票务政策。"
+        },
+        {
+          "url": "https://www.dha.ac.cn/skxl/ylk.htm",
+          "publisher": "敦煌研究院官网（榆林窟专页）",
+          "tier": "S1",
+          "excerpt": "榆林窟官方参观指引，支持内宾及含外语讲解的外宾票种，遇雨雪沙尘等极端天气闭窟保护文物。"
+        },
+        {
+          "url": "https://www.dha.ac.cn/skxl/xqfd.htm",
+          "publisher": "敦煌研究院官网（西千佛洞专页）",
+          "tier": "S1",
+          "excerpt": "西千佛洞官方参观、票务及天气临时闭窟退票说明。"
+        },
+        {
+          "url": "https://www.dha.ac.cn/info/1019/5476.htm",
+          "publisher": "敦煌研究院官网",
+          "tier": "S1",
+          "excerpt": "敦煌研究院严正声明未授权任何第三方代售门票，提醒游客认准官方预约渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "yulin_and_xiqian_foreign_ticket_prices_cny",
+        "special_cave_daily_availability"
+      ]
+    },
+    {
+      "id": "booking_rules.museum.potala-palace",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "lhasa"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "布达拉宫官方预约、7天限约一次与外籍护照「入藏函」强制前置规则",
+      "title_en": "Potala Palace Official Booking, 7-Day Frequency Cap & Mandatory Foreign Tibet Travel Permit Rule",
+      "summary_zh": "布达拉宫实行全网官方实名制分时预约（现场不售当日票），官方渠道为微信小程序「布达拉宫票务预订系统」与微信公众号「布达拉宫官方平台」（同一证件7天内限约1次，预售期通常提前3-10天，旺季5-10月极抢手）。对外籍旅客的绝对红线：外籍护照持有者及台湾居民不得在西藏自由行，必须提前至少20-30天通过具涉外资质的西藏旅行社申办纸质《入藏函》（Tibet Travel Permit）并跟团接待，由旅行社协同办理布达拉宫预约；入宫须携护照原件严格按时段安检。",
+      "summary_en": "Potala Palace mandates official-only real-name timed booking via the '布达拉宫票务预订系统' WeChat mini-program (no same-day walk-up sales; 3-10 days advance window; max 1 booking per ID every 7 days). ABSOLUTE FOREIGNER RULE: Foreign passport holders cannot travel independently in Tibet—you MUST arrange a licensed Tibetan travel agency at least 20-30 days ahead to obtain a paper Tibet Travel Permit (TTP) and organized tour, with the agency coordinating your Potala Palace reservation. Carry your original passport for timed entry.",
+      "applicability": {
+        "who": "所有参观布达拉宫的游客；外籍护照持有者须严格遵守西藏涉外旅游《入藏函》法规",
+        "when": "全年开放（旺季5-10月极紧张；冬季常推出「冬游西藏」免票但仍须官方预约政策，以西藏文旅厅当季公告为准）",
+        "conditions": [
+          "外籍旅客必须先通过西藏正规涉外旅行社提交护照及中国签证办理纸质《入藏函》（登机、乘进藏火车、酒店入住及公路卡口均查验原件）",
+          "布达拉宫预约仅认官方系统「布达拉宫票务预订系统」，同一证件7日内限约1次",
+          "参观当日携护照原件严格按预约入宫时段经正门安检进入"
+        ],
+        "limitations": [
+          "外籍游客不可自助单独购买布达拉宫门票后自行进藏自由行",
+          "宫殿内部严禁拍照、戴帽、戴墨镜，且参观主殿游览限时通常约1小时"
+        ]
+      },
+      "actionable_steps_zh": [
+        "外籍旅客务必提前至少20-30天联系具涉外资质的西藏当地正规旅行社，提交有效护照与中国签证（或符合条件的免签入境材料）申办纸质《入藏函》原件。",
+        "确认《入藏函》与进藏行程后，由旅行社按布达拉宫官方系统规则协助锁定参观日期与入宫时段（个人亦须核对护照号与姓名完全准确）。",
+        "参观当日携带护照原件，按预约时段提前抵达布达拉宫安检口核验入内（切勿携带打火机、液体饮料或违规摄影器材）。"
+      ],
+      "actionable_steps_en": [
+        "At least 20-30 days before travel, engage a licensed Tibet travel agency to process your paper Tibet Travel Permit (TTP) using your passport and Chinese visa/entry documents.",
+        "Once your TTP and itinerary are set, have the agency coordinate your official Potala Palace timed slot (verifying exact passport name/number match).",
+        "Bring your original passport on visit day, arrive ahead of your strict entry slot, and note that interior photography, hats, liquids, and lighters are prohibited."
+      ],
+      "pitfalls_or_warnings": [
+        "没有纸质《入藏函》原件，外籍旅客在内地机场值机飞拉萨或进藏火车站检票时将被直接拒绝登机/乘车。",
+        "布达拉宫严禁黄牛高价倒票，官方对同一证件实行7天内限约1次强限制。"
+      ],
+      "structured_facts": {
+        "venue_slug": "lhasa.potala-palace",
+        "name": {
+          "zh": "布达拉宫",
+          "en": "Potala Palace"
+        },
+        "city": {
+          "zh": "拉萨",
+          "en": "Lhasa"
+        },
+        "aliases": [
+          "布宫",
+          "Potala Palace"
+        ],
+        "requirement": "required",
+        "window_days": 10,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "tibet_permit_plus_official_passport_booking",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信小程序「布达拉宫票务预订系统」 / 微信公众号「布达拉宫官方平台」",
+          "name_en": "'布达拉宫票务预订系统' Official WeChat Mini-Program & Tibet Tourism Portal",
+          "url": "https://wlt.xizang.gov.cn/xccx/lytg/202507/t20250727_492008.html",
+          "wechat_mini_program": "布达拉宫票务预订系统"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": null,
+        "ticket_price_cny": null,
+        "validity_days": 1,
+        "foreign_prerequisite": "外籍护照持有者须通过西藏正规涉外旅行社提前申办纸质《入藏函》（Tibet Travel Permit）并按团队接待规则参观"
+      },
+      "sources": [
+        {
+          "url": "https://wlt.xizang.gov.cn/xccx/lytg/202507/t20250727_492008.html",
+          "publisher": "西藏自治区文化和旅游厅官网",
+          "tier": "S1",
+          "excerpt": "官方通告明确布达拉宫通过官方小程序「布达拉宫票务预订系统」实名分时预约，现场不售当日票。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "release_time",
+        "winter_tibet_free_ticket_policy_dates",
+        "peak_offpeak_ticket_price_cny",
+        "opening_hours_zh"
+      ]
+    },
+    {
+      "id": "booking_rules.museum.shanghai-museum",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "上海博物馆（东馆免预约/周二闭馆 & 人民广场馆特展购票/周一闭馆）外籍护照双馆规则",
+      "title_en": "Shanghai Museum Dual-Campus Rules (East Wing Walk-In/Closed Tue vs. People's Square Special Exhibitions/Closed Mon)",
+      "summary_zh": "上海博物馆分设「东馆」（浦东世纪大道1952号）与「人民广场馆」（黄浦人民大道201号），两馆闭馆日与入馆规则截然不同！东馆（10:00-18:00，17:00停入，每周二闭馆）对散客常设展实行免预约，外籍散客直接携带护照原件从B1层东门刷证安检入馆（仅「古代文明探索宫」与「数字馆」需专项预约）；人民广场馆（09:00-17:00，16:00停入，每周一闭馆）在重大特展档期（如2026-07-09至2027-11-14「世界树之巅：美洲古代文明大展」）实行全馆购票参观，须通过官方小程序/官网购票。",
+      "summary_en": "Shanghai Museum operates two distinct campuses with DIFFERENT closed days and rules. East Wing (1952 Century Ave, Pudong; 10:00-18:00, closed TUESDAYS except holidays) offers walk-in free permanent gallery admission—foreign visitors enter via B1 East Gate with original passports (only the Ancient Civilization Exploration Palace & Digital Gallery need special reservations). People's Square Building (201 Renmin Ave; 09:00-17:00, closed MONDAYS) requires paid tickets during blockbuster special exhibitions (e.g., 2026-07-09 to 2027-11-14 Ancient Americas exhibition).",
+      "applicability": {
+        "who": "所有散客及持外籍护照/港澳台证件入境旅客",
+        "when": "东馆周三至次周一 10:00-18:00（周二闭馆）；人民广场馆周二至周日 09:00-17:00（周一闭馆）；国定节假日通常照常开放",
+        "conditions": [
+          "东馆散客常设展免预约，携护照原件从B1层东门安检刷证直接入馆",
+          "东馆专项体验馆（探索宫/数字馆）与人民广场馆大展门票须通过官方渠道 reservation.shanghaimuseum.net 或「上海博物馆参观预约」小程序预约购票"
+        ],
+        "limitations": [
+          "两馆闭馆日错开（东馆周二闭馆，人广馆周一闭馆），切勿混淆",
+          "人民广场馆举办重大收费特展期间暂停免费常设展，全馆凭特展票入场（咨询电话 +86-21-60226699）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看常设中国古代青铜/陶瓷/书画珍品请去浦东「上海博物馆东馆」（周一照常开放、周二闭馆），散客无需预约，直接带护照原件走B1层东门安检入馆。",
+        "如需体验东馆「古代文明探索宫」「数字馆」或参观「人民广场馆」特展（周一闭馆），提前在官方「上海博物馆参观预约」小程序或 reservation.shanghaimuseum.net 实名预约购票。",
+        "行前如有特展夜场或临时调整疑问，访问 shanghaimuseum.net 或致电 +86-21-60226699 确认。"
+      ],
+      "actionable_steps_en": [
+        "For China's flagship ancient bronze/ceramics/calligraphy collections, head to Shanghai Museum East Wing (open Mondays, closed Tuesdays): walk in directly at B1 East Gate with your original passport.",
+        "For East Wing's interactive/digital galleries or People's Square special exhibitions (closed Mondays), book via the official '上海博物馆参观预约' mini-program or reservation.shanghaimuseum.net.",
+        "Confirm current special exhibition hours or evening sessions at shanghaimuseum.net or +86-21-60226699."
+      ],
+      "pitfalls_or_warnings": [
+        "不要在周二去东馆，也不要在周一去人民广场馆——两馆闭馆日相反！",
+        "东馆常设展免预约且免费，切勿在非官方平台花钱买所谓「东馆入馆代约票」。"
+      ],
+      "structured_facts": {
+        "venue_slug": "shanghai.shanghai-museum",
+        "name": {
+          "zh": "上海博物馆（东馆 & 人民广场馆）",
+          "en": "Shanghai Museum (East Wing & People's Square)"
+        },
+        "city": {
+          "zh": "上海",
+          "en": "Shanghai"
+        },
+        "aliases": [
+          "上博",
+          "上博东馆",
+          "上海博物馆东馆",
+          "Shanghai Museum East"
+        ],
+        "requirement": "walk_in_weekdays_required_holidays",
+        "window_days": null,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "direct_passport_walkin_east_wing_or_official_ticket_peoples_sq",
+        "closed_weekdays": [
+          "tuesday_east_wing",
+          "monday_peoples_square"
+        ],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "上海博物馆官网及预约网（shanghaimuseum.net / reservation.shanghaimuseum.net）/ 小程序「上海博物馆参观预约」",
+          "name_en": "Shanghai Museum Official Portal (reservation.shanghaimuseum.net) & WeChat Mini-Program",
+          "url": "https://reservation.shanghaimuseum.net/",
+          "wechat_mini_program": "上海博物馆参观预约"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "东馆：10:00-18:00（17:00停入，周二闭馆）；人民广场馆：09:00-17:00（16:00停入，周一闭馆）；国定节假日除外",
+        "ticket_price_cny": {
+          "east_wing_permanent": 0,
+          "peoples_square_special_exhibition": null
+        },
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://reservation.shanghaimuseum.net/",
+          "publisher": "上海博物馆官方预约与票务系统",
+          "tier": "S1",
+          "excerpt": "上海博物馆东馆试行散客免预约持护照等有效证件原件自B1层东门入馆（周二闭馆），人民广场馆重大特展期间全馆实行购票参观（周一闭馆），咨询电话 +86-21-60226699。"
+        },
+        {
+          "url": "https://www.shanghaimuseum.net/",
+          "publisher": "上海博物馆官网",
+          "tier": "S1",
+          "excerpt": "上海博物馆双馆开放时间、展讯与官方参观指南总入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "peoples_square_special_exhibition_ticket_price_cny",
+        "east_wing_digital_gallery_window_days"
+      ]
+    },
+    {
+      "id": "booking_rules.museum.zhejiang-provincial-museum",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "浙江省博物馆（之江馆区/孤山馆区）工作日免预约、周末节假日官方预约与护照核验规则",
+      "title_en": "Zhejiang Provincial Museum (Zhijiang & Gushan) Weekday Walk-In, Weekend Booking & Passport Rules",
+      "summary_zh": "浙江省博物馆（主力展馆已集中于之江文化中心「之江馆区」，西湖畔为「孤山馆区」）实行免费官方参观与分类预约管理：非周末及非法定节假日的普通工作日，个人散客免预约，持有效证件原件即可入馆；周末及法定节假日则须提前通过「浙江省博物馆」官方微信公众号实名预约（入口亦设预约一体机视余量现场预约）。每周一闭馆（法定节假日正常开放、闭馆顺延至节后首日），周二至周日09:00-17:00（16:30停入）。外籍游客携护照原件走人工窗口核验登记入馆。",
+      "summary_en": "Zhejiang Provincial Museum (main galleries at Zhijiang Cultural Center; lakeside branch at Gushan) offers free official-only admission with tiered booking: individual visitors enjoy walk-in admission without reservation on regular weekdays (Tue-Fri), while weekends and public holidays require advance real-name booking via the official '浙江省博物馆' WeChat account. Closed Mondays (postponed to the first post-holiday day if Monday is a holiday); open 09:00-17:00 (last entry 16:30). Foreign passport holders verify at the manual counter with original passports.",
+      "applicability": {
+        "who": "所有散客及持外籍护照/港澳台证件观众",
+        "when": "周二至周日 09:00-17:00（16:30停止入馆）；每周一闭馆（法定节假日顺延至节后第一天）",
+        "conditions": [
+          "周二至周五普通工作日散客免预约，外籍观众携护照原件至人工通道核验登记入馆",
+          "周末及法定节假日须提前在「浙江省博物馆」官方微信公众号实名预约"
+        ],
+        "limitations": [
+          "之江馆区（西湖区文景路之江文化中心，地铁6号线枫桦西路/之浦路方向）与西湖孤山馆区相距较远，十大镇馆之宝主力展陈位于之江馆区"
+        ]
+      },
+      "actionable_steps_zh": [
+        "优先安排周二至周五工作日参观浙江省博物馆之江馆区，无需线上抢票，直接携带护照原件至人工窗口核验免费入馆。",
+        "若仅能在周末或法定节假日前往，提前通过「浙江省博物馆」微信公众号实名预约对应馆区时段。",
+        "避开周一闭馆日及节后顺延补休日，最晚16:30前抵达入口。"
+      ],
+      "actionable_steps_en": [
+        "Schedule your visit to the Zhijiang Branch (housing the primary collection) on a regular Tuesday-Friday weekday to walk in free with your original passport at the manual desk.",
+        "For weekends or public holidays, book in advance via the official '浙江省博物馆' WeChat account.",
+        "Avoid Mondays (or the first post-holiday makeup closure day) and arrive before 16:30 last entry."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿误以为西湖孤山馆区仍陈列全部镇馆之宝——核心通史展馆现位于之江馆区。",
+        "免费公立博物馆，严禁向任何第三方付费代约。"
+      ],
+      "structured_facts": {
+        "venue_slug": "hangzhou.zhejiang-provincial-museum",
+        "name": {
+          "zh": "浙江省博物馆（之江馆区 / 孤山馆区）",
+          "en": "Zhejiang Provincial Museum (Zhijiang & Gushan)"
+        },
+        "city": {
+          "zh": "杭州",
+          "en": "Hangzhou"
+        },
+        "aliases": [
+          "浙博",
+          "浙博之江馆",
+          "Zhejiang Museum"
+        ],
+        "requirement": "walk_in_weekdays_required_holidays",
+        "window_days": null,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_passport_registration",
+        "closed_weekdays": [
+          "monday"
+        ],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "浙江省博物馆官网（zjmuseum.com.cn）/ 微信公众号「浙江省博物馆」",
+          "name_en": "Zhejiang Provincial Museum Website (zjmuseum.com.cn) & Official WeChat",
+          "url": "https://www.zjmuseum.com.cn/cn/",
+          "wechat_mini_program": "浙江省博物馆"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "周二至周日 09:00-17:00（16:30停止入场）；周一闭馆（法定节假日正常开放，闭馆顺延至节后第一天）",
+        "ticket_price_cny": 0,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.zjmuseum.com.cn/cn/",
+          "publisher": "浙江省博物馆官网",
+          "tier": "S1",
+          "excerpt": "浙江省博物馆周二至周日09:00-17:00开放（16:30停止入场），周一闭馆（法定节假日顺延至节后第一天）。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "weekend_advance_window_days",
+        "weekend_release_time"
+      ]
+    },
+    {
+      "id": "booking_rules.museum.guangdong-museum",
+      "domain": "booking_rules",
+      "subtopic": "museum",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "广东省博物馆提前7天22:00放票、西门入馆与外籍护照官方人工协助规则",
+      "title_en": "Guangdong Museum 7-Day 22:00 Ticket Release, West Gate Entry & Foreign Passport Assistance Rules",
+      "summary_zh": "广东省博物馆实行免费全员实名分时预约且网页端不提供预约功能，须通过官方微信公众号「广东省博物馆」、小程序「广东省博物馆预约」或「粤省事」/「文化广东」免费预约，严禁第三方收费代约。最多提前7天（含当天）于每日 22:00 定时放票；每周一全天闭馆（法定节假日除外），周二至周日09:00-17:00（16:00停止入场）。若外籍护照在小程序线上录入遇阻，可提前致电官方咨询热线 020-38046877 / 020-38046886 人工协助，并携护照原件按预约时段从西门核验入馆。",
+      "summary_en": "Guangdong Museum mandates free official-only timed booking via the '广东省博物馆预约' WeChat mini-program, official WeChat account, or '粤省事' (web booking is unavailable). Tickets release daily at 22:00 CST up to 7 days ahead (inclusive). Closed Mondays (except public holidays); open Tue-Sun 09:00-17:00 (last entry 16:00). Foreign visitors experiencing passport-input issues on the mini-program can call official helplines (+86-20-38046877 / 38046886) for assistance, then enter at the West Gate with original passports.",
+      "applicability": {
+        "who": "所有散客及持外籍护照/港澳台证件/华人华侨观众",
+        "when": "周二至周日 09:00-17:00（16:00停止入场）；每周一全天闭馆（法定节假日除外）",
+        "conditions": [
+          "提前7天于每日22:00在官方微信小程序「广东省博物馆预约」等官方免费平台抢票",
+          "持护照原件按预约时段前往博物馆西门现场核验入馆"
+        ],
+        "limitations": [
+          "官方网站不提供直接网页预约，部分外籍证件在小程序可能需致电官方客服人工协助",
+          "珠江新城热门免费馆，周末及寒暑假22:00放票后很快约满"
+        ]
+      },
+      "actionable_steps_zh": [
+        "参观日前7天于北京时间 21:55 前打开微信小程序「广东省博物馆预约」，22:00 准点抢约免费常设展门票。",
+        "若外籍护照在小程序录入遇到障碍，于工作时间致电官方咨询电话 020-38046877 或 020-38046886 获取外宾实名预约指引。",
+        "参观当日携带有效护照原件，按预约时段前往博物馆「西门」核验安检入馆。"
+      ],
+      "actionable_steps_en": [
+        "Open the official '广东省博物馆预约' WeChat mini-program before 21:55 CST, 7 days ahead, and reserve promptly at 22:00 CST.",
+        "If passport registration fails in the mini-program, call official museum support (+86-20-38046877 or +86-20-38046886) for foreign-visitor booking assistance.",
+        "Bring your original passport to the West Gate ('西门') during your booked time slot for verification."
+      ],
+      "pitfalls_or_warnings": [
+        "放票时间是晚上 22:00（全中国顶级博物馆中最晚的常规放票点之一），切勿按早08:00错失抢票。",
+        "免费公立博物馆，严防任何第三方加价代抢。"
+      ],
+      "structured_facts": {
+        "venue_slug": "guangzhou.guangdong-museum",
+        "name": {
+          "zh": "广东省博物馆",
+          "en": "Guangdong Museum"
+        },
+        "city": {
+          "zh": "广州",
+          "en": "Guangzhou"
+        },
+        "aliases": [
+          "粤博",
+          "广东博物馆",
+          "Guangdong Provincial Museum"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": "22:00",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "west_gate_manual_passport_check",
+        "closed_weekdays": [
+          "monday"
+        ],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信小程序「广东省博物馆预约」 / 微信公众号「广东省博物馆」",
+          "name_en": "Official WeChat Mini-Program '广东省博物馆预约' & Guangzhou Gov Notice",
+          "url": "https://www.gz.gov.cn/zwgk/zdly/shgysyjs/ggwhty/ggwh/content/post_9864493.html",
+          "wechat_mini_program": "广东省博物馆预约"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "周二至周日 09:00-17:00（16:00停止入场）；每周一全天闭馆（法定节假日除外）",
+        "ticket_price_cny": 0,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zwgk/zdly/shgysyjs/ggwhty/ggwh/content/post_9864493.html",
+          "publisher": "广州市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "广东省博物馆周二至周日09:00-17:00开放（16:00停止入场），每周一闭馆（法定节假日除外），免费实名预约参观。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "friday_evening_extended_hours_seasonal",
+        "foreign_passport_online_form_support"
+      ]
+    }
+  ]
+}

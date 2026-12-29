@@ -1,0 +1,1026 @@
+{
+  "version": 1,
+  "domain": "transit_hubs_240h",
+  "pack_id": "kb29-international-rail-land-borders",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "transit240h.border.china-laos-rail-ticketing-paper-exchange",
+      "domain": "transit_hubs_240h",
+      "subtopic": "china_laos_international_rail",
+      "cities": [
+        "kunming",
+        "xishuangbanna",
+        "mohan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中老铁路国际旅客列车（昆明/西双版纳—万象）：实名购票渠道与强制换取纸质车票规则",
+      "title_en": "China–Laos Railway International Passenger Trains (Kunming/Xishuangbanna – Vientiane): Real-Name Ticketing & Mandatory Paper Ticket Exchange",
+      "summary_zh": "中老铁路开行昆明南/西双版纳至老挝万象的对开国际旅客列车（如D87/D88、D85/D86等，串连昆明、普洱、西双版纳、磨憨、磨丁、琅勃拉邦、万荣、万象）。中国段始发跨境车票经中国铁路12306（官网/App）或昆明/昆明南/普洱/西双版纳/磨憨站国际窗口发售，老挝段始发经LCR Ticket App或老挝指定车站窗口发售。最关键差异：跨境网购车票绝不可直接刷护照电子乘车，必须乘车前持护照原件到指定国际窗口换取纸质车票！",
+      "summary_en": "The China–Laos Railway operates direct international passenger trains (e.g., D87/D88, D85/D86) linking Kunming South, Pu'er, Xishuangbanna, Mohan, Boten, Luang Prabang, Vang Vieng, and Vientiane. China-origin cross-border tickets are sold via 12306 (website/app) or designated international counters; Laos-origin tickets are sold via the LCR Ticket app or Lao stations. Crucially, unlike domestic Chinese e-tickets, online cross-border buyers MUST exchange their booking for a physical paper ticket with their original passport before boarding.",
+      "applicability": {
+        "who": "搭乘中老铁路国际旅客列车跨越中老边境的全部中外旅客",
+        "when": "全年常态化开行（具体车次与预售期以12306与LCR Ticket实时公示为准）",
+        "conditions": [
+          "跨境车票实行严格实名制，须填报本人有效护照号码与全名",
+          "通过12306网购跨境票的旅客，须在开车前持购票护照原件至昆明、昆明南、普洱、西双版纳、磨憨站国际售票窗口换取纸质车票"
+        ],
+        "limitations": [
+          "国际旅客列车退改签费率与时限不同于中国国内普通高铁票，须在12306下单页逐项核对",
+          "纸质车票在进站、磨憨及磨丁口岸上下车通关与出站全程均须核验，遗失处理复杂"
+        ]
+      },
+      "actionable_steps_zh": [
+        "中国发往老挝方向通过官方12306（kyfw.12306.cn或铁路12306 App）检索跨境车次（昆明南/西双版纳 -> 万象/琅勃拉邦等）完成护照实名购票；老挝北上中国方向通过老挝铁路LCR Ticket App或万象/琅勃拉邦/万荣/磨丁站窗口购票。",
+        "至少在发车前60-90分钟抵达始发站，携带护照原件前往“国际旅客售票/取票专窗”换取纸质跨境车票，绝不可等到开车前20分钟直接冲进电子闸机。",
+        "妥善保管纸质车票与护照，在磨憨、磨丁口岸两次上下车通关期间随时配合铁路与边检人员查验。"
+      ],
+      "actionable_steps_en": [
+        "Book southbound (China to Laos) cross-border tickets on official 12306 (kyfw.12306.cn / Railway 12306 app) using your passport; book northbound (Laos to China) tickets via the LCR Ticket app or Lao station counters.",
+        "Arrive at least 60–90 minutes before departure and visit the designated International Ticket Counter with your original passport to collect your mandatory paper ticket — do not walk directly to domestic e-ticket gates.",
+        "Keep the physical ticket safe throughout the journey, as it is inspected at departure, during both Mohan and Boten border stops, and upon arrival."
+      ],
+      "pitfalls_or_warnings": [
+        "最高频坑点：外籍旅客按中国国内高铁“刷护照免取票”的习惯踩点进站，结果无法刷开国际列车闸机且在国际取票窗口排长队导致误车！",
+        "中老两段购票系统独立：12306无法直接购买万象始发返回中国的回程跨境票，须另下LCR Ticket App或在老挝窗口购买。"
+      ],
+      "structured_facts": {
+        "corridor": "Kunming South / Xishuangbanna <-> Mohan <-> Boten <-> Luang Prabang <-> Vientiane",
+        "china_origin_channels": [
+          "12306 official website/app",
+          "International counters at Kunming, Kunming South, Pu'er, Xishuangbanna, Mohan stations"
+        ],
+        "laos_origin_channels": [
+          "LCR Ticket App",
+          "Vientiane, Vang Vieng, Luang Prabang, Boten station counters"
+        ],
+        "paper_ticket_exchange_mandatory": true,
+        "verified_current_cross_border_fare_cny": null,
+        "verified_presale_window_days": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://kyfw.12306.cn/otn/leftTicket/init",
+          "publisher": "中国铁路12306官网",
+          "tier": "S1",
+          "excerpt": "中老铁路国际旅客列车中国段官方购票入口、护照实名与跨境纸质车票换取规则。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1699001/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "确认磨憨铁路口岸为中老铁路重要国际客运对外开放口岸。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_current_cross_border_fare_cny",
+        "verified_presale_window_days"
+      ]
+    },
+    {
+      "id": "transit240h.border.mohan-boten-clearance-240h-and-laos-evisa",
+      "domain": "transit_hubs_240h",
+      "subtopic": "china_laos_border_clearance",
+      "cities": [
+        "mohan",
+        "xishuangbanna",
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "中老铁路磨憨/磨丁「两地两检」通关流程、磨憨240h过境免签与磨丁铁路口岸不办老挝落地签预警",
+      "title_en": "Mohan / Boten Railway Border Clearance ('Two Stops, Two Checks'), Mohan 240h TWOV Status, and Boten Rail No-VOA Trap",
+      "summary_zh": "中老铁路采取「两地两检」通关模式：列车停靠中国磨憨站与老挝磨丁站时，所有跨境旅客均须携带全部随身及大件行李下车进联检大厅办理边检海关查验后再返回原列车。中国磨憨铁路口岸已正式纳入全国65个240小时过境免签口岸（云南9市州+跨24省）；核心避坑预警：老挝磨丁铁路口岸（火车站）支持老挝电子签证（laoevisa.gov.la）与提前贴纸签证，但与磨丁公路口岸不同，磨丁火车站不办理现场落地签证！",
+      "summary_en": "China–Laos Railway international trains use 'Two Stops, Two Inspections': passengers must disembark with ALL luggage at both China's Mohan Station and Laos's Boten Station to clear immigration and customs before re-boarding. Mohan Railway Port is an official 240-hour visa-free transit port (9 Yunnan prefectures plus cross-province travel). CRITICAL TRAP: unlike Boten Highway Port, Boten Railway Station does NOT issue Laos Visa-on-Arrival — foreign travelers needing a Lao visa must obtain a Laos eVisa (laoevisa.gov.la) or embassy sticker visa in advance.",
+      "applicability": {
+        "who": "经中老铁路磨憨铁路口岸与磨丁铁路口岸出入境的外籍旅客",
+        "when": "2026年现行有效（磨憨铁路口岸自2024年12月起纳入240h过境免签口岸）",
+        "conditions": [
+          "在磨憨站与磨丁站均须将随身与大件行李全部搬下列车接受海关X光机查验，不得留在车厢内",
+          "南下赴老挝的外籍非免签旅客须提前办妥老挝电子签（laoevisa.gov.la，入境口岸选“磨丁车站/Boten Railway Station”）或老挝使领馆贴纸签",
+          "北上经磨憨铁路口岸申请中国240小时过境免签的57国旅客，须持有240小时内离开中国前往第三国/地区（非老挝！）的确认联程客票"
+        ],
+        "limitations": [
+          "磨憨公路口岸不在240小时过境免签口岸清单内（仅磨憨铁路口岸支持240h；公路与铁路均支持东盟10国6天西双版纳团签）",
+          "在磨憨/磨丁下车通关时间窗口受列车停靠时刻约束，未提前备好老挝电子签/签证将导致在磨丁站被拒绝入境并错过后续行程"
+        ]
+      },
+      "actionable_steps_zh": [
+        "计划从云南乘中老铁路南下老挝且无老挝免签资格的外籍旅客：至少提前3-5个工作日登录老挝官方电子签证网站 https://cn.laoevisa.gov.la/info 申请eVisa（务必准确选择入境口岸为磨丁火车站并打印批准函），或在老挝驻昆明总领事馆/景洪领事办提前办贴纸签。",
+        "计划从老挝乘中老铁路北上经磨憨铁路口岸申请240h过境免签的57国旅客：提前打印离开中国前往非老挝第三国/地区（如飞往泰国/新加坡/香港/欧美的机票）的确认联程客票，并在线填报NIA外国人入境卡。",
+        "尽量精简行李件数以应对磨憨站与磨丁站两次全员携行李下车过检、上车归位的体力消耗。"
+      ],
+      "actionable_steps_en": [
+        "Southbound into Laos (if not Laos visa-exempt): apply at least 3–5 business days ahead via the official Laos eVisa portal (https://cn.laoevisa.gov.la/info), explicitly selecting Boten Railway Station as your entry port and printing the approval letter, or get a sticker visa at a Lao consulate.",
+        "Northbound into China on 240h TWOV via Mohan Railway Port: print your confirmed onward ticket exiting China within 240 hours to a third country/region other than Laos, and pre-file the NIA online arrival card.",
+        "Pack manageable luggage since every passenger must haul all bags off and back onto the train at both Mohan and Boten inspection halls."
+      ],
+      "pitfalls_or_warnings": [
+        "高危翻车点：老挝磨丁公路口岸允许落地签，但老挝磨丁火车站不办落地签！不少外籍游客混淆公路与铁路口岸规则，坐火车抵达磨丁才发现无签可办。",
+        "严禁将大件行李留在列车行李架上空手下车通关——中老口岸海关要求跨境旅客人箱同行全检。"
+      ],
+      "structured_facts": {
+        "clearance_mode": "Two stops, two inspections (两地两检) — disembark with ALL luggage at Mohan & Boten",
+        "mohan_railway_port_240h_twov_eligible": true,
+        "mohan_highway_port_240h_twov_eligible": false,
+        "yunnan_240h_allowed_prefectures_count": 9,
+        "boten_railway_station_laos_evisa_accepted": true,
+        "boten_railway_station_laos_voa_available": false,
+        "laos_official_evisa_portal": "https://cn.laoevisa.gov.la/info",
+        "verified_station_dwell_minutes": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://cn.laoevisa.gov.la/info",
+          "publisher": "Lao PDR Official eVisa Portal (Ministry of Foreign Affairs of Laos)",
+          "tier": "S1",
+          "excerpt": "Official Lao eVisa entry-port guidance confirming Boten Railway Station accepts Laos eVisa."
+        },
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1688948/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "确认磨憨铁路口岸纳入240小时过境免签适用口岸及云南9市州停留范围。"
+        },
+        {
+          "url": "https://ka.sz.gov.cn/gkmlpt/content/12/12089/post_12089605.html",
+          "publisher": "深圳市人民政府口岸办公室",
+          "tier": "S1",
+          "excerpt": "列明磨憨铁路口岸及云南省昆明、玉溪、楚雄、红河、文山、普洱、西双版纳、大理、丽江9市州240h停留范围。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_station_dwell_minutes"
+      ]
+    },
+    {
+      "id": "transit240h.border.china-vietnam-rail-resumed-may2025-dongdang",
+      "domain": "transit_hubs_240h",
+      "subtopic": "china_vietnam_international_rail",
+      "cities": [
+        "nanning",
+        "pingxiang",
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中越国际旅客列车（2025年5月25日恢复开行）：南宁—河内T8701/MR2时刻与同登站不办越南电子签预警",
+      "title_en": "China–Vietnam International Passenger Train (Resumed May 25, 2025): Nanning–Hanoi T8701/MR2 & Dong Dang No-eVisa Warning",
+      "summary_zh": "停运5年的中越国际联运旅客列车已于2025年5月25日正式恢复开行：南宁站至河内（嘉林）站每日对开T8701/MR2次（18:05南宁开、次日06:30抵河内）与MR1/T8702次（22:20河内开、次日10:06抵南宁），全列软卧配中越英三语乘务员，并每周二/四/五/日接续Z5/Z6次直通北京西。致命避坑点：列车经中国凭祥铁路口岸与越南同登站两地两检，而越南同登火车站不受理越南电子签证，赴越非免签外籍旅客必须提前办妥越南纸质贴纸签证！",
+      "summary_en": "Suspended for 5 years, China–Vietnam international passenger trains officially resumed on May 25, 2025: daily overnight soft-sleeper T8701/MR2 (depart Nanning 18:05, arrive Hanoi Gia Lam 06:30) and MR1/T8702 (depart Hanoi 22:20, arrive Nanning 10:06) with trilingual Chinese/Vietnamese/English crew, plus Beijing West through-connections via Z5/Z6. CRITICAL TRAP: clearance runs at Pingxiang and Dong Dang rail stations, and Vietnam's Dong Dang railway station does NOT accept Vietnam e-visas — non-exempt travelers MUST hold a physical Vietnamese sticker visa.",
+      "applicability": {
+        "who": "搭乘中越国际联运旅客列车往返南宁/北京西与河内（嘉林）的中外旅客",
+        "when": "2025年5月25日恢复开行，2026年常态化每日对开",
+        "conditions": [
+          "列车经凭祥铁路口岸（中国）与同登站（越南）办理两地两检，夜间需下车通关",
+          "凭祥铁路口岸不在240小时过境免签65个口岸名单内，从越南乘火车北上入华的非30天单免/互免国籍旅客须提前办好中国签证"
+        ],
+        "limitations": [
+          "越南同登火车站不受理越南电子签证（Vietnam e-visa），仅认纸质签证或符合越南单/双边免签条件的护照",
+          "国际联运车票须通过指定车站国际售票窗口及官方授权渠道购票，具体实时票价以窗口公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "计划乘T8701次从南宁（或Z5接续从北京西）赴河内的非越南免签外籍旅客，出发前务必到越南使领馆办妥纸质贴纸签证，切勿仅凭越南e-visa登车。",
+        "计划从河内乘MR1/T8702次北上进入南宁的外籍旅客，先核查自己是否享中国30天单方面免签（50国）或互免签证；如否（例如美国护照或越南护照），须提前办妥中国纸质签证——注意越南虽于2026年8月20日加入240h过境免签57国，但凭祥铁路口岸不在65个240h口岸内！",
+        "在凭祥站与同登站夜间停靠期间听从乘务员指引携护照及随身物品下车办理边检海关查验。"
+      ],
+      "actionable_steps_en": [
+        "Southbound to Hanoi on T8701/MR2: if your passport is not visa-exempt for Vietnam, obtain a physical Vietnamese sticker visa at a Vietnamese embassy/consulate before travel — do NOT rely on a Vietnam e-visa at Dong Dang railway station.",
+        "Northbound into Nanning on MR1/T8702: confirm 30-day unilateral/mutual China visa-free eligibility or obtain a Chinese visa in advance — Pingxiang Railway Port is NOT among the 65 eligible 240-hour TWOV ports.",
+        "Follow trilingual crew instructions to disembark for overnight border clearance at both Pingxiang and Dong Dang stations."
+      ],
+      "pitfalls_or_warnings": [
+        "双重签证雷区：① 越南同登站不认越南e-visa；② 中国凭祥铁路口岸不支持240小时过境免签！任一侧准备失误都会在午夜边境被拒载或遣返。",
+        "2025年5月前的旧网帖称中越火车仍停运，该线已于2025年5月25日全面复通。"
+      ],
+      "structured_facts": {
+        "resumption_date": "2025-05-25",
+        "nanning_hanoi_trains": {
+          "southbound": "T8701/MR2 (Nanning 18:05 -> Hanoi Gia Lam 06:30+1, daily)",
+          "northbound": "MR1/T8702 (Hanoi Gia Lam 22:20 -> Nanning 10:06+1, daily)"
+        },
+        "beijing_connection": "Z5 (Thu/Sun from Beijing West -> connects T8701) / Z6 (Tue/Fri from Hanoi MR1 -> connects Z6)",
+        "border_stations": [
+          "Pingxiang Railway Port (China)",
+          "Dong Dang Station (Vietnam)"
+        ],
+        "dong_dang_accepts_vietnam_evisa": false,
+        "pingxiang_rail_240h_twov_eligible": false,
+        "verified_ticket_fare_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.news.cn/world/20250525/219b92f6ebe8481885a95fddacb77d04/c.html",
+          "publisher": "新华网（官方通讯社，S2）",
+          "tier": "S2",
+          "excerpt": "报道停运5年的中越国际联运旅客列车于2025年5月25日起正式恢复开行。"
+        },
+        {
+          "url": "https://xinwen.bjd.com.cn/content/s68307daee4b0ec1c3d977766.html",
+          "publisher": "京报网（北京日报客户端，引述铁路部门公告，S2）",
+          "tier": "S2",
+          "excerpt": "详列T8701/MR2与北京西Z5/Z6接续时刻，并特别提醒越南同登站不受理电子签证，须提前办妥纸质签证。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "确认广西240小时过境免签适用口岸为南宁吴圩、桂林两江、北海福成3座机场，不含凭祥铁路口岸。"
+        }
+      ],
+      "conflicts": [
+        "2020-2025年春旧攻略标注中越国际旅客列车停运；该线已于2025年5月25日恢复每日开行。"
+      ],
+      "needs_recheck_fields": [
+        "verified_ticket_fare_cny"
+      ]
+    },
+    {
+      "id": "transit240h.border.hekou-and-youyiguan-land-ports-clearance",
+      "domain": "transit_hubs_240h",
+      "subtopic": "china_vietnam_land_borders",
+      "cities": [
+        "hekou",
+        "pingxiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中越陆路口岸（云南河口、广西凭祥友谊关）外籍旅客通关核实要点与非240h边界",
+      "title_en": "China–Vietnam Land Borders (Hekou & Pingxiang Youyiguan): Operating Hours, Visa Rules, and Non-240h Boundary",
+      "summary_zh": "云南河口口岸（南溪河客运通道，对应越南老街，通常每日北京时间08:00-20:00开放）与广西凭祥友谊关口岸（对应越南友谊口岸，旅检通常08:00-21:00开放）是中越最繁忙的两大公路步行陆路口岸。外籍旅客须特别核实：中国目前不签发常规旅游电子签证，且河口口岸与友谊关口岸均不在全国65个240小时过境免签口岸清单内——除非持50国30天单免或双边互免普通护照，否则经陆路入华必须提前办妥中国纸质签证。",
+      "summary_en": "Yunnan's Hekou Port (opposite Lao Cai, typically 08:00–20:00 Beijing Time) and Guangxi's Pingxiang Youyiguan Port (opposite Huu Nghi, passenger hours typically 08:00–21:00 Beijing Time) are the two busiest China–Vietnam road crossings. Key rule for foreign travelers: China does not issue standard tourist e-visas, and NEITHER Hekou nor Youyiguan is on China's 65-port 240-hour TWOV list — unless holding 30-day unilateral or mutual visa-free eligibility, you MUST obtain a Chinese visa before crossing overland.",
+      "applicability": {
+        "who": "经云南河口（往返越南沙巴/老街/河内）或广西友谊关（往返谅山/河内）陆路跨境的外籍旅客",
+        "when": "河口常规约08:00-20:00（北京时间）、友谊关常规约08:00-21:00（北京时间），具体以口岸当日公告为准",
+        "conditions": [
+          "入华须符合中国50国30天单方面免签、双边互免签证条件，或持有有效中国签证及有效期建议6个月以上的护照",
+          "中越两地存在1小时时差（北京时间比越南时间快1小时），务必按北京时间计算口岸闭关时间"
+        ],
+        "limitations": [
+          "河口与友谊关均不可申办240小时过境免签，也不面向普通自由行散客普遍签发旅游落地签",
+          "自中国出境入越时须另行核验越南最新电子签（Vietnam e-visa）在老街（Lao Cai）与友谊（Huu Nghi）陆路口岸的适用名录及打印纸质批准件"
+        ]
+      },
+      "actionable_steps_zh": [
+        "规划陆路自越南经河口或友谊关进入中国前，先核验护照是否属于50国30天单方面免签或互免国家；若否（如美国、越南等国护照），必须在河内/胡志明市等地提前办好中国签证。",
+        "严格按北京时间提前至少1-1.5小时抵达口岸（河口20:00、友谊关21:00闭关），避免因中越1小时时差误算而滞留边境。",
+        "提前在手机完成NIA线上外国人入境卡申报，并保留好中国境内后续火车票（如河口北站动车往昆明/建水）与酒店订单供查验。"
+      ],
+      "actionable_steps_en": [
+        "Verify whether your passport qualifies for China's 50-country 30-day unilateral or bilateral mutual visa-free entry; if not (e.g., US or Vietnamese passports), secure a Chinese visa before traveling overland to Hekou or Youyiguan.",
+        "Arrive at least 60–90 minutes before Beijing Time closing (20:00 Hekou / 21:00 Youyiguan), remembering Beijing Time is 1 hour ahead of Vietnam Time.",
+        "Pre-submit the NIA online arrival card and keep China rail/hotel confirmations ready (e.g., Hekou North Station trains to Kunming)."
+      ],
+      "pitfalls_or_warnings": [
+        "高发误解：2026年8月20日越南虽已加入中国240小时过境免签57国名单，但河口与友谊关陆路口岸并不在65个适用口岸内！持越南护照或美国护照想用240h过境免签，须改走磨憨铁路口岸或昆明/南宁/桂林等适用航空口岸。",
+        "请勿把越南签发的“Vietnam e-visa”误认为可双向通关——其仅用于进入越南，不可用于入境中国。"
+      ],
+      "structured_facts": {
+        "hekou_port": {
+          "province": "Yunnan (opposite Lao Cai, Vietnam)",
+          "typical_hours_beijing_time": "08:00-20:00",
+          "eligible_for_240h_twov_entry": false
+        },
+        "youyiguan_port": {
+          "province": "Guangxi (opposite Huu Nghi, Vietnam)",
+          "typical_hours_beijing_time": "08:00-21:00",
+          "eligible_for_240h_twov_entry": false
+        },
+        "time_difference_note": "Beijing Time (UTC+8) is 1 hour ahead of Vietnam Time (UTC+7)",
+        "china_general_tourist_evisa_exists": false,
+        "unilateral_30d_and_mutual_visa_free_accepted": true,
+        "verified_vietnam_side_evisa_port_updates": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hhhk.gov.cn/xjcontent.jsp?urltype=leadermail.LeaderMailContentUrl&wbtreeid=2451&leadermailid=86A26E0E71C0827FB22BEC328FD49206",
+          "publisher": "云南省河口瑶族自治县人民政府网",
+          "tier": "S1",
+          "excerpt": "官方答复河口口岸出入境护照有效期、签证及边检通关查验要求。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "明确65个240小时过境免签适用口岸清单，不含云南河口与广西友谊关公路口岸。"
+        },
+        {
+          "url": "https://english.www.gov.cn/news/202612/01/content_WS6b0e995bc6d00ca5f9a0eaf2.html",
+          "publisher": "The State Council of the PRC (english.www.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Confirms 30-day unilateral visa-free entry (extended through Dec 31, 2028) applies across all open sea, land, and air ports."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_vietnam_side_evisa_port_updates"
+      ]
+    },
+    {
+      "id": "transit240h.border.china-kazakhstan-horgos-alashankou-30d-mutual",
+      "domain": "transit_hubs_240h",
+      "subtopic": "china_kazakhstan_land_borders",
+      "cities": [
+        "horgos",
+        "alashankou",
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中哈陆路口岸（霍尔果斯、阿拉山口）：30天互免签证、公路周日闭关规律与新疆无240h提示",
+      "title_en": "China–Kazakhstan Borders (Horgos & Alashankou): 30-Day Mutual Visa-Free, Highway Schedule Rules, and No-240h Warning for Xinjiang",
+      "summary_zh": "新疆霍尔果斯口岸（衔接阿拉木图）与阿拉山口口岸（衔接多斯特克）是中哈跨境大巴、自驾与铁路的核心陆路通道。中哈互免签证协定（2023年11月10日生效）允许哈萨克斯坦普通护照旅客单次免签停留不超过30日、每180日累计不超过90日；50国单方面免签普通护照旅客亦可经两口岸免签入华。重要核实点：中哈边境公路口岸常规按周一至周六运行（周日及法定节假日可能暂停客检，以口岸公告为准），且新疆全境不在240小时过境免签24省名单内。",
+      "summary_en": "Xinjiang's Horgos Port (linking Almaty) and Alashankou Port (linking Dostyk) are the main China–Kazakhstan land and rail gateways. Under the China–Kazakhstan mutual visa-free agreement (effective Nov 10, 2023), Kazakh ordinary passport holders stay up to 30 days per entry (max 90 days per 180 days), and nationals of China's 50 unilateral visa-free countries may also enter overland here. Crucially, China–Kazakhstan highway ports typically operate Mon–Sat (check Sunday/holiday closures), and Xinjiang is NOT included in the 24-province 240-hour TWOV program.",
+      "applicability": {
+        "who": "经霍尔果斯或阿拉山口陆路/铁路口岸往返中国新疆与哈萨克斯坦的哈籍及第三国外籍旅客",
+        "when": "2026年现行有效（中哈公路口岸常规周一至周六通关、铁路口岸昼夜开放，具体以口岸现场及节假日通告为准）",
+        "conditions": [
+          "哈萨克斯坦籍旅客须遵守单次<=30天、每180天累计<=90天条约限制",
+          "欧洲/澳新/日韩/加/英/俄等50国单方面免签普通护照旅客可在两口岸直接30天免签入境新疆",
+          "非30天单免且非互免的第三国公民（如美国护照）必须提前办妥中国签证，因新疆无240小时过境免签口岸"
+        ],
+        "limitations": [
+          "中哈国际客运班车（霍尔果斯—阿拉木图/雅尔肯特、阿拉山口—多斯特克）发车班次受季节、中哈法定假日与边境排队时长波动较大",
+          "注意区分“中哈霍尔果斯国际边境合作中心”（跨境购物区）与“霍尔果斯公路/铁路出入境口岸”——入合作中心不可等同于正式出入境哈萨克斯坦腹地"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出行前先核对护照入境资格：哈萨克斯坦（双边30天互免）及50国单免（如英、加、俄、欧、澳、新、日、韩）可直接陆路通关；美国等非免签护照须在出发前办好中国签证。",
+        "避开周日及中哈双方重大法定节假日经公路口岸跨境，出行前1-2日向霍尔果斯或阿拉山口客运站确认当日国际班车开行与通关时段。",
+        "预留半天以上弹性时间应对中哈公路口岸客流与车检排队，并提前完成NIA线上外国人入境卡申报。"
+      ],
+      "actionable_steps_en": [
+        "Confirm visa eligibility before approaching the border: Kazakhstan (30-day bilateral mutual) and China's 50 unilateral visa-free nations (e.g., UK, Canada, Russia, EU, Australia, NZ, Japan, South Korea) can enter visa-free; US and other non-exempt passports require a pre-arranged Chinese visa.",
+        "Avoid planning highway border crossings on Sundays or Chinese/Kazakh public holidays without first confirming port operating status and international coach departures with Horgos or Alashankou bus terminals.",
+        "Budget half a day for highway border queues and submit the NIA online arrival card in advance."
+      ],
+      "pitfalls_or_warnings": [
+        "高发误区：把“进入霍尔果斯中哈合作中心”误当成“已出境至哈萨克斯坦并重置免签天数”，或误以为新疆机场/霍尔果斯支持240小时过境免签——新疆全域不在24省240h名单内！",
+        "中哈两地时差（北京时间比哈萨克斯坦统一时间UTC+5快3小时）极易导致看错国际班车发车时间与口岸闭关时间。"
+      ],
+      "structured_facts": {
+        "ports": [
+          "Horgos Port (霍尔果斯口岸)",
+          "Alashankou Port (阿拉山口口岸)"
+        ],
+        "china_kz_mutual_visa_free": {
+          "effective_date": "2023-11-10",
+          "max_single_stay_days": 30,
+          "cumulative_limit": "90 days within any 180-day period"
+        },
+        "highway_port_typical_schedule": "Monday–Saturday (rail port 24/7; subject to holiday notices)",
+        "xinjiang_in_240h_twov_24_provinces": false,
+        "unilateral_50_countries_30d_accepted": true,
+        "time_difference_note": "Beijing Time (UTC+8) is 3 hours ahead of Kazakhstan Time (UTC+5)",
+        "verified_coach_schedules_and_fares": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.xjyl.gov.cn/xjylz/c112425/202311/7a52c58c46414ef6a19ebdd18f77276d.shtml",
+          "publisher": "新疆伊犁哈萨克自治州人民政府网",
+          "tier": "S1",
+          "excerpt": "官方发布中哈互免签证协定2023年11月10日生效，规定单次不超过30日、每180日累计不超过90日。"
+        },
+        {
+          "url": "https://www.xinjiang.gov.cn/xinjiang/dzdt/202411/28d794e44ca2406dabe287033803e5a8.shtml",
+          "publisher": "新疆维吾尔自治区人民政府官网",
+          "tier": "S1",
+          "excerpt": "报道霍尔果斯与阿拉山口口岸跨境客运班车、自驾游与边检通关服务优化。"
+        },
+        {
+          "url": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/xj/202406/t20240611_953403.html",
+          "publisher": "中华人民共和国文化和旅游部官网",
+          "tier": "S1",
+          "excerpt": "介绍阿拉山口—多斯特克及霍尔果斯国际客运班车常态化通关与跨境旅游。"
+        },
+        {
+          "url": "https://www.mfa.gov.cn/wjb_673085/zzjg_673183/bjhysws_674671/bhgjty/kaglty/202303/P020230320563226064589.pdf",
+          "publisher": "中华人民共和国外交部条约文件（PDF）",
+          "tier": "S1",
+          "excerpt": "中哈边境口岸管理协定规定公路口岸常规周一至周六运行、铁路口岸全年昼夜开放。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_coach_schedules_and_fares"
+      ]
+    },
+    {
+      "id": "transit240h.border.china-mongolia-russia-v3-v4-k23-erenhot",
+      "domain": "transit_hubs_240h",
+      "subtopic": "china_mongolia_russia_rail",
+      "cities": [
+        "erenhot",
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中蒙俄二连浩特口岸2025-2026重大复通：V3/4次（北京—伊尔库茨克）重启、K23/24复开与换轮通关",
+      "title_en": "Erenhot China–Mongolia–Russia Rail Border (2025–2026 Resumptions): V3/V4 Beijing–Irkutsk, K23/K24, and Bogie Gauge Change",
+      "summary_zh": "内蒙古二连浩特口岸（对应蒙古扎门乌德）在2025-2026年迎来标志性国际列车复通：北京—乌兰巴托K23/24次已于2025年6月恢复常态化运行；停运6年的中蒙俄跨国列车于2026年11月25日以全新车次V3/4次正式重启，运行区间调整为北京站经乌兰巴托至俄罗斯伊尔库茨克（不再直达莫斯科，全程2666公里约55小时，每周三07:27北京开/每周六06:58伊尔库茨克开）。列车在二连浩特须执行1435mm标准轨至1520mm宽轨换轮作业。注意：内蒙古及二连浩特口岸不在240小时过境免签范围。",
+      "summary_en": "Inner Mongolia's Erenhot rail/land border (opposite Zamyn-Uud, Mongolia) saw landmark rail resumptions in 2025–2026: Beijing–Ulaanbaatar K23/K24 resumed regular service in June 2025, and the iconic Trans-Mongolian train relaunched on November 25, 2026 as V3/V4 running weekly between Beijing Station, Ulaanbaatar, and Irkutsk, Russia (shortened from Moscow; 2,666 km, ~55h; Wed 07:27 ex-Beijing, Sat 06:58 ex-Irkutsk) with bogie gauge-changing (1,435mm to 1,520mm) at Erenhot. Inner Mongolia / Erenhot is NOT a 240-hour TWOV port.",
+      "applicability": {
+        "who": "搭乘V3/4次、K23/24次或经二连浩特公路口岸往返中国、蒙古与俄罗斯的中外旅客",
+        "when": "K23/24自2025年6月复开；V3/4自2026年11月25日起每周一班运行",
+        "conditions": [
+          "乘V3/4次跨三国须逐一核验中国、蒙古国与俄罗斯三方入境/过境签证或免签资格（俄罗斯普通护照享中国30天单方面免签至2028年12月31日）",
+          "国际联运车票须通过授权国际联运售票点或指定渠道实名预订，不在普通12306国内余票池中直接发售"
+        ],
+        "limitations": [
+          "二连浩特口岸与内蒙古全域均不在240小时过境免签24省名单内；非中国30天单免/互免国籍旅客（如美国护照或蒙古国普通护照按适用协议核对）不可凭240h经二连浩特入华",
+          "V3/4次目前终到俄罗斯伊尔库茨克，前往莫斯科须另行衔接俄铁国内车次"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预订V3/4次（每周三07:27北京站发、周五14:55抵伊尔库茨克；返程周六06:58伊尔库茨克发、周一14:35抵北京站）前，逐国核验所持护照对中国、蒙古与俄罗斯三国的签证/免签要求。",
+        "通过授权国际联运售票渠道提前实名订票并确认取票方式；二连浩特口岸停留数小时办理边检与换轮期间，遵循乘务员提示留在指定区域或下车候检。",
+        "经二连浩特口岸入华的外籍旅客提前在手机端提交NIA线上外国人入境卡。"
+      ],
+      "actionable_steps_en": [
+        "Before booking V3/V4 (Wed 07:27 Beijing -> Fri 14:55 Irkutsk; return Sat 06:58 Irkutsk -> Mon 14:35 Beijing), verify visa/exemption requirements individually for China, Mongolia, and Russia.",
+        "Purchase international through-tickets via authorized international rail agencies/counters rather than standard domestic 12306 screens, and follow crew instructions during Erenhot's multi-hour border inspection and bogie gauge-change procedure.",
+        "Pre-submit the NIA online arrival card prior to entering China at Erenhot."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿按历史旧攻略寻找“北京直达莫斯科K3次”——2026年11月25日复开后车次已改为V3/4次且终点调整为贝加尔湖畔的伊尔库茨克！",
+        "二连浩特不在240小时过境免签口岸清单内：持有美国护照等非中国30天免签护照的西伯利亚铁路玩家，不可指望在二连浩特办240h入华，必须提前办好中国签证。"
+      ],
+      "structured_facts": {
+        "port_name": "Erenhot Port (二连浩特口岸 — opposite Zamyn-Uud, Mongolia)",
+        "v3_v4_train": {
+          "resumed_date": "2026-11-25",
+          "route": "Beijing Station <-> Erenhot <-> Ulaanbaatar <-> Irkutsk (Russia)",
+          "distance_km": 2666,
+          "duration_hours": 55,
+          "frequency": "Weekly (Wed 07:27 ex-Beijing; Sat 06:58 ex-Irkutsk)",
+          "terminates_at_moscow": false
+        },
+        "k23_k24_resumed_month": "2025-06",
+        "bogie_gauge_change_mm": "1435mm <-> 1520mm at Erenhot",
+        "erenhot_240h_twov_eligible": false,
+        "unilateral_30d_visa_free_accepted": true,
+        "verified_official_foreigner_ticket_agency_prices": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://money.udn.com/money/story/5603/9907099",
+          "publisher": "联合新闻网经济日报（引述中蒙俄铁路重启通报，S2）",
+          "tier": "S2",
+          "excerpt": "详述2026年11月25日中蒙俄国际列车以V3/4次复开，周三07:27北京开、周五14:55抵伊尔库茨克，经二连浩特/扎门乌德/纳乌什基口岸。"
+        },
+        {
+          "url": "https://www.imsilkroad.com/news/p/519689.html",
+          "publisher": "新华丝路网（新华社主办，S2）",
+          "tier": "S2",
+          "excerpt": "说明二连浩特国际换轮库1435mm标准轨与1520mm宽轨换轮作业流程。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147418/n147463/c243290/content.html",
+          "publisher": "National Immigration Administration (English Portal)",
+          "tier": "S1",
+          "excerpt": "Confirms Russia and 48 other nations remain covered by China's 30-day unilateral visa-free policy through December 31, 2028."
+        }
+      ],
+      "conflicts": [
+        "历史资料称北京至俄罗斯国际列车为直达莫斯科的K3/4次；2026年11月25日复开后车次调整为V3/4次，运行区间缩短为北京—乌兰巴托—伊尔库茨克。"
+      ],
+      "needs_recheck_fields": [
+        "verified_official_foreigner_ticket_agency_prices"
+      ]
+    },
+    {
+      "id": "transit240h.border.manzhouli-zabaikalsk-353-354-russia-border",
+      "domain": "transit_hubs_240h",
+      "subtopic": "china_russia_land_rail_border",
+      "cities": [
+        "manzhouli"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中俄满洲里口岸2026通关核实：353/354次短途国际列车3月复通与俄罗斯30天单免入境边界",
+      "title_en": "Manzhouli China–Russia Border (2026): Train 353/354 Resumed (March 2026), Russian 30-Day Visa-Free Access, and Non-240h Scope",
+      "summary_zh": "内蒙古满洲里口岸（对应俄罗斯后贝加尔斯克）是中俄重要陆路与铁路客运通道。停运多年的满洲里—后贝加尔斯克353/354次国际旅客列车已于2026年3月8日正式恢复开行（每周往返两班，单程约25分钟），公路口岸亦常态化高效运行。俄罗斯持普通护照人员已纳入中国30天单方面免签范围（已延至2028年12月31日），但满洲里口岸不在240小时过境免签口岸清单内，非全国免签的第三国旅客须提前办妥签证。",
+      "summary_en": "Inner Mongolia's Manzhouli Port (opposite Zabaikalsk, Russia) resumed the short-hop 353/354 international passenger train on March 8, 2026 (twice weekly, ~25-minute journey) alongside regular highway crossings. Russian ordinary passport holders enjoy China's 30-day unilateral visa-free policy (extended through December 31, 2028) at Manzhouli, but Manzhouli is NOT a 240-hour TWOV port — non-exempt third-country nationals must obtain a Chinese visa in advance.",
+      "applicability": {
+        "who": "经满洲里公路或铁路口岸往返中国内蒙古与俄罗斯后贝加尔斯克的俄籍及第三国外籍旅客",
+        "when": "353/354次自2026年3月8日复通，2026年常态化运行",
+        "conditions": [
+          "俄罗斯普通护照及中国50国单方面免签/双边互免国家普通护照可经满洲里公路与铁路口岸免签入华",
+          "自中国出境赴俄罗斯的第三国旅客须另行核验俄罗斯签证或俄罗斯电子签在后贝加尔斯克口岸的适用规定"
+        ],
+        "limitations": [
+          "满洲里不在65个240小时过境免签口岸清单内（内蒙古全域不在24省名单内）",
+          "353/354次发车日期与售票窗口实时调整，极寒冬季公路口岸亦可能受暴雪影响"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出行前核查自身护照入华资格（俄罗斯及50国单免/互免护照免签入华；非免签第三国护照须提前办中国签证），并核验赴俄方向签证要求。",
+        "搭乘每周两班的353/354次短途国际列车往返满洲里与后贝加尔斯克时，提前向满洲里站国际售票处核实当周开行日、购票与国际候车室进站截止时间。",
+        "提前通过NIA官方渠道在线填报外国人入境卡，配合智慧口岸两地两检流程。"
+      ],
+      "actionable_steps_en": [
+        "Verify China entry eligibility (Russian and other 50-country unilateral/mutual visa-free ordinary passports qualify; non-exempt third-country nationals need a visa) and confirm Russian entry requirements for Zabaikalsk.",
+        "Check current weekly operating days, ticketing cutoffs, and international waiting hall check-in times at Manzhouli Station for Train 353/354.",
+        "Pre-submit the NIA online arrival card before clearing Manzhouli border inspection."
+      ],
+      "pitfalls_or_warnings": [
+        "勿将满洲里口岸与240小时过境免签挂钩——内蒙古全境不在240h适用范围内。",
+        "满洲里冬季严寒可达零下30℃以下，公路跨境巴士如遇暴雪或排长队易大面积延误，务必预留充足中转余量。"
+      ],
+      "structured_facts": {
+        "port_name": "Manzhouli Port (满洲里口岸 — opposite Zabaikalsk, Russia)",
+        "train_353_354": {
+          "resumed_date": "2026-03-08",
+          "route": "Manzhouli <-> Zabaikalsk",
+          "frequency": "Twice weekly",
+          "journey_minutes": 25
+        },
+        "manzhouli_240h_twov_eligible": false,
+        "russia_unilateral_30d_valid_through": "2028-12-31",
+        "verified_353_354_days_and_fare": null,
+        "verified_highway_hours": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.cztv.com/newsDetail/857675",
+          "publisher": "中国蓝新闻（浙江广电官方客户端，S2）",
+          "tier": "S2",
+          "excerpt": "报道满洲里—后贝加尔斯克353/354次国际旅客列车于2026年3月8日恢复开行，每周往返两次、单程约25分钟。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147418/n147463/c243290/content.html",
+          "publisher": "National Immigration Administration (English Portal)",
+          "tier": "S1",
+          "excerpt": "Confirms Russia is included in China's 30-day unilateral visa-free policy extended through December 31, 2028."
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "确认240小时过境免签24个适用省（区、市）与65个口岸不含内蒙古满洲里口岸。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_353_354_days_and_fare",
+        "verified_highway_hours"
+      ]
+    },
+    {
+      "id": "transit240h.border.land-border-240h-exclusion-boundary-rule",
+      "domain": "transit_hubs_240h",
+      "subtopic": "land_border_240h_boundary",
+      "cities": [
+        "mohan",
+        "hong_kong",
+        "zhuhai",
+        "hekou",
+        "pingxiang",
+        "horgos",
+        "erenhot",
+        "manzhouli"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "全国陆路/铁路/客运港口岸「能否办理240小时过境免签」官方红黑榜边界速查",
+      "title_en": "Official Boundary Matrix: Which Land, Rail, and Ferry Ports Allow vs. Exclude 240-Hour Visa-Free Transit",
+      "summary_zh": "中国65个240小时过境免签口岸仍以国际机场为主体，仅对极少数指定铁路、陆路与海港口岸开放。截至2026年底，支持240小时过境免签的非航空口岸重点包括：磨憨铁路口岸、广深港高铁西九龙站口岸、横琴口岸、港珠澳大桥口岸、广州琶洲客运港、中山港及指定邮轮/海港口岸；而罗湖、福田、深圳湾、皇岗、莲塘、拱北、青茂、磨憨公路、河口、友谊关、凭祥铁路、霍尔果斯、阿拉山口、二连浩特、满洲里均不支持240小时过境免签入出境！",
+      "summary_en": "China's 65 eligible 240-hour TWOV ports remain predominantly international airports, with only a small, explicitly listed subset of rail, land, and ferry ports included. As of late 2026, key non-air 240h ports include Mohan Railway Port, HK West Kowloon HSR, Hengqin Port, HZMB Port, Guangzhou Pazhou Ferry Terminal, Zhongshan Passenger Port, and designated seaports — whereas Luohu, Futian, Shenzhen Bay, Huanggang, Liantang, Gongbei, Qingmao, Mohan Highway, Hekou, Youyiguan, Pingxiang Rail, Horgos, Alashankou, Erenhot, and Manzhouli are ALL EXCLUDED from 240h TWOV.",
+      "applicability": {
+        "who": "所有拟经铁路、陆路或水路入出境中国且不享有30天单免/互免资格的57国旅客",
+        "when": "2025年11月5日65口岸扩容后的2026年现行规则",
+        "conditions": [
+          "仅在口岸名称精确出现在NIA最新版65口岸清单内时，才可作为240小时过境免签的入境或出境口岸",
+          "持50国30天单方面免签或双边互免护照的旅客不受65口岸限制，可通行全部对外开放海陆空口岸（青茂口岸证件限制除外）"
+        ],
+        "limitations": [
+          "陆路或铁路出境时亦须从65个指定口岸离境，不可“机场240h入境 + 河口/罗湖/霍尔果斯陆路出境”"
+        ]
+      },
+      "actionable_steps_zh": [
+        "设计跨国陆路/铁路或港澳陆水联运240h行程时，先对照白名单校验“入境口岸”和“出境口岸”是否双双在65口岸之内。",
+        "凡涉及河口、友谊关、凭祥铁路、霍尔果斯、阿拉山口、二连浩特、满洲里或深港传统陆路口岸（罗湖/福田/深圳湾/皇岗/莲塘），若无30天单免或互免资格，必须提前办好中国签证。",
+        "若行程经中老铁路，务必选用“磨憨铁路口岸”（乘国际列车）而非“磨憨公路口岸”（乘大巴）以保留240h过境免签资格。"
+      ],
+      "actionable_steps_en": [
+        "When planning rail, road, or ferry segments under 240h TWOV, verify BOTH your entry port and your exit port appear on NIA's official 65-port roster.",
+        "If crossing via Hekou, Youyiguan, Pingxiang Rail, Horgos, Alashankou, Erenhot, Manzhouli, or Shenzhen–HK land crossings (Luohu/Futian/Shenzhen Bay/Huanggang/Liantang) without 30-day unilateral/mutual visa-free status, obtain a Chinese visa beforehand.",
+        "On the China–Laos corridor, take the international train via Mohan Railway Port (240h-eligible) rather than a bus via Mohan Highway Port (not 240h-eligible)."
+      ],
+      "pitfalls_or_warnings": [
+        "极容易踩中的隐蔽违规：乘飞机经昆明长水机场办240h入境后，试图坐大巴经河口口岸陆路去越南——因为河口口岸不在65个出境口岸名单内，这种行程在昆明入境时就会因“离境口岸不合规”被拒！必须改乘中老铁路经磨憨铁路口岸或乘飞机经指定机场离境。"
+      ],
+      "structured_facts": {
+        "key_non_air_ports_allowing_240h_twov": [
+          "Mohan Railway Port (磨憨铁路口岸)",
+          "West Kowloon Station Port (广深港高铁西九龙站口岸)",
+          "Hengqin Port (横琴口岸)",
+          "HZMB Port (港珠澳大桥口岸)",
+          "Guangzhou Pazhou Ferry Terminal (广州琶洲客运港口岸)",
+          "Zhongshan Passenger Port (中山港口岸)",
+          "Designated seaports (Tianjin, Qinhuangdao, Shanghai, Zhoushan, Xiamen, etc.)"
+        ],
+        "major_land_rail_ports_excluded_from_240h_twov": [
+          "Luohu",
+          "Futian",
+          "Shenzhen Bay",
+          "Huanggang",
+          "Liantang",
+          "Gongbei",
+          "Qingmao",
+          "Mohan Highway",
+          "Hekou",
+          "Pingxiang Youyiguan",
+          "Pingxiang Railway",
+          "Horgos",
+          "Alashankou",
+          "Erenhot",
+          "Manzhouli"
+        ],
+        "both_entry_and_exit_must_be_on_65_port_list": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147413/c187308/content.html",
+          "publisher": "National Immigration Administration (English Portal)",
+          "tier": "S1",
+          "excerpt": "Specifies the 5 Guangdong land/rail/ferry ports added on Nov 5, 2025 to reach 65 total 240-hour visa-free transit ports."
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "明确240小时过境免签须从全国65个指定对外开放口岸入出境。"
+        },
+        {
+          "url": "https://ka.sz.gov.cn/gkmlpt/content/12/12089/post_12089605.html",
+          "publisher": "深圳市人民政府口岸办公室",
+          "tier": "S1",
+          "excerpt": "官方口岸与24省适用区域明细，涵盖磨憨铁路口岸并排除未列名陆路口岸。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.pitfall.240h-no-roundtrip-a-china-a-trap",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_failure_checklist",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-04-28",
+      "update_cadence": "quarterly",
+      "title_zh": "【高频过境翻车避坑 #1】240h不可A->中国->A往返、隐蔽经停点与“假弃程票”拒载陷阱",
+      "title_en": "[Transit Pitfall Checklist #1] Why 240h TWOV Rejects A -> China -> A Round Trips, Hidden Layovers, and Throwaway Tickets",
+      "summary_zh": "基于海外旅行社区（r/Chinavisa、r/travelchina）高频被拒登机与边检劝返案例总结（非官方规则）：240小时过境免签头号翻车原因是误以为“只要停留不超过10天即可往返（如美国->上海->美国）”，或忽略了紧邻进出中国的境外经停点（如伦敦->东京->上海->东京被判为日本->中国->日本）。社区同时严正警示：企图用“买张飞香港假票/弃程票骗过入境后再改飞回原出发国”极易在出境边检核查完整航班轨迹时面临违法滞留追责。",
+      "summary_en": "From frequent denied-boarding and border-refusal reports on r/Chinavisa and r/travelchina (non-official community experience): the #1 240h TWOV failure is booking an A -> China -> A round trip (e.g., US -> Shanghai -> US) or overlooking an immediate intermediate hub (e.g., London -> Tokyo -> Shanghai -> Tokyo counts as Japan -> China -> Japan!). Communities also strongly warn against 'throwaway' third-country tickets, as exit immigration audits actual departure destinations and penalizes violations.",
+      "applicability": {
+        "who": "使用240小时过境免签的57国旅客（尤其美国等不享30天单免国籍）",
+        "when": "机票预订前与海外始发值机核验阶段",
+        "conditions": [
+          "判定A与C看的是直飞抵达中国内地的上一个境外国家/地区，以及离开中国内地后飞往的下一个境外国家/地区"
+        ],
+        "limitations": [
+          "本条目系海外社区实测教训归纳（S3），法定认定标准以NIA条款及始发航司Timatic核验为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【避坑自查】把整趟机票按航段拆成链条，只圈出“进入中国内地前的最后一个境外机场所在国/地区（A）”与“离开中国内地后的第一个境外机场所在国/地区（C）”，严格验证 A != C。",
+        "【合法构造方案】计划从美国往返中国玩10天且无签证时，真实搭乘“美国 -> 上海（240h入境）-> 香港/首尔/东京/台北（停留或转机）-> 美国”，确保每一段真实乘坐而非弃程。",
+        "【严防联程经停陷阱】购买非直飞联程票时，务必检查去程和回程是否碰巧在同一个第三方枢纽（如都在首尔ICN或香港HKG转机），若是则构成ICN->中国->ICN或HKG->中国->HKG而直接失效！"
+      ],
+      "actionable_steps_en": [
+        "[Self-Check] List every flight leg and isolate ONLY the last non-mainland country/region directly before Mainland China (A) and the first non-mainland country/region directly after Mainland China (C); confirm A != C.",
+        "[Compliant Routing] To visit China for up to 10 days from the US without a visa, genuinely fly US -> Shanghai (240h TWOV) -> Hong Kong / Seoul / Tokyo / Taipei -> US rather than trying to loop US -> China -> US.",
+        "[Stopover Trap Check] When buying one-stop tickets, verify your inbound and outbound flights do NOT both connect through the exact same hub (e.g., both via Seoul ICN or HKG), which turns the China portion into ICN -> China -> ICN and invalidates TWOV."
+      ],
+      "pitfalls_or_warnings": [
+        "本条目为社区实操经验（S3）；绝对禁止伪造或购买“弃程票”欺骗边检，真实出境航段与入境申报不符可能引发罚款、拘留或后续入境限制。",
+        "香港、澳门、台湾各算独立第三地区，但“香港进、香港出”仍属于A=C，严禁用于240h过境免签。"
+      ],
+      "structured_facts": {
+        "pitfall_category": "roundtrip_and_hidden_stopover_disqualification",
+        "invalid_examples": [
+          "USA -> PVG -> USA (A == C)",
+          "London -> Tokyo -> PVG -> Tokyo -> London (immediate legs are Japan -> China -> Japan)",
+          "Hong Kong -> Shenzhen -> Hong Kong (A == C)"
+        ],
+        "valid_examples": [
+          "USA -> PVG -> Hong Kong -> USA (USA -> China -> HK)",
+          "USA -> PEK -> Seoul -> USA (USA -> China -> South Korea)",
+          "Hong Kong -> West Kowloon HSR -> Guangzhou -> Macao (HK -> China -> Macao)"
+        ],
+        "throwaway_ticket_risk": "Severe exit immigration audit & penalty risk",
+        "non_official_disclaimer": true
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/Chinavisa/comments/1p8yjhe/does_twov_work_if_i_show_a_3rdcountry_ticket_but/",
+          "publisher": "Reddit r/Chinavisa (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Traveler discussion warning against throwaway onward tickets and explaining exit immigration flight-trail checks."
+        },
+        {
+          "url": "https://www.reddit.com/r/Chinavisa/comments/1iy344e/are_separate_tickets_allowed_for_chinas_240hour/",
+          "publisher": "Reddit r/Chinavisa (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Practical explanation of immediate preceding and succeeding non-mainland ports controlling A -> China -> C eligibility."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.pitfall.separate-tickets-self-transfer-baggage-claim",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_failure_checklist",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "chengdu"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-04-28",
+      "update_cadence": "quarterly",
+      "title_zh": "【高频过境翻车避坑 #2】非联程票（Separate Tickets）需入境取行李：24h空侧直转失效与240h应对策略",
+      "title_en": "[Transit Pitfall Checklist #2] Separate Tickets & Self-Transfer Baggage Claim: Why 24h Airside Direct Transit Fails and How to Survive",
+      "summary_zh": "综合r/Chinavisa、r/travelchina大量实测案例（非官方经验）：分段单独购买的两张机票（非同一PNR联程票）在满足第三国条件时，中国边检允许用于240小时过境免签；但它最大的隐形杀手在于“托运行李无法直挂”——一旦需要提取托运行李再重新值机，您就必须穿过入境边检进入陆侧到达厅，彻底丧失19机场“24小时纯空侧免边检直转”资格！若您的国籍或机场不支持入境临时许可，或转机间隔少于3.5小时，极易当场误机或遭始发地拒载。",
+      "summary_en": "Per extensive r/Chinavisa and r/travelchina traveler reports (non-official community experience), separate tickets on different bookings are accepted by Chinese immigration for 240h TWOV when A -> China -> C holds — but checked baggage is rarely through-checked across separate bookings. Needing to claim luggage forces you through arrival immigration into the landside hall, immediately disqualifying you from '24-hour airside direct transit without inspection' and requiring 3.5–4.5+ hours of buffer.",
+      "applicability": {
+        "who": "通过OTA拼票或分开预订两家不同航司航班经中国中转的国际旅客",
+        "when": "全年适用，尤其涉及低成本航司或跨联盟无行李直挂协议的转机组合",
+        "conditions": [
+          "仅靠手提行李（Carry-on only）且次程支持线上值机/空侧中转柜台打登机牌时，摩擦显著降低"
+        ],
+        "limitations": [
+          "本条目为社区实操经验总结（S3）；不同航司在具体枢纽是否提供跨票行李直挂或空侧中转捞行李服务差异极大，须以承运航司官方回复为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【避坑优先级1】若行程为非联程自转且衔接不足4小时，尽量采用纯随身登机箱（不托运行李），并提前确认后程航司能否手机值机或在机场空侧中转台出登机牌。",
+        "【避坑优先级2】一旦携带托运行李且两段非联程，按“必须入境中国”做全流程规划：核查自己是否符合240h TWOV / 30天免签 / 24h临时入境许可，并将同楼转机缓冲拉长至至少3.5-4.5小时（前程延误风险由旅客自担）。",
+        "【始发值机准备】携带两段独立机票的英文+中文纸质完整行程单（含票号与确认座位），避免始发地柜台误认为无联程资格。"
+      ],
+      "actionable_steps_en": [
+        "[Priority 1] On separate-ticket connections under 4 hours, travel carry-on only whenever feasible and confirm whether the second airline issues mobile boarding passes or staffs an airside transfer desk.",
+        "[Priority 2] If checking luggage on separate tickets, plan as a full landside entry into China: verify 240h TWOV, 30-day visa-free, or 24h temporary entry eligibility and budget at least 3.5–4.5 hours inside the same terminal (remember the second carrier will not protect you if flight 1 is delayed).",
+        "[Origin Check-In Prep] Print full confirmation receipts (with ticket numbers and confirmed seats) for both separate bookings."
+      ],
+      "pitfalls_or_warnings": [
+        "本条目为社区实操经验（S3）；非联程票前段延误导致错过后段时，后段航司通常按No-Show作废机票处理，无免费改签义务。",
+        "部分非57国国籍旅客若试图用非联程票+托运行李走中国机场转机，可能因必须入境取行李而被始发地航司要求提前持有中国过境签证（G字签）。"
+      ],
+      "structured_facts": {
+        "pitfall_category": "separate_tickets_and_non_interlined_baggage",
+        "separate_tickets_accepted_for_240h_twov": true,
+        "checked_bag_breaks_24h_airside_no_inspection": true,
+        "community_recommended_same_terminal_self_transfer_hours": "3.5-4.5",
+        "carry_on_only_reduces_friction": true,
+        "verified_airline_interline_matrix": null,
+        "non_official_disclaimer": true
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/Chinavisa/comments/1iy344e/are_separate_tickets_allowed_for_chinas_240hour/",
+          "publisher": "Reddit r/Chinavisa (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Travelers confirm separate tickets are accepted by Chinese immigration under 240h TWOV, while highlighting baggage claim immigration clearance and carry-on benefits."
+        },
+        {
+          "url": "https://www.reddit.com/r/Chinavisa/comments/1mi0or4/can_i_use_chinas_240hour_visafree_transit_with/",
+          "publisher": "Reddit r/Chinavisa (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Detailed discussion on separate bookings, re-checking luggage landside, and buffer timing."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_airline_interline_matrix"
+      ]
+    },
+    {
+      "id": "transit240h.pitfall.same-airline-different-terminal-and-interairport",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_failure_checklist",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "xian",
+        "chengdu"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-04-28",
+      "update_cadence": "quarterly",
+      "title_zh": "【高频过境翻车避坑 #3】“同航司不同航站楼”与“同城不同机场”强制陆侧换楼误机清单",
+      "title_en": "[Transit Pitfall Checklist #3] Same-Carrier Different-Terminal & Dual-Airport Switching Traps (PEK/PKX, PVG/SHA, CAN T2/T3, XIY T5)",
+      "summary_zh": "结合社区实战反馈与2025-2026中国枢纽机场大规模转场现状（非官方经验总结）：即便购买同一家航空公司的机票，也可能出现“国际到达与国内/合作航段分处不同航站楼”（如PEK T3<->T2、PVG T1<->T2、CAN T2<->T3、XIY T5<->T3、TFU T1<->T2）或“同城两场切换”（PEK<->PKX、PVG<->SHA、TFU<->CTU）。中国绝大多数巨型机场的不同主航站楼之间无空侧免检步行连廊，换楼几乎必然触发入境边检、提取行李与地面摆渡，2026年尤须防范广州白云T1关闭后误跑旧楼与西安国际全迁T5的新变局。",
+      "summary_en": "Combining community transit reports with 2025–2026 Chinese hub realignments (non-official experience): even single-airline or codeshare itineraries can involve different terminals (PEK T3/T2, PVG T1/T2, CAN T2/T3, XIY T5/T3, TFU T1/T2) or dual airports in the same city (PEK/PKX, PVG/SHA, TFU/CTU). Most Chinese mega-hubs lack airside inter-terminal walkways between main terminals, forcing full immigration clearance, baggage claim, and ground shuttles — compounded in 2026 by CAN T1's May 2026 closure and XIY's international move to T5.",
+      "applicability": {
+        "who": "经中国多航站楼或多机场枢纽城市执行国际转国内、国际转国际中转的旅客",
+        "when": "2026年现行枢纽布局（含CAN T2/T3、XIY T5、CKG T3A/T3B及2027-01-21厦门转场期）",
+        "conditions": [
+          "出票后第一时间逐段核对IATA机场代码及航站楼编号，不凭航司名称做“必然同楼”假设"
+        ],
+        "limitations": [
+          "本条目为社区实操避坑归纳（S3），具体联程航班是否由航司提供行李直挂或专车摆渡须以航司官方确认单为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【核对机场代码】仔细区分北京PEK与PKX、上海PVG与SHA、成都TFU与CTU；两场自转建议最少预留5-6小时（上海PVG<->SHA日间乘40分钟市域机场线亦建议预留4.5-5小时）。",
+        "【核对航站楼】确认是否涉及PEK T2/T3、PVG T1/T2、CAN T2/T3（摆渡车25-40分钟！）、XIY T5与T2/T3换楼；跨主航站楼换乘建议最少预留3.5-4.5小时，绝不按90分钟联程标准估算。",
+        "【核对卫星厅】涉及PVG S1/S2、CKG T3B、SZX卫星厅时，须在主楼完成全部值机安检后多留15-20分钟搭捷运赴登机口。"
+      ],
+      "actionable_steps_en": [
+        "[Check Airport Codes] Never confuse PEK vs. PKX (Beijing), PVG vs. SHA (Shanghai), or TFU vs. CTU (Chengdu); allow 5–6 hours for dual-airport transfers (4.5–5 hours for PVG <-> SHA using the 40-min Airport Link Line during daytime).",
+        "[Check Terminal Numbers] Flag cross-terminal connections at PEK T2/T3, PVG T1/T2, CAN T2/T3 (25–40 min shuttle), or XIY T5/T3; budget at least 3.5–4.5 hours rather than assuming a 90-minute airside hop.",
+        "[Account for Satellites] Add 15–20 minutes after main-terminal security when boarding from PVG S1/S2, CKG T3B, or SZX Satellite Concourse via APM."
+      ],
+      "pitfalls_or_warnings": [
+        "本条目为社区实操经验汇总（S3），非航司官方MCT承诺。",
+        "特别提醒国际转国内：即便同一航司且行李标称直挂，中国绝大多数机场国际转国内仍须在首站入境地办理入境边检，部分航线仍须提取行李过海关后再托运，请务必在始发值机台问清“是否需要在中转站取行李过海关”。"
+      ],
+      "structured_facts": {
+        "pitfall_category": "different_terminal_and_dual_airport_traps",
+        "high_risk_dual_airport_pairs": [
+          "PEK <-> PKX (Beijing, ~65+ km)",
+          "PVG <-> SHA (Shanghai, 40 min via Airport Link Line)",
+          "TFU <-> CTU (Chengdu, ~60+ km via Metro Line 19)"
+        ],
+        "high_risk_terminal_splits_2026": [
+          "CAN T2 <-> T3 (T1 closed May 7, 2026; 25-40 min shuttle)",
+          "XIY T5 (all intl) <-> T2/T3 (select domestic)",
+          "PEK T2 <-> T3 (landside shuttle only)",
+          "PVG T1 <-> T2 (landside corridor/shuttle)"
+        ],
+        "verified_airline_specific_mct_minutes": null,
+        "non_official_disclaimer": true
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1qn25df/late_night_transfer_between_pek_and_pkx/",
+          "publisher": "Reddit r/chinatravel (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Traveler accounts of late-night PEK <-> PKX transfer durations, immigration delays, and realistic buffer planning."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1mymb9d/240_hour_transit_policy_does_this_itinerary_work/",
+          "publisher": "Reddit r/travelchina (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Community review of inter-terminal and dual-airport transit itineraries under China's 240h TWOV rules."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_airline_specific_mct_minutes"
+      ]
+    },
+    {
+      "id": "transit240h.pitfall.outstation-airline-checkin-timatic-pushback",
+      "domain": "transit_hubs_240h",
+      "subtopic": "transit_failure_checklist",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-04-28",
+      "update_cadence": "quarterly",
+      "title_zh": "【高频过境翻车避坑 #4】海外始发机场值机柜台误拒登机（Timatic不熟/跨省开口误判）实操应对包",
+      "title_en": "[Transit Pitfall Checklist #4] Surviving Overseas Check-In Agent Pushback on Valid 240h TWOV, Open-Jaw Cross-Province & Separate Tickets",
+      "summary_zh": "据r/travelchina与r/Chinavisa大量一手案例反馈（非官方社区经验）：240小时过境免签最大的实际拒载风险往往不在中国边检，而在海外二三线出发机场的值机柜台！部分海外外站地勤尚未熟悉2024年底至2026年持续扩容的240h跨省开口（如PEK进、PVG出）、新增口岸（如西九龙/琶洲/横琴/磨憨）或分段独立客票规则，常误套旧144h“不得跨省”旧观念拒绝出登机牌。社区验证最有效的应对法是提前3小时到机场、随身携带中英文纸质证据包并礼貌要求主管复查Timatic最新条文。",
+      "summary_en": "Numerous firsthand reports on r/travelchina and r/Chinavisa (non-official community experience) reveal that the highest risk of 240h TWOV denial often occurs at overseas departure check-in counters rather than Chinese immigration. Outstation ground staff unfamiliar with post-2024 cross-province open-jaw allowances (e.g., enter PEK, exit PVG), newer 2025–2026 ports/countries, or separate tickets sometimes wrongly refuse boarding based on obsolete 144h single-region assumptions. Community best practice: arrive 3+ hours early with a printed bilingual documentation pack and politely escalate to a supervisor to re-query live Timatic.",
+      "applicability": {
+        "who": "从欧美、澳新或区域外站机场出发使用240小时过境免签飞往中国的旅客（尤其采用跨省异地出境或分段独立客票者）",
+        "when": "海外始发机场值机柜台核验阶段",
+        "conditions": [
+          "行程本身必须100%符合NIA现行57国、65口岸、24省限区及A->中国->C法定要求"
+        ],
+        "limitations": [
+          "本条目为海外旅客社区实操经验汇总（S3）；航空承运人拥有最终登机文件核验权，政策与Timatic同步偶尔存在短期滞后"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【出发前打印“纸质证据包”】打印并装订：① 国家移民管理局官方英文240h政策页（en.nia.gov.cn含65口岸与24省跨省条款）；② 清晰列明旅客护照全名、确认日期、航班/车次/船班号及座位号的离开中国内地前往第三国/地区客票；③ 在华首站及各城酒店预订确认单。",
+        "【提前到场预留申诉时间】比常规国际航班再早1小时（建议起飞前3-3.5小时）抵达海外始发值机柜台，给地勤预留请示主管、致电航司证件支持 desk 或重查Timatic数据库的时间。",
+        "【专业沟通话术】遇地勤称“必须同城进出”或“分段票不行”时保持冷静礼貌，不要争吵，请对方核对“IATA Timatic China 240-Hour Visa-Free Transit (TWOV)”最新跨省条文，并展示NIA英文官网打印件。"
+      ],
+      "actionable_steps_en": [
+        "[Build a Printed Paper Pack] Print and organize: (1) NIA's official English 240-hour TWOV policy page from en.nia.gov.cn showing 65 ports and 24-province cross-travel; (2) confirmed onward ticket out of Mainland China to a third country/region showing full passport name, date, transport number, and confirmed seat; (3) China hotel booking confirmations.",
+        "[Arrive Extra Early] Reach the overseas check-in desk 3–3.5 hours before departure so agents have time to consult a supervisor, call the airline's travel-document desk, or re-query Timatic.",
+        "[Calm Escalation] If an agent claims open-jaw cross-province routing or separate tickets are invalid, politely ask a supervisor to check live IATA Timatic rules for China's 240-hour TWOV alongside the printed NIA notice."
+      ],
+      "pitfalls_or_warnings": [
+        "本条目为社区实操经验（S3），非航空公司承运保证；如在NIA刚公布新增国家/口岸后的最初1-2周内出发，建议提前致电承运航司确认其Timatic数据库已完成更新。",
+        "切勿在值机柜台仅靠手机离线截屏或零散邮件翻找离境票——清晰工整的纸质英文+中文行程单能极大降低地勤误判率。"
+      ],
+      "structured_facts": {
+        "pitfall_category": "overseas_outstation_checkin_pushback",
+        "primary_misconceptions_by_outstation_agents": [
+          "Applying obsolete 144h single-region rule to reject valid 240h cross-province open-jaw exits",
+          "Incorrectly claiming separate tickets are disallowed for 240h TWOV",
+          "Lagging awareness of 2025-2026 newly added countries or GBA/rail ports"
+        ],
+        "recommended_checkin_arrival_hours_early": "3.0-3.5",
+        "essential_print_pack_items": [
+          "NIA English 240h TWOV policy printout",
+          "Confirmed onward ticket to third country/region with date & seat",
+          "China hotel confirmations"
+        ],
+        "non_official_disclaimer": true
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1ht7odu/240_twov_denial_from_airline/",
+          "publisher": "Reddit r/travelchina (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Firsthand report of overseas airline desk pushback on 240h TWOV open-jaw / separate-ticket itineraries and Timatic verification."
+        },
+        {
+          "url": "https://www.reddit.com/r/Chinavisa/comments/1l9n0ds/wasnt_allowed_to_board_to_mainland_china_for_240/",
+          "publisher": "Reddit r/Chinavisa (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Real traveler case of denied boarding at departure airport due to ground staff confusion over 240h TWOV rules, highlighting early arrival and supervisor escalation."
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
+          "publisher": "National Immigration Administration (English Portal)",
+          "tier": "S1",
+          "excerpt": "Official NIA English policy page recommended for printing in traveler verification packs."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

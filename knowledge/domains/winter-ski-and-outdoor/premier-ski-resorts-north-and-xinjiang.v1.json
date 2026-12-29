@@ -1,0 +1,1088 @@
+{
+  "version": 1,
+  "domain": "winter_ski_and_outdoor",
+  "pack_id": "kb28-premier-ski-resorts-north-and-xinjiang",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "ski.resort.altay-jiangjunshan",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "premier_ski_resort",
+      "cities": [
+        "altay"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "新疆阿勒泰将军山国际滑雪度假区：城区高山雪场、夜滑与外籍护照实名核验指南",
+      "title_en": "Altay Jiangjunshan International Ski Resort (Xinjiang) — Urban Alpine Skiing, Night Ops & Foreign Passport Guide",
+      "summary_zh": "将军山国际滑雪度假区位于新疆阿勒泰市城区边缘，是中国唯一紧邻市区的大型高山滑雪场，以“日落雪场”和便捷城市配套闻名。2025—2026雪季规划并开放多达61条雪道及全地形公园，于2025年11月21日开启夜场，截至2026年2月中旬单季接待游客突破100万人次。线上官方主入口为“大喀”微信小程序，外籍护照持有人可凭护照原件至现场售票与雪具大厅窗口办理实名购票和租赁。",
+      "summary_en": "Located on the edge of Altay City in northern Xinjiang, Jiangjunshan International Ski Resort is China's only major alpine ski resort directly connected to an urban center, famous for golden-hour sunset runs and easy city hotel access. For the 2025–2026 season it planned and operated up to 61 trails plus terrain parks, opened night skiing on November 21, 2025, and surpassed 1 million seasonal visits by mid-February 2026. Domestic booking runs via the official 'DaKa' (大喀) WeChat mini-program, while foreign passport holders can purchase lift passes and arrange rentals directly at on-site counters with an original passport.",
+      "applicability": {
+        "who": "计划冬季赴新疆阿勒泰滑雪、兼顾城市食宿便利与夜滑体验的境内外滑雪者",
+        "when": "每年11月中下旬至次年3月下旬（具体开板与封板日视当年自然降雪与造雪公告）",
+        "conditions": [
+          "入疆外籍旅客须持有效中国签证或适用双边/单方面免签资格（新疆不在中国240小时过境免签适用省区范围内）",
+          "雪票实名制核验与雪具租赁押金办理须出示本人有效护照原件"
+        ],
+        "limitations": [
+          "“凭抵阿登机牌免费滑雪一次”等阿勒泰惠民活动对证件户籍有严格界定（中国籍持护照者仍须同时出示居民身份证核验疆外户籍；外籍护照适用细则以当季官方公告与现场窗口为准，且通常不含春节等法定节假日）",
+          "外语滑雪教练与大码租赁雪鞋库存视雪季高峰波动，须提前核实"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前核查入境资格：确认所持护照满足有效中国签证或适用免签政策，切勿误以为240小时过境免签可跨省进入新疆。",
+        "查询雪道与夜场开放：出发前通过“大喀”官方微信小程序或阿勒泰文旅官方公告确认当日开放雪道数与夜场运营时段。",
+        "现场护照购票与租具：若线上小程序因外籍护照格式受限，直接携带护照原件及已绑定外卡的支付宝/微信支付前往雪具大厅人工售票与租赁窗口办理实名雪卡、押金及护具租赁。",
+        "安排市区往返：依托将军山紧邻阿勒泰市区的优势，预订具备涉外接待资质的市区酒店，乘公交或合规网约车/出租车短途往返雪场，傍晚可预留时间体验山顶日落与夜滑。"
+      ],
+      "actionable_steps_en": [
+        "Verify visa eligibility first: confirm you hold a valid Chinese visa or eligible mutual/unilateral visa-free entry, as Xinjiang is not within China's 240-hour transit visa-free area.",
+        "Check daily trail and night-ski status via the official 'DaKa' (大喀) WeChat mini-program or Altay tourism announcements before arriving.",
+        "If the WeChat mini-program rejects a foreign passport format, go directly to the resort's manual ticket and rental counters with your physical passport and Alipay/WeChat Pay (linked to an international card) to buy lift passes and place rental deposits.",
+        "Stay at a foreigner-licensed hotel in Altay City for short transfers to the slopes, and plan an afternoon-to-evening session for sunset views and night skiing."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿依赖240小时过境免签前往新疆阿勒泰；新疆未列入240小时过境免签停留省区，违规跨区将触犯出入境管理规定。",
+        "阿勒泰冬季严寒且日落后气温骤降，夜滑及山顶观日落须提前加穿防风保暖层，防止手机低温掉电关机。",
+        "雪场内须规范佩戴头盔并遵守雪道分级标识，严禁擅自滑入封闭区或非开放林区。"
+      ],
+      "structured_facts": {
+        "resort_name_zh": "阿勒泰将军山国际滑雪度假区",
+        "resort_name_en": "Altay Jiangjunshan International Ski Resort",
+        "region_zh": "新疆维吾尔自治区阿勒泰市",
+        "season_2025_2026_milestones": {
+          "night_skiing_opened": "2025-11-21",
+          "planned_open_trails": 61,
+          "seasonal_visits_by_mid_feb_2026": "超过100万人次"
+        },
+        "official_booking_channel_zh": "“大喀”官方微信小程序及雪场人工售票窗口",
+        "foreign_passport_onsite_purchase": true,
+        "covered_by_240h_twov": false,
+        "verified_daily_lift_price_cny": null,
+        "verified_english_instructor_count": null,
+        "verified_resort_hotline": null,
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/xj/202603/t20260310_964963.html",
+          "publisher": "中华人民共和国文化和旅游部官网（转自新疆文旅动态）",
+          "tier": "S1",
+          "excerpt": "披露将军山国际滑雪度假区2025—2026雪季接待量突破百万人次及雪场配套与“冰雪+”业态升级情况。"
+        },
+        {
+          "url": "https://xj.news.cn/20251120/aa861597fb774811901ec6a933b812d3/c.html",
+          "publisher": "新华网新疆频道",
+          "tier": "S2",
+          "excerpt": "报道新疆阿勒泰将军山国际滑雪度假区2025—2026雪季正式开板及61条雪道、全地形公园与南坡配套规划。"
+        },
+        {
+          "url": "https://www.tlfw.net/ly/202510/t20251006_30962924.html",
+          "publisher": "天山网 / 吐鲁番网（转自新疆官方冰雪惠民通报）",
+          "tier": "S2",
+          "excerpt": "列明阿勒泰地区2025—2026雪季冰雪惠民措施与凭登机牌免费滑雪政策框架。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1751080/content.html",
+          "publisher": "国家移民管理局官网",
+          "tier": "S1",
+          "excerpt": "确认240小时过境免签适用范围覆盖24个省（自治区、直辖市）65个口岸，新疆不在适用停留省区名录内。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_daily_lift_price_cny",
+        "verified_english_instructor_count",
+        "verified_resort_hotline"
+      ]
+    },
+    {
+      "id": "ski.resort.altay-koktokay",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "premier_ski_resort",
+      "cities": [
+        "altay"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "新疆阿勒泰可可托海国际滑雪度假区：全国最早开板240天超长雪期与高海拔落差指南",
+      "title_en": "Koktokay International Ski Resort (Altay, Xinjiang) — Earliest Opening, 240-Day Season & High-Vertical Guide",
+      "summary_zh": "可可托海国际滑雪度假区位于新疆阿勒泰地区富蕴县，以“全国开板最早、封板最晚”著称，雪期长达约240天（通常10月中旬至次年5月）。2025—2026雪季于2025年10月12日正式开板。雪场最高点海拔3100米、最大垂直落差1350米，规划雪道80条（总长约121公里），拥有9公里“宝石大道”与最大坡度71.28%的“黑钻道”，适合中高级及早春/晚春长雪季滑雪者。",
+      "summary_en": "Located in Fuyun County, Altay Prefecture, Xinjiang, Koktokay International Ski Resort boasts China's longest alpine ski season—roughly 240 days from mid-October through May—opening on October 12, 2025 for the 2025–2026 winter. Reaching 3,100 meters at its summit with a 1,350-meter vertical drop and 80 planned runs (about 121 km total), including the 9 km Gem Avenue and the 71.28% pitch Black Diamond run, it is a premier target for intermediate-to-expert skiers and early/late-season travelers.",
+      "applicability": {
+        "who": "追求10月早雪或4—5月春雪、长雪道与大垂直落差的中高级境内外滑雪者",
+        "when": "每年10月中旬至次年5月（具体开封板与高海拔索道开放视气象公告）",
+        "conditions": [
+          "须持有有效中国签证或适用免签入境资格（不适用240小时过境免签）",
+          "外籍游客购票及入住富蕴县/可可托海镇涉外酒店须随身携带护照原件"
+        ],
+        "limitations": [
+          "雪场海拔最高3100米且地处北疆高寒山区，冬季极寒大风天气可能导致高海拔索道临时停运",
+          "偏远县域外语服务较崇礼与长白山有限，建议备妥离线翻译工具与预订确认信息"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核实抵离交通：可乘航班抵达富蕴可可托海机场或阿勒泰雪都机场，再换乘雪场接驳车/合规包车前往可可托海镇（距雪场仍有一段盘山公路，冬季须使用雪地胎车辆）。",
+        "行前确认实况：通过“大喀”官方微信小程序或致电度假区公开咨询电话 0906-8768666，核实当日实际开放索道、雪道及外籍护照窗口购票与雪具租赁详情。",
+        "分级滑行与海拔适应：初到海拔3100米山顶区域应循序渐进、注意保暖与补水；切勿在未评估坡度与雪况前盲目进入黑钻道或道外野雪区。"
+      ],
+      "actionable_steps_en": [
+        "Plan transfers via Fuyun Koktokay Airport or Altay Xuedu Airport and arrange winter-tire resort shuttles or licensed transfers to Koktokay Town and the mountain base.",
+        "Confirm open lifts, groomed runs, and foreign-passport counter procedures via the 'DaKa' mini-program or the resort's published inquiry hotline (0906-8768666) before heading up.",
+        "Pace your first runs at the 3,100 m summit, layer for extreme alpine windchill, and avoid steep expert runs or off-piste slopes without verified conditions and avalanche equipment."
+      ],
+      "pitfalls_or_warnings": [
+        "10月早板期及春季尾声仅部分高海拔雪道开放，切勿默认全部规划雪道均处于运营状态。",
+        "高海拔道外区域存在雪崩、隐蔽岩石与低温失温风险，无专业向导与雪崩三件套（信标、探杆、雪铲）严禁进入非压雪野雪区。",
+        "雪场与可可托海镇之间山路冬季常遇暴雪结冰，务必预留航班返程冗余时间。"
+      ],
+      "structured_facts": {
+        "resort_name_zh": "可可托海国际滑雪度假区",
+        "resort_name_en": "Koktokay International Ski Resort",
+        "region_zh": "新疆维吾尔自治区阿勒泰地区富蕴县",
+        "season_2025_2026_open_date": "2025-10-12",
+        "typical_season_length_days": 240,
+        "summit_elevation_m": 3100,
+        "max_vertical_drop_m": 1350,
+        "planned_trails_count": 80,
+        "planned_trails_total_km": 121,
+        "signature_runs": [
+          "宝石大道（约9公里）",
+          "黑钻道（最大坡度71.28%）"
+        ],
+        "public_hotline": "0906-8768666",
+        "official_booking_channel_zh": "“大喀”微信小程序及雪场人工售票窗口",
+        "verified_daily_lift_price_cny": null,
+        "verified_english_service_availability": null,
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://tyj.xinjiang.gov.cn/xjtyj/xjtt/202510/fd47ba75b4f44636b065aca635b573fe.shtml",
+          "publisher": "新疆维吾尔自治区体育局官网",
+          "tier": "S1",
+          "excerpt": "确认可可托海国际滑雪度假区雪期约240天（10月中旬至次年5月）、规划雪道80条总长121公里、9公里宝石大道及最大坡度71.28%黑钻道。"
+        },
+        {
+          "url": "https://www.news.cn/20260206/e49260a7ff0340618234b0d39fe43788/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "援引国家体育总局数据报道2025—2026冰雪季全国滑雪场客流及阿勒泰核心雪场运营表现。"
+        },
+        {
+          "url": "https://www.tlfw.net/ly/202510/t20251006_30962924.html",
+          "publisher": "天山网 / 吐鲁番网（转自阿勒泰雪季惠民发布）",
+          "tier": "S2",
+          "excerpt": "说明阿勒泰四大滑雪场（含可可托海）2025—2026雪季联动惠民与购票政策。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_daily_lift_price_cny",
+        "verified_english_service_availability"
+      ]
+    },
+    {
+      "id": "ski.resort.altay-hemu-jikepulin",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "premier_ski_resort",
+      "cities": [
+        "altay"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "新疆禾木吉克普林国际滑雪度假区：FWT野雪胜地、边境红线禁区与冬季公路管制指南",
+      "title_en": "Hemu Jikepulin International Ski Resort (Altay, Xinjiang) — FWT Freeride Powder, Border Redlines & Winter Road Controls",
+      "summary_zh": "吉克普林国际滑雪度假区坐落于新疆阿勒泰布尔津县禾木喀纳斯蒙古族乡，最高海拔云霄峰超过2800米（约2848米）、最大垂直落差逾1400米，以深厚干粉雪与广阔大山地形闻名，连续承办世界野雪巡回赛（FWT）资格赛等国际赛事。因紧邻国境线与喀纳斯边境区域，滑雪者严禁滑出雪场边界铁丝网；冬季山区公路常遇暴雪交通管制，外籍游客须提前核验住宿接待资质及周边边境通行要求。",
+      "summary_en": "Set in Hemu-Kanas Mongolian Township, Burqin County, Altay, Jikepulin International Ski Resort rises above 2,800 meters (Yunxiao Peak ~2,848 m) with over 1,400 meters of vertical drop and deep dry powder, hosting Freeride World Tour (FWT) Qualifier events. Because the resort lies near international border zones in the Kanas region, skiers are strictly prohibited from crossing resort boundary fencing; winter mountain roads are subject to snow-closure controls, and foreign visitors must verify lodging registration eligibility and border-area pass requirements before heading deeper into Kanas border villages.",
+      "applicability": {
+        "who": "寻求深粉雪、大山自由式（Freeride）及禾木村木屋冬景的中高级滑雪者",
+        "when": "每年11月上旬至次年4月（高峰降雪与FWT赛事多集中在12月至次年2月）",
+        "conditions": [
+          "须持有效中国签证或适用免签入境资格，并全程携带护照原件办理酒店涉外登记与雪卡实名核验",
+          "若行程延伸至白哈巴村等边境管理区，外籍人士须按规定向县级以上公安机关出入境管理机构或通过具备资质的旅行社办理相应边境通行/《外国人旅行证》手续"
+        ],
+        "limitations": [
+          "禾木与吉克普林地处极寒深山，暴雪与风吹雪可导致进出山公路及阿禾公路临时封闭数小时至数日",
+          "雪场外语服务覆盖度有限，野雪区域救援难度高"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前核实道路与接驳：冬季前往禾木/吉克普林前，关注新疆交警与阿勒泰文旅发布的雪季路况公告，搭乘合规雪地胎四驱车辆或官方冰雪专线，避免自驾两驱无雪地胎车辆进山。",
+        "预订涉外合规住宿并确认购票：优先预订确认可接待外籍护照的禾木村或雪场周边正规酒店；抵场后如“大喀”小程序注册受限，凭护照原件在雪具大厅人工窗口购买雪票及租赁雪具。",
+        "严守边界与野雪安全红线：在雪场标注边界内滑行；如需进入官方允许的道外野雪区，必须结伴并全员规范佩戴雪崩接收器、探杆与雪铲，绝不翻越雪场铁丝网或警示边界。"
+      ],
+      "actionable_steps_en": [
+        "Check winter road alerts from Xinjiang traffic police and Altay tourism authorities before departing; use licensed 4WD winter-tire vehicles or official snow shuttles rather than unequipped rental cars.",
+        "Book foreigner-licensed lodging in Hemu or near the base well ahead of peak winter dates; if the 'DaKa' mini-program does not accept your passport, buy lift passes and rent gear at the resort manual counter with your physical passport.",
+        "Stay strictly inside resort-marked boundaries; never cross boundary fencing toward border areas, and carry full avalanche gear (transceiver, probe, shovel) with partners if riding authorized off-piste zones."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁越过吉克普林雪场边界或铁丝网滑向边境管理红线；违规越界将面临雪场封禁雪卡黑名单及公安边防部门治安处罚。",
+        "外籍游客无法通过“移民局12367”线上办理中国内地居民电子边防证；前往白哈巴等边境管理村落须提前向公安出入境部门核实准入并现场办理手续。",
+        "返程航班务必预留至少1天机动缓冲，以防禾木暴雪封路造成误机。"
+      ],
+      "structured_facts": {
+        "resort_name_zh": "禾木吉克普林国际滑雪度假区",
+        "resort_name_en": "Hemu Jikepulin International Ski Resort",
+        "region_zh": "新疆维吾尔自治区阿勒泰地区布尔津县禾木喀纳斯蒙古族乡",
+        "summit_elevation_m_approx": 2848,
+        "international_events_hosted": [
+          "世界野雪巡回赛（FWT）资格赛"
+        ],
+        "border_proximity_redline": true,
+        "off_piste_avalanche_kit_required": true,
+        "verified_daily_lift_price_cny": null,
+        "verified_resort_hotline": null,
+        "verified_english_service_availability": null,
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.news.cn/sports/20261209/fd92b89b29d0425ba87f16221f5349ab/c.html",
+          "publisher": "新华网体育",
+          "tier": "S2",
+          "excerpt": "报道吉克普林国际滑雪度假区海拔2800余米粉雪地形及世界野雪巡回赛（FWT）资格赛等国际赛事落地情况。"
+        },
+        {
+          "url": "https://xj.chinadaily.com.cn/a/202612/23/WS6b2b3ee8e4b0e14252fd2db4.html",
+          "publisher": "中国日报网新疆频道",
+          "tier": "S2",
+          "excerpt": "报道2025—2026雪季禾木吉克普林冰雪旅游接待规模、阿禾公路联动及当地冰雪服务保障措施。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1775717/content.html",
+          "publisher": "国家移民管理局官网",
+          "tier": "S1",
+          "excerpt": "明确自2026年4月15日起电子边境管理区通行证启用规则，且外国人须前往县级以上公安机关出入境管理机构或指定派出所现场申请。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_daily_lift_price_cny",
+        "verified_resort_hotline",
+        "verified_english_service_availability"
+      ]
+    },
+    {
+      "id": "ski.resort.chongli-wanlong",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "premier_ski_resort",
+      "cities": [
+        "zhangjiakou",
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "河北崇礼万龙度假天堂：华北最早开板旗舰、林间进阶雪道与官网/护照购票实核",
+      "title_en": "Wanlong Paradise Resort (Chongli, Hebei) — North China's Earliest Opening, Advanced Glades & Passport Ticketing",
+      "summary_zh": "万龙度假天堂（万龙滑雪场）位于河北省张家口市崇礼区，是中国首家以滑雪为特色的国家4A级旅游景区，以强劲的造雪与维护水准、陡峭中高级雪道及特色林间树林道著称。2025—2026雪季于2025年10月21日率先开板，拉开崇礼全区雪季大幕（崇礼全区该季接待滑雪游客首破605万人次）。雪场运营官方网站（www.wlski.com）及微信官方小程序，外籍滑雪者可持护照原件在雪具大厅人工窗口购票及租赁雪具。",
+      "summary_en": "Wanlong Paradise Resort in Chongli District, Zhangjiakou, Hebei is China's first ski-themed National 4A Tourist Attraction, renowned for high-output snowmaking, steep intermediate/advanced groomers, and gladed tree runs. Opening on October 21, 2025 as North China's earliest major resort for the 2025–2026 season (a winter in which Chongli surpassed 6.05 million ski visits), Wanlong operates an official portal (www.wlski.com) and WeChat mini-program, while foreign skiers can buy lift passes and rent equipment on-site at manual counters using an original passport.",
+      "applicability": {
+        "who": "从北京乘京张高铁1小时出游、偏好优质压雪与中高级/树林道滑行的境内外滑雪者",
+        "when": "每年10月下旬至次年4月上旬（周一至周五平日客流明显低于周末及春节高峰）",
+        "conditions": [
+          "符合240小时过境免签国籍条件的旅客从北京口岸入境可在京津冀允许区域内跨省前往河北崇礼（出发前须核对国家移民管理局最新停留区域表）",
+          "现场实名制购票与租赁押金须携带护照原件并准备支付宝/微信支付或现金"
+        ],
+        "limitations": [
+          "官方微信小程序对非中国居民身份证的实名绑定偶有兼容限制，外籍旅客需预留时间至人工窗口办卡",
+          "周末及寒假/春节期间崇礼雪票与滑进滑出酒店价格显著上浮且雪具大厅排队较长"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选择交通动线：由北京北站或清河站乘京张高铁约1小时抵达崇礼站，出站换乘雪场接驳车、崇礼公交或出租车直达万龙（距崇礼站约10余公里）；亦可搭乘北京两机场/北京南站出发的崇礼滑雪直通车。",
+        "查询与购票：出发前访问万龙官网（www.wlski.com）或“万龙滑雪场”官方小程序查看当日开放雪道与营业时间；外籍旅客若线上实名受限，直接凭护照原件到雪具大厅人工窗口购买自带板票或含雪具套票。",
+        "雪具租赁与错峰：自带贴身滑雪袜、保暖内层与防风面罩；若恰逢周末高峰，可提前预约雪场大厅高阶雪板或选择工作日错峰滑行。"
+      ],
+      "actionable_steps_en": [
+        "Take the Beijing–Zhangjiakou HSR (~1 hour from Beijing North or Qinghe Station) to Chongli Station, then transfer by resort shuttle, local bus, or taxi to Wanlong; seasonal direct ski buses also link Beijing's airports and Beijing South Station to Chongli.",
+        "Check open runs and operating schedules on www.wlski.com or the Wanlong WeChat mini-program; foreign passport holders unable to register online can purchase BYO-gear or rental-inclusive lift tickets at the base manual counter with a physical passport.",
+        "Bring personal base layers, ski socks, and a face mask; aim for weekdays to avoid heavy weekend rental queues and peak lodging rates."
+      ],
+      "pitfalls_or_warnings": [
+        "崇礼山顶风大干冷，务必佩戴护脸与防风雪镜，并严格遵守全程佩戴头盔规定。",
+        "京张高铁太子城站距太舞与云顶更近，前往万龙通常选择在崇礼站下车更为便捷，购票时注意核对到达站名。"
+      ],
+      "structured_facts": {
+        "resort_name_zh": "崇礼万龙度假天堂（万龙滑雪场）",
+        "resort_name_en": "Wanlong Paradise Resort (Chongli)",
+        "region_zh": "河北省张家口市崇礼区",
+        "nearest_hsr_station": "崇礼站（京张高铁支线）",
+        "season_2025_2026_open_date": "2025-10-21",
+        "official_website": "https://www.wlski.com/",
+        "foreign_passport_onsite_purchase": true,
+        "verified_daily_lift_price_cny": null,
+        "verified_rental_deposit_cny": null,
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.wlski.com/",
+          "publisher": "万龙度假天堂官方网站",
+          "tier": "S1",
+          "excerpt": "万龙度假天堂官方门户，介绍国家4A级滑雪景区设施、雪道及度假酒店服务。"
+        },
+        {
+          "url": "https://whly.hebei.gov.cn/c/2025-10-23/583026.html",
+          "publisher": "河北省文化和旅游厅官网",
+          "tier": "S1",
+          "excerpt": "官方通报万龙滑雪场于2025年10月21日正式开板，拉开崇礼2025—2026雪季帷幕。"
+        },
+        {
+          "url": "https://www.news.cn/20251121/47062958cc3f44318734c0014f5a0aaa/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "报道崇礼万龙等雪场开板盛况及华北冰雪消费热潮。"
+        },
+        {
+          "url": "https://www.sport.gov.cn/dyzx/n5169/c29833147/part/29833157.pdf",
+          "publisher": "国家体育总局官网",
+          "tier": "S1",
+          "excerpt": "官方报告披露崇礼2025—2026雪季接待滑雪游客首次突破605万人次。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_daily_lift_price_cny",
+        "verified_rental_deposit_cny"
+      ]
+    },
+    {
+      "id": "ski.resort.chongli-thaiwoo",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "premier_ski_resort",
+      "cities": [
+        "zhangjiakou",
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "河北崇礼太舞滑雪小镇：北美度假村配套、亲子初中级友好与太子城高铁无缝衔接",
+      "title_en": "Thaiwoo Ski Resort (Chongli, Hebei) — North American Village Vibe, Beginner/Family Terrain & Taizicheng HSR Access",
+      "summary_zh": "太舞滑雪小镇位于张家口崇礼太子城区域，紧邻京张高铁太子城站，以北美山地度假小镇商业街、丰富餐饮住宿配套及以舞蹈命名的初中级友好雪道体系闻名。小镇设有独立魔毯新手区、全雪区多日票及亲子娱雪与托管设施，非常适合首次滑雪者、混合水平同行团队及希望在高铁下车后快速进入度假氛围的境内外旅客。",
+      "summary_en": "Situated in Chongli's Taizicheng zone right next to Taizicheng High-Speed Rail Station, Thaiwoo Ski Resort features a North American-style pedestrian resort village with diverse dining, hotels, and dance-named slopes (such as Rumba and Waltz) suited to beginners, families, and mixed-ability groups. Offering dedicated magic-carpet learning areas, 4-hour/full-day/multi-day passes, and easy shuttle connections from the HSR station, Thaiwoo is one of Chongli's most accessible all-in-one winter resorts.",
+      "applicability": {
+        "who": "初学滑雪者、家庭亲子游客及追求完整小镇商业餐饮配套的境内外度假旅客",
+        "when": "每年11月中旬至次年3月下旬（具体开封板日期视当年造雪与官方通告）",
+        "conditions": [
+          "京张高铁直达太子城站后可乘雪场接驳车快速抵达小镇核心区",
+          "外籍旅客须携带有效护照原件用于酒店实名登记、现场购票与雪具租赁"
+        ],
+        "limitations": [
+          "官方预订主要依托“太舞小镇”微信小程序，外籍护照在线支付或核验受限时应直接至小镇雪具大厅人工窗口办理",
+          "部分外籍大码雪鞋或外语私教须在出行前提前致电或通过酒店礼宾部核实档期"
+        ]
+      },
+      "actionable_steps_zh": [
+        "高铁直达选站：在12306购买北京北/清河至“太子城站”车票（车程约1小时），出站后按指引搭乘太舞小镇接驳巴士直达度假区。",
+        "按水平选购票种：完全零基础者可优先选择魔毯新手区或4小时入门体验票并加配教练；具备换刃能力者再购买全雪区日票/多日票。",
+        "租赁与入住衔接：入住小镇内酒店可享便捷步行入场体验；现场办理雪具租赁须凭护照原件或移动支付押金，并注意雪场强制佩戴头盔要求。"
+      ],
+      "actionable_steps_en": [
+        "Book a Beijing North/Qinghe to Taizicheng Station HSR ticket via Railway 12306 (~1 hour) and board the resort shuttle outside the station directly to Thaiwoo Village.",
+        "Match your pass to your skill level: first-timers can start with magic-carpet learning passes and lessons before upgrading to full-mountain single- or multi-day lift tickets.",
+        "Use your physical passport at the hotel front desk and rental hall if the WeChat mini-program does not support foreign IDs, and ensure a helmet is included in your rental set."
+      ],
+      "pitfalls_or_warnings": [
+        "节假日小镇内餐饮与雪具大厅租借高峰排队较明显，建议提前预订住宿并在09:00前错峰领取雪具。",
+        "崇礼山区冬季昼夜温差大且高处缆车风力较强，初学者切勿穿普通羽绒服替代防风防水雪服。"
+      ],
+      "structured_facts": {
+        "resort_name_zh": "崇礼太舞滑雪小镇",
+        "resort_name_en": "Thaiwoo Ski Resort (Chongli)",
+        "region_zh": "河北省张家口市崇礼区太子城区域",
+        "nearest_hsr_station": "太子城站（京张高铁）",
+        "target_skier_profile": "初学者、家庭亲子与综合度假客群",
+        "official_booking_channel_zh": "“太舞小镇”官方微信小程序及雪具大厅人工窗口",
+        "foreign_passport_onsite_purchase": true,
+        "verified_official_website": null,
+        "verified_daily_lift_price_cny": null,
+        "verified_english_instructor_booking_url": null,
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.visitbeijing.com.cn/article/4BFCZWbLu5e",
+          "publisher": "北京市文化和旅游局官方旅游网（北京旅游网）",
+          "tier": "S1",
+          "excerpt": "介绍崇礼太舞滑雪小镇北美山地度假配套、舞蹈命名雪道体系及四季综合旅游定位。"
+        },
+        {
+          "url": "https://whly.hebei.gov.cn/c/2025-11-07/583183.html",
+          "publisher": "河北省文化和旅游厅官网",
+          "tier": "S1",
+          "excerpt": "公布北京至崇礼（覆盖太舞、云顶、万龙等核心度假区）2025—2026雪季滑雪直通车接驳安排。"
+        },
+        {
+          "url": "https://app.xinhuanet.com/news/article.html?articleId=20261117afe98f4e60ea4f7e999228cf1751e93f",
+          "publisher": "新华网客户端",
+          "tier": "S2",
+          "excerpt": "报道崇礼九大滑雪场联动运营及太子城片区雪场交通接驳与亲子度假升级举措。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_official_website",
+        "verified_daily_lift_price_cny",
+        "verified_english_instructor_booking_url"
+      ]
+    },
+    {
+      "id": "ski.resort.chongli-genting-secret-garden",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "premier_ski_resort",
+      "cities": [
+        "zhangjiakou",
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "河北崇礼云顶滑雪公园（密苑云顶乐园）：冬奥自由式/单板赛场、FIS世界杯与外籍友好度实核",
+      "title_en": "Genting Resort Secret Garden (Chongli, Hebei) — 2022 Olympic Venue, FIS World Cup Slopes & International Access",
+      "summary_zh": "云顶滑雪公园（密苑云顶乐园）是2022年北京冬奥会自由式滑雪和单板滑雪竞赛场馆，紧邻京张高铁太子城站，并持续承办国际雪联（FIS）U型场地、大跳台等世界杯高级别赛事。度假区拥有官网（www.secretgardenresorts.com）与官方APP，雪道宽阔、高速吊椅与防风罩缆车配置现代化、国际化标识清晰，对单板玩家、公园爱好者及海外入境滑雪者友好度在崇礼名列前茅。",
+      "summary_en": "Genting Resort Secret Garden in Chongli hosted the freestyle skiing and snowboarding competitions of the 2022 Beijing Winter Olympics and continues to stage FIS World Cup halfpipe and big air events. Located minutes from Taizicheng HSR Station, it features an official portal (www.secretgardenresorts.com), wide snowboard-friendly trails, modern high-speed bubble lifts, and strong international signage, ranking among China's most foreigner-friendly ski venues.",
+      "applicability": {
+        "who": "希望打卡冬奥同款赛场、偏好宽雪道/地形公园及国际化设施的境内外单双板滑雪者",
+        "when": "每年11月中旬至次年3月下旬（重大FIS世界杯赛事期间部分赛区雪道可能临时封闭管制）",
+        "conditions": [
+          "乘京张高铁至太子城站后可搭乘免费/专线接驳车快速抵场",
+          "外籍游客可凭护照原件在现场售票处或支持护照填写的授权渠道购票；若持国际联滑雪卡（如合作季卡），出行前须核实当季合作条款与提前预约规则"
+        ],
+        "limitations": [
+          "举办国际雪联世界杯等大赛期间，U型场地及部分竞赛道对外关闭，周边酒店亦易满房",
+          "冬季山脊风速较大，部分高海拔缆车遇强风会临时限速或停运"
+        ]
+      },
+      "actionable_steps_zh": [
+        "避开赛事封道冲突：规划行程前登录云顶官网（www.secretgardenresorts.com）或官方APP查询当月FIS国际赛事排期与雪道开放表。",
+        "高铁高效衔接：从北京北站或清河站乘京张高铁直达太子城站，出站换乘雪场接驳车前往云顶大酒店或金花阁雪具大厅。",
+        "实名购票与入场：按需选择自带板日票、含雪具套票或夜场/午连夜票种；外籍护照持有人随身携带护照原件办理换卡、租具押金与酒店登记。"
+      ],
+      "actionable_steps_en": [
+        "Check the FIS World Cup and event calendar on www.secretgardenresorts.com or the official app before booking, as competition venues close to the public during major events.",
+        "Take the Beijing–Zhangjiakou HSR to Taizicheng Station and transfer via resort shuttle to the Genting Grand Hotel or base ski hall.",
+        "Choose BYO-gear, rental-inclusive, or afternoon-plus-night passes, carrying your original passport for lift-card issuance, rental deposits, and hotel check-in."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在未提前核实FIS世界杯赛程的情况下预订11月底至12月期间的公园刷道行程，以免遇上赛场管制。",
+        "国际联滑通票合作清单每年可能动态变动，出发前务必向官方渠道再次确认本雪季是否仍包含云顶及是否需提前线上锁定名额。"
+      ],
+      "structured_facts": {
+        "resort_name_zh": "云顶滑雪公园（密苑云顶乐园）",
+        "resort_name_en": "Genting Resort Secret Garden",
+        "region_zh": "河北省张家口市崇礼区太子城区域",
+        "olympic_legacy_venue": true,
+        "nearest_hsr_station": "太子城站（京张高铁）",
+        "official_website": "https://www.secretgardenresorts.com/",
+        "international_signage_friendly": true,
+        "foreign_passport_onsite_purchase": true,
+        "verified_daily_lift_price_cny": null,
+        "verified_international_pass_partnership_2026_2027": null,
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.secretgardenresorts.com/",
+          "publisher": "密苑云顶乐园官方网站",
+          "tier": "S1",
+          "excerpt": "密苑云顶乐园官方门户，提供雪场设施、冬奥遗产赛场及度假酒店综合资讯。"
+        },
+        {
+          "url": "https://www.news.cn/sports/20251030/41d59b389609473497f0b707f75069d3/c.html",
+          "publisher": "新华网体育",
+          "tier": "S2",
+          "excerpt": "报道云顶滑雪公园2025—2026雪季承办国际雪联世界杯及冬奥小城崇礼交通与服务全面升级。"
+        },
+        {
+          "url": "https://app.xinhuanet.com/news/article.html?articleId=20261117afe98f4e60ea4f7e999228cf1751e93f",
+          "publisher": "新华网客户端",
+          "tier": "S2",
+          "excerpt": "报道崇礼九大滑雪场联动与云顶等雪场雪季开放运营信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_daily_lift_price_cny",
+        "verified_international_pass_partnership_2026_2027"
+      ]
+    },
+    {
+      "id": "ski.transport.beijing-zhangjiakou-hsr-chongli",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ski_rail_corridor",
+      "cities": [
+        "beijing",
+        "zhangjiakou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "京张高铁1小时直达崇礼（太子城站/崇礼站）、雪场接驳与12306「雪具便利行」规定",
+      "title_en": "Beijing–Zhangjiakou HSR to Chongli (Taizicheng & Chongli Stations) — 1-Hour Rail, Shuttles & 12306 Ski-Onboard Rules",
+      "summary_zh": "京张高铁连通北京北站/清河站与崇礼太子城站（紧邻太舞、云顶）及崇礼站（便捷通往万龙、富龙及县城），最快约1小时直达，是避开周末京礼高速拥堵的首选通道。按国铁规定，动车组普通随身行李长宽高之和上限为130厘米；自2025年12月7日起，国铁北京局在京张高铁G7831—G7838次等指定车次试点上线12306「雪具便利行」（68元/套），支持200厘米以内雪具随车专架存放，超200厘米仍走中铁快运「雪具快运」。",
+      "summary_en": "The Beijing–Zhangjiakou High-Speed Railway links Beijing North and Qinghe Stations to Taizicheng Station (next to Thaiwoo and Genting) and Chongli Station (for Wanlong, Fulong, and Chongli Town) in roughly one hour, bypassing weekend highway congestion. While standard China HSR carry-on bags are capped at 130 cm (L+W+H), starting December 7, 2025 China Railway Beijing Group launched the 12306 'Ski Convenience' (雪具便利行) pilot on designated trains (such as G7831–G7838, 68 CNY/set), allowing packed ski bags up to 200 cm (L+W+H) onboard in dedicated racks; bags exceeding 200 cm must still use China Railway Express checked ski shipping.",
+      "applicability": {
+        "who": "从北京出发搭乘高铁前往崇礼各大雪场、含自备雪板或轻装出行的境内外旅客",
+        "when": "全年通车，冬季雪季（11月至次年3月底）同步加密滑雪车次、接驳车及开通“雪具便利行”/“雪具快运”",
+        "conditions": [
+          "外籍旅客可通过铁路12306英文版APP或授权渠道使用护照实名购票，凭护照原件直接刷证/走人工验证口进站",
+          "预约“雪具便利行”须购买带有“雪”字标识的指定车次，并使用硬质雪板包或带内部缓冲材料的软质雪板包（包内仅限雪具）"
+        ],
+        "limitations": [
+          "未预约“雪具便利行”且长宽高之和超过130厘米的成人雪板无法按普通行李免费带进高铁车厢",
+          "“雪具便利行”在开车前10分钟停止受理，开车前1小时前可免费取消退款；周末及节假日车票与雪具席位紧张须尽早锁定"
+        ]
+      },
+      "actionable_steps_zh": [
+        "选对目标高铁站：前往太舞、云顶优先买至“太子城站”；前往万龙、富龙或崇礼县城优先买至“崇礼站”。",
+        "自备雪板先核尺寸：若雪板包长宽高之和在130至200厘米之间，在铁路12306 APP搜索带“雪”字标识车次，购票后同步勾选并付费预约“雪具便利行”（京张线试点68元/套），乘车当日走专用安检与验票通道将雪具存放于车厢指定雪具架。",
+        "超大雪具或轻装直达：若雪具长宽高之和超过200厘米或不想随身搬运，提前通过12306“雪具快运”或中铁快运95572预约门到门/站到站托运（覆盖北京五环内至崇礼区）。",
+        "无缝换乘接驳车：抵达太子城站或崇礼站后，按出站口标识搭乘各雪场接驳巴士或区域滑雪公交；亦可从首都机场、大兴机场或北京南站乘坐崇礼官方滑雪直通车。"
+      ],
+      "actionable_steps_en": [
+        "Pick the right Chongli station: book Taizicheng Station for Thaiwoo and Genting, or Chongli Station for Wanlong, Fulong, and Chongli Town.",
+        "Measure your ski bag before boarding: if L+W+H is between 130 cm and 200 cm, book a train marked with the '雪' (snow) icon on Railway 12306, add the 'Ski Convenience' (雪具便利行, 68 CNY/set pilot on Beijing–Chongli) add-on right after ticketing, and use the dedicated station security lane.",
+        "For ski bags over 200 cm (L+W+H) or hands-free travel, book China Railway Express 'Ski Express' (雪具快运) via 12306 or hotline 95572 (door-to-door service covers within Beijing 5th Ring Road to Chongli).",
+        "Upon arrival at Taizicheng or Chongli Station, board resort shuttles or ski-rack local buses; direct airport-to-Chongli ski buses also run from Beijing Capital, Daxing, and Beijing South Station."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁裸板或无包装雪板进站，也不可在预约“雪具便利行”的雪板包内夹带非雪具个人杂物。",
+        "周五晚北京出京、周日晚崇礼返京的高铁票及“雪具便利行”名额极易售罄，建议提前15天开售即抢。",
+        "部分普速雪具快运有特定车次停办限制（如12306公示清河站曾暂停个别车次当日达），下单前务必核对12306实时受理清单。"
+      ],
+      "structured_facts": {
+        "corridor": "北京北站 / 清河站 ⇄ 太子城站 / 崇礼站",
+        "approx_rail_duration_minutes": 60,
+        "standard_hsr_carryon_sum_cm": 130,
+        "ski_convenience_pilot_start": "2025-12-07",
+        "ski_convenience_pilot_trains": [
+          "G7831",
+          "G7832",
+          "G7833",
+          "G7834",
+          "G7835",
+          "G7836",
+          "G7837",
+          "G7838"
+        ],
+        "ski_convenience_max_sum_cm": 200,
+        "ski_convenience_chongli_fee_cny_per_set": 68,
+        "ski_express_pickup_zone": "北京五环内、张家口崇礼区",
+        "ski_express_hotline": "95572",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.news.cn/20251207/e43a012550ae411fa7c21e9e2499960d/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "报道2025年12月7日起京张高铁G7831—G7838次试点推出“雪具便利行”服务，支持200厘米以内雪具随车存放，超200厘米仍办托运。"
+        },
+        {
+          "url": "https://news.cctv.com/2025/12/07/ARTIwQMwofzXJ6mZrmXtQJ7G251207.shtml",
+          "publisher": "央视网",
+          "tier": "S2",
+          "excerpt": "报道京张高铁“雪具便利行”12306线上预约、车厢专属雪具存放区及雪友出行便利化细节。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/view/snow_postRules.html",
+          "publisher": "中国铁路12306官方网站",
+          "tier": "S1",
+          "excerpt": "明确中铁快运雪具快运取送货范围（北京五环内、张家口崇礼区）、长度不超过200厘米及超20千克按8元/千克加收标准。"
+        },
+        {
+          "url": "https://whly.hebei.gov.cn/c/2025-11-07/583183.html",
+          "publisher": "河北省文化和旅游厅官网",
+          "tier": "S1",
+          "excerpt": "发布2025—2026雪季北京首都/大兴机场及北京南站至崇礼滑雪直通车开通信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "ski.resort.changbaishan-wanda-and-huamei",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "premier_ski_resort",
+      "cities": [
+        "baishan",
+        "changbaishan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "吉林长白山双旗舰雪场：长白山万达国际度假区与长白山华美胜地（原鲁能）对比实核",
+      "title_en": "Changbaishan Twin Flagship Ski Resorts: Wanda International Resort vs. Huamei Resort (formerly Luneng)",
+      "summary_zh": "长白山万达国际度假区与长白山华美胜地度假区（原鲁能胜地）均坐落于吉林省白山市抚松县长白山西坡粉雪带，于2025年11月15日同步拉开2025—2026雪季大幕（万达11月15日试滑、11月20日正式开板；华美胜地11月15日正式开板）。万达以三面环山“港湾滑雪”、30余条共33公里雪道、3条新增高级树林野雪道及国际高端酒店集群见长；华美胜地以15条宽阔平缓的初中级雪道、1公里超级雪圈及亲子娱雪夜游著称。",
+      "summary_en": "Both located in Fusong County, Baishan, Jilin on the snow-rich western flank of Changbaishan, Changbaishan Wanda International Resort and Changbaishan Huamei Resort (formerly Luneng Resort) kicked off the 2025–2026 ski season on November 15, 2025 (Wanda soft opening Nov 15 / formal Nov 20; Huamei formal opening Nov 15). Wanda excels in sheltered 'harbor skiing' with 30+ trails (33 km, Ecosign-designed), three new advanced glade runs, and an international luxury hotel cluster, while Huamei focuses on 15 ultra-wide beginner/intermediate runs, a 1 km snow-tubing chute, and family winter activities.",
+      "applicability": {
+        "who": "计划前往东北长白山体验一站式粉雪度假、温泉与家庭娱雪的境内外游客",
+        "when": "每年11月中旬至次年3月下旬（12月至次年2月粉雪与雾凇漂流景观最佳）",
+        "conditions": [
+          "两大度假区酒店套餐通常包含住店期间对应雪场滑雪权益（以具体预订房型条款为准）",
+          "外籍旅客入住度假区酒店、换取实名雪卡及租赁雪具均须出示护照原件"
+        ],
+        "limitations": [
+          "两大度假区相距约半小时车程且分属不同运营商，雪票与酒店权益不可互通",
+          "前往长白山天池景区（西坡/北坡）需另行实名预约，且冬季极易因大风降雪临时关闭主峰"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按滑雪目标二选一：偏好多样中高级雪道、公园与国际品牌酒店集群（柏悦、凯悦、威斯汀等）选长白山万达（www.wandaresorts.com/cn/snow/）；零基础入门、亲子低龄娱雪及宽松雪道氛围选长白山华美胜地。",
+        "对接大交通：飞抵长白山机场（NBS，距两大度假区车程较短）或乘高铁至长白山站/沈白高铁沿线站点后，提前与入住酒店确认免费或定时接机/接站穿梭巴士班次。",
+        "核实权益与护照登记：通过官方渠道或授权国际平台预订“酒店+滑雪”套餐时，仔细核对是否含雪板/雪鞋/头盔租赁；抵达后凭护照原件在酒店礼宾台或雪具小镇人工窗口绑定雪卡。"
+      ],
+      "actionable_steps_en": [
+        "Choose by terrain and style: pick Changbaishan Wanda (www.wandaresorts.com/cn/snow/) for 30+ varied trails, terrain parks, and international luxury hotels (Park Hyatt, Hyatt, Westin, Sheraton); pick Changbaishan Huamei for wide, gentle beginner/intermediate runs and family snow-play.",
+        "Arrive via Changbaishan Airport (NBS) or regional HSR stations, confirming hotel airport/station shuttle schedules in advance.",
+        "When booking hotel-and-ski bundles, verify whether skis, boots, and helmets are included; present your physical passport at check-in and the ski service center to activate lift passes."
+      ],
+      "pitfalls_or_warnings": [
+        "预订“含滑雪”度假酒店时，务必确认含雪票人数与是否含雪具/护具租赁，避免现场额外支出。",
+        "长白山冬季气温常低于-20℃，如计划顺游天池或体验不冻河雾凇漂流，必须准备高蓬松度羽绒服、暖贴与防冻面护，并预留因天池封闭而调整行程的备选日。"
+      ],
+      "structured_facts": {
+        "region_zh": "吉林省白山市抚松县（长白山西坡片区）",
+        "wanda_resort": {
+          "name_zh": "长白山万达国际度假区滑雪场",
+          "season_2025_2026_open": "2025-11-15（试滑）/ 2025-11-20（正式开板）",
+          "trails_summary": "30余条雪道，总长约33公里（Ecosign设计），2025—2026新增3条高级树林野雪道",
+          "official_website": "https://www.wandaresorts.com/cn/snow/"
+        },
+        "huamei_resort": {
+          "name_zh": "长白山华美胜地度假区（原鲁能胜地）",
+          "season_2025_2026_open": "2025-11-15",
+          "trails_summary": "15条超宽平缓初中级雪道及1公里超级雪圈娱雪区",
+          "official_website": null
+        },
+        "nearest_airport": "长白山机场（NBS）",
+        "verified_standalone_lift_price_cny": null,
+        "verified_english_instructor_availability": null,
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.wandaresorts.com/cn/snow/",
+          "publisher": "长白山万达国际度假区官方网站",
+          "tier": "S1",
+          "excerpt": "官方介绍长白山万达滑雪场三面环山“港湾滑雪”气候、Ecosign雪道布局及度假区酒店温泉配套。"
+        },
+        {
+          "url": "https://www.jl.gov.cn/yaowen/202511/t20251116_3511804.html",
+          "publisher": "吉林省人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "官方报道长白山华美胜地2025—2026雪季于11月15日正式开板，介绍15条初中级雪道、超级雪圈与夜游产品升级。"
+        },
+        {
+          "url": "https://news.cnjiwang.com/jwyc/202511/3995222.html",
+          "publisher": "中国吉林网（吉林省级重点新闻网）",
+          "tier": "S2",
+          "excerpt": "披露2025年11月15日白山滑雪全面开板，包括长白山万达11月15日试滑/20日正式开板、白龙道加宽与新增3条高级野雪树林道及高铁接驳升级。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "huamei_resort.official_website",
+        "verified_standalone_lift_price_cny",
+        "verified_english_instructor_availability"
+      ]
+    },
+    {
+      "id": "ski.resort.jilin-beidahu",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "premier_ski_resort",
+      "cities": [
+        "jilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "吉林北大湖滑雪度假区：74条雪道规模、120万人次客流与夜滑/护照实核",
+      "title_en": "Beidahu Ski Resort (Jilin City) — 74 Trails, 1.2M Skier Visits, Night Skiing & Foreign Access",
+      "summary_zh": "北大湖滑雪度假区位于吉林省吉林市永吉县北大湖镇，三面环山风小雪厚，是中国单体规模领先的粉雪度假区之一。2025—2026雪季计划开放74条雪道（雪道总面积275公顷），涵盖6条夜滑雪道及4条升级版“超级雪道”，全雪季接待滑雪游客达120.2万人次（同比增长14.48%）。官网为www.beidahu.com，东北居民特惠票须中国身份证实名核验，外籍旅客凭护照原件购常规雪票入场。",
+      "summary_en": "Located in Yongji County, Jilin City, Beidahu Ski Resort is shielded on three sides by mountains for low wind and abundant powder. For the 2025–2026 season, Beidahu planned 74 trails across 275 hectares—including 6 night-ski trails and 4 upgraded 'super trails'—recording 1.202 million skier visits (+14.48% YoY). Official information is hosted at www.beidahu.com; regional Northeast resident discounts require Chinese ID verification, while foreign visitors purchase standard lift tickets with an original passport.",
+      "applicability": {
+        "who": "追求大面积多雪道刷道、风小温暖粉雪及规模化夜滑体验的中高级与度假滑雪者",
+        "when": "每年11月中旬至次年3月底（2025—2026雪季运营至2026年清明前后）",
+        "conditions": [
+          "由长春龙嘉国际机场或吉林高铁站乘雪季直通巴士或包车前往度假区",
+          "外籍游客办理雪卡、酒店入住及雪具租借须提供护照原件"
+        ],
+        "limitations": [
+          "东三省居民/大学生专属惠民雪票仅限通过官方商城实名认证的对应大陆证件群体，外籍护照不适用该项地区补贴",
+          "元旦、春节等高峰期景区内滑雪酒店极早售罄"
+        ]
+      },
+      "actionable_steps_zh": [
+        "规划机场/高铁衔接：国际或国内航班抵达长春龙嘉国际机场（CGQ）后，可乘动车至吉林站或直接预订长春机场/吉林站直达北大湖的雪季穿梭大巴。",
+        "预订官方雪票与酒店：登录官网（www.beidahu.com）或“北大湖滑雪度假区”官方小程序查询当季雪道开放与度假酒店套餐；外籍护照若小程序无法直接绑定，可于现场服务中心人工窗口或支持护照的授权平台办理。",
+        "体验日夜连滑：合理安排日场中高级“超级雪道”刷道与6条夜滑雪道灯光滑行，全程按规定佩戴头盔。"
+      ],
+      "actionable_steps_en": [
+        "Fly into Changchun Longjia International Airport (CGQ) and connect via seasonal direct airport shuttle buses or HSR to Jilin Station plus resort transfer to Beidahu.",
+        "Check trail status and resort packages on www.beidahu.com or the Beidahu mini-program; foreign passport holders can purchase standard passes and arrange rentals at the on-site service counter with a physical passport.",
+        "Take advantage of Beidahu's sheltered daytime terrain and 6 lit night-ski runs while observing mandatory helmet rules."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿误购仅限东三省户籍居民实名核验的特惠票种，以免现场人工核验护照时无法出票。",
+        "北大湖距吉林市区有一定车程，非自驾游客若住吉林市区需严格留意末班雪场接驳大巴时间。"
+      ],
+      "structured_facts": {
+        "resort_name_zh": "吉林北大湖滑雪度假区",
+        "resort_name_en": "Beidahu Ski Resort (Jilin)",
+        "region_zh": "吉林省吉林市永吉县北大湖镇",
+        "season_2025_2026_metrics": {
+          "planned_trails": 74,
+          "ski_area_hectares": 275,
+          "night_ski_trails": 6,
+          "skier_visits": "120.2万人次（同比增长14.48%）"
+        },
+        "official_website": "https://www.beidahu.com/vacation.html",
+        "northeast_resident_discount_eligible_for_foreign_passport": false,
+        "verified_daily_lift_price_cny": null,
+        "verified_airport_shuttle_timetable_2026_2027": null,
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.beidahu.com/vacation.html",
+          "publisher": "吉林市北大湖滑雪度假区管理有限公司官网",
+          "tier": "S1",
+          "excerpt": "北大湖滑雪度假区官方网站，提供度假酒店、雪道及综合配套官方资讯。"
+        },
+        {
+          "url": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/jl/202511/t20251111_963201.html",
+          "publisher": "中华人民共和国文化和旅游部官网（转自吉林文旅发布）",
+          "tier": "S1",
+          "excerpt": "官方披露北大湖2025—2026雪季计划开放74条雪道（总面积275公顷）、打造6条夜滑雪道并将4条核心雪道升级为“超级雪道”。"
+        },
+        {
+          "url": "https://www.sport.gov.cn/dyzx/n5169/c29833147/part/29833157.pdf",
+          "publisher": "国家体育总局官网",
+          "tier": "S1",
+          "excerpt": "披露2025—2026雪季北大湖滑雪度假区接待滑雪游客达120.2万人次，同比增长14.48%。"
+        },
+        {
+          "url": "https://www.jl.gov.cn/yaowen/202511/t20251122_3513455.html",
+          "publisher": "吉林省人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "报道吉林省2025—2026新雪季于2025年11月22日全省联动开板。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_daily_lift_price_cny",
+        "verified_airport_shuttle_timetable_2026_2027"
+      ]
+    },
+    {
+      "id": "ski.resort.jilin-songhua-lake",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "premier_ski_resort",
+      "cities": [
+        "jilin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "吉林松花湖度假区（中旅松花湖 / 原万科松花湖）：230公顷雪域、教学体系与市区便捷度实核",
+      "title_en": "Lake Songhua Resort (Jilin City — CTS / formerly Vanke Lake Songhua) — 230 ha Terrain, Ski School & City Access",
+      "summary_zh": "松花湖度假区位于吉林市丰满区（2026年国家体育总局报告亦称“中旅松花湖度假区”，市场广泛沿称“万科松花湖度假区”），是2025年11月22日吉林省2025—2026新雪季开板主会场。新雪季新增树林道与野蘑菇道后滑雪总面积扩至230公顷，全季接待滑雪游客110万人次（同比增长9.78%）。距吉林市区近、拥有成熟滑雪学院与国际酒店配套，且强制要求滑雪全程佩戴头盔。",
+      "summary_en": "Located in Fengman District just outside Jilin City (referenced as CTS Lake Songhua Resort in 2026 General Administration of Sport reports and widely known as Vanke Lake Songhua Resort), the resort served as the main opening venue for Jilin's 2025–2026 winter season on November 22, 2025. Expanding to 230 hectares with new glade and mogul terrain, it hosted 1.10 million skier visits (+9.78% YoY). Close to urban Jilin with a structured ski academy and international hotel accommodations, it enforces mandatory helmet use on all runs.",
+      "applicability": {
+        "who": "初学至进阶滑雪者、亲子教学客群及希望兼具吉林雾凇观光与便捷市区通勤的境内外游客",
+        "when": "每年11月中下旬至次年3月下旬",
+        "conditions": [
+          "实名制购票与入住度假区国际酒店须携带本人有效护照原件",
+          "滑雪期间必须全程规范佩戴头盔"
+        ],
+        "limitations": [
+          "品牌运营主体名称在官方报告与旧版攻略中存在“中旅松花湖”与“万科松花湖”并存情况，检索小程序或订房时需注意核对",
+          "外语滑雪私教需提前联系度假区滑雪学院确认档期，旺季现场临时约课困难"
+        ]
+      },
+      "actionable_steps_zh": [
+        "对接交通枢纽：飞抵长春龙嘉国际机场（CGQ）后乘动车约30—40分钟至吉林站，再转乘冰雪专线大巴或出租车短途直达松花湖度假区（距吉林市区显著近于北大湖）。",
+        "核对命名与官方订票：在官方小程序或支持外籍护照的授权平台搜索“松花湖度假区”（留意“中旅松花湖/万科松花湖”标识），选择日场、夜场或“住宿+滑雪”套票；若线上证件格式受阻，凭护照原件至雪具大厅人工窗口办理。",
+        "结合雾凇观光：冬季清晨可顺道关注吉林市松花江雾凇气象预报，将滑雪度假与雾凇观赏自然串联。"
+      ],
+      "actionable_steps_en": [
+        "Fly to Changchun Longjia Airport (CGQ), ride the frequent intercity train to Jilin Station, and take a short shuttle bus or taxi to Lake Songhua Resort.",
+        "Search under both 'Lake Songhua Resort' (松花湖度假区) and CTS/Vanke naming when booking ski-and-stay packages; foreign passport holders can purchase passes and arrange rentals at the base manual desk with an original passport.",
+        "Check daily Jilin City rime-ice (雾凇) forecasts to pair a morning scenic visit along the Songhua River with afternoon or night skiing."
+      ],
+      "pitfalls_or_warnings": [
+        "雪场严格执行全程佩戴头盔规定，未佩戴头盔可能被缆车工作人员拒绝上行，租具时务必确认包含头盔。",
+        "春节及吉林雾凇冰雪节高峰时段酒店与教练资源紧俏，须提前数周预订。"
+      ],
+      "structured_facts": {
+        "resort_name_zh": "松花湖度假区（中旅松花湖度假区 / 原万科松花湖度假区）",
+        "resort_name_en": "Lake Songhua Resort (Jilin City)",
+        "region_zh": "吉林省吉林市丰满区",
+        "season_2025_2026_metrics": {
+          "provincial_opening_ceremony_date": "2025-11-22",
+          "ski_area_hectares": 230,
+          "skier_visits": "110万人次（同比增长9.78%）"
+        },
+        "mandatory_helmet_policy": true,
+        "foreign_passport_onsite_purchase": true,
+        "verified_official_cn_website": null,
+        "verified_daily_lift_price_cny": null,
+        "verified_english_instructor_rates_cny": null,
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/jl/202511/t20251111_963201.html",
+          "publisher": "中华人民共和国文化和旅游部官网（转自吉林文旅发布）",
+          "tier": "S1",
+          "excerpt": "官方披露松花湖度假区2025—2026雪季新增树林道、野蘑菇道，滑雪总面积增至230公顷，完善教学与度假体系。"
+        },
+        {
+          "url": "https://www.jl.gov.cn/yaowen/202511/t20251122_3513455.html",
+          "publisher": "吉林省人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "报道2025年11月22日吉林省2025—2026新雪季开板暨第31届吉林雾凇冰雪节开幕式在松花湖度假区主会场举行。"
+        },
+        {
+          "url": "https://www.sport.gov.cn/dyzx/n5169/c29833147/part/29833157.pdf",
+          "publisher": "国家体育总局官网",
+          "tier": "S1",
+          "excerpt": "官方报告披露2025—2026雪季中旅松花湖度假区接待滑雪游客110万人次，同比增长9.78%。"
+        }
+      ],
+      "conflicts": [
+        "部分旧版国际旅游攻略仍仅使用“万科松花湖度假区”名称，而2026年国家体育总局等官方统计中已出现“中旅松花湖度假区”称谓，实质为同一吉林市丰满区度假区。"
+      ],
+      "needs_recheck_fields": [
+        "verified_official_cn_website",
+        "verified_daily_lift_price_cny",
+        "verified_english_instructor_rates_cny"
+      ]
+    },
+    {
+      "id": "ski.resort.heilongjiang-yabuli",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "premier_ski_resort",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "黑龙江亚布力滑雪旅游度假区：2025亚冬会赛区、哈尔滨高铁双站直达与护照实核",
+      "title_en": "Yabuli Ski Tourism Resort (Harbin, Heilongjiang) — 2025 Asian Winter Games Venue, Dual Rail Stations & Access Guide",
+      "summary_zh": "亚布力滑雪旅游度假区位于黑龙江省哈尔滨尚志市，是中国竞技与大众滑雪发祥地，并作为2025年第九届亚洲冬季运动会雪上项目主赛场完成了雪道、交通与服务升级。从哈尔滨乘火车可分选“亚布力西站”（高铁最快约62分钟，出站衔接度假区接驳车）或“亚布力南站”（约2小时直抵度假区腹地，出站即近雪场与熊猫馆）。外籍游客办理购票核销、酒店入住及雪具租借均须出示护照原件。",
+      "summary_en": "Located in Shangzhi under Harbin, Heilongjiang, Yabuli Ski Tourism Resort is the cradle of Chinese skiing and underwent major trail and transport upgrades as the snow-sports host of the 2025 9th Asian Winter Games. Travelers from Harbin choose between Yabuli West Station (HSR as fast as ~62 minutes, with frequent resort shuttles) and Yabuli South Station (~2 hours directly into the resort core near ski bases and the Panda House). Foreign travelers must carry their original passport for real-name ticket pickup, hotel check-in, and equipment rentals.",
+      "applicability": {
+        "who": "结合哈尔滨冰雪大世界行程顺游东北经典大型滑雪场的境内外游客",
+        "when": "每年11月下旬至次年3月中旬（12月至次年2月与哈尔滨冰雪季同步，气候严寒）",
+        "conditions": [
+          "通过铁路12306使用护照实名购买哈尔滨至亚布力西站或亚布力南站车票",
+          "外籍旅客在亚布力阳光度假村、新体委等雪场现场取票、入闸与租雪具须出示护照正本"
+        ],
+        "limitations": [
+          "亚布力度假区包含多个不同运营主体的滑雪场（如阳光度假村滑雪场、新体委/黑龙江省亚布力体育训练基地雪场等），购票前须确认具体雪场名称与通滑范围",
+          "严冬室外气温常达-20℃至-30℃，电子设备耗电极快且裸露皮肤易冻伤"
+        ]
+      },
+      "actionable_steps_zh": [
+        "铁路精准选站：追求速度选哈尔滨至“亚布力西站”高寒复兴号动车（最快约62分钟），出站口07:30—16:40有官方接驳班车串联阳光度假村、新体委雪场及核心酒店；追求出站即达度假区核心选哈尔滨至“亚布力南站”冰雪列车（约2小时），出站左侧停车场设专线1/2/3号线衔接各雪场。",
+        "核实目标雪场与套餐：亚布力片区多家雪场各自售票或提供三山联网通滑产品，下单前确认包含的雪场名称、索道权益与雪具配置，远离车站口无资质拉客“黑车”和低价诱导团。",
+        "严寒防护与护照随身：随身妥善保管纸质护照正本用于进站、入住与租具核验；全套配备防风雪服、加厚手套、护脸与防雾雪镜。"
+      ],
+      "actionable_steps_en": [
+        "Choose your Harbin rail station intentionally: take the high-speed train to Yabuli West Station (~62 min fastest, resort shuttles 07:30–16:40 serving Sun Mountain and Xintiwei ski bases), or take the ~2-hour scenic train to Yabuli South Station right inside the resort core (shuttle Lines 1–3 at the exit lot).",
+        "Confirm which specific Yabuli ski base (e.g., Sun Mountain / Xintiwei) or multi-mountain pass your ticket covers, and avoid unlicensed touts outside the train stations.",
+        "Keep your physical passport accessible for train boarding, hotel check-in, and ski rentals, and dress for -20°C to -30°C windchill."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿轻信火车站出口私人拉客人员的“低价雪票+包车”推销，优先搭乘黑龙江省政府公布的官方接驳班车并经正规渠道购票。",
+        "返程前往亚布力西站或南站的官方接驳公交通常于17:30左右收班，务必提前核对末班车时刻以免误火车。"
+      ],
+      "structured_facts": {
+        "resort_name_zh": "黑龙江亚布力滑雪旅游度假区",
+        "resort_name_en": "Yabuli Ski Tourism Resort (Harbin)",
+        "region_zh": "黑龙江省哈尔滨市尚志市亚布力镇",
+        "asian_winter_games_2025_snow_host": true,
+        "rail_gateways": [
+          {
+            "station_zh": "亚布力西站",
+            "fastest_from_harbin": "约62分钟（高铁）",
+            "official_shuttle_hours": "07:30-16:40（去程）/ 06:30-17:30（雪场返程）"
+          },
+          {
+            "station_zh": "亚布力南站",
+            "fastest_from_harbin": "约2小时（冰雪专列/普速，直达景区腹地）",
+            "official_shuttle_hours": "按列车到站时刻无缝衔接专线1/2/3号线"
+          }
+        ],
+        "verified_unified_official_portal_url": null,
+        "verified_daily_lift_price_cny": null,
+        "verified_english_service_availability": null,
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hlj.gov.cn/hlj/c108552/202411/c00_31787142.shtml",
+          "publisher": "黑龙江省人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "官方通报哈尔滨至亚布力南站冰雪季列车开行，两小时直达景区腹地，紧邻雪场与熊猫馆。"
+        },
+        {
+          "url": "https://www.hlj.gov.cn/hlj/c111004b/202502/c00_31807865.shtml",
+          "publisher": "黑龙江省人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "公布亚布力西站（07:30—16:40）与亚布力南站（专线1/2/3号线）对接阳光度假村、新体委雪场及酒店的官方接驳车乘车点与时刻。"
+        },
+        {
+          "url": "https://www.news.cn/expo/20241225/f21f3e4a266b4fc9b89dd1e9fc8eacc3/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "报道2025年哈尔滨亚冬会亚布力雪上赛区交通专线、高寒动车组雪具存放区及观赛滑雪衔接指南。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_unified_official_portal_url",
+        "verified_daily_lift_price_cny",
+        "verified_english_service_availability"
+      ]
+    },
+    {
+      "id": "ski.resort.chengdu-xiling-snow-mountain",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "premier_ski_resort",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "成都西岭雪山滑雪场：西南高山雪季窗口、分时实名预约与外籍护照入园指南",
+      "title_en": "Xiling Snow Mountain Ski Resort (Chengdu, Sichuan) — Southwest Alpine Season, Timed Entry & Passport Guide",
+      "summary_zh": "西岭雪山位于四川省成都市大邑县，距成都市区约110公里（车程约2至2.5小时），是中国南方规模领先的室外高山滑雪与戏雪度假景区。南国冰雪季通常于12月中旬开板并持续至次年3月底（第27届南国冰雪季于2026年12月中旬开启），后山映雪广场及滑雪场配套索道与戏雪区。景区官网为www.xiling.cn，雪季周末及春节严格实行线上分时实名限流预约，外籍游客须凭护照原件预约并经人工核验入园。",
+      "summary_en": "Situated in Dayi County about 110 km (2–2.5 hours) from downtown Chengdu, Xiling Snow Mountain is Southwest China's flagship outdoor alpine ski and snow-play resort. Its Southern Ice & Snow Season generally runs from mid-December through late March (the 27th season opened mid-December 2026), featuring back-mountain ski slopes, cableways, and the Yingxue Plaza snow park. Official notices are published at www.xiling.cn; strict real-name timed-entry caps apply on winter weekends and Spring Festival, and foreign visitors must book with passport details and present their physical passport for manual gate verification.",
+      "applicability": {
+        "who": "行程集中在成都及川渝地区、希望短途体验南方高山滑雪与赏雪的外籍及港澳台访客",
+        "when": "每年12月中旬至次年3月底（1—2月积雪条件与雪道开放度最稳定）",
+        "conditions": [
+          "冬季高峰周末及法定节假日须提前完成线上实名分时预约，遵循“一人一证一票”",
+          "外籍游客须携带与下单信息完全一致的护照原件走人工核验通道入园与乘索道"
+        ],
+        "limitations": [
+          "南方高山雪期明显短于新疆和东北，12月中上旬或3月中下旬可能因气温偏暖仅开放部分初级道与戏雪区",
+          "滑雪场位于后山（需乘鸳鸯池索道上山），前山以纯徒步观光为主，不可买错景区区域"
+        ]
+      },
+      "actionable_steps_zh": [
+        "区分前山与后山：滑雪及赏雪核心区在“西岭雪山后山（滑雪场景区）”，购票时确认套票包含景区门票与鸳鸯池交通索道（如需登顶观云海另购日月坪观景索道）。",
+        "核实预约与护照下单：登录官网（www.xiling.cn）或“西岭雪山”官方公众号查看当日雪道开放与限流公告；若官方小程序限制外国护照录入，可通过支持护照实名填写的正规授权国际旅游平台提前购票，当日凭护照原件在人工窗口核验换票。",
+        "安排成都往返交通：可从成都西站乘高铁至大邑站再换乘景区旅游专线，或预订成都市区直达西岭雪山后山的合规旅游直通车。"
+      ],
+      "actionable_steps_en": [
+        "Book the Back Mountain (后山 / Ski Area) rather than the Front Mountain hiking zone, confirming your ticket includes admission plus the Yuanyangchi transport cableway (and Riyueping cableway if heading to the summit).",
+        "Check snow conditions and daily reservation notices at www.xiling.cn; if the official WeChat portal restricts foreign passport entry, book through an authorized international booking platform that supports passport numbers and verify your physical passport at the manual ticket counter.",
+        "Travel from Chengdu West Station by HSR to Dayi Station plus the scenic shuttle, or take a licensed direct scenic bus from downtown Chengdu."
+      ],
+      "pitfalls_or_warnings": [
+        "春节及冬季周末景区易触发最大承载量熔断限流，未提前预约切勿直接驱车前往现场，否则可能无法入园。",
+        "后山海拔2200米至3250米（日月坪），部分对海拔敏感或体力较弱旅客登顶日月坪时应放慢步伐并注意防风防滑。"
+      ],
+      "structured_facts": {
+        "resort_name_zh": "成都西岭雪山滑雪场（后山景区）",
+        "resort_name_en": "Xiling Snow Mountain Ski Resort (Chengdu)",
+        "region_zh": "四川省成都市大邑县",
+        "distance_from_chengdu_km": 110,
+        "typical_snow_season": "每年12月中旬至次年3月底",
+        "season_27th_opened": "2026年12月中旬",
+        "official_website": "https://www.xiling.cn/",
+        "real_name_timed_entry_peak": true,
+        "foreign_passport_manual_verification": true,
+        "verified_ski_ticket_price_cny": null,
+        "verified_cableway_hours_2026_2027": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.xiling.cn/",
+          "publisher": "西岭雪山景区官方网站",
+          "tier": "S1",
+          "excerpt": "西岭雪山景区官方门户，提供景区概况、索道、雪季动态及交通指引。"
+        },
+        {
+          "url": "https://www.xiling.cn/website/survey/dynamic/detail?id=1885",
+          "publisher": "西岭雪山景区官方网站",
+          "tier": "S1",
+          "excerpt": "官方发布春节等旺季期间严格实行线上实名制分时预约入园与限流管理公告。"
+        },
+        {
+          "url": "https://www.news.cn/fortune/20260108/354ef0e03bd54fd3a53a57785183fac7/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "报道2025—2026雪季全国“南北共振”冰雪旅游消费热潮及西南高山雪场旺季表现。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_ski_ticket_price_cny",
+        "verified_cableway_hours_2026_2027"
+      ]
+    }
+  ]
+}

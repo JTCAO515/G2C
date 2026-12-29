@@ -54,28 +54,43 @@
     "packDomain": {
       "type": "string",
       "enum": [
-        "policies_safety",
-        "transport",
-        "services_channels",
+        "accessibility_senior_solo",
+        "booking_rules",
+        "care_and_wellness",
         "community_pitfalls",
         "corridors_decisions",
+        "events_cruise_gba",
+        "experiences_nightlife_family",
         "food_and_allergens",
-        "care_and_wellness",
-        "events_cruise_gba"
+        "living_and_expat_ops",
+        "payments_tax_shopping",
+        "policies_safety",
+        "services_channels",
+        "sourcing_and_trade_fairs",
+        "transit_hubs_240h",
+        "transport",
+        "winter_ski_and_outdoor"
       ]
     },
     "entryDomain": {
       "type": "string",
       "enum": [
-        "policies_safety",
-        "transport",
-        "services_channels",
+        "accessibility_senior_solo",
+        "booking_rules",
+        "care_and_wellness",
         "community_pitfalls",
         "corridors_decisions",
-        "food_and_allergens",
-        "care_and_wellness",
         "events_cruise_gba",
-        "booking_rules"
+        "experiences_nightlife_family",
+        "food_and_allergens",
+        "living_and_expat_ops",
+        "payments_tax_shopping",
+        "policies_safety",
+        "services_channels",
+        "sourcing_and_trade_fairs",
+        "transit_hubs_240h",
+        "transport",
+        "winter_ski_and_outdoor"
       ]
     },
     "evidenceType": {

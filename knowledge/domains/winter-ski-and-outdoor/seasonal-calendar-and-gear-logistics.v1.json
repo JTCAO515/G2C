@@ -1,0 +1,1023 @@
+{
+  "version": 1,
+  "domain": "winter_ski_and_outdoor",
+  "pack_id": "kb28-seasonal-calendar-and-gear-logistics",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "logistics.calendar.china-ski-powder-season-windows",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "seasonal_calendar_winter_ski",
+      "cities": [
+        "altay",
+        "zhangjiakou",
+        "baishan",
+        "jilin",
+        "harbin",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "中国全年冰雪与粉雪季最佳窗口月历（10月中旬可可托海开板至次年5月全区域时序表）",
+      "title_en": "China Ski & Powder Season Master Calendar (Mid-Oct Koktokay Opening through May — Regional Windows)",
+      "summary_zh": "中国室外滑雪季跨度超过7个月，自西向东、自北向南呈现清晰梯次：10月中旬新疆可可托海全国最早开板（2025年10月12日），10月下旬崇礼万龙领衔华北开板（2025年10月21日）；11月中旬长白山万达/华美胜地、吉林北大湖/松花湖及阿勒泰将军山/吉克普林全面开滑；12月中旬成都西岭雪山等南方高山雪场开启。12月至次年2月为全雪道与干粉雪巅峰（需避开春节高峰），3月至4月初迎温和春雪，可可托海更可延续至5月。",
+      "summary_en": "China's outdoor ski calendar spans more than seven months in a clear geographic sequence: Koktokay in Xinjiang opens first nationwide in mid-October (Oct 12, 2025), followed by Wanlong in Chongli in late October (Oct 21, 2025); Changbaishan Wanda/Huamei, Jilin Beidahu/Lake Songhua, and Altay Jiangjunshan/Jikepulin open across mid-November; and Southwest alpine resorts like Chengdu's Xiling Snow Mountain launch mid-December. December through February delivers peak snow coverage and dry powder (avoid Spring Festival peak crowds), March–early April brings mild spring skiing, and Koktokay extends into May.",
+      "applicability": {
+        "who": "规划跨区域中国冰雪假期、希望按月精准匹配雪质与客流的境内外滑雪旅客",
+        "when": "每年10月中旬至次年5月（具体开封板日期视当年气温与造雪条件由各雪场官方公布）",
+        "conditions": [
+          "早板期（10月中下旬—11月中旬）及封板尾声（3月下旬—5月）仅部分核心雪道开放，出行前须核实实时开放雪道表"
+        ],
+        "limitations": [
+          "中国元旦假期（1月初）及春节法定假期（1月底或2月）全国滑雪场与高铁/航班进入全年最极端客流与房价高峰"
+        ]
+      },
+      "actionable_steps_zh": [
+        "10月中旬—11月中旬（抢鲜早板）：锁定新疆可可托海（10月中旬起）或河北崇礼万龙（10月下旬起），人少但须留意早板开放道数有限。",
+        "11月下旬—12月中旬（高性价比开季期）：长白山万达/华美胜地、吉林北大湖/松花湖、崇礼全域及阿勒泰将军山/吉克普林已陆续全线开放，避开圣诞与春节溢价。",
+        "12月下旬—次年2月（干粉雪与冰雪节巅峰）：最适合阿勒泰深粉雪、哈尔滨亚布力+冰雪大世界、吉林雾凇+北大湖/松花湖及成都西岭雪山；强烈建议避开春节长假前后10天，改选平日出行。",
+        "3月—5月（舒适春雪与长季收官）：3月上中旬崇礼与吉林体感最暖和、适合初学者与公园玩家；4—5月全国高海拔压轴春雪锁定新疆可可托海。"
+      ],
+      "actionable_steps_en": [
+        "Mid-Oct to mid-Nov (Early Season): target Koktokay (Xinjiang) or Wanlong (Chongli) for China's earliest turns, verifying which runs are open before arrival.",
+        "Late Nov to mid-Dec (Value Sweet Spot): Changbaishan, Jilin (Beidahu/Lake Songhua), Chongli, and Altay are broadly operating with far lower lodging rates than peak holidays.",
+        "Late Dec to Feb (Peak Powder & Ice Festivals): prime window for Altay deep powder, Harbin Yabuli + Ice & Snow World, Jilin rime ice, and Chengdu Xiling Snow Mountain—plan around the 10-day Spring Festival surge.",
+        "Mar to May (Spring Corn): early-to-mid March offers warm sunny laps in Chongli and Jilin, while Koktokay extends high-altitude spring skiing into late April and May."
+      ],
+      "pitfalls_or_warnings": [
+        "12月中上旬切勿贸然安排成都西岭雪山等南方雪场，南方雪期对自然寒潮依赖度高，建议锁定1月至2月下旬。",
+        "2025—2026雪季全国滑雪客流再创新高（仅前3个月全国雪场已接待1.18亿人次），热门度假酒店及京张/东北涉雪高铁须至少提前2—4周预订。"
+      ],
+      "structured_facts": {
+        "national_2025_2026_context": "中国旅游研究院预计2025—2026冰雪季全国冰雪旅游休闲达3.6亿人次；国家体育总局统计2025-11-01至2026-01-31全国滑雪场客流1.18亿人次",
+        "regional_windows": {
+          "altay_koktokay": "10月中旬至次年5月（约240天）",
+          "altay_jiangjunshan_and_jikepulin": "11月中上旬至次年3月下旬/4月",
+          "chongli_wanlong_thaiwoo_genting": "10月下旬（万龙）至次年4月初",
+          "changbaishan_and_jilin": "11月中旬至次年3月底",
+          "harbin_yabuli": "11月下旬至次年3月中旬",
+          "chengdu_xiling": "12月中旬至次年3月底"
+        },
+        "avoid_peak_crowds": [
+          "元旦假期",
+          "春节黄金周及寒假周末"
+        ],
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.sport.gov.cn/dyzx/n5169/c29833147/part/29833157.pdf",
+          "publisher": "国家体育总局官网",
+          "tier": "S1",
+          "excerpt": "官方发布2025—2026雪季崇礼（605万人次）、北大湖（120.2万人次）、松花湖（110万人次）及阿勒泰、长白山、亚布力全国雪季运营周期与数据。"
+        },
+        {
+          "url": "https://tyj.xinjiang.gov.cn/xjtyj/xjtt/202510/fd47ba75b4f44636b065aca635b573fe.shtml",
+          "publisher": "新疆维吾尔自治区体育局官网",
+          "tier": "S1",
+          "excerpt": "确认可可托海国际滑雪度假区10月中旬开板至次年5月约240天超长雪期。"
+        },
+        {
+          "url": "https://whly.hebei.gov.cn/c/2025-10-23/583026.html",
+          "publisher": "河北省文化和旅游厅官网",
+          "tier": "S1",
+          "excerpt": "确认崇礼万龙2025年10月21日率先开板及崇礼全区雪季运营跨度。"
+        },
+        {
+          "url": "https://www.jl.gov.cn/yaowen/202511/t20251122_3513455.html",
+          "publisher": "吉林省人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "确认吉林省2025—2026新雪季于11月中下旬全面开板。"
+        },
+        {
+          "url": "https://www.xiling.cn/",
+          "publisher": "西岭雪山景区官方网站",
+          "tier": "S1",
+          "excerpt": "西岭雪山南国冰雪季12月中旬至次年3月底官方雪期信息。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "logistics.calendar.spring-rhododendron-and-summer-meadows",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "seasonal_calendar_spring_summer",
+      "cities": [
+        "diqing",
+        "garze",
+        "aba",
+        "pingxiang",
+        "yili"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "中国春夏季高原杜鹃花季（5–6月）与避暑高山草甸徒步窗口及汛期地质灾害避坑",
+      "title_en": "China Spring Rhododendron & Summer Alpine Meadow Hiking Calendar (May–Aug) & Monsoon Risk Guide",
+      "summary_zh": "每年5月中旬至6月中旬是中国西部高海拔徒步的黄金赏花窗口：川西（稻城亚丁沿线、四姑娘山等）与滇西北（香格里拉普达措、白马雪山沿线）野生高山杜鹃与报春花盛放，同时新疆伊犁河谷（喀拉峻、那拉提、库尔德宁）进入天山野花与立体草原颜值巅峰；6—8月则是江西武功山绿草甸避暑季。但需警惕6月下旬至8月为西南主汛期与天山融雪洪水期，暴雨、雷电、落石与泥石流风险剧增。",
+      "summary_en": "Mid-May to mid-June is western China's prime spring-bloom trekking window: wild alpine rhododendrons carpet Western Sichuan and Northwest Yunnan (Shangri-La, Baima Snow Mountain, Yading valleys), while Xinjiang's Ili River Valley (Karajun, Nalati, Kurdening) peaks with mountain wildflowers and lush pastures. June through August turns Jiangxi's Wugong Mountain meadows bright green, but late June through August brings Southwest China's peak monsoon (landslides, rockfalls, cloud-obscured snow peaks), Tianshan snowmelt flash floods, and afternoon ridge lightning.",
+      "applicability": {
+        "who": "计划在5—8月开展中国高原赏花、天山草原徒步或高山草甸避暑游的境内外户外旅客",
+        "when": "5月中旬—6月中旬（赏花最佳、旱雨交替尚稳）；6月下旬—8月（避暑绿意浓但须严防汛期气象灾害）",
+        "conditions": [
+          "出游前须逐日核查目的地气象台暴雨/雷电及自然资源部门地质灾害气象风险预警",
+          "川西四姑娘山等林区户外活动一般在5月底防火期结束、6月1日前后全面恢复常规开放（视当年公告）"
+        ],
+        "limitations": [
+          "6月下旬至8月雨季期间，梅里雪山与稻城亚丁三神山常被云雾遮挡，看见“日照金山”概率明显低于秋冬季",
+          "新疆伊犁5—6月天山山区冷空气频繁，仍可能突降大风大雨或高海拔降雪"
+        ]
+      },
+      "actionable_steps_zh": [
+        "卡准5月中旬—6月上旬最佳窗口：若想兼顾云南香格里拉/川西高山杜鹃花海与较稳定晴天率，优先安排在5月中旬至6月上旬，尽量赶在6月下旬西南主汛期前结束峡谷徒步。",
+        "安排伊犁天山草原徒步：5月观赏天山野罂粟/早春草原，5月下旬至6月下旬深入喀拉峻、那拉提、库尔德宁等高山草甸与云杉林，同步携带防风防水冲锋衣与抓绒保暖层应对山区骤变天气。",
+        "汛期与夏季严格避险：7—8月前往虎跳峡、雨崩、川西或武功山时，绝不在强降雨预警期进入峡谷河谷或溯溪露营；走武功山草甸尽量早出发避开午后强对流雷暴。"
+      ],
+      "actionable_steps_en": [
+        "Target mid-May to early June for Southwest alpine rhododendrons (Shangri-La, Western Sichuan) to enjoy blooms before late-June monsoon rains escalate rockfall risks.",
+        "Plan Xinjiang Ili Valley meadow hikes (Karajun, Nalati, Kurdening) from May through late June, packing waterproof shells and warm mid-layers for sudden alpine squalls.",
+        "During July–August, check flash-flood and landslide alerts daily before entering gorges (Tiger Leaping Gorge, Yubeng, Western Sichuan), and start early on Wugong Mountain to clear exposed ridges before afternoon thunderstorms."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在6月下旬至8月主汛期强行进入未开发峡谷或河床露营，突发山洪与泥石流数分钟内即可冲毁通道。",
+        "5月初部分4500米以上海子（如牛奶海周边）仍可能有残雪冻土，防滑鞋与保暖衣不可或缺。"
+      ],
+      "structured_facts": {
+        "peak_rhododendron_window": "5月中旬至6月中旬（滇西北香格里拉/德钦、川西高山谷地）",
+        "yili_wildflower_meadow_window": "5月至6月下旬（新疆伊犁喀拉峻/那拉提/库尔德宁）",
+        "wugongshan_green_meadow_window": "5月至9月（夏季雷电强对流高发）",
+        "southwest_monsoon_high_hazard_window": "6月下旬至8月（暴雨、落石、滑坡与云雾遮峰）",
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.xjyl.gov.cn/xjylz/c112876/202403/70fed57cf81a4af7a0f5527f7cb9b703.shtml",
+          "publisher": "伊犁哈萨克自治州人民政府官网",
+          "tier": "S1",
+          "excerpt": "官方发布伊犁河谷“追花手册”，明确5月天山红花及5—6月高山草甸野花盛开时序与推荐草原目的地。"
+        },
+        {
+          "url": "https://www.xjyl.gov.cn/xjylz/c112876/202103/1c6c3c41edc34afeb44821603771476b.shtml",
+          "publisher": "伊犁哈萨克自治州人民政府官网",
+          "tier": "S1",
+          "excerpt": "官方详述5—6月伊犁天山草原野花次第开放规律与徒步赏景提示。"
+        },
+        {
+          "url": "https://www.wugongshan.cn/page/strategyList!info.htm?id=1271",
+          "publisher": "萍乡武功山景区官方网站",
+          "tier": "S1",
+          "excerpt": "官方介绍武功山高山草甸春夏季节景观与强对流雷电天气游览注意事项。"
+        },
+        {
+          "url": "https://www.news.cn/politics/20250403/c485a4ed23c444f8b450b3d7041d0c42/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "提示春夏季山地徒步密切关注气象及地质灾害预警、恶劣天气立即取消或中断行程。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "logistics.calendar.autumn-foliage-and-dry-season-peaks",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "seasonal_calendar_autumn_foliage",
+      "cities": [
+        "altay",
+        "aba",
+        "garze",
+        "diqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "中国秋季最佳彩林与高原干季窗口（9月中旬喀纳斯禾木、10月川西、10–4月梅里日照金山）",
+      "title_en": "China Autumn Foliage & Dry-Season Peak Calendar (Mid-Sept Kanas/Hemu, Oct Western Sichuan & Meili Clear Skies)",
+      "summary_zh": "9月中旬至11月中旬是中国户外风光视觉饱和度最高且气候最通透的黄金季，按纬度与海拔清晰接力：新疆阿勒泰喀纳斯与禾木黄金彩林期极短（约20天，集中于9月中旬至10月上旬，9月下旬巅峰，10月中旬常降初雪）；川西四姑娘山与稻城亚丁彩林与金黄草甸集中于10月上旬至11月上旬（且须赶在11月下旬亚丁长线冬闭之前）；滇西北梅里雪山与香格里拉则自10月起正式进入高晴天率旱季（10月至次年4月），为观赏“日照金山”概率最高时段。",
+      "summary_en": "Mid-September through mid-November offers China's sharpest mountain visibility and richest autumn color in a strict north-to-south relay: Xinjiang's Kanas and Hemu peak in a brief ~20-day window from mid-September to early October (late Sept peak, with early snow often arriving mid-October); Western Sichuan's Mount Siguniang and Daocheng Yading peak from early October to early November (before Yading's late-November winter long-route closure); and Meili Snow Mountain enters its crisp dry season from October through April—the highest-probability window for clear 'Golden Sunrise on Snow Peaks' (日照金山).",
+      "applicability": {
+        "who": "专程规划中国顶级秋色摄影、高山徒步与雪山干季观景的境内外旅行者",
+        "when": "9月中旬—10月上旬（北疆喀纳斯/禾木）；10月中旬—11月上旬（川西四姑娘山/稻城亚丁）；10月—次年4月（梅里雪山干季）",
+        "conditions": [
+          "9月下旬至10月7日恰逢中秋/国庆黄金周，北疆与川西房源、交通与景区名额须提前3—4周以上预订，条件允许强烈建议错开10月1—7日"
+        ],
+        "limitations": [
+          "喀纳斯/禾木与川西高原秋季寒潮降温迅猛，一场大风降温或初雪可在数日内吹落大半秋叶，观赏巅峰具有天然气象波动性"
+        ]
+      },
+      "actionable_steps_zh": [
+        "北疆喀纳斯/禾木追秋（9月15日—9月30日错峰最佳）：按海拔梯次规划（海拔1800米以上9月上中旬率先泛黄，喀纳斯三湾与禾木河谷9月中下旬至10月初进入全盛）；避开国庆黄金周高峰，并准备冲锋衣与轻薄羽绒服应对接近0℃的清晨观景台气温。",
+        "川西彩林与亚丁长线收官（10月10日—11月5日）：国庆后客流迅速回落而彩林正值巅峰，串联四姑娘山双桥沟/长坪沟与稻城亚丁短长线，务必赶在11月下旬亚丁长线封闭前完成牛奶海/五色海行程。",
+        "滇西北梅里雪山日照金山（10月中旬起至次年4月）：于德钦飞来寺或雾浓顶预留2个清晨守候晴朗日出，旱季晴天率与空气通透度显著优于夏季雨季。"
+      ],
+      "actionable_steps_en": [
+        "Time Kanas & Hemu foliage for September 15–30 (just ahead of Oct 1–7 Golden Week congestion), packing windproof shells and down jackets for near-0°C sunrise viewpoints.",
+        "Schedule Western Sichuan (Mount Siguniang and Daocheng Yading) between October 10 and early November—after National Day crowds thin out and before Yading's Long Route closes in late November.",
+        "Visit Feilai Temple/Wunongding for Meili Snow Mountain from mid-October through April, reserving at least two clear dry-season mornings to maximize 'Golden Sunrise' odds."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在10月1日至7日国庆假期未提前订房与预约门票的情况下临时前往喀纳斯、禾木、四姑娘山或稻城亚丁，公路极易拥堵且景区限流售罄。",
+        "10月中旬后北疆阿禾公路等山区路线可能突降初雪结冰，出发前务必核查新疆交通运输厅与交警发布的最新公路出行指南。"
+      ],
+      "structured_facts": {
+        "autumn_relay_windows": {
+          "kanas_and_hemu": "9月中旬至10月上旬（约20天，9月下旬巅峰）",
+          "siguniang_and_daocheng_yading": "10月上旬至11月上旬（亚丁长线11月下旬冬闭）",
+          "meili_snow_mountain_dry_season": "10月至次年4月（日照金山最高晴天率期）"
+        },
+        "avoid_congestion_window": "10月1日—10月7日国庆黄金周",
+        "advance_lodging_booking_weeks": "3-4周以上",
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.alsk.gov.cn/alsk/c129994/202610/681a40e26e3e429f9b77acf3ee4def46.shtml",
+          "publisher": "阿拉山口市人民政府官网（转自新疆秋季文旅报道）",
+          "tier": "S1",
+          "excerpt": "报道新疆喀纳斯、禾木与阿禾公路9月下旬至10月上旬黄金秋色窗口、约20天观赏期及深度追秋旅游趋势。"
+        },
+        {
+          "url": "https://jtyst.xinjiang.gov.cn/xjjtysj/zwgg/202609/57644a3cda6c4cdaa9fd29081bff42d4.shtml",
+          "publisher": "新疆维吾尔自治区交通运输厅官网",
+          "tier": "S1",
+          "excerpt": "发布2026年中秋国庆期间新疆重点景区（含喀纳斯/阿勒泰方向）公路交通出行服务指南与高峰拥堵预警。"
+        },
+        {
+          "url": "https://wlt.xinjiang.gov.cn/wlt/wxgzpt/201605/1865d96d3b5c424ab9dcbc244c6ec8f3.shtml",
+          "publisher": "新疆维吾尔自治区文化和旅游厅官网",
+          "tier": "S1",
+          "excerpt": "官方旅游攻略明确9—10月喀纳斯与禾木金秋白桦林、昼夜温差与穿衣准备。"
+        },
+        {
+          "url": "https://cbgc.scol.com.cn/news/8162135",
+          "publisher": "川观新闻",
+          "tier": "S2",
+          "excerpt": "明确稻城亚丁长线于11月下旬进入冬春封闭管理，界定秋季徒步收官时间红线。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "logistics.rail.12306-ski-convenience-and-express",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "rail_ski_gear_logistics",
+      "cities": [
+        "beijing",
+        "zhangjiakou",
+        "harbin",
+        "jilin",
+        "baishan",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "铁路12306「雪具便利行」与中铁快运「雪具快运」（95572）：130cm/200cm红线与最新收费实核",
+      "title_en": "China Railway 12306 'Ski Convenience' & CRE 'Ski Express' (95572) — 130cm/200cm Limits, Fees & Booking Rules",
+      "summary_zh": "按《国铁集团铁路旅客运输规程》，动车组普通随身免费行李外部尺寸长宽高之和上限为130厘米，多数成人雪板包均会超标。2025—2026雪季铁路部门全面拓展两套官方方案：① 12306「雪具便利行」（购票界面带“雪”字标识车次，覆盖京张高铁及哈尔滨、吉林、长白山、通化等东北涉雪线路），支持130—200厘米包装雪具人具同车存放专架（试点按线路收费，如京张线68元/套、东北部分线路98元/套）；② 中铁快运「雪具快运」（12306/95572），承接超200厘米或不随车雪具的站到站/门到门寄递（京张崇礼线官方公示88—168元/套，超20kg按8元/kg加收）。",
+      "summary_en": "Under China Railway passenger rules, standard free HSR carry-on bags cannot exceed 130 cm (L+W+H), excluding most adult ski/snowboard bags. For the 2025–2026 winter season, China Railway operates two official solutions: (1) 12306 'Ski Convenience' (雪具便利行) on trains flagged with '雪' (Beijing–Zhangjiakou HSR plus expanded Northeast routes serving Harbin, Jilin, Changbaishan, and Tonghua), allowing packed ski bags between 130–200 cm onboard in dedicated racks (~68 CNY/set Beijing–Chongli; ~98 CNY/set select Northeast routes); and (2) China Railway Express 'Ski Express' (雪具快运 via 12306 / hotline 95572) for >200 cm or hands-free shipping (Beijing 5th Ring ↔ Chongli official tariff 88–168 CNY/set, plus 8 CNY/kg above 20 kg).",
+      "applicability": {
+        "who": "自备单板或双板雪具乘坐中国高铁往返崇礼、哈尔滨、吉林、长白山等雪区的境内外雪友",
+        "when": "冬季雪季期间（具体开通“雪”字标识车次及各局收费以铁路12306 APP实时查询为准）",
+        "conditions": [
+          "使用“雪具便利行”须为硬质雪板包或内衬缓冲材料的软质雪板包（严禁裸板），包内仅限存放雪板、雪杖、头盔等雪具",
+          "外籍旅客通过12306护照实名购票后，可在订单页同步预约雪具服务；如需线下中铁快运可致电95572或至车站快运营业厅办理"
+        ],
+        "limitations": [
+          "长宽高之和超过200厘米的超长雪具包无法通过“雪具便利行”带上高铁车厢，必须办理中铁快运托运",
+          "“雪具便利行”须在开车前10分钟完成预约缴费，开车前1小时前可办理退单全额退款；改签/退票至非涉雪车次系统自动退还雪具服务费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前实测雪具包三边之和：≤130cm（如部分儿童雪具）按普通行李免费携带；130—200cm优先选“雪具便利行”；>200cm选“雪具快运”。",
+        "12306线上预约“雪具便利行”：购票时认准带“雪”字标签的车次，出票后立即在12306 APP勾选“雪具便利行”并在线支付；乘车当日提前到站走专用安检与验票通道，上车后配合乘务员放至指定车厢雪具架。",
+        "办理中铁快运“雪具快运”：登录12306雪具快运专区（kyfw.12306.cn/otn/view/snow_postRules.html）或致电 95572，选择站到站（88/108元）、站到门/门到站（98/128元）或门到门（128/168元，分次日达/当日达，以京张崇礼线12306公示价为例）寄往雪场或酒店。",
+        "电子发票留存：使用“雪具便利行”付费后180日内可通过铁路12306客户端申请开具数字化电子发票。"
+      ],
+      "actionable_steps_en": [
+        "Measure your packed ski bag's L+W+H first: ≤130 cm rides free as standard carry-on; 130–200 cm qualifies for 12306 'Ski Convenience'; >200 cm requires checked shipping via China Railway Express.",
+        "For 'Ski Convenience', book a train displaying the '雪' icon on Railway 12306, add and pay for the ski service right after ticketing (deadline: 10 minutes before departure; free cancel ≥1 hour prior), and pass through the station's dedicated ski security lane.",
+        "For >200 cm bags or hands-free door-to-door transit, order 'Ski Express' via 12306 or call 95572 (published Beijing–Chongli tiers range from 88–168 CNY/set for station-to-station through door-to-door, with 8 CNY/kg extra over 20 kg).",
+        "Download digital receipts/e-invoices inside the 12306 app within 180 days of travel if needed."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁在未预约“雪具便利行”的情况下直接背160cm成人雪板闯普通高铁安检口，车站有权依130cm规定拒绝进站，现场临时转寄易导致误车。",
+        "“雪具便利行”包内严禁夹带日常非雪具大件行李或违禁打蜡喷雾/易燃溶剂，安检开包查验将拒绝受理。"
+      ],
+      "structured_facts": {
+        "standard_hsr_free_carryon_max_sum_cm": 130,
+        "ski_convenience_service": {
+          "train_tag_in_12306": "雪",
+          "max_sum_cm": 200,
+          "packaging_rule": "硬质雪板包或带内部缓冲材料的软质雪板包（禁裸板，仅限雪具）",
+          "published_pilot_fees_cny": {
+            "beijing_chongli": 68,
+            "select_northeast_corridors": 98
+          },
+          "booking_cutoff": "开车前10分钟",
+          "free_cancel_cutoff": "开车前1小时"
+        },
+        "cre_ski_express_beijing_chongli_official_tariff_cny": {
+          "station_to_station": "88（次日达）/ 108（当日达）",
+          "door_to_station_or_station_to_door": "98（次日达）/ 128（当日达）",
+          "door_to_door": "128（次日达）/ 168（当日达）",
+          "overweight_rule": "每套超20千克部分按8元/千克另计"
+        },
+        "official_hotlines": [
+          "12306",
+          "95572"
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.news.cn/20251207/e43a012550ae411fa7c21e9e2499960d/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "官方报道2025年12月7日起铁路部门上线12306“雪具便利行”服务，突破130厘米限制放宽至200厘米，并明确开车前10分钟停办、1小时前可退及180日内开票规则。"
+        },
+        {
+          "url": "https://app.xinhuanet.com/news/article.html?articleId=e01c2d2fa9fc1e87b202ecbaaa81591c",
+          "publisher": "新华网客户端",
+          "tier": "S2",
+          "excerpt": "详解12306车次“雪”字标识含义及服务拓展至京张与东北多条涉雪高铁线路。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/view/snow_postRules.html",
+          "publisher": "中国铁路12306官方网站",
+          "tier": "S1",
+          "excerpt": "官方明列中铁快运雪具快运取送范围、每套超20千克按8元/千克加收及长度不超过200厘米等规则。"
+        },
+        {
+          "url": "https://passport.12306.cn/otn/view/snow_checkedBaggage.html",
+          "publisher": "中国铁路12306官方网站",
+          "tier": "S1",
+          "excerpt": "官方公示门到门（128/168元）、门到站/站到门（98/128元）与站到站（88/108元）雪具快运产品价目。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "logistics.air.chinese-airlines-ski-baggage-rules",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "airline_ski_baggage_policy",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国四大航（国航/东航/南航/海航）雪具与体育器材航空托运尺寸、免费额与收费规则实核",
+      "title_en": "Major Chinese Airlines (Air China, China Eastern, China Southern, Hainan) — Ski & Sports Baggage Rules",
+      "summary_zh": "乘坐中国国际航空、东方航空、南方航空或海南航空飞往新疆阿勒泰、东北哈尔滨/长春/长白山或川西门户机场时，所有滑雪用具均严禁带入客舱，必须经妥善包装后作为托运行李运输。各航司对三边之和界线（158cm/203cm/260cm）、是否可计入1件免费行李额及超规收费标准存在显著差异——例如南航国内单件最高放宽至260cm与50kg（大兴机场单边≤200cm），海航与东航以203cm/158cm为超规分界，出行前务必按执飞航司官网核对。",
+      "summary_en": "When flying Air China, China Eastern, China Southern, or Hainan Airlines to Altay, Harbin, Changchun, Changbaishan, or Chengdu, ski and snowboard gear is strictly prohibited in cabins and must be packed as checked special baggage. Allowances and oversize thresholds vary markedly by carrier—China Southern permits domestic special baggage up to 260 cm (L+W+H) and 50 kg (single side ≤200 cm at Beijing Daxing), whereas Hainan and China Eastern apply stricter 203 cm / 158 cm oversize fee cutoffs. Always verify the operating carrier's rules prior to check-in.",
+      "applicability": {
+        "who": "自备雪板、雪鞋或登山器材搭乘中国国内或国际航班的滑雪与户外旅客",
+        "when": "全年适用（具体计件/计重免费额及优惠购票舱位行李额以客票条款与航司官网实时公告为准）",
+        "conditions": [
+          "滑雪板、雪杖与登山杖/冰爪全部须妥善包装后办理托运，严禁随身携带入客舱",
+          "特价经济舱（无免费托运行李额舱位）购买前须确认是否需单独加购托运额或特殊行李券"
+        ],
+        "limitations": [
+          "同一行程若涉及代码共享或联程不同执飞航司，托运尺寸与超规收费常按实际承运人或最主要航段规则执行",
+          "超大超长雪板须走机场人工值机与大件行李托运专柜，不可走自助行李托运机"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按执飞航司精准核对尺寸与免费额：① 国航：1套含双板/单板+雪杖+雪靴，常规托运三边之和60—203cm，按航线计重/计件免费额及超限标准执行；② 东航：最多1套滑雪用具可计入免费额，部分国际航线最长边超158cm至203cm可能按特殊超大行李收费（如日韩欧澳线约1000元/件），超203cm须事先获准；③ 南航：国内单件≤50kg且三边之和≤260cm（北京大兴始发/中转单边≤200cm），国际一般≤32kg（美线≤45kg）且≤260cm，官网支持提前购买特殊行李服务；④ 海航：国内三边之和≤203cm可计入免费额，超203cm按件另收（如15—23kg约490元、23—32kg约690元）；国际限1件≤23kg且≤203cm计入免费额，超标约1200元/件。",
+        "专业硬壳或缓冲加固打包：使用带轮厚实雪板包或硬壳雪板箱，固定器与板刃用衣物/气泡膜包裹防护；避免在包装简陋情况下被要求签署免责行李条（Limited Release）。",
+        "提前至少30—60分钟抵机场办大件托运：前往人工值机柜台称重贴标后，按工作人员指引送至机场“超规/大件行李交运处”过安检。"
+      ],
+      "actionable_steps_en": [
+        "Check your exact carrier's limits before packing: Air China (standard checked 60–203 cm L+W+H under route weight/piece rules); China Eastern (max 1 ski set in free allowance; longest side 158–203 cm can incur ~1,000 CNY oversize fees on select international routes; >203 cm needs prior approval); China Southern (domestic ≤50 kg & ≤260 cm L+W+H, single side ≤200 cm via Beijing Daxing; international ≤32 kg / 45 kg US & ≤260 cm); Hainan Airlines (domestic ≤203 cm counts in free allowance, >203 cm billed ~490–690 CNY/piece; international 1 set ≤23 kg & ≤203 cm in free allowance, oversize ~1,200 CNY/piece).",
+        "Use a padded wheeled ski bag or hard case with bindings cushioned to avoid being asked to sign a Limited Release liability waiver.",
+        "Arrive 30–60 minutes earlier than usual to check in at a staffed desk and drop the ski bag at the Oversize Baggage counter."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁在雪具托运包内藏匿充电宝、无人机锂电池、雪崩气囊高压气瓶（未经航司专项危险品申报批准者）或野营炉头气罐，安检开包拦截将导致延误或没收。",
+        "部分国内低成本航司或四大航极低折扣舱位不含免费托运行李额，购票后务必在航司官方APP预购托运行李额，现场机场柜台按公布逾重费率补买价格极高。"
+      ],
+      "structured_facts": {
+        "cabin_carryon_allowed_for_skis": false,
+        "carriers_verified": {
+          "air_china": "常规托运三边之和60-203cm；1套含雪板+雪杖+雪靴；按航线普通免费额/超限计费",
+          "china_eastern": "最多1套可计入免费额；部分国际线超158-203cm按特殊超大行李计费（约1000元/件），超203cm须事先同意",
+          "china_southern": "国内单件≤50kg且三边之和≤260cm（大兴机场单边≤200cm）；国际≤32kg（美线≤45kg）且≤260cm",
+          "hainan_airlines": "国内≤203cm计入免费额，超203cm约490-690元/件；国际限1件≤23kg且≤203cm计入免费额，超标约1200元/件"
+        },
+        "verified_spring_airlines_or_lowcost_ski_fees_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://m.airchina.com.cn/c/invoke/xlxxnext/xlxxnext9@pg",
+          "publisher": "中国国际航空官方网站",
+          "tier": "S1",
+          "excerpt": "国航官方特殊行李规则，定义滑雪用具组成、必须托运及充气类运动器械完全放气等运输要求。"
+        },
+        {
+          "url": "https://www.ceair.com/global/static/Announcement/BaggageService/checkinluggage02/Specialbaggagechargerules/",
+          "publisher": "中国东方航空官方网站",
+          "tier": "S1",
+          "excerpt": "东航官方特殊行李收费标准，明确滑雪用具最多1件计入免费额及超长尺寸分段收费规则。"
+        },
+        {
+          "url": "https://www.csair.com/cn/tourguide/booking/orders/product/tsxlys/",
+          "publisher": "中国南方航空官方网站",
+          "tier": "S1",
+          "excerpt": "南航官方特殊行李运输须知，详列一套滑雪用具构成、外包装要求及国内线上特殊行李预购指引。"
+        },
+        {
+          "url": "https://www.hainanairlines.com/HUPortal/dyn/portal/DisplayPage?LANGUAGE=TW&COUNTRY_SITE=TW&SITE=CBHZCBHZ&PAGE=SBAG",
+          "publisher": "海南航空官方网站",
+          "tier": "S1",
+          "excerpt": "海航官方特殊行李页面，载明国内/国际航线滑雪装备203厘米界线、23公斤上限及超规按件收费标准。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_spring_airlines_or_lowcost_ski_fees_cny"
+      ]
+    },
+    {
+      "id": "logistics.security.powerbank-3c-gas-canister-and-poles",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "transport_security_prohibited_items",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "民航2025–2026充电宝3C新规与民航/铁路12306户外气罐、登山杖、冰爪禁限运红线",
+      "title_en": "China Flight & Rail Security Bans (2025–2026) — CAAC 3C Power Bank Rule, Gas Canisters, Trekking Poles & Crampons",
+      "summary_zh": "户外与冬季旅行者常因不熟悉中国民航与铁路12306最新安检目录而在机场/高铁站遭扣留装备。三项强制红线务必牢记：① 自2025年6月28日起，中国民航局全面禁止携带无3C（CCC）标识、3C标识模糊或属召回批次的充电宝乘坐境内航班（且2026年12月已就对接GB47372-2026新国标公开征求意见），所有充电宝严禁托运且飞行全程严禁使用；② 丁烷/丙烷等野营气罐在民航与铁路均绝对禁止随身携带及托运；③ 登山杖与冰爪/冰镐禁带入飞机客舱（须托运），尖锐冰爪及金属头棍棒类登山杖亦禁随身带入高铁车厢。",
+      "summary_en": "Outdoor travelers frequently lose gear at Chinese airport and HSR security checks if unaware of updated regulations. Three hard rules apply: (1) Since June 28, 2025, CAAC strictly bans power banks without a clear CCC (3C) mark or from recalled batches on all Chinese domestic flights (with a Dec 2026 draft rule aligning further with GB47372-2026), and power banks are carry-on only with zero in-flight charging; (2) butane/propane camping gas canisters are 100% banned in BOTH carry-on and checked luggage on flights AND trains; and (3) trekking poles and crampons/ice axes are barred from aircraft cabins (checked only) and sharp ice tools/pointed poles are barred from HSR carry-on.",
+      "applicability": {
+        "who": "在中国境内乘坐民航国内航班或铁路/高铁列车并携带户外充电宝、炉头气罐、登山杖与冰爪的境内外旅客",
+        "when": "民航3C充电宝新规自2025年6月28日起严格执行；铁路禁止限制目录全年适用",
+        "conditions": [
+          "从海外自带的充电宝若无中国强制性产品认证“CCC”标识，极易在中国国内转机安检被拒登机，外籍旅客乘坐国内航段建议在华正规渠道购置带清晰3C标识的合规充电宝",
+          "铁路12306规定随身充电宝须标志清晰且单块额定能量不超过100Wh"
+        ],
+        "limitations": [
+          "部分折叠登山杖在个别高铁站安检执行尺度不一，最稳妥做法为办理托运/快递或将登山杖与冰爪统一寄送，避免现场被扣"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前核查充电宝3C标识与容量：搭乘中国国内航班前，检查每块充电宝壳体是否印有清晰可辨的“CCC”3C标志且不在厂家召回名单内，额定能量≤100Wh（100—160Wh须航司批准、>160Wh禁带，每人最多2块），务必全部放手提行李且机上全程关闭勿用。",
+        "绝不携带任何露营气罐上机或上火车：无论新罐或已用空罐，丁烷/丙烷/异丁烷等高压炉头气罐一律严禁随身或托运乘机/乘火车；须抵达成都、丽江、香格里拉、阿勒泰等目的地后再于当地正规户外用品店采购，并在离境/返程前合规消耗或安全交由店方/宿处回收。",
+        "妥善托运或寄送登山杖与冰爪：乘飞机时将登山杖与冰爪全部装入托运行李箱（冰爪齿尖套好护套）；乘高铁时切勿随身携带冰镐、硬齿冰爪或尖锐金属登山杖，提前通过快递或铁路托运寄至目的地酒店。"
+      ],
+      "actionable_steps_en": [
+        "Inspect every power bank before Chinese domestic flights: verify a crisp, legible 'CCC' (3C) mark (not recalled), ≤100 Wh rating (100–160 Wh requires airline approval; >160 Wh banned; max 2 per person), pack exclusively in carry-on luggage, and never charge devices with it during flight.",
+        "Never pack camping fuel canisters (butane/propane/isobutane, full or used) in carry-on or checked baggage on Chinese flights or trains; purchase fuel locally at legitimate outdoor shops in gateway hubs (Chengdu, Lijiang, Shangri-La, Altay).",
+        "Place trekking poles and crampons (with spike protectors) in checked airline baggage; for HSR trips, ship sharp crampons, ice axes, and metal-tipped poles via courier or checked rail service rather than carrying them through station security."
+      ],
+      "pitfalls_or_warnings": [
+        "外籍旅客从欧美日澳自带的国际品牌充电宝大多仅有CE/FCC/UL标志而无中国CCC（3C）标志，自2025年6月28日起乘坐中国境内航班极易在机场安检被扣留自弃，务必提前留意！",
+        "除气罐外，防熊喷雾、催泪喷雾及高浓度打蜡易燃喷雾同样属于民航与铁路严禁携带的易燃/自喷压力危险品。"
+      ],
+      "structured_facts": {
+        "caac_powerbank_3c_rule_effective": "2025-06-28",
+        "caac_powerbank_rules": {
+          "ccc_mark_required_domestic_flights": true,
+          "recalled_models_banned": true,
+          "checked_baggage_allowed": false,
+          "inflight_charging_allowed": false,
+          "wh_limit_no_approval": 100,
+          "wh_limit_with_approval": 160,
+          "max_units_per_passenger": 2,
+          "draft_update_dec_2026": "2026-12-11民航局就衔接GB47372-2026新国标征求意见"
+        },
+        "rail_powerbank_max_wh": 100,
+        "camping_gas_canisters_flight_and_rail": "绝对禁止随身携带及托运",
+        "trekking_poles_and_crampons": {
+          "flight_cabin": "禁止（须托运）",
+          "rail_carryon": "冰镐/尖锐冰爪/金属头棍棒类禁止随身携带（建议托运或快递）"
+        },
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.news.cn/legal/20250703/cefc82e38aaa4da09ed49b228da945b9/c.html",
+          "publisher": "新华网（援引中国民用航空局2025年6月26日紧急通知）",
+          "tier": "S2",
+          "excerpt": "权威解读自2025年6月28日起禁止旅客携带无3C标识、3C标识不清晰及被召回型号批次充电宝乘坐境内航班新规。"
+        },
+        {
+          "url": "https://m.thepaper.cn/newsDetail_forward_34692116",
+          "publisher": "澎湃新闻",
+          "tier": "S2",
+          "excerpt": "报道2026年12月中国民航局就充电宝乘机新规公开征求意见，进一步衔接GB47372-2026强制性国家标准并重申严禁托运与机上使用。"
+        },
+        {
+          "url": "https://www.12306.cn/mormhweb/zxdt/202206/t20220617_37625.html",
+          "publisher": "中国铁路12306官方网站",
+          "tier": "S1",
+          "excerpt": "发布《铁路旅客禁止、限制携带和托运物品目录》，明令禁止携带及托运丁烷等压缩/液化气体气罐，并对冰镐/尖锐工具及充电宝作出明确界定。"
+        },
+        {
+          "url": "https://kyfw.12306.cn/otn/gonggao/luggage.html",
+          "publisher": "中国铁路12306官方网站",
+          "tier": "S1",
+          "excerpt": "官方旅客随身携带品尺寸、重量及安全携带规范公告。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "logistics.gear.ski-resort-rental-standards",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "ski_gear_rental_logistics",
+      "cities": [
+        "altay",
+        "zhangjiakou",
+        "baishan",
+        "jilin",
+        "harbin",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "中国旗舰滑雪场官方雪具大厅租赁流程、强制头盔规定、押金证件与自带贴身装备清单",
+      "title_en": "China Ski Resort Official Equipment Rental Standards — Mandatory Helmets, Passport Deposits & Personal Gear List",
+      "summary_zh": "中国各大旗舰滑雪度假区（万龙、太舞、云顶、长白山万达/华美胜地、北大湖、松花湖、阿勒泰三大雪场、亚布力及西岭雪山）均设有标准化雪具大厅，支持按天随雪票套票或单独租赁单/双板、雪鞋、雪杖及头盔，部分雪场另提供高阶Demo性能板租赁及雪服/雪镜租借。所有大型雪场均强制要求滑行全程佩戴头盔；外籍旅客租具须凭护照原件登记并交纳可退还押金（多以支付宝/微信支付或现金受理），同时贴身速干衣、滑雪袜与护脸须自备。",
+      "summary_en": "China's flagship ski resorts (Wanlong, Thaiwoo, Genting, Changbaishan Wanda/Huamei, Beidahu, Lake Songhua, Altay's big three, Yabuli, and Xiling) operate full base rental halls offering daily ski/snowboard, boot, pole, and helmet sets (often bundled with lift passes) plus higher-tier demo gear and outerwear rentals. Major resorts enforce mandatory helmet use on lifts and slopes; foreign visitors present a physical passport and refundable deposit (typically via Alipay/WeChat Pay or cash), while hygiene-sensitive items like base layers, ski socks, and face masks should be brought personally.",
+      "applicability": {
+        "who": "不打算跨国托运整套雪板、计划在雪场本地租借装备的境内外滑雪者",
+        "when": "全雪季运营期间",
+        "conditions": [
+          "租具与退押金须出示本人有效护照原件并核对归还装备完好无损",
+          "务必在离开雪具大厅前当场试穿雪鞋并核查固定器卡扣与头盔扣具是否贴合"
+        ],
+        "limitations": [
+          "周末及节假日09:00—11:00雪具大厅试鞋取板排队可能耗时30—60分钟以上",
+          "崇礼与阿勒泰市区另有大量合规雪具店提供酒店配送与归还服务，但价格与器材新旧参差，选店须核查证照与明细收费"
+        ]
+      },
+      "actionable_steps_zh": [
+        "区分“套票含雪具”与“纯缆车票”：购买雪票前明确看清所含雪具范围（常规含雪板、雪鞋、雪杖，不含雪服、雪镜、手套及护臀/护膝，部分套票单列头盔租赁费）。",
+        "自备贴身与个人卫生核心件：务必自带专业长筒滑雪袜（至少2双轮换）、排汗速干保暖内衣、防风面罩/护脸及个人贴合度高的防水滑雪手套与防雾雪镜。",
+        "核查押金与外语沟通准备：提前将身高（cm）、体重（kg）、脚长（Mondo/厘米码，如27.5cm）及单/双板惯用脚（Regular/Goofy）写好中英文对照备忘，携护照原件与移动支付在08:30前错峰取板。"
+      ],
+      "actionable_steps_en": [
+        "Verify whether your lift pass bundle includes basic skis/board, boots, and poles, and budget separately for helmet, jacket/pants, goggles, or crash-pad rentals where excluded.",
+        "Bring your own personal hygiene essentials: long ski socks (2+ pairs), moisture-wicking thermal base layers, windproof balaclava/neck gaiter, waterproof gloves, and anti-fog goggles.",
+        "Prepare a bilingual note listing your height (cm), weight (kg), foot length in Mondo/cm, and snowboard stance (regular/goofy), then arrive before 08:30 with your passport and mobile payment for deposits."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在未检查板底划伤与固定器螺丝松紧的情况下仓促签字领板，归还前如遇部件脱落或损坏须按价赔偿。",
+        "雪场严禁穿牛仔裤、普通运动鞋或未戴头盔进入雪道，初级滑行建议同步租赁护臀、护膝与护腕减少摔伤风险。"
+      ],
+      "structured_facts": {
+        "mandatory_helmet_enforced": true,
+        "standard_rental_kit_items": [
+          "单板或双板（含固定器）",
+          "雪鞋",
+          "雪杖（双板）"
+        ],
+        "usually_separate_rental_or_bring_own": [
+          "头盔（强制佩戴）",
+          "雪服雪裤",
+          "雪镜与防水手套",
+          "护具（护臀/护膝/护腕）",
+          "贴身速干衣、滑雪袜与护脸（建议自备）"
+        ],
+        "verified_standard_daily_rental_prices_cny": null,
+        "verified_deposit_amounts_cny": null,
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.wlski.com/",
+          "publisher": "万龙度假天堂官方网站",
+          "tier": "S1",
+          "excerpt": "官方介绍万龙雪具大厅租赁服务及雪场安全规范。"
+        },
+        {
+          "url": "https://www.wandaresorts.com/cn/snow/",
+          "publisher": "长白山万达国际度假区官方网站",
+          "tier": "S1",
+          "excerpt": "官方展示长白山万达滑雪小镇雪具服务大厅及全套租赁配套。"
+        },
+        {
+          "url": "https://www.beidahu.com/vacation.html",
+          "publisher": "吉林市北大湖滑雪度假区管理有限公司官网",
+          "tier": "S1",
+          "excerpt": "官方介绍北大湖滑雪服务中心租赁配套及度假服务指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_standard_daily_rental_prices_cny",
+        "verified_deposit_amounts_cny"
+      ]
+    },
+    {
+      "id": "logistics.gear.trekking-supply-hubs-and-legitimate-rental",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "trekking_supply_and_rental_hubs",
+      "cities": [
+        "chengdu",
+        "lijiang",
+        "diqing",
+        "altay",
+        "pingxiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "经典徒步门户城市（成都/丽江/香格里拉/阿勒泰）正规户外补给、装备租借与寄存指南",
+      "title_en": "Gateway Hub Outdoor Supply, Legitimate Gear Rental & Luggage Storage (Chengdu, Lijiang, Shangri-La, Altay)",
+      "summary_zh": "因民航与铁路严禁携带露营气罐且高海拔徒步不宜携大件行李箱进山，合理利用核心门户城市（川西选成都、虎跳峡/雨崩选丽江与香格里拉、北疆选乌鲁木齐与阿勒泰）完成最后1公里装备补给至关重要。本条目严格倡导通过正规国际/国产品牌直营门店、大型连锁体育百货（如迪卡侬等合规零售渠道）、景区官方露营租借点或具备备案资质的户外俱乐部租购装备，坚决远离假冒伪劣非正规货源。",
+      "summary_en": "Because camping fuel canisters are banned on Chinese flights and trains and heavy suitcases cannot go onto mountain trails, gateway hubs—Chengdu (for Siguniang/Yading), Lijiang and Shangri-La (for Tiger Leaping Gorge/Yubeng), and Urumqi/Altay (for northern Xinjiang)—are essential final supply bases. Travelers should procure fuel, traction cleats, trekking poles, and thermal layers strictly from authorized brand stores, legitimate sporting-goods chains, official scenic campground rentals, or registered outdoor clubs—avoiding counterfeit/substandard gear entirely.",
+      "applicability": {
+        "who": "需要在中国当地补购气罐、简易冰爪、高热量路餐或租借合规露营/登山装备的境内外徒步者",
+        "when": "全年常规徒步与冰雪季节",
+        "conditions": [
+          "购买关键安全类装备（冰爪、头灯、羽绒睡袋、防风冲锋衣及CCC认证充电宝）须选择正规品牌门店或大型合规零售渠道以确保真实安全性能",
+          "高海拔登山技术装备（如四姑娘山冰镐/高山靴/帐篷）优先由持证备案俱乐部统一配发并现场检查"
+        ],
+        "limitations": [
+          "偏远藏区小镇或村落（如雨崩村、亚丁村、禾木村）户外专业补给选择有限且价格显著高于省会城市，核心耗材务必在成都/丽江/香格里拉/乌鲁木齐提前备齐"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在省会或门户城市完成一次性合规采购：在成都、丽江、香格里拉或乌鲁木齐的大型合规体育用品门店或品牌授权户外店购买露营炉头气罐（如需合法营地炊具）、防滑冰爪、折叠登山杖、带清晰CCC标识的充电宝及高热量便携路餐。",
+        "按目的地善用正规租赁服务：在武功山指定露营基地（金顶/观音宕）可按需现场租赁正规帐篷、防潮垫与睡袋以减轻背负；在四姑娘山参加备案登山/徒步活动可向合规持证俱乐部租借全套高山露营与冰雪装备。",
+        "大件行李寄存与空罐环保处置：将不需要进山的大号行李箱寄存在门户城市酒店前台，仅背轻装包上山；离程乘机或乘高铁前，将未用完的露营气罐安全交予当地户外店或合规营地处置，严禁带入机场车站或随意丢弃山林。"
+      ],
+      "actionable_steps_en": [
+        "Complete gear and consumable shopping in major gateway cities (Chengdu, Lijiang, Shangri-La, Urumqi) at authorized brand shops or major legitimate sporting-goods retailers—picking up fuel canisters (where camping is legal), microspikes, poles, CCC-certified power banks, and trail snacks.",
+        "Use legitimate local rentals where appropriate: rent tents and mats at official Wugong Mountain campgrounds, or arrange alpine technical kits through your licensed club at Mount Siguniang.",
+        "Store large suitcases at your gateway hotel before trekking, and safely turn over any unused fuel canisters to your local outfitter or lodging before flying or taking HSR (never pack canisters or litter them on trails)."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁在景区周边无资质流动摊点贪图低价购买劣质仿冒冲锋衣、脆弱折叠杖或无安全认证气罐/充电宝，高海拔极寒环境下劣质装备失效将直接危及人身安全。",
+        "切勿在森林防火封山期内携带或使用任何野外明火炉具与气罐，即使是在当地合法购得的气罐亦严禁带入防火林区使用。"
+      ],
+      "structured_facts": {
+        "gateway_supply_hubs": {
+          "western_sichuan_siguniang_yading": "成都市（核心补给）→ 四姑娘山镇 / 稻城香格里拉镇（基础补给）",
+          "yunnan_tlg_and_yubeng": "丽江市 / 香格里拉市（核心补给）→ 飞来寺 / 德钦（基础补给）",
+          "xinjiang_altay_kanas": "乌鲁木齐市（核心补给）→ 阿勒泰市 / 布尔津县（基础补给）"
+        },
+        "counterfeit_market_policy": "绝对禁止采购或推荐任何未经授权的侵权仿冒集散点，仅选正规品牌授权门店及合规零售/景区官方租赁",
+        "verified_hub_rental_price_list_cny": null,
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.sgns.cn/info/notice/3225-2019-11-29-01-24-02-rest-23",
+          "publisher": "四姑娘山景区官方网站",
+          "tier": "S1",
+          "excerpt": "明确户外登山与徒步活动装备保障及通过合规户外俱乐部落实高山装备与安全管理要求。"
+        },
+        {
+          "url": "https://www.wugongshan.cn/page/strategyList!info.htm?id=1271",
+          "publisher": "萍乡武功山景区官方网站",
+          "tier": "S1",
+          "excerpt": "官方指南介绍景区指定露营基地（金顶、观音宕）合法露营与帐篷租借后勤。"
+        },
+        {
+          "url": "https://www.12306.cn/mormhweb/zxdt/202206/t20220617_37625.html",
+          "publisher": "中国铁路12306官方网站",
+          "tier": "S1",
+          "excerpt": "规定气罐等易燃压缩气体严禁进站乘车，决定户外燃料必须在目的地门户城市当地合规采购。"
+        },
+        {
+          "url": "https://www.xgllhtx.cn/news/16/",
+          "publisher": "迪庆州香格里拉虎跳峡旅游经营有限公司官网",
+          "tier": "S1",
+          "excerpt": "提示进入虎跳峡景区及周边徒步前备妥合规户外防滑与防雨装备并遵守安全管控。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_hub_rental_price_list_cny"
+      ]
+    },
+    {
+      "id": "logistics.compliance.illegal-traverses-wild-routes-redlines",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "illegal_wild_traverses_redlines",
+      "cities": [
+        "xian",
+        "garze",
+        "diqing",
+        "tibet",
+        "altay",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国常见高危「野路线/非法穿越」（鳌太线/洛克线/四大无人区/雨崩中虎跳野线）法定禁令与2026年重罚案例",
+      "title_en": "China's Banned 'Wild Routes' & Illegal Traverses (Ao-Tai, Rock Trail, Hoh Xil/Qiangtang/Lop Nur) — 2026 Penalties",
+      "summary_zh": "部分在早期户外圈或海外攻略中名声显赫的“顶级穿越线”目前均属中国法律明令禁止的生态核心保护区或未开放高危禁区，包括：陕西秦岭“鳌太线”（2026年5—6月5人绕卡穿越被依2026年3月15日新修订《自然保护区条例》分别重罚1万至2.5万元）、川滇“洛克线”及稻城亚丁非游览区（违者罚款并终身禁入景区）、青海可可西里/西藏羌塘/新疆罗布泊三大无人区国家级保护区（连同网上发布招募攻略一并严打），以及云南中虎跳下江野路与雨崩冰湖/神湖。",
+      "summary_en": "Several legendary backcountry routes still circulated on legacy blogs are strictly illegal protected-area redlines under Chinese law: the Qinling Ao-Tai Line in Shaanxi (where five hikers who bypassed checkpoints in May–June 2026 were fined 10,000–25,000 CNY each under the revised March 15, 2026 Nature Reserves Regulation), the Rock Trail (洛克线) and non-tourist core zones of Daocheng Yading (fines plus lifetime scenic bans), Hoh Xil / Qiangtang / Lop Nur uninhabited national reserves (where even posting or recruiting traverse itineraries online is prohibited), plus Middle Tiger Leaping Gorge river trails and Yubeng's Binghu/Shenhu.",
+      "applicability": {
+        "who": "浏览过户外论坛或短视频平台“硬核穿越攻略”、计划赴中国西部深度徒步探险的境内外驴友",
+        "when": "长期全面禁止，2026年《国家公园法》及新修订《自然保护区条例》施行后执法与罚额全面升级",
+        "conditions": [
+          "未经省级以上主管部门及保护区管理机构法定科研/专项批复，任何组织与个人绝对禁止擅入上述保护区核心区及未开放野线"
+        ],
+        "limitations": [
+          "禁止范围不仅覆盖上述知名线路，全国所有国家级/省级自然保护区核心保护区、未开发野山及森林防火封山区域均适用同等禁令"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核查路线合法性底线：规划中国境内任何多日重装徒步前，首先查验线路是否落入自然保护区核心保护区、国家公园核心区或景区明文封控名单；切勿盲从导航App中他人上传的“历史轨迹”。",
+        "选择官方合规替代线路：向往秦岭风光可游览正规开放的太白山国家森林公园景区；向往亚丁与梅里雪山可走稻城亚丁官方开放长短线（非冬闭期）及雨崩官方开放神瀑线；向往高海拔雪山可经四姑娘山户外活动管理中心合法报备并聘请持证向导。",
+        "拒绝参与网络非法拼团与传播野线：切勿报名社交平台私信招募的“避卡绕道穿越团”，保护区通告已明确对网络招募、组织者从重顶格处罚并列入准入黑名单。"
+      ],
+      "actionable_steps_en": [
+        "Audit route legality before following any crowdsourced GPS track: verify the trail does not cross a National Park or Nature Reserve Core Protection Zone or a closed scenic sector.",
+        "Choose legal managed alternatives: visit official Taibai Mountain National Forest Park instead of Ao-Tai, hike open seasonal trails in Daocheng Yading and Yubeng's Shenpu route instead of the Rock Trail or Binghu/Shenhu, and register with a certified guide at Mount Siguniang.",
+        "Refuse social-media 'checkpoint-bypass' group treks—official reserve notices target both organizers and participants for escalated fines, blacklists, and rescue recovery."
+      ],
+      "pitfalls_or_warnings": [
+        "2026年5月30日至6月2日5人非法穿越鳌太线且刻意删除聊天记录与照片躲避追查，最终仍被执法部门查实并分别处以1万至2.5万元重罚（组织者2.5万元），成为2026年新《自然保护区条例》实施后陕西首例万元级典型案例。",
+        "可可西里、羌塘、罗布泊等无人区高海拔缺氧极寒、无通信信号且猛兽/沼泽遍布，擅闯不仅涉嫌违法，一旦失联生存概率极低。"
+      ],
+      "structured_facts": {
+        "banned_routes_verified": [
+          {
+            "route_zh": "陕西秦岭鳌太线（太白山国家级自然保护区核心区）",
+            "status": "全面严禁穿越",
+            "enforcement_2026": "2026年9月太白县对5名违规穿越者依新修订《自然保护区条例》分别罚款1万—2.5万元"
+          },
+          {
+            "route_zh": "川滇洛克线及稻城亚丁非游览区",
+            "status": "全面严禁擅自穿越",
+            "enforcement_2026": "行政罚款 + 终身禁入稻城亚丁景区黑名单 + 有偿救援"
+          },
+          {
+            "route_zh": "可可西里 / 羌塘 / 罗布泊野骆驼国家级自然保护区",
+            "status": "绝对禁入无人区核心保护区",
+            "enforcement_2026": "行政重罚 + 限期生态修复费用 + 信用黑名单 + 严打网上发布/招募攻略 + 严重者追究刑责"
+          },
+          {
+            "route_zh": "中虎跳下江未开发段 / 雨崩冰湖与神湖",
+            "status": "物理封控 / 未开发严禁擅入",
+            "enforcement_2026": "劝离管控 + 违规遇险依《旅游法》第82条全额承担救援费"
+          }
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://xinwen.bjd.com.cn/content/s6a9b567ae4b039a8e2f0a8b4.html",
+          "publisher": "北京日报客户端（转自央视新闻客户端）",
+          "tier": "S2",
+          "excerpt": "报道2026年9月陕西太白县对2026年5月底非法穿越鳌太线的5人依法分别罚款1万至2.5万元，为2026年3月15日新《自然保护区条例》施行后陕西首例重罚案。"
+        },
+        {
+          "url": "https://lycy.al.gov.cn/info/2363/32982.htm",
+          "publisher": "西藏阿里地区林业和草原局官网",
+          "tier": "S1",
+          "excerpt": "发布《关于打击非法穿越羌塘国家级自然保护区行为的通告》，明令禁止擅闯、网络发布招募攻略，违者重罚、列入黑名单、全额自担救援费并追究生态修复责任。"
+        },
+        {
+          "url": "https://lcj.xinjiang.gov.cn/lcj/gggs/202504/d0543e569e884eba9bf049c216527058.shtml",
+          "publisher": "新疆维吾尔自治区林业和草原局官网",
+          "tier": "S1",
+          "excerpt": "2025年4月发布严厉打击非法穿越新疆罗布泊野骆驼国家级自然保护区行为通告。"
+        },
+        {
+          "url": "https://www.news.cn/politics/20250822/ac31af3ad1eb42a9a2e7b98328c427ff/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "报道可可西里（三江源国家公园核心区）全面拒绝一切非法穿越及生态保护与生命安全红线。"
+        },
+        {
+          "url": "https://sichuan.scol.com.cn/xwtg/202410/82624644.html",
+          "publisher": "四川在线",
+          "tier": "S2",
+          "excerpt": "披露非法穿越稻城亚丁非游览区（洛克线方向）违规者被处以“终身禁入稻城亚丁景区”惩戒。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "logistics.compliance.paid-rescue-tourism-law-art82",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "paid_rescue_legal_framework",
+      "cities": [
+        "huangshan",
+        "aba",
+        "garze",
+        "diqing",
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "中国景区「有偿救援」制度（《旅游法》第82条）、费用追偿案例与信用黑名单惩戒",
+      "title_en": "China's 'Paid Rescue' System (Tourism Law Art. 82) — Cost Recovery, Precedents & Blacklist Penalties",
+      "summary_zh": "依据《中华人民共和国旅游法》第八十二条第三款（“旅游者接受相关组织或者机构的救助后，应当支付应由个人承担的费用”），黄山、四姑娘山、稻城亚丁、贡嘎山、云南德钦及全国多地已全面建立“先救援后追偿”的有偿救援办法。对无视警示擅自进入未开发未开放区域遇险的违规徒步者，除依法处以行政罚款外，还将追缴向导劳务、马帮交通、后勤物资及社会救援力量出勤等高额费用（如贡嘎山案罚款3000元另追缴27200元社会救援费），并纳入景区禁入或信用黑名单。",
+      "summary_en": "Anchored in Article 82(3) of the Tourism Law of the PRC ('After receiving rescue from relevant organizations or agencies, tourists shall pay expenses that should be borne personally'), major Chinese mountain regions—including Huangshan, Mount Siguniang, Daocheng Yading, Mount Gongga, and Deqin—enforce 'rescue first, recover costs afterward' rules. Unauthorized hikers rescued from closed or undeveloped areas face administrative fines plus full recovery of guide wages, transport, supplies, and civilian search-team expenses (e.g., a Mount Gongga case resulting in a 3,000 CNY fine plus 27,200 CNY in recovered rescue fees), alongside scenic bans and credit blacklisting.",
+      "applicability": {
+        "who": "在中国境内从事山地徒步、攀登或户外探险的全部中外游客及商业户外领队/组织者",
+        "when": "长期有效（2025—2026年全国多省市进一步细化落实社会救援费用追偿办法）",
+        "conditions": [
+          "法定及时救助义务与个人费用承担并行：遇险时救援力量仍会第一时间全力搜救，但因个人违规探险产生应由个人承担的救援成本须依法支付"
+        ],
+        "limitations": [
+          "具体救援计费标准因地而异（部分景区按人工、马帮、车辆与物资据实结算，部分高海拔区域设基础起步标准如1.5万—2万元以上）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "恪守合法开放边界：只进入官方正式开放并买票/合规报备的游览区与徒步线，切勿为省门票逃票或猎奇打卡“野景点”，从源头规避巨额违法与救援成本。",
+        "查清保单对违法探险的免责限制：切勿误以为买了高额户外险即可无视禁令，商业保险普遍将擅闯法定禁区列为拒赔免责情形，追偿费用最终仍须个人自掏腰包。",
+        "如在合规游览中遇不可抗力意外，第一时间配合官方救援并留存景区登记、保单与医疗票据以按合同走正规理赔程序。"
+      ],
+      "actionable_steps_en": [
+        "Stay strictly inside officially open, ticketed, or properly registered trails—never evade gates or enter closed 'wild spots'.",
+        "Do not assume travel insurance will absorb paid-rescue bills from illegal entries: commercial policies routinely void coverage when entering legally prohibited zones.",
+        "If an unavoidable accident occurs on a legal route, cooperate fully with official rescue responders and keep registration records and itemized receipts for insurer reimbursement."
+      ],
+      "pitfalls_or_warnings": [
+        "2026年12月中新网报道显示，全国多地已进一步明确并常态化执行违规徒步遇险承担社会救援费用机制，如擅闯四川贡嘎山未开放区出动90余人搜救3天2夜被罚3000元并追缴27200元救援费，擅闯大理苍山核心区被罚2万元。",
+        "拒不履行生效行政处罚决定或恶意逃避应承担救援费用的，将面临依法申请法院强制执行及旅游信用失信联合惩戒。"
+      ],
+      "structured_facts": {
+        "primary_statute": "《中华人民共和国旅游法》第八十二条第三款",
+        "operational_principle": "生命至上、先救援后追偿、谁违规谁买单",
+        "representative_implementing_destinations": [
+          "安徽黄山风景区",
+          "四川四姑娘山景区",
+          "四川稻城亚丁景区",
+          "四川贡嘎山国家级自然保护区",
+          "云南德钦梅里雪山/雨崩及大理苍山"
+        ],
+        "verified_public_cases": [
+          "四川贡嘎山未开放区擅闯遇险：行政罚款3000元 + 追缴社会参与救援费用27200元",
+          "云南大理苍山核心保护区擅闯遇险：行政罚款20000元"
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.chinanews.com.cn/sh/2026/12-26/10755203.shtml",
+          "publisher": "中国新闻网（中新网）",
+          "tier": "S2",
+          "excerpt": "2026年12月报道多地出台办法落实违规徒步者遇险须承担社会救援费用，详列贡嘎山追缴27200元救援费等执法案例。"
+        },
+        {
+          "url": "https://www.chinanews.com/gn/2021/06-15/9499643.shtml",
+          "publisher": "中国新闻网",
+          "tier": "S2",
+          "excerpt": "援引《中华人民共和国旅游法》第八十二条原文，阐释有偿救援法定基础与费用分担原则。"
+        },
+        {
+          "url": "https://www.xinhuanet.com/legal/2021-06/23/c_1127590719.htm",
+          "publisher": "新华网法治频道",
+          "tier": "S2",
+          "excerpt": "解析黄山、四姑娘山、稻城亚丁等地依据《旅游法》推行违规野游有偿救援制度实践。"
+        },
+        {
+          "url": "https://www.china-npa.org/info/1878.jspx",
+          "publisher": "中国风景名胜区协会官网",
+          "tier": "S2",
+          "excerpt": "收录风景名胜区山地户外运动突发事件有偿救援管理办法及规范要点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "logistics.community.ski-shipping-boots-and-holiday-crowds",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "community_gear_shipping_and_sizing",
+      "cities": [
+        "beijing",
+        "zhangjiakou",
+        "altay",
+        "baishan",
+        "harbin",
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "社区实操经验：外籍雪友顺丰寄送雪板、大码雪鞋租赁风险与春节/国庆错峰实战建议",
+      "title_en": "Community Field Notes — SF Express Ski Shipping for Foreigners, Large Boot Sizes & Holiday Crowd Avoidance",
+      "summary_zh": "汇总海外滑雪与在华外籍社区（Reddit r/snowboarding、r/chinatravel、r/chinalife 等2025—2026年实测帖子，属非官方社区经验）：跨城寄送大型雪板包时顺丰速运（SF Express）时效与可靠性高，但小程序实名下单常卡外国护照，需请酒店礼宾协助或携护照至线下顺丰网点交寄；此外，中国雪场租赁大厅尺码主要面向亚洲客群，脚码偏大（Mondo 29+ / 美码11以上）或需欧美XL/XXL雪服的外籍雪友强烈建议自带贴脚雪鞋与雪服；同时严避春节与国庆黄金周并在周一至周五错峰滑行体验最佳。",
+      "summary_en": "Synthesizing 2025–2026 international skier and expat reports on Reddit (r/snowboarding, r/chinatravel, r/chinalife — non-official community experience), SF Express is highly reliable for shipping ski bags hotel-to-hotel across China, though its WeChat mini-program frequently blocks foreign passport IDs—making hotel concierge pickup requests or walk-in SF service counters the go-to workaround. Because resort rental fleets skew toward domestic sizing, travelers wearing Mondo 29+ (US 11+) ski boots or Western XL/XXL outerwear are strongly advised to bring their own boots and jackets, and to target weekdays outside Spring Festival and National Day Golden Week.",
+      "applicability": {
+        "who": "脚码或体型偏大、跨多城寄送雪板或需要避开中国国内节假日客流的外籍滑雪及户外旅行者",
+        "when": "全年冰雪与徒步旺季实操参考（属非官方S3社区经验）",
+        "conditions": [
+          "本条目为外籍用户实测社区经验（S3），快递运费、网点护照实名规则及各雪场当年租赁尺码库存请以现场核实为准"
+        ],
+        "limitations": [
+          "春节假期前夕快递运力紧张且部分偏远雪场网点可能加收旺季资源调节费或时效延长，跨省寄板须提前至少3—5天发出"
+        ]
+      },
+      "actionable_steps_zh": [
+        "外籍使用顺丰寄雪板实操：先提前向收件雪场酒店前台确认可代收并暂存雪板包（写明入住人护照拼音与入住日期）；下单寄件若顺丰微信小程序不认外国护照，直接请出发酒店礼宾部协助预约揽收，或携护照原件前往就近顺丰营业网点人工实名交寄。",
+        "大码脚与高大体型自带核心装备：若滑雪靴脚长超过28.5—29.0cm（约美码11及以上）或需要欧美XL/XXL雪服，切勿赌雪场租赁大厅一定有合适现货，优先自带合脚雪鞋与外衣，雪板可按需托运或到雪场现租。",
+        "精准避峰省钱提质：所有滑雪行程尽量安排在周一至周五平日（雪票、酒店价格明显低于周末，缆车与雪具大厅排队大幅缩短）；跨省冰雪及秋色徒步避开1—2月春节黄金周与10月1—7日国庆黄金周。",
+        "提前网购基础配件寄送酒店：抵达北京、上海或成都等首站城市前，可提前通过正规品牌旗舰店网购贴身保暖层、滑雪袜或备用防雾镜片直寄入住酒店前台签收。"
+      ],
+      "actionable_steps_en": [
+        "Ship ski bags via SF Express smoothly: confirm your destination ski hotel will hold incoming bags (label clearly with your passport name and check-in date), then have your departure hotel concierge summon an SF courier or drop the bag in person at an SF Express store with your physical passport.",
+        "Bring your own ski/snowboard boots (and outer shell) if you wear Mondo 29+ / US 11+ footwear or Western XL/XXL sizes, as resort base rental stock rarely carries wide runs of extra-large sizes.",
+        "Ski Monday through Friday whenever possible for lower lift/hotel rates and minimal lift queues, and avoid Spring Festival (Jan/Feb) and National Day Golden Week (Oct 1–7) across all major resorts and mountain parks.",
+        "Order missing cold-weather accessories (socks, thermal layers, hand warmers) from authorized brand flagship stores delivered directly to your first-city hotel."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在临行前1天才寄送跨省（如北京至新疆阿勒泰或东北长白山）雪板，偏远冰雪目的地陆运/空运旺季时效可能长达3—5天以上。",
+        "不要将充电宝、打火机或雪板打蜡喷雾混装进快递寄送的雪板包内，快递实名开箱验视会直接拦截退件。"
+      ],
+      "structured_facts": {
+        "evidence_boundary": "non_official_community_experience_s3",
+        "sf_express_foreigner_workaround": "请酒店前台/礼宾协助下单揽收，或携护照原件至顺丰线下营业网点人工实名寄件",
+        "large_boot_size_threshold_note": "Mondo 29+ / US 11+ 及欧美 XL/XXL 雪服在本地雪场租赁现货稀缺，建议自带",
+        "peak_crowd_avoid_periods": [
+          "春节法定假期及寒假周末",
+          "10月1日—10月7日国庆黄金周"
+        ],
+        "verified_sf_express_ski_tariff_cny": null,
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/snowboarding/comments/1y6sd81/skiing_in_china_202627_faq_visa_paying_for_stuff/",
+          "publisher": "Reddit r/snowboarding（2026—2027中国滑雪外籍FAQ社区帖）",
+          "tier": "S3",
+          "excerpt": "汇总2026—2027雪季外籍雪友在中国崇礼与阿勒泰滑行的门票护照实操、租赁体验与错峰建议。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1kq5ihv/train_baggage_does_anyone_know_if_i_can_bring_my/",
+          "publisher": "Reddit r/chinatravel（海外旅客高铁带雪板经验帖）",
+          "tier": "S3",
+          "excerpt": "分享外籍旅客应对中国高铁130cm随身行李限制、中铁雪具托运及酒店寄送雪板的实操经验。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1cyo2ba/question_about_sending_with_sf_as_a_foreigner/",
+          "publisher": "Reddit r/chinalife（在华外籍顺丰寄件实测帖）",
+          "tier": "S3",
+          "excerpt": "记录外籍护照用户在顺丰微信小程序遇到证件限制时，通过酒店协助或线下门店人工实名寄件的有效解决方法。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_sf_express_ski_tariff_cny"
+      ]
+    }
+  ]
+}

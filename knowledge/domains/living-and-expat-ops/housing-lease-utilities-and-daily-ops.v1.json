@@ -1,0 +1,999 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "kb27-housing-lease-utilities-and-daily-ops",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "living.housing.landlord-ownership-and-registration-check",
+      "domain": "living_and_expat_ops",
+      "subtopic": "lease_ownership_and_police_registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍租房签约前必核事项：房东产权证核验、免费合同备案（国务院令第812号）与可办住宿登记原则",
+      "title_en": "Pre-Lease Verification for Expats: Landlord Title Check, Free Lease Filing (Decree 812) & Police Registration Eligibility",
+      "summary_zh": "依据 2025 年 9 月 15 日起正式施行的《住房租赁条例》（国务院令第812号）及《出境入境管理法》第三十九条，外籍人士签约租房前必须核验三项底线：一是核对出租人身份证件原件与房屋《不动产权证》（旧称房产证）信息一致（若由二房东/代理人转租，必须查验产权人书面同意转租授权文件）；二是依法实名签订租赁合同并向房产管理部门免费办理合同备案（出租人未备案的，承租人可自行免费备案）；三是确认该房源拥有合法标准门牌且房东愿意配合 24 小时外国人临时住宿登记。",
+      "summary_en": "Under the State Council's Administrative Regulation on Housing Leases (Decree No. 812, effective September 15, 2025) and Article 39 of the Exit and Entry Administration Law, foreign tenants should verify three non-negotiables before paying rent or deposits: (1) confirm the landlord's ID matches the official Property Ownership Certificate (不动产权证), or inspect written owner authorization if subleasing; (2) execute a real-name lease and complete official housing-bureau lease registration at zero government fee (tenants may register unilaterally if the landlord fails to file); and (3) confirm the unit has a standard residential address and the landlord cooperates with mandatory 24-hour police accommodation registration.",
+      "applicability": {
+        "who": "计划在中国内地城市租住商品房、长租公寓或民宅的外籍人士",
+        "when": "支付任何定金、押金或首期租金之前",
+        "conditions": [
+          "《住房租赁条例》（国务院令第812号）明确规定房产管理部门不得就住房租赁合同备案收取任何费用",
+          "法律明确禁止将厨房、卫生间、阳台、过道、地下储藏室、车库等非居住空间单独出租用于居住"
+        ],
+        "limitations": [
+          "部分酒店式公寓、写字楼改造房或城中村无证自建房可能无法在公安线上系统匹配标准住宅门牌，签约前务必实测核实",
+          "本条目仅作法规与实务信息参考，不构成法律意见"
+        ]
+      },
+      "actionable_steps_zh": [
+        "看房签约现场要求查验房东《不动产权证》（房产证）原件或官方电子不动产证，以及房东本人身份证原件，确认权利人姓名、房屋地址与合同完全一致；如系共有产权房，核实共有人知情同意。",
+        "若签约对象非产权人本人（如二房东、托管公司或亲属代签），必须查验产权人出具的书面《授权委托书》及允许转租的原租赁合同条款，并拍照留底。",
+        "在支付定金前，直接向房东/中介书面确认两件事：① 配合提供产权证复印件或线上辅助完成 24 小时外国人临时住宿登记；② 是否需要及由谁承担后续开具《房屋租赁发票》的税费。",
+        "签约后要求出租人通过当地住房租赁管理服务平台办理免费合同备案；如房东怠于办理，依据《住房租赁条例》承租人可持合同自行免费申报备案。"
+      ],
+      "actionable_steps_en": [
+        "Inspect the original (or official electronic) Property Ownership Certificate (不动产权证) and the landlord's national ID card in person to verify the owner's name and exact unit address match the lease.",
+        "If signing with a sub-landlord, relative, or property management firm, inspect the primary owner's signed Power of Attorney / written sublease consent and retain photos.",
+        "Before paying any holding deposit, obtain written confirmation that (1) the landlord will supply required ownership proof/cooperation for 24-hour police accommodation registration, and (2) both parties agree on rental fapiao issuance and tax cost allocation.",
+        "Have the landlord file the lease on the local municipal housing-lease registration platform (free of charge under Decree 812); if the landlord fails to file, exercise your statutory right as tenant to file it directly."
+      ],
+      "pitfalls_or_warnings": [
+        "若房东以“怕麻烦”“不想缴税”为由拒绝提供地址资料或明确声称“外国人不能办派出所住宿登记”，切勿心存侥幸签约——无有效住宿登记表将直接导致无法续签居留许可甚至被公安处罚。",
+        "依据《住房租赁条例》，住房租赁经纪机构和网络平台经营者不得违规代收、代付住房租金和押金，租金和押金应严格转入合同约定的房东本人账户或合规资金监管账户。"
+      ],
+      "structured_facts": {
+        "key_regulation": "《住房租赁条例》（中华人民共和国国务院令第812号）",
+        "effective_date": "2025-09-15",
+        "lease_registration_gov_fee_cny": 0,
+        "tenant_can_self_register_lease_if_landlord_fails": true,
+        "broker_forbidden_from_holding_rent_deposit": true,
+        "disclaimer": "仅作法规信息参考，不构成法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202507/t20250722_1123995.shtml",
+          "publisher": "中国政府法规公开平台（国务院令第812号《住房租赁条例》全文）",
+          "tier": "S1",
+          "excerpt": "2025年9月15日起施行；规定实名签约、免费合同备案、出租人未备案时承租人可自行备案，及禁止将非居住空间出租居住。"
+        },
+        {
+          "url": "https://www.moj.gov.cn/pub/sfbgw/zwxxgk/fdzdgknr/fdzdgknrjdhy/202507/t20250721_522901.html",
+          "publisher": "中华人民共和国司法部官网（《住房租赁条例》权威解读）",
+          "tier": "S1",
+          "excerpt": "官方解读押金明确约定、禁止经纪机构代收代付租金押金以及资金监管账户制度。"
+        },
+        {
+          "url": "https://zjj.sz.gov.cn/gkmlpt/content/12/12341/post_12341480.html",
+          "publisher": "深圳市住房和建设局官网",
+          "tier": "S1",
+          "excerpt": "官方发布国务院令第812号《住房租赁条例》于2025年9月15日起正式实施的宣传公告。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.housing.lease-contract-red-flags-deposit-breach",
+      "domain": "living_and_expat_ops",
+      "subtopic": "lease_deposit_breach_and_civil_code",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "租房合同核心条款与红旗警示：押金返还、违约金、维修责任与“买卖不破租赁”",
+      "title_en": "China Lease Contract Protections & Red Flags: Security Deposits, Breach Clauses, Repairs & Sale Protection",
+      "summary_zh": "依据《中华人民共和国民法典》（合同编租赁合同章）及 2025 年 9 月施行的《住房租赁条例》（国务院令第812号）：① 出租人收取押金的，必须在合同中明确约定押金数额、返还时间与扣减情形，除合同约定情形外无正当理由不得扣减押金；② 依据《民法典》第 725 条“买卖不破租赁”，租期内房东出售房屋不影响已占有生效的原租赁合同效力；③ 合同须逐条明确提前退租违约金（如外交/工作调动解约条款）、自然损耗 vs 人为损坏的维修责任划分及中英文双语合同的法律优先文本。",
+      "summary_en": "Under the PRC Civil Code (Book on Contracts: Leases) and the Housing Lease Regulation (Decree No. 812, effective Sept 15, 2025): (1) security deposit amount, refund timeline, and deduction triggers must be explicitly stated in writing, and landlords cannot withhold deposits without justifiable contractual cause; (2) under Civil Code Article 725 ('sale does not break a lease'), if the landlord sells the property mid-lease while the tenant occupies it, the existing lease remains legally binding on the new owner; and (3) leases should explicitly define early-termination penalties, repair allocation (normal wear-and-tear vs. tenant damage), and governing language.",
+      "applicability": {
+        "who": "在中国内地签订中长期个人住宅租赁合同的外籍承租人",
+        "when": "拟定、审阅及签署房屋租赁合同前",
+        "conditions": [
+          "优先采用所在城市住建部门发布的《住房租赁合同示范文本》，并在补充条款中清晰写明外籍租客特殊需求（住宿登记配合、租赁发票、外交/工作外派解约条款）",
+          "双语合同发生争议时，中国法院或仲裁机构通常以中文条款为优先解释文本，务必核实中英文含义完全一致"
+        ],
+        "limitations": [
+          "如遇重大押金克扣或合同纠纷，可依次通过社区调解、12345/住建监管投诉或人民法院诉讼解决；本条目仅作普法参考，不构成法律意见"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【押金条款写死】在合同中精确写入押金金额、退租交房验收合格后最晚退还天数（如 3–7 个工作日内原路退还）以及可扣除押金的穷举情形（仅限欠缴水电燃气费及经双方签字确认的非自然损耗赔偿）。",
+        "【解约与违约金对等】核查提前退租违约金条款是否对等（房东单方违约收回房屋与租客提前退租应约定对等违约金，常见为 1–2 个月租金）；如存在外派调岗可能，争取增加提前 30–60 天通知的“外派/转租豁免条款”。",
+        "【维修权责划分】写明房屋主体结构、水管暗线、原有大件家电（空调、热水器、冰箱、洗衣机）因自然老化故障由房东负责维修并承担费用，承租人仅承担灯泡/电池等易耗品及人为不当使用损坏。",
+        "【双语核校与“买卖不破租赁”】签署双语合同时，请中文母语朋友或法务核对中文正本与英文译文无偏差；若租期内房东卖房，依法主张《民法典》第 725 条继续履行原租期。"
+      ],
+      "actionable_steps_en": [
+        "[Lock Down Deposit Clauses] Write the exact deposit amount, refund deadline after move-out inspection (e.g., 3–7 business days), and an exhaustive list of lawful deductions (unpaid utility bills and mutually confirmed non-wear damage only).",
+        "[Check Reciprocal Breach Terms] Ensure early-termination penalties apply symmetrically to both landlord and tenant; if you face potential corporate relocation, negotiate a written 30–60 day notice / replacement-tenant break clause.",
+        "[Allocate Repairs Clearly] Specify that structural issues, concealed plumbing/wiring, and normal aging of major appliances (AC, water heater, fridge, washer) are the landlord's financial responsibility, while tenants cover consumables and misuse damage.",
+        "[Audit Chinese Text & Sale Rights] Have a fluent Chinese reader verify the Chinese text of any bilingual lease (as Chinese legally controls in PRC courts), and note that Civil Code Art. 725 protects your lease term even if the owner sells the flat."
+      ],
+      "pitfalls_or_warnings": [
+        "【常见合同红旗】① 合同中出现“租客提前退租无论何原因均没收全部押金且另赔 2 个月租金”等严重不对等霸王条款；② 缺失“正常居住磨损不扣押金”条款，退房时被房东以墙面轻微划痕或旧家具老化扣光押金；③ 口头承诺“允许养宠物”或“免收物业费”却未写入书面补充协议。",
+        "入住当日未签带照片的《房屋设施交割单》，退房时极易就原有瑕疵归属陷入举证被动。"
+      ],
+      "structured_facts": {
+        "legal_basis": [
+          "《中华人民共和国民法典》第七百零三条至第七百三十四条（含第七百二十五条“买卖不破租赁”）",
+          "《住房租赁条例》（国务院令第812号，2025年9月15日施行）"
+        ],
+        "deposit_withholding_without_cause_prohibited": true,
+        "sale_breaks_existing_occupied_lease": false,
+        "statutory_max_deposit_months_nationwide": null,
+        "disclaimer": "仅作普法信息参考，不构成法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://www.mee.gov.cn/zcwj/gwywj/202507/t20250722_1123995.shtml",
+          "publisher": "中国政府法规公开平台（国务院令第812号《住房租赁条例》）",
+          "tier": "S1",
+          "excerpt": "明确规定出租人收取押金须书面约定数额、返还时间及扣减情形，除约定情形外无正当理由不得扣减押金。"
+        },
+        {
+          "url": "https://zjj.huangshi.gov.cn/xxgk_7967/zcfg_7980/zcjd/202210/t20221026_955564.html",
+          "publisher": "黄石市住房和城市更新局官网（民法典租赁普法解读）",
+          "tier": "S1",
+          "excerpt": "官方解读《民法典》第七百二十五条“买卖不破租赁”规则及承租人实际占有前提。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "statutory_max_deposit_months_nationwide"
+      ]
+    },
+    {
+      "id": "living.housing.residential-vs-commercial-utilities-standards",
+      "domain": "living_and_expat_ops",
+      "subtopic": "residential_vs_commercial_utilities_overcharge",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "租房“民水民电” vs “商水商电”标准差异及严禁房东/二房东违规加价监管规则",
+      "title_en": "Residential vs. Commercial Utility Tariffs ('民水民电' vs '商水商电') & Prohibitions on Illegal Utility Markups",
+      "summary_zh": "中国城市租房的水电燃气成本高度取决于房屋产权性质：普通 70 年住宅通常执行政府定价的**民用水电（民水民电，阶梯电价/水价且配管道天然气）**；而 40 年/50 年商办产权公寓或 LOFT 往往执行高得多的**商用水电（商水商电，单价显著高于民用且多无管道燃气、仅靠电灶）**。同时，依据《价格法》《电力法》及深圳、广州等多地专门监管规定，房东、二房东及物业代收水电燃气费须严格按政府定价或官方账单如实收取，**严禁违规加价或巧立名目捆绑“线损/公摊服务费”**，违者可拨打 12345 或 12315 举报并面临高额行政罚款。",
+      "summary_en": "Utility costs in Chinese rentals depend heavily on property classification: standard 70-year residential apartments use government-set **residential tariffs ('民水民电')** with tiered pricing and piped natural gas, whereas 40/50-year commercial-title apartments/lofts frequently carry substantially higher **commercial tariffs ('商水商电')** and often lack piped gas (electric-only cooking). Crucially, under the Price Law, Electricity Law, and strict municipal regulations (notably in Shenzhen and Guangzhou), landlords, sub-landlords, and property managers acting as billing intermediaries are **prohibited from illegally marking up utility rates** or padding bills with disguised 'line loss/service surcharges'—violators can be reported via 12345 or 12315.",
+      "applicability": {
+        "who": "在中国内地租住普通住宅、商住 LOFT、服务式公寓或城中村出租屋的外籍租客",
+        "when": "看房选房比价阶段及日常缴纳月度水电账单时",
+        "conditions": [
+          "签约前必须当面问清“是民水民电还是商水商电？有没有管道天然气？是电网/水司直供抄表还是由房东/物业代收？”并写入租赁合同",
+          "部分正规长租公寓若按商办立项执行法定商水商电标准，须在签约前如实明码标价告知租客，不得隐瞒冒充民用标准"
+        ],
+        "limitations": [
+          "各城市具体的民用阶梯电价、水价及商业电价实时单价由省级发改委公布并随分时电价（峰谷电）调整，本条目不硬编码单一价格"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【看房必问三连】明确询问中介和房东：① 房屋是 70 年住宅还是 40/50 年商住公寓；② 水费、电费单价及是否执行“民水民电”；③ 厨房是否接通市政管道天然气。",
+        "【核对官方户号】优先选择由国家电网/南方电网及市政水务/燃气公司直供、有独立官方缴费户号的房源，入住后直接通过支付宝/微信“生活缴费”或“网上国网/南网在线”按官方账单自缴，彻底杜绝中间加价。",
+        "【查验代收账单】若房源属于物业或房东代收水电费（常见于城中村或转供电公寓），每次缴费前要求出示供水/供电企业原始发票或抄表底数，核对是否按政府定价结算、有无违规加收“损耗费”。",
+        "【违规加价维权】保留租赁合同、转账记录、电表读数照片及加价催缴截图，拨打 12345 市民热线或 12315 市场监管热线举报（例如深圳特区条例明确代收费人违规加价逾期不改，对个人可罚 2000–20000 元、对单位可罚 5 万–20 万元）。"
+      ],
+      "actionable_steps_en": [
+        "[Ask 3 Questions Before Viewing/Signing] Confirm (1) 70-year residential vs. 40/50-year commercial-title unit; (2) exact water/electricity tariff tier ('民水民电' vs '商水商电'); and (3) whether municipal piped natural gas is installed.",
+        "[Prefer Direct Utility Accounts] Favor apartments with individual utility customer account numbers billed directly by State Grid / China Southern Power Grid and local water/gas utilities so you can pay official bills directly via Alipay/WeChat.",
+        "[Audit Sub-Metered Bills] If a landlord or property manager collects utilities on your behalf, request original utility bill breakdowns and meter photos to verify no unlawful per-kWh markup or disguised 'line-loss fee' is added.",
+        "[Report Illegal Markups] Keep your lease, meter photos, and payment records, and report unlawful utility overcharging to 12345 or 12315 (for example, Shenzhen's special regulation imposes fines of CNY 2,000–20,000 on individuals and CNY 50,000–200,000 on entities who refuse to rectify illegal markups)."
+      ],
+      "pitfalls_or_warnings": [
+        "市中心外观时尚的复式 LOFT 房租看似便宜，但因属 40 年商办产权，冬季电暖/夏季空调全开时“商水商电”月账单可能比同面积民用住宅高出一倍以上，务必算清总持有成本！",
+        "部分非正规二房东将民用电拆写成“0.6 元电费 + 0.8 元管理/损耗服务费”变相加价，这属于广州、深圳等地监管明确严查的典型违法加价行为。"
+      ],
+      "structured_facts": {
+        "residential_standard_zh": "民水民电（70年住宅，政府阶梯定价，通常通管道燃气）",
+        "commercial_standard_zh": "商水商电（40/50年商办/LOFT常见，单价显著偏高，多无管道燃气）",
+        "illegal_markup_complaint_hotlines": [
+          "12345",
+          "12315"
+        ],
+        "verified_shenzhen_penalty_range": "逾期不改对单位处5万-20万元罚款，对个人处2000-2万元罚款",
+        "city_specific_kwh_tariff_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.yantian.gov.cn/cn/zwgk/zdlyxxgk/jghsf/jgbz0/jgba/content/post_11348850.html",
+          "publisher": "深圳市盐田区人民政府官网（《深圳经济特区居民生活用水电燃气价格管理若干规定》）",
+          "tier": "S1",
+          "excerpt": "官方明确代收费人未按政府定价收取居民生活水电燃气费的警告责令改正及罚款幅度（单位5-20万元、个人2000-2万元）。"
+        },
+        {
+          "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_10943737.html",
+          "publisher": "深圳市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "官方说明整治租房水电违规加价执法分工及 12345 / 12315 举报维权通道。"
+        },
+        {
+          "url": "https://scjgj.gz.gov.cn/zzzq/tzgg/content/post_10167951.html",
+          "publisher": "广州市市场监督管理局官网",
+          "tier": "S1",
+          "excerpt": "官方告诫严禁城中村及出租屋房东、二房东、物业在水电费中违规加价或搭车收费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "city_specific_kwh_tariff_cny"
+      ]
+    },
+    {
+      "id": "living.housing.utilities-internet-gas-handover-checklist",
+      "domain": "living_and_expat_ops",
+      "subtopic": "utilities_broadband_and_movein_handover",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "入住物业交割与水、电、管道燃气、家庭光纤宽带开通与线上缴费实操",
+      "title_en": "Move-In Utility Handover Checklist: Water, Power Grid, Piped Gas & Home Fiber Broadband Setup",
+      "summary_zh": "在华入住新租住宅时，规范的《物业交割单》是厘清前任欠费与押金退还的关键：入住当日须与房东/中介共同抄录水表、电表、燃气表（及暖气费/物业费结清情况）底数并拍照签字，同时索要各项官方“户号”或预付费 IC 购电/购气卡。中国内地电力分别由**国家电网**（使用“网上国网”APP，服务热线 95598）与**南方电网**（覆盖广东、广西、云南、贵州、海南五省区，使用“南网在线”APP，服务热线 95598）运营；日常水电燃气账单可直接在支付宝/微信“生活缴费”输入户号缴付；家庭光纤宽带则由中国电信、中国联通或中国移动凭护照与租赁合同上门安装。",
+      "summary_en": "Signing a dated Utility & Inventory Handover Sheet (物业交割单) on move-in day protects tenants from inheriting prior utility arrears: photograph and co-sign opening meter readings for water, electricity, and gas, confirm property-management/heating bills are cleared up to move-in, and collect all official utility account numbers (户号) or prepaid IC meter cards. Electricity is operated by **State Grid** ('网上国网' App, hotline 95598) across most provinces and **China Southern Power Grid** ('南网在线' App, hotline 95598) across Guangdong, Guangxi, Yunnan, Guizhou, and Hainan. Bills can be paid directly in Alipay/WeChat Utilities, while home fiber broadband is installed by China Telecom, China Unicom, or China Mobile using your passport and lease.",
+      "applicability": {
+        "who": "刚刚签约入住中国内地租赁住房的外籍常住人士",
+        "when": "拿钥匙入住当日（物业交割）及入住首周（开通宽带与生活缴费绑定）",
+        "conditions": [
+          "老旧小区部分燃气表或电表仍采用实体预付费 IC 卡插卡购气/购电，需向房东确认实体卡交接及附近社区购气点或自助终端位置",
+          "申请家庭宽带新装通常要求护照原件、中国内地实名手机号及租赁合同；若前任租客或房东名下宽带仍在合约期内，可先核实能否直接沿用或办理过户/拆机"
+        ],
+        "limitations": [
+          "不同宽带运营商在不同小区的光纤入户质量与促销合约期（常为 1 年或 2 年，提前拆机可能有违约金）差异较大，办宽带前务必问清合约期限与是否绑定手机套餐"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【签署物业交割单】入住交钥匙当天，逐一拍下水表、电表、燃气表当前读数照片，核验空调/热水器/洗衣机/灶具正常运转，确认前任水电燃气费、物业费、宽带费已由房东结清，双方在《物业交割单》签字。",
+        "【绑定线上缴费】向房东要齐水、电、燃气三项官方“户号”（或查前月催缴单），在支付宝【生活缴费】或微信【我—服务—生活缴费】中定位所在城市并绑定户号；同时可按所在省份下载“网上国网”或“南网在线”APP 实时查看剩余电费防止欠费自动跳闸。",
+        "【开通家庭光纤宽带】向物业或房东确认本小区已接入哪家运营商光纤（北方多中国联通/电信/移动，南方多中国电信/移动/联通），携护照原件、租房合同前往官方营业厅或拨打 10000（电信）/ 10010（联通）/ 10086（移动）预约装机。",
+        "【确认合约期限】办宽带时务必核对装机初装费、光猫押金及最短在网合约期（如仅租 1 年避免误签 2 年合约），留存宽带受理单以便退租时办理停机或移机。"
+      ],
+      "actionable_steps_en": [
+        "[Execute Handover Sheet] On key-handover day, photograph opening water, electricity, and gas meter readings, test all major appliances, confirm all prior bills and management fees are cleared, and co-sign the inventory/utility handover sheet.",
+        "[Bind Digital Bill Pay] Collect official customer account numbers (户号) from the landlord and add them in Alipay ('Life Payment') or WeChat ('Me -> Services -> Utilities'); also link '网上国网' (State Grid) or '南网在线' (Southern Power Grid) to monitor balance alerts and prevent automatic cutoff.",
+        "[Order Home Broadband] Ask building management which carriers serve your compound via fiber, then apply at an official carrier hall or call 10000 (Telecom) / 10010 (Unicom) / 10086 (Mobile) with your passport and lease agreement.",
+        "[Check Contract Lock-In] Confirm installation fees, router/ONT deposit return rules, and minimum contract duration (avoid signing a 24-month lock-in on a 12-month lease)."
+      ],
+      "pitfalls_or_warnings": [
+        "中国多数智能电表为“先买后用/余额不足自动拉闸断电”，入住后务必第一时间绑定官方 APP 或微信缴费提醒，避免深夜或出差归来冰箱断电。",
+        "切勿在小区楼道电线杆小广告找“低价私装宽带”，往往是无售后保障的二道转租共享宽带，应只通过三大运营商官方渠道办理。"
+      ],
+      "structured_facts": {
+        "power_grid_hotline_nationwide": "95598",
+        "state_grid_app": "网上国网（除南方五省区外全国大部分地区）",
+        "southern_power_grid_app": "南网在线（广东、广西、云南、贵州、海南）",
+        "carrier_hotlines": {
+          "china_telecom": "10000",
+          "china_unicom": "10010",
+          "china_mobile": "10086"
+        },
+        "broadband_monthly_price_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://english.shanghai.gov.cn/en-ResidentChecklist/20231214/57e76759d3554d01b5b2cf481213cdc8.html",
+          "publisher": "上海市政府英文网（International Services Shanghai）",
+          "tier": "S1",
+          "excerpt": "官方指南说明上海居民通过支付宝、微信生活缴费及线下网点缴付水、电、燃气账单的方法。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-Individuals-MobileandInternet-Mobilephone/index.html",
+          "publisher": "上海市政府英文网（International Services Shanghai）",
+          "tier": "S1",
+          "excerpt": "官方英文门户介绍外籍常住人士在三大运营商办理手机与家庭宽带接入的指引。"
+        },
+        {
+          "url": "https://www.nea.gov.cn/20260701/52eef0c7dc2c43968e411487618aaf06/2026070152eef0c7dc2c43968e411487618aaf06_568c50adc0c4ba40f796a71bff2e4c5865.pdf",
+          "publisher": "国家能源局官网",
+          "tier": "S1",
+          "excerpt": "官方文件提及“网上国网”APP、“南网在线”APP及电力线上缴费便民服务渠道。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "broadband_monthly_price_cny"
+      ]
+    },
+    {
+      "id": "living.housing.china-telecom-sim-card-real-name-halls",
+      "domain": "living_and_expat_ops",
+      "subtopic": "telecom_sim_real_name_registration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍人士实名办理中国内地手机卡：三大运营商自有/涉外营业厅与离境销户规范",
+      "title_en": "Real-Name Mobile SIM Registration for Foreigners: Major Carrier Halls, Passport Rules & Cancellation",
+      "summary_zh": "中国内地对所有电话用户实行严格的实名登记制度。外籍人士须由**本人**携有效护照原件（或新版“五星卡”）前往中国移动（10086）、中国联通（10010）或中国电信（10000）的**官方自有大型营业厅或国际机场专属服务柜台**办理开卡，现场完成证件联网核验及人像比对并确认手机未锁网且兼容国内 4G/5G 频段。三大运营商均支持英文客服咨询，同时部分城市国际机场（如北京首都/大兴、上海浦东等）亦设有抵境即办短期及常规套餐窗口；永久离境前务必正式办理销户或停机保号，避免欠费影响信用。",
+      "summary_en": "Mainland China enforces strict real-name telecom registration. Foreign nationals must visit an **official company-operated flagship service hall** or international airport counter of China Mobile (10086), China Unicom (10010), or China Telecom (10000) **in person** with their original valid passport (or Five-Star Card) to complete live ID verification and facial matching on an unlocked 4G/5G-compatible handset. All three carriers offer English hotline support, and major airports provide arrival counters. Before leaving China permanently, formally cancel or switch the line to a low-cost number-retention plan to prevent unpaid arrears.",
+      "applicability": {
+        "who": "初抵中国内地或需长期在华工作、学习、生活并绑定银行/政务/移动支付的外籍人士",
+        "when": "抵华后第一时间办理（办银行卡、网约车、快递收件及诸多政务认证均高度依赖内地 11 位实名手机号）",
+        "conditions": [
+          "必须本人到场配合拍照与证件核验，严禁由他人代办或购买已实名在他人名下的“黑卡”",
+          "手机硬件须为无运营商网络锁（Unlocked）版本并支持中国主流 4G/5G 频段；注意部分海外版仅支持纯 eSIM 的机型无法插入内地实体 Nano-SIM 卡，抵华前需核查机身卡槽"
+        ],
+        "limitations": [
+          "街边非直营授权加盟小店往往不具备护照外籍实名入网权限，白跑风险高；务必前往运营商“自营/自有核心营业厅”",
+          "离境后若仍需接收中国银行卡/个税 APP 短信验证码，须在离境前向运营商确认是否开通国际漫游免费收短信功能及保号低消套餐"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【抵华选点】可在北京首都/大兴、上海浦东等国际机场到达厅官方运营商柜台先办卡，或市区内通过地图搜索三大运营商“自有营业厅/旗舰营业厅”（可提前拨打 10086 / 10010 / 10000 转英文客服查询附近支持护照开户的直营网点）。",
+        "【携证开户】带好有效护照原件（或五星卡）及已解锁支持实体 SIM 卡的手机，现场配合证件扫描、人像抓拍并签署入网协议。",
+        "【选套餐与国际漫游】常住人士选择常规月租套餐（非短期旅游卡），并明确询问“基础月租、是否有合约期、离境销户是否支持异地/线上办理以及国际漫游收短信开通条件”。",
+        "【长期保号或正规销户】离境返乡前，如需继续登录中国银行/税务/微信等绑定账号，提前申请开通国际漫游并降档至低月租保号套餐；若不再使用，务必在完成所有账户解绑后再到营业厅办妥正式销户。"
+      ],
+      "actionable_steps_en": [
+        "[Locate an Official Hall] Either pick up a SIM at an official international airport carrier counter (e.g., Beijing PEK / Shanghai PVG) or visit a company-owned downtown flagship service hall (call 10086 / 10010 / 10000 for English assistance finding a passport-capable branch).",
+        "[Register in Person] Bring your original passport (or Five-Star Card) and an unlocked handset with a physical SIM slot; complete live biometric photo verification and sign the service agreement.",
+        "[Choose a Long-Term Plan] For residents, choose a standard monthly domestic plan rather than a short-term tourist card, and ask upfront about contract lock-in, international roaming SMS reception, and cancellation procedure.",
+        "[Proper Offboarding] Before leaving China permanently, either switch to a low-cost retention plan with international roaming enabled (to keep receiving bank/tax OTPs) or unbind all bank/app accounts first and formally close the line."
+      ],
+      "pitfalls_or_warnings": [
+        "【硬件硬件大坑】部分美国等地区发售的纯 eSIM 无卡槽手机无法直接插用中国大陆主流实体 Nano-SIM 手机卡，赴华常住前务必确认备用机或主力机具备实体 SIM 卡槽。",
+        "切勿在未解绑银行卡、微信、支付宝和个税 APP 前直接放弃手机号任其欠费停机——号码逾期销号回收后会被运营商重新分配给新用户，存在严重账号安全风险！"
+      ],
+      "structured_facts": {
+        "real_name_in_person_mandatory": true,
+        "accepted_foreigner_ids": [
+          "有效外国护照原件",
+          "新版外国人永久居留身份证（五星卡）"
+        ],
+        "carrier_hotlines": {
+          "china_mobile": "10086",
+          "china_unicom": "10010",
+          "china_telecom": "10000"
+        },
+        "current_monthly_plan_price_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://english.beijing.gov.cn/specials/beijingservice/pek/sim/",
+          "publisher": "北京市政府国际版门户（Beijing Service）",
+          "tier": "S1",
+          "excerpt": "官方英文指南介绍外籍来华人员凭护照在机场与市内官方运营商网点实名申领 SIM 卡流程。"
+        },
+        {
+          "url": "https://www.szft.gov.cn/ftqfzhggj/gkmlpt/content/10/10934/post_10934389.html",
+          "publisher": "深圳市福田区发展和改革局官网（外籍人士在深指引）",
+          "tier": "S1",
+          "excerpt": "官方列明外籍人士持护照或永居证在三大运营商营业厅实名办理手机卡及 10086 / 10010 / 10000 客服热线。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-StudentEssentials/index.html",
+          "publisher": "上海市政府英文网（International Services Shanghai）",
+          "tier": "S1",
+          "excerpt": "官方英文指南指导来沪外籍人士持护照到中国移动、中国联通、中国电信办理本地手机卡。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current_monthly_plan_price_cny"
+      ]
+    },
+    {
+      "id": "living.housing.courier-fengchao-cainiao-pickup-ops",
+      "domain": "living_and_expat_ops",
+      "subtopic": "courier_lockers_stations_and_real_name_sending",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "中国快递收寄实操与法规红线：2024 快递新规、丰巢/菜鸟驿站取件及寄件护照实名制",
+      "title_en": "Mainland China Courier Ops: 2024 Delivery Consent Rule, Smart Lockers/Cainiao Pickup & Passport Real-Name Sending",
+      "summary_zh": "中国快递收寄受两项核心国家规章规范：一是在**收件端**，自 2024 年 3 月 1 日起施行的新修订《快递市场管理办法》明确规定，快递企业**未经收件人同意**不得擅自将快件投递至智能快件箱（如丰巢）或快递服务站（如菜鸟驿站），同时依据《智能快件箱寄递服务管理办法》，快递柜运营商须合理设置免费保管期且在免费期内不得向收件人收费；二是在**寄件端**，依据《邮件快件实名收寄管理办法》，寄递包裹实行强制实名制，**外国公民护照**属于法定列明的有效寄件身份证件，快递员上门揽收时须验视物品并核验护照。",
+      "summary_en": "Domestic parcel delivery in China is governed by two key national rules: (1) On the **receiving side**, the revised Measures for the Administration of the Express Delivery Market (effective March 1, 2024) prohibit couriers from dropping parcels into smart lockers (e.g., Hive Box / 丰巢) or pickup stations (e.g., Cainiao Post / 菜鸟驿站) **without the recipient's consent**, and smart locker rules mandate a reasonable free storage window before any overtime fee may apply; (2) On the **sending side**, the Real-Name Parcel Collection Measures require ID verification and open-box inspection for outgoing parcels, explicitly listing a **foreign passport** as a valid legal ID.",
+      "applicability": {
+        "who": "在中国内地网购收快递或使用顺丰、京东、通达系快递寄送包裹的外籍常住人士",
+        "when": "日常网购收件与国内/跨境寄件全过程",
+        "conditions": [
+          "收件地址需填写完整中文小区名、楼栋号、单元及房号，并预留可接听电话/收短信的中国内地手机号（取件码主要通过短信或菜鸟/丰巢微信推送发送）",
+          "若希望送货上门或指定放驿站/快递柜，可在顺丰/京东/菜鸟小程序内提前预设收件偏好"
+        ],
+        "limitations": [
+          "丰巢等智能快递柜超过免费保管时长（常见为 12–18 小时，以柜机屏幕公示为准）后会收取滞留保管费；若不愿使用快递柜，可直接在快递柜公众号设置“拒收投柜”或要求送货上门",
+          "部分第三方快递小程序的线上寄件实名认证若仅预设身份证栏位，可直接致电快递员或拨打官方热线要求人工核验护照寄件"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【规范填写收件地址】在淘宝、京东、美团等平台保存标准中文收件地址（可请房东/物业核对写法），并使用本人 11 位中国手机号以便接收取件短信。",
+        "【驿站与快递柜取件】若包裹经同意存放在小区菜鸟驿站或丰巢快递柜，凭短信/微信推送的“取件码”（如 3-2-1045 或 6–8 位数字码）到驿站报码或扫码开柜；免费保管期内及时取件避免产生超时费。",
+        "【主动设定送货上门】如需大件重物送货上门，可在菜鸟、顺丰、京东物流小程序内勾选“送货上门”偏好；若遇快递员未经同意擅自丢入收费快递柜且拒绝沟通，可先联系快递公司客服，仍未解决可拨打国家邮政局申诉电话 12305。",
+        "【外籍寄件实操】通过顺丰/京东等官方渠道下单上门揽收时，准备好未封口包裹（配合开箱验视）及本人有效护照原件（或五星卡）供快递员拍照/录入实名信息。"
+      ],
+      "actionable_steps_en": [
+        "[Format Chinese Address Accurately] Save your exact Chinese compound, building, unit, and apartment number (verified by your landlord/management) plus your 11-digit Chinese mobile number across e-commerce apps.",
+        "[Collect from Stations/Lockers] When you consent to pickup at Cainiao Post (菜鸟驿站) or Hive Box (丰巢) smart lockers, bring the pickup code sent via SMS/WeChat and collect within the posted free storage window to avoid overtime charges.",
+        "[Set Doorstep Preference] Configure 'doorstep delivery' preferences inside Cainiao, SF Express, or JD Logistics mini-programs; if a courier drops a parcel in a paid locker without consent, contact carrier support or escalate to the State Post Bureau hotline 12305.",
+        "[Sending Parcels with Passport] Leave outgoing parcels unsealed for mandatory courier inspection and present your original foreign passport (or Five-Star Card) for real-name registration."
+      ],
+      "pitfalls_or_warnings": [
+        "若因中文不通漏接快递员确认电话，部分快递员可能会默认将包裹暂存至小区菜鸟驿站；建议在常用外卖/电商备注栏预先写明简短中文指令（如“请放菜鸟驿站”或“请送货上门，谢谢”）。",
+        "寄送含锂电池电子产品、液体/化妆品或跨境包裹时，存在严格航空安检禁限寄规定，务必提前告知快递员物品明细。"
+      ],
+      "structured_facts": {
+        "delivery_consent_regulation": "《快递市场管理办法》（2024年3月1日施行）",
+        "real_name_sending_regulation": "《邮件快件实名收寄管理办法》（明确外国公民护照为法定有效证件）",
+        "unauthorized_locker_dropoff_permitted": false,
+        "free_locker_storage_mandated": true,
+        "postal_complaint_hotline": "12305",
+        "exact_locker_free_hours_by_operator": null
+      },
+      "sources": [
+        {
+          "url": "https://mzj.sh.gov.cn/lnb-xw/20250225/8340d748d0a6485591d8062412f28f02.html",
+          "publisher": "上海市民政局官网（政策普法）",
+          "tier": "S1",
+          "excerpt": "明确2024年3月1日起施行的新修订《快递市场管理办法》禁止快递企业未经用户同意擅自将快件投递至智能快件箱或快递服务站。"
+        },
+        {
+          "url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/201903/t20190318_146252.html",
+          "publisher": "中华人民共和国司法部官网（《邮件快件实名收寄管理办法》全文）",
+          "tier": "S1",
+          "excerpt": "第三条明确外国公民护照属于交寄邮件、快件时法定认可的有效身份证件。"
+        },
+        {
+          "url": "https://sc.spb.gov.cn/scsyzglj/c105463/c105469/202603/39a1a6525b6f4af6b8aced002aceb397.shtml",
+          "publisher": "四川省邮政管理局官网（2026年3月）",
+          "tier": "S1",
+          "excerpt": "官方重申智能快件箱投递须征得收件人同意且在合理保管期限内不得向收件人收费。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "exact_locker_free_hours_by_operator"
+      ]
+    },
+    {
+      "id": "living.housing.municipal-waste-sorting-shanghai-beijing",
+      "domain": "living_and_expat_ops",
+      "subtopic": "municipal_waste_sorting_rules",
+      "cities": [
+        "shanghai",
+        "beijing",
+        "guangzhou",
+        "shenzhen",
+        "hangzhou",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "重点城市社区生活垃圾“四分类”法定规范：上海（干/湿垃圾）与北京（厨余/其他垃圾）实操对照",
+      "title_en": "Municipal 4-Category Household Waste Sorting: Shanghai vs. Beijing Terms, Drop-Off Hours & Bulky Waste",
+      "summary_zh": "上海、北京及各大重点城市均已通过地方性法规全面实行生活垃圾强制“四分类”制度，明确居民个人是分类投放的法定责任主体，混投拒不改正者可面临行政罚款。核心差异在于名称：上海划分为**可回收物、有害垃圾、湿垃圾（易腐）、干垃圾（其他）**，且多数小区实行定时定点投放（早晚固定时段开放投放点，湿垃圾需破袋倒出）；北京（及广深杭蓉等多数城市）划分为**可回收物、有害垃圾、厨余垃圾、其他垃圾**。大件废旧家具与装修垃圾严禁投入普通生活垃圾桶，须联系小区物业指定清运。",
+      "summary_en": "Shanghai, Beijing, and other major Chinese cities enforce mandatory 4-category household waste sorting by local statute, holding individual residents legally responsible (with fines for repeated non-compliance). Naming differs slightly: Shanghai uses **Recyclables (可回收物), Hazardous Waste (有害垃圾), Wet/Perishable Waste (湿垃圾), and Dry/Residual Waste (干垃圾)**—with many compounds enforcing fixed morning/evening drop-off hours and requiring wet-waste bags to be emptied out. Beijing (and most other major cities) uses **Recyclables, Hazardous Waste, Kitchen Waste (厨余垃圾), and Other Waste (其他垃圾)**. Bulky furniture and renovation debris must never be left in regular bins—arrange pickup through compound property management.",
+      "applicability": {
+        "who": "在中国主要城市居民小区长期居住的外籍居民",
+        "when": "日常居家生活垃圾投放及搬家/添置家具处理大件废弃物时",
+        "conditions": [
+          "上海许多住宅小区执行“定时定点”投放制（例如早 07:00–09:00、晚 18:00–20:00，具体以所在小区垃圾厢房公告牌为准），非投放时段厢房可能锁闭（部分小区另设 24 小时误时投放点）",
+          "投放湿垃圾/厨余垃圾时，通常须将厨余倒进湿垃圾/厨余桶，把沾油塑料袋投入干垃圾/其他垃圾桶（“破袋投放”）"
+        ],
+        "limitations": [
+          "具体小区垃圾投放开放时刻表、误时投放点位置及大件垃圾预约清运收费由各小区物业/居委会制定公布"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入住首日实地查看小区垃圾分类厢房/投放点位置，并拍下公告牌上的开放时段表（尤其在上海居住时）。",
+        "在厨房准备至少两个垃圾桶：一个装湿垃圾/厨余垃圾（剩菜、果皮、菜叶、花卉），一个装干垃圾/其他垃圾（污染纸巾、外卖餐盒、破袋后的塑料袋、宠物粪便/猫砂），另备纸箱收集纸板、塑料瓶、金属罐等可回收物。",
+        "废电池（含钮扣/充电电池）、过期药品、废灯管及油漆罐务必单独存放并投入红色“有害垃圾”桶。",
+        "搬家丢弃旧床垫、沙发、电器等大件物品或纸箱堆积时，直接联系小区物业指定大件暂存点或预约再生资源回收上门，切勿随意堆放在楼道消防通道。"
+      ],
+      "actionable_steps_en": [
+        "On move-in day, locate your compound's waste station and photograph the posted drop-off schedule (crucial in Shanghai compounds with fixed morning/evening windows).",
+        "Keep at least two kitchen bins—one for Wet/Kitchen waste (food scraps, peels, plants) and one for Dry/Other waste (soiled napkins, takeout boxes, emptied plastic bags, cat litter)—plus a dedicated stack for clean recyclables (cardboard, bottles, cans).",
+        "Isolate hazardous waste (rechargeable/button batteries, expired medicines, fluorescent bulbs, paint cans) and place them strictly in the red Hazardous Waste bin.",
+        "For bulky furniture, mattresses, or old appliances, contact compound property management (物业) for designated bulky-waste disposal or recycling pickup—never leave them in hallways or stairwells."
+      ],
+      "pitfalls_or_warnings": [
+        "外卖吃剩的奶茶/汤面务必先倒掉液体、将食物残渣归湿/厨余垃圾，清洗或沥干后的塑料杯/饭盒再按干垃圾或可回收物投放。",
+        "快递纸箱切忌整箱堵在消防楼梯间，既违反垃圾分类规定又触犯高层消防安全红线。"
+      ],
+      "structured_facts": {
+        "shanghai_four_categories": [
+          "可回收物 (Recyclables)",
+          "有害垃圾 (Hazardous Waste)",
+          "湿垃圾 (Wet / Household Food Waste)",
+          "干垃圾 (Dry / Residual Waste)"
+        ],
+        "beijing_four_categories": [
+          "可回收物 (Recyclables)",
+          "有害垃圾 (Hazardous Waste)",
+          "厨余垃圾 (Kitchen Waste)",
+          "其他垃圾 (Other Waste)"
+        ],
+        "compound_dropoff_hours": null,
+        "bulky_waste_in_regular_bins_allowed": false
+      },
+      "sources": [
+        {
+          "url": "https://www.jgj.sh.gov.cn/xxgk/zcwj/ggjgjn/20240603/d34c7a3d746e4673a0f397c0a2227112.html",
+          "publisher": "上海市机关事务管理局官网（《上海市生活垃圾管理条例》分类标准）",
+          "tier": "S1",
+          "excerpt": "官方列明《上海市生活垃圾管理条例》第四条可回收物、有害垃圾、湿垃圾、干垃圾四分类定义。"
+        },
+        {
+          "url": "https://www.bjrd.gov.cn/rdzl/dfxfgdxb/202102/P020210223582263658752.pdf",
+          "publisher": "北京市人大常委会官网（《北京市生活垃圾管理条例》全文）",
+          "tier": "S1",
+          "excerpt": "第三十四条明确北京市生活垃圾厨余垃圾、可回收物、有害垃圾、其他垃圾四分类投放规范及个人责任主体。"
+        },
+        {
+          "url": "https://www.beijing.gov.cn/ywdt/gzdt/201911/t20191128_1828054.html",
+          "publisher": "北京市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "官方发布北京市生活垃圾四分类执行要求与违法惩戒机制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "compound_dropoff_hours"
+      ]
+    },
+    {
+      "id": "living.housing.rental-fapiao-for-tax-exemption",
+      "domain": "living_and_expat_ops",
+      "subtopic": "residential_lease_fapiao_tax",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍租房开具正规《房屋租赁发票》实务与个人出租住房税费口径（对接免税房补）",
+      "title_en": "Issuing Official Residential Rental Invoices (Fapiao) for Expat Tax-Exempt Housing Allowances",
+      "summary_zh": "依据财政部、税务总局公告 2023 年第 29 号，外籍个人在 2027 年 12 月 31 日前选择享受免税住房补贴优惠的，必须向雇主提供正规有效的《房屋租赁发票》（数电票或税务代开发票）作为实报实销凭据。依据国家税务总局现行规定，自然人出租住房代开发票享有显著税费优惠：月租金分摊不超过 10 万元免征增值税及附加税费、房产税享优惠减征、个人出租住房个税暂减按 10%（且免征印花税及城镇土地使用税），多地综合征收率通常远低于商业发票（具体以当地税务局核定为准）。核心实务原则是在**签租房合同前**即书面谈妥是否开票及税费承担方。",
+      "summary_en": "Under MOF/SAT Announcement 2023 No. 29 (valid through Dec 31, 2027), expats claiming tax-exempt housing allowances must submit official residential rental fapiao (electronic or tax-bureau-issued invoices) to their employer. Under SAT rules, individuals leasing residential property benefit from preferential tax rates—including VAT/surcharge exemption when amortized monthly rent does not exceed CNY 100,000, preferential property tax reduction, reduced 10% IIT rate on residential rental income, and exemption from stamp duty and urban land use tax. Crucially, tenants must negotiate fapiao issuance and tax cost allocation in writing **before** signing the lease.",
+      "applicability": {
+        "who": "雇佣合同包含“实报实销免税住房补贴”并需向公司财务提交正式租房发票的外籍员工",
+        "when": "看房议价及签署租赁合同前（最关键），以及每月/每季支付房租后代开发票时",
+        "conditions": [
+          "向个人房东租房通常须通过当地电子税务局、办税服务厅或街道网格代开点凭租赁合同、房产证及双方身份证件申请代开正规住房租赁发票",
+          "租赁发票抬头应按雇主财务合规要求填写（部分公司要求开具至个人姓名，部分要求核对合同与付款人一致，开票前务必先向雇主 HR/财务确认精确抬头与备注格式）"
+        ],
+        "limitations": [
+          "各地税务机关对自然人出租住房适用综合征收率（如 2.5%–5% 区间）或分税种核定口径存在地区差异，具体税率须以房产所在地 12366 税务热线或主管税务机关最新公告为准；本条目不构成税务或法律意见"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【先问雇主财务】租房前向公司 HR/财务确认免税房补报销的精确票据规范：抬头写个人还是公司、是否接受数电票 PDF、每季开一张还是每月开一张。",
+        "【签约前谈妥开票税费】向房东明确提出需要正规《房屋租赁发票》，并将“房东配合提供产权证/身份证办理税务代开”以及“开票税费由哪一方承担（或租金含税/不含税）”白纸黑字写入租赁合同补充条款。",
+        "【走正规税务代开】通过房屋所在省市电子税务局线上自然人代开模块、办税服务厅或街道便民代开窗口提交租赁合同、不动产权证与双方证件办理代开，直接核验数电票真伪并按时提交给公司财务。",
+        "【核对免税冲突】如已通过租房发票享受免税住房补贴，切勿在同一纳税年度再在“个人所得税”APP 申报住房租金专项附加扣除。"
+      ],
+      "actionable_steps_en": [
+        "[Confirm Employer Finance Rules First] Ask your HR/finance team for exact fapiao rules: payee title (employee name vs. company), digital fapiao (数电票) acceptance, and quarterly vs. monthly billing cadence.",
+        "[Negotiate Tax Burden Before Signing] Inform the landlord upfront that you need official residential lease fapiao, and write both landlord cooperation (supplying ID/deed copies) and who pays the fapiao tax into the signed lease.",
+        "[Issue via Official Tax Channels] Apply via the provincial Electronic Tax Bureau's individual proxy-invoicing portal, local tax hall, or authorized sub-district tax counter using the lease, property deed, and IDs.",
+        "[Prevent Double-Dipping] Do not also claim the standard Housing Rent Special Additional Deduction in the IIT app during the same tax year."
+      ],
+      "pitfalls_or_warnings": [
+        "个人房东报价通常默认为“不含税实收租金”，若签约时不提开票、入住后才要求开发票，房东常拒绝配合或要求租客另付税点，甚至导致公司免税房补无法落地。",
+        "严禁在网上找非法“代开假租房发票”中介——税务系统与企业入账全链路核查数电票真实性，假票将直接导致税款补缴、滞纳金甚至企业解雇风险。"
+      ],
+      "structured_facts": {
+        "vat_exemption_threshold_monthly_rent_cny": 100000,
+        "personal_residential_rental_iit_rate": "暂减按10%（依法扣除法定费用后计征）",
+        "stamp_duty_exempt_for_personal_housing_lease": true,
+        "local_composite_tax_rate_percent": null,
+        "disclaimer": "仅作税务实务信息参考，具体征收率以房产所在地主管税务机关为准，不构成税务或法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://tianjin.chinatax.gov.cn/11200000000/0300/030005/20200729152821487.shtml",
+          "publisher": "国家税务总局天津市税务局官网",
+          "tier": "S1",
+          "excerpt": "官方明确个人出租住房增值税减按1.5%及月租金10万元以下免征、房产税4%优惠、个税暂减按10%及免征印花税和城镇土地使用税。"
+        },
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/zjfg/2023-08/29/content_abcee2d8f5ff4ee299ed260ac29da1cf.shtml",
+          "publisher": "国家税务总局广东省税务局官网（2023年第29号公告）",
+          "tier": "S1",
+          "excerpt": "明确外籍个人住房补贴免税优惠延续至2027年12月31日，且须以非现金或实报实销合规凭证取得。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "local_composite_tax_rate_percent"
+      ]
+    },
+    {
+      "id": "living.housing.renting-pitfalls-second-landlords-and-deposits",
+      "domain": "living_and_expat_ops",
+      "subtopic": "renting_pitfalls_second_landlords_community",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍社区租房避坑实操：识别无权转租“二房东”、远程看房骗局与退房保押金铁律",
+      "title_en": "Expat Renting Pitfalls: Spotting Unauthorized Sub-Landlords ('二房东'), Overseas Deposit Scams & Protecting Your Deposit",
+      "summary_zh": "【社区实操经验，非官方规则】根据在华外籍常住者（Reddit `r/chinalife` 社区）大量实战教训总结，外籍租房最高频的三大资金风险是：① 未经产权人书面同意擅自转租的“二房东”（一旦二房东卷款跑路或拖欠大房东租金，真实业主有权清房）；② 抵华前仅凭精美网图在微信群远程转账支付大额租金/押金遭遇虚假房源或“货不对板”；③ 入住时未拍照留证且退租未当面验收，导致房东以旧损克扣 1–2 个月押金。",
+      "summary_en": "[Community practical experience, not official policy] Across r/chinalife expat discussions, the three biggest financial traps in Chinese apartment rentals are: (1) unauthorized sub-landlords ('二房东') who lack the owner's written permission to sublet—risking eviction if they default on the primary owner; (2) wiring large deposits or multi-month rent from abroad based solely on staged WeChat photos before viewing the unit in person; and (3) losing a 1–2 month security deposit at move-out because pre-existing wear was never photographed on move-in day.",
+      "applicability": {
+        "who": "首次来华租房或计划换租个人公寓的外籍常住人士",
+        "when": "抵华前找房阶段、线下看房签约及退租交房验收全过程",
+        "conditions": [
+          "抵华前先预订 1–2 周正规酒店或短期服务式公寓过渡，抵达后再亲自实地看房签约是最稳妥的行业常识",
+          "任何声称“先交全款锁房，到了不满意再退”的微信个人中介均属高危信号"
+        ],
+        "limitations": [
+          "本条目为外籍社区风险经验归纳（S3），仅作实操避坑参考，不构成法律代理或平台背书"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【绝不盲打大额跨境定金】抵华前绝不向陌生个人微信或境外账户转账数个月房租；抵达城市实地走进房间、实测水压/空调/隔音与周边环境后再签正式合同。",
+        "【严查“红本”与转租链】要求面对面核验“房东身份证 + 不动产权证（俗称红本）”；如遇二房东或包租公司，必须查验其与产权人的原合同、转租授权书及付款期限（避免二房东只交了一季却收你一年房租）。",
+        "【入住全屋高清录像】接过钥匙当天、搬入行李之前，用手机带时间戳慢速拍下全屋视频（墙面划痕、地板起翘、家电型号与瑕疵、沙发污渍、水电表读数）并微信发给房东/中介留存作为双方认可的初始状态证据。",
+        "【退租当面验收结清】搬离前彻底清洁房屋、结清最后一期水电燃气并保留截屏，约房东现场验收交钥匙并要求书面/微信确认房屋无损及明确退押日期。"
+      ],
+      "actionable_steps_en": [
+        "[Never Wire Large Rent Sight Unseen] Book 1–2 weeks at a hotel upon arrival and inspect apartments in person (water pressure, AC, street noise, natural light) before committing to a long-term lease.",
+        "[Verify the 'Red Book' & Sublease Chain] Match the landlord's national ID directly against the Property Ownership Certificate; if dealing with a sub-landlord, inspect the master lease, written sublease authorization, and payment schedule.",
+        "[Shoot a Move-In Video Walkthrough] On key-handover day before unpacking, film every wall, floor scratch, appliance flaw, stain, and utility meter with timestamps and send the footage in your landlord/agent WeChat thread as baseline evidence.",
+        "[Conduct an In-Person Move-Out Inspection] Deep-clean the unit, settle final utility bills with screenshots, and meet the landlord on site to hand over keys and obtain written/WeChat confirmation of the deposit refund date."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在未获房东书面同意的情况下“用最后两个月不交房租来抵扣押金”——这通常直接违反合同支付条款，反而容易给房东提供合法索赔违约金的把柄。",
+        "看房时若遇到价格明显低于同小区市场价 20% 以上且催促“今天必须一次性年付”的房源，大概率涉及资金链紧张的“高收低出”长租中介或骗局。"
+      ],
+      "structured_facts": {
+        "is_official_policy": false,
+        "typical_upfront_cash_buffer_months": "通常需准备约4-5个月租金当量（如押一付三或押二付三加中介费，因城市与平台而异）",
+        "sight_unseen_large_transfer_recommended": false,
+        "average_deposit_dispute_rate": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1nhe7cv/how_do_i_know_the_landlord_is_legit_and_not_just/",
+          "publisher": "Reddit r/chinalife（外籍常住社区实操讨论）",
+          "tier": "S3",
+          "excerpt": "外籍租客分享如何核验“红本”房产证与房东身份证、辨别无权转租二房东及避免盲付大额定金的实战经验。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/17wja0g/apartment_lease_terms/",
+          "publisher": "Reddit r/chinalife（外籍常住社区实操讨论）",
+          "tier": "S3",
+          "excerpt": "社区用户讨论中国常见一年期租约、1-2个月押金结构、提前解约成本及合同维修条款注意事项。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "average_deposit_dispute_rate"
+      ]
+    },
+    {
+      "id": "living.housing.brokerage-fees-and-agency-platforms",
+      "domain": "living_and_expat_ops",
+      "subtopic": "rental_agencies_and_upfront_cashflow_community",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "hangzhou",
+        "chengdu"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍社区租房初期现金流与中介渠道实操：链家/自如等常见模式与首期资金准备",
+      "title_en": "Expat Community Guide: Rental Agencies, Brokerage Fee Norms & First-Month Upfront Cash Flow",
+      "summary_zh": "【社区实操经验，非官方定价或商业推荐】根据外籍常住社区（Reddit `r/chinalife`）经验分享，刚抵华租房最易低估的是首期一次性资金占用：在传统房产中介模式（如大型连锁品牌链家/贝壳及本地持牌中介）下，常见首期支付结构为“押一付三”或“押二付三”另加中介服务费（各城市习惯不同，如部分城市租客承担 1 个月租金佣金、部分城市为房东与租客各付 35%–50%，且均可协商），首日往往需备足相当于 4–5 个月租金的流动资金；而品牌长租公寓平台（如自如等）多采用月付/季付加 1 个月押金、免传统中介费但含按月收取服务费的模式。",
+      "summary_en": "[Community practical experience; not official tariffs or commercial endorsement] Expats on r/chinalife frequently warn newcomers not to underestimate upfront rental cash flow in China. Through traditional licensed brokerages (such as Lianjia/Beike or local agencies), standard move-in costs often require **3 months' rent upfront + 1–2 months' security deposit + an agency commission** (commonly up to 1 month's rent or split with the landlord depending on the city and negotiation)—totaling 4–5 months' rent on day one. Managed long-term apartment platforms (such as Ziroom) often allow lower upfront outlays (e.g., 1 month deposit + monthly/quarterly rent with a recurring monthly service fee instead of an upfront broker fee).",
+      "applicability": {
+        "who": "初抵中国一二线城市规划租房预算与挑选找房渠道的外籍新居民",
+        "when": "抵华前准备初始过渡资金及抵华首两周看房比价阶段",
+        "conditions": [
+          "刚入职首月尚未发薪时，需提前确保海外银行卡取现/跨境汇入或雇主安家预支款足以覆盖 4–5 个月租金当量",
+          "中介费属于市场调节价，不存在全国强制统一费率，务必在看房前问清收费比例并开具正规中介服务发票"
+        ],
+        "limitations": [
+          "本条目为社区市场经验汇总（S3），对所有中介与租赁平台保持严格商业中立，无任何商业合作或利益倾斜；具体佣金比例、服务费率与付款方式以各机构签约公示为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【预留首期现金缓冲】赴华前按目标月租金的 5 倍预留租房启动资金（含 1–2 周过渡酒店、押金、首季房租及可能产生的中介费），并提前确认雇主是否提供入职安家费或免息租房借款。",
+        "【交叉比价正规渠道】优先选择具备真房源核验体系的大型持牌连锁中介门店、正规品牌长租公寓或合规涉外租房社区，警惕网上刻意使用“照骗”低价引流的非持牌个人微商中介。",
+        "【明确佣金与服务清单】在签署居间服务协议前，书面确认中介费金额、由谁承担、是否包含协助办理 24 小时住宿登记和物业交割，以及若合同未签成是否全额退还意向金。",
+        "【查验资金流向】响应《住房租赁条例》要求，租金与押金尽量直接支付给经核验的产权房东本人或纳入监管的托管专户，中介仅收取约定的居间佣金。"
+      ],
+      "actionable_steps_en": [
+        "[Budget ~5x Monthly Rent Upfront] Prepare roughly 5 months' rent equivalent in accessible funds before arriving (covering temporary hotel stay, 1–2 month deposit, 3 months' rent, and possible broker commission), and ask if your employer offers a relocation advance.",
+        "[Compare Licensed Channels] Cross-check listings across established licensed brokerage chains, managed apartment platforms, and verified expat housing communities—watching out for bait-and-switch fake listings on informal chat groups.",
+        "[Confirm Commission & Services in Writing] Before signing an agency agreement, clarify the exact brokerage fee, whether it is negotiable/split, whether it includes move-in handover and police registration assistance, and refund rules for any holding fee.",
+        "[Pay Rent Directly to Verified Owner] Following Decree 812 principles, pay rent and deposit directly to the verified property owner or a regulated escrow account—only pay the agreed commission to the broker."
+      ],
+      "pitfalls_or_warnings": [
+        "部分涉外英文中介虽沟通省心，但对同一套小区房源的挂牌租金或佣金报价可能显著高于本地中文中介，建议让懂中文的同事或朋友在主流平台同步比价后再谈价。",
+        "使用托管类长租平台时，务必看清合同中“按月加收服务费（常约 8%–10%）”及提前退租扣款条款，避免被表面免中介费误导。"
+      ],
+      "structured_facts": {
+        "is_official_policy": false,
+        "commercial_neutrality": true,
+        "common_initial_cash_outlay_months_rent": "约4至5个月租金当量（传统季付+押金+中介费模式）",
+        "city_exact_broker_fee_percent": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1i2elts/how_much_money_to_bring_for_first_6_weeks_in/",
+          "publisher": "Reddit r/chinalife（外籍新居民抵华预算实测讨论）",
+          "tier": "S3",
+          "excerpt": "外籍社区汇总初抵中国前6周租房常见首期支出（押一付三加中介费约需准备4-5个月租金资金）。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1imonoe/cost_of_moving_to_china/",
+          "publisher": "Reddit r/chinalife（外籍常住社区搬迁成本讨论）",
+          "tier": "S3",
+          "excerpt": "社区成员对比传统房产中介佣金惯例与自如等长租平台押金/付款方式差异。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "city_exact_broker_fee_percent"
+      ]
+    },
+    {
+      "id": "living.housing.compound-access-facial-recognition-rights-2025",
+      "domain": "living_and_expat_ops",
+      "subtopic": "compound_gate_facial_recognition_ban_2025",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "小区门禁严禁“强制刷脸”新规（2025年6月1日施行）与外籍住户替代通行权",
+      "title_en": "Ban on Mandatory Facial Recognition at Residential Gates (Effective June 1, 2025) & Alternative Access Rights",
+      "summary_zh": "依据国家互联网信息办公室与公安部联合公布的《人脸识别技术应用安全管理办法》（2025 年 6 月 1 日起正式施行）第十条明确规定：“实现相同目的或者达到同等业务要求，存在其他非人脸识别技术方式的，**不得将人脸识别技术作为唯一验证方式**。”自 2025 年 6 月 1 日起，住宅小区物业严禁以“不刷脸就不让进”强迫业主或外籍租客录入人脸信息；住户若不愿刷脸或因外国护照暂未适配物业小程序人脸采集，依法有权要求物业提供实体门禁卡、密码、蓝牙或钥匙等合理替代通行方式。",
+      "summary_en": "Under Article 10 of the Security Management Measures for the Application of Facial Recognition Technology—jointly issued by the Cyberspace Administration of China (CAC) and the Ministry of Public Security, effective **June 1, 2025**—where non-biometric methods can achieve the same purpose, **facial recognition MUST NOT be used as the sole verification method**. Residential compound property managers can no longer force residents or foreign tenants to register facial scans for gate entry; residents who decline biometrics—or whose foreign passports do not integrate smoothly with local gate mini-programs—have a statutory right to alternative entry methods such as physical IC keycards, PIN codes, Bluetooth, or keys.",
+      "applicability": {
+        "who": "居住在中国内地封闭式住宅小区（小区/公寓）的所有业主及外籍承租人",
+        "when": "2025 年 6 月 1 日起持续生效",
+        "conditions": [
+          "物业基于个人同意采集人脸信息的，必须显著告知处理目的、期限并取得住户自愿、明确的“单独同意”，不得通过一揽子入住协议捆绑强迫同意",
+          "外籍住户入住办理门禁通行时，可凭租房合同、护照及临时住宿登记表直接向物业申请实体门禁卡/电梯梯控卡"
+        ],
+        "limitations": [
+          "部分小区发放额外实体门禁卡可能会收取合理工本费（通常 10–30 元/张，具体以物业公示标准为准），应索取收据并在退租时按约交还房东"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入住交房当天，向房东或物业明确领取并测试足量的单元门实体门禁卡、小区大门卡及电梯梯控卡（如有）。",
+        "若小区物业小程序要求实名绑定人脸但仅支持中国居民身份证导致外籍护照无法注册，或您本人不愿提供生物识别信息，礼貌向物业说明依据 2025 年 6 月施行的《人脸识别技术应用安全管理办法》第十条申请配备实体门禁卡或密码/二维码通行权限。",
+        "同时将小区物业前台或楼栋管家微信加入联系人，用于报修公共设施、预约大件垃圾清运、接收停水停电及供暖通知。",
+        "若物业坚持违规“强制刷脸”且拒绝提供任何替代通行手段，可留存沟通记录向当地 12345 市民热线或网信/公安部门反映。"
+      ],
+      "actionable_steps_en": [
+        "On key-handover day, collect and test physical IC keycards for the main compound gate, building door, and elevator control (if applicable).",
+        "If the compound's facial-recognition mini-program only accepts PRC IDs or you prefer not to submit biometric data, cite Article 10 of the June 2025 Facial Recognition Measures and request physical IC keycards, PIN codes, or QR entry instead.",
+        "Add your compound property management (物业) WeChat contact to receive outage/heating notices, arrange public-area repairs, and schedule bulky-waste disposal.",
+        "If property management unlawfully refuses non-biometric entry alternatives, document the refusal and report it via the local 12345 municipal hotline."
+      ],
+      "pitfalls_or_warnings": [
+        "部分高端或新建小区电梯采用“一梯一卡”分楼层刷卡机制，搬家当日若未向房东拿齐梯控卡，外卖员和搬家师傅均无法乘梯上楼，交接钥匙时务必现场刷卡实测！",
+        "室内电器/水管维修一般归房东负责而非物业免费维修；如物业上门修室内设施通常会按公示价目表另收人工材料费，维修前先获房东确认以免费用争议。"
+      ],
+      "structured_facts": {
+        "regulation_name": "《人脸识别技术应用安全管理办法》（国家网信办、公安部联合公布）",
+        "effective_date": "2025-06-01",
+        "facial_recognition_as_sole_gate_method_prohibited": true,
+        "separate_explicit_consent_required": true,
+        "physical_keycard_fee_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.cac.gov.cn/2025-03/21/c_1744174262156096.htm",
+          "publisher": "中共中央网络安全和信息化委员会办公室（国家网信办）官网",
+          "tier": "S1",
+          "excerpt": "官方公布《人脸识别技术应用安全管理办法》自2025年6月1日起施行，第十条禁止将人脸识别作为唯一验证方式，须提供非人脸识别替代方式。"
+        },
+        {
+          "url": "https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzbmgz/202511/t20251106_527618.html",
+          "publisher": "中华人民共和国司法部官网（部门规章库）",
+          "tier": "S1",
+          "excerpt": "官方收录《人脸识别技术应用安全管理办法》全文，明确单独同意与替代验证权益。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "physical_keycard_fee_cny"
+      ]
+    },
+    {
+      "id": "living.housing.property-management-and-seasonal-living-ops",
+      "domain": "living_and_expat_ops",
+      "subtopic": "wuye_repairs_and_heating_community",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍社区居家运维实操：物业费归属、室内报修对接及南北方冬季供暖/除湿差异",
+      "title_en": "Expat Home-Ops Tips: Property Management ('Wuye'), Repair Coordination & North vs. South Heating Realities",
+      "summary_zh": "【社区实操经验，非官方规定】根据外籍常住者（Reddit `r/chinalife` 等社区）日常居住经验，中国商品房小区物业（`物业`）负责公共区域保洁、安保与公区设施，而室内家电故障（空调、热水器、洗衣机、下水道）原则上须第一时间联系房东或中介而非直接找物业免费维修；物业费通常由房东承担（须以合同书面约定为准）。同时，中国南北方冬季采暖差异巨大：北方城市（如北京）普遍配集中市政供暖（暖气费归属须在签约前明确），而秦岭—淮河以南（上海、杭州、成都、广深）大多无集中供暖，冬季室内湿冷且多靠分体空调/自装地暖或电暖器，看房时务必关注朝向、双层隔热玻璃与空调制热效率。",
+      "summary_en": "[Community practical experience, not official policy] Based on expat living reports on r/chinalife, residential compound management ('物业' / wuye) maintains communal grounds, security, and garbage, whereas inside-the-unit appliance or plumbing repairs should generally be escalated to your landlord or broker first (and clarify upfront who pays the monthly wuye fee—commonly the landlord unless contracted otherwise). Expats also highlight China's sharp North-vs-South winter divide: northern cities like Beijing feature central municipal heating (clarify who pays the annual heating fee in the lease), whereas cities south of the Yangtze (Shanghai, Hangzhou, Chengdu, Guangzhou, Shenzhen) typically lack central heating, making insulation, double-glazed windows, and efficient HVAC/dehumidification critical when choosing an apartment.",
+      "applicability": {
+        "who": "计划在中国北方或南方城市长期租房居住的外籍常住人士",
+        "when": "选房签约评估及四季日常居家维护期间",
+        "conditions": [
+          "物业费、北方集中供暖费（暖气费）和车位费由房东还是租客承担并无全国统一法定分配，必须以租赁合同明确约定为准",
+          "语言沟通不便时，借助微信文字消息（配合实时翻译）与房东或楼栋管家沟通维修最易留痕且减少误解"
+        ],
+        "limitations": [
+          "本条目为外籍常住社区生活经验汇总（S3），不代表各地物业服务统一收费标准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "签约前逐项书面勾清三笔附加费归属：① 物业管理费；② 北方冬季集中供暖费（如适用）；③ 地下车库月租车位费（如有车）。",
+        "遇室内空调不制冷/制热、漏水、热水器故障时，第一时间拍短视频发送给房东并说明情况，征得房东同意后再预约品牌售后或由房东安排师傅上门（避免自行花高价找非官方维修后房东拒认账）。",
+        "在上海、杭州、成都等南方城市租房时，特别检查窗户隔音/气密性、主卧空调是否带高效制热、浴室是否带暖风浴霸以及房屋是否配独立地暖（注意独立燃气壁挂炉地暖冬季燃气费较高）。",
+        "夏季高湿梅雨季（江南及华南）及时清洗空调滤网并善用除湿功能或独立除湿机，防止墙面衣柜发霉引发退房押金纠纷。"
+      ],
+      "actionable_steps_en": [
+        "Clarify three recurring charges in writing before signing: (1) monthly property management (wuye) fee; (2) winter central heating fee in northern cities; and (3) parking fee if applicable.",
+        "When an indoor appliance or pipe fails, film a short video for your landlord first and get approval before calling a technician so repair costs are not disputed.",
+        "When apartment-hunting in southern cities (Shanghai, Hangzhou, Chengdu), inspect window sealing/double glazing, AC heating capacity, bathroom heaters, and whether gas-powered floor heating is installed (note higher winter gas bills).",
+        "In humid southern/coastal regions, clean AC filters and manage indoor humidity during rainy seasons to prevent mold damage that could trigger move-out deposit deductions."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在未通知房东的情况下擅自对出租房钻孔改造或丢弃原有旧家具，否则退房时可能面临高额恢复原状赔偿。",
+        "部分外籍租客因在北方租房未写明暖气费谁交，入冬供暖前突然收到数千元供暖催缴单引发争议——务必在合同费用明细栏逐项打勾！"
+      ],
+      "structured_facts": {
+        "is_official_policy": false,
+        "wuye_scope": "小区公共区域安保、保洁、绿化、垃圾清运与公区设施维护",
+        "indoor_repair_primary_contact": "房东或租赁合同约定的出租方/托管机构",
+        "typical_wuye_fee_per_sqm_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/17wja0g/apartment_lease_terms/",
+          "publisher": "Reddit r/chinalife（外籍常住社区讨论）",
+          "tier": "S3",
+          "excerpt": "外籍租客分享租赁合同中物业费、维修权责与押金条款的沟通与协商经验。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1nhe7cv/how_do_i_know_the_landlord_is_legit_and_not_just/",
+          "publisher": "Reddit r/chinalife（外籍常住社区讨论）",
+          "tier": "S3",
+          "excerpt": "外籍住户讨论看房核验及与房东/物业日常协同管理的常见实务要点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "typical_wuye_fee_per_sqm_cny"
+      ]
+    },
+    {
+      "id": "living.housing.emergency-home-utilities-and-safety",
+      "domain": "living_and_expat_ops",
+      "subtopic": "home_gas_leak_and_ebike_fire_safety",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "居家水电气突发应急规范（燃气泄漏处置与热线）及严禁电动自行车进楼入户充电法规",
+      "title_en": "Home Utility Emergencies (Gas Leak Protocol & Hotlines) & Strict Legal Ban on Indoor E-Bike Charging",
+      "summary_zh": "中国住宅小区对两类居家安全红线实行严格管控：一是**燃气泄漏应急处置**，如室内闻到臭鸡蛋味疑似燃气泄漏，须立即关闭表前总阀、轻手开窗通风，**严禁开关任何室内电器/灯具/抽油烟机、严禁在室内拨打手机或明火**，迅速撤至室外空旷安全处后拨打当地燃气抢修热线（如北京燃气 96777、上海燃气 962777）或 119 火警；供电故障统一拨打 95598。二是依据应急管理部令第 5 号《高层民用建筑消防安全管理规定》第 37 条与第 47 条，**严禁在高层民用建筑公共门厅、疏散走道、楼梯间、安全出口停放电动自行车或为其充电**，拒不改正的对非经营性个人处 500–1000 元罚款，对经营性主体处 2000–10000 元罚款。",
+      "summary_en": "Two strict residential safety rules apply across Mainland China: (1) **Gas Leak Protocol**—if you smell gas indoors, immediately shut off the main meter valve, gently open windows, **NEVER touch any light switch, exhaust fan, appliance, flame, or phone indoors**, evacuate outside to open air, and then call the municipal gas emergency line (e.g., Beijing Gas 96777, Shanghai Gas 962777) or Fire Emergency 119; power outages use 95598 nationwide. (2) **E-Bike Fire Safety Law**—under MEM Decree No. 5 (Articles 37 & 47), parking or charging electric bicycles/batteries in high-rise lobbies, hallways, stairwells, or emergency exits is strictly illegal, carrying fines of CNY 500–1,000 for individuals (and CNY 2,000–10,000 for commercial entities) who refuse to rectify.",
+      "applicability": {
+        "who": "所有在中国内地住宅公寓（尤其高层住宅与通管道天然气住房）居住的外籍居民",
+        "when": "全年日常居家及骑行电动自行车日常停放充电时",
+        "conditions": [
+          "入住通管道天然气的住房后，第一时间认清厨房燃气表前总阀门位置（顺管平行开、垂直关闭）及自闭阀状态",
+          "电动自行车与锂电池只能在小区室外独立集中充电棚/充电桩合规扫码充电，严禁推车进电梯或拆锂电池带回室内充电"
+        ],
+        "limitations": [
+          "燃气抢修专线号因城市燃气公司不同而异（如北京 96777、上海 962777），其他城市入住时请向物业确认本地燃气 24 小时抢修电话，紧急泄漏危险情况随时直接于室外拨打 119"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入住首周在手机通讯录存好应急号码：119（火警）、110（报警）、120（急救）、95598（国家电网/南方电网电力抢修）以及所在城市燃气抢修热线（北京 96777 / 上海 962777 / 其他城市向物业核实）。",
+        "熟悉厨房燃气总阀门与配电箱空气开关（断路器）位置；定期配合燃气公司穿制服人员（可致电官方热线核实工号）入户安检。",
+        "若闻到燃气异味：切阀 -> 开窗 -> 绝不碰任何电开关/手机 -> 人员撤至室外 -> 在室外拨打燃气抢修或 119。",
+        "如日常使用电动自行车（小电驴），务必停放并在小区室外专用集中充电棚充电，绝对不要将整车推进电梯或将电瓶拆回家中充电。"
+      ],
+      "actionable_steps_en": [
+        "Save core emergency numbers immediately upon move-in: 119 (Fire), 110 (Police), 120 (Ambulance), 95598 (Power Grid), and your city's 24/7 gas hotline (Beijing 96777, Shanghai 962777, or confirm locally with property management).",
+        "Locate your kitchen gas shutoff valve and apartment circuit breaker panel on day one, and cooperate with scheduled official gas safety inspections (verify inspector IDs via the official gas hotline if unsure).",
+        "If you suspect a gas leak: shut off the main valve -> open windows -> touch NO switches, appliances, or phones inside -> evacuate outside -> call gas emergency or 119 from outdoors.",
+        "If you own an e-bike, charge strictly at designated outdoor compound charging stations—never wheel e-bikes into elevators or bring lithium battery packs inside apartments to charge."
+      ],
+      "pitfalls_or_warnings": [
+        "在室内闻到煤气味时随手“打开抽油烟机排气”或“室内掏手机打电话”产生的微小电火花即可引爆高浓度燃气——这是最致命的错误反应，必须坚决避免！",
+        "部分高层小区电梯已安装电动自行车智能阻车摄像头，推车进梯会触发自动告警与停梯；带锂电池入户充电一旦起火将承担重大民事赔偿乃至刑事责任。"
+      ],
+      "structured_facts": {
+        "power_emergency_hotline": "95598",
+        "verified_gas_hotlines": {
+          "beijing": "96777",
+          "shanghai": "962777",
+          "other_cities": null
+        },
+        "national_fire_emergency": "119",
+        "ebike_fire_regulation": "《高层民用建筑消防安全管理规定》（应急管理部令第5号）第三十七条、第四十七条",
+        "ebike_non_commercial_fine_cny": "500至1000元（拒不改正）"
+      },
+      "sources": [
+        {
+          "url": "https://www.bjmtg.gov.cn/bjmtg/c102943/202211/e8b96920fbdb4326b18e71fede052beb.shtml",
+          "publisher": "北京市门头沟区人民政府官网",
+          "tier": "S1",
+          "excerpt": "官方发布燃气泄漏切阀、通风、严禁触碰电器/拨打电话、室外拨打北京燃气 96777 或 119 应急指南。"
+        },
+        {
+          "url": "https://zwdt.sh.gov.cn/govPortals/bsfw/item/02331d3a-d52d-45de-a42c-797b9a299f39",
+          "publisher": "上海市“一网通办”门户",
+          "tier": "S1",
+          "excerpt": "官方明确上海燃气应急抢修服务热线 962777 及室内燃气泄漏处置安全须知。"
+        },
+        {
+          "url": "https://www.mem.gov.cn/gk/tzgg/yjglbgg/202205/P020220526546867416618.pdf",
+          "publisher": "中华人民共和国应急管理部官网（应急管理部令第5号全文）",
+          "tier": "S1",
+          "excerpt": "第三十七条与第四十七条严禁在高层民用建筑公共门厅、疏散走道、楼梯间、安全出口停放或充电电动自行车，并规定罚款标准。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_gas_hotlines.other_cities"
+      ]
+    }
+  ]
+}

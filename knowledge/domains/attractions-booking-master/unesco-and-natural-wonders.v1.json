@@ -1,0 +1,1915 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "kb20-unesco-and-natural-wonders",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "booking_rules.nature.mogao-caves-tickets-abc",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "dunhuang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "莫高窟 A类/B类（应急）/C类门票外籍护照官方实名预约规则",
+      "title_en": "Mogao Caves (Dunhuang) Type A/B/Emergency Official Foreign Passport Booking Rules",
+      "summary_zh": "莫高窟实行全网官方实名分时预约，未授权任何第三方代理。A类常规票（旺季238元，含两部数字电影+8个实体窟）可提前30天预约；B类应急票（100元，4个实体窟、不含数字电影）在A类票售罄后视客流启动。外籍护照须通过「莫高窟参观预约网」英文Ticket Booking专区预约，当日提前30分钟携护照原件先赴数字展示中心核验换单，切勿直奔崖壁窟区。",
+      "summary_en": "Mogao Caves uses mandatory official-only real-name timed booking (no authorized third-party agents). Type A regular tickets (238 CNY peak: 2 digital films + 8 caves) open up to 30 days ahead; Type B emergency tickets (100 CNY: 4 caves, no films) release when Type A sells out. Foreign passport holders book via the official '莫高窟参观预约网' Ticket Booking portal and must arrive at the Digital Exhibition Center (not the cave cliff) 30 minutes early with original passports.",
+      "applicability": {
+        "who": "所有散客及持外籍护照/港澳台证件入境旅客",
+        "when": "全年开放（旺季4-11月客流极高，淡季12月1日-次年3月31日余票较宽裕；遇强沙尘或暴雨可能临时闭窟并全额退票）",
+        "conditions": [
+          "仅通过官网 mgk.org.cn 或官方微信服务号/小程序「莫高窟参观预约网」实名预约",
+          "外籍护照通过官方微信服务号菜单「预约购票 -> Ticket Booking」通道注册购票",
+          "参观当日须携带购票所用护照原件，人、证、票一致"
+        ],
+        "limitations": [
+          "莫高窟崖壁窟区不设售票处与游客停车场，必须先到阳关东路8899号数字展示中心核验换取购票信息单并乘摆渡车入窟",
+          "淡旺季票价及每日精确放票时刻以官方系统实时公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "旺季（尤其7-10月）务必提前30天关注「莫高窟参观预约网」官方微信服务号或 mgk.org.cn 抢订 A 类正常参观票。",
+        "外籍旅客在「莫高窟参观预约网」菜单进入「Ticket Booking」专区，用护照信息完成实名注册与支付。",
+        "若 A 类票售罄，留意官方启动的 B 类应急参观票（仅4个实体窟+往返交通车，无数字电影）。",
+        "参观当日比预约时段提前至少30分钟携带护照原件抵达莫高窟数字展示中心办理核验、观影及乘车。"
+      ],
+      "actionable_steps_en": [
+        "For peak season (especially Jul-Oct), book Type A regular tickets 30 days ahead via the official '莫高窟参观预约网' WeChat service account or mgk.org.cn.",
+        "Foreign passport holders should select 'Ticket Booking' under the official WeChat menu to register and pay with passport details.",
+        "If Type A is sold out, watch for official Type B emergency tickets (4 caves + shuttle bus, no digital films).",
+        "Arrive at the Mogao Caves Digital Exhibition Center at least 30 minutes before your slot with your original passport for check-in, films, and shuttle transfer."
+      ],
+      "pitfalls_or_warnings": [
+        "敦煌研究院严正声明未授权任何第三方机构或个人代理门票，严禁购买黄牛或高价代抢票。",
+        "千万不要直接打车前往悬崖石窟区，必须先到市区方向的莫高窟数字展示中心换单检票。",
+        "窟内严禁拍照摄像及携带大件行李，须按现场安检要求寄存。"
+      ],
+      "structured_facts": {
+        "venue_slug": "dunhuang.mogao-caves",
+        "name": {
+          "zh": "莫高窟",
+          "en": "Mogao Caves"
+        },
+        "city": {
+          "zh": "敦煌",
+          "en": "Dunhuang"
+        },
+        "aliases": [
+          "敦煌莫高窟",
+          "千佛洞",
+          "Mogao Grottoes",
+          "Dunhuang Caves"
+        ],
+        "requirement": "required",
+        "window_days": 30,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_exchange_at_digital_center",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "莫高窟参观预约网官网 / 官方微信服务号及小程序「莫高窟参观预约网」",
+          "name_en": "Mogao Caves Reservation Website & Official WeChat '莫高窟参观预约网' (Ticket Booking)",
+          "url": "https://www.mgk.org.cn/",
+          "wechat_mini_program": "莫高窟参观预约网"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "按预约场次入园（须提前30分钟抵达数字展示中心，淡旺季首末场以官方公告为准）",
+        "ticket_price_cny": {
+          "type_a_peak": 238,
+          "type_b_emergency": 100
+        },
+        "validity_days": 1,
+        "ticket_tiers": {
+          "type_a": "两部数字电影 + 往返交通车 + 8个实体洞窟 + 专职讲解",
+          "type_b_emergency": "往返交通车 + 4个实体洞窟（不含数字电影）",
+          "special_caves": "现场视当日开放名额另购特窟票（不在线预售）"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.dha.ac.cn/info/1020/7498.htm",
+          "publisher": "敦煌研究院官网",
+          "tier": "S1",
+          "excerpt": "莫高窟参观预约唯一官方平台为 mgk.org.cn 及「莫高窟参观预约网」微信服务号/小程序，外籍护照可通过「Ticket Booking」专区预约，未授权任何第三方代理。"
+        },
+        {
+          "url": "https://www.dha.ac.cn/skxl/mgk.htm",
+          "publisher": "敦煌研究院官网",
+          "tier": "S1",
+          "excerpt": "莫高窟旺季A类正常参观票238元/人、B类应急参观票100元/人，须提前实名预约。"
+        },
+        {
+          "url": "https://www.mgk.org.cn/",
+          "publisher": "莫高窟参观预约网（官方）",
+          "tier": "S1",
+          "excerpt": "敦煌研究院莫高窟官方预约与票务公告总入口。"
+        }
+      ],
+      "conflicts": [
+        "非官方攻略中对A类票每日放票时刻有07:00与08:00两种说法，敦煌研究院官网未统一写死单一分钟点，故将 release_time 置为 null 并标注复核。"
+      ],
+      "needs_recheck_fields": [
+        "release_time",
+        "type_a_offpeak_price_cny",
+        "opening_hours_seasonal_exact"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.jiuzhaigou-scenic-area",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "jiuzhaigou",
+        "aba"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "九寨沟景区官方实名分时预约与外籍护照入园规则",
+      "title_en": "Jiuzhaigou Valley Official Real-Name Timed Booking & Foreign Passport Rules",
+      "summary_zh": "九寨沟全面实行全网实名制分时预约，现场不设售票窗口，最早可提前14天通过「阿坝旅游网」或「九寨沟」官方渠道订票。外籍旅客下单时选择护照并按护照英文姓名实名填写，入园当日须携护照原件提前30分钟到景区指定人工/网订窗口核验换票或走人工通道入园。",
+      "summary_en": "Jiuzhaigou requires advance online real-name timed booking (no on-site ticket booths). Tickets open up to 14 days ahead via the official Aba Tourism ('阿坝旅游网') platform or Jiuzhaigou WeChat account. Foreign visitors enter passport details exactly as printed and bring original passports 30 minutes early for manual verification or counter pickup.",
+      "applicability": {
+        "who": "所有散客及持外籍护照/港澳台证件入境旅客",
+        "when": "全年开放；旺季4月1日-11月15日（日限流严格，极易售罄），淡季11月16日-次年3月31日",
+        "conditions": [
+          "必须在「阿坝旅游网」官网/小程序或「九寨沟」官方微信公众号实名预约门票及观光车票",
+          "严禁未预约直接前往现场"
+        ],
+        "limitations": [
+          "阿坝旅游网未公开固定到分钟的全年统一放票时刻，旺季建议提前14天尽早锁定名额",
+          "景区海拔较高，冬季部分木栈道或景点可能因冰雪管制"
+        ]
+      },
+      "actionable_steps_zh": [
+        "最晚在出发前数日（旺季务必提前14天）登录「阿坝旅游网」小程序/官网 abatour.com 或「九寨沟」微信公众号。",
+        "证件类型选择「护照（Passport）」，按护照机读区英文姓名与护照号填写，并一并选购大门票+景区观光车票。",
+        "游览当日比预约时段提前约30分钟抵达沟口游客中心，携护照原件在人工/网订专窗核验或按指引走人工检票通道入园。"
+      ],
+      "actionable_steps_en": [
+        "Book up to 14 days ahead (essential in peak Apr-Nov season) on the official '阿坝旅游网' mini-program, abatour.com, or the '九寨沟' WeChat account.",
+        "Select 'Passport' as ID type, enter your exact English passport name and number, and purchase both admission and mandatory sightseeing bus tickets.",
+        "Arrive at the entrance 30 minutes before your slot with your original passport to complete counter verification or manual-lane admission."
+      ],
+      "pitfalls_or_warnings": [
+        "九寨沟现场不设常规售票窗口，切勿轻信未预约可现场购票或黄牛带路。",
+        "景区内私家车禁入，观光车为必选交通，订票时务必确认已含观光车票。"
+      ],
+      "structured_facts": {
+        "venue_slug": "jiuzhaigou.scenic-area",
+        "name": {
+          "zh": "九寨沟风景名胜区",
+          "en": "Jiuzhaigou National Park"
+        },
+        "city": {
+          "zh": "九寨沟（阿坝州）",
+          "en": "Jiuzhaigou (Aba)"
+        },
+        "aliases": [
+          "九寨沟",
+          "九寨沟景区",
+          "Jiuzhaigou Valley"
+        ],
+        "requirement": "required",
+        "window_days": 14,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_exchange_or_manual_lane",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "阿坝旅游网（abatour.com / 小程序）/ 微信公众号「九寨沟」",
+          "name_en": "Aba Tourism Official Portal (abatour.com / Mini-Program) & '九寨沟' WeChat",
+          "url": "https://www.jiuzhai.com/intelligent-service/tickets",
+          "wechat_mini_program": "阿坝旅游网"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": null,
+        "ticket_price_cny": null,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.jiuzhai.com/intelligent-service/tickets",
+          "publisher": "九寨沟风景名胜区管理局官网",
+          "tier": "S1",
+          "excerpt": "九寨沟实行全网实名制预约购票，现场不设购票窗口，官方购票渠道为阿坝旅游网及「九寨沟」微信公众号。"
+        },
+        {
+          "url": "https://www.jiuzhai.com/news/notice/10562-2025-07-30-02-08-14",
+          "publisher": "九寨沟风景名胜区管理局官网",
+          "tier": "S1",
+          "excerpt": "官方公告提醒游客认准官方渠道提前预约，切勿通过非官方渠道购票。"
+        },
+        {
+          "url": "https://www.abatour.com/",
+          "publisher": "阿坝旅游网（官方票务平台）",
+          "tier": "S1",
+          "excerpt": "阿坝州九寨沟、黄龙等重点景区官方统一实名订票入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "release_time",
+        "opening_hours_zh",
+        "ticket_price_cny"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.zhangjiajie-national-forest-park",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "张家界国家森林公园（武陵源）4日有效门票分时分站预约与护照入园规则",
+      "title_en": "Zhangjiajie National Forest Park (Wulingyuan) 4-Day Timed Gate Booking & Passport Rules",
+      "summary_zh": "张家界国家森林公园（武陵源核心景区）门票含环保车且连续4日有效，可从东门（标志门）、南门等5个门票站多次进出，但实行严格的分时分站实名预约（含后续二次入园也须提前预约入园口及时段）。外籍护照首次入园需携带护照原件至人工/特殊证件窗口核验并录人脸信息，后续有效期内可凭人脸或护照复入。",
+      "summary_en": "Wulingyuan / Zhangjiajie National Forest Park tickets include eco-buses and remain valid for 4 consecutive days across five entrance gates (East/South/etc.), but require real-name timed gate booking—including for re-entry on subsequent days. Foreign visitors bring original passports to the manual/special-ID desk on first entry for verification and biometric enrollment.",
+      "applicability": {
+        "who": "所有散客及外籍持护照/港澳台证件旅客",
+        "when": "全年开放；旺季（3-11月）及法定节假日热门东门早场时段紧俏",
+        "conditions": [
+          "须提前实名预约入园日期、指定门票站（如东门/南门）及入园时段",
+          "4日有效期内次日及后续再次入园前，也须在线预约对应日期与门票站"
+        ],
+        "limitations": [
+          "大门票含园内环保车，但百龙天梯、天子山索道、黄石寨索道、杨家界索道及十里画廊小火车须另购",
+          "与市区天门山国家森林公园为完全独立景区，门票互不通用"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前3-10天通过张家界官方小程序（如「张家界旅游小助手」/「张家界一机游」）或正规授权平台用护照信息实名预约，并选定首次入园门票站与时段。",
+        "首日携带护照原件抵达预约门票站的人工/特殊证件窗口核验并录入人脸信息后进园。",
+        "第2至第4日如再次入园，提前在线勾选复入日期与门票站，携带护照原件按预约时段入园。"
+      ],
+      "actionable_steps_en": [
+        "Book 3-10 days ahead via the official Zhangjiajie mini-program or authorized platforms using passport details, selecting your first entrance gate (e.g., East Gate) and time slot.",
+        "On Day 1, present your original passport at the manual/special-ID ticket desk for verification and face-recognition registration.",
+        "Before re-entering on Days 2-4, reserve your re-entry date and gate online and carry your original passport."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿把张家界国家森林公园（武陵源）与市区的天门山国家森林公园混为一谈，两者相距约40分钟车程且独立售票。",
+        "选错门票站（如预约东门却跑去南门）可能无法核验入园。",
+        "旺季百龙天梯与索道排队极长，建议订07:30-08:30早场错峰入东门。"
+      ],
+      "structured_facts": {
+        "venue_slug": "zhangjiajie.national-forest-park",
+        "name": {
+          "zh": "张家界国家森林公园（武陵源）",
+          "en": "Zhangjiajie National Forest Park (Wulingyuan)"
+        },
+        "city": {
+          "zh": "张家界",
+          "en": "Zhangjiajie"
+        },
+        "aliases": [
+          "武陵源核心景区",
+          "武陵源风景名胜区",
+          "Avatar Mountains",
+          "Wulingyuan Scenic Area"
+        ],
+        "requirement": "required",
+        "window_days": 10,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_first_entry_then_biometric",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "张家界官方旅游小程序（「张家界旅游小助手」/「张家界一机游」）",
+          "name_en": "Zhangjiajie Official Tourism Mini-Programs",
+          "url": "https://whhlyt.hunan.gov.cn/whhlyt/wldhlylx/202208/t20220816_27584142.html",
+          "wechat_mini_program": "张家界旅游小助手"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": null,
+        "ticket_price_cny": null,
+        "validity_days": 4
+      },
+      "sources": [
+        {
+          "url": "https://whhlyt.hunan.gov.cn/whhlyt/wldhlylx/202208/t20220816_27584142.html",
+          "publisher": "湖南省文化和旅游厅官网",
+          "tier": "S1",
+          "excerpt": "张家界国家森林公园（武陵源）门票连续4日有效，包含袁家界、天子山、杨家界、黄石寨、金鞭溪等核心景区及环保客车。"
+        },
+        {
+          "url": "https://www.cn-zhangjiajie.cn/html/78/n_13578.html",
+          "publisher": "张家界旅游官方资讯网",
+          "tier": "S2",
+          "excerpt": "景区设五个主要门票站，门票4日内有效，园内百龙天梯与各条索道需单独购票。"
+        },
+        {
+          "url": "https://m.voc.com.cn/xhn/news/202408/20387932.html",
+          "publisher": "华声在线（湖南官方媒体）",
+          "tier": "S2",
+          "excerpt": "境外游客凭新版外国人永久居留身份证或护照可办理实名预约及景区核验入园。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "release_time",
+        "opening_hours_zh",
+        "ticket_price_cny"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.zhangjiajie-tianmen-mountain",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "张家界天门山国家森林公园实名分时预约与2026年索道改造C线运营规则",
+      "title_en": "Tianmen Mountain (Zhangjiajie) Timed Route Booking & 2026 Cableway Upgrade (Route C Only)",
+      "summary_zh": "天门山实行全网实名制分时分段预约，门票为含交通工具套票。重要动态：自2026年10月13日起因天门山索道全线提质改造停运，传统A线、B线及单程1/2线暂停发售，期间仅开放C线（山门乘天门洞快线索道+7级穿山自动扶梯上下，市区至山门摆渡车正常运行）。外籍护照须按所选时段携原件于人工/特殊证件窗口核验取票入园。",
+      "summary_en": "Tianmen Mountain requires advance real-name timed route booking with bundled transport. CRITICAL 2026 UPDATE: Starting 2026-10-13, the main downtown-to-summit cableway suspended service for full upgrade; Routes A and B are suspended until further notice, and only Route C (Mountain Gate -> Tianmen Cave Express Cableway + 7-level through-mountain escalators both ways, with downtown shuttle buses operating) is open. Foreign visitors bring original passports to the manual window.",
+      "applicability": {
+        "who": "所有散客及外籍持护照/港澳台证件旅客",
+        "when": "2026年10月13日起天门山大索道停运改造期间（恢复A/B线时间以官方通告为准）",
+        "conditions": [
+          "须提前实名预约入园日期、路线（改造期仅C线）及1小时左右入园时段",
+          "外籍旅客携护照原件比预约时段提前至少30分钟前往人工窗口核验换取凭证",
+          "14周岁（不含）以下儿童免门票及内部交通，但须在现场申领实名免票且每名成人最多带2名免票儿童"
+        ],
+        "limitations": [
+          "改造期间无法乘坐经典的7.5公里市区大索道，出行前务必拨打 0744-8366666 或查官方公告确认是否已恢复A/B线",
+          "玻璃栈道鞋套（约5元）现场另付"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前先查张家界天门山景区最新通告或致电 0744-8366666 确认大索道是否已恢复；若仍在改造期则直接预约 C 线套票。",
+        "旺季提前3-7天通过官方小程序「张家界一机游」或支持外宾护照的正规授权渠道（如携程国际版）实名订票并锁定入园时段。",
+        "游览当日携带护照原件提前至少30分钟抵达指定检票点/索道下站摆渡车发车处的人工窗口核验并乘摆渡车赴山门入园。"
+      ],
+      "actionable_steps_en": [
+        "Before booking, check official Tianmen Mountain notices or call +86-744-8366666 to confirm whether the main cableway upgrade is complete; during suspension, book Route C.",
+        "Book 3-7 days ahead in peak seasons via official Zhangjiajie mini-programs or passport-friendly authorized platforms (e.g., Trip.com) for a fixed time slot.",
+        "Arrive at least 30 minutes before your slot with your original passport to verify/collect entry credentials at the manual window and board the shuttle to the Mountain Gate."
+      ],
+      "pitfalls_or_warnings": [
+        "许多旧攻略仍力推「A线坐亚洲最长高山索道上山」，但自2026年10月13日起大索道全线改造停运，恢复前仅开C线，切勿按旧攻略规划路线。",
+        "严禁迟到错过预约时段；山顶海拔约1500米气温比市区低6-8℃。"
+      ],
+      "structured_facts": {
+        "venue_slug": "zhangjiajie.tianmen-mountain",
+        "name": {
+          "zh": "张家界天门山国家森林公园",
+          "en": "Tianmen Mountain National Forest Park"
+        },
+        "city": {
+          "zh": "张家界",
+          "en": "Zhangjiajie"
+        },
+        "aliases": [
+          "天门山",
+          "天门洞",
+          "Tianmen Mountain",
+          "Heaven's Gate"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_exchange",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "张家界天门山景区官方小程序 / 「张家界一机游」",
+          "name_en": "Tianmen Mountain Official WeChat Mini-Program / '张家界一机游'",
+          "url": "https://www.hunan.gov.cn/hnszf/hdjl/wxszsjh/xjgs/202505/t20250529_1110094038.html",
+          "wechat_mini_program": "张家界一机游"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": null,
+        "ticket_price_cny": null,
+        "validity_days": 1,
+        "special_status_2026": "自2026-10-13起天门山大索道全线停运提质改造，A线/B线暂停，仅开放C线（快线索道+7级穿山扶梯往返），恢复时间待官方通知"
+      },
+      "sources": [
+        {
+          "url": "https://www.hunan.gov.cn/hnszf/hdjl/wxszsjh/xjgs/202505/t20250529_1110094038.html",
+          "publisher": "湖南省人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "天门山景区对14周岁（不含）以下儿童免门票及内部交通，须在现场申领实名免费儿童票，每名成年人最多带2名免票儿童。"
+        },
+        {
+          "url": "https://fgw.hunan.gov.cn/fgw/xxgk_70899/tzgg/202508/t20250825_33782047.html",
+          "publisher": "湖南省发展和改革委员会官网",
+          "tier": "S1",
+          "excerpt": "天门山景区实名制分时票务与优惠减免公示。"
+        },
+        {
+          "url": "https://www.hn.chinanews.com.cn/news/lyxw/2024/0702/494289.html",
+          "publisher": "中国新闻网湖南频道",
+          "tier": "S2",
+          "excerpt": "天门山实行全网实名制分时预约购票与客流管控。"
+        },
+        {
+          "url": "https://i.ifeng.com/c/8x6fWllxyWX",
+          "publisher": "凤凰网（转引张家界天门山景区2026年10月官方通告）",
+          "tier": "S2",
+          "excerpt": "自2026年10月13日起天门山索道全线停运改造，暂停发售A/B线，期间仅开放C线（天门洞快线索道+7级穿山自动扶梯上下）。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "special_status_2026_reopening_date",
+        "release_time",
+        "ticket_price_cny",
+        "opening_hours_zh"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.huangshan-scenic-area",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "huangshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "黄山风景区官方分方向分时预约与外籍护照入园规则",
+      "title_en": "Mount Huangshan Official Gate-Directional Timed Booking & Passport Rules",
+      "summary_zh": "黄山风景区取消线下常规成人票售票窗口，唯一官方平台为「黄山旅游官方平台」微信/支付宝小程序及 huangshan.com.cn。常规可提前1-7天实名分时预约，须精确选定进山方向（南大门/北大门、云谷/玉屏/太平方向）及入园时段；大门票不含换乘车与索道，若攀登天都峰（开放季）须在约妥大门票后单独预约。外籍旅客支持护照实名下单并携原件刷证或走综合服务窗口核验入园。",
+      "summary_en": "Mount Huangshan has eliminated walk-up adult ticket booths; book 1-7 days ahead exclusively on the official '黄山旅游官方平台' WeChat/Alipay mini-program or huangshan.com.cn. You must lock both your entry gate direction (South/North Gate, Yungu/Yuping/Taiping) and time slot; shuttle buses, cableways, and Tiandu Peak (when open) require separate reservations. Foreign visitors book with passport details and bring original passports for gate scan or service-desk verification.",
+      "applicability": {
+        "who": "所有进山游客及持外籍护照/港澳台证件入境旅客",
+        "when": "全年开放（冬季部分险峰如莲花峰/天都峰轮休或因冰雪封闭，以官方公告为准）",
+        "conditions": [
+          "须至少提前1天（旺季建议提前3-7天）在「黄山旅游官方平台」实名预约",
+          "必须按所选进山大门、换乘方向及入园时段检票",
+          "携带预约所用护照原件入园"
+        ],
+        "limitations": [
+          "大门票不含汤口换乘中心至索道站的景区大巴，也不含云谷/玉屏/太平索道及西海大峡谷地轨缆车票",
+          "天都峰轮开放期有严格日限额，须大门票预约成功后单独抢约"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前3-7天通过微信/支付宝搜索「黄山旅游官方平台」小程序或访问 huangshan.com.cn。",
+        "证件类型选「护照」，先选定进山方向（如南大门云谷寺后山上、玉屏楼前山下）与具体入园时段，同步选购换乘车与索道票。",
+        "如需登天都峰（仅开放季），在完成大门票订单后立即在同一平台单独预约天都峰时段。",
+        "游览当日持护照原件按预约方向及时间抵达换乘中心及检票口，刷护照或经综合服务窗口核验入园（咨询热线 0559-2590999）。"
+      ],
+      "actionable_steps_en": [
+        "Open the official '黄山旅游官方平台' WeChat/Alipay mini-program or huangshan.com.cn 3-7 days ahead.",
+        "Select 'Passport' ID, pick your exact entry gate/direction (e.g., South Gate Yungu vs. Yuping) and time slot, and bundle shuttle bus and cableway tickets.",
+        "If climbing Tiandu Peak (when open), make a separate Tiandu Peak reservation immediately after securing admission.",
+        "On arrival, bring your original passport to your booked gate/transfer hub for passport scan or comprehensive service-desk check-in (helpline +86-559-2590999)."
+      ],
+      "pitfalls_or_warnings": [
+        "黄山取消了现场常规成人售票窗口，切勿未预约直接赴汤口换乘中心。",
+        "南大门与北大门相距极远，预约进山方向切勿选错；若安排山顶酒店住宿，记得先查酒店位置再定上下山索道方向。"
+      ],
+      "structured_facts": {
+        "venue_slug": "huangshan.scenic-area",
+        "name": {
+          "zh": "黄山风景区",
+          "en": "Mount Huangshan Scenic Area"
+        },
+        "city": {
+          "zh": "黄山",
+          "en": "Huangshan"
+        },
+        "aliases": [
+          "黄山",
+          "Yellow Mountain",
+          "Mount Huangshan"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "direct_gate_or_manual_lane",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信/支付宝小程序「黄山旅游官方平台」 / huangshan.com.cn",
+          "name_en": "Huangshan Tourism Official Platform Mini-Program / huangshan.com.cn",
+          "url": "https://www.huangshan.com.cn/detail/ticket?id=7019&m_id=730&page=1",
+          "wechat_mini_program": "黄山旅游官方平台"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": null,
+        "ticket_price_cny": null,
+        "validity_days": null
+      },
+      "sources": [
+        {
+          "url": "https://www.huangshan.com.cn/detail/ticket?id=7019&m_id=730&page=1",
+          "publisher": "黄山旅游官方平台（官网）",
+          "tier": "S1",
+          "excerpt": "黄山风景区实行实名制分时分方向预约，官方唯一指定线上渠道为「黄山旅游官方平台」，官方客服热线 0559-2590999。"
+        },
+        {
+          "url": "https://www.xuancheng.gov.cn/News/show/1219213.html",
+          "publisher": "宣城市人民政府官网（安徽省官方公告转引）",
+          "tier": "S1",
+          "excerpt": "黄山风景区可提前1-7天预约，持护照及港澳台通行证游客线上填报后可凭原件在南、北大门综合服务窗口核验入园。"
+        }
+      ],
+      "conflicts": [
+        "部分资讯称黄山每日09:00放票，部分称外籍护照已支持直接刷闸机无需换票，而政府公告仍提示可走南/北大门综合服务窗口核验；故 release_time 留 null 并标注双向入园核验。"
+      ],
+      "needs_recheck_fields": [
+        "release_time",
+        "ticket_price_cny",
+        "opening_hours_zh",
+        "tiandu_peak_open_status"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.yulong-snow-mountain-glacier-cableway",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "monthly",
+      "title_zh": "丽江玉龙雪山冰川公园大索道 20:00 放票与外籍护照独立下单规则",
+      "title_en": "Jade Dragon Snow Mountain Glacier Park Cableway 20:00 Drop & Separate Passport Order Rules",
+      "summary_zh": "玉龙雪山冰川公园大索道（海拔4506米）官方通过「丽江旅游集团」微信小程序提前7天于每日20:00准时放票，旺季数分钟售罄。关键外籍红线：持外籍护照或港澳通行证游客必须与持中国大陆身份证的同行人分开单独下单，不可混在同一订单内，且须提前上传实时自拍完成人脸/身份绑定，乘索当日携护照原件严格按票面30分钟时段检票。",
+      "summary_en": "Jade Dragon Snow Mountain's Glacier Park Cableway (4,506m) releases timed tickets 7 days ahead at 20:00 CST daily via the official '丽江旅游集团' WeChat mini-program, often selling out within minutes. CRITICAL FOREIGNER RULE: Passport holders must place a SEPARATE order from Mainland Chinese ID holders (mixed orders are rejected), complete facial-photo verification in advance, and bring original passports strictly within their booked time slot.",
+      "applicability": {
+        "who": "所有乘冰川公园大索道登顶游客（含外籍持护照旅客）",
+        "when": "全年运营（强风/大雪等极端天气大索道可能临时停运并退票）",
+        "conditions": [
+          "大索道票通过「丽江旅游集团」微信小程序提前7天于每日20:00抢购",
+          "外籍护照游客与大陆身份证游客必须分开下单，并提前在小程序内录好护照信息与人脸照片",
+          "玉龙雪山进山费（大门票）须另行在「玉龙雪山服务」小程序或景区门禁缴纳"
+        ],
+        "limitations": [
+          "同一微信账号或同一证件号在月度/季度/年度内有严格限购次数，退票也会占用额度",
+          "严格按票面30分钟乘坐时段检票，迟到可能作废无法登乘"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在抢票日前至少提前1-2天打开微信小程序「丽江旅游集团」，预先录入外籍护照信息并按提示上传自拍完成身份核验（务必与持中国身份证的同行者分开建单）。",
+        "出行日前7天的北京时间 19:58 进入抢票界面，20:00 准点抢购冰川公园大索道票（含观光车）。",
+        "另行在「玉龙雪山服务」小程序或现场补齐玉龙雪山进山费（大门票）。",
+        "游玩当日预留市区至甘海子40-60分钟车程及堵车余量，携护照原件严格在预约时段内到达索道闸机核验登乘。"
+      ],
+      "actionable_steps_en": [
+        "1-2 days before ticket release, open the '丽江旅游集团' WeChat mini-program, pre-register passport details and selfie verification, and keep passport travelers in a separate order from Chinese ID holders.",
+        "Log in by 19:58 CST 7 days before your visit and book the Glacier Park Cableway ticket promptly at 20:00 CST.",
+        "Pay the separate Jade Dragon Snow Mountain entrance fee via '玉龙雪山服务' or at the park gate.",
+        "Allow 40-60+ minutes drive from Lijiang Old Town, bring your original passport, and arrive strictly inside your booked 30-minute boarding window."
+      ],
+      "pitfalls_or_warnings": [
+        "外籍护照与中国大陆居民身份证混在同一个订单里会被系统拦截，错失20:00秒杀黄金几秒钟。",
+        "大索道票不含景区进山大门票，也与《印象·丽江》演出票相互独立；切勿将大索道（冰川公园）误买成低海拔的云杉坪或牦牛坪小/中索道。",
+        "高原地区气温骤变且海拔高（4506-4680米），注意保暖并量力而行，随时关注大风停运通知。"
+      ],
+      "structured_facts": {
+        "venue_slug": "lijiang.yulong-glacier-cableway",
+        "name": {
+          "zh": "玉龙雪山冰川公园大索道",
+          "en": "Jade Dragon Snow Mountain Glacier Park Cableway"
+        },
+        "city": {
+          "zh": "丽江",
+          "en": "Lijiang"
+        },
+        "aliases": [
+          "玉龙雪山大索道",
+          "冰川公园索道",
+          "Yulong Snow Mountain Cableway"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": "20:00",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "separate_order_and_face_verify",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信小程序「丽江旅游集团」（索道）+ 「玉龙雪山服务」（进山费）",
+          "name_en": "Lijiang Tourism Group Mini-Program ('丽江旅游集团') + '玉龙雪山服务'",
+          "url": "https://www.lijiang.cn/article/133126.html",
+          "wechat_mini_program": "丽江旅游集团"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": null,
+        "ticket_price_cny": null,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.lijiang.cn/article/133126.html",
+          "publisher": "丽江网（丽江市委宣传部主管官方媒体）",
+          "tier": "S2",
+          "excerpt": "外籍护照及港澳通行证游客须与持大陆身份证游客分开下单，需实名录入并上传人脸照片核验，游玩当日携带护照原件。"
+        },
+        {
+          "url": "https://www.ctnews.com.cn/dongtai/content/2025-06/25/content_175505.html",
+          "publisher": "中国旅游新闻网（文旅部主管权威媒体）",
+          "tier": "S2",
+          "excerpt": "玉龙雪山冰川公园大索道实行提前7天每晚20:00官方放票与实名限购规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ticket_price_cny",
+        "opening_hours_zh",
+        "annual_quota_limit_per_passport"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.li-river-star-cruise",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "guilin",
+        "yangshuo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "桂林漓江星级游船（三星/四星）官方实名购票、码头区分与护照登船规则",
+      "title_en": "Guilin Li River Star-Rated Cruise (3-Star/4-Star) Official Booking, Pier Split & Passport Rules",
+      "summary_zh": "桂林至阳朔漓江星级游船实行一人一证严格实名制，官方唯一微信服务号为「漓江售票处」，常规提前5天滚动放票（常见每日11:00更新余票），码头现场基本不售当日散客票。三星游船（参考215元，餐费自理）从磨盘山客运港发船，四星游船（参考360元，一般含自助午餐）从竹江码头发船，外籍旅客须填准确护照号并携原件人证票一致核验登船。",
+      "summary_en": "Official Guilin-to-Yangshuo Li River star-rated cruises enforce strict real-name boarding via the official '漓江售票处' WeChat service account, releasing tickets ~5 days ahead (typically updated at 11:00 CST) with virtually no walk-up pier tickets. 3-star boats (~215 CNY) depart Mopanshan Pier; 4-star boats (~360 CNY, usually with buffet lunch) depart Zhujiang Pier. Foreign travelers must bring original passports matching their booking.",
+      "applicability": {
+        "who": "所有乘坐桂林—阳朔漓江精华段星级游船的散客（含外籍护照/港澳台证件旅客）",
+        "when": "全年开航（枯水期或暴雨洪水期航线及发船时间可能按海事调度调整）",
+        "conditions": [
+          "须通过官方微信服务号「漓江售票处」或正规授权渠道实名购票",
+          "登船严格核查人、票、证一致，外籍旅客必须携带护照原件"
+        ],
+        "limitations": [
+          "三星船（磨盘山码头）与四星船（竹江码头）发船码头完全不同，跑错码头极易误船",
+          "航程为桂林至阳朔单程约4小时，不返回桂林市区"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前5天于每日11:00关注官方微信服务号「漓江售票处」（或 liriver.com.cn 公告指引）选购三星或四星游船。",
+        "外籍旅客填写护照号码及与护照一致的英文姓名完成实名下单，留意出票显示的发船码头（三星=磨盘山码头，四星=竹江码头）及开航时刻。",
+        "开航当日提前至少60分钟从桂林市区出发前往对应码头（车程约40-50分钟），携护照原件过安检并完成人证票核验登船。"
+      ],
+      "actionable_steps_en": [
+        "Check the official '漓江售票处' WeChat service account 5 days ahead (around 11:00 CST) to book a 3-star or 4-star cruise.",
+        "Enter your exact passport number and English name; double-check your departure pier (Mopanshan for 3-star, Zhujiang for 4-star) and boarding time.",
+        "Leave central Guilin at least 60+ minutes before departure (40-50 min drive) and present your original passport at pier security for ID-ticket matching."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿轻信码头拉客黄牛或模糊标注「漓江游船」的短途竹筏/市内两江四湖替代船，务必核对为桂林至阳朔官方星级游船。",
+        "三星船与四星船出发码头不同，打车前务必向司机确认码头全称。"
+      ],
+      "structured_facts": {
+        "venue_slug": "guilin.li-river-star-cruise",
+        "name": {
+          "zh": "桂林漓江星级游船",
+          "en": "Guilin Li River Star-Rated Cruise"
+        },
+        "city": {
+          "zh": "桂林",
+          "en": "Guilin"
+        },
+        "aliases": [
+          "漓江游船",
+          "漓江三星游船",
+          "漓江四星游船",
+          "Li River Cruise"
+        ],
+        "requirement": "required",
+        "window_days": 5,
+        "release_time": "11:00",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "direct_passport_check_at_pier",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "官方微信服务号「漓江售票处」 / 桂林漓江景区官网",
+          "name_en": "Official WeChat Service Account '漓江售票处' / Guilin Li River Official Website",
+          "url": "https://www.liriver.com.cn/mobile/article/zxlj.tzgg/269",
+          "wechat_mini_program": "漓江售票处"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "上午集中发航（桂林至阳朔单程约4小时，具体开航时刻以出票班次为准）",
+        "ticket_price_cny": {
+          "three_star_ref": 215,
+          "four_star_ref": 360
+        },
+        "validity_days": 1,
+        "pier_mapping": {
+          "three_star_departure": "磨盘山客运港 (Mopanshan Pier)",
+          "four_star_departure": "竹江码头 (Zhujiang Pier)"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.liriver.com.cn/mobile/article/zxlj.tzgg/269",
+          "publisher": "桂林漓江景区官网",
+          "tier": "S1",
+          "excerpt": "官方公告明确「漓江售票处」为官方售票渠道，实行实名制预约登船，码头现场基本不售当日散客票。"
+        },
+        {
+          "url": "https://www.liriver.com.cn/mobile/article/zxlj.tzgg/170",
+          "publisher": "桂林漓江景区官网",
+          "tier": "S1",
+          "excerpt": "漓江星级游船票务放票时间（每日11:00及假期增补时段）与实名制乘船须知。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ticket_price_cny_seasonal_adjustment",
+        "low_water_season_schedule"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.mount-huashan",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "weinan",
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "华山风景区提前10天16:00放票、48小时有效与护照换票入园规则",
+      "title_en": "Mount Huashan 10-Day 16:00 Ticket Drop, 48-Hour Validity & Passport Verification Rules",
+      "summary_zh": "华山全面取消现场普通售票窗口，唯一官方平台为微信/支付宝「华山旅游服务平台」，最早可提前10天预约，每日16:00释放第10日库存。主峰门票旺季160元/淡季100元、首次检票起48小时有效，索道与进山车须单独购买，乘索道须选「游客中心」入口、徒步夜爬须选「玉泉院」入口。外籍护照线上预约后须携原件至景区特殊票种/人工窗口核验办理入园。",
+      "summary_en": "Mount Huashan has no regular walk-up ticket booths. Official booking via the '华山旅游服务平台' WeChat/Alipay mini-program opens 10 days ahead at 16:00 CST daily. Peak tickets (160 CNY, Mar-Nov) and off-peak tickets (100 CNY, Dec-Feb) stay valid for 48 hours, excluding cableways and shuttle buses. Pick the exact entry gate ('Tourist Center' for cableways vs. 'Yuquan Temple' for hiking). Foreign passport holders complete verification at the manual/special-ticket window with original passports.",
+      "applicability": {
+        "who": "所有华山登山与索道游客（含外籍持护照/港澳台证件旅客）",
+        "when": "全年开放（旺季3月1日-11月30日，淡季12月1日-次年2月底；大风雷雨天气西峰/北峰索道可能停运）",
+        "conditions": [
+          "须提前1-10天在「华山旅游服务平台」分时预约，每日16:00放第10天新票",
+          "预约时必须区分入园入口：乘索道选「游客中心」，徒步/夜爬选「玉泉院（华山门）」",
+          "外籍护照预约后须携带护照原件至景区特殊票种/人工窗口核验入园"
+        ],
+        "limitations": [
+          "门票不含西峰太华索道、北峰三特索道及进山摆渡车票，须另行分开或组合预约",
+          "选错入园入口（如游客中心与玉泉院混淆）将无法正常检票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前10天于每日16:00通过微信「华山旅游服务平台」或支付宝「华山旅游官方平台」实名预约门票，选定证件类型为护照并填妥信息。",
+        "根据行程精确选择入口：乘索道选「游客中心」，徒步选「玉泉院」，并同步预订所需西峰/北峰索道及进山车票。",
+        "抵达华山后，外籍游客携护照原件前往游客中心或对应入口的「特殊票种办理处/人工窗口」核验办理入园凭证。"
+      ],
+      "actionable_steps_en": [
+        "Book up to 10 days ahead at 16:00 CST via the official '华山旅游服务平台' WeChat/Alipay mini-program using Passport as ID.",
+        "Choose the exact entrance matching your plan ('Tourist Center' for cableways, 'Yuquan Temple' for hiking) and separately purchase cableway and shuttle bus tickets.",
+        "On arrival, bring your original passport to the Special Tickets / Manual Service Window to verify and obtain entry access."
+      ],
+      "pitfalls_or_warnings": [
+        "华山现场不设常规成人门票售票窗口，严禁未预约直接乘高铁到华山北站后临时去买票。",
+        "索道与进山大巴为独立票种，西峰索道遇大风易停运，出发前务必查官方天气与索道运行公告。"
+      ],
+      "structured_facts": {
+        "venue_slug": "weinan.mount-huashan",
+        "name": {
+          "zh": "华山风景区",
+          "en": "Mount Huashan Scenic Area"
+        },
+        "city": {
+          "zh": "渭南（西安周边）",
+          "en": "Weinan (near Xi'an)"
+        },
+        "aliases": [
+          "华山",
+          "西岳华山",
+          "Mount Hua",
+          "Huashan"
+        ],
+        "requirement": "required",
+        "window_days": 10,
+        "release_time": "16:00",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_exchange",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信公众号/小程序「华山旅游服务平台」 / 华山景区官网",
+          "name_en": "Official WeChat/Alipay Mini-Program '华山旅游服务平台' & Huashan Official Website",
+          "url": "https://www.huashanlvyou.cn/",
+          "wechat_mini_program": "华山旅游服务平台"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": "玉泉院徒步通道通常24小时开放（按预约时段检票）；游客中心索道进山时间随淡旺季调整",
+        "ticket_price_cny": {
+          "peak_mar_nov": 160,
+          "offpeak_dec_feb": 100
+        },
+        "validity_days": 2
+      },
+      "sources": [
+        {
+          "url": "https://www.huashanlvyou.cn/",
+          "publisher": "华山景区官方旅游服务网",
+          "tier": "S1",
+          "excerpt": "华山景区官方公告、开放动态、天气索道预警与实名制预约入口指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "cableway_and_shuttle_prices_cny",
+        "foreign_card_payment_in_wechat_miniprogram"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.mount-taishan",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "taian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "泰山风景区提前7天00:00放票、3日有效与外籍护照人工通道入园规则",
+      "title_en": "Mount Taishan 7-Day 00:00 Ticket Drop, 3-Day Validity & Foreign Passport Entry Rules",
+      "summary_zh": "泰山实行全网实名制分时段、分进山口预约，现场不设常规售票窗口。官方渠道为「泰山景区」微信公众号与「泰山旅游游客服务平台」小程序，提前7天每日00:00释放新票（夜爬红门看日出时段极抢手）。门票首次检票起3日内有效且含岱庙，二次入园也须免费预约；外籍护照线上实名预约后须携原件走景区人工检票通道核验入园。",
+      "summary_en": "Mount Taishan mandates online real-name timed booking by specific trailhead (no regular walk-up ticket booths). Tickets open 7 days ahead at 00:00 CST daily via the official '泰山景区' WeChat account or '泰山旅游游客服务平台' mini-program (overnight Hongmen sunrise slots sell out fast). Tickets remain valid for 3 days including Dai Temple (re-entry requires a free re-booking). Foreign passport holders enter via manual inspection lanes with original passports.",
+      "applicability": {
+        "who": "所有泰山登山/乘车游客及免票人群、外籍持护照与港澳台旅客",
+        "when": "全年开放（暴雨、雷电、暴雪等极端天气可能临时暂停检票进山）",
+        "conditions": [
+          "最早提前7天于每日00:00在官方平台实名预约，须选定进山口（红门徒步/天外村乘车等）及1小时入园时段",
+          "外籍旅客携护照原件走人工检票通道核验入园",
+          "免票人群同样须线上预约0元票"
+        ],
+        "limitations": [
+          "严格按所选进山口和1小时入园时段检票，选错进山口无法通行",
+          "3日内二次入园须再次在官方系统免费预约时段"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前7天于北京时间 00:00 登录「泰山景区」微信公众号或「泰山旅游游客服务平台」小程序（亦支持12306高铁游及官方授权平台）。",
+        "使用护照信息实名下单，并准确选择进山口（如红门徒步登山、天外村乘旅游车上中天门）与1小时入园时段。",
+        "登山当日携带护照原件，按预约时段前往对应进山口的人工检票通道核验入山。"
+      ],
+      "actionable_steps_en": [
+        "Log into the official '泰山景区' WeChat account or '泰山旅游游客服务平台' mini-program at 00:00 CST, 7 days before your visit.",
+        "Book with passport details and select the exact entrance gate (e.g., Hongmen for hiking, Tianwaicun for shuttle bus) and 1-hour entry window.",
+        "Present your original passport at the manual ticket-checking lane at your booked gate within your time window."
+      ],
+      "pitfalls_or_warnings": [
+        "夜爬看日出的红门夜间/凌晨时段在周末及节假日00:00开售即秒空，切勿临时到山脚买票。",
+        "严禁携带火种、打火机进山，泰山全域实行严格森林防火安检。"
+      ],
+      "structured_facts": {
+        "venue_slug": "taian.mount-taishan",
+        "name": {
+          "zh": "泰山风景区",
+          "en": "Mount Taishan Scenic Area"
+        },
+        "city": {
+          "zh": "泰安",
+          "en": "Tai'an"
+        },
+        "aliases": [
+          "泰山",
+          "东岳泰山",
+          "Mount Tai",
+          "Taishan"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": "00:00",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_lane_passport_check",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信公众号「泰山景区」 / 小程序「泰山旅游游客服务平台」",
+          "name_en": "'泰山景区' Official WeChat / '泰山旅游游客服务平台' Mini-Program",
+          "url": "https://tsgw.taian.gov.cn/art/2025/4/7/art_77180_5653044.html",
+          "wechat_mini_program": "泰山旅游游客服务平台"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": "红门等徒步路线按预约时段全天/夜间开放，天外村/桃花峪景交车按季节运营时段开放",
+        "ticket_price_cny": null,
+        "validity_days": 3
+      },
+      "sources": [
+        {
+          "url": "https://whlyj.taian.gov.cn/art/2024/4/25/art_334572_10302959.html",
+          "publisher": "泰安市文化和旅游局官网",
+          "tier": "S1",
+          "excerpt": "泰山景区全面实行实名制分时段预约购票，境外及港澳台游客预约后须携护照等有效证件原件经人工通道核验入园。"
+        },
+        {
+          "url": "https://tsgw.taian.gov.cn/art/2025/4/7/art_77180_5653044.html",
+          "publisher": "泰山风景名胜区管理委员会官网",
+          "tier": "S1",
+          "excerpt": "官方购票渠道指引与团队/散客预约及防黄牛提醒。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ticket_price_cny",
+        "shuttle_and_cableway_prices_cny"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.mount-wuyi",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "wuyishan",
+        "nanping"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "武夷山主景区0元大门票实名预约与九曲溪竹筏独立抢票规则",
+      "title_en": "Mount Wuyi Free-Admission Real-Name Booking & Jiuqu Stream Bamboo Raft Rules",
+      "summary_zh": "武夷山主景区实行免首道大门票政策，但免票不免预约，现场不设售票窗口，须在「中国武夷山」微信小程序或「武夷山旅游」公众号实名预约0元票；园内观光车（1/2/3日票参考70/85/95元）与九曲溪竹筏漂流（130元/人）为独立必选或核心收费项目。竹筏票极紧俏，需提前7天抢票并按固定班次准点登筏，外籍护照可在官方小程序选护照实名预约并携原件核验入园。",
+      "summary_en": "Mount Wuyi waives the main park entrance fee, but mandatory real-name 0-CNY advance booking is still required via the '中国武夷山' WeChat mini-program (no walk-up booths). Mandatory sightseeing buses (70/85/95 CNY for 1/2/3 days) and the high-demand Jiuqu Stream bamboo raft (130 CNY, booked separately up to 7 days ahead for a fixed departure slot) are paid separately. Foreign passports are accepted in the mini-program; bring original passports for verification.",
+      "applicability": {
+        "who": "所有进入武夷山国家公园主景区及体验九曲溪竹筏漂流的游客（含外籍持护照旅客）",
+        "when": "全年开放（暴雨涨水时九曲溪竹筏可能临时停航）",
+        "conditions": [
+          "主景区0元大门票须提前通过「中国武夷山」小程序实名预约",
+          "九曲溪竹筏漂流票与主景区大门票须分开/优先锁定，按票面固定发筏时间登船",
+          "外籍旅客须携带预约所用护照原件核验入园"
+        ],
+        "limitations": [
+          "免大门票政策以福建文旅及景区实时公告为准，观光车与竹筏均不免票",
+          "竹筏票按趟次对号入座，逾期未到场作废且码头现场通常不补票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "优先提前7天登录微信小程序「中国武夷山」（关注早晨08:00前后放票），先抢购九曲溪竹筏漂流票并锁定班次时间。",
+        "竹筏时间确定后，在同一小程序实名预约同日0元主景区大门票，并按游玩天数选购1/2/3日景区观光车票。",
+        "外籍旅客证件类型选择「护照（Passport）」填报，游览当日携护照原件走闸机或人工通道核验入园及登筏（遇识别障碍可至游客中心人工窗口协助）。"
+      ],
+      "actionable_steps_en": [
+        "First, 7 days in advance (around 08:00 CST), open the '中国武夷山' WeChat mini-program and secure your Jiuqu Stream bamboo raft departure slot.",
+        "Once your raft time is confirmed, book the 0-CNY main park admission and a 1/2/3-day sightseeing bus pass around that slot.",
+        "Select 'Passport' as ID type and bring your original passport on the day for gate/raft check-in (use the visitor center manual desk if needed)."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿先安排完山峰徒步再买竹筏票：旺季九曲溪竹筏经常售罄，必须以竹筏发船时间为核心倒排行程。",
+        "高铁站请认准距离景区更近的「武夷山北站」或「南平市站」接驳信息，以免坐错站绕远。"
+      ],
+      "structured_facts": {
+        "venue_slug": "wuyishan.mount-wuyi",
+        "name": {
+          "zh": "武夷山风景区（含九曲溪竹筏）",
+          "en": "Mount Wuyi Scenic Area & Jiuqu Stream Rafting"
+        },
+        "city": {
+          "zh": "武夷山（南平）",
+          "en": "Wuyishan (Nanping)"
+        },
+        "aliases": [
+          "武夷山国家公园",
+          "九曲溪竹筏",
+          "Mount Wuyi",
+          "Wuyishan"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "direct_gate_or_manual_lane",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信小程序「中国武夷山」 / 微信公众号「武夷山旅游」",
+          "name_en": "WeChat Mini-Program '中国武夷山' / WeChat '武夷山旅游'",
+          "url": "https://fjnews.fjsen.com/2025-07/03/content_31936613.htm",
+          "wechat_mini_program": "中国武夷山"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": null,
+        "ticket_price_cny": {
+          "main_park": 0,
+          "bamboo_raft": 130,
+          "sightseeing_bus_1d": 70,
+          "sightseeing_bus_2d": 85,
+          "sightseeing_bus_3d": 95
+        },
+        "validity_days": null
+      },
+      "sources": [
+        {
+          "url": "https://fjnews.fjsen.com/2025-07/03/content_31936613.htm",
+          "publisher": "东南网（福建省官方新闻门户）",
+          "tier": "S2",
+          "excerpt": "武夷山主景区实行免门票优惠政策，须提前通过官方渠道实名预约0元门票；九曲溪竹筏及观光车另行购票预约。"
+        }
+      ],
+      "conflicts": [
+        "竹筏放票时刻各攻略在07:00与08:00之间存在微调差异，官方新闻稿未固定单一分钟点，故 release_time 填 null 并标注核查。"
+      ],
+      "needs_recheck_fields": [
+        "release_time",
+        "free_admission_policy_end_date",
+        "opening_hours_zh"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.changbai-mountain",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "changbaishan",
+        "yanbian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "seasonal",
+      "title_zh": "长白山景区（北/西/南坡）提前7天18:00放票与外籍护照入园规则",
+      "title_en": "Changbai Mountain (North/West/South Slopes) 7-Day 18:00 Drop & Foreign Passport Rules",
+      "summary_zh": "长白山无现场售票窗口，须提前7天通过官方微信小程序「长白山」实名分时预约：每日18:00释放第7日新票，18:30统一返还预售期内退票库存。北坡、西坡、南坡为三个地理相距较远的独立景区须分开购票（北坡登天池需另购越野倒站车，西坡需登1442级台阶，南坡多限夏季开放且限流最严）。外籍旅客使用护照下单后，须凭护照原件与电子二维码走人工通道核验入园。",
+      "summary_en": "Changbai Mountain has no walk-up ticket windows. Book 7 days ahead via the official '长白山' WeChat mini-program: new tickets release daily at 18:00 CST, and cancelled tickets return to inventory at 18:30 CST. North, West, and South Slopes are geographically separate parks booked independently (North requires an extra 4WD peak shuttle; West requires climbing 1,442 steps; South opens mainly in summer with strict caps). Foreign visitors enter via manual lanes using original passports plus their e-ticket QR code.",
+      "applicability": {
+        "who": "所有长白山北坡/西坡/南坡游客（含外籍持护照/港澳台证件旅客）",
+        "when": "北坡/西坡全年开放（天池主峰是否开放视当日风雪实时决定）；南坡主要夏秋季季节性开放、冬季通常闭园",
+        "conditions": [
+          "须通过微信小程序「长白山」提前7天于18:00实名分时抢票（候补与退票于18:30回库）",
+          "严格按预约入园时段检票，早到或超时可能被闸机拦截",
+          "外籍旅客须携带护照原件并提前截图保存电子二维码"
+        ],
+        "limitations": [
+          "三坡大门票（参考105元）虽有5日有效规则，但各坡环保车、北坡主峰倒站越野车须按具体坡区独立购票",
+          "天气原因导致天池主峰关闭时仅退主峰倒站车费用（如已购），景区其余景点正常开放"
+        ]
+      },
+      "actionable_steps_zh": [
+        "根据体能与季节选好坡区：首次/冬季/亲子首选北坡（配越野车登顶），想看全景且体能好选西坡（1442级台阶），夏季想看原始风貌抢南坡。",
+        "提前7天于北京时间 18:00 登录「长白山」微信小程序（若售罄可在 18:30 蹲守退票回库或提交官方候补），选护照实名下单并锁定入园时段。",
+        "提前截图保存购票电子二维码以防山区无信号；入园当日携护照原件与二维码走人工检票通道核验。"
+      ],
+      "actionable_steps_en": [
+        "Choose your slope by season and fitness: North Slope (best year-round & family-friendly with peak 4WD), West Slope (1,442 steps), or South Slope (summer-focused, tightest quota).",
+        "Log into the official '长白山' WeChat mini-program at 18:00 CST 7 days ahead (or check returned inventory at 18:30 CST / join official waitlist) and book with passport details.",
+        "Screenshot your e-ticket QR code offline before entering the mountains and present it with your original passport at the manual inspection lane."
+      ],
+      "pitfalls_or_warnings": [
+        "北坡、西坡、南坡相距1.5-3小时车程，切勿买错坡区或高估一天打卡多坡的时间。",
+        "南坡冬季一般关闭，且靠近边境区域，出行前务必在「长白山」小程序查当日开闭园实时状态。"
+      ],
+      "structured_facts": {
+        "venue_slug": "changbaishan.scenic-area",
+        "name": {
+          "zh": "长白山景区（北/西/南坡）",
+          "en": "Changbai Mountain Scenic Area (North/West/South Slopes)"
+        },
+        "city": {
+          "zh": "长白山（吉林）",
+          "en": "Changbaishan (Jilin)"
+        },
+        "aliases": [
+          "长白山天池",
+          "长白山北坡",
+          "长白山西坡",
+          "Changbai Mountain",
+          "Tianchi Lake"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": "18:00",
+        "refund_return_time": "18:30",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_lane_passport_and_qr",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信小程序「长白山」 / 长白山管委会官网",
+          "name_en": "Official WeChat Mini-Program '长白山' / Changbaishan Gov Portal",
+          "url": "https://www.changbaishan.gov.cn/hdjl/zfsqpt/jlszbsbhkfqglwyh/sqck/blhf/202309/t20230912_259549.html",
+          "wechat_mini_program": "长白山"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": null,
+        "ticket_price_cny": {
+          "base_admission_ref": 105
+        },
+        "validity_days": 5
+      },
+      "sources": [
+        {
+          "url": "https://www.changbaishan.gov.cn/hdjl/zfsqpt/jlszbsbhkfqglwyh/sqck/blhf/202309/t20230912_259549.html",
+          "publisher": "长白山保护开发区管理委员会官网",
+          "tier": "S1",
+          "excerpt": "官方明确长白山景区门票指定购票渠道为「长白山」微信小程序实名分时预约。"
+        },
+        {
+          "url": "https://www.thepaper.cn/newsDetail_forward_31377093",
+          "publisher": "澎湃新闻（转引长白山景区票务规则）",
+          "tier": "S2",
+          "excerpt": "长白山景区实行提前7天实名购票，每日18:00更新新一天预售库存，18:30统一返还预售期内退票库存，切勿轻信黄牛。"
+        },
+        {
+          "url": "https://www.cbmt.com.cn/news/jingdianjieshao",
+          "publisher": "长白山旅游股份有限公司官网",
+          "tier": "S1",
+          "excerpt": "北景区、西景区、南景区分别独立游览，北坡登天池需另乘主峰倒站车。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "opening_hours_zh",
+        "south_slope_seasonal_open_dates",
+        "shuttle_and_4wd_prices_cny"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.hukou-waterfall",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "yanan",
+        "linfen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "黄河壶口瀑布（陕西侧/山西侧）晋陕一票通2日有效与护照购票规则",
+      "title_en": "Yellow River Hukou Waterfall (Shaanxi & Shanxi Sides) 2-Day Cross-Province Ticket & Passport Rules",
+      "summary_zh": "黄河壶口瀑布横跨陕西宜川与山西吉县，已实施晋陕双向「一票通」政策：在任一侧购票（全价参考80元/人）均两日内有效，可跨省游览陕西和山西两侧观瀑区；但两侧摆渡车/观光车（单侧往返参考16元/人）须分别另购。外籍旅客可通过官方公众号、授权国际OTA或携护照原件在现场售票窗口人工办理实名购票入园，60周岁及以上老人（含持外籍护照）凭年龄证件享首道门票免票。",
+      "summary_en": "Straddling Shaanxi (Yichuan) and Shanxi (Jixian), Hukou Waterfall offers a unified cross-province admission ticket (~80 CNY) valid for 2 days on both banks, though each province's mandatory shuttle bus (~16 CNY round-trip) is purchased separately. Foreign visitors can book via official channels, passport-friendly OTAs, or directly at on-site ticket counters with original passports; seniors aged 60+ (including foreign passport holders) qualify for base-ticket exemption.",
+      "applicability": {
+        "who": "所有游览壶口瀑布陕西侧或山西侧的散客（含外籍持护照旅客）",
+        "when": "全年开放（常规08:00-17:00售票入园；黄河汛期泄洪或冬季特大冰凌期可能临时闭园）",
+        "conditions": [
+          "任一侧购门票均2日内有效且晋陕两侧互通，须实名登记有效证件",
+          "游客中心距核心观瀑区较远，通常需购景区摆渡车票",
+          "外籍旅客须携带护照原件办理购票或核验入园"
+        ],
+        "limitations": [
+          "仅首道门票晋陕互通，陕西侧与山西侧的景区摆渡车票互不通用",
+          "节假日建议提前3-5天线上预约以防限流"
+        ]
+      },
+      "actionable_steps_zh": [
+        "根据出发方向（西安/延安方向选陕西侧，临汾/平遥方向选山西侧）决定首入侧；若想两省同游，利用2日互通政策跨黄河大桥游览对岸。",
+        "平日提前1-2天（节假日提前3-5天）在「黄河壶口瀑布旅游区」公众号或支持护照的正规渠道预约，或直接携护照原件在景区窗口人工购票并加购摆渡车票。",
+        "年满60周岁外籍旅客携带护照原件至人工窗口核验免首道门票（仅购摆渡车票）。"
+      ],
+      "actionable_steps_en": [
+        "Pick your entry bank based on your route (Shaanxi side from Xi'an/Yan'an; Shanxi side from Linfen/Pingyao), and use the 2-day cross-province validity to view both sides if desired.",
+        "Book 1-2 days ahead (3-5 days for holidays) via official accounts or passport-supporting platforms, or buy at the on-site counter with your original passport plus shuttle bus ticket.",
+        "Foreign seniors aged 60+ should present original passports at the manual counter for base-admission fee waiver (shuttle bus paid separately)."
+      ],
+      "pitfalls_or_warnings": [
+        "黄河上游汛期泄洪或极端暴雨时景区会紧急闭园，出发前一天务必查官方开放状态。",
+        "山西侧地势略高利于拍全景及龙洞（龙洞另收费），陕西侧平视瀑布水雾大，注意保护相机防湿。"
+      ],
+      "structured_facts": {
+        "venue_slug": "yanan-linfen.hukou-waterfall",
+        "name": {
+          "zh": "黄河壶口瀑布旅游区（陕西侧/山西侧）",
+          "en": "Yellow River Hukou Waterfall (Shaanxi & Shanxi)"
+        },
+        "city": {
+          "zh": "延安 / 临汾",
+          "en": "Yan'an / Linfen"
+        },
+        "aliases": [
+          "壶口瀑布",
+          "陕西壶口瀑布",
+          "山西壶口瀑布",
+          "Hukou Waterfall"
+        ],
+        "requirement": "recommended",
+        "window_days": 7,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_or_passport_scan",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信公众号「黄河壶口瀑布旅游区」 / 景区现场售票窗口",
+          "name_en": "Official WeChat '黄河壶口瀑布旅游区' & On-Site Ticket Counters",
+          "url": "https://peking.bjd.com.cn/content/s6a203a22e4b0e45f3fd28097.html",
+          "wechat_mini_program": "黄河壶口瀑布旅游区"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": "08:00-17:00（随季节与黄河水文情况动态微调）",
+        "ticket_price_cny": {
+          "cross_province_admission": 80,
+          "shuttle_roundtrip_per_side": 16
+        },
+        "validity_days": 2
+      },
+      "sources": [
+        {
+          "url": "https://peking.bjd.com.cn/content/s6a203a22e4b0e45f3fd28097.html",
+          "publisher": "北京日报客户端（权威官媒）",
+          "tier": "S2",
+          "excerpt": "晋陕两省黄河壶口瀑布景区实行一票通游两省及实名制预约政策。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "release_time",
+        "flood_season_temporary_closure_notice",
+        "official_https_portal_url"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.daocheng-yading",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "daocheng",
+        "ganzi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "稻城亚丁景区实名限流预约、外宾人工窗口及冬春长线封闭规则",
+      "title_en": "Daocheng Yading Real-Name Quota Booking, Foreign Visitor Desk & Winter Trail Closure Rules",
+      "summary_zh": "稻城亚丁实行全网实名制预约与单日限流（高峰限流15000人），现场常规窗口已停售当日票，通常可提前7天通过「稻城亚丁景区」官方公众号/小程序或授权OTA预约。外籍护照游客可在线预约，若系统遇护照录入障碍，可携护照原件赴景区外宾/人工窗口办理并经人工通道核验入园；冬春冰冻期牛奶海、五色海等高海拔长线可能季节性封闭。",
+      "summary_en": "Daocheng Yading enforces online real-name booking and daily caps (e.g., 15,000 peak limit) with no regular walk-up adult ticket booths; book up to 7 days ahead via the official '稻城亚丁景区' WeChat platform or authorized OTAs. Foreign passport holders enter via manual lanes with original passports (or get assistance at the foreign-visitor counter if online entry fails). High-altitude long trails (Milk Lake / Five-Color Lake) may close seasonally in winter/spring ice.",
+      "applicability": {
+        "who": "所有进入稻城亚丁景区的游客（含外籍持护照/港澳台证件旅客）",
+        "when": "全年开放（9-10月秋景及国庆最火爆；冬春冰冻期长线常实施生态或冰雪封闭，仅开短线）",
+        "conditions": [
+          "提前3-7天在「稻城亚丁景区」官方渠道或授权平台实名预约门票及观光车",
+          "持外籍护照须携带原件走人工通道核验"
+        ],
+        "limitations": [
+          "高海拔（洛绒牛场约4180米、牛奶海约4600米）气候多变，须关注长线实时开闭公告",
+          "观光车与电瓶车按需另购"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出行前先在「稻城亚丁景区」官方公众号确认长线（牛奶海、五色海）当期是否开放。",
+        "旺季提前5-7天通过「稻城亚丁景区」小程序或支持护照的授权平台实名预约门票+大巴套票。",
+        "游览当日携带护照原件抵达扎灌崩/游客中心，走外宾/人工核验通道入园。"
+      ],
+      "actionable_steps_en": [
+        "Check the official '稻城亚丁景区' WeChat account before departure to verify whether long trails (Milk Lake / Five-Color Lake) are open.",
+        "Book admission + sightseeing bus 5-7 days ahead in peak seasons via the official mini-program or passport-supporting authorized OTAs.",
+        "Bring your original passport to the visitor center foreign-visitor / manual inspection lane for entry."
+      ],
+      "pitfalls_or_warnings": [
+        "冬春季切勿盲目为牛奶海/五色海长线长途奔赴而未核查封山通告。",
+        "高海拔徒步消耗大，注意防寒防雨、留足末班观光车下山时间（切勿错过末班大巴）。"
+      ],
+      "structured_facts": {
+        "venue_slug": "daocheng.yading",
+        "name": {
+          "zh": "稻城亚丁景区",
+          "en": "Daocheng Yading Nature Reserve"
+        },
+        "city": {
+          "zh": "稻城（甘孜州）",
+          "en": "Daocheng (Ganzi)"
+        },
+        "aliases": [
+          "亚丁风景区",
+          "稻城亚丁",
+          "Daocheng Yading"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_or_manual_lane",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信公众号/小程序「稻城亚丁景区」 / 官方票务网",
+          "name_en": "'稻城亚丁景区' Official WeChat / Yading Official Ticketing Portal",
+          "url": null,
+          "wechat_mini_program": "稻城亚丁景区"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": null,
+        "ticket_price_cny": null,
+        "validity_days": null
+      },
+      "sources": [
+        {
+          "url": "https://cbgc.scol.com.cn/news/8162135",
+          "publisher": "川观新闻（四川日报报业集团官方客户端）",
+          "tier": "S2",
+          "excerpt": "详载稻城亚丁景区实名预约入园、长线（贡嘎措至牛奶海、五色海）冬春封闭管理公告及售票/观光车运行安排。"
+        },
+        {
+          "url": "https://sichuan.scol.com.cn/ggxw/202607/83285946.html",
+          "publisher": "四川在线（四川官方新闻门户）",
+          "tier": "S2",
+          "excerpt": "报道稻城亚丁景区全网实名制分时预约入园规则及现场证件核验入园安排。"
+        },
+        {
+          "url": "https://www.cqnews.net/web/content_1574331173844901888.html",
+          "publisher": "华龙网（重庆官方新闻门户）",
+          "tier": "S2",
+          "excerpt": "发布稻城亚丁景区冬春封闭公告，确认中短线正常开放而高海拔长线季节性封闭。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "release_time",
+        "ticket_price_cny",
+        "opening_hours_zh",
+        "winter_long_trail_open_dates"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.tianshan-tianchi",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "fukang",
+        "urumqi"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "新疆天山天池景区实名分时预约、两日有效与外籍护照办理规则",
+      "title_en": "Tianshan Tianchi (Heavenly Lake) Real-Name Booking, 2-Day Validity & Passport Rules",
+      "summary_zh": "天山天池已取消常规现场人工售票，实行线上实名分时预约（建议提前1-3天），官方小程序为「寻梦天山做客天池」/「玩转天山天池」公众号。旺季（4-10月）套票155元（门票95+必选区间车60），冬春季（11-3月）套票105元（门票45+区间车60），实行一票两日有效。外籍旅客可在线用护照预约，若遇系统兼容障碍可携护照原件在游客服务中心人工/自助协助办理（官方热线 400-8706-110）。",
+      "summary_en": "Tianshan Tianchi (Heavenly Lake) requires advance real-name timed booking (recommended 1-3 days ahead; no standard walk-up sales) via the official '寻梦天山做客天池' mini-program. Bundles including mandatory shuttle buses cost 155 CNY peak (Apr-Oct: 95+60) and 105 CNY winter/spring (Nov-Mar: 45+60), valid for 2 days. Foreign passport holders can book online or seek assistance with original passports at the visitor center desk (helpline 400-8706-110).",
+      "applicability": {
+        "who": "所有进入天山天池风景名胜区的散客（含外籍持护照旅客）",
+        "when": "全年开放（旺季4月1日-10月31日，冬春季11月1日-次年3月31日）",
+        "conditions": [
+          "须提前1-3天通过官方小程序实名分时预约门票+区间车套票",
+          "私家车禁入核心景区，60元区间车为必选交通",
+          "外籍旅客须携带护照原件核验或至游客中心人工协助"
+        ],
+        "limitations": [
+          "部分外籍护照在线实名验证偶有兼容限制，建议预留到访游客中心人工协助时间",
+          "马牙山索道、游船等二次消费项目另行购票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前1-3天在微信搜索官方小程序「寻梦天山做客天池」或关注「玩转天山天池」公众号预约门票+区间车套票。",
+        "外籍旅客选择证件类型「护照」准确录入信息；如线上提交受阻，先致电官方客服 400-8706-110 确认当日外宾线下窗口办理流程。",
+        "游览当日携带护照原件抵达景区游客服务中心核验并换乘景区区间车上山。"
+      ],
+      "actionable_steps_en": [
+        "Book the admission + shuttle bus bundle 1-3 days ahead on the official '寻梦天山做客天池' WeChat mini-program.",
+        "Select 'Passport' as ID type; if the mini-program rejects foreign passport verification, call +86-400-8706-110 ahead to confirm on-site foreign-visitor desk handling.",
+        "Bring your original passport to the Visitor Service Center for verification and board the mandatory park shuttle bus."
+      ],
+      "pitfalls_or_warnings": [
+        "天山天池不接待未预约自驾直入，所有私家车均须停放在游客中心停车场换乘景区区间车。",
+        "池畔海拔约1910米，昼夜温差大，冬季湖面结冰且气温极低，须备防滑保暖装备。"
+      ],
+      "structured_facts": {
+        "venue_slug": "urumqi.tianshan-tianchi",
+        "name": {
+          "zh": "天山天池风景名胜区",
+          "en": "Tianshan Tianchi (Heavenly Lake)"
+        },
+        "city": {
+          "zh": "阜康（乌鲁木齐周边）",
+          "en": "Fukang (near Urumqi)"
+        },
+        "aliases": [
+          "天山天池",
+          "新疆天池",
+          "Heavenly Lake of Tianshan"
+        ],
+        "requirement": "required",
+        "window_days": null,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_or_passport_scan",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信小程序「寻梦天山做客天池」 / 天山天池官方 FAQ",
+          "name_en": "Official WeChat Mini-Program '寻梦天山做客天池' & Tianchi Official Portal",
+          "url": "https://www.yujiantianchi.com/faq.html",
+          "wechat_mini_program": "寻梦天山做客天池"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": null,
+        "ticket_price_cny": {
+          "peak_bundle_apr_oct": 155,
+          "winter_bundle_nov_mar": 105,
+          "shuttle_included": 60
+        },
+        "validity_days": 2
+      },
+      "sources": [
+        {
+          "url": "https://www.yujiantianchi.com/faq.html",
+          "publisher": "天山天池官方票务平台",
+          "tier": "S1",
+          "excerpt": "天山天池实行线上实名分时预约，外籍及特殊证件游客可至游客服务中心人工协助，官方咨询热线 400-8706-110。"
+        },
+        {
+          "url": "https://wlt.xinjiang.gov.cn/wlt/c112791/202409/e9392913591d403885cf81adac0e44f4.shtml",
+          "publisher": "新疆维吾尔自治区文化和旅游厅官网",
+          "tier": "S1",
+          "excerpt": "天山天池旺季门票95元、区间车60元，实行一票两日有效政策。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "window_days",
+        "release_time",
+        "opening_hours_zh"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.kanas-scenic-area",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "altay",
+        "burqin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "新疆喀纳斯景区「原行网」实名预约、护照购票与白哈巴边境管理区红线",
+      "title_en": "Kanas Scenic Area (Xinjiang) Official Booking, Passport Entry & Baihaba Border Zone Rules",
+      "summary_zh": "喀纳斯景区实行全网实名制分时预约与承载量限流，官方指定平台为国有控股「原行网」小程序及「喀纳斯景区」公众号（建议旺季提前3-7天预订；旺季门票参考160元/2日有效，区间车另购）。外籍护照若在线上小程序遇实名录入受限，可携护照原件赴贾登峪门票站人工窗口办理。关键红线：喀纳斯主景区与禾木通常无需边防证，但相邻的白哈巴村属边境管理区，外籍旅客前往白哈巴有严格边境通行审批限制，切勿盲目自行前往。",
+      "summary_en": "Kanas enforces timed real-name booking and strict peak-season caps via the official '原行网' mini-program and '喀纳斯景区' WeChat account (book 3-7 days ahead in summer/autumn; peak base ticket ~160 CNY for 2 days, shuttle bus extra). If foreign passport booking fails online, present original passports at the Jiadengyu Gate manual counter. CRITICAL BORDER RULE: Kanas main park and Hemu do not require a border permit, whereas nearby Baihaba Village is a restricted border zone with strict foreign-access limits—never travel to Baihaba without prior official clearance.",
+      "applicability": {
+        "who": "所有前往喀纳斯主景区（喀纳斯湖、三湾、观鱼台）及周边禾木/白哈巴的旅客（含外籍持护照旅客）",
+        "when": "全年开放（7-8月暑期及9月下旬-10月上旬金秋极火爆且易饱和停售；冬季需查公路积雪与景区开放公告）",
+        "conditions": [
+          "通过「原行网」或「喀纳斯景区」官方微信平台提前3-7天实名预约门票及区间车",
+          "外籍旅客携护照原件在贾登峪门票站人工窗口协助购票或核验入园",
+          "仅游喀纳斯主景区及禾木通常无需边防证；涉及白哈巴村属边境管理区"
+        ],
+        "limitations": [
+          "外籍普通护照持有人进入白哈巴等边境管理村常受边防管控或暂不开放，出发前必须向阿勒泰当地正规旅行社或景区/边防部门确认最新外宾开放政策",
+          "白哈巴等边境区域全域禁飞无人机"
+        ]
+      },
+      "actionable_steps_zh": [
+        "旺季提前3-7天登录「原行网」或「喀纳斯景区」微信公众号实名预约喀纳斯门票与一进/二进区间车。",
+        "若外籍护照在小程序实名认证受阻，提前联系喀纳斯景区客服或当地持牌涉外旅行社确认，并预留时间携护照原件至贾登峪门票站人工窗口办理。",
+        "行程仅限喀纳斯主景区与禾木即可避开边境证限制；如计划前往白哈巴村，务必提前核实外籍旅客当期是否获准通行，切勿未确认就买票或乘车。"
+      ],
+      "actionable_steps_en": [
+        "Book Kanas admission and 1-entry/2-entry shuttle bus passes 3-7 days ahead in peak seasons via the official '原行网' or '喀纳斯景区' WeChat platform.",
+        "If the mini-program cannot verify a foreign passport, confirm with scenic customer service or a licensed local agency and allow extra time at the Jiadengyu Gate manual counter with your original passport.",
+        "Stick to Kanas main area and Hemu to avoid border-zone restrictions; verify foreign entry eligibility with authorities before attempting any trip to Baihaba Village."
+      ],
+      "pitfalls_or_warnings": [
+        "国庆与9月下旬金秋高峰常触发最大承载量暂停售票，严禁旺季无预约直冲贾登峪门票站。",
+        "外籍游客切勿混淆国内游客「现场补办边防证即可进白哈巴」的攻略——边境管控区对外宾政策独立且严格。"
+      ],
+      "structured_facts": {
+        "venue_slug": "altay.kanas-scenic-area",
+        "name": {
+          "zh": "喀纳斯景区",
+          "en": "Kanas Scenic Area"
+        },
+        "city": {
+          "zh": "阿勒泰（布尔津）",
+          "en": "Altay (Burqin)"
+        },
+        "aliases": [
+          "喀纳斯湖",
+          "喀纳斯",
+          "Kanas Lake",
+          "Kanas Nature Reserve"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_at_jiadengyu_if_online_blocked",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信小程序「原行网」 / 微信公众号「喀纳斯景区」",
+          "name_en": "Official Mini-Program '原行网' / WeChat '喀纳斯景区'",
+          "url": "https://www.cnxjly.com/131940.html",
+          "wechat_mini_program": "原行网"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": null,
+        "ticket_price_cny": {
+          "peak_admission_ref": 160
+        },
+        "validity_days": 2,
+        "border_permit_note": "喀纳斯主景区与禾木无需边防证；白哈巴村属边境管理区，外籍旅客须提前核实当期涉外边防准入政策"
+      },
+      "sources": [
+        {
+          "url": "https://www.cnxjly.com/131940.html",
+          "publisher": "新疆旅游官方资讯平台（转引喀纳斯景区及原行网公告）",
+          "tier": "S2",
+          "excerpt": "喀纳斯景区通过「原行网」及「喀纳斯景区」公众号实行实名预约限流，特殊证件游客可至贾登峪门票站人工窗口办理。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "release_time",
+        "foreign_passport_online_support_on_yuanxingwang",
+        "baihaba_foreign_access_status",
+        "opening_hours_zh"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.mount-emei",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "emeishan",
+        "leshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "峨眉山景区提前15天实名预约与金顶/高山区观光车独立分时预约规则",
+      "title_en": "Mount Emei 15-Day Real-Name Booking & Separate Golden Summit Bus Time-Slot Rules",
+      "summary_zh": "峨眉山已取消线下售票窗口，官方通道为「峨眉山旅游官方平台」小程序及「峨眉山景区」公众号，最多可提前15天预约，大门票2个自然日内有效。最关键红线：前往金顶（雷洞坪）的高山区观光车实行与大门票分离的「独立分时预约」与金顶日限流，仅买大门票未锁高山区观光车时段将无法乘车上金顶。外籍护照支持线上实名填写并携原件人证票预检乘车入园。",
+      "summary_en": "Mount Emei closed walk-up ticket booths; book up to 15 days ahead via the official '峨眉山旅游官方平台' mini-program or '峨眉山景区' WeChat account (admission valid for 2 calendar days). CRITICAL RULE: Sightseeing buses to Leidongping / Golden Summit require a SEPARATE timed reservation subject to strict daily quotas—buying base admission alone does NOT guarantee Golden Summit bus access. Foreign visitors book with passport details and bring original passports for pre-boarding verification.",
+      "applicability": {
+        "who": "所有峨眉山登山及赴金顶游客（含外籍持护照/港澳台证件旅客）",
+        "when": "全年开放（节假日及暑期金顶观光车极易提前售罄）",
+        "conditions": [
+          "提前1-15天（旺季建议至少提前5-7天）通过官方平台同时预约大门票与高山区（雷洞坪）观光车时段",
+          "同一乘车人同日仅限约1个高山区观光车时段，须凭预约所用护照原件人证票预检",
+          "金顶往返索道另行购买"
+        ],
+        "limitations": [
+          "提前到达乘车点须等候至预约时段进站；超时未乘车且后续无余票时，通常需延至当日14:00后方可候补检票",
+          "切勿仅买大门票而漏买高山区观光车票"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前5-15天通过微信小程序「峨眉山旅游官方平台」或授权平台，选护照实名购买峨眉山大门票（2自然日有效）。",
+        "务必在同一订单或同步操作中，锁定前往雷洞坪（金顶方向）的高山区观光车具体小时时段（官方咨询电话 400-8196-333）。",
+        "乘车当日携带护照原件按预约时段到报国寺/黄湾等指定客运中心完成人证票预检上车，再视行程现场或线上购金顶索道票。"
+      ],
+      "actionable_steps_en": [
+        "5-15 days ahead, open the official '峨眉山旅游官方平台' WeChat mini-program or authorized platforms and buy Mount Emei admission (2 calendar days valid) with Passport ID.",
+        "In the same session, lock your exact hourly timed slot for the high-altitude sightseeing bus to Leidongping / Golden Summit (helpline +86-400-8196-333).",
+        "Bring your original passport to the designated bus station within your booked slot for ID-ticket pre-check, then purchase Golden Summit cableway tickets as needed."
+      ],
+      "pitfalls_or_warnings": [
+        "峨眉山最大踩坑是只买了景区大门票却没抢到雷洞坪高山区观光车票，导致无法乘车登金顶。",
+        "景区内野生猴群较常见，切勿手提塑料袋或喂食、挑逗猴群。"
+      ],
+      "structured_facts": {
+        "venue_slug": "leshan.mount-emei",
+        "name": {
+          "zh": "峨眉山风景名胜区",
+          "en": "Mount Emei Scenic Area"
+        },
+        "city": {
+          "zh": "峨眉山（乐山）",
+          "en": "Emeishan (Leshan)"
+        },
+        "aliases": [
+          "峨眉山",
+          "峨眉山金顶",
+          "Mount Emei",
+          "Emeishan"
+        ],
+        "requirement": "required",
+        "window_days": 15,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "direct_gate_or_manual_lane",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信小程序「峨眉山旅游官方平台」 / 微信公众号「峨眉山景区」",
+          "name_en": "'峨眉山旅游官方平台' Mini-Program / '峨眉山景区' WeChat",
+          "url": "https://www.leshan.gov.cn/lsswszf/gsgg/92337833/781992631300165.html",
+          "wechat_mini_program": "峨眉山旅游官方平台"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": null,
+        "ticket_price_cny": null,
+        "validity_days": 2
+      },
+      "sources": [
+        {
+          "url": "https://www.leshan.gov.cn/lsswszf/gsgg/92337833/781992631300165.html",
+          "publisher": "乐山市人民政府官网",
+          "tier": "S1",
+          "excerpt": "峨眉山景区实行全网实名预约及高山区观光车分时预约，持身份证、护照等有效证件人证票预检乘车。"
+        },
+        {
+          "url": "https://sichuan.scol.com.cn/ggxw/202603/83219844.html",
+          "publisher": "四川在线（四川省官方重点新闻网）",
+          "tier": "S2",
+          "excerpt": "峨眉山2026年高山区观光车预约、入园及官方咨询电话 400-8196-333 通告。"
+        },
+        {
+          "url": "https://w.huanqiu.com/article/4QgtEhlq6ec",
+          "publisher": "环球网",
+          "tier": "S2",
+          "excerpt": "峨眉山可提前15天预约，高山区观光车实行分时段限量预约及超时改签/14:00后检票规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "release_time",
+        "ticket_price_cny",
+        "opening_hours_zh"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.huanglong-scenic-area",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "songpan",
+        "aba"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "黄龙国家级风景名胜区「阿坝旅游网」14天实名预约、索道与护照入园规则",
+      "title_en": "Huanglong Scenic Area 14-Day Aba Tourism Real-Name Booking, Cableway & Passport Rules",
+      "summary_zh": "黄龙景区与九寨沟共用阿坝州官方统一票务平台「阿坝旅游网」（abatour.com 及小程序），实行全网实名制限量预约，最早可提前14天同步预订门票及上行索道票。外籍旅客下单时填写护照信息，入园当日须携护照原件至游客中心/售票处人工窗口核验换票或经人工通道进园（票务热线 400-088-6969 / 0837-7249188）。",
+      "summary_en": "Huanglong shares Aba Prefecture's official booking platform '阿坝旅游网' (abatour.com & WeChat mini-program) with Jiuzhaigou, opening real-name admission and uphill cableway tickets up to 14 days ahead under daily caps. Foreign visitors book with passport details and bring original passports to the visitor center manual desk for verification or ticket pickup (helplines 400-088-6969 / +86-837-7249188).",
+      "applicability": {
+        "who": "所有游览黄龙钙华彩池与五彩池的散客（含外籍持护照旅客）",
+        "when": "全年开放（高海拔约3100-3576米；每年12月中旬至次年3月下旬红岩关索道常因冬季维护或冰雪停运，仅可徒步游览）",
+        "conditions": [
+          "提前1-14天通过「阿坝旅游网」官网/小程序实名预约门票及上行索道票",
+          "外籍旅客携护照原件在人工窗口核验或换票入园"
+        ],
+        "limitations": [
+          "乘索道上山后仍需乘坐电瓶车或步行约2-3公里栈道至最高点五彩池",
+          "冬季索道停运期与淡旺季票价须以 huanglong.com 及阿坝旅游网当日公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前7-14天登录「阿坝旅游网」小程序或 abatour.com，使用护照信息实名预订黄龙大门票，并强烈建议同步加购上行索道票（上山省力，步行下山沿途观彩池）。",
+        "如线上护照操作遇阻，可致电阿坝旅游网热线 400-088-6969 或黄龙票务咨询 0837-7249188 核实。",
+        "游玩当日携带护照原件提前到游客中心人工窗口核验或换票后乘索道入园。"
+      ],
+      "actionable_steps_en": [
+        "7-14 days ahead, book Huanglong admission plus an uphill cableway ticket (ride up, walk down past the travertine pools) via '阿坝旅游网' or abatour.com using Passport ID.",
+        "If foreign-passport entry encounters issues online, call Aba Tourism (400-088-6969) or Huanglong Ticketing (+86-837-7249188).",
+        "Bring your original passport on visit day for manual-window check-in/ticket exchange before boarding the cableway."
+      ],
+      "pitfalls_or_warnings": [
+        "黄龙五彩池海拔约3576米，强烈建议买上行索道+徒步下山以降低高海拔体力负荷。",
+        "乘川青铁路高铁至「黄龙九寨站」后仍有约1小时公路接驳车程，务必把接驳时间计入入园安排。"
+      ],
+      "structured_facts": {
+        "venue_slug": "aba.huanglong-scenic-area",
+        "name": {
+          "zh": "黄龙国家级风景名胜区",
+          "en": "Huanglong Scenic and Historic Interest Area"
+        },
+        "city": {
+          "zh": "松潘（阿坝州）",
+          "en": "Songpan (Aba)"
+        },
+        "aliases": [
+          "黄龙景区",
+          "黄龙五彩池",
+          "Huanglong National Park"
+        ],
+        "requirement": "required",
+        "window_days": 14,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_exchange_or_manual_lane",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "阿坝旅游网（abatour.com / 小程序）/ 黄龙管理局官网",
+          "name_en": "Aba Tourism Official Portal (abatour.com) & Huanglong Official Website",
+          "url": "https://www.huanglong.com/cn/ylfw/lyxz",
+          "wechat_mini_program": "阿坝旅游网"
+        },
+        "official_only": true,
+        "partner_links": false,
+        "opening_hours_zh": null,
+        "ticket_price_cny": null,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.huanglong.com/cn/ylfw/lyxz",
+          "publisher": "黄龙国家级风景名胜区管理局官网",
+          "tier": "S1",
+          "excerpt": "黄龙景区实名制购票与游览须知，票务咨询电话 0837-7249188。"
+        },
+        {
+          "url": "https://www.abatour.com/",
+          "publisher": "阿坝旅游网（官方指定票务平台）",
+          "tier": "S1",
+          "excerpt": "黄龙景区门票及索道官方线上实名预约入口，咨询热线 400-088-6969。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "release_time",
+        "ticket_price_cny",
+        "opening_hours_zh",
+        "winter_cableway_maintenance_dates"
+      ]
+    },
+    {
+      "id": "booking_rules.nature.huangguoshu-waterfall",
+      "domain": "booking_rules",
+      "subtopic": "unesco_nature",
+      "cities": [
+        "anshun"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "贵州黄果树瀑布提前15天预约、水帘洞「安旅通」独立免费预约与护照入园规则",
+      "title_en": "Huangguoshu Waterfall 15-Day Booking, Separate Water-Curtain Cave Slot & Passport Rules",
+      "summary_zh": "黄果树风景区实行「无预约、不旅游」，现场不售当日票，可提前1-15天通过「安旅通」或「一码游贵州」微信/支付宝小程序预约大门票+必选50元观光车。核心红线：大瀑布内的「水帘洞」因通道狭窄实行免费但独立的每日限流分时预约（约6000人/日），即便通过第三方买了大门票，仍必须登录「安旅通」单独补约水帘洞时段且仅当日有效。外籍旅客选护照下单并携原件经人工通道核验入园。",
+      "summary_en": "Huangguoshu Waterfall enforces strict advance real-name booking (1-15 days ahead; no walk-up same-day tickets) via the official '安旅通' or '一码游贵州' WeChat/Alipay mini-programs, bundling mandatory 50 CNY sightseeing buses. CRITICAL RULE: Entering Water-Curtain Cave requires a SEPARATE free timed reservation on '安旅通' (capped at ~6,000/day and valid only on the booked date)—even if your base ticket came from an OTA. Foreign passport holders enter via manual inspection lanes with original passports.",
+      "applicability": {
+        "who": "所有游览黄果树大瀑布、天星桥、陡坡塘及水帘洞的散客（含外籍持护照旅客）",
+        "when": "全年开放（6-9月丰水期与暑期最壮观也最难约；枯水期水量较小）",
+        "conditions": [
+          "须至少提前1天（最早提前15天）通过「安旅通」或「一码游贵州」实名预约大门票+50元观光车",
+          "进入水帘洞必须在「安旅通」免费单独预约具体游览时段",
+          "外籍旅客携护照原件走景区人工通道核验"
+        ],
+        "limitations": [
+          "大门票虽常有多日有效政策，但水帘洞预约名额仅限预约当日对应时段有效",
+          "水帘洞预约全程免费，官方严禁第三方有偿代约"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前5-15天打开微信/支付宝「安旅通」或「一码游贵州」小程序，使用护照实名预约黄果树大门票+50元观光车票。",
+        "预约成功大门票后，立即在「安旅通」小程序内免费勾选「水帘洞」并锁定具体入洞时段（通过第三方购票者亦须到「安旅通」补约）。",
+        "游览当日携带护照原件经人工检票通道入园，并按时段前往大瀑布景区穿行水帘洞（备雨衣与防滑鞋）。"
+      ],
+      "actionable_steps_en": [
+        "5-15 days ahead, open the official '安旅通' or '一码游贵州' WeChat/Alipay mini-program and book Huangguoshu admission + mandatory 50 CNY sightseeing bus with Passport ID.",
+        "Immediately add a free timed slot for Water-Curtain Cave inside '安旅通' (required even if you bought admission via an OTA).",
+        "Bring your original passport to the manual gate lane on visit day and pack a poncho and non-slip shoes for the wet cave walkway."
+      ],
+      "pitfalls_or_warnings": [
+        "黄果树三大片区（大瀑布、天星桥、陡坡塘）分散在不同山谷，必须乘观光车往返，不可纯步行。",
+        "水帘洞未在「安旅通」单独约到时仍可游览大瀑布全景及另两大片区，切勿轻信黄牛收费代约水帘洞。"
+      ],
+      "structured_facts": {
+        "venue_slug": "anshun.huangguoshu-waterfall",
+        "name": {
+          "zh": "黄果树瀑布风景区",
+          "en": "Huangguoshu Waterfall Scenic Area"
+        },
+        "city": {
+          "zh": "安顺",
+          "en": "Anshun"
+        },
+        "aliases": [
+          "黄果树大瀑布",
+          "黄果树水帘洞",
+          "Huangguoshu Falls"
+        ],
+        "requirement": "required",
+        "window_days": 15,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_lane_passport_check",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信/支付宝小程序「安旅通」 / 「一码游贵州」",
+          "name_en": "Official WeChat/Alipay Mini-Programs '安旅通' & '一码游贵州'",
+          "url": "https://www.thepaper.cn/newsDetail_forward_32638681",
+          "wechat_mini_program": "安旅通"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": null,
+        "ticket_price_cny": {
+          "sightseeing_bus": 50,
+          "water_curtain_cave_addon": 0
+        },
+        "validity_days": null
+      },
+      "sources": [
+        {
+          "url": "https://www.thepaper.cn/newsDetail_forward_32638681",
+          "publisher": "澎湃新闻（转引安顺黄果树景区官方公告）",
+          "tier": "S2",
+          "excerpt": "黄果树景区实行「无预约、不旅游」，提前1-15天通过官方小程序「安旅通」实名预约，水帘洞每日限流分时免费预约。"
+        },
+        {
+          "url": "https://www.thepaper.cn/newsDetail_forward_33345329",
+          "publisher": "澎湃新闻",
+          "tier": "S2",
+          "excerpt": "水帘洞预约名额仅当日有效，未约到水帘洞仍可正常游览大瀑布、天星桥、陡坡塘景区。"
+        },
+        {
+          "url": "https://cn.chinadaily.com.cn/a/201908/01/WS5d42c46ca31099ab995d6c1b.html",
+          "publisher": "中国日报网",
+          "tier": "S2",
+          "excerpt": "黄果树景区推行全网实名制分时预约入园，取消现场售票窗口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "release_time",
+        "base_admission_peak_offpeak_cny",
+        "opening_hours_zh",
+        "foreign_passport_anlvtong_flow"
+      ]
+    }
+  ]
+}

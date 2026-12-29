@@ -1,0 +1,1171 @@
+{
+  "version": 1,
+  "domain": "transit_hubs_240h",
+  "pack_id": "kb29-visa-free-240h-entry-matrix-2026",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "transit240h.policy.240h-twov-57-countries-matrix",
+      "domain": "transit_hubs_240h",
+      "subtopic": "visa_free_240h_transit",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "国家移民管理局（NIA）240小时过境免签：2026年最新57国适用名单与核心规则",
+      "title_en": "NIA 240-Hour Visa-Free Transit (TWOV): 2026 Expanded 57-Country Roster and Core Stay Rules",
+      "summary_zh": "国家移民管理局（NIA）将原72/144小时过境免签统一升级为240小时（10天）过境免签，经2025年6月新增印度尼西亚、2026年8月20日新增吉尔吉斯斯坦与越南后，适用国家已扩大至57国。停留时间自入境次日零时起算，允许旅游、商务、访问、探亲等短期活动。",
+      "summary_en": "China's National Immigration Administration (NIA) consolidated its 72/144-hour transit schemes into a unified 240-hour (10-day) Visa-Free Transit policy. Following the June 2025 addition of Indonesia and the August 20, 2026 addition of Kyrgyzstan and Vietnam, 57 countries are eligible. Stay duration is counted from 00:00 on the day after entry for tourism, business, visits, and family reunions.",
+      "applicability": {
+        "who": "持57个适用国家有效国际旅行证件（普通护照等）且过境前往第三国（地区）的外籍旅客",
+        "when": "2026年现行有效（57国口径自2026年8月20日起实施）",
+        "conditions": [
+          "国籍须在NIA最新公布的57国清单内（欧洲40国、美洲6国、大洋洲2国、亚洲9国）",
+          "须持有240小时内已确定日期及座位、自中国过境前往第三国（地区）的联程客票",
+          "须从全国65个指定对外开放口岸入出境并在规定24省（区、市）允许区域内活动"
+        ],
+        "limitations": [
+          "工作、学习、新闻采访等须事先批准的事由不适用240小时过境免签",
+          "停留240小时从入境次日00:00起算，超时滞留构成非法居留",
+          "若旅客同时符合中国30天单方面免签或互免签证条件，可优先适用更宽松的免签入境政策"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对护照国籍是否属于57国名单：欧洲40国、美洲6国（美、加、巴、墨、阿、智）、大洋洲2国（澳、新）、亚洲9国（韩、日、新、文莱、阿联酋、卡塔尔、印尼、吉尔吉斯斯坦、越南）。",
+        "确认行程严格满足“A国/地区 -> 中国内地 -> C国/地区”过境逻辑，且持有确定日期与座位的240小时内联程客票。",
+        "通过国家移民管理局官网（nia.gov.cn）或12367平台提前确认口岸适用性与线上入境卡填报入口，抵达口岸后前往边检临时入境许可专用通道办理。",
+        "入境后如入住旅馆由旅馆办理住宿登记；如在旅馆外住所居住，须在入住后24小时内由本人或留宿人向居住地公安机关派出所或外国人服务站登记。"
+      ],
+      "actionable_steps_en": [
+        "Verify your passport nationality is among the 57 eligible countries: 40 European, 6 Americas (US, Canada, Brazil, Mexico, Argentina, Chile), 2 Oceania (Australia, New Zealand), and 9 Asian countries (South Korea, Japan, Singapore, Brunei, UAE, Qatar, Indonesia, Kyrgyzstan, Vietnam).",
+        "Confirm your itinerary strictly follows a third-country/region transit route (Origin A -> Mainland China -> Destination C) with a confirmed date and seat departing within 240 hours.",
+        "Check port eligibility and pre-submit the NIA online arrival card via nia.gov.cn or the NIA 12367 platform before arrival, then proceed to the dedicated Temporary Entry Permit inspection desk upon landing.",
+        "Ensure accommodation registration is completed (hotels register automatically; private residences require registration at the local police station or foreigner service station within 24 hours)."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿将240小时（10天）误认为“自抵达时刻起精确240小时”或“可延期旅游签”；NIA明确从入境次日零时起算，且常规旅游不得随意延长。",
+        "严禁持A->中国->A往返客票申请240小时过境免签，否则将在海外始发值机或中国边检直接被拒。",
+        "若您的国籍同时在50国30天单方面免签或互免签证名单内（如英、加、法、德、澳、日、韩、新、泰、马等），无需走240h过境免签即可享受更长停留与全口岸通行。"
+      ],
+      "structured_facts": {
+        "policy_code": "NIA_240H_TWOV",
+        "max_stay_hours": 240,
+        "max_stay_days": 10,
+        "clock_start_rule": "00:00 on the calendar day following entry",
+        "eligible_country_count": 57,
+        "latest_expansion_date": "2026-08-20",
+        "latest_added_countries": [
+          "Kyrgyzstan",
+          "Vietnam"
+        ],
+        "prior_expansion_2025": {
+          "date": "2025-06-12",
+          "added_countries": [
+            "Indonesia"
+          ]
+        },
+        "eligible_countries_by_region": {
+          "europe_40": [
+            "Albania", "Austria", "Belarus", "Belgium", "Bosnia and Herzegovina", "Bulgaria", "Croatia", "Cyprus", "Czech Republic", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Hungary", "Iceland", "Ireland", "Italy", "Latvia", "Lithuania", "Luxembourg", "Malta", "Monaco", "Montenegro", "Netherlands", "North Macedonia", "Norway", "Poland", "Portugal", "Romania", "Russia", "Serbia", "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland", "Ukraine", "United Kingdom"
+          ],
+          "americas_6": [
+            "United States", "Canada", "Brazil", "Mexico", "Argentina", "Chile"
+          ],
+          "oceania_2": [
+            "Australia", "New Zealand"
+          ],
+          "asia_9": [
+            "Brunei", "Indonesia", "Japan", "Kyrgyzstan", "Qatar", "Singapore", "South Korea", "United Arab Emirates", "Vietnam"
+          ]
+        },
+        "permitted_purposes": [
+          "tourism",
+          "business",
+          "visits",
+          "family_reunion"
+        ],
+        "excluded_purposes": [
+          "work",
+          "study",
+          "journalism"
+        ],
+        "accommodation_registration_deadline_hours": 24,
+        "official_only": true,
+        "partner_links": false,
+        "verified_fee_cny": 0
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "240小时过境免签适用57国及65个对外开放口岸的核心申请条件、联程客票与停留规定。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/News/news/content.jsp?id=1796332",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "2026年8月新增吉尔吉斯斯坦、越南适用240小时过境免签政策，总数增至57国。"
+        },
+        {
+          "url": "https://www.visaforchina.cn/MEL4_EN/tongzhigonggao/552371413810548785.html",
+          "publisher": "中国签证申请服务中心官方公告",
+          "tier": "S1",
+          "excerpt": "确认自2026年8月20日起将吉尔吉斯斯坦和越南纳入240小时过境免签57国范围。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
+          "publisher": "National Immigration Administration (English Portal)",
+          "tier": "S1",
+          "excerpt": "Official NIA English guide to China's 240-hour visa-free transit policy across 65 ports and 24 provinces."
+        }
+      ],
+      "conflicts": [
+        "部分2024年底至2025年旧版中文与英文攻略仍标注“54国”或“55国”；本条目已按NIA 2026年8月20日最新公告更新为57国。"
+      ],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.policy.240h-65-ports-and-24-provinces-cross-travel",
+      "domain": "transit_hubs_240h",
+      "subtopic": "visa_free_240h_ports_and_zones",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "chongqing",
+        "xian",
+        "hangzhou",
+        "xiamen",
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "240小时过境免签65个适用口岸与24省（区、市）跨省活动边界（含6省市级限区清单）",
+      "title_en": "240-Hour Visa-Free Transit: 65 Open Ports and 24 Provincial Cross-Travel Boundaries (Including 6 City-Restricted Provinces)",
+      "summary_zh": "自2025年11月5日起，NIA在原60个口岸基础上新增广东省5个口岸（广州琶洲客运港、横琴、港珠澳大桥、中山港、广深港高铁西九龙站），使240小时过境免签适用口岸增至65个，覆盖24个省（区、市）并支持跨省旅行。但须严防“全域误解”：山西、黑龙江、江西、四川、云南、广西6省（区）仅限指定地市行政区域，不得越界。",
+      "summary_en": "Effective November 5, 2025, NIA added 5 Guangdong ports (Guangzhou Pazhou Ferry Terminal, Hengqin Port, HZMB Port, Zhongshan Passenger Port, and West Kowloon Station Port), expanding 240-hour visa-free transit to 65 open ports across 24 provincial-level regions with inter-provincial travel permitted. Crucially, 6 of the 24 regions limit stays to designated cities rather than the entire province.",
+      "applicability": {
+        "who": "持240小时过境免签临时入境许可的57国旅客",
+        "when": "2025年11月5日起65口岸生效，2026年现行有效",
+        "conditions": [
+          "须经65个指定对外开放口岸中的任一口岸入出境，支持异地入出境与跨省联动",
+          "行程及住宿城市必须严格落在24省（区、市）官方划定的允许停留区域内"
+        ],
+        "limitations": [
+          "内蒙古、新疆、西藏、青海、宁夏、甘肃、吉林等7个省区不在24省过境免签允许范围内",
+          "山西限太原/大同、黑龙江限哈尔滨、江西限南昌/景德镇、四川限11市、云南限9市州、广西限12市，跨出限区属违规",
+          "深圳罗湖、福田、深圳湾、皇岗、莲塘等传统深港陆路口岸不在240小时过境免签入境口岸之列"
+        ]
+      },
+      "actionable_steps_zh": [
+        "规划跨省路线前，逐城核对目的地是否属于18个全域开放省市（京、津、冀、辽、沪、苏、浙、皖、闽、鲁、豫、鄂、湘、粤、琼、渝、贵、陕）或6个限区省市的指定地市名单。",
+        "选择入境与出境口岸时，确认双方均在65个指定口岸内（例如经北京首都PEK入境、坐高铁至上海浦东PVG或香港西九龙站出境均合规）。",
+        "前往四川（如九寨沟/阿坝州、甘孜州）、云南（如香格里拉/迪庆州）、山西（如平遥/晋中）等热门目的地时，务必先核查其地级市/自治州归属，切勿在限区外使用240h免签。"
+      ],
+      "actionable_steps_en": [
+        "Verify every destination city against the 18 province-wide jurisdictions (Beijing, Tianjin, Hebei, Liaoning, Shanghai, Jiangsu, Zhejiang, Anhui, Fujian, Shandong, Henan, Hubei, Hunan, Guangdong, Hainan, Chongqing, Guizhou, Shaanxi) or the exact city lists for the 6 city-limited provinces.",
+        "Confirm both your entry and exit ports appear on the official 65-port list (open-jaw cross-province itineraries such as entering PEK and exiting PVG or West Kowloon HSR are permitted).",
+        "Double-check prefecture boundaries before visiting scenic areas outside city limits (for example, Jiuzhaigou/Aba or Ganzi in Sichuan, Diqing/Shangri-La in Yunnan, or Pingyao/Jinzhong in Shanxi are outside the city-limited lists)."
+      ],
+      "pitfalls_or_warnings": [
+        "高发误区：部分非官方文章误称“四川全省”或“云南全省”开放，但根据NIA与深圳市口岸办公示，四川仅限成都等11市、云南仅限昆明等9市州、山西仅限太原/大同、黑龙江仅限哈尔滨、江西仅限南昌/景德镇、广西仅限12市。",
+        "进入24省范围以外地区（如新疆、甘肃敦煌、西藏、内蒙古呼和浩特、吉林长白山）必须事先办理中国签证或符合30天单方面/互免签证条件。"
+      ],
+      "structured_facts": {
+        "total_ports": 65,
+        "total_provinces_regions": 24,
+        "cross_province_travel_allowed": true,
+        "nov2025_added_guangdong_ports": [
+          "Guangzhou Pazhou Ferry Terminal (广州琶洲客运港口岸)",
+          "Hengqin Port (横琴口岸)",
+          "Hong Kong-Zhuhai-Macao Bridge Port (港珠澳大桥口岸)",
+          "Zhongshan Passenger Port (中山港口岸)",
+          "West Kowloon Station Port (广深港高铁西九龙站口岸)"
+        ],
+        "nov2025_effective_date": "2025-11-05",
+        "province_wide_18": [
+          "Beijing", "Tianjin", "Hebei", "Liaoning", "Shanghai", "Jiangsu", "Zhejiang", "Anhui", "Fujian", "Shandong", "Henan", "Hubei", "Hunan", "Guangdong", "Hainan", "Chongqing", "Guizhou", "Shaanxi"
+        ],
+        "city_restricted_6": {
+          "Shanxi": [
+            "Taiyuan", "Datong"
+          ],
+          "Heilongjiang": [
+            "Harbin"
+          ],
+          "Jiangxi": [
+            "Nanchang", "Jingdezhen"
+          ],
+          "Sichuan_11_cities": [
+            "Chengdu", "Zigong", "Luzhou", "Deyang", "Suining", "Neijiang", "Leshan", "Yibin", "Ya'an", "Meishan", "Ziyang"
+          ],
+          "Yunnan_9_cities_prefectures": [
+            "Kunming", "Yuxi", "Chuxiong", "Honghe", "Wenshan", "Pu'er", "Xishuangbanna", "Dali", "Lijiang"
+          ],
+          "Guangxi_12_cities": [
+            "Nanning", "Liuzhou", "Guilin", "Wuzhou", "Beihai", "Fangchenggang", "Qinzhou", "Guigang", "Yulin", "Hezhou", "Hechi", "Laibin"
+          ]
+        },
+        "excluded_provinces_regions_7": [
+          "Inner Mongolia", "Jilin", "Gansu", "Qinghai", "Ningxia", "Xinjiang", "Tibet"
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1688948/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "240小时过境免签政策覆盖24个省（区、市）并支持在允许停留活动区域内跨省域旅行。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147413/c187308/content.html",
+          "publisher": "National Immigration Administration (English Portal)",
+          "tier": "S1",
+          "excerpt": "Effective November 5, 2025, 5 Guangdong ports (Pazhou, Hengqin, HZMB, Zhongshan, West Kowloon Station) were added, expanding total ports from 60 to 65."
+        },
+        {
+          "url": "https://english.www.gov.cn/news/202511/04/content_WS69094ae0c6d00ca5f9a07472.html",
+          "publisher": "The State Council of the PRC (english.www.gov.cn)",
+          "tier": "S1",
+          "excerpt": "Official announcement confirming expansion of 240-hour visa-free transit ports to 65 across 24 provincial-level regions."
+        },
+        {
+          "url": "https://ka.sz.gov.cn/gkmlpt/content/12/12089/post_12089605.html",
+          "publisher": "深圳市人民政府口岸办公室",
+          "tier": "S1",
+          "excerpt": "详细列明山西2市、黑龙江哈尔滨、江西2市、四川11市、云南9市州、广西12市等具体停留活动区域。"
+        }
+      ],
+      "conflicts": [
+        "部分第三方媒体误将四川、黑龙江等简写为“全省”，以国家移民管理局及深圳市口岸办公示的城市级限区为准。"
+      ],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.policy.240h-onward-ticket-third-region-rule",
+      "domain": "transit_hubs_240h",
+      "subtopic": "visa_free_240h_ticket_rules",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "240小时过境免签硬性条件：A->中国->C第三国/地区（含港澳台）联程客票与证件规则",
+      "title_en": "240-Hour Transit Hard Requirement: A -> Mainland China -> C Third Country/Region (Including HK/Macau/Taiwan) Onward Ticket Rules",
+      "summary_zh": "申请240小时过境免签必须严格构成“国家/地区A -> 中国内地 -> 国家/地区C”的过境行程，其中A与C不得相同；香港、澳门、台湾在过境免签判定中均视作独立第三地区。旅客须持有240小时内已确定日期与座位的联程机票、国际火车票或船票，且护照有效期通常不少于3个月。",
+      "summary_en": "Eligibility for 240-hour visa-free transit strictly requires an A -> Mainland China -> C transit routing where Origin A and Destination C are different countries or regions; Hong Kong, Macao, and Taiwan each qualify as a distinct third region. Travelers must present a confirmed onward air, rail, or ferry ticket with fixed date and seat departing within 240 hours, plus a valid travel document (generally >= 3 months remaining validity).",
+      "applicability": {
+        "who": "所有拟使用240小时过境免签入境中国内地的57国旅客",
+        "when": "2026年现行有效",
+        "conditions": [
+          "入境中国内地前的直达始发国/地区（A）与离境中国内地后的直达目的国/地区（C）必须不同",
+          "离境联程客票（机票、跨境高铁/国际列车票或国际客运船票）须在抵达前已出票并注明确定日期与座位",
+          "持本人有效国际旅行证件（通常要求有效期不少于3个月，且无中国法律规定的不准入境情形）"
+        ],
+        "limitations": [
+          "A -> 中国内地 -> A 往返行程（含中途国内多城游览后飞回原出发国）绝对不符合过境免签",
+          "无确定座位或候补/员工待命票（standby ticket）不被认可为有效联程客票",
+          "判定A与C以进出中国内地边界的紧邻航段/车次/船班为准，与更早始发地或最终归属国无关"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核查进出中国内地的两个紧邻非内地节点：例如“纽约->上海->香港->纽约”满足“美国->中国内地->香港”，合规；而“纽约->上海->纽约”不合规。",
+        "在出发前购买并打印好离开中国内地前往第三国/地区的已出票行程单（含旅客护照全名、航班/车次/船班号、确定日期与座位确认号）。",
+        "确认入境中国内地使用的护照有足够剩余有效期（建议至少保留6个月以同时满足航空承运商与第三国要求，NIA基础门槛一般不低于3个月）及空白签证页供粘贴临时入境许可。",
+        "同步准备中国内地酒店预订确认单（含地址与日期），供边检人工核查。"
+      ],
+      "actionable_steps_en": [
+        "Verify the immediate non-mainland points directly before entering and directly after exiting Mainland China: e.g., US -> Shanghai -> Hong Kong -> US qualifies (US -> Mainland China -> HK), whereas US -> Shanghai -> US does not.",
+        "Book and print your confirmed onward ticket out of Mainland China (flight, cross-border HSR/rail, or ferry) clearly showing your passport name, date, transport number, and confirmed seat before boarding your inbound leg.",
+        "Verify your passport meets validity requirements (NIA typically requires >= 3 months; 6+ months is recommended to satisfy airlines and third-country entry rules) and has blank pages for the temporary entry sticker.",
+        "Carry printed mainland hotel confirmations (with addresses and dates) for border inspection verification."
+      ],
+      "pitfalls_or_warnings": [
+        "如果您的航班在前往中国内地前有经停或转机，边检判定“A”看的是飞抵中国内地的最后一个境外登机国/地区，例如“伦敦->东京->上海->东京”会被判定为“日本->中国->日本”而被拒！",
+        "从香港西九龙站乘高铁入境内地使用240h过境免签时，离境目的地C不能是香港，必须前往澳门、台湾或其他外国（如飞往东京/首尔/新加坡或经横琴/港珠澳大桥出境赴澳门）。"
+      ],
+      "structured_facts": {
+        "routing_formula": "A -> Mainland China -> C (A != C)",
+        "hk_macau_taiwan_qualify_as_third_region": true,
+        "round_trip_allowed": false,
+        "standby_or_open_date_ticket_allowed": false,
+        "confirmed_date_and_seat_required": true,
+        "accepted_onward_modes": [
+          "international_flight",
+          "cross_border_hsr_west_kowloon",
+          "international_rail_mohan",
+          "cross_border_ferry_or_cruise"
+        ],
+        "minimum_passport_validity_months_nia": 3,
+        "recommended_passport_validity_months": 6,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "明确要求持有效国际旅行证件及240小时内已确定日期及座位前往第三国（地区）的联程客票。"
+        },
+        {
+          "url": "https://www.highspeed.mtr.com.hk/res/pdf/China-240-Hr-Visa-Free-Transit-TC.pdf",
+          "publisher": "港铁高速铁路官方指引（MTR High Speed Rail）",
+          "tier": "S1",
+          "excerpt": "明确说明过境目的地不可与出发地相同，香港、澳门、台湾均可作为合资格的第三地区。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147418/n147463/c183412/content.html",
+          "publisher": "National Immigration Administration (English Portal)",
+          "tier": "S1",
+          "excerpt": "Official eligibility criteria for confirmed interline tickets and third-country/region routing."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.policy.digital-arrival-card-and-temp-entry-permit",
+      "domain": "transit_hubs_240h",
+      "subtopic": "digital_arrival_card_and_clearance",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "外国人入境卡网上填报系统（2025年11月20日上线）与口岸临时入境许可申办流程",
+      "title_en": "NIA Digital Online Arrival Card (Launched Nov 20, 2025) and Temporary Entry Permit Filing Workflow",
+      "summary_zh": "自2025年11月20日起，国家移民管理局在全国对外开放口岸全面推行外国人入境卡网上填报。外籍旅客可在来华前通过NIA官网、政务服务平台、“移民局12367”App、微信/支付宝小程序或口岸现场二维码在线填报，并保留纸质填报作为兜底选项。使用240小时或需离开限定区的24小时过境旅客亦须申报并申办临时入境许可。",
+      "summary_en": "Effective November 20, 2025, NIA rolled out nationwide online submission of the Foreigner Arrival Card. Travelers can pre-declare entry information via the NIA website, Government Service Platform, 'NIA 12367' app, WeChat/Alipay mini-programs, or port QR codes (paper cards remain available as fallback). Travelers leaving restricted areas under 24h or 240h transit must complete arrival declaration and obtain a Temporary Entry Permit.",
+      "applicability": {
+        "who": "所有拟入境中国内地的外籍旅客（含免签入境与240h/24h出区过境免签旅客）",
+        "when": "2025年11月20日起全国推行，2026年现行有效",
+        "conditions": [
+          "需离开机场/口岸限定区域的24小时及240小时过境旅客均须完成入境信息申报",
+          "抵达口岸前线上填报成功后保存确认二维码或申报凭证，在边检查验台出示"
+        ],
+        "limitations": [
+          "仅在指定19个机场走24小时直接过境且不离开口岸限定区域的旅客免办边检手续",
+          "部分口岸在网络拥堵或旅客无智能手机时提供现场纸质入境卡或自助填报终端兜底"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前通过国家移民管理局官网、“移民局12367”App或微信/支付宝“移民局12367”官方小程序进入外国人入境卡网上填报模块。",
+        "如实填写护照信息、抵离航班/车次/船班号、在华首站住址及联系方式，提交后截图保存生成二维码（离线可查）。",
+        "抵达口岸后，按“24/240-Hour Visa-Free Transit / Temporary Entry Permit”指示牌前往专用柜台，提交护照、联程客票及电子/纸质申报凭证，配合采集指纹及人像。",
+        "取得护照上的临时入境许可贴纸后，务必当场核对准许停留截止日期与允许活动区域，再通过边检入境通道。"
+      ],
+      "actionable_steps_en": [
+        "Before departure, open the Foreigner Arrival Card online module via nia.gov.cn, the 'NIA 12367' app, or the official 'NIA 12367' WeChat/Alipay mini-program.",
+        "Enter passport details, inbound/outbound transport numbers, first China accommodation address, and contact details, then screenshot the confirmation QR code for offline access.",
+        "Upon arrival, follow signs to the '24/240-Hour Visa-Free Transit / Temporary Entry Permit' desk, present your passport, onward ticket, and digital/paper declaration, and complete biometric capture.",
+        "Inspect the Temporary Entry Permit sticker in your passport immediately to confirm the authorized exit date and permitted stay zone before clearing immigration."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在第三方付费代填网站提交护照信息；NIA官方网上入境卡填报完全免费。",
+        "部分枢纽机场将240h临时入境许可审核台与常规外国人入境边检通道分设，切勿直接排入普通持签外国人长队，否则到台后仍需折返重排。"
+      ],
+      "structured_facts": {
+        "digital_arrival_card_launch_date": "2025-11-20",
+        "official_channels": [
+          "NIA official website (nia.gov.cn)",
+          "NIA Government Service Platform",
+          "NIA 12367 Mobile App",
+          "WeChat / Alipay NIA 12367 Mini-Programs",
+          "On-site QR code at ports"
+        ],
+        "paper_card_fallback_available": true,
+        "filing_fee_cny": 0,
+        "required_for_240h_twov": true,
+        "required_for_24h_airside_direct_no_exit": false,
+        "nia_hotline": "12367",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147413/c187308/content.html",
+          "publisher": "National Immigration Administration (English Portal)",
+          "tier": "S1",
+          "excerpt": "Effective November 20, 2025, foreign nationals may fill out arrival cards online via NIA website, Government Service Platform, NIA 12367 app, WeChat/Alipay mini-programs, or port QR codes."
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741542/c1751080/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "国家移民管理局十项创新举措公告，含外国人入境卡网上填报与口岸通关便利化措施。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.policy.24h-direct-airside-transit-19-airports",
+      "domain": "transit_hubs_240h",
+      "subtopic": "airside_24h_direct_transit",
+      "cities": [
+        "beijing",
+        "shanghai",
+        "hangzhou",
+        "xiamen",
+        "guangzhou",
+        "shenzhen",
+        "chengdu",
+        "xian",
+        "chongqing",
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "全国19个国际机场24小时直接过境免办边检手续政策（2025年11月扩容版）",
+      "title_en": "24-Hour Airside Direct Transit Without Immigration Inspection Across 19 Chinese International Airports (Nov 2025 Expansion)",
+      "summary_zh": "全球所有国家旅客持24小时内国际联程机票经中国过境前往第三国（地区）且不离开口岸限定区域时适用24小时过境免签。在原有9大枢纽机场基础上，NIA自2025年11月5日起将“24小时直接过境免办边检手续”扩大至再增10个机场，全国合计19个国际机场支持纯空侧免边检无缝转机。",
+      "summary_en": "Foreign nationals of all nationalities holding confirmed international connecting tickets departing within 24 hours to a third country/region qualify for 24-hour visa-free transit. Effective November 5, 2025, NIA expanded the '24-hour direct transit without border inspection' facilitation by adding 10 more airports to the original 9, enabling streamlined airside transfers across 19 Chinese international airports.",
+      "applicability": {
+        "who": "持有效国际旅行证件的全球各国（不限57国）国际中转旅客",
+        "when": "2025年11月5日起19机场生效，2026年现行有效",
+        "conditions": [
+          "持有24小时内订妥座位、前往第三国（地区）的国际联程机票",
+          "全程不离开机场口岸限定区域（空侧中转）",
+          "托运行李须已直挂至最终目的地或仅携带手提行李（无须入境提取托运行李）"
+        ],
+        "limitations": [
+          "若为非联程机票需入境提取托运行李重新值机，或须切换不同机场/跨越陆侧航站楼，则无法享受免办边检手续，必须申办临时入境许可或具备免签/签证资格",
+          "部分机场在深夜特定航司国际中转柜台可能关闭，出发前须向承运航司核实空侧值机与行李直挂支持"
+        ]
+      },
+      "actionable_steps_zh": [
+        "向始发地航空公司柜台确认两段航班是否支持行李直挂（Through-check）及始发站能否打出后程登机牌。",
+        "核对中转机场是否属于19个免办边检手续机场（原9个：PEK、PKX、PVG、HGH、XMN、CAN、SZX、TFU、XIY；2025年11月5日新增10个：TSN、DLC、NKG、FOC、TAO、WUH、NNG、HAK、CKG、KMG）。",
+        "落地后切勿跟随“到达/入境（Arrivals/Immigration）”指示牌走，须严格沿“国际中转（International Transfer）”通道完成中转安检后直达候机区。"
+      ],
+      "actionable_steps_en": [
+        "Confirm with your inbound airline at check-in that baggage can be through-checked to your final destination and whether your onward boarding pass can be issued at origin.",
+        "Verify your transfer hub is among the 19 designated airports (original 9: PEK, PKX, PVG, HGH, XMN, CAN, SZX, TFU, XIY; 10 added Nov 5, 2025: TSN, DLC, NKG, FOC, TAO, WUH, NNG, HAK, CKG, KMG).",
+        "Upon disembarking, do NOT follow 'Arrivals/Immigration' signs; strictly follow 'International Transfer' signage through transfer security into the airside departure concourse."
+      ],
+      "pitfalls_or_warnings": [
+        "一旦误入普通入境大厅或需入境提取未直挂的行李，即丧失“免办边检手续”资格，必须满足24h临时入境许可、240h TWOV、30天免签或持有效签证方可通行。",
+        "经停中国境内多个城市（如A->北京->上海->C）的24小时多段过境需入境办理边检，不能走纯空侧免检通道。"
+      ],
+      "structured_facts": {
+        "eligible_nationalities": "all_nationalities_with_valid_travel_documents",
+        "max_stay_hours": 24,
+        "must_stay_airside": true,
+        "baggage_through_check_required": true,
+        "total_exempt_inspection_airports": 19,
+        "original_9_airports": [
+          "PEK", "PKX", "PVG", "HGH", "XMN", "CAN", "SZX", "TFU", "XIY"
+        ],
+        "nov2025_added_10_airports": [
+          "TSN", "DLC", "NKG", "FOC", "TAO", "WUH", "NNG", "HAK", "CKG", "KMG"
+        ],
+        "expansion_effective_date": "2025-11-05",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n794014/n794021/c1624329/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "列明首批在北京首都、大兴、上海浦东、杭州萧山、厦门高崎、广州白云、深圳宝安、成都天府、西安咸阳9个国际机场实施24小时直接过境免办边检手续。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147413/c188188/content.html",
+          "publisher": "National Immigration Administration (English Portal)",
+          "tier": "S1",
+          "excerpt": "Effective November 5, 2025, 24-hour direct airside transit without border inspection expanded to 10 additional international airports."
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202511/t20251105_4259688.html",
+          "publisher": "Beijing Municipal Government Official Portal",
+          "tier": "S1",
+          "excerpt": "Lists all 10 airports added on November 5, 2025: Tianjin, Dalian, Nanjing, Fuzhou, Qingdao, Wuhan, Nanning, Haikou, Chongqing, and Kunming."
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147418/n147463/c156086/content.html",
+          "publisher": "National Immigration Administration (English Portal)",
+          "tier": "S1",
+          "excerpt": "Core eligibility rules for China's 24-hour visa-free transit policy open to all nationalities."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.policy.unilateral-30d-visa-free-50-countries-2028",
+      "domain": "transit_hubs_240h",
+      "subtopic": "unilateral_30d_visa_free",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "中国30天单方面免签政策最新动态：涵盖50国，49国已延长至2028年12月31日",
+      "title_en": "China 30-Day Unilateral Visa-Free Policy: 50 Eligible Countries, Extended Through December 31, 2028",
+      "summary_zh": "截至2026年12月，中国30天单方面免签政策已覆盖50个国家（含2025年11月新增瑞典、2026年2月17日新增英国与加拿大、俄罗斯及拉美/海湾多国）。2026年12月1日，外交部与国家移民管理局正式宣布将49国单方面免签延长至2028年12月31日24时（文莱为常态化无期限安排），适用于全国所有对外开放海陆空口岸，无需第三国联程客票。",
+      "summary_en": "As of December 2026, China's 30-day unilateral visa-free policy covers 50 countries (including Sweden added Nov 2025, the UK and Canada effective Feb 17, 2026, Russia, GCC states, and Latin American nations). On December 1, 2026, MFA and NIA officially extended the policy for 49 countries through December 31, 2028 (Brunei remains open-ended), permitting entry via all open ports without a third-country onward ticket requirement.",
+      "applicability": {
+        "who": "持50个单方面免签国家普通护照人员",
+        "when": "2026年12月1日公告延长至2028年12月31日24时（文莱无截止期）",
+        "conditions": [
+          "仅限持普通护照人员（不含旅行证、临时/紧急证件等非普通护照）",
+          "来华事由限于经商、旅游观光、探亲访友、交流访问或过境，单次停留不超过30天",
+          "可从中国所有对外国人开放的海、陆、空口岸入境，允许A->中国->A往返"
+        ],
+        "limitations": [
+          "工作、学习、新闻采访等须事先批准的事由须办妥相应签证",
+          "美国公民目前不在30天单方面免签名单内（美国旅客短期中转仍主要依赖240小时过境免签或十年签证）",
+          "单次免签入境最长30日，边检机关仍会核查与入境事由相符的行程、酒店或邀请函材料"
+        ]
+      },
+      "actionable_steps_zh": [
+        "入境决策第一步先查50国单方面免签清单（英、加、俄、法、德、意、西、荷、瑞、澳、新、日、韩、巴西、阿根廷、智利、秘鲁、乌拉圭、沙特、阿曼、科威特、巴林、文莱等）：若命中，直接走30天免签而非240小时过境免签。",
+        "确认所持为有效普通护照，且行程事由属于经商、旅游、探亲、交流访问或过境。",
+        "出发前填报NIA线上外国人入境卡，随身携带往返/离境行程与在华住宿/邀请信息以备口岸查验。"
+      ],
+      "actionable_steps_en": [
+        "Check the 50-country unilateral visa-free roster first (including UK, Canada, Russia, France, Germany, Italy, Spain, Netherlands, Switzerland, Australia, New Zealand, Japan, South Korea, Brazil, Argentina, Chile, Peru, Uruguay, Saudi Arabia, Oman, Kuwait, Bahrain, Brunei, etc.): if eligible, use 30-day unilateral entry instead of 240h TWOV.",
+        "Confirm you hold a valid ordinary passport and your trip falls strictly under business, tourism, family/friend visit, exchange, or transit.",
+        "Submit the NIA online arrival card prior to arrival and carry return/onward itinerary and hotel or invitation details for border inspection."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿轻信“2026年12月31日到期失效”的过时帖子——MFA与NIA已于2026年12月1日正式宣布延长至2028年12月31日。",
+        "英国与加拿大护照持有人自2026年2月17日起已享受30天单方面免签，但美国、墨西哥护照持有人仍不在单方面免签名单内，须使用240h过境免签或签证。"
+      ],
+      "structured_facts": {
+        "policy_code": "MFA_NIA_UNILATERAL_30D",
+        "total_countries": 50,
+        "extended_countries_count": 49,
+        "open_ended_country": "Brunei Darussalam",
+        "extension_announced_on": "2026-12-01",
+        "valid_through": "2028-12-31",
+        "max_stay_days": 30,
+        "all_open_ports_eligible": true,
+        "round_trip_allowed": true,
+        "uk_canada_effective_date": "2026-02-17",
+        "sweden_effective_date": "2025-11-10",
+        "countries_by_region": {
+          "europe_35": [
+            "Andorra", "Austria", "Belgium", "Bulgaria", "Croatia", "Cyprus", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Hungary", "Iceland", "Ireland", "Italy", "Latvia", "Liechtenstein", "Luxembourg", "Malta", "Monaco", "Montenegro", "Netherlands", "North Macedonia", "Norway", "Poland", "Portugal", "Romania", "Russia", "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland", "United Kingdom"
+          ],
+          "asia_7": [
+            "Bahrain", "Brunei Darussalam", "Japan", "Kuwait", "Oman", "Republic of Korea", "Saudi Arabia"
+          ],
+          "americas_6": [
+            "Argentina", "Brazil", "Canada", "Chile", "Peru", "Uruguay"
+          ],
+          "oceania_2": [
+            "Australia", "New Zealand"
+          ]
+        },
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://english.www.gov.cn/news/202612/01/content_WS6b0e995bc6d00ca5f9a0eaf2.html",
+          "publisher": "The State Council of the PRC (english.www.gov.cn)",
+          "tier": "S1",
+          "excerpt": "December 1, 2026 official announcement extending China's 30-day unilateral visa-free policy through December 31, 2028."
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147418/n147463/c243290/content.html",
+          "publisher": "National Immigration Administration (English Portal)",
+          "tier": "S1",
+          "excerpt": "NIA official notice on the extension of the 30-day unilateral visa-free entry policy through December 31, 2028."
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1829757/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "国家移民管理局发布单方面免签政策延期至2028年12月31日的官方公告及50国适用范围。"
+        },
+        {
+          "url": "https://se.china-embassy.gov.cn/lstz/202511/t20251110_11750027.htm",
+          "publisher": "中国驻瑞典大使馆",
+          "tier": "S1",
+          "excerpt": "明确单方面免签普通护照适用范围、30天停留事由及全国海陆空口岸通行规则。"
+        }
+      ],
+      "conflicts": [
+        "2025年11月公告原定截至2026年12月31日，且部分早先资料标注俄罗斯截至2027年；2026年12月1日最新官方公告已统一将49国延长至2028年12月31日。"
+      ],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.policy.mutual-visa-free-ordinary-passports-2026",
+      "domain": "transit_hubs_240h",
+      "subtopic": "mutual_visa_free_agreements",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "中国双边全面互免签证协定（普通护照）核查指南与30天/180天累计上限",
+      "title_en": "China Bilateral Mutual Visa-Free Agreements (Ordinary Passports): Key Countries and 30-Day / 90-in-180-Day Caps",
+      "summary_zh": "除单方面免签外，中国已与新加坡、泰国、马来西亚、阿联酋、哈萨克斯坦、格鲁吉亚、卡塔尔、阿塞拜疆、塞尔维亚、马尔代夫、白俄罗斯、亚美尼亚、乌兹别克斯坦、波黑及多个岛国缔结普通护照全面互免签证协定。双边互免属长期条约安排，通常规定单次停留不超过30日且每180日累计不超过90日，具体以中国领事服务网《中外互免签证协定一览表》为准。",
+      "summary_en": "Separate from unilateral exemptions, China maintains permanent bilateral mutual visa-free treaties for ordinary passports with Singapore, Thailand, Malaysia, UAE, Kazakhstan, Georgia, Qatar, Azerbaijan, Serbia, Maldives, Belarus, Armenia, Uzbekistan, Bosnia and Herzegovina, and others. Bilateral treaties typically cap stays at 30 days per entry and 90 days within any 180-day period; verify exact treaty clauses via the MFA Consular Service Network.",
+      "applicability": {
+        "who": "持与中国已生效“普通护照互免签证协定”国家普通护照的旅客",
+        "when": "2026年现行有效（双边条约长期生效，动态新增）",
+        "conditions": [
+          "须确认协定涵盖“普通护照”（部分国家仅互免外交/公务护照，普通护照不免签）",
+          "严格遵守单次停留上限（多为30日，少数国家为60日或90日）及每180日累计停留上限（多为90日）"
+        ],
+        "limitations": [
+          "工作、学习、定居、新闻报道等活动仍须在入境前申办对应类别签证",
+          "各国条约条款（单次天数、累计天数、适用事由）存在差异，不可一概套用同一数字"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出行前访问中国领事服务网或中国驻外使领馆发布的最新版《中外互免签证协定一览表》，核查“普通护照”栏是否为“免签”及具体生效日期。",
+        "统计过去180天内在中国内地的累计停留天数，确保本次行程不触发“每180日累计不超过90日”的条约红线。",
+        "准备联程或返程机票/车票及在华酒店地址，并提前填报NIA线上外国人入境卡。"
+      ],
+      "actionable_steps_en": [
+        "Check the latest 'List of Agreements on Mutual Visa Exemption Between the PRC and Foreign Countries' published by the MFA Consular Service Network or Chinese embassies, verifying that 'Ordinary Passport' is covered and in force.",
+        "Calculate your cumulative days spent in Mainland China over the preceding 180 days to ensure compliance with the typical 90-days-per-180-days treaty cap.",
+        "Carry return/onward travel proof and accommodation details, and submit the NIA online arrival card before entering."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿将“仅外交/公务护照互免”误认为普通护照免签。",
+        "双边互免与单方面免签不同：多数双边互免协定明文规定“每180日累计不超过90日”，频繁跨境往返的商务/探亲旅客务必精确计算天数。"
+      ],
+      "structured_facts": {
+        "policy_code": "MFA_BILATERAL_MUTUAL_VISA_FREE",
+        "treaty_nature": "permanent_bilateral_unless_terminated",
+        "representative_ordinary_passport_countries": [
+          "Singapore", "Thailand", "Malaysia", "United Arab Emirates", "Kazakhstan", "Georgia", "Qatar", "Azerbaijan", "Serbia", "Maldives", "Belarus", "Armenia", "Uzbekistan", "Bosnia and Herzegovina", "Antigua and Barbuda", "San Marino", "Bahamas", "Barbados", "Grenada", "Dominica", "Ecuador", "Suriname", "Mauritius", "Seychelles", "Fiji", "Tonga", "Samoa", "Solomon Islands"
+        ],
+        "typical_single_stay_days": 30,
+        "typical_cumulative_limit": "90 days within any 180-day period (varies by treaty)",
+        "exact_current_total_ordinary_treaty_count": null,
+        "authoritative_registry": "MFA Consular Service Network (cs.mfa.gov.cn)",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://lagos.china-consulate.gov.cn/lsfw/zjfw/zgqz/202605/t20260520_11914499.htm",
+          "publisher": "中国驻外领事馆（引述外交部领事服务网《中外互免签证协定一览表》）",
+          "tier": "S1",
+          "excerpt": "指引通过中国领事服务网与外交部条约数据库实时核查普通护照互免签证协定与停留期限。"
+        },
+        {
+          "url": "https://www.xjyl.gov.cn/xjylz/c112425/202311/7a52c58c46414ef6a19ebdd18f77276d.shtml",
+          "publisher": "新疆伊犁哈萨克自治州人民政府网",
+          "tier": "S1",
+          "excerpt": "中哈互免签证协定自2023年11月10日生效，单次停留不超过30日、每180日累计不超过90日。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731154/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "区分双边全面互免签证与单方面免签政策的适用护照与事由边界。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "exact_current_total_ordinary_treaty_count"
+      ]
+    },
+    {
+      "id": "transit240h.policy.hainan-30d-visa-free-81-countries-dec2026",
+      "domain": "transit_hubs_240h",
+      "subtopic": "hainan_regional_visa_free",
+      "cities": [
+        "haikou",
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-15",
+      "update_cadence": "monthly",
+      "title_zh": "海南30天入境免签（2026年12月18日扩容至81国）及港澳144小时赴琼团签规则",
+      "title_en": "Hainan 30-Day Regional Visa-Free Entry (Expanded to 81 Countries on Dec 18, 2026) and HK/Macau 144-Hour Hainan Tour Group Policy",
+      "summary_zh": "根据国家移民管理局2026年第9号公告，自2026年12月18日起海南30天入境免签专项政策在原61国基础上新增20国，扩大至81个国家（叠加全国互免及单方面免签后共108国可免签入境海南）。适用事由涵盖旅游、商贸、访问、探亲、会展、医疗、体育竞技，活动范围限海南省全境；另自2027年2月1日起允许适用海南免签外国人经广州白云机场24小时内中转往返海南。同时并行港澳外国旅游团144小时免签入境海南政策。",
+      "summary_en": "Under NIA Announcement No. 9 of 2026 effective December 18, 2026, Hainan's dedicated 30-day visa-free entry policy expanded by 20 countries to 81 nations (108 nations total when combined with national visa-free frameworks) for tourism, business, visits, family, exhibitions, medical, and sports within Hainan Province. Effective February 1, 2027, eligible Hainan visa-free travelers may also transit via Guangzhou Baiyun Airport within 24 hours. A separate 144-hour visa-free tour group policy also applies for groups entering Hainan from Hong Kong or Macao.",
+      "applicability": {
+        "who": "持81个海南专项免签国家普通护照旅客；或经港澳合法注册旅行社组团（2人及以上）赴琼的建交国普通护照旅客",
+        "when": "81国扩容自2026年12月18日生效；经广州白云机场中转便利自2027年2月1日生效",
+        "conditions": [
+          "须从海南对外开放口岸（如海口美兰、三亚凤凰机场或开放海港）免签入境",
+          "海南专项30天免签停留范围严格限于海南省行政区域内，不得凭此政策直接前往中国内地其他省份"
+        ],
+        "limitations": [
+          "工作、学习、新闻采访等须事先批准的事由不适用",
+          "在2027年2月1日广州白云中转新政正式落地前，仅持海南专项30天免签（且无全国免签/240h资格）的旅客须直飞或经境外中转入境海南口岸",
+          "如需离开海南省前往中国内地其他城市，须提前向公安机关出入境管理部门申办签证或本身具备全国30天免签/240h过境免签资格"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对国籍是否属于海南专项81国（原59/61国+2026年12月18日新增的老挝、尼泊尔、约旦、摩尔多瓦、东帝汶、玻利维亚、牙买加等20国）或全国免签范围。",
+        "预订直飞海口（HAK）/三亚（SYX）或经香港/新加坡/首尔等境外枢纽直抵海南开放口岸的机票；2027年2月1日起也可按新规评估经广州白云机场（CAN）24小时内国内转机赴琼。",
+        "若持非81国但与中国建交国家护照且人在香港/澳门，可通过港澳合法注册旅行社参团（2人及以上），申请144小时免签整团入出海南。",
+        "若因博鳌乐城等指定医疗机构就医体检需延长停留，可凭机构证明向海南出入境管理部门申请配套延期便利。"
+      ],
+      "actionable_steps_en": [
+        "Check if your passport falls under Hainan's 81-country dedicated list (expanded Dec 18, 2026 with 20 newly added nations including Laos, Nepal, Jordan, Moldova, Timor-Leste, Bolivia, Jamaica, etc.) or China's national visa-free policies.",
+        "Book direct international flights into Haikou (HAK) or Sanya (SYX) open ports; starting February 1, 2027, eligible Hainan visa-free passengers may also utilize the 24-hour transfer channel via Guangzhou Baiyun Airport (CAN).",
+        "Non-listed nationals of countries with diplomatic ties to China who are in Hong Kong or Macao may join a 2+ tourist group organized by a registered HK/Macao travel agency for 144-hour visa-free entry into Hainan.",
+        "Patients and companions receiving medical checkups/care at designated Boao Lecheng institutions may apply for stay extensions through Hainan exit-entry authorities with institutional documentation."
+      ],
+      "pitfalls_or_warnings": [
+        "最大误区：海南30天专项免签严禁“飞抵海口后再坐国内航班去北京/上海”——仅凭海南专项免签离岛进入内地其他省份属于非法越界停留。",
+        "2026年旧文章常仅写“59国”或“61国”，须以2026年12月18日生效的81国（叠加全国免签共108国）口径为准。"
+      ],
+      "structured_facts": {
+        "policy_code": "NIA_HAINAN_30D_REGIONAL",
+        "dedicated_hainan_countries_count": 81,
+        "combined_national_plus_hainan_countries_count": 108,
+        "latest_expansion_announcement": "NIA Announcement No. 9 of 2026 (2026年第9号)",
+        "latest_expansion_effective_date": "2026-12-18",
+        "newly_added_20_countries_dec2026": [
+          "Moldova", "Laos", "Timor-Leste", "Nepal", "Jordan", "Papua New Guinea", "Cook Islands", "Micronesia", "Vanuatu", "Niue", "Nauru", "Kiribati", "Trinidad and Tobago", "Nicaragua", "Bolivia", "Guyana", "Jamaica", "Tunisia", "Tanzania", "Zambia"
+        ],
+        "max_stay_days": 30,
+        "permitted_zone": "Hainan Province only",
+        "permitted_purposes": [
+          "tourism", "business", "visits", "family_reunion", "exhibitions", "medical", "sports"
+        ],
+        "can_airport_24h_transfer_effective_date": "2027-02-01",
+        "hk_macau_hainan_group_policy": {
+          "max_stay_hours": 144,
+          "min_group_size": 2,
+          "agency_requirement": "HK/Macau legally registered travel agency"
+        },
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.news.cn/politics/20261217/f971798cf6ab403e865fdb7f4306535a/c.html",
+          "publisher": "新华网（引述国家移民管理局2026年第9号公告）",
+          "tier": "S2",
+          "excerpt": "自2026年12月18日起海南入境免签适用国家新增20国至81国，并明确7类免签事由与30天停留期。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/News/news/content.jsp?id=1646389",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "海南入境免签事由扩展至商贸、访问、探亲、医疗、会展、体育竞技等，限定海南省行政区域内停留不超过30天。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147413/c166543/content.html",
+          "publisher": "National Immigration Administration (English Portal)",
+          "tier": "S1",
+          "excerpt": "Official 144-hour visa-free entry policy for foreign tourist groups (2+) entering Hainan from Hong Kong or Macao SARs."
+        },
+        {
+          "url": "https://www.nia.gov.cn/n794014/n1050176/n1050508/c1747146/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "海南区域性入境免签政策与全国性免签叠加便利化说明。"
+        }
+      ],
+      "conflicts": [
+        "部分2024-2026年中旧页面仍显示59国或61国；2026年12月18日起已正式增至81国（叠加全国政策共108国）。"
+      ],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.policy.cruise-15d-visa-free-13-ports",
+      "domain": "transit_hubs_240h",
+      "subtopic": "cruise_15d_visa_free",
+      "cities": [
+        "shanghai",
+        "tianjin",
+        "dalian",
+        "qingdao",
+        "xiamen",
+        "guangzhou",
+        "shenzhen",
+        "haikou",
+        "sanya"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "外国旅游团乘坐邮轮入境15天免签政策（全国13个指定邮轮口岸）",
+      "title_en": "15-Day Visa-Free Entry Policy for Foreign Cruise Tour Groups Across 13 Designated Chinese Cruise Ports",
+      "summary_zh": "经中国境内合法注册旅行社组织接待的2人及以上外国旅游团，乘坐邮轮经天津、大连、上海、连云港、温州、舟山、厦门、青岛、广州、深圳、北海、海口、三亚13个指定邮轮口岸可整团免办签证入境，停留不超过15天，可在沿海省（区、市）及北京市活动，但必须随同一邮轮前往下一港直至出境。",
+      "summary_en": "Foreign tourist groups of 2 or more organized and received by a registered Chinese travel agency may enter China visa-free for up to 15 days via 13 designated cruise ports (Tianjin, Dalian, Shanghai, Lianyungang, Wenzhou, Zhoushan, Xiamen, Qingdao, Guangzhou, Shenzhen, Beihai, Haikou, Sanya). Groups may visit coastal provincial-level regions and Beijing, and must depart on the same cruise ship.",
+      "applicability": {
+        "who": "乘坐国际邮轮抵达中国13个指定邮轮口岸的2人及以上外国旅游团（不限57国/50国名单）",
+        "when": "2024年5月15日起全面实施，2026年现行有效",
+        "conditions": [
+          "必须由中国境内合法注册的旅行社组织接待，团员人数不少于2人",
+          "必须随同一艘邮轮前往中国境内下一停靠港直至离境（团进团出、同船离境）",
+          "活动范围限于沿海省（自治区、直辖市）和北京市"
+        ],
+        "limitations": [
+          "自由行散客（未通过境内注册旅行社申报团单）不能直接套用邮轮15天团签政策，须改用30天单方面免签、互免签证、240h过境免签或提前办签",
+          "不可中途脱团改乘飞机单独离境（如计划邮轮入境+飞机离境，须使用240h过境免签或全国免签/签证）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "预订涉及中国港口停靠的国际邮轮前，先确认您的国籍是否已享受30天单方面免签或互免签证；若享受，可自由行岸上游览，无须受邮轮团签限制。",
+        "若国籍不在全国免签名单内（例如美国籍散客且往返同一非中国港口、不满足240h过境条件），务必通过邮轮公司合作的境内有资质地接社提前报名岸上团队游并提交护照团单。",
+        "行程期间随身携带旅行社与邮轮提供的登船卡/护照复印件或通关凭证，严守同船离境时间。"
+      ],
+      "actionable_steps_en": [
+        "Before booking a cruise calling at Chinese ports, check if your nationality qualifies for 30-day unilateral or mutual visa-free entry; if so, you may explore ashore independently without relying on the cruise group waiver.",
+        "If you are not nationally visa-free and do not qualify for 240h TWOV (e.g., round-trip cruise returning to the same origin country), pre-register through the cruise line's authorized Chinese host travel agency as a group of 2+.",
+        "Carry your cruise keycard and agency clearance documents ashore and return strictly on time to depart aboard the same vessel."
+      ],
+      "pitfalls_or_warnings": [
+        "邮轮15天免签与240小时过境免签核心区别：邮轮15天免签不限国籍且允许A港登船经中国回A港，但强制“2人+跟团+同船离境”；240小时过境免签允许自由行和改乘飞机出境，但限57国且强制A->中国->C。",
+        "活动范围虽含沿海省市及北京市，但不涵盖四川、陕西、云南、新疆等内陆省份。"
+      ],
+      "structured_facts": {
+        "policy_code": "NIA_CRUISE_15D_GROUP",
+        "max_stay_days": 15,
+        "min_group_size": 2,
+        "requires_chinese_registered_travel_agency": true,
+        "must_depart_same_cruise_ship": true,
+        "eligible_ports_count": 13,
+        "eligible_cruise_ports_13": [
+          "Tianjin", "Dalian", "Shanghai", "Lianyungang", "Wenzhou", "Zhoushan", "Xiamen", "Qingdao", "Guangzhou", "Shenzhen", "Beihai", "Haikou", "Sanya"
+        ],
+        "permitted_stay_area": "Coastal provinces, autonomous regions, municipalities, and Beijing",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://en.nia.gov.cn/n147413/c160701/content.html",
+          "publisher": "National Immigration Administration (English Portal)",
+          "tier": "S1",
+          "excerpt": "Foreign tourist groups of 2+ organized by Chinese travel agencies may enter visa-free for up to 15 days via 13 designated cruise ports and travel in coastal provinces plus Beijing while departing on the same ship."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.policy.guangdong-144h-hk-macau-tour-group",
+      "domain": "transit_hubs_240h",
+      "subtopic": "guangdong_144h_tour_group",
+      "cities": [
+        "guangzhou",
+        "shenzhen",
+        "zhuhai",
+        "dongguan",
+        "foshan",
+        "zhongshan",
+        "hong_kong",
+        "macau"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "港澳外国旅游团入境广东144小时免签政策（与240小时个人过境免签核心对比）",
+      "title_en": "Guangdong 144-Hour Visa-Free Policy for Foreign Tour Groups from HK/Macau vs. 240-Hour Solo Transit",
+      "summary_zh": "与中国建交国家的外国公民持普通护照先抵香港或澳门，经港澳合法注册旅行社组团（2人及以上）进入粤港澳大湾区内地9市（广、深、珠、佛、东、中、江、肇、惠）或汕头市，可享144小时（6天）免签“团进团出”。该政策不限57国名单且允许“香港进->广东->回香港”，但必须参团、不得自由行，与240小时个人过境免签定位完全不同。",
+      "summary_en": "Ordinary passport holders of countries with diplomatic ties to China traveling via Hong Kong or Macao in a tour group (2+ persons) organized by a legally registered HK/Macao agency may enter the 9 mainland GBA cities or Shantou visa-free for up to 144 hours (6 days), entering and exiting together as a group. Unlike 240-hour solo TWOV, it is not restricted to 57 countries and allows HK -> Guangdong -> HK loops, but forbids independent travel.",
+      "applicability": {
+        "who": "持与中国建交国家普通护照、身处香港或澳门且参加港澳合法注册旅行社2人及以上旅游团的外籍旅客",
+        "when": "长期现行有效（2026年持续执行）",
+        "conditions": [
+          "仅限普通护照，不适用于外交、公务等因公护照",
+          "必须由在香港或澳门合法注册的旅行社组织，实行严格“团进团出”（整团入境、整团出境，>=2人）",
+          "前往大湾区9市的可在9市任一开放口岸入出境；前往汕头市的仅限汕头口岸入出境且仅限汕头市活动"
+        ],
+        "limitations": [
+          "不能脱离旅行团自由行，不能单人申请",
+          "不得跨越至广东省以外其他省份，大湾区9市与汕头市两片区域不可混用同一口岸跨区"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若您不具备30天单方面/互免资格，且计划“香港 -> 深圳/广州玩3天 -> 回香港”（A->中国->A回路不符合240h TWOV），可选用港澳注册旅行社的144小时广东免签团。",
+        "若您是57国公民且行程为“香港 -> 广东 -> 澳门或外国（A!=C）”，优先选择240小时过境免签自由行（经西九龙站、港珠澳大桥、横琴、琶洲或白云/宝安机场），无须跟团且可跨24省。",
+        "预订144小时广东团签时，向港澳注册旅行社核验其合法牌照，并确认团单提交截止时间与整团同口岸进出安排。"
+      ],
+      "actionable_steps_en": [
+        "If you lack 30-day visa-free eligibility and want an HK -> Shenzhen/Guangzhou -> HK round trip (ineligible for 240h TWOV), book a 2+ group itinerary through a legally registered Hong Kong or Macao travel agency under the Guangdong 144-hour group policy.",
+        "If you are a citizen of one of the 57 TWOV countries traveling HK -> Guangdong -> Macao or a third country (A != C), use 240-hour solo TWOV via West Kowloon HSR, HZMB, Hengqin, Pazhou, CAN, or SZX for independent travel across 24 provinces.",
+        "Verify the HK/Macao agency's official license and confirm group roster filing cutoffs and synchronized entry/exit schedules before payment."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿混淆“广东144小时港澳团签”（仍维持144小时、仅限参团、限大湾区9市或汕头）与已升级的“全国240小时个人过境免签”（240小时、自由行、可跨24省、需第三国/地区联程票）。",
+        "严禁利用广东144小时团签“挂靠团单后擅自脱团自由行”，属于违反出入境管理规定行为。"
+      ],
+      "structured_facts": {
+        "policy_code": "NIA_GUANGDONG_144H_HKM_GROUP",
+        "max_stay_hours": 144,
+        "max_stay_days": 6,
+        "eligible_nationalities": "Ordinary passport holders of countries having diplomatic relations with China",
+        "min_group_size": 2,
+        "independent_travel_allowed": false,
+        "hk_gd_hk_loop_allowed": true,
+        "agency_registration_location": "Hong Kong SAR or Macao SAR",
+        "zone_a_gba_9_cities": [
+          "Guangzhou", "Shenzhen", "Zhuhai", "Foshan", "Dongguan", "Zhongshan", "Jiangmen", "Zhaoqing", "Huizhou"
+        ],
+        "zone_b_separate_city": "Shantou (must enter/exit via Shantou port only)",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/Enquiry/publish/showQuestion.jsp?MZ=g3di9fF5L6U0duUAzcy7SQ%3D%3D",
+          "publisher": "国家移民管理局官网（NIA）官方问答",
+          "tier": "S1",
+          "excerpt": "明确港澳地区外国旅游团（2人及以上）经港澳注册旅行社组团进入广东大湾区9市及汕头144小时免签的团进团出要求。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1662242/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "区域性入境免签政策与过境免签政策边界说明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.policy.xishuangbanna-asean-6d-tour-group",
+      "domain": "transit_hubs_240h",
+      "subtopic": "xishuangbanna_asean_6d_group",
+      "cities": [
+        "xishuangbanna",
+        "mohan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "quarterly",
+      "title_zh": "东盟10国旅游团入境云南西双版纳6天免签政策（2025年2月10日起实施）",
+      "title_en": "6-Day Visa-Free Policy for 10-Country ASEAN Tour Groups Entering Xishuangbanna, Yunnan (Effective Feb 10, 2025)",
+      "summary_zh": "根据国家移民管理局2025年第1号公告，自2025年2月10日起，马来西亚、印度尼西亚、泰国、菲律宾、新加坡、文莱、越南、老挝、缅甸、柬埔寨10个东盟国家旅游团（2人及以上），持普通护照经中国境内注册旅行社组织接待，可从西双版纳嘎洒国际机场、磨憨铁路口岸或磨憨公路口岸免签整团入出境，在西双版纳州内停留不超过6天。",
+      "summary_en": "Under NIA Announcement No. 1 of 2025 effective February 10, 2025, tour groups (2+ persons) holding ordinary passports from all 10 ASEAN countries organized by a registered Chinese travel agency may enter and exit visa-free via Xishuangbanna Gasa Airport, Mohan Railway Port, or Mohan Highway Port for up to 6 days within Xishuangbanna Prefecture.",
+      "applicability": {
+        "who": "持东盟10国普通护照、参加中国境内依法注册旅行社2人及以上旅游团的旅客",
+        "when": "2025年2月10日起实施，2026年现行有效",
+        "conditions": [
+          "仅限西双版纳嘎洒国际机场、磨憨铁路口岸、磨憨公路口岸3个口岸整团入出境",
+          "停留时间自入境次日零时起算不超过6天，活动范围仅限云南省西双版纳傣族自治州"
+        ],
+        "limitations": [
+          "不可借此政策北上前往普洱、昆明、大理或丽江（须使用互免签证、单方面免签、240h过境免签或中国签证）",
+          "须“团进团出”，不适用于自由行散客"
+        ]
+      },
+      "actionable_steps_zh": [
+        "新加坡、泰国、马来西亚、文莱等已享互免或单方面30天免签的东盟旅客，可直接自由行且不限于西双版纳，无须受本团签约束。",
+        "菲律宾、老挝、缅甸、柬埔寨及不符合240h过境条件的印尼/越南旅客，若计划经中老铁路磨憨口岸短游西双版纳，可委托云南省内合法注册旅行社办理2人+团队免签入境。",
+        "核对行程严格留在西双版纳州行政区内，并从上述3个指定口岸整团离境。"
+      ],
+      "actionable_steps_en": [
+        "ASEAN nationals who already enjoy bilateral mutual or unilateral 30-day visa-free access (Singapore, Thailand, Malaysia, Brunei) can travel independently nationwide without needing this group scheme.",
+        "Nationals of the Philippines, Laos, Myanmar, Cambodia — or Indonesia/Vietnam travelers not qualifying for 240h TWOV — can arrange a 2+ tour via a registered Chinese travel agency to enter via Mohan Railway/Highway Port or Gasa Airport.",
+        "Keep the entire itinerary strictly inside Xishuangbanna Prefecture and exit together through one of the 3 designated ports within 6 days."
+      ],
+      "pitfalls_or_warnings": [
+        "注意区分：磨憨铁路口岸同时支持“57国240小时过境免签（限云南9市州及跨24省）”与“东盟10国6天西双版纳团签（仅限西双版纳州）”，而磨憨公路口岸仅适用后者、不在240小时过境免签口岸名单内。"
+      ],
+      "structured_facts": {
+        "policy_code": "NIA_2025_NO1_XISHUANGBANNA_ASEAN_6D",
+        "effective_date": "2025-02-10",
+        "max_stay_days": 6,
+        "clock_start_rule": "00:00 on the calendar day following entry",
+        "min_group_size": 2,
+        "eligible_countries_10": [
+          "Malaysia", "Indonesia", "Thailand", "Philippines", "Singapore", "Brunei", "Vietnam", "Laos", "Myanmar", "Cambodia"
+        ],
+        "eligible_ports_3": [
+          "Xishuangbanna Gasa International Airport",
+          "Mohan Railway Port",
+          "Mohan Highway Port"
+        ],
+        "permitted_zone": "Xishuangbanna Dai Autonomous Prefecture, Yunnan Province only",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1699001/content.html",
+          "publisher": "国家移民管理局官网（2025年第1号公告）",
+          "tier": "S1",
+          "excerpt": "自2025年2月10日起实施东盟10国旅游团入境云南西双版纳6天免签政策，列明3个口岸及团进团出要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "transit240h.policy.entry-policy-decision-tree-precedence",
+      "domain": "transit_hubs_240h",
+      "subtopic": "entry_decision_engine_matrix",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "2026外籍旅客来华入境免签决策优先级矩阵（全站决策引擎与Transit Flash标准路径）",
+      "title_en": "2026 China Visa-Free Entry Decision Precedence Matrix (Engine Routing Logic for #B01 Transit Flash)",
+      "summary_zh": "面对双边互免、50国30天单方面免签、海南81国30天免签、57国240小时过境免签、19机场24小时直接过境与区域团签的多层叠加体系，旅客与产品引擎应按“全国全口岸免签 -> 区域独立免签 -> 240h第三国过境 -> 24h纯空侧直转 -> 区域跟团免签 -> 预先办签”的严格优先级顺序判定，避免把本可直接30天免签的旅客误导入苛刻的240h过境规则。",
+      "summary_en": "With overlapping frameworks — bilateral mutual exemption, 50-country 30-day unilateral exemption, Hainan 81-country regional exemption, 57-country 240h TWOV, 19-airport 24h airside transit, and regional tour-group waivers — travelers and decision engines must evaluate eligibility strictly from broadest to narrowest to avoid unnecessarily forcing 30-day visa-free nationals into stricter 240h TWOV rules.",
+      "applicability": {
+        "who": "所有规划经中国中转或短期访问的外籍旅客与入境资格校验工具",
+        "when": "2026年12月现行政策全量生效口径",
+        "conditions": [
+          "按护照国籍、入出境口岸、行程路径（A->中国->C 或 A->中国->A）、出行形式（自由行或跟团）与停留城市5个维度依次判定"
+        ],
+        "limitations": [
+          "工作、长期留学、常驻记者等非短期访问事由均须跳过免签矩阵，直接申办对应种类签证",
+          "多重政策叠加时以中国边检现场核准的法定最有利且符合行程事实的入境类别为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "第1级（最优）：核对国籍是否在“双边普通护照互免”或“50国30天单方面免签（延长至2028-12-31）”名单内；若命中且停留<=30天，可走全国任意开放口岸、支持往返且不限跨省。",
+        "第2级：若目的地仅限海南省且停留<=30天，核对国籍是否在“海南81国专项免签（2026-12-18起）”名单内。",
+        "第3级：若非全国免签国籍（如美国、墨西哥、印尼、越南、乌克兰、塞尔维亚/波黑等非30天单免国按需核对），检查是否满足“57国 + 65口岸 + 24省限区 + A->中国->C联程票 <= 240小时”。",
+        "第4级：若停留<=24小时且纯空侧不取行李，核查是否经19个免边检机场直转（不限国籍）；否则评估邮轮15天/广东144h/西双版纳6天团签或提前申办中国签证。"
+      ],
+      "actionable_steps_en": [
+        "Tier 1 (Broadest): Check bilateral ordinary-passport mutual exemption or the 50-country 30-day unilateral policy (valid through Dec 31, 2028); if matched and stay <= 30 days, use any open port nationwide including round trips.",
+        "Tier 2: If visiting Hainan Province only for <= 30 days, check Hainan's 81-country dedicated exemption (effective Dec 18, 2026).",
+        "Tier 3: If not nationally visa-free (e.g., US, Mexico, Indonesia, Vietnam, Ukraine), evaluate 57-country 240-hour TWOV (65 ports, 24 provincial stay zones, confirmed A -> China -> C onward ticket).",
+        "Tier 4: For <= 24-hour airside connections with through-checked bags, evaluate 24h direct transit across 19 airports (all nationalities); otherwise evaluate Cruise 15d / Guangdong 144h / Xishuangbanna 6d group waivers or apply for a Chinese visa in advance."
+      ],
+      "pitfalls_or_warnings": [
+        "典型错误：英国、加拿大、澳大利亚、法国、德国、日本、韩国护照旅客在2026年仍以为自己必须凑“第三国联程票”走240h过境免签——实际上这50国已享30天单方面免签，可直接往返且全口岸通用。",
+        "反之，美国护照目前仍不在30天单方面免签名单内，240小时过境免签（含港澳台作为C）仍是美国短期免签旅客的核心主力路径。"
+      ],
+      "structured_facts": {
+        "decision_precedence_order": [
+          {
+            "rank": 1,
+            "policy": "Bilateral Mutual Visa-Free (Ordinary Passports)",
+            "stay": "Typically 30d (max 90d/180d)",
+            "ports": "All open ports",
+            "third_country_required": false
+          },
+          {
+            "rank": 2,
+            "policy": "Unilateral 30-Day Visa-Free (50 countries; 49 valid through 2028-12-31 + Brunei open-ended)",
+            "stay": "30 days",
+            "ports": "All open ports",
+            "third_country_required": false
+          },
+          {
+            "rank": 3,
+            "policy": "Hainan 30-Day Regional Visa-Free (81 countries effective 2026-12-18)",
+            "stay": "30 days (Hainan only)",
+            "ports": "Hainan open ports (plus CAN 24h transfer from 2027-02-01)",
+            "third_country_required": false
+          },
+          {
+            "rank": 4,
+            "policy": "240-Hour Visa-Free Transit (57 countries, 65 ports, 24 provinces)",
+            "stay": "240 hours from 00:00 next day",
+            "ports": "65 designated ports",
+            "third_country_required": true
+          },
+          {
+            "rank": 5,
+            "policy": "24-Hour Airside Direct Transit (all nationalities, 19 no-inspection airports)",
+            "stay": "24 hours airside",
+            "ports": "19 airports (no border inspection)",
+            "third_country_required": true
+          },
+          {
+            "rank": 6,
+            "policy": "Regional Tour Group Waivers (Cruise 15d / Guangdong 144h / Hainan HKM 144h / Xishuangbanna ASEAN 6d)",
+            "stay": "6-15 days (group only)",
+            "ports": "Policy-specific ports",
+            "third_country_required": false
+          },
+          {
+            "rank": 7,
+            "policy": "Pre-arranged Chinese Visa (L/M/F/Q/X/Z etc.)",
+            "stay": "Per visa endorsement",
+            "ports": "All open ports",
+            "third_country_required": false
+          }
+        ],
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://english.www.gov.cn/news/202612/01/content_WS6b0e995bc6d00ca5f9a0eaf2.html",
+          "publisher": "The State Council of the PRC (english.www.gov.cn)",
+          "tier": "S1",
+          "excerpt": "30-day unilateral visa-free policy extended through December 31, 2028."
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "57国65口岸240小时过境免签政策核心适用标准。"
+        },
+        {
+          "url": "https://en.nia.gov.cn/n147413/c188188/content.html",
+          "publisher": "National Immigration Administration (English Portal)",
+          "tier": "S1",
+          "excerpt": "24-hour direct transit expansion to 10 more airports effective November 5, 2025."
+        },
+        {
+          "url": "https://www.news.cn/politics/20261217/f971798cf6ab403e865fdb7f4306535a/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "2026年12月18日起海南30天入境免签扩大至81国，叠加全国免签共108国。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

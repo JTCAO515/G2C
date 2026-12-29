@@ -1,0 +1,1206 @@
+{
+  "version": 1,
+  "domain": "booking_rules",
+  "pack_id": "kb20-theme-parks-and-shows-foreign-passport",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "booking_rules.park_show.shanghai-disney-resort",
+      "domain": "booking_rules",
+      "subtopic": "theme_park",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "上海迪士尼度假区外籍护照实名购票、主入口原件核验与早享卡提前1小时入园规则",
+      "title_en": "Shanghai Disney Resort Foreign Passport Real-Name Verification & 1-Hour Early Park Entry Rules",
+      "summary_zh": "上海迪士尼乐园实行全面实名制「一人一证」购票（常规滚动开放约30天购票日历），外籍游客须凭本人有效护照（或外国人永久居留身份证）按英文全拼与护照号准确下单。入园当日每位外籍游客必须携带购票所用护照原件（严禁照片/复印件）经主入口闸机扫描与人脸核验（如读取受阻可至主入口旁游客服务中心协助）。加购「乐园早享卡（Early Park Entry Pass）」须以已购当日门票为前提，可在常规开园前至多提前1小时入园。",
+      "summary_en": "Shanghai Disneyland enforces strict real-name ticketing (rolling ~30-day calendar) requiring each foreign guest's exact English passport name and passport number (or PRC Permanent Resident ID). Every foreign guest MUST present their original physical passport at the main turnstiles for passport scanning and photo capture (no copies/photos; Guest Services beside the gate assists if scanning fails). Early Park Entry Pass requires a separate valid park ticket and grants entry up to 1 hour before regular opening.",
+      "applicability": {
+        "who": "所有上海迪士尼乐园外籍持护照及港澳台游客",
+        "when": "全年每日开放（开闭园时间与分级票价按日历动态调整；寒暑假、周末及节假日极易售罄）",
+        "conditions": [
+          "通过官网 shanghaidisneyresort.com、官方 App、官方微信公众号或官方授权平台填护照英文全名与护照号实名购票",
+          "入园当日每人携带下单所用护照原件，主入口闸机扫描护照并拍照绑定当日入园资格",
+          "「乐园早享卡」须另行在官方渠道加购且不含大门票，入园须同示有效门票与护照原件"
+        ],
+        "limitations": [
+          "切勿仅填写「Passport」字样或拼错姓名/护照号，实名门票一经绑定难以更改",
+          "库存允许时虽可当日购票，但热门周末、节假日及早享卡常提前多日售罄"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前1-4周登录上海迪士尼官网 shanghaidisneyresort.com、官方 App（英文/中文界面均支持）或官方授权渠道，准确填写每位游客护照英文全拼与护照号购买指定日门票。",
+        "如需错峰抢玩疯狂动物城/创极速光轮等顶流项目，在购妥门票后立即于官方 App 加购限量「乐园早享卡」（至多提前1小时入园），或入住官方度假区酒店享住客提前入园权益。",
+        "入园当日务必每人携带实体护照原件（不接受照片），主入口刷护照并拍照后领取纸质票关联官方 App 以便抢约预约等候卡/尊享卡；如闸机读证失败，直接前往主入口旁 Guest Services 协助。"
+      ],
+      "actionable_steps_en": [
+        "1-4 weeks ahead, purchase dated tickets via shanghaidisneyresort.com, the official Shanghai Disney Resort App, or authorized sellers using exact passport full names and numbers.",
+        "To beat crowds for flagship rides (Zootopia, TRON), add the limited Early Park Entry Pass in the official App after purchasing your ticket (up to 1 hour early), or stay at an official Resort hotel for guest early entry.",
+        "Bring original physical passports for every guest (no photos/copies) for gate scanning and photo linking; head to Guest Services next to the main gate if a passport fails to scan."
+      ],
+      "pitfalls_or_warnings": [
+        "早享卡不含乐园大门票！仅买早享卡未买指定日门票无法入园。",
+        "外籍游客不可用护照照片或复印件替代原件，漏带原件会被拒之门外。"
+      ],
+      "structured_facts": {
+        "venue_slug": "shanghai.disney-resort",
+        "name": {
+          "zh": "上海迪士尼度假区",
+          "en": "Shanghai Disney Resort"
+        },
+        "city": {
+          "zh": "上海",
+          "en": "Shanghai"
+        },
+        "aliases": [
+          "上海迪士尼乐园",
+          "SHDR",
+          "Shanghai Disneyland"
+        ],
+        "requirement": "required",
+        "window_days": 30,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "direct_passport_scan_and_photo_or_guest_services",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "上海迪士尼度假区官网（shanghaidisneyresort.com）/ 官方 App",
+          "name_en": "Shanghai Disney Resort Official Website & App",
+          "url": "https://www.shanghaidisneyresort.com/gonglve/post/practical/ticket/",
+          "wechat_mini_program": "上海迪士尼度假区"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": "每日按官方日历动态公布（常规约 08:30-21:30，早享卡可至多提前1小时入园）",
+        "ticket_price_cny": null,
+        "validity_days": 1,
+        "early_entry_rule": "购买有效门票后可另购「乐园早享卡（Early Park Entry Pass）」于常规开园前至多1小时入园；官方度假区酒店住客另享专属提前入园礼遇"
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghaidisneyresort.com/gonglve/post/practical/ticket/",
+          "publisher": "上海迪士尼度假区官网",
+          "tier": "S1",
+          "excerpt": "上海迪士尼官方购票渠道、实名制指定日购票与入园核验指南。"
+        },
+        {
+          "url": "https://www.shanghaidisneyresort.com/zh-cn/experience/tour/early-access",
+          "publisher": "上海迪士尼度假区官网",
+          "tier": "S1",
+          "excerpt": "乐园早享卡须配合有效乐园门票及购票对应有效证件原件使用，可在常规开园时间前至多提前1小时入园。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "tiered_ticket_price_cny_calendar",
+        "early_park_entry_pass_price_cny"
+      ]
+    },
+    {
+      "id": "booking_rules.park_show.universal-beijing-resort",
+      "domain": "booking_rules",
+      "subtopic": "theme_park",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "北京环球度假区（北京环球影城）外籍护照实名绑定、人像录入与官方酒店提前入园礼遇规则",
+      "title_en": "Universal Beijing Resort Foreign Passport Binding, Facial Recognition & Hotel Early Park Admission Rules",
+      "summary_zh": "北京环球影城实行严格实名制绑定（门票不可转让），官网 universalbeijingresort.com 提供规则查询而实际官方直销在「北京环球度假区官方 App」及微信/支付宝小程序（外卡国际旅客亦常用 Trip.com 等授权平台）。外籍游客购票须填有效护照（或外国人永久居留证），强烈建议在官方 App 提前上传本人照片以便快速人像比对通关，入园当日仍须随身携带护照原件备核验。提前入园礼遇（Early Park Admission）专属入住官方酒店（环球影城大酒店 / 诺金度假酒店）的宾客，经酒店专属通道提前入园。",
+      "summary_en": "Universal Beijing Resort enforces non-transferable real-name ticketing via the official UBR App, WeChat/Alipay mini-programs, or authorized international platforms like Trip.com (universalbeijingresort.com provides rules/calendars). Foreign guests bind valid passports (or PRC Permanent Resident IDs), are advised to upload a selfie in the UBR App ahead for fast facial-recognition entry, and MUST still carry original physical passports for ID/age checks. Early Park Admission is exclusive to guests staying at the Universal Studios Grand Hotel or NUO Resort Hotel via the dedicated hotel entrance.",
+      "applicability": {
+        "who": "所有北京环球影城外籍持护照及港澳台游客",
+        "when": "全年每日开放（开闭园时间随季节/节假日于官方 App 动态更新；非指定日票/年卡须提前预约入园日期）",
+        "conditions": [
+          "实名绑定护照号与姓名，一经售出不可转让",
+          "入园当日必须携带政府签发有效护照原件；建议提前在官方 App 上传照片启用人像快捷核验",
+          "酒店「提前入园礼遇」仅限入住环球影城大酒店或诺金度假酒店的登记住客，且须提前关联有效门票与入住权益"
+        ],
+        "limitations": [
+          "与上海迪士尼不同，北京环球影城常规不面向非官方酒店散客单卖「早享卡」（仅官方两家酒店住客享提前1小时入园礼遇；非住客可另购环球优速通 Express）",
+          "非指定日门票或年卡须在 universalbeijingresort.com / 官方 App 提前完成入园日期预约"
+        ]
+      },
+      "actionable_steps_zh": [
+        "下载「北京环球度假区官方 App」（中英文双语）或通过支持外卡的授权平台（如 Trip.com）填准确护照信息购买指定日门票（如买非指定日票务必在官方 App 预约日期）。",
+        "在官方 App 绑定订单并提前按提示录入本人清晰人像照片，入园当日加快通关速度。",
+        "如需抢先1小时入园打卡哈利·波特禁忌之旅/霸天虎过山车，预订环球影城大酒店或诺金度假酒店，入园前晚在酒店前台关联门票与提前入园权益。",
+        "入园当日随身携带实体护照原件经安检及闸机核验入园（地铁1号线八通线/7号线「环球度假区站」直达）。"
+      ],
+      "actionable_steps_en": [
+        "Download the bilingual Universal Beijing Resort App (or book with foreign cards via authorized sellers like Trip.com) using exact passport details; reserve your visit date in-App if holding an open-dated ticket.",
+        "Link your ticket and upload a facial-recognition photo in the official App before visit day to speed up entry.",
+        "For 1-hour Early Park Admission, book the Universal Studios Grand Hotel or NUO Resort Hotel and link your ticket/stay benefit at hotel check-in.",
+        "Carry your original physical passport on visit day for gate/identity checks (direct access via Beijing Subway Line 1/Batong & Line 7 Universal Resort Station)."
+      ],
+      "pitfalls_or_warnings": [
+        "不要轻信非官方黄牛兜售所谓「外籍免票提前入园通道」——提前入园礼遇严格绑定环球影城大酒店/诺金度假酒店登记住客身份。",
+        "提前上传照片仍不能替代护照原件，未带原件核验可能被拒绝入园。"
+      ],
+      "structured_facts": {
+        "venue_slug": "beijing.universal-beijing-resort",
+        "name": {
+          "zh": "北京环球度假区（北京环球影城）",
+          "en": "Universal Beijing Resort (Universal Studios Beijing)"
+        },
+        "city": {
+          "zh": "北京",
+          "en": "Beijing"
+        },
+        "aliases": [
+          "北京环球影城",
+          "UBR",
+          "Universal Studios Beijing"
+        ],
+        "requirement": "required",
+        "window_days": null,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "app_face_enrollment_plus_original_passport_check",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "北京环球度假区官网（universalbeijingresort.com）/ 官方 App 及微信支付宝小程序",
+          "name_en": "Universal Beijing Resort Official Website, App & Mini-Programs",
+          "url": "https://www.universalbeijingresort.com/zh_CN/ubrbasepage/ruyuanxuzhi",
+          "wechat_mini_program": "北京环球度假区"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": "每日按官方 App 日历动态公布（酒店提前入园通常较常规开园提前1小时）",
+        "ticket_price_cny": null,
+        "validity_days": 1,
+        "early_entry_rule": "仅限入住环球影城大酒店或诺金度假酒店的官方住客通过酒店专属通道享提前入园礼遇"
+      },
+      "sources": [
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/ubrbasepage/ruyuanxuzhi",
+          "publisher": "北京环球度假区官网",
+          "tier": "S1",
+          "excerpt": "北京环球影城实行实名制购票与入园，外籍宾客须携带政府签发的有效护照原件（或外国人永久居留身份证）核验身份与年龄。"
+        },
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/park-reservation",
+          "publisher": "北京环球度假区官网",
+          "tier": "S1",
+          "excerpt": "非指定日门票及年卡预约入园、人像比对快捷入园及官方酒店专属入园通道核验规则。"
+        },
+        {
+          "url": "https://www.universalbeijingresort.com/zh_CN/contact/faq",
+          "publisher": "北京环球度假区官网",
+          "tier": "S1",
+          "excerpt": "官方票务实名绑定、不可转让及证件要求常见问答。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "tiered_ticket_price_cny_calendar",
+        "express_pass_dynamic_pricing"
+      ]
+    },
+    {
+      "id": "booking_rules.park_show.hong-kong-disneyland",
+      "domain": "booking_rules",
+      "subtopic": "theme_park",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "香港迪士尼乐园90日入园预约、淡季周三休园日核查与提早入园证规则",
+      "title_en": "Hong Kong Disneyland 90-Day Park Reservation, Non-Daily Operating Calendar & Early Park Entry Pass Rules",
+      "summary_zh": "香港迪士尼乐园所有门票与「奇妙处处通」年票持有人均须提前在官网 hongkongdisneyland.com 或官方 App 完成「入园预约」（最早可于到访前90日内预约；官网直购指定日门票通常自动完成预约，但经 Klook/Trip.com 等第三方购票者务必凭票号到官网关联预约！）。关键避坑：香港迪士尼在淡季部分周三或指定平日可能设为休园日，务必行前核查官网「乐园时间表」。加购「提早入园证（Early Park Entry Pass）」可于正式开园前1小时优先入园（开园前30分钟停售，不含大门票）。",
+      "summary_en": "Hong Kong Disneyland requires ALL ticket and Magic Access holders to hold a Park Visit Reservation (available up to 90 days ahead) via hongkongdisneyland.com or the official App. Dated tickets bought directly from HKDL auto-reserve, whereas third-party tickets (Klook/KKday/Trip.com) MUST be manually linked online for reservation! IMPORTANT: HKDL may close on select off-peak Wednesdays or weekdays—always verify the official Park Calendar. Early Park Entry Pass grants 1-hour early access (separate from park admission; sales close 30 min before regular opening).",
+      "applicability": {
+        "who": "所有到访香港迪士尼乐园的国际、内地及港澳旅客",
+        "when": "以官网「乐园时间表（Park Calendar）」公布营运日为准（淡季特定周三或平日可能休园；常规约10:00-20:30）",
+        "conditions": [
+          "提前至多90日内完成官网/官方 App「入园预约」（第三方购票务必手动关联票号预约日期）",
+          "「提早入园证」须配合有效门票及有效入园预约同时使用，开园前半小时停售当日名额"
+        ],
+        "limitations": [
+          "如未核对休园日直接前往大屿山将扑空；旺季热门日期入园预约名额可能提前满额",
+          "票价以港币（HKD）计价分级浮动，详见官网"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前第一步打开 hongkongdisneyland.com 查看「乐园时间表（Park Calendar）」，确认计划日期非休园日及当日烟花汇演时间。",
+        "于到访前90日内购票：官网直购指定日门票自动锁预约；若在第三方平台购票，出票后立即登录官网「入园预约」页面输入票号完成关联预约。",
+        "如需抢先1小时畅玩魔雪奇缘世界等热门园区，在官网/App 另购「提早入园证」（或留意官方三家度假区酒店限时赠证礼遇）。"
+      ],
+      "actionable_steps_en": [
+        "First verify the official Park Calendar on hongkongdisneyland.com to confirm your target date is an operating day (not a closed off-peak Wednesday) and check fireworks timing.",
+        "Book up to 90 days ahead; if purchasing through a third-party platform, immediately link your ticket confirmation number on HKDL's Park Reservation portal.",
+        "Add the Early Park Entry Pass online (or check official Disney resort hotel promos) for 1-hour early access to World of Frozen and select attractions."
+      ],
+      "pitfalls_or_warnings": [
+        "第三方平台买完香港迪士尼门票后忘记去官网做「入园预约」，到现场若当日预约额满将无法入园！",
+        "务必检查淡季周三是否休园，切勿默认全年365天无休。"
+      ],
+      "structured_facts": {
+        "venue_slug": "hongkong.disneyland",
+        "name": {
+          "zh": "香港迪士尼乐园度假区",
+          "en": "Hong Kong Disneyland Resort"
+        },
+        "city": {
+          "zh": "香港",
+          "en": "Hong Kong"
+        },
+        "aliases": [
+          "香港迪士尼",
+          "HKDL",
+          "Hong Kong Disneyland"
+        ],
+        "requirement": "required",
+        "window_days": 90,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": false,
+        "passport_entry_mode": "ticket_qr_and_park_reservation_link",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "closed_days_note": "部分淡季周三或特定平日可能设为休园日，须以官网 Park Calendar 当月公示为准",
+        "official_channel": {
+          "name_zh": "香港迪士尼乐园官网（hongkongdisneyland.com）/ 官方 App",
+          "name_en": "Hong Kong Disneyland Official Website & App",
+          "url": "https://www.hongkongdisneyland.com/zh-hk/faq/park/park-reservation/",
+          "wechat_mini_program": "香港迪士尼乐园度假区"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": "以官网 Park Calendar 为准（常规约 10:00-20:30，淡季部分周三或平日可能休园）",
+        "ticket_price_cny": null,
+        "validity_days": 1,
+        "early_entry_rule": "另购「提早入园证（Early Park Entry Pass）」可于正式开园前1小时优先入园，正式开园前30分钟停止发售当日证"
+      },
+      "sources": [
+        {
+          "url": "https://www.hongkongdisneyland.com/zh-hk/faq/park/park-reservation/",
+          "publisher": "香港迪士尼乐园官网",
+          "tier": "S1",
+          "excerpt": "所有门票及年票持有人均须提前于90日内完成网上入园预约，官网直购指定日票自动完成预约，第三方购票须手动关联。"
+        },
+        {
+          "url": "https://www.hongkongdisneyland.com/zh-hk/offers-discounts/offerEarlyParkEntryPass/",
+          "publisher": "香港迪士尼乐园官网",
+          "tier": "S1",
+          "excerpt": "提早入园证可于正式开园时间前1小时优先入园，不含乐园门票且于开园前30分钟停止发售当日名额。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ticket_price_hkd_by_tier",
+        "monthly_closed_wednesdays_calendar"
+      ]
+    },
+    {
+      "id": "booking_rules.park_show.guangzhou-chimelong",
+      "domain": "booking_rules",
+      "subtopic": "theme_park",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "广州长隆旅游度假区（野生动物世界/欢乐世界/国际大马戏）外籍护照实名刷证入园规则",
+      "title_en": "Guangzhou Chimelong Resort (Safari Park / Paradise / International Circus) Foreign Passport Real-Name Entry Rules",
+      "summary_zh": "广州长隆旗下野生动物世界、欢乐世界、水上乐园（季节性）及长隆国际大马戏全面实行严格实名制购票与入园，官方渠道为 chimelong.com、「长隆旅游」App 及微信小程序（各园独立购票或选多园联票）。外籍游客下单须选「有效护照」或外国人永久居留证，准确填写英文姓名与护照号（提交后不可更改，同日同园每证限购1张）；游玩当日携护照原件经闸机或人工通道人证合一核验入园，通常无需换纸质票。",
+      "summary_en": "Guangzhou Chimelong's Safari Park, Chimelong Paradise, Water Park (seasonal), and International Circus enforce strict real-name ticketing via chimelong.com, the Chimelong Travel App, or official WeChat mini-program. Foreign visitors book using exact passport names and numbers (non-editable after submission; max 1 ticket per passport per park per day) and enter with their original physical passport via gate scan or manual verification without paper ticket exchange.",
+      "applicability": {
+        "who": "所有广州长隆主题乐园及国际大马戏游客（含外籍持护照旅客）",
+        "when": "野生动物世界/欢乐世界/大马戏全年开放；水上乐园一般夏秋季节性开放（约4-10月）",
+        "conditions": [
+          "购票时必须填写真实英文姓名与护照号，提交后不可修改",
+          "游玩当日携带与订单完全一致的本人有效护照原件核验入园"
+        ],
+        "limitations": [
+          "大马戏实行严格对号或分区入座且旺季场次（如19:30主场）极易售罄，且大马戏全员须购票（无免票身高标准，具体以官网为准）",
+          "广州番禺长隆与珠海横琴长隆为两座不同城市度假区，切勿买错城市"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前在 chimelong.com、「长隆旅游」App/小程序或授权平台选购具体园区（野生动物世界/欢乐世界/国际大马戏），证件选「护照」并仔细核对姓名顺序与护照号。",
+        "若观看长隆国际大马戏，旺季与周末务必提前数日锁定普通/一等座场次并提前至少45分钟到场入座。",
+        "入园当日携带护照原件直赴闸机或人工通道核验入园（地铁3号线/7号线「汉溪长隆站」直达接驳）。"
+      ],
+      "actionable_steps_en": [
+        "Book your chosen Guangzhou Chimelong parks/circus via chimelong.com, the Chimelong App, or authorized platforms using exact passport details.",
+        "For Chimelong International Circus, secure seats days ahead on weekends/holidays and arrive 45+ minutes early.",
+        "Bring your original physical passport for gate/manual verification (accessible via Guangzhou Metro Lines 3 & 7, Hanxi Changlong Station)."
+      ],
+      "pitfalls_or_warnings": [
+        "下单提交的护照号与姓名一经确认不可修改，填错可能导致被拒入园。",
+        "切勿把「广州长隆（野生动物世界/大马戏）」与「珠海长隆（海洋王国/飞船乐园）」买混！"
+      ],
+      "structured_facts": {
+        "venue_slug": "guangzhou.chimelong-resort",
+        "name": {
+          "zh": "广州长隆旅游度假区（野生动物世界 / 国际大马戏等）",
+          "en": "Guangzhou Chimelong Tourist Resort (Safari Park / Circus)"
+        },
+        "city": {
+          "zh": "广州",
+          "en": "Guangzhou"
+        },
+        "aliases": [
+          "长隆野生动物世界",
+          "长隆国际大马戏",
+          "Chimelong Safari Park"
+        ],
+        "requirement": "required",
+        "window_days": null,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "direct_passport_scan_or_manual_lane",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "长隆官网（chimelong.com）/ 「长隆旅游」App 及微信小程序",
+          "name_en": "Chimelong Official Website (chimelong.com) & Chimelong Travel App",
+          "url": "https://xzx.chimelong.com/scenicReserve",
+          "wechat_mini_program": "长隆旅游"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": null,
+        "ticket_price_cny": null,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://xzx.chimelong.com/scenicReserve",
+          "publisher": "长隆旅游度假区官网",
+          "tier": "S1",
+          "excerpt": "长隆各主题公园及大马戏官方实名制预约购票与入园核验总入口，支持护照及外国人永久居留身份证。"
+        },
+        {
+          "url": "https://www.chimelong.com/zh/question/",
+          "publisher": "长隆旅游度假区官网",
+          "tier": "S1",
+          "excerpt": "官方实名制购票条款：外籍游客选有效护照，同日同园每证限购1张，信息提交后不可更改，须携护照原件核验入园。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ticket_price_cny_by_park",
+        "opening_hours_zh",
+        "circus_child_ticket_policy"
+      ]
+    },
+    {
+      "id": "booking_rules.park_show.zhuhai-chimelong-ocean-kingdom",
+      "domain": "booking_rules",
+      "subtopic": "theme_park",
+      "cities": [
+        "zhuhai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "珠海长隆国际海洋度假区（海洋王国 & 飞船乐园）外籍护照实名入园与官方酒店住客礼遇规则",
+      "title_en": "Zhuhai Chimelong Resort (Ocean Kingdom & Spaceship Park) Foreign Passport & Hotel Guest Early-Access Rules",
+      "summary_zh": "珠海横琴长隆含户外地标「长隆海洋王国」（鲸鲨馆、夜间烟花）与全室内超大型「长隆飞船乐园」（原宇宙飞船，不受雨天影响），两园独立售票亦可买多日双园套票，通过 chimelong.com、「长隆旅游」App/小程序实名预订。外籍游客须以有效护照（或外国人永久居留证）实名填报，提交后不可更改，同日同园每证限购1张，须携护照原件经闸机或人工客服通道核验入园。入住企鹅/飞船/横琴湾等官方度假酒店可按当期礼遇享专属通道或提前入园权益。",
+      "summary_en": "Zhuhai Hengqin Chimelong features outdoor Ocean Kingdom (Whale Shark Aquarium & night fireworks) and the massive all-indoor Spaceship Park (weather-proof), sold separately or as multi-day combos via chimelong.com and the Chimelong Travel App. Foreign visitors must book with exact passport numbers (non-editable; max 1 ticket per passport per park per day) and present original passports at gates or Guest Services. Guests staying at official Chimelong hotels (Penguin, Spaceship, Hengqin Bay) receive dedicated/early park access perks per current hotel terms.",
+      "applicability": {
+        "who": "所有珠海横琴长隆海洋王国、飞船乐园及长隆秀游客（含外籍持护照及港澳旅客）",
+        "when": "全年开放（节假日及港澳公众假期周末人流极旺，飞船乐园全室内全天候运营）",
+        "conditions": [
+          "实名填报有效护照信息，提交后不可更改；同一护照同日同园限购1张",
+          "入园当日携护照原件核验入园（闸机读证遇阻时至入口游客服务中心/人工窗口处理）",
+          "提前入园及专属通道权益以入住官方度假区酒店当期前台公示为准"
+        ],
+        "limitations": [
+          "海洋王国与飞船乐园分属两个相邻但独立检票的乐园",
+          "珠海长隆位于横琴粤澳深度合作区（紧邻澳门横琴口岸），往返澳门须确保所持护照及签证/免签次数支持多次出入境"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前在 chimelong.com、「长隆旅游」App 或授权国际平台选定海洋王国/飞船乐园或双园多日套票，证件类型选「有效护照」并核对无误后下单。",
+        "若计划连玩两园并享提前入园或专属通道，优先考虑企鹅酒店（步行直达海洋王国）或飞船酒店（直连飞船乐园）并在入住前台激活住客权益。",
+        "入园当日携护照原件经闸机或人工通道核验入园；如从澳门经横琴口岸过来，务必先确认中国入境签证或免签政策允许再次入境。"
+      ],
+      "actionable_steps_en": [
+        "Book Ocean Kingdom, Spaceship Park, or multi-day combo tickets via chimelong.com, the Chimelong App, or authorized platforms using exact passport details.",
+        "To enjoy hotel-guest early/dedicated entry, stay at Penguin Hotel (walkable to Ocean Kingdom) or Spaceship Hotel (connected to Spaceship Park) and activate benefits at check-in.",
+        "Present your original passport at the gate or Guest Services; if crossing from Macao via Hengqin Port, confirm your China entry visa/visa-free allowance permits re-entry."
+      ],
+      "pitfalls_or_warnings": [
+        "单次中国签证旅客切勿临时从横琴口岸出境去澳门再想返回珠海长隆——出境去澳门即消耗一次内地入境次数！",
+        "下单护照信息不可更改，付款前务必二次核对护照号。"
+      ],
+      "structured_facts": {
+        "venue_slug": "zhuhai.chimelong-ocean-kingdom",
+        "name": {
+          "zh": "珠海长隆国际海洋度假区（海洋王国 & 飞船乐园）",
+          "en": "Zhuhai Chimelong International Ocean Resort (Ocean Kingdom & Spaceship)"
+        },
+        "city": {
+          "zh": "珠海",
+          "en": "Zhuhai"
+        },
+        "aliases": [
+          "珠海长隆海洋王国",
+          "长隆飞船乐园",
+          "Chimelong Ocean Kingdom",
+          "Chimelong Spaceship"
+        ],
+        "requirement": "required",
+        "window_days": null,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "direct_passport_scan_or_guest_services",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "长隆官网（chimelong.com）/ 「长隆旅游」App 及微信小程序",
+          "name_en": "Chimelong Official Website (chimelong.com) & Chimelong Travel App",
+          "url": "https://www.chimelong.com/question/",
+          "wechat_mini_program": "长隆旅游"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": null,
+        "ticket_price_cny": null,
+        "validity_days": 1,
+        "early_entry_rule": "入住长隆企鹅/飞船/横琴湾等官方酒店住客可按入住当期政策享专属通道或提前入园礼遇"
+      },
+      "sources": [
+        {
+          "url": "https://www.chimelong.com/question/",
+          "publisher": "长隆旅游度假区官网",
+          "tier": "S1",
+          "excerpt": "官方实名制门票规则：外籍旅客须填有效护照，同日同园每证限购1张，提交后不可更改，凭护照原件核验入园。"
+        },
+        {
+          "url": "https://www.chimelong.com/zh/zh-park-science/news/3257.html",
+          "publisher": "长隆旅游度假区官网",
+          "tier": "S1",
+          "excerpt": "珠海长隆海洋王国与飞船乐园实名证件核验及入园通告。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ticket_price_cny_by_park",
+        "opening_hours_zh",
+        "hotel_early_entry_minutes_current"
+      ]
+    },
+    {
+      "id": "booking_rules.park_show.harbin-ice-and-snow-world",
+      "domain": "booking_rules",
+      "subtopic": "theme_park",
+      "cities": [
+        "harbin"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-28",
+      "update_cadence": "seasonal",
+      "title_zh": "哈尔滨冰雪大世界冬季外籍护照购票（Trip/小程序/外卡自助机）与大滑梯/摩天轮入园预约规则",
+      "title_en": "Harbin Ice and Snow World Winter Foreign Passport Ticketing (App/Foreign-Card Kiosks) & Ride Slot Rules",
+      "summary_zh": "哈尔滨冰雪大世界为严冬限定季节性室外主题乐园（通常每年12月中下旬开园至次年2月中下旬气温回暖闭园，具体视黑龙江冰雪季气候公告）。外籍游客可凭有效护照或外国人永久居留证，行前通过 Trip.com App、境内通过「哈尔滨冰雪大世界」官方微信商城小程序或携程实名购票，亦可直赴售检票大厅的自助售票机凭护照刷外卡/外币便捷购票，并务必携护照原件入园。园内顶流项目「超级冰滑梯」与「雪花摩天轮」须在成功入园后扫码或经官方微信公众号绑定门票分时段抢约，不可提前在家预约。",
+      "summary_en": "Harbin Ice and Snow World is a winter-only outdoor park (typically mid/late Dec to mid/late Feb depending on thaw conditions). Foreign visitors can buy real-name tickets with passports ahead on Trip.com, domestically via the official '哈尔滨冰雪大世界' WeChat mall/Ctrip, or on-site at ticketing-hall self-service kiosks accepting passports and foreign cards; carry original passports for entry. Headline attractions—Super Ice Slide and Snowflake Ferris Wheel—require separate timed reservations via QR/official WeChat AFTER entering the park.",
+      "applicability": {
+        "who": "所有冬季到访哈尔滨冰雪大世界的外籍持护照及境内外游客",
+        "when": "冬季限定开放（约每年12月中下旬至次年2月中下旬，室内梦幻冰雪馆在非冬季另行运营）",
+        "conditions": [
+          "实名购票且必须携带下单所用护照原件入园",
+          "超级冰滑梯、雪花摩天轮及室内演艺等免费热门项目须在检票入园后扫码/经官微绑定当日门票分时段抢约"
+        ],
+        "limitations": [
+          "极寒环境（常达-20℃至-30℃）下手机极易冻关机导致无法扫码约大滑梯，务必贴暖宝宝保电并备充电宝",
+          "超级冰滑梯与摩天轮高峰时段名额极紧，入园后须第一时间预约"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前在 hrbicesnow.com 或「哈尔滨冰雪大世界」官方微信号确认当季准确开闭园日期与营业时间（通常约10:00开园、16:00左右亮灯、晚间闭园）。",
+        "通过 Trip.com、官方微信商城小程序或直接到现场售检票大厅支持外卡的自助售票机，凭有效护照实名购票。",
+        "游览当日携带护照原件，建议14:00-15:00入园（兼赏日景冰雕与16:00亮灯蓝调夜景），刚过闸机立即扫描园内官方预约码或在公众号绑定门票抢约超级冰滑梯与雪花摩天轮时段。"
+      ],
+      "actionable_steps_en": [
+        "Verify exact winter opening/closing dates and daily hours via hrbicesnow.com or the official '哈尔滨冰雪大世界' WeChat account before traveling.",
+        "Buy passport-linked tickets via Trip.com before arrival, the official WeChat mini-program inside China, or foreign-card self-service kiosks in the ticket hall.",
+        "Enter around 14:00-15:00 with your original passport (seeing daylight sculptures plus ~16:00 illumination), and immediately scan official in-park QR codes to book Super Ice Slide and Snowflake Ferris Wheel slots."
+      ],
+      "pitfalls_or_warnings": [
+        "超级冰滑梯与摩天轮必须在检票入园后抢约，切勿轻信园外黄牛兜售「包约大滑梯」。",
+        "松花江畔夜间风寒体感极低，穿专业防风羽绒与防滑雪地靴，手机务必做好防冻保暖以免耗电瞬间归零。"
+      ],
+      "structured_facts": {
+        "venue_slug": "harbin.ice-and-snow-world",
+        "name": {
+          "zh": "哈尔滨冰雪大世界",
+          "en": "Harbin Ice and Snow World"
+        },
+        "city": {
+          "zh": "哈尔滨",
+          "en": "Harbin"
+        },
+        "aliases": [
+          "冰雪大世界",
+          "Harbin Ice Festival Park"
+        ],
+        "requirement": "required",
+        "window_days": null,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "passport_online_or_foreign_card_kiosk_plus_inpark_ride_booking",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "seasonal_window": "冬季限定（通常每年12月中下旬至次年2月中下旬，视气候与官方公告）",
+        "official_channel": {
+          "name_zh": "哈尔滨冰雪大世界官网（hrbicesnow.com）/ 微信公众号「哈尔滨冰雪大世界」",
+          "name_en": "Harbin Ice and Snow World Website (hrbicesnow.com) & Official WeChat",
+          "url": "https://www.hrbicesnow.com/",
+          "wechat_mini_program": "哈尔滨冰雪大世界"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": "冬季限定开放，具体每日开闭园时间与亮灯时刻以当届官方公告为准",
+        "ticket_price_cny": null,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.hrbicesnow.com/",
+          "publisher": "哈尔滨冰雪大世界官网",
+          "tier": "S1",
+          "excerpt": "哈尔滨冰雪大世界官方门户，发布当届开闭园公告、园区演艺及票务指引。"
+        },
+        {
+          "url": "https://wlt.hlj.gov.cn/wlt/c114254/202412/c00_31795471.shtml",
+          "publisher": "黑龙江省文化和旅游厅官网",
+          "tier": "S1",
+          "excerpt": "明确外籍游客可凭有效护照或外国人永久居留身份证通过 Trip、携程、官方微信小程序及现场支持外卡的自助售票机便捷购票入园。"
+        },
+        {
+          "url": "https://m.gmw.cn/2024-12/22/content_1303929126.htm",
+          "publisher": "光明网",
+          "tier": "S2",
+          "excerpt": "哈尔滨冰雪大世界官方售票渠道与入园游玩预约提示。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "2026_2027_season_ticket_price_cny",
+        "2026_2027_season_exact_closing_date",
+        "super_slide_hourly_drop_times"
+      ]
+    },
+    {
+      "id": "booking_rules.park_show.hangzhou-songcheng-romance-show",
+      "domain": "booking_rules",
+      "subtopic": "live_show",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "杭州宋城及《宋城千古情》实景演出实名对号入座与外籍护照窗口换票规则",
+      "title_en": "Hangzhou Songcheng & 'Romance of the Song Dynasty' Show Real-Name Seating & Foreign Passport Exchange Rules",
+      "summary_zh": "杭州宋城景区及主秀《宋城千古情》实行严格实名制购票与演出对号入座，官方门户为 songcn.com（同步覆盖携程、Klook、大麦等正规授权渠道）。订票务必核清所购为「景区+《宋城千古情》主秀演出联票」（部分低价纯景区夜场/下午场票不含主秀！）且提交后实名信息通常不可随意更改。外籍护照持有人下单填妥护照姓名与号码后，游玩当日须携护照原件前往景区人工售票/兑换窗口换取纸质门票与演出座位凭证入园观演。",
+      "summary_en": "Hangzhou Songcheng Park and its flagship 'Romance of the Song Dynasty' ('宋城千古情') stage show enforce strict real-name ticketing and assigned theater seating via songcn.com and authorized platforms (Trip.com, Klook, Damai). Verify your ticket explicitly INCLUDES the main show (some cheaper park-only tickets exclude it!), as passenger info is generally non-editable after booking. Foreign passport holders bring original passports to the park's manual ticket exchange window to collect physical entry and seat vouchers.",
+      "applicability": {
+        "who": "所有参观杭州宋城及观看《宋城千古情》演出的外籍持护照与境内外游客",
+        "when": "全年开放（演出场次随淡旺季每日排1至多场，具体场次时间以 songcn.com 及下单页面为准）",
+        "conditions": [
+          "实名填报护照姓名、护照号及联系电话，提交前仔细核对（一般不可改名）",
+          "持外籍护照游客游玩当日携护照原件在人工窗口兑换纸质门票与对号入座凭证"
+        ],
+        "limitations": [
+          "纯景区游园票不含《宋城千古情》剧场主秀，购票务必看清票种名称",
+          "席位分观众席/贵宾席/豪华沙发席等，下单时按系统实时分配座位号"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前通过 songcn.com 或支持外籍护照与外卡的授权平台（如 Trip.com / Klook）选择明确标注含《宋城千古情》演出席位的联票与具体场次时间。",
+        "准确录入每位观演人护照上的英文姓名与护照号码。",
+        "演出当日比主秀开场提前至少2-3小时抵达杭州宋城，携护照原件先在人工兑换窗口换取纸质票与座位号，先逛园区互动演艺再提前30分钟按座位号进入千古情大剧院。"
+      ],
+      "actionable_steps_en": [
+        "Book a combo ticket explicitly including the 'Romance of the Song Dynasty' show and chosen showtime via songcn.com or authorized platforms (Trip.com / Klook).",
+        "Enter exact passport English names and numbers carefully before checkout.",
+        "Arrive at Songcheng 2-3 hours before showtime, exchange your booking at the manual window with your original passport for paper tickets/seat numbers, explore park street shows, and enter the main theater 30 minutes early."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿误买不含《宋城千古情》主秀的低价纯景区门票。",
+        "外籍护照通常无法像内地二代身份证一样直接刷自动闸机，请留足窗口换票时间。"
+      ],
+      "structured_facts": {
+        "venue_slug": "hangzhou.songcheng-romance-show",
+        "name": {
+          "zh": "杭州宋城及《宋城千古情》演出",
+          "en": "Hangzhou Songcheng Park & 'Romance of the Song Dynasty' Show"
+        },
+        "city": {
+          "zh": "杭州",
+          "en": "Hangzhou"
+        },
+        "aliases": [
+          "宋城千古情",
+          "杭州宋城",
+          "Romance of the Song Dynasty"
+        ],
+        "requirement": "required",
+        "window_days": null,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_exchange_for_paper_seat_ticket",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "宋城演艺官网（songcn.com）及官方授权票务平台",
+          "name_en": "Songcheng Performance Official Website (songcn.com) & Authorized Platforms",
+          "url": "https://m.songcn.com/",
+          "wechat_mini_program": "宋城旅游"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": "园区及《宋城千古情》每日多场次随季节动态排期（见 songcn.com 当日场次表）",
+        "ticket_price_cny": null,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://m.songcn.com/",
+          "publisher": "宋城演艺官方网站",
+          "tier": "S1",
+          "excerpt": "杭州宋城景区及《宋城千古情》官方园区导航、演出场次表与实名购票指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ticket_price_cny_by_seat_tier",
+        "daily_showtimes_seasonal"
+      ]
+    },
+    {
+      "id": "booking_rules.park_show.impression-liu-sanjie",
+      "domain": "booking_rules",
+      "subtopic": "live_show",
+      "cities": [
+        "guilin",
+        "yangshuo"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "阳朔《印象·刘三姐》露天山水实景演出场次、天气停演与外籍护照换票入场规则",
+      "title_en": "Yangshuo 'Impression Liu Sanjie' Open-Air River Show Schedule, Weather Cancellations & Passport Rules",
+      "summary_zh": "阳朔漓江水域大型露天实景演出《印象·刘三姐》（张艺谋等执导，时长约70分钟）位于阳朔县田园路中国漓江山水剧场，常规每晚19:30或20:00开演第一场，旺季视客流加开第二场（21:00后）；实行实名制预订与分区席位（普通席C区、新贵宾B2/老贵宾B1、总统席A1/A2等）。外籍游客须准确填报护照姓名与号码，演出当日携护照原件于开演前30-40分钟到场，按订单指引于售票窗口兑换纸质票或核验入场。遇暴雨、漓江涨水或年度冬季设备检修可能停演。",
+      "summary_en": "'Impression Liu Sanjie'—the 70-minute open-air water spectacle on the Li River in Yangshuo—typically stages its first evening show at 19:30 or 20:00 (with added 21:00+ shows in peak season) across tiered seating zones (Standard C, VIP B1/B2, Presidential A1/A2). Foreign visitors book under exact passport details and arrive 30-40 minutes early with original passports to exchange for physical tickets or verify entry per order terms. Heavy rain, river flooding, or annual winter maintenance may cancel performances.",
+      "applicability": {
+        "who": "所有在桂林阳朔观看《印象·刘三姐》实景演出的散客（含外籍持护照旅客）",
+        "when": "全年常规夜场演出（冬季常见年度例行检修停演数周，暴雨/漓江高水位汛情亦可能临时停演）",
+        "conditions": [
+          "实名预订须提供与护照一致的真实姓名和护照号",
+          "开演前30-40分钟携带护照原件抵达剧场换取纸质票或经人工核验入场",
+          "儿童政策一般为1.2米以下免票不占座，1.2-1.4米购儿童票，1.4米以上成人票"
+        ],
+        "limitations": [
+          "全露天漓江江面舞台受天气影响大，小雨通常照常演出（部分贵宾/总统席带遮雨棚或现场派雨衣），暴雨/涨水停演则按渠道退票",
+          "阳朔西街周边旺季晚间极易堵车，建议步行或提前留足赴剧场交通时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前通过官方微信平台或支持外籍护照与外卡的授权旅游平台（如 Trip.com / Klook）核实当日是否正常公演（避开冬季年度检修）并预订席位（推荐视野开阔的新贵宾B2区或带顶棚A区）。",
+        "准确填写护照姓名与护照号，仔细查看出票确认单注明的是「直接扫码/护照入园」还是「窗口换取纸质票」。",
+        "演出当日至少提前35-40分钟携带护照原件抵达阳朔中国漓江山水剧场完成换票、安检与找座（雨季备薄外套防江风）。"
+      ],
+      "actionable_steps_en": [
+        "Check operating status (avoiding annual winter maintenance) and book seats—VIP B2 or covered Presidential A sections offer best panoramas—via official WeChat or authorized platforms (Trip.com / Klook) with exact passport info.",
+        "Verify on your voucher whether manual counter paper-ticket pickup is required.",
+        "Arrive at the Li River Water Theater in Yangshuo 35-40 minutes early with your original passport (allowing for West Street evening traffic and bringing a light layer for river breezes)."
+      ],
+      "pitfalls_or_warnings": [
+        "《印象·刘三姐》每年冬季（通常1-2月间某段）有例行年度休演检修，冬季访阳朔切勿默认天天有演。",
+        "剧场外拉客低价票或「远观山头看演出」均为非正规渠道，严禁轻信。"
+      ],
+      "structured_facts": {
+        "venue_slug": "guilin.impression-liu-sanjie",
+        "name": {
+          "zh": "阳朔《印象·刘三姐》实景演出",
+          "en": "Impression Liu Sanjie Live Water Show (Yangshuo)"
+        },
+        "city": {
+          "zh": "阳朔（桂林）",
+          "en": "Yangshuo (Guilin)"
+        },
+        "aliases": [
+          "印象刘三姐",
+          "中国漓江山水剧场",
+          "Impression Liu Sanjie"
+        ],
+        "requirement": "required",
+        "window_days": null,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_exchange_or_qr_with_passport",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "官方认证微信公众号「印象刘三姐官方信息」及正规授权平台",
+          "name_en": "Official WeChat '印象刘三姐官方信息' & Authorized Booking Platforms",
+          "url": "https://gx.chinadaily.com.cn/a/202403/22/WS65fd4be6a3109f7860dd694a.html",
+          "wechat_mini_program": "印象刘三姐官方信息"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": "常规夜场约 19:30 或 20:00 第一场（时长约70分钟，旺季加开21:00+场次，提前30-40分钟检票）",
+        "ticket_price_cny": null,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://gx.chinadaily.com.cn/a/202403/22/WS65fd4be6a3109f7860dd694a.html",
+          "publisher": "中国日报网广西频道",
+          "tier": "S2",
+          "excerpt": "桂林阳朔漓江水域大型山水实景演出《印象·刘三姐》官方报道与公演介绍。"
+        },
+        {
+          "url": "https://global.chinadaily.com.cn/a/201801/24/WS5a67c2f3a3106e7dcc1361d1_7.html",
+          "publisher": "China Daily Global",
+          "tier": "S2",
+          "excerpt": "Overview of Impression Liu Sanjie outdoor stage production on the Li River in Yangshuo."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ticket_price_cny_by_seat_tier",
+        "winter_annual_maintenance_closure_dates",
+        "official_https_booking_url"
+      ]
+    },
+    {
+      "id": "booking_rules.park_show.impression-lijiang",
+      "domain": "booking_rules",
+      "subtopic": "live_show",
+      "cities": [
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "seasonal",
+      "title_zh": "丽江《印象·丽江》玉龙雪山日间实景演出不含进山费独立购票与护照核验规则",
+      "title_en": "Lijiang 'Impression Lijiang' Daytime Alpine Show Separate Park-Fee & Passport Rules",
+      "summary_zh": "《印象·丽江》是极少数在白天公演的大型高海拔露天实景演出（位于玉龙雪山景区甘海子蓝月谷剧场，海拔约3100米，时长约60分钟，常规白天场次如13:20、14:50随季微调）。官方购票渠道为微信小程序「丽江旅游集团」/「玉龙雪山服务」（通常提前7天预订）及正规授权平台。关键红线：《印象·丽江》演出票完全不含玉龙雪山景区进山大门票与环保车费（进山费须另行缴纳），且与大索道时段须错开衔接！外籍旅客用护照实名购票后携护照原件走人工窗口或人工绿色通道核验入场。",
+      "summary_en": "'Impression Lijiang' is a rare daytime open-air show staged at 3,100m altitude inside Jade Dragon Snow Mountain's Ganhaizi Blue Moon Valley Theater (~60 min; typical daytime slots ~13:20 and 14:50). Book up to 7 days ahead via the official '丽江旅游集团' WeChat mini-program or authorized platforms. CRITICAL RULE: Show tickets do NOT include the Jade Dragon Snow Mountain entrance fee or park shuttle bus (paid separately), and must be carefully timed around cableway slots! Foreign passport holders verify/collect tickets at the manual lane with original passports.",
+      "applicability": {
+        "who": "所有在丽江玉龙雪山观看《印象·丽江》的散客（含外籍持护照旅客）",
+        "when": "全年白天场次（通常每日1-2场，常见13:20/14:50，如遇极端雨雪大风或年度维护另行公告）",
+        "conditions": [
+          "全员实名制购票与检票，外籍游客填妥护照号并携原件经人工窗口/通道核验",
+          "除演出票外必须另付玉龙雪山景区进山费（大门票）方可进入甘海子剧场所在景区"
+        ],
+        "limitations": [
+          "从丽江古城赴甘海子剧场车程40-60分钟（旺季易堵车），若同日坐冰川公园大索道须预留至少3-4小时安全缓冲",
+          "露天3100米高海拔剧场紫外线强且午后风大温差显著，须备防晒与防风保暖外套"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先确定玉龙雪山大索道（或云杉坪索道）上下山时段，再错开时间提前1-7天在微信小程序「丽江旅游集团」或授权平台用护照实名预订《印象·丽江》白天场次。",
+        "务必同步预算并缴纳独立的玉龙雪山景区进山大门票（演出票不含进山费）。",
+        "观演当日携护照原件提前到甘海子剧场人工窗口/通道核验入场（切勿把大索道与演出时间排得过紧导致赶不上）。"
+      ],
+      "actionable_steps_en": [
+        "Lock your Jade Dragon Snow Mountain cableway slot first, then book a non-overlapping daytime 'Impression Lijiang' show 1-7 days ahead via '丽江旅游集团' mini-program or authorized platforms with Passport ID.",
+        "Budget and pay the separate Jade Dragon Snow Mountain entrance fee (not included in the show ticket).",
+        "Bring your original passport to Ganhaizi Blue Moon Valley Theater's manual lane with plenty of buffer for alpine traffic and cableway queues."
+      ],
+      "pitfalls_or_warnings": [
+        "以为买了《印象·丽江》演出票就能免费进玉龙雪山景区是高频踩坑——景区大门仍会收取独立进山费。",
+        "剧场位于露天3100米高海拔，防晒与防风保暖衣物缺一不可。"
+      ],
+      "structured_facts": {
+        "venue_slug": "lijiang.impression-lijiang",
+        "name": {
+          "zh": "丽江《印象·丽江》实景演出",
+          "en": "Impression Lijiang Daytime Live Show"
+        },
+        "city": {
+          "zh": "丽江",
+          "en": "Lijiang"
+        },
+        "aliases": [
+          "印象丽江",
+          "玉龙雪山印象丽江",
+          "Impression Lijiang"
+        ],
+        "requirement": "required",
+        "window_days": 7,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_or_manual_lane_passport_check",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "微信小程序「丽江旅游集团」 / 「玉龙雪山服务」",
+          "name_en": "'丽江旅游集团' Official WeChat Mini-Program & Lijiang Media Notices",
+          "url": "https://www.lijiang.cn/article/172717.html",
+          "wechat_mini_program": "丽江旅游集团"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": "白天实景演出（常见场次约 13:20、14:50，时长约60分钟，以购票页面实时场次为准）",
+        "ticket_price_cny": null,
+        "validity_days": 1,
+        "excludes_park_entrance_fee": true
+      },
+      "sources": [
+        {
+          "url": "https://www.lijiang.cn/article/172717.html",
+          "publisher": "丽江网（丽江官方新闻门户）",
+          "tier": "S2",
+          "excerpt": "明确《印象·丽江》演出票与玉龙雪山景区进山费独立计费，须分别实名购票入园。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ticket_price_cny_standard_vs_vip",
+        "seasonal_showtimes_winter_vs_summer"
+      ]
+    },
+    {
+      "id": "booking_rules.park_show.song-of-everlasting-sorrow-xian",
+      "domain": "booking_rules",
+      "subtopic": "live_show",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "西安华清宫《长恨歌》提前10天09:30放票与外籍护照15:00后东门津阳门换票规则",
+      "title_en": "Xi'an Huaqing Palace 'Song of Everlasting Sorrow' 10-Day 09:30 Drop & Foreign Passport East Gate Pickup Rules",
+      "summary_zh": "西安华清宫大型实景历史舞剧《长恨歌》是全国抢票难度最高的旅游演艺之一，官方实行提前10天（含当天）于每日 09:30 准点上架新一天演出票，旺季中区与黄金场次常于数分钟内售罄。官方渠道为「华清宫景区」微信微商城、官方全球站 hqpalaceglobal.com 及官方旗舰店/授权OTA。关键外籍红线：持外籍护照与港澳台证件观众无法像内地二代身份证一样直刷闸机，必须于演出当日 15:00 后携带护照原件前往华清宫东门（津阳门）票务中心指定窗口换取纸质座位票入场！演出票不含白天华清宫景区游览门票。",
+      "summary_en": "Xi'an's iconic 'Song of Everlasting Sorrow' ('长恨歌') at Huaqing Palace releases tickets 10 days ahead (inclusive) at exactly 09:30 CST daily via official WeChat, hqpalaceglobal.com, and authorized platforms—center-section seats frequently sell out within minutes in peak seasons. CRITICAL FOREIGNER RULE: Unlike Mainland ID holders, foreign passport holders MUST collect physical seat tickets after 15:00 on show day at the East Gate (Jinyang Gate) Ticketing Center using their original passport. Show tickets do NOT cover daytime Huaqing Palace admission.",
+      "applicability": {
+        "who": "所有观看西安华清宫《长恨歌》（含冬季冰火《长恨歌》）的外籍持护照与境内外观众",
+        "when": "常规春至秋演常规版、冬季（约12月-次年2月）演冰火《长恨歌》，具体停演换季检修日以官方公告为准",
+        "conditions": [
+          "提前10天（含当天）于每日09:30实名抢票，准确填写每位观演人护照号与姓名",
+          "持外籍护照者须在演出当日15:00后携护照原件至华清宫东门（津阳门）票务中心指定窗口换取纸质票",
+          "演出开演前约1小时开始排队安检，注意核对不同场次对应的入园门（如第一场常西门入、其余场次常东门入）"
+        ],
+        "limitations": [
+          "单买《长恨歌》演出票仅限夜间进入九龙湖演出区，不含白天华清宫唐御汤遗址游览",
+          "观看晚间第二/三/四场次须提前核实西安地铁9号线「华清池站」末班车时间或安排返城专车/网约车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "演出日前第10天（含当天）09:25 前登录「华清宫景区」官方微信商城、hqpalaceglobal.com 或支持护照的授权平台预填护照信息。",
+        "09:30 准点抢购中区或东西区席位（优先第一场或第二场以便赶回西安市区的地铁9号线末班车）。",
+        "演出当日 15:00 后携带护照原件前往华清宫东门（津阳门）票务中心换取纸质实体票，仔细核对票面指定的检票入园大门并提前约1小时排队安检。"
+      ],
+      "actionable_steps_en": [
+        "10 days ahead (inclusive), pre-fill passport info before 09:25 CST on official Huaqing Palace WeChat, hqpalaceglobal.com, or passport-supporting authorized platforms.",
+        "Book promptly at 09:30 CST (prefer Show 1 or Show 2 to comfortably catch Xi'an Metro Line 9 back downtown).",
+        "After 15:00 on show day, present your original passport at Huaqing Palace East Gate (Jinyang Gate) Ticketing Center to collect physical seat tickets, verify your assigned entry gate (West vs. East Gate by show number), and queue ~1 hour early."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿把《长恨歌》开演时间卡得太紧直冲西门检票口——外籍护照必须先在15:00后到东门（津阳门）换纸质票！",
+        "临潼距西安市区较远，观看第三/四场散场时地铁9号线常已停运，须提前订好返程交通。"
+      ],
+      "structured_facts": {
+        "venue_slug": "xian.song-of-everlasting-sorrow",
+        "name": {
+          "zh": "西安华清宫《长恨歌》实景历史舞剧",
+          "en": "Huaqing Palace 'Song of Everlasting Sorrow' Live Show (Xi'an)"
+        },
+        "city": {
+          "zh": "西安",
+          "en": "Xi'an"
+        },
+        "aliases": [
+          "长恨歌",
+          "冰火长恨歌",
+          "华清宫长恨歌",
+          "The Song of Everlasting Sorrow"
+        ],
+        "requirement": "required",
+        "window_days": 10,
+        "release_time": "09:30",
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "manual_window_exchange_east_gate_after_1500",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "华清宫官方全球票务网（hqpalaceglobal.com）/ 长恨歌官网（changhenge.com.cn）/ 微信公众号「华清宫景区」",
+          "name_en": "Huaqing Palace Official Global Portal (hqpalaceglobal.com) & Official WeChat",
+          "url": "https://www.hqpalaceglobal.com/zh-CN/tickets",
+          "wechat_mini_program": "华清宫景区"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": "每晚按季节排1-4场（第一场通常约19:30-20:10起，开演前1小时开始安检；外籍护照15:00后于东门换票）",
+        "ticket_price_cny": null,
+        "validity_days": 1,
+        "excludes_daytime_palace_ticket": true
+      },
+      "sources": [
+        {
+          "url": "https://www.hqpalaceglobal.com/zh-CN/tickets",
+          "publisher": "华清宫景区官方国际票务平台",
+          "tier": "S1",
+          "excerpt": "华清宫《长恨歌》官方票务规则：持护照等境外证件观众须于演出当天15:00后携原件至东门（津阳门）票务中心换取纸质票，不同场次按规定东西门入园。"
+        },
+        {
+          "url": "https://www.changhenge.com.cn/ask/",
+          "publisher": "《长恨歌》官方演艺网",
+          "tier": "S1",
+          "excerpt": "官方常见问答明确演出票不含白天华清宫门票、外籍护照换票窗口及入场安检须知。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ticket_price_cny_by_zone",
+        "ice_fire_winter_edition_transition_dates"
+      ]
+    },
+    {
+      "id": "booking_rules.park_show.legoland-shanghai-resort",
+      "domain": "booking_rules",
+      "subtopic": "theme_park",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "上海乐高乐园度假区指定日实名购票、外籍护照原件核验与官方客服规则",
+      "title_en": "LEGOLAND Shanghai Resort Dated Real-Name Ticketing & Foreign Passport Verification Rules",
+      "summary_zh": "上海乐高乐园度假区（位于上海市金山区枫泾镇，专为2-12岁亲子家庭打造）实行指定日实名制购票与入园核验，官方渠道为官网 legolandshanghai.cn、官方微信小程序「上海乐高乐园度假区」及 Klook/Trip.com/KKday 等支持外卡的授权国际平台。外籍游客须选择「护照（Passport）」或外国人永久居留证准确填写英文全名与护照号，游览当日每人必须携带政府签发有效护照原件经闸机或人工通道核验身份与儿童年龄（官方游客联络中心 +86 400-088-9988 / GuestContactCenter@LEGOLANDshanghai.cn）。",
+      "summary_en": "LEGOLAND Shanghai Resort (Fengjing, Jinshan District, geared toward families with kids aged 2-12) operates dated real-name ticketing via legolandshanghai.cn, its official WeChat mini-program, and authorized foreign-card platforms (Klook, Trip.com, KKday). Foreign guests select 'Passport' (or PRC Permanent Resident ID) with exact full English names and numbers, and MUST bring original physical passports for gate/age verification (Guest Contact Center: +86-400-088-9988 / GuestContactCenter@LEGOLANDshanghai.cn).",
+      "applicability": {
+        "who": "所有到访上海乐高乐园度假区的外籍持护照亲子家庭及游客",
+        "when": "全年按官方营运日历开放（周末、寒暑假及法定节假日热门指定日票易紧张）",
+        "conditions": [
+          "购买指定日门票须绑定准确护照英文姓名与护照号码",
+          "入园当日所有成人与儿童均须出示政府签发的有效护照原件核验身份与年龄"
+        ],
+        "limitations": [
+          "位于上海市金山区枫泾镇，距市中心车程约1小时以上（可乘金山铁路/沪杭高铁至金山北站换乘短途接驳）",
+          "动态分级票价与季节性开闭园时刻以 legolandshanghai.cn 实时日历为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前通过官网 legolandshanghai.cn、「上海乐高乐园度假区」官方微信小程序或 Klook/Trip.com 购买指定日门票，准确填入每位成人与儿童的护照英文全名与护照号。",
+        "如遇外籍护照录入报错或支付问题，发邮件至 GuestContactCenter@LEGOLANDshanghai.cn 或致电 +86 400-088-9988 获取官方协助。",
+        "入园当日携带全家有效护照原件核验入园，提前规划好高铁至「金山北站」或自驾/接驳车程。"
+      ],
+      "actionable_steps_en": [
+        "Book dated tickets ahead via legolandshanghai.cn, the official WeChat mini-program, or Klook/Trip.com using exact full English passport names and numbers for both adults and children.",
+        "For passport-input or payment troubleshooting, contact GuestContactCenter@LEGOLANDshanghai.cn or +86-400-088-9988.",
+        "Bring original physical passports for every family member on visit day and plan transit to Jinshan North HSR Station or resort shuttles."
+      ],
+      "pitfalls_or_warnings": [
+        "儿童优惠票查验年龄严格依赖有效身份证件原件，切勿遗忘携带儿童护照原件。",
+        "乐园地处上海西南远郊金山区（近浙江嘉善边界），切勿按浦东迪士尼的市区通勤时间估算交通。"
+      ],
+      "structured_facts": {
+        "venue_slug": "shanghai.legoland-resort",
+        "name": {
+          "zh": "上海乐高乐园度假区",
+          "en": "LEGOLAND Shanghai Resort"
+        },
+        "city": {
+          "zh": "上海",
+          "en": "Shanghai"
+        },
+        "aliases": [
+          "上海乐高乐园",
+          "LEGOLAND Shanghai"
+        ],
+        "requirement": "required",
+        "window_days": null,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": true,
+        "passport_entry_mode": "direct_passport_scan_or_manual_lane",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "official_channel": {
+          "name_zh": "上海乐高乐园官网（legolandshanghai.cn）/ 微信小程序「上海乐高乐园度假区」",
+          "name_en": "LEGOLAND Shanghai Official Website (legolandshanghai.cn) & Mini-Program",
+          "url": "https://legolandshanghai.cn/",
+          "wechat_mini_program": "上海乐高乐园度假区"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": "按官网日历动态公布（具体开闭园时刻见 legolandshanghai.cn）",
+        "ticket_price_cny": null,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://legolandshanghai.cn/",
+          "publisher": "上海乐高乐园度假区官网",
+          "tier": "S1",
+          "excerpt": "上海乐高乐园度假区官方网站，提供门票与酒店预订及官方游客联络中心（+86 400-088-9988 / GuestContactCenter@LEGOLANDshanghai.cn）。"
+        },
+        {
+          "url": "https://www.lego.com/zh-cn/service/help-topics/article/contacting-legoland-support?age-gate=grown_up",
+          "publisher": "乐高官方支持中心（LEGO.com）",
+          "tier": "S1",
+          "excerpt": "乐高乐园全球官方支持渠道与度假区客服指引。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "tiered_ticket_price_cny_calendar",
+        "early_entry_hotel_perks"
+      ]
+    },
+    {
+      "id": "booking_rules.park_show.hong-kong-ocean-park",
+      "domain": "booking_rules",
+      "subtopic": "theme_park",
+      "cities": [
+        "hongkong"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "香港海洋公园周休闭园日核查、标准门票与水上乐园分票及海洋快证规则",
+      "title_en": "Ocean Park Hong Kong Weekly Rest-Day Check, Water World Split Ticketing & Ocean FasTrack Rules",
+      "summary_zh": "香港海洋公园通过官网 oceanpark.com.hk / ticketing.oceanpark.com.hk、官方微信小程序及 Trip.com/Klook 等平台售票，常规标准门票通常无需单独再抢入园名额，但核心避坑是乐园并非全年365天无休——淡季常设固定周休闭园日（如部分周二或周三，随季节及公众假期调整），出行前务必在官网核对当月开放时间表与服务通告！此外，「海洋公园水上乐园（Water World）」须另行购票或买双园套票；高峰期可另加购「海洋快证（Ocean FasTrack）」缩短排队时间。",
+      "summary_en": "Ocean Park Hong Kong sells tickets via ticketing.oceanpark.com.hk, official WeChat, and international platforms (Trip.com/Klook), generally allowing direct QR entry without separate reservation quotas on normal days. KEY PITFALL: Ocean Park is NOT open 365 days—it schedules off-peak weekly rest days (commonly select Tuesdays or Wednesdays), so always check the official calendar and service notices first! Water World requires a separate ticket or Twin Park Pass, and Ocean FasTrack can be added to skip queues.",
+      "applicability": {
+        "who": "所有到访香港海洋公园及香港海洋公园水上乐园的国际、内地及港澳旅客",
+        "when": "以 oceanpark.com.hk 官方开放时间表为准（常规约10:00-18:30/19:00，淡季部分周二/周三休园，热带气旋或恶劣天气可能临时闭园）",
+        "conditions": [
+          "行前务必核查 oceanpark.com.hk 当月营运日历，确认非周休闭园日",
+          "水上乐园与主园（高峰乐园+海滨乐园）分开计费，须单买或购双园套票"
+        ],
+        "limitations": [
+          "港铁南港岛线「海洋公园站」直达主园正门，而水上乐园须由正门转乘接驳巴士前往大树湾",
+          "万圣节「哈啰喂」等夜间大型活动可能另设特定预约或加价规则"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前访问 oceanpark.com.hk 核对目标日期是否为周休闭园日，以及当日登山缆车/海洋列车的维护公告。",
+        "通过 ticketing.oceanpark.com.hk 或 Klook/Trip.com 提前购电子二维码门票（港币计价），若要玩水上乐园请另购门票或双园套票。",
+        "乘港铁南港岛线至「海洋公园站」出站即达正门，直接扫码入园（如逢公众假期高峰，可提前加购海洋快证 Ocean FasTrack）。"
+      ],
+      "actionable_steps_en": [
+        "Check oceanpark.com.hk before booking to confirm your date is not a scheduled weekly rest day and verify Cable Car / Ocean Express maintenance status.",
+        "Buy e-tickets via ticketing.oceanpark.com.hk or Trip.com/Klook (adding a separate Water World ticket or Twin Park Pass if visiting Water World).",
+        "Take MTR South Island Line straight to Ocean Park Station and scan your e-ticket at the main gate (consider Ocean FasTrack on peak holidays)."
+      ],
+      "pitfalls_or_warnings": [
+        "未查官网周休闭园日直接坐地铁去香港海洋公园是最容易扑空的失误。",
+        "主园门票不含大树湾水上乐园，切勿混为一谈。"
+      ],
+      "structured_facts": {
+        "venue_slug": "hongkong.ocean-park",
+        "name": {
+          "zh": "香港海洋公园",
+          "en": "Ocean Park Hong Kong"
+        },
+        "city": {
+          "zh": "香港",
+          "en": "Hong Kong"
+        },
+        "aliases": [
+          "海洋公园",
+          "香港海洋公园水上乐园",
+          "Ocean Park HK"
+        ],
+        "requirement": "recommended",
+        "window_days": null,
+        "release_time": null,
+        "passport_accepted": true,
+        "passport_required": false,
+        "passport_entry_mode": "eticket_qr_direct_entry",
+        "closed_weekdays": [],
+        "open_on_public_holidays": true,
+        "closed_days_note": "淡季常设周休闭园日（多为部分周二或周三），行前必查 oceanpark.com.hk 开放日历",
+        "official_channel": {
+          "name_zh": "香港海洋公园官方票务网（ticketing.oceanpark.com.hk）/ 官网（oceanpark.com.hk）",
+          "name_en": "Ocean Park Hong Kong Official Ticketing & Website",
+          "url": "https://ticketing.oceanpark.com.hk/",
+          "wechat_mini_program": "香港海洋公园"
+        },
+        "official_only": false,
+        "partner_links": true,
+        "opening_hours_zh": "常规约 10:00-18:30 或 19:00（周末及假期常延长；淡季部分周二/周三休园，以官网日历为准）",
+        "ticket_price_cny": null,
+        "validity_days": 1
+      },
+      "sources": [
+        {
+          "url": "https://ticketing.oceanpark.com.hk/",
+          "publisher": "香港海洋公园官方票务网",
+          "tier": "S1",
+          "excerpt": "香港海洋公园一日标准门票、水上乐园分票与双园套票官方在线票务平台。"
+        },
+        {
+          "url": "https://www.oceanpark.com.hk/en/ticket-offer",
+          "publisher": "Ocean Park Hong Kong Official Website",
+          "tier": "S1",
+          "excerpt": "Official ticket types, Ocean FasTrack add-ons, and Water World combo offers."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "ticket_price_hkd_current",
+        "monthly_rest_days_calendar",
+        "water_world_winter_closure_status"
+      ]
+    }
+  ]
+}

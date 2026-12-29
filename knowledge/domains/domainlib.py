@@ -47,17 +47,25 @@ SCHEMA_FILENAME = 'schema.json'
 INDEX_VERSION = 'g2c-domain-knowledge-index.1'
 
 DOMAIN_DIR_TO_CODE: dict[str, str] = {
+    'accessibility-senior-and-solo-travel': 'accessibility_senior_solo',
+    'attractions-booking-master': 'booking_rules',
     'care-and-wellness': 'care_and_wellness',
     'community-and-pitfalls': 'community_pitfalls',
     'corridors-and-decisions': 'corridors_decisions',
     'events-cruise-gba': 'events_cruise_gba',
+    'experiences-nightlife-family': 'experiences_nightlife_family',
     'food-and-allergens': 'food_and_allergens',
+    'living-and-expat-ops': 'living_and_expat_ops',
+    'payments-tax-refund-and-shopping': 'payments_tax_shopping',
     'policies-and-safety': 'policies_safety',
     'services-and-channels': 'services_channels',
+    'sourcing-and-trade-fairs': 'sourcing_and_trade_fairs',
+    'transit-hubs-and-ports-240h': 'transit_hubs_240h',
     'transport': 'transport',
+    'winter-ski-and-outdoor': 'winter_ski_and_outdoor',
 }
 CODE_TO_DOMAIN_DIR: dict[str, str] = {code: folder for folder, code in DOMAIN_DIR_TO_CODE.items()}
-ALLOWED_ENTRY_DOMAINS: frozenset[str] = frozenset((*DOMAIN_DIR_TO_CODE.values(), 'booking_rules'))
+ALLOWED_ENTRY_DOMAINS: frozenset[str] = frozenset(DOMAIN_DIR_TO_CODE.values())
 
 VALID_EVIDENCE_TYPES: tuple[str, ...] = ('official_fact', 'community_experience')
 VALID_SOURCE_TIERS: tuple[str, ...] = ('S1', 'S2', 'S3')
@@ -102,6 +110,7 @@ FORBIDDEN_WIKI_DOMAINS: tuple[str, ...] = (
     'baike.baidu.com',
     'baike.com',
     'fandom.com',
+    'nightlifeasia.wiki',
 )
 FORBIDDEN_OTA_DOMAINS: tuple[str, ...] = (
     'trip.com',
@@ -222,6 +231,11 @@ ALLERGEN_DISCLAIMER_RE = re.compile(
     r'(?:交叉污染|交叉接触|cross[- ]?contamination|cross[- ]?contact)',
     re.IGNORECASE,
 )
+
+NONCLINICAL_BOUNDARY_ENTRY_IDS: frozenset[str] = frozenset((
+    'safety.altitude.itinerary-pacing-nonclinical',
+    'senior.emergency.120-and-public-international-medical-card',
+))
 
 
 class DomainKnowledgeInvalid(ValueError):
@@ -523,12 +537,17 @@ def validate_entry(
     # Compliance & safety redlines across entire entry.
     scan_compliance_redlines(entry, context=ctx, errors=errors)
 
-    # Domain-specific non-clinical medical guard.
-    if domain_dir == 'care-and-wellness' and isinstance(sf, dict):
+    # Domain-specific non-clinical medical & high-altitude safety guard.
+    if isinstance(sf, dict) and (domain_dir == 'care-and-wellness' or eid in NONCLINICAL_BOUNDARY_ENTRY_IDS):
         cb = sf.get('compliance_boundary')
         if not isinstance(cb, str) or not cb.strip():
-            errors.append(f'{ctx}: care-and-wellness entry must declare non-empty structured_facts.compliance_boundary')
-        if rel_path == 'care-and-wellness/public-international-medical-depts.v1.json':
+            errors.append(
+                f'{ctx}: non-clinical health/altitude entry must declare non-empty structured_facts.compliance_boundary'
+            )
+        if (
+            rel_path == 'care-and-wellness/public-international-medical-depts.v1.json'
+            or eid == 'senior.emergency.120-and-public-international-medical-card'
+        ):
             if sf.get('official_only') is not True or sf.get('partner_links') is not False:
                 errors.append(
                     f'{ctx}: public international medical dept entry must enforce official_only=true and partner_links=false'

@@ -1,0 +1,1005 @@
+{
+  "version": 1,
+  "domain": "living_and_expat_ops",
+  "pack_id": "kb27-banking-tax-183day-and-repatriation",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "living.banking.debit-card-opening-materials",
+      "domain": "living_and_expat_ops",
+      "subtopic": "bank_account_opening_official",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍人士中国大陆开立银行借记卡（个人结算账户）官方基本材料与合规核验",
+      "title_en": "Opening a Personal RMB Debit Card in Mainland China: Official Materials & KYC Verification",
+      "summary_zh": "依据中国人民银行账户实名制及涉外支付便利化指引，外籍人士本人可持有效护照原件或新版外国人永久居留身份证（“五星卡”）及实名登记的中国内地手机号码，前往中国境内商业银行（如工、农、中、建、交及主流股份制银行）营业网点开立个人银行结算账户（借记卡）。结合反洗钱与反电信网络诈骗尽职调查要求，针对长期工作或留学人群，银行通常会要求补充劳动合同/在职证明、学校录取通知书/学生证、常住地址或税收居民身份声明（CRS）等辅助材料。",
+      "summary_en": "Under People's Bank of China (PBOC) real-name account rules and inbound payment facilitation guides, foreign nationals may visit a Mainland Chinese commercial bank branch in person to open a personal RMB debit card account using their original valid passport (or Foreign Permanent Resident ID Card / 'Five-Star Card') and a real-name-registered Mainland Chinese mobile number. Under AML and anti-telecom-fraud due diligence rules, branches commonly request supporting proof of purpose/status—such as an employment contract/work letter, university admission/student ID, residential address, and tax residency (CRS) self-certification.",
+      "applicability": {
+        "who": "在中国内地工作、学习或有长期生活结算需求的外籍人士",
+        "when": "取得中国内地实名手机号后，在商业银行营业时间内本人到柜台办理",
+        "conditions": [
+          "必须由本人亲自携有效证件原件到银行网点现场面签核验，原则上不可代办",
+          "开户时须配合银行录入常住地址、职业信息、税收居民国/纳税人识别号（TIN，若适用）及用途说明"
+        ],
+        "limitations": [
+          "在反洗钱与反电诈风控框架下，银行对不同签证类型及开户用途实行分级分类限额管理，具体辅助证明清单与非柜面日限额以实际开户支行风控审核为准",
+          "本条目仅作公开银行业务指引参考，不构成金融或合规咨询意见"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先在三大运营商官方自有营业厅凭护照办理实名登记的中国内地手机号码（用于接收银行开户短信验证码及绑定移动支付）。",
+        "备齐核心与辅助材料包：有效护照原件（或五星卡）、有效签证/居留许可、电子社保卡/工作许可通知及雇主在职证明/劳动合同（学生备录取通知书/学生证）、《境外人员临时住宿登记表》以及母国纳税人识别号（TIN，填写涉税声明备用）。",
+        "优先选择主要商业银行在市中心、涉外商务区或高校周边设有“涉外服务窗口”的大型支行取号办理，现场确认借记卡为 I 类户并核对英文姓名拼写顺序（须与护照机读码及后续个税系统严格一致）。",
+        "当场在工作人员协助下开通手机银行、核实非柜面转账限额，并测试将借记卡绑定至支付宝与微信支付。"
+      ],
+      "actionable_steps_en": [
+        "First obtain a real-name Mainland Chinese mobile number at an official telecom carrier hall using your passport (required for bank SMS OTPs and wallet binding).",
+        "Prepare a complete packet: original passport (or Five-Star Card), valid visa/residence permit, work permit details plus employment contract/letter (or university letter/student ID), Temporary Accommodation Registration form, and your home-country Tax Identification Number (TIN) for CRS self-certification.",
+        "Visit a major branch or designated foreign-service counter of a tier-1 commercial bank (e.g., BOC, ICBC, CCB, ABC, BoCom, CMB), confirm Type-I account status, and verify that your English name spelling and order match your passport MRZ and tax profile.",
+        "Activate mobile banking on site, confirm your non-counter daily transfer cap, and test linking the debit card to Alipay and WeChat Pay."
+      ],
+      "pitfalls_or_warnings": [
+        "银行录入的英文姓名顺序（如姓在前还是名在前、是否含空格或中间名）若与工作许可或个税系统不一致，日后可能导致支付宝/微信实名绑卡失败或薪酬跨境汇款审核受阻，签字前务必逐字核对开户回单。",
+        "切勿将本人名下新开银行卡或手机卡出借、出租、出售给他人，否则将触犯《反电信网络诈骗法》并导致全行账户涉案冻结。"
+      ],
+      "structured_facts": {
+        "core_required_items": [
+          "有效护照原件或新版外国人永久居留身份证（五星卡）",
+          "实名登记的中国内地手机号码"
+        ],
+        "common_supporting_items": [
+          "有效签证或居留许可",
+          "劳动合同/在职证明（或录取通知书/学生证）",
+          "居住地址证明/临时住宿登记表",
+          "税收居民身份声明（CRS）及母国 TIN（如适用）"
+        ],
+        "in_person_required": true,
+        "standardized_branch_daily_limit_cny": null,
+        "disclaimer": "仅作信息参考，具体审核口径以各商业银行网点为准"
+      },
+      "sources": [
+        {
+          "url": "https://sg.china-embassy.gov.cn/lsfw_0/zytz/202404/P020240416402757677331.pdf",
+          "publisher": "中国人民银行《外籍来华人员支付指南》（中国驻新加坡使馆官网转载原文）",
+          "tier": "S1",
+          "excerpt": "官方列明外籍来华人员持有效护照或外国人永久居留身份证及境内手机号在商业银行网点开立银行账户、设置密码与绑定移动支付的规范流程。"
+        },
+        {
+          "url": "https://newyork.china-consulate.gov.cn/xw/202404/t20240405_11276745.htm",
+          "publisher": "中国驻纽约总领馆官网（转载中国人民银行在华支付指南）",
+          "tier": "S1",
+          "excerpt": "官方说明外籍来华人员在境内银行网点开立个人银行账户办理本外币存取、结售汇及境内外转账的适用指引。"
+        },
+        {
+          "url": "https://www.wuhan.gov.cn/sy/whyw/202408/t20240805_2437976.shtml",
+          "publisher": "武汉市人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "介绍商业银行涉外服务窗口为境外来华人员提供护照及境内手机号快速开立个人借记卡并绑定移动支付的服务举措。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "standardized_branch_daily_limit_cny"
+      ]
+    },
+    {
+      "id": "living.banking.account-tiers-and-daily-limits",
+      "domain": "living_and_expat_ops",
+      "subtopic": "pboc_account_classification",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "中国人民银行个人银行账户 I/II/III 类分类管理与限额规则（含退税绑卡要求）",
+      "title_en": "PBOC Personal Bank Account Tiers (Type I / II / III), Limits & Tax Refund Requirements",
+      "summary_zh": "依据中国人民银行《关于改进个人银行账户服务加强账户管理的通知》（银发〔2015〕392号）及后续细则，中国个人银行结算账户分为 I 类、II 类、III 类三级：同一人在同一家商业银行仅可开立 1 个全功能 I 类户（须柜面/面签核验，大额转账、工资代发、年度个税退税及跨境薪酬购付汇均依赖 I 类户）；II 类户受日累计 1 万元/年累计 20 万元等限额管控；III 类户用于小额高频扫码支付且任一时点余额不超过 2000 元。",
+      "summary_en": "Under PBOC Notice Yinfa [2015] 392 and subsequent rules, personal settlement bank accounts in China are classified into three tiers. Each individual may hold only ONE full-function Type-I account per commercial bank (opened via in-person verification; required for unrestricted salary receipt, annual IIT refunds, and FX repatriation). Type-II accounts carry spending/transfer caps (typically CNY 10,000/day and CNY 200,000/year), while Type-III micro-payment accounts have a strict maximum balance cap of CNY 2,000 at any time.",
+      "applicability": {
+        "who": "所有在中国内地商业银行持有或计划开立人民币结算账户的境内外个人",
+        "when": "银行开户、申请工资代发、绑定“个人所得税”APP 退税卡或调整转账限额时",
+        "conditions": [
+          "在同一家银行只能开立一个 I 类账户；若因换雇主需在同一银行新办工资卡，需先将旧卡降级为 II 类或销户，否则新卡默认降为 II 类户",
+          "办理年度个人所得税综合所得汇算退税时，税务系统要求绑定本人名下中国境内开立的 I 类银行账户"
+        ],
+        "limitations": [
+          "即使开立的是全功能 I 类户，商业银行出于反电诈风控仍常对新开账户设置较低的初始非柜面（手机银行/微信支付宝）日转账限额，后期需携在职证明、工资流水或完税记录赴柜台申请提额"
+        ]
+      },
+      "actionable_steps_zh": [
+        "首次在某家银行开卡且用于接收工资、交房租或办理个税退税时，明确向柜员确认开立的是“I 类借记卡账户”。",
+        "若因新雇主指定同一家银行发薪而此前已在该行开过卡，可先核实能否沿用原 I 类卡发薪，或当场办理旧卡降级/销户以确保新工资卡为 I 类户。",
+        "开户当日询问并记录银行分配的手机银行及快捷支付单日/单笔非柜面限额；若不足以支付季度房租（常见押一付三），现场提供租房合同或劳动合同申请合理额度。",
+        "日常小额高频扫码消费可按需控制限额或结合电子钱包限额功能做好资金风险隔离。"
+      ],
+      "actionable_steps_en": [
+        "When opening your primary account for salary, rent, or annual tax refunds, explicitly confirm with the teller that it is a Type-I debit card account.",
+        "If a new employer requires payroll at a bank where you already hold a Type-I card, ask whether you can reuse the existing card—or downgrade/close the old account first so the new card receives Type-I status.",
+        "Check your initial non-counter mobile/online transfer cap before leaving the branch; if it is too low for quarterly rent payments, present your lease and employment contract to request an appropriate limit.",
+        "Keep main savings protected and avoid exposing unrestricted high-limit accounts unnecessarily."
+      ],
+      "pitfalls_or_warnings": [
+        "不少外籍人士因早年在该行开过一张遗忘的旧卡，新办工资卡被系统自动归为 II 类户，导致后续大额付房租、薪酬购汇或个税 APP 退税绑卡失败。",
+        "切勿在网银/手机银行限额不够时频繁尝试拆单大额转账至陌生个人账户，极易触发银行反诈模型保护性止付。"
+      ],
+      "structured_facts": {
+        "policy_basis": "中国人民银行银发〔2015〕392号及后续账户分类管理文件",
+        "max_type1_accounts_per_bank": 1,
+        "type1_required_for_iit_refund": true,
+        "type2_typical_non_bound_cap": "日累计1万元 / 年累计20万元（具体以开户行细则为准）",
+        "type3_max_balance_cny": 2000,
+        "initial_non_counter_limit_cny": null
+      },
+      "sources": [
+        {
+          "url": "https://dfjrjgj.hunan.gov.cn/dfjrjgj/jrbk/jrzs/202611/t20261102_34093284.html",
+          "publisher": "湖南省地方金融管理局官网（金融知识科普）",
+          "tier": "S1",
+          "excerpt": "官方梳理中国人民银行银发〔2015〕392号 I/II/III 类个人银行账户功能、开立核验方式与 III 类户余额不超 2000 元等核心限额。"
+        },
+        {
+          "url": "https://hrss.qingdao.gov.cn/ztzl_47/shbzk_47/xgxz_47/202206/P020220613723948769058.pdf",
+          "publisher": "青岛市人力资源和社会保障局官网（转载银行账户分类解读）",
+          "tier": "S1",
+          "excerpt": "说明同一人在同一银行仅限开立一个 I 类账户及 II 类户现场面核配发实体卡和限额规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "initial_non_counter_limit_cny"
+      ]
+    },
+    {
+      "id": "living.banking.branch-discretion-and-practical-tips",
+      "domain": "living_and_expat_ops",
+      "subtopic": "bank_branch_variations_community",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍社区开户实操经验：不同银行支行审核口径差异与一次成功选点技巧",
+      "title_en": "Expat Community Tips: Navigating Bank Branch Discretion & Choosing Foreigner-Friendly Branches",
+      "summary_zh": "【社区实操经验，非官方规则】根据在华外籍常住者（Reddit `r/chinalife` 等社区）长期实测，虽然全国层面允许外籍人士凭护照开户，但基层不同银行网点乃至不同柜员在材料要求、签证类型受理（例如短期旅游/商务签 vs 长期工作居留许可）及初始非柜面转账限额上存在显著裁量差异。社区普遍建议避开偏远小型社区分理处，优先前往外籍人士集中区域、CBD 或雇主开户行所属的中国银行（BOC）、工商银行（ICBC）、建设银行（CCB）或招商银行（CMB）旗舰/大支行办理。",
+      "summary_en": "[Community practical experience, not official policy] Expats on r/chinalife consistently report wide branch-to-branch—and even teller-to-teller—variation in how Chinese bank branches interpret foreign account opening rules, visa eligibility (short-term L/M visas vs. Work Residence Permits), supporting paperwork, and initial transfer caps. The consensus workaround is to skip small neighborhood sub-branches and go directly to flagship or expat-district branches of Bank of China (BOC), ICBC, CCB, or China Merchants Bank (CMB), or the exact branch where your employer holds its corporate payroll account.",
+      "applicability": {
+        "who": "初抵中国内地准备开立首张人民币借记卡的外籍雇员、留学生或长期访客",
+        "when": "入职首周或抵华办理基础生活设施阶段",
+        "conditions": [
+          "若雇主有指定代发薪资银行及对接客户经理，优先随雇主 HR 指引前往该对应支行，审批与限额通常最顺畅",
+          "如遇单家小网点以“不懂涉外流程”推诿，礼貌换一家同银行的大型支行往往即可顺利解决"
+        ],
+        "limitations": [
+          "本条目为外籍社区实操经验归纳（S3），不代表任何商业银行总行统一政策，也不构成对特定银行的商业推荐"
+        ]
+      },
+      "actionable_steps_zh": [
+        "先问雇主财务/HR 确认公司发薪指定银行及对应支行名称（同支行代发工资开户最不易被卡限额或额外索证）。",
+        "如自主选行，优先定位城市中心 CBD、使领馆区、高新区或国际社区内的国有大行或大型股份制银行一级支行/涉外网点，避开仅 1–2 个柜台的小型社区分理处。",
+        "准备“全量材料包”（护照、工作许可通知/电子社保卡、劳动合同、临时住宿登记表、实名中国手机号及本国税号 TIN），即使该网点最终只收其中两三项，备齐也能避免白跑第二趟。",
+        "办理全程核对柜员录入的姓名空格、大小写和顺序（建议全大写且与护照 MRZ 姓名一致），并现场测试一笔小额微信/支付宝绑卡支付。"
+      ],
+      "actionable_steps_en": [
+        "Ask your employer's HR/finance team first which bank and branch handles company payroll—opening at your employer's payroll branch typically yields the smoothest KYC and transfer-limit approval.",
+        "If choosing independently, target large flagship branches in CBD, embassy, university, or expat-heavy districts rather than tiny neighborhood sub-branches.",
+        "Bring a complete 'everything folder' (passport, work permit/e-SSC, signed employment contract, accommodation registration slip, Chinese SIM, and home-country TIN) so you avoid a second trip if a teller requests extra proof.",
+        "Inspect the teller's data entry for your full name order and spacing before signing, and test linking the card to WeChat Pay/Alipay before leaving the branch."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在周六/周日去小支行办理涉外开户——周末部分网点仅留基础值班岗，熟悉涉外合规与外汇业务的授权主管通常仅在工作日上班。",
+        "若持短期旅游签或免签入境尝试开户，部分支行可能出于反诈要求仅提供低限额卡或婉拒，应提前心理预期并备好支持外卡绑定的支付宝/微信支付方案。"
+      ],
+      "structured_facts": {
+        "is_official_policy": false,
+        "recommended_branch_type": "雇主代发薪资对应支行或市中心/涉外区大型一级支行（商业中立，无商业合作）",
+        "best_visit_time": "工作日上午（授权主管与涉外柜员在岗）",
+        "uniform_branch_acceptance_rate": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1jwico8/rumor_or_fact_i_heard_foreigners_can_open_bank/",
+          "publisher": "Reddit r/chinalife（外籍常住社区实测讨论）",
+          "tier": "S3",
+          "excerpt": "外籍用户分享持不同签证在华开立银行卡的支行差异、材料要求及优先选择大型涉外网点的实操经验。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1cm1dcj/transferring_money_overseas_new_rules_and/",
+          "publisher": "Reddit r/chinalife（外籍常住社区实测讨论）",
+          "tier": "S3",
+          "excerpt": "社区用户讨论中国主要银行在涉外开户、姓名拼写一致性及柜台熟悉度方面的实操差异。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "uniform_branch_acceptance_rate"
+      ]
+    },
+    {
+      "id": "living.tax.183-day-resident-and-full-24h-rule",
+      "domain": "living_and_expat_ops",
+      "subtopic": "iit_183_day_and_24h_counting",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "个人所得税 183 天居民纳税人判定与“满 24 小时”精准计日口径（2019年第34号公告）",
+      "title_en": "China IIT 183-Day Tax Residency Rule & Strict 'Full 24-Hour' Day-Counting Method (Announcement 2019 No. 34)",
+      "summary_zh": "依据《中华人民共和国个人所得税法》及《财政部 税务总局关于在中国境内无住所的个人居住时间判定标准的公告》（财政部 税务总局公告2019年第34号），在中国境内无住所的个人一个纳税年度（公历 1 月 1 日至 12 月 31 日）内在中国境内居住累计满 183 天的，为居民个人；累计不满 183 天的，为非居民个人。判定居住天数实行严格的“满 24 小时”口径：当天在中国境内停留满 24 小时的计入居住天数，当天入境日、离境日或跨境往返停留不足 24 小时的，均不计入中国境内居住天数。【免责声明：本条目仅作公开税法条文信息参考，不构成税务或法律意见。】",
+      "summary_en": "Under China's Individual Income Tax (IIT) Law and MOF/SAT Announcement 2019 No. 34, a non-domiciled individual is a China tax resident for a calendar tax year (Jan 1–Dec 31) if they stay in Mainland China for a cumulative total of 183 days or more, and a non-resident if under 183 days. Crucially, Announcement 34 mandates a strict 'full 24-hour' counting rule: only a calendar day on which the individual remains inside Mainland China for a full 24 hours counts as one day of residence; arrival days, departure days, and same-day cross-border trips with fewer than 24 hours inside Mainland China do NOT count toward the 183-day residency threshold. [Disclaimer: Informational reference only; not tax or legal advice.]",
+      "applicability": {
+        "who": "在中国内地无习惯性居住住所（通常指外籍人士及港澳台同胞）且在一个纳税年度内有在华停留记录的个人",
+        "when": "按公历纳税年度（每年 1 月 1 日至 12 月 31 日）逐年独立核算",
+        "conditions": [
+          "出入境时间以边检实际验放时间记录为准，建议留存机票/船票/高铁票及国家移民管理局“移民局12367”小程序自助查询的个人出入境记录",
+          "须严格区分“判定是否居民个人的居住天数（不足24小时不计）”与“计算境内外工资薪金分摊的境内工作天数（2019年第35号公告中不足24小时按半天计）”两套不同口径"
+        ],
+        "limitations": [
+          "本条目仅作公开税收政策信息参考，绝不构成税务筹划、税务申报或法律意见；涉及多国双重税收居民身份认定或税收协定加比规则时，须咨询中国注册税务师、执业律师或致电 12366 税务热线"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在“移民局12367”小程序或政务平台导出本人完整年度出入境记录，逐日核对每个公历日是否在内地停留满完整 24 小时（即 00:00 至 24:00 全天在境内）。",
+        "将当日入境日（入境时刻晚于 00:00）与当日离境日（离境时刻早于 24:00）从居民纳税人 183 天居住天数统计中剔除。",
+        "若频繁往返内地与港澳或境外，单独维护一份“居住天数（满24小时计1天）”与“境内工作天数（第35号公告下不足24小时计0.5天）”双口径台账，并交由雇主财务或持牌税务顾问复核。",
+        "如年度中途实际居住天数突破 183 天由非居民转为居民个人，及时与扣缴义务人（雇主）沟通并在次年 3 月 1 日至 6 月 30 日按居民个人规定办理年度汇算。"
+      ],
+      "actionable_steps_en": [
+        "Download your official entry/exit history via the 'NIA 12367' mini-program/platform and verify each calendar day on which you remained in Mainland China for the full 24 hours (00:00 to 24:00).",
+        "Exclude arrival days (entered after 00:00) and departure days (exited before 24:00) when totaling days for the 183-day tax residency test.",
+        "For frequent cross-border commuters, maintain separate tracking for 'residence days' (Announcement 34: <24h = 0 days) versus 'China working days' for income apportionment (Announcement 35: <24h = 0.5 day), and have a licensed tax professional review it.",
+        "If your actual stay crosses 183 days mid-year, coordinate with your employer's payroll team and complete annual IIT reconciliation (March 1–June 30 of the following year) as a tax resident."
+      ],
+      "pitfalls_or_warnings": [
+        "【常见混淆雷区】“不足24小时不计入天数”仅适用于判定 183 天居民身份及六年规则（34号公告）；在计算非居民/无住所个人境内工作天数划分工资来源地时，35号公告规定当天停留不足 24 小时按“半天”计算境内工作天数，切勿混用！",
+        "免责提醒：具体纳税义务受双边税收协定、高管职务、雇主支付地等多重因素影响，务必以主管税务机关口径及持牌专业人士意见为准。"
+      ],
+      "structured_facts": {
+        "policy_document": "财政部 税务总局公告2019年第34号",
+        "tax_year": "公历1月1日至12月31日",
+        "resident_threshold_days": 183,
+        "day_counting_rule": "当天在境内停留满24小时计1天；不足24小时（含正常入境日与离境日）不计入居住天数",
+        "working_day_rule_difference_note": "2019年第35号公告计算境内工作天数时，不足24小时按半天计算",
+        "disclaimer": "仅作信息参考，不构成税务或法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202334/content.html",
+          "publisher": "国家税务总局政策法规库（财政部 税务总局公告2019年第34号原文）",
+          "tier": "S1",
+          "excerpt": "第二条明确：在中国境内停留的当天满24小时的，计入中国境内居住天数，在中国境内停留的当天不足24小时的，不计入中国境内居住天数。"
+        },
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfwyga_jd/2019-11/14/content_de9f862ccc584b65a0bf4494aa1518fd.shtml",
+          "publisher": "国家税务总局广东省税务局官网（政策解读）",
+          "tier": "S1",
+          "excerpt": "官方图文案例详解无住所个人“满24小时”居住天数计算及跨境通勤扣减逻辑。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.tax.six-year-rule-global-income-exemption",
+      "domain": "living_and_expat_ops",
+      "subtopic": "iit_six_year_rule",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "无住所个人“六年规则”境外所得免税与单次离境超 30 天清零机制（含 2025/2026 关键节点）",
+      "title_en": "China's 'Six-Year Rule' for Worldwide Income Exemption & the Single >30-Day Absence Reset",
+      "summary_zh": "依据《个人所得税法实施条例》第四条与财政部、税务总局公告 2019 年第 34 号，无住所个人在华居住满 183 天的年度，若此前连续 6 个年度中任一年度在华累计居住不满 183 天，或者任一年度发生“单次离境超过 30 天”，经向主管税务机关备案，其来源于中国境外且由境外单位或个人支付的所得免予缴纳中国个人所得税。公告明确“此前六年”自 2019 年（含）起算（2018 年及以前全部清零），这意味着自 2019 年起连续六年（2019–2024）均满 183 天且无单次超 30 天离境的长期外籍居民，自 2025 及 2026 年度起已实质触及第七年全球征税窗口。【免责声明：仅作公开政策信息参考，非税务或法律意见。】",
+      "summary_en": "Under Article 4 of the IIT Implementation Regulations and MOF/SAT Announcement 2019 No. 34, a non-domiciled China tax resident is exempt from Chinese IIT on foreign-sourced income paid by overseas entities/individuals (upon filing with the tax authority) if, in any of the preceding 6 consecutive years, they stayed under 183 days in China OR made a single trip outside Mainland China exceeding 30 full days. Because the 6-year lookback clock started fresh from tax year 2019 (resetting pre-2019 years), continuous expats who stayed >=183 days every year from 2019 through 2024 without a >30-day single absence reached Year 7 starting in 2025–2026 and face potential worldwide income taxation unless reset. [Disclaimer: Informational reference only; not tax or legal advice.]",
+      "applicability": {
+        "who": "长期在华工作/生活且在中国境外持有投资收益、股息、租金或境外雇佣收入的无住所个人（外籍及港澳台人士）",
+        "when": "自 2019 年 1 月 1 日起连续核算；2025 与 2026 纳税年度是 2019 年以来首批持续在华外籍居民触及第 7 年的关键核查期",
+        "conditions": [
+          "单次离境超过 30 天须按“满 24 小时”规则精确倒推——离境日与返境日当天因境内停留不足 24 小时虽不计入境内居住天数，但为了确保单次境外停留严格超过 30 个完整公历日，实务中通常须至少连续 31 个完整日历日全天不在中国内地（即不含离境日与入境日之间完整间隔 >= 31 天，具体以主管税务机关核验为准）",
+          "享受境外支付的境外所得免税待遇需按税务机关要求履行信息报送/备案手续"
+        ],
+        "limitations": [
+          "免税仅限于“来源于中国境外且由境外单位或个人支付”的所得；来源于中国境内的所得（以及由境内单位支付/负担的境外工作所得）无论是否满六年均不适用此免税条款",
+          "本条目仅作政策信息普及，绝不构成税务筹划、申报或法律意见；涉及全球资产与境外所得纳税筹划务必聘请持牌中国注册税务师或跨境税务律师评估"
+        ]
+      },
+      "actionable_steps_zh": [
+        "立即调取本人自 2019 年 1 月 1 日起至 2026 年底的全部官方出入境记录（通过“移民局12367”小程序导出），逐年核对每年满 24 小时居住天数是否 >= 183 天。",
+        "逐年核查 2019–2026 期间是否存在任意一次单次离境超过 30 天的记录（注意核对离境日与次次入境日之间的完整离境整日数，避免因跨午夜误算成 29 或 30 天整）。",
+        "若发现自 2019 年起已连续 6 个年度（如 2019–2024 或 2020–2025）既每年满 183 天又从未单次离境超 30 天，且个人持有海外金融/房产/股息等境外所得，立即预约持牌跨境税务顾问评估 2025/2026 及后续年度申报义务与税收抵免。",
+        "按主管税务机关规定及时完成无住所个人首次申报/免税信息报告。"
+      ],
+      "actionable_steps_en": [
+        "Export your complete official entry/exit history from Jan 1, 2019 through 2026 via the NIA 12367 platform and verify whether your full-24-hour stay days reached >=183 in each calendar year.",
+        "Check whether any single trip outside Mainland China exceeded 30 full consecutive days (verify exact departure and return timestamps carefully—do not rely on rough calendar math).",
+        "If you stayed >=183 days in 6 consecutive years (e.g., 2019–2024 or 2020–2025) with no single >30-day absence and hold overseas investment, rental, or foreign-paid income, consult a licensed China tax advisor immediately regarding 2025/2026+ worldwide tax compliance and foreign tax credits.",
+        "Complete any required tax authority filing/reporting to claim the six-year exemption where eligible."
+      ],
+      "pitfalls_or_warnings": [
+        "【2025–2026 最大隐蔽坑点】许多 2019–2022 年期间因国际航班受限未曾长假离境的外籍人士，在 2025 或 2026 年不知不觉跨入连续第 7 年，却仍沿用“外籍不用报海外收入”的旧观念！",
+        "单次离境恰好 30 天并不满足“超过 30 天”的法定文字要求，且跨年度单次离境的归属认定需由专业税务顾问结合主管税务机关实操确认。"
+      ],
+      "structured_facts": {
+        "policy_document": "《个人所得税法实施条例》第四条、财政部 税务总局公告2019年第34号",
+        "clock_start_year": 2019,
+        "first_possible_year7": 2025,
+        "reset_condition_single_absence_days": ">30天（超过30日）",
+        "exempt_income_scope": "仅限来源于中国境外且由境外单位或个人支付的所得",
+        "disclaimer": "仅作信息参考，不构成税务或法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202334/content.html",
+          "publisher": "国家税务总局政策法规库（财政部 税务总局公告2019年第34号原文）",
+          "tier": "S1",
+          "excerpt": "第一条明确“此前六年”自2019年（含）以后年度起算，且任一年累计不满183天或单次离境超过30天的，该年度境外支付的境外所得免予缴纳个人所得税。"
+        },
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfwyga_jd/2019-11/14/content_de9f862ccc584b65a0bf4494aa1518fd.shtml",
+          "publisher": "国家税务总局广东省税务局官网（政策解读）",
+          "tier": "S1",
+          "excerpt": "官方政策解读明确2018年及以前年度全部清零、单次离境超过30天可重新起算六年连续居住周期。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.tax.non-domiciled-income-sourcing-2019-no35",
+      "domain": "living_and_expat_ops",
+      "subtopic": "iit_non_domiciled_income_sourcing",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "无住所个人境内外所得来源划分与高管特殊规则（2019年第35号公告）",
+      "title_en": "China- vs. Foreign-Sourced Income Apportionment & Executive Rules for Non-Domiciled Individuals (Announcement 2019 No. 35)",
+      "summary_zh": "依据《财政部 税务总局关于非居民个人和无住所居民个人有关个人所得税政策的公告》（2019年第35号），无住所个人归属于中国境内工作期间的工资薪金、数月奖金及股权激励属于来源于中国境内的所得，按境内工作天数占所属期间公历天数比例划分（在境内外同时任职或仅在境外任职的，当天境内停留不足 24 小时按“半天”计境内工作天数）；但担任中国境内居民企业董事、监事及高层管理职务的无住所个人，其由境内居民企业支付或负担的报酬，不论是否在境内履职均属于来源于中国境内的所得。符合双边税收协定条件的可依法享受协定待遇。【免责声明：仅作信息参考，非税务或法律意见。】",
+      "summary_en": "Under MOF/SAT Announcement 2019 No. 35, employment salaries, multi-month bonuses, and equity incentives attributable to working days inside Mainland China are China-sourced income, apportioned by the ratio of China working days to total calendar days (for dual-employment or overseas-only employees, a calendar day with <24 hours in Mainland China counts as 0.5 China working day). However, for non-domiciled directors, supervisors, and senior executives of PRC resident enterprises, any remuneration paid or borne by the PRC enterprise is China-sourced regardless of where duties are performed. Eligible individuals may claim bilateral tax treaty relief where applicable. [Disclaimer: Informational reference only; not tax or legal advice.]",
+      "applicability": {
+        "who": "在境内外双重任职、跨国派驻、短期来华履职或担任中国境内企业高管/董事的外籍与港澳台人士",
+        "when": "月度预扣预缴、数月奖金/股权激励行权归属及年度汇算申报时",
+        "conditions": [
+          "短期来华非居民个人（年度居住不超过 90 天，或符合双边税收协定条件不超过 183 天）取得归属境内工作期间但由境外雇主支付且不由境内机构负担的工资薪金，可依法免税",
+          "高管身份（董事、监事及高层管理人员）适用更严格的境内支付即征税规则，不适用一般员工的离境履职拆分免税"
+        ],
+        "limitations": [
+          "35 号公告涉及先分后税公式、税款倒算（雇主负担税款）及税收协定反滥用条款，计算复杂；本条目仅作政策框架参考，严禁替代持牌税务师专业测算"
+        ]
+      },
+      "actionable_steps_zh": [
+        "明确自身在华任职性质（仅境内任职、境内外双雇佣，或兼任中国公司法定董事/监事/高管），因不同身份直接决定适用公式与境外支付薪资的免税资格。",
+        "若涉及跨国双雇佣、年终数月奖金或跨国公司 RSUs/期权激励，保留完整的工作地点日程记录、派驻协议及工资分摊凭证。",
+        "若拟依据中国与母国签署的双边税收协定（如 183 天受雇所得免税条款）主张免税，提前按税务总局非居民纳税人享受协定待遇管理办法留存备查资料并如实申报。"
+      ],
+      "actionable_steps_en": [
+        "Clarify your exact employment capacity in China (PRC-only, dual PRC/overseas employment, or PRC resident enterprise director/supervisor/senior executive), as this determines sourcing formulas and exemptions.",
+        "For dual employment, multi-month bonuses, or multinational equity awards (RSUs/options), preserve granular travel logs, secondment agreements, and cost-recharge documentation.",
+        "If claiming bilateral tax treaty protection (e.g., treaty 183-day employment exemption), follow SAT self-assessment and document-retention rules with a qualified tax practitioner."
+      ],
+      "pitfalls_or_warnings": [
+        "外派高管或挂名中国子公司董事/监事的外籍人士，即使全年大部分时间在境外远程工作，其由中国公司支付或承担的董事费/高管薪资仍须在中国纳税。",
+        "免责声明：股权激励跨期归属与双边税收抵免高度依赖个案事实，请务必咨询持牌税务顾问或 12366 税务热线。"
+      ],
+      "structured_facts": {
+        "policy_document": "财政部 税务总局公告2019年第35号",
+        "dual_employment_partial_day_working_rule": "当天在境内停留不足24小时按半天（0.5天）计算境内工作天数",
+        "non_resident_foreign_paid_threshold_days": "90天（无协定）或按适用税收协定183天",
+        "prc_enterprise_executive_rule": "境内居民企业支付或负担的高管报酬不论是否在境内履职均属境内所得",
+        "disclaimer": "仅作信息参考，不构成税务或法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfwyga_jd/2019-11/14/content_22a99289b63342919616cdcd22ce6b6e.shtml",
+          "publisher": "国家税务总局广东省税务局官网（2019年第35号公告权威解读）",
+          "tier": "S1",
+          "excerpt": "官方详解2019年第35号公告关于无住所个人境内工作天数（不足24小时计半天）、数月奖金、股权激励及高管报酬来源地判定规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.tax.expat-tax-exempt-allowances-extended-2027",
+      "domain": "living_and_expat_ops",
+      "subtopic": "expat_tax_exempt_allowances_2027",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍个人住房/语言训练/子女教育等津补贴免税政策延续至 2027 年 12 月 31 日核实（2023年第29号公告）",
+      "title_en": "Expat Tax-Exempt Allowances (Housing, Language, Child Education) Verified Extended Through Dec 31, 2027",
+      "summary_zh": "经 2026 年 12 月核实现行有效文件：《财政部 税务总局关于延续实施外籍个人有关津补贴个人所得税政策的公告》（财政部 税务总局公告2023年第29号）明确将外籍个人免税津补贴优惠政策执行期限延续至 **2027 年 12 月 31 日**（2025、2026 及 2027 年度持续适用）。符合居民个人条件的外籍个人，可在“个人所得税专项附加扣除”与“住房补贴、语言训练费、子女教育费等津补贴免税优惠”之间**二选一**，两者不得同时享受，且一经选择在一个纳税年度内不得变更。【免责声明：仅作公开政策核实参考，非税务或法律意见。】",
+      "summary_en": "Verified active as of December 2026: MOF/SAT Announcement 2023 No. 29 extends China's tax-exempt fringe-benefit allowance policy for foreign individuals through **December 31, 2027** (fully active throughout 2025, 2026, and 2027). Foreign individuals qualifying as China tax residents may elect EITHER China's standard Special Additional Deductions (专项附加扣除) OR the traditional tax-exempt allowances (such as reasonable housing, language training, and children's education allowances received on a non-cash or reimbursement basis with valid fapiao). Both cannot be claimed simultaneously, and the election cannot be changed within the same tax year. [Disclaimer: Informational reference only; not tax or legal advice.]",
+      "applicability": {
+        "who": "在中国境内受雇并符合居民个人条件的外籍个人（含通过实报实销或非现金形式取得合理津补贴者）",
+        "when": "现行执行期限至 2027 年 12 月 31 日止（须密切关注 2027 年下半年财政部/税务总局是否发布新一轮延续公告）",
+        "conditions": [
+          "免税津补贴必须以“非现金形式”或“实报实销形式”取得，且具备合法有效的正式发票（如房屋租赁发票、学校正式学费收据/发票）及合理金额证明，严禁以无票据现金补贴直接免税",
+          "与专项附加扣除实行“二选一”，一经选定在一个纳税年度内不得变更，次年可重新选择"
+        ],
+        "limitations": [
+          "政策现行法定截止日为 2027 年 12 月 31 日，2028 年起是否延续取决于财政部与国家税务总局届时是否出台新公告",
+          "本条目仅作政策条款核实，不构成薪酬结构设计或税务筹划意见"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在每年年初或入职签约前，请雇主财务或持牌税务顾问对比测算“实报实销免税津补贴”与“专项附加扣除（定额）”哪项更贴合当年家庭实际支出（租房成本高、有国际学校学费的外籍家庭通常实报实销差异显著）。",
+        "若选择享受免税津补贴，务必在雇佣合同或薪酬方案中明确约定住房补贴、子女教育费、语言训练费、探亲费等实报实销条款，并确保不重复在“个人所得税”APP 填报专项附加扣除。",
+        "每笔免税报销均须留存合规的正式凭证（例如向房东或税务局代开的正规《房屋租赁发票》、合规学费票据、机票行程单），供雇主扣缴归档与税务核查备查。",
+        "2027 年下半年起密切留意财政部与国家税务总局官网公告，提前为 2028 年度薪酬税务结构做好预案。"
+      ],
+      "actionable_steps_en": [
+        "At the start of each tax year or during contract negotiation, compare the tax impact of Special Additional Deductions versus itemized tax-exempt allowances with your employer's finance team or a licensed tax advisor.",
+        "If electing tax-exempt allowances, ensure your employment contract clearly structures them on a non-cash or reimbursement basis and do NOT simultaneously claim Special Additional Deductions in the IIT app for that year.",
+        "Collect official supporting invoices (fapiao—such as formal residential lease fapiao and school tuition receipts) for every reimbursed allowance item for employer payroll archiving and potential tax inspection.",
+        "Monitor MOF/SAT announcements in late 2027 regarding whether the policy will be extended beyond December 31, 2027."
+      ],
+      "pitfalls_or_warnings": [
+        "最常见的合规风险是“发固定现金房补却不收租房发票”或“既让公司免税报销了房租，又自己在个税 APP 里勾选了住房租金专项附加扣除”——后者构成违规重复享受，年度汇算必然触发补税与风险提示。",
+        "租赁住房发票税费由房东还是租客承担，务必在签租房合同前书面谈妥，避免年中补开租赁发票引发纠纷。"
+      ],
+      "structured_facts": {
+        "policy_document": "财政部 税务总局公告2023年第29号（延续财税字〔1994〕020号、国税发〔1997〕54号、财税〔2004〕29号口径）",
+        "verified_valid_through": "2027-12-31",
+        "double_dipping_with_special_deductions_allowed": false,
+        "mid_year_election_change_allowed": false,
+        "fapiao_or_noncash_required": true,
+        "post_2027_extension_announced": null,
+        "disclaimer": "仅作信息参考，不构成税务或法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/zjfg/2023-08/29/content_abcee2d8f5ff4ee299ed260ac29da1cf.shtml",
+          "publisher": "国家税务总局广东省税务局官网（转发财政部 税务总局公告2023年第29号全文）",
+          "tier": "S1",
+          "excerpt": "公告原文规定符合居民个人条件的外籍个人可在专项附加扣除与住房补贴、语言训练费、子女教育费等津补贴免税优惠间二选一，执行至2027年12月31日。"
+        },
+        {
+          "url": "https://www.shanghai.gov.cn/grsszcgjj/20240827/fb6bf60a487e416bb5f0e754750f459c.html",
+          "publisher": "上海市人民政府官网",
+          "tier": "S1",
+          "excerpt": "官方政策指引明确外籍个人津补贴免税政策延续至2027年12月31日及以非现金/实报实销形式取得的要求。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "post_2027_extension_announced"
+      ]
+    },
+    {
+      "id": "living.tax.annual-iit-reconciliation-and-app",
+      "domain": "living_and_expat_ops",
+      "subtopic": "iit_app_registration_and_annual_filing",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍个人“个人所得税”APP 大厅注册码开通与年度综合所得汇算（3月1日–6月30日）",
+      "title_en": "Personal Income Tax App Registration (Tax Hall Code) & Annual IIT Reconciliation (Mar 1–Jun 30)",
+      "summary_zh": "持外国护照的外籍纳税人因无法直接通过内地居民身份证人脸识别注册官方“个人所得税”APP，须先由本人携护照原件（或书面委托雇主财务）到就近办税服务厅申领 7 日内有效的“大厅注册码”，再在 APP 内完成注册登录（持新版“五星卡”者支持更便捷的线上身份验证）。成为中国居民个人的外籍人士，每年 3 月 1 日至 6 月 30 日须依法通过“个人所得税”APP 或自然人电子税务局办理上一年度综合所得年度汇算（多退少补），退税须绑定本人中国境内 I 类银行账户。",
+      "summary_en": "Foreign passport holders generally cannot complete facial-recognition self-registration on China's official Personal Income Tax ('个人所得税') App and must first obtain a 7-day 'Tax Hall Registration Code' (大厅注册码) in person at any local tax service hall (or via an authorized employer representative; Five-Star Card holders enjoy streamlined online verification). Foreigners who qualify as China tax residents must complete annual comprehensive income IIT reconciliation between March 1 and June 30 each year via the app or Natural Person Electronic Tax Bureau, linking a domestic Type-I bank card for any tax refund.",
+      "applicability": {
+        "who": "在中国内地取得应税收入的外籍个人（所有纳税人均应开通 APP 查税开票；年度居民个人须按期办理年度汇算）",
+        "when": "APP 注册可在抵华领薪后随时办理；年度汇算固定窗口为次年 3 月 1 日至 6 月 30 日",
+        "conditions": [
+          "大厅注册码有效期通常为 7 天，领取后须尽快在“个人所得税”APP 完成注册并绑定中国内地手机号",
+          "汇算退税仅支持本人名下在中国境内开立的 I 类银行结算账户（不支持境外银行卡直退）"
+        ],
+        "limitations": [
+          "非居民个人（年度居住不满 183 天）无需办理综合所得年度汇算，但仍建议开通个人所得税 APP 以便在线下载《纳税记录》用于合法薪酬购汇汇出",
+          "本条目仅作办税流程参考，不构成税务或法律意见"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【首次开通 APP】携带护照原件前往就近办税服务厅领取“大厅注册码”（或签署委托书请公司财务代领，部分地区支持税务远程可视系统申领）。",
+        "在 7 日有效期内下载官方“个人所得税”APP，选择“大厅注册码注册”，准确录入注册码、护照类型、护照号码、与扣缴申报完全一致的姓名及国籍，绑定境内手机号设置密码。",
+        "【年度汇算（每年 3 月 1 日–6 月 30 日）】登录 APP 进入“综合所得年度汇算”，核对当年工资薪金、劳务报酬、年终奖计税方式（单独计税或并入综合所得）、已缴税额及是否二选一适用了免税津补贴或专项附加扣除。",
+        "绑定本人名下中国境内 I 类银行卡，核验无误后提交申报，及时申请退税或在 6 月 30 日前完成应补税款缴纳以免产生滞纳金。"
+      ],
+      "actionable_steps_en": [
+        "[Initial App Setup] Visit any nearby tax service hall with your original passport to obtain a 7-day 'Tax Hall Registration Code' (or authorize your company finance staff with a signed power of attorney; some cities also offer remote V-Tax video issuance).",
+        "Within 7 days, open the official '个人所得税' App, select 'Register via Tax Hall Code' (大厅注册码注册), enter the code, passport type/number, exact name matching employer filings, and nationality, and bind your Chinese mobile number.",
+        "[Annual Reconciliation (Mar 1–Jun 30)] Log in and open 'Comprehensive Income Annual Reconciliation' to verify annual wages, bonus taxation method, withheld tax, and proper single election between tax-exempt allowances or Special Additional Deductions.",
+        "Bind your personal Mainland Type-I bank card, submit the return, and claim any refund or pay any balance due before June 30 to avoid late-payment surcharges."
+      ],
+      "pitfalls_or_warnings": [
+        "若中途换发新护照，可能导致旧护照号与新护照号在税务系统中分裂成“两份自然人档案”，需携带新旧护照前往办税大厅办理“并档”（自然人档案合并），否则年度汇算与开具完整纳税记录会缺失前期数据！",
+        "切勿点击短信或陌生邮件中的“个税退税专属链接”，官方退补税只通过“个人所得税”APP 或自然人电子税务局（etax.chinatax.gov.cn）办理。"
+      ],
+      "structured_facts": {
+        "official_app": "个人所得税 APP",
+        "official_web_portal": "etax.chinatax.gov.cn",
+        "hall_registration_code_validity_days": 7,
+        "annual_reconciliation_window": "次年3月1日至6月30日",
+        "refund_account_requirement": "本人中国境内I类银行账户",
+        "disclaimer": "仅作办税流程参考，不构成税务或法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/gzsw_xzfw/202006/b66535c4b7a54d7f9ef80cc0459b432c/files/e6d8f7eed94b4db2b73bdc8e77a2b0c8.pdf",
+          "publisher": "国家税务总局广州市税务局官网（外籍个人个税APP注册与年度汇算双语指南）",
+          "tier": "S1",
+          "excerpt": "官方指南详述外籍个人携护照赴办税厅或委托单位领取7日有效大厅注册码、APP注册及年度汇算操作步骤。"
+        },
+        {
+          "url": "https://zwdt.sh.gov.cn/group1/M00/40/96/rBJ9JmTxUgmAOpAnAAIw2WZnYWU074.pdf",
+          "publisher": "上海市“一网通办”/税务局官方指引",
+          "tier": "S1",
+          "excerpt": "官方说明外籍个人通过个人所得税APP及自然人电子税务局绑定I类卡、开具纳税记录及办理年度汇算。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.tax.tax-clearance-and-record-certificate",
+      "domain": "living_and_expat_ops",
+      "subtopic": "tax_record_certificate_issuance",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "《个人所得税纳税记录》线上自助开具、PDF 密码规则与跨境用途",
+      "title_en": "Generating Official Personal Income Tax Record Certificates (纳税记录) Online & PDF Password Rule",
+      "summary_zh": "外籍个人办理税后合法薪酬购汇汇出、申请永久居留（五星卡）、离境清税或在母国申报境外税收抵免时，均需提供税务机关出具的《个人所得税纳税记录》（自 2019 年起取代旧版纸质完税证明成为标准电子凭证）。纳税人可随时登录“个人所得税”APP 或自然人电子税务局网页端“纳税记录开具”模块免费生成 2019 年及以后各所属期的加盖电子印章 PDF 文件（打开密码为证件号码后 6 位，字母大写，不足 6 位前补 0），亦可凭护照原件到办税大厅现场打印。",
+      "summary_en": "Whenever foreign nationals repatriate after-tax salary abroad, apply for Permanent Residence (Five-Star Card), complete departure tax checks, or claim foreign tax credits at home, they need the official Personal Income Tax Record Certificate (个人所得税纳税记录, which replaced legacy paper tax-paid certificates for periods from 2019 onward). Taxpayers can generate and download the electronically stamped PDF for free anytime via the Personal Income Tax App or Natural Person Electronic Tax Bureau (PDF password = last 6 characters of your registered ID/passport number, uppercase letters, zero-padded on the left if under 6 digits), or print it at a tax hall with your original passport.",
+      "applicability": {
+        "who": "所有在华依法缴纳个人所得税的外籍个人（含居民与非居民个人）",
+        "when": "任何需证明在华完税收入与已缴税额的场景（按月或按年均可在税款入库后开具）",
+        "conditions": [
+          "扣缴单位完成当月个税申报且税款实际入库后，方可在线生成该月份的《个人所得税纳税记录》",
+          "部分银行办理薪酬购付汇时除《纳税记录》外，还会一并核对“个人所得税”APP 中的“收入纳税明细”截图或导出的明细表以核验税前收入与税后净额"
+        ],
+        "limitations": [
+          "个人所得税 APP 线上自助开具《纳税记录》通常有每日次数限制，生成后请立即妥善本地归档",
+          "如涉及 2018 年及更早年度的历史完税证明，需持护照原件到主管办税大厅查询补打"
+        ]
+      },
+      "actionable_steps_zh": [
+        "登录已注册的“个人所得税”APP 或自然人电子税务局网页端，进入【我要办税 / 特色应用】—【纳税记录开具】。",
+        "选择需要开具的税款所属起止年月（支持 2019 年 1 月起各月），通过滑动验证后点击【生成纳税记录】。",
+        "下载 PDF 文件后，使用本人登记证件号码的**后 6 位**解锁查看（英文字母必须全部大写；不足 6 位在左侧补 0）。",
+        "如系用于银行薪酬购汇，建议同步在 APP 的【收入纳税明细查询】中确认对应月份的“收入”与“已申报税额”一致，必要时一并打印备查。"
+      ],
+      "actionable_steps_en": [
+        "Log into the Personal Income Tax App or Natural Person Electronic Tax Bureau and navigate to 'Tax Record Issuance' (纳税记录开具).",
+        "Select the desired tax-period date range (available for periods from Jan 2019 onward) and tap 'Generate Tax Record' (生成纳税记录).",
+        "Download the PDF and unlock it using the **last 6 characters** of your registered ID/passport number (all letters UPPERCASE; pad with leading zeros if fewer than 6 characters).",
+        "When preparing for bank salary repatriation, also verify 'Income & Tax Payment Details' (收入纳税明细) in the app so gross salary, tax withheld, and net after-tax payout reconcile cleanly."
+      ],
+      "pitfalls_or_warnings": [
+        "若换发新护照后尚未到办税大厅合并自然人档案，新护照名下只能查到换照之后的月份记录；离境前或大额汇款前务必先去税务大厅完成新旧护照并档。",
+        "银行与外汇平台通常会在线扫描《纳税记录》右上角的官方验证码/二维码核真，严禁对 PDF 文件进行任何二次涂改或裁剪。"
+      ],
+      "structured_facts": {
+        "official_certificate_name": "中华人民共和国个人所得税纳税记录",
+        "online_period_coverage": "2019年1月及以后年度",
+        "pdf_password_rule": "证件号码后6位（字母大写，不足6位前补0）",
+        "issuance_fee_cny": 0,
+        "qr_verification_embedded": true
+      },
+      "sources": [
+        {
+          "url": "https://zwdt.sh.gov.cn/group1/M00/40/96/rBJ9JmTxUgmAOpAnAAIw2WZnYWU074.pdf",
+          "publisher": "上海市“一网通办”/税务局官方指引",
+          "tier": "S1",
+          "excerpt": "官方指南明确通过个人所得税APP与电子税务局开具2019年及以后年度《纳税记录》、PDF密码为证件号后6位（大写）及大厅打印路径。"
+        },
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/gzsw_xzfw/202006/b66535c4b7a54d7f9ef80cc0459b432c/files/e6d8f7eed94b4db2b73bdc8e77a2b0c8.pdf",
+          "publisher": "国家税务总局广州市税务局官网",
+          "tier": "S1",
+          "excerpt": "官方说明外籍个人登录个税系统开具电子纳税记录及密码解压规则。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.repatriation.legal-salary-fx-purchase-and-wire",
+      "domain": "living_and_expat_ops",
+      "subtopic": "safe_salary_fx_repatriation",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍人士合法税后薪酬购汇汇出境外核心规则与必备材料（不占 5 万美元额度）",
+      "title_en": "Repatriating Legal After-Tax RMB Salary Abroad: SAFE Rules & Required Documents (Exempt from USD 50k Cap)",
+      "summary_zh": "依据国家外汇管理局《个人外汇管理办法实施细则》及推进个人经常项目外汇业务便利化政策（如汇发〔2021〕30号文），境外个人在中国境内合法工作取得的税后人民币薪酬，凭真实合法材料在银行办理购汇及跨境汇出，**不占用**个人年度 5 万美元便利化额度（按核实后的税后合法薪酬净额全额合规购付汇）。核心审核材料包括：本人有效身份证件（护照/五星卡）、劳动合同或雇佣协议、雇主出具的收入/薪酬发放清单，以及税务机关出具的《个人所得税纳税记录》（完税证明）。且在劳动合同有效期内于同一银行再次办理时，银行可免于重复审核劳动合同等重复性材料。",
+      "summary_en": "Under SAFE's Individual Foreign Exchange rules and facilitation measures (e.g., Huifa [2021] 30), foreign nationals legally employed in China may convert and wire their documented after-tax RMB salary abroad through authorized banks with **NO USD 50,000 annual convenience cap**—the convertible amount is governed by verified net after-tax income. Standard bank review documents are: (1) valid passport/Five-Star Card, (2) employment contract, (3) employer payroll/income statement, and (4) official Personal Income Tax Record Certificate (纳税记录 / tax-paid proof). Under SAFE facilitation rules, repeat salary conversions at the same bank during the same contract term do not require re-submitting unchanged documents like the employment contract.",
+      "applicability": {
+        "who": "在中国内地合法受雇、依法足额缴纳个人所得税并拟将税后人民币薪酬购汇汇往境外的外籍人士",
+        "when": "工资发放到账且对应所属期个人所得税完成申报入库后（可按月、按季或离境前累计办理）",
+        "conditions": [
+          "购汇金额原则上不得超过经银行核验的对应期间“税后可支配合法薪酬净额”（即应发收入扣除个人所得税及个人承担社保/公积金后的净额）",
+          "须确保境外收款账户信息（IBAN/SWIFT BIC、开户行地址、收款人英文名）准确无误"
+        ],
+        "limitations": [
+          "免税津补贴或房租/卖房等非薪酬类合法收入适用不同的外汇真实性审核凭证，不可简单混入“工资薪金”项下直接购汇",
+          "各外汇指定银行的具体展业核验表单（如是否需加盖公司公章的收入证明、是否核对工资银行流水）略有差异；上海等自贸/高水平开放试点地区另推出外籍人才薪酬购付汇线上白名单/便利化通道",
+          "本条目仅作外汇政策信息参考，不构成金融或法律意见"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【备齐四件套】准备：① 有效护照原件及有效工作类居留许可（或五星卡）；② 有效劳动合同原件；③ 雇主出具的对应月份薪酬明细/收入证明及入账流水；④ “个人所得税”APP 下载打印的《个人所得税纳税记录》（及收入纳税明细）。",
+        "【首次办理】建议前往工资代发银行的涉外外汇专柜（提前致电确认该支行是否具备个人跨境汇款/涉外薪酬购汇审核权限及预约时间），按“境外个人合法薪酬购汇”提交核验。",
+        "【后续复购提速】依据国家外汇管理局汇发〔2021〕30号便利化精神，在劳动合同有效期内后续再到**同一家银行**办理薪酬购汇时，通常只需补充新增月份的《纳税记录》和工资单，无需反复提交劳动合同。",
+        "【保留水单】妥善保存银行出具的购汇与境外电汇水单，便于境外收款行反洗钱合规入账查询。"
+      ],
+      "actionable_steps_en": [
+        "[Prepare the Core 4 Documents] Gather: (1) original valid passport & Work Residence Permit (or Five-Star Card); (2) signed employment contract; (3) employer income/payroll statements and bank salary deposit record; and (4) official Personal Income Tax Record Certificate (纳税记录) from the IIT app.",
+        "[First-Time Bank Filing] Call your payroll bank branch in advance to confirm they handle expat salary FX conversion and book an appointment with an FX specialist.",
+        "[Repeat Transfers Made Easier] Under SAFE facilitation rules (Huifa [2021] 30), subsequent salary conversions at the **same bank** within the same employment contract validity generally only require updated tax records and pay slips rather than re-auditing the entire contract.",
+        "[Keep Wire Receipts] Retain bank FX conversion and SWIFT remittance receipts in case your overseas receiving bank requests source-of-funds verification."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁通过非持牌非法跨境汇兑机构、私人微信换汇群或“对敲”转账换汇——此类行为违反《外汇管理条例》，极易导致境内外银行卡因涉诈涉洗钱资金链被公安冻结甚至承担法律责任。",
+        "不要将多年积蓄拖到离境最后一天才去银行一次性购汇——若跨多份合同或跨旧护照年度，银行核对历史纳税记录与流水可能需要多个工作日，务必定期或提前至少 2–4 周办理。"
+      ],
+      "structured_facts": {
+        "policy_basis": "《个人外汇管理办法实施细则》、国家外汇管理局汇发〔2021〕30号文及各分局涉外薪酬便利化措施",
+        "subject_to_50k_usd_annual_cap": false,
+        "core_required_documents": [
+          "有效身份证明（护照及工作类居留许可/五星卡）",
+          "劳动合同/雇佣协议",
+          "雇主收入/薪酬证明或银行发薪流水",
+          "税务机关出具的《个人所得税纳税记录》（完税证明）"
+        ],
+        "same_bank_repeat_doc_exemption": true,
+        "bank_swift_wire_fee_cny": null,
+        "disclaimer": "仅作外汇政策信息参考，不构成金融或法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://www.safe.gov.cn/shanghai/2017/0908/605.html",
+          "publisher": "国家外汇管理局上海市分局官网",
+          "tier": "S1",
+          "excerpt": "官方明确境外个人凭身份证明、劳动合同、收入证明及完税证明将境内合法薪酬购汇汇出，不占用个人年度5万美元便利化额度。"
+        },
+        {
+          "url": "https://www.safe.gov.cn/guangdong/2021/0406/2000.html",
+          "publisher": "国家外汇管理局广东省分局官网",
+          "tier": "S1",
+          "excerpt": "官方解读推进个人经常项目外汇业务便利化政策：境外个人在劳动合同有效期内到同一银行再次办理合法薪酬购汇的，银行免于审核重复性材料。"
+        },
+        {
+          "url": "https://www.safe.gov.cn/shanghai/2026/0814/2506.html",
+          "publisher": "国家外汇管理局上海市分局官网（2026年8月）",
+          "tier": "S1",
+          "excerpt": "官方发布上海地区持续优化外籍来华人员薪酬购付汇高水平开放便利化服务举措。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "bank_swift_wire_fee_cny"
+      ]
+    },
+    {
+      "id": "living.repatriation.cross-border-fintech-and-bank-comparison",
+      "domain": "living_and_expat_ops",
+      "subtopic": "remittance_channels_community_comparison",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "外籍社区薪酬跨境汇款实操权衡：传统银行柜台 SWIFT 电汇 vs 合规线上持牌汇款通道",
+      "title_en": "Expat Community Comparison: Bank Branch SWIFT Wires vs. Licensed Online Payroll Remittance Channels",
+      "summary_zh": "【社区实操经验，非官方规则或商业推荐】在华外籍常住者（Reddit `r/chinalife` 社区）普遍将合规薪酬汇出分为两类路径：一是在开户行柜台办理传统 SWIFT 电汇（适合大额、跨年累计及希望直接依托原发薪行的用户，但痛点在于部分基层柜员不熟流程、审核单据耗时可达 1–2 小时且存在中间行扣费）；二是通过接入中国持牌支付/结售汇合作方的正规线上外籍薪酬汇款工具（社区常讨论如 SkyRemit 或支持人民币合法薪酬直汇的 Wise 通道，线上上传护照、工作许可、劳动合同及个税 APP 纳税记录核定额度后手机操作，到账快、省去排队，但受国内银行卡单日非柜面转账限额与平台实名匹配约束）。",
+      "summary_en": "[Community practical experience; not official guidance or commercial endorsement] Expats on r/chinalife typically compare two compliant remittance routes: (1) traditional in-branch bank SWIFT wires—well-suited for large lump sums or multi-year balances at your payroll bank, though branch tellers unfamiliar with expat FX can take 1–2 hours and correspondent bank fees may apply; and (2) licensed online expat payroll remittance channels partnered with PRC-authorized FX institutions (commonly discussed examples include SkyRemit or Wise's CNY-out payroll channel), where users upload passport, work permit, contract, and IIT tax records digitally for faster mobile transfers—subject to Chinese bank daily transfer caps and strict name matching.",
+      "applicability": {
+        "who": "有定期按月/按季将合法税后人民币薪酬汇回母国需求的外籍在华雇员",
+        "when": "已开通个人所得税 APP 并能正常导出《纳税记录》的日常汇款场景",
+        "conditions": [
+          "无论选用银行柜台还是合规线上汇款渠道，均严格要求提供真实的个人所得税《纳税记录》与劳动合同/工作许可，不存在“免完税合法直汇”通道",
+          "线上通道同样要求资金从本人同名中国境内银行卡划出，且受该卡当日非柜面转账限额制约"
+        ],
+        "limitations": [
+          "本条目为外籍社区真实使用权衡总结（S3），保持完全商业中立，不构成对任何第三方支付/汇款平台的商业推荐或费率承诺；具体准入资质、支持币种及实时手续费以对应机构官网协议为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "优先确保已完成三项基础准备：个人所得税 APP 可正常导出带二维码的《纳税记录》PDF、银行账户姓名与护照/个税记录完全一致、境内 I 类卡拥有足够的非柜面转账限额。",
+        "对比单次汇款金额与频次：若每月定期汇出常规薪资且希望避免工作日请假跑柜台，可对比开户行手机银行涉外薪酬线上试点功能及正规持牌跨境薪酬汇款工具的公开总成本（汇率点差 + 手续费 + 中间行费）。",
+        "若单次金额较大（例如离境前一次性汇出多年税后积蓄），优先预约发薪银行大型支行外汇专员线下柜台核验办理，减少单日网银限额拆分困扰。",
+        "任何线上平台使用前务必核验其公示的中国境内合作持牌支付/银行机构资质，且只通过官方正规应用渠道操作。"
+      ],
+      "actionable_steps_en": [
+        "Ensure three foundations are ready first: working IIT App access to export QR-verifiable Tax Records, exact name consistency across passport/bank/tax profiles, and an adequate non-counter transfer limit on your Mainland Type-I card.",
+        "Match channel to transfer pattern: for recurring monthly salary remittances, compare your own bank's online expat-FX pilot (if available) against licensed digital payroll remittance services on total all-in cost (FX spread + wire/service fee + intermediary fee).",
+        "For large lump-sum transfers (e.g., multi-year savings before departing China), book an appointment with an FX specialist at a major branch of your payroll bank to avoid daily mobile-banking cap bottlenecks.",
+        "Verify any digital service's disclosed PRC-licensed banking/FX partner credentials before uploading documents."
+      ],
+      "pitfalls_or_warnings": [
+        "姓名中间名缺失、姓与名颠倒或换发新护照未同步银行/税务信息，是导致线上汇款审核退单和银行柜台久等的最常见原因。",
+        "绝不尝试通过微信私人群、代购或非持牌“个人对敲”换汇，一旦上游资金涉诈将直接触发境内外银行账户司法冻结。"
+      ],
+      "structured_facts": {
+        "is_official_policy": false,
+        "commercial_neutrality": true,
+        "tax_record_mandatory_across_all_compliant_channels": true,
+        "current_third_party_fee_schedule": null
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1cm1dcj/transferring_money_overseas_new_rules_and/",
+          "publisher": "Reddit r/chinalife（外籍常住社区实测讨论）",
+          "tier": "S3",
+          "excerpt": "外籍员工对比银行柜台电汇材料要求、柜员熟悉度差异以及基于个税记录核定额度的线上汇款实操经验。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinalife/comments/1cmag1y/just_did_my_first_skyremit_transfer_successfully/",
+          "publisher": "Reddit r/chinalife（外籍常住社区实测讨论）",
+          "tier": "S3",
+          "excerpt": "社区用户分享线上提交护照、工作签证、合同与个税纳税记录办理薪酬汇出的审核流程、到账时效及与银行限额/Wise 体验对比。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "current_third_party_fee_schedule"
+      ]
+    },
+    {
+      "id": "living.banking.passport-renewal-bank-kyc-update",
+      "domain": "living_and_expat_ops",
+      "subtopic": "bank_kyc_id_update_aml",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "护照换发、居留许可延期或换领五星卡后及时更新银行 KYC 身份信息防冻卡",
+      "title_en": "Updating Bank KYC After Passport Renewal, Residence Permit Extension, or Five-Star Card Upgrade",
+      "summary_zh": "依据《中华人民共和国反洗钱法》及中国人民银行客户身份识别管理规定，银行在发现客户留存的身份证件（如护照或外国人永久居留身份证）已过有效期且在合理期限内（商业银行通行公告多为过期后 90 天内）未更新的，有权依法中止为客户办理业务（包括暂停手机银行转账、ATM 取现及微信/支付宝快捷支付）。由于外籍人士换发新护照通常伴随护照号码变更，多数银行暂不支持护照线上自助改号，须本人携带新旧护照原件及银行卡到银行网点柜台办理身份信息更新。",
+      "summary_en": "Under China's Anti-Money Laundering Law and PBOC customer due diligence regulations, commercial banks are authorized to suspend account services (including mobile transfers, ATM withdrawals, and linked Alipay/WeChat Pay payments) if a customer's registered ID document (passport or PR card) expires and is not updated within a reasonable grace period (commonly 90 days per bank notices). Because passport renewal usually assigns a new passport number, most Chinese banks cannot update passport numbers online—the holder must visit a branch counter in person with both old and new passports and the bank card.",
+      "applicability": {
+        "who": "持有中国境内银行借记卡/信用卡并在华或境外换发新护照、续签居留许可或升级换领“五星卡”的外籍人士",
+        "when": "旧护照到期前或领取新护照/新居留证件后尽快办理（切勿拖延超过旧证到期后 90 天）",
+        "conditions": [
+          "须携带新护照原件、旧护照原件（或使领馆出具的换发关联证明）及对应银行卡前往开户行网点柜台",
+          "部分银行支持在同城任意网点办理基础有效期更新，但涉及护照号码变更或切换为 18 位五星卡时建议优先联系原开户行确认是否需回原网点"
+        ],
+        "limitations": [
+          "各家商业银行对“合理宽限期”（常见为到期后 90 天，部分银行到期次日即限制非柜面）和是否要求同步查验新居留许可的细则略有不同，以手机银行推送提醒及开户行公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在旧护照有效期届满前 1–2 个月留意开户银行的短信与手机银行弹窗提醒，避免因出差或休假在境外时账户突然被中止非柜面交易。",
+        "完成新护照换发并到公安出入境办妥居留许可转移后，整理所有持有过银行卡的银行清单（含工资卡、信用卡及房贷/理财卡），逐一携带新旧护照及银行卡到网点柜台更新证件号码与有效期。",
+        "若同时使用支付宝、微信支付、券商账户或“个人所得税”APP，完成银行端更新后同步在这些平台核查绑卡与证件信息一致性。",
+        "若已换领 18 位新版“五星卡”，可向银行咨询将原护照开立的账户主证件规范变更为“外国人永久居留身份证”，以便后续享受更顺畅的线上自助核验。"
+      ],
+      "actionable_steps_en": [
+        "Watch for SMS and mobile-banking alerts 1–2 months before your passport expires so your account is not frozen while you are traveling.",
+        "After renewing your passport and transferring your Residence Permit at PSB, list every Mainland bank where you hold a debit/credit card and visit each bank's counter with old + new passports and your cards to update your passport number and expiry.",
+        "Following bank KYC updates, verify and sync updated ID details across Alipay, WeChat Pay, brokerage accounts, and the Personal Income Tax app.",
+        "If you upgrade to the 18-digit Five-Star Card, ask your bank branch to update your primary account ID to the Five-Star Card to streamline future digital verification."
+      ],
+      "pitfalls_or_warnings": [
+        "若在境外换发新护照且旧护照在银行系统过期超过宽限期，账户非柜面功能被限制后往往必须“本人回国携原件到柜台”才能解封，出国前护照临期者务必提前处理！",
+        "不仅要更新工资主卡，闲置但仍绑着水电代扣、信用卡自动还款的副卡同样会因旧证过期被中止扣款，可能引发信用逾期。"
+      ],
+      "structured_facts": {
+        "legal_basis": "《中华人民共和国反洗钱法》、中国人民银行客户身份识别相关管理规定",
+        "common_bank_grace_period_days": 90,
+        "in_person_branch_usually_required_for_passport_number_change": true,
+        "affected_services_if_expired": [
+          "手机银行与网银转账",
+          "微信支付/支付宝快捷支付扣款",
+          "ATM存取现及跨境汇款"
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.boc.cn/pbservice/bi2/202006/t20200630_18063107.html",
+          "publisher": "中国银行官网（个人客户身份信息完善与证件过期中止服务公告）",
+          "tier": "S2",
+          "excerpt": "官方公告明确依据反洗钱法规定，留存身份证件过期超过合理期限（90天）未更新的将中止相关金融服务。"
+        },
+        {
+          "url": "https://jrj.wuhan.gov.cn/ynzx_57/whhsh/201912/t20191217_163085.shtml",
+          "publisher": "武汉市地方金融管理局官网",
+          "tier": "S1",
+          "excerpt": "官方解释依据央行反洗钱监管规定，身份证件过期或变更后未及时到银行更新身份信息将导致账户功能受限。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.tax.tax-residency-certificate-and-foreign-credit",
+      "domain": "living_and_expat_ops",
+      "subtopic": "china_tax_resident_certificate_treaty",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍在华纳税人避免双重征税：《中国税收居民身份证明》与母国完税抵免凭证准备",
+      "title_en": "Avoiding Double Taxation: Tax Treaty Relief, China Tax Resident Certificates & Foreign Tax Credit Proof",
+      "summary_zh": "在华工作并依法缴纳中国个人所得税的外籍人士，如需在母国（如美国、英国、欧盟、澳大利亚、新加坡等与中国签署避免双重征税协定的国家/地区）申报境外已缴税额抵免或享受税收协定待遇，除通过“个人所得税”APP 导出官方《个人所得税纳税记录》外，符合中国居民个人条件者还可按国家税务总局规定向主管税务机关申请开具《中国税收居民身份证明》。【免责声明：本条目仅作凭证准备信息参考，不构成任何国家或跨境税务/法律意见。】",
+      "summary_en": "Foreign nationals paying Chinese IIT who need to claim foreign tax credits or bilateral treaty benefits in their home jurisdiction (e.g., US, UK, EU states, Australia, Singapore, or other jurisdictions with a China Double Taxation Agreement) generally need official Chinese tax documentation. In addition to generating the stamped Personal Income Tax Record Certificate (纳税记录) via the IIT app, foreign individuals who qualify as China tax residents may apply to their competent local tax authority for a Certificate of Chinese Fiscal Resident (中国税收居民身份证明). [Disclaimer: Informational reference only; not domestic or foreign tax/legal advice.]",
+      "applicability": {
+        "who": "在中国依法纳税且同时在母国负有税务申报义务（如全球征税国籍或税务居民身份）的外籍人士",
+        "when": "母国年度报税季前，或拟依据双边税收协定在缔约对方申请协定税率/免税待遇时",
+        "conditions": [
+          "申请《中国税收居民身份证明》须满足对应纳税年度中国个人所得税法下的居民个人判定标准（无住所个人当年在华居住满 183 天）",
+          "母国税务局对中文《纳税记录》是否要求附认证英文翻译件及雇主年度总薪酬说明，以母国税务规定为准"
+        ],
+        "limitations": [
+          "各国境外税收抵免（Foreign Tax Credit）及境外劳动收入免税额（如美国 FEIE 等）规则截然不同且随本国税法变化，本条目严禁提供任何母国报税策略，必须由具备目标国执业资格的会计师/税务师处理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "每年初（或离境前）先登录“个人所得税”APP 完成上一年度在华个税汇算清缴，并下载全年度《个人所得税纳税记录》PDF 与《收入纳税明细》留存。",
+        "同时妥善保存全年度雇主月度工资单（含税前薪资、免税津补贴明细、个税扣缴额及社保/公积金个人部分）与完整出入境天数台账。",
+        "若需在缔约对方国家证明当年度中国税收居民身份，联系中国主管税务机关（或致电 12366 咨询电子税务局线上办理路径）申请开具《中国税收居民身份证明》。",
+        "将上述官方凭证打包交付具备母国及跨境执业资质的税务专业人士，按双边税收协定及母国税法完成合规申报。"
+      ],
+      "actionable_steps_en": [
+        "Each spring (or before departing China), complete China's annual IIT reconciliation and download both your full-year stamped Personal Income Tax Record Certificate (纳税记录) and Income & Tax Payment Details.",
+        "Archive monthly employer payslips (showing gross salary, itemized allowances, IIT withheld, and employee social insurance/housing fund deductions) alongside your official NIA 12367 travel day log.",
+        "If a treaty partner requires formal proof of Chinese tax residency, contact your local Chinese tax bureau (or dial 12366) regarding applying for a Certificate of Chinese Fiscal Resident (中国税收居民身份证明).",
+        "Provide these official documents to a qualified cross-border or home-country tax professional to file accurately under applicable domestic and treaty rules."
+      ],
+      "pitfalls_or_warnings": [
+        "母国报税截止日期（例如 4 月中旬）可能早于中国年度汇算截止日（6 月 30 日），若等待中国退补税最终结清，需提前与母国税务师沟通是否申请母国延期报税。",
+        "严禁将仅由雇主财务自制的 Excel 工资表当作官方完税证明提交给境外税务局——务必以带国家税务总局电子印章的《纳税记录》为法定核心凭据。"
+      ],
+      "structured_facts": {
+        "core_china_proof_documents": [
+          "中华人民共和国个人所得税纳税记录（带电子印章及二维码）",
+          "中国税收居民身份证明（符合居民条件向主管税务机关申领）",
+          "国家移民管理局官方出入境记录"
+        ],
+        "official_tax_hotline": "12366",
+        "disclaimer": "仅作信息参考，不构成中国或任何外国的税务或法律意见"
+      },
+      "sources": [
+        {
+          "url": "https://guangdong.chinatax.gov.cn/gdsw/ssfwyga_jd/2019-11/14/content_22a99289b63342919616cdcd22ce6b6e.shtml",
+          "publisher": "国家税务总局广东省税务局官网",
+          "tier": "S1",
+          "excerpt": "官方政策解读明确无住所个人符合双边税收协定居民条件时可依法享受协定待遇及对应纳税规则。"
+        },
+        {
+          "url": "https://zwdt.sh.gov.cn/group1/M00/40/96/rBJ9JmTxUgmAOpAnAAIw2WZnYWU074.pdf",
+          "publisher": "上海市“一网通办”/税务局官方指引",
+          "tier": "S1",
+          "excerpt": "官方说明外籍个人在线开具带电子印章的《个人所得税纳税记录》可用于境外税收抵免等法定证明场景。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    },
+    {
+      "id": "living.banking.salary-card-mobile-pay-and-fx-limits-basics",
+      "domain": "living_and_expat_ops",
+      "subtopic": "domestic_card_wallet_integration",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "外籍人士中国借记卡绑定支付宝/微信支付解锁全场景人民币生活支付与实名核验",
+      "title_en": "Linking a Mainland Debit Card to Alipay & WeChat Pay for Full Daily RMB Functionality",
+      "summary_zh": "依据中国人民银行《外籍来华人员支付指南》，外籍人士在中国内地开立个人人民币银行借记卡并绑定至支付宝、微信支付或云闪付完成实名认证后，可全面突破绑定境外银行卡仅限商户消费的局限，完整解锁个人间转账（如向个人房东交房租、向保洁/维修师傅付款、朋友 AA 分账）、水电燃气生活缴费、话费充值、网购及发送微信红包等全量日常人民币生活支付功能。",
+      "summary_en": "Per PBOC's Guide to Payment Services in China, linking a Mainland Chinese RMB debit card to Alipay, WeChat Pay, or UnionPay after completing passport/Five-Star Card real-name verification unlocks full domestic RMB capabilities that foreign-card bindings cannot provide—including peer-to-peer transfers (paying individual landlords, contractors, or splitting bills), municipal utility bill payments, mobile top-ups, e-commerce, and WeChat Red Packets.",
+      "applicability": {
+        "who": "已在华开立中国内地人民币借记卡并计划长期在华生活的外籍常住人士",
+        "when": "取得内地实名手机卡及银行借记卡后立即配置",
+        "conditions": [
+          "支付宝/微信支付实名认证所填护照姓名（顺序、空格与大小写）、护照号码及预留手机号，必须与银行借记卡开户档案完全一致",
+          "单笔与单日快捷支付限额受银行端非柜面限额及支付机构实名等级双重约束"
+        ],
+        "limitations": [
+          "若未开立内地银行卡而仅绑定境外 Visa/Mastercard 等国际卡，通常仅可用于支持外卡的商业消费场景，无法向个人房东转账或使用零钱理财/红包功能"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在支付宝或微信中先使用本人有效护照（或五星卡）完成账户实名认证，务必核对平台录入的英文姓名格式与银行回单保持 100% 一致。",
+        "进入“银行卡—添加银行卡”，输入内地借记卡号并接收银行预留的中国内地手机短信验证码完成绑定。",
+        "测试一笔小额生活缴费（如话费或电费）及朋友间小额转账，确认收付款与零钱提现通路畅通。",
+        "如因姓名中含空格/连字符或姓/名顺序差异导致绑卡提示“实名信息不一致”，拍照留存银行开户回单上的系统录入姓名，直接联系支付平台人工客服或在银行柜台核对修正。"
+      ],
+      "actionable_steps_en": [
+        "Complete real-name identity verification inside Alipay and WeChat using your passport (or Five-Star Card), ensuring your English name order and spacing match your bank receipt verbatim.",
+        "Go to Bank Cards -> Add Card, enter your Mainland debit card number, and verify via SMS OTP sent to your bank-registered Chinese mobile number.",
+        "Run a small test transaction (e.g., mobile top-up or peer transfer) to confirm both sending and receiving funds work smoothly.",
+        "If binding fails due to a 'name mismatch' (common with middle names, spaces, or surname-first formatting), photograph the exact name printed on your bank account receipt and resolve via in-app support or your bank branch."
+      ],
+      "pitfalls_or_warnings": [
+        "微信零钱或支付宝余额提现至本人内地银行卡通常收取少量基础提现手续费（超免费额度部分），大额收付房租或押金建议优先直接使用手机银行转账（多数银行手机银行境内跨行转账免手续费）。",
+        "换发新护照或居留证过期时，不仅银行端会限额，支付宝/微信也同样会提示重新上传新证件照片以维持实名状态。"
+      ],
+      "structured_facts": {
+        "unlocks_p2p_transfers": true,
+        "unlocks_utilities_payment": true,
+        "requires_exact_name_match_with_bank": true,
+        "requires_cn_bank_registered_mobile": true
+      },
+      "sources": [
+        {
+          "url": "https://sg.china-embassy.gov.cn/lsfw_0/zytz/202404/P020240416402757677331.pdf",
+          "publisher": "中国人民银行《外籍来华人员支付指南》（官方发布PDF）",
+          "tier": "S1",
+          "excerpt": "官方说明开立中国境内银行账户后可绑定移动支付工具用于日常消费、生活缴费及转账等全场景服务。"
+        },
+        {
+          "url": "https://english.shanghai.gov.cn/en-ResidentChecklist/20231214/57e76759d3554d01b5b2cf481213cdc8.html",
+          "publisher": "上海市政府英文网（International Services Shanghai）",
+          "tier": "S1",
+          "excerpt": "官方英文常住清单指导外籍居民通过支付宝与微信支付缴纳日常水、电、燃气等居家账单。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": []
+    }
+  ]
+}

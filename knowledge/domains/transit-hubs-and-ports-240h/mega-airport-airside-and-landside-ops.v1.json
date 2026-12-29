@@ -1,0 +1,1182 @@
+{
+  "version": 1,
+  "domain": "transit_hubs_240h",
+  "pack_id": "kb29-mega-airport-airside-landside-ops",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "transit240h.airport.pek-t2-t3-transit-and-night-ops",
+      "domain": "transit_hubs_240h",
+      "subtopic": "mega_airport_transit_ops",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京首都国际机场（PEK T2/T3）：240h临时入境许可、过境行李寄存与首都机场线末班车",
+      "title_en": "Beijing Capital International Airport (PEK T2/T3): 240h Transit Desk, Luggage Storage, and Airport Express Last Trains",
+      "summary_zh": "北京首都国际机场（PEK）同时支持24小时直接过境免办边检手续与57国240小时过境免签。T2与T3航站楼公共区均设有行李寄存柜台（机场并面向符合条件的过境免签旅客常态化推出1件行李3天免费寄存便民福利）；首都机场线往市区末班车约T3 22:52、T2 23:10，深夜抵达须改乘夜间机场巴士或出租车/网约车。",
+      "summary_en": "Beijing Capital International Airport (PEK) supports both 24-hour airside direct transit without border inspection and 57-country 240-hour visa-free transit across T2 and T3. Luggage storage desks operate in both terminals (with an airport-backed 3-day free 1-bag perk for eligible transit-visa-free travelers). Capital Airport Express last trains toward downtown depart T3 around 22:52 and T2 around 23:10; late arrivals must switch to night airport buses or taxis.",
+      "applicability": {
+        "who": "经北京首都国际机场（PEK T2/T3）抵离或国际转机的外籍旅客",
+        "when": "全年常规运营（如遇节假日轨道延时以北京地铁当日公告为准）",
+        "conditions": [
+          "T3国际航班需在T3-E（国际卫星楼）乘捷运小火车前往T3-C提取行李与入境",
+          "跨T2与T3换乘须通过陆侧航站楼免费穿梭巴士，无法在空侧直接步行互通"
+        ],
+        "limitations": [
+          "首都机场线末班车前会提前停止售检票，22:20后落地的国际航班因边检与取行李耗时，大概率赶不上T3末班快轨",
+          "T2/T3寄存处具体实时收费价目及过境免费寄存申领细则须以现场柜台与首都机场官方小程序当日公示为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "落地T3-E后，按“24/240-Hour Visa-Free Transit / 临时入境许可”指引前往边检专用申办柜台，出示护照、已填报电子/纸质入境卡与联程客票办理许可后再乘小火车至T3-C取行李。",
+        "若计划轻装短游北京，抵达公共到达大厅后前往官方行李寄存柜台（或通过首都机场官方小程序预约），核验过境免签凭证了解是否符合1件3天免费寄存便民条件。",
+        "若在22:30前完成通关，可乘首都机场线（T3末班约22:52、T2末班约23:10）直达三元桥/东直门/北新桥；错过末班车则前往一层到达层乘夜间市内机场巴士或正规出租车。"
+      ],
+      "actionable_steps_en": [
+        "Upon landing at T3-E, follow '24/240-Hour Visa-Free Transit' signage to the dedicated Temporary Entry Permit counter with your passport, arrival card, and onward ticket before riding the APM train to T3-C baggage claim.",
+        "For light city exploration during a layover, use the official T2/T3 arrival hall luggage storage counters (check eligibility for the airport's 1-bag, 3-day free storage perk for visa-free transit passengers).",
+        "If exiting customs before 22:30, take the Capital Airport Express (last trains ~22:52 from T3, ~23:10 from T2 to Sanyuanqiao/Dongzhimen/Beixinqiao); after cutoff, use Level 1 night airport buses or official taxis."
+      ],
+      "pitfalls_or_warnings": [
+        "PEK的T2与T3相距甚远，订票时若出现“同机场不同航站楼（如T3进、T2出）”，不能走纯空侧24小时免检转机，必须入境取行李并乘陆侧穿梭巴士换楼，建议预留至少3.5-4小时。",
+        "切勿在到达大厅轻信无证黑车拉客，务必前往官方标牌指引的出租车排队区或网约车指定上车点。"
+      ],
+      "structured_facts": {
+        "iata": "PEK",
+        "active_terminals": [
+          "T2",
+          "T3 (T3-C / T3-D / T3-E)"
+        ],
+        "supports_240h_twov": true,
+        "supports_24h_direct_airside_transit": true,
+        "rail_link": "Beijing Subway Capital Airport Express (首都机场线)",
+        "rail_last_train_to_city": {
+          "T3": "approx 22:52",
+          "T2": "approx 23:10"
+        },
+        "rail_last_train_from_city": {
+          "Beixinqiao": "approx 22:26",
+          "Dongzhimen": "approx 22:30"
+        },
+        "luggage_storage_available": true,
+        "transit_free_storage_perk_note": "1 bag free for up to 3 days for eligible visa-free transit passengers (subject to on-site verification)",
+        "verified_storage_hourly_rate_cny": null,
+        "verified_airside_hourly_lounge_rate_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/bjsdgjjc/bjsdgjjcjb/202410/t20241012_3917833.html",
+          "publisher": "北京市重点站区管理委员会（首都机场站区）",
+          "tier": "S1",
+          "excerpt": "首都机场线连接T3、T2航站楼与三元桥、东直门、北新桥的官方交通衔接指引。"
+        },
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/bjsdgjjc/bjsdgjjcjb/202410/t20241012_3917859.html",
+          "publisher": "北京市重点站区管理委员会（首都机场站区）",
+          "tier": "S1",
+          "excerpt": "首都机场机场巴士市内专线与出租车等夜间地面交通换乘指引。"
+        },
+        {
+          "url": "https://peking.bjd.com.cn/content/s686d0b7fe4b0aabe0a035e80.html",
+          "publisher": "京报网（北京日报官方客户端）",
+          "tier": "S2",
+          "excerpt": "首都机场行李一体化服务及面向过境免签旅客提供1件行李3天免费寄存等便民举措。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n794014/n794021/c1624329/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "确认北京首都国际机场实施24小时直接过境免办边检手续。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_storage_hourly_rate_cny",
+        "verified_airside_hourly_lounge_rate_cny"
+      ]
+    },
+    {
+      "id": "transit240h.airport.pkx-daxing-one-stop-transit-and-express",
+      "domain": "transit_hubs_240h",
+      "subtopic": "mega_airport_transit_ops",
+      "cities": [
+        "beijing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "北京大兴国际机场（PKX）：单体航站楼一站式240h边检、大兴机场线末班车与夜宿休憩",
+      "title_en": "Beijing Daxing International Airport (PKX): Single-Terminal One-Stop 240h Desk, Airport Express Last Trains, and Overnight Rest",
+      "summary_zh": "北京大兴国际机场（PKX）采用放射状单体航站楼设计，同楼中转效率极高，支持24小时直接过境免办边检手续及“一站式”240小时临时入境许可查验通道。大兴机场线由大兴机场开往草桥末班车为周一至周六23:00、周日延长至23:30（开车前5分钟停售检票）；航站楼24小时开放，内置多项免费休息区、计时休息室及直达楼内酒店。",
+      "summary_en": "Beijing Daxing International Airport (PKX) uses a single-terminal starfish layout enabling fast transfers, supporting 24-hour airside direct transit and 'one-stop' 240-hour temporary entry permit inspection lanes. Daxing Airport Express last trains toward Caoqiao depart at 23:00 Mon–Sat and 23:30 on Sundays (gates close 5 minutes prior). The terminal operates 24/7 with free rest zones, hourly sleep lounges, and connected in-terminal hotels.",
+      "applicability": {
+        "who": "经北京大兴国际机场（PKX）国际抵离、过境中转或深夜抵京的旅客",
+        "when": "全年24小时开放航站楼，地铁大兴机场线按工作日/周日时刻运营",
+        "conditions": [
+          "搭乘大兴机场线须在末班车发车前至少5-10分钟刷卡/购票进站",
+          "在市区草桥站城市航站楼办理行李托运须符合所乘航司的截载时限与适用航线范围"
+        ],
+        "limitations": [
+          "大兴机场线南段终点为草桥站（距天安门/市中心仍需换乘地铁10号线/19号线或打车），23:00后抵达草桥时市区连接地铁多数已收车",
+          "航站楼内各寄存柜台及计时休息室具体动态定价以现场公示为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "国际落地后按清晰中英文标牌前往大兴边检“一站式”过境免签/临时入境许可查验通道，无需二次分台排队。",
+        "前往市区可在B1层搭乘大兴机场线至草桥站（周一至周六末班23:00、周日末班23:30；草桥往大兴机场末班22:30），并预留至少10分钟进站。",
+        "需在机场过夜或长时间候机时，可选择航站楼免费休息区（配有充电与饮水），或步行直达楼内酒店及24小时计时休息室，无需出航站楼受寒。"
+      ],
+      "actionable_steps_en": [
+        "Follow bilingual signage after international arrival to Daxing Immigration's 'one-stop' visa-free transit / temporary entry permit inspection lanes.",
+        "Take the Daxing Airport Express from B1 to Caoqiao Station (last train 23:00 Mon–Sat, 23:30 Sunday; Caoqiao-to-PKX last train 22:30), arriving at the fare gates at least 10 minutes before departure.",
+        "For overnight layovers, use the 24/7 terminal rest lounges, 24-hour hourly rest pods, or in-terminal connected hotels without stepping outside."
+      ],
+      "pitfalls_or_warnings": [
+        "极高频坑点：北京有PEK（东北郊）与PKX（正南郊）两座相距逾65公里的国际机场！务必核对机票机场代码，若行程涉及PEK与PKX跨场转机，即使打车不堵车也需70-90分钟以上，强烈建议预留至少5-6小时衔接窗口。",
+        "23:00搭乘大兴机场线抵达草桥后，换乘的市内地铁线可能已停运，须准备接驳出租车或网约车。"
+      ],
+      "structured_facts": {
+        "iata": "PKX",
+        "active_terminals": [
+          "Single Integrated Terminal (5 Piers)"
+        ],
+        "supports_240h_twov": true,
+        "supports_24h_direct_airside_transit": true,
+        "rail_link": "Beijing Subway Daxing Airport Express (大兴机场线)",
+        "rail_last_train_pkx_to_caoqiao": {
+          "mon_to_sat": "23:00",
+          "sunday": "23:30"
+        },
+        "rail_last_train_caoqiao_to_pkx": "22:30",
+        "gate_close_before_last_train_minutes": 5,
+        "terminal_open_24h": true,
+        "luggage_storage_available": true,
+        "verified_storage_rate_cny": null,
+        "verified_hourly_lounge_rate_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.bjmoa.cn/stationList_346.html?sline=26",
+          "publisher": "北京轨道运营（大兴机场线官方运营方）",
+          "tier": "S1",
+          "excerpt": "公示大兴机场线首末班车时刻（周日大兴机场站延至23:30）及末班车前5分钟停止售检票规则。"
+        },
+        {
+          "url": "https://zdzqgw.beijing.gov.cn/zqfw/bjdxgjjc/bjdxgjjcjb/202410/t20241012_3917913.html",
+          "publisher": "北京市重点站区管理委员会（大兴机场站区）",
+          "tier": "S1",
+          "excerpt": "大兴机场线与草桥城市航站楼行李托运及交通衔接官方指引。"
+        },
+        {
+          "url": "https://www.bjdx.gov.cn/bjsdxqrmzf/zwfw/ztlm/dxqcjqgwmcqgzzt/wmcjdt/2086229/index.html",
+          "publisher": "北京市大兴区人民政府网",
+          "tier": "S1",
+          "excerpt": "介绍大兴机场航站楼24小时服务、免费休憩区及夜间过夜旅客配套保障。"
+        },
+        {
+          "url": "https://wechat.bdia.com.cn/buslist",
+          "publisher": "北京大兴国际机场官方巴士服务页面",
+          "tier": "S1",
+          "excerpt": "大兴机场市内及夜间机场巴士线路查询入口。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_storage_rate_cny",
+        "verified_hourly_lounge_rate_cny"
+      ]
+    },
+    {
+      "id": "transit240h.airport.pvg-t1-t2-s1-s2-24h-ops-and-rail",
+      "domain": "transit_hubs_240h",
+      "subtopic": "mega_airport_transit_ops",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海浦东国际机场（PVG T1/T2/S1/S2）：24小时通关、卫星厅捷运、深夜驿站与轨道末班车",
+      "title_en": "Shanghai Pudong International Airport (PVG T1/T2/S1/S2): 24h Clearance, Satellite APM, Overnight Rest, and Rail Cutoffs",
+      "summary_zh": "上海浦东国际机场（PVG）采用“T1+S1（西侧，主营东航/上航/天合联盟）”与“T2+S2（东侧，主营国航/南航/星空与寰宇一家）”双主楼+双卫星厅架构，24小时捷运单程约2.5-3分钟。浦东机场已实现国际/港澳台24小时常态化通关与离境退税，提供免费“深夜驿站”躺椅与24小时淋浴/休息舱；地铁2号线往市区末班约22:30、磁悬浮往龙阳路末班约21:42。",
+      "summary_en": "Shanghai Pudong International Airport (PVG) pairs T1 with Satellite S1 (West: China Eastern/SkyTeam) and T2 with Satellite S2 (East: Air China/China Southern/Star Alliance/oneworld) via a 24-hour APM (~2.5–3 min). PVG operates 24-hour international customs, immigration, security, and tax-refund services alongside free overnight rest zones and 24-hour showers/sleep pods. Metro Line 2 last train to downtown departs around 22:30; Maglev last train to Longyang Rd departs around 21:42.",
+      "applicability": {
+        "who": "经上海浦东国际机场（PVG）国际抵离、24h直接过境、240h过境免签或红眼过夜中转旅客",
+        "when": "国际通关与APM全天候24小时运行；轨道交通按每日首末班车运营",
+        "conditions": [
+          "所有始发旅客须在T1或T2主楼完成值机、托运、出境边检与安检后，再按登机口字母（如G/H）乘捷运赴S1/S2卫星厅",
+          "跨T1与T2陆侧换乘可经中央步行连廊或免费航站楼穿梭巴士完成"
+        ],
+        "limitations": [
+          "磁悬浮（约21:42收车）与地铁2号线（约22:30收车）停运较早，深夜到达须改乘守航夜宵巴士或出租车/网约车",
+          "T1/T2公共到达大厅人工行李寄存点具体营业起止与实时件费以现场牌示为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对航班所属航站楼（T1或T2），登机口为G/H开头时须额外预留15-20分钟搭乘卫星厅捷运（APM）与步行至远端登机口。",
+        "240小时过境免签旅客落地后先走边检临时入境许可专用区；24小时直接过境且行李直挂的旅客走国际中转空侧免检通道。",
+        "若深夜抵达且次日早班续程，可直接利用浦东机场“深夜驿站”集中休息区、免费充电与24小时淋浴设施，或入住连廊直通的机场酒店。"
+      ],
+      "actionable_steps_en": [
+        "Verify whether your airline uses T1 or T2; for satellite gates (prefix G or H), budget an extra 15–20 minutes for the APM ride and concourse walk.",
+        "For 240-hour TWOV, clear the dedicated Temporary Entry Permit desk before regular passport control; for 24-hour through-checked airside transfers, follow International Transfer signs without clearing immigration.",
+        "For overnight transits, utilize PVG's 'Late-Night Station' rest areas with loungers, 24h charging, and shower rooms, or walk directly to airport hotels linked via the central concourse."
+      ],
+      "pitfalls_or_warnings": [
+        "磁悬浮单程虽仅约8分钟，但21:42即发末班车且终点龙阳路站并非市中心（仍须换乘地铁2/7/16号线或打车）。",
+        "浦东机场T1/T2部分国际卫星厅隔离区一旦通过中转安检进入后，若临时改变主意想出关进城会非常繁琐，务必在落地后第一时间决定留在空侧还是申请240h临时入境。"
+      ],
+      "structured_facts": {
+        "iata": "PVG",
+        "active_terminals": [
+          "T1", "S1", "T2", "S2"
+        ],
+        "apm_transit_minutes": 3,
+        "apm_operates_24h": true,
+        "international_clearance_24h": true,
+        "supports_240h_twov": true,
+        "supports_24h_direct_airside_transit": true,
+        "rail_last_trains_from_pvg": {
+          "maglev_to_longyang_rd": "approx 21:42",
+          "metro_line_2_to_city": "approx 22:30",
+          "airport_link_line_to_sha_t2": "approx 22:15"
+        },
+        "overnight_rest_and_showers_available": true,
+        "luggage_storage_available": true,
+        "verified_storage_rate_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.shanghai.gov.cn/nw4411/20250630/335be4b7aa0949b1a3f3e6585c973648.html",
+          "publisher": "上海市人民政府官网",
+          "tier": "S1",
+          "excerpt": "浦东国际机场24小时常态化国际通关、安检、离境退税与夜间中转服务官方通报。"
+        },
+        {
+          "url": "https://www.pudong.gov.cn/rmt_pdxw/20250701/809823.html",
+          "publisher": "上海市浦东新区人民政府网",
+          "tier": "S1",
+          "excerpt": "详述浦东机场“深夜驿站”免费过夜休息区、休息舱、24小时淋浴及全天候通关保障。"
+        },
+        {
+          "url": "https://sh.chinadaily.com.cn/a/201909/09/WS5d75f9bea31099ab995dece9.html",
+          "publisher": "中国日报上海频道（S2）",
+          "tier": "S2",
+          "excerpt": "说明T1+S1与T2+S2卫星厅航司分工与捷运衔接格局。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n794014/n794021/c1624329/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "确认上海浦东国际机场实施24小时直接过境免办边检手续。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_storage_rate_cny"
+      ]
+    },
+    {
+      "id": "transit240h.airport.sha-hongqiao-and-shanghai-airport-link",
+      "domain": "transit_hubs_240h",
+      "subtopic": "mega_airport_transit_ops",
+      "cities": [
+        "shanghai"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "上海虹桥国际机场（SHA T1/T2）与市域机场线（40分钟直达浦东PVG）转机实操",
+      "title_en": "Shanghai Hongqiao International Airport (SHA T1/T2) and the 40-Minute Shanghai Airport Link Line to Pudong (PVG)",
+      "summary_zh": "上海虹桥国际机场（SHA）由T1承办国际及港澳台航班、T2承办国内航班（紧邻虹桥高铁站），属于240小时过境免签口岸。已开通的上海轨道交通市域机场线（机场联络线）最高时速160公里，实现虹桥T2与浦东T1/T2之间40分钟直达（全程26元、约15分钟一班，末班约虹桥22:00/浦东22:15），彻底重塑上海两场跨场转机效率。",
+      "summary_en": "Shanghai Hongqiao International Airport (SHA) handles international and HK/Macau/Taiwan flights at T1 and domestic flights at T2 (adjacent to Hongqiao Railway Station), and is an official 240-hour visa-free transit port. The Shanghai Suburban Railway Airport Link Line connects Hongqiao T2 and Pudong T1/T2 in 40 minutes (26 CNY, ~15-minute intervals, last trains ~22:00 from SHA T2 / ~22:15 from PVG), transforming cross-airport transfers.",
+      "applicability": {
+        "who": "经上海虹桥机场（SHA）国际入境、国内换乘高铁或进行PVG<->SHA两场转机的旅客",
+        "when": "2025-2026年市域机场线常态化运行（末班车约22:00-22:15）",
+        "conditions": [
+          "虹桥国际航班在T1起降，而市域机场线与高铁站在T2/虹桥火车站侧，T1与T2间须乘地铁10号线（1站）或免费摆渡车衔接",
+          "SHA不属于19个24小时免边检直接过境机场，且跨场转机须具备合法入境资格（如30天免签/240h TWOV/签证）"
+        ],
+        "limitations": [
+          "虹桥T1出发大厅5号门对面官方行李寄存点营业时间约为07:00-20:30（非24小时），晚间寄存须改去虹桥火车站",
+          "地铁2号线常规末班约22:05（周五/六有定点加班车）、10号线常规末班约22:34（周五/六延时至次日00:42左右）"
+        ]
+      },
+      "actionable_steps_zh": [
+        "若执行PVG<->SHA两场转机（例如浦东国际落地转虹桥T1日韩/港澳台航班或转虹桥高铁），在06:00-22:00时段优先搭乘市域机场线（40分钟、26元），比传统地铁2号线（逾90分钟）节省近一小时。",
+        "若从虹桥T1国际到达后去乘市域机场线或高铁，先下至地铁10号线“虹桥1号航站楼站”坐1站至“虹桥2号航站楼站”或2站至“虹桥火车站”，或乘机场免费穿梭巴士。",
+        "在虹桥T1寄存行李时留意20:30截柜时间（服务电话021-22344553），所有寄存物须凭护照登记并通过X光安检。"
+      ],
+      "actionable_steps_en": [
+        "For PVG <-> SHA transfers between 06:00 and 22:00, take the Suburban Airport Link Line (40 minutes, 26 CNY) between Pudong T1/T2 and Hongqiao T2 instead of the 90+ minute Metro Line 2 ride.",
+        "When transferring from SHA T1 (international) to the Airport Link Line or Hongqiao Railway Station, ride Metro Line 10 one stop to Hongqiao Terminal 2 (or two stops to Hongqiao Railway Station), or take the free inter-terminal shuttle.",
+        "Note SHA T1 luggage storage (opposite Departure Gate 5, tel 021-22344553) operates roughly 07:00–20:30 with passport registration and X-ray screening; late-night travelers should use Hongqiao Railway Station storage instead."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在虹桥T1与T2之间尝试徒步——两座航站楼分处跑道两侧，无法直接步行互通。",
+        "使用市域机场线衔接PVG<->SHA航班时，仍须叠加边检、取行李、T1<->T2接驳及值机截载时间，两场转机建议最少预留4.5-5小时。"
+      ],
+      "structured_facts": {
+        "iata": "SHA",
+        "international_terminal": "T1",
+        "domestic_terminal": "T2",
+        "supports_240h_twov": true,
+        "supports_24h_direct_airside_transit": false,
+        "airport_link_line_to_pvg": {
+          "stations": "Hongqiao T2 <-> Pudong T1 & T2",
+          "travel_time_minutes": 40,
+          "full_fare_cny": 26,
+          "headway_minutes": 15,
+          "last_train_from_sha_t2": "approx 22:00",
+          "last_train_from_pvg": "approx 22:15"
+        },
+        "t1_luggage_storage": {
+          "location": "Opposite Departure Gate 5, T1",
+          "hours": "07:00-20:30",
+          "phone": "021-22344553",
+          "verified_rate_cny": null
+        },
+        "metro_last_trains_note": "Line 10 regular ~22:34 (Fri/Sat extended ~00:42); Line 2 regular ~22:05 from T2 (Fri/Sat extra trains up to 00:00); gates close 3 min prior",
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.shhqcbd.gov.cn/ywdt/mtjj/627749048553541.html",
+          "publisher": "上海虹桥国际中央商务区管委会官网",
+          "tier": "S1",
+          "excerpt": "市域机场线设计时速160公里，虹桥T2至浦东T1/T2全程40分钟内直达，票价26元。"
+        },
+        {
+          "url": "https://www.jfdaily.com/news/detail?id=836631",
+          "publisher": "解放日报·上观新闻（S2）",
+          "tier": "S2",
+          "excerpt": "列明上海虹桥机场T1出发大厅5号门对面行李寄存点（07:00-20:30，电话021-22344553）与护照登记安检要求。"
+        },
+        {
+          "url": "https://www.shhk.gov.cn/xwzx/002008/002008040/20231016/725e358d-dda2-4d5b-ab3f-03d5469e4c84.html",
+          "publisher": "上海市虹口区人民政府网",
+          "tier": "S1",
+          "excerpt": "说明上海地铁2号线虹桥枢纽周末及高峰夜间定点加班车安排。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741577/c1731205/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "确认上海虹桥国际机场为240小时过境免签适用口岸。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "t1_luggage_storage.verified_rate_cny"
+      ]
+    },
+    {
+      "id": "transit240h.airport.can-baiyun-t3-opened-t1-closed-2026",
+      "domain": "transit_hubs_240h",
+      "subtopic": "mega_airport_transit_ops",
+      "cities": [
+        "guangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "广州白云国际机场（CAN）2026重大格局：T3投运、T1已于2026年5月停用改造、T2/T3换乘与交通避坑",
+      "title_en": "Guangzhou Baiyun International Airport (CAN) 2026 Status: T3 Open, T1 Closed for Renovation (May 2026), and T2/T3 Transfer Guide",
+      "summary_zh": "广州白云机场T3航站楼与第五跑道已于2025年10月30日正式投运，服役逾二十年的T1航站楼已于2026年5月7日凌晨2时起全面对旅客关闭改造，原T1配套的地铁3号线机场南站及广东城际白云机场南站同步暂停客运！目前白云机场由T2与T3协同运营（国际及地区航班分布在T2与T3）；重要提醒：T3目前无直达地铁，需乘东环城际（白云机场东站）或经高增地铁站换乘空港2线支线接驳。",
+      "summary_en": "Guangzhou Baiyun International Airport (CAN) opened Terminal 3 and its 5th runway on October 30, 2025, and permanently CLOSED Terminal 1 to passengers at 02:00 on May 7, 2026 for full renovation — simultaneously suspending passenger service at Metro Line 3 'Airport South' and Intercity 'Baiyun Airport South (T1)'. CAN now operates T2 and T3 jointly (both handling international flights). Crucially, T3 has NO direct metro station; connect via East Ring Intercity (Baiyun Airport East) or take Airport Bus Branch 2 from Gaozeng Metro Station (Line 3/9).",
+      "applicability": {
+        "who": "2026年及以后经广州白云国际机场（CAN）起降、国际中转或240小时过境免签的旅客",
+        "when": "T3自2025年10月30日投运；T1自2026年5月7日02:00起关闭改造（2026年12月现行状态）",
+        "conditions": [
+          "CAN支持24小时直接过境免办边检手续及57国240小时过境免签（广东全域+跨24省）",
+          "T2与T3之间由24小时免费穿梭巴士（T2出发层42号门 <-> T3出发层62号门，单程约25-40分钟）及广州东环城际（白云机场北 <-> 白云机场东）衔接"
+        ],
+        "limitations": [
+          "所有2025年前旧攻略提及的“T1到达/机场南地铁站”均已彻底失效！",
+          "T2对应地铁3号线机场北站末班往体育西路约23:15；从T3进城若转地铁须先乘约12-15分钟接驳公交至高增站，深夜极易错过地铁末班车",
+          "T2/T3具体各国际航司动态分配及寄存实时价目须以起飞前电子客票与机场公告为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "出发前通过航司官方App确认起降航站楼是T2还是T3（东航、上航、国航、深航、海航及多家国际航司已陆续转场至T3，T3国际值机区主要位于G/H/K岛），绝不可凭老经验前往已关闭的T1。",
+        "前往T2乘地铁3号线至“机场北站”（往市区末班约23:15）；前往T3优先乘广东城际至“白云机场东站（T3）”，或乘地铁3/9号线至“高增站”B口换乘空港2线支线（约12-15分钟）直达T3交通中心。",
+        "如需在T2与T3之间跨楼转机，凭机票/登机牌至T2出发层42号门或T3出发层62号门乘24小时免费摆渡车（高峰约10分钟一班，单程需预留30-40分钟），或换乘东环城际。",
+        "240小时过境免签及24小时直接过境旅客按所抵航站楼（T2或T3）边检国际中转标识办理。"
+      ],
+      "actionable_steps_en": [
+        "Verify on your airline app whether your flight operates from T2 or T3 (T3 handles multiple relocated carriers with international check-in zones at Islands G/H/K); never head to the closed T1.",
+        "For T2, use Metro Line 3 'Airport North Station' (last train toward Tiyu Xilu ~23:15). For T3, take Intercity Rail to 'Baiyun Airport East (T3)' or transfer at Metro Line 3/9 'Gaozeng Station' (Exit B) to Airport Bus Branch 2 (~12–15 min).",
+        "For T2 <-> T3 transfers, board the free 24-hour inter-terminal shuttle at T2 Departure Gate 42 or T3 Departure Gate 62 (10–30 min frequency; allow 30–40 min ride time), or ride the East Ring Intercity Rail between Airport North and Airport East.",
+        "Follow international transfer or 240h TWOV inspection signs inside your arrival terminal (T2 or T3)."
+      ],
+      "pitfalls_or_warnings": [
+        "最高频2026坑点：仍按旧地图坐地铁去“机场南（T1）”会发现列车不停站通过且T1已关闭！必须改在“机场北（T2）”或“高增站换乘接驳车（T3）”下车。",
+        "T2与T3相距远、地面摆渡车耗时25-40分钟，跨T2/T3国际转机务必预留至少4小时，且不可按纯空侧短时中转估算。"
+      ],
+      "structured_facts": {
+        "iata": "CAN",
+        "t3_opened_date": "2025-10-30",
+        "t1_closed_for_renovation_date": "2026-05-07",
+        "active_terminals_2026": [
+          "T2",
+          "T3"
+        ],
+        "suspended_stations_2026": [
+          "Metro Line 3 Airport South (机场南站)",
+          "Intercity Baiyun Airport South T1 (白云机场南站)"
+        ],
+        "t3_direct_metro_available": false,
+        "t3_rail_and_bus_access": [
+          "Guangzhou East Ring Intercity: Baiyun Airport East Station (T3)",
+          "Metro Line 3/9 Gaozeng Station Exit B + Airport Branch Bus 2 (~12-15 min)"
+        ],
+        "t2_metro_last_train_line3": "23:15 (Airport North -> Tiyu Xilu)",
+        "inter_terminal_shuttle": {
+          "route": "T2 Departure Gate 42 <-> T3 Departure Gate 62",
+          "operates_24h": true,
+          "ride_time_minutes_range": "25-40"
+        },
+        "supports_240h_twov": true,
+        "supports_24h_direct_airside_transit": true,
+        "hainan_24h_transfer_via_can_effective_date": "2027-02-01",
+        "verified_storage_rate_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_10801760.html",
+          "publisher": "广州市人民政府官网",
+          "tier": "S1",
+          "excerpt": "官方发布白云机场T1航站楼关闭改造后地面交通调整与24小时免费跨区取车/接驳保障措施。"
+        },
+        {
+          "url": "https://www.gz.gov.cn/zwfw/zxfw/jtfw/content/post_10798042.html",
+          "publisher": "广州市人民政府官网",
+          "tier": "S1",
+          "excerpt": "广州白云机场T3航站楼城际铁路（白云机场东站）及地铁接驳指引。"
+        },
+        {
+          "url": "https://www.cnbayarea.org.cn/homepage/ttdt/content/post_1309068.html",
+          "publisher": "粤港澳大湾区门户网（广东省政府官方）",
+          "tier": "S1",
+          "excerpt": "确认广州白云国际机场三期扩建T3航站楼及第五跑道于2025年10月30日正式投运。"
+        },
+        {
+          "url": "https://news.southcn.com/node_d584463ce4/8d8390b39b.shtml",
+          "publisher": "南方网（广东省官媒，S2）",
+          "tier": "S2",
+          "excerpt": "报道白云机场T1航站楼自2026年5月7日凌晨2时起关闭改造，原T1航司全部清空转场至T2/T3。"
+        },
+        {
+          "url": "https://global.ceair.com/global/static/Announcement/AnnouncementMessage/chinaeasternnewstest/202511/t20251103_29188.html",
+          "publisher": "中国东方航空官方公告（S2）",
+          "tier": "S2",
+          "excerpt": "东航等首批航司转场至广州白云机场T3航站楼运行的正式乘机提示。"
+        }
+      ],
+      "conflicts": [
+        "大量2025年前攻略仍标注广州白云国际航班在T1/T2且T1通地铁机场南站；截至2026年12月，T1已于2026年5月7日全面关闭改造，白云机场现行仅运行T2与T3。"
+      ],
+      "needs_recheck_fields": [
+        "verified_storage_rate_cny"
+      ]
+    },
+    {
+      "id": "transit240h.airport.szx-baoan-t3-satellite-and-line11",
+      "domain": "transit_hubs_240h",
+      "subtopic": "mega_airport_transit_ops",
+      "cities": [
+        "shenzhen"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "深圳宝安国际机场（SZX）：T3+卫星厅、240h免签、11号线午夜末班车与过夜休息区",
+      "title_en": "Shenzhen Bao'an International Airport (SZX): T3 & Satellite Concourse, 240h Transit, Midnight Metro Line 11, and Overnight Zone",
+      "summary_zh": "深圳宝安国际机场（SZX）支持24小时直接过境免办边检手续与57国240小时过境免签（广东全域+跨24省）。深圳地铁11号线机场快线末班车延至午夜约00:02（往福田/岗厦北方向），为国内末班最晚的机场快轨之一；T3四层1号门A岛尾官方行李寄存提供首小时免费，到达大厅23:00-06:00开放专属过夜休息区。",
+      "summary_en": "Shenzhen Bao'an International Airport (SZX) supports 24-hour direct airside transit and 240-hour visa-free transit. Metro Line 11 Express operates until ~00:02 toward downtown Futian/Gangxia North — among China's latest airport rail links. Official luggage storage at T3 Level 4 Gate 1 (rear of Island A) offers the first hour free, and an official overnight rest zone operates in the arrival hall from 23:00 to 06:00.",
+      "applicability": {
+        "who": "经深圳宝安国际机场（SZX）国际中转、240小时过境免签或深夜抵深的旅客",
+        "when": "全年常规运营（节假日地铁11号线可能进一步延时）",
+        "conditions": [
+          "卫星厅通过捷运系统（APM）与T3主楼相连，须在T3完成全部值机与边检安检",
+          "卫星厅通常在当日航班结束后关闭清场，不适合深夜长时间过夜"
+        ],
+        "limitations": [
+          "行李寄存不接收现金、易碎品、保密文件及贵重电子设备，超出首小时后的分档计费以现场为准",
+          "机场码头直通香港机场/澳门的跨境船班须与登机时间核对截载窗口"
+        ]
+      },
+      "actionable_steps_zh": [
+        "国际到达后按“240-Hour Visa-Free Transit / 临时入境许可申请专区”标牌办理临时入境许可；24小时直转且行李直挂旅客走国际中转免检通道。",
+        "深夜落地优先搭乘地铁11号线机场站（往岗厦北/福田方向末班约00:02，往碧头方向约00:00），快捷直达南山与福田中心区。",
+        "短时寄存行李前往T3航站楼4层出发大厅1号门A岛尾官方商务中心寄存处（享首小时免费）。",
+        "需在机场过夜时留在T3主楼到达大厅官方过夜旅客休息区（23:00-次日06:00开放，配沙发与充电口），切勿滞留卫星厅。"
+      ],
+      "actionable_steps_en": [
+        "Follow signs to the dedicated 240-hour Temporary Entry Permit area upon international arrival, or use the airside International Transfer channel for through-checked 24-hour connections.",
+        "Take Metro Line 11 from Airport Station (last train ~00:02 toward Gangxia North/Futian, ~00:00 toward Bitou) for fast late-night downtown access.",
+        "Drop bags at the official luggage storage counter inside the Business Center behind Island A, Gate 1, Level 4 of T3 (first hour free).",
+        "Stay in T3's official Arrival Hall overnight rest lounge (23:00–06:00, sofas and power outlets) rather than the Satellite Concourse, which closes after final departures."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在卫星厅空侧过夜——航班结束后卫星厅将按运营规定管控清场。",
+        "地铁11号线虽分普通车厢与商务车厢（商务车厢需额外在站台核验扣费），误入商务车厢未补票将被罚款，请留意站台门“商务车厢/Business Class”标牌。"
+      ],
+      "structured_facts": {
+        "iata": "SZX",
+        "active_terminals": [
+          "T3",
+          "Satellite Concourse (APM-linked)"
+        ],
+        "supports_240h_twov": true,
+        "supports_24h_direct_airside_transit": true,
+        "rail_link": "Shenzhen Metro Line 11 (Airport Express)",
+        "rail_last_train_from_airport": {
+          "toward_gangxia_north_downtown": "approx 00:02",
+          "toward_bitou": "approx 00:00"
+        },
+        "official_luggage_storage": {
+          "location": "T3 Level 4 Departure Hall, Gate 1, rear of Island A",
+          "first_hour_free": true,
+          "verified_daily_rate_cny": null
+        },
+        "official_overnight_rest_zone": {
+          "location": "T3 Arrival Hall",
+          "hours": "23:00-06:00",
+          "satellite_concourse_overnight_allowed": false
+        },
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://ka.sz.gov.cn/gzcy/ywzsk/tgzy/content/post_12152387.html",
+          "publisher": "深圳市人民政府口岸办公室",
+          "tier": "S1",
+          "excerpt": "确认深圳宝安国际机场口岸为240小时过境免签指定入境口岸及通关指引。"
+        },
+        {
+          "url": "https://jtys.sz.gov.cn/ydmh/jtcx/sjcx/jcgk/content/post_8527070.html",
+          "publisher": "深圳市交通运输局官网",
+          "tier": "S1",
+          "excerpt": "深圳宝安国际机场地铁11号线与地面交通衔接官方说明。"
+        },
+        {
+          "url": "https://www.szairport.com/szairport/blss/202008/cb582e6c448747baa95797085dcf4d45.shtml",
+          "publisher": "深圳宝安国际机场官网",
+          "tier": "S1",
+          "excerpt": "列明T3航站楼四层1号门A岛尾官方行李寄存位置与违禁/贵重物品寄存限制。"
+        },
+        {
+          "url": "https://www.szairport.com/szairport/fwcn/fwcn.shtml",
+          "publisher": "深圳宝安国际机场官网",
+          "tier": "S1",
+          "excerpt": "公示深圳机场便民服务承诺，含到达大厅23:00-06:00过夜休息区与卫星厅服务设施。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "official_luggage_storage.verified_daily_rate_cny"
+      ]
+    },
+    {
+      "id": "transit240h.airport.tfu-tianfu-t1-t2-and-line18",
+      "domain": "transit_hubs_240h",
+      "subtopic": "mega_airport_transit_ops",
+      "cities": [
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "成都天府国际机场（TFU T1/T2）：国际转机、18号线33分钟直达车与24h免费国际中转休息室",
+      "title_en": "Chengdu Tianfu International Airport (TFU T1/T2): 240h/24h Transit, 33-Min Metro Line 18 Direct Express, and 24h Free International Lounge",
+      "summary_zh": "成都天府国际机场（TFU）由T1承办国际及港澳台航班、T2承办国内航班，两楼由综合交通换乘中心（GTC）无缝相连。TFU同时支持24小时直接过境免办边检手续及57国240小时过境免签（限四川省成都等11市及跨24省）；地铁18号线直达车约33分钟抵成都火车南站（全线运营06:00-23:30）；T1国际隔离区115号登机口旁设有24小时免费国际中转休息室与淋浴间。",
+      "summary_en": "Chengdu Tianfu International Airport (TFU) assigns T1 to international/regional flights and T2 to domestic flights, connected via the central GTC. TFU supports both 24-hour direct airside transit and 240-hour TWOV (11 designated Sichuan cities plus cross-province travel). Metro Line 18 nonstop direct trains reach Chengdu South Railway Station in ~33 minutes (service 06:00–23:30), and T1 Gate 115 offers a 24-hour free airside international transit lounge with showers.",
+      "applicability": {
+        "who": "经成都天府国际机场（TFU）国际抵离、过境转机或过夜候机的旅客",
+        "when": "全年常规运营（地铁18号线首末班车06:00-23:30）",
+        "conditions": [
+          "240小时过境免签在四川省内仅限成都、自贡、泸州、德阳、遂宁、内江、乐山、宜宾、雅安、眉山、资阳11市（不含阿坝/九寨沟与甘孜）",
+          "T1国际中转休息室面向符合条件的中转旅客（如48小时内转机）免费开放"
+        ],
+        "limitations": [
+          "天府机场距成都市区约50-60公里，23:30地铁收车后打车进城费用较高且耗时约1小时",
+          "成都另有双流国际机场（CTU，距市区更近、主要执飞国内干线），订票务必核对机场代码TFU与CTU"
+        ]
+      },
+      "actionable_steps_zh": [
+        "国际抵港在T1办理240h临时入境许可或走24h直转通道；如衔接T2国内航班，须在T1入境取行李后步行经GTC前往T2重新值机托运。",
+        "进城首选GTC地下层地铁18号线（天府机场1号2号航站楼站），优先选乘“直达车”（约33分钟直达火车南站，常规07:00-23:00整点发车，具体以站内屏显为准）。",
+        "国际转国际或国内转国际符合条件旅客可直接使用T1隔离区115号登机口旁24小时免费国际中转休息室（含淋浴与休憩区）；次日早班国内旅客亦可在前晚19:00-次日00:30于T2办理提前值机并在安检内外过夜休息区候机。"
+      ],
+      "actionable_steps_en": [
+        "Clear 240h TWOV or 24h airside transfer inside T1; for international-to-domestic connections into T2, clear immigration, claim bags in T1, and walk via the central GTC to T2 check-in.",
+        "Take Metro Line 18 from the underground GTC station (Terminal 1 & 2 Station), aiming for the nonstop Direct Express train (~33 minutes to Chengdu South Railway Station; check station displays for exact hourly departures).",
+        "Eligible international transit passengers can use the free 24-hour International Transit Lounge near Gate 115 in T1 (with showers); overnight domestic passengers can also use T2's early check-in (19:00–00:30) and rest zones."
+      ],
+      "pitfalls_or_warnings": [
+        "极易混淆：成都天府（TFU）与成都双流（CTU）相距约60公里以上（可乘地铁19号线直连，但加上安检取行李仍需逾2小时），切勿误买“TFU到、CTU走”的紧衔接转机票！",
+        "持240h过境免签从TFU入境不可前往九寨沟（阿坝州）或稻城亚丁（甘孜州），两地均不在四川11市允许范围内。"
+      ],
+      "structured_facts": {
+        "iata": "TFU",
+        "international_terminal": "T1",
+        "domestic_terminal": "T2",
+        "supports_240h_twov": true,
+        "supports_24h_direct_airside_transit": true,
+        "sichuan_240h_allowed_cities_count": 11,
+        "rail_link": "Chengdu Metro Line 18 (Direct Express + Local) & Line 19 (to CTU)",
+        "line18_direct_express_minutes": 33,
+        "line18_operating_hours": "06:00-23:30",
+        "free_airside_intl_transit_lounge": "T1 Gate 115 (24h, showers)",
+        "luggage_storage_available": true,
+        "verified_storage_rate_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n794014/n794021/c1624329/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "确认成都天府国际机场实施24小时直接过境免办边检手续。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1688948/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "成都天府国际机场口岸适用240小时过境免签政策。"
+        },
+        {
+          "url": "https://sichuan.scol.com.cn/ggxw/202401/82445642.html",
+          "publisher": "四川在线（省级官媒，S2）",
+          "tier": "S2",
+          "excerpt": "报道成都天府国际机场24小时直接过境免办边检手续与中转流程。"
+        },
+        {
+          "url": "https://sichuan.scol.com.cn/ggxw/202306/58923263.html",
+          "publisher": "四川在线（省级官媒，S2）",
+          "tier": "S2",
+          "excerpt": "详述天府机场过夜旅客提前候机值机时段、免费休息区与行李寄存保障。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_storage_rate_cny"
+      ]
+    },
+    {
+      "id": "transit240h.airport.hgh-xiaoshan-t4-intl-and-line19",
+      "domain": "transit_hubs_240h",
+      "subtopic": "mega_airport_transit_ops",
+      "cities": [
+        "hangzhou"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "杭州萧山国际机场（HGH T4）：国际转机、19号线机场快线、T4寄存与24小时免费淋浴/过夜区",
+      "title_en": "Hangzhou Xiaoshan International Airport (HGH T4): International Transit, Metro Line 19 Express, Luggage Storage, and Free 24h Showers",
+      "summary_zh": "杭州萧山国际机场（HGH）国际及港澳台航班集中于T4航站楼，支持24小时直接过境免办边检手续及57国240小时过境免签（浙江全省+跨24省）。地下B2层交通中心直通地铁1/7/19号线（机场快线19号线往火车西站末班约23:14、1号线约22:30，提前5分钟停闸）；T4提供24小时免费热水淋浴房，T3-T4连廊22:00-09:00设免费过夜休息区。",
+      "summary_en": "Hangzhou Xiaoshan International Airport (HGH) centralizes international and HK/Macau/Taiwan flights in Terminal 4, supporting both 24-hour direct airside transit and 240-hour TWOV (Zhejiang province-wide plus cross-province travel). The B2 transit center connects Metro Lines 1, 7, and 19 Express (Line 19 toward West Railway Station last train ~23:14; Line 1 ~22:30; gates close 5 minutes prior). T4 offers 24-hour free hot showers and a free overnight lounge in the T3–T4 corridor (22:00–09:00).",
+      "applicability": {
+        "who": "经杭州萧山国际机场（HGH T4）国际抵离、长三角跨城中转或过夜候机的旅客",
+        "when": "全年常规运营（T4寄存06:30-23:00；过夜区22:00-09:00）",
+        "conditions": [
+          "国际及地区航班统一在T4航站楼办理边检与海关手续",
+          "地铁闸机在末班车发车前5分钟停止刷卡入闸"
+        ],
+        "limitations": [
+          "T4官方人工行李寄存点（出发大厅Q岛后方及国际到达北侧）营业时间为06:30-23:00，非24小时开放，深夜抵离无法取存",
+          "深夜超过23:10出关后地铁19号线往西站方向通常已停运，须改乘机场大巴或出租车"
+        ]
+      },
+      "actionable_steps_zh": [
+        "在T4完成240小时临时入境许可或24小时直接过境手续后，前往B2层交通中心换乘地铁19号线机场快线（直达杭州东站/西湖文化广场/杭州西站，常规往西站末班约23:14）。",
+        "需寄存行李时留意06:30-23:00营业窗口（T4出发厅Q岛后方或国际到达北侧；官方咨询电话0571-83837005 / 0571-56160880）。",
+        "过夜转机可前往T3航站楼H值机岛与T4国际到达出口间连廊（近T4端）的免费过夜休息区（22:00-次日09:00开放），T4隔离区内另配有24小时免费热水淋浴房。"
+      ],
+      "actionable_steps_en": [
+        "After clearing immigration or 240h TWOV at T4, head to the B2 transport center for Metro Line 19 Airport Express (fast link to Hangzhou East/West Railway Stations; last train toward West Station ~23:14, enter gates at least 5 minutes early).",
+        "Use T4 luggage storage behind Island Q (Departures) or north of International Arrivals during 06:30–23:00 (official phones: 0571-83837005 / 0571-56160880).",
+        "For overnight stays, use the free overnight lounge in the corridor between T3 Island H and T4 International Arrivals (22:00–09:00), and T4 airside 24-hour free hot shower rooms."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在23:00以后指望在T4寄存点取件——若航班延误至23:00后，须提前确认次日06:30取件计划或避免寄存。",
+        "杭州地铁末班前5分钟即锁闸机，赶19号线末班车至少提前10分钟到达B2层进站口。"
+      ],
+      "structured_facts": {
+        "iata": "HGH",
+        "international_terminal": "T4",
+        "supports_240h_twov": true,
+        "supports_24h_direct_airside_transit": true,
+        "rail_links": [
+          "Metro Line 19 (Airport Express)",
+          "Metro Line 1",
+          "Metro Line 7"
+        ],
+        "rail_last_trains": {
+          "line_19_toward_west_station": "approx 23:14",
+          "line_1_toward_xianghu": "approx 22:30",
+          "gate_close_before_departure_minutes": 5
+        },
+        "t4_luggage_storage": {
+          "locations": [
+            "T4 Departure Hall behind Island Q",
+            "T4 International/Regional Arrivals North"
+          ],
+          "hours": "06:30-23:00",
+          "phones": [
+            "0571-83837005",
+            "0571-56160880"
+          ],
+          "verified_rate_cny": null
+        },
+        "free_overnight_zone": "T3 Island H to T4 Intl Arrivals corridor (22:00-09:00)",
+        "free_24h_showers_t4_airside": true,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hzairport.com/mobile/ride/service.html",
+          "publisher": "杭州萧山国际机场官网",
+          "tier": "S1",
+          "excerpt": "官方公示T4行李寄存（06:30-23:00、服务电话）与T3-T4连廊22:00-09:00免费过夜休息区。"
+        },
+        {
+          "url": "https://www.hzairport.com/guide/subway.html",
+          "publisher": "杭州萧山国际机场官网",
+          "tier": "S1",
+          "excerpt": "公示萧山国际机场地铁1号线末班车参考时间与末班前5分钟停止入闸提示。"
+        },
+        {
+          "url": "https://www.hzairport.com/en/guide/metro.html",
+          "publisher": "Hangzhou Xiaoshan International Airport Official English Portal",
+          "tier": "S1",
+          "excerpt": "Official Metro Line 19 Airport Express last-train guidance and B2 transit connections."
+        },
+        {
+          "url": "https://zhelifei-oss.zjairports.com/ad-serving/1661761037554/p/705/index.html",
+          "publisher": "浙江省机场集团官方服务页",
+          "tier": "S1",
+          "excerpt": "萧山机场地铁站整体开关站时段与1/7/19号线接入说明。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "t4_luggage_storage.verified_rate_cny"
+      ]
+    },
+    {
+      "id": "transit240h.airport.xiy-xianyang-t5-international-hub-2025",
+      "domain": "transit_hubs_240h",
+      "subtopic": "mega_airport_transit_ops",
+      "cities": [
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "西安咸阳国际机场（XIY T5）2025-2026新格局：全部国际航班已迁入T5、一次过检与140米换地铁",
+      "title_en": "Xi'an Xianyang International Airport (XIY T5) 2025–2026 Hub Guide: All International Flights in T5, One-Stop Inspection, and Direct GTC Metro",
+      "summary_zh": "西安咸阳国际机场T5航站楼（建筑面积70.55万平方米，中国首座以T5命名的航站楼）已于2025年2月20日正式投运，所有国际及港澳台地区航班已全面转场至T5运行（东航、上航、中联航及后续2025年底南航国内航班亦整体入驻T5）。T5采用“海关+安检一次过检”并无缝衔接东侧综合交通枢纽（步行约140米达地铁、约300米达城际铁路），同时支持24小时直接过境免办边检手续与57国240小时过境免签（陕西全省范围）。",
+      "summary_en": "Xi'an Xianyang International Airport's Terminal 5 (705,500 sqm, China's first T5) opened on February 20, 2025, relocating ALL international and HK/Macau/Taiwan flights into T5 (alongside China Eastern and later China Southern domestic operations). T5 features combined Customs + Security 'one-stop inspection', a seamlessly linked GTC (~140m walk to Metro, ~300m to intercity rail), 24-hour direct airside transit, and 240-hour TWOV covering all of Shaanxi Province.",
+      "applicability": {
+        "who": "2025年2月20日及以后经西安咸阳国际机场（XIY）进出港的国际旅客、中转旅客与国内转国际旅客",
+        "when": "T5自2025年2月20日投运，2026年持续运行",
+        "conditions": [
+          "全部国际及港澳台航班均在T5航站楼起降，采用双层出发/双层到达同层组织模式",
+          "240小时过境免签在陕西已扩大至陕西省全省行政区域，可跨24省旅行"
+        ],
+        "limitations": [
+          "部分未转场至T5的国内航空公司仍在T2/T3运营，跨T5与T2/T3中转需搭乘陆侧航站楼摆渡车并预留额外转场时间",
+          "T5具体地铁14号线末班车实时时刻与T5行李寄存价目以西安咸阳机场及西安地铁当日公示为准"
+        ]
+      },
+      "actionable_steps_zh": [
+        "所有搭乘国际或港澳台航班抵离西安的旅客请直接前往T5航站楼，切勿再按2025年前老印象前往T3国际区。",
+        "出境出发时体验T5国际联检区“海关+安检一次过检”流程；240小时过境免签旅客在T5国际到达边检专窗办理临时入境许可。",
+        "到达T5后步行约140米直达东侧综合交通枢纽（GTC）搭乘地铁14号线进城（往西安北站换乘2/4号线），或步行约300米换乘城际铁路。",
+        "若行程为“T5国际到达转T2/T3其他航司国内航班”，务必核对机票航站楼并预留至少3小时办理入境取行李与跨楼换乘。"
+      ],
+      "actionable_steps_en": [
+        "Head directly to Terminal 5 for all international and HK/Macau/Taiwan flights at XIY — do not follow outdated pre-2025 instructions pointing to T3.",
+        "Use T5's combined Customs + Security one-stop inspection on departure, and the dedicated T5 240-hour TWOV immigration counter upon arrival.",
+        "Walk ~140m to the east-side GTC for Metro access into Xi'an (connecting to Xi'an North Railway Station) or ~300m for intercity rail.",
+        "When connecting between an international flight at T5 and a domestic flight operated by a carrier remaining at T2/T3, budget at least 3 hours for immigration, baggage claim, and inter-terminal ground transfer."
+      ],
+      "pitfalls_or_warnings": [
+        "过时地图与旧攻略仍标注“西安国际航班在T3”，自2025年2月20日起已全部迁入T5，走错航站楼将导致严重误机风险。",
+        "T5体量超过原T1+T2+T3之和，内部步行距离长，建议国际出发至少提前3小时抵达T5。"
+      ],
+      "structured_facts": {
+        "iata": "XIY",
+        "t5_opened_date": "2025-02-20",
+        "t5_floor_area_sqm": 705500,
+        "all_international_flights_in_t5": true,
+        "one_stop_customs_security_inspection": true,
+        "supports_240h_twov": true,
+        "shaanxi_240h_scope": "Shaanxi Province-wide",
+        "supports_24h_direct_airside_transit": true,
+        "gtc_walk_distance_metro_meters": 140,
+        "gtc_walk_distance_intercity_meters": 300,
+        "verified_metro14_last_train_t5": null,
+        "verified_t5_storage_rate_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.shx.chinanews.com.cn/news/2025/0221/103950.html",
+          "publisher": "中新网陕西（官方通讯社，S2）",
+          "tier": "S2",
+          "excerpt": "报道西安咸阳国际机场T5航站楼于2025年2月20日正式投运，全部国际及港澳台航班同步转场至T5。"
+        },
+        {
+          "url": "https://www.csair.com/mcms/mcmsNewSite/zh/cn/build/index.html?page=xiytet",
+          "publisher": "中国南方航空官方专题（S2）",
+          "tier": "S2",
+          "excerpt": "确认2025年底南航国内航班陆续整体转场入驻西安咸阳机场T5航站楼运行。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n794014/n794021/c1624329/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "确认西安咸阳国际机场实施24小时直接过境免办边检手续。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n897453/c1688948/content.html",
+          "publisher": "国家移民管理局官网（NIA）",
+          "tier": "S1",
+          "excerpt": "确认西安咸阳国际机场口岸适用240小时过境免签并扩大至陕西省全省。"
+        }
+      ],
+      "conflicts": [
+        "2025年前资料标注西安国际航班在T3航站楼；自2025年2月20日起已全面迁至T5航站楼。"
+      ],
+      "needs_recheck_fields": [
+        "verified_metro14_last_train_t5",
+        "verified_t5_storage_rate_cny"
+      ]
+    },
+    {
+      "id": "transit240h.airport.ckg-jiangbei-t3a-t3b-and-24h-direct",
+      "domain": "transit_hubs_240h",
+      "subtopic": "mega_airport_transit_ops",
+      "cities": [
+        "chongqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "重庆江北国际机场（CKG T3A/T3B）：2025年4月T3B卫星厅投运、11月新增24h直接过境与10号线末班车",
+      "title_en": "Chongqing Jiangbei International Airport (CKG T3A/T3B): April 2025 T3B Satellite Opening, Nov 2025 24h Direct Transit, and Rail Line 10",
+      "summary_zh": "重庆江北国际机场全球最大单体卫星厅T3B（X型构型）已于2025年4月9日正式投运，形成T2+T3A+T3B三楼四跑道格局。所有值机、托运、安检与到达提取行李统一在T3A办理，J/K/L/M登机口位于T3B并由单程约3分钟的无人驾驶跨座式单轨捷运相连。重庆江北机场亦于2025年11月5日正式加入24小时直接过境免办边检手续名单，并支持57国240小时过境免签（重庆全市+跨24省）；轨道交通10号线末班车约23:00。",
+      "summary_en": "Chongqing Jiangbei International Airport (CKG) opened T3B — the world's largest standalone X-shaped satellite concourse — on April 9, 2025. All check-in, baggage drop, security, and baggage claim remain in T3A, while gates J, K, L, and M sit in T3B linked by a 3-minute automated monorail APM. On November 5, 2025, CKG was added to China's 24-hour airside direct transit (no border inspection) network alongside its 240-hour TWOV port status; Rail Transit Line 10 last trains depart around 23:00.",
+      "applicability": {
+        "who": "经重庆江北国际机场（CKG）国际转机、240小时过境免签或搭乘T3A/T3B航班的旅客",
+        "when": "T3B自2025年4月9日投运；24h直接过境自2025年11月5日生效；2026年持续运行",
+        "conditions": [
+          "T3B仅承担停机与登机功能，绝不可直接打车前往T3B，必须先到T3A主航站楼值机过检",
+          "使用24小时直接过境免办边检须持24小时内国际联程票且不离开口岸限定区域"
+        ],
+        "limitations": [
+          "轨道交通10号线常规末班车约23:00，深夜抵渝须改乘机场快车夜间专线或出租车/网约车",
+          "T3A与T2之间不直通空侧，跨T2/T3换乘须经陆侧摆渡车或轨道交通10号线"
+        ]
+      },
+      "actionable_steps_zh": [
+        "登机牌显示登机口为J、K、L、M时，务必在T3A提前办好值机安检，并额外预留15-20分钟搭乘3分钟无人驾驶跨座式单轨捷运前往T3B卫星厅。",
+        "国际转国际在24小时内且行李直挂时，走CKG自2025年11月5日起启用的24小时直接过境免办边检通道；计划入城游览则走240小时过境免签专用查验窗口。",
+        "在23:00前抵达市区方向可乘轨道交通10号线（江北机场T3航站楼站），该站台内同时设有重庆轨道便民寄存与快递服务点，T3A航站楼大厅亦设官方行李暂存。"
+      ],
+      "actionable_steps_en": [
+        "If your boarding pass lists a J, K, L, or M gate, complete check-in and security at T3A and allow an extra 15–20 minutes for the 3-minute driverless monorail APM ride to Satellite T3B.",
+        "For under-24-hour through-checked international connections, use CKG's 24-hour airside direct transit channel (active since Nov 5, 2025); to enter Chongqing, apply at the 240h TWOV desk.",
+        "Board Rail Transit Line 10 at Jiangbei Airport T3 Station before ~23:00 for city access; both T3A and the Line 10 T3 metro station provide luggage storage facilities."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在网约车App中误选“T3B航站楼”为出发落客点——T3B无值机与安检柜台，必须选择T3A出发层！",
+        "2025年11月前的旧版攻略常称重庆不能走24小时免边检直转，该政策已于2025年11月5日正式落地。"
+      ],
+      "structured_facts": {
+        "iata": "CKG",
+        "active_terminals": [
+          "T2",
+          "T3A (Main Check-in/Security/Immigration)",
+          "T3B (Satellite Concourse, Gates J/K/L/M)"
+        ],
+        "t3b_opened_date": "2025-04-09",
+        "t3a_to_t3b_apm_minutes": 3,
+        "supports_240h_twov": true,
+        "supports_24h_direct_airside_transit": true,
+        "direct_24h_effective_date": "2025-11-05",
+        "rail_link": "Chongqing Rail Transit Line 10 (T3 & T2) / Line 3 (T2)",
+        "line10_operating_hours": "06:30-23:00",
+        "luggage_storage_available": true,
+        "verified_storage_rate_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://m.bjnews.com.cn/detail/1744273725129560.html",
+          "publisher": "新京报（权威媒体，S2）",
+          "tier": "S2",
+          "excerpt": "报道重庆江北机场T3B卫星厅2025年4月9日投运，T3A集中办理值机安检行李，J/K/L/M登机口乘约3分钟单轨捷运至T3B。"
+        },
+        {
+          "url": "https://www.cqnews.net/1/detail/1435686906140643328/web/content_1435686906140643328.html",
+          "publisher": "华龙网（重庆官方重点新闻网，S2）",
+          "tier": "S2",
+          "excerpt": "确认自2025年11月5日起重庆江北国际机场正式实施24小时直接过境免办边检手续。"
+        },
+        {
+          "url": "https://www.cqnews.net/1/detail/1332309289550053376/app/content_1332309289550053376.html",
+          "publisher": "华龙网（重庆官方重点新闻网，S2）",
+          "tier": "S2",
+          "excerpt": "介绍江北机场T3航站楼轨道站便民寄存柜与快递一站式服务。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202511/t20251105_4259688.html",
+          "publisher": "Beijing Municipal Government Official Portal",
+          "tier": "S1",
+          "excerpt": "NIA announcement adding Chongqing Jiangbei International Airport to the 24-hour direct airside transit network on Nov 5, 2025."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_storage_rate_cny"
+      ]
+    },
+    {
+      "id": "transit240h.airport.xmn-relocation-jan2027-and-kmg-changshui",
+      "domain": "transit_hubs_240h",
+      "subtopic": "mega_airport_transit_ops",
+      "cities": [
+        "xiamen",
+        "kunming"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-01-22",
+      "update_cadence": "event_driven",
+      "title_zh": "厦门机场紧急转场预警（2027年1月21日高崎关闭、翔安投运）与昆明长水（KMG）国际中转实操",
+      "title_en": "URGENT Xiamen Airport Overnight Relocation (Gaoqi Closes / Xiang'an Opens Jan 21, 2027) and Kunming Changshui (KMG) Transit Ops",
+      "summary_zh": "重大时效预警：根据厦门翔业集团公告，运营43年的厦门高崎国际机场（XMN）定于2027年1月21日零时起同步关闭，由厦门翔安国际机场“整体迁建、一夜转场”正式投运，240小时过境免签（福建全省）与国际航空口岸功能将平移衔接。西南门户昆明长水国际机场（KMG）已于2025年11月5日纳入24小时直接过境免办边检手续，支持240小时过境免签（云南9市州），地铁6号线机场中心站末班23:00，并提供“晚安长水”24小时免费淋浴与过夜区。",
+      "summary_en": "CRITICAL TRANSITION ALERT: Per Xiamen Airport Group, Xiamen Gaoqi International Airport will permanently close at 00:00 on January 21, 2027 as Xiamen Xiang'an International Airport opens via an overnight full cutover, carrying over international port and 240-hour TWOV (Fujian province-wide) functions. In Southwest China, Kunming Changshui International Airport (KMG) joined the 24-hour airside direct transit (no border inspection) network on November 5, 2025 alongside 240-hour TWOV (9 Yunnan cities/prefectures), with Metro Line 6 operating until 23:00 and 'Goodnight Changshui' offering 24-hour free showers and rest areas.",
+      "applicability": {
+        "who": "2026年底至2027年初经厦门机场或昆明长水机场（KMG）国际转机与入境的外籍旅客",
+        "when": "厦门高崎->翔安转场定于2027年1月21日00:00（须于2027年1月22日复核）；KMG现行常态运营",
+        "conditions": [
+          "厦门2027年1月20日夜间至21日凌晨跨夜航班旅客须密切关注航司通知，核验落降场址为高崎还是翔安",
+          "昆明地铁6号线前往航站楼必须坐到终点站“机场中心站”，切勿在“机场前站”误下"
+        ],
+        "limitations": [
+          "厦门翔安国际机场2027年1月21日投运后的最新地铁/巴士衔接时刻与寄存柜台须于开航后二次核实",
+          "昆明长水240小时过境免签在云南省内限于昆明、丽江、大理、西双版纳、普洱、红河、文山、楚雄、玉溪9个市州"
+        ]
+      },
+      "actionable_steps_zh": [
+        "厦门出行旅客（尤其2027年1月中旬至2月）：立即在航司官方渠道核实起降机场是旧高崎机场还是新建翔安国际机场（2027年1月21日00:00起全量切换至翔安机场），并重新核算市区至大嶝岛翔安机场的交通耗时。",
+        "昆明长水（KMG）24小时内国际联程直转且行李直挂旅客，走2025年11月5日起实施的24小时直接过境免办边检通道；计划游览云南则办240小时过境免签。",
+        "在KMG乘地铁6号线进城（往塘子巷站末班23:00、首班06:20），返程赴机场务必坐到终点“机场中心站”（航站楼地下一层）。",
+        "红眼抵达KMG可利用“晚安长水”过夜服务：次日早9点前出港旅客可于22:00-次日03:00提前值机，隔离区1/2号登机口附近与安检外B3层均设过夜休息区并配24小时免费淋浴间。"
+      ],
+      "actionable_steps_en": [
+        "For Xiamen trips around January 2027: verify with your airline whether your flight uses Gaoqi (closing 00:00 Jan 21, 2027) or the new Xiamen Xiang'an International Airport, and adjust ground travel time accordingly.",
+        "At Kunming Changshui (KMG), use the 24-hour airside direct transit channel (no border inspection since Nov 5, 2025) for through-checked international connections, or the 240h TWOV counter for stays across 9 Yunnan prefectures.",
+        "Ride Kunming Metro Line 6 from Airport Center Station (last train 23:00 toward Tangzixiang); when heading to the airport, stay on until the terminus 'Airport Center' (do NOT get off at 'Airport Front').",
+        "For red-eye layovers at KMG, use the 'Goodnight Changshui' program (early check-in 22:00–03:00 for departures before 09:00, rest areas near Gates 1–2 airside and B3 landside, plus 24-hour free shower rooms)."
+      ],
+      "pitfalls_or_warnings": [
+        "极其紧急：2027年1月21日零时厦门高崎机场将永久停止民用运输！任何基于高崎岛内15分钟进城距离规划的2027年1月21日后转机行程都将严重偏误。",
+        "昆明地铁6号线“机场前站”并非航站楼站，外籍旅客极易因英文名相似而提前一站下车延误值机。"
+      ],
+      "structured_facts": {
+        "xiamen_transition": {
+          "current_airport": "Xiamen Gaoqi International Airport (XMN)",
+          "new_airport": "Xiamen Xiang'an International Airport",
+          "cutover_datetime_cst": "2027-01-21T00:00:00+08:00",
+          "cutover_mode": "overnight_full_relocation",
+          "fujian_240h_scope": "Fujian Province-wide",
+          "new_airport_post_open_transit_links": null
+        },
+        "kunming_kmg": {
+          "iata": "KMG",
+          "supports_240h_twov": true,
+          "yunnan_240h_allowed_prefectures_count": 9,
+          "supports_24h_direct_airside_transit": true,
+          "direct_24h_effective_date": "2025-11-05",
+          "metro_line_6_station": "Airport Center (机场中心站 — NOT Airport Front)",
+          "metro_line_6_last_train_to_city": "23:00",
+          "overnight_program": "Goodnight Changshui (晚安长水): 24h free showers, Gates 1-2 & B3 rest zones",
+          "verified_storage_rate_cny": null
+        },
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.zaobao.com.sg/news/china/story20261212-10144145",
+          "publisher": "联合早报（引述厦门翔业集团公告，S2）",
+          "tier": "S2",
+          "excerpt": "确认厦门翔安国际机场定于2027年1月21日零时起正式投运，厦门高崎国际机场同步关闭。"
+        },
+        {
+          "url": "https://www.cna.com.tw/news/acn/202612120032.aspx",
+          "publisher": "中央社（引述厦门翔业集团公告，S2）",
+          "tier": "S2",
+          "excerpt": "确认厦门机场2027年1月21日零时实施整体转场、关闭运营43年的高崎机场。"
+        },
+        {
+          "url": "https://fj.gov.cn/xwdt/mszx/202412/t20241218_6593320.htm",
+          "publisher": "福建省人民政府官网",
+          "tier": "S1",
+          "excerpt": "明确厦门口岸240小时过境免签活动区域已扩大至福建全省。"
+        },
+        {
+          "url": "https://www.yidaiyilu.gov.cn/p/0U87QH70.html",
+          "publisher": "中国一带一路网（国家信息中心主办，S1）",
+          "tier": "S1",
+          "excerpt": "确认昆明长水国际机场实施24小时直接过境旅客免办边检手续便利措施。"
+        },
+        {
+          "url": "https://english.beijing.gov.cn/latest/news/202511/t20251105_4259688.html",
+          "publisher": "Beijing Municipal Government Official Portal",
+          "tier": "S1",
+          "excerpt": "Lists Kunming Changshui International Airport among the 10 airports added to 24-hour direct airside transit on November 5, 2025."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "xiamen_transition.new_airport_post_open_transit_links",
+        "kunming_kmg.verified_storage_rate_cny"
+      ]
+    },
+    {
+      "id": "transit240h.airport.dual-airport-transfer-community-reality",
+      "domain": "transit_hubs_240h",
+      "subtopic": "airport_transfer_community_experience",
+      "cities": [
+        "beijing",
+        "shanghai"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-04-28",
+      "update_cadence": "quarterly",
+      "title_zh": "【社区实操】北京（PEK<->PKX）与上海（PVG<->SHA）深夜跨场中转与短时进城真实耗时权衡",
+      "title_en": "[Community Experience] Real-World Timing Trade-offs for Beijing (PEK <-> PKX) and Shanghai (PVG <-> SHA) Dual-Airport & Overnight Layovers",
+      "summary_zh": "据海外旅行社区（r/chinatravel、r/travelchina）大量中转旅客实测反馈，非官方经验显示：北京PEK与PKX之间深夜跨场地面换乘（叠加边检、取行李、跨城高速及次程值机截载）至少需预留5小时以上；浦东机场夜间短时进城游览（外滩/人民广场）若遇22:30地铁停运需算清往返打车预算，且切勿在未决定是否出关前误闯空侧出发层。本条目系社区经验汇总，不构成官方标准。",
+      "summary_en": "Based on real traveler reports from r/chinatravel and r/travelchina (non-official community experience), overnight ground transfers between Beijing PEK and PKX realistically require 5+ hours once immigration, baggage claim, cross-city transit, and check-in cutoffs are counted. For PVG layover city excursions, travelers must budget round-trip taxis after Metro Line 2 closes (~22:30) and avoid entering airside departure concourses before deciding whether to clear immigration.",
+      "applicability": {
+        "who": "计划在北京PEK/PKX或上海PVG/SHA执行跨场自转或6-14小时过夜短游的海外自助旅客",
+        "when": "全年适用，尤其夜间21:00至次日06:00时段",
+        "conditions": [
+          "仅在具备合法入境资格（30天免签、240h TWOV、24h临时入境许可或签证）时方可离开机场限定区域"
+        ],
+        "limitations": [
+          "社区经验受季节、高峰期边检排队时长、航班延误与城市拥堵影响极大，非官方时效承诺",
+          "部分机场在24小时内极短中转（如低于6-8小时）时，边检官员可能基于误机风险拒绝签发临时出境游览许可"
+        ]
+      },
+      "actionable_steps_zh": [
+        "【社区实操建议】北京PEK与PKX跨场自转，日间高峰与夜间均建议最少预留5-6小时衔接（边检+取行李约60-90分钟、跨城车程约70-100分钟、国际值机截载60分钟+安检边检60分钟）。",
+        "【社区实操建议】上海PVG短时中转进城，仅推荐转机间隔>=7-8小时且优先在日间/傍晚有轨道交通时出行；若落地超过21:30，直接在机场内或周边酒店过夜往往比折腾进城更稳妥。",
+        "【社区实操建议】一旦落地后打算申请临时入境许可出机场，切勿先跟人流通过国际中转安检进入空侧出发区——进入后如需反悔出关通常须等工作人员专人护送，极易耽误行程。"
+      ],
+      "actionable_steps_en": [
+        "[Community Tip] For self-transfers between PEK and PKX, budget at least 5–6 hours door-to-door (60–90 min immigration/bags + 70–100 min cross-city transfer + check-in cutoff and outbound security/immigration).",
+        "[Community Tip] For a PVG layover dash into downtown Shanghai, aim for at least a 7–8 hour window during rail operating hours; after 21:30, resting airside or at an airport hotel is usually more reliable than rushing downtown.",
+        "[Community Tip] Decide before clearing transfer security whether you want to enter China — once inside certain airside departure concourses, reversing back out to immigration requires staff escort and causes delays."
+      ],
+      "pitfalls_or_warnings": [
+        "本条目为社区实操经验（S3），非机场或边检官方承诺；最终是否签发临时入境许可由口岸边检机关现场裁量。",
+        "短时转机（如4-5小时）强行申办出关进城，不仅可能因排队时间不足被边检婉拒，且极易因返程堵车错过下一程国际航班。"
+      ],
+      "structured_facts": {
+        "community_recommended_buffers_hours": {
+          "pek_pkx_cross_airport": "5-6",
+          "pvg_city_excursion_min_layover": "7-8",
+          "same_airport_self_transfer_with_bags": "3.5-4.5"
+        },
+        "airside_reentry_exit_friction": "High once transfer security is cleared",
+        "verified_official_mct_minutes": null,
+        "non_official_disclaimer": true
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1qn25df/late_night_transfer_between_pek_and_pkx/",
+          "publisher": "Reddit r/chinatravel (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Traveler reports detailing late-night ground transfer timing, rail cutoffs, and buffer requirements between PEK and PKX."
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1yv8gdm/question_about_a_long_layover_at_pek/",
+          "publisher": "Reddit r/chinatravel (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Traveler discussion on long PEK layovers, airside vs landside temporary entry decisions, and escort restrictions once inside departure zones."
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1mymb9d/240_hour_transit_policy_does_this_itinerary_work/",
+          "publisher": "Reddit r/travelchina (Community Discussion)",
+          "tier": "S3",
+          "excerpt": "Practical itinerary feedback on dual-airport transfers and layover buffers under the 240-hour TWOV framework."
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_official_mct_minutes"
+      ]
+    }
+  ]
+}

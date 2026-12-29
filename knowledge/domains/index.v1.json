@@ -1,20 +1,140 @@
 {
   "version": "g2c-domain-knowledge-index.1",
   "schema": "schema.json",
-  "total_domains": 8,
-  "total_files": 31,
-  "total_entries": 394,
-  "corpus_sha256": "7b7496df105d0c13cf13314cf2234a3090e916961f2c723dec4f301ea5a62792",
+  "total_domains": 16,
+  "total_files": 63,
+  "total_entries": 804,
+  "corpus_sha256": "eb6ea620e8ed3f67a1e2a5fcad59385edbb1495c14ae646589f5b17acd4e11c8",
   "evidence_counts": {
-    "official_fact": 255,
-    "community_experience": 139
+    "official_fact": 612,
+    "community_experience": 192
   },
   "source_tier_counts": {
-    "S1": 233,
-    "S2": 22,
-    "S3": 139
+    "S1": 553,
+    "S2": 59,
+    "S3": 192
   },
   "domains": [
+    {
+      "domain_dir": "accessibility-senior-and-solo-travel",
+      "domain": "accessibility_senior_solo",
+      "file_count": 4,
+      "entry_count": 55,
+      "evidence_counts": {
+        "official_fact": 46,
+        "community_experience": 9
+      },
+      "files": [
+        {
+          "path": "accessibility-senior-and-solo-travel/compliant-telecom-sim-esim-and-wifi.v1.json",
+          "pack_id": "kb31-compliant-telecom-sim-esim-and-wifi",
+          "domain": "accessibility_senior_solo",
+          "generated_on": "2026-12-29",
+          "entry_count": 14,
+          "evidence_counts": {
+            "official_fact": 11,
+            "community_experience": 3
+          },
+          "sha256": "c386c765471bc2e4045642c7eb6e41fcf3c9b900964074640b852a2390da051e"
+        },
+        {
+          "path": "accessibility-senior-and-solo-travel/senior-traveler-discounts-and-pacing.v1.json",
+          "pack_id": "kb31-senior-traveler-discounts-and-pacing",
+          "domain": "accessibility_senior_solo",
+          "generated_on": "2026-12-29",
+          "entry_count": 13,
+          "evidence_counts": {
+            "official_fact": 10,
+            "community_experience": 3
+          },
+          "sha256": "2091a0db4dcd3052f5811e95d57bb893237d809971c06cd1135db98862b14121"
+        },
+        {
+          "path": "accessibility-senior-and-solo-travel/solo-female-and-night-safety.v1.json",
+          "pack_id": "kb31-solo-female-and-night-safety",
+          "domain": "accessibility_senior_solo",
+          "generated_on": "2026-12-29",
+          "entry_count": 13,
+          "evidence_counts": {
+            "official_fact": 11,
+            "community_experience": 2
+          },
+          "sha256": "f11de7e76f3a778841597525134fd9c50474f9002952339f59155c770f2d4ec7"
+        },
+        {
+          "path": "accessibility-senior-and-solo-travel/wheelchair-and-accessible-china.v1.json",
+          "pack_id": "kb31-wheelchair-and-accessible-china",
+          "domain": "accessibility_senior_solo",
+          "generated_on": "2026-12-29",
+          "entry_count": 15,
+          "evidence_counts": {
+            "official_fact": 14,
+            "community_experience": 1
+          },
+          "sha256": "61ce2a14adbb265b4c32179106c47aedcf716739066ebc756187861c8f6f22b6"
+        }
+      ]
+    },
+    {
+      "domain_dir": "attractions-booking-master",
+      "domain": "booking_rules",
+      "file_count": 4,
+      "entry_count": 62,
+      "evidence_counts": {
+        "official_fact": 62,
+        "community_experience": 0
+      },
+      "files": [
+        {
+          "path": "attractions-booking-master/historic-sites-grottoes-and-towns.v1.json",
+          "pack_id": "kb20-historic-sites-grottoes-and-towns",
+          "domain": "booking_rules",
+          "generated_on": "2026-12-29",
+          "entry_count": 16,
+          "evidence_counts": {
+            "official_fact": 16,
+            "community_experience": 0
+          },
+          "sha256": "2437cab1c8ee4ff6fcfbeb930ca63210829634bfe4d5197c7e489eb06aaf47b8"
+        },
+        {
+          "path": "attractions-booking-master/theme-parks-and-shows-foreign-passport.v1.json",
+          "pack_id": "kb20-theme-parks-and-shows-foreign-passport",
+          "domain": "booking_rules",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 12,
+            "community_experience": 0
+          },
+          "sha256": "31150e4ee87e3701010e1fd3b81b9abd4f5d97fb9f4cf12eb2584e7d9fa4363b"
+        },
+        {
+          "path": "attractions-booking-master/top-national-museums-official-only.v1.json",
+          "pack_id": "kb20-top-national-museums-official-only",
+          "domain": "booking_rules",
+          "generated_on": "2026-12-29",
+          "entry_count": 16,
+          "evidence_counts": {
+            "official_fact": 16,
+            "community_experience": 0
+          },
+          "sha256": "83cf0bd3e9beb54d868bfccc8321d0e140428c13daaa1b4e587a1a43362e1c55"
+        },
+        {
+          "path": "attractions-booking-master/unesco-and-natural-wonders.v1.json",
+          "pack_id": "kb20-unesco-and-natural-wonders",
+          "domain": "booking_rules",
+          "generated_on": "2026-12-29",
+          "entry_count": 18,
+          "evidence_counts": {
+            "official_fact": 18,
+            "community_experience": 0
+          },
+          "sha256": "ffb45422f85c7e48492b93c4b46a6a1c9f280d3c7d6901cc072d3aa0458e567f"
+        }
+      ]
+    },
     {
       "domain_dir": "care-and-wellness",
       "domain": "care_and_wellness",
@@ -244,6 +364,66 @@
       ]
     },
     {
+      "domain_dir": "experiences-nightlife-family",
+      "domain": "experiences_nightlife_family",
+      "file_count": 4,
+      "entry_count": 53,
+      "evidence_counts": {
+        "official_fact": 37,
+        "community_experience": 16
+      },
+      "files": [
+        {
+          "path": "experiences-nightlife-family/contemporary-art-and-design-districts.v1.json",
+          "pack_id": "kb23-contemporary-art-design-districts",
+          "domain": "experiences_nightlife_family",
+          "generated_on": "2026-12-29",
+          "entry_count": 14,
+          "evidence_counts": {
+            "official_fact": 10,
+            "community_experience": 4
+          },
+          "sha256": "ba5cba79c45867a14e1d238cccd4368171c6f9fbd7e43d8a57b7942bf97447c4"
+        },
+        {
+          "path": "experiences-nightlife-family/family-kids-pandas-and-science-parks.v1.json",
+          "pack_id": "kb23-family-kids-pandas-science-parks",
+          "domain": "experiences_nightlife_family",
+          "generated_on": "2026-12-29",
+          "entry_count": 13,
+          "evidence_counts": {
+            "official_fact": 12,
+            "community_experience": 1
+          },
+          "sha256": "15c786710b3bb5fab7378908c577f58431a89a4de4c8a8acd434e51c1627c808"
+        },
+        {
+          "path": "experiences-nightlife-family/nightlife-jazz-rooftops-and-safety.v1.json",
+          "pack_id": "kb23-nightlife-jazz-rooftops-safety",
+          "domain": "experiences_nightlife_family",
+          "generated_on": "2026-12-29",
+          "entry_count": 13,
+          "evidence_counts": {
+            "official_fact": 8,
+            "community_experience": 5
+          },
+          "sha256": "9ab97865d6666789ee5f0033a2c1667e2d2816f49103524c7f35ebf6736f3043"
+        },
+        {
+          "path": "experiences-nightlife-family/tea-culture-and-ich-workshops.v1.json",
+          "pack_id": "kb23-tea-culture-ich-workshops",
+          "domain": "experiences_nightlife_family",
+          "generated_on": "2026-12-29",
+          "entry_count": 13,
+          "evidence_counts": {
+            "official_fact": 7,
+            "community_experience": 6
+          },
+          "sha256": "ac6bbd002c4f6eba5fd650753dbfb04ffbccb3aa353c936d7f25ffdea9eae330"
+        }
+      ]
+    },
+    {
       "domain_dir": "food-and-allergens",
       "domain": "food_and_allergens",
       "file_count": 4,
@@ -300,6 +480,126 @@
             "community_experience": 12
           },
           "sha256": "a89c14c6971f1ac3c51ebaa80c97d6ad2ba4bea84e68f80779fee290d3d029e6"
+        }
+      ]
+    },
+    {
+      "domain_dir": "living-and-expat-ops",
+      "domain": "living_and_expat_ops",
+      "file_count": 4,
+      "entry_count": 53,
+      "evidence_counts": {
+        "official_fact": 45,
+        "community_experience": 8
+      },
+      "files": [
+        {
+          "path": "living-and-expat-ops/banking-tax-183day-and-repatriation.v1.json",
+          "pack_id": "kb27-banking-tax-183day-and-repatriation",
+          "domain": "living_and_expat_ops",
+          "generated_on": "2026-12-29",
+          "entry_count": 14,
+          "evidence_counts": {
+            "official_fact": 12,
+            "community_experience": 2
+          },
+          "sha256": "97d70c1fabe78c8ff2e5a2ed1d02f3f1ede4cdc9269a9c1ac62f4d3c765b9285"
+        },
+        {
+          "path": "living-and-expat-ops/driving-pets-family-and-expat-admin.v1.json",
+          "pack_id": "kb27-driving-pets-family-and-expat-admin",
+          "domain": "living_and_expat_ops",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 10,
+            "community_experience": 2
+          },
+          "sha256": "8d7f70cc4db0eab24fb0dfe5cfe174c67dcabe06d60c41034118a8462571955d"
+        },
+        {
+          "path": "living-and-expat-ops/housing-lease-utilities-and-daily-ops.v1.json",
+          "pack_id": "kb27-housing-lease-utilities-and-daily-ops",
+          "domain": "living_and_expat_ops",
+          "generated_on": "2026-12-29",
+          "entry_count": 13,
+          "evidence_counts": {
+            "official_fact": 10,
+            "community_experience": 3
+          },
+          "sha256": "6c3b957224d68ebb62373762092c2f984e7579cd9600807352929de8bf468f38"
+        },
+        {
+          "path": "living-and-expat-ops/permits-registration-and-immigration.v1.json",
+          "pack_id": "kb27-permits-registration-and-immigration",
+          "domain": "living_and_expat_ops",
+          "generated_on": "2026-12-29",
+          "entry_count": 14,
+          "evidence_counts": {
+            "official_fact": 13,
+            "community_experience": 1
+          },
+          "sha256": "1f8a6d69b51c84e95fc46d3b014d3b398661631e179460a2828e14d98affdcef"
+        }
+      ]
+    },
+    {
+      "domain_dir": "payments-tax-refund-and-shopping",
+      "domain": "payments_tax_shopping",
+      "file_count": 4,
+      "entry_count": 47,
+      "evidence_counts": {
+        "official_fact": 43,
+        "community_experience": 4
+      },
+      "files": [
+        {
+          "path": "payments-tax-refund-and-shopping/authentic-shopping-and-consumer-rights.v1.json",
+          "pack_id": "kb30-authentic-shopping-and-consumer-rights",
+          "domain": "payments_tax_shopping",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 11,
+            "community_experience": 1
+          },
+          "sha256": "7c937e979e4cbb5de29607ff142bd8636336c01d850836c6a6ed0e4caafffb04"
+        },
+        {
+          "path": "payments-tax-refund-and-shopping/departure-tax-refund-instant-buy.v1.json",
+          "pack_id": "kb30-departure-tax-refund-instant-buy",
+          "domain": "payments_tax_shopping",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 11,
+            "community_experience": 1
+          },
+          "sha256": "dfd0ea8c350f7abbf2247bf9ec72f0f115029e82d1cdca957dcf7e99e13a5f7b"
+        },
+        {
+          "path": "payments-tax-refund-and-shopping/duty-free-and-hainan-offshore.v1.json",
+          "pack_id": "kb30-duty-free-and-hainan-offshore",
+          "domain": "payments_tax_shopping",
+          "generated_on": "2026-12-29",
+          "entry_count": 11,
+          "evidence_counts": {
+            "official_fact": 10,
+            "community_experience": 1
+          },
+          "sha256": "c691bfb4620d7d8cfc5091da133af58c35e9713f84c85ce0b625e9e50926f9d1"
+        },
+        {
+          "path": "payments-tax-refund-and-shopping/mobile-pay-cards-and-atm-2026.v1.json",
+          "pack_id": "kb30-mobile-pay-cards-and-atm-2026",
+          "domain": "payments_tax_shopping",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 11,
+            "community_experience": 1
+          },
+          "sha256": "f0831b667af163e7d6ef7cda153dcf966bb62f9b0f76edd4e2b0eb38cd3b24ce"
         }
       ]
     },
@@ -424,6 +724,126 @@
       ]
     },
     {
+      "domain_dir": "sourcing-and-trade-fairs",
+      "domain": "sourcing_and_trade_fairs",
+      "file_count": 4,
+      "entry_count": 46,
+      "evidence_counts": {
+        "official_fact": 39,
+        "community_experience": 7
+      },
+      "files": [
+        {
+          "path": "sourcing-and-trade-fairs/canton-fair-and-major-expos.v1.json",
+          "pack_id": "kb26-canton-fair-and-major-expos",
+          "domain": "sourcing_and_trade_fairs",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 10,
+            "community_experience": 2
+          },
+          "sha256": "633eaf6e198fed7e7d7d905e818b24b6bc072d5878d84757e7d02eac31af3ff4"
+        },
+        {
+          "path": "sourcing-and-trade-fairs/customs-samples-fapiao-and-payments.v1.json",
+          "pack_id": "kb26-customs-samples-fapiao-and-payments",
+          "domain": "sourcing_and_trade_fairs",
+          "generated_on": "2026-12-29",
+          "entry_count": 11,
+          "evidence_counts": {
+            "official_fact": 10,
+            "community_experience": 1
+          },
+          "sha256": "75f120ae12dc8fa6065ec1c5fd83f3bf8e3b8a8551422d4a747896697bcdec7f"
+        },
+        {
+          "path": "sourcing-and-trade-fairs/factory-visit-and-sourcing-pitfalls.v1.json",
+          "pack_id": "kb26-factory-visit-and-sourcing-pitfalls",
+          "domain": "sourcing_and_trade_fairs",
+          "generated_on": "2026-12-29",
+          "entry_count": 11,
+          "evidence_counts": {
+            "official_fact": 9,
+            "community_experience": 2
+          },
+          "sha256": "35da5c81621224ad6e0a1254bf788a7797e6ebe23d53d23bf1d68850c73ae6ab"
+        },
+        {
+          "path": "sourcing-and-trade-fairs/yiwu-and-legitimate-wholesale-hubs.v1.json",
+          "pack_id": "kb26-yiwu-and-legitimate-wholesale-hubs",
+          "domain": "sourcing_and_trade_fairs",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 10,
+            "community_experience": 2
+          },
+          "sha256": "3cc831487f591ab0de2b5b853fdeb737d74f822c2f80f658518a5f43c59f01ac"
+        }
+      ]
+    },
+    {
+      "domain_dir": "transit-hubs-and-ports-240h",
+      "domain": "transit_hubs_240h",
+      "file_count": 4,
+      "entry_count": 48,
+      "evidence_counts": {
+        "official_fact": 42,
+        "community_experience": 6
+      },
+      "files": [
+        {
+          "path": "transit-hubs-and-ports-240h/gba-hk-macau-crossings-and-ferries.v1.json",
+          "pack_id": "kb29-gba-hk-macau-crossings-ferries",
+          "domain": "transit_hubs_240h",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 11,
+            "community_experience": 1
+          },
+          "sha256": "7c1ac2d37b0de46dd197ae54ee7475c140ed4cde19af344def0fa95e66f7df90"
+        },
+        {
+          "path": "transit-hubs-and-ports-240h/international-rail-and-land-borders.v1.json",
+          "pack_id": "kb29-international-rail-land-borders",
+          "domain": "transit_hubs_240h",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 8,
+            "community_experience": 4
+          },
+          "sha256": "6a5da3ab25a993521f2a1ec4b044ea2a155bdf35fdbffe0925245c4fdc067d28"
+        },
+        {
+          "path": "transit-hubs-and-ports-240h/mega-airport-airside-and-landside-ops.v1.json",
+          "pack_id": "kb29-mega-airport-airside-landside-ops",
+          "domain": "transit_hubs_240h",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 11,
+            "community_experience": 1
+          },
+          "sha256": "4c121c71d0071a3829391bd9771f80dc223c366b8dbcc69d82e3b992e327e9f0"
+        },
+        {
+          "path": "transit-hubs-and-ports-240h/visa-free-240h-and-entry-matrix-2026.v1.json",
+          "pack_id": "kb29-visa-free-240h-entry-matrix-2026",
+          "domain": "transit_hubs_240h",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 12,
+            "community_experience": 0
+          },
+          "sha256": "ef63422472aada2253afe47ff7f3a3fbcdea5a93e2a99b300d176b99ea805c9f"
+        }
+      ]
+    },
+    {
       "domain_dir": "transport",
       "domain": "transport",
       "file_count": 4,
@@ -480,6 +900,66 @@
             "community_experience": 3
           },
           "sha256": "bdf3f2ce903c9f9220184948fe5c453fbecbc114874787af584f4c90323ffc97"
+        }
+      ]
+    },
+    {
+      "domain_dir": "winter-ski-and-outdoor",
+      "domain": "winter_ski_and_outdoor",
+      "file_count": 4,
+      "entry_count": 46,
+      "evidence_counts": {
+        "official_fact": 43,
+        "community_experience": 3
+      },
+      "files": [
+        {
+          "path": "winter-ski-and-outdoor/classic-treks-and-national-parks.v1.json",
+          "pack_id": "kb28-classic-treks-and-national-parks",
+          "domain": "winter_ski_and_outdoor",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 11,
+            "community_experience": 1
+          },
+          "sha256": "d7229659a010cde89f7b11fa696ed3a7a57337e181d8212a6fb463e06deb9714"
+        },
+        {
+          "path": "winter-ski-and-outdoor/high-altitude-permits-and-outdoor-safety.v1.json",
+          "pack_id": "kb28-high-altitude-permits-and-outdoor-safety",
+          "domain": "winter_ski_and_outdoor",
+          "generated_on": "2026-12-29",
+          "entry_count": 11,
+          "evidence_counts": {
+            "official_fact": 10,
+            "community_experience": 1
+          },
+          "sha256": "531cd7a977e35757772fd3a1c437af0ba5a1824dfaf14a93833011886b1dc92c"
+        },
+        {
+          "path": "winter-ski-and-outdoor/premier-ski-resorts-north-and-xinjiang.v1.json",
+          "pack_id": "kb28-premier-ski-resorts-north-and-xinjiang",
+          "domain": "winter_ski_and_outdoor",
+          "generated_on": "2026-12-29",
+          "entry_count": 12,
+          "evidence_counts": {
+            "official_fact": 12,
+            "community_experience": 0
+          },
+          "sha256": "c5b33a5814c0e640c225d4b2f26c576dacf59ca0f7039ddb012e94ccb195069e"
+        },
+        {
+          "path": "winter-ski-and-outdoor/seasonal-calendar-and-gear-logistics.v1.json",
+          "pack_id": "kb28-seasonal-calendar-and-gear-logistics",
+          "domain": "winter_ski_and_outdoor",
+          "generated_on": "2026-12-29",
+          "entry_count": 11,
+          "evidence_counts": {
+            "official_fact": 10,
+            "community_experience": 1
+          },
+          "sha256": "15a405481c279e7252483d2f2e32a38c647c959f65cfd5eb4f10c06e36a6bea7"
         }
       ]
     }

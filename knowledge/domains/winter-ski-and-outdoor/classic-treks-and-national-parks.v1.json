@@ -1,0 +1,1078 @@
+{
+  "version": 1,
+  "domain": "winter_ski_and_outdoor",
+  "pack_id": "kb28-classic-treks-and-national-parks",
+  "generated_on": "2026-12-29",
+  "entries": [
+    {
+      "id": "trek.yunnan.tiger-leaping-gorge",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "classic_trekking_route",
+      "cities": [
+        "diqing",
+        "lijiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "云南虎跳峡：上虎跳开放、高路徒步主干道与中虎跳封控红线（2025–2026实核）",
+      "title_en": "Tiger Leaping Gorge (Yunnan) — Upper Gorge, High Trail Status & Middle Gorge Closure Redlines (2025–2026 Verified)",
+      "summary_zh": "虎跳峡横跨云南迪庆香格里拉市与丽江市玉龙县之间，香格里拉侧上虎跳景区（4A级，全票约45元）正常开放，丽江侧虎跳峡亦于2025年初完成升级改造恢复营业。经典高路徒步主干道（纳西雅阁—28道拐—茶马客栈—中途客栈）已于2026年初对部分临崖险段加装护栏；但香格里拉文旅部门自2025年4月下旬起已对中虎跳峡河谷未开发区域（含网红“发呆石”、“张老师小道”下江段及“168勇者天梯”）实施物理围网封控，严禁擅自进入。",
+      "summary_en": "Spanning Shangri-La (Diqing) and Lijiang in Yunnan, Tiger Leaping Gorge's developed Upper Gorge scenic area (4A, ~45 CNY) operates normally and the Lijiang-side park reopened in early 2025 after a 9-year upgrade. Safety guardrails were added along exposed sections of the classic High Trail in early 2026; however, since late April 2025 local authorities physically fenced and strictly prohibited entry into the undeveloped Middle Gorge river-level zones (including 'Fadaishi' rock, Teacher Zhang's lower trail, and the 168-step ladder) due to severe rockfall and drowning hazards.",
+      "applicability": {
+        "who": "计划从丽江或香格里拉前往虎跳峡观光或走经典高路轻重徒步的境内外游客",
+        "when": "最佳干季窗口为3—5月与9—11月；6—8月雨季落石滑坡高发，景区可因暴雨临时闭园",
+        "conditions": [
+          "上虎跳景区实名购票入园，外籍旅客须携带护照原件核验",
+          "高路徒步须严守官方主干道并在出行前核对当日迪庆/香格里拉气象与景区开放公告"
+        ],
+        "limitations": [
+          "中虎跳下江网红路线与下虎跳未开发区属明令禁止进入区域，网络旧攻略不代表当前合规开放",
+          "2026年7月底曾因持续降雨引发落石短暂闭园并于8月2日恢复，雨季突发封园风险高"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前核实最新公告：出发前查阅迪庆州香格里拉虎跳峡旅游经营有限公司官网公告（www.xgllhtx.cn/news/16/）及香格里拉气象预警，确认上虎跳及沿线道路未因降雨落石临时管控。",
+        "合规规划徒步范围：常规游览可购票进入香格里拉侧上虎跳或丽江侧景区；计划走高路徒步的旅客仅沿成熟主干道及合规客栈段行进，严禁翻越围栏下探中虎跳江边或“发呆石”。",
+        "安排大件行李轻装前行：将行李箱寄存在丽江/香格里拉酒店或虎跳峡镇（桥头）起止点客栈，仅背负轻便日包、防滑徒步鞋、防晒及雨具，全程备妥护照原件与移动支付。"
+      ],
+      "actionable_steps_en": [
+        "Check official scenic notices at www.xgllhtx.cn/news/16/ and local weather alerts before departure to confirm no rain-induced rockfall closures are active.",
+        "Stick to the managed Upper Gorge boardwalks (Shangri-La or Lijiang side) or the established High Trail main path; do not climb past fences into closed Middle Gorge river trails.",
+        "Leave large suitcases at your Lijiang/Shangri-La hotel or trailhead guesthouse, carry a light daypack with sturdy footwear and rain gear, and bring your physical passport."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁听信非正规向导或旧版网红攻略私翻中虎跳围栏前往“发呆石”或“168勇者天梯”；该区已发生多起坠崖与落水事故且属违法擅闯未开放区。",
+        "6—8月雨季江水暴涨且崖壁落石频发，如遇强降雨预警应果断取消徒步改乘车游览或调整行程。"
+      ],
+      "structured_facts": {
+        "scenic_area_zh": "云南香格里拉虎跳峡景区 / 丽江虎跳峡景区",
+        "scenic_area_en": "Tiger Leaping Gorge Scenic Area (Shangri-La & Lijiang)",
+        "upper_gorge_ticket_cny_approx": 45,
+        "lijiang_side_reopened": "2025年初（闭园升级后恢复营业）",
+        "middle_gorge_river_paths_status": "2025年4月下旬起物理围网封控，严禁进入",
+        "best_dry_seasons": [
+          "3月—5月",
+          "9月—11月"
+        ],
+        "high_risk_rainy_season": "6月—8月（落石与泥石流高发）",
+        "official_notice_url": "https://www.xgllhtx.cn/news/16/",
+        "verified_escalator_fee_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.xgllhtx.cn/news/16/",
+          "publisher": "迪庆州香格里拉虎跳峡旅游经营有限公司官网",
+          "tier": "S1",
+          "excerpt": "官方发布虎跳峡景区开放动态、安全排查及游览公告。"
+        },
+        {
+          "url": "https://www.ynxc.gov.cn/html/2025/dianbanjingpin_0126/3019457.html",
+          "publisher": "云南省新闻发布与宣传平台（云南宣传网）",
+          "tier": "S1",
+          "excerpt": "报道丽江虎跳峡景区历时9年闭园升级改造后于2025年初恢复营业。"
+        },
+        {
+          "url": "https://user.guancha.cn/main/content?id=1429160",
+          "publisher": "观察者网风闻社区（引述香格里拉文旅局中虎跳安全封控通告）",
+          "tier": "S2",
+          "excerpt": "报道2025年4月22日起中虎跳峡未开发入口实施物理封闭管控及禁止擅闯“发呆石”等网红点安全提示。"
+        }
+      ],
+      "conflicts": [
+        "大量海外旧版博客与社交媒体仍将中虎跳“张老师小道/发呆石”列为高路徒步必去收官段，但自2025年4月起官方已对该未开发下江区域实施物理封禁，切勿沿用过时路线。"
+      ],
+      "needs_recheck_fields": [
+        "verified_escalator_fee_cny"
+      ]
+    },
+    {
+      "id": "trek.yunnan.meili-yubeng",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "classic_trekking_route",
+      "cities": [
+        "diqing"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "云南梅里雪山雨崩景区：2026年12月实名限量预约、神瀑开放与冰湖/神湖禁入红线",
+      "title_en": "Meili Snow Mountain & Yubeng Village (Yunnan) — Dec 2026 Reservation Cap, Shenpu Open vs. Binghu/Shenhu Bans",
+      "summary_zh": "雨崩村位于云南迪庆州德钦县梅里雪山腹地，海拔约3000—3200米。自2026年12月24日起，德钦梅里雪山国家公园开发经营有限公司正式对雨崩景区实行实名预约与每日最大承载量“封顶”管控。根据德钦县文旅、应急等四部门联合通告，景区严格划分开放边界：神瀑为官方规范开放线路，而冰湖（笑农大本营方向）、神湖（海拔4700米以上）及尼色湖均属未开发开放区域，严禁擅自进入，违规遇险须依法承担救援费用。",
+      "summary_en": "Nestled beneath Meili Snow Mountain in Deqin County, Diqing, Yunnan (~3,000–3,200 m), Yubeng Scenic Area introduced mandatory real-name advance reservations and daily visitor capacity caps on December 24, 2026. Under a four-department joint notice from Deqin authorities, official open boundaries are strictly enforced: the Shenpu (Sacred Waterfall) trail is officially open, whereas Binghu (Ice Lake), Shenhu (>4,700 m), and Nise Lake are designated undeveloped/restricted zones where unauthorized entry is prohibited and triggers paid rescue liability under China's Tourism Law.",
+      "applicability": {
+        "who": "具备一定高原徒步体能、计划探访梅里雪山雨崩村落与神瀑合法线路的境内外徒步者",
+        "when": "干季（10月至次年4月）观梅里雪山晴天率高；5月底至8月雨季及冬季暴雪期极易触发临时闭园",
+        "conditions": [
+          "自2026年12月24日起须提前完成实名预约入园（严控每日封顶名额）",
+          "外籍游客须携带有效护照原件办理景区实名核验与涉外民宿/客栈登记"
+        ],
+        "limitations": [
+          "强降雨或暴雪雪崩预警下景区会立即临时闭园（如2025年5月31日因暴雨地质灾害临时闭园）",
+          "冰湖与神湖虽在老攻略中极热门，但官方已明令划为未开发禁入区域，无常态化救援与保障"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前实名预约：出发前通过“德钦梅里雪山国家公园”官方微信公众号核实实时天气、是否闭园，并提前锁定雨崩景区实名入园名额；外籍护照若小程序受限，提前联系景区及预订客栈确认人工核验流程。",
+        "轻装寄存大件行李：将大号行李箱寄存在德钦飞来寺或西当村口合作酒店，仅携2—3日轻装背包进村（可经官方合规越野接驳车或徒步进出）。",
+        "严守官方开放线路：仅游览官方正常开放的神瀑等成熟线路，绝不听信私导或网络旧帖擅闯冰湖、神湖、尼色湖等高危未开发区。"
+      ],
+      "actionable_steps_en": [
+        "Check real-time weather/closure status and secure your real-name entry slot via the official 'Deqin Meili Snow Mountain National Park' WeChat account before heading to Deqin; foreign passport holders should confirm manual verification with their licensed guesthouse or scenic desk.",
+        "Store main suitcases at your Feilai Temple or Deqin hotel and enter Yubeng with a light 2–3 day pack.",
+        "Hike only officially open trails such as Shenpu; do not enter Binghu (Ice Lake), Shenhu, or other undeveloped areas promoted in outdated blogs."
+      ],
+      "pitfalls_or_warnings": [
+        "冰湖区域冬季及春季频发冰面坠湖与雪崩险情，神湖海拔超4700米且无信号；违规擅闯遇险除面临行政处罚外，须依《旅游法》第82条全额承担社会救援费用。",
+        "雨崩进出通道（西当线/尼农线）遇暴雨塌方或大雪结冰极易阻断，务必预留行程机动天数并关注官方闭园通知。"
+      ],
+      "structured_facts": {
+        "scenic_area_zh": "云南德钦梅里雪山雨崩景区",
+        "scenic_area_en": "Meili Snow Mountain Yubeng Scenic Area (Deqin, Yunnan)",
+        "real_name_capacity_cap_effective_date": "2026-12-24",
+        "officially_open_route": "神瀑线（天气允许且预约合规前提下开放）",
+        "officially_restricted_or_prohibited_routes": [
+          "冰湖（未开发开放、雪崩与冰面高危管控区）",
+          "神湖（海拔4700米以上、明令禁入高危野线）",
+          "尼色湖及保护区核心区/缓冲区"
+        ],
+        "paid_rescue_legal_basis": "《中华人民共和国旅游法》第八十二条",
+        "verified_ticket_price_cny": null,
+        "verified_offroad_shuttle_fee_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.chinanews.com.cn/sh/2026/12-26/10755124.shtml",
+          "publisher": "中国新闻网（中新网）",
+          "tier": "S2",
+          "excerpt": "报道自2026年12月24日起云南雨崩景区正式实行实名预约管理与每日“封顶”总量控制，以守住生态与安全红线。"
+        },
+        {
+          "url": "https://www.thepaper.cn/newsDetail_forward_32592019",
+          "publisher": "澎湃新闻",
+          "tier": "S2",
+          "excerpt": "报道云南德钦县四部门联合发文，严禁在梅里雪山/雨崩未开发开放线路区域（含冰湖、神湖等）开展旅游及探险活动，违规遇险依《旅游法》第82条自担救援费。"
+        },
+        {
+          "url": "https://www.cqnews.net/web/content_1499516654176251904.html",
+          "publisher": "华龙网（转引德钦梅里雪山官方通告）",
+          "tier": "S2",
+          "excerpt": "刊载德钦梅里雪山禁止在景区未开发开放线路区域开展旅游及探险活动通告及安全风险警示。"
+        }
+      ],
+      "conflicts": [
+        "传统中文及英文户外攻略普遍将“冰湖+神瀑”并列为雨崩必走双线，但2025—2026年德钦多部门联合通告已明确界定冰湖、神湖为未开发开放区域并严禁擅闯。"
+      ],
+      "needs_recheck_fields": [
+        "verified_ticket_price_cny",
+        "verified_offroad_shuttle_fee_cny"
+      ]
+    },
+    {
+      "id": "trek.sichuan.mount-siguniang-valleys",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "classic_trekking_route",
+      "cities": [
+        "aba",
+        "chengdu"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "川西四姑娘山（双桥沟/长坪沟/海子沟）：三沟定位、冬春生态修复期与官方购票实核",
+      "title_en": "Mount Siguniang (Aba, Sichuan) — Shuangqiao, Changping & Haizi Valleys, Seasonal Closures & Official Ticketing",
+      "summary_zh": "四姑娘山位于四川省阿坝州小金县（四姑娘山镇海拔约3200米），距成都约4小时车程，由三条独立购票的沟谷组成：双桥沟以全程观光车与栈道观光为主（不允许自由徒步穿越或露营），长坪沟与海子沟则兼顾常规游览及户外徒步登山。每年冬春森林草原防灭火与生态自然修复期（惯例约11月1日至次年5月31日，视当年评估动态调整，如2026年4月10日起海子沟部分户外线路恢复开放）会暂停沟内常规户外露营与登山活动。",
+      "summary_en": "Located in Xiaojin County, Aba Prefecture (~4 hours from Chengdu; town elevation ~3,200 m), Mount Siguniang comprises three separately ticketed valleys: Shuangqiaogou (sightseeing shuttle and boardwalks only; no backcountry trekking or camping), Changpinggou, and Haizigou (scenic day trails plus regulated trekking/mountaineering). During the annual winter–spring fire-prevention and ecological restoration period (typically Nov 1 to May 31, subject to phased reopenings such as partial Haizigou routes reopening on April 10, 2026), backcountry camping and climbing are suspended.",
+      "applicability": {
+        "who": "从成都出发规划川西雪山观光或合规高海拔徒步的境内外游客",
+        "when": "三条沟常规观光区基本全年开放（旺季6—10月，秋色10月最佳）；户外徒步露营与登山受冬春防火修复期动态管控",
+        "conditions": [
+          "三条沟分别实名购票入园，须通过官方渠道（四姑娘山景区官方平台 / 阿坝旅游网）或人工窗口核验护照原件",
+          "高海拔镇区约3200米，初抵建议预留适应节奏后再进行长坪沟/海子沟较长距离步行"
+        ],
+        "limitations": [
+          "双桥沟全程禁止脱离观光栈道自由徒步、露营或登山",
+          "举办越野跑或登山大会期间，户外活动管理中心将临时暂停赛事涉及区域的户外手续办理"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按体力与季节选沟：首次上高原或行程紧张选双桥沟（乘观光车至红杉林沿途下车赏雪山草甸，最省力）；喜爱木栈道与原始森林轻徒步选长坪沟；计划高海拔草原海子徒步或合规登山选海子沟。",
+        "行前查阅官方公告：登录四姑娘山官网公告页（www.sgns.cn/info/notice）或四姑娘山地质公园官网（www.sgnsgeopark.cn），确认出发当周三条沟开放状态、防火封山通知及是否恰逢赛事管控。",
+        "外籍护照实名入园：提前通过支持护照的官方/阿坝旅游渠道预订，或携带护照原件至对应沟口游客中心人工售票窗办理实名入园与观光车票。"
+      ],
+      "actionable_steps_en": [
+        "Pick the valley matching your pace: choose Shuangqiaogou for effortless shuttle-based snow-peak sightseeing, Changpinggou for forest boardwalk day hikes, and Haizigou for alpine meadow trails or registered mountaineering.",
+        "Verify current trail and fire-closure announcements at www.sgns.cn/info/notice or www.sgnsgeopark.cn before departing Chengdu, noting temporary pauses during major trail-running events.",
+        "Bring your physical passport to purchase or verify tickets at each valley's visitor center manual counter if online platforms restrict foreign passport numbers."
+      ],
+      "pitfalls_or_warnings": [
+        "三条沟入口彼此分离且门票独立，切勿误以为一张大门票可通玩双桥沟、长坪沟和海子沟。",
+        "冬季前往若仅看常规观光区可正常游览双桥沟，但切勿计划在冬春防火禁入期开展长坪沟/海子沟过夜露营或违规穿越。"
+      ],
+      "structured_facts": {
+        "scenic_area_zh": "四姑娘山风景名胜区（国家级自然保护区）",
+        "scenic_area_en": "Mount Siguniang Scenic Area",
+        "town_elevation_m_approx": 3200,
+        "valleys": [
+          {
+            "name_zh": "双桥沟",
+            "mode": "观光车+栈道观光，不允许自由徒步穿越或露营"
+          },
+          {
+            "name_zh": "长坪沟",
+            "mode": "常规游览+报备制户外徒步/穿越"
+          },
+          {
+            "name_zh": "海子沟",
+            "mode": "常规游览+报备制户外徒步/登山（2026-04-10部分户外线路恢复开放）"
+          }
+        ],
+        "official_notice_portal": "https://www.sgns.cn/info/notice",
+        "official_geopark_portal": "https://www.sgnsgeopark.cn/",
+        "verified_valley_ticket_prices_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://abazhou.gov.cn/abazhou/c101955/202604/a5ea16709bc94f44ac20950848ac3bf8.shtml",
+          "publisher": "阿坝藏族羌族自治州人民政府官网",
+          "tier": "S1",
+          "excerpt": "发布四姑娘山国家级自然保护区管理局等联合通告，自2026年4月10日起海子沟部分户外线路恢复开放，并强调动态划定防火与生态修复封闭期。"
+        },
+        {
+          "url": "https://www.sgns.cn/info/notice",
+          "publisher": "四姑娘山景区官方网站",
+          "tier": "S1",
+          "excerpt": "四姑娘山景区官方公告栏，集中发布三沟开放、票务及户外管理动态。"
+        },
+        {
+          "url": "https://www.sgnsgeopark.cn/",
+          "publisher": "四姑娘山地质公园官方网站",
+          "tier": "S1",
+          "excerpt": "官方展示四姑娘山三沟自然地理与地质公园公共服务信息。"
+        },
+        {
+          "url": "https://sichuan.scol.com.cn/ggxw/202405/82535009.html",
+          "publisher": "四川在线（四川省级官方新闻网）",
+          "tier": "S2",
+          "excerpt": "说明四姑娘山每年冬春生态自然修复与防火期惯例管控及6月1日户外活动全面恢复节奏。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_valley_ticket_prices_cny"
+      ]
+    },
+    {
+      "id": "trek.sichuan.siguniang-outdoor-registration",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "outdoor_permit_and_guide_rules",
+      "cities": [
+        "aba"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "四姑娘山户外活动管理中心实名备案、持证高山向导、保险与未成年人强制规定",
+      "title_en": "Mount Siguniang Outdoor Activity Management Center — Mandatory Registration, Certified Guides, Insurance & Paid Rescue",
+      "summary_zh": "四姑娘山是国内山地户外管理最规范的高海拔目的地之一，严格执行《四姑娘山户外活动管理实施细则》与“无报备不进入、无向导不进入”制度。凡在长坪沟、海子沟开展徒步露营、穿越或攀登大峰/二峰等户外活动，均须通过合规户外俱乐部或持证高山向导前往户外活动管理中心现场办理实名登记，做到“人、证（护照/身份证）、保单、申报路线”严格一致；未成年人登山须由法定监护人全程陪同，违规擅闯适用有偿救援追偿。",
+      "summary_en": "Mount Siguniang enforces one of China's strictest alpine outdoor registration systems under the Siguniang Outdoor Activity Management Rules ('no registration, no entry; no licensed guide, no entry'). Anyone undertaking backcountry camping, traverses, or peak climbs (e.g., Dafeng or Erfeng) in Changpinggou or Haizigou must register in person at the Outdoor Activity Management Center through a compliant club/certified alpine guide with matching passport/ID, qualifying outdoor insurance policy, and declared route; minors require full-time parental/guardian accompaniment, and unauthorized entry incurs mandatory paid rescue recovery.",
+      "applicability": {
+        "who": "计划在四姑娘山开展过夜露营、长线穿越（如长穿毕合规段）或雪山攀登的境内外户外爱好者",
+        "when": "仅限于景区官方公告允许开展户外活动的开放时段（非防火/生态修复封闭期且非赛事暂停期）",
+        "conditions": [
+          "必须通过合规机构聘请持证高山向导/协作并前往四姑娘山户外活动管理中心现场备案",
+          "必须提供覆盖高海拔山地户外活动的有效保险保单，且证件（外籍须护照原件）、保单、线路完全匹配"
+        ],
+        "limitations": [
+          "禁止个人或非正规拼团“说走就走”无向导擅自进山露营或登峰",
+          "未成年人无父母（法定监护人）全程陪同及现场签署责任书的，原则上不予发放高海拔登山许可"
+        ]
+      },
+      "actionable_steps_zh": [
+        "提前核实开放窗口与合规俱乐部：确认目标日期不在防火封山期后，委托具备四姑娘山准入备案资质的正规户外机构落实持证高山向导及配比。",
+        "备齐报备三要件：在出行前购买明确承保目标海拔（如5000米以上）及山地救援的专项户外保险，携带护照原件及保单电子/纸质副本。",
+        "现场登记并严守申报路线：抵达四姑娘山镇后随向导至户外活动管理中心办理实名入沟手续并签署风险告知书；入山后严格沿批复线路行进，不得擅自偏离进入保护区核心区或缓冲区。"
+      ],
+      "actionable_steps_en": [
+        "Confirm open outdoor dates and book through a licensed club able to assign certified alpine guides under local guide-ratio rules.",
+        "Purchase high-altitude outdoor insurance explicitly covering your target elevation and mountain evacuation, and bring your physical passport plus a copy of your policy.",
+        "Complete in-person real-name registration and risk acknowledgement at the Siguniang Outdoor Activity Management Center with your guide, and follow only your approved route."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁通过社交平台寻找无证“黑向导”或绕卡逃票进山；一经查处不仅面临《自然保护区条例》高额罚款与旅游失信黑名单，遇险时须全额承担有偿救援费用。",
+        "四姑娘山镇海拔约3200米，登大峰（约5025米）/二峰（约5276米）前应在镇区充分适应1—2天，严禁赶行程盲目冲顶。"
+      ],
+      "structured_facts": {
+        "managing_body_zh": "四姑娘山户外活动管理中心",
+        "core_rule": "无报备不进入、无向导不进入",
+        "required_documents": [
+          "有效护照原件（外籍/港澳台）或身份证",
+          "合规高海拔户外运动保险保单",
+          "持证高山向导/合规俱乐部带队手续"
+        ],
+        "minors_climbing_rule": "须法定监护人（父母）全程陪同并现场签署安全责任书",
+        "paid_rescue_enforced": true,
+        "verified_outdoor_admin_fee_cny": null,
+        "verified_guide_daily_rate_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.sgns.cn/info/notice/3225-2019-11-29-01-24-02-rest-23",
+          "publisher": "四姑娘山景区官方网站",
+          "tier": "S1",
+          "excerpt": "官方发布《关于进一步加强景区内徒步、露营等户外活动安全管理的通知》，明确实名登记、保险保单核验及户外安全管理要求。"
+        },
+        {
+          "url": "https://abazhou.gov.cn/abazhou/c101955/202604/a5ea16709bc94f44ac20950848ac3bf8.shtml",
+          "publisher": "阿坝藏族羌族自治州人民政府官网",
+          "tier": "S1",
+          "excerpt": "明确2026年四姑娘山户外活动必须严格遵守《四姑娘山户外活动管理实施细则》，并由户外活动管理中心规范办理手续。"
+        },
+        {
+          "url": "https://www.china-npa.org/info/1878.jspx",
+          "publisher": "中国风景名胜区协会官网",
+          "tier": "S2",
+          "excerpt": "记录四姑娘山实施山地户外运动突发事件有偿救援管理办法及违规穿越追偿机制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_outdoor_admin_fee_cny",
+        "verified_guide_daily_rate_cny"
+      ]
+    },
+    {
+      "id": "trek.sichuan.daocheng-yading",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "classic_trekking_route",
+      "cities": [
+        "garze"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "川西稻城亚丁景区：官方实名预约、高海拔长短线划分与2026–2027冬春牛奶海/五色海封闭公告",
+      "title_en": "Daocheng Yading (Garze, Sichuan) — Official Booking, High-Altitude Routes & 2026–2027 Winter Closure of Milk/Five-Color Lakes",
+      "summary_zh": "稻城亚丁景区位于四川甘孜藏族自治州稻城县，核心观景与徒步区海拔横跨约3800米至4700米。按景区管理局官方公告，冬春冰冻期（2026年11月26日至2027年4月15日；此前2025—2026年度为2025年11月24日至2026年4月15日）对长线（金刚挑战线：贡嘎措至牛奶海、五色海区域）实施封闭管理并暂停特种马帮，门票由旺季146元下调为120元/人；中线（文殊智慧线/洛绒牛场）与短线（观音慈悲线/冲古寺至珍珠海）全年正常开放。",
+      "summary_en": "Daocheng Yading in Garze Prefecture, Sichuan spans roughly 3,800 to 4,700 meters in elevation. Per official scenic administration notices, the High/Long Route ('Vajra Challenge Route' from Gonggacuo to Milk Lake and Five-Color Lake) closes annually during the winter freeze—from November 26, 2026 through April 15, 2027 (following November 24, 2025 – April 15, 2026)—with horse rides suspended and admission lowered from 146 CNY to 120 CNY/person; meanwhile, the Mid Route (Luorong Pasture) and Short Route (Chonggu Temple / Pearl Lake) remain open year-round.",
+      "applicability": {
+        "who": "计划前往川西高海拔国家自然保护区观雪山及徒步的境内外游客",
+        "when": "长线（牛奶海/五色海）通常仅于4月中旬至11月下旬开放（10月中下旬秋色最佳）；11月下旬至次年4月15日仅开放中线与短线",
+        "conditions": [
+          "须提前通过官方渠道（“稻城亚丁”微信小程序）实名预约；外籍护照如线上无法直接核验，应提前致电景区客服热线（0836-6966022）并携护照原件至游客中心人工窗口办理",
+          "景区内海拔高、昼夜温差大，建议入住香格里拉镇（海拔约2900米）而非高海拔亚丁村以降低夜间高原不适风险"
+        ],
+        "limitations": [
+          "严禁在冬春封闭期内私自翻越进入牛奶海、五色海区域，或擅闯亚丁非游览区/“洛克线”（违规者将面临罚款及终身禁入景区处罚）",
+          "高海拔长线往返强度极大，极端冰雪大风天气时景区电瓶车与观光车将动态调整发车时间"
+        ]
+      },
+      "actionable_steps_zh": [
+        "按季节合理规划路线：4月16日至11月下旬可安排两天分别走短线（冲古寺—珍珠海）与长线（洛绒牛场—牛奶海/五色海）；11月26日至次年4月15日期间则仅规划短线与中线观雪山。",
+        "核对冬春运营时刻：2026年11月26日至2027年4月15日期间，游客中心售票8:20—15:50；观光车去程8:30—16:00、返程10:00—18:00（亚丁村发车9:30—16:30）；电瓶车冲古寺至洛绒牛场10:00—16:00、返程10:30—17:00。",
+        "外籍护照购票对接：出发前致电稻城亚丁官方热线 0836-6966022 确认外籍护照购票与二次入园政策，入园时全程携带护照原件。",
+        "科学海拔阶梯：切勿直飞稻城亚丁机场（海拔超4400米）后当日高强度暴走长线；优先经川西公路逐级升高或先在海拔约2900米的香格里拉镇休整适应。"
+      ],
+      "actionable_steps_en": [
+        "Match your itinerary to the official seasonal calendar: plan Milk Lake & Five-Color Lake (Long Route) only between mid-April and late November; between Nov 26, 2026 and Apr 15, 2027, focus on the Short Route (Pearl Lake) and Mid Route (Luorong Pasture).",
+        "Follow winter operating cutoffs (Nov 26, 2026 – Apr 15, 2027): ticket office 08:20–15:50; eco-bus Visitor Center to Zhaguanbeng 08:30–16:00 (return 10:00–18:00); electric cart Chonggu Temple to Luorong Pasture 10:00–16:00 (return 10:30–17:00).",
+        "Call the scenic hotline (0836-6966022) in advance if the WeChat mini-program rejects your foreign passport, and carry your original passport at all gates and shuttle checks.",
+        "Sleep in lower-elevation Shangri-La Town (~2,900 m) rather than Yading Village (~4,000 m), and avoid flying directly into high-altitude Daocheng Airport and tackling the Long Route on Day 1."
+      ],
+      "pitfalls_or_warnings": [
+        "严禁私自闯入冬春封闭期的牛奶海/五色海或任何亚丁非游览区及“洛克线”；景区已多次对非法穿越者开出罚款及“终身禁入稻城亚丁景区”惩戒。",
+        "长线步行终点海拔接近4700米，遇强风降雪或身体明显不适须果断折返下撤，切勿硬撑登顶。"
+      ],
+      "structured_facts": {
+        "scenic_area_zh": "四川稻城亚丁景区",
+        "scenic_area_en": "Daocheng Yading Scenic Area (Garze, Sichuan)",
+        "long_route_winter_closure_2026_2027": "2026-11-26 至 2027-04-15（贡嘎措至牛奶海、五色海封闭，马帮停运）",
+        "long_route_winter_closure_2025_2026": "2025-11-24 至 2026-04-15",
+        "year_round_open_routes": [
+          "中线（文殊智慧线 / 洛绒牛场）",
+          "短线（观音慈悲线 / 冲古寺至珍珠海）"
+        ],
+        "ticket_price_cny": {
+          "peak_season": 146,
+          "winter_off_season": 120
+        },
+        "winter_hours_2026_2027": {
+          "ticket_office": "08:20-15:50",
+          "shuttle_bus_outbound": "08:30-16:00",
+          "shuttle_bus_return": "10:00-18:00",
+          "electric_cart_outbound": "10:00-16:00",
+          "electric_cart_return": "10:30-17:00"
+        },
+        "public_hotline": "0836-6966022",
+        "verified_shuttle_and_cart_fees_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://cbgc.scol.com.cn/news/8162135",
+          "publisher": "川观新闻（四川日报报业集团官方客户端）",
+          "tier": "S2",
+          "excerpt": "详载稻城亚丁长线（贡嘎措至牛奶海、五色海）2026年11月26日至2027年4月15日封闭管理、门票调至120元/人及冬春售票/观光车/电瓶车精确运行时刻。"
+        },
+        {
+          "url": "https://www.cqnews.net/web/content_1574331173844901888.html",
+          "publisher": "华龙网（重庆官方新闻门户）",
+          "tier": "S2",
+          "excerpt": "发布稻城亚丁景区冬春封闭公告，确认中短线全年正常开放、长线封闭期禁止私入且安全后果自负。"
+        },
+        {
+          "url": "https://sichuan.scol.com.cn/xwtg/202410/82624644.html",
+          "publisher": "四川在线",
+          "tier": "S2",
+          "excerpt": "报道非法穿越稻城亚丁非游览区被依法处罚并纳入“终身禁入景区”黑名单的典型警示案例。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_shuttle_and_cart_fees_cny"
+      ]
+    },
+    {
+      "id": "trek.jiangxi.wugong-mountain",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "classic_trekking_route",
+      "cities": [
+        "pingxiang"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "江西萍乡武功山：高山草甸徒步、两级索道、官方露营区与雷电强对流红线",
+      "title_en": "Wugong Mountain (Pingxiang, Jiangxi) — Alpine Meadow Trekking, Two-Tier Cableways, Camping & Lightning Warnings",
+      "summary_zh": "萍乡武功山主峰金顶海拔约1918米，以绵延十万亩高山草甸闻名，兼具休闲“索道+轻徒步”与经典重装徒步体验。官方门户为www.wugongshan.cn，日常大门票现场70元（提前一日官方线上约60元），配有一级中庵索道与二级金顶索道，金顶及观音宕设有指定高山露营基地。由于山脊开阔无高大树木遮挡，春夏季强对流雷电、大风及暴雨天气极易引发雷击与索道停运，且景区严控未开发野路穿越。",
+      "summary_en": "Rising to ~1,918 meters at Golden Summit in Pingxiang, Jiangxi, Wugong Mountain is celebrated for vast treeless alpine meadows offering both cableway-assisted day walks and overnight ridge treks. Official details are published at www.wugongshan.cn, with standard admission at 70 CNY on-site (~60 CNY booked 1 day ahead online), two cableway tiers (Zhong'an and Golden Summit), and designated summit/Guanyindang campgrounds. Because the open grass ridges offer zero natural shelter, spring–summer thunderstorms carry severe lightning risk and trigger sudden cableway or night-entry closures.",
+      "applicability": {
+        "who": "喜爱高山草甸风光、日出云海露营或中短途进阶徒步的境内外户外旅行者",
+        "when": "5—9月为绿草甸景观期（但夏季多雷阵雨）；10—11月为金黄芦苇与金色草甸秋景；冬季可见雾凇雪景但风寒明显",
+        "conditions": [
+          "景区实行实名制分时预约入园，外籍及港澳台旅客携护照/通行证原件至景区人工窗口核验购票",
+          "自带帐篷或租赁帐篷露营均须在景区划定的指定露营区内搭建，严禁野外违规生火"
+        ],
+        "limitations": [
+          "景区英语标识与英语工作人员较少，外籍游客建议提前准备离线中文翻译与路线图",
+          "遇雷电、大风、暴雨或冰雪结冰预警时索道将临时停运，景区亦可能实施局部或夜间关闭"
+        ]
+      },
+      "actionable_steps_zh": [
+        "合理组合索道与徒步：轻松游览可从石鼓寺游客中心乘一级中庵索道+二级金顶索道再轻徒步登顶；进阶体能者可选择石鼓寺经好汉坡/吊马桩全程徒步上下山，切勿擅闯景区公告之外的无信号野线。",
+        "外籍购票与高铁衔接：乘高铁至“萍乡北站”后换乘旅游大巴直达武功山游客中心；如官方微信小程序不支持护照在线购票，直接凭护照原件在游客中心人工窗口买票及索道票。",
+        "露营防风保暖与雷电避险：即使夏季山顶夜间气温亦可能显著下降且风力强劲，务必携防风冲锋衣与保暖中层；若遇雷雨强对流预警，立即撤离峰顶与开阔草甸，严禁在草甸中央举伞或手持金属登山杖停留。"
+      ],
+      "actionable_steps_en": [
+        "Balance effort using the two cableways (Zhong'an and Golden Summit) from Shigu Temple Visitor Center, or hike official marked stone/boardwalk trails; avoid unauthorized wild routes.",
+        "Arrive via HSR to Pingxiang North Station and board the scenic bus to the visitor center; foreign passport holders can purchase admission and cableway tickets at the manual window with a physical passport.",
+        "Pack windproof/warm layers even for summer summit overnights, and descend immediately from exposed grass ridges if thunder or lightning approaches (never hold umbrellas or metal poles on open meadows)."
+      ],
+      "pitfalls_or_warnings": [
+        "武功山开阔草甸属极高危雷击区，夏季午后强对流多发，务必提前查看气象台雷电预警，遇雷暴严禁滞留金顶空旷处。",
+        "切勿在非官方指定区域私自扎营或携带明火炉具在防火期用火；旺季（如国际帐篷节期间）山顶营位极度紧张须提前核实。"
+      ],
+      "structured_facts": {
+        "scenic_area_zh": "江西萍乡武功山风景名胜区",
+        "scenic_area_en": "Pingxiang Wugong Mountain Scenic Area (Jiangxi)",
+        "summit_elevation_m": 1918,
+        "standard_ticket_cny": {
+          "onsite": 70,
+          "online_1day_advance": 60
+        },
+        "cableways_tiers": [
+          "一级中庵索道（石鼓寺—中庵）",
+          "二级金顶索道（中庵—金顶附近）"
+        ],
+        "official_website": "https://www.wugongshan.cn/ticket/buyTicket.htm?parkId=3460",
+        "foreign_passport_manual_window": true,
+        "verified_cableway_prices_2026_cny": null,
+        "verified_english_signage_coverage": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.wugongshan.cn/ticket/buyTicket.htm?parkId=3460",
+          "publisher": "萍乡武功山景区官方网站",
+          "tier": "S1",
+          "excerpt": "官方公示萍乡武功山景区门票详情、预约须知及主峰海拔与开放规范。"
+        },
+        {
+          "url": "https://www.wugongshan.cn/page/strategyList!info.htm?id=1271",
+          "publisher": "萍乡武功山景区官方网站",
+          "tier": "S1",
+          "excerpt": "官方景区指南，介绍中庵索道、金顶索道、常规徒步线路及观音宕/金顶露营服务。"
+        },
+        {
+          "url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?id=34936&curId=10",
+          "publisher": "中华人民共和国文化和旅游部数据服务平台",
+          "tier": "S1",
+          "excerpt": "文旅部官方名录收录萍乡武功山国家级景区基础信息与高山草甸特色。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_cableway_prices_2026_cny",
+        "verified_english_signage_coverage"
+      ]
+    },
+    {
+      "id": "trek.anhui.mount-huangshan",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "classic_trekking_route",
+      "cities": [
+        "huangshan"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "安徽黄山风景区：全网实名预约、莲花峰轮休与天都峰/西海大峡谷12月起冬季封闭规则",
+      "title_en": "Mount Huangshan (Anhui) — Real-Name Booking, Lotus Peak Rotation & Annual Dec 1 Winter Closures",
+      "summary_zh": "黄山风景区实行严格全网实名分时预约制（现场不设普通售票窗），官方主平台为“黄山旅游官方平台”微信小程序及官网（www.huangshan.com.cn），入园方向（南大门云谷寺或慈光阁、北大门等）须与预约单完全一致。黄山自1987年起推行景点封闭轮休与冬季维护制度：莲花峰自2023年12月1日起处于多年封闭轮休期；天都峰于2024年5月20日恢复开放，但每年12月1日起与西海大峡谷及西大门同步进入冬季封闭维护至次年春季。",
+      "summary_en": "Mount Huangshan enforces strict 100% advance real-name timed ticketing (no walk-up general ticket sales) via the official Huangshan Tourism Platform and www.huangshan.com.cn, requiring entry through the exact gate/direction booked (e.g., South Gate Yungu vs. Ciguang Pavilion). Under Huangshan's landmark ecological rotation and winter-safety regime, Lotus Peak entered multi-year rotational rest on December 1, 2023; Tiandu Peak reopened on May 20, 2024 after 5.5 years of rest, and closes every winter starting December 1 alongside West Sea Grand Canyon and the West Gate until spring.",
+      "applicability": {
+        "who": "计划登顶黄山、体验石阶高强度徒步或入住山顶观日出云海的境内外游客",
+        "when": "全年开放核心主景区；天都峰与西海大峡谷通常仅于次年4月至11月30日开放，12月1日起例行冬闭",
+        "conditions": [
+          "须提前完成实名分时预约并严格对应入园大门与上下山方向",
+          "外籍游客如在小程序预约常规门票或天都峰限额名额受限，可提前通过山顶预订酒店礼宾部协助或携带护照原件核验官方人工通道"
+        ],
+        "limitations": [
+          "莲花峰处于多年封闭轮休期，期间严禁任何游客登顶",
+          "冬季12月至次年3月期间，天都峰、西海大峡谷及西大门均关闭，仅开放光明顶、玉屏楼（迎客松）、北海、始信峰等常规主环线"
+        ]
+      },
+      "actionable_steps_zh": [
+        "核对季节开放清单：若目标包含天都峰与西海大峡谷（及地轨缆车），须将行程安排在4月至11月30日之间，且天都峰在开放季需另行关注当日限流预约规则。",
+        "精准匹配方向与酒店：预订前确认南大门云谷寺（后山较缓）或慈光阁（前山较陡）的入园方向；若计划山顶过夜观日出，须提前数周锁定光明顶/北海/玉屏片区山顶酒店。",
+        "冬季防滑装备与安全：12月至次年3月游览黄山须备防滑冰爪与防寒手套，严格遵守游步道指引，切勿翻越护栏进入未开放野域（黄山严格实施有偿救援）。"
+      ],
+      "actionable_steps_en": [
+        "Align travel dates with peak openings: schedule visits between April and November 30 if you want to hike West Sea Grand Canyon or Tiandu Peak (noting Tiandu Peak requires separate daily quota registration when open).",
+        "Match your booked entry gate (Yungu Temple back-mountain vs. Ciguang Pavilion front-mountain) exactly to your arrival shuttle, and book mountaintop hotels weeks ahead for sunrise stays.",
+        "From December through March, pack slip-on traction cleats (microspikes) for icy stone stairs and stay strictly inside open corridors (Huangshan enforces paid rescue for unauthorized areas)."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在12月1日至次年3月底专程为打卡西海大峡谷或天都峰赴黄山，二者冬季例行封闭；莲花峰则处于多年轮休封闭中。",
+        "未按预约入口方向入园将被闸机拦截，旺季现场难以改签当日其他方向名额。",
+        "黄山严格执行《黄山风景名胜区有偿救援实施办法》，擅入未开放区域遇险须自担救援费用。"
+      ],
+      "structured_facts": {
+        "scenic_area_zh": "安徽黄山风景区",
+        "scenic_area_en": "Mount Huangshan Scenic Area (Anhui)",
+        "lotus_peak_status": "自2023-12-01起进入多年封闭轮休期（暂不开放）",
+        "tiandu_peak_status": "2024-05-20恢复开放，每年12月1日起进入冬季封闭维护至次年春季",
+        "west_sea_grand_canyon_status": "每年12月1日起同步西大门进入冬季封闭维护至次年春季",
+        "official_website": "https://www.huangshan.com.cn/detail/ticket?id=7019&m_id=730&page=1",
+        "advance_real_name_booking_mandatory": true,
+        "paid_rescue_enforced": true,
+        "verified_peak_winter_ticket_prices_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.huangshan.com.cn/detail/ticket?id=7019&m_id=730&page=1",
+          "publisher": "黄山风景区官方网站（黄山旅游官方平台）",
+          "tier": "S1",
+          "excerpt": "官方发布黄山门票实名分时预约入口、入园方向核验与购票规则。"
+        },
+        {
+          "url": "https://www.news.cn/politics/20250321/41d5fbcb1a2747408c80bbc89f32d2dc/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "报道“世界双遗产”黄山自1987年推行的主要景点定期封闭轮休与生态休养生息制度。"
+        },
+        {
+          "url": "https://difang.gmw.cn/ah/2025-12/01/content_38450912.htm",
+          "publisher": "光明网安徽频道",
+          "tier": "S2",
+          "excerpt": "报道黄山天都峰、西海大峡谷及西大门自12月1日起进入冬季封闭维护期暂停开放公告。"
+        },
+        {
+          "url": "https://www.jfdaily.com/wx/detail.do?id=751484",
+          "publisher": "上观新闻（解放日报社）",
+          "tier": "S2",
+          "excerpt": "记录黄山天都峰结束5年半封闭轮休并于2024年5月20日恢复开放节点。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_peak_winter_ticket_prices_cny"
+      ]
+    },
+    {
+      "id": "trek.shaanxi.mount-huashan",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "classic_trekking_route",
+      "cities": [
+        "weinan",
+        "xian"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S2",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-02-27",
+      "update_cadence": "monthly",
+      "title_zh": "陕西华山景区：实名分时预约、2026年9月起长空栈道/鹞子翻身检修暂停与夜爬/护照实核",
+      "title_en": "Mount Huashan (Shaanxi) — Real-Name Booking, Sept 2026 Plank Walk Closure, Night Hike & Passport Entry",
+      "summary_zh": "华山位于陕西渭南华阴市（距西安高铁仅约30分钟至华山北站），实行全面实名制分时预约（最早可提前10天预约，现场不设普通门票窗口）。旺季门票160元（3—11月）、淡季100元（12—2月），有效期48小时；西峰（太华）与北峰（三特）索道及徒步通道（华山门24小时开放）入口不互通。重要核实更新：自2026年9月15日起，长空栈道与鹞子翻身因全面设施检修和安全防护升级暂停对外开放，具体恢复时间以景区官方后续验收公告为准。",
+      "summary_en": "Located in Huayin near Xi'an (~30 minutes by HSR to Huashan North Station), Mount Huashan enforces strict 100% advance real-name timed booking (up to 10 days ahead, no walk-up general ticket window). Tickets are 160 CNY peak (Mar–Nov) / 100 CNY off-season (Dec–Feb) valid for 48 hours; cableway entries (West/North Peak via Visitor Center) and the 24-hour foot trail (Huashan Gate / Yuquan Temple) are non-interchangeable. Crucial 2026 update: starting September 15, 2026, both Changkong Plank Walk and Yaozi Fanshen closed for comprehensive structural maintenance and safety upgrades pending official reopening approval.",
+      "applicability": {
+        "who": "从西安短途高铁往返、挑战华山险峻花岗岩峰群索道游或传统夜爬的境内外游客",
+        "when": "全年开放常规主峰区（东/西/南/北/中峰）；冬季11—12月偶有索道年度计划检修及大风冰雪临时停运",
+        "conditions": [
+          "必须提前通过官方渠道（“华山旅游服务平台”微信公众号/小程序或授权平台）实名分时预约",
+          "外籍及港澳台游客预约后须携本人有效护照原件至游客中心“特殊票种办理处”人工窗口核验换票入园"
+        ],
+        "limitations": [
+          "长空栈道与鹞子翻身自2026年9月15日起暂停对外开放检修，截至2026-12-29恢复日期仍待官方公告",
+          "徒步夜爬仅限从华山门（“自古华山一条路”）按预约时段进入，智取华山路陡峭且无夜间保障不宜夜爬"
+        ]
+      },
+      "actionable_steps_zh": [
+        "行前核查险道与索道动态：出发前致电华山景区咨询热线（0913-8376888）或查看官方公众号公告，核实当日西峰/北峰索道是否因大风检修停运，以及长空栈道/鹞子翻身是否已验收恢复开放。",
+        "选定正确入园通道：乘西峰索道（单程140元+进山车40元）或北峰索道（单程80元+进山车20元）须预约“游客中心入口”；全程徒步或夜爬看东峰日出须预约“华山门/玉泉院徒步入口”，两者不可混用。",
+        "外籍护照人工核验：乘高铁抵华山北站后转乘公交/出租车至游客中心，携带护照原件至特殊票种人工窗口核验取票；夜爬务必准备防风保暖外衣、手套与头灯。"
+      ],
+      "actionable_steps_en": [
+        "Verify live cableway and cliff-walk status before departing Xi'an (hotline 0913-8376888 or the official WeChat account), checking whether West/North cableways face wind or maintenance pauses and whether Changkong Plank Walk has formally reopened.",
+        "Book the exact matching gate: Visitor Center entry for West Peak Cableway (140 CNY + 40 CNY bus) or North Peak Cableway (80 CNY + 20 CNY bus), versus Huashan Gate (Yuquan Temple) entry for the 24-hour foot trail / night climb.",
+        "Take the HSR to Huashan North Station, bring your physical passport to the Visitor Center's special/foreign ticket counter for verification, and pack warm layers, gloves, and a headlamp for night ascents."
+      ],
+      "pitfalls_or_warnings": [
+        "切勿在未核实官方复开公告前专为打卡“长空栈道”或“鹞子翻身”奔赴华山；2026年9月15日起二者暂停开放进行安全升级。",
+        "即便在夏季，华山夜间山顶候日出体感极寒风大，务必自带防风厚外套或现场租大衣；冬春季西峰索道亦可能排期年度停运检修（如2026年11月23日至12月20日曾例行检修）。"
+      ],
+      "structured_facts": {
+        "scenic_area_zh": "陕西华山风景名胜区",
+        "scenic_area_en": "Mount Huashan Scenic Area (Shaanxi)",
+        "ticket_price_cny": {
+          "peak_mar_to_nov": 160,
+          "off_season_dec_to_feb": 100,
+          "validity_hours": 48
+        },
+        "cableways_oneway_cny": {
+          "west_peak_taihua": 140,
+          "west_peak_shuttle": 40,
+          "north_peak_sante": 80,
+          "north_peak_shuttle": 20
+        },
+        "changkong_and_yaozifanshen_status": "自2026-09-15起暂停对外开放检修升级，复开时间待官方验收公告",
+        "advance_booking_window_days": 10,
+        "foreign_passport_special_window": true,
+        "public_hotline": "0913-8376888",
+        "verified_changkong_reopen_date": null,
+        "verified_official_scenic_website_url": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.sina.cn/news/article/comos_nkfnzvt5620297.html",
+          "publisher": "新浪新闻（汇总华山景区2026年冬季票价、预约与索道检修官方公告）",
+          "tier": "S2",
+          "excerpt": "载明华山冬季门票100元、全网实名分时预约、2026年9月15日起长空栈道/鹞子翻身暂停检修及西峰索道检修实况。"
+        },
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741547/c1774117/content.html",
+          "publisher": "国家移民管理局官网（转自商务部/文旅部等9部门2026年3月文件）",
+          "tier": "S1",
+          "excerpt": "明确全国热门景区持续推进外籍护照实名预约适配与线下人工窗口服务便利化保障。"
+        },
+        {
+          "url": "https://www.xa.gov.cn/gk/zcfg/zcwj/xaszfwj/2113072707573153794.html",
+          "publisher": "西安市人民政府官网",
+          "tier": "S1",
+          "excerpt": "发布2026—2027年度陕西关中秦岭片区森林草原防灭火封山与严禁火源入山管理规范。"
+        }
+      ],
+      "conflicts": [
+        "过往大量英文指南仍称长空栈道全年常规开放且现场30元租安全带即可游览，但自2026年9月15日起长空栈道与鹞子翻身已进入安全升级暂停开放阶段，务必行前核查最新复开公告。"
+      ],
+      "needs_recheck_fields": [
+        "verified_changkong_reopen_date",
+        "verified_official_scenic_website_url"
+      ]
+    },
+    {
+      "id": "trek.hunan.zhangjiajie-wulingyuan",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "classic_trekking_route",
+      "cities": [
+        "zhangjiajie"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "seasonal",
+      "title_zh": "湖南张家界国家森林公园（武陵源）：四日有效预约、五大门票站与高强度徒步动线",
+      "title_en": "Zhangjiajie National Forest Park / Wulingyuan (Hunan) — 4-Day Multi-Entry, 5 Gates & High-Intensity Hiking",
+      "summary_zh": "张家界国家森林公园（武陵源核心景区）实行大门票（含园内环保车）连续4日内多次有效制，但第2至第4日再次入园仍须提前通过官方小程序预约入园时段与门票站。公园设东（吴家峪/标志门）、南（森林公园）、西（杨家界）、北（天子山）、中（梓木岗）五大入口；“三索一梯”（黄石寨、天子山、杨家界索道及百龙天梯）与十里画廊小火车可另购或选择官方“一票制”联票。金鞭溪、黄石寨与杨家界为高强度徒步核心板块。",
+      "summary_en": "Zhangjiajie National Forest Park (Wulingyuan) issues 4-day multi-entry admission (including internal eco-buses), though re-entry on Days 2–4 still requires booking a time slot and entrance gate on the official mini-program. Five gates serve the park—East (Wujiayu), South (Forest Park), West (Yangjiajie), North (Tianzishan), and Middle (Zimugang)—while the 'Three Cableways + One Elevator' (Huangshizhai, Tianzishan, Yangjiajie cableways and Bailong Elevator) are ticketed separately or bundled under the park's 'One-Ticket' pass. Golden Whip Stream, Huangshizhai, and Yangjiajie offer the park's most rewarding intense hiking routes.",
+      "applicability": {
+        "who": "计划深度徒步张家界石英砂岩峰林、避开纯旅行团观光动线的境内外户外旅行者",
+        "when": "全年开放，春秋季（4—5月、9—11月）气候最佳；冬季山上偶有冰雪结冰但游人稀少",
+        "conditions": [
+          "实名制分时预约入园，首次入园外籍游客走人工通道核验护照原件并录入人脸，后续有效期内可刷脸通行",
+          "张家界国家森林公园、天门山国家森林公园与张家界大峡谷玻璃桥分属三个独立景区与购票系统，切勿混淆"
+        ],
+        "limitations": [
+          "杨家界乌龙寨、一步登天等天然峰墙阶梯狭窄陡峭，雨雪湿滑期或体力不足者应慎行",
+          "金鞭溪等峡谷沿线野生猕猴众多，严禁投喂或手提塑料袋食物引诱抓咬"
+        ]
+      },
+      "actionable_steps_zh": [
+        "理清独立景区与门站：预订张家界国家森林公园（武陵源）时，住武陵源城区选“东门（吴家峪标志门）”最便捷，专攻金鞭溪与黄石寨徒步可选“南门（森林公园门票站）”。",
+        "规划高强度徒步组合：体力充沛者可一日走金鞭溪全长约7.5公里平缓峡谷（约2.5—3小时）衔接攀登黄石寨或乱窜坡上袁家界；另一日深入杨家界乌龙寨、天波府与天子山步游道，结合“三索一梯”一票制灵活省力。",
+        "完成护照人工首检与次日预约：外籍游客可经支持护照的授权平台或人工窗口购票（65周岁及以上长者政策凭护照原件至人工窗口核实）；首日入园录入人脸后，切记每晚提前为次日再次入园在官方渠道预约时段。"
+      ],
+      "actionable_steps_en": [
+        "Keep the three parks distinct (National Forest Park vs. Tianmen Mountain vs. Grand Canyon); stay near the East Gate (Wujiayu) for overall convenience or use the South Gate for Golden Whip Stream and Huangshizhai hikes.",
+        "Build a two-day high-intensity trekking plan: combine the 7.5 km Golden Whip Stream gorge walk (~2.5–3 hours) with the steep ascent of Huangshizhai or Luanchuanpo to Yuanjiajie, then dedicate another day to Yangjiajie's cliff staircases and Tianzishan trails, mixing in the 'One-Ticket' cableway/elevator pass as needed.",
+        "Complete manual passport verification and facial enrollment on Day 1 (and verify age-based senior waivers at the manual counter with your passport), then remember to reserve your Day 2–4 entry slot ahead of time."
+      ],
+      "pitfalls_or_warnings": [
+        "大门票虽4日有效，但第2—4日未提前做“再次入园预约”在旺季可能无法刷闸入场。",
+        "金鞭溪与黄石寨沿线野生猕猴具抢食习性，切勿当面打开零食包装、手拎塑料袋或挑逗猕猴。",
+        "五一、国庆及暑假上午东门与百龙天梯排队可达1—2小时，建议07:30前早入园或逆向走西门/南门错峰。"
+      ],
+      "structured_facts": {
+        "scenic_area_zh": "张家界国家森林公园（武陵源核心景区）",
+        "scenic_area_en": "Zhangjiajie National Forest Park (Wulingyuan)",
+        "ticket_validity_days": 4,
+        "reentry_reservation_required_days_2_to_4": true,
+        "five_gates": [
+          "东门（吴家峪/标志门）",
+          "南门（森林公园门票站）",
+          "西门（杨家界门票站）",
+          "北门（天子山门票站）",
+          "中门（梓木岗门票站）"
+        ],
+        "hiking_highlights": [
+          "金鞭溪（约7.5公里峡谷步道）",
+          "黄石寨登山石阶",
+          "杨家界乌龙寨与天波府陡峭阶梯"
+        ],
+        "one_ticket_transport_bundle_available": true,
+        "foreign_passport_first_entry_manual_face_enroll": true,
+        "verified_peak_ticket_price_2026_cny": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.hunan.gov.cn/hnszf/hnyw/szdt/202312/t20231202_32455306.html",
+          "publisher": "湖南省人民政府门户网站",
+          "tier": "S1",
+          "excerpt": "官方发布张家界武陵源景区新推“一票制”交通联票（整合“三索一梯”及多日畅游便利服务）。"
+        },
+        {
+          "url": "https://fgw.zjj.gov.cn/c6686/20180920/i420317.html",
+          "publisher": "张家界市发展和改革委员会官网",
+          "tier": "S1",
+          "excerpt": "官方载明武陵源核心景区四日有效通票框架及淡旺季票价定价管理机制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_peak_ticket_price_2026_cny"
+      ]
+    },
+    {
+      "id": "trek.policy.seasonal-closure-and-fire-bans",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "seasonal_closure_and_fire_policy",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "seasonal",
+      "title_zh": "中国山地景区与国家公园森林防火封山令、生态轮休及季节性闭园总则",
+      "title_en": "China Mountain Parks & National Parks — Forest Fire Closure Orders, Ecological Rotation & Winter Closures",
+      "summary_zh": "中国绝大多数林区、山地自然保护地与国家公园每年秋末至次年初夏（普遍为10月/11月至次年5月31日）进入森林草原防火期，各地政府与林草/应急部门常态化发布封山令或总林长令。重要界限在于：封山令重点禁止一切外来人员擅入未开发野山与保护区核心区，并严禁携带任何火种入林；正规A级景区则在落实实名预约与火种收缴后有序开放，但部分高海拔/冰冻危险段（如亚丁长线、黄山西海大峡谷与天都峰、四姑娘山冬春户外线）同步实行例行冬季封闭或多年轮休。",
+      "summary_en": "Across most of China's mountain forests, nature reserves, and national parks, the official forest and grassland fire-prevention season runs from late autumn through late spring (commonly Oct/Nov to May 31), governed by local government closure orders. Crucially, fire closures ban all unauthorized entry into undeveloped wilderness and reserve core zones as well as any ignition sources in forests, whereas regulated A-level scenic parks usually remain open under timed entry and lighter confiscation—subject to routine winter ice closures (e.g., Yading Long Route, Huangshan West Sea Canyon/Tiandu Peak, Siguniang backcountry) or multi-year peak rotations.",
+      "applicability": {
+        "who": "计划在10月至次年5月（尤其冬春干燥季与节假日）赴中国山区徒步、露营或游览国家森林公园的境内外游客",
+        "when": "每年森林草原防火期（多地为10/11月至次年5月31日）及极端雨雪地质灾害预警期",
+        "conditions": [
+          "进入任何林区与山地景区入口必须配合防火扫码登记及火种收缴检查",
+          "出发前须逐一核实目的地当年度地方政府封山通告与景区开放公告"
+        ],
+        "limitations": [
+          "各省市防火期起止日期与高火险红色预警应急闭园措施因地而异，并无全国单一固定开关日期",
+          "高火险等级期间，即便常规开放的森林公园亦可能临时禁止进入林下步道或全园闭园"
+        ]
+      },
+      "actionable_steps_zh": [
+        "区分“封野山”与“景区冬游”：查阅目的地省级/市级人民政府、林业和草原局及目标景区官网公告，明确常规观光区是否正常开放、以及哪些高海拔徒步线或露营区已冬闭。",
+        "入山彻底清空火源：进山前自觉交出或切勿携带打火机、火柴、炉头气罐、烟花爆竹等任何火源，严禁在林区吸烟、野炊或使用明火炉具。",
+        "建立备选行程：11月下旬至次年4月赴川西、云南、秦岭或皖南山地，提前预留低海拔文化或备用观光方案以应对突发暴雪、高火险或暴雨临时闭园。"
+      ],
+      "actionable_steps_en": [
+        "Check provincial/municipal government, forestry bureau, and scenic park notices before traveling to distinguish wild-mountain bans from open winter sightseeing areas.",
+        "Leave all lighters, matches, camping stoves, and fuel canisters behind before entering mountain forest gates; smoking and open flames are strictly illegal in fire zones.",
+        "Prepare lower-elevation backup itineraries when visiting Sichuan, Yunnan, Shaanxi, or Anhui mountains between late November and April in case of sudden snow, high-fire-danger, or storm closures."
+      ],
+      "pitfalls_or_warnings": [
+        "在防火期野外违规用火（含吸烟、野炊烧水）即使未引发山火，也可依《森林防火条例》及《治安管理处罚法》面临罚款与行政拘留；引发森林火灾将依法追究刑事责任。",
+        "严禁轻信社交媒体上“避开卡口绕行进山”的帖子，防火期山口卡点与无人机/红外巡护严密。"
+      ],
+      "structured_facts": {
+        "typical_fire_prevention_season": "多地为当年10月/11月至次年5月31日（以属地通告为准）",
+        "strictly_prohibited_items_in_forests": [
+          "打火机与火柴",
+          "野外吸烟与明火野炊",
+          "便携气罐与明火露营炉具"
+        ],
+        "typical_winter_closed_scenic_segments": [
+          "稻城亚丁长线（11月下旬—次年4月15日）",
+          "黄山西海大峡谷与天都峰（12月1日—次年春季）",
+          "四姑娘山冬春防火修复期户外线（按年度通告动态执行）"
+        ],
+        "verified_uniform_national_dates": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.xa.gov.cn/gk/zcfg/zcwj/xaszfwj/2113072707573153794.html",
+          "publisher": "西安市人民政府官网",
+          "tier": "S1",
+          "excerpt": "发布《关于做好2026—2027年度森林草原防灭火工作的通告》，明确防火期严禁火种入山、林区封控与违规用火追责规定。"
+        },
+        {
+          "url": "https://travel.china.com.cn/txt/2025-12/05/content_118213148.shtml",
+          "publisher": "中国网（国务院新闻办领导国家重点新闻网站）",
+          "tier": "S2",
+          "excerpt": "报道四川甘孜州冬春森林防火期对部分高海拔非开放区域及林区实施封山管控、严禁外来人员擅入公告。"
+        },
+        {
+          "url": "https://ghzyj.gz.gov.cn/gkmlpt/content/11/11169/post_11169228.html",
+          "publisher": "广州市规划和自然资源局官网",
+          "tier": "S1",
+          "excerpt": "官方提示森林公园入园严查火源、实名防火登记及禁带易燃品入林安全要求。"
+        },
+        {
+          "url": "https://www.news.cn/politics/20250321/41d5fbcb1a2747408c80bbc89f32d2dc/c.html",
+          "publisher": "新华网",
+          "tier": "S2",
+          "excerpt": "报道黄山风景区常态化景点封闭轮休与冬季生态修复机制。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_uniform_national_dates"
+      ]
+    },
+    {
+      "id": "trek.policy.foreign-passport-park-ticketing",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "inbound_ticketing_convenience",
+      "cities": [
+        "nationwide"
+      ],
+      "evidence_type": "official_fact",
+      "source_tier": "S1",
+      "confidence": "high",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-03-29",
+      "update_cadence": "quarterly",
+      "title_zh": "文旅部及9部门入境游景区便利化新政：外籍护照实名预约、线下人工窗口保障与多元支付",
+      "title_en": "Inbound Scenic Park Access Policy (MCT & 9 Ministries, 2026) — Passport Ticketing, Manual Counters & Payment Rights",
+      "summary_zh": "针对外籍游客赴华游览国家公园与山地景区长期面临的“小程序仅支持中国身份证”痛点，文化和旅游部明确要求常年不超过最大承载量的景区原则上不实行“一刀切”预约，并强制保留线下人工购票与咨询窗口。2026年3月16日，商务部、文化和旅游部、体育总局、国家移民管理局等9部门联合印发《关于促进旅行服务出口 扩大入境消费的政策措施》（商服贸发2026年第39号），持续推动重点景区升级护照与外国人永居证线上线下核验适配、多语种引导及外卡/扫码/现金多元支付。",
+      "summary_en": "Addressing foreign travelers' long-standing difficulty with domestic-ID-only scenic mini-programs, China's Ministry of Culture and Tourism (MCT) instructed parks that rarely hit maximum capacity to abolish blanket reservation barriers and mandated keeping offline manual ticket and service counters open. On March 16, 2026, nine ministries including MOFCOM, MCT, Sports, and NIA jointly issued policy measures (ShangFuMaoFa [2026] No. 39) accelerating online/offline foreign passport and Foreign Permanent Resident ID compatibility, multilingual guidance, and international card/mobile/cash payment acceptance at major scenic areas.",
+      "applicability": {
+        "who": "持外国护照、外国人永久居留身份证或港澳台证件游览中国4A/5A级山地景区与国家公园的入境旅客",
+        "when": "全年适用（高峰节假日热门5A景区仍实行实名分时限流预约）",
+        "conditions": [
+          "入园购票与实名核验须随身携带有效护照原件或外国人永久居留身份证原件",
+          "热门限流5A级景区（如黄山、华山、张家界、九寨沟、稻城亚丁等）仍须提前规划实名预约"
+        ],
+        "limitations": [
+          "偏远县级或高海拔中小景区系统改造进度不均，部分微信小程序仍可能对外国护照姓名空格/长度报错，需依赖线下人工窗口或支持护照的授权国际渠道"
+        ]
+      },
+      "actionable_steps_zh": [
+        "优先检查线上护照适配：在景区官方渠道或支持外国护照填写的授权平台预订；填写姓名时严格与护照机读区（MRZ）大写字母顺序一致。",
+        "遇系统受阻直奔人工窗口：若官方小程序仅接受18位大陆身份证号或无法刷外卡，切勿放弃行程，直接携带护照原件至景区游客中心“线下人工售票/特殊证件窗口（外宾窗口）”现场办理实名出票与入园核验。",
+        "备妥三重支付保障：提前将国际Visa/Mastercard绑定至支付宝或微信支付，并随身携带适量人民币现金备用（4A级以上重点涉外景区须保障多元化支付与现金受理）。"
+      ],
+      "actionable_steps_en": [
+        "Check passport support on the park's official portal or authorized passport-enabled booking channels, entering your full name exactly as printed on your passport's machine-readable zone (MRZ).",
+        "If a mini-program blocks non-Mainland IDs, proceed directly to the park visitor center's offline manual/foreign-passport window (人工窗口 / 特殊票种窗口) with your original passport—mandatory offline windows remain protected under national policy.",
+        "Link an international Visa/Mastercard to Alipay or WeChat Pay ahead of travel and carry backup RMB cash, as major 4A+ scenic areas are directed to support multi-channel payments."
+      ],
+      "pitfalls_or_warnings": [
+        "取消“一刀切”预约不等于热门5A山岳景区无需预约；黄山、华山、张家界、稻城亚丁及雨崩（2026年12月起）等高承载敏感景区在旺季与节假日仍严格执行提前实名限流。",
+        "绝不通过景区外围无资质“黄牛”高价代购门票，所有实名入园均须人证一致核验。"
+      ],
+      "structured_facts": {
+        "policy_document_2026": "《关于促进旅行服务出口 扩大入境消费的政策措施》（商服贸发2026年第39号，2026-03-16）",
+        "issuing_ministries_count": 9,
+        "mandatory_offline_manual_window": true,
+        "accepted_foreign_ids": [
+          "有效外国护照原件",
+          "中华人民共和国外国人永久居留身份证"
+        ],
+        "payment_modes_promoted_4a_plus": [
+          "境外银行卡（外卡）",
+          "移动扫码支付",
+          "人民币现金"
+        ],
+        "verified_uniform_english_booking_app": null,
+        "official_only": true,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.nia.gov.cn/n741440/n741547/c1774117/content.html",
+          "publisher": "国家移民管理局官网（发布商务部、文旅部等9部门联合文件）",
+          "tier": "S1",
+          "excerpt": "2026年3月16日印发《关于促进旅行服务出口 扩大入境消费的政策措施》，要求热门景区持续提升外国游客护照预约购票、多语种引导与支付便利化水平。"
+        },
+        {
+          "url": "https://www.thepaper.cn/newsDetail_forward_28909320",
+          "publisher": "澎湃新闻（援引文化和旅游部新闻发布会）",
+          "tier": "S2",
+          "excerpt": "报道文旅部明确常年不超过最高承载量景区不实行预约、保留线下人工购票窗口并推进外国护照/永居证线上线下核验适配。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_uniform_english_booking_app"
+      ]
+    },
+    {
+      "id": "trek.community.highland-treks-foreigner-logistics",
+      "domain": "winter_ski_and_outdoor",
+      "subtopic": "community_trekking_tips",
+      "cities": [
+        "diqing",
+        "lijiang",
+        "huangshan",
+        "zhangjiajie",
+        "aba",
+        "garze"
+      ],
+      "evidence_type": "community_experience",
+      "source_tier": "S3",
+      "confidence": "medium",
+      "checked_on": "2026-12-29",
+      "expires_on": "2027-06-29",
+      "update_cadence": "semiannual",
+      "title_zh": "社区实操避坑：外籍徒步者行李转运、护照随身防潮、人工窗口与移动支付实测经验",
+      "title_en": "Community Field Notes — Luggage Transfers, Passport Pouches, Manual Gates & Digital Payments on China's Classic Treks",
+      "summary_zh": "汇总海外徒步社区（Reddit r/chinatravel、r/travelchina、r/chinatravelpal 等2025—2026年实测分享，属非官方社区经验）：外籍徒步者在虎跳峡、雨崩、亚丁、黄山、张家界等经典线路最常遇到的痛点并非路线难度本身，而是大件行李托运衔接、小程序外籍护照报错（如黄山天都峰抽签/预约及张家界长者优惠自动机拒识）以及山间零现金交易环境。提前做好门户城市寄存、备好防水护照袋并善用人工窗口与酒店礼宾协助可大幅降低摩擦。",
+      "summary_en": "Synthesizing 2025–2026 field reports from international traveler communities (Reddit r/chinatravel, r/travelchina, r/chinatravelpal — non-official community experience), the biggest hurdles for foreign hikers on China's iconic mountain routes are rarely trail difficulty alone, but rather main-luggage handling, WeChat mini-program passport glitches (e.g., Huangshan Tiandu Peak quotas or Zhangjiajie senior discount kiosks), and near-cashless trailside commerce. Using gateway hotel luggage storage, waterproof passport pouches, manual counters, and mountaintop hotel concierge help resolves most friction.",
+      "applicability": {
+        "who": "持外国护照自助或半自助行走虎跳峡、雨崩、四姑娘山、亚丁、黄山、张家界与武功山的入境徒步者",
+        "when": "全年常规徒步季节（实测经验具有时效性与个体差异，入园规则仍以景区当日官方公告为准）",
+        "conditions": [
+          "本条目为社区实操经验汇总（S3），不构成官方政策承诺"
+        ],
+        "limitations": [
+          "客栈行李拼车转运价格、门户酒店免费寄存时限及偏远民宿涉外扫描仪配置可能随季节变化，出发前须当面或在线二次确认"
+        ]
+      },
+      "actionable_steps_zh": [
+        "分层寄存大件行李：走虎跳峡高路可将大箱寄存在丽江/香格里拉酒店，或委托桥头/沿途客栈（如中途客栈、Tina's 等区域）安排车辆转运（社区实测单程约30—50元人民币，具体以现场商定为准）；进雨崩大箱存飞来寺/德钦酒店；游亚丁与四姑娘山存门户镇酒店，仅背20—30L轻装包进山。",
+        "护照放防水袋全程随身：山间多雨雾且闸机、索道、偏远公安检查站与民宿登记均须核验原件，建议将护照放入密封防水袋贴身携带；订偏远藏区/山区民宿前务必确认其具备涉外旅客登记条件。",
+        "破解小程序护照门槛：若黄山山顶限流峰预约、武功山门票或张家界65岁以上外籍长者免票无法在自助机/小程序完成，主动寻求已预订的山顶酒店前台协助，或直接到景区“人工窗口/外宾窗口”现场核验。",
+        "行前绑定移动支付：即便在虎跳峡高路沿途水果摊或山间茶歇点，商户也几乎全面使用支付宝/微信扫码收款，行前务必绑定境外Visa/Mastercard并小额测试。"
+      ],
+      "actionable_steps_en": [
+        "Use a split-luggage strategy: leave big suitcases at your hotel in Lijiang/Shangri-La (or arrange trailhead-to-guesthouse bag transfers along Tiger Leaping Gorge, reported around 30–50 CNY locally), at Feilai Temple/Deqin for Yubeng, or at gateway hotels for Yading/Siguniang, trekking with only a 20–30L daypack.",
+        "Carry your physical passport inside a sealed waterproof pouch at all times for gates, cableways, highway checkpoints, and remote guesthouse police registration; confirm in advance that remote village inns can register foreign passports.",
+        "Bypass mini-program passport errors by heading straight to the park's Manual Ticket Counter (人工窗口) or asking your booked mountaintop hotel concierge to help secure restricted peak quotas or senior waivers.",
+        "Set up Alipay and WeChat Pay linked to an international Visa/Mastercard before leaving the city, as even remote trailside tea stalls rarely accept cash."
+      ],
+      "pitfalls_or_warnings": [
+        "社区经验仅作实操参考，涉及虎跳峡中虎跳封控、雨崩冰湖禁入、华山长空栈道停开等安全与开放边界，必须以景区最新官方公告为准，切勿轻信过时帖子。",
+        "武功山等国际游客相对较少的山地景区英语标识有限，出发前务必提前下载离线中英翻译词库与离线地形图。"
+      ],
+      "structured_facts": {
+        "evidence_boundary": "non_official_community_experience_s3",
+        "reported_tlg_bag_transfer_range_cny": "约30-50元人民币（社区实测参考，非官方定价）",
+        "recommended_daypack_liters": "20-30L",
+        "key_friction_points": [
+          "微信小程序外籍护照字段报错",
+          "自助闸机无法自动识别外籍长者年龄优惠",
+          "偏远山村部分廉价民宿无涉外登记系统",
+          "山间小摊高度无现金化依赖支付宝/微信"
+        ],
+        "verified_official_luggage_rates_cny": null,
+        "official_only": false,
+        "partner_links": false
+      },
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/chinatravel/comments/1x9r2nz/tiger_leaping_gorge_2026_reality_check/",
+          "publisher": "Reddit r/chinatravel（外籍游客2026实测社区帖）",
+          "tier": "S3",
+          "excerpt": "2026年外籍徒步者分享虎跳峡高路现状、移动支付普及度、手机信号覆盖及现场开放核实建议。"
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/17p6tex/tiger_leaping_gorge_hike_question/",
+          "publisher": "Reddit r/travelchina（海外旅行社区帖）",
+          "tier": "S3",
+          "excerpt": "分享虎跳峡徒步将大件行李寄存在丽江/香格里拉或委托客栈转运的实操经验。"
+        },
+        {
+          "url": "https://www.reddit.com/r/chinatravelpal/comments/1uzghn0/the_2026_foreigners_guide_to_zhangjiajie_tickets/",
+          "publisher": "Reddit r/chinatravelpal（外籍游客2026实测社区帖）",
+          "tier": "S3",
+          "excerpt": "总结2026年外籍游客预订张家界多园分票、护照人工窗口及高龄优惠现场核验实操细节。"
+        },
+        {
+          "url": "https://www.reddit.com/r/travelchina/comments/1mr0tdo/how_to_claim_a_tiandu_peak_spot_at_huangshan/",
+          "publisher": "Reddit r/travelchina（海外旅行社区帖）",
+          "tier": "S3",
+          "excerpt": "分享外籍旅客在黄山预约天都峰限流名额时遇到的证件限制及依托山顶酒店协助的实测方法。"
+        }
+      ],
+      "conflicts": [],
+      "needs_recheck_fields": [
+        "verified_official_luggage_rates_cny"
+      ]
+    }
+  ]
+}
